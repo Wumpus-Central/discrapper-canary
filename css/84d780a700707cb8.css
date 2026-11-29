@@ -3,12 +3,14 @@
     display: flex;
     flex: 1 1 auto;
     gap: var(--space-8);
+    margin-block: calc(var(--space-4)*-1);
     min-width: 0;
     overflow-x: auto;
     overflow-y: hidden;
+    padding-block: var(--space-4);
     scrollbar-width: none;
     --custom-conjure-preview-tabs-fade: var(--space-32);
-    --custom-conjure-preview-tabs-close-inset: calc((var(--icon-size-sm) - var(--space-24))/2)
+    --custom-conjure-preview-tabs-close-slot: var(--space-16)
 }
 
 .fadeLeft_l7oXIt {
@@ -32,16 +34,16 @@
 
 .tab_l7oXIt {
     align-items: center;
+    border: 1px solid transparent;
     border-radius: var(--radius-sm);
     box-sizing: border-box;
     color: var(--text-muted);
     display: flex;
-    flex: 0 1 auto;
-    gap: var(--space-4);
+    flex: 0 0 auto;
+    gap: var(--space-8);
     height: var(--space-32);
     max-width: calc(var(--space-192) + var(--space-48));
-    min-width: var(--space-160);
-    padding-inline: var(--space-8);
+    padding-inline: calc(var(--space-8) - 1px);
     position: relative
 }
 
@@ -58,31 +60,10 @@
 .tabActive_l7oXIt,
 .tabActive_l7oXIt:hover,
 .tabs_l7oXIt:has(.closeButton_l7oXIt:hover) .tabClosable_l7oXIt.tabActive_l7oXIt {
-    background-color: var(--interactive-background-selected);
-    color: var(--text-strong)
-}
-
-.tab_l7oXIt+.tab_l7oXIt:before {
-    background-color: var(--border-subtle);
-    content: "";
-    height: var(--space-16);
-    inset-inline-start: calc(var(--space-4)*-1);
-    pointer-events: none;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 1px
-}
-
-.tab_l7oXIt:hover:before,
-.tabActive_l7oXIt+.tab_l7oXIt:before,
-.tabActive_l7oXIt:before,
-.tabs_l7oXIt:has(.closeButton_l7oXIt:hover) .tabClosable_l7oXIt:before {
-    opacity: 0
-}
-
-.tabClosable_l7oXIt {
-    padding-inline-end: calc(var(--space-32) + var(--space-4) + var(--custom-conjure-preview-tabs-close-inset))
+    background-color: var(--background-surface-high);
+    border-color: var(--border-muted);
+    box-shadow: var(--shadow-ledge);
+    color: var(--text-default)
 }
 
 .tabAfterClosable_l7oXIt {
@@ -99,29 +80,41 @@
     min-width: 0
 }
 
+.tabButton_l7oXIt:after {
+    content: "";
+    inset: -1px;
+    position: absolute
+}
+
 .tabIcon_l7oXIt {
-    color: var(--text-muted);
+    color: var(--icon-muted);
     flex-shrink: 0
 }
 
 .tabActive_l7oXIt .tabIcon_l7oXIt {
-    color: var(--icon-strong)
+    color: var(--icon-default)
 }
 
 .tabLabel_l7oXIt {
     min-width: 0
 }
 
+.closeSlot_l7oXIt {
+    flex: none;
+    height: var(--custom-conjure-preview-tabs-close-slot);
+    width: var(--custom-conjure-preview-tabs-close-slot)
+}
+
 .closeButton_l7oXIt {
     align-items: center;
     border-radius: var(--radius-xs);
-    color: var(--icon-muted);
+    color: var(--icon-subtle);
     cursor: pointer;
     display: flex;
     flex-shrink: 0;
     height: var(--space-24);
     justify-content: center;
-    margin-inline: calc((var(--space-32) + var(--space-8) + var(--custom-conjure-preview-tabs-close-inset))*-1) calc(var(--space-8) + var(--custom-conjure-preview-tabs-close-inset));
+    margin-inline: calc((var(--space-32) + var(--space-4))*-1) var(--space-4);
     position: relative;
     width: var(--space-24)
 }
@@ -131,4 +124,4 @@
     color: var(--icon-strong)
 }
 
-/*# sourceMappingURL=f13c9ff30f95e0ae.css.map*/
+/*# sourceMappingURL=84d780a700707cb8.css.map*/

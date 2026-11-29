@@ -11,4 +11,5 @@ t.exports = {
     eg: "tabButton_l7oXIt",
     Ll: "tabIcon_l7oXIt",
     Gn: "tabLabel_l7oXIt",
+    Jp: "closeSlot_l7oXIt",
 };

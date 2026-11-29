@@ -1,39 +1,43 @@
-var r = i(477900),
+var n = i(477900),
     a = i(582128),
-    n = i(598748),
-    l = i(855986),
-    u = i(284460),
-    o = i(531913),
-    s = i(587895),
-    d = i(633075),
-    c = i(139730),
-    p = i(591410),
-    f = i(287809),
-    h = i(238490),
-    w = i(844474);
-function g(e) {
+    r = i(503698),
+    l = i.n(r),
+    u = i(598748),
+    o = i(855986),
+    s = i(284460),
+    d = i(531913),
+    c = i(587895),
+    f = i(633075),
+    h = i(139730),
+    m = i(591410),
+    p = i(287809),
+    g = i(238490),
+    w = i(685364),
+    A = i(178630),
+    v = i(844474);
+function x(e) {
     let { applicationId: t, user: i } = e,
-        f = (0, l.bG)([s.A], () => s.A.getApplication(t)),
-        g = a.useMemo(() => new d.R({ applicationId: t }), [t]),
-        m = (0, o.A)(i.id, t),
-        A = m.surfaceConfigs,
-        T = (0, h.yZ)({
-            widgetTop: null != A[n.m.WIDGET_TOP],
-            widgetBottom: null != A[n.m.WIDGET_BOTTOM],
-            miniProfile: null != A[n.m.MINI_PROFILE],
+        r = (0, o.bG)([c.A], () => c.A.getApplication(t)),
+        l = a.useMemo(() => new f.R({ applicationId: t }), [t]),
+        p = (0, d.A)(i.id, t),
+        w = p.surfaceConfigs,
+        A = (0, g.yZ)({
+            widgetTop: null != w[u.m.WIDGET_TOP],
+            widgetBottom: null != w[u.m.WIDGET_BOTTOM],
+            miniProfile: null != w[u.m.MINI_PROFILE],
         });
-    return T.hasAny
-        ? (0, r.jsx)("div", {
-              className: w.$C,
-              children: (0, r.jsxs)("div", {
-                  className: w.PV,
+    return A.hasAny
+        ? (0, n.jsx)("div", {
+              className: v.$C,
+              children: (0, n.jsxs)("div", {
+                  className: v.PV,
                   children: [
-                      T.hasMainCard
-                          ? (0, r.jsx)("div", {
-                                className: w.a9,
-                                children: (0, r.jsx)(p.A, {
+                      A.hasMainCard
+                          ? (0, n.jsx)(b, {
+                                className: v.a9,
+                                children: (0, n.jsx)(m.A, {
                                     user: i,
-                                    widget: g,
+                                    widget: l,
                                     allowEditing: !1,
                                     disableInteraction: !0,
                                     interactiveLinks: !0,
@@ -41,10 +45,10 @@ function g(e) {
                                 }),
                             })
                           : null,
-                      T.hasPopoutCard && null != f
-                          ? (0, r.jsx)("div", {
-                                className: w.ql,
-                                children: (0, r.jsx)(c.A, { application: f, rendererProps: m, renderText: u.hO }),
+                      A.hasPopoutCard && null != r
+                          ? (0, n.jsx)(b, {
+                                className: v.ql,
+                                children: (0, n.jsx)(h.A, { application: r, rendererProps: p, renderText: s.hO }),
                             })
                           : null,
                   ],
@@ -52,14 +56,26 @@ function g(e) {
           })
         : null;
 }
+function b(e) {
+    let { className: t, children: i } = e,
+        r = a.useRef(null);
+    return (
+        (0, w.Ay)(r),
+        (0, n.jsx)("div", {
+            ref: r,
+            className: l()(t, A.Gt, A.kH),
+            children: (0, n.jsx)("div", { className: A.hv, children: i }),
+        })
+    );
+}
 i.d(
     t,
     {},
     {
         A: function (e) {
             let { applicationId: t } = e,
-                i = (0, l.bG)([f.default], () => f.default.getCurrentUser());
-            return null == i ? null : (0, r.jsx)(g, { applicationId: t, user: i });
+                i = (0, o.bG)([p.default], () => p.default.getCurrentUser());
+            return null == i ? null : (0, n.jsx)(x, { applicationId: t, user: i });
         },
     },
 );

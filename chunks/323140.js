@@ -7,7 +7,6 @@ e.exports = {
     As: "publishAction_gxtY1y",
     Hv: "publishingSpinner_gxtY1y",
     C5: "publishingSpinnerItem_gxtY1y",
-    D8: "selectModeIcon_gxtY1y",
     j5: "projectMainFallback_gxtY1y",
     sD: "projectUnavailable_gxtY1y",
 };

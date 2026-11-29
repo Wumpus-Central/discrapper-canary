@@ -71,18 +71,17 @@ html:not(.app-focused) .pauseWhenUnfocused_MJp8Qt :not([data-conjure-entrance]) 
 }
 
 .projectHeaderIconActions_gxtY1y {
+    align-items: center;
+    display: flex;
+    gap: var(--space-xs);
     padding-inline-start: var(--space-xs)
 }
 
-.projectHeaderIconActions_gxtY1y,
 .publishShareGroup_gxtY1y {
     align-items: center;
     display: flex;
-    gap: var(--space-xs)
-}
-
-.publishShareGroup_gxtY1y {
-    margin-inline-start: var(--space-4);
+    gap: var(--space-8);
+    margin-inline-start: calc(var(--space-12) - var(--space-xs));
     min-width: 0
 }
 
@@ -107,12 +106,6 @@ html:not(.app-focused) .pauseWhenUnfocused_MJp8Qt :not([data-conjure-entrance]) 
 
 .publishingSpinner_gxtY1y .publishingSpinnerItem_gxtY1y {
     stroke: currentColor
-}
-
-svg.selectModeIcon_gxtY1y {
-    height: 21px;
-    margin-block-start: 1px;
-    width: 21px
 }
 
 .projectMainFallback_gxtY1y {
@@ -365,4 +358,4 @@ svg.selectModeIcon_gxtY1y {
     padding-inline: var(--space-16)
 }
 
-/*# sourceMappingURL=25b56e3945781203.css.map*/
+/*# sourceMappingURL=2d023a7f1bb3431e.css.map*/

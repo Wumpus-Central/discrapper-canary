@@ -464,12 +464,18 @@ function eg(e) {
 }
 function eb(e) {
     var t;
-    let { transparentWhileLoading: n = !1, spinnerWhileLoading: u = !1, placeholderClassName: o, ...i } = e,
-        { onLoad: a } = i,
-        [d, f] = l.useState(!1),
-        p = (0, $._o)(),
-        h =
-            ((t = i.url),
+    let {
+            transparentWhileLoading: n = !1,
+            spinnerWhileLoading: u = !1,
+            placeholderClassName: o,
+            onWaitingOnUserChange: i,
+            ...a
+        } = e,
+        { onLoad: d } = a,
+        [f, p] = l.useState(!1),
+        h = (0, $._o)(),
+        E =
+            ((t = a.url),
             (0, R.nr)()
                 ? (function (e, t) {
                       let n =
@@ -574,33 +580,39 @@ function eb(e) {
                               );
                           })(!1 === r ? n : null, t, u);
                       return null == n || !0 === r ? k : null == r ? M : { status: "needed", popup: s, openPopup: o };
-                  })(t, p)
+                  })(t, h)
                 : k),
-        E = l.useCallback(
+        g = l.useCallback(
             (e) => {
-                (f(!0), a?.(e));
+                (p(!0), d?.(e));
             },
-            [a],
-        );
-    if ("needed" === h.status)
+            [d],
+        ),
+        b = "needed" === E.status;
+    if (
+        (l.useEffect(() => {
+            if (b && null != i) return (i(!0), () => i(!1));
+        }, [b, i]),
+        "needed" === E.status)
+    )
         return (0, r.jsx)("div", {
             className: ep.Qf,
-            children: (0, r.jsx)(w, { popup: h.popup, onOpenPopup: h.openPopup }),
+            children: (0, r.jsx)(w, { popup: E.popup, onOpenPopup: E.openPopup }),
         });
-    let g = "ready" === h.status,
-        b = u || "checking" === h.status;
+    let v = "ready" === E.status,
+        S = u || "checking" === E.status;
     return (0, r.jsxs)("div", {
         className: ep.Qf,
         children: [
-            d && g
+            f && v
                 ? null
                 : (0, r.jsx)("div", {
-                      className: s()(ep.Qf, !0 !== n ? ep.SL : void 0, b ? ep.k$ : void 0, o),
-                      children: b ? (0, r.jsx)(c.y, {}) : null,
+                      className: s()(ep.Qf, !0 !== n ? ep.SL : void 0, S ? ep.k$ : void 0, o),
+                      children: S ? (0, r.jsx)(c.y, {}) : null,
                   }),
             (0, r.jsx)("div", {
-                className: s()(ep.Qf, d ? void 0 : ep.Ar),
-                children: g ? (0, r.jsx)(eg, { ...i, onLoad: E }) : null,
+                className: s()(ep.Qf, f ? void 0 : ep.Ar),
+                children: v ? (0, r.jsx)(eg, { ...a, onLoad: g }) : null,
             }),
         ],
     });
