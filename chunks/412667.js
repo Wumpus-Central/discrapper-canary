@@ -1,42 +1,42 @@
 n.d(e, { A: () => f });
 var t = n(582128),
     a = n(173912),
-    r = n(855986),
-    u = n(734057),
-    i = n(71393),
+    i = n(855986),
+    r = n(734057),
+    u = n(71393),
     s = n(576705),
-    o = n(693241),
-    c = n(951178);
+    c = n(693241),
+    o = n(951178);
 function d(l) {
     let { guild_id: e } = l;
-    return "guild" !== l.install_scope || null == e ? null : null != i.A.getGuild(e) ? e : null;
+    return "guild" !== l.install_scope || null == e ? null : null != u.A.getGuild(e) ? e : null;
 }
 function f(l, e, n) {
     let {
             canLaunch: f,
-            launching: p,
-            failed: g,
+            launching: g,
+            failed: p,
             launch: y,
         } = (function (l, e, n) {
-            let { guildId: u, channelId: s } = n,
-                [o, f] = t.useState(!1),
-                [p, g] = t.useState(!1),
-                y = (0, r.bG)(
-                    [i.A],
+            let { guildId: r, channelId: s } = n,
+                [c, f] = t.useState(!1),
+                [g, p] = t.useState(!1),
+                y = (0, i.bG)(
+                    [u.A],
                     () => {
                         var l;
                         return (
                             null != e &&
                             null != s &&
                             null != d((l = e)) &&
-                            (l.supported_surfaces ?? []).includes(c.q7.ACTIVITY)
+                            (l.supported_surfaces ?? []).includes(o.q7.ACTIVITY)
                         );
                     },
                     [e, s],
                 ),
-                A = t.useCallback(async () => {
+                h = t.useCallback(async () => {
                     if (!y || null == s) return !1;
-                    (f(!0), g(!1));
+                    (f(!0), p(!1));
                     try {
                         return (
                             await (function (l) {
@@ -47,47 +47,47 @@ function f(l, e, n) {
                                     launch: { entry: "share", sourceChannelId: t, sourceGuildId: n },
                                     showErrorModal: !1,
                                 }).launched;
-                            })({ applicationId: l, guildId: u, channelId: s }),
+                            })({ applicationId: l, guildId: r, channelId: s }),
                             !0
                         );
                     } catch {
-                        return (g(!0), !1);
+                        return (p(!0), !1);
                     } finally {
                         f(!1);
                     }
-                }, [y, l, u, s]);
-            return { canLaunch: y, launching: o, failed: p, launch: A };
+                }, [y, l, r, s]);
+            return { canLaunch: y, launching: c, failed: g, launch: h };
         })(l, e, n),
-        A = (function (l, e, n) {
+        h = (function (l, e, n) {
             let { channelId: a } = n,
-                c = (0, r.bG)([i.A], () => (null != e && null != a ? d(e) : null), [e, a]),
-                f = (0, r.bG)(
-                    [u.A],
-                    () => null == c || Object.keys(u.A.getMutableGuildChannelsForGuild(c)).length > 0,
-                    [c],
+                o = (0, i.bG)([u.A], () => (null != e && null != a ? d(e) : null), [e, a]),
+                f = (0, i.bG)(
+                    [r.A],
+                    () => null == o || Object.keys(r.A.getMutableGuildChannelsForGuild(o)).length > 0,
+                    [o],
                 ),
-                p = (0, r.bG)(
-                    [u.A, s.A],
-                    () => (null != c && null != a ? ((0, o.A)(c, l, a)?.channelId ?? null) : null),
-                    [c, l, a],
+                g = (0, i.bG)(
+                    [r.A, s.A],
+                    () => (null != o && null != a ? ((0, c.A)(o, l, a)?.channelId ?? null) : null),
+                    [o, l, a],
                 ),
-                g = t.useRef(null);
+                p = t.useRef(null);
             return (
                 t.useEffect(() => {
-                    null == c || f || g.current === c || ((g.current = c), u.D.loadGuildIds([c]));
-                }, [c, f]),
-                t.useMemo(() => (null != c && null != p ? { guildId: c, channelId: p } : null), [c, p])
+                    null == o || f || p.current === o || ((p.current = o), r.D.loadGuildIds([o]));
+                }, [o, f]),
+                t.useMemo(() => (null != o && null != g ? { guildId: o, channelId: g } : null), [o, g])
             );
         })(l, e, n),
-        m = f ? "launch" : null != A ? "open" : null,
-        h = t.useCallback(
+        m = f ? "launch" : null != h ? "open" : null,
+        A = t.useCallback(
             () =>
                 "launch" === m
                     ? y()
-                    : "open" !== m || null == A
+                    : "open" !== m || null == h
                       ? Promise.resolve(!1)
-                      : ((0, a.A)({ applicationId: l, channel: A }), Promise.resolve(!0)),
-            [m, y, l, A],
+                      : ((0, a.A)({ applicationId: l, channel: h }), Promise.resolve(!0)),
+            [m, y, l, h],
         );
-    return { type: m, launching: p, launchFailed: g, run: h };
+    return { type: m, launching: g, launchFailed: p, run: A };
 }

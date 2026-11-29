@@ -1,23 +1,23 @@
-var n = l(582128),
-    a = l(855986),
-    i = l(513425),
-    r = l(540665),
-    s = l(569319),
-    u = l(285411),
-    o = l(805330),
-    d = l(258576),
-    c = l(792996);
-l.d(
-    t,
+var n = t(582128),
+    a = t(855986),
+    r = t(513425),
+    i = t(540665),
+    s = t(569319),
+    u = t(285411),
+    o = t(805330),
+    d = t(258576),
+    c = t(792996);
+t.d(
+    l,
     {},
     {
-        L: function (e, t) {
-            let { id: l, status: s, error: u } = t,
-                f = (0, a.bG)([r.Ay], () => "open" === r.Ay.getConnState(e), [e]),
-                m = (0, a.bG)([i.A], () => !i.A.isThinking(e) && !i.A.isCompacting(e), [e]),
-                [g, p] = n.useState(null),
-                h = n.useCallback(() => p({ frame: t, ok: (0, o.yR)(e, l) }), [t, e, l]),
-                v = g?.frame === t ? g : null,
+        L: function (e, l) {
+            let { id: t, status: s, error: u } = l,
+                f = (0, a.bG)([i.Ay], () => "open" === i.Ay.getConnState(e), [e]),
+                m = (0, a.bG)([r.A], () => !r.A.isThinking(e) && !r.A.isCompacting(e), [e]),
+                [h, g] = n.useState(null),
+                p = n.useCallback(() => g({ frame: l, ok: (0, o.yR)(e, t) }), [l, e, t]),
+                v = h?.frame === l ? h : null,
                 x = v?.ok === !0 && f;
             if ("undone" === s) return null;
             if ("reverted" === s)
@@ -39,14 +39,14 @@ l.d(
                               text: c.intl.string("active" === s ? d.default["7q2YyD"] : d.default.FzX9h8),
                               confirm: "committed" === s,
                               disabled: !f || x || ("committed" === s && !m),
-                              onPress: h,
+                              onPress: p,
                           },
             };
         },
         Q: function (e) {
-            let t = (0, a.bG)([u.A], () => u.A.getSmartContext(e), [e]),
-                l = n.useCallback((t) => (0, o.VF)(e, t), [e]);
-            return (0, s.V)(t, l);
+            let l = (0, a.bG)([u.A], () => u.A.getSmartContext(e), [e]),
+                t = n.useCallback((l) => (0, o.VF)(e, l), [e]);
+            return (0, s.V)(l, t);
         },
     },
 );

@@ -1,31 +1,31 @@
 n.d(t, { k: () => d });
-var l = n(477900),
+var r = n(477900),
     a = n(582128),
-    r = n(241326),
-    i = n(866665),
+    i = n(241326),
+    l = n(866665),
     s = n(408278),
-    u = n(609174),
-    c = n(192308),
-    o = n(792996);
+    o = n(609174),
+    u = n(192308),
+    c = n(792996);
 function d(e) {
-    let { onBeforeDelete: t, onAfterDelete: d, variant: f = "overlay-secondary" } = e,
-        p = (0, u.Y_)(),
-        m = a.useCallback(
+    let { onBeforeDelete: t, onAfterDelete: d, variant: m = "overlay-secondary" } = e,
+        p = (0, o.Y_)(),
+        f = a.useCallback(
             (e) => {
                 (e.stopPropagation(),
                     e.preventDefault(),
                     (function (e) {
-                        let { clips: t, onBeforeDelete: a, onAfterDelete: r } = e;
-                        (0, c.mM)(
+                        let { clips: t, onBeforeDelete: a, onAfterDelete: i } = e;
+                        (0, u.mM)(
                             async () => {
                                 let { default: e } = await n.e(913367).then(n.bind(n, 223818));
                                 return (n) =>
-                                    (0, l.jsx)(e, {
+                                    (0, r.jsx)(e, {
                                         clips: t,
                                         ...n,
                                         onBeforeDelete: a,
                                         onAfterDelete: async () => {
-                                            (await n.onClose(), r?.());
+                                            (await n.onClose(), i?.());
                                         },
                                     });
                             },
@@ -35,14 +35,14 @@ function d(e) {
             },
             [p, d, t],
         );
-    return (0, l.jsx)(i.m, {
-        text: o.intl.string(o.t.oyYWHE),
+    return (0, r.jsx)(l.m, {
+        text: c.intl.string(c.t.oyYWHE),
         position: "top",
-        children: (0, l.jsx)(s.K, {
-            onClick: m,
-            icon: r.TrashIcon,
-            "aria-label": o.intl.string(o.t.oyYWHE),
-            variant: f,
+        children: (0, r.jsx)(s.K, {
+            onClick: f,
+            icon: i.TrashIcon,
+            "aria-label": c.intl.string(c.t.oyYWHE),
+            variant: m,
             size: "sm",
         }),
     });

@@ -3,8 +3,8 @@ var n = r(73153),
     l = r(839214),
     a = r(540665),
     i = r(666476),
-    s = r(989145),
-    o = r(258576),
+    o = r(989145),
+    s = r(258576),
     c = r(792996);
 let u = [],
     d = 1,
@@ -15,15 +15,15 @@ function m(e, t, r) {
 function p(e, t) {
     return m(f.getState(), e, t);
 }
-function h(e, t, r) {
+function g(e, t, r) {
     let { draftsByProject: n } = f.getState();
     f.setState({ draftsByProject: { ...n, [e]: { ...n[e], [t]: r } } });
 }
-function x(e, t, r, n) {
+function h(e, t, r, n) {
     let l = p(e, t);
     return (
         !!l.some((e) => e.localId === r) &&
-        (h(
+        (g(
             e,
             t,
             l.map((e) => (e.localId === r ? { ...e, ...n } : e)),
@@ -31,15 +31,15 @@ function x(e, t, r, n) {
         !0)
     );
 }
-function g(e, t) {
-    (0, s.Vm)(e, t).catch((e) => {
+function x(e, t) {
+    (0, o.Vm)(e, t).catch((e) => {
         console.error("[conjure] attachment cleanup failed", e);
     });
 }
 function b(e, t) {
-    (null != t.previewUrl && URL.revokeObjectURL(t.previewUrl), null != t.ref && g(e, t.ref.id));
+    (null != t.previewUrl && URL.revokeObjectURL(t.previewUrl), null != t.ref && x(e, t.ref.id));
 }
-function j(e, t) {
+function v(e, t) {
     let { deleteFromWorker: r } = t,
         { draftsByProject: n } = f.getState(),
         l = n[e];
@@ -49,21 +49,21 @@ function j(e, t) {
     let { [e]: a, ...i } = n;
     f.setState({ draftsByProject: i });
 }
-function v(e) {
-    return c.intl.formatToPlainString(o.default.JZ59Bo, { size: (0, i.sM)((0, i.Ju)(e)) });
+function j(e) {
+    return c.intl.formatToPlainString(s.default.JZ59Bo, { size: (0, i.sM)((0, i.Ju)(e)) });
 }
-function w(e, t) {
+function y(e, t) {
     let r = p(e, t);
     if (0 === r.length) return [];
     for (let e of r) null != e.previewUrl && URL.revokeObjectURL(e.previewUrl);
-    return (h(e, t, u), r.flatMap((e) => (null != e.ref ? [e.ref] : [])));
+    return (g(e, t, u), r.flatMap((e) => (null != e.ref ? [e.ref] : [])));
 }
 (n.h.subscribe("LOGOUT", () => {
-    for (let e of Object.keys(f.getState().draftsByProject)) j(e, { deleteFromWorker: !0 });
+    for (let e of Object.keys(f.getState().draftsByProject)) v(e, { deleteFromWorker: !0 });
 }),
     n.h.subscribe("CONJURE_PROJECT_DELETE_SUCCESS", (e) => {
         let { projectId: t } = e;
-        j(t, { deleteFromWorker: !1 });
+        v(t, { deleteFromWorker: !1 });
     }),
     r.d(
         t,
@@ -77,7 +77,7 @@ function w(e, t) {
                 let { clarificationAnswers: r, attachments: n = [] } =
                         arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
                     l = p(e, "chat"),
-                    i = l.length > 0 && l.every((e) => "ready" === e.status) ? w(e, "chat") : [];
+                    i = l.length > 0 && l.every((e) => "ready" === e.status) ? y(e, "chat") : [];
                 (0, a.dv)(e, t, [...n, ...i], { clarificationAnswers: r });
             },
             XR: function (e, t, r) {
@@ -85,7 +85,7 @@ function w(e, t) {
                     l = n.find((e) => e.localId === r);
                 null != l &&
                     (b(e, l),
-                    h(
+                    g(
                         e,
                         t,
                         n.filter((e) => e.localId !== r),
@@ -97,7 +97,7 @@ function w(e, t) {
                     let { draft: t, upload: r } = e;
                     return { draft: { ...t, localId: d++ }, upload: r };
                 });
-                for (let { draft: r, upload: l } of (h(e, t, [
+                for (let { draft: r, upload: l } of (g(e, t, [
                     ...p(e, t),
                     ...n.map((e) => {
                         let { draft: t } = e;
@@ -108,35 +108,35 @@ function w(e, t) {
                     l?.().then(
                         (n) => {
                             if ("errorText" in n)
-                                return void x(e, t, r.localId, { status: "error", errorText: n.errorText });
+                                return void h(e, t, r.localId, { status: "error", errorText: n.errorText });
                             let { converted: l, ...a } = n;
-                            x(e, t, r.localId, { ...l, status: "ready", ref: a })
+                            h(e, t, r.localId, { ...l, status: "ready", ref: a })
                                 ? setTimeout(
                                       () =>
-                                          x(e, t, r.localId, {
+                                          h(e, t, r.localId, {
                                               status: "error",
-                                              errorText: c.intl.string(o.default.E7dS5n),
+                                              errorText: c.intl.string(s.default.E7dS5n),
                                           }),
                                       i.o2 - 3e5,
                                   )
-                                : g(e, a.id);
+                                : x(e, a.id);
                         },
                         (n) => {
                             (console.error("[conjure] attachment upload failed", n),
-                                x(e, t, r.localId, { status: "error", errorText: c.intl.string(o.default["kUw/b1"]) }));
+                                h(e, t, r.localId, { status: "error", errorText: c.intl.string(s.default["kUw/b1"]) }));
                         },
                     );
             },
-            iW: v,
-            lc: w,
+            iW: j,
+            lc: y,
             rh: function (e, t, r, n) {
-                return (0, i.Oq)(t.size, n) ? (0, s.c9)(e, t, r, n) : Promise.resolve({ errorText: v(n) });
+                return (0, i.Oq)(t.size, n) ? (0, o.c9)(e, t, r, n) : Promise.resolve({ errorText: j(n) });
             },
             xJ: function (e, t) {
                 let r = p(e, t);
                 if (0 !== r.length) {
                     for (let t of r) b(e, t);
-                    h(e, t, u);
+                    g(e, t, u);
                 }
             },
         },

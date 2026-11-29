@@ -1,4 +1,4 @@
-i.exports = {
+t.exports = {
     M0: "bar_O2ifdm",
     ho: "open_O2ifdm",
     ET: "closing_O2ifdm",

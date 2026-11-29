@@ -1,18 +1,18 @@
-var n = l(477900),
-    a = l(582128),
-    i = l(646514),
-    r = l(194261),
-    s = l(534514),
-    u = l(834730),
-    o = l(258576),
-    d = l(792996),
-    c = l(211514);
-l.d(
-    t,
+var n = t(477900),
+    a = t(582128),
+    r = t(646514),
+    i = t(194261),
+    s = t(534514),
+    u = t(834730),
+    o = t(258576),
+    d = t(792996),
+    c = t(211514);
+t.d(
+    l,
     {},
     {
         A: function (e) {
-            let { title: t, children: l } = e,
+            let { title: l, children: t } = e,
                 f = a.useId();
             return (0, n.jsxs)("section", {
                 className: c.nd,
@@ -23,16 +23,16 @@ l.d(
                         children: [
                             (0, n.jsx)("span", {
                                 className: c.oL,
-                                children: (0, n.jsx)(r.LockIcon, {
+                                children: (0, n.jsx)(i.LockIcon, {
                                     size: "sm",
-                                    color: i.A.colors.ICON_SUBTLE,
+                                    color: r.A.colors.ICON_SUBTLE,
                                     "aria-hidden": !0,
                                 }),
                             }),
                             (0, n.jsxs)("div", {
                                 className: c.YC,
                                 children: [
-                                    (0, n.jsx)(s.D, { variant: "heading-sm/semibold", id: f, children: t }),
+                                    (0, n.jsx)(s.D, { variant: "heading-sm/semibold", id: f, children: l }),
                                     (0, n.jsx)(u.E, {
                                         variant: "body-xs/normal",
                                         color: "text-muted",
@@ -43,7 +43,7 @@ l.d(
                             }),
                         ],
                     }),
-                    l,
+                    t,
                 ],
             });
         },

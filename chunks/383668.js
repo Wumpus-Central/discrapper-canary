@@ -1,8 +1,8 @@
-l.d(t, { A: () => v });
-var n = l(477900);
-l(582128);
-var a = l(834730),
-    r = l(908492);
+t.d(l, { A: () => v });
+var n = t(477900);
+t(582128);
+var a = t(834730),
+    r = t(908492);
 let i = RegExp(
         "^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+(?:com|org|net|gov|edu|io|dev|app|gg|co|ai|me|tv|xyz|info|us|uk|de|fr|jp|ca|au)(?:/[^\\s?#]*)?$",
         "i",
@@ -11,49 +11,49 @@ let i = RegExp(
     u = /^[("']+/,
     o = /[.,!?;:)"']+$/;
 function d(e) {
-    let t = u.exec(e)?.[0] ?? "",
-        l = e.slice(t.length),
-        n = o.exec(l)?.[0] ?? "",
-        a = l.slice(0, l.length - n.length);
-    return i.test(a) ? `${t}[${a}](https://${a})${n}` : e;
+    let l = u.exec(e)?.[0] ?? "",
+        t = e.slice(l.length),
+        n = o.exec(t)?.[0] ?? "",
+        a = t.slice(0, t.length - n.length);
+    return i.test(a) ? `${l}[${a}](https://${a})${n}` : e;
 }
 let c = /(`[^`]*`|\[[^\]]*\]\((?:[^()]|\([^()]*\))*\)|<[^>\s]+>)/g,
     f = /\bhttps?:\/\/[^\s<]+/gi,
     m = /[.,!?;:"'\]]$/,
-    g = /^(?:[^()\s\\]|\([^()\s\\]*\))+$/,
-    p = /^https?:\/\/(?:www\.)?([^/?#:]+)/i;
-function h(e, t) {
-    return e.split(t).length - 1;
+    h = /^(?:[^()\s\\]|\([^()\s\\]*\))+$/,
+    g = /^https?:\/\/(?:www\.)?([^/?#:]+)/i;
+function p(e, l) {
+    return e.split(l).length - 1;
 }
 function v(e) {
-    let { text: t, variant: l, color: i, shortLinks: u = !1 } = e;
+    let { text: l, variant: t, color: i, shortLinks: u = !1 } = e;
     return (0, n.jsx)(a.E, {
-        variant: l,
+        variant: t,
         color: i,
         selectable: !0,
         children: (0, r.U)(
             (u
-                ? t
+                ? l
                       .split(c)
-                      .map((e, t) =>
-                          t % 2 == 1
+                      .map((e, l) =>
+                          l % 2 == 1
                               ? e
                               : e.replace(f, (e) => {
-                                    let t = (function (e) {
-                                            let t = e;
-                                            for (; m.test(t) || (t.endsWith(")") && h(t, ")") > h(t, "("));)
-                                                t = t.slice(0, -1);
-                                            return t;
+                                    let l = (function (e) {
+                                            let l = e;
+                                            for (; m.test(l) || (l.endsWith(")") && p(l, ")") > p(l, "("));)
+                                                l = l.slice(0, -1);
+                                            return l;
                                         })(e),
-                                        l = p.exec(t)?.[1];
-                                    return null != l && g.test(t) ? `[${l}](${t})${e.slice(t.length)}` : e;
+                                        t = g.exec(l)?.[1];
+                                    return null != t && h.test(l) ? `[${t}](${l})${e.slice(l.length)}` : e;
                                 }),
                       )
                       .join("")
-                : t
+                : l
             )
                 .split(s)
-                .map((e, t) => (t % 2 == 1 ? e : e.split(/(\s+)/).map(d).join("")))
+                .map((e, l) => (l % 2 == 1 ? e : e.split(/(\s+)/).map(d).join("")))
                 .join(""),
             !0,
             { allowLinks: !0 },

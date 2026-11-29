@@ -1,18 +1,18 @@
 var s = l(477900);
 l(582128);
-var t = l(442433),
-    i = l(800202),
-    a = l(174865),
+var a = l(442433),
+    t = l(800202),
+    i = l(174865),
     r = l(119199),
-    o = l(95264);
-function u(n, e) {
-    let { onExport: l } = (0, i.A)(n);
-    return { ...(0, a.A)(n, e), onRemix: () => (0, o.A)(n, e), onExport: l };
+    u = l(95264);
+function o(n, e) {
+    let { onExport: l } = (0, t.A)(n);
+    return { ...(0, i.A)(n, e), onRemix: () => (0, u.A)(n, e), onExport: l };
 }
 function d(n) {
     let { project: e, guildId: l } = n,
-        i = u(e, l);
-    return (0, s.jsx)(r.z, { ...i, onCloseMenu: t.Z_ });
+        t = o(e, l);
+    return (0, s.jsx)(r.z, { ...t, onCloseMenu: a.Z_ });
 }
 l.d(
     e,
@@ -20,11 +20,11 @@ l.d(
     {
         S: function (n) {
             let { project: e, guildId: l } = n,
-                t = u(e, l);
-            return (0, s.jsx)(r.A, { ...t });
+                a = o(e, l);
+            return (0, s.jsx)(r.A, { ...a });
         },
         V: function (n, e, l) {
-            (0, t.jA)(n, () => (0, s.jsx)(d, { project: e, guildId: l }));
+            (0, a.jA)(n, () => (0, s.jsx)(d, { project: e, guildId: l }));
         },
     },
 );

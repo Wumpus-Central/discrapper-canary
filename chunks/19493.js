@@ -1,4 +1,4 @@
-c.exports = {
+e.exports = {
     Dk: "carousel_97J7cg",
     vV: "carouselManual_97J7cg",
     AS: "item_97J7cg",

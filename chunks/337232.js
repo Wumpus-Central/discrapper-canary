@@ -1,40 +1,40 @@
-var n = l(736553),
-    a = l(382541);
-l.d(
+var r = n(736553),
+    i = n(382541);
+n.d(
     t,
     {},
     {
-        s: async function (e, t, l) {
-            let r,
-                { ticket: i, baseUrl: s } = await (0, a.dv)(e),
-                u = new n.u();
+        s: async function (e, t, n) {
+            let u,
+                { ticket: l, baseUrl: a } = await (0, i.dv)(e),
+                s = new r.u();
             try {
-                await new Promise((e, n) => {
-                    ((r = setTimeout(() => n(Error("Timed out sending the message")), 2e4)),
-                        u.open({
-                            url: s,
-                            ticket: i,
-                            onEvent: (a) => {
-                                if ("hello" === a.type)
+                await new Promise((e, r) => {
+                    ((u = setTimeout(() => r(Error("Timed out sending the message")), 2e4)),
+                        s.open({
+                            url: a,
+                            ticket: l,
+                            onEvent: (i) => {
+                                if ("hello" === i.type)
                                     try {
-                                        u.sendUserMessage(t, l);
+                                        s.sendUserMessage(t, n);
                                     } catch (e) {
-                                        n(e);
+                                        r(e);
                                     }
                                 else
-                                    "user_message" === a.type && a.nonce === l
+                                    "user_message" === i.type && i.nonce === n
                                         ? e()
-                                        : "step" === a.type &&
-                                          "turn_result" === a.kind &&
-                                          "error" === a.result &&
-                                          null == a.turn_id &&
-                                          n(Error(a.summary ?? "The message was refused"));
+                                        : "step" === i.type &&
+                                          "turn_result" === i.kind &&
+                                          "error" === i.result &&
+                                          null == i.turn_id &&
+                                          r(Error(i.summary ?? "The message was refused"));
                             },
-                            onClose: () => n(Error("Connection closed before the message was stored")),
+                            onClose: () => r(Error("Connection closed before the message was stored")),
                         }));
                 });
             } finally {
-                (clearTimeout(r), u.close());
+                (clearTimeout(u), s.close());
             }
         },
     },

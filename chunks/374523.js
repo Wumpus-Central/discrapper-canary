@@ -11,17 +11,17 @@ n.d(
             let {
                     project: t,
                     unavailable: n,
-                    creating: u,
+                    creating: o,
                 } = (0, r.cf)(
                     [a.Ay],
                     () => ({ project: a.Ay.getProject(e), unavailable: (0, i.su)(e), creating: (0, s.Du)(e) }),
                     [e],
                 ),
-                o = null == t && !u;
+                u = null == t && !o;
             return (
                 l.useEffect(() => {
-                    o && (0, i.tF)([e]);
-                }, [o, e]),
+                    u && (0, i.tF)([e]);
+                }, [u, e]),
                 { project: t, settled: null != t || n }
             );
         },

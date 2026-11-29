@@ -1,34 +1,34 @@
-var n = l(258576),
-    a = l(792996);
-function i(e) {
+var n = t(258576),
+    a = t(792996);
+function r(e) {
     return "published" === e ? "live" : "preview";
 }
-function r(e) {
+function i(e) {
     return "preview" === e ? "preview" : "live";
 }
 let s = { live: n.default.MLa86y, preview: n.default["6uafcy"] },
     u = { live: n.default["PeX+1n"], preview: n.default["Gtd/KL"] };
-function o(e, t, l, i) {
-    let r =
-        "live" !== t || e.targetLive
-            ? i && "preview" === t && e.callerLiveOnVibeyard
+function o(e, l, t, r) {
+    let i =
+        "live" !== l || e.targetLive
+            ? r && "preview" === l && e.callerLiveOnVibeyard
                 ? a.intl.string(n.default.bSQXpN)
                 : void 0
             : a.intl.formatToPlainString(n.default.GNcOoY, { target: e.target });
-    return { data: t, label: a.intl.string(s[t]), description: r, disabled: null != r && t !== l };
+    return { data: l, label: a.intl.string(s[l]), description: i, disabled: null != i && l !== t };
 }
 let d = { gets: n.default.aiHmSc, sends: n.default.i1D8eM, both: n.default.QEIP5j };
-l.d(
-    t,
+t.d(
+    l,
     {},
     {
-        Bw: function (e, t) {
+        Bw: function (e, l) {
             if (!e.targetHasPreview) return { sentence: null, options: [] };
-            let l = { target: e.target };
-            if ("preview" === t) return { sentence: a.intl.formatToPlainString(n.default.Q0D9Ie, l), options: [] };
-            if (!e.callerHasPreview) return { sentence: a.intl.formatToPlainString(n.default.QhPlAe, l), options: [] };
-            let r = i(t),
-                u = a.intl.formatToPlainString("live" === r ? n.default["9iFuxr"] : n.default.FKHnHv, l);
+            let t = { target: e.target };
+            if ("preview" === l) return { sentence: a.intl.formatToPlainString(n.default.Q0D9Ie, t), options: [] };
+            if (!e.callerHasPreview) return { sentence: a.intl.formatToPlainString(n.default.QhPlAe, t), options: [] };
+            let i = r(l),
+                u = a.intl.formatToPlainString("live" === i ? n.default["9iFuxr"] : n.default.FKHnHv, t);
             return e.targetLive
                 ? {
                       sentence: u,
@@ -39,25 +39,25 @@ l.d(
                   }
                 : { sentence: u, options: [] };
         },
-        Sj: function (e, t) {
+        Sj: function (e, l) {
             if (!e.targetHasPreview) return null;
-            let l = { caller: e.caller, target: e.target },
-                s = r(t),
+            let t = { caller: e.caller, target: e.target },
+                s = i(l),
                 u = {
-                    label: a.intl.formatToPlainString(e.callerHasPreview ? n.default.zxQdoh : n.default.YbEDjJ, l),
+                    label: a.intl.formatToPlainString(e.callerHasPreview ? n.default.zxQdoh : n.default.YbEDjJ, t),
                     value: s,
-                    options: ["live", "preview"].map((t) => o(e, t, s, !0)),
+                    options: ["live", "preview"].map((l) => o(e, l, s, !0)),
                     locked: !1,
-                    buildFor: (l) =>
-                        "preview" === l ? "preview" : "preview" !== t ? t : e.callerHasPreview ? "auto" : "published",
+                    buildFor: (t) =>
+                        "preview" === t ? "preview" : "preview" !== l ? l : e.callerHasPreview ? "auto" : "published",
                 },
-                d = "preview" === s ? "preview" : i(t);
+                d = "preview" === s ? "preview" : r(l);
             return {
                 preview: e.callerHasPreview
                     ? {
-                          label: a.intl.formatToPlainString(n.default.dpSkBA, l),
+                          label: a.intl.formatToPlainString(n.default.dpSkBA, t),
                           value: d,
-                          options: ["live", "preview"].map((t) => o(e, t, d, !1)),
+                          options: ["live", "preview"].map((l) => o(e, l, d, !1)),
                           locked: "preview" === s,
                           buildFor: (e) => ("live" === e ? "published" : "auto"),
                       }
@@ -66,45 +66,45 @@ l.d(
                 note: "preview" === s ? a.intl.formatToPlainString(n.default["U+jxta"], { caller: e.caller }) : null,
             };
         },
-        XK: function (e, t) {
-            return a.intl.formatToPlainString(null == t ? n.default.tkCyiM : d[t], {
+        XK: function (e, l) {
+            return a.intl.formatToPlainString(null == l ? n.default.tkCyiM : d[l], {
                 caller: e.caller,
                 target: e.target,
             });
         },
-        cL: function (e, t) {
+        cL: function (e, l) {
             return {
-                caller: e.names[t.project_id],
+                caller: e.names[l.project_id],
                 target: e.name,
                 targetLive: e.live,
                 targetHasPreview: e.hasPreview,
-                callerHasPreview: !1 !== t.has_preview,
-                callerLiveOnVibeyard: !0 === t.live_on_vibeyard,
+                callerHasPreview: !1 !== l.has_preview,
+                callerLiveOnVibeyard: !0 === l.live_on_vibeyard,
             };
         },
-        cs: function (e, t) {
+        cs: function (e, l) {
             return {
                 caller: e.name,
-                target: e.names[t.project_id],
-                targetLive: t.live,
-                targetHasPreview: t.has_preview,
+                target: e.names[l.project_id],
+                targetLive: l.live,
+                targetHasPreview: l.has_preview,
                 callerHasPreview: e.hasPreview,
                 callerLiveOnVibeyard: !1,
             };
         },
-        ft: function (e, t) {
+        ft: function (e, l) {
             if (!e.targetHasPreview) return null;
-            let l = (e) => a.intl.string(u[e]);
+            let t = (e) => a.intl.string(u[e]);
             return e.callerHasPreview
-                ? a.intl.formatToPlainString(n.default.MZuPO3, { caller: e.caller, preview: l(i(t)), live: l(r(t)) })
-                : a.intl.formatToPlainString(n.default.Tt5ih9, { caller: e.caller, live: l(r(t)) });
+                ? a.intl.formatToPlainString(n.default.MZuPO3, { caller: e.caller, preview: t(r(l)), live: t(i(l)) })
+                : a.intl.formatToPlainString(n.default.Tt5ih9, { caller: e.caller, live: t(i(l)) });
         },
         sr: function (e) {
             return a.intl.formatToPlainString(n.default.rCqv8t, { caller: e.caller, target: e.target });
         },
         xP: function (e) {
-            let t = e?.trim() ?? "";
-            return "" === t ? null : t.charAt(0).toLocaleUpperCase() + t.slice(1);
+            let l = e?.trim() ?? "";
+            return "" === l ? null : l.charAt(0).toLocaleUpperCase() + l.slice(1);
         },
     },
 );

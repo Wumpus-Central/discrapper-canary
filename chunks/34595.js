@@ -3,15 +3,15 @@ var n = r(477900),
     l = r(582128),
     a = r(834730),
     i = r(289873),
-    s = r(285796),
-    o = r(666476),
+    o = r(285796),
+    s = r(666476),
     c = r(287111),
     u = r(922329),
     d = r(466280),
     f = r(258576),
     m = r(792996),
     p = r(153171);
-function h(e, t, r, n) {
+function g(e, t, r, n) {
     let l = (0, c.GU)(e, t).length,
         a = r.map((e) => {
             let t = (0, d.Ft)(e),
@@ -31,7 +31,7 @@ function h(e, t, r, n) {
                         },
                     };
                 case "fits": {
-                    let l = o.XB.has(t) ? URL.createObjectURL(e) : void 0;
+                    let l = s.XB.has(t) ? URL.createObjectURL(e) : void 0;
                     return { draft: { ...r, status: "uploading", previewUrl: l }, upload: () => n(e) };
                 }
             }
@@ -45,15 +45,15 @@ r.d(
         FM: function (e) {
             let { projectId: t, surface: r, onUploadFile: n } = e,
                 a = (0, c.G)(t, r),
-                i = l.useCallback((e) => h(t, r, e, n), [t, r, n]),
-                s = (0, d.sm)(i),
-                o = l.useCallback((e) => (0, c.XR)(t, r, e), [t, r]),
+                i = l.useCallback((e) => g(t, r, e, n), [t, r, n]),
+                o = (0, d.sm)(i),
+                s = l.useCallback((e) => (0, c.XR)(t, r, e), [t, r]),
                 u = l.useCallback(() => (0, c.lc)(t, r), [t, r]);
             return {
                 drafts: a,
                 addFiles: i,
-                pasteFiles: s,
-                removeDraft: o,
+                pasteFiles: o,
+                removeDraft: s,
                 settled: a.every((e) => "ready" === e.status),
                 takeRefs: u,
             };
@@ -80,11 +80,11 @@ r.d(
                         className: p.o1,
                         onClick: () => r(t.localId),
                         "aria-label": m.intl.string(f.default.Slam9g),
-                        children: (0, n.jsx)(s.CircleXIcon, { size: "xs", color: "currentColor" }),
+                        children: (0, n.jsx)(o.CircleXIcon, { size: "xs", color: "currentColor" }),
                     }),
                 ],
             });
         },
-        gn: h,
+        gn: g,
     },
 );

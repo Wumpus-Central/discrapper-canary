@@ -1,4 +1,4 @@
-o.exports = {
+n.exports = {
     $j: "quickBar_y2dW7E",
     DD: "title_y2dW7E",
     o1: "actions_y2dW7E",

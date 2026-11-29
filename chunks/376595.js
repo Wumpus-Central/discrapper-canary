@@ -1,8 +1,8 @@
-s(321073);
-var a = s(696016),
-    n = s(731854);
+n(321073);
+var i = n(696016),
+    l = n(731854);
 let r = { speakingUserIds: [], activeSoundboards: [] };
-s.d(
+n.d(
     t,
     {},
     {
@@ -17,17 +17,17 @@ s.d(
                     (this.activeSoundboards = new Map()),
                     (this.soundboardPlayCounts = new Map()));
                 let t = [...e].sort((e, t) => e.timestamp - t.timestamp),
-                    s = new Set(),
-                    n = new Set();
+                    n = new Set(),
+                    l = new Set();
                 for (let e of t) {
                     let t = e.signal;
-                    if (t.type === a.Gy.SPEAKING)
-                        s.has(t.userId) ||
-                            (s.add(t.userId), 0 === t.speakingFlags && this.userSpeakingStates.set(t.userId, !0));
-                    else if (t.type === a.Gy.SOUNDBOARD) {
+                    if (t.type === i.Gy.SPEAKING)
+                        n.has(t.userId) ||
+                            (n.add(t.userId), 0 === t.speakingFlags && this.userSpeakingStates.set(t.userId, !0));
+                    else if (t.type === i.Gy.SOUNDBOARD) {
                         let e = this.getSoundboardKey(t.soundboardId, t.userId);
-                        !n.has(e) &&
-                            (n.add(e),
+                        !l.has(e) &&
+                            (l.add(e),
                             t.playing ||
                                 (this.soundboardPlayCounts.set(e, 1),
                                 this.activeSoundboards.set(e, this.soundboardFromSignal(t))));
@@ -36,9 +36,9 @@ s.d(
                 for (let e of ((this.userSpeakingStates.size > 0 || this.activeSoundboards.size > 0) &&
                     this.appendSnapshot(0),
                 t))
-                    (e.signal.type === a.Gy.SPEAKING
+                    (e.signal.type === i.Gy.SPEAKING
                         ? this.processSpeakingEvent(e.signal)
-                        : e.signal.type === a.Gy.SOUNDBOARD && this.processSoundboardEvent(e.signal),
+                        : e.signal.type === i.Gy.SOUNDBOARD && this.processSoundboardEvent(e.signal),
                         this.appendSnapshot(e.timestamp));
             }
             static fromAttachmentTimeline(t) {
@@ -48,7 +48,7 @@ s.d(
                         .map((e) => ({
                             timestamp: e.timestamp_ms,
                             signal: {
-                                type: a.Gy.SPEAKING,
+                                type: i.Gy.SPEAKING,
                                 userId: e.speaking.user_id,
                                 speakingFlags: e.speaking.speaking_flags,
                             },
@@ -72,16 +72,16 @@ s.d(
                 };
             }
             processSpeakingEvent(e) {
-                this.userSpeakingStates.set(e.userId, (e.speakingFlags & n.ME.VOICE) === n.ME.VOICE);
+                this.userSpeakingStates.set(e.userId, (e.speakingFlags & l.ME.VOICE) === l.ME.VOICE);
             }
             processSoundboardEvent(e) {
                 let t = this.getSoundboardKey(e.soundboardId, e.userId),
-                    s = this.soundboardPlayCounts.get(t) ?? 0;
+                    n = this.soundboardPlayCounts.get(t) ?? 0;
                 if (e.playing)
-                    (this.soundboardPlayCounts.set(t, s + 1),
+                    (this.soundboardPlayCounts.set(t, n + 1),
                         this.activeSoundboards.set(t, this.soundboardFromSignal(e)));
                 else {
-                    let e = Math.max(0, s - 1);
+                    let e = Math.max(0, n - 1);
                     (this.soundboardPlayCounts.set(t, e), 0 === e && this.activeSoundboards.delete(t));
                 }
             }
@@ -89,11 +89,11 @@ s.d(
                 return {
                     speakingUserIds: Array.from(this.userSpeakingStates.entries())
                         .filter((e) => {
-                            let [t, s] = e;
-                            return s;
+                            let [t, n] = e;
+                            return n;
                         })
                         .map((e) => {
-                            let [t, s] = e;
+                            let [t, n] = e;
                             return t;
                         }),
                     activeSoundboards: Array.from(this.activeSoundboards.values()),
@@ -101,13 +101,13 @@ s.d(
             }
             getEventsAtTimestamp(e) {
                 let t = 0,
-                    s = this.timeline.length - 1,
-                    a = -1;
-                for (; t <= s;) {
-                    let n = Math.floor((t + s) / 2);
-                    this.timeline[n].timestamp <= e ? ((a = n), (t = n + 1)) : (s = n - 1);
+                    n = this.timeline.length - 1,
+                    i = -1;
+                for (; t <= n;) {
+                    let l = Math.floor((t + n) / 2);
+                    this.timeline[l].timestamp <= e ? ((i = l), (t = l + 1)) : (n = l - 1);
                 }
-                return -1 === a ? r : this.timeline[a].snapshot;
+                return -1 === i ? r : this.timeline[i].snapshot;
             }
         },
     },

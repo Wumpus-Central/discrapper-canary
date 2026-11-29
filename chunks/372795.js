@@ -3,7 +3,7 @@ var l = n(477900),
     i = n(598047),
     a = n(504054);
 let s = ["left", "middle", "right"];
-function u(e) {
+function o(e) {
     return !!e.altKey | (2 * !!e.ctrlKey) | (4 * !!e.metaKey) | (8 * !!e.shiftKey);
 }
 n.d(
@@ -14,7 +14,7 @@ n.d(
             let {
                     projectId: t,
                     sessionId: n,
-                    fps: o,
+                    fps: u,
                     interactive: c = !1,
                     paused: d = !1,
                     drawWidth: f,
@@ -47,7 +47,7 @@ n.d(
                 ),
                 w = window.devicePixelRatio > 0 ? window.devicePixelRatio : 1,
                 A = null == f ? 0 : Math.round(f * Math.min(w, 2)),
-                S = (0, a.KK)(t, n, { fps: o, onFrame: k, enabled: !d && y, width: A }),
+                S = (0, a.KK)(t, n, { fps: u, onFrame: k, enabled: !d && y, width: A }),
                 C = (0, a.AV)(t, n),
                 I = r.useRef(C);
             (r.useEffect(() => {
@@ -88,7 +88,7 @@ n.d(
                                     null != e &&
                                         (0, a.ZL)(t, n, { type: "input_mouse", eventType: "mouseMoved", ...e }));
                             }),
-                            (v.current = { ...e, modifiers: u(l) }));
+                            (v.current = { ...e, modifiers: o(l) }));
                         return;
                     }
                     let r = s[l.button];
@@ -102,7 +102,7 @@ n.d(
                             ...i,
                             button: r,
                             clickCount: l.detail > 0 ? l.detail : 1,
-                            modifiers: u(l),
+                            modifiers: o(l),
                         }));
                 };
             }
@@ -110,7 +110,7 @@ n.d(
                 return (l) => {
                     if (!c || "Escape" === l.key) return;
                     l.preventDefault();
-                    let r = l.getModifierState("AltGraph") ? -4 & u(l) : u(l);
+                    let r = l.getModifierState("AltGraph") ? -4 & o(l) : o(l);
                     ((0, a.ZL)(t, n, { type: "input_keyboard", eventType: e, key: l.key, code: l.code, modifiers: r }),
                         "keyDown" === e ? N.current.set(l.code, l.key) : N.current.delete(l.code));
                     let i = "Enter" === l.key ? "\r" : l.key;
@@ -143,7 +143,7 @@ n.d(
                             ...E(e),
                             deltaX: e.deltaX,
                             deltaY: e.deltaY,
-                            modifiers: u(e),
+                            modifiers: o(e),
                         });
                 },
                 onKeyDown: M("keyDown"),

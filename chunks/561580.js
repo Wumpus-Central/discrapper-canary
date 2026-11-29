@@ -1,4 +1,4 @@
-a.exports = {
+t.exports = {
     wP: "autoUpdates_1a2dfO",
     QI: "autoUpdatesLabel_1a2dfO",
     pq: "info_1a2dfO",

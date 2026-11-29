@@ -238,8 +238,8 @@ function eN(e) {
         {
             priceComponent: e8,
             extendedHeight: e7,
-            purchaseButtonText: e5,
-            shownPriceDetails: e6,
+            purchaseButtonText: e6,
+            shownPriceDetails: e5,
         } = (function (e) {
             let { sku: l, orbsGate: t, orbPriceAmount: n, promotion: i, reward: o, showOrbsOnly: s = !1 } = e,
                 c = (0, L.ou)({ sku: l }),
@@ -365,7 +365,7 @@ function eN(e) {
                       };
             }, [l, i, d, u, m, s, n, t, f, c, b]);
         })({ sku: eA, orbsGate: eX, orbPriceAmount: eV, promotion: eJ, reward: eQ, showOrbsOnly: u }),
-        e4 = 2 !== i && e$ ? e6 : ej,
+        e4 = 2 !== i && e$ ? e5 : ej,
         le = a.useCallback((e) => {
             eU(e);
         }, []),
@@ -701,12 +701,12 @@ function eN(e) {
                             variant: "primary",
                             onMouseDown: ld,
                             onClick: lC,
-                            text: e5,
+                            text: e6,
                             minWidth: 0,
                             fullWidth: !0,
                             tabIndex: ey,
                         }),
-            [eT, lv, eX, lg, lC, ld, eV, e5, ey],
+            [eT, lv, eX, lg, lC, ld, eV, e6, ey],
         );
     if (null == eA) return null;
     let lE = e8;

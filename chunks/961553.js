@@ -1,14 +1,14 @@
 var e = l(582128),
-    r = l(233470),
-    u = l(535466);
+    u = l(233470),
+    r = l(535466);
 l.d(
     n,
     {},
     {
         A: function (t) {
-            let n = (0, u.Ay)(t);
+            let n = (0, r.Ay)(t);
             e.useEffect(() => {
-                (0, r._b)(t).catch(() => {});
+                (0, u._b)(t).catch(() => {});
             }, [t]);
             let [l, a] = e.useState(null),
                 [i, s] = e.useState(null),

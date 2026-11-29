@@ -125,8 +125,8 @@ function J(e) {
             timelineIndicatorConfig: e4,
             scrubPreviewVttUrl: e8,
             scrubPreviewImageUrl: e9,
-            loadingSpinnerPosition: e3 = "top-left",
-            crossOrigin: e7 = "anonymous",
+            loadingSpinnerPosition: e7 = "top-left",
+            crossOrigin: e3 = "anonymous",
             withVideoHalo: e5 = !1,
             objectFit: te = "contain",
             minWidth: tt = 240,
@@ -172,10 +172,10 @@ function J(e) {
         [t0, t1] = l.useState(eg),
         [t2, t6] = l.useState(!1),
         [t4, t8] = l.useState(!1),
-        [t9, t3] = l.useState(!1),
-        t7 = eY && t4 && !t2,
+        [t9, t7] = l.useState(!1),
+        t3 = eY && t4 && !t2,
         t5 = eY && t9 && !t2,
-        ne = e6 || t7,
+        ne = e6 || t3,
         nt = (function () {
             let [e, t] = l.useState(() => window.matchMedia?.(O)?.matches ?? !1);
             return (
@@ -376,7 +376,7 @@ function J(e) {
                 }, [g, n, e]),
                 { isHlsActive: g, hlsRef: o, hls: s }
             );
-        })(ny, { src: tu, initialTimeSec: el, onError: nP, onHlsInstance: ej, crossOrigin: e7 }),
+        })(ny, { src: tu, initialTimeSec: el, onError: nP, onHlsInstance: ej, crossOrigin: e3 }),
         { isReady: nR } = (0, N.A)({ videoRef: ny, hls: nA, contentMetadata: tr, isHls: nN }),
         nL = tl && !nR && !nN,
         [nT, nk] = l.useState(null),
@@ -449,7 +449,7 @@ function J(e) {
     let n4 = t2 ? n1 >= 1 : ne,
         n8 = t2 ? n1 >= 2 : eG || n$,
         n9 = nX || (t2 && n1 >= 3),
-        n3 = (0, y.A)((e) => {
+        n7 = (0, y.A)((e) => {
             let t = e.contentRect.width;
             if (!(t <= 0)) {
                 if (t2) {
@@ -457,11 +457,11 @@ function J(e) {
                     null != e && (0, C._U)(e) && nJ(t);
                     return;
                 }
-                ((n_.current = t), t8(t < 400), eY && t3(t < 240), nW());
+                ((n_.current = t), t8(t < 400), eY && t7(t < 240), nW());
             }
         }),
-        n7 = eV || eX || eY || t2;
-    (0, b.g)(nm, n3, [], { enabled: n7, fireOnMount: n7 });
+        n3 = eV || eX || eY || t2;
+    (0, b.g)(nm, n7, [], { enabled: n3, fireOnMount: n3 });
     let n5 = nG.timelineVerticalPaddingPx;
     (0, E.u5)(() => {
         nh.current && (nh.current = !1);
@@ -859,7 +859,7 @@ function J(e) {
                 return nP(d.SB.STALLED);
             },
             onClick: rP,
-            crossOrigin: e7 ?? void 0,
+            crossOrigin: e3 ?? void 0,
             src: nN || nL ? null : (tu ?? null),
             onSourceError: function () {
                 return nP(d.SB.SOURCE_ERROR);
@@ -994,7 +994,7 @@ function J(e) {
                                 tp === d.Q6.PLAYING &&
                                 null != tu &&
                                 (0, r.jsx)("span", {
-                                    className: i()(z.S, { [z.F]: "center" === e3 }),
+                                    className: i()(z.S, { [z.F]: "center" === e7 }),
                                     "data-testid": "discord-web-video-player-loading-spinner",
                                     children: (0, r.jsx)(h.y, { type: h.y.Type.WANDERING_CUBES }),
                                 }),

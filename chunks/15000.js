@@ -1,4 +1,4 @@
-n.d(t, { A: () => w });
+n.d(t, { A: () => D });
 var i = n(477900),
     l = n(582128),
     r = n(613412),
@@ -14,10 +14,10 @@ var i = n(477900),
     h = n(80556),
     g = n(557722),
     A = n(413599),
-    C = n(870570),
-    E = n(446868),
-    x = n(503698),
-    v = n.n(x),
+    E = n(870570),
+    C = n(446868),
+    v = n(503698),
+    x = n.n(v),
     _ = n(607399),
     b = n(821609),
     y = n(331322),
@@ -37,7 +37,7 @@ class P extends l.PureComponent {
             children: e.map((e) =>
                 e === j.Fz7.CAPTCHA
                     ? (0, i.jsx)(I.A, { onVerify: l, theme: n }, t)
-                    : (0, i.jsx)(b.$, { onClick: () => this.handleClick(e), text: E.A.getButtonTitle(e) }, e),
+                    : (0, i.jsx)(b.$, { onClick: () => this.handleClick(e), text: C.A.getButtonTitle(e) }, e),
             ),
         });
     }
@@ -52,7 +52,7 @@ class P extends l.PureComponent {
                 (0, i.jsxs)(y.B, {
                     gap: 16,
                     fullWidth: !1,
-                    className: v()(O.kL, { [O.Fr]: _.Fr }),
+                    className: x()(O.kL, { [O.Fr]: _.Fr }),
                     align: "center",
                     direction: "vertical",
                     justify: "center",
@@ -114,7 +114,7 @@ class P extends l.PureComponent {
                                     className: O.qr,
                                     children: R.intl.format(R.t.WL51ZR, { supportURL: N.A.getSubmitRequestURL() }),
                                 }),
-                                (0, i.jsx)("div", { className: v()(O.qr, O.mf), children: "\u2022" }),
+                                (0, i.jsx)("div", { className: x()(O.qr, O.mf), children: "\u2022" }),
                                 (0, i.jsx)(S.E, {
                                     variant: "body-sm/semibold",
                                     className: O.qr,
@@ -134,11 +134,11 @@ class P extends l.PureComponent {
 }
 var k = n(87404),
     L = n(53516);
-function w() {
-    let { action: e, theme: t } = (0, a.cf)([C.A, A.A], () => ({ action: C.A.getAction(), theme: A.A.theme })),
-        x = E.A.getVerificationTypes(e),
-        [v, _] = l.useState(0),
-        b = (0, m.Ay)(x);
+function D() {
+    let { action: e, theme: t } = (0, a.cf)([E.A, A.A], () => ({ action: E.A.getAction(), theme: A.A.theme })),
+        v = C.A.getVerificationTypes(e),
+        [x, _] = l.useState(0),
+        b = (0, m.Ay)(v);
     function y() {
         ((0, d.Cw)(),
             (0, o.mM)(
@@ -156,10 +156,10 @@ function w() {
             {
                 type: r.ImpressionTypes.MODAL,
                 name: r.ImpressionNames.USER_ACTION_REQUIRED,
-                properties: { verification_type: x[0], verification_types: x },
+                properties: { verification_type: v[0], verification_types: v },
             },
             {},
-            [x.toString()],
+            [v.toString()],
         ),
         l.useEffect(
             () => (
@@ -172,7 +172,7 @@ function w() {
         ),
         l.useEffect(() => {
             b?.[0] === j.Fz7.PHONE &&
-                x?.[0] === j.Fz7.EMAIL &&
+                v?.[0] === j.Fz7.EMAIL &&
                 (0, o.mM)(
                     async () => {
                         let { Alert: e } = await Promise.all([n.e(844331), n.e(542369)]).then(n.bind(n, 291064));
@@ -186,10 +186,10 @@ function w() {
                     },
                     { modalKey: k.Pr, Layer: h.Ay, onCloseCallback: y },
                 );
-        }, [x, b]),
+        }, [v, b]),
         (0, i.jsx)(P, {
-            types: x,
-            captchaKey: v,
+            types: v,
+            captchaKey: x,
             onCaptchaVerify: function (e) {
                 s.Bo.post({
                     url: j.Rsh.CAPTCHA,

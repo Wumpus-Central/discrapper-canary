@@ -1,23 +1,23 @@
-var n = l(477900);
-l(582128);
-var a = l(514042),
-    r = l(666476),
-    i = l(490707);
+var n = t(477900);
+t(582128);
+var a = t(514042),
+    r = t(666476),
+    i = t(490707);
 function s(e) {
-    let { projectId: t, attachmentId: l, className: r } = e,
-        { src: s, gone: u, handleError: o } = (0, i._)(t, l);
+    let { projectId: l, attachmentId: t, className: r } = e,
+        { src: s, gone: u, handleError: o } = (0, i._)(l, t);
     return null == s || u
         ? (0, n.jsx)(a.FileIcon, { size: "xs", color: "currentColor", className: r })
         : (0, n.jsx)("img", { src: s, alt: "", className: r, onError: o });
 }
-l.d(
-    t,
+t.d(
+    l,
     {},
     {
         A: function (e) {
-            let { projectId: t, file: l, className: i } = e;
-            return null != t && null != l && r.XB.has(l.content_type)
-                ? (0, n.jsx)(s, { projectId: t, attachmentId: l.id, className: i })
+            let { projectId: l, file: t, className: i } = e;
+            return null != l && null != t && r.XB.has(t.content_type)
+                ? (0, n.jsx)(s, { projectId: l, attachmentId: t.id, className: i })
                 : (0, n.jsx)(a.FileIcon, { size: "xs", color: "currentColor", className: i });
         },
     },

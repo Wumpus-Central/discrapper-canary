@@ -15,10 +15,10 @@ function s(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "span";
     return `${e} ${t}${1 === e ? "" : "s"}`;
 }
-function u(e) {
+function o(e) {
     return a(e.count > 1 ? e.totalMs : e.end - e.start);
 }
-let o = ["Arguments", "Result", "Usage", "Details"];
+let u = ["Arguments", "Result", "Usage", "Details"];
 function c(e, t) {
     return { label: e, value: t, block: t.length > 80 || t.includes("\n") };
 }
@@ -72,14 +72,14 @@ n.d(
         },
         Zy: a,
         n2: function (e) {
-            return e.marker ? `at ${a(e.start)}` : u(e);
+            return e.marker ? `at ${a(e.start)}` : o(e);
         },
         oX: function (e) {
             return s(e.count, "smaller span");
         },
         qL: function (e) {
             let t = [c("Start", `+${a(e.start)}`)];
-            (e.marker || t.push(c("Duration", u(e))),
+            (e.marker || t.push(c("Duration", o(e))),
                 e.count > 1
                     ? t.push(
                           c("Calls", String(e.count)),
@@ -113,7 +113,7 @@ n.d(
             }
             return [
                 { title: null, rows: t },
-                ...o.flatMap((e) => {
+                ...u.flatMap((e) => {
                     let t = r.get(e);
                     return null == t ? [] : [{ title: e, rows: t }];
                 }),

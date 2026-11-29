@@ -2694,7 +2694,7 @@ class e4 extends u.G {
             },
             { no: 2, name: "page_id", kind: "scalar", T: 13 },
             { no: 3, name: "revision", kind: "scalar", T: 13 },
-            { no: 4, name: "progress", kind: "message", T: () => e5 },
+            { no: 4, name: "progress", kind: "message", T: () => e9 },
             { no: 5, name: "questions", kind: "message", oneof: "content", T: () => nn },
             { no: 6, name: "conjoint", kind: "message", oneof: "content", T: () => nx },
             { no: 7, name: "maxdiff", kind: "message", oneof: "content", T: () => nN },
@@ -2735,7 +2735,7 @@ class e4 extends u.G {
                     r.revision = e.uint32();
                     break;
                 case 4:
-                    r.progress = e5.internalBinaryRead(e, e.uint32(), t, r.progress);
+                    r.progress = e9.internalBinaryRead(e, e.uint32(), t, r.progress);
                     break;
                 case 5:
                     r.content = {
@@ -2778,7 +2778,7 @@ class e4 extends u.G {
         (0 !== e.status && n.tag(1, l.O0.Varint).int32(e.status),
             0 !== e.pageId && n.tag(2, l.O0.Varint).uint32(e.pageId),
             0 !== e.revision && n.tag(3, l.O0.Varint).uint32(e.revision),
-            e.progress && e5.internalBinaryWrite(e.progress, n.tag(4, l.O0.LengthDelimited).fork(), t).join(),
+            e.progress && e9.internalBinaryWrite(e.progress, n.tag(4, l.O0.LengthDelimited).fork(), t).join(),
             "questions" === e.content.oneofKind &&
                 nn.internalBinaryWrite(e.content.questions, n.tag(5, l.O0.LengthDelimited).fork(), t).join(),
             "conjoint" === e.content.oneofKind &&
@@ -2795,7 +2795,7 @@ class e4 extends u.G {
     }
 }
 let e8 = new e4();
-class e9 extends u.G {
+class e5 extends u.G {
     constructor() {
         super("discord_protos.discord_surveys.v1.Progress", [
             { no: 1, name: "page_index", kind: "scalar", T: 13 },
@@ -2839,7 +2839,7 @@ class e9 extends u.G {
         return (!1 !== i && (!0 == i ? l.f$.onWrite : i)(this.typeName, e, n), n);
     }
 }
-let e5 = new e9();
+let e9 = new e5();
 class e6 extends u.G {
     constructor() {
         super("discord_protos.discord_surveys.v1.SubmitError", [

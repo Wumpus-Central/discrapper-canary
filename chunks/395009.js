@@ -1,54 +1,54 @@
-n.d(e, { A: () => g });
+n.d(e, { A: () => p });
 var t = n(477900);
 n(582128);
 var a = n(782134),
-    r = n(323384),
-    u = n(503698),
-    i = n.n(u),
+    i = n(323384),
+    r = n(503698),
+    u = n.n(r),
     s = n(821609),
-    o = n(104299),
-    c = n(710995);
+    c = n(104299),
+    o = n(710995);
 function d(l) {
     let {
             application: e,
             label: n,
             icon: a,
-            loading: r = !1,
-            onAction: u,
+            loading: i = !1,
+            onAction: r,
             revealActionOnHover: d = !1,
             className: f,
-            children: p,
+            children: g,
         } = l,
-        g = e.getCoverImageURL(864),
+        p = e.getCoverImageURL(864),
         y = e.getIconURL(128);
     return (0, t.jsxs)("div", {
-        className: i()(c.Gt, f, { [c.fD]: d && null != g && !r }),
+        className: u()(o.Gt, f, { [o.fD]: d && null != p && !i }),
         children: [
-            null != g
-                ? (0, t.jsx)("img", { alt: "", src: g, className: c.Iv })
+            null != p
+                ? (0, t.jsx)("img", { alt: "", src: p, className: o.Iv })
                 : null != y
-                  ? (0, t.jsx)("img", { alt: "", src: y, className: c.Kk })
-                  : (0, t.jsx)(o.A, { applicationId: e.id, name: e.name, glyphSize: 32, className: c.Kk }),
+                  ? (0, t.jsx)("img", { alt: "", src: y, className: o.Kk })
+                  : (0, t.jsx)(c.A, { applicationId: e.id, name: e.name, glyphSize: 32, className: o.Kk }),
             (0, t.jsx)("div", {
-                className: c.XI,
-                children: (0, t.jsx)(s.$, { variant: "overlay-primary", icon: a, text: n, loading: r, onClick: u }),
+                className: o.XI,
+                children: (0, t.jsx)(s.$, { variant: "overlay-primary", icon: a, text: n, loading: i, onClick: r }),
             }),
-            p,
+            g,
         ],
     });
 }
 var f = n(258576),
-    p = n(792996);
-function g(l) {
-    let { application: e, type: n, launching: u, onAction: i, ...s } = l;
+    g = n(792996);
+function p(l) {
+    let { application: e, type: n, launching: r, onAction: u, ...s } = l;
     return "launch" === n
         ? (0, t.jsx)(d, {
               application: e,
-              label: p.intl.string(f.default["1cF7L4"]),
+              label: g.intl.string(f.default["1cF7L4"]),
               icon: a.PlayIcon,
-              loading: u,
-              onAction: i,
+              loading: r,
+              onAction: u,
               ...s,
           })
-        : (0, t.jsx)(d, { application: e, label: p.intl.string(p.t["3xjX0U"]), icon: r.AppsIcon, onAction: i, ...s });
+        : (0, t.jsx)(d, { application: e, label: g.intl.string(g.t["3xjX0U"]), icon: i.AppsIcon, onAction: u, ...s });
 }
