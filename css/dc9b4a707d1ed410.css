@@ -1,3 +1,87 @@
+.emptyState_9a_heU {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    inset: 0;
+    justify-content: center;
+    padding: var(--space-16);
+    pointer-events: none;
+    position: absolute;
+    text-align: center
+}
+
+.frame_HsOb2X {
+    --custom-conjure-app-icon-tile-size: var(--custom-conjure-project-icon-size);
+    border-radius: calc(var(--custom-conjure-project-icon-size)/4);
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    height: var(--custom-conjure-project-icon-size);
+    outline: 1px solid var(--border-subtle);
+    outline-offset: -1px;
+    width: var(--custom-conjure-project-icon-size)
+}
+
+.header_HsOb2X {
+    --custom-conjure-project-icon-size: var(--space-20)
+}
+
+.title_HsOb2X {
+    --custom-conjure-project-icon-size: var(--space-24)
+}
+
+.sidebar_HsOb2X {
+    --custom-conjure-project-icon-size: var(--space-32)
+}
+
+.card_HsOb2X {
+    --custom-conjure-project-icon-size: var(--space-40)
+}
+
+.list_HsOb2X {
+    --custom-conjure-project-icon-size: calc(var(--space-40) + var(--space-4))
+}
+
+.dialog_HsOb2X {
+    --custom-conjure-project-icon-size: var(--space-48)
+}
+
+.image_HsOb2X {
+    -o-object-fit: cover;
+    object-fit: cover
+}
+
+.badge_bUsGtA {
+    align-items: center;
+    border-radius: 50%;
+    bottom: calc(var(--space-4)*-1);
+    display: flex;
+    height: calc(var(--space-16) + 2px);
+    inset-inline-end: calc(var(--space-6)*-1);
+    justify-content: center;
+    position: absolute;
+    width: calc(var(--space-16) + 2px)
+}
+
+.iconCutout_bUsGtA {
+    -webkit-mask-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 5px), transparent 9px, #000 9.5px);
+    mask-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 5px), transparent 9px, #000 9.5px)
+}
+
+.iconCutout_bUsGtA:dir(rtl) {
+    -webkit-mask-image: radial-gradient(circle at 3px calc(100% - 5px), transparent 9px, #000 9.5px);
+    mask-image: radial-gradient(circle at 3px calc(100% - 5px), transparent 9px, #000 9.5px)
+}
+
+.spinner_bUsGtA {
+    height: var(--space-12);
+    width: var(--space-12)
+}
+
+.spinnerPath_bUsGtA {
+    stroke: var(--icon-strong)
+}
+
 .connector_M6YrsX {
     flex: none;
     height: var(--space-12);
@@ -690,6 +774,63 @@
     min-block-size: calc(var(--space-32) + var(--space-8))
 }
 
+.tab_grK-Uf {
+    padding-top: var(--space-12)
+}
+
+.sectionTitle_grK-Uf {
+    margin: 0
+}
+
+.link_grK-Uf {
+    background: var(--background-mod-subtle);
+    border-radius: var(--radius-md);
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-12)
+}
+
+.link_grK-Uf,
+.row_grK-Uf {
+    display: flex
+}
+
+.row_grK-Uf {
+    align-items: center;
+    gap: var(--space-12);
+    min-height: var(--space-32)
+}
+
+.name_grK-Uf {
+    flex: 1;
+    min-width: 0
+}
+
+.trigger_grK-Uf {
+    align-items: center;
+    display: inline-flex
+}
+
+.details_grK-Uf {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    min-width: 0;
+    padding-inline-start: calc(var(--space-20) + var(--space-8))
+}
+
+.settings_grK-Uf {
+    align-items: center;
+    display: grid;
+    gap: var(--space-8) var(--space-12);
+    grid-template-columns: minmax(0, 1fr) calc(var(--space-160) + var(--space-16))
+}
+
+.select_grK-Uf,
+.settingLabel_grK-Uf {
+    min-width: 0
+}
+
 .card_IL4opx {
     background: var(--background-surface-high);
     border: 1px solid var(--border-subtle);
@@ -744,6 +885,47 @@
 
 .lit_IL4opx {
     color: var(--icon-brand)
+}
+
+.autoUpdates_1a2dfO {
+    gap: var(--space-16);
+    justify-content: space-between
+}
+
+.autoUpdates_1a2dfO,
+.autoUpdatesLabel_1a2dfO {
+    align-items: center;
+    display: flex
+}
+
+.autoUpdatesLabel_1a2dfO {
+    gap: var(--space-4);
+    min-width: 0
+}
+
+.info_1a2dfO {
+    border-radius: var(--radius-round);
+    color: var(--icon-muted);
+    display: inline-flex
+}
+
+.autoUpdatesSwitch_1a2dfO {
+    flex-shrink: 0
+}
+
+.source_1a2dfO {
+    white-space: nowrap
+}
+
+.sourceName_1a2dfO {
+    overflow-wrap: anywhere;
+    white-space: normal
+}
+
+.sourceIcon_1a2dfO {
+    display: inline-flex;
+    margin-inline-end: var(--space-4);
+    vertical-align: text-bottom
 }
 
 .bar_1jSuCY {
@@ -999,4 +1181,95 @@
     padding: 0
 }
 
-/*# sourceMappingURL=6b0b92083bb78a09.css.map*/
+.wrapper_QQRrAh {
+    align-items: stretch;
+    background-color: var(--background-base-low);
+    border: 1px solid var(--border-normal);
+    border-radius: var(--radius-md);
+    box-sizing: border-box;
+    display: grid;
+    flex: 0 0 auto;
+    grid-template-columns: 1fr auto;
+    height: 20px;
+    justify-content: center;
+    overflow: hidden
+}
+
+.total_QQRrAh,
+.users_QQRrAh {
+    display: block;
+    text-align: center
+}
+
+.users_QQRrAh {
+    align-items: center;
+    background-color: var(--background-base-low);
+    box-sizing: border-box;
+    display: flex;
+    font-variant-numeric: tabular-nums;
+    padding: 0 var(--space-4);
+    width: 28px
+}
+
+.users_QQRrAh.video_QQRrAh {
+    width: 48px
+}
+
+.users_QQRrAh.video_QQRrAh.extraLong_QQRrAh {
+    width: 56px
+}
+
+.users_QQRrAh.extraLong_QQRrAh {
+    width: auto
+}
+
+.total_QQRrAh {
+    align-items: center;
+    background-color: var(--background-mod-strong);
+    box-sizing: border-box;
+    display: flex;
+    font-variant-numeric: tabular-nums;
+    padding-block: 0;
+    padding-inline: 2px 4px;
+    position: relative;
+    width: 20px
+}
+
+.total_QQRrAh.extraLong_QQRrAh {
+    width: auto
+}
+
+.total_QQRrAh:after {
+    border-bottom: 0 solid transparent;
+    border-inline-end: 6px solid transparent;
+    border-inline-end-color: var(--background-mod-strong);
+    border-top: 20px solid transparent;
+    content: "";
+    height: 0;
+    inset-inline-start: -6px;
+    position: absolute;
+    top: 0;
+    width: 0
+}
+
+.videoIcon_QQRrAh {
+    height: 16px;
+    margin-inline-end: 4px;
+    width: 16px
+}
+
+.popoutHeaderContainer_QQRrAh .users_QQRrAh {
+    background-color: var(--background-mod-strong)
+}
+
+.iconBase_iclnS3 {
+    cursor: pointer;
+    line-height: 0;
+    position: relative
+}
+
+.mentionsBadge_iclnS3 {
+    pointer-events: none
+}
+
+/*# sourceMappingURL=dc9b4a707d1ed410.css.map*/
