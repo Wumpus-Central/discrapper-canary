@@ -1,16 +1,16 @@
 var i = n(841873);
-e.exports = n.v(t, "8599eb7f9c67e2c1.module.wasm", {
+e.exports = n.v(t, "ddd901461036b6e0.module.wasm", {
     "./libdiscore_wasm_bg.js": {
         __wbindgen_string_new: i.yc,
         __wbindgen_number_new: i.N8,
         __wbg_warn_2159aed0435b2f46: i.CI,
         __wbindgen_is_undefined: i.vU,
         __wbindgen_is_string: i.Gu,
-        __wbindgen_error_new: i.Rj,
         __wbindgen_string_get: i.qN,
-        __wbindgen_is_null: i.QR,
         __wbindgen_is_object: i.qv,
         __wbindgen_in: i.zE,
+        __wbindgen_error_new: i.Rj,
+        __wbindgen_is_null: i.QR,
         __wbg_set_3f1d0b984ed272ed: i.NJ,
         __wbindgen_jsval_loose_eq: i.U8,
         __wbindgen_boolean_get: i.eF,
@@ -111,9 +111,9 @@ e.exports = n.v(t, "8599eb7f9c67e2c1.module.wasm", {
         __wbindgen_memory: i.Py,
         __wbindgen_throw: i.Qn,
         __wbindgen_debug_string: i.rl,
-        __wbindgen_closure_wrapper1676: i.Zb,
-        __wbindgen_closure_wrapper1743: i.gZ,
-        __wbindgen_closure_wrapper2570: i.Lw,
+        __wbindgen_closure_wrapper1675: i.Sz,
+        __wbindgen_closure_wrapper1742: i.$k,
+        __wbindgen_closure_wrapper2569: i.n7,
         __wbindgen_init_externref_table: i.bL,
     },
 });
