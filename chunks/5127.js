@@ -22,6 +22,5 @@ _.exports = {
     hv: "groupName__xoAVS",
     XJ: "groupActivity__xoAVS",
     mK: "subsection__xoAVS",
-    E8: "listState__xoAVS",
     WD: "listEmpty__xoAVS",
 };

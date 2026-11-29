@@ -1,0 +1,294 @@
+.containerDefault_yOdhm_,
+.containerDragAfter_yOdhm_,
+.containerDragBefore_yOdhm_,
+.containerUserOver_yOdhm_ {
+    padding-top: var(--custom-category-channel-space-before-category);
+    position: relative
+}
+
+.containerDefault_yOdhm_:active,
+.containerDragAfter_yOdhm_:active,
+.containerDragBefore_yOdhm_:active,
+.containerUserOver_yOdhm_:active {
+    transform: translateZ(0)
+}
+
+.containerDragAfter_yOdhm_:before,
+.containerDragBefore_yOdhm_:before {
+    background-color: var(--green-360);
+    border-radius: 2px;
+    box-shadow: 0 0 3px var(--opacity-black-40);
+    content: "";
+    height: 4px;
+    inset-inline: 8px 0;
+    position: absolute;
+    z-index: 1
+}
+
+.containerDragBefore_yOdhm_:before {
+    top: -2px
+}
+
+.containerDragAfter_yOdhm_:before {
+    bottom: -2px
+}
+
+.containerUserOver_yOdhm_:after {
+    background-color: hsl(var(--green-360-hsl)/.1);
+    border: 2px solid hsl(var(--green-360-hsl)/.5);
+    border-radius: 4px;
+    box-sizing: border-box;
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 8px 0;
+    bottom: 0;
+    z-index: 1
+}
+
+.disableClick_yOdhm_ {
+    pointer-events: none
+}
+
+.fullNotice_yOdhm_ {
+    display: inline-flex;
+    flex-shrink: 0
+}
+
+.addButton_yOdhm_ {
+    display: none;
+    height: 16px;
+    width: 16px
+}
+
+.enlarge-target-size .addButton_yOdhm_ {
+    box-sizing: border-box;
+    height: 24px;
+    padding: var(--space-4);
+    width: 24px
+}
+
+.addButton_yOdhm_.forceVisible_yOdhm_ {
+    display: block
+}
+
+.iconVisibility_yOdhm_:hover .addButton_yOdhm_ {
+    display: block
+}
+
+.addButton_yOdhm_:focus,
+.addButton_yOdhm_:focus-within {
+    display: block;
+    position: relative
+}
+
+.addButtonIcon_yOdhm_:hover {
+    color: var(--interactive-text-hover)
+}
+
+.addButtonIcon_yOdhm_:active {
+    color: var(--interactive-text-active);
+    transform: translateY(.5px)
+}
+
+.wrapperCommon_yOdhm_ {
+    box-sizing: border-box;
+    color: var(--channels-default);
+    cursor: default;
+    height: 24px;
+    justify-content: space-between;
+    padding-inline: var(--space-md) calc(var(--space-md) - var(--space-xs));
+    position: relative
+}
+
+.wrapperCommon_yOdhm_,
+.wrapperCommon_yOdhm_ .mainContent_yOdhm_ {
+    align-items: center;
+    display: flex;
+    flex-direction: row
+}
+
+.wrapperCommon_yOdhm_ .mainContent_yOdhm_ {
+    gap: 4px;
+    height: 100%
+}
+
+.wrapperCommon_yOdhm_ .mainContent_yOdhm_:before {
+    display: none
+}
+
+.wrapperCommon_yOdhm_ .mainContent_yOdhm_ .name_yOdhm_ {
+    flex: unset;
+    min-width: 0
+}
+
+.wrapperCommon_yOdhm_ .icon_yOdhm_ {
+    flex-shrink: 0;
+    inset-inline-start: unset;
+    position: relative;
+    top: unset
+}
+
+.wrapper_yOdhm_ {}
+
+.enlarge-target-size .wrapper_yOdhm_ {
+    padding-inline: var(--space-md) calc(var(--space-md) - var(--space-xs) - var(--space-4))
+}
+
+.wrapperStatic_yOdhm_ {}
+
+.clickable_yOdhm_ {
+    cursor: pointer
+}
+
+.children_yOdhm_ {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: center
+}
+
+.children_yOdhm_:empty {
+    display: none
+}
+
+.mainContent_yOdhm_ {
+    flex: 1 1 auto;
+    overflow: hidden
+}
+
+.mainContent_yOdhm_:before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    bottom: 0
+}
+
+.icon_yOdhm_ {
+    height: 12px;
+    inset-inline-start: 2px;
+    position: absolute;
+    top: 6px;
+    transition: transform .1s linear;
+    width: 12px
+}
+
+.collapsed_yOdhm_ .icon_yOdhm_ {
+    --custom-icon-collapse-rotate: -90deg;
+    transform: rotate(var(--custom-icon-collapse-rotate))
+}
+
+.wrapper_yOdhm_.muted_yOdhm_,
+.wrapper_yOdhm_.muted_yOdhm_ .name_yOdhm_ {
+    color: var(--text-muted)
+}
+
+.wrapper_yOdhm_.muted_yOdhm_ .icon_yOdhm_,
+.wrapper_yOdhm_.muted_yOdhm_ .name_yOdhm_ {
+    opacity: .5
+}
+
+.wrapper_yOdhm_.muted_yOdhm_:hover .icon_yOdhm_,
+.wrapper_yOdhm_.muted_yOdhm_:hover .name_yOdhm_,
+.wrapper_yOdhm_:hover .icon_yOdhm_,
+.wrapper_yOdhm_:hover .name_yOdhm_ {
+    color: var(--interactive-text-hover)
+}
+
+.dismissWrapper_yOdhm_ {
+    z-index: 2
+}
+
+.dismissButton_yOdhm_ {
+    cursor: pointer;
+    opacity: .8;
+    z-index: 2
+}
+
+.dismissButton_yOdhm_:hover {
+    opacity: 1
+}
+
+.dismiss_yOdhm_ {
+    height: 16px;
+    width: 16px
+}
+
+.voiceChannelsButton_yOdhm_ {
+    align-items: center;
+    border: 2px solid var(--border-subtle);
+    border-radius: 8px;
+    color: var(--interactive-text-active);
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 8px;
+    margin-inline: 16px 8px;
+    padding: 7px 8px
+}
+
+.voiceChannelsButton_yOdhm_:hover {
+    background: var(--background-mod-normal)
+}
+
+.voiceChannelsToggleIcon_yOdhm_ {
+    margin-inline-end: 8px
+}
+
+.refreshVoiceChannelsButton_yOdhm_ {
+    margin-inline-start: var(--space-md);
+    margin-bottom: var(--space-xxs);
+    margin-top: var(--space-xxs);
+    width: calc(100% - var(--space-md) - var(--space-8))
+}
+
+.refreshVoiceChannelsButtonInner_yOdhm_ {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.enable-forced-colors .icon_yOdhm_,
+.enable-forced-colors .name_yOdhm_ {
+    color: ButtonText !important;
+    forced-color-adjust: none
+}
+
+.enable-forced-colors .addButtonIcon_yOdhm_ {
+    background-color: ButtonFace;
+    border: 1px solid ButtonFace
+}
+
+.enable-forced-colors .addButtonIcon_yOdhm_:hover {
+    border-color: ButtonText
+}
+
+.enable-forced-colors .wrapper_yOdhm_ {
+    background-color: ButtonFace;
+    border-bottom: 1px solid ButtonFace
+}
+
+.enable-forced-colors .wrapper_yOdhm_:hover {
+    border-color: ButtonText
+}
+
+.enable-forced-colors .wrapper_yOdhm_.muted_yOdhm_ {
+    opacity: .4
+}
+
+.enable-forced-colors .wrapper_yOdhm_.muted_yOdhm_:focus,
+.enable-forced-colors .wrapper_yOdhm_.muted_yOdhm_:hover {
+    opacity: 1
+}
+
+.enable-forced-colors .containerDragAfter_yOdhm_:before,
+.enable-forced-colors .containerDragBefore_yOdhm_:before,
+.enable-forced-colors .containerUserOver_yOdhm_:after {
+    background-color: Highlight;
+    outline: 1px solid Canvas
+}
+
+/*# sourceMappingURL=e267dbba25b815f5.css.map*/

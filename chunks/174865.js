@@ -7,7 +7,7 @@ i.d(
             return {
                 projectId: l.id,
                 projectName: l.name,
-                guildId: n,
+                guildId: n ?? void 0,
                 projectGuildId: l.guild_id,
                 isOwner: (0, t.PV)(l),
                 canRemix: (0, t.H_)(l),

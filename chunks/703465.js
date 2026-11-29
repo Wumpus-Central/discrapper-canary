@@ -1,9 +1,9 @@
 s.r(t);
-var r = s(477900),
-    c = s(582128),
+var c = s(477900),
+    r = s(582128),
     u = s(806163),
-    n = s(855986),
-    l = s(534514),
+    l = s(855986),
+    n = s(534514),
     a = s(289873),
     d = s(976860),
     i = s(200789),
@@ -18,42 +18,42 @@ var r = s(477900),
     E = s(313537),
     G = s(465080),
     b = s(390924),
-    v = s(425853),
-    x = s(258576),
-    P = s(792996),
+    x = s(425853),
+    P = s(258576),
+    v = s(792996),
     y = s(892715);
 function m(e) {
     let { guildId: t, projectId: s } = e,
-        { project: b, settled: v } = (0, k.A)(s),
-        m = (0, n.bG)([A.Ay], () => "success" === A.Ay.getGuildProjectsFetchState(t) && (0, g.GG)(s), [t, s]),
+        { project: b, settled: x } = (0, k.A)(s),
+        m = (0, l.bG)([A.Ay], () => "success" === A.Ay.getGuildProjectsFetchState(t) && (0, g.GG)(s), [t, s]),
         C = (0, u.zy)(),
-        S = null != b && (0, E.fL)(b) !== t,
-        w = C.state;
-    (c.useEffect(() => {
-        S && (0, d.bG)({ pathname: (0, E.z$)(s), state: w });
-    }, [S, s, w]),
-        c.useEffect(() => {
+        w = null != b && (0, E.fL)(b) !== t,
+        B = C.state;
+    (r.useEffect(() => {
+        w && (0, d.bG)({ pathname: (0, E.z$)(s), state: B });
+    }, [w, s, B]),
+        r.useEffect(() => {
             "unattempted" === A.Ay.getGuildProjectsFetchState(t) && (0, g.listProjects)(t);
         }, [t]),
-        c.useEffect(() => {
-            (0, h.jQ)(s, { inServer: !0 });
+        r.useEffect(() => {
+            (0, h.jQ)(s);
         }, [s]),
-        c.useEffect(() => h.mE, []),
-        c.useEffect(() => ((0, G.k3)(s, !0), () => (0, G.k3)(s, !1)), [s]),
+        r.useEffect(() => h.mE, []),
+        r.useEffect(() => ((0, G.k3)(s, !0), () => (0, G.k3)(s, !1)), [s]),
         (0, j.wB)(s),
-        (0, i.r)(S || w?.conjureOpenTracked === !0 ? null : s, w?.conjureEntryPoint));
-    let B = c.useCallback(() => (0, d.bG)((0, p.EB)(t)), [t]);
-    return S || (null == b && !v)
-        ? (0, r.jsx)("div", {
+        (0, i.r)(w || B?.conjureOpenTracked === !0 ? null : s, B?.conjureEntryPoint));
+    let I = r.useCallback(() => (0, d.bG)((0, p.EB)(t)), [t]);
+    return w || (null == b && !x)
+        ? (0, c.jsx)("div", {
               className: y.l,
               children:
-                  !S && m
-                      ? (0, r.jsx)(l.D, { variant: "heading-lg/semibold", children: P.intl.string(x.default.Y2sGrh) })
-                      : (0, r.jsx)(a.y, {}),
+                  !w && m
+                      ? (0, c.jsx)(n.D, { variant: "heading-lg/semibold", children: v.intl.string(P.default.Y2sGrh) })
+                      : (0, c.jsx)(a.y, {}),
           })
-        : (0, r.jsx)(f.A.Provider, {
+        : (0, c.jsx)(f.A.Provider, {
               value: s,
-              children: (0, r.jsx)(o.A, { project: b, projectsLoaded: v, onBack: B, guildId: t }),
+              children: (0, c.jsx)(o.A, { project: b, projectsLoaded: x, onBack: I, guildId: t }),
           });
 }
 s.d(
@@ -63,8 +63,8 @@ s.d(
         default: function (e) {
             let { guildId: t, projectId: s } = e;
             return (0, b.A)(t, "ConjureServerProjectPage")
-                ? (0, r.jsx)(m, { guildId: t, projectId: s }, s)
-                : (0, r.jsx)(v.A, {});
+                ? (0, c.jsx)(m, { guildId: t, projectId: s }, s)
+                : (0, c.jsx)(x.A, {});
         },
     },
 );

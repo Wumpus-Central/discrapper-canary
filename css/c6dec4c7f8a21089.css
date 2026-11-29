@@ -33,7 +33,8 @@
     background-color: var(--background-mod-subtle)
 }
 
-.half_6IM8hR:active {
+.half_6IM8hR:active,
+.wandOpen_6IM8hR {
     background-color: var(--background-mod-strong);
     color: var(--interactive-text-active)
 }
@@ -53,11 +54,6 @@
     max-width: clamp(var(--space-32), 50vw - var(--space-160) - var(--space-48), var(--space-160) + var(--space-48));
     min-width: 0;
     padding-inline: var(--space-4) var(--space-8)
-}
-
-.projectHalf_6IM8hR.alone_6IM8hR {
-    border-end-end-radius: var(--custom-app-top-bar-item-radius);
-    border-start-end-radius: var(--custom-app-top-bar-item-radius)
 }
 
 .projectName_6IM8hR {
@@ -103,15 +99,15 @@
 }
 
 @media (max-width:440px) {
-    .projectHalf_6IM8hR:not(.alone_6IM8hR) {
+    .projectHalf_6IM8hR {
         padding-inline: 0
     }
 
-    .projectHalf_6IM8hR:not(.alone_6IM8hR) .projectIcon_6IM8hR {
+    .projectHalf_6IM8hR .projectIcon_6IM8hR {
         display: none
     }
 
-    .projectHalf_6IM8hR:not(.alone_6IM8hR) .unreadDotBox_6IM8hR {
+    .projectHalf_6IM8hR .unreadDotBox_6IM8hR {
         align-items: flex-start;
         inset-inline: calc(100% + var(--space-4)/4) auto;
         justify-content: flex-end;
@@ -135,4 +131,4 @@
     }
 }
 
-/*# sourceMappingURL=c53270a6807a7feb.css.map*/
+/*# sourceMappingURL=c6dec4c7f8a21089.css.map*/

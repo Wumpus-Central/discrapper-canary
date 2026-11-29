@@ -1,4 +1,4 @@
-(t.r(s), t.d(s, { default: () => ex }));
+(t.r(s), t.d(s, { default: () => eo }));
 var l = t(477900),
     i = t(582128),
     n = t(855986),
@@ -13,20 +13,20 @@ var l = t(477900),
     j = t(821609),
     h = t(95362),
     f = t(315629),
-    v = t(707554),
-    g = t(534514),
-    p = t(404778),
-    N = t(65593),
+    g = t(707554),
+    v = t(534514),
+    N = t(404778),
+    p = t(65593),
     y = t(775602),
     b = t(381991),
-    C = t(73153);
-let A = { dismissedNoteIds: [] },
-    S = A;
-class I extends n.Ay.PersistedStore {
+    A = t(73153);
+let C = { dismissedNoteIds: [] },
+    S = C;
+class P extends n.Ay.PersistedStore {
     static displayName = "ConjurePatchNoteDismissStore";
     static persistKey = "ConjurePatchNoteDismiss";
     initialize(e) {
-        S = e ?? A;
+        S = e ?? C;
     }
     getState() {
         return S;
@@ -35,7 +35,7 @@ class I extends n.Ay.PersistedStore {
         return S.dismissedNoteIds.includes(e);
     }
 }
-let P = new I(C.h, {
+let I = new P(A.h, {
     CONJURE_PATCH_NOTE_DISMISS: function (e) {
         let { noteId: s } = e;
         return !S.dismissedNoteIds.includes(s) && ((S = { dismissedNoteIds: [...S.dismissedNoteIds, s] }), !0);
@@ -48,7 +48,7 @@ var E = t(939249),
     T = t(792996),
     _ = t(319313),
     M = t(767059);
-function w(e) {
+function O(e) {
     let { note: s } = e,
         [t, n] = i.useState(!1);
     return (0, l.jsxs)(E.D, {
@@ -86,7 +86,7 @@ function w(e) {
         ],
     });
 }
-function z(e) {
+function R(e) {
     let { noteId: s } = e;
     return (0, l.jsx)("div", {
         className: _.X8,
@@ -96,19 +96,19 @@ function z(e) {
             icon: k.XSmallIcon,
             text: T.intl.string(G.default.TQod19),
             onClick: () => {
-                C.h.dispatch({ type: "CONJURE_PATCH_NOTE_DISMISS", noteId: s });
+                A.h.dispatch({ type: "CONJURE_PATCH_NOTE_DISMISS", noteId: s });
             },
         }),
     });
 }
-var O = t(233470),
-    R = t(260498),
-    U = t(313537),
-    $ = t(615890),
+var z = t(233470),
+    $ = t(260498),
+    w = t(313537),
+    U = t(615890),
     J = t(646514),
     F = t(917267),
     Q = t(958539);
-let X = i.memo(function (e) {
+let H = i.memo(function (e) {
         let { inspiration: s, onCopyPrompt: t } = e,
             i = F.z[s.category];
         return (0, l.jsxs)("li", {
@@ -161,50 +161,31 @@ let X = i.memo(function (e) {
             ],
         });
     }),
-    H = i.memo(function (e) {
+    X = i.memo(function (e) {
         let { inspirations: s, onCopyPrompt: t } = e;
         return (0, l.jsx)("ul", {
             className: Q.Vg,
-            children: s.map((e) => (0, l.jsx)(X, { inspiration: e, onCopyPrompt: t }, e.id)),
+            children: s.map((e) => (0, l.jsx)(H, { inspiration: e, onCopyPrompt: t }, e.id)),
         });
     });
 var q = t(164845),
     V = t(683438),
-    W = t(900797),
-    Y = t(847374),
-    K = t(5127);
-function L(e) {
-    let { expanded: s, onClick: t } = e,
-        i = s ? W.ChevronSmallUpIcon : Y.ChevronSmallDownIcon;
-    return (0, l.jsxs)(E.D, {
-        className: u()(K.ap, K.jP),
-        "aria-expanded": s,
-        onClick: t,
-        children: [
-            (0, l.jsx)("span", { className: K.DW, children: (0, l.jsx)(i, { size: "sm", color: "currentColor" }) }),
-            (0, l.jsx)(m.E, {
-                variant: "body-md/medium",
-                color: "none",
-                children: T.intl.string(s ? G.default["ErYwU+"] : G.default.Im1k9X),
-            }),
-        ],
-    });
-}
-var B = t(996485),
-    Z = t(602991),
-    ee = t(685105),
-    es = t(540777);
-function et(e) {
+    K = t(575662),
+    L = t(996485),
+    W = t(602991),
+    Y = t(685105),
+    B = t(540777);
+function Z(e) {
     let { title: s, count: t, action: n, children: a } = e,
         r = i.useId();
     return (0, l.jsx)("section", {
-        className: es.u,
+        className: B.u,
         "aria-labelledby": r,
-        children: (0, l.jsx)(v.F, {
+        children: (0, l.jsx)(g.F, {
             component: (0, l.jsxs)("div", {
-                className: es.w,
+                className: B.w,
                 children: [
-                    (0, l.jsx)(g.D, {
+                    (0, l.jsx)(v.D, {
                         id: r,
                         variant: "body-sm/medium",
                         color: "text-subtle",
@@ -219,31 +200,31 @@ function et(e) {
         }),
     });
 }
-var el = t(443884);
-function ei(e) {
+var ee = t(443884);
+function es(e) {
     (0, b.A)(e.id, "home");
 }
-function en(e) {
+function et(e) {
     let { title: s, projects: t, guildId: n } = e,
         [a, r] = i.useState(""),
         [d, c] = i.useState(!1),
         o = t.length > 5,
-        u = i.useMemo(() => (o ? (0, B.Z)(t, a) : t), [o, t, a]),
+        u = i.useMemo(() => (o ? (0, L.Z)(t, a) : t), [o, t, a]),
         x = u.length > 5,
         j = x && !d ? u.slice(0, 5) : u,
-        h = i.useCallback((e) => (0, l.jsx)(Z.S, { project: e, guildId: n }), [n]),
-        f = i.useCallback((e, s) => (0, Z.V)(e, s, n), [n]);
+        h = i.useCallback((e) => (0, l.jsx)(W.S, { project: e, guildId: n }), [n]),
+        f = i.useCallback((e, s) => (0, W.V)(e, s, n), [n]);
     return 0 === t.length
         ? null
-        : (0, l.jsx)(et, {
+        : (0, l.jsx)(Z, {
               title: s,
               count: t.length,
               children: (0, l.jsxs)("div", {
-                  className: el.Nr,
+                  className: ee.Nr,
                   children: [
                       o
                           ? (0, l.jsx)("div", {
-                                className: el.$P,
+                                className: ee.$P,
                                 children: (0, l.jsx)(V.I, {
                                     query: a,
                                     onChange: r,
@@ -255,9 +236,9 @@ function en(e) {
                             })
                           : null,
                       u.length > 0
-                          ? (0, l.jsx)(ee.A, {
+                          ? (0, l.jsx)(Y.A, {
                                 projects: j,
-                                onSelect: ei,
+                                onSelect: es,
                                 renderProjectActions: h,
                                 onProjectContextMenu: f,
                                 ownerPlacement: "trailing",
@@ -265,22 +246,22 @@ function en(e) {
                           : (0, l.jsx)(m.E, {
                                 variant: "body-sm/normal",
                                 color: "text-subtle",
-                                className: el.kc,
+                                className: ee.kc,
                                 children: T.intl.string(G.default.X37fkR),
                             }),
-                      x ? (0, l.jsx)(L, { expanded: d, onClick: () => c((e) => !e) }) : null,
+                      x ? (0, l.jsx)(K.$, { expanded: d, onClick: () => c((e) => !e) }) : null,
                   ],
               }),
           });
 }
-var ea = t(452334),
-    er = t(698638),
-    ed = t(606128),
-    ec = t(584723);
-function eo(e) {
+var el = t(452334),
+    ei = t(698638),
+    en = t(606128),
+    ea = t(584723);
+function er(e) {
     let { guildId: s, failed: t } = e;
     return (0, l.jsxs)("div", {
-        className: ec.co,
+        className: ea.co,
         children: [
             (0, l.jsx)("div", {
                 role: "status",
@@ -297,13 +278,13 @@ function eo(e) {
                       variant: "secondary",
                       size: "sm",
                       text: T.intl.string(G.default["WFJ/vb"]),
-                      onClick: () => (0, O.listProjects)(s),
+                      onClick: () => (0, z.listProjects)(s),
                   })
                 : null,
         ],
     });
 }
-function eu(e) {
+function ed(e) {
     let s,
         t,
         { guildId: a } = e,
@@ -312,51 +293,51 @@ function eu(e) {
             participating: c,
             shared: o,
             fetchState: x,
-        } = ((s = (0, $.U)(() => (0, U.cR)(a).filter((e) => R.Ay.isRailProject(e)), [a])),
+        } = ((s = (0, U.U)(() => (0, w.cR)(a).filter((e) => $.Ay.isRailProject(e)), [a])),
         {
             participating: s,
-            shared: (0, $.U)(() => (0, U.cR)(a).filter((e) => !R.Ay.isRailProject(e)), [a]),
-            fetchState: (0, n.bG)([R.Ay], () => R.Ay.getGuildProjectsFetchState(a), [a]),
+            shared: (0, U.U)(() => (0, w.cR)(a).filter((e) => !$.Ay.isRailProject(e)), [a]),
+            fetchState: (0, n.bG)([$.Ay], () => $.Ay.getGuildProjectsFetchState(a), [a]),
         }),
-        C = c.length > 0 || o.length > 0,
-        A = ((t = i.useMemo(() => [], [])), (0, n.bG)([P], () => t.find((e) => !P.isDismissed(e.id)) ?? null, [t])),
+        A = c.length > 0 || o.length > 0,
+        C = ((t = i.useMemo(() => [], [])), (0, n.bG)([I], () => t.find((e) => !I.isDismissed(e.id)) ?? null, [t])),
         S = i.useMemo(() => (0, F.H)().slice(0, 6), []),
-        { canCreate: I, busy: E, promptBoxProps: k, importInput: D, addDroppedFiles: _, copyPrompt: M } = (0, ea.A)(a),
-        O = i.useRef(null),
+        { canCreate: P, busy: E, promptBoxProps: k, importInput: D, addDroppedFiles: _, copyPrompt: M } = (0, el.A)(a),
+        z = i.useRef(null),
         J = i.useCallback(
             (e) => {
                 (M(e, { preventScroll: !0 }),
-                    O.current?.scrollTo({ top: 0, behavior: y.Ay.useReducedMotion ? "auto" : "smooth" }));
+                    z.current?.scrollTo({ top: 0, behavior: y.Ay.useReducedMotion ? "auto" : "smooth" }));
             },
             [M],
         );
     return (0, l.jsx)("div", {
-        className: u()(ec.MY, ed.T),
+        className: u()(ea.MY, en.T),
         children: (0, l.jsxs)("main", {
-            className: ec.iW,
+            className: ea.iW,
             children: [
-                E || !I
+                E || !P
                     ? null
-                    : (0, l.jsx)(N.A, {
+                    : (0, l.jsx)(p.A, {
                           title: T.intl.string(G.default.gy7byi),
                           description: T.intl.string(G.default["dkv/WO"]),
-                          icons: er.ir,
+                          icons: ei.ir,
                           onDrop: _,
                       }),
                 (0, l.jsx)(h.Ip, {
-                    ref: O,
-                    className: ec.XG,
+                    ref: z,
+                    className: ea.XG,
                     children: (0, l.jsxs)("div", {
-                        className: ec.Qs,
+                        className: ea.Qs,
                         children: [
-                            (0, l.jsx)(f.h, { color: "blue", className: ec.D7, "aria-hidden": !0 }),
+                            (0, l.jsx)(f.h, { color: "blue", className: ea.D7, "aria-hidden": !0 }),
                             (0, l.jsx)("div", {
-                                className: ec.fi,
-                                children: (0, l.jsxs)(v.F, {
+                                className: ea.fi,
+                                children: (0, l.jsxs)(g.F, {
                                     component: (0, l.jsxs)("div", {
-                                        className: ec.wx,
+                                        className: ea.wx,
                                         children: [
-                                            (0, l.jsxs)(g.D, {
+                                            (0, l.jsxs)(v.D, {
                                                 variant: "nitro-md",
                                                 color: "text-muted",
                                                 children: [
@@ -366,7 +347,7 @@ function eu(e) {
                                                         variant: "nitro-md",
                                                         color: "text-default",
                                                         lineClamp: 2,
-                                                        className: ec.L5,
+                                                        className: ea.L5,
                                                         children: r,
                                                     }),
                                                 ],
@@ -374,28 +355,28 @@ function eu(e) {
                                             (0, l.jsx)(m.E, {
                                                 variant: "body-md/normal",
                                                 color: "text-strong",
-                                                className: ec.h_,
+                                                className: ea.h_,
                                                 children: T.intl.string(G.default.pSeyOn),
                                             }),
                                         ],
                                     }),
                                     children: [
-                                        I
+                                        P
                                             ? (0, l.jsxs)("div", {
-                                                  className: ec.DA,
+                                                  className: ea.DA,
                                                   children: [
                                                       (0, l.jsx)(q.A, { ...k, variant: "serverHome" }),
                                                       D,
                                                       (0, l.jsx)(m.E, {
                                                           variant: "footnote/normal",
                                                           color: "text-muted",
-                                                          className: ec.C5,
+                                                          className: ea.C5,
                                                           children: T.intl.string(G.default.hebdhA),
                                                       }),
                                                   ],
                                               })
                                             : (0, l.jsxs)("div", {
-                                                  className: u()(ec.DA, ec.C5),
+                                                  className: u()(ea.DA, ea.C5),
                                                   children: [
                                                       (0, l.jsx)(m.E, {
                                                           variant: "body-md/normal",
@@ -411,18 +392,18 @@ function eu(e) {
                                                       }),
                                                   ],
                                               }),
-                                        null != A
-                                            ? (0, l.jsx)(et, {
+                                        null != C
+                                            ? (0, l.jsx)(Z, {
                                                   title: T.intl.string(G.default.CQoo1j),
-                                                  action: (0, l.jsx)(z, { noteId: A.id }),
-                                                  children: (0, l.jsx)(w, { note: A }, A.id),
+                                                  action: (0, l.jsx)(R, { noteId: C.id }),
+                                                  children: (0, l.jsx)(O, { note: C }, C.id),
                                               })
                                             : null,
-                                        C
+                                        A
                                             ? (0, l.jsxs)(l.Fragment, {
                                                   children: [
                                                       (0, l.jsx)(
-                                                          en,
+                                                          et,
                                                           {
                                                               title: T.intl.string(G.default.edgGBJ),
                                                               projects: c,
@@ -431,7 +412,7 @@ function eu(e) {
                                                           `${a}-participating`,
                                                       ),
                                                       (0, l.jsx)(
-                                                          en,
+                                                          et,
                                                           {
                                                               title: T.intl.string(G.default["0A2hXa"]),
                                                               projects: o,
@@ -442,12 +423,12 @@ function eu(e) {
                                                   ],
                                               })
                                             : "success" !== x
-                                              ? (0, l.jsx)(eo, { guildId: a, failed: "error" === x })
+                                              ? (0, l.jsx)(er, { guildId: a, failed: "error" === x })
                                               : null,
-                                        C || "success" !== x ? (0, l.jsx)(p.c, { className: ec.yF }) : null,
-                                        (0, l.jsx)(et, {
+                                        A || "success" !== x ? (0, l.jsx)(N.c, { className: ea.yF }) : null,
+                                        (0, l.jsx)(Z, {
                                             title: T.intl.string(G.default.sJEboV),
-                                            children: (0, l.jsx)(H, { inspirations: S, onCopyPrompt: I ? J : void 0 }),
+                                            children: (0, l.jsx)(X, { inspirations: S, onCopyPrompt: P ? J : void 0 }),
                                         }),
                                     ],
                                 }),
@@ -459,29 +440,29 @@ function eu(e) {
         }),
     });
 }
-var em = t(652215);
-function ex(e) {
+var ec = t(652215);
+function eo(e) {
     let { guildId: s, projectId: t } = e,
         o = (0, n.yK)([r.Ay], () => r.Ay.getSelfMember(s)?.roles ?? [], [s]),
         u = (0, n.bG)(
             [d.A, c.A],
             () => {
                 let e = d.A.getGuild(s);
-                return null != e && c.A.can(em.xBc.MANAGE_GUILD, e);
+                return null != e && c.A.can(ec.xBc.MANAGE_GUILD, e);
             },
             [s],
         ),
         m = t ?? null;
     return (
         i.useEffect(() => {
-            (0, O.listProjects)(s);
+            (0, z.listProjects)(s);
         }, [s, o, u]),
         i.useEffect(() => {
-            (0, O.dm)(s, null);
+            (0, z.dm)(s, null);
         }, [s, m]),
         i.useEffect(() => {
-            null != m && (0, a.bG)({ pathname: (0, U.z$)(m), state: { conjureEntryPoint: "deep_link" } });
+            null != m && (0, a.bG)({ pathname: (0, w.z$)(m), state: { conjureEntryPoint: "deep_link" } });
         }, [m]),
-        (0, l.jsx)(eu, { guildId: s })
+        (0, l.jsx)(ed, { guildId: s })
     );
 }

@@ -658,11 +658,10 @@ function sN(s) {
         j = (0, t.zy)().state,
         N = (0, sa.fL)(i),
         h = (0, st.A)(N, su),
-        v = (0, o.r)(null == N ? e : null, j?.conjureEntryPoint),
-        f = null != N || (null == i && !u);
+        v = (0, o.r)(null == N ? e : null, j?.conjureEntryPoint);
     return (a.useEffect(() => {
-        (0, sc.jQ)(e, { inServer: f });
-    }, [e, f]),
+        (0, sc.jQ)(e);
+    }, [e]),
     a.useEffect(() => {
         null != N && h && (0, c.bG)({ pathname: (0, so.Oj)(N, e), state: { ...j, conjureOpenTracked: v(e) } });
     }, [N, h, e, j, v]),
