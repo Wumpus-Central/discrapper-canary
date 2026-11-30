@@ -1260,15 +1260,13 @@ function tH(e) {
         d = (0, h.uM)(),
         m = (0, tI.A)(n.skuId),
         g = (0, tS.A)(n.skuId),
-        E = null != m && null != g,
-        f = (0, tC.t)("shop_browse_calendar", { autoTrackExposure: E }).enabled,
-        C = (0, tx.A)(),
-        x = (0, c.bG)([tu.A], () => {
+        E = (0, tC.t)("shop_browse_calendar", { autoTrackExposure: null != m }).enabled,
+        f = (0, tx.A)(),
+        C = (0, c.bG)([tu.A], () => {
             let e = tu.A.getFetchState(eW.FYj);
             return null == e || ("loading" === e && null == tu.A.getPromotionsForApplication(eW.FYj));
         }),
-        p = f && (x || (null != g && !C)),
-        S = i.useCallback(() => {
+        x = i.useCallback(() => {
             var e;
             (tc.default.track(eW.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
                 collectibles_shop_session_id: d?.sessionId,
@@ -1286,18 +1284,19 @@ function tH(e) {
                 u.push(eW.BVt.COLLECTIBLES_SHOP_COLLECTION_DETAIL(n.skuId)));
         }, [d?.pageIndex, d?.pageSection, d?.pageSize, d?.sessionId, n.name, n.skuId, l, u]);
     return (
-        (t = p
-            ? (0, a.jsx)(tT.Vp, {})
-            : E && f
-              ? (0, a.jsx)(tT.r8, {
-                    sequencedOffers: m,
-                    products: n.products,
-                    openPosition: g,
-                    surface: tB.L.CATALOG,
-                    isSmallSquaresOnly: !0,
-                })
-              : (0, a.jsx)(tF, { category: n })),
-        (0, a.jsxs)("div", { className: tj.EF, ref: o, children: [(0, a.jsx)(tb.A, { category: n, onSelect: S }), t] })
+        (t =
+            E && (C || !f)
+                ? (0, a.jsx)(tT.Vp, {})
+                : null != m && E
+                  ? (0, a.jsx)(tT.r8, {
+                        sequencedOffers: m,
+                        products: n.products,
+                        openPosition: g,
+                        surface: tB.L.CATALOG,
+                        isSmallSquaresOnly: !0,
+                    })
+                  : (0, a.jsx)(tF, { category: n })),
+        (0, a.jsxs)("div", { className: tj.EF, ref: o, children: [(0, a.jsx)(tb.A, { category: n, onSelect: x }), t] })
     );
 }
 function tw(e) {
