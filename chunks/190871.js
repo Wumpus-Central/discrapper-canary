@@ -1,0 +1,3 @@
+s.exports = JSON.parse(
+    '{"F7VzXA":[[1,"number"],", ",[1,"label"]],"GidZkq":["Pesquisa opcional do Discord. Duas perguntas r\xe1pidas. Voc\xea pode fechar a pesquisa a qualquer momento."],"zt+NnY":["Opcional. N\xe3o inclua informa\xe7\xf5es pessoais."],"74//2L":["N\xe3o foi poss\xedvel enviar. Suas respostas ainda est\xe3o aqui. Tente novamente."],"pAMKaO":["N\xe3o foi poss\xedvel confirmar se seus coment\xe1rios foram salvos. Suas respostas ainda est\xe3o aqui. Feche este cart\xe3o se tudo estiver pronto."],"ZQGwuV":["Seus coment\xe1rios nos ajudam a melhorar o Discord."],"BgGN7g":["Pesquisa do Discord"]}',
+);

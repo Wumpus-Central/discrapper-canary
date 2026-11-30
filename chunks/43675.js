@@ -1,1 +1,3 @@
-p.exports = { "3Kpyww": ["Xong"] };
+t.exports = JSON.parse(
+    '{"SdXXOA":["V\u1EBD tr\xean stream"],"qMPZVd":["Kh\xf4ng th\u1EC3 b\u1EAFt \u0111\u1EA7u v\u1EBD tr\xean stream. H\xe3y th\u1EED l\u1EA1i."],"vql1fM":["Th\u1EA3 b\u1ED9 \u0111i\u1EC1u khi\u1EC3n \u0111\u1EC3 d\xf9ng V\u1EBD tr\xean stream"],"MNzZ94":[[1,"username"]," \u0111\xe3 t\u1EAFt t\xednh n\u0103ng v\u1EBD tr\xean stream"],"nDG2bK":["V\u1EBD tr\xean stream \u0111\xe3 ng\u1EAFt k\u1EBFt n\u1ED1i. Th\u1EED l\u1EA1i nh\xe9."],"3Kpyww":["Xong"],"rvEHMm":["B\u1EADt v\u1EBD tr\xean stream"],"EqYF6z":["Tho\xe1t ch\u1EBF \u0111\u1ED9 v\u1EBD tr\xean stream"],"maGwHF":["B\xfat ch\xec"],"Fr1ZLG":["D\xf9ng m\xe0u \u1EA3nh \u0111\u1EA1i di\u1EC7n"],"7haKYj":["Con d\u1EA5u"],"InWDv7":["C\xf4ng c\u1EE5 v\u1EBD tr\xean stream"],"98MNI1":["Kh\xf4ng th\u1EC3 v\u1EBD tr\xean stream khi \u0111ang ph\xf3ng to"]}',
+);

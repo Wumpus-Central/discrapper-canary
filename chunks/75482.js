@@ -1,0 +1,3 @@
+e.exports = JSON.parse(
+    '{"F7VzXA":[[1,"number"],", ",[1,"label"]],"GidZkq":["Enqu\xeate Discord facultative. Deux questions rapides. Tu peux la fermer \xe0 tout moment."],"zt+NnY":["Facultatif. Merci de ne pas inclure de donn\xe9es personnelles."],"74//2L":["Envoi impossible. Tes r\xe9ponses sont toujours l\xe0. Merci de r\xe9essayer."],"pAMKaO":["Nous n\'avons pas pu confirmer l\'enregistrement de tes commentaires. Tes r\xe9ponses sont toujours l\xe0. Merci de fermer cette carte quand tu le souhaites."],"ZQGwuV":["Tes commentaires nous aident \xe0 am\xe9liorer Discord."],"BgGN7g":["Enqu\xeate Discord"]}',
+);

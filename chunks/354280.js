@@ -1,1 +1,3 @@
-p.exports = { "3Kpyww": ["Bitti"] };
+a.exports = JSON.parse(
+    '{"SdXXOA":["\xc7izim Yay\u0131n\u0131"],"qMPZVd":["\xc7izim Yay\u0131n\u0131 ba\u015Flat\u0131lamad\u0131. Tekrar dene."],"vql1fM":["\xc7izimi Yay\u0131n\u0131\'n\u0131 kullanmak i\xe7in kontrol cihaz\u0131n\u0131 b\u0131rak"],"MNzZ94":[[1,"username"]," yay\u0131n \xfczerinde \xe7izim yapmay\u0131 devre d\u0131\u015F\u0131 b\u0131rakt\u0131"],"nDG2bK":["\xc7izim yay\u0131n\u0131yla ba\u011Flant\u0131 kesildi. Tekrar dene."],"3Kpyww":["Bitti"],"rvEHMm":["\xc7izim yay\u0131n\u0131n\u0131 etkinle\u015Ftir"],"EqYF6z":["\xc7izim yay\u0131n\u0131ndan \xe7\u0131k"],"maGwHF":["Kalem"],"Fr1ZLG":["Avatar rengini kullan"],"7haKYj":["Damga"],"InWDv7":["\xc7izim yay\u0131n\u0131 ara\xe7lar\u0131"],"98MNI1":["Yak\u0131nla\u015Ft\u0131rma etkinken \xe7izim yay\u0131n\u0131 kullan\u0131lamaz"]}',
+);

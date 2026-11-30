@@ -366,7 +366,7 @@ let j = "playground-announcement-modal",
                                     n.e(36947),
                                     n.e(830221),
                                     n.e(365074),
-                                    n.e(100126),
+                                    n.e(877745),
                                     n.e(497746),
                                     n.e(963333),
                                     n.e(733795),
@@ -1032,8 +1032,8 @@ let e2 = "playground-premium-tab-popover",
             },
         },
     };
-var e6 = n(796878);
-let e3 = "playground-premium-tab-tooltip";
+var e3 = n(796878);
+let e6 = "playground-premium-tab-tooltip";
 n(321073);
 var e7 = n(896170),
     e8 = n(890497),
@@ -1283,13 +1283,13 @@ let ta = {
                                         body: t.body,
                                         asset: k(t.assetUrl, u?.asset),
                                     }),
-                                    (l = B(e3, {
+                                    (l = B(e6, {
                                         oneofKind: "premiumTabTooltip",
                                         premiumTabTooltip: null != u ? { ...u, ...n } : n,
                                     })),
-                                    F(e3, s.oW.PREMIUM_TAB_TOOLTIP, "playground-premium-tab-tooltip-promotion", l)),
+                                    F(e6, s.oW.PREMIUM_TAB_TOOLTIP, "playground-premium-tab-tooltip-promotion", l)),
                                 ),
-                                (0, d.jsx)(eJ, { selected: !0, wrapNitroRow: (e) => (0, d.jsx)(e6.A, { children: e }) })
+                                (0, d.jsx)(eJ, { selected: !0, wrapNitroRow: (e) => (0, d.jsx)(e3.A, { children: e }) })
                             );
                         },
                         ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.PREMIUM_TAB_TOOLTIP }),

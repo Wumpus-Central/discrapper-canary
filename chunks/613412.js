@@ -73,8 +73,8 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
         handleTrack: () => {},
         handleSetAnalyticsToken: () => {},
     },
-    X = [],
-    z = null,
+    z = [],
+    X = null,
     q = !1,
     Q = () => Promise.resolve({ sessionId: void 0 }),
     J = (e) => {
@@ -92,16 +92,16 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
             sendUnloadRequest: E,
         } = e;
         function A() {
-            return 0 !== X.length && (null != r ? null != i : null != a());
+            return 0 !== z.length && (null != r ? null != i : null != a());
         }
         function f(e) {
             let { shouldFlushOnNextTick: t = !1 } = e;
-            null == z && A() && (z = t ? setTimeout(h, 0) : c(h, { timeout: D }));
+            null == X && A() && (X = t ? setTimeout(h, 0) : c(h, { timeout: D }));
         }
         function h() {
-            if (((z = null), !A())) return Promise.resolve();
-            let e = X.slice();
-            ((X = []), (G = W(G)));
+            if (((X = null), !A())) return Promise.resolve();
+            let e = z.slice();
+            ((z = []), (G = W(G)));
             let t = e.length;
             ((x = Math.min(x, t)), (k = Math.max(k, t)), (F = W(F, t)));
             let n = I(e);
@@ -114,7 +114,7 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
                             (P = W(P)));
                     },
                     (t) => {
-                        (X.unshift(...e), (M = W(M)));
+                        (z.unshift(...e), (M = W(M)));
                         let { message: n } = t.body || t;
                         console.warn("[AnalyticsTrackingStore] Track:", n);
                     },
@@ -139,13 +139,13 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
             );
         }
         function p() {
-            if (null != _ || null == E || 0 === X.length || !A()) return !1;
-            let e = X.slice(),
+            if (null != _ || null == E || 0 === z.length || !A()) return !1;
+            let e = z.slice(),
                 t = Date.now(),
                 n = e.map((e) => ({ ...e, properties: { ...e.properties, client_send_timestamp: t } }));
             return (
                 !!E(l, JSON.stringify({ token: i, events: n })) &&
-                ((X = []), (z = null), e.forEach((e) => e.resolve?.()), !0)
+                ((z = []), (X = null), e.forEach((e) => e.resolve?.()), !0)
             );
         }
         function N() {
@@ -270,9 +270,9 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
                                 let t = e.fingerprint ?? a();
                                 return null != t ? (0, g.d)(t) : null;
                             })(d);
-                        if ((null != c && (d.properties.client_uuid = K.generate(c)), X.push(d), X.length > 1e4)) {
-                            let e = X.length - 1e4;
-                            ((v = W(v, e)), (X = X.slice(-1e4)));
+                        if ((null != c && (d.properties.client_uuid = K.generate(c)), z.push(d), z.length > 1e4)) {
+                            let e = z.length - 1e4;
+                            ((v = W(v, e)), (z = z.slice(-1e4)));
                         }
                         i ? f({ shouldFlushOnNextTick: !0 }) : f({ shouldFlushOnNextTick: !1 });
                     }),
@@ -539,7 +539,7 @@ eT(
     (o = window.GLOBAL_ENV.RELEASE_CHANNEL) &&
         (null == l.release_channel || "" === l.release_channel) &&
         (l.release_channel = o.split("-")[0]),
-    isNaN((d = parseInt("682369", 10))) || (l.client_build_number = d),
+    isNaN((d = parseInt("682385", 10))) || (l.client_build_number = d),
     null == (c = eE?.app.getBuildNumber()) || isNaN(c) || (l.native_build_number = c),
     (l.client_event_source = (function () {
         try {

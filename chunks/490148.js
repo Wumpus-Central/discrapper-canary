@@ -1,0 +1,3 @@
+i.exports = JSON.parse(
+    '{"F7VzXA":[[1,"number"],", ",[1,"label"]],"GidZkq":["\u0130ste\u011Fe ba\u011Fl\u0131 Discord anketi. \u0130ki k\u0131sa sorudan olu\u015Fur. \u0130stedi\u011Fin zaman kapatabilirsin."],"zt+NnY":["\u0130ste\u011Fe ba\u011Fl\u0131. L\xfctfen ki\u015Fisel bilgilerine yer verme."],"74//2L":["G\xf6nderilemedi. Yan\u0131tlar\u0131n h\xe2l\xe2 burada. L\xfctfen tekrar dene."],"pAMKaO":["Geri bildiriminin kaydedildi\u011Fini do\u011Frulayamad\u0131k. Yan\u0131tlar\u0131n h\xe2l\xe2 burada. Haz\u0131r oldu\u011Funda l\xfctfen bu kart\u0131 kapat."],"ZQGwuV":["Geri bildirimin Discord\'u daha iyi h\xe2le getirmemize yard\u0131mc\u0131 oluyor."],"BgGN7g":["Discord Anketi"]}',
+);

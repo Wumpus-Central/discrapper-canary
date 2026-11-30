@@ -1,3 +1,3 @@
-p.exports = JSON.parse(
-    '{"2ChYpV":["\uD655\uC778\uD558\uB7EC \uAC00\uAE30"],"XtNqyy":["Nitro \uAD6C\uB3C5\uD558\uAE30"]}',
+o.exports = JSON.parse(
+    '{"2ChYpV":["\uD655\uC778\uD558\uB7EC \uAC00\uAE30"],"sScunQ":["\uC0C8\uB85C\uC6B4 Nitro \uC0AC\uC6B4\uB4DC ",[1,"count"],"\uAC1C"],"0QAXTx":["\uC0C8\uB85C\uC6B4 Nitro \uC0AC\uC6B4\uB4DC ",[1,"count"],"\uAC1C"],"XtNqyy":["Nitro \uAD6C\uB3C5\uD558\uAE30"],"DNhduu":["\uC0C8\uB85C\uC6B4 \uC0AC\uC6B4\uB4DC ",[1,"count"],"\uAC1C! \uB9C8\uC74C\uAECF \uACE8\uB77C \uBCF4\uC138\uC694"],"LC5GUk":["Bonk, Knock, Oof \uB4F1 \uBC18\uC751\uD560 \uB54C \uC0AC\uC6A9\uD560 \uC218 \uC788\uB294 \uC0C8\uB85C\uC6B4 \uC0AC\uC6B4\uB4DC\uB97C \uB9CC\uB098\uBCF4\uC138\uC694. Nitro \uAD6C\uB3C5 \uC2DC\uC5D0\uB9CC \uAC00\uB2A5\uD574\uC694."],"zzXrvT":["Nitro \uC18C\uB9AC"]}',
 );

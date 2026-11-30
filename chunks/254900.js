@@ -1,1 +1,3 @@
-p.exports = { "3Kpyww": ["Klar"] };
+n.exports = JSON.parse(
+    '{"SdXXOA":["Streamritning"],"qMPZVd":["Kunde inte starta streamritning. F\xf6rs\xf6k igen."],"vql1fM":["Sl\xe4pp handkontrollen f\xf6r att anv\xe4nda streamritning"],"MNzZ94":[[1,"username"]," har st\xe4ngt av streamritning"],"nDG2bK":["Streamritning fr\xe5nkopplad. F\xf6rs\xf6k igen."],"3Kpyww":["Klart"],"rvEHMm":["Aktivera streamritning"],"EqYF6z":["Avsluta streamritning"],"maGwHF":["Blyertspenna"],"Fr1ZLG":["Anv\xe4nd avatarf\xe4rg"],"7haKYj":["St\xe4mpel"],"InWDv7":["Verktyg f\xf6r streamritning"],"98MNI1":["Streamritning \xe4r inte tillg\xe4ngligt n\xe4r vyn \xe4r inzoomad"]}',
+);

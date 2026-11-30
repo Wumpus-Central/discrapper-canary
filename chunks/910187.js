@@ -1,1 +1,3 @@
-p.exports = { "3Kpyww": ["Fatto"] };
+i.exports = JSON.parse(
+    '{"SdXXOA":["Disegno in streaming"],"qMPZVd":["L\'avvio del disegno in streaming non \xe8 riuscito. Riprova."],"vql1fM":["Rilascia il controller per usare il disegno in streaming"],"MNzZ94":[[1,"username"]," ha disattivato il disegno in streaming"],"nDG2bK":["Disegno in streaming disconnesso. Riprova."],"3Kpyww":["Fatto"],"rvEHMm":["Abilita il disegno in streaming"],"EqYF6z":["Esci dal disegno in streaming"],"maGwHF":["Matita"],"Fr1ZLG":["Usa colore dell\'avatar"],"7haKYj":["Timbro"],"InWDv7":["Strumenti per il disegno in streaming"],"98MNI1":["Il disegno in streaming non \xe8 disponibile con lo zoom attivo"]}',
+);

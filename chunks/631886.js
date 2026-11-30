@@ -1,1 +1,3 @@
-p.exports = JSON.parse('{"3Kpyww":["Termin\xe9"]}');
+e.exports = JSON.parse(
+    '{"SdXXOA":["Dessin de stream"],"qMPZVd":["Impossible de d\xe9marrer le Dessin de stream. R\xe9essaie."],"vql1fM":["Rel\xe2che la manette pour utiliser le Dessin de stream"],"MNzZ94":[[1,"username"]," a d\xe9sactiv\xe9 le Dessin de stream"],"nDG2bK":["Le Dessin de stream est d\xe9connect\xe9. R\xe9essaie."],"3Kpyww":["Termin\xe9"],"rvEHMm":["Activer le Dessin de stream"],"EqYF6z":["Quitter le Dessin de stream"],"maGwHF":["Crayon"],"Fr1ZLG":["Utiliser la couleur de l\'avatar"],"7haKYj":["Tampon"],"InWDv7":["Outils de Dessin de stream"],"98MNI1":["Le Dessin de stream n\'est pas disponible en mode zoom"]}',
+);

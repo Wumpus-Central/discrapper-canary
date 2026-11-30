@@ -1,1 +1,3 @@
-p.exports = { "3Kpyww": ["Listo"] };
+a.exports = JSON.parse(
+    '{"SdXXOA":["Dibujos en la transmisi\xf3n"],"qMPZVd":["No se pudo iniciar el dibujo en la transmisi\xf3n. Int\xe9ntalo de nuevo."],"vql1fM":["Suelta el control para dibujar usar dibujos en la transmisi\xf3n"],"MNzZ94":[[1,"username"]," desactiv\xf3 los dibujos en la transmisi\xf3n"],"nDG2bK":["Se desconect\xf3 la funci\xf3n de dibujos en la transmisi\xf3n. Int\xe9ntalo de nuevo."],"3Kpyww":["Listo"],"rvEHMm":["Activar dibujos en la transmisi\xf3n"],"EqYF6z":["Salir de dibujos en la transmisi\xf3n"],"maGwHF":["L\xe1piz"],"Fr1ZLG":["Usar el color del avatar"],"7haKYj":["Sello"],"InWDv7":["Herramientas de dibujo para la transmisi\xf3n"],"98MNI1":["No puedes dibujar en la transmisi\xf3n mientras el zoom est\xe1 activado"]}',
+);
