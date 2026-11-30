@@ -1,16 +1,16 @@
 var t = n(582128),
     u = n(598748),
     i = n(991690),
-    a = n(855986),
-    r = n(294323),
+    r = n(855986),
+    a = n(294323),
     d = n(627363),
     o = n(457827),
     c = n(25451),
     s = n(46653),
     f = n(373677),
     p = n(238490),
-    h = n(754027),
-    m = n(165610);
+    m = n(754027),
+    h = n(165610);
 let _ = 221552 == n.j ? [] : null,
     v = 221552 == n.j ? [] : null,
     g = [i.U.APP_CHANNEL];
@@ -28,84 +28,91 @@ n.d(
                     previewApplicationId: n,
                     declaredActivity: i,
                     previewSupportedSurfaces: w,
-                    installScope: b,
-                    ownerAuthorizationRevoked: y,
-                    mainCardOnly: C = !1,
-                    supportsOverlay: E = !1,
-                    previewAppChannels: R = _,
-                    previewViews: I = v,
-                    initialSelection: P,
+                    installScope: y,
+                    ownerAuthorizationRevoked: C,
+                    testAppAuthorizationMissing: b,
+                    mainCardOnly: E = !1,
+                    supportsOverlay: R = !1,
+                    previewAppChannels: I = _,
+                    previewViews: P = v,
+                    initialSelection: x,
                     onSelectionChange: A,
                 } = e,
-                [S, M] = t.useState(P?.mode ?? null),
-                [x, O] = t.useState(P?.frameSurface ?? null),
-                [T, j] = t.useState(P?.appChannel ?? null),
-                [G, B] = t.useState(P?.view ?? null),
-                [N, L] = t.useState(l);
-            N !== l && (L(l), null != N && (M(null), O(null), j(null), B(null)));
-            let Y = t.useRef(A);
+                [S, M] = t.useState(x?.mode ?? null),
+                [O, T] = t.useState(x?.frameSurface ?? null),
+                [j, G] = t.useState(x?.appChannel ?? null),
+                [B, N] = t.useState(x?.view ?? null),
+                [L, Y] = t.useState(l);
+            L !== l && (Y(l), null != L && (M(null), T(null), G(null), N(null)));
+            let D = t.useRef(A);
             (t.useLayoutEffect(() => {
-                Y.current = A;
+                D.current = A;
             }),
                 t.useEffect(() => {
-                    Y.current?.({ mode: S, frameSurface: x, appChannel: T, view: G });
-                }, [S, x, T, G]));
-            let D = null != n && n === l ? n : null,
-                H = (0, a.bG)([s.default], () => s.default.getId()),
-                { applicationWidgetConfig: U } = (0, r.A)(H, D ?? void 0),
-                J = U?.surfaces,
-                W = (0, p.yZ)({
-                    widgetTop: J?.[u.m.WIDGET_TOP] != null,
-                    widgetBottom: J?.[u.m.WIDGET_BOTTOM] != null,
-                    miniProfile: J?.[u.m.MINI_PROFILE] != null,
+                    D.current?.({ mode: S, frameSurface: O, appChannel: j, view: B });
+                }, [S, O, j, B]));
+            let H = null != n && n === l ? n : null,
+                U = (0, r.bG)([s.default], () => s.default.getId()),
+                { applicationWidgetConfig: J } = (0, a.A)(U, H ?? void 0),
+                W = J?.surfaces,
+                X = (0, p.yZ)({
+                    widgetTop: W?.[u.m.WIDGET_TOP] != null,
+                    widgetBottom: W?.[u.m.WIDGET_BOTTOM] != null,
+                    miniProfile: W?.[u.m.MINI_PROFILE] != null,
                 }),
-                X = null != D && (C ? W.hasMainCard : W.hasAny),
-                { data: Z } = (0, d.YY)(n ?? void 0),
-                z = null != n && Z?.bot?.id != null,
-                { data: F, isLoading: Q } = (0, d.YY)(l ?? void 0),
-                $ = i || (0, c.X)(F),
-                q = null != l && Q && null == F,
-                K = (0, p.P5)(w, {
-                    legacy: { hasFrame: $, hasProfileWidget: X, hasBotDm: z },
-                    widgetResolvable: null != D,
-                    botDmResolvable: z,
+                Z = null != H && (E ? X.hasMainCard : X.hasAny),
+                { data: z } = (0, d.YY)(n ?? void 0),
+                F = null != n && z?.bot?.id != null,
+                { data: Q, isLoading: $ } = (0, d.YY)(l ?? void 0),
+                q = i || (0, c.X)(Q),
+                K = null != l && $ && null == Q,
+                V = (0, p.P5)(w, {
+                    legacy: { hasFrame: q, hasProfileWidget: Z, hasBotDm: F },
+                    widgetResolvable: null != H,
+                    botDmResolvable: F,
                 }),
-                V = (0, p.Xm)({ installScope: b, ...K, hasOverlay: E, ownerAuthorizationRevoked: y }),
-                ee = I.length > 0,
-                el = t.useMemo(() => (ee ? g : (0, f.hR)(w)), [ee, w]),
-                en = (0, f.PH)(x, el),
-                et = ee
-                    ? (I.find((e) => {
+                ee = (0, p.Xm)({
+                    installScope: y,
+                    ...V,
+                    hasOverlay: R,
+                    ownerAuthorizationRevoked: C,
+                    testAppAuthorizationMissing: b,
+                }),
+                el = P.length > 0,
+                en = t.useMemo(() => (el ? g : (0, f.hR)(w)), [el, w]),
+                et = (0, f.PH)(O, en),
+                eu = el
+                    ? (P.find((e) => {
                           let { id: l } = e;
-                          return l === G;
-                      }) ?? I[0])
+                          return l === B;
+                      }) ?? P[0])
                     : null,
-                eu = ee ? null : k(T, en, R),
-                ei = et?.id ?? eu,
-                ea = t.useMemo(() => (null == ei ? void 0 : { customId: ei }), [ei]);
+                ei = el ? null : k(j, et, I),
+                er = eu?.id ?? ei,
+                ea = t.useMemo(() => (null == er ? void 0 : { customId: er }), [er]);
             return (
                 t.useEffect(() => {
                     if (null != l)
-                        for (let e of (0, h.Mm)(l)) {
-                            let l = e.surface.type !== (0, f.BR)(en),
-                                n = (((0, m.x1)(e) ? e.data.launch.customId : e.launch?.customId) ?? null) !== ei;
+                        for (let e of (0, m.Mm)(l)) {
+                            let l = e.surface.type !== (0, f.BR)(et),
+                                n = (((0, h.x1)(e) ? e.data.launch.customId : e.launch?.customId) ?? null) !== er;
                             (l || n) && (0, o.r)(e.id);
                         }
-                }, [l, en, ei]),
+                }, [l, et, er]),
                 {
-                    availability: V,
-                    isResolving: q,
-                    activeMode: q ? null : (0, p.Qs)(S, V),
+                    availability: ee,
+                    isResolving: K,
+                    activeMode: K ? null : (0, p.Qs)(S, ee),
                     setMode: M,
-                    frameSurface: en,
-                    frameSurfaceOptions: el,
-                    setFrameSurface: O,
-                    appChannel: eu,
-                    setAppChannel: j,
-                    view: et,
-                    setView: B,
+                    frameSurface: et,
+                    frameSurfaceOptions: en,
+                    setFrameSurface: T,
+                    appChannel: ei,
+                    setAppChannel: G,
+                    view: eu,
+                    setView: N,
                     frameLaunchParams: ea,
-                    widgetApplicationId: D,
+                    widgetApplicationId: H,
                 }
             );
         },

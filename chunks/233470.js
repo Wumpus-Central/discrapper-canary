@@ -70,6 +70,7 @@ function M(e, t) {
     let s = O.Ay.getIntegrationStatus(e) ?? C.A.getIntegrationStatus(e);
     P(e, {
         owner_authorization_revoked: s?.owner_authorization_revoked ?? !1,
+        test_app_authorization_missing: s?.test_app_authorization_missing ?? !1,
         ...(s?.preview_app_channels != null ? { preview_app_channels: s.preview_app_channels } : {}),
         preview_ready: !0,
         has_activity: i,
@@ -254,6 +255,7 @@ function el(e, t, n) {
             preview_ready: t.preview_ready,
             has_activity: t.has_activity,
             owner_authorization_revoked: t.owner_authorization_revoked,
+            test_app_authorization_missing: !0 === t.test_app_authorization_missing,
             preview_app_channels: t.preview_app_channels,
         }));
 }

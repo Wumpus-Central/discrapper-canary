@@ -1,7 +1,7 @@
 var l = n(951178),
-    r = n(696645),
-    u = n(373677);
-let i =
+    u = n(696645),
+    i = n(373677);
+let r =
     221552 == n.j
         ? {
               frame: (e) => e.hasFrame,
@@ -11,21 +11,21 @@ let i =
           }
         : null;
 function a(e) {
-    let { installScope: t, previewReady: n, integrationInstalled: l, botPermissionsChanged: r } = e;
-    return !!n && null != l && (!!r || ("user" !== t && !l));
+    let { installScope: t, previewReady: n, integrationInstalled: l, botPermissionsChanged: u } = e;
+    return !!n && null != l && (!!u || ("user" !== t && !l));
 }
 n.d(
     t,
     {},
     {
         P5: function (e, t) {
-            let { legacy: n, widgetResolvable: r, botDmResolvable: i } = t;
+            let { legacy: n, widgetResolvable: u, botDmResolvable: r } = t;
             return null == e || 0 === e.length
                 ? n
                 : {
-                      hasFrame: (0, u.Hc)(e),
-                      hasProfileWidget: r && e.includes(l.q7.PROFILE_WIDGET),
-                      hasBotDm: i && (e.includes(l.q7.BOT) || e.includes(l.q7.APPLICATION_COMMANDS)),
+                      hasFrame: (0, i.Hc)(e),
+                      hasProfileWidget: u && e.includes(l.q7.PROFILE_WIDGET),
+                      hasBotDm: r && (e.includes(l.q7.BOT) || e.includes(l.q7.APPLICATION_COMMANDS)),
                   };
         },
         Qg: a,
@@ -33,14 +33,18 @@ n.d(
             return null != e && t.modes.includes(e) ? e : t.defaultMode;
         },
         Xm: function (e) {
-            let t = r.N.filter((t) => i[t](e));
+            let t = u.N.filter((t) => r[t](e));
             return {
                 modes: t,
                 defaultMode: t[0] ?? null,
                 showModeSwitch: t.length > 1,
                 profileState: (function (e) {
-                    let { installScope: t, ownerAuthorizationRevoked: n } = e;
-                    return "user" === t && !0 === n ? "unavailable-authorization-revoked" : "available";
+                    let { installScope: t, ownerAuthorizationRevoked: n, testAppAuthorizationMissing: l } = e;
+                    return "user" === t && !0 === n
+                        ? "unavailable-authorization-revoked"
+                        : "guild" === t && !0 === l
+                          ? "unavailable-not-authorized"
+                          : "available";
                 })(e),
             };
         },
