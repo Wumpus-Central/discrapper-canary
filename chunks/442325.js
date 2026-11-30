@@ -138,6 +138,8 @@ function $() {
         let e = X();
         return (
             (function () {
+                if (performance.getEntriesByType("navigation")[0]?.type === "reload" && h.some((e) => e.id === I))
+                    return !1 !== Y(V());
                 let e = V() ?? (0, u.rv)({ pathname: l.A.defaultRoute });
                 if (null == e) return !1;
                 let t = h.at(-1);

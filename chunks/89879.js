@@ -22512,7 +22512,7 @@ var N0 = n(738188),
     N2 = n(987197),
     N3 = n(822585),
     N6 = n(840387),
-    N4 = n(281906),
+    N4 = n(408820),
     N5 = n(564382);
 let N8 = (0, h.E2)(f.X.FAMILY_CENTER_SETTING, {
         Component: N4.p,
