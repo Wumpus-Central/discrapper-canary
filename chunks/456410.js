@@ -9,6 +9,4 @@ t.exports = {
     Gt: "frame_xvJRtY",
     Nr: "card_xvJRtY",
     KD: "checked_xvJRtY",
-    sY: "forward_xvJRtY",
-    RC: "forwardText_xvJRtY",
 };

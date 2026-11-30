@@ -237,6 +237,22 @@
     stroke: var(--icon-overlay-dark)
 }
 
+.forward_lAjMnK {
+    align-self: flex-start;
+    background-color: var(--custom-checkpoint-primary);
+    border-color: var(--black);
+    color: var(--black);
+    gap: var(--space-8);
+    height: 40px;
+    padding-inline: var(--space-20)
+}
+
+.forwardText_lAjMnK {
+    font-size: 18px;
+    line-height: 24px;
+    text-transform: uppercase
+}
+
 .description_Hb929y {
     line-height: 1.2
 }
@@ -328,21 +344,6 @@
 
 .checked_xvJRtY .card_xvJRtY {
     opacity: 1
-}
-
-.forward_xvJRtY {
-    background-color: var(--custom-checkpoint-primary);
-    border-color: var(--black);
-    color: var(--black);
-    gap: var(--space-8);
-    height: 40px;
-    padding-inline: var(--space-20)
-}
-
-.forwardText_xvJRtY {
-    font-size: 18px;
-    line-height: 24px;
-    text-transform: uppercase
 }
 
 .content_d6Z3Ps {
@@ -1088,12 +1089,20 @@
 }
 
 .globalDetails_NgozOX {
-    align-self: flex-start
+    gap: var(--space-12)
+}
+
+.globalStats_NgozOX {
+    gap: var(--space-32)
+}
+
+.globalStats_NgozOX,
+.heading_NgozOX {
+    display: flex;
+    flex-direction: column
 }
 
 .heading_NgozOX {
-    display: flex;
-    flex-direction: column;
     gap: var(--space-4)
 }
 
@@ -1361,4 +1370,4 @@
     z-index: 1
 }
 
-/*# sourceMappingURL=801781.d8f9b96bd252009f.css.map*/
+/*# sourceMappingURL=34494.60d940d7935dfe9c.css.map*/

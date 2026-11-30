@@ -19,7 +19,6 @@ let n = [
         i.gr.GAME_TIME_AURA,
         i.gr.FINALIZE_CHARACTER,
         i.gr.SUMMARY,
-        i.gr.SHARE,
     ],
     s = [
         i.gr.HOME,
