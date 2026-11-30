@@ -128,15 +128,17 @@
 }
 
 .checkCircle_THKl7E {
-    color: var(--icon-muted)
+    color: var(--icon-muted);
+    flex-shrink: 0
 }
 
 .checkCircleCompleted_THKl7E {
-    color: var(--status-positive)
+    color: var(--status-positive);
+    flex-shrink: 0
 }
 
 .icon_THKl7E {
     border-radius: var(--radius-sm)
 }
 
-/*# sourceMappingURL=a72ec40fbe3931f8.css.map*/
+/*# sourceMappingURL=d27d6055526a1e5b.css.map*/

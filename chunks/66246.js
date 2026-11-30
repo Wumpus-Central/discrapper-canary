@@ -18,8 +18,8 @@ var c = n(186111),
     S = n(321538),
     _ = n(628088),
     A = n(598666),
-    j = n(503698),
-    g = n.n(j),
+    g = n(503698),
+    j = n.n(g),
     T = n(156150),
     R = n(475743),
     y = n(494280),
@@ -73,7 +73,7 @@ function w(e) {
                     return { collapsedHeight: 70, canExpand: !0, canCollapse: !0, isEnrolled: !1, springConfig: M.Ko };
             }
         })(t),
-        j = (0, h.gJ)(t),
+        g = (0, h.gJ)(t),
         O = (0, y.Yh)(t),
         w = (0, N.L)({ quest: (0, y.Ys)(t), location: M.rE.QUESTS_BAR }),
         $ = (0, Q.s)(),
@@ -82,7 +82,7 @@ function w(e) {
         G = r.useRef(null),
         { hasError: z, isLoading: Y } = (0, p.zT)(),
         K = r.useContext(b.Z),
-        X = K || ($ && j && !Y && !H),
+        X = K || ($ && g && !Y && !H),
         {
             isExpanded: Z,
             setIsExpanded: J,
@@ -182,10 +182,10 @@ function w(e) {
                 A = r.useCallback(() => {
                     (p(!1), a && o(!1), (C.current = !1));
                 }, [a, o]),
-                j = r.useCallback(() => {
+                g = r.useCallback(() => {
                     h(!0);
                 }, []),
-                g = r.useCallback(() => {
+                j = r.useCallback(() => {
                     (h(!1), o(!1));
                 }, [o]),
                 T = r.useCallback(
@@ -262,8 +262,8 @@ function w(e) {
                     handleCtxMenuOpened: S,
                     handleCtxMenuClosed: _,
                     handleCtxMenuSelection: A,
-                    handleGameSheetOpened: j,
-                    handleGameSheetClosed: g,
+                    handleGameSheetOpened: g,
+                    handleGameSheetClosed: j,
                     handleFocus: T,
                     handleFocusWithoutDelay: R,
                     handleBlur: y,
@@ -315,10 +315,10 @@ function w(e) {
                                         onMouseEnter: eC,
                                         onFocus: ed,
                                         onBlur: ex,
-                                        className: g()(D.iE, { [D.Xc]: !X, [D.uv]: X && en }),
+                                        className: j()(D.iE, { [D.Xc]: !X, [D.uv]: X && en }),
                                         style: { height: er.to({ range: [0, 1], output: [0, E] }) },
                                         children: (0, s.jsx)(T.animated.div, {
-                                            className: g()(D.FG, { [D.E$]: Z }),
+                                            className: j()(D.FG, { [D.E$]: Z }),
                                             children: (0, s.jsx)(B.R, {
                                                 springConfig: A,
                                                 isExpanded: Z,
@@ -390,7 +390,7 @@ let Z = (e) => {
         f = (0, o.bG)([c.A], () => c.A.hasLayers()),
         h = (0, R.Ay)(f),
         [S, _] = r.useState(null),
-        [A, j] = r.useState(null),
+        [A, g] = r.useState(null),
         y = r.useRef(new W.OH({ gravity: 0, wind: 0 })),
         v = (0, W.f9)(S, A),
         Q = r.useMemo(() => [O.r3], []),
@@ -445,14 +445,14 @@ let Z = (e) => {
               ref: p,
               children: [
                   (0, s.jsx)(T.animated.div, { className: X.Tp, style: { opacity: (0, z.a)(d) } }),
-                  (0, s.jsx)(T.animated.div, { className: g()(X.sJ, X.ix), style: { opacity: (0, z.a)(d) } }),
+                  (0, s.jsx)(T.animated.div, { className: j()(X.sJ, X.ix), style: { opacity: (0, z.a)(d) } }),
                   (0, s.jsxs)(T.animated.div, {
                       className: X.KG,
                       style: { transform: a.to({ range: [0, 1], output: [-35, 0] }).to((e) => `translateY(${e}px)`) },
                       children: [
                           (0, s.jsx)(W.Fk, { ref: _, className: X.t_, environment: y.current }),
                           (0, s.jsx)(W.K_, {
-                              ref: j,
+                              ref: g,
                               sprites: ["/assets/b909790cf1d80597.svg"],
                               colors: Q,
                               spriteWidth: 28,
@@ -461,7 +461,7 @@ let Z = (e) => {
                           null != u.current &&
                               (0, G.createPortal)(
                                   (0, s.jsx)(T.animated.div, {
-                                      className: g()(X.sJ, X.d7),
+                                      className: j()(X.sJ, X.d7),
                                       style: { opacity: (0, z.a)(d) },
                                   }),
                                   u.current,
@@ -649,8 +649,8 @@ function e_(e) {
     return (0, s.jsx)(eS, { ...e, popoutTargetElementRef: e.parentContainerRef });
 }
 var eA = n(834730),
-    ej = n(639701),
-    eg = n(453384),
+    eg = n(639701),
+    ej = n(453384),
     eT = n(649480);
 let eR = function (e) {
     let { isExpanded: t, contentLocation: n, progressBarRef: i, percentComplete: o, popoutTargetElementRef: l } = e,
@@ -678,12 +678,12 @@ let eR = function (e) {
                 id: "progress-bar",
                 ref: i,
                 children: (e) =>
-                    (0, s.jsx)(eg.A, {
+                    (0, s.jsx)(ej.A, {
                         ref: e,
                         style: "small",
                         percentComplete: o,
                         size: 42,
-                        children: (0, s.jsx)(ej.A, {
+                        children: (0, s.jsx)(eg.A, {
                             fullWidth: !0,
                             quest: a,
                             location: M.rE.QUESTS_BAR,
@@ -739,7 +739,7 @@ function eU() {
         children: [
             (0, s.jsx)(eA.E, {
                 variant: "footnote/medium",
-                className: g()(eN.Uu, eN.TK),
+                className: j()(eN.Uu, eN.TK),
                 children: ed.intl.format(ed.t["pX+fmn"], { expirationDate: o }),
             }),
             (0, s.jsx)(eQ.C, {
@@ -759,7 +759,7 @@ function eU() {
                         children: (0, s.jsx)(ev.MoreHorizontalIcon, {
                             size: "md",
                             color: "currentColor",
-                            className: g()(eN.Bx, eN.U9),
+                            className: j()(eN.Bx, eN.U9),
                         }),
                     }),
             }),
@@ -862,7 +862,7 @@ let eP = function (e) {
                         (e, t, n) => `translate(${e}px, ${t}px) scale(${n})`,
                     ),
                 },
-                children: (0, s.jsx)(ej.A, {
+                children: (0, s.jsx)(eg.A, {
                     learnMoreStyle: "text",
                     learnMoreFontSize: t ? 9 : void 0,
                     quest: a,
@@ -874,7 +874,7 @@ let eP = function (e) {
                 }),
             }),
             (0, s.jsxs)(T.animated.div, {
-                className: g()(ek.pm, { [ek.nd]: i }),
+                className: j()(ek.pm, { [ek.nd]: i }),
                 style: {
                     transform: (0, T.to)(
                         [u.to({ range: [0, 1], output: [0, -48] }), u.to({ range: [0, 1], output: [0, c] })],
@@ -882,9 +882,9 @@ let eP = function (e) {
                     ),
                 },
                 children: [
-                    (0, s.jsx)("div", { className: g()({ [ek.Iu]: !i }), children: n }),
+                    (0, s.jsx)("div", { className: j()({ [ek.Iu]: !i }), children: n }),
                     (0, s.jsx)(T.animated.div, {
-                        className: g()(ek.ol, { [ek.yZ]: i }),
+                        className: j()(ek.ol, { [ek.yZ]: i }),
                         style: { opacity: (0, z.a)(u.to({ range: [0, 1], output: [i ? 1 : 0.7, 0] })) },
                         children: (0, s.jsx)(eA.E, {
                             color: "text-overlay-light",
@@ -930,7 +930,7 @@ function ew() {
         E = u && c,
         p = (0, s.jsx)(ey.D, {
             onClick: m,
-            className: g()(eM.vk, { [eM.wm]: E }),
+            className: j()(eM.vk, { [eM.wm]: E }),
             children: (0, s.jsx)(eD, {
                 quest: n,
                 withGameTile: !1,
@@ -974,12 +974,12 @@ function ew() {
                         children: (e) =>
                             (0, s.jsx)(ey.D, {
                                 ...e,
-                                className: g()(eM.uJ, eM.rb),
+                                className: j()(eM.uJ, eM.rb),
                                 "aria-label": ed.intl.string(ed.t.DEoVWZ),
                                 children: (0, s.jsx)(ev.MoreHorizontalIcon, {
                                     size: "md",
                                     color: "currentColor",
-                                    className: g()(eM.Bx, eM.ON),
+                                    className: j()(eM.Bx, eM.ON),
                                 }),
                             }),
                     }),
@@ -1148,14 +1148,15 @@ function tx(e) {
                     }),
                     (0, s.jsx)(eA.E, { variant: "body-xs/medium", children: m }),
                     (0, s.jsx)(ey.D, {
-                        className: g()(tc.w, { [tc.r9]: c }),
+                        className: j()(tc.w, { [tc.r9]: c }),
+                        "aria-label": ed.intl.string(ed.t.nPThNb),
                         onClick: () => C(),
                         children: l.render(),
                     }),
                 ],
             }),
             (0, s.jsxs)("div", {
-                className: g()({ [tc.Iu]: c }),
+                className: j()({ [tc.Iu]: c }),
                 children: [E(), 0 === u.length ? null : (0, s.jsx)(td, { children: o })],
             }),
         ],
@@ -1277,8 +1278,8 @@ let t_ = function (e) {
     });
 };
 var tA = n(333949),
-    tj = n(158247);
-function tg(e) {
+    tg = n(158247);
+function tj(e) {
     let { onClick: t } = e,
         { quest: n } = r.useContext(H.$0),
         i = (0, o.bG)([I.Ay], () => I.Ay.useReducedMotion),
@@ -1289,7 +1290,7 @@ function tg(e) {
         x = n.userStatus?.completedAt != null && d === eJ.K2.COMPLETED,
         C = !x && (!i || l);
     return (0, s.jsxs)(ey.D, {
-        className: tj.QO,
+        className: tg.QO,
         onClick: t,
         onMouseEnter: function () {
             i && !l && a(!0);
@@ -1301,7 +1302,7 @@ function tg(e) {
             null != c &&
                 (0, s.jsx)(p._M, {
                     id: "QuestBarContentExpanded_videoThumbnail",
-                    children: (e) => (0, s.jsx)("img", { ref: e, alt: "", src: c.url, className: tj.Ue }),
+                    children: (e) => (0, s.jsx)("img", { ref: e, alt: "", src: c.url, className: tg.Ue }),
                 }),
             null != u
                 ? (0, s.jsx)(p._M, {
@@ -1313,23 +1314,23 @@ function tg(e) {
                               autoPlay: !1,
                               asset: u,
                               poster: c?.url,
-                              className: g()(tj.NM, { [tj.Gc]: C }),
+                              className: j()(tg.NM, { [tg.Gc]: C }),
                           }),
                   })
                 : null,
             (0, s.jsx)("div", {
-                className: tj.LT,
+                className: tg.LT,
                 children: x
-                    ? (0, s.jsx)(eH.RetryIcon, { color: eO.A.colors.WHITE, className: tj.t })
-                    : (0, s.jsx)(eW.PlayIcon, { color: eO.A.colors.WHITE, className: tj.t }),
+                    ? (0, s.jsx)(eH.RetryIcon, { color: eO.A.colors.WHITE, className: tg.t })
+                    : (0, s.jsx)(eW.PlayIcon, { color: eO.A.colors.WHITE, className: tg.t }),
             }),
         ],
     });
 }
 function tT(e) {
     let { quest: t } = e;
-    return (0, s.jsx)(ej.A, {
-        className: g()(tj.Qq, tj.wq),
+    return (0, s.jsx)(eg.A, {
+        className: j()(tg.Qq, tg.wq),
         learnMoreStyle: "text",
         quest: t,
         location: M.rE.QUESTS_BAR,
@@ -1348,7 +1349,7 @@ function tR(e) {
         h = (0, ee.NA)({ quest: l }),
         _ = r.useMemo(() => (0, e2.tW)(l, e2.fY.HERO_IMAGE), [l]),
         A = r.useMemo(() => (null == _ ? {} : { backgroundImage: `url(${_.url})` }), [_]),
-        j = e0.t.useConfig({ location: M.rE.QUESTS_BAR }),
+        g = e0.t.useConfig({ location: M.rE.QUESTS_BAR }),
         R = (0, ee.mU)({
             quest: l,
             location: M.rE.QUESTS_BAR,
@@ -1368,37 +1369,37 @@ function tR(e) {
             (0, s.jsx)("div", {
                 ref: m,
                 children: (0, s.jsxs)("div", {
-                    className: tj.do,
+                    className: tg.do,
                     ref: n,
                     children: [
                         (0, s.jsxs)("div", {
-                            className: tj.zH,
+                            className: tg.zH,
                             children: [
                                 (0, s.jsx)(tT, { quest: l }),
                                 (0, s.jsx)(eG.D, {
-                                    className: tj.DD,
+                                    className: tg.DD,
                                     color: "text-strong",
                                     variant: "heading-sm/medium",
                                     children: ed.intl.format(ed.t.EQa7os, { questName: l.config.messages.questName }),
                                 }),
                                 (0, s.jsxs)("div", {
-                                    className: tj.zf,
+                                    className: tg.zf,
                                     children: [
-                                        (0, s.jsx)(eA.E, { className: tj.h_, variant: "body-xs/normal", children: R }),
+                                        (0, s.jsx)(eA.E, { className: tg.h_, variant: "body-xs/normal", children: R }),
                                         N && (0, s.jsx)(e5.e, { questId: l.id, orbMultiplierEligibility: Q }),
                                     ],
                                 }),
                             ],
                         }),
                         (0, s.jsx)("div", {
-                            className: g()(tj.lO, { [tj._o]: !t }),
+                            className: j()(tg.lO, { [tg._o]: !t }),
                             "data-testid": "quest-bar-enroll-cta",
                             children: (0, s.jsx)(ez.e, {
                                 direction: "horizontal",
                                 fullWidth: !0,
                                 wrap: !1,
                                 children:
-                                    j.enabled && y === ea.UA.UNENROLLED && j.enabledQuestStates.has(ea.UA.UNENROLLED)
+                                    g.enabled && y === ea.UA.UNENROLLED && g.enabledQuestStates.has(ea.UA.UNENROLLED)
                                         ? (0, s.jsx)(el.A, {
                                               quest: l,
                                               surface: ea.V3.QUEST_BAR_FOOTER,
@@ -1420,15 +1421,15 @@ function tR(e) {
                     ],
                 }),
             }),
-            (0, s.jsx)(e7.A, { visible: B, glow: !0, className: tj.Ph }),
+            (0, s.jsx)(e7.A, { visible: B, glow: !0, className: tg.Ph }),
             null != _ &&
                 (0, s.jsx)(T.animated.div, {
-                    className: tj.AK,
+                    className: tg.AK,
                     style: { opacity: (0, z.a)(C.to([0, 1], [1, 0])) },
-                    children: (0, s.jsx)("div", { className: g()(tj.LC, tj.Ge), style: A }),
+                    children: (0, s.jsx)("div", { className: j()(tg.LC, tg.Ge), style: A }),
                 }),
             (0, s.jsxs)(T.animated.div, {
-                className: tj.IC,
+                className: tg.IC,
                 style: {
                     backdropFilter: (0, z.Q)(C.to([0, 1], [5, 0]).to((e) => `blur(${e}px)`)),
                     filter: (0, z.Q)(C.to([0, 1], [0.8, 1]).to((e) => `brightness(${e})`)),
@@ -1437,13 +1438,13 @@ function tR(e) {
                     f.isAnimated
                         ? (0, s.jsx)(p._M, {
                               id: "QuestBarContentExpanded_heroAnimated",
-                              children: (e) => (0, s.jsx)(tA.X, { ref: e, autoPlay: !0, asset: f, className: tj.LO }),
+                              children: (e) => (0, s.jsx)(tA.X, { ref: e, autoPlay: !0, asset: f, className: tg.LO }),
                           })
                         : (0, s.jsx)(p._M, {
                               id: "QuestBarContentExpanded_heroStatic",
-                              children: (e) => (0, s.jsx)("img", { ref: e, alt: "", className: tj.LO, src: f.url }),
+                              children: (e) => (0, s.jsx)("img", { ref: e, alt: "", className: tg.LO, src: f.url }),
                           }),
-                    (0, s.jsx)("div", { className: tj.tV }),
+                    (0, s.jsx)("div", { className: tg.tV }),
                 ],
             }),
         ],
@@ -1476,7 +1477,7 @@ function tQ(e) {
             (0, s.jsx)(tv, { activeScreen: o, selectPlatform: a }),
             o !== d.X0.SELECT &&
                 (0, s.jsxs)("div", {
-                    className: tj.oG,
+                    className: tg.oG,
                     children: [
                         m &&
                             (0, s.jsx)(eY.K, {
@@ -1524,7 +1525,7 @@ function tN(e) {
         }, [n, a]);
     return (0, s.jsxs)(B.T, {
         children: [
-            (0, s.jsx)(tg, { onClick: u }),
+            (0, s.jsx)(tj, { onClick: u }),
             (0, s.jsx)(e_, {
                 parentContainerRef: t,
                 awaitingConsoleConnections: !1,
@@ -1570,20 +1571,20 @@ function tF(e) {
     return (0, s.jsxs)(s.Fragment, {
         children: [
             (0, s.jsx)(T.animated.div, {
-                className: g()(tj.tv, tj.ag),
+                className: j()(tg.tv, tg.ag),
                 style: {
                     backgroundImage: `linear-gradient(90deg, ${O.V1}, ${O.us})`,
                     opacity: (0, z.a)(o.to({ range: [0, 1], output: [1, 0] })),
                 },
             }),
             (0, s.jsxs)("div", {
-                className: tj.Fe,
+                className: tg.Fe,
                 ref: (e) => {
                     ("function" == typeof t ? t(e) : null != t && (t.current = e), null != e && (a.current = e));
                 },
                 children: [
                     (0, s.jsx)(eU, {}),
-                    (0, s.jsx)("div", { className: tj.yF }),
+                    (0, s.jsx)("div", { className: tg.yF }),
                     (0, s.jsx)(Z, { progressBarRef: l, isHovered: !1 }),
                     (0, s.jsx)(eR, {
                         contentLocation: "expanded",
@@ -1596,7 +1597,7 @@ function tF(e) {
                 ],
             }),
             (0, s.jsx)("div", {
-                className: g()(tj.tv, tj.Sx),
+                className: j()(tg.tv, tg.Sx),
                 style: { backgroundImage: `linear-gradient(90deg, ${O.V1}, ${O.us})` },
             }),
         ],
