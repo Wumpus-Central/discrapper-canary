@@ -33,6 +33,10 @@ n.d(
     t,
     {},
     {
+        B3: function (e) {
+            let { canSaveImages: t } = o.useConfig({ location: e });
+            return t;
+        },
         FX: function (e) {
             let { enabled: t } = r.useConfig({ location: e });
             return t;

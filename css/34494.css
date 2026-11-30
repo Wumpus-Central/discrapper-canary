@@ -365,6 +365,15 @@
     text-transform: uppercase
 }
 
+.saveSpinner_xvJRtY {
+    height: 20px;
+    width: 20px
+}
+
+.saveSpinnerItem_xvJRtY {
+    stroke: currentColor
+}
+
 .content_d6Z3Ps {
     display: grid;
     flex-grow: 1;
@@ -1389,4 +1398,4 @@
     z-index: 1
 }
 
-/*# sourceMappingURL=34494.930630e820835cca.css.map*/
+/*# sourceMappingURL=34494.c96d5dba0fe57197.css.map*/
