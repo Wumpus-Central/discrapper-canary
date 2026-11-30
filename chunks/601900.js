@@ -1,14 +1,19 @@
 var i = n(205693),
     r = n(652896),
-    a = n(988468),
-    s = n(495867),
-    l = n(309010),
-    o = n(753181);
-function d() {
+    a = n(747016),
+    s = n(988468),
+    l = n(495867),
+    o = n(309010),
+    d = n(753181);
+function c() {
+    let e = s.Ay.getInputDevices()[s.Ay.getInputDeviceId()],
+        t = s.Ay.getOutputDevices()[s.Ay.getOutputDeviceId()];
     return {
-        videoDeviceName: a.Ay.getVideoDevices()[a.Ay.getVideoDeviceId()]?.name,
-        audioInputDeviceName: a.Ay.getInputDevices()[a.Ay.getInputDeviceId()]?.name,
-        audioOutputDeviceName: a.Ay.getOutputDevices()[a.Ay.getOutputDeviceId()]?.name,
+        videoDeviceName: s.Ay.getVideoDevices()[s.Ay.getVideoDeviceId()]?.name,
+        audioInputDeviceName: e?.name,
+        audioInputDeviceHardwareId: (0, a.A)(e?.hardwareId),
+        audioOutputDeviceName: t?.name,
+        audioOutputDeviceHardwareId: (0, a.A)(t?.hardwareId),
     };
 }
 n.d(
@@ -17,7 +22,7 @@ n.d(
     {
         id: function (e) {
             let { channelId: t, ownerId: n } = (0, r.Iy)(e),
-                a = o.A.getRTCConnection(e);
+                a = d.A.getRTCConnection(e);
             return {
                 channelId: t,
                 mediaSessionId: a?.getMediaSessionId() ?? void 0,
@@ -25,16 +30,16 @@ n.d(
                 mediaContext: i.x.STREAM,
                 streamKey: e,
                 userId: n,
-                ...d(),
+                ...c(),
             };
         },
         jY: function () {
             return {
-                channelId: l.Ay.getVoiceChannelId() ?? void 0,
-                mediaSessionId: s.A.getMediaSessionId() ?? void 0,
-                rtcConnectionId: s.A.getRTCConnectionId(),
+                channelId: o.Ay.getVoiceChannelId() ?? void 0,
+                mediaSessionId: l.A.getMediaSessionId() ?? void 0,
+                rtcConnectionId: l.A.getRTCConnectionId(),
                 mediaContext: i.x.DEFAULT,
-                ...d(),
+                ...c(),
             };
         },
     },

@@ -76,7 +76,7 @@ function L(e, t) {
             return e;
     }
 }
-function U(e) {
+function w(e) {
     var t;
     let n,
         { tab: i, targetId: r, isOnline: l, affinityScore: s, hasMention: a, hasUnread: o, addedTimestampMs: u } = e,
@@ -104,7 +104,7 @@ function U(e) {
         d
     );
 }
-function w(e) {
+function U(e) {
     let { tab: t, targetId: n, addedTimestampMs: i, guildAffinityNormalizationMax: r, pruneInvalid: l } = e;
     if (t === A.x.FRIENDS) {
         if (null == g.default.getUser(n)) return { kind: "NOT_READY_YET" };
@@ -116,7 +116,7 @@ function w(e) {
                 l = s.A.getUserAffinity(t)?.communicationProbability ?? 0,
                 a = o.A.getDMFromUserId(t),
                 { hasMention: u, hasUnread: d } = null != a ? x(a) : { hasMention: !1, hasUnread: !1 };
-            return U({
+            return w({
                 tab: e,
                 targetId: t,
                 isOnline: r,
@@ -140,7 +140,7 @@ function w(e) {
                 (0, a.ke)(r.type) || r.isDM() || r.isMultiUserDM() || r.isPrivate()
                     ? x(t)
                     : { hasMention: !1, hasUnread: !1 };
-        return U({
+        return w({
             tab: e,
             targetId: t,
             isOnline: !1,
@@ -174,7 +174,7 @@ function b(e) {
         let l = R(e);
         for (let [s, a] of l.entries()) {
             let o = M(e, s),
-                u = w({
+                u = U({
                     tab: e,
                     targetId: s,
                     addedTimestampMs: a.addedTimestampMs,
@@ -213,7 +213,7 @@ function F(e) {
         s = l.get(n),
         a = M(t, n);
     if (null == s) return E.delete(a);
-    let o = w({
+    let o = U({
         tab: t,
         targetId: n,
         addedTimestampMs: s.addedTimestampMs,
@@ -338,7 +338,7 @@ let Y = new B(
                       i = R(e.tab);
                   i.set(e.targetId, { targetId: e.targetId, addedTimestampMs: n });
                   let r = O(),
-                      l = w({
+                      l = U({
                           tab: e.tab,
                           targetId: e.targetId,
                           addedTimestampMs: n,

@@ -1,4 +1,4 @@
-n.d(t, { V: () => N, A: () => P });
+n.d(t, { V: () => N, A: () => b });
 var i,
     r = n(477900),
     l = n(582128),
@@ -89,13 +89,14 @@ function M(e) {
         ],
     });
 }
-var R = n(988468),
-    D = n(495867),
-    O = n(129230),
-    x = n(652215),
-    L = n(792996),
+var R = n(747016),
+    D = n(988468),
+    O = n(495867),
+    x = n(129230),
+    L = n(652215),
+    w = n(792996),
     U = n(193221);
-class w extends l.PureComponent {
+class P extends l.PureComponent {
     _initTimeout = new h.Ep();
     _silenceTimeout = new h.Ep();
     _messageTimeout = new h.Ep();
@@ -105,13 +106,13 @@ class w extends l.PureComponent {
         this._initTimeout.start(1e3, this.setupVoiceActivity);
     }
     setupVoiceActivity = () => {
-        R.Ay.getMediaEngine().on(c.bg.VoiceActivity, this.handleVoiceActivity);
+        D.Ay.getMediaEngine().on(c.bg.VoiceActivity, this.handleVoiceActivity);
     };
     componentWillUnmount() {
         (this._initTimeout.stop(),
             this._silenceTimeout.stop(),
             this._micTestStop(),
-            R.Ay.getMediaEngine().removeListener(c.bg.VoiceActivity, this.handleVoiceActivity));
+            D.Ay.getMediaEngine().removeListener(c.bg.VoiceActivity, this.handleVoiceActivity));
     }
     handleVoiceActivity = (e) => {
         let { isMicTesting: t } = this.state;
@@ -129,29 +130,33 @@ class w extends l.PureComponent {
         let {
                 isVoiceConnected: e,
                 inputDeviceName: t,
-                inputVolume: n,
-                outputDeviceName: i,
-                outputVolume: r,
-                inputMode: l,
-                vadAutoThreshold: s,
-                vadThreshold: a,
-                location: o,
-                isDeafened: u,
+                inputDeviceHardwareId: n,
+                inputVolume: i,
+                outputDeviceName: r,
+                outputDeviceHardwareId: l,
+                outputVolume: s,
+                inputMode: a,
+                vadAutoThreshold: o,
+                vadThreshold: u,
+                location: d,
+                isDeafened: c,
             } = this.props,
-            d = !1;
-        (e && !u && (I.default.toggleSelfDeaf(), (d = !0)),
+            h = !1;
+        (e && !c && (I.default.toggleSelfDeaf(), (h = !0)),
             I.default.setLoopback("mic_test", !0),
             (this._micTestStartTime = Date.now()),
-            this.setState({ isMicTesting: !0, isDetectingInput: !0, didDeafenUser: d }),
-            O.default.track(x.HAw.MIC_TESTING_STARTED, {
+            this.setState({ isMicTesting: !0, isDetectingInput: !0, didDeafenUser: h }),
+            x.default.track(L.HAw.MIC_TESTING_STARTED, {
                 input_device_name: t,
-                input_device_volume: n,
-                output_device_name: i,
-                output_device_volume: r,
-                input_mode: l,
-                input_sensitivity_is_automatic: s,
-                input_sensitivity_threshold: Math.round(a),
-                location: o,
+                input_device_hardware_id: (0, R.A)(n),
+                input_device_volume: i,
+                output_device_name: r,
+                output_device_hardware_id: (0, R.A)(l),
+                output_device_volume: s,
+                input_mode: a,
+                input_sensitivity_is_automatic: o,
+                input_sensitivity_threshold: Math.round(u),
+                location: d,
             }));
     }
     _micTestStop() {
@@ -162,7 +167,7 @@ class w extends l.PureComponent {
             I.default.setLoopback("mic_test", !1),
             this.setState({ isMicTesting: !1, didDeafenUser: !1 }),
             null != this._micTestStartTime &&
-                O.default.track(x.HAw.MIC_TESTING_STOPPED, {
+                x.default.track(L.HAw.MIC_TESTING_STOPPED, {
                     testing_duration: Math.round((Date.now() - this._micTestStartTime) / 1e3),
                 }));
     }
@@ -204,7 +209,7 @@ class w extends l.PureComponent {
                 helpText: E,
             } = this.props,
             { isMicTesting: S, volume: C, isDetectingInput: _ } = this.state,
-            N = e && !S ? L.intl.string(L.t["9viE2A"]) : null;
+            N = e && !S ? w.intl.string(w.t["9viE2A"]) : null;
         S && e && !d && this._micTestStop();
         let T = s.length >= l.length ? s : l;
         return (0, r.jsxs)("div", {
@@ -267,7 +272,7 @@ class w extends l.PureComponent {
         });
     }
 }
-function P(e) {
+function b(e) {
     let {
             inputDevice: t,
             outputDevice: n,
@@ -277,22 +282,22 @@ function P(e) {
             outputVolume: a,
             inputMode: o,
             isDeafened: c,
-        } = (0, d.cf)([R.Ay], () => {
-            let e = R.Ay.getInputDeviceId(),
-                t = R.Ay.getInputDevices(),
+        } = (0, d.cf)([D.Ay], () => {
+            let e = D.Ay.getInputDeviceId(),
+                t = D.Ay.getInputDevices(),
                 n = u().find(t, (t) => {
                     let { id: n } = t;
                     return n === e;
                 }),
-                i = R.Ay.getOutputDeviceId(),
-                r = R.Ay.getOutputDevices(),
+                i = D.Ay.getOutputDeviceId(),
+                r = D.Ay.getOutputDevices(),
                 l = u().find(r, (e) => {
                     let { id: t } = e;
                     return t === i;
                 }),
-                { threshold: s, autoThreshold: a } = R.Ay.getModeOptions(),
-                o = R.Ay.getInputVolume(),
-                d = R.Ay.getOutputVolume();
+                { threshold: s, autoThreshold: a } = D.Ay.getModeOptions(),
+                o = D.Ay.getInputVolume(),
+                d = D.Ay.getOutputVolume();
             return {
                 inputDevice: n,
                 outputDevice: l,
@@ -300,13 +305,13 @@ function P(e) {
                 autoThreshold: a,
                 inputVolume: o,
                 outputVolume: d,
-                inputMode: R.Ay.getMode(),
-                isDeafened: R.Ay.isSelfDeaf(),
+                inputMode: D.Ay.getMode(),
+                isDeafened: D.Ay.isSelfDeaf(),
             };
         }),
-        h = (0, d.bG)([D.A], () => D.A.isConnected()),
+        h = (0, d.bG)([O.A], () => O.A.isConnected()),
         { ref: f, width: g } = (0, m.Ay)();
-    return (0, r.jsx)(w, {
+    return (0, r.jsx)(P, {
         isVoiceConnected: h,
         inputVolume: s,
         outputVolume: a,
@@ -316,6 +321,8 @@ function P(e) {
         vadAutoThreshold: l,
         inputDeviceName: t?.name ?? "",
         outputDeviceName: n?.name ?? "",
+        inputDeviceHardwareId: t?.hardwareId ?? null,
+        outputDeviceHardwareId: n?.hardwareId ?? null,
         measureButtonRef: f,
         buttonMinWidth: g,
         ...e,
