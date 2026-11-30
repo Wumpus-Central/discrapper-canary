@@ -27,7 +27,7 @@ a.d(
             let { guildId: s, channelId: a } = l,
                 { ref: n, width: A, height: N } = (0, h.Ay)(),
                 f = i.useCallback(() => {
-                    null != s && null != a && ((0, p.sy)(s), (0, C.default)({ guildId: s, returnChannelId: a }));
+                    null != s && ((0, p.sy)(s), (0, C.default)({ guildId: s, returnChannelId: a }));
                 }, [s, a]),
                 w = (0, r.bG)([o.A], () => o.A.getGuild(s)),
                 D = i.useMemo(() => (null == w ? null : v.Ay.getGuildSplashURL({ id: w.id, splash: w.splash })), [w]),
