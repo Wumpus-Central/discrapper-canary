@@ -5,11 +5,9 @@ n.d(t, {
     nG: () => H,
     OS: () => F,
     Y9: () => Z,
-    vw: () => Q,
+    vw: () => q,
     N_: () => W,
-    Q7: () => V,
     KJ: () => B,
-    TT: () => q,
 });
 var i = n(477900),
     r = n(582128),
@@ -452,32 +450,37 @@ class W extends r.Component {
         });
     }
 }
-function q(e) {
-    switch (e.type) {
-        case T.t1.SHOP:
-            return { label: P.intl.string(P.t.pWG4ze), Icon: A.ShopIcon };
-        case T.t1.SHOP_ORBS_TAB:
-            return { label: P.intl.string(P.t.fG3RIg), Icon: A.ShopIcon };
-        case T.t1.QUEST_ORBS:
-            return { label: `${P.intl.string(P.t.ElYQFS)} ${P.intl.string(P.t.JALI2K)}`, Icon: E.QuestsIcon };
-        case T.t1.NITRO_HOME:
-            return { label: P.intl.string(P.t.Ipxkog), Icon: _.NitroWheelIcon };
-        case T.t1.QUEST_HOME:
-            return { label: P.intl.string(P.t.JALI2K), Icon: E.QuestsIcon };
-        case T.t1.APPS_HOME:
-            return { label: P.intl.string(P.t.PHjkRE), Icon: g.AppsIcon };
-        case T.t1.SETTINGS:
-            return { label: e.label ?? P.intl.string(P.t["3D5yo/"]), Icon: p.SettingsIcon };
-        case T.t1.PLAYGROUND:
-            return { label: e.label ?? `${e.collectionId} Playground`, Icon: e.IconComponent ?? m.PotionIcon };
-        default:
-            return { label: e.id, Icon: u.LinkIcon };
-    }
-}
-class Q extends r.Component {
+class q extends r.Component {
     renderContent() {
         let { navigationRecord: e, children: t } = this.props,
-            { label: n, Icon: r } = q(e),
+            { label: n, Icon: r } = (function (e) {
+                switch (e.type) {
+                    case T.t1.SHOP:
+                        return { label: P.intl.string(P.t.pWG4ze), Icon: A.ShopIcon };
+                    case T.t1.SHOP_ORBS_TAB:
+                        return { label: P.intl.string(P.t.fG3RIg), Icon: A.ShopIcon };
+                    case T.t1.QUEST_ORBS:
+                        return {
+                            label: `${P.intl.string(P.t.ElYQFS)} ${P.intl.string(P.t.JALI2K)}`,
+                            Icon: E.QuestsIcon,
+                        };
+                    case T.t1.NITRO_HOME:
+                        return { label: P.intl.string(P.t.Ipxkog), Icon: _.NitroWheelIcon };
+                    case T.t1.QUEST_HOME:
+                        return { label: P.intl.string(P.t.JALI2K), Icon: E.QuestsIcon };
+                    case T.t1.APPS_HOME:
+                        return { label: P.intl.string(P.t.PHjkRE), Icon: g.AppsIcon };
+                    case T.t1.SETTINGS:
+                        return { label: e.label ?? P.intl.string(P.t["3D5yo/"]), Icon: p.SettingsIcon };
+                    case T.t1.PLAYGROUND:
+                        return {
+                            label: e.label ?? `${e.collectionId} Playground`,
+                            Icon: e.IconComponent ?? m.PotionIcon,
+                        };
+                    default:
+                        return { label: e.id, Icon: u.LinkIcon };
+                }
+            })(e),
             s = (0, i.jsx)(r, { size: "xs", color: "currentColor" });
         return (0, i.jsxs)("div", {
             className: w.xr,

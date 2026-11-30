@@ -1,4 +1,4 @@
-n.d(t, { A: () => ta });
+n.d(t, { A: () => ts });
 var i = n(435558),
     r = n.n(i),
     a = n(855986),
@@ -68,7 +68,7 @@ class U {
 (n(321073), n(938796));
 var w = n(665260),
     G = n(572164),
-    x = n(293651),
+    x = n(174100),
     k = n(310685),
     F = n(253932),
     B = n(71393),
@@ -2050,35 +2050,36 @@ function e1(e) {
             numMutualGuilds: e.num_mutual_guilds,
         });
     }));
-var e2 = n(355097);
-let e3 = window.DiscordNative;
+var e2 = n(355097),
+    e3 = n(731854);
+let e6 = window.DiscordNative;
 Y.dispatcher.getDispatchHandler = function (e) {
     return eY[e];
 };
-let e6 = new c.A("ConnectionStore"),
-    e5 = 0,
-    e7 = null,
-    e8 = !0,
+let e5 = new c.A("ConnectionStore"),
+    e7 = 0,
     e4 = null,
-    e9 = null;
-function te() {
+    e8 = !0,
+    e9 = null,
+    te = null;
+function tt() {
     $.update();
 }
-function tt() {
+function tn() {
     return ($.update(), !1);
 }
-function tn() {
+function ti() {
     return (K.update(), !1);
 }
-function ti(e) {
+function tr(e) {
     Y.isSessionEstablished() && Y.streamDelete(e);
 }
-class tr extends a.Ay.Store {
+class ta extends a.Ay.Store {
     static displayName = "GatewayConnectionStore";
     initialize() {
         (this.waitFor(f.A, h.default, I.A, p.A, m.Ay, _.A, g.A, T.A, S.Ay, N.A, C.A, A.A),
-            this.syncWith([m.Ay], tt),
-            this.syncWith([N.A], tn));
+            this.syncWith([m.Ay], tn),
+            this.syncWith([N.A], ti));
     }
     getSocket() {
         return Y;
@@ -2093,23 +2094,23 @@ class tr extends a.Ay.Store {
         return Y.isSessionEstablished() || __OVERLAY__;
     }
     lastTimeConnectedChanged() {
-        return e5;
+        return e7;
     }
 }
-let ta = new tr(l.h, {
+let ts = new ta(l.h, {
     START_SESSION: function () {
         return Y.isClosed()
-            ? (e6.verbose("Socket is reconnecting because of starting new session"), Y.connect())
-            : (e6.verbose("Socket is not reconnecting during a new session because it is not closed"), !1);
+            ? (e5.verbose("Socket is reconnecting because of starting new session"), Y.connect())
+            : (e5.verbose("Socket is not reconnecting during a new session because it is not closed"), !1);
     },
     LOGIN_SUCCESS: function () {
         return (
-            e6.verbose("session refresh dispatched", { isEstablished: Y.isSessionEstablished() }),
+            e5.verbose("session refresh dispatched", { isEstablished: Y.isSessionEstablished() }),
             !!Y.isSessionEstablished() && (Y.close(), Y.connect())
         );
     },
     LOGOUT: function (e) {
-        (e.isSwitchingAccount && K.handleAccountSwitch(), e6.verbose("Closing socket because of logout"), Y.close());
+        (e.isSwitchingAccount && K.handleAccountSwitch(), e5.verbose("Closing socket because of logout"), Y.close());
     },
     CLEAR_CACHES: function (e) {
         return (
@@ -2122,7 +2123,7 @@ let ta = new tr(l.h, {
     },
     CONNECTION_OPEN: (e) => {
         !(async function (e) {
-            ((e5 = Date.now()), (e7 = e.sessionId), K.handleConnectionOpen());
+            ((e7 = Date.now()), (e4 = e.sessionId), K.handleConnectionOpen());
             let t = {},
                 n = s.w.get("discord_update_restart_timestamp"),
                 i = null != n && Date.now() - parseInt(n, 10) < 3e5;
@@ -2136,32 +2137,33 @@ let ta = new tr(l.h, {
                     window?.performance?.getEntriesByType?.("navigation")?.[0]?.type === "reload" ||
                         n ||
                         i ||
-                        (await e3?.processUtils?.getLastCrash?.())?.rendererCrashReason != null ||
+                        (await e6?.processUtils?.getLastCrash?.())?.rendererCrashReason != null ||
                         !e8)
                 ) {
                     let e = p.A.getChannel(r);
                     null != e && ((t = { guildId: e.getGuildId(), channelId: r }), (0, E.A)(r));
                 } else (g.A.setLastSessionVoiceChannelId(null != r ? r : null), o.default.selectVoiceChannel(null));
             }
-            ($.update(t, !0), (e8 = !1), (e9 = null));
+            ($.update(t, !0), (e8 = !1), (te = null));
         })(e);
     },
     CONNECTION_RESUMED: function () {
-        e9 = null;
+        te = null;
     },
     CONNECTION_CLOSED: function () {
-        (e6.verbose("connection closed dispatched"), (e5 = Date.now()));
+        (e5.verbose("connection closed dispatched"), (e7 = Date.now()));
     },
     RTC_CONNECTION_STATE: function (e) {
-        if (e.state !== V.S7L.DISCONNECTED) return !1;
+        if ((e.context === e3.x.DEFAULT && e.state === V.S7L.RTC_CONNECTED && tt(), e.state !== V.S7L.DISCONNECTED))
+            return !1;
         e.willReconnect && (null != e.streamKey ? Y.streamPing(e.streamKey) : Y.voiceServerPing());
     },
     VOICE_CHANNEL_SELECT: function (e) {
         return (
             $.update({ guildId: e.guildId, channelId: e.channelId }),
-            (e9 = e.lockVoiceStateForResume && null != e.channelId ? e.channelId : null),
+            (te = e.lockVoiceStateForResume && null != e.channelId ? e.channelId : null),
             (0, O.un)() &&
-                e4 === V.g6G.BACKGROUND &&
+                e9 === V.g6G.BACKGROUND &&
                 (null == e.channelId ? Y.close(!0) : Y.isClosed() && (z.V(!1), Y.connect())),
             !1
         );
@@ -2170,9 +2172,9 @@ let ta = new tr(l.h, {
         let { voiceStates: t } = e;
         return t.reduce((e, t) => {
             if (h.default.getId() !== t.userId) return e;
-            if (t.sessionId === e7) {
-                if (null != e9)
-                    return (e6.verbose("Ignoring voice state for own session due to VSU lock on channel:", e9), e);
+            if (t.sessionId === e4) {
+                if (null != te)
+                    return (e5.verbose("Ignoring voice state for own session due to VSU lock on channel:", te), e);
                 $.setState({ guildId: t.guildId, channelId: t.channelId });
             } else {
                 if (t.guildId !== $.guildId) return e;
@@ -2181,6 +2183,7 @@ let ta = new tr(l.h, {
             return !0;
         }, !1);
     },
+    VOICE_SERVER_UPDATE: tt,
     GUILD_DELETE: function (e) {
         e.guild.id === $.guildId && $.setState({ guildId: null, channelId: null });
     },
@@ -2191,7 +2194,7 @@ let ta = new tr(l.h, {
     CALL_DELETE: function (e) {
         let { channelId: t } = e;
         if (t === $.channelId) {
-            if (e9 === t) return !1;
+            if (te === t) return !1;
             $.setState({ guildId: null, channelId: null });
         }
     },
@@ -2199,13 +2202,13 @@ let ta = new tr(l.h, {
         return (
             (0, O.un)()
                 ? (h.default.isAuthenticated() &&
-                      (e4 === V.g6G.INACTIVE && e.state === V.g6G.BACKGROUND && null == $.channelId
+                      (e9 === V.g6G.INACTIVE && e.state === V.g6G.BACKGROUND && null == $.channelId
                           ? Y.close(!0)
-                          : e4 === V.g6G.BACKGROUND &&
+                          : e9 === V.g6G.BACKGROUND &&
                             e.state === V.g6G.ACTIVE &&
                             Y.isClosed() &&
                             (z.V(!1), Y.connect())),
-                  (e4 = e.state))
+                  (e9 = e.state))
                 : e.state === V.g6G.ACTIVE &&
                   (z.V(!1), h.default.isAuthenticated() && Y.resetBackoff("App state is active")),
             !1
@@ -2250,15 +2253,15 @@ let ta = new tr(l.h, {
             !1
         );
     },
-    STREAM_CREATE: te,
-    STREAM_UPDATE_SETTINGS: te,
+    STREAM_CREATE: tt,
+    STREAM_UPDATE_SETTINGS: tt,
     STREAM_START: function (e) {
         let { streamType: t, guildId: n, channelId: i } = e;
         if (Y.isSessionEstablished()) {
             let e = null != n ? p.A.getChannel(i)?.rtcRegion : I.A.getCall(i)?.region;
             Y.streamCreate(t, n, i, e ?? T.A.getPreferredRegion());
         }
-        return (te(), !1);
+        return (tt(), !1);
     },
     STREAM_WATCH: function (e) {
         let { streamKey: t, allowMultiple: n } = e;
@@ -2269,7 +2272,7 @@ let ta = new tr(l.h, {
                 ((e = C.A.getAllActiveStreamKeys().find((e) => (0, u.Iy)(e).ownerId === h.default.getId())),
                     C.A.getAllActiveStreamKeys()
                         .filter((t) => t !== e)
-                        .forEach((e) => ti(e)));
+                        .forEach((e) => tr(e)));
             }
             Y.streamWatch(t);
         }
@@ -2277,7 +2280,7 @@ let ta = new tr(l.h, {
     },
     STREAM_STOP: function (e) {
         let { streamKey: t } = e;
-        return (ti(t), te(), !1);
+        return (tr(t), tt(), !1);
     },
     STREAM_SET_PAUSED: function (e) {
         let { streamKey: t, paused: n } = e;
@@ -2301,12 +2304,12 @@ let ta = new tr(l.h, {
     RESET_SOCKET: function (e) {
         Y.connectionState !== R.A.WILL_RECONNECT && Y.resetSocketAndClearCacheOnError(e.args);
     },
-    CLIPS_SETTINGS_UPDATE: te,
-    RUNNING_GAMES_CHANGE: te,
+    CLIPS_SETTINGS_UPDATE: tt,
+    RUNNING_GAMES_CHANGE: tt,
     USER_SETTINGS_PROTO_UPDATE: function (e) {
         e.settings.type === e2.oD.PRELOADED_USER_SETTINGS &&
             e.settings.proto.clips?.allowVoiceRecording != null &&
-            te();
+            tt();
     },
-    PASS_THE_CONTROLLER_UPDATE: te,
+    PASS_THE_CONTROLLER_UPDATE: tt,
 });

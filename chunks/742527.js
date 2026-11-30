@@ -17,8 +17,8 @@ var l = s(477900),
     g = s(821609),
     v = s(157559),
     S = s(444927),
-    y = s(77729),
-    A = s(90804),
+    A = s(77729),
+    y = s(90804),
     C = s(793574),
     E = s(688810),
     _ = s(139286),
@@ -204,7 +204,7 @@ var ex = s(289873),
 var eg = s(344390),
     ev = s(742459),
     eS = s(273626);
-let ey = [
+let eA = [
     "GQgGHISKZ5aYqYeYhX9isDUHGw",
     "bAgKFITWhoVvmHVRuokCdjVQaA",
     "XAgGDIJ/ipadd3iCiYUcWpCZBA",
@@ -217,7 +217,7 @@ let ey = [
     "WggKDILeh3ePZpd6l4jln1b5SQ",
     "4PgJJIJVl3eAaod2iJeHj7tE8Q",
 ];
-async function eA(e) {
+async function ey(e) {
     var t;
     let s,
         { width: l, height: i, types: r = [d.fS.CAMERA, d.fS.SCREEN, d.fS.WINDOW] } = e,
@@ -285,7 +285,7 @@ async function eA(e) {
                 })
                 .map((e, t) => {
                     let [s, l] = e,
-                        i = ey[t % ey.length],
+                        i = eA[t % eA.length],
                         r = Uint8Array.from(atob(i), (e) => e.charCodeAt(0)),
                         n = (0, eg.V1)(r);
                     return { id: "camera:" + l.id, name: l.name, url: n };
@@ -431,12 +431,12 @@ function eF() {
                                 return;
                             }
                         } catch {}
-                        let { windowSources: e } = await eA({ width: 960, height: 540, types: [d.fS.WINDOW] }),
+                        let { windowSources: e } = await ey({ width: 960, height: 540, types: [d.fS.WINDOW] }),
                             t = e.find((e) => (0, em.A)(e.id, i));
                         null != t && (s(t.url), n(!1));
                         return;
                     }
-                    let { screenSources: r, windowSources: a } = await eA({
+                    let { screenSources: r, windowSources: a } = await ey({
                             width: 960,
                             height: 540,
                             types: [d.fS.SCREEN, d.fS.WINDOW],
@@ -1373,7 +1373,7 @@ function eX(e) {
                 }, [r, s, a, o]));
         })(t, eW.FX));
     let [{ nativeSourceType: s }, r] = eD(),
-        n = (0, T.cX)() && o().satisfies(y.A?.os.release, eQ.WZ),
+        n = (0, T.cX)() && o().satisfies(A.A?.os.release, eQ.WZ),
         a = N.Ay.getUseGamescopeCapture(),
         c = a ? "gamescope" : "screen";
     return (0, l.jsxs)("div", {
@@ -1529,12 +1529,12 @@ function e7(e) {
                 return null;
             }, [s, t, j, n]));
     i.useEffect(() => ((0, eY.a2)(), eY.e0), []);
-    let A = i.useMemo(() => [...n].sort((e, t) => e5(t, S?.source.id, p, v) - e5(e, S?.source.id, p, v)), [S, n, p, v]);
+    let y = i.useMemo(() => [...n].sort((e, t) => e5(t, S?.source.id, p, v) - e5(e, S?.source.id, p, v)), [S, n, p, v]);
     if (h) {
         if (!1 === m) {
             let e = !1;
             if ((0, T.cX)()) {
-                let t = y.A?.app.getVersion();
+                let t = A.A?.app.getVersion();
                 e = !eJ.M || "0.0.0" === t || o().satisfies(t, "0.0.363");
             }
             return (0, l.jsxs)("div", {
@@ -1563,7 +1563,7 @@ function e7(e) {
         return (0, l.jsx)("div", { className: e2.Lq, children: (0, l.jsx)(ex.y, {}) });
     }
     let C = [];
-    return ((C = f === d.fS.WINDOW ? A : f === d.fS.SCREEN ? c : a), f === d.fS.CAMERA && 0 === C.length)
+    return ((C = f === d.fS.WINDOW ? y : f === d.fS.SCREEN ? c : a), f === d.fS.CAMERA && 0 === C.length)
         ? (0, l.jsx)(e8, {})
         : (0, l.jsx)("div", {
               className: e2.zr,
@@ -1612,7 +1612,7 @@ var e9 = s(505312),
     ts = s(165862),
     tl = s(477782),
     ti = s(270816),
-    tr = s(293651),
+    tr = s(174100),
     tn = s(310685),
     ta = s(498642),
     to = s(309010),
@@ -1686,8 +1686,8 @@ function tg(e) {
 }
 var tv = s(731854),
     tS = s(461571),
-    ty = s(256138);
-let tA = [
+    tA = s(256138);
+let ty = [
         {
             value: eR.jQ.PRESET_AUTO,
             canUse: (e) => e !== d.fS.CAMERA && (0, eN.eO)({ location: "StreamOptionsMenu" }).allowAutoQuality,
@@ -1706,7 +1706,7 @@ let tA = [
 function t_(e) {
     let { label: t } = e;
     return (0, l.jsxs)("div", {
-        className: ty.g,
+        className: tA.g,
         children: [t, (0, l.jsx)(tt.NitroWheelIcon, { size: "xs", color: Q.A.unsafe_rawColors.GUILD_BOOSTING_PINK })],
     });
 }
@@ -1731,14 +1731,14 @@ function tw(e) {
         g = p ?? j,
         v = (0, tn.TC)(g, "GoLiveStreamOptions"),
         S = (0, u.bG)(
-            [$.A, et.A],
+            [$.A, et.A, O.A],
             () => {
                 let e = $.A.getChannel(g);
-                return (0, tr.HB)(e, et.A.getGuild(e?.guild_id));
+                return (0, tr.HB)(e, et.A.getGuild(e?.guild_id), O.A.getRTCConnection());
             },
             [g],
         ),
-        y = (0, u.bG)(
+        A = (0, u.bG)(
             [$.A, ta.A],
             () => {
                 if (null == j) return !0;
@@ -1750,7 +1750,7 @@ function tw(e) {
             },
             [j],
         ),
-        A = tf(),
+        y = tf(),
         [E, _] = tg(eR.jQ.PRESET_VIDEO) ?? [eR.on.RESOLUTION_720, eR.kn.FPS_30],
         [w, I] = tg(eR.jQ.PRESET_DOCUMENTS) ?? [eR.on.RESOLUTION_SOURCE, eR.kn.FPS_15],
         N = (0, ti.H)({
@@ -1778,7 +1778,7 @@ function tw(e) {
         children: [
             (0, l.jsx)(tl.rX, {
                 label: ec.intl.string(eo.default.P2pjmy),
-                children: tA
+                children: ty
                     .filter((e) => {
                         let { canUse: t } = e;
                         return t(x);
@@ -1845,7 +1845,7 @@ function tw(e) {
                                                 s !== eR.on.RESOLUTION_720 ? (0, l.jsx)(t_, { label: tu(s) }) : tu(s),
                                             action: () =>
                                                 (function (e) {
-                                                    if (!(0, eO.A)(c, e, h, R.default.getCurrentUser(), A))
+                                                    if (!(0, eO.A)(c, e, h, R.default.getCurrentUser(), y))
                                                         return (
                                                             t(),
                                                             tx({
@@ -1873,7 +1873,7 @@ function tw(e) {
                                             e === eR.kn.FPS_60 ? (0, l.jsx)(t_, { label: `${e}fps` }) : `${e}fps`,
                                         action: () =>
                                             (function (e) {
-                                                if (!(0, eO.A)(c, f, e, R.default.getCurrentUser(), A))
+                                                if (!(0, eO.A)(c, f, e, R.default.getCurrentUser(), y))
                                                     return (
                                                         t(),
                                                         tx({ analyticsLocation: C.A.GO_LIVE_MODAL_SETTINGS_SELECTION })
@@ -1913,7 +1913,7 @@ function tw(e) {
                         label: ec.intl.string(eo.default.H3QjqX),
                         action: () => m({ type: "set_hide_preview", hidePreview: !n }),
                     }),
-                    y &&
+                    A &&
                         (0, l.jsx)(tl.sL, {
                             id: "stream-option-notify",
                             checked: r,
@@ -2078,7 +2078,7 @@ function tK() {
                 : e === eR.jQ.PRESET_AUTO
                   ? ec.intl.string(eo.default.m4jtlc)
                   : void 0,
-        y = (0, u.bG)([N.Ay], () => N.Ay.getUseSystemScreensharePicker() && (0, T.j9)());
+        A = (0, u.bG)([N.Ay], () => N.Ay.getUseSystemScreensharePicker() && (0, T.j9)());
     return (0, l.jsxs)("div", {
         className: tq.zr,
         children: [
@@ -2143,7 +2143,7 @@ function tK() {
                                 }),
                             !i &&
                                 !g &&
-                                y &&
+                                A &&
                                 (0, l.jsxs)(l.Fragment, {
                                     children: [(0, l.jsx)(tX, {}), ec.intl.string(eo.default["n9/rUq"])],
                                 }),
@@ -2187,7 +2187,7 @@ function t2(e) {
             [N.Ay],
             () =>
                 (N.Ay.getUseSystemScreensharePicker() || N.Ay.getUseGamescopeCapture()) &&
-                ((0, T.j9)() || ((0, T.cX)() && o().satisfies(y.A?.os.release, eQ.WZ))),
+                ((0, T.j9)() || ((0, T.cX)() && o().satisfies(A.A?.os.release, eQ.WZ))),
         ),
         { analyticsLocations: V } = (0, E.Ay)(P, C.A.GO_LIVE_MODAL_V2);
     (0, _.A)(
@@ -2236,7 +2236,7 @@ function t2(e) {
                     (ew.A.hasPermission(eM.iL.SCREEN_RECORDING, { showAuthorizationError: !1 }).then((e) =>
                         m({ type: "set_has_permission", value: e }),
                     ),
-                        y.A.window.getMediaSourceId?.().then((e) => {
+                        A.A.window.getMediaSourceId?.().then((e) => {
                             m({ type: "set_discord_source_id", sourceId: e ?? "" });
                         }));
                 }, []),
@@ -2257,7 +2257,7 @@ function t2(e) {
                 o = { width: 447, height: 251, types: e ? tJ : t1 };
             return (
                 !(async function e() {
-                    let { screenSources: s, windowSources: a, cameraSources: c } = await eA(o);
+                    let { screenSources: s, windowSources: a, cameraSources: c } = await ey(o);
                     r.current > i ||
                         (t({ type: "set_source_candidates", screenSources: s, windowSources: a, deviceSources: c }),
                         l.start(n, e));
@@ -2306,7 +2306,7 @@ function t2(e) {
             [t, k, W, V],
         );
     async function ei(e) {
-        let t = await (0, A.A)({ channelId: e }),
+        let t = await (0, y.A)({ channelId: e }),
             s = a ?? B;
         t && null != s && el(s);
     }

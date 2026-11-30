@@ -2335,8 +2335,7 @@
     "kind": "user",
     "defaultConfig": {
       "enabled": false,
-      "newTabExperience": "popout",
-      "newTabPopoutRowStyle": "two_line"
+      "newTabExperience": "popout"
     },
     "variations": {
       "0": {
@@ -2345,18 +2344,11 @@
       },
       "1": {
         "enabled": true,
-        "newTabExperience": "popout",
-        "newTabPopoutRowStyle": "two_line"
+        "newTabExperience": "popout"
       },
       "2": {
         "enabled": true,
-        "newTabExperience": "friends",
-        "newTabPopoutRowStyle": "two_line"
-      },
-      "3": {
-        "enabled": true,
-        "newTabExperience": "popout",
-        "newTabPopoutRowStyle": "quickswitcher"
+        "newTabExperience": "friends"
       }
     }
   },

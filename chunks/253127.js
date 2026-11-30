@@ -704,7 +704,7 @@ if (null == e6 || "0.0.0" !== e6.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new eW.A().log(
-    `[BUILD INFO] Release Channel: ${e5}, Build Number: 682643, Version Hash: ca683c078db0ce0c86347afeadb1faec554d35d6`,
+    `[BUILD INFO] Release Channel: ${e5}, Build Number: 682648, Version Hash: 74221895fc2f70985e68bc2b3aa6cfc643af2f55`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eg.A.initBasic(),
@@ -776,7 +776,7 @@ let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "682643";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "682648";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || eF.Ay.setCrashInformation(eU.du.BuildNumber, r);
         let s = eV?.processUtils?.getLastCrash;
@@ -5080,8 +5080,8 @@ function sd() {
 }
 let sc = (0, i9.Fe)({
         createPromise: () =>
-            Promise.all([n.e(644201), n.e(736926), n.e(102698), n.e(912601), n.e(450309)]).then(n.bind(n, 847868)),
-        webpackId: 847868,
+            Promise.all([n.e(183803), n.e(736926), n.e(102698), n.e(912601), n.e(450309)]).then(n.bind(n, 102412)),
+        webpackId: 102412,
         name: "ChannelTabBar",
     }),
     su = (0, i9.Fe)({ createPromise: sd, webpackId: 824042 }),
@@ -15954,6 +15954,7 @@ let Ij = new Set([
         rK.M.NITRO_FILE_UPLOAD_1GB_ANNOUNCEMENT,
         rK.M.NITRO_FILE_UPLOAD_1GB_UPSELL,
         rK.M.AUTOCLIPPING_EARLY_ACCESS_NITRO_TAB_CUE,
+        rK.M.VOICEMOD_3P_POPOVER,
     ]),
     IW = (e) => {
         var t, n;
@@ -17270,7 +17271,7 @@ let pH = "isHideDevBanner",
                     className: to()(pV.Wz, pV.mr),
                     children: [
                         (0, b.jsx)(pB, { className: pV.Kk }),
-                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "682643" }),
+                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "682648" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })
