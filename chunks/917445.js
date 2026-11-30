@@ -1,14 +1,15 @@
-n.d(t, { A: () => E });
-var i = n(803306),
-    r = n(654107),
-    a = n(969935),
-    s = n(370480),
-    l = n(734057),
-    o = n(696451),
-    d = n(851767),
-    c = n(253932),
-    u = n(486020);
-function _(e, t) {
+n.d(t, { A: () => A });
+var i = n(51906),
+    r = n(803306),
+    a = n(654107),
+    s = n(969935),
+    l = n(370480),
+    o = n(734057),
+    d = n(696451),
+    c = n(851767),
+    u = n(253932),
+    _ = n(486020);
+function E(e, t) {
     let n;
     if ("u" < typeof Image) return;
     let i = e.user?.id;
@@ -16,56 +17,56 @@ function _(e, t) {
         "" === i ||
         (null != t &&
             e.guild_member_profile?.banner != null &&
-            (n = (0, u.ns)({
+            (n = (0, _.ns)({
                 id: i,
                 guildId: t,
                 banner: e.guild_member_profile.banner,
-                canAnimate: c.kt.getSetting(),
+                canAnimate: u.kt.getSetting(),
                 size: 600,
             })),
         e?.user_profile?.banner != null &&
-            (n = (0, u.z)({ id: i, banner: e.user_profile.banner, canAnimate: c.kt.getSetting(), size: 600 })),
+            (n = (0, _.z)({ id: i, banner: e.user_profile.banner, canAnimate: u.kt.getSetting(), size: 600 })),
         null == n || (new Image().src = n));
 }
-function E(e, t) {
+function A(e, t) {
     let {
         type: n,
-        withMutualGuilds: c = !1,
-        withMutualFriendsCount: u = !1,
-        withMutualFriends: E = !1,
-        waitForRefetch: A = !0,
-        guildId: f,
-        channelId: h,
-        joinRequestId: I,
-        abortSignal: p,
+        withMutualGuilds: u = !1,
+        withMutualFriendsCount: _ = !1,
+        withMutualFriends: A = !1,
+        waitForRefetch: f = !0,
+        guildId: h,
+        channelId: I,
+        joinRequestId: p,
+        abortSignal: m,
     } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-    if ("" === e || d.A.isFetchingProfile(e, f)) return Promise.resolve();
-    let m = d.A.getUserProfile(e),
-        g = d.A.getGuildMemberProfile(e, f),
-        T = null != f ? g : m,
-        S = Date.now() - (T?.fetchEndedAt ?? 0) >= 6e4;
-    if ((T?.fetchError?.status === 404 || T?.fetchError?.status === 429) && !S) return Promise.resolve();
-    let N = d.A.getMutualGuilds(e),
-        C = d.A.getMutualFriends(e),
-        O = d.A.getMutualFriendsCount(e),
-        R = null == f ? null == m : null == g,
-        L = !R && (S || (null == N && c) || (null == C && E) || (null == O && u));
-    if (!R && !L) return Promise.resolve();
-    let y = null != f ? g?.profileEffect : m?.profileEffect;
-    null != y && (0, a.RE)(y.skuId);
-    let D = null != f ? g?.profileFrame : m?.profileFrame;
-    (null != D && (0, a.RE)(D.skuId), null != t && (0, r.l0)(t));
-    let b = {
+    if ("" === e || c.A.isFetchingProfile(e, h)) return Promise.resolve();
+    let g = c.A.getUserProfile(e),
+        T = c.A.getGuildMemberProfile(e, h),
+        S = null != h ? T : g,
+        N = Date.now() - (S?.fetchEndedAt ?? 0) >= 6e4;
+    if ((S?.fetchError?.status === 404 || S?.fetchError?.status === 429) && !N) return Promise.resolve();
+    let C = c.A.getMutualGuilds(e),
+        O = c.A.getMutualFriends(e),
+        R = c.A.getMutualFriendsCount(e),
+        L = null == h ? null == g : null == T,
+        y = !L && (N || (null == C && u) || (null == O && A) || (null == R && _));
+    if (!L && !y) return Promise.resolve();
+    let D = null != h ? T?.profileEffect : g?.profileEffect;
+    null != D && (0, s.RE)(D.skuId);
+    let b = null != h ? T?.profileFrame : g?.profileFrame;
+    (null != b && (0, s.RE)(b.skuId), null != t && (0, a.l0)(t));
+    let v = {
             type: n,
-            withMutualGuilds: c,
-            withMutualFriends: E,
-            withMutualFriendsCount: u,
-            guildId: f,
-            joinRequestId: I,
-            abortSignal: p,
+            withMutualGuilds: u,
+            withMutualFriends: A,
+            withMutualFriendsCount: _,
+            guildId: h,
+            joinRequestId: p,
+            abortSignal: m,
             connectionsRoleId:
-                null == f ? void 0 : (0, s._g)({ guildMember: o.Ay.getMember(f, e), channel: l.A.getChannel(h) })?.id,
+                null == h ? void 0 : (0, l._g)({ guildMember: d.Ay.getMember(h, e), channel: o.A.getChannel(I) })?.id,
         },
-        v = (0, i.eO)(e, b, _);
-    return L && !A ? Promise.resolve() : v;
+        P = (0, r.eO)(e, v, E);
+    return y && !f ? ((0, i.yO)(P), Promise.resolve()) : P;
 }

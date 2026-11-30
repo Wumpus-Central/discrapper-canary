@@ -750,10 +750,8 @@ let eq = (e) => {
         }, [c]);
         let v = a.useCallback(
             (e) => {
-                let t = null != u ? new RegExp(u) : null;
-                null == t || t.test(e)
-                    ? null != e && (_(null), g(e), o({ value: e, isValid: !0 }))
-                    : (_(E.intl.string(E.t["24xrGb"])), o({ value: e, isValid: !1 }));
+                let t = null == u || new RegExp(u).test(e);
+                (g(e), _(t || "" === e ? null : E.intl.string(E.t["24xrGb"])), o({ value: e, isValid: t }));
             },
             [o, u],
         );
