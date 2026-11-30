@@ -666,10 +666,7 @@ let eo = {
     ]),
     eh = r().omit(ed, ["codeBlock", "blockQuote", "br"]),
     eI = r().omit(ed, ["codeBlock", "br", "inlineCode"]),
-    ep = {
-        ...r().pick(ed, ["escape", "emoticon", "text", "strong", "em", "u", "s", "inlineCode", "timestamp"]),
-        emoji: { ...ed.emoji, match: (e, t, n) => (t.nested ? ed.emoji.match(e, t, n) : null) },
-    };
+    ep = r().pick(ed, ["escape", "emoticon", "text", "strong", "em", "u", "s", "inlineCode", "timestamp"]);
 function em(e, t) {
     return 0 === e.length || 0 === t || "" === e.charAt(t - 1).trim();
 }
