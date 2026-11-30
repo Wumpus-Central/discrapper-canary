@@ -1,7 +1,6 @@
 var i = n(45938),
     r = n(682901);
-let a = [r.gD.PREMIUM_MONTH_TIER_2, r.gD.PREMIUM_YEAR_TIER_2];
-function s(e) {
+function a(e) {
     return e === r.gD.PREMIUM_MONTH_TIER_2 || e === r.gD.PREMIUM_YEAR_TIER_2;
 }
 n.d(
@@ -10,12 +9,9 @@ n.d(
     {
         Cu: function (e) {
             let { isGift: t, giftRecipient: n, planOptions: r } = e;
-            return t && null != n && (0, i.Ik)(n) && r.some(s);
+            return t && null != n && (0, i.Ik)(n) && r.some(a);
         },
-        RG: function (e) {
-            return [...a.filter((t) => e.includes(t)), ...e.filter((e) => !s(e))];
-        },
-        dI: s,
+        dI: a,
         o_: function (e) {
             switch (e) {
                 case r.gD.PREMIUM_MONTH_TIER_2:

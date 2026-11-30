@@ -726,10 +726,9 @@ function ev(e) {
             },
             [m, C],
         ),
-        S = i.useMemo(() => (m ? (0, x.RG)(n) : n), [m, n]),
-        g = i.useMemo(
+        S = i.useMemo(
             () =>
-                S.map((n) => {
+                n.map((n) => {
                     let { isCurrentPlan: i, disabled: r } = eP(p, n);
                     return (0, l.jsx)(
                         em.Ay,
@@ -749,14 +748,14 @@ function ev(e) {
                         n,
                     );
                 }),
-            [e.disabled, S, a, p, t, u, o, c, d, m],
+            [e.disabled, n, a, p, t, u, o, c, d, m],
         );
     return (0, l.jsx)("div", {
         ref: r,
         ...f,
         "aria-label": m ? D.intl.string(D.t["3E5hXj"]) : void 0,
         onKeyDown: E,
-        children: g,
+        children: S,
     });
 }
 function ex(e, t) {

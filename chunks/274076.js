@@ -30,39 +30,35 @@ n.d(
             return (0, l.jsxs)("div", {
                 children: [
                     I &&
-                        (0, l.jsxs)("div", {
+                        (0, l.jsx)("div", {
                             className: p.Os,
+                            children: (0, l.jsx)("div", {
+                                "aria-hidden": !0,
+                                style: { display: "contents" },
+                                children:
+                                    null != i
+                                        ? (0, l.jsx)(d.A, {
+                                              giftStyle: i,
+                                              defaultAnimationState: c.oA.ACTION,
+                                              idleAnimationState: c.oA.LOOP,
+                                              shouldAnimate: !0,
+                                              className: p.lY,
+                                          })
+                                        : (0, l.jsx)(a.y, { className: p.u1 }),
+                            }),
+                        }),
+                    I &&
+                        g &&
+                        (0, l.jsxs)("div", {
+                            className: r()(p.b7, p.Ow),
                             children: [
-                                (0, l.jsx)("div", {
-                                    "aria-hidden": !0,
-                                    style: { display: "contents" },
-                                    children:
-                                        null != i
-                                            ? (0, l.jsx)(d.A, {
-                                                  giftStyle: i,
-                                                  defaultAnimationState: c.oA.ACTION,
-                                                  idleAnimationState: c.oA.LOOP,
-                                                  shouldAnimate: !0,
-                                                  className: p.lY,
-                                              })
-                                            : (0, l.jsx)(a.y, { className: p.u1 }),
+                                (0, l.jsx)(o.A, {
+                                    sound: C,
+                                    onSelect: function (e) {
+                                        null != E && E(null == e ? void 0 : e);
+                                    },
                                 }),
-                                g &&
-                                    (0, l.jsxs)("div", {
-                                        className: r()(p.b7, p.Ow),
-                                        children: [
-                                            (0, l.jsx)(o.A, {
-                                                sound: C,
-                                                onSelect: function (e) {
-                                                    null != E && E(null == e ? void 0 : e);
-                                                },
-                                            }),
-                                            (0, l.jsx)(m.A, {
-                                                setEmojiConfetti: f,
-                                                emojiConfetti: null == h ? void 0 : h,
-                                            }),
-                                        ],
-                                    }),
+                                (0, l.jsx)(m.A, { setEmojiConfetti: f, emojiConfetti: null == h ? void 0 : h }),
                             ],
                         }),
                     (0, l.jsx)("div", { className: p.__invalid_selectPlanDivider }),
