@@ -1,38 +1,43 @@
 (n(323874), n(14289), n(35956));
 var i = n(51906),
     r = n(620632),
-    a = n(277817),
-    s = n(46653),
-    l = n(956518),
-    o = n(652215);
-let d = new Map();
-async function c(e, t, n, i) {
-    if (null != i) return { ticket: await _(e, t, n, i), prefetched: !1 };
-    let r = u(e, t, n),
-        a = d.get(r);
-    if ((d.delete(r), null != a && a.expiresAt > Date.now()))
+    a = n(430593),
+    s = n(436845),
+    l = n(46653),
+    o = n(956518),
+    d = n(652215),
+    c = n(935213);
+let u = new Map();
+async function _(e, t, n, i) {
+    if (null != i) return { ticket: await A(e, t, n, i), prefetched: !1 };
+    let r = E(e, t, n),
+        a = u.get(r);
+    if ((u.delete(r), null != a && a.expiresAt > Date.now()))
         try {
             let e = await a.ticket;
             if (null != e) return { ticket: e, prefetched: !0 };
         } catch {}
-    return { ticket: await _(e, t, n), prefetched: !1 };
+    return { ticket: await A(e, t, n), prefetched: !1 };
 }
-function u(e, t, n) {
-    return [s.default.getId(), e, t ?? "", n ?? ""].join(":");
+function E(e, t, n) {
+    return [l.default.getId(), e, t ?? "", n ?? ""].join(":");
 }
-async function _(e, t, n, s) {
-    let l;
-    null != (l = E(e)) && (0, i.yO)(fetch((0, a.s)(l), { method: "GET", mode: "no-cors", credentials: "omit" }));
-    let d = { use_stateless_ticket: !0 };
-    return (
-        null != s && ((d.invite_channel_id = s.channelId), (d.invite_message_id = s.messageId)),
-        null != t && (d.channel_id = t),
-        null != n && (d.surface = n),
-        (await r.Bo.post({ url: o.Rsh.APPLICATION_PROXY_TICKET(e), body: d, rejectWithError: !0 })).body.ticket
-    );
+async function A(e, t, n, l) {
+    let o;
+    null != (o = f(e)) && (0, i.yO)(fetch((0, s.s)(o), { method: "GET", mode: "no-cors", credentials: "omit" }));
+    let u = { use_stateless_ticket: !0 };
+    (null != l && ((u.invite_channel_id = l.channelId), (u.invite_message_id = l.messageId)),
+        null != t && (u.channel_id = t),
+        null != n && (u.surface = n));
+    let _ = (function () {
+        let e = a.A.getGrant();
+        if (null != e && new URL((0, r.TP)(), location.href).origin === location.origin) return { [c.T]: e };
+    })();
+    return (await r.Bo.post({ url: d.Rsh.APPLICATION_PROXY_TICKET(e), body: u, headers: _, rejectWithError: !0 })).body
+        .ticket;
 }
-function E(e) {
-    let t = (0, l.Ay)(e);
+function f(e) {
+    let t = (0, o.Ay)(e);
     if (null == t) return null;
     try {
         return new URL("/.discord/prewarm", t).toString();
@@ -45,29 +50,29 @@ n.d(
     {},
     {
         D2: async function (e, t, n, i) {
-            return (await c(e, t, n, i)).ticket;
+            return (await _(e, t, n, i)).ticket;
         },
-        Gt: c,
+        Gt: _,
         M: async function (e, t, n) {
-            let i = u(e, t, n),
-                r = d.get(i);
+            let i = E(e, t, n),
+                r = u.get(i);
             if (null != r && r.expiresAt > Date.now()) return { alreadyPrefetched: !0 };
-            let a = _(e, t, n),
+            let a = A(e, t, n),
                 s = { ticket: a, expiresAt: Date.now() + 6e4 };
-            d.set(i, s);
+            u.set(i, s);
             try {
                 await a;
             } catch (e) {
-                throw (d.get(i) === s && d.delete(i), e);
+                throw (u.get(i) === s && u.delete(i), e);
             }
             return { alreadyPrefetched: !1 };
         },
         SR: function (e) {
-            return (0, r.TP)() + o.Rsh.APPLICATION_PROXY_TICKET(e);
+            return (0, r.TP)() + d.Rsh.APPLICATION_PROXY_TICKET(e);
         },
         WL: function (e, t, n, i) {
-            d.set(u(t, n, i), { ticket: Promise.resolve(e), expiresAt: Date.now() + 6e4 });
+            u.set(E(t, n, i), { ticket: Promise.resolve(e), expiresAt: Date.now() + 6e4 });
         },
-        ah: E,
+        ah: f,
     },
 );
