@@ -263,8 +263,8 @@ async function eo(e) {
 }
 async function ed(e) {
     let t = await eu(e),
-        { ws_ticket: n, remix_preview: i, ...r } = t;
-    return (o.h.dispatch({ type: "CONJURE_PROJECT_CREATE_SUCCESS", project: r }), t);
+        { ws_ticket: n, remix_preview: i, remix_accepted: r, ...a } = t;
+    return (o.h.dispatch({ type: "CONJURE_PROJECT_CREATE_SUCCESS", project: a }), t);
 }
 function ec(e, t) {
     (o.h.dispatch({ type: "APPLICATION_FETCH_SUCCESS", application: t.application, isHydrated: !0 }),
