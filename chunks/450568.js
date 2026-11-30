@@ -80,22 +80,23 @@ function M(e) {
             : w(e, n.toString());
 }
 function w(e, t) {
-    let { onOpenInMediaViewer: i, ...a } = e,
-        n = a.item.originalItem;
+    let { onOpenInMediaViewer: i, onPlay: a, ...n } = e,
+        r = n.item.originalItem;
     return (0, x.$o)({
-        ...a,
+        ...n,
+        onFirstFrame: a,
         showPlaybackSpeedControl: !0,
-        alt: n.description,
+        alt: r.description,
         poster: t,
-        fileSize: n.size,
-        fileName: (0, f.A)(n),
-        src: n.url,
-        placeholder: n.placeholder,
-        placeholderVersion: n.placeholder_version,
-        srcIsAnimated: (0, l.Lt)(n.flags ?? 0, p.sbO.IS_ANIMATED),
+        fileSize: r.size,
+        fileName: (0, f.A)(r),
+        src: r.url,
+        placeholder: r.placeholder,
+        placeholderVersion: r.placeholder_version,
+        srcIsAnimated: (0, l.Lt)(r.flags ?? 0, p.sbO.IS_ANIMATED),
         sourceMetadata: {
-            message: a.message,
-            identifier: { type: "attachment", attachmentId: n.id, filename: n.filename, size: n.size },
+            message: n.message,
+            identifier: { type: "attachment", attachmentId: r.id, filename: r.filename, size: r.size },
         },
     });
 }
