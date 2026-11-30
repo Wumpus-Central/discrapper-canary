@@ -174,7 +174,7 @@ n.d(
                             }
                             h++;
                         }
-                        let R = { ...o, count: u.length };
+                        let R = { ...o, count: u.length, previewEmojis: A.slice(0, 3) };
                         (n.push(R), e.push(f ? 0 : S));
                     }
                     if (null != r)

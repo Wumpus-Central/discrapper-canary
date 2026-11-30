@@ -471,7 +471,7 @@ var em = n(164636),
     ep = n(31498),
     eg = n(598071),
     ex = n(151271),
-    eE = n(759521),
+    eE = n(833086),
     ey = n(256265);
 n(336807);
 var eS = n(857071),
@@ -627,8 +627,8 @@ var eQ = n(113494),
     e2 = n(408822),
     e5 = n(698279),
     e3 = n(252433),
-    e6 = n(495088);
-function e8(e) {
+    e8 = n(495088);
+function e6(e) {
     var t;
     let { playback: n, durationSecs: r, animateWaveformEntrance: a = !1 } = e,
         o = i.useRef(null),
@@ -696,8 +696,8 @@ function e8(e) {
             (0, l.jsx)(X.m, {
                 text: j,
                 children: (0, l.jsx)("div", {
-                    className: s()(e5.VQ, e6.UD),
-                    children: (0, l.jsx)(eK.A, { className: e6.x6, onClick: y, isActive: u, icon: v, "aria-label": N }),
+                    className: s()(e5.VQ, e8.UD),
+                    children: (0, l.jsx)(eK.A, { className: e8.x6, onClick: y, isActive: u, icon: v, "aria-label": N }),
                 }),
             }),
             (0, l.jsx)(e2.A, {
@@ -819,7 +819,7 @@ let e9 = i.memo(function (e) {
         "aria-label": T.intl.string(T.t.lwy6aX),
         children: [
             null != j
-                ? (0, l.jsx)(e8, { playback: j, durationSecs: a.recordedDurationSecs ?? 0, animateWaveformEntrance: S })
+                ? (0, l.jsx)(e6, { playback: j, durationSecs: a.recordedDurationSecs ?? 0, animateWaveformEntrance: S })
                 : (0, l.jsxs)("div", {
                       className: e7.Fg,
                       children: [
@@ -827,9 +827,9 @@ let e9 = i.memo(function (e) {
                               ? (0, l.jsx)(X.m, {
                                     text: T.intl.string(T.t.hHBkuG),
                                     children: (0, l.jsx)("div", {
-                                        className: s()(e5.VQ, e6.UD),
+                                        className: s()(e5.VQ, e8.UD),
                                         children: (0, l.jsx)(eK.A, {
-                                            className: e6.x6,
+                                            className: e8.x6,
                                             onClick: C,
                                             isActive: !1,
                                             icon: eF.StopIcon,
@@ -864,9 +864,9 @@ let e9 = i.memo(function (e) {
             (0, l.jsx)(X.m, {
                 text: T.intl.string(T.t.oyYWHE),
                 children: (0, l.jsx)("div", {
-                    className: s()(e5.VQ, e6.UD),
+                    className: s()(e5.VQ, e8.UD),
                     children: (0, l.jsx)(eK.A, {
-                        className: e6.x6,
+                        className: e8.x6,
                         onClick: () => (0, eq.eT)(n),
                         isActive: !1,
                         icon: eB.TrashIcon,
@@ -877,7 +877,7 @@ let e9 = i.memo(function (e) {
             (0, l.jsx)(X.m, {
                 text: T.intl.string(T.t.TXNS7S),
                 children: (0, l.jsx)("div", {
-                    className: s()(e5.VQ, e6.UD),
+                    className: s()(e5.VQ, e8.UD),
                     onKeyDown: b,
                     children: (0, l.jsx)(eK.A, {
                         ref: r,
@@ -1318,20 +1318,20 @@ var tY = n(575293),
     t2 = n(31717),
     t5 = n(551640),
     t3 = n(970244),
-    t6 = n(29621);
-function t8(e) {
+    t8 = n(29621);
+function t6(e) {
     let { channel: t, scheduledMessageDraft: n } = e,
         { scheduledTimestamp: r } = n,
         s = i.useId();
     return (0, l.jsx)("div", {
-        className: t6.e1,
+        className: t8.e1,
         children: (0, l.jsx)("div", {
-            className: t6.kL,
+            className: t8.kL,
             children: (0, l.jsxs)("div", {
-                className: t6.g3,
+                className: t8.g3,
                 children: [
                     (0, l.jsx)(Y.D, {
-                        className: t6.a3,
+                        className: t8.a3,
                         "aria-describedby": s,
                         onClick: function () {
                             (0, t3.e0)({
@@ -1343,14 +1343,14 @@ function t8(e) {
                         },
                         children: (0, l.jsx)(eW.E, {
                             color: "text-default",
-                            className: t6.Qq,
+                            className: t8.Qq,
                             variant: "body-sm/normal",
                             children: T.intl.formatToPlainString(T.t["MQcRX/"], { timestamp: new Date(r).valueOf() }),
                         }),
                     }),
                     (0, l.jsx)(tm.A, { id: s, children: T.intl.string(T.t.SBcdAN) }),
                     (0, l.jsx)("div", {
-                        className: t6.o1,
+                        className: t8.o1,
                         children: (0, l.jsx)(tj, {
                             onClick: function (e) {
                                 (e.stopPropagation(), x.A.clearDraft(t.id, t2.C.ScheduledMessage));
@@ -1371,8 +1371,8 @@ function t4(e) {
         ? null
         : (0, l.jsxs)(i.Fragment, {
               children: [
-                  r.length > 0 && (0, l.jsx)("div", { className: e6.Vq, children: r }),
-                  n.length > 0 && (0, l.jsx)("div", { className: e6.MD, children: n }),
+                  r.length > 0 && (0, l.jsx)("div", { className: e8.Vq, children: r }),
+                  n.length > 0 && (0, l.jsx)("div", { className: e8.MD, children: n }),
               ],
           });
 }
@@ -1874,9 +1874,9 @@ let nI = i.memo(function (e) {
             },
             [D, T.commands?.enabled, eY],
         ),
-        { submitting: e3, submit: e8, handleSubmit: e7 } = nc(B, T, eS, eb, j.id),
+        { submitting: e3, submit: e6, handleSubmit: e7 } = nc(B, T, eS, eb, j.id),
         { autocompleteRef: tt, handleMaybeShowAutocomplete: tn, handleHideAutocomplete: tr } = ng(),
-        ta = nd(e8, T, eS),
+        ta = nd(e6, T, eS),
         to = nh(eS),
         tm = nm({ editorRef: eS, disabled: eB, textValue: r, channelId: j.id, chatInputType: T, submit: B }),
         tf = i.useCallback(
@@ -1967,7 +1967,7 @@ let nI = i.memo(function (e) {
     let tR = null != P,
         tw = (eB && !((eF || eW) && eH)) || (e3 && T.submit?.useDisabledStylesOnSubmit),
         tM = null;
-    null != eP ? (tM = R?.(eP, eD, e6.g$)) : (!eB || eK) && (tM = O?.(tR, e6.g$));
+    null != eP ? (tM = R?.(eP, eD, e8.g$)) : (!eB || eK) && (tM = O?.(tR, e8.g$));
     let { isVisible: tP, showsUpsell: tD } = (0, nu.A)({
             type: T,
             textValue: r,
@@ -2005,7 +2005,7 @@ let nI = i.memo(function (e) {
                 return (
                     null != t.guild_id &&
                         n === td.oU.NORMAL &&
-                        i.push((0, l.jsx)(tY.A, { guildId: t.guild_id, channel: t, className: e6.UW })),
+                        i.push((0, l.jsx)(tY.A, { guildId: t.guild_id, channel: t, className: e8.UW })),
                     null != r &&
                         e.push(
                             (0, l.jsx)(tV, {
@@ -2017,7 +2017,7 @@ let nI = i.memo(function (e) {
                         ),
                     null != s && e.push((0, l.jsx)(tO, { reply: s, chatInputType: n })),
                     h && e.push((0, l.jsx)(tz, {})),
-                    null != a && e.push((0, l.jsx)(t8, { channel: t, scheduledMessageDraft: a })),
+                    null != a && e.push((0, l.jsx)(t6, { channel: t, scheduledMessageDraft: a })),
                     "timestampMentionInput" === o && i.push((0, l.jsx)(t$, { error: u ?? !1 })),
                     f && e.push((0, l.jsx)(tX, { channelId: t.id })),
                     { stacked: e, floating: i }
@@ -2048,7 +2048,7 @@ let nI = i.memo(function (e) {
     let tZ = null != P ? [Q, tk].filter(Boolean).join(" ") : Q,
         tQ = T.layout === td.wt.INLINE,
         t0 = T.layout === td.wt.FLUSH,
-        t1 = (0, l.jsx)("div", { ref: ey, className: e6.BW }),
+        t1 = (0, l.jsx)("div", { ref: ey, className: e8.BW }),
         t2 = tT ? (0, l.jsx)(w, { align: "right", positionTargetRef: ey, channel: j }) : null,
         t5 =
             null != L
@@ -2088,35 +2088,35 @@ let nI = i.memo(function (e) {
                     (0, l.jsxs)("div", {
                         ref: ec,
                         className: s()(o, {
-                            [e6.gM]: !0,
-                            [e6.Bz]: tP && tU,
-                            [e6.Qv]: tD && tU,
-                            [e6.h9]: tw,
-                            [e6.mr]: K,
-                            [e6.Wn]: d.Fr,
-                            [e6.Ls]: tQ,
-                            [e6.AH]: t0,
-                            [e6.z3]: null != _,
+                            [e8.gM]: !0,
+                            [e8.Bz]: tP && tU,
+                            [e8.Qv]: tD && tU,
+                            [e8.h9]: tw,
+                            [e8.mr]: K,
+                            [e8.Wn]: d.Fr,
+                            [e8.Ls]: tQ,
+                            [e8.AH]: t0,
+                            [e8.z3]: null != _,
                         }),
                         children: [
                             tQ || t0 ? null : (0, l.jsx)(t4, { bars: tW }),
                             (0, l.jsxs)("div", {
                                 ref: eI,
                                 onScroll: tp,
-                                className: s()(c, { [e6.xx]: !0, [e6.k6]: !en, [e6.Ri]: tW.stacked.length > 0 }),
+                                className: s()(c, { [e8.xx]: !0, [e8.k6]: !en, [e8.Ri]: tW.stacked.length > 0 }),
                                 children: [
                                     (0, l.jsx)(tL, { channelId: j.id, chatInputType: T }),
                                     T.hideAttachmentArea
                                         ? null
                                         : (0, l.jsx)(t9.A, { channelId: j.id, type: T, canAttachFiles: eG }),
                                     (0, l.jsxs)("div", {
-                                        className: s()(e6.vW, {
-                                            [e6.mb]: tH,
-                                            [e6.BF]: tw,
-                                            [e6.RL]: T !== td.oU.EDIT && (null != tM || (tw && null == tM) || eF),
-                                            [e6.fk]: T === td.oU.THREAD_CREATION,
-                                            [e6.TZ]: T === td.oU.CREATE_FORUM_POST || T === td.oU.FORWARD_MESSAGE_INPUT,
-                                            [e6.$i]: T === td.oU.USER_PROFILE_REPLY,
+                                        className: s()(e8.vW, {
+                                            [e8.mb]: tH,
+                                            [e8.BF]: tw,
+                                            [e8.RL]: T !== td.oU.EDIT && (null != tM || (tw && null == tM) || eF),
+                                            [e8.fk]: T === td.oU.THREAD_CREATION,
+                                            [e8.TZ]: T === td.oU.CREATE_FORUM_POST || T === td.oU.FORWARD_MESSAGE_INPUT,
+                                            [e8.$i]: T === td.oU.USER_PROFILE_REPLY,
                                         }),
                                         onMouseDown: tb,
                                         children: [
@@ -2128,7 +2128,7 @@ let nI = i.memo(function (e) {
                                                           tM,
                                                           (0, l.jsx)(p.vN, {
                                                               ringTarget: ec,
-                                                              ringClassName: e6.Rg,
+                                                              ringClassName: e8.Rg,
                                                               children: (0, l.jsx)(th.A, {
                                                                   ref: eS,
                                                                   id: f,
@@ -2153,7 +2153,7 @@ let nI = i.memo(function (e) {
                                                                   onBlur: V,
                                                                   onFocus: F,
                                                                   onKeyDown: W,
-                                                                  onSubmit: e8,
+                                                                  onSubmit: e6,
                                                                   onSubmitFailure: t_,
                                                                   onTab: tE,
                                                                   onEnter: ty,
@@ -2168,9 +2168,9 @@ let nI = i.memo(function (e) {
                                                                   canOnlyUseTextCommands: tR,
                                                                   className: s()(
                                                                       {
-                                                                          [e6.QI]: T === td.oU.THREAD_CREATION,
-                                                                          [e6.AV]: T === td.oU.PROFILE_BIO_INPUT,
-                                                                          [e6.GR]: T === td.oU.OVERLAY_INLINE_REPLY,
+                                                                          [e8.QI]: T === td.oU.THREAD_CREATION,
+                                                                          [e8.AV]: T === td.oU.PROFILE_BIO_INPUT,
+                                                                          [e8.GR]: T === td.oU.OVERLAY_INLINE_REPLY,
                                                                       },
                                                                       h,
                                                                   ),
@@ -2202,7 +2202,7 @@ let nI = i.memo(function (e) {
                                 type: T,
                                 targetRef: ec,
                                 editorRef: eS,
-                                onSendMessage: e8,
+                                onSendMessage: e6,
                                 onSendSticker: tm,
                                 onVisibilityChange: tj,
                                 editorScrollerRef: eI,
@@ -2232,7 +2232,7 @@ let nI = i.memo(function (e) {
                               parentModalKey: ei,
                               position: "top",
                               align: "right",
-                              positionLayerClassName: e6.BD,
+                              positionLayerClassName: e8.BD,
                           }),
                 ],
             }),
