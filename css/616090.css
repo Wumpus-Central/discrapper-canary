@@ -237,12 +237,9 @@
     width: 100%
 }
 
-.locked_1lwQ1X .image_1lwQ1X {
-    filter: saturate(.3)
-}
-
+.locked_1lwQ1X .image_1lwQ1X,
 .nitroLocked_1lwQ1X .image_1lwQ1X {
-    filter: grayscale(1)
+    filter: saturate(.3)
 }
 
 .rarity_1lwQ1X {
@@ -581,4 +578,4 @@
     gap: var(--space-32)
 }
 
-/*# sourceMappingURL=616090.d32c9bb175eb89b4.css.map*/
+/*# sourceMappingURL=616090.b3b369fb22651064.css.map*/
