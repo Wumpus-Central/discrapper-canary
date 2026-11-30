@@ -280,7 +280,7 @@
 }
 
 .sideFilterContainer_efZcjx {
-    height: 100%;
+    height: calc(100% - var(--space-32));
     inset-inline-end: 0;
     margin-top: 32px;
     padding-inline-end: 16px;
@@ -403,4 +403,4 @@
     width: 22px
 }
 
-/*# sourceMappingURL=87d44ddd623ba00d.css.map*/
+/*# sourceMappingURL=5f42f68ca2f1c18a.css.map*/
