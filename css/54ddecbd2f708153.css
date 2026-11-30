@@ -31,7 +31,7 @@
     background: var(--interactive-background-hover)
 }
 
-.itemWide_hNQR4j:hover .rowWide_hNQR4j:not(:active),
+.itemWide_hNQR4j:hover .rowWide_hNQR4j:not(.selected_hNQR4j, :active),
 .rowWide_hNQR4j.rowNavigable_hNQR4j:focus-visible {
     background: var(--background-mod-muted)
 }
@@ -40,6 +40,7 @@
     cursor: default
 }
 
+.itemWide_hNQR4j .rowWide_hNQR4j.selected_hNQR4j,
 .row_hNQR4j:not(.rowStatic_hNQR4j):active,
 .selected_hNQR4j {
     background: var(--interactive-background-selected)
@@ -266,4 +267,4 @@
     gap: var(--space-4)
 }
 
-/*# sourceMappingURL=816844782466ab7f.css.map*/
+/*# sourceMappingURL=54ddecbd2f708153.css.map*/

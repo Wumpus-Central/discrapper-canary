@@ -1,6 +1,5 @@
 .home_chLwsG {
     background: var(--background-base-low);
-    border-top: 1px solid var(--app-frame-border);
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
@@ -19,4 +18,4 @@
     text-align: center
 }
 
-/*# sourceMappingURL=3bb51dbf1adb3e10.css.map*/
+/*# sourceMappingURL=110b6eda294fc53f.css.map*/
