@@ -284,26 +284,11 @@ function e7(e, t, n) {
 let e8 = [
     e7("open", e6.default.yLZjcu),
     {
-        id: "reset-all",
-        label: e6.default.WM19oT,
+        id: "reset",
+        label: e6.default["2DL3aX"],
+        description: e6.default.X1JWCe,
         action: async () => {
             (await (0, eJ.sm)())
-                ? e5(eK.intl.string(eK.t.i4jeWR), "success")
-                : e5(eK.intl.string(eK.t.fEptJP), "failure");
-        },
-    },
-    {
-        id: "reset-progress",
-        label: e6.default.HYMZmZ,
-        action: () => {
-            ((0, eJ.BS)(), e5(eK.intl.string(eK.t.i4jeWR), "success"));
-        },
-    },
-    {
-        id: "reset-character",
-        label: e6.default.Q9JHSs,
-        action: async () => {
-            (await (0, eJ.Z0)())
                 ? e5(eK.intl.string(eK.t.i4jeWR), "success")
                 : e5(eK.intl.string(eK.t.fEptJP), "failure");
         },
@@ -313,7 +298,7 @@ let e8 = [
     e7("open-zero-stats", e6.default.BYW9oX, e1.ZERO_STATS),
 ];
 e7("open-unavailable", e6.default["58TARv"], e1.UNAVAILABLE);
-let e9 = ["reset-all", "reset-progress", "reset-character"];
+let e9 = ["reset"];
 var e4 = n(547507),
     te = n(641214);
 function tt() {
@@ -355,6 +340,7 @@ function tn(e) {
                                   {
                                       id: e.id,
                                       label: eK.intl.string(e.label),
+                                      subtext: null != e.description ? eK.intl.string(e.description) : void 0,
                                       action: () => {
                                           (t(), e.action());
                                       },
@@ -3098,7 +3084,7 @@ function l8(e) {
         }, [a]),
         g = ef.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, l7.A)("1796077523804", !0);
+        let e = (0, l7.A)("1796077588044", !0);
         t =
             null != e
                 ? eK.intl.formatToPlainString(eK.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
