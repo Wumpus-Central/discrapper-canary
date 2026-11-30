@@ -10849,7 +10849,7 @@ let cY = a.memo(function (e) {
         }, [g]);
     a.useLayoutEffect(() => {
         let e = g.current?.getScrollerNode();
-        if (null == e) return;
+        if (null == e || null == S) return;
         let t = () => {
             H.current = !1;
         };
@@ -10857,7 +10857,7 @@ let cY = a.memo(function (e) {
         return () => {
             for (let n of cV) e.removeEventListener(n, t);
         };
-    }, [g]);
+    }, [g, S]);
     let V = a.useCallback(() => {
             let e = g.current?.getScrollerNode(),
                 t = A.current;
