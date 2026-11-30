@@ -1,43 +1,43 @@
-var l = u(811315),
-    n = u.n(l),
-    i = u(855986),
-    r = u(5180),
-    s = u(253932),
-    d = u(734057),
-    g = u(71393),
-    a = u(967198),
-    A = u(652215);
-u.d(
-    t,
+var t = l(811315),
+    u = l.n(t),
+    i = l(855986),
+    s = l(5180),
+    r = l(253932),
+    a = l(734057),
+    d = l(71393),
+    c = l(967198),
+    g = l(652215);
+l.d(
+    n,
     {},
     {
         J: function (e) {
-            let { guildId: t, channelId: u } = e,
-                l = s.Hu.useSetting();
+            let { guildId: n, channelId: l } = e,
+                t = r.Hu.useSetting();
             return (0, i.bG)(
-                [g.A, d.A, a.A],
+                [d.A, a.A, c.A],
                 () => {
-                    let e = g.A.getGuild(t),
-                        n = d.A.getChannel(u),
-                        i = a.A.getGuildId();
-                    if ((0, r.ai)(i)) {
-                        if (null != n) {
-                            if (n.isPrivate()) return { type: A.I4_.CHANNEL, channelId: u };
-                            let e = n.getGuildId();
-                            if (null != e) return { type: A.I4_.GUILD_CHANNEL, guildId: e, channelId: u };
+                    let e = d.A.getGuild(n),
+                        u = a.A.getChannel(l),
+                        i = c.A.getGuildId();
+                    if ((0, s.ai)(i)) {
+                        if (null != u) {
+                            if (u.isPrivate()) return { type: g.I4_.CHANNEL, channelId: l };
+                            let e = u.getGuildId();
+                            if (null != e) return { type: g.I4_.GUILD_CHANNEL, guildId: e, channelId: l };
                         }
                         return null;
                     }
-                    return null != t && null != e
-                        ? { type: A.I4_.GUILD, guildId: t }
-                        : null != u && null != n && n.isPrivate()
-                          ? l
-                              ? { type: A.I4_.DMS }
-                              : { type: A.I4_.CHANNEL, channelId: u }
+                    return null != n && null != e
+                        ? { type: g.I4_.GUILD, guildId: n }
+                        : null != l && null != u && u.isPrivate()
+                          ? t
+                              ? { type: g.I4_.DMS }
+                              : { type: g.I4_.CHANNEL, channelId: l }
                           : null;
                 },
-                [u, t, l],
-                n(),
+                [l, n, t],
+                u(),
             );
         },
     },

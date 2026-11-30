@@ -47,8 +47,8 @@ let T = r.memo(function (e) {
             onCancelClick: E,
             onNotificationClick: C,
             hint: T,
-            cancelText: R,
-            confirmText: _,
+            cancelText: _,
+            confirmText: R,
             confirmVariant: k = "active",
             icon: P,
             body: M,
@@ -162,7 +162,7 @@ let T = r.memo(function (e) {
                                                                                 size: "sm",
                                                                                 variant: k,
                                                                                 onClick: B,
-                                                                                text: _ ?? b.intl.string(b.t.BddRzS),
+                                                                                text: R ?? b.intl.string(b.t.BddRzS),
                                                                             }),
                                                                         })
                                                                       : null,
@@ -173,7 +173,7 @@ let T = r.memo(function (e) {
                                                                                 size: "sm",
                                                                                 variant: "secondary",
                                                                                 onClick: K,
-                                                                                text: R ?? b.intl.string(b.t["ETE/oC"]),
+                                                                                text: _ ?? b.intl.string(b.t["ETE/oC"]),
                                                                             }),
                                                                         })
                                                                       : null,
@@ -200,7 +200,7 @@ let T = r.memo(function (e) {
         ],
     });
 });
-function R(e) {
+function _(e) {
     let {
         springs: { opacity: t, scale: n, transform: r, height: l },
         scaleOverride: o,
@@ -223,7 +223,7 @@ function R(e) {
         children: c,
     });
 }
-function _(e) {
+function R(e) {
     let { observe: t, className: n, children: r } = e;
     return t ? (0, i.jsx)(E.A, { className: s()(w.VC, n), children: r }) : r;
 }
@@ -307,14 +307,14 @@ function P(e) {
         V = !s && l,
         F = 0 === n && !U && !V,
         { ref: q, springs: H } = (0, C.Ru)(t.id, a, o);
-    return (0, i.jsx)(R, {
+    return (0, i.jsx)(_, {
         transitionState: a,
         springs: H,
         scaleOverride: y?.scale,
         index: n,
         locked: l,
         animationWrapperClassName: v,
-        children: (0, i.jsx)(_, {
+        children: (0, i.jsx)(R, {
             observe: F,
             className: z,
             children: (0, i.jsx)(T, {

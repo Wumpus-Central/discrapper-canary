@@ -65,7 +65,7 @@ function x() {
 function L(e) {
     return e.type === l.$.PLAYING || e.type === l.$.COMPETING || e.type === l.$.WATCHING || e.type === l.$.STREAMING;
 }
-function U(e) {
+function w(e) {
     let t = (function (e) {
         let t = p.default.getUser(e);
         if (null == t) return null;
@@ -129,14 +129,14 @@ function U(e) {
                                       : { category: "OFFLINE", displayActivities: o }),
                         O = "IN_GAME" === v ? (M[0]?.name ?? null) : null,
                         x = D.get(f) ?? [],
-                        [U] = C.A.isFavorite(E.x.FRIENDS, f),
-                        w = g.Ay.getVoiceChannelId() ?? g.Ay.getChannelId(),
-                        P = null != w ? c.A.getChannel(w)?.guild_id : null,
+                        [w] = C.A.isFavorite(E.x.FRIENDS, f),
+                        U = g.Ay.getVoiceChannelId() ?? g.Ay.getChannelId(),
+                        P = null != U ? c.A.getChannel(U)?.guild_id : null,
                         b = h.A.getStatus(f),
                         G = b === T.clD.ONLINE,
                         F = M.some(L),
                         j = b === T.clD.DND || b === T.clD.IDLE,
-                        k = m.Ay.getName(P, w, p);
+                        k = m.Ay.getName(P, U, p);
                     return {
                         id: f,
                         userId: f,
@@ -144,7 +144,7 @@ function U(e) {
                         activities: M,
                         nickname: N,
                         category: "FRIEND",
-                        activityCategory: U ? null : v,
+                        activityCategory: w ? null : v,
                         groupIds: x,
                         sortKey: (function (e) {
                             let {
@@ -202,19 +202,19 @@ function U(e) {
     })(e);
     return null == t ? v.delete(e) : v.set(e, t);
 }
-function w() {
+function U() {
     (v.clear(), O(), x());
     let e = !1;
     for (let [t, n] of f.A.getMutableRelationships().entries())
-        (n === T.eA$.PENDING_INCOMING || n === T.eA$.PENDING_OUTGOING) && (e = U(t) || e);
-    for (let t of d.A.getUserAffinitiesMap().keys()) f.A.isFriend(t) || (e = U(t) || e);
-    for (let t of f.A.getFriendIDs()) e = U(t) || e;
+        (n === T.eA$.PENDING_INCOMING || n === T.eA$.PENDING_OUTGOING) && (e = w(t) || e);
+    for (let t of d.A.getUserAffinitiesMap().keys()) f.A.isFriend(t) || (e = w(t) || e);
+    for (let t of f.A.getFriendIDs()) e = w(t) || e;
     return e;
 }
 class P extends s.Ay.Store {
     static displayName = "FriendsWidgetFriendsStore";
     initialize() {
-        (this.waitFor(c.A, u.A, C.A, h.A, f.A, g.Ay, A.A, d.A, p.default, I.A), w());
+        (this.waitFor(c.A, u.A, C.A, h.A, f.A, g.Ay, A.A, d.A, p.default, I.A), U());
     }
     getRows(e) {
         return [v.values(e), v.version];
@@ -231,19 +231,19 @@ let G = new P(
     __OVERLAY__
         ? {}
         : {
-              POST_CONNECTION_OPEN: b(w),
-              OVERLAY_INITIALIZE: b(w),
-              CACHE_LOADED: b(w),
-              CACHE_LOADED_LAZY: b(w),
-              FRIENDS_LIST_POPOUT_MOUNTED: b(w),
+              POST_CONNECTION_OPEN: b(U),
+              OVERLAY_INITIALIZE: b(U),
+              CACHE_LOADED: b(U),
+              CACHE_LOADED_LAZY: b(U),
+              FRIENDS_LIST_POPOUT_MOUNTED: b(U),
               OVERLAY_FRIENDS_WIDGET_SET_FAVORITE: b(function (e) {
-                  return e.tab === E.x.FRIENDS && U(e.targetId);
+                  return e.tab === E.x.FRIENDS && w(e.targetId);
               }),
               PRESENCE_UPDATES: b(function (e) {
                   let t = !1;
                   for (let n of e.updates) {
                       let e = n.user?.id;
-                      null != e && (t = U(e) || t);
+                      null != e && (t = w(e) || t);
                   }
                   return t;
               }),
@@ -251,37 +251,37 @@ let G = new P(
                   let t = !1;
                   for (let n of e.presences) {
                       let e = n.user?.id;
-                      null != e && (t = U(e) || t);
+                      null != e && (t = w(e) || t);
                   }
                   return t;
               }),
               ACTIVITY_METADATA_UPDATE: b(function (e) {
-                  return U(e.userId);
+                  return w(e.userId);
               }),
               VOICE_STATE_UPDATES: b(function (e) {
                   let t = !1;
-                  for (let n of e.voiceStates) t = U(n.userId) || t;
+                  for (let n of e.voiceStates) t = w(n.userId) || t;
                   return t;
               }),
               VOICE_CHANNEL_SELECT: b(function (e) {
                   x();
                   let t = !1;
-                  for (let e of f.A.getFriendIDs()) t = U(e) || t;
+                  for (let e of f.A.getFriendIDs()) t = w(e) || t;
                   return t;
               }),
               RELATIONSHIP_ADD: b(function (e) {
-                  return U(e.relationship.id);
+                  return w(e.relationship.id);
               }),
               RELATIONSHIP_REMOVE: b(function (e) {
-                  return U(e.relationship.id);
+                  return w(e.relationship.id);
               }),
               RELATIONSHIP_UPDATE: b(function (e) {
-                  return U(e.relationship.id);
+                  return w(e.relationship.id);
               }),
               RELATIONSHIP_PENDING_INCOMING_REMOVED: b(function (e) {
                   let t = !1;
                   for (let e of v.values("FRIEND_REQUESTS", !0))
-                      e.relationshipType === T.eA$.PENDING_INCOMING && (t = U(e.userId) || t);
+                      e.relationshipType === T.eA$.PENDING_INCOMING && (t = w(e.userId) || t);
                   return t;
               }),
               CREATE_FRIEND_GROUP: b(function (e) {
@@ -290,33 +290,33 @@ let G = new P(
               DELETE_FRIEND_GROUP: b(function (e) {
                   O();
                   let t = !1;
-                  for (let e of f.A.getFriendIDs()) t = U(e) || t;
+                  for (let e of f.A.getFriendIDs()) t = w(e) || t;
                   return t;
               }),
               ADD_USERS_TO_GROUP: b(function (e) {
                   O();
                   let t = !1;
-                  for (let n of e.userIds) t = U(n) || t;
+                  for (let n of e.userIds) t = w(n) || t;
                   return t;
               }),
               REMOVE_USERS_FROM_GROUP: b(function (e) {
                   O();
                   let t = !1;
-                  for (let n of e.userIds) t = U(n) || t;
+                  for (let n of e.userIds) t = w(n) || t;
                   return t;
               }),
               LOAD_USER_AFFINITIES_V2_SUCCESS: b(function (e) {
                   let t = !1;
-                  for (let e of d.A.getUserAffinitiesMap().keys()) t = U(e) || t;
+                  for (let e of d.A.getUserAffinitiesMap().keys()) t = w(e) || t;
                   return t;
               }),
               USER_UPDATE: b(function (e) {
-                  return U(e.user.id);
+                  return w(e.user.id);
               }),
               CURRENT_USER_UPDATE: b(function (e) {
                   x();
                   let t = !1;
-                  for (let e of f.A.getFriendIDs()) t = U(e) || t;
+                  for (let e of f.A.getFriendIDs()) t = w(e) || t;
                   return t;
               }),
               LOGOUT: b(function () {

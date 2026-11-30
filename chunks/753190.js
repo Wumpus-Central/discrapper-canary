@@ -29,8 +29,8 @@ if (221552 == n.j) var D = n(888366);
 if (221552 == n.j) var O = n(241541);
 var x = n(387755),
     L = n(308528),
-    U = n(711950),
-    w = n(574332),
+    w = n(711950),
+    U = n(574332),
     P = n(73153);
 let b = {
     search(e, t) {
@@ -304,7 +304,7 @@ async function ey(e, t) {
     }
     if (0 !== n.length)
         try {
-            let t = await w.Ay.createInvite(
+            let t = await U.Ay.createInvite(
                     e,
                     {
                         max_age: (function (e) {
@@ -377,8 +377,8 @@ var ev = n(279208),
     eO = n(812020),
     ex = n(95701),
     eL = n(734057),
-    eU = n(71393),
-    ew = n(958590),
+    ew = n(71393),
+    eU = n(958590),
     eP = n(584777),
     eb = n(495867),
     eG = n(218461),
@@ -702,7 +702,7 @@ class ts extends r.PureComponent {
         null == e ||
             !e.isMultiUserDM() ||
             this.isPartyFull() ||
-            w.Ay.createInvite(e.id, { max_age: this.props.inviteMaxAgeSeconds }, ea.PE1.GROUP_DM);
+            U.Ay.createInvite(e.id, { max_age: this.props.inviteMaxAgeSeconds }, ea.PE1.GROUP_DM);
     }
     isPartyFull() {
         let { channel: e } = this.props;
@@ -1305,7 +1305,7 @@ class ts extends r.PureComponent {
         };
     })();
     handleAddFriendNavigation = () => {
-        (U.A.transitionToSection(ea.m3P.ADD_FRIEND, { explicit: !0 }), this.props.onClose());
+        (w.A.transitionToSection(ea.m3P.ADD_FRIEND, { explicit: !0 }), this.props.onClose());
     };
     handleScroll = () => {
         let e = this.scrollerRef.current;
@@ -1496,17 +1496,17 @@ function ta(e) {
 }
 function to(e) {
     let { channel: t, onComplete: n, entryPointType: r, ...l } = e,
-        s = (0, o.cf)([ej.A, eP.A, ew.A, eU.A, eF.A], () => {
+        s = (0, o.cf)([ej.A, eP.A, eU.A, ew.A, eF.A], () => {
             let e;
             return (
-                null != t && null != (e = ew.A.getInvite(t.id)) && e.isExpired() && (e = null),
+                null != t && null != (e = eU.A.getInvite(t.id)) && e.isExpired() && (e = null),
                 {
                     ...eP.A.getState(),
                     hasFriends: eF.A.getFriendCount() > 0,
                     invite: e,
                     hideDiscriminator: ej.A.hidePersonalInformation,
                     hideInstantInvites: ej.A.hideInstantInvites,
-                    hasGuilds: eU.A.getGuildCount() > 0,
+                    hasGuilds: ew.A.getGuildCount() > 0,
                 }
             );
         }),

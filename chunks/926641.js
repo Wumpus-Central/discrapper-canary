@@ -29,8 +29,8 @@ var i = n(477900),
     O = n(731854),
     x = n(792996),
     L = n(300303),
-    U = n(479137);
-let w = function (e) {
+    w = n(479137);
+let U = function (e) {
     let [t, n] = (0, r.useState)("idle");
     (0, r.useEffect)(() => {
         v.default.track(D.HAw.OPEN_POPOUT, { type: "RTC Connection" });
@@ -111,7 +111,7 @@ let w = function (e) {
             });
         }, [e, u]),
         { connectionState: c, connectionTypeText: h } = e,
-        w = T.Q_.getSetting(),
+        U = T.Q_.getSetting(),
         P = {
             [D.S7L.AWAITING_ENDPOINT]: x.intl.format(x.t.Eu2vUR, { url: D.qF7.STATUS }),
             [D.S7L.CONNECTING]: x.intl.string(x.t["y+E8aD"]),
@@ -135,11 +135,11 @@ let w = function (e) {
             !__OVERLAY__ &&
                 (0, i.jsxs)(i.Fragment, {
                     children: [
-                        (0, i.jsx)("hr", { className: U.me }),
+                        (0, i.jsx)("hr", { className: w.me }),
                         (0, i.jsxs)("div", {
                             className: L.Uo,
                             children: [
-                                w &&
+                                U &&
                                     y.Ay.supports(O.O5.DIAGNOSTICS) &&
                                     (0, i.jsx)(g.$, {
                                         icon: A.BugIcon,
@@ -165,7 +165,7 @@ let w = function (e) {
                 }),
             (0, i.jsxs)(m.Z, {
                 type: m.Z.Types.SUCCESS,
-                className: U.g4,
+                className: w.g4,
                 children: [
                     (0, i.jsx)(E.LockIcon, { size: "xxs", color: S.A.colors.TEXT_FEEDBACK_POSITIVE.css }),
                     (0, i.jsx)(f.E, { variant: "body-xs/medium", color: "text-feedback-positive", children: h }),
@@ -210,11 +210,11 @@ function W(e) {
             }),
             null != s &&
                 (0, i.jsxs)(b.D, {
-                    className: U.n2,
+                    className: w.n2,
                     onClick: h,
                     children: [
                         (0, i.jsx)("div", {
-                            className: a ? U.Dx : U.t6,
+                            className: a ? w.Dx : w.t6,
                             children: (0, i.jsx)(g.$, {
                                 icon: G.CopyIcon,
                                 text: x.intl.string(x.t.OpuAlK),
@@ -224,7 +224,7 @@ function W(e) {
                             }),
                         }),
                         (0, i.jsx)("div", {
-                            className: a ? U.t6 : U.Dx,
+                            className: a ? w.t6 : w.Dx,
                             children: (0, i.jsx)(g.$, {
                                 icon: p.CircleCheckIcon,
                                 text: x.intl.string(x.t.t5VZ88),
@@ -235,11 +235,11 @@ function W(e) {
                         }),
                     ],
                 }),
-            (0, i.jsx)("hr", { className: U.me }),
+            (0, i.jsx)("hr", { className: w.me }),
             (0, i.jsx)(f.E, { variant: "body-xs/normal", color: "text-subtle", children: x.intl.string(x.t.B9JNsl) }),
             (0, i.jsxs)(m.Z, {
                 type: m.Z.Types.SUCCESS,
-                className: U.g4,
+                className: w.g4,
                 children: [
                     (0, i.jsx)(E.LockIcon, { size: "xxs", color: S.A.colors.TEXT_FEEDBACK_POSITIVE.css }),
                     (0, i.jsx)(f.E, {
@@ -263,7 +263,7 @@ function z(e) {
             pings: u.A.getPings(),
             outboundLossRate: u.A.getOutboundLossRate(t),
         }));
-    return (0, i.jsx)(w, { ...s, closePopout: r, connectionTypeText: n });
+    return (0, i.jsx)(U, { ...s, closePopout: r, connectionTypeText: n });
 }
 function K(e) {
     let { closePopout: t, connectionTypeText: n } = e,
@@ -275,7 +275,7 @@ function K(e) {
             outboundLossRate: o.A.getOutboundLossRate(),
             pings: o.A.getPings(),
         }));
-    return (0, i.jsx)(w, { ...r, closePopout: t, connectionTypeText: n });
+    return (0, i.jsx)(U, { ...r, closePopout: t, connectionTypeText: n });
 }
 function $(e) {
     let { channelId: t, isOverlay: n, lobbyId: r, closePopout: l } = e,

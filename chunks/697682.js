@@ -41,9 +41,9 @@ let I = function (e) {
         w = (0, u.Ay)(b, a.A.unsafe_rawColors.PRIMARY_800.css),
         x = g.useConfig({ location: "VideoBackground" }).enabled,
         T = (0, m.Ay)(c ?? "", I),
-        R = (0, h.tM)(T?.themeColors?.[0]) ?? A.NJ8.DARK,
-        { profileThemeStyle: _, profileThemeClassName: k } = (0, p.A)({
-            theme: R,
+        _ = (0, h.tM)(T?.themeColors?.[0]) ?? A.NJ8.DARK,
+        { profileThemeStyle: R, profileThemeClassName: k } = (0, p.A)({
+            theme: _,
             themeType: v.d.VIDEO_TILE_BACKGROUND,
             primaryColor: T?.themeColors?.[0] ?? null,
             secondaryColor: T?.themeColors?.[1] ?? null,
@@ -59,7 +59,7 @@ let I = function (e) {
     let M = (0, i.jsx)(o.eu, { className: E.R, src: n, ...S }),
         O = { ...t, backgroundColor: w };
     return (0, i.jsx)("div", {
-        style: P ? { ...t, ..._ } : { ...O },
+        style: P ? { ...t, ...R } : { ...O },
         className: s()(E.T, { [k]: P }),
         children: y ? (0, i.jsx)(d, { shouldAnimate: C, children: M }) : M,
     });

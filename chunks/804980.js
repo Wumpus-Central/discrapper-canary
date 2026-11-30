@@ -28,8 +28,8 @@ var i = n(477900),
     O = n(91242),
     x = n(898879),
     L = n(293495),
-    U = n(267102),
-    w = n(293432),
+    w = n(267102),
+    U = n(293432),
     P = n(46653),
     b = n(186111),
     G = n(287809),
@@ -133,7 +133,7 @@ n.d(
                 { applicationId: d, frameId: c } = t,
                 h = (0, m.A)(),
                 f = (0, a.bG)([O.A], () => (0, V.ny)(O.A.getFrame(c)), [c]),
-                g = (0, U.Us)() === k.BRT.APP,
+                g = (0, w.Us)() === k.BRT.APP,
                 A = null != h && (0, p.H)(h.location) === o.id && h.applicationId === d,
                 I = f?.id,
                 _ = f?.data.layoutMode,
@@ -143,7 +143,7 @@ n.d(
                 { url: F } = (0, E.A)({ applicationId: d, names: W, size: 1024 }),
                 j = !l && P,
                 H = !P,
-                Y = (0, a.bG)([b.A, w.A], () => (0, T.A)({ LayerStore: b.A, PopoutWindowStore: w.A }));
+                Y = (0, a.bG)([b.A, U.A], () => (0, T.A)({ LayerStore: b.A, PopoutWindowStore: U.A }));
             return (
                 r.useEffect(() => {
                     if (j && null == I && null != h && !Y) {

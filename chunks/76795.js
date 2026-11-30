@@ -42,7 +42,7 @@ function w() {
 }
 let x = "stream-drawing",
     T = new E.A("StreamDrawing");
-class R extends v.A {
+class _ extends v.A {
     transport;
     userId;
     sentPings = new C();
@@ -62,7 +62,7 @@ class R extends v.A {
         (this.transport.off(x, this.receive), this.transport.off(I.I.Failure, this.failure));
     }
 }
-let _ = new WeakMap();
+let R = new WeakMap();
 var k = n(721326);
 n(321073);
 var P = n(382730);
@@ -786,13 +786,13 @@ function X(e) {
                             onConnection(t) {
                                 let i, r;
                                 (n?.release(),
-                                    null == (i = _.get(t)) && ((i = { adapter: new R(t, el), users: 0 }), _.set(t, i)),
+                                    null == (i = R.get(t)) && ((i = { adapter: new _(t, el), users: 0 }), R.set(t, i)),
                                     i.users++,
                                     (r = i),
                                     (n = {
                                         connection: i.adapter,
                                         release() {
-                                            0 == --r.users && (r.adapter.dispose(), _.delete(t));
+                                            0 == --r.users && (r.adapter.dispose(), R.delete(t));
                                         },
                                     }),
                                     e.onConnection(n.connection));

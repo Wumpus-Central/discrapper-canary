@@ -63,8 +63,8 @@ function x(e) {
         _ = r.useRef(null),
         R = l === T.S7L.RTC_CONNECTED,
         x = r.useCallback((e) => (0, i.jsx)(m.A, { ...e, channelId: u }), [u]),
-        { connectionStatus: L, connectionStatusText: U } = I.A.getStatus(l, S),
-        w = (0, g.KN)("RTCConnectionStatus");
+        { connectionStatus: L, connectionStatusText: w } = I.A.getStatus(l, S),
+        U = (0, g.KN)("RTCConnectionStatus");
     return (0, i.jsxs)("div", {
         className: y.pe,
         children: [
@@ -93,7 +93,7 @@ function x(e) {
                                 (0, i.jsxs)("div", {
                                     className: y.ei,
                                     children: [
-                                        d && w
+                                        d && U
                                             ? null
                                             : (0, i.jsx)(O, {
                                                   accessory: C,
@@ -102,7 +102,7 @@ function x(e) {
                                                           ((0, p.XJ)(A.A.RTC_PANEL, p.OP.CONNECTION_STATUS), r(e));
                                                       },
                                                       children: (0, i.jsx)(N, {
-                                                          text: U,
+                                                          text: w,
                                                           textVariant: E,
                                                           hasVideo: S,
                                                           className: v[L],
@@ -111,7 +111,7 @@ function x(e) {
                                                   }),
                                               }),
                                         d
-                                            ? (0, i.jsx)(O, { accessory: w ? C : null, enlarged: !0, children: o })
+                                            ? (0, i.jsx)(O, { accessory: U ? C : null, enlarged: !0, children: o })
                                             : null,
                                     ],
                                 }),

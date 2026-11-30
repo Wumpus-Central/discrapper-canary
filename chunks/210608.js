@@ -46,7 +46,7 @@ function x(e) {
 function T() {
     return x(h.A.getChannelId() ?? null);
 }
-class R extends r.Ay.Store {
+class _ extends r.Ay.Store {
     static displayName = "StreamDrawingStore";
     initialize() {
         this.waitFor(h.A, a.A, c.A, d.A, u.default, o.A);
@@ -67,7 +67,7 @@ class R extends r.Ay.Store {
         return y.emoji;
     }
 }
-let _ = new R(l.h, {
+let R = new _(l.h, {
     STREAM_DRAWING_SET_MODE: function (e) {
         let { streamKey: t } = e;
         if (E === t) return !1;
@@ -119,4 +119,4 @@ let _ = new R(l.h, {
         return T() || t;
     },
 });
-n.d(t, {}, { A: _ });
+n.d(t, {}, { A: R });

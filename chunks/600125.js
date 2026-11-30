@@ -24,8 +24,8 @@ var i = n(477900),
     w = n(212245),
     x = n(676030),
     T = n(474626),
-    R = n(375742),
-    _ = n(309010),
+    _ = n(375742),
+    R = n(309010),
     k = n(287809),
     P = n(652215),
     M = n(753070),
@@ -68,7 +68,7 @@ function L(e) {
                 m = (0, l.bG)([k.default], () => k.default.getCurrentUser()),
                 p = (0, l.bG)([E.A], () => E.A.getGuild(e?.guildId)?.premiumTier),
                 { location: f } = (0, w.p)(),
-                g = (0, l.bG)([_.Ay, v.A], () => v.A.getChannel(_.Ay.getVoiceChannelId())),
+                g = (0, l.bG)([R.Ay, v.A], () => v.A.getChannel(R.Ay.getVoiceChannelId())),
                 y = r.useCallback(
                     (e, r, l, s) => {
                         if (e) {
@@ -123,7 +123,7 @@ function L(e) {
                 N = (0, T.A)("useStreamSettingsItems", m, e.guildId),
                 j = o === N?.maxResolution && u === N?.maxFPS;
             function L(e) {
-                return j ? ((0, R.A)(e, m, p, g) ?? o) : o;
+                return j ? ((0, _.A)(e, m, p, g) ?? o) : o;
             }
             let U = L(u),
                 z = M.ce.map((e) => {

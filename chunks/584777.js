@@ -33,9 +33,9 @@ function x(e) {
     return M !== e && ((M = e), !0);
 }
 function L(e) {
-    return ((N = e), (T = 0), U());
+    return ((N = e), (T = 0), w());
 }
-function U() {
+function w() {
     let e, t, n;
     if (!_) return !1;
     let r = g.A.getChannel(D);
@@ -110,7 +110,7 @@ function U() {
         !1
     );
 }
-function w() {
+function U() {
     if (!_) return !1;
     let e = v;
     return (v = E.A.getFriendCount() > 0) !== e;
@@ -160,7 +160,7 @@ function F() {
 }
 function j(e) {
     if (e.key !== C.TLS) return !1;
-    ((_ = !0), w(), (i = F()), (D = null), L(""));
+    ((_ = !0), U(), (i = F()), (D = null), L(""));
 }
 function k(e) {
     if (e.key !== C.TLS) return !1;
@@ -170,15 +170,15 @@ function V() {
     (null != i && (i.destroy(), (i = null)), O());
 }
 function H() {
-    return !!_ && U();
+    return !!_ && w();
 }
 class B extends r.Ay.Store {
     static displayName = "PrivateChannelRecipientsInviteStore";
     initialize() {
         (this.waitFor(g.A, A.A, a.A, p.A, I.Ay, m.A, E.A, o.A, S.default),
-            this.syncWith([S.default, g.A], U),
+            this.syncWith([S.default, g.A], w),
             this.syncWith([o.A], H),
-            this.syncWith([E.A], w));
+            this.syncWith([E.A], U));
     }
     getResults() {
         return y;
@@ -211,12 +211,12 @@ let W = new B(l.h, {
         let { guildId: t, channelId: n } = e;
         if (null != t) return !1;
         let i = _;
-        return (O(), (_ = i), (D = n), U());
+        return (O(), (_ = i), (D = n), w());
     },
     MODAL_PUSH: j,
     SHOW_ACTION_SHEET: j,
     PRIVATE_CHANNEL_RECIPIENTS_INVITE_OPEN: function (e) {
-        ((_ = !0), w(), (i = F()), (D = e.channelId), L(""));
+        ((_ = !0), U(), (i = F()), (D = e.channelId), L(""));
     },
     MODAL_POP: k,
     HIDE_ACTION_SHEET: k,

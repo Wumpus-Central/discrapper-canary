@@ -59,8 +59,8 @@ function L(e) {
             onSelect: r,
             onClose: N,
             maybeRenderPTTCheckbox: L = !1,
-            renderDeafenCheckbox: U = !1,
-            renderInputProfiles: w = !1,
+            renderDeafenCheckbox: w = !1,
+            renderInputProfiles: U = !1,
             renderOutputDevices: P = !1,
             renderOutputVolume: b = !1,
             renderInputDevices: G = !1,
@@ -107,7 +107,7 @@ function L(e) {
             "aria-label": D.intl.string(D.t.ZR1Ss6),
             className: x.MK,
             children: [
-                (0, i.jsxs)(u.rX, { children: [G && W, w && K, P && Y] }),
+                (0, i.jsxs)(u.rX, { children: [G && W, U && K, P && Y] }),
                 (0, i.jsxs)(u.rX, {
                     children: [
                         F && $,
@@ -141,7 +141,7 @@ function L(e) {
                                 action: () => d.default.setMode(et, void 0, void 0, { analyticsLocations: H }),
                                 disabled: z === M.m.STUDIO,
                             }),
-                        U &&
+                        w &&
                             (0, i.jsx)(
                                 u.sL,
                                 {
