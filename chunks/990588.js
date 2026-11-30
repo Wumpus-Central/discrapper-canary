@@ -1,4 +1,4 @@
-n.d(t, { A: () => X });
+n.d(t, { A: () => Q, r: () => V });
 var i = n(535558),
     r = n(439372),
     a = n(91242),
@@ -168,24 +168,37 @@ function x(e, t) {
     return Array.isArray(e) ? G(e, t) : null;
 }
 let k = { muted: !1 },
-    F = new Map();
-function B(e) {
+    F = new Map(),
+    B = 0;
+function V(e, t) {
+    let n = F.get(e);
+    if (null == n || !n.connected) return Promise.resolve(null);
+    let r = String(B);
+    return (
+        B++,
+        new Promise((e) => {
+            (n.launchTimingsRequests.set(r, e),
+                n.host.dispatch({ type: i.Ii.LAUNCH_TIMINGS_REQUEST, nonce: r, markPrefixes: t }));
+        })
+    );
+}
+function H(e) {
     let t = a.A.getFrameByIframeId(e);
     if (null != t) return { muted: t.data.muted };
     let n = F.get(e);
     return null != n ? n.parentState : k;
 }
-function V(e) {
-    ((e.parentState = B(e.iframeId)), e.host.dispatch({ type: i.Ii.STATE_UPDATED, state: e.parentState }));
+function j(e) {
+    ((e.parentState = H(e.iframeId)), e.host.dispatch({ type: i.Ii.STATE_UPDATED, state: e.parentState }));
 }
-function H() {
+function W() {
     return { type: i.Ii.KEYBINDS_UPDATED, keybinds: [...R().values()] };
 }
-function j(e) {
+function Y(e) {
     let t = [...e.launchTimingsRequests.values()];
     for (let n of (e.launchTimingsRequests.clear(), t)) n(null);
 }
-function W(e) {
+function K(e) {
     let { iframeId: t, pipe: n } = e,
         r = F.get(t);
     if (null == r) {
@@ -212,13 +225,13 @@ function W(e) {
                 })({
                     onConnect: () => {
                         var t;
-                        (((t = e).connected = !0), j(t), V(t), t.host.dispatch(H()), (0, l.lB)(t.iframeId));
+                        (((t = e).connected = !0), Y(t), j(t), t.host.dispatch(W()), (0, l.lB)(t.iframeId));
                     },
                     onMessage: (t) =>
                         (function (e, t) {
                             if (t.type === i._i.STATE_UPDATED) (0, l.WR)(e.iframeId, t.state);
                             else if (t.type === i._i.DISCONNECTED)
-                                ((e.connected = !1), j(e), v(e.iframeId), (0, l.QQ)(e.iframeId));
+                                ((e.connected = !1), Y(e), v(e.iframeId), (0, l.QQ)(e.iframeId));
                             else if (t.type === i._i.KEYBIND_CAPTURED) b(e.iframeId, t.keybind);
                             else if (t.type === i._i.LAUNCH_TIMINGS_RESPONSE) {
                                 let n = e.launchTimingsRequests.get(t.nonce);
@@ -255,7 +268,7 @@ function W(e) {
                             }
                         })(e, t),
                 }),
-                parentState: B(t),
+                parentState: H(t),
                 connected: !1,
                 launchTimingsRequests: new Map(),
             }),
@@ -263,27 +276,27 @@ function W(e) {
     }
     r.host.offer(n);
 }
-function Y(e) {
+function $(e) {
     let { id: t } = e,
         n = F.get(t);
     null != n && (F.delete(t), n.host.close());
 }
-function K() {
-    let e = H();
+function z() {
+    let e = W();
     for (let t of F.values()) t.host.dispatch(e);
 }
-function $() {
-    for (let e of F.values()) V(e);
+function X() {
+    for (let e of F.values()) j(e);
 }
-class z extends r.A {
-    actions = { EMBEDDED_APP_SHIM_PIPE_OPEN: W };
-    stores = new Map().set(a.A, $);
+class q extends r.A {
+    actions = { EMBEDDED_APP_SHIM_PIPE_OPEN: K };
+    stores = new Map().set(a.A, X);
     _unsubscribeKeybinds = null;
     _initialize() {
-        (s._.subscribe(g.jej.IFRAME_UNMOUNT, Y), (this._unsubscribeKeybinds = D(K)));
+        (s._.subscribe(g.jej.IFRAME_UNMOUNT, $), (this._unsubscribeKeybinds = D(z)));
     }
     _terminate() {
-        for (let e of (s._.unsubscribe(g.jej.IFRAME_UNMOUNT, Y),
+        for (let e of (s._.unsubscribe(g.jej.IFRAME_UNMOUNT, $),
         this._unsubscribeKeybinds?.(),
         (this._unsubscribeKeybinds = null),
         F.values()))
@@ -291,4 +304,4 @@ class z extends r.A {
         F.clear();
     }
 }
-let X = new z();
+let Q = new q();

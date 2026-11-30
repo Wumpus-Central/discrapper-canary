@@ -24,9 +24,9 @@ var i = l(477900),
     w = l(287809),
     E = l(961553),
     I = l(838117),
-    k = l(233470),
-    P = l(951178),
-    S = l(277085),
+    S = l(233470),
+    k = l(951178),
+    P = l(277085),
     T = l(29790),
     L = l(734057),
     R = l(811587);
@@ -39,7 +39,7 @@ var M = l(722701),
 let q = [];
 var U = l(641655),
     D = l(652215);
-let G = new Set(["app_channel", P.q7.ACTIVITY, P.q7.VOICE_CHANNEL]);
+let G = new Set(["app_channel", k.q7.ACTIVITY, k.q7.VOICE_CHANNEL]);
 var z = l(503698),
     F = l.n(z),
     W = l(31300),
@@ -344,14 +344,14 @@ var ew = l(229171);
 let eE = { screen_capture: W.ScreenIcon, connect_user_to_voice: O.VoiceNormalIcon },
     eI = {
         app_channel: Y.AppsIcon,
-        [P.q7.BOT]: Z.RobotIcon,
-        [P.q7.ACTIVITY]: B.ActivitiesIcon,
-        [P.q7.VOICE_CHANNEL]: O.VoiceNormalIcon,
-        [P.q7.PROFILE_WIDGET]: H.BadgeIcon,
-        [P.q7.AUTOMOD]: K.ShieldIcon,
-        [P.q7.OVERLAY]: X.WindowTopIcon,
+        [k.q7.BOT]: Z.RobotIcon,
+        [k.q7.ACTIVITY]: B.ActivitiesIcon,
+        [k.q7.VOICE_CHANNEL]: O.VoiceNormalIcon,
+        [k.q7.PROFILE_WIDGET]: H.BadgeIcon,
+        [k.q7.AUTOMOD]: K.ShieldIcon,
+        [k.q7.OVERLAY]: X.WindowTopIcon,
     };
-function ek(e) {
+function eS(e) {
     let { review: n } = e,
         { identity: l, appChannelsPrivate: a } = n,
         t = null == a || a.shared ? null : a,
@@ -363,7 +363,7 @@ function ek(e) {
                     label: e.label,
                     isNew: e.isNew,
                     trailing:
-                        e.creates && null != t ? (0, i.jsx)(eS, { appChannelsPrivate: t, disabled: n.saving }) : null,
+                        e.creates && null != t ? (0, i.jsx)(eP, { appChannelsPrivate: t, disabled: n.saving }) : null,
                 },
                 e.key,
             ),
@@ -464,7 +464,7 @@ function ek(e) {
         ],
     });
 }
-function eP(e) {
+function ek(e) {
     let { review: n, onConjureIcon: l } = e,
         { identity: t } = n,
         s = a.useRef(null),
@@ -494,7 +494,7 @@ function eP(e) {
           ? (0, i.jsx)("img", { className: ew.Dp, src: t.iconURL, alt: "" })
           : null;
 }
-function eS(e) {
+function eP(e) {
     let { appChannelsPrivate: n, disabled: l } = e;
     return (0, i.jsx)("div", {
         className: ew.to,
@@ -627,8 +627,8 @@ function eq(e) {
                 [p, x] = a.useState(!1),
                 g = (0, j.PV)(e),
                 v = d.trim(),
-                C = g ? (0, S.p)(v) : null,
-                P = (0, V.a1)(e, c),
+                C = g ? (0, P.p)(v) : null,
+                k = (0, V.a1)(e, c),
                 z = (function (e, n) {
                     let l = n?.views ?? null,
                         i = "user" === e.install_scope,
@@ -653,15 +653,19 @@ function eq(e) {
                             buildAppChannels: n?.previewAppChannels,
                         });
                     }
-                    let [d, u] = a.useState(() => (null == l ? null : c(l)));
-                    null == d && null != l && u(c(l));
-                    let m = l?.views,
-                        h = a.useMemo(() => (null == d || null == m ? null : (0, T.RX)(d, m)), [d, m]),
-                        p = a.useCallback((e) => u((n) => (null == n ? n : e(n))), []);
-                    if (null == d || null == m || null == h) return null;
-                    let x = (e) => null != e && h.missingViews.includes(e),
-                        g = (e) => [
-                            ...(null != e && x(e)
+                    let [d, u] = a.useState(() => (null == l ? null : c(l))),
+                        [m, h] = a.useState(d);
+                    if (null == d && null != l) {
+                        let e = c(l);
+                        (u(e), h(e));
+                    }
+                    let p = l?.views,
+                        x = a.useMemo(() => (null == d || null == p ? null : (0, T.RX)(d, p)), [d, p]),
+                        g = a.useCallback((e) => u((n) => (null == n ? n : e(n))), []);
+                    if (null == d || null == m || null == l || null == p || null == x) return null;
+                    let v = (e) => null != e && x.missingViews.includes(e),
+                        j = (e) => [
+                            ...(null != e && v(e)
                                 ? [
                                       {
                                           value: e,
@@ -670,32 +674,32 @@ function eq(e) {
                                       },
                                   ]
                                 : []),
-                            ...m.map((e) => ({ value: e.id, label: e.name, missing: !1 })),
+                            ...p.map((e) => ({ value: e.id, label: e.name, missing: !1 })),
                         ],
-                        v = h.channelErrors;
+                        C = x.channelErrors;
                     return {
-                        views: m,
+                        views: p,
                         personal: i,
                         draft: d,
                         surfaceChoices: (e) => [
                             { value: null, label: b.intl.string(f.default.tkc5qm), missing: !1 },
-                            ...g(e),
+                            ...j(e),
                         ],
-                        channelChoices: (e) => g(e),
-                        setActivity: (e) => p((n) => ({ ...n, activity: e })),
-                        setVoiceChannel: (e) => p((n) => ({ ...n, voiceChannel: e })),
-                        addAppChannel: () => p((e) => (0, T.fG)(e, m)),
-                        removeAppChannel: (e) => p((n) => _(n, e, () => null)),
-                        renameAppChannel: (e, n) => p((l) => _(l, e, (e) => ({ ...e, name: n }))),
-                        setAppChannelView: (e, n) => p((l) => _(l, e, (e) => ({ ...e, view: n }))),
-                        canAddAppChannel: !i && m.length > 0 && d.appChannels.length < 5,
+                        channelChoices: (e) => j(e),
+                        setActivity: (e) => g((n) => ({ ...n, activity: e })),
+                        setVoiceChannel: (e) => g((n) => ({ ...n, voiceChannel: e })),
+                        addAppChannel: () => g((e) => (0, T.fG)(e, p)),
+                        removeAppChannel: (e) => g((n) => _(n, e, () => null)),
+                        renameAppChannel: (e, n) => g((l) => _(l, e, (e) => ({ ...e, name: n }))),
+                        setAppChannelView: (e, n) => g((l) => _(l, e, (e) => ({ ...e, view: n }))),
+                        canAddAppChannel: !i && p.length > 0 && d.appChannels.length < 5,
                         hasExistingAppChannel: d.appChannels.some((e) => {
                             let { existing: n } = e;
                             return null != n;
                         }),
                         appChannelLimitHint: b.intl.formatToPlainString(f.default.K90CLK, { count: 5 }),
                         channelError: (e) => {
-                            switch (v.get(e)) {
+                            switch (C.get(e)) {
                                 case "empty":
                                     return b.intl.string(f.default["6Eeo8t"]);
                                 case "too_long":
@@ -709,27 +713,27 @@ function eq(e) {
                             }
                         },
                         missingNotice:
-                            0 === h.missingViews.length
+                            0 === x.missingViews.length
                                 ? null
                                 : b.intl.formatToPlainString(f.default["4k/FdZ"], {
-                                      views: h.missingViews.map((e) => m.find((n) => n.id === e)?.name ?? e).join(", "),
+                                      views: x.missingViews.map((e) => p.find((n) => n.id === e)?.name ?? e).join(", "),
                                   }),
                         unplacedNotice:
-                            0 === h.unplacedViews.length
+                            0 === x.unplacedViews.length
                                 ? null
                                 : b.intl.formatToPlainString(f.default["9G0FW8"], {
-                                      views: h.unplacedViews.map((e) => e.name).join(", "),
+                                      views: x.unplacedViews.map((e) => e.name).join(", "),
                                   }),
-                        isMissing: x,
-                        blocked: h.blocked,
-                        wire: (0, T.aO)(d),
+                        isMissing: v,
+                        blocked: x.blocked,
+                        wire: (0, T.OT)(d, m, { live: s, placed: l.placed }),
                     };
                 })(e, c),
                 F = null != z,
                 W = a.useMemo(() => {
-                    let n = (0, V.Dy)(e, c, P);
+                    let n = (0, V.Dy)(e, c, k);
                     return F ? n.filter((e) => !G.has(e.icon)) : n;
-                }, [e, c, P, F]),
+                }, [e, c, k, F]),
                 O = c?.views?.mounts.appChannels,
                 Y = null == z ? W.filter((e) => e.creates).length : (0, T.F7)(z.draft, O ?? []),
                 Z = g && Y > 0 && "guild" === e.install_scope && e.guild_id === n ? n : null,
@@ -749,7 +753,7 @@ function eq(e) {
                 K = (0, t.bG)([w.default], () => w.default.getCurrentUser());
             return {
                 projectId: e.id,
-                reason: P,
+                reason: k,
                 editable: g,
                 managedCopy: s,
                 identity: i,
@@ -775,7 +779,7 @@ function eq(e) {
                     h(!0);
                     try {
                         if (
-                            (g && (v !== e.name || i.changed) && (await (0, k.CW)(e.id, { ...i.changes, name: v })),
+                            (g && (v !== e.name || i.changed) && (await (0, S.CW)(e.id, { ...i.changes, name: v })),
                             !(await o.save()))
                         )
                             throw Error("Saving who can make a copy failed");
@@ -786,7 +790,7 @@ function eq(e) {
                 },
             };
         })(n, l.guildId);
-    async function P() {
+    async function k() {
         p.current = !0;
         try {
             return await C.save();
@@ -807,10 +811,10 @@ function eq(e) {
             (0, i.jsxs)("div", {
                 className: eM.wx,
                 children: [
-                    (0, i.jsx)(eP, {
+                    (0, i.jsx)(ek, {
                         review: C,
                         onConjureIcon: async function () {
-                            if (await P()) {
+                            if (await k()) {
                                 var e;
                                 (g(), (e = n.id), (0, v.dv)(e, b.intl.string(f.default["hOg/Uu"])));
                             }
@@ -833,7 +837,7 @@ function eq(e) {
                 ],
             }),
             (0, i.jsx)(r.c, {
-                children: (0, i.jsx)("div", { className: eM.rf, children: (0, i.jsx)(ek, { review: C }) }),
+                children: (0, i.jsx)("div", { className: eM.rf, children: (0, i.jsx)(eS, { review: C }) }),
             }),
             (0, i.jsxs)("div", {
                 className: eM.qr,
@@ -845,10 +849,10 @@ function eq(e) {
                         loading: C.saving,
                         disabled: l.disabled || null != C.nameError || C.placement?.blocked === !0,
                         onClick: async function () {
-                            (await P()) &&
+                            (await k()) &&
                                 (l.run(h, {
                                     appChannelsPrivate: C.appChannelsPrivate?.isPrivate === !0,
-                                    ...(null != C.placement ? { viewMounts: C.placement.wire } : {}),
+                                    ...(C.placement?.wire != null ? { viewMounts: C.placement.wire } : {}),
                                 }),
                                 g());
                         },

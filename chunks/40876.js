@@ -110,9 +110,19 @@ let r = {
         loadRightBeforeConnectionOpen: !0,
     },
     TopEmojisDataManager: { actions: ["EMOJI_INTERACTION_INITIATED"], inlineRequire: () => n(347209).A },
+    FrameLaunchReportManager: {
+        actions: [
+            "FRAME_LAUNCH_REPORT_REQUEST",
+            "EMBEDDED_APP_SHIM_CONNECT",
+            "EMBEDDED_APP_SHIM_DISCONNECT",
+            "FRAME_LAUNCH_TIMING_CLOSED",
+            "LOGOUT",
+        ],
+        inlineRequire: () => n(269319).A,
+    },
     FrameLaunchTimingManager: {
         actions: ["FRAME_LAUNCH_START", "FRAME_LAUNCH", "FRAME_LAUNCH_FAIL", "FRAME_STOP", "LOGOUT", "CHANNEL_SELECT"],
-        inlineRequire: () => n(967657).Ay,
+        inlineRequire: () => n(666718).Ay,
         neverLoadBeforeConnectionOpen: !0,
     },
     EmbeddedAppShimManager: {

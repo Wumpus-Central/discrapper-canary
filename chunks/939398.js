@@ -8,8 +8,8 @@ var t = n(582128),
     c = n(25451),
     s = n(46653),
     f = n(373677),
-    p = n(238490),
-    m = n(754027),
+    m = n(238490),
+    p = n(754027),
     h = n(165610);
 let _ = 221552 == n.j ? [] : null,
     v = 221552 == n.j ? [] : null,
@@ -52,57 +52,58 @@ n.d(
                     D.current?.({ mode: S, frameSurface: O, appChannel: j, view: B });
                 }, [S, O, j, B]));
             let H = null != n && n === l ? n : null,
-                U = (0, r.bG)([s.default], () => s.default.getId()),
-                { applicationWidgetConfig: J } = (0, a.A)(U, H ?? void 0),
-                W = J?.surfaces,
-                X = (0, p.yZ)({
-                    widgetTop: W?.[u.m.WIDGET_TOP] != null,
-                    widgetBottom: W?.[u.m.WIDGET_BOTTOM] != null,
-                    miniProfile: W?.[u.m.MINI_PROFILE] != null,
+                F = (0, r.bG)([s.default], () => s.default.getId()),
+                { applicationWidgetConfig: U } = (0, a.A)(F, H ?? void 0),
+                J = U?.surfaces,
+                W = (0, m.yZ)({
+                    widgetTop: J?.[u.m.WIDGET_TOP] != null,
+                    widgetBottom: J?.[u.m.WIDGET_BOTTOM] != null,
+                    miniProfile: J?.[u.m.MINI_PROFILE] != null,
                 }),
-                Z = null != H && (E ? X.hasMainCard : X.hasAny),
-                { data: z } = (0, d.YY)(n ?? void 0),
-                F = null != n && z?.bot?.id != null,
+                X = null != H && (E ? W.hasMainCard : W.hasAny),
+                { data: Z } = (0, d.YY)(n ?? void 0),
+                z = null != n && Z?.bot?.id != null,
                 { data: Q, isLoading: $ } = (0, d.YY)(l ?? void 0),
                 q = i || (0, c.X)(Q),
                 K = null != l && $ && null == Q,
-                V = (0, p.P5)(w, {
-                    legacy: { hasFrame: q, hasProfileWidget: Z, hasBotDm: F },
+                V = (0, m.P5)(w, {
+                    legacy: { hasFrame: q, hasProfileWidget: X, hasBotDm: z },
                     widgetResolvable: null != H,
-                    botDmResolvable: F,
+                    botDmResolvable: z,
                 }),
-                ee = (0, p.Xm)({
+                ee = P.length > 0,
+                el = (0, m.Xm)({
                     installScope: y,
                     ...V,
+                    hasFrame: V.hasFrame || ee,
                     hasOverlay: R,
                     ownerAuthorizationRevoked: C,
                     testAppAuthorizationMissing: b,
                 }),
-                el = P.length > 0,
-                en = t.useMemo(() => (el ? g : (0, f.hR)(w)), [el, w]),
+                en = t.useMemo(() => (ee ? g : (0, f.hR)(w)), [ee, w]),
                 et = (0, f.PH)(O, en),
-                eu = el
+                eu = ee
                     ? (P.find((e) => {
                           let { id: l } = e;
                           return l === B;
                       }) ?? P[0])
                     : null,
-                ei = el ? null : k(j, et, I),
+                ei = ee ? null : k(j, et, I),
                 er = eu?.id ?? ei,
                 ea = t.useMemo(() => (null == er ? void 0 : { customId: er }), [er]);
             return (
                 t.useEffect(() => {
                     if (null != l)
-                        for (let e of (0, m.Mm)(l)) {
+                        for (let e of (0, p.Mm)(l)) {
                             let l = e.surface.type !== (0, f.BR)(et),
                                 n = (((0, h.x1)(e) ? e.data.launch.customId : e.launch?.customId) ?? null) !== er;
                             (l || n) && (0, o.r)(e.id);
                         }
                 }, [l, et, er]),
                 {
-                    availability: ee,
+                    availability: el,
                     isResolving: K,
-                    activeMode: K ? null : (0, p.Qs)(S, ee),
+                    activeMode: K ? null : (0, m.Qs)(S, el),
                     setMode: M,
                     frameSurface: et,
                     frameSurfaceOptions: en,
