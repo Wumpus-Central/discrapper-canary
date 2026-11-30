@@ -572,6 +572,7 @@ let r = {
             "LOGOUT",
             "THREAD_MEMBERS_UPDATE",
             "THREAD_MEMBER_UPDATE",
+            "THREAD_UPDATE",
         ],
         inlineRequire: () => n(789105).A,
     },

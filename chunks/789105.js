@@ -1,65 +1,76 @@
 var i = n(439372),
     r = n(46653),
-    a = n(794412),
-    s = n(117600),
-    l = n(5180),
-    o = n(652215);
-function d(e) {
+    a = n(181079),
+    s = n(794412),
+    l = n(117600),
+    o = n(5180),
+    d = n(652215);
+function c(e) {
     let {
         channel: { id: t },
     } = e;
-    (0, a.i_)(t, { trackAnalytics: !1 });
-}
-function c(e) {
-    let { id: t } = e;
-    (0, a._2)(!0, t);
+    (0, s.i_)(t, { trackAnalytics: !1 });
 }
 function u(e) {
     let { id: t } = e;
-    (0, a._2)(!1, t);
+    (0, s._2)(!0, t);
 }
 function _(e) {
-    let { guildId: t } = e;
-    (0, l.ai)(t) && (0, a._2)(!0);
+    let { id: t } = e;
+    (0, s._2)(!1, t);
 }
 function E(e) {
     let { guildId: t } = e;
-    (0, l.ai)(t) && (0, a._2)(!1);
+    (0, o.ai)(t) && (0, s._2)(!0);
 }
-function A() {
-    (0, s.CU)(s.E9);
+function A(e) {
+    let { guildId: t } = e;
+    (0, o.ai)(t) && (0, s._2)(!1);
 }
-function f(e) {
-    return null != e && Date.now() - new Date(e).getTime() < 6e4;
+function f() {
+    (0, l.CU)(l.E9);
 }
 function h(e) {
-    let { id: t, addedMembers: n, removedMemberIds: i } = e,
-        s = r.default.getId();
-    null == s ||
-        (i?.includes(s) === !0
-            ? (0, a.i_)(t, { trackAnalytics: !1 })
-            : n?.some((e) => e.userId === s) === !0 && (0, a.Ye)(t).catch(o.tEg));
+    return null != e && Date.now() - new Date(e).getTime() < 6e4;
 }
 function I(e) {
-    let { channel: t } = e;
-    t?.member != null && f(t.member.joinTimestamp) && (0, a.Ye)(t.id).catch(o.tEg);
+    let { id: t, addedMembers: n, removedMemberIds: i } = e,
+        a = r.default.getId();
+    null == a ||
+        (i?.includes(a) === !0
+            ? (0, s.i_)(t, { trackAnalytics: !1 })
+            : n?.some((e) => e.userId === a) === !0 && (0, s.Ye)(t).catch(d.tEg));
 }
 function p(e) {
-    let { id: t, userId: n, joinTimestamp: i } = e;
-    r.default.getId() === n && f(i) && (0, a.Ye)(t).catch(o.tEg);
+    let { channel: t } = e;
+    t?.member != null && h(t.member.joinTimestamp) && (0, s.Ye)(t.id).catch(d.tEg);
 }
-class m extends i.A {
+function m(e) {
+    let { id: t, userId: n, joinTimestamp: i } = e;
+    r.default.getId() === n && h(i) && (0, s.Ye)(t).catch(d.tEg);
+}
+async function g(e) {
+    let { channel: t } = e;
+    if (t.isArchivedThread() && a.A.isFavorite(t.id))
+        try {
+            await (0, s.Nz)();
+        } catch {
+            return;
+        }
+}
+class T extends i.A {
     actions = {
-        CHANNEL_DELETE: d,
-        CATEGORY_COLLAPSE: c,
-        CATEGORY_EXPAND: u,
-        CATEGORY_COLLAPSE_ALL: _,
-        CATEGORY_EXPAND_ALL: E,
-        LOGOUT: A,
-        THREAD_CREATE: I,
-        THREAD_MEMBERS_UPDATE: h,
-        THREAD_MEMBER_UPDATE: p,
+        CHANNEL_DELETE: c,
+        CATEGORY_COLLAPSE: u,
+        CATEGORY_EXPAND: _,
+        CATEGORY_COLLAPSE_ALL: E,
+        CATEGORY_EXPAND_ALL: A,
+        LOGOUT: f,
+        THREAD_CREATE: p,
+        THREAD_MEMBERS_UPDATE: I,
+        THREAD_MEMBER_UPDATE: m,
+        THREAD_UPDATE: g,
     };
 }
-let g = new m();
-n.d(t, {}, { A: g });
+let S = new T();
+n.d(t, {}, { A: S });

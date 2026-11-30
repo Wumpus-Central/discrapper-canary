@@ -1,4 +1,4 @@
-n.d(t, { A: () => et });
+n.d(t, { A: () => en });
 var l = n(477900),
     i = n(582128),
     s = n(38021),
@@ -110,92 +110,93 @@ let S = i.memo(function () {
         : null;
 });
 var _ = n(225123),
-    b = n(181079),
-    j = n(794412),
-    v = n(834730),
-    G = n(276293),
-    y = n(646514),
-    R = n(983851),
-    M = n(534890),
-    T = n(331322),
-    L = n(534514),
-    U = n(17839),
-    D = n(714572),
-    O = n(792996),
-    P = n(27948);
-function w() {
+    b = n(309010),
+    j = n(181079),
+    v = n(794412),
+    G = n(834730),
+    y = n(276293),
+    R = n(646514),
+    M = n(983851),
+    T = n(534890),
+    L = n(331322),
+    U = n(534514),
+    D = n(17839),
+    O = n(714572),
+    P = n(792996),
+    w = n(27948);
+function V() {
     let e = i.useCallback(() => {
-        (0, U.A)({ source: "favorites_empty_sidebar" });
+        (0, D.A)({ source: "favorites_empty_sidebar" });
     }, []);
-    return (0, l.jsx)(v.E, {
+    return (0, l.jsx)(G.E, {
         variant: "body-sm/medium",
         color: "text-muted",
-        children: O.intl.format(D.default.LyZZLX, { onClick: e }),
+        children: P.intl.format(O.default.LyZZLX, { onClick: e }),
     });
 }
-function V() {
+function H() {
     return (0, l.jsxs)("div", {
-        className: P.v0,
+        className: w.v0,
         "aria-hidden": "true",
         children: [
             (0, l.jsxs)("div", {
-                className: P._f,
+                className: w._f,
                 children: [
-                    (0, l.jsx)(G.TextIcon, { size: "xs", color: y.A.colors.ICON_MUTED }),
-                    (0, l.jsx)("div", { className: P.D_ }),
+                    (0, l.jsx)(y.TextIcon, { size: "xs", color: R.A.colors.ICON_MUTED }),
+                    (0, l.jsx)("div", { className: w.D_ }),
                 ],
             }),
             (0, l.jsxs)("div", {
-                className: P._f,
+                className: w._f,
                 children: [
-                    (0, l.jsx)(R.VoiceNormalIcon, { size: "xs", color: y.A.colors.ICON_MUTED }),
-                    (0, l.jsx)("div", { className: P.VG }),
+                    (0, l.jsx)(M.VoiceNormalIcon, { size: "xs", color: R.A.colors.ICON_MUTED }),
+                    (0, l.jsx)("div", { className: w.VG }),
                 ],
             }),
             (0, l.jsxs)("div", {
-                className: P._f,
+                className: w._f,
                 children: [
-                    (0, l.jsx)(M.ChatIcon, { size: "xs", color: y.A.colors.ICON_MUTED }),
-                    (0, l.jsx)("div", { className: P.D_ }),
+                    (0, l.jsx)(T.ChatIcon, { size: "xs", color: R.A.colors.ICON_MUTED }),
+                    (0, l.jsx)("div", { className: w.D_ }),
                 ],
             }),
         ],
     });
 }
-function H() {
+function k() {
     let e = (0, o.fj)();
-    return (0, l.jsxs)(T.B, {
+    return (0, l.jsxs)(L.B, {
         gap: 8,
         children: [
-            e ? (0, l.jsx)("div", { className: P.yF }) : null,
-            (0, l.jsxs)(T.B, {
+            e ? (0, l.jsx)("div", { className: w.yF }) : null,
+            (0, l.jsxs)(L.B, {
                 gap: 8,
                 padding: { top: 16, right: 16, bottom: 0, left: 16 },
                 fullWidth: !1,
                 children: [
-                    (0, l.jsx)(L.D, { variant: "heading-sm/semibold", children: O.intl.string(D.default["1n0TGE"]) }),
-                    (0, l.jsx)(w, {}),
+                    (0, l.jsx)(U.D, { variant: "heading-sm/semibold", children: P.intl.string(O.default["1n0TGE"]) }),
+                    (0, l.jsx)(V, {}),
                 ],
             }),
             e
                 ? null
-                : (0, l.jsxs)(l.Fragment, { children: [(0, l.jsx)("div", { className: P.yF }), (0, l.jsx)(V, {})] }),
+                : (0, l.jsxs)(l.Fragment, { children: [(0, l.jsx)("div", { className: w.yF }), (0, l.jsx)(H, {})] }),
         ],
     });
 }
-var k = n(866665),
-    B = n(939249),
-    F = n(789645),
-    W = n(821609),
-    z = n(47167),
-    K = n(485947),
-    Y = n(61916),
-    X = n(223863),
-    $ = n(994500),
-    q = n(287809),
-    J = n(427262),
-    Z = n(487470);
-function Q(e) {
+var B = n(866665),
+    F = n(939249),
+    W = n(789645),
+    z = n(821609),
+    K = n(47167),
+    Y = n(485947),
+    X = n(61916),
+    $ = n(223863),
+    q = n(994500),
+    J = n(287809),
+    Z = n(427262),
+    Q = n(487470);
+function ee(e) {
     let { withDivider: t = !1 } = e,
         n = (0, o.Z0)(),
         i = (0, o.aj)();
@@ -204,56 +205,56 @@ function Q(e) {
         : (0, l.jsxs)(l.Fragment, {
               children: [
                   (0, l.jsxs)("div", {
-                      className: Z.kL,
+                      className: Q.kL,
                       children: [
                           (0, l.jsxs)("div", {
-                              className: Z.wx,
+                              className: Q.wx,
                               children: [
-                                  (0, l.jsx)(K.A, { className: Z.TK, children: O.intl.string(D.default.oHWnLy) }),
-                                  (0, l.jsx)(k.m, {
-                                      text: O.intl.string(O.t.WAI6xu),
-                                      children: (0, l.jsx)(B.D, {
-                                          className: Z.r,
+                                  (0, l.jsx)(Y.A, { className: Q.TK, children: P.intl.string(O.default.oHWnLy) }),
+                                  (0, l.jsx)(B.m, {
+                                      text: P.intl.string(P.t.WAI6xu),
+                                      children: (0, l.jsx)(F.D, {
+                                          className: Q.r,
                                           onClick: i,
                                           role: "button",
-                                          "aria-label": O.intl.string(D.default.F3dWTe),
-                                          children: (0, l.jsx)(F.XSmallIcon, {
+                                          "aria-label": P.intl.string(O.default.F3dWTe),
+                                          children: (0, l.jsx)(W.XSmallIcon, {
                                               size: "xs",
                                               color: "currentColor",
-                                              className: Z.CB,
+                                              className: Q.CB,
                                           }),
                                       }),
                                   }),
                               ],
                           }),
                           (0, l.jsx)("div", {
-                              className: Z.p_,
+                              className: Q.p_,
                               role: "list",
                               children: n.map((e, t) =>
                                   (0, l.jsx)(
-                                      Y.N,
+                                      X.N,
                                       {
                                           result: e,
-                                          trailing: (0, l.jsx)(W.$, {
+                                          trailing: (0, l.jsx)(z.$, {
                                               variant: "secondary",
                                               size: "sm",
-                                              text: O.intl.string(O.t.OYkgVk),
-                                              "aria-label": O.intl.formatToPlainString(D.default.Hevebj, {
+                                              text: P.intl.string(P.t.OYkgVk),
+                                              "aria-label": P.intl.formatToPlainString(O.default.Hevebj, {
                                                   name:
                                                       e.type === c.rD.USER
-                                                          ? J.Ay.getName(e.record)
-                                                          : (0, z.m1)(e.record, q.default, $.A),
+                                                          ? Z.Ay.getName(e.record)
+                                                          : (0, K.m1)(e.record, J.default, q.A),
                                               }),
                                               onClick: () =>
                                                   (async function (e) {
-                                                      let t = await (0, X.pk)(e);
+                                                      let t = await (0, $.pk)(e);
                                                       null != t &&
-                                                          (await (0, j.nR)({
+                                                          (await (0, v.nR)({
                                                               channelIds: [t],
-                                                              categoryName: O.intl.string(O.t.OGiMXJ),
+                                                              categoryName: P.intl.string(P.t.OGiMXJ),
                                                               source: "suggestions",
                                                           }));
-                                                  })((0, X.hY)(e)),
+                                                  })((0, $.hY)(e)),
                                           }),
                                           "aria-posinset": t + 1,
                                           "aria-setsize": n.length,
@@ -264,44 +265,46 @@ function Q(e) {
                           }),
                       ],
                   }),
-                  t ? (0, l.jsx)("div", { className: P.yF }) : null,
+                  t ? (0, l.jsx)("div", { className: w.yF }) : null,
               ],
           });
 }
-var ee = n(906659);
-function et(e) {
+var et = n(906659);
+function en(e) {
     let t,
         n,
-        { guildChannels: o, shouldShowEmptyState: c, hasNoChannels: u } = (0, a.D)(),
-        { density: h } = (0, s.wR)();
+        o,
+        { guildChannels: c, shouldShowEmptyState: u, hasNoChannels: h } = (0, a.D)(),
+        { density: m } = (0, s.wR)();
     return (
         (t = (0, d.bG)([_.A], () => _.A.isConnected())),
-        (n = (0, d.bG)([b.A], () => b.A.pruneInactiveThreads)),
+        (n = (0, d.bG)([j.A], () => j.A.pruneInactiveThreads)),
+        (o = (0, d.bG)([b.Ay], () => b.Ay.getChannelId())),
         i.useEffect(() => {
             t &&
                 n &&
                 (async function () {
                     try {
-                        await (0, j.Nz)();
+                        await (0, v.Nz)();
                     } catch {
                         return;
                     }
                 })();
-        }, [t, n]),
+        }, [t, n, o]),
         (0, l.jsxs)(l.Fragment, {
             children: [
                 (0, l.jsx)(S, {}),
-                c
-                    ? (0, l.jsxs)("div", { className: ee.XG, children: [(0, l.jsx)(Q, {}), (0, l.jsx)(H, {})] })
+                u
+                    ? (0, l.jsxs)("div", { className: et.XG, children: [(0, l.jsx)(ee, {}), (0, l.jsx)(k, {})] })
                     : (0, l.jsxs)(l.Fragment, {
                           children: [
-                              (0, l.jsx)("div", { className: Z._I, children: (0, l.jsx)(Q, { withDivider: !u }) }),
+                              (0, l.jsx)("div", { className: Q._I, children: (0, l.jsx)(ee, { withDivider: !h }) }),
                               (0, l.jsx)(r.i, {
                                   ...e,
-                                  guildChannels: o,
+                                  guildChannels: c,
                                   guildChannelsVersion: 0,
                                   withGuildIcon: !1,
-                                  density: h,
+                                  density: m,
                               }),
                           ],
                       }),

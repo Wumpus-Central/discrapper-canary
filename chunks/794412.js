@@ -220,16 +220,19 @@ function q() {
 let Q = 0,
     J = null;
 async function Z() {
-    let e = A.default.getId();
-    if (!q() || (e === J && Date.now() - Q < g.A.Millis.DAY)) return;
-    let t = S.A.pruneInactiveThreadsScope,
-        n = t === P.l0 ? (0, N.PG)() : null;
-    if (n?.length === 0) return;
-    ((Q = Date.now()), (J = e));
-    let i = { days: S.A.pruneInactiveThreadsDays, categoryIds: n };
-    if ((await (0, N.FT)(n), !q() || S.A.pruneInactiveThreadsScope !== t)) return;
+    if (!q()) return;
+    let e = S.A.pruneInactiveThreadsScope,
+        t = e === P.l0 ? (0, N.PG)() : null;
+    if (t?.length === 0) return;
+    let n = { days: S.A.pruneInactiveThreadsDays, categoryIds: t },
+        i = A.default.getId();
+    if (
+        (i !== J || Date.now() - Q >= g.A.Millis.DAY) &&
+        ((Q = Date.now()), (J = i), await (0, N.FT)(t), !q() || S.A.pruneInactiveThreadsScope !== e)
+    )
+        return;
     let r = p.Ay.getChannelId(),
-        a = (0, N.wm)(i)
+        a = (0, N.wm)(n)
             .map((e) => e.id)
             .filter((e) => e !== r);
     0 !== a.length &&
@@ -243,7 +246,7 @@ async function Z() {
                         (delete e.favoriteChannels[t.id], (0, L.TX)(t.type, F(e.favoriteChannels)));
                 },
             });
-        })(a, i));
+        })(a, n));
 }
 async function ee(e) {
     if (!(0, R.QN)(e)) return null;
