@@ -1,20 +1,21 @@
-var l = u(855986),
-    n = u(705912),
-    i = u(386649);
-(u(163839),
-    u.d(
-        t,
+var t = l(855986),
+    u = l(705912),
+    i = l(386649);
+(l(163839),
+    l.d(
+        n,
         {},
         {
-            H: function (e, t) {
-                let { source: u } = t,
-                    r = (0, n.fu)(e?.guildId, u);
+            H: function (e, n) {
+                let { source: l, windowSize: s = 3 } = n,
+                    r = (0, u.fu)(e?.guildId, l);
                 return {
-                    suggestedSearches: (0, l.yK)([i.A], () => (null != e && r ? i.A.getNextSuggestions(e, 3) : i.v), [
+                    suggestedSearches: (0, t.yK)([i.A], () => (null != e && r ? i.A.getNextSuggestions(e, s) : i.v), [
                         e,
                         r,
+                        s,
                     ]),
-                    isLoadingSuggestedSearches: (0, l.bG)(
+                    isLoadingSuggestedSearches: (0, t.bG)(
                         [i.A],
                         () => null != e && !!r && i.A.isLoadingSuggestedSearches(e),
                         [e, r],

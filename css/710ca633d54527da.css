@@ -69,10 +69,16 @@
     gap: var(--space-4)
 }
 
+.suggestedGroup_lm2_KW {
+    padding-bottom: var(--space-4)
+}
+
 .groupHeader_lm2_KW {
     align-items: center;
+    box-sizing: border-box;
     display: flex;
     justify-content: space-between;
+    min-height: 29px;
     padding: var(--space-4) var(--space-8)
 }
 
@@ -136,4 +142,4 @@
     min-width: 0
 }
 
-/*# sourceMappingURL=c15ad82bb2382efd.css.map*/
+/*# sourceMappingURL=710ca633d54527da.css.map*/

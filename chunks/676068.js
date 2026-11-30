@@ -9,6 +9,7 @@ l.exports = {
     er: "channelNameIcon_lm2_KW",
     yF: "divider_lm2_KW",
     jw: "groupWrapper_lm2_KW",
+    H6: "suggestedGroup_lm2_KW",
     x_: "groupHeader_lm2_KW",
     Wf: "clearSearchHistory_lm2_KW",
     f: "clearSearchHistoryIcon_lm2_KW",
