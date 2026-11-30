@@ -704,7 +704,7 @@ if (null == e6 || "0.0.0" !== e6.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new eW.A().log(
-    `[BUILD INFO] Release Channel: ${e5}, Build Number: 681911, Version Hash: 800d8b004971c9ceda1076ae9121734f0e02866b`,
+    `[BUILD INFO] Release Channel: ${e5}, Build Number: 681917, Version Hash: 0a9d66ce4822bd505b53463b4c8e76433bb59c47`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eg.A.initBasic(),
@@ -776,7 +776,7 @@ let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "681911";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "681917";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || eF.Ay.setCrashInformation(eU.du.BuildNumber, r);
         let s = eV?.processUtils?.getLastCrash;
@@ -5078,8 +5078,8 @@ function sd() {
 }
 let sc = (0, i9.Fe)({
         createPromise: () =>
-            Promise.all([n.e(644201), n.e(736926), n.e(102698), n.e(912601), n.e(450309)]).then(n.bind(n, 886214)),
-        webpackId: 886214,
+            Promise.all([n.e(644201), n.e(736926), n.e(102698), n.e(912601), n.e(450309)]).then(n.bind(n, 847868)),
+        webpackId: 847868,
         name: "ChannelTabBar",
     }),
     su = (0, i9.Fe)({ createPromise: sd, webpackId: 824042 }),
@@ -17270,7 +17270,7 @@ let pV = "isHideDevBanner",
                     className: to()(pB.Wz, pB.mr),
                     children: [
                         (0, b.jsx)(pF, { className: pB.Kk }),
-                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "681911" }),
+                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "681917" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })

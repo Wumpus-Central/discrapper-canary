@@ -1,15 +1,15 @@
 n.d(t, {
-    lg: () => B,
-    c3: () => F,
-    IH: () => z,
-    nG: () => Y,
-    OS: () => G,
-    Y9: () => K,
-    vw: () => q,
-    N_: () => Z,
+    lg: () => z,
+    c3: () => Y,
+    IH: () => K,
+    nG: () => H,
+    OS: () => F,
+    Y9: () => Z,
+    vw: () => Q,
+    N_: () => W,
     Q7: () => V,
-    KJ: () => H,
-    TT: () => W,
+    KJ: () => B,
+    TT: () => q,
 });
 var i = n(477900),
     r = n(582128),
@@ -32,13 +32,13 @@ var i = n(477900),
     N = n(571694),
     f = n(47167),
     I = n(713654),
-    S = n(62986);
-let x = function (e) {
+    x = n(62986);
+let S = function (e) {
     let { value: t = 0, text: n, className: r, lowImportance: s, ...a } = e;
     return null != n
-        ? (0, i.jsx)("div", { className: l()(S.i, r, s && S.H), ...a, children: n })
+        ? (0, i.jsx)("div", { className: l()(x.i, r, s && x.H), ...a, children: n })
         : t > 0
-          ? (0, i.jsx)("div", { className: l()(S.i, r, s && S.H), ...a, children: t })
+          ? (0, i.jsx)("div", { className: l()(x.i, r, s && x.H), ...a, children: t })
           : null;
 };
 var O = n(769015),
@@ -98,14 +98,14 @@ class V extends r.PureComponent {
         });
     }
 }
-class G extends r.Component {
-    renderIcon() {
-        let { guild: e } = this.props;
-        return (0, i.jsx)("div", {
-            className: w._C,
-            children: (0, i.jsx)(L.Ay, { tabIndex: -1, guild: e, size: L.Ay.Sizes.MINI, className: w.$f }),
-        });
-    }
+function G(e) {
+    let { guild: t } = e;
+    return (0, i.jsx)("div", {
+        className: w._C,
+        children: (0, i.jsx)(L.Ay, { tabIndex: -1, guild: t, size: L.Ay.Sizes.MINI, className: w.$f }),
+    });
+}
+class F extends r.Component {
     renderName() {
         let { guild: e, inlineLabel: t } = this.props;
         return (0, i.jsxs)("div", {
@@ -117,10 +117,14 @@ class G extends r.Component {
         });
     }
     renderContent() {
-        let { unread: e, children: t } = this.props;
+        let { unread: e, children: t, guild: n } = this.props;
         return (0, i.jsxs)("div", {
             className: e ? w.XB : w.xr,
-            children: [this.renderIcon(), this.renderName(), (0, i.jsx)("div", { className: w.Lr, children: t })],
+            children: [
+                (0, i.jsx)(G, { guild: n }),
+                this.renderName(),
+                (0, i.jsx)("div", { className: w.Lr, children: t }),
+            ],
         });
     }
     getAccessibilityLabel() {
@@ -142,7 +146,7 @@ class G extends r.Component {
         });
     }
 }
-class F extends r.Component {
+class Y extends r.Component {
     static defaultProps = { unread: !1 };
     renderIcon() {
         let { channel: e } = this.props,
@@ -161,7 +165,7 @@ class F extends r.Component {
             t,
             { mentions: n, category: r, channel: s, isMentionLowImportance: l } = this.props;
         return (
-            null != n && n > 0 && (e = (0, i.jsx)(x, { className: w.qS, value: n, lowImportance: l })),
+            null != n && n > 0 && (e = (0, i.jsx)(S, { className: w.qS, value: n, lowImportance: l })),
             null != r && (t = (0, i.jsx)("span", { className: w.N4, children: (0, f.m1)(r, y.default, b.A) })),
             (0, i.jsxs)("div", {
                 className: w.UU,
@@ -189,11 +193,17 @@ class F extends r.Component {
               });
     }
     renderContent() {
-        let { unread: e, mentions: t, children: n } = this.props;
+        let { unread: e, mentions: t, children: n, showGuildIcon: r, channel: s } = this.props,
+            l = !0 === r ? D.A.getGuild(s.guild_id) : null;
         return (0, i.jsxs)("div", {
             "aria-hidden": !0,
             className: e || (null != t && t > 0) ? w.XB : w.xr,
-            children: [this.renderIcon(), this.renderName(), (0, i.jsx)("div", { className: w.Lr, children: n })],
+            children: [
+                null != l && (0, i.jsx)(G, { guild: l }),
+                this.renderIcon(),
+                this.renderName(),
+                (0, i.jsx)("div", { className: w.Lr, children: n }),
+            ],
         });
     }
     getAccessibilityLabel() {
@@ -218,7 +228,7 @@ class F extends r.Component {
         });
     }
 }
-class Y extends r.Component {
+class H extends r.Component {
     renderIcon() {
         let { channel: e, status: t } = this.props;
         return (0, i.jsx)("div", {
@@ -230,7 +240,7 @@ class Y extends r.Component {
         let e,
             { mentions: t, channel: n } = this.props;
         return (
-            null != t && t > 0 && (e = (0, i.jsx)(x, { className: w.qS, value: t })),
+            null != t && t > 0 && (e = (0, i.jsx)(S, { className: w.qS, value: t })),
             (0, i.jsxs)("div", {
                 className: w.UU,
                 children: [(0, i.jsx)("span", { className: w.YW, children: (0, f.m1)(n, y.default, b.A) }), e],
@@ -266,7 +276,7 @@ class Y extends r.Component {
         });
     }
 }
-class H extends r.Component {
+class B extends r.Component {
     renderIcon() {
         let { user: e, status: t, isMobile: n } = this.props;
         return (0, i.jsx)("div", {
@@ -295,7 +305,7 @@ class H extends r.Component {
             { user: t, mentions: n } = this.props,
             r = this.getDisplayNickname();
         return (
-            null != n && n > 0 && (e = (0, i.jsx)(x, { className: w.qS, value: n })),
+            null != n && n > 0 && (e = (0, i.jsx)(S, { className: w.qS, value: n })),
             (0, i.jsxs)("div", {
                 className: w.UU,
                 children: [
@@ -336,7 +346,7 @@ class H extends r.Component {
         });
     }
 }
-class B extends r.Component {
+class z extends r.Component {
     renderContent() {
         let { children: e, application: t } = this.props;
         return (0, i.jsxs)("div", {
@@ -363,7 +373,7 @@ class B extends r.Component {
         });
     }
 }
-function z(e) {
+function K(e) {
     let { game: t, onMouseEnter: n, onClick: r, onFocus: s, focused: l, id: a, inlineLabel: o, children: c } = e,
         { extraChromeEnabled: d } = v.A.useConfig({ location: "quickswitcher" });
     return (0, i.jsx)(V, {
@@ -391,7 +401,7 @@ function z(e) {
         }),
     });
 }
-class K extends r.Component {
+class Z extends r.Component {
     render() {
         return (0, i.jsx)("div", {
             className: w.__invalid_resultDefault,
@@ -402,7 +412,7 @@ class K extends r.Component {
         });
     }
 }
-class Z extends r.Component {
+class W extends r.Component {
     renderContent() {
         let e,
             t,
@@ -442,7 +452,7 @@ class Z extends r.Component {
         });
     }
 }
-function W(e) {
+function q(e) {
     switch (e.type) {
         case T.t1.SHOP:
             return { label: P.intl.string(P.t.pWG4ze), Icon: A.ShopIcon };
@@ -464,10 +474,10 @@ function W(e) {
             return { label: e.id, Icon: u.LinkIcon };
     }
 }
-class q extends r.Component {
+class Q extends r.Component {
     renderContent() {
         let { navigationRecord: e, children: t } = this.props,
-            { label: n, Icon: r } = W(e),
+            { label: n, Icon: r } = q(e),
             s = (0, i.jsx)(r, { size: "xs", color: "currentColor" });
         return (0, i.jsxs)("div", {
             className: w.xr,
