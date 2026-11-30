@@ -5188,6 +5188,7 @@ var ih =
         (eP.CHECKPOINT_2026_CHARACTER_SHARE_CLICKED = "checkpoint_2026_character_share_clicked"),
         (eP.CHECKPOINT_2026_CARD_SAVE_CLICKED = "checkpoint_2026_card_save_clicked"),
         (eP.CHECKPOINT_2026_CARD_SHARE_CLICKED = "checkpoint_2026_card_share_clicked"),
+        (eP.CHECKPOINT_2026_SCREENSHOT_TAKEN = "checkpoint_2026_screenshot_taken"),
         (eP.GAME_SERVER_HOSTING_THIRD_PARTY_CONSENT_ACCEPTED = "game_server_hosting_third_party_consent_accepted"),
         (eP.GAME_SERVER_GAME_SELECT_OPENED = "game_server_game_select_opened"),
         (eP.GAME_SERVER_GAME_CLICKED = "game_server_game_clicked"),
