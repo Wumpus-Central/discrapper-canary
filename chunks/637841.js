@@ -324,7 +324,7 @@ class P {
             (this.overlayMethod = this.overlayStatus?.overlayMethod ?? null),
             (this.overlayMethodStats = this.buildOverlayMethodStats(this.overlayMethod, e)),
             P.desktopMainWindowHasFocus && this.desktopFocusedTimer.start(),
-            X.hasConnection() && this.rtcConnectionTimer.start());
+            z.hasConnection() && this.rtcConnectionTimer.start());
     }
     getQunsName(e) {
         let t = e ?? s.YL.QUNS_UNKNOWN;
@@ -638,26 +638,26 @@ function $(e) {
         t.setOverlayState(e.newState, e.reason, !1);
     }
 }
-class X {
+class z {
     static connections = new Set();
     static previousHasConnection = !1;
     static hasConnection() {
-        return X.connections.size > 0;
+        return z.connections.size > 0;
     }
     static handleRTCConnectionState(e) {
         let t = (e.channelId ?? "unknown") + e.context;
         switch (e.state) {
             case O.S7L.RTC_CONNECTED:
-                X.connections.add(t);
+                z.connections.add(t);
                 break;
             case O.S7L.DISCONNECTED:
-                X.connections.delete(t);
+                z.connections.delete(t);
         }
-        let n = X.hasConnection();
-        X.previousHasConnection !== n && (P.toggleRtcConnection(n), (X.previousHasConnection = n));
+        let n = z.hasConnection();
+        z.previousHasConnection !== n && (P.toggleRtcConnection(n), (z.previousHasConnection = n));
     }
 }
-class z {
+class X {
     static handleMessageAcked(e) {
         L.verbose("MESSAGE_ACKED", e);
         let t = f.A.getGame();
@@ -681,7 +681,7 @@ class z {
 }
 class q extends l.A {
     actions = __OVERLAY__
-        ? { MESSAGE_ACKED: z.handleMessageAcked, MESSAGE_CREATE: z.handleMessageCreate }
+        ? { MESSAGE_ACKED: X.handleMessageAcked, MESSAGE_CREATE: X.handleMessageCreate }
         : {
               OVERLAY_FOCUSED: k,
               OVERLAY_NOTIFICATION_EVENT: G,
@@ -693,7 +693,7 @@ class q extends l.A {
               MESSAGE_ACKED: V,
               MESSAGE_CREATE: H,
               WINDOW_FOCUS: W,
-              RTC_CONNECTION_STATE: X.handleRTCConnectionState,
+              RTC_CONNECTION_STATE: z.handleRTCConnectionState,
               AUDIO_TOGGLE_SELF_MUTE: j,
               OVERLAY_SUCCESSFULLY_SHOWN: Y,
               OVERLAY_UPDATE_OVERLAY_METHOD: K,

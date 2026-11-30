@@ -85,10 +85,10 @@ function $(e, t) {
     let n = e.get(t);
     return (null == n && ((n = new y()), e.set(t, n)), n);
 }
-function X(e) {
+function z(e) {
     return { userId: e.user_id, sessionId: e.session_id, nonce: e.nonce };
 }
-function z(e) {
+function X(e) {
     var t;
     let n,
         {
@@ -103,7 +103,7 @@ function z(e) {
             launchId: e.launch_id,
             compositeInstanceId: e.composite_instance_id,
             location: e.location,
-            participants: e.participants.map(X),
+            participants: e.participants.map(z),
             contentClassification: e.content_classification,
         },
         g = (0, I.Ay)(r);
@@ -221,7 +221,7 @@ function z(e) {
 }
 function q(e) {
     e.activity_instances?.forEach((e) => {
-        z(e);
+        X(e);
     });
 }
 function Q(e) {
@@ -458,7 +458,7 @@ let ee = new Z(a.h, {
     },
     EMBEDDED_ACTIVITY_UPDATE_V2: function (e) {
         let { instance: t } = e;
-        z(t);
+        X(t);
     },
     LOCAL_ACTIVITY_UPDATE: function (e) {
         let { activity: t } = e;

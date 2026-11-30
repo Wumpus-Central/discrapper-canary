@@ -43,8 +43,8 @@ var i = n(477900),
     Y = n(994500),
     K = n(287809),
     $ = n(803301),
-    X = n(531685),
-    z = n(129230),
+    z = n(531685),
+    X = n(129230),
     q = n(562153),
     Q = n(427262),
     J = n(987697),
@@ -92,11 +92,11 @@ class ec extends r.PureComponent {
     }
     componentDidMount() {
         let { channel: e } = this.props;
-        z.default.track(es.HAw.VIDEO_LAYOUT_TOGGLED, { video_layout: "pip", ...(0, p.QS)(e.id) });
+        X.default.track(es.HAw.VIDEO_LAYOUT_TOGGLED, { video_layout: "pip", ...(0, p.QS)(e.id) });
     }
     componentWillUnmount() {
         let { channel: e } = this.props;
-        z.default.track(es.HAw.VIDEO_LAYOUT_TOGGLED, { video_layout: m.A.getLayout(e.id), ...(0, p.QS)(e.id) });
+        X.default.track(es.HAw.VIDEO_LAYOUT_TOGGLED, { video_layout: m.A.getLayout(e.id), ...(0, p.QS)(e.id) });
     }
     handleVideo = (e) => {
         E.default.setVideoEnabled(e);
@@ -317,7 +317,7 @@ n.d(
                 p = (0, R.A)(a?.type === el.lp.STREAM ? c.x.STREAM : c.x.DEFAULT, I),
                 S = (0, O.A)(I),
                 N = (0, d.yK)([H.A], () => H.A.getAllActiveStreams()),
-                C = (0, d.bG)([X.A], () => X.A.isFocused());
+                C = (0, d.bG)([z.A], () => z.A.isFocused());
             return (0, i.jsx)(ec, {
                 channel: t,
                 streamId: l,

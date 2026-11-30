@@ -451,7 +451,7 @@ class $ {
         return new $(e);
     }
 }
-class X {
+class z {
     applicationId;
     headerText;
     subheaderText;
@@ -478,10 +478,10 @@ class X {
             (this.backgroundImageUrl = e.background_image_url));
     }
     static fromServer(e) {
-        return new X(e);
+        return new z(e);
     }
 }
-class z {
+class X {
     title;
     body;
     categoryStoreListingId;
@@ -512,7 +512,7 @@ class z {
             (this.dismissibleContentVersion = e.dismissible_content_version));
     }
     static fromServer(e) {
-        return new z(e);
+        return new X(e);
     }
 }
 function q(e) {
@@ -522,7 +522,7 @@ function q(e) {
         case F.g.FEED:
             return W.fromServer(e);
         case F.g.WIDE_BANNER:
-            return z.fromServer(e);
+            return X.fromServer(e);
         case F.g.SHELF:
             return $.fromServer(e);
         case F.g.COUNTDOWN_TIMER:
@@ -530,7 +530,7 @@ function q(e) {
         case F.g.IMMERSIVE_BANNER:
             return K.fromServer(e);
         case F.g.SOCIAL_LAYER_STOREFRONT_PROMOTIONAL_BANNER:
-            return X.fromServer(e);
+            return z.fromServer(e);
         case F.g.GAME_SERVER_HOSTING_BANNER:
             return Y.fromServer(e);
         default:

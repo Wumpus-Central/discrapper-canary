@@ -25,8 +25,8 @@
     sS: () => eS,
     iv: () => eq,
     Ge: () => eL,
-    D8: () => X,
-    FJ: () => z,
+    D8: () => z,
+    FJ: () => X,
     UC: () => Y,
     aE: () => ew,
     Pg: () => ex,
@@ -35,7 +35,7 @@
     ee: () => eG,
     EJ: () => f.EJ,
     bx: () => el,
-    e1: () => eX,
+    e1: () => ez,
     nB: () => ei,
     Uf: () => eT,
     EL: () => k,
@@ -270,7 +270,7 @@ function $(e) {
             throw Error("Unexpected interval");
     }
 }
-function X(e, t, n) {
+function z(e, t, n) {
     let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 1,
         r = arguments.length > 4 && void 0 !== arguments[4] && arguments[4],
         a = arguments.length > 5 && void 0 !== arguments[5] ? arguments[5] : y.PremiumTypes.TIER_2;
@@ -303,7 +303,7 @@ function X(e, t, n) {
             throw Error("Unexpected interval");
     }
 }
-function z(e) {
+function X(e) {
     switch (e) {
         case y.WT.MONTH:
             return P.intl.string(P.t.FPybU7);
@@ -753,7 +753,7 @@ function eA(e, t) {
 function ef(e, t, n, i) {
     let r = o()(i ? void 0 : e);
     if (t.length > 0) {
-        let e = ez(t);
+        let e = eX(t);
         r = r.add(e, "hours");
     }
     if (!i && void 0 !== n) {
@@ -764,7 +764,7 @@ function ef(e, t, n, i) {
     return r.toDate();
 }
 function eh(e) {
-    let t = ez(e.unactivatedUnits);
+    let t = eX(e.unactivatedUnits);
     if (!(t > 0 && e.fractionalState === y.xc.NONE)) return "";
     let n = { days: P.t.fYmirx, hours: P.t["C3RO+g"], minutes: P.t.r77oHc },
         i = (0, c.Vb)((0, N.Tf)(0, t * C.A.Millis.HOUR));
@@ -1106,7 +1106,7 @@ function ej(e) {
 }
 function eW(e, t) {
     let n = (0, D.$g)(e.amount, e.currency),
-        i = z(t);
+        i = X(t);
     return `${n}/${i}`;
 }
 function eY(e) {
@@ -1120,7 +1120,7 @@ function eK(e) {
 function e$(e) {
     return "isNitroLocked" in e;
 }
-function eX(e) {
+function ez(e) {
     var t;
     let n = y.Eg;
     if (null != (t = e) && "trialId" in t)
@@ -1133,7 +1133,7 @@ function eX(e) {
     else;
     return n;
 }
-function ez(e) {
+function eX(e) {
     return eq(e.map((e) => e.skuId));
 }
 function eq(e) {
@@ -1225,8 +1225,8 @@ let e6 = Object.freeze({
         let n = Error("Unsupported plan");
         throw ((0, S.pM)(n, { tags: { planId: e } }), n);
     },
-    getIntervalString: X,
-    getIntervalStringAsNoun: z,
+    getIntervalString: z,
+    getIntervalStringAsNoun: X,
     getPremiumType: q,
     getTierDisplayNameByPlanId: Z,
     getDisplayName: Q,
@@ -1430,7 +1430,7 @@ let e6 = Object.freeze({
             if (null != t) return q(t.planId);
         }
     },
-    getUnactivatedFractionalPremiumHours: ez,
+    getUnactivatedFractionalPremiumHours: eX,
     castPremiumSubscriptionAsSkuId: eK,
     calculateDiscountPercentageForPlan: e0,
     calculateYearlyPlanDollarSavingsAmount: e1,

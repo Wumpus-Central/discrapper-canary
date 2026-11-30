@@ -1055,13 +1055,13 @@ class $ extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let X = new $();
-class z extends l.G {
+let z = new $();
+class X extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.TabGradientColors", [
-            { no: 1, name: "center", kind: "message", T: () => X },
-            { no: 2, name: "inner_ring", kind: "message", T: () => X },
-            { no: 3, name: "outer_ring", kind: "message", T: () => X },
+            { no: 1, name: "center", kind: "message", T: () => z },
+            { no: 2, name: "inner_ring", kind: "message", T: () => z },
+            { no: 3, name: "outer_ring", kind: "message", T: () => z },
         ]);
     }
     create(e) {
@@ -1079,13 +1079,13 @@ class z extends l.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    a.center = X.internalBinaryRead(e, e.uint32(), n, a.center);
+                    a.center = z.internalBinaryRead(e, e.uint32(), n, a.center);
                     break;
                 case 2:
-                    a.innerRing = X.internalBinaryRead(e, e.uint32(), n, a.innerRing);
+                    a.innerRing = z.internalBinaryRead(e, e.uint32(), n, a.innerRing);
                     break;
                 case 3:
-                    a.outerRing = X.internalBinaryRead(e, e.uint32(), n, a.outerRing);
+                    a.outerRing = z.internalBinaryRead(e, e.uint32(), n, a.outerRing);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -1098,14 +1098,14 @@ class z extends l.G {
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        (e.center && X.internalBinaryWrite(e.center, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
-            e.innerRing && X.internalBinaryWrite(e.innerRing, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
-            e.outerRing && X.internalBinaryWrite(e.outerRing, t.tag(3, r.O0.LengthDelimited).fork(), n).join());
+        (e.center && z.internalBinaryWrite(e.center, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
+            e.innerRing && z.internalBinaryWrite(e.innerRing, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
+            e.outerRing && z.internalBinaryWrite(e.outerRing, t.tag(3, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let q = new z();
+let q = new X();
 var Q = n(414525),
     J =
         (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"),

@@ -1,5 +1,5 @@
 let i, r, a, s, l, o, d;
-n.d(t, { Ay: () => X, cX: () => F });
+n.d(t, { Ay: () => z, cX: () => F });
 var c = n(435558),
     u = n.n(c),
     _ = n(136722),
@@ -171,7 +171,7 @@ class $ extends E.Ay.Store {
         return s;
     }
 }
-let X = new $(f.h, {
+let z = new $(f.h, {
     CONNECTION_OPEN: function (e) {
         if (((i = e.sessionId), null != l)) {
             let e = S.A.getChannel(l);

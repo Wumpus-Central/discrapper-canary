@@ -44,8 +44,8 @@ let V = !1,
     Y = new Map(),
     K = {},
     $ = new Set(),
-    X = new Set();
-function z() {
+    z = new Set();
+function X() {
     let e = w.A.getFriendIDs();
     return new Set(
         b.A.hasConsented(F.YAq.PERSONALIZATION)
@@ -69,7 +69,7 @@ function J(e) {
     return (null == K[e] && (K = { ...K, [e]: new R.A({ url: e }) }), K[e]);
 }
 function Z(e) {
-    X.has(e) || $.add(e);
+    z.has(e) || $.add(e);
 }
 function ee(e) {
     if ((0, _.A)(e)) return O.HT;
@@ -247,7 +247,7 @@ let es = r().throttle(() => {
         if (ea()) {
             if (
                 ($.clear(),
-                (W = (j = ((e = Array.from(z()).reduce((e, t) => {
+                (W = (j = ((e = Array.from(X()).reduce((e, t) => {
                     let n = G.default.getUser(t);
                     return (null == n || n.bot || e.push(n), e);
                 }, [])),
@@ -256,7 +256,7 @@ let es = r().throttle(() => {
                         n = q(e.id);
                     return null != t ? `channel-${t}` : n?.party?.id != null ? `party-${n.party.id}` : `user-${e.id}`;
                 })),
-                (n = z()),
+                (n = X()),
                 (i = ei.bind(null, n)),
                 r()(t).mapValues(i))
                     .values()
@@ -305,7 +305,7 @@ let es = r().throttle(() => {
                 $.size > 0)
             ) {
                 let e = Array.from($);
-                (h.Ay.fetchApplications(e).catch(F.tEg), e.forEach((e) => X.add(e)), $.clear());
+                (h.Ay.fetchApplications(e).catch(F.tEg), e.forEach((e) => z.add(e)), $.clear());
             }
             H = !0;
         }
@@ -336,7 +336,7 @@ class eo extends s.Ay.Store {
 }
 let ed = new eo(l.h, {
     LOGOUT: function () {
-        ((V = !1), (j = []), (W = []), $.clear(), X.clear(), Y.clear());
+        ((V = !1), (j = []), (W = []), $.clear(), z.clear(), Y.clear());
     },
     NOW_PLAYING_MOUNTED: function () {
         ((V = !0), es());

@@ -91,7 +91,7 @@ var j = (((i = {})[(i.PRIVATE = 0)] = "PRIVATE"), (i[(i.PUBLIC = 1)] = "PUBLIC")
         (s[(s.TDS = 10)] = "TDS"),
         s),
     $ = (((l = {})[(l.VIRTUAL_CURRENCY = 8)] = "VIRTUAL_CURRENCY"), l);
-let X = Object.freeze({
+let z = Object.freeze({
         1: "Stripe",
         2: "Braintree",
         3: "Apple",
@@ -102,7 +102,7 @@ let X = Object.freeze({
         9: "Apple",
         10: "TDS",
     }),
-    z = Object.freeze({
+    X = Object.freeze({
         BRAINTREE: { KEY: "u" < typeof window ? "" : window.GLOBAL_ENV.BRAINTREE_KEY, PAYMENT_GATEWAY: "braintree" },
         STRIPE: { KEY: "u" < typeof window ? "" : window.GLOBAL_ENV.STRIPE_KEY, PAYMENT_GATEWAY: "stripe" },
         ADYEN: { KEY: "u" < typeof window ? "" : window.GLOBAL_ENV.ADYEN_KEY, PAYMENT_GATEWAY: "adyen" },
@@ -907,7 +907,7 @@ n.d(
         AD: et,
         Cm: ei,
         DY: en,
-        Gg: z,
+        Gg: X,
         Jo: "https://status.discord.com",
         KI: j,
         Kc: J,
@@ -946,7 +946,7 @@ n.d(
         nf: ef,
         ps: $,
         qF: eT,
-        qm: X,
+        qm: z,
         rI: ea,
         rz: el,
         sE: ey,

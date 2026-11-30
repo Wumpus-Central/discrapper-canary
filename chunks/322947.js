@@ -1767,8 +1767,8 @@ function $() {
     });
 }
 n(667532);
-var X = n(477900),
-    z = n(582128),
+var z = n(477900),
+    X = n(582128),
     q = n(503698),
     Q = n.n(q),
     J = n(229209);
@@ -1785,12 +1785,12 @@ function ee(e) {
                 className: o,
                 ...d
             } = e,
-            c = z.useRef(null),
-            u = z.useRef(null),
-            _ = z.useRef({ width: 0, height: 0 }),
-            E = z.useRef({ streamId: n, paused: i, onReady: r, onResize: a, onContainerResized: t });
+            c = X.useRef(null),
+            u = X.useRef(null),
+            _ = X.useRef({ width: 0, height: 0 }),
+            E = X.useRef({ streamId: n, paused: i, onReady: r, onResize: a, onContainerResized: t });
         return (
-            z.useLayoutEffect(() => {
+            X.useLayoutEffect(() => {
                 let { current: e } = c,
                     t = new (e?.ownerDocument?.defaultView ?? window).ResizeObserver((e) => {
                         if (s)
@@ -1835,11 +1835,11 @@ function ee(e) {
                         (u.current = n));
                 }
             }, [s]),
-            z.useLayoutEffect(() => (l?.(u.current), () => l?.(null)), [l]),
-            z.useEffect(() => {
+            X.useLayoutEffect(() => (l?.(u.current), () => l?.(null)), [l]),
+            X.useEffect(() => {
                 ((E.current.streamId = n), (E.current.paused = i), (E.current.onReady = r), (E.current.onResize = a));
             }),
-            z.useEffect(() => {
+            X.useEffect(() => {
                 let e = u.current;
                 if (null != e)
                     if (i) null != e.srcObject && (e.srcObject = null);
@@ -1854,15 +1854,15 @@ function ee(e) {
                         );
                     }
             }, [i, n]),
-            (0, X.jsx)("div", { className: Q()("media-engine-video", o), ref: c, ...d })
+            (0, z.jsx)("div", { className: Q()("media-engine-video", o), ref: c, ...d })
         );
     })(e, ee.onContainerResized);
 }
 function et(e) {
     let { disabled: t, deviceId: n, width: i, height: r } = e;
     return t
-        ? (0, X.jsx)("div", { className: "media-engine-video", style: { width: i, height: r } })
-        : (0, X.jsx)(ee, { streamId: n, style: { width: i, height: r } });
+        ? (0, z.jsx)("div", { className: "media-engine-video", style: { width: i, height: r } })
+        : (0, z.jsx)(ee, { streamId: n, style: { width: i, height: r } });
 }
 (Z.enableNativeLogger(!0),
     (ee.onContainerResized = (e, t, n) => {}),

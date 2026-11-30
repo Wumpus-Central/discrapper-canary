@@ -5,10 +5,10 @@ n.d(t, {
     Ye: () => ei,
     Nz: () => Z,
     fv: () => en,
-    i_: () => X,
+    i_: () => z,
     uM: () => eo,
     _2: () => es,
-    w6: () => z,
+    w6: () => X,
     Ub: () => er,
     tV: () => ed,
     kG: () => ec,
@@ -187,7 +187,7 @@ async function $(e) {
     let { channelIds: t, parentId: n, source: i } = e;
     await K(t, { parentId: n ?? null }, i);
 }
-function X(e) {
+function z(e) {
     let { trackAnalytics: t = !0 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
         n = S.A.getFavorite(e);
     null != n &&
@@ -206,7 +206,7 @@ function X(e) {
             },
         }));
 }
-function z(e, t) {
+function X(e, t) {
     S.A.isFavorite(e) &&
         j({
             update: (n) => {
@@ -265,7 +265,7 @@ async function et(e) {
     await K(t, { categoryName: n }, i);
 }
 function en(e) {
-    X(e);
+    z(e);
 }
 async function ei(e) {
     var t;

@@ -49,8 +49,8 @@ var W = n(806964),
     Y = n(552049),
     K = n(877991),
     $ = n(332779),
-    X = n(274794),
-    z = n(194482),
+    z = n(274794),
+    X = n(194482),
     q = n(251494),
     Q = n(82038),
     J = n(14214),
@@ -124,8 +124,8 @@ function ep() {
     });
 }
 let em = {
-    [N.IWg.SERVER_NEXT]: z.yx,
-    [N.IWg.SERVER_PREV]: z.yv,
+    [N.IWg.SERVER_NEXT]: X.yx,
+    [N.IWg.SERVER_PREV]: X.yv,
     [N.IWg.CHANNEL_NEXT]: _.kF,
     [N.IWg.CHANNEL_PREV]: _.Oc,
     [N.IWg.NAVIGATE_BACK]: _.GY,
@@ -228,7 +228,7 @@ let em = {
     [N.IWg.TOGGLE_CHANNEL_TAB_PIN]: r.P$,
     [N.IWg.SEARCH_EMOJIS]: K.L,
     [N.IWg.SEARCH_GIFS]: $.T,
-    [N.IWg.SEARCH_STICKERS]: X.w,
+    [N.IWg.SEARCH_STICKERS]: z.w,
     [N.IWg.TOGGLE_HOTKEYS]: et.z,
     [N.IWg.JUMP_TO_FIRST_UNREAD]: w.s,
     [N.IWg.CREATE_GUILD]: {

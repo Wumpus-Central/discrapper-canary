@@ -138,11 +138,11 @@ function L(e) {
         j = (0, o.Rs)(),
         W = (0, c.G9)().isWindowFocused?.() ?? j,
         [Y, K] = (0, o.Xb)(3e4),
-        [$, X] = a.useState(void 0),
-        z = a.useMemo(() => {
+        [$, z] = a.useState(void 0),
+        X = a.useMemo(() => {
             if (m && null != V) return V[y ?? ""];
         }, [m, V, y]),
-        q = null != z,
+        q = null != X,
         [Q] = a.useState(M),
         J = (P?.[y ?? ""] ?? []).length > 0,
         Z = null != U || null != Q || J,
@@ -153,7 +153,7 @@ function L(e) {
                 eventTarget: L?.current,
                 ...(null != g ? { riveFile: g } : { buffer: T }),
                 autoplay: S,
-                stateMachines: null != B ? [B] : q ? z : $,
+                stateMachines: null != B ? [B] : q ? X : $,
                 artboard: y,
                 autoBind: !!q || !!Z || void 0,
                 enableAutoSleep: m,
@@ -303,7 +303,7 @@ function L(e) {
                 (null != en &&
                     null == $ &&
                     null == B &&
-                    (X(en.stateMachineNames),
+                    (z(en.stateMachineNames),
                     en.reset({ stateMachines: en.stateMachineNames, autoplay: S, artboard: y, autoBind: !0 }),
                     en.setupRiveListeners()));
         }, [en, S, $, y, B, q]));

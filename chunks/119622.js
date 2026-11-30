@@ -1,4 +1,4 @@
-(n.d(t, { Id: () => k, Ay: () => X, Ng: () => Y }), n(321073), n(323874), n(14289), n(35956), n(142703));
+(n.d(t, { Id: () => k, Ay: () => z, Ng: () => Y }), n(321073), n(323874), n(14289), n(35956), n(142703));
 var i = n(435558),
     r = n.n(i),
     a = n(481613),
@@ -194,7 +194,7 @@ function $(e) {
         n = arguments.length > 2 ? arguments[2] : void 0;
     e.includes("message") ? V(e, t, n) : B(e, t, n);
 }
-let X = {
+let z = {
     hasPermission: K,
     requestPermission: function (e) {
         if (o.A?.features.supports("notifications"))
@@ -339,21 +339,21 @@ let X = {
         }
         null != r.sound && u && ($(r.sound, r.volume ?? 1, r.soundpack), (i.ping = !0));
         let H = { icon: e, body: n, tag: v, silent: !0 },
-            X = L.isPlatformEmbedded && (0, L.cX)();
-        if (X) {
-            let { result: e, reason: t } = f({ embeddedMac: X, constructed: !1, nativeFailureReason: V });
+            z = L.isPlatformEmbedded && (0, L.cX)();
+        if (z) {
+            let { result: e, reason: t } = f({ embeddedMac: z, constructed: !1, nativeFailureReason: V });
             w(e, t, "html5");
             return;
         }
         try {
             l = new j(t, H);
         } catch (n) {
-            let { result: e, reason: t } = f({ embeddedMac: X, constructed: !1, nativeFailureReason: V });
+            let { result: e, reason: t } = f({ embeddedMac: z, constructed: !1, nativeFailureReason: V });
             w(e, t, "html5");
             return;
         }
-        let { result: z, reason: q } = f({ embeddedMac: X, constructed: !0, nativeFailureReason: V });
-        return (w(z, q, "html5"),
+        let { result: X, reason: q } = f({ embeddedMac: z, constructed: !0, nativeFailureReason: V });
+        return (w(X, q, "html5"),
         B(l, i),
         (l.onclick = (e) => {
             (L.isPlatformEmbedded ? y.Ay.focus() : (window.focus(), l.close()),

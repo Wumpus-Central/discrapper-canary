@@ -325,13 +325,13 @@ function $(e) {
     let { channelId: t } = e;
     return null != t && t === I.Ay.getChannelId() && q(t);
 }
-function X(e) {
+function z(e) {
     let { settings: t, local: n } = e;
     if (!n || t.type !== D.oD.PRELOADED_USER_SETTINGS) return !1;
     let i = I.Ay.getChannelId();
     return null != i && q(i);
 }
-function z(e) {
+function X(e) {
     let { channelId: t, chatOpen: n } = e;
     return !!n && q(t);
 }
@@ -419,8 +419,8 @@ class Q extends d.A {
         MOD_VIEW_SEARCH_MESSAGES_SUCCESS: H,
         CHANNEL_SELECT: $,
         LOAD_PINNED_MESSAGES_SUCCESS: j,
-        USER_SETTINGS_PROTO_UPDATE: X,
-        CHANNEL_RTC_UPDATE_CHAT_OPEN: z,
+        USER_SETTINGS_PROTO_UPDATE: z,
+        CHANNEL_RTC_UPDATE_CHAT_OPEN: X,
     };
 }
 let J = new Q();

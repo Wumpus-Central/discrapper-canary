@@ -59,7 +59,7 @@ let w = 0,
 function $() {
     ((x = S.A.getGuildCount() >= 3 || a().size(p.A.getMutablePrivateChannels()) >= 20), (H = []));
 }
-function X(e) {
+function z(e) {
     let t = (0, c.A)(e);
     if (null == t) return null;
     if (M(k)) {
@@ -67,7 +67,7 @@ function X(e) {
     } else if (null != k && k !== t.type) return null;
     return t;
 }
-function z(e) {
+function X(e) {
     let { query: t, queryMode: n } = e;
     (W = "QUICKSWITCHER_SHOW" === e.type && !0 === e.isTabPicker) && (F = []);
     let r = t.trim(),
@@ -145,7 +145,7 @@ function Q(e, t) {
                               o = I.Ay.getCurrentSidebarChannelId(l);
                           for (let e = 0; e < j.length; e += 1) {
                               if (j[e] === l || j[e] === o) continue;
-                              let t = X(j[e]);
+                              let t = z(j[e]);
                               null != t &&
                                   ((t.type !== d.rD.TEXT_CHANNEL && t.type !== d.rD.VOICE_CHANNEL) ||
                                       N.A.can(b.xBc.VIEW_CHANNEL, t.record)) &&
@@ -157,7 +157,7 @@ function Q(e, t) {
                               m.A.getRecentlyEditedDrafts(m.C.ChannelMessage).forEach((n) => {
                                   let { channelId: i } = n;
                                   if (e(i)) return;
-                                  let r = X(i);
+                                  let r = z(i);
                                   if (null != r) {
                                       if (
                                           (r.type === d.rD.TEXT_CHANNEL || r.type === d.rD.VOICE_CHANNEL) &&
@@ -176,7 +176,7 @@ function Q(e, t) {
                           for (let e = u.length - 1; e >= 0; e--) {
                               let t = u[e];
                               if (null == t) continue;
-                              let n = X(t);
+                              let n = z(t);
                               null != n && E.push({ channelId: t, result: n });
                           }
                           if (E.length > 0)
@@ -197,11 +197,11 @@ function Q(e, t) {
                                           ) && (0, _.Y)(t)
                                       );
                                   })
-                                  .map((e) => X(e))
+                                  .map((e) => z(e))
                                   .filter(D.Vq);
                               (Object.values(A.A.getActiveJoinedUnreadThreadsForGuild(n)).forEach((t) => {
                                   for (let n in t) {
-                                      let t = X(n);
+                                      let t = z(n);
                                       null == t || a.has(t.record.id) || e.push(t);
                                   }
                               }),
@@ -326,8 +326,8 @@ class ee extends s.Ay.PersistedStore {
 let et = new ee(o.h, {
     CONNECTION_OPEN: $,
     CONNECTION_OPEN_SUPPLEMENTAL: $,
-    QUICKSWITCHER_SHOW: z,
-    SHOW_ACTION_SHEET_QUICK_SWITCHER: z,
+    QUICKSWITCHER_SHOW: X,
+    SHOW_ACTION_SHEET_QUICK_SWITCHER: X,
     QUICKSWITCHER_HIDE: J,
     OVERLAY_SET_INPUT_LOCKED: J,
     HIDE_ACTION_SHEET_QUICK_SWITCHER: J,

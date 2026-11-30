@@ -223,10 +223,10 @@ function $(e, t) {
             })?.[0] ?? i;
     return n ? `-${r}` : r;
 }
-function X(e) {
+function z(e) {
     return y("has", Y(), e);
 }
-function z(e) {
+function X(e) {
     return y("author_type", K(), e);
 }
 function q(e) {
@@ -483,7 +483,7 @@ function ea(e) {
         [D.LWr.ANSWER_HAS]: {
             regex: L(n),
             follows: [D.LWr.FILTER_HAS],
-            validator: X,
+            validator: z,
             componentType: "ANSWER",
             queryKey: "has",
         },
@@ -626,7 +626,7 @@ function ea(e) {
         [D.LWr.ANSWER_AUTHOR_TYPE]: {
             regex: L(t),
             follows: [D.LWr.FILTER_AUTHOR_TYPE],
-            validator: z,
+            validator: X,
             componentType: "ANSWER",
             queryKey: "author_type",
         },

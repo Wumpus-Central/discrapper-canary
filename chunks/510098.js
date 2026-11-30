@@ -360,8 +360,8 @@ n(142703);
 var Y = n(434933),
     K = n.n(Y),
     $ = n(811315),
-    X = n.n($),
-    z = n(201327);
+    z = n.n($),
+    X = n(201327);
 let q = new k();
 class Q extends R.EventEmitter {
     stream = new MediaStream();
@@ -373,7 +373,7 @@ class Q extends R.EventEmitter {
         ((this.destroyed = !0),
             this.sourceGeneration++,
             null != this.stream && (q.release(this.stream), (this.stream = null)),
-            null != this.streamId && (0, z.it)(this.streamId));
+            null != this.streamId && (0, X.it)(this.streamId));
     }
     getStreamId() {
         return this.streamId;
@@ -417,10 +417,10 @@ class Q extends R.EventEmitter {
     }
     setStream(e) {
         return (
-            null != this.streamId && ((0, z.it)(this.streamId), (this.streamId = null)),
+            null != this.streamId && ((0, X.it)(this.streamId), (this.streamId = null)),
             (this.stream = e),
             (e.onaddtrack = (e) => this.emit("add-video-track", e)),
-            e.getVideoTracks().length > 0 && (this.streamId = (0, z.ju)(e)),
+            e.getVideoTracks().length > 0 && (this.streamId = (0, X.ju)(e)),
             this.emit("stream", e),
             this.emit("video", this.getStreamId()),
             e
@@ -574,7 +574,7 @@ class en extends p.A {
     }
     destroy() {
         (this.audioElement?.pause(),
-            null != this.videoStreamId && (0, z.it)(this.videoStreamId),
+            null != this.videoStreamId && (0, X.it)(this.videoStreamId),
             null != this.streamSourceNode && (this.streamSourceNode.disconnect(), (this.streamSourceNode = null)),
             null != this.levelNode &&
                 (this.levelNode.disconnect(), this.levelNode.port.postMessage("close"), (this.levelNode = null)),
@@ -601,11 +601,11 @@ class en extends p.A {
         }
         return (
             "video" === e.kind &&
-                (null != this.videoStreamId && (0, z.it)(this.videoStreamId),
+                (null != this.videoStreamId && (0, X.it)(this.videoStreamId),
                 this.stream.getVideoTracks().forEach((t) => {
                     e !== t && ((t.discordIsTearingDown = !0), this.stream.removeTrack(t));
                 }),
-                (this.videoStreamId = (0, z.ju)(this.stream)),
+                (this.videoStreamId = (0, X.ju)(this.stream)),
                 this.emit("video", this.videoStreamId)),
             "audio" === e.kind &&
                 this.stream.getAudioTracks().forEach((t) => {
@@ -618,7 +618,7 @@ class en extends p.A {
         return (
             this.stream.removeTrack(e),
             "video" === e.kind &&
-                (null != this.videoStreamId && (0, z.it)(this.videoStreamId), this.emit("video", null)),
+                (null != this.videoStreamId && (0, X.it)(this.videoStreamId), this.emit("video", null)),
             this.stream.getTracks().length
         );
     }
@@ -1153,7 +1153,7 @@ class e_ extends S.A {
             for (let t of this.videoStreamParameters) {
                 let i = e.findIndex((e) => e.rid === t.rid);
                 if (-1 === i) return void n(Error("Invalid rid"));
-                X()(this.videoStreamParameters[i], e[i]) || (this.videoStreamParameters[i] = { ...e[i] });
+                z()(this.videoStreamParameters[i], e[i]) || (this.videoStreamParameters[i] = { ...e[i] });
             }
             t();
         });
@@ -1467,7 +1467,7 @@ function eR(e, t) {
         },
         { outboundStreams: [], codecs: [], audioSSRC: 0, videoSSRC: 0, rtxSSRC: 0 },
     );
-    return ((n.codecs = eh()(n.codecs, X())), n);
+    return ((n.codecs = eh()(n.codecs, z())), n);
 }
 function eL(e, t) {
     let { codecs: n } = eR(e, t),
@@ -2051,10 +2051,10 @@ let ej = new T.Vy("LibDaveManager"),
             ej.info("DAVE loaded");
         },
     };
-function eX() {
+function ez() {
     return ("Firefox" !== A().name || !(ec.It < 142)) && ec.PF && ec.zU;
 }
-function ez() {
+function eX() {
     if (null == eY) throw Error("DAVE module not loaded");
     return (null == eK && (eK = new eY.TransientKeys()), eK);
 }
@@ -2105,7 +2105,7 @@ class eZ extends e_ {
         (super(e), (this.logger = new T.Vy(`UnifiedConnection(${e.context})`)));
         let t = e.dave;
         (null == t ||
-            eX() ||
+            ez() ||
             (this.logger.warn("DAVE is initialized but encoded transforms are not supported"), (t = null)),
             null != t &&
                 ((this.daveSessionManager = new eH(t, e.transientKeys, this.userId)),
@@ -3076,14 +3076,14 @@ class e5 extends R.EventEmitter {
             }),
             (this.id = e.getVideoTracks()[0].label),
             (this.stream = e),
-            (this.streamId = (0, z.ju)(e)),
+            (this.streamId = (0, X.ju)(e)),
             (this.pool = t));
     }
     reuse() {
         (this.removeAllListeners(), this.pool.release(this));
     }
     destroy() {
-        (this.removeAllListeners(), (0, z.it)(this.streamId), this.stream.getTracks().forEach((e) => e.stop()));
+        (this.removeAllListeners(), (0, X.it)(this.streamId), this.stream.getTracks().forEach((e) => e.stop()));
     }
     reset() {
         this.refreshSpeaking();
@@ -3113,9 +3113,9 @@ class e7 {
         this.pool[e.id] = e;
     }
 }
-var e4 = n(935399),
-    e8 = n(503698),
-    e9 = n.n(e8),
+var e8 = n(935399),
+    e4 = n(503698),
+    e9 = n.n(e4),
     te = n(51906);
 function tt(e) {
     let { streamId: t, paused: n = !1, onReady: i, onResize: r, onVideoElement: a, className: s, ...l } = e,
@@ -3127,7 +3127,7 @@ function tt(e) {
             if (null != e)
                 return (
                     (0, O.NM)(t),
-                    (e.srcObject = (0, z.yL)(t)),
+                    (e.srcObject = (0, X.yL)(t)),
                     () => {
                         ((0, O.gm)(t), (e.srcObject = null), e.load());
                     }
@@ -3189,7 +3189,7 @@ function tn(e) {
             ),
             [o, a],
         ),
-        (0, e4.l0)(() => {
+        (0, e8.l0)(() => {
             o.destroy();
         }),
         f.useEffect(() => {
@@ -3311,7 +3311,7 @@ class tr extends p.A {
                     audioContext: this.getAudioContext(),
                     streamParameters: u,
                     dave: this.dave,
-                    transientKeys: null != this.dave ? ez() : null,
+                    transientKeys: null != this.dave ? eX() : null,
                     experiments: _,
                 }),
                 (r = `${null != A().name && "" !== A().name ? A().name : "unknown"} ${null != A().version && "" !== A().version ? A().version : "unknown"}`),
@@ -3581,7 +3581,7 @@ class tr extends p.A {
             this.maxSupportedProtocolVersion = 0;
             return;
         }
-        if (!eX())
+        if (!ez())
             throw (
                 (this.maxSupportedProtocolVersion = 0), Error("Encoded transforms are not supported on this platform.")
             );
@@ -3607,7 +3607,7 @@ class tr extends p.A {
                       }
                   })()));
             ((this.dave = e),
-                ez(),
+                eX(),
                 (this.maxSupportedProtocolVersion = e.MaxSupportedProtocolVersion()),
                 ti.info("Successfully initialized DAVE, version:", this.maxSupportedProtocolVersion));
         } catch (e) {

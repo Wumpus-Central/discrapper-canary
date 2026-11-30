@@ -78,11 +78,11 @@ function $(e) {
         n = Z.indices[t];
     (n?.fetchState.fetching && n.fetchState.abort.abort(), delete Z.indices[t]);
 }
-function X() {
+function z() {
     for (let e of Object.values(Z.indices)) e.fetchState.fetching && e.fetchState.abort.abort();
     Z.indices = {};
 }
-async function z(e) {
+async function X(e) {
     let t = new AbortController(),
         n = new o.K();
     K(e, { fetchState: { fetching: !0, abort: t, promise: n.promise } }, !0);
@@ -181,7 +181,7 @@ class J extends d.Ay.Store {
             this.syncWith([h.default], () => {
                 let e;
                 (e = h.default.locale) !== Z.oldLocale &&
-                    (X(),
+                    (z(),
                     (Z.collator = new Intl.Collator(e, { sensitivity: "accent", numeric: !0 })),
                     (Z.oldLocale = e));
             }));
@@ -271,7 +271,7 @@ class J extends d.Ay.Store {
     }
 }
 let Z = new J(c.h, {
-    LOGOUT: X,
+    LOGOUT: z,
     CONNECTION_OPEN: function () {
         for (let e of Object.values(Z.indices)) e.serverVersion = x;
         for (let e of W) q(e);
@@ -280,7 +280,7 @@ let Z = new J(c.h, {
     APPLICATION_COMMAND_INDEX_FETCH_REQUEST: function (e) {
         let { target: t } = e,
             n = Y(t);
-        el(Z.indices[n] ?? V) && z(t);
+        el(Z.indices[n] ?? V) && X(t);
     },
     APPLICATION_COMMAND_INDEX_FETCH_SUCCESS: q,
     APPLICATION_COMMAND_INDEX_FETCH_FAILURE: function (e) {
@@ -797,7 +797,7 @@ n.d(
                 }
                 return n;
             }
-            return (await z(e), Z.indices[t] ?? V);
+            return (await X(e), Z.indices[t] ?? V);
         },
     },
 );

@@ -1,5 +1,5 @@
 (n.d(t, {
-    Yn: () => z,
+    Yn: () => X,
     gl: () => k,
     Dr: () => M,
     QJ: () => U,
@@ -398,16 +398,16 @@ function $(e) {
             return null;
     }
 }
-function X() {
+function z() {
     let { instance: e, reducedMotionEnabled: t, playIfNeeded: n } = (0, o.o)();
     return (M("reducedMotion", e, t, void 0, n), null);
 }
-function z(e) {
+function X(e) {
     let { dynamicDataBinding: t } = e,
         n = Object.entries(t ?? {});
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            t?.reducedMotion == null ? (0, i.jsx)(X, {}) : null,
+            t?.reducedMotion == null ? (0, i.jsx)(z, {}) : null,
             n.map((e) => {
                 let [t, n] = e;
                 return null == n ? null : (0, i.jsx)($, { path: t, binding: n }, `${t}:${n.type}`);

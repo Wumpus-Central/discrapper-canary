@@ -48,8 +48,8 @@ function Y(e) {
         Y = (0, l.bG)([D.Ay], () => null != v && D.Ay.isProxyTicketRefreshing(v), [v]),
         K = (0, l.bG)([D.Ay], () => D.Ay.getActivityPanelMode()),
         $ = (0, f.h)(v),
-        X = A?.launchId,
-        z = (0, l.bG)([R.Ay], () => R.Ay.getChannelId() === t?.id),
+        z = A?.launchId,
+        X = (0, l.bG)([R.Ay], () => R.Ay.getChannelId() === t?.id),
         { dockedRect: q, isHidden: Q } = (0, l.cf)([O.A], () => {
             let e = O.A.pipWindow;
             return { dockedRect: null != e ? O.A.getDockedRect(e.id) : null, isHidden: O.A.isEmbeddedActivityHidden() };
@@ -70,7 +70,7 @@ function Y(e) {
             selectedParticipant: null != t ? I.A.getSelectedParticipant(t.id) : null,
             participantsOpen: null != t && I.A.getParticipantsOpen(t.id),
         })),
-        en = z || null != J,
+        en = X || null != J,
         ei = (0, M.A)(t?.id),
         er = t?.id,
         ea = t?.getGuildId(),
@@ -104,7 +104,7 @@ function Y(e) {
                 d.h.dispatch({ type: "ACTIVITY_LAYOUT_MODE_UPDATE", layoutMode: e, applicationId: v });
             }
         }, [v, eu]),
-        null == A || null == X || ((0, M.A)(t?.id) && null == Z) || null == $ || !0 === A.renderInFramePool)
+        null == A || null == z || ((0, M.A)(t?.id) && null == Z) || null == $ || !0 === A.renderInFramePool)
     )
         return null;
     let ef = Array.from(A.userIds)
@@ -200,7 +200,7 @@ function Y(e) {
                                   [H.ST]: eu && a,
                                   [H.v8]: eu && !A.config?.useInteractivePIP,
                               }),
-                              shouldRefocus: !eu && z,
+                              shouldRefocus: !eu && X,
                               onIframeMount: (e) => (0, G.hN)(A.applicationId, e),
                               onIframeUnmount: (e) => (0, G.WO)(A.applicationId, e),
                           }),

@@ -324,8 +324,8 @@ function $(e) {
         ],
     });
 }
-var X = n(818348),
-    z = n(792996);
+var z = n(818348),
+    X = n(792996);
 function q() {
     let e = (0, N.A)(),
         t = (0, S.A)(),
@@ -367,19 +367,19 @@ function q() {
         );
     return (0, i.jsxs)(u.W, {
         "data-menu-migrated": !0,
-        onSelect: X.tE,
+        onSelect: z.tE,
         navId: "playground-settings-menu",
-        onClose: X.tE,
+        onClose: z.tE,
         "aria-label": "Playground Settings",
         children: [
             (0, i.jsx)(c.Dr, {
                 id: "appearance",
-                label: z.intl.string(z.t["iHH+ky"]),
+                label: X.intl.string(X.t["iHH+ky"]),
                 children: [...e.filter((e) => null != e), s],
             }),
             (0, i.jsx)(c.Dr, {
                 id: "accessibility",
-                label: z.intl.string(z.t.G0neg7),
+                label: X.intl.string(X.t.G0neg7),
                 children: t.filter((e) => null != e),
             }),
             (0, i.jsx)(c.Dr, { id: "experiments", label: "Experiments", children: n.filter((e) => null != e) }),
@@ -446,7 +446,7 @@ function ee(e) {
                           let { closePopout: t } = e;
                           return (0, i.jsxs)(u.W, {
                               "data-menu-migrated": !0,
-                              onSelect: X.tE,
+                              onSelect: z.tE,
                               navId: "playground-copy-link-menu",
                               onClose: t,
                               "aria-label": "Copy link options",
@@ -583,7 +583,7 @@ function et(e) {
                                     (0, i.jsx)(d.K, {
                                         size: "sm",
                                         icon: o.XSmallIcon,
-                                        "aria-label": z.intl.string(z.t.cpT0Cq),
+                                        "aria-label": X.intl.string(X.t.cpT0Cq),
                                         variant: "icon-only",
                                         onClick: g.jH,
                                     }),

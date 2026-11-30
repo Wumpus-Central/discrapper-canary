@@ -233,12 +233,12 @@ function $(e) {
         !0)
     );
 }
-function X(e) {
+function z(e) {
     let t = !1;
     for (let n of e) _.A.isFriend(n) && (t = $(n) || t);
     return t;
 }
-function z() {
+function X() {
     return W(() =>
         (function () {
             let e = !1;
@@ -304,10 +304,10 @@ let et = new ee(s.h, {
     LOGOUT: function () {
         ((O = m.Vj.ACTIVE_NOW), (R = !0), K());
     },
-    CONNECTION_OPEN_SUPPLEMENTAL: z,
-    PRESENCES_REPLACE: z,
-    GUILD_CREATE: z,
-    GUILD_DELETE: z,
+    CONNECTION_OPEN_SUPPLEMENTAL: X,
+    PRESENCES_REPLACE: X,
+    GUILD_CREATE: X,
+    GUILD_DELETE: X,
     PRESENCE_UPDATES: function (e) {
         let { updates: t } = e;
         return W(() => {
@@ -344,9 +344,9 @@ let et = new ee(s.h, {
     PASSIVE_UPDATE_V2: function (e) {
         let { guildId: t, voiceStates: n, removedVoiceStateUsers: i } = e;
         return W(() => {
-            let e = X(n.map((e) => e.userId));
+            let e = z(n.map((e) => e.userId));
             return (
-                (e = X(i) || e),
+                (e = z(i) || e),
                 (n.length > 0 || i.length > 0) &&
                     (e =
                         (function (e) {

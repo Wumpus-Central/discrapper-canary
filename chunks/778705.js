@@ -50,8 +50,8 @@ function g(e) {
         } = e,
         K = r()("payment-modal"),
         $ = (0, h.mH)(P),
-        X = y || $ !== (0, h.mH)(m.pe.TIER_2) ? null : A.A.getMarketingMomentPromotion(),
-        z = X?.rewardSkuIds[0] ?? null,
+        z = y || $ !== (0, h.mH)(m.pe.TIER_2) ? null : A.A.getMarketingMomentPromotion(),
+        X = z?.rewardSkuIds[0] ?? null,
         q = !1;
     function Q() {
         q ||
@@ -723,10 +723,10 @@ function g(e) {
                                 if (
                                     (null != t && t(),
                                     s.h.dispatch({ type: "PREMIUM_PAYMENT_MODAL_CLOSE", didSucceed: e }),
-                                    e && null != z && X.endDate >= new Date())
+                                    e && null != X && z.endDate >= new Date())
                                 ) {
-                                    await (0, c.RE)(z);
-                                    let e = u.A.getProduct(z);
+                                    await (0, c.RE)(X);
+                                    let e = u.A.getProduct(X);
                                     null != e &&
                                         (0, _.A)({
                                             product: e,

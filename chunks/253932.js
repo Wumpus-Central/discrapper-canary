@@ -230,13 +230,13 @@ let $ = (0, _.c$)(
         (e) => e?.value ?? !1,
         (e) => l._t.create({ value: e }),
     ),
-    X = (0, _.c$)(
+    z = (0, _.c$)(
         "gameLibrary",
         "installShortcutStartMenu",
         (e) => e?.value ?? !0,
         (e) => l._t.create({ value: e }),
     ),
-    z = (0, _.c$)(
+    X = (0, _.c$)(
         "privacy",
         "allowActivityPartyPrivacyFriends",
         (e) => e?.value ?? !0,
@@ -672,7 +672,7 @@ let ek = (0, _.Mt)(
         { delay: A.Sb.FREQUENT_USER_ACTION },
     ),
     e$ = [],
-    eX = (0, _.c$)(
+    ez = (0, _.c$)(
         "privacy",
         "activityJoiningRestrictedGuildIds",
         (e) => e ?? e$,
@@ -690,7 +690,7 @@ let ek = (0, _.Mt)(
     ineligibleDefault: s.AN.OFF,
     eligibleDefault: () => s.AN.ON_FOR_LARGE_GUILDS,
 });
-let ez = (0, _.c6)({
+let eX = (0, _.c6)({
         baseSetting: (0, _.c$)(
             "privacy",
             "defaultGuildsActivityRestrictedV2",
@@ -774,7 +774,7 @@ let e7 = (0, _.c$)("textAndImages", "goreContentSettings", e6, e5);
         (e) => e?.value ?? !1,
         (e) => l._t.create({ value: e }),
     ));
-let e4 = (0, _.c$)(
+let e8 = (0, _.c$)(
     "appearance",
     "timestampHourCycle",
     (e) => e ?? s.PZ.AUTO,
@@ -793,7 +793,7 @@ let e4 = (0, _.c$)(
         (e) => e ?? s.kW.SWIPE_RIGHT_TO_LEFT_UNSET,
         (e) => e,
     ));
-let e8 = (0, _.c$)(
+let e4 = (0, _.c$)(
         "userContent",
         "lastReceivedChangelogId",
         (e) => e ?? "0",
@@ -859,8 +859,8 @@ n.d(
         NF: e6,
         NO: P,
         NR: L,
-        PZ: e4,
-        Pf: X,
+        PZ: e8,
+        Pf: z,
         Pw: eK,
         Q$: eb,
         Q_: ek,
@@ -891,7 +891,7 @@ n.d(
         _3: F,
         _6: ey,
         _8: e5,
-        _Z: ez,
+        _Z: eX,
         _z: k,
         aM: eo,
         b0: x,
@@ -900,7 +900,7 @@ n.d(
         cj: eT,
         dG: ed,
         dm: eq,
-        e: z,
+        e: X,
         eK: T,
         eh: eB,
         gY: R,
@@ -921,8 +921,8 @@ n.d(
         n6: en,
         on: eg,
         oz: y,
-        pE: eX,
-        pK: e8,
+        pE: ez,
+        pK: e4,
         pR: W,
         qN: e7,
         rs: eM,

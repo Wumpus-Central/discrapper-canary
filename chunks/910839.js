@@ -135,14 +135,14 @@ class K extends r.PureComponent {
     }
 }
 var $ = n(319593),
-    X = n(678436);
-function z() {
+    z = n(678436);
+function X() {
     return (0, i.jsxs)("div", {
-        className: X.p$,
+        className: z.p$,
         children: [
-            (0, i.jsx)("div", { className: X.lv, children: j.intl.string(j.t.bpbATE) }),
+            (0, i.jsx)("div", { className: z.lv, children: j.intl.string(j.t.bpbATE) }),
             (0, i.jsx)("div", {
-                className: X.PA,
+                className: z.PA,
                 children: (0, i.jsx)(A.Anchor, {
                     href: x.A.getArticleURL(H.MVz.QUICK_SWITCHER_TUTORIAL),
                     children: j.intl.string(j.t["4iPfEO"]),
@@ -160,7 +160,7 @@ class q extends r.Component {
             children: (0, i.jsx)(f.E, {
                 variant: "body-sm/medium",
                 color: "none",
-                className: X.MD,
+                className: z.MD,
                 children: null != e ? e.name : null,
             }),
         });
@@ -206,7 +206,7 @@ let Q = E.Ay.connectStores([P.Ay, y.A], (e) => {
 function en(e, t, n) {
     return (0, i.jsx)(
         h.m,
-        { __unsupportedReactNodeAsText: n, children: (0, i.jsx)("span", { className: X.ZT, children: t }) },
+        { __unsupportedReactNodeAsText: n, children: (0, i.jsx)("span", { className: z.ZT, children: t }) },
         e,
     );
 }
@@ -1211,7 +1211,7 @@ class ei extends r.PureComponent {
                 (0, i.jsx)(w.EG, { event: H.jej.GLOBAL_CLIPBOARD_PASTE, handler: this.handleGlobalPaste }),
                 (0, i.jsx)(I.vN, {
                     children: (0, i.jsx)("input", {
-                        className: X.hF,
+                        className: z.hF,
                         "aria-label": j.intl.string(j.t.ZvKwYa),
                         ref: this.inputRef,
                         type: "text",
@@ -1239,7 +1239,7 @@ class ei extends r.PureComponent {
             let { query: e } = this.state,
                 { results: t } = this.props;
             return 0 === t.length && e.length > 0
-                ? (0, i.jsx)(z, {})
+                ? (0, i.jsx)(X, {})
                 : 0 === t.length
                   ? null
                   : (0, i.jsx)(p.Ei, {
@@ -1251,12 +1251,12 @@ class ei extends r.PureComponent {
                         rowHeight: 34,
                         paddingBottom: 10,
                         sections: [t.length],
-                        className: X.XG,
+                        className: z.XG,
                         renderRow: this.renderRow,
                         renderSection: this.renderSection,
                     });
         };
-        return (0, i.jsx)("div", { className: X.sN, children: e() });
+        return (0, i.jsx)("div", { className: z.sN, children: e() });
     }
     focusNode(e) {
         G._.dispatch(H.jej.QUICKSWITCHER_RESULT_FOCUS, { node: e });
@@ -1423,7 +1423,7 @@ class ei extends r.PureComponent {
             helpdeskArticle: x.A.getArticleURL(H.MVz.QUICK_SWITCHER_TUTORIAL),
         };
         return (0, i.jsx)(O.A, {
-            className: _()(X.PP, { [X.ov]: this.state.query.length > 0 }),
+            className: _()(z.PP, { [z.ov]: this.state.query.length > 0 }),
             type: O.A.Types.INLINE,
             children: j.intl.format(j.t.BGHbLb, {
                 ...e,
@@ -1443,7 +1443,7 @@ class ei extends r.PureComponent {
             transitionState: this.props.transitionState,
             onClose: this.props.onClose,
             children: (0, i.jsxs)("div", {
-                className: X.rs,
+                className: z.rs,
                 onMouseMove: this.handleMouseMove,
                 children: [this.renderInput(), this.renderResults(), this.renderProtip(), this.renderTutorial()],
             }),

@@ -170,7 +170,7 @@ function K(e) {
 function $(e) {
     (D.delete(e.userId), M.set(e.userId, K(e.mutualFriends)), U.set(e.userId, e.mutualFriends.length));
 }
-function X(e) {
+function z(e) {
     let { userProfile: t, fetchStartedAt: n, guildId: i } = e,
         r = i ?? t.guild_member_profile?.guild_id ?? L;
     if ((y.get(t.user.id)?.delete(r), D.delete(t.user.id), null != t.mutual_guilds)) {
@@ -211,7 +211,7 @@ function X(e) {
                           : e;
                   })
                 : [];
-    null != V && V.userId === t.user.id && (Date.now() > V.expiresAtMs ? (V = null) : z(o, V));
+    null != V && V.userId === t.user.id && (Date.now() > V.expiresAtMs ? (V = null) : X(o, V));
     let c = Date.now();
     if (
         (b.set(t.user.id, {
@@ -280,7 +280,7 @@ function X(e) {
         H(t.user.id, t.guild_member_profile.guild_id);
     }
 }
-function z(e, t) {
+function X(e, t) {
     if (null == e) return;
     let n = new Set(e.map((e) => e.id)),
         i = t?.badges.filter((e) => !n.has(e.id));
@@ -405,7 +405,7 @@ function ei(e) {
     let r = b.get(i);
     if (null != r) {
         let e = r.badges ?? [];
-        (z(e, V), b.set(i, { ...r, badges: e }));
+        (X(e, V), b.set(i, { ...r, badges: e }));
     }
 }
 function er(e) {
@@ -440,7 +440,7 @@ class ec extends f.A {
             CACHE_LOADED_LAZY: () => this.loadCache(),
             USER_PROFILE_FETCH_START: q,
             USER_PROFILE_FETCH_FAILURE: Q,
-            USER_PROFILE_FETCH_SUCCESS: X,
+            USER_PROFILE_FETCH_SUCCESS: z,
             USER_PROFILE_UPDATE_START: J,
             USER_PROFILE_UPDATE_SUCCESS: Z,
             USER_PROFILE_UPDATE_FAILURE: ee,

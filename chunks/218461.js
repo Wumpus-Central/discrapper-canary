@@ -1,5 +1,5 @@
 let i;
-(n.d(t, { Cr: () => eM, Ay: () => e4, Wm: () => ey }), n(321073), n(938796));
+(n.d(t, { Cr: () => eM, Ay: () => e8, Wm: () => ey }), n(321073), n(938796));
 var r = n(435558),
     a = n(536637),
     s = n.n(a),
@@ -57,8 +57,8 @@ var U = n(970278),
     Y = n(734057),
     K = n(72314),
     $ = n(919638),
-    X = n(71393),
-    z = n(885576),
+    z = n(71393),
+    X = n(885576),
     q = n(596344),
     Q = n(576705),
     J = n(994500),
@@ -174,7 +174,7 @@ function eP(e, t) {
         E.Ay.getFocusedLayout() === er.E8.NO_CHAT
     )
         return (ev(e, "In activity"), !1);
-    if (z.A.isIdle()) return (ev(e, "Is idle"), !1);
+    if (X.A.isIdle()) return (ev(e, "Is idle"), !1);
     if (!e.canTrackUnreads()) return (ev(e, "Cannot track unreads"), !1);
     if (n?.isForumLikeChannel() !== !0 && !eg.isAnyWindowFocused(e.channelId) && !eb(!0, e.channelId)) return !1;
     if (i && !e._persisted) return (ev(e, "unpersisted forum post"), !0);
@@ -806,7 +806,7 @@ class eM {
                     case el.P.GUILD_HOME:
                     case el.P.GUILD_EVENT:
                     case el.P.GUILD_ONBOARDING_QUESTION:
-                        return null != X.A.getGuild(e.channelId);
+                        return null != z.A.getGuild(e.channelId);
                     case el.P.NOTIFICATION_CENTER:
                         return j.default.cast(et.default.getCurrentUser()?.id) === e.channelId;
                     default:
@@ -843,13 +843,13 @@ class eM {
                 this._ackMessageTimestamp
             );
         if (this.type === el.P.GUILD_EVENT || this.type === el.P.GUILD_ONBOARDING_QUESTION)
-            e = X.A.getGuild(this.channelId);
-        else if ((0, ea.jq)(this.channelId)) e = X.A.getGuild(this.guildId);
+            e = z.A.getGuild(this.channelId);
+        else if ((0, ea.jq)(this.channelId)) e = z.A.getGuild(this.guildId);
         else {
             let t = Y.A.getChannel(this.channelId);
             if (null != t) {
                 let n = t.getGuildId();
-                e = X.A.getGuild(n);
+                e = z.A.getGuild(n);
             }
         }
         return (
@@ -937,7 +937,7 @@ function eG(e) {
             s()(Date.now()).subtract(24, "h").valueOf(),
         )),
         (function (e) {
-            let t = X.A.getGuild(e.id);
+            let t = z.A.getGuild(e.id);
             if (null == t) return;
             let n = t?.latestOnboardingQuestionId;
             if (null == n) return;
@@ -947,7 +947,7 @@ function eG(e) {
 }
 function ex(e, t) {
     let n = Y.A.getChannel(t),
-        i = X.A.getGuild(e ?? n?.guild_id),
+        i = z.A.getGuild(e ?? n?.guild_id),
         r = n?.isForumPost() ? 0 : ek(i),
         a = (w.A.joinTimestamp(t)?.getTime() ?? 0) - 5e3;
     isNaN(a) && (a = -5e3);
@@ -1030,11 +1030,11 @@ function e$(e) {
     let t = et.default.getCurrentUser();
     return null != e.creator_id && null != t && e.creator_id === t.id;
 }
-function eX(e) {
+function ez(e) {
     let { channel: t } = e;
     return eM.clear(t.id);
 }
-function ez() {
+function eX() {
     let e = W.Ay.getCurrentSidebarChannelId(eu),
         t = !1;
     return (
@@ -1109,7 +1109,7 @@ class e5 extends o.Ay.Store {
     initialize() {
         (K.A,
             et.default,
-            X.A,
+            z.A,
             $.A,
             Y.A,
             Z.Ay,
@@ -1139,8 +1139,8 @@ class e5 extends o.Ay.Store {
                 I.A,
                 $.A,
                 g.Ay,
-                X.A,
                 z.A,
+                X.A,
                 w.A,
                 q.A,
                 D.A,
@@ -1152,7 +1152,7 @@ class e5 extends o.Ay.Store {
                 et.default,
                 en.A,
             ),
-            this.syncWith([W.Ay], ez));
+            this.syncWith([W.Ay], eX));
     }
     getReadStatesByChannel() {
         return eM._readStates.get(el.P.CHANNEL) ?? new Map();
@@ -1273,7 +1273,7 @@ class e5 extends o.Ay.Store {
                     case el.P.GUILD_HOME:
                     case el.P.GUILD_EVENT:
                     case el.P.GUILD_ONBOARDING_QUESTION:
-                        null != X.A.getGuild(n.channelId) && t.push(n.serialize(e));
+                        null != z.A.getGuild(n.channelId) && t.push(n.serialize(e));
                         break;
                     case el.P.NOTIFICATION_CENTER:
                     case el.P.MESSAGE_REQUESTS:
@@ -1693,8 +1693,8 @@ let e7 = new e5(_.h, {
         THREAD_MEMBERS_UPDATE: function (e) {
             return (0, G.k)(e) && eM.get(e.id).syncThreadSettings();
         },
-        CHANNEL_DELETE: eX,
-        THREAD_DELETE: eX,
+        CHANNEL_DELETE: ez,
+        THREAD_DELETE: ez,
         WINDOW_FOCUS: function (e) {
             let t = !1;
             return (
@@ -1968,4 +1968,4 @@ let e7 = new e5(_.h, {
             );
         },
     }),
-    e4 = e7;
+    e8 = e7;

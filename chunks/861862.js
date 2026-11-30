@@ -57,10 +57,10 @@ function $(e, t, n) {
     let i = w[e]?.state;
     ((w = { ...w, [e]: { ...t } }), i !== t.state && s.A.trackOverlayStateChanged(e, i, t.state, n));
 }
-function X(e) {
+function z(e) {
     return e in w;
 }
-function z(e, t, n, i) {
+function X(e, t, n, i) {
     let r = Y(e);
     if (null == r) return void D.error(`Tried to set property ${t} to ${n} for untracked pid ${e}`);
     let a = { ...r };
@@ -80,7 +80,7 @@ function q(e, t) {
         case g.sf.OVERLAY_RENDERING:
             i.overlayRenderingTimestamp = Date.now();
     }
-    (z(e, "timer", i, "timeOverlayEvent"), eu.emitChange());
+    (X(e, "timer", i, "timeOverlayEvent"), eu.emitChange());
 }
 function Q(e, t) {
     switch (b) {
@@ -194,7 +194,7 @@ function Q(e, t) {
     }
 }
 async function J(e) {
-    if (X(e)) {
+    if (z(e)) {
         (D.verbose(`Skipping track for pid ${e} - already tracked. Determining overlay method.`),
             await er(new Set([e])));
         return;
@@ -235,7 +235,7 @@ async function J(e) {
     })(e);
     if (null == t) return void D.error(`Failed to track game ${e}`);
     (j(e, "game_tracking_starting", { game_name: t.gameName, fullscreen_type: t.fullscreenType }),
-        z(e, "state", g.AR.WAITING_FOR_SCREEN_TYPE_RESOLUTION, "maybeTrackGame - 1"),
+        X(e, "state", g.AR.WAITING_FOR_SCREEN_TYPE_RESOLUTION, "maybeTrackGame - 1"),
         eu.emitChange(),
         D.verbose(`Determining initial overlay method for pid ${e}`));
     let n = await (async function (e) {
@@ -287,7 +287,7 @@ async function J(e) {
         await s.A.updateTrackedGame(e, t));
 }
 async function Z(e) {
-    if (!X(e)) return void D.verbose(`Skipping untrack for pid ${e} - not tracked`);
+    if (!z(e)) return void D.verbose(`Skipping untrack for pid ${e} - not tracked`);
     D.verbose(`Untracking game ${e}`);
     let t = Y(e),
         n = {
@@ -320,11 +320,11 @@ async function ee(e, t, n) {
                     : g.AR.OVERLAY_DISABLED
                 : g.AR.WAITING_FOR_MODULE_TRACKING,
         o = `${n}: ${t.reason}`;
-    (z(e, "state", l, o),
-        z(e, "overlayMethod", a, o),
-        z(e, "source", t.source, o),
-        z(e, "oopEnabled", t.enabledOOP, o),
-        z(e, "legacyEnabled", t.enabledLegacy, o),
+    (X(e, "state", l, o),
+        X(e, "overlayMethod", a, o),
+        X(e, "source", t.source, o),
+        X(e, "oopEnabled", t.enabledOOP, o),
+        X(e, "legacyEnabled", t.enabledLegacy, o),
         D.verbose(`Updating overlay method for pid ${e} "${Y(e)?.gameName}" to ${(0, N.gK)(a)}`),
         eu.emitChange());
     let d = Y(e);
@@ -397,8 +397,8 @@ async function er(e) {
                             oldFullscreenType: s.fullscreenType,
                             newFullscreenType: l,
                         }),
-                        z(e, "fullscreenHistory", { ...s.fullscreenHistory, [Date.now()]: l }, "updateFullscreenType"),
-                        z(e, "fullscreenType", l, "updateFullscreenType"),
+                        X(e, "fullscreenHistory", { ...s.fullscreenHistory, [Date.now()]: l }, "updateFullscreenType"),
+                        X(e, "fullscreenType", l, "updateFullscreenType"),
                         eu.emitChange(),
                         (a = !0));
                 }
@@ -423,11 +423,11 @@ async function er(e) {
                             (E(),
                             await ((t = e),
                             (n = o),
-                            X(t)
+                            z(t)
                                 ? Y(t)?.overlayMethod === n.overlayMethod
                                     ? (D.verbose(`OOP requested for pid ${t} but already enabled`), Promise.resolve())
                                     : (D.verbose(`Enabling OOP for pid ${t}`),
-                                      z(t, "hasChangedRenderMode", !0, "enableOutOfProcess"),
+                                      X(t, "hasChangedRenderMode", !0, "enableOutOfProcess"),
                                       ee(t, n, "enableOutOfProcess"))
                                 : (D.verbose(`OOP requested for untracked pid ${t}`), Promise.resolve())));
                         break;
@@ -436,11 +436,11 @@ async function er(e) {
                             (E(),
                             await ((i = e),
                             (r = o),
-                            X(i)
+                            z(i)
                                 ? Y(i)?.overlayMethod === g.Ue.Hook
                                     ? (D.verbose(`Hook requested for pid ${i} but already enabled`), Promise.resolve())
                                     : (D.verbose(`Enabling hook for pid ${i}`),
-                                      z(i, "hasChangedRenderMode", !0, "enableHook"),
+                                      X(i, "hasChangedRenderMode", !0, "enableHook"),
                                       ee(i, r, "enableHook"))
                                 : (D.verbose(`Hook requested for untracked pid ${i}`), Promise.resolve())));
                         break;
@@ -601,10 +601,10 @@ let eu = new ec(
                           return (D.verbose("handleGameToggleOverlay: game is not a PersistGame"), et(), !0);
                       let t = e.game.pid,
                           { newLegacyOverlayEnabledValue: n, newOverlayV3EnabledValue: i } = e;
-                      if (X(t)) {
+                      if (z(t)) {
                           let e = Y(t);
-                          (e?.legacyEnabled !== n && z(t, "legacyEnabled", n, "handleGameToggleOverlay"),
-                              e?.oopEnabled !== i && z(t, "oopEnabled", i ?? !1, "handleGameToggleOverlay"));
+                          (e?.legacyEnabled !== n && X(t, "legacyEnabled", n, "handleGameToggleOverlay"),
+                              e?.oopEnabled !== i && X(t, "oopEnabled", i ?? !1, "handleGameToggleOverlay"));
                       }
                       let r = n && v,
                           a = (i ?? !1) && W();
@@ -615,7 +615,7 @@ let eu = new ec(
                                     legacyEnabled: r,
                                     overlayV3Enabled: a,
                                 }),
-                                X(t) ? el() : J(t))
+                                z(t) ? el() : J(t))
                               : Z(t),
                           !0
                       );
@@ -626,7 +626,7 @@ let eu = new ec(
                   OVERLAY_UPDATE_OVERLAY_STATE: function (e) {
                       if (null != Y(e.pid))
                           return (
-                              z(e.pid, "state", e.overlayState, e.reason),
+                              X(e.pid, "state", e.overlayState, e.reason),
                               D.verbose(`Updating overlay state for pid ${e.pid} to ${e.overlayState}`),
                               e.overlayState === g.AR.WAITING_FOR_POPOUT_OPEN ||
                               e.overlayState === g.AR.WAITING_FOR_OVERLAY_OPEN
@@ -641,7 +641,7 @@ let eu = new ec(
                   OVERLAY_CRASHED: function (e) {
                       return (
                           D.error(`Overlay crashed for pid ${e.pid}`),
-                          !!X(e.pid) && (z(e.pid, "state", g.AR.OVERLAY_CRASHED, "handleOverlayCrashed"), !0)
+                          !!z(e.pid) && (X(e.pid, "state", g.AR.OVERLAY_CRASHED, "handleOverlayCrashed"), !0)
                       );
                   },
                   OVERLAY_RELOAD: function (e) {
@@ -656,7 +656,7 @@ let eu = new ec(
                   },
                   OVERLAY_SUCCESSFULLY_SHOWN: function (e) {
                       (s.A.updateOverlayState(e.pid, g.AR.OVERLAY_RENDERING, "handleOverlaySuccessfullyShown"),
-                          X(e.pid) && z(e.pid, "successfullyShown", !0, "handleOverlaySuccessfullyShown"),
+                          z(e.pid) && X(e.pid, "successfullyShown", !0, "handleOverlaySuccessfullyShown"),
                           j(e.pid, "overlay_successfully_shown", { pid: e.pid }));
                       let t = Y(e.pid);
                       null != t && s.A.updateTrackedGame(e.pid, t);

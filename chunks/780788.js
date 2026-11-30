@@ -68,15 +68,15 @@ let F = /^\/oauth2\/authorize/,
     Y = Q(`//canary.${T.U2_}`),
     K = Q(`//ptb.${T.U2_}`),
     $ = Q("discordapp.com"),
-    X = Q("discord.com"),
-    z = [
+    z = Q("discord.com"),
+    X = [
         E.A.escape(H.host ?? ""),
         E.A.escape(j.host ?? ""),
         E.A.escape(W.host ?? ""),
         E.A.escape($.host ?? ""),
-        E.A.escape(X.host ?? ""),
+        E.A.escape(z.host ?? ""),
     ].filter(Boolean),
-    q = RegExp(`((https?://[^ ]*)|^|\\s)(${z.join("|")})`, "g");
+    q = RegExp(`((https?://[^ ]*)|^|\\s)(${X.join("|")})`, "g");
 function Q(e) {
     if (null == e) return { host: null, pathPrefix: null };
     if (e.indexOf("/") >= 0) {
@@ -97,7 +97,7 @@ function Z(e, t) {
     return "" === r ? null : r;
 }
 function ee(e) {
-    return Z(W, e) ?? Z(Y, e) ?? Z(K, e) ?? Z($, e) ?? Z(X, e);
+    return Z(W, e) ?? Z(Y, e) ?? Z(K, e) ?? Z($, e) ?? Z(z, e);
 }
 function et(e) {
     let t = el(e);
@@ -110,7 +110,7 @@ function et(e) {
         };
     let n = Z(H, t),
         i = Z(j, t),
-        r = Z(W, t) ?? Z(Y, t) ?? Z(K, t) ?? Z($, t) ?? Z(X, t);
+        r = Z(W, t) ?? Z(Y, t) ?? Z(K, t) ?? Z($, t) ?? Z(z, t);
     return { url: t, inviteHostRemainingPath: n, templateHostRemainingPath: i, primaryHostRemainingPath: r };
 }
 function en(e) {
@@ -118,7 +118,7 @@ function en(e) {
         let t = el(e);
         if (null == t) return !1;
         if (J(H, t)) return !0;
-        if ([W, Y, K, $, X].some((e) => J(e, t))) return t.pathname?.toUpperCase().includes(A.I.INVITE) ?? !1;
+        if ([W, Y, K, $, z].some((e) => J(e, t))) return t.pathname?.toUpperCase().includes(A.I.INVITE) ?? !1;
     }
     return !1;
 }
@@ -228,14 +228,14 @@ function ei(e) {
             null != K && r(A.I.GAME_SERVER_SHARE, K[1]);
             let $ = h?.match(w);
             null != $ && r(A.I.GAME_ORGANIZATION_INVITE, $[1]);
-            let X = h?.match(x);
-            if (null != X) {
-                let e = X[1],
+            let z = h?.match(x);
+            if (null != z) {
+                let e = z[1],
                     t = null != I ? new URLSearchParams(I).getAll("tab") : [];
                 1 === t.length && "wishlist" === t[0] ? r(A.I.USER_WISHLIST, `${k}${e}`) : r(A.I.USER_PROFILE, e);
             }
-            let z = (0, l.tY)(e);
-            if ((null != z && r(A.I.CONJURE_PROJECT, z.applicationId), "/shop" === h)) {
+            let X = (0, l.tY)(e);
+            if ((null != X && r(A.I.CONJURE_PROJECT, X.applicationId), "/shop" === h)) {
                 let t = null != I ? (0, i.qg)(I) : null,
                     n = t?.tab,
                     a = t?.applicationId,

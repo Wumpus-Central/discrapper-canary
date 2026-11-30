@@ -657,17 +657,17 @@ function $() {
         k.inputGuest.shutdown(),
         (k = null));
 }
-function X(e) {
+function z(e) {
     return k?.streamKey === e && ($(), Y(), !0);
 }
-function z(e) {
+function X(e) {
     let t = K(e),
-        n = X(e);
+        n = z(e);
     return t || n;
 }
 function q(e) {
     let t = B.delete(e),
-        n = X(e);
+        n = z(e);
     return t || n;
 }
 class Q extends s.Ay.Store {
@@ -735,14 +735,14 @@ let J = new Q(o.h, {
                             !0)
                         );
                     })(t, i)
-                  : X(t);
+                  : z(t);
         },
         PASS_THE_CONTROLLER_TAKE_BACK: function (e) {
             if (x?.streamKey !== e.streamKey || null == F) return !1;
             x.inputHost.takeBackController();
         },
         STREAM_DELETE: function (e) {
-            return k?.streamKey === e.streamKey && e.reason === P.H2B.USER_REQUESTED ? q(e.streamKey) : z(e.streamKey);
+            return k?.streamKey === e.streamKey && e.reason === P.H2B.USER_REQUESTED ? q(e.streamKey) : X(e.streamKey);
         },
         STREAM_START: function (e) {
             let { streamType: t, guildId: n, channelId: i } = e,
@@ -750,7 +750,7 @@ let J = new Q(o.h, {
             return x?.streamKey === r && E.A.getStreamPid(r) !== x.inputHost.pid && K(r);
         },
         STREAM_STOP: function (e) {
-            return z(e.streamKey);
+            return X(e.streamKey);
         },
         RTC_CONNECTION_FLAGS: function (e) {
             let { flags: t, userId: n, guildId: i, channelId: r } = e,

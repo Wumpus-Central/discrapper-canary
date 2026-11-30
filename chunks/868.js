@@ -251,8 +251,8 @@ let B = BigInt(0),
     Y = BigInt(128),
     K = BigInt(256),
     $ = BigInt(65536),
-    X = BigInt(0x1000000),
-    z = BigInt(0x80000000),
+    z = BigInt(0x1000000),
+    X = BigInt(0x80000000),
     q = BigInt(0x100000000),
     Q = BigInt(0x10000000000),
     J = BigInt(0x1000000000000),
@@ -444,7 +444,7 @@ let el = new (class {
                     let t = e < B,
                         n = t ? -e : e;
                     if (n < et)
-                        if ((this._expand(11), 1 === this._safeBigIntEncoding && n < z))
+                        if ((this._expand(11), 1 === this._safeBigIntEncoding && n < X))
                             n < K && !t
                                 ? ((this._u[this._i++] = 97), this._v.setBigUint64(this._i++, n, !0))
                                 : ((this._u[this._i++] = 98),
@@ -511,7 +511,7 @@ let el = new (class {
                                         ? r < K
                                             ? 7
                                             : 6
-                                        : r < X
+                                        : r < z
                                           ? 5
                                           : 4
                                     : r < J
@@ -1752,8 +1752,8 @@ class e$ {
     }
 }
 n(938796);
-var eX = n(143236),
-    ez = n(873985),
+var ez = n(143236),
+    eX = n(873985),
     eq = n(661191),
     eQ =
         (((s = {})[(s.DISPATCH = 0)] = "DISPATCH"),
@@ -1789,7 +1789,7 @@ var eX = n(143236),
         (s[(s.UPDATE_TIME_SPENT_SESSION_ID = 41)] = "UPDATE_TIME_SPENT_SESSION_ID"),
         (s[(s.REQUEST_CHANNEL_INFO = 43)] = "REQUEST_CHANNEL_INFO"),
         s);
-class eJ extends eX.EventEmitter {
+class eJ extends ez.EventEmitter {
     presenceUpdate(e, t, n, i) {
         this.send(eQ.PRESENCE_UPDATE, { status: e, since: t, activities: n, afk: i });
     }
@@ -1806,7 +1806,7 @@ class eJ extends eX.EventEmitter {
                 flags: d = 0,
             } = e,
             c = { guild_id: t, channel_id: n, self_mute: i, self_deaf: r, self_video: a, flags: d };
-        (null != n && ez.A.shouldIncludePreferredRegion() && ((c.preferred_region = s), (c.preferred_regions = l)),
+        (null != n && eX.A.shouldIncludePreferredRegion() && ((c.preferred_region = s), (c.preferred_regions = l)),
             null != o && (c.tracks = o?.map((e) => ({ type: e.type, rid: e.rid, quality: e.quality }))),
             this.send(eQ.VOICE_STATE_UPDATE, c));
     }
@@ -1896,7 +1896,7 @@ var eZ = n(33282),
 class e5 extends e6.G {
     constructor() {
         super("discord_protos.qos_token.v1.QosToken", [
-            { no: 1, name: "client_provided", kind: "message", T: () => e8 },
+            { no: 1, name: "client_provided", kind: "message", T: () => e4 },
             { no: 2, name: "derived", kind: "message", T: () => te },
         ]);
     }
@@ -1915,7 +1915,7 @@ class e5 extends e6.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.clientProvided = e8.internalBinaryRead(e, e.uint32(), n, r.clientProvided);
+                    r.clientProvided = e4.internalBinaryRead(e, e.uint32(), n, r.clientProvided);
                     break;
                 case 2:
                     r.derived = te.internalBinaryRead(e, e.uint32(), n, r.derived);
@@ -1931,14 +1931,14 @@ class e5 extends e6.G {
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.clientProvided && e8.internalBinaryWrite(e.clientProvided, t.tag(1, e1.O0.LengthDelimited).fork(), n).join(),
+        (e.clientProvided && e4.internalBinaryWrite(e.clientProvided, t.tag(1, e1.O0.LengthDelimited).fork(), n).join(),
             e.derived && te.internalBinaryWrite(e.derived, t.tag(2, e1.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? e1.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let e7 = new e5();
-class e4 extends e6.G {
+class e8 extends e6.G {
     constructor() {
         super("discord_protos.qos_token.v1.ClientProvidedQosData", [
             { no: 1, name: "is_active", kind: "scalar", T: 8 },
@@ -1974,7 +1974,7 @@ class e4 extends e6.G {
         return (!1 !== i && (!0 == i ? e1.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e8 = new e4();
+let e4 = new e8();
 class e9 extends e6.G {
     constructor() {
         super("discord_protos.qos_token.v1.DerivedQosData", [
@@ -2579,7 +2579,7 @@ class tf extends eJ {
             a = (function (e, t) {
                 let n;
                 var i = ti.A.getForUser(e);
-                let r = e8.create({ isActive: t });
+                let r = e4.create({ isActive: t });
                 if (null != i)
                     try {
                         n = (0, tn.ii)(te, i);

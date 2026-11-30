@@ -55,8 +55,8 @@ var i = n(477900),
     Y = n(327891),
     K = n(619019),
     $ = n(46653),
-    X = n(417869),
-    z = n(287809),
+    z = n(417869),
+    X = n(287809),
     q = n(486020),
     Q = n(488926),
     J = n(998218),
@@ -439,13 +439,13 @@ var eH = n(665260),
     eY = n(709066),
     eK = n(522265),
     e$ = n(104299),
-    eX = n(566615),
-    ez = n(778712),
+    ez = n(566615),
+    eX = n(778712),
     eq = n(21200);
-let eQ = (0, ez.FT)(ez._3.SIZE_80);
+let eQ = (0, eX.FT)(eX._3.SIZE_80);
 function eJ(e) {
     let { user: t, application: n, bot: a, accountScopes: s, showLogout: l, location: o, scopes: d } = e,
-        c = (0, eX.i)(),
+        c = (0, ez.i)(),
         u = q.Ay.getApplicationIconURL({ id: n.id, icon: n.icon }),
         _ = q.Ay.getUserAvatarURL(t),
         E = r.useMemo(
@@ -512,7 +512,7 @@ function eJ(e) {
                               className: eq.Ps,
                               "aria-label": n.name,
                           })
-                        : (0, i.jsx)(ej.eu, { className: eq.my, src: u, size: ez._3.SIZE_80, "aria-label": n.name }),
+                        : (0, i.jsx)(ej.eu, { className: eq.my, src: u, size: eX._3.SIZE_80, "aria-label": n.name }),
                     (0, i.jsxs)("div", {
                         className: eq.I5,
                         children: [
@@ -521,7 +521,7 @@ function eJ(e) {
                             (0, i.jsx)("div", { className: eq.pw }),
                         ],
                     }),
-                    (0, i.jsx)(ej.eu, { className: eq.my, src: _, size: ez._3.SIZE_80, "aria-label": t.username }),
+                    (0, i.jsx)(ej.eu, { className: eq.my, src: _, size: eX._3.SIZE_80, "aria-label": t.username }),
                 ],
             }),
             E,
@@ -943,10 +943,10 @@ function e7(e) {
         children: (0, i.jsx)(W.A, { className: e3.dx, obscured: !0 === A, children: f }),
     });
 }
-function e4(e) {
+function e8(e) {
     let { clientId: t, platformType: n, platformName: a } = e,
         s = (0, f.bG)([U.A], () => U.A.getApplication(t), [t]),
-        l = (0, f.bG)([$.default, z.default], () => (null != $.default.getId() ? z.default.getCurrentUser() : null)),
+        l = (0, f.bG)([$.default, X.default], () => (null != $.default.getId() ? X.default.getCurrentUser() : null)),
         o = (0, D.Ay)(),
         d = b.A.get(n),
         c = null != d ? ((0, p.q)(o) ? d.icon.lightSVG : d.icon.darkSVG) : null,
@@ -1010,7 +1010,7 @@ function e4(e) {
         })
     );
 }
-function e8(e) {
+function e4(e) {
     let { platformType: t, platformName: n, connectedAccount: r, applicationName: a } = e,
         s = (0, D.Ay)(),
         l = b.A.get(t),
@@ -1099,21 +1099,21 @@ function te(e) {
         [eb, ev] = r.useState(U ?? null),
         [eP, eM] = r.useState(x ?? null),
         [ew, eG] = r.useState(Q.x3),
-        ex = (0, f.bG)([X.A], () => (null == eE ? null : (X.A.getAccounts().find((e) => e.type === eE) ?? null)), [eE]),
+        ex = (0, f.bG)([z.A], () => (null == eE ? null : (z.A.getAccounts().find((e) => e.type === eE) ?? null)), [eE]),
         eF = null == eE || null != ex,
         eB = r.useMemo(() => (eI?.user != null ? new K.A(eI.user) : null), [eI?.user]),
-        eH = (0, f.bG)([z.default], () => z.default.getCurrentUser()?.nsfwAllowed),
+        eH = (0, f.bG)([X.default], () => X.default.getCurrentUser()?.nsfwAllowed),
         ej = (0, G.A)(eI?.application ?? null),
         eW = r.useMemo(() => eD?.find((e) => e.id === eb), [eD, eb]),
         [eY, eK] = r.useState(null),
         e$ = r.useMemo(() => null == eA && null == k && (D?.length ?? 0) === 0 && null == I, [eA, D?.length, I, k]),
-        [eX, ez] = r.useState(null);
+        [ez, eX] = r.useState(null);
     r.useEffect(() => {
-        e$ && M.Ay.fetchApplication(A).then((e) => ez(Y.Ay.createFromServer(e)));
+        e$ && M.Ay.fetchApplication(A).then((e) => eX(Y.Ay.createFromServer(e)));
     }, [A, e$]);
     let eq = r.useMemo(
-            () => (null == eY ? null : eX?.integrationTypesConfig?.[eY]?.oauth2InstallParams),
-            [eX?.integrationTypesConfig, eY],
+            () => (null == eY ? null : ez?.integrationTypesConfig?.[eY]?.oauth2InstallParams),
+            [ez?.integrationTypesConfig, eY],
         ),
         { requestedScopes: eQ, accountScopes: eZ } = r.useMemo(() => {
             let e = e$ ? eq?.scopes : D,
@@ -1149,7 +1149,7 @@ function te(e) {
                 })();
             }
         }, [A, ef, ed, te, eN, tn, eT]));
-    let ti = ei(eI?.application.content_classification ?? eX?.contentClassification, eH),
+    let ti = ei(eI?.application.content_classification ?? ez?.contentClassification, eH),
         tr = r.useCallback(
             async function (e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
@@ -1238,8 +1238,8 @@ function te(e) {
         }, [ef, eA, A, eQ, h, I, p, m, T, S, eY, eE, N, tr, tt, eH]),
         tl = r.useMemo(
             () =>
-                null != eX && e$
-                    ? Object.entries(eX.integrationTypesConfig ?? {})
+                null != ez && e$
+                    ? Object.entries(ez.integrationTypesConfig ?? {})
                           .filter((e) => {
                               let [t, n] = e;
                               return null != n.oauth2InstallParams;
@@ -1249,7 +1249,7 @@ function te(e) {
                               return Number(t);
                           })
                     : [],
-            [eX, e$],
+            [ez, e$],
         ),
         to = r.useRef(null);
     (r.useEffect(() => {
@@ -1265,7 +1265,7 @@ function te(e) {
     }, [A, eY, e2, eQ, eg]),
         r.useEffect(() => {
             null == eg &&
-                (!e$ || null != eX) &&
+                (!e$ || null != ez) &&
                 eh &&
                 (null == eE || eF
                     ? null != eA
@@ -1275,7 +1275,7 @@ function te(e) {
                           : (1 === tl.length ? eK(tl[0]) : null != k ? eK(k) : eK(u.b.GUILD_INSTALL),
                             eT("AUTHORIZE_SCOPES"))
                     : eT("CONNECT_ACCOUNT"));
-        }, [eA, tl, eX, e$, eE, eF, k, eg, eh]),
+        }, [eA, tl, ez, e$, eE, eF, k, eg, eh]),
         r.useEffect(() => {
             "CONNECT_ACCOUNT" === eg && eF && (eK(k ?? u.b.USER_INSTALL), eT("AUTHORIZE_SCOPES"));
         }, [eg, eF, k]),
@@ -1326,16 +1326,16 @@ function te(e) {
         case null:
             return { label: en.intl.string(en.t.ZTNur7), body: (0, i.jsx)(e9, {}) };
         case "CONNECT_ACCOUNT":
-            ((t = (0, i.jsx)(e4, { clientId: A, platformType: eE, platformName: tu })),
+            ((t = (0, i.jsx)(e8, { clientId: A, platformType: eE, platformName: tu })),
                 (tA = !1),
                 (tf = !1),
                 (th = !1),
                 (t_ = !0));
             break;
         case "SELECT_INSTALL_TYPE":
-            if (null == eX) return { label: en.intl.string(en.t.ZTNur7), body: (0, i.jsx)(e9, {}) };
+            if (null == ez) return { label: en.intl.string(en.t.ZTNur7), body: (0, i.jsx)(e9, {}) };
             ((t = (0, i.jsx)(e6, {
-                application: eX,
+                application: ez,
                 onSelect: function (e) {
                     (eK(e), ep(null), eT("AUTHORIZE_SCOPES"));
                 },
@@ -1358,7 +1358,7 @@ function te(e) {
                 children: [
                     null != ex &&
                         eF &&
-                        (0, i.jsx)(e8, {
+                        (0, i.jsx)(e4, {
                             platformType: ex.type,
                             platformName: tu,
                             connectedAccount: ex,

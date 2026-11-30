@@ -98,8 +98,8 @@ async function Y(e) {
 }
 var K = n(969151),
     $ = n(277344),
-    X = n(55730),
-    z = n(10532);
+    z = n(55730),
+    X = n(10532);
 async function q(e) {
     if (!_.A.isHydrated(e))
         try {
@@ -460,7 +460,7 @@ let ef = {
                           },
                           A = { customId: s, referrerId: l };
                       if (r || !(0, ei.It)(t).has(x.U.MAIN))
-                          return (0, z.y)({
+                          return (0, X.y)({
                               applicationId: n,
                               application: t,
                               analyticsContext: E,
@@ -575,7 +575,7 @@ let ef = {
         let A = await (async function (e) {
             let { userId: t, sessionId: n, applicationId: i, channelId: r, messageId: a, intent: s } = e,
                 l = e.activity ?? er.A.getApplicationActivity(t, i);
-            if (!(e.embedded ?? (0, X.A)(l, g.jUm.EMBEDDED)) || !(0, ei.VS)(await q(i))) return null;
+            if (!(e.embedded ?? (0, z.A)(l, g.jUm.EMBEDDED)) || !(0, ei.VS)(await q(i))) return null;
             let o = k.Ay.getEmbeddedActivityForUserId(t, i, !0);
             return null != o
                 ? (0, c.A)({

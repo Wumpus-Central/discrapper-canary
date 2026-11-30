@@ -1,1 +1,1 @@
-e.exports = { j: "chip_Og6w3q" };
+_.exports = { j: "chip_Og6w3q" };

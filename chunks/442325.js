@@ -135,7 +135,7 @@ function $() {
     let e;
     if (!N) {
         N = !0;
-        let e = z();
+        let e = X();
         return (
             (function () {
                 let e = V() ?? (0, u.rv)({ pathname: l.A.defaultRoute });
@@ -149,13 +149,13 @@ function $() {
             })() || e
         );
     }
-    return 0 === h.length ? null != (e = V()) && (B(e), !0) : z();
+    return 0 === h.length ? null != (e = V()) && (B(e), !0) : X();
 }
-function X(e) {
+function z(e) {
     let t = (0, _.Z6)(e);
     return t !== C && ((C = t) && S && $(), !0);
 }
-function z() {
+function X() {
     let e = h.length - f();
     if (e <= 0) return !1;
     let t = new Set(
@@ -179,7 +179,7 @@ class Q extends i.Ay.PersistedStore {
     static migrations = [(e) => ({ tabs: [], activeTabId: null, enabled: e?.enabled ?? !1 })];
     initialize(e) {
         (this.waitFor(s.A, l.A, o.Ay, d.A, c.default),
-            this.syncWith([s.A], () => X("ChannelTabsStore.syncWith")),
+            this.syncWith([s.A], () => z("ChannelTabsStore.syncWith")),
             (h = W(
                 (e?.tabs ?? []).map((e) =>
                     (function (e) {
@@ -213,7 +213,7 @@ class Q extends i.Ay.PersistedStore {
                 })(e?.openedChannels),
             ),
             b(),
-            X("ChannelTabsStore.initialize"));
+            z("ChannelTabsStore.initialize"));
     }
     getState() {
         let e = {};
@@ -345,7 +345,7 @@ let J = new Q(r.h, {
     }),
     CHANNEL_DELETE: q,
     CONNECTION_OPEN: function () {
-        return ((S = !0), !!X("ChannelTabsStore.handleConnectionOpen") || (C && $()));
+        return ((S = !0), !!z("ChannelTabsStore.handleConnectionOpen") || (C && $()));
     },
     THREAD_DELETE: q,
     LOGOUT: function () {

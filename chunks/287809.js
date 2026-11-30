@@ -270,11 +270,11 @@ function $(e) {
         !1
     );
 }
-function X(e) {
+function z(e) {
     let { messages: t } = e;
     return (t.forEach((e) => P(e, !0)), !1);
 }
-function z(e) {
+function X(e) {
     let { firstMessages: t, owners: n } = e;
     (null != t && t.forEach((e) => P(e, !0)), null != n && n.forEach((e) => y(e.user, !0)));
 }
@@ -549,7 +549,7 @@ class eB extends m.A {
             CURRENT_USER_UPDATE: B,
             PRESENCE_UPDATES: es,
             SEARCH_MESSAGES_SUCCESS: $,
-            SMART_SEARCH_FETCH_SUCCESS: X,
+            SMART_SEARCH_FETCH_SUCCESS: z,
             MOD_VIEW_SEARCH_MESSAGES_SUCCESS: $,
             LOAD_MESSAGES_SUCCESS: H,
             LOAD_MESSAGES_AROUND_SUCCESS: H,
@@ -590,8 +590,8 @@ class eB extends m.A {
             AUDIT_LOG_FETCH_NEXT_PAGE_SUCCESS: eC,
             GIFT_CODE_RESOLVE_SUCCESS: eO,
             GUILD_APPLIED_BOOSTS_FETCH_SUCCESS: eR,
-            LOAD_THREADS_SUCCESS: z,
-            LOAD_ARCHIVED_THREADS_SUCCESS: z,
+            LOAD_THREADS_SUCCESS: X,
+            LOAD_ARCHIVED_THREADS_SUCCESS: X,
             LOAD_FORUM_POSTS: q,
             GUILD_SCHEDULED_EVENT_USERS_FETCH_SUCCESS: J,
             LOAD_NOTIFICATION_CENTER_ITEMS_SUCCESS: ee,

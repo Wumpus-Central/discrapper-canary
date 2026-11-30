@@ -7,11 +7,11 @@ t.d(
         A: function (e) {
             let {
                 giftRecipient: n,
-                onClose: a,
-                analyticsLocations: r,
+                onClose: r,
+                analyticsLocations: a,
                 analyticsLocation: o,
                 analyticsObject: s,
-                giftMessage: u,
+                giftMessage: c,
             } = e;
             return (0, l.mM)(
                 async () => {
@@ -465,13 +465,13 @@ t.d(
                         (0, i.jsx)(e, {
                             ...t,
                             giftRecipient: n,
-                            analyticsLocations: r,
+                            analyticsLocations: a,
                             analyticsLocation: o,
                             analyticsObject: s,
-                            giftMessage: u,
+                            giftMessage: c,
                         });
                 },
-                { modalKey: `gift-option-select-modal-${n.id}`, onCloseCallback: a },
+                { modalKey: `gift-option-select-modal-${n.id}`, onCloseCallback: r },
             );
         },
     },

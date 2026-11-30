@@ -200,8 +200,8 @@ let B = new Set([
         I.rbe.GUILD_APP,
     ]),
     $ = new Set([I.rbe.PUBLIC_THREAD, I.rbe.PRIVATE_THREAD, I.rbe.GUILD_VOICE, I.rbe.GUILD_STAGE_VOICE]),
-    X = new Set([I.rbe.GUILD_TEXT, I.rbe.GUILD_FORUM, I.rbe.GUILD_MEDIA]),
-    z = new Set([I.rbe.GUILD_TEXT, I.rbe.GUILD_CATEGORY, I.rbe.GUILD_FORUM, I.rbe.GUILD_ANNOUNCEMENT, I.rbe.GUILD_APP]);
+    z = new Set([I.rbe.GUILD_TEXT, I.rbe.GUILD_FORUM, I.rbe.GUILD_MEDIA]),
+    X = new Set([I.rbe.GUILD_TEXT, I.rbe.GUILD_CATEGORY, I.rbe.GUILD_FORUM, I.rbe.GUILD_ANNOUNCEMENT, I.rbe.GUILD_APP]);
 (I.rbe.GUILD_TEXT, I.rbe.GUILD_ANNOUNCEMENT, I.rbe.GUILD_FORUM, I.rbe.GUILD_VOICE, I.rbe.GUILD_APP);
 let q = new Set([I.rbe.GUILD_APP]),
     Q = new Set([...q]),
@@ -1023,7 +1023,7 @@ n.d(
     {},
     {
         A_: g,
-        B4: z,
+        B4: X,
         Do: L,
         Gw: D,
         IY: W,
@@ -1077,7 +1077,7 @@ n.d(
             return (0, f.Eo)(e, Q);
         },
         oh: eS,
-        p6: X,
+        p6: z,
         pQ: function (e) {
             return P.has(e);
         },

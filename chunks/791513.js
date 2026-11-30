@@ -141,8 +141,8 @@ var P = n(395504),
     Y = n(607567),
     K = n(403362),
     $ = n(661191),
-    X = n(669715),
-    z = n(551851),
+    z = n(669715),
+    X = n(551851),
     q = n(281405),
     Q = n(652215),
     J = n(746080),
@@ -801,7 +801,7 @@ class ec extends er {
     hiddenChannelIds = null;
     constructor(e, t, n, i) {
         if ((super(e), (this.categoriesById = n), !e.optInEnabled)) return;
-        ((this.isCollapsed = z.A.isVoiceCategoryCollapsed(e.id)),
+        ((this.isCollapsed = X.A.isVoiceCategoryCollapsed(e.id)),
             (this.isMuted = !1),
             (this.categoriesById = n),
             (this.channels = s()(t)
@@ -1053,7 +1053,7 @@ function em(e, t, n) {
             let i = _.Ay.getActiveEventByChannel(e.id);
             if (null != i) return { type: "event", name: i.name };
             let r = Y.Ay.getVoiceStatesForChannel(e);
-            if (n && t && (0, X.t)(r)) return { type: "go-live" };
+            if (n && t && (0, z.t)(r)) return { type: "go-live" };
             let a = d.A.getChannelStatus(e);
             if (null != a && a.length > 0) return { type: "voice", text: a };
             let s = l.Ay.getEmbeddedActivitiesForChannel(e.id)
@@ -1110,7 +1110,7 @@ function eN(e, t, n) {
         t.isThread() ||
         (null != t.parent_id && e.optedInChannels.has(t.parent_id)) ||
         (e.hideResourceChannels && t.hasFlag(J.lx.IS_GUILD_RESOURCE_CHANNEL)) ||
-        (t.isGuildVocal() && (!z.A.isVoiceCategoryCollapsed(e.id) || s().some(W.A.getVoiceStatesForChannel(t.id))))
+        (t.isGuildVocal() && (!X.A.isVoiceCategoryCollapsed(e.id) || s().some(W.A.getVoiceStatesForChannel(t.id))))
     )
         return !1;
     if ((null != i && (i.id === t.id || (i.isThread() && i.parent_id === t.id))) || j.Ay.getMentionCount(t.id) > 0)

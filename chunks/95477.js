@@ -176,17 +176,17 @@ n.d(
                 Y = r.useRef(null),
                 K = (0, l.A)(Y, a),
                 $ = r.useRef(null),
-                X = k.readOnly;
-            null == X && !1 === n && (X = !0);
-            let [z, q] = r.useState(!1),
+                z = k.readOnly;
+            null == z && !1 === n && (z = !0);
+            let [X, q] = r.useState(!1),
                 Q = "password" === c;
-            z && (t || !G || !Q) && q(!1);
+            X && (t || !G || !Q) && q(!1);
             let J = G && Q,
-                Z = J && z ? "text" : c,
+                Z = J && X ? "text" : c,
                 ee = null,
-                et = !X && ("boolean" == typeof w ? w && null != f && "" !== f : w.show);
+                et = !z && ("boolean" == typeof w ? w && null != f && "" !== f : w.show);
             J
-                ? (ee = (0, i.jsx)(P, { inputSize: C, isRevealed: z, disabled: t, onClick: () => q((e) => !e) }))
+                ? (ee = (0, i.jsx)(P, { inputSize: C, isRevealed: X, disabled: t, onClick: () => q((e) => !e) }))
                 : et
                   ? (ee = (0, i.jsx)(b, {
                         onClick: function (e) {
@@ -213,7 +213,7 @@ n.d(
                     disabled: t,
                     validation: V,
                     fullWidth: U,
-                    readOnly: X,
+                    readOnly: z,
                     className: s()(L.container, L[C], {
                         [L.hasLeading]: null != ei,
                         [L.hasLeadingText]: "string" == typeof T,
@@ -230,7 +230,7 @@ n.d(
                                 name: d,
                                 className: L.input,
                                 disabled: t,
-                                readOnly: X,
+                                readOnly: z,
                                 required: F.required,
                                 "aria-required": F.required,
                                 type: Z,

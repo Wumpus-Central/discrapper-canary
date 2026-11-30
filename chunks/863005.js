@@ -214,8 +214,8 @@ function W(e, t, n, i) {
 let Y = {},
     K = {},
     $ = {},
-    X = {},
-    z = {};
+    z = {},
+    X = {};
 class q extends a.Ay.Store {
     static displayName = "ActiveJoinedThreadsStore";
     initialize() {
@@ -225,7 +225,7 @@ class q extends a.Ay.Store {
         return e in m && t in m[e];
     }
     getActiveUnjoinedThreadsForParent(e, t) {
-        return e in g ? (g[e][t] ?? X) : X;
+        return e in g ? (g[e][t] ?? z) : z;
     }
     getActiveJoinedThreadsForParent(e, t) {
         return e in p ? (p[e][t] ?? $) : $;
@@ -258,7 +258,7 @@ class q extends a.Ay.Store {
         return this.getActiveUnjoinedUnreadThreadsForGuild(e)[t] ?? $;
     }
     getNewThreadCountsForGuild(e) {
-        return N[e] ?? z;
+        return N[e] ?? X;
     }
     computeAllActiveJoinedThreads(e) {
         let t = [];

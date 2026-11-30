@@ -1,15 +1,15 @@
 var l = n(991690),
-    r = n(258576),
-    u = n(792996);
-let i = 221552 == n.j ? ["frame", "widget", "overlay", "bot"] : null,
-    a = { [l.U.APP_CHANNEL]: r.default.xI4N6Q, [l.U.VOICE_CHANNEL]: r.default.oWMDh6, [l.U.MAIN]: r.default["0ICBnS"] };
+    u = n(258576),
+    i = n(792996);
+let r = 221552 == n.j ? ["frame", "widget", "overlay", "bot"] : null,
+    a = { [l.U.APP_CHANNEL]: u.default.xI4N6Q, [l.U.VOICE_CHANNEL]: u.default.oWMDh6, [l.U.MAIN]: u.default["0ICBnS"] };
 n.d(
     t,
     {},
     {
-        N: i,
+        N: r,
         X: function (e) {
-            return u.intl.string(a[e]);
+            return i.intl.string(a[e]);
         },
     },
 );

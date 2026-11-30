@@ -140,7 +140,7 @@ function $(e) {
     )),
         c.A.commit(l));
 }
-function X(e) {
+function z(e) {
     let { type: t, messageData: n } = e,
         { message: i } = n,
         r = (0, u.cR)(n),
@@ -157,7 +157,7 @@ function X(e) {
     )),
         c.A.commit(l));
 }
-class z extends l.Ay.Store {
+class X extends l.Ay.Store {
     static displayName = "MessageStore";
     initialize() {
         (this.waitFor(N.default, C.A, O.A, I.A, R.A, L.Ay, y.A, h.A, T.default, D.A, b.A, v.Ay, P.A, M.default),
@@ -242,7 +242,7 @@ class z extends l.Ay.Store {
         return k;
     }
 }
-let q = new z(o.h, {
+let q = new X(o.h, {
     BACKGROUND_SYNC_CHANNEL_MESSAGES: function (e) {
         let { changesByChannelId: t } = e;
         for (let e in t) {
@@ -383,7 +383,7 @@ let q = new z(o.h, {
                   )),
             c.A.commit(r));
     },
-    MESSAGE_SEND_FAILED_AUTOMOD: X,
+    MESSAGE_SEND_FAILED_AUTOMOD: z,
     AUTO_MODERATION_CONTENT_DELETED: function (e) {
         let { message: t, thread: n, notice: i } = e;
         if (null == t || null != n) return !1;
@@ -394,7 +394,7 @@ let q = new z(o.h, {
             c.A.commit(a),
             G.set(t.id, i));
     },
-    MESSAGE_EDIT_FAILED_AUTOMOD: X,
+    MESSAGE_EDIT_FAILED_AUTOMOD: z,
     MESSAGE_UPDATE: function (e) {
         let t = e.message.id,
             n = e.message.channel_id,

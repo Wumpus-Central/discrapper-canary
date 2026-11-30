@@ -214,7 +214,7 @@ function $(e) {
         d &&
         l.A.fetchMessages({ channelId: t, limit: (0, R.h)("MessageManager.staleFetch"), jump: n });
 }
-function X(e) {
+function z(e) {
     let { channelId: t, messageId: n, reason: i, noSendFailed: r, shouldSendNotification: s } = e;
     null == n ||
         (!0 !== r &&
@@ -226,7 +226,7 @@ function X(e) {
                 shouldNotify: !1,
             }));
 }
-function z() {
+function X() {
     let e = S.Ay.getChannelId();
     if (null == e) return !1;
     l.A.fetchNewLocalMessages(e, 30);
@@ -236,7 +236,7 @@ class q extends d.A {
     loadSelectedChannelIfNecessary = x;
     stores = new Map().set(p.Ay, H);
     actions = {
-        APP_STATE_UPDATE_WILL_BECOME_ACTIVE: z,
+        APP_STATE_UPDATE_WILL_BECOME_ACTIVE: X,
         OVERLAY_INITIALIZE: G,
         CHANNEL_SELECT: k,
         VOICE_CHANNEL_SELECT: F,
@@ -247,7 +247,7 @@ class q extends d.A {
         GUILD_CREATE: () => x(),
         MESSAGE_END_EDIT: Y,
         LOAD_MESSAGES_SUCCESS: $,
-        UPLOAD_FAIL: X,
+        UPLOAD_FAIL: z,
         CHANNEL_DELETE: () => x(),
         THREAD_DELETE: () => x(),
         CHANNEL_RTC_JUMP_TO_VOICE_CHANNEL_MESSAGE: B,

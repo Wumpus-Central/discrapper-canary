@@ -1,4 +1,4 @@
-(n.d(t, { TB: () => Z, lx: () => $, Wv: () => K, q1: () => z, nR: () => q, kY: () => X }), n(938796));
+(n.d(t, { TB: () => Z, lx: () => $, Wv: () => K, q1: () => X, nR: () => q, kY: () => z }), n(938796));
 var i = n(665260),
     r = n(855986),
     a = n(155718),
@@ -217,7 +217,7 @@ function $(e, t) {
         return (0, g.bG)({ rawMessage: e, userId: o.id, suppressEveryone: n, suppressRoles: i });
     }
 }
-function X(e, t) {
+function z(e, t) {
     if (c.Ay.getChannelId(u.A.getGuildId()) !== t) return !1;
     let n = y.A.getChannel(t);
     e.type === j.lAJ.THREAD_STARTER_MESSAGE && (n = y.A.getChannel(n?.parent_id));
@@ -236,7 +236,7 @@ function X(e, t) {
         M.Ay.allowNoMessages(n)
     );
 }
-function z(e, t) {
+function X(e, t) {
     let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
         i = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
         r = U.default.getCurrentUser(),

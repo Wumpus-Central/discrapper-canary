@@ -56,8 +56,8 @@ var i = n(613412),
     Y = n(811024),
     K = n(933958),
     $ = n(730602),
-    X = n(181855),
-    z = n(969151),
+    z = n(181855),
+    X = n(969151),
     q = n(817636),
     Q = n(782091),
     J = n(108959),
@@ -88,7 +88,7 @@ async function ed(e) {
             onExecutedCallback: O,
             referrerId: L,
             customId: M,
-            inviterUserId: z,
+            inviterUserId: X,
             renderInFramePool: es,
             onConfirmActivityLaunchChecksAlertOpen: eo,
         } = e,
@@ -112,7 +112,7 @@ async function ed(e) {
             return (
                 (0, Z.j)(s, {
                     isStart: l,
-                    inviterUserId: z,
+                    inviterUserId: X,
                     channelId: t ?? null,
                     guildId: ec ?? null,
                     locationKind: null != ec ? r.T.GUILD_CHANNEL : r.T.PRIVATE_CHANNEL,
@@ -129,7 +129,7 @@ async function ed(e) {
             analyticsLocations: o,
             source: C,
             commandOrigin: E,
-            inviterUserId: z,
+            inviterUserId: X,
             launchParams: { customId: M, referrerId: L, renderInFramePool: es },
         });
         let [e] = await Promise.all([(0, $.D2)(s, t ?? void 0), (0, y.Ay)(s)]);
@@ -153,7 +153,7 @@ async function ed(e) {
                     analyticsLocations: o ?? [],
                     source: C,
                     referrerId: L,
-                    inviterUserId: z,
+                    inviterUserId: X,
                 }),
             l)
         ) {
@@ -212,7 +212,7 @@ async function ed(e) {
                     let r = V.default.getCurrentUser();
                     if (
                         null != r &&
-                        !(await (0, X.O)({
+                        !(await (0, z.O)({
                             applicationId: t,
                             application: n,
                             channel: _,
@@ -332,7 +332,7 @@ async function ed(e) {
                     (E?.applicationId != null && (t = T.A.getApplication(E?.applicationId)),
                     !(
                         !a ||
-                        (await (0, X.O)({
+                        (await (0, z.O)({
                             applicationId: n,
                             application: d,
                             channel: u,
@@ -401,7 +401,7 @@ function ec(e) {
         instanceId: r?.launchId,
         showFeedback: i,
     });
-    let a = (0, z.H)(t);
+    let a = (0, X.H)(t);
     if (null != a) {
         let e = O.A.getSelectedParticipantId(a),
             t = V.default.getCurrentUser()?.id,

@@ -1,5 +1,5 @@
 (n.d(t, {
-    mG: () => z,
+    mG: () => X,
     ob: () => j,
     bb: () => ei,
     g$: () => er,
@@ -1496,14 +1496,14 @@ var j =
         (c[(c.THINKING = 11)] = "THINKING"),
         (c[(c.SQUEAKING = 12)] = "SQUEAKING"),
         c),
-    X =
+    z =
         (((u = {})[(u.UNSPECIFIED = 0)] = "UNSPECIFIED"),
         (u[(u.TO_BE_ANONYMIZED_USER = 1)] = "TO_BE_ANONYMIZED_USER"),
         (u[(u.INACCESSIBLE_ANONYMIZED_USER = 2)] = "INACCESSIBLE_ANONYMIZED_USER"),
         (u[(u.ANONYMOUS_USER = 3)] = "ANONYMOUS_USER"),
         (u[(u.ABANDONED_ZOMBIE = 4)] = "ABANDONED_ZOMBIE"),
         u),
-    z =
+    X =
         (((_ = {})[(_.UNSPECIFIED = 0)] = "UNSPECIFIED"),
         (_[(_.ID_SELFIE_MATCH = 1)] = "ID_SELFIE_MATCH"),
         (_[(_.ID_SCAN = 2)] = "ID_SCAN"),
@@ -2565,7 +2565,7 @@ class ex extends O.G {
                 no: 1,
                 name: "status",
                 kind: "enum",
-                T: () => ["discord_protos.users.v1.AnonymizationStatus", X, "ANONYMIZATION_STATUS_"],
+                T: () => ["discord_protos.users.v1.AnonymizationStatus", z, "ANONYMIZATION_STATUS_"],
             },
             { no: 2, name: "anon_user_id", kind: "message", T: () => R.ol },
             { no: 3, name: "original_user_created_at", kind: "message", T: () => L.D },
@@ -2625,7 +2625,7 @@ class eF extends O.G {
         super("discord_protos.users.v1.UserData", [
             { no: 1, name: "linked_users", kind: "map", K: 6, V: { kind: "message", T: () => ej } },
             { no: 2, name: "safety_feature_limits", kind: "map", K: 13, V: { kind: "message", T: () => e$ } },
-            { no: 3, name: "safety_flags", kind: "map", K: 13, V: { kind: "message", T: () => ez } },
+            { no: 3, name: "safety_flags", kind: "map", K: 13, V: { kind: "message", T: () => eX } },
             { no: 4, name: "quest", kind: "message", T: () => e0 },
             { no: 5, name: "primary_guild", kind: "message", T: () => eS },
             { no: 6, name: "cross_platform_restriction", kind: "message", T: () => ey },
@@ -2810,7 +2810,7 @@ class eF extends O.G {
                     a = t.uint32();
                     break;
                 case 2:
-                    s = ez.internalBinaryRead(t, t.uint32(), n);
+                    s = eX.internalBinaryRead(t, t.uint32(), n);
                     break;
                 default:
                     throw new globalThis.Error(
@@ -2818,7 +2818,7 @@ class eF extends O.G {
                     );
             }
         }
-        e[a ?? 0] = s ?? ez.create();
+        e[a ?? 0] = s ?? eX.create();
     }
     binaryReadMap24(e, t, n) {
         let i = t.uint32(),
@@ -2856,7 +2856,7 @@ class eF extends O.G {
         for (let i of Object.keys(e.safetyFlags))
             (t.tag(3, S.O0.LengthDelimited).fork().tag(1, S.O0.Varint).uint32(parseInt(i)),
                 t.tag(2, S.O0.LengthDelimited).fork(),
-                ez.internalBinaryWrite(e.safetyFlags[i], t, n),
+                eX.internalBinaryWrite(e.safetyFlags[i], t, n),
                 t.join().join());
         (e.quest && e0.internalBinaryWrite(e.quest, t.tag(4, S.O0.LengthDelimited).fork(), n).join(),
             e.primaryGuild && eS.internalBinaryWrite(e.primaryGuild, t.tag(5, S.O0.LengthDelimited).fork(), n).join(),
@@ -2902,7 +2902,7 @@ class eB extends O.G {
                 no: 2,
                 name: "method",
                 kind: "enum",
-                T: () => ["discord_protos.users.v1.AgeAssuranceMethod", z, "AGE_ASSURANCE_METHOD_"],
+                T: () => ["discord_protos.users.v1.AgeAssuranceMethod", X, "AGE_ASSURANCE_METHOD_"],
             },
             { no: 3, name: "method_version", kind: "scalar", T: 5 },
             {
@@ -3166,7 +3166,7 @@ class eK extends O.G {
     }
 }
 let e$ = new eK();
-class eX extends O.G {
+class ez extends O.G {
     constructor() {
         super("discord_protos.users.v1.SafetyFlag", [{ no: 1, name: "flag_expiry", kind: "message", T: () => L.D }]);
     }
@@ -3200,7 +3200,7 @@ class eX extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ez = new eX();
+let eX = new ez();
 class eq extends O.G {
     constructor() {
         super("discord_protos.users.v1.LabEnrollment", [{ no: 1, name: "enabled", kind: "scalar", T: 8 }]);
@@ -3438,7 +3438,7 @@ class e5 extends O.G {
     constructor() {
         super("discord_protos.users.v1.PerkConfig", [
             { no: 1, name: "source", kind: "enum", repeat: 1, T: () => ["discord_protos.users.v1.PerkSource", er] },
-            { no: 2, name: "increased_file_upload_size", kind: "message", oneof: "kind", T: () => e8 },
+            { no: 2, name: "increased_file_upload_size", kind: "message", oneof: "kind", T: () => e4 },
             { no: 3, name: "increased_guild_limit", kind: "message", oneof: "kind", T: () => te },
             { no: 4, name: "display_name_styles", kind: "message", oneof: "kind", T: () => tn },
             { no: 5, name: "client_themes", kind: "message", oneof: "kind", T: () => tr },
@@ -3467,7 +3467,7 @@ class e5 extends O.G {
                 case 2:
                     r.kind = {
                         oneofKind: "increasedFileUploadSize",
-                        increasedFileUploadSize: e8.internalBinaryRead(
+                        increasedFileUploadSize: e4.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -3516,7 +3516,7 @@ class e5 extends O.G {
             t.join();
         }
         ("increasedFileUploadSize" === e.kind.oneofKind &&
-            e8.internalBinaryWrite(e.kind.increasedFileUploadSize, t.tag(2, S.O0.LengthDelimited).fork(), n).join(),
+            e4.internalBinaryWrite(e.kind.increasedFileUploadSize, t.tag(2, S.O0.LengthDelimited).fork(), n).join(),
             "increasedGuildLimit" === e.kind.oneofKind &&
                 te.internalBinaryWrite(e.kind.increasedGuildLimit, t.tag(3, S.O0.LengthDelimited).fork(), n).join(),
             "displayNameStyles" === e.kind.oneofKind &&
@@ -3530,7 +3530,7 @@ class e5 extends O.G {
     }
 }
 let e7 = new e5();
-class e4 extends O.G {
+class e8 extends O.G {
     constructor() {
         super("discord_protos.users.v1.PerkConfigIncreasedFileUploadSize", [
             { no: 1, name: "max_size", kind: "scalar", T: 4 },
@@ -3566,7 +3566,7 @@ class e4 extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e8 = new e4();
+let e4 = new e8();
 class e9 extends O.G {
     constructor() {
         super("discord_protos.users.v1.PerkConfigIncreasedGuildLimit", [

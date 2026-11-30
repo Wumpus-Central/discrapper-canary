@@ -121,14 +121,14 @@ let w = {},
     Y = null,
     K = null,
     $ = !0;
-function X(e) {
+function z(e) {
     if (!p.A.isReady(e)) return;
     let t = h.A.getBasicChannel(e),
         n = p.A.getMessages(e);
     if (n.hasPresent() && 0 !== n.length)
         return (k.addChannelMessages({ channel: t, channelMessages: n, userId: N.default.getCurrentUser()?.id }), n);
 }
-function z() {
+function X() {
     if (null == G) {
         j = O.default.fromTimestamp(Date.now());
         return;
@@ -220,11 +220,11 @@ function q() {
     for (let e of i) delete w[e];
     for (let e of n)
         if (((w[e] = { loadState: b.Ve.UNLOADED, mostRecentMessageId: m.Ay.lastMessageId(e) }), p.A.isReady(e))) {
-            let t = X(e);
+            let t = z(e);
             null != t &&
                 ((w[e].loadState = b.Ve.LOADED), (w[e].mostRecentMessageId = t.last()?.id ?? w[e].mostRecentMessageId));
         }
-    (k.updateChannelIds(G), z());
+    (k.updateChannelIds(G), X());
 }
 function Q() {
     ((w = {}),
@@ -244,10 +244,10 @@ function J() {
     if (null == (0, R.GE)({ location: "NotificationsInboxStore.reinitializeInbox" })?.notificationCenterVariant)
         return !1;
     for (let e of (Q(), q(), G ?? [])) {
-        let t = X(e);
+        let t = z(e);
         null != t && ((w[e].loadState = b.Ve.LOADED), (w[e].mostRecentMessageId = t.last()?.id ?? null));
     }
-    z();
+    X();
     let e = d.Ay.getSettingsFilteredMentions() ?? [];
     k.addMessages(
         e.map((e) => ({
@@ -368,7 +368,7 @@ let ei = new en(s.h, {
     LOAD_MESSAGES_SUCCESS: function (e) {
         let { channelId: t } = e;
         if (!G?.includes(t)) return !1;
-        let n = X(t);
+        let n = z(t);
         if (null == n) return !1;
         let i = n.length >= 50 || (n.hasFetched && !n.hasMoreBefore);
         w[t].loadState !== b.Ve.LOADED && (w[t].loadState = i ? b.Ve.LOADED : b.Ve.LOADED_UNREAD);
@@ -447,7 +447,7 @@ let ei = new en(s.h, {
     },
     NOTIFICATIONS_INBOX_LOAD_MORE_INBOX_SUCCESS: function (e) {
         let { preload: t, hasMoreToLoad: n, analyticsPayload: i } = e;
-        ((F = !1), t && (H = !0), null != n && (W = n), t || (V = !0), z(), (K = i ?? null));
+        ((F = !1), t && (H = !0), null != n && (W = n), t || (V = !0), X(), (K = i ?? null));
     },
     NOTIFICATIONS_INBOX_LOAD_MORE_INBOX_FAILURE: function () {
         ((F = !1), (K = null), (B = !0));

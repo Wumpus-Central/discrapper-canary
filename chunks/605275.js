@@ -215,8 +215,8 @@ var j = n(223637),
     Y = n(873879),
     K = n(143145),
     $ = n(683412),
-    X = n(121681),
-    z = n(690521);
+    z = n(121681),
+    X = n(690521);
 let q = {
     s: { requiredFirstCharacters: ["~"], match: s().inlineRegex(/^~~([\s\S]+?)~~(?!_)/) },
     highlight: { order: y.Ay.order, match: () => null },
@@ -232,7 +232,7 @@ let q = {
                 i = l.Ay.convertNameToSurrogate(n);
             return null == i || "" === i
                 ? { type: "text", content: t }
-                : { name: `:${n}:`, surrogate: i, src: z.Ay.getURL(i) };
+                : { name: `:${n}:`, surrogate: i, src: X.Ay.getURL(i) };
         },
     },
     customEmoji: {
@@ -242,7 +242,7 @@ let q = {
         parse(e, t, n) {
             let [i, r, a, s] = e,
                 { guildId: l } = n,
-                o = X.Ay.getDisambiguatedEmojiContext(l).getById(s),
+                o = z.Ay.getDisambiguatedEmojiContext(l).getById(s),
                 d = null == o || o.require_colons;
             return (null != o && (a = o.name), { emojiId: s, name: d ? `:${a}:` : a, animated: "a" === r });
         },
@@ -264,7 +264,7 @@ let q = {
                             type: "emoji",
                             name: e.emojiName,
                             surrogate: e.surrogate,
-                            src: z.Ay.getURL(e.surrogate),
+                            src: X.Ay.getURL(e.surrogate),
                             originalMatch: t,
                         }
                     );

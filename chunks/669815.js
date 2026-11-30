@@ -10,13 +10,13 @@ n.d(t, {
     Z9: () => w,
     im: () => Y,
     TD: () => G,
-    A8: () => z,
+    A8: () => X,
     $M: () => q,
     u1: () => $,
     YJ: () => U,
     IC: () => j,
     jV: () => Q,
-    bw: () => X,
+    bw: () => z,
     Ky: () => e_,
     JQ: () => er,
     ZK: () => eh,
@@ -358,7 +358,7 @@ async function K(e) {
 function $(e, t, n) {
     return D(N.kM_.BRAINTREE, e, t, { analyticsLocation: n });
 }
-async function X(e, t, n, i) {
+async function z(e, t, n, i) {
     if (null == e) throw L("payment_method_confirmation", "Stripe not loaded");
     let r = await O(t),
         { name: a, line1: s, line2: l, city: o, state: d, postalCode: c, country: u } = t,
@@ -373,7 +373,7 @@ async function X(e, t, n, i) {
         throw L("payment_method_confirmation", "stripePaymentMethod not available with successful stripe call");
     return D(N.kM_.STRIPE, E.id, t, { billingAddressToken: r, analyticsLocation: i });
 }
-async function z(e, t, n) {
+async function X(e, t, n) {
     let i = await O(e),
         r = { type: v.Kc.get(t) };
     return D(N.kM_.ADYEN, JSON.stringify(r), e, { billingAddressToken: i, analyticsLocation: n });

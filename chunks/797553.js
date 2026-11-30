@@ -264,19 +264,19 @@ var W = n(122760),
     Y = n(506988),
     K = n(405670),
     $ = n(479442);
-let X = "illustration3",
-    z = (0, F.mj)({
+let z = "illustration3",
+    X = (0, F.mj)({
         name: "2026-08-bounties-mobile-quest-bar",
         kind: "user",
-        defaultConfig: { enabled: !1, illustration: X, ctrVariant: 0, hapticFeedbackOnRewardEarnedEnabled: !1 },
+        defaultConfig: { enabled: !1, illustration: z, ctrVariant: 0, hapticFeedbackOnRewardEarnedEnabled: !1 },
         variations: {
             1: { enabled: !0, illustration: "illustration1", ctrVariant: 0, hapticFeedbackOnRewardEarnedEnabled: !1 },
             2: { enabled: !0, illustration: "illustration2", ctrVariant: 0, hapticFeedbackOnRewardEarnedEnabled: !1 },
             3: { enabled: !0, illustration: "illustration3", ctrVariant: 0, hapticFeedbackOnRewardEarnedEnabled: !1 },
-            4: { enabled: !0, illustration: X, ctrVariant: 2, hapticFeedbackOnRewardEarnedEnabled: !1 },
-            5: { enabled: !0, illustration: X, ctrVariant: 3, hapticFeedbackOnRewardEarnedEnabled: !1 },
-            6: { enabled: !0, illustration: X, ctrVariant: 1, hapticFeedbackOnRewardEarnedEnabled: !1 },
-            7: { enabled: !0, illustration: X, ctrVariant: 0, hapticFeedbackOnRewardEarnedEnabled: !0 },
+            4: { enabled: !0, illustration: z, ctrVariant: 2, hapticFeedbackOnRewardEarnedEnabled: !1 },
+            5: { enabled: !0, illustration: z, ctrVariant: 3, hapticFeedbackOnRewardEarnedEnabled: !1 },
+            6: { enabled: !0, illustration: z, ctrVariant: 1, hapticFeedbackOnRewardEarnedEnabled: !1 },
+            7: { enabled: !0, illustration: z, ctrVariant: 0, hapticFeedbackOnRewardEarnedEnabled: !0 },
         },
     });
 var q = n(221640),
@@ -617,7 +617,7 @@ async function eN(e, t) {
             ).body,
             D = !1;
         e === Y.p9.MOBILE_HOME_DOCK_AREA
-            ? (D = z.getConfig({ location: "QuestActionCreators.fetchQuestToDeliver" }).enabled)
+            ? (D = X.getConfig({ location: "QuestActionCreators.fetchQuestToDeliver" }).enabled)
             : e === Y.p9.DESKTOP_ACCOUNT_PANEL_AREA &&
               (D = $.w.getConfig({ location: "QuestActionCreators.fetchQuestToDeliver" }).enabled);
         let b = y.creative?.creative_type !== a.p.BOUNTY || D ? y.creative : null,

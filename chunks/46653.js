@@ -46,8 +46,8 @@ let R = new A.A("AuthenticationStore"),
     Y = !1,
     K = null,
     $ = null,
-    X = !1,
     z = !1,
+    X = !1,
     q = !1,
     Q = [];
 function J(e) {
@@ -172,7 +172,7 @@ function ed(e) {
         (V = ""),
         (j = null),
         (H = !1),
-        (z = !1),
+        (X = !1),
         (q = !1),
         es());
 }
@@ -249,10 +249,10 @@ class ec extends l.Ay.Store {
         return $;
     }
     isSuspendedUserTokenExpired() {
-        return null != $ && X;
+        return null != $ && z;
     }
     getIsPasswordlessActive() {
-        return z;
+        return X;
     }
     attemptedPasswordLogin() {
         return q;
@@ -314,7 +314,7 @@ let eu = new ec(
         },
         LOGIN_SUCCESS: function (e) {
             let { token: t } = e;
-            ((k = h.aUe.NONE), ei(t), en(), (V = ""), (H = !1), (j = null), (r = null), es(), (z = !1), ($ = null));
+            ((k = h.aUe.NONE), ei(t), en(), (V = ""), (H = !1), (j = null), (r = null), es(), (X = !1), ($ = null));
         },
         LOGIN_FAILURE: function (e) {
             let { error: t } = e;
@@ -353,7 +353,7 @@ let eu = new ec(
         },
         LOGIN_SUSPENDED_USER: function (e) {
             let { suspendedUserToken: t } = e;
-            ((z = !1), ($ = t), (X = !1), setImmediate(() => (0, I.pX)(h.BVt.ACCOUNT_STANDING)));
+            ((X = !1), ($ = t), (z = !1), setImmediate(() => (0, I.pX)(h.BVt.ACCOUNT_STANDING)));
         },
         LOGOUT: ed,
         FINGERPRINT: function (e) {
@@ -402,20 +402,20 @@ let eu = new ec(
             (($ = null), (k = h.aUe.NONE), ed(), setImmediate(() => (0, I.pX)(h.BVt.DEFAULT_LOGGED_OUT)));
         },
         SUSPENDED_USER_TOKEN_EXPIRED: function () {
-            if (null == $ || X) return !1;
-            X = !0;
+            if (null == $ || z) return !1;
+            z = !0;
         },
         PASSWORDLESS_FAILURE: function (e) {
             let { error: t } = e;
             ((V = ""),
                 (H = !1),
                 (j = null),
-                (z = !1),
+                (X = !1),
                 (r = null),
                 (k = t instanceof c.A && null != (0, _.W)(t).date_of_birth ? h.aUe.LOGIN_AGE_GATE : h.aUe.NONE));
         },
         PASSWORDLESS_START: function () {
-            z = !0;
+            X = !0;
         },
     },
     d.A.Early,

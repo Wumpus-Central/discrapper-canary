@@ -67,9 +67,9 @@ function C(e) {
             preserveFocusPosition: !1,
             useVirtualFocus: -1 === a,
         }),
-        X = r.useRef(C);
+        z = r.useRef(C);
     (r.useLayoutEffect(() => {
-        X.current = C;
+        z.current = C;
     }, [C]),
         r.useEffect(() => {
             requestAnimationFrame(() => {
@@ -82,19 +82,19 @@ function C(e) {
                             n += r;
                         }
                         return [0, t];
-                    })(X.current, b);
+                    })(z.current, b);
                     V.current?.scrollToIndex({ section: e, row: t });
                 }
             });
         }, [B, b]));
-    let { activeIndex: z, handleKeyDown: q } = R(k, H);
+    let { activeIndex: X, handleKeyDown: q } = R(k, H);
     r.useEffect(() => {
-        if (null != z && k && -1 !== a) {
-            let e = (0, o.t$)(B, I(B, z)),
+        if (null != X && k && -1 !== a) {
+            let e = (0, o.t$)(B, I(B, X)),
                 t = document.querySelector((0, o.Mz)(e));
             t?.focus();
         }
-    }, [z, H, k, B, a]);
+    }, [X, H, k, B, a]);
     let Q = r.useCallback(
             (e, t) =>
                 N(

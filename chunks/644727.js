@@ -1,5 +1,5 @@
 let i;
-(n.d(t, { Ay: () => e5, Es: () => ek, hw: () => eW, Xr: () => eY, Zh: () => ev, xU: () => eX }), n(321073), n(667532));
+(n.d(t, { Ay: () => e5, Es: () => ek, hw: () => eW, Xr: () => eY, Zh: () => ev, xU: () => ez }), n(321073), n(667532));
 var r = n(435558),
     a = n.n(r),
     s = n(536637),
@@ -61,8 +61,8 @@ let j = (0, m.mj)({
 var Y = n(652215);
 let K = new h.A("RunningGameStore"),
     $ = "RunningGameStore",
-    X = !__OVERLAY__ && ((0, F.xl)() || N.O),
-    z = [],
+    z = !__OVERLAY__ && ((0, F.xl)() || N.O),
+    X = [],
     q = [
         {
             executables: [
@@ -316,7 +316,7 @@ function eK(e) {
 function e$() {
     u.w.set($, eA);
 }
-function eX(e, t, n, i) {
+function ez(e, t, n, i) {
     let r = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : g.A,
         a = {
             ...e,
@@ -338,7 +338,7 @@ function eX(e, t, n, i) {
         s = eV(e.id, r);
     return (null != s && (a.overlayWarn = s.warn), a);
 }
-function ez() {
+function eX() {
     let e = !1;
     return (
         (et = a()
@@ -440,7 +440,7 @@ function eJ(e) {
         }),
         eA.gamesSeen.sort((e, t) => t.lastFocused - e.lastFocused),
         e$(),
-        x.A.setRecentGames(eZ().map((e) => eX(e, e6, v.A, P.A))));
+        x.A.setRecentGames(eZ().map((e) => ez(e, e6, v.A, P.A))));
 }
 function eZ() {
     let e = a().values(eA.gameOverrides);
@@ -457,7 +457,7 @@ function e0() {
 function e1() {
     return (null != eh && e0(), !1);
 }
-if (X) {
+if (z) {
     let e,
         t,
         n = function () {
@@ -604,7 +604,7 @@ if (X) {
     };
 }
 function e2() {
-    I.A.hasLoadedExperiments && z.length > 0 && (eJ(z), (z = []));
+    I.A.hasLoadedExperiments && X.length > 0 && (eJ(X), (X = []));
 }
 class e3 extends c.Ay.Store {
     static displayName = "RunningGameStore";
@@ -634,10 +634,10 @@ class e3 extends c.Ay.Store {
             for (let n of e.gamesSeen)
                 "number" == typeof n.id && ((n.nativeProcessObserverId = n.id), delete n.id, (t = !0));
         (this.waitFor(m.Bt, v.A, V.A, U.A, I.A, p.A, g.A, P.A, M.default),
-            (z = e.gamesSeen.filter((e) => !(0, b.n1)(e))),
+            (X = e.gamesSeen.filter((e) => !(0, b.n1)(e))),
             this.syncWith([p.A], e2),
             this.syncWith([m.Bt], e1),
-            this.syncWith([P.A, v.A, U.A], a().throttle(ez, 1e3)),
+            this.syncWith([P.A, v.A, U.A], a().throttle(eX, 1e3)),
             this.syncWith([g.A], ej),
             t && e$());
     }
@@ -711,13 +711,13 @@ class e3 extends c.Ay.Store {
         return null != eg && eg === e;
     }
     canCollectExecutableFingerprintsForRunningGames() {
-        return X;
+        return z;
     }
     getCandidateGames() {
         return en.filter((e) => e.hidden || null == e.id).filter((e) => void 0 === eA.gameOverrides[ek(e)]);
     }
     isGamesSeenLoaded() {
-        return 0 === z.length;
+        return 0 === X.length;
     }
     isGameSeen(e) {
         return eZ().some((t) => t.id === e);

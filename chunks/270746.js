@@ -44,8 +44,8 @@ var i,
     Y = n(74396),
     K = n(653523),
     $ = n(517057),
-    X = n(543862),
-    z = n(49999),
+    z = n(543862),
+    X = n(49999),
     q = n(40694),
     Q = n(792996),
     J = n(643790);
@@ -93,7 +93,7 @@ function ee(e) {
             a.useEffect(() => {
                 if (!t)
                     return (
-                        (0, X.Vh)(F.M.CUSTOM_THEME_ENTRYPOINT_NEW_BADGE),
+                        (0, z.Vh)(F.M.CUSTOM_THEME_ENTRYPOINT_NEW_BADGE),
                         () => {
                             (0, $.pd)({ content: F.M.CUSTOM_THEME_ENTRYPOINT_NEW_BADGE }, !1);
                         }
@@ -102,7 +102,7 @@ function ee(e) {
             {
                 shouldShowNewBadge: !t,
                 markNewBadgeAsDismissed: a.useCallback(() => {
-                    (0, W.Dr)(F.M.CUSTOM_THEME_ENTRYPOINT_NEW_BADGE, { dismissAction: z.i.TAKE_ACTION });
+                    (0, W.Dr)(F.M.CUSTOM_THEME_ENTRYPOINT_NEW_BADGE, { dismissAction: X.i.TAKE_ACTION });
                 }, []),
             }),
         E = (0, W.HX)(F.M.CUSTOM_THEME_ENTRYPOINT_GRADIENT),

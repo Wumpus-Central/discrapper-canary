@@ -132,7 +132,7 @@ let b = "scientist:triggered",
     Y = null,
     K = "staging" === window.GLOBAL_ENV.RELEASE_CHANNEL || (0, d.kK)(),
     $ = {};
-function X(e) {
+function z(e) {
     let t = $[e];
     if (void 0 !== t) return t;
     {
@@ -140,7 +140,7 @@ function X(e) {
         return (($[e] = t), t);
     }
 }
-function z(e) {
+function X(e) {
     return ((e.flags ?? 0) & D.nhx.STAFF) === D.nhx.STAFF || null != e.personal_connection_id;
 }
 function q(e, t, n, i) {
@@ -158,9 +158,9 @@ function q(e, t, n, i) {
 function Q(e) {
     switch (e.type) {
         case y.Vh.USER:
-            return X(`${e.bucket}|${e.revision}`);
+            return z(`${e.bucket}|${e.revision}`);
         case y.Vh.GUILD:
-            return X(`${e.bucket}|${e.revision}|${e.guildId}`);
+            return z(`${e.bucket}|${e.revision}|${e.guildId}`);
         default:
             throw Error(`Unknown experiment type: ${e}`);
     }
@@ -286,7 +286,7 @@ function et(e) {
     };
 }
 function en(e) {
-    (!K && "CONNECTION_OPEN" === e.type && z(e.user) && (K = !0),
+    (!K && "CONNECTION_OPEN" === e.type && X(e.user) && (K = !0),
         "EXPERIMENTS_FETCH_SUCCESS" === e.type &&
             w &&
             "ready_payload" === F.source &&
@@ -391,7 +391,7 @@ function ea(e) {
 }
 function es(e) {
     let { serializedExperimentStore: t, user: n } = e;
-    (!K && z(n) && (K = !0),
+    (!K && X(n) && (K = !0),
         (w = t.hasLoadedExperiments),
         (G = t.trackedExposureExperiments),
         (B = t.loadedUserExperiments),
@@ -581,7 +581,7 @@ class eh extends _.A {
             let t = j[e];
             if (null != t) return t;
         }
-        let t = X(e);
+        let t = z(e);
         return B[`${t}`];
     }
     getGuildExperimentDescriptor(e, t) {
@@ -591,7 +591,7 @@ class eh extends _.A {
         let r = `${n}:${e}`;
         if (r in H) return H[r];
         let a = (function e(t, n) {
-            let i = X(n),
+            let i = z(n),
                 r = V[`${i}`];
             if (null == r) return null;
             let { revision: a, aaMode: s } = r,
@@ -609,7 +609,7 @@ class eh extends _.A {
                           hashResult: -1,
                           triggerDebuggingEnabled: o,
                       };
-            let d = X(`${r.hashKey ?? n}:${t}`) % 1e4,
+            let d = z(`${r.hashKey ?? n}:${t}`) % 1e4,
                 c = null;
             for (let e of r.overridesFormatted ?? [])
                 if (null !== (c = er(t, e, d)))
@@ -667,10 +667,10 @@ class eh extends _.A {
         return V;
     }
     getLoadedUserExperiment(e) {
-        return B[X(e)];
+        return B[z(e)];
     }
     getLoadedGuildExperiment(e) {
-        return V[X(e)];
+        return V[z(e)];
     }
     getRecentExposures(e, t) {
         let n = `${e}|${t}|`;
@@ -697,7 +697,7 @@ class eh extends _.A {
         let e = {},
             t = {};
         for (let n in (Object.keys(k).forEach((e) => {
-            t[X(`${e}`)] = e;
+            t[z(`${e}`)] = e;
         }),
         B)) {
             let i = t[n];

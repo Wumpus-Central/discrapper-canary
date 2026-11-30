@@ -1,4 +1,4 @@
-(n.d(t, { A: () => eX }), n(801541), n(938796));
+(n.d(t, { A: () => ez }), n(801541), n(938796));
 var i = n(889137),
     r = n(696292),
     a = n(665260),
@@ -53,15 +53,15 @@ var v = n(834757),
     Y = n(322683),
     K = n(734057),
     $ = n(498642),
-    X = n(544180);
-let z = new S.A("MessageRoundtripTrackerStore");
+    z = n(544180);
+let X = new S.A("MessageRoundtripTrackerStore");
 function q(e) {
     return null != e.apiResponseTimestamp && null != e.gatewaySeenTimestamp;
 }
 function Q(e) {
     let t = K.A.getBasicChannel(e.channelId);
     if (null == t)
-        return void z.warn(`Ignoring a messageData for channel ${e.channelId} because we can't find that channel.`);
+        return void X.warn(`Ignoring a messageData for channel ${e.channelId} because we can't find that channel.`);
     if (Math.random() > 0.1) return;
     let n = null == e.apiResponseTimestamp ? null : e.apiResponseTimestamp - e.initialSendTimestamp,
         i = null == e.gatewaySeenTimestamp ? null : e.gatewaySeenTimestamp - e.initialSendTimestamp,
@@ -74,14 +74,14 @@ function Q(e) {
         channel_type: t.type,
         guild_id: t.guild_id,
         guild_size: $.A.getMemberCount(t.guild_id),
-        mobile_network_type: X.A.getType(),
+        mobile_network_type: z.A.getType(),
         num_attachments: e.attachmentCount,
         ...(null != r && { mobile_signal_strength_level: r }),
     });
 }
 class J extends j.Ay.Store {
     initialize() {
-        this.waitFor(K.A, $.A, X.A);
+        this.waitFor(K.A, $.A, z.A);
     }
     pendingMessages = new Map();
     recordMessageSendAttempt(e, t) {
@@ -872,12 +872,12 @@ ${a}`),
                     mediaMention: Y,
                     scheduledTimestamp: $,
                 } = n,
-                X = n.flags ?? 0,
-                [z, q] = (0, eI.Ay)(l);
-            z && ((l = q), (X = (0, a.UI)(X, D.pr7.SUPPRESS_NOTIFICATIONS)));
+                z = n.flags ?? 0,
+                [X, q] = (0, eI.Ay)(l);
+            X && ((l = q), (z = (0, a.UI)(z, D.pr7.SUPPRESS_NOTIFICATIONS)));
             let Q = K.A.getChannel(e),
                 J = eS.A.getGuild(Q?.guild_id);
-            (0, H.Zv)(J, Q, "_sendMessage") && (X = (0, a.UI)(X, D.pr7.IS_GUILD_OFFICIAL));
+            (0, H.Zv)(J, Q, "_sendMessage") && (z = (0, a.UI)(z, D.pr7.IS_GUILD_OFFICIAL));
             let el = !1,
                 eo = n.messageReference?.type === D.SH7.FORWARD;
             if (
@@ -903,7 +903,7 @@ ${a}`),
                     type: ep,
                     messageReference: O,
                     allowedMentions: R,
-                    flags: 0 !== X ? X : void 0,
+                    flags: 0 !== z ? z : void 0,
                     nonce: em,
                     poll: (0, es.G8)(L),
                     sharedCustomTheme: v,
@@ -931,7 +931,7 @@ ${a}`),
                     tts: E,
                     message_reference: O,
                     allowed_mentions: R,
-                    flags: X,
+                    flags: z,
                     analyticsLocation: f,
                 },
             };
@@ -1509,4 +1509,4 @@ ${a}`),
         },
         trackInvite: eY,
     },
-    eX = e$;
+    ez = e$;

@@ -212,8 +212,8 @@ function P(e) {
             shouldFocusWrap: Y,
             isInert: K,
             isCollapsible: $,
-            hasValue: X,
-            handleSelectionChange: z,
+            hasValue: z,
+            handleSelectionChange: X,
             onSelectionChange: q,
             isOpen: Q,
             setIsOpen: J,
@@ -225,7 +225,7 @@ function P(e) {
             isEditing: er,
             setIsEditing: ea,
         } = S(),
-        es = "multiple" === x && X,
+        es = "multiple" === x && z,
         el = es && !0 !== l,
         eo = null != w ? (0, R.ZN)(j, w) : void 0,
         ed = r.useCallback(() => {
@@ -266,9 +266,9 @@ function P(e) {
             (e) => {
                 if (K) return;
                 let t = Array.from(e)[0];
-                z(ee.filter((e) => e.id !== t));
+                X(ee.filter((e) => e.id !== t));
             },
-            [z, ee, K],
+            [X, ee, K],
         ),
         eI = r.useCallback(
             (e) => {
@@ -308,8 +308,8 @@ function P(e) {
                         if (null == w || t - 1 < w) return;
                         let i = et[w];
                         if (null == i || !0 === i.disabled) return;
-                        if (H && 1 === ee.length && ee.includes(i)) return void z(ee);
-                        z("single" === x ? [i] : (0, R.qH)(x, ee, i));
+                        if (H && 1 === ee.length && ee.includes(i)) return void X(ee);
+                        X("single" === x ? [i] : (0, R.qH)(x, ee, i));
                         break;
                     case "Backspace":
                         "multiple" === x &&
@@ -319,7 +319,7 @@ function P(e) {
                             (e.preventDefault(), e.stopPropagation(), b.current.lastChild?.focus());
                         break;
                     case "Escape":
-                        X && V && (e.preventDefault(), e.stopPropagation(), ec());
+                        z && V && (e.preventDefault(), e.stopPropagation(), ec());
                         break;
                     case "Home":
                         if ((e.preventDefault(), 0 === t)) return;
@@ -330,7 +330,7 @@ function P(e) {
                         G(t - 1);
                 }
             },
-            [x, H, V, X, Y, Q, N, ec, z, ee, en, J, et, w, G],
+            [x, H, V, z, Y, Q, N, ec, X, ee, en, J, et, w, G],
         ),
         ep = r.useCallback(
             (e) => {
@@ -383,7 +383,7 @@ function P(e) {
                 showChevronButton: _,
                 isOpen: !!Q,
                 isInert: K,
-                hasValue: X,
+                hasValue: z,
                 hasError: M?.errorMessageId != null,
                 handleToggle: ed,
                 handleClear: ec,
@@ -399,7 +399,7 @@ function P(e) {
                                 children: (0, i.jsx)(p.p, {
                                     ref: v,
                                     id: t,
-                                    className: s()(L.input, y.kk, { [y.kK]: "single" === x && X && !er }),
+                                    className: s()(L.input, y.kk, { [y.kK]: "single" === x && z && !er }),
                                     autoFocus: n,
                                     placeholder: el ? void 0 : (a ?? U.SELECT_PLACEHOLDER),
                                     role: "combobox",
@@ -434,7 +434,7 @@ function P(e) {
                 disabled: K,
                 selectionMode: x,
                 selectedItems: ee,
-                onSelectionChange: z,
+                onSelectionChange: X,
                 listItems: Z,
             }),
         ],

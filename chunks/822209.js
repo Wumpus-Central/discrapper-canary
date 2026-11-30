@@ -65,8 +65,8 @@ let W = BigInt(-3821);
 var Y = n(403362),
     K = n(628983),
     $ = n(650338);
-let X = 20 * U.A.Millis.SECOND;
-var z = n(877717);
+let z = 20 * U.A.Millis.SECOND;
+var X = n(877717);
 n(321073);
 var q = n(803301);
 let Q = {
@@ -165,7 +165,7 @@ let Q = {
                 let i = n.getMediaEngineConnectionId();
                 if (null == i) return null;
                 let r = C.A.getLastNonZeroRemoteVideoSinkWantsTime(t);
-                if ((null != r && performance.now() - r < X) || !n.hasActiveRemoteWants()) return null;
+                if ((null != r && performance.now() - r < z) || !n.hasActiveRemoteWants()) return null;
                 let a = K.A.getParticipant(e.channelId, (0, f._z)(e));
                 if (null == a) return null;
                 let l = B(i, e.ownerId);
@@ -193,7 +193,7 @@ let Q = {
         [d.iy.STREAM_SOUNDSHARE_FAILED]: {
             getActiveErrors: () => {
                 let e = s.A.getCurrentUserActiveStream();
-                return null != e && null != z.A.getHookError(y.LU7.SOUND)
+                return null != e && null != X.A.getHookError(y.LU7.SOUND)
                     ? [{ type: d.iy.STREAM_SOUNDSHARE_FAILED, ...(0, w.id)((0, f._z)(e)) }]
                     : void 0;
             },
@@ -414,22 +414,22 @@ class ee extends r.A {
                     Y = "videoDeviceName" in t ? t.videoDeviceName : void 0,
                     K = "userId" in t ? t.userId : void 0,
                     $ = "voiceProcessingErrorDetails" in t ? t.voiceProcessingErrorDetails : void 0,
-                    X = null != o ? (0, f.Iy)(o) : null,
-                    z = null != o ? C.A.getRTCConnection(o) : null,
-                    q = null != o ? z : S.A.getRTCConnection(),
-                    Q = null != o ? z?.analyticsContext?.streamApplication : null,
+                    z = null != o ? (0, f.Iy)(o) : null,
+                    X = null != o ? C.A.getRTCConnection(o) : null,
+                    q = null != o ? X : S.A.getRTCConnection(),
+                    Q = null != o ? X?.analyticsContext?.streamApplication : null,
                     { resolution: J, fps: Z } = m.A.getState(),
                     { gameName: ee, gameId: et, exe: en, distributor: ei } = (0, A.wH)(Q),
                     er = r.isErrorOutbound,
                     ea = c ?? D.x.DEFAULT,
-                    es = null != X ? X.ownerId : K,
-                    el = null != z ? z?.getVoiceParticipantType() : er ? "sender" : "receiver",
+                    es = null != z ? z.ownerId : K,
+                    el = null != X ? X?.getVoiceParticipantType() : er ? "sender" : "receiver",
                     eo = q?.getMediaEngineConnectionId() ?? null;
                 ((n =
-                    null != o && null != X
+                    null != o && null != z
                         ? er
                             ? q?.getOutboundStats()?.find((e) => 100 === e.quality)
-                            : q?.getInboundStats(X.ownerId)
+                            : q?.getInboundStats(z.ownerId)
                         : er
                           ? (u().maxBy(q?.getOutboundStats() ?? [], (e) => e.num_frames) ?? null)
                           : null != es
@@ -450,7 +450,7 @@ class ee extends r.A {
                                 channel_type: s?.type ?? null,
                                 rtc_connection_id: G ?? null,
                                 media_session_id: w ?? S.A.getMediaSessionId() ?? null,
-                                parent_media_session_id: z?.parentMediaSessionId ?? null,
+                                parent_media_session_id: X?.parentMediaSessionId ?? null,
                                 context: c ?? null,
                                 voice_backend_version: S.A.getRTCConnection()?.getVoiceVersion() ?? null,
                                 rtc_worker_backend_version: S.A.getRTCConnection()?.getRtcWorkerVersion() ?? null,
@@ -480,10 +480,10 @@ class ee extends r.A {
                                     (er ? (b(ea)?.frameRateEncode ?? null) : (v(ea, es)?.frameRateDecode ?? null)) ??
                                     null,
                                 target_fps: ea === D.x.STREAM && er ? Z : null,
-                                sender_user_id: X?.ownerId ?? null,
-                                stream_region: z?.getRegion() ?? null,
-                                stream_source_type: er ? (z?.analyticsContext?.streamSourceType ?? null) : null,
-                                num_stream_viewers: z?.analyticsContext?.numViewers ?? null,
+                                sender_user_id: z?.ownerId ?? null,
+                                stream_region: X?.getRegion() ?? null,
+                                stream_source_type: er ? (X?.analyticsContext?.streamSourceType ?? null) : null,
+                                num_stream_viewers: X?.analyticsContext?.numViewers ?? null,
                                 video_input_resolution_height: er ? (J ?? null) : null,
                                 video_input_frame_rate: er ? (Z ?? null) : null,
                                 screenshare_capture_method: (function (e) {

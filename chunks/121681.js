@@ -151,8 +151,8 @@ var y = n(773669),
     Y = n(635222),
     K = n(307731),
     $ = n(732139),
-    X = n(355097);
-let z = [
+    z = n(355097);
+let X = [
         $.R2.TOP_GUILD_EMOJI.toString(),
         $.R2.FAVORITES.toString(),
         $.R2.RECENT.toString(),
@@ -218,7 +218,7 @@ let Z = F.default.fromTimestamp(Date.now() - 60 * w.A.Millis.DAY),
     et = [],
     en = new Set(),
     ei = 2,
-    er = [...z],
+    er = [...X],
     ea = {},
     es = {},
     el = new Map();
@@ -250,7 +250,7 @@ function eu(e) {
             return null != n && j.A.isPackEmojiUsable(n) ? n : void 0;
         },
         afterCompute: () => {
-            (e(), (er = [...z]), o().some(ea, (e) => e.hasUsableEmoji()) || er.splice(z.indexOf($.R2.CUSTOM), 1));
+            (e(), (er = [...X]), o().some(ea, (e) => e.hasUsableEmoji()) || er.splice(X.indexOf($.R2.CUSTOM), 1));
         },
         numFrequentlyItems: 42,
     };
@@ -524,7 +524,7 @@ function eg() {
             o().mapValues(r, (e) => ({ ...e, recentUses: e.recentUses.map(Number).filter((e) => e > 0) })),
             q.emojiReactionPendingUsages,
         ));
-    if (o().isEmpty(i) && o().isEmpty(q.pendingUsages) && D.A.hasLoaded(X.oD.FRECENCY_AND_FAVORITES_SETTINGS))
+    if (o().isEmpty(i) && o().isEmpty(q.pendingUsages) && D.A.hasLoaded(z.oD.FRECENCY_AND_FAVORITES_SETTINGS))
         for (let e of [
             "thumbsup",
             "eyes",
@@ -541,7 +541,7 @@ function eg() {
     if (
         o().isEmpty(r) &&
         o().isEmpty(q.emojiReactionPendingUsages) &&
-        D.A.hasLoaded(X.oD.FRECENCY_AND_FAVORITES_SETTINGS)
+        D.A.hasLoaded(z.oD.FRECENCY_AND_FAVORITES_SETTINGS)
     )
         for (let e of [
             "100",
@@ -802,7 +802,7 @@ let eC = new eN(E.h, {
             settings: { type: t },
             wasSaved: n,
         } = e;
-        if ((g(y.default.locale), t !== X.oD.FRECENCY_AND_FAVORITES_SETTINGS || !n)) return !1;
+        if ((g(y.default.locale), t !== z.oD.FRECENCY_AND_FAVORITES_SETTINGS || !n)) return !1;
         ((q.pendingUsages = []), (q.emojiReactionPendingUsages = []));
     },
     GUILD_ROLE_CREATE: eS,

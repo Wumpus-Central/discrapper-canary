@@ -109,8 +109,8 @@ var i,
         (f[(f.FRIENDS_AND_SMALL_GUILDS = 2)] = "FRIENDS_AND_SMALL_GUILDS"),
         (f[(f.FRIENDS_AND_ALL_GUILDS = 3)] = "FRIENDS_AND_ALL_GUILDS"),
         f),
-    X = (((h = {})[(h.UNSPECIFIED = 0)] = "UNSPECIFIED"), (h[(h.REAL_MONEY_GAMING = 1)] = "REAL_MONEY_GAMING"), h),
-    z =
+    z = (((h = {})[(h.UNSPECIFIED = 0)] = "UNSPECIFIED"), (h[(h.REAL_MONEY_GAMING = 1)] = "REAL_MONEY_GAMING"), h),
+    X =
         (((I = {})[(I.UNSPECIFIED = 0)] = "UNSPECIFIED"),
         (I[(I.PERSONAL = 1)] = "PERSONAL"),
         (I[(I.GUILD = 2)] = "GUILD"),
@@ -206,7 +206,7 @@ class es extends v.G {
             { no: 7, name: "notifications", kind: "message", T: () => ej },
             { no: 8, name: "privacy", kind: "message", T: () => eY },
             { no: 9, name: "debug", kind: "message", T: () => e$ },
-            { no: 10, name: "game_library", kind: "message", T: () => ez },
+            { no: 10, name: "game_library", kind: "message", T: () => eX },
             { no: 11, name: "status", kind: "message", T: () => eQ },
             { no: 12, name: "localization", kind: "message", T: () => e1 },
             { no: 13, name: "appearance", kind: "message", T: () => e5 },
@@ -222,7 +222,7 @@ class es extends v.G {
             { no: 23, name: "applications", kind: "message", T: () => tM },
             { no: 24, name: "ads", kind: "message", T: () => tV },
             { no: 25, name: "in_app_feedback_settings", kind: "message", T: () => t$ },
-            { no: 26, name: "app_version_settings", kind: "message", T: () => tz },
+            { no: 26, name: "app_version_settings", kind: "message", T: () => tX },
             { no: 27, name: "conjure", kind: "message", T: () => tQ },
         ]);
     }
@@ -268,7 +268,7 @@ class es extends v.G {
                     r.debug = e$.internalBinaryRead(e, e.uint32(), n, r.debug);
                     break;
                 case 10:
-                    r.gameLibrary = ez.internalBinaryRead(e, e.uint32(), n, r.gameLibrary);
+                    r.gameLibrary = eX.internalBinaryRead(e, e.uint32(), n, r.gameLibrary);
                     break;
                 case 11:
                     r.status = eQ.internalBinaryRead(e, e.uint32(), n, r.status);
@@ -316,7 +316,7 @@ class es extends v.G {
                     r.inAppFeedbackSettings = t$.internalBinaryRead(e, e.uint32(), n, r.inAppFeedbackSettings);
                     break;
                 case 26:
-                    r.appVersionSettings = tz.internalBinaryRead(e, e.uint32(), n, r.appVersionSettings);
+                    r.appVersionSettings = tX.internalBinaryRead(e, e.uint32(), n, r.appVersionSettings);
                     break;
                 case 27:
                     r.conjure = tQ.internalBinaryRead(e, e.uint32(), n, r.conjure);
@@ -341,7 +341,7 @@ class es extends v.G {
             e.notifications && ej.internalBinaryWrite(e.notifications, t.tag(7, y.O0.LengthDelimited).fork(), n).join(),
             e.privacy && eY.internalBinaryWrite(e.privacy, t.tag(8, y.O0.LengthDelimited).fork(), n).join(),
             e.debug && e$.internalBinaryWrite(e.debug, t.tag(9, y.O0.LengthDelimited).fork(), n).join(),
-            e.gameLibrary && ez.internalBinaryWrite(e.gameLibrary, t.tag(10, y.O0.LengthDelimited).fork(), n).join(),
+            e.gameLibrary && eX.internalBinaryWrite(e.gameLibrary, t.tag(10, y.O0.LengthDelimited).fork(), n).join(),
             e.status && eQ.internalBinaryWrite(e.status, t.tag(11, y.O0.LengthDelimited).fork(), n).join(),
             e.localization && e1.internalBinaryWrite(e.localization, t.tag(12, y.O0.LengthDelimited).fork(), n).join(),
             e.appearance && e5.internalBinaryWrite(e.appearance, t.tag(13, y.O0.LengthDelimited).fork(), n).join(),
@@ -362,7 +362,7 @@ class es extends v.G {
             e.inAppFeedbackSettings &&
                 t$.internalBinaryWrite(e.inAppFeedbackSettings, t.tag(25, y.O0.LengthDelimited).fork(), n).join(),
             e.appVersionSettings &&
-                tz.internalBinaryWrite(e.appVersionSettings, t.tag(26, y.O0.LengthDelimited).fork(), n).join(),
+                tX.internalBinaryWrite(e.appVersionSettings, t.tag(26, y.O0.LengthDelimited).fork(), n).join(),
             e.conjure && tQ.internalBinaryWrite(e.conjure, t.tag(27, y.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
@@ -575,7 +575,7 @@ class eA extends v.G {
                 kind: "enum",
                 T: () => [
                     "discord_protos.discord_users.v1.GuildThemeSourcePreference",
-                    z,
+                    X,
                     "GUILD_THEME_SOURCE_PREFERENCE_",
                 ],
             },
@@ -2316,7 +2316,7 @@ class eW extends v.G {
                 name: "ad_topic_opt_outs",
                 kind: "enum",
                 repeat: 1,
-                T: () => ["discord_protos.discord_users.v1.AdTopic", X, "AD_TOPIC_"],
+                T: () => ["discord_protos.discord_users.v1.AdTopic", z, "AD_TOPIC_"],
             },
             { no: 35, name: "swp_message_promotion_opted_out", kind: "message", T: () => P._t },
             { no: 36, name: "personal_access_opted_out", kind: "message", T: () => P._t },
@@ -2654,7 +2654,7 @@ class eK extends v.G {
     }
 }
 let e$ = new eK();
-class eX extends v.G {
+class ez extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.GameLibrarySettings", [
             { no: 1, name: "install_shortcut_desktop", kind: "message", T: () => P._t },
@@ -2706,7 +2706,7 @@ class eX extends v.G {
         return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ez = new eX();
+let eX = new ez();
 class eq extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.StatusSettings", [
@@ -2968,7 +2968,7 @@ class e6 extends v.G {
                 kind: "enum",
                 T: () => [
                     "discord_protos.discord_users.v1.GuildThemeSourcePreference",
-                    z,
+                    X,
                     "GUILD_THEME_SOURCE_PREFERENCE_",
                 ],
             },
@@ -3148,12 +3148,12 @@ class e7 extends v.G {
         return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e4 = new e7();
-class e8 extends v.G {
+let e8 = new e7();
+class e4 extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.ClientThemeSettings", [
             { no: 2, name: "background_gradient_preset_id", kind: "message", T: () => P.ZQ },
-            { no: 4, name: "custom_user_theme_settings", kind: "message", T: () => e4 },
+            { no: 4, name: "custom_user_theme_settings", kind: "message", T: () => e8 },
         ]);
     }
     create(e) {
@@ -3179,7 +3179,7 @@ class e8 extends v.G {
                     );
                     break;
                 case 4:
-                    r.customUserThemeSettings = e4.internalBinaryRead(e, e.uint32(), n, r.customUserThemeSettings);
+                    r.customUserThemeSettings = e8.internalBinaryRead(e, e.uint32(), n, r.customUserThemeSettings);
                     break;
                 default:
                     let a = n.readUnknownField;
@@ -3195,12 +3195,12 @@ class e8 extends v.G {
         (e.backgroundGradientPresetId &&
             P.ZQ.internalBinaryWrite(e.backgroundGradientPresetId, t.tag(2, y.O0.LengthDelimited).fork(), n).join(),
             e.customUserThemeSettings &&
-                e4.internalBinaryWrite(e.customUserThemeSettings, t.tag(4, y.O0.LengthDelimited).fork(), n).join());
+                e8.internalBinaryWrite(e.customUserThemeSettings, t.tag(4, y.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e9 = new e8();
+let e9 = new e4();
 class te extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.GuildFolders", [
@@ -4468,7 +4468,7 @@ class tK extends v.G {
     }
 }
 let t$ = new tK();
-class tX extends v.G {
+class tz extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.AppVersionSettings", [
             { no: 1, name: "is_using_outdated_mobile_version", kind: "scalar", T: 8 },
@@ -4504,7 +4504,7 @@ class tX extends v.G {
         return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tz = new tX();
+let tX = new tz();
 class tq extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.ConjureSettings", [
@@ -4621,7 +4621,7 @@ n.d(
         Ar: ee,
         DQ: V,
         E: eY,
-        F1: ez,
+        F1: eX,
         GY: ev,
         Ip: en,
         Ju: em,
@@ -4650,8 +4650,8 @@ n.d(
         nx: ef,
         oJ: eV,
         oP: td,
-        tI: z,
-        tR: X,
+        tI: X,
+        tR: z,
         te: tO,
         uK: tN,
         wL: tl,

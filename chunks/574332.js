@@ -55,8 +55,8 @@ var T = n(612200),
     Y = n(71393),
     K = n(958590),
     $ = n(299091),
-    X = n(576705),
-    z = n(994500),
+    z = n(576705),
+    X = n(994500),
     q = n(967198),
     Q = n(287809),
     J = n(129230),
@@ -137,13 +137,13 @@ function e_(e, t) {
                                   let i = n?.targetChannelId;
                                   if (null != i) {
                                       let e = H.A.getChannel(i);
-                                      if (null != e && X.A.can((0, B.TA)(e.type), e)) return i;
+                                      if (null != e && z.A.can((0, B.TA)(e.type), e)) return i;
                                   }
                                   if (n?.targetType == null && !(0, B.QE)(t.type) && (0, D.K)(e))
                                       return es.VV.GUILD_HOME;
                                   let r = H.A.getChannel(t.id),
                                       a = (0, B.TA)(t.type);
-                                  return X.A.can(a, r)
+                                  return z.A.can(a, r)
                                       ? t.id
                                       : (j.A.getDefaultChannel(e, !0, er.xBc.CREATE_INSTANT_INVITE)?.id ?? t.id);
                               })(t, i, r),
@@ -459,7 +459,7 @@ let eh = {
             { transitionTo: n, muteOnJoinVoiceChannel: i, intent: r, forceTransition: a } = t,
             { channel: s, guild: o, inviter: c } = e;
         if (null == s && null == o && null != c) {
-            let e = z.A.isFriend(c.id) ? H.A.getDMFromUserId(c.id) : null;
+            let e = X.A.isFriend(c.id) ? H.A.getDMFromUserId(c.id) : null;
             null != e && e_(e, t);
             return;
         }

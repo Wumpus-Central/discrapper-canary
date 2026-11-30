@@ -50,24 +50,24 @@ let U = Object.freeze([]),
     Y = {},
     K = {},
     $ = {};
-function X(e) {
+function z(e) {
     let t = x[e];
     return (null == t && ((t = new D.Ay(e)), (x[e] = t)), t);
 }
-function z(e) {
+function X(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : w;
     return t.reduce(
         (t, n) =>
-            e(X(n))
+            e(z(n))
                 ? ((function (e) {
-                      let t = X(e);
+                      let t = z(e);
                       if (0 === t.size()) return;
                       let n = e_(e) || et(t) ? P._Of.VIDEO : P._Of.VOICE;
                       n === P._Of.VOICE ? (delete B[e], delete V[e]) : (B[e] = n);
                   })(n),
                   (function (e) {
                       let t = g.default.getId(),
-                          n = X(e);
+                          n = z(e);
                       if (0 === n.size() || C.Ay.getVoiceChannelId() !== e) return ee(e, null);
                       let i = v.jd.NONE,
                           a = n
@@ -97,7 +97,7 @@ function z(e) {
 }
 function q(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : w;
-    return z((t) => t.updateParticipant(e), t);
+    return X((t) => t.updateParticipant(e), t);
 }
 function Q(e) {
     let t = S.A.getChannel(e),
@@ -133,7 +133,7 @@ function en(e) {
 }
 function ei() {
     let e, t, n, i, r, a;
-    return z(
+    return X(
         (e) => e.rebuild(),
         ((e = []),
         null != (t = C.Ay.getChannelId()) && e.push(t),
@@ -151,13 +151,13 @@ function er(e, t) {
     t ? (G.add(e), ($[e] = !1)) : G.delete(e);
 }
 function ea() {
-    return z((e) => e.updateEmbeddedActivities());
+    return X((e) => e.updateEmbeddedActivities());
 }
 function es() {
     let e = A.A.getMainFrame();
     return (
         (!!w.some((e) =>
-            X(e)
+            z(e)
                 .toArray(D.r4.ACTIVITY)
                 .some((e) => e.type === v.lp.ACTIVITY && null != e.frameId),
         ) ||
@@ -167,7 +167,7 @@ function es() {
 }
 function el(e) {
     let { userId: t } = e;
-    return z((e) => e.updateParticipantSpeaking(t));
+    return X((e) => e.updateParticipantSpeaking(t));
 }
 function eo(e) {
     let { user: t } = e;
@@ -175,7 +175,7 @@ function eo(e) {
 }
 function ed(e) {
     let { channelId: t } = e;
-    return z((e) => e.rebuild(), [t]);
+    return X((e) => e.rebuild(), [t]);
 }
 function ec(e) {
     let {
@@ -222,35 +222,35 @@ class eE extends l.Ay.PersistedStore {
         return { voiceParticipantsHidden: j };
     }
     getParticipantsVersion(e) {
-        return X(e).version;
+        return z(e).version;
     }
     getParticipants(e) {
-        return X(e).toArray() ?? U;
+        return z(e).toArray() ?? U;
     }
     getSpeakingParticipants(e) {
-        return X(e).toArray(D.r4.SPEAKING) ?? U;
+        return z(e).toArray(D.r4.SPEAKING) ?? U;
     }
     getFilteredParticipants(e) {
-        let t = X(e);
+        let t = z(e);
         return j[e] ? t.toArray(D.r4.FILTERED) : t.toArray(D.r4.NOT_POPPED_OUT);
     }
     getStageSpeakerParticipants(e) {
-        return X(e).toArray(D.r4.STAGE_SPEAKER);
+        return z(e).toArray(D.r4.STAGE_SPEAKER);
     }
     getVideoParticipants(e) {
-        return X(e).toArray(D.r4.VIDEO) ?? U;
+        return z(e).toArray(D.r4.VIDEO) ?? U;
     }
     getStreamParticipants(e) {
-        return X(e).toArray(D.r4.STREAM) ?? U;
+        return z(e).toArray(D.r4.STREAM) ?? U;
     }
     getActivityParticipants(e) {
-        return X(e).toArray(D.r4.ACTIVITY) ?? U;
+        return z(e).toArray(D.r4.ACTIVITY) ?? U;
     }
     getParticipant(e, t) {
-        return X(e).getParticipant(t);
+        return z(e).getParticipant(t);
     }
     getUserParticipantCount(e) {
-        let t = X(e);
+        let t = z(e);
         return t.size() - t.size(D.r4.STREAM) - t.size(D.r4.ACTIVITY);
     }
     getParticipantsOpen(e) {
@@ -265,7 +265,7 @@ class eE extends l.Ay.PersistedStore {
     }
     getSelectedParticipant(e) {
         let t = this.getSelectedParticipantId(e);
-        return null == t ? null : X(e).getParticipant(t);
+        return null == t ? null : z(e).getParticipant(t);
     }
     getSelectedParticipantStats(e) {
         let t = F[e];
@@ -328,7 +328,7 @@ let eA = new eE(o.h, {
                 ((!G.has(n) || b.getConfig({ location: "handleVoiceChannelSelect" }).closeChatOnLeave) && G.delete(n),
                 delete W[n],
                 Z(n));
-        t !== n && null != n && (i = z((e) => e.rebuild(), [n]));
+        t !== n && null != n && (i = X((e) => e.rebuild(), [n]));
         let r = ei();
         return i || r;
     },
@@ -366,7 +366,7 @@ let eA = new eE(o.h, {
     CHANNEL_RTC_SELECT_PARTICIPANT: function (e) {
         var t;
         let { channelId: n, id: i } = e,
-            r = X(n);
+            r = z(n);
         ((t = n),
             S.A.getChannel(t)?.isGuildStageVoice() && (Y[n] = (0, h.wL)(i)),
             null == i &&
@@ -395,13 +395,13 @@ let eA = new eE(o.h, {
         let { channelId: t, participantId: n } = e,
             [i] = Q(t);
         i === n && ee(t, null);
-        let r = X(t),
+        let r = z(t),
             a = r.getParticipant(n);
         null == a || (a.type !== v.lp.ACTIVITY && (r.updateParticipantPoppedOut(n, !0), q(a.user.id, [t])));
     },
     CHANNEL_RTC_RETURN_PARTICIPANT: function (e) {
         let { channelId: t, participantId: n } = e,
-            i = X(t);
+            i = z(t);
         i.updateParticipantPoppedOut(n, !1);
         let r = i.getParticipant(n);
         null == r || (r.type !== v.lp.ACTIVITY && q(r.user.id, [t]));
@@ -457,7 +457,7 @@ let eA = new eE(o.h, {
     },
     MEDIA_ENGINE_VIDEO_SOURCE_QUALITY_CHANGED: function (e) {
         let { channelId: t, senderUserId: n, maxResolution: i, maxFrameRate: r } = e;
-        return z((e) => e.updateParticipantQuality(n, i, r), [t]);
+        return X((e) => e.updateParticipantQuality(n, i, r), [t]);
     },
     STREAM_CLOSE: eu,
     STREAM_DELETE: eu,
@@ -470,7 +470,7 @@ let eA = new eE(o.h, {
     GUILD_SOUNDBOARD_SOUND_PLAY_START: el,
     GUILD_SOUNDBOARD_SOUND_PLAY_END: el,
     PUSH_TO_TALK_STATE_CHANGE: function () {
-        return z((e) => e.updateParticipantSpeaking(g.default.getId()));
+        return X((e) => e.updateParticipantSpeaking(g.default.getId()));
     },
     USER_UPDATE: eo,
     GUILD_MEMBER_UPDATE: eo,

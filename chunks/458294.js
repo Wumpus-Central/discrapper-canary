@@ -238,11 +238,11 @@ function K(e) {
 function $() {
     for (let e of ((y = {}), (D = new Set()), W(null), Object.values(p.A.getGuildIds()))) W(e);
 }
-function X(e) {
+function z(e) {
     let { guild: t } = e;
     return W(t.id);
 }
-function z(e) {
+function X(e) {
     let { guild: t } = e;
     return null != y[t.id] && (delete y[t.id], D.delete(t.id), b++, !0);
 }
@@ -396,8 +396,8 @@ class eT extends m.A {
             CONNECTION_OPEN: K,
             OVERLAY_INITIALIZE: Y,
             CACHE_LOADED_LAZY: () => this.loadCache(),
-            GUILD_CREATE: X,
-            GUILD_DELETE: z,
+            GUILD_CREATE: z,
+            GUILD_DELETE: X,
             MESSAGE_CREATE: ee,
             MESSAGE_ACK: Z,
             BULK_ACK: er,

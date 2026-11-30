@@ -1,8 +1,8 @@
 t.d(n, { $: () => d });
 var i = t(582128),
     l = t(778705),
-    a = t(634110),
-    r = t(95369),
+    r = t(634110),
+    a = t(95369),
     o = t(945810);
 let s = (0, o.mj)({
         name: "2026-02-gifting-modal-redesign",
@@ -10,13 +10,13 @@ let s = (0, o.mj)({
         defaultConfig: { enabled: !1 },
         variations: { 1: { enabled: !0 } },
     }),
-    u = (0, o.mj)({
+    c = (0, o.mj)({
         name: "2026-02-non-dm-gifting-modal-redesign",
         kind: "user",
         defaultConfig: { enabled: !1 },
         variations: { 1: { enabled: !0 } },
     });
-var c = t(990820);
+var u = t(990820);
 function d(e) {
     let {
             giftRecipient: n,
@@ -30,11 +30,11 @@ function d(e) {
             location: A,
         } = e,
         { enabled: b } = s.useConfig({ location: A }),
-        { enabled: h } = u.useConfig({ location: A }),
-        p = (0, a.tA)({ isGift: !0, giftRecipient: n }),
+        { enabled: p } = c.useConfig({ location: A }),
+        h = (0, r.tA)({ isGift: !0, giftRecipient: n }),
         I = b && null != n,
-        k = h && null == n,
-        T = p && null != n;
+        k = p && null == n,
+        T = h && null != n;
     return {
         openGiftModal: i.useCallback(() => {
             null != m
@@ -48,14 +48,14 @@ function d(e) {
                       giftMessage: g,
                   })
                 : T
-                  ? (0, r.A)({
+                  ? (0, a.A)({
                         giftRecipient: n,
                         analyticsLocations: t,
                         analyticsLocation: C,
                         analyticsObject: d ?? o,
                         giftMessage: g,
                     })
-                  : (0, c.A)({
+                  : (0, u.A)({
                         giftRecipient: n ?? void 0,
                         analyticsLocations: t,
                         analyticsLocation: C,

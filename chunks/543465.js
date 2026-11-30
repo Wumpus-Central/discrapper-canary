@@ -142,7 +142,7 @@ function K(e) {
 function $() {
     return !0;
 }
-class X extends s.Ay.PersistedStore {
+class z extends s.Ay.PersistedStore {
     static displayName = "UserGuildSettingsStore";
     static persistKey = "collapsedGuilds";
     initialize(e) {
@@ -369,7 +369,7 @@ class X extends s.Ay.PersistedStore {
               : p.e.UNSET;
     }
 }
-let z = new X(l.h, {
+let X = new z(l.h, {
     USER_GUILD_SETTINGS_FULL_UPDATE: function (e) {
         let { userGuildSettings: t } = e;
         t.forEach((e) => {
@@ -465,4 +465,4 @@ let z = new X(l.h, {
     GUILD_MUTE_EXPIRED: () => !0,
     CHANNEL_MUTE_EXPIRED: () => !0,
 });
-n.d(t, {}, { Ay: z, b5: j, wn: H });
+n.d(t, {}, { Ay: X, b5: j, wn: H });

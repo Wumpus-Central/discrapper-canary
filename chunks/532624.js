@@ -235,7 +235,7 @@ function K(e) {
 function $(e) {
     (j(e.id), (v = { ...v }), delete v[e.id], e.action === T.hCu.TOGGLE_OVERLAY_INPUT_LOCK && V());
 }
-function X(e) {
+function z(e) {
     let { keybind: t } = e,
         n = v[t.id];
     if (((v = { ...v, [t.id]: t }), !__OVERLAY__))
@@ -258,7 +258,7 @@ function X(e) {
         Y(t);
     }
 }
-function z(e, t) {
+function X(e, t) {
     let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2];
     return (
         null == s().find(v, (t) => t.action === e && (!n || t.managed === n)) &&
@@ -305,7 +305,7 @@ let Q = {},
                             );
                         else {
                             if (null == t) return e || !1;
-                            X({ keybind: { ...i, shortcut: "string" == typeof t ? (0, m.OH)(t) : t, context: n } });
+                            z({ keybind: { ...i, shortcut: "string" == typeof t ? (0, m.OH)(t) : t, context: n } });
                         }
                         return !0;
                     },
@@ -316,22 +316,22 @@ let Q = {},
         function () {
             return B()
                 ? q(T.hCu.TOGGLE_OVERLAY_INPUT_LOCK)
-                : !!g.default.getAnyGlobalEnabledOverlay() && z(T.hCu.TOGGLE_OVERLAY_INPUT_LOCK, O());
+                : !!g.default.getAnyGlobalEnabledOverlay() && X(T.hCu.TOGGLE_OVERLAY_INPUT_LOCK, O());
         },
         function () {
             return B()
                 ? q(T.hCu.OVERLAY_ACTIVATE_REGION_TEXT_WIDGET)
-                : !!g.default.getAnyGlobalEnabledOverlay() && z(T.hCu.OVERLAY_ACTIVATE_REGION_TEXT_WIDGET, "]`");
+                : !!g.default.getAnyGlobalEnabledOverlay() && X(T.hCu.OVERLAY_ACTIVATE_REGION_TEXT_WIDGET, "]`");
         },
         function () {
             let e = q(T.hCu.SOUNDBOARD_HOLD);
-            return z(T.hCu.SOUNDBOARD_HOLD, "ctrl+`", !1) || e;
+            return X(T.hCu.SOUNDBOARD_HOLD, "ctrl+`", !1) || e;
         },
         function () {
-            return (0, h.j9)() ? q(T.hCu.SAVE_CLIP) : z(T.hCu.SAVE_CLIP, "alt+c");
+            return (0, h.j9)() ? q(T.hCu.SAVE_CLIP) : X(T.hCu.SAVE_CLIP, "alt+c");
         },
         function () {
-            return (0, h.j9)() ? q(T.hCu.SAVE_SCREENSHOT) : z(T.hCu.SAVE_SCREENSHOT, "f12");
+            return (0, h.j9)() ? q(T.hCu.SAVE_SCREENSHOT) : X(T.hCu.SAVE_SCREENSHOT, "f12");
         },
     ];
 function Z() {
@@ -476,7 +476,7 @@ let et = new ee(o.h, {
             }),
             null != n && $(n));
     },
-    KEYBINDS_SET_KEYBIND: X,
+    KEYBINDS_SET_KEYBIND: z,
     KEYBINDS_ENABLE_ALL_KEYBINDS: function (e) {
         let { enable: t } = e;
         ((M = t),

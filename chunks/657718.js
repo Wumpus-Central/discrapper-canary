@@ -195,9 +195,9 @@ n.d(
                 Y = (0, c.C)(),
                 K = Y?.size ?? a,
                 $ = Y?.fullWidth ?? T,
-                X = null != _,
-                z = r.useRef(null),
-                q = j ?? z,
+                z = null != _,
+                X = r.useRef(null),
+                q = j ?? X,
                 Q = (0, i.jsx)(C, {
                     icon: A,
                     iconOpticalOffsetMargin: g,
@@ -221,7 +221,7 @@ n.d(
                     className: s()(I.buttonChildren, { [I.loading]: R }),
                     children: [
                         null != Q && "start" === f && Q,
-                        X && (0, i.jsx)(h.E, { tag: "span", variant: m[K], color: "none", lineClamp: 1, children: _ }),
+                        z && (0, i.jsx)(h.E, { tag: "span", variant: m[K], color: "none", lineClamp: 1, children: _ }),
                         null != Q && "end" === f && Q,
                     ],
                 }),
@@ -248,8 +248,8 @@ n.d(
                                 default:
                                     return I[e];
                             }
-                        })(n, X),
-                        { [I.hasText]: X, [I.fullWidth]: $, [I.rounded]: D },
+                        })(n, z),
+                        { [I.hasText]: z, [I.fullWidth]: $, [I.rounded]: D },
                     ),
                     ref: q,
                     rel: v,
@@ -280,7 +280,7 @@ n.d(
             });
             return J
                 ? (0, i.jsx)("div", {
-                      className: s()(I.expressiveWrapper, { [I.fullWidth]: $, [I.hasText]: X }),
+                      className: s()(I.expressiveWrapper, { [I.fullWidth]: $, [I.hasText]: z }),
                       children: el,
                   })
                 : el;

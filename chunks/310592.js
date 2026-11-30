@@ -53,8 +53,8 @@ function N(e) {
         W = r.useRef(null),
         Y = F ?? W,
         [K, $] = r.useState(!1),
-        { keyboardModeEnabled: X } = r.useContext(h.C),
-        z = r.useMemo(
+        { keyboardModeEnabled: z } = r.useContext(h.C),
+        X = r.useMemo(
             () =>
                 (M ?? [])
                     .map((e) =>
@@ -65,7 +65,7 @@ function N(e) {
                     .sort((e, t) => e.value - t.value),
             [M],
         ),
-        q = r.useMemo(() => z.map((e) => e.value), [z]),
+        q = r.useMemo(() => X.map((e) => e.value), [X]),
         Q = U && q.length > 1;
     function J(e) {
         return null != e && Q ? S(q, e) : e;
@@ -131,7 +131,7 @@ function N(e) {
         ec = ((t = en.getThumbValue(0)), Q ? q[t] : t),
         eu = et(ec),
         e_ = `${Z(ec)}%`,
-        eE = eo && X,
+        eE = eo && z,
         eA = !a && (eE || el || K);
     function ef(e) {
         return (t) => {
@@ -158,7 +158,7 @@ function N(e) {
             children: [
                 (0, i.jsx)("div", {
                     className: g.u4,
-                    children: z.map((e) => {
+                    children: X.map((e) => {
                         let t = e.usesFormatValue ? et(e.value) : e.label;
                         return (0, i.jsxs)(
                             "div",

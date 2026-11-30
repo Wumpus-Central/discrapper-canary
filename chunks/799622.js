@@ -1,4 +1,4 @@
-p.exports = {
+_.exports = {
     kL: "container_I5zE-O",
     FG: "contentWrapper_I5zE-O",
     wx: "header_I5zE-O",

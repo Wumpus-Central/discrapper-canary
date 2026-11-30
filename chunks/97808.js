@@ -526,8 +526,8 @@ function b(e) {
             avatarCutoutY: Y,
             avatarCutoutWidth: K,
             avatarCutoutHeight: $,
-            avatarCutoutRadius: X,
-            fill: z,
+            avatarCutoutRadius: z,
+            fill: X,
             ...q
         } = (0, c.z)({ config: T, from: H, to: j }, S() ? "animate-always" : "animate-never"),
         Q = (0, p.FT)(C),
@@ -564,7 +564,7 @@ function b(e) {
                     height: Q,
                     children: [
                         (0, i.jsx)("circle", { cx: Q / 2, cy: Q / 2, r: Q / 2, fill: "white" }),
-                        (0, i.jsx)(l.animated.rect, { color: "black", x: W, y: Y, width: K, height: $, rx: X, ry: X }),
+                        (0, i.jsx)(l.animated.rect, { color: "black", x: W, y: Y, width: K, height: $, rx: z, ry: z }),
                     ],
                 }),
                 (0, i.jsx)("foreignObject", {
@@ -605,7 +605,7 @@ function b(e) {
                                 className: P ? g.Oi : void 0,
                                 children: [
                                     (0, _.pF)(q, J.status, V),
-                                    (0, i.jsx)(l.animated.rect, { fill: z, width: Z, height: ee, mask: `url(#${V})` }),
+                                    (0, i.jsx)(l.animated.rect, { fill: X, width: Z, height: ee, mask: `url(#${V})` }),
                                     (0, i.jsx)(u.C, {
                                         ref: A,
                                         location: "Avatar",

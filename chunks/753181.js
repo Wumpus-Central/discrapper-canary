@@ -782,8 +782,8 @@ class W extends A.A {
 var Y = n(834757),
     K = n(254057),
     $ = n(723702),
-    X = n(290863),
-    z = n(55010);
+    z = n(290863),
+    X = n(55010);
 let q = {},
     Q = {},
     J = {},
@@ -895,7 +895,7 @@ let el = new es(
               RTC_CONNECTION_REMOTE_VIDEO_SINK_WANTS: function (e) {
                   let { context: t, wants: n, userId: i, guildId: r, channelId: a } = e,
                       s = (0, x._z)({
-                          streamType: null == r ? z.U4.CALL : z.U4.GUILD,
+                          streamType: null == r ? X.U4.CALL : X.U4.GUILD,
                           guildId: r,
                           channelId: a,
                           ownerId: i,
@@ -973,7 +973,7 @@ let el = new es(
                       o = ei[t],
                       d = (0, x.Iy)(t);
                   if (null == o && null != n) {
-                      (null == J[t] && (Q[t] = null), null == Q[t] && null == Z[t] && (Q[t] = (0, Y.Ee)(d, X.A)));
+                      (null == J[t] && (Q[t] = null), null == Q[t] && null == Z[t] && (Q[t] = (0, Y.Ee)(d, z.A)));
                       let e = new j({
                           streamRegion: s,
                           streamApplication: Q[t],

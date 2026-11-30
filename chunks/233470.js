@@ -151,21 +151,21 @@ let j = new i.A(3e4, 3e5),
     Y = new Set(),
     K = new Set(),
     $ = new Set(),
-    X = !1,
-    z = null;
+    z = !1,
+    X = null;
 function q(e) {
     return K.has(e) && null == O.Ay.getProject(e);
 }
 function Q(e) {
-    return Y.has(e) && z !== e;
+    return Y.has(e) && X !== e;
 }
 function J(e) {
     for (let t of ((null != W && V(W)) || ((W = B()), Y.clear(), K.clear(), $.clear(), j.cancel()), e))
-        (Y.has(t) && !K.has(t) && z !== t && null == O.Ay.getProject(t) && Y.delete(t), Y.has(t) || $.add(t));
-    X ||
+        (Y.has(t) && !K.has(t) && X !== t && null == O.Ay.getProject(t) && Y.delete(t), Y.has(t) || $.add(t));
+    z ||
         j.pending ||
         (async function e() {
-            X = !0;
+            z = !0;
             let t = [];
             for (let e of $)
                 ($.delete(e),
@@ -175,25 +175,25 @@ function J(e) {
                             (await (async function (e) {
                                 let t,
                                     n = B();
-                                z = e;
+                                X = e;
                                 try {
                                     (await er(e, void 0, n), (t = 200));
                                 } catch (e) {
                                     t = (0, I.$k)(e);
                                 }
                                 return (
-                                    (z = null),
+                                    (X = null),
                                     200 !== t &&
                                         !!V(n) &&
                                         (403 === t || 404 === t ? (K.add(e), H(e), !1) : (Y.delete(e), !0))
                                 );
                             })(e)) &&
                             t.push(e)));
-            ((X = !1), 0 === t.length)
+            ((z = !1), 0 === t.length)
                 ? j.succeed()
                 : j.fail(() => {
                       for (let e of t) $.add(e);
-                      X || e();
+                      z || e();
                   });
         })();
 }

@@ -232,13 +232,13 @@ let $ = (0, B.mj)({
         defaultConfig: { enabled: !1 },
         variations: { 1: { enabled: !0 } },
     }),
-    X = (0, B.mj)({
+    z = (0, B.mj)({
         kind: "user",
         name: "2026-09-linux-gpu-decode",
         defaultConfig: { mode: "all" },
         variations: { 0: { mode: "all" }, 1: { mode: "disable_nvidia" }, 2: { mode: "disable_all" } },
     });
-var z = n(624694),
+var X = n(624694),
     q = n(731854);
 let Q = (0, B.mj)({
         name: "2026-02-process-boost-on-voice",
@@ -840,8 +840,8 @@ var eU = n(446685),
     eY = n(723702),
     eK = n(448645),
     e$ = n(856383),
-    eX = n(998218),
-    ez = n(77729),
+    ez = n(998218),
+    eX = n(77729),
     eq = n(435558),
     eQ = n.n(eq);
 let eJ = [];
@@ -929,8 +929,8 @@ let e5 = (0, B.mj)({
     variations: { 1: { enabled: !0 } },
 });
 var e7 = n(111162),
-    e4 = n(927813);
-function e8() {}
+    e8 = n(927813);
+function e4() {}
 var e9 =
     (((l = {})[(l.AUTHENTICATION_FAILED = 4004)] = "AUTHENTICATION_FAILED"),
     (l[(l.INVALID_SESSION = 4006)] = "INVALID_SESSION"),
@@ -944,9 +944,9 @@ var e9 =
     (l[(l.DAVE_DOWNGRADE_REFUSED = 4804)] = "DAVE_DOWNGRADE_REFUSED"),
     (l[(l.DAVE_INVALID_MESSAGE = 4805)] = "DAVE_INVALID_MESSAGE"),
     l);
-let te = 20 * e4.A.Millis.SECOND,
-    tt = +e4.A.Millis.MINUTE,
-    tn = 5 * e4.A.Millis.SECOND;
+let te = 20 * e8.A.Millis.SECOND,
+    tt = +e8.A.Millis.MINUTE,
+    tn = 5 * e8.A.Millis.SECOND;
 function ti(e) {
     return e.map((e) => ({
         name: e.name,
@@ -1386,7 +1386,7 @@ class tl extends N.A {
         (this.stopHeartbeater(), this.clearHelloTimeout());
         let t = this.webSocket;
         ((this.webSocket = null),
-            null != t && ((t.onopen = e8), (t.onmessage = e8), (t.onerror = e8), (t.onclose = e8), e?.(t)),
+            null != t && ((t.onopen = e4), (t.onmessage = e4), (t.onerror = e4), (t.onclose = e4), e?.(t)),
             this.backoff.cancel());
     }
     cleanupState() {
@@ -1599,8 +1599,8 @@ var to = n(4511),
     t_ = n(590087);
 let tE = { any: 100 },
     tA = { any: 0 },
-    tf = 30 * e4.A.Millis.SECOND,
-    th = 120 * e4.A.Millis.SECOND,
+    tf = 30 * e8.A.Millis.SECOND,
+    th = 120 * e8.A.Millis.SECOND,
     tI = -1 !== (0, tc.EL)();
 var tp = (((d = {}).UserSSRCUpdate = "user-ssrc-update"), (d.Update = "update"), d);
 function tm(e) {
@@ -2460,7 +2460,7 @@ class tM extends N.A {
                 qualityFrameDrops: K,
                 qualitySizeMismatches: $,
             } = e.aggregatedProperties,
-            X = (k ?? 0) - (e.cryptorFailureBeforeSuccessCount ?? 0);
+            z = (k ?? 0) - (e.cryptorFailureBeforeSuccessCount ?? 0);
         return (
             e instanceof tb.ET
                 ? ((u.sender_freeze_count = b),
@@ -2503,7 +2503,7 @@ class tM extends N.A {
                 cryptor_attempts: B,
                 cryptor_missing_key_count: V,
                 cryptor_invalid_nonce_count: H,
-                cryptor_failure_after_success_count: X,
+                cryptor_failure_after_success_count: z,
                 encoder_quality_decode_errors: j,
                 encoder_quality_decoder_reboots: W,
                 encoder_quality_score_errors: Y,
@@ -2966,10 +2966,10 @@ let tF = [
 function t$(e) {
     return Object.fromEntries(e.map((e) => [e, 0]));
 }
-function tX(e) {
+function tz(e) {
     return { baseline: t$(e), lastRaw: t$(e) };
 }
-function tz(e) {
+function tX(e) {
     return Object.fromEntries(e.map((e) => [e, { baseline: 0, lastRaw: 0 }]));
 }
 function tq(e) {
@@ -3046,9 +3046,9 @@ class t3 extends N.A {
             (this.periodicInboundStats = {}),
             (this.inputDeviceStats = {}),
             (this.outputDeviceStats = {}),
-            (this.outboundBaseline = tX(tF)),
-            (this.outboundLatencyBaseline = tz(tj)),
-            (this.transportBaseline = tz(["decryptionFailures", "routingFailures", ...tY])),
+            (this.outboundBaseline = tz(tF)),
+            (this.outboundLatencyBaseline = tX(tj)),
+            (this.transportBaseline = tX(["decryptionFailures", "routingFailures", ...tY])),
             (this.inboundBaselines = {}),
             (this.inboundLatencyBaselines = {}));
     }
@@ -3452,8 +3452,8 @@ class t3 extends N.A {
                 eQ().forEach(e, (e) => {
                     if ("audio" === e.type) {
                         let n = this.inboundStats[t],
-                            i = (this.inboundBaselines[t] ??= tX(tV)),
-                            r = (this.inboundLatencyBaselines[t] ??= tz(tW)),
+                            i = (this.inboundBaselines[t] ??= tz(tV)),
+                            r = (this.inboundLatencyBaselines[t] ??= tX(tW)),
                             a = i.lastRaw,
                             s = {
                                 packetsReceived: e.packetsReceived,
@@ -3542,8 +3542,8 @@ function t6(e, t) {
 }
 var t5 = n(753070),
     t7 = n(396574),
-    t4 = n(792996);
-let t8 = /^https/.test("https:") ? "wss:" : "ws:",
+    t8 = n(792996);
+let t4 = /^https/.test("https:") ? "wss:" : "ws:",
     t9 = null;
 function ne() {
     return new T.A(1e3, 1e4);
@@ -3812,7 +3812,7 @@ class ns extends N.A {
                 : (this._recordingEnabled = !1),
             eW.A.addOnlineCallback(this._handleNetworkOnline),
             eW.A.addOfflineCallback(this._handleNetworkOffline),
-            (0, eY.xl)() && (this.powerMonitorListener = ez.A.powerMonitor.on("resume", this._handlePowerResume)),
+            (0, eY.xl)() && (this.powerMonitorListener = eX.A.powerMonitor.on("resume", this._handlePowerResume)),
             (this._supportedBandwidthEstimationExperiments = []),
             (this._bandwidthEstimationExperiment = null),
             em.Ay.getMediaEngine().getSupportedBandwidthEstimationExperiments((e) => {
@@ -3838,10 +3838,10 @@ class ns extends N.A {
     set endpoint(e) {
         if ((this.recordEvent({ c: 6, e: null != e }), null == e)) ((this._endpoint = null), (this.hostname = null));
         else {
-            e = `${t8}//${e}`;
-            let { hostname: t, port: n } = eX.A.toURLSafe(e) ?? {},
+            e = `${t4}//${e}`;
+            let { hostname: t, port: n } = ez.A.toURLSafe(e) ?? {},
                 i = null != n ? parseInt(n) : 0 / 0;
-            (null != t && (80 === i || 443 === i) && (e = `${t8}//${t}`),
+            (null != t && (80 === i || 443 === i) && (e = `${t4}//${t}`),
                 (this._endpoint = e + "/"),
                 (this.hostname = t));
         }
@@ -4219,7 +4219,7 @@ class ns extends N.A {
                 t.push(eP),
             (0, eY.j9)())
         ) {
-            let { mode: e } = X.getConfig({ location: "_chooseExperiments" });
+            let { mode: e } = z.getConfig({ location: "_chooseExperiments" });
             ("disable_all" === e || ("disable_nvidia" === e && em.Ay.getHasNvidiaGpu())) &&
                 t.push("disable_electron_decode");
         }
@@ -4524,7 +4524,7 @@ class ns extends N.A {
             l = eF.A.shouldIncludePreferredRegion() ? eF.A.getPreferredRegion() : null,
             o = em.Ay.getSettings(),
             d = ew.A.getChannel(this.channelId),
-            c = z.A.getConnectionStats(this.getMediaEngineConnectionId())?.stats.rtp.outbound.find(
+            c = X.A.getConnectionStats(this.getMediaEngineConnectionId())?.stats.rtp.outbound.find(
                 (e) => "audio" === e.type,
             )?.sampleRateMismatchPercent,
             u = this._connection?.getNumFastUdpReconnects(),
@@ -5830,7 +5830,7 @@ class ns extends N.A {
                 eventLog: na(),
             }),
             e.includes("GetPersistedKeyPair")
-                ? L.A.show({ title: t4.intl.string(t4.t.fJUioH), body: t4.intl.string(t4.t.CQLWvo) })
+                ? L.A.show({ title: t8.intl.string(t8.t.fJUioH), body: t8.intl.string(t8.t.CQLWvo) })
                 : this._alertMLSFailureDebouced(e, t));
     }
     _trackMLSFailures(e) {

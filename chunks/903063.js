@@ -132,7 +132,7 @@ function K() {
 function $() {
     return K().active;
 }
-function X() {
+function z() {
     ($()
         ? (function () {
               if (null != w) return;
@@ -156,7 +156,7 @@ function X() {
         : W(),
         c.A.getSocket()?.handleActiveStateChange(K()));
 }
-function z(e) {
+function X(e) {
     return null == e
         ? null
         : 1 !== e.version
@@ -169,24 +169,24 @@ async function q() {
 }
 function Q() {
     let e = _.default.getToken();
-    (j !== e && ((j = e), s.w.remove(P), (F = { state: "loaded", session: null }), W(), (k = 0)), X());
+    (j !== e && ((j = e), s.w.remove(P), (F = { state: "loaded", session: null }), W(), (k = 0)), z());
 }
 function J() {
     let e = A.A.getState();
-    B !== e && ((B = e), X());
+    B !== e && ((B = e), z());
 }
 function Z(e) {
     let { focused: t } = e;
-    V !== t && ((V = t), X());
+    V !== t && ((V = t), z());
 }
 function ee() {
     let e = O();
-    H !== e && ((H = e), X());
+    H !== e && ((H = e), z());
 }
 function et(e) {
     let { state: t } = e,
         n = t === D.g6G.ACTIVE;
-    V !== n && ((V = n), X());
+    V !== n && ((V = n), z());
 }
 function en() {
     ((B = A.A.getState()), (V = (0, S.R)()), (H = O()), Q());
@@ -199,7 +199,7 @@ function ei() {
         l.h.subscribe("APP_STATE_UPDATE", et),
         l.h.subscribe("CONNECTION_OPEN", q),
         (0, N.JK)().listen(ee),
-        X(),
+        z(),
         null == G &&
             (G = {
                 id: setInterval(() => {
@@ -217,7 +217,7 @@ async function er() {
         t = null,
         n = "loaded" === F.state ? F.session?.uuid : null;
     try {
-        t = "uninitialized" === F.state ? z(await s.w.getAfterRefresh(P)) : F.session;
+        t = "uninitialized" === F.state ? X(await s.w.getAfterRefresh(P)) : F.session;
     } catch (e) {
         I.A.captureException(e);
     }
@@ -245,6 +245,6 @@ async function er() {
     );
 }
 function ea() {
-    let e = "uninitialized" === F.state ? z(s.w.get(P)) : F.session;
+    let e = "uninitialized" === F.state ? X(s.w.get(P)) : F.session;
     return null == e || (0, R.aE)(e) ? null : e;
 }

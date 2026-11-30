@@ -78,11 +78,11 @@ function $(e, t, n) {
         L.has(e.id) || L.set(e.id, (null != t ? R.get(t) : null) ?? O),
         null == t || (n(t), t.hasClips && (null == M || M.startedAt <= t.startedAt) && (M = t)));
 }
-function X(e) {
+function z(e) {
     return (null != e.processGame ? [e.id, e.processGame.id] : [e.id]).filter((t) => null != t || null == e.id);
 }
-function z(e) {
-    return Math.max(0, ...X(e).map((e) => y.get(e) ?? 0));
+function X(e) {
+    return Math.max(0, ...z(e).map((e) => y.get(e) ?? 0));
 }
 function q(e, t) {
     let n = !1;
@@ -283,7 +283,7 @@ class J extends r.Ay.DeviceSettingsStore {
         if (null == t || t.dismissed) return P;
         let n = b.get(t.game.pid);
         if (n?.revision === O) return n.clipIds;
-        let i = X(t.game),
+        let i = z(t.game),
             r = Object.values(m)
                 .filter((e) => i.includes(e.applicationId) && (L.get(e.id) ?? 0) > t.after)
                 .map((e) => e.id);
@@ -361,7 +361,7 @@ let Z = new J(a.h, {
             for (let e of (D.set(t.pid, {
                 ...D.get(t.pid),
                 dismissed: !1,
-                after: D.get(t.pid)?.after ?? z(t),
+                after: D.get(t.pid)?.after ?? X(t),
                 game: t,
             }),
             b.delete(t.pid),
@@ -528,11 +528,11 @@ let Z = new J(a.h, {
             let i = v;
             for (let [e, n] of ((v = new Map()), D))
                 if (!t.some((t) => t.pid === e)) {
-                    for (let e of X(n.game)) y.set(e, ++O);
+                    for (let e of z(n.game)) y.set(e, ++O);
                     (v.set(e, n), D.delete(e));
                 }
             for (let e of t) {
-                let t = D.get(e.pid) ?? i.get(e.pid) ?? { after: z(e), game: e };
+                let t = D.get(e.pid) ?? i.get(e.pid) ?? { after: X(e), game: e };
                 ((t.game = e), D.set(e.pid, t));
             }
             n.length > 0 && (Y.clipsEducationState.numberOfGamesLaunchedSinceDismissal += 1);

@@ -298,9 +298,9 @@ class W extends T.A {
 var Y = n(341923),
     K = n(775363),
     $ = n(489496),
-    X = n(424739);
+    z = n(424739);
 n(325392);
-var z = n(160759),
+var X = n(160759),
     q = n(564973),
     Q = n(409067),
     J = n(923566),
@@ -368,7 +368,7 @@ let ea = new (class extends W {
         let i = n.map((e) => e.id).find((e) => null != e);
         null == i ||
             (!(0, m.qj)(y.default.getCurrentUser()) &&
-                (0, X.o)("autoclips_ea:post_session_nitro_offer") &&
+                (0, z.o)("autoclips_ea:post_session_nitro_offer") &&
                 (0, J.OT)(i));
     }
     shouldUseClipsInUseNotice() {
@@ -384,7 +384,7 @@ let ea = new (class extends W {
             !(0, m.ri)(h.Ay))
         )
             return;
-        (0, z.mj)();
+        (0, X.mj)();
         let t = h.Ay.getMediaEngine(),
             n = () => {
                 let n = v.Ay.getSettings(),
@@ -402,7 +402,7 @@ let ea = new (class extends W {
                         this.fireClipsInitEvent();
                 }
             };
-        (0, F.T)() ? ((0, z.t_)() ? n() : (0, z.so)().then(n)) : n();
+        (0, F.T)() ? ((0, X.t_)() ? n() : (0, X.so)().then(n)) : n();
     }
     handleClipsInitOnToggleDetection(e) {
         let t = d.Ay.getVisibleGame();
@@ -441,9 +441,9 @@ let ea = new (class extends W {
             return;
         let t = d.Ay.getVisibleGame();
         if (t?.pid == null || t?.windowHandle == null || null == t.name || "" === t.name) return;
-        if (!(0, z.t_)())
-            return void (0, z.so)().then(() => {
-                (0, z.t_)() && this.fireClipsInitEvent(e);
+        if (!(0, X.t_)())
+            return void (0, X.so)().then(() => {
+                (0, X.t_)() && this.fireClipsInitEvent(e);
             });
         let n = v.Ay.getSettings();
         a.h.dispatch({

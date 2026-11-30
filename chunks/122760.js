@@ -56,7 +56,7 @@ function $(e, t) {
                 D.o.DESKTOP.has(n.eventName) &&
                 (n.heartbeat?.lastBeatAt != null ? I.add(e) : n.heartbeat?.lastBeatAt == null && I.delete(e));
 }
-function X(e, t) {
+function z(e, t) {
     let n = (l = new Map(l)).get(e);
     if (null != n) {
         let i = { ...n, ...t };
@@ -66,7 +66,7 @@ function X(e, t) {
         }
     }
 }
-function z(e, t) {
+function X(e, t) {
     let n = new Map(p);
     (n.set(e, t), (p = n));
 }
@@ -314,7 +314,7 @@ let er = new ei(P.h, {
                 if ((c.set(e, { fetchedAt: i, ttlMillis: o, shouldDeliver: null != n }), null != n)) {
                     let t = l.get(e),
                         i = (0, B.rO)(n);
-                    null != t ? X(e, i) : ((l = new Map(l)).set(e, i), (C = new Map(C)).set(e, (0, F.Ic)(i)));
+                    null != t ? z(e, i) : ((l = new Map(l)).set(e, i), (C = new Map(C)).set(e, (0, F.Ic)(i)));
                 }
             N.set(n, { earnedDecisionByQuestId: c });
         },
@@ -339,7 +339,7 @@ let er = new ei(P.h, {
         },
         QUESTS_SEND_HEARTBEAT_SUCCESS: function (e) {
             let { questId: t, streamKey: n, userStatus: i } = e;
-            (I.add(t), X(t, { userStatus: i }), null != n && q(n));
+            (I.add(t), z(t, { userStatus: i }), null != n && q(n));
         },
         QUESTS_SEND_HEARTBEAT_FAILURE: function (e) {
             let { questId: t, streamKey: n } = e;
@@ -354,7 +354,7 @@ let er = new ei(P.h, {
         },
         QUESTS_ENROLL_SUCCESS: function (e) {
             let { enrolledQuestUserStatus: t } = e;
-            (X(t.questId, { userStatus: t }), Q(t.questId));
+            (z(t.questId, { userStatus: t }), Q(t.questId));
         },
         QUESTS_ENROLL_FAILURE: function (e) {
             let { questId: t } = e;
@@ -372,11 +372,11 @@ let er = new ei(P.h, {
                 a = new Set(E);
             (a.delete(i),
                 (E = a),
-                z(i, r),
+                X(i, r),
                 (t = l.get(i)),
                 null != (n = t?.userStatus) &&
                     null == n.claimedAt &&
-                    X(i, { userStatus: { ...n, claimedAt: r.claimedAt } }));
+                    z(i, { userStatus: { ...n, claimedAt: r.claimedAt } }));
         },
         QUESTS_FETCH_REWARD_CODE_FAILURE: function (e) {
             let { questId: t } = e,
@@ -402,8 +402,8 @@ let er = new ei(P.h, {
                         n = t.items[0].tenantMetadata?.questRewards.reward;
                     return n?.tag !== b.l.REWARD_CODE ? null : n.rewardCode;
                 })({ entitlements: n });
-                (null != e && z(t, e),
-                    X(t, { userStatus: { ...s, claimedAt: n.claimedAt, claimedTier: e?.tier ?? null } }));
+                (null != e && X(t, e),
+                    z(t, { userStatus: { ...s, claimedAt: n.claimedAt, claimedTier: e?.tier ?? null } }));
             }
         },
         QUESTS_CLAIM_REWARD_FAILURE: function (e) {
@@ -422,7 +422,7 @@ let er = new ei(P.h, {
         },
         QUESTS_DISMISS_CONTENT_SUCCESS: function (e) {
             let { dismissedQuestUserStatus: t } = e;
-            (X(t.questId, { userStatus: t }), J(t.questId));
+            (z(t.questId, { userStatus: t }), J(t.questId));
         },
         QUESTS_DISMISS_CONTENT_FAILURE: function (e) {
             let { questId: t } = e;
@@ -452,7 +452,7 @@ let er = new ei(P.h, {
                 n = (0, k.L)({ location: V.rE.QUESTS_STORE });
             n.log(`Received user status update for ${t.quest_id}`, t);
             let i = (0, B.tp)(t);
-            X(t.quest_id, { userStatus: i });
+            z(t.quest_id, { userStatus: i });
             let r = l.get(t.quest_id);
             if (null != r) {
                 let e = (0, F.Ic)(r);
@@ -472,7 +472,7 @@ let er = new ei(P.h, {
         },
         QUESTS_PREVIEW_UPDATE_SUCCESS: function (e) {
             let { previewQuestUserStatus: t } = e;
-            (X(t.questId, { userStatus: t }),
+            (z(t.questId, { userStatus: t }),
                 null == t.claimedAt && (p = new Map(p)).delete(t.questId),
                 null == t.enrolledAt && ((S = new Map(S)).delete(t.questId), x.Ay.getState().resetQuest(t.questId)));
             let n = l.get(t.questId);

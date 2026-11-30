@@ -657,8 +657,8 @@ var e0 = n(554146),
     e2 = n(192308),
     e5 = n(28863),
     e3 = n(695366),
-    e6 = n(834730),
-    e8 = n(789645),
+    e8 = n(834730),
+    e6 = n(789645),
     e4 = n(565645),
     e7 = n(775602),
     e9 = n(826673),
@@ -716,13 +716,13 @@ function ts(e) {
                       color: "currentColor",
                       className: tr.QW,
                   }),
-                  (0, l.jsx)(e6.E, { variant: "body-sm/medium", color: "text-default", className: tr.L5, children: p }),
+                  (0, l.jsx)(e8.E, { variant: "body-sm/medium", color: "text-default", className: tr.L5, children: p }),
                   (0, l.jsx)(b.D, {
                       className: tr.b,
                       onClick: function () {
                           return (0, e9.Dr)(e0.M.SOUNDBOARD_KEYBIND_TIP);
                       },
-                      children: (0, l.jsx)(e8.XSmallIcon, { size: "xs", color: "currentColor" }),
+                      children: (0, l.jsx)(e6.XSmallIcon, { size: "xs", color: "currentColor" }),
                   }),
               ],
           });
@@ -775,7 +775,7 @@ function tp(e) {
                 onClick: () => (null != i ? i() : th(t.id)),
                 children: [
                     (0, l.jsx)(tc.PlusSmallIcon, { size: "sm", color: "currentColor" }),
-                    (0, l.jsx)(e6.E, {
+                    (0, l.jsx)(e8.E, {
                         variant: "body-xs/semibold",
                         color: a ? "currentColor" : "text-muted",
                         children: eG.intl.string(eG.t["8Fu/S7"]),
@@ -1300,7 +1300,7 @@ function tI(e) {
             },
             [eK, p, W, t, f, e5, r, eZ, eQ, G, j, S, ez, v, eD, Z],
         ),
-        e6 = i.useCallback(
+        e8 = i.useCallback(
             (e, t) => {
                 if (e <= 0 || !p) return !1;
                 let n = eK[e],
@@ -1311,14 +1311,14 @@ function tI(e) {
             },
             [eK, p, W],
         ),
-        e8 = i.useCallback(() => {
+        e6 = i.useCallback(() => {
             null != g.A.getSoundById("3") && e1();
         }, [e1]),
         e4 = i.useCallback(() => {
             let e = (0, F.Dd)(ek.PremiumTypes.TIER_2);
-            return eG.intl.format(eG.t["tw/SSq"], { nitroTierName: e, onClick: e8 });
-        }, [e8]),
-        e7 = i.useCallback((e) => (e6(e, t) ? 65 : 32), [t, e6]),
+            return eG.intl.format(eG.t["tw/SSq"], { nitroTierName: e, onClick: e6 });
+        }, [e6]),
+        e7 = i.useCallback((e) => (e8(e, t) ? 65 : 32), [t, e8]),
         e9 = i.useCallback(
             (e) => {
                 let t = e === eK.length - 1;
@@ -1331,7 +1331,7 @@ function tI(e) {
             (e, n) => {
                 let i = `${e.key}`,
                     r = p && eY(e.categoryInfo, W, t),
-                    s = e6(n, t),
+                    s = e8(n, t),
                     a = eJ.has(i),
                     { categoryInfo: o } = e,
                     u = o.type === ed.Cx.GUILD && eo.has(o.guild.id) ? o.guild.id : null;
@@ -1359,7 +1359,7 @@ function tI(e) {
                     `header-${i}`,
                 );
             },
-            [eJ, e0, t, e6, p, W, ez, eo, eD, et],
+            [eJ, e0, t, e8, p, W, ez, eo, eD, et],
         ),
         tn = i.useCallback(
             (e, t) => {

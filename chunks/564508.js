@@ -52,10 +52,10 @@ function $(e) {
             skipExtensionCheck: t,
             analyticsLocations: a,
             messageId: $,
-            channelId: X,
+            channelId: z,
         } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : K,
-        z = (0, h.br)(e);
-    if (null != z && (z.type === f.I.INVITE || z.type === f.I.EMBEDDED_ACTIVITY_INVITE))
+        X = (0, h.br)(e);
+    if (null != X && (X.type === f.I.INVITE || X.type === f.I.EMBEDDED_ACTIVITY_INVITE))
         return (e) => (
             e?.preventDefault(),
             !(async function (e, t) {
@@ -80,20 +80,20 @@ function $(e) {
                     d = r.roles.some((e) => !n.has(e.id));
                 }
                 l && !d ? o.Ay.transitionToInvite(r, { forceTransition: !0 }) : await Y(r, n, i);
-            })(z, $),
+            })(X, $),
             !0
         );
     if (
-        null != z &&
-        (z.type === f.I.APP_DIRECTORY_PROFILE ||
-            z.type === f.I.APP_DIRECTORY_STOREFRONT ||
-            z.type === f.I.APP_DIRECTORY_STOREFRONT_SKU)
+        null != X &&
+        (X.type === f.I.APP_DIRECTORY_PROFILE ||
+            X.type === f.I.APP_DIRECTORY_STOREFRONT ||
+            X.type === f.I.APP_DIRECTORY_STOREFRONT_SKU)
     )
         return (t) => {
             t?.preventDefault();
-            let { code: r } = z,
+            let { code: r } = X,
                 { applicationId: a, skuId: s } =
-                    z.type === f.I.APP_DIRECTORY_PROFILE || z.type === f.I.APP_DIRECTORY_STOREFRONT
+                    X.type === f.I.APP_DIRECTORY_PROFILE || X.type === f.I.APP_DIRECTORY_STOREFRONT
                         ? { applicationId: r, skuId: void 0 }
                         : ((0, u.u)(r) ?? { applicationId: void 0, skuId: void 0 }),
                 l = F.A.getGuildId() ?? void 0;
@@ -115,17 +115,17 @@ function $(e) {
                               t({
                                   tab: i.APPS,
                                   applicationId: a,
-                                  section: (0, S.A)(r, z.type === f.I.APP_DIRECTORY_PROFILE ? r.ABOUT : r.STORE),
+                                  section: (0, S.A)(r, X.type === f.I.APP_DIRECTORY_PROFILE ? r.ABOUT : r.STORE),
                                   skuId: s,
                               });
                           })),
                 !0
             );
         };
-    if (null != z && z.type === f.I.ACTIVITY_BOOKMARK)
+    if (null != X && X.type === f.I.ACTIVITY_BOOKMARK)
         return (e) => {
             e?.preventDefault();
-            let { code: t, url: n } = z,
+            let { code: t, url: n } = X,
                 i = _.A.getApplication(t),
                 r = new URL(n),
                 l = r.searchParams.get("referrer_id") ?? void 0,
@@ -150,10 +150,10 @@ function $(e) {
                 !0)
             );
         };
-    if (null != z && z.type === f.I.GUILD_PRODUCT)
+    if (null != X && X.type === f.I.GUILD_PRODUCT)
         return (e) => {
             e?.preventDefault();
-            let [t, i] = z.code.split("-");
+            let [t, i] = X.code.split("-");
             return (
                 Promise.all([n.e(521574), n.e(749607)])
                     .then(n.bind(n, 811546))
@@ -164,9 +164,9 @@ function $(e) {
                 !0
             );
         };
-    if (null != z && z.type === f.I.SOCIAL_LAYER_STOREFRONT)
+    if (null != X && X.type === f.I.SOCIAL_LAYER_STOREFRONT)
         return (e) => {
-            let t = (0, b.rg)(z.code);
+            let t = (0, b.rg)(X.code);
             if (null == t) return !1;
             let i = t.scopeId;
             if (t.skuIds.length > 1)
@@ -194,9 +194,9 @@ function $(e) {
                 !0
             );
         };
-    if (null != z && z.type === f.I.SOCIAL_LAYER_STOREFRONT_APP)
+    if (null != X && X.type === f.I.SOCIAL_LAYER_STOREFRONT_APP)
         return (e) => {
-            let t = (0, b.rg)(z.code);
+            let t = (0, b.rg)(X.code);
             if (null == t) return !1;
             let i = t.scopeId;
             if (t.skuIds.length > 1)
@@ -226,22 +226,22 @@ function $(e) {
                     !0
                 );
         };
-    if (null != z && z.type === f.I.QUESTS_EMBED && (0, R.s)())
+    if (null != X && X.type === f.I.QUESTS_EMBED && (0, R.s)())
         return (e) => {
             e?.preventDefault();
-            let { search: t } = H.A.toURLSafe(z.url) ?? {};
+            let { search: t } = H.A.toURLSafe(X.url) ?? {};
             if (null != t) {
                 let e = new URLSearchParams(t);
                 (e.get("sort"), e.get("filter"));
             }
-            return ((0, L.m)({ fromContent: r.u.QUEST_SHARE_LINK, questId: z.code }), !0);
+            return ((0, L.m)({ fromContent: r.u.QUEST_SHARE_LINK, questId: X.code }), !0);
         };
-    if (null != z && z.type === f.I.GAME_PROFILE)
+    if (null != X && X.type === f.I.GAME_PROFILE)
         return (e) => {
             e?.preventDefault();
             let { GameProfileSources: t } = n(409626),
-                i = z.code,
-                r = null != X && null != $ ? x.A.getMessage(X, $)?.author.id : void 0;
+                i = X.code,
+                r = null != z && null != $ ? x.A.getMessage(z, $)?.author.id : void 0;
             return (
                 Promise.resolve()
                     .then(n.bind(n, 60465))
@@ -257,7 +257,7 @@ function $(e) {
                 !0
             );
         };
-    if (null != z && z.type === f.I.CONJURE_PROJECT)
+    if (null != X && X.type === f.I.CONJURE_PROJECT)
         return (e) => (
             e?.preventDefault(),
             !(async function (e, t) {
@@ -266,10 +266,10 @@ function $(e) {
                     i(e.code, t, (0, I.iW)(e.url));
                 }
             })(
-                z,
-                null == X
+                X,
+                null == z
                     ? { guildId: null, channelId: null }
-                    : { guildId: p.A.getChannel(X)?.guild_id ?? null, channelId: X },
+                    : { guildId: p.A.getChannel(z)?.guild_id ?? null, channelId: z },
             ),
             !0
         );
@@ -332,8 +332,8 @@ function $(e) {
         if (null != r)
             return (e) => (
                 e?.preventDefault(),
-                null != z &&
-                    z.type === f.I.APP_OAUTH2_LINK &&
+                null != X &&
+                    X.type === f.I.APP_OAUTH2_LINK &&
                     c.Ay.trackWithMetadata(W.HAw.APP_OAUTH2_LINK_EMBED_URL_CLICKED, { application_id: r.clientId }),
                 i(r),
                 !0

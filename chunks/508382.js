@@ -93,9 +93,9 @@ function A(e) {
     r.useLayoutEffect(() => {
         null != T ? H.setPositionReference({ getBoundingClientRect: () => T }) : null != g && H.setReference(g);
     }, [H, T, g]);
-    let X = (0, s.s9)($, { escapeKey: A }),
-        z = (0, s.Mk)($, { restMs: x, delay: { open: x, close: 0 }, enabled: "hover" === G, handleClose: (0, s.iB)() }),
-        { getReferenceProps: q, getFloatingProps: Q } = (0, s.bv)([X, z]),
+    let z = (0, s.s9)($, { escapeKey: A }),
+        X = (0, s.Mk)($, { restMs: x, delay: { open: x, close: 0 }, enabled: "hover" === G, handleClose: (0, s.iB)() }),
+        { getReferenceProps: q, getFloatingProps: Q } = (0, s.bv)([z, X]),
         J = Y.hide?.referenceHidden ? "hidden" : "visible",
         Z = D ? c.sM : r.Fragment,
         ee = r.useMemo(() => ({ focus: n }), [n]);

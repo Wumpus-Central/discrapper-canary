@@ -56,8 +56,8 @@ function g(e, t, n, a) {
                 customTheme: Y = !1,
                 chunkSize: K,
                 style: $,
-                innerId: X,
-                innerRole: z,
+                innerId: z,
+                innerRole: X,
                 innerAriaLabel: q,
                 innerAriaMultiselectable: Q,
                 innerAriaOrientation: J,
@@ -295,8 +295,8 @@ function g(e, t, n, a) {
                     r.useMemo(
                         () =>
                             (0, i.jsx)(ee, {
-                                id: X,
-                                role: z,
+                                id: z,
+                                role: X,
                                 "aria-label": q,
                                 "aria-multiselectable": Q,
                                 "aria-orientation": J,
@@ -366,7 +366,7 @@ function g(e, t, n, a) {
                                     }),
                                 }),
                             }),
-                        [ee, X, z, q, Q, J, e_, Z, eE, x, k, M, U, w, F, eu, et],
+                        [ee, z, X, q, Q, J, e_, Z, eE, x, k, M, U, w, F, eu, et],
                     ),
                     r.useMemo(
                         () =>

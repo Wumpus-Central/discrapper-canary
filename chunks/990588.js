@@ -1,4 +1,4 @@
-n.d(t, { A: () => z });
+n.d(t, { A: () => X });
 var i = n(535558),
     r = n(439372),
     a = n(91242),
@@ -275,7 +275,7 @@ function K() {
 function $() {
     for (let e of F.values()) V(e);
 }
-class X extends r.A {
+class z extends r.A {
     actions = { EMBEDDED_APP_SHIM_PIPE_OPEN: W };
     stores = new Map().set(a.A, $);
     _unsubscribeKeybinds = null;
@@ -291,4 +291,4 @@ class X extends r.A {
         F.clear();
     }
 }
-let z = new X();
+let X = new z();

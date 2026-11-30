@@ -42,8 +42,8 @@ let v = A.A.get(b.fg2.SPOTIFY),
     Y = new u.Ep(),
     K = {},
     $ = {},
-    X = {},
-    z = !1,
+    z = {},
+    X = !1,
     q = null;
 function Q() {
     for (let e in K) {
@@ -167,8 +167,8 @@ function en(e, t) {
 function ei(e) {
     if (!(e in K)) return;
     (K[e].disconnect(), delete K[e]);
-    let t = X[e];
-    (null != t && null != i && t.track.id === i.track.id && (i = null), delete X[e], B.info(`Removed account: ${e}`));
+    let t = z[e];
+    (null != t && null != i && t.track.id === i.track.id && (i = null), delete z[e], B.info(`Removed account: ${e}`));
 }
 function er(e, t) {
     for (let n of $[e]) n.is_active = n.id === t;
@@ -182,7 +182,7 @@ function ea(e, t, n) {
     let c = null != d && null != d.start ? d.start : Date.now(),
         u = Math.max(0, Date.now() - c),
         _ = !1,
-        E = X[a.accountId];
+        E = z[a.accountId];
     null != E && !1 === E.repeat && (_ = null);
     let A = (0, D.NJ)(t.metadata?.type ?? D.M0.TRACK);
     if (null == A) return;
@@ -202,7 +202,7 @@ function es() {
     let t = Q();
     if (null == t) return;
     let { socket: n } = t,
-        i = X[n.accountId];
+        i = z[n.accountId];
     null != i && i.track.id === e && (0, y.v7)(n.accountId, n.accessToken);
 }
 function el() {
@@ -233,7 +233,7 @@ function eo() {
     let e = Q();
     if (null == e) return;
     let { socket: t } = e;
-    ((z = !0),
+    ((X = !0),
         (0, y.v7)(t.accountId, t.accessToken),
         C.default.track(b.HAw.SPOTIFY_AUTO_PAUSED),
         B.info("Playback auto paused"));
@@ -382,7 +382,7 @@ class e_ extends d.Ay.Store {
         return r;
     }
     wasAutoPaused() {
-        return z;
+        return X;
     }
     getLastPlayedTrackId() {
         return a;
@@ -391,7 +391,7 @@ class e_ extends d.Ay.Store {
         return null != i ? i.track : null;
     }
     getPlayerState(e) {
-        return X[e];
+        return z[e];
     }
     shouldShowActivity() {
         return null != i && i.account.showActivity && !g.A.isIdle();
@@ -472,7 +472,7 @@ let eE = new e_(_.h, {
         o ? q?.start(U, eo) : ((u = null), q?.stop());
         let g = m.A.getAccount(s, b.fg2.SPOTIFY);
         if (null == g) return I;
-        let T = X[s],
+        let T = z[s],
             S =
                 null != u
                     ? {
@@ -487,11 +487,11 @@ let eE = new e_(_.h, {
                       }
                     : null,
             N = null != A && null != r && 0 === E && !o;
-        N || (X[s] = S);
+        N || (z[s] = S);
         let O = i;
         if (
             ((i = l()
-                .values(X)
+                .values(z)
                 .find((e) => null != e)),
             ed(p.default.getId()),
             null == u || N ? W.stop() : W.start(u.duration - E + G, () => J(g.id)),

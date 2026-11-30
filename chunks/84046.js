@@ -942,7 +942,7 @@ function eI(e) {
             },
             [g.id, ez],
         ),
-        e6 = i.useCallback(
+        e8 = i.useCallback(
             (e) =>
                 (function (e) {
                     let { attributes: t, children: n, leaf: i, text: r } = e;
@@ -980,7 +980,7 @@ function eI(e) {
                     onKeyUp: eZ,
                     decorate: e5,
                     renderExtraElement: e3,
-                    renderExtraLeaf: e6,
+                    renderExtraLeaf: e8,
                     "aria-owns": ek,
                     "aria-haspopup": eO,
                     "aria-expanded": e_,

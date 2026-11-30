@@ -280,12 +280,12 @@ let B = l.Ay.connectStores([S.A, d.Ay, y.A, O.A, L.Ay, R.A, A.A, N.Ay, h.A], (e)
         Y = H.find((e) => e.component === b.o1q.ACTIVITY),
         K = [W, Y, H.find((e) => e.component === b.o1q.FRAME)].filter(D.Vq),
         $ = N.Ay.callChatSidebarWidth,
-        X = L.Ay.getVoiceChannelId(),
-        z = L.Ay.getChannelId() === X,
-        q = null != X && A.A.getChatOpen(X),
+        z = L.Ay.getVoiceChannelId(),
+        X = L.Ay.getChannelId() === z,
+        q = null != z && A.A.getChatOpen(z),
         Q = g || C,
         J = Q && null != o && (0, c.q)(o.applicationId),
-        Z = !Q && null != t && z;
+        Z = !Q && null != t && X;
     return {
         selectedPIPWindow: t,
         pipWindows: 0 === K.length ? k : K,

@@ -157,7 +157,7 @@ function $(e) {
             null != e[t.member.userId] && (e[t.member.userId] = { ...e[t.member.userId], roles: t.member.roles });
         }
 }
-function X(e) {
+function z(e) {
     let {
             guildId: t,
             user: n,
@@ -200,7 +200,7 @@ function X(e) {
     })),
         k(t, I[n.id]));
 }
-function z(e, t) {
+function X(e, t) {
     let n = L[e];
     if (null == n) return !1;
     let i = C.A.getGuild(e);
@@ -529,8 +529,8 @@ let ed = new eo(l.h, {
         let { guild: t } = e;
         (delete L[t.id], delete y[t.id], F(t.id));
     },
-    GUILD_MEMBER_ADD: X,
-    GUILD_MEMBER_UPDATE: X,
+    GUILD_MEMBER_ADD: z,
+    GUILD_MEMBER_UPDATE: z,
     GUILD_MEMBER_UPDATE_LOCAL: function (e) {
         let { guildId: t, roles: n, addedRoleIds: i, removedRoleIds: a, flags: s } = e,
             l = T.default.getId(),
@@ -564,7 +564,7 @@ let ed = new eo(l.h, {
     },
     GUILD_MEMBERS_CHUNK_BATCH: function (e) {
         let t = !1;
-        for (let n of e.chunks) t = z(n.guildId, n.members) || t;
+        for (let n of e.chunks) t = X(n.guildId, n.members) || t;
         return t;
     },
     GUILD_MEMBER_REMOVE: function (e) {
@@ -577,19 +577,19 @@ let ed = new eo(l.h, {
     },
     THREAD_MEMBER_LIST_UPDATE: function (e) {
         let { guildId: t, members: n } = e;
-        return z(t, n.map((e) => e.member).filter(p.Vq));
+        return X(t, n.map((e) => e.member).filter(p.Vq));
     },
     THREAD_MEMBERS_UPDATE: function (e) {
         let { guildId: t, addedMembers: n } = e;
-        return null != n && z(t, n.map((e) => e.member).filter(p.Vq));
+        return null != n && X(t, n.map((e) => e.member).filter(p.Vq));
     },
     LOAD_ARCHIVED_THREADS_SUCCESS: function (e) {
         let { guildId: t, owners: n } = e;
-        return z(t, n);
+        return X(t, n);
     },
     LOAD_FORUM_POSTS: function (e) {
         let { guildId: t, threads: n } = e;
-        return z(
+        return X(
             t,
             Object.values(n).reduce((e, t) => {
                 if ((null != t.owner && e.push(t.owner), t?.first_message?.message_snapshots != null)) {
@@ -657,7 +657,7 @@ let ed = new eo(l.h, {
     IMPERSONATE_UPDATE: et,
     IMPERSONATE_STOP: et,
     PASSIVE_UPDATE_V2: function (e) {
-        return e.members.length > 0 && z(e.guildId, e.members);
+        return e.members.length > 0 && X(e.guildId, e.members);
     },
     CLEAR_PENDING_CHANNEL_AND_ROLE_UPDATES: function (e) {
         let { guildId: t } = e;
@@ -688,7 +688,7 @@ let ed = new eo(l.h, {
     MOD_VIEW_SEARCH_MESSAGES_SUCCESS: el,
     MEMBER_SAFETY_GUILD_MEMBER_SEARCH_SUCCESS: function (e) {
         let { guildId: t, members: n } = e;
-        return z(
+        return X(
             t,
             n.map((e) => {
                 let { member: t } = e;

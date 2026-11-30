@@ -199,7 +199,7 @@ let F = E.Ay.RULES,
                       : null,
         },
     },
-    X = {
+    z = {
         inlineCode: x(F.inlineCode),
         codeBlock: x(F.codeBlock),
         mention: {
@@ -284,12 +284,12 @@ let F = E.Ay.RULES,
         },
         text: { ...B },
     };
-[$, X].forEach((e) => {
+[$, z].forEach((e) => {
     Object.keys(e).forEach((t, n) => {
         e[t].order = n;
     });
 });
-let z = s().parserFor($),
+let X = s().parserFor($),
     q = /(?:<a?:\w+:(\d+)>)|:(?:([^\s:]+?)(?:::skin-tone-\d)?:)/g;
 function Q(e, t, n, i) {
     let r = "",
@@ -418,7 +418,7 @@ function ee(e, t, n) {
     let i = m.A.getChannel(t),
         a = null != i ? i.getGuildId() : null,
         l = null != a ? N.A.getGuild(a) : null,
-        o = n ? X : r().omit(X, ["spoiler", "timestamp", "unicodeEmoji"]),
+        o = n ? z : r().omit(z, ["spoiler", "timestamp", "unicodeEmoji"]),
         d = n ? Z : u.Ay.translateSurrogatesToInlineEmoji,
         c = s().parserFor(o),
         _ = { inline: !0, guild: l, channelId: t, isNotification: n };
@@ -442,11 +442,11 @@ n.d(
                             ? l.invalidEmojis.push(t)
                             : n || l.validNonShortcutEmojis.push(t);
                     }),
-                    (l.content = Q(z(n, s), s, u.Ay.translateInlineEmojiToSurrogates, i).content),
+                    (l.content = Q(X(n, s), s, u.Ay.translateInlineEmojiToSurrogates, i).content),
                     l
                 );
             },
-            parsePreprocessor: (e, t) => z(t, J(e)),
+            parsePreprocessor: (e, t) => X(t, J(e)),
             unparse: (e, t, n) => ee(e, t, n).content,
             unparseWithMeta: ee,
         },

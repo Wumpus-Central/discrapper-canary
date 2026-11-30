@@ -147,7 +147,7 @@ function x(e) {
         Y = (0, v.BX)("RootElementContextProvider"),
         K = M.useConfig({ location: "RootElementContextProvider" }).enabled,
         $ = `font-size: ${_}%; --saturation-factor: ${I}; dynamic-range-limit: ${W}; ${x}`,
-        X = l()(
+        z = l()(
             ((t = ""),
             (0, P.uF)()
                 ? (t = "platform-win")
@@ -189,8 +189,8 @@ function x(e) {
             },
             i,
         ),
-        z = a.useMemo(() => ({ lang: s, style: $, className: X, focused: u }), [s, $, X, u]);
-    return (0, r.jsx)(G.q.Provider, { value: z, children: R });
+        X = a.useMemo(() => ({ lang: s, style: $, className: z, focused: u }), [s, $, z, u]);
+    return (0, r.jsx)(G.q.Provider, { value: X, children: R });
 }
 var k = n(989324),
     F = n(613412),
@@ -218,8 +218,8 @@ function $(e) {
             desaturateUserColors: G,
             useForcedColors: F,
             systemForcedColors: $,
-            useReducedMotion: X,
-            alwaysShowLinkDecorations: z,
+            useReducedMotion: z,
+            alwaysShowLinkDecorations: X,
             highContrastMode: q,
         } = (0, o.cf)([C.default, A.Ay, O.A, S.A, R.A], () => ({
             locale: C.default.locale,
@@ -445,8 +445,8 @@ function $(e) {
                 desaturateUserColors: G,
                 useForcedColors: F,
                 systemForcedColors: $,
-                useReducedMotion: X,
-                alwaysShowLinkDecorations: z,
+                useReducedMotion: z,
+                alwaysShowLinkDecorations: X,
                 hardwareAccelerationEnabled: u,
                 highContrastMode: q,
                 isPopoutWindow: s,
