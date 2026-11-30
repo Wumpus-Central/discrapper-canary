@@ -27,15 +27,24 @@ n.d(
     {},
     {
         A2: function (e) {
-            let { soundId: t, guildId: n, emojiId: i, emojiName: r, userId: a, ...s } = e;
-            return { ...s, sound_id: t, guild_id: n, emoji_id: i, emoji_name: r, user_id: a };
+            let { soundId: t, guildId: n, emojiId: i, emojiName: r, userId: a, soundPack: s, ...l } = e;
+            return { ...l, sound_id: t, guild_id: n, emoji_id: i, emoji_name: r, user_id: a, sound_pack: s };
         },
         Cx: E,
         FH: _,
         If: d,
         N0: function (e, t) {
-            let { sound_id: n, emoji_id: i, emoji_name: r, user_id: a, available: s, ...l } = e;
-            return { ...l, soundId: n, guildId: t, emojiId: i, emojiName: r, userId: a, available: s ?? !0 };
+            let { sound_id: n, emoji_id: i, emoji_name: r, user_id: a, sound_pack: s, available: l, ...o } = e;
+            return {
+                ...o,
+                soundId: n,
+                guildId: t,
+                emojiId: i,
+                emojiName: r,
+                userId: a,
+                soundPack: s,
+                available: l ?? !0,
+            };
         },
         Vr: u,
         ib: c,

@@ -48,8 +48,13 @@ n.d(
                                         url: h.Rsh.SOUNDBOARD_SOUNDS_CATALOG,
                                         rejectWithError: (0, a.fT)(),
                                     }),
-                                    t = e.default_sounds.map((e) => (0, A.N0)(e, "0"));
-                                s.h.dispatch({ type: "SOUNDBOARD_FETCH_DEFAULT_SOUNDS_SUCCESS", soundboardSounds: t });
+                                    t = e.default_sounds.map((e) => (0, A.N0)(e, "0")),
+                                    n = e.premium_sounds.map((e) => (0, A.N0)(e, "0"));
+                                s.h.dispatch({
+                                    type: "SOUNDBOARD_FETCH_DEFAULT_SOUNDS_SUCCESS",
+                                    soundboardSounds: t,
+                                    premiumSounds: n,
+                                });
                             } catch (e) {
                                 (s.h.dispatch({ type: "SOUNDBOARD_FETCH_DEFAULT_SOUNDS_FAILURE" }),
                                     (0, d.o)(new o.A(e)));

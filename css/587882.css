@@ -121,7 +121,8 @@
 }
 
 .moreUsers_m-EqeQ.moreUsersDimmed_m-EqeQ {
-    background-color: var(--background-scrim)
+    background-color: var(--background-scrim);
+    color: var(--text-overlay-light)
 }
 
 .size56_m-EqeQ .moreUsers_m-EqeQ {
@@ -156,4 +157,4 @@
     padding: 0 4px
 }
 
-/*# sourceMappingURL=587882.16f444432b7c5123.css.map*/
+/*# sourceMappingURL=587882.15c020cf16cdc905.css.map*/

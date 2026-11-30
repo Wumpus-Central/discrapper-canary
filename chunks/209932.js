@@ -20,22 +20,23 @@ var i = n(435558),
     T = n(652215),
     S = n(355097);
 let N = new Map(),
-    C = new Map(),
+    C = g.pD,
     O = new Map(),
-    R = new Set(),
-    L = 0,
-    y = 5 * h.A.Millis.SECOND,
-    D = 5 * h.A.Millis.MINUTE,
-    b = new l.A(y, D),
-    v = null,
-    P = 0,
-    M = new Set(),
-    U = new Map(),
-    w = Date.UTC(2026, 5, 29),
-    G = new c.A({
+    R = new Map(),
+    L = new Set(),
+    y = 0,
+    D = 5 * h.A.Millis.SECOND,
+    b = 5 * h.A.Millis.MINUTE,
+    v = new l.A(D, b),
+    P = null,
+    M = 0,
+    U = new Set(),
+    w = new Map(),
+    G = Date.UTC(2026, 5, 29),
+    x = new c.A({
         computeBonus: () => 100,
         computeWeight: (e) => {
-            if (e > s()().diff(w, "days")) return 0;
+            if (e > s()().diff(G, "days")) return 0;
             let t = 1;
             return (
                 e <= 3 ? (t = 100) : e <= 15 ? (t = 70) : e <= 30 ? (t = 50) : e <= 45 ? (t = 30) : e <= 80 && (t = 10),
@@ -45,10 +46,10 @@ let N = new Map(),
         lookupKey: (e) => e,
         afterCompute: () => {},
     }),
-    x = [],
-    k = !1,
-    F = !1;
-function B(e) {
+    k = [],
+    F = !1,
+    B = !1;
+function V(e) {
     let { sound: t } = e,
         n = N.get(t.guildId),
         i = n?.findIndex((e) => e.soundId === t.soundId);
@@ -56,34 +57,34 @@ function B(e) {
         ? ((n[i] = t), N.set(t.guildId, [...n]))
         : null != n && (n?.push(t), N.set(t.guildId, [...n]));
 }
-let V = r().debounce((e) => {
+let H = r().debounce((e) => {
         u.dG.updateSetting({ volume: e });
     }, 1e3),
-    H = r().debounce((e, t) => {
+    j = r().debounce((e, t) => {
         f.default.track(T.HAw.UPDATE_SOUNDBOARD_SETTINGS, {
             volume: Math.round((0, I.M)(e)),
             location_stack: t,
             voice_guild_id: E.A.getGuildId() ?? null,
         });
     }, 1e3);
-function j() {
-    F = u.dG.getSetting()?.volume === 0;
+function W() {
+    B = u.dG.getSetting()?.volume === 0;
 }
-function W(e) {
+function Y(e) {
     let t = e?.audioContextSettings?.user ?? {};
-    for (let [e, n] of Object.entries(t)) n.soundboardMuted ? R.add(e) : R.delete(e);
-    for (let e of R.keys()) null == t[e] && R.delete(e);
+    for (let [e, n] of Object.entries(t)) n.soundboardMuted ? L.add(e) : L.delete(e);
+    for (let e of L.keys()) null == t[e] && L.delete(e);
 }
-class Y extends o.Ay.Store {
+class K extends o.Ay.Store {
     static displayName = "SoundboardStore";
     initialize() {
-        (this.waitFor(E.A, m.A, _.A, A.default), W(_.A.settings), j());
+        (this.waitFor(E.A, m.A, _.A, A.default), Y(_.A.settings), W());
     }
     getOverlaySerializedState() {
         return {
             soundboardSounds: Object.fromEntries(N),
-            favoritedSoundIds: Array.from(M),
-            localSoundboardMutes: Array.from(R),
+            favoritedSoundIds: Array.from(U),
+            localSoundboardMutes: Array.from(L),
         };
     }
     getSounds() {
@@ -91,6 +92,9 @@ class Y extends o.Ay.Store {
     }
     getSoundsForGuild(e) {
         return N.get(e);
+    }
+    getPremiumSounds() {
+        return C;
     }
     getSound(e, t) {
         return (N.get(e) ?? []).find((e) => e.soundId === t);
@@ -101,87 +105,88 @@ class Y extends o.Ay.Store {
             .find((t) => t.soundId === e);
     }
     isFetchingSounds() {
-        return 1 === P;
+        return 1 === M;
     }
     isFetchingDefaultSounds() {
-        return 1 === L;
+        return 1 === y;
     }
     isFetching() {
         return this.isFetchingSounds() || this.isFetchingDefaultSounds();
     }
     shouldFetchDefaultSounds() {
-        return 0 === L && (null == v || Date.now() >= v);
+        return 0 === y && (null == P || Date.now() >= P);
     }
     hasFetchedDefaultSounds() {
-        return 2 === L;
+        return 2 === y;
     }
     isUserPlayingSounds(e) {
-        let t = U.get(e);
+        let t = w.get(e);
         return null != t && t > 0;
     }
     isPlayingSound(e) {
-        return null != O.get(e);
+        return null != R.get(e);
     }
     isFavoriteSound(e) {
-        return M.has(e);
+        return U.has(e);
     }
     getFavorites() {
-        return M;
+        return U;
     }
     getFrequentlyUsedSoundIds() {
-        return G.frequently;
+        return x.frequently;
     }
     getTopSoundboardSoundsMetadata(e) {
-        return C.get(e);
+        return O.get(e);
     }
     getTopSoundboardSoundIds(e) {
         if (null == e) return g.xL;
-        let t = C.get(e),
+        let t = O.get(e),
             n = m.A.getTopSoundboardSoundIdsByGuildId(e);
         return t?.soundIds ?? n ?? g.xL;
     }
     hasPendingUsage() {
-        return x.length > 0;
+        return k.length > 0;
     }
     get playedSoundFrecencyWithoutFetchingLatest() {
-        return G;
+        return x;
     }
     isLocalSoundboardMuted(e) {
-        return R.has(e);
+        return L.has(e);
     }
     isSoundboardVolumeMuted() {
-        return F;
+        return B;
     }
     hasHadOtherUserPlaySoundInSession() {
-        return k;
+        return F;
     }
     hasFetchedAllSounds() {
-        return 2 === P && 2 === L;
+        return 2 === M && 2 === y;
     }
     isFetchingAnySounds() {
-        return 1 === P || 1 === L;
+        return 1 === M || 1 === y;
     }
 }
-let K = new Y(d.h, {
+let $ = new K(d.h, {
     LOGOUT: function () {
         (N.clear(),
-            C.clear(),
+            (C = g.pD),
             O.clear(),
-            U.clear(),
-            (k = !1),
-            (P = 0),
-            (L = 0),
-            b.succeed(),
-            (v = null),
+            R.clear(),
+            w.clear(),
             (F = !1),
-            (x = []),
-            G.overwriteHistory({}));
+            (M = 0),
+            (y = 0),
+            v.succeed(),
+            (P = null),
+            (B = !1),
+            (k = []),
+            x.overwriteHistory({}));
     },
     GUILD_SOUNDBOARD_FETCH: function () {
-        P = 1;
+        M = 1;
     },
-    GUILD_SOUNDBOARD_SOUND_CREATE: B,
-    GUILD_SOUNDBOARD_SOUND_UPDATE: B,
+    GUILD_SOUNDBOARD_SOUND_CREATE: V,
+    GUILD_SOUNDBOARD_SOUND_UPDATE: V,
     GUILD_SOUNDBOARD_SOUND_DELETE: function (e) {
         let { soundId: t, guildId: n } = e,
             i = N.get(n),
@@ -190,15 +195,15 @@ let K = new Y(d.h, {
     },
     GUILD_SOUNDBOARD_SOUND_PLAY_START: function (e) {
         let { soundId: t, userId: n } = e,
-            i = (O.get(t) ?? 0) + 1,
-            r = (U.get(n) ?? 0) + 1;
-        (O.set(t, i), U.set(n, r), n !== A.default.getCurrentUser()?.id && (k = !0));
+            i = (R.get(t) ?? 0) + 1,
+            r = (w.get(n) ?? 0) + 1;
+        (R.set(t, i), w.set(n, r), n !== A.default.getCurrentUser()?.id && (F = !0));
     },
     GUILD_SOUNDBOARD_SOUND_PLAY_END: function (e) {
         let { soundId: t, userId: n } = e,
-            i = (O.get(t) ?? 0) - 1,
-            r = (U.get(n) ?? 0) - 1;
-        (i <= 0 ? O.delete(t) : O.set(t, i), r <= 0 ? U.delete(n) : U.set(n, r));
+            i = (R.get(t) ?? 0) - 1,
+            r = (w.get(n) ?? 0) - 1;
+        (i <= 0 ? R.delete(t) : R.set(t, i), r <= 0 ? w.delete(n) : w.set(n, r));
     },
     GUILD_SOUNDBOARD_SOUNDS_UPDATE: function (e) {
         let { guildId: t, soundboardSounds: n } = e;
@@ -206,45 +211,45 @@ let K = new Y(d.h, {
     },
     USER_SOUNDBOARD_SET_VOLUME: function (e) {
         let { volume: t, location: n } = e,
-            i = F;
-        ((F = 0 === t), V(t), H(t, n), i !== F && V.flush());
+            i = B;
+        ((B = 0 === t), H(t), j(t, n), i !== B && H.flush());
     },
     SOUNDBOARD_TRACK_USAGE: function (e) {
         let { soundId: t } = e;
-        (G.track(t), x.push({ key: t, timestamp: Date.now() }), G.compute());
+        (x.track(t), k.push({ key: t, timestamp: Date.now() }), x.compute());
     },
     VOICE_CHANNEL_SELECT: function () {
-        (O.clear(), U.clear());
+        (R.clear(), w.clear());
     },
     USER_SETTINGS_PROTO_UPDATE: function (e) {
         let { settings: t, wasSaved: n } = e,
             { type: i, proto: a } = t;
         switch (i) {
             case S.oD.FRECENCY_AND_FAVORITES_SETTINGS:
-                ((M = new Set(a?.favoriteSoundboardSounds?.soundIds ?? [])),
-                    n && (x = []),
+                ((U = new Set(a?.favoriteSoundboardSounds?.soundIds ?? [])),
+                    n && (k = []),
                     a?.playedSoundFrecency != null &&
-                        G.overwriteHistory(
+                        x.overwriteHistory(
                             r().mapValues(a.playedSoundFrecency.playedSounds ?? {}, (e) => ({
                                 ...e,
                                 recentUses: e.recentUses.map(Number).filter((e) => e > 0),
                             })),
-                            x,
+                            k,
                         ));
                 break;
             case S.oD.PRELOADED_USER_SETTINGS:
-                (W(a), j());
+                (Y(a), W());
         }
     },
     SOUNDBOARD_FETCH_DEFAULT_SOUNDS: function () {
-        L = 1;
+        y = 1;
     },
     SOUNDBOARD_FETCH_DEFAULT_SOUNDS_SUCCESS: function (e) {
-        let { soundboardSounds: t } = e;
-        (N.set("0", t), (L = 2), b.succeed(), (v = null));
+        let { soundboardSounds: t, premiumSounds: n } = e;
+        (N.set("0", t), (C = n), (y = 2), v.succeed(), (P = null));
     },
     SOUNDBOARD_FETCH_DEFAULT_SOUNDS_FAILURE: function () {
-        ((L = 0), (v = Date.now() + b.fail()));
+        ((y = 0), (P = Date.now() + v.fail()));
     },
     SOUNDBOARD_SOUNDS_RECEIVED: function (e) {
         let { updates: t } = e;
@@ -252,25 +257,25 @@ let K = new Y(d.h, {
             let { guildId: t, sounds: n } = e;
             N.set(t, n);
         }),
-            (P = 2));
+            (M = 2));
     },
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
-        (N.delete(t.id), C.delete(t.id));
+        (N.delete(t.id), O.delete(t.id));
     },
     AUDIO_TOGGLE_LOCAL_SOUNDBOARD_MUTE: function (e) {
         let { userId: t } = e;
-        R.has(t) ? R.delete(t) : R.add(t);
+        L.has(t) ? L.delete(t) : L.add(t);
     },
     OVERLAY_INITIALIZE: function (e) {
         let { soundboardStoreState: t } = e;
         ((N = new Map(p.default.entries(t.soundboardSounds))),
-            (M = new Set(t.favoritedSoundIds)),
-            (R = new Set(t.localSoundboardMutes)));
+            (U = new Set(t.favoritedSoundIds)),
+            (L = new Set(t.localSoundboardMutes)));
     },
     TOP_SOUNDBOARD_SOUNDS_FETCH_SUCCESS: function (e) {
         let { guildId: t, topSoundsMetadata: n } = e;
-        C.set(t, { soundIds: n.map((e) => e.soundId), topSoundsTTL: s()().add(1, "days").valueOf() });
+        O.set(t, { soundIds: n.map((e) => e.soundId), topSoundsTTL: s()().add(1, "days").valueOf() });
     },
 });
-n.d(t, {}, { A: K });
+n.d(t, {}, { A: $ });

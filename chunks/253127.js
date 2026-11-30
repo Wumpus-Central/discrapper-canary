@@ -704,7 +704,7 @@ if (null == e6 || "0.0.0" !== e6.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new eW.A().log(
-    `[BUILD INFO] Release Channel: ${e5}, Build Number: 682597, Version Hash: a128b56331de8ed3c5df2391429329cfb02c486e`,
+    `[BUILD INFO] Release Channel: ${e5}, Build Number: 682637, Version Hash: ee828e9f440551442f007c8051cc567d7bac9f49`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eg.A.initBasic(),
@@ -776,7 +776,7 @@ let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "682597";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "682637";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || eF.Ay.setCrashInformation(eU.du.BuildNumber, r);
         let s = eV?.processUtils?.getLastCrash;
@@ -17270,7 +17270,7 @@ let pH = "isHideDevBanner",
                     className: to()(pV.Wz, pV.mr),
                     children: [
                         (0, b.jsx)(pB, { className: pV.Kk }),
-                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "682597" }),
+                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "682637" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })
@@ -18542,9 +18542,9 @@ var gj = n(880144),
     gQ = n(421773),
     gJ = n(173660),
     gZ = n(234320),
-    g0 = n(994153),
-    g1 = n(600597),
-    g2 = n(458976),
+    g0 = n(600597),
+    g1 = n(458976),
+    g2 = n(258204),
     g3 = n(233324),
     g6 = n(829834),
     g5 = n(662080),
@@ -18559,11 +18559,11 @@ function g8(e) {
         o = a || s || l,
         [d, c] = ef.useState(!1),
         u = t.getGuildId(),
-        _ = (0, g2.VE)({ isSoundboardButtonDisabled: o }),
+        _ = (0, g1.VE)({ isSoundboardButtonDisabled: o }),
         [E, A] = (0, oP.DP)(_),
         { analyticsLocations: f, parentAnalyticsLocation: h } = (0, rX.Ay)(nc.A.SOUNDBOARD_BUTTON),
-        I = (0, g0.N)(u, "SoundboardRTCPanelButton") && !o,
-        { showQuickAccess: p, showOnRTCHover: m } = (0, g1.j)("SoundboardRTCPanelButton"),
+        I = (0, g2.t)(u) && !o,
+        { showQuickAccess: p, showOnRTCHover: m } = (0, g0.j)("SoundboardRTCPanelButton"),
         [g, T] = ef.useState(p),
         S = ef.useCallback(
             (e) => {
@@ -36764,10 +36764,10 @@ let Db = {
             let i = ex.default.getCurrentUser(),
                 r = TM.A.getSound(t, n),
                 a = (0, DD.A)(),
-                s = null != r && null != i && (0, g2.Ir)(i, r, a);
+                s = null != r && null != i && (0, g1.Ir)(i, r, a);
             if (null == a) throw new R5.A({ errorCode: c$.Lw.INVALID_CHANNEL }, "Invalid Channel.");
             if (s)
-                if ((0, gX.Ay)(a)) null != r && (0, g2.Ak)(r, a.id, [nc.A.RPC]);
+                if ((0, gX.Ay)(a)) null != r && (0, g1.Ak)(r, a.id, [nc.A.RPC]);
                 else throw new R5.A({ errorCode: c$.Lw.INVALID_PERMISSIONS }, "Invalid Permissions.");
             else throw new R5.A({ errorCode: c$.Lw.INVALID_SOUND }, "Invalid Sound.");
         },
