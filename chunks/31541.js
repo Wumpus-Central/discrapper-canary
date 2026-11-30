@@ -1,30 +1,30 @@
-r.d(t, { default: () => ek });
-var s,
-    l = r(477900),
-    i = r(582128),
-    n = r(855986),
-    u = r(935462),
-    d = r(289873),
-    a = r(354328),
-    o = r(744082),
-    c = r(634110),
-    S = r(287809),
-    I = r(4227),
-    p = r(298072),
-    h = r(682301),
-    f = r(841702),
-    A = r(466459);
-(r(321073), r(134528), r(947204));
-var E = r(334279);
+s.d(t, { default: () => ek });
+var r,
+    l = s(477900),
+    i = s(582128),
+    n = s(855986),
+    u = s(935462),
+    d = s(289873),
+    a = s(354328),
+    o = s(744082),
+    c = s(634110),
+    S = s(287809),
+    I = s(4227),
+    p = s(298072),
+    h = s(682301),
+    f = s(841702),
+    A = s(466459);
+(s(321073), s(134528), s(947204));
+var E = s(334279);
 function m(e) {
     return { currentSkuId: e, history: [], hasSwapped: !1 };
 }
 function C(e, t) {
     switch (t.type) {
         case "SELECT_SIMILAR_ITEM": {
-            let { nextSkuId: r, leftSkuId: s } = t,
-                l = e.history.filter((e) => e !== r && e !== s);
-            return (E.I.ALL.has(s) || l.push(s), { currentSkuId: r, history: l.slice(-20), hasSwapped: !0 });
+            let { nextSkuId: s, leftSkuId: r } = t,
+                l = e.history.filter((e) => e !== s && e !== r);
+            return (E.I.ALL.has(r) || l.push(r), { currentSkuId: s, history: l.slice(-20), hasSwapped: !0 });
         }
         case "GO_BACK": {
             let t = k(e);
@@ -32,8 +32,8 @@ function C(e, t) {
             return { currentSkuId: t, history: e.history.slice(0, -1), hasSwapped: !0 };
         }
         case "RESTORE": {
-            let r = new Set([t.skuId, ...t.productSkuIds]);
-            return { currentSkuId: t.skuId, history: e.history.filter((e) => !r.has(e)), hasSwapped: t.hasSwapped };
+            let s = new Set([t.skuId, ...t.productSkuIds]);
+            return { currentSkuId: t.skuId, history: e.history.filter((e) => !s.has(e)), hasSwapped: t.hasSwapped };
         }
     }
 }
@@ -41,41 +41,41 @@ function k(e) {
     let { history: t } = e;
     return t.at(-1) ?? null;
 }
-var O = r(623373),
-    R = r(599062),
-    _ = r(844821);
-let y = (0, r(945810).mj)({
+var O = s(623373),
+    R = s(599062),
+    _ = s(844821);
+let y = (0, s(945810).mj)({
     name: "2026-11-shop-pdp-similar-items",
     kind: "user",
     defaultConfig: { enabled: !1 },
     variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
 });
-var v = r(517461),
-    x = (((s = {}).LOADING = "loading"), (s.SUCCESS = "success"), (s.ERROR = "error"), s),
-    g = r(821925),
-    w = r(295586),
-    T = r(993408),
-    b = r(986630),
-    L = r(758836);
-function j(e, t, r, s) {
+var v = s(517461),
+    g = (((r = {}).LOADING = "loading"), (r.SUCCESS = "success"), (r.ERROR = "error"), r),
+    x = s(821925),
+    w = s(295586),
+    T = s(993408),
+    b = s(986630),
+    L = s(758836);
+function j(e, t, s, r) {
     let l = e.items.flatMap((e) => {
             if (e.product.skuIds.some((e) => t.has(e))) return [];
-            let l = (function (e, t, r) {
-                let { skuId: s, product: l } = e,
-                    i = l.skus.find((e) => e.id === s);
-                if (null == i || !i.isAvailable() || E.I.ALL.has(s) || s === L.Dp.ORB_PROFILE_BADGE) return null;
-                let n = b.A.fromStorefrontProductRecord(l, { flattenVariantSkuId: s });
+            let l = (function (e, t, s) {
+                let { skuId: r, product: l } = e,
+                    i = l.skus.find((e) => e.id === r);
+                if (null == i || !i.isAvailable() || E.I.ALL.has(r) || r === L.Dp.ORB_PROFILE_BADGE) return null;
+                let n = b.A.fromStorefrontProductRecord(l, { flattenVariantSkuId: r });
                 if (
                     null == n ||
                     n.isCategoryReward ||
                     (0, T.tt)(n) ||
-                    (null == (0, O.$K)({ product: n, hasShopDiscount: r }) &&
-                        null == (0, O.CW)({ product: n, hasShopDiscount: r }))
+                    (null == (0, O.$K)({ product: n, hasShopDiscount: s }) &&
+                        null == (0, O.CW)({ product: n, hasShopDiscount: s }))
                 )
                     return null;
                 let { isPurchased: u, isPartiallyOwnedBundle: d } = (0, A.o)(t, n);
-                return { skuId: s, sku: i, product: n, isOwned: u || d };
-            })(e, r, s);
+                return { skuId: r, sku: i, product: n, isOwned: u || d };
+            })(e, s, r);
             return null != l ? [{ productId: e.product.id, item: l }] : [];
         }),
         i = new Set(),
@@ -86,14 +86,14 @@ function j(e, t, r, s) {
     }
     return n;
 }
-var M = r(158390),
-    N = r(620632),
-    F = r(73153),
-    P = r(627784),
-    G = r(39418),
-    U = r(103348),
-    D = r(773669),
-    V = r(927813);
+var M = s(158390),
+    N = s(620632),
+    F = s(73153),
+    P = s(627784),
+    G = s(39418),
+    U = s(103348),
+    D = s(773669),
+    V = s(927813);
 let H = 30 * V.A.Millis.MINUTE,
     B = {};
 function q() {
@@ -109,87 +109,89 @@ class z extends n.Ay.Store {
     }
     getResult(e) {
         let t = B[e];
-        return t?.state === x.SUCCESS ? t.result : void 0;
+        return t?.state === g.SUCCESS ? t.result : void 0;
     }
     shouldFetch(e) {
         let t = B[e];
-        return null == t || t.state === x.ERROR || (t.state === x.SUCCESS && Date.now() - t.fetchedAt >= H);
+        return null == t || t.state === g.ERROR || (t.state === g.SUCCESS && Date.now() - t.fetchedAt >= H);
     }
 }
 let W = new z(F.h, {
     SHOP_SIMILAR_ITEMS_FETCH_START: function (e) {
         let { seedSkuId: t } = e;
-        B = { ...B, [t]: { state: x.LOADING } };
+        B = { ...B, [t]: { state: g.LOADING } };
     },
     SHOP_SIMILAR_ITEMS_FETCH_SUCCESS: function (e) {
-        let { seedSkuId: t, result: r } = e;
-        B = { ...B, [t]: { state: x.SUCCESS, fetchedAt: Date.now(), result: r } };
+        let { seedSkuId: t, result: s } = e;
+        B = { ...B, [t]: { state: g.SUCCESS, fetchedAt: Date.now(), result: s } };
     },
     SHOP_SIMILAR_ITEMS_FETCH_FAILURE: function (e) {
         let { seedSkuId: t } = e;
-        B = { ...B, [t]: { state: x.ERROR } };
+        B = { ...B, [t]: { state: g.ERROR } };
     },
     LOGOUT: q,
 });
-var Q = r(652215);
-let Y = new M.A(2 * V.A.Millis.SECOND, 5 * V.A.Millis.MINUTE),
-    $ = 0,
-    K = 0;
+var Y = s(652215);
+let $ = new M.A(2 * V.A.Millis.SECOND, 5 * V.A.Millis.MINUTE),
+    K = 0,
+    Q = 0;
 F.h.subscribe("LOGOUT", () => {
-    (K++, ($ = 0), Y.succeed());
+    (Q++, (K = 0), $.succeed());
 });
 let Z = [];
-var J = r(503698),
-    X = r.n(J),
-    ee = r(900797),
-    et = r(646514),
-    er = r(847374),
-    es = r(123292),
-    el = r(406810),
-    ei = r(834730),
-    en = r(146423),
-    eu = r(460442),
-    ed = r(536572),
-    ea = r(140877),
-    eo = r(561769),
-    ec = r(699976),
-    eS = r(792996),
-    eI = r(498654);
+var J = s(503698),
+    X = s.n(J),
+    ee = s(939249),
+    et = s(900797),
+    es = s(646514),
+    er = s(847374),
+    el = s(834730),
+    ei = s(406810),
+    en = s(146423),
+    eu = s(460442),
+    ed = s(536572),
+    ea = s(140877),
+    eo = s(561769),
+    ec = s(699976),
+    eS = s(792996),
+    eI = s(498654);
 let ep = Array.from({ length: 6 }, (e, t) => `skeleton-${t}`),
     eh = (e) => {
-        let { trayId: t, isOpen: r, onToggle: s } = e;
-        return (0, l.jsxs)("div", {
+        let { trayId: t, isOpen: s, onToggle: r } = e;
+        return (0, l.jsxs)(ee.D, {
             className: eI.L$,
+            "aria-expanded": s,
+            "aria-controls": t,
+            onClick: r,
             children: [
-                r
-                    ? (0, l.jsx)(ee.ChevronSmallUpIcon, {
+                s
+                    ? (0, l.jsx)(et.ChevronSmallUpIcon, {
                           size: "md",
-                          color: et.A.colors.TEXT_STRONG,
+                          color: es.A.colors.TEXT_STRONG,
                           "aria-hidden": !0,
                       })
                     : (0, l.jsx)(er.ChevronSmallDownIcon, {
                           size: "md",
-                          color: et.A.colors.TEXT_STRONG,
+                          color: es.A.colors.TEXT_STRONG,
                           "aria-hidden": !0,
                       }),
-                (0, l.jsx)(es.Q, {
-                    variant: "secondary",
-                    textVariant: "body-sm/medium",
-                    "aria-expanded": r,
-                    "aria-controls": t,
-                    onClick: s,
-                    text: eS.intl.string(r ? eS.t["0PiW99"] : eS.t["69Y8jQ"]),
+                (0, l.jsx)(el.E, {
+                    tag: "span",
+                    variant: "body-sm/medium",
+                    color: "text-strong",
+                    className: eI.BJ,
+                    children: eS.intl.string(s ? eS.t["0PiW99"] : eS.t["69Y8jQ"]),
                 }),
             ],
         });
     },
     ef = i.memo(function (e) {
-        let { item: t, user: r, onSelect: s } = e,
+        let { item: t, user: s, onSelect: r } = e,
             n = i.useMemo(() => ({ productOverride: t.product }), [t.product]),
             u = i.useId(),
             d = i.useCallback(() => {
-                s(t);
-            }, [t, s]),
+                r(t);
+            }, [t, r]),
             [a, o] = i.useState(!1),
             c = i.useCallback(
                 (e) => {
@@ -205,7 +207,7 @@ let ep = Array.from({ length: 6 }, (e, t) => `skeleton-${t}`),
             className: eI.AS,
             children: (0, l.jsxs)(en.A, {
                 sku: t.sku,
-                user: r,
+                user: s,
                 spec: ec.Z.SIZE_133,
                 cardStyle: X()(eI.Nr, t.isOwned && !t.isViewed && eI.Q$),
                 skuPreviewStyle: t.isOwned && !a ? eI.uB : void 0,
@@ -223,12 +225,12 @@ let ep = Array.from({ length: 6 }, (e, t) => `skeleton-${t}`),
                             children: t.isViewed
                                 ? (0, l.jsxs)(l.Fragment, {
                                       children: [
-                                          (0, l.jsx)(el.ClockIcon, {
+                                          (0, l.jsx)(ei.ClockIcon, {
                                               size: "xs",
-                                              color: et.A.colors.ICON_STRONG,
+                                              color: es.A.colors.ICON_STRONG,
                                               "aria-hidden": !0,
                                           }),
-                                          (0, l.jsx)(ei.E, {
+                                          (0, l.jsx)(el.E, {
                                               variant: "body-xs/semibold",
                                               color: "text-strong",
                                               children: eS.intl.string(eS.t.RJ8Bfx),
@@ -250,10 +252,10 @@ let ep = Array.from({ length: 6 }, (e, t) => `skeleton-${t}`),
         });
     }),
     eA = (e) => {
-        let { trayId: t, footer: r, onSelect: s } = e,
-            { isOpen: i, similarItems: u } = r,
+        let { trayId: t, footer: s, onSelect: r } = e,
+            { isOpen: i, similarItems: u } = s,
             { status: d, items: a } = u,
-            o = d === x.LOADING,
+            o = d === g.LOADING,
             c = o ? ep.length : a.length,
             I = (0, n.bG)([S.default], () => S.default.getCurrentUser());
         return (0, l.jsx)("div", {
@@ -284,14 +286,14 @@ let ep = Array.from({ length: 6 }, (e, t) => `skeleton-${t}`),
                                       e,
                                   ),
                               )
-                            : a.map((e) => (0, l.jsx)(ef, { item: e, user: I, onSelect: s }, e.skuId)),
+                            : a.map((e) => (0, l.jsx)(ef, { item: e, user: I, onSelect: r }, e.skuId)),
                     }),
                 }),
             }),
         });
     },
     eE = (e) => {
-        let { seedSkuId: t, viewedSkuId: r, onNavigate: s, ...u } = e,
+        let { seedSkuId: t, viewedSkuId: s, onNavigate: r, ...u } = e,
             { product: d, isSwapping: a = !1 } = u,
             o =
                 y.useConfig({ location: "collectibles_shop_pdp" }).enabled &&
@@ -300,14 +302,14 @@ let ep = Array.from({ length: 6 }, (e, t) => `skeleton-${t}`),
             c = (0, p.Q)(d),
             h = (0, O.rb)(d, c).skuId,
             f = (function (e) {
-                let { seedSkuId: t, excludedSkuIds: r, viewedSkuId: s, isEnabled: l, isPdpLoading: u } = e,
+                let { seedSkuId: t, excludedSkuIds: s, viewedSkuId: r, isEnabled: l, isPdpLoading: u } = e,
                     [d, a] = (0, v.V)("shop-pdp-similar-items-tray-open", !0),
                     o = d ?? !0,
                     c = (function (e) {
-                        let { seedSkuId: t, excludedSkuIds: r, viewedSkuId: s, isEnabled: l, isPdpLoading: u } = e;
+                        let { seedSkuId: t, excludedSkuIds: s, viewedSkuId: r, isEnabled: l, isPdpLoading: u } = e;
                         i.useEffect(() => {
-                            l && null != s && w.p.requestProducts([s]);
-                        }, [l, s]);
+                            l && null != r && w.p.requestProducts([r]);
+                        }, [l, r]);
                         let { fetchState: d, result: a } = (0, n.cf)(
                             [W],
                             () => ({ fetchState: W.getFetchState(t), result: W.getResult(t) }),
@@ -317,16 +319,16 @@ let ep = Array.from({ length: 6 }, (e, t) => `skeleton-${t}`),
                             l &&
                                 (function (e) {
                                     if (W.shouldFetch(e)) {
-                                        if (Date.now() < $)
+                                        if (Date.now() < K)
                                             return F.h.dispatch({
                                                 type: "SHOP_SIMILAR_ITEMS_FETCH_FAILURE",
                                                 seedSkuId: e,
                                             });
                                         !(async function (e) {
-                                            let t = K,
-                                                r = D.default.locale;
-                                            function s() {
-                                                return t !== K || r !== D.default.locale;
+                                            let t = Q,
+                                                s = D.default.locale;
+                                            function r() {
+                                                return t !== Q || s !== D.default.locale;
                                             }
                                             F.h.dispatch({ type: "SHOP_SIMILAR_ITEMS_FETCH_START", seedSkuId: e });
                                             try {
@@ -334,39 +336,39 @@ let ep = Array.from({ length: 6 }, (e, t) => `skeleton-${t}`),
                                                     url: "/storefront/similar-items",
                                                     query: {
                                                         seed_sku_ids: [e],
-                                                        application_ids: [Q.FYj],
+                                                        application_ids: [Y.FYj],
                                                         limit: 24,
                                                         hydrate: !0,
-                                                        locale: r,
+                                                        locale: s,
                                                     },
                                                     rejectWithError: !0,
                                                     failImmediatelyWhenRateLimited: !0,
                                                 });
-                                                if (s()) return;
-                                                (($ = 0),
-                                                    Y.succeed(),
+                                                if (r()) return;
+                                                ((K = 0),
+                                                    $.succeed(),
                                                     F.h.dispatch({
                                                         type: "SHOP_SIMILAR_ITEMS_FETCH_SUCCESS",
                                                         seedSkuId: e,
                                                         result: {
                                                             items: t.body.recommended_items.flatMap((e) => {
-                                                                let { sku_id: t, product: r } = e;
-                                                                return null != r
-                                                                    ? [{ skuId: t, product: U.A.fromServer(r) }]
+                                                                let { sku_id: t, product: s } = e;
+                                                                return null != s
+                                                                    ? [{ skuId: t, product: U.A.fromServer(s) }]
                                                                     : [];
                                                             }),
                                                             requestId: t.body.request_id,
                                                         },
                                                     }));
-                                            } catch (r) {
-                                                if (s()) return;
-                                                let t = new P.LG(r);
+                                            } catch (s) {
+                                                if (r()) return;
+                                                let t = new P.LG(s);
                                                 if (((0, G.o)(t), null == t.status || !(0, N.RU)(t.status))) {
                                                     let e =
                                                         null != t.retryAfter
                                                             ? t.retryAfter * V.A.Millis.SECOND
                                                             : void 0;
-                                                    $ = Date.now() + Y.fail(void 0, e);
+                                                    K = Date.now() + $.fail(void 0, e);
                                                 }
                                                 F.h.dispatch({
                                                     type: "SHOP_SIMILAR_ITEMS_FETCH_FAILURE",
@@ -378,73 +380,73 @@ let ep = Array.from({ length: 6 }, (e, t) => `skeleton-${t}`),
                                 })(t);
                         }, [l, t, null != d]);
                         let { viewedStorefrontProduct: o, viewedFetchState: c } = (0, n.cf)(
-                                [g.A],
+                                [x.A],
                                 () => ({
-                                    viewedStorefrontProduct: g.A.getProductsForSku(s)?.[0],
-                                    viewedFetchState: g.A.getFetchStateForSku(s),
+                                    viewedStorefrontProduct: x.A.getProductsForSku(r)?.[0],
+                                    viewedFetchState: x.A.getFetchStateForSku(r),
                                 }),
-                                [s],
+                                [r],
                             ),
                             p = (0, n.bG)([I.A], () => I.A.purchases),
                             h = (0, n.bG)([I.A], () => {
                                 var e;
                                 return null != (e = I.A).fetchError
-                                    ? x.ERROR
+                                    ? g.ERROR
                                     : e.hasPreviouslyFetched
-                                      ? x.SUCCESS
-                                      : x.LOADING;
+                                      ? g.SUCCESS
+                                      : g.LOADING;
                             }),
                             f = (0, n.bG)([S.default], () => null != (0, T.xM)(S.default.getCurrentUser())),
                             m = (function (e) {
-                                let { isPdpLoading: t, fetchState: r, purchasesState: s } = e;
+                                let { isPdpLoading: t, fetchState: s, purchasesState: r } = e;
                                 return t
-                                    ? x.LOADING
-                                    : s === x.ERROR || r === x.ERROR
-                                      ? x.ERROR
-                                      : r === x.SUCCESS && s === x.SUCCESS
-                                        ? x.SUCCESS
-                                        : x.LOADING;
+                                    ? g.LOADING
+                                    : r === g.ERROR || s === g.ERROR
+                                      ? g.ERROR
+                                      : s === g.SUCCESS && r === g.SUCCESS
+                                        ? g.SUCCESS
+                                        : g.LOADING;
                             })({ isPdpLoading: u, fetchState: d, purchasesState: h }),
-                            C = null != s && null == o && "loading" === c,
-                            k = m === x.SUCCESS && C ? x.LOADING : m,
+                            C = null != r && null == o && "loading" === c,
+                            k = m === g.SUCCESS && C ? g.LOADING : m,
                             R = i.useMemo(
                                 () =>
-                                    null != s && null != o
+                                    null != r && null != o
                                         ? (function (e, t) {
                                               if (E.I.ALL.has(t)) return null;
-                                              let r = e.skus.find((e) => e.id === t),
-                                                  s = b.A.fromStorefrontProductRecord(e, { flattenVariantSkuId: t });
-                                              return null != r && null != s
-                                                  ? { skuId: t, sku: r, product: s, isOwned: !1, isViewed: !0 }
+                                              let s = e.skus.find((e) => e.id === t),
+                                                  r = b.A.fromStorefrontProductRecord(e, { flattenVariantSkuId: t });
+                                              return null != s && null != r
+                                                  ? { skuId: t, sku: s, product: r, isOwned: !1, isViewed: !0 }
                                                   : null;
-                                          })(o, s)
+                                          })(o, r)
                                         : null,
-                                [s, o],
+                                [r, o],
                             ),
                             _ = i.useMemo(
                                 () =>
-                                    l && k === x.SUCCESS && null != a
-                                        ? (function (e, t, r, s, l) {
+                                    l && k === g.SUCCESS && null != a
+                                        ? (function (e, t, s, r, l) {
                                               let i = null != l ? (0, O.v8)(l.product) : [];
                                               if (null == l || i.some((e) => t.has(e)))
-                                                  return j(e, t, r, s).map((e) => ({ ...e, isViewed: !1 }));
-                                              let n = j(e, new Set([...t, ...i]), r, s)
+                                                  return j(e, t, s, r).map((e) => ({ ...e, isViewed: !1 }));
+                                              let n = j(e, new Set([...t, ...i]), s, r)
                                                       .slice(0, 5)
                                                       .map((e) => ({ ...e, isViewed: !1 })),
                                                   { isPurchased: u, isPartiallyOwnedBundle: d } = (0, A.o)(
-                                                      r,
+                                                      s,
                                                       l.product,
                                                   );
                                               return [...n, { ...l, isOwned: u || d }];
-                                          })(a, r, { getPurchase: (e) => (null != e ? p.get(e) : void 0) }, f, R)
+                                          })(a, s, { getPurchase: (e) => (null != e ? p.get(e) : void 0) }, f, R)
                                         : Z,
-                                [l, k, a, r, p, f, R],
+                                [l, k, a, s, p, f, R],
                             );
                         return { status: k, items: _ };
-                    })({ seedSkuId: t, excludedSkuIds: r, viewedSkuId: s, isEnabled: l && o, isPdpLoading: u }),
+                    })({ seedSkuId: t, excludedSkuIds: s, viewedSkuId: r, isEnabled: l && o, isPdpLoading: u }),
                     p = i.useCallback(() => a(!o), [o, a]);
                 return {
-                    isVisible: l && (!o || c.status === x.LOADING || c.items.length > 0),
+                    isVisible: l && (!o || c.status === g.LOADING || c.items.length > 0),
                     isOpen: o,
                     onToggle: p,
                     similarItems: c,
@@ -452,19 +454,19 @@ let ep = Array.from({ length: 6 }, (e, t) => `skeleton-${t}`),
             })({
                 seedSkuId: a ? t : h,
                 excludedSkuIds: i.useMemo(() => new Set((0, O.v8)(d)), [d]),
-                viewedSkuId: r,
+                viewedSkuId: s,
                 isEnabled: o,
                 isPdpLoading: a,
             }),
             m = i.useId(),
             C = i.useCallback(
                 (e) =>
-                    s(
+                    r(
                         e.isViewed
                             ? { type: "GO_BACK" }
                             : { type: "SELECT_SIMILAR_ITEM", nextSkuId: e.skuId, leftSkuId: h },
                     ),
-                [s, h],
+                [r, h],
             );
         return (0, l.jsx)(_.default, {
             ...u,
@@ -474,18 +476,18 @@ let ep = Array.from({ length: 6 }, (e, t) => `skeleton-${t}`),
             footer: f.isVisible ? (0, l.jsx)(eA, { trayId: m, footer: f, onSelect: C }) : void 0,
         });
     };
-var em = r(850186);
+var em = s(850186);
 let eC = { isPurchased: !1, isPartiallyOwnedBundle: !1, isPartiallyOwnedVariantsGroup: !1 },
     ek = function (e) {
         let {
                 skuId: t,
-                flattenVariants: r = !1,
-                transitionState: s,
+                flattenVariants: s = !1,
+                transitionState: r,
                 onClose: E,
                 returnRef: y,
                 analyticsLocations: v,
-                analyticsSource: x,
-                tab: g,
+                analyticsSource: g,
+                tab: x,
                 giftRecipient: w,
                 giftingOrigin: T,
                 initialVariantSkuId: b,
@@ -503,69 +505,69 @@ let eC = { isPurchased: !1, isPartiallyOwnedBundle: !1, isPartiallyOwnedVariants
                 needsCategory: !0,
                 seedCategoryStore: !0,
                 includeUnpublished: L,
-                flattenVariants: !F && r,
+                flattenVariants: !F && s,
             }),
             { hasPreviouslyFetched: H, fetchPurchasesError: B } = (0, f.b5)(),
             q = H || null != B;
-        ((0, o.A)(Q.FYj), (0, c.pE)());
+        ((0, o.A)(Y.FYj), (0, c.pE)());
         let z = (0, n.cf)([I.A], () => (null != G ? (0, A.o)(I.A, G) : eC), [G]),
             W = G?.isCategoryReward === !0 && !z.isPurchased,
-            Y = (0, n.bG)([S.default], () => S.default.getCurrentUser()?.id),
-            $ = null != w && w.id !== Y;
+            $ = (0, n.bG)([S.default], () => S.default.getCurrentUser()?.id),
+            K = null != w && w.id !== $;
         i.useEffect(() => {
             "ready" === D && q && W && E();
         }, [D, q, W, E]);
-        let [K, Z] = i.useState(null);
-        if (null != G && (0, O.B1)(G) && K?.skuId !== N) {
+        let [Q, Z] = i.useState(null);
+        if (null != G && (0, O.B1)(G) && Q?.skuId !== N) {
             let e = F ? N : (b ?? t),
-                r = G.variants.findIndex((t) => t.skuId === e);
-            Z({ skuId: N, product: G, variantIndex: r, isApplied: -1 === r });
+                s = G.variants.findIndex((t) => t.skuId === e);
+            Z({ skuId: N, product: G, variantIndex: s, isApplied: -1 === s });
         }
         let J = (0, p.Q)(G ?? void 0);
-        (K?.skuId !== N || K.isApplied || J !== K.variantIndex || Z({ ...K, isApplied: !0 }),
+        (Q?.skuId !== N || Q.isApplied || J !== Q.variantIndex || Z({ ...Q, isApplied: !0 }),
             i.useEffect(() => {
-                null != K && K.variantIndex > -1 && (0, p.n)(K.product, K.variantIndex);
-            }, [K]));
-        let X = null != G && (0, O.B1)(G) && (K?.skuId !== N || !K.isApplied),
+                null != Q && Q.variantIndex > -1 && (0, p.n)(Q.product, Q.variantIndex);
+            }, [Q]));
+        let X = null != G && (0, O.B1)(G) && (Q?.skuId !== N || !Q.isApplied),
             ee = "ready" === D && q && !W && !X,
             et = i.useMemo(
                 () => (ee && null != G && null != U ? { skuId: N, product: G, category: U } : null),
                 [ee, N, G, U],
             ),
-            [er, es] = i.useState(null);
-        (null != et && et !== er && es(et),
+            [es, er] = i.useState(null);
+        (null != et && et !== es && er(et),
             "error" === D &&
-                null != er &&
-                er.skuId !== N &&
+                null != es &&
+                es.skuId !== N &&
                 (M({
                     type: "RESTORE",
-                    skuId: er.skuId,
-                    productSkuIds: (0, O.v8)(er.product),
-                    hasSwapped: er.skuId !== t,
+                    skuId: es.skuId,
+                    productSkuIds: (0, O.v8)(es.product),
+                    hasSwapped: es.skuId !== t,
                 }),
-                Z({ skuId: er.skuId, product: er.product, variantIndex: -1, isApplied: !0 })));
-        let el = et ?? er;
+                Z({ skuId: es.skuId, product: es.product, variantIndex: -1, isApplied: !0 })));
+        let el = et ?? es;
         if (null != el) {
             let e = {
-                transitionState: s,
+                transitionState: r,
                 onClose: E,
                 returnRef: y,
                 product: el.product,
                 category: el.category,
                 analyticsLocations: v,
-                analyticsSource: x,
-                tab: g,
+                analyticsSource: g,
+                tab: x,
                 giftRecipient: w,
                 giftingOrigin: T,
                 isSwapping: el.skuId !== N,
             };
-            return $
+            return K
                 ? (0, l.jsx)(_.default, { ...e })
                 : (0, l.jsx)(eE, { ...e, seedSkuId: N, viewedSkuId: P, onNavigate: M });
         }
         return (0, l.jsx)(u.EO, {
             returnRef: y,
-            transitionState: s,
+            transitionState: r,
             size: u.rI.DYNAMIC,
             parentComponent: "CollectiblesShopStandaloneProductDetailsModal",
             children: (0, l.jsx)(u.$m, {

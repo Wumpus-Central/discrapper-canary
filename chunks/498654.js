@@ -1,6 +1,7 @@
 e.exports = {
     qr: "footer_Tek8Yo",
     L$: "toggle_Tek8Yo",
+    BJ: "toggleText_Tek8Yo",
     OG: "trayReveal_Tek8Yo",
     Fm: "tray_Tek8Yo",
     ld: "items_Tek8Yo",

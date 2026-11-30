@@ -12,11 +12,19 @@
 
 .toggle_Tek8Yo {
     align-items: center;
+    align-self: flex-start;
+    cursor: pointer;
     display: flex;
     flex: none;
     gap: var(--space-4);
     margin-top: var(--space-12);
     white-space: nowrap
+}
+
+.toggle_Tek8Yo:focus-visible .toggleText_Tek8Yo,
+.toggle_Tek8Yo:hover .toggleText_Tek8Yo,
+:where(.decorate-links) .toggleText_Tek8Yo {
+    text-decoration: underline
 }
 
 .trayReveal_Tek8Yo {
@@ -184,4 +192,4 @@
     min-width: 320px
 }
 
-/*# sourceMappingURL=fe8563d4d9c365a3.css.map*/
+/*# sourceMappingURL=8056c2ab6272befe.css.map*/
