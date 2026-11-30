@@ -1288,7 +1288,7 @@ function e2() {
                     children: [
                         (0, l.jsx)(s.Y, {
                             targetElementRef: E,
-                            shouldShow: y && A,
+                            shouldShow: A,
                             onRequestClose: o.jD,
                             position: "bottom",
                             align: "left",
