@@ -736,6 +736,7 @@
 }
 
 .settingsContainer_BFckb0 {
+    contain: layout;
     container-type: inline-size;
 }
 
@@ -959,4 +960,4 @@
     }
 }
 
-/*# sourceMappingURL=5cbb82e2bdb90a4d.css.map*/
+/*# sourceMappingURL=8f7ca1b5a923cf2e.css.map*/
