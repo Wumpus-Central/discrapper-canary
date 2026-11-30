@@ -481,8 +481,8 @@
 
 .globe_6tX_8K {
     flex-shrink: 0;
-    height: 112px;
-    width: 150px
+    height: var(--custom-checkpoint-globe-height);
+    width: var(--custom-checkpoint-globe-width)
 }
 
 .canvas_cFRUxj {
@@ -1361,4 +1361,4 @@
     z-index: 1
 }
 
-/*# sourceMappingURL=801781.9ee9c0128b25b64e.css.map*/
+/*# sourceMappingURL=801781.d8f9b96bd252009f.css.map*/
