@@ -58,7 +58,7 @@ n.d(
                 _ = c === E.fg.WINDOWS || c === E.fg.LINUX,
                 f = r.useMemo(() => c === E.fg.OSX && "rtl" === A.Ay.getSystemUIDirection(), [c]);
             return (0, i.jsxs)("div", {
-                className: s()(h.M0, { [h.CP]: f }, o),
+                className: s()(h.M0, { [h.CP]: f, [h.L_]: (0, E.xl)() }, o),
                 onDoubleClick: u,
                 "data-window-chrome": "true",
                 children: [

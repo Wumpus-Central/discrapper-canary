@@ -1423,72 +1423,162 @@ html .tabBadge_u88IQl {
     animation: fadeOut_dDiSsj .3s forwards
 }
 
-.backForwardButtons_nS9Yqn {
-    --custom-bf-button-radius: var(--custom-app-top-bar-item-radius);
-    --custom-bf-outer-padding: var(--space-6);
-    --custom-bf-inner-padding: 2px;
+.clickable_fErCLM {
     align-items: center;
+    border-radius: var(--custom-app-top-bar-item-radius);
+    color: var(--icon-muted);
+    cursor: pointer;
     display: flex;
-    flex-direction: row;
-    gap: 2px;
+    height: var(--space-24);
     justify-content: center;
-    min-width: var(--custom-guild-list-width)
+    position: relative;
+    width: var(--space-24)
+}
+
+.clickable_fErCLM:hover:not(.disabled_fErCLM) {
+    background-color: var(--interactive-background-hover);
+    color: var(--interactive-icon-hover)
+}
+
+.clickable_fErCLM.selected_fErCLM:not(.disabled_fErCLM),
+.clickable_fErCLM:active:not(.disabled_fErCLM),
+.clickable_fErCLM[aria-expanded=true]:not(.disabled_fErCLM) {
+    color: var(--interactive-icon-active)
+}
+
+.clickable_fErCLM:active:not(.disabled_fErCLM) {
+    background-color: var(--interactive-background-active)
+}
+
+.clickable_fErCLM.disabled_fErCLM {
+    cursor: default;
+    opacity: .5
+}
+
+.badgeContainer_fErCLM {
+    display: flex;
+    justify-content: center;
+    position: relative
+}
+
+.badge_fErCLM {
+    --custom-badge-size: 6px;
+    --custom-icon-offset: calc(25% - var(--custom-badge-size)/2);
+    background-color: var(--background-feedback-notification);
+    border-radius: 100%;
+    bottom: var(--custom-icon-offset);
+    height: var(--custom-badge-size);
+    inset-inline-end: var(--custom-icon-offset);
+    position: absolute;
+    width: var(--custom-badge-size)
+}
+
+.enable-forced-colors .clickable_fErCLM {
+    background-color: ButtonFace;
+    color: ButtonText
+}
+
+.enable-forced-colors .clickable_fErCLM:active,
+.enable-forced-colors .clickable_fErCLM:hover {
+    background-color: ButtonFace;
+    color: ButtonText
+}
+
+.enable-forced-colors .clickable_fErCLM.selected_fErCLM,
+.enable-forced-colors .clickable_fErCLM:active,
+.enable-forced-colors .clickable_fErCLM[aria-expanded=true] {
+    color: ButtonText
+}
+
+.enable-forced-colors .badge_fErCLM {
+    background-color: Highlight
+}
+
+.button_BK6Jgv {
+    display: flex;
+    flex-shrink: 0
+}
+
+.backForwardButtons_nS9Yqn {
+    --custom-bf-channel-row-margin: var(--space-xs);
+    --custom-bf-channel-icon-center: calc(var(--custom-guild-list-width) + var(--custom-bf-channel-row-margin) + var(--space-xs) + var(--space-20)/2);
+    align-items: center;
+    align-self: stretch;
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-8);
+    padding: var(--space-4) var(--space-8)
 }
 
 .platform-osx .backForwardButtons_nS9Yqn {
-    margin-inline-start: calc(var(--custom-bf-outer-padding)*-1);
-    min-width: unset
+    --custom-bf-fixed-controls-inset: 9px;
+    --custom-bf-fixed-controls-end: calc(var(--custom-bf-fixed-controls-inset) + 60px);
+    margin-inline-start: calc(max(100 / var(--custom-zoom, 100) * (var(--custom-bf-native-controls-end, var(--custom-bf-fixed-controls-end)) + var(--space-8)),
+                var(--custom-bf-channel-icon-center) - var(--space-24) / 2) - var(--custom-title-bar-leading-inset));
+    padding-inline-start: 0
 }
 
-.platform-osx.density-compact .backForwardButtons_nS9Yqn {
-    margin-inline-start: var(--space-6)
+.platform-osx.refresh-title-bar-large .backForwardButtons_nS9Yqn {
+    --custom-bf-fixed-controls-inset: 14px
 }
 
-.platform-win.density-compact .backForwardButtons_nS9Yqn {
-    --custom-bf-button-radius: 5px
+.platform-linux .backForwardButtons_nS9Yqn,
+.platform-win .backForwardButtons_nS9Yqn {
+    --custom-bf-arrow-group-width: max(var(--custom-guild-list-width), calc(var(--space-24)*2 + var(--space-8)));
+    gap: 0;
+    padding-inline: 0
 }
 
-.backForwardButtons_nS9Yqn .button_nS9Yqn {
+.platform-linux .backForwardButtons_nS9Yqn .arrows_nS9Yqn,
+.platform-win .backForwardButtons_nS9Yqn .arrows_nS9Yqn {
     align-items: center;
-    color: var(--interactive-text-default);
     display: flex;
-    height: var(--space-24);
+    flex: 0 0 var(--custom-bf-arrow-group-width);
+    gap: var(--space-8);
     justify-content: center
 }
 
-.backForwardButtons_nS9Yqn .button_nS9Yqn.back_nS9Yqn {
-    border-end-start-radius: var(--custom-bf-button-radius);
-    border-start-start-radius: var(--custom-bf-button-radius);
-    padding-inline: var(--custom-bf-outer-padding) var(--custom-bf-inner-padding)
+.platform-linux .backForwardButtons_nS9Yqn .search_nS9Yqn,
+.platform-win .backForwardButtons_nS9Yqn .search_nS9Yqn {
+    display: flex;
+    flex-shrink: 0;
+    margin-inline-start: max(0px, calc(var(--custom-bf-channel-icon-center) - var(--custom-bf-arrow-group-width) - var(--space-8) - var(--space-24)/2));
+    padding-inline: var(--space-8)
 }
 
-.backForwardButtons_nS9Yqn .button_nS9Yqn.forward_nS9Yqn {
-    border-end-end-radius: var(--custom-bf-button-radius);
-    border-start-end-radius: var(--custom-bf-button-radius);
-    padding-inline: var(--custom-bf-inner-padding) var(--custom-bf-outer-padding)
+.refresh-fast-follow-avatars .backForwardButtons_nS9Yqn {
+    --custom-bf-channel-row-margin: min(var(--space-xs), var(--space-8))
 }
 
-.backForwardButtons_nS9Yqn .button_nS9Yqn:not(.disabled_nS9Yqn):hover {
-    background-color: var(--background-mod-normal);
-    color: var(--interactive-text-hover);
+.arrows_nS9Yqn {
+    display: contents
+}
+
+.button_nS9Yqn {
+    align-items: center;
+    border-radius: var(--custom-app-top-bar-item-radius);
+    box-sizing: border-box;
+    color: var(--interactive-icon-default);
+    display: flex;
+    height: var(--space-24);
+    justify-content: center;
+    width: var(--space-24)
+}
+
+.button_nS9Yqn:not(.disabled_nS9Yqn):hover {
+    background-color: var(--interactive-background-hover);
+    color: var(--interactive-icon-hover);
     cursor: pointer
 }
 
-.backForwardButtons_nS9Yqn .button_nS9Yqn:active {
-    opacity: .7
+.button_nS9Yqn:not(.disabled_nS9Yqn):active {
+    background-color: var(--interactive-background-active);
+    color: var(--interactive-icon-active)
 }
 
-.backForwardButtons_nS9Yqn .button_nS9Yqn.disabled_nS9Yqn {
+.button_nS9Yqn.disabled_nS9Yqn {
     opacity: .3
 }
 
-.navigationTooltip_nS9Yqn {
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    justify-content: center;
-    text-align: center
-}
-
-/*# sourceMappingURL=599618.55cd690a11ed3044.css.map*/
+/*# sourceMappingURL=206303.2aa10bee583a8b70.css.map*/

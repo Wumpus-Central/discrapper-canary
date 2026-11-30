@@ -117,7 +117,7 @@ function ei(e) {
             (0, F.L3)(
                 e,
                 async () => {
-                    let { default: e } = await Promise.all([n.e(918024), n.e(434691), n.e(787847)]).then(
+                    let { default: e } = await Promise.all([n.e(434691), n.e(918024), n.e(787847)]).then(
                         n.bind(n, 842810),
                     );
                     return (n) => (0, a.jsx)(e, { ...n, badge: t, onClosePopout: s, onAction: i });

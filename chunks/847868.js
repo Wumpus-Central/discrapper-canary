@@ -1298,6 +1298,7 @@ function e2() {
                                 (0, l.jsx)(u.A, {
                                     ref: b,
                                     icon: a.PlusLargeIcon,
+                                    size: "xs",
                                     onClick: e6,
                                     disabled: null != P,
                                     selected: A,

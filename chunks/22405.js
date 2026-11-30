@@ -10,6 +10,7 @@ t.exports = {
     dS: "disablePointerEvents_3zSH5d",
     kU: "winButtons_3zSH5d",
     DD: "title_3zSH5d",
+    L_: "desktop_3zSH5d",
     Fx: "winButtonsWithDivider_3zSH5d",
     R6: "winButton_3zSH5d",
     T0: "winButtonMinMax_3zSH5d",

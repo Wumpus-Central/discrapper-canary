@@ -650,7 +650,7 @@ var i = {
     "./ScreenSlashIcon.web.tsx": ["1215", [587732]],
     "./ExperimentalSnowflakeIcon.web.tsx": ["406122", [782711]],
     "./VrHeadsetIcon.web.tsx": ["738678", []],
-    "./ArrowLargeLeftIcon.web.tsx": ["548411", [918024]],
+    "./ArrowLargeLeftIcon.web.tsx": ["548411", []],
     "./LinkshellIcon.web.tsx": ["123510", [90363]],
     "./ScreenXIcon.web.tsx": ["959988", []],
     "./SlashPlusIcon.web.tsx": ["682955", [573912]],
