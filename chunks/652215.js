@@ -3921,6 +3921,7 @@ var ih =
         (eP.EARNED_DECISION_ROUNDTRIP = "earned_decision_roundtrip"),
         (eP.QUEST_ASSET_LOADING_FAILURE = "quest_asset_loading_failure"),
         (eP.QUEST_CONTENT_RENDERING_FAILURE = "quest_content_rendering_failure"),
+        (eP.AD_CLIENT_ACTION_FAILED = "ad_client_action_failed"),
         (eP.QUEST_BAR_RENDER_PERFORMANCE_MEASURED = "quest_bar_render_performance_measured"),
         (eP.QUEST_SHARE_LINK_DEEP_LINKED_INTO_DESKTOP_CLIENT = "quest_share_link_deep_linked_into_desktop_client"),
         (eP.QUEST_SHARE_LINK_DEEP_LINKED_INTO_MOBILE_CLIENT = "quest_share_link_deep_linked_into_mobile_client"),
