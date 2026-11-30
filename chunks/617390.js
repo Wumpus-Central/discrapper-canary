@@ -12,6 +12,9 @@ a.d(
                 ...n.A.getAnalyticsProperties(),
             });
         },
+        GM: function (e) {
+            r.default.track(s.HAw.CHECKPOINT_2026_CARD_SAVE_CLICKED, { checkpoint_card_type: e });
+        },
         Jt: function (e, t) {
             r.default.track(s.HAw.CHECKPOINT_2026_CARD_CLICKED, {
                 other_user_id: e,

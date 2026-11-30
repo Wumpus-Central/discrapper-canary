@@ -5643,7 +5643,7 @@
     "name": "2026-11-build-a-bear-images",
     "kind": "user",
     "defaultConfig": {
-      "canSaveCharacter": false
+      "canSaveImages": false
     },
     "variations": {
       "0": {
@@ -5651,7 +5651,7 @@
         "variant": 0
       },
       "1": {
-        "canSaveCharacter": true
+        "canSaveImages": true
       }
     }
   },

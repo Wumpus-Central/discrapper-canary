@@ -169,6 +169,7 @@ n.d(
                 topGame: e.topGame,
             };
         },
+        So: S,
         _S: C,
         b5: function (e) {
             switch (e.version) {

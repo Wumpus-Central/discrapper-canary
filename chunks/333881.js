@@ -1090,7 +1090,7 @@ function nH(e) {
                   })
                 : null),
         tz =
-            null != (nY = (0, f.lw)(n1.getContentMessage())) && (0, m.Mt)("message_context_menu")
+            null != (nY = (0, f.lw)(n1.getContentMessage())) && (0, m.aT)("message_context_menu")
                 ? (0, l.jsx)(r.Dr, {
                       id: "save-checkpoint-character",
                       label: I.intl.string(_.default.CYcfZo),

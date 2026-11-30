@@ -346,6 +346,25 @@
     opacity: 1
 }
 
+.actions_xvJRtY {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-16)
+}
+
+.action_xvJRtY {
+    gap: var(--space-8);
+    height: 40px;
+    padding-inline: var(--space-20)
+}
+
+.label_xvJRtY {
+    font-size: 18px;
+    line-height: 24px;
+    text-transform: uppercase
+}
+
 .content_d6Z3Ps {
     display: grid;
     flex-grow: 1;
@@ -1370,4 +1389,4 @@
     z-index: 1
 }
 
-/*# sourceMappingURL=34494.60d940d7935dfe9c.css.map*/
+/*# sourceMappingURL=34494.930630e820835cca.css.map*/

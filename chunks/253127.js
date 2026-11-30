@@ -704,7 +704,7 @@ if (null == e6 || "0.0.0" !== e6.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new eW.A().log(
-    `[BUILD INFO] Release Channel: ${e5}, Build Number: 681965, Version Hash: cef15a6e75e0b485b1abae89d4d1458d4086a77e`,
+    `[BUILD INFO] Release Channel: ${e5}, Build Number: 681978, Version Hash: 6e8c9022b58730d2df8005ad6273c39ab05d8315`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eg.A.initBasic(),
@@ -776,7 +776,7 @@ let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "681965";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "681978";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || eF.Ay.setCrashInformation(eU.du.BuildNumber, r);
         let s = eV?.processUtils?.getLastCrash;
@@ -2228,7 +2228,8 @@ let rt = (0, i9.qT)({
             n.e(894292),
             n.e(242967),
             n.e(557729),
-            n.e(463143),
+            n.e(537014),
+            n.e(693615),
             n.e(804365),
             n.e(332447),
             n.e(910471),
@@ -4373,7 +4374,8 @@ let ss = (0, i9.Fe)({
                 n.e(942186),
                 n.e(242967),
                 n.e(557729),
-                n.e(463143),
+                n.e(537014),
+                n.e(693615),
                 n.e(363750),
                 n.e(28420),
                 n.e(477550),
@@ -17270,7 +17272,7 @@ let pV = "isHideDevBanner",
                     className: to()(pB.Wz, pB.mr),
                     children: [
                         (0, b.jsx)(pF, { className: pB.Kk }),
-                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "681965" }),
+                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "681978" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })
@@ -32634,7 +32636,7 @@ let Rm = (0, i9.Fe)({
         createPromise: () =>
             Promise.all([
                 n.e(102170),
-                n.e(521332),
+                n.e(474750),
                 n.e(80148),
                 n.e(993103),
                 n.e(636373),
@@ -46304,7 +46306,7 @@ let Gf = (0, tj.Fe)({
     createPromise: () =>
         Promise.all([
             n.e(860350),
-            n.e(398384),
+            n.e(251400),
             n.e(545666),
             n.e(249169),
             n.e(880150),
@@ -46668,7 +46670,7 @@ let Gf = (0, tj.Fe)({
             n.e(411938),
             n.e(198496),
             n.e(77413),
-            n.e(521332),
+            n.e(474750),
             n.e(267526),
             n.e(669174),
             n.e(967062),
@@ -46917,7 +46919,8 @@ let Gf = (0, tj.Fe)({
             n.e(942186),
             n.e(242967),
             n.e(557729),
-            n.e(463143),
+            n.e(537014),
+            n.e(693615),
             n.e(363750),
             n.e(28420),
             n.e(477550),
@@ -47550,6 +47553,7 @@ let Gf = (0, tj.Fe)({
             n.e(28456),
             n.e(603303),
             n.e(825486),
+            n.e(427527),
             n.e(24889),
             n.e(522261),
             n.e(213924),
@@ -47678,7 +47682,7 @@ let Gf = (0, tj.Fe)({
             n.e(967874),
             n.e(512162),
             n.e(866008),
-            n.e(358312),
+            n.e(256983),
             n.e(531158),
             n.e(582486),
             n.e(482511),
@@ -49278,7 +49282,7 @@ let xL = (0, i9.Fe)({
                 n.e(589302),
                 n.e(872859),
                 n.e(912261),
-                n.e(398384),
+                n.e(251400),
                 n.e(44141),
                 n.e(959880),
                 n.e(188941),
@@ -49662,7 +49666,7 @@ let xz = (0, i9.Fe)({
                 n.e(560338),
                 n.e(589302),
                 n.e(25300),
-                n.e(398384),
+                n.e(251400),
                 n.e(355059),
                 n.e(226589),
                 n.e(611137),

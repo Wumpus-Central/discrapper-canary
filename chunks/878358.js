@@ -65,21 +65,21 @@ function U(e) {
         ],
     });
 }
-function G(e) {
-    let { stats: t } = e,
-        { topGuild: a, topGuildAcronymCharacter: n, topEmoji: s, topGame: d } = t,
-        l = r.useMemo(
-            () => (null != a ? N.Ay.getGuildIconURL({ id: a.guildId, icon: a.guildIcon, size: 16 }) : void 0),
-            [a],
-        ),
+function H(e) {
+    let { stats: t, iconSize: a } = e,
+        { topGuild: n, topGuildAcronymCharacter: s, topEmoji: d, topGame: l } = t,
         o = r.useMemo(
-            () =>
-                d?.applicationImageId != null
-                    ? N.Ay.getApplicationIconURL({ id: d.applicationId, icon: d.applicationImageId, size: 16 })
-                    : void 0,
-            [d],
+            () => (null != n ? N.Ay.getGuildIconURL({ id: n.guildId, icon: n.guildIcon, size: a }) : void 0),
+            [n, a],
         ),
-        _ = r.useMemo(() => (null != l ? (0, i.jsx)(k, { src: l }) : (0, i.jsx)(P, { character: n })), [l, n]);
+        _ = r.useMemo(
+            () =>
+                l?.applicationImageId != null
+                    ? N.Ay.getApplicationIconURL({ id: l.applicationId, icon: l.applicationImageId, size: a })
+                    : void 0,
+            [l, a],
+        ),
+        m = r.useMemo(() => (null != o ? (0, i.jsx)(k, { src: o }) : (0, i.jsx)(P, { character: s })), [o, s]);
     return (0, i.jsxs)("ul", {
         className: y.M1,
         children: [
@@ -91,7 +91,7 @@ function G(e) {
                 icon: (0, i.jsx)(h.ChatIcon, { color: c.A.colors.ICON_OVERLAY_DARK, size: "xs" }),
                 stat: t.messages,
             }),
-            null != t.topGuildName ? (0, i.jsx)(U, { icon: _, stat: t.topGuildName }) : null,
+            null != t.topGuildName ? (0, i.jsx)(U, { icon: m, stat: t.topGuildName }) : null,
             (0, i.jsx)(U, {
                 icon: (0, i.jsx)(f.ServerIcon, { color: c.A.colors.ICON_OVERLAY_DARK, size: "xs" }),
                 stat: t.topGuildDaysInteracted,
@@ -100,9 +100,9 @@ function G(e) {
                 icon: (0, i.jsx)(b.ReactionIcon, { color: c.A.colors.ICON_OVERLAY_DARK, size: "xs" }),
                 stat: t.reactions,
             }),
-            null != t.topEmojiName && null != s
+            null != t.topEmojiName && null != d
                 ? (0, i.jsx)(U, {
-                      icon: (0, i.jsx)(g.A, { emojiId: s.emojiId, emojiName: s.emojiName, alt: "", className: y.Gl }),
+                      icon: (0, i.jsx)(g.A, { emojiId: d.emojiId, emojiName: d.emojiName, alt: "", className: y.Gl }),
                       stat: t.topEmojiName,
                   })
                 : null,
@@ -112,14 +112,14 @@ function G(e) {
             }),
             null != t.topGameName
                 ? (0, i.jsx)(U, {
-                      icon: null != o ? (0, i.jsx)(k, { src: o }) : (0, i.jsx)(D, {}),
+                      icon: null != _ ? (0, i.jsx)(k, { src: _ }) : (0, i.jsx)(D, {}),
                       stat: t.topGameName,
                   })
                 : null,
         ],
     });
 }
-function H() {
+function G() {
     return (0, i.jsx)("div", {
         className: y.qr,
         "aria-hidden": !0,
@@ -171,27 +171,28 @@ a.d(
     {},
     {
         A: function (e) {
-            let { checkpointData: t, onCTAClick: a } = e,
-                { character: n, stats: c, cardColorPalette: d } = t,
-                l = (0, w.A)(n, 224),
-                u = null != n && null != c,
-                h = (0, A.FX)("Checkpoint2026CardDisplayComponent") ? a : void 0,
-                f = r.useMemo(() => (null != c ? (0, v.R8)(c) : null), [c]);
+            let { checkpointData: t, onCTAClick: a, scale: n = 1, animate: c } = e,
+                { character: d, stats: l, cardColorPalette: u } = t,
+                h = (0, w.A)(d, 224 * n),
+                f = null != d && null != l,
+                b = (0, A.FX)("Checkpoint2026CardDisplayComponent") ? a : void 0,
+                p = r.useMemo(() => (null != l ? (0, v.R8)(l) : null), [l]);
             return (0, i.jsxs)(j.A, {
-                cardColorPalette: d,
+                cardColorPalette: u,
                 size: T.W.SM,
-                className: s()(y.Nr, { [y.Q9]: u, [y.jI]: null != h }),
+                className: s()(y.Nr, { [y.Q9]: f, [y.jI]: null != b }),
                 style: L,
-                isLoading: "loading" === l.status,
-                inert: "loading" === l.status,
+                isLoading: "loading" === h.status,
+                inert: "loading" === h.status,
+                animate: c,
                 children: [
                     (0, i.jsx)(o.A, { children: R.intl.string(M.default.Og2R9d) }),
                     (0, i.jsx)(S.A, {}),
-                    (0, i.jsx)(C.A, { variant: null != n ? "full" : "short", className: y.Ss }),
-                    null != n ? (0, i.jsx)(E.A, { character: n, images: l, className: y.AM }) : null,
-                    null != f ? (0, i.jsx)(G, { stats: f }) : null,
-                    (0, i.jsx)(H, {}),
-                    null != h ? (0, i.jsx)(K, { onClick: h }) : null,
+                    (0, i.jsx)(C.A, { variant: null != d ? "full" : "short", className: y.Ss }),
+                    null != d ? (0, i.jsx)(E.A, { character: d, images: h, className: y.AM }) : null,
+                    null != p ? (0, i.jsx)(H, { stats: p, iconSize: 16 * n }) : null,
+                    (0, i.jsx)(G, {}),
+                    null != b ? (0, i.jsx)(K, { onClick: b }) : null,
                 ],
             });
         },

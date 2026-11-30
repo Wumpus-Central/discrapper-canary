@@ -2,7 +2,7 @@ var o = n(477900),
     a = n(582128),
     i = n(284009),
     u = n.n(i);
-let r = 588245 != n.j ? a.createContext(void 0) : null;
+let r = a.createContext(void 0);
 n.d(
     t,
     {},
@@ -18,14 +18,18 @@ n.d(
                     return (
                         u()(null != i, "useComponentToImageContext must be used within a ComponentToImageProvider"),
                         new Promise((e, a) => {
+                            function r() {
+                                (u()(
+                                    null != i,
+                                    "useComponentToImageContext must be used within a ComponentToImageProvider",
+                                ),
+                                    l(!1),
+                                    i.setComponentToSnapshot(null));
+                            }
                             (l(!0),
                                 i.setComponentToSnapshot(
                                     t({
                                         generateImageRef: async function (t) {
-                                            u()(
-                                                null != i,
-                                                "useComponentToImageContext must be used within a ComponentToImageProvider",
-                                            );
                                             try {
                                                 let { snapdom: a } = await n.e(763632).then(n.bind(n, 588339)),
                                                     i = await a.toBlob(t, { ...o, format: "png" });
@@ -33,8 +37,11 @@ n.d(
                                             } catch (e) {
                                                 a(e);
                                             } finally {
-                                                (l(!1), i.setComponentToSnapshot(null));
+                                                r();
                                             }
+                                        },
+                                        rejectImage: function (e) {
+                                            (a(e), r());
                                         },
                                     }),
                                 ));

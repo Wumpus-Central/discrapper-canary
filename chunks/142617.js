@@ -26,8 +26,8 @@ let r = (0, i.mj)({
     o = (0, i.mj)({
         name: "2026-11-build-a-bear-images",
         kind: "user",
-        defaultConfig: { canSaveCharacter: !1 },
-        variations: { 0: { canSaveCharacter: !1 }, 1: { canSaveCharacter: !0 } },
+        defaultConfig: { canSaveImages: !1 },
+        variations: { 0: { canSaveImages: !1 }, 1: { canSaveImages: !0 } },
     });
 n.d(
     t,
@@ -41,7 +41,11 @@ n.d(
             let { enabled: t } = a.useConfig({ location: e });
             return t;
         },
-        Mt: function (e) {
+        Pr: function (e) {
+            let { enabled: t } = l.useConfig({ location: e });
+            return t;
+        },
+        aT: function (e) {
             if (
                 !(function (e) {
                     let { enabled: t } = a.getConfig({ location: e });
@@ -49,11 +53,7 @@ n.d(
                 })(e)
             )
                 return !1;
-            let { canSaveCharacter: t } = o.getConfig({ location: e });
-            return t;
-        },
-        Pr: function (e) {
-            let { enabled: t } = l.useConfig({ location: e });
+            let { canSaveImages: t } = o.getConfig({ location: e });
             return t;
         },
         hF: function (e) {

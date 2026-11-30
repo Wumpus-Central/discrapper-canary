@@ -9,4 +9,7 @@ t.exports = {
     Gt: "frame_xvJRtY",
     Nr: "card_xvJRtY",
     KD: "checked_xvJRtY",
+    o1: "actions_xvJRtY",
+    XI: "action_xvJRtY",
+    Pf: "label_xvJRtY",
 };
