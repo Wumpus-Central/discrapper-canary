@@ -767,6 +767,16 @@
     position: relative
 }
 
+.waterfallEnded_wfmW80 .waterfallRow_wfmW80 .timelinePane_wfmW80:before {
+    background: var(--icon-feedback-warning);
+    bottom: 0;
+    content: "";
+    inset-inline-start: calc(var(--custom-conjure-perf-trace-ended)*1%);
+    position: absolute;
+    top: 0;
+    width: 1px
+}
+
 .tick_wfmW80 {
     align-items: center;
     bottom: 0;
@@ -854,6 +864,10 @@
 
 .smaller_wfmW80 {
     background: var(--icon-muted)
+}
+
+.endMark_wfmW80 {
+    background: var(--icon-feedback-warning)
 }
 
 .barSmaller_wfmW80 {
@@ -1047,4 +1061,4 @@
     flex: none
 }
 
-/*# sourceMappingURL=4f5ad23469ad7313.css.map*/
+/*# sourceMappingURL=96db69061465ceea.css.map*/
