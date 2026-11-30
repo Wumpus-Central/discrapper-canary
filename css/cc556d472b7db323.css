@@ -283,7 +283,11 @@
 }
 
 .header_hNjocA {
-    padding: var(--space-12) var(--space-8) var(--space-4)
+    padding: var(--space-8) var(--space-8) var(--space-4)
+}
+
+.header_hNjocA:not(:first-child) {
+    padding-top: var(--space-16)
 }
 
 .row_hNjocA {
@@ -342,7 +346,7 @@
     box-sizing: border-box;
     gap: var(--space-8);
     max-height: min(calc(var(--space-192)*2), calc(100vh - var(--space-96)));
-    padding: var(--space-8) var(--space-8) 0;
+    padding: var(--space-16) var(--space-16) 0;
     width: 356px
 }
 
@@ -355,11 +359,12 @@
 .list_XEgn-F {
     gap: var(--space-4);
     margin-block-end: var(--space-8);
-    margin-inline-end: calc(var(--space-8)*-1);
+    margin-inline: calc(var(--space-8)*-1) calc(var(--space-16)*-1);
     padding-bottom: var(--space-4)
 }
 
 .emptyState_XEgn-F {
+    margin-inline: calc(var(--space-8)*-1);
     padding: var(--space-24) var(--space-16);
     text-align: center
 }
@@ -398,4 +403,4 @@
     -webkit-app-region: no-drag
 }
 
-/*# sourceMappingURL=c1473f9850579497.css.map*/
+/*# sourceMappingURL=cc556d472b7db323.css.map*/
