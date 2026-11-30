@@ -49,17 +49,6 @@ n.d(
             let { enabled: t } = l.useConfig({ location: e });
             return t;
         },
-        aT: function (e) {
-            if (
-                !(function (e) {
-                    let { enabled: t } = a.getConfig({ location: e });
-                    return t;
-                })(e)
-            )
-                return !1;
-            let { canSaveImages: t } = o.getConfig({ location: e });
-            return t;
-        },
         hF: function (e) {
             let { mode: t } = s.useConfig({ location: e });
             return t;

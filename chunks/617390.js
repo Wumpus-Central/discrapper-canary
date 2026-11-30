@@ -68,8 +68,5 @@ a.d(
         lw: function (e) {
             r.default.track(s.HAw.CHECKPOINT_2026_STARTED, { source: e, ...n.A.getAnalyticsProperties() });
         },
-        p3: function () {
-            r.default.track(s.HAw.CHECKPOINT_2026_CHARACTER_SAVE_CLICKED);
-        },
     },
 );

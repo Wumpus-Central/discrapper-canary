@@ -21,21 +21,6 @@ let p = [a.pJ.HOURS, a.pJ.MINUTES],
     g = new Set([r.Q.DEFAULT, r.Q.STATS_ONLY]),
     T = [128, 256, 512, 768, 1024],
     S = Math.max(...T);
-function N(e, t) {
-    let n = [];
-    return (
-        (0, _.fA)(e.wearable).forEach((i) => {
-            let r = e[i],
-                a = _.qM[i][r]?.layer;
-            null != a && "" !== a && n.push(`${a}?height=${t}&width=${t}&format=webp`);
-        }),
-        n
-    );
-}
-function C(e) {
-    let t = e.components[0];
-    return null == t || t.type !== s.I5.CHECKPOINT_CARD ? null : t.checkpointData;
-}
 n.d(
     t,
     {},
@@ -170,7 +155,10 @@ n.d(
             };
         },
         So: S,
-        _S: C,
+        _S: function (e) {
+            let t = e.components[0];
+            return null == t || t.type !== s.I5.CHECKPOINT_CARD ? null : t.checkpointData;
+        },
         b5: function (e) {
             switch (e.version) {
                 case A.wk.V2025:
@@ -180,13 +168,6 @@ n.d(
                 default:
                     return null;
             }
-        },
-        dC: function (e) {
-            return N(e, S);
-        },
-        lw: function (e) {
-            let t = C(e);
-            return t?.version === A.wk.V2026 ? (t.character ?? null) : null;
         },
         q6: function (e) {
             var t, n;
@@ -247,8 +228,19 @@ n.d(
                   };
         },
         vF: function (e, t) {
-            let n;
-            return N(e, ((n = t * (0, d.A)()), T.find((e) => e >= n) ?? S));
+            var n, i;
+            let r, a;
+            return (
+                (n = e),
+                (i = ((r = t * (0, d.A)()), T.find((e) => e >= r) ?? S)),
+                (a = []),
+                (0, _.fA)(n.wearable).forEach((e) => {
+                    let t = n[e],
+                        r = _.qM[e][t]?.layer;
+                    null != r && "" !== r && a.push(`${r}?height=${i}&width=${i}&format=webp`);
+                }),
+                a
+            );
         },
     },
 );
