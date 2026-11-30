@@ -37,7 +37,7 @@ n.d(
                     promotionId: y,
                     dismissibleContent: r.M.PREMIUM_MARKETING_MOMENT_REMINDER_UPSELL,
                 }),
-                { icon: v, iconPosition: D } = (0, p.x)({ buttonAction: g.button?.buttonAction });
+                { icon: v, iconPosition: D } = (0, p.xh)({ buttonAction: g.button?.buttonAction });
             function L() {
                 return f(I.i.USER_DISMISS);
             }
@@ -46,7 +46,7 @@ n.d(
                         ? {
                               text: P.content,
                               variant: "expressive",
-                              onClick: (0, p.h)({
+                              onClick: (0, p.h3)({
                                   buttonAction: g.button.buttonAction,
                                   deeplinkSection: g.button.deeplinkSection,
                                   applicationId: g.button.navigableStorefrontApplicationId?.value,

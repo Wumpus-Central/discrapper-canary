@@ -394,7 +394,7 @@ var i = {
     "./ThemeDarkIcon.web.tsx": ["943255", [886492]],
     "./ChannelListIcon.web.tsx": ["673185", [269786]],
     "./LockUnlockedIcon.web.tsx": ["328162", [632607]],
-    "./ScreenStreamIcon.web.tsx": ["500060", [830221]],
+    "./ScreenStreamIcon.web.tsx": ["500060", []],
     "./BlurBackgroundIcon.web.tsx": ["635739", []],
     "./TrophyIcon.web.tsx": ["369606", []],
     "./StopIcon.web.tsx": ["29080", []],

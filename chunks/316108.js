@@ -456,7 +456,7 @@ let ey = function (e) {
                                 title: t,
                                 assetUrl: (0, et.c)(n, a, i) ?? "",
                                 ctaText: l?.copy ?? "",
-                                onCtaClick: (0, ee.h)({
+                                onCtaClick: (0, ee.h3)({
                                     buttonAction: l?.buttonAction,
                                     deeplinkSection: l?.deeplinkSection,
                                     applicationId: l?.navigableStorefrontApplicationId?.value,

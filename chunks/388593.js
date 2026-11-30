@@ -1313,7 +1313,7 @@ function tQ(e) {
         p = d.useMemo(
             () =>
                 null != i
-                    ? (0, tH.h)({
+                    ? (0, tH.h3)({
                           buttonAction: i.buttonAction,
                           deeplinkSection: i.deeplinkSection,
                           applicationId: i.navigableStorefrontApplicationId?.value,

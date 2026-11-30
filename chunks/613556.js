@@ -29,7 +29,7 @@ l.d(
                 h === p.G2.ORBS)
             )
                 return null;
-            let C = (0, s.h)({
+            let C = (0, s.h3)({
                     buttonAction: t.ctaAction,
                     deeplinkSection: t.deeplinkSection,
                     applicationId: t.navigableStorefrontApplicationId?.value,
@@ -37,7 +37,7 @@ l.d(
                     giftModalDestination: t.giftModalDestination,
                     onClose: () => A(d.i.TAKE_ACTION),
                 }),
-                { icon: m } = (0, s.x)({ buttonAction: t.ctaAction });
+                { icon: m } = (0, s.xh)({ buttonAction: t.ctaAction });
             return (0, n.jsx)(r.Z, {
                 tab: h,
                 promotionFlavor: c.Pz.NITRO,

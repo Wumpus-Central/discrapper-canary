@@ -51,7 +51,7 @@ n.d(
                 null == e || null == t || null == n || null == T)
             )
                 return null;
-            let O = (0, b.h)({
+            let O = (0, b.h3)({
                     buttonAction: t.ctaAction,
                     deeplinkSection: t.deeplinkSection,
                     applicationId: t.navigableStorefrontApplicationId?.value,
@@ -62,7 +62,7 @@ n.d(
                     },
                 }),
                 R = (0, m.C)(t.helpArticle, ""),
-                { icon: M, iconPosition: C } = (0, b.x)({ buttonAction: t.ctaAction }),
+                { icon: M, iconPosition: C } = (0, b.xh)({ buttonAction: t.ctaAction }),
                 P = e.getFormatVariableValues(N.intl.currentLocale),
                 h = (0, _.d)(t.body, P);
             if (!h.ok) return null;

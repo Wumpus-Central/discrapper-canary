@@ -44,7 +44,7 @@ n.d(
                 w = (0, T.a)(R?.body ?? ""),
                 D = (0, y.T)(R?.asset);
             if (null == R) return null;
-            let S = (0, j.h)({
+            let S = (0, j.h3)({
                     buttonAction: R.button?.buttonAction,
                     deeplinkSection: R.button?.deeplinkSection,
                     applicationId: R.button?.navigableStorefrontApplicationId?.value,
@@ -54,7 +54,7 @@ n.d(
                     analyticsLocation: L.location,
                 }),
                 P = (0, T.C)(R.helpArticle, ""),
-                { icon: B, iconPosition: G } = (0, j.x)({ buttonAction: R.button?.buttonAction }),
+                { icon: B, iconPosition: G } = (0, j.xh)({ buttonAction: R.button?.buttonAction }),
                 O = (0, v.ux)((n ?? H)?.toISOString());
             return (0, i.jsx)(r.h, {
                 color: "nitro-pink",
