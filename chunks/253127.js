@@ -704,7 +704,7 @@ if (null == e6 || "0.0.0" !== e6.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new eW.A().log(
-    `[BUILD INFO] Release Channel: ${e5}, Build Number: 682347, Version Hash: 4d3e395787fc218ab7e97e5d71aaa29914b273c2`,
+    `[BUILD INFO] Release Channel: ${e5}, Build Number: 682353, Version Hash: 406906da28e30a27c85571f7af1a6b92c87d1a75`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eg.A.initBasic(),
@@ -776,7 +776,7 @@ let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "682347";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "682353";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || eF.Ay.setCrashInformation(eU.du.BuildNumber, r);
         let s = eV?.processUtils?.getLastCrash;
@@ -17270,7 +17270,7 @@ let pH = "isHideDevBanner",
                     className: to()(pV.Wz, pV.mr),
                     children: [
                         (0, b.jsx)(pB, { className: pV.Kk }),
-                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "682347" }),
+                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "682353" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })
@@ -32761,7 +32761,7 @@ var RP = n(447732),
     Rw = n(822571),
     RG = n(693369),
     Rx = n(795992),
-    Rk = n(3943);
+    Rk = n(482534);
 let RF = "PremiumServerDriveAnnouncementModal";
 class RB extends nd.A {
     _initialize() {
@@ -32790,8 +32790,11 @@ class RB extends nd.A {
                     if (null == e || e.hasExpired) continue;
                 }
                 for (let e of (n.set(t.id, t), t.marketingComponents))
-                    (0, RG.a9)(e, [oh.oW.ANNOUNCEMENT_MODAL_VARIANT_1, oh.oW.ANNOUNCEMENT_MODAL_VIDEO_LED]) &&
-                        i.push(e);
+                    (0, RG.a9)(e, [
+                        oh.oW.ANNOUNCEMENT_MODAL_VARIANT_1,
+                        oh.oW.ANNOUNCEMENT_MODAL_VIDEO_LED,
+                        oh.oW.ANNOUNCEMENT_MODAL_TWO_PANEL,
+                    ]) && i.push(e);
             }
         let r = ex.default.getCurrentUser(),
             a = (0, Rx.A)(i, t, function (e) {
@@ -32825,7 +32828,7 @@ class RB extends nd.A {
             null != s &&
             ((0, tW.mM)(
                 async () => {
-                    let { default: t } = await Promise.resolve().then(n.bind(n, 3943));
+                    let { default: t } = await Promise.resolve().then(n.bind(n, 482534));
                     return (n) =>
                         (0, b.jsx)(t, {
                             renderModalProps: n,

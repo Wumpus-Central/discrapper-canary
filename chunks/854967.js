@@ -4624,10 +4624,10 @@ function lB(e) {
     (0, eQ.mM)(async () => {
         let { default: t, extractAnnouncementModalContent: n } = await Promise.all([
                 a.e(692909),
-                a.e(545749),
+                a.e(707523),
                 a.e(733795),
-                a.e(764844),
-            ]).then(a.bind(a, 3943)),
+                a.e(333867),
+            ]).then(a.bind(a, 482534)),
             l = n({ promotionId: e.promotionId, properties: e.properties, isPreview: !0 });
         return function (a) {
             return null == l

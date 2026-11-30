@@ -320,7 +320,7 @@ let j = "playground-announcement-modal",
                                     n.e(123141),
                                     n.e(166336),
                                     n.e(653383),
-                                    n.e(545749),
+                                    n.e(707523),
                                     n.e(424199),
                                     n.e(125729),
                                     n.e(893928),
@@ -370,8 +370,8 @@ let j = "playground-announcement-modal",
                                     n.e(497746),
                                     n.e(963333),
                                     n.e(733795),
-                                    n.e(764844),
-                                ]).then(n.bind(n, 3943));
+                                    n.e(333867),
+                                ]).then(n.bind(n, 482534));
                                 return (t) =>
                                     (0, d.jsx)(e, {
                                         renderModalProps: t,
