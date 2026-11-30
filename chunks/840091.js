@@ -1,4 +1,4 @@
-_.exports = {
+t.exports = {
     RB: "wand_N9h0kO",
     mv: "wandSelected_N9h0kO",
     qS: "badge_N9h0kO",

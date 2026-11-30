@@ -1,4 +1,4 @@
-e.exports = {
+s.exports = {
     MY: "page_08xPzs",
     iW: "main_08xPzs",
     XG: "scroller_08xPzs",
@@ -9,7 +9,7 @@ e.exports = {
     L5: "serverName_08xPzs",
     h_: "description_08xPzs",
     yF: "divider_08xPzs",
-    co: "projectsFetchState_08xPzs " + c(5127).listState,
+    co: "projectsFetchState_08xPzs " + t(5127).listState,
     DA: "composer_08xPzs",
     C5: "inset_08xPzs",
 };

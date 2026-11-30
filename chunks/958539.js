@@ -1,4 +1,4 @@
-t.exports = {
+s.exports = {
     Vg: "grid_fBqsWL",
     Nr: "card_fBqsWL",
     xn: "thumbnail_fBqsWL",

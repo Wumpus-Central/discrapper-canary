@@ -1,12 +1,12 @@
-r.d(e, { z: () => d, H: () => f });
-var a = r(687966),
-    n = r(323384),
-    l = r(632015),
-    s = r(31300),
-    i = r(231483),
-    o = r(430392),
-    c = r(591138);
-let u = {
+a.d(e, { z: () => u, H: () => m });
+var r = a(687966),
+    n = a(323384),
+    l = a(632015),
+    s = a(31300),
+    i = a(231483),
+    o = a(430392),
+    c = a(591138);
+let d = {
         "server-calendar": "/assets/1d701ea289cc99e6.svg",
         "cowboy-chat-bot": "/assets/56e489e9c5907add.svg",
         "library-voice-channel": "/assets/5813258afff68797.svg",
@@ -15,14 +15,14 @@ let u = {
         "what-should-we-play": "/assets/fcb9220c49b6460a.svg",
         "kd-tracker": "/assets/05c0d07952b2d93f.svg",
     },
-    d = {
-        games: a.GameControllerIcon,
+    u = {
+        games: r.GameControllerIcon,
         apps: n.AppsIcon,
         profile_widget: l.WidgetsIcon,
         overlay_widget: s.ScreenIcon,
         automod: i.ShieldIcon,
         chat_bot: o.RobotIcon,
     };
-function f() {
-    return (0, c.c)().map((t) => ({ ...t, image: u[t.id] }));
+function m() {
+    return (0, c.c)().map((t) => ({ ...t, image: d[t.id] }));
 }

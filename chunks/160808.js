@@ -34,7 +34,7 @@ function m(e) {
         I = i
             ? { text: p.intl.string(g.default.ZzcLhc), onClick: r, external: !1 }
             : { text: p.intl.string(g.default["Bp/1dq"]), link: A.M1, external: !0 },
-        S = i
+        x = i
             ? { text: p.intl.string(g.default["+7NlgO"]), variant: "primary", onClick: m }
             : { text: p.intl.string(g.default.jjpcno), variant: "primary", onClick: T };
     return (0, s.jsx)(a.A, {
@@ -48,6 +48,6 @@ function m(e) {
         title: p.intl.string(g.default.GdTVPF),
         body: f,
         textLink: I,
-        actions: [S],
+        actions: [x],
     });
 }

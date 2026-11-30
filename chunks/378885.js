@@ -1,4 +1,4 @@
-n.exports = {
+e.exports = {
     Bm: "popoutContent_qvPnAz",
     HA: "channelName_qvPnAz",
     Xh: "username_qvPnAz",

@@ -1,1 +1,1 @@
-p.exports = { l: "notice_XwKvBN" };
+s.exports = { l: "notice_XwKvBN" };

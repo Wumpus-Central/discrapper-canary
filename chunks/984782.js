@@ -58,7 +58,7 @@ t.d(
                                 },
                             ]
                           : [],
-                w = ((a = v.length > 0 && d ? c.filter((e) => e !== l.q7.ACTIVITY) : c),
+                A = ((a = v.length > 0 && d ? c.filter((e) => e !== l.q7.ACTIVITY) : c),
                 (0 ===
                     (s = i.filter((e) => {
                         let [n] = e;
@@ -76,7 +76,7 @@ t.d(
                     let { surface: n, label: t } = e;
                     return { key: `surface:${n}`, icon: n, label: t, isNew: f.includes(n), creates: !1 };
                 });
-            return [...v, ...w];
+            return [...v, ...A];
         },
         a1: function (e, n) {
             return null == n || !0 === n.safetyHold

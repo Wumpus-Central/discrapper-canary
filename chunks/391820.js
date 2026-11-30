@@ -1,22 +1,22 @@
-let l, s, a, i;
+let l, s, a, r;
 (n.d(t, { A: () => D }), n(321073));
-var r = n(435558),
-    o = n.n(r),
+var i = n(435558),
+    o = n.n(i),
     c = n(855986),
     u = n(73153),
     d = n(432371),
     m = n(662090),
     h = n(343446),
-    f = n(174768),
-    p = n(734057),
+    p = n(174768),
+    f = n(734057),
     g = n(71393),
-    A = n(218461),
-    C = n(309010),
+    C = n(218461),
+    A = n(309010),
     x = n(543465),
     E = n(287809),
     j = n(927813),
-    v = n(661191);
-function _(e, t) {
+    _ = n(661191);
+function N(e, t) {
     return {
         id: e.id,
         topic: e.topic,
@@ -30,45 +30,45 @@ function _(e, t) {
         type: e.type,
     };
 }
-var N = n(521732);
-let y = {},
-    I = {},
+var v = n(521732);
+let I = {},
+    y = {},
     S = {},
     b = [],
     M = {},
     T = { status: "ok", lastRequest: null, lastResponse: null },
-    w = [],
-    L = [];
-function R() {
-    w = f.A.getProps()
+    L = [],
+    w = [];
+function k() {
+    L = p.A.getProps()
         .results.filter((e) => e.type === m.rD.TEXT_CHANNEL && 0 === e.record.type)
         .map((e) => e.record.id);
 }
-class k extends c.Ay.PersistedStore {
+class R extends c.Ay.PersistedStore {
     static persistKey = "SummaryStore";
     getState() {
         return { shouldShowTopicsBar: l };
     }
     initialize(e) {
         ((l = e?.shouldShowTopicsBar ?? !0),
-            this.waitFor(p.A, h.A, g.A, f.A, A.Ay, C.Ay, x.Ay, E.default),
-            this.syncWith([f.A], R));
+            this.waitFor(f.A, h.A, g.A, p.A, C.Ay, A.Ay, x.Ay, E.default),
+            this.syncWith([p.A], k));
     }
     allSummaries() {
-        return y;
+        return I;
     }
     topSummaries() {
-        return Object.values(y)
+        return Object.values(I)
             .flat()
             .filter(
                 (e) =>
                     e.people.length > 1 &&
-                    v.default.extractTimestamp(e.endId) > new Date().getTime() - 5 * j.A.Millis.HOUR,
+                    _.default.extractTimestamp(e.endId) > new Date().getTime() - 5 * j.A.Millis.HOUR,
             )
-            .sort((e, t) => v.default.extractTimestamp(t.endId) - v.default.extractTimestamp(e.endId));
+            .sort((e, t) => _.default.extractTimestamp(t.endId) - _.default.extractTimestamp(e.endId));
     }
     summaries(e) {
-        return y[e] ?? L;
+        return I[e] ?? w;
     }
     shouldShowTopicsBar() {
         return l;
@@ -77,25 +77,25 @@ class k extends c.Ay.PersistedStore {
         return this.summaries(e).find((e) => e.id === t) ?? null;
     }
     selectedSummary(e) {
-        return null != i && i.channelId === e && null != i.summaryId ? this.findSummary(e, i?.summaryId) : null;
+        return null != r && r.channelId === e && null != r.summaryId ? this.findSummary(e, r?.summaryId) : null;
     }
     summaryFeedback(e) {
         return null == e ? null : S[e.id];
     }
     isFetching(e, t) {
-        return null != t ? I[e]?.summaryId === t : I[e]?.fetching === !0;
+        return null != t ? y[e]?.summaryId === t : y[e]?.fetching === !0;
     }
     status(e) {
-        return I[e];
+        return y[e];
     }
     shouldFetch(e, t) {
-        let n = I[e],
-            l = p.A.getChannel(e);
+        let n = y[e],
+            l = f.A.getChannel(e);
         if (!(0, d.pk)(l)) return !1;
         if (null != t) {
             let e = n?.summaryIdLastRequestedAt ?? 0,
                 l = Date.now() - e;
-            return t !== n?.summaryId || l > N.hf;
+            return t !== n?.summaryId || l > v.hf;
         }
         let s = n?.lastReceivedAt ?? 0;
         return !n?.fetching && 0 === s;
@@ -119,15 +119,15 @@ class k extends c.Ay.PersistedStore {
         let { withQuickSwitcher: t, withChannelAffinities: n, withUnreads: l, numChannels: s = 25 } = e,
             a = [];
         return (
-            t && (a = a.concat(w)),
+            t && (a = a.concat(L)),
             n && (a = a.concat(b.map((e) => e.channel_id))),
             l &&
                 (a = a.filter((e) => {
-                    let t = p.A.getChannel(e);
-                    return null != t && !x.Ay.isChannelMuted(t.guild_id, e) && A.Ay.hasUnread(e);
+                    let t = f.A.getChannel(e);
+                    return null != t && !x.Ay.isChannelMuted(t.guild_id, e) && C.Ay.hasUnread(e);
                 })),
             (a = a.filter((e) => {
-                let t = p.A.getChannel(e);
+                let t = f.A.getChannel(e);
                 return (0, d.pk)(t, !1, !1);
             })).slice(0, s)
         );
@@ -136,11 +136,11 @@ class k extends c.Ay.PersistedStore {
         return a;
     }
 }
-let D = new k(u.h, {
+let D = new R(u.h, {
     CONNECTION_OPEN: () => !1,
     CHANNEL_SELECT(e) {
         let { channelId: t } = e;
-        i?.channelId !== t && (i = null);
+        r?.channelId !== t && (r = null);
     },
     TOGGLE_TOPICS_BAR() {
         l = !l;
@@ -148,31 +148,31 @@ let D = new k(u.h, {
     RECEIVE_CHANNEL_SUMMARY(e) {
         let { summary: t, channelId: n, error: l, receivedAt: s } = e;
         if (null != t && Object.keys(t).length > 0) {
-            let e = _(t, n),
-                l = [...(y[n] ?? [])],
+            let e = N(t, n),
+                l = [...(I[n] ?? [])],
                 s = l.findIndex((t) => t.id === e?.id);
-            (s > -1 ? (l[s] = e) : l.push(e), (y[n] = l));
+            (s > -1 ? (l[s] = e) : l.push(e), (I[n] = l));
         }
-        let a = { ...(I[n] ?? { fetching: !1 }), summaryId: void 0, summaryIdLastReceivedAt: s, summaryIdError: l };
-        I[n] = a;
+        let a = { ...(y[n] ?? { fetching: !1 }), summaryId: void 0, summaryIdLastReceivedAt: s, summaryIdError: l };
+        y[n] = a;
     },
     REQUEST_CHANNEL_SUMMARY(e) {
         let { channelId: t, summaryId: n, requestedAt: l } = e;
-        I[t] = { ...(I[t] ?? { fetching: !1 }), summaryId: n, summaryIdLastRequestedAt: l };
+        y[t] = { ...(y[t] ?? { fetching: !1 }), summaryId: n, summaryIdLastRequestedAt: l };
     },
     RECEIVE_CHANNEL_SUMMARIES(e) {
         let { summaries: t, channelId: n, error: l, receivedAt: s } = e,
-            a = t.filter((e) => Object.keys(e).length > 0).map((e) => _(e, n));
-        if (null != i && i.channelId === n && !a.some((e) => e.id === i?.summaryId)) {
-            let e = (y[n] ?? []).find((e) => e.id === i?.summaryId);
+            a = t.filter((e) => Object.keys(e).length > 0).map((e) => N(e, n));
+        if (null != r && r.channelId === n && !a.some((e) => e.id === r?.summaryId)) {
+            let e = (I[n] ?? []).find((e) => e.id === r?.summaryId);
             null != e && a.push(e);
         }
-        y[n] = (0, r.sortBy)(a, (e) => v.default.extractTimestamp(e.startId)).reverse();
-        let o = { ...I[n], fetching: !1, error: void 0, lastReceivedAt: s };
-        (null != l && (o.error = l), (I[n] = o));
+        I[n] = (0, i.sortBy)(a, (e) => _.default.extractTimestamp(e.startId)).reverse();
+        let o = { ...y[n], fetching: !1, error: void 0, lastReceivedAt: s };
+        (null != l && (o.error = l), (y[n] = o));
     },
     REQUEST_CHANNEL_SUMMARIES(e) {
-        I[e.channelId] = { ...(I[e.channelId] ?? {}), fetching: !0, lastRequestedAt: e.requestedAt };
+        y[e.channelId] = { ...(y[e.channelId] ?? {}), fetching: !0, lastRequestedAt: e.requestedAt };
     },
     SET_HIGHLIGHTED_SUMMARY(e) {
         if ((null == s && null == e.channelId) || (e.channelId === s?.channelId && e.summaryId === s?.summaryId))
@@ -182,18 +182,18 @@ let D = new k(u.h, {
             s.channelId === e.channelId &&
             null != s.summaryId
         ) {
-            let e = y[s.channelId];
+            let e = I[s.channelId];
             a = e?.findIndex((e) => e.id === s?.summaryId);
         }
     },
     UPDATE_VISIBLE_MESSAGES(e) {
-        let t = C.Ay.getChannelId();
+        let t = A.Ay.getChannelId();
         if (null != t)
             if (null != s && s.channelId === t && null != s.summaryId) {
-                let e = y[s.channelId];
+                let e = I[s.channelId];
                 a = e?.findIndex((e) => e.id === s?.summaryId);
             } else
-                a = y[t]?.findIndex((t) => {
+                a = I[t]?.findIndex((t) => {
                     var n, l, s, a;
                     return (
                         (n = e.topVisibleMessage),
@@ -208,8 +208,8 @@ let D = new k(u.h, {
         let t = e.channelId;
         return null == t
             ? null
-            : (t !== i?.channelId || e.summaryId !== i?.summaryId) &&
-                  void (i = { channelId: t, summaryId: e.summaryId ?? null });
+            : (t !== r?.channelId || e.summaryId !== r?.summaryId) &&
+                  void (r = { channelId: t, summaryId: e.summaryId ?? null });
     },
     SET_SUMMARY_FEEDBACK(e) {
         let { summary: t, rating: n } = e;
@@ -231,10 +231,10 @@ let D = new k(u.h, {
     REQUEST_CHANNEL_SUMMARIES_BULK(e) {
         let { channelIds: t, requestedAt: n } = e,
             l = t.reduce((e, t) => {
-                let l = I[t] ?? {};
+                let l = y[t] ?? {};
                 return ((e[t] = { ...l, fetching: !0, lastRequestedAt: n, error: void 0 }), e);
             }, {});
-        I = { ...I, ...l };
+        y = { ...y, ...l };
     },
     RECEIVE_CHANNEL_SUMMARIES_BULK(e) {
         let {
@@ -248,55 +248,55 @@ let D = new k(u.h, {
                 .reduce((e, t) => {
                     let [n, l] = t,
                         s = o()
-                            .chain(l.map((e) => _(e, n)))
-                            .sortBy((e) => v.default.extractTimestamp(e.startId))
+                            .chain(l.map((e) => N(e, n)))
+                            .sortBy((e) => _.default.extractTimestamp(e.startId))
                             .takeRight(75)
                             .reverse()
                             .filter((e) => Object.keys(e).length > 0)
                             .value();
                     return ((e[n] = s), e);
                 }, {}),
-            i = s.reduce(
+            r = s.reduce(
                 (e, t) => {
-                    let s = I[t] ?? {},
-                        i = a[t];
+                    let s = y[t] ?? {},
+                        r = a[t];
                     return (
-                        null != i && (e.summariesByChannel[t] = i),
+                        null != r && (e.summariesByChannel[t] = r),
                         (e.summaryFetchStatusByChannel[t] = { ...s, fetching: !1, error: l, lastReceivedAt: n }),
                         e
                     );
                 },
                 { summariesByChannel: {}, summaryFetchStatusByChannel: {} },
             );
-        ((y = { ...y, ...i.summariesByChannel }), (I = { ...I, ...i.summaryFetchStatusByChannel }));
+        ((I = { ...I, ...r.summariesByChannel }), (y = { ...y, ...r.summaryFetchStatusByChannel }));
     },
     CONVERSATION_SUMMARY_UPDATE(e) {
         let { channel_id: t, summaries: n, guild_id: l } = e,
             s = Date.now(),
             a = o()
                 .chain(n)
-                .sortBy((e) => v.default.extractTimestamp(e.start_id))
+                .sortBy((e) => _.default.extractTimestamp(e.start_id))
                 .filter((e) => Object.keys(e).length > 0)
-                .map((e) => _(e, t))
+                .map((e) => N(e, t))
                 .reverse()
                 .value(),
-            i = y[t] ?? [],
-            r = o()
+            r = I[t] ?? [],
+            i = o()
                 .chain(a)
-                .concat(i)
-                .sortBy((e) => v.default.extractTimestamp(e.startId))
+                .concat(r)
+                .sortBy((e) => _.default.extractTimestamp(e.startId))
                 .takeRight(75)
                 .uniqBy("id")
                 .reverse()
                 .value();
-        ((y[t] = r), (I[t] = { ...I[t], error: void 0, fetching: I[t]?.fetching ?? !1, lastReceivedAt: s }));
+        ((I[t] = i), (y[t] = { ...y[t], error: void 0, fetching: y[t]?.fetching ?? !1, lastReceivedAt: s }));
     },
     CLEAR_CONVERSATION_SUMMARIES() {
-        ((y = {}), (I = {}));
+        ((I = {}), (y = {}));
     },
     DELETE_SUMMARY(e) {
         let t = e.summary.channelId,
-            n = (y[t] ?? []).indexOf(e.summary);
-        -1 !== n && y[t].splice(n, 1);
+            n = (I[t] ?? []).indexOf(e.summary);
+        -1 !== n && I[t].splice(n, 1);
     },
 });

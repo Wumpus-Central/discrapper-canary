@@ -1,1 +1,1 @@
-n.exports = { $T: "termsApplyAnchor_xNzs0H" };
+e.exports = { $T: "termsApplyAnchor_xNzs0H" };

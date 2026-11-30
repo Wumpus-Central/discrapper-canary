@@ -26,8 +26,8 @@ var i = a(477900),
     N = a(486020),
     T = a(48763),
     R = a(792996),
-    O = a(298533),
-    M = a(547507),
+    M = a(298533),
+    O = a(547507),
     y = a(241802);
 let L = {
     "--custom-checkpoint-card-logo-size": "44px",
@@ -65,7 +65,7 @@ function U(e) {
         ],
     });
 }
-function H(e) {
+function G(e) {
     let { stats: t, iconSize: a } = e,
         { topGuild: n, topGuildAcronymCharacter: s, topEmoji: d, topGame: l } = t,
         o = r.useMemo(
@@ -119,7 +119,7 @@ function H(e) {
         ],
     });
 }
-function G() {
+function H() {
     return (0, i.jsx)("div", {
         className: y.qr,
         "aria-hidden": !0,
@@ -127,7 +127,7 @@ function G() {
             variant: "display-xs",
             color: "text-overlay-dark",
             className: y.K8,
-            children: R.intl.string(O.default["CdU/PF"]),
+            children: R.intl.string(M.default["CdU/PF"]),
         }),
     });
 }
@@ -143,7 +143,7 @@ function K(e) {
     let { onClick: t } = e,
         [a, n] = r.useState(!1);
     return (0, i.jsx)(m.m, {
-        text: R.intl.string(M.default.UjtEWE),
+        text: R.intl.string(O.default.UjtEWE),
         ariaHidden: !0,
         children: (0, i.jsx)(I.f, {
             size: "custom",
@@ -158,7 +158,7 @@ function K(e) {
                     }
                 }
             },
-            "aria-label": R.intl.string(M.default.UjtEWE),
+            "aria-label": R.intl.string(O.default.UjtEWE),
             "aria-busy": a,
             children: a
                 ? (0, i.jsx)(x.y, { type: x.t.SPINNING_CIRCLE_SIMPLE, className: y.KV, itemClassName: y.bZ })
@@ -186,12 +186,12 @@ a.d(
                 inert: "loading" === h.status,
                 animate: c,
                 children: [
-                    (0, i.jsx)(o.A, { children: R.intl.string(M.default.Og2R9d) }),
+                    (0, i.jsx)(o.A, { children: R.intl.string(O.default.Og2R9d) }),
                     (0, i.jsx)(S.A, {}),
                     (0, i.jsx)(C.A, { variant: null != d ? "full" : "short", className: y.Ss }),
                     null != d ? (0, i.jsx)(E.A, { character: d, images: h, className: y.AM }) : null,
-                    null != p ? (0, i.jsx)(H, { stats: p, iconSize: 16 * n }) : null,
-                    (0, i.jsx)(G, {}),
+                    null != p ? (0, i.jsx)(G, { stats: p, iconSize: 16 * n }) : null,
+                    (0, i.jsx)(H, {}),
                     null != b ? (0, i.jsx)(K, { onClick: b }) : null,
                 ],
             });
