@@ -1404,6 +1404,7 @@ let nL = Object.freeze({
         INTERACTIONS: "/interactions",
         MESSAGE_INTERACTION_DATA: (e, t) => `/channels/${e}/messages/${t}/interaction-data`,
         ACTIVITY_SHELF: "/activities/shelf",
+        ACTIVITY_TRACE_GRANT: "/activities/trace-grant",
         ACTIVITY_CHANNEL_LAUNCH: (e, t) => `/activities/${e}/${t}`,
         ACTIVITY_JOIN_INSTANCE: (e, t) => `/activities/applications/${e}/activity-instances/${t}/join`,
         ACTIVITY_TEST_MODE: (e) => `/activities/${e}/test-mode`,

@@ -594,6 +594,7 @@
   "INTERACTIONS": "/interactions",
   "MESSAGE_INTERACTION_DATA": "/channels/:param/messages/:param/interaction-data",
   "ACTIVITY_SHELF": "/activities/shelf",
+  "ACTIVITY_TRACE_GRANT": "/activities/trace-grant",
   "ACTIVITY_CHANNEL_LAUNCH": "/activities/:param/:param",
   "ACTIVITY_JOIN_INSTANCE": "/activities/applications/:param/activity-instances/:param/join",
   "ACTIVITY_TEST_MODE": "/activities/:param/test-mode",

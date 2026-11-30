@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => W, zN: () => M, Ww: () => U, U: () => P }), n(321073));
+(n.d(t, { Ay: () => Y, zN: () => U, Ww: () => w, U: () => M }), n(321073));
 var i,
     r = n(73153),
     a = n(439372),
@@ -171,11 +171,11 @@ class O {
     }
     buildRecord(e, t) {
         let n,
-            { applicationId: i, surface: r, trigger: a, detailCollected: s } = this.options;
+            { applicationId: i, surface: r, trigger: a, detailCollected: s, traceGrant: l } = this.options;
         n = null != this.readyAt ? I.nW.READY : N[e.type];
-        let l = null;
+        let o = null;
         e.type === I.Vj.FAILED &&
-            (l = (function (e) {
+            (o = (function (e) {
                 let t;
                 if (e instanceof f.A) {
                     let n = f.A.Reasons[e.reason] ?? e.reason;
@@ -192,9 +192,9 @@ class O {
                           : (t = "unknown error");
                 return t.slice(0, 200);
             })(e.error));
-        let o = null;
+        let d = null;
         return (
-            null != this.loadAt && (o = I.d1.HOST),
+            null != this.loadAt && (d = I.d1.HOST),
             {
                 launchId: this.launchId,
                 frameId: this.frameId,
@@ -206,12 +206,13 @@ class O {
                 readyMs: this.relative(this.readyAt),
                 totalMs: this.relative(t),
                 pageLoadMs: this.relative(this.loadAt),
-                pageLoadSource: o,
+                pageLoadSource: d,
                 outcome: n,
                 closedBy: e.type,
-                error: l,
+                error: o,
                 sdkVersion: this.sdkVersion,
                 detailCollected: s,
+                traceGrant: l,
                 steps: this.steps.map((e) => this.buildStepRecord(e)),
                 iframeIds: this.iframeIds,
             }
@@ -285,10 +286,11 @@ class O {
 function R(e) {
     return Math.round(10 * e) / 10;
 }
-var L = n(400421);
-let y = [],
-    D = new Map(),
-    b = new (class {
+var L = n(430593),
+    y = n(400421);
+let D = [],
+    b = new Map(),
+    v = new (class {
         claimsByKey = new Map();
         observer = null;
         addClaim(e) {
@@ -347,9 +349,9 @@ let y = [],
             }
         }
     })(),
-    v = new Set([I.cu.SIDEBAR_MOUSEDOWN, I.cu.NAVIGATION]);
-function P(e, t, n, i) {
-    let r = D.get(t);
+    P = new Set([I.cu.SIDEBAR_MOUSEDOWN, I.cu.NAVIGATION]);
+function M(e, t, n, i) {
+    let r = b.get(t);
     switch (r?.phase) {
         case void 0:
         case C.CLOSED:
@@ -364,7 +366,8 @@ function P(e, t, n, i) {
         applicationId: n,
         surface: i,
         trigger: e,
-        detailCollected: (0, L.K4)(),
+        detailCollected: (0, y.K4)() || null != L.A.getGrant(),
+        traceGrant: null != L.A.getGrant(),
         resources: (function (e) {
             let t = [],
                 n = p((0, s.SR)(e));
@@ -382,20 +385,20 @@ function P(e, t, n, i) {
             }
             return { [I.aY.PROXY_TICKET]: t, [I.aY.CSP]: r };
         })(n),
-        resourceMatcher: b,
-        onClose: w,
+        resourceMatcher: v,
+        onClose: G,
     });
-    return (D.set(t, a), a);
-}
-function M(e) {
-    return D.get(e) ?? null;
+    return (b.set(t, a), a);
 }
 function U(e) {
-    let t = _.A.getFrameByIframeId(e);
-    return null == t ? null : M(t.id);
+    return b.get(e) ?? null;
 }
-function w(e, t) {
-    (D.get(e.frameId) === e && D.delete(e.frameId),
+function w(e) {
+    let t = _.A.getFrameByIframeId(e);
+    return null == t ? null : U(t.id);
+}
+function G(e, t) {
+    (b.get(e.frameId) === e && b.delete(e.frameId),
         r.h.dispatch({ type: "FRAME_LAUNCH_TIMING_CLOSED", record: t }),
         t.detailCollected &&
             (function (e, t) {
@@ -410,20 +413,20 @@ function w(e, t) {
                             : (performance.mark(e, { startTime: a }), i.marks.push(e));
                     }
                 } catch {}
-                for (y.push(i); y.length > 20;) {
-                    let e = y.shift();
+                for (D.push(i); D.length > 20;) {
+                    let e = D.shift();
                     for (let t of e.measures) performance.clearMeasures(t);
                     for (let t of e.marks) performance.clearMarks(t);
                 }
             })(t, e.startTime));
 }
-function G(e, t) {
-    let n = D.get(e);
+function x(e, t) {
+    let n = b.get(e);
     return null != n && n.isLaunch(t) ? n : null;
 }
-function x(e) {
+function k(e) {
     let { frameId: t, applicationId: n, launchRequestId: i } = e,
-        r = D.get(t);
+        r = b.get(t);
     null == r ||
         r.phase !== C.STARTED ||
         (r.markLaunchStarted(i),
@@ -442,44 +445,44 @@ function x(e) {
                       }));
             }));
 }
-function k(e) {
-    let { frameId: t, launchRequestId: n } = e;
-    G(t, n)?.markDispatched();
-}
 function F(e) {
-    let { frameId: t, launchRequestId: n, error: i } = e;
-    G(t, n)?.finish({ type: I.Vj.FAILED, error: i });
+    let { frameId: t, launchRequestId: n } = e;
+    x(t, n)?.markDispatched();
 }
 function B(e) {
+    let { frameId: t, launchRequestId: n, error: i } = e;
+    x(t, n)?.finish({ type: I.Vj.FAILED, error: i });
+}
+function V(e) {
     let { frameId: t } = e;
-    D.get(t)?.finish({ type: I.Vj.STOPPED });
+    b.get(t)?.finish({ type: I.Vj.STOPPED });
 }
-function V() {
-    for (let e of D.values()) e.drop();
-    D.clear();
+function H() {
+    for (let e of b.values()) e.drop();
+    b.clear();
 }
-function H(e) {
+function j(e) {
     let { channelId: t } = e,
         n = null;
-    for (let e of (null != t && (n = (0, E.A)(t)), [...D.values()])) {
+    for (let e of (null != t && (n = (0, E.A)(t)), [...b.values()])) {
         let t = null != n && e.frameId === n.frameId,
             i = e.phase === C.STARTED;
-        !t && i && v.has(e.trigger) && e.finish({ type: I.Vj.ABANDONED });
+        !t && i && P.has(e.trigger) && e.finish({ type: I.Vj.ABANDONED });
     }
     if (null == n || null != _.A.getFrame(n.frameId)) return;
     let i = (0, u.JK)().location.state;
     if ((0, l.rm)() || i?.appChannelClosed === !0 || (0, o.z)(n.frameId)) return;
     let { frameId: r, applicationId: a, surface: s } = n;
-    P(I.cu.NAVIGATION, r, a, s);
+    M(I.cu.NAVIGATION, r, a, s);
 }
-class j extends a.A {
+class W extends a.A {
     actions = {
-        FRAME_LAUNCH_START: x,
-        FRAME_LAUNCH: k,
-        FRAME_LAUNCH_FAIL: F,
-        FRAME_STOP: B,
-        LOGOUT: V,
-        CHANNEL_SELECT: H,
+        FRAME_LAUNCH_START: k,
+        FRAME_LAUNCH: F,
+        FRAME_LAUNCH_FAIL: B,
+        FRAME_STOP: V,
+        LOGOUT: H,
+        CHANNEL_SELECT: j,
     };
 }
-let W = new j();
+let Y = new W();
