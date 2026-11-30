@@ -6904,7 +6904,7 @@ let c$ = (0, h.zZ)(f.X.GIFT_CARDS_MARKETING_BANNER_CATEGORY, {
         useSearchTerms: () => [],
     });
 var c0 = n(982240),
-    c1 = n(45052),
+    c1 = n(284518),
     c2 = n(620301),
     c3 = n(914410),
     c6 = n(705440),

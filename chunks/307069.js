@@ -1,30 +1,30 @@
 t.d(n, { A: () => en });
 var i = t(477900),
     l = t(582128),
-    a = t(503698),
-    r = t.n(a),
+    r = t(503698),
+    a = t.n(r),
     o = t(517352),
     s = t(855986),
-    u = t(554146),
-    c = t(744682);
+    c = t(554146),
+    u = t(744682);
 let d = { all: { name: "all", start: 0, duration: 66 } };
 function f() {
     let e = l.useRef(null),
         n = l.useCallback(() => {
             null != e.current && e.current.play("all");
         }, []),
-        a = l.useCallback(() => {
+        r = l.useCallback(() => {
             null != e.current && e.current.play("all");
         }, []),
-        r = l.useCallback(() => {
+        a = l.useCallback(() => {
             null != e.current && e.current.stopIfPlaying("all");
         }, []),
         o = l.useCallback(
-            (n) => (0, i.jsx)(c.P, { ...n, src: () => t.e(556591).then(t.t.bind(t, 640114, 19)), ref: e, markers: d }),
+            (n) => (0, i.jsx)(u.P, { ...n, src: () => t.e(556591).then(t.t.bind(t, 640114, 19)), ref: e, markers: d }),
             [],
         );
     return {
-        events: { onMouseEnter: a, onMouseLeave: r },
+        events: { onMouseEnter: r, onMouseLeave: a },
         play: n,
         getDuration: l.useCallback(() => e.current?.getDuration(), []),
         getCurrentFrame: l.useCallback(() => e.current?.getCurrentFrame() ?? null, []),
@@ -36,26 +36,26 @@ var C = t(604121),
     m = t(799226),
     A = t(653887),
     b = t(866665),
-    h = t(942857),
-    p = t(775602),
+    p = t(942857),
+    h = t(775602),
     I = t(793574),
     k = t(688810),
     T = t(263775),
     N = t(810498),
     j = t(547902),
-    x = t(45052),
-    v = t(620301),
-    _ = t(40493),
+    x = t(284518),
+    _ = t(620301),
+    v = t(40493),
     G = t(43105),
     y = t(652215),
     R = t(49999),
     S = t(67640),
     M = t(792996);
 function O(e) {
-    let { giftRecipient: n, onComplete: t, markAsDismissed: a, children: r } = e,
+    let { giftRecipient: n, onComplete: t, markAsDismissed: r, children: a } = e,
         o = l.useRef(null),
         { analyticsLocations: s } = (0, k.Ay)(I.A.GIFTED_SUBSCRIPTIONS_COACHMARK),
-        { openGiftModal: u } = (0, v.$)({
+        { openGiftModal: c } = (0, _.$)({
             giftRecipient: n,
             analyticsLocations: s,
             analyticsObject: { object: y.ZSU.BUTTON_CTA, objectType: y.btD.GIFT },
@@ -63,7 +63,7 @@ function O(e) {
         });
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, i.jsx)("div", { ref: o, children: r }),
+            (0, i.jsx)("div", { ref: o, children: a }),
             (0, i.jsx)(G.A, {
                 targetElementRef: o,
                 shouldShow: !0,
@@ -76,13 +76,13 @@ function O(e) {
                         text: M.intl.string(M.t.Ve9Ge6),
                         icon: g.GiftIcon,
                         onClick: function () {
-                            (u(), t?.(), a(R.i.TAKE_ACTION));
+                            (c(), t?.(), r(R.i.TAKE_ACTION));
                         },
                     },
                 ],
                 caretConfig: { align: "center" },
                 onRequestClose: function () {
-                    (t?.(), a(R.i.USER_DISMISS));
+                    (t?.(), r(R.i.USER_DISMISS));
                 },
             }),
         ],
@@ -93,91 +93,88 @@ var E = t(70283),
     U = t(100663),
     P = t(287809),
     F = t(427262),
-    H = t(705440);
+    L = t(705440);
 function B(e) {
-    let { currentTier: n, giftCount: t, variant: a, onComplete: r, markAsDismissed: o, children: u } = e,
+    let { currentTier: n, giftCount: t, onComplete: r, markAsDismissed: a, children: o } = e,
         c = l.useRef(null),
-        d = (0, s.bG)([P.default], () => P.default.getCurrentUser()),
-        f = (0, x.Se)(n);
+        u = (0, s.bG)([P.default], () => P.default.getCurrentUser()),
+        d = (0, x.Se)(n);
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, i.jsx)("div", { ref: c, children: u }),
+            (0, i.jsx)("div", { ref: c, children: o }),
             (0, i.jsx)(G.A, {
                 targetElementRef: c,
                 shouldShow: !0,
                 position: "top",
-                title: M.intl.format(H.default["a+jfuy"], { tierName: n.name ?? "" }),
-                body:
-                    "noCount" === a
-                        ? M.intl.string(H.default["0N8fCf"])
-                        : M.intl.formatToPlainString(H.default.QxRA6w, { giftCount: t ?? 0 }),
-                graphic: null != f ? { type: "image", src: f } : void 0,
+                title: M.intl.format(L.default["a+jfuy"], { tierName: n.name ?? "" }),
+                body: M.intl.formatToPlainString(L.default.QxRA6w, { giftCount: t ?? 0 }),
+                graphic: null != d ? { type: "image", src: d } : void 0,
                 actions: [
                     {
                         text: M.intl.string(M.t.RzWDqY),
                         onClick: () => {
-                            (null != d && (0, U.openUserProfileModal)({ userId: d.id }), r?.(), o(R.i.TAKE_ACTION));
+                            (null != u && (0, U.openUserProfileModal)({ userId: u.id }), r?.(), a(R.i.TAKE_ACTION));
                         },
                     },
                 ],
                 caretConfig: { align: "center" },
                 onRequestClose: function () {
-                    (r?.(), o(R.i.USER_DISMISS));
+                    (r?.(), a(R.i.USER_DISMISS));
                 },
             }),
         ],
     });
 }
-function L(e) {
-    let { channel: n, onComplete: t, markAsDismissed: a, children: r } = e,
+function H(e) {
+    let { channel: n, onComplete: t, markAsDismissed: r, children: a } = e,
         o = l.useRef(null),
         { analyticsLocations: s } = (0, k.Ay)(I.A.GIFTING_BADGE_COACHMARK),
-        u = (0, F.R1)(n),
-        { openGiftModal: c } = (0, v.$)({
-            giftRecipient: u,
+        c = (0, F.R1)(n),
+        { openGiftModal: u } = (0, _.$)({
+            giftRecipient: c,
             analyticsLocations: s,
             analyticsObject: { object: y.ZSU.BUTTON_CTA, objectType: y.btD.GIFT },
             location: "NewBadgeCoachmark",
         });
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, i.jsx)("div", { ref: o, children: r }),
+            (0, i.jsx)("div", { ref: o, children: a }),
             (0, i.jsx)(G.A, {
                 targetElementRef: o,
                 shouldShow: !0,
                 position: "top",
-                title: M.intl.string(H.default.Q2RQka),
-                body: M.intl.string(H.default["3EQnkg"]),
+                title: M.intl.string(L.default.Q2RQka),
+                body: M.intl.string(L.default["3EQnkg"]),
                 graphic: {
                     type: "image",
                     src: "https://cdn.discordapp.com/assets/content/6c3ba62d914abaf06acb2e664bd0515aaf49ab966e671dcd013678208b3d7d58.png",
                 },
                 actions: [
                     {
-                        text: M.intl.string(H.default.DZnomS),
+                        text: M.intl.string(L.default.DZnomS),
                         icon: g.GiftIcon,
                         onClick: () => {
-                            (c(), t?.(), a(R.i.TAKE_ACTION));
+                            (u(), t?.(), r(R.i.TAKE_ACTION));
                         },
                     },
                 ],
                 caretConfig: { align: "center" },
                 onRequestClose: function () {
-                    (t?.(), a(R.i.USER_DISMISS));
+                    (t?.(), r(R.i.USER_DISMISS));
                 },
             }),
         ],
     });
 }
 function K(e) {
-    let { channel: n, variant: t, onComplete: l, markAsDismissed: a, children: r } = e,
-        { currentTier: o, giftCount: u } = (0, s.cf)([D.Ay], () => ({
+    let { channel: n, onComplete: t, markAsDismissed: l, children: r } = e,
+        { currentTier: a, giftCount: o } = (0, s.cf)([D.Ay], () => ({
             currentTier: D.Ay.getCurrentTier(E.$.GIFTING),
             giftCount: D.Ay.getSingleRequirementProgress(E.$.GIFTING)?.current,
         }));
-    return null != o
-        ? (0, i.jsx)(B, { currentTier: o, giftCount: u, variant: t, onComplete: l, markAsDismissed: a, children: r })
-        : (0, i.jsx)(L, { channel: n, onComplete: l, markAsDismissed: a, children: r });
+    return null != a
+        ? (0, i.jsx)(B, { currentTier: a, giftCount: o, onComplete: t, markAsDismissed: l, children: r })
+        : (0, i.jsx)(H, { channel: n, onComplete: t, markAsDismissed: l, children: r });
 }
 var w = t(412260),
     $ = t(927813),
@@ -188,55 +185,55 @@ var w = t(412260),
     z = t(495088);
 let Q = $.A.Millis.DAYS_30;
 function q(e) {
-    let { boxAnimationUrl: n, hovered: t, onClick: a } = e,
-        r = l.useCallback(() => Promise.resolve({ default: n }), [n]);
+    let { boxAnimationUrl: n, hovered: t, onClick: r } = e,
+        a = l.useCallback(() => Promise.resolve({ default: n }), [n]);
     return (0, i.jsx)(W.A, {
         className: z.x6,
         "aria-label": M.intl.string(M.t.Z1RnTk),
         isActive: !1,
         noHover: !0,
-        onClick: a,
+        onClick: r,
         children: (0, i.jsx)("div", {
             className: V.zc,
-            children: t ? (0, i.jsx)(C.a, { className: V.Hl, importData: r }) : (0, i.jsx)(g.GiftIcon, {}),
+            children: t ? (0, i.jsx)(C.a, { className: V.Hl, importData: a }) : (0, i.jsx)(g.GiftIcon, {}),
         }),
     });
 }
 function X(e) {
     let { trinketAnimationUrl: n, trinketRiveAnimationUrl: t, hovered: l } = e,
-        a = (0, s.bG)([p.Ay], () => p.Ay.useReducedMotion),
-        r = !(0, Z.uJ)(t);
-    return ((0, m.CE)(r ? t : null), !l || a)
+        r = (0, s.bG)([h.Ay], () => h.Ay.useReducedMotion),
+        a = !(0, Z.uJ)(t);
+    return ((0, m.CE)(a ? t : null), !l || r)
         ? null
-        : r
+        : a
           ? (0, i.jsx)(A._, { className: V.rY, src: t, fit: "contain" })
           : (0, Z.uJ)(n)
             ? null
             : (0, i.jsx)("img", { className: V.rY, src: n, alt: "" });
 }
 function Y(e) {
-    let { trinketAnimationUrl: n, trinketRiveAnimationUrl: t, hovered: l, onClick: a } = e,
-        { Component: r, events: o, play: s } = f();
+    let { trinketAnimationUrl: n, trinketRiveAnimationUrl: t, hovered: l, onClick: r } = e,
+        { Component: a, events: o, play: s } = f();
     return (0, i.jsxs)(W.A, {
         className: z.x6,
         "aria-label": M.intl.string(M.t.Z1RnTk),
         isActive: !1,
         noHover: !0,
         onClick: function () {
-            (s(), a());
+            (s(), r());
         },
         ...o,
         children: [
-            (0, i.jsx)("div", { className: V.zc, children: (0, i.jsx)(r, { className: V.is, color: "currentColor" }) }),
+            (0, i.jsx)("div", { className: V.zc, children: (0, i.jsx)(a, { className: V.is, color: "currentColor" }) }),
             (0, i.jsx)(X, { trinketAnimationUrl: n, trinketRiveAnimationUrl: t, hovered: l }),
         ],
     });
 }
 function ee(e) {
-    let { giftIcon: n, hovered: t, isGenericGift: l, onClick: a } = e,
-        { Component: r, events: o, play: s } = f(),
-        u = n?.boxAnimationUrl;
-    return (0, Z.uJ)(u)
+    let { giftIcon: n, hovered: t, isGenericGift: l, onClick: r } = e,
+        { Component: a, events: o, play: s } = f(),
+        c = n?.boxAnimationUrl;
+    return (0, Z.uJ)(c)
         ? null == n || ((0, Z.uJ)(n.trinketRiveAnimationUrl) && (0, Z.uJ)(n.trinketAnimationUrl))
             ? (0, i.jsx)(b.m, {
                   ariaHidden: l,
@@ -247,25 +244,25 @@ function ee(e) {
                       "aria-label": M.intl.string(l ? M.t.TW4JV0 : M.t.Z1RnTk),
                       "aria-haspopup": "dialog",
                       onClick: () => {
-                          (a(), s());
+                          (r(), s());
                       },
                       ...o,
-                      children: (0, i.jsx)(r, { size: "refresh_sm", color: "currentColor" }),
+                      children: (0, i.jsx)(a, { size: "refresh_sm", color: "currentColor" }),
                   }),
               })
             : (0, i.jsx)(Y, {
                   trinketAnimationUrl: n.trinketAnimationUrl,
                   trinketRiveAnimationUrl: n.trinketRiveAnimationUrl,
                   hovered: t,
-                  onClick: a,
+                  onClick: r,
               })
-        : (0, i.jsx)(q, { boxAnimationUrl: u, hovered: t, onClick: a });
+        : (0, i.jsx)(q, { boxAnimationUrl: c, hovered: t, onClick: r });
 }
 let en = l.memo(function (e) {
     let { disabled: n, channel: t } = e,
-        { analyticsLocations: a } = (0, k.Ay)(I.A.GIFT_BUTTON),
-        [c, d] = l.useState(!1),
-        f = (0, h.A)(),
+        { analyticsLocations: r } = (0, k.Ay)(I.A.GIFT_BUTTON),
+        [u, d] = l.useState(!1),
+        f = (0, p.A)(),
         C = (0, s.bG)([P.default], () => P.default.getCurrentUser()),
         g = null != C ? J.default.age(C.id) : 0,
         m = (0, F.R1)(t),
@@ -277,10 +274,10 @@ let en = l.memo(function (e) {
             let e = w.A.getMarketingComponentBySurface(o.oW.GIFT_ICON_COACHMARK);
             return null == e ? null : e.surface;
         }),
-        p = A?.gradient,
+        h = A?.gradient,
         G =
-            null != p && null != p.colors && p.colors.length >= 2
-                ? (0, N.K5)({ gradient: p.colors, angle: p.angle ?? void 0 }, { defaultAngle: 180 })
+            null != h && null != h.colors && h.colors.length >= 2
+                ? (0, N.K5)({ gradient: h.colors, angle: h.angle ?? void 0 }, { defaultAngle: 180 })
                 : void 0,
         S = l.useMemo(() => {
             if (G?.background != null) return { "--custom-promotion-gradient": G.background };
@@ -291,30 +288,30 @@ let en = l.memo(function (e) {
             !(0, Z.uJ)(A?.trinketRiveAnimationUrl),
         E = (0, s.bG)([w.A], () => w.A.getGiftPromotion()?.id),
         D = null != b && !n && !f && g >= Q && null != E,
-        [U, H] = (0, T.Cc)(D ? u.M.GIFTING_PROMOTION_DESKTOP_FIRST_TIME_COACHMARK : null, E ?? ""),
+        [U, L] = (0, T.Cc)(D ? c.M.GIFTING_PROMOTION_DESKTOP_FIRST_TIME_COACHMARK : null, E ?? ""),
         B = null != U,
-        { giftingBadgeCoachmarkVariant: L, markGiftingBadgeCoachmarkAsDismissed: $ } = (function (e) {
-            let { location: n, enabled: t } = e,
-                i = (0, h.A)(),
-                l = (0, x.Hv)({ location: n, enabled: t }),
-                [a, r] = (0, T.kn)(null == l || i ? [] : [u.M.NEW_GIFTING_BADGES_COACHMARK]);
-            return { giftingBadgeCoachmarkVariant: null != a ? l : null, markGiftingBadgeCoachmarkAsDismissed: r };
-        })({ location: "ChannelPremiumGiftButton", enabled: !n && !B }),
+        { showGiftingBadgeCoachmark: H, markGiftingBadgeCoachmarkAsDismissed: $ } = (function (e) {
+            let { enabled: n } = e,
+                t = (0, p.A)(),
+                i = (0, x.Ls)({ enabled: n }),
+                [l, r] = (0, T.kn)(i && !t ? [c.M.NEW_GIFTING_BADGES_COACHMARK] : []);
+            return { showGiftingBadgeCoachmark: null != l, markGiftingBadgeCoachmarkAsDismissed: r };
+        })({ enabled: !n && !B }),
         { showGiftedSubscriptionsCoachmark: W, markGiftedSubscriptionsCoachmarkAsDismissed: z } = (function (e) {
             let { location: n, enabled: t } = e,
-                i = (0, h.A)(),
+                i = (0, p.A)(),
                 l = (0, j.u)({ location: `${n}${t ? "" : "-DISABLED"}` }),
-                [a, r] = (0, T.kn)(t && l && !i ? [u.M.GIFTED_SUBSCRIPTIONS_DESKTOP_COACHMARK] : []);
-            return { showGiftedSubscriptionsCoachmark: null != a, markGiftedSubscriptionsCoachmarkAsDismissed: r };
-        })({ location: "ChannelPremiumGiftButton", enabled: !n && null != m && !B && null == L }),
-        q = !W && (c || B || null != L),
+                [r, a] = (0, T.kn)(t && l && !i ? [c.M.GIFTED_SUBSCRIPTIONS_DESKTOP_COACHMARK] : []);
+            return { showGiftedSubscriptionsCoachmark: null != r, markGiftedSubscriptionsCoachmarkAsDismissed: a };
+        })({ location: "ChannelPremiumGiftButton", enabled: !n && null != m && !B && !H }),
+        q = !W && (u || B || H),
         {
             openGiftModal: X,
             shouldShowWishlistModal: Y,
             shouldShowGiftSelectionModal: en,
-        } = (0, v.$)({
+        } = (0, _.$)({
             giftRecipient: m,
-            analyticsLocations: a,
+            analyticsLocations: r,
             analyticsObject: {
                 page: t.isPrivate() ? y.liQ.DM_CHANNEL : y.liQ.GUILD_CHANNEL,
                 section: y.JJy.CHANNEL_TEXT_AREA,
@@ -337,28 +334,28 @@ let en = l.memo(function (e) {
         hovered: q,
         isGenericGift: Y || en,
         onClick: function () {
-            (d(!1), H(R.i.TAKE_ACTION), $(R.i.TAKE_ACTION), W && z(R.i.TAKE_ACTION), X());
+            (d(!1), L(R.i.TAKE_ACTION), $(R.i.TAKE_ACTION), W && z(R.i.TAKE_ACTION), X());
         },
     });
     return (0, i.jsx)("div", {
-        className: r()(V.kL, { [V.DM]: q }),
+        className: a()(V.kL, { [V.DM]: q }),
         style: S,
         onMouseEnter: () => {
-            c || d(!0);
+            u || d(!0);
         },
         onMouseLeave: () => {
             d(!1);
         },
         children: B
-            ? (0, i.jsx)(_.A, {
+            ? (0, i.jsx)(v.A, {
                   onComplete: () => d(!1),
                   onCheckItOutClick: X,
-                  markAsDismissed: H,
+                  markAsDismissed: L,
                   coachmarkConfig: b,
                   children: et,
               })
-            : null != L
-              ? (0, i.jsx)(K, { channel: t, variant: L, onComplete: () => d(!1), markAsDismissed: $, children: et })
+            : H
+              ? (0, i.jsx)(K, { channel: t, onComplete: () => d(!1), markAsDismissed: $, children: et })
               : W
                 ? (0, i.jsx)(O, { giftRecipient: m, onComplete: () => d(!1), markAsDismissed: z, children: et })
                 : et,
