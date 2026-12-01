@@ -124,4 +124,29 @@
     color: var(--icon-strong)
 }
 
-/*# sourceMappingURL=84d780a700707cb8.css.map*/
+.banner_CK7KQn {
+    align-items: center;
+    background: var(--background-surface-high);
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-ledge);
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 auto;
+    gap: var(--space-8);
+    padding-block: var(--space-4);
+    padding-inline: var(--space-12) var(--space-4)
+}
+
+.label_CK7KQn {
+    align-items: baseline;
+    -moz-column-gap: var(--space-8);
+    column-gap: var(--space-8);
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    min-width: 0;
+    overflow-wrap: anywhere
+}
+
+/*# sourceMappingURL=fdd7d530623eeb38.css.map*/
