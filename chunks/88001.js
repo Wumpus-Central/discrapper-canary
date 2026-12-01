@@ -50,7 +50,6 @@ n.d(
             return o.intl.string(l.default.aFBQ3d);
         },
         Hy: _,
-        Sc: "2026-07-premium-group-announcement-modal",
         TE: d,
         mU: function () {
             return o.intl.string(o.t.jI66M4);

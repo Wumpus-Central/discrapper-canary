@@ -12,12 +12,12 @@ var a = n(477900),
     p = n(825484),
     f = n(315629),
     h = n(241524),
-    N = n(303136),
-    g = n(607470),
+    g = n(303136),
+    N = n(607470),
     E = n(129230),
     x = n(676279),
     A = n(406860),
-    R = n(186961),
+    R = n(944173),
     _ = n(652215),
     v = n(693591),
     O = n(505051);
@@ -32,11 +32,11 @@ n.d(
                     caption: i,
                     description: P,
                     descriptionCta: I,
-                    previewImage: C,
-                    videoUrl: M,
+                    previewImage: M,
+                    videoUrl: C,
                     shouldLoadVideo: T,
-                    index: j,
-                    customVideoStyle: U,
+                    index: U,
+                    customVideoStyle: j,
                     isReducedMotion: y,
                     onClick: S,
                     badgeText: L,
@@ -44,14 +44,14 @@ n.d(
                     size: B,
                     backgroundVideoUrl: G,
                     previewImageStyle: V = R.Tb.CONTAINED,
-                    actions: w,
-                    mediaRef: D,
+                    actions: D,
+                    mediaRef: w,
                     boxArtContainerClassName: Y,
                     containerClassName: H,
                 } = e,
                 X = (0, x.TM)(),
-                W = s.useRef(null),
-                F = s.useRef(0),
+                F = s.useRef(null),
+                W = s.useRef(0),
                 { sectionRef: z, handleVisibilityChange: K } = (0, A.A)({ boxType: t }),
                 q = (0, h.A)("(min-width: 1140px)"),
                 $ = V === R.Tb.OVERLAY && (B !== R.A0.LARGE || !q),
@@ -72,19 +72,19 @@ n.d(
                             : i,
                 });
             function et() {
-                (null == W.current || y || ((W.current.currentTime = F.current), W.current.play()),
-                    y || D?.current?.play());
+                (null == F.current || y || ((F.current.currentTime = W.current), F.current.play()),
+                    y || w?.current?.play());
             }
             function en() {
-                (null == W.current || y || ((F.current = W.current.currentTime), W.current.pause()),
-                    y || D?.current?.pause());
+                (null == F.current || y || ((W.current = F.current.currentTime), F.current.pause()),
+                    y || w?.current?.pause());
             }
             let ea = B === R.A0.LARGE ? "heading-xxl/semibold" : "heading-xl/semibold";
             function es() {
                 let e = null != I && null != S,
-                    t = null != w && w.length > 0;
+                    t = null != D && D.length > 0;
                 if (!e && !t) return null;
-                let n = e ? [{ variant: "secondary", onClick: S, text: I }] : w;
+                let n = e ? [{ variant: "secondary", onClick: S, text: I }] : D;
                 return (0, a.jsx)("div", {
                     className: O.bentoBoxButton,
                     children: (0, a.jsx)(p.e, {
@@ -151,21 +151,21 @@ n.d(
                 return (0, a.jsxs)("div", {
                     className: r()(O.boxArtContainer, O[`${B}`], Y),
                     children: [
-                        null == M && (0, u.O)(C) && "string" != typeof C
-                            ? C
+                        null == C && (0, u.O)(M) && "string" != typeof M
+                            ? M
                             : (0, a.jsx)(
-                                  g.A,
+                                  N.A,
                                   {
                                       playsInline: !0,
                                       preload: T ? "auto" : "none",
                                       muted: !0,
-                                      poster: C,
+                                      poster: M,
                                       loop: !0,
-                                      className: r()(J ? O.overlayImage : O.boxVideo, { [U]: null != U }),
-                                      ref: W,
-                                      children: (0, a.jsx)("source", { src: M, type: X ? v.a.MP4 : v.a.WEBM }),
+                                      className: r()(J ? O.overlayImage : O.boxVideo, { [j]: null != j }),
+                                      ref: F,
+                                      children: (0, a.jsx)("source", { src: C, type: X ? v.a.MP4 : v.a.WEBM }),
                                   },
-                                  M,
+                                  C,
                               ),
                         null != i &&
                             B !== R.A0.LARGE &&
@@ -175,7 +175,7 @@ n.d(
                     ],
                 });
             }
-            let el = j % 2 != 0;
+            let el = U % 2 != 0;
             return (0, a.jsx)(d.L, {
                 innerRef: z,
                 onChange: K,
@@ -201,7 +201,7 @@ n.d(
                         Z &&
                             (0, a.jsx)("div", {
                                 className: O.backgroundVideoContainer,
-                                children: (0, a.jsx)(N.A, {
+                                children: (0, a.jsx)(g.A, {
                                     preload: T ? "auto" : "none",
                                     className: O.backgroundVideo,
                                     src: G,
