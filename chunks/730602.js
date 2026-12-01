@@ -31,7 +31,7 @@ async function A(e, t, n, l) {
         null != n && (u.surface = n));
     let _ = (function () {
         let e = a.A.getGrant();
-        if (null != e && new URL((0, r.TP)(), location.href).origin === location.origin) return { [c.T]: e };
+        if (null != e) return { [c.T]: e };
     })();
     return (await r.Bo.post({ url: d.Rsh.APPLICATION_PROXY_TICKET(e), body: u, headers: _, rejectWithError: !0 })).body
         .ticket;
