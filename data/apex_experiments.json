@@ -4459,6 +4459,22 @@
     }
   },
   {
+    "name": "2026-10-conjure-clips-library",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-10-conjure-mcp-ui",
     "kind": "user",
     "defaultConfig": {

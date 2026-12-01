@@ -23,6 +23,9 @@ n.d(
                     "string" == typeof n.cmd &&
                     (s = (function (e) {
                         switch (e.cmd) {
+                            case o.e$_.GET_LOCAL_CLIPS:
+                            case o.e$_.READ_LOCAL_CLIP_VIDEO:
+                                return { ...e, data: r };
                             case o.e$_.AUTHENTICATE:
                             case o.e$_.GET_PROVIDER_ACCESS_TOKEN:
                                 return { ...e, data: { ...e.data, access_token: r } };

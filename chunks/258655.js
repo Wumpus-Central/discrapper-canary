@@ -1,11 +1,11 @@
-n.d(e, { default: () => m });
+n.d(e, { default: () => h });
 var t = n(477900);
 n(582128);
 var i = n(189213),
-    s = n(276983),
+    s = n(834730),
+    o = n(276983),
     c = n(31300),
     a = n(983851),
-    o = n(834730),
     l = n(733767);
 function d(r) {
     let { permission: e } = r;
@@ -27,7 +27,7 @@ function u(r) {
                     className: l.n,
                     children: [
                         (0, t.jsx)(d, { permission: r }),
-                        (0, t.jsx)(o.E, { variant: "body-md/medium", color: "text-strong", children: (0, s.Us)(r) }),
+                        (0, t.jsx)(s.E, { variant: "body-md/medium", color: "text-strong", children: (0, o.Us)(r) }),
                     ],
                 },
                 r,
@@ -35,21 +35,24 @@ function u(r) {
         ),
     });
 }
-var p = n(258576),
-    h = n(792996);
-function m(r) {
-    let { appName: e, permissions: n, onDecide: c, ...a } = r;
-    function o(r) {
-        (c(r), a.onClose());
+var m = n(258576),
+    x = n(792996);
+function h(r) {
+    let { appName: e, permissions: n, description: c, onDecide: a, ...l } = r;
+    function d(r) {
+        (a(r), l.onClose());
     }
     return (0, t.jsx)(i.a, {
-        ...a,
+        ...l,
         role: "alertdialog",
-        title: (0, s.Et)(e),
+        title: (0, o.Et)(e),
         actions: [
-            { text: h.intl.string(p.default.rDyl56), variant: "secondary", onClick: () => o(!1) },
-            { text: h.intl.string(p.default.xbsXd9), variant: "primary", onClick: () => o(!0) },
+            { text: x.intl.string(m.default.rDyl56), variant: "secondary", onClick: () => d(!1) },
+            { text: x.intl.string(m.default.xbsXd9), variant: "primary", onClick: () => d(!0) },
         ],
-        children: (0, t.jsx)(u, { permissions: n }),
+        children:
+            null != c
+                ? (0, t.jsx)(s.E, { variant: "body-md/medium", color: "text-strong", children: c })
+                : (0, t.jsx)(u, { permissions: n }),
     });
 }

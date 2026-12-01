@@ -54,6 +54,18 @@ let c = {
         result: { status: "permission_denied" },
         answered: "denied; an agent may not capture the screen",
     }),
+    [o.e$_.GET_LOCAL_CLIPS]: () => ({
+        result: { status: "permission_denied", clips: [] },
+        answered: "denied; an agent may not read local clips",
+    }),
+    [o.e$_.REQUEST_LOCAL_CLIPS_ACCESS]: () => ({
+        result: { status: "permission_denied" },
+        answered: "denied; an agent may not grant local clips access",
+    }),
+    [o.e$_.READ_LOCAL_CLIP_VIDEO]: () => ({
+        result: { status: "permission_denied" },
+        answered: "denied; an agent may not read local clips",
+    }),
     [o.e$_.SELECT_VOICE_CHANNEL]: (e) => ({
         result: null,
         answered: "not joined; an agent may not move the user in or out of voice",
