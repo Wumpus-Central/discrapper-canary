@@ -1474,13 +1474,13 @@ function t5(e) {
           });
 }
 function t8(e) {
-    let { className: t, numShelfCards: n, hasWideLeadingTile: s } = e,
-        r = (0, t$.C)(),
-        i = s ? Math.max(n, 3) : Math.max(n, 4);
+    let { numShelfCards: t, hasWideLeadingTile: n } = e,
+        s = (0, t$.C)(),
+        r = n ? Math.max(t, 3) : Math.max(t, 4);
     return (0, l.jsx)(th, {
-        className: a()(t2.vo, t),
+        className: t2.vo,
         overflowAmount: 25,
-        maskWidth: (0, tr.Qm)(r),
+        maskWidth: (0, tr.Qm)(s),
         maskMarginMultiplier: 0.75,
         children: (0, l.jsx)(v.B, {
             className: t2.I2,
@@ -1488,8 +1488,8 @@ function t8(e) {
             fullWidth: !1,
             gap: 20,
             "aria-hidden": !0,
-            children: Array.from({ length: i }).map((e, t) =>
-                (0, l.jsx)("div", { className: a()(t4.m, t2.W_, { [t2.E8]: s && 0 === t }) }, t),
+            children: Array.from({ length: r }).map((e, t) =>
+                (0, l.jsx)("div", { className: a()(t4.m, t2.W_, { [t2.E8]: n && 0 === t }) }, t),
             ),
         }),
     });
@@ -3884,10 +3884,9 @@ function lc(e) {
 }
 var ld = n(915655);
 function lm(e) {
-    let { className: t, ...n } = e;
     return (0, l.jsxs)("div", {
-        className: a()(ld.kL, t),
-        ...n,
+        className: ld.kL,
+        ...e,
         children: [
             (0, l.jsx)("div", { className: a()(t4.m, ld.Gf), "aria-hidden": !0 }),
             (0, l.jsx)("div", {

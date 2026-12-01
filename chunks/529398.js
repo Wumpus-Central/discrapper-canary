@@ -21,7 +21,7 @@ function C(e) {
                 className: g.tE,
                 children: (0, n.jsx)(u.A, {
                     autoplay: !0,
-                    className: g.Qq,
+                    size: "large",
                     learnMoreStyle: null,
                     quest: t,
                     location: x.rE.INGAME_REWARD_MODAL,

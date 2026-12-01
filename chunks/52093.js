@@ -34,10 +34,10 @@ s.d(
     {},
     {
         A: function (e) {
-            let { children: t, heading: s, steps: n, className: l } = e,
-                a = n.findIndex((e) => !e.isComplete);
+            let { children: t, heading: s, steps: n } = e,
+                l = n.findIndex((e) => !e.isComplete);
             return (0, i.jsxs)("div", {
-                className: r()(m.iE, l),
+                className: m.iE,
                 children: [
                     (0, i.jsx)("div", {
                         className: m.Mj,
@@ -56,7 +56,7 @@ s.d(
                                     x,
                                     {
                                         isComplete: e.isComplete,
-                                        isCurrent: t === a,
+                                        isCurrent: t === l,
                                         hasNextStep: t < n.length - 1,
                                         children: e.renderContent(e.isComplete),
                                     },

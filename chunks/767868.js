@@ -1,4 +1,4 @@
-n.d(t, { A: () => eE });
+n.d(t, { A: () => ec });
 var s = n(477900),
     r = n(582128),
     i = n(462180),
@@ -23,28 +23,26 @@ var s = n(477900),
     g = n(590202),
     T = n(651892),
     h = n(280905),
-    k = n(503698),
-    L = n.n(k),
-    R = n(862649);
-function b(e) {
-    let { className: t, color: n } = e;
+    k = n(862649);
+function L(e) {
+    let { color: t } = e;
     return (0, s.jsx)("svg", {
         xmlns: "http://www.w3.org/2000/svg",
         width: "2",
         height: "40",
         viewBox: "0 0 2 40",
         fill: "none",
-        className: L()(R.SU, t),
-        children: (0, s.jsx)("path", { d: "M1 0V40", stroke: n, strokeOpacity: "0.3", strokeWidth: "2" }),
+        className: k.SU,
+        children: (0, s.jsx)("path", { d: "M1 0V40", stroke: t, strokeOpacity: "0.3", strokeWidth: "2" }),
     });
 }
-var V = n(781121),
-    U = n(221596),
-    x = n(792996);
-function w(e) {
+var R = n(781121),
+    b = n(221596),
+    V = n(792996);
+function U(e) {
     let { videoRef: t, onTrackQuestContentClick: n, orientation: i } = e,
         { onClose: l, sourceQuestContent: u, quest: a, isFullscreenEnabled: d } = r.useContext(f.a),
-        c = (0, V.H)({ quest: a, onClose: l, sourceQuestContent: u }),
+        c = (0, R.H)({ quest: a, onClose: l, sourceQuestContent: u }),
         E = r.useCallback(() => {
             if (d) {
                 let e = (0, D.qf)(t.current?.parentNode, t.current);
@@ -54,9 +52,9 @@ function w(e) {
         }, [d, t, c, n]),
         { title: C, subtitle: p } = {
             title: (0, T.wr)(a),
-            subtitle: a.config.ctaConfig.subtitle ?? x.intl.string(x.t.mxaHfx),
+            subtitle: a.config.ctaConfig.subtitle ?? V.intl.string(V.t.mxaHfx),
         },
-        { enabled: S } = O.uK.useConfig({ location: U.rE.VIDEO_MODAL }),
+        { enabled: S } = O.uK.useConfig({ location: b.rE.VIDEO_MODAL }),
         m = r.useMemo(() => (0, v.tW)(a, v.fY.VIDEO_PLAYER_THUMBNAIL, void 0, !1)?.url ?? null, [a]);
     return S
         ? (0, s.jsxs)(s.Fragment, {
@@ -107,29 +105,29 @@ function w(e) {
                                   url: m,
                               }),
                       }),
-                  (0, s.jsx)("div", { className: R.MT, "data-testid": "discord-web-video-player-end-screen" }),
+                  (0, s.jsx)("div", { className: k.MT, "data-testid": "discord-web-video-player-end-screen" }),
                   (0, s.jsx)(o.OH, {
                       title: C,
                       subtitle: p,
                       icon: A.ArrowLargeRightIcon,
-                      className: R.mT,
+                      className: k.mT,
                       onClick: E,
-                      divider: (0, s.jsx)(b, { color: "#747783" }),
+                      divider: (0, s.jsx)(L, { color: "#747783" }),
                   }),
               ],
           });
 }
-var N = n(858899),
-    M = n(866665),
-    P = n(408278),
-    F = n(173936),
-    y = n(971649),
-    Q = n(814793);
-function H(e) {
+var x = n(858899),
+    w = n(866665),
+    N = n(408278),
+    M = n(173936),
+    P = n(971649),
+    F = n(814793);
+function y(e) {
     let { floatRight: t } = e,
         { quest: n, sourceQuestContent: i } = r.useContext(f.a),
-        l = (0, y.go)(),
-        u = (0, Q.E0)(n.config),
+        l = (0, P.go)(),
+        u = (0, F.E0)(n.config),
         o = r.useCallback(() => {
             u &&
                 ((0, T.Xm)(n.id, {
@@ -138,42 +136,42 @@ function H(e) {
                     impressionId: l,
                     sourceQuestContent: i,
                 }),
-                (0, N.P0)({ text: x.intl.string(x.t["+5kSoW"]), variant: "success" }));
+                (0, x.P0)({ text: V.intl.string(V.t["+5kSoW"]), variant: "success" }));
         }, [l, u, n.id, i]);
     return u
         ? (0, s.jsx)("div", {
               "data-testid": "video-quest-share-btn",
               "data-quest-id": n.id,
               style: { marginLeft: t ? "auto" : void 0, pointerEvents: "auto" },
-              children: (0, s.jsx)(M.m, {
-                  text: x.intl.string(x.t.WmfZHZ),
-                  children: (0, s.jsx)(P.K, {
+              children: (0, s.jsx)(w.m, {
+                  text: V.intl.string(V.t.WmfZHZ),
+                  children: (0, s.jsx)(N.K, {
                       variant: "overlay-secondary",
-                      icon: F.LinkIcon,
-                      "aria-label": x.intl.string(x.t.RDE0Sc),
+                      icon: M.LinkIcon,
+                      "aria-label": V.intl.string(V.t.RDE0Sc),
                       onClick: o,
                   }),
               }),
           })
         : null;
 }
-var Y = n(412703),
-    j = n(902173),
-    q = n(53200),
-    K = n(652215);
-let B = new Set([K.NKC.FIVE_G, K.NKC.FOUR_G, K.NKC.UNKNOWN]);
-var G = n(323889),
-    W = n(731738),
-    z = n(855986),
-    Z = n(438457),
-    $ = n(144779),
-    X = n(69114),
-    J = n(913379),
-    ee = n(561844),
-    et = n(18437),
-    en = n(297727),
-    es = n(710969);
-function er(e) {
+var Q = n(412703),
+    H = n(902173),
+    Y = n(53200),
+    j = n(652215);
+let q = new Set([j.NKC.FIVE_G, j.NKC.FOUR_G, j.NKC.UNKNOWN]);
+var K = n(323889),
+    B = n(731738),
+    G = n(855986),
+    W = n(438457),
+    z = n(144779),
+    Z = n(69114),
+    $ = n(913379),
+    X = n(561844),
+    J = n(18437),
+    ee = n(297727),
+    et = n(710969);
+function en(e) {
     return null == e.current || e.current.currentLevel < 0 || e.current.levels.length <= e.current.currentLevel
         ? { hls_level_index: -100, hls_segment_res_width: -100, hls_segment_res_height: -100 }
         : {
@@ -183,16 +181,16 @@ function er(e) {
           };
 }
 n(531443);
-var ei = n(611599);
-(n(141711), n(497329), new ei.Vy("MobileCustomMuxIntegration"), new ei.Vy("MobileMuxWrapper"), n(740644));
-var el = n(829097),
-    eu = n(287809),
-    eo = n(417404),
-    ea = n(260918),
-    ed = n(639701),
-    ec = n(879371),
-    e_ = n(215805);
-function eE(e) {
+var es = n(611599);
+(n(141711), n(497329), new es.Vy("MobileCustomMuxIntegration"), new es.Vy("MobileMuxWrapper"), n(740644));
+var er = n(829097),
+    ei = n(287809),
+    el = n(417404),
+    eu = n(260918),
+    eo = n(639701),
+    ea = n(879371),
+    ed = n(215805);
+function ec(e) {
     let t,
         {
             targetTimeSec: n,
@@ -206,36 +204,36 @@ function eE(e) {
         } = e,
         {
             sourceQuestContent: R,
-            quest: b,
-            videoSessionId: V,
+            quest: x,
+            videoSessionId: w,
             setIsFullscreenEnabled: N,
             onClose: M,
         } = r.useContext(f.a),
-        P = (0, r.useRef)(null),
-        F = (0, C.Yh)(b),
-        Q = b.userStatus?.completedAt != null,
-        ei = !Q,
-        eE = r.useMemo(() => b.config.features.includes(U.Li.FULL_EPISODE_VIDEO_QUEST), [b.config.features]),
-        ev = (0, E.Kr)((e) => e.videoProgress[b.id] ?? E.yc, i.x),
+        F = (0, r.useRef)(null),
+        es = (0, C.Yh)(x),
+        ec = x.userStatus?.completedAt != null,
+        e_ = !ec,
+        eE = r.useMemo(() => x.config.features.includes(b.Li.FULL_EPISODE_VIDEO_QUEST), [x.config.features]),
+        ev = (0, E.Kr)((e) => e.videoProgress[x.id] ?? E.yc, i.x),
         eC = (0, E.Kr)((e) => e.setVideoProgress),
         { volume: ep, muted: eS, setVolume: em, setMuted: eI } = (0, I.A)(),
-        ef = (0, u.g)(Q, ev, F.progressSeconds),
+        ef = (0, u.g)(ec, ev, es.progressSeconds),
         [eA] = r.useState(() => a.A.getEffectiveConnectionSpeed()),
-        eD = Math.max(ev.maxTimestampSec, F.progressSeconds),
-        eO = Q ? void 0 : (0, p.vd)(eD, ev.duration),
+        eD = Math.max(ev.maxTimestampSec, es.progressSeconds),
+        eO = ec ? void 0 : (0, p.vd)(eD, ev.duration),
         { videoAsset: eg, videoAssetType: eT } = (function (e, t) {
             let { quest: n } = r.useContext(f.a),
                 { questConfig: s } = r.useContext(f.l),
-                i = s.taskConfigV2.tasks[Y.n.WATCH_VIDEO]?.assets,
-                l = r.useMemo(() => s.features.includes(j.L.FULL_EPISODE_VIDEO_QUEST), [s.features]),
+                i = s.taskConfigV2.tasks[Q.n.WATCH_VIDEO]?.assets,
+                l = r.useMemo(() => s.features.includes(H.L.FULL_EPISODE_VIDEO_QUEST), [s.features]),
                 u = r.useMemo(
                     () =>
                         null != i
-                            ? (0, q.Ap)() && null != i.videoHls
+                            ? (0, Y.Ap)() && null != i.videoHls
                                 ? v.fY.VIDEO_PLAYER_VIDEO_HLS
                                 : l
                                   ? null
-                                  : B.has(e) || null == i.videoLowRes
+                                  : q.has(e) || null == i.videoLowRes
                                     ? v.fY.VIDEO_PLAYER_VIDEO
                                     : v.fY.VIDEO_PLAYER_VIDEO_LOW_RES
                             : null,
@@ -258,8 +256,8 @@ function eE(e) {
                 return t || null != eT
                     ? (0, m.b)({ hasVideoAsset: t, playerState: n, pauseReason: s })
                     : (0, d.HZ)()
-                      ? x.intl.string(x.t["E1du/q"])
-                      : x.intl.string(x.t["rStN/7"]);
+                      ? V.intl.string(V.t["E1du/q"])
+                      : V.intl.string(V.t["rStN/7"]);
             },
             [eT],
         ),
@@ -297,30 +295,30 @@ function eE(e) {
                     isQuestCompleted: d,
                     isFullEpisodeVideoQuest: c,
                 } = e,
-                E = (0, et.u0)(),
-                v = (0, y.wW)(),
-                C = (0, z.bG)([a.A], () => a.A.getEffectiveConnectionSpeed()),
+                E = (0, J.u0)(),
+                v = (0, P.wW)(),
+                C = (0, G.bG)([a.A], () => a.A.getEffectiveConnectionSpeed()),
                 S = (0, r.useRef)(-1),
                 m = r.useMemo(
                     () =>
-                        (0, en.n0)({
+                        (0, ee.n0)({
                             getImpressionId: v,
                             onEmit: (e) => {
                                 let t = _.uF.VIDEO_MODAL;
-                                (0, ee.av)({
+                                (0, X.av)({
                                     questId: o,
-                                    event: K.HAw.QUEST_CONTENT_ENGAGED_VIEWED,
+                                    event: j.HAw.QUEST_CONTENT_ENGAGED_VIEWED,
                                     properties: {
                                         ...(0, g.fF)(t),
-                                        ...(0, X.A)(),
+                                        ...(0, Z.A)(),
                                         impression_id: v(),
                                         video_watch_seconds: e.video_watch_seconds,
                                         video_position_seconds: e.video_position_seconds,
                                         video_duration_seconds: e.video_duration_seconds,
                                         apple_advertising_id: null,
                                         android_advertising_id: null,
-                                        metadata_sealed: (0, es.L4)(u, o) ?? null,
-                                        traffic_metadata_sealed: (0, es.Gp)(u, o) ?? null,
+                                        metadata_sealed: (0, et.L4)(u, o) ?? null,
+                                        traffic_metadata_sealed: (0, et.Gp)(u, o) ?? null,
                                     },
                                     sourceQuestContent: u,
                                 });
@@ -340,13 +338,13 @@ function eE(e) {
                         null != t.current &&
                             E({
                                 questId: o,
-                                event: K.HAw.QUEST_VIDEO_LOADING_STARTED,
+                                event: j.HAw.QUEST_VIDEO_LOADING_STARTED,
                                 properties: {
                                     video_asset_id: i,
                                     network_connection_speed: e,
                                     video_session_id: s,
-                                    is_hls_supported: (0, q.Ap)(),
-                                    ...er(n),
+                                    is_hls_supported: (0, Y.Ap)(),
+                                    ...en(n),
                                 },
                                 sourceQuestContent: u,
                             });
@@ -359,13 +357,13 @@ function eE(e) {
                             null != e &&
                             E({
                                 questId: o,
-                                event: K.HAw.QUEST_VIDEO_LOADING_ENDED,
+                                event: j.HAw.QUEST_VIDEO_LOADING_ENDED,
                                 properties: {
                                     video_asset_id: i,
                                     network_connection_speed: C,
                                     duration: e,
                                     video_session_id: s,
-                                    ...er(n),
+                                    ...en(n),
                                 },
                                 sourceQuestContent: u,
                             });
@@ -377,8 +375,8 @@ function eE(e) {
                         null != t.current &&
                             E({
                                 questId: o,
-                                event: K.HAw.QUEST_VIDEO_TIME_TO_FIRST_FRAME,
-                                properties: { duration_ms: e, video_session_id: s, video_asset_id: i, ...er(n) },
+                                event: j.HAw.QUEST_VIDEO_TIME_TO_FIRST_FRAME,
+                                properties: { duration_ms: e, video_session_id: s, video_asset_id: i, ...en(n) },
                                 sourceQuestContent: u,
                             });
                     },
@@ -388,13 +386,13 @@ function eE(e) {
                     null != t.current &&
                         E({
                             questId: o,
-                            event: K.HAw.QUEST_VIDEO_PROGRESSED,
+                            event: j.HAw.QUEST_VIDEO_PROGRESSED,
                             properties: {
                                 progress: (0, p.zh)(t.current.currentTime, t.current.duration),
                                 video_timestamp_seconds: t.current.currentTime,
                                 video_session_id: s,
                                 video_asset_id: i,
-                                ...er(n),
+                                ...en(n),
                             },
                             sourceQuestContent: u,
                         });
@@ -404,13 +402,13 @@ function eE(e) {
                         null != t.current &&
                             E({
                                 questId: o,
-                                event: K.HAw.QUEST_VIDEO_RESUMED,
+                                event: j.HAw.QUEST_VIDEO_RESUMED,
                                 properties: {
                                     video_timestamp_seconds: t.current.currentTime,
                                     pause_reason: e,
                                     video_session_id: s,
                                     video_asset_id: i,
-                                    ...er(n),
+                                    ...en(n),
                                 },
                                 sourceQuestContent: u,
                             });
@@ -423,13 +421,13 @@ function eE(e) {
                             null != e &&
                             E({
                                 questId: o,
-                                event: K.HAw.QUEST_VIDEO_PAUSED,
+                                event: j.HAw.QUEST_VIDEO_PAUSED,
                                 properties: {
                                     video_timestamp_seconds: t.current.currentTime,
                                     reason: e,
                                     video_session_id: s,
                                     video_asset_id: i,
-                                    ...er(n),
+                                    ...en(n),
                                 },
                                 sourceQuestContent: u,
                             });
@@ -441,7 +439,7 @@ function eE(e) {
                         null != t.current &&
                             E({
                                 questId: o,
-                                event: e ? K.HAw.QUEST_VIDEO_APP_FOCUSED : K.HAw.QUEST_VIDEO_APP_UNFOCUSED,
+                                event: e ? j.HAw.QUEST_VIDEO_APP_FOCUSED : j.HAw.QUEST_VIDEO_APP_UNFOCUSED,
                                 properties: {
                                     video_timestamp_seconds: t.current.currentTime,
                                     video_state: n,
@@ -458,13 +456,13 @@ function eE(e) {
                         ((S.current += 1),
                         E({
                             questId: o,
-                            event: K.HAw.QUEST_VIDEO_BUFFERING_STARTED,
+                            event: j.HAw.QUEST_VIDEO_BUFFERING_STARTED,
                             properties: {
                                 video_asset_id: i,
                                 network_connection_speed: C,
                                 buffer_index: S.current,
                                 video_session_id: s,
-                                ...er(n),
+                                ...en(n),
                             },
                             sourceQuestContent: u,
                         }));
@@ -475,14 +473,14 @@ function eE(e) {
                             ((S.current += 1),
                             E({
                                 questId: o,
-                                event: K.HAw.QUEST_VIDEO_BUFFERING_ENDED,
+                                event: j.HAw.QUEST_VIDEO_BUFFERING_ENDED,
                                 properties: {
                                     video_asset_id: i,
                                     network_connection_speed: C,
                                     duration: e,
                                     buffer_index: S.current,
                                     video_session_id: s,
-                                    ...er(n),
+                                    ...en(n),
                                 },
                                 sourceQuestContent: u,
                             }));
@@ -491,9 +489,9 @@ function eE(e) {
                 ),
                 b = r.useCallback(
                     (e, t) => {
-                        (0, Z.r)({
-                            type: $.F.CLICK_INTERNAL,
-                            adCreativeType: G.p.QUEST,
+                        (0, W.r)({
+                            type: z.F.CLICK_INTERNAL,
+                            adCreativeType: K.p.QUEST,
                             adCreativeId: o,
                             questContentCTA: t,
                             surfaceId: e,
@@ -508,7 +506,7 @@ function eE(e) {
                         null != t.current &&
                             E({
                                 questId: o,
-                                event: K.HAw.QUEST_VIDEO_SEGMENT_WATCHED,
+                                event: j.HAw.QUEST_VIDEO_SEGMENT_WATCHED,
                                 properties: {
                                     ...e,
                                     video_asset_id: i,
@@ -516,7 +514,7 @@ function eE(e) {
                                     video_duration_sec: t.current.duration,
                                     video_progress: (0, p.zh)(e.segment_end_sec, t.current.duration),
                                     video_session_id: s,
-                                    ...er(n),
+                                    ...en(n),
                                 },
                                 sourceQuestContent: u,
                             });
@@ -532,7 +530,7 @@ function eE(e) {
                             v = null != r ? { hls_error_subtype: r.errorDetails, hls_error_fatal: r.fatal } : {};
                         (E({
                             questId: o,
-                            event: K.HAw.QUEST_VIDEO_ERROR,
+                            event: j.HAw.QUEST_VIDEO_ERROR,
                             properties: {
                                 video_progress: _,
                                 video_error_type: e,
@@ -543,18 +541,18 @@ function eE(e) {
                                 video_error_message: a?.message,
                                 video_network_state: d,
                                 is_full_episode_video_quest: c,
-                                is_hls_supported: (0, q.Ap)(),
-                                ...er(n),
+                                is_hls_supported: (0, Y.Ap)(),
+                                ...en(n),
                                 ...v,
                             },
                             sourceQuestContent: u,
                         }),
                             (e === l.SB.SOURCE_ERROR || e === l.SB.NO_VALID_SOURCE) &&
-                                J.A.increment({
-                                    name: W.K.QUEST_VIDEO_ERROR,
+                                $.A.increment({
+                                    name: B.K.QUEST_VIDEO_ERROR,
                                     tags: [
                                         `ad_creative_id:${o}`,
-                                        `ad_creative_type:${G.p[G.p.QUEST]}`,
+                                        `ad_creative_type:${K.p[K.p.QUEST]}`,
                                         `error_type:${e}`,
                                     ],
                                 }));
@@ -578,8 +576,8 @@ function eE(e) {
                         null != t.current &&
                             E({
                                 questId: o,
-                                event: e ? K.HAw.QUEST_VIDEO_FULLSCREEN_ENTERED : K.HAw.QUEST_VIDEO_FULLSCREEN_EXITED,
-                                properties: { video_session_id: s, video_asset_id: i, ...er(n) },
+                                event: e ? j.HAw.QUEST_VIDEO_FULLSCREEN_ENTERED : j.HAw.QUEST_VIDEO_FULLSCREEN_EXITED,
+                                properties: { video_session_id: s, video_asset_id: i, ...en(n) },
                                 sourceQuestContent: u,
                             });
                     },
@@ -591,12 +589,12 @@ function eE(e) {
                         null != t.current &&
                             E({
                                 questId: o,
-                                event: K.HAw.QUEST_VIDEO_VOLUME_CHANGED,
+                                event: j.HAw.QUEST_VIDEO_VOLUME_CHANGED,
                                 properties: {
                                     volume_threshold: e > 0 && e < 1 ? 0.5 : e,
                                     video_session_id: s,
                                     video_asset_id: i,
-                                    ...er(n),
+                                    ...en(n),
                                 },
                                 sourceQuestContent: u,
                             });
@@ -606,11 +604,11 @@ function eE(e) {
                 handleEngagedViewProgress: I,
             };
         })({
-            questId: b.id,
-            isQuestCompleted: Q,
-            videoRef: P,
+            questId: x.id,
+            isQuestCompleted: ec,
+            videoRef: F,
             hlsRef: ek,
-            videoSessionId: V,
+            videoSessionId: w,
             videoAssetId: eT,
             sourceQuestContent: R,
             isFullEpisodeVideoQuest: eE,
@@ -618,7 +616,7 @@ function eE(e) {
     !(function (e) {
         let { videoAssetUrl: t, videoRef: n, hls: s, videoAssetType: i } = e,
             { questConfig: l } = r.useContext(f.l),
-            u = (0, el._)({ location: U.rE.VIDEO_MODAL }).externalAnalyticsEnabled && null != t,
+            u = (0, er._)({ location: b.rE.VIDEO_MODAL }).externalAnalyticsEnabled && null != t,
             a = i === v.fY.VIDEO_PLAYER_VIDEO_HLS,
             d = r.useMemo(
                 () =>
@@ -627,7 +625,7 @@ function eE(e) {
                               contentId: t,
                               videoStreamType: a ? "hls" : "mp4",
                               contentType: "quests",
-                              title: l.taskConfigV2.tasks[Y.n.WATCH_VIDEO]?.messages.videoTitle,
+                              title: l.taskConfigV2.tasks[Q.n.WATCH_VIDEO]?.messages.videoTitle,
                               questId: l.id,
                               gameName: l.messages.gameTitle,
                           }
@@ -635,42 +633,42 @@ function eE(e) {
                 [u, t, a, l],
             );
         (0, o.P8)({ videoRef: n, hls: s, contentMetadata: d, isHls: a });
-    })({ videoAssetUrl: eg?.url, videoRef: P, hls: eL, videoAssetType: eT });
+    })({ videoAssetUrl: eg?.url, videoRef: F, hls: eL, videoAssetType: eT });
     let eW =
             ((t = (0, E.Kr)((e) => e.transcript)),
             (r.useEffect(() => {
-                let e = (0, v.tW)(b, v.fY.VIDEO_PLAYER_TRANSCRIPT, void 0, !1);
+                let e = (0, v.tW)(x, v.fY.VIDEO_PLAYER_TRANSCRIPT, void 0, !1);
                 (null == t ||
-                    t.questId !== b.id ||
+                    t.questId !== x.id ||
                     t.fetchStatus === E.Lx.NONE ||
                     (t.fetchStatus === E.Lx.SUCCESS && e?.url !== t.url)) &&
-                    (0, c.qY)(b);
-            }, [t, b]),
-            t?.questId === b.id && t?.fetchStatus === E.Lx.SUCCESS)
+                    (0, c.qY)(x);
+            }, [t, x]),
+            t?.questId === x.id && t?.fetchStatus === E.Lx.SUCCESS)
                 ? (t.text ?? null)
                 : null),
         ez = (function (e) {
             let { targetSec: t, quest: n, sourceQuestContent: i, questConfig: l, clickable: u = !1 } = e,
-                o = (0, z.bG)([eu.default], () => eu.default.getCurrentUser()),
-                a = r.useMemo(() => l?.features.includes(U.Li.FULL_EPISODE_VIDEO_QUEST) === !0, [l?.features]),
-                d = r.useMemo(() => (a ? (0, eo.mq)(l, o) : void 0), [l, a, o]),
+                o = (0, G.bG)([ei.default], () => ei.default.getCurrentUser()),
+                a = r.useMemo(() => l?.features.includes(b.Li.FULL_EPISODE_VIDEO_QUEST) === !0, [l?.features]),
+                d = r.useMemo(() => (a ? (0, el.mq)(l, o) : void 0), [l, a, o]),
                 c = n.userStatus?.completedAt != null,
                 E = r.useMemo(
                     () =>
-                        (0, s.jsx)(ed.A, {
+                        (0, s.jsx)(eo.A, {
                             fullWidth: !0,
                             quest: n,
-                            location: U.rE.VIDEO_MODAL,
+                            location: b.rE.VIDEO_MODAL,
                             questContent: _.uF.VIDEO_MODAL,
                             sourceQuestContent: i,
                             autoplay: !1,
                         }),
                     [n, i],
                 ),
-                v = (0, ea.A)({ targetSec: t, label: d, isCompleted: c, icon: E, clickable: u });
+                v = (0, eu.A)({ targetSec: t, label: d, isCompleted: c, icon: E, clickable: u });
             return a ? v : void 0;
-        })({ targetSec: n, quest: b, sourceQuestContent: R, questConfig: b.config, clickable: Q }),
-        eZ = r.useCallback(() => P.current?.currentTime ?? null, []),
+        })({ targetSec: n, quest: x, sourceQuestContent: R, questConfig: x.config, clickable: ec }),
+        eZ = r.useCallback(() => F.current?.currentTime ?? null, []),
         {
             handlePlayerStateChange: e$,
             handleLoadEnd: eX,
@@ -682,7 +680,7 @@ function eE(e) {
             (e, t) => {
                 switch ((e$(e, t), e)) {
                     case l.Q6.PLAYING:
-                        (P.current?.paused === !0 && eN(e1.current), (e1.current = null));
+                        (F.current?.paused === !0 && eN(e1.current), (e1.current = null));
                         break;
                     case l.Q6.PAUSED: {
                         let e = (function (e) {
@@ -700,10 +698,10 @@ function eE(e) {
                             }
                         })(t);
                         (null != e && ((e1.current = e), eM(e)),
-                            null != P.current &&
+                            null != F.current &&
                                 eG({
-                                    positionSeconds: P.current.currentTime,
-                                    durationSeconds: P.current.duration,
+                                    positionSeconds: F.current.currentTime,
+                                    durationSeconds: F.current.duration,
                                     isPlaying: !1,
                                 }));
                     }
@@ -742,55 +740,55 @@ function eE(e) {
         ),
         e6 = r.useCallback(
             (e, t) => {
-                (eC(b.id, e, t),
-                    (0, c.Gn)(b.id, F.taskType, e),
+                (eC(x.id, e, t),
+                    (0, c.Gn)(x.id, es.taskType, e),
                     A(e),
-                    eG({ positionSeconds: e, durationSeconds: t, isPlaying: null != P.current && !P.current.paused }));
+                    eG({ positionSeconds: e, durationSeconds: t, isPlaying: null != F.current && !F.current.paused }));
                 let s = eE && e >= n && !eU.current;
                 (e >= eV.current || s) &&
                     (s && (eU.current = !0),
                     (eV.current = e + 6 + 2 * Math.random()),
-                    Q || b.userStatus?.enrolledAt == null || (0, p.zv)(b, e),
+                    ec || x.userStatus?.enrolledAt == null || (0, p.zv)(x, e),
                     eK());
             },
-            [b, F.taskType, n, Q, eE, eK, eC, A, eG],
+            [x, es.taskType, n, ec, eE, eK, eC, A, eG],
         ),
         e3 = r.useCallback(
             (e, t) => {
-                if ((e0(), null != P.current)) {
-                    let n = P.current.duration;
-                    (eC(b.id, e, n), eC(b.id, t, n));
+                if ((e0(), null != F.current)) {
+                    let n = F.current.duration;
+                    (eC(x.id, e, n), eC(x.id, t, n));
                 }
             },
-            [e0, b.id, eC],
+            [e0, x.id, eC],
         ),
         te = r.useCallback(() => {
-            if (null != P.current) {
-                let e = P.current.duration;
-                (Q || b.userStatus?.enrolledAt == null || (0, p.zv)(b, e + 1), eC(b.id, e, e), eK());
+            if (null != F.current) {
+                let e = F.current.duration;
+                (ec || x.userStatus?.enrolledAt == null || (0, p.zv)(x, e + 1), eC(x.id, e, e), eK());
             }
-        }, [b, Q, eC, eK]),
+        }, [x, ec, eC, eK]),
         tt = r.useCallback(
             (e, t) => {
                 eY(e, t);
             },
             [eY],
         ),
-        tn = r.useMemo(() => (0, v.tW)(b, v.fY.VIDEO_PLAYER_CAPTION, void 0, !1), [b]),
+        tn = r.useMemo(() => (0, v.tW)(x, v.fY.VIDEO_PLAYER_CAPTION, void 0, !1), [x]),
         ts = r.useCallback(
             () =>
-                (0, s.jsxs)("div", { className: e_.A, children: [(0, s.jsx)(H, {}), (0, s.jsx)(S.A, { onClose: M })] }),
+                (0, s.jsxs)("div", { className: ed.A, children: [(0, s.jsx)(y, {}), (0, s.jsx)(S.A, { onClose: M })] }),
             [M],
         ),
-        tr = r.useCallback(() => (0, s.jsx)(w, { videoRef: P, onTrackQuestContentClick: eq, orientation: k }), [eq, k]);
+        tr = r.useCallback(() => (0, s.jsx)(U, { videoRef: F, onTrackQuestContentClick: eq, orientation: k }), [eq, k]);
     return (0, s.jsx)(o.Ft, {
-        ref: P,
+        ref: F,
         parentTransitionState: T,
         autoplay: D,
-        progressClassName: ei ? ec.Vw : ec.so,
+        progressClassName: e_ ? ea.Vw : ea.so,
         persistTimeline: !0,
         persistPlayhead: !1,
-        pauseOnLostVisibility: !Q,
+        pauseOnLostVisibility: !ec,
         autoFocus: O,
         getPlaybackBlockedMessage: eh,
         orientation: k,
@@ -820,7 +818,7 @@ function eE(e) {
         onError: tt,
         onHlsInstance: eb,
         transcriptText: eW ?? void 0,
-        transcriptClassName: e_.f,
+        transcriptClassName: ed.f,
         renderPersistentOverlay: ts,
         renderEndScreen: tr,
         timelineIndicatorConfig: ez,

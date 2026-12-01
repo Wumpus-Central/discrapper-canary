@@ -41,14 +41,15 @@ let b = function (e) {
             sourceQuestContent: D,
             lazyLoad: k = !1,
             fullWidth: q = !1,
-            style: U,
-            location: Y,
+            size: U = "default",
+            style: Y,
+            location: G,
         } = e,
-        G = (0, T.Ay)(),
-        P = (0, N.wW)(),
-        z = (0, o.bG)([A.Ay], () => A.Ay.useReducedMotion),
-        B = (0, o.bG)([C.default], () => C.default.getCurrentUser()),
-        H = (function (e, t) {
+        P = (0, T.Ay)(),
+        z = (0, N.wW)(),
+        B = (0, o.bG)([A.Ay], () => A.Ay.useReducedMotion),
+        H = (0, o.bG)([C.default], () => C.default.getCurrentUser()),
+        X = (function (e, t) {
             let { useNewTile: r } = E.aD.useConfig({ location: t }),
                 { variant: s } = E.LV.useConfig({ location: t }),
                 n = (0, p.Qn)(e);
@@ -61,8 +62,8 @@ let b = function (e) {
                     : s === E.Ds.TIER_3_VISUALS
                       ? g.i2.TIER_3
                       : void 0;
-        })(i.config, Y),
-        X = n.useMemo(
+        })(i.config, G),
+        F = n.useMemo(
             () =>
                 Q
                     ? i.config.messages.gameTitle
@@ -70,15 +71,15 @@ let b = function (e) {
                       ? S.intl.formatToPlainString(S.t["nLXlh+"], {
                             orbAmount: i.userStatus?.orbQuantityClaimed ?? (0, h._Z)(i.config) ?? 0,
                         })
-                      : (0, h.mq)(i.config, B),
-            [i.config, i.userStatus?.claimedAt, i.userStatus?.orbQuantityClaimed, B, Q],
+                      : (0, h.mq)(i.config, H),
+            [i.config, i.userStatus?.claimedAt, i.userStatus?.orbQuantityClaimed, H, Q],
         ),
-        F = n.useMemo(
-            () => (Q ? (0, g.tW)(i, g.fY.GAME_TILE, G) : (0, g.tW)(i, g.fY.REWARD, void 0, void 0, H)),
-            [i, H, G, Q],
+        K = n.useMemo(
+            () => (Q ? (0, g.tW)(i, g.fY.GAME_TILE, P) : (0, g.tW)(i, g.fY.REWARD, void 0, void 0, X)),
+            [i, X, P, Q],
         ),
-        K = n.useMemo(() => (0, g.tW)(i, g.fY.REWARD_IMAGE), [i]),
-        Z = n.useCallback(
+        Z = n.useMemo(() => (0, g.tW)(i, g.fY.REWARD_IMAGE), [i]),
+        O = n.useCallback(
             (t) => {
                 ((0, u.vq)(t.currentTarget, HTMLElement) && t.currentTarget.blur(),
                     (0, _.r)({
@@ -88,41 +89,41 @@ let b = function (e) {
                         questContentCTA: x.Cy.REWARD_LEARN_MORE,
                         surfaceId: e.questContent,
                         sourceQuestContent: D,
-                        impressionId: P(),
+                        impressionId: z(),
                         questContentPosition: e.questContentPosition,
                     }),
                     (0, L.mA)({ fromContent: e.questContent, questId: i.id }),
                     e.onClick?.(t));
             },
-            [i.id, e, D, P],
+            [i.id, e, D, z],
         ),
-        O = n.useRef(null),
-        $ = n.useRef(b),
-        J = (0, h.K9)(i.config);
+        $ = n.useRef(null),
+        J = n.useRef(b),
+        ee = (0, h.K9)(i.config);
     (n.useEffect(() => {
-        if (null != O.current) {
-            if (!F.isAnimated || z) {
-                ((O.current.currentTime = 0), O.current.pause());
+        if (null != $.current) {
+            if (!K.isAnimated || B) {
+                (($.current.currentTime = 0), $.current.pause());
                 return;
             }
-            (b && !$.current ? O.current.play() : !b && $.current && ((O.current.currentTime = 0), O.current.pause()),
-                ($.current = b));
+            (b && !J.current ? $.current.play() : !b && J.current && (($.current.currentTime = 0), $.current.pause()),
+                (J.current = b));
         }
-    }, [b, F, z]),
-        (0, M.A)(O));
-    let ee = (0, s.jsx)(y._M, {
+    }, [b, K, B]),
+        (0, M.A)($));
+    let et = (0, s.jsx)(y._M, {
         id: "QuestRewardTile_rewardTileStatic",
         children: (t) =>
             (0, s.jsx)("img", {
                 ref: t,
-                alt: X,
+                alt: F,
                 className: l()(w.eB, w.Qz, { [w.Gt]: Q, [w.Ij]: Q && q }),
-                src: F.url,
+                src: K.url,
                 onLoad: e.onLoadComplete,
             }),
     });
-    if (Q) return ee;
-    if (J)
+    if (Q) return et;
+    if (ee)
         t = (0, s.jsx)(y._M, {
             id: "QuestRewardTile_rewardTileNitro",
             children: (e) => (0, s.jsx)(v.A, { ref: e, className: w.eB }),
@@ -131,19 +132,19 @@ let b = function (e) {
         t = (0, s.jsx)(j.N, {
             showVideo: b,
             imageAsset:
-                null != K
+                null != Z
                     ? {
-                          asset: K,
+                          asset: Z,
                           assetId: "QuestRewardTile_rewardTileStatic",
                           className: w.XM,
                           alt: S.intl.string(S.t.UMclVN),
                       }
                     : void 0,
-            videoAsset: { asset: F, assetId: "QuestRewardTile_rewardTileAnimated", className: l()(w.eB, w.WY) },
+            videoAsset: { asset: K, assetId: "QuestRewardTile_rewardTileAnimated", className: l()(w.eB, w.WY) },
             onLoadComplete: e.onLoadComplete,
         });
-    else if (F.isAnimated) {
-        let r = (0, g.WV)(F.url);
+    else if (K.isAnimated) {
+        let r = (0, g.WV)(K.url);
         t = (0, s.jsx)(y._M, {
             id: "QuestRewardTile_rewardTileAnimated",
             children: (t) =>
@@ -152,27 +153,27 @@ let b = function (e) {
                         null != r && (0, s.jsx)("img", { alt: S.intl.string(S.t.UMclVN), className: w.XM, src: r }),
                         (0, s.jsx)(R.A, {
                             ref: (e) => {
-                                ((t.current = e), (O.current = e));
+                                ((t.current = e), ($.current = e));
                             },
-                            autoPlay: !z && b,
+                            autoPlay: !B && b,
                             loop: !0,
                             muted: !0,
                             playsInline: !0,
                             className: l()(w.eB, w.WY),
                             controls: !1,
                             onProgress: e.onLoadComplete,
-                            children: (0, s.jsx)("source", { src: F.url, type: F.mimetype ?? void 0 }),
+                            children: (0, s.jsx)("source", { src: K.url, type: K.mimetype ?? void 0 }),
                         }),
                     ],
                 }),
         });
-    } else t = ee;
+    } else t = et;
     return null == W
-        ? (0, s.jsx)("div", { className: l()(w.al, r, { [w.Ij]: q }), style: U, children: t })
+        ? (0, s.jsx)("div", { className: l()(w.al, r, { [w.Ij]: q, [w.as]: "large" === U }), style: Y, children: t })
         : (0, s.jsxs)(c.D, {
-              className: l()(w.a$, w.al, w.Yi, r, { [w.Ij]: q }),
-              onClick: Z,
-              style: U,
+              className: l()(w.a$, w.al, w.Yi, r, { [w.Ij]: q, [w.as]: "large" === U }),
+              onClick: O,
+              style: Y,
               children: [
                   t,
                   "text" === W &&

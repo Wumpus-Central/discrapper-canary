@@ -73,29 +73,29 @@ let J = function (e) {
 };
 var Z = s(367703);
 let ee = function (e) {
-    let { className: t, color: s = m.A.colors.WHITE, quest: n, isInventory: r } = e,
-        u = (0, F.aC)(e.quest),
-        { percentComplete: a, completedRatioDisplay: o } = (0, F.O9)(n);
-    return !r && u.length > 0
-        ? (0, l.jsx)(J, { children: u.at(0) })
+    let { color: t = m.A.colors.WHITE, quest: s, isInventory: n } = e,
+        r = (0, F.aC)(e.quest),
+        { percentComplete: i, completedRatioDisplay: u } = (0, F.O9)(s);
+    return !n && r.length > 0
+        ? (0, l.jsx)(J, { children: r.at(0) })
         : (0, l.jsxs)("div", {
-              className: i()(Z.iE, t),
-              style: { color: s.css },
+              className: Z.iE,
+              style: { color: t.css },
               children: [
                   (0, l.jsxs)("div", {
                       className: Z.O,
                       children: [
-                          (0, l.jsx)(S.E, { variant: "body-xs/semibold", className: Z.Df, color: "none", children: o }),
-                          (0, l.jsx)("div", { className: Z.Cj, style: { width: `${100 - a}%` } }),
+                          (0, l.jsx)(S.E, { variant: "body-xs/semibold", className: Z.Df, color: "none", children: u }),
+                          (0, l.jsx)("div", { className: Z.Cj, style: { width: `${100 - i}%` } }),
                       ],
                   }),
                   (0, l.jsx)("div", {
                       className: Z.hr,
                       role: "progressbar",
-                      "aria-valuenow": a,
-                      children: (0, l.jsx)("div", { className: Z.SX, style: { width: `${a}%` } }),
+                      "aria-valuenow": i,
+                      children: (0, l.jsx)("div", { className: Z.SX, style: { width: `${i}%` } }),
                   }),
-                  u.length > 0 && (0, l.jsx)(J, { isInventory: r, children: u.at(0) }),
+                  r.length > 0 && (0, l.jsx)(J, { isInventory: n, children: r.at(0) }),
               ],
           });
 };
@@ -124,38 +124,37 @@ var er = s(639701),
     ec = s(423121);
 let ed = function (e) {
     let {
-            className: t,
-            autoplay: s,
-            quest: n,
-            questContent: r,
-            taskDetails: u,
-            location: a,
-            sourceQuestContent: o,
-            gameProfileSource: c,
+            autoplay: t,
+            quest: s,
+            questContent: n,
+            taskDetails: r,
+            location: i,
+            sourceQuestContent: u,
+            gameProfileSource: a,
         } = e,
-        d = (0, M.mU)({ quest: n, taskDetails: u, location: a, sourceQuestContent: o, gameProfileSource: c }),
-        E = (0, ei.z)(),
-        A = (0, F.SD)(n, E),
-        T = A && E === eu.MA.NITRO;
+        o = (0, M.mU)({ quest: s, taskDetails: r, location: i, sourceQuestContent: u, gameProfileSource: a }),
+        c = (0, ei.z)(),
+        d = (0, F.SD)(s, c),
+        E = d && c === eu.MA.NITRO;
     return (0, l.jsxs)("div", {
-        className: i()(ec.iE, t),
+        className: ec.iE,
         children: [
-            (0, l.jsx)(ea.A, { visible: T }),
+            (0, l.jsx)(ea.A, { visible: E }),
             (0, l.jsx)(er.A, {
-                autoplay: s,
+                autoplay: t,
                 className: ec.Qq,
-                quest: n,
-                location: a,
-                questContent: r,
-                sourceQuestContent: o,
+                quest: s,
+                location: i,
+                questContent: n,
+                sourceQuestContent: u,
             }),
             (0, l.jsx)("div", {
                 className: ec.C,
                 children: (0, l.jsxs)("div", {
                     className: ec.P2,
                     children: [
-                        (0, l.jsx)(S.E, { variant: "body-sm/normal", color: "text-default", children: d }),
-                        A && (0, l.jsx)(eo.e, { questId: n.id, orbMultiplierEligibility: E }),
+                        (0, l.jsx)(S.E, { variant: "body-sm/normal", color: "text-default", children: o }),
+                        d && (0, l.jsx)(eo.e, { questId: s.id, orbMultiplierEligibility: c }),
                     ],
                 }),
             }),
