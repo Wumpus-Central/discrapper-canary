@@ -1,21 +1,21 @@
 !(function e(t, n, i) {
-    function o(s, l) {
+    function a(s, l) {
         if (!n[s]) {
             if (!t[s]) {
                 var u = r(307004);
                 if (!l && u) return u(s, !0);
-                if (a) return a(s, !0);
+                if (o) return o(s, !0);
                 var c = Error("Cannot find module '" + s + "'");
                 throw ((c.code = "MODULE_NOT_FOUND"), c);
             }
-            var f = (n[s] = { exports: {} });
+            var d = (n[s] = { exports: {} });
             t[s][0].call(
-                f.exports,
+                d.exports,
                 function (e) {
-                    return o(t[s][1][e] || e);
+                    return a(t[s][1][e] || e);
                 },
-                f,
-                f.exports,
+                d,
+                d.exports,
                 e,
                 t,
                 n,
@@ -24,12 +24,13 @@
         }
         return n[s].exports;
     }
-    for (var a = r(307004), s = 0; s < i.length; s++) o(i[s]);
-    return o;
+    for (var o = r(307004), s = 0; s < i.length; s++) a(i[s]);
+    return a;
 })(
     {
         1: [
             function (e, t, r) {
+                "use strict";
                 t.exports = (0, e("./adapter_factory.js").adapterFactory)({
                     window: "u" < typeof window ? void 0 : window,
                 });
@@ -38,6 +39,7 @@
         ],
         2: [
             function (e, t, r) {
+                "use strict";
                 (Object.defineProperty(r, "__esModule", { value: !0 }),
                     (r.adapterFactory = function () {
                         var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
@@ -48,7 +50,7 @@
                                     : { shimChrome: !0, shimFirefox: !0, shimEdge: !0, shimSafari: !0 },
                             u = n.log,
                             c = n.detectBrowser(t),
-                            f = {
+                            d = {
                                 browserDetails: c,
                                 commonShim: l,
                                 extractVersion: n.extractVersion,
@@ -66,7 +68,7 @@
                                     break;
                                 }
                                 (u("adapter.js shimming chrome."),
-                                    (f.browserShim = i),
+                                    (d.browserShim = i),
                                     l.shimAddIceCandidateNullOrEmpty(t, c),
                                     i.shimGetUserMedia(t, c),
                                     i.shimMediaStream(t, c),
@@ -84,40 +86,40 @@
                                     l.removeExtmapAllowMixed(t, c));
                                 break;
                             case "firefox":
-                                if (!a || !a.shimPeerConnection || !r.shimFirefox) {
+                                if (!o || !o.shimPeerConnection || !r.shimFirefox) {
                                     u("Firefox shim is not included in this adapter release.");
                                     break;
                                 }
                                 (u("adapter.js shimming firefox."),
-                                    (f.browserShim = a),
+                                    (d.browserShim = o),
                                     l.shimAddIceCandidateNullOrEmpty(t, c),
-                                    a.shimGetUserMedia(t, c),
-                                    a.shimPeerConnection(t, c),
-                                    a.shimOnTrack(t, c),
-                                    a.shimRemoveStream(t, c),
-                                    a.shimSenderGetStats(t, c),
-                                    a.shimReceiverGetStats(t, c),
-                                    a.shimRTCDataChannel(t, c),
-                                    a.shimAddTransceiver(t, c),
-                                    a.shimGetParameters(t, c),
-                                    a.shimCreateOffer(t, c),
-                                    a.shimCreateAnswer(t, c),
+                                    o.shimGetUserMedia(t, c),
+                                    o.shimPeerConnection(t, c),
+                                    o.shimOnTrack(t, c),
+                                    o.shimRemoveStream(t, c),
+                                    o.shimSenderGetStats(t, c),
+                                    o.shimReceiverGetStats(t, c),
+                                    o.shimRTCDataChannel(t, c),
+                                    o.shimAddTransceiver(t, c),
+                                    o.shimGetParameters(t, c),
+                                    o.shimCreateOffer(t, c),
+                                    o.shimCreateAnswer(t, c),
                                     l.shimRTCIceCandidate(t, c),
                                     l.shimConnectionState(t, c),
                                     l.shimMaxMessageSize(t, c),
                                     l.shimSendThrowTypeError(t, c));
                                 break;
                             case "edge":
-                                if (!o || !o.shimPeerConnection || !r.shimEdge) {
+                                if (!a || !a.shimPeerConnection || !r.shimEdge) {
                                     u("MS edge shim is not included in this adapter release.");
                                     break;
                                 }
                                 (u("adapter.js shimming edge."),
-                                    (f.browserShim = o),
-                                    o.shimGetUserMedia(t, c),
-                                    o.shimGetDisplayMedia(t, c),
-                                    o.shimPeerConnection(t, c),
-                                    o.shimReplaceTrack(t, c),
+                                    (d.browserShim = a),
+                                    a.shimGetUserMedia(t, c),
+                                    a.shimGetDisplayMedia(t, c),
+                                    a.shimPeerConnection(t, c),
+                                    a.shimReplaceTrack(t, c),
                                     l.shimMaxMessageSize(t, c),
                                     l.shimSendThrowTypeError(t, c));
                                 break;
@@ -127,7 +129,7 @@
                                     break;
                                 }
                                 (u("adapter.js shimming safari."),
-                                    (f.browserShim = s),
+                                    (d.browserShim = s),
                                     l.shimAddIceCandidateNullOrEmpty(t, c),
                                     s.shimRTCIceServerUrls(t, c),
                                     s.shimCreateOfferLegacy(t, c),
@@ -145,12 +147,12 @@
                             default:
                                 u("Unsupported browser!");
                         }
-                        return f;
+                        return d;
                     }));
                 var n = u(e("./utils")),
                     i = u(e("./chrome/chrome_shim")),
-                    o = u(e("./edge/edge_shim")),
-                    a = u(e("./firefox/firefox_shim")),
+                    a = u(e("./edge/edge_shim")),
+                    o = u(e("./firefox/firefox_shim")),
                     s = u(e("./safari/safari_shim")),
                     l = u(e("./common_shim"));
                 function u(e) {
@@ -171,6 +173,7 @@
         ],
         3: [
             function (e, t, r) {
+                "use strict";
                 (Object.defineProperty(r, "__esModule", { value: !0 }),
                     (r.shimGetDisplayMedia = r.shimGetUserMedia = void 0));
                 var n =
@@ -193,11 +196,11 @@
                         return i.shimGetUserMedia;
                     },
                 });
-                var o = e("./getdisplaymedia");
+                var a = e("./getdisplaymedia");
                 (Object.defineProperty(r, "shimGetDisplayMedia", {
                     enumerable: !0,
                     get: function () {
-                        return o.shimGetDisplayMedia;
+                        return a.shimGetDisplayMedia;
                     },
                 }),
                     (r.shimMediaStream = function (e) {
@@ -209,7 +212,7 @@
                             !e.RTCPeerConnection ||
                             "ontrack" in e.RTCPeerConnection.prototype
                         )
-                            a.wrapPeerConnectionEvent(e, "track", function (e) {
+                            o.wrapPeerConnectionEvent(e, "track", function (e) {
                                 return (
                                     e.transceiver ||
                                         Object.defineProperty(e, "transceiver", { value: { receiver: e.receiver } }),
@@ -241,12 +244,12 @@
                                                           return e.track && e.track.id === n.track.id;
                                                       })
                                                     : { track: n.track };
-                                                var o = new Event("track");
-                                                ((o.track = n.track),
-                                                    (o.receiver = i),
-                                                    (o.transceiver = { receiver: i }),
-                                                    (o.streams = [t.stream]),
-                                                    r.dispatchEvent(o));
+                                                var a = new Event("track");
+                                                ((a.track = n.track),
+                                                    (a.receiver = i),
+                                                    (a.transceiver = { receiver: i }),
+                                                    (a.streams = [t.stream]),
+                                                    r.dispatchEvent(a));
                                             }),
                                                 t.stream.getTracks().forEach(function (n) {
                                                     var i = void 0;
@@ -255,12 +258,12 @@
                                                               return e.track && e.track.id === n.id;
                                                           })
                                                         : { track: n };
-                                                    var o = new Event("track");
-                                                    ((o.track = n),
-                                                        (o.receiver = i),
-                                                        (o.transceiver = { receiver: i }),
-                                                        (o.streams = [t.stream]),
-                                                        r.dispatchEvent(o));
+                                                    var a = new Event("track");
+                                                    ((a.track = n),
+                                                        (a.receiver = i),
+                                                        (a.transceiver = { receiver: i }),
+                                                        (a.streams = [t.stream]),
+                                                        r.dispatchEvent(a));
                                                 }));
                                         }),
                                         this.addEventListener("addstream", this._ontrackpoly)),
@@ -307,20 +310,20 @@
                                     -1 !== t && this._senders.splice(t, 1);
                                 };
                             }
-                            var o = e.RTCPeerConnection.prototype.addStream;
+                            var a = e.RTCPeerConnection.prototype.addStream;
                             e.RTCPeerConnection.prototype.addStream = function (e) {
                                 var r = this;
                                 ((this._senders = this._senders || []),
-                                    o.apply(this, [e]),
+                                    a.apply(this, [e]),
                                     e.getTracks().forEach(function (e) {
                                         r._senders.push(t(r, e));
                                     }));
                             };
-                            var a = e.RTCPeerConnection.prototype.removeStream;
+                            var o = e.RTCPeerConnection.prototype.removeStream;
                             e.RTCPeerConnection.prototype.removeStream = function (e) {
                                 var t = this;
                                 ((this._senders = this._senders || []),
-                                    a.apply(this, [e]),
+                                    o.apply(this, [e]),
                                     e.getTracks().forEach(function (e) {
                                         var r = t._senders.find(function (t) {
                                             return t.track === e;
@@ -368,11 +371,11 @@
                                     r = Array.prototype.slice.call(arguments),
                                     n = r[0],
                                     i = r[1],
-                                    o = r[2];
+                                    a = r[2];
                                 if (arguments.length > 0 && "function" == typeof n) return t.apply(this, arguments);
                                 if (0 === t.length && (0 == arguments.length || "function" != typeof n))
                                     return t.apply(this, []);
-                                var a = function (e) {
+                                var o = function (e) {
                                         var t = {};
                                         return (
                                             e.result().forEach(function (e) {
@@ -403,18 +406,18 @@
                                 return arguments.length >= 2
                                     ? t.apply(this, [
                                           function (e) {
-                                              i(s(a(e)));
+                                              i(s(o(e)));
                                           },
                                           n,
                                       ])
                                     : new Promise(function (r, n) {
                                           t.apply(e, [
                                               function (e) {
-                                                  r(s(a(e)));
+                                                  r(s(o(e)));
                                               },
                                               n,
                                           ]);
-                                      }).then(i, o);
+                                      }).then(i, a);
                             };
                         }
                     }),
@@ -447,7 +450,7 @@
                                     (e.RTCRtpSender.prototype.getStats = function () {
                                         var e = this;
                                         return this._pc.getStats().then(function (t) {
-                                            return a.filterStats(t, e.track, !0);
+                                            return o.filterStats(t, e.track, !0);
                                         });
                                     }));
                             }
@@ -464,18 +467,18 @@
                                             t
                                         );
                                     }),
-                                    a.wrapPeerConnectionEvent(e, "track", function (e) {
+                                    o.wrapPeerConnectionEvent(e, "track", function (e) {
                                         return ((e.receiver._pc = e.srcElement), e);
                                     }),
                                     (e.RTCRtpReceiver.prototype.getStats = function () {
                                         var e = this;
                                         return this._pc.getStats().then(function (t) {
-                                            return a.filterStats(t, e.track, !1);
+                                            return o.filterStats(t, e.track, !1);
                                         });
                                     }));
                             }
                             if ("getStats" in e.RTCRtpSender.prototype && "getStats" in e.RTCRtpReceiver.prototype) {
-                                var o = e.RTCPeerConnection.prototype.getStats;
+                                var a = e.RTCPeerConnection.prototype.getStats;
                                 e.RTCPeerConnection.prototype.getStats = function () {
                                     if (arguments.length > 0 && arguments[0] instanceof e.MediaStreamTrack) {
                                         var t = arguments[0],
@@ -506,7 +509,7 @@
                                                       ),
                                                   );
                                     }
-                                    return o.apply(this, arguments);
+                                    return a.apply(this, arguments);
                                 };
                             }
                         }
@@ -581,17 +584,17 @@
                                         throw new DOMException("Track already exists.", "InvalidAccessError");
                                     ((this._streams = this._streams || {}),
                                         (this._reverseStreams = this._reverseStreams || {}));
-                                    var o = this._streams[r.id];
-                                    if (o)
-                                        (o.addTrack(t),
+                                    var a = this._streams[r.id];
+                                    if (a)
+                                        (a.addTrack(t),
                                             Promise.resolve().then(function () {
                                                 n.dispatchEvent(new Event("negotiationneeded"));
                                             }));
                                     else {
-                                        var a = new e.MediaStream([t]);
-                                        ((this._streams[r.id] = a),
-                                            (this._reverseStreams[a.id] = r),
-                                            this.addStream(a));
+                                        var o = new e.MediaStream([t]);
+                                        ((this._streams[r.id] = o),
+                                            (this._reverseStreams[o.id] = r),
+                                            this.addStream(o));
                                     }
                                     return this.getSenders().find(function (e) {
                                         return e.track === t;
@@ -620,7 +623,7 @@
                                         });
                                     e.RTCPeerConnection.prototype[t] = n[t];
                                 }));
-                            var o = e.RTCPeerConnection.prototype.setLocalDescription;
+                            var a = e.RTCPeerConnection.prototype.setLocalDescription;
                             e.RTCPeerConnection.prototype.setLocalDescription = function () {
                                 var e, t, r;
                                 return (
@@ -636,13 +639,13 @@
                                                 r = r.replace(RegExp(n.id, "g"), i.id);
                                             }),
                                             new RTCSessionDescription({ type: t.type, sdp: r }))),
-                                    o.apply(this, arguments)
+                                    a.apply(this, arguments)
                                 );
                             };
-                            var a = Object.getOwnPropertyDescriptor(e.RTCPeerConnection.prototype, "localDescription");
+                            var o = Object.getOwnPropertyDescriptor(e.RTCPeerConnection.prototype, "localDescription");
                             (Object.defineProperty(e.RTCPeerConnection.prototype, "localDescription", {
                                 get: function () {
-                                    var e = a.get.apply(this);
+                                    var e = o.get.apply(this);
                                     return "" === e.type ? e : u(this, e);
                                 },
                             }),
@@ -713,7 +716,7 @@
                                 ));
                     }),
                     (r.fixNegotiationNeeded = function (e, t) {
-                        a.wrapPeerConnectionEvent(e, "negotiationneeded", function (e) {
+                        o.wrapPeerConnectionEvent(e, "negotiationneeded", function (e) {
                             var r = e.target;
                             if (
                                 (!(t.version < 72) &&
@@ -723,7 +726,7 @@
                                 return e;
                         });
                     }));
-                var a = (function (e) {
+                var o = (function (e) {
                     if (e && e.__esModule) return e;
                     var t = {};
                     if (null != e) for (var r in e) Object.prototype.hasOwnProperty.call(e, r) && (t[r] = e[r]);
@@ -807,6 +810,7 @@
         ],
         4: [
             function (e, t, r) {
+                "use strict";
                 (Object.defineProperty(r, "__esModule", { value: !0 }),
                     (r.shimGetDisplayMedia = function (e, t) {
                         if (
@@ -821,13 +825,13 @@
                                 return t(r).then(function (t) {
                                     var n = r.video && r.video.width,
                                         i = r.video && r.video.height,
-                                        o = r.video && r.video.frameRate;
+                                        a = r.video && r.video.frameRate;
                                     return (
                                         (r.video = {
                                             mandatory: {
                                                 chromeMediaSource: "desktop",
                                                 chromeMediaSourceId: t,
-                                                maxFrameRate: o || 3,
+                                                maxFrameRate: a || 3,
                                             },
                                         }),
                                         n && (r.video.mandatory.maxWidth = n),
@@ -843,6 +847,7 @@
         ],
         5: [
             function (e, t, r) {
+                "use strict";
                 Object.defineProperty(r, "__esModule", { value: !0 });
                 var n =
                     "function" == typeof Symbol && "symbol" == typeof Symbol.iterator
@@ -860,7 +865,7 @@
                 r.shimGetUserMedia = function (e, t) {
                     var r = e && e.navigator;
                     if (r.mediaDevices) {
-                        var o = function (e) {
+                        var a = function (e) {
                                 if ((void 0 === e ? "undefined" : n(e)) !== "object" || e.mandatory || e.optional)
                                     return e;
                                 var t = {};
@@ -871,7 +876,7 @@
                                             void 0 !== i.exact &&
                                                 "number" == typeof i.exact &&
                                                 (i.min = i.max = i.exact);
-                                            var o = function (e, t) {
+                                            var a = function (e, t) {
                                                 return e
                                                     ? e + t.charAt(0).toUpperCase() + t.slice(1)
                                                     : "deviceId" === t
@@ -880,20 +885,20 @@
                                             };
                                             if (void 0 !== i.ideal) {
                                                 t.optional = t.optional || [];
-                                                var a = {};
+                                                var o = {};
                                                 ("number" == typeof i.ideal
-                                                    ? ((a[o("min", r)] = i.ideal),
-                                                      t.optional.push(a),
-                                                      ((a = {})[o("max", r)] = i.ideal))
-                                                    : (a[o("", r)] = i.ideal),
-                                                    t.optional.push(a));
+                                                    ? ((o[a("min", r)] = i.ideal),
+                                                      t.optional.push(o),
+                                                      ((o = {})[a("max", r)] = i.ideal))
+                                                    : (o[a("", r)] = i.ideal),
+                                                    t.optional.push(o));
                                             }
                                             void 0 !== i.exact && "number" != typeof i.exact
-                                                ? ((t.mandatory = t.mandatory || {}), (t.mandatory[o("", r)] = i.exact))
+                                                ? ((t.mandatory = t.mandatory || {}), (t.mandatory[a("", r)] = i.exact))
                                                 : ["min", "max"].forEach(function (e) {
                                                       void 0 !== i[e] &&
                                                           ((t.mandatory = t.mandatory || {}),
-                                                          (t.mandatory[o(e, r)] = i[e]));
+                                                          (t.mandatory[a(e, r)] = i[e]));
                                                   });
                                         }
                                     }),
@@ -901,8 +906,8 @@
                                     t
                                 );
                             },
-                            a = function (e, a) {
-                                if (t.version >= 61) return a(e);
+                            o = function (e, o) {
+                                if (t.version >= 61) return o(e);
                                 if ((e = JSON.parse(JSON.stringify(e))) && "object" === n(e.audio)) {
                                     var s = function (e, t, r) {
                                         t in e && !(r in e) && ((e[r] = e[t]), delete e[t]);
@@ -913,7 +918,7 @@
                                         "googAutoGainControl",
                                     ),
                                         s(e.audio, "noiseSuppression", "googNoiseSuppression"),
-                                        (e.audio = o(e.audio)));
+                                        (e.audio = a(e.audio)));
                                 }
                                 if (e && "object" === n(e.video)) {
                                     var l = e.video.facingMode;
@@ -953,15 +958,15 @@
                                                         (e.video.deviceId = l.exact
                                                             ? { exact: r.deviceId }
                                                             : { ideal: r.deviceId }),
-                                                    (e.video = o(e.video)),
+                                                    (e.video = a(e.video)),
                                                     i("chrome: " + JSON.stringify(e)),
-                                                    a(e)
+                                                    o(e)
                                                 );
                                             });
                                     }
-                                    e.video = o(e.video);
+                                    e.video = a(e.video);
                                 }
-                                return (i("chrome: " + JSON.stringify(e)), a(e));
+                                return (i("chrome: " + JSON.stringify(e)), o(e));
                             },
                             s = function (e) {
                                 return t.version >= 64
@@ -990,7 +995,7 @@
                             };
                         if (
                             ((r.getUserMedia = function (e, t, n) {
-                                a(e, function (e) {
+                                o(e, function (e) {
                                     r.webkitGetUserMedia(e, t, function (e) {
                                         n && n(s(e));
                                     });
@@ -1000,7 +1005,7 @@
                         ) {
                             var l = r.mediaDevices.getUserMedia.bind(r.mediaDevices);
                             r.mediaDevices.getUserMedia = function (e) {
-                                return a(e, function (e) {
+                                return o(e, function (e) {
                                     return l(e).then(
                                         function (t) {
                                             if (
@@ -1035,6 +1040,7 @@
         ],
         6: [
             function (e, t, r) {
+                "use strict";
                 Object.defineProperty(r, "__esModule", { value: !0 });
                 var n,
                     i =
@@ -1061,7 +1067,7 @@
                                     ((e = JSON.parse(JSON.stringify(e))).candidate = e.candidate.substr(2)),
                                 e.candidate && e.candidate.length)
                             ) {
-                                var r = Object.assign(new t(e), o.default.parseCandidate(e.candidate));
+                                var r = Object.assign(new t(e), a.default.parseCandidate(e.candidate));
                                 return (
                                     (r.toJSON = function () {
                                         return {
@@ -1077,7 +1083,7 @@
                             return new t(e);
                         }),
                             (e.RTCIceCandidate.prototype = t.prototype),
-                            a.wrapPeerConnectionEvent(e, "icecandidate", function (t) {
+                            o.wrapPeerConnectionEvent(e, "icecandidate", function (t) {
                                 return (
                                     t.candidate &&
                                         Object.defineProperty(t, "candidate", {
@@ -1099,11 +1105,11 @@
                                 });
                             var r = function (e) {
                                     if (!e || !e.sdp) return !1;
-                                    var t = o.default.splitSections(e.sdp);
+                                    var t = a.default.splitSections(e.sdp);
                                     return (
                                         t.shift(),
                                         t.some(function (e) {
-                                            var t = o.default.parseMLine(e);
+                                            var t = a.default.parseMLine(e);
                                             return t && "application" === t.kind && -1 !== t.protocol.indexOf("SCTP");
                                         })
                                     );
@@ -1131,10 +1137,10 @@
                                         r
                                     );
                                 },
-                                a = function (e, r) {
+                                o = function (e, r) {
                                     var n = 65536;
                                     "firefox" === t.browser && 57 === t.version && (n = 65535);
-                                    var i = o.default.matchPrefix(e.sdp, "a=max-message-size:");
+                                    var i = a.default.matchPrefix(e.sdp, "a=max-message-size:");
                                     return (
                                         i.length > 0
                                             ? (n = parseInt(i[0].substr(19), 10))
@@ -1159,15 +1165,15 @@
                                     r(arguments[0]))
                                 ) {
                                     var e = n(arguments[0]),
-                                        o = i(e),
-                                        l = a(arguments[0], e),
+                                        a = i(e),
+                                        l = o(arguments[0], e),
                                         u = void 0;
                                     u =
-                                        0 === o && 0 === l
+                                        0 === a && 0 === l
                                             ? 1 / 0
-                                            : 0 === o || 0 === l
-                                              ? Math.max(o, l)
-                                              : Math.min(o, l);
+                                            : 0 === a || 0 === l
+                                              ? Math.max(a, l)
+                                              : Math.min(a, l);
                                     var c = {};
                                     (Object.defineProperty(c, "maxMessageSize", {
                                         get: function () {
@@ -1187,7 +1193,7 @@
                                 var e = t.apply(this, arguments);
                                 return (r(e, this), e);
                             }),
-                                a.wrapPeerConnectionEvent(e, "datachannel", function (e) {
+                                o.wrapPeerConnectionEvent(e, "datachannel", function (e) {
                                     return (r(e.channel, e.target), e);
                                 }));
                         }
@@ -1302,8 +1308,8 @@
                                 });
                         }
                     }));
-                var o = (n = e("sdp")) && n.__esModule ? n : { default: n },
-                    a = (function (e) {
+                var a = (n = e("sdp")) && n.__esModule ? n : { default: n },
+                    o = (function (e) {
                         if (e && e.__esModule) return e;
                         var t = {};
                         if (null != e) for (var r in e) Object.prototype.hasOwnProperty.call(e, r) && (t[r] = e[r]);
@@ -1314,6 +1320,7 @@
         ],
         7: [
             function (e, t, r) {
+                "use strict";
                 (Object.defineProperty(r, "__esModule", { value: !0 }),
                     (r.shimGetDisplayMedia = r.shimGetUserMedia = void 0));
                 var n =
@@ -1336,11 +1343,11 @@
                         return i.shimGetUserMedia;
                     },
                 });
-                var o = e("./getdisplaymedia");
+                var a = e("./getdisplaymedia");
                 (Object.defineProperty(r, "shimGetDisplayMedia", {
                     enumerable: !0,
                     get: function () {
-                        return o.shimGetDisplayMedia;
+                        return a.shimGetDisplayMedia;
                     },
                 }),
                     (r.shimOnTrack = function (e) {
@@ -1368,7 +1375,7 @@
                                             var r,
                                                 n,
                                                 i = e.RTCPeerConnection.prototype[t],
-                                                o =
+                                                a =
                                                     ((r = {}),
                                                     (n = function () {
                                                         return (
@@ -1389,7 +1396,7 @@
                                                           })
                                                         : (r[t] = n),
                                                     r);
-                                            e.RTCPeerConnection.prototype[t] = o[t];
+                                            e.RTCPeerConnection.prototype[t] = a[t];
                                         },
                                     ));
                             var r = {
@@ -1403,12 +1410,12 @@
                             e.RTCPeerConnection.prototype.getStats = function () {
                                 var e = Array.prototype.slice.call(arguments),
                                     n = e[0],
-                                    o = e[1],
-                                    a = e[2];
+                                    a = e[1],
+                                    o = e[2];
                                 return i
                                     .apply(this, [n || null])
                                     .then(function (e) {
-                                        if (t.version < 53 && !o)
+                                        if (t.version < 53 && !a)
                                             try {
                                                 e.forEach(function (e) {
                                                     e.type = r[e.type] || e.type;
@@ -1421,7 +1428,7 @@
                                             }
                                         return e;
                                     })
-                                    .then(o, a);
+                                    .then(a, o);
                             };
                         }
                     }),
@@ -1474,7 +1481,7 @@
                                         r
                                     );
                                 }),
-                                a.wrapPeerConnectionEvent(e, "track", function (e) {
+                                o.wrapPeerConnectionEvent(e, "track", function (e) {
                                     return ((e.receiver._pc = e.srcElement), e);
                                 }),
                                 (e.RTCRtpReceiver.prototype.getStats = function () {
@@ -1487,7 +1494,7 @@
                             "removeStream" in e.RTCPeerConnection.prototype ||
                             (e.RTCPeerConnection.prototype.removeStream = function (e) {
                                 var t = this;
-                                (a.deprecated("removeStream", "removeTrack"),
+                                (o.deprecated("removeStream", "removeTrack"),
                                     this.getSenders().forEach(function (r) {
                                         r.track && e.getTracks().includes(r.track) && t.removeTrack(r);
                                     }));
@@ -1519,14 +1526,14 @@
                                     var n = t.apply(this, arguments);
                                     if (r) {
                                         var i = n.sender,
-                                            o = i.getParameters();
-                                        ("encodings" in o &&
-                                            (1 !== o.encodings.length || 0 !== Object.keys(o.encodings[0]).length)) ||
-                                            ((o.encodings = e.sendEncodings),
+                                            a = i.getParameters();
+                                        ("encodings" in a &&
+                                            (1 !== a.encodings.length || 0 !== Object.keys(a.encodings[0]).length)) ||
+                                            ((a.encodings = e.sendEncodings),
                                             (i.sendEncodings = e.sendEncodings),
                                             this.setParametersPromises.push(
                                                 i
-                                                    .setParameters(o)
+                                                    .setParameters(a)
                                                     .then(function () {
                                                         delete i.sendEncodings;
                                                     })
@@ -1587,7 +1594,7 @@
                             };
                         }
                     }));
-                var a = (function (e) {
+                var o = (function (e) {
                     if (e && e.__esModule) return e;
                     var t = {};
                     if (null != e) for (var r in e) Object.prototype.hasOwnProperty.call(e, r) && (t[r] = e[r]);
@@ -1598,6 +1605,7 @@
         ],
         8: [
             function (e, t, r) {
+                "use strict";
                 (Object.defineProperty(r, "__esModule", { value: !0 }),
                     (r.shimGetDisplayMedia = function (e, t) {
                         (e.navigator.mediaDevices && "getDisplayMedia" in e.navigator.mediaDevices) ||
@@ -1620,6 +1628,7 @@
         ],
         9: [
             function (e, t, r) {
+                "use strict";
                 Object.defineProperty(r, "__esModule", { value: !0 });
                 var n =
                     "function" == typeof Symbol && "symbol" == typeof Symbol.iterator
@@ -1636,7 +1645,7 @@
                           };
                 r.shimGetUserMedia = function (e, t) {
                     var r = e && e.navigator,
-                        o = e && e.MediaStreamTrack;
+                        a = e && e.MediaStreamTrack;
                     if (
                         ((r.getUserMedia = function (e, t, n) {
                             (i.deprecated("navigator.getUserMedia", "navigator.mediaDevices.getUserMedia"),
@@ -1644,7 +1653,7 @@
                         }),
                         !(t.version > 55 && "autoGainControl" in r.mediaDevices.getSupportedConstraints()))
                     ) {
-                        var a = function (e, t, r) {
+                        var o = function (e, t, r) {
                                 t in e && !(r in e) && ((e[r] = e[t]), delete e[t]);
                             },
                             s = r.mediaDevices.getUserMedia.bind(r.mediaDevices);
@@ -1653,39 +1662,39 @@
                                 return (
                                     (void 0 === e ? "undefined" : n(e)) === "object" &&
                                         "object" === n(e.audio) &&
-                                        (a(
+                                        (o(
                                             (e = JSON.parse(JSON.stringify(e))).audio,
                                             "autoGainControl",
                                             "mozAutoGainControl",
                                         ),
-                                        a(e.audio, "noiseSuppression", "mozNoiseSuppression")),
+                                        o(e.audio, "noiseSuppression", "mozNoiseSuppression")),
                                     s(e)
                                 );
                             }),
-                            o && o.prototype.getSettings)
+                            a && a.prototype.getSettings)
                         ) {
-                            var l = o.prototype.getSettings;
-                            o.prototype.getSettings = function () {
+                            var l = a.prototype.getSettings;
+                            a.prototype.getSettings = function () {
                                 var e = l.apply(this, arguments);
                                 return (
-                                    a(e, "mozAutoGainControl", "autoGainControl"),
-                                    a(e, "mozNoiseSuppression", "noiseSuppression"),
+                                    o(e, "mozAutoGainControl", "autoGainControl"),
+                                    o(e, "mozNoiseSuppression", "noiseSuppression"),
                                     e
                                 );
                             };
                         }
-                        if (o && o.prototype.applyConstraints) {
-                            var u = o.prototype.applyConstraints;
-                            o.prototype.applyConstraints = function (e) {
+                        if (a && a.prototype.applyConstraints) {
+                            var u = a.prototype.applyConstraints;
+                            a.prototype.applyConstraints = function (e) {
                                 return (
                                     "audio" === this.kind &&
                                         (void 0 === e ? "undefined" : n(e)) === "object" &&
-                                        (a(
+                                        (o(
                                             (e = JSON.parse(JSON.stringify(e))),
                                             "autoGainControl",
                                             "mozAutoGainControl",
                                         ),
-                                        a(e, "noiseSuppression", "mozNoiseSuppression")),
+                                        o(e, "noiseSuppression", "mozNoiseSuppression")),
                                     u.apply(this, [e])
                                 );
                             };
@@ -1703,6 +1712,7 @@
         ],
         10: [
             function (e, t, r) {
+                "use strict";
                 Object.defineProperty(r, "__esModule", { value: !0 });
                 var n =
                     "function" == typeof Symbol && "symbol" == typeof Symbol.iterator
@@ -1740,11 +1750,11 @@
                             }),
                                 (e.RTCPeerConnection.prototype.addTrack = function (e) {
                                     for (
-                                        var r = this, n = arguments.length, i = Array(n > 1 ? n - 1 : 0), o = 1;
-                                        o < n;
-                                        o++
+                                        var r = this, n = arguments.length, i = Array(n > 1 ? n - 1 : 0), a = 1;
+                                        a < n;
+                                        a++
                                     )
-                                        i[o - 1] = arguments[o];
+                                        i[a - 1] = arguments[a];
                                     return (
                                         i &&
                                             i.forEach(function (e) {
@@ -1838,8 +1848,8 @@
                             var t = e.RTCPeerConnection.prototype,
                                 r = t.createOffer,
                                 i = t.createAnswer,
-                                o = t.setLocalDescription,
-                                a = t.setRemoteDescription,
+                                a = t.setLocalDescription,
+                                o = t.setRemoteDescription,
                                 s = t.addIceCandidate;
                             ((t.createOffer = function (e, t) {
                                 var n = arguments.length >= 2 ? arguments[2] : arguments[0],
@@ -1852,13 +1862,13 @@
                                     return t ? (n.then(e, t), Promise.resolve()) : n;
                                 }));
                             var l = function (e, t, r) {
-                                var n = o.apply(this, [e]);
+                                var n = a.apply(this, [e]);
                                 return r ? (n.then(t, r), Promise.resolve()) : n;
                             };
                             ((t.setLocalDescription = l),
                                 (t.setRemoteDescription = l =
                                     function (e, t, r) {
-                                        var n = a.apply(this, [e]);
+                                        var n = o.apply(this, [e]);
                                         return r ? (n.then(t, r), Promise.resolve()) : n;
                                     }),
                                 (t.addIceCandidate = l =
@@ -1874,7 +1884,7 @@
                             var r = t.mediaDevices,
                                 n = r.getUserMedia.bind(r);
                             t.mediaDevices.getUserMedia = function (e) {
-                                return n(o(e));
+                                return n(a(e));
                             };
                         }
                         !t.getUserMedia &&
@@ -1884,20 +1894,20 @@
                                 t.mediaDevices.getUserMedia(e).then(r, n);
                             }.bind(t));
                     }),
-                    (r.shimConstraints = o),
+                    (r.shimConstraints = a),
                     (r.shimRTCIceServerUrls = function (e) {
                         if (e.RTCPeerConnection) {
                             var t = e.RTCPeerConnection;
                             ((e.RTCPeerConnection = function (e, r) {
                                 if (e && e.iceServers) {
-                                    for (var n = [], o = 0; o < e.iceServers.length; o++) {
-                                        var a = e.iceServers[o];
-                                        !a.hasOwnProperty("urls") && a.hasOwnProperty("url")
+                                    for (var n = [], a = 0; a < e.iceServers.length; a++) {
+                                        var o = e.iceServers[a];
+                                        !o.hasOwnProperty("urls") && o.hasOwnProperty("url")
                                             ? (i.deprecated("RTCIceServer.url", "RTCIceServer.urls"),
-                                              ((a = JSON.parse(JSON.stringify(a))).urls = a.url),
-                                              delete a.url,
-                                              n.push(a))
-                                            : n.push(e.iceServers[o]);
+                                              ((o = JSON.parse(JSON.stringify(o))).urls = o.url),
+                                              delete o.url,
+                                              n.push(o))
+                                            : n.push(e.iceServers[a]);
                                     }
                                     e.iceServers = n;
                                 }
@@ -1967,7 +1977,7 @@
                     if (null != e) for (var r in e) Object.prototype.hasOwnProperty.call(e, r) && (t[r] = e[r]);
                     return ((t.default = e), t);
                 })(e("../utils"));
-                function o(e) {
+                function a(e) {
                     return e && void 0 !== e.video ? Object.assign({}, e, { video: i.compactObject(e.video) }) : e;
                 }
             },
@@ -1975,6 +1985,7 @@
         ],
         11: [
             function (e, t, r) {
+                "use strict";
                 Object.defineProperty(r, "__esModule", { value: !0 });
                 var n =
                     "function" == typeof Symbol && "symbol" == typeof Symbol.iterator
@@ -1989,34 +2000,34 @@
                                   ? "symbol"
                                   : typeof e;
                           };
-                ((r.extractVersion = a),
+                ((r.extractVersion = o),
                     (r.wrapPeerConnectionEvent = function (e, t, r) {
                         if (e.RTCPeerConnection) {
                             var n = e.RTCPeerConnection.prototype,
                                 i = n.addEventListener;
                             n.addEventListener = function (e, n) {
                                 if (e !== t) return i.apply(this, arguments);
-                                var o = function (e) {
+                                var a = function (e) {
                                     var t = r(e);
                                     t && (n.handleEvent ? n.handleEvent(t) : n(t));
                                 };
                                 return (
                                     (this._eventMap = this._eventMap || {}),
                                     this._eventMap[t] || (this._eventMap[t] = new Map()),
-                                    this._eventMap[t].set(n, o),
-                                    i.apply(this, [e, o])
+                                    this._eventMap[t].set(n, a),
+                                    i.apply(this, [e, a])
                                 );
                             };
-                            var o = n.removeEventListener;
+                            var a = n.removeEventListener;
                             ((n.removeEventListener = function (e, r) {
                                 if (e !== t || !this._eventMap || !this._eventMap[t] || !this._eventMap[t].has(r))
-                                    return o.apply(this, arguments);
+                                    return a.apply(this, arguments);
                                 var n = this._eventMap[t].get(r);
                                 return (
                                     this._eventMap[t].delete(r),
                                     0 === this._eventMap[t].size && delete this._eventMap[t],
                                     0 === Object.keys(this._eventMap).length && delete this._eventMap,
-                                    o.apply(this, [e, n])
+                                    a.apply(this, [e, n])
                                 );
                             }),
                                 Object.defineProperty(n, "on" + t, {
@@ -2041,7 +2052,7 @@
                     (r.disableWarnings = function (e) {
                         return "boolean" != typeof e
                             ? Error("Argument type: " + (void 0 === e ? "undefined" : n(e)) + ". Please use a boolean.")
-                            : ((o = !e), "adapter.js deprecation warnings " + (e ? "disabled" : "enabled"));
+                            : ((a = !e), "adapter.js deprecation warnings " + (e ? "disabled" : "enabled"));
                     }),
                     (r.log = function () {
                         ("u" < typeof window ? "undefined" : n(window)) === "object" &&
@@ -2051,7 +2062,7 @@
                             console.log.apply(console, arguments);
                     }),
                     (r.deprecated = function (e, t) {
-                        o && console.warn(e + " is deprecated, please use " + t + " instead.");
+                        a && console.warn(e + " is deprecated, please use " + t + " instead.");
                     }),
                     (r.detectBrowser = function (e) {
                         var t = { browser: null, version: null };
@@ -2059,15 +2070,15 @@
                         var r = e.navigator;
                         return (
                             r.mozGetUserMedia
-                                ? ((t.browser = "firefox"), (t.version = a(r.userAgent, /Firefox\/(\d+)\./, 1)))
+                                ? ((t.browser = "firefox"), (t.version = o(r.userAgent, /Firefox\/(\d+)\./, 1)))
                                 : r.webkitGetUserMedia ||
                                     (!1 === e.isSecureContext && e.webkitRTCPeerConnection && !e.RTCIceGatherer)
-                                  ? ((t.browser = "chrome"), (t.version = a(r.userAgent, /Chrom(e|ium)\/(\d+)\./, 2)))
+                                  ? ((t.browser = "chrome"), (t.version = o(r.userAgent, /Chrom(e|ium)\/(\d+)\./, 2)))
                                   : r.mediaDevices && r.userAgent.match(/Edge\/(\d+).(\d+)$/)
-                                    ? ((t.browser = "edge"), (t.version = a(r.userAgent, /Edge\/(\d+).(\d+)$/, 2)))
+                                    ? ((t.browser = "edge"), (t.version = o(r.userAgent, /Edge\/(\d+).(\d+)$/, 2)))
                                     : e.RTCPeerConnection && r.userAgent.match(/AppleWebKit\/(\d+)\./)
                                       ? ((t.browser = "safari"),
-                                        (t.version = a(r.userAgent, /AppleWebKit\/(\d+)\./, 1)),
+                                        (t.version = o(r.userAgent, /AppleWebKit\/(\d+)\./, 1)),
                                         (t.supportsUnifiedPlan =
                                             e.RTCRtpTransceiver && "currentDirection" in e.RTCRtpTransceiver.prototype))
                                       : (t.browser = "Not a supported browser."),
@@ -2078,21 +2089,21 @@
                         return s(t)
                             ? Object.keys(t).reduce(function (r, n) {
                                   var i,
-                                      o = s(t[n]),
-                                      a = o ? e(t[n]) : t[n],
-                                      l = o && !Object.keys(a).length;
-                                  return void 0 === a || l
+                                      a = s(t[n]),
+                                      o = a ? e(t[n]) : t[n],
+                                      l = a && !Object.keys(o).length;
+                                  return void 0 === o || l
                                       ? r
                                       : Object.assign(
                                             r,
                                             (n in (i = {})
                                                 ? Object.defineProperty(i, n, {
-                                                      value: a,
+                                                      value: o,
                                                       enumerable: !0,
                                                       configurable: !0,
                                                       writable: !0,
                                                   })
-                                                : (i[n] = a),
+                                                : (i[n] = o),
                                             i),
                                         );
                               }, {})
@@ -2103,12 +2114,12 @@
                         var n = r ? "outbound-rtp" : "inbound-rtp",
                             i = new Map();
                         if (null === t) return i;
-                        var o = [];
+                        var a = [];
                         return (
                             e.forEach(function (e) {
-                                "track" === e.type && e.trackIdentifier === t.id && o.push(e);
+                                "track" === e.type && e.trackIdentifier === t.id && a.push(e);
                             }),
-                            o.forEach(function (t) {
+                            a.forEach(function (t) {
                                 e.forEach(function (r) {
                                     r.type === n && r.trackId === t.id && l(e, r, i);
                                 });
@@ -2117,8 +2128,8 @@
                         );
                     }));
                 var i = !0,
-                    o = !0;
-                function a(e, t, r) {
+                    a = !0;
+                function o(e, t, r) {
                     var n = e.match(t);
                     return n && n.length >= r && parseInt(n[r], 10);
                 }
@@ -2144,6 +2155,7 @@
         12: [function (e, t, r) {}, {}],
         13: [
             function (e, t, r) {
+                "use strict";
                 var n = {};
                 ((n.generateIdentifier = function () {
                     return Math.random().toString(36).substr(2, 10);
@@ -2418,14 +2430,14 @@
                             i < r.length;
                             i++
                         ) {
-                            var o = r[i],
-                                a = n.matchPrefix(e, "a=rtpmap:" + o + " ")[0];
-                            if (a) {
-                                var s = n.parseRtpMap(a),
-                                    l = n.matchPrefix(e, "a=fmtp:" + o + " ");
+                            var a = r[i],
+                                o = n.matchPrefix(e, "a=rtpmap:" + a + " ")[0];
+                            if (o) {
+                                var s = n.parseRtpMap(o),
+                                    l = n.matchPrefix(e, "a=fmtp:" + a + " ");
                                 switch (
                                     ((s.parameters = l.length ? n.parseFmtp(l[0]) : {}),
-                                    (s.rtcpFeedback = n.matchPrefix(e, "a=rtcp-fb:" + o + " ").map(n.parseRtcpFb)),
+                                    (s.rtcpFeedback = n.matchPrefix(e, "a=rtcp-fb:" + a + " ").map(n.parseRtcpFb)),
                                     t.codecs.push(s),
                                     s.name.toUpperCase())
                                 ) {
@@ -2478,8 +2490,8 @@
                         var t,
                             r = [],
                             i = n.parseRtpParameters(e),
-                            o = -1 !== i.fecMechanisms.indexOf("RED"),
-                            a = -1 !== i.fecMechanisms.indexOf("ULPFEC"),
+                            a = -1 !== i.fecMechanisms.indexOf("RED"),
+                            o = -1 !== i.fecMechanisms.indexOf("ULPFEC"),
                             s = n
                                 .matchPrefix(e, "a=ssrc:")
                                 .map(function (e) {
@@ -2503,10 +2515,10 @@
                                     var n = { ssrc: l, codecPayloadType: parseInt(e.parameters.apt, 10) };
                                     (l && t && (n.rtx = { ssrc: t }),
                                         r.push(n),
-                                        o &&
+                                        a &&
                                             (((n = JSON.parse(JSON.stringify(n))).fec = {
                                                 ssrc: l,
-                                                mechanism: a ? "red+ulpfec" : "red",
+                                                mechanism: o ? "red+ulpfec" : "red",
                                             }),
                                             r.push(n)));
                                 }
@@ -2565,12 +2577,12 @@
                             r = n.parseMLine(e),
                             i = n.matchPrefix(e, "a=max-message-size:");
                         (i.length > 0 && (t = parseInt(i[0].substr(19), 10)), isNaN(t) && (t = 65536));
-                        var o = n.matchPrefix(e, "a=sctp-port:");
-                        if (o.length > 0)
-                            return { port: parseInt(o[0].substr(12), 10), protocol: r.fmt, maxMessageSize: t };
+                        var a = n.matchPrefix(e, "a=sctp-port:");
+                        if (a.length > 0)
+                            return { port: parseInt(a[0].substr(12), 10), protocol: r.fmt, maxMessageSize: t };
                         if (n.matchPrefix(e, "a=sctpmap:").length > 0) {
-                            var a = n.matchPrefix(e, "a=sctpmap:")[0].substr(10).split(" ");
-                            return { port: parseInt(a[0], 10), protocol: a[1], maxMessageSize: t };
+                            var o = n.matchPrefix(e, "a=sctpmap:")[0].substr(10).split(" ");
+                            return { port: parseInt(o[0], 10), protocol: o[1], maxMessageSize: t };
                         }
                     }),
                     (n.writeSctpDescription = function (e, t) {
@@ -2607,31 +2619,31 @@
                         );
                     }),
                     (n.writeMediaSection = function (e, t, r, i) {
-                        var o = n.writeRtpDescription(e.kind, t);
+                        var a = n.writeRtpDescription(e.kind, t);
                         if (
-                            ((o += n.writeIceParameters(e.iceGatherer.getLocalParameters())),
-                            (o += n.writeDtlsParameters(
+                            ((a += n.writeIceParameters(e.iceGatherer.getLocalParameters())),
+                            (a += n.writeDtlsParameters(
                                 e.dtlsTransport.getLocalParameters(),
                                 "offer" === r ? "actpass" : "active",
                             )),
-                            (o += "a=mid:" + e.mid + "\r\n"),
+                            (a += "a=mid:" + e.mid + "\r\n"),
                             e.direction
-                                ? (o += "a=" + e.direction + "\r\n")
+                                ? (a += "a=" + e.direction + "\r\n")
                                 : e.rtpSender && e.rtpReceiver
-                                  ? (o += "a=sendrecv\r\n")
+                                  ? (a += "a=sendrecv\r\n")
                                   : e.rtpSender
-                                    ? (o += "a=sendonly\r\n")
+                                    ? (a += "a=sendonly\r\n")
                                     : e.rtpReceiver
-                                      ? (o += "a=recvonly\r\n")
-                                      : (o += "a=inactive\r\n"),
+                                      ? (a += "a=recvonly\r\n")
+                                      : (a += "a=inactive\r\n"),
                             e.rtpSender)
                         ) {
-                            var a = "msid:" + i.id + " " + e.rtpSender.track.id + "\r\n";
-                            ((o += "a=" + a),
-                                (o += "a=ssrc:" + e.sendEncodingParameters[0].ssrc + " " + a),
+                            var o = "msid:" + i.id + " " + e.rtpSender.track.id + "\r\n";
+                            ((a += "a=" + o),
+                                (a += "a=ssrc:" + e.sendEncodingParameters[0].ssrc + " " + o),
                                 e.sendEncodingParameters[0].rtx &&
-                                    ((o += "a=ssrc:" + e.sendEncodingParameters[0].rtx.ssrc + " " + a),
-                                    (o +=
+                                    ((a += "a=ssrc:" + e.sendEncodingParameters[0].rtx.ssrc + " " + o),
+                                    (a +=
                                         "a=ssrc-group:FID " +
                                         e.sendEncodingParameters[0].ssrc +
                                         " " +
@@ -2639,16 +2651,16 @@
                                         "\r\n")));
                         }
                         return (
-                            (o += "a=ssrc:" + e.sendEncodingParameters[0].ssrc + " cname:" + n.localCName + "\r\n"),
+                            (a += "a=ssrc:" + e.sendEncodingParameters[0].ssrc + " cname:" + n.localCName + "\r\n"),
                             e.rtpSender &&
                                 e.sendEncodingParameters[0].rtx &&
-                                (o +=
+                                (a +=
                                     "a=ssrc:" +
                                     e.sendEncodingParameters[0].rtx.ssrc +
                                     " cname:" +
                                     n.localCName +
                                     "\r\n"),
-                            o
+                            a
                         );
                     }),
                     (n.getDirection = function (e, t) {

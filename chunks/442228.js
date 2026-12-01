@@ -23,11 +23,11 @@ let h = i.memo(function (e) {
         } = e,
         { context: E } = (0, u.NJ)(),
         { analyticsLocations: p } = (0, o.Ay)(),
-        [R, C] = i.useState(!1),
-        [y, v] = i.useState(!1),
+        [R, y] = i.useState(!1),
+        [C, v] = i.useState(!1),
         j = i.useRef(null);
     if (m || null == t || "" === t) return null;
-    let P = R || y;
+    let P = R || C;
     return (0, l.jsxs)(f.A, {
         heading: A.intl.string(A.t.ZzAR2Y),
         hideHeading: !0,
@@ -36,10 +36,10 @@ let h = i.memo(function (e) {
                 ref: (e) => {
                     ((j.current = e),
                         null == e ||
-                            (C(!y && e.scrollHeight - e.clientHeight > 1),
+                            (y(!C && e.scrollHeight - e.clientHeight > 1),
                             e.getBoundingClientRect().height > 57.75 && v(!0)));
                 },
-                className: r()(S.mA, y && S.Em, P && S.ps),
+                className: r()(S.mA, C && S.Em, P && S.ps),
                 onBlur: function (e) {
                     null == j.current ||
                         j.current.contains(e.relatedTarget) ||

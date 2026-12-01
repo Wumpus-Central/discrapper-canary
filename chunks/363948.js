@@ -1,7 +1,7 @@
 var n = r(18787),
     i = r(518206),
-    o = r(809297),
-    a = r(829904),
+    a = r(809297),
+    o = r(829904),
     s = r(867085),
     l = r(582128);
 r.d(
@@ -11,10 +11,10 @@ r.d(
         f: function (e) {
             let { onMoveStart: t, onMove: r, onMoveEnd: u } = e,
                 c = (0, l.useRef)({ didMove: !1, lastPosition: null, id: null }),
-                { addGlobalListener: f, removeGlobalListener: d } = (0, s.A)(),
+                { addGlobalListener: d, removeGlobalListener: f } = (0, s.A)(),
                 p = (0, l.useCallback)(
-                    (e, n, i, o) => {
-                        (0 !== i || 0 !== o) &&
+                    (e, n, i, a) => {
+                        (0 !== i || 0 !== a) &&
                             (c.current.didMove ||
                                 ((c.current.didMove = !0),
                                 t?.({
@@ -29,7 +29,7 @@ r.d(
                                 type: "move",
                                 pointerType: n,
                                 deltaX: i,
-                                deltaY: o,
+                                deltaY: a,
                                 shiftKey: e.shiftKey,
                                 metaKey: e.metaKey,
                                 ctrlKey: e.ctrlKey,
@@ -38,7 +38,7 @@ r.d(
                     },
                     [t, r, c],
                 ),
-                h = (0, a.J)(p),
+                h = (0, o.J)(p),
                 m = (0, l.useCallback)(
                     (e, t) => {
                         ((0, n.E)(),
@@ -54,7 +54,7 @@ r.d(
                     },
                     [u, c],
                 ),
-                v = (0, a.J)(m);
+                g = (0, o.J)(m);
             return {
                 moveProps: (0, l.useMemo)(() => {
                     let e = {},
@@ -77,11 +77,11 @@ r.d(
                             n = (e) => {
                                 if (e.pointerId === c.current.id) {
                                     let t = e.pointerType || "mouse";
-                                    (v(e, t), (c.current.id = null));
-                                    let a = (0, o.mD)((0, i.wt)(e));
-                                    (d(a, "pointermove", r, !1),
-                                        d(a, "pointerup", n, !1),
-                                        d(a, "pointercancel", n, !1));
+                                    (g(e, t), (c.current.id = null));
+                                    let o = (0, a.mD)((0, i.wt)(e));
+                                    (f(o, "pointermove", r, !1),
+                                        f(o, "pointerup", n, !1),
+                                        f(o, "pointercancel", n, !1));
                                 }
                             };
                         e.onPointerDown = (e) => {
@@ -91,13 +91,13 @@ r.d(
                                     e.preventDefault(),
                                     (c.current.lastPosition = { pageX: e.pageX, pageY: e.pageY }),
                                     (c.current.id = e.pointerId));
-                                let a = (0, o.mD)((0, i.wt)(e));
-                                (f(a, "pointermove", r, !1), f(a, "pointerup", n, !1), f(a, "pointercancel", n, !1));
+                                let o = (0, a.mD)((0, i.wt)(e));
+                                (d(o, "pointermove", r, !1), d(o, "pointerup", n, !1), d(o, "pointercancel", n, !1));
                             }
                         };
                     }
                     let r = (e, r, n) => {
-                        (t(), h(e, "keyboard", r, n), v(e, "keyboard"));
+                        (t(), h(e, "keyboard", r, n), g(e, "keyboard"));
                     };
                     return (
                         (e.onKeyDown = (e) => {
@@ -121,7 +121,7 @@ r.d(
                         }),
                         e
                     );
-                }, [f, d, c]),
+                }, [d, f, c]),
             };
         },
     },

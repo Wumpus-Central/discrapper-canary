@@ -27,8 +27,8 @@ function r(e) {
             if (0 === i) return ((r._cursor = t), r);
             (r._ancestors.push(t), (t = t.get_child(i > 0)));
         }
-        for (var o = r._ancestors.length - 1; o >= 0; --o)
-            if (0 > n(e, (t = r._ancestors[o]).data)) return ((r._cursor = t), (r._ancestors.length = o), r);
+        for (var a = r._ancestors.length - 1; a >= 0; --a)
+            if (0 > n(e, (t = r._ancestors[a]).data)) return ((r._cursor = t), (r._ancestors.length = a), r);
         return ((r._ancestors.length = 0), r);
     }),
     (t.prototype.upperBound = function (e) {

@@ -1,7 +1,7 @@
 var n = r(948055),
     i = r(724039),
-    o = r(389293);
-function a(e, t) {
+    a = r(389293);
+function o(e, t) {
     return t.encode ? (t.strict ? n(e) : encodeURIComponent(e)) : e;
 }
 ((t.qg = function (e, t) {
@@ -44,8 +44,8 @@ function a(e, t) {
         ? (e.split("&").forEach(function (e) {
               var t = e.replace(/\+/g, " ").split("="),
                   i = t.shift(),
-                  a = t.length > 0 ? t.join("=") : void 0;
-              ((a = void 0 === a ? null : o(a)), r(o(i), a, n));
+                  o = t.length > 0 ? t.join("=") : void 0;
+              ((o = void 0 === o ? null : a(o)), r(a(i), o, n));
           }),
           Object.keys(n)
               .sort()
@@ -78,16 +78,16 @@ function a(e, t) {
                 case "index":
                     return function (t, r, n) {
                         return null === r
-                            ? [a(t, e), "[", n, "]"].join("")
-                            : [a(t, e), "[", a(n, e), "]=", a(r, e)].join("");
+                            ? [o(t, e), "[", n, "]"].join("")
+                            : [o(t, e), "[", o(n, e), "]=", o(r, e)].join("");
                     };
                 case "bracket":
                     return function (t, r) {
-                        return null === r ? a(t, e) : [a(t, e), "[]=", a(r, e)].join("");
+                        return null === r ? o(t, e) : [o(t, e), "[]=", o(r, e)].join("");
                     };
                 default:
                     return function (t, r) {
-                        return null === r ? a(t, e) : [a(t, e), "=", a(r, e)].join("");
+                        return null === r ? o(t, e) : [o(t, e), "=", o(r, e)].join("");
                     };
             }
         })((t = i({ encode: !0, strict: !0, arrayFormat: "none" }, t)));
@@ -97,17 +97,17 @@ function a(e, t) {
                   .map(function (n) {
                       var i = e[n];
                       if (void 0 === i) return "";
-                      if (null === i) return a(n, t);
+                      if (null === i) return o(n, t);
                       if (Array.isArray(i)) {
-                          var o = [];
+                          var a = [];
                           return (
                               i.slice().forEach(function (e) {
-                                  void 0 !== e && o.push(r(n, e, o.length));
+                                  void 0 !== e && a.push(r(n, e, a.length));
                               }),
-                              o.join("&")
+                              a.join("&")
                           );
                       }
-                      return a(n, t) + "=" + a(i, t);
+                      return o(n, t) + "=" + o(i, t);
                   })
                   .filter(function (e) {
                       return e.length > 0;

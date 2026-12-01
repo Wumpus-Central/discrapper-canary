@@ -15,15 +15,16 @@ n.d(
                 h = (0, l.bG)([r.A], () => (null != d && null != n ? r.A.getMessage(d, n) : void 0), [d, n]),
                 g = i.useMemo(() => (0, u.Vi)(t), [t]),
                 { enableDistributedClips: A } = o.A.useConfig({ location: "useMultiSourceConfig" }),
-                E = (0, l.bG)([s.Ay], () => s.Ay.getMatchingPOVReferences(t.id), [t.id]),
+                v = (0, l.bG)([s.Ay], () => s.Ay.getMatchingPOVReferences(t.id), [t.id]),
                 C = (0, l.yK)([r.A], () =>
-                    E.map((e) => r.A.getMessage(e.channelId, e.messageId))
+                    v
+                        .map((e) => r.A.getMessage(e.channelId, e.messageId))
                         .filter(a.Vq)
                         .sort((e, t) => e.id.localeCompare(t.id))
                         .slice(0, 3),
                 );
             return i.useMemo(() => {
-                if (0 !== E.length && A)
+                if (0 !== v.length && A)
                     return {
                         original: {
                             id: t.id,
@@ -36,7 +37,7 @@ n.d(
                             label: t.title,
                             owner: { avatarUrl: h?.author?.getAvatarURL(m, 48) ?? "", name: h?.author?.username ?? "" },
                         },
-                        subSources: E.flatMap((e) => {
+                        subSources: v.flatMap((e) => {
                             if (null == g) return [];
                             let t = C.find((t) => t.id === e.messageId && t.channel_id === e.channelId);
                             if (null == t) return [];
@@ -57,7 +58,7 @@ n.d(
                         }),
                         activeSourceId: t.id,
                     };
-            }, [E, t, m, C, h, g, A, f, p]);
+            }, [v, t, m, C, h, g, A, f, p]);
         },
     },
 );

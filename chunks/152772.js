@@ -2,9 +2,9 @@ t.default = function (e, t, r) {
     let n = 0,
         i = e.length;
     for (; i > 0;) {
-        let o = (i / 2) | 0,
-            a = n + o;
-        0 >= r(e[a], t) ? ((n = ++a), (i -= o + 1)) : (i = o);
+        let a = (i / 2) | 0,
+            o = n + a;
+        0 >= r(e[o], t) ? ((n = ++o), (i -= a + 1)) : (i = a);
     }
     return n;
 };

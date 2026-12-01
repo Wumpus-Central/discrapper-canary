@@ -1,6 +1,6 @@
 var n = r(811390),
     i = r(582128);
-let o = i.useInsertionEffect ?? n.N;
+let a = i.useInsertionEffect ?? n.N;
 r.d(
     t,
     {},
@@ -8,7 +8,7 @@ r.d(
         J: function (e) {
             let t = (0, i.useRef)(null);
             return (
-                o(() => {
+                a(() => {
                     t.current = e;
                 }, [e]),
                 (0, i.useCallback)(function () {

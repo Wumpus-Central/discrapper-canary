@@ -14,8 +14,8 @@ var n = (function () {
 })();
 r(562210);
 var i = r(498121),
-    o = r(652925),
-    a = r(284009),
+    a = r(652925),
+    o = r(284009),
     s = r(140526);
 e.exports = (function (e) {
     if ("function" != typeof e && null !== e)
@@ -30,7 +30,7 @@ e.exports = (function (e) {
         return (
             "number" == typeof n.x && "number" == typeof n.y
                 ? ((r.x = new i(n.x)), (r.y = new i(n.y)))
-                : (a(
+                : (o(
                       n.x instanceof i && n.y instanceof i,
                       "AnimatedValueXY must be initalized with an object of numbers or AnimatedValues.",
                   ),
@@ -110,4 +110,4 @@ e.exports = (function (e) {
         ]),
         t
     );
-})(o);
+})(a);

@@ -17,12 +17,12 @@ function t(e) {
             if (r + t > n) {
                 for (var i = 0; i < t; ++i) {
                     this._checkCapacity(r + 1);
-                    var o = (this._front + r) & (this._capacity - 1);
-                    ((this[o] = arguments[i]), r++, (this._length = r));
+                    var a = (this._front + r) & (this._capacity - 1);
+                    ((this[a] = arguments[i]), r++, (this._length = r));
                 }
                 return r;
             }
-            for (var o = this._front, i = 0; i < t; ++i) ((this[(o + r) & (n - 1)] = arguments[i]), o++);
+            for (var a = this._front, i = 0; i < t; ++i) ((this[(a + r) & (n - 1)] = arguments[i]), a++);
             return ((this._length = r + t), r + t);
         }
         if (0 === t) return r;
@@ -55,16 +55,16 @@ function t(e) {
                 for (var i = r - 1; i >= 0; i--) {
                     this._checkCapacity(t + 1);
                     var n = this._capacity,
-                        o = (((this._front - 1) & (n - 1)) ^ n) - n;
-                    ((this[o] = arguments[i]), t++, (this._length = t), (this._front = o));
+                        a = (((this._front - 1) & (n - 1)) ^ n) - n;
+                    ((this[a] = arguments[i]), t++, (this._length = t), (this._front = a));
                 }
                 return t;
             }
-            for (var a = this._front, i = r - 1; i >= 0; i--) {
-                var o = (((a - 1) & (n - 1)) ^ n) - n;
-                ((this[o] = arguments[i]), (a = o));
+            for (var o = this._front, i = r - 1; i >= 0; i--) {
+                var a = (((o - 1) & (n - 1)) ^ n) - n;
+                ((this[a] = arguments[i]), (o = a));
             }
-            return ((this._front = a), (this._length = t + r), t + r);
+            return ((this._front = o), (this._length = t + r), t + r);
         }
         if (0 === r) return t;
         this._checkCapacity(t + 1);
@@ -121,17 +121,17 @@ function t(e) {
         var t = this._front,
             r = this._capacity,
             i = Array(r),
-            o = this._length;
-        if ((n(this, 0, i, 0, r), (this._capacity = e), this._makeCapacity(), (this._front = 0), t + o <= r))
-            n(i, t, this, 0, o);
+            a = this._length;
+        if ((n(this, 0, i, 0, r), (this._capacity = e), this._makeCapacity(), (this._front = 0), t + a <= r))
+            n(i, t, this, 0, a);
         else {
-            var a = o - ((t + o) & (r - 1));
-            (n(i, t, this, 0, a), n(i, 0, this, a, o - a));
+            var o = a - ((t + a) & (r - 1));
+            (n(i, t, this, 0, o), n(i, 0, this, o, a - o));
         }
     }));
 var r = Array.isArray;
 function n(e, t, r, n, i) {
-    for (var o = 0; o < i; ++o) r[o + n] = e[o + t];
+    for (var a = 0; a < i; ++a) r[a + n] = e[a + t];
 }
 function i(e) {
     var t;

@@ -10,38 +10,38 @@ function i(e) {
         e.test(window.navigator.userAgentData?.platform || window.navigator.platform)
     );
 }
-function o(e) {
+function a(e) {
     let t = null;
     return () => (null == t && (t = e()), t);
 }
-let a = o(function () {
+let o = a(function () {
         return i(/^Mac/i);
     }),
-    s = o(function () {
+    s = a(function () {
         return i(/^iPhone/i);
     }),
-    l = o(function () {
-        return i(/^iPad/i) || (a() && navigator.maxTouchPoints > 1);
+    l = a(function () {
+        return i(/^iPad/i) || (o() && navigator.maxTouchPoints > 1);
     }),
-    u = o(function () {
+    u = a(function () {
         return s() || l();
     }),
-    c = o(function () {
-        return a() || u();
+    c = a(function () {
+        return o() || u();
     }),
-    f = o(function () {
-        return n(/AppleWebKit/i) && (u() || !d());
+    d = a(function () {
+        return n(/AppleWebKit/i) && (u() || !f());
     });
-o(function () {
-    return f() && !d() && !h();
+a(function () {
+    return d() && !f() && !h();
 });
-let d = o(function () {
+let f = a(function () {
         return n(/Chrome|CriOS|CrMo/i);
     }),
-    p = o(function () {
+    p = a(function () {
         return n(/Android/i);
     }),
-    h = o(function () {
+    h = a(function () {
         return n(/(Firefox|FxiOS)/i);
     });
-r.d(t, {}, { H8: d, Tc: f, bh: l, cX: a, gm: h, lg: c, m0: p, un: u });
+r.d(t, {}, { H8: f, Tc: d, bh: l, cX: o, gm: h, lg: c, m0: p, un: u });

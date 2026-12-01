@@ -1,8 +1,8 @@
-r.d(t, { t: () => H });
+r.d(t, { t: () => V });
 var n,
     i,
-    o,
-    a = [],
+    a,
+    o = [],
     s = "ResizeObserver loop completed with undelivered notifications.",
     l = function () {
         var e;
@@ -50,7 +50,7 @@ var u = (function () {
     c = function (e) {
         return e instanceof SVGElement && "getBBox" in e;
     },
-    f = function (e) {
+    d = function (e) {
         if (c(e)) {
             var t = e.getBBox(),
                 r = t.width,
@@ -58,10 +58,10 @@ var u = (function () {
             return !r && !n;
         }
         var i = e.offsetWidth,
-            o = e.offsetHeight;
-        return !(i || o || e.getClientRects().length);
+            a = e.offsetHeight;
+        return !(i || a || e.getClientRects().length);
     },
-    d = function (e) {
+    f = function (e) {
         var t,
             r = null == (t = null == e ? void 0 : e.ownerDocument) ? void 0 : t.defaultView;
         return !!(r && e instanceof r.Element);
@@ -83,9 +83,9 @@ var u = (function () {
     },
     h = "u" > typeof window ? window : {},
     m = new Map(),
-    v = /auto|scroll/,
-    g = /^tb|vertical/,
-    y = /msie|trident/i.test(h.navigator && h.navigator.userAgent),
+    g = /auto|scroll/,
+    y = /^tb|vertical/,
+    v = /msie|trident/i.test(h.navigator && h.navigator.userAgent),
     b = function (e) {
         return parseFloat(e || "0");
     },
@@ -103,78 +103,78 @@ var u = (function () {
         contentBoxSize: w(),
         contentRect: new u(0, 0, 0, 0),
     }),
-    S = function (e) {
+    E = function (e) {
         if (m.has(e)) return m.get(e);
-        if (f(e)) return (m.set(e, _), _);
+        if (d(e)) return (m.set(e, _), _);
         var t = getComputedStyle(e),
             r = c(e) && e.ownerSVGElement && e.getBBox(),
-            n = !y && "border-box" === t.boxSizing,
-            i = g.test(t.writingMode || ""),
-            o = !r && v.test(t.overflowY || ""),
-            a = !r && v.test(t.overflowX || ""),
+            n = !v && "border-box" === t.boxSizing,
+            i = y.test(t.writingMode || ""),
+            a = !r && g.test(t.overflowY || ""),
+            o = !r && g.test(t.overflowX || ""),
             s = r ? 0 : b(t.paddingTop),
             l = r ? 0 : b(t.paddingRight),
-            d = r ? 0 : b(t.paddingBottom),
+            f = r ? 0 : b(t.paddingBottom),
             p = r ? 0 : b(t.paddingLeft),
             h = r ? 0 : b(t.borderTopWidth),
-            S = r ? 0 : b(t.borderRightWidth),
-            E = r ? 0 : b(t.borderBottomWidth),
-            x = r ? 0 : b(t.borderLeftWidth),
-            C = p + l,
-            k = s + d,
-            T = x + S,
-            M = h + E,
-            P = a ? e.offsetHeight - M - e.clientHeight : 0,
-            A = o ? e.offsetWidth - T - e.clientWidth : 0,
-            I = r ? r.width : b(t.width) - (n ? C + T : 0) - A,
-            O = r ? r.height : b(t.height) - (n ? k + M : 0) - P,
-            R = I + C + A + T,
-            L = O + k + P + M,
-            D = Object.freeze({
-                devicePixelContentBoxSize: w(Math.round(I * devicePixelRatio), Math.round(O * devicePixelRatio), i),
-                borderBoxSize: w(R, L, i),
-                contentBoxSize: w(I, O, i),
-                contentRect: new u(p, s, I, O),
+            E = r ? 0 : b(t.borderRightWidth),
+            x = r ? 0 : b(t.borderBottomWidth),
+            C = r ? 0 : b(t.borderLeftWidth),
+            T = p + l,
+            S = s + f,
+            P = C + E,
+            M = h + x,
+            k = o ? e.offsetHeight - M - e.clientHeight : 0,
+            A = a ? e.offsetWidth - P - e.clientWidth : 0,
+            R = r ? r.width : b(t.width) - (n ? T + P : 0) - A,
+            O = r ? r.height : b(t.height) - (n ? S + M : 0) - k,
+            I = R + T + A + P,
+            D = O + S + k + M,
+            N = Object.freeze({
+                devicePixelContentBoxSize: w(Math.round(R * devicePixelRatio), Math.round(O * devicePixelRatio), i),
+                borderBoxSize: w(I, D, i),
+                contentBoxSize: w(R, O, i),
+                contentRect: new u(p, s, R, O),
             });
-        return (m.set(e, D), D);
+        return (m.set(e, N), N);
     },
-    E = function (e, t) {
-        var r = S(e),
+    x = function (e, t) {
+        var r = E(e),
             n = r.borderBoxSize,
-            o = r.contentBoxSize,
-            a = r.devicePixelContentBoxSize;
+            a = r.contentBoxSize,
+            o = r.devicePixelContentBoxSize;
         switch (t) {
             case i.DEVICE_PIXEL_CONTENT_BOX:
-                return a;
+                return o;
             case i.BORDER_BOX:
                 return n;
             default:
-                return o;
+                return a;
         }
     },
-    x = function (e) {
-        var t = S(e);
+    C = function (e) {
+        var t = E(e);
         ((this.target = e),
             (this.contentRect = t.contentRect),
             (this.borderBoxSize = [t.borderBoxSize]),
             (this.contentBoxSize = [t.contentBoxSize]),
             (this.devicePixelContentBoxSize = [t.devicePixelContentBoxSize]));
     },
-    C = function (e) {
-        if (f(e)) return 1 / 0;
+    T = function (e) {
+        if (d(e)) return 1 / 0;
         for (var t = 0, r = e.parentNode; r;) ((t += 1), (r = r.parentNode));
         return t;
     },
-    k = function () {
+    S = function () {
         var e = 1 / 0,
             t = [];
-        a.forEach(function (r) {
+        o.forEach(function (r) {
             if (0 !== r.activeTargets.length) {
                 var n = [];
                 (r.activeTargets.forEach(function (t) {
-                    var r = new x(t.target),
-                        i = C(t.target);
-                    (n.push(r), (t.lastReportedSize = E(t.target, t.observedBox)), i < e && (e = i));
+                    var r = new C(t.target),
+                        i = T(t.target);
+                    (n.push(r), (t.lastReportedSize = x(t.target, t.observedBox)), i < e && (e = i));
                 }),
                     t.push(function () {
                         r.callback.call(r.observer, n, r.observer);
@@ -185,56 +185,56 @@ var u = (function () {
         for (var r = 0; r < t.length; r++) (0, t[r])();
         return e;
     },
-    T = function (e) {
+    P = function (e) {
         (m.clear(),
-            a.forEach(function (t) {
+            o.forEach(function (t) {
                 (t.activeTargets.splice(0, t.activeTargets.length),
                     t.skippedTargets.splice(0, t.skippedTargets.length),
                     t.observationTargets.forEach(function (r) {
-                        r.isActive() && (C(r.target) > e ? t.activeTargets.push(r) : t.skippedTargets.push(r));
+                        r.isActive() && (T(r.target) > e ? t.activeTargets.push(r) : t.skippedTargets.push(r));
                     }));
             }));
     },
     M = function () {
         var e = 0;
         for (
-            T(0);
-            a.some(function (e) {
+            P(0);
+            o.some(function (e) {
                 return e.activeTargets.length > 0;
             });
         )
-            T((e = k()));
+            P((e = S()));
         return (
-            a.some(function (e) {
+            o.some(function (e) {
                 return e.skippedTargets.length > 0;
             }) && l(),
             e > 0
         );
     },
-    P = [],
+    k = [],
     A = function (e) {
-        if (!o) {
+        if (!a) {
             var t = 0,
                 r = document.createTextNode("");
             (new MutationObserver(function () {
-                return P.splice(0).forEach(function (e) {
+                return k.splice(0).forEach(function (e) {
                     return e();
                 });
             }).observe(r, { characterData: !0 }),
-                (o = function () {
+                (a = function () {
                     r.textContent = "" + (t ? t-- : t++);
                 }));
         }
-        (P.push(e), o());
+        (k.push(e), a());
     },
-    I = function (e) {
+    R = function (e) {
         A(function () {
             requestAnimationFrame(e);
         });
     },
     O = 0,
-    R = { attributes: !0, characterData: !0, childList: !0, subtree: !0 },
-    L = [
+    I = { attributes: !0, characterData: !0, childList: !0, subtree: !0 },
+    D = [
         "resize",
         "load",
         "transitionend",
@@ -250,8 +250,8 @@ var u = (function () {
         "blur",
         "focus",
     ],
-    D = !1,
-    F = new ((function () {
+    N = !1,
+    L = new ((function () {
         function e() {
             var e = this;
             ((this.stopped = !0),
@@ -262,14 +262,14 @@ var u = (function () {
         return (
             (e.prototype.run = function (e) {
                 var t = this;
-                D ||
-                    ((D = !0),
-                    I(function () {
+                N ||
+                    ((N = !0),
+                    R(function () {
                         var r = !1;
                         try {
                             r = M();
                         } finally {
-                            if (((D = !1), !O)) return;
+                            if (((N = !1), !O)) return;
                             r ? t.run(60) : e ? t.run(e - 1) : t.start();
                         }
                     }));
@@ -280,7 +280,7 @@ var u = (function () {
             (e.prototype.observe = function () {
                 var e = this,
                     t = function () {
-                        return e.observer && e.observer.observe(document.body, R);
+                        return e.observer && e.observer.observe(document.body, I);
                     };
                 document.body ? t() : h.addEventListener("DOMContentLoaded", t);
             }),
@@ -290,7 +290,7 @@ var u = (function () {
                     ((this.stopped = !1),
                     (this.observer = new MutationObserver(this.listener)),
                     this.observe(),
-                    L.forEach(function (t) {
+                    D.forEach(function (t) {
                         return h.addEventListener(t, e.listener, !0);
                     }));
             }),
@@ -298,7 +298,7 @@ var u = (function () {
                 var e = this;
                 this.stopped ||
                     (this.observer && this.observer.disconnect(),
-                    L.forEach(function (t) {
+                    D.forEach(function (t) {
                         return h.removeEventListener(t, e.listener, !0);
                     }),
                     (this.stopped = !0));
@@ -306,8 +306,8 @@ var u = (function () {
             e
         );
     })())(),
-    N = function (e) {
-        (!O && e > 0 && F.start(), (O += e) || F.stop());
+    F = function (e) {
+        (!O && e > 0 && L.start(), (O += e) || L.stop());
     },
     j = (function () {
         function e(e, t) {
@@ -318,7 +318,7 @@ var u = (function () {
         return (
             (e.prototype.isActive = function () {
                 var e,
-                    t = E(this.target, this.observedBox);
+                    t = x(this.target, this.observedBox);
                 return (
                     c((e = this.target)) ||
                         p(e) ||
@@ -337,42 +337,42 @@ var u = (function () {
             (this.observer = e),
             (this.callback = t));
     },
-    U = new Map(),
-    $ = function (e, t) {
+    $ = new Map(),
+    U = function (e, t) {
         for (var r = 0; r < e.length; r += 1) if (e[r].target === t) return r;
         return -1;
     },
-    V = (function () {
+    W = (function () {
         function e() {}
         return (
             (e.connect = function (e, t) {
                 var r = new B(e, t);
-                (a.push(r), U.set(e, r));
+                (o.push(r), $.set(e, r));
             }),
             (e.observe = function (e, t, r) {
-                if (U.has(e)) {
-                    var n = U.get(e);
-                    0 > $(n.observationTargets, t) &&
-                        (n.observationTargets.push(new j(t, r && r.box)), N(1), F.schedule());
+                if ($.has(e)) {
+                    var n = $.get(e);
+                    0 > U(n.observationTargets, t) &&
+                        (n.observationTargets.push(new j(t, r && r.box)), F(1), L.schedule());
                 }
             }),
             (e.unobserve = function (e, t) {
-                if (U.has(e)) {
-                    var r = U.get(e),
-                        n = $(r.observationTargets, t);
-                    n >= 0 && (r.observationTargets.splice(n, 1), N(-1));
+                if ($.has(e)) {
+                    var r = $.get(e),
+                        n = U(r.observationTargets, t);
+                    n >= 0 && (r.observationTargets.splice(n, 1), F(-1));
                 }
             }),
             (e.disconnect = function (e) {
-                if (U.has(e)) {
-                    var t = U.get(e);
-                    (a.splice(a.indexOf(t), 1), U.delete(e), N(-t.observationTargets.length));
+                if ($.has(e)) {
+                    var t = $.get(e);
+                    (o.splice(o.indexOf(t), 1), $.delete(e), F(-t.observationTargets.length));
                 }
             }),
             e
         );
     })(),
-    H = (function () {
+    V = (function () {
         function e(e) {
             if (0 == arguments.length)
                 throw TypeError("Failed to construct 'ResizeObserver': 1 argument required, but only 0 present.");
@@ -380,7 +380,7 @@ var u = (function () {
                 throw TypeError(
                     "Failed to construct 'ResizeObserver': The callback provided as parameter 1 is not a function.",
                 );
-            V.connect(this, e);
+            W.connect(this, e);
         }
         return (
             (e.prototype.observe = function (e, t) {
@@ -388,25 +388,25 @@ var u = (function () {
                     throw TypeError(
                         "Failed to execute 'observe' on 'ResizeObserver': 1 argument required, but only 0 present.",
                     );
-                if (!d(e))
+                if (!f(e))
                     throw TypeError(
                         "Failed to execute 'observe' on 'ResizeObserver': parameter 1 is not of type 'Element",
                     );
-                V.observe(this, e, t);
+                W.observe(this, e, t);
             }),
             (e.prototype.unobserve = function (e) {
                 if (0 == arguments.length)
                     throw TypeError(
                         "Failed to execute 'unobserve' on 'ResizeObserver': 1 argument required, but only 0 present.",
                     );
-                if (!d(e))
+                if (!f(e))
                     throw TypeError(
                         "Failed to execute 'unobserve' on 'ResizeObserver': parameter 1 is not of type 'Element",
                     );
-                V.unobserve(this, e);
+                W.unobserve(this, e);
             }),
             (e.prototype.disconnect = function () {
-                V.disconnect(this);
+                W.disconnect(this);
             }),
             (e.toString = function () {
                 return "function ResizeObserver () { [polyfill code] }";

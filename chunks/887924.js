@@ -1,7 +1,7 @@
 let n = r(20816),
     i = r(978884),
-    o = r(597084),
-    a = () => {},
+    a = r(597084),
+    o = () => {},
     s = new i.TimeoutError();
 t.A = class extends n {
     constructor(e) {
@@ -11,8 +11,8 @@ t.A = class extends n {
             (this._intervalCount = 0),
             (this._intervalEnd = 0),
             (this._pendingCount = 0),
-            (this._resolveEmpty = a),
-            (this._resolveIdle = a),
+            (this._resolveEmpty = o),
+            (this._resolveIdle = o),
             !(
                 "number" ==
                     typeof (e = Object.assign(
@@ -22,7 +22,7 @@ t.A = class extends n {
                             interval: 0,
                             concurrency: 1 / 0,
                             autoStart: !0,
-                            queueClass: o.default,
+                            queueClass: a.default,
                         },
                         e,
                     )).intervalCap && e.intervalCap >= 1
@@ -57,8 +57,8 @@ t.A = class extends n {
     }
     _resolvePromises() {
         (this._resolveEmpty(),
-            (this._resolveEmpty = a),
-            0 === this._pendingCount && (this._resolveIdle(), (this._resolveIdle = a), this.emit("idle")));
+            (this._resolveEmpty = o),
+            0 === this._pendingCount && (this._resolveIdle(), (this._resolveIdle = o), this.emit("idle")));
     }
     _onResumeInterval() {
         (this._onInterval(), this._initializeIntervalIfNeeded(), (this._timeoutId = void 0));
@@ -125,22 +125,22 @@ t.A = class extends n {
     }
     async add(e, t = {}) {
         return new Promise((r, n) => {
-            let o = async () => {
+            let a = async () => {
                 (this._pendingCount++, this._intervalCount++);
                 try {
-                    let o =
+                    let a =
                         void 0 === this._timeout && void 0 === t.timeout
                             ? e()
                             : i.default(Promise.resolve(e()), void 0 === t.timeout ? this._timeout : t.timeout, () => {
                                   (void 0 === t.throwOnTimeout ? this._throwOnTimeout : t.throwOnTimeout) && n(s);
                               });
-                    r(await o);
+                    r(await a);
                 } catch (e) {
                     n(e);
                 }
                 this._next();
             };
-            (this._queue.enqueue(o, t), this._tryToStartAnother(), this.emit("add"));
+            (this._queue.enqueue(a, t), this._tryToStartAnother(), this.emit("add"));
         });
     }
     async addAll(e, t) {

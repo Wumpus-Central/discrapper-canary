@@ -20,13 +20,13 @@
         if (/BCE?/i.test(e)) return -parseInt((e = e.replace(/BCE?/i, "")));
         if (/(AD|CE)/i.test(e)) return parseInt((e = e.replace(/(AD|CE)/i, "")));
         let t = parseInt(e);
-        return (0, a.findMostLikelyADYear)(t);
+        return (0, i.findMostLikelyADYear)(t);
     }),
     (t.parseDuration = function (e) {
         let r = {},
             n = e,
-            a = s.exec(n);
-        for (; a;)
+            i = o.exec(n);
+        for (; i;)
             ((function (e, r) {
                 if (r[0].match(/^[a-zA-Z]+$/)) return;
                 let n = (function (e) {
@@ -40,13 +40,13 @@
                     return parseFloat(r);
                 })(r[1]);
                 e[t.TIME_UNIT_DICTIONARY[r[2].toLowerCase()]] = n;
-            })(r, a),
-                (n = n.substring(a[0].length).trim()),
-                (a = s.exec(n)));
+            })(r, i),
+                (n = n.substring(i[0].length).trim()),
+                (i = o.exec(n)));
         return 0 == Object.keys(r).length ? null : r;
     }));
 let n = r(798401),
-    a = r(574253);
+    i = r(574253);
 ((t.WEEKDAY_DICTIONARY = {
     sunday: 0,
     sun: 0,
@@ -229,9 +229,9 @@ let n = r(798401),
     (t.nj = `(?:${(0, n.matchAnyPattern)(t.Vr)}|[0-9]+|[0-9]+\\.[0-9]+|half(?:\\s{0,2}an?)?|an?\\b(?:\\s{0,2}few)?|few|several|the|a?\\s{0,2}couple\\s{0,2}(?:of)?)`),
     (t.ORDINAL_NUMBER_PATTERN = `(?:${(0, n.matchAnyPattern)(t.Cg)}|[0-9]{1,2}(?:st|nd|rd|th)?)`),
     (t.YEAR_PATTERN = "(?:[1-9][0-9]{0,3}\\s{0,2}(?:BE|AD|BC|BCE|CE)|[1-2][0-9]{3}|[5-9][0-9]|2[0-5])"));
-let i = `(${t.nj})\\s{0,3}(${(0, n.matchAnyPattern)(t.TIME_UNIT_DICTIONARY)})`,
-    s = RegExp(i, "i"),
-    o = `(${t.nj})\\s{0,3}(${(0, n.matchAnyPattern)(t.M1)})`,
-    u = "\\s{0,5},?(?:\\s*and)?\\s{0,5}";
-((t.TIME_UNITS_PATTERN = (0, n.repeatedTimeunitPattern)("(?:(?:about|around)\\s{0,3})?", i, u)),
-    (t.TIME_UNITS_NO_ABBR_PATTERN = (0, n.repeatedTimeunitPattern)("(?:(?:about|around)\\s{0,3})?", o, u)));
+let a = `(${t.nj})\\s{0,3}(${(0, n.matchAnyPattern)(t.TIME_UNIT_DICTIONARY)})`,
+    o = RegExp(a, "i"),
+    s = `(${t.nj})\\s{0,3}(${(0, n.matchAnyPattern)(t.M1)})`,
+    l = "\\s{0,5},?(?:\\s*and)?\\s{0,5}";
+((t.TIME_UNITS_PATTERN = (0, n.repeatedTimeunitPattern)("(?:(?:about|around)\\s{0,3})?", a, l)),
+    (t.TIME_UNITS_NO_ABBR_PATTERN = (0, n.repeatedTimeunitPattern)("(?:(?:about|around)\\s{0,3})?", s, l)));

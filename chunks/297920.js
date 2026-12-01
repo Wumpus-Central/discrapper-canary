@@ -6,8 +6,8 @@ function t(e) {
             : null
         : (t = s.hex6.exec(e))
           ? parseInt(t[1] + "ff", 16) >>> 0
-          : d.hasOwnProperty(e)
-            ? d[e]
+          : f.hasOwnProperty(e)
+            ? f[e]
             : (t = s.rgb.exec(e))
               ? ((l(t[1]) << 24) | (l(t[2]) << 16) | (l(t[3]) << 8) | 255) >>> 0
               : (t = s.rgba.exec(e))
@@ -19,9 +19,9 @@ function t(e) {
                     : (t = s.hex4.exec(e))
                       ? parseInt(t[1] + t[1] + t[2] + t[2] + t[3] + t[3] + t[4] + t[4], 16) >>> 0
                       : (t = s.hsl.exec(e))
-                        ? (255 | n(u(t[1]), f(t[2]), f(t[3]))) >>> 0
+                        ? (255 | n(u(t[1]), d(t[2]), d(t[3]))) >>> 0
                         : (t = s.hsla.exec(e))
-                          ? (n(u(t[1]), f(t[2]), f(t[3])) | c(t[4])) >>> 0
+                          ? (n(u(t[1]), d(t[2]), d(t[3])) | c(t[4])) >>> 0
                           : null;
 }
 function r(e, t, r) {
@@ -35,24 +35,24 @@ function r(e, t, r) {
 }
 function n(e, t, n) {
     var i = n < 0.5 ? n * (1 + t) : n + t - n * t,
-        o = 2 * n - i;
+        a = 2 * n - i;
     return (
-        (Math.round(255 * r(o, i, e + 1 / 3)) << 24) |
-        (Math.round(255 * r(o, i, e)) << 16) |
-        (Math.round(255 * r(o, i, e - 1 / 3)) << 8)
+        (Math.round(255 * r(a, i, e + 1 / 3)) << 24) |
+        (Math.round(255 * r(a, i, e)) << 16) |
+        (Math.round(255 * r(a, i, e - 1 / 3)) << 8)
     );
 }
 var i = "[-+]?\\d*\\.?\\d+",
-    o = i + "%";
-function a() {
+    a = i + "%";
+function o() {
     var e;
     return "\\(\\s*(" + ((e = arguments), Array.prototype.slice.call(e, 0)).join(")\\s*,\\s*(") + ")\\s*\\)";
 }
 var s = {
-    rgb: RegExp("rgb" + a(i, i, i)),
-    rgba: RegExp("rgba" + a(i, i, i, i)),
-    hsl: RegExp("hsl" + a(i, o, o)),
-    hsla: RegExp("hsla" + a(i, o, o, i)),
+    rgb: RegExp("rgb" + o(i, i, i)),
+    rgba: RegExp("rgba" + o(i, i, i, i)),
+    hsl: RegExp("hsl" + o(i, a, a)),
+    hsla: RegExp("hsla" + o(i, a, a, i)),
     hex3: /^#([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})$/,
     hex4: /^#([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})$/,
     hex6: /^#([0-9a-fA-F]{6})$/,
@@ -69,11 +69,11 @@ function c(e) {
     var t = parseFloat(e);
     return t < 0 ? 0 : t > 1 ? 255 : Math.round(255 * t);
 }
-function f(e) {
+function d(e) {
     var t = parseFloat(e, 10);
     return t < 0 ? 0 : t > 100 ? 1 : t / 100;
 }
-var d = {
+var f = {
     transparent: 0,
     aliceblue: 0xf0f8ffff,
     antiquewhite: 0xfaebd7ff,

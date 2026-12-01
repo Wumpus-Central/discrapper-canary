@@ -1,28 +1,28 @@
-e.exports = function (e, t, n, i, o, a) {
+e.exports = function (e, t, n, i, a, o) {
     var s,
         l,
         u,
         c,
-        f = [],
-        d = n.type;
+        d = [],
+        f = n.type;
     if (
-        ("keypress" !== d ||
+        ("keypress" !== f ||
             (n.code && "Arrow" === n.code.slice(0, 5)) ||
             (this.callbacks["any-character"] || []).forEach(function (e) {
-                f.push(e);
+                d.push(e);
             }),
         !this.callbacks[e])
     )
-        return f;
-    for (u = r(921194), "keyup" === d && u(e) && (t = [e]), s = 0; s < this.callbacks[e].length; ++s)
+        return d;
+    for (u = r(921194), "keyup" === f && u(e) && (t = [e]), s = 0; s < this.callbacks[e].length; ++s)
         if (
             ((l = this.callbacks[e][s]), i || !l.seq || this.sequenceLevels[l.seq] === l.level) &&
-            d === l.action &&
-            ((c = r(135926)), ("keypress" === d && !n.metaKey && !n.ctrlKey) || c(t, l.modifiers))
+            f === l.action &&
+            ((c = r(135926)), ("keypress" === f && !n.metaKey && !n.ctrlKey) || c(t, l.modifiers))
         ) {
-            var p = !i && l.combo === o,
-                h = i && l.seq === i && l.level === a;
-            ((p || h) && this.callbacks[e].splice(s, 1), f.push(l));
+            var p = !i && l.combo === a,
+                h = i && l.seq === i && l.level === o;
+            ((p || h) && this.callbacks[e].splice(s, 1), d.push(l));
         }
-    return f;
+    return d;
 };

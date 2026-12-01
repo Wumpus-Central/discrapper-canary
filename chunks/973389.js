@@ -1,9 +1,9 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(722279),
-    a = r(115835),
-    i = r(167385),
-    s = r(628403);
-class o extends i.AbstractParserWithWordBoundaryChecking {
+    i = r(115835),
+    a = r(167385),
+    o = r(628403);
+class s extends a.AbstractParserWithWordBoundaryChecking {
     constructor() {
         super();
     }
@@ -12,8 +12,8 @@ class o extends i.AbstractParserWithWordBoundaryChecking {
     }
     innerExtract(e, t) {
         let r = (0, n.parseDuration)(t[1]),
-            i = (0, s.reverseDuration)(r);
-        return a.ParsingComponents.createRelativeFromReference(e.reference, i);
+            a = (0, o.reverseDuration)(r);
+        return i.ParsingComponents.createRelativeFromReference(e.reference, a);
     }
 }
-t.default = o;
+t.default = s;

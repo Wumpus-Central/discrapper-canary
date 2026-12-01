@@ -1,9 +1,10 @@
 !(function () {
+    "use strict";
     var t = {}.hasOwnProperty;
     function r() {
         for (var e = "", i = 0; i < arguments.length; i++) {
-            var o = arguments[i];
-            o &&
+            var a = arguments[i];
+            a &&
                 (e = n(
                     e,
                     (function (e) {
@@ -16,9 +17,9 @@
                         )
                             return e.toString();
                         var i = "";
-                        for (var o in e) t.call(e, o) && e[o] && (i = n(i, o));
+                        for (var a in e) t.call(e, a) && e[a] && (i = n(i, a));
                         return i;
-                    })(o),
+                    })(a),
                 ));
         }
         return e;

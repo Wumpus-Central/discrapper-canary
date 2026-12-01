@@ -2,7 +2,7 @@ var n, i;
 (Object.defineProperty(t, "__esModule", { value: !0 }),
     (t.astFormatter = t.RichTextNodeType = void 0),
     (t.formatToAst = l));
-let o = r(524641);
+let a = r(524641);
 (((i = n || (t.RichTextNodeType = n = {})).Text = "text"),
     (i.Strong = "strong"),
     (i.Emphasis = "em"),
@@ -10,7 +10,7 @@ let o = r(524641);
     (i.Code = "inlineCode"),
     (i.Link = "link"),
     (i.Paragraph = "paragraph"));
-let a = {
+let o = {
     $b: (e) => ({ type: n.Strong, content: e }),
     $i: (e) => ({ type: n.Emphasis, content: e }),
     $del: (e) => ({ type: n.Strikethrough, content: e }),
@@ -18,13 +18,13 @@ let a = {
     $link: (e, t, [r]) => ({ type: n.Link, target: r, content: e }),
     $p: (e) => ({ type: n.Paragraph, content: e }),
 };
-class s extends o.FormatBuilder {
+class s extends a.FormatBuilder {
     constructor() {
         (super(...arguments), (this.result = []));
     }
     pushRichTextTag(e, t, r) {
-        if (!(e in a)) throw `${e} is not a known rich text formatting tag`;
-        let n = a[e](t, "", r);
+        if (!(e in o)) throw `${e} is not a known rich text formatting tag`;
+        let n = o[e](t, "", r);
         Array.isArray(n) ? this.result.push(...n) : this.result.push(n);
     }
     pushLiteralText(e) {

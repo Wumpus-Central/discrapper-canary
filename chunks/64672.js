@@ -1,23 +1,23 @@
-let { MAX_SAFE_COMPONENT_LENGTH: n, MAX_SAFE_BUILD_LENGTH: i, MAX_LENGTH: o } = r(376780),
-    a = r(692714),
+let { MAX_SAFE_COMPONENT_LENGTH: n, MAX_SAFE_BUILD_LENGTH: i, MAX_LENGTH: a } = r(376780),
+    o = r(692714),
     s = ((t = e.exports = {}).re = []),
     l = (t.safeRe = []),
     u = (t.src = []),
     c = (t.t = {}),
-    f = 0,
-    d = "[a-zA-Z0-9-]",
+    d = 0,
+    f = "[a-zA-Z0-9-]",
     p = [
         ["\\s", 1],
-        ["\\d", o],
-        [d, i],
+        ["\\d", a],
+        [f, i],
     ],
     h = (e, t, r) => {
         let n = ((e) => {
                 for (let [t, r] of p) e = e.split(`${t}*`).join(`${t}{0,${r}}`).split(`${t}+`).join(`${t}{1,${r}}`);
                 return e;
             })(t),
-            i = f++;
-        (a(e, i, t),
+            i = d++;
+        (o(e, i, t),
             (c[e] = i),
             (u[i] = t),
             (s[i] = new RegExp(t, r ? "g" : void 0)),
@@ -25,7 +25,7 @@ let { MAX_SAFE_COMPONENT_LENGTH: n, MAX_SAFE_BUILD_LENGTH: i, MAX_LENGTH: o } = 
     };
 (h("NUMERICIDENTIFIER", "0|[1-9]\\d*"),
     h("NUMERICIDENTIFIERLOOSE", "\\d+"),
-    h("NONNUMERICIDENTIFIER", `\\d*[a-zA-Z-]${d}*`),
+    h("NONNUMERICIDENTIFIER", `\\d*[a-zA-Z-]${f}*`),
     h("MAINVERSION", `(${u[c.NUMERICIDENTIFIER]})\\.(${u[c.NUMERICIDENTIFIER]})\\.(${u[c.NUMERICIDENTIFIER]})`),
     h(
         "MAINVERSIONLOOSE",
@@ -35,7 +35,7 @@ let { MAX_SAFE_COMPONENT_LENGTH: n, MAX_SAFE_BUILD_LENGTH: i, MAX_LENGTH: o } = 
     h("PRERELEASEIDENTIFIERLOOSE", `(?:${u[c.NUMERICIDENTIFIERLOOSE]}|${u[c.NONNUMERICIDENTIFIER]})`),
     h("PRERELEASE", `(?:-(${u[c.PRERELEASEIDENTIFIER]}(?:\\.${u[c.PRERELEASEIDENTIFIER]})*))`),
     h("PRERELEASELOOSE", `(?:-?(${u[c.PRERELEASEIDENTIFIERLOOSE]}(?:\\.${u[c.PRERELEASEIDENTIFIERLOOSE]})*))`),
-    h("BUILDIDENTIFIER", `${d}+`),
+    h("BUILDIDENTIFIER", `${f}+`),
     h("BUILD", `(?:\\+(${u[c.BUILDIDENTIFIER]}(?:\\.${u[c.BUILDIDENTIFIER]})*))`),
     h("FULLPLAIN", `v?${u[c.MAINVERSION]}${u[c.PRERELEASE]}?${u[c.BUILD]}?`),
     h("FULL", `^${u[c.FULLPLAIN]}$`),

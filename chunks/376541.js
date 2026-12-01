@@ -1,4 +1,4 @@
-r.d(t, { d: () => d });
+r.d(t, { d: () => f });
 var n = r(685485);
 function i(e) {
     if (e)
@@ -21,8 +21,8 @@ function i(e) {
                 r && !("function" == typeof t.isPropagationStopped && t.isPropagationStopped()) && t.stopPropagation());
         };
 }
-var o = r(67551);
-let a = new Set(["shift", "alt", "control", "meta", "mod"]),
+var a = r(67551);
+let o = new Set(["shift", "alt", "control", "meta", "mod"]),
     s = ["Alt", "Control", "Meta", "Shift"];
 function l(e) {
     return s.filter((t) => e.has(t));
@@ -42,11 +42,11 @@ let c = {
     pageup: "pageup",
     pagedown: "pagedown",
 };
-var f = r(518206);
-function d(e) {
+var d = r(518206);
+function f(e) {
     let t,
         r,
-        { shortcuts: s, allowRepeats: d = !1, allowComposing: p = !1 } = e;
+        { shortcuts: s, allowRepeats: f = !1, allowComposing: p = !1 } = e;
     if (s) {
         let h = (function (e) {
                 let t = new Map();
@@ -56,7 +56,7 @@ function d(e) {
                             (e, t) => {
                                 let r = t.toLowerCase();
                                 return (
-                                    a.has(r)
+                                    o.has(r)
                                         ? "shift" === r
                                             ? (e.shift = !0)
                                             : "alt" === r
@@ -89,11 +89,11 @@ function d(e) {
                                     e.shift && t.add("Shift"),
                                     e.ctrl && t.add("Control"),
                                     e.meta && t.add("Meta"),
-                                    e.mod && t.add((0, o.cX)() ? "Meta" : "Control"),
+                                    e.mod && t.add((0, a.cX)() ? "Meta" : "Control"),
                                     t),
                                 ),
-                                a = null != (n = c[(r = u(e.key))]) ? n : r;
-                            return i.length > 0 ? `${i.join("+")}+${a}` : a;
+                                o = null != (n = c[(r = u(e.key))]) ? n : r;
+                            return i.length > 0 ? `${i.join("+")}+${o}` : o;
                         })(e),
                         n,
                     );
@@ -102,7 +102,7 @@ function d(e) {
                     let r,
                         n,
                         i,
-                        o =
+                        a =
                             ((n = l(
                                 ((r = new Set()),
                                 e.altKey && r.add("Alt"),
@@ -113,29 +113,29 @@ function d(e) {
                             )),
                             (i = u(e.key)),
                             (n.length > 0 ? `${n.join("+")}+` : "") + i),
-                        a = t.get(o),
-                        s = a?.(e);
-                    (void 0 === s && void 0 !== a
+                        o = t.get(a),
+                        s = o?.(e);
+                    (void 0 === s && void 0 !== o
                         ? (s = { shouldContinuePropagation: !1, shouldPreventDefault: !0 })
                         : "boolean" == typeof s && (s = { shouldContinuePropagation: !s, shouldPreventDefault: s }),
                         s?.shouldPreventDefault && e.preventDefault(),
-                        (!a || s?.shouldContinuePropagation) && e.continuePropagation());
+                        (!o || s?.shouldContinuePropagation) && e.continuePropagation());
                 };
             })(s),
             m = i((e) => {
-                !(0, f.sD)(e.currentTarget, (0, f.wt)(e)) ||
-                (e.nativeEvent?.repeat && !d) ||
+                !(0, d.sD)(e.currentTarget, (0, d.wt)(e)) ||
+                (e.nativeEvent?.repeat && !f) ||
                 (e.nativeEvent?.isComposing && !p)
                     ? e.continuePropagation()
                     : h(e);
             }),
-            v = i((e) => {
-                (!(0, f.sD)(e.currentTarget, (0, f.wt)(e)) ||
-                    (e.nativeEvent?.repeat && !d) ||
+            g = i((e) => {
+                (!(0, d.sD)(e.currentTarget, (0, d.wt)(e)) ||
+                    (e.nativeEvent?.repeat && !f) ||
                     e.nativeEvent?.isComposing,
                     e.continuePropagation());
             });
-        ((t = e.onKeyDown ? (0, n.c)(e.onKeyDown, m) : m), (r = e.onKeyUp ? (0, n.c)(e.onKeyUp, v) : v));
+        ((t = e.onKeyDown ? (0, n.c)(e.onKeyDown, m) : m), (r = e.onKeyUp ? (0, n.c)(e.onKeyUp, g) : g));
     } else ((t = i(e.onKeyDown)), (r = i(e.onKeyUp)));
     return { keyboardProps: e.isDisabled ? {} : { onKeyDown: t, onKeyUp: r } };
 }

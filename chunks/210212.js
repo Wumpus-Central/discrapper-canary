@@ -2,7 +2,7 @@ r.d(t, { G: () => s });
 var n = r(582128);
 class i {
     build(e, t) {
-        return ((this.context = t), o(() => this.iterateCollection(e)));
+        return ((this.context = t), a(() => this.iterateCollection(e)));
     }
     *iterateCollection(e) {
         let { children: t, items: r } = e;
@@ -37,12 +37,12 @@ class i {
     }
     *getFullNode(e, t, r, i) {
         if (n.isValidElement(e.element) && e.element.type === n.Fragment) {
-            let o = [];
+            let a = [];
             n.Children.forEach(e.element.props.children, (e) => {
-                o.push(e);
+                a.push(e);
             });
-            let a = e.index ?? 0;
-            for (let e of o) yield* this.getFullNode({ element: e, index: a++ }, t, r, i);
+            let o = e.index ?? 0;
+            for (let e of a) yield* this.getFullNode({ element: e, index: o++ }, t, r, i);
             return;
         }
         let s = e.element;
@@ -60,15 +60,15 @@ class i {
                 let e = s.type;
                 throw Error(`Unknown element <${e}> in collection.`);
             }
-            let o = n.getCollectionNode(s.props, this.context),
+            let a = n.getCollectionNode(s.props, this.context),
                 l = e.index ?? 0,
-                u = o.next();
+                u = a.next();
             for (; !u.done && u.value;) {
                 let n = u.value;
                 e.index = l;
                 let c = n.key ?? null;
                 null == c && (c = n.element ? null : this.getKey(s, e, t, r));
-                let f = [
+                let d = [
                     ...this.getFullNode(
                         {
                             ...n,
@@ -83,18 +83,18 @@ class i {
                         i,
                     ),
                 ];
-                for (let t of f) {
+                for (let t of d) {
                     if (
                         ((t.value = n.value ?? e.value ?? null),
                         t.value && this.cache.set(t.value, t),
                         e.type && t.type !== e.type)
                     )
                         throw Error(
-                            `Unsupported type <${a(t.type)}> in <${a(i?.type ?? "unknown parent type")}>. Only <${a(e.type)}> is supported.`,
+                            `Unsupported type <${o(t.type)}> in <${o(i?.type ?? "unknown parent type")}>. Only <${o(e.type)}> is supported.`,
                         );
                     (l++, yield t);
                 }
-                u = o.next(f);
+                u = a.next(d);
             }
             return;
         }
@@ -114,7 +114,7 @@ class i {
                 wrapper: e.wrapper,
                 shouldInvalidate: e.shouldInvalidate,
                 hasChildNodes: e.hasChildNodes || !1,
-                childNodes: o(function* () {
+                childNodes: a(function* () {
                     if (!e.hasChildNodes || !e.childNodes) return;
                     let r = 0;
                     for (let n of e.childNodes())
@@ -129,7 +129,7 @@ class i {
         this.cache = new WeakMap();
     }
 }
-function o(e) {
+function a(e) {
     let t = [],
         r = null;
     return {
@@ -139,11 +139,11 @@ function o(e) {
         },
     };
 }
-function a(e) {
+function o(e) {
     return e[0].toUpperCase() + e.slice(1);
 }
 function s(e, t, r) {
-    let o = (0, n.useMemo)(() => new i(), []),
-        { children: a, items: s, collection: l } = e;
-    return (0, n.useMemo)(() => l || t(o.build({ children: a, items: s }, r)), [o, a, s, l, r, t]);
+    let a = (0, n.useMemo)(() => new i(), []),
+        { children: o, items: s, collection: l } = e;
+    return (0, n.useMemo)(() => l || t(a.build({ children: o, items: s }, r)), [a, o, s, l, r, t]);
 }

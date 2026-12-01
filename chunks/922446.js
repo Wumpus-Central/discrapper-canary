@@ -1,21 +1,21 @@
 var n = r(582128);
 let i = { prefix: String(Math.round(1e10 * Math.random())), current: 0 },
-    o = n.createContext(i),
-    a = n.createContext(!1),
+    a = n.createContext(i),
+    o = n.createContext(!1),
     s = ("u" > typeof window && window.document && window.document.createElement, new WeakMap()),
     l =
         "function" == typeof n.useId
             ? function (e) {
                   let t = n.useId(),
-                      [r] = (0, n.useState)(d()),
-                      o = r ? "react-aria" : `react-aria${i.prefix}`;
-                  return e || `${o}-${t}`;
+                      [r] = (0, n.useState)(f()),
+                      a = r ? "react-aria" : `react-aria${i.prefix}`;
+                  return e || `${a}-${t}`;
               }
             : function (e) {
-                  let t = (0, n.useContext)(o),
+                  let t = (0, n.useContext)(a),
                       r = (function () {
                           let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
-                              t = (0, n.useContext)(o),
+                              t = (0, n.useContext)(a),
                               r = (0, n.useRef)(null);
                           if (null === r.current && !e) {
                               let e = n.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED?.ReactCurrentOwner?.current;
@@ -38,10 +38,10 @@ function u() {
 function c() {
     return !0;
 }
-function f(e) {
+function d(e) {
     return () => {};
 }
-function d() {
-    return "function" == typeof n.useSyncExternalStore ? n.useSyncExternalStore(f, u, c) : (0, n.useContext)(a);
+function f() {
+    return "function" == typeof n.useSyncExternalStore ? n.useSyncExternalStore(d, u, c) : (0, n.useContext)(o);
 }
-r.d(t, {}, { Cc: l, wR: d });
+r.d(t, {}, { Cc: l, wR: f });

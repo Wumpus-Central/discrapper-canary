@@ -1,6 +1,6 @@
 let n,
     i = Symbol.for("react-aria.i18n.locale"),
-    o = Symbol.for("react-aria.i18n.strings");
+    a = Symbol.for("react-aria.i18n.strings");
 r.d(
     t,
     {},
@@ -22,10 +22,10 @@ r.d(
                             var n;
                             if (t[e]) return t[e];
                             let i = ((n = e), Intl.Locale ? new Intl.Locale(n).language : n.split("-")[0]),
-                                o = (function (e) {
+                                a = (function (e) {
                                     if (Intl.Locale) return new Intl.Locale(e).script;
                                 })(e);
-                            if (o && t[`${i}-${o}`]) return t[`${i}-${o}`];
+                            if (a && t[`${i}-${a}`]) return t[`${i}-${a}`];
                             if (t[i]) return t[i];
                             for (let e in t) if (e.startsWith(i + "-")) return t[e];
                             return t[r];
@@ -38,16 +38,16 @@ r.d(
                 if ("u" < typeof window) return null;
                 let r = window[i];
                 if (void 0 === n) {
-                    let t = window[o];
+                    let t = window[a];
                     if (!t) return null;
                     for (let i in ((n = {}), t)) n[i] = new e({ [r]: t[i] }, r);
                 }
-                let a = n?.[t];
-                if (!a)
+                let o = n?.[t];
+                if (!o)
                     throw Error(
                         `Strings for package "${t}" were not included by LocalizedStringProvider. Please add it to the list passed to createLocalizedStringDictionary.`,
                     );
-                return a;
+                return o;
             }
         },
     },

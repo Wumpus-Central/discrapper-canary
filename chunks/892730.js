@@ -1,7 +1,7 @@
 let n = new Set(["id"]),
     i = new Set(["aria-label", "aria-labelledby", "aria-describedby", "aria-details"]),
-    o = new Set(["href", "hrefLang", "target", "rel", "download", "ping", "referrerPolicy"]),
-    a = new Set(["dir", "lang", "hidden", "inert", "translate"]),
+    a = new Set(["href", "hrefLang", "target", "rel", "download", "ping", "referrerPolicy"]),
+    o = new Set(["dir", "lang", "hidden", "inert", "translate"]),
     s = new Set([
         "onClick",
         "onAuxClick",
@@ -45,16 +45,16 @@ r.d(
     {
         $: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-                { labelable: r, isLink: u, global: c, events: f = c, propNames: d } = t,
+                { labelable: r, isLink: u, global: c, events: d = c, propNames: f } = t,
                 p = {};
             for (let t in e)
                 Object.prototype.hasOwnProperty.call(e, t) &&
                     (n.has(t) ||
                         (r && i.has(t)) ||
-                        (u && o.has(t)) ||
-                        (c && a.has(t)) ||
-                        (f && (s.has(t) || (t.endsWith("Capture") && s.has(t.slice(0, -7))))) ||
-                        d?.has(t) ||
+                        (u && a.has(t)) ||
+                        (c && o.has(t)) ||
+                        (d && (s.has(t) || (t.endsWith("Capture") && s.has(t.slice(0, -7))))) ||
+                        f?.has(t) ||
                         l.test(t)) &&
                     (p[t] = e[t]);
             return p;

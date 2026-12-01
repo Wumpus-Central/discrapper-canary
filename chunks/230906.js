@@ -22,16 +22,16 @@ class i {
     announce(e, t = "assertive", r = 7e3) {
         var n, i;
         if (!this.node) return;
-        let o = document.createElement("div");
+        let a = document.createElement("div");
         ("object" == typeof e
-            ? (o.setAttribute("role", "img"), o.setAttribute("aria-labelledby", e["aria-labelledby"]))
-            : (o.textContent = e),
+            ? (a.setAttribute("role", "img"), a.setAttribute("aria-labelledby", e["aria-labelledby"]))
+            : (a.textContent = e),
             "assertive" === t
-                ? null == (n = this.assertiveLog) || n.appendChild(o)
-                : null == (i = this.politeLog) || i.appendChild(o),
+                ? null == (n = this.assertiveLog) || n.appendChild(a)
+                : null == (i = this.politeLog) || i.appendChild(a),
             "" !== e &&
                 setTimeout(() => {
-                    o.remove();
+                    a.remove();
                 }, r));
     }
     clear(e) {

@@ -14,10 +14,10 @@ var n = (function () {
     })(),
     i = r(150433);
 r(498121);
-var o = r(703806),
-    a = r(151979),
+var a = r(703806),
+    o = r(151979),
     s = r(934580),
-    l = o.inOut(o.ease);
+    l = a.inOut(a.ease);
 e.exports = (function (e) {
     if ("function" != typeof e && null !== e)
         throw TypeError("Super expression must either be null or a function, not " + typeof e);
@@ -50,7 +50,7 @@ e.exports = (function (e) {
                     var i = function () {
                         0 === n._duration
                             ? (n._onUpdate(n._toValue), n.__debouncedOnEnd({ finished: !0 }))
-                            : ((n._startTime = Date.now()), (n._animationFrame = a.current(n.onUpdate.bind(n))));
+                            : ((n._startTime = Date.now()), (n._animationFrame = o.current(n.onUpdate.bind(n))));
                     };
                     this._delay ? (this._timeout = setTimeout(i, this._delay)) : i();
                 },
@@ -70,7 +70,7 @@ e.exports = (function (e) {
                         this._fromValue +
                             this._easing((e - this._startTime) / this._duration) * (this._toValue - this._fromValue),
                     ),
-                        this.__active && (this._animationFrame = a.current(this.onUpdate.bind(this))));
+                        this.__active && (this._animationFrame = o.current(this.onUpdate.bind(this))));
                 },
             },
             {

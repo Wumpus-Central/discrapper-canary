@@ -4,25 +4,25 @@ class i extends Error {
         (super(e), (this.name = "TimeoutError"));
     }
 }
-let o = (e, t, r) =>
-    new Promise((o, a) => {
+let a = (e, t, r) =>
+    new Promise((a, o) => {
         if ("number" != typeof t || t < 0) throw TypeError("Expected `milliseconds` to be a positive number");
-        if (1 / 0 === t) return void o(e);
+        if (1 / 0 === t) return void a(e);
         let s = setTimeout(() => {
             if ("function" == typeof r) {
                 try {
-                    o(r());
+                    a(r());
                 } catch (e) {
-                    a(e);
+                    o(e);
                 }
                 return;
             }
             let n = "string" == typeof r ? r : `Promise timed out after ${t} milliseconds`,
                 s = r instanceof Error ? r : new i(n);
-            ("function" == typeof e.cancel && e.cancel(), a(s));
+            ("function" == typeof e.cancel && e.cancel(), o(s));
         }, t);
-        n(e.then(o, a), () => {
+        n(e.then(a, o), () => {
             clearTimeout(s);
         });
     });
-((e.exports = o), (e.exports.default = o), (e.exports.TimeoutError = i));
+((e.exports = a), (e.exports.default = a), (e.exports.TimeoutError = i));

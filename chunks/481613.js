@@ -1,72 +1,73 @@
 ((e = r.nmd(e)),
     function () {
+        "use strict";
         var n = { function: !0, object: !0 },
             i = (n[typeof window] && window) || this,
-            o = n[typeof t] && t,
-            a = n.object && e && !e.nodeType && e,
-            s = o && a && "object" == typeof r.g && r.g;
+            a = n[typeof t] && t,
+            o = n.object && e && !e.nodeType && e,
+            s = a && o && "object" == typeof r.g && r.g;
         s && (s.global === s || s.window === s || s.self === s) && (i = s);
         var l = /\bOpera/,
             u = Object.prototype,
             c = u.hasOwnProperty,
-            f = u.toString;
-        function d(e) {
+            d = u.toString;
+        function f(e) {
             return (e = String(e)).charAt(0).toUpperCase() + e.slice(1);
         }
         function p(e) {
-            return ((e = y(e)), /^(?:webOS|i(?:OS|P))/.test(e) ? e : d(e));
+            return ((e = v(e)), /^(?:webOS|i(?:OS|P))/.test(e) ? e : f(e));
         }
         function h(e, t) {
             for (var r in e) c.call(e, r) && t(e[r], r, e);
         }
         function m(e) {
-            return null == e ? d(e) : f.call(e).slice(8, -1);
+            return null == e ? f(e) : d.call(e).slice(8, -1);
         }
-        function v(e) {
+        function g(e) {
             return String(e).replace(/([ -])(?!$)/g, "$1?");
         }
-        function g(e, t) {
+        function y(e, t) {
             var r = null,
                 n = function (n, i) {
                     r = t(r, n, i, e);
                 },
                 i = -1,
-                o = e ? e.length : 0;
-            if ("number" == typeof o && o > -1 && o <= 0x1fffffffffffff) for (; ++i < o;) n(e[i], i);
+                a = e ? e.length : 0;
+            if ("number" == typeof a && a > -1 && a <= 0x1fffffffffffff) for (; ++i < a;) n(e[i], i);
             else h(e, n);
             return r;
         }
-        function y(e) {
+        function v(e) {
             return String(e).replace(/^ +| +$/g, "");
         }
         function b(e) {
             var t,
                 r,
                 n,
-                o,
                 a,
+                o,
                 s = i,
                 u = e && "object" == typeof e && "String" != m(e);
             u && ((s = e), (e = null));
             var c = s.navigator || {},
-                d = c.userAgent || "";
-            e || (e = d);
-            var w = u ? !!c.likeChrome : /\bChrome\b/.test(e) && !/internal|\n/i.test(f.toString()),
+                f = c.userAgent || "";
+            e || (e = f);
+            var w = u ? !!c.likeChrome : /\bChrome\b/.test(e) && !/internal|\n/i.test(d.toString()),
                 _ = "Object",
-                S = u && s.java ? "JavaPackage" : m(s.java),
-                E = /\bJava/.test(S) && s.java,
-                x = E && m(s.environment) == (u ? _ : "Environment"),
-                C = E ? "a" : "\u03B1",
-                k = E ? "b" : "\u03B2",
-                T = s.document || {},
+                E = u && s.java ? "JavaPackage" : m(s.java),
+                x = /\bJava/.test(E) && s.java,
+                C = x && m(s.environment) == (u ? _ : "Environment"),
+                T = x ? "a" : "\u03B1",
+                S = x ? "b" : "\u03B2",
+                P = s.document || {},
                 M = s.operamini || s.opera,
-                P = l.test((P = u && M ? M["[[Class]]"] : m(M))) ? P : (M = null),
+                k = l.test((k = u && M ? M["[[Class]]"] : m(M))) ? k : (M = null),
                 A = e,
-                I = [],
+                R = [],
                 O = null,
-                R = e == d,
-                L = R && M && "function" == typeof M.version && M.version(),
-                D = g(
+                I = e == f,
+                D = I && M && "function" == typeof M.version && M.version(),
+                N = y(
                     [
                         { label: "EdgeHTML", pattern: "Edge" },
                         "Trident",
@@ -79,10 +80,10 @@
                         "Gecko",
                     ],
                     function (t, r) {
-                        return t || (RegExp("\\b" + (r.pattern || v(r)) + "\\b", "i").exec(e) && (r.label || r));
+                        return t || (RegExp("\\b" + (r.pattern || g(r)) + "\\b", "i").exec(e) && (r.label || r));
                     },
                 ),
-                F = g(
+                L = y(
                     [
                         "Adobe AIR",
                         "Arora",
@@ -132,10 +133,10 @@
                         "Safari",
                     ],
                     function (t, r) {
-                        return t || (RegExp("\\b" + (r.pattern || v(r)) + "\\b", "i").exec(e) && (r.label || r));
+                        return t || (RegExp("\\b" + (r.pattern || g(r)) + "\\b", "i").exec(e) && (r.label || r));
                     },
                 ),
-                N = U([
+                F = $([
                     { label: "BlackBerry", pattern: "BB10" },
                     "BlackBerry",
                     { label: "Galaxy S", pattern: "GT-I9000" },
@@ -167,7 +168,7 @@
                     { label: "Xbox 360", pattern: "Xbox" },
                     "Xoom",
                 ]),
-                j = g(
+                j = y(
                     {
                         Apple: { iPad: 1, iPhone: 1, iPod: 1 },
                         Archos: {},
@@ -189,14 +190,14 @@
                     function (t, r, n) {
                         return (
                             t ||
-                            ((r[N] ||
-                                r[/^[a-z]+(?: +[a-z]+\b)*/i.exec(N)] ||
-                                RegExp("\\b" + v(n) + "(?:\\b|\\w*\\d)", "i").exec(e)) &&
+                            ((r[F] ||
+                                r[/^[a-z]+(?: +[a-z]+\b)*/i.exec(F)] ||
+                                RegExp("\\b" + g(n) + "(?:\\b|\\w*\\d)", "i").exec(e)) &&
                                 n)
                         );
                     },
                 ),
-                B = g(
+                B = y(
                     [
                         "Windows Phone",
                         "Android",
@@ -231,14 +232,14 @@
                     function (t, r) {
                         var n,
                             i,
-                            o,
-                            a = r.pattern || v(r);
+                            a,
+                            o = r.pattern || g(r);
                         return (
                             !t &&
-                                (t = RegExp("\\b" + a + "(?:/[\\d.]+|[ \\w.]*)", "i").exec(e)) &&
+                                (t = RegExp("\\b" + o + "(?:/[\\d.]+|[ \\w.]*)", "i").exec(e)) &&
                                 ((n = t),
                                 (i = r.label || r),
-                                (o = {
+                                (a = {
                                     "10.0": "10",
                                     6.4: "10 Technical Preview",
                                     6.3: "8.1",
@@ -252,14 +253,14 @@
                                     "4.0": "NT",
                                     "4.90": "ME",
                                 }),
-                                a &&
+                                o &&
                                     i &&
                                     /^Win/i.test(n) &&
                                     !/^Windows Phone /i.test(n) &&
-                                    (o = o[/[\d.]+$/.exec(n)]) &&
-                                    (n = "Windows " + o),
+                                    (a = a[/[\d.]+$/.exec(n)]) &&
+                                    (n = "Windows " + a),
                                 (n = String(n)),
-                                a && i && (n = n.replace(RegExp(a, "i"), i)),
+                                o && i && (n = n.replace(RegExp(o, "i"), i)),
                                 (t = n =
                                     p(
                                         n
@@ -281,9 +282,9 @@
                         );
                     },
                 );
-            function U(t) {
-                return g(t, function (t, r) {
-                    var n = r.pattern || v(r);
+            function $(t) {
+                return y(t, function (t, r) {
+                    var n = r.pattern || g(r);
                     return (
                         !t &&
                             (t =
@@ -305,44 +306,44 @@
                 });
             }
             if (
-                (D && (D = [D]),
-                j && !N && (N = U([j])),
-                (o = /\bGoogle TV\b/.exec(N)) && (N = o[0]),
-                /\bSimulator\b/i.test(e) && (N = (N ? N + " " : "") + "Simulator"),
-                "Opera Mini" == F && /\bOPiOS\b/.test(e) && I.push("running in Turbo/Uncompressed mode"),
-                "IE" == F && /\blike iPhone OS\b/.test(e)
-                    ? ((j = (o = b(e.replace(/like iPhone OS/, ""))).manufacturer), (N = o.product))
-                    : /^iP/.test(N)
-                      ? (F || (F = "Safari"),
-                        (B = "iOS" + ((o = / OS ([\d_]+)/i.exec(e)) ? " " + o[1].replace(/_/g, ".") : "")))
-                      : "Konqueror" != F || /buntu/i.test(B)
+                (N && (N = [N]),
+                j && !F && (F = $([j])),
+                (a = /\bGoogle TV\b/.exec(F)) && (F = a[0]),
+                /\bSimulator\b/i.test(e) && (F = (F ? F + " " : "") + "Simulator"),
+                "Opera Mini" == L && /\bOPiOS\b/.test(e) && R.push("running in Turbo/Uncompressed mode"),
+                "IE" == L && /\blike iPhone OS\b/.test(e)
+                    ? ((j = (a = b(e.replace(/like iPhone OS/, ""))).manufacturer), (F = a.product))
+                    : /^iP/.test(F)
+                      ? (L || (L = "Safari"),
+                        (B = "iOS" + ((a = / OS ([\d_]+)/i.exec(e)) ? " " + a[1].replace(/_/g, ".") : "")))
+                      : "Konqueror" != L || /buntu/i.test(B)
                         ? (j &&
                               "Google" != j &&
-                              ((/Chrome/.test(F) && !/\bMobile Safari\b/i.test(e)) || /\bVita\b/.test(N))) ||
-                          (/\bAndroid\b/.test(B) && /^Chrome/.test(F) && /\bVersion\//i.test(e))
-                            ? ((F = "Android Browser"), (B = /\bAndroid\b/.test(B) ? B : "Android"))
-                            : "Silk" == F
-                              ? (/\bMobi/i.test(e) || ((B = "Android"), I.unshift("desktop mode")),
-                                /Accelerated *= *true/i.test(e) && I.unshift("accelerated"))
-                              : "PaleMoon" == F && (o = /\bFirefox\/([\d.]+)\b/.exec(e))
-                                ? I.push("identifying as Firefox " + o[1])
-                                : "Firefox" == F && (o = /\b(Mobile|Tablet|TV)\b/i.exec(e))
-                                  ? (B || (B = "Firefox OS"), N || (N = o[1]))
-                                  : !F || (o = !/\bMinefield\b/i.test(e) && /\b(?:Firefox|Safari)\b/.exec(F))
-                                    ? (F && !N && /[\/,]|^[^(]+?\)/.test(e.slice(e.indexOf(o + "/") + 8)) && (F = null),
-                                      (o = N || j || B) &&
-                                          (N || j || /\b(?:Android|Symbian OS|Tablet OS|webOS)\b/.test(B)) &&
-                                          (F = /[a-z]+(?: Hat)?/i.exec(/\bAndroid\b/.test(B) ? B : o) + " Browser"))
-                                    : "Electron" == F &&
-                                      (o = (/\bChrome\/([\d.]+)\b/.exec(e) || 0)[1]) &&
-                                      I.push("Chromium " + o)
+                              ((/Chrome/.test(L) && !/\bMobile Safari\b/i.test(e)) || /\bVita\b/.test(F))) ||
+                          (/\bAndroid\b/.test(B) && /^Chrome/.test(L) && /\bVersion\//i.test(e))
+                            ? ((L = "Android Browser"), (B = /\bAndroid\b/.test(B) ? B : "Android"))
+                            : "Silk" == L
+                              ? (/\bMobi/i.test(e) || ((B = "Android"), R.unshift("desktop mode")),
+                                /Accelerated *= *true/i.test(e) && R.unshift("accelerated"))
+                              : "PaleMoon" == L && (a = /\bFirefox\/([\d.]+)\b/.exec(e))
+                                ? R.push("identifying as Firefox " + a[1])
+                                : "Firefox" == L && (a = /\b(Mobile|Tablet|TV)\b/i.exec(e))
+                                  ? (B || (B = "Firefox OS"), F || (F = a[1]))
+                                  : !L || (a = !/\bMinefield\b/i.test(e) && /\b(?:Firefox|Safari)\b/.exec(L))
+                                    ? (L && !F && /[\/,]|^[^(]+?\)/.test(e.slice(e.indexOf(a + "/") + 8)) && (L = null),
+                                      (a = F || j || B) &&
+                                          (F || j || /\b(?:Android|Symbian OS|Tablet OS|webOS)\b/.test(B)) &&
+                                          (L = /[a-z]+(?: Hat)?/i.exec(/\bAndroid\b/.test(B) ? B : a) + " Browser"))
+                                    : "Electron" == L &&
+                                      (a = (/\bChrome\/([\d.]+)\b/.exec(e) || 0)[1]) &&
+                                      R.push("Chromium " + a)
                         : (B = "Kubuntu"),
-                L ||
-                    (L = g(
+                D ||
+                    (D = y(
                         [
                             "(?:Cloud9|CriOS|CrMo|Edge|FxiOS|IEMobile|Iron|Opera ?Mini|OPiOS|OPR|Raven|SamsungBrowser|Silk(?!/[\\d.]+$))",
                             "Version",
-                            v(F),
+                            g(L),
                             "(?:Firefox|Minefield|NetFront)",
                         ],
                         function (t, r) {
@@ -354,274 +355,274 @@
                             );
                         },
                     )),
-                (o =
-                    ("iCab" == D && parseFloat(L) > 3 && "WebKit") ||
-                    (/\bOpera\b/.test(F) && (/\bOPR\b/.test(e) ? "Blink" : "Presto")) ||
-                    (/\b(?:Midori|Nook|Safari)\b/i.test(e) && !/^(?:Trident|EdgeHTML)$/.test(D) && "WebKit") ||
-                    (!D && /\bMSIE\b/i.test(e) && ("Mac OS" == B ? "Tasman" : "Trident")) ||
-                    ("WebKit" == D && /\bPlayStation\b(?! Vita\b)/i.test(F) && "NetFront")) && (D = [o]),
-                "IE" == F && (o = (/; *(?:XBLWP|ZuneWP)(\d+)/i.exec(e) || 0)[1])
-                    ? ((F += " Mobile"),
-                      (B = "Windows Phone " + (/\+$/.test(o) ? o : o + ".x")),
-                      I.unshift("desktop mode"))
+                (a =
+                    ("iCab" == N && parseFloat(D) > 3 && "WebKit") ||
+                    (/\bOpera\b/.test(L) && (/\bOPR\b/.test(e) ? "Blink" : "Presto")) ||
+                    (/\b(?:Midori|Nook|Safari)\b/i.test(e) && !/^(?:Trident|EdgeHTML)$/.test(N) && "WebKit") ||
+                    (!N && /\bMSIE\b/i.test(e) && ("Mac OS" == B ? "Tasman" : "Trident")) ||
+                    ("WebKit" == N && /\bPlayStation\b(?! Vita\b)/i.test(L) && "NetFront")) && (N = [a]),
+                "IE" == L && (a = (/; *(?:XBLWP|ZuneWP)(\d+)/i.exec(e) || 0)[1])
+                    ? ((L += " Mobile"),
+                      (B = "Windows Phone " + (/\+$/.test(a) ? a : a + ".x")),
+                      R.unshift("desktop mode"))
                     : /\bWPDesktop\b/i.test(e)
-                      ? ((F = "IE Mobile"),
+                      ? ((L = "IE Mobile"),
                         (B = "Windows Phone 8.x"),
-                        I.unshift("desktop mode"),
-                        L || (L = (/\brv:([\d.]+)/.exec(e) || 0)[1]))
-                      : "IE" != F &&
-                        "Trident" == D &&
-                        (o = /\brv:([\d.]+)/.exec(e)) &&
-                        (F && I.push("identifying as " + F + (L ? " " + L : "")), (F = "IE"), (L = o[1])),
-                R)
+                        R.unshift("desktop mode"),
+                        D || (D = (/\brv:([\d.]+)/.exec(e) || 0)[1]))
+                      : "IE" != L &&
+                        "Trident" == N &&
+                        (a = /\brv:([\d.]+)/.exec(e)) &&
+                        (L && R.push("identifying as " + L + (D ? " " + D : "")), (L = "IE"), (D = a[1])),
+                I)
             ) {
                 if (
                     ((r = "global"),
                     (n = null != (t = s) ? typeof t[r] : "number"),
                     /^(?:boolean|number|string|undefined)$/.test(n) || ("object" == n && !t[r]))
                 )
-                    m((o = s.runtime)) == (u ? _ : "ScriptBridgingProxyObject")
-                        ? ((F = "Adobe AIR"), (B = o.flash.system.Capabilities.os))
-                        : m((o = s.phantom)) == (u ? _ : "RuntimeObject")
-                          ? ((F = "PhantomJS"),
-                            (L = (o = o.version || null) && o.major + "." + o.minor + "." + o.patch))
-                          : "number" == typeof T.documentMode && (o = /\bTrident\/(\d+)/i.exec(e))
-                            ? ((L = [L, T.documentMode]),
-                              (o = +o[1] + 4) != L[1] && (I.push("IE " + L[1] + " mode"), D && (D[1] = ""), (L[1] = o)),
-                              (L = "IE" == F ? String(L[1].toFixed(1)) : L[0]))
-                            : "number" == typeof T.documentMode &&
-                              /^(?:Chrome|Firefox)\b/.test(F) &&
-                              (I.push("masking as " + F + " " + L),
-                              (F = "IE"),
-                              (L = "11.0"),
-                              (D = ["Trident"]),
+                    m((a = s.runtime)) == (u ? _ : "ScriptBridgingProxyObject")
+                        ? ((L = "Adobe AIR"), (B = a.flash.system.Capabilities.os))
+                        : m((a = s.phantom)) == (u ? _ : "RuntimeObject")
+                          ? ((L = "PhantomJS"),
+                            (D = (a = a.version || null) && a.major + "." + a.minor + "." + a.patch))
+                          : "number" == typeof P.documentMode && (a = /\bTrident\/(\d+)/i.exec(e))
+                            ? ((D = [D, P.documentMode]),
+                              (a = +a[1] + 4) != D[1] && (R.push("IE " + D[1] + " mode"), N && (N[1] = ""), (D[1] = a)),
+                              (D = "IE" == L ? String(D[1].toFixed(1)) : D[0]))
+                            : "number" == typeof P.documentMode &&
+                              /^(?:Chrome|Firefox)\b/.test(L) &&
+                              (R.push("masking as " + L + " " + D),
+                              (L = "IE"),
+                              (D = "11.0"),
+                              (N = ["Trident"]),
                               (B = "Windows"));
                 else if (
-                    (E &&
-                        ((A = (o = E.lang.System).getProperty("os.arch")),
-                        (B = B || o.getProperty("os.name") + " " + o.getProperty("os.version"))),
-                    x)
+                    (x &&
+                        ((A = (a = x.lang.System).getProperty("os.arch")),
+                        (B = B || a.getProperty("os.name") + " " + a.getProperty("os.version"))),
+                    C)
                 ) {
                     try {
-                        ((L = s.require("ringo/engine").version.join(".")), (F = "RingoJS"));
+                        ((D = s.require("ringo/engine").version.join(".")), (L = "RingoJS"));
                     } catch (e) {
-                        (o = s.system) && o.global.system == s.system && ((F = "Narwhal"), B || (B = o[0].os || null));
+                        (a = s.system) && a.global.system == s.system && ((L = "Narwhal"), B || (B = a[0].os || null));
                     }
-                    F || (F = "Rhino");
+                    L || (L = "Rhino");
                 } else
                     "object" == typeof s.process &&
                         !s.process.browser &&
-                        (o = s.process) &&
-                        ("object" == typeof o.versions &&
-                            ("string" == typeof o.versions.electron
-                                ? (I.push("Node " + o.versions.node), (F = "Electron"), (L = o.versions.electron))
-                                : "string" == typeof o.versions.nw &&
-                                  (I.push("Chromium " + L, "Node " + o.versions.node),
-                                  (F = "NW.js"),
-                                  (L = o.versions.nw))),
-                        F ||
-                            ((F = "Node.js"),
-                            (A = o.arch),
-                            (B = o.platform),
-                            (L = (L = /[\d.]+/.exec(o.version)) ? L[0] : null)));
+                        (a = s.process) &&
+                        ("object" == typeof a.versions &&
+                            ("string" == typeof a.versions.electron
+                                ? (R.push("Node " + a.versions.node), (L = "Electron"), (D = a.versions.electron))
+                                : "string" == typeof a.versions.nw &&
+                                  (R.push("Chromium " + D, "Node " + a.versions.node),
+                                  (L = "NW.js"),
+                                  (D = a.versions.nw))),
+                        L ||
+                            ((L = "Node.js"),
+                            (A = a.arch),
+                            (B = a.platform),
+                            (D = (D = /[\d.]+/.exec(a.version)) ? D[0] : null)));
                 B = B && p(B);
             }
             if (
-                (L &&
-                    (o =
-                        /(?:[ab]|dp|pre|[ab]\d+pre)(?:\d+\+?)?$/i.exec(L) ||
-                        /(?:alpha|beta)(?: ?\d)?/i.exec(e + ";" + (R && c.appMinorVersion)) ||
+                (D &&
+                    (a =
+                        /(?:[ab]|dp|pre|[ab]\d+pre)(?:\d+\+?)?$/i.exec(D) ||
+                        /(?:alpha|beta)(?: ?\d)?/i.exec(e + ";" + (I && c.appMinorVersion)) ||
                         (/\bMinefield\b/i.test(e) && "a")) &&
-                    ((O = /b/i.test(o) ? "beta" : "alpha"),
-                    (L = L.replace(RegExp(o + "\\+?$"), "") + ("beta" == O ? k : C) + (/\d+\+?/.exec(o) || ""))),
-                "Fennec" == F || ("Firefox" == F && /\b(?:Android|Firefox OS)\b/.test(B)))
+                    ((O = /b/i.test(a) ? "beta" : "alpha"),
+                    (D = D.replace(RegExp(a + "\\+?$"), "") + ("beta" == O ? S : T) + (/\d+\+?/.exec(a) || ""))),
+                "Fennec" == L || ("Firefox" == L && /\b(?:Android|Firefox OS)\b/.test(B)))
             )
-                F = "Firefox Mobile";
-            else if ("Maxthon" == F && L) L = L.replace(/\.[\d.]+/, ".x");
-            else if (/\bXbox\b/i.test(N))
-                ("Xbox 360" == N && (B = null), "Xbox 360" == N && /\bIEMobile\b/.test(e) && I.unshift("mobile mode"));
+                L = "Firefox Mobile";
+            else if ("Maxthon" == L && D) D = D.replace(/\.[\d.]+/, ".x");
+            else if (/\bXbox\b/i.test(F))
+                ("Xbox 360" == F && (B = null), "Xbox 360" == F && /\bIEMobile\b/.test(e) && R.unshift("mobile mode"));
             else if (
-                (/^(?:Chrome|IE|Opera)$/.test(F) || (F && !N && !/Browser|Mobi/.test(F))) &&
+                (/^(?:Chrome|IE|Opera)$/.test(L) || (L && !F && !/Browser|Mobi/.test(L))) &&
                 ("Windows CE" == B || /Mobi/i.test(e))
             )
-                F += " Mobile";
-            else if ("IE" == F && R)
+                L += " Mobile";
+            else if ("IE" == L && I)
                 try {
-                    null === s.external && I.unshift("platform preview");
+                    null === s.external && R.unshift("platform preview");
                 } catch (e) {
-                    I.unshift("embedded");
+                    R.unshift("embedded");
                 }
             else
-                (/\bBlackBerry\b/.test(N) || /\bBB10\b/.test(e)) &&
-                (o = (RegExp(N.replace(/ +/g, " *") + "/([.\\d]+)", "i").exec(e) || 0)[1] || L)
+                (/\bBlackBerry\b/.test(F) || /\bBB10\b/.test(e)) &&
+                (a = (RegExp(F.replace(/ +/g, " *") + "/([.\\d]+)", "i").exec(e) || 0)[1] || D)
                     ? ((B =
-                          ((o = [o, /BB10/.test(e)])[1] ? ((N = null), (j = "BlackBerry")) : "Device Software") +
+                          ((a = [a, /BB10/.test(e)])[1] ? ((F = null), (j = "BlackBerry")) : "Device Software") +
                           " " +
-                          o[0]),
-                      (L = null))
+                          a[0]),
+                      (D = null))
                     : this != h &&
-                      "Wii" != N &&
-                      ((R && M) ||
-                          (/Opera/.test(F) && /\b(?:MSIE|Firefox)\b/i.test(e)) ||
-                          ("Firefox" == F && /\bOS X (?:\d+\.){2,}/.test(B)) ||
-                          ("IE" == F &&
-                              ((B && !/^Win/.test(B) && L > 5.5) ||
-                                  (/\bWindows XP\b/.test(B) && L > 8) ||
-                                  (8 == L && !/\bTrident\b/.test(e))))) &&
-                      !l.test((o = b.call(h, e.replace(l, "") + ";"))) &&
-                      o.name &&
-                      ((o = "ing as " + o.name + ((o = o.version) ? " " + o : "")),
-                      l.test(F)
-                          ? (/\bIE\b/.test(o) && "Mac OS" == B && (B = null), (o = "identify" + o))
-                          : ((o = "mask" + o),
-                            (F = P ? p(P.replace(/([a-z])([A-Z])/g, "$1 $2")) : "Opera"),
-                            /\bIE\b/.test(o) && (B = null),
-                            R || (L = null)),
-                      (D = ["Presto"]),
-                      I.push(o));
-            ((o = (/\bAppleWebKit\/([\d.]+\+?)/i.exec(e) || 0)[1]) &&
-                ((o = [parseFloat(o.replace(/\.(\d)$/, ".0$1")), o]),
-                "Safari" == F && "+" == o[1].slice(-1)
-                    ? ((F = "WebKit Nightly"), (O = "alpha"), (L = o[1].slice(0, -1)))
-                    : (L == o[1] || L == (o[2] = (/\bSafari\/([\d.]+\+?)/i.exec(e) || 0)[1])) && (L = null),
-                (o[1] = (/\bChrome\/([\d.]+)/i.exec(e) || 0)[1]),
-                537.36 == o[0] && 537.36 == o[2] && parseFloat(o[1]) >= 28 && "WebKit" == D && (D = ["Blink"]),
-                R && (w || o[1])
-                    ? (D && (D[1] = "like Chrome"),
-                      (o =
-                          o[1] ||
-                          ((o = o[0]) < 530
+                      "Wii" != F &&
+                      ((I && M) ||
+                          (/Opera/.test(L) && /\b(?:MSIE|Firefox)\b/i.test(e)) ||
+                          ("Firefox" == L && /\bOS X (?:\d+\.){2,}/.test(B)) ||
+                          ("IE" == L &&
+                              ((B && !/^Win/.test(B) && D > 5.5) ||
+                                  (/\bWindows XP\b/.test(B) && D > 8) ||
+                                  (8 == D && !/\bTrident\b/.test(e))))) &&
+                      !l.test((a = b.call(h, e.replace(l, "") + ";"))) &&
+                      a.name &&
+                      ((a = "ing as " + a.name + ((a = a.version) ? " " + a : "")),
+                      l.test(L)
+                          ? (/\bIE\b/.test(a) && "Mac OS" == B && (B = null), (a = "identify" + a))
+                          : ((a = "mask" + a),
+                            (L = k ? p(k.replace(/([a-z])([A-Z])/g, "$1 $2")) : "Opera"),
+                            /\bIE\b/.test(a) && (B = null),
+                            I || (D = null)),
+                      (N = ["Presto"]),
+                      R.push(a));
+            ((a = (/\bAppleWebKit\/([\d.]+\+?)/i.exec(e) || 0)[1]) &&
+                ((a = [parseFloat(a.replace(/\.(\d)$/, ".0$1")), a]),
+                "Safari" == L && "+" == a[1].slice(-1)
+                    ? ((L = "WebKit Nightly"), (O = "alpha"), (D = a[1].slice(0, -1)))
+                    : (D == a[1] || D == (a[2] = (/\bSafari\/([\d.]+\+?)/i.exec(e) || 0)[1])) && (D = null),
+                (a[1] = (/\bChrome\/([\d.]+)/i.exec(e) || 0)[1]),
+                537.36 == a[0] && 537.36 == a[2] && parseFloat(a[1]) >= 28 && "WebKit" == N && (N = ["Blink"]),
+                I && (w || a[1])
+                    ? (N && (N[1] = "like Chrome"),
+                      (a =
+                          a[1] ||
+                          ((a = a[0]) < 530
                               ? 1
-                              : o < 532
+                              : a < 532
                                 ? 2
-                                : o < 532.05
+                                : a < 532.05
                                   ? 3
-                                  : o < 533
+                                  : a < 533
                                     ? 4
-                                    : o < 534.03
+                                    : a < 534.03
                                       ? 5
-                                      : o < 534.07
+                                      : a < 534.07
                                         ? 6
-                                        : o < 534.1
+                                        : a < 534.1
                                           ? 7
-                                          : o < 534.13
+                                          : a < 534.13
                                             ? 8
-                                            : o < 534.16
+                                            : a < 534.16
                                               ? 9
-                                              : o < 534.24
+                                              : a < 534.24
                                                 ? 10
-                                                : o < 534.3
+                                                : a < 534.3
                                                   ? 11
-                                                  : o < 535.01
+                                                  : a < 535.01
                                                     ? 12
-                                                    : o < 535.02
+                                                    : a < 535.02
                                                       ? "13+"
-                                                      : o < 535.07
+                                                      : a < 535.07
                                                         ? 15
-                                                        : o < 535.11
+                                                        : a < 535.11
                                                           ? 16
-                                                          : o < 535.19
+                                                          : a < 535.19
                                                             ? 17
-                                                            : o < 536.05
+                                                            : a < 536.05
                                                               ? 18
-                                                              : o < 536.1
+                                                              : a < 536.1
                                                                 ? 19
-                                                                : o < 537.01
+                                                                : a < 537.01
                                                                   ? 20
-                                                                  : o < 537.11
+                                                                  : a < 537.11
                                                                     ? "21+"
-                                                                    : o < 537.13
+                                                                    : a < 537.13
                                                                       ? 23
-                                                                      : o < 537.18
+                                                                      : a < 537.18
                                                                         ? 24
-                                                                        : o < 537.24
+                                                                        : a < 537.24
                                                                           ? 25
-                                                                          : o < 537.36
+                                                                          : a < 537.36
                                                                             ? 26
-                                                                            : "Blink" != D
+                                                                            : "Blink" != N
                                                                               ? "27"
                                                                               : "28")))
-                    : (D && (D[1] = "like Safari"),
-                      (o =
-                          (o = o[0]) < 400
+                    : (N && (N[1] = "like Safari"),
+                      (a =
+                          (a = a[0]) < 400
                               ? 1
-                              : o < 500
+                              : a < 500
                                 ? 2
-                                : o < 526
+                                : a < 526
                                   ? 3
-                                  : o < 533
+                                  : a < 533
                                     ? 4
-                                    : o < 534
+                                    : a < 534
                                       ? "4+"
-                                      : o < 535
+                                      : a < 535
                                         ? 5
-                                        : o < 537
+                                        : a < 537
                                           ? 6
-                                          : o < 538
+                                          : a < 538
                                             ? 7
-                                            : o < 601
+                                            : a < 601
                                               ? 8
                                               : "8")),
-                D && (D[1] += " " + (o += "number" == typeof o ? ".x" : /[.+]/.test(o) ? "" : "+")),
-                "Safari" == F && (!L || parseInt(L) > 45) && (L = o)),
-                "Opera" == F && (o = /\bzbov|zvav$/.exec(B))
-                    ? ((F += " "),
-                      I.unshift("desktop mode"),
-                      "zvav" == o ? ((F += "Mini"), (L = null)) : (F += "Mobile"),
-                      (B = B.replace(RegExp(" *" + o + "$"), "")))
-                    : "Safari" == F &&
-                      /\bChrome\b/.exec(D && D[1]) &&
-                      (I.unshift("desktop mode"),
-                      (F = "Chrome Mobile"),
-                      (L = null),
+                N && (N[1] += " " + (a += "number" == typeof a ? ".x" : /[.+]/.test(a) ? "" : "+")),
+                "Safari" == L && (!D || parseInt(D) > 45) && (D = a)),
+                "Opera" == L && (a = /\bzbov|zvav$/.exec(B))
+                    ? ((L += " "),
+                      R.unshift("desktop mode"),
+                      "zvav" == a ? ((L += "Mini"), (D = null)) : (L += "Mobile"),
+                      (B = B.replace(RegExp(" *" + a + "$"), "")))
+                    : "Safari" == L &&
+                      /\bChrome\b/.exec(N && N[1]) &&
+                      (R.unshift("desktop mode"),
+                      (L = "Chrome Mobile"),
+                      (D = null),
                       /\bOS X\b/.test(B) ? ((j = "Apple"), (B = "iOS 4.3+")) : (B = null)),
-                L &&
-                    0 == L.indexOf((o = /[\d.]+$/.exec(B))) &&
-                    e.indexOf("/" + o + "-") > -1 &&
-                    (B = y(B.replace(o, ""))),
                 D &&
-                    !/\b(?:Avant|Nook)\b/.test(F) &&
-                    (/Browser|Lunascape|Maxthon/.test(F) ||
-                        ("Safari" != F && /^iOS/.test(B) && /\bSafari\b/.test(D[1])) ||
+                    0 == D.indexOf((a = /[\d.]+$/.exec(B))) &&
+                    e.indexOf("/" + a + "-") > -1 &&
+                    (B = v(B.replace(a, ""))),
+                N &&
+                    !/\b(?:Avant|Nook)\b/.test(L) &&
+                    (/Browser|Lunascape|Maxthon/.test(L) ||
+                        ("Safari" != L && /^iOS/.test(B) && /\bSafari\b/.test(N[1])) ||
                         (/^(?:Adobe|Arora|Breach|Midori|Opera|Phantom|Rekonq|Rock|Samsung Internet|Sleipnir|Web)/.test(
-                            F,
+                            L,
                         ) &&
-                            D[1])) &&
-                    (o = D[D.length - 1]) &&
-                    I.push(o),
-                I.length && (I = ["(" + I.join("; ") + ")"]),
-                j && N && 0 > N.indexOf(j) && I.push("on " + j),
-                N && I.push((/^on /.test(I[I.length - 1]) ? "" : "on ") + N),
+                            N[1])) &&
+                    (a = N[N.length - 1]) &&
+                    R.push(a),
+                R.length && (R = ["(" + R.join("; ") + ")"]),
+                j && F && 0 > F.indexOf(j) && R.push("on " + j),
+                F && R.push((/^on /.test(R[R.length - 1]) ? "" : "on ") + F),
                 B &&
-                    ((a = (o = / ([\d.+]+)$/.exec(B)) && "/" == B.charAt(B.length - o[0].length - 1)),
+                    ((o = (a = / ([\d.+]+)$/.exec(B)) && "/" == B.charAt(B.length - a[0].length - 1)),
                     (B = {
                         architecture: 32,
-                        family: o && !a ? B.replace(o[0], "") : B,
-                        version: o ? o[1] : null,
+                        family: a && !o ? B.replace(a[0], "") : B,
+                        version: a ? a[1] : null,
                         toString: function () {
                             var e = this.version;
-                            return this.family + (e && !a ? " " + e : "") + (64 == this.architecture ? " 64-bit" : "");
+                            return this.family + (e && !o ? " " + e : "") + (64 == this.architecture ? " 64-bit" : "");
                         },
                     })),
-                (o = /\b(?:AMD|IA|Win|WOW|x86_|x)64\b/i.exec(A)) && !/\bi686\b/i.test(A)
-                    ? (B && ((B.architecture = 64), (B.family = B.family.replace(RegExp(" *" + o), ""))),
-                      F &&
+                (a = /\b(?:AMD|IA|Win|WOW|x86_|x)64\b/i.exec(A)) && !/\bi686\b/i.test(A)
+                    ? (B && ((B.architecture = 64), (B.family = B.family.replace(RegExp(" *" + a), ""))),
+                      L &&
                           (/\bWOW64\b/i.test(e) ||
-                              (R && /\w(?:86|32)$/.test(c.cpuClass || c.platform) && !/\bWin64; x64\b/i.test(e))) &&
-                          I.unshift("32-bit"))
-                    : B && /^OS X/.test(B.family) && "Chrome" == F && parseFloat(L) >= 39 && (B.architecture = 64),
+                              (I && /\w(?:86|32)$/.test(c.cpuClass || c.platform) && !/\bWin64; x64\b/i.test(e))) &&
+                          R.unshift("32-bit"))
+                    : B && /^OS X/.test(B.family) && "Chrome" == L && parseFloat(D) >= 39 && (B.architecture = 64),
                 e || (e = null));
-            var $ = {};
+            var U = {};
             return (
-                ($.description = e),
-                ($.layout = D && D[0]),
-                ($.manufacturer = j),
-                ($.name = F),
-                ($.prerelease = O),
-                ($.product = N),
-                ($.ua = e),
-                ($.version = F && L),
-                ($.os = B || {
+                (U.description = e),
+                (U.layout = N && N[0]),
+                (U.manufacturer = j),
+                (U.name = L),
+                (U.prerelease = O),
+                (U.product = F),
+                (U.ua = e),
+                (U.version = L && D),
+                (U.os = B || {
                     architecture: null,
                     family: null,
                     version: null,
@@ -629,18 +630,18 @@
                         return "null";
                     },
                 }),
-                ($.parse = b),
-                ($.toString = function () {
+                (U.parse = b),
+                (U.toString = function () {
                     return this.description || "";
                 }),
-                $.version && I.unshift(L),
-                $.name && I.unshift(F),
+                U.version && R.unshift(D),
+                U.name && R.unshift(L),
                 B &&
-                    F &&
-                    !(B == String(B).split(" ")[0] && (B == F.split(" ")[0] || N)) &&
-                    I.push(N ? "(" + B + ")" : "on " + B),
-                I.length && ($.description = I.join(" ")),
-                $
+                    L &&
+                    !(B == String(B).split(" ")[0] && (B == L.split(" ")[0] || F)) &&
+                    R.push(F ? "(" + B + ")" : "on " + B),
+                R.length && (U.description = R.join(" ")),
+                U
             );
         }
         var w = b();
@@ -649,9 +650,9 @@
               define(function () {
                   return w;
               }))
-            : o && a
+            : a && o
               ? h(w, function (e, t) {
-                    o[t] = e;
+                    a[t] = e;
                 })
               : (i.platform = w);
     }.call(this));

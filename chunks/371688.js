@@ -5,16 +5,16 @@ function r(e) {
     (t.chainMessagesObjects = function (e, t) {
         let n = r(e),
             i = r(t),
-            o = e;
+            a = e;
         return (
             n && i
-                ? (e.$$loader.fallbackWith(t.$$loader), (o = e))
+                ? (e.$$loader.fallbackWith(t.$$loader), (a = e))
                 : n || i
                   ? n && !i
-                      ? (o = Object.assign(e.$$baseObject, t))
-                      : i && !n && (o = Object.assign(t.$$baseObject, e))
-                  : (o = Object.assign(Object.assign({}, t), e)),
-            o
+                      ? (a = Object.assign(e.$$baseObject, t))
+                      : i && !n && (a = Object.assign(t.$$baseObject, e))
+                  : (a = Object.assign(Object.assign({}, t), e)),
+            a
         );
     }),
     (t.makeMessagesProxy = function (e) {

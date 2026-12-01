@@ -1,14 +1,14 @@
 (Object.defineProperty(t, "__esModule", { value: !0 }), (t.IntlManager = t.DEFAULT_LOCALE = void 0));
 let n = r(130125),
     i = r(524641),
-    o = r(19751);
+    a = r(19751);
 ((t.DEFAULT_LOCALE = "en-US"),
     (t.IntlManager = class {
         constructor({
             initialLocale: e = t.DEFAULT_LOCALE,
             defaultLocale: r = t.DEFAULT_LOCALE,
             formatConfig: i = n.DEFAULT_FORMAT_CONFIG,
-            forceLookupMatcher: a = !1,
+            forceLookupMatcher: o = !1,
         }) {
             ((this.onLocaleChange = (e) => (
                 this._localeSubscriptions.add(e),
@@ -17,8 +17,8 @@ let n = r(130125),
                 (this.currentLocale = e),
                 (this.defaultLocale = r),
                 (this.formatConfig = i),
-                (this._forceLookupMatcher = a),
-                (this.data = (0, o.makeDataFormatters)(
+                (this._forceLookupMatcher = o),
+                (this.data = (0, a.makeDataFormatters)(
                     [this.currentLocale, this.defaultLocale],
                     this.formatConfig,
                     this._forceLookupMatcher,
@@ -35,7 +35,7 @@ let n = r(130125),
         }
         setLocale(e) {
             ((this.currentLocale = e),
-                (this.data = (0, o.makeDataFormatters)(
+                (this.data = (0, a.makeDataFormatters)(
                     [this.currentLocale, this.defaultLocale],
                     this.formatConfig,
                     this._forceLookupMatcher,

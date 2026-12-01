@@ -1,19 +1,20 @@
 var n = r(72290);
 !(function (e) {
+    "use strict";
     if (!e.setImmediate) {
         var t,
             r,
             i,
-            o,
             a,
+            o,
             s = 1,
             l = {},
             u = !1,
             c = e.document,
-            f = Object.getPrototypeOf && Object.getPrototypeOf(e);
-        ((f = f && f.setTimeout ? f : e),
+            d = Object.getPrototypeOf && Object.getPrototypeOf(e);
+        ((d = d && d.setTimeout ? d : e),
             "[object process]" === {}.toString.call(e.process)
-                ? (a = function (e) {
+                ? (o = function (e) {
                       n.nextTick(function () {
                           p(e);
                       });
@@ -40,37 +41,37 @@ var n = r(72290);
                             p(+r.data.slice(t.length));
                     }),
                     e.addEventListener ? e.addEventListener("message", r, !1) : e.attachEvent("onmessage", r),
-                    (a = function (r) {
+                    (o = function (r) {
                         e.postMessage(t + r, "*");
                     }))
                   : e.MessageChannel
                     ? (((i = new MessageChannel()).port1.onmessage = function (e) {
                           p(e.data);
                       }),
-                      (a = function (e) {
+                      (o = function (e) {
                           i.port2.postMessage(e);
                       }))
                     : c && "onreadystatechange" in c.createElement("script")
-                      ? ((o = c.documentElement),
-                        (a = function (e) {
+                      ? ((a = c.documentElement),
+                        (o = function (e) {
                             var t = c.createElement("script");
                             ((t.onreadystatechange = function () {
-                                (p(e), (t.onreadystatechange = null), o.removeChild(t), (t = null));
+                                (p(e), (t.onreadystatechange = null), a.removeChild(t), (t = null));
                             }),
-                                o.appendChild(t));
+                                a.appendChild(t));
                         }))
-                      : (a = function (e) {
+                      : (o = function (e) {
                             setTimeout(p, 0, e);
                         }),
-            (f.setImmediate = function (e) {
+            (d.setImmediate = function (e) {
                 "function" != typeof e && (e = Function("" + e));
                 for (var t = Array(arguments.length - 1), r = 0; r < t.length; r++) t[r] = arguments[r + 1];
                 var n = { callback: e, args: t };
-                return ((l[s] = n), a(s), s++);
+                return ((l[s] = n), o(s), s++);
             }),
-            (f.clearImmediate = d));
+            (d.clearImmediate = f));
     }
-    function d(e) {
+    function f(e) {
         delete l[e];
     }
     function p(e) {
@@ -99,7 +100,7 @@ var n = r(72290);
                             r.apply(void 0, n);
                     }
                 } finally {
-                    (d(e), (u = !1));
+                    (f(e), (u = !1));
                 }
             }
         }

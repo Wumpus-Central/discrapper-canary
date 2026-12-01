@@ -2,15 +2,15 @@
     return (e < 100 && (e > 50 ? (e += 1900) : (e += 2e3)), e);
 }),
     (t.findYearClosestToRef = function (e, t, r) {
-        let a = new Date(e);
-        (a.setMonth(r - 1), a.setDate(t));
-        let i = (0, n.addDuration)(a, { year: 1 }),
-            s = (0, n.addDuration)(a, { year: -1 });
+        let i = new Date(e);
+        (i.setMonth(r - 1), i.setDate(t));
+        let a = (0, n.addDuration)(i, { year: 1 }),
+            o = (0, n.addDuration)(i, { year: -1 });
         return (
-            Math.abs(i.getTime() - e.getTime()) < Math.abs(a.getTime() - e.getTime())
-                ? (a = i)
-                : Math.abs(s.getTime() - e.getTime()) < Math.abs(a.getTime() - e.getTime()) && (a = s),
-            a.getFullYear()
+            Math.abs(a.getTime() - e.getTime()) < Math.abs(i.getTime() - e.getTime())
+                ? (i = a)
+                : Math.abs(o.getTime() - e.getTime()) < Math.abs(i.getTime() - e.getTime()) && (i = o),
+            i.getFullYear()
         );
     }));
 let n = r(628403);

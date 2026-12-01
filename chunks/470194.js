@@ -5,15 +5,15 @@ r.d(
     {},
     {
         F: function (e, t, r) {
-            let o = (0, n.J)((e) => {
+            let a = (0, n.J)((e) => {
                 r && !e.defaultPrevented && r(t);
             });
             (0, i.useEffect)(() => {
                 let t = e?.current?.form;
                 return (
-                    t?.addEventListener("reset", o),
+                    t?.addEventListener("reset", a),
                     () => {
-                        t?.removeEventListener("reset", o);
+                        t?.removeEventListener("reset", a);
                     }
                 );
             }, [e]);

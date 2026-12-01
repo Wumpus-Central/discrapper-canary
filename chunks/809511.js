@@ -1,19 +1,19 @@
 t.mergeDateTimeResult = function (e, t) {
     let r = e.clone();
-    if (((r.start = i(e.start, t.start)), null != e.end || null != t.end)) {
-        let n = i(null == e.end ? e.start : e.end, null == t.end ? t.start : t.end);
+    if (((r.start = a(e.start, t.start)), null != e.end || null != t.end)) {
+        let n = a(null == e.end ? e.start : e.end, null == t.end ? t.start : t.end);
         if (null == e.end && n.date().getTime() < r.start.date().getTime()) {
             let e = new Date(n.date().getTime());
             (e.setDate(e.getDate() + 1),
-                n.isCertain("day") ? (0, a.assignSimilarDate)(n, e) : (0, a.implySimilarDate)(n, e));
+                n.isCertain("day") ? (0, i.assignSimilarDate)(n, e) : (0, i.implySimilarDate)(n, e));
         }
         r.end = n;
     }
     return r;
 };
 let n = r(115004),
-    a = r(767130);
-function i(e, t) {
+    i = r(767130);
+function a(e, t) {
     let r = e.clone();
     return (
         t.isCertain("hour")

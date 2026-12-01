@@ -1,10 +1,10 @@
-r.d(t, { $7: () => l, $r: () => c, OX: () => o, __: () => u, bX: () => f, is: () => a, lQ: () => i, n4: () => s });
+r.d(t, { $7: () => l, $r: () => c, OX: () => a, __: () => u, bX: () => d, is: () => o, lQ: () => i, n4: () => s });
 var n = r(672722),
     i = function () {},
-    o = function (e, t, r) {
+    a = function (e, t, r) {
         return Object.defineProperty(e, t, { value: r, writable: !0, configurable: !0 });
     },
-    a = {
+    o = {
         arr: Array.isArray,
         obj: function (e) {
             return !!e && "Object" === e.constructor.name;
@@ -23,27 +23,27 @@ var n = r(672722),
         },
     };
 function s(e, t) {
-    if (a.arr(e)) {
-        if (!a.arr(t) || e.length !== t.length) return !1;
+    if (o.arr(e)) {
+        if (!o.arr(t) || e.length !== t.length) return !1;
         for (var r = 0; r < e.length; r++) if (e[r] !== t[r]) return !1;
         return !0;
     }
     return e === t;
 }
 var l = function (e) {
-        return a.str(e) && ("#" == e[0] || /\d/.test(e) || !!(n.colorNames && n.colorNames[e]));
+        return o.str(e) && ("#" == e[0] || /\d/.test(e) || !!(n.colorNames && n.colorNames[e]));
     },
     u = function (e, t, r) {
-        a.fun(e.forEach)
+        o.fun(e.forEach)
             ? e.forEach(t, r)
             : Object.keys(e).forEach(function (n) {
                   return t.call(r, e[n], n);
               });
     },
     c = function (e) {
-        return a.und(e) ? [] : a.arr(e) ? e : [e];
+        return o.und(e) ? [] : o.arr(e) ? e : [e];
     };
-function f(e, t) {
+function d(e, t) {
     if (e.size) {
         var r = Array.from(e);
         (e.clear(), u(r, t));

@@ -1,13 +1,13 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(115004),
-    a = r(137472),
-    i = r(41943);
-class s extends a.AbstractTimeExpressionParser {
+    i = r(137472),
+    a = r(41943);
+class o extends i.AbstractTimeExpressionParser {
     constructor(e) {
         super(e);
     }
     patternFlags() {
-        return i.REGEX_PARTS.flags;
+        return a.REGEX_PARTS.flags;
     }
     primaryPatternLeftBoundary() {
         return "(^|\\s|T|(?:[^\\p{L}\\p{N}_]))";
@@ -19,7 +19,7 @@ class s extends a.AbstractTimeExpressionParser {
         return "(?:(?:\u0432|\u0443|\u043E|\u043E\u0431|\u0437|\u0456\u0437|\u0432\u0456\u0434)\\s*)??";
     }
     primarySuffix() {
-        return `(?:\\s*(?:\u{440}\u{430}\u{43D}\u{43A}\u{443}|\u{432}\u{435}\u{447}\u{43E}\u{440}\u{430}|\u{43F}\u{43E} \u{43E}\u{431}\u{456}\u{434}\u{456}|\u{43F}\u{456}\u{441}\u{43B}\u{44F} \u{43E}\u{431}\u{456}\u{434}\u{443}))?(?!\\/)${i.REGEX_PARTS.rightBoundary}`;
+        return `(?:\\s*(?:\u{440}\u{430}\u{43D}\u{43A}\u{443}|\u{432}\u{435}\u{447}\u{43E}\u{440}\u{430}|\u{43F}\u{43E} \u{43E}\u{431}\u{456}\u{434}\u{456}|\u{43F}\u{456}\u{441}\u{43B}\u{44F} \u{43E}\u{431}\u{456}\u{434}\u{443}))?(?!\\/)${a.REGEX_PARTS.rightBoundary}`;
     }
     extractPrimaryTimeComponents(e, t) {
         let r = super.extractPrimaryTimeComponents(e, t);
@@ -44,4 +44,4 @@ class s extends a.AbstractTimeExpressionParser {
         return r;
     }
 }
-t.default = s;
+t.default = o;

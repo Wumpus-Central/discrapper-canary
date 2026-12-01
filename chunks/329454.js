@@ -4,87 +4,87 @@ var n =
         return e && e.__esModule ? e : { default: e };
     };
 (Object.defineProperty(t, "__esModule", { value: !0 }), (t.ParsingContext = t.Chrono = void 0));
-let a = r(115835),
-    i = n(r(614583));
-class s {
+let i = r(115835),
+    a = n(r(614583));
+class o {
     constructor(e) {
-        ((this.defaultConfig = new i.default()),
+        ((this.defaultConfig = new a.default()),
             (e = e || this.defaultConfig.createCasualConfiguration()),
             (this.parsers = [...e.parsers]),
             (this.refiners = [...e.refiners]));
     }
     clone() {
-        return new s({ parsers: [...this.parsers], refiners: [...this.refiners] });
+        return new o({ parsers: [...this.parsers], refiners: [...this.refiners] });
     }
     parseDate(e, t, r) {
         let n = this.parse(e, t, r);
         return n.length > 0 ? n[0].start.date() : null;
     }
     parse(e, t, r) {
-        let n = new o(e, t, r),
-            a = [];
+        let n = new s(e, t, r),
+            i = [];
         return (
             this.parsers.forEach((e) => {
-                let t = s.executeParser(n, e);
-                a = a.concat(t);
+                let t = o.executeParser(n, e);
+                i = i.concat(t);
             }),
-            a.sort((e, t) => e.index - t.index),
+            i.sort((e, t) => e.index - t.index),
             this.refiners.forEach(function (e) {
-                a = e.refine(n, a);
+                i = e.refine(n, i);
             }),
-            a
+            i
         );
     }
     static executeParser(e, t) {
         let r = [],
             n = t.pattern(e),
-            i = e.text,
-            s = e.text,
-            o = n.exec(s);
-        for (; o;) {
-            let u = o.index + i.length - s.length;
-            o.index = u;
-            let l = t.extract(e, o);
-            if (!l) {
-                ((s = i.substring(o.index + 1)), (o = n.exec(s)));
+            a = e.text,
+            o = e.text,
+            s = n.exec(o);
+        for (; s;) {
+            let l = s.index + a.length - o.length;
+            s.index = l;
+            let u = t.extract(e, s);
+            if (!u) {
+                ((o = a.substring(s.index + 1)), (s = n.exec(o)));
                 continue;
             }
-            let d = null;
-            l instanceof a.ParsingResult
-                ? (d = l)
-                : l instanceof a.ParsingComponents
-                  ? ((d = e.createParsingResult(o.index, o[0])).start = l)
-                  : (d = e.createParsingResult(o.index, o[0], l));
-            let c = d.index,
-                m = d.text;
-            (e.debug(() => console.log(`${t.constructor.name} extracted (at index=${c}) '${m}'`)),
-                r.push(d),
-                (s = i.substring(c + m.length)),
-                (o = n.exec(s)));
+            let c = null;
+            u instanceof i.ParsingResult
+                ? (c = u)
+                : u instanceof i.ParsingComponents
+                  ? ((c = e.createParsingResult(s.index, s[0])).start = u)
+                  : (c = e.createParsingResult(s.index, s[0], u));
+            let d = c.index,
+                f = c.text;
+            (e.debug(() => console.log(`${t.constructor.name} extracted (at index=${d}) '${f}'`)),
+                r.push(c),
+                (o = a.substring(d + f.length)),
+                (s = n.exec(o)));
         }
         return r;
     }
 }
-t.Chrono = s;
-class o {
+t.Chrono = o;
+class s {
     constructor(e, t, r) {
         ((this.text = e),
             (this.option = null != r ? r : {}),
-            (this.reference = a.ReferenceWithTimezone.fromInput(t, this.option.timezones)),
+            (this.reference = i.ReferenceWithTimezone.fromInput(t, this.option.timezones)),
             (this.refDate = this.reference.instant));
     }
     createParsingComponents(e) {
-        return e instanceof a.ParsingComponents ? e : new a.ParsingComponents(this.reference, e);
+        return e instanceof i.ParsingComponents ? e : new i.ParsingComponents(this.reference, e);
     }
     createParsingResult(e, t, r, n) {
-        let i = "string" == typeof t ? t : this.text.substring(e, t),
-            s = r ? this.createParsingComponents(r) : null,
-            o = n ? this.createParsingComponents(n) : null;
-        return new a.ParsingResult(this.reference, e, i, s, o);
+        let a = "string" == typeof t ? t : this.text.substring(e, t),
+            o = r ? this.createParsingComponents(r) : null,
+            s = n ? this.createParsingComponents(n) : null;
+        return new i.ParsingResult(this.reference, e, a, o, s);
     }
     debug(e) {
         this.option.debug &&
             (this.option.debug instanceof Function ? this.option.debug(e) : this.option.debug.debug(e));
     }
 }
-t.ParsingContext = o;
+t.ParsingContext = s;

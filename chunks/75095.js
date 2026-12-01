@@ -1,33 +1,33 @@
-var e = i(477900),
-    a = i(582128),
-    r = i(821609),
-    o = i(172799),
-    s = i(792996);
-i.d(
-    n,
+var n = e(477900),
+    a = e(582128),
+    r = e(821609),
+    o = e(172799),
+    d = e(792996);
+e.d(
+    i,
     {},
     {
         A: function (t) {
-            let { sendState: n, onInvite: i, nameId: c } = t,
-                d = a.useId();
-            return (0, e.jsx)(r.$, {
-                id: d,
+            let { sendState: i, onInvite: e, nameId: s } = t,
+                c = a.useId();
+            return (0, n.jsx)(r.$, {
+                id: c,
                 variant: "secondary",
                 size: "sm",
                 text: (function (t) {
                     switch (t) {
                         case o.iu.SENT:
-                            return s.intl.string(s.t.dVT149);
+                            return d.intl.string(d.t.dVT149);
                         case o.iu.ERROR:
-                            return s.intl.string(s.t.wNcfpX);
+                            return d.intl.string(d.t.wNcfpX);
                         default:
-                            return s.intl.string(s.t.jYnGPG);
+                            return d.intl.string(d.t.jYnGPG);
                     }
-                })(n),
-                "aria-labelledby": `${d} ${c}`,
-                loading: n === o.iu.SENDING,
-                disabled: n === o.iu.SENT,
-                onClick: i,
+                })(i),
+                "aria-labelledby": `${c} ${s}`,
+                loading: i === o.iu.SENDING,
+                disabled: i === o.iu.SENT,
+                onClick: e,
             });
         },
     },

@@ -3,21 +3,21 @@ function n(e) {
 }
 Object.defineProperty(t, "__esModule", { value: !0 });
 var i = r(675106),
-    o = n(r(269274)),
-    a = n(r(394320)),
+    a = n(r(269274)),
+    o = n(r(394320)),
     s = n(r(984101)),
     l = r(672722),
     u = r(582128),
     c = r(209801),
-    f = Symbol.for("Animated:node"),
-    d = function (e) {
-        return !!e && e[f] === e;
+    d = Symbol.for("Animated:node"),
+    f = function (e) {
+        return !!e && e[d] === e;
     },
     p = function (e, t) {
-        return i.defineHidden(e, f, t);
+        return i.defineHidden(e, d, t);
     },
     h = function (e) {
-        return e && e[f] && e[f].getPayload();
+        return e && e[d] && e[d].getPayload();
     },
     m = (function () {
         function e() {
@@ -30,7 +30,7 @@ var i = r(675106),
             e
         );
     })(),
-    v = (function (e) {
+    g = (function (e) {
         function t(t) {
             var r;
             return (
@@ -44,7 +44,7 @@ var i = r(675106),
                 r
             );
         }
-        (o(t, e),
+        (a(t, e),
             (t.create = function (e, r) {
                 return new t(e);
             }));
@@ -76,7 +76,7 @@ var i = r(675106),
             t
         );
     })(m),
-    g = (function (e) {
+    y = (function (e) {
         function t(t, r) {
             var n;
             return (
@@ -87,7 +87,7 @@ var i = r(675106),
                 n
             );
         }
-        (o(t, e),
+        (a(t, e),
             (t.create = function (e, r) {
                 if ((void 0 === r && (r = e), i.is.str(e) && i.is.str(r))) return new t(e, r);
                 throw TypeError('Expected "from" and "to" to be strings');
@@ -112,14 +112,14 @@ var i = r(675106),
             }),
             t
         );
-    })(v),
-    y = { current: null },
+    })(g),
+    v = { current: null },
     b = (function (e) {
         function t(t) {
             var r;
             return (void 0 === t && (t = null), ((r = e.call(this) || this).source = void 0), r.setValue(t), r);
         }
-        o(t, e);
+        a(t, e);
         var r = t.prototype;
         return (
             (r.getValue = function (e) {
@@ -127,10 +127,10 @@ var i = r(675106),
                 var t = {};
                 return (
                     i.each(this.source, function (r, n) {
-                        if (d(r)) t[n] = r.getValue(e);
+                        if (f(r)) t[n] = r.getValue(e);
                         else {
-                            var o = i.getFluidConfig(r);
-                            o ? (t[n] = o.get()) : e || (t[n] = r);
+                            var a = i.getFluidConfig(r);
+                            a ? (t[n] = a.get()) : e || (t[n] = r);
                         }
                     }),
                     t
@@ -153,7 +153,7 @@ var i = r(675106),
             }),
             (r._addToPayload = function (e) {
                 var t = this;
-                i.getFluidConfig(e) && y.current && y.current.dependencies.add(e);
+                i.getFluidConfig(e) && v.current && v.current.dependencies.add(e);
                 var r = h(e);
                 r &&
                     i.each(r, function (e) {
@@ -168,11 +168,11 @@ var i = r(675106),
             var n;
             return (
                 ((n = e.call(this, null) || this).source = void 0),
-                e.prototype.setValue.call(a(n), n._makeAnimated(t, r)),
+                e.prototype.setValue.call(o(n), n._makeAnimated(t, r)),
                 n
             );
         }
-        (o(t, e),
+        (a(t, e),
             (t.create = function (e, r) {
                 return new t(e, r);
             }));
@@ -196,7 +196,7 @@ var i = r(675106),
                     void 0 === t && (t = e),
                     e
                         ? e.map(function (e, r) {
-                              return (i.isAnimatedString(e) ? g : v).create(e, t[r]);
+                              return (i.isAnimatedString(e) ? y : g).create(e, t[r]);
                           })
                         : []
                 );
@@ -209,16 +209,16 @@ var i = r(675106),
             var r;
             return (((r = e.call(this, null) || this).update = t), (r.dirty = !1), r);
         }
-        o(t, e);
+        a(t, e);
         var r = t.prototype;
         return (
             (r.setValue = function (t, r) {
                 if (t) {
-                    if (r && ((y.current = r), t.style)) {
+                    if (r && ((v.current = r), t.style)) {
                         var n = r.host.createAnimatedStyle;
                         t = s(s({}, t), {}, { style: n(t.style) });
                     }
-                    (e.prototype.setValue.call(this, t), (y.current = null));
+                    (e.prototype.setValue.call(this, t), (v.current = null));
                 }
             }),
             (r.onParentChange = function (e) {
@@ -234,64 +234,64 @@ var i = r(675106),
             t
         );
     })(b),
-    S = function (e, t) {
+    E = function (e, t) {
         return u.forwardRef(function (r, n) {
-            var o = u.useRef(null),
-                a = !i.is.fun(e) || (e.prototype && e.prototype.isReactComponent),
+            var a = u.useRef(null),
+                o = !i.is.fun(e) || (e.prototype && e.prototype.isReactComponent),
                 l = i.useForceUpdate(),
-                f = new _(function () {
-                    var e = o.current;
-                    (!a || e) && !1 === (!!e && t.applyAnimatedValues(e, f.getValue(!0))) && l();
+                d = new _(function () {
+                    var e = a.current;
+                    (!o || e) && !1 === (!!e && t.applyAnimatedValues(e, d.getValue(!0))) && l();
                 }),
-                d = new Set();
+                f = new Set();
             return (
-                f.setValue(r, { dependencies: d, host: t }),
+                d.setValue(r, { dependencies: f, host: t }),
                 c.useLayoutEffect(function () {
                     return (
-                        i.each(d, function (e) {
-                            return e.addChild(f);
+                        i.each(f, function (e) {
+                            return e.addChild(d);
                         }),
                         function () {
-                            return i.each(d, function (e) {
-                                return e.removeChild(f);
+                            return i.each(f, function (e) {
+                                return e.removeChild(d);
                             });
                         }
                     );
                 }),
                 u.createElement(
                     e,
-                    s({}, t.getComponentProps(f.getValue()), {
+                    s({}, t.getComponentProps(d.getValue()), {
                         ref:
-                            a &&
+                            o &&
                             function (e) {
                                 var t, r;
-                                ((t = n), (r = e), t && (i.is.fun(t) ? t(r) : (t.current = r)), (o.current = r));
+                                ((t = n), (r = e), t && (i.is.fun(t) ? t(r) : (t.current = r)), (a.current = r));
                             },
                     }),
                 )
             );
         });
     },
-    E = Symbol.for("AnimatedComponent"),
-    x = function (e) {
+    x = Symbol.for("AnimatedComponent"),
+    C = function (e) {
         return i.is.str(e) ? e : e && i.is.str(e.displayName) ? e.displayName : (i.is.fun(e) && e.name) || null;
     };
 ((t.Animated = m),
     (t.AnimatedArray = w),
     (t.AnimatedObject = b),
     (t.AnimatedProps = _),
-    (t.AnimatedString = g),
-    (t.AnimatedValue = v),
+    (t.AnimatedString = y),
+    (t.AnimatedValue = g),
     (t.createHost = function (e, t) {
         var r = void 0 === t ? {} : t,
             n = r.applyAnimatedValues,
-            o = r.createAnimatedStyle,
-            a =
-                void 0 === o
+            a = r.createAnimatedStyle,
+            o =
+                void 0 === a
                     ? function (e) {
                           return new b(e);
                       }
-                    : o,
+                    : a,
             s = r.getComponentProps,
             l = {
                 applyAnimatedValues:
@@ -300,7 +300,7 @@ var i = r(675106),
                               return !1;
                           }
                         : n,
-                createAnimatedStyle: a,
+                createAnimatedStyle: o,
                 getComponentProps:
                     void 0 === s
                         ? function (e) {
@@ -309,21 +309,21 @@ var i = r(675106),
                         : s,
             },
             u = function (e) {
-                var t = x(e) || "Anonymous";
+                var t = C(e) || "Anonymous";
                 return (
-                    ((e = i.is.str(e) ? S(e, l) : e[E] || (e[E] = S(e, l))).displayName = "Animated(" + t + ")"), e
+                    ((e = i.is.str(e) ? E(e, l) : e[x] || (e[x] = E(e, l))).displayName = "Animated(" + t + ")"), e
                 );
             };
         return (
             i.each(e, function (e, t) {
-                (i.is.str(t) || (t = x(e)), (u[t] = u(e)));
+                (i.is.str(t) || (t = C(e)), (u[t] = u(e)));
             }),
             { animated: u }
         );
     }),
     (t.getAnimated = function (e) {
-        return e && e[f];
+        return e && e[d];
     }),
     (t.getPayload = h),
-    (t.isAnimated = d),
+    (t.isAnimated = f),
     (t.setAnimated = p));

@@ -29,110 +29,110 @@ t.AbstractTimeExpressionParser = class {
         let r = this.extractPrimaryTimeComponents(e, t);
         if (!r) return (t[0].match(/^\d{4}/) ? (t.index += 4) : (t.index += t[0].length), null);
         let n = t.index + t[1].length,
-            a = t[0].substring(t[1].length),
-            i = e.createParsingResult(n, a, r);
+            i = t[0].substring(t[1].length),
+            a = e.createParsingResult(n, i, r);
         t.index += t[0].length;
-        let s = e.text.substring(t.index),
-            o = this.getFollowingTimePatternThroughCache().exec(s);
-        return a.match(/^\d{3,4}/) &&
-            o &&
-            (o[0].match(/^\s*([+-])\s*\d{2,4}$/) || o[0].match(/^\s*([+-])\s*\d{2}\W\d{2}/))
+        let o = e.text.substring(t.index),
+            s = this.getFollowingTimePatternThroughCache().exec(o);
+        return i.match(/^\d{3,4}/) &&
+            s &&
+            (s[0].match(/^\s*([+-])\s*\d{2,4}$/) || s[0].match(/^\s*([+-])\s*\d{2}\W\d{2}/))
             ? null
-            : !o || o[0].match(/^\s*([+-])\s*\d{3,4}$/)
-              ? this.checkAndReturnWithoutFollowingPattern(i)
-              : ((i.end = this.extractFollowingTimeComponents(e, o, i)),
-                i.end && (i.text += o[0]),
-                this.checkAndReturnWithFollowingPattern(i));
+            : !s || s[0].match(/^\s*([+-])\s*\d{3,4}$/)
+              ? this.checkAndReturnWithoutFollowingPattern(a)
+              : ((a.end = this.extractFollowingTimeComponents(e, s, a)),
+                a.end && (a.text += s[0]),
+                this.checkAndReturnWithFollowingPattern(a));
     }
     extractPrimaryTimeComponents(e, t, r = !1) {
-        let a = e.createParsingComponents(),
-            i = 0,
-            s = null,
-            o = parseInt(t[2]);
-        if (o > 100) {
+        let i = e.createParsingComponents(),
+            a = 0,
+            o = null,
+            s = parseInt(t[2]);
+        if (s > 100) {
             if ((4 == t[2].length && null == t[3] && !t[6]) || this.strictMode || null != t[3]) return null;
-            ((i = o % 100), (o = Math.floor(o / 100)));
+            ((a = s % 100), (s = Math.floor(s / 100)));
         }
-        if (o > 24) return null;
+        if (s > 24) return null;
         if (null != t[3]) {
             if (1 == t[3].length && !t[6]) return null;
-            i = parseInt(t[3]);
+            a = parseInt(t[3]);
         }
-        if (i >= 60) return null;
-        if ((o > 12 && (s = n.Meridiem.PM), null != t[6])) {
-            if (o > 12) return null;
+        if (a >= 60) return null;
+        if ((s > 12 && (o = n.Meridiem.PM), null != t[6])) {
+            if (s > 12) return null;
             let e = t[6][0].toLowerCase();
-            ("a" == e && ((s = n.Meridiem.AM), 12 == o && (o = 0)),
-                "p" == e && ((s = n.Meridiem.PM), 12 != o && (o += 12)));
+            ("a" == e && ((o = n.Meridiem.AM), 12 == s && (s = 0)),
+                "p" == e && ((o = n.Meridiem.PM), 12 != s && (s += 12)));
         }
         if (
-            (a.assign("hour", o),
-            a.assign("minute", i),
-            null !== s
-                ? a.assign("meridiem", s)
-                : o < 12
-                  ? a.imply("meridiem", n.Meridiem.AM)
-                  : a.imply("meridiem", n.Meridiem.PM),
+            (i.assign("hour", s),
+            i.assign("minute", a),
+            null !== o
+                ? i.assign("meridiem", o)
+                : s < 12
+                  ? i.imply("meridiem", n.Meridiem.AM)
+                  : i.imply("meridiem", n.Meridiem.PM),
             null != t[5])
         ) {
             let e = parseInt(t[5].substring(0, 3));
             if (e >= 1e3) return null;
-            a.assign("millisecond", e);
+            i.assign("millisecond", e);
         }
         if (null != t[4]) {
             let e = parseInt(t[4]);
             if (e >= 60) return null;
-            a.assign("second", e);
+            i.assign("second", e);
         }
-        return a;
+        return i;
     }
     extractFollowingTimeComponents(e, t, r) {
-        let a = e.createParsingComponents();
+        let i = e.createParsingComponents();
         if (null != t[5]) {
             let e = parseInt(t[5].substring(0, 3));
             if (e >= 1e3) return null;
-            a.assign("millisecond", e);
+            i.assign("millisecond", e);
         }
         if (null != t[4]) {
             let e = parseInt(t[4]);
             if (e >= 60) return null;
-            a.assign("second", e);
+            i.assign("second", e);
         }
-        let i = parseInt(t[2]),
-            s = 0,
-            o = -1;
+        let a = parseInt(t[2]),
+            o = 0,
+            s = -1;
         if (
-            (null != t[3] ? (s = parseInt(t[3])) : i > 100 && ((s = i % 100), (i = Math.floor(i / 100))),
-            s >= 60 || i > 24)
+            (null != t[3] ? (o = parseInt(t[3])) : a > 100 && ((o = a % 100), (a = Math.floor(a / 100))),
+            o >= 60 || a > 24)
         )
             return null;
-        if ((i >= 12 && (o = n.Meridiem.PM), null != t[6])) {
-            if (i > 12) return null;
+        if ((a >= 12 && (s = n.Meridiem.PM), null != t[6])) {
+            if (a > 12) return null;
             let e = t[6][0].toLowerCase();
             ("a" == e &&
-                ((o = n.Meridiem.AM), 12 == i && ((i = 0), a.isCertain("day") || a.imply("day", a.get("day") + 1))),
-                "p" == e && ((o = n.Meridiem.PM), 12 != i && (i += 12)),
+                ((s = n.Meridiem.AM), 12 == a && ((a = 0), i.isCertain("day") || i.imply("day", i.get("day") + 1))),
+                "p" == e && ((s = n.Meridiem.PM), 12 != a && (a += 12)),
                 r.start.isCertain("meridiem") ||
-                    (o == n.Meridiem.AM
+                    (s == n.Meridiem.AM
                         ? (r.start.imply("meridiem", n.Meridiem.AM),
                           12 == r.start.get("hour") && r.start.assign("hour", 0))
                         : (r.start.imply("meridiem", n.Meridiem.PM),
                           12 != r.start.get("hour") && r.start.assign("hour", r.start.get("hour") + 12))));
         }
         return (
-            a.assign("hour", i),
-            a.assign("minute", s),
-            o >= 0
-                ? a.assign("meridiem", o)
+            i.assign("hour", a),
+            i.assign("minute", o),
+            s >= 0
+                ? i.assign("meridiem", s)
                 : r.start.isCertain("meridiem") && r.start.get("hour") > 12
-                  ? r.start.get("hour") - 12 > i
-                      ? a.imply("meridiem", n.Meridiem.AM)
-                      : i <= 12 && (a.assign("hour", i + 12), a.assign("meridiem", n.Meridiem.PM))
-                  : i > 12
-                    ? a.imply("meridiem", n.Meridiem.PM)
-                    : i <= 12 && a.imply("meridiem", n.Meridiem.AM),
-            a.date().getTime() < r.start.date().getTime() && a.imply("day", a.get("day") + 1),
-            a
+                  ? r.start.get("hour") - 12 > a
+                      ? i.imply("meridiem", n.Meridiem.AM)
+                      : a <= 12 && (i.assign("hour", a + 12), i.assign("meridiem", n.Meridiem.PM))
+                  : a > 12
+                    ? i.imply("meridiem", n.Meridiem.PM)
+                    : a <= 12 && i.imply("meridiem", n.Meridiem.AM),
+            i.date().getTime() < r.start.date().getTime() && i.imply("day", i.get("day") + 1),
+            i
         );
     }
     checkAndReturnWithoutFollowingPattern(e) {
@@ -153,8 +153,8 @@ t.AbstractTimeExpressionParser = class {
                 r = t[2];
             if (r.includes(".") && !r.match(/\d(\.\d{2})+$/)) return null;
             let n = parseInt(r),
-                a = parseInt(e);
-            if (n > 24 || a > 24) return null;
+                i = parseInt(e);
+            if (n > 24 || i > 24) return null;
         }
         return e;
     }

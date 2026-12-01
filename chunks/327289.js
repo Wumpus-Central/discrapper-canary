@@ -657,8 +657,8 @@ var eY = n(554146),
     e2 = n(695366),
     e5 = n(834730),
     e3 = n(789645),
-    e6 = n(565645),
-    e8 = n(775602),
+    e8 = n(565645),
+    e6 = n(775602),
     e4 = n(826673),
     e7 = n(371680),
     e9 = n(532624),
@@ -671,14 +671,14 @@ function ti(e) {
         r = (0, d.RQ)((e) => e.searchQuery),
         s = (0, m.bG)([g.A], () => null != t && g.A.isFavoriteSound(t.soundId)),
         a = (0, m.bG)([eg.A], () => eg.A.getGuild(t?.guildId)),
-        o = (0, m.bG)([e8.Ay], () => e8.Ay.useReducedMotion, []),
+        o = (0, m.bG)([e6.Ay], () => e6.Ay.useReducedMotion, []),
         u = (0, m.bG)([te.A], () => te.A.isFocused()),
         c = (0, m.bG)([e9.Ay], () => e9.Ay.getKeybindForAction(eI.hCu.SOUNDBOARD_HOLD));
     if (null != t && r.length > 0)
         return (0, l.jsx)(e7.A, {
             graphicPrimary:
                 null != t.emojiId || null != t.emojiName
-                    ? (0, l.jsx)(e6.A, { emojiId: t.emojiId, emojiName: t.emojiName, className: tl.Zg })
+                    ? (0, l.jsx)(e8.A, { emojiId: t.emojiId, emojiName: t.emojiName, className: tl.Zg })
                     : (0, l.jsx)(eJ.ImageIcon, { size: "md", color: "currentColor", className: tl.Zg }),
             graphicSecondary: null != a ? (0, l.jsx)(L.A, { guild: a, shouldAnimate: !o && u }) : null,
             titlePrimary: t.name,
@@ -1315,14 +1315,14 @@ function tA(e) {
             return eB.intl.format(eB.t["tw/SSq"], { nitroTierName: e, onClick: e2 });
         }, [e2]),
         e3 = i.useCallback((e) => (e1(e, t) ? 65 : 32), [t, e1]),
-        e6 = i.useCallback(
+        e8 = i.useCallback(
             (e) => {
                 let t = e === eU.length - 1;
                 return eG && t ? 70 : eF && e === eV ? 20 : 0;
             },
             [eU.length, eF, eG, eV],
         ),
-        e8 = i.useCallback((e, t) => (0, l.jsx)("div", { children: t }, e), []),
+        e6 = i.useCallback((e, t) => (0, l.jsx)("div", { children: t }, e), []),
         e4 = i.useCallback(
             (e, n) => {
                 let i = `${e.key}`,
@@ -1504,12 +1504,12 @@ function tA(e) {
                     renderRow: e0,
                     renderSectionHeader: e4,
                     renderSectionFooter: e7,
-                    renderSection: e8,
+                    renderSection: e6,
                     renderCategoryList: tn,
                     renderHeaderAccessories: tt,
                     rowHeight: 48,
                     sectionHeaderHeight: e3,
-                    sectionFooterHeight: e6,
+                    sectionFooterHeight: e8,
                     itemNodeWidth: 150,
                     gridNavigatorId: z,
                     renderEmptySearchState: tS,

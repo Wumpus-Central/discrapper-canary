@@ -18,8 +18,8 @@ function n(e, t) {
 function i(e, t, r) {
     ((this.key = e), (this.value = t), (this._index = r));
 }
-function o(e, r) {
-    for (var i = 0, o = "_" + r, a = o; t.call(e, a); a = o + i++) if (n(e[a].key, r)) return e[a];
+function a(e, r) {
+    for (var i = 0, a = "_" + r, o = a; t.call(e, o); o = a + i++) if (n(e[o].key, r)) return e[o];
 }
 ((e.exports = r),
     (r.prototype.forEach = function (e, t) {
@@ -29,24 +29,24 @@ function o(e, r) {
             }, this));
     }),
     (r.prototype.has = function (e) {
-        return !!o(this._data, e);
+        return !!a(this._data, e);
     }),
     (r.prototype.get = function (e) {
-        var t = o(this._data, e);
+        var t = a(this._data, e);
         return t && t.value;
     }),
     (r.prototype.set = function (e, r) {
-        !(function (e, r, o) {
-            for (var a = 0, s = "_" + r, l = s; t.call(e, l); l = s + a++)
+        !(function (e, r, a) {
+            for (var o = 0, s = "_" + r, l = s; t.call(e, l); l = s + o++)
                 if (n(e[l].key, r)) {
-                    e[l].value = o;
+                    e[l].value = a;
                     return;
                 }
-            (e.size++, (e[l] = new i(r, o, l)));
+            (e.size++, (e[l] = new i(r, a, l)));
         })(this._data, e, r);
     }),
     (r.prototype.delete = function (e) {
-        var t = o(this._data, e);
+        var t = a(this._data, e);
         t && (delete this._data[t._index], this._data.size--);
     }),
     (r.prototype.clear = function () {

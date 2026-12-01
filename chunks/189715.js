@@ -1,6 +1,6 @@
 let n = r(864886),
     i = r(74509),
-    o = r(800670);
+    a = r(800670);
 e.exports = (e, t) => {
     e = new i(e, t);
     let r = new n("0.0.0");
@@ -8,7 +8,7 @@ e.exports = (e, t) => {
     r = null;
     for (let t = 0; t < e.set.length; ++t) {
         let i = e.set[t],
-            a = null;
+            o = null;
         (i.forEach((e) => {
             let t = new n(e.semver.version);
             switch (e.operator) {
@@ -16,7 +16,7 @@ e.exports = (e, t) => {
                     (0 === t.prerelease.length ? t.patch++ : t.prerelease.push(0), (t.raw = t.format()));
                 case "":
                 case ">=":
-                    (!a || o(t, a)) && (a = t);
+                    (!o || a(t, o)) && (o = t);
                     break;
                 case "<":
                 case "<=":
@@ -25,7 +25,7 @@ e.exports = (e, t) => {
                     throw Error(`Unexpected operation: ${e.operator}`);
             }
         }),
-            a && (!r || o(r, a)) && (r = a));
+            o && (!r || a(r, o)) && (r = o));
     }
     return r && e.test(r) ? r : null;
 };

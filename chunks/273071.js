@@ -9,8 +9,8 @@
     (t.parseDuration = function (e) {
         let r = {},
             n = e,
-            a = i.exec(n);
-        for (; a;)
+            i = a.exec(n);
+        for (; i;)
             ((function (e, r) {
                 let n = (function (e) {
                     let r = e.toLowerCase();
@@ -22,9 +22,9 @@
                     return parseFloat(r);
                 })(r[1]);
                 e[t.EB[r[2].toLowerCase()]] = n;
-            })(r, a),
-                (n = n.substring(a[0].length)),
-                (a = i.exec(n)));
+            })(r, i),
+                (n = n.substring(i[0].length)),
+                (i = a.exec(n)));
         return r;
     }));
 let n = r(798401);
@@ -128,6 +128,6 @@ let n = r(798401);
     }),
     (t.nj = `(?:${(0, n.matchAnyPattern)(t.Vr)}|[0-9]+|[0-9]+\\.[0-9]+|un?|uno?|una?|algunos?|unos?|demi-?)`),
     (t.YEAR_PATTERN = "[0-9]{1,4}(?![^\\s]\\d)(?:\\s*[a|d]\\.?\\s*c\\.?|\\s*a\\.?\\s*d\\.?)?"));
-let a = `(${t.nj})\\s{0,5}(${(0, n.matchAnyPattern)(t.EB)})\\s{0,5}`,
-    i = RegExp(a, "i");
-t.TIME_UNITS_PATTERN = (0, n.repeatedTimeunitPattern)("", a);
+let i = `(${t.nj})\\s{0,5}(${(0, n.matchAnyPattern)(t.EB)})\\s{0,5}`,
+    a = RegExp(i, "i");
+t.TIME_UNITS_PATTERN = (0, n.repeatedTimeunitPattern)("", i);

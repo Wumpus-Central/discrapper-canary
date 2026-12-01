@@ -1,6 +1,6 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(137472);
-class a extends n.AbstractTimeExpressionParser {
+class i extends n.AbstractTimeExpressionParser {
     primaryPrefix() {
         return "(?:(?:om)\\s*)?";
     }
@@ -14,4 +14,4 @@ class a extends n.AbstractTimeExpressionParser {
         return t[0].match(/^\s*\d{4}\s*$/) ? null : super.extractPrimaryTimeComponents(e, t);
     }
 }
-t.default = a;
+t.default = i;

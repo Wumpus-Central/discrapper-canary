@@ -1,32 +1,33 @@
 !(function (t) {
+    "use strict";
     var r,
         n = Object.prototype,
         i = n.hasOwnProperty,
-        o = "function" == typeof Symbol ? Symbol : {},
-        a = o.iterator || "@@iterator",
-        s = o.asyncIterator || "@@asyncIterator",
-        l = o.toStringTag || "@@toStringTag",
+        a = "function" == typeof Symbol ? Symbol : {},
+        o = a.iterator || "@@iterator",
+        s = a.asyncIterator || "@@asyncIterator",
+        l = a.toStringTag || "@@toStringTag",
         u = t.regeneratorRuntime;
     if (u) {
         e.exports = u;
         return;
     }
     function c(e, t, n, i) {
-        var o,
-            a,
+        var a,
+            o,
             s,
             l,
-            u = Object.create((t && t.prototype instanceof v ? t : v).prototype);
+            u = Object.create((t && t.prototype instanceof g ? t : g).prototype);
         return (
-            (o = e),
-            (a = n),
-            (s = new T(i || [])),
-            (l = d),
+            (a = e),
+            (o = n),
+            (s = new P(i || [])),
+            (l = f),
             (u._invoke = function (e, t) {
                 if (l === p) throw Error("Generator is already running");
                 if (l === h) {
                     if ("throw" === e) throw t;
-                    return P();
+                    return k();
                 }
                 for (s.method = e, s.arg = t; ;) {
                     var n = s.delegate;
@@ -45,18 +46,18 @@
                                 }
                                 return m;
                             }
-                            var o = f(i, t.iterator, n.arg);
-                            if ("throw" === o.type)
-                                return ((n.method = "throw"), (n.arg = o.arg), (n.delegate = null), m);
-                            var a = o.arg;
-                            return a
-                                ? a.done
-                                    ? ((n[t.resultName] = a.value),
+                            var a = d(i, t.iterator, n.arg);
+                            if ("throw" === a.type)
+                                return ((n.method = "throw"), (n.arg = a.arg), (n.delegate = null), m);
+                            var o = a.arg;
+                            return o
+                                ? o.done
+                                    ? ((n[t.resultName] = o.value),
                                       (n.next = t.nextLoc),
                                       "return" !== n.method && ((n.method = "next"), (n.arg = r)),
                                       (n.delegate = null),
                                       m)
-                                    : a
+                                    : o
                                 : ((n.method = "throw"),
                                   (n.arg = TypeError("iterator result is not an object")),
                                   (n.delegate = null),
@@ -69,11 +70,11 @@
                     }
                     if ("next" === s.method) s.sent = s._sent = s.arg;
                     else if ("throw" === s.method) {
-                        if (l === d) throw ((l = h), s.arg);
+                        if (l === f) throw ((l = h), s.arg);
                         s.dispatchException(s.arg);
                     } else "return" === s.method && s.abrupt("return", s.arg);
                     l = p;
-                    var u = f(o, a, s);
+                    var u = d(a, o, s);
                     if ("normal" === u.type) {
                         if (((l = s.done ? h : "suspendedYield"), u.arg === m)) continue;
                         return { value: u.arg, done: s.done };
@@ -84,7 +85,7 @@
             u
         );
     }
-    function f(e, t, r) {
+    function d(e, t, r) {
         try {
             return { type: "normal", arg: e.call(t, r) };
         } catch (e) {
@@ -92,133 +93,133 @@
         }
     }
     (u = t.regeneratorRuntime = e.exports).wrap = c;
-    var d = "suspendedStart",
+    var f = "suspendedStart",
         p = "executing",
         h = "completed",
         m = {};
-    function v() {}
     function g() {}
     function y() {}
+    function v() {}
     var b = {};
-    b[a] = function () {
+    b[o] = function () {
         return this;
     };
     var w = Object.getPrototypeOf,
         _ = w && w(w(M([])));
-    _ && _ !== n && i.call(_, a) && (b = _);
-    var S = (y.prototype = v.prototype = Object.create(b));
-    function E(e) {
+    _ && _ !== n && i.call(_, o) && (b = _);
+    var E = (v.prototype = g.prototype = Object.create(b));
+    function x(e) {
         ["next", "throw", "return"].forEach(function (t) {
             e[t] = function (e) {
                 return this._invoke(t, e);
             };
         });
     }
-    function x(e) {
+    function C(e) {
         var t;
         this._invoke = function (r, n) {
-            function o() {
-                return new Promise(function (t, o) {
-                    !(function t(r, n, o, a) {
-                        var s = f(e[r], e, n);
-                        if ("throw" === s.type) a(s.arg);
+            function a() {
+                return new Promise(function (t, a) {
+                    !(function t(r, n, a, o) {
+                        var s = d(e[r], e, n);
+                        if ("throw" === s.type) o(s.arg);
                         else {
                             var l = s.arg,
                                 u = l.value;
                             return u && "object" == typeof u && i.call(u, "__await")
                                 ? Promise.resolve(u.__await).then(
                                       function (e) {
-                                          t("next", e, o, a);
+                                          t("next", e, a, o);
                                       },
                                       function (e) {
-                                          t("throw", e, o, a);
+                                          t("throw", e, a, o);
                                       },
                                   )
                                 : Promise.resolve(u).then(
                                       function (e) {
-                                          ((l.value = e), o(l));
+                                          ((l.value = e), a(l));
                                       },
                                       function (e) {
-                                          return t("throw", e, o, a);
+                                          return t("throw", e, a, o);
                                       },
                                   );
                         }
-                    })(r, n, t, o);
+                    })(r, n, t, a);
                 });
             }
-            return (t = t ? t.then(o, o) : o());
+            return (t = t ? t.then(a, a) : a());
         };
     }
-    function C(e) {
+    function T(e) {
         var t = { tryLoc: e[0] };
         (1 in e && (t.catchLoc = e[1]),
             2 in e && ((t.finallyLoc = e[2]), (t.afterLoc = e[3])),
             this.tryEntries.push(t));
     }
-    function k(e) {
+    function S(e) {
         var t = e.completion || {};
         ((t.type = "normal"), delete t.arg, (e.completion = t));
     }
-    function T(e) {
-        ((this.tryEntries = [{ tryLoc: "root" }]), e.forEach(C, this), this.reset(!0));
+    function P(e) {
+        ((this.tryEntries = [{ tryLoc: "root" }]), e.forEach(T, this), this.reset(!0));
     }
     function M(e) {
         if (e) {
-            var t = e[a];
+            var t = e[o];
             if (t) return t.call(e);
             if ("function" == typeof e.next) return e;
             if (!isNaN(e.length)) {
                 var n = -1,
-                    o = function t() {
+                    a = function t() {
                         for (; ++n < e.length;) if (i.call(e, n)) return ((t.value = e[n]), (t.done = !1), t);
                         return ((t.value = r), (t.done = !0), t);
                     };
-                return (o.next = o);
+                return (a.next = a);
             }
         }
-        return { next: P };
+        return { next: k };
     }
-    function P() {
+    function k() {
         return { value: r, done: !0 };
     }
-    ((g.prototype = S.constructor = y),
-        (y.constructor = g),
-        (y[l] = g.displayName = "GeneratorFunction"),
+    ((y.prototype = E.constructor = v),
+        (v.constructor = y),
+        (v[l] = y.displayName = "GeneratorFunction"),
         (u.isGeneratorFunction = function (e) {
             var t = "function" == typeof e && e.constructor;
-            return !!t && (t === g || "GeneratorFunction" === (t.displayName || t.name));
+            return !!t && (t === y || "GeneratorFunction" === (t.displayName || t.name));
         }),
         (u.mark = function (e) {
             return (
                 Object.setPrototypeOf
-                    ? Object.setPrototypeOf(e, y)
-                    : ((e.__proto__ = y), l in e || (e[l] = "GeneratorFunction")),
-                (e.prototype = Object.create(S)),
+                    ? Object.setPrototypeOf(e, v)
+                    : ((e.__proto__ = v), l in e || (e[l] = "GeneratorFunction")),
+                (e.prototype = Object.create(E)),
                 e
             );
         }),
         (u.awrap = function (e) {
             return { __await: e };
         }),
-        E(x.prototype),
-        (x.prototype[s] = function () {
+        x(C.prototype),
+        (C.prototype[s] = function () {
             return this;
         }),
-        (u.AsyncIterator = x),
+        (u.AsyncIterator = C),
         (u.async = function (e, t, r, n) {
-            var i = new x(c(e, t, r, n));
+            var i = new C(c(e, t, r, n));
             return u.isGeneratorFunction(t)
                 ? i
                 : i.next().then(function (e) {
                       return e.done ? e.value : i.next();
                   });
         }),
-        E(S),
-        (S[l] = "Generator"),
-        (S[a] = function () {
+        x(E),
+        (E[l] = "Generator"),
+        (E[o] = function () {
             return this;
         }),
-        (S.toString = function () {
+        (E.toString = function () {
             return "[object Generator]";
         }),
         (u.keys = function (e) {
@@ -236,8 +237,8 @@
             );
         }),
         (u.values = M),
-        (T.prototype = {
-            constructor: T,
+        (P.prototype = {
+            constructor: P,
             reset: function (e) {
                 if (
                     ((this.prev = 0),
@@ -247,7 +248,7 @@
                     (this.delegate = null),
                     (this.method = "next"),
                     (this.arg = r),
-                    this.tryEntries.forEach(k),
+                    this.tryEntries.forEach(S),
                     !e)
                 )
                     for (var t in this) "t" === t.charAt(0) && i.call(this, t) && !isNaN(+t.slice(1)) && (this[t] = r);
@@ -266,20 +267,20 @@
                         (s.type = "throw"), (s.arg = e), (t.next = n), i && ((t.method = "next"), (t.arg = r)), !!i
                     );
                 }
-                for (var o = this.tryEntries.length - 1; o >= 0; --o) {
-                    var a = this.tryEntries[o],
-                        s = a.completion;
-                    if ("root" === a.tryLoc) return n("end");
-                    if (a.tryLoc <= this.prev) {
-                        var l = i.call(a, "catchLoc"),
-                            u = i.call(a, "finallyLoc");
+                for (var a = this.tryEntries.length - 1; a >= 0; --a) {
+                    var o = this.tryEntries[a],
+                        s = o.completion;
+                    if ("root" === o.tryLoc) return n("end");
+                    if (o.tryLoc <= this.prev) {
+                        var l = i.call(o, "catchLoc"),
+                            u = i.call(o, "finallyLoc");
                         if (l && u) {
-                            if (this.prev < a.catchLoc) return n(a.catchLoc, !0);
-                            else if (this.prev < a.finallyLoc) return n(a.finallyLoc);
+                            if (this.prev < o.catchLoc) return n(o.catchLoc, !0);
+                            else if (this.prev < o.finallyLoc) return n(o.finallyLoc);
                         } else if (l) {
-                            if (this.prev < a.catchLoc) return n(a.catchLoc, !0);
+                            if (this.prev < o.catchLoc) return n(o.catchLoc, !0);
                         } else if (u) {
-                            if (this.prev < a.finallyLoc) return n(a.finallyLoc);
+                            if (this.prev < o.finallyLoc) return n(o.finallyLoc);
                         } else throw Error("try statement without catch or finally");
                     }
                 }
@@ -288,15 +289,15 @@
                 for (var r = this.tryEntries.length - 1; r >= 0; --r) {
                     var n = this.tryEntries[r];
                     if (n.tryLoc <= this.prev && i.call(n, "finallyLoc") && this.prev < n.finallyLoc) {
-                        var o = n;
+                        var a = n;
                         break;
                     }
                 }
-                o && ("break" === e || "continue" === e) && o.tryLoc <= t && t <= o.finallyLoc && (o = null);
-                var a = o ? o.completion : {};
-                return ((a.type = e), (a.arg = t), o)
-                    ? ((this.method = "next"), (this.next = o.finallyLoc), m)
-                    : this.complete(a);
+                a && ("break" === e || "continue" === e) && a.tryLoc <= t && t <= a.finallyLoc && (a = null);
+                var o = a ? a.completion : {};
+                return ((o.type = e), (o.arg = t), a)
+                    ? ((this.method = "next"), (this.next = a.finallyLoc), m)
+                    : this.complete(o);
             },
             complete: function (e, t) {
                 if ("throw" === e.type) throw e.arg;
@@ -312,7 +313,7 @@
             finish: function (e) {
                 for (var t = this.tryEntries.length - 1; t >= 0; --t) {
                     var r = this.tryEntries[t];
-                    if (r.finallyLoc === e) return (this.complete(r.completion, r.afterLoc), k(r), m);
+                    if (r.finallyLoc === e) return (this.complete(r.completion, r.afterLoc), S(r), m);
                 }
             },
             catch: function (e) {
@@ -322,7 +323,7 @@
                         var n = r.completion;
                         if ("throw" === n.type) {
                             var i = n.arg;
-                            k(r);
+                            S(r);
                         }
                         return i;
                     }

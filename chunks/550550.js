@@ -6,21 +6,21 @@ var n =
 (Object.defineProperty(t, "__esModule", { value: !0 }),
     (t.includeCommonConfiguration = function (e, t = !1) {
         return (
-            e.parsers.unshift(new l.default()),
-            e.refiners.unshift(new d.default()),
-            e.refiners.unshift(new i.default()),
-            e.refiners.unshift(new s.default()),
-            e.refiners.push(new a.default()),
-            e.refiners.push(new s.default()),
+            e.parsers.unshift(new u.default()),
+            e.refiners.unshift(new c.default()),
+            e.refiners.unshift(new a.default()),
+            e.refiners.unshift(new o.default()),
+            e.refiners.push(new i.default()),
             e.refiners.push(new o.default()),
-            e.refiners.push(new u.default(t)),
+            e.refiners.push(new s.default()),
+            e.refiners.push(new l.default(t)),
             e
         );
     }));
-let a = n(r(833418)),
-    i = n(r(888234)),
-    s = n(r(913912)),
-    o = n(r(535550)),
-    u = n(r(939214)),
-    l = n(r(886217)),
-    d = n(r(6310));
+let i = n(r(833418)),
+    a = n(r(888234)),
+    o = n(r(913912)),
+    s = n(r(535550)),
+    l = n(r(939214)),
+    u = n(r(886217)),
+    c = n(r(6310));

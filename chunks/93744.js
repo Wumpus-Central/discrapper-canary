@@ -5,8 +5,8 @@ var n = r(582128),
             : function (e, t) {
                   return (e === t && (0 !== e || 1 / e == 1 / t)) || (e != e && t != t);
               },
-    o = n.useState,
-    a = n.useEffect,
+    a = n.useState,
+    o = n.useEffect,
     s = n.useLayoutEffect,
     l = n.useDebugValue;
 function u(e) {
@@ -26,7 +26,7 @@ var c =
           }
         : function (e, t) {
               var r = t(),
-                  n = o({ inst: { value: r, getSnapshot: t } }),
+                  n = a({ inst: { value: r, getSnapshot: t } }),
                   i = n[0].inst,
                   c = n[1];
               return (
@@ -36,7 +36,7 @@ var c =
                       },
                       [e, r, t],
                   ),
-                  a(
+                  o(
                       function () {
                           return (
                               u(i) && c({ inst: i }),

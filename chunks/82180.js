@@ -1,6 +1,6 @@
 let n;
 var i = r(679314);
-let o =
+let a =
     ((n = new DataView(new ArrayBuffer(8))),
     void 0 !== globalThis.BigInt &&
     "function" == typeof n.getBigInt64 &&
@@ -16,7 +16,7 @@ let o =
               V: n,
           }
         : void 0);
-function a(e) {
+function o(e) {
     if (!e)
         throw Error(
             "BigInt unavailable, see https://github.com/timostamm/protobuf-ts/blob/v1.0.8/MANUAL.md#bigint-support",
@@ -38,20 +38,20 @@ class l {
 }
 class u extends l {
     static from(e) {
-        if (o)
+        if (a)
             switch (typeof e) {
                 case "string":
                     if ("0" == e) return this.ZERO;
                     if ("" == e) throw Error("string is no integer");
-                    e = o.C(e);
+                    e = a.C(e);
                 case "number":
                     if (0 === e) return this.ZERO;
-                    e = o.C(e);
+                    e = a.C(e);
                 case "bigint":
                     if (!e) return this.ZERO;
-                    if (e < o.UMIN) throw Error("signed value for ulong");
-                    if (e > o.UMAX) throw Error("ulong too large");
-                    return (o.V.setBigUint64(0, e, !0), new u(o.V.getInt32(0, !0), o.V.getInt32(4, !0)));
+                    if (e < a.UMIN) throw Error("signed value for ulong");
+                    if (e > a.UMAX) throw Error("ulong too large");
+                    return (a.V.setBigUint64(0, e, !0), new u(a.V.getInt32(0, !0), a.V.getInt32(4, !0)));
             }
         else
             switch (typeof e) {
@@ -70,29 +70,29 @@ class u extends l {
         throw Error("unknown value " + typeof e);
     }
     toString() {
-        return o ? this.toBigInt().toString() : (0, i.oJ)(this.lo, this.hi);
+        return a ? this.toBigInt().toString() : (0, i.oJ)(this.lo, this.hi);
     }
     toBigInt() {
-        return (a(o), o.V.setInt32(0, this.lo, !0), o.V.setInt32(4, this.hi, !0), o.V.getBigUint64(0, !0));
+        return (o(a), a.V.setInt32(0, this.lo, !0), a.V.setInt32(4, this.hi, !0), a.V.getBigUint64(0, !0));
     }
 }
 u.ZERO = new u(0, 0);
 class c extends l {
     static from(e) {
-        if (o)
+        if (a)
             switch (typeof e) {
                 case "string":
                     if ("0" == e) return this.ZERO;
                     if ("" == e) throw Error("string is no integer");
-                    e = o.C(e);
+                    e = a.C(e);
                 case "number":
                     if (0 === e) return this.ZERO;
-                    e = o.C(e);
+                    e = a.C(e);
                 case "bigint":
                     if (!e) return this.ZERO;
-                    if (e < o.MIN) throw Error("ulong too small");
-                    if (e > o.MAX) throw Error("ulong too large");
-                    return (o.V.setBigInt64(0, e, !0), new c(o.V.getInt32(0, !0), o.V.getInt32(4, !0)));
+                    if (e < a.MIN) throw Error("ulong too small");
+                    if (e > a.MAX) throw Error("ulong too large");
+                    return (a.V.setBigInt64(0, e, !0), new c(a.V.getInt32(0, !0), a.V.getInt32(4, !0)));
             }
         else
             switch (typeof e) {
@@ -100,8 +100,8 @@ class c extends l {
                     if ("0" == e) return this.ZERO;
                     if (((e = e.trim()), !s.test(e))) throw Error("string is no integer");
                     let [t, r, n] = (0, i.Jg)(e),
-                        a = new c(r, n);
-                    return t ? a.negate() : a;
+                        o = new c(r, n);
+                    return t ? o.negate() : o;
                 case "number":
                     if (0 == e) return this.ZERO;
                     if (!Number.isSafeInteger(e)) throw Error("number is no integer");
@@ -118,7 +118,7 @@ class c extends l {
         return (t ? (t = ~t + 1) : (e += 1), new c(t, e));
     }
     toString() {
-        if (o) return this.toBigInt().toString();
+        if (a) return this.toBigInt().toString();
         if (this.isNegative()) {
             let e = this.negate();
             return "-" + (0, i.oJ)(e.lo, e.hi);
@@ -126,7 +126,7 @@ class c extends l {
         return (0, i.oJ)(this.lo, this.hi);
     }
     toBigInt() {
-        return (a(o), o.V.setInt32(0, this.lo, !0), o.V.setInt32(4, this.hi, !0), o.V.getBigInt64(0, !0));
+        return (o(a), a.V.setInt32(0, this.lo, !0), a.V.setInt32(4, this.hi, !0), a.V.getBigInt64(0, !0));
     }
 }
 ((c.ZERO = new c(0, 0)), r.d(t, {}, { e: u, h: c }));

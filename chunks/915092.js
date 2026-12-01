@@ -28,14 +28,14 @@ var i,
     S = n(205184),
     k = n(928550),
     R = n(689168),
-    L = n(403362),
-    M = n(456060),
+    M = n(403362),
+    L = n(456060),
     P = n(723702),
-    D = n(628289),
-    O = n(206589),
-    U = n(125017);
+    O = n(628289),
+    D = n(206589),
+    G = n(125017);
 n(938796);
-var G = n(665260),
+var U = n(665260),
     w = n(574381),
     B = n(134861),
     H = n(528767),
@@ -139,7 +139,7 @@ function en(e) {
                                 return null;
                         }
                     })
-                    .filter(L.Vq),
+                    .filter(M.Vq),
             [r],
         );
     if (!(null != n || a.length > 0)) return null;
@@ -207,14 +207,14 @@ function el(e) {
             onView: x,
             presenceActivity: I,
             currentUserPresenceActivity: y,
-            hideParty: L,
+            hideParty: M,
             hideBanner: X = !1,
             partyStatusElement: q,
             analyticsLocations: $,
             canPromptAuth: el,
             startAuthorization: es,
         } = e,
-        er = (0, D.v)(t),
+        er = (0, O.v)(t),
         ea = (0, S.s)(n.id),
         eo = s.useMemo(
             () =>
@@ -235,7 +235,7 @@ function el(e) {
                     className: et.dS,
                     color: "none",
                     lineClamp: 2,
-                    children: [er ? (0, M.YC)(t, i, r, c, !1) : (0, l.jsx)(ei, { activity: I }), er ? null : eo],
+                    children: [er ? (0, L.YC)(t, i, r, c, !1) : (0, l.jsx)(ei, { activity: I }), er ? null : eo],
                 }),
             [er, t, i, r, c, I, eo],
         ),
@@ -246,8 +246,8 @@ function el(e) {
                 : (0, l.jsx)(f.E, { variant: "body-xs/normal", color: "none", lineClamp: 1, children: e });
         }, [I?.details]),
         eu = s.useMemo(
-            () => (0, l.jsxs)("div", { className: et.pq, children: [ec, ed, L || er ? null : q] }),
-            [ed, L, er, q, ec],
+            () => (0, l.jsxs)("div", { className: et.pq, children: [ec, ed, M || er ? null : q] }),
+            [ed, M, er, q, ec],
         ),
         em = !!(0, k.au)(n.id),
         eh = (0, T.VS)(n),
@@ -263,15 +263,15 @@ function el(e) {
                 isGameLaunchable: d,
             } = e;
             if (l.author.id === i || !(0, K.A)(t, l, s.id)) return { canJoin: !1, remoteJoinPlatform: null };
-            let c = (0, U._)(t);
-            if (!(0, z.A)(c) || (0, W.U)(c) || (0, O.w)(n, t) || (0, D.v)(l))
+            let c = (0, G._)(t);
+            if (!(0, z.A)(c) || (0, W.U)(c) || (0, D.w)(n, t) || (0, O.v)(l))
                 return { canJoin: !1, remoteJoinPlatform: null };
             if (r && a) return { canJoin: !0, remoteJoinPlatform: null };
             if (l.activity?.type === F.xL.JOIN && null != t) {
                 let e = (function (e) {
                     if (null == e) return null;
                     let t = e.application_id;
-                    if (null == t || !(0, G.Lt)(e.flags ?? 0, F.jUm.SUPPORTS_REMOTE_ACTIVITY_ACTION_JOIN)) return null;
+                    if (null == t || !(0, U.Lt)(e.flags ?? 0, F.jUm.SUPPORTS_REMOTE_ACTIVITY_ACTION_JOIN)) return null;
                     let n = H.A.getRemoteApplicationActivity(t);
                     return null == n ||
                         (0, V.e)(n) ||
@@ -282,7 +282,7 @@ function el(e) {
                                     return (0, w.m0)() ? t === o.y.ANDROID : !!(0, w.un)() && t === o.y.IOS;
                                 })(n)))
                         ? null
-                        : (0, G.Lt)(n.flags ?? 0, F.jUm.SUPPORTS_REMOTE_ACTIVITY_ACTION_JOIN)
+                        : (0, U.Lt)(n.flags ?? 0, F.jUm.SUPPORTS_REMOTE_ACTIVITY_ACTION_JOIN)
                           ? (n.platform ?? null)
                           : null;
                 })(t);
@@ -307,7 +307,7 @@ function el(e) {
             !(0, K.A)(I, t, n.id) ||
             !(0, Y.A)(I, F.jUm.SYNC) ||
             !P.isPlatformEmbedded ||
-            (0, O.w)(y, I)
+            (0, D.w)(y, I)
         ),
         ex = (function (e, t, n, i) {
             if (
@@ -317,10 +317,10 @@ function el(e) {
                 !(0, Y.A)(e, F.jUm.JOIN)
             )
                 return !1;
-            let l = (0, U._)(e);
+            let l = (0, G._)(e);
             return !(!(0, z.A)(l) || (0, W.U)(l));
         })(I, t, n, c),
-        ef = (0, O.w)(y, I),
+        ef = (0, D.w)(y, I),
         eI = null != I && (0, Y.A)(I, F.jUm.SUPPORTS_REMOTE_ACTIVITY_ACTION_JOIN),
         eE = (0, u.bG)(
             [R.A],

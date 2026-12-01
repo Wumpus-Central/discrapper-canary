@@ -1,8 +1,8 @@
 let n;
-r.d(t, { Tw: () => f, Bi: () => c, X1: () => d });
+r.d(t, { Tw: () => d, Bi: () => c, X1: () => f });
 var i = r(811390),
-    o = r(922446),
-    a = r(582128);
+    a = r(922446),
+    o = r(582128);
 let s = !!("u" > typeof window && window.document && window.document.createElement),
     l = new Map();
 "u" > typeof FinalizationRegistry &&
@@ -11,23 +11,23 @@ let s = !!("u" > typeof window && window.document && window.document.createEleme
     }));
 let u = new WeakMap();
 function c(e) {
-    let [t, r] = (0, a.useState)(e),
-        c = (0, a.useRef)(null),
-        f = (0, o.Cc)(t),
-        d = (0, a.useRef)(null),
-        p = u.get(d);
-    if ((n && p !== f && (null != p && n.unregister(d), n.register(d, f, d), u.set(d, f)), s)) {
-        let e = l.get(f);
-        e && !e.includes(c) ? e.push(c) : l.set(f, [c]);
+    let [t, r] = (0, o.useState)(e),
+        c = (0, o.useRef)(null),
+        d = (0, a.Cc)(t),
+        f = (0, o.useRef)(null),
+        p = u.get(f);
+    if ((n && p !== d && (null != p && n.unregister(f), n.register(f, d, f), u.set(f, d)), s)) {
+        let e = l.get(d);
+        e && !e.includes(c) ? e.push(c) : l.set(d, [c]);
     }
     return (
         (0, i.N)(
             () => () => {
-                (n && (n.unregister(d), u.delete(d)), l.delete(f));
+                (n && (n.unregister(f), u.delete(f)), l.delete(d));
             },
-            [f],
+            [d],
         ),
-        (0, a.useEffect)(() => {
+        (0, o.useEffect)(() => {
             let e = c.current;
             return (
                 e && r(e),
@@ -36,51 +36,51 @@ function c(e) {
                 }
             );
         }),
-        f
+        d
     );
 }
-function f(e, t) {
+function d(e, t) {
     if (e === t) return e;
     let r = l.get(e);
     if (r) return (r.forEach((e) => (e.current = t)), t);
     let n = l.get(t);
     return n ? (n.forEach((t) => (t.current = e)), e) : t;
 }
-function d() {
+function f() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : [],
         t = c(),
         [r, n] = (function (e) {
-            let [t, r] = (0, a.useState)(e),
-                n = (0, a.useRef)(t),
-                o = (0, a.useRef)(null),
-                s = (0, a.useRef)(() => {
-                    if (!o.current) return;
-                    let e = o.current.next();
+            let [t, r] = (0, o.useState)(e),
+                n = (0, o.useRef)(t),
+                a = (0, o.useRef)(null),
+                s = (0, o.useRef)(() => {
+                    if (!a.current) return;
+                    let e = a.current.next();
                     if (e.done) {
-                        o.current = null;
+                        a.current = null;
                         return;
                     }
                     n.current === e.value ? s.current() : r(e.value);
                 });
             return (
                 (0, i.N)(() => {
-                    ((n.current = t), o.current && s.current());
+                    ((n.current = t), a.current && s.current());
                 }),
                 [
                     t,
-                    (0, a.useCallback)(
+                    (0, o.useCallback)(
                         (e) => {
-                            ((o.current = e(n.current)), s.current());
+                            ((a.current = e(n.current)), s.current());
                         },
                         [s],
                     ),
                 ]
             );
         })(t),
-        o = (0, a.useCallback)(() => {
+        a = (0, o.useCallback)(() => {
             n(function* () {
                 (yield t, yield document.getElementById(t) ? t : void 0);
             });
         }, [t, n]);
-    return ((0, i.N)(o, [t, o, ...e]), r);
+    return ((0, i.N)(a, [t, a, ...e]), r);
 }

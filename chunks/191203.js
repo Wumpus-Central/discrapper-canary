@@ -1,8 +1,8 @@
 var n = r(72290);
 let i = r(159093),
-    o = r(17101),
-    a = o.isObject,
-    s = o.hasOwn;
+    a = r(17101),
+    o = a.isObject,
+    s = a.hasOwn;
 function l() {}
 ((e.exports = l),
     (l.prototype.clearTimeout = function () {
@@ -136,7 +136,7 @@ let u = new Set([
     }),
     (l.prototype.getHeader = l.prototype.get),
     (l.prototype.set = function (e, t) {
-        if (a(e)) {
+        if (o(e)) {
             for (let t in e) s(e, t) && this.set(t, e[t]);
             return this;
         }
@@ -151,7 +151,7 @@ let u = new Set([
             throw Error(
                 ".field() can't be used if .send() is used. Please use only .send() or only .field() & .attach()",
             );
-        if (a(e)) {
+        if (o(e)) {
             for (let t in e) s(e, t) && this.field(t, e[t]);
             return this;
         }
@@ -202,7 +202,7 @@ let u = new Set([
         return { method: this.method, url: this.url, data: this._data, headers: this._header };
     }),
     (l.prototype.send = function (e) {
-        let t = a(e),
+        let t = o(e),
             r = this._header["content-type"];
         if (this._formData)
             throw Error(
@@ -210,7 +210,7 @@ let u = new Set([
             );
         if (t && !this._data) Array.isArray(e) ? (this._data = []) : this._isHost(e) || (this._data = {});
         else if (e && this._data && this._isHost(this._data)) throw Error("Can't merge these send calls");
-        if (t && a(this._data))
+        if (t && o(this._data))
             for (let t in e) {
                 if ("bigint" == typeof e[t] && !e[t].toJSON) throw Error("Cannot serialize BigInt value to json");
                 s(e, t) && (this._data[t] = e[t]);

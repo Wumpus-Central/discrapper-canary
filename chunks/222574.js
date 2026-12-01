@@ -14,8 +14,8 @@ var n = (function () {
     })(),
     i = r(150433);
 r(498121);
-var o = r(151979),
-    a = r(934580),
+var a = r(151979),
+    o = r(934580),
     s = r(284009),
     l = r(735556);
 function u(e, t) {
@@ -69,10 +69,10 @@ e.exports = (function (e) {
                         (this._lastTime = Date.now()),
                         i instanceof t)
                     ) {
-                        var o = i.getInternalState();
-                        ((this._lastPosition = o.lastPosition),
-                            (this._lastVelocity = o.lastVelocity),
-                            (this._lastTime = o.lastTime));
+                        var a = i.getInternalState();
+                        ((this._lastPosition = a.lastPosition),
+                            (this._lastVelocity = a.lastVelocity),
+                            (this._lastTime = a.lastTime));
                     }
                     (void 0 !== this._initialVelocity &&
                         null !== this._initialVelocity &&
@@ -99,22 +99,22 @@ e.exports = (function (e) {
                         n = this._lastVelocity,
                         i = Date.now();
                     i > this._lastTime + 64 && (i = this._lastTime + 64);
-                    for (var a = Math.floor((i - this._lastTime) / 1), s = 0; s < a; ++s) {
+                    for (var o = Math.floor((i - this._lastTime) / 1), s = 0; s < o; ++s) {
                         var l = t,
                             u = this._tension * (this._toValue - r) - this._friction * n,
                             r = e + (0.001 * l) / 2,
                             n = t + (0.001 * u) / 2,
                             c = n,
-                            f = this._tension * (this._toValue - r) - this._friction * n;
+                            d = this._tension * (this._toValue - r) - this._friction * n;
                         r = e + (0.001 * c) / 2;
-                        var d = (n = t + (0.001 * f) / 2),
+                        var f = (n = t + (0.001 * d) / 2),
                             p = this._tension * (this._toValue - r) - this._friction * n;
-                        r = e + (0.001 * d) / 2;
+                        r = e + (0.001 * f) / 2;
                         var h = (n = t + (0.001 * p) / 2),
                             m = this._tension * (this._toValue - r) - this._friction * n;
-                        ((r = e + (0.001 * d) / 2), (n = t + (0.001 * p) / 2));
-                        var v = (u + 2 * (f + p) + m) / 6;
-                        ((e += ((l + 2 * (c + d) + h) / 6) * 0.001), (t += 0.001 * v));
+                        ((r = e + (0.001 * f) / 2), (n = t + (0.001 * p) / 2));
+                        var g = (u + 2 * (d + p) + m) / 6;
+                        ((e += ((l + 2 * (c + f) + h) / 6) * 0.001), (t += 0.001 * g));
                     }
                     if (
                         ((this._lastTime = i),
@@ -123,29 +123,29 @@ e.exports = (function (e) {
                         this._onUpdate(e),
                         this.__active)
                     ) {
-                        var g = !1;
+                        var y = !1;
                         this._overshootClamping &&
                             0 !== this._tension &&
-                            (g = this._startPosition < this._toValue ? e > this._toValue : e < this._toValue);
-                        var y = Math.abs(t) <= this._restSpeedThreshold,
+                            (y = this._startPosition < this._toValue ? e > this._toValue : e < this._toValue);
+                        var v = Math.abs(t) <= this._restSpeedThreshold,
                             b = !0;
                         if (
                             (0 !== this._tension &&
                                 (b = Math.abs(this._toValue - e) <= this._restDisplacementThreshold),
-                            g || (y && b))
+                            y || (v && b))
                         ) {
                             (0 !== this._tension && this._onUpdate(this._toValue),
                                 this.__debouncedOnEnd({ finished: !0 }));
                             return;
                         }
-                        this._animationFrame = o.current(this.onUpdate.bind(this));
+                        this._animationFrame = a.current(this.onUpdate.bind(this));
                     }
                 },
             },
             {
                 key: "stop",
                 value: function () {
-                    ((this.__active = !1), a.current(this._animationFrame), this.__debouncedOnEnd({ finished: !1 }));
+                    ((this.__active = !1), o.current(this._animationFrame), this.__debouncedOnEnd({ finished: !1 }));
                 },
             },
         ]),

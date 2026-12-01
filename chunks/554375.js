@@ -9,22 +9,22 @@ var i = n(435558),
     u = n(724165),
     d = n(121681),
     m = n(7584),
-    f = n(956396),
-    E = n(635222),
+    E = n(956396),
+    f = n(635222),
     I = n(225123),
-    h = n(594061),
-    g = n(919638),
+    g = n(594061),
+    h = n(919638),
     A = n(403362),
     p = n(157559),
-    _ = n(652215),
-    N = n(355097),
+    N = n(652215),
+    _ = n(355097),
     C = n(792996);
-function y(e) {
-    if (g.A.totalUnavailableGuilds > 0 || !I.A.isConnected()) return e;
-    let t = e.map((e) => d.Ay.getCustomEmojiById(e) ?? f.A.getEmoji(e) ?? m.Ay.getByName(e)).filter(A.Vq);
-    return [...(0, E.A)(t).keys()];
+function j(e) {
+    if (h.A.totalUnavailableGuilds > 0 || !I.A.isConnected()) return e;
+    let t = e.map((e) => d.Ay.getCustomEmojiById(e) ?? E.A.getEmoji(e) ?? m.Ay.getByName(e)).filter(A.Vq);
+    return [...(0, f.A)(t).keys()];
 }
-function x(e) {
+function y(e) {
     return null == e ? null : (e.id ?? m.Ay.convertSurrogateToBase(e.surrogates)?.name ?? e.name);
 }
 n.d(
@@ -35,7 +35,7 @@ n.d(
             let { guildId: t, emojiId: n, name: i, roles: s } = e;
             try {
                 return await l.Bo.patch({
-                    url: _.Rsh.GUILD_EMOJI(t, n),
+                    url: N.Rsh.GUILD_EMOJI(t, n),
                     body: { name: i, roles: s },
                     oldFormErrors: !0,
                     rejectWithError: !0,
@@ -49,7 +49,7 @@ n.d(
             return (
                 o.h.dispatch({ type: "EMOJI_UPLOAD_START", guildId: t }),
                 l.Bo.post({
-                    url: _.Rsh.GUILD_EMOJIS(t),
+                    url: N.Rsh.GUILD_EMOJIS(t),
                     body: { image: n, name: i, roles: s },
                     headers: u.A.buildHeadersForMd5(a),
                     context: { client_event_source: r?.page },
@@ -62,56 +62,56 @@ n.d(
             );
         },
         Sw: function (e) {
-            let t = x(e);
+            let t = y(e);
             null != t &&
-                h.bW.updateAsync(
+                g.bW.updateAsync(
                     "favoriteEmojis",
                     (e) => {
-                        if (((e.emojis = y(e.emojis)), !e.emojis.includes(t))) return !1;
+                        if (((e.emojis = j(e.emojis)), !e.emojis.includes(t))) return !1;
                         e.emojis = e.emojis.filter((e) => t !== e);
                     },
-                    N.Sb.INFREQUENT_USER_ACTION,
+                    _.Sb.INFREQUENT_USER_ACTION,
                 );
         },
         Sx: function (e, t) {
-            let n = x(e),
-                i = x(t);
+            let n = y(e),
+                i = y(t);
             null != n &&
                 null != i &&
                 n !== i &&
-                h.bW.updateAsync(
+                g.bW.updateAsync(
                     "favoriteEmojis",
                     (e) => {
-                        e.emojis = y(e.emojis);
+                        e.emojis = j(e.emojis);
                         let t = e.emojis.indexOf(n),
                             s = e.emojis.indexOf(i);
                         if (-1 === t || -1 === s || t === s) return !1;
                         (e.emojis.splice(t, 1), e.emojis.splice(s, 0, n));
                     },
-                    N.Sb.INFREQUENT_USER_ACTION,
+                    _.Sb.INFREQUENT_USER_ACTION,
                 );
         },
         V4: function (e) {
-            let t = x(e);
+            let t = y(e);
             null != t &&
-                h.bW.updateAsync(
+                g.bW.updateAsync(
                     "favoriteEmojis",
                     (e) =>
-                        ((e.emojis = y(e.emojis)), s().size(e.emojis) >= 250)
+                        ((e.emojis = j(e.emojis)), s().size(e.emojis) >= 250)
                             ? (p.A.show({
                                   title: C.intl.string(C.t["+XYXtZ"]),
                                   body: C.intl.formatToPlainString(C.t.JaIyFi, { count: 250 }),
                               }),
                               !1)
                             : !e.emojis.includes(t) && void e.emojis.push(t),
-                    N.Sb.INFREQUENT_USER_ACTION,
+                    _.Sb.INFREQUENT_USER_ACTION,
                 );
         },
         ak: function (e, t, n) {
             return (
                 o.h.dispatch({ type: "EMOJI_DELETE", guildId: e, emojiId: t }),
                 l.Bo.del({
-                    url: _.Rsh.GUILD_EMOJI(e, t),
+                    url: N.Rsh.GUILD_EMOJI(e, t),
                     body: null != n ? { replaced_by: n } : void 0,
                     oldFormErrors: !0,
                     rejectWithError: (0, l.fT)(),
@@ -121,21 +121,21 @@ n.d(
             );
         },
         dK: function (e) {
-            h.wc.updateAsync(
+            g.wc.updateAsync(
                 "textAndImages",
                 (t) => {
                     ((t.diversitySurrogate = r.hU.create()), (t.diversitySurrogate.value = e));
                 },
-                N.Sb.FREQUENT_USER_ACTION,
+                _.Sb.FREQUENT_USER_ACTION,
             );
         },
         dZ: function (e) {
             (o.h.dispatch({ type: "EMOJI_FETCH", guildId: e }),
-                l.Bo.get({ url: _.Rsh.GUILD_EMOJIS(e), oldFormErrors: !0, rejectWithError: !0 }).then(
+                l.Bo.get({ url: N.Rsh.GUILD_EMOJIS(e), oldFormErrors: !0, rejectWithError: !0 }).then(
                     (t) => o.h.dispatch({ type: "EMOJI_FETCH_SUCCESS", guildId: e, emojis: t.body }),
                     () => o.h.dispatch({ type: "EMOJI_FETCH_FAILURE", guildId: e }),
                 ));
         },
-        oF: x,
+        oF: y,
     },
 );

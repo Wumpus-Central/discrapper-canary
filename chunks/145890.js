@@ -1,14 +1,14 @@
-i.d(
-    n,
+e.d(
+    i,
     {},
     {
         A: function (t) {
-            let { applicationId: n, gameOrganizationId: i } = t;
-            return `game-organization-invite:${n}:${i}`;
+            let { applicationId: i, gameOrganizationId: e } = t;
+            return `game-organization-invite:${i}:${e}`;
         },
         e: function (t) {
-            let { applicationId: n, id: i } = t;
-            return { applicationId: n, gameOrganizationId: i };
+            let { applicationId: i, id: e } = t;
+            return { applicationId: i, gameOrganizationId: e };
         },
     },
 );

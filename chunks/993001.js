@@ -1,25 +1,25 @@
-function t(r, n, i, o) {
-    var a = Object.defineProperty;
+function t(r, n, i, a) {
+    var o = Object.defineProperty;
     try {
-        a({}, "", {});
+        o({}, "", {});
     } catch (e) {
-        a = 0;
+        o = 0;
     }
     ((e.exports = t =
         function (e, r, n, i) {
-            function o(r, n) {
+            function a(r, n) {
                 t(e, r, function (e) {
                     return this._invoke(r, n, e);
                 });
             }
             r
-                ? a
-                    ? a(e, r, { value: n, enumerable: !i, configurable: !i, writable: !i })
+                ? o
+                    ? o(e, r, { value: n, enumerable: !i, configurable: !i, writable: !i })
                     : (e[r] = n)
-                : (o("next", 0), o("throw", 1), o("return", 2));
+                : (a("next", 0), a("throw", 1), a("return", 2));
         }),
         (e.exports.__esModule = !0),
         (e.exports.default = e.exports),
-        t(r, n, i, o));
+        t(r, n, i, a));
 }
 ((e.exports = t), (e.exports.__esModule = !0), (e.exports.default = e.exports));

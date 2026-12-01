@@ -10,14 +10,14 @@ var t = {
     },
     r = { name: !0, length: !0, prototype: !0, caller: !0, arguments: !0, arity: !0 },
     n = "function" == typeof Object.getOwnPropertySymbols;
-e.exports = function (e, i, o) {
+e.exports = function (e, i, a) {
     if ("string" != typeof i) {
-        var a = Object.getOwnPropertyNames(i);
-        n && (a = a.concat(Object.getOwnPropertySymbols(i)));
-        for (var s = 0; s < a.length; ++s)
-            if (!t[a[s]] && !r[a[s]] && (!o || !o[a[s]]))
+        var o = Object.getOwnPropertyNames(i);
+        n && (o = o.concat(Object.getOwnPropertySymbols(i)));
+        for (var s = 0; s < o.length; ++s)
+            if (!t[o[s]] && !r[o[s]] && (!a || !a[o[s]]))
                 try {
-                    e[a[s]] = i[a[s]];
+                    e[o[s]] = i[o[s]];
                 } catch (e) {}
     }
     return e;

@@ -110,9 +110,9 @@ n.d(
                     tenantProvidesPromotionalNoticeContainer: A,
                     legalContent: N,
                     invoiceTotalDueLabel: k = p.intl.string(h.default.R0cZsM),
-                    invoiceTotalDueValue: x,
-                    shouldShowGlobalNotices: O,
-                    showUpperNoticesAboveGlobalNotices: I,
+                    invoiceTotalDueValue: I,
+                    shouldShowGlobalNotices: x,
+                    showUpperNoticesAboveGlobalNotices: O,
                     footerInlineNoticeProps: v,
                     footerInlineNoticeContent: w,
                     headerBadgeConfig: j,
@@ -131,8 +131,8 @@ n.d(
                                       ? n
                                       : (0, l.jsx)(S, {
                                             upperInlineNoticeProps: t,
-                                            shouldShowGlobalNotices: O,
-                                            showUpperNoticesAboveGlobalNotices: I,
+                                            shouldShowGlobalNotices: x,
+                                            showUpperNoticesAboveGlobalNotices: O,
                                         }),
                                   o,
                                   null != o && null != a && (0, l.jsx)("div", { className: m.ls }),
@@ -146,7 +146,7 @@ n.d(
                           (0, l.jsxs)(u.bx, {
                               children: [
                                   (0, l.jsx)("div", { ref: F }),
-                                  null != k && null != x && (0, l.jsx)(C.Qf, { className: m.NR, label: k, value: x }),
+                                  null != k && null != I && (0, l.jsx)(C.Qf, { className: m.NR, label: k, value: I }),
                                   b,
                                   N,
                                   null != w ? w : (0, l.jsx)(y, { footerInlineNoticeProps: v }),

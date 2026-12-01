@@ -1,33 +1,33 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(273071),
-    a = r(798401),
-    i = r(167385),
-    s = r(855616),
-    o = RegExp(
-        `(?:(?:\\,|\\(|\\\u{FF08})\\s*)?(?:(este|esta|pasado|pr[o\xf3]ximo)\\s*)?(${(0, a.matchAnyPattern)(n.WEEKDAY_DICTIONARY)})(?:\\s*(?:\\,|\\)|\\\u{FF09}))?(?:\\s*(este|esta|pasado|pr[\xf3o]ximo)\\s*semana)?(?=\\W|\\d|$)`,
+    i = r(798401),
+    a = r(167385),
+    o = r(855616),
+    s = RegExp(
+        `(?:(?:\\,|\\(|\\\u{FF08})\\s*)?(?:(este|esta|pasado|pr[o\xf3]ximo)\\s*)?(${(0, i.matchAnyPattern)(n.WEEKDAY_DICTIONARY)})(?:\\s*(?:\\,|\\)|\\\u{FF09}))?(?:\\s*(este|esta|pasado|pr[\xf3o]ximo)\\s*semana)?(?=\\W|\\d|$)`,
         "i",
     );
-class u extends i.AbstractParserWithWordBoundaryChecking {
+class l extends a.AbstractParserWithWordBoundaryChecking {
     innerPattern() {
-        return o;
+        return s;
     }
     innerExtract(e, t) {
         let r = t[2].toLowerCase(),
-            a = n.WEEKDAY_DICTIONARY[r];
-        if (void 0 === a) return null;
-        let i = t[1],
-            o = t[3],
-            u = i || o || "";
-        u = u.toLowerCase();
-        let l = null;
+            i = n.WEEKDAY_DICTIONARY[r];
+        if (void 0 === i) return null;
+        let a = t[1],
+            s = t[3],
+            l = a || s || "";
+        l = l.toLowerCase();
+        let u = null;
         return (
-            "pasado" == u
-                ? (l = "this")
-                : "pr\xf3ximo" == u || "proximo" == u
-                  ? (l = "next")
-                  : "este" == u && (l = "this"),
-            (0, s.createParsingComponentsAtWeekday)(e.reference, a, l)
+            "pasado" == l
+                ? (u = "this")
+                : "pr\xf3ximo" == l || "proximo" == l
+                  ? (u = "next")
+                  : "este" == l && (u = "this"),
+            (0, o.createParsingComponentsAtWeekday)(e.reference, i, u)
         );
     }
 }
-t.default = u;
+t.default = l;

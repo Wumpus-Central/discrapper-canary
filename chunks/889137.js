@@ -1,51 +1,51 @@
 let n = Symbol.for("@ts-pattern/matcher"),
     i = Symbol.for("@ts-pattern/isVariadic"),
-    o = "@ts-pattern/anonymous-select-key",
-    a = (e) => !!(e && "object" == typeof e),
+    a = "@ts-pattern/anonymous-select-key",
+    o = (e) => !!(e && "object" == typeof e),
     s = (e) => e && !!e[n],
     l = (e, t, r) => {
         if (s(e)) {
-            let { matched: i, selections: o } = e[n]().match(t);
-            return (i && o && Object.keys(o).forEach((e) => r(e, o[e])), i);
+            let { matched: i, selections: a } = e[n]().match(t);
+            return (i && a && Object.keys(a).forEach((e) => r(e, a[e])), i);
         }
-        if (a(e)) {
-            if (!a(t)) return !1;
+        if (o(e)) {
+            if (!o(t)) return !1;
             if (Array.isArray(e)) {
                 if (!Array.isArray(t)) return !1;
                 let n = [],
-                    o = [],
-                    a = [];
+                    a = [],
+                    o = [];
                 for (let t of e.keys()) {
                     let r = e[t];
-                    s(r) && r[i] ? a.push(r) : a.length ? o.push(r) : n.push(r);
+                    s(r) && r[i] ? o.push(r) : o.length ? a.push(r) : n.push(r);
                 }
-                if (a.length) {
-                    if (a.length > 1)
+                if (o.length) {
+                    if (o.length > 1)
                         throw Error(
                             "Pattern error: Using `...P.array(...)` several times in a single pattern is not allowed.",
                         );
-                    if (t.length < n.length + o.length) return !1;
+                    if (t.length < n.length + a.length) return !1;
                     let e = t.slice(0, n.length),
-                        i = 0 === o.length ? [] : t.slice(-o.length),
-                        s = t.slice(n.length, 0 === o.length ? 1 / 0 : -o.length);
+                        i = 0 === a.length ? [] : t.slice(-a.length),
+                        s = t.slice(n.length, 0 === a.length ? 1 / 0 : -a.length);
                     return (
                         n.every((t, n) => l(t, e[n], r)) &&
-                        o.every((e, t) => l(e, i[t], r)) &&
-                        (0 === a.length || l(a[0], s, r))
+                        a.every((e, t) => l(e, i[t], r)) &&
+                        (0 === o.length || l(o[0], s, r))
                     );
                 }
                 return e.length === t.length && e.every((e, n) => l(e, t[n], r));
             }
             return Object.keys(e).every((i) => {
-                let o = e[i];
-                return (i in t || (s(o) && "optional" === o[n]().matcherType)) && l(o, t[i], r);
+                let a = e[i];
+                return (i in t || (s(a) && "optional" === a[n]().matcherType)) && l(a, t[i], r);
             });
         }
         return Object.is(t, e);
     },
     u = (e) => {
         var t, r, i;
-        return a(e)
+        return o(e)
             ? s(e)
                 ? null != (t = null == (r = (i = e[n]()).getSelectionKeys) ? void 0 : r.call(i))
                     ? t
@@ -56,16 +56,16 @@ let n = Symbol.for("@ts-pattern/matcher"),
             : [];
     },
     c = (e, t) => e.reduce((e, r) => e.concat(t(r)), []);
-function f(e) {
+function d(e) {
     return Object.assign(e, {
-        optional: () => d(e),
+        optional: () => f(e),
         and: (t) => p(e, t),
         or: (t) => h(e, t),
-        select: (t) => (void 0 === t ? v(e) : v(t, e)),
+        select: (t) => (void 0 === t ? g(e) : g(t, e)),
     });
 }
-function d(e) {
-    return f({
+function f(e) {
+    return d({
         [n]: () => ({
             match: (t) => {
                 let r = {},
@@ -82,7 +82,7 @@ function d(e) {
     });
 }
 function p(...e) {
-    return f({
+    return d({
         [n]: () => ({
             match: (t) => {
                 let r = {},
@@ -97,7 +97,7 @@ function p(...e) {
     });
 }
 function h(...e) {
-    return f({
+    return d({
         [n]: () => ({
             match: (t) => {
                 let r = {},
@@ -114,13 +114,13 @@ function h(...e) {
 function m(e) {
     return { [n]: () => ({ match: (t) => ({ matched: !!e(t) }) }) };
 }
-function v(...e) {
+function g(...e) {
     let t = "string" == typeof e[0] ? e[0] : void 0,
         r = 2 === e.length ? e[1] : "string" == typeof e[0] ? void 0 : e[0];
-    return f({
+    return d({
         [n]: () => ({
             match: (e) => {
-                let n = { [null != t ? t : o]: e };
+                let n = { [null != t ? t : a]: e };
                 return {
                     matched:
                         void 0 === r ||
@@ -130,127 +130,127 @@ function v(...e) {
                     selections: n,
                 };
             },
-            getSelectionKeys: () => [null != t ? t : o].concat(void 0 === r ? [] : u(r)),
+            getSelectionKeys: () => [null != t ? t : a].concat(void 0 === r ? [] : u(r)),
         }),
     });
 }
-function g(e) {
+function y(e) {
     return "number" == typeof e;
 }
-function y(e) {
+function v(e) {
     return "string" == typeof e;
 }
 function b(e) {
     return "bigint" == typeof e;
 }
-let w = f(
+let w = d(
         m(function (e) {
             return !0;
         }),
     ),
     _ = (e) =>
-        Object.assign(f(e), {
+        Object.assign(d(e), {
             startsWith: (t) =>
                 _(
                     p(
                         e,
-                        m((e) => y(e) && e.startsWith(t)),
+                        m((e) => v(e) && e.startsWith(t)),
                     ),
                 ),
             endsWith: (t) =>
                 _(
                     p(
                         e,
-                        m((e) => y(e) && e.endsWith(t)),
+                        m((e) => v(e) && e.endsWith(t)),
                     ),
                 ),
             minLength: (t) =>
                 _(
                     p(
                         e,
-                        m((e) => y(e) && e.length >= t),
+                        m((e) => v(e) && e.length >= t),
                     ),
                 ),
             maxLength: (t) =>
                 _(
                     p(
                         e,
-                        m((e) => y(e) && e.length <= t),
+                        m((e) => v(e) && e.length <= t),
                     ),
                 ),
             includes: (t) =>
                 _(
                     p(
                         e,
-                        m((e) => y(e) && e.includes(t)),
+                        m((e) => v(e) && e.includes(t)),
                     ),
                 ),
             regex: (t) =>
                 _(
                     p(
                         e,
-                        m((e) => y(e) && !!e.match(t)),
+                        m((e) => v(e) && !!e.match(t)),
                     ),
                 ),
         }),
-    S = _(m(y)),
-    E = (e, t) => m((r) => g(r) && e <= r && t >= r),
-    x = (e) => m((t) => g(t) && t < e),
-    C = (e) => m((t) => g(t) && t > e),
-    k = (e) => m((t) => g(t) && t <= e),
-    T = (e) => m((t) => g(t) && t >= e),
-    M = () => m((e) => g(e) && Number.isInteger(e)),
-    P = () => m((e) => g(e) && Number.isFinite(e)),
-    A = () => m((e) => g(e) && e > 0),
-    I = () => m((e) => g(e) && e < 0),
+    E = _(m(v)),
+    x = (e, t) => m((r) => y(r) && e <= r && t >= r),
+    C = (e) => m((t) => y(t) && t < e),
+    T = (e) => m((t) => y(t) && t > e),
+    S = (e) => m((t) => y(t) && t <= e),
+    P = (e) => m((t) => y(t) && t >= e),
+    M = () => m((e) => y(e) && Number.isInteger(e)),
+    k = () => m((e) => y(e) && Number.isFinite(e)),
+    A = () => m((e) => y(e) && e > 0),
+    R = () => m((e) => y(e) && e < 0),
     O = (e) =>
-        Object.assign(f(e), {
-            between: (t, r) => O(p(e, E(t, r))),
-            lt: (t) => O(p(e, x(t))),
-            gt: (t) => O(p(e, C(t))),
-            lte: (t) => O(p(e, k(t))),
-            gte: (t) => O(p(e, T(t))),
+        Object.assign(d(e), {
+            between: (t, r) => O(p(e, x(t, r))),
+            lt: (t) => O(p(e, C(t))),
+            gt: (t) => O(p(e, T(t))),
+            lte: (t) => O(p(e, S(t))),
+            gte: (t) => O(p(e, P(t))),
             int: () => O(p(e, M())),
-            finite: () => O(p(e, P())),
+            finite: () => O(p(e, k())),
             positive: () => O(p(e, A())),
-            negative: () => O(p(e, I())),
+            negative: () => O(p(e, R())),
         }),
-    R = O(m(g)),
-    L = (e, t) => m((r) => b(r) && e <= r && t >= r),
-    D = (e) => m((t) => b(t) && t < e),
-    F = (e) => m((t) => b(t) && t > e),
-    N = (e) => m((t) => b(t) && t <= e),
+    I = O(m(y)),
+    D = (e, t) => m((r) => b(r) && e <= r && t >= r),
+    N = (e) => m((t) => b(t) && t < e),
+    L = (e) => m((t) => b(t) && t > e),
+    F = (e) => m((t) => b(t) && t <= e),
     j = (e) => m((t) => b(t) && t >= e),
     B = () => m((e) => b(e) && e > 0),
-    U = () => m((e) => b(e) && e < 0),
-    $ = (e) =>
-        Object.assign(f(e), {
-            between: (t, r) => $(p(e, L(t, r))),
-            lt: (t) => $(p(e, D(t))),
-            gt: (t) => $(p(e, F(t))),
-            lte: (t) => $(p(e, N(t))),
-            gte: (t) => $(p(e, j(t))),
-            positive: () => $(p(e, B())),
-            negative: () => $(p(e, U())),
+    $ = () => m((e) => b(e) && e < 0),
+    U = (e) =>
+        Object.assign(d(e), {
+            between: (t, r) => U(p(e, D(t, r))),
+            lt: (t) => U(p(e, N(t))),
+            gt: (t) => U(p(e, L(t))),
+            lte: (t) => U(p(e, F(t))),
+            gte: (t) => U(p(e, j(t))),
+            positive: () => U(p(e, B())),
+            negative: () => U(p(e, $())),
         }),
-    V = $(m(b)),
-    H = f(
+    W = U(m(b)),
+    V = d(
         m(function (e) {
             return "boolean" == typeof e;
         }),
     ),
-    K = f(
+    H = d(
         m(function (e) {
             return "symbol" == typeof e;
         }),
     ),
-    z = f(
+    z = d(
         m(function (e) {
             return null == e;
         }),
     ),
-    W = { matched: !1, value: void 0 };
-class G {
+    K = { matched: !1, value: void 0 };
+class Y {
     constructor(e, t) {
         ((this.input = void 0), (this.state = void 0), (this.input = e), (this.state = t));
     }
@@ -263,20 +263,20 @@ class G {
             ? (n.push(e[0]), (t = e[1]))
             : e.length > 2 && n.push(...e.slice(1, e.length - 1));
         let i = !1,
-            a = {},
+            o = {},
             s = (e, t) => {
-                ((i = !0), (a[e] = t));
+                ((i = !0), (o[e] = t));
             },
             u =
                 n.some((e) => l(e, this.input, s)) && (!t || t(this.input))
-                    ? { matched: !0, value: r(i ? (o in a ? a[o] : a) : this.input, this.input) }
-                    : W;
-        return new G(this.input, u);
+                    ? { matched: !0, value: r(i ? (a in o ? o[a] : o) : this.input, this.input) }
+                    : K;
+        return new Y(this.input, u);
     }
     when(e, t) {
         if (this.state.matched) return this;
         let r = !!e(this.input);
-        return new G(this.input, r ? { matched: !0, value: t(this.input, this.input) } : W);
+        return new Y(this.input, r ? { matched: !0, value: t(this.input, this.input) } : K);
     }
     otherwise(e) {
         return this.state.matched ? this.state.value : e(this.input);
@@ -305,7 +305,7 @@ r.d(
         P: {
             __proto__: null,
             matcher: n,
-            optional: d,
+            optional: f,
             array: function (...e) {
                 return (function e(t) {
                     return Object.assign(
@@ -314,7 +314,7 @@ r.d(
                                 yield Object.assign(t, { [i]: !0 });
                             },
                         }),
-                        { optional: () => e(d(t)), select: (r) => e(void 0 === r ? v(t) : v(r, t)) },
+                        { optional: () => e(f(t)), select: (r) => e(void 0 === r ? g(t) : g(r, t)) },
                     );
                 })({
                     [n]: () => ({
@@ -340,7 +340,7 @@ r.d(
                 });
             },
             set: function (...e) {
-                return f({
+                return d({
                     [n]: () => ({
                         match: (t) => {
                             if (!(t instanceof Set)) return { matched: !1 };
@@ -364,7 +364,7 @@ r.d(
                 });
             },
             map: function (...e) {
-                return f({
+                return d({
                     [n]: () => ({
                         match: (t) => {
                             var r;
@@ -379,14 +379,14 @@ r.d(
                                 throw Error(
                                     `\`P.map\` wasn't given enough arguments. Expected (key, value), received ${null == (r = e[0]) ? void 0 : r.toString()}`,
                                 );
-                            let [o, a] = e;
+                            let [a, o] = e;
                             return {
                                 matched: ((e, t) => {
                                     for (let [r, n] of e.entries()) if (!t(n, r)) return !1;
                                     return !0;
                                 })(t, (e, t) => {
-                                    let r = l(o, t, i),
-                                        n = l(a, e, i);
+                                    let r = l(a, t, i),
+                                        n = l(o, e, i);
                                     return r && n;
                                 }),
                                 selections: n,
@@ -399,7 +399,7 @@ r.d(
             intersection: p,
             union: h,
             not: function (e) {
-                return f({
+                return d({
                     [n]: () => ({
                         match: (t) => ({ matched: !l(e, t, () => {}) }),
                         getSelectionKeys: () => [],
@@ -408,36 +408,36 @@ r.d(
                 });
             },
             when: m,
-            select: v,
+            select: g,
             any: w,
             _: w,
-            string: S,
-            between: E,
-            lt: x,
-            gt: C,
-            lte: k,
-            gte: T,
+            string: E,
+            between: x,
+            lt: C,
+            gt: T,
+            lte: S,
+            gte: P,
             int: M,
-            finite: P,
+            finite: k,
             positive: A,
-            negative: I,
-            number: R,
-            betweenBigInt: L,
-            ltBigInt: D,
-            gtBigInt: F,
-            lteBigInt: N,
+            negative: R,
+            number: I,
+            betweenBigInt: D,
+            ltBigInt: N,
+            gtBigInt: L,
+            lteBigInt: F,
             gteBigInt: j,
             positiveBigInt: B,
-            negativeBigInt: U,
-            bigint: V,
-            boolean: H,
-            symbol: K,
+            negativeBigInt: $,
+            bigint: W,
+            boolean: V,
+            symbol: H,
             nullish: z,
             instanceOf: function (e) {
-                return f(m((t) => t instanceof e));
+                return d(m((t) => t instanceof e));
             },
             shape: function (e) {
-                return f(
+                return d(
                     m(
                         (function (...e) {
                             if (1 === e.length) {
@@ -457,7 +457,7 @@ r.d(
             },
         },
         YW: function (e) {
-            return new G(e, W);
+            return new Y(e, K);
         },
     },
 );

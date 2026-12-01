@@ -3,16 +3,16 @@ var l,
     r = t(582128),
     s = t(503698),
     i = t.n(s),
-    h = t(615300),
-    u = t(646514),
-    o = t(462887),
-    c = t(930861),
+    u = t(615300),
+    o = t(646514),
+    c = t(462887),
+    h = t(930861),
     d = t(602853),
-    p = t(404374),
-    m = t(998304),
+    m = t(404374),
+    p = t(998304),
     A = t(682901),
     E = t(855310);
-let P = Object.freeze({
+let C = Object.freeze({
     DURATION: { [A.PremiumTypes.TIER_0]: 1e3, [A.PremiumTypes.TIER_1]: 1e3, [A.PremiumTypes.TIER_2]: 1500 },
     DELAY: { [A.PremiumTypes.TIER_0]: 400, [A.PremiumTypes.TIER_1]: 400, [A.PremiumTypes.TIER_2]: 2200 },
     FLASH_TIME_PERCENT: 0.72,
@@ -25,21 +25,21 @@ var y =
     (l.GUILD_BOOST_APPLIED = "GUILD_BOOST_APPLIED"),
     (l.PREMIUM_PAYMENT_STARTED = "PREMIUM_PAYMENT_STARTED"),
     l);
-class C extends r.PureComponent {
-    animation = new h.A.Value(0);
+class P extends r.PureComponent {
+    animation = new u.A.Value(0);
     static Types = y;
     componentDidMount() {
         this.animate();
     }
     animate() {
         let { premiumType: e } = this.props;
-        h.A.timing(this.animation, { toValue: 1, delay: P.DELAY[e], duration: P.DURATION[e] }).start();
+        u.A.timing(this.animation, { toValue: 1, delay: C.DELAY[e], duration: C.DURATION[e] }).start();
     }
     getContainerStyle() {
         let { flashColor: e } = this.props,
-            a = P.FLASH_TIME_PERCENT,
-            t = P.FLASH_DURATION_PERCENT,
-            l = (0, m.tp)(e, 0);
+            a = C.FLASH_TIME_PERCENT,
+            t = C.FLASH_DURATION_PERCENT,
+            l = (0, p.tp)(e, 0);
         return {
             backgroundColor: this.animation.interpolate({
                 inputRange: [0, a, a, a + t, 1],
@@ -48,7 +48,7 @@ class C extends r.PureComponent {
         };
     }
     getShineStyle() {
-        return h.A.accelerate({
+        return u.A.accelerate({
             transform: [
                 { translateX: this.animation.interpolate({ inputRange: [0, 1], outputRange: ["20%", "160%"] }) },
             ],
@@ -58,14 +58,14 @@ class C extends r.PureComponent {
         let { premiumType: e, type: a } = this.props;
         switch (a) {
             case "GUILD_BOOST_APPLIED":
-                return p.gi.PREMIUM_GUILD;
+                return m.gi.PREMIUM_GUILD;
             case "PREMIUM_ACTIVATED":
             case "PREMIUM_PAYMENT_STARTED":
             case "PREMIUM_UPGRADED":
             case "PREMIUM_UPDATED":
-                if (e === A.PremiumTypes.TIER_0) return p.gi.PREMIUM_TIER_0;
-                if (e === A.PremiumTypes.TIER_1) return p.gi.PREMIUM_TIER_1;
-                return p.gi.PREMIUM_TIER_2;
+                if (e === A.PremiumTypes.TIER_0) return m.gi.PREMIUM_TIER_0;
+                if (e === A.PremiumTypes.TIER_1) return m.gi.PREMIUM_TIER_1;
+                return m.gi.PREMIUM_TIER_2;
             default:
                 throw Error("Unsupported ShineAnimation type specified");
         }
@@ -273,11 +273,11 @@ class C extends r.PureComponent {
             className: i()(E.kL, e),
             children: [
                 this.renderSvgBorder(),
-                (0, n.jsxs)(h.A.div, {
+                (0, n.jsxs)(u.A.div, {
                     className: E.Mp,
                     style: this.getContainerStyle(),
                     children: [
-                        (0, n.jsx)(c.kF, {
+                        (0, n.jsx)(h.kF, {
                             "data-migration-pending": !0,
                             className: E.q2,
                             style: this.getShineStyle(),
@@ -289,11 +289,11 @@ class C extends r.PureComponent {
         });
     }
 }
-function M(e) {
+function g(e) {
     let { theme: a, ...t } = e,
-        l = (0, d.r)(u.A.unsafe_rawColors.WHITE).hex(),
-        r = (0, d.r)(u.A.unsafe_rawColors.BRAND_500).hex(),
-        s = (0, o.M)(a) ? l : r;
-    return (0, n.jsx)(C, { ...t, theme: a, flashColor: s });
+        l = (0, d.r)(o.A.unsafe_rawColors.WHITE).hex(),
+        r = (0, d.r)(o.A.unsafe_rawColors.BRAND_500).hex(),
+        s = (0, c.M)(a) ? l : r;
+    return (0, n.jsx)(P, { ...t, theme: a, flashColor: s });
 }
-((M.Types = y), t.d(a, {}, { Ay: M, Or: y }));
+((g.Types = y), t.d(a, {}, { Ay: g, Or: y }));

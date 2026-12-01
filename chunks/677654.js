@@ -1,4 +1,4 @@
-r.d(t, { C: () => g, Y: () => y });
+r.d(t, { C: () => y, Y: () => v });
 let n = new Set(["Arab", "Syrc", "Samr", "Mand", "Thaa", "Mend", "Nkoo", "Adlm", "Rohg", "Hebr"]),
     i = new Set([
         "ae",
@@ -21,7 +21,7 @@ let n = new Set(["Arab", "Syrc", "Samr", "Mand", "Thaa", "Mend", "Nkoo", "Adlm",
         "ur",
         "yi",
     ]);
-function o(e) {
+function a(e) {
     if (Intl.Locale) {
         let t = new Intl.Locale(e).maximize(),
             r = "function" == typeof t.getTextInfo ? t.getTextInfo() : t.textInfo;
@@ -31,7 +31,7 @@ function o(e) {
     let t = e.split("-")[0];
     return i.has(t);
 }
-var a = r(922446),
+var o = r(922446),
     s = r(582128);
 let l = Symbol.for("react-aria.i18n.locale");
 function u() {
@@ -44,22 +44,22 @@ function u() {
     } catch {
         e = "en-US";
     }
-    return { locale: e, direction: o(e) ? "rtl" : "ltr" };
+    return { locale: e, direction: a(e) ? "rtl" : "ltr" };
 }
 let c = u(),
-    f = new Set();
-function d() {
-    for (let e of ((c = u()), f)) e(c);
+    d = new Set();
+function f() {
+    for (let e of ((c = u()), d)) e(c);
 }
 function p() {
-    let e = (0, a.wR)(),
+    let e = (0, o.wR)(),
         [t, r] = (0, s.useState)(c);
     return ((0, s.useEffect)(
         () => (
-            0 === f.size && window.addEventListener("languagechange", d),
-            f.add(r),
+            0 === d.size && window.addEventListener("languagechange", f),
+            d.add(r),
             () => {
-                (f.delete(r), 0 === f.size && window.removeEventListener("languagechange", d));
+                (d.delete(r), 0 === d.size && window.removeEventListener("languagechange", f));
             }
         ),
         [],
@@ -71,19 +71,19 @@ function p() {
 let h = s.createContext(null);
 function m(e) {
     let { locale: t, children: r } = e,
-        n = s.useMemo(() => ({ locale: t, direction: o(t) ? "rtl" : "ltr" }), [t]);
+        n = s.useMemo(() => ({ locale: t, direction: a(t) ? "rtl" : "ltr" }), [t]);
     return s.createElement(h.Provider, { value: n }, r);
 }
-function v(e) {
+function g(e) {
     let { children: t } = e,
         r = p();
     return s.createElement(h.Provider, { value: r }, t);
 }
-function g(e) {
+function y(e) {
     let { locale: t, children: r } = e;
-    return t ? s.createElement(m, { locale: t, children: r }) : s.createElement(v, { children: r });
+    return t ? s.createElement(m, { locale: t, children: r }) : s.createElement(g, { children: r });
 }
-function y() {
+function v() {
     let e = p();
     return (0, s.useContext)(h) || e;
 }

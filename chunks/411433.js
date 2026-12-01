@@ -1,4 +1,4 @@
-(Object.defineProperty(t, "__esModule", { value: !0 }), (t.markdownFormatter = void 0), (t.formatToMarkdownString = a));
+(Object.defineProperty(t, "__esModule", { value: !0 }), (t.markdownFormatter = void 0), (t.formatToMarkdownString = o));
 let n = r(349041),
     i = {
         $b: (e) => "**" + e.join("") + "**",
@@ -8,7 +8,7 @@ let n = r(349041),
         $link: (e, t, [r]) => "[" + e.join("") + "](" + r + ")",
         $p: (e) => e.join("") + "\n\n",
     };
-class o extends n.StringBuilder {
+class a extends n.StringBuilder {
     constructor() {
         (super(...arguments), (this.result = ""));
     }
@@ -16,7 +16,7 @@ class o extends n.StringBuilder {
         this.result += i[e](t, "", r);
     }
 }
-function a(e, t, r = o) {
+function o(e, t, r = a) {
     return "string" == typeof e ? e : this.bindFormatValues(r, e, t)[0];
 }
-t.markdownFormatter = { format: a, builder: o };
+t.markdownFormatter = { format: o, builder: a };

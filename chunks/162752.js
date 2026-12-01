@@ -4,13 +4,13 @@ IntlMessageFormat.__addLocaleData({
         var r = String(e).split("."),
             n = r[0],
             i = !r[1],
-            o = Number(r[0]) == e,
-            a = o && r[0].slice(-1),
-            s = o && r[0].slice(-2),
+            a = Number(r[0]) == e,
+            o = a && r[0].slice(-1),
+            s = a && r[0].slice(-2),
             l = n.slice(-1),
             u = n.slice(-2);
         return t
-            ? 3 == a && 13 != s
+            ? 3 == o && 13 != s
                 ? "few"
                 : "other"
             : i && 1 == l && 11 != u

@@ -1,29 +1,29 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(88559),
-    a = r(115835),
-    i = r(40840),
-    s = r(628403);
-function o(e) {
+    i = r(115835),
+    a = r(40840),
+    o = r(628403);
+function s(e) {
     return null != e.text.match(/\s+(before|from)$/i);
 }
-class u extends n.MergingRefiner {
+class l extends n.MergingRefiner {
     patternBetween() {
         return /^\s*$/i;
     }
     shouldMergeResults(e, t, r) {
         return (
             !!e.match(this.patternBetween()) &&
-            (!!o(t) || null != t.text.match(/\s+(after|since)$/i)) &&
+            (!!s(t) || null != t.text.match(/\s+(after|since)$/i)) &&
             !!r.start.get("day") &&
             !!r.start.get("month") &&
             !!r.start.get("year")
         );
     }
     mergeResults(e, t, r) {
-        let n = (0, i.parseDuration)(t.text);
-        o(t) && (n = (0, s.reverseDuration)(n));
-        let u = a.ParsingComponents.createRelativeFromReference(a.ReferenceWithTimezone.fromDate(r.start.date()), n);
-        return new a.ParsingResult(r.reference, t.index, `${t.text}${e}${r.text}`, u);
+        let n = (0, a.parseDuration)(t.text);
+        s(t) && (n = (0, o.reverseDuration)(n));
+        let l = i.ParsingComponents.createRelativeFromReference(i.ReferenceWithTimezone.fromDate(r.start.date()), n);
+        return new i.ParsingResult(r.reference, t.index, `${t.text}${e}${r.text}`, l);
     }
 }
-t.default = u;
+t.default = l;

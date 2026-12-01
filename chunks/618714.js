@@ -1,23 +1,24 @@
 var n;
 ((n = function () {
+    "use strict";
     var e,
         t,
         n,
         i,
-        o,
         a,
+        o,
         s,
         l,
         u = "u" > typeof window ? window : (r.g, r.g),
         c = (u.cancelRequestAnimationFrame && u.requestAnimationFrame) || setTimeout,
-        f = u.cancelRequestAnimationFrame || clearTimeout,
-        d = [],
+        d = u.cancelRequestAnimationFrame || clearTimeout,
+        f = [],
         p = 0,
         h = !1,
         m = 7,
-        v = 35,
-        g = 125,
-        y = 0,
+        g = 35,
+        y = 125,
+        v = 0,
         b = 0,
         w = 0,
         _ = {
@@ -29,9 +30,9 @@ var n;
                 return e < 0 ? 0 : e;
             },
         },
-        S =
+        E =
             ((e = function () {
-                ((m = 22), (g = 66), (v = 0));
+                ((m = 22), (y = 66), (g = 0));
             }),
             (i = function () {
                 var r = Date.now() - n;
@@ -40,38 +41,38 @@ var n;
             function () {
                 ((n = Date.now()), t || (t = setTimeout(i, 99)));
             });
-    function E() {
-        (125 != g && ((m = 7), (g = 125), (v = 35), h && (h && (l && f(l), s && clearTimeout(s), (h = !1)), k())), S());
-    }
     function x() {
-        ((l = null), (s = setTimeout(T, 0)));
+        (125 != y && ((m = 7), (y = 125), (g = 35), h && (h && (l && d(l), s && clearTimeout(s), (h = !1)), S())), E());
     }
     function C() {
-        ((s = null), c(x));
-    }
-    function k() {
-        h ||
-            ((a = g - (Date.now() - b)),
-            (o = Date.now()),
-            (h = !0),
-            v && a < v && (a = v),
-            a > 9 ? (s = setTimeout(C, a)) : ((a = 0), C()));
+        ((l = null), (s = setTimeout(P, 0)));
     }
     function T() {
+        ((s = null), c(C));
+    }
+    function S() {
+        h ||
+            ((o = y - (Date.now() - b)),
+            (a = Date.now()),
+            (h = !0),
+            g && o < g && (o = g),
+            o > 9 ? (s = setTimeout(T, o)) : ((o = 0), T()));
+    }
+    function P() {
         var e,
             t,
             r,
             n = m > 9 ? 9 : 1;
-        if (((b = Date.now()), (h = !1), (s = null), p > 2 || b - a - 50 < o))
-            for (t = 0, r = d.length; t < r && _.timeRemaining() > n; t++) ((e = d.shift()), w++, e && e(_));
-        d.length ? k() : (p = 0);
+        if (((b = Date.now()), (h = !1), (s = null), p > 2 || b - o - 50 < a))
+            for (t = 0, r = f.length; t < r && _.timeRemaining() > n; t++) ((e = f.shift()), w++, e && e(_));
+        f.length ? S() : (p = 0);
     }
     function M(e) {
-        return (y++, d.push(e), k(), y);
+        return (v++, f.push(e), S(), v);
     }
-    function P(e) {
+    function k(e) {
         var t = e - 1 - w;
-        d[t] && (d[t] = null);
+        f[t] && (f[t] = null);
     }
     if (u.requestIdleCallback && u.cancelIdleCallback)
         try {
@@ -98,23 +99,23 @@ var n;
         }
     else
         ((u.requestIdleCallback = M),
-            (u.cancelIdleCallback = P),
+            (u.cancelIdleCallback = k),
             u.document &&
                 document.addEventListener &&
-                (u.addEventListener("scroll", E, !0),
-                u.addEventListener("resize", E),
-                document.addEventListener("focus", E, !0),
-                document.addEventListener("mouseover", E, !0),
+                (u.addEventListener("scroll", x, !0),
+                u.addEventListener("resize", x),
+                document.addEventListener("focus", x, !0),
+                document.addEventListener("mouseover", x, !0),
                 ["click", "keypress", "touchstart", "mousedown"].forEach(function (e) {
-                    document.addEventListener(e, E, { capture: !0, passive: !0 });
+                    document.addEventListener(e, x, { capture: !0, passive: !0 });
                 }),
                 u.MutationObserver &&
-                    new MutationObserver(E).observe(document.documentElement, {
+                    new MutationObserver(x).observe(document.documentElement, {
                         childList: !0,
                         subtree: !0,
                         attributes: !0,
                     })));
-    return { request: M, cancel: P };
+    return { request: M, cancel: k };
 }),
     "function" == typeof define && define.amd
         ? define([], n)

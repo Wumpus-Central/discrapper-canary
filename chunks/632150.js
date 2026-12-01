@@ -1,8 +1,8 @@
 var l = n(477900);
 n(582128);
 var r = n(320448),
-    a = n(646514),
-    i = n(192308),
+    i = n(646514),
+    a = n(192308),
     u = n(834730),
     s = n(589152),
     o = n(579245),
@@ -18,7 +18,7 @@ n.d(
             return (0, l.jsxs)("button", {
                 className: c.kL,
                 onClick: function () {
-                    (0, i.mM)(async () => {
+                    (0, a.mM)(async () => {
                         let { default: t } = await Promise.all([n.e(499709), n.e(403370), n.e(569595)]).then(
                             n.bind(n, 526710),
                         );
@@ -40,7 +40,7 @@ n.d(
                                 ),
                         }),
                     (0, l.jsx)(u.E, { variant: "body-md/medium", color: "text-default", className: c.VA, children: e }),
-                    (0, l.jsx)(r.ChevronSmallRightIcon, { size: "sm", color: a.A.colors.INTERACTIVE_ICON_DEFAULT }),
+                    (0, l.jsx)(r.ChevronSmallRightIcon, { size: "sm", color: i.A.colors.INTERACTIVE_ICON_DEFAULT }),
                 ],
             });
         },

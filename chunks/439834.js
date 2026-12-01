@@ -14,8 +14,8 @@ var n = (function () {
 })();
 r(562210);
 var i = r(652925),
-    o = r(284009),
-    a = r(540017),
+    a = r(284009),
+    o = r(540017),
     s = r(140526);
 e.exports = (function (e) {
     if ("function" != typeof e && null !== e)
@@ -39,7 +39,7 @@ e.exports = (function (e) {
                 value: function () {
                     var e = this._parent.__getValue();
                     return (
-                        o("number" == typeof e, "Cannot interpolate an input which is not a number."),
+                        a("number" == typeof e, "Cannot interpolate an input which is not a number."),
                         this._interpolation(e)
                     );
                 },
@@ -65,7 +65,7 @@ e.exports = (function (e) {
             {
                 key: "interpolate",
                 value: function (e) {
-                    return new t(this, a.create(e));
+                    return new t(this, o.create(e));
                 },
             },
             {

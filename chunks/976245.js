@@ -10,8 +10,8 @@ let n = (e) => {
             }
         },
         i = () => t,
-        o = { setState: n, getState: i, getInitialState: () => a, subscribe: (e) => (r.add(e), () => r.delete(e)) },
-        a = (t = e(n, i, o));
-    return o;
+        a = { setState: n, getState: i, getInitialState: () => o, subscribe: (e) => (r.add(e), () => r.delete(e)) },
+        o = (t = e(n, i, a));
+    return a;
 };
 r.d(t, {}, { y: (e) => (e ? n(e) : n) });

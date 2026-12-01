@@ -1,13 +1,13 @@
 var n = r(892730),
     i = r(518206),
-    o = r(652664),
-    a = r(994965),
+    a = r(652664),
+    o = r(994965),
     s = r(470194),
     l = r(631705),
     u = r(845062),
     c = r(958203),
-    f = r(582128),
-    d = r(997401);
+    d = r(582128),
+    f = r(997401);
 r.d(
     t,
     {},
@@ -17,95 +17,95 @@ r.d(
                     isDisabled: p = !1,
                     isReadOnly: h = !1,
                     value: m,
-                    name: v,
-                    form: g,
-                    children: y,
+                    name: g,
+                    form: y,
+                    children: v,
                     isRequired: b,
                     validationBehavior: w = "aria",
                     "aria-label": _,
-                    "aria-labelledby": S,
-                    "aria-describedby": E,
-                    onPressStart: x,
-                    onPressEnd: C,
-                    onPressChange: k,
-                    onPress: T,
+                    "aria-labelledby": E,
+                    "aria-describedby": x,
+                    onPressStart: C,
+                    onPressEnd: T,
+                    onPressChange: S,
+                    onPress: P,
                     onPressUp: M,
-                    onClick: P,
+                    onClick: k,
                 } = e,
-                A = (0, d.KZ)({ ...e, value: t.isSelected }),
-                { isInvalid: I, validationErrors: O, validationDetails: R } = A.displayValidation;
+                A = (0, f.KZ)({ ...e, value: t.isSelected }),
+                { isInvalid: R, validationErrors: O, validationDetails: I } = A.displayValidation;
             (0, l.X)(e, A, r);
-            let { pressProps: L, isPressed: D } = (0, u.d)({
-                    onPressStart: x,
-                    onPressEnd: C,
-                    onPressChange: k,
-                    onPress: T,
+            let { pressProps: D, isPressed: N } = (0, u.d)({
+                    onPressStart: C,
+                    onPressEnd: T,
+                    onPressChange: S,
+                    onPress: P,
                     onPressUp: M,
-                    onClick: P,
+                    onClick: k,
                     isDisabled: p,
                 }),
-                [F, N] = (0, f.useState)(!1),
+                [L, F] = (0, d.useState)(!1),
                 { pressProps: j } = (0, u.d)({
                     onPressStart(e) {
                         "keyboard" === e.pointerType || "virtual" === e.pointerType
                             ? e.continuePropagation()
-                            : (x?.(e), k?.(!0), N(!0));
+                            : (C?.(e), S?.(!0), F(!0));
                     },
                     onPressEnd(e) {
                         "keyboard" === e.pointerType || "virtual" === e.pointerType
                             ? e.continuePropagation()
-                            : (C?.(e), k?.(!1), N(!1));
+                            : (T?.(e), S?.(!1), F(!1));
                     },
                     onPressUp(e) {
                         "keyboard" === e.pointerType || "virtual" === e.pointerType ? e.continuePropagation() : M?.(e);
                     },
-                    onClick: P,
+                    onClick: k,
                     onPress(n) {
                         if ("keyboard" === n.pointerType || "virtual" === n.pointerType)
                             return void n.continuePropagation();
-                        (T?.(n), t.toggle(), r.current?.focus());
-                        let { [d.Lf]: i } = e,
-                            { commitValidation: o } = i || A;
-                        o();
+                        (P?.(n), t.toggle(), r.current?.focus());
+                        let { [f.Lf]: i } = e,
+                            { commitValidation: a } = i || A;
+                        a();
                     },
                     isDisabled: p || h,
                 }),
-                { focusableProps: B } = (0, a.Wc)(e, r),
-                U = (0, o.v)(L, B),
-                $ = (0, n.$)(e, { labelable: !0 });
+                { focusableProps: B } = (0, o.Wc)(e, r),
+                $ = (0, a.v)(D, B),
+                U = (0, n.$)(e, { labelable: !0 });
             (0, s.F)(r, t.defaultSelected, t.setSelected);
-            let V = (0, c.L)(),
-                H = (0, c.L)();
+            let W = (0, c.L)(),
+                V = (0, c.L)();
             return {
-                labelProps: (0, o.v)(j, { onClick: (e) => e.preventDefault() }),
-                inputProps: (0, o.v)($, {
+                labelProps: (0, a.v)(j, { onClick: (e) => e.preventDefault() }),
+                inputProps: (0, a.v)(U, {
                     checked: t.isSelected,
                     "aria-required": (b && "aria" === w) || void 0,
                     required: b && "native" === w,
-                    "aria-invalid": I || "invalid" === e.validationState || void 0,
+                    "aria-invalid": R || "invalid" === e.validationState || void 0,
                     "aria-errormessage": e["aria-errormessage"],
                     "aria-controls": e["aria-controls"],
                     "aria-readonly": h || void 0,
-                    "aria-describedby": [V.id, H.id, E].filter(Boolean).join(" ") || void 0,
+                    "aria-describedby": [W.id, V.id, x].filter(Boolean).join(" ") || void 0,
                     onChange: (e) => {
                         (e.stopPropagation(), t.setSelected((0, i.wt)(e).checked));
                     },
                     disabled: p,
                     ...(null == m ? {} : { value: m }),
-                    name: v,
-                    form: g,
+                    name: g,
+                    form: y,
                     type: "checkbox",
-                    ...U,
+                    ...$,
                 }),
-                descriptionProps: V,
-                errorMessageProps: H,
+                descriptionProps: W,
+                errorMessageProps: V,
                 isSelected: t.isSelected,
-                isPressed: D || F,
+                isPressed: N || L,
                 isDisabled: p,
                 isReadOnly: h,
-                isInvalid: I || "invalid" === e.validationState,
+                isInvalid: R || "invalid" === e.validationState,
                 validationErrors: O,
-                validationDetails: R,
+                validationDetails: I,
             };
         },
     },

@@ -1,7 +1,7 @@
 var n = r(809297),
     i = r(67551),
-    o = r(928292);
-let a = "default",
+    a = r(928292);
+let o = "default",
     s = "",
     l = new WeakMap();
 r.d(
@@ -10,16 +10,16 @@ r.d(
     {
         E: function (e) {
             if ((0, i.un)() && (0, i.Tc)())
-                "disabled" === a &&
-                    ((a = "restoring"),
+                "disabled" === o &&
+                    ((o = "restoring"),
                     setTimeout(() => {
-                        (0, o.v)(() => {
-                            if ("restoring" === a) {
+                        (0, a.v)(() => {
+                            if ("restoring" === o) {
                                 let t = (0, n.TW)(e);
                                 ("none" === t.documentElement.style.webkitUserSelect &&
                                     (t.documentElement.style.webkitUserSelect = s || ""),
                                     (s = ""),
-                                    (a = "default"));
+                                    (o = "default"));
                             }
                         });
                     }, 300));
@@ -33,12 +33,12 @@ r.d(
         },
         M: function (e) {
             if ((0, i.un)() && (0, i.Tc)()) {
-                if ("default" === a) {
+                if ("default" === o) {
                     let t = (0, n.TW)(e);
                     ((s = t.documentElement.style.webkitUserSelect),
                         (t.documentElement.style.webkitUserSelect = "none"));
                 }
-                a = "disabled";
+                o = "disabled";
             } else if (e instanceof HTMLElement || e instanceof SVGElement) {
                 let t = "userSelect" in e.style ? "userSelect" : "webkitUserSelect";
                 (l.set(e, e.style[t]), (e.style[t] = "none"));

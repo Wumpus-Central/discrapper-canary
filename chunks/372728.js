@@ -2,8 +2,8 @@ var i = n(477900),
     a = n(582128),
     l = n(517352),
     r = n(793574),
-    o = n(688810),
-    s = n(975571),
+    s = n(688810),
+    o = n(975571),
     d = n(713271),
     c = n(852218),
     u = n(88210),
@@ -24,7 +24,7 @@ n.d(
             let { enabled: t } = m.A.useConfig({ location: e }),
                 { enabled: n } = f.A.useConfig({ location: e }),
                 { assetUrl: C } = (0, g.A)(l.oW.MARKETING_PAGE_REWARDS_BENTO_BOX),
-                { analyticsLocations: T } = (0, o.Ay)(r.A.PREMIUM_MARKETING_BENTO_BOX);
+                { analyticsLocations: T } = (0, s.Ay)(r.A.PREMIUM_MARKETING_BENTO_BOX);
             return (0, a.useMemo)(
                 () =>
                     t && n && null != C
@@ -44,7 +44,7 @@ n.d(
                                               partnerIds: [c.Bt],
                                               title: E.intl.string(P.default.PFtZV6),
                                               subtitle: E.intl.format(A.default.ieA3V0, {
-                                                  termsUrl: s.A.getArticleURL(b.MVz.CODE_BLURPLE_PROMOTION),
+                                                  termsUrl: o.A.getArticleURL(b.MVz.CODE_BLURPLE_PROMOTION),
                                               }),
                                               analyticsLocations: T,
                                               isLocked: !0,

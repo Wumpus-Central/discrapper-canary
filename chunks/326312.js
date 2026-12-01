@@ -1,6 +1,6 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(167385);
-class a extends n.AbstractParserWithWordBoundaryChecking {
+class i extends n.AbstractParserWithWordBoundaryChecking {
     innerPattern(e) {
         return RegExp(
             "(\u73B0\u5728|\u7ACB(?:\u523B|\u5373)|\u5373\u523B)|(\u4ECA|\u660E|\u524D|\u5927\u524D|\u540E|\u5927\u540E|\u6628)(\u65E9|\u665A)|(\u4E0A(?:\u5348)|\u65E9(?:\u4E0A)|\u4E0B(?:\u5348)|\u665A(?:\u4E0A)|\u591C(?:\u665A)?|\u4E2D(?:\u5348)|\u51CC(?:\u6668))|(\u4ECA|\u660E|\u524D|\u5927\u524D|\u540E|\u5927\u540E|\u6628)(?:\u65E5|\u5929)(?:[\\s|,|\uFF0C]*)(?:(\u4E0A(?:\u5348)|\u65E9(?:\u4E0A)|\u4E0B(?:\u5348)|\u665A(?:\u4E0A)|\u591C(?:\u665A)?|\u4E2D(?:\u5348)|\u51CC(?:\u6668)))?",
@@ -10,27 +10,27 @@ class a extends n.AbstractParserWithWordBoundaryChecking {
     innerExtract(e, t) {
         let r = t.index,
             n = e.createParsingResult(r, t[0]),
-            a = e.refDate,
-            i = new Date(a.getTime());
+            i = e.refDate,
+            a = new Date(i.getTime());
         if (t[1])
-            (n.start.imply("hour", a.getHours()),
-                n.start.imply("minute", a.getMinutes()),
-                n.start.imply("second", a.getSeconds()),
-                n.start.imply("millisecond", a.getMilliseconds()));
+            (n.start.imply("hour", i.getHours()),
+                n.start.imply("minute", i.getMinutes()),
+                n.start.imply("second", i.getSeconds()),
+                n.start.imply("millisecond", i.getMilliseconds()));
         else if (t[2]) {
             let e = t[2],
                 r = t[3];
             ("\u660E" == e
-                ? a.getHours() > 1 && i.setDate(i.getDate() + 1)
+                ? i.getHours() > 1 && a.setDate(a.getDate() + 1)
                 : "\u6628" == e
-                  ? i.setDate(i.getDate() - 1)
+                  ? a.setDate(a.getDate() - 1)
                   : "\u524D" == e
-                    ? i.setDate(i.getDate() - 2)
+                    ? a.setDate(a.getDate() - 2)
                     : "\u5927\u524D" == e
-                      ? i.setDate(i.getDate() - 3)
+                      ? a.setDate(a.getDate() - 3)
                       : "\u540E" == e
-                        ? i.setDate(i.getDate() + 2)
-                        : "\u5927\u540E" == e && i.setDate(i.getDate() + 3),
+                        ? a.setDate(a.getDate() + 2)
+                        : "\u5927\u540E" == e && a.setDate(a.getDate() + 3),
                 "\u65E9" == r
                     ? n.start.imply("hour", 6)
                     : "\u665A" == r && (n.start.imply("hour", 22), n.start.imply("meridiem", 1)));
@@ -48,16 +48,16 @@ class a extends n.AbstractParserWithWordBoundaryChecking {
         } else if (t[5]) {
             let e = t[5];
             "\u660E" == e
-                ? a.getHours() > 1 && i.setDate(i.getDate() + 1)
+                ? i.getHours() > 1 && a.setDate(a.getDate() + 1)
                 : "\u6628" == e
-                  ? i.setDate(i.getDate() - 1)
+                  ? a.setDate(a.getDate() - 1)
                   : "\u524D" == e
-                    ? i.setDate(i.getDate() - 2)
+                    ? a.setDate(a.getDate() - 2)
                     : "\u5927\u524D" == e
-                      ? i.setDate(i.getDate() - 3)
+                      ? a.setDate(a.getDate() - 3)
                       : "\u540E" == e
-                        ? i.setDate(i.getDate() + 2)
-                        : "\u5927\u540E" == e && i.setDate(i.getDate() + 3);
+                        ? a.setDate(a.getDate() + 2)
+                        : "\u5927\u540E" == e && a.setDate(a.getDate() + 3);
             let r = t[6];
             if (r) {
                 let e = r[0];
@@ -73,11 +73,11 @@ class a extends n.AbstractParserWithWordBoundaryChecking {
             }
         }
         return (
-            n.start.assign("day", i.getDate()),
-            n.start.assign("month", i.getMonth() + 1),
-            n.start.assign("year", i.getFullYear()),
+            n.start.assign("day", a.getDate()),
+            n.start.assign("month", a.getMonth() + 1),
+            n.start.assign("year", a.getFullYear()),
             n
         );
     }
 }
-t.default = a;
+t.default = i;

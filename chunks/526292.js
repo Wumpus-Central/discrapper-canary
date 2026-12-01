@@ -8,15 +8,15 @@ var i = n(582128),
     u = n(881489),
     d = n(739053),
     m = n(432779),
-    f = n(423814),
-    E = n(77528),
+    E = n(423814),
+    f = n(77528),
     I = n(682901);
-let h = () => {
+let g = () => {
     let e = (0, r.bG)([o.A], () => o.A.getPremiumTypeSubscription()),
         t = e?.metadata?.active_discount_expires_at;
     return null != t && l()(Date.now()) <= l()(t);
 };
-function g(e) {
+function h(e) {
     switch (e) {
         case I.q:
         case I.lj:
@@ -57,7 +57,7 @@ n.d(
                 let e = t.discounts.find((e) => e.type === a.iS.SUBSCRIPTION_PLAN);
                 if (e?.discount_id != null && I.i_.includes(e.discount_id))
                     return {
-                        duration: g(e.discount_id)?.duration,
+                        duration: h(e.discount_id)?.duration,
                         percentage: e.percentage_amount,
                         discountId: e.discount_id,
                     };
@@ -65,15 +65,15 @@ n.d(
             return null;
         },
         ar: function () {
-            let e = (0, E.V)(),
+            let e = (0, f.V)(),
                 t = (0, c.QQ)(),
-                n = (0, f.O)(),
-                i = h();
+                n = (0, E.O)(),
+                i = g();
             return null != e || t || null != n || i;
         },
         f9: function () {
             let e = (0, r.bG)([o.A], () => o.A.getPremiumTypeSubscription()),
-                t = h(),
+                t = g(),
                 n = null !== e && e.hasPremiumNitroMonthly,
                 i = !!e?.hasActiveTrial;
             return n && !t && !i;
@@ -86,11 +86,11 @@ n.d(
                 r = (0, m.A)(I.Ki),
                 [a, o] = i.useState(!1),
                 [c, u] = i.useState(!1),
-                [f, E] = i.useState(null),
-                h = t ?? n ?? s ?? l ?? r ?? null;
-            if (null != h) return { churnUserDiscountOffer: h, isFetchingChurnDiscountOffer: !1 };
-            if (e) return { churnUserDiscountOffer: f, isFetchingChurnDiscountOffer: c };
-            function g() {
+                [E, f] = i.useState(null),
+                g = t ?? n ?? s ?? l ?? r ?? null;
+            if (null != g) return { churnUserDiscountOffer: g, isFetchingChurnDiscountOffer: !1 };
+            if (e) return { churnUserDiscountOffer: E, isFetchingChurnDiscountOffer: c };
+            function h() {
                 (o(!0), u(!1));
             }
             return (
@@ -99,21 +99,21 @@ n.d(
                     (u(!0),
                     (0, d.qz)()
                         .then((e) => {
-                            (E(e), g());
+                            (f(e), h());
                         })
                         .catch((e) => {
-                            g();
+                            h();
                         })),
-                { churnUserDiscountOffer: f, isFetchingChurnDiscountOffer: c }
+                { churnUserDiscountOffer: E, isFetchingChurnDiscountOffer: c }
             );
         },
         k0: function () {
             return (0, u.ds)();
         },
-        k5: h,
+        k5: g,
         nf: function () {
             let e = (0, r.bG)([o.A], () => o.A.getPremiumTypeSubscription());
-            return g(e?.metadata?.active_discount_id);
+            return h(e?.metadata?.active_discount_id);
         },
     },
 );

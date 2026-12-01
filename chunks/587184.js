@@ -1,85 +1,85 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(167385),
-    a = r(115004),
-    i = r(535490),
-    s = RegExp(
+    i = r(115004),
+    a = r(535490),
+    o = RegExp(
         "(?:(\u5348\u524D|\u5348\u5F8C|A.M.|P.M.|AM|PM))?(?:[\\s,\uFF0C\u3001]*)(?:([0-9\uFF10-\uFF19]+|[" +
-            Object.keys(i.NUMBER).join("") +
+            Object.keys(a.NUMBER).join("") +
             "]+)(?:\\s*)(?:\u6642(?!\u9593)|:|\uFF1A)(?:\\s*)([0-9\uFF10-\uFF19]+|\u534A|[" +
-            Object.keys(i.NUMBER).join("") +
+            Object.keys(a.NUMBER).join("") +
             "]+)?(?:\\s*)(?:\u5206|:|\uFF1A)?(?:\\s*)([0-9\uFF10-\uFF19]+|[" +
-            Object.keys(i.NUMBER).join("") +
+            Object.keys(a.NUMBER).join("") +
             "]+)?(?:\\s*)(?:\u79D2)?)(?:\\s*(A.M.|P.M.|AM?|PM?))?",
         "i",
     ),
-    o = RegExp(
+    s = RegExp(
         "(?:^\\s*(?:\u304B\u3089|\\-|\\\u2013|\\\uFF0D|\\~|\\\u301C)\\s*)(?:(\u5348\u524D|\u5348\u5F8C|A.M.|P.M.|AM|PM))?(?:[\\s,\uFF0C\u3001]*)(?:([0-9\uFF10-\uFF19]+|[" +
-            Object.keys(i.NUMBER).join("") +
+            Object.keys(a.NUMBER).join("") +
             "]+)(?:\\s*)(?:\u6642|:|\uFF1A)(?:\\s*)([0-9\uFF10-\uFF19]+|\u534A|[" +
-            Object.keys(i.NUMBER).join("") +
+            Object.keys(a.NUMBER).join("") +
             "]+)?(?:\\s*)(?:\u5206|:|\uFF1A)?(?:\\s*)([0-9\uFF10-\uFF19]+|[" +
-            Object.keys(i.NUMBER).join("") +
+            Object.keys(a.NUMBER).join("") +
             "]+)?(?:\\s*)(?:\u79D2)?)(?:\\s*(A.M.|P.M.|AM?|PM?))?",
         "i",
     );
-class u extends n.AbstractParserWithWordBoundaryChecking {
+class l extends n.AbstractParserWithWordBoundaryChecking {
     innerPattern() {
-        return s;
+        return o;
     }
     innerExtract(e, t) {
         var r, n;
         if (t.index > 0 && e.text[t.index - 1].match(/\w/)) return null;
-        let i = e.createParsingResult(t.index, t[0]);
-        return ((i.start = l(e, t[2], t[3], t[4], null != (r = t[1]) ? r : t[5])), i.start)
-            ? (t = o.exec(e.text.substring(i.index + i.text.length)))
-                ? ((i.text = i.text + t[0]), (i.end = l(e, t[2], t[3], t[4], null != (n = t[1]) ? n : t[5])), i.end)
-                    ? (!i.end.isCertain("meridiem") &&
-                          i.start.isCertain("meridiem") &&
-                          (i.end.imply("meridiem", i.start.get("meridiem")),
-                          i.start.get("meridiem") === a.Meridiem.PM &&
-                              (i.start.get("hour") - 12 > i.end.get("hour")
-                                  ? i.end.imply("meridiem", a.Meridiem.AM)
-                                  : 12 > i.end.get("hour") && i.end.assign("hour", i.end.get("hour") + 12))),
-                      i.end.date().getTime() < i.start.date().getTime() && i.end.imply("day", i.end.get("day") + 1),
-                      i)
+        let a = e.createParsingResult(t.index, t[0]);
+        return ((a.start = u(e, t[2], t[3], t[4], null != (r = t[1]) ? r : t[5])), a.start)
+            ? (t = s.exec(e.text.substring(a.index + a.text.length)))
+                ? ((a.text = a.text + t[0]), (a.end = u(e, t[2], t[3], t[4], null != (n = t[1]) ? n : t[5])), a.end)
+                    ? (!a.end.isCertain("meridiem") &&
+                          a.start.isCertain("meridiem") &&
+                          (a.end.imply("meridiem", a.start.get("meridiem")),
+                          a.start.get("meridiem") === i.Meridiem.PM &&
+                              (a.start.get("hour") - 12 > a.end.get("hour")
+                                  ? a.end.imply("meridiem", i.Meridiem.AM)
+                                  : 12 > a.end.get("hour") && a.end.assign("hour", a.end.get("hour") + 12))),
+                      a.end.date().getTime() < a.start.date().getTime() && a.end.imply("day", a.end.get("day") + 1),
+                      a)
                     : null
-                : i
+                : a
             : ((t.index += t[0].length), null);
     }
 }
-function l(e, t, r, n, s) {
-    let o = 0,
-        u = -1,
-        l = e.createParsingComponents();
-    if ((isNaN((o = parseInt((0, i.toHankaku)(t)))) && (o = (0, i.jaStringToNumber)(t)), o > 24)) return null;
+function u(e, t, r, n, o) {
+    let s = 0,
+        l = -1,
+        u = e.createParsingComponents();
+    if ((isNaN((s = parseInt((0, a.toHankaku)(t)))) && (s = (0, a.jaStringToNumber)(t)), s > 24)) return null;
     if (r) {
         let e;
         if (
-            ("\u534A" === r ? (e = 30) : isNaN((e = parseInt((0, i.toHankaku)(r)))) && (e = (0, i.jaStringToNumber)(r)),
+            ("\u534A" === r ? (e = 30) : isNaN((e = parseInt((0, a.toHankaku)(r)))) && (e = (0, a.jaStringToNumber)(r)),
             e >= 60)
         )
             return null;
-        l.assign("minute", e);
+        u.assign("minute", e);
     }
     if (n) {
-        let e = parseInt((0, i.toHankaku)(n));
-        if ((isNaN(e) && (e = (0, i.jaStringToNumber)(n)), e >= 60)) return null;
-        l.assign("second", e);
+        let e = parseInt((0, a.toHankaku)(n));
+        if ((isNaN(e) && (e = (0, a.jaStringToNumber)(n)), e >= 60)) return null;
+        u.assign("second", e);
     }
-    if (s) {
-        if (o > 12) return null;
-        "\u5348\u524D" === s || "a" === s[0].toLowerCase()
-            ? ((u = a.Meridiem.AM), 12 === o && (o = 0))
-            : ("\u5348\u5F8C" === s || "p" === s[0].toLowerCase()) && ((u = a.Meridiem.PM), 12 != o && (o += 12));
+    if (o) {
+        if (s > 12) return null;
+        "\u5348\u524D" === o || "a" === o[0].toLowerCase()
+            ? ((l = i.Meridiem.AM), 12 === s && (s = 0))
+            : ("\u5348\u5F8C" === o || "p" === o[0].toLowerCase()) && ((l = i.Meridiem.PM), 12 != s && (s += 12));
     }
     return (
-        l.assign("hour", o),
-        u >= 0
-            ? l.assign("meridiem", u)
-            : o < 12
-              ? l.imply("meridiem", a.Meridiem.AM)
-              : l.imply("meridiem", a.Meridiem.PM),
-        l
+        u.assign("hour", s),
+        l >= 0
+            ? u.assign("meridiem", l)
+            : s < 12
+              ? u.imply("meridiem", i.Meridiem.AM)
+              : u.imply("meridiem", i.Meridiem.PM),
+        u
     );
 }
-t.default = u;
+t.default = l;

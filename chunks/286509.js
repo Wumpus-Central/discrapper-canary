@@ -8,18 +8,18 @@ var i = n(477900),
     u = n(650583),
     d = n(146583);
 let m = s.memo(function (e) {
-    let { children: t, trailing: n, className: s, icon: l, isCollapsed: m, onClick: f, "aria-label": E } = e;
+    let { children: t, trailing: n, className: s, icon: l, isCollapsed: m, onClick: E, "aria-label": f } = e;
     return (0, i.jsxs)("div", {
         className: r()(d.iE, s),
         children: [
             (0, i.jsxs)(a.D, {
-                onClick: f,
+                onClick: E,
                 onKeyDown: (e) => {
                     e.key !== u.dh.ESCAPE && e.stopPropagation();
                 },
                 className: r()(d.wx, { [d.bG]: null != m }),
                 "aria-expanded": null != m ? !m : void 0,
-                "aria-label": E,
+                "aria-label": f,
                 children: [
                     null != l && (0, i.jsx)("div", { "aria-hidden": !0, className: d.nr, children: l }),
                     (0, i.jsx)(o.E, {

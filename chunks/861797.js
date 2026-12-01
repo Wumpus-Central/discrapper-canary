@@ -1,26 +1,26 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(474726),
-    a = r(115835),
-    i = r(167385),
-    s = r(628403),
-    o = RegExp(
+    i = r(115835),
+    a = r(167385),
+    o = r(628403),
+    s = RegExp(
         `(questo|ultimo|passato|prossimo|dopo|questa|ultima|passata|prossima|\\+|-)\\s*(${n.TIME_UNITS_PATTERN})(?=\\W|$)`,
         "i",
     );
-class u extends i.AbstractParserWithWordBoundaryChecking {
+class l extends a.AbstractParserWithWordBoundaryChecking {
     innerPattern() {
-        return o;
+        return s;
     }
     innerExtract(e, t) {
         let r = t[1].toLowerCase(),
-            i = (0, n.parseDuration)(t[2]);
+            a = (0, n.parseDuration)(t[2]);
         switch (r) {
             case "last":
             case "past":
             case "-":
-                i = (0, s.reverseDuration)(i);
+                a = (0, o.reverseDuration)(a);
         }
-        return a.ParsingComponents.createRelativeFromReference(e.reference, i);
+        return i.ParsingComponents.createRelativeFromReference(e.reference, a);
     }
 }
-t.default = u;
+t.default = l;

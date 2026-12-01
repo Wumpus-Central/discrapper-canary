@@ -1,54 +1,55 @@
 e.exports = (() => {
+    "use strict";
     var e,
         t,
         r,
         n,
         i,
-        o,
         a,
+        o,
         s,
         l,
         u,
         c,
-        f,
         d,
+        f,
         p,
         h,
         m,
-        v,
         g,
         y,
+        v,
         b,
         w,
         _,
-        S,
         E,
         x,
         C,
-        k,
         T,
-        M,
+        S,
         P,
+        M,
+        k,
         A,
-        I,
-        O,
         R,
-        L,
+        O,
+        I,
         D,
-        F,
         N,
+        L,
+        F,
         j,
         B,
-        U,
         $,
+        U,
+        W,
         V,
         H,
-        K,
         z,
-        W,
+        K,
+        Y,
         G,
         q,
-        Y,
         X,
         J,
         Z,
@@ -58,14 +59,14 @@ e.exports = (() => {
         er,
         en,
         ei,
-        eo,
         ea,
+        eo,
         es,
         el,
         eu,
         ec,
-        ef,
         ed,
+        ef,
         ep = [
             ,
             (e, t, r) => {
@@ -133,11 +134,11 @@ e.exports = (() => {
                 })();
             },
             (e, t, r) => {
-                (r.r(t), r.d(t, { RuntimeLoader: () => a }));
+                (r.r(t), r.d(t, { RuntimeLoader: () => o }));
                 var n = r(4),
                     i = r(5),
-                    o = function () {
-                        return (o =
+                    a = function () {
+                        return (a =
                             Object.assign ||
                             function (e) {
                                 for (var t, r = 1, n = arguments.length; r < n; r++)
@@ -146,7 +147,7 @@ e.exports = (() => {
                                 return e;
                             }).apply(this, arguments);
                     },
-                    a = (function () {
+                    o = (function () {
                         function e() {}
                         return (
                             (e.notifyError = function (t) {
@@ -161,7 +162,7 @@ e.exports = (() => {
                                 (e.enablePerfMarks && performance.mark("rive:wasm-init:start"),
                                     n
                                         .default(
-                                            o(
+                                            a(
                                                 {
                                                     locateFile: function () {
                                                         return t;
@@ -197,13 +198,13 @@ e.exports = (() => {
                                             };
                                             console.debug("Rive WASM load error details:", n);
                                             var i = e.wasmFallbackURL,
-                                                o = null !== i && t.toLowerCase() === i.toLowerCase();
-                                            if (null === i || o) {
-                                                var a = o
+                                                a = null !== i && t.toLowerCase() === i.toLowerCase();
+                                            if (null === i || a) {
+                                                var o = a
                                                         ? "the configured WASM URL or its fallback (".concat(i, ")")
                                                         : t,
                                                     s = [
-                                                        "Could not load Rive WASM file from ".concat(a, "."),
+                                                        "Could not load Rive WASM file from ".concat(o, "."),
                                                         "Possible reasons:\n- Network connection is down\n- WebAssembly is not supported in this environment\n- The WASM file is corrupted or incompatible\n\nError details:",
                                                         "- Type: ".concat(n.type),
                                                         "- Message: ".concat(n.message),
@@ -277,14 +278,14 @@ e.exports = (() => {
                     async function (e = {}) {
                         let t, r;
                         var i,
-                            o = !!globalThis.window,
-                            a = !!globalThis.WorkerGlobalScope;
+                            a = !!globalThis.window,
+                            o = !!globalThis.WorkerGlobalScope;
                         function s() {
                             function e(e) {
-                                let o = n;
+                                let a = n;
                                 ((r = t = 0),
                                     (n = new Map()),
-                                    o.forEach((t) => {
+                                    a.forEach((t) => {
                                         try {
                                             t(e);
                                         } catch (e) {
@@ -298,29 +299,29 @@ e.exports = (() => {
                                 r = 0,
                                 n = new Map(),
                                 i = null,
-                                o = null;
+                                a = null;
                             ((this.requestAnimationFrame = function (i) {
                                 t ||= requestAnimationFrame(e.bind(this));
-                                let o = ++r;
-                                return (n.set(o, i), o);
+                                let a = ++r;
+                                return (n.set(a, i), a);
                             }),
                                 (this.cancelAnimationFrame = function (e) {
                                     (n.delete(e), t && 0 == n.size && (cancelAnimationFrame(t), (t = 0)));
                                 }),
                                 (this.Mc = function (e) {
-                                    (o && (document.body.remove(o), (o = null)),
+                                    (a && (document.body.remove(a), (a = null)),
                                         e ||
-                                            (((o = document.createElement("div")).style.backgroundColor = "black"),
-                                            (o.style.position = "fixed"),
-                                            (o.style.right = 0),
-                                            (o.style.top = 0),
-                                            (o.style.color = "white"),
-                                            (o.style.padding = "4px"),
-                                            (o.innerHTML = "RIVE FPS"),
+                                            (((a = document.createElement("div")).style.backgroundColor = "black"),
+                                            (a.style.position = "fixed"),
+                                            (a.style.right = 0),
+                                            (a.style.top = 0),
+                                            (a.style.color = "white"),
+                                            (a.style.padding = "4px"),
+                                            (a.innerHTML = "RIVE FPS"),
                                             (e = function (e) {
-                                                o.innerHTML = "RIVE FPS " + e.toFixed(1);
+                                                a.innerHTML = "RIVE FPS " + e.toFixed(1);
                                             }),
-                                            document.body.appendChild(o)),
+                                            document.body.appendChild(a)),
                                         (i = new (function () {
                                             let t = 0,
                                                 r = 0;
@@ -333,7 +334,7 @@ e.exports = (() => {
                                         })()));
                                 }),
                                 (this.Jc = function () {
-                                    (o && (document.body.remove(o), (o = null)), (i = null));
+                                    (a && (document.body.remove(a), (a = null)), (i = null));
                                 }),
                                 (this.mc = function () {}));
                         }
@@ -405,12 +406,12 @@ e.exports = (() => {
                                     },
                                     loadContents: function (t) {
                                         var r, n, i;
-                                        let o = e.ptrToAsset(t);
+                                        let a = e.ptrToAsset(t);
                                         return (
-                                            "" !== (t = o.cdnUuid) &&
-                                            ((r = o.cdnBaseUrl + "/" + t),
+                                            "" !== (t = a.cdnUuid) &&
+                                            ((r = a.cdnBaseUrl + "/" + t),
                                             (n = (e) => {
-                                                o.decode(new Uint8Array(e.response));
+                                                a.decode(new Uint8Array(e.response));
                                             }),
                                             ((i = new XMLHttpRequest()).responseType = "arraybuffer"),
                                             (i.onreadystatechange = function () {
@@ -434,21 +435,21 @@ e.exports = (() => {
                                         return !1;
                                     },
                                 })));
-                            let o = e.computeAlignment;
+                            let a = e.computeAlignment;
                             e.computeAlignment = function (e, t, r, n, i = 1) {
-                                return o.call(this, e, t, r, n, i);
+                                return a.call(this, e, t, r, n, i);
                             };
                         };
                         let c =
                                 "createConicGradient createImageData createLinearGradient createPattern createRadialGradient getContextAttributes getImageData getLineDash getTransform isContextLost isPointInPath isPointInStroke measureText".split(
                                     " ",
                                 ),
-                            f = new (function () {
+                            d = new (function () {
                                 function e() {
                                     if (!t) {
                                         let l;
                                         var e = document.createElement("canvas"),
-                                            a = {
+                                            o = {
                                                 alpha: 1,
                                                 depth: 0,
                                                 stencil: 0,
@@ -462,13 +463,13 @@ e.exports = (() => {
                                                 renderViaOffscreenBackBuffer: 1,
                                             };
                                         if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-                                            if (((l = e.getContext("webgl", a)), (r = 1), !l))
+                                            if (((l = e.getContext("webgl", o)), (r = 1), !l))
                                                 return (
                                                     console.log("No WebGL support. Image mesh will not be drawn."), !1
                                                 );
-                                        } else if ((l = e.getContext("webgl2", a))) r = 2;
+                                        } else if ((l = e.getContext("webgl2", o))) r = 2;
                                         else {
-                                            if (!(l = e.getContext("webgl", a)))
+                                            if (!(l = e.getContext("webgl", o)))
                                                 return (
                                                     console.log("No WebGL support. Image mesh will not be drawn."), !1
                                                 );
@@ -529,11 +530,11 @@ e.exports = (() => {
                                             l.bindAttribLocation(e, 0, "vertex"),
                                             l.bindAttribLocation(e, 1, "uv"),
                                             l.linkProgram(e),
-                                            0 < ((a = l.getProgramInfoLog(e)) || "").trim().length)
+                                            0 < ((o = l.getProgramInfoLog(e)) || "").trim().length)
                                         )
-                                            throw a;
+                                            throw o;
                                         ((i = l.getUniformLocation(e, "mat")),
-                                            (o = l.getUniformLocation(e, "translate")),
+                                            (a = l.getUniformLocation(e, "translate")),
                                             l.useProgram(e),
                                             l.bindBuffer(l.ARRAY_BUFFER, l.createBuffer()),
                                             l.enableVertexAttribArray(0),
@@ -549,8 +550,8 @@ e.exports = (() => {
                                     r = 0,
                                     n = 0,
                                     i = null,
-                                    o = null,
-                                    a = 0,
+                                    a = null,
+                                    o = 0,
                                     s = 0,
                                     u = !1,
                                     c = "";
@@ -581,25 +582,25 @@ e.exports = (() => {
                                               i)
                                             : null;
                                     }));
-                                let f = new l(8),
-                                    d = new l(8),
+                                let d = new l(8),
+                                    f = new l(8),
                                     p = new l(10),
                                     h = new l(10);
                                 ((this.Lc = function (r, n, l, u, m) {
                                     if (e()) {
-                                        var v = f.push(r),
-                                            g = d.push(n);
+                                        var g = d.push(r),
+                                            y = f.push(n);
                                         if (t.canvas) {
                                             if (
-                                                (t.canvas.width != v || t.canvas.height != g) &&
-                                                ((t.canvas.width = v),
-                                                (t.canvas.height = g),
-                                                t.drawingBufferWidth < v || t.drawingBufferHeight < g)
+                                                (t.canvas.width != g || t.canvas.height != y) &&
+                                                ((t.canvas.width = g),
+                                                (t.canvas.height = y),
+                                                t.drawingBufferWidth < g || t.drawingBufferHeight < y)
                                             ) {
                                                 let e =
-                                                    v +
-                                                    "x" +
                                                     g +
+                                                    "x" +
+                                                    y +
                                                     " requested, " +
                                                     t.drawingBufferWidth +
                                                     "x" +
@@ -613,58 +614,58 @@ e.exports = (() => {
                                                             "). Image meshes may not render.",
                                                     ));
                                             }
-                                            for (var y of (t.viewport(0, g - n, r, n),
+                                            for (var v of (t.viewport(0, y - n, r, n),
                                             t.disable(t.SCISSOR_TEST),
                                             t.clearColor(0, 0, 0, 0),
                                             t.clear(t.COLOR_BUFFER_BIT),
                                             t.enable(t.SCISSOR_TEST),
                                             l.sort((e, t) => t.tc - e.tc),
-                                            (v = p.push(u)),
-                                            a != v && (t.bufferData(t.ARRAY_BUFFER, 8 * v, t.DYNAMIC_DRAW), (a = v)),
+                                            (g = p.push(u)),
+                                            o != g && (t.bufferData(t.ARRAY_BUFFER, 8 * g, t.DYNAMIC_DRAW), (o = g)),
+                                            (g = 0),
+                                            l))
+                                                (t.bufferSubData(t.ARRAY_BUFFER, g, v.Tb), (g += 4 * v.Tb.length));
+                                            for (var b of (console.assert(g == 4 * u), l))
+                                                (t.bufferSubData(t.ARRAY_BUFFER, g, b.xc), (g += 4 * b.xc.length));
+                                            for (var w of (console.assert(g == 8 * u),
+                                            (g = h.push(m)),
+                                            s != g &&
+                                                (t.bufferData(t.ELEMENT_ARRAY_BUFFER, 2 * g, t.DYNAMIC_DRAW), (s = g)),
                                             (v = 0),
                                             l))
-                                                (t.bufferSubData(t.ARRAY_BUFFER, v, y.Tb), (v += 4 * y.Tb.length));
-                                            for (var b of (console.assert(v == 4 * u), l))
-                                                (t.bufferSubData(t.ARRAY_BUFFER, v, b.xc), (v += 4 * b.xc.length));
-                                            for (var w of (console.assert(v == 8 * u),
-                                            (v = h.push(m)),
-                                            s != v &&
-                                                (t.bufferData(t.ELEMENT_ARRAY_BUFFER, 2 * v, t.DYNAMIC_DRAW), (s = v)),
-                                            (y = 0),
-                                            l))
-                                                (t.bufferSubData(t.ELEMENT_ARRAY_BUFFER, y, w.indices),
-                                                    (y += 2 * w.indices.length));
-                                            for (let e of (console.assert(y == 2 * m),
+                                                (t.bufferSubData(t.ELEMENT_ARRAY_BUFFER, v, w.indices),
+                                                    (v += 2 * w.indices.length));
+                                            for (let e of (console.assert(v == 2 * m),
                                             (w = 0),
                                             (b = !0),
-                                            (v = y = 0),
+                                            (g = v = 0),
                                             l)) {
                                                 (e.image.Ib != w &&
                                                     (t.bindTexture(t.TEXTURE_2D, e.image.Hb || null), (w = e.image.Ib)),
                                                     e.ed
-                                                        ? (t.scissor(e.Yb, g - e.Zb - e.fc, e.od, e.fc), (b = !0))
-                                                        : b && (t.scissor(0, g - n, r, n), (b = !1)),
+                                                        ? (t.scissor(e.Yb, y - e.Zb - e.fc, e.od, e.fc), (b = !0))
+                                                        : b && (t.scissor(0, y - n, r, n), (b = !1)),
                                                     (l = 2 / r));
-                                                let a = -2 / n;
+                                                let o = -2 / n;
                                                 (t.uniform4f(
                                                     i,
                                                     e.ib[0] * l * e.Ab,
-                                                    e.ib[1] * a * e.Bb,
+                                                    e.ib[1] * o * e.Bb,
                                                     e.ib[2] * l * e.Ab,
-                                                    e.ib[3] * a * e.Bb,
+                                                    e.ib[3] * o * e.Bb,
                                                 ),
                                                     t.uniform2f(
-                                                        o,
+                                                        a,
                                                         e.ib[4] * l * e.Ab + l * (e.Yb - e.bd * e.Ab) - 1,
-                                                        e.ib[5] * a * e.Bb + a * (e.Zb - e.cd * e.Bb) + 1,
+                                                        e.ib[5] * o * e.Bb + o * (e.Zb - e.cd * e.Bb) + 1,
                                                     ),
-                                                    t.vertexAttribPointer(0, 2, t.FLOAT, !1, 0, v),
-                                                    t.vertexAttribPointer(1, 2, t.FLOAT, !1, 0, v + 4 * u),
-                                                    t.drawElements(t.TRIANGLES, e.indices.length, t.UNSIGNED_SHORT, y),
-                                                    (v += 4 * e.Tb.length),
-                                                    (y += 2 * e.indices.length));
+                                                    t.vertexAttribPointer(0, 2, t.FLOAT, !1, 0, g),
+                                                    t.vertexAttribPointer(1, 2, t.FLOAT, !1, 0, g + 4 * u),
+                                                    t.drawElements(t.TRIANGLES, e.indices.length, t.UNSIGNED_SHORT, v),
+                                                    (g += 4 * e.Tb.length),
+                                                    (v += 2 * e.indices.length));
                                             }
-                                            (console.assert(v == 4 * u), console.assert(y == 2 * m));
+                                            (console.assert(g == 4 * u), console.assert(v == 2 * m));
                                         }
                                     }
                                 }),
@@ -672,7 +673,7 @@ e.exports = (() => {
                                         return e() && t.canvas;
                                     }));
                             })(),
-                            d = e.onRuntimeInitialized;
+                            f = e.onRuntimeInitialized;
                         e.onRuntimeInitialized = function () {
                             function t(e) {
                                 switch (e) {
@@ -724,39 +725,39 @@ e.exports = (() => {
                                 );
                             }
                             function n() {
-                                for (let e of (0 < x.length &&
-                                    (f.Lc(E.drawWidth(), E.drawHeight(), x, C, k),
-                                    (x = []),
-                                    (k = C = 0),
-                                    E.reset(512, 512)),
-                                S)) {
+                                for (let e of (0 < C.length &&
+                                    (d.Lc(x.drawWidth(), x.drawHeight(), C, T, S),
+                                    (C = []),
+                                    (S = T = 0),
+                                    x.reset(512, 512)),
+                                E)) {
                                     for (let t of e.Na) t();
                                     e.Na = [];
                                 }
-                                S.clear();
+                                E.clear();
                             }
-                            d && d();
+                            f && f();
                             var i = e.RenderPaintStyle;
-                            let o = e.RenderPath,
-                                a = e.RenderPaint,
+                            let a = e.RenderPath,
+                                o = e.RenderPaint,
                                 l = e.Renderer,
                                 u = e.StrokeCap,
                                 p = e.StrokeJoin,
                                 h = e.BlendMode,
                                 m = i.fill,
-                                v = i.stroke,
-                                g = e.FillRule.evenOdd,
-                                y = 1;
+                                g = i.stroke,
+                                y = e.FillRule.evenOdd,
+                                v = 1;
                             var b = e.RenderImage.extend("CanvasRenderImage", {
                                     __construct: function ({ ob: e, yb: t } = {}) {
                                         (this.__parent.__construct.call(this),
-                                            (this.Ib = y),
-                                            (y = (y + 1) & 0x7fffffff || 1),
+                                            (this.Ib = v),
+                                            (v = (v + 1) & 0x7fffffff || 1),
                                             (this.ob = e),
                                             (this.yb = t));
                                     },
                                     __destruct: function () {
-                                        (this.Hb && (f.Ic(this.Hb), URL.revokeObjectURL(this.Wb)),
+                                        (this.Hb && (d.Ic(this.Hb), URL.revokeObjectURL(this.Wb)),
                                             this.__parent.__destruct.call(this));
                                     },
                                     decode: function (e) {
@@ -766,21 +767,21 @@ e.exports = (() => {
                                         ((t.Wb = URL.createObjectURL(new Blob([e], { type: "image/png" }))),
                                             (r.onload = function () {
                                                 ((t.Ac = r),
-                                                    (t.Hb = f.Hc(r)),
+                                                    (t.Hb = d.Hc(r)),
                                                     t.size(r.width, r.height),
                                                     t.ob && t.ob(t));
                                             }),
                                             (r.src = t.Wb));
                                     },
                                 }),
-                                w = o.extend("CanvasRenderPath", {
+                                w = a.extend("CanvasRenderPath", {
                                     __construct: function () {
                                         (this.__parent.__construct.call(this), (this.Ya = new Path2D()));
                                     },
                                     rewind: function () {
                                         this.Ya = new Path2D();
                                     },
-                                    addPath: function (e, t, r, n, i, o, a) {
+                                    addPath: function (e, t, r, n, i, a, o) {
                                         var s = this.Ya,
                                             l = s.addPath;
                                         e = e.Ya;
@@ -789,8 +790,8 @@ e.exports = (() => {
                                             (u.b = r),
                                             (u.c = n),
                                             (u.d = i),
-                                            (u.e = o),
-                                            (u.f = a),
+                                            (u.e = a),
+                                            (u.f = o),
                                             l.call(s, e, u));
                                     },
                                     fillRule: function (e) {
@@ -802,14 +803,14 @@ e.exports = (() => {
                                     lineTo: function (e, t) {
                                         this.Ya.lineTo(e, t);
                                     },
-                                    cubicTo: function (e, t, r, n, i, o) {
-                                        this.Ya.bezierCurveTo(e, t, r, n, i, o);
+                                    cubicTo: function (e, t, r, n, i, a) {
+                                        this.Ya.bezierCurveTo(e, t, r, n, i, a);
                                     },
                                     close: function () {
                                         this.Ya.closePath();
                                     },
                                 }),
-                                _ = a.extend("CanvasRenderPaint", {
+                                _ = o.extend("CanvasRenderPaint", {
                                     color: function (e) {
                                         this.Xb = r(e);
                                     },
@@ -860,53 +861,53 @@ e.exports = (() => {
                                     },
                                     completeGradient: function () {},
                                     draw: function (e, t, n, i) {
-                                        let o = this.Dc;
-                                        var a = this.Xb,
+                                        let a = this.Dc;
+                                        var o = this.Xb,
                                             s = this.lb;
                                         let l = e.globalCompositeOperation,
                                             u = e.globalAlpha;
                                         if (((e.globalCompositeOperation = this.zc), (e.globalAlpha = i), null != s)) {
-                                            a = s.uc;
+                                            o = s.uc;
                                             let t = s.vc,
                                                 n = s.bc;
                                             var c = s.cc;
                                             ((i = s.Sb),
                                                 s.Zc
-                                                    ? ((s = n - a),
+                                                    ? ((s = n - o),
                                                       (c -= t),
-                                                      (a = e.createRadialGradient(
-                                                          a,
+                                                      (o = e.createRadialGradient(
+                                                          o,
                                                           t,
                                                           0,
-                                                          a,
+                                                          o,
                                                           t,
                                                           Math.sqrt(s * s + c * c),
                                                       )))
-                                                    : (a = e.createLinearGradient(a, t, n, c)));
+                                                    : (o = e.createLinearGradient(o, t, n, c)));
                                             for (let e = 0, t = i.length; e < t; e++)
-                                                ((s = i[e]), a.addColorStop(s.stop, r(s.color)));
-                                            ((this.Xb = a), (this.lb = null));
+                                                ((s = i[e]), o.addColorStop(s.stop, r(s.color)));
+                                            ((this.Xb = o), (this.lb = null));
                                         }
-                                        switch (o) {
-                                            case v:
-                                                ((e.strokeStyle = a),
+                                        switch (a) {
+                                            case g:
+                                                ((e.strokeStyle = o),
                                                     (e.lineWidth = this.Ec),
                                                     (e.lineCap = this.Fb),
                                                     (e.lineJoin = this.Gb),
                                                     e.stroke(t));
                                                 break;
                                             case m:
-                                                ((e.fillStyle = a), e.fill(t, n));
+                                                ((e.fillStyle = o), e.fill(t, n));
                                         }
                                         ((e.globalCompositeOperation = l), (e.globalAlpha = u));
                                     },
                                 });
-                            let S = new Set(),
-                                E = null,
-                                x = [],
-                                C = 0,
-                                k = 0;
-                            var T = (e.CanvasRenderer = l.extend("Renderer", {
+                            let E = new Set(),
+                                x = null,
+                                C = [],
+                                T = 0,
+                                S = 0;
+                            var P = (e.CanvasRenderer = l.extend("Renderer", {
                                 __construct: function (e) {
                                     (this.__parent.__construct.call(this),
                                         (this.Xa = [1, 0, 0, 1, 0, 0]),
@@ -925,20 +926,20 @@ e.exports = (() => {
                                     if (6 > e) throw "restore() called without matching save().";
                                     (this.Xa.splice(e), this.Ka.pop(), this.Na.push(this.Ha.restore.bind(this.Ha)));
                                 },
-                                transform: function (e, t, r, n, i, o) {
-                                    let a = this.Xa,
-                                        s = a.length - 6;
-                                    (a.splice(
+                                transform: function (e, t, r, n, i, a) {
+                                    let o = this.Xa,
+                                        s = o.length - 6;
+                                    (o.splice(
                                         s,
                                         6,
-                                        a[s] * e + a[s + 2] * t,
-                                        a[s + 1] * e + a[s + 3] * t,
-                                        a[s] * r + a[s + 2] * n,
-                                        a[s + 1] * r + a[s + 3] * n,
-                                        a[s] * i + a[s + 2] * o + a[s + 4],
-                                        a[s + 1] * i + a[s + 3] * o + a[s + 5],
+                                        o[s] * e + o[s + 2] * t,
+                                        o[s + 1] * e + o[s + 3] * t,
+                                        o[s] * r + o[s + 2] * n,
+                                        o[s + 1] * r + o[s + 3] * n,
+                                        o[s] * i + o[s + 2] * a + o[s + 4],
+                                        o[s + 1] * i + o[s + 3] * a + o[s + 5],
                                     ),
-                                        this.Na.push(this.Ha.transform.bind(this.Ha, e, t, r, n, i, o)));
+                                        this.Na.push(this.Ha.transform.bind(this.Ha, e, t, r, n, i, a)));
                                 },
                                 rotate: function (e) {
                                     let t = Math.sin(e);
@@ -953,22 +954,22 @@ e.exports = (() => {
                                             t,
                                             this.Ha,
                                             e.Ya,
-                                            e.Vb === g ? "evenodd" : "nonzero",
+                                            e.Vb === y ? "evenodd" : "nonzero",
                                             Math.max(0, this.Ka[this.Ka.length - 1]),
                                         ),
                                     );
                                 },
                                 _drawRiveImage: function (e, r, n, i) {
-                                    var o = e.Ac;
-                                    if (o) {
-                                        var a = this.Ha,
+                                    var a = e.Ac;
+                                    if (a) {
+                                        var o = this.Ha,
                                             s = t(n),
                                             l = Math.max(0, i * this.Ka[this.Ka.length - 1]);
                                         this.Na.push(function () {
-                                            ((a.globalCompositeOperation = s),
-                                                (a.globalAlpha = l),
-                                                a.drawImage(o, 0, 0),
-                                                (a.globalAlpha = 1));
+                                            ((o.globalCompositeOperation = s),
+                                                (o.globalAlpha = l),
+                                                o.drawImage(a, 0, 0),
+                                                (o.globalAlpha = 1));
                                         });
                                     }
                                 },
@@ -977,12 +978,12 @@ e.exports = (() => {
                                         r = t.length - 6;
                                     for (let n = 0; 6 > n; ++n) e[n] = t[r + n];
                                 },
-                                _drawImageMesh: function (r, i, o, a, s, l, u, c, d, p, h, m, v, g) {
-                                    let y, b, w;
+                                _drawImageMesh: function (r, i, a, o, s, l, u, c, f, p, h, m, g, y) {
+                                    let v, b, w;
                                     try {
-                                        ((y = e.HEAPF32.slice(s >> 2, (s >> 2) + l)),
+                                        ((v = e.HEAPF32.slice(s >> 2, (s >> 2) + l)),
                                             (b = e.HEAPF32.slice(u >> 2, (u >> 2) + c)),
-                                            (w = e.HEAPU16.slice(d >> 1, (d >> 1) + p)));
+                                            (w = e.HEAPU16.slice(f >> 1, (f >> 1) + p)));
                                     } catch (e) {
                                         console.error(
                                             "[Rive] _drawImageMesh: failed to read mesh data from WASM heap. Mesh skipped for this frame.",
@@ -991,65 +992,65 @@ e.exports = (() => {
                                     }
                                     ((i = this.Ha.canvas.width),
                                         (s = this.Ha.canvas.height),
-                                        (u = v - h),
-                                        (c = g - m),
+                                        (u = g - h),
+                                        (c = y - m),
                                         (h = Math.max(h, 0)),
                                         (m = Math.max(m, 0)));
-                                    let _ = (v = Math.min(v, i)) - h,
-                                        T = (g = Math.min(g, s)) - m;
+                                    let _ = (g = Math.min(g, i)) - h,
+                                        P = (y = Math.min(y, s)) - m;
                                     if (
                                         (console.assert(_ <= Math.min(u, i)),
-                                        console.assert(T <= Math.min(c, s)),
-                                        !(0 >= _ || 0 >= T))
+                                        console.assert(P <= Math.min(c, s)),
+                                        !(0 >= _ || 0 >= P))
                                     ) {
-                                        ((v = _ < u || T < c), (i = g = 1));
-                                        var M = Math.ceil(_ * g),
-                                            P = Math.ceil(T * i);
-                                        ((s = f.ad()),
-                                            M > s && ((g *= s / M), (M = s)),
-                                            P > s && ((i *= s / P), (P = s)),
-                                            E || (E = new e.DynamicRectanizer(s)).reset(512, 512),
-                                            0 > (s = E.addRect(M, P)) &&
-                                                (n(), S.add(this), console.assert(0 <= (s = E.addRect(M, P)))));
+                                        ((g = _ < u || P < c), (i = y = 1));
+                                        var M = Math.ceil(_ * y),
+                                            k = Math.ceil(P * i);
+                                        ((s = d.ad()),
+                                            M > s && ((y *= s / M), (M = s)),
+                                            k > s && ((i *= s / k), (k = s)),
+                                            x || (x = new e.DynamicRectanizer(s)).reset(512, 512),
+                                            0 > (s = x.addRect(M, k)) &&
+                                                (n(), E.add(this), console.assert(0 <= (s = x.addRect(M, k)))));
                                         var A = 65535 & s,
-                                            I = s >> 16;
-                                        (x.push({
+                                            R = s >> 16;
+                                        (C.push({
                                             ib: this.Xa.slice(this.Xa.length - 6),
                                             image: r,
                                             Yb: A,
-                                            Zb: I,
+                                            Zb: R,
                                             bd: h,
                                             cd: m,
                                             od: M,
-                                            fc: P,
-                                            Ab: g,
+                                            fc: k,
+                                            Ab: y,
                                             Bb: i,
-                                            Tb: y,
+                                            Tb: v,
                                             xc: b,
                                             indices: w,
-                                            ed: v,
-                                            tc: (r.Ib << 1) | !!v,
+                                            ed: g,
+                                            tc: (r.Ib << 1) | !!g,
                                         }),
-                                            (C += l),
-                                            (k += p));
+                                            (T += l),
+                                            (S += p));
                                         var O = this.Ha,
-                                            R = t(o),
-                                            L = Math.max(0, a * this.Ka[this.Ka.length - 1]);
+                                            I = t(a),
+                                            D = Math.max(0, o * this.Ka[this.Ka.length - 1]);
                                         this.Na.push(function () {
                                             (O.save(),
                                                 O.resetTransform(),
-                                                (O.globalCompositeOperation = R),
-                                                (O.globalAlpha = L));
-                                            let e = f.canvas();
-                                            (e && O.drawImage(e, A, I, M, P, h, m, _, T), O.restore());
+                                                (O.globalCompositeOperation = I),
+                                                (O.globalAlpha = D));
+                                            let e = d.canvas();
+                                            (e && O.drawImage(e, A, R, M, k, h, m, _, P), O.restore());
                                         });
                                     }
                                 },
                                 _clipPath: function (e) {
-                                    this.Na.push(this.Ha.clip.bind(this.Ha, e.Ya, e.Vb === g ? "evenodd" : "nonzero"));
+                                    this.Na.push(this.Ha.clip.bind(this.Ha, e.Ya, e.Vb === y ? "evenodd" : "nonzero"));
                                 },
                                 clear: function () {
-                                    (S.add(this),
+                                    (E.add(this),
                                         this.Na.push(
                                             this.Ha.clearRect.bind(this.Ha, 0, 0, this.Ub.width, this.Ub.height),
                                         ));
@@ -1060,7 +1061,7 @@ e.exports = (() => {
                                 },
                             }));
                             ((e.makeRenderer = function (e) {
-                                let t = new T(e),
+                                let t = new P(e),
                                     r = t.Ha;
                                 return new Proxy(t, {
                                     get(e, n) {
@@ -1103,7 +1104,7 @@ e.exports = (() => {
                                         return new w();
                                     },
                                     makeRenderImage: function () {
-                                        let e = P;
+                                        let e = k;
                                         return new b({
                                             yb: () => {
                                                 e.total++;
@@ -1118,7 +1119,7 @@ e.exports = (() => {
                                     },
                                 }));
                             let M = e.load,
-                                P = null;
+                                k = null;
                             e.load = function (t, r, n = !0) {
                                 let i = new e.FallbackFileAssetLoader();
                                 return (
@@ -1126,7 +1127,7 @@ e.exports = (() => {
                                     n && ((r = new e.CDNFileAssetLoader()), i.addLoader(r)),
                                     new Promise(function (e) {
                                         let r = null;
-                                        ((P = {
+                                        ((k = {
                                             total: 0,
                                             loaded: 0,
                                             ready: function () {
@@ -1134,7 +1135,7 @@ e.exports = (() => {
                                             },
                                         }),
                                             (r = M(t, i)),
-                                            0 == P.total && e(r));
+                                            0 == k.total && e(r));
                                     })
                                 );
                             };
@@ -1149,19 +1150,19 @@ e.exports = (() => {
                                 (i.mc = n),
                                 (e.resolveAnimationFrame = n),
                                 (e.cleanup = function () {
-                                    E && E.delete();
+                                    x && x.delete();
                                 }));
                         };
                         var p = "./this.program";
-                        a && (n = self.location.href);
+                        o && (n = self.location.href);
                         var h,
                             m,
-                            v = "";
-                        if (o || a) {
+                            g = "";
+                        if (a || o) {
                             try {
-                                v = new URL(".", n).href;
+                                g = new URL(".", n).href;
                             } catch {}
-                            (a &&
+                            (o &&
                                 (m = (e) => {
                                     var t = new XMLHttpRequest();
                                     return (
@@ -1172,7 +1173,7 @@ e.exports = (() => {
                                     );
                                 }),
                                 (h = async (e) => {
-                                    if (L(e))
+                                    if (D(e))
                                         return new Promise((t, r) => {
                                             var n = new XMLHttpRequest();
                                             (n.open("GET", e, !0),
@@ -1190,43 +1191,43 @@ e.exports = (() => {
                                     throw Error(t.status + " : " + t.url);
                                 }));
                         }
-                        var g,
-                            y,
+                        var y,
+                            v,
                             b,
                             w,
                             _,
-                            S,
                             E,
                             x,
                             C,
-                            k,
                             T,
-                            M,
+                            S,
                             P,
+                            M,
+                            k,
                             A,
-                            I = console.log.bind(console),
+                            R = console.log.bind(console),
                             O = console.error.bind(console),
-                            R = !1,
-                            L = (e) => e.startsWith("file://"),
-                            D = !1;
-                        function F() {
-                            var t = t8.buffer;
+                            I = !1,
+                            D = (e) => e.startsWith("file://"),
+                            N = !1;
+                        function L() {
+                            var t = t4.buffer;
                             ((e.HEAP8 = _ = new Int8Array(t)),
-                                (E = new Int16Array(t)),
-                                (e.HEAPU8 = S = new Uint8Array(t)),
-                                (e.HEAPU16 = x = new Uint16Array(t)),
-                                (e.HEAP32 = C = new Int32Array(t)),
-                                (e.HEAPU32 = k = new Uint32Array(t)),
-                                (e.HEAPF32 = T = new Float32Array(t)),
+                                (x = new Int16Array(t)),
+                                (e.HEAPU8 = E = new Uint8Array(t)),
+                                (e.HEAPU16 = C = new Uint16Array(t)),
+                                (e.HEAP32 = T = new Int32Array(t)),
+                                (e.HEAPU32 = S = new Uint32Array(t)),
+                                (e.HEAPF32 = P = new Float32Array(t)),
                                 (M = new Float64Array(t)),
-                                (P = new BigInt64Array(t)),
+                                (k = new BigInt64Array(t)),
                                 (A = new BigUint64Array(t)));
                         }
-                        function N(t) {
+                        function F(t) {
                             throw (
                                 e.onAbort?.(t),
                                 O((t = "Aborted(" + t + ")")),
-                                (R = !0),
+                                (I = !0),
                                 (t = new WebAssembly.RuntimeError(t + ". Build with -sASSERTIONS for more info.")),
                                 w?.(t),
                                 t
@@ -1241,16 +1242,16 @@ e.exports = (() => {
                         var B = (t) => {
                                 for (; 0 < t.length;) t.shift()(e);
                             },
-                            U = [],
                             $ = [],
-                            V = () => {
+                            U = [],
+                            W = () => {
                                 var t = e.preRun.shift();
-                                $.push(t);
+                                U.push(t);
                             },
-                            H = !0,
-                            K = () => {
-                                var e = C[eN >> 2];
-                                return ((eN += 4), e);
+                            V = !0,
+                            H = () => {
+                                var e = T[eF >> 2];
+                                return ((eF += 4), e);
                             },
                             z = (e, t) => {
                                 for (var r = 0, n = e.length - 1; 0 <= n; n--) {
@@ -1264,7 +1265,7 @@ e.exports = (() => {
                                 if (t) for (; r; r--) e.unshift("..");
                                 return e;
                             },
-                            W = (e) => {
+                            K = (e) => {
                                 var t = "/" === e.charAt(0),
                                     r = "/" === e.slice(-1);
                                 return (
@@ -1278,35 +1279,35 @@ e.exports = (() => {
                                     (t ? "/" : "") + e
                                 );
                             },
-                            G = (e) => {
+                            Y = (e) => {
                                 var t = /^(\/?|)([\s\S]*?)((?:\.{1,2}|[^\/]+?|)(\.[^.\/]*|))(?:[\/]*)$/
                                     .exec(e)
                                     .slice(1);
                                 return ((e = t[0]), (t = t[1]), e || t) ? e + (t &&= t.slice(0, -1)) : ".";
                             },
-                            q = (e) => {
-                                (q = (e) => crypto.getRandomValues(e))(e);
+                            G = (e) => {
+                                (G = (e) => crypto.getRandomValues(e))(e);
                             },
-                            Y = globalThis.TextDecoder && new TextDecoder(),
+                            q = globalThis.TextDecoder && new TextDecoder(),
                             X = (e, t, r, n) => {
                                 if (((r = t + r), n)) return r;
                                 for (; e[t] && !(t >= r);) ++t;
                                 return t;
                             },
                             J = (e, t = 0, r, n) => {
-                                if (16 < (r = X(e, t, r, n)) - t && e.buffer && Y) return Y.decode(e.subarray(t, r));
+                                if (16 < (r = X(e, t, r, n)) - t && e.buffer && q) return q.decode(e.subarray(t, r));
                                 for (n = ""; t < r;) {
                                     var i = e[t++];
                                     if (128 & i) {
-                                        var o = 63 & e[t++];
-                                        if (192 == (224 & i)) n += String.fromCharCode(((31 & i) << 6) | o);
+                                        var a = 63 & e[t++];
+                                        if (192 == (224 & i)) n += String.fromCharCode(((31 & i) << 6) | a);
                                         else {
-                                            var a = 63 & e[t++];
+                                            var o = 63 & e[t++];
                                             65536 >
                                             (i =
                                                 224 == (240 & i)
-                                                    ? ((15 & i) << 12) | (o << 6) | a
-                                                    : ((7 & i) << 18) | (o << 12) | (a << 6) | (63 & e[t++]))
+                                                    ? ((15 & i) << 12) | (a << 6) | o
+                                                    : ((7 & i) << 18) | (a << 12) | (o << 6) | (63 & e[t++]))
                                                 ? (n += String.fromCharCode(i))
                                                 : ((i -= 65536),
                                                   (n += String.fromCharCode(55296 | (i >> 10), 56320 | (1023 & i))));
@@ -1333,33 +1334,33 @@ e.exports = (() => {
                                 if (!(0 < n)) return 0;
                                 var i = r;
                                 n = r + n - 1;
-                                for (var o = 0; o < e.length; ++o) {
-                                    var a = e.codePointAt(o);
-                                    if (127 >= a) {
+                                for (var a = 0; a < e.length; ++a) {
+                                    var o = e.codePointAt(a);
+                                    if (127 >= o) {
                                         if (r >= n) break;
-                                        t[r++] = a;
-                                    } else if (2047 >= a) {
+                                        t[r++] = o;
+                                    } else if (2047 >= o) {
                                         if (r + 1 >= n) break;
-                                        ((t[r++] = 192 | (a >> 6)), (t[r++] = 128 | (63 & a)));
-                                    } else if (65535 >= a) {
+                                        ((t[r++] = 192 | (o >> 6)), (t[r++] = 128 | (63 & o)));
+                                    } else if (65535 >= o) {
                                         if (r + 2 >= n) break;
-                                        ((t[r++] = 224 | (a >> 12)),
-                                            (t[r++] = 128 | ((a >> 6) & 63)),
-                                            (t[r++] = 128 | (63 & a)));
+                                        ((t[r++] = 224 | (o >> 12)),
+                                            (t[r++] = 128 | ((o >> 6) & 63)),
+                                            (t[r++] = 128 | (63 & o)));
                                     } else {
                                         if (r + 3 >= n) break;
-                                        ((t[r++] = 240 | (a >> 18)),
-                                            (t[r++] = 128 | ((a >> 12) & 63)),
-                                            (t[r++] = 128 | ((a >> 6) & 63)),
-                                            (t[r++] = 128 | (63 & a)),
-                                            o++);
+                                        ((t[r++] = 240 | (o >> 18)),
+                                            (t[r++] = 128 | ((o >> 12) & 63)),
+                                            (t[r++] = 128 | ((o >> 6) & 63)),
+                                            (t[r++] = 128 | (63 & o)),
+                                            a++);
                                     }
                                 }
                                 return ((t[r] = 0), r - i);
                             },
                             et = [];
                         function er(e, t) {
-                            ((et[e] = { input: [], output: [], ab: t }), eT(e, en));
+                            ((et[e] = { input: [], output: [], ab: t }), eP(e, en));
                         }
                         var en = {
                                 open(e) {
@@ -1375,15 +1376,15 @@ e.exports = (() => {
                                 },
                                 read(e, t, r, n) {
                                     if (!e.Ca || !e.Ca.ab.ec) throw new ep(60);
-                                    for (var i = 0, o = 0; o < n; o++) {
+                                    for (var i = 0, a = 0; a < n; a++) {
                                         try {
-                                            var a = e.Ca.ab.ec(e.Ca);
+                                            var o = e.Ca.ab.ec(e.Ca);
                                         } catch (e) {
                                             throw new ep(29);
                                         }
-                                        if (void 0 === a && 0 === i) throw new ep(6);
-                                        if (null == a) break;
-                                        (i++, (t[r + o] = a));
+                                        if (void 0 === o && 0 === i) throw new ep(6);
+                                        if (null == o) break;
+                                        (i++, (t[r + a] = o));
                                     }
                                     return (i && (e.node.gb = Date.now()), i);
                                 },
@@ -1433,7 +1434,7 @@ e.exports = (() => {
                                                     node: { eb: ei.za.eb, Wa: ei.za.Wa, pb: ei.za.pb },
                                                     stream: {},
                                                 },
-                                                $b: { node: { eb: ei.za.eb, Wa: ei.za.Wa }, stream: ek },
+                                                $b: { node: { eb: ei.za.eb, Wa: ei.za.Wa }, stream: eS },
                                             }),
                                         16384 == (61440 & (r = eb(e, t, r, n)).mode)
                                             ? ((r.za = ei.Ua.dir.node), (r.xa = ei.Ua.dir.stream), (r.ya = {}))
@@ -1506,11 +1507,11 @@ e.exports = (() => {
                                     wb: (e, t, r, n) => ei.createNode(e, t, r, n),
                                     qc(e, t, r) {
                                         try {
-                                            var n = ey(t, r);
+                                            var n = ev(t, r);
                                         } catch (e) {}
                                         if (n) {
                                             if (16384 == (61440 & e.mode)) for (var i in n.ya) throw new ep(55);
-                                            if (eu[(i = eg(n.parent.id, n.name))] === n) eu[i] = n.jb;
+                                            if (eu[(i = ey(n.parent.id, n.name))] === n) eu[i] = n.jb;
                                             else
                                                 for (i = eu[i]; i;) {
                                                     if (i.jb === n) {
@@ -1530,7 +1531,7 @@ e.exports = (() => {
                                     },
                                     sc(e, t) {
                                         var r,
-                                            n = ey(e, t);
+                                            n = ev(e, t);
                                         for (r in n.ya) throw new ep(55);
                                         (delete e.ya[t], (e.Oa = e.Ra = Date.now()));
                                     },
@@ -1543,36 +1544,36 @@ e.exports = (() => {
                                 },
                                 xa: {
                                     read(e, t, r, n, i) {
-                                        var o = e.node.ya;
+                                        var a = e.node.ya;
                                         if (i >= e.node.Ga) return 0;
-                                        if (8 < (e = Math.min(e.node.Ga - i, n)) && o.subarray)
-                                            t.set(o.subarray(i, i + e), r);
-                                        else for (n = 0; n < e; n++) t[r + n] = o[i + n];
+                                        if (8 < (e = Math.min(e.node.Ga - i, n)) && a.subarray)
+                                            t.set(a.subarray(i, i + e), r);
+                                        else for (n = 0; n < e; n++) t[r + n] = a[i + n];
                                         return e;
                                     },
-                                    write(e, t, r, n, i, o) {
-                                        if ((t.buffer === _.buffer && (o = !1), !n)) return 0;
+                                    write(e, t, r, n, i, a) {
+                                        if ((t.buffer === _.buffer && (a = !1), !n)) return 0;
                                         if (
                                             (((e = e.node).Ra = e.Oa = Date.now()),
                                             t.subarray && (!e.ya || e.ya.subarray))
                                         ) {
-                                            if (o) return ((e.ya = t.subarray(r, r + n)), (e.Ga = n));
+                                            if (a) return ((e.ya = t.subarray(r, r + n)), (e.Ga = n));
                                             if (0 === e.Ga && 0 === i) return ((e.ya = t.slice(r, r + n)), (e.Ga = n));
                                             if (i + n <= e.Ga) return (e.ya.set(t.subarray(r, r + n), i), n);
                                         }
-                                        o = i + n;
-                                        var a = e.ya ? e.ya.length : 0;
+                                        a = i + n;
+                                        var o = e.ya ? e.ya.length : 0;
                                         if (
-                                            (a >= o ||
-                                                ((o = Math.max(o, (a * (1048576 > a ? 2 : 1.125)) >>> 0)),
-                                                0 != a && (o = Math.max(o, 256)),
-                                                (a = e.ya),
-                                                (e.ya = new Uint8Array(o)),
-                                                0 < e.Ga && e.ya.set(a.subarray(0, e.Ga), 0)),
+                                            (o >= a ||
+                                                ((a = Math.max(a, (o * (1048576 > o ? 2 : 1.125)) >>> 0)),
+                                                0 != o && (a = Math.max(a, 256)),
+                                                (o = e.ya),
+                                                (e.ya = new Uint8Array(a)),
+                                                0 < e.Ga && e.ya.set(o.subarray(0, e.Ga), 0)),
                                             e.ya.subarray && t.subarray)
                                         )
                                             e.ya.set(t.subarray(r, r + n), i);
-                                        else for (o = 0; o < n; o++) e.ya[i + o] = t[r + o];
+                                        else for (a = 0; a < n; a++) e.ya[i + a] = t[r + a];
                                         return ((e.Ga = Math.max(e.Ga, i + n)), n);
                                     },
                                     Ta(e, t, r) {
@@ -1588,20 +1589,20 @@ e.exports = (() => {
                                     jc(e, t, r, n, i) {
                                         if (32768 != (61440 & e.node.mode)) throw new ep(43);
                                         if (((e = e.node.ya), 2 & i || !e || e.buffer !== _.buffer))
-                                            throw ((n = !0), N(), (i = void 0), new ep(48));
+                                            throw ((n = !0), F(), (i = void 0), new ep(48));
                                         return ((n = !1), (i = e.byteOffset), { Ba: i, td: n });
                                     },
                                     lc: (e, t, r, n) => (ei.xa.write(e, t, 0, n, r, !1), 0),
                                 },
                             },
-                            eo = null,
-                            ea = {},
+                            ea = null,
+                            eo = {},
                             es = [],
                             el = 1,
                             eu = null,
                             ec = !1,
-                            ef = !0,
-                            ed = {},
+                            ed = !0,
+                            ef = {},
                             ep = class {
                                 name = "ErrnoError";
                                 constructor(e) {
@@ -1651,36 +1652,36 @@ e.exports = (() => {
                                     e ? (this.mode |= 146) : (this.mode &= -147);
                                 }
                             };
-                        function ev(e, t = {}) {
+                        function eg(e, t = {}) {
                             if (!e) throw new ep(44);
                             (t.Lb ?? (t.Lb = !0), "/" === e.charAt(0) || (e = "//" + e));
                             var r = 0;
                             e: for (; 40 > r; r++) {
                                 e = e.split("/").filter((e) => !!e);
-                                for (var n = eo, i = "/", o = 0; o < e.length; o++) {
-                                    var a = o === e.length - 1;
-                                    if (a && t.parent) break;
-                                    if ("." !== e[o])
-                                        if (".." === e[o])
-                                            if (((i = G(i)), n === n.parent)) {
-                                                ((e = i + "/" + e.slice(o + 1).join("/")), r--);
+                                for (var n = ea, i = "/", a = 0; a < e.length; a++) {
+                                    var o = a === e.length - 1;
+                                    if (o && t.parent) break;
+                                    if ("." !== e[a])
+                                        if (".." === e[a])
+                                            if (((i = Y(i)), n === n.parent)) {
+                                                ((e = i + "/" + e.slice(a + 1).join("/")), r--);
                                                 continue e;
                                             } else n = n.parent;
                                         else {
-                                            i = W(i + "/" + e[o]);
+                                            i = K(i + "/" + e[a]);
                                             try {
-                                                n = ey(n, e[o]);
+                                                n = ev(n, e[a]);
                                             } catch (e) {
-                                                if (44 === e?.bb && a && t.fd) return { path: i };
+                                                if (44 === e?.bb && o && t.fd) return { path: i };
                                                 throw e;
                                             }
                                             if (
-                                                (n.xb && (!a || t.Lb) && (n = n.xb.root),
-                                                40960 == (61440 & n.mode) && (!a || t.Kb))
+                                                (n.xb && (!o || t.Lb) && (n = n.xb.root),
+                                                40960 == (61440 & n.mode) && (!o || t.Kb))
                                             ) {
                                                 if (!n.za.pb) throw new ep(52);
-                                                ("/" === (n = n.za.pb(n)).charAt(0) || (n = G(i) + "/" + n),
-                                                    (e = n + "/" + e.slice(o + 1).join("/")));
+                                                ("/" === (n = n.za.pb(n)).charAt(0) || (n = Y(i) + "/" + n),
+                                                    (e = n + "/" + e.slice(a + 1).join("/")));
                                                 continue e;
                                             }
                                         }
@@ -1689,28 +1690,28 @@ e.exports = (() => {
                             }
                             throw new ep(32);
                         }
-                        function eg(e, t) {
+                        function ey(e, t) {
                             for (var r = 0, n = 0; n < t.length; n++) r = ((r << 5) - r + t.charCodeAt(n)) | 0;
                             return ((e + r) >>> 0) % eu.length;
                         }
-                        function ey(e, t) {
+                        function ev(e, t) {
                             var r = 16384 == (61440 & e.mode) ? ((r = e_(e, "x")) ? r : 2 * !e.za.nb) : 54;
                             if (r) throw new ep(r);
-                            for (r = eu[eg(e.id, t)]; r; r = r.jb) {
+                            for (r = eu[ey(e.id, t)]; r; r = r.jb) {
                                 var n = r.name;
                                 if (r.parent.id === e.id && n === t) return r;
                             }
                             return e.za.nb(e, t);
                         }
                         function eb(e, t, r, n) {
-                            return ((t = eg((e = new em(e, t, r, n)).parent.id, e.name)), (e.jb = eu[t]), (eu[t] = e));
+                            return ((t = ey((e = new em(e, t, r, n)).parent.id, e.name)), (e.jb = eu[t]), (eu[t] = e));
                         }
                         function ew(e) {
                             var t = ["r", "w", "rw"][3 & e];
                             return (512 & e && (t += "w"), t);
                         }
                         function e_(e, t) {
-                            return ef
+                            return ed
                                 ? 0
                                 : (t.includes("r") && !(292 & e.mode)) ||
                                     (t.includes("w") && !(146 & e.mode)) ||
@@ -1718,18 +1719,18 @@ e.exports = (() => {
                                   ? 2
                                   : 0;
                         }
-                        function eS(e, t) {
+                        function eE(e, t) {
                             if (16384 != (61440 & e.mode)) return 54;
                             try {
-                                return (ey(e, t), 20);
+                                return (ev(e, t), 20);
                             } catch (e) {}
                             return e_(e, "wx");
                         }
-                        function eE(e) {
+                        function ex(e) {
                             if (!(e = es[e])) throw new ep(8);
                             return e;
                         }
-                        function ex(e, t = -1) {
+                        function eC(e, t = -1) {
                             if (((e = Object.assign(new eh(), e)), -1 == t))
                                 e: {
                                     for (t = 0; 4096 >= t; t++) if (!es[t]) break e;
@@ -1737,50 +1738,50 @@ e.exports = (() => {
                                 }
                             return ((e.cb = t), (es[t] = e));
                         }
-                        function eC(e, t) {
+                        function eT(e, t) {
                             var r = void 0,
                                 n = r ? null : e;
                             if (!(r ??= e.za.Wa)) throw new ep(63);
                             r(n, t);
                         }
-                        var ek = {
+                        var eS = {
                             open(e) {
-                                ((e.xa = ea[e.node.zb].xa), e.xa.open?.(e));
+                                ((e.xa = eo[e.node.zb].xa), e.xa.open?.(e));
                             },
                             Ta() {
                                 throw new ep(70);
                             },
                         };
-                        function eT(e, t) {
-                            ea[e] = { xa: t };
+                        function eP(e, t) {
+                            eo[e] = { xa: t };
                         }
                         function eM(e, t) {
                             var r = "/" === t;
-                            if (r && eo) throw new ep(10);
+                            if (r && ea) throw new ep(10);
                             if (!r && t) {
-                                var n = ev(t, { Lb: !1 });
+                                var n = eg(t, { Lb: !1 });
                                 if (((t = n.path), (n = n.node).xb)) throw new ep(10);
                                 if (16384 != (61440 & n.mode)) throw new ep(54);
                             }
                             ((t = { type: e, Id: {}, kc: t, dd: [] }),
                                 ((e = e.$a(t)).$a = t),
                                 (t.root = e),
-                                r ? (eo = e) : n && ((n.xb = t), n.$a && n.$a.dd.push(t)));
+                                r ? (ea = e) : n && ((n.xb = t), n.$a && n.$a.dd.push(t)));
                         }
-                        function eP(e, t, r) {
-                            var n = ev(e, { parent: !0 }).node;
+                        function ek(e, t, r) {
+                            var n = eg(e, { parent: !0 }).node;
                             if (!(e = e && e.match(/([^\/]+|\/)\/*$/)[1])) throw new ep(28);
                             if ("." === e || ".." === e) throw new ep(20);
-                            var i = eS(n, e);
+                            var i = eE(n, e);
                             if (i) throw new ep(i);
                             if (!n.za.wb) throw new ep(63);
                             return n.za.wb(n, e, t, r);
                         }
                         function eA(e) {
-                            return eP(e, 16895, 0);
+                            return ek(e, 16895, 0);
                         }
-                        function eI(e, t, r) {
-                            (void 0 === r && ((r = t), (t = 438)), eP(e, 8192 | t, r));
+                        function eR(e, t, r) {
+                            (void 0 === r && ((r = t), (t = 438)), ek(e, 8192 | t, r));
                         }
                         function eO(e, t) {
                             if (
@@ -1801,14 +1802,14 @@ e.exports = (() => {
                                 })(e)
                             )
                                 throw new ep(44);
-                            var r = ev(t, { parent: !0 }).node;
+                            var r = eg(t, { parent: !0 }).node;
                             if (!r) throw new ep(44);
-                            var n = eS(r, (t = t && t.match(/([^\/]+|\/)\/*$/)[1]));
+                            var n = eE(r, (t = t && t.match(/([^\/]+|\/)\/*$/)[1]));
                             if (n) throw new ep(n);
                             if (!r.za.Db) throw new ep(63);
                             r.za.Db(r, t, e);
                         }
-                        function eR(t, r, n = 438) {
+                        function eI(t, r, n = 438) {
                             if ("" === t) throw new ep(44);
                             if ("string" == typeof r) {
                                 var i = { r: 0, "r+": 2, w: 577, "w+": 578, a: 1089, "a+": 1090 }[r];
@@ -1817,23 +1818,23 @@ e.exports = (() => {
                             }
                             if (((n = 64 & r ? (4095 & n) | 32768 : 0), "object" == typeof t)) i = t;
                             else {
-                                var o = t.endsWith("/");
-                                ((i = (t = ev(t, { Kb: !(131072 & r), fd: !0 })).node), (t = t.path));
+                                var a = t.endsWith("/");
+                                ((i = (t = eg(t, { Kb: !(131072 & r), fd: !0 })).node), (t = t.path));
                             }
-                            var a = !1;
+                            var o = !1;
                             if (64 & r)
                                 if (i) {
                                     if (128 & r) throw new ep(20);
                                 } else {
-                                    if (o) throw new ep(31);
-                                    ((i = eP(t, 511 | n, 0)), (a = !0));
+                                    if (a) throw new ep(31);
+                                    ((i = ek(t, 511 | n, 0)), (o = !0));
                                 }
                             if (!i) throw new ep(44);
                             if ((8192 == (61440 & i.mode) && (r &= -513), 65536 & r && 16384 != (61440 & i.mode)))
                                 throw new ep(54);
                             if (
-                                !a &&
-                                (o = i
+                                !o &&
+                                (a = i
                                     ? 40960 == (61440 & i.mode)
                                         ? 32
                                         : 16384 == (61440 & i.mode) && ("r" !== ew(r) || 576 & r)
@@ -1841,28 +1842,28 @@ e.exports = (() => {
                                           : e_(i, ew(r))
                                     : 44)
                             )
-                                throw new ep(o);
-                            if (512 & r && !a) {
+                                throw new ep(a);
+                            if (512 & r && !o) {
                                 if (
                                     16384 ==
-                                    (61440 & (o = "string" == typeof (o = i) ? ev(o, { Kb: !0 }).node : o).mode)
+                                    (61440 & (a = "string" == typeof (a = i) ? eg(a, { Kb: !0 }).node : a).mode)
                                 )
                                     throw new ep(31);
-                                if (32768 != (61440 & o.mode)) throw new ep(28);
-                                var s = e_(o, "w");
+                                if (32768 != (61440 & a.mode)) throw new ep(28);
+                                var s = e_(a, "w");
                                 if (s) throw new ep(s);
-                                eC(o, { size: 0, timestamp: Date.now() });
+                                eT(a, { size: 0, timestamp: Date.now() });
                             }
-                            for (r &= -131713, o = i; ;) {
-                                if (o === o.parent) {
-                                    o = o.$a.kc;
-                                    var l = l ? ("/" !== o[o.length - 1] ? `${o}/${l}` : o + l) : o;
+                            for (r &= -131713, a = i; ;) {
+                                if (a === a.parent) {
+                                    a = a.$a.kc;
+                                    var l = l ? ("/" !== a[a.length - 1] ? `${a}/${l}` : a + l) : a;
                                     break;
                                 }
-                                ((l = l ? `${o.name}/${l}` : o.name), (o = o.parent));
+                                ((l = l ? `${a.name}/${l}` : a.name), (a = a.parent));
                             }
                             return (
-                                (l = ex({
+                                (l = eC({
                                     node: i,
                                     path: l,
                                     flags: r,
@@ -1872,30 +1873,30 @@ e.exports = (() => {
                                     nd: [],
                                     error: !1,
                                 })).xa.open && l.xa.open(l),
-                                a &&
+                                o &&
                                     ((n &= 511),
-                                    eC((i = "string" == typeof i ? ev(i, { Kb: !0 }).node : i), {
+                                    eT((i = "string" == typeof i ? eg(i, { Kb: !0 }).node : i), {
                                         mode: (4095 & n) | (-4096 & i.mode),
                                         Oa: Date.now(),
                                         Bd: void 0,
                                     })),
-                                !e.logReadFiles || 1 & r || t in ed || (ed[t] = 1),
+                                !e.logReadFiles || 1 & r || t in ef || (ef[t] = 1),
                                 l
                             );
                         }
-                        function eL(e, t, r) {
+                        function eD(e, t, r) {
                             if (null === e.cb) throw new ep(8);
                             if (!e.seekable || !e.xa.Ta) throw new ep(70);
                             if (0 != r && 1 != r && 2 != r) throw new ep(28);
                             ((e.position = e.xa.Ta(e, t, r)), (e.nd = []));
                         }
-                        function eD(e, t, r) {
-                            e = W("/dev/" + e);
+                        function eN(e, t, r) {
+                            e = K("/dev/" + e);
                             var n,
                                 i = ((n = 0), t && (n |= 365), r && (n |= 146), n);
-                            eD.ic ?? (eD.ic = 64);
-                            var o = eD.ic++ << 8;
-                            (eT(o, {
+                            eN.ic ?? (eN.ic = 64);
+                            var a = eN.ic++ << 8;
+                            (eP(a, {
                                 open(e) {
                                     e.seekable = !1;
                                 },
@@ -1903,45 +1904,45 @@ e.exports = (() => {
                                     r?.buffer?.length && r(10);
                                 },
                                 read(e, r, n, i) {
-                                    for (var o = 0, a = 0; a < i; a++) {
+                                    for (var a = 0, o = 0; o < i; o++) {
                                         try {
                                             var s = t();
                                         } catch (e) {
                                             throw new ep(29);
                                         }
-                                        if (void 0 === s && 0 === o) throw new ep(6);
+                                        if (void 0 === s && 0 === a) throw new ep(6);
                                         if (null == s) break;
-                                        (o++, (r[n + a] = s));
+                                        (a++, (r[n + o] = s));
                                     }
-                                    return (o && (e.node.gb = Date.now()), o);
+                                    return (a && (e.node.gb = Date.now()), a);
                                 },
                                 write(e, t, n, i) {
-                                    for (var o = 0; o < i; o++)
+                                    for (var a = 0; a < i; a++)
                                         try {
-                                            r(t[n + o]);
+                                            r(t[n + a]);
                                         } catch (e) {
                                             throw new ep(29);
                                         }
-                                    return (i && (e.node.Ra = e.node.Oa = Date.now()), o);
+                                    return (i && (e.node.Ra = e.node.Oa = Date.now()), a);
                                 },
                             }),
-                                eI(e, i, o));
+                                eR(e, i, a));
                         }
-                        var eF = {},
-                            eN = void 0,
+                        var eL = {},
+                            eF = void 0,
                             ej = (e, t) => Object.defineProperty(t, "name", { value: e }),
                             eB = [],
-                            eU = [0, 1, , 1, null, 1, !0, 1, !1, 1],
-                            e$ = class extends Error {
+                            e$ = [0, 1, , 1, null, 1, !0, 1, !1, 1],
+                            eU = class extends Error {
                                 constructor(e) {
                                     (super(e), (this.name = "BindingError"));
                                 }
                             },
-                            eV = (e) => {
-                                if (!e) throw new e$(`Cannot use deleted val. handle = ${e}`);
-                                return eU[e];
+                            eW = (e) => {
+                                if (!e) throw new eU(`Cannot use deleted val. handle = ${e}`);
+                                return e$[e];
                             },
-                            eH = (e) => {
+                            eV = (e) => {
                                 switch (e) {
                                     case void 0:
                                         return 2;
@@ -1952,32 +1953,32 @@ e.exports = (() => {
                                     case !1:
                                         return 8;
                                     default:
-                                        let t = eB.pop() || eU.length;
-                                        return ((eU[t] = e), (eU[t + 1] = 1), t);
+                                        let t = eB.pop() || e$.length;
+                                        return ((e$[t] = e), (e$[t + 1] = 1), t);
                                 }
                             };
-                        class eK extends Error {}
+                        class eH extends Error {}
                         var ez = (e) => {
                                 for (var t = ""; ;) {
-                                    var r = S[e++];
+                                    var r = E[e++];
                                     if (!r) return t;
                                     t += String.fromCharCode(r);
                                 }
                             },
-                            eW = {},
-                            eG = (e, t) => {
-                                if (void 0 === t) throw new e$("ptr should not be undefined");
+                            eK = {},
+                            eY = (e, t) => {
+                                if (void 0 === t) throw new eU("ptr should not be undefined");
                                 for (; e.Ia;) ((t = e.qb(t)), (e = e.Ia));
                                 return t;
                             },
-                            eq = {},
-                            eY = (e) => {
+                            eG = {},
+                            eq = (e) => {
                                 var t = ez((e = tZ(e)));
                                 return (tX(e), t);
                             },
                             eX = (e, t) => {
-                                var r = eq[e];
-                                if (void 0 === r) throw new e$((e = `${t} has unknown type ${eY(e)}`));
+                                var r = eG[e];
+                                if (void 0 === r) throw new eU((e = `${t} has unknown type ${eq(e)}`));
                                 return r;
                             },
                             eJ = () => {},
@@ -2006,7 +2007,7 @@ e.exports = (() => {
                                 }
                             };
                         function e2(e) {
-                            return this.Aa(k[e >> 2]);
+                            return this.Aa(S[e >> 2]);
                         }
                         var e5 = {},
                             e3 = {},
@@ -2015,34 +2016,34 @@ e.exports = (() => {
                                     (super(e), (this.name = "InternalError"));
                                 }
                             },
-                            e8 = (e, t, r) => {
+                            e4 = (e, t, r) => {
                                 function n(t) {
                                     if ((t = r(t)).length !== e.length) throw new e6("Mismatched type converter count");
-                                    for (var n = 0; n < e.length; ++n) e4(e[n], t[n]);
+                                    for (var n = 0; n < e.length; ++n) e8(e[n], t[n]);
                                 }
                                 e.forEach((e) => (e3[e] = t));
                                 var i = Array(t.length),
-                                    o = [],
-                                    a = 0;
+                                    a = [],
+                                    o = 0;
                                 for (let [e, r] of t.entries())
-                                    eq.hasOwnProperty(r)
-                                        ? (i[e] = eq[r])
-                                        : (o.push(r),
+                                    eG.hasOwnProperty(r)
+                                        ? (i[e] = eG[r])
+                                        : (a.push(r),
                                           e5.hasOwnProperty(r) || (e5[r] = []),
                                           e5[r].push(() => {
-                                              ((i[e] = eq[r]), ++a === o.length && n(i));
+                                              ((i[e] = eG[r]), ++o === a.length && n(i));
                                           }));
-                                0 === o.length && n(i);
+                                0 === a.length && n(i);
                             };
-                        function e4(e, t, r = {}) {
+                        function e8(e, t, r = {}) {
                             return (function (e, t, r = {}) {
                                 var n = t.name;
-                                if (!e) throw new e$(`type "${n}" must have a positive integer typeid pointer`);
-                                if (eq.hasOwnProperty(e)) {
+                                if (!e) throw new eU(`type "${n}" must have a positive integer typeid pointer`);
+                                if (eG.hasOwnProperty(e)) {
                                     if (r.Uc) return;
-                                    throw new e$(`Cannot register type '${n}' twice`);
+                                    throw new eU(`Cannot register type '${n}' twice`);
                                 }
-                                ((eq[e] = t),
+                                ((eG[e] = t),
                                     delete e3[e],
                                     e5.hasOwnProperty(e) && ((t = e5[e]), delete e5[e], t.forEach((e) => e())));
                             })(e, t, r);
@@ -2050,19 +2051,19 @@ e.exports = (() => {
                         var e9 = (e, t, r) => {
                                 switch (t) {
                                     case 1:
-                                        return r ? (e) => _[e] : (e) => S[e];
+                                        return r ? (e) => _[e] : (e) => E[e];
                                     case 2:
-                                        return r ? (e) => E[e >> 1] : (e) => x[e >> 1];
+                                        return r ? (e) => x[e >> 1] : (e) => C[e >> 1];
                                     case 4:
-                                        return r ? (e) => C[e >> 2] : (e) => k[e >> 2];
+                                        return r ? (e) => T[e >> 2] : (e) => S[e >> 2];
                                     case 8:
-                                        return r ? (e) => P[e >> 3] : (e) => A[e >> 3];
+                                        return r ? (e) => k[e >> 3] : (e) => A[e >> 3];
                                     default:
                                         throw TypeError(`invalid integer width (${t}): ${e}`);
                                 }
                             },
                             e7 = (e) => {
-                                throw new e$(e.va.Da.wa.name + " instance already deleted");
+                                throw new eU(e.va.Da.wa.name + " instance already deleted");
                             },
                             te = [];
                         function tt() {}
@@ -2072,7 +2073,7 @@ e.exports = (() => {
                                     var n = e[t];
                                     ((e[t] = function (...n) {
                                         if (!e[t].Fa.hasOwnProperty(n.length))
-                                            throw new e$(
+                                            throw new eU(
                                                 `Function '${r}' called with an invalid number of arguments (${n.length}) - expects one of (${e[t].Fa})!`,
                                             );
                                         return e[t].Fa[n.length].apply(this, n);
@@ -2084,29 +2085,29 @@ e.exports = (() => {
                             ti = (t, r, n) => {
                                 if (e.hasOwnProperty(t)) {
                                     if (void 0 === n || (void 0 !== e[t].Fa && void 0 !== e[t].Fa[n]))
-                                        throw new e$(`Cannot register public name '${t}' twice`);
+                                        throw new eU(`Cannot register public name '${t}' twice`);
                                     if ((tn(e, t, t), e[t].Fa.hasOwnProperty(n)))
-                                        throw new e$(
+                                        throw new eU(
                                             `Cannot register multiple overloads of a function with the same number of arguments (${n})!`,
                                         );
                                     e[t].Fa[n] = r;
                                 } else ((e[t] = r), (e[t].Za = n));
                             };
-                        function to(e, t, r, n, i, o, a, s) {
+                        function ta(e, t, r, n, i, a, o, s) {
                             ((this.name = e),
                                 (this.constructor = t),
                                 (this.Sa = r),
                                 (this.Va = n),
                                 (this.Ia = i),
-                                (this.Pc = o),
-                                (this.qb = a),
+                                (this.Pc = a),
+                                (this.qb = o),
                                 (this.Kc = s),
                                 (this.oc = []));
                         }
-                        var ta = (e, t, r) => {
+                        var to = (e, t, r) => {
                                 for (; t !== r;) {
                                     if (!t.qb)
-                                        throw new e$(
+                                        throw new eU(
                                             `Expected null or instance of ${r.name}, got an instance of ${t.name}`,
                                         );
                                     ((e = t.qb(e)), (t = t.Ia));
@@ -2120,35 +2121,35 @@ e.exports = (() => {
                             };
                         function tl(e, t) {
                             if (null === t) {
-                                if (this.Nb) throw new e$(`null is not a valid ${this.name}`);
+                                if (this.Nb) throw new eU(`null is not a valid ${this.name}`);
                                 return 0;
                             }
-                            if (!t.va) throw new e$(`Cannot pass "${ts(t)}" as a ${this.name}`);
-                            if (!t.va.Ba) throw new e$(`Cannot pass deleted object as a pointer of type ${this.name}`);
-                            return ta(t.va.Ba, t.va.Da.wa, this.wa);
+                            if (!t.va) throw new eU(`Cannot pass "${ts(t)}" as a ${this.name}`);
+                            if (!t.va.Ba) throw new eU(`Cannot pass deleted object as a pointer of type ${this.name}`);
+                            return to(t.va.Ba, t.va.Da.wa, this.wa);
                         }
                         function tu(e, t) {
                             if (null === t) {
-                                if (this.Nb) throw new e$(`null is not a valid ${this.name}`);
+                                if (this.Nb) throw new eU(`null is not a valid ${this.name}`);
                                 if (this.vb) {
                                     var r = this.Qb();
                                     return (null !== e && e.push(this.Va, r), r);
                                 }
                                 return 0;
                             }
-                            if (!t || !t.va) throw new e$(`Cannot pass "${ts(t)}" as a ${this.name}`);
-                            if (!t.va.Ba) throw new e$(`Cannot pass deleted object as a pointer of type ${this.name}`);
+                            if (!t || !t.va) throw new eU(`Cannot pass "${ts(t)}" as a ${this.name}`);
+                            if (!t.va.Ba) throw new eU(`Cannot pass deleted object as a pointer of type ${this.name}`);
                             if (!this.ub && t.va.Da.ub)
-                                throw new e$(
+                                throw new eU(
                                     `Cannot convert argument of type ${t.va.Pa ? t.va.Pa.name : t.va.Da.name} to parameter type ${this.name}`,
                                 );
-                            if (((r = ta(t.va.Ba, t.va.Da.wa, this.wa)), this.vb)) {
-                                if (void 0 === t.va.Ja) throw new e$("Passing raw pointer to smart pointer is illegal");
+                            if (((r = to(t.va.Ba, t.va.Da.wa, this.wa)), this.vb)) {
+                                if (void 0 === t.va.Ja) throw new eU("Passing raw pointer to smart pointer is illegal");
                                 switch (this.md) {
                                     case 0:
                                         if (t.va.Pa === this) r = t.va.Ja;
                                         else
-                                            throw new e$(
+                                            throw new eU(
                                                 `Cannot convert argument of type ${t.va.Pa ? t.va.Pa.name : t.va.Da.name} to parameter type ${this.name}`,
                                             );
                                         break;
@@ -2161,47 +2162,47 @@ e.exports = (() => {
                                             var n = t.clone();
                                             ((r = this.hd(
                                                 r,
-                                                eH(() => n.delete()),
+                                                eV(() => n.delete()),
                                             )),
                                                 null !== e && e.push(this.Va, r));
                                         }
                                         break;
                                     default:
-                                        throw new e$("Unsupported sharing policy");
+                                        throw new eU("Unsupported sharing policy");
                                 }
                             }
                             return r;
                         }
                         function tc(e, t) {
                             if (null === t) {
-                                if (this.Nb) throw new e$(`null is not a valid ${this.name}`);
+                                if (this.Nb) throw new eU(`null is not a valid ${this.name}`);
                                 return 0;
                             }
-                            if (!t.va) throw new e$(`Cannot pass "${ts(t)}" as a ${this.name}`);
-                            if (!t.va.Ba) throw new e$(`Cannot pass deleted object as a pointer of type ${this.name}`);
+                            if (!t.va) throw new eU(`Cannot pass "${ts(t)}" as a ${this.name}`);
+                            if (!t.va.Ba) throw new eU(`Cannot pass deleted object as a pointer of type ${this.name}`);
                             if (t.va.Da.ub)
-                                throw new e$(
+                                throw new eU(
                                     `Cannot convert argument of type ${t.va.Da.name} to parameter type ${this.name}`,
                                 );
-                            return ta(t.va.Ba, t.va.Da.wa, this.wa);
+                            return to(t.va.Ba, t.va.Da.wa, this.wa);
                         }
-                        var tf = (e, t, r) =>
-                                t === r ? e : void 0 === r.Ia || null === (e = tf(e, t, r.Ia)) ? null : r.Kc(e),
-                            td = (e, t) => {
+                        var td = (e, t, r) =>
+                                t === r ? e : void 0 === r.Ia || null === (e = td(e, t, r.Ia)) ? null : r.Kc(e),
+                            tf = (e, t) => {
                                 if (!t.Da || !t.Ba) throw new e6("makeClassHandle requires ptr and ptrType");
                                 if (!!t.Pa != !!t.Ja) throw new e6("Both smartPtrType and smartPtr must be specified");
                                 return (
                                     (t.count = { value: 1 }), eQ(Object.create(e, { va: { value: t, writable: !0 } }))
                                 );
                             };
-                        function tp(e, t, r, n, i, o, a, s, l, u, c) {
+                        function tp(e, t, r, n, i, a, o, s, l, u, c) {
                             ((this.name = e),
                                 (this.wa = t),
                                 (this.Nb = r),
                                 (this.ub = n),
                                 (this.vb = i),
-                                (this.gd = o),
-                                (this.md = a),
+                                (this.gd = a),
+                                (this.md = o),
                                 (this.pc = s),
                                 (this.Qb = l),
                                 (this.hd = u),
@@ -2214,50 +2215,50 @@ e.exports = (() => {
                             },
                             tm = (e, t) => {
                                 e = ez(e);
-                                var r = t4.get(t);
+                                var r = t8.get(t);
                                 if ("function" != typeof r)
-                                    throw new e$(`unknown function pointer with signature ${e}: ${t}`);
+                                    throw new eU(`unknown function pointer with signature ${e}: ${t}`);
                                 return r;
                             };
-                        class tv extends Error {}
-                        var tg = (e, t) => {
+                        class tg extends Error {}
+                        var ty = (e, t) => {
                             var r = [],
                                 n = {};
                             throw (
                                 t.forEach(function e(t) {
-                                    n[t] || eq[t] || (e3[t] ? e3[t].forEach(e) : (r.push(t), (n[t] = !0)));
+                                    n[t] || eG[t] || (e3[t] ? e3[t].forEach(e) : (r.push(t), (n[t] = !0)));
                                 }),
-                                new tv(`${e}: ` + r.map(eY).join([", "]))
+                                new tg(`${e}: ` + r.map(eq).join([", "]))
                             );
                         };
-                        function ty(e, t, r, n, i) {
-                            var o = t.length;
-                            if (2 > o)
-                                throw new e$(
+                        function tv(e, t, r, n, i) {
+                            var a = t.length;
+                            if (2 > a)
+                                throw new eU(
                                     "argTypes array size mismatch! Must at least get return value and 'this' types!",
                                 );
-                            var a = null !== t[1] && null !== r,
+                            var o = null !== t[1] && null !== r,
                                 s = (function (e) {
                                     for (var t = 1; t < e.length; ++t)
                                         if (null !== e[t] && void 0 === e[t].La) return !0;
                                     return !1;
                                 })(t),
                                 l = !t[0].$c,
-                                u = o - 2,
+                                u = a - 2,
                                 c = Array(u),
-                                f = [],
-                                d = [];
+                                d = [],
+                                f = [];
                             return ej(e, function (...e) {
-                                if (((d.length = 0), (f.length = a ? 2 : 1), (f[0] = i), a)) {
-                                    var r = t[1].Ea(d, this);
-                                    f[1] = r;
+                                if (((f.length = 0), (d.length = o ? 2 : 1), (d[0] = i), o)) {
+                                    var r = t[1].Ea(f, this);
+                                    d[1] = r;
                                 }
-                                for (var o = 0; o < u; ++o) ((c[o] = t[o + 2].Ea(d, e[o])), f.push(c[o]));
-                                if (((e = n(...f)), s)) e1(d);
+                                for (var a = 0; a < u; ++a) ((c[a] = t[a + 2].Ea(f, e[a])), d.push(c[a]));
+                                if (((e = n(...d)), s)) e1(f);
                                 else
-                                    for (o = a ? 1 : 2; o < t.length; o++) {
-                                        var p = 1 === o ? r : c[o - 2];
-                                        null !== t[o].La && t[o].La(p);
+                                    for (a = o ? 1 : 2; a < t.length; a++) {
+                                        var p = 1 === a ? r : c[a - 2];
+                                        null !== t[a].La && t[a].La(p);
                                     }
                                 return l ? t[0].Aa(e) : void 0;
                             });
@@ -2265,35 +2266,35 @@ e.exports = (() => {
                         var tb,
                             tw,
                             t_ = (e, t) => {
-                                for (var r = [], n = 0; n < e; n++) r.push(k[(t + 4 * n) >> 2]);
+                                for (var r = [], n = 0; n < e; n++) r.push(S[(t + 4 * n) >> 2]);
                                 return r;
                             },
-                            tS = (e) => {
+                            tE = (e) => {
                                 let t = (e = e.trim()).indexOf("(");
                                 return -1 === t ? e : e.slice(0, t);
                             },
-                            tE = (e, t, r) => {
-                                if (!(e instanceof Object)) throw new e$(`${r} with invalid "this": ${e}`);
+                            tx = (e, t, r) => {
+                                if (!(e instanceof Object)) throw new eU(`${r} with invalid "this": ${e}`);
                                 if (!(e instanceof t.wa.constructor))
-                                    throw new e$(`${r} incompatible with "this" of type ${e.constructor.name}`);
+                                    throw new eU(`${r} incompatible with "this" of type ${e.constructor.name}`);
                                 if (!e.va.Ba)
-                                    throw new e$(`cannot call emscripten binding method ${r} on deleted object`);
-                                return ta(e.va.Ba, e.va.Da.wa, t.wa);
+                                    throw new eU(`cannot call emscripten binding method ${r} on deleted object`);
+                                return to(e.va.Ba, e.va.Da.wa, t.wa);
                             },
-                            tx = (e) => {
-                                9 < e && 0 == --eU[e + 1] && ((eU[e] = void 0), eB.push(e));
+                            tC = (e) => {
+                                9 < e && 0 == --e$[e + 1] && ((e$[e] = void 0), eB.push(e));
                             },
-                            tC = {
+                            tT = {
                                 name: "emscripten::val",
                                 Aa: (e) => {
-                                    var t = eV(e);
-                                    return (tx(e), t);
+                                    var t = eW(e);
+                                    return (tC(e), t);
                                 },
-                                Ea: (e, t) => eH(t),
+                                Ea: (e, t) => eV(t),
                                 Ma: e2,
                                 La: null,
                             },
-                            tk = (e, t, r) => {
+                            tS = (e, t, r) => {
                                 switch (t) {
                                     case 1:
                                         return r
@@ -2301,51 +2302,51 @@ e.exports = (() => {
                                                   return this.Aa(_[e]);
                                               }
                                             : function (e) {
-                                                  return this.Aa(S[e]);
+                                                  return this.Aa(E[e]);
                                               };
                                     case 2:
                                         return r
                                             ? function (e) {
-                                                  return this.Aa(E[e >> 1]);
+                                                  return this.Aa(x[e >> 1]);
                                               }
                                             : function (e) {
-                                                  return this.Aa(x[e >> 1]);
+                                                  return this.Aa(C[e >> 1]);
                                               };
                                     case 4:
                                         return r
                                             ? function (e) {
-                                                  return this.Aa(C[e >> 2]);
+                                                  return this.Aa(T[e >> 2]);
                                               }
                                             : function (e) {
-                                                  return this.Aa(k[e >> 2]);
+                                                  return this.Aa(S[e >> 2]);
                                               };
                                     default:
                                         throw TypeError(`invalid integer width (${t}): ${e}`);
                                 }
                             },
-                            tT = globalThis.TextDecoder ? new TextDecoder("utf-16le") : void 0,
+                            tP = globalThis.TextDecoder ? new TextDecoder("utf-16le") : void 0,
                             tM = (e, t, r) => {
-                                if (((e >>= 1), 16 < (t = X(x, e, t / 2, r)) - e && tT))
-                                    return tT.decode(x.subarray(e, t));
-                                for (r = ""; e < t; ++e) r += String.fromCharCode(x[e]);
+                                if (((e >>= 1), 16 < (t = X(C, e, t / 2, r)) - e && tP))
+                                    return tP.decode(C.subarray(e, t));
+                                for (r = ""; e < t; ++e) r += String.fromCharCode(C[e]);
                                 return r;
                             },
-                            tP = (e, t, r) => {
+                            tk = (e, t, r) => {
                                 if (2 > (r ??= 0x7fffffff)) return 0;
                                 r -= 2;
                                 var n = t;
                                 r = r < 2 * e.length ? r / 2 : e.length;
-                                for (var i = 0; i < r; ++i) ((E[t >> 1] = e.charCodeAt(i)), (t += 2));
-                                return ((E[t >> 1] = 0), t - n);
+                                for (var i = 0; i < r; ++i) ((x[t >> 1] = e.charCodeAt(i)), (t += 2));
+                                return ((x[t >> 1] = 0), t - n);
                             },
                             tA = (e) => 2 * e.length,
-                            tI = (e, t, r) => {
+                            tR = (e, t, r) => {
                                 var n = "";
                                 e >>= 2;
                                 for (var i = 0; !(i >= t / 4); i++) {
-                                    var o = k[e + i];
-                                    if (!o && !r) break;
-                                    n += String.fromCodePoint(o);
+                                    var a = S[e + i];
+                                    if (!a && !r) break;
+                                    n += String.fromCodePoint(a);
                                 }
                                 return n;
                             },
@@ -2354,33 +2355,33 @@ e.exports = (() => {
                                 var n = t;
                                 r = n + r - 4;
                                 for (var i = 0; i < e.length; ++i) {
-                                    var o = e.codePointAt(i);
-                                    if ((65535 < o && i++, (C[t >> 2] = o), (t += 4) + 4 > r)) break;
+                                    var a = e.codePointAt(i);
+                                    if ((65535 < a && i++, (T[t >> 2] = a), (t += 4) + 4 > r)) break;
                                 }
-                                return ((C[t >> 2] = 0), t - n);
+                                return ((T[t >> 2] = 0), t - n);
                             },
-                            tR = (e) => {
+                            tI = (e) => {
                                 for (var t = 0, r = 0; r < e.length; ++r) (65535 < e.codePointAt(r) && r++, (t += 4));
                                 return t;
                             },
-                            tL = 0,
-                            tD = [],
-                            tF = {},
-                            tN = (e) => {
-                                var t = tF[e];
+                            tD = 0,
+                            tN = [],
+                            tL = {},
+                            tF = (e) => {
+                                var t = tL[e];
                                 return void 0 === t ? ez(e) : t;
                             },
                             tj = [0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335],
                             tB = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334],
-                            tU = {},
-                            t$ = (e) => {
+                            t$ = {},
+                            tU = (e) => {
                                 if (!(e instanceof j || "unwind" == e)) throw e;
                             },
-                            tV = (t) => {
-                                throw ((y = t), H || 0 < tL || (e.onExit?.(t), (R = !0)), new j(t));
+                            tW = (t) => {
+                                throw ((v = t), V || 0 < tD || (e.onExit?.(t), (I = !0)), new j(t));
                             },
-                            tH = [],
-                            tK = {},
+                            tV = [],
+                            tH = {},
                             tz = () => {
                                 if (!tw) {
                                     var e,
@@ -2393,7 +2394,7 @@ e.exports = (() => {
                                             LANG: (globalThis.navigator?.language ?? "C").replace("-", "_") + ".UTF-8",
                                             _: p || "./this.program",
                                         };
-                                    for (e in tK) void 0 === tK[e] ? delete t[e] : (t[e] = tK[e]);
+                                    for (e in tH) void 0 === tH[e] ? delete t[e] : (t[e] = tH[e]);
                                     var r = [];
                                     for (e in t) r.push(`${e}=${t[e]}`);
                                     tw = r;
@@ -2407,8 +2408,8 @@ e.exports = (() => {
                             eA("/home"),
                             eA("/home/web_user"),
                             eA("/dev"),
-                            eT(259, { read: () => 0, write: (e, t, r, n) => n, Ta: () => 0 }),
-                            eI("/dev/null", 259),
+                            eP(259, { read: () => 0, write: (e, t, r, n) => n, Ta: () => 0 }),
+                            eR("/dev/null", 259),
                             er(1280, {
                                 ec() {
                                     e: {
@@ -2434,11 +2435,11 @@ e.exports = (() => {
                                 },
                                 Pb(e, t) {
                                     null === t || 10 === t
-                                        ? (I(J(e.output)), (e.output = []))
+                                        ? (R(J(e.output)), (e.output = []))
                                         : 0 != t && e.output.push(t);
                                 },
                                 sb(e) {
-                                    0 < e.output?.length && (I(J(e.output)), (e.output = []));
+                                    0 < e.output?.length && (R(J(e.output)), (e.output = []));
                                 },
                                 Wc: () => ({
                                     xd: 25856,
@@ -2463,26 +2464,26 @@ e.exports = (() => {
                                     0 < e.output?.length && (O(J(e.output)), (e.output = []));
                                 },
                             }),
-                            eI("/dev/tty", 1280),
-                            eI("/dev/tty1", 1536),
-                            (tW = new Uint8Array(1024)),
-                            (tG = 0),
-                            eD("random", (tq = () => (0 === tG && (q(tW), (tG = tW.byteLength)), tW[--tG]))),
-                            eD("urandom", tq),
+                            eR("/dev/tty", 1280),
+                            eR("/dev/tty1", 1536),
+                            (tK = new Uint8Array(1024)),
+                            (tY = 0),
+                            eN("random", (tG = () => (0 === tY && (G(tK), (tY = tK.byteLength)), tK[--tY]))),
+                            eN("urandom", tG),
                             eA("/dev/shm"),
                             eA("/dev/shm/tmp"),
                             eA("/proc"),
-                            (tY = eA("/proc/self")),
+                            (tq = eA("/proc/self")),
                             eA("/proc/self/fd"),
                             eM(
                                 {
                                     $a() {
-                                        var e = eb(tY, "fd", 16895, 73);
+                                        var e = eb(tq, "fd", 16895, 73);
                                         return (
                                             (e.xa = { Ta: ei.xa.Ta }),
                                             (e.za = {
                                                 nb(e, t) {
-                                                    var r = eE((e = +t));
+                                                    var r = ex((e = +t));
                                                     return ((e = {
                                                         parent: null,
                                                         $a: { kc: "fake" },
@@ -2542,7 +2543,7 @@ e.exports = (() => {
                                 },
                                 delete() {
                                     if ((this.va.Ba || e7(this), this.va.mb && !this.va.kb))
-                                        throw new e$("Object already scheduled for deletion");
+                                        throw new eU("Object already scheduled for deletion");
                                     eJ(this);
                                     var e = this.va;
                                     (--e.count.value,
@@ -2554,7 +2555,7 @@ e.exports = (() => {
                                 },
                                 deleteLater: function () {
                                     if ((this.va.Ba || e7(this), this.va.mb && !this.va.kb))
-                                        throw new e$("Object already scheduled for deletion");
+                                        throw new eU("Object already scheduled for deletion");
                                     return (te.push(this), (this.va.mb = !0), this);
                                 },
                             }),
@@ -2570,39 +2571,39 @@ e.exports = (() => {
                                 Aa: function (e) {
                                     function t() {
                                         return this.vb
-                                            ? td(this.wa.Sa, { Da: this.gd, Ba: r, Pa: this, Ja: e })
-                                            : td(this.wa.Sa, { Da: this, Ba: e });
+                                            ? tf(this.wa.Sa, { Da: this.gd, Ba: r, Pa: this, Ja: e })
+                                            : tf(this.wa.Sa, { Da: this, Ba: e });
                                     }
                                     var r = this.Qc(e);
                                     if (!r) return (this.ac(e), null);
-                                    var n = eW[eG(this.wa, r)];
+                                    var n = eK[eY(this.wa, r)];
                                     if (void 0 !== n)
                                         return 0 === n.va.count.value
                                             ? ((n.va.Ba = r), (n.va.Ja = e), n.clone())
                                             : ((n = n.clone()), this.ac(e), n);
                                     if (!(n = tr[(n = this.wa.Pc(r))])) return t.call(this);
                                     n = this.ub ? n.Gc : n.pointerType;
-                                    var i = tf(r, this.wa, n.wa);
+                                    var i = td(r, this.wa, n.wa);
                                     return null === i
                                         ? t.call(this)
                                         : this.vb
-                                          ? td(n.wa.Sa, { Da: n, Ba: i, Pa: this, Ja: e })
-                                          : td(n.wa.Sa, { Da: n, Ba: i });
+                                          ? tf(n.wa.Sa, { Da: n, Ba: i, Pa: this, Ja: e })
+                                          : tf(n.wa.Sa, { Da: n, Ba: i });
                                 },
                             }),
-                            e.noExitRuntime && (H = e.noExitRuntime),
-                            e.print && (I = e.print),
+                            e.noExitRuntime && (V = e.noExitRuntime),
+                            e.print && (R = e.print),
                             e.printErr && (O = e.printErr),
-                            e.wasmBinary && (g = e.wasmBinary),
+                            e.wasmBinary && (y = e.wasmBinary),
                             e.thisProgram && (p = e.thisProgram),
                             e.preInit)
                         )
                             for ("function" == typeof e.preInit && (e.preInit = [e.preInit]); 0 < e.preInit.length;)
                                 e.preInit.shift()();
-                        var tW,
+                        var tK,
+                            tY,
                             tG,
                             tq,
-                            tY,
                             tX,
                             tJ,
                             tZ,
@@ -2613,8 +2614,8 @@ e.exports = (() => {
                             t5,
                             t3,
                             t6,
-                            t8,
                             t4,
+                            t8,
                             t9 = {
                                 236669: (e, t, r, n, i) => {
                                     if (
@@ -2631,32 +2632,32 @@ e.exports = (() => {
                                             (window.miniaudio.device_state = {}),
                                             (window.miniaudio.device_state.stopped = n),
                                             (window.miniaudio.device_state.started = i));
-                                        let o = window.miniaudio;
-                                        ((o.devices = []),
-                                            (o.track_device = function (e) {
-                                                for (var t = 0; t < o.devices.length; ++t)
-                                                    if (null == o.devices[t]) return ((o.devices[t] = e), t);
-                                                return (o.devices.push(e), o.devices.length - 1);
+                                        let a = window.miniaudio;
+                                        ((a.devices = []),
+                                            (a.track_device = function (e) {
+                                                for (var t = 0; t < a.devices.length; ++t)
+                                                    if (null == a.devices[t]) return ((a.devices[t] = e), t);
+                                                return (a.devices.push(e), a.devices.length - 1);
                                             }),
-                                            (o.untrack_device_by_index = function (e) {
-                                                for (o.devices[e] = null; 0 < o.devices.length;)
-                                                    if (null == o.devices[o.devices.length - 1]) o.devices.pop();
+                                            (a.untrack_device_by_index = function (e) {
+                                                for (a.devices[e] = null; 0 < a.devices.length;)
+                                                    if (null == a.devices[a.devices.length - 1]) a.devices.pop();
                                                     else break;
                                             }),
-                                            (o.untrack_device = function (e) {
-                                                for (var t = 0; t < o.devices.length; ++t)
-                                                    if (o.devices[t] == e) return o.untrack_device_by_index(t);
+                                            (a.untrack_device = function (e) {
+                                                for (var t = 0; t < a.devices.length; ++t)
+                                                    if (a.devices[t] == e) return a.untrack_device_by_index(t);
                                             }),
-                                            (o.get_device_by_index = function (e) {
-                                                return o.devices[e];
+                                            (a.get_device_by_index = function (e) {
+                                                return a.devices[e];
                                             }),
-                                            (o.unlock_event_types = ["touchend", "click"]),
-                                            (o.unlock = function () {
-                                                for (var e = 0; e < o.devices.length; ++e) {
-                                                    var t = o.devices[e];
+                                            (a.unlock_event_types = ["touchend", "click"]),
+                                            (a.unlock = function () {
+                                                for (var e = 0; e < a.devices.length; ++e) {
+                                                    var t = a.devices[e];
                                                     null != t &&
                                                         null != t.Qa &&
-                                                        t.state === o.device_state.started &&
+                                                        t.state === a.device_state.started &&
                                                         t.Qa.resume().then(
                                                             () => {
                                                                 tQ(t.nc);
@@ -2666,12 +2667,12 @@ e.exports = (() => {
                                                             },
                                                         );
                                                 }
-                                                o.unlock_event_types.map(function (e) {
-                                                    document.removeEventListener(e, o.unlock, !0);
+                                                a.unlock_event_types.map(function (e) {
+                                                    document.removeEventListener(e, a.unlock, !0);
                                                 });
                                             }),
-                                            o.unlock_event_types.map(function (e) {
-                                                document.addEventListener(e, o.unlock, !0);
+                                            a.unlock_event_types.map(function (e) {
+                                                document.addEventListener(e, a.unlock, !0);
                                             }));
                                     }
                                     return ((window.miniaudio.referenceCount += 1), 1);
@@ -2695,41 +2696,41 @@ e.exports = (() => {
                                         return 0;
                                     }
                                 },
-                                239426: (e, t, r, n, i, o) => {
+                                239426: (e, t, r, n, i, a) => {
                                     if (void 0 === window.miniaudio) return -1;
-                                    var a = {},
+                                    var o = {},
                                         s = {};
                                     return (
                                         e == window.miniaudio.device_type.playback && 0 != r && (s.sampleRate = r),
-                                        (a.Qa = new (window.AudioContext || window.webkitAudioContext)(s)),
-                                        a.Qa.suspend(),
-                                        (a.state = window.miniaudio.device_state.stopped),
+                                        (o.Qa = new (window.AudioContext || window.webkitAudioContext)(s)),
+                                        o.Qa.suspend(),
+                                        (o.state = window.miniaudio.device_state.stopped),
                                         (r = 0),
                                         e != window.miniaudio.device_type.playback && (r = t),
-                                        (a.fb = a.Qa.createScriptProcessor(n, r, t)),
-                                        (a.fb.onaudioprocess = function (r) {
+                                        (o.fb = o.Qa.createScriptProcessor(n, r, t)),
+                                        (o.fb.onaudioprocess = function (r) {
                                             if (
-                                                ((null == a.tb || 0 == a.tb.length) &&
-                                                    (a.tb = new Float32Array(T.buffer, i, n * t)),
+                                                ((null == o.tb || 0 == o.tb.length) &&
+                                                    (o.tb = new Float32Array(P.buffer, i, n * t)),
                                                 e == window.miniaudio.device_type.capture ||
                                                     e == window.miniaudio.device_type.duplex)
                                             ) {
                                                 for (var s = 0; s < t; s += 1)
                                                     for (
-                                                        var l = r.inputBuffer.getChannelData(s), u = a.tb, c = 0;
+                                                        var l = r.inputBuffer.getChannelData(s), u = o.tb, c = 0;
                                                         c < n;
                                                         c += 1
                                                     )
                                                         u[c * t + s] = l[c];
-                                                t0(o, n, i);
+                                                t0(a, n, i);
                                             }
                                             if (
                                                 e == window.miniaudio.device_type.playback ||
                                                 e == window.miniaudio.device_type.duplex
                                             )
-                                                for (t1(o, n, i), s = 0; s < r.outputBuffer.numberOfChannels; ++s)
+                                                for (t1(a, n, i), s = 0; s < r.outputBuffer.numberOfChannels; ++s)
                                                     for (
-                                                        l = r.outputBuffer.getChannelData(s), u = a.tb, c = 0;
+                                                        l = r.outputBuffer.getChannelData(s), u = o.tb, c = 0;
                                                         c < n;
                                                         c += 1
                                                     )
@@ -2743,16 +2744,16 @@ e.exports = (() => {
                                             navigator.mediaDevices
                                                 .getUserMedia({ audio: !0, video: !1 })
                                                 .then(function (e) {
-                                                    ((a.Cb = a.Qa.createMediaStreamSource(e)),
-                                                        a.Cb.connect(a.fb),
-                                                        a.fb.connect(a.Qa.destination));
+                                                    ((o.Cb = o.Qa.createMediaStreamSource(e)),
+                                                        o.Cb.connect(o.fb),
+                                                        o.fb.connect(o.Qa.destination));
                                                 })
                                                 .catch(function (e) {
                                                     console.log("Failed to get user media: " + e);
                                                 }),
-                                        e == window.miniaudio.device_type.playback && a.fb.connect(a.Qa.destination),
-                                        (a.nc = o),
-                                        window.miniaudio.track_device(a)
+                                        e == window.miniaudio.device_type.playback && o.fb.connect(o.Qa.destination),
+                                        (o.nc = a),
+                                        window.miniaudio.track_device(o)
                                     );
                                 },
                                 242303: (e) => window.miniaudio.get_device_by_index(e).Qa.sampleRate,
@@ -2778,16 +2779,16 @@ e.exports = (() => {
                             },
                             t7 = {
                                 s: function (e, t, r) {
-                                    eN = r;
+                                    eF = r;
                                     try {
-                                        var n = eE(e);
+                                        var n = ex(e);
                                         switch (t) {
                                             case 0:
-                                                var i = K();
+                                                var i = H();
                                                 if (0 > i) break;
                                                 for (; es[i];) i++;
                                                 return (function (e, t = -1) {
-                                                    return ((e = ex(e, t)), e.xa?.Cd?.(e), e);
+                                                    return ((e = eC(e, t)), e.xa?.Cd?.(e), e);
                                                 })(n, i).cb;
                                             case 1:
                                             case 2:
@@ -2797,20 +2798,20 @@ e.exports = (() => {
                                             case 3:
                                                 return n.flags;
                                             case 4:
-                                                return ((i = K()), (n.flags |= i), 0);
+                                                return ((i = H()), (n.flags |= i), 0);
                                             case 12:
-                                                return ((E[((i = K()) + 0) >> 1] = 2), 0);
+                                                return ((x[((i = H()) + 0) >> 1] = 2), 0);
                                         }
                                         return -28;
                                     } catch (e) {
-                                        if (void 0 === eF || "ErrnoError" !== e.name) throw e;
+                                        if (void 0 === eL || "ErrnoError" !== e.name) throw e;
                                         return -e.bb;
                                     }
                                 },
                                 L: function (e, t, r) {
-                                    eN = r;
+                                    eF = r;
                                     try {
-                                        var n = eE(e);
+                                        var n = ex(e);
                                         switch (t) {
                                             case 21509:
                                             case 21510:
@@ -2826,12 +2827,12 @@ e.exports = (() => {
                                                         3, 28, 127, 21, 4, 0, 1, 0, 17, 19, 26, 0, 18, 15, 23, 22, 0, 0,
                                                         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                                     ];
-                                                    var i = K();
-                                                    ((C[i >> 2] = 25856),
-                                                        (C[(i + 4) >> 2] = 5),
-                                                        (C[(i + 8) >> 2] = 191),
-                                                        (C[(i + 12) >> 2] = 35387));
-                                                    for (var o = 0; 32 > o; o++) _[i + o + 17] = e[o] || 0;
+                                                    var i = H();
+                                                    ((T[i >> 2] = 25856),
+                                                        (T[(i + 4) >> 2] = 5),
+                                                        (T[(i + 8) >> 2] = 191),
+                                                        (T[(i + 12) >> 2] = 35387));
+                                                    for (var a = 0; 32 > a; a++) _[i + a + 17] = e[a] || 0;
                                                 }
                                                 return 0;
                                             case 21506:
@@ -2839,93 +2840,93 @@ e.exports = (() => {
                                             case 21508:
                                                 if (!n.Ca) return -59;
                                                 if (n.Ca.ab.Xc)
-                                                    for (i = K(), e = [], o = 0; 32 > o; o++) e.push(_[i + o + 17]);
+                                                    for (i = H(), e = [], a = 0; 32 > a; a++) e.push(_[i + a + 17]);
                                                 return 0;
                                             case 21519:
                                                 if (!n.Ca) return -59;
-                                                return (C[(i = K()) >> 2] = 0);
+                                                return (T[(i = H()) >> 2] = 0);
                                             case 21520:
                                                 return n.Ca ? -28 : -59;
                                             case 21537:
                                             case 21531:
-                                                if (((i = K()), !n.xa.Vc)) throw new ep(59);
+                                                if (((i = H()), !n.xa.Vc)) throw new ep(59);
                                                 return n.xa.Vc(n, t, i);
                                             case 21523:
                                                 if (!n.Ca) return -59;
                                                 return (
                                                     n.Ca.ab.Yc &&
-                                                        ((o = [24, 80]),
-                                                        (E[(i = K()) >> 1] = o[0]),
-                                                        (E[(i + 2) >> 1] = o[1])),
+                                                        ((a = [24, 80]),
+                                                        (x[(i = H()) >> 1] = a[0]),
+                                                        (x[(i + 2) >> 1] = a[1])),
                                                     0
                                                 );
                                             default:
                                                 return -28;
                                         }
                                     } catch (e) {
-                                        if (void 0 === eF || "ErrnoError" !== e.name) throw e;
+                                        if (void 0 === eL || "ErrnoError" !== e.name) throw e;
                                         return -e.bb;
                                     }
                                 },
                                 M: function (e, t, r, n) {
-                                    eN = n;
+                                    eF = n;
                                     try {
-                                        var i = (t = t ? J(S, t) : "");
+                                        var i = (t = t ? J(E, t) : "");
                                         if ("/" === i.charAt(0)) t = i;
                                         else {
-                                            var o = -100 === e ? "/" : eE(e).path;
+                                            var a = -100 === e ? "/" : ex(e).path;
                                             if (0 == i.length) throw new ep(44);
-                                            t = o + "/" + i;
+                                            t = a + "/" + i;
                                         }
-                                        var a = n ? K() : 0;
-                                        return eR(t, r, a).cb;
+                                        var o = n ? H() : 0;
+                                        return eI(t, r, o).cb;
                                     } catch (e) {
-                                        if (void 0 === eF || "ErrnoError" !== e.name) throw e;
+                                        if (void 0 === eL || "ErrnoError" !== e.name) throw e;
                                         return -e.bb;
                                     }
                                 },
-                                P: () => N(""),
+                                P: () => F(""),
                                 o: (e, t, r) => {
-                                    ((e = ez(e)), (t = eX(t, "wrapper")), (r = eV(r)));
+                                    ((e = ez(e)), (t = eX(t, "wrapper")), (r = eW(r)));
                                     var n = t.wa,
                                         i = n.Sa,
-                                        o = n.Ia.Sa,
-                                        a = n.Ia.constructor;
+                                        a = n.Ia.Sa,
+                                        o = n.Ia.constructor;
                                     return (
                                         (e = ej(e, function (...e) {
                                             for (var t of n.Ia.oc)
-                                                if (this[t] === o[t])
-                                                    throw new eK(
+                                                if (this[t] === a[t])
+                                                    throw new eH(
                                                         `Pure virtual function ${t} must be implemented in JavaScript`,
                                                     );
                                             (Object.defineProperty(this, "__parent", { value: i }),
                                                 this.__construct(...e));
                                         })),
                                         (i.__construct = function (...e) {
-                                            if (this === i) throw new e$("Pass correct 'this' to __construct");
-                                            ((e = a.implement(this, ...e)), eJ(e));
+                                            if (this === i) throw new eU("Pass correct 'this' to __construct");
+                                            ((e = o.implement(this, ...e)), eJ(e));
                                             var t = e.va;
                                             if (
                                                 (e.notifyOnDestruction(),
                                                 (t.kb = !0),
                                                 Object.defineProperties(this, { va: { value: t } }),
                                                 eQ(this),
-                                                (e = eG(n, (e = t.Ba))),
-                                                eW.hasOwnProperty(e))
+                                                (e = eY(n, (e = t.Ba))),
+                                                eK.hasOwnProperty(e))
                                             )
-                                                throw new e$(`Tried to register registered instance: ${e}`);
-                                            eW[e] = this;
+                                                throw new eU(`Tried to register registered instance: ${e}`);
+                                            eK[e] = this;
                                         }),
                                         (i.__destruct = function () {
-                                            if (this === i) throw new e$("Pass correct 'this' to __destruct");
+                                            if (this === i) throw new eU("Pass correct 'this' to __destruct");
                                             eJ(this);
                                             var e = this.va.Ba;
-                                            if (((e = eG(n, e)), eW.hasOwnProperty(e))) delete eW[e];
-                                            else throw new e$(`Tried to unregister unregistered instance: ${e}`);
+                                            if (((e = eY(n, e)), eK.hasOwnProperty(e))) delete eK[e];
+                                            else throw new eU(`Tried to unregister unregistered instance: ${e}`);
                                         }),
                                         (e.prototype = Object.create(i)),
                                         Object.assign(e.prototype, r),
-                                        eH(e)
+                                        eV(e)
                                     );
                                 },
                                 _: (e) => {
@@ -2934,18 +2935,18 @@ e.exports = (() => {
                                     var r = t.Qb,
                                         n = t.Va,
                                         i = t.dc;
-                                    e8([e], i.map((e) => e.Tc).concat(i.map((e) => e.kd)), (e) => {
-                                        var o,
-                                            a,
+                                    e4([e], i.map((e) => e.Tc).concat(i.map((e) => e.kd)), (e) => {
+                                        var a,
+                                            o,
                                             s = {};
-                                        for ([o, a] of i.entries()) {
-                                            let t = e[o],
-                                                r = a.Rc,
-                                                n = a.Sc,
-                                                l = e[o + i.length],
-                                                u = a.jd,
-                                                c = a.ld;
-                                            s[a.Nc] = {
+                                        for ([a, o] of i.entries()) {
+                                            let t = e[a],
+                                                r = o.Rc,
+                                                n = o.Sc,
+                                                l = e[a + i.length],
+                                                u = o.jd,
+                                                c = o.ld;
+                                            s[o.Nc] = {
                                                 read: (e) => t.Aa(r(n, e)),
                                                 write: (e, t) => {
                                                     var r = [];
@@ -2967,9 +2968,9 @@ e.exports = (() => {
                                                     for (var i in s)
                                                         if (!(i in t || s[i].optional))
                                                             throw TypeError(`Missing field: "${i}"`);
-                                                    var o = r();
-                                                    for (i in s) s[i].write(o, t[i]);
-                                                    return (null !== e && e.push(n, o), o);
+                                                    var a = r();
+                                                    for (i in s) s[i].write(a, t[i]);
+                                                    return (null !== e && e.push(n, a), a);
                                                 },
                                                 Ma: e2,
                                                 La: n,
@@ -2979,21 +2980,21 @@ e.exports = (() => {
                                 },
                                 u: (e, t, r, n, i) => {
                                     t = ez(t);
-                                    let o = (e) => e;
+                                    let a = (e) => e;
                                     if ((n = 0n === n)) {
                                         let e = 8 * r;
-                                        i = (o = (t) => BigInt.asUintN(e, t))(i);
+                                        i = (a = (t) => BigInt.asUintN(e, t))(i);
                                     }
-                                    e4(e, {
+                                    e8(e, {
                                         name: t,
-                                        Aa: o,
+                                        Aa: a,
                                         Ea: (e, t) => ("number" == typeof t && (t = BigInt(t)), t),
                                         Ma: e9(t, r, !n),
                                         La: null,
                                     });
                                 },
                                 V: (e, t, r, n) => {
-                                    e4(e, {
+                                    e8(e, {
                                         name: (t = ez(t)),
                                         Aa: function (e) {
                                             return !!e;
@@ -3002,13 +3003,13 @@ e.exports = (() => {
                                             return t ? r : n;
                                         },
                                         Ma: function (e) {
-                                            return this.Aa(S[e]);
+                                            return this.Aa(E[e]);
                                         },
                                         La: null,
                                     });
                                 },
-                                c: (e, t, r, n, i, o, a, s, l, u, c, f, d) => {
-                                    ((c = ez(c)), (o = tm(i, o)), (s &&= tm(a, s)), (u &&= tm(l, u)), (d = tm(f, d)));
+                                c: (e, t, r, n, i, a, o, s, l, u, c, d, f) => {
+                                    ((c = ez(c)), (a = tm(i, a)), (s &&= tm(o, s)), (u &&= tm(l, u)), (f = tm(d, f)));
                                     var p,
                                         h,
                                         m =
@@ -3017,50 +3018,50 @@ e.exports = (() => {
                                                 ? `_${p}`
                                                 : p;
                                     (ti(m, function () {
-                                        tg(`Cannot construct ${c} due to unbound types`, [n]);
+                                        ty(`Cannot construct ${c} due to unbound types`, [n]);
                                     }),
-                                        e8([e, t, r], n ? [n] : [], (t) => {
+                                        e4([e, t, r], n ? [n] : [], (t) => {
                                             if (((t = t[0]), n))
                                                 var r,
                                                     i = t.wa,
-                                                    a = i.Sa;
-                                            else a = tt.prototype;
-                                            var l = Object.create(a, {
+                                                    o = i.Sa;
+                                            else o = tt.prototype;
+                                            var l = Object.create(o, {
                                                 constructor: {
                                                     value: (t = ej(c, function (...e) {
                                                         if (Object.getPrototypeOf(this) !== l)
-                                                            throw new e$(`Use 'new' to construct ${c}`);
-                                                        if (void 0 === f.hb)
-                                                            throw new e$(`${c} has no accessible constructor`);
-                                                        var t = f.hb[e.length];
+                                                            throw new eU(`Use 'new' to construct ${c}`);
+                                                        if (void 0 === d.hb)
+                                                            throw new eU(`${c} has no accessible constructor`);
+                                                        var t = d.hb[e.length];
                                                         if (void 0 === t)
-                                                            throw new e$(
-                                                                `Tried to invoke ctor of ${c} with invalid number of parameters (${e.length}) - expected (${Object.keys(f.hb).toString()}) parameters instead!`,
+                                                            throw new eU(
+                                                                `Tried to invoke ctor of ${c} with invalid number of parameters (${e.length}) - expected (${Object.keys(d.hb).toString()}) parameters instead!`,
                                                             );
                                                         return t.apply(this, e);
                                                     })),
                                                 },
                                             });
                                             t.prototype = l;
-                                            var f = new to(c, t, l, d, i, o, s, u);
+                                            var d = new ta(c, t, l, f, i, a, s, u);
                                             return (
-                                                f.Ia && ((r = f.Ia).rb ?? (r.rb = []), f.Ia.rb.push(f)),
-                                                (i = new tp(c, f, !0, !1, !1)),
-                                                (r = new tp(c + "*", f, !1, !1, !1)),
-                                                (a = new tp(c + " const*", f, !1, !0, !1)),
-                                                (tr[e] = { pointerType: r, Gc: a }),
+                                                d.Ia && ((r = d.Ia).rb ?? (r.rb = []), d.Ia.rb.push(d)),
+                                                (i = new tp(c, d, !0, !1, !1)),
+                                                (r = new tp(c + "*", d, !1, !1, !1)),
+                                                (o = new tp(c + " const*", d, !1, !0, !1)),
+                                                (tr[e] = { pointerType: r, Gc: o }),
                                                 th(m, t),
-                                                [i, r, a]
+                                                [i, r, o]
                                             );
                                         }));
                                 },
-                                k: (e, t, r, n, i, o, a) => {
+                                k: (e, t, r, n, i, a, o) => {
                                     var s = t_(r, n);
-                                    ((t = tS((t = ez(t)))),
-                                        (o = tm(i, o)),
-                                        e8([], [e], (e) => {
+                                    ((t = tE((t = ez(t)))),
+                                        (a = tm(i, a)),
+                                        e4([], [e], (e) => {
                                             function n() {
-                                                tg(`Cannot call ${i} due to unbound types`, s);
+                                                ty(`Cannot call ${i} due to unbound types`, s);
                                             }
                                             e = e[0];
                                             var i = `${e.name}.${t}`;
@@ -3070,9 +3071,9 @@ e.exports = (() => {
                                                 void 0 === l[t]
                                                     ? ((n.Za = r - 1), (l[t] = n))
                                                     : (tn(l, t, i), (l[t].Fa[r - 1] = n)),
-                                                e8([], s, (n) => {
+                                                e4([], s, (n) => {
                                                     if (
-                                                        ((n = ty(i, [n[0], null].concat(n.slice(1)), null, o, a)),
+                                                        ((n = tv(i, [n[0], null].concat(n.slice(1)), null, a, o)),
                                                         void 0 === l[t].Fa
                                                             ? ((n.Za = r - 1), (l[t] = n))
                                                             : (l[t].Fa[r - 1] = n),
@@ -3086,15 +3087,15 @@ e.exports = (() => {
                                             );
                                         }));
                                 },
-                                q: (e, t, r, n, i, o, a, s) => {
+                                q: (e, t, r, n, i, a, o, s) => {
                                     ((t = ez(t)),
-                                        (o = tm(i, o)),
-                                        e8([], [e], (e) => {
+                                        (a = tm(i, a)),
+                                        e4([], [e], (e) => {
                                             e = e[0];
                                             var i = `${e.name}.${t}`,
                                                 l = {
                                                     get() {
-                                                        tg(`Cannot access ${i} due to unbound types`, [r]);
+                                                        ty(`Cannot access ${i} due to unbound types`, [r]);
                                                     },
                                                     enumerable: !0,
                                                     configurable: !0,
@@ -3102,18 +3103,18 @@ e.exports = (() => {
                                             return (
                                                 (l.set = s
                                                     ? () => {
-                                                          tg(`Cannot access ${i} due to unbound types`, [r]);
+                                                          ty(`Cannot access ${i} due to unbound types`, [r]);
                                                       }
                                                     : () => {
-                                                          throw new e$(`${i} is a read-only property`);
+                                                          throw new eU(`${i} is a read-only property`);
                                                       }),
                                                 Object.defineProperty(e.wa.constructor, t, l),
-                                                e8([], [r], (r) => {
+                                                e4([], [r], (r) => {
                                                     r = r[0];
-                                                    var i = { get: () => r.Aa(o(n)), enumerable: !0 };
+                                                    var i = { get: () => r.Aa(a(n)), enumerable: !0 };
                                                     return (
                                                         s &&
-                                                            ((s = tm(a, s)),
+                                                            ((s = tm(o, s)),
                                                             (i.set = (e) => {
                                                                 var t = [];
                                                                 (s(n, r.Ea(t, e)), e1(t));
@@ -3126,26 +3127,26 @@ e.exports = (() => {
                                             );
                                         }));
                                 },
-                                n: (e, t, r, n, i, o) => {
-                                    var a = t_(t, r);
+                                n: (e, t, r, n, i, a) => {
+                                    var o = t_(t, r);
                                     ((i = tm(n, i)),
-                                        e8([], [e], (e) => {
+                                        e4([], [e], (e) => {
                                             e = e[0];
                                             var r = `constructor ${e.name}`;
                                             if ((void 0 === e.wa.hb && (e.wa.hb = []), void 0 !== e.wa.hb[t - 1]))
-                                                throw new e$(
+                                                throw new eU(
                                                     `Cannot register multiple constructors with identical number of parameters (${t - 1}) for class '${e.name}'! Overload resolution is currently only performed using the parameter count, not actual type info!`,
                                                 );
                                             return (
                                                 (e.wa.hb[t - 1] = () => {
-                                                    tg(`Cannot construct ${e.name} due to unbound types`, a);
+                                                    ty(`Cannot construct ${e.name} due to unbound types`, o);
                                                 }),
-                                                e8(
+                                                e4(
                                                     [],
-                                                    a,
+                                                    o,
                                                     (n) => (
                                                         n.splice(1, 0, null),
-                                                        (e.wa.hb[t - 1] = ty(r, n, null, i, o)),
+                                                        (e.wa.hb[t - 1] = tv(r, n, null, i, a)),
                                                         []
                                                     ),
                                                 ),
@@ -3153,13 +3154,13 @@ e.exports = (() => {
                                             );
                                         }));
                                 },
-                                a: (e, t, r, n, i, o, a, s) => {
+                                a: (e, t, r, n, i, a, o, s) => {
                                     var l = t_(r, n);
-                                    ((t = tS((t = ez(t)))),
-                                        (o = tm(i, o)),
-                                        e8([], [e], (e) => {
+                                    ((t = tE((t = ez(t)))),
+                                        (a = tm(i, a)),
+                                        e4([], [e], (e) => {
                                             function n() {
-                                                tg(`Cannot call ${i} due to unbound types`, l);
+                                                ty(`Cannot call ${i} due to unbound types`, l);
                                             }
                                             e = e[0];
                                             var i = `${e.name}.${t}`;
@@ -3171,11 +3172,11 @@ e.exports = (() => {
                                                 (void 0 === c.Fa && c.className !== e.name && c.Za === r - 2)
                                                     ? ((n.Za = r - 2), (n.className = e.name), (u[t] = n))
                                                     : (tn(u, t, i), (u[t].Fa[r - 2] = n)),
-                                                e8(
+                                                e4(
                                                     [],
                                                     l,
                                                     (n) => (
-                                                        (n = ty(i, n, e, o, a)),
+                                                        (n = tv(i, n, e, a, o)),
                                                         void 0 === u[t].Fa
                                                             ? ((n.Za = r - 2), (u[t] = n))
                                                             : (u[t].Fa[r - 2] = n),
@@ -3186,42 +3187,42 @@ e.exports = (() => {
                                             );
                                         }));
                                 },
-                                b: (e, t, r, n, i, o, a, s, l, u) => {
+                                b: (e, t, r, n, i, a, o, s, l, u) => {
                                     ((t = ez(t)),
                                         (i = tm(n, i)),
-                                        e8([], [e], (e) => {
+                                        e4([], [e], (e) => {
                                             e = e[0];
                                             var n = `${e.name}.${t}`,
                                                 c = {
                                                     get() {
-                                                        tg(`Cannot access ${n} due to unbound types`, [r, a]);
+                                                        ty(`Cannot access ${n} due to unbound types`, [r, o]);
                                                     },
                                                     enumerable: !0,
                                                     configurable: !0,
                                                 };
                                             return (
                                                 (c.set = l
-                                                    ? () => tg(`Cannot access ${n} due to unbound types`, [r, a])
+                                                    ? () => ty(`Cannot access ${n} due to unbound types`, [r, o])
                                                     : () => {
-                                                          throw new e$(n + " is a read-only property");
+                                                          throw new eU(n + " is a read-only property");
                                                       }),
                                                 Object.defineProperty(e.wa.Sa, t, c),
-                                                e8([], l ? [r, a] : [r], (r) => {
-                                                    var a = r[0],
+                                                e4([], l ? [r, o] : [r], (r) => {
+                                                    var o = r[0],
                                                         c = {
                                                             get() {
-                                                                var t = tE(this, e, n + " getter");
-                                                                return a.Aa(i(o, t));
+                                                                var t = tx(this, e, n + " getter");
+                                                                return o.Aa(i(a, t));
                                                             },
                                                             enumerable: !0,
                                                         };
                                                     if (l) {
                                                         l = tm(s, l);
-                                                        var f = r[1];
+                                                        var d = r[1];
                                                         c.set = function (t) {
-                                                            var r = tE(this, e, n + " setter"),
+                                                            var r = tx(this, e, n + " setter"),
                                                                 i = [];
-                                                            (l(u, r, f.Ea(i, t)), e1(i));
+                                                            (l(u, r, d.Ea(i, t)), e1(i));
                                                         };
                                                     }
                                                     return (Object.defineProperty(e.wa.Sa, t, c), []);
@@ -3230,53 +3231,53 @@ e.exports = (() => {
                                             );
                                         }));
                                 },
-                                T: (e) => e4(e, tC),
-                                m: (t, r, n, i, o) => {
-                                    switch (((r = ez(r)), (o = 0 === o ? "object" : 1 === o ? "number" : "string"))) {
+                                T: (e) => e8(e, tT),
+                                m: (t, r, n, i, a) => {
+                                    switch (((r = ez(r)), (a = 0 === a ? "object" : 1 === a ? "number" : "string"))) {
                                         case "object":
-                                            function a() {}
-                                            ((a.values = {}),
-                                                e4(t, {
+                                            function o() {}
+                                            ((o.values = {}),
+                                                e8(t, {
                                                     name: r,
-                                                    constructor: a,
-                                                    valueType: o,
+                                                    constructor: o,
+                                                    valueType: a,
                                                     Aa: function (e) {
                                                         return this.constructor.values[e];
                                                     },
                                                     Ea: (e, t) => t.value,
-                                                    Ma: tk(r, n, i),
+                                                    Ma: tS(r, n, i),
                                                     La: null,
                                                 }),
-                                                ti(r, a));
+                                                ti(r, o));
                                             break;
                                         case "number":
                                             var s = {};
-                                            (e4(t, {
+                                            (e8(t, {
                                                 name: r,
                                                 Ob: s,
-                                                valueType: o,
+                                                valueType: a,
                                                 Aa: (e) => e,
                                                 Ea: (e, t) => t,
-                                                Ma: tk(r, n, i),
+                                                Ma: tS(r, n, i),
                                                 La: null,
                                             }),
                                                 ti(r, s),
                                                 delete e[r].Za);
                                             break;
                                         case "string":
-                                            (e4(t, {
+                                            (e8(t, {
                                                 name: r,
                                                 yc: {},
                                                 rc: {},
                                                 Ob: (s = {}),
-                                                valueType: o,
+                                                valueType: a,
                                                 Aa: function (e) {
                                                     return this.rc[e];
                                                 },
                                                 Ea: function (e, t) {
                                                     return this.yc[t];
                                                 },
-                                                Ma: tk(r, n, i),
+                                                Ma: tS(r, n, i),
                                                 La: null,
                                             }),
                                                 ti(r, s),
@@ -3303,7 +3304,7 @@ e.exports = (() => {
                                     }
                                 },
                                 t: (e, t, r) => {
-                                    e4(e, {
+                                    e8(e, {
                                         name: (t = ez(t)),
                                         Aa: (e) => e,
                                         Ea: (e, t) => t,
@@ -3311,7 +3312,7 @@ e.exports = (() => {
                                             switch (t) {
                                                 case 4:
                                                     return function (e) {
-                                                        return this.Aa(T[e >> 2]);
+                                                        return this.Aa(P[e >> 2]);
                                                     };
                                                 case 8:
                                                     return function (e) {
@@ -3324,38 +3325,38 @@ e.exports = (() => {
                                         La: null,
                                     });
                                 },
-                                i: (e, t, r, n, i, o) => {
-                                    var a = t_(t, r);
-                                    ((e = tS((e = ez(e)))),
+                                i: (e, t, r, n, i, a) => {
+                                    var o = t_(t, r);
+                                    ((e = tE((e = ez(e)))),
                                         (i = tm(n, i)),
                                         ti(
                                             e,
                                             function () {
-                                                tg(`Cannot call ${e} due to unbound types`, a);
+                                                ty(`Cannot call ${e} due to unbound types`, o);
                                             },
                                             t - 1,
                                         ),
-                                        e8(
+                                        e4(
                                             [],
-                                            a,
+                                            o,
                                             (r) => (
-                                                th(e, ty(e, [r[0], null].concat(r.slice(1)), null, i, o), t - 1),
+                                                th(e, tv(e, [r[0], null].concat(r.slice(1)), null, i, a), t - 1),
                                                 []
                                             ),
                                         ));
                                 },
                                 l: (e, t, r, n, i) => {
                                     t = ez(t);
-                                    let o = (e) => e;
+                                    let a = (e) => e;
                                     if (0 === n) {
-                                        var a = 32 - 8 * r;
-                                        i = (o = (e) => (e << a) >>> a)(i);
+                                        var o = 32 - 8 * r;
+                                        i = (a = (e) => (e << o) >>> o)(i);
                                     }
-                                    e4(e, { name: t, Aa: o, Ea: (e, t) => t, Ma: e9(t, r, 0 !== n), La: null });
+                                    e8(e, { name: t, Aa: a, Ea: (e, t) => t, Ma: e9(t, r, 0 !== n), La: null });
                                 },
                                 h: (e, t, r) => {
                                     function n(e) {
-                                        return new i(_.buffer, k[(e + 4) >> 2], k[e >> 2]);
+                                        return new i(_.buffer, S[(e + 4) >> 2], S[e >> 2]);
                                     }
                                     var i = [
                                         Int8Array,
@@ -3369,26 +3370,26 @@ e.exports = (() => {
                                         BigInt64Array,
                                         BigUint64Array,
                                     ][t];
-                                    e4(e, { name: (r = ez(r)), Aa: n, Ma: n }, { Uc: !0 });
+                                    e8(e, { name: (r = ez(r)), Aa: n, Ma: n }, { Uc: !0 });
                                 },
                                 U: (e, t) => {
-                                    e4(e, {
+                                    e8(e, {
                                         name: (t = ez(t)),
                                         Aa(e) {
-                                            var t = (t = e + 4) ? J(S, t, k[e >> 2], !0) : "";
+                                            var t = (t = e + 4) ? J(E, t, S[e >> 2], !0) : "";
                                             return (tX(e), t);
                                         },
                                         Ea(e, t) {
                                             t instanceof ArrayBuffer && (t = new Uint8Array(t));
                                             var r = "string" == typeof t;
                                             if (!(r || (ArrayBuffer.isView(t) && 1 == t.BYTES_PER_ELEMENT)))
-                                                throw new e$("Cannot pass non-string to std::string");
+                                                throw new eU("Cannot pass non-string to std::string");
                                             var n = r ? Q(t) : t.length,
                                                 i = tJ(4 + n + 1),
-                                                o = i + 4;
+                                                a = i + 4;
                                             return (
-                                                (k[i >> 2] = n),
-                                                r ? ee(t, S, o, n + 1) : S.set(t, o),
+                                                (S[i >> 2] = n),
+                                                r ? ee(t, E, a, n + 1) : E.set(t, a),
                                                 null !== e && e.push(tX, i),
                                                 i
                                             );
@@ -3402,22 +3403,22 @@ e.exports = (() => {
                                 p: (e, t, r) => {
                                     if (((r = ez(r)), 2 === t))
                                         var n = tM,
-                                            i = tP,
-                                            o = tA;
-                                    else ((n = tI), (i = tO), (o = tR));
-                                    e4(e, {
+                                            i = tk,
+                                            a = tA;
+                                    else ((n = tR), (i = tO), (a = tI));
+                                    e8(e, {
                                         name: r,
                                         Aa: (e) => {
-                                            var r = n(e + 4, k[e >> 2] * t, !0);
+                                            var r = n(e + 4, S[e >> 2] * t, !0);
                                             return (tX(e), r);
                                         },
                                         Ea: (e, n) => {
                                             if ("string" != typeof n)
-                                                throw new e$(`Cannot pass non-string to C++ string type ${r}`);
-                                            var a = o(n),
-                                                s = tJ(4 + a + t);
+                                                throw new eU(`Cannot pass non-string to C++ string type ${r}`);
+                                            var o = a(n),
+                                                s = tJ(4 + o + t);
                                             return (
-                                                (k[s >> 2] = a / t), i(n, s + 4, a + t), null !== e && e.push(tX, s), s
+                                                (S[s >> 2] = o / t), i(n, s + 4, o + t), null !== e && e.push(tX, s), s
                                             );
                                         },
                                         Ma: e2,
@@ -3426,25 +3427,25 @@ e.exports = (() => {
                                         },
                                     });
                                 },
-                                aa: (e, t, r, n, i, o) => {
-                                    e0[e] = { name: ez(t), Qb: tm(r, n), Va: tm(i, o), dc: [] };
+                                aa: (e, t, r, n, i, a) => {
+                                    e0[e] = { name: ez(t), Qb: tm(r, n), Va: tm(i, a), dc: [] };
                                 },
-                                $: (e, t, r, n, i, o, a, s, l, u) => {
+                                $: (e, t, r, n, i, a, o, s, l, u) => {
                                     e0[e].dc.push({
                                         Nc: ez(t),
                                         Tc: r,
                                         Rc: tm(n, i),
-                                        Sc: o,
-                                        kd: a,
+                                        Sc: a,
+                                        kd: o,
                                         jd: tm(s, l),
                                         ld: u,
                                     });
                                 },
                                 W: (e, t) => {
-                                    e4(e, { $c: !0, name: (t = ez(t)), Aa: () => {}, Ea: () => {} });
+                                    e8(e, { $c: !0, name: (t = ez(t)), Aa: () => {}, Ea: () => {} });
                                 },
                                 A: () => {
-                                    ((H = !1), (tL = 0));
+                                    ((V = !1), (tD = 0));
                                 },
                                 y: () => {
                                     throw 1 / 0;
@@ -3452,68 +3453,68 @@ e.exports = (() => {
                                 f: (e, t, r) => {
                                     var n,
                                         i,
-                                        [o, ...a] = ((e, t) => {
+                                        [a, ...o] = ((e, t) => {
                                             for (var r = Array(e), n = 0; n < e; ++n)
-                                                r[n] = eX(k[(t + 4 * n) >> 2], `parameter ${n}`);
+                                                r[n] = eX(S[(t + 4 * n) >> 2], `parameter ${n}`);
                                             return r;
                                         })(e, t),
-                                        s = o.Ea.bind(o),
-                                        l = a.map((e) => e.Ma.bind(e)),
+                                        s = a.Ea.bind(a),
+                                        l = o.map((e) => e.Ma.bind(e)),
                                         u = Array(--e);
                                     return (
                                         (n = ej(
-                                            (t = `methodCaller<(${a.map((e) => e.name)}) => ${o.name}>`),
-                                            (t, n, i, o) => {
-                                                for (var a = 0, c = 0; c < e; ++c) ((u[c] = l[c](o + a)), (a += 8));
+                                            (t = `methodCaller<(${o.map((e) => e.name)}) => ${a.name}>`),
+                                            (t, n, i, a) => {
+                                                for (var o = 0, c = 0; c < e; ++c) ((u[c] = l[c](a + o)), (o += 8));
                                                 switch (r) {
                                                     case 0:
-                                                        var f = eV(t).apply(null, u);
+                                                        var d = eW(t).apply(null, u);
                                                         break;
                                                     case 2:
-                                                        f = Reflect.construct(eV(t), u);
+                                                        d = Reflect.construct(eW(t), u);
                                                         break;
                                                     case 3:
-                                                        f = u[0];
+                                                        d = u[0];
                                                         break;
                                                     case 1:
-                                                        f = eV(t)[tN(n)](...u);
+                                                        d = eW(t)[tF(n)](...u);
                                                 }
-                                                return ((f = s((t = []), f)), t.length && (k[i >> 2] = eH(t)), f);
+                                                return ((d = s((t = []), d)), t.length && (S[i >> 2] = eV(t)), d);
                                             },
                                         )),
-                                        (i = tD.length),
-                                        tD.push(n),
+                                        (i = tN.length),
+                                        tN.push(n),
                                         i
                                     );
                                 },
-                                ca: tx,
-                                X: (t) => eH(e[(t = tN(t))]),
-                                Y: (e, t) => eH((e = eV(e))[(t = eV(t))]),
+                                ca: tC,
+                                X: (t) => eV(e[(t = tF(t))]),
+                                Y: (e, t) => eV((e = eW(e))[(t = eW(t))]),
                                 v: (e) => {
-                                    9 < e && (eU[e + 1] += 1);
+                                    9 < e && (e$[e + 1] += 1);
                                 },
-                                e: (e, t, r, n, i) => tD[e](t, r, n, i),
-                                Z: () => eH([]),
-                                ba: (e) => eH(tN(e)),
-                                da: () => eH({}),
+                                e: (e, t, r, n, i) => tN[e](t, r, n, i),
+                                Z: () => eV([]),
+                                ba: (e) => eV(tF(e)),
+                                da: () => eV({}),
                                 w: (e) => {
-                                    (e1(eV(e)), tx(e));
+                                    (e1(eW(e)), tC(e));
                                 },
                                 g: (e, t, r) => {
-                                    ((e = eV(e)), (t = eV(t)), (r = eV(r)), (e[t] = r));
+                                    ((e = eW(e)), (t = eW(t)), (r = eW(r)), (e[t] = r));
                                 },
                                 F: function (e, t) {
                                     ((e = new Date(
                                         1e3 * (e = -0x20000000000000 > e || 0x20000000000000 < e ? 0 / 0 : Number(e)),
                                     )),
-                                        (C[t >> 2] = e.getUTCSeconds()),
-                                        (C[(t + 4) >> 2] = e.getUTCMinutes()),
-                                        (C[(t + 8) >> 2] = e.getUTCHours()),
-                                        (C[(t + 12) >> 2] = e.getUTCDate()),
-                                        (C[(t + 16) >> 2] = e.getUTCMonth()),
-                                        (C[(t + 20) >> 2] = e.getUTCFullYear() - 1900),
-                                        (C[(t + 24) >> 2] = e.getUTCDay()),
-                                        (C[(t + 28) >> 2] =
+                                        (T[t >> 2] = e.getUTCSeconds()),
+                                        (T[(t + 4) >> 2] = e.getUTCMinutes()),
+                                        (T[(t + 8) >> 2] = e.getUTCHours()),
+                                        (T[(t + 12) >> 2] = e.getUTCDate()),
+                                        (T[(t + 16) >> 2] = e.getUTCMonth()),
+                                        (T[(t + 20) >> 2] = e.getUTCFullYear() - 1900),
+                                        (T[(t + 24) >> 2] = e.getUTCDay()),
+                                        (T[(t + 28) >> 2] =
                                             ((e.getTime() - Date.UTC(e.getUTCFullYear(), 0, 1, 0, 0, 0, 0)) / 864e5) |
                                             0));
                                 },
@@ -3521,89 +3522,89 @@ e.exports = (() => {
                                     ((e = new Date(
                                         1e3 * (e = -0x20000000000000 > e || 0x20000000000000 < e ? 0 / 0 : Number(e)),
                                     )),
-                                        (C[t >> 2] = e.getSeconds()),
-                                        (C[(t + 4) >> 2] = e.getMinutes()),
-                                        (C[(t + 8) >> 2] = e.getHours()),
-                                        (C[(t + 12) >> 2] = e.getDate()),
-                                        (C[(t + 16) >> 2] = e.getMonth()),
-                                        (C[(t + 20) >> 2] = e.getFullYear() - 1900),
-                                        (C[(t + 24) >> 2] = e.getDay()));
+                                        (T[t >> 2] = e.getSeconds()),
+                                        (T[(t + 4) >> 2] = e.getMinutes()),
+                                        (T[(t + 8) >> 2] = e.getHours()),
+                                        (T[(t + 12) >> 2] = e.getDate()),
+                                        (T[(t + 16) >> 2] = e.getMonth()),
+                                        (T[(t + 20) >> 2] = e.getFullYear() - 1900),
+                                        (T[(t + 24) >> 2] = e.getDay()));
                                     var r = e.getFullYear();
-                                    ((C[(t + 28) >> 2] =
+                                    ((T[(t + 28) >> 2] =
                                         ((0 != r % 4 || (0 == r % 100 && 0 != r % 400) ? tB : tj)[e.getMonth()] +
                                             e.getDate() -
                                             1) |
                                         0),
-                                        (C[(t + 36) >> 2] = -(60 * e.getTimezoneOffset())),
+                                        (T[(t + 36) >> 2] = -(60 * e.getTimezoneOffset())),
                                         (r = new Date(e.getFullYear(), 6, 1).getTimezoneOffset()));
                                     var n = new Date(e.getFullYear(), 0, 1).getTimezoneOffset();
-                                    C[(t + 32) >> 2] = 0 | (r != n && e.getTimezoneOffset() == Math.min(n, r));
+                                    T[(t + 32) >> 2] = 0 | (r != n && e.getTimezoneOffset() == Math.min(n, r));
                                 },
                                 B: (e, t) => {
-                                    if ((tU[e] && (clearTimeout(tU[e].id), delete tU[e]), !t)) return 0;
+                                    if ((t$[e] && (clearTimeout(t$[e].id), delete t$[e]), !t)) return 0;
                                     var r = setTimeout(() => {
-                                        delete tU[e];
+                                        delete t$[e];
                                         var t = () => t2(e, performance.now());
-                                        if (!R)
+                                        if (!I)
                                             try {
-                                                if ((t(), !(H || 0 < tL)))
+                                                if ((t(), !(V || 0 < tD)))
                                                     try {
-                                                        ((y = t = y), tV(t));
+                                                        ((v = t = v), tW(t));
                                                     } catch (e) {
-                                                        t$(e);
+                                                        tU(e);
                                                     }
                                             } catch (e) {
-                                                t$(e);
+                                                tU(e);
                                             }
                                     }, t);
-                                    return ((tU[e] = { id: r, Kd: t }), 0);
+                                    return ((t$[e] = { id: r, Kd: t }), 0);
                                 },
                                 H: (e, t, r, n) => {
                                     var i = new Date().getFullYear(),
-                                        o = new Date(i, 0, 1).getTimezoneOffset();
+                                        a = new Date(i, 0, 1).getTimezoneOffset();
                                     ((i = new Date(i, 6, 1).getTimezoneOffset()),
-                                        (k[e >> 2] = 60 * Math.max(o, i)),
-                                        (C[t >> 2] = Number(o != i)),
+                                        (S[e >> 2] = 60 * Math.max(a, i)),
+                                        (T[t >> 2] = Number(a != i)),
                                         (e = (t = (e) => {
                                             var t = Math.abs(e);
                                             return `UTC${0 <= e ? "-" : "+"}${String(Math.floor(t / 60)).padStart(2, "0")}${String(t % 60).padStart(2, "0")}`;
-                                        })(o)),
+                                        })(a)),
                                         (t = t(i)),
-                                        i < o
-                                            ? (ee(e, S, r, 17), ee(t, S, n, 17))
-                                            : (ee(e, S, n, 17), ee(t, S, r, 17)));
+                                        i < a
+                                            ? (ee(e, E, r, 17), ee(t, E, n, 17))
+                                            : (ee(e, E, n, 17), ee(t, E, r, 17)));
                                 },
                                 O: function (e, t, r) {
                                     return 0 <= e && 3 >= e
-                                        ? ((P[r >> 3] = BigInt(
+                                        ? ((k[r >> 3] = BigInt(
                                               Math.round(1e6 * (0 === e ? Date.now() : performance.now())),
                                           )),
                                           0)
                                         : 28;
                                 },
                                 j: (e, t, r) => {
-                                    tH.length = 0;
-                                    for (var n; (n = S[t++]);) {
+                                    tV.length = 0;
+                                    for (var n; (n = E[t++]);) {
                                         var i = 105 != n;
                                         ((i &= 112 != n),
                                             (r += i && r % 8 ? 4 : 0),
-                                            tH.push(
+                                            tV.push(
                                                 112 == n
-                                                    ? k[r >> 2]
+                                                    ? S[r >> 2]
                                                     : 106 == n
-                                                      ? P[r >> 3]
+                                                      ? k[r >> 3]
                                                       : 105 == n
-                                                        ? C[r >> 2]
+                                                        ? T[r >> 2]
                                                         : M[r >> 3],
                                             ),
                                             (r += i ? 8 : 4));
                                     }
-                                    return t9[e](...tH);
+                                    return t9[e](...tV);
                                 },
                                 N: () => Date.now(),
                                 Q: () => performance.now(),
                                 E: (e) => {
-                                    var t = S.length;
+                                    var t = E.length;
                                     if (0x80000000 < (e >>>= 0)) return !1;
                                     for (var r = 1; 4 >= r; r *= 2) {
                                         var n = t * (1 + 0.2 / r);
@@ -3611,12 +3612,12 @@ e.exports = (() => {
                                         e: {
                                             n =
                                                 ((Math.min(0x80000000, 65536 * Math.ceil(Math.max(e, n) / 65536)) -
-                                                    t8.buffer.byteLength +
+                                                    t4.buffer.byteLength +
                                                     65535) /
                                                     65536) |
                                                 0;
                                             try {
-                                                (t8.grow(n), F());
+                                                (t4.grow(n), L());
                                                 var i = 1;
                                                 break e;
                                             } catch (e) {}
@@ -3631,19 +3632,19 @@ e.exports = (() => {
                                         n = 0,
                                         i = 0;
                                     for (r of tz()) {
-                                        var o = t + n;
-                                        ((k[(e + i) >> 2] = o), (n += ee(r, S, o, 1 / 0) + 1), (i += 4));
+                                        var a = t + n;
+                                        ((S[(e + i) >> 2] = a), (n += ee(r, E, a, 1 / 0) + 1), (i += 4));
                                     }
                                     return 0;
                                 },
                                 D: (e, t) => {
                                     var r = tz();
-                                    for (var n of ((k[e >> 2] = r.length), (e = 0), r)) e += Q(n) + 1;
-                                    return ((k[t >> 2] = e), 0);
+                                    for (var n of ((S[e >> 2] = r.length), (e = 0), r)) e += Q(n) + 1;
+                                    return ((S[t >> 2] = e), 0);
                                 },
                                 r: function (e) {
                                     try {
-                                        var t = eE(e);
+                                        var t = ex(e);
                                         if (null === t.cb) throw new ep(8);
                                         t.Mb && (t.Mb = null);
                                         try {
@@ -3655,42 +3656,42 @@ e.exports = (() => {
                                         }
                                         return ((t.cb = null), 0);
                                     } catch (e) {
-                                        if (void 0 === eF || "ErrnoError" !== e.name) throw e;
+                                        if (void 0 === eL || "ErrnoError" !== e.name) throw e;
                                         return e.bb;
                                     }
                                 },
                                 K: function (e, t, r, n) {
                                     try {
                                         e: {
-                                            var i = eE(e);
+                                            var i = ex(e);
                                             e = t;
-                                            for (var o, a = (t = 0); a < r; a++) {
-                                                var s = k[e >> 2],
-                                                    l = k[(e + 4) >> 2];
+                                            for (var a, o = (t = 0); o < r; o++) {
+                                                var s = S[e >> 2],
+                                                    l = S[(e + 4) >> 2];
                                                 e += 8;
-                                                var u = o,
+                                                var u = a,
                                                     c = _;
                                                 if (0 > l || 0 > u) throw new ep(28);
                                                 if (null === i.cb || 1 == (2097155 & i.flags)) throw new ep(8);
                                                 if (16384 == (61440 & i.node.mode)) throw new ep(31);
                                                 if (!i.xa.read) throw new ep(28);
-                                                var f = void 0 !== u;
-                                                if (f) {
+                                                var d = void 0 !== u;
+                                                if (d) {
                                                     if (!i.seekable) throw new ep(70);
                                                 } else u = i.position;
-                                                var d = i.xa.read(i, c, s, l, u);
-                                                if ((f || (i.position += d), 0 > d)) {
+                                                var f = i.xa.read(i, c, s, l, u);
+                                                if ((d || (i.position += f), 0 > f)) {
                                                     var p = -1;
                                                     break e;
                                                 }
-                                                if (((t += d), d < l)) break;
-                                                void 0 !== o && (o += d);
+                                                if (((t += f), f < l)) break;
+                                                void 0 !== a && (a += f);
                                             }
                                             p = t;
                                         }
-                                        return ((k[n >> 2] = p), 0);
+                                        return ((S[n >> 2] = p), 0);
                                     } catch (e) {
-                                        if (void 0 === eF || "ErrnoError" !== e.name) throw e;
+                                        if (void 0 === eL || "ErrnoError" !== e.name) throw e;
                                         return e.bb;
                                     }
                                 },
@@ -3698,58 +3699,58 @@ e.exports = (() => {
                                     t = -0x20000000000000 > t || 0x20000000000000 < t ? 0 / 0 : Number(t);
                                     try {
                                         if (isNaN(t)) return 61;
-                                        var i = eE(e);
+                                        var i = ex(e);
                                         return (
-                                            eL(i, t, r),
-                                            (P[n >> 3] = BigInt(i.position)),
+                                            eD(i, t, r),
+                                            (k[n >> 3] = BigInt(i.position)),
                                             i.Mb && 0 === t && 0 === r && (i.Mb = null),
                                             0
                                         );
                                     } catch (e) {
-                                        if (void 0 === eF || "ErrnoError" !== e.name) throw e;
+                                        if (void 0 === eL || "ErrnoError" !== e.name) throw e;
                                         return e.bb;
                                     }
                                 },
                                 J: function (e, t, r, n) {
                                     try {
                                         e: {
-                                            var i = eE(e);
+                                            var i = ex(e);
                                             e = t;
-                                            for (var o, a = (t = 0); a < r; a++) {
-                                                var s = k[e >> 2],
-                                                    l = k[(e + 4) >> 2];
+                                            for (var a, o = (t = 0); o < r; o++) {
+                                                var s = S[e >> 2],
+                                                    l = S[(e + 4) >> 2];
                                                 e += 8;
-                                                var u = o,
+                                                var u = a,
                                                     c = _;
                                                 if (0 > l || 0 > u) throw new ep(28);
                                                 if (null === i.cb || 0 == (2097155 & i.flags)) throw new ep(8);
                                                 if (16384 == (61440 & i.node.mode)) throw new ep(31);
                                                 if (!i.xa.write) throw new ep(28);
-                                                i.seekable && 1024 & i.flags && eL(i, 0, 2);
-                                                var f = void 0 !== u;
-                                                if (f) {
+                                                i.seekable && 1024 & i.flags && eD(i, 0, 2);
+                                                var d = void 0 !== u;
+                                                if (d) {
                                                     if (!i.seekable) throw new ep(70);
                                                 } else u = i.position;
-                                                var d = i.xa.write(i, c, s, l, u, void 0);
-                                                if ((f || (i.position += d), 0 > d)) {
+                                                var f = i.xa.write(i, c, s, l, u, void 0);
+                                                if ((d || (i.position += f), 0 > f)) {
                                                     var p = -1;
                                                     break e;
                                                 }
-                                                if (((t += d), d < l)) break;
-                                                void 0 !== o && (o += d);
+                                                if (((t += f), f < l)) break;
+                                                void 0 !== a && (a += f);
                                             }
                                             p = t;
                                         }
-                                        return ((k[n >> 2] = p), 0);
+                                        return ((S[n >> 2] = p), 0);
                                     } catch (e) {
-                                        if (void 0 === eF || "ErrnoError" !== e.name) throw e;
+                                        if (void 0 === eL || "ErrnoError" !== e.name) throw e;
                                         return e.bb;
                                     }
                                 },
                                 x: function (e, t, r) {
                                     var n = t6();
                                     try {
-                                        t4.get(e)(t, r);
+                                        t8.get(e)(t, r);
                                     } catch (e) {
                                         if ((t3(n), e !== e + 0)) throw e;
                                         t5(1, 0);
@@ -3758,7 +3759,7 @@ e.exports = (() => {
                                 R: function () {
                                     return -1 < navigator.platform.indexOf("Win");
                                 },
-                                z: tV,
+                                z: tW,
                                 S: function (t, r, n) {
                                     ((r = e.HEAP8.subarray(r, r + n)),
                                         (n = new Uint8Array(n)).set(r),
@@ -3767,8 +3768,8 @@ e.exports = (() => {
                                                 var n = new OffscreenCanvas(r.width, r.height).getContext("2d");
                                                 n.drawImage(r, 0, 0);
                                                 var i = (n = n.getImageData(0, 0, r.width, r.height)).data.length,
-                                                    o = e.Cc(i);
-                                                (e.pd.set(n.data, o), e.rd(t, r.width, r.height, o, i));
+                                                    a = e.Cc(i);
+                                                (e.pd.set(n.data, a), e.rd(t, r.width, r.height, a, i));
                                             })
                                             .catch(function (r) {
                                                 r = r.message || "decode failed";
@@ -3779,29 +3780,29 @@ e.exports = (() => {
                                 },
                             };
                         function re() {
-                            if (((e.calledRun = !0), !R)) {
-                                if (((D = !0), !e.noFSInit && !ec)) {
+                            if (((e.calledRun = !0), !I)) {
+                                if (((N = !0), !e.noFSInit && !ec)) {
                                     var t, r;
                                     ((ec = !0),
                                         (t ??= e.stdin),
                                         (r ??= e.stdout),
                                         (n ??= e.stderr),
-                                        t ? eD("stdin", t) : eO("/dev/tty", "/dev/stdin"),
-                                        r ? eD("stdout", null, r) : eO("/dev/tty", "/dev/stdout"),
-                                        n ? eD("stderr", null, n) : eO("/dev/tty1", "/dev/stderr"),
-                                        eR("/dev/stdin", 0),
-                                        eR("/dev/stdout", 1),
-                                        eR("/dev/stderr", 1));
+                                        t ? eN("stdin", t) : eO("/dev/tty", "/dev/stdin"),
+                                        r ? eN("stdout", null, r) : eO("/dev/tty", "/dev/stdout"),
+                                        n ? eN("stderr", null, n) : eO("/dev/tty1", "/dev/stderr"),
+                                        eI("/dev/stdin", 0),
+                                        eI("/dev/stdout", 1),
+                                        eI("/dev/stderr", 1));
                                 }
-                                if ((i.fa(), (ef = !1), b?.(e), e.onRuntimeInitialized?.(), e.postRun))
+                                if ((i.fa(), (ed = !1), b?.(e), e.onRuntimeInitialized?.(), e.postRun))
                                     for (
                                         "function" == typeof e.postRun && (e.postRun = [e.postRun]);
                                         e.postRun.length;
                                     ) {
                                         var n = e.postRun.shift();
-                                        U.push(n);
+                                        $.push(n);
                                     }
-                                B(U);
+                                B($);
                             }
                         }
                         if (
@@ -3822,9 +3823,9 @@ e.exports = (() => {
                                         (t5 = t.sa),
                                         (t3 = t.ta),
                                         (t6 = t.ua),
-                                        (t8 = t.ea),
-                                        (t4 = t.qa),
-                                        F(),
+                                        (t4 = t.ea),
+                                        (t8 = t.qa),
+                                        L(),
                                         i
                                     );
                                 }
@@ -3836,12 +3837,12 @@ e.exports = (() => {
                                           });
                                       })
                                     : ((tb ??= e.locateFile
-                                          ? e.locateFile("canvas_advanced.wasm", v)
-                                          : v + "canvas_advanced.wasm"),
+                                          ? e.locateFile("canvas_advanced.wasm", g)
+                                          : g + "canvas_advanced.wasm"),
                                       t(
                                           (
                                               await (async function (e) {
-                                                  if (!g && !L(tb))
+                                                  if (!y && !D(tb))
                                                       try {
                                                           var t = fetch(tb, { credentials: "same-origin" });
                                                           return await WebAssembly.instantiateStreaming(t, e);
@@ -3852,12 +3853,12 @@ e.exports = (() => {
                                                   return (async function (e, t) {
                                                       try {
                                                           var r = await (async function (e) {
-                                                              if (!g)
+                                                              if (!y)
                                                                   try {
                                                                       var t = await h(e);
                                                                       return new Uint8Array(t);
                                                                   } catch {}
-                                                              if (e == tb && g) e = new Uint8Array(g);
+                                                              if (e == tb && y) e = new Uint8Array(y);
                                                               else if (m) e = m(e);
                                                               else
                                                                   throw "both async and sync fetching of the wasm failed";
@@ -3865,7 +3866,7 @@ e.exports = (() => {
                                                           })(e);
                                                           return await WebAssembly.instantiate(r, t);
                                                       } catch (e) {
-                                                          (O(`failed to asynchronously prepare wasm: ${e}`), N(e));
+                                                          (O(`failed to asynchronously prepare wasm: ${e}`), F(e));
                                                       }
                                                   })(tb, e);
                                               })(r)
@@ -3874,16 +3875,16 @@ e.exports = (() => {
                             })()),
                             e.preRun)
                         )
-                            for ("function" == typeof e.preRun && (e.preRun = [e.preRun]); e.preRun.length;) V();
+                            for ("function" == typeof e.preRun && (e.preRun = [e.preRun]); e.preRun.length;) W();
                         return (
-                            B($),
+                            B(U),
                             e.setStatus
                                 ? (e.setStatus("Running..."),
                                   setTimeout(() => {
                                       (setTimeout(() => e.setStatus(""), 1), re());
                                   }, 1))
                                 : re(),
-                            D
+                            N
                                 ? e
                                 : new Promise((e, t) => {
                                       ((b = e), (w = t));
@@ -3900,32 +3901,32 @@ e.exports = (() => {
                 (r.r(t),
                     r.d(t, {
                         AccessibilityOverlay: () => i.AccessibilityOverlay,
-                        SemanticActionType: () => o.SemanticActionType,
-                        SemanticMode: () => o.SemanticMode,
-                        SemanticRole: () => o.SemanticRole,
-                        SemanticState: () => o.SemanticState,
-                        SemanticTrait: () => o.SemanticTrait,
+                        SemanticActionType: () => a.SemanticActionType,
+                        SemanticMode: () => a.SemanticMode,
+                        SemanticRole: () => a.SemanticRole,
+                        SemanticState: () => a.SemanticState,
+                        SemanticTrait: () => a.SemanticTrait,
                         SemanticTreeModel: () => n.SemanticTreeModel,
-                        hasState: () => o.hasState,
-                        hasTrait: () => o.hasTrait,
-                        roleName: () => o.roleName,
-                        stateNames: () => o.stateNames,
-                        traitNames: () => o.traitNames,
+                        hasState: () => a.hasState,
+                        hasTrait: () => a.hasTrait,
+                        roleName: () => a.roleName,
+                        stateNames: () => a.stateNames,
+                        traitNames: () => a.traitNames,
                     }));
                 var n = r(7),
                     i = r(9),
-                    o = r(8);
+                    a = r(8);
             },
             (e, t, r) => {
-                (r.r(t), r.d(t, { SemanticTreeModel: () => o }));
+                (r.r(t), r.d(t, { SemanticTreeModel: () => a }));
                 var n = r(8),
                     i = function (e, t, r) {
                         if (r || 2 == arguments.length)
-                            for (var n, i = 0, o = t.length; i < o; i++)
+                            for (var n, i = 0, a = t.length; i < a; i++)
                                 (!n && i in t) || (n || (n = Array.prototype.slice.call(t, 0, i)), (n[i] = t[i]));
                         return e.concat(n || Array.prototype.slice.call(t));
                     },
-                    o = (function () {
+                    a = (function () {
                         function e() {
                             ((this._nodesById = new Map()),
                                 (this._roots = []),
@@ -4008,17 +4009,17 @@ e.exports = (() => {
                                     if (t < 0) {
                                         n.parentId = -1;
                                         var i,
-                                            o,
-                                            a = ((i = r), (o = this._roots.length), i < 0 ? 0 : i > o ? o : i);
-                                        this._roots.splice(a, 0, e);
+                                            a,
+                                            o = ((i = r), (a = this._roots.length), i < 0 ? 0 : i > a ? a : i);
+                                        this._roots.splice(o, 0, e);
                                     } else {
                                         var s = this._nodesById.get(t);
                                         if (s) {
                                             n.parentId = t;
                                             var l,
                                                 u,
-                                                a = ((l = r), (u = s.children.length), l < 0 ? 0 : l > u ? u : l);
-                                            s.children.splice(a, 0, e);
+                                                o = ((l = r), (u = s.children.length), l < 0 ? 0 : l > u ? u : l);
+                                            s.children.splice(o, 0, e);
                                         } else ((n.parentId = -1), this._roots.push(e));
                                     }
                             }),
@@ -4026,8 +4027,8 @@ e.exports = (() => {
                                 var t = this._nodesById.get(e);
                                 if (t) {
                                     for (var r = i([], t.children, !0), n = 0; n < r.length; n++) {
-                                        var o = r[n];
-                                        this.removeSubtree(o);
+                                        var a = r[n];
+                                        this.removeSubtree(a);
                                     }
                                     (this.detach(e), this._nodesById.delete(e));
                                 }
@@ -4039,30 +4040,30 @@ e.exports = (() => {
                                 (this._geometryChangedIds.clear(), this._semanticChangedIds.clear());
                                 for (
                                     var i = !1,
-                                        o = !1,
-                                        f = function () {
+                                        a = !1,
+                                        d = function () {
                                             i = !0;
                                         },
-                                        d = function (e) {
+                                        f = function (e) {
                                             ((i = !0), n._semanticChangedIds.add(e));
                                         },
                                         p = function (e) {
-                                            ((o = !0), n._geometryChangedIds.add(e));
+                                            ((a = !0), n._geometryChangedIds.add(e));
                                         },
                                         h = 0,
                                         m = e.removed;
                                     h < m.length;
                                     h++
                                 ) {
-                                    var v = m[h];
-                                    this._nodesById.has(v) && (this.removeSubtree(v), f());
+                                    var g = m[h];
+                                    this._nodesById.has(g) && (this.removeSubtree(g), d());
                                 }
-                                for (var g = 0, y = e.added; g < y.length; g++) {
+                                for (var y = 0, v = e.added; y < v.length; y++) {
                                     var b,
-                                        w = y[g],
+                                        w = v[y],
                                         _ = this._nodesById.get(w.id);
                                     (_
-                                        ? (s(_, w) && (u(_, w), d(w.id)), l(_, w) && (c(_, w), p(w.id)))
+                                        ? (s(_, w) && (u(_, w), f(w.id)), l(_, w) && (c(_, w), p(w.id)))
                                         : (this._nodesById.set(w.id, {
                                               id: (b = w).id,
                                               parentId: -1,
@@ -4079,69 +4080,69 @@ e.exports = (() => {
                                               maxY: b.maxY,
                                               children: [],
                                           }),
-                                          d(w.id),
+                                          f(w.id),
                                           p(w.id)),
                                         this.detach(w.id),
                                         this.attach(w.id, w.parentId, w.siblingIndex));
                                 }
-                                for (var S = 0, E = e.moved; S < E.length; S++) {
-                                    var w = E[S],
+                                for (var E = 0, x = e.moved; E < x.length; E++) {
+                                    var w = x[E],
                                         _ = this._nodesById.get(w.id);
                                     if (_) {
-                                        var x = _.parentId !== w.parentId,
-                                            C = this.siblingIndexOf(w.id);
+                                        var C = _.parentId !== w.parentId,
+                                            T = this.siblingIndexOf(w.id);
                                         (l(_, w) && (c(_, w), p(w.id)),
                                             this.detach(w.id),
                                             this.attach(w.id, w.parentId, w.siblingIndex),
-                                            (x || this.siblingIndexOf(w.id) !== C) && f());
+                                            (C || this.siblingIndexOf(w.id) !== T) && d());
                                     }
                                 }
-                                for (var k = 0, T = e.childrenUpdated; k < T.length; k++) {
-                                    var M = T[k];
+                                for (var S = 0, P = e.childrenUpdated; S < P.length; S++) {
+                                    var M = P[S];
                                     if (M.parentId < 0) {
-                                        var P = M.childIds.filter(function (e) {
+                                        var k = M.childIds.filter(function (e) {
                                             return n._nodesById.has(e);
                                         });
-                                        if (!a(this._roots, P)) {
-                                            ((this._roots.length = 0), (t = this._roots).push.apply(t, P));
-                                            for (var A = 0, I = this._roots; A < I.length; A++) {
-                                                var v = I[A],
-                                                    O = this._nodesById.get(v);
+                                        if (!o(this._roots, k)) {
+                                            ((this._roots.length = 0), (t = this._roots).push.apply(t, k));
+                                            for (var A = 0, R = this._roots; A < R.length; A++) {
+                                                var g = R[A],
+                                                    O = this._nodesById.get(g);
                                                 O && (O.parentId = -1);
                                             }
-                                            f();
+                                            d();
                                         }
                                     } else {
-                                        var R = this._nodesById.get(M.parentId);
-                                        if (!R) continue;
-                                        var P = M.childIds.filter(function (e) {
+                                        var I = this._nodesById.get(M.parentId);
+                                        if (!I) continue;
+                                        var k = M.childIds.filter(function (e) {
                                             return n._nodesById.has(e);
                                         });
-                                        if (!a(R.children, P)) {
-                                            ((R.children.length = 0), (r = R.children).push.apply(r, P));
-                                            for (var L = 0, D = R.children; L < D.length; L++) {
-                                                var v = D[L],
-                                                    O = this._nodesById.get(v);
+                                        if (!o(I.children, k)) {
+                                            ((I.children.length = 0), (r = I.children).push.apply(r, k));
+                                            for (var D = 0, N = I.children; D < N.length; D++) {
+                                                var g = N[D],
+                                                    O = this._nodesById.get(g);
                                                 O && (O.parentId = M.parentId);
                                             }
-                                            f();
+                                            d();
                                         }
                                     }
                                 }
-                                for (var F = 0, N = e.updatedSemantic; F < N.length; F++) {
-                                    var w = N[F],
+                                for (var L = 0, F = e.updatedSemantic; L < F.length; L++) {
+                                    var w = F[L],
                                         _ = this._nodesById.get(w.id);
-                                    _ && s(_, w) && (u(_, w), d(w.id));
+                                    _ && s(_, w) && (u(_, w), f(w.id));
                                 }
                                 for (var j = 0, B = e.updatedGeometry; j < B.length; j++) {
                                     var w = B[j],
                                         _ = this._nodesById.get(w.id);
                                     _ && l(_, w) && (c(_, w), p(w.id));
                                 }
-                                (i || o) &&
+                                (i || a) &&
                                     (i && this._semanticVersion++,
-                                    o && this._geometryVersion++,
-                                    this._debug && this.logDiff(e, i, o));
+                                    a && this._geometryVersion++,
+                                    this._debug && this.logDiff(e, i, a));
                             }),
                             Object.defineProperty(e.prototype, "debug", {
                                 set: function (e) {
@@ -4157,12 +4158,12 @@ e.exports = (() => {
                                                 (r ? " geometry v".concat(this._geometryVersion) : "") +
                                                 (t ? "" : " (geometry-only)"),
                                         ],
-                                        o = 0,
-                                        a = e.removed;
-                                    o < a.length;
-                                    o++
+                                        a = 0,
+                                        o = e.removed;
+                                    a < o.length;
+                                    a++
                                 ) {
-                                    var s = a[o];
+                                    var s = o[a];
                                     i.push("  - removed #".concat(s));
                                 }
                                 for (var l = 0, u = e.added; l < u.length; l++) {
@@ -4179,8 +4180,8 @@ e.exports = (() => {
                                             " traits=[".concat((0, n.traitNames)(c.traitFlags), "]"),
                                     );
                                 }
-                                for (var f = 0, d = e.moved; f < d.length; f++) {
-                                    var c = d[f];
+                                for (var d = 0, f = e.moved; d < f.length; d++) {
+                                    var c = f[d];
                                     i.push(
                                         "  ~ moved #"
                                             .concat(c.id, " \u2192 parent=")
@@ -4201,8 +4202,8 @@ e.exports = (() => {
                                             .concat(m.childIds.join(", "), "]"),
                                     );
                                 }
-                                for (var v = 0, g = e.updatedSemantic; v < g.length; v++) {
-                                    var c = g[v];
+                                for (var g = 0, y = e.updatedSemantic; g < y.length; g++) {
+                                    var c = y[g];
                                     i.push(
                                         "  \u270E semantic #".concat(c.id, " ").concat((0, n.roleName)(c.role)) +
                                             (c.label ? ' "'.concat(c.label, '"') : "") +
@@ -4210,8 +4211,8 @@ e.exports = (() => {
                                             " traits=[".concat((0, n.traitNames)(c.traitFlags), "]"),
                                     );
                                 }
-                                for (var y = 0, b = e.updatedGeometry; y < b.length; y++) {
-                                    var c = b[y];
+                                for (var v = 0, b = e.updatedGeometry; v < b.length; v++) {
+                                    var c = b[v];
                                     i.push(
                                         "  \u229E geometry #"
                                             .concat(c.id, " (")
@@ -4228,10 +4229,10 @@ e.exports = (() => {
                                     var e = this,
                                         t = [],
                                         r = function (n, i) {
-                                            var o = e._nodesById.get(n);
-                                            if (o) {
-                                                t.push({ depth: i, node: o });
-                                                for (var a = 0, s = o.children; a < s.length; a++) r(s[a], i + 1);
+                                            var a = e._nodesById.get(n);
+                                            if (a) {
+                                                t.push({ depth: i, node: a });
+                                                for (var o = 0, s = a.children; o < s.length; o++) r(s[o], i + 1);
                                             }
                                         },
                                         n = 0,
@@ -4245,7 +4246,7 @@ e.exports = (() => {
                             e
                         );
                     })();
-                function a(e, t) {
+                function o(e, t) {
                     if (e.length !== t.length) return !1;
                     for (var r = 0; r < e.length; r++) if (e[r] !== t[r]) return !1;
                     return !0;
@@ -4281,14 +4282,14 @@ e.exports = (() => {
                 (r.r(t),
                     r.d(t, {
                         SemanticActionType: () => u,
-                        SemanticMode: () => a,
+                        SemanticMode: () => o,
                         SemanticRole: () => n,
                         SemanticState: () => i,
                         SemanticTrait: () => s,
-                        hasState: () => o,
+                        hasState: () => a,
                         hasTrait: () => l,
-                        roleName: () => g,
-                        stateNames: () => y,
+                        roleName: () => y,
+                        stateNames: () => v,
                         traitNames: () => b,
                     }));
                 var n = {
@@ -4328,10 +4329,10 @@ e.exports = (() => {
                         Obscured: 4096,
                         Multiline: 8192,
                     };
-                function o(e, t) {
+                function a(e, t) {
                     return (e & t) != 0;
                 }
-                var a = { Disabled: "disabled", Enabled: "enabled" },
+                var o = { Disabled: "disabled", Enabled: "enabled" },
                     s = {
                         None: 0,
                         Expandable: 1,
@@ -4346,25 +4347,25 @@ e.exports = (() => {
                     return (e & t) != 0;
                 }
                 for (
-                    var u = { tap: 0, increase: 1, decrease: 2 }, c = {}, f = 0, d = Object.entries(n);
-                    f < d.length;
-                    f++
+                    var u = { tap: 0, increase: 1, decrease: 2 }, c = {}, d = 0, f = Object.entries(n);
+                    d < f.length;
+                    d++
                 ) {
-                    var p = d[f],
+                    var p = f[d],
                         h = p[0];
                     c[p[1]] = h;
                 }
                 var m = Object.entries(i).filter(function (e) {
                         return 0 !== e[1];
                     }),
-                    v = Object.entries(s).filter(function (e) {
+                    g = Object.entries(s).filter(function (e) {
                         return 0 !== e[1];
                     });
-                function g(e) {
+                function y(e) {
                     var t;
                     return null != (t = c[e]) ? t : "unknown(".concat(e, ")");
                 }
-                function y(e) {
+                function v(e) {
                     if (0 === e) return "none";
                     for (var t = [], r = 0; r < m.length; r++) {
                         var n = m[r],
@@ -4375,8 +4376,8 @@ e.exports = (() => {
                 }
                 function b(e) {
                     if (0 === e) return "none";
-                    for (var t = [], r = 0; r < v.length; r++) {
-                        var n = v[r],
+                    for (var t = [], r = 0; r < g.length; r++) {
+                        var n = g[r],
                             i = n[0];
                         e & n[1] && t.push(i);
                     }
@@ -4533,13 +4534,13 @@ e.exports = (() => {
                                     : null;
                             }),
                             (e.prototype.update = function (e, t, r, n, i) {
-                                var o = null != i ? i : this.needsUpdate(e);
-                                (!o && t && (o = { semanticChanged: !1, nodeGeometryChanged: !1, layoutChanged: !0 }),
-                                    o && this.performUpdate(e, t, r, n, o));
+                                var a = null != i ? i : this.needsUpdate(e);
+                                (!a && t && (a = { semanticChanged: !1, nodeGeometryChanged: !1, layoutChanged: !0 }),
+                                    a && this.performUpdate(e, t, r, n, a));
                             }),
                             (e.prototype.performUpdate = function (e, t, r, n, i) {
-                                var o,
-                                    a = i.semanticChanged,
+                                var a,
+                                    o = i.semanticChanged,
                                     s = i.nodeGeometryChanged,
                                     l = e.semanticVersion - this.lastSemanticVersion > 1;
                                 if (
@@ -4551,17 +4552,17 @@ e.exports = (() => {
                                         (this.syncContainerGeometry(),
                                         this.syncTransformContainer(t, r, n),
                                         (this._geometryDirty = !1)),
-                                    a)
+                                    o)
                                 ) {
-                                    var u = null != (o = this.transformContainer) ? o : this.container,
+                                    var u = null != (a = this.transformContainer) ? a : this.container,
                                         c = new Set();
                                     this.rebuildChildren(u, e.roots, e, 0, 0, c, l);
-                                    var f = [];
+                                    var d = [];
                                     this.elements.forEach(function (e, t) {
-                                        c.has(t) || f.push(t);
+                                        c.has(t) || d.push(t);
                                     });
-                                    for (var d = 0; d < f.length; d++) {
-                                        var p = f[d],
+                                    for (var f = 0; f < d.length; f++) {
+                                        var p = d[f],
                                             h = this.elements.get(p);
                                         (h && h.parentNode && h.parentNode.removeChild(h), this.elements.delete(p));
                                         var m = this.descElements.get(p);
@@ -4583,62 +4584,62 @@ e.exports = (() => {
                                     this.descElements.clear(),
                                     (this.pendingTextGeometry.length = 0));
                             }),
-                            (e.prototype.rebuildChildren = function (e, t, r, i, o, a, s) {
+                            (e.prototype.rebuildChildren = function (e, t, r, i, a, o, s) {
                                 for (var l = 0; l < t.length; l++) {
                                     var u = t[l],
                                         c = r.nodeById(u);
                                     if (c) {
-                                        a.add(u);
-                                        var f = this.elements.get(u),
-                                            d = !f;
-                                        (f || ((f = this.createElement(c)), this.elements.set(u, f)),
-                                            (d || s || r.semanticChangedIds.has(u)) && this.applyAttributes(f, c),
-                                            this.applyPosition(f, c, i, o));
+                                        o.add(u);
+                                        var d = this.elements.get(u),
+                                            f = !d;
+                                        (d || ((d = this.createElement(c)), this.elements.set(u, d)),
+                                            (f || s || r.semanticChangedIds.has(u)) && this.applyAttributes(d, c),
+                                            this.applyPosition(d, c, i, a));
                                         var p = e.children[l];
                                         if (
-                                            (p !== f && (p ? e.insertBefore(f, p) : e.appendChild(f)),
+                                            (p !== d && (p ? e.insertBefore(d, p) : e.appendChild(d)),
                                             (0, n.hasTrait)(c.traitFlags, n.SemanticTrait.Focusable) &&
                                                 (0, n.hasState)(c.stateFlags, n.SemanticState.Focused))
                                         ) {
                                             var h = document.activeElement,
                                                 m = null == h ? void 0 : h.closest('[aria-modal="true"]'),
-                                                v = !!m && this.container.contains(m) && !m.contains(f);
-                                            h !== f && !v && this.canMoveFocus() && f.focus();
+                                                g = !!m && this.container.contains(m) && !m.contains(d);
+                                            h !== d && !g && this.canMoveFocus() && d.focus();
                                         }
                                         (c.children.length > 0 &&
-                                            this.rebuildChildren(f, c.children, r, c.minX, c.minY, a, s),
-                                            d && this.autoFocusDialogOnAppear(f, c, r));
+                                            this.rebuildChildren(d, c.children, r, c.minX, c.minY, o, s),
+                                            f && this.autoFocusDialogOnAppear(d, c, r));
                                     }
                                 }
                             }),
                             (e.prototype.updateGeometryForChangedNodes = function (e) {
                                 for (var t, r, n = 0, i = Array.from(e.geometryChangedIds); n < i.length; n++) {
-                                    var o = i[n],
-                                        a = e.nodeById(o);
-                                    if (a) {
+                                    var a = i[n],
+                                        o = e.nodeById(a);
+                                    if (o) {
                                         var s = 0,
                                             l = 0,
                                             u = null != (t = this.transformContainer) ? t : this.container;
-                                        if (a.parentId >= 0) {
-                                            var c = e.nodeById(a.parentId);
+                                        if (o.parentId >= 0) {
+                                            var c = e.nodeById(o.parentId);
                                             c &&
                                                 ((s = c.minX),
                                                 (l = c.minY),
-                                                (u = null != (r = this.elements.get(a.parentId)) ? r : u));
+                                                (u = null != (r = this.elements.get(o.parentId)) ? r : u));
                                         }
-                                        this.updateNodeGeometrySubtree(e, o, s, l, u);
+                                        this.updateNodeGeometrySubtree(e, a, s, l, u);
                                     }
                                 }
                             }),
                             (e.prototype.updateNodeGeometrySubtree = function (e, t, r, n, i) {
-                                var o = e.nodeById(t);
-                                if (o) {
-                                    var a = this.elements.get(t);
-                                    if (a) {
-                                        this.applyPosition(a, o, r, n);
-                                        for (var s = 0, l = o.children; s < l.length; s++) {
+                                var a = e.nodeById(t);
+                                if (a) {
+                                    var o = this.elements.get(t);
+                                    if (o) {
+                                        this.applyPosition(o, a, r, n);
+                                        for (var s = 0, l = a.children; s < l.length; s++) {
                                             var u = l[s];
-                                            this.updateNodeGeometrySubtree(e, u, o.minX, o.minY, a);
+                                            this.updateNodeGeometrySubtree(e, u, a.minX, a.minY, o);
                                         }
                                     }
                                 }
@@ -4648,26 +4649,26 @@ e.exports = (() => {
                                 return e === this.canvas || this.container.contains(e) || this.allowFocusInterrupt;
                             }),
                             (e.prototype.autoFocusDialogOnAppear = function (e, t, r) {
-                                if (g(t.role, t.stateFlags) && this.canMoveFocus()) {
+                                if (y(t.role, t.stateFlags) && this.canMoveFocus()) {
                                     var n,
                                         i = document.activeElement;
                                     if (!(i && i !== e && e.contains(i))) {
-                                        var o = null != (n = this.routeDefaultFocusTarget(t, r)) ? n : e;
-                                        (o.hasAttribute("tabindex") || o.setAttribute("tabindex", "-1"),
-                                            document.activeElement !== o && o.focus({ preventScroll: !0 }));
+                                        var a = null != (n = this.routeDefaultFocusTarget(t, r)) ? n : e;
+                                        (a.hasAttribute("tabindex") || a.setAttribute("tabindex", "-1"),
+                                            document.activeElement !== a && a.focus({ preventScroll: !0 }));
                                     }
                                 }
                             }),
                             (e.prototype.routeDefaultFocusTarget = function (e, t) {
-                                for (var r, i = 0, o = e.children; i < o.length; i++) {
-                                    var a = o[i],
-                                        s = t.nodeById(a);
+                                for (var r, i = 0, a = e.children; i < a.length; i++) {
+                                    var o = a[i],
+                                        s = t.nodeById(o);
                                     if (s) {
                                         var l,
-                                            u = this.elements.get(a);
+                                            u = this.elements.get(o);
                                         if (
                                             u &&
-                                            (v((l = s).role) ||
+                                            (g((l = s).role) ||
                                                 (0, n.hasTrait)(l.traitFlags, n.SemanticTrait.Focusable))
                                         )
                                             return u;
@@ -4708,41 +4709,41 @@ e.exports = (() => {
                                     r = document.createElement(t);
                                 if (
                                     ((r.id = "".concat(this.nodeIdPrefix).concat(e.id)),
-                                    (r.style.cssText = f),
+                                    (r.style.cssText = d),
                                     e.role === n.SemanticRole.text)
                                 ) {
                                     var i = document.createElement("span");
-                                    ((i.style.cssText = d), r.appendChild(i));
+                                    ((i.style.cssText = f), r.appendChild(i));
                                 }
                                 return (this.attachActionHandlers(r, e), r);
                             }),
                             (e.prototype.attachRovingNav = function (e, t) {
                                 var r = this;
                                 e.addEventListener("keydown", function (i) {
-                                    var o = null;
+                                    var a = null;
                                     if (
                                         ("ArrowRight" === i.key || "ArrowDown" === i.key
-                                            ? (o = "next")
+                                            ? (a = "next")
                                             : "ArrowLeft" === i.key || "ArrowUp" === i.key
-                                              ? (o = "prev")
+                                              ? (a = "prev")
                                               : t.includeHomeEnd && "Home" === i.key
-                                                ? (o = "first")
-                                                : t.includeHomeEnd && "End" === i.key && (o = "last"),
-                                        o)
+                                                ? (a = "first")
+                                                : t.includeHomeEnd && "End" === i.key && (a = "last"),
+                                        a)
                                     ) {
                                         i.preventDefault();
-                                        var a = t.members(),
-                                            s = a.indexOf(e);
+                                        var o = t.members(),
+                                            s = o.indexOf(e);
                                         if (!(s < 0)) {
-                                            var l = a.length,
+                                            var l = o.length,
                                                 u =
-                                                    "next" === o
-                                                        ? a[(s + 1) % l]
-                                                        : "prev" === o
-                                                          ? a[(s - 1 + l) % l]
-                                                          : "first" === o
-                                                            ? a[0]
-                                                            : a[l - 1];
+                                                    "next" === a
+                                                        ? o[(s + 1) % l]
+                                                        : "prev" === a
+                                                          ? o[(s - 1 + l) % l]
+                                                          : "first" === a
+                                                            ? o[0]
+                                                            : o[l - 1];
                                             if (u && u !== e) {
                                                 u.focus();
                                                 var c = r.nodeIdFromElement(u);
@@ -4755,7 +4756,7 @@ e.exports = (() => {
                             (e.prototype.attachActionHandlers = function (e, t) {
                                 var r = this,
                                     i = t.role,
-                                    o = t.id;
+                                    a = t.id;
                                 if (
                                     (function (e) {
                                         switch (e) {
@@ -4772,20 +4773,20 @@ e.exports = (() => {
                                     })(i)
                                 ) {
                                     e.addEventListener("click", function () {
-                                        r.fireAction(o, n.SemanticActionType.tap);
+                                        r.fireAction(a, n.SemanticActionType.tap);
                                     });
-                                    var a = i === n.SemanticRole.link ? ["Enter"] : ["Enter", " "];
+                                    var o = i === n.SemanticRole.link ? ["Enter"] : ["Enter", " "];
                                     e.addEventListener("keydown", function (e) {
-                                        a.includes(e.key) &&
-                                            (e.preventDefault(), r.fireAction(o, n.SemanticActionType.tap));
+                                        o.includes(e.key) &&
+                                            (e.preventDefault(), r.fireAction(a, n.SemanticActionType.tap));
                                     });
                                 }
                                 (i === n.SemanticRole.slider &&
                                     e.addEventListener("keydown", function (e) {
                                         "ArrowRight" === e.key || "ArrowUp" === e.key
-                                            ? (e.preventDefault(), r.fireAction(o, n.SemanticActionType.increase))
+                                            ? (e.preventDefault(), r.fireAction(a, n.SemanticActionType.increase))
                                             : ("ArrowLeft" === e.key || "ArrowDown" === e.key) &&
-                                              (e.preventDefault(), r.fireAction(o, n.SemanticActionType.decrease));
+                                              (e.preventDefault(), r.fireAction(a, n.SemanticActionType.decrease));
                                     }),
                                     i === n.SemanticRole.tab &&
                                         this.attachRovingNav(e, {
@@ -4816,15 +4817,15 @@ e.exports = (() => {
                                         }),
                                     (0, n.hasTrait)(t.traitFlags, n.SemanticTrait.Focusable) &&
                                         e.addEventListener("focus", function () {
-                                            r.requestFocus(o);
+                                            r.requestFocus(a);
                                         }));
                             }),
                             (e.prototype.applyAttributes = function (e, t) {
                                 var r,
                                     i,
-                                    f,
-                                    d = t.role,
-                                    y = t.stateFlags,
+                                    d,
+                                    f = t.role,
+                                    v = t.stateFlags,
                                     b = t.traitFlags,
                                     w = (function (e) {
                                         switch (e) {
@@ -4866,17 +4867,17 @@ e.exports = (() => {
                                             default:
                                                 return null;
                                         }
-                                    })(d);
+                                    })(f);
                                 if (
                                     (w ? p(e, "role", w) : h(e, "role"),
-                                    d === n.SemanticRole.link && p(e, "role", "link"),
-                                    v(d) ||
+                                    f === n.SemanticRole.link && p(e, "role", "link"),
+                                    g(f) ||
                                     (0, n.hasTrait)(b, n.SemanticTrait.Focusable) ||
-                                    d === n.SemanticRole.listItem
+                                    f === n.SemanticRole.listItem
                                         ? p(e, "tabindex", "-1")
                                         : h(e, "tabindex"),
                                     t.label ? p(e, "aria-label", t.label) : h(e, "aria-label"),
-                                    d === n.SemanticRole.slider)
+                                    f === n.SemanticRole.slider)
                                 ) {
                                     if (t.value) {
                                         var _ = parseFloat(t.value);
@@ -4884,99 +4885,99 @@ e.exports = (() => {
                                             p(e, "aria-valuetext", t.value));
                                     } else (h(e, "aria-valuenow"), h(e, "aria-valuetext"));
                                     (p(e, "aria-orientation", "horizontal"),
-                                        m(e, "aria-readonly", (0, n.hasState)(y, n.SemanticState.ReadOnly)));
+                                        m(e, "aria-readonly", (0, n.hasState)(v, n.SemanticState.ReadOnly)));
                                 } else
                                     (h(e, "aria-valuenow"),
                                         h(e, "aria-valuetext"),
                                         h(e, "aria-orientation"),
                                         h(e, "aria-readonly"));
                                 if (t.hint) {
-                                    var S = "rive-".concat(this.instanceId, "-desc-").concat(t.id),
-                                        E = this.descElements.get(t.id);
-                                    (E ||
-                                        (((E = document.createElement("span")).id = S),
-                                        (E.style.cssText = c),
-                                        this.container.appendChild(E),
-                                        this.descElements.set(t.id, E)),
-                                        E.textContent !== t.hint && (E.textContent = t.hint),
-                                        p(e, "aria-describedby", S));
+                                    var E = "rive-".concat(this.instanceId, "-desc-").concat(t.id),
+                                        x = this.descElements.get(t.id);
+                                    (x ||
+                                        (((x = document.createElement("span")).id = E),
+                                        (x.style.cssText = c),
+                                        this.container.appendChild(x),
+                                        this.descElements.set(t.id, x)),
+                                        x.textContent !== t.hint && (x.textContent = t.hint),
+                                        p(e, "aria-describedby", E));
                                 } else {
                                     h(e, "aria-describedby");
-                                    var x = this.descElements.get(t.id);
-                                    x && (x.parentNode && x.parentNode.removeChild(x), this.descElements.delete(t.id));
+                                    var C = this.descElements.get(t.id);
+                                    C && (C.parentNode && C.parentNode.removeChild(C), this.descElements.delete(t.id));
                                 }
-                                if (d === n.SemanticRole.text) {
-                                    var C = null != (r = e.querySelector(":scope > span")) ? r : e,
-                                        k = null != (i = t.label) ? i : "";
-                                    (C.textContent !== k && (C.textContent = k),
+                                if (f === n.SemanticRole.text) {
+                                    var T = null != (r = e.querySelector(":scope > span")) ? r : e,
+                                        S = null != (i = t.label) ? i : "";
+                                    (T.textContent !== S && (T.textContent = S),
                                         h(e, "aria-label"),
                                         t.headingLevel > 0
                                             ? (p(e, "role", "heading"), p(e, "aria-level", String(t.headingLevel)))
                                             : h(e, "aria-level"));
                                 }
-                                ((0, n.hasTrait)(b, n.SemanticTrait.Expandable) && o.has(d)
-                                    ? m(e, "aria-expanded", (0, n.hasState)(y, n.SemanticState.Expanded))
+                                ((0, n.hasTrait)(b, n.SemanticTrait.Expandable) && a.has(f)
+                                    ? m(e, "aria-expanded", (0, n.hasState)(v, n.SemanticState.Expanded))
                                     : h(e, "aria-expanded"),
-                                    d === n.SemanticRole.tab ||
-                                    ((0, n.hasTrait)(b, n.SemanticTrait.Selectable) && a.has(d))
-                                        ? m(e, "aria-selected", (0, n.hasState)(y, n.SemanticState.Selected))
+                                    f === n.SemanticRole.tab ||
+                                    ((0, n.hasTrait)(b, n.SemanticTrait.Selectable) && o.has(f))
+                                        ? m(e, "aria-selected", (0, n.hasState)(v, n.SemanticState.Selected))
                                         : h(e, "aria-selected"),
-                                    (0, n.hasTrait)(b, n.SemanticTrait.Checkable) && s.has(d)
-                                        ? (0, n.hasState)(y, n.SemanticState.Mixed) &&
-                                          d !== n.SemanticRole.switchControl
+                                    (0, n.hasTrait)(b, n.SemanticTrait.Checkable) && s.has(f)
+                                        ? (0, n.hasState)(v, n.SemanticState.Mixed) &&
+                                          f !== n.SemanticRole.switchControl
                                             ? p(e, "aria-checked", "mixed")
-                                            : m(e, "aria-checked", (0, n.hasState)(y, n.SemanticState.Checked))
+                                            : m(e, "aria-checked", (0, n.hasState)(v, n.SemanticState.Checked))
                                         : h(e, "aria-checked"),
                                     (0, n.hasTrait)(b, n.SemanticTrait.Toggleable)
-                                        ? (l.has(d)
-                                              ? m(e, "aria-pressed", (0, n.hasState)(y, n.SemanticState.Toggled))
+                                        ? (l.has(f)
+                                              ? m(e, "aria-pressed", (0, n.hasState)(v, n.SemanticState.Toggled))
                                               : h(e, "aria-pressed"),
-                                          d === n.SemanticRole.switchControl &&
-                                              m(e, "aria-checked", (0, n.hasState)(y, n.SemanticState.Toggled)))
+                                          f === n.SemanticRole.switchControl &&
+                                              m(e, "aria-checked", (0, n.hasState)(v, n.SemanticState.Toggled)))
                                         : h(e, "aria-pressed"),
-                                    (0, n.hasTrait)(b, n.SemanticTrait.Requirable) && u.has(d)
-                                        ? m(e, "aria-required", (0, n.hasState)(y, n.SemanticState.Required))
+                                    (0, n.hasTrait)(b, n.SemanticTrait.Requirable) && u.has(f)
+                                        ? m(e, "aria-required", (0, n.hasState)(v, n.SemanticState.Required))
                                         : h(e, "aria-required"),
                                     (0, n.hasTrait)(b, n.SemanticTrait.Enablable)
-                                        ? m(e, "aria-disabled", (0, n.hasState)(y, n.SemanticState.Disabled))
+                                        ? m(e, "aria-disabled", (0, n.hasState)(v, n.SemanticState.Disabled))
                                         : h(e, "aria-disabled"));
-                                var T = d === n.SemanticRole.image && !t.label;
+                                var P = f === n.SemanticRole.image && !t.label;
                                 if (
-                                    ((0, n.hasState)(y, n.SemanticState.Hidden) ||
-                                    (0, n.hasState)(y, n.SemanticState.Obscured) ||
-                                    T
+                                    ((0, n.hasState)(v, n.SemanticState.Hidden) ||
+                                    (0, n.hasState)(v, n.SemanticState.Obscured) ||
+                                    P
                                         ? p(e, "aria-hidden", "true")
                                         : h(e, "aria-hidden"),
-                                    (0, n.hasState)(y, n.SemanticState.LiveRegion)
+                                    (0, n.hasState)(v, n.SemanticState.LiveRegion)
                                         ? p(e, "aria-live", "polite")
                                         : h(e, "aria-live"),
-                                    d === n.SemanticRole.textField)
+                                    f === n.SemanticRole.textField)
                                 ) {
                                     if (
-                                        (m(e, "aria-readonly", (0, n.hasState)(y, n.SemanticState.ReadOnly)),
-                                        m(e, "aria-multiline", (0, n.hasState)(y, n.SemanticState.Multiline)),
+                                        (m(e, "aria-readonly", (0, n.hasState)(v, n.SemanticState.ReadOnly)),
+                                        m(e, "aria-multiline", (0, n.hasState)(v, n.SemanticState.Multiline)),
                                         0 === t.children.length)
                                     ) {
-                                        var M = null != (f = t.value) ? f : "";
+                                        var M = null != (d = t.value) ? d : "";
                                         e.textContent !== M && (e.textContent = M);
                                     }
                                 } else h(e, "aria-multiline");
-                                g(d, y) ? p(e, "aria-modal", "true") : h(e, "aria-modal");
+                                y(f, v) ? p(e, "aria-modal", "true") : h(e, "aria-modal");
                             }),
                             (e.prototype.applyPosition = function (e, t, r, i) {
-                                var o = this._artboardBounds,
-                                    a = Math.max(t.minX, o.minX),
-                                    s = Math.max(t.minY, o.minY),
-                                    l = Math.min(t.maxX, o.maxX),
-                                    u = Math.min(t.maxY, o.maxY),
-                                    c = Math.round(Math.max(0, l - a)) + "px",
-                                    f = Math.round(Math.max(0, u - s)) + "px",
-                                    d = Math.round(a - r) + "px",
+                                var a = this._artboardBounds,
+                                    o = Math.max(t.minX, a.minX),
+                                    s = Math.max(t.minY, a.minY),
+                                    l = Math.min(t.maxX, a.maxX),
+                                    u = Math.min(t.maxY, a.maxY),
+                                    c = Math.round(Math.max(0, l - o)) + "px",
+                                    d = Math.round(Math.max(0, u - s)) + "px",
+                                    f = Math.round(o - r) + "px",
                                     p = Math.round(s - i) + "px";
-                                (e.style.left !== d && (e.style.left = d),
+                                (e.style.left !== f && (e.style.left = f),
                                     e.style.top !== p && (e.style.top = p),
                                     e.style.width !== c && (e.style.width = c),
-                                    e.style.height !== f && (e.style.height = f),
+                                    e.style.height !== d && (e.style.height = d),
                                     e.style.transform && (e.style.transform = ""),
                                     t.role === n.SemanticRole.text && this.pendingTextGeometry.push(e));
                             }),
@@ -4984,17 +4985,17 @@ e.exports = (() => {
                                 if (0 !== this.pendingTextGeometry.length) {
                                     for (var e, t = [], r = 0, n = this.pendingTextGeometry; r < n.length; r++) {
                                         var i = n[r],
-                                            o = null != (e = i.querySelector(":scope > span")) ? e : i,
-                                            a = ""
+                                            a = null != (e = i.querySelector(":scope > span")) ? e : i,
+                                            o = ""
                                                 .concat(i.style.width, "|")
                                                 .concat(i.style.height, "|")
-                                                .concat(o.textContent);
-                                        this.textGeometryKeys.get(i) !== a &&
-                                            ((o.style.width = "auto"),
-                                            (o.style.height = "auto"),
-                                            (o.style.transformOrigin = "0 0"),
-                                            (o.style.transform = ""),
-                                            t.push({ host: i, span: o, key: a }));
+                                                .concat(a.textContent);
+                                        this.textGeometryKeys.get(i) !== o &&
+                                            ((a.style.width = "auto"),
+                                            (a.style.height = "auto"),
+                                            (a.style.transformOrigin = "0 0"),
+                                            (a.style.transform = ""),
+                                            t.push({ host: i, span: a, key: o }));
                                     }
                                     this.pendingTextGeometry.length = 0;
                                     for (
@@ -5004,9 +5005,9 @@ e.exports = (() => {
                                                     n = t.getBoundingClientRect(),
                                                     i = r.getBoundingClientRect();
                                                 if (i.width > 0 && i.height > 0) {
-                                                    var o = n.width / i.width,
-                                                        a = n.height / i.height;
-                                                    return "scale(".concat(o, ", ").concat(a, ")");
+                                                    var a = n.width / i.width,
+                                                        o = n.height / i.height;
+                                                    return "scale(".concat(a, ", ").concat(o, ")");
                                                 }
                                                 return "none";
                                             }),
@@ -5016,9 +5017,9 @@ e.exports = (() => {
                                     ) {
                                         var u = t[l],
                                             i = u.host,
-                                            o = u.span,
-                                            a = u.key;
-                                        ((o.style.transform = s[l]), this.textGeometryKeys.set(i, a));
+                                            a = u.span,
+                                            o = u.key;
+                                        ((a.style.transform = s[l]), this.textGeometryKeys.set(i, o));
                                     }
                                 }
                             }),
@@ -5031,42 +5032,42 @@ e.exports = (() => {
                                         (this.transformContainer = n));
                                 }
                                 var i = r.maxX - r.minX,
-                                    o = r.maxY - r.minY;
+                                    a = r.maxY - r.minY;
                                 ((this.transformContainer.style.width = Math.round(i) + "px"),
-                                    (this.transformContainer.style.height = Math.round(o) + "px"));
-                                var a = 1 / (t || 1),
-                                    s = e.xx * a,
-                                    l = e.xy * a,
-                                    u = e.yx * a,
-                                    c = e.yy * a,
-                                    f = e.tx * a,
-                                    d = e.ty * a;
+                                    (this.transformContainer.style.height = Math.round(a) + "px"));
+                                var o = 1 / (t || 1),
+                                    s = e.xx * o,
+                                    l = e.xy * o,
+                                    u = e.yx * o,
+                                    c = e.yy * o,
+                                    d = e.tx * o,
+                                    f = e.ty * o;
                                 this.transformContainer.style.transform = "matrix("
                                     .concat(s, ",")
                                     .concat(l, ",")
                                     .concat(u, ",")
                                     .concat(c, ",")
-                                    .concat(f, ",")
-                                    .concat(d, ")");
+                                    .concat(d, ",")
+                                    .concat(f, ")");
                             }),
                             e
                         );
                     })(),
-                    o = new Set([
+                    a = new Set([
                         n.SemanticRole.button,
                         n.SemanticRole.link,
                         n.SemanticRole.checkbox,
                         n.SemanticRole.switchControl,
                         n.SemanticRole.tab,
                     ]),
-                    a = new Set([n.SemanticRole.tab]),
+                    o = new Set([n.SemanticRole.tab]),
                     s = new Set([n.SemanticRole.checkbox, n.SemanticRole.radioButton, n.SemanticRole.switchControl]),
                     l = new Set([n.SemanticRole.button]),
                     u = new Set([n.SemanticRole.checkbox, n.SemanticRole.textField, n.SemanticRole.radioGroup]),
                     c = "position:absolute;width:1px;height:1px;overflow:hidden;pointer-events:none;left:-9999px",
-                    f =
+                    d =
                         "position:absolute;pointer-events:none;box-sizing:border-box;overflow:visible;margin:0;padding:0;transform-origin: 0px 0px 0px;border:none;background:transparent;color:transparent",
-                    d = "display:inline-block;white-space:nowrap;pointer-events:none";
+                    f = "display:inline-block;white-space:nowrap;pointer-events:none";
                 function p(e, t, r) {
                     e.getAttribute(t) !== r && e.setAttribute(t, r);
                 }
@@ -5076,7 +5077,7 @@ e.exports = (() => {
                 function m(e, t, r) {
                     p(e, t, r ? "true" : "false");
                 }
-                function v(e) {
+                function g(e) {
                     switch (e) {
                         case n.SemanticRole.button:
                         case n.SemanticRole.link:
@@ -5091,7 +5092,7 @@ e.exports = (() => {
                             return !1;
                     }
                 }
-                function g(e, t) {
+                function y(e, t) {
                     return (
                         e === n.SemanticRole.alertDialog ||
                         (e === n.SemanticRole.dialog && (0, n.hasState)(t, n.SemanticState.Modal))
@@ -5101,40 +5102,40 @@ e.exports = (() => {
             (e, t, r) => {
                 (r.r(t),
                     r.d(t, {
-                        AudioAssetWrapper: () => a.AudioAssetWrapper,
-                        AudioWrapper: () => a.AudioWrapper,
-                        BLANK_URL: () => o.BLANK_URL,
-                        CustomFileAssetLoaderWrapper: () => a.CustomFileAssetLoaderWrapper,
-                        FileAssetWrapper: () => a.FileAssetWrapper,
-                        FileFinalizer: () => a.FileFinalizer,
+                        AudioAssetWrapper: () => o.AudioAssetWrapper,
+                        AudioWrapper: () => o.AudioWrapper,
+                        BLANK_URL: () => a.BLANK_URL,
+                        CustomFileAssetLoaderWrapper: () => o.CustomFileAssetLoaderWrapper,
+                        FileAssetWrapper: () => o.FileAssetWrapper,
+                        FileFinalizer: () => o.FileFinalizer,
                         FocusSessionState: () => i.FocusSessionState,
-                        FontAssetWrapper: () => a.FontAssetWrapper,
-                        FontWrapper: () => a.FontWrapper,
-                        ImageAssetWrapper: () => a.ImageAssetWrapper,
-                        ImageWrapper: () => a.ImageWrapper,
+                        FontAssetWrapper: () => o.FontAssetWrapper,
+                        FontWrapper: () => o.FontWrapper,
+                        ImageAssetWrapper: () => o.ImageAssetWrapper,
+                        ImageWrapper: () => o.ImageWrapper,
                         KeyboardInteractions: () => i.KeyboardInteractions,
                         RiveFont: () => s.RiveFont,
-                        createFinalization: () => a.createFinalization,
-                        finalizationRegistry: () => a.finalizationRegistry,
+                        createFinalization: () => o.createFinalization,
+                        finalizationRegistry: () => o.finalizationRegistry,
                         registerTouchInteractions: () => n.registerTouchInteractions,
-                        sanitizeUrl: () => o.sanitizeUrl,
+                        sanitizeUrl: () => a.sanitizeUrl,
                     }));
                 var n = r(11),
                     i = r(12),
-                    o = r(13),
-                    a = r(14),
+                    a = r(13),
+                    o = r(14),
                     s = r(15);
             },
             (e, t, r) => {
-                (r.r(t), r.d(t, { registerTouchInteractions: () => a }));
+                (r.r(t), r.d(t, { registerTouchInteractions: () => o }));
                 var n = void 0,
                     i = function (e, t, r) {
                         var n,
                             i = [];
                         if (t)
-                            for (var o = 0; o < e.length; o++) {
-                                var a = e[o];
-                                i.push({ clientX: a.clientX, clientY: a.clientY, identifier: a.identifier });
+                            for (var a = 0; a < e.length; a++) {
+                                var o = e[a];
+                                i.push({ clientX: o.clientX, clientY: o.clientY, identifier: o.identifier });
                             }
                         else {
                             var s =
@@ -5150,59 +5151,59 @@ e.exports = (() => {
                         }
                         return i;
                     },
-                    o = function (e, t, r, n) {
-                        var o;
-                        return (null == (o = e.changedTouches) ? void 0 : o.length)
+                    a = function (e, t, r, n) {
+                        var a;
+                        return (null == (a = e.changedTouches) ? void 0 : a.length)
                             ? (!t && ["touchstart", "touchmove"].includes(e.type) && e.preventDefault(),
                               i(e.changedTouches, r, n))
                             : [{ clientX: e.clientX, clientY: e.clientY, identifier: 0 }];
                     },
-                    a = function (e) {
+                    o = function (e) {
                         var t = e.canvas,
                             r = e.artboard,
                             i = e.stateMachines,
-                            a = void 0 === i ? [] : i,
+                            o = void 0 === i ? [] : i,
                             s = e.renderer,
                             l = e.rive,
                             u = e.fit,
                             c = e.alignment,
-                            f = e.isTouchScrollEnabled,
-                            d = void 0 !== f && f,
+                            d = e.isTouchScrollEnabled,
+                            f = void 0 !== d && d,
                             p = e.dispatchPointerExit,
                             h = void 0 === p || p,
                             m = e.enableMultiTouch,
-                            v = void 0 !== m && m,
-                            g = e.layoutScaleFactor,
-                            y = void 0 === g ? 1 : g,
+                            g = void 0 !== m && m,
+                            y = e.layoutScaleFactor,
+                            v = void 0 === y ? 1 : y,
                             b = e.advanceAndDrain,
                             w = e.listenOnDocumentBody,
                             _ = e.eventCapture,
-                            S = e.wakeFromSleep;
-                        if (!t || !a.length || !s || !l || !r || "u" < typeof window) return null;
-                        var E = w ? t.ownerDocument.body : t,
-                            x = !0 === w,
-                            C = null != _ ? _ : x,
-                            k = null,
-                            T = !1,
+                            E = e.wakeFromSleep;
+                        if (!t || !o.length || !s || !l || !r || "u" < typeof window) return null;
+                        var x = w ? t.ownerDocument.body : t,
+                            C = !0 === w,
+                            T = null != _ ? _ : C,
+                            S = null,
+                            P = !1,
                             M = null,
-                            P = new Set(),
+                            k = new Set(),
                             A = new Set(),
-                            I = null,
+                            R = null,
                             O = null,
-                            R = "function" == typeof requestAnimationFrame,
-                            L = function (e, t, r) {
+                            I = "function" == typeof requestAnimationFrame,
+                            D = function (e, t, r) {
                                 var n = t - e.left,
                                     i = r - e.top;
                                 return n >= 0 && n <= e.width && i >= 0 && i <= e.height;
                             },
-                            D = function (e, t) {
+                            N = function (e, t) {
                                 if (0 !== e.length) {
                                     var n = l.computeAlignment(
                                             u,
                                             c,
                                             { minX: 0, minY: 0, maxX: t.width, maxY: t.height },
                                             r.bounds,
-                                            y,
+                                            v,
                                         ),
                                         i = new l.Mat2D();
                                     (n.invert(i),
@@ -5218,17 +5219,17 @@ e.exports = (() => {
                                         n.delete());
                                 }
                             },
-                            F = function (e, t) {
+                            L = function (e, t) {
                                 if (0 !== e.length)
-                                    for (var r = 0; r < a.length; r++) for (var n = 0; n < e.length; n++) t(a[r], e[n]);
+                                    for (var r = 0; r < o.length; r++) for (var n = 0; n < e.length; n++) t(o[r], e[n]);
                             },
-                            N = function (e) {
-                                F(e, function (e, t) {
+                            F = function (e) {
+                                L(e, function (e, t) {
                                     e.pointerMove(t.transformedX, t.transformedY, t.identifier);
                                 });
                             },
                             j = function (e) {
-                                F(e, function (e, t) {
+                                L(e, function (e, t) {
                                     h
                                         ? e.pointerExit(
                                               t.transformedX < 0 ? t.transformedX - 1e4 : t.transformedX + 1e4,
@@ -5239,34 +5240,34 @@ e.exports = (() => {
                                 });
                             },
                             B = function () {
-                                ((M = null), P.clear(), A.clear());
+                                ((M = null), k.clear(), A.clear());
                             },
-                            U = function (e) {
+                            $ = function (e) {
                                 var r,
                                     n = "mouseout" === e.type || "mouseleave" === e.type;
-                                if (!n || !x || null == e.relatedTarget) {
-                                    if (T && e instanceof MouseEvent) {
-                                        "mouseup" == e.type && (T = !1);
+                                if (!n || !C || null == e.relatedTarget) {
+                                    if (P && e instanceof MouseEvent) {
+                                        "mouseup" == e.type && (P = !1);
                                         return;
                                     }
-                                    ((T = d && "touchend" === e.type && "touchstart" === k), (k = e.type));
+                                    ((P = f && "touchend" === e.type && "touchstart" === S), (S = e.type));
                                     var i = "mouseup" === e.type || "touchend" === e.type,
-                                        a = "mousedown" === e.type || "touchstart" === e.type,
+                                        o = "mousedown" === e.type || "touchstart" === e.type,
                                         s =
-                                            ((!x || a || i || null === I) && (I = t.getBoundingClientRect()),
+                                            ((!C || o || i || null === R) && (R = t.getBoundingClientRect()),
                                             null === O &&
-                                                R &&
+                                                I &&
                                                 (O = requestAnimationFrame(function () {
-                                                    ((O = null), (I = null));
+                                                    ((O = null), (R = null));
                                                 })),
-                                            I);
-                                    if (!v && "touchstart" === e.type && null === M) {
+                                            R);
+                                    if (!g && "touchstart" === e.type && null === M) {
                                         var l = null == (r = e.changedTouches) ? void 0 : r[0];
                                         l && (M = l.identifier);
                                     }
-                                    var u = o(e, d, v, v ? null : M),
+                                    var u = a(e, f, g, g ? null : M),
                                         c = "touchend" === e.type,
-                                        f = [],
+                                        d = [],
                                         p = [],
                                         h = [],
                                         m = [];
@@ -5275,18 +5276,18 @@ e.exports = (() => {
                                             var t = e.clientX,
                                                 r = e.clientY;
                                             if (Number.isFinite(t) && Number.isFinite(r)) {
-                                                var o = e.identifier,
-                                                    l = P.has(o),
-                                                    u = !n && (!x || L(s, t, r));
-                                                u ? f.push(e) : l && p.push(e);
-                                                var d = i && (u || A.has(o));
-                                                (d && h.push(e),
-                                                    (u || l || d) && m.push(e),
-                                                    a && u ? A.add(o) : i && A.delete(o),
-                                                    u && !c ? P.add(o) : P.delete(o));
+                                                var a = e.identifier,
+                                                    l = k.has(a),
+                                                    u = !n && (!C || D(s, t, r));
+                                                u ? d.push(e) : l && p.push(e);
+                                                var f = i && (u || A.has(a));
+                                                (f && h.push(e),
+                                                    (u || l || f) && m.push(e),
+                                                    o && u ? A.add(a) : i && A.delete(a),
+                                                    u && !c ? k.add(a) : k.delete(a));
                                             }
                                         }),
-                                        !v &&
+                                        !g &&
                                             "touchend" === e.type &&
                                             u.some(function (e) {
                                                 return e.identifier === M;
@@ -5296,10 +5297,10 @@ e.exports = (() => {
                                             "mouseover" !== e.type &&
                                             "mouseenter" !== e.type &&
                                             "touchmove" !== e.type) ||
-                                            0 !== f.length ||
+                                            0 !== d.length ||
                                             0 !== p.length)
                                     ) {
-                                        switch ((D(m, s), j(p), e.type)) {
+                                        switch ((N(m, s), j(p), e.type)) {
                                             case "mouseleave":
                                             case "mouseout":
                                                 break;
@@ -5307,59 +5308,59 @@ e.exports = (() => {
                                             case "touchmove":
                                             case "mouseover":
                                             case "mousemove":
-                                                N(f);
+                                                F(d);
                                                 break;
                                             case "touchstart":
                                             case "mousedown":
-                                                (F(f, function (e, t) {
+                                                (L(d, function (e, t) {
                                                     e.pointerDown(t.transformedX, t.transformedY, t.identifier);
                                                 }),
                                                     b(0));
                                                 break;
                                             case "touchend":
-                                                (F(h, function (e, t) {
+                                                (L(h, function (e, t) {
                                                     (e.pointerUp(t.transformedX, t.transformedY, t.identifier),
                                                         e.pointerExit(t.transformedX, t.transformedY, t.identifier));
                                                 }),
                                                     b(0));
                                                 break;
                                             case "mouseup":
-                                                (F(h, function (e, t) {
+                                                (L(h, function (e, t) {
                                                     e.pointerUp(t.transformedX, t.transformedY, t.identifier);
                                                 }),
                                                     b(0));
                                         }
-                                        S && m.length > 0 && S();
+                                        E && m.length > 0 && E();
                                     }
                                 }
                             }.bind(n);
                         return (
-                            E.addEventListener("mouseover", U, C),
-                            E.addEventListener("mouseout", U, C),
-                            E.addEventListener("mousemove", U, C),
-                            E.addEventListener("mousedown", U, C),
-                            E.addEventListener("mouseup", U, C),
-                            x && (E.addEventListener("mouseenter", U, C), E.addEventListener("mouseleave", U, C)),
-                            t.addEventListener("touchmove", U, { passive: d }),
-                            t.addEventListener("touchstart", U, { passive: d }),
-                            t.addEventListener("touchend", U),
+                            x.addEventListener("mouseover", $, T),
+                            x.addEventListener("mouseout", $, T),
+                            x.addEventListener("mousemove", $, T),
+                            x.addEventListener("mousedown", $, T),
+                            x.addEventListener("mouseup", $, T),
+                            C && (x.addEventListener("mouseenter", $, T), x.addEventListener("mouseleave", $, T)),
+                            t.addEventListener("touchmove", $, { passive: f }),
+                            t.addEventListener("touchstart", $, { passive: f }),
+                            t.addEventListener("touchend", $),
                             t.addEventListener("touchcancel", B),
                             function () {
-                                (E.removeEventListener("mouseover", U, C),
-                                    E.removeEventListener("mouseout", U, C),
-                                    E.removeEventListener("mousemove", U, C),
-                                    E.removeEventListener("mousedown", U, C),
-                                    E.removeEventListener("mouseup", U, C),
-                                    x &&
-                                        (E.removeEventListener("mouseenter", U, C),
-                                        E.removeEventListener("mouseleave", U, C)),
-                                    t.removeEventListener("touchmove", U),
-                                    t.removeEventListener("touchstart", U),
-                                    t.removeEventListener("touchend", U),
+                                (x.removeEventListener("mouseover", $, T),
+                                    x.removeEventListener("mouseout", $, T),
+                                    x.removeEventListener("mousemove", $, T),
+                                    x.removeEventListener("mousedown", $, T),
+                                    x.removeEventListener("mouseup", $, T),
+                                    C &&
+                                        (x.removeEventListener("mouseenter", $, T),
+                                        x.removeEventListener("mouseleave", $, T)),
+                                    t.removeEventListener("touchmove", $),
+                                    t.removeEventListener("touchstart", $),
+                                    t.removeEventListener("touchend", $),
                                     t.removeEventListener("touchcancel", B),
                                     null !== O && (cancelAnimationFrame(O), (O = null)),
-                                    (I = null),
-                                    P.clear(),
+                                    (R = null),
+                                    k.clear(),
                                     A.clear());
                             }
                         );
@@ -5367,19 +5368,19 @@ e.exports = (() => {
             },
             (e, t, r) => {
                 (r.r(t),
-                    r.d(t, { FocusSessionState: () => i, KeyboardInteractions: () => o }),
+                    r.d(t, { FocusSessionState: () => i, KeyboardInteractions: () => a }),
                     ((n = i || (i = {})).NotFocused = "notFocused"),
                     (n.EntryPending = "entryPending"),
                     (n.RiveFocused = "riveFocused"));
                 var n,
                     i,
-                    o = (function () {
+                    a = (function () {
                         function e(e) {
                             var t,
                                 r = e.canvas,
                                 n = e.stateMachine,
-                                o = e.hasFocusNodes,
-                                a = e.getOverlayElement,
+                                a = e.hasFocusNodes,
+                                o = e.getOverlayElement,
                                 s = e.onFocusMoved,
                                 l = this;
                             ((this.focusSessionState = i.NotFocused),
@@ -5425,8 +5426,8 @@ e.exports = (() => {
                                 }),
                                 (this.canvas = r),
                                 (this.mainSm = n),
-                                (this.hasFocusNodes = o),
-                                (this.getOverlayElement = a),
+                                (this.hasFocusNodes = a),
+                                (this.getOverlayElement = o),
                                 (this.focusDomainHost = null != (t = r.parentElement) ? t : document),
                                 r.addEventListener("focus", this.onCanvasFocus),
                                 r.addEventListener("blur", this.onCanvasBlur),
@@ -5469,21 +5470,21 @@ e.exports = (() => {
                                     r,
                                     n,
                                     i,
-                                    o,
-                                    a =
+                                    a,
+                                    o =
                                         null != (t = null == (e = this.getOverlayElement) ? void 0 : e.call(this))
                                             ? t
                                             : null;
-                                a !== this.currentOverlayElement &&
+                                o !== this.currentOverlayElement &&
                                     (null == (r = this.currentOverlayElement) ||
                                         r.removeEventListener("focusin", this.onOverlayFocusIn),
                                     null == (n = this.currentOverlayElement) ||
                                         n.removeEventListener("keydown", this.onKeyDown, !0),
-                                    (this.currentOverlayElement = a),
+                                    (this.currentOverlayElement = o),
                                     null == (i = this.currentOverlayElement) ||
                                         i.addEventListener("focusin", this.onOverlayFocusIn),
-                                    null == (o = this.currentOverlayElement) ||
-                                        o.addEventListener("keydown", this.onKeyDown, !0));
+                                    null == (a = this.currentOverlayElement) ||
+                                        a.addEventListener("keydown", this.onKeyDown, !0));
                             }),
                             (e.prototype.isKeyboardDrivenFocus = function () {
                                 try {
@@ -5518,20 +5519,20 @@ e.exports = (() => {
                 (r.r(t), r.d(t, { BLANK_URL: () => u, sanitizeUrl: () => c }));
                 var n = /^([^\w]*)(javascript|data|vbscript)/im,
                     i = /&#(\w+)(^\w|;)?/g,
-                    o = /&(newline|tab);/gi,
-                    a = /[\u0000-\u001F\u007F-\u009F\u2000-\u200D\uFEFF]/gim,
+                    a = /&(newline|tab);/gi,
+                    o = /[\u0000-\u001F\u007F-\u009F\u2000-\u200D\uFEFF]/gim,
                     s = /^.+(:|&colon;)/gim,
                     l = [".", "/"],
                     u = "about:blank";
                 function c(e) {
                     if (!e) return u;
                     var t = e
-                        .replace(a, "")
+                        .replace(o, "")
                         .replace(i, function (e, t) {
                             return String.fromCharCode(t);
                         })
-                        .replace(o, "")
                         .replace(a, "")
+                        .replace(o, "")
                         .trim();
                     if (!t) return u;
                     if (l.indexOf(t[0]) > -1) return t;
@@ -5546,15 +5547,15 @@ e.exports = (() => {
                     r.d(t, {
                         AudioAssetWrapper: () => h,
                         AudioWrapper: () => u,
-                        CustomFileAssetLoaderWrapper: () => f,
-                        FileAssetWrapper: () => d,
-                        FileFinalizer: () => o,
+                        CustomFileAssetLoaderWrapper: () => d,
+                        FileAssetWrapper: () => f,
+                        FileFinalizer: () => a,
                         FontAssetWrapper: () => m,
                         FontWrapper: () => c,
                         ImageAssetWrapper: () => p,
                         ImageWrapper: () => l,
-                        createFinalization: () => y,
-                        finalizationRegistry: () => g,
+                        createFinalization: () => v,
+                        finalizationRegistry: () => y,
                     }));
                 var n,
                     i =
@@ -5578,7 +5579,7 @@ e.exports = (() => {
                             (n(e, t),
                                 (e.prototype = null === t ? Object.create(t) : ((r.prototype = t.prototype), new r())));
                         }),
-                    o = (function () {
+                    a = (function () {
                         function e(e) {
                             ((this.selfUnref = !1), (this._file = e));
                         }
@@ -5589,7 +5590,7 @@ e.exports = (() => {
                             e
                         );
                     })(),
-                    a = (function () {
+                    o = (function () {
                         function e(e) {
                             this._finalizableObject = e;
                         }
@@ -5666,7 +5667,7 @@ e.exports = (() => {
                             t
                         );
                     })(s),
-                    f = (function () {
+                    d = (function () {
                         function e(e, t) {
                             ((this._assetLoaderCallback = t),
                                 (this.assetLoader = new e.CustomFileAssetLoader({
@@ -5687,7 +5688,7 @@ e.exports = (() => {
                             e
                         );
                     })(),
-                    d = (function () {
+                    f = (function () {
                         function e(e) {
                             this._nativeFileAsset = e;
                         }
@@ -5765,7 +5766,7 @@ e.exports = (() => {
                             }),
                             t
                         );
-                    })(d),
+                    })(f),
                     h = (function (e) {
                         function t() {
                             return (null !== e && e.apply(this, arguments)) || this;
@@ -5777,7 +5778,7 @@ e.exports = (() => {
                             }),
                             t
                         );
-                    })(d),
+                    })(f),
                     m = (function (e) {
                         function t() {
                             return (null !== e && e.apply(this, arguments)) || this;
@@ -5789,8 +5790,8 @@ e.exports = (() => {
                             }),
                             t
                         );
-                    })(d),
-                    v = (function () {
+                    })(f),
+                    g = (function () {
                         function e(e) {}
                         return (
                             (e.prototype.register = function (e) {
@@ -5800,12 +5801,12 @@ e.exports = (() => {
                             e
                         );
                     })(),
-                    g = new ("u" > typeof FinalizationRegistry ? FinalizationRegistry : v)(function (e) {
+                    y = new ("u" > typeof FinalizationRegistry ? FinalizationRegistry : g)(function (e) {
                         null == e || e.unref();
                     }),
-                    y = function (e, t) {
-                        var r = new a(t);
-                        g.register(e, r);
+                    v = function (e, t) {
+                        var r = new o(t);
+                        y.register(e, r);
                     };
             },
             (e, t, r) => {
@@ -5832,12 +5833,12 @@ e.exports = (() => {
                                     var r = e._fallbackFontCallback;
                                     r
                                         ? t.setFallbackFontCallback(function (t, n, i) {
-                                              var o = r(t, i);
-                                              return o
-                                                  ? Array.isArray(o)
-                                                      ? e._getFallbackPtr(o, n)
+                                              var a = r(t, i);
+                                              return a
+                                                  ? Array.isArray(a)
+                                                      ? e._getFallbackPtr(a, n)
                                                       : 0 === n
-                                                        ? e._fontToPtr(o)
+                                                        ? e._fontToPtr(a)
                                                         : null
                                                   : null;
                                           })
@@ -5867,31 +5868,31 @@ e.exports = (() => {
                 Object.defineProperty(e, Symbol.toStringTag, { value: "Module" }),
                 Object.defineProperty(e, "__esModule", { value: !0 }));
         }));
-    var ev = {};
+    var eg = {};
     return (
-        em.r(ev),
-        em.d(ev, {
+        em.r(eg),
+        em.d(eg, {
             Alignment: () => t,
-            DataEnum: () => G,
+            DataEnum: () => Y,
             DataType: () => l,
             DrawOptimizationOptions: () => r,
-            EventType: () => o,
+            EventType: () => a,
             Fit: () => e,
-            Layout: () => x,
-            LoopType: () => a,
-            Rive: () => K,
+            Layout: () => C,
+            LoopType: () => o,
+            Rive: () => H,
             RiveEventType: () => i,
-            RiveFile: () => H,
+            RiveFile: () => V,
             RiveFont: () => p.RiveFont,
-            RuntimeLoader: () => f.RuntimeLoader,
-            SemanticMode: () => d.SemanticMode,
-            StateMachineInput: () => k,
+            RuntimeLoader: () => d.RuntimeLoader,
+            SemanticMode: () => f.SemanticMode,
+            StateMachineInput: () => S,
             StateMachineInputType: () => n,
             Testing: () => eu,
-            ViewModel: () => W,
-            ViewModelInstance: () => Y,
-            ViewModelInstanceArtboard: () => ea,
-            ViewModelInstanceAssetFont: () => eo,
+            ViewModel: () => K,
+            ViewModelInstance: () => q,
+            ViewModelInstanceArtboard: () => eo,
+            ViewModelInstanceAssetFont: () => ea,
             ViewModelInstanceAssetImage: () => ei,
             ViewModelInstanceBoolean: () => Q,
             ViewModelInstanceColor: () => en,
@@ -5902,12 +5903,12 @@ e.exports = (() => {
             ViewModelInstanceTrigger: () => ee,
             ViewModelInstanceValue: () => X,
             decodeAudio: () => ec,
-            decodeFont: () => ed,
-            decodeImage: () => ef,
+            decodeFont: () => ef,
+            decodeImage: () => ed,
         }),
         (c = em(1)),
-        (f = em(3)),
-        (d = em(6)),
+        (d = em(3)),
+        (f = em(6)),
         (p = em(10)),
         (h = function (e, t) {
             return (h =
@@ -5928,8 +5929,8 @@ e.exports = (() => {
             }
             (h(e, t), (e.prototype = null === t ? Object.create(t) : ((r.prototype = t.prototype), new r())));
         }),
-        (v = function () {
-            return (v =
+        (g = function () {
+            return (g =
                 Object.assign ||
                 function (e) {
                     for (var t, r = 1, n = arguments.length; r < n; r++)
@@ -5937,20 +5938,20 @@ e.exports = (() => {
                     return e;
                 }).apply(this, arguments);
         }),
-        (g = function (e, t, r, n) {
-            return new (r || (r = Promise))(function (i, o) {
-                function a(e) {
+        (y = function (e, t, r, n) {
+            return new (r || (r = Promise))(function (i, a) {
+                function o(e) {
                     try {
                         l(n.next(e));
                     } catch (e) {
-                        o(e);
+                        a(e);
                     }
                 }
                 function s(e) {
                     try {
                         l(n.throw(e));
                     } catch (e) {
-                        o(e);
+                        a(e);
                     }
                 }
                 function l(e) {
@@ -5962,16 +5963,16 @@ e.exports = (() => {
                               : new r(function (e) {
                                     e(t);
                                 })
-                          ).then(a, s);
+                          ).then(o, s);
                 }
                 l((n = n.apply(e, t || [])).next());
             });
         }),
-        (y = function (e, t) {
+        (v = function (e, t) {
             var r,
                 n,
                 i,
-                o = {
+                a = {
                     label: 0,
                     sent: function () {
                         if (1 & i[0]) throw i[1];
@@ -5980,22 +5981,22 @@ e.exports = (() => {
                     trys: [],
                     ops: [],
                 },
-                a = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
+                o = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
             return (
-                (a.next = s(0)),
-                (a.throw = s(1)),
-                (a.return = s(2)),
+                (o.next = s(0)),
+                (o.throw = s(1)),
+                (o.return = s(2)),
                 "function" == typeof Symbol &&
-                    (a[Symbol.iterator] = function () {
+                    (o[Symbol.iterator] = function () {
                         return this;
                     }),
-                a
+                o
             );
             function s(s) {
                 return function (l) {
                     var u = [s, l];
                     if (r) throw TypeError("Generator is already executing.");
-                    for (; a && ((a = 0), u[0] && (o = 0)), o;)
+                    for (; o && ((o = 0), u[0] && (a = 0)), a;)
                         try {
                             if (
                                 ((r = 1),
@@ -6015,37 +6016,37 @@ e.exports = (() => {
                                     i = u;
                                     break;
                                 case 4:
-                                    return (o.label++, { value: u[1], done: !1 });
+                                    return (a.label++, { value: u[1], done: !1 });
                                 case 5:
-                                    (o.label++, (n = u[1]), (u = [0]));
+                                    (a.label++, (n = u[1]), (u = [0]));
                                     continue;
                                 case 7:
-                                    ((u = o.ops.pop()), o.trys.pop());
+                                    ((u = a.ops.pop()), a.trys.pop());
                                     continue;
                                 default:
                                     if (
-                                        !(i = (i = o.trys).length > 0 && i[i.length - 1]) &&
+                                        !(i = (i = a.trys).length > 0 && i[i.length - 1]) &&
                                         (6 === u[0] || 2 === u[0])
                                     ) {
-                                        o = 0;
+                                        a = 0;
                                         continue;
                                     }
                                     if (3 === u[0] && (!i || (u[1] > i[0] && u[1] < i[3]))) {
-                                        o.label = u[1];
+                                        a.label = u[1];
                                         break;
                                     }
-                                    if (6 === u[0] && o.label < i[1]) {
-                                        ((o.label = i[1]), (i = u));
+                                    if (6 === u[0] && a.label < i[1]) {
+                                        ((a.label = i[1]), (i = u));
                                         break;
                                     }
-                                    if (i && o.label < i[2]) {
-                                        ((o.label = i[2]), o.ops.push(u));
+                                    if (i && a.label < i[2]) {
+                                        ((a.label = i[2]), a.ops.push(u));
                                         break;
                                     }
-                                    (i[2] && o.ops.pop(), o.trys.pop());
+                                    (i[2] && a.ops.pop(), a.trys.pop());
                                     continue;
                             }
-                            u = t.call(e, o);
+                            u = t.call(e, a);
                         } catch (e) {
                             ((u = [6, e]), (n = 0));
                         } finally {
@@ -6058,7 +6059,7 @@ e.exports = (() => {
         }),
         (b = function (e, t, r) {
             if (r || 2 == arguments.length)
-                for (var n, i = 0, o = t.length; i < o; i++)
+                for (var n, i = 0, a = t.length; i < a; i++)
                     (!n && i in t) || (n || (n = Array.prototype.slice.call(t, 0, i)), (n[i] = t[i]));
             return e.concat(n || Array.prototype.slice.call(t));
         }),
@@ -6077,24 +6078,24 @@ e.exports = (() => {
         (_.None = "none"),
         (_.ScaleDown = "scaleDown"),
         (_.Layout = "layout"),
-        ((S = t || (t = {})).Center = "center"),
-        (S.TopLeft = "topLeft"),
-        (S.TopCenter = "topCenter"),
-        (S.TopRight = "topRight"),
-        (S.CenterLeft = "centerLeft"),
-        (S.CenterRight = "centerRight"),
-        (S.BottomLeft = "bottomLeft"),
-        (S.BottomCenter = "bottomCenter"),
-        (S.BottomRight = "bottomRight"),
-        ((E = r || (r = {})).AlwaysDraw = "alwaysDraw"),
-        (E.DrawOnChanged = "drawOnChanged"),
-        (x = (function () {
+        ((E = t || (t = {})).Center = "center"),
+        (E.TopLeft = "topLeft"),
+        (E.TopCenter = "topCenter"),
+        (E.TopRight = "topRight"),
+        (E.CenterLeft = "centerLeft"),
+        (E.CenterRight = "centerRight"),
+        (E.BottomLeft = "bottomLeft"),
+        (E.BottomCenter = "bottomCenter"),
+        (E.BottomRight = "bottomRight"),
+        ((x = r || (r = {})).AlwaysDraw = "alwaysDraw"),
+        (x.DrawOnChanged = "drawOnChanged"),
+        (C = (function () {
             function r(r) {
-                var n, i, o, a, s, l, u;
+                var n, i, a, o, s, l, u;
                 ((this.fit = null != (n = null == r ? void 0 : r.fit) ? n : e.Contain),
                     (this.alignment = null != (i = null == r ? void 0 : r.alignment) ? i : t.Center),
-                    (this.layoutScaleFactor = null != (o = null == r ? void 0 : r.layoutScaleFactor) ? o : 1),
-                    (this.minX = null != (a = null == r ? void 0 : r.minX) ? a : 0),
+                    (this.layoutScaleFactor = null != (a = null == r ? void 0 : r.layoutScaleFactor) ? a : 1),
+                    (this.minX = null != (o = null == r ? void 0 : r.minX) ? o : 0),
                     (this.minY = null != (s = null == r ? void 0 : r.minY) ? s : 0),
                     (this.maxX = null != (l = null == r ? void 0 : r.maxX) ? l : 0),
                     (this.maxY = null != (u = null == r ? void 0 : r.maxY) ? u : 0));
@@ -6104,28 +6105,28 @@ e.exports = (() => {
                     var t = e.fit,
                         n = e.alignment,
                         i = e.minX,
-                        o = e.minY,
-                        a = e.maxX,
+                        a = e.minY,
+                        o = e.maxX,
                         s = e.maxY;
                     return (
                         console.warn("This function is deprecated: please use `new Layout({})` instead"),
-                        new r({ fit: t, alignment: n, minX: i, minY: o, maxX: a, maxY: s })
+                        new r({ fit: t, alignment: n, minX: i, minY: a, maxX: o, maxY: s })
                     );
                 }),
                 (r.prototype.copyWith = function (e) {
                     var t = e.fit,
                         n = e.alignment,
                         i = e.layoutScaleFactor,
-                        o = e.minX,
-                        a = e.minY,
+                        a = e.minX,
+                        o = e.minY,
                         s = e.maxX,
                         l = e.maxY;
                     return new r({
                         fit: null != t ? t : this.fit,
                         alignment: null != n ? n : this.alignment,
                         layoutScaleFactor: null != i ? i : this.layoutScaleFactor,
-                        minX: null != o ? o : this.minX,
-                        minY: null != a ? a : this.minY,
+                        minX: null != a ? a : this.minX,
+                        minY: null != o ? o : this.minY,
                         maxX: null != s ? s : this.maxX,
                         maxY: null != l ? l : this.maxY,
                     });
@@ -6181,10 +6182,10 @@ e.exports = (() => {
                 r
             );
         })()),
-        ((C = n || (n = {}))[(C.Number = 56)] = "Number"),
-        (C[(C.Trigger = 58)] = "Trigger"),
-        (C[(C.Boolean = 59)] = "Boolean"),
-        (k = (function () {
+        ((T = n || (n = {}))[(T.Number = 56)] = "Number"),
+        (T[(T.Trigger = 58)] = "Trigger"),
+        (T[(T.Boolean = 59)] = "Boolean"),
+        (S = (function () {
             function e(e, t) {
                 ((this.type = e), (this.runtimeInput = t), (this.onWrite = null));
             }
@@ -6215,9 +6216,9 @@ e.exports = (() => {
                 e
             );
         })()),
-        ((T = i || (i = {}))[(T.General = 128)] = "General"),
-        (T[(T.OpenUrl = 131)] = "OpenUrl"),
-        (P = (function (e) {
+        ((P = i || (i = {}))[(P.General = 128)] = "General"),
+        (P[(P.OpenUrl = 131)] = "OpenUrl"),
+        (k = (function (e) {
             function t(t, r) {
                 var n = e.call(this, !1) || this;
                 return ((n.nativeArtboard = t), (n.file = r), n);
@@ -6249,7 +6250,7 @@ e.exports = (() => {
                 t
             );
         })(M)),
-        (I = (function () {
+        (R = (function () {
             function e(e, t, r, n) {
                 ((this.stateMachine = e),
                     (this.playing = r),
@@ -6315,11 +6316,11 @@ e.exports = (() => {
                 }),
                 (e.prototype.mapRuntimeInput = function (e, t) {
                     return e.type === t.SMIInput.bool
-                        ? new k(n.Boolean, e.asBool())
+                        ? new S(n.Boolean, e.asBool())
                         : e.type === t.SMIInput.number
-                          ? new k(n.Number, e.asNumber())
+                          ? new S(n.Number, e.asNumber())
                           : e.type === t.SMIInput.trigger
-                            ? new k(n.Trigger, e.asTrigger())
+                            ? new S(n.Trigger, e.asTrigger())
                             : void 0;
                 }),
                 (e.prototype.cleanup = function () {
@@ -6365,7 +6366,7 @@ e.exports = (() => {
                             var i = this.animations.map(function (e) {
                                     return e.name;
                                 }),
-                                a = this.stateMachines.map(function (e) {
+                                o = this.stateMachines.map(function (e) {
                                     return e.name;
                                 }),
                                 s = 0;
@@ -6373,18 +6374,18 @@ e.exports = (() => {
                             s++
                         ) {
                             var l = i.indexOf(e[s]),
-                                u = a.indexOf(e[s]);
+                                u = o.indexOf(e[s]);
                             if (l >= 0 || u >= 0)
                                 l >= 0 ? (this.animations[l].playing = t) : (this.stateMachines[u].playing = t);
                             else {
-                                var f = this.artboard.animationByName(e[s]);
-                                if (f) {
-                                    var d = new c.Animation(f, this.artboard, this.runtime, t);
-                                    (d.advance(0), d.apply(1), this.animations.push(d));
+                                var d = this.artboard.animationByName(e[s]);
+                                if (d) {
+                                    var f = new c.Animation(d, this.artboard, this.runtime, t);
+                                    (f.advance(0), f.apply(1), this.animations.push(f));
                                 } else {
                                     var p = this.artboard.stateMachineByName(e[s]);
                                     if (p) {
-                                        var h = new I(p, this.runtime, t, this.artboard);
+                                        var h = new R(p, this.runtime, t, this.artboard);
                                         (n && h.enableSemantics(), this.stateMachines.push(h));
                                     }
                                 }
@@ -6393,8 +6394,8 @@ e.exports = (() => {
                     return (
                         r &&
                             (t
-                                ? this.eventManager.fire({ type: o.Play, data: this.playing })
-                                : this.eventManager.fire({ type: o.Pause, data: this.paused })),
+                                ? this.eventManager.fire({ type: a.Play, data: this.playing })
+                                : this.eventManager.fire({ type: a.Pause, data: this.paused })),
                         t ? this.playing : this.paused
                     );
                 }),
@@ -6408,12 +6409,12 @@ e.exports = (() => {
                         i < e.length;
                         i++
                     ) {
-                        var o = n.indexOf(e[i]);
-                        if (o >= 0) this.animations[o].playing = t;
+                        var a = n.indexOf(e[i]);
+                        if (a >= 0) this.animations[a].playing = t;
                         else {
-                            var a = this.artboard.animationByName(e[i]);
-                            if (a) {
-                                var s = new c.Animation(a, this.artboard, this.runtime, t);
+                            var o = this.artboard.animationByName(e[i]);
+                            if (o) {
+                                var s = new c.Animation(o, this.artboard, this.runtime, t);
                                 (s.advance(0), s.apply(1), this.animations.push(s));
                             } else if (r) throw new w("State Machine with name ".concat(e[i], " not found"));
                             else console.error("Animation with name ".concat(e[i], " not found."));
@@ -6429,12 +6430,12 @@ e.exports = (() => {
                         i < e.length;
                         i++
                     ) {
-                        var o = n.indexOf(e[i]);
-                        if (o >= 0) this.stateMachines[o].playing = t;
+                        var a = n.indexOf(e[i]);
+                        if (a >= 0) this.stateMachines[a].playing = t;
                         else {
-                            var a = this.artboard.stateMachineByName(e[i]);
-                            if (a) {
-                                var s = new I(a, this.runtime, t, this.artboard);
+                            var o = this.artboard.stateMachineByName(e[i]);
+                            if (o) {
+                                var s = new R(o, this.runtime, t, this.artboard);
                                 (r && s.enableSemantics(), this.stateMachines.push(s));
                             } else
                                 (console.warn(
@@ -6560,7 +6561,7 @@ e.exports = (() => {
                                     }),
                                 )));
                     }
-                    return (this.eventManager.fire({ type: o.Stop, data: r }), r);
+                    return (this.eventManager.fire({ type: a.Stop, data: r }), r);
                 }),
                 Object.defineProperty(e.prototype, "isPlaying", {
                     get: function () {
@@ -6617,13 +6618,13 @@ e.exports = (() => {
                         0 === r.loopValue && r.loopCount
                             ? ((r.loopCount = 0), this.stop(r.name))
                             : 1 === r.loopValue && r.loopCount
-                              ? (this.eventManager.fire({ type: o.Loop, data: { animation: r.name, type: a.Loop } }),
+                              ? (this.eventManager.fire({ type: a.Loop, data: { animation: r.name, type: o.Loop } }),
                                 (r.loopCount = 0))
                               : 2 === r.loopValue &&
                                 r.loopCount > 1 &&
                                 (this.eventManager.fire({
-                                    type: o.Loop,
-                                    data: { animation: r.name, type: a.PingPong },
+                                    type: a.Loop,
+                                    data: { animation: r.name, type: o.PingPong },
                                 }),
                                 (r.loopCount = 0));
                     }
@@ -6641,29 +6642,29 @@ e.exports = (() => {
                         var n = r[t];
                         e.push.apply(e, n.statesChanged);
                     }
-                    e.length > 0 && this.eventManager.fire({ type: o.StateChange, data: e });
+                    e.length > 0 && this.eventManager.fire({ type: a.StateChange, data: e });
                 }),
                 (e.prototype.handleAdvancing = function (e) {
-                    this.eventManager.fire({ type: o.Advance, data: e });
+                    this.eventManager.fire({ type: a.Advance, data: e });
                 }),
                 e
             );
         })()),
-        ((R = o || (o = {})).Load = "load"),
-        (R.LoadError = "loaderror"),
-        (R.Play = "play"),
-        (R.Pause = "pause"),
-        (R.Stop = "stop"),
-        (R.Loop = "loop"),
-        (R.Draw = "draw"),
-        (R.Advance = "advance"),
-        (R.StateChange = "statechange"),
-        (R.RiveEvent = "riveevent"),
-        (R.AudioStatusChange = "audiostatuschange"),
-        ((L = a || (a = {})).OneShot = "oneshot"),
-        (L.Loop = "loop"),
-        (L.PingPong = "pingpong"),
-        (D = (function () {
+        ((I = a || (a = {})).Load = "load"),
+        (I.LoadError = "loaderror"),
+        (I.Play = "play"),
+        (I.Pause = "pause"),
+        (I.Stop = "stop"),
+        (I.Loop = "loop"),
+        (I.Draw = "draw"),
+        (I.Advance = "advance"),
+        (I.StateChange = "statechange"),
+        (I.RiveEvent = "riveevent"),
+        (I.AudioStatusChange = "audiostatuschange"),
+        ((D = o || (o = {})).OneShot = "oneshot"),
+        (D.Loop = "loop"),
+        (D.PingPong = "pingpong"),
+        (N = (function () {
             function e(e) {
                 (void 0 === e && (e = []), (this.listeners = e));
             }
@@ -6705,7 +6706,7 @@ e.exports = (() => {
                 e
             );
         })()),
-        (F = (function () {
+        (L = (function () {
             function e(e) {
                 ((this.eventManager = e), (this.queue = []));
             }
@@ -6723,8 +6724,8 @@ e.exports = (() => {
                 e
             );
         })()),
-        ((N = s || (s = {}))[(N.AVAILABLE = 0)] = "AVAILABLE"),
-        (N[(N.UNAVAILABLE = 1)] = "UNAVAILABLE"),
+        ((F = s || (s = {}))[(F.AVAILABLE = 0)] = "AVAILABLE"),
+        (F[(F.UNAVAILABLE = 1)] = "UNAVAILABLE"),
         (j = new ((function (e) {
             function t() {
                 var t = (null !== e && e.apply(this, arguments)) || this;
@@ -6733,8 +6734,8 @@ e.exports = (() => {
             return (
                 m(t, e),
                 (t.prototype.delay = function (e) {
-                    return g(this, void 0, void 0, function () {
-                        return y(this, function (t) {
+                    return y(this, void 0, void 0, function () {
+                        return v(this, function (t) {
                             return [
                                 2,
                                 new Promise(function (t) {
@@ -6745,8 +6746,8 @@ e.exports = (() => {
                     });
                 }),
                 (t.prototype.timeout = function () {
-                    return g(this, void 0, void 0, function () {
-                        return y(this, function (e) {
+                    return y(this, void 0, void 0, function () {
+                        return v(this, function (e) {
                             return [
                                 2,
                                 new Promise(function (e, t) {
@@ -6757,11 +6758,11 @@ e.exports = (() => {
                     });
                 }),
                 (t.prototype.reportToListeners = function () {
-                    (this.fire({ type: o.AudioStatusChange }), this.removeAll());
+                    (this.fire({ type: a.AudioStatusChange }), this.removeAll());
                 }),
                 (t.prototype.enableAudio = function () {
-                    return g(this, void 0, void 0, function () {
-                        return y(this, function (e) {
+                    return y(this, void 0, void 0, function () {
+                        return v(this, function (e) {
                             return (
                                 this._enabled ||
                                     ((this._enabled = !0), (this._status = s.AVAILABLE), this.reportToListeners()),
@@ -6771,8 +6772,8 @@ e.exports = (() => {
                     });
                 }),
                 (t.prototype.testAudio = function () {
-                    return g(this, void 0, void 0, function () {
-                        return y(this, function (e) {
+                    return y(this, void 0, void 0, function () {
+                        return v(this, function (e) {
                             switch (e.label) {
                                 case 0:
                                     if (this._status !== s.UNAVAILABLE || null === this._audioContext) return [3, 4];
@@ -6793,8 +6794,8 @@ e.exports = (() => {
                     });
                 }),
                 (t.prototype._establishAudio = function () {
-                    return g(this, void 0, void 0, function () {
-                        return y(this, function (e) {
+                    return y(this, void 0, void 0, function () {
+                        return v(this, function (e) {
                             switch (e.label) {
                                 case 0:
                                     if (this._started) return [3, 5];
@@ -6822,8 +6823,8 @@ e.exports = (() => {
                     document.addEventListener(
                         "pointerdown",
                         function () {
-                            return g(e, void 0, void 0, function () {
-                                return y(this, function (e) {
+                            return y(e, void 0, void 0, function () {
+                                return v(this, function (e) {
                                     return (this.enableAudio(), [2]);
                                 });
                             });
@@ -6832,8 +6833,8 @@ e.exports = (() => {
                     );
                 }),
                 (t.prototype.establishAudio = function () {
-                    return g(this, void 0, void 0, function () {
-                        return y(this, function (e) {
+                    return y(this, void 0, void 0, function () {
+                        return v(this, function (e) {
                             return (this._establishAudio(), [2]);
                         });
                     });
@@ -6854,7 +6855,7 @@ e.exports = (() => {
                 }),
                 t
             );
-        })(D))()),
+        })(N))()),
         (B = (function () {
             function e() {}
             return (
@@ -6864,8 +6865,8 @@ e.exports = (() => {
                 e
             );
         })()),
-        (U = globalThis.ResizeObserver || B),
-        ($ = new ((function () {
+        ($ = globalThis.ResizeObserver || B),
+        (U = new ((function () {
             function e() {
                 var e = this;
                 ((this._elementsMap = new Map()),
@@ -6878,7 +6879,7 @@ e.exports = (() => {
                     (this._onObserved = function (t) {
                         t.forEach(e._onObservedEntry);
                     }),
-                    (this._resizeObserver = new U(this._onObserved)));
+                    (this._resizeObserver = new $(this._onObserved)));
             }
             return (
                 (e.prototype.add = function (e, t) {
@@ -6891,8 +6892,8 @@ e.exports = (() => {
                 e
             );
         })())()),
-        (V = 0),
-        (H = (function () {
+        (W = 0),
+        (V = (function () {
             function e(e) {
                 ((this.enableRiveAssetCDN = !0),
                     (this.enablePerfMarks = !1),
@@ -6905,10 +6906,10 @@ e.exports = (() => {
                     e.assetLoader && (this.assetLoader = e.assetLoader),
                     (this.enableRiveAssetCDN = "boolean" != typeof e.enableRiveAssetCDN || e.enableRiveAssetCDN),
                     (this.enablePerfMarks = !!e.enablePerfMarks),
-                    this.enablePerfMarks && (f.RuntimeLoader.enablePerfMarks = !0),
-                    (this.eventManager = new D()),
-                    e.onLoad && this.on(o.Load, e.onLoad),
-                    e.onLoadError && this.on(o.LoadError, e.onLoadError));
+                    this.enablePerfMarks && (d.RuntimeLoader.enablePerfMarks = !0),
+                    (this.eventManager = new N()),
+                    e.onLoad && this.on(a.Load, e.onLoad),
+                    e.onLoadError && this.on(a.LoadError, e.onLoadError));
             }
             return (
                 (e.prototype.releaseFile = function () {
@@ -6921,9 +6922,9 @@ e.exports = (() => {
                     });
                 }),
                 (e.prototype.initData = function () {
-                    return g(this, void 0, void 0, function () {
-                        var t, r, n, i, a;
-                        return y(this, function (s) {
+                    return y(this, void 0, void 0, function () {
+                        var t, r, n, i, o;
+                        return v(this, function (s) {
                             switch (s.label) {
                                 case 0:
                                     if (!(this.src && !this.buffer)) return [3, 4];
@@ -6955,14 +6956,14 @@ e.exports = (() => {
                                                 "rive:file-load:start",
                                                 "rive:file-load:end",
                                             )),
-                                        (a = new p.FileFinalizer(this.file)),
-                                        p.finalizationRegistry.register(this, a),
+                                        (o = new p.FileFinalizer(this.file)),
+                                        p.finalizationRegistry.register(this, o),
                                         this.destroyed)
                                     )
                                         return (this.releaseFile(), [2]);
                                     return (
                                         null !== this.file
-                                            ? this.eventManager.fire({ type: o.Load, data: this })
+                                            ? this.eventManager.fire({ type: a.Load, data: this })
                                             : this.fireLoadError(e.fileLoadErrorMessage),
                                         [2]
                                     );
@@ -6971,9 +6972,9 @@ e.exports = (() => {
                     });
                 }),
                 (e.prototype.loadRiveFileBytes = function () {
-                    return g(this, void 0, void 0, function () {
+                    return y(this, void 0, void 0, function () {
                         var e;
-                        return y(this, function (t) {
+                        return v(this, function (t) {
                             return (
                                 this.enablePerfMarks && performance.mark("rive:fetch-riv:start"),
                                 (e = this.src ? es(this.src) : Promise.resolve(this.buffer)),
@@ -6993,12 +6994,12 @@ e.exports = (() => {
                     });
                 }),
                 (e.prototype.loadRuntime = function () {
-                    return g(this, void 0, void 0, function () {
+                    return y(this, void 0, void 0, function () {
                         var e;
-                        return y(this, function (t) {
+                        return v(this, function (t) {
                             return (
                                 this.enablePerfMarks && performance.mark("rive:await-wasm:start"),
-                                (e = f.RuntimeLoader.awaitInstance()),
+                                (e = d.RuntimeLoader.awaitInstance()),
                                 this.enablePerfMarks &&
                                     e.then(function () {
                                         (performance.mark("rive:await-wasm:end"),
@@ -7014,21 +7015,21 @@ e.exports = (() => {
                     });
                 }),
                 (e.prototype.init = function () {
-                    return g(this, void 0, void 0, function () {
+                    return y(this, void 0, void 0, function () {
                         var t, r, n, i;
-                        return y(this, function (o) {
-                            switch (o.label) {
+                        return v(this, function (a) {
+                            switch (a.label) {
                                 case 0:
                                     if (!this.src && !this.buffer)
                                         return (this.fireLoadError(e.missingErrorMessage), [2]);
-                                    o.label = 1;
+                                    a.label = 1;
                                 case 1:
                                     return (
-                                        o.trys.push([1, 4, , 5]),
+                                        a.trys.push([1, 4, , 5]),
                                         [4, Promise.all([this.loadRiveFileBytes(), this.loadRuntime()])]
                                     );
                                 case 2:
-                                    if (((r = (t = o.sent())[0]), (n = t[1]), this.destroyed)) return [2];
+                                    if (((r = (t = a.sent())[0]), (n = t[1]), this.destroyed)) return [2];
                                     return (
                                         (this.buffer = r),
                                         (this.runtime = n),
@@ -7037,7 +7038,7 @@ e.exports = (() => {
                                     );
                                 case 3:
                                     return (
-                                        o.sent(),
+                                        a.sent(),
                                         this.enablePerfMarks &&
                                             (performance.mark("rive:init-data:end"),
                                             performance.measure(
@@ -7049,7 +7050,7 @@ e.exports = (() => {
                                     );
                                 case 4:
                                     return (
-                                        (i = o.sent()),
+                                        (i = a.sent()),
                                         this.fireLoadError(i instanceof Error ? i.message : e.fileLoadErrorMessage),
                                         [3, 5]
                                     );
@@ -7060,7 +7061,7 @@ e.exports = (() => {
                     });
                 }),
                 (e.prototype.fireLoadError = function (e) {
-                    throw (this.eventManager.fire({ type: o.LoadError, data: e }), new w(e));
+                    throw (this.eventManager.fire({ type: a.LoadError, data: e }), new w(e));
                 }),
                 (e.prototype.on = function (e, t) {
                     this.eventManager.add({ type: e, callback: t });
@@ -7094,7 +7095,7 @@ e.exports = (() => {
                 }),
                 (e.prototype.getArtboard = function (e) {
                     var t = this.file.artboardByName(e);
-                    if (null != t) return new P(t, this);
+                    if (null != t) return new k(t, this);
                 }),
                 (e.prototype.getBindableArtboard = function (e) {
                     var t = this.file.bindableArtboardByName(e);
@@ -7110,7 +7111,7 @@ e.exports = (() => {
                 }),
                 (e.prototype.viewModelByName = function (e) {
                     var t = this.file.viewModelByName(e);
-                    return null !== t ? new W(t) : null;
+                    return null !== t ? new K(t) : null;
                 }),
                 (e.prototype.globalViewModelNames = function () {
                     return this.file.globalViewModelNames();
@@ -7120,12 +7121,12 @@ e.exports = (() => {
                 e
             );
         })()),
-        (K = (function () {
+        (H = (function () {
             function t(e) {
                 var t,
                     n,
                     i,
-                    a,
+                    o,
                     s = this;
                 ((this.loaded = !1),
                     (this.destroyed = !1),
@@ -7139,7 +7140,7 @@ e.exports = (() => {
                     (this.dispatchPointerExit = !0),
                     (this.enableMultiTouch = !1),
                     (this.enableRiveAssetCDN = !0),
-                    (this.semanticsMode = d.SemanticMode.Disabled),
+                    (this.semanticsMode = f.SemanticMode.Disabled),
                     (this.semanticsOptions = { riveCanvasLabel: "Rive animation" }),
                     (this._semanticsActive = !1),
                     (this._volume = 1),
@@ -7166,7 +7167,7 @@ e.exports = (() => {
                     (this._semanticTree = null),
                     (this._accessibilityOverlay = null),
                     (this._overlayTransformDirty = !0),
-                    (this._instanceId = "".concat(V++)),
+                    (this._instanceId = "".concat(W++)),
                     (this.drawOptimization = r.DrawOnChanged),
                     (this._enableAutoSleep = !!e.enableAutoSleep),
                     (this._autoSleeping = !1),
@@ -7194,13 +7195,13 @@ e.exports = (() => {
                         document.addEventListener("visibilitychange", this._pageVisibilityHandler)),
                     (this.canvas = e.canvas),
                     e.canvas.constructor === HTMLCanvasElement &&
-                        (this._observed = $.add(this.canvas, this.onCanvasResize)),
+                        (this._observed = U.add(this.canvas, this.onCanvasResize)),
                     (this._currentCanvasWidth = this.canvas.width),
                     (this._currentCanvasHeight = this.canvas.height),
                     (this.src = e.src),
                     (this.buffer = e.buffer),
                     (this.riveFile = e.riveFile),
-                    (this.layout = null != (t = e.layout) ? t : new x()),
+                    (this.layout = null != (t = e.layout) ? t : new C()),
                     (this.shouldDisableRiveListeners = !!e.shouldDisableRiveListeners),
                     (this.isTouchScrollEnabled = !!e.isTouchScrollEnabled),
                     (this.automaticallyHandleEvents = !!e.automaticallyHandleEvents),
@@ -7210,27 +7211,27 @@ e.exports = (() => {
                     (this.drawOptimization = null != (n = e.drawingOptions) ? n : this.drawOptimization),
                     (this.enableRiveAssetCDN = void 0 === e.enableRiveAssetCDN || e.enableRiveAssetCDN),
                     (this.enablePerfMarks = !!e.enablePerfMarks),
-                    this.enablePerfMarks && (f.RuntimeLoader.enablePerfMarks = !0),
+                    this.enablePerfMarks && (d.RuntimeLoader.enablePerfMarks = !0),
                     (this._focusOptions = null != (i = e.focusOptions) ? i : this._focusOptions),
-                    (this._tabIndex = null != (a = e.tabIndex) ? a : null),
-                    (this.eventManager = new D()),
-                    e.onLoad && this.on(o.Load, e.onLoad),
-                    e.onLoadError && this.on(o.LoadError, e.onLoadError),
-                    e.onPlay && this.on(o.Play, e.onPlay),
-                    e.onPause && this.on(o.Pause, e.onPause),
-                    e.onStop && this.on(o.Stop, e.onStop),
-                    e.onLoop && this.on(o.Loop, e.onLoop),
-                    e.onStateChange && this.on(o.StateChange, e.onStateChange),
-                    e.onAdvance && this.on(o.Advance, e.onAdvance),
-                    e.onload && !e.onLoad && this.on(o.Load, e.onload),
-                    e.onloaderror && !e.onLoadError && this.on(o.LoadError, e.onloaderror),
-                    e.onplay && !e.onPlay && this.on(o.Play, e.onplay),
-                    e.onpause && !e.onPause && this.on(o.Pause, e.onpause),
-                    e.onstop && !e.onStop && this.on(o.Stop, e.onstop),
-                    e.onloop && !e.onLoop && this.on(o.Loop, e.onloop),
-                    e.onstatechange && !e.onStateChange && this.on(o.StateChange, e.onstatechange),
+                    (this._tabIndex = null != (o = e.tabIndex) ? o : null),
+                    (this.eventManager = new N()),
+                    e.onLoad && this.on(a.Load, e.onLoad),
+                    e.onLoadError && this.on(a.LoadError, e.onLoadError),
+                    e.onPlay && this.on(a.Play, e.onPlay),
+                    e.onPause && this.on(a.Pause, e.onPause),
+                    e.onStop && this.on(a.Stop, e.onStop),
+                    e.onLoop && this.on(a.Loop, e.onLoop),
+                    e.onStateChange && this.on(a.StateChange, e.onStateChange),
+                    e.onAdvance && this.on(a.Advance, e.onAdvance),
+                    e.onload && !e.onLoad && this.on(a.Load, e.onload),
+                    e.onloaderror && !e.onLoadError && this.on(a.LoadError, e.onloaderror),
+                    e.onplay && !e.onPlay && this.on(a.Play, e.onplay),
+                    e.onpause && !e.onPause && this.on(a.Pause, e.onpause),
+                    e.onstop && !e.onStop && this.on(a.Stop, e.onstop),
+                    e.onloop && !e.onLoop && this.on(a.Loop, e.onloop),
+                    e.onstatechange && !e.onStateChange && this.on(a.StateChange, e.onstatechange),
                     e.assetLoader && (this.assetLoader = e.assetLoader),
-                    (this.taskQueue = new F(this.eventManager)),
+                    (this.taskQueue = new L(this.eventManager)),
                     this.init({
                         src: this.src,
                         buffer: this.buffer,
@@ -7258,11 +7259,11 @@ e.exports = (() => {
                     return (console.warn("This function is deprecated: please use `new Rive({})` instead"), new t(e));
                 }),
                 (t.prototype.enableSemantics = function () {
-                    ((this.semanticsMode = d.SemanticMode.Enabled), this.activateSemantics());
+                    ((this.semanticsMode = f.SemanticMode.Enabled), this.activateSemantics());
                 }),
                 (t.prototype.activateSemantics = function () {
                     this._semanticsActive ||
-                        this.semanticsMode === d.SemanticMode.Disabled ||
+                        this.semanticsMode === f.SemanticMode.Disabled ||
                         ((this._semanticsActive = !0), this.syncSemanticsOnStateMachines());
                 }),
                 (t.prototype.syncSemanticsOnStateMachines = function () {
@@ -7281,7 +7282,7 @@ e.exports = (() => {
                     var r = this,
                         n = e.src,
                         i = e.buffer,
-                        a = e.riveFile,
+                        o = e.riveFile,
                         s = e.animations,
                         l = e.stateMachines,
                         u = e.artboard,
@@ -7289,27 +7290,27 @@ e.exports = (() => {
                         p = void 0 !== c && c,
                         h = e.useOffscreenRenderer,
                         m = void 0 !== h && h,
-                        v = e.autoBind,
-                        g = void 0 !== v && v,
-                        y = e.tabIndex,
+                        g = e.autoBind,
+                        y = void 0 !== g && g,
+                        v = e.tabIndex,
                         b = e.semanticsMode,
                         _ = e.semanticsOptions;
                     if (!this.destroyed) {
                         if (
                             ((this.src = n),
                             (this.buffer = i),
-                            (this.riveFile = a),
-                            (this._tabIndex = null != y ? y : null),
-                            (this.semanticsMode = null != b ? b : d.SemanticMode.Disabled),
+                            (this.riveFile = o),
+                            (this._tabIndex = null != v ? v : null),
+                            (this.semanticsMode = null != b ? b : f.SemanticMode.Disabled),
                             (this.semanticsOptions = null != _ ? _ : this.semanticsOptions),
                             !this.src && !this.buffer && !this.riveFile)
                         )
                             throw new w(t.missingErrorMessage);
-                        var S = el(s),
-                            E = el(l);
+                        var E = el(s),
+                            x = el(l);
                         ((this.loaded = !1),
                             (this.readyForPlaying = !1),
-                            f.RuntimeLoader.awaitInstance()
+                            d.RuntimeLoader.awaitInstance()
                                 .then(function (e) {
                                     if (!r.destroyed) {
                                         ((r.runtime = e),
@@ -7337,7 +7338,7 @@ e.exports = (() => {
                                             )),
                                             r.canvas.width || r.canvas.height || r.resizeDrawingSurfaceToCanvas(),
                                             r
-                                                .initData(u, S, E, p, g)
+                                                .initData(u, E, x, p, y)
                                                 .then(function (e) {
                                                     if (e) return r.setupRiveListeners();
                                                 })
@@ -7347,7 +7348,7 @@ e.exports = (() => {
                                     }
                                 })
                                 .catch(function (e) {
-                                    r.eventManager.fire({ type: o.LoadError, data: e.message });
+                                    r.eventManager.fire({ type: a.LoadError, data: e.message });
                                 }));
                     }
                 }),
@@ -7370,12 +7371,12 @@ e.exports = (() => {
                                 }),
                             n = this.isTouchScrollEnabled,
                             i = this.dispatchPointerExit,
-                            o = this.enableMultiTouch;
+                            a = this.enableMultiTouch;
                         e && "isTouchScrollEnabled" in e && (n = e.isTouchScrollEnabled);
-                        var a = this.canvas;
-                        (null != this.eventTarget && (a = this.eventTarget),
+                        var o = this.canvas;
+                        (null != this.eventTarget && (o = this.eventTarget),
                             (this.eventCleanup = (0, p.registerTouchInteractions)({
-                                canvas: a,
+                                canvas: o,
                                 listenOnDocumentBody: this.listenOnDocumentBody,
                                 eventCapture: this.eventCapture,
                                 artboard: this.artboard,
@@ -7386,7 +7387,7 @@ e.exports = (() => {
                                 alignment: this._layout.runtimeAlignment(this.runtime),
                                 isTouchScrollEnabled: n,
                                 dispatchPointerExit: i,
-                                enableMultiTouch: o,
+                                enableMultiTouch: a,
                                 layoutScaleFactor: this._layout.layoutScaleFactor,
                                 advanceAndDrain: function (e) {
                                     (t.advanceAndReportChanges(e), t.wakeFromAutoSleep());
@@ -7448,7 +7449,7 @@ e.exports = (() => {
                             ((null == (e = this.artboard) ? void 0 : e.hasAudio) &&
                                 null === this._audioEventListener)) &&
                         ((this._audioEventListener = {
-                            type: o.AudioStatusChange,
+                            type: a.AudioStatusChange,
                             callback: function () {
                                 return t.onSystemAudioChanged();
                             },
@@ -7462,38 +7463,38 @@ e.exports = (() => {
                         (this._artboardHeight = this.artboard.height = this._artboardHeight || this.artboard.height));
                 }),
                 (t.prototype.initData = function (e, t, r, n, i) {
-                    return g(this, void 0, void 0, function () {
-                        var a, s, l;
-                        return y(this, function (u) {
+                    return y(this, void 0, void 0, function () {
+                        var o, s, l;
+                        return v(this, function (u) {
                             switch (u.label) {
                                 case 0:
                                     if ((u.trys.push([0, 3, , 4]), null != this.riveFile)) return [3, 2];
                                     return (
-                                        (a = new H({
+                                        (o = new V({
                                             src: this.src,
                                             buffer: this.buffer,
                                             enableRiveAssetCDN: this.enableRiveAssetCDN,
                                             assetLoader: this.assetLoader,
                                             enablePerfMarks: this.enablePerfMarks,
                                         })),
-                                        (this.riveFile = a),
-                                        [4, a.init()]
+                                        (this.riveFile = o),
+                                        [4, o.init()]
                                     );
                                 case 1:
-                                    if ((u.sent(), this.destroyed)) return (a.destroyIfUnused(), [2, !1]);
+                                    if ((u.sent(), this.destroyed)) return (o.destroyIfUnused(), [2, !1]);
                                     u.label = 2;
                                 case 2:
                                     ((this.file = this.riveFile.getInstance()),
                                         this.initArtboard(e, t, r, n, i),
                                         this.initArtboardSize(),
                                         this.initializeAudio(),
-                                        this.semanticsMode === d.SemanticMode.Enabled
+                                        this.semanticsMode === f.SemanticMode.Enabled
                                             ? this.activateSemantics()
                                             : this._semanticsActive && this.syncSemanticsOnStateMachines());
                                     try {
                                         ((this.loaded = !0),
                                             this.eventManager.fire({
-                                                type: o.Load,
+                                                type: a.Load,
                                                 data: null != (l = this.src) ? l : "buffer",
                                             }));
                                     } catch (e) {
@@ -7513,7 +7514,7 @@ e.exports = (() => {
                                             (c = u.sent()) && c.isHandledError
                                                 ? c.message
                                                 : "Problem loading file; may be corrupt!"),
-                                        this.eventManager.fire({ type: o.LoadError, data: s }),
+                                        this.eventManager.fire({ type: a.LoadError, data: s }),
                                         [2, Promise.reject(s)]
                                     );
                                 case 4:
@@ -7524,7 +7525,7 @@ e.exports = (() => {
                 }),
                 (t.prototype.initArtboard = function (e, t, r, n, i) {
                     if (this.file) {
-                        var a,
+                        var o,
                             s = e ? this.file.artboardByName(e) : this.file.defaultArtboard();
                         if (!s) throw new w("Invalid artboard name or no default artboard");
                         if (
@@ -7532,27 +7533,27 @@ e.exports = (() => {
                             (s.volume = this._volume * j.systemVolume),
                             (this.animator = new O(this.runtime, this.artboard, this.eventManager)),
                             t.length > 0 || r.length > 0
-                                ? ((a = t.concat(r)),
+                                ? ((o = t.concat(r)),
                                   this.animator.initLinearAnimations(t, n),
                                   this.animator.initStateMachines(r, n, this._semanticsActive))
-                                : (a = [this.animator.atLeastOne(n, !1, this._semanticsActive)]),
-                            this.taskQueue.add({ event: { type: n ? o.Play : o.Pause, data: a } }),
+                                : (o = [this.animator.atLeastOne(n, !1, this._semanticsActive)]),
+                            this.taskQueue.add({ event: { type: n ? a.Play : a.Pause, data: o } }),
                             i)
                         ) {
                             var l = this.file.defaultArtboardViewModel(s);
                             if (null !== l) {
                                 var u = l.defaultInstance();
                                 if (null !== u) {
-                                    var c = new Y(u, null);
+                                    var c = new q(u, null);
                                     ((0, p.createFinalization)(c, c.runtimeInstance), this.setViewModelInstance(c));
                                 }
                             }
-                            for (var f = 0, d = this.file.globalViewModelNames(); f < d.length; f++) {
-                                var h = d[f],
+                            for (var d = 0, f = this.file.globalViewModelNames(); d < f.length; d++) {
+                                var h = f[d],
                                     m = this.file.viewModelByName(h);
                                 if (null !== m) {
-                                    var v = new W(m).defaultInstance();
-                                    null !== v && this.setGlobalViewModelInstance(h, v);
+                                    var g = new K(m).defaultInstance();
+                                    null !== g && this.setGlobalViewModelInstance(h, g);
                                 }
                             }
                             this.bind();
@@ -7625,11 +7626,11 @@ e.exports = (() => {
                                 .sort(function (e) {
                                     return e.needsScrub ? -1 : 1;
                                 }),
-                            a = 0;
-                        a < n.length;
-                        a++
+                            o = 0;
+                        o < n.length;
+                        o++
                     ) {
-                        var s = n[a];
+                        var s = n[o];
                         (s.advance(e), s.instance.didLoop && (s.loopCount += 1), s.apply(1));
                     }
                     for (
@@ -7641,30 +7642,30 @@ e.exports = (() => {
                         c < l.length;
                         c++
                     ) {
-                        var f = l[c],
-                            h = f.reportedEventCount();
+                        var d = l[c],
+                            h = d.reportedEventCount();
                         if (h)
                             for (var m = 0; m < h; m++) {
-                                var v = f.reportedEventAt(m);
-                                if (v)
-                                    if (v.type === i.OpenUrl) {
+                                var g = d.reportedEventAt(m);
+                                if (g)
+                                    if (g.type === i.OpenUrl) {
                                         if (
-                                            (this.eventManager.fire({ type: o.RiveEvent, data: v }),
+                                            (this.eventManager.fire({ type: a.RiveEvent, data: g }),
                                             this.automaticallyHandleEvents)
                                         ) {
-                                            var g = document.createElement("a"),
-                                                y = v.url,
-                                                b = v.target,
-                                                w = (0, p.sanitizeUrl)(y);
-                                            (y && g.setAttribute("href", w),
-                                                b && g.setAttribute("target", b),
-                                                w && w !== p.BLANK_URL && g.click());
+                                            var y = document.createElement("a"),
+                                                v = g.url,
+                                                b = g.target,
+                                                w = (0, p.sanitizeUrl)(v);
+                                            (v && y.setAttribute("href", w),
+                                                b && y.setAttribute("target", b),
+                                                w && w !== p.BLANK_URL && y.click());
                                         }
-                                    } else this.eventManager.fire({ type: o.RiveEvent, data: v });
+                                    } else this.eventManager.fire({ type: a.RiveEvent, data: g });
                             }
                         if (
                             (u >= 0 && performance.mark("rive:sm-advance:start:f".concat(u)),
-                            f.advanceAndApply(e),
+                            d.advanceAndApply(e),
                             u >= 0 &&
                                 (performance.mark("rive:sm-advance:end:f".concat(u)),
                                 performance.measure(
@@ -7674,9 +7675,9 @@ e.exports = (() => {
                                 )),
                             this._semanticsActive)
                         ) {
-                            var _ = f.drainSemanticsDiff();
+                            var _ = d.drainSemanticsDiff();
                             _ &&
-                                (this._semanticTree || (this._semanticTree = new d.SemanticTreeModel()),
+                                (this._semanticTree || (this._semanticTree = new f.SemanticTreeModel()),
                                 this._semanticTree.applyDiff(_));
                         }
                     }
@@ -7687,32 +7688,32 @@ e.exports = (() => {
                         this.canvas instanceof HTMLCanvasElement
                     ) {
                         if (!this._accessibilityOverlay) {
-                            var S = l[0];
-                            this._accessibilityOverlay = new d.AccessibilityOverlay({
+                            var E = l[0];
+                            this._accessibilityOverlay = new f.AccessibilityOverlay({
                                 canvas: this.canvas,
                                 instanceId: this._instanceId,
                                 semanticsOptions: this.semanticsOptions,
                                 allowFocusInterrupt: this._focusOptions.allowFocusInterrupt,
                                 fireAction: function (e, t) {
-                                    S.fireSemanticAction(e, t);
+                                    E.fireSemanticAction(e, t);
                                 },
                                 requestFocus: function (e) {
-                                    return S.focusSemanticNode(e);
+                                    return E.focusSemanticNode(e);
                                 },
                                 clearFocus: function () {
-                                    return S.instance.clearFocus();
+                                    return E.instance.clearFocus();
                                 },
                             });
                         }
-                        var E = null == (t = this._accessibilityOverlay) ? void 0 : t.needsUpdate(this._semanticTree);
-                        if (E || this._overlayTransformDirty) {
-                            var x = null;
-                            if ((null == E ? void 0 : E.layoutChanged) || this._overlayTransformDirty) {
-                                var C = this._layout.runtimeFit(this.runtime),
-                                    k = this._layout.runtimeAlignment(this.runtime);
-                                ((x = this.runtime.computeAlignment(
-                                    C,
-                                    k,
+                        var x = null == (t = this._accessibilityOverlay) ? void 0 : t.needsUpdate(this._semanticTree);
+                        if (x || this._overlayTransformDirty) {
+                            var C = null;
+                            if ((null == x ? void 0 : x.layoutChanged) || this._overlayTransformDirty) {
+                                var T = this._layout.runtimeFit(this.runtime),
+                                    S = this._layout.runtimeAlignment(this.runtime);
+                                ((C = this.runtime.computeAlignment(
+                                    T,
+                                    S,
                                     {
                                         minX: this._layout.minX,
                                         minY: this._layout.minY,
@@ -7726,12 +7727,12 @@ e.exports = (() => {
                             }
                             (this._accessibilityOverlay.update(
                                 this._semanticTree,
-                                x,
+                                C,
                                 this._devicePixelRatioUsed,
                                 this.artboard.bounds,
-                                E,
+                                x,
                             ),
-                                null == x || x.delete());
+                                null == C || C.delete());
                         }
                     }
                     (0 == this.animator.stateMachines.length && this.artboard.advance(e),
@@ -7765,16 +7766,16 @@ e.exports = (() => {
                     (this.lastRenderTime || (this.lastRenderTime = e),
                         (this.renderSecondTimer += e - this.lastRenderTime),
                         this.renderSecondTimer > 5e3 && ((this.renderSecondTimer = 0), null == t || t()));
-                    var o = (e - this.lastRenderTime) / 1e3;
-                    ((this.lastRenderTime = e), this.advanceAndReportChanges(o));
-                    var a = this.renderer;
+                    var a = (e - this.lastRenderTime) / 1e3;
+                    ((this.lastRenderTime = e), this.advanceAndReportChanges(a));
+                    var o = this.renderer;
                     (!this._hasZeroSize &&
                         (this.drawOptimization == r.AlwaysDraw ||
                             this.artboard.didChange() ||
                             this._needsRedraw ||
                             this._canvasSizeChanged()) &&
-                        (a.clear(),
-                        a.save(),
+                        (o.clear(),
+                        o.save(),
                         i >= 0 && performance.mark("rive:align-renderer:start:f".concat(i)),
                         this.alignRenderer(),
                         i >= 0 &&
@@ -7785,7 +7786,7 @@ e.exports = (() => {
                                 "rive:align-renderer:end:f".concat(i),
                             )),
                         i >= 0 && performance.mark("rive:artboard-draw:start:f".concat(i)),
-                        this.artboard.draw(a),
+                        this.artboard.draw(o),
                         i >= 0 &&
                             (performance.mark("rive:artboard-draw:end:f".concat(i)),
                             performance.measure(
@@ -7793,9 +7794,9 @@ e.exports = (() => {
                                 "rive:artboard-draw:start:f".concat(i),
                                 "rive:artboard-draw:end:f".concat(i),
                             )),
-                        a.restore(),
+                        o.restore(),
                         i >= 0 && performance.mark("rive:renderer-flush:start:f".concat(i)),
-                        a.flush(),
+                        o.flush(),
                         i >= 0 &&
                             (performance.mark("rive:renderer-flush:end:f".concat(i)),
                             performance.measure(
@@ -7859,7 +7860,7 @@ e.exports = (() => {
                         this.stopRendering(),
                         null == (t = null == (e = this.renderer) ? void 0 : e.bindContext) || t.call(e),
                         this.cleanupInstances(),
-                        null !== this._observed && $.remove(this._observed),
+                        null !== this._observed && U.remove(this._observed),
                         this.removeRiveListeners(),
                         this.file && (null == (r = this.riveFile) || r.cleanup(), (this.file = null)),
                         (this.riveFile = null),
@@ -7971,11 +7972,11 @@ e.exports = (() => {
                         r,
                         n = null == e ? void 0 : e.artboard,
                         i = el(null == e ? void 0 : e.animations),
-                        o = el(null == e ? void 0 : e.stateMachines),
-                        a = null != (t = null == e ? void 0 : e.autoplay) && t,
+                        a = el(null == e ? void 0 : e.stateMachines),
+                        o = null != (t = null == e ? void 0 : e.autoplay) && t,
                         s = null != (r = null == e ? void 0 : e.autoBind) && r;
                     (this.cleanupInstances(),
-                        this.initArtboard(n, i, o, a, s),
+                        this.initArtboard(n, i, a, o, s),
                         this.taskQueue.process(),
                         (this._settledFrameCount = 0),
                         this._autoSleeping &&
@@ -8013,17 +8014,17 @@ e.exports = (() => {
                         var r = this.canvas.getBoundingClientRect(),
                             n = r.width,
                             i = r.height,
-                            o = t || window.devicePixelRatio || 1;
+                            a = t || window.devicePixelRatio || 1;
                         if (
-                            ((this.devicePixelRatioUsed = o),
-                            (this.canvas.width = o * n),
-                            (this.canvas.height = o * i),
+                            ((this.devicePixelRatioUsed = a),
+                            (this.canvas.width = a * n),
+                            (this.canvas.height = a * i),
                             (this._needsRedraw = !0),
                             this.resizeToCanvas(),
                             this.layout.fit === e.Layout)
                         ) {
-                            var a = this._layout.layoutScaleFactor;
-                            ((this.artboard.width = n / a), (this.artboard.height = i / a));
+                            var o = this._layout.layoutScaleFactor;
+                            ((this.artboard.width = n / o), (this.artboard.height = i / o));
                         }
                         this.drawFrame();
                     }
@@ -8391,21 +8392,21 @@ e.exports = (() => {
                                     i < r.animationCount();
                                     i++
                                 ) {
-                                    var o = r.animationByIndex(i);
-                                    n.animations.push(o.name);
+                                    var a = r.animationByIndex(i);
+                                    n.animations.push(a.name);
                                 }
-                                for (var a = 0; a < r.stateMachineCount(); a++) {
+                                for (var o = 0; o < r.stateMachineCount(); o++) {
                                     for (
-                                        var s = r.stateMachineByIndex(a),
+                                        var s = r.stateMachineByIndex(o),
                                             l = s.name,
                                             u = new this.runtime.StateMachineInstance(s, r),
                                             c = [],
-                                            f = 0;
-                                        f < u.inputCount();
-                                        f++
+                                            d = 0;
+                                        d < u.inputCount();
+                                        d++
                                     ) {
-                                        var d = u.input(f);
-                                        c.push({ name: d.name, type: d.type });
+                                        var f = u.input(d);
+                                        c.push({ name: f.name, type: f.type });
                                     }
                                     n.stateMachines.push({ name: l, inputs: c });
                                 }
@@ -8539,7 +8540,7 @@ e.exports = (() => {
                             ? this.animator.stateMachines[0].instance.globalViewModelInstance(e)
                             : this.artboard.globalViewModelInstance(e);
                     if (null === r) return null;
-                    var n = new Y(r, null);
+                    var n = new q(r, null);
                     return (
                         (0, p.createFinalization)(n, r),
                         n.internalIncrementReferenceCount(),
@@ -8553,7 +8554,7 @@ e.exports = (() => {
                 }),
                 (t.prototype.viewModelByIndex = function (e) {
                     var t = this.file.viewModelByIndex(e);
-                    return null !== t ? new W(t) : null;
+                    return null !== t ? new K(t) : null;
                 }),
                 (t.prototype.viewModelByName = function (e) {
                     var t;
@@ -8563,7 +8564,7 @@ e.exports = (() => {
                     if (null === this._dataEnums) {
                         var e = this.file.enums();
                         this._dataEnums = e.map(function (e) {
-                            return new G(e);
+                            return new Y(e);
                         });
                     }
                     return this._dataEnums;
@@ -8571,7 +8572,7 @@ e.exports = (() => {
                 (t.prototype.defaultViewModel = function () {
                     if (this.artboard) {
                         var e = this.file.defaultArtboardViewModel(this.artboard);
-                        if (e) return new W(e);
+                        if (e) return new K(e);
                     }
                     return null;
                 }),
@@ -8616,7 +8617,7 @@ e.exports = (() => {
         (z.listIndex = "listIndex"),
         (z.image = "image"),
         (z.artboard = "artboard"),
-        (W = (function () {
+        (K = (function () {
             function e(e) {
                 this._viewModel = e;
             }
@@ -8638,7 +8639,7 @@ e.exports = (() => {
                 (e.prototype.instanceByIndex = function (e) {
                     var t = this._viewModel.instanceByIndex(e);
                     if (null !== t) {
-                        var r = new Y(t, null);
+                        var r = new q(t, null);
                         return ((0, p.createFinalization)(r, t), r);
                     }
                     return null;
@@ -8646,7 +8647,7 @@ e.exports = (() => {
                 (e.prototype.instanceByName = function (e) {
                     var t = this._viewModel.instanceByName(e);
                     if (null !== t) {
-                        var r = new Y(t, null);
+                        var r = new q(t, null);
                         return ((0, p.createFinalization)(r, t), r);
                     }
                     return null;
@@ -8654,7 +8655,7 @@ e.exports = (() => {
                 (e.prototype.defaultInstance = function () {
                     var e = this._viewModel.defaultInstance();
                     if (null !== e) {
-                        var t = new Y(e, null);
+                        var t = new q(e, null);
                         return ((0, p.createFinalization)(t, e), t);
                     }
                     return null;
@@ -8662,7 +8663,7 @@ e.exports = (() => {
                 (e.prototype.instance = function () {
                     var e = this._viewModel.instance();
                     if (null !== e) {
-                        var t = new Y(e, null);
+                        var t = new q(e, null);
                         return ((0, p.createFinalization)(t, e), t);
                     }
                     return null;
@@ -8684,7 +8685,7 @@ e.exports = (() => {
                 e
             );
         })()),
-        (G = (function () {
+        (Y = (function () {
             function e(e) {
                 this._dataEnum = e;
             }
@@ -8706,17 +8707,17 @@ e.exports = (() => {
                 e
             );
         })()),
-        ((q = u || (u = {})).Number = "number"),
-        (q.String = "string"),
-        (q.Boolean = "boolean"),
-        (q.Color = "color"),
-        (q.Trigger = "trigger"),
-        (q.Enum = "enum"),
-        (q.List = "list"),
-        (q.Image = "image"),
-        (q.Font = "font"),
-        (q.Artboard = "artboard"),
-        (Y = (function () {
+        ((G = u || (u = {})).Number = "number"),
+        (G.String = "string"),
+        (G.Boolean = "boolean"),
+        (G.Color = "color"),
+        (G.Trigger = "trigger"),
+        (G.Enum = "enum"),
+        (G.List = "list"),
+        (G.Image = "image"),
+        (G.Font = "font"),
+        (G.Artboard = "artboard"),
+        (q = (function () {
             function e(e, t) {
                 ((this._parents = []),
                     (this._children = []),
@@ -8825,128 +8826,128 @@ e.exports = (() => {
                     if (t < e.length - 1) {
                         var n,
                             i,
-                            o,
                             a,
+                            o,
                             s,
                             l,
                             c,
-                            f,
                             d,
+                            f,
                             p,
                             h,
                             m,
-                            v,
                             g,
                             y,
+                            v,
                             b,
                             w,
                             _,
-                            S,
                             E,
-                            x = this.internalViewModelInstance(e[t]);
-                        return null !== x ? x.propertyFromPathSegments(e, t + 1, r) : null;
+                            x,
+                            C = this.internalViewModelInstance(e[t]);
+                        return null !== C ? C.propertyFromPathSegments(e, t + 1, r) : null;
                     }
-                    var C = null;
+                    var T = null;
                     switch (r) {
                         case u.Number:
                             if (
                                 null !==
-                                (C =
+                                (T =
                                     null != (i = null == (n = this._runtimeInstance) ? void 0 : n.number(e[t]))
                                         ? i
                                         : null)
                             )
-                                return new Z(C, this);
+                                return new Z(T, this);
                             break;
                         case u.String:
                             if (
                                 null !==
-                                (C =
-                                    null != (a = null == (o = this._runtimeInstance) ? void 0 : o.string(e[t]))
-                                        ? a
+                                (T =
+                                    null != (o = null == (a = this._runtimeInstance) ? void 0 : a.string(e[t]))
+                                        ? o
                                         : null)
                             )
-                                return new J(C, this);
+                                return new J(T, this);
                             break;
                         case u.Boolean:
                             if (
                                 null !==
-                                (C =
+                                (T =
                                     null != (l = null == (s = this._runtimeInstance) ? void 0 : s.boolean(e[t]))
                                         ? l
                                         : null)
                             )
-                                return new Q(C, this);
+                                return new Q(T, this);
                             break;
                         case u.Color:
                             if (
                                 null !==
-                                (C =
-                                    null != (f = null == (c = this._runtimeInstance) ? void 0 : c.color(e[t]))
-                                        ? f
+                                (T =
+                                    null != (d = null == (c = this._runtimeInstance) ? void 0 : c.color(e[t]))
+                                        ? d
                                         : null)
                             )
-                                return new en(C, this);
+                                return new en(T, this);
                             break;
                         case u.Trigger:
                             if (
                                 null !==
-                                (C =
-                                    null != (p = null == (d = this._runtimeInstance) ? void 0 : d.trigger(e[t]))
+                                (T =
+                                    null != (p = null == (f = this._runtimeInstance) ? void 0 : f.trigger(e[t]))
                                         ? p
                                         : null)
                             )
-                                return new ee(C, this);
+                                return new ee(T, this);
                             break;
                         case u.Enum:
                             if (
                                 null !==
-                                (C =
+                                (T =
                                     null != (m = null == (h = this._runtimeInstance) ? void 0 : h.enum(e[t]))
                                         ? m
                                         : null)
                             )
-                                return new et(C, this);
+                                return new et(T, this);
                             break;
                         case u.List:
                             if (
                                 null !==
-                                (C =
-                                    null != (g = null == (v = this._runtimeInstance) ? void 0 : v.list(e[t]))
-                                        ? g
+                                (T =
+                                    null != (y = null == (g = this._runtimeInstance) ? void 0 : g.list(e[t]))
+                                        ? y
                                         : null)
                             )
-                                return new er(C, this);
+                                return new er(T, this);
                             break;
                         case u.Image:
                             if (
                                 null !==
-                                (C =
-                                    null != (b = null == (y = this._runtimeInstance) ? void 0 : y.image(e[t]))
+                                (T =
+                                    null != (b = null == (v = this._runtimeInstance) ? void 0 : v.image(e[t]))
                                         ? b
                                         : null)
                             )
-                                return new ei(C, this);
+                                return new ei(T, this);
                             break;
                         case u.Font:
                             if (
                                 null !==
-                                (C =
+                                (T =
                                     null != (_ = null == (w = this._runtimeInstance) ? void 0 : w.font(e[t]))
                                         ? _
                                         : null)
                             )
-                                return new eo(C, this);
+                                return new ea(T, this);
                             break;
                         case u.Artboard:
                             if (
                                 null !==
-                                (C =
-                                    null != (E = null == (S = this._runtimeInstance) ? void 0 : S.artboard(e[t]))
-                                        ? E
+                                (T =
+                                    null != (x = null == (E = this._runtimeInstance) ? void 0 : E.artboard(e[t]))
+                                        ? x
                                         : null)
                             )
-                                return new ea(C, this);
+                                return new eo(T, this);
                     }
                     return null;
                 }),
@@ -9044,7 +9045,7 @@ e.exports = (() => {
                             (null == (e = this._runtimeInstance)
                                 ? void 0
                                 : e.getProperties().map(function (e) {
-                                      return v({}, e);
+                                      return g({}, e);
                                   })) || []
                         );
                     },
@@ -9310,7 +9311,7 @@ e.exports = (() => {
                 (t.prototype.instanceAt = function (e) {
                     var t = this._viewModelInstanceValue.instanceAt(e);
                     if (null != t) {
-                        var r = new Y(t, this._parentViewModel);
+                        var r = new q(t, this._parentViewModel);
                         return ((0, p.createFinalization)(r, t), r);
                     }
                     return null;
@@ -9384,7 +9385,7 @@ e.exports = (() => {
                 t
             );
         })(X)),
-        (eo = (function (e) {
+        (ea = (function (e) {
             function t(t, r) {
                 return e.call(this, t, r) || this;
             }
@@ -9405,7 +9406,7 @@ e.exports = (() => {
                 t
             );
         })(X)),
-        (ea = (function (e) {
+        (eo = (function (e) {
             function t(t, r) {
                 return e.call(this, t, r) || this;
             }
@@ -9434,9 +9435,9 @@ e.exports = (() => {
             );
         })(X)),
         (es = function (e) {
-            return g(void 0, void 0, void 0, function () {
+            return y(void 0, void 0, void 0, function () {
                 var t;
-                return y(this, function (r) {
+                return v(this, function (r) {
                     switch (r.label) {
                         case 0:
                             return [4, fetch(new Request(e))];
@@ -9453,17 +9454,17 @@ e.exports = (() => {
         (el = function (e) {
             return "string" == typeof e ? [e] : e instanceof Array ? e : [];
         }),
-        (eu = { EventManager: D, TaskQueueManager: F }),
+        (eu = { EventManager: N, TaskQueueManager: L }),
         (ec = function (e) {
-            return g(void 0, void 0, void 0, function () {
+            return y(void 0, void 0, void 0, function () {
                 var t, r;
-                return y(this, function (n) {
+                return v(this, function (n) {
                     switch (n.label) {
                         case 0:
                             return [
                                 4,
                                 new Promise(function (t) {
-                                    return f.RuntimeLoader.getInstance(function (r) {
+                                    return d.RuntimeLoader.getInstance(function (r) {
                                         r.decodeAudio(e, t);
                                     });
                                 }),
@@ -9479,16 +9480,16 @@ e.exports = (() => {
                 });
             });
         }),
-        (ef = function (e) {
-            return g(void 0, void 0, void 0, function () {
+        (ed = function (e) {
+            return y(void 0, void 0, void 0, function () {
                 var t, r;
-                return y(this, function (n) {
+                return v(this, function (n) {
                     switch (n.label) {
                         case 0:
                             return [
                                 4,
                                 new Promise(function (t) {
-                                    return f.RuntimeLoader.getInstance(function (r) {
+                                    return d.RuntimeLoader.getInstance(function (r) {
                                         r.decodeImage(e, t);
                                     });
                                 }),
@@ -9504,16 +9505,16 @@ e.exports = (() => {
                 });
             });
         }),
-        (ed = function (e) {
-            return g(void 0, void 0, void 0, function () {
+        (ef = function (e) {
+            return y(void 0, void 0, void 0, function () {
                 var t, r;
-                return y(this, function (n) {
+                return v(this, function (n) {
                     switch (n.label) {
                         case 0:
                             return [
                                 4,
                                 new Promise(function (t) {
-                                    return f.RuntimeLoader.getInstance(function (r) {
+                                    return d.RuntimeLoader.getInstance(function (r) {
                                         r.decodeFont(e, t);
                                     });
                                 }),
@@ -9529,6 +9530,6 @@ e.exports = (() => {
                 });
             });
         }),
-        ev
+        eg
     );
 })();

@@ -7,16 +7,16 @@ r.d(
         H: function () {
             let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                 { isReadOnly: t } = e,
-                [r, o] = (0, n.P)(e.isSelected, e.defaultSelected || !1, e.onChange),
-                [a] = (0, i.useState)(r);
+                [r, a] = (0, n.P)(e.isSelected, e.defaultSelected || !1, e.onChange),
+                [o] = (0, i.useState)(r);
             return {
                 isSelected: r,
-                defaultSelected: e.defaultSelected ?? a,
+                defaultSelected: e.defaultSelected ?? o,
                 setSelected: function (e) {
-                    t || o(e);
+                    t || a(e);
                 },
                 toggle: function () {
-                    t || o(!r);
+                    t || a(!r);
                 },
             };
         },

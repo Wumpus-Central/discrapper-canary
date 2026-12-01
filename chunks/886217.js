@@ -1,12 +1,12 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(167385),
-    a = RegExp(
+    i = RegExp(
         "([0-9]{4})\\-([0-9]{1,2})\\-([0-9]{1,2})(?:T([0-9]{1,2}):([0-9]{1,2})(?::([0-9]{1,2})(?:\\.(\\d{1,4}))?)?(Z|([+-]\\d{2}):?(\\d{2})?)?)?(?=\\W|$)",
         "i",
     );
-class i extends n.AbstractParserWithWordBoundaryChecking {
+class a extends n.AbstractParserWithWordBoundaryChecking {
     innerPattern() {
-        return a;
+        return i;
     }
     innerExtract(e, t) {
         let r = e.createParsingComponents({ year: parseInt(t[1]), month: parseInt(t[2]), day: parseInt(t[3]) });
@@ -29,4 +29,4 @@ class i extends n.AbstractParserWithWordBoundaryChecking {
         return r.addTag("parser/ISOFormatParser");
     }
 }
-t.default = i;
+t.default = a;

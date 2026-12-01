@@ -28,13 +28,13 @@ r.d(
         o3: function (e, t, r) {
             if (t.parentKey === r.parentKey) return t.index - r.index;
             let n = [...i(e, t), t],
-                o = [...i(e, r), r],
-                a = n.slice(0, o.length).findIndex((e, t) => e !== o[t]);
-            return -1 !== a
-                ? ((t = n[a]), (r = o[a]), t.index - r.index)
+                a = [...i(e, r), r],
+                o = n.slice(0, a.length).findIndex((e, t) => e !== a[t]);
+            return -1 !== o
+                ? ((t = n[o]), (r = a[o]), t.index - r.index)
                 : n.findIndex((e) => e === r) >= 0
                   ? 1
-                  : (o.findIndex((e) => e === t), -1);
+                  : (a.findIndex((e) => e === t), -1);
         },
         ue: function (e) {
             return n(e, 0);

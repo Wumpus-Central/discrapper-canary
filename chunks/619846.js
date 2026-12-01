@@ -1,42 +1,42 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(167385),
-    a = r(115004),
-    i = r(767130);
-class s extends n.AbstractParserWithWordBoundaryChecking {
+    i = r(115004),
+    a = r(767130);
+class o extends n.AbstractParserWithWordBoundaryChecking {
     innerPattern(e) {
         return /(gisteren|morgen|van)(ochtend|middag|namiddag|avond|nacht)(?=\W|$)/i;
     }
     innerExtract(e, t) {
         let r = t[1].toLowerCase(),
             n = t[2].toLowerCase(),
-            s = e.createParsingComponents(),
-            o = e.refDate;
+            o = e.createParsingComponents(),
+            s = e.refDate;
         switch (r) {
             case "gisteren":
-                let u = new Date(o.getTime());
-                (u.setDate(u.getDate() - 1), (0, i.assignSimilarDate)(s, u));
+                let l = new Date(s.getTime());
+                (l.setDate(l.getDate() - 1), (0, a.assignSimilarDate)(o, l));
                 break;
             case "van":
-                (0, i.assignSimilarDate)(s, o);
+                (0, a.assignSimilarDate)(o, s);
                 break;
             case "morgen":
-                let l = new Date(o.getTime());
-                (l.setDate(l.getDate() + 1), (0, i.assignSimilarDate)(s, l), (0, i.implySimilarTime)(s, l));
+                let u = new Date(s.getTime());
+                (u.setDate(u.getDate() + 1), (0, a.assignSimilarDate)(o, u), (0, a.implySimilarTime)(o, u));
         }
         switch (n) {
             case "ochtend":
-                (s.imply("meridiem", a.Meridiem.AM), s.imply("hour", 6));
+                (o.imply("meridiem", i.Meridiem.AM), o.imply("hour", 6));
                 break;
             case "middag":
-                (s.imply("meridiem", a.Meridiem.AM), s.imply("hour", 12));
+                (o.imply("meridiem", i.Meridiem.AM), o.imply("hour", 12));
                 break;
             case "namiddag":
-                (s.imply("meridiem", a.Meridiem.PM), s.imply("hour", 15));
+                (o.imply("meridiem", i.Meridiem.PM), o.imply("hour", 15));
                 break;
             case "avond":
-                (s.imply("meridiem", a.Meridiem.PM), s.imply("hour", 20));
+                (o.imply("meridiem", i.Meridiem.PM), o.imply("hour", 20));
         }
-        return s;
+        return o;
     }
 }
-t.default = s;
+t.default = o;

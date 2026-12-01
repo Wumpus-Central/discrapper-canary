@@ -13,12 +13,12 @@ r.d(
                 let r = null != e ? (0, n.au)(this.ref, e) : null;
                 if (!r) return null;
                 let i = t.getBoundingClientRect(),
-                    o = r.getBoundingClientRect();
+                    a = r.getBoundingClientRect();
                 return {
-                    x: o.left - i.left - t.clientLeft + t.scrollLeft,
-                    y: o.top - i.top - t.clientTop + t.scrollTop,
-                    width: o.width,
-                    height: o.height,
+                    x: a.left - i.left - t.clientLeft + t.scrollLeft,
+                    y: a.top - i.top - t.clientTop + t.scrollTop,
+                    width: a.width,
+                    height: a.height,
                 };
             }
             getContentSize() {

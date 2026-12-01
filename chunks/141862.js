@@ -8,50 +8,50 @@ var i = n(582128),
     u = n(316884),
     d = n(652215),
     m = n(307731),
-    f = n(698279);
-function E(e) {
-    let { intention: t, containerWidth: n, rowSize: i, isBurstReaction: E, analyticsObject: I } = e,
-        h = r.A.getChannel(a.Ay.getChannelId()),
-        g = h?.getGuildId(),
+    E = n(698279);
+function f(e) {
+    let { intention: t, containerWidth: n, rowSize: i, isBurstReaction: f, analyticsObject: I } = e,
+        g = r.A.getChannel(a.Ay.getChannelId()),
+        h = g?.getGuildId(),
         A =
             t === m.EmojiIntention.REACTION
                 ? l.Ay.emojiReactionFrecencyWithoutFetchingLatest.frequently.slice()
                 : l.Ay.emojiFrecencyWithoutFetchingLatest.frequently.slice(),
-        p = null != h ? l.Ay.getDisambiguatedEmojiContext(h.getGuildId()).favoriteEmojisWithoutFetchingLatest : [],
-        _ =
+        p = null != g ? l.Ay.getDisambiguatedEmojiContext(g.getGuildId()).favoriteEmojisWithoutFetchingLatest : [],
+        N =
             t === m.EmojiIntention.REACTION
                 ? l.Ay.emojiReactionFrecencyWithoutFetchingLatest.numFrequentlyItems
                 : l.Ay.emojiFrecencyWithoutFetchingLatest.numFrequentlyItems,
-        N = A.slice(0, _),
-        C = null != g ? l.Ay.getGuildEmoji(g) : [],
-        y = l.Ay.getDisambiguatedEmojiContext(h?.getGuildId()).getCustomEmoji(),
-        { topEmojis: x, newlyAddedEmojis: j } = (0, u.b)({ guildId: h?.getGuildId(), pickerIntention: t }),
-        { visibleTopEmojis: O, visibleNewlyAddedEmojis: S } = (0, c.W)({
-            topEmojis: x,
-            newlyAddedEmojis: j,
+        _ = A.slice(0, N),
+        C = null != h ? l.Ay.getGuildEmoji(h) : [],
+        j = l.Ay.getDisambiguatedEmojiContext(g?.getGuildId()).getCustomEmoji(),
+        { topEmojis: y, newlyAddedEmojis: x } = (0, u.b)({ guildId: g?.getGuildId(), pickerIntention: t }),
+        { visibleTopEmojis: S, visibleNewlyAddedEmojis: O } = (0, c.W)({
+            topEmojis: y,
+            newlyAddedEmojis: x,
             rowSize: i,
         });
     s.Ay.trackWithMetadata(
         t === m.EmojiIntention.REACTION ? d.HAw.REACTION_PICKER_OPENED : d.HAw.EXPRESSION_PICKER_OPENED,
         {
             width: n,
-            tab: f.kx.EMOJI,
+            tab: E.kx.EMOJI,
             badged: !1,
             num_expressions_favorites: p.length,
             num_animated_expressions_favorites: p.filter((e) => e?.animated).length,
             num_custom_expressions_favorites: p.filter(o.Ay.isCustomEmoji).length,
             num_standard_expressions_favorites: p.filter((e) => null == e.id).length,
-            num_expressions_frecent: N.length,
-            num_animated_expressions_frecent: N.filter((e) => e?.animated).length,
-            num_custom_expressions_frecent: N.filter(o.Ay.isCustomEmoji).length,
-            num_standard_expressions_frecent: N.filter((e) => null == e.id).length,
+            num_expressions_frecent: _.length,
+            num_animated_expressions_frecent: _.filter((e) => e?.animated).length,
+            num_custom_expressions_frecent: _.filter(o.Ay.isCustomEmoji).length,
+            num_standard_expressions_frecent: _.filter((e) => null == e.id).length,
             num_current_guild_expressions: C.length,
-            num_custom_expressions_total: y.size,
-            num_expressions_top_server: O.length,
-            num_animated_expressions_top_server: O.filter((e) => e.animated).length,
-            num_expressions_newly_added: S.length,
-            num_animated_expressions_newly_added: S.filter((e) => e.animated).length,
-            ...(t === m.EmojiIntention.REACTION && { is_burst: E }),
+            num_custom_expressions_total: j.size,
+            num_expressions_top_server: S.length,
+            num_animated_expressions_top_server: S.filter((e) => e.animated).length,
+            num_expressions_newly_added: O.length,
+            num_animated_expressions_newly_added: O.filter((e) => e.animated).length,
+            ...(t === m.EmojiIntention.REACTION && { is_burst: f }),
             ...(null != I && { location_object: I }),
         },
     );
@@ -60,11 +60,11 @@ n.d(
     t,
     {},
     {
-        A: E,
+        A: f,
         y: function (e) {
             let t = i.useRef(e);
             i.useEffect(() => {
-                t.current.intention === m.EmojiIntention.REACTION && E(t.current);
+                t.current.intention === m.EmojiIntention.REACTION && f(t.current);
             }, []);
         },
     },

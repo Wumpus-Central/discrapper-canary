@@ -19,8 +19,8 @@ e.exports = function () {
     var i = Object.getOwnPropertySymbols(e);
     if (1 !== i.length || i[0] !== t || !Object.prototype.propertyIsEnumerable.call(e, t)) return !1;
     if ("function" == typeof Object.getOwnPropertyDescriptor) {
-        var o = Object.getOwnPropertyDescriptor(e, t);
-        if (42 !== o.value || !0 !== o.enumerable) return !1;
+        var a = Object.getOwnPropertyDescriptor(e, t);
+        if (42 !== a.value || !0 !== a.enumerable) return !1;
     }
     return !0;
 };

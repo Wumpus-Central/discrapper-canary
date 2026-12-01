@@ -1,7 +1,7 @@
 var n = r(404312),
     i = Object.prototype.hasOwnProperty,
-    o = Array.isArray,
-    a = (function () {
+    a = Array.isArray,
+    o = (function () {
         for (var e = [], t = 0; t < 256; ++t) e.push("%" + ((t < 16 ? "0" : "") + t.toString(16)).toUpperCase());
         return e;
     })(),
@@ -9,7 +9,7 @@ var n = r(404312),
         for (; e.length > 1;) {
             var t = e.pop(),
                 r = t.obj[t.prop];
-            if (o(r)) {
+            if (a(r)) {
                 for (var n = [], i = 0; i < r.length; ++i) void 0 !== r[i] && n.push(r[i]);
                 t.obj[t.prop] = n;
             }
@@ -32,10 +32,10 @@ e.exports = {
     },
     compact: function (e) {
         for (var t = [{ obj: { o: e }, prop: "o" }], r = [], n = 0; n < t.length; ++n)
-            for (var i = t[n], o = i.obj[i.prop], a = Object.keys(o), l = 0; l < a.length; ++l) {
-                var u = a[l],
-                    c = o[u];
-                "object" == typeof c && null !== c && -1 === r.indexOf(c) && (t.push({ obj: o, prop: u }), r.push(c));
+            for (var i = t[n], a = i.obj[i.prop], o = Object.keys(a), l = 0; l < o.length; ++l) {
+                var u = o[l],
+                    c = a[u];
+                "object" == typeof c && null !== c && -1 === r.indexOf(c) && (t.push({ obj: a, prop: u }), r.push(c));
             }
         return (s(t), e);
     },
@@ -48,7 +48,7 @@ e.exports = {
             return n;
         }
     },
-    encode: function (e, t, r, i, o) {
+    encode: function (e, t, r, i, a) {
         if (0 === e.length) return e;
         var s = e;
         if (
@@ -59,8 +59,8 @@ e.exports = {
                 return "%26%23" + parseInt(e.slice(2), 16) + "%3B";
             });
         for (var l = "", u = 0; u < s.length; u += 1024) {
-            for (var c = s.length >= 1024 ? s.slice(u, u + 1024) : s, f = [], d = 0; d < c.length; ++d) {
-                var p = c.charCodeAt(d);
+            for (var c = s.length >= 1024 ? s.slice(u, u + 1024) : s, d = [], f = 0; f < c.length; ++f) {
+                var p = c.charCodeAt(f);
                 if (
                     45 === p ||
                     46 === p ||
@@ -69,29 +69,29 @@ e.exports = {
                     (p >= 48 && p <= 57) ||
                     (p >= 65 && p <= 90) ||
                     (p >= 97 && p <= 122) ||
-                    (o === n.RFC1738 && (40 === p || 41 === p))
+                    (a === n.RFC1738 && (40 === p || 41 === p))
                 ) {
-                    f[f.length] = c.charAt(d);
+                    d[d.length] = c.charAt(f);
                     continue;
                 }
                 if (p < 128) {
-                    f[f.length] = a[p];
+                    d[d.length] = o[p];
                     continue;
                 }
                 if (p < 2048) {
-                    f[f.length] = a[192 | (p >> 6)] + a[128 | (63 & p)];
+                    d[d.length] = o[192 | (p >> 6)] + o[128 | (63 & p)];
                     continue;
                 }
                 if (p < 55296 || p >= 57344) {
-                    f[f.length] = a[224 | (p >> 12)] + a[128 | ((p >> 6) & 63)] + a[128 | (63 & p)];
+                    d[d.length] = o[224 | (p >> 12)] + o[128 | ((p >> 6) & 63)] + o[128 | (63 & p)];
                     continue;
                 }
-                ((d += 1),
-                    (p = 65536 + (((1023 & p) << 10) | (1023 & c.charCodeAt(d)))),
-                    (f[f.length] =
-                        a[240 | (p >> 18)] + a[128 | ((p >> 12) & 63)] + a[128 | ((p >> 6) & 63)] + a[128 | (63 & p)]));
+                ((f += 1),
+                    (p = 65536 + (((1023 & p) << 10) | (1023 & c.charCodeAt(f)))),
+                    (d[d.length] =
+                        o[240 | (p >> 18)] + o[128 | ((p >> 12) & 63)] + o[128 | ((p >> 6) & 63)] + o[128 | (63 & p)]));
             }
-            l += f.join("");
+            l += d.join("");
         }
         return l;
     },
@@ -102,7 +102,7 @@ e.exports = {
         return "[object RegExp]" === Object.prototype.toString.call(e);
     },
     maybeMap: function (e, t) {
-        if (o(e)) {
+        if (a(e)) {
             for (var r = [], n = 0; n < e.length; n += 1) r.push(t(e[n]));
             return r;
         }
@@ -111,7 +111,7 @@ e.exports = {
     merge: function e(t, r, n) {
         if (!r) return t;
         if ("object" != typeof r && "function" != typeof r) {
-            if (o(t)) t.push(r);
+            if (a(t)) t.push(r);
             else {
                 if (!t || "object" != typeof t) return [t, r];
                 ((n && (n.plainObjects || n.allowPrototypes)) || !i.call(Object.prototype, r)) && (t[r] = !0);
@@ -119,18 +119,18 @@ e.exports = {
             return t;
         }
         if (!t || "object" != typeof t) return [t].concat(r);
-        var a = t;
-        return (o(t) && !o(r) && (a = l(t, n)), o(t) && o(r))
-            ? (r.forEach(function (r, o) {
-                  if (i.call(t, o)) {
-                      var a = t[o];
-                      a && "object" == typeof a && r && "object" == typeof r ? (t[o] = e(a, r, n)) : t.push(r);
-                  } else t[o] = r;
+        var o = t;
+        return (a(t) && !a(r) && (o = l(t, n)), a(t) && a(r))
+            ? (r.forEach(function (r, a) {
+                  if (i.call(t, a)) {
+                      var o = t[a];
+                      o && "object" == typeof o && r && "object" == typeof r ? (t[a] = e(o, r, n)) : t.push(r);
+                  } else t[a] = r;
               }),
               t)
-            : Object.keys(r).reduce(function (t, o) {
-                  var a = r[o];
-                  return (i.call(t, o) ? (t[o] = e(t[o], a, n)) : (t[o] = a), t);
-              }, a);
+            : Object.keys(r).reduce(function (t, a) {
+                  var o = r[a];
+                  return (i.call(t, a) ? (t[a] = e(t[a], o, n)) : (t[a] = o), t);
+              }, o);
     },
 };

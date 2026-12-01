@@ -16,13 +16,13 @@
         if (/voor Christus/i.test(e)) return -parseInt((e = e.replace(/voor Christus/i, "")));
         if (/na Christus/i.test(e)) return parseInt((e = e.replace(/na Christus/i, "")));
         let t = parseInt(e);
-        return (0, a.findMostLikelyADYear)(t);
+        return (0, i.findMostLikelyADYear)(t);
     }),
     (t.parseDuration = function (e) {
         let r = {},
             n = e,
-            a = s.exec(n);
-        for (; a;)
+            i = o.exec(n);
+        for (; i;)
             ((function (e, r) {
                 let n = (function (e) {
                     let r = e.toLowerCase();
@@ -35,13 +35,13 @@
                             : parseFloat(r.replace(",", "."));
                 })(r[1]);
                 e[t.TIME_UNIT_DICTIONARY[r[2].toLowerCase()]] = n;
-            })(r, a),
-                (n = n.substring(a[0].length)),
-                (a = s.exec(n)));
+            })(r, i),
+                (n = n.substring(i[0].length)),
+                (i = o.exec(n)));
         return r;
     }));
 let n = r(798401),
-    a = r(574253);
+    i = r(574253);
 ((t.WEEKDAY_DICTIONARY = {
     zondag: 0,
     zon: 0,
@@ -193,6 +193,6 @@ let n = r(798401),
     (t.nj = `(?:${(0, n.matchAnyPattern)(t.Vr)}|[0-9]+|[0-9]+[\\.,][0-9]+|halve?|half|paar)`),
     (t.ORDINAL_NUMBER_PATTERN = `(?:${(0, n.matchAnyPattern)(t.Cg)}|[0-9]{1,2}(?:ste|de)?)`),
     (t.YEAR_PATTERN = "(?:[1-9][0-9]{0,3}\\s*(?:voor Christus|na Christus)|[1-2][0-9]{3}|[5-9][0-9])"));
-let i = `(${t.nj})\\s{0,5}(${(0, n.matchAnyPattern)(t.TIME_UNIT_DICTIONARY)})\\s{0,5}`,
-    s = RegExp(i, "i");
-t.TIME_UNITS_PATTERN = (0, n.repeatedTimeunitPattern)("(?:(?:binnen|in)\\s*)?", i);
+let a = `(${t.nj})\\s{0,5}(${(0, n.matchAnyPattern)(t.TIME_UNIT_DICTIONARY)})\\s{0,5}`,
+    o = RegExp(a, "i");
+t.TIME_UNITS_PATTERN = (0, n.repeatedTimeunitPattern)("(?:(?:binnen|in)\\s*)?", a);

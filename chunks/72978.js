@@ -7,9 +7,9 @@
             e.length < r || t.length < r)
         )
             return 0;
-        for (var i = new Map(), o = 0; o < e.length - (r - 1); o++) {
-            var a = e.substr(o, r);
-            i.set(a, i.has(a) ? i.get(a) + 1 : 1);
+        for (var i = new Map(), a = 0; a < e.length - (r - 1); a++) {
+            var o = e.substr(a, r);
+            i.set(o, i.has(o) ? i.get(o) + 1 : 1);
         }
         for (var s = 0, l = 0; l < t.length - (r - 1); l++) {
             var u = t.substr(l, r),

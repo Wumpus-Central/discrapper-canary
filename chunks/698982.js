@@ -7,10 +7,10 @@ function n(e) {
 function i(e, t, r, n, i) {
     ((this.id = e), (this.useOrdinal = t), (this.offset = r), (this.options = n), (this.pluralFn = i));
 }
-function o(e, t, r, n) {
+function a(e, t, r, n) {
     ((this.id = e), (this.offset = t), (this.numberFormat = r), (this.string = n));
 }
-function a(e, t) {
+function o(e, t) {
     ((this.id = e), (this.options = t));
 }
 ((t.default = r),
@@ -29,44 +29,44 @@ function a(e, t) {
             r,
             n,
             i = e.elements,
-            o = [];
+            a = [];
         for (t = 0, r = i.length; t < r; t += 1)
             switch ((n = i[t]).type) {
                 case "messageTextElement":
-                    o.push(this.compileMessageText(n));
+                    a.push(this.compileMessageText(n));
                     break;
                 case "argumentElement":
-                    o.push(this.compileArgument(n));
+                    a.push(this.compileArgument(n));
                     break;
                 default:
                     throw Error("Message element does not have a valid type");
             }
-        return o;
+        return a;
     }),
     (r.prototype.compileMessageText = function (e) {
         return this.currentPlural && /(^|[^\\])#/g.test(e.value)
             ? (this.pluralNumberFormat || (this.pluralNumberFormat = new Intl.NumberFormat(this.locales)),
-              new o(this.currentPlural.id, this.currentPlural.format.offset, this.pluralNumberFormat, e.value))
+              new a(this.currentPlural.id, this.currentPlural.format.offset, this.pluralNumberFormat, e.value))
             : e.value.replace(/\\#/g, "#");
     }),
     (r.prototype.compileArgument = function (e) {
         var t = e.format;
         if (!t) return new n(e.id);
         var r,
-            o = this.formats,
+            a = this.formats,
             s = this.locales,
             l = this.pluralFn;
         switch (t.type) {
             case "numberFormat":
-                return ((r = o.number[t.style]), { id: e.id, format: new Intl.NumberFormat(s, r).format });
+                return ((r = a.number[t.style]), { id: e.id, format: new Intl.NumberFormat(s, r).format });
             case "dateFormat":
-                return ((r = o.date[t.style]), { id: e.id, format: new Intl.DateTimeFormat(s, r).format });
+                return ((r = a.date[t.style]), { id: e.id, format: new Intl.DateTimeFormat(s, r).format });
             case "timeFormat":
-                return ((r = o.time[t.style]), { id: e.id, format: new Intl.DateTimeFormat(s, r).format });
+                return ((r = a.time[t.style]), { id: e.id, format: new Intl.DateTimeFormat(s, r).format });
             case "pluralFormat":
                 return ((r = this.compileOptions(e)), new i(e.id, t.ordinal, t.offset, r, l));
             case "selectFormat":
-                return ((r = this.compileOptions(e)), new a(e.id, r));
+                return ((r = this.compileOptions(e)), new o(e.id, r));
             default:
                 throw Error("Message element does not have a valid format type");
         }
@@ -76,18 +76,18 @@ function a(e, t) {
             r,
             n,
             i = e.format,
-            o = i.options,
-            a = {};
+            a = i.options,
+            o = {};
         for (
             this.pluralStack.push(this.currentPlural),
                 this.currentPlural = "pluralFormat" === i.type ? e : null,
                 t = 0,
-                r = o.length;
+                r = a.length;
             t < r;
             t += 1
         )
-            a[(n = o[t]).selector] = this.compileMessage(n.value);
-        return ((this.currentPlural = this.pluralStack.pop()), a);
+            o[(n = a[t]).selector] = this.compileMessage(n.value);
+        return ((this.currentPlural = this.pluralStack.pop()), o);
     }),
     (n.prototype.format = function (e) {
         return e ? ("string" == typeof e ? e : String(e)) : "";
@@ -96,11 +96,11 @@ function a(e, t) {
         var t = this.options;
         return t["=" + e] || t[this.pluralFn(e - this.offset, this.useOrdinal)] || t.other;
     }),
-    (o.prototype.format = function (e) {
+    (a.prototype.format = function (e) {
         var t = this.numberFormat.format(e - this.offset);
         return this.string.replace(/(^|[^\\])#/g, "$1" + t).replace(/\\#/g, "#");
     }),
-    (a.prototype.getOption = function (e) {
+    (o.prototype.getOption = function (e) {
         var t = this.options;
         return t[e] || t.other;
     }));

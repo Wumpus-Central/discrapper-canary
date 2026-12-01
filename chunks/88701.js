@@ -1,7 +1,7 @@
 let n = r(177335),
     i = r(601861),
-    o = r(800670),
-    a = r(569671),
+    a = r(800670),
+    o = r(569671),
     s = r(596641),
     l = r(738018);
 e.exports = (e, t, r, u) => {
@@ -17,9 +17,9 @@ e.exports = (e, t, r, u) => {
         case "!=":
             return i(e, r, u);
         case ">":
-            return o(e, r, u);
-        case ">=":
             return a(e, r, u);
+        case ">=":
+            return o(e, r, u);
         case "<":
             return s(e, r, u);
         case "<=":

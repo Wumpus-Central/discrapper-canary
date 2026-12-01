@@ -1,7 +1,7 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(88559),
-    a = r(628403);
-class i extends n.MergingRefiner {
+    i = r(628403);
+class a extends n.MergingRefiner {
     shouldMergeResults(e, t, r) {
         return !t.end && !r.end && null != e.match(this.patternBetween());
     }
@@ -19,20 +19,20 @@ class i extends n.MergingRefiner {
         ) {
             let e = t.start.date(),
                 n = r.start.date();
-            r.start.isOnlyWeekdayComponent() && (0, a.addDuration)(n, { day: 7 }) > e
-                ? ((n = (0, a.addDuration)(n, { day: 7 })),
+            r.start.isOnlyWeekdayComponent() && (0, i.addDuration)(n, { day: 7 }) > e
+                ? ((n = (0, i.addDuration)(n, { day: 7 })),
                   r.start.imply("day", n.getDate()),
                   r.start.imply("month", n.getMonth() + 1),
                   r.start.imply("year", n.getFullYear()))
-                : t.start.isOnlyWeekdayComponent() && (0, a.addDuration)(e, { day: -7 }) < n
-                  ? ((e = (0, a.addDuration)(e, { day: -7 })),
+                : t.start.isOnlyWeekdayComponent() && (0, i.addDuration)(e, { day: -7 }) < n
+                  ? ((e = (0, i.addDuration)(e, { day: -7 })),
                     t.start.imply("day", e.getDate()),
                     t.start.imply("month", e.getMonth() + 1),
                     t.start.imply("year", e.getFullYear()))
-                  : r.start.isDateWithUnknownYear() && (0, a.addDuration)(n, { year: 1 }) > e
-                    ? ((n = (0, a.addDuration)(n, { year: 1 })), r.start.imply("year", n.getFullYear()))
-                    : t.start.isDateWithUnknownYear() && (0, a.addDuration)(e, { year: -1 }) < n
-                      ? ((e = (0, a.addDuration)(e, { year: -1 })), t.start.imply("year", e.getFullYear()))
+                  : r.start.isDateWithUnknownYear() && (0, i.addDuration)(n, { year: 1 }) > e
+                    ? ((n = (0, i.addDuration)(n, { year: 1 })), r.start.imply("year", n.getFullYear()))
+                    : t.start.isDateWithUnknownYear() && (0, i.addDuration)(e, { year: -1 }) < n
+                      ? ((e = (0, i.addDuration)(e, { year: -1 })), t.start.imply("year", e.getFullYear()))
                       : ([r, t] = [t, r]);
         }
         let n = t.clone();
@@ -45,4 +45,4 @@ class i extends n.MergingRefiner {
         );
     }
 }
-t.default = i;
+t.default = a;

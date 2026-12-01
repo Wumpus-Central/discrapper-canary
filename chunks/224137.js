@@ -1,21 +1,21 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(793277),
-    a = r(115835),
-    i = r(167385),
-    s = r(628403),
-    o = RegExp("(" + n.TIME_UNITS_PATTERN + ")(?:geleden|voor|eerder)(?=(?:\\W|$))", "i"),
-    u = RegExp("(" + n.TIME_UNITS_PATTERN + ")geleden(?=(?:\\W|$))", "i");
-class l extends i.AbstractParserWithWordBoundaryChecking {
+    i = r(115835),
+    a = r(167385),
+    o = r(628403),
+    s = RegExp("(" + n.TIME_UNITS_PATTERN + ")(?:geleden|voor|eerder)(?=(?:\\W|$))", "i"),
+    l = RegExp("(" + n.TIME_UNITS_PATTERN + ")geleden(?=(?:\\W|$))", "i");
+class u extends a.AbstractParserWithWordBoundaryChecking {
     constructor(e) {
         (super(), (this.strictMode = e));
     }
     innerPattern() {
-        return this.strictMode ? u : o;
+        return this.strictMode ? l : s;
     }
     innerExtract(e, t) {
         let r = (0, n.parseDuration)(t[1]),
-            i = (0, s.reverseDuration)(r);
-        return a.ParsingComponents.createRelativeFromReference(e.reference, i);
+            a = (0, o.reverseDuration)(r);
+        return i.ParsingComponents.createRelativeFromReference(e.reference, a);
     }
 }
-t.default = l;
+t.default = u;

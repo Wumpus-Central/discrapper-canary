@@ -3,22 +3,22 @@ function r(e) {
         var t = e.which || e.keyCode || e.charCode;
         t && (e = t);
     }
-    if ("number" == typeof e) return a[e];
+    if ("number" == typeof e) return o[e];
     var r = String(e),
-        o = n[r.toLowerCase()];
-    if (o) return o;
-    var o = i[r.toLowerCase()];
-    return o || (1 === r.length ? r.charCodeAt(0) : void 0);
+        a = n[r.toLowerCase()];
+    if (a) return a;
+    var a = i[r.toLowerCase()];
+    return a || (1 === r.length ? r.charCodeAt(0) : void 0);
 }
 r.isEventKey = function (e, t) {
     if (e && "object" == typeof e) {
         var r = e.which || e.keyCode || e.charCode;
         if (null == r) return !1;
         if ("string" == typeof t) {
-            var o = n[t.toLowerCase()];
-            if (o) return o === r;
-            var o = i[t.toLowerCase()];
-            if (o) return o === r;
+            var a = n[t.toLowerCase()];
+            if (a) return a === r;
+            var a = i[t.toLowerCase()];
+            if (a) return a === r;
         } else if ("number" == typeof t) return t === r;
         return !1;
     }
@@ -93,10 +93,10 @@ var n =
         del: 46,
         cmd: 91,
     });
-for (o = 97; o < 123; o++) n[String.fromCharCode(o)] = o - 32;
-for (var o = 48; o < 58; o++) n[o - 48] = o;
-for (o = 1; o < 13; o++) n["f" + o] = o + 111;
-for (o = 0; o < 10; o++) n["numpad " + o] = o + 96;
-var a = (t.names = t.title = {});
-for (o in n) a[n[o]] = o;
+for (a = 97; a < 123; a++) n[String.fromCharCode(a)] = a - 32;
+for (var a = 48; a < 58; a++) n[a - 48] = a;
+for (a = 1; a < 13; a++) n["f" + a] = a + 111;
+for (a = 0; a < 10; a++) n["numpad " + a] = a + 96;
+var o = (t.names = t.title = {});
+for (a in n) o[n[a]] = a;
 for (var s in i) n[s] = i[s];

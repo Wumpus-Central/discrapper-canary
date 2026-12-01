@@ -3,16 +3,16 @@ var a = n(855986),
     i = n(927813),
     r = n(664947),
     l = n(73153),
-    A = n(951217),
-    u = n(653868),
+    u = n(951217),
+    A = n(653868),
     o = n(652215);
 let s = [],
     d = new Map(),
     c = null;
 function I(e) {
     return {
-        organization: (0, A.p)(e.game_organization),
-        application: (0, u.Xw)(e.application),
+        organization: (0, u.p)(e.game_organization),
+        application: (0, A.Xw)(e.application),
         displayNoun: e.application_config.display_noun ?? null,
     };
 }

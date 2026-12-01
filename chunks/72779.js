@@ -1,7 +1,7 @@
 var n = r(29474),
     i = r(227594),
-    o = r(95638),
-    a = r(111035),
+    a = r(95638),
+    o = r(111035),
     s = r(582128);
 function l(e, t) {
     let r = new Set();
@@ -16,44 +16,44 @@ r.d(
         H: function (e, t) {
             var r;
             let { getRowText: u = (e) => t.collection.getTextValue?.(e) ?? t.collection.getItem(e)?.textValue } = e,
-                c = (0, o.o)((r = i.A) && r.__esModule ? r.default : r, "@react-aria/grid"),
-                f = t.selectionManager.rawSelection,
-                d = (0, s.useRef)(f),
+                c = (0, a.o)((r = i.A) && r.__esModule ? r.default : r, "@react-aria/grid"),
+                d = t.selectionManager.rawSelection,
+                f = (0, s.useRef)(d),
                 p = (0, s.useCallback)(() => {
-                    if (!t.selectionManager.isFocused || f === d.current) {
-                        d.current = f;
+                    if (!t.selectionManager.isFocused || d === f.current) {
+                        f.current = d;
                         return;
                     }
-                    let e = l(f, d.current),
-                        r = l(d.current, f),
+                    let e = l(d, f.current),
+                        r = l(f.current, d),
                         i = "replace" === t.selectionManager.selectionBehavior,
-                        o = [];
+                        a = [];
                     if (1 === t.selectionManager.selectedKeys.size && i) {
                         let e = t.selectionManager.selectedKeys.keys().next().value;
                         if (null != e && t.collection.getItem(e)) {
                             let t = u(e);
-                            t && o.push(c.format("selectedItem", { item: t }));
+                            t && a.push(c.format("selectedItem", { item: t }));
                         }
                     } else if (1 === e.size && 0 === r.size) {
                         let t = e.keys().next().value;
                         if (null != t) {
                             let e = u(t);
-                            e && o.push(c.format("selectedItem", { item: e }));
+                            e && a.push(c.format("selectedItem", { item: e }));
                         }
                     } else if (1 === r.size && 0 === e.size) {
                         let e = r.keys().next().value;
                         if (null != e && t.collection.getItem(e)) {
                             let t = u(e);
-                            t && o.push(c.format("deselectedItem", { item: t }));
+                            t && a.push(c.format("deselectedItem", { item: t }));
                         }
                     }
                     ("multiple" === t.selectionManager.selectionMode &&
-                        (0 === o.length || "all" === f || f.size > 1 || "all" === d.current || d.current?.size > 1) &&
-                        o.push("all" === f ? c.format("selectedAll") : c.format("selectedCount", { count: f.size })),
-                        o.length > 0 && (0, n.iP)(o.join(" ")),
-                        (d.current = f));
+                        (0 === a.length || "all" === d || d.size > 1 || "all" === f.current || f.current?.size > 1) &&
+                        a.push("all" === d ? c.format("selectedAll") : c.format("selectedCount", { count: d.size })),
+                        a.length > 0 && (0, n.iP)(a.join(" ")),
+                        (f.current = d));
                 }, [
-                    f,
+                    d,
                     t.selectionManager.selectedKeys,
                     t.selectionManager.isFocused,
                     t.selectionManager.selectionBehavior,
@@ -62,13 +62,13 @@ r.d(
                     u,
                     c,
                 ]);
-            (0, a.w)(() => {
+            (0, o.w)(() => {
                 if (t.selectionManager.isFocused) p();
                 else {
                     let e = requestAnimationFrame(p);
                     return () => cancelAnimationFrame(e);
                 }
-            }, [f, t.selectionManager.isFocused]);
+            }, [d, t.selectionManager.isFocused]);
         },
     },
 );

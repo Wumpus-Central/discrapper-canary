@@ -14,8 +14,8 @@ var n = (function () {
 })();
 r(562210);
 var i = r(652925),
-    o = r(439834),
-    a = r(540017);
+    a = r(439834),
+    o = r(540017);
 e.exports = (function (e) {
     if ("function" != typeof e && null !== e)
         throw TypeError("Super expression must either be null or a function, not " + typeof e);
@@ -60,7 +60,7 @@ e.exports = (function (e) {
             {
                 key: "interpolate",
                 value: function (e) {
-                    return new o(this, a.create(e));
+                    return new a(this, o.create(e));
                 },
             },
             {

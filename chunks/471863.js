@@ -35,10 +35,10 @@ t.InternalIntlMessage = class {
                             break;
                         case n.FormatJsNodeType.Plural: {
                             let t = "ordinal" == i[4] ? "selectordinal" : "plural";
-                            for (let [n, o] of ((r.value += "{" + i[1] + ", " + t + ","),
+                            for (let [n, a] of ((r.value += "{" + i[1] + ", " + t + ","),
                             i[3] && (r.value += " offset:" + i[3]),
                             Object.entries(i[2])))
-                                ((r.value += " " + n + " {"), e(o, r), (r.value += "}"));
+                                ((r.value += " " + n + " {"), e(a, r), (r.value += "}"));
                             r.value += "}";
                             break;
                         }

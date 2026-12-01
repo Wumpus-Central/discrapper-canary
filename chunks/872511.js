@@ -21,25 +21,25 @@ var n =
             return (r && e(t.prototype, r), n && e(t, n), t);
         };
     })(),
-    o = r(562210);
+    a = r(562210);
 (r(498121),
     (e.exports = (function (e) {
         if ("function" != typeof e && null !== e)
             throw TypeError("Super expression must either be null or a function, not " + typeof e);
-        function t(e, r, n, i, o) {
+        function t(e, r, n, i, a) {
             if (!(this instanceof t)) throw TypeError("Cannot call a class as a function");
-            var a = (function (e, t) {
+            var o = (function (e, t) {
                 if (!e) throw ReferenceError("this hasn't been initialised - super() hasn't been called");
                 return t && ("object" == typeof t || "function" == typeof t) ? t : e;
             })(this, (t.__proto__ || Object.getPrototypeOf(t)).call(this));
             return (
-                (a._value = e),
-                (a._parent = r),
-                (a._animationClass = n),
-                (a._animationConfig = i),
-                (a._callback = o),
-                a.__attach(),
-                a
+                (o._value = e),
+                (o._parent = r),
+                (o._animationClass = n),
+                (o._animationConfig = i),
+                (o._callback = a),
+                o.__attach(),
+                o
             );
         }
         return (
@@ -80,4 +80,4 @@ var n =
             ]),
             t
         );
-    })(o)));
+    })(a)));

@@ -13,7 +13,7 @@ var n = (function () {
         };
     })(),
     i = r(371404),
-    o = (function () {
+    a = (function () {
         function e() {
             if (!(this instanceof e)) throw TypeError("Cannot call a class as a function");
         }
@@ -40,7 +40,7 @@ var n = (function () {
                 {
                     key: "ease",
                     value: function (e) {
-                        return a(e);
+                        return o(e);
                     },
                 },
                 {
@@ -146,5 +146,5 @@ var n = (function () {
             e
         );
     })(),
-    a = o.bezier(0.42, 0, 1, 1);
-e.exports = o;
+    o = a.bezier(0.42, 0, 1, 1);
+e.exports = a;

@@ -1,23 +1,23 @@
 var n,
-    a =
+    i =
         (this && this.__createBinding) ||
         (Object.create
             ? function (e, t, r, n) {
                   void 0 === n && (n = r);
-                  var a = Object.getOwnPropertyDescriptor(t, r);
-                  ((!a || ("get" in a ? !t.__esModule : a.writable || a.configurable)) &&
-                      (a = {
+                  var i = Object.getOwnPropertyDescriptor(t, r);
+                  ((!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) &&
+                      (i = {
                           enumerable: !0,
                           get: function () {
                               return t[r];
                           },
                       }),
-                      Object.defineProperty(e, n, a));
+                      Object.defineProperty(e, n, i));
               }
             : function (e, t, r, n) {
                   (void 0 === n && (n = r), (e[n] = t[r]));
               }),
-    i =
+    a =
         (this && this.__setModuleDefault) ||
         (Object.create
             ? function (e, t) {
@@ -26,7 +26,7 @@ var n,
             : function (e, t) {
                   e.default = t;
               }),
-    s =
+    o =
         (this && this.__importStar) ||
         ((n = function (e) {
             return (n =
@@ -40,77 +40,77 @@ var n,
         function (e) {
             if (e && e.__esModule) return e;
             var t = {};
-            if (null != e) for (var r = n(e), s = 0; s < r.length; s++) "default" !== r[s] && a(t, e, r[s]);
-            return (i(t, e), t);
+            if (null != e) for (var r = n(e), o = 0; o < r.length; o++) "default" !== r[o] && i(t, e, r[o]);
+            return (a(t, e), t);
         });
 Object.defineProperty(t, "__esModule", { value: !0 });
-let o = r(167385),
-    u = r(767130),
-    l = s(r(681743)),
-    d = RegExp(
+let s = r(167385),
+    l = r(767130),
+    u = o(r(681743)),
+    c = RegExp(
         "(nu|idag|imorgon|\xf6vermorgon|ig\xe5r|f\xf6rrg\xe5r|i\\s*f\xf6rrg\xe5r)(?:\\s*(?:p\xe5\\s*)?(morgonen?|f\xf6rmiddagen?|middagen?|eftermiddagen?|kv\xe4llen?|natten?|midnatt))?(?=\\W|$)",
         "i",
     );
-class c extends o.AbstractParserWithWordBoundaryChecking {
+class d extends s.AbstractParserWithWordBoundaryChecking {
     innerPattern(e) {
-        return d;
+        return c;
     }
     innerExtract(e, t) {
         let r = e.refDate,
             n = (t[1] || "").toLowerCase(),
-            a = (t[2] || "").toLowerCase(),
-            i = e.createParsingComponents();
+            i = (t[2] || "").toLowerCase(),
+            a = e.createParsingComponents();
         switch (n) {
             case "nu":
-                i = l.now(e.reference);
+                a = u.now(e.reference);
                 break;
             case "idag":
-                i = l.today(e.reference);
+                a = u.today(e.reference);
                 break;
             case "imorgon":
             case "imorn":
-                let s = new Date(r.getTime());
-                (s.setDate(s.getDate() + 1), (0, u.assignSimilarDate)(i, s), (0, u.implySimilarTime)(i, s));
+                let o = new Date(r.getTime());
+                (o.setDate(o.getDate() + 1), (0, l.assignSimilarDate)(a, o), (0, l.implySimilarTime)(a, o));
                 break;
             case "ig\xe5r":
-                let o = new Date(r.getTime());
-                (o.setDate(o.getDate() - 1), (0, u.assignSimilarDate)(i, o), (0, u.implySimilarTime)(i, o));
+                let s = new Date(r.getTime());
+                (s.setDate(s.getDate() - 1), (0, l.assignSimilarDate)(a, s), (0, l.implySimilarTime)(a, s));
                 break;
             case "f\xf6rrg\xe5r":
             case "i f\xf6rrg\xe5r":
-                let d = new Date(r.getTime());
-                (d.setDate(d.getDate() - 2), (0, u.assignSimilarDate)(i, d), (0, u.implySimilarTime)(i, d));
+                let c = new Date(r.getTime());
+                (c.setDate(c.getDate() - 2), (0, l.assignSimilarDate)(a, c), (0, l.implySimilarTime)(a, c));
         }
-        switch (a) {
+        switch (i) {
             case "morgon":
             case "morgonen":
-                (i.imply("hour", 6), i.imply("minute", 0), i.imply("second", 0), i.imply("millisecond", 0));
+                (a.imply("hour", 6), a.imply("minute", 0), a.imply("second", 0), a.imply("millisecond", 0));
                 break;
             case "f\xf6rmiddag":
             case "f\xf6rmiddagen":
-                (i.imply("hour", 9), i.imply("minute", 0), i.imply("second", 0), i.imply("millisecond", 0));
+                (a.imply("hour", 9), a.imply("minute", 0), a.imply("second", 0), a.imply("millisecond", 0));
                 break;
             case "middag":
             case "middagen":
-                (i.imply("hour", 12), i.imply("minute", 0), i.imply("second", 0), i.imply("millisecond", 0));
+                (a.imply("hour", 12), a.imply("minute", 0), a.imply("second", 0), a.imply("millisecond", 0));
                 break;
             case "eftermiddag":
             case "eftermiddagen":
-                (i.imply("hour", 15), i.imply("minute", 0), i.imply("second", 0), i.imply("millisecond", 0));
+                (a.imply("hour", 15), a.imply("minute", 0), a.imply("second", 0), a.imply("millisecond", 0));
                 break;
             case "kv\xe4ll":
             case "kv\xe4llen":
-                (i.imply("hour", 20), i.imply("minute", 0), i.imply("second", 0), i.imply("millisecond", 0));
+                (a.imply("hour", 20), a.imply("minute", 0), a.imply("second", 0), a.imply("millisecond", 0));
                 break;
             case "natt":
             case "natten":
             case "midnatt":
-                ("midnatt" === a ? i.imply("hour", 0) : i.imply("hour", 2),
-                    i.imply("minute", 0),
-                    i.imply("second", 0),
-                    i.imply("millisecond", 0));
+                ("midnatt" === i ? a.imply("hour", 0) : a.imply("hour", 2),
+                    a.imply("minute", 0),
+                    a.imply("second", 0),
+                    a.imply("millisecond", 0));
         }
-        return i;
+        return a;
     }
 }
-t.default = c;
+t.default = d;

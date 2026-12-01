@@ -3,15 +3,15 @@ var n = function (e) {
     },
     i = function (e, t, r, i) {
         if (i && !r) t[i] = n(e[1]);
-        else for (var o = 0; o < r.length; o += 1) null != e[o + 1] && (t[r[o]] = n(e[o + 1]));
+        else for (var a = 0; a < r.length; a += 1) null != e[a + 1] && (t[r[a]] = n(e[a + 1]));
     },
-    o = function (e, t, r) {
+    a = function (e, t, r) {
         var n = e.name && e.names;
         e.push && !t[e.push] ? (t[e.push] = []) : n && !t[e.name] && (t[e.name] = {});
-        var o = e.push ? {} : n ? t[e.name] : t;
-        (i(r.match(e.reg), o, e.names, e.name), e.push && t[e.push].push(o));
+        var a = e.push ? {} : n ? t[e.name] : t;
+        (i(r.match(e.reg), a, e.names, e.name), e.push && t[e.push].push(a));
     },
-    a = r(150594),
+    o = r(150594),
     s = RegExp.prototype.test.bind(/^([a-z])=(.*)/);
 t.parse = function (e) {
     var t = {},
@@ -25,9 +25,9 @@ t.parse = function (e) {
                 var t = e[0],
                     i = e.slice(2);
                 "m" === t && (r.push({ rtp: [], fmtp: [] }), (n = r[r.length - 1]));
-                for (var s = 0; s < (a[t] || []).length; s += 1) {
-                    var l = a[t][s];
-                    if (l.reg.test(i)) return o(l, n, i);
+                for (var s = 0; s < (o[t] || []).length; s += 1) {
+                    var l = o[t][s];
+                    if (l.reg.test(i)) return a(l, n, i);
                 }
             }),
         (t.media = r),

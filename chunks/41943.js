@@ -24,13 +24,13 @@
         if (/(\u043d. \u0435.|\u043d.\u0435.)/i.test(e))
             return parseInt((e = e.replace(/(\u043d. \u0435.|\u043d.\u0435.)/i, "")));
         let t = parseInt(e);
-        return (0, a.findMostLikelyADYear)(t);
+        return (0, i.findMostLikelyADYear)(t);
     }),
     (t.parseDuration = function (e) {
         let r = {},
             n = e,
-            a = o.exec(n);
-        for (; a;)
+            i = s.exec(n);
+        for (; i;)
             ((function (e, r) {
                 let n = (function (e) {
                     let r = e.toLowerCase();
@@ -47,13 +47,13 @@
                                 : parseFloat(r);
                 })(r[1]);
                 e[t.TIME_UNIT_DICTIONARY[r[2].toLowerCase()]] = n;
-            })(r, a),
-                (n = n.substring(a[0].length).trim()),
-                (a = o.exec(n)));
+            })(r, i),
+                (n = n.substring(i[0].length).trim()),
+                (i = s.exec(n)));
         return r;
     }));
 let n = r(798401),
-    a = r(574253);
+    i = r(574253);
 ((t.REGEX_PARTS = { leftBoundary: "([^\\p{L}\\p{N}_]|^)", rightBoundary: "(?=[^\\p{L}\\p{N}_]|$)", flags: "iu" }),
     (t.WEEKDAY_DICTIONARY = {
         неділя: 0,
@@ -308,11 +308,11 @@ let n = r(798401),
     }),
     (t.nj = `(?:${(0, n.matchAnyPattern)(t.Vr)}|[0-9]+|[0-9]+\\.[0-9]+|\u{43F}\u{456}\u{432}|\u{434}\u{435}\u{43A}\u{456}\u{43B}\u{44C}\u{43A}\u{430}|\u{43F}\u{430}\u{440}(?:\u{443})|\\s{0,3})`),
     (t.ORDINAL_NUMBER_PATTERN = `(?:${(0, n.matchAnyPattern)(t.Cg)}|[0-9]{1,2}(?:\u{433}\u{43E}|\u{43E}\u{433}\u{43E}|\u{435})?)`));
-let i = "(?:\\s+(?:\u0440\u043E\u043A\u0443|\u0440\u0456\u043A|\u0440|\u0440.))?";
-t.YEAR_PATTERN = `(?:[1-9][0-9]{0,3}${i}\\s*(?:\u{43D}.\u{435}.|\u{434}\u{43E} \u{43D}.\u{435}.|\u{43D}. \u{435}.|\u{434}\u{43E} \u{43D}. \u{435}.)|[1-2][0-9]{3}${i}|[5-9][0-9]${i})`;
-let s = `(${t.nj})\\s{0,3}(${(0, n.matchAnyPattern)(t.TIME_UNIT_DICTIONARY)})`,
-    o = RegExp(s, "i");
+let a = "(?:\\s+(?:\u0440\u043E\u043A\u0443|\u0440\u0456\u043A|\u0440|\u0440.))?";
+t.YEAR_PATTERN = `(?:[1-9][0-9]{0,3}${a}\\s*(?:\u{43D}.\u{435}.|\u{434}\u{43E} \u{43D}.\u{435}.|\u{43D}. \u{435}.|\u{434}\u{43E} \u{43D}. \u{435}.)|[1-2][0-9]{3}${a}|[5-9][0-9]${a})`;
+let o = `(${t.nj})\\s{0,3}(${(0, n.matchAnyPattern)(t.TIME_UNIT_DICTIONARY)})`,
+    s = RegExp(o, "i");
 t.TIME_UNITS_PATTERN = (0, n.repeatedTimeunitPattern)(
     "(?:(?:\u0431\u043B\u0438\u0437\u044C\u043A\u043E|\u043F\u0440\u0438\u0431\u043B\u0438\u0437\u043D\u043E)\\s{0,3})?",
-    s,
+    o,
 );

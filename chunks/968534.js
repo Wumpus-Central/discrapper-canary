@@ -93,12 +93,12 @@ function i(e) {
         t
     );
 }
-var o = r(56636),
-    a = /[\t-\r \x85\u200E\u200F\u2028\u2029]/i;
+var a = r(56636),
+    o = /[\t-\r \x85\u200E\u200F\u2028\u2029]/i;
 function s(e) {
     if (0 === e.length) throw Error("Number skeleton cannot be empty");
     for (
-        var t = e.split(a).filter(function (e) {
+        var t = e.split(o).filter(function (e) {
                 return e.length > 0;
             }),
             r = [],
@@ -108,17 +108,17 @@ function s(e) {
     ) {
         var i = t[n].split("/");
         if (0 === i.length) throw Error("Invalid number skeleton");
-        for (var o = i[0], s = i.slice(1), l = 0; l < s.length; l++)
+        for (var a = i[0], s = i.slice(1), l = 0; l < s.length; l++)
             if (0 === s[l].length) throw Error("Invalid number skeleton");
-        r.push({ stem: o, options: s });
+        r.push({ stem: a, options: s });
     }
     return r;
 }
 var l = /^\.(?:(0+)(\*)?|(#+)|(0+)(#+))$/g,
     u = /^(@+)?(\+|#+)?[rs]?$/g,
     c = /(\*)(0+)|(#+)(0+)|(0+)/g,
-    f = /^(0+)$/;
-function d(e) {
+    d = /^(0+)$/;
+function f(e) {
     var t = {};
     return (
         "r" === e[e.length - 1]
@@ -203,18 +203,18 @@ function m(e) {
                 ((t.notation = "compact"), (t.compactDisplay = "long"));
                 continue;
             case "scientific":
-                t = (0, o.Cl)(
-                    (0, o.Cl)((0, o.Cl)({}, t), { notation: "scientific" }),
+                t = (0, a.Cl)(
+                    (0, a.Cl)((0, a.Cl)({}, t), { notation: "scientific" }),
                     n.options.reduce(function (e, t) {
-                        return (0, o.Cl)((0, o.Cl)({}, e), h(t));
+                        return (0, a.Cl)((0, a.Cl)({}, e), h(t));
                     }, {}),
                 );
                 continue;
             case "engineering":
-                t = (0, o.Cl)(
-                    (0, o.Cl)((0, o.Cl)({}, t), { notation: "engineering" }),
+                t = (0, a.Cl)(
+                    (0, a.Cl)((0, a.Cl)({}, t), { notation: "engineering" }),
                     n.options.reduce(function (e, t) {
-                        return (0, o.Cl)((0, o.Cl)({}, e), h(t));
+                        return (0, a.Cl)((0, a.Cl)({}, e), h(t));
                     }, {}),
                 );
                 continue;
@@ -259,44 +259,44 @@ function m(e) {
                 continue;
             case "integer-width":
                 if (n.options.length > 1) throw RangeError("integer-width stems only accept a single optional option");
-                n.options[0].replace(c, function (e, r, n, i, o, a) {
+                n.options[0].replace(c, function (e, r, n, i, a, o) {
                     if (r) t.minimumIntegerDigits = n.length;
-                    else if (i && o) throw Error("We currently do not support maximum integer digits");
-                    else if (a) throw Error("We currently do not support exact integer digits");
+                    else if (i && a) throw Error("We currently do not support maximum integer digits");
+                    else if (o) throw Error("We currently do not support exact integer digits");
                     return "";
                 });
                 continue;
         }
-        if (f.test(n.stem)) {
+        if (d.test(n.stem)) {
             t.minimumIntegerDigits = n.stem.length;
             continue;
         }
         if (l.test(n.stem)) {
             if (n.options.length > 1) throw RangeError("Fraction-precision stems only accept a single optional option");
-            n.stem.replace(l, function (e, r, n, i, o, a) {
+            n.stem.replace(l, function (e, r, n, i, a, o) {
                 return (
                     "*" === n
                         ? (t.minimumFractionDigits = r.length)
                         : i && "#" === i[0]
                           ? (t.maximumFractionDigits = i.length)
-                          : o && a
-                            ? ((t.minimumFractionDigits = o.length), (t.maximumFractionDigits = o.length + a.length))
+                          : a && o
+                            ? ((t.minimumFractionDigits = a.length), (t.maximumFractionDigits = a.length + o.length))
                             : ((t.minimumFractionDigits = r.length), (t.maximumFractionDigits = r.length)),
                     ""
                 );
             });
             var i = n.options[0];
             "w" === i
-                ? (t = (0, o.Cl)((0, o.Cl)({}, t), { trailingZeroDisplay: "stripIfInteger" }))
-                : i && (t = (0, o.Cl)((0, o.Cl)({}, t), d(i)));
+                ? (t = (0, a.Cl)((0, a.Cl)({}, t), { trailingZeroDisplay: "stripIfInteger" }))
+                : i && (t = (0, a.Cl)((0, a.Cl)({}, t), f(i)));
             continue;
         }
         if (u.test(n.stem)) {
-            t = (0, o.Cl)((0, o.Cl)({}, t), d(n.stem));
+            t = (0, a.Cl)((0, a.Cl)({}, t), f(n.stem));
             continue;
         }
-        var a = p(n.stem);
-        a && (t = (0, o.Cl)((0, o.Cl)({}, t), a));
+        var o = p(n.stem);
+        o && (t = (0, a.Cl)((0, a.Cl)({}, t), o));
         var s = (function (e) {
             var t;
             if (
@@ -310,14 +310,14 @@ function m(e) {
                     ("+!" === r
                         ? ((t.signDisplay = "always"), (e = e.slice(2)))
                         : "+?" === r && ((t.signDisplay = "exceptZero"), (e = e.slice(2))),
-                    !f.test(e))
+                    !d.test(e))
                 )
                     throw Error("Malformed concise eng/scientific notation");
                 t.minimumIntegerDigits = e.length;
             }
             return t;
         })(n.stem);
-        s && (t = (0, o.Cl)((0, o.Cl)({}, t), s));
+        s && (t = (0, a.Cl)((0, a.Cl)({}, t), s));
     }
     return t;
 }

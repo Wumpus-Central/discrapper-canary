@@ -1,35 +1,35 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(574253),
-    a = r(40840),
     i = r(40840),
-    s = r(40840),
-    o = r(798401),
-    u = r(167385),
-    l = RegExp(
-        `(?:on\\s{0,3})?(${s.ORDINAL_NUMBER_PATTERN})(?:\\s{0,3}(?:to|\\-|\\\u{2013}|until|through|till)?\\s{0,3}(${s.ORDINAL_NUMBER_PATTERN}))?(?:-|/|\\s{0,3}(?:of)?\\s{0,3})(${(0, o.matchAnyPattern)(a.MONTH_DICTIONARY)})(?:(?:-|/|,?\\s{0,3})(${i.YEAR_PATTERN}(?!\\w)))?(?=\\W|$)`,
+    a = r(40840),
+    o = r(40840),
+    s = r(798401),
+    l = r(167385),
+    u = RegExp(
+        `(?:on\\s{0,3})?(${o.ORDINAL_NUMBER_PATTERN})(?:\\s{0,3}(?:to|\\-|\\\u{2013}|until|through|till)?\\s{0,3}(${o.ORDINAL_NUMBER_PATTERN}))?(?:-|/|\\s{0,3}(?:of)?\\s{0,3})(${(0, s.matchAnyPattern)(i.MONTH_DICTIONARY)})(?:(?:-|/|,?\\s{0,3})(${a.YEAR_PATTERN}(?!\\w)))?(?=\\W|$)`,
         "i",
     );
-class d extends u.AbstractParserWithWordBoundaryChecking {
+class c extends l.AbstractParserWithWordBoundaryChecking {
     innerPattern() {
-        return l;
+        return u;
     }
     innerExtract(e, t) {
         let r = e.createParsingResult(t.index, t[0]),
-            o = a.MONTH_DICTIONARY[t[3].toLowerCase()],
-            u = (0, s.parseOrdinalNumberPattern)(t[1]);
-        if (u > 31) return ((t.index = t.index + t[1].length), null);
-        if ((r.start.assign("month", o), r.start.assign("day", u), t[4])) {
-            let e = (0, i.parseYear)(t[4]);
+            s = i.MONTH_DICTIONARY[t[3].toLowerCase()],
+            l = (0, o.parseOrdinalNumberPattern)(t[1]);
+        if (l > 31) return ((t.index = t.index + t[1].length), null);
+        if ((r.start.assign("month", s), r.start.assign("day", l), t[4])) {
+            let e = (0, a.parseYear)(t[4]);
             r.start.assign("year", e);
         } else {
-            let t = (0, n.findYearClosestToRef)(e.refDate, u, o);
+            let t = (0, n.findYearClosestToRef)(e.refDate, l, s);
             r.start.imply("year", t);
         }
         if (t[2]) {
-            let e = (0, s.parseOrdinalNumberPattern)(t[2]);
+            let e = (0, o.parseOrdinalNumberPattern)(t[2]);
             ((r.end = r.start.clone()), r.end.assign("day", e));
         }
         return r;
     }
 }
-t.default = d;
+t.default = c;

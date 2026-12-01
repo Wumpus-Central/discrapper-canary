@@ -31,8 +31,8 @@
             let n = this._getKey(t),
                 i = e.get(n);
             if (i) return i;
-            let o = r(t);
-            return (e.set(n, o), o);
+            let a = r(t);
+            return (e.set(n, a), a);
         }
         _getKey(...e) {
             return JSON.stringify(e);

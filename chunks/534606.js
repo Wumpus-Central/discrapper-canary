@@ -1,4 +1,4 @@
-n.d(t, { o: () => g, A: () => A });
+n.d(t, { o: () => h, A: () => A });
 var i,
     s = n(477900),
     l = n(646514),
@@ -10,11 +10,11 @@ var i,
     d = n(866665),
     m = n(695366);
 n(582128);
-var f = n(953727);
-function E(e) {
+var E = n(953727);
+function f(e) {
     let { width: t = 18, height: n = 22, color: i = "currentColor", ...l } = e;
     return (0, s.jsx)("svg", {
-        ...(0, f.A)(l),
+        ...(0, E.A)(l),
         width: t,
         height: n,
         viewBox: "0 0 18 22",
@@ -28,8 +28,8 @@ function E(e) {
     });
 }
 var I = n(792996),
-    h = n(21693),
-    g =
+    g = n(21693),
+    h =
         (((i = {})[(i.TOO_BIG = 0)] = "TOO_BIG"),
         (i[(i.RATE_LIMIT = 1)] = "RATE_LIMIT"),
         (i[(i.TOO_MANY_EMOJI = 2)] = "TOO_MANY_EMOJI"),
@@ -41,8 +41,8 @@ let A = function (e) {
     let { error: t } = e,
         { type: n, filename: i } = t,
         {
-            icon: f,
-            description: g,
+            icon: E,
+            description: h,
             color: A,
             tooltip: p,
         } = {
@@ -59,7 +59,7 @@ let A = function (e) {
                 tooltip: I.intl.string(I.t.PanA4J),
             },
             5: {
-                icon: E,
+                icon: f,
                 description: I.intl.string(I.t["6WN/qk"]),
                 color: l.A.unsafe_rawColors.RED_400.css,
                 tooltip: I.intl.string(I.t.PanA4J),
@@ -84,14 +84,14 @@ let A = function (e) {
             },
         }[n];
     return (0, s.jsxs)("div", {
-        className: h._Z,
+        className: g._Z,
         children: [
-            (0, s.jsx)(f, { className: h.Yg, color: l.A.unsafe_rawColors.PRIMARY_300.css }),
+            (0, s.jsx)(E, { className: g.Yg, color: l.A.unsafe_rawColors.PRIMARY_300.css }),
             (0, s.jsxs)("div", {
-                className: h.XE,
+                className: g.XE,
                 children: [
-                    (0, s.jsx)(u.E, { variant: "body-md/normal", className: h.Md, children: i }),
-                    (0, s.jsx)(u.E, { variant: "body-sm/normal", color: "text-subtle", children: g }),
+                    (0, s.jsx)(u.E, { variant: "body-md/normal", className: g.Md, children: i }),
+                    (0, s.jsx)(u.E, { variant: "body-sm/normal", color: "text-subtle", children: h }),
                 ],
             }),
             (0, s.jsx)(d.m, {

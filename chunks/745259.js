@@ -1,7 +1,7 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(858197),
-    a = r(137472);
-class i extends a.AbstractTimeExpressionParser {
+    i = r(137472);
+class a extends i.AbstractTimeExpressionParser {
     constructor(e) {
         super(e);
     }
@@ -34,4 +34,4 @@ class i extends a.AbstractTimeExpressionParser {
         return r;
     }
 }
-t.default = i;
+t.default = a;

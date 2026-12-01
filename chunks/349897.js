@@ -14,9 +14,9 @@ var i = n(477900),
     h = n(762555),
     g = n(608333),
     A = n(696016),
-    E = n(636107),
+    v = n(636107),
     C = n(792996),
-    v = n(328115);
+    E = n(328115);
 function x(e) {
     let {
         leftPx: t,
@@ -38,7 +38,7 @@ function x(e) {
                 body: A,
                 position: "top",
                 children: (0, i.jsx)(s.animated.div, {
-                    className: a()(v.z, e),
+                    className: a()(E.z, e),
                     onMouseEnter: () => l(m),
                     onMouseLeave: () => l(null),
                     style: {
@@ -147,9 +147,9 @@ n.d(
                             u = S(t, a),
                             m =
                                 null != a.emotion
-                                    ? C.intl.string(E.default.Ek6GZO)
+                                    ? C.intl.string(v.default.Ek6GZO)
                                     : null != a.game
-                                      ? C.intl.string(E.default["347DBb"])
+                                      ? C.intl.string(v.default["347DBb"])
                                       : null;
                         return null == u || null == m
                             ? null

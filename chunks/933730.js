@@ -2,8 +2,8 @@ var i,
     a = n(477900),
     l = n(582128),
     r = n(492462),
-    o = n(855986),
-    s = n(195118),
+    s = n(855986),
+    o = n(195118),
     d = n(208756),
     c = n(31188),
     u = n(627330),
@@ -21,7 +21,7 @@ var C = n(652215),
     T = n(49999),
     O = n(792996),
     R = n(137326),
-    h =
+    N =
         (((i = {})[(i.NAVIGATE_TO_PERK = 0)] = "NAVIGATE_TO_PERK"),
         (i[(i.OPEN_PAYMENT_MODAL = 1)] = "OPEN_PAYMENT_MODAL"),
         i);
@@ -34,16 +34,16 @@ n.d(
                     targetElementRef: t,
                     dismissPopover: n,
                     title: i,
-                    body: h,
-                    assetUrl: N,
+                    body: N,
+                    assetUrl: h,
                     ctaType: v,
                     ctaTextOverride: x,
                     perkCardId: I,
-                    analyticsLocation: M,
-                    children: y,
+                    analyticsLocation: y,
+                    children: M,
                 } = e,
-                { analyticsLocations: L } = (0, b.Ay)(M),
-                S = (0, o.bG)([g.Ay], () => g.Ay.useReducedMotion),
+                { analyticsLocations: L } = (0, b.Ay)(y),
+                S = (0, s.bG)([g.Ay], () => g.Ay.useReducedMotion),
                 j = l.useCallback(() => {
                     (0, p.A)(C.BVt.NITRO_HOME, { search: (0, r.As)({ perk: I }) });
                 }, [I]),
@@ -72,8 +72,8 @@ n.d(
                           };
             return (0, a.jsxs)(a.Fragment, {
                 children: [
-                    (0, a.jsx)("div", { children: y }),
-                    (0, a.jsx)(s.x, {
+                    (0, a.jsx)("div", { children: M }),
+                    (0, a.jsx)(o.x, {
                         targetElementRef: t,
                         onRequestClose: () => n(T.i.USER_DISMISS),
                         alignmentStrategy: "edge",
@@ -84,12 +84,12 @@ n.d(
                             "data-mana-component": "popover",
                             children: [
                                 (0, a.jsx)(f.p, { onClick: () => n(T.i.USER_DISMISS) }),
-                                null != N &&
+                                null != h &&
                                     (0, a.jsx)("div", {
                                         className: R.Q,
-                                        children: (0, P.r1)(N)
+                                        children: (0, P.r1)(h)
                                             ? (0, a.jsx)(A.A, {
-                                                  src: N,
+                                                  src: h,
                                                   autoPlay: !1 === S,
                                                   loop: !0,
                                                   muted: !0,
@@ -97,9 +97,9 @@ n.d(
                                                   "aria-hidden": !0,
                                                   className: R.$,
                                               })
-                                            : (0, a.jsx)("img", { src: N, alt: "", "aria-hidden": !0, className: R.$ }),
+                                            : (0, a.jsx)("img", { src: h, alt: "", "aria-hidden": !0, className: R.$ }),
                                     }),
-                                (0, a.jsx)(u.D, { title: i, body: h }),
+                                (0, a.jsx)(u.D, { title: i, body: N }),
                                 (0, a.jsx)(d.Z, { actions: [D] }),
                                 (0, a.jsx)(c.F, {}),
                             ],
@@ -108,6 +108,6 @@ n.d(
                 ],
             });
         },
-        g: h,
+        g: N,
     },
 );

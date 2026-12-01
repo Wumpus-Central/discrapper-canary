@@ -2,10 +2,10 @@ var n = r(744784);
 function i(e) {
     ((this.data = e), (this.left = null), (this.right = null), (this.red = !0));
 }
-function o(e) {
+function a(e) {
     ((this._root = null), (this._comparator = e), (this.size = 0));
 }
-function a(e) {
+function o(e) {
     return null !== e && e.red;
 }
 function s(e, t) {
@@ -21,57 +21,57 @@ function l(e, t) {
     (i.prototype.set_child = function (e, t) {
         e ? (this.right = t) : (this.left = t);
     }),
-    (o.prototype = new n()),
-    (o.prototype.insert = function (e) {
+    (a.prototype = new n()),
+    (a.prototype.insert = function (e) {
         var t = !1;
         if (null === this._root) ((this._root = new i(e)), (t = !0), this.size++);
         else {
             var r = new i(void 0),
                 n = 0,
-                o = 0,
+                a = 0,
                 u = null,
                 c = r,
-                f = null,
-                d = this._root;
+                d = null,
+                f = this._root;
             for (c.right = this._root; ;) {
                 if (
-                    (null === d
-                        ? ((d = new i(e)), f.set_child(n, d), (t = !0), this.size++)
-                        : a(d.left) && a(d.right) && ((d.red = !0), (d.left.red = !1), (d.right.red = !1)),
-                    a(d) && a(f))
+                    (null === f
+                        ? ((f = new i(e)), d.set_child(n, f), (t = !0), this.size++)
+                        : o(f.left) && o(f.right) && ((f.red = !0), (f.left.red = !1), (f.right.red = !1)),
+                    o(f) && o(d))
                 ) {
                     var p = c.right === u;
-                    d === f.get_child(o) ? c.set_child(p, s(u, !o)) : c.set_child(p, l(u, !o));
+                    f === d.get_child(a) ? c.set_child(p, s(u, !a)) : c.set_child(p, l(u, !a));
                 }
-                var h = this._comparator(d.data, e);
+                var h = this._comparator(f.data, e);
                 if (0 === h) break;
-                ((o = n), (n = h < 0), null !== u && (c = u), (u = f), (f = d), (d = d.get_child(n)));
+                ((a = n), (n = h < 0), null !== u && (c = u), (u = d), (d = f), (f = f.get_child(n)));
             }
             this._root = r.right;
         }
         return ((this._root.red = !1), t);
     }),
-    (o.prototype.remove = function (e) {
+    (a.prototype.remove = function (e) {
         if (null === this._root) return !1;
         var t = new i(void 0),
             r = t;
         r.right = this._root;
-        for (var n = null, o = null, u = null, c = 1; null !== r.get_child(c);) {
-            var f = c;
-            ((o = n), (n = r), (r = r.get_child(c)));
-            var d = this._comparator(e, r.data);
-            if (((c = d > 0), 0 === d && (u = r), !a(r) && !a(r.get_child(c)))) {
-                if (a(r.get_child(!c))) {
+        for (var n = null, a = null, u = null, c = 1; null !== r.get_child(c);) {
+            var d = c;
+            ((a = n), (n = r), (r = r.get_child(c)));
+            var f = this._comparator(e, r.data);
+            if (((c = f > 0), 0 === f && (u = r), !o(r) && !o(r.get_child(c)))) {
+                if (o(r.get_child(!c))) {
                     var p = s(r, c);
-                    (n.set_child(f, p), (n = p));
-                } else if (!a(r.get_child(!c))) {
-                    var h = n.get_child(!f);
+                    (n.set_child(d, p), (n = p));
+                } else if (!o(r.get_child(!c))) {
+                    var h = n.get_child(!d);
                     if (null !== h)
-                        if (a(h.get_child(!f)) || a(h.get_child(f))) {
-                            var m = o.right === n;
-                            a(h.get_child(f)) ? o.set_child(m, l(n, f)) : a(h.get_child(!f)) && o.set_child(m, s(n, f));
-                            var v = o.get_child(m);
-                            ((v.red = !0), (r.red = !0), (v.left.red = !1), (v.right.red = !1));
+                        if (o(h.get_child(!d)) || o(h.get_child(d))) {
+                            var m = a.right === n;
+                            o(h.get_child(d)) ? a.set_child(m, l(n, d)) : o(h.get_child(!d)) && a.set_child(m, s(n, d));
+                            var g = a.get_child(m);
+                            ((g.red = !0), (r.red = !0), (g.left.red = !1), (g.right.red = !1));
                         } else ((n.red = !1), (h.red = !0), (r.red = !0));
                 }
             }
@@ -83,4 +83,4 @@ function l(e, t) {
             null !== u
         );
     }),
-    (e.exports = o));
+    (e.exports = a));

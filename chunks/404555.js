@@ -402,13 +402,13 @@ var t = {
     r = Object.keys(t).join("|"),
     n = RegExp(r, "g"),
     i = RegExp(r, ""),
-    o = function (e) {
+    a = function (e) {
         return e.replace(n, function (e) {
             return t[e];
         });
     };
-((e.exports = o),
+((e.exports = a),
     (e.exports.has = function (e) {
         return !!e.match(i);
     }),
-    (e.exports.remove = o));
+    (e.exports.remove = a));

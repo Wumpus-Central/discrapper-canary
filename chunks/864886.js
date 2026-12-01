@@ -1,6 +1,6 @@
 let n = r(692714),
-    { MAX_LENGTH: i, MAX_SAFE_INTEGER: o } = r(376780),
-    { safeRe: a, t: s } = r(64672),
+    { MAX_LENGTH: i, MAX_SAFE_INTEGER: a } = r(376780),
+    { safeRe: o, t: s } = r(64672),
     l = r(131077),
     { compareIdentifiers: u } = r(931717);
 e.exports = class e {
@@ -14,23 +14,23 @@ e.exports = class e {
             (this.options = r),
             (this.loose = !!r.loose),
             (this.includePrerelease = !!r.includePrerelease));
-        let u = t.trim().match(r.loose ? a[s.LOOSE] : a[s.FULL]);
+        let u = t.trim().match(r.loose ? o[s.LOOSE] : o[s.FULL]);
         if (!u) throw TypeError(`Invalid Version: ${t}`);
         if (
             ((this.raw = t),
             (this.major = +u[1]),
             (this.minor = +u[2]),
             (this.patch = +u[3]),
-            this.major > o || this.major < 0)
+            this.major > a || this.major < 0)
         )
             throw TypeError("Invalid major version");
-        if (this.minor > o || this.minor < 0) throw TypeError("Invalid minor version");
-        if (this.patch > o || this.patch < 0) throw TypeError("Invalid patch version");
+        if (this.minor > a || this.minor < 0) throw TypeError("Invalid minor version");
+        if (this.patch > a || this.patch < 0) throw TypeError("Invalid patch version");
         (u[4]
             ? (this.prerelease = u[4].split(".").map((e) => {
                   if (/^[0-9]+$/.test(e)) {
                       let t = +e;
-                      if (t >= 0 && t < o) return t;
+                      if (t >= 0 && t < a) return t;
                   }
                   return e;
               }))

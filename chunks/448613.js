@@ -22,9 +22,9 @@ t.d(
                     : await l.A.getOrEnsurePrivateChannel(n),
                 R = d.A.getChannel(p);
             if (null == R) throw Error("Failed to open private channel");
-            let C = c.Ay.getSidebarState(c.fe);
+            let y = c.Ay.getSidebarState(c.fe);
             if (
-                (h && C?.type === u.PE.VIEW_MESSAGE_REQUEST && C.channelId === R.id && o.A.closeChannelSidebar(c.fe),
+                (h && y?.type === u.PE.VIEW_MESSAGE_REQUEST && y.channelId === R.id && o.A.closeChannelSidebar(c.fe),
                 null != m)
             )
                 (0, r.d)({

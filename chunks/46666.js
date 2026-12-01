@@ -15,7 +15,7 @@ e.exports = class e {
             l("comp", this));
     }
     parse(e) {
-        let t = this.options.loose ? o[a.COMPARATORLOOSE] : o[a.COMPARATOR],
+        let t = this.options.loose ? a[o.COMPARATORLOOSE] : a[o.COMPARATOR],
             r = e.match(t);
         if (!r) throw TypeError(`Invalid comparator: ${e}`);
         ((this.operator = void 0 !== r[1] ? r[1] : ""),
@@ -57,7 +57,7 @@ e.exports = class e {
     }
 };
 let i = r(131077),
-    { safeRe: o, t: a } = r(64672),
+    { safeRe: a, t: o } = r(64672),
     s = r(88701),
     l = r(692714),
     u = r(864886),

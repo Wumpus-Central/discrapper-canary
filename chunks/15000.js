@@ -14,10 +14,10 @@ var i = n(477900),
     h = n(80556),
     g = n(557722),
     A = n(413599),
-    E = n(870570),
+    v = n(870570),
     C = n(446868),
-    v = n(503698),
-    x = n.n(v),
+    E = n(503698),
+    x = n.n(E),
     _ = n(607399),
     b = n(821609),
     y = n(331322),
@@ -135,10 +135,10 @@ class P extends l.PureComponent {
 var k = n(87404),
     L = n(53516);
 function D() {
-    let { action: e, theme: t } = (0, a.cf)([E.A, A.A], () => ({ action: E.A.getAction(), theme: A.A.theme })),
-        v = C.A.getVerificationTypes(e),
+    let { action: e, theme: t } = (0, a.cf)([v.A, A.A], () => ({ action: v.A.getAction(), theme: A.A.theme })),
+        E = C.A.getVerificationTypes(e),
         [x, _] = l.useState(0),
-        b = (0, m.Ay)(v);
+        b = (0, m.Ay)(E);
     function y() {
         ((0, d.Cw)(),
             (0, o.mM)(
@@ -156,10 +156,10 @@ function D() {
             {
                 type: r.ImpressionTypes.MODAL,
                 name: r.ImpressionNames.USER_ACTION_REQUIRED,
-                properties: { verification_type: v[0], verification_types: v },
+                properties: { verification_type: E[0], verification_types: E },
             },
             {},
-            [v.toString()],
+            [E.toString()],
         ),
         l.useEffect(
             () => (
@@ -172,7 +172,7 @@ function D() {
         ),
         l.useEffect(() => {
             b?.[0] === j.Fz7.PHONE &&
-                v?.[0] === j.Fz7.EMAIL &&
+                E?.[0] === j.Fz7.EMAIL &&
                 (0, o.mM)(
                     async () => {
                         let { Alert: e } = await Promise.all([n.e(844331), n.e(542369)]).then(n.bind(n, 291064));
@@ -186,9 +186,9 @@ function D() {
                     },
                     { modalKey: k.Pr, Layer: h.Ay, onCloseCallback: y },
                 );
-        }, [v, b]),
+        }, [E, b]),
         (0, i.jsx)(P, {
-            types: v,
+            types: E,
             captchaKey: x,
             onCaptchaVerify: function (e) {
                 s.Bo.post({

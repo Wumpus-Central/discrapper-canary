@@ -1,35 +1,35 @@
 var n = r(518206);
 let i = new Map(),
-    o = new Set();
-function a() {
+    a = new Set();
+function o() {
     if ("u" < typeof window) return;
     function e(e) {
         return "propertyName" in e;
     }
     let t = (r) => {
-        let a = (0, n.wt)(r);
-        if (!e(r) || !a) return;
-        let s = i.get(a);
+        let o = (0, n.wt)(r);
+        if (!e(r) || !o) return;
+        let s = i.get(o);
         if (
             s &&
             (s.delete(r.propertyName),
-            0 === s.size && (a.removeEventListener("transitioncancel", t), i.delete(a)),
+            0 === s.size && (o.removeEventListener("transitioncancel", t), i.delete(o)),
             0 === i.size)
         ) {
-            for (let e of o) e();
-            o.clear();
+            for (let e of a) e();
+            a.clear();
         }
     };
     (document.body.addEventListener("transitionrun", (r) => {
-        let o = (0, n.wt)(r);
-        if (!e(r) || !o) return;
-        let a = i.get(o);
-        (a || ((a = new Set()), i.set(o, a), o.addEventListener("transitioncancel", t, { once: !0 })),
-            a.add(r.propertyName));
+        let a = (0, n.wt)(r);
+        if (!e(r) || !a) return;
+        let o = i.get(a);
+        (o || ((o = new Set()), i.set(a, o), a.addEventListener("transitioncancel", t, { once: !0 })),
+            o.add(r.propertyName));
     }),
         document.body.addEventListener("transitionend", t));
 }
-("u" > typeof document && ("loading" !== document.readyState ? a() : document.addEventListener("DOMContentLoaded", a)),
+("u" > typeof document && ("loading" !== document.readyState ? o() : document.addEventListener("DOMContentLoaded", o)),
     r.d(
         t,
         {},
@@ -37,7 +37,7 @@ function a() {
             v: function (e) {
                 requestAnimationFrame(() => {
                     for (let [e] of i) "isConnected" in e && !e.isConnected && i.delete(e);
-                    0 === i.size ? e() : o.add(e);
+                    0 === i.size ? e() : a.add(e);
                 });
             },
         },

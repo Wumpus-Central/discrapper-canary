@@ -11,7 +11,7 @@ e.exports = function (e) {
                 try {
                     t[i[0]] = decodeURIComponent(i[0]);
                 } catch (e) {
-                    var o = (function (e) {
+                    var a = (function (e) {
                         try {
                             return decodeURIComponent(e);
                         } catch (i) {
@@ -30,13 +30,13 @@ e.exports = function (e) {
                             return e;
                         }
                     })(i[0]);
-                    o !== i[0] && (t[i[0]] = o);
+                    a !== i[0] && (t[i[0]] = a);
                 }
                 i = n.exec(e);
             }
             t["%C2"] = "\uFFFD";
-            for (var a = Object.keys(t), s = 0; s < a.length; s++) {
-                var l = a[s];
+            for (var o = Object.keys(t), s = 0; s < o.length; s++) {
+                var l = o[s];
                 e = e.replace(RegExp(l, "g"), t[l]);
             }
             return e;

@@ -14,8 +14,8 @@ var n = (function () {
     })(),
     i = r(652925);
 r(562210);
-var o = r(498121),
-    a = r(540017),
+var a = r(498121),
+    o = r(540017),
     s = r(439834);
 e.exports = (function (e) {
     if ("function" != typeof e && null !== e)
@@ -27,8 +27,8 @@ e.exports = (function (e) {
             return t && ("object" == typeof t || "function" == typeof t) ? t : e;
         })(this, (t.__proto__ || Object.getPrototypeOf(t)).call(this));
         return (
-            (n._a = "number" == typeof e ? new o(e) : e),
-            (n._b = "number" == typeof r ? new o(r) : r),
+            (n._a = "number" == typeof e ? new a(e) : e),
+            (n._b = "number" == typeof r ? new a(r) : r),
             (n._listeners = {}),
             n
         );
@@ -72,7 +72,7 @@ e.exports = (function (e) {
             {
                 key: "interpolate",
                 value: function (e) {
-                    return new s(this, a.create(e));
+                    return new s(this, o.create(e));
                 },
             },
             {

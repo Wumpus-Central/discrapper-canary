@@ -14,8 +14,8 @@ var s = n(143236),
     E = n(324029),
     f = n(72611),
     C = n(546983),
-    I = n(613057),
-    S = n(652215),
+    _ = n(613057),
+    I = n(652215),
     O = n(264572).hp;
 try {
     o = h.Ay.requireModule("discord_erlpack");
@@ -24,7 +24,7 @@ try {
         o = h.Ay.requireModule("erlpack");
     } catch (e) {}
 }
-let _ = h.Ay.requireModule("discord_rpc").RPCWebSocket,
+let S = h.Ay.requireModule("discord_rpc").RPCWebSocket,
     k = window.GLOBAL_ENV.MARKETING_ENDPOINT,
     y = new a.A("RPCServer:WSS"),
     w = [];
@@ -41,7 +41,7 @@ function T() {
                       let e = r.address().port;
                       (y.info(`Starting on ${e}`), c.h.dispatch({ type: "RPC_SERVER_READY", port: e }));
                   };
-    r.listen(S.xEi + (e % S.sJq), "127.0.0.1", t);
+    r.listen(I.xEi + (e % I.sJq), "127.0.0.1", t);
 }
 function v(e, t, n) {
     let o = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 200,
@@ -62,21 +62,21 @@ function v(e, t, n) {
         t.writeHead(o, { ...r, ...s }),
         t.end(n));
 }
-function N(e, t, n, o) {
+function R(e, t, n, o) {
     let r = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : 0;
     v(e, t, { code: r, message: o }, n);
 }
-class R extends A.A {
+class L extends A.A {
     _socket;
     constructor(e, t, n) {
-        if ((super({ type: I.z4.WEBSOCKET }, t, n), -1 === ["etf", "json"].indexOf(n)))
-            throw new g.A({ closeCode: S.YI$.INVALID_ENCODING }, `Invalid Encoding: ${n}`);
+        if ((super({ type: _.z4.WEBSOCKET }, t, n), -1 === ["etf", "json"].indexOf(n)))
+            throw new g.A({ closeCode: I.YI$.INVALID_ENCODING }, `Invalid Encoding: ${n}`);
         if ("etf" === n && null == o)
-            throw new g.A({ closeCode: S.YI$.INVALID_ENCODING }, "Erlpack cannot be used on this client");
+            throw new g.A({ closeCode: I.YI$.INVALID_ENCODING }, "Erlpack cannot be used on this client");
         this._socket = e;
     }
     send(e) {
-        ((d.default.isLoggingOverlayEvents || (e.cmd !== S.e$_.OVERLAY && e.evt !== S.ZE4.OVERLAY)) &&
+        ((d.default.isLoggingOverlayEvents || (e.cmd !== I.e$_.OVERLAY && e.evt !== I.ZE4.OVERLAY)) &&
             y.info(`Socket Emit: ${this.id}`, (0, p.A)(e)),
             null != o && "etf" === this.encoding
                 ? this._socket.send(o.pack(e), { binary: !0 })
@@ -86,16 +86,16 @@ class R extends A.A {
         this._socket.close(e, t);
     }
 }
-class b extends A.A {
+class N extends A.A {
     _sendCallback;
     _closeCallback;
     constructor(e, t, n, o) {
-        if ((super({ type: I.z4.HTTP }, n, o), "json" !== o))
-            throw new g.A({ closeCode: S.YI$.INVALID_ENCODING }, `Invalid Encoding: ${o}`);
+        if ((super({ type: _.z4.HTTP }, n, o), "json" !== o))
+            throw new g.A({ closeCode: I.YI$.INVALID_ENCODING }, `Invalid Encoding: ${o}`);
         ((this._sendCallback = e), (this._closeCallback = t));
     }
     send(e) {
-        ((d.default.isLoggingOverlayEvents || e.cmd !== S.e$_.OVERLAY) && y.info(`Socket Emit: ${this.id}`, e),
+        ((d.default.isLoggingOverlayEvents || e.cmd !== I.e$_.OVERLAY) && y.info(`Socket Emit: ${this.id}`, e),
             this._sendCallback(e));
     }
     close(e, t) {
@@ -106,14 +106,14 @@ class P extends s.EventEmitter {
     constructor() {
         super();
         let e = 0;
-        ((r = _.http.createServer()).on("error", (t) => {
+        ((r = S.http.createServer()).on("error", (t) => {
             (y.error(`Error: ${t.message}`),
                 ("EADDRINUSE" === t.code || t.message.includes("EADDRINUSE")) && setTimeout(() => T(++e), 1e3));
         }),
             r.on("request", this.handleRequest.bind(this)),
             T(e));
         let t = { instanceId: r.instanceId ?? 0, server: r };
-        new _.ws.Server(t).on("connection", (e) => this.handleConnection(e));
+        new S.ws.Server(t).on("connection", (e) => this.handleConnection(e));
     }
     getPort() {
         return m(r.listening) ? r.address().port : null;
@@ -136,31 +136,31 @@ class P extends s.EventEmitter {
                         t.writeHead(301),
                         t.end());
                 },
-                l = new b(!s ? i : v.bind(null, e, t), !s ? i : N.bind(null, e, t, 400), Number(n.get("v")), r);
+                l = new N(!s ? i : v.bind(null, e, t), !s ? i : R.bind(null, e, t, 400), Number(n.get("v")), r);
             s
                 ? (0, C.j7)(l, m(e.headers).origin, n.get("client_id"))
                       .then(() => {
                           let n = "";
                           (e.on("data", (e) => (n += e)),
-                              e.on("error", () => N(e, t, 500, "Internal Server Error")),
+                              e.on("error", () => R(e, t, 500, "Internal Server Error")),
                               e.on("end", () => this.handleMessage(l, n)));
                       })
                       .catch((e) => {
                           let { code: t, message: n } = e;
                           return l.close(t, n);
                       })
-                : ((l.authorization.scopes = new Set([I.kw])),
+                : ((l.authorization.scopes = new Set([_.kw])),
                   this.handleMessage(l, decodeURIComponent(n.get("payload") ?? "")));
             return;
         }
-        N(e, t, 404, "Not Found");
+        R(e, t, 404, "Not Found");
     }
     handleConnection(e) {
         let t,
             n = new URLSearchParams(m(e.upgradeReq).url.split("?")[1]),
             o = m(e.upgradeReq).headers.origin ?? "";
         try {
-            t = new R(e, Number(n.get("v")), n.get("encoding") ?? "json");
+            t = new L(e, Number(n.get("v")), n.get("encoding") ?? "json");
         } catch (t) {
             e.close(t.code, t.message);
             return;
@@ -190,13 +190,13 @@ class P extends s.EventEmitter {
             else if ("string" == typeof t) n = JSON.parse(t);
             else throw Error();
         } catch (t) {
-            e.close(S.YI$.CLOSE_UNSUPPORTED, `Payload not ${e.encoding}`);
+            e.close(I.YI$.CLOSE_UNSUPPORTED, `Payload not ${e.encoding}`);
             return;
         }
-        ((d.default.isLoggingOverlayEvents || n.cmd !== S.e$_.OVERLAY) &&
+        ((d.default.isLoggingOverlayEvents || n.cmd !== I.e$_.OVERLAY) &&
             y.info(`Socket Message: ${e.id}`, (0, p.A)(n)),
             this.emit("request", e, n));
     }
 }
-let L = new P();
-n.d(t, {}, { default: L });
+let b = new P();
+n.d(t, {}, { default: b });

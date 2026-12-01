@@ -1,23 +1,23 @@
 var n,
-    a =
+    i =
         (this && this.__createBinding) ||
         (Object.create
             ? function (e, t, r, n) {
                   void 0 === n && (n = r);
-                  var a = Object.getOwnPropertyDescriptor(t, r);
-                  ((!a || ("get" in a ? !t.__esModule : a.writable || a.configurable)) &&
-                      (a = {
+                  var i = Object.getOwnPropertyDescriptor(t, r);
+                  ((!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) &&
+                      (i = {
                           enumerable: !0,
                           get: function () {
                               return t[r];
                           },
                       }),
-                      Object.defineProperty(e, n, a));
+                      Object.defineProperty(e, n, i));
               }
             : function (e, t, r, n) {
                   (void 0 === n && (n = r), (e[n] = t[r]));
               }),
-    i =
+    a =
         (this && this.__setModuleDefault) ||
         (Object.create
             ? function (e, t) {
@@ -26,7 +26,7 @@ var n,
             : function (e, t) {
                   e.default = t;
               }),
-    s =
+    o =
         (this && this.__importStar) ||
         ((n = function (e) {
             return (n =
@@ -40,10 +40,10 @@ var n,
         function (e) {
             if (e && e.__esModule) return e;
             var t = {};
-            if (null != e) for (var r = n(e), s = 0; s < r.length; s++) "default" !== r[s] && a(t, e, r[s]);
-            return (i(t, e), t);
+            if (null != e) for (var r = n(e), o = 0; o < r.length; o++) "default" !== r[o] && i(t, e, r[o]);
+            return (a(t, e), t);
         }),
-    o =
+    s =
         (this && this.__importDefault) ||
         function (e) {
             return e && e.__esModule ? e : { default: e };
@@ -66,82 +66,82 @@ var n,
     (t.parseDate = function (e, r, n) {
         return t.casual.parseDate(e, r, n);
     }),
-    (t.createCasualConfiguration = A),
-    (t.createConfiguration = E));
-let u = r(550550),
-    l = r(329454);
+    (t.createCasualConfiguration = S),
+    (t.createConfiguration = P));
+let l = r(550550),
+    u = r(329454);
 Object.defineProperty(t, "Chrono", {
     enumerable: !0,
     get: function () {
-        return l.Chrono;
+        return u.Chrono;
     },
 });
-let d = r(115835);
+let c = r(115835);
 (Object.defineProperty(t, "ParsingResult", {
     enumerable: !0,
     get: function () {
-        return d.ParsingResult;
+        return c.ParsingResult;
     },
 }),
     Object.defineProperty(t, "ParsingComponents", {
         enumerable: !0,
         get: function () {
-            return d.ParsingComponents;
+            return c.ParsingComponents;
         },
     }),
     Object.defineProperty(t, "ReferenceWithTimezone", {
         enumerable: !0,
         get: function () {
-            return d.ReferenceWithTimezone;
+            return c.ReferenceWithTimezone;
         },
     }));
-let c = r(115004);
+let d = r(115004);
 (Object.defineProperty(t, "Meridiem", {
     enumerable: !0,
     get: function () {
-        return c.Meridiem;
+        return d.Meridiem;
     },
 }),
     Object.defineProperty(t, "Weekday", {
         enumerable: !0,
         get: function () {
-            return c.Weekday;
+            return d.Weekday;
         },
     }));
-let m = o(r(888234)),
-    f = o(r(952421)),
-    g = o(r(546778)),
-    h = o(r(954885)),
-    p = o(r(88174)),
-    y = o(r(102865)),
-    P = o(r(195858)),
-    T = o(r(232415)),
-    _ = o(r(521556)),
-    M = o(r(354887)),
-    D = o(r(786100)),
-    b = o(r(377127)),
-    R = o(r(192672)),
-    C = o(r(451698));
-function A() {
-    let e = E();
-    return (e.parsers.unshift(new P.default()), e);
+let f = s(r(888234)),
+    p = s(r(952421)),
+    h = s(r(546778)),
+    m = s(r(954885)),
+    g = s(r(88174)),
+    y = s(r(102865)),
+    v = s(r(195858)),
+    b = s(r(232415)),
+    w = s(r(521556)),
+    _ = s(r(354887)),
+    E = s(r(786100)),
+    x = s(r(377127)),
+    C = s(r(192672)),
+    T = s(r(451698));
+function S() {
+    let e = P();
+    return (e.parsers.unshift(new v.default()), e);
 }
-function E() {
-    let e = (0, u.includeCommonConfiguration)({
+function P() {
+    let e = (0, l.includeCommonConfiguration)({
         parsers: [
-            new T.default(),
-            new f.default(),
-            new M.default(),
-            new h.default(),
             new b.default(),
-            new y.default(),
-            new D.default(),
             new p.default(),
             new _.default(),
+            new m.default(),
+            new x.default(),
+            new y.default(),
+            new E.default(),
             new g.default(),
+            new w.default(),
+            new h.default(),
         ],
-        refiners: [new R.default(), new C.default()],
+        refiners: [new C.default(), new T.default()],
     });
-    return ((e.refiners = e.refiners.filter((e) => !(e instanceof m.default))), e);
+    return ((e.refiners = e.refiners.filter((e) => !(e instanceof f.default))), e);
 }
-((t.hant = s(r(543544))), (t.hans = s(r(735277))), (t.casual = new l.Chrono(A())), (t.strict = new l.Chrono(E())));
+((t.hant = o(r(543544))), (t.hans = o(r(735277))), (t.casual = new u.Chrono(S())), (t.strict = new u.Chrono(P())));

@@ -37,18 +37,18 @@ var n =
         t.dataFormatterCache =
         t.makeDataFormatters =
             void 0));
-var o = r(19751);
+var a = r(19751);
 Object.defineProperty(t, "makeDataFormatters", {
     enumerable: !0,
     get: function () {
-        return o.makeDataFormatters;
+        return a.makeDataFormatters;
     },
 });
-var a = r(573313);
+var o = r(573313);
 Object.defineProperty(t, "dataFormatterCache", {
     enumerable: !0,
     get: function () {
-        return a.dataFormatterCache;
+        return o.dataFormatterCache;
     },
 });
 var s = r(524641);
@@ -92,41 +92,41 @@ Object.defineProperty(t, "InternalIntlMessage", {
         return c.InternalIntlMessage;
     },
 });
-var f = r(765539);
+var d = r(765539);
 (Object.defineProperty(t, "createLoader", {
     enumerable: !0,
     get: function () {
-        return f.createLoader;
+        return d.createLoader;
     },
 }),
     Object.defineProperty(t, "loadAllMessagesInLocale", {
         enumerable: !0,
         get: function () {
-            return f.loadAllMessagesInLocale;
+            return d.loadAllMessagesInLocale;
         },
     }),
     Object.defineProperty(t, "waitForAllDefaultIntlMessagesLoaded", {
         enumerable: !0,
         get: function () {
-            return f.waitForAllDefaultIntlMessagesLoaded;
+            return d.waitForAllDefaultIntlMessagesLoaded;
         },
     }),
     Object.defineProperty(t, "MessageLoader", {
         enumerable: !0,
         get: function () {
-            return f.MessageLoader;
+            return d.MessageLoader;
         },
     }));
-var d = r(371688);
+var f = r(371688);
 (Object.defineProperty(t, "chainMessagesObjects", {
     enumerable: !0,
     get: function () {
-        return d.chainMessagesObjects;
+        return f.chainMessagesObjects;
     },
 }),
     Object.defineProperty(t, "makeMessagesProxy", {
         enumerable: !0,
         get: function () {
-            return d.makeMessagesProxy;
+            return f.makeMessagesProxy;
         },
     }));

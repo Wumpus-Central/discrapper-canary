@@ -1,97 +1,97 @@
-i.d(t, { A: () => k });
-var n = i(477900),
-    l = i(582128),
-    s = i(265872),
-    o = i(866665),
-    r = i(408278),
-    a = i(783977),
-    c = i(855986),
-    u = i(393001),
-    d = i(916099),
-    m = i(175841),
-    g = i(555704),
-    E = i(406810),
-    I = i(48507),
-    h = i(165862),
-    j = i(477782),
-    f = i(554375),
-    y = i(817281),
-    x = i(4703),
-    A = i(121681),
-    p = i(7584),
-    N = i(964404),
-    C = i(690521),
-    S = i(627167),
-    O = i(522174),
-    v = i(792996),
-    b = i(513075);
-let P = u.A.convert.fromCodePoint("1f44b"),
-    L = [
-        { order: S.N.DEFAULT, label: v.t.bBvAEH, icon: d.ListBulletsIcon },
-        { order: S.N.NEWEST, label: O.default.L7XfA6, icon: m.SparklesIcon },
-        { order: S.N.FREQUENT, label: O.default.rt73eS, icon: g.AnalyticsIcon },
-        { order: S.N.RECENT, label: O.default["+ARzoH"], icon: E.ClockIcon },
-        { order: S.N.ALPHABETICAL, label: O.default.LzorWu, icon: I.LettersIcon },
+n.d(t, { A: () => M });
+var i = n(477900),
+    s = n(582128),
+    l = n(265872),
+    r = n(866665),
+    a = n(408278),
+    o = n(783977),
+    c = n(855986),
+    u = n(393001),
+    d = n(916099),
+    m = n(175841),
+    E = n(555704),
+    f = n(406810),
+    I = n(48507),
+    g = n(165862),
+    h = n(477782),
+    A = n(554375),
+    p = n(817281),
+    N = n(4703),
+    _ = n(121681),
+    C = n(7584),
+    j = n(964404),
+    y = n(690521),
+    x = n(627167),
+    S = n(522174),
+    O = n(792996),
+    b = n(513075);
+let T = u.A.convert.fromCodePoint("1f44b"),
+    v = [
+        { order: x.N.DEFAULT, label: O.t.bBvAEH, icon: d.ListBulletsIcon },
+        { order: x.N.NEWEST, label: S.default.L7XfA6, icon: m.SparklesIcon },
+        { order: x.N.FREQUENT, label: S.default.rt73eS, icon: E.AnalyticsIcon },
+        { order: x.N.RECENT, label: S.default["+ARzoH"], icon: f.ClockIcon },
+        { order: x.N.ALPHABETICAL, label: S.default.LzorWu, icon: I.LettersIcon },
     ];
-function _(e) {
-    return C.Ay.getURL(P + e);
-}
 function R(e) {
-    let { surrogate: t } = e;
-    return (0, n.jsx)("img", { "aria-hidden": !0, alt: "", className: b.N, src: _(t) });
+    return y.Ay.getURL(T + e);
 }
-function D(e) {
-    let { onClose: t, showSortOptions: i } = e,
-        l = (0, c.bG)([A.Ay], () => A.Ay.diversitySurrogate),
-        s = (0, c.bG)([N.Ay], () => N.Ay.emojiPickerSortOrder);
-    return (0, n.jsx)(h.W, {
+function L(e) {
+    let { surrogate: t } = e;
+    return (0, i.jsx)("img", { "aria-hidden": !0, alt: "", className: b.N, src: R(t) });
+}
+function P(e) {
+    let { onClose: t, showSortOptions: n } = e,
+        s = (0, c.bG)([_.Ay], () => _.Ay.diversitySurrogate),
+        l = (0, c.bG)([j.Ay], () => j.Ay.emojiPickerSortOrder);
+    return (0, i.jsx)(g.W, {
         navId: "emoji-picker-options",
         onClose: t,
         onSelect: void 0,
-        "aria-label": v.intl.string(v.t["+1H47t"]),
-        children: (0, n.jsxs)(j.rX, {
+        "aria-label": O.intl.string(O.t["+1H47t"]),
+        children: (0, i.jsxs)(h.rX, {
             children: [
-                i
-                    ? (0, n.jsx)(j.Dr, {
+                n
+                    ? (0, i.jsx)(h.Dr, {
                           id: "sort-by",
-                          label: v.intl.string(v.t.LxVjvJ),
-                          children: L.map((e) => {
-                              let { order: i, label: l, icon: o } = e;
-                              return (0, n.jsx)(
-                                  j.iD,
+                          label: O.intl.string(O.t.LxVjvJ),
+                          children: v.map((e) => {
+                              let { order: n, label: s, icon: r } = e;
+                              return (0, i.jsx)(
+                                  h.iD,
                                   {
-                                      id: `sort-by-${i}`,
+                                      id: `sort-by-${n}`,
                                       group: "emoji-sort-order",
-                                      label: v.intl.string(l),
-                                      leftIcon: o,
-                                      leadingAccessory: { type: "icon", icon: o },
-                                      checked: s === i,
+                                      label: O.intl.string(s),
+                                      leftIcon: r,
+                                      leadingAccessory: { type: "icon", icon: r },
+                                      checked: l === n,
                                       action: () => {
-                                          (t(), y.Ay.updatedUnsyncedSettings({ emojiPickerSortOrder: i }));
+                                          (t(), p.Ay.updatedUnsyncedSettings({ emojiPickerSortOrder: n }));
                                       },
                                   },
-                                  i,
+                                  n,
                               );
                           }),
                       })
                     : null,
-                (0, n.jsx)(j.Dr, {
+                (0, i.jsx)(h.Dr, {
                     id: "skin-tone",
-                    label: v.intl.string(O.default.Qaxl2i),
-                    icon: (0, n.jsx)(R, { surrogate: l }),
-                    leadingAccessory: { type: "emoji", src: _(l) },
-                    children: ["", ...p.W$].map((e) =>
-                        (0, n.jsx)(
-                            j.iD,
+                    label: O.intl.string(S.default.Qaxl2i),
+                    icon: (0, i.jsx)(L, { surrogate: s }),
+                    leadingAccessory: { type: "emoji", src: R(s) },
+                    children: ["", ...C.W$].map((e) =>
+                        (0, i.jsx)(
+                            h.iD,
                             {
                                 id: `skin-tone-${"" === e ? "default" : e}`,
                                 group: "emoji-skin-tone",
-                                label: (0, x.r)(e),
-                                leftIcon: (0, n.jsx)(R, { surrogate: e }),
-                                leadingAccessory: { type: "emoji", src: _(e) },
-                                checked: l === e,
+                                label: (0, N.r)(e),
+                                leftIcon: (0, i.jsx)(L, { surrogate: e }),
+                                leadingAccessory: { type: "emoji", src: R(e) },
+                                checked: s === e,
                                 action: () => {
-                                    (t(), (0, f.dK)(e));
+                                    (t(), (0, A.dK)(e));
                                 },
                             },
                             e,
@@ -102,31 +102,31 @@ function D(e) {
         }),
     });
 }
-function k(e) {
+function M(e) {
     let { showSortOptions: t } = e,
-        i = l.useRef(null);
-    return (0, n.jsx)(s.Y, {
-        targetElementRef: i,
+        n = s.useRef(null);
+    return (0, i.jsx)(l.Y, {
+        targetElementRef: n,
         position: "bottom",
         align: "right",
         renderPopout: (e) => {
-            let { closePopout: i } = e;
-            return (0, n.jsx)(D, { onClose: i, showSortOptions: t });
+            let { closePopout: n } = e;
+            return (0, i.jsx)(P, { onClose: n, showSortOptions: t });
         },
         children: (e, t) => {
-            let { isShown: l } = t;
-            return (0, n.jsx)("div", {
-                ref: i,
-                children: (0, n.jsx)(o.m, {
-                    text: v.intl.string(v.t["+1H47t"]),
-                    shouldShow: !l,
+            let { isShown: s } = t;
+            return (0, i.jsx)("div", {
+                ref: n,
+                children: (0, i.jsx)(r.m, {
+                    text: O.intl.string(O.t["+1H47t"]),
+                    shouldShow: !s,
                     ariaHidden: !0,
-                    children: (0, n.jsx)(r.K, {
+                    children: (0, i.jsx)(a.K, {
                         ...e,
-                        icon: a.FiltersHorizontalIcon,
+                        icon: o.FiltersHorizontalIcon,
                         variant: "icon-only",
                         size: "sm",
-                        "aria-label": v.intl.string(v.t["+1H47t"]),
+                        "aria-label": O.intl.string(O.t["+1H47t"]),
                         "aria-haspopup": "menu",
                     }),
                 }),

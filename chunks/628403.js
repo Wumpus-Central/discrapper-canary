@@ -1,7 +1,7 @@
 ((t.EmptyDuration = void 0),
     (t.addDuration = function (e, t) {
-        var r, n, a, i, s, o, u;
-        let l = new Date(e);
+        var r, n, i, a, o, s, l;
+        let u = new Date(e);
         if (
             (t.y && ((t.year = t.y), delete t.y),
             t.mo && ((t.month = t.mo), delete t.mo),
@@ -15,59 +15,59 @@
             "year" in t)
         ) {
             let e = Math.floor(t.year);
-            l.setFullYear(l.getFullYear() + e);
+            u.setFullYear(u.getFullYear() + e);
             let n = t.year - e;
             n > 0 && ((t.month = null != (r = null == t ? void 0 : t.month) ? r : 0), (t.month += 12 * n));
         }
         if ("quarter" in t) {
             let e = Math.floor(t.quarter);
-            l.setMonth(l.getMonth() + 3 * e);
+            u.setMonth(u.getMonth() + 3 * e);
         }
         if ("month" in t) {
             let e = Math.floor(t.month);
-            l.setMonth(l.getMonth() + e);
+            u.setMonth(u.getMonth() + e);
             let r = t.month - e;
             r > 0 && ((t.week = null != (n = null == t ? void 0 : t.week) ? n : 0), (t.week += 4 * r));
         }
         if ("week" in t) {
             let e = Math.floor(t.week);
-            l.setDate(l.getDate() + 7 * e);
+            u.setDate(u.getDate() + 7 * e);
             let r = t.week - e;
-            r > 0 && ((t.day = null != (a = null == t ? void 0 : t.day) ? a : 0), (t.day += Math.round(7 * r)));
+            r > 0 && ((t.day = null != (i = null == t ? void 0 : t.day) ? i : 0), (t.day += Math.round(7 * r)));
         }
         if ("day" in t) {
             let e = Math.floor(t.day);
-            l.setDate(l.getDate() + e);
+            u.setDate(u.getDate() + e);
             let r = t.day - e;
-            r > 0 && ((t.hour = null != (i = null == t ? void 0 : t.hour) ? i : 0), (t.hour += Math.round(24 * r)));
+            r > 0 && ((t.hour = null != (a = null == t ? void 0 : t.hour) ? a : 0), (t.hour += Math.round(24 * r)));
         }
         if ("hour" in t) {
             let e = Math.floor(t.hour);
-            l.setHours(l.getHours() + e);
+            u.setHours(u.getHours() + e);
             let r = t.hour - e;
             r > 0 &&
-                ((t.minute = null != (s = null == t ? void 0 : t.minute) ? s : 0), (t.minute += Math.round(60 * r)));
+                ((t.minute = null != (o = null == t ? void 0 : t.minute) ? o : 0), (t.minute += Math.round(60 * r)));
         }
         if ("minute" in t) {
             let e = Math.floor(t.minute);
-            l.setMinutes(l.getMinutes() + e);
+            u.setMinutes(u.getMinutes() + e);
             let r = t.minute - e;
             r > 0 &&
-                ((t.second = null != (o = null == t ? void 0 : t.second) ? o : 0), (t.second += Math.round(60 * r)));
+                ((t.second = null != (s = null == t ? void 0 : t.second) ? s : 0), (t.second += Math.round(60 * r)));
         }
         if ("second" in t) {
             let e = Math.floor(t.second);
-            l.setSeconds(l.getSeconds() + e);
+            u.setSeconds(u.getSeconds() + e);
             let r = t.second - e;
             r > 0 &&
-                ((t.millisecond = null != (u = null == t ? void 0 : t.millisecond) ? u : 0),
+                ((t.millisecond = null != (l = null == t ? void 0 : t.millisecond) ? l : 0),
                 (t.millisecond += Math.round(1e3 * r)));
         }
         if ("millisecond" in t) {
             let e = Math.floor(t.millisecond);
-            l.setMilliseconds(l.getMilliseconds() + e);
+            u.setMilliseconds(u.getMilliseconds() + e);
         }
-        return l;
+        return u;
     }),
     (t.reverseDuration = function (e) {
         let t = {};

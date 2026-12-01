@@ -1,7 +1,7 @@
 var n = r(582128),
     i = r(976245);
-let o = (e) => e;
-function a(e, t = o) {
+let a = (e) => e;
+function o(e, t = a) {
     let r = n.useSyncExternalStore(
         e.subscribe,
         n.useCallback(() => t(e.getState()), [e, t]),
@@ -11,7 +11,7 @@ function a(e, t = o) {
 }
 let s = (e) => {
     let t = (0, i.y)(e),
-        r = (e) => a(t, e);
+        r = (e) => o(t, e);
     return (Object.assign(r, t), r);
 };
-r.d(t, {}, { P: a, v: (e) => (e ? s(e) : s) });
+r.d(t, {}, { P: o, v: (e) => (e ? s(e) : s) });

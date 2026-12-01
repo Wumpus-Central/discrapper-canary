@@ -1,11 +1,11 @@
 var n = r(852015),
     i = r(82180),
-    o = r(679314);
-let a = { readUnknownField: !0, readerFactory: (e) => new s(e) };
+    a = r(679314);
+let o = { readUnknownField: !0, readerFactory: (e) => new s(e) };
 class s {
     constructor(e, t) {
-        ((this.varint64 = o.ls),
-            (this.uint32 = o.Gn),
+        ((this.varint64 = a.ls),
+            (this.uint32 = a.Gn),
             (this.buf = e),
             (this.len = e.length),
             (this.pos = 0),
@@ -101,7 +101,7 @@ r.d(
     {
         V: s,
         e: function (e) {
-            return e ? Object.assign(Object.assign({}, a), e) : a;
+            return e ? Object.assign(Object.assign({}, o), e) : o;
         },
     },
 );

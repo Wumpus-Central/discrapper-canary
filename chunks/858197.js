@@ -1,23 +1,23 @@
 var n,
-    a =
+    i =
         (this && this.__createBinding) ||
         (Object.create
             ? function (e, t, r, n) {
                   void 0 === n && (n = r);
-                  var a = Object.getOwnPropertyDescriptor(t, r);
-                  ((!a || ("get" in a ? !t.__esModule : a.writable || a.configurable)) &&
-                      (a = {
+                  var i = Object.getOwnPropertyDescriptor(t, r);
+                  ((!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) &&
+                      (i = {
                           enumerable: !0,
                           get: function () {
                               return t[r];
                           },
                       }),
-                      Object.defineProperty(e, n, a));
+                      Object.defineProperty(e, n, i));
               }
             : function (e, t, r, n) {
                   (void 0 === n && (n = r), (e[n] = t[r]));
               }),
-    i =
+    a =
         (this && this.__setModuleDefault) ||
         (Object.create
             ? function (e, t) {
@@ -26,7 +26,7 @@ var n,
             : function (e, t) {
                   e.default = t;
               }),
-    s =
+    o =
         (this && this.__importStar) ||
         ((n = function (e) {
             return (n =
@@ -40,8 +40,8 @@ var n,
         function (e) {
             if (e && e.__esModule) return e;
             var t = {};
-            if (null != e) for (var r = n(e), s = 0; s < r.length; s++) "default" !== r[s] && a(t, e, r[s]);
-            return (i(t, e), t);
+            if (null != e) for (var r = n(e), o = 0; o < r.length; o++) "default" !== r[o] && i(t, e, r[o]);
+            return (a(t, e), t);
         });
 (Object.defineProperty(t, "__esModule", { value: !0 }),
     (t.casual =
@@ -72,63 +72,63 @@ var n,
     (t.parseDate = function (e, r, n) {
         return t.casual.parseDate(e, r, n);
     }));
-let o = s(r(336321));
-t.en = o;
-let u = r(329454);
+let s = o(r(336321));
+t.en = s;
+let l = r(329454);
 (Object.defineProperty(t, "Chrono", {
     enumerable: !0,
     get: function () {
-        return u.Chrono;
+        return l.Chrono;
     },
 }),
     Object.defineProperty(t, "ParsingContext", {
         enumerable: !0,
         get: function () {
-            return u.ParsingContext;
+            return l.ParsingContext;
         },
     }));
-let l = r(115835);
+let u = r(115835);
 (Object.defineProperty(t, "ParsingResult", {
     enumerable: !0,
     get: function () {
-        return l.ParsingResult;
+        return u.ParsingResult;
     },
 }),
     Object.defineProperty(t, "ParsingComponents", {
         enumerable: !0,
         get: function () {
-            return l.ParsingComponents;
+            return u.ParsingComponents;
         },
     }),
     Object.defineProperty(t, "ReferenceWithTimezone", {
         enumerable: !0,
         get: function () {
-            return l.ReferenceWithTimezone;
+            return u.ReferenceWithTimezone;
         },
     }));
-let d = r(115004);
+let c = r(115004);
 (Object.defineProperty(t, "Meridiem", {
     enumerable: !0,
     get: function () {
-        return d.Meridiem;
+        return c.Meridiem;
     },
 }),
     Object.defineProperty(t, "Weekday", {
         enumerable: !0,
         get: function () {
-            return d.Weekday;
+            return c.Weekday;
         },
     }),
-    (t.de = s(r(820685))),
-    (t.fr = s(r(632182))),
-    (t.ja = s(r(796671))),
-    (t.pt = s(r(454474))),
-    (t.nl = s(r(702728))),
-    (t.zh = s(r(293952))),
-    (t.ru = s(r(322883))),
-    (t.es = s(r(820446))),
-    (t.uk = s(r(162310))),
-    (t.it = s(r(717091))),
-    (t.sv = s(r(963059))),
-    (t.strict = o.strict),
-    (t.casual = o.casual));
+    (t.de = o(r(820685))),
+    (t.fr = o(r(632182))),
+    (t.ja = o(r(796671))),
+    (t.pt = o(r(454474))),
+    (t.nl = o(r(702728))),
+    (t.zh = o(r(293952))),
+    (t.ru = o(r(322883))),
+    (t.es = o(r(820446))),
+    (t.uk = o(r(162310))),
+    (t.it = o(r(717091))),
+    (t.sv = o(r(963059))),
+    (t.strict = s.strict),
+    (t.casual = s.casual));

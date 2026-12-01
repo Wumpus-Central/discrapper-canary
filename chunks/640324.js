@@ -1,16 +1,16 @@
 var n = r(582128),
     i = r(230240);
-let o = {
+let a = {
     CollectionRoot(e) {
         let { collection: t, renderDropIndicator: r } = e;
-        return a(t, null, r);
+        return o(t, null, r);
     },
     CollectionBranch(e) {
         let { collection: t, parent: r, renderDropIndicator: n } = e;
-        return a(t, r, n);
+        return o(t, r, n);
     },
 };
-function a(e, t, r) {
+function o(e, t, r) {
     return (0, i.p)({
         items: t ? e.getChildren(t.key) : e,
         dependencies: [r],
@@ -25,10 +25,10 @@ function a(e, t, r) {
                       i,
                       (function (e, t, r) {
                           let i = t.key,
-                              o = e.getKeyAfter(i),
-                              a = null != o ? e.getItem(o) : null;
-                          for (; null != a && "item" !== a.type;)
-                              a = null != (o = e.getKeyAfter(a.key)) ? e.getItem(o) : null;
+                              a = e.getKeyAfter(i),
+                              o = null != a ? e.getItem(a) : null;
+                          for (; null != o && "item" !== o.type;)
+                              o = null != (a = e.getKeyAfter(o.key)) ? e.getItem(a) : null;
                           let s = null != t.nextKey ? e.getItem(t.nextKey) : null;
                           for (; null != s && "item" !== s.type;) s = null != s.nextKey ? e.getItem(s.nextKey) : null;
                           let l = [];
@@ -36,7 +36,7 @@ function a(e, t, r) {
                               let i = t;
                               for (
                                   ;
-                                  i?.type === "item" && (!a || (i.parentKey !== a.parentKey && a.level < i.level));
+                                  i?.type === "item" && (!o || (i.parentKey !== o.parentKey && o.level < i.level));
                               ) {
                                   let t = r({ type: "item", key: i.key, dropPosition: "after" });
                                   ((0, n.isValidElement)(t) &&
@@ -51,12 +51,12 @@ function a(e, t, r) {
         },
     });
 }
-let s = (0, n.createContext)(o);
+let s = (0, n.createContext)(a);
 r.d(
     t,
     {},
     {
-        N: o,
+        N: a,
         l2: function (e) {
             return (0, n.useMemo)(() => (null != e ? new Set([e]) : null), [e]);
         },

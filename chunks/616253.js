@@ -21,8 +21,8 @@ var n =
             return (r && e(t.prototype, r), n && e(t, n), t);
         };
     })(),
-    o = r(562210),
-    a = r(652925),
+    a = r(562210),
+    o = r(652925),
     s = r(885452),
     l = r(764138);
 e.exports = (function (e) {
@@ -36,7 +36,7 @@ e.exports = (function (e) {
         })(this, (t.__proto__ || Object.getPrototypeOf(t)).call(this));
         return (
             !(e = l.current(e) || {}).transform ||
-                e.transform instanceof o ||
+                e.transform instanceof a ||
                 (e = n({}, e, { transform: new s(e.transform) })),
             (r._style = e),
             r
@@ -54,7 +54,7 @@ e.exports = (function (e) {
                     var e = {};
                     for (var t in this._style) {
                         var r = this._style[t];
-                        r instanceof o ? (e[t] = r.__getValue()) : (e[t] = r);
+                        r instanceof a ? (e[t] = r.__getValue()) : (e[t] = r);
                     }
                     return e;
                 },
@@ -65,7 +65,7 @@ e.exports = (function (e) {
                     var e = {};
                     for (var t in this._style) {
                         var r = this._style[t];
-                        r instanceof o && (e[t] = r.__getAnimatedValue());
+                        r instanceof a && (e[t] = r.__getAnimatedValue());
                     }
                     return e;
                 },
@@ -75,7 +75,7 @@ e.exports = (function (e) {
                 value: function () {
                     for (var e in this._style) {
                         var t = this._style[e];
-                        t instanceof o && t.__addChild(this);
+                        t instanceof a && t.__addChild(this);
                     }
                 },
             },
@@ -84,11 +84,11 @@ e.exports = (function (e) {
                 value: function () {
                     for (var e in this._style) {
                         var t = this._style[e];
-                        t instanceof o && t.__removeChild(this);
+                        t instanceof a && t.__removeChild(this);
                     }
                 },
             },
         ]),
         t
     );
-})(a);
+})(o);

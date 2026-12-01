@@ -460,8 +460,8 @@ let e5 = function (e) {
         : null;
 };
 var e3 = n(240864),
-    e6 = n(89366),
-    e8 = n(202639);
+    e8 = n(89366),
+    e6 = n(202639);
 let e4 = (0, a.throttle)(
     function (e) {
         let {
@@ -1223,10 +1223,10 @@ let tP = function (e) {
                             Y(!0));
                     },
                 }),
-                E = (0, eq.LE)((0, e6.qD)(), eP.pe.TIER_2) ?? eg.intl.string(eg.t.BmJkbd);
+                E = (0, eq.LE)((0, e8.qD)(), eP.pe.TIER_2) ?? eg.intl.string(eg.t.BmJkbd);
             return {
                 onScroll: p,
-                upsell: (0, l.jsx)(e8.d, {
+                upsell: (0, l.jsx)(e6.d, {
                     showUpsell: g,
                     text: x,
                     button: E,
@@ -1733,8 +1733,8 @@ let t3 = function (e) {
         })
     );
 };
-var t6 = n(964404),
-    t8 = n(712687),
+var t8 = n(964404),
+    t6 = n(712687),
     t4 = n(188567),
     t7 = n(49999),
     t9 = n(732139),
@@ -1778,7 +1778,7 @@ let nn = 498 + t9.as.MEDIUM,
             z = i.useRef(null),
             { drawerWidth: q, handleDrawerResizeHandleMouseDown: $ } = (function (e) {
                 let { positionContainerRef: t, drawerRef: n, orientation: l } = e,
-                    r = (0, d.bG)([t6.Ay], () => t6.Ay.expressionPickerWidth),
+                    r = (0, d.bG)([t8.Ay], () => t8.Ay.expressionPickerWidth),
                     [s, a] = i.useState(window.innerWidth),
                     [u, c] = i.useState(r ?? ep.wp.MIN),
                     h = i.useMemo(() => {
@@ -1848,7 +1848,7 @@ let nn = 498 + t9.as.MEDIUM,
             et && (0, v.Fp)();
         }, [et]);
         let en = (0, F.RQ)((e) => e.showEmojiPacks || null != e.showSelectedEmojiPackId),
-            el = (0, d.bG)([t8.A], () => t8.A.isOpen()),
+            el = (0, d.bG)([t6.A], () => t6.A.isOpen()),
             ei = null != B,
             er = (0, m.LA)(B ?? ""),
             es = P.gifs?.allowSending && !u.Fr && null != a,
@@ -2148,7 +2148,7 @@ let nm = i.memo(function (e) {
             { renderWindow: z, windowDispatch: q } = i.useContext(k.Ay),
             { height: $, handleResizeHandleMouseDown: Q } = (function (e) {
                 let { containerRef: t, positionTargetRef: n, renderWindow: l } = e,
-                    r = (0, d.bG)([t6.Ay], () => t6.Ay.expressionPickerHeight) ?? 600,
+                    r = (0, d.bG)([t8.Ay], () => t8.Ay.expressionPickerHeight) ?? 600,
                     [s, a] = i.useState(l.innerHeight - 16),
                     u = i.useCallback(() => {
                         let e = n.current;
@@ -2199,7 +2199,7 @@ let nm = i.memo(function (e) {
             ee && (0, v.Fp)();
         }, [ee]);
         let et = (0, F.RQ)((e) => e.showEmojiPacks || null != e.showSelectedEmojiPackId),
-            en = (0, d.bG)([t8.A], () => t8.A.isOpen()),
+            en = (0, d.bG)([t6.A], () => t6.A.isOpen()),
             el = null != W,
             ei = (0, m.LA)(W ?? ""),
             er = L.gifs?.allowSending && !u.Fr && null != a,

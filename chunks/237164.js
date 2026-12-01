@@ -1,16 +1,16 @@
 var n = r(691262),
     i = r(264048),
-    o = r(698982),
-    a = r(415922);
+    a = r(698982),
+    o = r(415922);
 function s(e, t, r) {
     var n = "string" == typeof e ? s.__parse(e) : e;
     if (!(n && "messageFormatPattern" === n.type)) throw TypeError("A message must be provided as a String or AST.");
     ((r = this._mergeFormats(s.formats, r)), i.defineProperty(this, "_locale", { value: this._resolveLocale(t) }));
-    var o = this._findPluralRuleFunction(this._locale),
-        a = this._compilePattern(n, t, r, o),
+    var a = this._findPluralRuleFunction(this._locale),
+        o = this._compilePattern(n, t, r, a),
         l = this;
     this.format = function (e) {
-        return l._format(a, e);
+        return l._format(o, e);
     };
 }
 ((t.default = s),
@@ -40,13 +40,13 @@ function s(e, t, r) {
             s.__localeData__[e.locale.toLowerCase()] = e;
         },
     }),
-    i.defineProperty(s, "__parse", { value: a.default.parse }),
+    i.defineProperty(s, "__parse", { value: o.default.parse }),
     i.defineProperty(s, "defaultLocale", { enumerable: !0, writable: !0, value: void 0 }),
     (s.prototype.resolvedOptions = function () {
         return { locale: this._locale };
     }),
     (s.prototype._compilePattern = function (e, t, r, n) {
-        return new o.default(t, r, n).compile(e);
+        return new a.default(t, r, n).compile(e);
     }),
     (s.prototype._findPluralRuleFunction = function (e) {
         for (var t = s.__localeData__, r = t[e.toLowerCase()]; r;) {
@@ -58,26 +58,26 @@ function s(e, t, r) {
     (s.prototype._format = function (e, t) {
         var r,
             i,
-            o,
             a,
+            o,
             s,
             l = "";
         for (r = 0, i = e.length; r < i; r += 1) {
-            if ("string" == typeof (o = e[r])) {
-                l += o;
+            if ("string" == typeof (a = e[r])) {
+                l += a;
                 continue;
             }
-            if (((a = o.id), !(t && n.hop.call(t, a)))) throw Error("A value must be provided for: " + a);
-            ((s = t[a]), o.options ? (l += this._format(o.getOption(s), t)) : (l += o.format(s)));
+            if (((o = a.id), !(t && n.hop.call(t, o)))) throw Error("A value must be provided for: " + o);
+            ((s = t[o]), a.options ? (l += this._format(a.getOption(s), t)) : (l += a.format(s)));
         }
         return l;
     }),
     (s.prototype._mergeFormats = function (e, t) {
         var r,
-            o,
-            a = {};
-        for (r in e) n.hop.call(e, r) && ((a[r] = o = i.objCreate(e[r])), t && n.hop.call(t, r) && n.extend(o, t[r]));
-        return a;
+            a,
+            o = {};
+        for (r in e) n.hop.call(e, r) && ((o[r] = a = i.objCreate(e[r])), t && n.hop.call(t, r) && n.extend(a, t[r]));
+        return o;
     }),
     (s.prototype._resolveLocale = function (e) {
         ("string" == typeof e && (e = [e]), (e = (e || []).concat(s.defaultLocale)));
@@ -85,14 +85,14 @@ function s(e, t, r) {
             r,
             n,
             i,
-            o = s.__localeData__;
+            a = s.__localeData__;
         for (t = 0, r = e.length; t < r; t += 1)
             for (n = e[t].toLowerCase().split("-"); n.length;) {
-                if ((i = o[n.join("-")])) return i.locale;
+                if ((i = a[n.join("-")])) return i.locale;
                 n.pop();
             }
-        var a = e.pop();
+        var o = e.pop();
         throw Error(
-            "No locale data has been added to IntlMessageFormat for: " + e.join(", ") + ", or the default locale: " + a,
+            "No locale data has been added to IntlMessageFormat for: " + e.join(", ") + ", or the default locale: " + o,
         );
     }));

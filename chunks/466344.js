@@ -1,39 +1,39 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(858197),
-    a = r(167385),
-    i = r(767130),
-    s = /(?:questo|questa)?\s{0,3}(mattina|pomeriggio|sera|notte|mezzanotte|mezzogiorno)(?=\W|$)/i;
-class o extends a.AbstractParserWithWordBoundaryChecking {
+    i = r(167385),
+    a = r(767130),
+    o = /(?:questo|questa)?\s{0,3}(mattina|pomeriggio|sera|notte|mezzanotte|mezzogiorno)(?=\W|$)/i;
+class s extends i.AbstractParserWithWordBoundaryChecking {
     innerPattern() {
-        return s;
+        return o;
     }
     innerExtract(e, t) {
         let r = e.refDate,
-            a = e.createParsingComponents();
+            i = e.createParsingComponents();
         switch (t[1].toLowerCase()) {
             case "pomeriggio":
-                (a.imply("meridiem", n.Meridiem.PM), a.imply("hour", 15));
+                (i.imply("meridiem", n.Meridiem.PM), i.imply("hour", 15));
                 break;
             case "sera":
             case "notte":
-                (a.imply("meridiem", n.Meridiem.PM), a.imply("hour", 20));
+                (i.imply("meridiem", n.Meridiem.PM), i.imply("hour", 20));
                 break;
             case "mezzanotte":
-                let s = new Date(r.getTime());
-                (s.setDate(s.getDate() + 1),
-                    (0, i.assignSimilarDate)(a, s),
-                    (0, i.implySimilarTime)(a, s),
-                    a.imply("hour", 0),
-                    a.imply("minute", 0),
-                    a.imply("second", 0));
+                let o = new Date(r.getTime());
+                (o.setDate(o.getDate() + 1),
+                    (0, a.assignSimilarDate)(i, o),
+                    (0, a.implySimilarTime)(i, o),
+                    i.imply("hour", 0),
+                    i.imply("minute", 0),
+                    i.imply("second", 0));
                 break;
             case "mattina":
-                (a.imply("meridiem", n.Meridiem.AM), a.imply("hour", 6));
+                (i.imply("meridiem", n.Meridiem.AM), i.imply("hour", 6));
                 break;
             case "mezzogiorno":
-                (a.imply("meridiem", n.Meridiem.AM), a.imply("hour", 12));
+                (i.imply("meridiem", n.Meridiem.AM), i.imply("hour", 12));
         }
-        return a;
+        return i;
     }
 }
-t.default = o;
+t.default = s;

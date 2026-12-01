@@ -4,13 +4,13 @@ r.d(
     {},
     {
         p: function (e) {
-            let { children: t, items: r, idScope: i, addIdAndValue: o, dependencies: a = [] } = e,
+            let { children: t, items: r, idScope: i, addIdAndValue: a, dependencies: o = [] } = e,
                 s = (0, n.useMemo)(() => void 0, [t]),
-                l = (0, n.useMemo)(() => new WeakMap(), [...a, s]);
+                l = (0, n.useMemo)(() => new WeakMap(), [...o, s]);
             return (0, n.useMemo)(() => {
                 if (r && "function" == typeof t) {
                     let e = [];
-                    for (let a of r) {
+                    for (let o of r) {
                         let r = !(function (e) {
                                 switch (typeof e) {
                                     case "object":
@@ -21,15 +21,15 @@ r.d(
                                     default:
                                         return !1;
                                 }
-                            })(a)
+                            })(o)
                                 ? null
-                                : a,
+                                : o,
                             s = r ? l.get(r) : null;
                         if (!s) {
-                            let u = (s = t(a)).props.id ?? a?.key ?? a?.id;
+                            let u = (s = t(o)).props.id ?? o?.key ?? o?.id;
                             null != i && null == s.props.id && null != u && (u = i + ":" + u);
                             let c = u ?? e.length;
-                            ((s = (0, n.cloneElement)(s, o ? { key: c, id: u, value: a } : { key: c })),
+                            ((s = (0, n.cloneElement)(s, a ? { key: c, id: u, value: o } : { key: c })),
                                 r && l.set(r, s));
                         }
                         e.push(s);
@@ -37,7 +37,7 @@ r.d(
                     return e;
                 }
                 if ("function" != typeof t) return t;
-            }, [t, r, l, i, o]);
+            }, [t, r, l, i, a]);
         },
     },
 );

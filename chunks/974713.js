@@ -1,16 +1,16 @@
 (Object.defineProperty(t, "__esModule", { value: !0 }),
     (t.reactFormatter = t.DEFAULT_REACT_RICH_TEXT_ELEMENTS = void 0),
-    (t.formatReact = a),
+    (t.formatReact = o),
     (t.makeReactFormatter = s));
 let n = r(582128),
     i = r(524641),
-    o = n.createElement;
-function a(e, t, r) {
+    a = n.createElement;
+function o(e, t, r) {
     return "string" == typeof e ? e : this.bindFormatValues(r, e, t);
 }
 function s(e) {
     return {
-        format: a,
+        format: o,
         builder: class extends i.FormatBuilder {
             constructor() {
                 (super(...arguments), (this._nodeKey = 0), (this.result = []));
@@ -33,11 +33,11 @@ function s(e) {
     };
 }
 ((t.DEFAULT_REACT_RICH_TEXT_ELEMENTS = {
-    $b: (e, t) => o("strong", { key: t }, e),
-    $i: (e, t) => o("em", { key: t }, e),
-    $del: (e, t) => o("del", { key: t }, e),
-    $code: (e, t) => o("code", { key: t }, e),
-    $link: (e, t, [r]) => o("a", { href: r, key: t }, e),
-    $p: (e, t) => o("p", { key: t }, e),
+    $b: (e, t) => a("strong", { key: t }, e),
+    $i: (e, t) => a("em", { key: t }, e),
+    $del: (e, t) => a("del", { key: t }, e),
+    $code: (e, t) => a("code", { key: t }, e),
+    $link: (e, t, [r]) => a("a", { href: r, key: t }, e),
+    $p: (e, t) => a("p", { key: t }, e),
 }),
     (t.reactFormatter = s(t.DEFAULT_REACT_RICH_TEXT_ELEMENTS)));

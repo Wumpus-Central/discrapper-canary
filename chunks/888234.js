@@ -6,17 +6,17 @@ t.default = class {
             t.forEach(function (t) {
                 if (t.start.isCertain("timezoneOffset")) return;
                 let n = e.text.substring(t.index + t.text.length),
-                    a = r.exec(n);
-                if (!a) return;
+                    i = r.exec(n);
+                if (!i) return;
                 e.debug(() => {
-                    console.log(`Extracting timezone: '${a[0]}' into : ${t}`);
+                    console.log(`Extracting timezone: '${i[0]}' into : ${t}`);
                 });
-                let i = 60 * parseInt(a[2]) + parseInt(a[3] || "0");
-                i > 840 ||
-                    ("-" === a[1] && (i = -i),
-                    null != t.end && t.end.assign("timezoneOffset", i),
-                    t.start.assign("timezoneOffset", i),
-                    (t.text += a[0]));
+                let a = 60 * parseInt(i[2]) + parseInt(i[3] || "0");
+                a > 840 ||
+                    ("-" === i[1] && (a = -a),
+                    null != t.end && t.end.assign("timezoneOffset", a),
+                    t.start.assign("timezoneOffset", a),
+                    (t.text += i[0]));
             }),
             t
         );

@@ -4,9 +4,9 @@
         var r = String(e).split("."),
             n = !r[1],
             i = Number(r[0]) == e,
-            o = i && r[0].slice(-1),
-            a = i && r[0].slice(-2);
-        return t ? ((1 == o || 2 == o) && 11 != a && 12 != a ? "one" : "other") : 1 == e && n ? "one" : "other";
+            a = i && r[0].slice(-1),
+            o = i && r[0].slice(-2);
+        return t ? ((1 == a || 2 == a) && 11 != o && 12 != o ? "one" : "other") : 1 == e && n ? "one" : "other";
     },
 }),
     IntlMessageFormat.__addLocaleData({ locale: "sv-AX", parentLocale: "sv" }),

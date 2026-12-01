@@ -1,7 +1,7 @@
 var n = r(811390),
     i = r(582128);
-let o = 0,
-    a = new Map();
+let a = 0,
+    o = new Map();
 r.d(
     t,
     {},
@@ -11,10 +11,10 @@ r.d(
             return (
                 (0, n.N)(() => {
                     if (!e) return;
-                    let t = a.get(e);
+                    let t = o.get(e);
                     if (t) r(t.element.id);
                     else {
-                        let n = `react-aria-description-${o++}`;
+                        let n = `react-aria-description-${a++}`;
                         r(n);
                         let i = document.createElement("div");
                         ((i.id = n),
@@ -22,12 +22,12 @@ r.d(
                             (i.textContent = e),
                             document.body.appendChild(i),
                             (t = { refCount: 0, element: i }),
-                            a.set(e, t));
+                            o.set(e, t));
                     }
                     return (
                         t.refCount++,
                         () => {
-                            t && 0 == --t.refCount && (t.element.remove(), a.delete(e));
+                            t && 0 == --t.refCount && (t.element.remove(), o.delete(e));
                         }
                     );
                 }, [e]),

@@ -4,14 +4,14 @@
         var r = String(e).split("."),
             n = !r[1],
             i = Number(r[0]) == e,
-            o = i && r[0].slice(-1),
-            a = i && r[0].slice(-2);
+            a = i && r[0].slice(-1),
+            o = i && r[0].slice(-2);
         return t
-            ? 1 == o && 11 != a
+            ? 1 == a && 11 != o
                 ? "one"
-                : 2 == o && 12 != a
+                : 2 == a && 12 != o
                   ? "two"
-                  : 3 == o && 13 != a
+                  : 3 == a && 13 != o
                     ? "few"
                     : "other"
             : 1 == e && n

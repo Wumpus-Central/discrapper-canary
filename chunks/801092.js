@@ -2,16 +2,16 @@
     (t.zhStringToNumber = function (e) {
         let r = 0;
         for (let n = 0; n < e.length; n++) {
-            let a = e[n];
-            "\u5341" === a ? (r = 0 === r ? t.NUMBER[a] : r * t.NUMBER[a]) : (r += t.NUMBER[a]);
+            let i = e[n];
+            "\u5341" === i ? (r = 0 === r ? t.NUMBER[i] : r * t.NUMBER[i]) : (r += t.NUMBER[i]);
         }
         return r;
     }),
     (t.zhStringToYear = function (e) {
         let r = "";
         for (let n = 0; n < e.length; n++) {
-            let a = e[n];
-            r += t.NUMBER[a];
+            let i = e[n];
+            r += t.NUMBER[i];
         }
         return parseInt(r);
     }),

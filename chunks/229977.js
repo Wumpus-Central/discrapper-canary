@@ -1,4 +1,4 @@
-r.d(t, { v: () => a });
+r.d(t, { v: () => o });
 var n = r(582128);
 let i = (e) => {
         let t,
@@ -12,11 +12,11 @@ let i = (e) => {
                 }
             },
             i = () => t,
-            o = { setState: n, getState: i, getInitialState: () => a, subscribe: (e) => (r.add(e), () => r.delete(e)) },
-            a = (t = e(n, i, o));
-        return o;
+            a = { setState: n, getState: i, getInitialState: () => o, subscribe: (e) => (r.add(e), () => r.delete(e)) },
+            o = (t = e(n, i, a));
+        return a;
     },
-    o = (e) => {
+    a = (e) => {
         let t = e ? i(e) : i,
             r = (e) =>
                 (function (e, t = (e) => e) {
@@ -29,4 +29,4 @@ let i = (e) => {
                 })(t, e);
         return (Object.assign(r, t), r);
     },
-    a = (e) => (e ? o(e) : o);
+    o = (e) => (e ? a(e) : a);

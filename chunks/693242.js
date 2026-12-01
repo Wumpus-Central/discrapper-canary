@@ -1,20 +1,20 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(88559),
-    a = r(115835),
-    i = r(40840),
-    s = r(628403);
-function o(e) {
+    i = r(115835),
+    a = r(40840),
+    o = r(628403);
+function s(e) {
     return null != e.text.match(/^-/i);
 }
-class u extends n.MergingRefiner {
+class l extends n.MergingRefiner {
     shouldMergeResults(e, t, r) {
-        return !!e.match(/^\s*$/i) && (null != r.text.match(/^[+-]/i) || o(r));
+        return !!e.match(/^\s*$/i) && (null != r.text.match(/^[+-]/i) || s(r));
     }
     mergeResults(e, t, r, n) {
-        let u = (0, i.parseDuration)(r.text);
-        o(r) && (u = (0, s.reverseDuration)(u));
-        let l = a.ParsingComponents.createRelativeFromReference(a.ReferenceWithTimezone.fromDate(t.start.date()), u);
-        return new a.ParsingResult(t.reference, t.index, `${t.text}${e}${r.text}`, l);
+        let l = (0, a.parseDuration)(r.text);
+        s(r) && (l = (0, o.reverseDuration)(l));
+        let u = i.ParsingComponents.createRelativeFromReference(i.ReferenceWithTimezone.fromDate(t.start.date()), l);
+        return new i.ParsingResult(t.reference, t.index, `${t.text}${e}${r.text}`, u);
     }
 }
-t.default = u;
+t.default = l;

@@ -4,19 +4,19 @@
             if (t.length < 2) return t;
             let r = [],
                 n = t[0];
-            for (let a = 1; a < t.length; a++) {
-                let i = t[a];
-                if (i.index >= n.index + n.text.length) {
-                    (r.push(n), (n = i));
+            for (let i = 1; i < t.length; i++) {
+                let a = t[i];
+                if (a.index >= n.index + n.text.length) {
+                    (r.push(n), (n = a));
                     continue;
                 }
-                let s = null,
-                    o = null;
-                (i.text.length > n.text.length ? ((s = i), (o = n)) : ((s = n), (o = i)),
+                let o = null,
+                    s = null;
+                (a.text.length > n.text.length ? ((o = a), (s = n)) : ((o = n), (s = a)),
                     e.debug(() => {
-                        console.log(`${this.constructor.name} remove ${o} by ${s}`);
+                        console.log(`${this.constructor.name} remove ${s} by ${o}`);
                     }),
-                    (n = s));
+                    (n = o));
             }
             return (null != n && r.push(n), r);
         }

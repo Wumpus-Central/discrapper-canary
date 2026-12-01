@@ -4,35 +4,35 @@ r.d(
     {
         x: function (e, t, r) {
             let n, i;
-            for (let o of e.fields) {
-                let e = o.localName;
-                if (o.oneof) {
-                    let a = r[o.oneof];
-                    if ((null == a ? void 0 : a.oneofKind) == void 0) continue;
-                    if (((n = a[e]), ((i = t[o.oneof]).oneofKind = a.oneofKind), void 0 == n)) {
+            for (let a of e.fields) {
+                let e = a.localName;
+                if (a.oneof) {
+                    let o = r[a.oneof];
+                    if ((null == o ? void 0 : o.oneofKind) == void 0) continue;
+                    if (((n = o[e]), ((i = t[a.oneof]).oneofKind = o.oneofKind), void 0 == n)) {
                         delete i[e];
                         continue;
                     }
                 } else if (((n = r[e]), (i = t), void 0 == n)) continue;
-                switch ((o.repeat && (i[e].length = n.length), o.kind)) {
+                switch ((a.repeat && (i[e].length = n.length), a.kind)) {
                     case "scalar":
                     case "enum":
-                        if (o.repeat) for (let t = 0; t < n.length; t++) i[e][t] = n[t];
+                        if (a.repeat) for (let t = 0; t < n.length; t++) i[e][t] = n[t];
                         else i[e] = n;
                         break;
                     case "message":
-                        let a = o.T();
-                        if (o.repeat) for (let t = 0; t < n.length; t++) i[e][t] = a.create(n[t]);
-                        else void 0 === i[e] ? (i[e] = a.create(n)) : a.mergePartial(i[e], n);
+                        let o = a.T();
+                        if (a.repeat) for (let t = 0; t < n.length; t++) i[e][t] = o.create(n[t]);
+                        else void 0 === i[e] ? (i[e] = o.create(n)) : o.mergePartial(i[e], n);
                         break;
                     case "map":
-                        switch (o.V.kind) {
+                        switch (a.V.kind) {
                             case "scalar":
                             case "enum":
                                 Object.assign(i[e], n);
                                 break;
                             case "message":
-                                let s = o.V.T();
+                                let s = a.V.T();
                                 for (let t of Object.keys(n)) i[e][t] = s.create(n[t]);
                         }
                 }

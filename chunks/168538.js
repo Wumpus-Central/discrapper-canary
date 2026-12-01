@@ -14,8 +14,8 @@ r.d(
                               .join()
                         : "");
             if (i.has(r)) return i.get(r);
-            let o = new Intl.Collator(t, e);
-            return (i.set(r, o), o);
+            let a = new Intl.Collator(t, e);
+            return (i.set(r, a), a);
         },
     },
 );

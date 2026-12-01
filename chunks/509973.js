@@ -4,14 +4,14 @@ function i(e, t, r) {
         (this.delta = e || 0.01),
         (this.K = void 0 === t ? 25 : t),
         (this.CX = void 0 === r ? 1.1 : r),
-        (this.centroids = new n(o)),
+        (this.centroids = new n(a)),
         (this.nreset = 0),
         this.reset());
 }
-function o(e, t) {
+function a(e, t) {
     return e.mean > t.mean ? 1 : e.mean < t.mean ? -1 : 0;
 }
-function a(e, t) {
+function o(e, t) {
     return e.mean_cumn - t.mean_cumn;
 }
 function s(e) {
@@ -97,8 +97,8 @@ function s(e) {
         else if (i === n) this._new_centroid(e, t, this.n);
         else if (this.discrete) this._new_centroid(e, t, i.cumn);
         else {
-            var o = i.mean_cumn / this.n;
-            Math.floor(4 * this.n * this.delta * o * (1 - o)) - i.n >= t
+            var a = i.mean_cumn / this.n;
+            Math.floor(4 * this.n * this.delta * a * (1 - a)) - i.n >= t
                 ? this._addweight(i, e, t)
                 : this._new_centroid(e, t, i.cumn);
         }
@@ -128,9 +128,9 @@ function s(e) {
         }
     }),
     (i.prototype.bound_mean_cumn = function (e) {
-        this.centroids._comparator = a;
-        var t = this.centroids.upperBound({ mean_cumn: e });
         this.centroids._comparator = o;
+        var t = this.centroids.upperBound({ mean_cumn: e });
+        this.centroids._comparator = a;
         var r = t.prev(),
             n = r && r.mean_cumn === e ? r : t.next();
         return [r, n];

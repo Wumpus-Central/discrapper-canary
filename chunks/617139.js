@@ -1,23 +1,23 @@
 var n,
-    a =
+    i =
         (this && this.__createBinding) ||
         (Object.create
             ? function (e, t, r, n) {
                   void 0 === n && (n = r);
-                  var a = Object.getOwnPropertyDescriptor(t, r);
-                  ((!a || ("get" in a ? !t.__esModule : a.writable || a.configurable)) &&
-                      (a = {
+                  var i = Object.getOwnPropertyDescriptor(t, r);
+                  ((!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) &&
+                      (i = {
                           enumerable: !0,
                           get: function () {
                               return t[r];
                           },
                       }),
-                      Object.defineProperty(e, n, a));
+                      Object.defineProperty(e, n, i));
               }
             : function (e, t, r, n) {
                   (void 0 === n && (n = r), (e[n] = t[r]));
               }),
-    i =
+    a =
         (this && this.__setModuleDefault) ||
         (Object.create
             ? function (e, t) {
@@ -26,7 +26,7 @@ var n,
             : function (e, t) {
                   e.default = t;
               }),
-    s =
+    o =
         (this && this.__importStar) ||
         ((n = function (e) {
             return (n =
@@ -40,13 +40,13 @@ var n,
         function (e) {
             if (e && e.__esModule) return e;
             var t = {};
-            if (null != e) for (var r = n(e), s = 0; s < r.length; s++) "default" !== r[s] && a(t, e, r[s]);
-            return (i(t, e), t);
+            if (null != e) for (var r = n(e), o = 0; o < r.length; o++) "default" !== r[o] && i(t, e, r[o]);
+            return (a(t, e), t);
         });
 Object.defineProperty(t, "__esModule", { value: !0 });
-let o = r(167385),
-    u = s(r(681743));
-class l extends o.AbstractParserWithWordBoundaryChecking {
+let s = r(167385),
+    l = o(r(681743));
+class u extends s.AbstractParserWithWordBoundaryChecking {
     innerPattern(e) {
         return /(nu|vandaag|morgen|morgend|gisteren)(?=\W|$)/i;
     }
@@ -55,16 +55,16 @@ class l extends o.AbstractParserWithWordBoundaryChecking {
             n = e.createParsingComponents();
         switch (r) {
             case "nu":
-                return u.now(e.reference);
+                return l.now(e.reference);
             case "vandaag":
-                return u.today(e.reference);
+                return l.today(e.reference);
             case "morgen":
             case "morgend":
-                return u.tomorrow(e.reference);
+                return l.tomorrow(e.reference);
             case "gisteren":
-                return u.yesterday(e.reference);
+                return l.yesterday(e.reference);
         }
         return n;
     }
 }
-t.default = l;
+t.default = u;

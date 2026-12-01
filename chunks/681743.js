@@ -3,8 +3,8 @@
         let t = e.getDateWithAdjustedTimezone(),
             r = new n.ParsingComponents(e, {});
         return (
-            (0, a.assignSimilarDate)(r, t),
-            (0, a.assignSimilarTime)(r, t),
+            (0, i.assignSimilarDate)(r, t),
+            (0, i.assignSimilarTime)(r, t),
             r.assign("timezoneOffset", e.getTimezoneOffset()),
             r.addTag("casualReference/now"),
             r
@@ -14,57 +14,57 @@
         let t = e.getDateWithAdjustedTimezone(),
             r = new n.ParsingComponents(e, {});
         return (
-            (0, a.assignSimilarDate)(r, t),
-            (0, a.implySimilarTime)(r, t),
+            (0, i.assignSimilarDate)(r, t),
+            (0, i.implySimilarTime)(r, t),
             r.delete("meridiem"),
             r.addTag("casualReference/today"),
             r
         );
     }),
     (t.yesterday = function (e) {
-        return s(e, 1).addTag("casualReference/yesterday");
+        return o(e, 1).addTag("casualReference/yesterday");
     }),
     (t.tomorrow = function (e) {
-        return o(e, 1).addTag("casualReference/tomorrow");
+        return s(e, 1).addTag("casualReference/tomorrow");
     }),
-    (t.theDayBefore = s),
-    (t.theDayAfter = o),
+    (t.theDayBefore = o),
+    (t.theDayAfter = s),
     (t.tonight = function (e, t = 22) {
         let r = e.getDateWithAdjustedTimezone(),
-            s = new n.ParsingComponents(e, {});
+            o = new n.ParsingComponents(e, {});
         return (
-            (0, a.assignSimilarDate)(s, r),
-            s.imply("hour", t),
-            s.imply("meridiem", i.Meridiem.PM),
-            s.addTag("casualReference/tonight"),
-            s
+            (0, i.assignSimilarDate)(o, r),
+            o.imply("hour", t),
+            o.imply("meridiem", a.Meridiem.PM),
+            o.addTag("casualReference/tonight"),
+            o
         );
     }),
     (t.lastNight = function (e, t = 0) {
         let r = e.getDateWithAdjustedTimezone(),
-            i = new n.ParsingComponents(e, {});
+            a = new n.ParsingComponents(e, {});
         return (
             6 > r.getHours() && (r = new Date(r.getTime() - 864e5)),
-            (0, a.assignSimilarDate)(i, r),
-            i.imply("hour", t),
-            i
+            (0, i.assignSimilarDate)(a, r),
+            a.imply("hour", t),
+            a
         );
     }),
     (t.evening = function (e, t = 20) {
         let r = new n.ParsingComponents(e, {});
-        return (r.imply("meridiem", i.Meridiem.PM), r.imply("hour", t), r.addTag("casualReference/evening"), r);
+        return (r.imply("meridiem", a.Meridiem.PM), r.imply("hour", t), r.addTag("casualReference/evening"), r);
     }),
     (t.yesterdayEvening = function (e, t = 20) {
         let r = e.getDateWithAdjustedTimezone(),
-            s = new n.ParsingComponents(e, {});
+            o = new n.ParsingComponents(e, {});
         return (
             (r = new Date(r.getTime() - 864e5)),
-            (0, a.assignSimilarDate)(s, r),
-            s.imply("hour", t),
-            s.imply("meridiem", i.Meridiem.PM),
-            s.addTag("casualReference/yesterday"),
-            s.addTag("casualReference/evening"),
-            s
+            (0, i.assignSimilarDate)(o, r),
+            o.imply("hour", t),
+            o.imply("meridiem", a.Meridiem.PM),
+            o.addTag("casualReference/yesterday"),
+            o.addTag("casualReference/evening"),
+            o
         );
     }),
     (t.midnight = function (e) {
@@ -82,7 +82,7 @@
     (t.morning = function (e, t = 6) {
         let r = new n.ParsingComponents(e, {});
         return (
-            r.imply("meridiem", i.Meridiem.AM),
+            r.imply("meridiem", a.Meridiem.AM),
             r.imply("hour", t),
             r.imply("minute", 0),
             r.imply("second", 0),
@@ -94,7 +94,7 @@
     (t.afternoon = function (e, t = 15) {
         let r = new n.ParsingComponents(e, {});
         return (
-            r.imply("meridiem", i.Meridiem.PM),
+            r.imply("meridiem", a.Meridiem.PM),
             r.imply("hour", t),
             r.imply("minute", 0),
             r.imply("second", 0),
@@ -106,7 +106,7 @@
     (t.noon = function (e) {
         let t = new n.ParsingComponents(e, {});
         return (
-            t.imply("meridiem", i.Meridiem.AM),
+            t.imply("meridiem", a.Meridiem.AM),
             t.assign("hour", 12),
             t.imply("minute", 0),
             t.imply("second", 0),
@@ -116,20 +116,20 @@
         );
     }));
 let n = r(115835),
-    a = r(767130),
-    i = r(115004);
-function s(e, t) {
-    return o(e, -t);
-}
+    i = r(767130),
+    a = r(115004);
 function o(e, t) {
+    return s(e, -t);
+}
+function s(e, t) {
     let r = e.getDateWithAdjustedTimezone(),
-        i = new n.ParsingComponents(e, {}),
-        s = new Date(r.getTime());
+        a = new n.ParsingComponents(e, {}),
+        o = new Date(r.getTime());
     return (
-        s.setDate(s.getDate() + t),
-        (0, a.assignSimilarDate)(i, s),
-        (0, a.implySimilarTime)(i, s),
-        i.delete("meridiem"),
-        i
+        o.setDate(o.getDate() + t),
+        (0, i.assignSimilarDate)(a, o),
+        (0, i.implySimilarTime)(a, o),
+        a.delete("meridiem"),
+        a
     );
 }

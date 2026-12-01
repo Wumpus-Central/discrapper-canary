@@ -21,46 +21,46 @@ var n =
     (t.parseDate = function (e, r, n) {
         return t.casual.parseDate(e, r, n);
     }));
-let a = r(329454);
+let i = r(329454);
 Object.defineProperty(t, "Chrono", {
     enumerable: !0,
     get: function () {
-        return a.Chrono;
+        return i.Chrono;
     },
 });
-let i = r(115835);
+let a = r(115835);
 (Object.defineProperty(t, "ParsingResult", {
     enumerable: !0,
     get: function () {
-        return i.ParsingResult;
+        return a.ParsingResult;
     },
 }),
     Object.defineProperty(t, "ParsingComponents", {
         enumerable: !0,
         get: function () {
-            return i.ParsingComponents;
+            return a.ParsingComponents;
         },
     }),
     Object.defineProperty(t, "ReferenceWithTimezone", {
         enumerable: !0,
         get: function () {
-            return i.ReferenceWithTimezone;
+            return a.ReferenceWithTimezone;
         },
     }));
-let s = r(115004);
+let o = r(115004);
 (Object.defineProperty(t, "Meridiem", {
     enumerable: !0,
     get: function () {
-        return s.Meridiem;
+        return o.Meridiem;
     },
 }),
     Object.defineProperty(t, "Weekday", {
         enumerable: !0,
         get: function () {
-            return s.Weekday;
+            return o.Weekday;
         },
     }),
     (t.configuration = new (n(r(614583)).default)()),
-    (t.casual = new a.Chrono(t.configuration.createCasualConfiguration(!1))),
-    (t.strict = new a.Chrono(t.configuration.createConfiguration(!0, !1))),
-    (t.GB = new a.Chrono(t.configuration.createCasualConfiguration(!0))));
+    (t.casual = new i.Chrono(t.configuration.createCasualConfiguration(!1))),
+    (t.strict = new i.Chrono(t.configuration.createConfiguration(!0, !1))),
+    (t.GB = new i.Chrono(t.configuration.createCasualConfiguration(!0))));

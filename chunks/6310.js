@@ -1,6 +1,6 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(88559);
-class a extends n.MergingRefiner {
+class i extends n.MergingRefiner {
     mergeResults(e, t, r) {
         let n = r.clone();
         return (
@@ -20,4 +20,4 @@ class a extends n.MergingRefiner {
         );
     }
 }
-t.default = a;
+t.default = i;

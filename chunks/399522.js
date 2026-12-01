@@ -1,7 +1,7 @@
 var n = r(594946),
     i = r(500243),
-    o = r(582128);
-function a(e, t, r) {
+    a = r(582128);
+function o(e, t, r) {
     return e[t] === r ? e : [...e.slice(0, t), r, ...e.slice(t + 1)];
 }
 function s(e) {
@@ -22,55 +22,55 @@ r.d(
                     minValue: r = 0,
                     maxValue: u = 100,
                     numberFormatter: c,
-                    step: f = 1,
-                    orientation: d = "horizontal",
+                    step: d = 1,
+                    orientation: f = "horizontal",
                 } = e,
-                p = (0, o.useMemo)(() => {
+                p = (0, a.useMemo)(() => {
                     let e = (u - r) / 10;
-                    return Math.max((e = (0, n.BU)(e, 0, e + f, f)), f);
-                }, [f, u, r]),
-                h = (0, o.useCallback)(
+                    return Math.max((e = (0, n.BU)(e, 0, e + d, d)), d);
+                }, [d, u, r]),
+                h = (0, a.useCallback)(
                     (e) =>
                         e?.map((t, i) => {
-                            let o = 0 === i ? r : e[i - 1],
-                                a = i === e.length - 1 ? u : e[i + 1];
-                            return (0, n.BU)(t, o, a, f);
+                            let a = 0 === i ? r : e[i - 1],
+                                o = i === e.length - 1 ? u : e[i + 1];
+                            return (0, n.BU)(t, a, o, d);
                         }),
-                    [r, u, f],
+                    [r, u, d],
                 ),
-                m = (0, o.useMemo)(() => h(s(e.value)), [e.value, h]),
-                v = (0, o.useMemo)(() => h(s(e.defaultValue) ?? [r]), [e.defaultValue, r, h]),
-                g = l(e.value, e.defaultValue, e.onChange),
-                y = l(e.value, e.defaultValue, e.onChangeEnd),
-                [b, w] = (0, i.P)(m, v, g),
-                [_] = (0, o.useState)(b),
-                [S, E] = (0, o.useState)(Array(b.length).fill(!1)),
-                x = (0, o.useRef)(Array(b.length).fill(!0)),
-                [C, k] = (0, o.useState)(void 0),
-                T = (0, o.useRef)(b),
-                M = (0, o.useRef)(S);
-            function P(e) {
+                m = (0, a.useMemo)(() => h(s(e.value)), [e.value, h]),
+                g = (0, a.useMemo)(() => h(s(e.defaultValue) ?? [r]), [e.defaultValue, r, h]),
+                y = l(e.value, e.defaultValue, e.onChange),
+                v = l(e.value, e.defaultValue, e.onChangeEnd),
+                [b, w] = (0, i.P)(m, g, y),
+                [_] = (0, a.useState)(b),
+                [E, x] = (0, a.useState)(Array(b.length).fill(!1)),
+                C = (0, a.useRef)(Array(b.length).fill(!0)),
+                [T, S] = (0, a.useState)(void 0),
+                P = (0, a.useRef)(b),
+                M = (0, a.useRef)(E);
+            function k(e) {
                 return (e - r) / (u - r);
             }
             function A(e) {
                 return 0 === e ? r : b[e - 1];
             }
-            function I(e) {
+            function R(e) {
                 return e === b.length - 1 ? u : b[e + 1];
             }
             function O(e) {
-                return x.current[e];
+                return C.current[e];
             }
-            function R(e, r) {
+            function I(e, r) {
                 if (t || !O(e)) return;
                 let i = A(e),
-                    o = I(e);
-                r = (0, n.BU)(r, i, o, f);
-                let s = a(T.current, e, r);
-                ((T.current = s), w(s));
+                    a = R(e);
+                r = (0, n.BU)(r, i, a, d);
+                let s = o(P.current, e, r);
+                ((P.current = s), w(s));
             }
-            let L = (0, o.useRef)(null);
-            function D() {
+            let D = (0, a.useRef)(null);
+            function N() {
                 let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : b;
                 switch (("number" == typeof e && (e = [e]), e.length)) {
                     case 0:
@@ -81,65 +81,65 @@ r.d(
                         return c.formatRange(e[0], e[1]);
                     default: {
                         let t = e.map((e) => c.format(e)),
-                            r = L.current;
+                            r = D.current;
                         return (
                             (r && r.resolvedOptions().locale === c.resolvedOptions().locale) ||
-                                (r = L.current = new Intl.ListFormat(c.resolvedOptions().locale, { type: "unit" })),
+                                (r = D.current = new Intl.ListFormat(c.resolvedOptions().locale, { type: "unit" })),
                             r.format(t)
                         );
                     }
                 }
             }
-            function F(e) {
+            function L(e) {
                 let t = e * (u - r) + r;
-                return (0, n.qE)(Math.round((t - r) / f) * f + r, r, u);
+                return (0, n.qE)(Math.round((t - r) / d) * d + r, r, u);
             }
             return {
                 values: b,
-                defaultValues: void 0 !== e.defaultValue ? v : _,
+                defaultValues: void 0 !== e.defaultValue ? g : _,
                 getThumbValue: (e) => b[e],
-                setThumbValue: R,
+                setThumbValue: I,
                 setThumbPercent: function (e, t) {
-                    R(e, F(t));
+                    I(e, L(t));
                 },
-                isThumbDragging: (e) => S[e],
+                isThumbDragging: (e) => E[e],
                 setThumbDragging: function (e, r) {
                     var n;
                     if (t || !O(e)) return;
-                    r && (T.current = b);
+                    r && (P.current = b);
                     let i = M.current[e];
-                    ((M.current = a(M.current, e, r)),
+                    ((M.current = o(M.current, e, r)),
                         (n = M.current),
                         (M.current = n),
-                        E(n),
-                        y && i && !M.current.some(Boolean) && y(T.current));
+                        x(n),
+                        v && i && !M.current.some(Boolean) && v(P.current));
                 },
-                focusedThumb: C,
-                setFocusedThumb: k,
-                getThumbPercent: (e) => P(b[e]),
-                getValuePercent: P,
-                getThumbValueLabel: (e) => D(b[e]),
-                getFormattedValue: D,
+                focusedThumb: T,
+                setFocusedThumb: S,
+                getThumbPercent: (e) => k(b[e]),
+                getValuePercent: k,
+                getThumbValueLabel: (e) => N(b[e]),
+                getFormattedValue: N,
                 getThumbMinValue: A,
-                getThumbMaxValue: I,
-                getPercentValue: F,
+                getThumbMaxValue: R,
+                getPercentValue: L,
                 isThumbEditable: O,
                 setThumbEditable: function (e, t) {
-                    x.current[e] = t;
+                    C.current[e] = t;
                 },
                 incrementThumb: function (e) {
                     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 1,
-                        i = Math.max(t, f);
-                    R(e, (0, n.BU)(b[e] + i, r, u, f));
+                        i = Math.max(t, d);
+                    I(e, (0, n.BU)(b[e] + i, r, u, d));
                 },
                 decrementThumb: function (e) {
                     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 1,
-                        i = Math.max(t, f);
-                    R(e, (0, n.BU)(b[e] - i, r, u, f));
+                        i = Math.max(t, d);
+                    I(e, (0, n.BU)(b[e] - i, r, u, d));
                 },
-                step: f,
+                step: d,
                 pageSize: p,
-                orientation: d,
+                orientation: f,
                 isDisabled: t,
             };
         },

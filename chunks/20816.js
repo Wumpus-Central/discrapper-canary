@@ -4,9 +4,9 @@ function n() {}
 function i(e, t, r) {
     ((this.fn = e), (this.context = t), (this.once = r || !1));
 }
-function o(e, t, n, o, a) {
+function a(e, t, n, a, o) {
     if ("function" != typeof n) throw TypeError("The listener must be a function");
-    var s = new i(n, o || e, a),
+    var s = new i(n, a || e, o),
         l = r ? r + t : t;
     return (
         e._events[l]
@@ -17,7 +17,7 @@ function o(e, t, n, o, a) {
         e
     );
 }
-function a(e, t) {
+function o(e, t) {
     0 == --e._eventsCount ? (e._events = new n()) : delete e._events[t];
 }
 function s() {
@@ -37,23 +37,23 @@ function s() {
             n = this._events[t];
         if (!n) return [];
         if (n.fn) return [n.fn];
-        for (var i = 0, o = n.length, a = Array(o); i < o; i++) a[i] = n[i].fn;
-        return a;
+        for (var i = 0, a = n.length, o = Array(a); i < a; i++) o[i] = n[i].fn;
+        return o;
     }),
     (s.prototype.listenerCount = function (e) {
         var t = r ? r + e : e,
             n = this._events[t];
         return n ? (n.fn ? 1 : n.length) : 0;
     }),
-    (s.prototype.emit = function (e, t, n, i, o, a) {
+    (s.prototype.emit = function (e, t, n, i, a, o) {
         var s = r ? r + e : e;
         if (!this._events[s]) return !1;
         var l,
             u,
             c = this._events[s],
-            f = arguments.length;
+            d = arguments.length;
         if (c.fn) {
-            switch ((c.once && this.removeListener(e, c.fn, void 0, !0), f)) {
+            switch ((c.once && this.removeListener(e, c.fn, void 0, !0), d)) {
                 case 1:
                     return (c.fn.call(c.context), !0);
                 case 2:
@@ -63,17 +63,17 @@ function s() {
                 case 4:
                     return (c.fn.call(c.context, t, n, i), !0);
                 case 5:
-                    return (c.fn.call(c.context, t, n, i, o), !0);
+                    return (c.fn.call(c.context, t, n, i, a), !0);
                 case 6:
-                    return (c.fn.call(c.context, t, n, i, o, a), !0);
+                    return (c.fn.call(c.context, t, n, i, a, o), !0);
             }
-            for (u = 1, l = Array(f - 1); u < f; u++) l[u - 1] = arguments[u];
+            for (u = 1, l = Array(d - 1); u < d; u++) l[u - 1] = arguments[u];
             c.fn.apply(c.context, l);
         } else {
-            var d,
+            var f,
                 p = c.length;
             for (u = 0; u < p; u++)
-                switch ((c[u].once && this.removeListener(e, c[u].fn, void 0, !0), f)) {
+                switch ((c[u].once && this.removeListener(e, c[u].fn, void 0, !0), d)) {
                     case 1:
                         c[u].fn.call(c[u].context);
                         break;
@@ -87,28 +87,28 @@ function s() {
                         c[u].fn.call(c[u].context, t, n, i);
                         break;
                     default:
-                        if (!l) for (d = 1, l = Array(f - 1); d < f; d++) l[d - 1] = arguments[d];
+                        if (!l) for (f = 1, l = Array(d - 1); f < d; f++) l[f - 1] = arguments[f];
                         c[u].fn.apply(c[u].context, l);
                 }
         }
         return !0;
     }),
     (s.prototype.on = function (e, t, r) {
-        return o(this, e, t, r, !1);
+        return a(this, e, t, r, !1);
     }),
     (s.prototype.once = function (e, t, r) {
-        return o(this, e, t, r, !0);
+        return a(this, e, t, r, !0);
     }),
     (s.prototype.removeListener = function (e, t, n, i) {
-        var o = r ? r + e : e;
-        if (!this._events[o]) return this;
-        if (!t) return (a(this, o), this);
-        var s = this._events[o];
-        if (s.fn) s.fn !== t || (i && !s.once) || (n && s.context !== n) || a(this, o);
+        var a = r ? r + e : e;
+        if (!this._events[a]) return this;
+        if (!t) return (o(this, a), this);
+        var s = this._events[a];
+        if (s.fn) s.fn !== t || (i && !s.once) || (n && s.context !== n) || o(this, a);
         else {
             for (var l = 0, u = [], c = s.length; l < c; l++)
                 (s[l].fn !== t || (i && !s[l].once) || (n && s[l].context !== n)) && u.push(s[l]);
-            u.length ? (this._events[o] = 1 === u.length ? u[0] : u) : a(this, o);
+            u.length ? (this._events[a] = 1 === u.length ? u[0] : u) : o(this, a);
         }
         return this;
     }),
@@ -116,7 +116,7 @@ function s() {
         var t;
         return (
             e
-                ? ((t = r ? r + e : e), this._events[t] && a(this, t))
+                ? ((t = r ? r + e : e), this._events[t] && o(this, t))
                 : ((this._events = new n()), (this._eventsCount = 0)),
             this
         );

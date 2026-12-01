@@ -66,23 +66,23 @@ var n = {
         outline: { outlineWidth: !0, outlineStyle: !0, outlineColor: !0 },
     },
     i = !!("u" > typeof window && window.document && window.document.createElement),
-    o = {
+    a = {
         canUseDOM: i,
         canUseWorkers: "u" > typeof Worker,
         canUseEventListeners: i && !!(window.addEventListener || window.attachEvent),
         canUseViewport: i && !!window.screen,
         isInWorker: !i,
     };
-function a(e) {
+function o(e) {
     return function () {
         return e;
     };
 }
 var s = function () {};
-((s.thatReturns = a),
-    (s.thatReturnsFalse = a(!1)),
-    (s.thatReturnsTrue = a(!0)),
-    (s.thatReturnsNull = a(null)),
+((s.thatReturns = o),
+    (s.thatReturnsFalse = o(!1)),
+    (s.thatReturnsTrue = o(!0)),
+    (s.thatReturnsNull = o(null)),
     (s.thatReturnsThis = function () {
         return this;
     }),
@@ -90,7 +90,7 @@ var s = function () {};
         return e;
     }));
 var l = !1;
-if (o.canUseDOM) {
+if (a.canUseDOM) {
     var u = document.createElement("div").style;
     try {
         u.font = "";
@@ -101,26 +101,26 @@ if (o.canUseDOM) {
 e.exports = {
     createDangerousStringForStyles: function (e) {},
     setValueForStyles: function (e, r, i) {
-        var o = e.style;
-        for (var a in r)
-            if (r.hasOwnProperty(a)) {
+        var a = e.style;
+        for (var o in r)
+            if (r.hasOwnProperty(o)) {
                 var s,
                     u,
-                    c = 0 === a.indexOf("--"),
-                    f =
-                        ((s = a),
-                        (u = r[a]),
+                    c = 0 === o.indexOf("--"),
+                    d =
+                        ((s = o),
+                        (u = r[o]),
                         null == u || "boolean" == typeof u || "" === u
                             ? ""
                             : c || "number" != typeof u || 0 === u || (t.hasOwnProperty(s) && t[s])
                               ? ("" + u).trim()
                               : u + "px");
-                if (("float" === a && (a = "cssFloat"), c)) o.setProperty(a, f);
-                else if (f) o[a] = f;
+                if (("float" === o && (o = "cssFloat"), c)) a.setProperty(o, d);
+                else if (d) a[o] = d;
                 else {
-                    var d = l && n[a];
-                    if (d) for (var p in d) o[p] = "";
-                    else o[a] = "";
+                    var f = l && n[o];
+                    if (f) for (var p in f) a[p] = "";
+                    else a[o] = "";
                 }
             }
     },

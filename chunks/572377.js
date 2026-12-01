@@ -1,38 +1,38 @@
-r.d(t, { c: () => a });
+r.d(t, { c: () => o });
 var n = r(672722),
     i =
         (r(72290),
         function (e) {
             return (0, n.requestAnimationFrame)(e);
         }),
-    o = function (e) {
+    a = function (e) {
         void 0 === e && (e = i);
         var t = !0,
             r = !1,
-            o = 0,
-            a = [],
+            a = 0,
+            o = [],
             l = 0,
             u = new Set(),
             c = new Set(),
-            f = new Set(),
-            d = function (e) {
-                var t = a.indexOf(e);
+            d = new Set(),
+            f = function (e) {
+                var t = o.indexOf(e);
                 t < 0 &&
-                    ((t = a.findIndex(function (t) {
+                    ((t = o.findIndex(function (t) {
                         return t.priority > e.priority;
                     })),
-                    a.splice(~t ? t : a.length, 0, e));
+                    o.splice(~t ? t : o.length, 0, e));
             },
             p = function () {
                 if (!t)
                     try {
-                        (v(), e(p));
+                        (g(), e(p));
                     } catch (e) {
                         console.error(e);
                     }
             },
             h = function () {
-                t && ((t = !1), 0 == o && ((o = n.now()), e(p)));
+                t && ((t = !1), 0 == a && ((a = n.now()), e(p)));
             },
             m = [];
         this.setTimeout = function (e, t) {
@@ -43,16 +43,16 @@ var n = r(672722),
                     });
                     e >= 0 && m.splice(e, 1);
                 },
-                o = s(m, function (e) {
+                a = s(m, function (e) {
                     return e.time > r;
                 }),
-                a = { time: r, handler: e, cancel: i };
-            return (m.splice(o, 0, a), h(), a);
+                o = { time: r, handler: e, cancel: i };
+            return (m.splice(a, 0, o), h(), o);
         };
-        var v = (this.advance = function () {
+        var g = (this.advance = function () {
             var e = n.now();
             if (
-                (u.size && (u.forEach(d), u.clear()),
+                (u.size && (u.forEach(f), u.clear()),
                 m.length &&
                     n.batchedUpdates(function () {
                         var t = s(m, function (t) {
@@ -62,14 +62,14 @@ var n = r(672722),
                             return e.handler();
                         });
                     }),
-                e > o)
+                e > a)
             ) {
-                var t = Math.min(64, e - o);
-                ((o = e),
+                var t = Math.min(64, e - a);
+                ((a = e),
                     n.batchedUpdates(function () {
-                        (a.length &&
-                            (n.willAdvance(a),
-                            (a = a.filter(function (e) {
+                        (o.length &&
+                            (n.willAdvance(o),
+                            (o = o.filter(function (e) {
                                 return ((l = e.priority), e.idle || e.advance(t), !e.idle);
                             })),
                             (l = 0)),
@@ -78,27 +78,27 @@ var n = r(672722),
                                     return t(e);
                                 }),
                                 c.clear()),
-                            f.size &&
+                            d.size &&
                                 ((r = !0),
-                                f.forEach(function (t) {
+                                d.forEach(function (t) {
                                     return t(e);
                                 }),
-                                f.clear(),
+                                d.clear(),
                                 (r = !1)));
                     }));
             }
         });
         ((this.start = function (e) {
-            l > e.priority ? u.add(e) : (d(e), h());
+            l > e.priority ? u.add(e) : (f(e), h());
         }),
             (this.onFrame = function (e) {
                 (c.add(e), h());
             }),
             (this.onWrite = function (e) {
-                r ? e(o) : f.add(e);
+                r ? e(a) : d.add(e);
             }));
     };
-class a extends o {
+class o extends a {
     constructor() {
         (super(...arguments),
             (this._requestAnimationFrame = (e) => i(e)),
@@ -176,9 +176,9 @@ class a extends o {
                         let e = this.timeoutQueue.findIndex((e) => e.cancel === i);
                         e >= 0 && this.timeoutQueue.splice(e, 1);
                     },
-                    o = s(this.timeoutQueue, (e) => e.time > r),
-                    a = { time: r, handler: e, cancel: i };
-                return (this.timeoutQueue.splice(o, 0, a), this.startLoop(), a);
+                    a = s(this.timeoutQueue, (e) => e.time > r),
+                    o = { time: r, handler: e, cancel: i };
+                return (this.timeoutQueue.splice(a, 0, o), this.startLoop(), o);
             }),
             (this.onFrame = (e) => {
                 (this.frameQueue.add(e), this.startLoop());

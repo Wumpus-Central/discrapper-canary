@@ -27,22 +27,22 @@ function y(e) {
         { staticBannerSrc: b, videoBannerSrc: T, bannerAspectRatio: S } = (0, p.f)(s),
         k = f.Ay.getApplicationIconURL({ id: s.id, icon: s.icon }),
         R = (0, C.i)(s),
-        L = (0, r.bG)([A.A], () => A.A.getCurrentUserActiveStream()),
-        M = (0, r.bG)([x.A], () => x.A.getChannelId()),
+        M = (0, r.bG)([A.A], () => A.A.getCurrentUserActiveStream()),
+        L = (0, r.bG)([x.A], () => x.A.getChannelId()),
         P = (0, v.A)(l.id),
-        D = (0, i.jsx)(i.Fragment, { children: (0, c.uk)(l, a, t) }),
-        { analyticsLocations: O } = (0, m.Ay)(o, u.A.REQUEST_TO_STREAM_INVITE_EMBED),
-        U = (0, E.W)({ location: "RequestToStreamInviteEmbed" }),
-        G = U ? N.intl.string(j.default.K0spYL) : N.intl.string(j.default["5+172e"]),
+        O = (0, i.jsx)(i.Fragment, { children: (0, c.uk)(l, a, t) }),
+        { analyticsLocations: D } = (0, m.Ay)(o, u.A.REQUEST_TO_STREAM_INVITE_EMBED),
+        G = (0, E.W)({ location: "RequestToStreamInviteEmbed" }),
+        U = G ? N.intl.string(j.default.K0spYL) : N.intl.string(j.default["5+172e"]),
         w = !1;
     return (
         P
-            ? ((G = N.intl.string(j.default.u4QmWl)), (w = !0))
-            : null != L
-              ? ((G = N.intl.string(j.default.P0wwmM)), (w = !0))
-              : M !== a.id
-                ? ((G = N.intl.string(j.default.qRXats)), (w = !0))
-                : null == R && ((G = N.intl.string(j.default["43zohO"])), (w = !0)),
+            ? ((U = N.intl.string(j.default.u4QmWl)), (w = !0))
+            : null != M
+              ? ((U = N.intl.string(j.default.P0wwmM)), (w = !0))
+              : L !== a.id
+                ? ((U = N.intl.string(j.default.qRXats)), (w = !0))
+                : null == R && ((U = N.intl.string(j.default["43zohO"])), (w = !0)),
         (0, i.jsx)(h.h, {
             header: N.intl.string(j.default.nAyuPp),
             title: s.name,
@@ -50,19 +50,19 @@ function y(e) {
             videoBannerSrc: T,
             bannerAspectRatio: S,
             iconSrc: k ?? void 0,
-            info: D,
+            info: O,
             actions:
                 l.author.id === t
                     ? []
                     : [
                           {
-                              label: G,
+                              label: U,
                               trackingArea: g.kY.STREAM,
                               disabled: w,
                               onClick: () => {
                                   null != R &&
-                                      ((0, I.uF)() && !U
-                                          ? (0, C.X)(R, O)
+                                      ((0, I.uF)() && !G
+                                          ? (0, C.X)(R, D)
                                           : (0, d.mM)(async () => {
                                                 let { default: e } = await Promise.all([
                                                     n.e(249169),
@@ -85,7 +85,7 @@ function y(e) {
                                                     n.e(190088),
                                                 ]).then(n.bind(n, 742527));
                                                 return (t) =>
-                                                    (0, i.jsx)(e, { ...t, sourcePID: R?.pid, analyticsLocations: O });
+                                                    (0, i.jsx)(e, { ...t, sourcePID: R?.pid, analyticsLocations: D });
                                             }));
                               },
                           },
@@ -98,7 +98,7 @@ function y(e) {
                 messageId: l.id,
                 onView: y,
                 isDeadEnd: P,
-                analyticsLocations: O,
+                analyticsLocations: D,
             },
         })
     );
@@ -108,13 +108,13 @@ var b = n(666176),
     S = n(629016),
     k = n(491009),
     R = n(290863),
-    L = n(894768),
-    M = n(287809),
+    M = n(894768),
+    L = n(287809),
     P = n(454292),
-    D = n(628289),
-    O = n(125017),
-    U = n(104171),
-    G = n(414499),
+    O = n(628289),
+    D = n(125017),
+    G = n(104171),
+    U = n(414499),
     w = n(359800),
     B = n(660298),
     H = n(574660),
@@ -362,24 +362,24 @@ function ec(e) {
             if (null != T)
                 return {
                     label: N.intl.string(N.t["jaYS/h"]),
-                    icon: G.CloudIcon,
+                    icon: U.CloudIcon,
                     trackingArea: g.kY.CLOUD_PLAY,
                     onClick: T,
                 };
         }, [T]),
         k = (0, H.F)(o),
         R = l.useMemo(() => (null != y ? y : null != k && v ? k : void 0), [v, y, k]),
-        { canStartAuthorization: L, hasAlreadyLinked: M, startAuthorization: P } = (0, B.RD)(o),
-        D = (0, w.z)(P, M),
-        O = !(0, K.A)(E, A, o.id),
-        U = (0, c.n$)(_, A.activity?.type, O);
-    return O
+        { canStartAuthorization: M, hasAlreadyLinked: L, startAuthorization: P } = (0, B.RD)(o),
+        O = (0, w.z)(P, L),
+        D = !(0, K.A)(E, A, o.id),
+        G = (0, c.n$)(_, A.activity?.type, D);
+    return D
         ? (0, i.jsx)(eo, {
               message: A,
               application: o,
               applicationName: _,
               channel: d,
-              header: U,
+              header: G,
               currentUserId: u,
               launchableAppId: b,
               tryWithGdnAction: S,
@@ -396,7 +396,7 @@ function ec(e) {
               application: o,
               applicationName: _,
               channel: d,
-              header: U,
+              header: G,
               currentUserId: u,
               isEmbeddedApplication: v,
               tryWithGdnAction: S,
@@ -410,8 +410,8 @@ function ec(e) {
               hideParty: h,
               partyStatusElement: I,
               analyticsLocations: a,
-              canPromptAuth: L && !M,
-              startAuthorization: D,
+              canPromptAuth: M && !L,
+              startAuthorization: O,
           });
 }
 var eu = n(172710);
@@ -581,17 +581,17 @@ function eE(e) {
         o = Math.max(n, t.length),
         d = (0, c.SJ)({ maxPartySize: l, partySize: o, activityActionType: r }),
         u = [...t];
-    for (; u.length < n && u.length < 8;) u.push(U.mt);
+    for (; u.length < n && u.length < 8;) u.push(G.mt);
     for (; u.length < l && u.length < 8;) u.push(null);
     return (0, i.jsxs)("div", {
         className: er.UF,
         children: [
             u.length > 0 &&
-                (0, i.jsx)(U.Ay, {
+                (0, i.jsx)(G.Ay, {
                     guildId: s,
                     users: u,
                     max: l > 0 ? Math.min(l, 8) : 8,
-                    size: U.DN.SIZE_16,
+                    size: G.DN.SIZE_16,
                     dimEmptyUsers: !0,
                     avatarBackground: !0,
                 }),
@@ -604,12 +604,12 @@ function ev(e) {
         a = (0, r.yK)([S.A], () => (null == t || null == t.party ? [] : Array.from(S.A.getParty(t.party.id) ?? [])), [
             t,
         ]),
-        { partySize: o, maxPartySize: d } = (0, O._)(t),
+        { partySize: o, maxPartySize: d } = (0, D._)(t),
         c = l.useMemo(
             () =>
                 a.map((e) => {
-                    let t = M.default.getUser(e);
-                    return null != t ? t : U.mt;
+                    let t = L.default.getUser(e);
+                    return null != t ? t : G.mt;
                 }),
             [a],
         );
@@ -636,14 +636,14 @@ function eC(e) {
                 {
                     let e = a.author.id;
                     return (
-                        (0, D.v)(a) && (e = e === h && l.isPrivate() ? l.getRecipientId() : h),
+                        (0, O.v)(a) && (e = e === h && l.isPrivate() ? l.getRecipientId() : h),
                         R.A.getApplicationActivity(e, a.application.id)
                     );
                 }
             },
             [a, l, h],
         ),
-        p = (0, r.bG)([k.A, L.A], () => (0, P.A)(k.A, L.A, m.id), [m.id]),
+        p = (0, r.bG)([k.A, M.A], () => (0, P.A)(k.A, M.A, m.id), [m.id]),
         A = ev({ presenceActivity: g, channel: l, activityActionType: a.activity?.type });
     return (0, eI.pH)(g?.party?.id) || m.id === b.HT.id
         ? (0, i.jsx)(ef, {

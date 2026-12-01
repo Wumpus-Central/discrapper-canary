@@ -21,8 +21,8 @@ var n =
             return (r && e(t.prototype, r), n && e(t, n), t);
         };
     })(),
-    o = r(562210),
-    a = r(616253);
+    a = r(562210),
+    o = r(616253);
 e.exports = (function (e) {
     if ("function" != typeof e && null !== e)
         throw TypeError("Super expression must either be null or a function, not " + typeof e);
@@ -33,7 +33,7 @@ e.exports = (function (e) {
             return t && ("object" == typeof t || "function" == typeof t) ? t : e;
         })(this, (t.__proto__ || Object.getPrototypeOf(t)).call(this));
         return (
-            e.style && (e = n({}, e, { style: new a(e.style) })), (i._props = e), (i._callback = r), i.__attach(), i
+            e.style && (e = n({}, e, { style: new o(e.style) })), (i._props = e), (i._callback = r), i.__attach(), i
         );
     }
     return (
@@ -48,7 +48,7 @@ e.exports = (function (e) {
                     var e = {};
                     for (var t in this._props) {
                         var r = this._props[t];
-                        r instanceof o ? (e[t] = r.__getValue()) : (e[t] = r);
+                        r instanceof a ? (e[t] = r.__getValue()) : (e[t] = r);
                     }
                     return e;
                 },
@@ -59,7 +59,7 @@ e.exports = (function (e) {
                     var e = {};
                     for (var t in this._props) {
                         var r = this._props[t];
-                        r instanceof o && (e[t] = r.__getAnimatedValue());
+                        r instanceof a && (e[t] = r.__getAnimatedValue());
                     }
                     return e;
                 },
@@ -69,7 +69,7 @@ e.exports = (function (e) {
                 value: function () {
                     for (var e in this._props) {
                         var t = this._props[e];
-                        t instanceof o && t.__addChild(this);
+                        t instanceof a && t.__addChild(this);
                     }
                 },
             },
@@ -78,7 +78,7 @@ e.exports = (function (e) {
                 value: function () {
                     for (var e in this._props) {
                         var t = this._props[e];
-                        t instanceof o && t.__removeChild(this);
+                        t instanceof a && t.__removeChild(this);
                     }
                 },
             },
@@ -91,4 +91,4 @@ e.exports = (function (e) {
         ]),
         t
     );
-})(o);
+})(a);

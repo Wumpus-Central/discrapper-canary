@@ -9,22 +9,22 @@ var t = Object.prototype.toString,
         for (var r = [], n = t || 0, i = 0; n < e.length; n += 1, i += 1) r[i] = e[n];
         return r;
     },
-    o = function (e, t) {
+    a = function (e, t) {
         for (var r = "", n = 0; n < e.length; n += 1) ((r += e[n]), n + 1 < e.length && (r += t));
         return r;
     };
 e.exports = function (e) {
-    var a,
+    var o,
         s = this;
     if ("function" != typeof s || "[object Function]" !== t.apply(s))
         throw TypeError("Function.prototype.bind called on incompatible " + s);
-    for (var l = i(arguments, 1), u = r(0, s.length - l.length), c = [], f = 0; f < u; f++) c[f] = "$" + f;
+    for (var l = i(arguments, 1), u = r(0, s.length - l.length), c = [], d = 0; d < u; d++) c[d] = "$" + d;
     if (
-        ((a = Function(
+        ((o = Function(
             "binder",
-            "return function (" + o(c, ",") + "){ return binder.apply(this,arguments); }",
+            "return function (" + a(c, ",") + "){ return binder.apply(this,arguments); }",
         )(function () {
-            if (this instanceof a) {
+            if (this instanceof o) {
                 var t = s.apply(this, n(l, arguments));
                 return Object(t) === t ? t : this;
             }
@@ -32,8 +32,8 @@ e.exports = function (e) {
         })),
         s.prototype)
     ) {
-        var d = function () {};
-        ((d.prototype = s.prototype), (a.prototype = new d()), (d.prototype = null));
+        var f = function () {};
+        ((f.prototype = s.prototype), (o.prototype = new f()), (f.prototype = null));
     }
-    return a;
+    return o;
 };

@@ -37,7 +37,7 @@ function w(e, i, t, a) {
         }),
     );
 }
-function r(e, i) {
+function h(e, i) {
     let t = d.getState();
     (void 0 !== e && e !== t.activeViewType) ||
         (void 0 !== i && i !== t.activeChannelId) ||
@@ -79,15 +79,15 @@ t.d(
                 ? w(t.lastActiveView ?? o.kx.EMOJI, e, i)
                 : t.activeViewType !== e || t.activeChannelId !== i
                   ? w(t.activeView, e, i)
-                  : r();
+                  : h();
         },
         ke: function (e) {
             (0, s.r)(() => d.setState({ showEmojiPacks: e, showSelectedEmojiPackId: void 0 }));
         },
         r$: function (e, i, t) {
             let a = d.getState();
-            a.activeView === e && a.activeViewType === i && a.activeChannelId === t ? r() : w(e, i, t);
+            a.activeView === e && a.activeViewType === i && a.activeChannelId === t ? h() : w(e, i, t);
         },
-        v8: r,
+        v8: h,
     },
 );

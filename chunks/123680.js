@@ -3,11 +3,11 @@ let n = new Map(),
 try {
     i = "exceptZero" === new Intl.NumberFormat("de-DE", { signDisplay: "exceptZero" }).resolvedOptions().signDisplay;
 } catch {}
-let o = !1;
+let a = !1;
 try {
-    o = "unit" === new Intl.NumberFormat("de-DE", { style: "unit", unit: "degree" }).resolvedOptions().style;
+    a = "unit" === new Intl.NumberFormat("de-DE", { style: "unit", unit: "degree" }).resolvedOptions().style;
 } catch {}
-let a = { degree: { narrow: { default: "\xb0", "ja-JP": " \u5EA6", "zh-TW": "\u5EA6", "sl-SI": " \xb0" } } };
+let o = { degree: { narrow: { default: "\xb0", "ja-JP": " \u5EA6", "zh-TW": "\u5EA6", "sl-SI": " \xb0" } } };
 r.d(
     t,
     {},
@@ -18,11 +18,11 @@ r.d(
                     let { numberingSystem: r } = t;
                     if (
                         (r && e.includes("-nu-") && (e.includes("-u-") || (e += "-u-"), (e += `-nu-${r}`)),
-                        "unit" === t.style && !o)
+                        "unit" === t.style && !a)
                     ) {
                         let { unit: e, unitDisplay: r = "short" } = t;
                         if (!e) throw Error('unit option must be provided with style: "unit"');
-                        if (!a[e]?.[r]) throw Error(`Unsupported unit ${e} with unitDisplay = ${r}`);
+                        if (!o[e]?.[r]) throw Error(`Unsupported unit ${e} with unitDisplay = ${r}`);
                         t = { ...t, style: "decimal" };
                     }
                     let i =
@@ -71,11 +71,11 @@ r.d(
                                       }
                                   }
                               })(this.numberFormatter, this.options.signDisplay, e)),
-                    "unit" === this.options.style && !o)
+                    "unit" === this.options.style && !a)
                 ) {
                     let { unit: e, unitDisplay: r = "short", locale: n } = this.resolvedOptions();
                     if (!e) return t;
-                    let i = a[e]?.[r];
+                    let i = o[e]?.[r];
                     t += i[n] || i.default;
                 }
                 return t;
@@ -105,7 +105,7 @@ r.d(
                 let e = this.numberFormatter.resolvedOptions();
                 return (
                     i || null == this.options.signDisplay || (e = { ...e, signDisplay: this.options.signDisplay }),
-                    o ||
+                    a ||
                         "unit" !== this.options.style ||
                         (e = { ...e, style: "unit", unit: this.options.unit, unitDisplay: this.options.unitDisplay }),
                     e

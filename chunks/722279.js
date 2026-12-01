@@ -7,7 +7,7 @@
     t.MONTH_DICTIONARY =
     t.WEEKDAY_DICTIONARY =
         void 0),
-    (t.parseNumberPattern = a),
+    (t.parseNumberPattern = i),
     (t.parseOrdinalNumberPattern = function (e) {
         let t = e.toLowerCase();
         return parseInt((t = t.replace(/(?:er)$/i, "")));
@@ -21,18 +21,18 @@
     (t.parseDuration = function (e) {
         let r = {},
             n = e,
-            i = s.exec(n);
-        for (; i;)
+            a = o.exec(n);
+        for (; a;)
             ((function (e, r) {
-                let n = a(r[1]);
+                let n = i(r[1]);
                 e[t.TIME_UNIT_DICTIONARY[r[2].toLowerCase()]] = n;
-            })(r, i),
-                (n = n.substring(i[0].length)),
-                (i = s.exec(n)));
+            })(r, a),
+                (n = n.substring(a[0].length)),
+                (a = o.exec(n)));
         return r;
     }));
 let n = r(798401);
-function a(e) {
+function i(e) {
     let r = e.toLowerCase();
     return void 0 !== t.V[r]
         ? t.V[r]
@@ -143,6 +143,6 @@ function a(e) {
     (t.NUMBER_PATTERN = `(?:${(0, n.matchAnyPattern)(t.V)}|[0-9]+|[0-9]+\\.[0-9]+|une?\\b|quelques?|demi-?)`),
     (t.ORDINAL_NUMBER_PATTERN = "(?:[0-9]{1,2}(?:er)?)"),
     (t.YEAR_PATTERN = "(?:[1-9][0-9]{0,3}\\s*(?:AC|AD|p\\.\\s*C(?:hr?)?\\.\\s*n\\.)|[1-2][0-9]{3}|[5-9][0-9])"));
-let i = `(${t.NUMBER_PATTERN})\\s{0,5}(${(0, n.matchAnyPattern)(t.TIME_UNIT_DICTIONARY)})\\s{0,5}`,
-    s = RegExp(i, "i");
-t.TIME_UNITS_PATTERN = (0, n.repeatedTimeunitPattern)("", i);
+let a = `(${t.NUMBER_PATTERN})\\s{0,5}(${(0, n.matchAnyPattern)(t.TIME_UNIT_DICTIONARY)})\\s{0,5}`,
+    o = RegExp(a, "i");
+t.TIME_UNITS_PATTERN = (0, n.repeatedTimeunitPattern)("", a);

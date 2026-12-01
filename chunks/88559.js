@@ -9,19 +9,19 @@
             if (t.length < 2) return t;
             let r = [],
                 n = t[0],
-                a = null;
-            for (let i = 1; i < t.length; i++) {
-                a = t[i];
-                let s = e.text.substring(n.index + n.text.length, a.index);
-                if (this.shouldMergeResults(s, n, a, e)) {
+                i = null;
+            for (let a = 1; a < t.length; a++) {
+                i = t[a];
+                let o = e.text.substring(n.index + n.text.length, i.index);
+                if (this.shouldMergeResults(o, n, i, e)) {
                     let t = n,
-                        r = a,
-                        i = this.mergeResults(s, t, r, e);
+                        r = i,
+                        a = this.mergeResults(o, t, r, e);
                     (e.debug(() => {
-                        console.log(`${this.constructor.name} merged ${t} and ${r} into ${i}`);
+                        console.log(`${this.constructor.name} merged ${t} and ${r} into ${a}`);
                     }),
-                        (n = i));
-                } else (r.push(n), (n = a));
+                        (n = a));
+                } else (r.push(n), (n = i));
             }
             return (null != n && r.push(n), r);
         }

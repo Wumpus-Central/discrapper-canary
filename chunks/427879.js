@@ -80,8 +80,8 @@ for (
                     "Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.",
                 );
             }
-            var o,
-                a = !0,
+            var a,
+                o = !0,
                 s = !1;
             return {
                 s: function () {
@@ -89,16 +89,16 @@ for (
                 },
                 n: function () {
                     var e = r.next();
-                    return ((a = e.done), e);
+                    return ((o = e.done), e);
                 },
                 e: function (e) {
-                    ((s = !0), (o = e));
+                    ((s = !0), (a = e));
                 },
                 f: function () {
                     try {
-                        a || null == r.return || r.return();
+                        o || null == r.return || r.return();
                     } finally {
-                        if (s) throw o;
+                        if (s) throw a;
                     }
                 },
             };

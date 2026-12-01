@@ -15,11 +15,11 @@ r.d(
             plural(e, t, r = "cardinal") {
                 let i = t["=" + e];
                 if (i) return "function" == typeof i ? i() : i;
-                let o = this.locale + ":" + r,
-                    a = n.get(o);
+                let a = this.locale + ":" + r,
+                    o = n.get(a);
                 return (
-                    a || ((a = new Intl.PluralRules(this.locale, { type: r })), n.set(o, a)),
-                    "function" == typeof (i = t[a.select(e)] || t.other) ? i() : i
+                    o || ((o = new Intl.PluralRules(this.locale, { type: r })), n.set(a, o)),
+                    "function" == typeof (i = t[o.select(e)] || t.other) ? i() : i
                 );
             }
             number(e) {

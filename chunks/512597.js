@@ -4,19 +4,19 @@ r.d(
     t,
     {},
     {
-        _: function (e, t, r, o) {
-            let a = (0, n.J)(r),
+        _: function (e, t, r, a) {
+            let o = (0, n.J)(r),
                 s = null == r;
             (0, i.useEffect)(() => {
                 if (s || !e.current) return;
                 let r = e.current;
                 return (
-                    r.addEventListener(t, a, o),
+                    r.addEventListener(t, o, a),
                     () => {
-                        r.removeEventListener(t, a, o);
+                        r.removeEventListener(t, o, a);
                     }
                 );
-            }, [e, t, o, s]);
+            }, [e, t, a, s]);
         },
     },
 );

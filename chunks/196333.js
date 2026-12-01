@@ -1,23 +1,23 @@
 var n,
-    a =
+    i =
         (this && this.__createBinding) ||
         (Object.create
             ? function (e, t, r, n) {
                   void 0 === n && (n = r);
-                  var a = Object.getOwnPropertyDescriptor(t, r);
-                  ((!a || ("get" in a ? !t.__esModule : a.writable || a.configurable)) &&
-                      (a = {
+                  var i = Object.getOwnPropertyDescriptor(t, r);
+                  ((!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) &&
+                      (i = {
                           enumerable: !0,
                           get: function () {
                               return t[r];
                           },
                       }),
-                      Object.defineProperty(e, n, a));
+                      Object.defineProperty(e, n, i));
               }
             : function (e, t, r, n) {
                   (void 0 === n && (n = r), (e[n] = t[r]));
               }),
-    i =
+    a =
         (this && this.__setModuleDefault) ||
         (Object.create
             ? function (e, t) {
@@ -26,7 +26,7 @@ var n,
             : function (e, t) {
                   e.default = t;
               }),
-    s =
+    o =
         (this && this.__importStar) ||
         ((n = function (e) {
             return (n =
@@ -40,42 +40,42 @@ var n,
         function (e) {
             if (e && e.__esModule) return e;
             var t = {};
-            if (null != e) for (var r = n(e), s = 0; s < r.length; s++) "default" !== r[s] && a(t, e, r[s]);
-            return (i(t, e), t);
+            if (null != e) for (var r = n(e), o = 0; o < r.length; o++) "default" !== r[o] && i(t, e, r[o]);
+            return (a(t, e), t);
         });
 Object.defineProperty(t, "__esModule", { value: !0 });
-let o = r(167385),
-    u = r(767130),
-    l = s(r(681743)),
-    d = /(now|today|tonight|tomorrow|overmorrow|tmr|tmrw|yesterday|last\s*night)(?=\W|$)/i;
-class c extends o.AbstractParserWithWordBoundaryChecking {
+let s = r(167385),
+    l = r(767130),
+    u = o(r(681743)),
+    c = /(now|today|tonight|tomorrow|overmorrow|tmr|tmrw|yesterday|last\s*night)(?=\W|$)/i;
+class d extends s.AbstractParserWithWordBoundaryChecking {
     innerPattern(e) {
-        return d;
+        return c;
     }
     innerExtract(e, t) {
         let r = e.refDate,
             n = t[0].toLowerCase(),
-            a = e.createParsingComponents();
+            i = e.createParsingComponents();
         switch (n) {
             case "now":
-                a = l.now(e.reference);
+                i = u.now(e.reference);
                 break;
             case "today":
-                a = l.today(e.reference);
+                i = u.today(e.reference);
                 break;
             case "yesterday":
-                a = l.yesterday(e.reference);
+                i = u.yesterday(e.reference);
                 break;
             case "tomorrow":
             case "tmr":
             case "tmrw":
-                a = l.tomorrow(e.reference);
+                i = u.tomorrow(e.reference);
                 break;
             case "tonight":
-                a = l.tonight(e.reference);
+                i = u.tonight(e.reference);
                 break;
             case "overmorrow":
-                a = l.theDayAfter(e.reference, 2);
+                i = u.theDayAfter(e.reference, 2);
                 break;
             default:
                 if (n.match(/last\s*night/)) {
@@ -83,10 +83,10 @@ class c extends o.AbstractParserWithWordBoundaryChecking {
                         let e = new Date(r.getTime());
                         (e.setDate(e.getDate() - 1), (r = e));
                     }
-                    ((0, u.assignSimilarDate)(a, r), a.imply("hour", 0));
+                    ((0, l.assignSimilarDate)(i, r), i.imply("hour", 0));
                 }
         }
-        return (a.addTag("parser/ENCasualDateParser"), a);
+        return (i.addTag("parser/ENCasualDateParser"), i);
     }
 }
-t.default = c;
+t.default = d;

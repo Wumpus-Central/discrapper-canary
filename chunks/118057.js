@@ -20,24 +20,24 @@ n.d(
                     focusedX: u = 0,
                     focusedY: d = 0,
                     onSelect: m,
-                    prepareFocus: f,
-                    getNewFocusPosition: E,
+                    prepareFocus: E,
+                    getNewFocusPosition: f,
                     maintainFocusPosition: I = !0,
-                    enabled: h = !0,
-                    onDispatch: g,
+                    enabled: g = !0,
+                    onDispatch: h,
                     autoFocusElement: A = !0,
                     useVirtualFocus: p = !1,
                 } = e,
-                _ = i.useCallback(
+                N = i.useCallback(
                     (e, t) => {
                         let n = (0, s.A)(e, t);
-                        return (null != g && g(e, n, t), n);
+                        return (null != h && h(e, n, t), n);
                     },
-                    [g],
+                    [h],
                 ),
-                [N, C] = i.useReducer(_, { focusedX: u, focusedY: d, columnCounts: n }),
-                { columnCounts: y, focusedX: x, focusedY: j } = N,
-                [O] = i.useState(() => (0, r.nF)(C, 16));
+                [_, C] = i.useReducer(N, { focusedX: u, focusedY: d, columnCounts: n }),
+                { columnCounts: j, focusedX: y, focusedY: x } = _,
+                [S] = i.useState(() => (0, r.nF)(C, 16));
             return (
                 i.useEffect(() => {
                     C({ type: s.n.UPDATE_COLUMN_COUNTS, columnCounts: n });
@@ -49,86 +49,86 @@ n.d(
                             focusedX: u,
                             focusedY: d,
                             onSelect: m,
-                            prepareFocus: f,
-                            getNewFocusPosition: E,
+                            prepareFocus: E,
+                            getNewFocusPosition: f,
                             dispatch: I,
-                            maintainFocusPosition: h,
-                            enabled: g,
+                            maintainFocusPosition: g,
+                            enabled: h,
                             autoFocusElement: A,
                             useVirtualFocus: p,
                         } = e,
-                        _ = i.useRef(g),
-                        N = c(o(t, u, d)),
-                        [C, y] = i.useState(!1),
-                        [x, j] = i.useState(!1),
-                        [O, S] = i.useState(!1),
-                        [T] = i.useState(
+                        N = i.useRef(h),
+                        _ = c(o(t, u, d)),
+                        [C, j] = i.useState(!1),
+                        [y, x] = i.useState(!1),
+                        [S, O] = i.useState(!1),
+                        [b] = i.useState(
                             () =>
                                 new r.Lp((e) => {
                                     let [t, n] = e.split(",").map(Number);
                                     return () => {
-                                        (y(!0), I({ type: s.n.SET_FOCUSED_POSITION, x: t, y: n }));
+                                        (j(!0), I({ type: s.n.SET_FOCUSED_POSITION, x: t, y: n }));
                                     };
                                 }),
                         );
-                    i.useEffect(() => () => T.clean(), [T]);
-                    let b = i.useCallback(
+                    i.useEffect(() => () => b.clean(), [b]);
+                    let T = i.useCallback(
                             (e) => {
-                                if (!_.current || !A) return !1;
+                                if (!N.current || !A) return !1;
                                 e.focus();
                             },
                             [A],
                         ),
-                        R = i.useCallback(
+                        v = i.useCallback(
                             (e, n) => {
                                 let i = o(t, e, n);
-                                (null != f ? f(e, n, i) : Promise.resolve()).then(() => {
+                                (null != E ? E(e, n, i) : Promise.resolve()).then(() => {
                                     let e = c(i);
-                                    null != e ? (b(e), j(!1)) : requestAnimationFrame(() => j(!0));
+                                    null != e ? (T(e), x(!1)) : requestAnimationFrame(() => x(!0));
                                 });
                             },
-                            [t, f, b],
+                            [t, E, T],
                         ),
-                        v = i.useCallback(
+                        R = i.useCallback(
                             function () {
                                 let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0],
-                                    [n, i] = null != E ? E(u, d) : [u, d];
+                                    [n, i] = null != f ? f(u, d) : [u, d];
                                 if ((n !== u || i !== d) && (I({ type: s.n.SET_FOCUSED_POSITION, x: n, y: i }), !e))
-                                    return void S(!0);
+                                    return void O(!0);
                                 let l = c(o(t, n, i));
-                                null != l && (S(!0), b(l));
+                                null != l && (O(!0), T(l));
                             },
-                            [I, u, d, E, t, b],
+                            [I, u, d, f, t, T],
                         ),
-                        [P, L] = i.useState(!1);
+                        [L, P] = i.useState(!1);
                     i.useEffect(() => {
-                        if (!P || !C) return;
-                        L(!1);
+                        if (!L || !C) return;
+                        P(!1);
                         let e = c(o(t, u, d));
-                        if (null != e) return void b(e);
-                        y(!1);
+                        if (null != e) return void T(e);
+                        j(!1);
                         let n = c(o(t));
-                        null != n && b(n);
-                    }, [t, P, C, b, u, d]);
+                        null != n && T(n);
+                    }, [t, L, C, T, u, d]);
                     let M = i.useCallback((e) => {
-                        _.current && null == e && L(!0);
+                        N.current && null == e && P(!0);
                     }, []);
                     (i.useEffect(() => {
-                        C && x && null != N && (b(N), j(!1));
-                    }, [x, N]),
+                        C && y && null != _ && (T(_), x(!1));
+                    }, [y, _]),
                         i.useEffect(() => {
-                            C && (O || R(u, d), S(!1));
+                            C && (S || v(u, d), O(!1));
                         }, [u, d]));
                     let D = i.useCallback(
                             (e) => {
-                                if (!_.current) return;
+                                if (!N.current) return;
                                 if (
                                     !p &&
                                     a.includes(e.key) &&
                                     !(e.shiftKey || e.altKey || e.metaKey || e.ctrlKey) &&
                                     e.currentTarget === e.target
                                 ) {
-                                    (e.preventDefault(), e.stopPropagation(), v());
+                                    (e.preventDefault(), e.stopPropagation(), R());
                                     return;
                                 }
                                 let t = (function (e) {
@@ -166,28 +166,28 @@ n.d(
                                             I({ type: t }));
                                         return;
                                     case l.X2.SELECT_FOCUSED_ITEM:
-                                        if ((A && N?.ownerDocument.activeElement !== N) || e.repeat) return;
+                                        if ((A && _?.ownerDocument.activeElement !== _) || e.repeat) return;
                                         (e.preventDefault(),
                                             e.stopPropagation(),
                                             I({ type: t }),
-                                            null != m ? m(u, d, e) : null != N && N.click());
+                                            null != m ? m(u, d, e) : null != _ && _.click());
                                 }
                             },
-                            [v, I, A, N, m, u, d],
+                            [R, I, A, _, m, u, d],
                         ),
                         w = i.useCallback(
                             (e) =>
                                 e.currentTarget !== e.target
-                                    ? (C || (y(!0), S(!0)), !1)
+                                    ? (C || (j(!0), O(!0)), !1)
                                     : C
-                                      ? (v(!1), !1)
-                                      : void (h && null != N ? R(u, d) : v(!0)),
-                            [C, h, N, v, R, u, d],
+                                      ? (R(!1), !1)
+                                      : void (g && null != _ ? v(u, d) : R(!0)),
+                            [C, g, _, R, v, u, d],
                         ),
                         k = i.useCallback((e) => {
                             if (e.target !== e.currentTarget) {
                                 if (e.currentTarget.contains(e.relatedTarget)) return !1;
-                                y(!1);
+                                j(!1);
                             }
                         }, []),
                         U = i.useMemo(() => Math.max(...n), [n]),
@@ -196,13 +196,13 @@ n.d(
                                 role: "grid",
                                 "aria-rowcount": n.length,
                                 "aria-colcount": U,
-                                tabIndex: C && h ? -1 : 0,
+                                tabIndex: C && g ? -1 : 0,
                                 "data-ref-id": t,
                                 onKeyDown: D,
                                 onFocus: w,
                                 onBlur: k,
                             }),
-                            [n.length, U, C, h, t, D, w, k],
+                            [n.length, U, C, g, t, D, w, k],
                         ),
                         F = i.useCallback(
                             (e, n) => {
@@ -211,12 +211,12 @@ n.d(
                                     "aria-rowindex": n + 1,
                                     "aria-colindex": e + 1,
                                     id: (0, r.Aq)(t, e, n),
-                                    tabIndex: h && e === u && n === d ? 0 : -1,
-                                    onFocus: T.get(`${e},${n}`),
+                                    tabIndex: g && e === u && n === d ? 0 : -1,
+                                    onFocus: b.get(`${e},${n}`),
                                 };
                                 return (e === u && n === d && (i.ref = M), i);
                             },
-                            [t, h, u, d, T, M],
+                            [t, g, u, d, b, M],
                         ),
                         J = i.useCallback((e) => ({ role: "row", "aria-rowindex": e + 1 }), []);
                     return i.useMemo(
@@ -225,15 +225,15 @@ n.d(
                     );
                 })({
                     navId: t,
-                    columnCounts: y,
-                    focusedX: x,
-                    focusedY: j,
-                    dispatch: O,
+                    columnCounts: j,
+                    focusedX: y,
+                    focusedY: x,
+                    dispatch: S,
                     onSelect: m,
-                    prepareFocus: f,
-                    getNewFocusPosition: E,
+                    prepareFocus: E,
+                    getNewFocusPosition: f,
                     maintainFocusPosition: I,
-                    enabled: h,
+                    enabled: g,
                     autoFocusElement: A,
                     useVirtualFocus: p,
                 })

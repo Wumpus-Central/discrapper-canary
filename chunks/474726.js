@@ -20,13 +20,13 @@
         if (/BCE?/i.test(e)) return -parseInt((e = e.replace(/BCE?/i, "")));
         if (/(AD|CE)/i.test(e)) return parseInt((e = e.replace(/(AD|CE)/i, "")));
         let t = parseInt(e);
-        return (0, a.findMostLikelyADYear)(t);
+        return (0, i.findMostLikelyADYear)(t);
     }),
     (t.parseDuration = function (e) {
         let r = {},
             n = e,
-            a = s.exec(n);
-        for (; a;)
+            i = o.exec(n);
+        for (; i;)
             ((function (e, r) {
                 let n = (function (e) {
                     let r = e.toLowerCase();
@@ -39,13 +39,13 @@
                     return parseFloat(r);
                 })(r[1]);
                 e[t.TIME_UNIT_DICTIONARY[r[2].toLowerCase()]] = n;
-            })(r, a),
-                (n = n.substring(a[0].length).trim()),
-                (a = s.exec(n)));
+            })(r, i),
+                (n = n.substring(i[0].length).trim()),
+                (i = o.exec(n)));
         return r;
     }));
 let n = r(798401),
-    a = r(574253);
+    i = r(574253);
 ((t.WEEKDAY_DICTIONARY = {
     domenica: 0,
     dom: 0,
@@ -177,6 +177,6 @@ let n = r(798401),
     (t.nj = `(?:${(0, n.matchAnyPattern)(t.Vr)}|[0-9]+|[0-9]+\\.[0-9]+|half(?:\\s{0,2}un?)?|un?\\b(?:\\s{0,2}qualcuno)?|qualcuno|molti|a?\\s{0,2}alcuni\\s{0,2}(?:of)?)`),
     (t.ORDINAL_NUMBER_PATTERN = `(?:${(0, n.matchAnyPattern)(t.Cg)}|[0-9]{1,2}(?:mo|ndo|rzo|simo|esimo)?)`),
     (t.YEAR_PATTERN = "(?:[1-9][0-9]{0,3}\\s{0,2}(?:BE|AD|BC|BCE|CE)|[1-2][0-9]{3}|[5-9][0-9])"));
-let i = `(${t.nj})\\s{0,3}(${(0, n.matchAnyPattern)(t.TIME_UNIT_DICTIONARY)})`,
-    s = RegExp(i, "i");
-t.TIME_UNITS_PATTERN = (0, n.repeatedTimeunitPattern)("(?:(?:about|around)\\s{0,3})?", i);
+let a = `(${t.nj})\\s{0,3}(${(0, n.matchAnyPattern)(t.TIME_UNIT_DICTIONARY)})`,
+    o = RegExp(a, "i");
+t.TIME_UNITS_PATTERN = (0, n.repeatedTimeunitPattern)("(?:(?:about|around)\\s{0,3})?", a);

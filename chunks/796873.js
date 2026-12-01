@@ -20,8 +20,8 @@
         (i.time = function () {
             return new Date().getTime() / 1e3;
         }));
-    var o = [0, 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334],
-        a = [0, 0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335];
+    var a = [0, 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334],
+        o = [0, 0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335];
     ((i.date = function (e, t) {
         var r = void 0 === t ? new Date() : new Date(t instanceof Date ? t : 1e3 * t),
             n = /\\?([a-z])/gi,
@@ -67,7 +67,7 @@
                     return r.getDay();
                 },
                 z: function () {
-                    return (c.L() ? a[c.n()] : o[c.n()]) + c.j() - 1;
+                    return (c.L() ? o[c.n()] : a[c.n()]) + c.j() - 1;
                 },
                 W: function () {
                     var e = c.z() - c.N() + 1.5;
@@ -163,15 +163,15 @@
         (i.numberFormat = function (e, t, r, n) {
             ((t = isNaN(t) ? 2 : Math.abs(t)), (r = void 0 === r ? "." : r), (n = void 0 === n ? "," : n));
             var i = e < 0 ? "-" : "",
-                o = parseInt((e = Math.abs(+e || 0)).toFixed(t), 10) + "",
-                a = o.length > 3 ? o.length % 3 : 0;
+                a = parseInt((e = Math.abs(+e || 0)).toFixed(t), 10) + "",
+                o = a.length > 3 ? a.length % 3 : 0;
             return (
                 i +
-                (a ? o.substr(0, a) + n : "") +
-                o.substr(a).replace(/(\d{3})(?=\d)/g, "$1" + n) +
+                (o ? a.substr(0, o) + n : "") +
+                a.substr(o).replace(/(\d{3})(?=\d)/g, "$1" + n) +
                 (t
                     ? r +
-                      Math.abs(e - o)
+                      Math.abs(e - a)
                           .toFixed(t)
                           .slice(2)
                     : "")
@@ -206,10 +206,10 @@
                 return r >= 0 ? Math.floor(r / 86400) + " days ago" : "in " + Math.floor(-r / 86400) + " days";
             if (r < 5184e3 && r > -5184e3) return r >= 0 ? "about a month ago" : "in about a month";
             var n = parseInt(i.date("Y", t), 10),
-                o = parseInt(i.date("Y", e), 10),
-                a = 12 * n + parseInt(i.date("n", t), 10) - (12 * o + parseInt(i.date("n", e), 10));
-            if (a < 12 && a > -12) return a >= 0 ? a + " months ago" : "in " + -a + " months";
-            var s = n - o;
+                a = parseInt(i.date("Y", e), 10),
+                o = 12 * n + parseInt(i.date("n", t), 10) - (12 * a + parseInt(i.date("n", e), 10));
+            if (o < 12 && o > -12) return o >= 0 ? o + " months ago" : "in " + -o + " months";
+            var s = n - a;
             return s < 2 && s > -2
                 ? s >= 0
                     ? "a year ago"
@@ -223,19 +223,19 @@
                 r = (e = Math.abs(e)) % 100;
             return t + e + (r > 4 && r < 21 ? "th" : { 1: "st", 2: "nd", 3: "rd" }[e % 10] || "th");
         }),
-        (i.filesize = function (e, t, r, n, o, a) {
+        (i.filesize = function (e, t, r, n, a, o) {
             return ((t = void 0 === t ? 1024 : t), e <= 0)
                 ? "0 bytes"
                 : (e < t && void 0 === r && (r = 0),
-                  void 0 === a && (a = " "),
-                  i.intword(e, ["bytes", "KB", "MB", "GB", "TB", "PB"], t, r, n, o, a));
+                  void 0 === o && (o = " "),
+                  i.intword(e, ["bytes", "KB", "MB", "GB", "TB", "PB"], t, r, n, a, o));
         }),
-        (i.intword = function (e, t, r, n, o, a, s) {
+        (i.intword = function (e, t, r, n, a, o, s) {
             ((u = (t = t || ["", "K", "M", "B", "T"]).length - 1),
                 (r = r || 1e3),
                 (n = isNaN(n) ? 2 : Math.abs(n)),
-                (o = o || "."),
-                (a = a || ","),
+                (a = a || "."),
+                (o = o || ","),
                 (s = s || ""));
             for (var l, u, c = 0; c < t.length; c++)
                 if (e < Math.pow(r, c + 1)) {
@@ -243,8 +243,8 @@
                     break;
                 }
             l = e / Math.pow(r, u);
-            var f = t[u] ? s + t[u] : "";
-            return i.numberFormat(l, n, o, a) + f;
+            var d = t[u] ? s + t[u] : "";
+            return i.numberFormat(l, n, a, o) + d;
         }),
         (i.linebreaks = function (e) {
             return (

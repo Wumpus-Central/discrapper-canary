@@ -6,8 +6,8 @@ r.d(
     {
         w: function (e, t) {
             let r = (0, i.useRef)(!0),
-                o = (0, i.useRef)(null),
-                a = (0, n.J)(e);
+                a = (0, i.useRef)(null),
+                o = (0, n.J)(e);
             ((0, i.useEffect)(
                 () => (
                     (r.current = !0),
@@ -18,9 +18,9 @@ r.d(
                 [],
             ),
                 (0, i.useEffect)(() => {
-                    let e = o.current;
-                    (r.current ? (r.current = !1) : (!e || t.some((t, r) => !Object.is(t, e[r]))) && a(),
-                        (o.current = t));
+                    let e = a.current;
+                    (r.current ? (r.current = !1) : (!e || t.some((t, r) => !Object.is(t, e[r]))) && o(),
+                        (a.current = t));
                 }, t));
         },
     },

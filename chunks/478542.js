@@ -1,24 +1,24 @@
-var t = l(477900),
-    n = l(582128),
-    r = l(113325),
-    s = l(815021),
-    i = l(792996),
-    c = l(594024);
-l.d(
-    a,
+var t = a(477900),
+    n = a(582128),
+    r = a(113325),
+    s = a(815021),
+    i = a(792996),
+    c = a(594024);
+a.d(
+    l,
     {},
     {
         p: function (e) {
-            let { onClick: a, "aria-label": l = i.intl.string(i.t.cpT0Cq) } = e,
-                { firstFocusableItemProps: u } = n.useContext(r.MV);
+            let { onClick: l, "aria-label": a = i.intl.string(i.t.cpT0Cq) } = e,
+                { firstFocusableItemProps: o } = n.useContext(r.MV);
             return (0, t.jsx)("div", {
                 className: c.b,
                 children: (0, t.jsx)(s.J, {
                     size: "xs",
-                    "aria-label": l,
-                    onClick: a,
+                    "aria-label": a,
+                    onClick: l,
                     variant: "overlay-secondary",
-                    ...u,
+                    ...o,
                 }),
             });
         },

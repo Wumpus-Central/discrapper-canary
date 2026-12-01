@@ -1,4 +1,4 @@
-r.d(t, { G: () => I });
+r.d(t, { G: () => R });
 var n = r(826171);
 class i {
     constructor(e) {
@@ -53,26 +53,26 @@ class i {
             )
                 return !1;
             if (void 0 === i.oneofKind) continue;
-            let o = this.fields.find((e) => e.localName === i.oneofKind);
-            if (!o || !this.field(i[i.oneofKind], o, r, t)) return !1;
+            let a = this.fields.find((e) => e.localName === i.oneofKind);
+            if (!a || !this.field(i[i.oneofKind], a, r, t)) return !1;
         }
         for (let n of this.fields) if (void 0 === n.oneof && !this.field(e[n.localName], n, r, t)) return !1;
         return !0;
     }
     field(e, t, r, i) {
-        let o = t.repeat;
+        let a = t.repeat;
         switch (t.kind) {
             case "scalar":
                 if (void 0 === e) return t.opt;
-                if (o) return this.scalars(e, t.T, i, t.L);
+                if (a) return this.scalars(e, t.T, i, t.L);
                 return this.scalar(e, t.T, t.L);
             case "enum":
                 if (void 0 === e) return t.opt;
-                if (o) return this.scalars(e, n.LN.INT32, i);
+                if (a) return this.scalars(e, n.LN.INT32, i);
                 return this.scalar(e, n.LN.INT32);
             case "message":
                 if (void 0 === e) break;
-                if (o) return this.messages(e, t.T(), r, i);
+                if (a) return this.messages(e, t.T(), r, i);
                 return this.message(e, t.T(), r, i);
             case "map":
                 if ("object" != typeof e || null === e) return !1;
@@ -161,8 +161,8 @@ class i {
         }
     }
 }
-var o = r(467276),
-    a = r(65412),
+var a = r(467276),
+    o = r(65412),
     s = r(82180);
 function l(e, t) {
     if (!e) throw Error(t);
@@ -175,12 +175,12 @@ function c(e) {
     if ("number" != typeof e) throw Error("invalid uint 32: " + typeof e);
     if (!Number.isInteger(e) || e > 0xffffffff || e < 0) throw Error("invalid uint 32: " + e);
 }
-function f(e) {
+function d(e) {
     if ("number" != typeof e) throw Error("invalid float 32: " + typeof e);
     if (Number.isFinite(e) && (e > 34028234663852886e22 || e < -34028234663852886e22))
         throw Error("invalid float 32: " + e);
 }
-function d(e, t) {
+function f(e, t) {
     switch (t) {
         case n.rO.BIGINT:
             return e.toBigInt();
@@ -202,7 +202,7 @@ class p {
     }
     assert(e, t, r) {
         if (!e) {
-            let e = (0, o.V)(r);
+            let e = (0, a.V)(r);
             throw (
                 ("number" == e || "boolean" == e) && (e = r.toString()),
                 Error(`Cannot parse JSON ${e} for ${this.info.typeName}#${t}`)
@@ -212,13 +212,13 @@ class p {
     read(e, t, r) {
         this.prepare();
         let i = [];
-        for (let [a, s] of Object.entries(e)) {
+        for (let [o, s] of Object.entries(e)) {
             let e,
-                l = this.fMap[a];
+                l = this.fMap[o];
             if (!l) {
                 if (!r.ignoreUnknownFields)
                     throw Error(
-                        `Found unknown field while reading ${this.info.typeName} from JSON format. JSON key: ${a}`,
+                        `Found unknown field while reading ${this.info.typeName} from JSON format. JSON key: ${o}`,
                     );
                 continue;
             }
@@ -232,24 +232,24 @@ class p {
             } else e = t;
             if ("map" == l.kind) {
                 if (null === s) continue;
-                this.assert((0, o.O)(s), l.name, s);
+                this.assert((0, a.O)(s), l.name, s);
                 let t = e[u];
                 for (let [e, i] of Object.entries(s)) {
-                    let o;
+                    let a;
                     switch ((this.assert(null !== i, l.name + " map value", null), l.V.kind)) {
                         case "message":
-                            o = l.V.T().internalJsonRead(i, r);
+                            a = l.V.T().internalJsonRead(i, r);
                             break;
                         case "enum":
-                            if (!1 === (o = this.enum(l.V.T(), i, l.name, r.ignoreUnknownFields))) continue;
+                            if (!1 === (a = this.enum(l.V.T(), i, l.name, r.ignoreUnknownFields))) continue;
                             break;
                         case "scalar":
-                            o = this.scalar(i, l.V.T, l.V.L, l.name);
+                            a = this.scalar(i, l.V.T, l.V.L, l.name);
                     }
-                    this.assert(void 0 !== o, l.name + " map value", i);
-                    let a = e;
-                    (l.K == n.LN.BOOL && (a = "true" == a || ("false" != a && a)),
-                        (t[(a = this.scalar(a, l.K, n.rO.STRING, l.name).toString())] = o));
+                    this.assert(void 0 !== a, l.name + " map value", i);
+                    let o = e;
+                    (l.K == n.LN.BOOL && (o = "true" == o || ("false" != o && o)),
+                        (t[(o = this.scalar(o, l.K, n.rO.STRING, l.name).toString())] = a));
                 }
             } else if (l.repeat) {
                 if (null === s) continue;
@@ -307,20 +307,20 @@ class p {
             case "string":
                 let i = t;
                 e[2] && t.substring(0, e[2].length) === e[2] && (i = t.substring(e[2].length));
-                let o = e[1][i];
-                if (void 0 === o && n) return !1;
+                let a = e[1][i];
+                if (void 0 === a && n) return !1;
                 return (
                     l(
-                        "number" == typeof o,
+                        "number" == typeof a,
                         `Unable to parse field ${this.info.typeName}#${r}, enum ${e[0]} has no value for "${t}".`,
                     ),
-                    o
+                    a
                 );
         }
         l(!1, `Unable to parse field ${this.info.typeName}#${r}, cannot parse enum value from ${typeof t}".`);
     }
     scalar(e, t, r, i) {
-        let o;
+        let a;
         try {
             switch (t) {
                 case n.LN.DOUBLE:
@@ -330,24 +330,24 @@ class p {
                     if ("Infinity" === e) return 1 / 0;
                     if ("-Infinity" === e) return -1 / 0;
                     if ("" === e) {
-                        o = "empty string";
+                        a = "empty string";
                         break;
                     }
                     if ("string" == typeof e && e.trim().length !== e.length) {
-                        o = "extra whitespace";
+                        a = "extra whitespace";
                         break;
                     }
                     if ("string" != typeof e && "number" != typeof e) break;
                     let i = Number(e);
                     if (Number.isNaN(i)) {
-                        o = "not a number";
+                        a = "not a number";
                         break;
                     }
                     if (!Number.isFinite(i)) {
-                        o = "too large or small";
+                        a = "too large or small";
                         break;
                     }
-                    return (t == n.LN.FLOAT && f(i), i);
+                    return (t == n.LN.FLOAT && d(i), i);
                 case n.LN.INT32:
                 case n.LN.FIXED32:
                 case n.LN.SFIXED32:
@@ -359,9 +359,9 @@ class p {
                         ("number" == typeof e
                             ? (l = e)
                             : "" === e
-                              ? (o = "empty string")
+                              ? (a = "empty string")
                               : "string" == typeof e &&
-                                (e.trim().length !== e.length ? (o = "extra whitespace") : (l = Number(e))),
+                                (e.trim().length !== e.length ? (a = "extra whitespace") : (l = Number(e))),
                         void 0 === l)
                     )
                         break;
@@ -369,14 +369,14 @@ class p {
                 case n.LN.INT64:
                 case n.LN.SFIXED64:
                 case n.LN.SINT64:
-                    if (null === e) return d(s.h.ZERO, r);
+                    if (null === e) return f(s.h.ZERO, r);
                     if ("number" != typeof e && "string" != typeof e) break;
-                    return d(s.h.from(e), r);
+                    return f(s.h.from(e), r);
                 case n.LN.FIXED64:
                 case n.LN.UINT64:
-                    if (null === e) return d(s.e.ZERO, r);
+                    if (null === e) return f(s.e.ZERO, r);
                     if ("number" != typeof e && "string" != typeof e) break;
-                    return d(s.e.from(e), r);
+                    return f(s.e.from(e), r);
                 case n.LN.BOOL:
                     if (null === e) return !1;
                     if ("boolean" != typeof e) break;
@@ -384,7 +384,7 @@ class p {
                 case n.LN.STRING:
                     if (null === e) return "";
                     if ("string" != typeof e) {
-                        o = "extra whitespace";
+                        a = "extra whitespace";
                         break;
                     }
                     try {
@@ -396,12 +396,12 @@ class p {
                 case n.LN.BYTES:
                     if (null === e || "" === e) return new Uint8Array(0);
                     if ("string" != typeof e) break;
-                    return (0, a.A)(e);
+                    return (0, o.A)(e);
             }
         } catch (e) {
-            o = e.message;
+            a = e.message;
         }
-        this.assert(!1, i + (o ? " - " + o : ""), e);
+        this.assert(!1, i + (a ? " - " + a : ""), e);
     }
 }
 class h {
@@ -419,12 +419,12 @@ class h {
             }
             let i = e[n.oneof];
             if (i.oneofKind !== n.localName) continue;
-            let o =
+            let a =
                     "scalar" == n.kind || "enum" == n.kind
                         ? Object.assign(Object.assign({}, t), { emitDefaultValues: !0 })
                         : t,
-                a = this.field(n, i[n.localName], o);
-            (l(void 0 !== a), (r[t.useProtoFieldName ? n.name : n.jsonName] = a));
+                o = this.field(n, i[n.localName], a);
+            (l(void 0 !== o), (r[t.useProtoFieldName ? n.name : n.jsonName] = o));
         }
         return r;
     }
@@ -441,17 +441,17 @@ class h {
                     }
                     break;
                 case "message":
-                    let o = e.V.T();
-                    for (let [n, a] of Object.entries(t)) {
-                        let t = this.message(o, a, e.name, r);
+                    let a = e.V.T();
+                    for (let [n, o] of Object.entries(t)) {
+                        let t = this.message(a, o, e.name, r);
                         (l(void 0 !== t), (i[n.toString()] = t));
                     }
                     break;
                 case "enum":
-                    let a = e.V.T();
-                    for (let [n, o] of Object.entries(t)) {
-                        l(void 0 === o || "number" == typeof o);
-                        let t = this.enum(a, o, e.name, !1, !0, r.enumAsInteger);
+                    let o = e.V.T();
+                    for (let [n, a] of Object.entries(t)) {
+                        l(void 0 === a || "number" == typeof a);
+                        let t = this.enum(o, a, e.name, !1, !0, r.enumAsInteger);
                         (l(void 0 !== t), (i[n.toString()] = t));
                     }
             }
@@ -467,18 +467,18 @@ class h {
                     }
                     break;
                 case "enum":
-                    let o = e.T();
+                    let a = e.T();
                     for (let n = 0; n < t.length; n++) {
                         l(void 0 === t[n] || "number" == typeof t[n]);
-                        let a = this.enum(o, t[n], e.name, e.opt, !0, r.enumAsInteger);
-                        (l(void 0 !== a), i.push(a));
+                        let o = this.enum(a, t[n], e.name, e.opt, !0, r.enumAsInteger);
+                        (l(void 0 !== o), i.push(o));
                     }
                     break;
                 case "message":
-                    let a = e.T();
+                    let o = e.T();
                     for (let n = 0; n < t.length; n++) {
-                        let o = this.message(a, t[n], e.name, r);
-                        (l(void 0 !== o), i.push(o));
+                        let a = this.message(o, t[n], e.name, r);
+                        (l(void 0 !== a), i.push(a));
                     }
             }
             (r.emitDefaultValues || i.length > 0 || r.emitDefaultValues) && (n = i);
@@ -495,13 +495,13 @@ class h {
             }
         return n;
     }
-    enum(e, t, r, n, i, o) {
+    enum(e, t, r, n, i, a) {
         return "google.protobuf.NullValue" == e[0]
             ? null
             : void 0 === t
               ? void l(n)
               : 0 !== t || i || n
-                ? (l("number" == typeof t), l(Number.isInteger(t)), o || !e[1].hasOwnProperty(t))
+                ? (l("number" == typeof t), l(Number.isInteger(t)), a || !e[1].hasOwnProperty(t))
                     ? t
                     : e[2]
                       ? e[2] + e[1][t]
@@ -511,64 +511,64 @@ class h {
     message(e, t, r, n) {
         return void 0 === t ? (n.emitDefaultValues ? null : void 0) : e.internalJsonWrite(t, n);
     }
-    scalar(e, t, r, i, o) {
+    scalar(e, t, r, i, a) {
         if (void 0 === t) return void l(i);
-        let d = o || i;
+        let f = a || i;
         switch (e) {
             case n.LN.INT32:
             case n.LN.SFIXED32:
             case n.LN.SINT32:
-                if (0 === t) return d ? 0 : void 0;
+                if (0 === t) return f ? 0 : void 0;
                 return (u(t), t);
             case n.LN.FIXED32:
             case n.LN.UINT32:
-                if (0 === t) return d ? 0 : void 0;
+                if (0 === t) return f ? 0 : void 0;
                 return (c(t), t);
             case n.LN.FLOAT:
-                f(t);
+                d(t);
             case n.LN.DOUBLE:
-                if (0 === t) return d ? 0 : void 0;
+                if (0 === t) return f ? 0 : void 0;
                 if ((l("number" == typeof t), Number.isNaN(t))) return "NaN";
                 if (1 / 0 === t) return "Infinity";
                 if (-1 / 0 === t) return "-Infinity";
                 return t;
             case n.LN.STRING:
-                if ("" === t) return d ? "" : void 0;
+                if ("" === t) return f ? "" : void 0;
                 return (l("string" == typeof t), t);
             case n.LN.BOOL:
-                if (!1 === t) return !d && void 0;
+                if (!1 === t) return !f && void 0;
                 return (l("boolean" == typeof t), t);
             case n.LN.UINT64:
             case n.LN.FIXED64:
                 l("number" == typeof t || "string" == typeof t || "bigint" == typeof t);
                 let p = s.e.from(t);
-                if (p.isZero() && !d) return;
+                if (p.isZero() && !f) return;
                 return p.toString();
             case n.LN.INT64:
             case n.LN.SFIXED64:
             case n.LN.SINT64:
                 l("number" == typeof t || "string" == typeof t || "bigint" == typeof t);
                 let h = s.h.from(t);
-                if (h.isZero() && !d) return;
+                if (h.isZero() && !f) return;
                 return h.toString();
             case n.LN.BYTES:
-                if ((l(t instanceof Uint8Array), !t.byteLength)) return d ? "" : void 0;
-                return (0, a.C)(t);
+                if ((l(t instanceof Uint8Array), !t.byteLength)) return f ? "" : void 0;
+                return (0, o.C)(t);
         }
     }
 }
 var m = r(852015);
-function v(e, t = n.rO.STRING) {
+function g(e, t = n.rO.STRING) {
     switch (e) {
         case n.LN.BOOL:
             return !1;
         case n.LN.UINT64:
         case n.LN.FIXED64:
-            return d(s.e.ZERO, t);
+            return f(s.e.ZERO, t);
         case n.LN.INT64:
         case n.LN.SFIXED64:
         case n.LN.SINT64:
-            return d(s.h.ZERO, t);
+            return f(s.h.ZERO, t);
         case n.LN.DOUBLE:
         case n.LN.FLOAT:
             return 0;
@@ -580,7 +580,7 @@ function v(e, t = n.rO.STRING) {
             return 0;
     }
 }
-class g {
+class y {
     constructor(e) {
         this.info = e;
     }
@@ -593,89 +593,89 @@ class g {
     }
     read(e, t, r, i) {
         this.prepare();
-        let o = void 0 === i ? e.len : e.pos + i;
-        for (; e.pos < o;) {
-            let [i, o] = e.tag(),
-                a = this.fieldNoToField.get(i);
-            if (!a) {
+        let a = void 0 === i ? e.len : e.pos + i;
+        for (; e.pos < a;) {
+            let [i, a] = e.tag(),
+                o = this.fieldNoToField.get(i);
+            if (!o) {
                 let n = r.readUnknownField;
-                if ("throw" == n) throw Error(`Unknown field ${i} (wire type ${o}) for ${this.info.typeName}`);
-                let a = e.skip(o);
-                !1 !== n && (!0 === n ? m.f$.onRead : n)(this.info.typeName, t, i, o, a);
+                if ("throw" == n) throw Error(`Unknown field ${i} (wire type ${a}) for ${this.info.typeName}`);
+                let o = e.skip(a);
+                !1 !== n && (!0 === n ? m.f$.onRead : n)(this.info.typeName, t, i, a, o);
                 continue;
             }
             let s = t,
-                l = a.repeat,
-                u = a.localName;
-            switch ((a.oneof && (s = s[a.oneof]).oneofKind !== u && (s = t[a.oneof] = { oneofKind: u }), a.kind)) {
+                l = o.repeat,
+                u = o.localName;
+            switch ((o.oneof && (s = s[o.oneof]).oneofKind !== u && (s = t[o.oneof] = { oneofKind: u }), o.kind)) {
                 case "scalar":
                 case "enum":
-                    let c = "enum" == a.kind ? n.LN.INT32 : a.T,
-                        f = "scalar" == a.kind ? a.L : void 0;
+                    let c = "enum" == o.kind ? n.LN.INT32 : o.T,
+                        d = "scalar" == o.kind ? o.L : void 0;
                     if (l) {
                         let t = s[u];
-                        if (o == m.O0.LengthDelimited && c != n.LN.STRING && c != n.LN.BYTES) {
+                        if (a == m.O0.LengthDelimited && c != n.LN.STRING && c != n.LN.BYTES) {
                             let r = e.uint32() + e.pos;
-                            for (; e.pos < r;) t.push(this.scalar(e, c, f));
-                        } else t.push(this.scalar(e, c, f));
-                    } else s[u] = this.scalar(e, c, f);
+                            for (; e.pos < r;) t.push(this.scalar(e, c, d));
+                        } else t.push(this.scalar(e, c, d));
+                    } else s[u] = this.scalar(e, c, d);
                     break;
                 case "message":
                     if (l) {
                         let t = s[u],
-                            n = a.T().internalBinaryRead(e, e.uint32(), r);
+                            n = o.T().internalBinaryRead(e, e.uint32(), r);
                         t.push(n);
-                    } else s[u] = a.T().internalBinaryRead(e, e.uint32(), r, s[u]);
+                    } else s[u] = o.T().internalBinaryRead(e, e.uint32(), r, s[u]);
                     break;
                 case "map":
-                    let [d, p] = this.mapEntry(a, e, r);
-                    s[u][d] = p;
+                    let [f, p] = this.mapEntry(o, e, r);
+                    s[u][f] = p;
             }
         }
     }
     mapEntry(e, t, r) {
         let i,
-            o,
-            a = t.uint32(),
-            s = t.pos + a;
+            a,
+            o = t.uint32(),
+            s = t.pos + o;
         for (; t.pos < s;) {
-            let [a, s] = t.tag();
-            switch (a) {
+            let [o, s] = t.tag();
+            switch (o) {
                 case 1:
                     i = e.K == n.LN.BOOL ? t.bool().toString() : this.scalar(t, e.K, n.rO.STRING);
                     break;
                 case 2:
                     switch (e.V.kind) {
                         case "scalar":
-                            o = this.scalar(t, e.V.T, e.V.L);
+                            a = this.scalar(t, e.V.T, e.V.L);
                             break;
                         case "enum":
-                            o = t.int32();
+                            a = t.int32();
                             break;
                         case "message":
-                            o = e.V.T().internalBinaryRead(t, t.uint32(), r);
+                            a = e.V.T().internalBinaryRead(t, t.uint32(), r);
                     }
                     break;
                 default:
-                    throw Error(`Unknown field ${a} (wire type ${s}) in map entry for ${this.info.typeName}#${e.name}`);
+                    throw Error(`Unknown field ${o} (wire type ${s}) in map entry for ${this.info.typeName}#${e.name}`);
             }
         }
         if (void 0 === i) {
-            let t = v(e.K);
+            let t = g(e.K);
             i = e.K == n.LN.BOOL ? t.toString() : t;
         }
-        if (void 0 === o)
+        if (void 0 === a)
             switch (e.V.kind) {
                 case "scalar":
-                    o = v(e.V.T, e.V.L);
+                    a = g(e.V.T, e.V.L);
                     break;
                 case "enum":
-                    o = 0;
+                    a = 0;
                     break;
                 case "message":
-                    o = e.V.T().create();
+                    a = e.V.T().create();
             }
-        return [i, o];
+        return [i, a];
     }
     scalar(e, t, r) {
         switch (t) {
@@ -690,11 +690,11 @@ class g {
             case n.LN.FLOAT:
                 return e.float();
             case n.LN.INT64:
-                return d(e.int64(), r);
+                return f(e.int64(), r);
             case n.LN.UINT64:
-                return d(e.uint64(), r);
+                return f(e.uint64(), r);
             case n.LN.FIXED64:
-                return d(e.fixed64(), r);
+                return f(e.fixed64(), r);
             case n.LN.FIXED32:
                 return e.fixed32();
             case n.LN.BYTES:
@@ -704,15 +704,15 @@ class g {
             case n.LN.SFIXED32:
                 return e.sfixed32();
             case n.LN.SFIXED64:
-                return d(e.sfixed64(), r);
+                return f(e.sfixed64(), r);
             case n.LN.SINT32:
                 return e.sint32();
             case n.LN.SINT64:
-                return d(e.sint64(), r);
+                return f(e.sint64(), r);
         }
     }
 }
-class y {
+class v {
     constructor(e) {
         this.info = e;
     }
@@ -724,59 +724,59 @@ class y {
     }
     write(e, t, r) {
         for (let i of (this.prepare(), this.fields)) {
-            let o,
-                a,
+            let a,
+                o,
                 s = i.repeat,
                 u = i.localName;
             if (i.oneof) {
                 let t = e[i.oneof];
                 if (t.oneofKind !== u) continue;
-                ((o = t[u]), (a = !0));
-            } else ((o = e[u]), (a = !1));
+                ((a = t[u]), (o = !0));
+            } else ((a = e[u]), (o = !1));
             switch (i.kind) {
                 case "scalar":
                 case "enum":
                     let c = "enum" == i.kind ? n.LN.INT32 : i.T;
                     if (s)
-                        if ((l(Array.isArray(o)), s == n.sA.PACKED)) this.packed(t, c, i.no, o);
-                        else for (let e of o) this.scalar(t, c, i.no, e, !0);
-                    else void 0 === o ? l(i.opt) : this.scalar(t, c, i.no, o, a || i.opt);
+                        if ((l(Array.isArray(a)), s == n.sA.PACKED)) this.packed(t, c, i.no, a);
+                        else for (let e of a) this.scalar(t, c, i.no, e, !0);
+                    else void 0 === a ? l(i.opt) : this.scalar(t, c, i.no, a, o || i.opt);
                     break;
                 case "message":
-                    if (s) for (let e of (l(Array.isArray(o)), o)) this.message(t, r, i.T(), i.no, e);
-                    else this.message(t, r, i.T(), i.no, o);
+                    if (s) for (let e of (l(Array.isArray(a)), a)) this.message(t, r, i.T(), i.no, e);
+                    else this.message(t, r, i.T(), i.no, a);
                     break;
                 case "map":
-                    for (let [e, n] of (l("object" == typeof o && null !== o), Object.entries(o)))
+                    for (let [e, n] of (l("object" == typeof a && null !== a), Object.entries(a)))
                         this.mapEntry(t, r, i, e, n);
             }
         }
         let i = r.writeUnknownFields;
         !1 !== i && (!0 === i ? m.f$.onWrite : i)(this.info.typeName, e, t);
     }
-    mapEntry(e, t, r, i, o) {
+    mapEntry(e, t, r, i, a) {
         (e.tag(r.no, m.O0.LengthDelimited), e.fork());
-        let a = i;
+        let o = i;
         switch (r.K) {
             case n.LN.INT32:
             case n.LN.FIXED32:
             case n.LN.UINT32:
             case n.LN.SFIXED32:
             case n.LN.SINT32:
-                a = Number.parseInt(i);
+                o = Number.parseInt(i);
                 break;
             case n.LN.BOOL:
-                (l("true" == i || "false" == i), (a = "true" == i));
+                (l("true" == i || "false" == i), (o = "true" == i));
         }
-        switch ((this.scalar(e, r.K, 1, a, !0), r.V.kind)) {
+        switch ((this.scalar(e, r.K, 1, o, !0), r.V.kind)) {
             case "scalar":
-                this.scalar(e, r.V.T, 2, o, !0);
+                this.scalar(e, r.V.T, 2, a, !0);
                 break;
             case "enum":
-                this.scalar(e, n.LN.INT32, 2, o, !0);
+                this.scalar(e, n.LN.INT32, 2, a, !0);
                 break;
             case "message":
-                this.message(e, t, r.V.T(), 2, o);
+                this.message(e, t, r.V.T(), 2, a);
         }
         e.join();
     }
@@ -784,30 +784,30 @@ class y {
         void 0 !== i && (r.internalBinaryWrite(i, e.tag(n, m.O0.LengthDelimited).fork(), t), e.join());
     }
     scalar(e, t, r, n, i) {
-        let [o, a, s] = this.scalarInfo(t, n);
-        (!s || i) && (e.tag(r, o), e[a](n));
+        let [a, o, s] = this.scalarInfo(t, n);
+        (!s || i) && (e.tag(r, a), e[o](n));
     }
     packed(e, t, r, i) {
         if (!i.length) return;
         (l(t !== n.LN.BYTES && t !== n.LN.STRING), e.tag(r, m.O0.LengthDelimited), e.fork());
-        let [, o] = this.scalarInfo(t);
-        for (let t = 0; t < i.length; t++) e[o](i[t]);
+        let [, a] = this.scalarInfo(t);
+        for (let t = 0; t < i.length; t++) e[a](i[t]);
         e.join();
     }
     scalarInfo(e, t) {
         let r,
             i = m.O0.Varint,
-            o = void 0 === t,
-            a = 0 === t;
+            a = void 0 === t,
+            o = 0 === t;
         switch (e) {
             case n.LN.INT32:
                 r = "int32";
                 break;
             case n.LN.STRING:
-                ((a = o || !t.length), (i = m.O0.LengthDelimited), (r = "string"));
+                ((o = a || !t.length), (i = m.O0.LengthDelimited), (r = "string"));
                 break;
             case n.LN.BOOL:
-                ((a = !1 === t), (r = "bool"));
+                ((o = !1 === t), (r = "bool"));
                 break;
             case n.LN.UINT32:
                 r = "uint32";
@@ -819,16 +819,16 @@ class y {
                 ((i = m.O0.Bit32), (r = "float"));
                 break;
             case n.LN.INT64:
-                ((a = o || s.h.from(t).isZero()), (r = "int64"));
+                ((o = a || s.h.from(t).isZero()), (r = "int64"));
                 break;
             case n.LN.UINT64:
-                ((a = o || s.e.from(t).isZero()), (r = "uint64"));
+                ((o = a || s.e.from(t).isZero()), (r = "uint64"));
                 break;
             case n.LN.FIXED64:
-                ((a = o || s.e.from(t).isZero()), (i = m.O0.Bit64), (r = "fixed64"));
+                ((o = a || s.e.from(t).isZero()), (i = m.O0.Bit64), (r = "fixed64"));
                 break;
             case n.LN.BYTES:
-                ((a = o || !t.byteLength), (i = m.O0.LengthDelimited), (r = "bytes"));
+                ((o = a || !t.byteLength), (i = m.O0.LengthDelimited), (r = "bytes"));
                 break;
             case n.LN.FIXED32:
                 ((i = m.O0.Bit32), (r = "fixed32"));
@@ -837,41 +837,41 @@ class y {
                 ((i = m.O0.Bit32), (r = "sfixed32"));
                 break;
             case n.LN.SFIXED64:
-                ((a = o || s.h.from(t).isZero()), (i = m.O0.Bit64), (r = "sfixed64"));
+                ((o = a || s.h.from(t).isZero()), (i = m.O0.Bit64), (r = "sfixed64"));
                 break;
             case n.LN.SINT32:
                 r = "sint32";
                 break;
             case n.LN.SINT64:
-                ((a = o || s.h.from(t).isZero()), (r = "sint64"));
+                ((o = a || s.h.from(t).isZero()), (r = "sint64"));
         }
-        return [i, r, o || a];
+        return [i, r, a || o];
     }
 }
 var b = r(428420),
     w = r(144367);
 let _ = { emitDefaultValues: !1, enumAsInteger: !1, useProtoFieldName: !1, prettySpaces: 0 },
-    S = { ignoreUnknownFields: !1 },
-    E = Object.values;
-function x(e, t, r) {
+    E = { ignoreUnknownFields: !1 },
+    x = Object.values;
+function C(e, t, r) {
     if (t === r) return !0;
     if (e !== n.LN.BYTES || t.length !== r.length) return !1;
     for (let e = 0; e < t.length; e++) if (t[e] != r[e]) return !1;
     return !0;
 }
-function C(e, t, r) {
+function T(e, t, r) {
     if (t.length !== r.length) return !1;
-    for (let n = 0; n < t.length; n++) if (!x(e, t[n], r[n])) return !1;
+    for (let n = 0; n < t.length; n++) if (!C(e, t[n], r[n])) return !1;
     return !0;
 }
-function k(e, t, r) {
+function S(e, t, r) {
     if (t.length !== r.length) return !1;
     for (let n = 0; n < t.length; n++) if (!e.equals(t[n], r[n])) return !1;
     return !0;
 }
-var T = r(679314);
-let M = { writeUnknownFields: !0, writerFactory: () => new P() };
-class P {
+var P = r(679314);
+let M = { writeUnknownFields: !0, writerFactory: () => new k() };
+class k {
     constructor(e) {
         ((this.stack = []),
             (this.textEncoder = null != e ? e : new TextEncoder()),
@@ -909,7 +909,7 @@ class P {
         return (this.buf.push(e), this);
     }
     int32(e) {
-        return (u(e), (0, T.f7)(e, this.buf), this);
+        return (u(e), (0, P.f7)(e, this.buf), this);
     }
     bool(e) {
         return (this.buf.push(+!!e), this);
@@ -922,7 +922,7 @@ class P {
         return (this.uint32(t.byteLength), this.raw(t));
     }
     float(e) {
-        f(e);
+        d(e);
         let t = new Uint8Array(4);
         return (new DataView(t.buffer).setFloat32(0, e, !0), this.raw(t));
     }
@@ -941,7 +941,7 @@ class P {
         return (new DataView(t.buffer).setInt32(0, e, !0), this.raw(t));
     }
     sint32(e) {
-        return (u(e), (e = ((e << 1) ^ (e >> 31)) >>> 0), (0, T.f7)(e, this.buf), this);
+        return (u(e), (e = ((e << 1) ^ (e >> 31)) >>> 0), (0, P.f7)(e, this.buf), this);
     }
     sfixed64(e) {
         let t = new Uint8Array(8),
@@ -957,22 +957,22 @@ class P {
     }
     int64(e) {
         let t = s.h.from(e);
-        return ((0, T.cV)(t.lo, t.hi, this.buf), this);
+        return ((0, P.cV)(t.lo, t.hi, this.buf), this);
     }
     sint64(e) {
         let t = s.h.from(e),
             r = t.hi >> 31,
             n = (t.lo << 1) ^ r,
             i = ((t.hi << 1) | (t.lo >>> 31)) ^ r;
-        return ((0, T.cV)(n, i, this.buf), this);
+        return ((0, P.cV)(n, i, this.buf), this);
     }
     uint64(e) {
         let t = s.e.from(e);
-        return ((0, T.cV)(t.lo, t.hi, this.buf), this);
+        return ((0, P.cV)(t.lo, t.hi, this.buf), this);
     }
 }
 var A = r(638504);
-class I {
+class R {
     constructor(e, t, r) {
         ((this.defaultCheckDepth = 16),
             (this.typeName = e),
@@ -981,8 +981,8 @@ class I {
             (this.refTypeCheck = new i(this)),
             (this.refJsonReader = new p(this)),
             (this.refJsonWriter = new h(this)),
-            (this.refBinReader = new g(this)),
-            (this.refBinWriter = new y(this)));
+            (this.refBinReader = new y(this)),
+            (this.refBinWriter = new v(this)));
     }
     create(e) {
         let t = (function (e) {
@@ -995,7 +995,7 @@ class I {
                     else
                         switch (r.kind) {
                             case "scalar":
-                                t[e] = v(r.T, r.L);
+                                t[e] = g(r.T, r.L);
                                 break;
                             case "enum":
                                 t[e] = 0;
@@ -1018,25 +1018,25 @@ class I {
             if (!t || !r) return !1;
             for (let i of e.fields) {
                 let e = i.localName,
-                    o = i.oneof ? t[i.oneof][e] : t[e],
-                    a = i.oneof ? r[i.oneof][e] : r[e];
+                    a = i.oneof ? t[i.oneof][e] : t[e],
+                    o = i.oneof ? r[i.oneof][e] : r[e];
                 switch (i.kind) {
                     case "enum":
                     case "scalar":
                         let s = "enum" == i.kind ? n.LN.INT32 : i.T;
-                        if (!(i.repeat ? C(s, o, a) : x(s, o, a))) return !1;
+                        if (!(i.repeat ? T(s, a, o) : C(s, a, o))) return !1;
                         break;
                     case "map":
                         if (
                             !("message" == i.V.kind
-                                ? k(i.V.T(), E(o), E(a))
-                                : C("enum" == i.V.kind ? n.LN.INT32 : i.V.T, E(o), E(a)))
+                                ? S(i.V.T(), x(a), x(o))
+                                : T("enum" == i.V.kind ? n.LN.INT32 : i.V.T, x(a), x(o)))
                         )
                             return !1;
                         break;
                     case "message":
                         let l = i.T();
-                        if (!(i.repeat ? k(l, o, a) : l.equals(o, a))) return !1;
+                        if (!(i.repeat ? S(l, a, o) : l.equals(a, o))) return !1;
                 }
             }
             return !0;
@@ -1056,7 +1056,7 @@ class I {
         return this.internalBinaryRead(r.readerFactory(e), e.byteLength, r);
     }
     fromJson(e, t) {
-        return this.internalJsonRead(e, t ? Object.assign(Object.assign({}, S), t) : S);
+        return this.internalJsonRead(e, t ? Object.assign(Object.assign({}, E), t) : E);
     }
     fromJsonString(e, t) {
         let r = JSON.parse(e);
@@ -1078,7 +1078,7 @@ class I {
             let n = null != r ? r : this.create();
             return (this.refJsonReader.read(e, n, t), n);
         }
-        throw Error(`Unable to parse message ${this.typeName} from JSON ${(0, o.V)(e)}.`);
+        throw Error(`Unable to parse message ${this.typeName} from JSON ${(0, a.V)(e)}.`);
     }
     internalJsonWrite(e, t) {
         return this.refJsonWriter.write(e, t);

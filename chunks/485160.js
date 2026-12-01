@@ -1,12 +1,12 @@
 var n = r(67551),
     i = r(802649);
-let o = new WeakMap();
+let a = new WeakMap();
 r.d(
     t,
     {},
     {
         EG: function (e) {
-            return o.get(e);
+            return a.get(e);
         },
         N9: function (e) {
             return (0, n.lg)() ? e.altKey : e.ctrlKey;
@@ -18,7 +18,7 @@ r.d(
         },
         j5: function (e) {
             let t = (0, i.Bi)();
-            return (o.set(e, t), t);
+            return (a.set(e, t), t);
         },
     },
 );

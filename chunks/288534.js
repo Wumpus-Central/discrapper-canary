@@ -11,29 +11,29 @@
     (t.parseDuration = function (e) {
         let r = {},
             n = e,
-            a = s.exec(n);
-        for (; a;)
+            i = o.exec(n);
+        for (; i;)
             ((function (e, r) {
                 let n = (function (e) {
                     let r = e.toLowerCase();
                     return void 0 !== t.Vr[r] ? t.Vr[r] : parseInt(r);
                 })(r[1]);
                 e[t.EB[r[2].toLowerCase()]] = n;
-            })(r, a),
-                (n = n.substring(a[0].length)),
-                (a = s.exec(n)));
+            })(r, i),
+                (n = n.substring(i[0].length)),
+                (i = o.exec(n)));
         return r;
     }),
     (t.parseYear = function (e) {
         if (/\d+/.test(e)) {
             let t = parseInt(e);
-            return (t < 100 && (t = (0, a.findMostLikelyADYear)(t)), t);
+            return (t < 100 && (t = (0, i.findMostLikelyADYear)(t)), t);
         }
         let r = e.toLowerCase();
         return void 0 !== t.Vr[r] ? t.Vr[r] : parseInt(e);
     }));
 let n = r(798401),
-    a = r(574253);
+    i = r(574253);
 ((t.WEEKDAY_DICTIONARY = {
     "s\xf6ndag": 0,
     "s\xf6n": 0,
@@ -199,8 +199,8 @@ let n = r(798401),
     (t.nj = `(?:${(0, n.matchAnyPattern)(t.Vr)}|\\d+)`),
     (0, n.matchAnyPattern)(t.H0),
     (0, n.matchAnyPattern)(t.EB));
-let i = `(${t.nj})\\s{0,5}(${(0, n.matchAnyPattern)(t.EB)})\\s{0,5}`,
-    s = RegExp(i, "i"),
-    o = `(${t.nj})\\s{0,5}(${(0, n.matchAnyPattern)(t.ig)})\\s{0,5}`;
-((t.TIME_UNITS_PATTERN = (0, n.repeatedTimeunitPattern)("", i)),
-    (t.TIME_UNITS_NO_ABBR_PATTERN = (0, n.repeatedTimeunitPattern)("", o)));
+let a = `(${t.nj})\\s{0,5}(${(0, n.matchAnyPattern)(t.EB)})\\s{0,5}`,
+    o = RegExp(a, "i"),
+    s = `(${t.nj})\\s{0,5}(${(0, n.matchAnyPattern)(t.ig)})\\s{0,5}`;
+((t.TIME_UNITS_PATTERN = (0, n.repeatedTimeunitPattern)("", a)),
+    (t.TIME_UNITS_NO_ABBR_PATTERN = (0, n.repeatedTimeunitPattern)("", s)));

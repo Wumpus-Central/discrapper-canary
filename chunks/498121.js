@@ -13,8 +13,8 @@ var n = (function () {
         };
     })(),
     i = r(652925),
-    o = r(667794),
-    a = r(439834),
+    a = r(667794),
+    o = r(439834),
     s = r(540017);
 r(150433);
 var l = r(140526),
@@ -97,7 +97,7 @@ e.exports = (function (e) {
             {
                 key: "interpolate",
                 value: function (e) {
-                    return new a(this, s.create(e));
+                    return new o(this, s.create(e));
                 },
             },
             {
@@ -105,7 +105,7 @@ e.exports = (function (e) {
                 value: function (e, t) {
                     var r = this,
                         n = null;
-                    e.__isInteraction && (n = o.current.createInteractionHandle());
+                    e.__isInteraction && (n = a.current.createInteractionHandle());
                     var i = this._animation;
                     (this._animation && this._animation.stop(),
                         (this._animation = e),
@@ -115,7 +115,7 @@ e.exports = (function (e) {
                                 r._updateValue(e);
                             },
                             function (e) {
-                                ((r._animation = null), null !== n && o.current.clearInteractionHandle(n), t && t(e));
+                                ((r._animation = null), null !== n && a.current.clearInteractionHandle(n), t && t(e));
                             },
                             i,
                         ));

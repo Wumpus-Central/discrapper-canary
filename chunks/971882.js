@@ -153,8 +153,8 @@ function r(e, t, n, i) {
         var n = new t();
         if (r < e || r < 0) return n;
         (e < 0 && (e = 0), r > this.length && (r = this.length));
-        for (var i = 0, o = this.head; null !== o && i < e; i++) o = o.next;
-        for (; null !== o && i < r; i++, o = o.next) n.push(o.value);
+        for (var i = 0, a = this.head; null !== a && i < e; i++) a = a.next;
+        for (; null !== a && i < r; i++, a = a.next) n.push(a.value);
         return n;
     }),
     (t.prototype.sliceReverse = function (e, r) {
@@ -162,8 +162,8 @@ function r(e, t, n, i) {
         var n = new t();
         if (r < e || r < 0) return n;
         (e < 0 && (e = 0), r > this.length && (r = this.length));
-        for (var i = this.length, o = this.tail; null !== o && i > r; i--) o = o.prev;
-        for (; null !== o && i > e; i--, o = o.prev) n.push(o.value);
+        for (var i = this.length, a = this.tail; null !== a && i > r; i--) a = a.prev;
+        for (; null !== a && i > e; i--, a = a.prev) n.push(a.value);
         return n;
     }),
     (t.prototype.reverse = function () {

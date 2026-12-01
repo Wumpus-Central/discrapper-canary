@@ -21,8 +21,8 @@ var n =
             return (r && e(t.prototype, r), n && e(t, n), t);
         };
     })(),
-    o = r(582128),
-    a = r(518118),
+    a = r(582128),
+    o = r(518118),
     s = r(848822);
 e.exports = function (e) {
     var t = (function (t) {
@@ -63,7 +63,7 @@ e.exports = function (e) {
                     value: function (e) {
                         var t = this,
                             r = this._propsAnimated;
-                        ((this._propsAnimated = new a(e, function () {
+                        ((this._propsAnimated = new o(e, function () {
                             !1 === s.current(t.componentRef, t._propsAnimated.__getAnimatedValue(), t) &&
                                 t.forceUpdate();
                         })),
@@ -82,15 +82,15 @@ e.exports = function (e) {
                         var t = this,
                             r = this._propsAnimated.__getValue(),
                             i = r.style,
-                            a = (function (e, t) {
+                            o = (function (e, t) {
                                 var r = {};
                                 for (var n in e)
                                     !(t.indexOf(n) >= 0) && Object.prototype.hasOwnProperty.call(e, n) && (r[n] = e[n]);
                                 return r;
                             })(r, ["style"]);
-                        return o.createElement(
+                        return a.createElement(
                             e,
-                            n({}, a, {
+                            n({}, o, {
                                 style: s.transformStyles(i),
                                 ref: function (e) {
                                     t.componentRef = e;
@@ -109,7 +109,7 @@ e.exports = function (e) {
             ]),
             r
         );
-    })(o.Component);
+    })(a.Component);
     return (
         (t.propTypes = {
             style: function (t, r, n) {

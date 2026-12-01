@@ -1,7 +1,7 @@
 var n = r(542113),
     i = r(404555),
-    o = r.n(i),
-    a = {
+    a = r.n(i),
+    o = {
         CASE_SENSITIVE_EQUAL: 7,
         EQUAL: 6,
         STARTS_WITH: 5,
@@ -11,33 +11,33 @@ var n = r(542113),
         MATCHES: 1,
         NO_MATCH: 0,
     };
-l.rankings = a;
+l.rankings = o;
 var s = function (e, t) {
     return String(e.rankedValue).localeCompare(String(t.rankedValue));
 };
 function l(e, t, r) {
     void 0 === r && (r = {});
     var i = r,
-        o = i.keys,
+        a = i.keys,
         l = i.threshold,
-        c = void 0 === l ? a.MATCHES : l,
-        d = i.baseSort,
-        p = void 0 === d ? s : d,
+        c = void 0 === l ? o.MATCHES : l,
+        f = i.baseSort,
+        p = void 0 === f ? s : f,
         h = i.sorter;
     return (
         void 0 === h
             ? function (e) {
                   return e.sort(function (e, t) {
-                      var r, n, i, o, a, s, l;
+                      var r, n, i, a, o, s, l;
                       return (
                           (r = e),
                           (n = t),
                           (i = p),
-                          (o = r.rank),
-                          (a = r.keyIndex),
+                          (a = r.rank),
+                          (o = r.keyIndex),
                           (s = n.rank),
                           (l = n.keyIndex),
-                          o !== s ? (o > s ? -1 : 1) : a === l ? i(r, n) : a < l ? -1 : 1
+                          a !== s ? (a > s ? -1 : 1) : o === l ? i(r, n) : o < l ? -1 : 1
                       );
                   });
               }
@@ -45,21 +45,21 @@ function l(e, t, r) {
     )(
         e.reduce(function (e, i, s) {
             var l,
-                d,
+                f,
                 p,
                 h,
                 m =
                     ((l = i),
-                    (d = o),
+                    (f = a),
                     (p = t),
                     (h = r),
-                    d
+                    f
                         ? (function (e, t) {
-                              for (var r = [], i = 0, o = t.length; i < o; i++) {
+                              for (var r = [], i = 0, a = t.length; i < a; i++) {
                                   for (
-                                      var a,
+                                      var o,
                                           s = t[i],
-                                          l = "string" == typeof (a = s) ? f : (0, n.A)({}, f, a),
+                                          l = "string" == typeof (o = s) ? d : (0, n.A)({}, d, o),
                                           u = (function (e, t) {
                                               var r;
                                               if (("object" == typeof t && (t = t.key), "function" == typeof t))
@@ -70,27 +70,27 @@ function l(e, t, r) {
                                                   if (t.includes("."))
                                                       return (function (e, t) {
                                                           for (
-                                                              var r = e.split("."), n = [t], i = 0, o = r.length;
-                                                              i < o;
+                                                              var r = e.split("."), n = [t], i = 0, a = r.length;
+                                                              i < a;
                                                               i++
                                                           ) {
                                                               for (
-                                                                  var a = r[i], s = [], l = 0, u = n.length;
+                                                                  var o = r[i], s = [], l = 0, u = n.length;
                                                                   l < u;
                                                                   l++
                                                               ) {
                                                                   var c = n[l];
                                                                   if (null != c)
-                                                                      if (Object.hasOwnProperty.call(c, a)) {
-                                                                          var f = c[a];
-                                                                          null != f && s.push(f);
-                                                                      } else "*" === a && (s = s.concat(c));
+                                                                      if (Object.hasOwnProperty.call(c, o)) {
+                                                                          var d = c[o];
+                                                                          null != d && s.push(d);
+                                                                      } else "*" === o && (s = s.concat(c));
                                                               }
                                                               n = s;
                                                           }
                                                           if (Array.isArray(n[0])) {
-                                                              var d = [];
-                                                              return d.concat.apply(d, n);
+                                                              var f = [];
+                                                              return f.concat.apply(f, n);
                                                           }
                                                           return n;
                                                       })(t, e);
@@ -99,38 +99,38 @@ function l(e, t, r) {
                                               return null == r ? [] : Array.isArray(r) ? r : [String(r)];
                                           })(e, s),
                                           c = 0,
-                                          d = u.length;
-                                      c < d;
+                                          f = u.length;
+                                      c < f;
                                       c++
                                   )
                                       r.push({ itemValue: u[c], attributes: l });
                               }
                               return r;
-                          })(l, d).reduce(
+                          })(l, f).reduce(
                               function (e, t, r) {
                                   var n = e.rank,
                                       i = e.rankedValue,
-                                      o = e.keyIndex,
+                                      a = e.keyIndex,
                                       s = e.keyThreshold,
                                       l = t.itemValue,
                                       c = t.attributes,
-                                      f = u(l, p, h),
-                                      d = i,
+                                      d = u(l, p, h),
+                                      f = i,
                                       m = c.minRanking,
-                                      v = c.maxRanking,
-                                      g = c.threshold;
+                                      g = c.maxRanking,
+                                      y = c.threshold;
                                   return (
-                                      f < m && f >= a.MATCHES ? (f = m) : f > v && (f = v),
-                                      f > n && ((n = f), (o = r), (s = g), (d = l)),
-                                      { rankedValue: d, rank: n, keyIndex: o, keyThreshold: s }
+                                      d < m && d >= o.MATCHES ? (d = m) : d > g && (d = g),
+                                      d > n && ((n = d), (a = r), (s = y), (f = l)),
+                                      { rankedValue: f, rank: n, keyIndex: a, keyThreshold: s }
                                   );
                               },
-                              { rankedValue: l, rank: a.NO_MATCH, keyIndex: -1, keyThreshold: h.threshold },
+                              { rankedValue: l, rank: o.NO_MATCH, keyIndex: -1, keyThreshold: h.threshold },
                           )
                         : { rankedValue: l, rank: u(l, p, h), keyIndex: -1, keyThreshold: h.threshold }),
-                v = m.rank,
-                g = m.keyThreshold;
-            return (v >= (void 0 === g ? c : g) && e.push((0, n.A)({}, m, { item: i, index: s })), e);
+                g = m.rank,
+                y = m.keyThreshold;
+            return (g >= (void 0 === y ? c : y) && e.push((0, n.A)({}, m, { item: i, index: s })), e);
         }, []),
     ).map(function (e) {
         return e.item;
@@ -139,19 +139,19 @@ function l(e, t, r) {
 function u(e, t, r) {
     var n;
     return ((e = c(e, r)), (t = c(t, r)).length > e.length)
-        ? a.NO_MATCH
+        ? o.NO_MATCH
         : e === t
-          ? a.CASE_SENSITIVE_EQUAL
+          ? o.CASE_SENSITIVE_EQUAL
           : (e = e.toLowerCase()) === (t = t.toLowerCase())
-            ? a.EQUAL
+            ? o.EQUAL
             : e.startsWith(t)
-              ? a.STARTS_WITH
+              ? o.STARTS_WITH
               : e.includes(" " + t)
-                ? a.WORD_STARTS_WITH
+                ? o.WORD_STARTS_WITH
                 : e.includes(t)
-                  ? a.CONTAINS
+                  ? o.CONTAINS
                   : 1 === t.length
-                    ? a.NO_MATCH
+                    ? o.NO_MATCH
                     : ((n = ""),
                         e.split(" ").forEach(function (e) {
                             e.split("-").forEach(function (e) {
@@ -159,26 +159,26 @@ function u(e, t, r) {
                             });
                         }),
                         n).includes(t)
-                      ? a.ACRONYM
+                      ? o.ACRONYM
                       : (function (e, t) {
                             var r,
                                 n,
                                 i = 0,
-                                o = 0;
+                                a = 0;
                             function s(e, t, r) {
-                                for (var n = r, o = t.length; n < o; n++) if (t[n] === e) return ((i += 1), n + 1);
+                                for (var n = r, a = t.length; n < a; n++) if (t[n] === e) return ((i += 1), n + 1);
                                 return -1;
                             }
                             var l = s(t[0], e, 0);
-                            if (l < 0) return a.NO_MATCH;
-                            o = l;
+                            if (l < 0) return o.NO_MATCH;
+                            a = l;
                             for (var u = 1, c = t.length; u < c; u++)
-                                if (!((o = s(t[u], e, o)) > -1)) return a.NO_MATCH;
-                            return ((r = o - l), (n = i / t.length), a.MATCHES + (1 / r) * n);
+                                if (!((a = s(t[u], e, a)) > -1)) return o.NO_MATCH;
+                            return ((r = a - l), (n = i / t.length), o.MATCHES + (1 / r) * n);
                         })(e, t);
 }
 function c(e, t) {
-    return ((e = "" + e), t.keepDiacritics || (e = o()(e)), e);
+    return ((e = "" + e), t.keepDiacritics || (e = a()(e)), e);
 }
-var f = { maxRanking: 1 / 0, minRanking: -1 / 0 };
+var d = { maxRanking: 1 / 0, minRanking: -1 / 0 };
 r.d(t, {}, { Ht: l });

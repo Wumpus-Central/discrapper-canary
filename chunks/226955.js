@@ -1,22 +1,22 @@
 e.exports = function (e, t, n, i) {
-    var o = this;
-    function a(t) {
-        (o.fireCallback(n, t, e),
-            "keyup" !== i && (o.ignoreNextKeyup = r(780594)(t)),
+    var a = this;
+    function o(t) {
+        (a.fireCallback(n, t, e),
+            "keyup" !== i && (a.ignoreNextKeyup = r(780594)(t)),
             setTimeout(function () {
-                o.resetSequences();
+                a.resetSequences();
             }, 10));
     }
-    o.sequenceLevels[e] = 0;
+    a.sequenceLevels[e] = 0;
     for (var s = 0; s < t.length; ++s) {
         var l =
             s + 1 === t.length
-                ? a
+                ? o
                 : (function (t) {
                       return function () {
-                          ((o.nextExpectedAction = t), ++o.sequenceLevels[e], o.resetSequenceTimer());
+                          ((a.nextExpectedAction = t), ++a.sequenceLevels[e], a.resetSequenceTimer());
                       };
-                  })(i || o.getKeyInfo(t[s + 1]).action);
-        o.bindSingle(t[s], l, i, e, s);
+                  })(i || a.getKeyInfo(t[s + 1]).action);
+        a.bindSingle(t[s], l, i, e, s);
     }
 };

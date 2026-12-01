@@ -8,39 +8,39 @@ var n =
             return e;
         },
     i = r(284009),
-    o = r(562210),
-    a = r(498121),
+    a = r(562210),
+    o = r(498121),
     s = r(460250),
     l = r(71038),
     u = r(762116),
     c = r(779288),
-    f = r(841532),
-    d = r(872511),
+    d = r(841532),
+    f = r(872511),
     p = r(933786);
 r(150433);
 var h = r(452767),
     m = r(527851),
-    v = r(222574),
-    g = function (e, t, r) {
+    g = r(222574),
+    y = function (e, t, r) {
         if (e instanceof s) {
             var i = n({}, t),
-                o = n({}, t);
-            for (var a in t) {
-                var l = t[a],
+                a = n({}, t);
+            for (var o in t) {
+                var l = t[o],
                     u = l.x,
                     c = l.y;
-                void 0 !== u && void 0 !== c && ((i[a] = u), (o[a] = c));
+                void 0 !== u && void 0 !== c && ((i[o] = u), (a[o] = c));
             }
-            return w([r(e.x, i), r(e.y, o)], { stopTogether: !1 });
+            return w([r(e.x, i), r(e.y, a)], { stopTogether: !1 });
         }
         return null;
     },
-    y = function e(t, r) {
+    v = function e(t, r) {
         return (
-            g(t, r, e) || {
+            y(t, r, e) || {
                 start: function (e) {
                     (t.stopTracking(),
-                        r.toValue instanceof o ? t.track(new d(t, r.toValue, h, r, e)) : t.animate(new h(r), e));
+                        r.toValue instanceof a ? t.track(new f(t, r.toValue, h, r, e)) : t.animate(new h(r), e));
                 },
                 stop: function () {
                     t.stopAnimation();
@@ -71,21 +71,21 @@ var h = r(452767),
         var r = 0,
             n = {},
             i = !(t && !1 === t.stopTogether),
-            o = {
+            a = {
                 start: function (t) {
                     if (r === e.length) {
                         t && t({ finished: !0 });
                         return;
                     }
-                    e.forEach(function (a, s) {
-                        var l = function (a) {
+                    e.forEach(function (o, s) {
+                        var l = function (o) {
                             if (((n[s] = !0), ++r === e.length)) {
-                                ((r = 0), t && t(a));
+                                ((r = 0), t && t(o));
                                 return;
                             }
-                            !a.finished && i && o.stop();
+                            !o.finished && i && a.stop();
                         };
-                        a ? a.start(l) : l({ finished: !0 });
+                        o ? o.start(l) : l({ finished: !0 });
                     });
                 },
                 stop: function () {
@@ -94,17 +94,17 @@ var h = r(452767),
                     });
                 },
             };
-        return o;
+        return a;
     },
     _ = function (e) {
-        return y(new a(0), { toValue: 0, delay: e, duration: 0 });
+        return v(new o(0), { toValue: 0, delay: e, duration: 0 });
     };
 e.exports = {
-    Value: a,
+    Value: o,
     ValueXY: s,
     decay: function e(t, r) {
         return (
-            g(t, r, e) || {
+            y(t, r, e) || {
                 start: function (e) {
                     (t.stopTracking(), t.animate(new m(r), e));
                 },
@@ -114,13 +114,13 @@ e.exports = {
             }
         );
     },
-    timing: y,
+    timing: v,
     spring: function e(t, r) {
         return (
-            g(t, r, e) || {
+            y(t, r, e) || {
                 start: function (e) {
                     (t.stopTracking(),
-                        r.toValue instanceof o ? t.track(new d(t, r.toValue, v, r, e)) : t.animate(new v(r), e));
+                        r.toValue instanceof a ? t.track(new f(t, r.toValue, g, r, e)) : t.animate(new g(r), e));
                 },
                 stop: function () {
                     t.stopAnimation();
@@ -139,7 +139,7 @@ e.exports = {
     },
     template: function (e) {
         for (var t = arguments.length, r = Array(t > 1 ? t - 1 : 0), n = 1; n < t; n++) r[n - 1] = arguments[n];
-        return new f(e, r);
+        return new d(e, r);
     },
     delay: _,
     sequence: b,
@@ -153,11 +153,11 @@ e.exports = {
     },
     event: function (e, t) {
         return function () {
-            for (var r = arguments.length, n = Array(r), o = 0; o < r; o++) n[o] = arguments[o];
+            for (var r = arguments.length, n = Array(r), a = 0; a < r; a++) n[a] = arguments[a];
             var s = function e(t, r, n) {
                 if ("number" == typeof r) {
                     (i(
-                        t instanceof a,
+                        t instanceof o,
                         "Bad mapping of type " + typeof t + " for key " + n + ", event value must map to AnimatedValue",
                     ),
                         t.setValue(r));

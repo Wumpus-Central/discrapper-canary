@@ -2,8 +2,8 @@ var i = n(477900),
     a = n(582128),
     l = n(517352),
     r = n(793574),
-    o = n(688810),
-    s = n(975571),
+    s = n(688810),
+    o = n(975571),
     d = n(920050),
     c = n(721157),
     u = n(807098),
@@ -24,7 +24,7 @@ n.d(
         A: function () {
             let { enabled: e } = g.A.useConfig({ location: "useThirdPartyPartnerPerkCards" }),
                 { component: t } = (0, b.A)(l.oW.PREMIUM_HOME_REWARDS_PERK_CARD),
-                { analyticsLocations: n } = (0, o.Ay)(r.A.PREMIUM_MARKETING_PERK_CARD),
+                { analyticsLocations: n } = (0, s.Ay)(r.A.PREMIUM_MARKETING_PERK_CARD),
                 T = (0, u.T)(null != t ? (0, c.Co)(t) : null);
             return (0, a.useMemo)(
                 () =>
@@ -43,7 +43,7 @@ n.d(
                                       partnerIds: [f.Bt],
                                       title: _.intl.string(E.default.PFtZV6),
                                       subtitle: _.intl.format(p.default.ieA3V0, {
-                                          termsUrl: s.A.getArticleURL(A.MVz.CODE_BLURPLE_PROMOTION),
+                                          termsUrl: o.A.getArticleURL(A.MVz.CODE_BLURPLE_PROMOTION),
                                       }),
                                       analyticsLocations: n,
                                   }),

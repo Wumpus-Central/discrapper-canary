@@ -1,7 +1,7 @@
 var n = r(652664),
     i = r(371716),
-    o = r(582128);
-let a = {
+    a = r(582128);
+let o = {
     border: 0,
     clip: "rect(0 0 0 0)",
     clipPath: "inset(50%)",
@@ -16,9 +16,9 @@ let a = {
 function s() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
         { style: t, isFocusable: r } = e,
-        [n, s] = (0, o.useState)(!1),
+        [n, s] = (0, a.useState)(!1),
         { focusWithinProps: l } = (0, i.R)({ isDisabled: !r, onFocusWithinChange: (e) => s(e) }),
-        u = (0, o.useMemo)(() => (n ? t : t ? { ...a, ...t } : a), [n]);
+        u = (0, a.useMemo)(() => (n ? t : t ? { ...o, ...t } : o), [n]);
     return { visuallyHiddenProps: { ...l, style: u } };
 }
 r.d(
@@ -27,9 +27,9 @@ r.d(
     {
         B: s,
         s: function (e) {
-            let { children: t, elementType: r = "div", isFocusable: i, style: a, ...l } = e,
+            let { children: t, elementType: r = "div", isFocusable: i, style: o, ...l } = e,
                 { visuallyHiddenProps: u } = s(e);
-            return o.createElement(r, (0, n.v)(l, u), t);
+            return a.createElement(r, (0, n.v)(l, u), t);
         },
     },
 );

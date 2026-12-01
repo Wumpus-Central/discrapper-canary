@@ -1,6 +1,6 @@
-function t(e, t, r, n, i, o, a) {
+function t(e, t, r, n, i, a, o) {
     try {
-        var s = e[o](a),
+        var s = e[a](o),
             l = s.value;
     } catch (e) {
         return void r(e);
@@ -11,13 +11,13 @@ function t(e, t, r, n, i, o, a) {
     return function () {
         var r = this,
             n = arguments;
-        return new Promise(function (i, o) {
-            var a = e.apply(r, n);
+        return new Promise(function (i, a) {
+            var o = e.apply(r, n);
             function s(e) {
-                t(a, i, o, s, l, "next", e);
+                t(o, i, a, s, l, "next", e);
             }
             function l(e) {
-                t(a, i, o, s, l, "throw", e);
+                t(o, i, a, s, l, "throw", e);
             }
             s(void 0);
         });

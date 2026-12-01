@@ -46,20 +46,20 @@ n.d(
                 onClickBanner: k,
             } = e;
             T = (0, f.Q)(T);
-            let { primaryColor: R, secondaryColor: L } = (0, A.A)(N ?? c),
-                M = `linear-gradient(45deg, ${R}, ${L})`,
+            let { primaryColor: R, secondaryColor: M } = (0, A.A)(N ?? c),
+                L = `linear-gradient(45deg, ${R}, ${M})`,
                 P = (0, d.bG)([p.Ay], () => p.Ay.useReducedMotion),
-                D = (0, x.DC)(T),
-                O = null != c && !_,
-                U = null != v && !1 === P && !_,
-                G = O || U,
+                O = (0, x.DC)(T),
+                D = null != c && !_,
+                G = null != v && !1 === P && !_,
+                U = D || G,
                 w = 0 === j ? E.pv : E.$g,
                 B = s.useRef(null),
                 H = s.useCallback(() => {
                     let e = B.current;
                     null == e || ("hidden" === getComputedStyle(e).visibility ? e.pause() : e.play());
                 }, []),
-                V = s.useMemo(() => !!U && new URL(v).pathname.endsWith(".gif"), [U, v]),
+                V = s.useMemo(() => !!G && new URL(v).pathname.endsWith(".gif"), [G, v]),
                 F = s.useMemo(() => {
                     if (null != S)
                         return (e) => {
@@ -93,16 +93,16 @@ n.d(
                         };
                 }, [k, T]);
             return (0, l.jsxs)("div", {
-                ref: D,
+                ref: O,
                 className: E.E6,
-                style: { background: M },
+                style: { background: L },
                 children: [
-                    G &&
+                    U &&
                         (0, l.jsxs)(C, {
                             onClick: Y,
-                            className: a()(E.cy, w, { [E.wk]: U }),
+                            className: a()(E.cy, w, { [E.wk]: G }),
                             children: [
-                                U &&
+                                G &&
                                     (V
                                         ? (0, l.jsx)("div", {
                                               className: E.O9,
@@ -116,7 +116,7 @@ n.d(
                                               muted: !0,
                                               className: E.O9,
                                           })),
-                                O &&
+                                D &&
                                     (0, l.jsx)("div", {
                                         className: E.LR,
                                         style: { backgroundImage: `url(${c})` },

@@ -1,6 +1,6 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(88559);
-class a extends n.Filter {
+class i extends n.Filter {
     constructor() {
         super();
     }
@@ -26,4 +26,4 @@ class a extends n.Filter {
         );
     }
 }
-t.default = a;
+t.default = i;

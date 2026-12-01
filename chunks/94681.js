@@ -97,8 +97,8 @@ r.d(
                     else {
                         let e = this.state.selectedKeys,
                             n = e.anchorKey ?? r;
-                        for (let o of ((t = new (0, i.L)(e, n, r)), this.getKeyRange(n, e.currentKey ?? r)))
-                            t.delete(o);
+                        for (let a of ((t = new (0, i.L)(e, n, r)), this.getKeyRange(n, e.currentKey ?? r)))
+                            t.delete(a);
                         for (let e of this.getKeyRange(r, n)) this.canSelectItem(e) && t.add(e);
                     }
                     this.state.setSelectedKeys(t);
@@ -167,11 +167,11 @@ r.d(
                     r = (i) => {
                         for (; null != i;) {
                             if (this.canSelectItemIn(i, e)) {
-                                let o = e.getItem(i);
-                                (o?.type === "item" && t.push(i),
-                                    o?.hasChildNodes &&
-                                        (this.allowsCellSelection || "item" !== o.type) &&
-                                        r((0, n.ue)((0, n.iQ)(o, e))?.key ?? null));
+                                let a = e.getItem(i);
+                                (a?.type === "item" && t.push(i),
+                                    a?.hasChildNodes &&
+                                        (this.allowsCellSelection || "item" !== a.type) &&
+                                        r((0, n.ue)((0, n.iQ)(a, e))?.key ?? null));
                             }
                             i = e.getKeyAfter(i);
                         }

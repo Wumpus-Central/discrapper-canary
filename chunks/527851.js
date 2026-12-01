@@ -13,8 +13,8 @@ var n = (function () {
         };
     })(),
     i = r(150433),
-    o = r(151979),
-    a = r(934580);
+    a = r(151979),
+    o = r(934580);
 e.exports = (function (e) {
     if ("function" != typeof e && null !== e)
         throw TypeError("Super expression must either be null or a function, not " + typeof e);
@@ -46,7 +46,7 @@ e.exports = (function (e) {
                         (this._onUpdate = t),
                         (this.__onEnd = r),
                         (this._startTime = Date.now()),
-                        (this._animationFrame = o.current(this.onUpdate.bind(this))));
+                        (this._animationFrame = a.current(this.onUpdate.bind(this))));
                 },
             },
             {
@@ -60,13 +60,13 @@ e.exports = (function (e) {
                     (this._onUpdate(t), 0.1 > Math.abs(this._lastValue - t))
                         ? this.__debouncedOnEnd({ finished: !0 })
                         : ((this._lastValue = t),
-                          this.__active && (this._animationFrame = o.current(this.onUpdate.bind(this))));
+                          this.__active && (this._animationFrame = a.current(this.onUpdate.bind(this))));
                 },
             },
             {
                 key: "stop",
                 value: function () {
-                    ((this.__active = !1), a.current(this._animationFrame), this.__debouncedOnEnd({ finished: !1 }));
+                    ((this.__active = !1), o.current(this._animationFrame), this.__debouncedOnEnd({ finished: !1 }));
                 },
             },
         ]),

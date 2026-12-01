@@ -1,19 +1,19 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 var n,
     i = r(582128),
-    o = r(519385),
-    a = i && "object" == typeof i && "default" in i ? i : { default: i };
+    a = r(519385),
+    o = i && "object" == typeof i && "default" in i ? i : { default: i };
 function s(e) {
     var t = e || l(),
         r = i.useState(t),
         n = r[0],
-        o = r[1];
+        a = r[1];
     return (
         i.useEffect(
             function () {
                 if ("u" > typeof window && "matchMedia" in window) {
                     var t = function () {
-                            o(e || l());
+                            a(e || l());
                         },
                         r = window.matchMedia("screen and (resolution: " + n + "dppx)");
                     return (
@@ -43,8 +43,8 @@ var u = (function () {
         return ((t.observe = function () {}), (t.unobserve = function () {}), (t.disconnect = function () {}), e);
     })(),
     c = globalThis.ResizeObserver || u,
-    f = void 0 !== globalThis.ResizeObserver,
-    d = !f,
+    d = void 0 !== globalThis.ResizeObserver,
+    f = !d,
     p = {
         useDevicePixelRatio: !0,
         fitCanvasToArtboardHeight: !1,
@@ -58,46 +58,46 @@ function m(e) {
     var t,
         r,
         n,
-        o,
         a,
+        o,
         l,
         u,
         p = e.riveLoaded,
         m = void 0 !== p && p,
-        v = e.canvasElem,
-        g = e.containerRef,
-        y = e.options,
+        g = e.canvasElem,
+        y = e.containerRef,
+        v = e.options,
         b = e.onCanvasHasResized,
         w = e.artboardBounds,
-        _ = h(void 0 === y ? {} : y),
-        S = i.useState({ height: 0, width: 0 }),
-        E = S[0],
-        x = E.height,
-        C = E.width,
-        k = S[1],
-        T = i.useState({ height: 0, width: 0 }),
-        M = T[0],
-        P = M.height,
+        _ = h(void 0 === v ? {} : v),
+        E = i.useState({ height: 0, width: 0 }),
+        x = E[0],
+        C = x.height,
+        T = x.width,
+        S = E[1],
+        P = i.useState({ height: 0, width: 0 }),
+        M = P[0],
+        k = M.height,
         A = M.width,
-        I = T[1],
+        R = P[1],
         O = i.useState(!0),
-        R = O[0],
-        L = O[1],
-        D = _.fitCanvasToArtboardHeight,
-        F = _.shouldResizeCanvasToContainer,
-        N = _.useDevicePixelRatio,
+        I = O[0],
+        D = O[1],
+        N = _.fitCanvasToArtboardHeight,
+        L = _.shouldResizeCanvasToContainer,
+        F = _.useDevicePixelRatio,
         j = _.customDevicePixelRatio,
         B =
-            (void 0 === (t = F) && (t = !0),
+            (void 0 === (t = L) && (t = !0),
             (n = (r = i.useState({ width: 0, height: 0 }))[0]),
-            (o = r[1]),
+            (a = r[1]),
             i.useEffect(function () {
                 if ("u" > typeof window && t) {
                     var e = function () {
-                        o({ width: window.innerWidth, height: window.innerHeight });
+                        a({ width: window.innerWidth, height: window.innerHeight });
                     };
                     return (
-                        d && (e(), window.addEventListener("resize", e)),
+                        f && (e(), window.addEventListener("resize", e)),
                         function () {
                             return window.removeEventListener("resize", e);
                         }
@@ -106,16 +106,16 @@ function m(e) {
             }, []),
             (u = i.useRef(
                 new c(
-                    ((a = function (e) {
-                        f &&
-                            o({ width: e[e.length - 1].contentRect.width, height: e[e.length - 1].contentRect.height });
+                    ((o = function (e) {
+                        d &&
+                            a({ width: e[e.length - 1].contentRect.width, height: e[e.length - 1].contentRect.height });
                     }),
                     (l = 0),
                     function () {
                         for (var e = this, t = arguments.length, r = Array(t), n = 0; n < t; n++) r[n] = arguments[n];
                         (clearTimeout(l),
                             (l = window.setTimeout(function () {
-                                return a.apply(e, r);
+                                return o.apply(e, r);
                             }, 0)));
                     }),
                 ),
@@ -124,79 +124,79 @@ function m(e) {
                 function () {
                     var e = u.current;
                     if (!t) return void e.disconnect();
-                    var r = g.current;
+                    var r = y.current;
                     return (
-                        g.current && f && e.observe(g.current),
+                        y.current && d && e.observe(y.current),
                         function () {
-                            (e.disconnect(), r && f && e.unobserve(r));
+                            (e.disconnect(), r && d && e.unobserve(r));
                         }
                     );
                 },
-                [g, u],
+                [y, u],
             ),
             n),
-        U = s(j),
-        $ = null != w ? w : {},
-        V = $.maxX,
-        H = $.maxY,
-        K = i.useCallback(
+        $ = s(j),
+        U = null != w ? w : {},
+        W = U.maxX,
+        V = U.maxY,
+        H = i.useCallback(
             function () {
                 var e,
                     t,
                     r,
                     n,
-                    i = null != (e = null == (r = g.current) ? void 0 : r.clientWidth) ? e : 0,
-                    o = null != (t = null == (n = g.current) ? void 0 : n.clientHeight) ? t : 0;
-                return D && w ? { width: i, height: (w.maxY / w.maxX) * i } : { width: i, height: o };
+                    i = null != (e = null == (r = y.current) ? void 0 : r.clientWidth) ? e : 0,
+                    a = null != (t = null == (n = y.current) ? void 0 : n.clientHeight) ? t : 0;
+                return N && w ? { width: i, height: (w.maxY / w.maxX) * i } : { width: i, height: a };
             },
-            [g, D, V, H],
+            [y, N, W, V],
         );
     (i.useEffect(
         function () {
-            if (F && g.current && m) {
-                var e = K(),
+            if (L && y.current && m) {
+                var e = H(),
                     t = e.width,
                     r = e.height,
                     n = !1;
-                if (v) {
-                    var i = t !== C || r !== x;
+                if (g) {
+                    var i = t !== T || r !== C;
                     if (
-                        (_.fitCanvasToArtboardHeight && i && ((g.current.style.height = r + "px"), (n = !0)),
+                        (_.fitCanvasToArtboardHeight && i && ((y.current.style.height = r + "px"), (n = !0)),
                         _.useDevicePixelRatio)
                     ) {
-                        var o = t * U !== A || r * U !== P;
-                        if (i || o) {
-                            var a = U * t,
-                                s = U * r;
-                            ((v.width = a),
-                                (v.height = s),
-                                (v.style.width = t + "px"),
-                                (v.style.height = r + "px"),
-                                I({ width: a, height: s }),
+                        var a = t * $ !== A || r * $ !== k;
+                        if (i || a) {
+                            var o = $ * t,
+                                s = $ * r;
+                            ((g.width = o),
+                                (g.height = s),
+                                (g.style.width = t + "px"),
+                                (g.style.height = r + "px"),
+                                R({ width: o, height: s }),
                                 (n = !0));
                         }
-                    } else i && ((v.width = t), (v.height = r), I({ width: t, height: r }), (n = !0));
-                    k({ width: t, height: r });
+                    } else i && ((g.width = t), (g.height = r), R({ width: t, height: r }), (n = !0));
+                    S({ width: t, height: r });
                 }
-                (b && (R || n) && b && b(), R && L(!1));
+                (b && (I || n) && b && b(), I && D(!1));
             }
         },
-        [v, g, B, U, K, R, L, P, A, x, C, b, F, D, N, m],
+        [g, y, B, $, H, I, D, k, A, C, T, b, L, N, F, m],
     ),
         i.useEffect(
             function () {
-                I({ width: 0, height: 0 });
+                R({ width: 0, height: 0 });
             },
-            [v],
+            [g],
         ));
 }
-var v = (function () {
+var g = (function () {
         function e() {}
         var t = e.prototype;
         return ((t.observe = function () {}), (t.unobserve = function () {}), (t.disconnect = function () {}), e);
     })(),
-    g = globalThis.IntersectionObserver || v,
-    y = (function () {
+    y = globalThis.IntersectionObserver || g,
+    v = (function () {
         function e() {
             var e = this;
             ((this.elementsMap = new Map()),
@@ -206,7 +206,7 @@ var v = (function () {
                         r && r(t);
                     });
                 }),
-                (this.observer = new g(this.onObserved)));
+                (this.observer = new y(this.onObserved)));
         }
         var t = e.prototype;
         return (
@@ -220,7 +220,7 @@ var v = (function () {
         );
     })(),
     b = function () {
-        return (n || (n = new y()), n);
+        return (n || (n = new v()), n);
     };
 function w() {
     return (w =
@@ -238,78 +238,78 @@ function _(e, t) {
     var r,
         n,
         i = {},
-        o = Object.getOwnPropertyNames(e);
-    for (n = 0; n < o.length; n++)
-        ((r = o[n]), !(t.indexOf(r) >= 0) && Object.prototype.propertyIsEnumerable.call(e, r) && (i[r] = e[r]));
+        a = Object.getOwnPropertyNames(e);
+    for (n = 0; n < a.length; n++)
+        ((r = a[n]), !(t.indexOf(r) >= 0) && Object.prototype.propertyIsEnumerable.call(e, r) && (i[r] = e[r]));
     return i;
 }
-function S(e) {
+function E(e) {
     var t = e.setContainerRef,
         r = e.setCanvasRef,
         n = e.className,
         i = void 0 === n ? "" : n,
-        o = e.style,
+        a = e.style,
         s = e.children,
         l = _(e, ["setContainerRef", "setCanvasRef", "className", "style", "children"]),
-        u = w({ width: "100%", height: "100%" }, o);
-    return a.default.createElement(
+        u = w({ width: "100%", height: "100%" }, a);
+    return o.default.createElement(
         "div",
         w({ ref: t, className: i }, !i && { style: u }),
-        a.default.createElement("canvas", w({ ref: r, style: { verticalAlign: "top", width: 0, height: 0 } }, l), s),
+        o.default.createElement("canvas", w({ ref: r, style: { verticalAlign: "top", width: 0, height: 0 } }, l), s),
     );
 }
-function E(e, t) {
+function x(e, t) {
     void 0 === t && (t = {});
     var r = i.useState(null),
         n = r[0],
         l = r[1],
         u = i.useRef(null),
         c = i.useRef(null),
-        f = i.useState(null),
-        d = f[0],
-        p = f[1],
-        v = !!e,
-        g = h(t),
-        y = s(),
-        E = i.useCallback(
+        d = i.useState(null),
+        f = d[0],
+        p = d[1],
+        g = !!e,
+        y = h(t),
+        v = s(),
+        x = i.useCallback(
             function () {
-                if (d) {
-                    if (d.layout && d.layout.fit === o.Fit.Layout && n) {
-                        var e = y * d.layout.layoutScaleFactor;
-                        ((d.devicePixelRatioUsed = y),
-                            (d.artboardWidth = (null == n ? void 0 : n.width) / e),
-                            (d.artboardHeight = (null == n ? void 0 : n.height) / e));
+                if (f) {
+                    if (f.layout && f.layout.fit === a.Fit.Layout && n) {
+                        var e = v * f.layout.layoutScaleFactor;
+                        ((f.devicePixelRatioUsed = v),
+                            (f.artboardWidth = (null == n ? void 0 : n.width) / e),
+                            (f.artboardHeight = (null == n ? void 0 : n.height) / e));
                     }
-                    (d.startRendering(), d.resizeToCanvas());
+                    (f.startRendering(), f.resizeToCanvas());
                 }
             },
-            [d, y],
+            [f, v],
         );
     m({
-        riveLoaded: !!d,
+        riveLoaded: !!f,
         canvasElem: n,
         containerRef: u,
-        options: g,
-        onCanvasHasResized: E,
-        artboardBounds: null == d ? void 0 : d.bounds,
+        options: y,
+        onCanvasHasResized: x,
+        artboardBounds: null == f ? void 0 : f.bounds,
     });
-    var x = i.useCallback(function (e) {
+    var C = i.useCallback(function (e) {
         (null === e && n && ((n.height = 0), (n.width = 0)), l(e));
     }, []);
     i.useEffect(
         function () {
             if (n && e) {
                 var t,
-                    r = null != d;
-                if (null == d) {
-                    var i = g.useOffscreenRenderer,
-                        a = e.onRiveReady,
+                    r = null != f;
+                if (null == f) {
+                    var i = y.useOffscreenRenderer,
+                        o = e.onRiveReady,
                         s = _(e, ["onRiveReady"]);
-                    ((t = new o.Rive(w({ useOffscreenRenderer: i }, s, { canvas: n }))),
+                    ((t = new a.Rive(w({ useOffscreenRenderer: i }, s, { canvas: n }))),
                         null != c.current && c.current.cleanup(),
                         (c.current = t),
-                        t.on(o.EventType.Load, function () {
-                            ((r = !0), a && a(t), n ? p(t) : t.cleanup());
+                        t.on(a.EventType.Load, function () {
+                            ((r = !0), o && o(t), n ? p(t) : t.cleanup());
                         }));
                 }
                 return function () {
@@ -317,12 +317,12 @@ function E(e, t) {
                 };
             }
         },
-        [n, v, d],
+        [n, g, f],
     );
-    var C = i.useCallback(function (e) {
+    var T = i.useCallback(function (e) {
             u.current = e;
         }, []),
-        k = {
+        S = {
             observe: i.useCallback(function (e, t) {
                 b().registerCallback(e, t);
             }, []),
@@ -330,8 +330,8 @@ function E(e, t) {
                 b().removeCallback(e);
             }, []),
         },
-        T = k.observe,
-        M = k.unobserve;
+        P = S.observe,
+        M = S.unobserve;
     (i.useEffect(
         function () {
             var e,
@@ -345,14 +345,14 @@ function E(e, t) {
                             e.bottom > 0 &&
                             e.left < (window.innerWidth || document.documentElement.clientWidth) &&
                             e.right > 0 &&
-                            (null == d || d.startRendering(), (t = !1));
+                            (null == f || f.startRendering(), (t = !1));
                     }
                 };
             return (
                 n &&
-                    !1 !== g.shouldUseIntersectionObserver &&
-                    T(n, function (n) {
-                        (n.isIntersecting ? d && d.startRendering() : d && d.stopRendering(),
+                    !1 !== y.shouldUseIntersectionObserver &&
+                    P(n, function (n) {
+                        (n.isIntersecting ? f && f.startRendering() : f && f.stopRendering(),
                             (t = !n.isIntersecting),
                             clearTimeout(e),
                             n.isIntersecting || 0 !== n.boundingClientRect.width || (e = setTimeout(r, 10)));
@@ -362,49 +362,49 @@ function E(e, t) {
                 }
             );
         },
-        [T, M, d, n, g.shouldUseIntersectionObserver],
+        [P, M, f, n, y.shouldUseIntersectionObserver],
     ),
         i.useEffect(
             function () {
                 return function () {
-                    d && (d.cleanup(), p(null));
+                    f && (f.cleanup(), p(null));
                 };
             },
-            [d, n],
+            [f, n],
         ),
         i.useEffect(function () {
             return function () {
                 null != c.current && c.current.cleanup();
             };
         }, []));
-    var P = null == e ? void 0 : e.animations;
+    var k = null == e ? void 0 : e.animations;
     i.useEffect(
         function () {
-            d &&
-                P &&
-                (d.isPlaying
-                    ? (d.stop(d.animationNames), d.play(P))
-                    : d.isPaused && (d.stop(d.animationNames), d.pause(P)));
+            f &&
+                k &&
+                (f.isPlaying
+                    ? (f.stop(f.animationNames), f.play(k))
+                    : f.isPaused && (f.stop(f.animationNames), f.pause(k)));
         },
-        [P, d],
+        [k, f],
     );
     var A = i.useCallback(
         function (e) {
-            return a.default.createElement(S, w({ setContainerRef: C, setCanvasRef: x }, e));
+            return o.default.createElement(E, w({ setContainerRef: T, setCanvasRef: C }, e));
         },
-        [x, C],
+        [C, T],
     );
-    return { canvas: n, container: u.current, setCanvasRef: x, setContainerRef: C, rive: d, RiveComponent: A };
+    return { canvas: n, container: u.current, setCanvasRef: C, setContainerRef: T, rive: f, RiveComponent: A };
 }
-var x = new WeakSet();
-function C(e) {
-    x.has(e) ||
-        (x.add(e),
+var C = new WeakSet();
+function T(e) {
+    C.has(e) ||
+        (C.add(e),
         queueMicrotask(function () {
-            (x.delete(e), e.bind());
+            (C.delete(e), e.bind());
         }));
 }
-function k(e, t) {
+function S(e, t) {
     var r = t.name,
         n = t.useNew,
         i = t.instance;
@@ -418,8 +418,8 @@ function k(e, t) {
                 : (null == e.defaultInstance ? void 0 : e.defaultInstance.call(e)) || null
           : null;
 }
-function T() {
-    return (T =
+function P() {
+    return (P =
         Object.assign ||
         function (e) {
             for (var t = 1; t < arguments.length; t++) {
@@ -431,14 +431,14 @@ function T() {
 }
 function M(e, t, r) {
     var n = i.useState(null),
-        o = n[0],
-        a = n[1],
+        a = n[0],
+        o = n[1],
         s = i.useState(r.defaultValue),
         l = s[0],
         u = s[1],
         c = i.useState(null),
-        f = c[0],
-        d = c[1],
+        d = c[0],
+        f = c[1],
         p = i.useRef(null),
         h = i.useRef(e),
         m = i.useRef(r);
@@ -448,17 +448,17 @@ function M(e, t, r) {
         },
         [r],
     );
-    var v = i.useCallback(function () {
+    var g = i.useCallback(function () {
         var e = p.current,
             t = h.current,
             r = m.current;
-        if (!e || !t) return (a(null), u(r.defaultValue), d(null), function () {});
+        if (!e || !t) return (o(null), u(r.defaultValue), f(null), function () {});
         var n = r.getProperty(e, t);
         if (n) {
-            (a(n), u(r.getValue(n)), r.getExtendedData && d(r.getExtendedData(n)));
+            (o(n), u(r.getValue(n)), r.getExtendedData && f(r.getExtendedData(n)));
             var i = function () {
                 (u(r.getValue(n)),
-                    r.getExtendedData && d(r.getExtendedData(n)),
+                    r.getExtendedData && f(r.getExtendedData(n)),
                     r.onPropertyEvent && r.onPropertyEvent());
             };
             return (
@@ -472,37 +472,37 @@ function M(e, t, r) {
     }, []);
     i.useEffect(
         function () {
-            return ((p.current = t), (h.current = e), v());
+            return ((p.current = t), (h.current = e), g());
         },
-        [t, e, v],
+        [t, e, g],
     );
-    var g = i.useCallback(
+    var y = i.useCallback(
             function (e) {
-                if (o && p.current === t)
+                if (a && p.current === t)
                     try {
-                        (e(o), m.current.getExtendedData && d(m.current.getExtendedData(o)));
+                        (e(a), m.current.getExtendedData && f(m.current.getExtendedData(a)));
                         return;
                     } catch (e) {}
                 if (p.current)
                     try {
                         var r = m.current.getProperty(p.current, h.current);
-                        r && (a(r), e(r), m.current.getExtendedData && d(m.current.getExtendedData(r)));
+                        r && (o(r), e(r), m.current.getExtendedData && f(m.current.getExtendedData(r)));
                     } catch (e) {}
             },
-            [o, t],
+            [a, t],
         ),
-        y = i.useMemo(
+        v = i.useMemo(
             function () {
-                return m.current.buildPropertyOperations(g);
+                return m.current.buildPropertyOperations(y);
             },
-            [g],
+            [y],
         ),
-        b = T({ value: l }, y);
-    return (r.getExtendedData && (b.extendedData = f), b);
+        b = P({ value: l }, v);
+    return (r.getExtendedData && (b.extendedData = d), b);
 }
-function P(e, t, r, n, i, o, a) {
+function k(e, t, r, n, i, a, o) {
     try {
-        var s = e[o](a),
+        var s = e[a](o),
             l = s.value;
     } catch (e) {
         r(e);
@@ -515,20 +515,20 @@ function P(e, t, r, n, i, o, a) {
         r = e.artboard,
         n = e.animations,
         i = e.stateMachines,
-        o = e.layout,
+        a = e.layout,
         s = e.useOffscreenRenderer,
         l = e.shouldDisableRiveListeners,
         u = e.shouldResizeCanvasToContainer,
         c = e.automaticallyHandleEvents,
-        f = e.children,
-        d = (function (e, t) {
+        d = e.children,
+        f = (function (e, t) {
             if (null == e) return {};
             var r,
                 n,
                 i = {},
-                o = Object.getOwnPropertyNames(e);
-            for (n = 0; n < o.length; n++)
-                !(t.indexOf((r = o[n])) >= 0) && Object.prototype.propertyIsEnumerable.call(e, r) && (i[r] = e[r]);
+                a = Object.getOwnPropertyNames(e);
+            for (n = 0; n < a.length; n++)
+                !(t.indexOf((r = a[n])) >= 0) && Object.prototype.propertyIsEnumerable.call(e, r) && (i[r] = e[r]);
             return i;
         })(e, [
             "src",
@@ -542,12 +542,12 @@ function P(e, t, r, n, i, o, a) {
             "automaticallyHandleEvents",
             "children",
         ]),
-        p = E(
+        p = x(
             {
                 src: t,
                 artboard: r,
                 animations: n,
-                layout: o,
+                layout: a,
                 stateMachines: i,
                 autoplay: !0,
                 shouldDisableRiveListeners: void 0 !== l && l,
@@ -555,38 +555,38 @@ function P(e, t, r, n, i, o, a) {
             },
             { useOffscreenRenderer: void 0 === s || s, shouldResizeCanvasToContainer: void 0 === u || u },
         ).RiveComponent;
-    return a.default.createElement(p, d, f);
+    return o.default.createElement(p, f, d);
 }),
     (t.useGlobalViewModelInstance = function (e, t, r) {
         var n = null != r ? r : {},
-            o = n.instanceName,
-            a = n.useNew,
-            s = void 0 !== a && a,
+            a = n.instanceName,
+            o = n.useNew,
+            s = void 0 !== o && o,
             l = n.instance,
             u = n.rive,
             c = i.useState(null),
-            f = c[0],
-            d = c[1];
+            d = c[0],
+            f = c[1];
         return (
             i.useEffect(
                 function () {
-                    var r = k(e, { name: o, useNew: s, instance: l });
-                    (d(r), u && t && r && u.setGlobalViewModelInstance(t, r) && C(u));
+                    var r = S(e, { name: a, useNew: s, instance: l });
+                    (f(r), u && t && r && u.setGlobalViewModelInstance(t, r) && T(u));
                 },
-                [e, t, o, s, l, u],
+                [e, t, a, s, l, u],
             ),
-            f
+            d
         );
     }),
     (t.useResizeCanvas = m),
-    (t.useRive = E),
+    (t.useRive = x),
     (t.useRiveFile = function (e) {
         var t = i.useState(null),
             r = t[0],
             n = t[1],
-            a = i.useState("idle"),
-            s = a[0],
-            l = a[1];
+            o = i.useState("idle"),
+            s = o[0],
+            l = o[1];
         return (
             i.useEffect(
                 function () {
@@ -598,7 +598,7 @@ function P(e, t, r, n, i, o, a) {
                                 var r,
                                     n,
                                     i,
-                                    o = {
+                                    a = {
                                         label: 0,
                                         sent: function () {
                                             if (1 & i[0]) throw i[1];
@@ -607,25 +607,25 @@ function P(e, t, r, n, i, o, a) {
                                         trys: [],
                                         ops: [],
                                     },
-                                    a = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype),
+                                    o = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype),
                                     s = Object.defineProperty;
                                 return (
-                                    s(a, "next", { value: l(0) }),
-                                    s(a, "throw", { value: l(1) }),
-                                    s(a, "return", { value: l(2) }),
+                                    s(o, "next", { value: l(0) }),
+                                    s(o, "throw", { value: l(1) }),
+                                    s(o, "return", { value: l(2) }),
                                     "function" == typeof Symbol &&
-                                        s(a, Symbol.iterator, {
+                                        s(o, Symbol.iterator, {
                                             value: function () {
                                                 return this;
                                             },
                                         }),
-                                    a
+                                    o
                                 );
                                 function l(s) {
                                     return function (l) {
                                         var u = [s, l];
                                         if (r) throw TypeError("Generator is already executing.");
-                                        for (; a && ((a = 0), u[0] && (o = 0)), o;)
+                                        for (; o && ((o = 0), u[0] && (a = 0)), a;)
                                             try {
                                                 if (
                                                     ((r = 1),
@@ -645,37 +645,37 @@ function P(e, t, r, n, i, o, a) {
                                                         i = u;
                                                         break;
                                                     case 4:
-                                                        return (o.label++, { value: u[1], done: !1 });
+                                                        return (a.label++, { value: u[1], done: !1 });
                                                     case 5:
-                                                        (o.label++, (n = u[1]), (u = [0]));
+                                                        (a.label++, (n = u[1]), (u = [0]));
                                                         continue;
                                                     case 7:
-                                                        ((u = o.ops.pop()), o.trys.pop());
+                                                        ((u = a.ops.pop()), a.trys.pop());
                                                         continue;
                                                     default:
                                                         if (
-                                                            !(i = (i = o.trys).length > 0 && i[i.length - 1]) &&
+                                                            !(i = (i = a.trys).length > 0 && i[i.length - 1]) &&
                                                             (6 === u[0] || 2 === u[0])
                                                         ) {
-                                                            o = 0;
+                                                            a = 0;
                                                             continue;
                                                         }
                                                         if (3 === u[0] && (!i || (u[1] > i[0] && u[1] < i[3]))) {
-                                                            o.label = u[1];
+                                                            a.label = u[1];
                                                             break;
                                                         }
-                                                        if (6 === u[0] && o.label < i[1]) {
-                                                            ((o.label = i[1]), (i = u));
+                                                        if (6 === u[0] && a.label < i[1]) {
+                                                            ((a.label = i[1]), (i = u));
                                                             break;
                                                         }
-                                                        if (i && o.label < i[2]) {
-                                                            ((o.label = i[2]), o.ops.push(u));
+                                                        if (i && a.label < i[2]) {
+                                                            ((a.label = i[2]), a.ops.push(u));
                                                             break;
                                                         }
-                                                        (i[2] && o.ops.pop(), o.trys.pop());
+                                                        (i[2] && a.ops.pop(), a.trys.pop());
                                                         continue;
                                                 }
-                                                u = t.call(e, o);
+                                                u = t.call(e, a);
                                             } catch (e) {
                                                 ((u = [6, e]), (n = 0));
                                             } finally {
@@ -688,11 +688,11 @@ function P(e, t, r, n, i, o, a) {
                             })(this, function (t) {
                                 try {
                                     (l("loading"),
-                                        (r = new o.RiveFile(e)).init(),
-                                        r.on(o.EventType.Load, function () {
+                                        (r = new a.RiveFile(e)).init(),
+                                        r.on(a.EventType.Load, function () {
                                             (null == r || r.getInstance(), n(r), l("success"));
                                         }),
-                                        r.on(o.EventType.LoadError, function () {
+                                        r.on(a.EventType.LoadError, function () {
                                             l("failed");
                                         }),
                                         n(r));
@@ -706,14 +706,14 @@ function P(e, t, r, n, i, o, a) {
                             var e = this,
                                 r = arguments;
                             return new Promise(function (n, i) {
-                                var o = t.apply(e, r);
-                                function a(e) {
-                                    P(o, n, i, a, s, "next", e);
+                                var a = t.apply(e, r);
+                                function o(e) {
+                                    k(a, n, i, o, s, "next", e);
                                 }
                                 function s(e) {
-                                    P(o, n, i, a, s, "throw", e);
+                                    k(a, n, i, o, s, "throw", e);
                                 }
-                                a(void 0);
+                                o(void 0);
                             });
                         })(),
                         function () {
@@ -727,9 +727,9 @@ function P(e, t, r, n, i, o, a) {
         );
     }),
     (t.useStateMachineInput = function (e, t, r, n) {
-        var a = i.useState(null),
-            s = a[0],
-            l = a[1];
+        var o = i.useState(null),
+            s = o[0],
+            l = o[1];
         return (
             i.useEffect(
                 function () {
@@ -737,16 +737,16 @@ function P(e, t, r, n, i, o, a) {
                         if (((e && t && r) || l(null), e && t && r)) {
                             var i = e.stateMachineInputs(t);
                             if (i) {
-                                var o = i.find(function (e) {
+                                var a = i.find(function (e) {
                                     return e.name === r;
                                 });
-                                (void 0 !== n && o && (o.value = n), l(o || null));
+                                (void 0 !== n && a && (a.value = n), l(a || null));
                             }
                         } else l(null);
                     };
                     (i(),
                         e &&
-                            e.on(o.EventType.Load, function () {
+                            e.on(a.EventType.Load, function () {
                                 i();
                             }));
                 },
@@ -758,7 +758,7 @@ function P(e, t, r, n, i, o, a) {
     (t.useViewModel = function (e, t) {
         var r = null != t ? t : {},
             n = r.name,
-            a = r.useDefault,
+            o = r.useDefault,
             s = i.useState(null),
             l = s[0],
             u = s[1];
@@ -776,13 +776,13 @@ function P(e, t, r, n, i, o, a) {
                     };
                     return (
                         t(),
-                        e && e.on(o.EventType.Load, t),
+                        e && e.on(a.EventType.Load, t),
                         function () {
-                            e && e.off(o.EventType.Load, t);
+                            e && e.off(a.EventType.Load, t);
                         }
                     );
                 },
-                [e, n, void 0 !== a && a],
+                [e, n, void 0 !== o && o],
             ),
             l
         );
@@ -790,21 +790,21 @@ function P(e, t, r, n, i, o, a) {
     (t.useViewModelInstance = function (e, t) {
         var r = null != t ? t : {},
             n = r.name,
-            o = r.useDefault,
-            a = r.useNew,
-            s = void 0 !== a && a,
+            a = r.useDefault,
+            o = r.useNew,
+            s = void 0 !== o && o,
             l = r.rive,
             u = i.useState(null),
             c = u[0],
-            f = u[1];
+            d = u[1];
         return (
             i.useEffect(
                 function () {
-                    if (!e) return void f(null);
-                    var t = k(e, { name: n, useNew: s });
-                    (f(t), l && t && l.viewModelInstance !== t && (l.setViewModelInstance(t), C(l)));
+                    if (!e) return void d(null);
+                    var t = S(e, { name: n, useNew: s });
+                    (d(t), l && t && l.viewModelInstance !== t && (l.setViewModelInstance(t), T(l)));
                 },
-                [e, n, void 0 !== o && o, s, l],
+                [e, n, void 0 !== a && a, s, l],
             ),
             c
         );
@@ -965,7 +965,7 @@ function P(e, t, r, n, i, o, a) {
     (t.useViewModelInstanceList = function (e, t) {
         var r,
             n = i.useState(0)[1],
-            o = M(e, t, {
+            a = M(e, t, {
                 getProperty: i.useCallback(function (e, t) {
                     return e.list(t);
                 }, []),
@@ -1022,13 +1022,13 @@ function P(e, t, r, n, i, o, a) {
                 }, []),
             });
         return {
-            length: null != (r = o.value) ? r : 0,
-            addInstance: o.addInstance,
-            addInstanceAt: o.addInstanceAt,
-            removeInstance: o.removeInstance,
-            removeInstanceAt: o.removeInstanceAt,
-            getInstanceAt: o.getInstanceAt,
-            swap: o.swap,
+            length: null != (r = a.value) ? r : 0,
+            addInstance: a.addInstance,
+            addInstanceAt: a.addInstanceAt,
+            removeInstance: a.removeInstance,
+            removeInstanceAt: a.removeInstanceAt,
+            getInstanceAt: a.getInstanceAt,
+            swap: a.swap,
         };
     }),
     (t.useViewModelInstanceNumber = function (e, t) {
@@ -1095,13 +1095,13 @@ function P(e, t, r, n, i, o, a) {
             }).trigger,
         };
     }),
-    Object.keys(o).forEach(function (e) {
+    Object.keys(a).forEach(function (e) {
         "default" === e ||
             t.hasOwnProperty(e) ||
             Object.defineProperty(t, e, {
                 enumerable: !0,
                 get: function () {
-                    return o[e];
+                    return a[e];
                 },
             });
     }));

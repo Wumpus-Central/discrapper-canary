@@ -1,7 +1,7 @@
 var n = r(862615),
     i = r(67551),
-    o = r(582128);
-let a = (0, o.createContext)({
+    a = r(582128);
+let o = (0, a.createContext)({
     isNative: !0,
     open: function (e, t) {
         if (e instanceof HTMLAnchorElement) l(e, t);
@@ -21,22 +21,22 @@ let a = (0, o.createContext)({
     useHref: (e) => e,
 });
 function s() {
-    return (0, o.useContext)(a);
+    return (0, a.useContext)(o);
 }
 function l(e, t) {
     let r = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
-        { metaKey: o, ctrlKey: a, altKey: s, shiftKey: u } = t;
+        { metaKey: a, ctrlKey: o, altKey: s, shiftKey: u } = t;
     !(0, i.Tc)() &&
         (0, i.gm)() &&
         window.event?.type?.startsWith("key") &&
         "_blank" === e.target &&
-        ((0, i.cX)() ? (o = !0) : (a = !0));
+        ((0, i.cX)() ? (a = !0) : (o = !0));
     let c =
         (0, i.Tc)() && (0, i.cX)() && !(0, i.bh)() && 1
-            ? new KeyboardEvent("keydown", { keyIdentifier: "Enter", metaKey: o, ctrlKey: a, altKey: s, shiftKey: u })
+            ? new KeyboardEvent("keydown", { keyIdentifier: "Enter", metaKey: a, ctrlKey: o, altKey: s, shiftKey: u })
             : new MouseEvent("click", {
-                  metaKey: o,
-                  ctrlKey: a,
+                  metaKey: a,
+                  ctrlKey: o,
                   altKey: s,
                   shiftKey: u,
                   detail: 1,

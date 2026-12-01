@@ -26,8 +26,8 @@ e.exports = !(function () {
 })()
     ? function (e, i) {
           for (
-              var o,
-                  a,
+              var a,
+                  o,
                   s = (function (e) {
                       if (null == e) throw TypeError("Object.assign cannot be called with null or undefined");
                       return Object(e);
@@ -36,10 +36,10 @@ e.exports = !(function () {
               l < arguments.length;
               l++
           ) {
-              for (var u in (o = Object(arguments[l]))) r.call(o, u) && (s[u] = o[u]);
+              for (var u in (a = Object(arguments[l]))) r.call(a, u) && (s[u] = a[u]);
               if (t) {
-                  a = t(o);
-                  for (var c = 0; c < a.length; c++) n.call(o, a[c]) && (s[a[c]] = o[a[c]]);
+                  o = t(a);
+                  for (var c = 0; c < o.length; c++) n.call(a, o[c]) && (s[o[c]] = a[o[c]]);
               }
           }
           return s;

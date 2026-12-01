@@ -7,33 +7,33 @@ e.exports.q = function (e) {
     t.shift();
     var r = null,
         n = [];
-    t[2] && ((r = (a = t[2].split("-")).shift()), (n = a));
+    t[2] && ((r = (o = t[2].split("-")).shift()), (n = o));
     var i = [];
     t[5] && (i = t[5].split("-")).shift();
-    var o = [];
+    var a = [];
     if (t[6]) {
-        (a = t[6].split("-")).shift();
-        for (var a, s, l = []; a.length;) {
-            var u = a.shift();
-            1 === u.length ? (s ? (o.push({ singleton: s, extension: l }), (s = u), (l = [])) : (s = u)) : l.push(u);
+        (o = t[6].split("-")).shift();
+        for (var o, s, l = []; o.length;) {
+            var u = o.shift();
+            1 === u.length ? (s ? (a.push({ singleton: s, extension: l }), (s = u), (l = [])) : (s = u)) : l.push(u);
         }
-        o.push({ singleton: s, extension: l });
+        a.push({ singleton: s, extension: l });
     }
     var c = [];
     t[7] && ((c = t[7].split("-")).shift(), c.shift());
-    var f = [];
+    var d = [];
     return (
-        t[8] && (f = t[8].split("-")).shift(),
+        t[8] && (d = t[8].split("-")).shift(),
         {
             langtag: {
                 language: { language: r, extlang: n },
                 script: t[3] || null,
                 region: t[4] || null,
                 variant: i,
-                extension: o,
+                extension: a,
                 privateuse: c,
             },
-            privateuse: f,
+            privateuse: d,
             grandfathered: { irregular: t[0] || null, regular: t[1] || null },
         }
     );

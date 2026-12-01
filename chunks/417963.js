@@ -1,39 +1,39 @@
 var n = r(582128),
     i = r(937787),
-    o =
+    a =
         "function" == typeof Object.is
             ? Object.is
             : function (e, t) {
                   return (e === t && (0 !== e || 1 / e == 1 / t)) || (e != e && t != t);
               },
-    a = i.useSyncExternalStore,
+    o = i.useSyncExternalStore,
     s = n.useRef,
     l = n.useEffect,
     u = n.useMemo,
     c = n.useDebugValue;
 t.useSyncExternalStoreWithSelector = function (e, t, r, n, i) {
-    var f = s(null);
-    if (null === f.current) {
-        var d = { hasValue: !1, value: null };
-        f.current = d;
-    } else d = f.current;
-    var p = a(
+    var d = s(null);
+    if (null === d.current) {
+        var f = { hasValue: !1, value: null };
+        d.current = f;
+    } else f = d.current;
+    var p = o(
         e,
-        (f = u(
+        (d = u(
             function () {
                 function e(e) {
                     if (!l) {
-                        if (((l = !0), (a = e), (e = n(e)), void 0 !== i && d.hasValue)) {
-                            var t = d.value;
+                        if (((l = !0), (o = e), (e = n(e)), void 0 !== i && f.hasValue)) {
+                            var t = f.value;
                             if (i(t, e)) return (s = t);
                         }
                         return (s = e);
                     }
-                    if (((t = s), o(a, e))) return t;
+                    if (((t = s), a(o, e))) return t;
                     var r = n(e);
-                    return void 0 !== i && i(t, r) ? ((a = e), t) : ((a = e), (s = r));
+                    return void 0 !== i && i(t, r) ? ((o = e), t) : ((o = e), (s = r));
                 }
-                var a,
+                var o,
                     s,
                     l = !1,
                     u = void 0 === r ? null : r;
@@ -50,12 +50,12 @@ t.useSyncExternalStoreWithSelector = function (e, t, r, n, i) {
             },
             [t, r, n, i],
         ))[0],
-        f[1],
+        d[1],
     );
     return (
         l(
             function () {
-                ((d.hasValue = !0), (d.value = p));
+                ((f.hasValue = !0), (f.value = p));
             },
             [p],
         ),

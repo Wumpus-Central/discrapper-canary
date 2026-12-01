@@ -9,14 +9,14 @@ function i(e, t) {
     : "u" < typeof self
       ? (console.warn("Using browser-only version of superagent in non-browser environment"), (n = void 0))
       : (n = self);
-let o = r(882630),
-    a = r(232859),
+let a = r(882630),
+    o = r(232859),
     s = r(591560),
     l = r(191203),
     u = r(17101),
     c = u.isObject,
-    f = u.mixin,
-    d = u.hasOwn,
+    d = u.mixin,
+    f = u.hasOwn,
     p = r(531679),
     h = r(427879);
 function m() {}
@@ -27,24 +27,24 @@ e.exports = function (e, r) {
           ? new t.Request("GET", e)
           : new t.Request(e, r);
 };
-let v = (t = e.exports);
-((t.Request = S),
-    (v.getXHR = () => {
+let g = (t = e.exports);
+((t.Request = E),
+    (g.getXHR = () => {
         if (n.XMLHttpRequest) return new n.XMLHttpRequest();
         throw Error("Browser-only version of superagent could not find XHR");
     }));
-let g = "".trim ? (e) => e.trim() : (e) => e.replace(/(^\s*|\s*$)/g, "");
-function y(e) {
+let y = "".trim ? (e) => e.trim() : (e) => e.replace(/(^\s*|\s*$)/g, "");
+function v(e) {
     if (!c(e)) return e;
     let t = [];
     for (let r in e)
-        d(e, r) &&
+        f(e, r) &&
             (function e(t, r, n) {
                 if (void 0 !== n) {
                     if (null === n) return void t.push(encodeURI(r));
                     if (Array.isArray(n)) {
-                        var o,
-                            a = (function (e) {
+                        var a,
+                            o = (function (e) {
                                 var t = ("u" > typeof Symbol && e[Symbol.iterator]) || e["@@iterator"];
                                 if (!t) {
                                     if (
@@ -84,8 +84,8 @@ function y(e) {
                                         "Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.",
                                     );
                                 }
-                                var o,
-                                    a = !0,
+                                var a,
+                                    o = !0,
                                     s = !1;
                                 return {
                                     s: function () {
@@ -93,31 +93,31 @@ function y(e) {
                                     },
                                     n: function () {
                                         var e = t.next();
-                                        return ((a = e.done), e);
+                                        return ((o = e.done), e);
                                     },
                                     e: function (e) {
-                                        ((s = !0), (o = e));
+                                        ((s = !0), (a = e));
                                     },
                                     f: function () {
                                         try {
-                                            a || null == t.return || t.return();
+                                            o || null == t.return || t.return();
                                         } finally {
-                                            if (s) throw o;
+                                            if (s) throw a;
                                         }
                                     },
                                 };
                             })(n);
                         try {
-                            for (a.s(); !(o = a.n()).done;) {
-                                let n = o.value;
+                            for (o.s(); !(a = o.n()).done;) {
+                                let n = a.value;
                                 e(t, r, n);
                             }
                         } catch (e) {
-                            a.e(e);
+                            o.e(e);
                         } finally {
-                            a.f();
+                            o.f();
                         }
-                    } else if (c(n)) for (let i in n) d(n, i) && e(t, `${r}[${i}]`, n[i]);
+                    } else if (c(n)) for (let i in n) f(n, i) && e(t, `${r}[${i}]`, n[i]);
                     else t.push(encodeURI(r) + "=" + encodeURIComponent(n));
                 }
             })(t, r, e[r]);
@@ -128,7 +128,7 @@ function b(e) {
         r,
         n = {},
         i = e.split("&");
-    for (let e = 0, o = i.length; e < o; ++e)
+    for (let e = 0, a = i.length; e < a; ++e)
         -1 === (r = (t = i[e]).indexOf("="))
             ? (n[decodeURIComponent(t)] = "")
             : (n[decodeURIComponent(t.slice(0, r))] = decodeURIComponent(t.slice(r + 1)));
@@ -154,12 +154,12 @@ function _(e) {
                 r,
                 n,
                 i,
-                o = e.split(/\r?\n/),
-                a = {};
-            for (let e = 0, s = o.length; e < s; ++e)
-                -1 !== (t = (r = o[e]).indexOf(":")) &&
-                    ((n = r.slice(0, t).toLowerCase()), (i = g(r.slice(t + 1))), (a[n] = i));
-            return a;
+                a = e.split(/\r?\n/),
+                o = {};
+            for (let e = 0, s = a.length; e < s; ++e)
+                -1 !== (t = (r = a[e]).indexOf(":")) &&
+                    ((n = r.slice(0, t).toLowerCase()), (i = y(r.slice(t + 1))), (o[n] = i));
+            return o;
         })(this.xhr.getAllResponseHeaders())),
         (this.header = this.headers),
         (this.header["content-type"] = this.xhr.getResponseHeader("content-type")),
@@ -169,7 +169,7 @@ function _(e) {
             : (this.body =
                   "HEAD" === this.req.method ? null : this._parseBody(this.text ? this.text : this.xhr.response)));
 }
-function S(e, t) {
+function E(e, t) {
     let r = this;
     ((this._query = this._query || []),
         (this.method = e),
@@ -205,9 +205,9 @@ function S(e, t) {
                 : r.callback(null, n);
         }));
 }
-((v.serializeObject = y),
-    (v.parseString = b),
-    (v.types = {
+((g.serializeObject = v),
+    (g.parseString = b),
+    (g.types = {
         html: "text/html",
         json: "application/json",
         xml: "text/xml",
@@ -215,14 +215,14 @@ function S(e, t) {
         form: "application/x-www-form-urlencoded",
         "form-data": "application/x-www-form-urlencoded",
     }),
-    (v.serialize = { "application/x-www-form-urlencoded": s.stringify, "application/json": a }),
-    (v.parse = { "application/x-www-form-urlencoded": b, "application/json": JSON.parse }),
-    f(_.prototype, p.prototype),
+    (g.serialize = { "application/x-www-form-urlencoded": s.stringify, "application/json": o }),
+    (g.parse = { "application/x-www-form-urlencoded": b, "application/json": JSON.parse }),
+    d(_.prototype, p.prototype),
     (_.prototype._parseBody = function (e) {
-        let t = v.parse[this.type];
+        let t = g.parse[this.type];
         return this.req._parser
             ? this.req._parser(this, e)
-            : (!t && w(this.type) && (t = v.parse["application/json"]),
+            : (!t && w(this.type) && (t = g.parse["application/json"]),
               t && e && (e.length > 0 || e instanceof Object) ? t(e) : null);
     }),
     (_.prototype.toError = function () {
@@ -232,16 +232,16 @@ function S(e, t) {
             n = Error(`cannot ${t} ${r} (${this.status})`);
         return ((n.status = this.status), (n.method = t), (n.url = r), n);
     }),
-    (v.Response = _),
-    o(S.prototype),
-    f(S.prototype, l.prototype),
-    (S.prototype.type = function (e) {
-        return (this.set("Content-Type", v.types[e] || e), this);
+    (g.Response = _),
+    a(E.prototype),
+    d(E.prototype, l.prototype),
+    (E.prototype.type = function (e) {
+        return (this.set("Content-Type", g.types[e] || e), this);
     }),
-    (S.prototype.accept = function (e) {
-        return (this.set("Accept", v.types[e] || e), this);
+    (E.prototype.accept = function (e) {
+        return (this.set("Accept", g.types[e] || e), this);
     }),
-    (S.prototype.auth = function (e, t, r) {
+    (E.prototype.auth = function (e, t, r) {
         (1 == arguments.length && (t = ""),
             "object" == typeof t && null !== t && ((r = t), (t = "")),
             r || (r = { type: "function" == typeof btoa ? "basic" : "auto" }));
@@ -253,27 +253,27 @@ function S(e, t) {
               };
         return this._auth(e, t, r, n);
     }),
-    (S.prototype.query = function (e) {
-        return ("string" != typeof e && (e = y(e)), e && this._query.push(e), this);
+    (E.prototype.query = function (e) {
+        return ("string" != typeof e && (e = v(e)), e && this._query.push(e), this);
     }),
-    (S.prototype.attach = function (e, t, r) {
+    (E.prototype.attach = function (e, t, r) {
         if (t) {
             if (this._data) throw Error("superagent can't mix .send() and .attach()");
             this._getFormData().append(e, t, r || t.name);
         }
         return this;
     }),
-    (S.prototype._getFormData = function () {
+    (E.prototype._getFormData = function () {
         return (this._formData || (this._formData = new n.FormData()), this._formData);
     }),
-    (S.prototype.callback = function (e, t) {
+    (E.prototype.callback = function (e, t) {
         if (this._shouldRetry(e, t)) return this._retry();
         let r = this._callback;
         (this.clearTimeout(),
             e && (this._maxRetries && (e.retries = this._retries - 1), this.emit("error", e)),
             r(e, t));
     }),
-    (S.prototype.crossDomainError = function () {
+    (E.prototype.crossDomainError = function () {
         let e = Error(
             "Request has been terminated\nPossible causes: the network is offline, Origin is not allowed by Access-Control-Allow-Origin, the page is being unloaded, etc.",
         );
@@ -283,28 +283,28 @@ function S(e, t) {
             (e.url = this.url),
             this.callback(e));
     }),
-    (S.prototype.agent = function () {
+    (E.prototype.agent = function () {
         return (console.warn("This is not supported in browser version of superagent"), this);
     }),
-    (S.prototype.ca = S.prototype.agent),
-    (S.prototype.buffer = S.prototype.ca),
-    (S.prototype.write = () => {
+    (E.prototype.ca = E.prototype.agent),
+    (E.prototype.buffer = E.prototype.ca),
+    (E.prototype.write = () => {
         throw Error("Streaming is not supported in browser version of superagent");
     }),
-    (S.prototype.pipe = S.prototype.write),
-    (S.prototype._isHost = function (e) {
+    (E.prototype.pipe = E.prototype.write),
+    (E.prototype._isHost = function (e) {
         return (
             e && "object" == typeof e && !Array.isArray(e) && "[object Object]" !== Object.prototype.toString.call(e)
         );
     }),
-    (S.prototype.end = function (e) {
+    (E.prototype.end = function (e) {
         (this._endCalled && console.warn("Warning: .end() was called twice. This is not supported in superagent"),
             (this._endCalled = !0),
             (this._callback = e || m),
             this._finalizeQueryString(),
             this._end());
     }),
-    (S.prototype._setUploadTimeout = function () {
+    (E.prototype._setUploadTimeout = function () {
         let e = this;
         this._uploadTimeout &&
             !this._uploadTimeoutTimer &&
@@ -312,10 +312,10 @@ function S(e, t) {
                 e._timeoutError("Upload timeout of ", e._uploadTimeout, "ETIMEDOUT");
             }, this._uploadTimeout));
     }),
-    (S.prototype._end = function () {
+    (E.prototype._end = function () {
         if (this._aborted) return this.callback(Error("The request has been aborted even before .end() was called"));
         let e = this;
-        this.xhr = v.getXHR();
+        this.xhr = g.getXHR();
         let t = this.xhr,
             r = this._formData || this._data;
         (this._setTimeouts(),
@@ -363,51 +363,51 @@ function S(e, t) {
                 !this._isHost(r))
         ) {
             let e = this._header["content-type"],
-                t = this._serializer || v.serialize[e ? e.split(";")[0] : ""];
-            (!t && w(e) && (t = v.serialize["application/json"]), t && (r = t(r)));
+                t = this._serializer || g.serialize[e ? e.split(";")[0] : ""];
+            (!t && w(e) && (t = g.serialize["application/json"]), t && (r = t(r)));
         }
         for (let e in this.header)
-            null !== this.header[e] && d(this.header, e) && t.setRequestHeader(e, this.header[e]);
+            null !== this.header[e] && f(this.header, e) && t.setRequestHeader(e, this.header[e]);
         (this._responseType && (t.responseType = this._responseType),
             this.emit("request", this),
             t.send(void 0 === r ? null : r));
     }),
-    (v.agent = () => new h()));
-for (var E = 0, x = ["GET", "POST", "OPTIONS", "PATCH", "PUT", "DELETE"]; E < x.length; E++) {
-    let e = x[E];
+    (g.agent = () => new h()));
+for (var x = 0, C = ["GET", "POST", "OPTIONS", "PATCH", "PUT", "DELETE"]; x < C.length; x++) {
+    let e = C[x];
     h.prototype[e.toLowerCase()] = function (t, r) {
-        let n = new v.Request(e, t);
+        let n = new g.Request(e, t);
         return (this._setDefaults(n), r && n.end(r), n);
     };
 }
-function C(e, t, r) {
-    let n = v("DELETE", e);
+function T(e, t, r) {
+    let n = g("DELETE", e);
     return ("function" == typeof t && ((r = t), (t = null)), t && n.send(t), r && n.end(r), n);
 }
 ((h.prototype.del = h.prototype.delete),
-    (v.get = (e, t, r) => {
-        let n = v("GET", e);
+    (g.get = (e, t, r) => {
+        let n = g("GET", e);
         return ("function" == typeof t && ((r = t), (t = null)), t && n.query(t), r && n.end(r), n);
     }),
-    (v.head = (e, t, r) => {
-        let n = v("HEAD", e);
+    (g.head = (e, t, r) => {
+        let n = g("HEAD", e);
         return ("function" == typeof t && ((r = t), (t = null)), t && n.query(t), r && n.end(r), n);
     }),
-    (v.options = (e, t, r) => {
-        let n = v("OPTIONS", e);
+    (g.options = (e, t, r) => {
+        let n = g("OPTIONS", e);
         return ("function" == typeof t && ((r = t), (t = null)), t && n.send(t), r && n.end(r), n);
     }),
-    (v.del = C),
-    (v.delete = C),
-    (v.patch = (e, t, r) => {
-        let n = v("PATCH", e);
+    (g.del = T),
+    (g.delete = T),
+    (g.patch = (e, t, r) => {
+        let n = g("PATCH", e);
         return ("function" == typeof t && ((r = t), (t = null)), t && n.send(t), r && n.end(r), n);
     }),
-    (v.post = (e, t, r) => {
-        let n = v("POST", e);
+    (g.post = (e, t, r) => {
+        let n = g("POST", e);
         return ("function" == typeof t && ((r = t), (t = null)), t && n.send(t), r && n.end(r), n);
     }),
-    (v.put = (e, t, r) => {
-        let n = v("PUT", e);
+    (g.put = (e, t, r) => {
+        let n = g("PUT", e);
         return ("function" == typeof t && ((r = t), (t = null)), t && n.send(t), r && n.end(r), n);
     }));

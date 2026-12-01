@@ -6,29 +6,29 @@
     t.MONTH_DICTIONARY =
     t.WEEKDAY_DICTIONARY =
         void 0),
-    (t.parseNumberPattern = i),
+    (t.parseNumberPattern = a),
     (t.parseYear = function (e) {
         if (/v/i.test(e)) return -parseInt(e.replace(/[^0-9]+/gi, ""));
         if (/n/i.test(e) || /z/i.test(e)) return parseInt(e.replace(/[^0-9]+/gi, ""));
         let t = parseInt(e);
-        return (0, a.findMostLikelyADYear)(t);
+        return (0, i.findMostLikelyADYear)(t);
     }),
     (t.parseDuration = function (e) {
         let r = {},
             n = e,
-            a = o.exec(n);
-        for (; a;)
+            i = s.exec(n);
+        for (; i;)
             ((function (e, r) {
-                let n = i(r[1]);
+                let n = a(r[1]);
                 e[t.TIME_UNIT_DICTIONARY[r[2].toLowerCase()]] = n;
-            })(r, a),
-                (n = n.substring(a[0].length)),
-                (a = o.exec(n)));
+            })(r, i),
+                (n = n.substring(i[0].length)),
+                (i = s.exec(n)));
         return r;
     }));
 let n = r(798401),
-    a = r(574253);
-function i(e) {
+    i = r(574253);
+function a(e) {
     let r = e.toLowerCase();
     if (void 0 !== t.V[r]) return t.V[r];
     if ("ein" === r || "einer" === r || "einem" === r || "einen" === r || "eine" === r) return 1;
@@ -153,6 +153,6 @@ function i(e) {
     (t.NUMBER_PATTERN = `(?:${(0, n.matchAnyPattern)(t.V)}|[0-9]+|[0-9]+\\.[0-9]+|halb?|halbe?|einigen?|wenigen?|mehreren?)`),
     (t.YEAR_PATTERN =
         "(?:[0-9]{1,4}(?:\\s*[vn]\\.?\\s*(?:C(?:hr)?|(?:u\\.?|d\\.?(?:\\s*g\\.?)?)?\\s*Z)\\.?|\\s*(?:u\\.?|d\\.?(?:\\s*g\\.)?)\\s*Z\\.?)?)"));
-let s = `(${t.NUMBER_PATTERN})\\s{0,5}(${(0, n.matchAnyPattern)(t.TIME_UNIT_DICTIONARY)})\\s{0,5}`,
-    o = RegExp(s, "i");
-t.TIME_UNITS_PATTERN = (0, n.repeatedTimeunitPattern)("", s);
+let o = `(${t.NUMBER_PATTERN})\\s{0,5}(${(0, n.matchAnyPattern)(t.TIME_UNIT_DICTIONARY)})\\s{0,5}`,
+    s = RegExp(o, "i");
+t.TIME_UNITS_PATTERN = (0, n.repeatedTimeunitPattern)("", o);

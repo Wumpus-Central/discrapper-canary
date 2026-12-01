@@ -23,13 +23,13 @@ r.d(
                 if ("entries" in e && "entries" in t) return n(e, t);
                 let r = e[Symbol.iterator](),
                     i = t[Symbol.iterator](),
-                    o = r.next(),
-                    a = i.next();
-                for (; !o.done && !a.done;) {
-                    if (!Object.is(o.value, a.value)) return !1;
-                    ((o = r.next()), (a = i.next()));
+                    a = r.next(),
+                    o = i.next();
+                for (; !a.done && !o.done;) {
+                    if (!Object.is(a.value, o.value)) return !1;
+                    ((a = r.next()), (o = i.next()));
                 }
-                return !!o.done && !!a.done;
+                return !!a.done && !!o.done;
             }
             return n({ entries: () => Object.entries(e) }, { entries: () => Object.entries(t) });
         },

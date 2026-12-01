@@ -1,95 +1,96 @@
 e.exports = (function () {
+    "use strict";
     var e = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f"];
     function t(e, t) {
         var r = e[0],
             n = e[1],
             i = e[2],
-            o = e[3];
-        ((r += (((n & i) | (~n & o)) + t[0] - 0x28955b88) | 0),
-            (o += ((((r = (((r << 7) | (r >>> 25)) + n) | 0) & n) | (~r & i)) + t[1] - 0x173848aa) | 0),
-            (i += ((((o = (((o << 12) | (o >>> 20)) + r) | 0) & r) | (~o & n)) + t[2] + 0x242070db) | 0),
-            (n += ((((i = (((i << 17) | (i >>> 15)) + o) | 0) & o) | (~i & r)) + t[3] - 0x3e423112) | 0),
-            (r += ((((n = (((n << 22) | (n >>> 10)) + i) | 0) & i) | (~n & o)) + t[4] - 0xa83f051) | 0),
-            (o += ((((r = (((r << 7) | (r >>> 25)) + n) | 0) & n) | (~r & i)) + t[5] + 0x4787c62a) | 0),
-            (i += ((((o = (((o << 12) | (o >>> 20)) + r) | 0) & r) | (~o & n)) + t[6] - 0x57cfb9ed) | 0),
-            (n += ((((i = (((i << 17) | (i >>> 15)) + o) | 0) & o) | (~i & r)) + t[7] - 0x2b96aff) | 0),
-            (r += ((((n = (((n << 22) | (n >>> 10)) + i) | 0) & i) | (~n & o)) + t[8] + 0x698098d8) | 0),
-            (o += ((((r = (((r << 7) | (r >>> 25)) + n) | 0) & n) | (~r & i)) + t[9] - 0x74bb0851) | 0),
-            (i += ((((o = (((o << 12) | (o >>> 20)) + r) | 0) & r) | (~o & n)) + t[10] - 42063) | 0),
-            (n += ((((i = (((i << 17) | (i >>> 15)) + o) | 0) & o) | (~i & r)) + t[11] - 0x76a32842) | 0),
-            (r += ((((n = (((n << 22) | (n >>> 10)) + i) | 0) & i) | (~n & o)) + t[12] + 0x6b901122) | 0),
-            (o += ((((r = (((r << 7) | (r >>> 25)) + n) | 0) & n) | (~r & i)) + t[13] - 0x2678e6d) | 0),
-            (i += ((((o = (((o << 12) | (o >>> 20)) + r) | 0) & r) | (~o & n)) + t[14] - 0x5986bc72) | 0),
-            (n += ((((i = (((i << 17) | (i >>> 15)) + o) | 0) & o) | (~i & r)) + t[15] + 0x49b40821) | 0),
-            (r += ((((n = (((n << 22) | (n >>> 10)) + i) | 0) & o) | (i & ~o)) + t[1] - 0x9e1da9e) | 0),
-            (o += ((((r = (((r << 5) | (r >>> 27)) + n) | 0) & i) | (n & ~i)) + t[6] - 0x3fbf4cc0) | 0),
-            (i += ((((o = (((o << 9) | (o >>> 23)) + r) | 0) & n) | (r & ~n)) + t[11] + 0x265e5a51) | 0),
-            (n += ((((i = (((i << 14) | (i >>> 18)) + o) | 0) & r) | (o & ~r)) + t[0] - 0x16493856) | 0),
-            (r += ((((n = (((n << 20) | (n >>> 12)) + i) | 0) & o) | (i & ~o)) + t[5] - 0x29d0efa3) | 0),
-            (o += ((((r = (((r << 5) | (r >>> 27)) + n) | 0) & i) | (n & ~i)) + t[10] + 0x2441453) | 0),
-            (i += ((((o = (((o << 9) | (o >>> 23)) + r) | 0) & n) | (r & ~n)) + t[15] - 0x275e197f) | 0),
-            (n += ((((i = (((i << 14) | (i >>> 18)) + o) | 0) & r) | (o & ~r)) + t[4] - 0x182c0438) | 0),
-            (r += ((((n = (((n << 20) | (n >>> 12)) + i) | 0) & o) | (i & ~o)) + t[9] + 0x21e1cde6) | 0),
-            (o += ((((r = (((r << 5) | (r >>> 27)) + n) | 0) & i) | (n & ~i)) + t[14] - 0x3cc8f82a) | 0),
-            (i += ((((o = (((o << 9) | (o >>> 23)) + r) | 0) & n) | (r & ~n)) + t[3] - 0xb2af279) | 0),
-            (n += ((((i = (((i << 14) | (i >>> 18)) + o) | 0) & r) | (o & ~r)) + t[8] + 0x455a14ed) | 0),
-            (r += ((((n = (((n << 20) | (n >>> 12)) + i) | 0) & o) | (i & ~o)) + t[13] - 0x561c16fb) | 0),
-            (o += ((((r = (((r << 5) | (r >>> 27)) + n) | 0) & i) | (n & ~i)) + t[2] - 0x3105c08) | 0),
-            (i += ((((o = (((o << 9) | (o >>> 23)) + r) | 0) & n) | (r & ~n)) + t[7] + 0x676f02d9) | 0),
-            (n += ((((i = (((i << 14) | (i >>> 18)) + o) | 0) & r) | (o & ~r)) + t[12] - 0x72d5b376) | 0),
-            (r += (((n = (((n << 20) | (n >>> 12)) + i) | 0) ^ i ^ o) + t[5] - 378558) | 0),
-            (o += (((r = (((r << 4) | (r >>> 28)) + n) | 0) ^ n ^ i) + t[8] - 0x788e097f) | 0),
-            (i += (((o = (((o << 11) | (o >>> 21)) + r) | 0) ^ r ^ n) + t[11] + 0x6d9d6122) | 0),
-            (n += (((i = (((i << 16) | (i >>> 16)) + o) | 0) ^ o ^ r) + t[14] - 0x21ac7f4) | 0),
-            (r += (((n = (((n << 23) | (n >>> 9)) + i) | 0) ^ i ^ o) + t[1] - 0x5b4115bc) | 0),
-            (o += (((r = (((r << 4) | (r >>> 28)) + n) | 0) ^ n ^ i) + t[4] + 0x4bdecfa9) | 0),
-            (i += (((o = (((o << 11) | (o >>> 21)) + r) | 0) ^ r ^ n) + t[7] - 0x944b4a0) | 0),
-            (n += (((i = (((i << 16) | (i >>> 16)) + o) | 0) ^ o ^ r) + t[10] - 0x41404390) | 0),
-            (r += (((n = (((n << 23) | (n >>> 9)) + i) | 0) ^ i ^ o) + t[13] + 0x289b7ec6) | 0),
-            (o += (((r = (((r << 4) | (r >>> 28)) + n) | 0) ^ n ^ i) + t[0] - 0x155ed806) | 0),
-            (i += (((o = (((o << 11) | (o >>> 21)) + r) | 0) ^ r ^ n) + t[3] - 0x2b10cf7b) | 0),
-            (n += (((i = (((i << 16) | (i >>> 16)) + o) | 0) ^ o ^ r) + t[6] + 0x4881d05) | 0),
-            (r += (((n = (((n << 23) | (n >>> 9)) + i) | 0) ^ i ^ o) + t[9] - 0x262b2fc7) | 0),
-            (o += (((r = (((r << 4) | (r >>> 28)) + n) | 0) ^ n ^ i) + t[12] - 0x1924661b) | 0),
-            (i += (((o = (((o << 11) | (o >>> 21)) + r) | 0) ^ r ^ n) + t[15] + 0x1fa27cf8) | 0),
-            (n += (((i = (((i << 16) | (i >>> 16)) + o) | 0) ^ o ^ r) + t[2] - 0x3b53a99b) | 0),
+            a = e[3];
+        ((r += (((n & i) | (~n & a)) + t[0] - 0x28955b88) | 0),
+            (a += ((((r = (((r << 7) | (r >>> 25)) + n) | 0) & n) | (~r & i)) + t[1] - 0x173848aa) | 0),
+            (i += ((((a = (((a << 12) | (a >>> 20)) + r) | 0) & r) | (~a & n)) + t[2] + 0x242070db) | 0),
+            (n += ((((i = (((i << 17) | (i >>> 15)) + a) | 0) & a) | (~i & r)) + t[3] - 0x3e423112) | 0),
+            (r += ((((n = (((n << 22) | (n >>> 10)) + i) | 0) & i) | (~n & a)) + t[4] - 0xa83f051) | 0),
+            (a += ((((r = (((r << 7) | (r >>> 25)) + n) | 0) & n) | (~r & i)) + t[5] + 0x4787c62a) | 0),
+            (i += ((((a = (((a << 12) | (a >>> 20)) + r) | 0) & r) | (~a & n)) + t[6] - 0x57cfb9ed) | 0),
+            (n += ((((i = (((i << 17) | (i >>> 15)) + a) | 0) & a) | (~i & r)) + t[7] - 0x2b96aff) | 0),
+            (r += ((((n = (((n << 22) | (n >>> 10)) + i) | 0) & i) | (~n & a)) + t[8] + 0x698098d8) | 0),
+            (a += ((((r = (((r << 7) | (r >>> 25)) + n) | 0) & n) | (~r & i)) + t[9] - 0x74bb0851) | 0),
+            (i += ((((a = (((a << 12) | (a >>> 20)) + r) | 0) & r) | (~a & n)) + t[10] - 42063) | 0),
+            (n += ((((i = (((i << 17) | (i >>> 15)) + a) | 0) & a) | (~i & r)) + t[11] - 0x76a32842) | 0),
+            (r += ((((n = (((n << 22) | (n >>> 10)) + i) | 0) & i) | (~n & a)) + t[12] + 0x6b901122) | 0),
+            (a += ((((r = (((r << 7) | (r >>> 25)) + n) | 0) & n) | (~r & i)) + t[13] - 0x2678e6d) | 0),
+            (i += ((((a = (((a << 12) | (a >>> 20)) + r) | 0) & r) | (~a & n)) + t[14] - 0x5986bc72) | 0),
+            (n += ((((i = (((i << 17) | (i >>> 15)) + a) | 0) & a) | (~i & r)) + t[15] + 0x49b40821) | 0),
+            (r += ((((n = (((n << 22) | (n >>> 10)) + i) | 0) & a) | (i & ~a)) + t[1] - 0x9e1da9e) | 0),
+            (a += ((((r = (((r << 5) | (r >>> 27)) + n) | 0) & i) | (n & ~i)) + t[6] - 0x3fbf4cc0) | 0),
+            (i += ((((a = (((a << 9) | (a >>> 23)) + r) | 0) & n) | (r & ~n)) + t[11] + 0x265e5a51) | 0),
+            (n += ((((i = (((i << 14) | (i >>> 18)) + a) | 0) & r) | (a & ~r)) + t[0] - 0x16493856) | 0),
+            (r += ((((n = (((n << 20) | (n >>> 12)) + i) | 0) & a) | (i & ~a)) + t[5] - 0x29d0efa3) | 0),
+            (a += ((((r = (((r << 5) | (r >>> 27)) + n) | 0) & i) | (n & ~i)) + t[10] + 0x2441453) | 0),
+            (i += ((((a = (((a << 9) | (a >>> 23)) + r) | 0) & n) | (r & ~n)) + t[15] - 0x275e197f) | 0),
+            (n += ((((i = (((i << 14) | (i >>> 18)) + a) | 0) & r) | (a & ~r)) + t[4] - 0x182c0438) | 0),
+            (r += ((((n = (((n << 20) | (n >>> 12)) + i) | 0) & a) | (i & ~a)) + t[9] + 0x21e1cde6) | 0),
+            (a += ((((r = (((r << 5) | (r >>> 27)) + n) | 0) & i) | (n & ~i)) + t[14] - 0x3cc8f82a) | 0),
+            (i += ((((a = (((a << 9) | (a >>> 23)) + r) | 0) & n) | (r & ~n)) + t[3] - 0xb2af279) | 0),
+            (n += ((((i = (((i << 14) | (i >>> 18)) + a) | 0) & r) | (a & ~r)) + t[8] + 0x455a14ed) | 0),
+            (r += ((((n = (((n << 20) | (n >>> 12)) + i) | 0) & a) | (i & ~a)) + t[13] - 0x561c16fb) | 0),
+            (a += ((((r = (((r << 5) | (r >>> 27)) + n) | 0) & i) | (n & ~i)) + t[2] - 0x3105c08) | 0),
+            (i += ((((a = (((a << 9) | (a >>> 23)) + r) | 0) & n) | (r & ~n)) + t[7] + 0x676f02d9) | 0),
+            (n += ((((i = (((i << 14) | (i >>> 18)) + a) | 0) & r) | (a & ~r)) + t[12] - 0x72d5b376) | 0),
+            (r += (((n = (((n << 20) | (n >>> 12)) + i) | 0) ^ i ^ a) + t[5] - 378558) | 0),
+            (a += (((r = (((r << 4) | (r >>> 28)) + n) | 0) ^ n ^ i) + t[8] - 0x788e097f) | 0),
+            (i += (((a = (((a << 11) | (a >>> 21)) + r) | 0) ^ r ^ n) + t[11] + 0x6d9d6122) | 0),
+            (n += (((i = (((i << 16) | (i >>> 16)) + a) | 0) ^ a ^ r) + t[14] - 0x21ac7f4) | 0),
+            (r += (((n = (((n << 23) | (n >>> 9)) + i) | 0) ^ i ^ a) + t[1] - 0x5b4115bc) | 0),
+            (a += (((r = (((r << 4) | (r >>> 28)) + n) | 0) ^ n ^ i) + t[4] + 0x4bdecfa9) | 0),
+            (i += (((a = (((a << 11) | (a >>> 21)) + r) | 0) ^ r ^ n) + t[7] - 0x944b4a0) | 0),
+            (n += (((i = (((i << 16) | (i >>> 16)) + a) | 0) ^ a ^ r) + t[10] - 0x41404390) | 0),
+            (r += (((n = (((n << 23) | (n >>> 9)) + i) | 0) ^ i ^ a) + t[13] + 0x289b7ec6) | 0),
+            (a += (((r = (((r << 4) | (r >>> 28)) + n) | 0) ^ n ^ i) + t[0] - 0x155ed806) | 0),
+            (i += (((a = (((a << 11) | (a >>> 21)) + r) | 0) ^ r ^ n) + t[3] - 0x2b10cf7b) | 0),
+            (n += (((i = (((i << 16) | (i >>> 16)) + a) | 0) ^ a ^ r) + t[6] + 0x4881d05) | 0),
+            (r += (((n = (((n << 23) | (n >>> 9)) + i) | 0) ^ i ^ a) + t[9] - 0x262b2fc7) | 0),
+            (a += (((r = (((r << 4) | (r >>> 28)) + n) | 0) ^ n ^ i) + t[12] - 0x1924661b) | 0),
+            (i += (((a = (((a << 11) | (a >>> 21)) + r) | 0) ^ r ^ n) + t[15] + 0x1fa27cf8) | 0),
+            (n += (((i = (((i << 16) | (i >>> 16)) + a) | 0) ^ a ^ r) + t[2] - 0x3b53a99b) | 0),
             (n = (((n << 23) | (n >>> 9)) + i) | 0),
-            (r += ((i ^ (n | ~o)) + t[0] - 0xbd6ddbc) | 0),
+            (r += ((i ^ (n | ~a)) + t[0] - 0xbd6ddbc) | 0),
             (r = (((r << 6) | (r >>> 26)) + n) | 0),
-            (o += ((n ^ (r | ~i)) + t[7] + 0x432aff97) | 0),
-            (o = (((o << 10) | (o >>> 22)) + r) | 0),
-            (i += ((r ^ (o | ~n)) + t[14] - 0x546bdc59) | 0),
-            (i = (((i << 15) | (i >>> 17)) + o) | 0),
-            (n += ((o ^ (i | ~r)) + t[5] - 0x36c5fc7) | 0),
+            (a += ((n ^ (r | ~i)) + t[7] + 0x432aff97) | 0),
+            (a = (((a << 10) | (a >>> 22)) + r) | 0),
+            (i += ((r ^ (a | ~n)) + t[14] - 0x546bdc59) | 0),
+            (i = (((i << 15) | (i >>> 17)) + a) | 0),
+            (n += ((a ^ (i | ~r)) + t[5] - 0x36c5fc7) | 0),
             (n = (((n << 21) | (n >>> 11)) + i) | 0),
-            (r += ((i ^ (n | ~o)) + t[12] + 0x655b59c3) | 0),
+            (r += ((i ^ (n | ~a)) + t[12] + 0x655b59c3) | 0),
             (r = (((r << 6) | (r >>> 26)) + n) | 0),
-            (o += ((n ^ (r | ~i)) + t[3] - 0x70f3336e) | 0),
-            (o = (((o << 10) | (o >>> 22)) + r) | 0),
-            (i += ((r ^ (o | ~n)) + t[10] - 1051523) | 0),
-            (i = (((i << 15) | (i >>> 17)) + o) | 0),
-            (n += ((o ^ (i | ~r)) + t[1] - 0x7a7ba22f) | 0),
+            (a += ((n ^ (r | ~i)) + t[3] - 0x70f3336e) | 0),
+            (a = (((a << 10) | (a >>> 22)) + r) | 0),
+            (i += ((r ^ (a | ~n)) + t[10] - 1051523) | 0),
+            (i = (((i << 15) | (i >>> 17)) + a) | 0),
+            (n += ((a ^ (i | ~r)) + t[1] - 0x7a7ba22f) | 0),
             (n = (((n << 21) | (n >>> 11)) + i) | 0),
-            (r += ((i ^ (n | ~o)) + t[8] + 0x6fa87e4f) | 0),
+            (r += ((i ^ (n | ~a)) + t[8] + 0x6fa87e4f) | 0),
             (r = (((r << 6) | (r >>> 26)) + n) | 0),
-            (o += ((n ^ (r | ~i)) + t[15] - 0x1d31920) | 0),
-            (o = (((o << 10) | (o >>> 22)) + r) | 0),
-            (i += ((r ^ (o | ~n)) + t[6] - 0x5cfebcec) | 0),
-            (i = (((i << 15) | (i >>> 17)) + o) | 0),
-            (n += ((o ^ (i | ~r)) + t[13] + 0x4e0811a1) | 0),
+            (a += ((n ^ (r | ~i)) + t[15] - 0x1d31920) | 0),
+            (a = (((a << 10) | (a >>> 22)) + r) | 0),
+            (i += ((r ^ (a | ~n)) + t[6] - 0x5cfebcec) | 0),
+            (i = (((i << 15) | (i >>> 17)) + a) | 0),
+            (n += ((a ^ (i | ~r)) + t[13] + 0x4e0811a1) | 0),
             (n = (((n << 21) | (n >>> 11)) + i) | 0),
-            (r += ((i ^ (n | ~o)) + t[4] - 0x8ac817e) | 0),
+            (r += ((i ^ (n | ~a)) + t[4] - 0x8ac817e) | 0),
             (r = (((r << 6) | (r >>> 26)) + n) | 0),
-            (o += ((n ^ (r | ~i)) + t[11] - 0x42c50dcb) | 0),
-            (o = (((o << 10) | (o >>> 22)) + r) | 0),
-            (i += ((r ^ (o | ~n)) + t[2] + 0x2ad7d2bb) | 0),
-            (i = (((i << 15) | (i >>> 17)) + o) | 0),
-            (n += ((o ^ (i | ~r)) + t[9] - 0x14792c6f) | 0),
+            (a += ((n ^ (r | ~i)) + t[11] - 0x42c50dcb) | 0),
+            (a = (((a << 10) | (a >>> 22)) + r) | 0),
+            (i += ((r ^ (a | ~n)) + t[2] + 0x2ad7d2bb) | 0),
+            (i = (((i << 15) | (i >>> 17)) + a) | 0),
+            (n += ((a ^ (i | ~r)) + t[9] - 0x14792c6f) | 0),
             (n = (((n << 21) | (n >>> 11)) + i) | 0),
             (e[0] = (r + e[0]) | 0),
             (e[1] = (n + e[1]) | 0),
             (e[2] = (i + e[2]) | 0),
-            (e[3] = (o + e[3]) | 0));
+            (e[3] = (a + e[3]) | 0));
     }
     function r(e) {
         var t,
@@ -111,30 +112,30 @@ e.exports = (function () {
     function i(e) {
         var n,
             i,
-            o,
             a,
+            o,
             s,
             l,
             u = e.length,
             c = [0x67452301, -0x10325477, -0x67452302, 0x10325476];
         for (n = 64; n <= u; n += 64) t(c, r(e.substring(n - 64, n)));
         for (
-            i = (e = e.substring(n - 64)).length, o = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], n = 0;
+            i = (e = e.substring(n - 64)).length, a = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], n = 0;
             n < i;
             n += 1
         )
-            o[n >> 2] |= e.charCodeAt(n) << ((n % 4) << 3);
-        if (((o[n >> 2] |= 128 << ((n % 4) << 3)), n > 55)) for (t(c, o), n = 0; n < 16; n += 1) o[n] = 0;
+            a[n >> 2] |= e.charCodeAt(n) << ((n % 4) << 3);
+        if (((a[n >> 2] |= 128 << ((n % 4) << 3)), n > 55)) for (t(c, a), n = 0; n < 16; n += 1) a[n] = 0;
         return (
-            (s = parseInt((a = (a = 8 * u).toString(16).match(/(.*?)(.{0,8})$/))[2], 16)),
-            (l = parseInt(a[1], 16) || 0),
-            (o[14] = s),
-            (o[15] = l),
-            t(c, o),
+            (s = parseInt((o = (o = 8 * u).toString(16).match(/(.*?)(.{0,8})$/))[2], 16)),
+            (l = parseInt(o[1], 16) || 0),
+            (a[14] = s),
+            (a[15] = l),
+            t(c, a),
             c
         );
     }
-    function o(t) {
+    function a(t) {
         var r;
         for (r = 0; r < t.length; r += 1)
             t[r] = (function (t) {
@@ -145,7 +146,7 @@ e.exports = (function () {
             })(t[r]);
         return t.join("");
     }
-    function a(e) {
+    function o(e) {
         return (/[\u0080-\uFFFF]/.test(e) && (e = unescape(encodeURIComponent(e))), e);
     }
     function s(e) {
@@ -159,7 +160,7 @@ e.exports = (function () {
         this.reset();
     }
     return (
-        o(i("hello")),
+        a(i("hello")),
         "u" > typeof ArrayBuffer &&
             !ArrayBuffer.prototype.slice &&
             (function () {
@@ -169,21 +170,21 @@ e.exports = (function () {
                 ArrayBuffer.prototype.slice = function (t, r) {
                     var n,
                         i,
-                        o,
                         a,
+                        o,
                         s = this.byteLength,
                         l = e(t, s),
                         u = s;
                     return (void 0 !== r && (u = e(r, s)), l > u)
                         ? new ArrayBuffer(0)
-                        : ((o = new Uint8Array((i = new ArrayBuffer((n = u - l))))),
-                          (a = new Uint8Array(this, l, n)),
-                          o.set(a),
+                        : ((a = new Uint8Array((i = new ArrayBuffer((n = u - l))))),
+                          (o = new Uint8Array(this, l, n)),
+                          a.set(o),
                           i);
                 };
             })(),
         (l.prototype.append = function (e) {
-            return (this.appendBinary(a(e)), this);
+            return (this.appendBinary(o(e)), this);
         }),
         (l.prototype.appendBinary = function (e) {
             ((this._buff += e), (this._length += e.length));
@@ -197,9 +198,9 @@ e.exports = (function () {
                 r,
                 n = this._buff,
                 i = n.length,
-                a = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-            for (t = 0; t < i; t += 1) a[t >> 2] |= n.charCodeAt(t) << ((t % 4) << 3);
-            return (this._finish(a, i), (r = o(this._hash)), e && (r = s(r)), this.reset(), r);
+                o = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+            for (t = 0; t < i; t += 1) o[t >> 2] |= n.charCodeAt(t) << ((t % 4) << 3);
+            return (this._finish(o, i), (r = a(this._hash)), e && (r = s(r)), this.reset(), r);
         }),
         (l.prototype.reset = function () {
             return (
@@ -221,20 +222,20 @@ e.exports = (function () {
         (l.prototype._finish = function (e, r) {
             var n,
                 i,
-                o,
-                a = r;
-            if (((e[a >> 2] |= 128 << ((a % 4) << 3)), a > 55)) for (t(this._hash, e), a = 0; a < 16; a += 1) e[a] = 0;
+                a,
+                o = r;
+            if (((e[o >> 2] |= 128 << ((o % 4) << 3)), o > 55)) for (t(this._hash, e), o = 0; o < 16; o += 1) e[o] = 0;
             ((i = parseInt((n = (n = 8 * this._length).toString(16).match(/(.*?)(.{0,8})$/))[2], 16)),
-                (o = parseInt(n[1], 16) || 0),
+                (a = parseInt(n[1], 16) || 0),
                 (e[14] = i),
-                (e[15] = o),
+                (e[15] = a),
                 t(this._hash, e));
         }),
         (l.hash = function (e, t) {
-            return l.hashBinary(a(e), t);
+            return l.hashBinary(o(e), t);
         }),
         (l.hashBinary = function (e, t) {
-            var r = o(i(e));
+            var r = a(i(e));
             return t ? s(r) : r;
         }),
         (l.ArrayBuffer = function () {
@@ -243,24 +244,24 @@ e.exports = (function () {
         (l.ArrayBuffer.prototype.append = function (e) {
             var r,
                 i,
-                o,
-                a =
+                a,
+                o =
                     ((r = this._buff.buffer),
                     (i = new Uint8Array(r.byteLength + e.byteLength)).set(new Uint8Array(r)),
                     i.set(new Uint8Array(e), r.byteLength),
                     i),
-                s = a.length;
-            for (this._length += e.byteLength, o = 64; o <= s; o += 64) t(this._hash, n(a.subarray(o - 64, o)));
-            return ((this._buff = new Uint8Array(o - 64 < s ? a.buffer.slice(o - 64) : 0)), this);
+                s = o.length;
+            for (this._length += e.byteLength, a = 64; a <= s; a += 64) t(this._hash, n(o.subarray(a - 64, a)));
+            return ((this._buff = new Uint8Array(a - 64 < s ? o.buffer.slice(a - 64) : 0)), this);
         }),
         (l.ArrayBuffer.prototype.end = function (e) {
             var t,
                 r,
                 n = this._buff,
                 i = n.length,
-                a = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-            for (t = 0; t < i; t += 1) a[t >> 2] |= n[t] << ((t % 4) << 3);
-            return (this._finish(a, i), (r = o(this._hash)), e && (r = s(r)), this.reset(), r);
+                o = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+            for (t = 0; t < i; t += 1) o[t >> 2] |= n[t] << ((t % 4) << 3);
+            return (this._finish(o, i), (r = a(this._hash)), e && (r = s(r)), this.reset(), r);
         }),
         (l.ArrayBuffer.prototype.reset = function () {
             return (
@@ -281,9 +282,9 @@ e.exports = (function () {
                     var r,
                         n = e.length,
                         i = new ArrayBuffer(n),
-                        o = new Uint8Array(i);
-                    for (r = 0; r < n; r += 1) o[r] = e.charCodeAt(r);
-                    return t ? o : i;
+                        a = new Uint8Array(i);
+                    for (r = 0; r < n; r += 1) a[r] = e.charCodeAt(r);
+                    return t ? a : i;
                 })(e.buff, !0)),
                 l.prototype.setState.call(this, e)
             );
@@ -291,12 +292,12 @@ e.exports = (function () {
         (l.ArrayBuffer.prototype.destroy = l.prototype.destroy),
         (l.ArrayBuffer.prototype._finish = l.prototype._finish),
         (l.ArrayBuffer.hash = function (e, r) {
-            var i = o(
+            var i = a(
                 (function (e) {
                     var r,
                         i,
-                        o,
                         a,
+                        o,
                         s,
                         l,
                         u = e.length,
@@ -304,19 +305,19 @@ e.exports = (function () {
                     for (r = 64; r <= u; r += 64) t(c, n(e.subarray(r - 64, r)));
                     for (
                         i = (e = r - 64 < u ? e.subarray(r - 64) : new Uint8Array(0)).length,
-                            o = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                            a = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
                             r = 0;
                         r < i;
                         r += 1
                     )
-                        o[r >> 2] |= e[r] << ((r % 4) << 3);
-                    if (((o[r >> 2] |= 128 << ((r % 4) << 3)), r > 55)) for (t(c, o), r = 0; r < 16; r += 1) o[r] = 0;
+                        a[r >> 2] |= e[r] << ((r % 4) << 3);
+                    if (((a[r >> 2] |= 128 << ((r % 4) << 3)), r > 55)) for (t(c, a), r = 0; r < 16; r += 1) a[r] = 0;
                     return (
-                        (s = parseInt((a = (a = 8 * u).toString(16).match(/(.*?)(.{0,8})$/))[2], 16)),
-                        (l = parseInt(a[1], 16) || 0),
-                        (o[14] = s),
-                        (o[15] = l),
-                        t(c, o),
+                        (s = parseInt((o = (o = 8 * u).toString(16).match(/(.*?)(.{0,8})$/))[2], 16)),
+                        (l = parseInt(o[1], 16) || 0),
+                        (a[14] = s),
+                        (a[15] = l),
+                        t(c, a),
                         c
                     );
                 })(new Uint8Array(e)),

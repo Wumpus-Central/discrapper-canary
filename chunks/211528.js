@@ -67,7 +67,7 @@ let g = { type: "tabs" },
                 () => ({ billingDetails: { ...(null != y && { email: y }), ...(null != S && { name: S }) } }),
                 [y, S],
             ),
-            x = i.useMemo(
+            I = i.useMemo(
                 () => ({
                     id: "stripe-payment-element",
                     options: { layout: a, wallets: N, defaultValues: k, paymentMethodOrder: t, ...h },
@@ -76,7 +76,7 @@ let g = { type: "tabs" },
                 }),
                 [a, N, k, h, A, T, t],
             );
-        return (0, l.jsx)(o.PaymentElement, { ...x });
+        return (0, l.jsx)(o.PaymentElement, { ...I });
     });
 function y(e) {
     let { children: t } = e,

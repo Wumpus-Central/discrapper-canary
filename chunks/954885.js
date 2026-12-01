@@ -1,46 +1,46 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 let n = r(167385),
-    a = r(801092),
-    i = RegExp(
+    i = r(801092),
+    a = RegExp(
         "(?<prefix>\u4E0A|\u4E0B|\u8FD9)(?:\u4E2A)?(?:\u661F\u671F|\u793C\u62DC|\u5468)(?<weekday>" +
-            Object.keys(a.WEEKDAY_OFFSET).join("|") +
+            Object.keys(i.WEEKDAY_OFFSET).join("|") +
             ")",
     );
-class s extends n.AbstractParserWithWordBoundaryChecking {
+class o extends n.AbstractParserWithWordBoundaryChecking {
     innerPattern() {
-        return i;
+        return a;
     }
     innerExtract(e, t) {
         let r = e.createParsingResult(t.index, t[0]),
             n = t.groups.weekday,
-            i = a.WEEKDAY_OFFSET[n];
-        if (void 0 === i) return null;
-        let s = null,
-            o = t.groups.prefix;
-        "\u4E0A" == o ? (s = "last") : "\u4E0B" == o ? (s = "next") : "\u8FD9" == o && (s = "this");
-        let u = new Date(e.refDate.getTime()),
-            l = !1,
-            d = u.getDay();
-        if ("last" == s || "past" == s) (u.setDate(u.getDate() + (i - 7 - d)), (l = !0));
-        else if ("next" == s) (u.setDate(u.getDate() + (i + 7 - d)), (l = !0));
-        else if ("this" == s) u.setDate(u.getDate() + (i - d));
+            a = i.WEEKDAY_OFFSET[n];
+        if (void 0 === a) return null;
+        let o = null,
+            s = t.groups.prefix;
+        "\u4E0A" == s ? (o = "last") : "\u4E0B" == s ? (o = "next") : "\u8FD9" == s && (o = "this");
+        let l = new Date(e.refDate.getTime()),
+            u = !1,
+            c = l.getDay();
+        if ("last" == o || "past" == o) (l.setDate(l.getDate() + (a - 7 - c)), (u = !0));
+        else if ("next" == o) (l.setDate(l.getDate() + (a + 7 - c)), (u = !0));
+        else if ("this" == o) l.setDate(l.getDate() + (a - c));
         else {
-            let e = i - d;
+            let e = a - c;
             (Math.abs(e - 7) < Math.abs(e) && (e -= 7),
                 Math.abs(e + 7) < Math.abs(e) && (e += 7),
-                u.setDate(u.getDate() + e));
+                l.setDate(l.getDate() + e));
         }
         return (
-            r.start.assign("weekday", i),
-            l
-                ? (r.start.assign("day", u.getDate()),
-                  r.start.assign("month", u.getMonth() + 1),
-                  r.start.assign("year", u.getFullYear()))
-                : (r.start.imply("day", u.getDate()),
-                  r.start.imply("month", u.getMonth() + 1),
-                  r.start.imply("year", u.getFullYear())),
+            r.start.assign("weekday", a),
+            u
+                ? (r.start.assign("day", l.getDate()),
+                  r.start.assign("month", l.getMonth() + 1),
+                  r.start.assign("year", l.getFullYear()))
+                : (r.start.imply("day", l.getDate()),
+                  r.start.imply("month", l.getMonth() + 1),
+                  r.start.imply("year", l.getFullYear())),
             r
         );
     }
 }
-t.default = s;
+t.default = o;
