@@ -22,6 +22,7 @@ n.d(
                 renderPopout: function (e) {
                     let { closePopout: r } = e;
                     return (0, i.jsx)(u.l, {
+                        returnRef: g,
                         children: (0, i.jsx)(c.CalendarPicker, {
                             minDate: f,
                             maxDate: h,
@@ -30,7 +31,6 @@ n.d(
                                 (n(e), r());
                             },
                             calendarClassName: E.a,
-                            onClickOutside: r,
                             autoFocus: !0,
                         }),
                     });

@@ -1,7 +1,7 @@
 n.d(t, { z: () => s });
 var i = n(192308),
     r = n(73153),
-    a = n(946974);
+    a = n(724593);
 let s = {
     binds: ["mod+/", "mod+shift+/"],
     comboKeysBindGlobal: !0,

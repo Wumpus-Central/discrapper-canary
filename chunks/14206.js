@@ -15,7 +15,7 @@ n.d(
             fr: () => n.e(791614).then(n.t.bind(n, 847053, 19)),
             hr: () => n.e(827288).then(n.t.bind(n, 371339, 19)),
             hu: () => n.e(138993).then(n.t.bind(n, 479688, 19)),
-            it: () => n.e(573515).then(n.t.bind(n, 56390, 19)),
+            it: () => n.e(573515).then(n.t.bind(n, 834009, 19)),
             ja: () => n.e(893067).then(n.t.bind(n, 657350, 19)),
             ko: () => n.e(154732).then(n.t.bind(n, 406183, 19)),
             lt: () => n.e(535182).then(n.t.bind(n, 994589, 19)),

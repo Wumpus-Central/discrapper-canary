@@ -1,7 +1,13 @@
-s.d(
-    c,
-    {},
-    {
-        A: "https://cdn.discordapp.com/assets/content/d97070662449989da5c48338d6e7002cfcd25d966ded2e0e21889c2b3a655e38.png",
-    },
-);
+var n =
+    (this && this.__importDefault) ||
+    function (e) {
+        return e && e.__esModule ? e : { default: e };
+    };
+Object.defineProperty(t, "__esModule", { value: !0 });
+let i = n(r(67326));
+class a extends i.default {
+    patternBetween() {
+        return /^\s*(\u0456 \u0434\u043e|\u0456 \u043f\u043e|\u0434\u043e|\u043f\u043e|-)\s*$/i;
+    }
+}
+t.default = a;

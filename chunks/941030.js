@@ -67,13 +67,14 @@ function C(e) {
             preserveFocusPosition: !1,
             useVirtualFocus: -1 === a,
         }),
-        z = r.useRef(C);
+        z = r.useRef(C),
+        X = r.useRef(H);
     (r.useLayoutEffect(() => {
-        z.current = C;
-    }, [C]),
+        ((z.current = C), (X.current = H));
+    }, [C, H]),
         r.useEffect(() => {
-            requestAnimationFrame(() => {
-                if (null != b) {
+            let e = requestAnimationFrame(() => {
+                if (null != b && b < X.current.length) {
                     let [e, t] = (function (e, t) {
                         let n = 0;
                         for (let i = 0; i < e.length; i++) {
@@ -86,16 +87,17 @@ function C(e) {
                     V.current?.scrollToIndex({ section: e, row: t });
                 }
             });
-        }, [B, b]));
-    let { activeIndex: X, handleKeyDown: q } = R(k, H);
+            return () => cancelAnimationFrame(e);
+        }, [B, b, H.length]));
+    let { activeIndex: q, handleKeyDown: Q } = R(k, H);
     r.useEffect(() => {
-        if (null != X && k && -1 !== a) {
-            let e = (0, o.t$)(B, I(B, X)),
+        if (null != q && k && -1 !== a) {
+            let e = (0, o.t$)(B, I(B, q)),
                 t = document.querySelector((0, o.Mz)(e));
             t?.focus();
         }
-    }, [X, H, k, B, a]);
-    let Q = r.useCallback(
+    }, [q, H, k, B, a]);
+    let J = r.useCallback(
             (e, t) =>
                 N(
                     H[
@@ -110,7 +112,7 @@ function C(e) {
                     : g,
             [H, C],
         ),
-        J = r.useCallback(
+        Z = r.useCallback(
             (e) => {
                 let t;
                 if (!0 === c && 1 === K.length && K.includes(e)) return;
@@ -126,7 +128,7 @@ function C(e) {
             },
             [c, K, D, Y, _],
         ),
-        Z = r.useCallback((e, t) => {
+        ee = r.useCallback((e, t) => {
             let { label: n, description: r } = e,
                 a = N(e);
             return (0, i.jsxs)("div", {
@@ -173,7 +175,7 @@ function C(e) {
             },
             role: void 0,
             tabIndex: a,
-            rowHeight: Q,
+            rowHeight: J,
             sections: e ? C.map((e) => e.count) : [H.length],
             sectionHeight: 26 * !!e,
             renderSection: e
@@ -214,9 +216,9 @@ function C(e) {
                         disabled: u || n.disabled,
                         focused: t === b,
                         onClick: () => {
-                            u || n.disabled || J(n);
+                            u || n.disabled || Z(n);
                         },
-                        children: P?.(n, s) ?? Z(n, s),
+                        children: P?.(n, s) ?? ee(n, s),
                     },
                     n.index,
                 );
@@ -235,7 +237,7 @@ function C(e) {
                     "aria-busy": w,
                     ref: n,
                     onKeyDown: (e) => {
-                        (r?.(e), q(e));
+                        (r?.(e), Q(e));
                     },
                     ...l,
                     role: "listbox",

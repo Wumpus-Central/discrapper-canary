@@ -64,4 +64,30 @@
     width: auto
 }
 
-/*# sourceMappingURL=8467eb61399ac9b6.css.map*/
+.fields_KdDn73 {
+    display: flex;
+    flex-direction: column
+}
+
+.dateTime_KdDn73,
+.fields_KdDn73 {
+    gap: var(--space-16)
+}
+
+.dateTime_KdDn73 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: var(--space-8)
+}
+
+@media (max-width:480px) {
+    .dateTime_KdDn73 {
+        grid-template-columns: 1fr
+    }
+}
+
+.notice_KdDn73 {
+    padding: var(--space-8) var(--space-16)
+}
+
+/*# sourceMappingURL=75e2c59e11879313.css.map*/

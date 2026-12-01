@@ -42,8 +42,9 @@ let N = r.createContext({
 });
 var C = n(601973),
     O = n(483084),
-    R = n(715022),
-    L = n(358983),
+    R = n(715022);
+n(650583);
+var L = n(358983),
     y = n(470791);
 let D = { keys: ["label"] };
 function b(e) {
@@ -186,170 +187,178 @@ function P(e) {
             name: d,
             form: c,
             showChevronButton: _ = !1,
-            onQueryChange: A,
-            onFocus: f,
-            onBlur: T,
-            onKeyDown: N,
-            wrapTags: O,
-            ref: D,
+            selectOnBlur: A = !1,
+            onQueryChange: f,
+            onFocus: T,
+            onBlur: N,
+            onKeyDown: O,
+            wrapTags: D,
+            ref: b,
         } = e,
-        b = r.useRef(null),
         v = r.useRef(null),
         P = r.useRef(null),
-        M = r.useContext(E._),
-        { i18n: U } = r.useContext(h.VO),
+        M = r.useRef(null),
+        U = r.useContext(E._),
+        { i18n: w } = r.useContext(h.VO),
         {
-            activeDescendantIndex: w,
-            setActiveDescendantIndex: G,
-            selectionMode: x,
-            disabled: k,
-            readOnly: F,
-            loading: B,
-            clearable: V,
-            required: H,
-            listBoxId: j,
-            inputFieldRef: W,
-            shouldFocusWrap: Y,
-            isInert: K,
-            isCollapsible: $,
-            hasValue: z,
-            handleSelectionChange: X,
-            onSelectionChange: q,
-            isOpen: Q,
-            setIsOpen: J,
-            options: Z,
-            selectedOptions: ee,
-            filteredOptions: et,
-            query: en,
-            setQuery: ei,
-            isEditing: er,
-            setIsEditing: ea,
+            activeDescendantIndex: G,
+            setActiveDescendantIndex: x,
+            selectionMode: k,
+            disabled: F,
+            readOnly: B,
+            loading: V,
+            clearable: H,
+            required: j,
+            listBoxId: W,
+            inputFieldRef: Y,
+            shouldFocusWrap: K,
+            isInert: $,
+            isCollapsible: z,
+            hasValue: X,
+            handleSelectionChange: q,
+            onSelectionChange: Q,
+            isOpen: J,
+            setIsOpen: Z,
+            options: ee,
+            selectedOptions: et,
+            filteredOptions: en,
+            query: ei,
+            setQuery: er,
+            isEditing: ea,
+            setIsEditing: es,
         } = S(),
-        es = "multiple" === x && z,
-        el = es && !0 !== l,
-        eo = null != w ? (0, R.ZN)(j, w) : void 0,
-        ed = r.useCallback(() => {
-            K || J?.((e) => (e || v.current?.focus(), !e));
-        }, [K, J]),
+        el = "multiple" === k && X,
+        eo = el && !0 !== l,
+        ed = null != G ? (0, R.ZN)(W, G) : void 0,
         ec = r.useCallback(() => {
-            !0 === V && ("multiple" === x ? q([]) : q(null), ei(""), v.current?.focus());
-        }, [q, x, V, ei]),
-        eu = r.useCallback(
+            $ || Z?.((e) => (e || P.current?.focus(), !e));
+        }, [$, Z]),
+        eu = r.useCallback(() => {
+            !0 === H && ("multiple" === k ? Q([]) : Q(null), er(""), P.current?.focus());
+        }, [Q, k, H, er]),
+        e_ = r.useCallback(
             (e) => {
-                (ea(!0), f?.(e), v.current?.setSelectionRange(en?.length ?? 0, en?.length ?? 0));
+                (es(!0), T?.(e), P.current?.setSelectionRange(ei?.length ?? 0, ei?.length ?? 0));
             },
-            [f, ea, en],
+            [T, es, ei],
         ),
-        e_ = r.useCallback(() => {
-            K || J?.(!0);
-        }, [J, K]),
-        eE = r.useCallback(
+        eE = r.useCallback(() => {
+            $ || Z?.(!0);
+        }, [Z, $]),
+        eA = r.useCallback(
             (e) => {
-                e.relatedTarget?.closest(`[data-list-id="${j}"]`) == null && (ea(!1), J?.(!1), T?.(e));
-            },
-            [T, J, j, ea],
-        );
-    r.useEffect(() => {
-        es &&
-            !O &&
-            (P.current = setTimeout(() => {
-                v.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            }, 10));
-    }, [ee, es, O]);
-    let eA = r.useCallback(() => {
-            K || (J?.(!0), v.current?.focus());
-        }, [J, K]),
-        ef = r.useCallback(() => {
-            v.current?.select();
-        }, []),
-        eh = r.useCallback(
-            (e) => {
-                if (K) return;
-                let t = Array.from(e)[0];
-                X(ee.filter((e) => e.id !== t));
-            },
-            [X, ee, K],
-        ),
-        eI = r.useCallback(
-            (e) => {
-                let t = et.length,
-                    n = 1;
-                switch ((N?.(e), e.key)) {
-                    case "ArrowDown":
-                    case "PageDown":
-                        if (
-                            ((n = "PageDown" === e.key ? 10 : 1),
-                            0 === t || (e.preventDefault(), J?.(!0), e.altKey || !Q))
-                        )
-                            return;
-                        G((e) => {
-                            if (null === e) return 0;
-                            let i = e + n;
-                            return i >= t && Y ? 0 : Math.min(i, t - 1);
-                        });
-                        break;
-                    case "ArrowUp":
-                    case "PageUp":
-                        if (((n = "PageUp" === e.key ? 10 : 1), 0 === t)) return;
-                        (e.preventDefault(),
-                            G((e) => {
-                                if (null === e) return 0;
-                                let i = e - n;
-                                return i < 0 && Y ? t - 1 : Math.max(i, 0);
-                            }),
-                            J?.(!0));
-                        break;
-                    case "Enter":
-                        if ((e.preventDefault(), e.stopPropagation(), !Q)) {
-                            if (0 === t) return;
-                            J?.(!0);
-                            return;
-                        }
-                        if (null == w || t - 1 < w) return;
-                        let i = et[w];
-                        if (null == i || !0 === i.disabled) return;
-                        if (H && 1 === ee.length && ee.includes(i)) return void X(ee);
-                        X("single" === x ? [i] : (0, R.qH)(x, ee, i));
-                        break;
-                    case "Backspace":
-                        "multiple" === x &&
-                            "" === en &&
-                            ee.length > 0 &&
-                            null != b.current &&
-                            (e.preventDefault(), e.stopPropagation(), b.current.lastChild?.focus());
-                        break;
-                    case "Escape":
-                        z && V && (e.preventDefault(), e.stopPropagation(), ec());
-                        break;
-                    case "Home":
-                        if ((e.preventDefault(), 0 === t)) return;
-                        G(0);
-                        break;
-                    case "End":
-                        if ((e.preventDefault(), 0 === t)) return;
-                        G(t - 1);
+                if (e.relatedTarget?.closest(`[data-list-id="${W}"]`) == null) {
+                    if (A && "single" === k && J && "" !== ei && null != G) {
+                        let e = en[G];
+                        null != e && !0 !== e.disabled && q([e]);
+                    }
+                    (es(!1), Z?.(!1), N?.(e));
                 }
             },
-            [x, H, V, z, Y, Q, N, ec, X, ee, en, J, et, w, G],
+            [N, Z, W, es, A, k, J, ei, G, en, q],
+        );
+    r.useEffect(() => {
+        el &&
+            !D &&
+            (M.current = setTimeout(() => {
+                P.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }, 10));
+    }, [et, el, D]);
+    let ef = r.useCallback(() => {
+            $ || (Z?.(!0), P.current?.focus());
+        }, [Z, $]),
+        eh = r.useCallback(() => {
+            P.current?.select();
+        }, []),
+        eI = r.useCallback(
+            (e) => {
+                if ($) return;
+                let t = Array.from(e)[0];
+                q(et.filter((e) => e.id !== t));
+            },
+            [q, et, $],
         ),
         ep = r.useCallback(
             (e) => {
-                (ea(!0), ei(e.target.value), J?.(!0), A?.(e), G(null));
+                let t = en.length,
+                    n = 1;
+                if (!e.nativeEvent.isComposing && 229 !== e.keyCode && (O?.(e), !e.defaultPrevented))
+                    switch (e.key) {
+                        case "ArrowDown":
+                        case "PageDown":
+                            if (
+                                ((n = "PageDown" === e.key ? 10 : 1),
+                                0 === t || (e.preventDefault(), Z?.(!0), e.altKey || !J))
+                            )
+                                return;
+                            x((e) => {
+                                if (null === e) return 0;
+                                let i = e + n;
+                                return i >= t && K ? 0 : Math.min(i, t - 1);
+                            });
+                            break;
+                        case "ArrowUp":
+                        case "PageUp":
+                            if (((n = "PageUp" === e.key ? 10 : 1), 0 === t)) return;
+                            (e.preventDefault(),
+                                x((e) => {
+                                    if (null === e) return 0;
+                                    let i = e - n;
+                                    return i < 0 && K ? t - 1 : Math.max(i, 0);
+                                }),
+                                Z?.(!0));
+                            break;
+                        case "Enter":
+                            if ((e.preventDefault(), e.stopPropagation(), !J)) {
+                                if (0 === t) return;
+                                Z?.(!0);
+                                return;
+                            }
+                            if (null == G || t - 1 < G) return;
+                            let i = en[G];
+                            if (null == i || !0 === i.disabled) return;
+                            if (j && 1 === et.length && et.includes(i)) return void q(et);
+                            q("single" === k ? [i] : (0, R.qH)(k, et, i));
+                            break;
+                        case "Backspace":
+                            "multiple" === k &&
+                                "" === ei &&
+                                et.length > 0 &&
+                                null != v.current &&
+                                (e.preventDefault(), e.stopPropagation(), v.current.lastChild?.focus());
+                            break;
+                        case "Escape":
+                            X && H && (e.preventDefault(), e.stopPropagation(), eu());
+                            break;
+                        case "Home":
+                            if ((e.preventDefault(), 0 === t)) return;
+                            x(0);
+                            break;
+                        case "End":
+                            if ((e.preventDefault(), 0 === t)) return;
+                            x(t - 1);
+                    }
             },
-            [A, ea, ei, J, G],
+            [k, j, H, X, K, J, O, eu, q, et, ei, Z, en, G, x],
         ),
-        em = r.useMemo(() => {
-            if (0 === ee.length) return null;
-            if ("single" === x) {
-                if (er) return null;
-                let e = Array.from(ee)[0];
+        em = r.useCallback(
+            (e) => {
+                (es(!0), er(e.target.value), Z?.(!0), f?.(e), x(null));
+            },
+            [f, es, er, Z, x],
+        ),
+        eg = r.useMemo(() => {
+            if (0 === et.length) return null;
+            if ("single" === k) {
+                if (ea) return null;
+                let e = Array.from(et)[0];
                 return (0, i.jsx)("div", {
                     className: y.OS,
-                    children: (0, i.jsx)(g.c, { ...e, onClick: ef, "aria-hidden": !0, inInput: !0 }),
+                    children: (0, i.jsx)(g.c, { ...e, onClick: eh, "aria-hidden": !0, inInput: !0 }),
                 });
             }
             if (l) return null;
-            let e = Array.from(ee).map((e) => {
+            let e = Array.from(et).map((e) => {
                 let t;
                 return (
                     null != e.leading && (t = e.leading),
@@ -357,71 +366,71 @@ function P(e) {
                         id: e.id,
                         label: e.label,
                         icon: t,
-                        isDisabled: k || e.disabled,
-                        accessibilityHint: U.PRESS_DELETE_TO_REMOVE_TAG,
+                        isDisabled: F || e.disabled,
+                        accessibilityHint: w.PRESS_DELETE_TO_REMOVE_TAG,
                     }
                 );
             });
             return (0, i.jsx)(I.C, {
-                listRef: b,
-                label: U.SELECTED_TAGS_HEADING,
+                listRef: v,
+                label: w.SELECTED_TAGS_HEADING,
                 items: e,
                 layout: "inline",
-                onRemove: eh,
+                onRemove: eI,
             });
-        }, [x, k, ef, eh, er, ee, l, U]),
-        eg = (0, o.A)(W, D);
+        }, [k, F, eh, eI, ea, et, l, w]),
+        eT = (0, o.A)(Y, b);
     return (0, i.jsxs)(i.Fragment, {
         children: [
             (0, i.jsx)(C.p, {
-                ref: eg,
-                disabled: k,
-                readOnly: F,
-                loading: B,
-                clearable: V,
+                ref: eT,
+                disabled: F,
+                readOnly: B,
+                loading: V,
+                clearable: H,
                 fullWidth: !0,
                 showChevronButton: _,
-                isOpen: !!Q,
-                isInert: K,
-                hasValue: z,
-                hasError: M?.errorMessageId != null,
-                handleToggle: ed,
-                handleClear: ec,
+                isOpen: !!J,
+                isInert: $,
+                hasValue: X,
+                hasError: U?.errorMessageId != null,
+                handleToggle: ec,
+                handleClear: eu,
                 children: (0, i.jsx)("div", {
-                    className: s()(y._U, { [y.kS]: es, [y.kj]: es && O }),
-                    onClick: eA,
+                    className: s()(y._U, { [y.kS]: el, [y.kj]: el && D }),
+                    onClick: ef,
                     children: (0, i.jsxs)("div", {
                         className: y.P$,
                         children: [
-                            em,
+                            eg,
                             (0, i.jsx)(u.vN, {
-                                ringTarget: W,
+                                ringTarget: Y,
                                 children: (0, i.jsx)(p.p, {
-                                    ref: v,
+                                    ref: P,
                                     id: t,
-                                    className: s()(L.input, y.kk, { [y.kK]: "single" === x && z && !er }),
+                                    className: s()(L.input, y.kk, { [y.kK]: "single" === k && X && !ea }),
                                     autoFocus: n,
-                                    placeholder: el ? void 0 : (a ?? U.SELECT_PLACEHOLDER),
+                                    placeholder: eo ? void 0 : (a ?? w.SELECT_PLACEHOLDER),
                                     role: "combobox",
-                                    disabled: k,
-                                    readOnly: F,
+                                    disabled: F,
+                                    readOnly: B,
                                     "aria-haspopup": "listbox",
                                     "aria-autocomplete": "list",
-                                    "aria-busy": B,
-                                    "aria-controls": j,
-                                    "aria-expanded": !$ || Q,
-                                    "aria-activedescendant": eo,
-                                    "aria-labelledby": M?.labelId,
-                                    "aria-describedby": M?.describedById,
-                                    "aria-errormessage": M?.errorMessageId,
-                                    "aria-invalid": M?.errorMessageId != null,
-                                    "aria-required": H,
-                                    value: en ?? "",
-                                    onChange: ep,
-                                    onFocus: eu,
-                                    onBlur: eE,
-                                    onKeyDown: eI,
-                                    onClick: e_,
+                                    "aria-busy": V,
+                                    "aria-controls": W,
+                                    "aria-expanded": !z || J,
+                                    "aria-activedescendant": ed,
+                                    "aria-labelledby": U?.labelId,
+                                    "aria-describedby": U?.describedById,
+                                    "aria-errormessage": U?.errorMessageId,
+                                    "aria-invalid": U?.errorMessageId != null,
+                                    "aria-required": j,
+                                    value: ei ?? "",
+                                    onChange: em,
+                                    onFocus: e_,
+                                    onBlur: eA,
+                                    onKeyDown: ep,
+                                    onClick: eE,
                                 }),
                             }),
                         ],
@@ -431,11 +440,11 @@ function P(e) {
             (0, i.jsx)(m.H, {
                 name: d,
                 form: c,
-                disabled: K,
-                selectionMode: x,
-                selectedItems: ee,
-                onSelectionChange: X,
-                listItems: Z,
+                disabled: $,
+                selectionMode: k,
+                selectedItems: et,
+                onSelectionChange: q,
+                listItems: ee,
             }),
         ],
     });

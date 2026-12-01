@@ -13,31 +13,31 @@ var n =
         t.ParsingResult =
         t.Chrono =
             void 0),
-    (t.createCasualConfiguration = D),
-    (t.createConfiguration = b),
+    (t.createCasualConfiguration = E),
+    (t.createConfiguration = x),
     (t.parse = function (e, r, n) {
         return t.casual.parse(e, r, n);
     }),
     (t.parseDate = function (e, r, n) {
         return t.casual.parseDate(e, r, n);
     }));
-let a = n(r(911789)),
-    i = n(r(276668)),
-    s = n(r(534279)),
-    o = n(r(293037)),
-    u = n(r(54685)),
-    l = n(r(785296)),
-    d = n(r(292511)),
-    c = r(550550),
-    m = n(r(542599)),
-    f = n(r(64526)),
-    g = n(r(333840)),
-    h = n(r(732469)),
-    p = r(329454);
+let i = n(r(911789)),
+    a = n(r(276668)),
+    o = n(r(534279)),
+    s = n(r(293037)),
+    l = n(r(54685)),
+    u = n(r(562915)),
+    c = n(r(292511)),
+    d = r(550550),
+    f = n(r(542599)),
+    p = n(r(64526)),
+    h = n(r(333840)),
+    m = n(r(732469)),
+    g = r(329454);
 Object.defineProperty(t, "Chrono", {
     enumerable: !0,
     get: function () {
-        return p.Chrono;
+        return g.Chrono;
     },
 });
 let y = r(115835);
@@ -59,48 +59,48 @@ let y = r(115835);
             return y.ReferenceWithTimezone;
         },
     }));
-let P = r(115004);
+let v = r(115004);
 (Object.defineProperty(t, "Meridiem", {
     enumerable: !0,
     get: function () {
-        return P.Meridiem;
+        return v.Meridiem;
     },
 }),
     Object.defineProperty(t, "Weekday", {
         enumerable: !0,
         get: function () {
-            return P.Weekday;
+            return v.Weekday;
         },
     }));
-let T = n(r(629929)),
-    _ = n(r(632467)),
-    M = n(r(886217));
-function D() {
-    let e = b(!1);
+let b = n(r(629929)),
+    w = n(r(632467)),
+    _ = n(r(886217));
+function E() {
+    let e = x(!1);
     return (
-        e.parsers.unshift(new m.default()),
         e.parsers.unshift(new f.default()),
-        e.parsers.unshift(new s.default()),
-        e.parsers.unshift(new h.default()),
-        e.parsers.unshift(new _.default()),
+        e.parsers.unshift(new p.default()),
+        e.parsers.unshift(new o.default()),
+        e.parsers.unshift(new m.default()),
+        e.parsers.unshift(new w.default()),
         e
     );
 }
-function b(e) {
-    return (0, c.includeCommonConfiguration)(
+function x(e) {
+    return (0, d.includeCommonConfiguration)(
         {
             parsers: [
-                new M.default(),
-                new T.default(!0),
-                new a.default(),
+                new _.default(),
+                new b.default(!0),
                 new i.default(),
-                new g.default(),
-                new o.default(e),
-                new u.default(),
+                new a.default(),
+                new h.default(),
+                new s.default(e),
+                new l.default(),
             ],
-            refiners: [new d.default(), new l.default()],
+            refiners: [new c.default(), new u.default()],
         },
         e,
     );
 }
-((t.casual = new p.Chrono(D())), (t.strict = new p.Chrono(b(!0))));
+((t.casual = new g.Chrono(E())), (t.strict = new g.Chrono(x(!0))));

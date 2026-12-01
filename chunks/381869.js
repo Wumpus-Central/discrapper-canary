@@ -321,7 +321,7 @@ function eH(e) {
                         className: eB.N1,
                         children: [
                             (0, A.jsx)(eC.eu, {
-                                src: n(641140),
+                                src: n(418759),
                                 size: e_._3.SIZE_40,
                                 "aria-label": J.intl.string(J.t["whKq+8"]),
                             }),

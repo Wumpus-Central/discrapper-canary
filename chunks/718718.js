@@ -234,7 +234,6 @@ let R = { US: c, CA: s },
                 return (0, r.jsx)(p.Z, {
                     ...i,
                     selectionMode: "single",
-                    autoFocus: !0,
                     maxOptionsVisible: 8,
                     disabled: "edit" === t.mode || 1 === l.length,
                     options: l,

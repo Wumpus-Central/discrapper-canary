@@ -132,7 +132,7 @@ class p extends l.EventEmitter {
                 findCommandOptionAutocompleteType: r,
                 findMatchingAutocompleteType: o,
                 getOptions: u,
-            } = await Promise.all([n.e(435751), n.e(423798), n.e(223862)]).then(n.bind(n, 496533));
+            } = await Promise.all([n.e(232802), n.e(309290)]).then(n.bind(n, 131057));
         if (null == this.props.editorRef.current) return;
         let d = u(this.props),
             f = this.props.editorRef.current.getSlateEditor();

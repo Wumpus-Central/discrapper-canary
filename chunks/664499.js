@@ -4,7 +4,7 @@ var i = t(477900),
     n = t(62617);
 let c =
     "https://cdn.discordapp.com/assets/content/0fd43f7e4e4408e8dcd461685e82ba9be4aef3381402dd1b8dc3fcf20e42d8bb.png";
-var d = t(562915);
+var d = t(785296);
 let r = `${c} 1x, https://cdn.discordapp.com/assets/content/888ae448a91481e664a9b5edb253618c7349921eba00b0aae5362ecfd14775a3.png 2x, ${d.A} 3x`;
 function l(s) {
     let { alt: e, ariaLabel: t, ariaHidden: d, role: l, width: o, height: h, className: x, style: m } = s,

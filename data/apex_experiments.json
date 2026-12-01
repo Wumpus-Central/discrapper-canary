@@ -5364,6 +5364,22 @@
     }
   },
   {
+    "kind": "user",
+    "name": "2026-10-timestamp-editor",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-10-user-profile-widget-suggestions",
     "kind": "user",
     "defaultConfig": {
