@@ -2392,15 +2392,18 @@ let nm = i.memo(function (e) {
                                                             ? (0, l.jsxs)("div", {
                                                                   className: nh.hE,
                                                                   children: [
+                                                                      Z === ep.kx.EMOJI
+                                                                          ? (0, l.jsx)(nu.A, {
+                                                                                showSortOptions: (0, nc.M)(
+                                                                                    eo,
+                                                                                    M.guild_id,
+                                                                                ),
+                                                                            })
+                                                                          : null,
                                                                       eh
                                                                           ? (0, l.jsx)(na.A, {
                                                                                 channel: M,
                                                                                 closePopout: ex,
-                                                                            })
-                                                                          : null,
-                                                                      Z === ep.kx.EMOJI
-                                                                          ? (0, l.jsx)(nu.A, {
-                                                                                showSortOptions: (0, nc.T)(eo),
                                                                             })
                                                                           : null,
                                                                   ],

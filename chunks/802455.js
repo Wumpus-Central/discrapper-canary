@@ -2,7 +2,7 @@ var n = i(477900),
     l = i(582128),
     s = i(866665),
     o = i(408278),
-    r = i(677548),
+    r = i(663341),
     a = i(149468),
     c = i(644508),
     u = i(824832),
@@ -17,11 +17,11 @@ i.d(
         A: function (e) {
             let { channel: t, closePopout: i } = e,
                 I = l.useRef(null),
-                h = l.useRef(0),
-                [j, f] = l.useState(!1),
+                j = l.useRef(0),
+                [h, f] = l.useState(!1),
                 [y, x] = l.useState(!1),
                 A = (0, d.Us)() === m.BRT.OVERLAY,
-                p = y || j,
+                p = y || h,
                 N = l.useCallback(
                     async (e, n, l) => {
                         (x(!0),
@@ -34,7 +34,7 @@ i.d(
                                     page: t?.guild_id != null ? m.liQ.GUILD_CHANNEL : m.liQ.DM_CHANNEL,
                                 },
                             }),
-                            (h.current += 1),
+                            (j.current += 1),
                             x(!1));
                     },
                     [t, i],
@@ -46,7 +46,7 @@ i.d(
                         ariaHidden: !A,
                         text: A ? g.intl.string(g.t.RMbedC) : g.intl.string(g.t.iMJO37),
                         children: (0, n.jsx)(o.K, {
-                            icon: r.ExperimentalCreateEmojiIcon,
+                            icon: r.PlusLargeIcon,
                             variant: "icon-only",
                             size: "sm",
                             "aria-label": g.intl.string(g.t.iMJO37),
@@ -64,7 +64,7 @@ i.d(
                     }),
                     (0, n.jsx)("div", {
                         className: E.F,
-                        children: (0, n.jsx)(u.Ay, { ref: I, onChange: N, setLoading: f, disabled: p }, h.current),
+                        children: (0, n.jsx)(u.Ay, { ref: I, onChange: N, setLoading: f, disabled: p }, j.current),
                     }),
                 ],
             });

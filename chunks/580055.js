@@ -30,8 +30,14 @@ i.d(
                     return [...e].sort((e, t) => o.compare(e.uniqueName ?? e.name, t.uniqueName ?? t.name));
             }
         },
-        T: function (e) {
-            return e !== s.EmojiIntention.NO_CUSTOM_EMOJI && e !== s.EmojiIntention.GUILD_PROFILE;
+        M: function (e, t) {
+            let i = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
+            return (
+                !i &&
+                e !== s.EmojiIntention.NO_CUSTOM_EMOJI &&
+                e !== s.EmojiIntention.GUILD_PROFILE &&
+                (null != t || (0, s.Re)(e))
+            );
         },
     },
 );

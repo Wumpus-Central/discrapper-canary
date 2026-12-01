@@ -1383,7 +1383,7 @@ var t7 = n(12764),
     nn = n(339200),
     nl = n(265872),
     ni = n(375499),
-    nr = n(201614),
+    nr = n(298737),
     ns = n(307731),
     na = n(9287);
 function no(e) {
@@ -1409,7 +1409,8 @@ function no(e) {
                       targetElementRef: o,
                       renderPopout: function (e) {
                           let { closePopout: t } = e;
-                          return (0, l.jsx)(nr.default, {
+                          return (0, l.jsx)(nr.A, {
+                              location: `static_slate_toolbar_${r.analyticsName}`,
                               persistSearch: !0,
                               channel: s,
                               closePopout: t,

@@ -2,11 +2,11 @@ var e = n(477900),
     l = n(582128),
     a = n(189213),
     o = n(825484),
-    s = n(265872),
-    c = n(821609),
-    r = n(834730),
+    c = n(265872),
+    r = n(821609),
+    s = n(834730),
     u = n(435183),
-    d = n(201614),
+    d = n(298737),
     m = n(235640),
     j = n(307731),
     f = n(792996),
@@ -60,11 +60,12 @@ n.d(
                         size: "sm",
                         className: g.v,
                         children: [
-                            (0, e.jsx)(s.Y, {
+                            (0, e.jsx)(c.Y, {
                                 targetElementRef: y,
                                 renderPopout: function (t) {
                                     let { closePopout: n } = t;
-                                    return (0, e.jsx)(d.default, {
+                                    return (0, e.jsx)(d.A, {
+                                        location: "forum_default_reaction",
                                         guildId: i?.guild_id,
                                         closePopout: n,
                                         onSelectEmoji: (t) => {
@@ -76,10 +77,10 @@ n.d(
                                     });
                                 },
                                 position: "right",
-                                animation: s.Y.Animation.NONE,
+                                animation: c.Y.Animation.NONE,
                                 align: "center",
                                 children: (t) =>
-                                    (0, e.jsx)(c.$, {
+                                    (0, e.jsx)(r.$, {
                                         ...t,
                                         buttonRef: y,
                                         text: f.intl.string(f.t["59QgaD"]),
@@ -90,7 +91,7 @@ n.d(
                                     }),
                             }),
                             null != E &&
-                                (0, e.jsx)(c.$, {
+                                (0, e.jsx)(r.$, {
                                     text: f.intl.string(f.t.N86XcP),
                                     variant: "critical-secondary",
                                     onClick: () => I(null),
@@ -98,7 +99,7 @@ n.d(
                         ],
                     }),
                     C
-                        ? (0, e.jsx)(r.E, {
+                        ? (0, e.jsx)(s.E, {
                               variant: "body-sm/normal",
                               color: "text-feedback-critical",
                               children: f.intl.string(f.t.F75nNl),

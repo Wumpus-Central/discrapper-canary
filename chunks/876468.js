@@ -3,10 +3,10 @@ e.exports = {
     r6: "emojiPickerHasTabWrapper_vhuLMo",
     Fb: "emojiPicker_vhuLMo",
     uK: "bodyWrapper_vhuLMo",
+    eW: "emojiPickerViewingPacks_vhuLMo",
     wx: "header_vhuLMo",
     qV: "inspector_vhuLMo",
     Iy: "emojiPickerListWrapper_vhuLMo",
     jv: "categoryList_vhuLMo",
     cB: "isBurstReactionPicker_vhuLMo",
-    eW: "emojiPickerViewingPacks_vhuLMo",
 };

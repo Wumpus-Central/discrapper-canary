@@ -29,6 +29,7 @@
     --custom-expression-picker-scrollbar-width: var(--custom-emoji-picker-scrollbar-width);
     --custom-emoji-picker-list-background: var(--background-surface-higher);
     --custom-emoji-picker-header-height: calc(var(--space-40) + var(--custom-emoji-picker-gutter)*2);
+    --custom-emoji-picker-standalone-height: calc(var(--custom-emoji-picker-rail-row)*7 + var(--space-40) + var(--custom-emoji-picker-gutter));
     position: relative
 }
 
@@ -78,8 +79,13 @@
 }
 
 .wrapper_vhuLMo:not(.emojiPickerHasTabWrapper_vhuLMo) .emojiPicker_vhuLMo {
-    height: calc(var(--custom-emoji-picker-rail-row)*7 + var(--space-40) + var(--custom-emoji-picker-gutter));
+    height: var(--custom-emoji-picker-standalone-height);
     width: min(544px, calc(100vw - var(--space-16)*2))
+}
+
+.wrapper_vhuLMo:not(.emojiPickerHasTabWrapper_vhuLMo) .emojiPicker_vhuLMo.emojiPickerViewingPacks_vhuLMo {
+    border-radius: var(--radius-lg);
+    height: calc(var(--custom-emoji-picker-header-height) + var(--custom-emoji-picker-standalone-height))
 }
 
 .wrapper_vhuLMo:not(.emojiPickerHasTabWrapper_vhuLMo) .emojiPicker_vhuLMo:before {
@@ -189,10 +195,6 @@
 .isBurstReactionPicker_vhuLMo {
     box-shadow: 0 0 0 2px var(--background-brand);
     transition: box-shadow .2s ease-out
-}
-
-.emojiPickerViewingPacks_vhuLMo {
-    border-radius: var(--radius-lg)
 }
 
 .inspector_VJxm5P {
@@ -1163,4 +1165,4 @@
     border-color: Highlight
 }
 
-/*# sourceMappingURL=997027.c7c330231c6ad8b0.css.map*/
+/*# sourceMappingURL=997027.20d219dae8bf81c2.css.map*/

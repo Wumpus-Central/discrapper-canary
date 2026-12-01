@@ -208,7 +208,7 @@ var D = n(265872),
     P = n(793574),
     R = n(688810),
     U = n(375499),
-    M = n(201614),
+    M = n(298737),
     _ = n(287809),
     I = n(129230),
     L = n(536637),
@@ -501,7 +501,8 @@ function tx(t) {
                                     targetElementRef: F,
                                     renderPopout: function (t) {
                                         let { closePopout: e } = t;
-                                        return (0, l.jsx)(M.default, {
+                                        return (0, l.jsx)(M.A, {
+                                            location: "custom_status",
                                             closePopout: e,
                                             onSelectEmoji: (t) => {
                                                 let { emoji: n, willClose: l } = t;

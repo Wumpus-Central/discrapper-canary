@@ -23,16 +23,16 @@ var t = l(477900),
     I = l(475743),
     S = l(47167),
     f = l(713654),
-    T = l(201614),
+    T = l(298737),
     E = l(374084),
     M = l(946274),
     k = l(734057),
     D = l(808728),
     w = l(71393),
     R = l(994500),
-    P = l(287809),
-    G = l(486020),
-    _ = l(403362),
+    _ = l(287809),
+    P = l(486020),
+    G = l(403362),
     L = l(488926),
     U = l(199940),
     H = l(132514),
@@ -73,7 +73,7 @@ function z(e) {
                         case E.NewMemberActionTypes.CHAT:
                             return B.intl.string(B.t.fIF2Uy);
                         default:
-                            (0, _.xb)(e);
+                            (0, G.xb)(e);
                     }
                 })(e.actionType),
             ),
@@ -85,7 +85,7 @@ l.d(
     {},
     {
         default: function (e) {
-            let { transitionState: n, onClose: l, guildId: _, action: L, onSave: q, onDelete: Q } = e,
+            let { transitionState: n, onClose: l, guildId: G, action: L, onSave: q, onDelete: Q } = e,
                 X = i.useRef(null),
                 Z = i.useRef(null),
                 K = null == L || null == k.A.getChannel(L.channelId) ? null : L.channelId,
@@ -125,7 +125,7 @@ l.d(
                     null != ej && null != ej.iconData
                         ? ej.iconData
                         : null != ep && null != $
-                          ? G.Ay.getNewMemberActionIconURL({ channelId: $, icon: ep })
+                          ? P.Ay.getNewMemberActionIconURL({ channelId: $, icon: ep })
                           : null,
                 ),
                 eA = (0, I.Ay)(eh),
@@ -205,19 +205,19 @@ l.d(
                 ),
                 eM = i.useMemo(
                     () =>
-                        D.A.getSelectableChannels(_)
+                        D.A.getSelectableChannels(G)
                             .filter((e) => !ec.has(e.channel.id) && (0, E.Rc)(e.channel))
                             .map((e) => {
-                                let n = w.A.getGuild(_),
+                                let n = w.A.getGuild(G),
                                     l = (0, f.gU)(e.channel, n);
                                 return {
                                     id: e.channel.id,
                                     value: e.channel.id,
-                                    label: (0, S.m1)(e.channel, P.default, R.A),
+                                    label: (0, S.m1)(e.channel, _.default, R.A),
                                     leading: l ?? void 0,
                                 };
                             }),
-                    [_, ec],
+                    [G, ec],
                 ),
                 ek = i.useCallback(function (e) {
                     let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null;
@@ -231,8 +231,8 @@ l.d(
                     [ek],
                 ),
                 eR = i.useId(),
-                eP = i.useId(),
-                eG = i.useMemo(
+                e_ = i.useId(),
+                eP = i.useMemo(
                     () => [
                         { text: B.intl.string(B.t["ETE/oC"]), onClick: l, variant: "secondary" },
                         { text: B.intl.string(B.t["R3BPH+"]), variant: "primary", onClick: eI, disabled: eC || eN },
@@ -243,7 +243,7 @@ l.d(
                 title: B.intl.string(B.t.ncTLSo),
                 transitionState: n,
                 onClose: l,
-                actions: eG,
+                actions: eP,
                 actionBarInput:
                     null != L
                         ? (0, t.jsx)(x.Q, { text: B.intl.string(B.t.N86XcP), onClick: eS, variant: "critical" })
@@ -365,7 +365,7 @@ l.d(
                                                                     className: J.VU,
                                                                     children: [
                                                                         (0, t.jsx)(m.A, {
-                                                                            id: eP,
+                                                                            id: e_,
                                                                             children: B.intl.formatToPlainString(
                                                                                 B.t.uA3dAs,
                                                                                 { name: eD },
@@ -385,7 +385,7 @@ l.d(
                                                                     className: J.VU,
                                                                     children: [
                                                                         (0, t.jsx)(m.A, {
-                                                                            id: eP,
+                                                                            id: e_,
                                                                             children: B.intl.formatToPlainString(
                                                                                 B.t["8bCGTO"],
                                                                                 { name: eh.name },
@@ -408,7 +408,7 @@ l.d(
                                                                     "aria-label": n
                                                                         ? B.intl.string(B.t.bt75uw)
                                                                         : B.intl.string(B.t.XqMe3N),
-                                                                    "aria-describedby": `${eR} ${eP}`,
+                                                                    "aria-describedby": `${eR} ${e_}`,
                                                                     "aria-haspopup": "menu",
                                                                     variant: n ? "overlay-secondary" : "secondary",
                                                                     icon: n ? g.PencilIcon : p.ImagePlusIcon,
@@ -444,7 +444,8 @@ l.d(
                                         renderPopout: (e) => {
                                             var n;
                                             let { closePopout: l } = e;
-                                            return (0, t.jsx)(T.default, {
+                                            return (0, t.jsx)(T.A, {
+                                                location: "guild_onboarding_new_member_action",
                                                 closePopout: () => {
                                                     l();
                                                 },
