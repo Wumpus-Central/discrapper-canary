@@ -282,8 +282,9 @@ let z = "illustration3",
 var q = n(221640),
     Q = n(881609),
     J = n(710969),
-    Z = n(221596),
-    ee = n(792996);
+    Z = n(221596);
+n(23766);
+var ee = n(792996);
 n(887947);
 let et = new p.A("QuestActionCreators"),
     en = new Set([Y.uF.QUEST_BAR, Y.uF.QUEST_BAR_V2, Y.uF.QUEST_BAR_MOBILE]);
@@ -565,7 +566,7 @@ async function eS(e, t) {
                 if ((0, S.tZ)(e)) return !1;
                 let t = p.getNode(e);
                 return t?.parentId == null || C.A.isFolderExpanded(t.parentId);
-            }).slice(0, 50),
+            }).slice(0, 100),
             N = new URLSearchParams({ placement: String(e) });
         (c?.uuid != null && N.append("client_heartbeat_session_id", c.uuid),
             null != u.uuid && N.append("client_ad_session_id", u.uuid),
