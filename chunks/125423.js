@@ -388,8 +388,9 @@ function eE(e) {
                             checkoutInvoicePreview: t,
                             checkoutInvoiceError: n,
                             purchasePreviewError: r,
+                            getMissingPreviewReasonCode: a,
                         } = i();
-                        return null == n && null == r && (null == t || null == P(e, t));
+                        return null == n && null == r && ((null == t && null == a()) || null == P(e, t));
                     },
                     primaryInvoicesError: () => i().checkoutInvoiceError ?? i().renewalInvoiceError,
                 });
@@ -467,6 +468,10 @@ function eE(e) {
                             return (0, o.GD)(n.status, n.unsatisfied_constraints ?? []);
                     }
                     return e.getBlockingConstraintReasonCode();
+                },
+                getMissingPreviewReasonCode: () => {
+                    let { orderRecord: e } = i();
+                    return null != e ? (0, o.OP)(e.unsatisfiedConstraints) : null;
                 },
             },
             ...{
@@ -1006,7 +1011,9 @@ function eE(e) {
                         {
                             order: t,
                             orderRecord: n,
-                            ...(null != i ? { checkoutInvoicePreview: i } : {}),
+                            ...(null != i || null != (0, o.OP)(n.unsatisfiedConstraints)
+                                ? { checkoutInvoicePreview: i }
+                                : {}),
                             pendingPaymentSourceId: null,
                             ...(function (e, t) {
                                 let n = e.orderRecord,

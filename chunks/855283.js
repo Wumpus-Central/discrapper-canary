@@ -13,7 +13,7 @@ function m() {
         t,
         { error: n, errorMessage: m } = (0, a.j)({}),
         p =
-            ((e = (0, s.t4)((e) => e.getBlockingOrderConstraintReasonCode())),
+            ((e = (0, s.t4)((e) => e.getBlockingOrderConstraintReasonCode() ?? e.getMissingPreviewReasonCode())),
             (t = (0, o.A)(e, u.intl.string(u.t["P/VP9v"]))),
             l.useMemo(
                 () =>
