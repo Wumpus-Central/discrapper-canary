@@ -24,12 +24,12 @@ var r = n(477900),
     Q = n(122760),
     h = n(506988),
     I = n(221640),
-    x = n(61387),
-    U = n(760914),
+    U = n(61387),
+    x = n(760914),
     N = n(971276),
     P = n(590202),
     k = n(971649),
-    H = n(233193),
+    H = n(773545),
     L = n(651892),
     R = n(710969),
     D = n(574112),
@@ -91,7 +91,7 @@ function $() {
 function z(e) {
     let { quest: t } = e,
         n = (0, N.s)(),
-        r = (0, x.LS)(t),
+        r = (0, U.LS)(t),
         { premiumSubscription: i } = (0, a.cf)([p.A], () => ({ premiumSubscription: p.A.getPremiumSubscription() })),
         s = (0, a.bG)([Q.A], () => null != Q.A.getQuestPreviewOverride(h.uF.QUEST_BAR_V2), []);
     if (null == t) return { isQuestBarVisible: !1, reason: "quest_is_null" };
@@ -147,7 +147,7 @@ n.d(
     {},
     {
         H1: (e, t, n) => {
-            let { message: i, xboxURL: s } = (0, x.UX)(),
+            let { message: i, xboxURL: s } = (0, U.UX)(),
                 a = (0, k.wW)();
             return (0, r.jsx)("span", {
                 onClick: function (r) {
@@ -188,7 +188,7 @@ n.d(
         TQ: z,
         UX: function (e) {
             let t = Z(),
-                { isShelfEnabled: n } = (0, x.t9)(t);
+                { isShelfEnabled: n } = (0, U.t9)(t);
             return !n && null != t && (0, B.I0)(t, e);
         },
         Xf: function (e) {
@@ -232,14 +232,14 @@ n.d(
                     questContentRowIndex: l,
                     sourceQuestContent: c,
                 }),
-                f = (0, x.RR)({ quest: t }),
-                E = (0, x.fc)(t),
+                f = (0, U.RR)({ quest: t }),
+                E = (0, U.fc)(t),
                 A = (0, k.vU)()?.getId(),
-                { launchInGameActivity: C } = (0, x.zW)(t),
+                { launchInGameActivity: C } = (0, U.zW)(t),
                 _ = (0, B.vA)(t);
             return i.useMemo(() => {
                 switch (n) {
-                    case x.F3.UNACCEPTED:
+                    case U.F3.UNACCEPTED:
                         let e = W.intl.string(W.t.kUQLMJ),
                             i = P.Cy.ACCEPT_QUEST;
                         return (
@@ -290,8 +290,8 @@ n.d(
                                 },
                             }
                         );
-                    case x.F3.ACCEPTED:
-                    case x.F3.IN_PROGRESS:
+                    case U.F3.ACCEPTED:
+                    case U.F3.IN_PROGRESS:
                         if (f && a)
                             return {
                                 text: W.intl.string(W.t.Cfye4v),
@@ -344,9 +344,9 @@ n.d(
                             tooltipText: W.intl.string(W.t.hsbwjv),
                             onClick: null,
                         };
-                    case x.F3.COMPLETED:
+                    case U.F3.COMPLETED:
                         return { text: W.intl.string(W.t.cfY4PE), tooltipText: null, onClick: d };
-                    case x.F3.CLAIMED:
+                    case U.F3.CLAIMED:
                         return {
                             tooltipText: null,
                             onClick: d,
@@ -421,7 +421,7 @@ n.d(
                                 return;
                             }
                             let e = [
-                                null != d.heroVideo ? (0, U.WV)(d.heroVideo) : null,
+                                null != d.heroVideo ? (0, x.WV)(d.heroVideo) : null,
                                 d.heroImage,
                                 d.sponsorImage,
                             ].filter((e) => null != e);

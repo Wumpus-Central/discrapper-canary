@@ -704,7 +704,7 @@ if (null == e6 || "0.0.0" !== e6.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new eW.A().log(
-    `[BUILD INFO] Release Channel: ${e5}, Build Number: 683144, Version Hash: 28b8cde890815734a84a3c2904bc5512e9415a33`,
+    `[BUILD INFO] Release Channel: ${e5}, Build Number: 683159, Version Hash: d67fa6714f49d9357a21fa5b4fa90dadbe3afe88`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eg.A.initBasic(),
@@ -776,7 +776,7 @@ let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "683144";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "683159";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || eF.Ay.setCrashInformation(eU.du.BuildNumber, r);
         let s = eV?.processUtils?.getLastCrash;
@@ -2264,7 +2264,7 @@ let rt = (0, i9.qT)({
             n.e(787462),
             n.e(313052),
             n.e(334624),
-            n.e(179157),
+            n.e(71833),
             n.e(439518),
             n.e(706687),
             n.e(503177),
@@ -4959,7 +4959,7 @@ let ss = (0, i9.Fe)({
                 n.e(334624),
                 n.e(816799),
                 n.e(492618),
-                n.e(179157),
+                n.e(71833),
                 n.e(352351),
                 n.e(129639),
                 n.e(46071),
@@ -17266,7 +17266,7 @@ let pH = "isHideDevBanner",
                     className: to()(pV.Wz, pV.mr),
                     children: [
                         (0, b.jsx)(pB, { className: pV.Kk }),
-                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "683144" }),
+                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "683159" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })
@@ -24248,8 +24248,8 @@ let Sy = (0, tj.Fe)({
                 n.e(268152),
                 n.e(258690),
                 n.e(505468),
-            ]).then(n.bind(n, 52783)),
-        webpackId: 52783,
+            ]).then(n.bind(n, 506717)),
+        webpackId: 506717,
         name: "QuestHomePage",
         renderLoader: re.g4,
     }),
@@ -47884,7 +47884,7 @@ let Gp = (0, tj.Fe)({
             n.e(492618),
             n.e(375966),
             n.e(124981),
-            n.e(179157),
+            n.e(71833),
             n.e(352351),
             n.e(129639),
             n.e(46071),
