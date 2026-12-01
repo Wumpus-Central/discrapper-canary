@@ -1,53 +1,54 @@
-t.d(l, { P: () => A, default: () => T });
+t.d(l, { P: () => K, default: () => T });
 var n = t(477900),
     a = t(582128),
     r = t(855986),
     s = t(834730),
     o = t(320448),
     d = t(847374),
-    i = t(939249),
-    c = t(738188),
+    c = t(939249),
+    i = t(738188),
     u = t(430993),
     x = t(821609),
     m = t(364840),
     h = t(224640),
     j = t(20742),
-    y = t(990779),
-    b = t(488412),
+    b = t(990779),
+    y = t(488412),
     p = t(667931),
-    k = t(311540);
-let v = { collapsed: new Set(), revealed: new Set() };
-var f = t(296032),
-    g = t(872892);
-function N(e) {
-    return e.endMark ? g.xl : f.o[e.category];
-}
+    k = t(311540),
+    v = t(659813);
+let f = { collapsed: new Set(), revealed: new Set() };
+var g = t(296032),
+    N = t(872892);
 function $(e) {
+    return e.endMark ? N.xl : g.d[e.colorSlot];
+}
+function S(e) {
     return `conjure-perf-trace-${e}`;
 }
 function E(e) {
     let { start: l, end: t, extent: a, barClass: r, duration: o } = e,
         d = (l / a) * 100,
-        i = ((t - l) / a) * 100;
+        c = ((t - l) / a) * 100;
     return (0, n.jsxs)("div", {
-        className: g.c1,
-        style: { "--custom-conjure-perf-trace-left": String(d), "--custom-conjure-perf-trace-width": String(i) },
+        className: N.c1,
+        style: { "--custom-conjure-perf-trace-left": String(d), "--custom-conjure-perf-trace-width": String(c) },
         children: [
             null == r ? null : (0, n.jsx)("div", { className: r }),
             (0, n.jsx)(s.E, {
                 variant: "body-xs/normal",
                 color: "text-muted",
                 tabularNumbers: !0,
-                className: `${g.p0} ${d + i > 85 ? g.EU : g.jh}`,
+                className: `${N.p0} ${d + c > 85 ? N.EU : N.jh}`,
                 children: o,
             }),
         ],
     });
 }
-function S(e) {
+function C(e) {
     let { node: l, extent: t, collapsed: r, selected: u, onSelect: x, onToggle: m, onExpandSubtree: h } = e,
         j = l.children.length > 0,
-        y = r ? o.ChevronSmallRightIcon : d.ChevronSmallDownIcon,
+        b = r ? o.ChevronSmallRightIcon : d.ChevronSmallDownIcon,
         p = a.useCallback(
             (e) => {
                 (e.shiftKey && h(l.key), x(l.key));
@@ -60,60 +61,60 @@ function S(e) {
             },
             [l.key, h, m],
         );
-    return (0, n.jsxs)(i.D, {
+    return (0, n.jsxs)(c.D, {
         tag: "div",
         role: "treeitem",
-        id: $(l.key),
+        id: S(l.key),
         tabIndex: -1,
         "aria-level": l.depth + 1,
         "aria-expanded": j ? !r : void 0,
         "aria-selected": u,
-        className: `${g.$y} ${u ? g.wQ : ""}`,
+        className: `${N.$y} ${u ? N.wQ : ""}`,
         onClick: p,
         children: [
             (0, n.jsxs)("div", {
-                className: g.So,
+                className: N.So,
                 style: { "--custom-conjure-perf-trace-depth": String(l.depth) },
                 children: [
                     j
-                        ? (0, n.jsx)(i.D, {
+                        ? (0, n.jsx)(c.D, {
                               tag: "span",
                               "aria-hidden": !0,
                               tabIndex: -1,
-                              className: g.ai,
+                              className: N.ai,
                               onClick: k,
-                              children: (0, n.jsx)(y, { size: "xs", color: "currentColor" }),
+                              children: (0, n.jsx)(b, { size: "xs", color: "currentColor" }),
                           })
-                        : (0, n.jsx)("span", { className: g.YJ }),
+                        : (0, n.jsx)("span", { className: N.YJ }),
                     (0, n.jsx)(s.E, {
                         variant: "body-xs/normal",
                         color: "text-muted",
                         tabularNumbers: !0,
-                        className: g.U9,
+                        className: N.U9,
                         children: l.descendants > 0 ? l.descendants : "",
                     }),
-                    (0, n.jsx)("span", { className: `${g.nf} ${N(l)}` }),
+                    (0, n.jsx)("span", { className: `${N.nf} ${$(l)}` }),
                     (0, n.jsx)(s.E, {
                         variant: "body-sm/semibold",
                         color: "text-strong",
-                        className: g.eu,
+                        className: N.eu,
                         children: l.service,
                     }),
                     (0, n.jsx)(s.E, {
                         variant: "body-sm/normal",
                         color: "text-default",
-                        className: g.MQ,
+                        className: N.MQ,
                         children: l.operation,
                     }),
                     l.count > 1
                         ? (0, n.jsx)(s.E, {
                               variant: "body-xs/semibold",
                               color: "text-default",
-                              className: g.qS,
+                              className: N.qS,
                               children: `\xd7${l.count}`,
                           })
                         : null,
-                    l.failed ? (0, n.jsx)(c.WarningIcon, { size: "xs", color: "currentColor", className: g.ik }) : null,
+                    l.failed ? (0, n.jsx)(i.WarningIcon, { size: "xs", color: "currentColor", className: N.ik }) : null,
                 ],
             }),
             (0, n.jsx)(E, {
@@ -122,42 +123,42 @@ function S(e) {
                 extent: t,
                 barClass: (function (e) {
                     if (e.endMark) return null;
-                    let l = e.marker ? `${g.M0} ${g.Mx}` : g.M0;
-                    return e.failed ? `${l} ${g.Nh}` : e.running ? `${l} ${g.rF}` : `${l} ${f.o[e.category]}`;
+                    let l = e.marker ? `${N.M0} ${N.Mx}` : N.M0;
+                    return e.failed ? `${l} ${N.Nh}` : e.running ? `${l} ${N.rF}` : `${l} ${g.d[e.colorSlot]}`;
                 })(l),
-                duration: (0, b.n2)(l),
+                duration: (0, y.n2)(l),
             }),
         ],
     });
 }
-function C(e) {
+function w(e) {
     let { row: l, extent: t, selected: a, onReveal: r } = e;
-    return (0, n.jsxs)(i.D, {
+    return (0, n.jsxs)(c.D, {
         tag: "div",
         role: "treeitem",
-        id: $(l.key),
+        id: S(l.key),
         tabIndex: -1,
         "aria-level": l.depth + 1,
         "aria-expanded": !1,
         "aria-selected": a,
-        className: `${g.$y} ${a ? g.wQ : ""}`,
+        className: `${N.$y} ${a ? N.wQ : ""}`,
         onClick: () => r(l.parentKey),
         children: [
             (0, n.jsxs)("div", {
-                className: g.So,
+                className: N.So,
                 style: { "--custom-conjure-perf-trace-depth": String(l.depth) },
                 children: [
                     (0, n.jsx)("span", {
-                        className: g.ai,
+                        className: N.ai,
                         children: (0, n.jsx)(o.ChevronSmallRightIcon, { size: "xs", color: "currentColor" }),
                     }),
-                    (0, n.jsx)("span", { className: g.U9 }),
-                    (0, n.jsx)("span", { className: `${g.nf} ${g.dL}` }),
+                    (0, n.jsx)("span", { className: N.U9 }),
+                    (0, n.jsx)("span", { className: `${N.nf} ${N.dL}` }),
                     (0, n.jsx)(s.E, {
                         variant: "body-sm/normal",
                         color: "text-muted",
-                        className: g.MQ,
-                        children: (0, b.oX)(l),
+                        className: N.MQ,
+                        children: (0, y.oX)(l),
                     }),
                 ],
             }),
@@ -165,13 +166,13 @@ function C(e) {
                 start: l.start,
                 end: l.end,
                 extent: t,
-                barClass: `${g.M0} ${g.ab} ${g.dL}`,
-                duration: (0, b.Zy)(l.totalMs),
+                barClass: `${N.M0} ${N.ab} ${N.dL}`,
+                duration: (0, y.Zy)(l.totalMs),
             }),
         ],
     });
 }
-function w(e) {
+function M(e) {
     let { node: l } = e;
     return null == l
         ? (0, n.jsx)(s.E, {
@@ -180,17 +181,17 @@ function w(e) {
               children: "Select a span to see its details.",
           })
         : (0, n.jsxs)("div", {
-              className: g._0,
+              className: N._0,
               children: [
                   (0, n.jsxs)("div", {
-                      className: g.TQ,
+                      className: N.kc,
                       children: [
-                          (0, n.jsx)("span", { className: `${g.nf} ${N(l)}` }),
+                          (0, n.jsx)("span", { className: `${N.nf} ${$(l)}` }),
                           (0, n.jsx)(s.E, { variant: "body-sm/semibold", color: "text-strong", children: l.service }),
                           (0, n.jsx)(s.E, { variant: "body-sm/normal", color: "text-default", children: l.operation }),
                       ],
                   }),
-                  (0, b.qL)(l).map((e) => {
+                  (0, y.qL)(l).map((e) => {
                       let { title: l, rows: t } = e;
                       return (0, n.jsxs)(
                           a.Fragment,
@@ -201,7 +202,7 @@ function w(e) {
                                       : (0, n.jsx)(s.E, {
                                             variant: "body-xs/semibold",
                                             color: "text-strong",
-                                            className: g.xd,
+                                            className: N.xd,
                                             children: l,
                                         }),
                                   t.map((e) => {
@@ -220,7 +221,7 @@ function w(e) {
                                                             variant: "mono-md/bold",
                                                             color: "text-default",
                                                             selectable: !0,
-                                                            className: g.vl,
+                                                            className: N.vl,
                                                             children: t,
                                                         })
                                                       : (0, n.jsx)(s.E, {
@@ -243,16 +244,16 @@ function w(e) {
               ],
           });
 }
-function M(e) {
-    let { trace: l } = e,
-        t = a.useMemo(() => (0, k.k)(l), [l]);
-    return (0, n.jsx)(f.A, { stats: t });
-}
 function I(e) {
     let { trace: l } = e,
+        t = a.useMemo(() => (0, k.k)(l), [l]);
+    return (0, n.jsx)(g.A, { stats: t });
+}
+function A(e) {
+    let { trace: l } = e,
         t = (function (e) {
-            let l = a.useMemo(() => (null == e ? null : (0, p.TK)(e)), [e]),
-                [t, n] = a.useState(() => (null == l ? v : (0, p.hB)(l))),
+            let l = a.useMemo(() => (null == e ? null : (0, p.TK)(e, (0, v.p)(e))), [e]),
+                [t, n] = a.useState(() => (null == l ? f : (0, p.hB)(l))),
                 [r, s] = a.useState(null),
                 o = a.useRef(null == l ? new Set() : (0, p.x7)(l));
             a.useEffect(() => {
@@ -261,14 +262,14 @@ function I(e) {
                 ((o.current = (0, p.x7)(l)), n((t) => (0, p._0)(t, l, e)));
             }, [l]);
             let d = a.useMemo(() => (null == l ? [] : (0, p.wu)(l, t)), [l, t]),
-                i = a.useCallback(
+                c = a.useCallback(
                     (e) => {
                         let t = null == l ? null : (0, p.IE)(l, e);
                         null != t && n((e) => (0, p.TN)(e, t));
                     },
                     [l],
                 ),
-                c = a.useCallback((e) => {
+                i = a.useCallback((e) => {
                     n((l) => ({ ...l, revealed: new Set(l.revealed).add(e) }));
                 }, []),
                 u = a.useCallback(
@@ -293,8 +294,8 @@ function I(e) {
                 collapsed: t.collapsed,
                 selectedKey: r,
                 selected: j?.kind === "node" ? j.node : null,
-                toggle: i,
-                reveal: c,
+                toggle: c,
+                reveal: i,
                 expandSubtree: u,
                 select: s,
                 expandAll: x,
@@ -302,54 +303,54 @@ function I(e) {
                 reset: h,
             };
         })(l),
-        { rows: r, collapsed: o, selected: d, selectedKey: i, select: c, toggle: h, reveal: j, expandSubtree: y } = t,
+        { rows: r, collapsed: o, selected: d, selectedKey: c, select: i, toggle: h, reveal: j, expandSubtree: b } = t,
         k = (0, p.dj)(l),
-        f = a.useMemo(() => (0, p.nF)(k), [k]),
-        N = f.length > 1 ? ((f[1] - f[0]) / k) * 100 : 100,
-        E = g.Zu,
-        I = { "--custom-conjure-perf-trace-step": String(N) };
+        g = a.useMemo(() => (0, p.nF)(k), [k]),
+        $ = g.length > 1 ? ((g[1] - g[0]) / k) * 100 : 100,
+        E = N.Zu,
+        A = { "--custom-conjure-perf-trace-step": String($) };
     if (null != l.ended_at) {
         let e = (l.ended_at / k) * 100;
-        ((E = `${g.Zu} ${g.d3}`), (I["--custom-conjure-perf-trace-ended"] = String(e)));
+        ((E = `${N.Zu} ${N.d3}`), (A["--custom-conjure-perf-trace-ended"] = String(e)));
     }
-    let A = a.useCallback(
+    let K = a.useCallback(
         (e) => {
             let l,
-                t = r.findIndex((e) => e.key === i),
+                t = r.findIndex((e) => e.key === c),
                 n = r[t];
             if ("ArrowDown" === e.key) l = r[Math.min(r.length - 1, t + 1)];
             else if ("ArrowUp" === e.key) l = r[Math.max(0, t - 1)];
             else if (null == n) return;
             else if ("smaller" === n.kind && ("ArrowRight" === e.key || "Enter" === e.key)) j(n.parentKey);
-            else if ("node" === n.kind && "ArrowRight" === e.key && e.shiftKey) y(n.key);
+            else if ("node" === n.kind && "ArrowRight" === e.key && e.shiftKey) b(n.key);
             else if ("node" === n.kind && "ArrowRight" === e.key && o.has(n.key)) h(n.key);
             else {
                 if ("node" !== n.kind || "ArrowLeft" !== e.key || !(n.node.children.length > 0) || o.has(n.key)) return;
                 h(n.key);
             }
             (e.preventDefault(),
-                null != l && (c(l.key), document.getElementById($(l.key))?.scrollIntoView({ block: "nearest" })));
+                null != l && (i(l.key), document.getElementById(S(l.key))?.scrollIntoView({ block: "nearest" })));
         },
-        [o, y, j, r, c, i, h],
+        [o, b, j, r, i, c, h],
     );
     return (0, n.jsxs)(n.Fragment, {
         children: [
             (0, n.jsxs)(u.c, {
                 children: [
                     (0, n.jsxs)("div", {
-                        className: g.z,
+                        className: N.z,
                         children: [
                             (0, n.jsx)(s.E, {
                                 variant: "body-md/semibold",
                                 color: "text-strong",
                                 tabularNumbers: !0,
-                                children: (0, b.LK)(l),
+                                children: (0, y.LK)(l),
                             }),
                             (0, n.jsx)(s.E, {
                                 variant: "body-sm/normal",
                                 color: "text-muted",
                                 tabularNumbers: !0,
-                                children: (0, b.Tl)(l),
+                                children: (0, y.Tl)(l),
                             }),
                             null == l.started_by
                                 ? null
@@ -363,13 +364,13 @@ function I(e) {
                                 : (0, n.jsx)(s.E, {
                                       variant: "body-sm/normal",
                                       color: "text-feedback-warning",
-                                      children: `${(0, b.xo)(l.dropped)} not recorded`,
+                                      children: `${(0, y.xo)(l.dropped)} not recorded`,
                                   }),
                         ],
                     }),
-                    (0, n.jsx)(M, { trace: l }),
+                    (0, n.jsx)(I, { trace: l }),
                     (0, n.jsxs)("div", {
-                        className: g.KE,
+                        className: N.KE,
                         children: [
                             (0, n.jsx)(x.$, { size: "sm", variant: "secondary", text: "Time sinks", onClick: t.reset }),
                             (0, n.jsx)(x.$, {
@@ -395,17 +396,17 @@ function I(e) {
                         role: "tree",
                         tabIndex: 0,
                         "aria-label": "Spans",
-                        "aria-activedescendant": null == i ? void 0 : $(i),
+                        "aria-activedescendant": null == c ? void 0 : S(c),
                         className: E,
-                        style: I,
-                        onKeyDown: A,
+                        style: A,
+                        onKeyDown: K,
                         children: [
                             (0, n.jsxs)("div", {
-                                className: g.t7,
+                                className: N.t7,
                                 "aria-hidden": !0,
                                 children: [
                                     (0, n.jsx)("div", {
-                                        className: g.So,
+                                        className: N.So,
                                         children: (0, n.jsx)(s.E, {
                                             variant: "body-xs/semibold",
                                             color: "text-muted",
@@ -413,19 +414,19 @@ function I(e) {
                                         }),
                                     }),
                                     (0, n.jsx)("div", {
-                                        className: g.c1,
-                                        children: f.map((e) =>
+                                        className: N.c1,
+                                        children: g.map((e) =>
                                             (0, n.jsx)(
                                                 s.E,
                                                 {
                                                     variant: "body-xs/normal",
                                                     color: "text-muted",
                                                     tabularNumbers: !0,
-                                                    className: `${g.io} ${(e / k) * 100 > 85 ? g.L5 : ""}`,
+                                                    className: `${N.io} ${(e / k) * 100 > 85 ? N.L5 : ""}`,
                                                     style: {
                                                         "--custom-conjure-perf-trace-left": String((e / k) * 100),
                                                     },
-                                                    children: (0, b.$Q)(e),
+                                                    children: (0, y.$Q)(e),
                                                 },
                                                 e,
                                             ),
@@ -436,29 +437,29 @@ function I(e) {
                             r.map((e) =>
                                 "node" === e.kind
                                     ? (0, n.jsx)(
-                                          S,
+                                          C,
                                           {
                                               node: e.node,
                                               extent: k,
                                               collapsed: o.has(e.key),
-                                              selected: e.key === i,
-                                              onSelect: c,
+                                              selected: e.key === c,
+                                              onSelect: i,
                                               onToggle: h,
-                                              onExpandSubtree: y,
+                                              onExpandSubtree: b,
                                           },
                                           e.key,
                                       )
-                                    : (0, n.jsx)(C, { row: e, extent: k, selected: e.key === i, onReveal: j }, e.key),
+                                    : (0, n.jsx)(w, { row: e, extent: k, selected: e.key === c, onReveal: j }, e.key),
                             ),
                         ],
                     }),
                 ],
             }),
-            (0, n.jsx)(m.j, { children: (0, n.jsx)(w, { node: d }) }),
+            (0, n.jsx)(m.j, { children: (0, n.jsx)(M, { node: d }) }),
         ],
     });
 }
-function A(e) {
+function K(e) {
     let { transitionState: l, onClose: t, trace: a } = e,
         r = a?.name ?? "Perf Trace";
     return (0, n.jsxs)(h.d, {
@@ -477,12 +478,12 @@ function A(e) {
                           children: "This trace is no longer available.",
                       }),
                   })
-                : (0, n.jsx)(I, { trace: a }),
+                : (0, n.jsx)(A, { trace: a }),
         ],
     });
 }
 function T(e) {
     let { projectId: l, traceId: t, ...a } = e,
-        s = (0, r.bG)([y.A], () => y.A.getTimingTrace(l, t), [l, t]);
-    return (0, n.jsx)(A, { ...a, trace: s });
+        s = (0, r.bG)([b.A], () => b.A.getTimingTrace(l, t), [l, t]);
+    return (0, n.jsx)(K, { ...a, trace: s });
 }

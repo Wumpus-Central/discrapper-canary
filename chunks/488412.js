@@ -1,15 +1,10 @@
 n(321073);
 var l = n(697361),
-    r = n(667931);
-function i(e) {
-    if (e < 1e3) return String(e);
-    if (e >= 1e6) return `${(e / 1e6).toFixed(1)}M`;
-    let t = e / 1e3;
-    return `${t < 10 ? t.toFixed(1) : Math.round(t)}k`;
-}
+    r = n(667931),
+    i = n(691401);
 function a(e) {
     var t;
-    return (t = Math.round(e)) < 1e3 ? `${t}ms` : `${(t / 1e3).toFixed(1)}s`;
+    return (t = (0, i.K)(e)) < 1e3 ? `${t}ms` : `${(t / 1e3).toFixed(1)}s`;
 }
 function s(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "span";
@@ -32,35 +27,11 @@ n.d(
         $Q: function (e) {
             return 0 === e ? "0" : a(e);
         },
-        Jw: function (e) {
-            let { model: t } = e;
-            return 0 === t.calls
-                ? null
-                : [
-                      s(t.calls, "model call"),
-                      `${i(t.input)} in`,
-                      `${i(t.output)} out`,
-                      `${i(t.cacheRead)} cache read`,
-                      `${i(t.cacheWrite)} cache write`,
-                      d(t.costUsd),
-                  ].join(" \xb7 ");
-        },
         LK: function (e) {
             let t = (0, r.bM)(e)?.end;
             return null != t ? `${(t / 1e3).toFixed(2)}s` : (0, r.lp)(e) ? "interrupted" : "still running";
         },
         Pv: { running: "Running", ok: "Done", error: "Failed" },
-        Rx: {
-            op: "Operation",
-            model: "Model",
-            tool: "Tool",
-            setup: "Setup",
-            worktree: "Git worktree",
-            sandbox: "Sandbox",
-            build: "Build",
-            platform: "Platform",
-            other: "Other",
-        },
         Tl: function (e) {
             return [
                 (0, l.R)(new Date(e.started_at).toISOString()) ?? "",
@@ -70,7 +41,14 @@ n.d(
                 .filter((e) => "" !== e)
                 .join(" \xb7 ");
         },
+        UK: d,
         Zy: a,
+        _y: function (e) {
+            if (e < 1e3) return String(e);
+            if (e >= 1e6) return `${(e / 1e6).toFixed(1)}M`;
+            let t = e / 1e3;
+            return `${t < 10 ? t.toFixed(1) : Math.round(t)}k`;
+        },
         n2: function (e) {
             return e.marker ? `at ${a(e.start)}` : u(e);
         },

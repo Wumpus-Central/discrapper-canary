@@ -1,51 +1,43 @@
-var l = n(667931);
-function r(e) {
-    let t = (0, l.W7)(e),
-        n = new Map(),
-        r = { calls: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0, costUsd: 0 };
-    for (let a of e.spans) {
-        let { service: e, category: s } = (0, l.N5)(a);
-        (n.set(s, (n.get(s) ?? 0) + (t.get(a.id) ?? 0)),
-            "model" === e &&
-                ((r.calls += 1),
-                (r.input += i(a, "in")),
-                (r.output += i(a, "out")),
-                (r.cacheRead += i(a, "cache_read")),
-                (r.cacheWrite += i(a, "cache_write")),
-                (r.costUsd += i(a, "cost_usd"))));
-    }
-    let a = l.BF.map((e) => ({ category: e, ms: n.get(e) ?? 0 }));
-    return { categories: a, busyMs: a.reduce((e, t) => e + t.ms, 0), model: r };
-}
+var l = n(659813),
+    r = n(667931);
 function i(e, t) {
-    let n = e.attrs?.[t];
-    return "number" == typeof n ? n : 0;
+    let n = (0, r.W7)(e),
+        l = new Map();
+    for (let i of e.spans) {
+        let { service: e } = (0, r.N5)(i),
+            a = t.categorize(i, e),
+            s = n.get(i.id) ?? 0;
+        l.set(a, (l.get(a) ?? 0) + s);
+    }
+    return t.categories.map((e) => {
+        let { id: t } = e;
+        return { category: t, ms: l.get(t) ?? 0 };
+    });
+}
+function a(e) {
+    return e.reduce((e, t) => e + t.ms, 0);
 }
 n.d(
     t,
     {},
     {
-        J: function (e) {
-            let t = e.map(r);
-            function n(e) {
-                return t.reduce((t, n) => t + e(n), 0);
-            }
-            return {
-                categories: l.BF.map((e) => ({
-                    category: e,
-                    ms: n((t) => t.categories.find((t) => t.category === e)?.ms ?? 0),
-                })),
-                busyMs: n((e) => e.busyMs),
-                model: {
-                    calls: n((e) => e.model.calls),
-                    input: n((e) => e.model.input),
-                    output: n((e) => e.model.output),
-                    cacheRead: n((e) => e.model.cacheRead),
-                    cacheWrite: n((e) => e.model.cacheWrite),
-                    costUsd: n((e) => e.model.costUsd),
-                },
-            };
+        J: function (e, t) {
+            let n = t.map((t) => i(t, e)),
+                l = e.categories.map((e, t) => {
+                    let { id: l } = e;
+                    return { category: l, ms: n.reduce((e, n) => e + n[t].ms, 0) };
+                }),
+                r = n.reduce((e, t) => e + a(t), 0),
+                s = null;
+            return (null != e.summary && (s = e.summary(t)), { categorySet: e, categories: l, busyMs: r, summary: s });
         },
-        k: r,
+        k: function (e) {
+            let t = (0, l.p)(e),
+                n = i(e, t),
+                r = null;
+            return (
+                null != t.summary && (r = t.summary([e])), { categorySet: t, categories: n, busyMs: a(n), summary: r }
+            );
+        },
     },
 );

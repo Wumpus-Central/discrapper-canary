@@ -826,40 +826,50 @@
     inset-inline-end: calc((100 - var(--custom-conjure-perf-trace-left))*1% + var(--space-6))
 }
 
-.categoryOp_wfmW80 {
+.categorySlot0_wfmW80 {
     background: var(--chart-categorical-1)
 }
 
-.categoryModel_wfmW80 {
+.categorySlot1_wfmW80 {
     background: var(--chart-categorical-6)
 }
 
-.categoryTool_wfmW80 {
+.categorySlot2_wfmW80 {
     background: var(--chart-categorical-8)
 }
 
-.categorySetup_wfmW80 {
+.categorySlot3_wfmW80 {
     background: var(--chart-categorical-9)
 }
 
-.categoryWorktree_wfmW80 {
+.categorySlot4_wfmW80 {
     background: var(--chart-categorical-3)
 }
 
-.categorySandbox_wfmW80 {
+.categorySlot5_wfmW80 {
     background: var(--chart-categorical-2)
 }
 
-.categoryBuild_wfmW80 {
+.categorySlot6_wfmW80 {
     background: var(--chart-categorical-4)
 }
 
-.categoryPlatform_wfmW80 {
+.categorySlot7_wfmW80 {
     background: var(--chart-categorical-5)
 }
 
-.categoryOther_wfmW80 {
+.categorySlot8_wfmW80 {
     background: var(--chart-categorical-7)
+}
+
+.categorySlot9_wfmW80 {
+    background: repeating-linear-gradient(135deg, currentcolor 0 2px, transparent 2px 4px);
+    color: var(--chart-neutral)
+}
+
+.swatch_wfmW80.categorySlot9_wfmW80 {
+    background: transparent;
+    box-shadow: inset 0 0 0 2px currentcolor
 }
 
 .smaller_wfmW80 {
@@ -1061,4 +1071,4 @@
     flex: none
 }
 
-/*# sourceMappingURL=96db69061465ceea.css.map*/
+/*# sourceMappingURL=81442ec97d8e8112.css.map*/

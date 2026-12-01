@@ -1,87 +1,81 @@
 var l = n(477900);
 n(582128);
 var r = n(834730),
-    i = n(488412),
-    a = n(667931),
+    i = n(41797),
+    a = n(488412),
     s = n(872892);
-let u = {
-    op: s.Q,
-    model: s.i3,
-    tool: s.dH,
-    setup: s.kc,
-    worktree: s.Qx,
-    sandbox: s.QH,
-    build: s.F1,
-    platform: s.Op,
-    other: s.fv,
-};
+let u = [s.HQ, s.Os, s.V, s.OT, s.Vp, s.a4, s.H$, s.ON, s.H2, s.OE];
+function o(e, t) {
+    return u[(0, i.rD)(e, t)];
+}
 n.d(
     t,
     {},
     {
         A: function (e) {
             let { stats: t } = e,
-                n = (0, i.Jw)(t);
+                { categorySet: n } = t;
             return (0, l.jsxs)("div", {
                 className: s.M1,
                 children: [
                     (0, l.jsx)("div", {
                         className: s.Fc,
                         "aria-hidden": !0,
-                        children: t.categories.map((e) => {
-                            let { category: t, ms: n } = e;
-                            return 0 === n
+                        children: t.categories.map((e, t) => {
+                            let { category: r, ms: i } = e;
+                            return 0 === i
                                 ? null
                                 : (0, l.jsx)(
                                       "div",
                                       {
-                                          className: `${s.DJ} ${u[t]}`,
-                                          style: { "--custom-conjure-perf-trace-weight": String(n) },
+                                          className: `${s.DJ} ${o(n, t)}`,
+                                          style: { "--custom-conjure-perf-trace-weight": String(i) },
                                       },
-                                      t,
+                                      r,
                                   );
                         }),
                     }),
                     (0, l.jsx)("div", {
                         className: s.o1,
-                        children: a.BF.map((e) => {
-                            let n = (0, i.qO)(t, e);
+                        children: n.categories.map((e, i) => {
+                            let { id: u, label: c } = e,
+                                d = (0, a.qO)(t, u);
                             return (0, l.jsxs)(
                                 "span",
                                 {
                                     className: s.fI,
                                     children: [
-                                        (0, l.jsx)("span", { className: `${s.nf} ${u[e]}` }),
+                                        (0, l.jsx)("span", { className: `${s.nf} ${o(n, i)}` }),
                                         (0, l.jsx)(r.E, {
                                             variant: "body-xs/normal",
                                             color: "text-muted",
-                                            children: i.Rx[e],
+                                            children: c,
                                         }),
-                                        null == n
+                                        null == d
                                             ? null
                                             : (0, l.jsx)(r.E, {
                                                   variant: "body-xs/normal",
                                                   color: "text-subtle",
                                                   tabularNumbers: !0,
-                                                  children: n,
+                                                  children: d,
                                               }),
                                     ],
                                 },
-                                e,
+                                u,
                             );
                         }),
                     }),
-                    null == n
+                    null == t.summary
                         ? null
                         : (0, l.jsx)(r.E, {
                               variant: "body-sm/normal",
                               color: "text-default",
                               tabularNumbers: !0,
-                              children: n,
+                              children: t.summary,
                           }),
                 ],
             });
         },
-        o: u,
+        d: u,
     },
 );
