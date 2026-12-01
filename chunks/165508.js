@@ -32,8 +32,8 @@ a.d(
                             a.e(504917),
                             a.e(454048),
                             a.e(639416),
-                            a.e(846522),
-                        ]).then(a.bind(a, 198725));
+                            a.e(475918),
+                        ]).then(a.bind(a, 571041));
                         return (a) =>
                             (0, c.jsx)(e, {
                                 onCaptchaVerify: (e, a) => t({ captcha_key: e, captcha_rqtoken: a }),
@@ -60,8 +60,8 @@ a.d(
                                 a.e(504917),
                                 a.e(454048),
                                 a.e(639416),
-                                a.e(846522),
-                            ]).then(a.bind(a, 198725));
+                                a.e(475918),
+                            ]).then(a.bind(a, 571041));
                             return (a) =>
                                 (0, c.jsx)(r, {
                                     onCaptchaVerify: (t, a) =>
