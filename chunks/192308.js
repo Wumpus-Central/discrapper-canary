@@ -186,9 +186,11 @@ n.d(
             for (let n of u) for (let i of e[n] ?? []) t.add(i.key);
             return t;
         },
-        LA: function (e) {
-            let { default: t, popout: n } = A();
-            return n.length > 0 ? n.at(-1)?.key === e : t.at(-1)?.key === e;
+        LA: function (e, t) {
+            let n = A();
+            if (null != t) return n[t]?.at(-1)?.key === e;
+            let { default: i, popout: r } = n;
+            return r.length > 0 ? r.at(-1)?.key === e : i.at(-1)?.key === e;
         },
         Oo: h,
         PD: function (e) {
