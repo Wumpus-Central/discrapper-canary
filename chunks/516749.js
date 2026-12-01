@@ -2,7 +2,7 @@ a.d(e, { W: () => c });
 var i = a(477900),
     o = a(582128);
 let r =
-    "https://cdn.discordapp.com/assets/content/a92cd71dcc820cb3dde8b62ccc99034f63ae3eba3fcb596d126bcf16451ed5ba.riv";
+    "https://cdn.discordapp.com/assets/content/3fce2ec256fa8e4e6a52b1e2586e3eb6b66252958a02d9121cc1320182f7c312.riv";
 var g = a(729901),
     n = a(611361),
     m = a(799226),
