@@ -809,6 +809,8 @@
     --custom-emoji-picker-grid-gap: 2px;
     --custom-emoji-picker-item-radius: var(--radius-sm);
     --custom-emoji-picker-item-selected-background: var(--background-mod-subtle);
+    --custom-emoji-picker-item-dragging-background: var(--background-mod-normal);
+    --custom-emoji-picker-item-drop-target-background: var(--background-mod-strong);
     --custom-emoji-picker-row-inset: var(--space-12);
     --custom-emoji-picker-row-end-inset: var(--space-4);
     --custom-emoji-picker-scrollbar-width: var(--space-8);
@@ -1484,6 +1486,24 @@
     background-color: var(--custom-emoji-picker-item-selected-background)
 }
 
+.emojiItem_mq6_DG.emojiItemDragging_mq6_DG {
+    background-color: var(--custom-emoji-picker-item-dragging-background);
+    outline: 1px dashed var(--border-subtle);
+    outline-offset: -1px
+}
+
+.emojiItem_mq6_DG.emojiItemDragging_mq6_DG>* {
+    opacity: 0
+}
+
+.emojiItem_mq6_DG.emojiItemDropTarget_mq6_DG {
+    background-color: var(--custom-emoji-picker-item-drop-target-background)
+}
+
+.emojiItem_mq6_DG[draggable=true] img {
+    -webkit-user-drag: none
+}
+
 .emojiItem_mq6_DG:after {
     border: 3px solid var(--yellow-300);
     border-radius: 100%;
@@ -1548,12 +1568,14 @@
     z-index: 1
 }
 
+.enable-forced-colors .emojiItem_mq6_DG.emojiItemDropTarget_mq6_DG,
 .enable-forced-colors .emojiItem_mq6_DG.emojiItemSelected_mq6_DG {
     background-color: HighlightText;
     outline: 1px solid Highlight;
     outline-offset: -1px
 }
 
+.enable-forced-colors .emojiItem_mq6_DG.emojiItemDropTarget_mq6_DG:before,
 .enable-forced-colors .emojiItem_mq6_DG.emojiItemSelected_mq6_DG:before {
     border-color: Highlight
 }
@@ -1925,4 +1947,4 @@
     border-color: Highlight
 }
 
-/*# sourceMappingURL=600210.937a74469eb36060.css.map*/
+/*# sourceMappingURL=600210.09304a7b43c7d1c5.css.map*/

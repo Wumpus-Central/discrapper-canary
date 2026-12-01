@@ -73,6 +73,24 @@ n.d(
                     N.Sb.INFREQUENT_USER_ACTION,
                 );
         },
+        Sx: function (e, t) {
+            let n = x(e),
+                i = x(t);
+            null != n &&
+                null != i &&
+                n !== i &&
+                h.bW.updateAsync(
+                    "favoriteEmojis",
+                    (e) => {
+                        e.emojis = y(e.emojis);
+                        let t = e.emojis.indexOf(n),
+                            s = e.emojis.indexOf(i);
+                        if (-1 === t || -1 === s || t === s) return !1;
+                        (e.emojis.splice(t, 1), e.emojis.splice(s, 0, n));
+                    },
+                    N.Sb.INFREQUENT_USER_ACTION,
+                );
+        },
         V4: function (e) {
             let t = x(e);
             null != t &&
@@ -118,5 +136,6 @@ n.d(
                     () => o.h.dispatch({ type: "EMOJI_FETCH_FAILURE", guildId: e }),
                 ));
         },
+        oF: x,
     },
 );

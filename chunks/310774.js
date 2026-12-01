@@ -15,6 +15,8 @@ e.exports = {
     X$: "emojiListRowMediumSize_mq6_DG",
     _X: "emojiItem_mq6_DG",
     Bx: "emojiItemSelected_mq6_DG",
+    XC: "emojiItemDragging_mq6_DG",
+    AC: "emojiItemDropTarget_mq6_DG",
     TV: "showPulse_mq6_DG",
     lG: "emojiItemLarge_mq6_DG",
     Lh: "emojiItemMedium_mq6_DG",
