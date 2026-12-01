@@ -70,6 +70,11 @@ function O(e) {
                 position: "top",
                 title: M.intl.string(S.default["3NxgUL"]),
                 body: M.intl.string(S.default.IMRvdN),
+                graphic: {
+                    type: "image",
+                    src: "https://cdn.discordapp.com/assets/content/0ed2cb5c7833180003f32222a4d48ba7b31efa975edb4a59be45e6c9a007b2f0.svg",
+                    aspectRatio: "6/4",
+                },
                 gradientColor: "nitro-pink",
                 actions: [
                     {
