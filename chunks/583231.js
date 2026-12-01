@@ -1,12 +1,14 @@
 var r = n(988665),
     s = n(822382),
     u = n(743175);
-(n(160963), n(163839));
-var l = n(652215),
-    i = n(768570);
-let a = new Set([l.LWr.FILTER_IN, l.LWr.ANSWER_IN]);
-function c(e) {
-    return e.type !== r.dL && !a.has(e.type);
+n(160963);
+var l = n(967778);
+n(163839);
+var i = n(652215),
+    a = n(768570);
+let c = new Set([i.LWr.FILTER_IN, i.LWr.ANSWER_IN]);
+function d(e) {
+    return e.type !== r.dL && !c.has(e.type);
 }
 n.d(
     t,
@@ -25,25 +27,24 @@ n.d(
             let r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : u.A,
                 l = (0, s.mt)(e);
             if (null == l) return 0;
-            let a = r.getAnswer(l, (0, s.T4)(e, i.$H.MESSAGES, t))?.citations.length ?? 0;
-            return n ? Math.min(a, 3) : a;
+            let i = r.getAnswer(l, (0, s.T4)(e, a.$H.MESSAGES, t))?.citations.length ?? 0;
+            return n ? Math.min(i, 3) : i;
         },
         qi: function (e, t) {
-            var n;
-            if ((n = e).type !== l.I4_.GUILD && n.type !== l.I4_.GUILD_CHANNEL) return null;
-            let r = (0, s.mt)(e);
-            if (null == r) return null;
-            let u = (0, s.T4)(e, i.$H.MESSAGES, t),
-                a = (0, s._o)(t),
-                d = (0, s.Zf)(a),
-                g = (0, s.Pp)(a);
-            return a.some(c)
+            if (!(0, l.y)(e)) return null;
+            let n = (0, s.mt)(e);
+            if (null == n) return null;
+            let r = (0, s.T4)(e, a.$H.MESSAGES, t),
+                u = (0, s._o)(t),
+                i = (0, s.Zf)(u),
+                c = (0, s.Pp)(u);
+            return u.some(d)
                 ? null
                 : {
-                      queryText: g,
-                      requestKey: u,
-                      guildId: r,
-                      channelIds: d.channel_id ?? [],
+                      queryText: c,
+                      requestKey: r,
+                      guildId: n,
+                      channelIds: i.channel_id ?? [],
                       searchContext: e,
                       searchQueryString: t,
                   };
