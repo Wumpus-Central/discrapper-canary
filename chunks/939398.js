@@ -1,8 +1,8 @@
 var t = n(582128),
     u = n(598748),
     i = n(991690),
-    r = n(855986),
-    a = n(294323),
+    a = n(855986),
+    r = n(294323),
     d = n(627363),
     o = n(457827),
     c = n(25451),
@@ -35,25 +35,25 @@ n.d(
                     supportsOverlay: R = !1,
                     previewAppChannels: I = _,
                     previewViews: P = v,
-                    initialSelection: x,
-                    onSelectionChange: A,
+                    initialSelection: S,
+                    onSelectionChange: x,
                 } = e,
-                [S, M] = t.useState(x?.mode ?? null),
-                [O, T] = t.useState(x?.frameSurface ?? null),
-                [j, G] = t.useState(x?.appChannel ?? null),
-                [B, N] = t.useState(x?.view ?? null),
-                [L, Y] = t.useState(l);
-            L !== l && (Y(l), null != L && (M(null), T(null), G(null), N(null)));
-            let D = t.useRef(A);
+                [A, M] = t.useState(S?.mode ?? null),
+                [j, G] = t.useState(S?.frameSurface ?? null),
+                [O, T] = t.useState(S?.appChannel ?? null),
+                [B, N] = t.useState(S?.view ?? null),
+                [D, L] = t.useState(l);
+            D !== l && (L(l), null != D && (M(null), G(null), T(null), N(null)));
+            let Y = t.useRef(x);
             (t.useLayoutEffect(() => {
-                D.current = A;
+                Y.current = x;
             }),
                 t.useEffect(() => {
-                    D.current?.({ mode: S, frameSurface: O, appChannel: j, view: B });
-                }, [S, O, j, B]));
+                    Y.current?.({ mode: A, frameSurface: j, appChannel: O, view: B });
+                }, [A, j, O, B]));
             let H = null != n && n === l ? n : null,
-                F = (0, r.bG)([s.default], () => s.default.getId()),
-                { applicationWidgetConfig: U } = (0, a.A)(F, H ?? void 0),
+                F = (0, a.bG)([s.default], () => s.default.getId()),
+                { applicationWidgetConfig: U } = (0, r.A)(F, H ?? void 0),
                 J = U?.surfaces,
                 W = (0, m.yZ)({
                     widgetTop: J?.[u.m.WIDGET_TOP] != null,
@@ -81,38 +81,38 @@ n.d(
                     testAppAuthorizationMissing: b,
                 }),
                 en = t.useMemo(() => (ee ? g : (0, f.hR)(w)), [ee, w]),
-                et = (0, f.PH)(O, en),
+                et = (0, f.PH)(j, en),
                 eu = ee
                     ? (P.find((e) => {
                           let { id: l } = e;
                           return l === B;
                       }) ?? P[0])
                     : null,
-                ei = ee ? null : k(j, et, I),
-                er = eu?.id ?? ei,
-                ea = t.useMemo(() => (null == er ? void 0 : { customId: er }), [er]);
+                ei = ee ? null : k(O, et, I),
+                ea = eu?.id ?? ei,
+                er = t.useMemo(() => (null == ea ? void 0 : { customId: ea }), [ea]);
             return (
                 t.useEffect(() => {
                     if (null != l)
                         for (let e of (0, p.Mm)(l)) {
                             let l = e.surface.type !== (0, f.BR)(et),
-                                n = (((0, h.x1)(e) ? e.data.launch.customId : e.launch?.customId) ?? null) !== er;
+                                n = (((0, h.x1)(e) ? e.data.launch.customId : e.launch?.customId) ?? null) !== ea;
                             (l || n) && (0, o.r)(e.id);
                         }
-                }, [l, et, er]),
+                }, [l, et, ea]),
                 {
                     availability: el,
                     isResolving: K,
-                    activeMode: K ? null : (0, m.Qs)(S, el),
+                    activeMode: K ? null : (0, m.Qs)(A, el),
                     setMode: M,
                     frameSurface: et,
                     frameSurfaceOptions: en,
-                    setFrameSurface: T,
+                    setFrameSurface: G,
                     appChannel: ei,
-                    setAppChannel: G,
+                    setAppChannel: T,
                     view: eu,
                     setView: N,
-                    frameLaunchParams: ea,
+                    frameLaunchParams: er,
                     widgetApplicationId: H,
                 }
             );

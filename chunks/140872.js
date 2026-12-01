@@ -876,8 +876,8 @@ function e8(e) {
         }),
     });
 }
-var e5 = n(710135);
-function e3(e) {
+var e3 = n(710135);
+function e5(e) {
     let { application: t, guild: n, integration: i, ...s } = e,
         a = (0, w.iD)(n.id, t.id);
     function r() {
@@ -913,7 +913,7 @@ function e6(e) {
         ),
         A = (0, o.bG)([p.A], () => p.A.can(ex.xBc.MANAGE_WEBHOOKS, t), [t]),
         b = s.useCallback(() => {
-            c() && (0, N.qf)((e) => (0, l.jsx)(e3, { guild: t, application: d, integration: u, ...e }));
+            c() && (0, N.qf)((e) => (0, l.jsx)(e5, { guild: t, application: d, integration: u, ...e }));
         }, [d, c, t, u]),
         f = s.useMemo(() => {
             let e = [
@@ -936,7 +936,7 @@ function e6(e) {
                 eg(d, u)
                     ? (0, l.jsx)(eR, { guild: t, applicationIntegration: n })
                     : (0, l.jsx)(E.Z, {
-                          className: e5.aM,
+                          className: e3.aM,
                           editable: !0,
                           children: (0, l.jsx)(I.E, {
                               color: "text-muted",
@@ -954,12 +954,12 @@ function e6(e) {
                 details: f,
                 isHeader: !0,
             }),
-            d?.description != null ? (0, l.jsx)(eo.A, { userBio: d.description, className: e5.ux }) : null,
+            d?.description != null ? (0, l.jsx)(eo.A, { userBio: d.description, className: e3.ux }) : null,
             h ? (0, l.jsx)(ea, { application: d, canNavigate: c, guildId: t.id, hasCommandsScope: eh(u) }) : null,
-            (0, l.jsx)(T.c, { className: e5.zN }),
+            (0, l.jsx)(T.c, { className: e3.zN }),
             null != d.bot
                 ? (0, l.jsxs)("div", {
-                      className: e5.uW,
+                      className: e3.uW,
                       children: [
                           (0, l.jsx)(W, {
                               icon: (0, l.jsx)(y.RobotIcon, { size: "xs", color: "currentColor" }),
@@ -970,7 +970,7 @@ function e6(e) {
                   })
                 : null,
             (0, l.jsxs)("div", {
-                className: e5.uW,
+                className: e3.uW,
                 children: [
                     (0, l.jsx)(W, {
                         icon: (0, l.jsx)(S.WebhookIcon, { size: "md", color: "currentColor" }),
@@ -985,7 +985,7 @@ function e6(e) {
                               canNavigate: c,
                           })
                         : (0, l.jsx)(E.Z, {
-                              className: e5.aM,
+                              className: e3.aM,
                               editable: !0,
                               children: (0, l.jsx)(I.E, {
                                   color: "text-muted",
@@ -995,9 +995,9 @@ function e6(e) {
                           }),
                 ],
             }),
-            (0, l.jsx)(T.c, { className: e5.zN }),
+            (0, l.jsx)(T.c, { className: e3.zN }),
             (0, l.jsxs)(g.A, {
-                className: e5.uW,
+                className: e3.uW,
                 justify: g.A.Justify.BETWEEN,
                 align: g.A.Align.CENTER,
                 children: [
@@ -1813,8 +1813,8 @@ var tB = n(881636),
     t2 = n(381616),
     t1 = n(488995),
     t8 = n(258576),
-    t5 = n(638594);
-function t3(e) {
+    t3 = n(638594);
+function t5(e) {
     let { query: t, setQuery: n } = e,
         i = s.useCallback(
             (e) => {
@@ -1823,7 +1823,7 @@ function t3(e) {
             [n],
         );
     return (0, l.jsx)("div", {
-        className: t5.MT,
+        className: t3.MT,
         children: (0, l.jsx)(H.I, {
             query: t,
             onChange: i,
@@ -2021,12 +2021,12 @@ function t6(e) {
         (x = (0, l.jsxs)(g.A, {
             direction: g.A.Direction.VERTICAL,
             align: g.A.Align.CENTER,
-            className: t5.Kl,
+            className: t3.Kl,
             children: [
-                (0, l.jsx)("img", { alt: "", src: h, className: t5.s1 }),
+                (0, l.jsx)("img", { alt: "", src: h, className: t3.s1 }),
                 (0, l.jsx)(E.Z, {
                     editable: !0,
-                    className: t5.$N,
+                    className: t3.$N,
                     children: (0, l.jsx)(I.E, {
                         color: "text-muted",
                         variant: "body-sm/normal",
@@ -2037,11 +2037,11 @@ function t6(e) {
         })),
         (A = (0, l.jsx)(E.Z, {
             editable: !0,
-            className: t5.$N,
+            className: t3.$N,
             children: (0, l.jsxs)("div", {
-                className: t5.q6,
+                className: t3.q6,
                 children: [
-                    (0, l.jsx)(tD, { alt: "", ariaHidden: !0, height: 140, className: t5.QT }),
+                    (0, l.jsx)(tD, { alt: "", ariaHidden: !0, height: 140, className: t3.QT }),
                     (0, l.jsx)(c.D, {
                         color: "text-default",
                         variant: "heading-xl/semibold",
@@ -2068,7 +2068,7 @@ function t6(e) {
         })),
         (eO = eh > 0 ? x : A));
     let ew = ek.length > 0 || 0 === eS.length,
-        eL = eh > 4 ? (0, l.jsx)(t3, { query: Q, setQuery: Z }) : null,
+        eL = eh > 4 ? (0, l.jsx)(t5, { query: Q, setQuery: Z }) : null,
         eR = f.A.getArticleURL(ex.MVz.INTEGRATIONS),
         eM = null != P ? X.t.YV0vh6 : X.t.FnZEJs,
         e_ = [];
@@ -2147,7 +2147,7 @@ function t6(e) {
                         name: X.intl.string(X.t.q4pBG3),
                         icon: k.icon.whiteSVG,
                         iconBackgroundColor: k.color,
-                        iconClassName: t5.tV,
+                        iconClassName: t3.tV,
                         buttonText: b,
                         onButtonClick: v,
                         trailing: y,
@@ -2173,7 +2173,7 @@ function t6(e) {
                         name: X.intl.string(X.t.aS6cK4),
                         icon: M.icon.whiteSVG,
                         iconBackgroundColor: M.color,
-                        iconClassName: t5.tV,
+                        iconClassName: t3.tV,
                         buttonText: O,
                         onButtonClick: L,
                         trailing: R,
@@ -2187,19 +2187,19 @@ function t6(e) {
     return (0, l.jsxs)(l.Fragment, {
         children: [
             (0, l.jsx)(I.E, { variant: "body-sm/normal", children: X.intl.format(eM, { helpdeskArticle: eR }) }),
-            (0, l.jsx)(T.c, { className: t5.yF }),
+            (0, l.jsx)(T.c, { className: t3.yF }),
             U || J || null == _
-                ? (0, l.jsx)(tH.y, { className: t5.__invalid_spinner, type: tH.y.Type.SPINNING_CIRCLE })
+                ? (0, l.jsx)(tH.y, { className: t3.__invalid_spinner, type: tH.y.Type.SPINNING_CIRCLE })
                 : (0, l.jsxs)(l.Fragment, {
                       children: [
                           e_,
                           eP &&
                               (0, l.jsxs)(l.Fragment, {
                                   children: [
-                                      e_.length > 0 ? (0, l.jsx)(T.c, { className: t5.yF }) : null,
+                                      e_.length > 0 ? (0, l.jsx)(T.c, { className: t3.yF }) : null,
                                       (0, l.jsx)(c.D, {
                                           variant: "heading-sm/semibold",
-                                          className: t5.bV,
+                                          className: t3.bV,
                                           children: X.intl.string(X.t.oAvIAg),
                                       }),
                                       (0, l.jsx)(tM, {
@@ -2208,7 +2208,7 @@ function t6(e) {
                                           showApplicationImage: !0,
                                           name: ei.name,
                                           hasNextSection: !0,
-                                          iconClassName: t5.d0,
+                                          iconClassName: t3.d0,
                                           trailing: (0, l.jsx)(tf.PencilIcon, { size: "xs" }),
                                       }),
                                   ],
@@ -2216,14 +2216,14 @@ function t6(e) {
                           et
                               ? (0, l.jsxs)(l.Fragment, {
                                     children: [
-                                        e_.length > 0 || eP ? (0, l.jsx)(T.c, { className: t5.yF }) : null,
+                                        e_.length > 0 || eP ? (0, l.jsx)(T.c, { className: t3.yF }) : null,
                                         ep > 0 ? eL : null,
                                         ew
                                             ? (0, l.jsxs)(l.Fragment, {
                                                   children: [
                                                       (0, l.jsx)(c.D, {
                                                           variant: "heading-sm/semibold",
-                                                          className: t5.bV,
+                                                          className: t3.bV,
                                                           children: X.intl.string(X.t.pUBKht),
                                                       }),
                                                       ep > 0 ? null : eL,
@@ -2234,10 +2234,10 @@ function t6(e) {
                                         eS.length > 0
                                             ? (0, l.jsxs)(l.Fragment, {
                                                   children: [
-                                                      ew ? (0, l.jsx)(T.c, { className: t5.yF }) : null,
+                                                      ew ? (0, l.jsx)(T.c, { className: t3.yF }) : null,
                                                       (0, l.jsx)(c.D, {
                                                           variant: "heading-sm/semibold",
-                                                          className: t5.bV,
+                                                          className: t3.bV,
                                                           children: X.intl.string(t8.default.EPSYTs),
                                                       }),
                                                       eS,

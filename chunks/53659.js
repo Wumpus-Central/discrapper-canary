@@ -1,4 +1,4 @@
-e.exports = {
+t.exports = {
     hF: "thinkingTrigger_DbnjMp",
     bl: "thinkingDots_DbnjMp",
     xu: "thinkingLabel_DbnjMp",

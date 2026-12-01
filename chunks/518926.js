@@ -19,8 +19,8 @@ let d = s.memo(function (t) {
             offsetYPercentageMax: m,
             offsetYPercentageMin: g,
             customConfettiCanvas: A,
-            speedValues: R = o,
-            dragCoefficientValue: x = 1.66,
+            speedValues: x = o,
+            dragCoefficientValue: R = 1.66,
             onAnimationEnd: y,
         } = t,
         [C, S] = s.useState(null),
@@ -64,7 +64,7 @@ let d = s.memo(function (t) {
                                     size: { type: "static-random", minValue: 28, maxValue: 28 },
                                     dragCoefficient: { type: "static", value: r },
                                 };
-                            })(e.getBoundingClientRect(), p, h, m, g, R, x),
+                            })(e.getBoundingClientRect(), p, h, m, g, x, R),
                             f ?? 50,
                         ),
                             n === t.length - 1 && null != y && E(!0));
@@ -74,7 +74,7 @@ let d = s.memo(function (t) {
                     for (let e of t) clearTimeout(e);
                 }
             );
-        }, [T, e, c, f, p, h, m, g, R, x, y]),
+        }, [T, e, c, f, p, h, m, g, x, R, y]),
         (0, n.jsx)(l.K_, { ref: S, sprites: v ?? a.uI, colors: i ?? a._t, spriteWidth: 28, spriteHeight: 28 })
     );
 });

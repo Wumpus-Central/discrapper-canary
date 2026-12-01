@@ -9,7 +9,7 @@
                 socket = null;
                 supportsPublishOptions = !1;
                 open(e) {
-                    let { url: t, ticket: n, templateId: r, onEvent: s, onPong: o, onClose: i, onError: l } = e;
+                    let { url: t, ticket: n, templateId: r, onEvent: s, onPong: i, onClose: o, onError: l } = e;
                     this.close();
                     let a = t.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:"),
                         c = new URLSearchParams({
@@ -23,7 +23,7 @@
                         d.addEventListener("message", (e) => {
                             let t;
                             if (this.socket === d) {
-                                if ("pong" === e.data) return void o?.();
+                                if ("pong" === e.data) return void i?.();
                                 try {
                                     t = JSON.parse(e.data);
                                 } catch (e) {
@@ -37,7 +37,7 @@
                             this.socket === d && l?.(e);
                         }),
                         d.addEventListener("close", () => {
-                            this.socket === d && i?.();
+                            this.socket === d && o?.();
                         }));
                 }
                 sendPublishScheduleMessage(e) {
@@ -54,8 +54,8 @@
                     let {
                         templateId: r,
                         remix: s,
-                        copy: o,
-                        clarificationAnswers: i,
+                        copy: i,
+                        clarificationAnswers: o,
                         linkEmbeds: l,
                     } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
@@ -68,8 +68,8 @@
                             attachment_ids: n,
                             template_id: r,
                             remix: s,
-                            copy: o,
-                            clarification_answers: i,
+                            copy: i,
+                            clarification_answers: o,
                             link_embeds: l,
                         }),
                     );

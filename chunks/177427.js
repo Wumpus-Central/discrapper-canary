@@ -1,4 +1,4 @@
-e.exports = {
+t.exports = {
     KE: "toolbar_qaPTLC",
     IQ: "toolbarStatus_qaPTLC",
     uW: "section_qaPTLC",

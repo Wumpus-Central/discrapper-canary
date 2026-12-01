@@ -39,8 +39,8 @@ n.d(
                 {
                     selectedPlan: R,
                     selectedPlanPrice: O,
-                    isPrepaid: M,
-                    isPlansEligibleForDiscount: L,
+                    isPrepaid: L,
+                    isPlansEligibleForDiscount: M,
                     shouldShowHRKEuroWarning: k,
                     shouldShowTotalInSubscriptionFlow: w,
                     shouldShowTrialOrDiscountLayout: D,
@@ -98,7 +98,7 @@ n.d(
                             discountInfo: e.premiumDiscountInfo,
                         })),
                         j = (0, o.bG)([E.default], () => E.default.locale),
-                        { discountOffer: R, discountAmountOff: O, applicablePlan: M } = N;
+                        { discountOffer: R, discountAmountOff: O, applicablePlan: L } = N;
                     return i.useMemo(
                         () =>
                             e.map((e) => {
@@ -108,8 +108,8 @@ n.d(
                                     { isCurrentPlan: m, disabled: E } = (0, C.cD)(T, e),
                                     N = S.A.get(e);
                                 a()(null != N, "Missing subscriptionPlan");
-                                let L = (0, g.L_)({ planId: e, isGift: b, priceOptions: u, subscriptionPlan: N }),
-                                    k = null != L && null == R,
+                                let M = (0, g.L_)({ planId: e, isGift: b, priceOptions: u, subscriptionPlan: N }),
+                                    k = null != M && null == R,
                                     w = (0, g.y8)(e, !1, b, u),
                                     D = (0, f.gS)(T, N, {
                                         userLocale: j,
@@ -117,7 +117,7 @@ n.d(
                                         shouldShowSavingsPercent: k,
                                         isGift: b,
                                         planId: e,
-                                        savingsPercent: L,
+                                        savingsPercent: M,
                                         priceOptions: u,
                                         isEligibleForTrial: d,
                                     }),
@@ -139,13 +139,13 @@ n.d(
                                             : (0, I.$g)(e.amount, e.currency);
                                     })(w, { isEligibleForTrial: d }),
                                     F = G,
-                                    B = r && null != M && e === M ? O : null;
+                                    B = r && null != L && e === L ? O : null;
                                 if (
                                     (null != R &&
                                         !d &&
                                         ((0, p.p2)(R)
                                             ? N.interval === y.WT.YEAR
-                                                ? (t = A.intl.format(P.default.ODKoJd, { percent: L ?? "" }))
+                                                ? (t = A.intl.format(P.default.ODKoJd, { percent: M ?? "" }))
                                                 : N.interval === y.WT.MONTH &&
                                                   (null != B &&
                                                       (F = A.intl.format(A.t.hXcaLT, {
@@ -187,7 +187,7 @@ n.d(
                                         subscriptionPlan: N,
                                         userLocale: j,
                                         discountOffer: R,
-                                        savingsPercent: L,
+                                        savingsPercent: M,
                                         shouldHideSavingsBadge: null != T || null != R || v,
                                     }),
                                 });
@@ -202,12 +202,12 @@ n.d(
                                     isDisabled: E || n,
                                 };
                             }),
-                        [l, e, r, u, d, v, x, _, T, O, M, R, b, j, n],
+                        [l, e, r, u, d, v, x, _, T, O, L, R, b, j, n],
                     );
                 })(r, {
                     disabled: T,
                     planPricesLoading: j,
-                    isEligibleForDiscount: L,
+                    isEligibleForDiscount: M,
                     priceOptions: W,
                     isEligibleForTrial: F,
                     isEligibleForBOGOPromotion: B,
@@ -236,7 +236,7 @@ n.d(
                               ? (0, C.LR)({
                                     selectedPlan: R,
                                     selectedPlanPrice: O,
-                                    isPrepaid: M,
+                                    isPrepaid: L,
                                     shouldShowHRKEuroWarning: k,
                                     shouldShowTrialOrDiscountLayout: D,
                                     showTotal: b,

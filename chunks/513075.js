@@ -1,1 +1,1 @@
-s.exports = { N: "skinToneIcon__l8DUh" };
+e.exports = { N: "skinToneIcon__l8DUh" };

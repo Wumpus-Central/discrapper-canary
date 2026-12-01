@@ -16,9 +16,9 @@ var d = n(991690),
     A = n(927813),
     E = n(403362),
     g = n(587895),
-    h = n(652215);
-let T = (0, c.UT)(g.A, {
-    getQueryId: h.fic.GUILD_EMBEDDED_APPLICATIONS,
+    f = n(652215);
+let h = (0, c.UT)(g.A, {
+    getQueryId: f.fic.GUILD_EMBEDDED_APPLICATIONS,
     failureStaleAfter: A.A.Seconds.MINUTE,
     get: (t, e) => {
         let n = g.A.getGuildEmbeddedApplications(e ?? void 0, t);
@@ -36,7 +36,7 @@ let T = (0, c.UT)(g.A, {
         null != e && (await p.Ay.getEmbeddedApplicationsForGuild(e, t, n));
     },
 });
-function f(t, e) {
+function T(t, e) {
     return t.status.supported !== e.status.supported
         ? t.status.supported
             ? -1
@@ -47,12 +47,12 @@ function m(t) {
     let { guildId: e, channelId: n, selectedApplicationId: i, onChange: c, disabled: A, helperText: E } = t,
         {
             options: g,
-            isLoading: h,
+            isLoading: f,
             hasNoApplications: m,
         } = (function (t, e, n) {
             let i = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
                 { data: l, isLoading: a } = (function (t, e, n) {
-                    let i = T(t, e, n),
+                    let i = h(t, e, n),
                         { data: l, error: a, isLoading: s, refetch: u } = i,
                         o = r.useRef(!1);
                     return (
@@ -73,7 +73,7 @@ function m(t) {
                                 return e.id === s.id;
                             }) ||
                             t.push({ application: s, status: { supported: !0 } }),
-                        t.sort(f)
+                        t.sort(T)
                     );
                 }, [l, s]),
                 selectedApplication: s,
@@ -122,7 +122,7 @@ function m(t) {
                     return n !== !e.item.disabled ? (n ? -1 : 1) : e.rank - t.rank;
                 }),
         },
-        loading: h,
+        loading: f,
         disabled: A || m,
         helperText: E,
         fullWidth: !0,

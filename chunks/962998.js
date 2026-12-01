@@ -1,7 +1,7 @@
 var r = n(73153),
     s = n(587895),
-    o = n(975189),
-    i = n(276983),
+    i = n(975189),
+    o = n(276983),
     l = n(908276),
     a = n(260498),
     c = n(612210),
@@ -25,15 +25,15 @@ function E(e) {
     p.A.getSafetyRecheck(e)?.status === "pending" && g(e, { status: "unavailable" });
 }
 let S = new Map();
-function m(e, t) {
+function y(e, t) {
     (r.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: e, approvalUrl: null }), k(e, t));
     let n = S.get(e);
     null != n && (S.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
-let y = new Map();
+let m = new Map();
 function T(e, t) {
-    let n = y.get(e);
-    null != n && (y.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
+    let n = m.get(e);
+    null != n && (m.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
 let O = new Set(h.n),
     b = new Set(["activity", "automod", "widget", "bot"]);
@@ -51,18 +51,18 @@ n.d(
     {
         $C: function (e) {
             return new Promise((t, n) => {
-                let r = (0, o.KY)(e);
+                let r = (0, i.KY)(e);
                 if (null == r) return void n(Error("Not connected"));
                 T(e, "Superseded by a newer draft request");
                 let s = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-                    i = setTimeout(() => {
+                    o = setTimeout(() => {
                         T(e, "Draft timed out");
                     }, 45e3);
-                y.set(e, { resolve: t, reject: n, timeout: i, nonce: s });
+                m.set(e, { resolve: t, reject: n, timeout: o, nonce: s });
                 try {
                     r.sendDraftPatchNotes(s);
                 } catch (t) {
-                    (y.delete(e), clearTimeout(i), n(t instanceof Error ? t : Error("draft send failed")));
+                    (m.delete(e), clearTimeout(o), n(t instanceof Error ? t : Error("draft send failed")));
                 }
             });
         },
@@ -73,26 +73,26 @@ n.d(
         BG: function (e, t, n) {
             r.h.dispatch({ type: "CONJURE_PROJECT_PATCH_NOTES_SENT", projectId: e, sent: t });
             try {
-                let r = (0, o.KY)(e);
+                let r = (0, i.KY)(e);
                 if (null == r) throw Error("Not connected");
                 r.sendPatchNotesSent(t, n);
             } catch (t) {
                 console.warn("[conjure] could not record sent patch notes", e, t);
             }
         },
-        Mz: m,
+        Mz: y,
         Nc: E,
         TV: function (e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
                 s = !1;
-            return new Promise((i, l) => {
-                let a = (0, o.KY)(e);
+            return new Promise((o, l) => {
+                let a = (0, i.KY)(e);
                 if (null == a) return void l(Error("Not connected"));
                 if (S.has(e)) return void l(Error("Publish already in flight"));
                 let c = setTimeout(() => {
-                    m(e, "Publish timed out");
+                    y(e, "Publish timed out");
                 }, 9e5);
-                (S.set(e, { resolve: i, reject: l, timeout: c }),
+                (S.set(e, { resolve: o, reject: l, timeout: c }),
                     (s = !0),
                     r.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_START", projectId: e }));
                 try {
@@ -109,7 +109,7 @@ n.d(
                 });
         },
         dx: function (e) {
-            (0, o.KY)(e)?.sendPreparePublish();
+            (0, i.KY)(e)?.sendPreparePublish();
         },
         qy: {
             publish_notice(e, t) {
@@ -246,7 +246,7 @@ n.d(
                         ? e.new_app_channels.filter((e) => "string" == typeof e)
                         : [],
                     previewDevicePermissions: Array.isArray(e.preview_device_permissions)
-                        ? e.preview_device_permissions.filter(i.de)
+                        ? e.preview_device_permissions.filter(o.de)
                         : [],
                     publishedRevision: "number" == typeof e.published_revision ? e.published_revision : null,
                     publishedAt: "string" == typeof e.published_at ? e.published_at : null,
@@ -277,9 +277,9 @@ n.d(
             publish_result(e, t) {
                 let { projectId: n } = t;
                 r.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: n, approvalUrl: null });
-                let o = S.get(n);
+                let i = S.get(n);
                 (S.delete(n),
-                    null != o && (clearTimeout(o.timeout), o.resolve(e)),
+                    null != i && (clearTimeout(i.timeout), i.resolve(e)),
                     !0 !== e.ok
                         ? (0, u.Is)(n, e.error ?? "publish_result not ok", !1)
                         : (function (e) {
@@ -297,13 +297,13 @@ n.d(
             },
             patch_notes_draft(e, t) {
                 let { projectId: n } = t,
-                    r = y.get(n);
-                null != r && r.nonce === e.nonce && (y.delete(n), clearTimeout(r.timeout), r.resolve(e));
+                    r = m.get(n);
+                null != r && r.nonce === e.nonce && (m.delete(n), clearTimeout(r.timeout), r.resolve(e));
             },
         },
         xQ: function (e) {
             return new Promise((t, n) => {
-                let r = (0, o.KY)(e);
+                let r = (0, i.KY)(e);
                 if (null == r) return n(Error("Not connected"));
                 if (!r.supportsPublishOptions)
                     return void t({
@@ -312,8 +312,8 @@ n.d(
                     });
                 k(e, "Superseded by a newer publish request");
                 let s = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-                    i = setTimeout(() => k(e, "Could not load publish destinations. Try again."), 15e3);
-                C.set(e, { resolve: t, reject: n, timeout: i, nonce: s });
+                    o = setTimeout(() => k(e, "Could not load publish destinations. Try again."), 15e3);
+                C.set(e, { resolve: t, reject: n, timeout: o, nonce: s });
                 try {
                     r.sendPublishOptions(s);
                 } catch {
@@ -323,7 +323,7 @@ n.d(
         },
         zu: function (e) {
             if (p.A.getSafetyRecheck(e)?.status === "pending") return;
-            let t = (0, o.b4)(e, "safety recheck", (e) => e.sendSafetyRecheck());
+            let t = (0, i.b4)(e, "safety recheck", (e) => e.sendSafetyRecheck());
             g(e, t ? { status: "pending" } : { status: "unavailable" });
         },
     },

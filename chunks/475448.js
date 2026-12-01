@@ -1,4 +1,4 @@
-e.exports = {
+Y.exports = {
     Vs: "tile_j1JvUb",
     Kk: "icon_j1JvUb",
     Sl: "image_j1JvUb",

@@ -163,7 +163,7 @@ let c = {
         showCharacterCount: !0,
         layout: 1,
     },
-    y = {
+    S = {
         analyticsName: "create_forum_post",
         attachments: !0,
         drafts: { type: s.C.FirstThreadMessage },
@@ -179,7 +179,7 @@ let c = {
         showSlowmodeIndicator: !0,
         layout: 2,
     },
-    S = {
+    y = {
         analyticsName: "create_poll",
         attachments: !0,
         drafts: { type: s.C.ChannelMessage },
@@ -210,7 +210,7 @@ let c = {
         hideAccessoryBar: !0,
         layout: 1,
     },
-    I = {
+    b = {
         analyticsName: "user_profile_reply",
         drafts: { type: s.C.ChannelMessage },
         emojis: { button: !0 },
@@ -220,7 +220,7 @@ let c = {
         submit: { useDisabledStylesOnSubmit: !0, clearOnSubmit: !0 },
         toolbarType: 2,
     },
-    b = {
+    I = {
         analyticsName: "profile_bio_input",
         drafts: { type: s.C.ChannelMessage },
         emojis: { button: !0 },
@@ -245,7 +245,7 @@ let c = {
         disableAutoFocus: !0,
         showCharacterCount: !0,
     },
-    j = {
+    T = {
         analyticsName: "rules_input",
         drafts: { type: s.C.ChannelMessage },
         permissions: { requireSendMessages: !1 },
@@ -254,7 +254,7 @@ let c = {
         disableAutoFocus: !0,
         hideAccessoryBar: !0,
     },
-    T = {
+    k = {
         analyticsName: "forum_channel_guidelines",
         drafts: { type: s.C.ChannelMessage },
         permissions: { requireSendMessages: !1 },
@@ -263,7 +263,7 @@ let c = {
         showCharacterCount: !0,
         toolbarType: 1,
     },
-    k = {
+    j = {
         analyticsName: "channel_topic",
         drafts: { type: s.C.ChannelMessage },
         permissions: { requireSendMessages: !1 },
@@ -284,7 +284,7 @@ let c = {
         showCharacterCount: !0,
         layout: 1,
     },
-    O = {
+    R = {
         analyticsName: "forward_message_input",
         drafts: { type: s.C.ChannelMessage },
         emojis: { button: !0 },
@@ -298,7 +298,7 @@ let c = {
         layout: 1,
         expressionPicker: { onlyEmojis: !0 },
     },
-    R = {
+    O = {
         analyticsName: "share_custom_client_theme_input",
         drafts: { type: s.C.ChannelMessage },
         emojis: { button: !0 },
@@ -351,20 +351,20 @@ n.d(
             VOICE_CHANNEL_STATUS: p,
             THREAD_CREATION: g,
             USER_PROFILE: A,
-            USER_PROFILE_REPLY: I,
-            PROFILE_BIO_INPUT: b,
+            USER_PROFILE_REPLY: b,
+            PROFILE_BIO_INPUT: I,
             GENERIC_RICH_TEXTAREA: v,
             CUSTOM_GIFT: N,
-            RULES_INPUT: j,
-            CREATE_FORUM_POST: y,
+            RULES_INPUT: T,
+            CREATE_FORUM_POST: S,
             CREATE_GAME_INVITE_POST_DESCRIPTION: E,
             CREATE_ANNOUNCEMENT_POST: x,
-            CREATE_POLL: S,
-            FORUM_CHANNEL_GUIDELINES: T,
-            CHANNEL_TOPIC: k,
+            CREATE_POLL: y,
+            FORUM_CHANNEL_GUIDELINES: k,
+            CHANNEL_TOPIC: j,
             ATOMIC_REACTOR_REPLY_INPUT: _,
-            FORWARD_MESSAGE_INPUT: O,
-            SHARE_CUSTOM_CLIENT_THEME_INPUT: R,
+            FORWARD_MESSAGE_INPUT: R,
+            SHARE_CUSTOM_CLIENT_THEME_INPUT: O,
             CONJURE_PATCH_NOTES: w,
             GUILD_ROOM: M,
         },

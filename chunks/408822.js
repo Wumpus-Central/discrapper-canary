@@ -1,4 +1,4 @@
-(s.d(t, { A: () => x }), s(508300));
+(s.d(t, { A: () => b }), s(508300));
 var a = s(477900),
     i = s(582128),
     n = s(503698),
@@ -61,32 +61,32 @@ function T(e, t, s) {
     let a = Math.max(0, Math.min(e - (s > 1 ? (t / (s - 1)) * 60 : 0), 100));
     return Math.max(0, r.easeOutBack(a, 0, 1, 100, 2));
 }
-function x(e) {
+function b(e) {
     let t,
         s,
         {
             className: n,
             fluid: r = !1,
             neutralPlaybackColors: c = !1,
-            animateOnMount: x = !1,
-            waveform: b,
-            currentTime: A,
-            duration: k,
-            played: _,
+            animateOnMount: b = !1,
+            waveform: A,
+            currentTime: k,
+            duration: _,
+            played: x,
             playing: M,
             onDrag: w,
-            onDragStart: D,
-            onDragEnd: P,
+            onDragStart: P,
+            onDragEnd: D,
         } = e,
         { ref: R, width: E } = (0, h.Ay)(),
         I = i.useMemo(
             () =>
                 6 *
                     Math.floor(
-                        ((k <= 0.5 ? 40 : k >= 45 ? 294 : ((Math.min(k, 45) - 0.5) / 44.5) * 254 + 40) + 4) / 6,
+                        ((_ <= 0.5 ? 40 : _ >= 45 ? 294 : ((Math.min(_, 45) - 0.5) / 44.5) * 254 + 40) + 4) / 6,
                     ) -
                 4,
-            [k],
+            [_],
         ),
         V = i.useRef(void 0),
         N =
@@ -103,8 +103,8 @@ function x(e) {
                         let s = [];
                         for (let e = 0; e < t.length; e++) s[e] = t.charCodeAt(e) / 255;
                         return s;
-                    })(b),
-                [b],
+                    })(A),
+                [A],
             )),
             (s = i.useMemo(
                 () =>
@@ -139,11 +139,11 @@ function x(e) {
                 [t, s, r],
             )),
         j = M && !c,
-        O = i.useRef(_),
+        O = i.useRef(x),
         L = i.useRef(j),
         U = i.useRef(null),
-        W = i.useRef(null),
-        F = i.useRef(x),
+        F = i.useRef(null),
+        W = i.useRef(b),
         B = window.devicePixelRatio,
         {
             lastBackgroundFillColor: H,
@@ -170,15 +170,15 @@ function x(e) {
                 lastInactiveFillColor: p,
                 inactiveFillColor: f,
             };
-        })(_, j),
-        $ = { currentTime: A, duration: k, played: _ },
+        })(x, j),
+        $ = { currentTime: k, duration: _, played: x },
         Z = i.useRef($);
     (i.useEffect(() => {
         Z.current = $;
     }),
         i.useEffect(() => {
-            ((W.current = null), (F.current = x));
-        }, [x, N]),
+            ((F.current = null), (W.current = b));
+        }, [b, N]),
         i.useEffect(() => {
             let { currentTime: e, duration: t, played: s } = Z.current,
                 a = y({ showAll: !s, currentTime: e, duration: t, numSegments: N.length });
@@ -187,7 +187,7 @@ function x(e) {
         i.useEffect(() => {
             let e = V.current;
             if (null == e) return;
-            let t = y({ showAll: !_, currentTime: A, duration: k, numSegments: N.length });
+            let t = y({ showAll: !x, currentTime: k, duration: _, numSegments: N.length });
             for (let s = 0; s < e.length; s++) {
                 let a = e[s];
                 if (s < t) {
@@ -196,7 +196,7 @@ function x(e) {
                 }
                 a.reset();
             }
-        }, [N, A, k, _]),
+        }, [N, k, _, x]),
         i.useEffect(() => {
             let e = null;
             return (
@@ -206,13 +206,13 @@ function x(e) {
                         n = V.current;
                     if (null == a || null == i || null == n) return;
                     let l = !1;
-                    F.current && ((F.current = !1), (W.current = s));
+                    W.current && ((W.current = !1), (F.current = s));
                     let r = null;
-                    if (null != W.current) {
-                        let e = s - W.current;
-                        e < 160 ? ((r = e), (l = !0)) : (W.current = null);
+                    if (null != F.current) {
+                        let e = s - F.current;
+                        e < 160 ? ((r = e), (l = !0)) : (F.current = null);
                     }
-                    ((O.current !== _ || L.current !== j) && ((O.current = _), (L.current = j), (U.current = s)),
+                    ((O.current !== x || L.current !== j) && ((O.current = x), (L.current = j), (U.current = s)),
                         null != U.current && s > U.current + 200 && (U.current = null));
                     let o = a.height / B;
                     (i.clearRect(0, 0, a.width, a.height), i.beginPath());
@@ -257,7 +257,7 @@ function x(e) {
                     null != e && cancelAnimationFrame(e);
                 }
             );
-        }, [R, B, N, E, x, A, k, _, j, H, z, q, K, Y, X]));
+        }, [R, B, N, E, b, k, _, x, j, H, z, q, K, Y, X]));
     let [, G] = (function (e) {
         let { ref: t, onDrag: s, onDragStart: a, onDragEnd: n } = e,
             [l, r] = i.useState(!1);
@@ -291,7 +291,7 @@ function x(e) {
                 ),
             ]
         );
-    })({ ref: R, onDrag: w, onDragStart: D, onDragEnd: P });
+    })({ ref: R, onDrag: w, onDragStart: P, onDragEnd: D });
     return (0, a.jsx)("canvas", {
         onMouseDown: G,
         className: l()(f.J, n),

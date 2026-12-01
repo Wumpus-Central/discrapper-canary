@@ -1,4 +1,4 @@
-s.d(t, { uG: () => H, Ay: () => Q, d5: () => U });
+s.d(t, { uG: () => H, Ay: () => U, d5: () => Q });
 var r = s(477900),
     n = s(582128),
     l = s(503698),
@@ -37,12 +37,12 @@ var u = s(803805),
     x = s(25277),
     E = s(537652),
     _ = s(267102),
-    v = s(679164),
+    S = s(679164),
     A = s(439401),
-    S = s(957565),
+    v = s(957565),
     w = s(998218),
-    N = s(327143),
-    F = s(652215),
+    F = s(327143),
+    N = s(652215),
     D = s(792996),
     T = s(801601);
 let j = [d.A.unsafe_rawColors.PREMIUM_TIER_1_PURPLE.css, d.A.unsafe_rawColors.PREMIUM_TIER_1_BLUE.css, "#929AFA"],
@@ -60,17 +60,17 @@ function k(e, t, s, n) {
             ? null
             : (0, r.jsx)("div", { className: T.qf, style: { animationDelay: `${75 * t}ms`, ...s } }, n);
 }
-function L(e, t) {
+function O(e, t) {
     return e > 0 ? "" : (G[t]?.id ?? "");
 }
-function O(e) {
+function b(e) {
     return e === u.TL.VIDEO;
 }
-function b(e) {
+function L(e) {
     let t = w.A.toURLSafe(e, document.baseURI),
-        s = null != t && (v.BX(t) || v.i(t)) && t.pathname.toLowerCase().endsWith(".gif");
+        s = null != t && (S.BX(t) || S.i(t)) && t.pathname.toLowerCase().endsWith(".gif");
     return null != t &&
-        (((v.BX(t) || v.i(t)) &&
+        (((S.BX(t) || S.i(t)) &&
             (t.pathname.toLowerCase().endsWith(".webp") || t.pathname.toLowerCase().endsWith(".avif"))) ||
             s)
         ? (s && t.searchParams.set("format", "webp"), t.searchParams.set("animated", "true"), t.toString())
@@ -85,10 +85,10 @@ class H extends n.PureComponent {
         super(e);
         let { format: t, color: s, imagePool: r } = this.props;
         ((this.state = { color: null == s ? o().sample(j) : s, loaded: !1 }),
-            O(t) ||
+            b(t) ||
                 ((this._image = r.getElement()),
                 (this._image.onload = () => this.setState({ loaded: !0 })),
-                (this._image.src = b(e.src))));
+                (this._image.src = L(e.src))));
     }
     componentDidMount() {
         let {
@@ -138,7 +138,7 @@ class H extends n.PureComponent {
                 coords: { width: t, height: s },
             } = this.props,
             { loaded: n } = this.state;
-        return n ? (0, r.jsx)("img", { src: b(e), width: t, height: s, className: T.nX, alt: "" }) : null;
+        return n ? (0, r.jsx)("img", { src: L(e), width: t, height: s, className: T.nX, alt: "" }) : null;
     }
     render() {
         let { item: e, renderExtras: t, format: s, coords: n, focused: l, selected: i, "aria-label": a } = this.props,
@@ -155,7 +155,7 @@ class H extends n.PureComponent {
             onClick: this.handleClick,
             onContextMenu: this.handleContextMenu,
             style: { backgroundColor: h ? void 0 : o, ...n },
-            children: [O(s) ? null : this.renderGIF(), null != t ? t(e) : null],
+            children: [b(s) ? null : this.renderGIF(), null != t ? t(e) : null],
         });
     }
 }
@@ -166,7 +166,7 @@ class W extends n.PureComponent {
     state = { focusedId: null, footerHeight: 180 };
     componentDidMount() {
         let { resultType: e, data: t } = this.props;
-        (e === F.dD.FAVORITES && ((0, C.Qh)(F.dD.FAVORITES), (0, C.H9)(t, F.dD.FAVORITES, { limit: null })),
+        (e === N.dD.FAVORITES && ((0, C.Qh)(N.dD.FAVORITES), (0, C.H9)(t, N.dD.FAVORITES, { limit: null })),
             this.measureFooter());
     }
     componentDidUpdate() {
@@ -212,7 +212,7 @@ class W extends n.PureComponent {
         this.selectItem(e, t, s);
     };
     handleContextMenu = (e, t) => {
-        S.p5 &&
+        v.p5 &&
             (0, I.L3)(e, async () => {
                 let { default: e } = await Promise.all([
                     s.e(476662),
@@ -372,7 +372,7 @@ class W extends n.PureComponent {
     renderContent = (e, t, s) => {
         let { className: n, data: l, resultQuery: a, query: o, resultType: h, suggestions: u } = this.props,
             d = u.length > 0;
-        return 0 === l.length && (a !== o || h === F.dD.TRENDING_GIFS)
+        return 0 === l.length && (a !== o || h === N.dD.TRENDING_GIFS)
             ? (0, r.jsx)(
                   y.f,
                   {
@@ -381,7 +381,7 @@ class W extends n.PureComponent {
                       sections: [G.length],
                       columns: e,
                       itemGutter: 12,
-                      getItemKey: L,
+                      getItemKey: O,
                       getItemHeight: M,
                       renderItem: k,
                       chunkSize: 128,
@@ -418,8 +418,8 @@ class W extends n.PureComponent {
     };
     render() {
         let { data: e, resultQuery: t, query: s, resultType: n } = this.props;
-        if (0 === e.length && n !== F.dD.TRENDING_GIFS) {
-            if (n === F.dD.FAVORITES)
+        if (0 === e.length && n !== N.dD.TRENDING_GIFS) {
+            if (n === N.dD.FAVORITES)
                 return 0 === s.length
                     ? this.renderEmptyFavorites()
                     : (0, r.jsx)(E.A, { message: D.intl.string(D.t.ZH4o6l), className: T.wV });
@@ -432,13 +432,13 @@ class W extends n.PureComponent {
                 getCoordsMap: this.getCoordsMap,
                 onFocus: this.handleFocus,
                 onSelect: this.handleSelect,
-                children: (0, r.jsx)(N.A, { desiredItemWidth: 200, maxColumns: 8, children: this.renderContent }),
+                children: (0, r.jsx)(F.A, { desiredItemWidth: 200, maxColumns: 8, children: this.renderContent }),
             },
             t,
         );
     }
 }
-function U() {
+function Q() {
     let { renderWindow: e } = n.useContext(_.Ay),
         t = e.document,
         [s] = n.useState(
@@ -475,7 +475,7 @@ function U() {
         );
     return { imagePool: s, videoPool: r };
 }
-let Q = function (e) {
-    let t = U();
+let U = function (e) {
+    let t = Q();
     return (0, r.jsx)(W, { ...e, ...t });
 };

@@ -37,8 +37,8 @@ t.d(
             let { channel: n, isNew: t, tagsClassName: l, className: h } = e,
                 {
                     shownTags: x,
-                    remainingTags: v,
-                    moreTagsCount: A,
+                    remainingTags: A,
+                    moreTagsCount: v,
                     isPinned: p,
                     shouldRenderTagsRow: N,
                 } = f({ channel: n, isNew: t }),
@@ -82,8 +82,8 @@ t.d(
                                         e.id,
                                     ),
                                 ),
-                          A > 0
-                              ? (0, s.jsx)(m.q6, { tags: v, count: A, size: m.Ay.Sizes.SMALL, useManaTagGroup: b })
+                          v > 0
+                              ? (0, s.jsx)(m.q6, { tags: A, count: v, size: m.Ay.Sizes.SMALL, useManaTagGroup: b })
                               : null,
                       ],
                   })

@@ -748,7 +748,7 @@ function e6(e, t, n) {
 function e5(e, t, n) {
     return this.constructor(e, n);
 }
-function e7(e, t, n) {
+function e9(e, t, n) {
     var r, a, o;
     (eO.__ && eO.__(e, t),
         (a = (r = "function" == typeof n) ? null : (n && n.__k) || t.__k),
@@ -766,7 +766,7 @@ function e7(e, t, n) {
         ),
         e3(o, e));
 }
-function e9(e, t) {
+function e7(e, t) {
     var n = {
         __c: (t = "__cC" + eL++),
         __: e,
@@ -959,9 +959,9 @@ var th = n(997117),
     t3 = n(291056),
     t6 = n.n(t3),
     t5 = n(431700),
-    t7 = n.n(t5),
-    t9 = n(290845),
-    ne = n.n(t9),
+    t9 = n.n(t5),
+    t7 = n(290845),
+    ne = n.n(t7),
     nt = n(136665),
     nn = n.n(nt),
     nr = n(987516),
@@ -1824,7 +1824,7 @@ var nI = (function () {
                               }),
                         (this._node = n),
                         (this._component = this.render()),
-                        e7(this._component, n),
+                        e9(this._component, n),
                         this
                     );
                 },
@@ -1843,13 +1843,13 @@ var nI = (function () {
                 key: "remount",
                 value: function (e) {
                     if (!this._node) throw Error("Component is not mounted.");
-                    return (e7(e || this.render(), this._node, null), this);
+                    return (e9(e || this.render(), this._node, null), this);
                 },
             },
             {
                 key: "unmount",
                 value: function () {
-                    return (this._node && e7(null, this._node), this);
+                    return (this._node && e9(null, this._node), this);
                 },
             },
             {
@@ -1898,7 +1898,7 @@ function n$(e, t) {
     return (e >= n.__.length && n.__.push({ __V: nq }), n.__[e]);
 }
 function nY(e) {
-    return ((nj = 1), nQ(n7, e));
+    return ((nj = 1), nQ(n9, e));
 }
 function nQ(e, t, n) {
     var r = n$(nT++, 2);
@@ -1906,7 +1906,7 @@ function nQ(e, t, n) {
         ((r.t = e),
         !r.__c &&
             ((r.__ = [
-                n ? n(t) : n7(void 0, t),
+                n ? n(t) : n9(void 0, t),
                 function (e) {
                     var t = r.__N ? r.__N[0] : r.__[0],
                         n = r.t(t, e);
@@ -2085,10 +2085,10 @@ function n5(e, t) {
         })
     );
 }
-function n7(e, t) {
+function n9(e, t) {
     return "function" == typeof t ? t(e) : t;
 }
-var n9 = "https://checkoutshopper-live.adyen.com/checkoutshopper/",
+var n7 = "https://checkoutshopper-live.adyen.com/checkoutshopper/",
     re = ["resourceContext", "extension"];
 function rt(e, t) {
     var n = d()(e);
@@ -2122,7 +2122,7 @@ function rn(e) {
 var rr = (function () {
         function e() {
             var t = this,
-                n = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : n9;
+                n = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : n7;
             (A(this, e),
                 M(this, "resourceContext", void 0),
                 M(this, "returnImage", function (e) {
@@ -2153,7 +2153,7 @@ var rr = (function () {
                 }),
                 M(this, "getImageUrl", function (e) {
                     var n = e.resourceContext,
-                        r = void 0 === n ? n9 : n,
+                        r = void 0 === n ? n7 : n,
                         a = e.extension,
                         o = void 0 === a ? "svg" : a,
                         i = P(e, re);
@@ -2180,7 +2180,7 @@ var rr = (function () {
             e
         );
     })(),
-    ra = e9({ i18n: new nP(), loadingContext: "", commonProps: {}, resources: new rr() });
+    ra = e7({ i18n: new nP(), loadingContext: "", commonProps: {}, resources: new rr() });
 function ro() {
     return n2(ra);
 }
@@ -3331,8 +3331,8 @@ var rY,
     },
     r6 = "-ariaError",
     r5 = "incomplete field",
-    r7 = "Unsupported card entered",
-    r9 = "Card number field empty",
+    r9 = "Unsupported card entered",
+    r7 = "Card number field empty",
     ae = "Expiry date field empty",
     at = "Expiry year field empty",
     an = "Expiry month field empty",
@@ -3344,8 +3344,8 @@ var rY,
         (M((rY = {}), r5, "error.va.gen.01"),
         M(rY, "field not valid", "error.va.gen.02"),
         M(rY, "luhn check failed", "error.va.sf-cc-num.01"),
-        M(rY, r9, "error.va.sf-cc-num.02"),
-        M(rY, r7, "error.va.sf-cc-num.03"),
+        M(rY, r7, "error.va.sf-cc-num.02"),
+        M(rY, r9, "error.va.sf-cc-num.03"),
         M(rY, "Card number not filled correctly", "error.va.sf-cc-num.04"),
         M(rY, "Card too old", "error.va.sf-cc-dat.01"),
         M(rY, "Date too far in future", "error.va.sf-cc-dat.02"),
@@ -3366,7 +3366,7 @@ var rY,
         rY),
     al = as[r5],
     ac =
-        (M((rQ = {}), rM, as[r9]),
+        (M((rQ = {}), rM, as[r7]),
         M(rQ, rT, as[ae]),
         M(rQ, rB, as[an]),
         M(rQ, rD, as[at]),
@@ -4699,8 +4699,8 @@ function a6(e) {
 }
 a1.defaultProps = { onChange: function () {}, items: [] };
 var a5,
-    a7,
     a9,
+    a7,
     oe,
     ot = ["firstName", "lastName", "gender", "dateOfBirth", "shopperEmail", "telephoneNumber"];
 function on(e) {
@@ -4904,7 +4904,7 @@ var or = ["street", "houseNumberOrName", "postalCode", "city", "stateOrProvince"
     ou = {
         AU: {
             hasDataset: !0,
-            labels: (M((a7 = {}), oo, "apartmentSuite"), M(a7, ol, "state"), M(a7, oa, "address"), a7),
+            labels: (M((a9 = {}), oo, "apartmentSuite"), M(a9, ol, "state"), M(a9, oa, "address"), a9),
             optionalFields: [oo],
             placeholders: M({}, ol, "select.state"),
             schema: [
@@ -4921,7 +4921,7 @@ var or = ["street", "houseNumberOrName", "postalCode", "city", "stateOrProvince"
         BR: { hasDataset: !0, labels: M({}, ol, "state"), placeholders: M({}, ol, "select.state") },
         CA: {
             hasDataset: !0,
-            labels: (M((a9 = {}), oo, "apartmentSuite"), M(a9, ol, "provinceOrTerritory"), M(a9, oa, "address"), a9),
+            labels: (M((a7 = {}), oo, "apartmentSuite"), M(a7, ol, "provinceOrTerritory"), M(a7, oa, "address"), a7),
             optionalFields: [oo],
             schema: [
                 oc,
@@ -5983,7 +5983,7 @@ function o6(e) {
     );
 }
 var o5 = ["item", "active", "selected"],
-    o7 = function (e) {
+    o9 = function (e) {
         var t = e.item,
             n = e.active,
             r = e.selected,
@@ -6015,14 +6015,14 @@ var o5 = ["item", "active", "selected"],
             r && eH(rI, { type: "checkmark", height: 14, width: 14 }),
         );
     },
-    o9 = ["selected", "active", "filteredItems", "showList"];
+    o7 = ["selected", "active", "filteredItems", "showList"];
 function ie(e) {
     var t,
         n = e.selected,
         r = e.active,
         a = e.filteredItems,
         o = e.showList,
-        i = P(e, o9),
+        i = P(e, o7),
         s = ro().i18n;
     return eH(
         "ul",
@@ -6043,7 +6043,7 @@ function ie(e) {
         },
         a.length
             ? em()(a).call(a, function (e) {
-                  return eH(o7, {
+                  return eH(o9, {
                       active: e.id === r.id,
                       item: e,
                       key: e.id,
@@ -7623,7 +7623,7 @@ var iK = function (e) {
         }
         return (null == d || d.setMessages(null), { currentErrorsSortedByLayout: m, action: "none" });
     },
-    iW = e9({
+    iW = e7({
         srPanel: null,
         setSRMessagesFromObjects: null,
         setSRMessagesFromStrings: null,
@@ -8059,8 +8059,8 @@ var i5 = (function () {
             n
         );
     })(),
-    i7 = Object.prototype.toString;
-function i9(e) {
+    i9 = Object.prototype.toString;
+function i7(e) {
     return "object" === S(e) && null !== e && "[object Array]" === Object.prototype.toString.call(e);
 }
 function se(e) {
@@ -9932,7 +9932,7 @@ var s6 = function (e, t) {
         return a && i ? H()((r = "".concat(t.get("continueTo"), " "))).call(r, i) : t.get("continue");
     },
     s5 = ["issuer"],
-    s7 = {
+    s9 = {
         issuer: {
             validate: function (e) {
                 return !!e && e.length > 0;
@@ -9941,7 +9941,7 @@ var s6 = function (e, t) {
             modes: ["blur"],
         },
     },
-    s9 = (((ly = s9 || {})[(ly.ButtonGroup = 0)] = "ButtonGroup"), (ly[(ly.Dropdown = 1)] = "Dropdown"), ly);
+    s7 = (((ly = s7 || {})[(ly.ButtonGroup = 0)] = "ButtonGroup"), (ly[(ly.Dropdown = 1)] = "Dropdown"), ly);
 function le(e) {
     var t,
         n,
@@ -9952,7 +9952,7 @@ function le(e) {
         s = void 0 === i ? [] : i,
         l = P(e, s8),
         c = ro().i18n,
-        u = aB({ schema: s5, defaultData: { issuer: o }, rules: s7 }),
+        u = aB({ schema: s5, defaultData: { issuer: o }, rules: s9 }),
         d = u.handleChangeFor,
         p = u.triggerValidation,
         h = u.data,
@@ -9962,7 +9962,7 @@ function le(e) {
         _ = ei(nY("ready"), 2),
         C = _[0],
         w = _[1],
-        S = ei(nY(s9.Dropdown), 2),
+        S = ei(nY(s7.Dropdown), 2),
         N = S[0],
         x = S[1],
         A = n2(iW),
@@ -10028,9 +10028,9 @@ function le(e) {
                 eW,
                 null,
                 eH(s0, {
-                    selectedIssuerId: N === s9.ButtonGroup ? h.issuer : null,
+                    selectedIssuerId: N === s7.ButtonGroup ? h.issuer : null,
                     items: I,
-                    onChange: O(s9.ButtonGroup),
+                    onChange: O(s7.ButtonGroup),
                 }),
                 eH(s1, null),
             ),
@@ -10043,11 +10043,11 @@ function le(e) {
             },
             eH(ii, {
                 items: r,
-                selectedValue: N === s9.Dropdown ? h.issuer : null,
+                selectedValue: N === s7.Dropdown ? h.issuer : null,
                 placeholder: c.get(void 0 === a ? "idealIssuer.selectField.placeholder" : a),
                 name: "issuer",
                 className: "adyen-checkout__issuer-list__dropdown",
-                onChange: O(s9.Dropdown),
+                onChange: O(s7.Dropdown),
             }),
         ),
         l.termsAndConditions &&
@@ -10553,7 +10553,7 @@ var lS =
         window.console.warn &&
         j()((l_ = window.console.warn)).call(l_, window.console);
 function lx(e) {
-    this.config.cardGroupTypes = i9((s = e.cardGroupTypes)) && s.length ? s : rz;
+    this.config.cardGroupTypes = i7((s = e.cardGroupTypes)) && s.length ? s : rz;
     var t = e.loadingContext;
     if (t) {
         ((this.config.loadingContext = "/" === t.charAt(t.length - 1) ? t : "".concat(t, "/")),
@@ -10621,7 +10621,7 @@ var lR = function (e) {
         var o = { rootNode: r, fieldType: e.fieldType, error: null, type: null },
             i = "" !== e.error;
         return i || t.hasError
-            ? t.errorType === as[r7]
+            ? t.errorType === as[r9]
                 ? null
                 : ((o.error = i ? e.error : ""), (o.type = n), (t.hasError = i), (t.errorType = o.error), a(o), o)
             : null;
@@ -11915,13 +11915,13 @@ var l8 = {
         var e = i$(document, "body");
         ((e.style.cursor = "pointer"), iQ(e, "touchend", this.touchendListener), (this.state.registerFieldForIos = !0));
     },
-    l7 = function () {
+    l9 = function () {
         if (l8.__IS_IOS) {
             var e = i$(document, "body");
             ((e.style.cursor = "auto"), iZ(e, "touchend", this.touchendListener));
         }
     },
-    l9 = function () {
+    l7 = function () {
         l8.__IS_IOS && iZ(document, "touchstart", this.touchstartListener);
     },
     ce = function (e, t, n) {
@@ -12441,9 +12441,9 @@ var c_ = function () {
                 (r.handleFocus = sr(cf, a)),
                 (r.handleIOSTouchEvents = l5),
                 (r.touchendListener = j()(l3).call(l3, ew(r))),
-                (r.destroyTouchendListener = l7),
+                (r.destroyTouchendListener = l9),
                 (r.touchstartListener = j()(l6).call(l6, ew(r))),
-                (r.destroyTouchstartListener = l9),
+                (r.destroyTouchstartListener = l7),
                 (r.handleSFShiftTab = cn),
                 (r.handleShiftTab = ct),
                 (r.destroySecuredFields = cb),
@@ -12606,11 +12606,11 @@ var cw = function (e) {
                 return (
                     !st(e) ||
                     !(
-                        !("number" == typeof e || (sn(e) && "[object Number]" === i7.call(e))) ||
+                        !("number" == typeof e || (sn(e) && "[object Number]" === i9.call(e))) ||
                         (0 !== e && !t0()(e))
                     ) ||
                     !(
-                        (!i9(e) && !("string" == typeof e || (sn(e) && "[object String]" === i7.call(e)))) ||
+                        (!i7(e) && !("string" == typeof e || (sn(e) && "[object String]" === i9.call(e)))) ||
                         0 !== e.length
                     ) ||
                     !(!sn(e) || 0 !== d()(e).length)
@@ -13459,8 +13459,8 @@ var cX = "holderName",
     c3 = H()(c1).call(c1, c8),
     c6 = H()(c2).call(c2, c8),
     c5 = H()(c4).call(c4, c8),
-    c7 = H()(c1).call(c1, [c0]),
-    c9 = H()(c2).call(c2, [c0]),
+    c9 = H()(c1).call(c1, [c0]),
+    c7 = H()(c2).call(c2, [c0]),
     ue = H()(c4).call(c4, [c0]),
     ut = function (e, t) {
         return t({ type: "card" === e ? "nocard" : e || "nocard", extension: "svg" })(e);
@@ -14701,7 +14701,7 @@ var uO = function (e) {
                 if (
                     (c && (l = t.positionHolderNameOnTop ? c2 : c4),
                     n && ((l = c3), c && (l = t.positionHolderNameOnTop ? c6 : c5)),
-                    r && ((l = c7), c && (l = t.positionHolderNameOnTop ? c9 : ue)),
+                    r && ((l = c9), c && (l = t.positionHolderNameOnTop ? c7 : ue)),
                     o)
                 ) {
                     var u,
@@ -14763,7 +14763,7 @@ var uO = function (e) {
                                                         ("Object" === n && e.constructor && (n = e.constructor.name),
                                                         "Map" === n || "Set" === n)
                                                     )
-                                                        return t7()(e);
+                                                        return t9()(e);
                                                     if (
                                                         "Arguments" === n ||
                                                         /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)
@@ -15274,7 +15274,7 @@ var uM = function (e) {
                                       var l = {
                                           type: "card",
                                           fieldType: "encryptedCardNumber",
-                                          error: iK(r7),
+                                          error: iK(r9),
                                           detectedBrands: s.detectedBrands,
                                       };
                                       return (
@@ -16957,7 +16957,7 @@ var u5 = (function () {
         d
     );
 })();
-function u7(e, t) {
+function u9(e, t) {
     var n = d()(e);
     if (h()) {
         var r = h()(e);
@@ -16969,18 +16969,18 @@ function u7(e, t) {
     }
     return n;
 }
-function u9(e) {
+function u7(e) {
     for (var t = 1; t < arguments.length; t++) {
         var n,
             r,
             a = null != arguments[t] ? arguments[t] : {};
         t % 2
-            ? B()((n = u7(Object(a), !0))).call(n, function (t) {
+            ? B()((n = u9(Object(a), !0))).call(n, function (t) {
                   M(e, t, a[t]);
               })
             : v()
               ? b()(e, v()(a))
-              : B()((r = u7(Object(a)))).call(r, function (t) {
+              : B()((r = u9(Object(a)))).call(r, function (t) {
                     k()(e, t, m()(a, t));
                 });
     }
@@ -16997,7 +16997,7 @@ function de(e, t, n) {
     return new u5(r, o, n, a, null == t ? void 0 : t.onTimeout);
 }
 var dt = function (e, t) {
-        var n = u9({}, e && { shopperEmail: e });
+        var n = u7({}, e && { shopperEmail: e });
         return d()(n).length > 0 ? n : null;
     },
     dn = function (e) {
@@ -17006,13 +17006,13 @@ var dt = function (e, t) {
             n = e.visaSrcInitiatorId,
             r = e.mcDpaId,
             a = e.mcSrcClientId,
-            o = u9(
-                u9({}, r && a && { mc: { srciDpaId: r, srcInitiatorId: a } }),
+            o = u7(
+                u7({}, r && a && { mc: { srciDpaId: r, srcInitiatorId: a } }),
                 t && n && { visa: { srciDpaId: t, srcInitiatorId: n } },
             );
         return 0 === d()(o).length ? null : o;
     },
-    dr = e9({
+    dr = e7({
         status: null,
         onSubmit: null,
         onSetStatus: null,
@@ -20101,7 +20101,7 @@ function d5(e, t) {
     }
     return n;
 }
-function d7(e) {
+function d9(e) {
     for (var t = 1; t < arguments.length; t++) {
         var n,
             r,
@@ -20125,7 +20125,7 @@ d6.defaultProps = {
     amounts: {},
     showCancelButton: !0,
 };
-var d9 = (function () {
+var d7 = (function () {
     eP(n, rv);
     var e,
         t =
@@ -20175,7 +20175,7 @@ var d9 = (function () {
             {
                 key: "setState",
                 value: function (e) {
-                    this.state = d7(d7({}, this.state), e);
+                    this.state = d9(d9({}, this.state), e);
                 },
             },
             {
@@ -20203,7 +20203,7 @@ var d9 = (function () {
         n
     );
 })();
-(M(d9, "type", "donation"), M(d9, "defaultProps", { onCancel: function () {}, onDonate: function () {} }));
+(M(d7, "type", "donation"), M(d7, "defaultProps", { onCancel: function () {}, onDonate: function () {} }));
 var pe = function () {
     return window.location !== window.parent.location;
 };
@@ -22209,8 +22209,8 @@ function p5(e) {
         )
     );
 }
-var p7 = "The instance of the PayPal component being used is not the same which started the payment";
-function p9(e, t) {
+var p9 = "The instance of the PayPal component being used is not the same which started the payment";
+function p7(e, t) {
     var n = d()(e);
     if (h()) {
         var r = h()(e);
@@ -22228,12 +22228,12 @@ function he(e) {
             r,
             a = null != arguments[t] ? arguments[t] : {};
         t % 2
-            ? B()((n = p9(Object(a), !0))).call(n, function (t) {
+            ? B()((n = p7(Object(a), !0))).call(n, function (t) {
                   M(e, t, a[t]);
               })
             : v()
               ? b()(e, v()(a))
-              : B()((r = p9(Object(a)))).call(r, function (t) {
+              : B()((r = p7(Object(a)))).call(r, function (t) {
                     k()(e, t, m()(a, t));
                 });
     }
@@ -22457,14 +22457,14 @@ var ha = (function () {
             {
                 key: "handleResolve",
                 value: function (e) {
-                    if (!this.resolve) return this.handleError(new rh("ERROR", p7));
+                    if (!this.resolve) return this.handleError(new rh("ERROR", p9));
                     this.resolve(e);
                 },
             },
             {
                 key: "handleReject",
                 value: function (e) {
-                    if (!this.reject) return this.handleError(new rh("ERROR", p7));
+                    if (!this.reject) return this.handleError(new rh("ERROR", p9));
                     this.reject(Error(e));
                 },
             },
@@ -24426,7 +24426,7 @@ var h3 = function (e) {
                 [e],
             ));
     },
-    h7 = (function () {
+    h9 = (function () {
         eP(n, eG);
         var e,
             t =
@@ -24705,7 +24705,7 @@ var h3 = function (e) {
             n
         );
     })();
-function h9(e, t) {
+function h7(e, t) {
     var n = d()(e);
     if (h()) {
         var r = h()(e);
@@ -24717,7 +24717,7 @@ function h9(e, t) {
     }
     return n;
 }
-M(h7, "defaultProps", {
+M(h9, "defaultProps", {
     delay: 2e3,
     countdownTime: 15,
     onError: function () {},
@@ -24764,12 +24764,12 @@ var fe = (function () {
                                     r,
                                     a = null != arguments[t] ? arguments[t] : {};
                                 t % 2
-                                    ? B()((n = h9(Object(a), !0))).call(n, function (t) {
+                                    ? B()((n = h7(Object(a), !0))).call(n, function (t) {
                                           M(e, t, a[t]);
                                       })
                                     : v()
                                       ? b()(e, v()(a))
-                                      : B()((r = h9(Object(a)))).call(r, function (t) {
+                                      : B()((r = h7(Object(a)))).call(r, function (t) {
                                             k()(e, t, m()(a, t));
                                         });
                             }
@@ -24795,7 +24795,7 @@ var fe = (function () {
                             sa,
                             { srPanel: this.props.modules.srPanel },
                             eH(
-                                h7,
+                                h9,
                                 eC(
                                     {
                                         ref: function (t) {
@@ -27037,7 +27037,7 @@ var f6 = (function () {
 })();
 M(f6, "type", "payu_IN_nb");
 var f5 = ["AT", "CH", "DE", "NL"];
-function f7(e, t) {
+function f9(e, t) {
     var n = d()(e);
     if (h()) {
         var r = h()(e);
@@ -27049,18 +27049,18 @@ function f7(e, t) {
     }
     return n;
 }
-function f9(e) {
+function f7(e) {
     for (var t = 1; t < arguments.length; t++) {
         var n,
             r,
             a = null != arguments[t] ? arguments[t] : {};
         t % 2
-            ? B()((n = f7(Object(a), !0))).call(n, function (t) {
+            ? B()((n = f9(Object(a), !0))).call(n, function (t) {
                   M(e, t, a[t]);
               })
             : v()
               ? b()(e, v()(a))
-              : B()((r = f7(Object(a)))).call(r, function (t) {
+              : B()((r = f9(Object(a)))).call(r, function (t) {
                     k()(e, t, m()(a, t));
                 });
     }
@@ -27096,8 +27096,8 @@ var me = (function () {
             {
                 key: "formatProps",
                 value: function (e) {
-                    return f9(
-                        f9({}, tp(eF(n.prototype), "formatProps", this).call(this, e)),
+                    return f7(
+                        f7({}, tp(eF(n.prototype), "formatProps", this).call(this, e)),
                         {},
                         { allowedCountries: e.countryCode ? [e.countryCode] : f5 },
                     );
@@ -28309,7 +28309,7 @@ var mI = ["paywithgoogle", "googlepay", "applepay"],
                     value: function (e) {
                         var t,
                             r,
-                            a = L()((t = t7()(new (nl())(e.instantPaymentTypes)))).call(t, function (e) {
+                            a = L()((t = t9()(new (nl())(e.instantPaymentTypes)))).call(t, function (e) {
                                 return q()(mI).call(mI, e);
                             }),
                             o = ed()(a).call(
@@ -29663,10 +29663,10 @@ var m5 = (function () {
     );
 })();
 M(m5, "type", "mbway");
-var m7 = function (e) {
+var m9 = function (e) {
     return e.replace(/[^0-9]/g, "");
 };
-function m9(e) {
+function m7(e) {
     var t = this,
         n = ro().i18n,
         r = rO(),
@@ -29681,7 +29681,7 @@ function m9(e) {
                     modes: ["blur"],
                 },
             },
-            formatters: { blikCode: m7 },
+            formatters: { blikCode: m9 },
         }),
         o = a.handleChangeFor,
         i = a.triggerValidation,
@@ -29762,7 +29762,7 @@ function yt(e) {
     }
     return e;
 }
-m9.defaultProps = { data: { blikCode: "" } };
+m7.defaultProps = { data: { blikCode: "" } };
 var yn = (function () {
     eP(n, rv);
     var e,
@@ -29868,7 +29868,7 @@ var yn = (function () {
                                         },
                                     })
                                   : eH(
-                                        m9,
+                                        m7,
                                         eC(
                                             {
                                                 ref: function (t) {
@@ -30386,7 +30386,7 @@ var yv = /^(\d){1,8}$/,
             },
         },
     },
-    y_ = { bankAccountNumber: m7, bankLocationId: m7 },
+    y_ = { bankAccountNumber: m9, bankLocationId: m9 },
     yk = "enter-data",
     yC = "confirm-data";
 function yw(e) {
@@ -31810,7 +31810,7 @@ function y6(e, t) {
     return n;
 }
 var y5 = (((a = y5 || {}).UpiCollect = "upi_collect"), (a.UpiQr = "upi_qr"), a),
-    y7 = (function () {
+    y9 = (function () {
         eP(n, rv);
         var e,
             t =
@@ -31889,7 +31889,7 @@ var y5 = (((a = y5 || {}).UpiCollect = "upi_collect"), (a.UpiQr = "upi_qr"), a),
                         switch (e) {
                             case "qrCode":
                                 return eH(
-                                    h7,
+                                    h9,
                                     eC(
                                         {
                                             ref: function (e) {
@@ -31960,7 +31960,7 @@ var y5 = (((a = y5 || {}).UpiCollect = "upi_collect"), (a.UpiQr = "upi_qr"), a),
             n
         );
     })();
-function y9(e, t) {
+function y7(e, t) {
     var n = d()(e);
     if (h()) {
         var r = h()(e);
@@ -31978,18 +31978,18 @@ function ve(e) {
             r,
             a = null != arguments[t] ? arguments[t] : {};
         t % 2
-            ? B()((n = y9(Object(a), !0))).call(n, function (t) {
+            ? B()((n = y7(Object(a), !0))).call(n, function (t) {
                   M(e, t, a[t]);
               })
             : v()
               ? b()(e, v()(a))
-              : B()((r = y9(Object(a)))).call(r, function (t) {
+              : B()((r = y7(Object(a)))).call(r, function (t) {
                     k()(e, t, m()(a, t));
                 });
     }
     return e;
 }
-(M(y7, "type", "upi"), M(y7, "defaultProps", { defaultMode: y4.Vpa }));
+(M(y9, "type", "upi"), M(y9, "defaultProps", { defaultMode: y4.Vpa }));
 var vt = (function () {
     eP(n, lc);
     var e,
@@ -32504,7 +32504,7 @@ M(vm, "type", "trustly");
 var vg = {
         address: yA,
         bankTransfer_IBAN: yi,
-        donation: d9,
+        donation: d7,
         dropin: mM,
         personal_details: yR,
         amex: dD,
@@ -32612,9 +32612,9 @@ var vg = {
         duitnow: vf,
         blik: yn,
         mbway: m5,
-        upi: y7,
-        upi_qr: y7,
-        upi_collect: y7,
+        upi: y9,
+        upi_qr: y9,
+        upi_collect: y9,
         giftcard: fX,
         mealVoucher_FR_natixis: yH,
         mealVoucher_FR_sodexo: yH,
@@ -33872,7 +33872,7 @@ var v8 = (function () {
                         "live-apse": "https://checkoutshopper-live-apse.adyen.com/checkoutshopper/",
                         "live-in": "https://checkoutshopper-live-in.adyen.com/checkoutshopper/",
                     }[(arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "").toLowerCase()] ||
-                    n9
+                    n7
                 );
             })(
                 this.options.resourceEnvironment || this.options.environment,

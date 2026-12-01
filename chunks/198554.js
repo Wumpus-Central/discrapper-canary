@@ -29,15 +29,15 @@ let E = function (e) {
             children: s,
             actions: g,
             handleEditModal: E,
-            keyboardModeEnabled: y,
-            onKeyDown: S,
+            keyboardModeEnabled: S,
+            onKeyDown: y,
             draftType: A,
             size: C = 1,
-            ref: I,
+            ref: b,
         } = e,
-        b = r.useRef(null),
+        I = r.useRef(null),
         { onFocus: v, ...N } = (0, o.rm)(t),
-        { handleFocus: j, handleBlur: T } = (function (e) {
+        { handleFocus: T, handleBlur: k } = (function (e) {
             let [t, n] = (0, r.useState)(!1);
             return {
                 handleFocus: (0, r.useCallback)(
@@ -56,21 +56,21 @@ let E = function (e) {
                 isFocused: t,
             };
         })(v),
-        k = 0 === C,
+        j = 0 === C,
         _ = null != g;
     return (0, i.jsx)(u.vN, {
         children: (0, i.jsx)("li", {
             ...N,
-            onFocus: j,
-            onBlur: T,
+            onFocus: T,
+            onBlur: k,
             onClick: function (e) {
-                if (0 === e.detail && null != b.current) {
-                    let e = b.current.querySelector('[role="button"], button');
+                if (0 === e.detail && null != I.current) {
+                    let e = I.current.querySelector('[role="button"], button');
                     e?.click();
                 }
             },
             onKeyDown: function (e) {
-                if (y) {
+                if (S) {
                     switch (e.which) {
                         case m.Ks6.D:
                             (e.preventDefault(), c.A.remove(n, t, A));
@@ -87,24 +87,24 @@ let E = function (e) {
                             if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
                             (e.preventDefault(), h._.dispatchToLastSubscribed(m.jej.FOCUS_MESSAGES, { atEnd: !0 }));
                     }
-                    S?.(e);
+                    y?.(e);
                 }
             },
             className: a()(p.Se, l),
-            ref: I,
+            ref: b,
             children: (0, i.jsxs)("div", {
                 className: p.PO,
-                ref: b,
+                ref: I,
                 children: [
                     s,
                     _
                         ? (0, i.jsx)("div", {
                               className: p.TC,
                               children: (0, i.jsx)("div", {
-                                  className: a()(p.KY, { [p.BN]: k }),
+                                  className: a()(p.KY, { [p.BN]: j }),
                                   onContextMenu: x,
                                   "aria-label": f.intl.string(f.t["8Lu3Du"]),
-                                  children: (0, i.jsx)(d.Ay, { className: a()({ [p.BX]: k }), children: g }),
+                                  children: (0, i.jsx)(d.Ay, { className: a()({ [p.BX]: j }), children: g }),
                               }),
                           })
                         : null,
