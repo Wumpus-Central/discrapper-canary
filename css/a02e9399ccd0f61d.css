@@ -331,14 +331,9 @@
     gap: var(--space-8);
     height: var(--custom-app-top-bar-height);
     min-width: 0;
-    padding-inline-end: 268px;
+    padding-inline-end: calc(var(--custom-title-bar-trailing-width, 0px) + var(--space-32));
     position: relative;
     -webkit-app-region: drag
-}
-
-.platform-linux .tabBar_lg7KTV,
-.platform-win .tabBar_lg7KTV {
-    padding-inline-end: 409px
 }
 
 .refresh-fast-follow-guild-bg .tabBar_lg7KTV {
@@ -352,4 +347,4 @@
     -webkit-app-region: no-drag
 }
 
-/*# sourceMappingURL=d685ab18d986c05b.css.map*/
+/*# sourceMappingURL=a02e9399ccd0f61d.css.map*/
