@@ -10,30 +10,30 @@ var a = n(477900),
     m = n(162232),
     g = n(674658),
     h = n(435911),
-    p = n(84540),
-    A = n(836602),
-    f = n(287809),
+    A = n(84540),
+    f = n(836602),
+    p = n(287809),
     v = n(856383),
-    C = n(797553),
-    x = n(506988),
+    x = n(797553),
+    C = n(506988),
     j = n(61387),
     k = n(760914),
     R = n(417404),
     w = n(280249),
-    E = n(670092),
+    E = n(87501),
     D = n(221596),
-    _ = n(792996),
-    I = n(928213);
-function S(e) {
+    S = n(792996),
+    _ = n(928213);
+function I(e) {
     let { quest: t, avatarDeco: n, onUseNow: r, user: s, mode: i } = e,
         c = (0, k.tW)(t, k.fY.REWARD).url,
         g = (0, j.FA)(t.config),
         h = s.avatarDecoration?.skuId != null && s.avatarDecoration.skuId === n?.skuId;
     return (0, a.jsxs)("div", {
-        className: I.hQ,
+        className: _.hQ,
         children: [
             (0, a.jsx)("div", {
-                className: I.i1,
+                className: _.i1,
                 children: (0, a.jsx)(m.A, {
                     user: s,
                     guildId: null,
@@ -43,13 +43,13 @@ function S(e) {
                 }),
             }),
             (0, a.jsxs)("div", {
-                className: I.dD,
+                className: _.dD,
                 children: [
                     (0, a.jsx)(d.D, {
                         variant: "heading-xl/semibold",
                         color: "text-strong",
-                        className: I.R_,
-                        children: _.intl.string(_.t["0/Yz+Y"]),
+                        className: _.R_,
+                        children: S.intl.string(S.t["0/Yz+Y"]),
                     }),
                     (0, a.jsx)(u.E, { variant: "body-sm/medium", color: "text-subtle", children: g }),
                 ],
@@ -57,7 +57,7 @@ function S(e) {
             (0, a.jsx)(o.$, {
                 variant: "secondary",
                 size: "sm",
-                text: h ? _.intl.string(_.t.hjaYYn) : _.intl.string(_.t.MAS7uK),
+                text: h ? S.intl.string(S.t.hjaYYn) : S.intl.string(S.t.MAS7uK),
                 loading: "applying" === i,
                 disabled: "claimed" !== i || h,
                 onClick: r,
@@ -71,11 +71,19 @@ n.d(
     {},
     {
         default: function (e) {
-            let { initialQuest: t, onClose: n, transitionState: l, preview: d, location: u, sourceQuestContent: o } = e,
-                m = (0, j.C5)(t.id) ?? t,
-                k = r.useMemo(() => (0, R.nj)(m.config), [m]),
-                _ = (0, i.bG)([f.default], () => f.default.getCurrentUser()),
-                [I, b] = (function (e) {
+            let {
+                    initialQuest: t,
+                    questSeriesHero: n,
+                    onClose: l,
+                    transitionState: d,
+                    preview: u,
+                    location: o,
+                    sourceQuestContent: m,
+                } = e,
+                k = (0, j.Kf)(t, n),
+                S = r.useMemo(() => (0, R.nj)(k.config), [k]),
+                _ = (0, i.bG)([p.default], () => p.default.getCurrentUser()),
+                [b, y] = (function (e) {
                     let { product: t, isFetching: n } = (0, g.q)(e),
                         a = r.useMemo(
                             () =>
@@ -89,47 +97,49 @@ n.d(
                                 return (
                                     v.A.addBreadcrumb({ message: "Error saving avatar decoration; it is null" }), !1
                                 );
-                            (0, p.p)({ avatarDecoration: a });
-                            let e = A.A.getPendingChanges(),
+                            (0, A.p)({ avatarDecoration: a });
+                            let e = f.A.getPendingChanges(),
                                 t = (0, h.Sk)(e),
                                 n = await (0, c._L)(t);
                             return ((0, c.pZ)(), !!n?.ok);
                         },
                     ];
-                })(k?.skuId ?? null),
-                O = m.userStatus?.claimedAt != null,
-                y = !d && !O,
-                [L, N] = r.useState(y ? "loading" : "claimed");
+                })(S?.skuId ?? null),
+                L = k.userStatus?.claimedAt != null,
+                N = !u && !L,
+                [O, Y] = r.useState(N ? "loading" : "claimed");
             r.useEffect(() => {
-                y &&
-                    (0, C.Oq)(m.id, x.pY.CROSS_PLATFORM, u)
-                        .then(() => N("claimed"))
-                        .catch(() => N("error"));
-            }, [m.id, u, y]);
-            let Y = !0 === d && null === I && k?.skuId !== "",
-                q = null == _,
-                M = q || (null == I && !0 !== d) || Y || "loading" === L,
-                T = "error" === L || null == k;
+                N &&
+                    "loading" === O &&
+                    (0, x.UA)(k.id, C.pY.CROSS_PLATFORM, o, n)
+                        .then(() => Y("claimed"))
+                        .catch(() => Y("error"));
+            }, [k.id, o, N, O, n]);
+            let q = !0 === u && null === b && S?.skuId !== "",
+                M = null == _,
+                T = M || (null == b && !0 !== u) || q || "loading" === O,
+                U = "error" === O || null == S;
             return (0, a.jsx)(E.A, {
-                onClose: n,
-                transitionState: l,
-                quest: m,
-                sourceQuestContent: o,
+                questSeriesHero: n,
+                onClose: l,
+                transitionState: d,
+                quest: k,
+                sourceQuestContent: m,
                 location: D.rE.COLLECTIBLE_REWARD_MODAL,
-                isRewardContentLoading: M,
-                rewardContentHasError: T,
+                isRewardContentLoading: T,
+                rewardContentHasError: U,
                 rewardContent:
-                    T || q
+                    U || M
                         ? null
                         : (0, a.jsx)(w.A, {
-                              rewardName: k.messages.name,
-                              children: (0, a.jsx)(S, {
-                                  quest: m,
-                                  avatarDeco: I,
+                              rewardName: S.messages.name,
+                              children: (0, a.jsx)(I, {
+                                  quest: k,
+                                  avatarDeco: b,
                                   user: _,
-                                  mode: L,
+                                  mode: O,
                                   onUseNow: async function () {
-                                      (N("applying"), N((await b()) ? "applied" : "claimed"));
+                                      (Y("applying"), Y((await y()) ? "applied" : "claimed"));
                                   },
                               }),
                           }),

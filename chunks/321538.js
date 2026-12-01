@@ -4,9 +4,9 @@
     Q_: () => ep,
     l9: () => ei,
     z6: () => en,
-    mA: () => H.m,
+    mA: () => $.m,
     QA: () => er,
-    zg: () => el,
+    zg: () => eu,
     q$: () => eo,
     Zc: () => et,
     Fy: () => ec,
@@ -15,10 +15,10 @@
     hJ: () => Z,
     cf: () => z,
     m6: () => J,
-    gC: () => eu,
+    gC: () => el,
     Df: () => X,
     rx: () => K,
-    d5: () => es,
+    d5: () => ea,
     f7: () => F,
 }),
     n(323874),
@@ -26,13 +26,13 @@
     n(35956));
 var i = n(477900);
 n(582128);
-var a = n(115560),
-    s = n(323889),
+var s = n(115560),
+    a = n(323889),
     r = n(869733),
     o = n(80703);
 n(876230);
-var l = n(192308),
-    u = n(892491),
+var u = n(192308),
+    l = n(892491),
     c = n(414499),
     d = n(687966),
     m = n(646270),
@@ -44,17 +44,18 @@ var l = n(192308),
     g = n(144779),
     h = n(494280),
     A = n(167189),
-    I = n(780788),
-    S = n(976860),
-    _ = n(46653),
-    v = n(299091),
+    S = n(780788),
+    I = n(976860),
+    v = n(46653),
+    _ = n(299091),
     T = n(711014),
     b = n(129230),
     x = n(998218),
     w = n(877062),
     N = n(797553),
-    q = n(122760),
-    P = n(405670),
+    q = n(122760);
+n(506988);
+var P = n(405670),
     Q = n(914313),
     L = n(590202),
     j = n(851936),
@@ -63,29 +64,30 @@ var l = n(192308),
     M = n(792620),
     D = n(792996),
     k = n(977416),
-    R = n(574112),
-    Y = n(814793),
+    R = n(574112);
+n(417404);
+var Y = n(814793),
     V = n(753386),
     B = n(798899),
-    G = n(221596),
-    $ = n(652215),
-    H = n(216934);
+    H = n(221596),
+    G = n(652215),
+    $ = n(216934);
 async function F(e) {
     try {
         if (x.A.isDiscordUrl(e)) return !0;
         return await (async function (e) {
             try {
-                let t = (0, I.br)(e);
+                let t = (0, S.br)(e);
                 if (null == t || t.type !== A.I.INVITE) return !1;
-                let n = v.A.getInvite(t.code);
+                let n = _.A.getInvite(t.code);
                 if (null == n) {
                     let { invite: e } = await E.Ay.resolveInvite(t.code, "Markdown Link");
                     n = e;
                 }
                 if (null == n) return !1;
                 let i = T.Ay.getFlattenedGuildIds(),
-                    a = n?.guild?.id;
-                return null != a && i.includes(a);
+                    s = n?.guild?.id;
+                return null != s && i.includes(s);
             } catch (e) {
                 return !1;
             }
@@ -95,8 +97,8 @@ async function F(e) {
     }
 }
 function K(e) {
-    let { quest: t, sourceQuestContent: a } = e;
-    (0, l.mM)(async () => {
+    let { quest: t, sourceQuestContent: s, questSeriesHero: a } = e;
+    (0, u.mM)(async () => {
         let { default: e } = await Promise.all([
             n.e(730931),
             n.e(506933),
@@ -170,7 +172,7 @@ function K(e) {
             n.e(747973),
             n.e(395919),
             n.e(885251),
-            n.e(206988),
+            n.e(109383),
             n.e(232731),
             n.e(759699),
             n.e(474172),
@@ -304,23 +306,23 @@ function K(e) {
             n.e(271217),
             n.e(464967),
             n.e(212466),
-            n.e(496341),
+            n.e(907526),
             n.e(536037),
             n.e(482205),
         ]).then(n.bind(n, 639852));
-        return (n) => (0, i.jsx)(e, { ...n, initialQuest: t, sourceQuestContent: a });
+        return (n) => (0, i.jsx)(e, { ...n, initialQuest: t, sourceQuestContent: s, questSeriesHero: a });
     });
 }
 function W(e) {
-    let { quest: t, sourceQuestContent: a } = e;
-    (0, l.mM)(async () => {
+    let { quest: t, sourceQuestContent: s } = e;
+    (0, u.mM)(async () => {
         let { default: e } = await Promise.all([
             n.e(546547),
             n.e(102075),
             n.e(828178),
             n.e(505928),
             n.e(885251),
-            n.e(206988),
+            n.e(109383),
             n.e(545666),
             n.e(121938),
             n.e(454048),
@@ -349,18 +351,18 @@ function W(e) {
             n.e(212466),
             n.e(631768),
         ]).then(n.bind(n, 968779));
-        return (n) => (0, i.jsx)(e, { ...n, initialQuest: t, sourceQuestContent: a });
+        return (n) => (0, i.jsx)(e, { ...n, initialQuest: t, sourceQuestContent: s });
     });
 }
-function z(e, t, a) {
-    (0, l.mM)(async () => {
-        let { default: s } = await Promise.all([
+function z(e, t, s, a) {
+    (0, u.mM)(async () => {
+        let { default: r } = await Promise.all([
             n.e(505928),
             n.e(752657),
             n.e(747973),
             n.e(395919),
             n.e(885251),
-            n.e(206988),
+            n.e(109383),
             n.e(454048),
             n.e(811310),
             n.e(49782),
@@ -372,15 +374,15 @@ function z(e, t, a) {
             n.e(271217),
             n.e(464967),
             n.e(212466),
-            n.e(496341),
+            n.e(907526),
             n.e(826747),
         ]).then(n.bind(n, 529398));
-        return (n) => (0, i.jsx)(s, { ...n, initialQuest: e, location: t, sourceQuestContent: a });
+        return (n) => (0, i.jsx)(r, { ...n, initialQuest: e, location: t, sourceQuestContent: s, questSeriesHero: a });
     });
 }
-function X(e, t, a) {
-    (0, l.mM)(async () => {
-        let { default: s } = await Promise.all([
+function X(e, t, s, a) {
+    (0, u.mM)(async () => {
+        let { default: r } = await Promise.all([
             n.e(450998),
             n.e(853564),
             n.e(145010),
@@ -388,7 +390,7 @@ function X(e, t, a) {
             n.e(395919),
             n.e(505928),
             n.e(885251),
-            n.e(206988),
+            n.e(109383),
             n.e(454048),
             n.e(811310),
             n.e(942724),
@@ -407,21 +409,21 @@ function X(e, t, a) {
             n.e(254103),
             n.e(954180),
             n.e(212466),
-            n.e(496341),
+            n.e(907526),
             n.e(280401),
         ]).then(n.bind(n, 459624));
-        return (n) => (0, i.jsx)(s, { ...n, initialQuest: e, sourceQuestContent: a, location: t });
+        return (n) => (0, i.jsx)(r, { ...n, initialQuest: e, sourceQuestContent: s, questSeriesHero: a, location: t });
     });
 }
-function Z(e, t, a, s) {
-    (0, l.mM)(async () => {
-        let { default: r } = await Promise.all([
+function Z(e, t, s, a, r) {
+    (0, u.mM)(async () => {
+        let { default: o } = await Promise.all([
             n.e(629972),
             n.e(307318),
             n.e(395919),
             n.e(505928),
             n.e(885251),
-            n.e(206988),
+            n.e(109383),
             n.e(454048),
             n.e(332447),
             n.e(300699),
@@ -446,42 +448,50 @@ function Z(e, t, a, s) {
             n.e(271217),
             n.e(464967),
             n.e(212466),
-            n.e(496341),
+            n.e(907526),
             n.e(190948),
         ]).then(n.bind(n, 651663));
-        return (n) => (0, i.jsx)(r, { ...n, initialQuest: e, sourceQuestContent: a, location: t, preview: s });
+        return (n) =>
+            (0, i.jsx)(o, {
+                ...n,
+                initialQuest: e,
+                sourceQuestContent: s,
+                location: t,
+                preview: a,
+                questSeriesHero: r,
+            });
     });
 }
-function J(e, t, a) {
-    (0, l.mM)(async () => {
-        let { default: s } = await Promise.all([n.e(165362), n.e(981169)]).then(n.bind(n, 124232));
-        return (n) => (0, i.jsx)(s, { ...n, quest: e, location: t, sourceQuestContent: a });
+function J(e, t, s) {
+    (0, u.mM)(async () => {
+        let { default: a } = await Promise.all([n.e(165362), n.e(981169)]).then(n.bind(n, 124232));
+        return (n) => (0, i.jsx)(a, { ...n, quest: e, location: t, sourceQuestContent: s });
     });
 }
 function ee() {
-    (0, l.mM)(async () => {
+    (0, u.mM)(async () => {
         let { default: e } = await n.e(856086).then(n.bind(n, 700085));
         return (t) => (0, i.jsx)(e, { ...t });
     });
 }
-function et(e, t, a) {
+function et(e, t, s) {
     let { ctaContent: r } = t,
         o = (function (e) {
             switch (e.type) {
-                case s.p.QUEST: {
+                case a.p.QUEST: {
                     let { gamePublisher: t, gameTitle: n } = e.quest.config.messages;
                     return {
-                        adCreativeType: s.p.QUEST,
+                        adCreativeType: a.p.QUEST,
                         gamePublisher: t,
                         gameTitle: n,
                         cosponsorName: e.quest.config.cosponsorMetadata?.name,
                         isVideoQuest: (0, M.vv)(e.quest),
                     };
                 }
-                case s.p.BOUNTY:
-                    return { adCreativeType: s.p.BOUNTY, gamePublisher: e.bounty.advertiserName };
-                case s.p.PLAYABLE:
-                    return { adCreativeType: s.p.PLAYABLE, gamePublisher: e.playable.advertiserName };
+                case a.p.BOUNTY:
+                    return { adCreativeType: a.p.BOUNTY, gamePublisher: e.bounty.advertiserName };
+                case a.p.PLAYABLE:
+                    return { adCreativeType: a.p.PLAYABLE, gamePublisher: e.playable.advertiserName };
             }
         })(e);
     ((0, y.r)({
@@ -493,16 +503,16 @@ function et(e, t, a) {
         questContentPosition: t.position,
         impressionId: t.impressionId,
     }),
-        (0, l.mM)(
+        (0, u.mM)(
             async () => {
                 let { default: e } = await Promise.all([n.e(422750), n.e(24922), n.e(678050), n.e(100132)]).then(
                     n.bind(n, 348559),
                 );
-                return (n) => (0, i.jsx)(e, { ...n, ...o, questContent: t.content, returnRef: a });
+                return (n) => (0, i.jsx)(e, { ...n, ...o, questContent: t.content, returnRef: s });
             },
             {
                 onCloseCallback: () => {
-                    let e = a?.current;
+                    let e = s?.current;
                     if (null == e) return;
                     let t = 0;
                     requestAnimationFrame(function n() {
@@ -568,7 +578,7 @@ function ei() {
         n.e(747973),
         n.e(36334),
         n.e(920955),
-        n.e(206988),
+        n.e(109383),
         n.e(974119),
         n.e(474172),
         n.e(363269),
@@ -617,27 +627,27 @@ function ei() {
         n.e(708952),
     ]).then(n.bind(n, 491147));
 }
-function ea(e, t, n, i) {
-    let a = P.Ay.getState().getVideoProgress(e);
-    null != a &&
-        a.timestampSec > 1 &&
+function es(e, t, n, i) {
+    let s = P.Ay.getState().getVideoProgress(e);
+    null != s &&
+        s.timestampSec > 1 &&
         ((0, N.QG)(e),
-        b.default.track($.HAw.QUEST_VIDEO_ENROLLMENT_RETRY_ATTEMPTED, {
+        b.default.track(G.HAw.QUEST_VIDEO_ENROLLMENT_RETRY_ATTEMPTED, {
             quest_id: e,
             source_quest_content: (0, L.jO)(t),
             source_quest_content_cta: n,
             video_session_id: i,
         }));
 }
-function es(e) {
+function ea(e) {
     let {
         quest: t,
         questContent: n,
-        sourceQuestContent: s,
+        sourceQuestContent: a,
         sourceQuestContentCTA: r,
         autoplay: o = !0,
         skipEnrollmentCheck: c = !1,
-        videoSessionId: d = (0, a.A)(),
+        videoSessionId: d = (0, s.A)(),
     } = e;
     if ((0, M.K$)(t)) return void ec(t);
     if (q.A.isQuestAccessSuspended && t.userStatus?.completedAt == null) return void ee();
@@ -645,13 +655,13 @@ function es(e) {
         t.userStatus?.enrolledAt != null ||
         (0, k.Ic)(t) ||
         (q.A.isEnrolling(t.id) ||
-            (0, N.Oy)(t.id, { questContent: n, questContentCTA: L.Cy.ACCEPT_QUEST, sourceQuestContent: s }),
-        ea(t.id, s, r, d));
+            (0, N.Oy)(t.id, { questContent: n, questContentCTA: L.Cy.ACCEPT_QUEST, sourceQuestContent: a }),
+        es(t.id, a, r, d));
     let { muted: m, volume: p } = P.Ay.getState(),
-        { enabled: f, variant: C } = Q.Ig.getConfig({ location: G.rE.VIDEO_MODAL });
+        { enabled: f, variant: C } = Q.Ig.getConfig({ location: H.rE.VIDEO_MODAL });
     m && f && C === Q.sy.AUTO_UNMUTE && (P.Ay.getState().setMuted(!1), 0 === p && P.Ay.getState().setVolume(0.3));
     let E = performance.now();
-    (0, l.mM)(
+    (0, u.mM)(
         async () => {
             let { default: e } = await ei();
             return (n) =>
@@ -661,13 +671,13 @@ function es(e) {
                     questId: t.id,
                     autoplay: o,
                     videoSessionId: d,
-                    sourceQuestContent: s,
+                    sourceQuestContent: a,
                 });
         },
         {
             modalKey: (0, V.cZ)(t.id),
-            backdropStyle: u.F.IMMERSIVE,
-            onCloseCallback: () => (0, V.vm)({ questId: t.id, sourceQuestContent: s, videoSessionId: d }),
+            backdropStyle: l.F.IMMERSIVE,
+            onCloseCallback: () => (0, V.vm)({ questId: t.id, sourceQuestContent: a, videoSessionId: d }),
         },
     );
 }
@@ -675,7 +685,7 @@ function er(e) {
     let t = (function (e) {
             let t = platform.os?.family;
             if ("Android" === t || "iOS" === t) {
-                let t = _.default.getFingerprint(),
+                let t = v.default.getFingerprint(),
                     n = (0, r.I_)(),
                     i = `${location.protocol}//${window.GLOBAL_ENV.WEBAPP_ENDPOINT}/quests/${e}`;
                 return (0, r.Ay)(i, { utmSource: "quest", fingerprint: t, attemptId: n });
@@ -684,20 +694,20 @@ function er(e) {
         })(e),
         n = (0, r.X7)(t);
     (null != n &&
-        b.default.track($.HAw.DEEP_LINK_CLICKED, {
+        b.default.track(G.HAw.DEEP_LINK_CLICKED, {
             fingerprint: (0, o.v)(n.fingerprint),
             attempt_id: n.attemptId,
             source: n.utmSource,
         }),
         w.A.launch(t, (t) => {
-            t || (0, S.bG)({ pathname: $.BVt.QUEST_HOME, hash: e });
+            t || (0, I.bG)({ pathname: G.BVt.QUEST_HOME, hash: e });
         }));
 }
 function eo(e) {
     let t = (function (e) {
             let t = platform.os?.family;
             if ("Android" === t || "iOS" === t) {
-                let t = _.default.getFingerprint(),
+                let t = v.default.getFingerprint(),
                     n = (0, r.I_)(),
                     i = `${location.protocol}//${window.GLOBAL_ENV.WEBAPP_ENDPOINT}/quest-preview/${e}`;
                 return (0, r.Ay)(i, { utmSource: "quest-preview", fingerprint: t, attemptId: n });
@@ -706,40 +716,40 @@ function eo(e) {
         })(e),
         n = (0, r.X7)(t);
     (null != n &&
-        b.default.track($.HAw.DEEP_LINK_CLICKED, {
+        b.default.track(G.HAw.DEEP_LINK_CLICKED, {
             fingerprint: (0, o.v)(n.fingerprint),
             attempt_id: n.attemptId,
             source: n.utmSource,
         }),
         w.A.launch(t, (t) => {
-            t || (0, S.bG)({ pathname: $.BVt.QUEST_HOME, hash: e });
+            t || (0, I.bG)({ pathname: G.BVt.QUEST_HOME, hash: e });
         }));
 }
-function el(e) {
+function eu(e) {
     let t = (function (e) {
             let t = platform.os?.family;
             if ("Android" !== t && "iOS" !== t) return "discord://";
             let n = new URLSearchParams();
             e.forEach((e) => n.append("ad_creative_ids", e));
-            let i = _.default.getFingerprint(),
-                a = (0, r.I_)(),
-                s = `${location.protocol}//${window.GLOBAL_ENV.WEBAPP_ENDPOINT}/quest-home?${n.toString()}`;
-            return (0, r.Ay)(s, { utmSource: "quest-home-preview", fingerprint: i, attemptId: a });
+            let i = v.default.getFingerprint(),
+                s = (0, r.I_)(),
+                a = `${location.protocol}//${window.GLOBAL_ENV.WEBAPP_ENDPOINT}/quest-home?${n.toString()}`;
+            return (0, r.Ay)(a, { utmSource: "quest-home-preview", fingerprint: i, attemptId: s });
         })(e),
         n = (0, r.X7)(t);
     (null != n &&
-        b.default.track($.HAw.DEEP_LINK_CLICKED, {
+        b.default.track(G.HAw.DEEP_LINK_CLICKED, {
             fingerprint: (0, o.v)(n.fingerprint),
             attempt_id: n.attemptId,
             source: n.utmSource,
         }),
         w.A.launch(t, (e) => {
-            e || (0, S.bG)({ pathname: $.BVt.QUEST_HOME });
+            e || (0, I.bG)({ pathname: G.BVt.QUEST_HOME });
         }));
 }
-function eu(e, t, a) {
-    (0, l.mM)(async () => {
-        let { default: s } = await Promise.all([
+function el(e, t, s) {
+    (0, u.mM)(async () => {
+        let { default: a } = await Promise.all([
             n.e(572149),
             n.e(974969),
             n.e(454048),
@@ -755,11 +765,11 @@ function eu(e, t, a) {
             n.e(210034),
             n.e(862101),
         ]).then(n.bind(n, 50292));
-        return (n) => (0, i.jsx)(s, { ...n, multiplier: e, orbMultiplierEligibility: t, ...a });
+        return (n) => (0, i.jsx)(a, { ...n, multiplier: e, orbMultiplierEligibility: t, ...s });
     });
 }
 function ec(e) {
-    (0, l.mM)(async () => {
+    (0, u.mM)(async () => {
         let { default: t } = await Promise.all([
             n.e(72338),
             n.e(241797),
@@ -781,9 +791,9 @@ async function ed(e, t) {
     });
     switch (n.type) {
         case N.WM.SUCCESS: {
-            let i = (0, a.A)();
-            (ea(e.id, t.sourceQuestContent, t.sourceQuestContentCTA, i),
-                es({
+            let i = (0, s.A)();
+            (es(e.id, t.sourceQuestContent, t.sourceQuestContentCTA, i),
+                ea({
                     quest: { ...e, userStatus: n.userStatus },
                     videoSessionId: i,
                     questContent: t.questContent,
@@ -799,7 +809,7 @@ async function ed(e, t) {
 }
 function em(e) {
     if ((0, Y.vA)(e))
-        return e.config.features.includes(G.Li.CLOUD_GAMING_ACTIVITY) ? c.CloudIcon : d.GameControllerIcon;
+        return e.config.features.includes(H.Li.CLOUD_GAMING_ACTIVITY) ? c.CloudIcon : d.GameControllerIcon;
 }
 function ep(e) {
     let t = (0, R.bg)(e);

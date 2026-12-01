@@ -3,43 +3,44 @@
     L1: () => em,
     NC: () => eS,
     mn: () => eI,
-    FA: () => ez,
+    FA: () => eZ,
     Iq: () => eg,
     Du: () => eq,
-    a5: () => eJ,
+    a5: () => ez,
     Qh: () => eO,
     oH: () => eD,
-    Cv: () => e0,
+    Cv: () => e1,
     Hv: () => eL,
     Yl: () => eR,
     LS: () => ev,
     Vn: () => eM,
-    zW: () => eZ,
+    zW: () => e0,
     Wj: () => eH,
     do: () => eb,
     In: () => eB,
     C5: () => ej,
-    UH: () => te,
-    H6: () => e$,
+    UH: () => tt,
+    H6: () => eJ,
     O9: () => eV,
     YW: () => eQ,
     S5: () => eP,
-    Nb: () => e9,
-    t9: () => e4,
-    XD: () => e6,
-    $P: () => e7,
+    Nb: () => e6,
+    t9: () => te,
+    XD: () => e7,
+    $P: () => e8,
     UX: () => eW,
     ZP: () => eN,
     j$: () => eG,
     fc: () => ek,
     aC: () => eY,
     mL: () => es,
-    pT: () => e5,
+    pT: () => e9,
+    Kf: () => e$,
     tZ: () => eX,
     SD: () => eh,
-    p5: () => e1,
-    Ns: () => e8,
-    sb: () => e2,
+    p5: () => e2,
+    Ns: () => e3,
+    sb: () => e5,
     Qo: () => ex,
     I3: () => eU,
     RR: () => eK,
@@ -165,8 +166,8 @@ function ec(e, t, n, r) {
         c = e.userStatus?.enrolledAt != null,
         d = t.userStatus?.enrolledAt != null,
         f = 20 * w.A.Millis.MINUTE,
-        A = e3(e, f),
-        E = e3(t, f);
+        A = e4(e, f),
+        E = e4(t, f);
     if (o) {
         var T, _, C;
         let u,
@@ -352,7 +353,7 @@ function eO(e) {
         _ =
             ((t = (function () {
                 let e = (0, C.bG)([S.A], () => S.A.getQuestHomeHero()),
-                    { isShelfEnabled: t } = e4(e),
+                    { isShelfEnabled: t } = te(e),
                     n = (0, C.bG)([P.default], () => P.default.getCurrentUser()?.id ?? null),
                     { enabled: r } = F.useConfig({ location: eu.rE.QUEST_HOME_MOBILE }),
                     { enabled: u } = H.NN.useConfig({ location: eu.rE.QUEST_HOME_MOBILE });
@@ -723,7 +724,19 @@ function eY(e) {
 function ej(e) {
     return (0, C.bG)([G.A], () => G.A.quests).get(e) ?? null;
 }
-function e$(e) {
+function e$(e, t) {
+    let n = ej(e.id),
+        r = t?.id;
+    return (
+        (0, C.bG)([S.A], () => {
+            let e = S.A.getQuestHomeHero();
+            return null != r && e?.id === r ? e.questSeries?.rewardQuest : void 0;
+        }) ??
+        n ??
+        e
+    );
+}
+function eJ(e) {
     let t,
         n,
         r,
@@ -758,7 +771,7 @@ function e$(e) {
                 };
         }, [s, a]));
 }
-function eJ(e, t) {
+function ez(e, t) {
     let n = (0, C.bG)([G.A], () => G.A.getQuest(e), [e]),
         r = (0, I.Ay)();
     return l.useMemo(() => {
@@ -767,7 +780,7 @@ function eJ(e, t) {
         return (0, B.tW)(n, B.fY.COSPONSOR_LOGO_TYPE, e);
     }, [r, t, n]);
 }
-function ez(e) {
+function eZ(e) {
     let t = (0, C.bG)([P.default], () => P.default.getCurrentUser()),
         n = (0, ee.mq)(e, t),
         r = (0, ee.k5)(e),
@@ -790,28 +803,28 @@ function ez(e) {
               : d
         : eo.intl.formatToPlainString(eo.t.tTlItm, { duration: r, decorationName: n });
 }
-function eZ(e) {
+function e0(e) {
     let t = (0, et.TP)(e);
     return { launchInGameActivity: (0, p.A)({ applicationId: t }) };
 }
-function e0() {
+function e1() {
     return (0, C.yK)([G.A], () => [...G.A.quests.values()]).some((e) => e.preview);
 }
-function e1() {
-    return e0();
+function e2() {
+    return e1();
 }
-function e2(e) {
+function e5(e) {
     let t = e?.userStatus != null && (0, j.gO)(e.userStatus, q.uF.ACTIVITY_PANEL),
         n = ev(e ?? null),
         r = e?.userStatus?.claimedAt != null,
         u = (0, C.bG)([G.A], () => null != G.A.questEnrollmentBlockedUntil, []);
     return !t && !n && !r && !u;
 }
-function e5() {
+function e9() {
     let e = (0, C.yK)([G.A], () => [...G.A.quests.values()]);
     return l.useMemo(() => e.filter((e) => e.preview), [e]);
 }
-function e9() {
+function e6() {
     let e = eu.pc;
     return l.useMemo(
         () =>
@@ -822,10 +835,10 @@ function e9() {
         [e],
     );
 }
-function e6() {
+function e7() {
     return l.useMemo(() => Object.keys(eu.kL).map((e) => ({ label: (0, Y.Js)(eu.kL[e]), value: eu.kL[e] })), []);
 }
-function e7(e) {
+function e8(e) {
     let { selectedSortMethod: t, selectedFilters: n, numQuestsVisible: r } = e,
         u = l.useRef(null),
         i = l.useRef(null);
@@ -843,14 +856,14 @@ function e7(e) {
                 (i.current = e));
         }, [n, r]));
 }
-function e8(e) {
+function e3(e) {
     return l.useMemo(() => P.default.getCurrentUser()?.isStaff() === !0, []) || e.preview;
 }
-function e3(e, t) {
+function e4(e, t) {
     let n = e.userStatus?.completedAt != null;
     return e.userStatus?.enrolledAt != null && !n && Date.now() - new Date(e.userStatus?.enrolledAt).getTime() > t;
 }
-function e4(e) {
+function te(e) {
     let t = (0, C.bG)([G.A], () => G.A.quests),
         n = e?.questIds,
         r = (0, g.kV)(e);
@@ -863,7 +876,7 @@ function e4(e) {
         return e.length <= 1 && !r ? { shelfQuests: [], isShelfEnabled: !1 } : { shelfQuests: e, isShelfEnabled: !0 };
     }, [t, n, r]);
 }
-function te(e) {
+function tt(e) {
     let t = v.H1.useSetting(),
         n = e.userStatus?.enrolledAt != null;
     return l.useCallback(() => {

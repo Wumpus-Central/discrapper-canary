@@ -1,5 +1,5 @@
 let i, r, a, s, l, o, d, c, u, _, E, A, f, h, I, p, m, g, T, S, N, C, O, R, L, y;
-n.d(t, { A: () => es });
+n.d(t, { A: () => el });
 var D = n(435558),
     b = n(412703),
     v = n(440703),
@@ -43,10 +43,10 @@ function $() {
         (p = new Set()),
         (C = new Map()),
         (O = new Map()),
-        en(),
+        ei(),
         (R = null),
         (L = null),
-        ei(),
+        er(),
         (y = new Map()),
         (K = new Map()));
 }
@@ -72,22 +72,27 @@ function q(e, t) {
     (n.set(e, t), (m = n));
 }
 function Q(e) {
-    null != T.get(e) && (T = new Map(T)).delete(e);
+    let { entitlements: t } = e,
+        n = t.items[0].tenantMetadata?.questRewards.reward;
+    return n?.tag !== v.l.REWARD_CODE ? null : n.rewardCode;
 }
 function J(e) {
+    null != T.get(e) && (T = new Map(T)).delete(e);
+}
+function Z(e) {
     let t = new Set(_);
     (t.delete(e), (_ = t));
 }
-function Z(e) {
+function ee(e) {
     let t = new Set(f);
     (t.delete(e), (f = t));
 }
-function ee(e) {
+function et(e) {
     let { adCreativeId: t } = e;
-    Z(t);
+    ee(t);
 }
-function et() {
-    (en(),
+function en() {
+    (ei(),
         (function e() {
             let t, n;
             ((t = !1),
@@ -95,7 +100,7 @@ function et() {
                 l.forEach((e, i) => {
                     !0 !== n.get(i) && ((0, B.Ic)(e) ? (n.set(i, !0), (t = !0)) : n.has(i) || n.set(i, !1));
                 }),
-                t && ((O = n), ea.emitChange()));
+                t && ((O = n), es.emitChange()));
             let i = (0, B.v1)(Array.from(l.values()));
             if (null == i) return;
             let r = Math.max(5e3, i - Date.now() + 2e3);
@@ -105,14 +110,14 @@ function et() {
                 }, r));
         })());
 }
-function en() {
+function ei() {
     null != W && (clearTimeout(W), (W = null));
 }
-function ei() {
+function er() {
     null != Y && (clearTimeout(Y), (Y = null));
 }
 $();
-class er extends P.Ay.Store {
+class ea extends P.Ay.Store {
     static displayName = "QuestStore";
     get quests() {
         return l;
@@ -212,9 +217,9 @@ class er extends P.Ay.Store {
         return C;
     }
 }
-let ea = new er(M.h, {
+let es = new ea(M.h, {
         LOGOUT: function () {
-            (en(), ei(), $(), k.Ay.getState().clearState(), G.A.getState().reset());
+            (ei(), er(), $(), k.Ay.getState().clearState(), G.A.getState().reset());
         },
         QUESTS_FETCH_QUEST_TO_DELIVER_SUCCESS: function (e) {
             let { questWithUserStatus: t } = e;
@@ -246,7 +251,7 @@ let ea = new er(M.h, {
                     return (e.dismissedQuestContent & ~t.dismissedQuestContent) != 0 ? e : t;
                 })(n?.userStatus ?? null, t.userStatus),
                 r = i === t.userStatus ? t : { ...t, userStatus: i };
-            ((l = new Map(l).set(r.id, r)), z(r.id, r), (O = new Map(O).set(r.id, (0, B.Ic)(r))), et());
+            ((l = new Map(l).set(r.id, r)), z(r.id, r), (O = new Map(O).set(r.id, (0, B.Ic)(r))), en());
         },
         QUESTS_FETCH_CURRENT_QUESTS_BEGIN: function () {
             i = !0;
@@ -277,16 +282,16 @@ let ea = new er(M.h, {
             for (let e of ((o = new Map()), n)) o.set(e.id, e);
             for (let e of y?.values()) l.has(e.id) || (l.set(e.id, e), E.set(e.id, (0, B.Ic)(e)));
             ((O = E),
-                et(),
+                en(),
                 (R = null != r ? new Date(r) : null),
                 (L = null != a ? new Date(a) : null),
                 (function () {
-                    if ((ei(), null == L)) return;
+                    if ((er(), null == L)) return;
                     let e = L.getTime() - Date.now();
                     e > 864e6 ||
                         (Y = setTimeout(
                             () => {
-                                ((Y = null), (L = null), ea.emitChange());
+                                ((Y = null), (L = null), es.emitChange());
                             },
                             Math.max(e, 0),
                         ));
@@ -344,7 +349,7 @@ let ea = new er(M.h, {
         },
         QUESTS_SEND_HEARTBEAT_SUCCESS: function (e) {
             let { questId: t, streamKey: n, userStatus: i } = e;
-            (p.add(t), X(t, { userStatus: i }), null != n && Q(n));
+            (p.add(t), X(t, { userStatus: i }), null != n && J(n));
         },
         QUESTS_SEND_HEARTBEAT_FAILURE: function (e) {
             let { questId: t, streamKey: n } = e;
@@ -359,11 +364,11 @@ let ea = new er(M.h, {
         },
         QUESTS_ENROLL_SUCCESS: function (e) {
             let { enrolledQuestUserStatus: t } = e;
-            (X(t.questId, { userStatus: t }), J(t.questId));
+            (X(t.questId, { userStatus: t }), Z(t.questId));
         },
         QUESTS_ENROLL_FAILURE: function (e) {
             let { questId: t } = e;
-            J(t);
+            Z(t);
         },
         QUESTS_FETCH_REWARD_CODE_BEGIN: function (e) {
             let { questId: t } = e,
@@ -402,11 +407,7 @@ let ea = new er(M.h, {
             let a = l.get(t),
                 s = a?.userStatus;
             if (null != s && null == s.claimedAt) {
-                let e = (function (e) {
-                    let { entitlements: t } = e,
-                        n = t.items[0].tenantMetadata?.questRewards.reward;
-                    return n?.tag !== v.l.REWARD_CODE ? null : n.rewardCode;
-                })({ entitlements: n });
+                let e = Q({ entitlements: n });
                 (null != e && q(t, e),
                     X(t, { userStatus: { ...s, claimedAt: n.claimedAt, claimedTier: e?.tier ?? null } }));
             }
@@ -415,6 +416,12 @@ let ea = new er(M.h, {
             let { questId: t } = e,
                 n = new Set(E);
             (n.delete(t), (E = n));
+        },
+        QUEST_SERIES_CLAIM_REWARD_SUCCESS: function (e) {
+            let { entitlements: t } = e,
+                n = t.items.length > 0 ? Q({ entitlements: t }) : null;
+            if (null == n) return !1;
+            q(n.questId, n);
         },
         QUESTS_DISMISS_CONTENT_BEGIN: function (e) {
             let { questId: t } = e,
@@ -427,11 +434,11 @@ let ea = new er(M.h, {
         },
         QUESTS_DISMISS_CONTENT_SUCCESS: function (e) {
             let { dismissedQuestUserStatus: t } = e;
-            (X(t.questId, { userStatus: t }), Z(t.questId));
+            (X(t.questId, { userStatus: t }), ee(t.questId));
         },
         QUESTS_DISMISS_CONTENT_FAILURE: function (e) {
             let { questId: t } = e;
-            Z(t);
+            ee(t);
         },
         AD_CONTENT_DISMISS_BEGIN: function (e) {
             let { adCreativeId: t } = e,
@@ -440,8 +447,8 @@ let ea = new er(M.h, {
             let i = new Set(h);
             (i.add(t), (h = i));
         },
-        AD_CONTENT_DISMISS_SUCCESS: ee,
-        AD_CONTENT_DISMISS_FAILURE: ee,
+        AD_CONTENT_DISMISS_SUCCESS: et,
+        AD_CONTENT_DISMISS_FAILURE: et,
         ADS_CREATIVE_PREVIEW_DELIVERY_STATE_RESET: function (e) {
             let { adCreativeId: t } = e;
             if (!h.has(t)) return !1;
@@ -469,11 +476,11 @@ let ea = new er(M.h, {
         },
         STREAM_CLOSE: function (e) {
             let { streamKey: t } = e;
-            Q(t);
+            J(t);
         },
         QUESTS_DISMISS_PROGRESS_TRACKING_FAILURE_NOTICE: function (e) {
             let { streamKey: t } = e;
-            Q(t);
+            J(t);
         },
         QUESTS_PREVIEW_UPDATE_SUCCESS: function (e) {
             let { previewQuestUserStatus: t } = e;
@@ -509,4 +516,4 @@ let ea = new er(M.h, {
             R = null != t ? new Date(t) : null;
         },
     }),
-    es = ea;
+    el = es;

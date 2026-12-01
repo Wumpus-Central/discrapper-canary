@@ -1,11 +1,11 @@
-a.d(s, { default: () => G });
+a.d(s, { default: () => W });
 var t = a(477900),
     n = a(582128),
     l = a(503698),
     o = a.n(l),
     c = a(855986),
-    d = a(366010),
-    r = a(192308),
+    r = a(366010),
+    d = a(192308),
     i = a(534514),
     u = a(834730),
     b = a(821609),
@@ -14,8 +14,8 @@ var t = a(477900),
     p = a(793574),
     x = a(969935),
     j = a(607470),
-    y = a(318346),
-    f = a(672619),
+    f = a(318346),
+    y = a(672619),
     S = a(219980),
     C = a(106799),
     g = a(287809),
@@ -23,10 +23,10 @@ var t = a(477900),
     R = a(506988),
     E = a(61387),
     w = a(417404),
-    O = a(280249),
-    _ = a(670092),
-    v = a(221596),
-    L = a(652215),
+    _ = a(280249),
+    v = a(87501),
+    L = a(221596),
+    O = a(652215),
     T = a(758836),
     k = a(792996),
     N = a(426963),
@@ -49,20 +49,20 @@ function D(e) {
 function B(e) {
     let { onVideoLoaded: s, isLoading: a } = e,
         l = (0, c.bG)([h.Ay], () => h.Ay.useReducedMotion),
-        [r, i] = n.useState(!l),
+        [d, i] = n.useState(!l),
         u = (0, m.Ay)(),
-        b = (0, d.q)(u),
+        b = (0, r.q)(u),
         p = b
             ? "https://cdn.discordapp.com/assets/content/4c65c8edcb240ab88372cd7e405619919a35d2d6e2255bb24d335e1829ce4089.webm"
             : P.A,
         x = n.useRef(null),
-        y = n.useRef(null),
-        [f, S] = n.useState(!1),
+        f = n.useRef(null),
+        [y, S] = n.useState(!1),
         [C, g] = n.useState(!1),
         [A, R] = n.useState(!1);
     (n.useEffect(() => {
-        f && C && A && s();
-    }, [f, C, A, s]),
+        y && C && A && s();
+    }, [y, C, A, s]),
         n.useEffect(() => {
             a ||
                 l ||
@@ -71,18 +71,18 @@ function B(e) {
                 }, 200);
         }, [a, l]));
     let E = n.useCallback(() => {
-        l || (i(!1), y.current?.play());
+        l || (i(!1), f.current?.play());
     }, [l]);
     return (0, t.jsxs)("div", {
         className: N.GF,
         children: [
             (0, t.jsx)(j.A, {
-                ref: y,
+                ref: f,
                 autoPlay: !1,
                 loop: !0,
                 muted: !0,
                 playsInline: !0,
-                className: o()(N.nH, N.EZ, { [N.R]: r }),
+                className: o()(N.nH, N.EZ, { [N.R]: d }),
                 controls: !1,
                 onCanPlayThrough: n.useCallback(() => g(!0), []),
                 children: (0, t.jsx)("source", { src: p, type: "video/webm" }),
@@ -115,7 +115,7 @@ function B(e) {
         ],
     });
 }
-function W(e) {
+function U(e) {
     let { isLoading: s, orbsEarned: a, orbsBalance: n, onVideoLoaded: l } = e;
     return (0, t.jsxs)("div", {
         className: N.hQ,
@@ -158,12 +158,12 @@ function W(e) {
                 size: "sm",
                 text: k.intl.string(k.t.WYchde),
                 onClick: function () {
-                    ((0, y.Y)({
-                        pageType: L.liQ.GLOBAL_DISCOVERY_QUESTS,
-                        sectionType: L.JJy.ORBS_REWARD_MODAL,
-                        ctaObject: L.ZSU.CTA_TO_ORBS_SHOP,
+                    ((0, f.Y)({
+                        pageType: O.liQ.GLOBAL_DISCOVERY_QUESTS,
+                        sectionType: O.JJy.ORBS_REWARD_MODAL,
+                        ctaObject: O.ZSU.CTA_TO_ORBS_SHOP,
                     }),
-                        (0, r.s7)(),
+                        (0, d.s7)(),
                         (0, x.Cz)({ tab: T.G2.ORBS, analyticsLocations: [], analyticsSource: p.A.QUEST_REWARD_MODAL }));
                 },
                 fullWidth: !0,
@@ -171,43 +171,44 @@ function W(e) {
         ],
     });
 }
-function G(e) {
-    let { initialQuest: s, onClose: a, transitionState: l, sourceQuestContent: o, location: d } = e,
-        r = (0, E.C5)(s.id) ?? s,
-        i = r.userStatus?.claimedAt != null,
-        { balance: u, error: b } = (0, f.W0)(),
-        m = (0, c.bG)([g.default], () => g.default.getCurrentUser()),
-        h = r.userStatus?.orbQuantityClaimed ?? (0, w.wo)(r.config, m),
-        [p, x] = n.useState(i ? "success" : "loading"),
-        [j, y] = n.useState(!1),
-        C = n.useCallback(() => {
-            y(!0);
+function W(e) {
+    let { initialQuest: s, questSeriesHero: a, onClose: l, transitionState: o, sourceQuestContent: r, location: d } = e,
+        i = (0, E.Kf)(s, a),
+        u = i.userStatus?.claimedAt != null,
+        { balance: b, error: m } = (0, y.W0)(),
+        h = (0, c.bG)([g.default], () => g.default.getCurrentUser()),
+        p = i.userStatus?.orbQuantityClaimed ?? (0, w.wo)(i.config, h),
+        [x, j] = n.useState(u ? "success" : "loading"),
+        [f, C] = n.useState(!1),
+        O = n.useCallback(() => {
+            C(!0);
         }, []);
     n.useEffect(() => {
-        i ||
-            "loading" !== p ||
-            (0, A.Oq)(r.id, R.pY.CROSS_PLATFORM, d)
-                .then(() => x("success"))
-                .catch(() => x("error"));
-    }, [r.id, i, p, d]);
-    let L = !j || "loading" === p || (null == u && null == b),
-        T = "error" === p || null == h || (null == u && null != b);
+        u ||
+            "loading" !== x ||
+            (0, A.UA)(i.id, R.pY.CROSS_PLATFORM, d, a)
+                .then(() => j("success"))
+                .catch(() => j("error"));
+    }, [i.id, u, x, d, a]);
+    let T = !f || "loading" === x || (null == b && null == m),
+        N = "error" === x || null == p || (null == b && null != m);
     return (0, t.jsxs)(t.Fragment, {
         children: [
             (0, t.jsx)(S.Y, {}),
-            (0, t.jsx)(_.A, {
-                onClose: a,
-                transitionState: l,
-                quest: r,
-                sourceQuestContent: o,
-                location: v.rE.ORBS_REWARD_MODAL,
-                isRewardContentLoading: L,
-                rewardContentHasError: T,
-                rewardContent: T
+            (0, t.jsx)(v.A, {
+                questSeriesHero: a,
+                onClose: l,
+                transitionState: o,
+                quest: i,
+                sourceQuestContent: r,
+                location: L.rE.ORBS_REWARD_MODAL,
+                isRewardContentLoading: T,
+                rewardContentHasError: N,
+                rewardContent: N
                     ? null
-                    : (0, t.jsx)(O.A, {
+                    : (0, t.jsx)(_.A, {
                           rewardName: k.intl.string(k.t.Lmysvd),
-                          children: (0, t.jsx)(W, { orbsEarned: h, orbsBalance: u, isLoading: L, onVideoLoaded: C }),
+                          children: (0, t.jsx)(U, { orbsEarned: p, orbsBalance: b, isLoading: T, onVideoLoaded: O }),
                       }),
             }),
         ],
