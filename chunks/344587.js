@@ -6,31 +6,31 @@ n.d(
     {
         Q: function (e) {
             let [t, n] = l.useState(e),
-                [r, s] = l.useState("idle"),
+                [s, r] = l.useState("idle"),
                 [i, o] = l.useState(e),
                 d = (0, a.j)();
             return (
                 i !== e
-                    ? (o(e), s(d && e !== t ? "exit" : "idle"), d || n(e))
-                    : d || ("idle" === r && t === i) || (n(i), s("idle")),
+                    ? (o(e), r(d && e !== t ? "exit" : "idle"), d || n(e))
+                    : d || ("idle" === s && t === i) || (n(i), r("idle")),
                 l.useEffect(() => {
-                    if ("exit" !== r) return;
+                    if ("exit" !== s) return;
                     let e = setTimeout(() => {
-                        (n(i), s("enter"));
+                        (n(i), r("enter"));
                     }, 150);
                     return () => clearTimeout(e);
-                }, [r, i]),
+                }, [s, i]),
                 l.useEffect(() => {
-                    if ("enter" !== r) return;
+                    if ("enter" !== s) return;
                     let e = 0,
                         t = requestAnimationFrame(() => {
-                            e = requestAnimationFrame(() => s("idle"));
+                            e = requestAnimationFrame(() => r("idle"));
                         });
                     return () => {
                         (cancelAnimationFrame(t), cancelAnimationFrame(e));
                     };
-                }, [r]),
-                { text: t, phase: r }
+                }, [s]),
+                { text: t, phase: s }
             );
         },
     },

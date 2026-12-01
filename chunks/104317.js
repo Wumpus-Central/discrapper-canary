@@ -1,8 +1,8 @@
 var l = n(477900);
 n(582128);
 var a = n(683063),
-    r = n(56681),
-    s = n(615839),
+    s = n(56681),
+    r = n(615839),
     i = n(115982),
     o = n(566424),
     d = n(101147),
@@ -25,15 +25,15 @@ n.d(
                     steps: n,
                     fallbackLabel: h,
                     live: k,
-                    durationMs: p,
-                    connectsDown: x = !1,
+                    durationMs: x,
+                    connectsDown: p = !1,
                     closed: g = !1,
                     tier: j,
                 } = e,
                 _ = (0, i.SY)(n),
-                b = (0, r.Q7)(m.intl.string(c.default.uk6jhJ), j),
-                v = k ? void 0 : p,
-                y = null != v ? (0, s.nY)(v) : null != _ ? (0, i.WQ)(_) : (h ?? m.intl.string(c.default.t8skVB)),
+                b = (0, s.Q7)(m.intl.string(c.default.uk6jhJ), j),
+                v = k ? void 0 : x,
+                y = null != v ? (0, r.nY)(v) : null != _ ? (0, i.WQ)(_) : (h ?? m.intl.string(c.default.t8skVB)),
                 w =
                     n.length > 1 ||
                     n.some((e) => e.detail.length > 0 || e.screenshots.length > 0 || e.attachments.length > 0);
@@ -50,7 +50,7 @@ n.d(
                 anchor: !0,
                 live: k,
                 settled: null != v || (!k && g),
-                connectsDown: x,
+                connectsDown: p,
                 detail: w
                     ? (0, l.jsx)("ol", {
                           className: f.dO,

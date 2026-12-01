@@ -5,23 +5,23 @@ var r = s(177068),
 class c extends n.c {
     createRequestPayload(e) {
         let { searchQuery: t, searchTabs: s, getLimit: r, pagination: n, trackExactTotalHits: i } = e,
-            { include_nsfw: c, channel_id: l, search_session_id: u, search_query_id: _, ...h } = t,
-            d = {
+            { include_nsfw: c, channel_id: l, search_session_id: u, search_query_id: d, ..._ } = t,
+            o = {
                 include_nsfw: c,
                 channel_ids: l,
                 tabs: {},
                 track_exact_total_hits: i,
                 search_session_id: u,
-                search_query_id: _,
+                search_query_id: d,
             };
         return (
             s.forEach((e) => {
                 let t = r(e),
                     s = a.B7[e],
                     i = null != s ? a.su[s] : {};
-                d.tabs[e] = { ...a.us, ...i, ...h, ...n, limit: t };
+                o.tabs[e] = { ...a.us, ...i, ..._, ...n, limit: t };
             }),
-            d
+            o
         );
     }
     createWithPayload(e) {

@@ -1,7 +1,7 @@
 var i = t(582128),
     l = t(517352),
-    r = t(855986),
-    a = t(554146),
+    a = t(855986),
+    r = t(554146),
     o = t(841702),
     s = t(826673),
     c = t(412260),
@@ -16,27 +16,27 @@ t.d(
     {
         JW: function () {
             let [e, n] = i.useState(),
-                t = (0, r.yK)([c.A], () => c.A.getGiftPromotionRewardSkuIds()),
-                { purchases: l, hasPreviouslyFetched: a, fetchPurchasesError: s } = (0, o.Wg)(),
+                t = (0, a.yK)([c.A], () => c.A.getGiftPromotionRewardSkuIds()),
+                { purchases: l, hasPreviouslyFetched: r, fetchPurchasesError: s } = (0, o.Wg)(),
                 u = i.useRef(!1);
             return (
                 i.useEffect(() => {
-                    a &&
+                    r &&
                         !u.current &&
                         t.length > 0 &&
                         (n(null == s ? t.filter((e) => null == l.get(e)) : []), (u.current = !0));
-                }, [t, l, a, s]),
+                }, [t, l, r, s]),
                 e
             );
         },
         K5: function (e, n) {
             if (null == e) return;
             let { reverse: t = !1, colorStops: i, defaultAngle: l = 78.98 } = n ?? {},
-                r = Array.isArray(e) ? e : e.gradient,
-                a = Array.isArray(e) || null == e.angle ? l : e.angle;
-            t && (a = (a + 180) % 360);
-            let o = null != i ? r.map((e, n) => `${e} ${i[n]}%`).join(", ") : r.join(", ");
-            return { background: `linear-gradient(${a}deg, ${o})` };
+                a = Array.isArray(e) ? e : e.gradient,
+                r = Array.isArray(e) || null == e.angle ? l : e.angle;
+            t && (r = (r + 180) % 360);
+            let o = null != i ? a.map((e, n) => `${e} ${i[n]}%`).join(", ") : a.join(", ");
+            return { background: `linear-gradient(${r}deg, ${o})` };
         },
         MD: function () {
             let { enabled: e } = u.J.getConfig({ location: "shouldShowGiftPromotionReminderNotice" });
@@ -44,8 +44,8 @@ t.d(
             let n = c.A.getGiftPromotion()?.id;
             return (
                 null != n &&
-                !!(0, s.u$)(a.M.GIFTING_PROMOTION_DESKTOP_FIRST_TIME_COACHMARK, n).isDismissed &&
-                !(0, s.u$)(a.M.GIFTING_PROMOTION_REMINDER, n).isDismissed
+                !!(0, s.u$)(r.M.GIFTING_PROMOTION_DESKTOP_FIRST_TIME_COACHMARK, n).isDismissed &&
+                !(0, s.u$)(r.M.GIFTING_PROMOTION_REMINDER, n).isDismissed
             );
         },
         Mq: f,

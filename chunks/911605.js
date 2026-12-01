@@ -5,12 +5,12 @@ var r = s(158390),
     c = s(705912),
     l = s(386649),
     u = s(163839),
-    _ = s(652215);
-let h = new r.A(u.mC, u.qz, !0);
-function d(e) {
-    return !(!(0, c.Qc)(e.guildId, "suggested_searches") || l.A.isLoadingSuggestedSearches(e)) && !h.pending;
+    d = s(652215);
+let _ = new r.A(u.mC, u.qz, !0);
+function o(e) {
+    return !(!(0, c.Qc)(e.guildId, "suggested_searches") || l.A.isLoadingSuggestedSearches(e)) && !_.pending;
 }
-async function o(e, t) {
+async function h(e, t) {
     let s = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
         { guildId: r, channelIds: c } = e,
         l = i.A.getContextualProperties(e, t);
@@ -18,13 +18,13 @@ async function o(e, t) {
     let u = performance.now();
     try {
         let t = await n.Bo.post({
-            url: _.Rsh.SUGGESTED_SEARCHES(r),
+            url: d.Rsh.SUGGESTED_SEARCHES(r),
             body: { channel_ids: c, limit: 20 },
             oldFormErrors: !0,
             rejectWithError: !0,
         });
-        h.succeed();
-        let d = t.body.suggestions.map((e) => ({
+        _.succeed();
+        let o = t.body.suggestions.map((e) => ({
             suggestionId: e.suggestion_id,
             suggestedSearchText: e.suggested_search_text,
         }));
@@ -32,18 +32,18 @@ async function o(e, t) {
             type: "SUGGESTED_SEARCHES_FETCH_SUCCESS",
             scope: e,
             requestId: t.body.request_id,
-            suggestedSearches: d,
+            suggestedSearches: o,
             windowSize: s,
         }),
             i.A.trackSuggestedSearchesReturned({
                 requestId: t.body.request_id,
                 durationMs: performance.now() - u,
                 responseStatusCode: t.status,
-                suggestedSearches: d,
+                suggestedSearches: o,
                 contextualProperties: l,
             }));
     } catch (t) {
-        (h.fail(_.tEg),
+        (_.fail(d.tEg),
             a.h.dispatch({ type: "SUGGESTED_SEARCHES_FETCH_FAILURE", scope: e, windowSize: s }),
             i.A.trackSuggestedSearchesReturned({
                 requestId: null,
@@ -60,12 +60,12 @@ s.d(
     {
         A: function (e, t, s) {
             l.A.isLoadingSuggestedSearches(e) ||
-                (l.A.willExhaustSuggestedSearches(e, s) && d(e)
-                    ? o(e, t, s)
+                (l.A.willExhaustSuggestedSearches(e, s) && o(e)
+                    ? h(e, t, s)
                     : a.h.dispatch({ type: "SUGGESTED_SEARCH_ADVANCE", scope: e, windowSize: s }));
         },
         E: async function (e, t) {
-            l.A.hasSuggestions(e) || (d(e) && (await o(e, t)));
+            l.A.hasSuggestions(e) || (o(e) && (await h(e, t)));
         },
     },
 );

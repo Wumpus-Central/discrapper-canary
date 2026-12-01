@@ -1,8 +1,8 @@
 n.d(t, { A: () => I });
 var l = n(477900),
     a = n(582128),
-    r = n(503698),
-    s = n.n(r),
+    s = n(503698),
+    r = n.n(s),
     i = n(834730),
     o = n(847374),
     d = n(320448),
@@ -12,8 +12,8 @@ var l = n(477900),
     f = n(256905),
     h = n(922329),
     k = n(919790),
-    p = n(463660),
-    x = n(115982),
+    x = n(463660),
+    p = n(115982),
     g = n(855986),
     j = n(778712),
     _ = n(730134),
@@ -27,14 +27,14 @@ function N(e) {
         n = (0, g.bG)([b.default], () => b.default.getUser(t), [t]),
         a = (0, v.tx)(n);
     if (null == n || null == a) return null;
-    let r = w.intl.formatToPlainString(y.default["664n2O"], { name: a });
+    let s = w.intl.formatToPlainString(y.default["664n2O"], { name: a });
     return (0, l.jsx)(c.m, {
-        text: r,
+        text: s,
         ariaHidden: !0,
         children: (0, l.jsx)("span", {
             className: S.jz,
             role: "img",
-            "aria-label": r,
+            "aria-label": s,
             children: (0, l.jsx)(_.A, { user: n, size: j._3.SIZE_16, "aria-hidden": !0 }),
         }),
     });
@@ -42,21 +42,21 @@ function N(e) {
 var C = n(60160),
     A = n(162052);
 function I(e) {
-    let { projectId: t, node: n, presentation: r = "row", active: f = !1 } = e,
-        [h, p] = a.useState(!1),
+    let { projectId: t, node: n, presentation: s = "row", active: f = !1 } = e,
+        [h, x] = a.useState(!1),
         g = a.useId(),
-        j = a.useCallback(() => p((e) => !e), []),
-        _ = (0, x.WQ)(n),
+        j = a.useCallback(() => x((e) => !e), []),
+        _ = (0, p.WQ)(n),
         b = n.detail,
-        v = "failed" === n.status ? "text-feedback-critical" : "detail" === r ? "text-muted" : "text-default",
+        v = "failed" === n.status ? "text-feedback-critical" : "detail" === s ? "text-muted" : "text-default",
         I = "text-muted" === v,
         E = f && I ? "none" : h && I ? "currentColor" : v,
-        M = s()(S.iq, { [A.Hz]: f && I }),
-        T = "detail" === r ? "body-md/normal" : "body-sm/normal",
-        B = "detail" === r ? "body-sm/normal" : "body-xs/normal",
+        M = r()(S.iq, { [A.Hz]: f && I }),
+        T = "detail" === s ? "body-md/normal" : "body-sm/normal",
+        B = "detail" === s ? "body-sm/normal" : "body-xs/normal",
         D = null != t ? n.screenshots : [],
-        K = null != t ? n.attachments : [];
-    if (0 === b.length && 0 === D.length && 0 === K.length)
+        W = null != t ? n.attachments : [];
+    if (0 === b.length && 0 === D.length && 0 === W.length)
         return (0, l.jsx)("li", {
             "data-step-kind": n.labelKey ?? "step",
             "data-conjure-entrance": !0,
@@ -70,7 +70,7 @@ function I(e) {
                 children: (0, l.jsx)(C.A, { text: _, variant: T, prose: !0 }),
             }),
         });
-    let W = h ? o.ChevronSmallDownIcon : d.ChevronSmallRightIcon;
+    let z = h ? o.ChevronSmallDownIcon : d.ChevronSmallRightIcon;
     return (0, l.jsxs)("li", {
         "data-step-kind": n.labelKey ?? "step",
         "data-conjure-entrance": !0,
@@ -91,7 +91,7 @@ function I(e) {
                         className: M,
                         children: (0, l.jsx)(C.A, { text: _, variant: T, prose: !0 }),
                     }),
-                    (0, l.jsx)(W, { size: "xs", color: "currentColor", className: S.Ue }),
+                    (0, l.jsx)(z, { size: "xs", color: "currentColor", className: S.Ue }),
                 ],
             }),
             (0, l.jsxs)("div", {
@@ -102,7 +102,7 @@ function I(e) {
                 children: [
                     b.map((e, t) => {
                         let a = n.detailDrivenBy[t],
-                            r = n.detailError[t] ?? null;
+                            s = n.detailError[t] ?? null;
                         return (0, l.jsxs)(
                             "div",
                             {
@@ -113,18 +113,18 @@ function I(e) {
                                         variant: B,
                                         color: f && I ? "none" : "text-muted",
                                         selectable: !0,
-                                        className: s()({ [A.Hz]: f && I }),
+                                        className: r()({ [A.Hz]: f && I }),
                                         children: (0, l.jsx)(C.A, { text: e, variant: B }),
                                     }),
                                     null != a ? (0, l.jsx)(N, { userId: a }) : null,
-                                    null != r
+                                    null != s
                                         ? (0, l.jsx)(c.m, {
-                                              text: r,
+                                              text: s,
                                               ariaHidden: !0,
                                               children: (0, l.jsx)("span", {
                                                   className: S.n9,
                                                   role: "img",
-                                                  "aria-label": r,
+                                                  "aria-label": s,
                                                   children: (0, l.jsx)(m.WarningIcon, {
                                                       size: "xs",
                                                       color: "currentColor",
@@ -143,7 +143,7 @@ function I(e) {
                               children: D.map((e) => (0, l.jsx)($, { projectId: t, screenshotId: e }, e)),
                           })
                         : null,
-                    null != t && K.length > 0 ? (0, l.jsx)(k.A, { projectId: t, attachments: K }) : null,
+                    null != t && W.length > 0 ? (0, l.jsx)(k.A, { projectId: t, attachments: W }) : null,
                 ],
             }),
         ],
@@ -152,14 +152,14 @@ function I(e) {
 function E() {}
 function $(e) {
     let { projectId: t, screenshotId: n } = e,
-        [r, s] = a.useState(null),
+        [s, r] = a.useState(null),
         [i, o] = a.useState(!1);
     a.useEffect(() => {
         let e = !1;
         return (
-            (0, p.aF)(t, n).then(
+            (0, x.aF)(t, n).then(
                 (t) => {
-                    e || s(t);
+                    e || r(t);
                 },
                 () => {
                     e || o(!0);
@@ -172,7 +172,7 @@ function $(e) {
     }, [t, n]);
     let d = w.intl.string(y.default["5kjnI/"]),
         u = a.useCallback(() => {
-            (0, p.aF)(t, n).then((e) => {
+            (0, x.aF)(t, n).then((e) => {
                 (0, f.R)({
                     items: [{ type: "IMAGE", url: e, alt: d }],
                     startingIndex: 0,
@@ -181,5 +181,5 @@ function $(e) {
                 });
             }, E);
         }, [t, n, d]);
-    return i ? null : (0, l.jsx)(h.n, { name: d, thumbSrc: r, ariaLabel: d, onClick: u, onThumbError: () => o(!0) });
+    return i ? null : (0, l.jsx)(h.n, { name: d, thumbSrc: s, ariaLabel: d, onClick: u, onThumbError: () => o(!0) });
 }

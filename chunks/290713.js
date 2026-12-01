@@ -1,4 +1,4 @@
-t.d(l, { A: () => B });
+t.d(l, { A: () => W });
 var n = t(477900),
     a = t(582128),
     r = t(855986),
@@ -37,8 +37,8 @@ var P = t(513425),
     q = t(782973);
 t(321073);
 var $ = t(896170),
-    z = t(273626),
-    D = t(644727),
+    D = t(273626),
+    z = t(644727),
     O = t(760751);
 let F = ["label", "description"];
 function U(e) {
@@ -48,11 +48,11 @@ function U(e) {
         { value: s, onChange: u, maxOptionsVisible: o = 6, ...d } = e,
         { allOptions: c, runningIds: f } =
             (a.useEffect(() => {
-                z.A.getDetectableGames();
+                D.A.getDetectableGames();
             }, []),
             (l = (0, r.bG)([O.A], () => O.A.games)),
-            (t = (0, r.bG)([D.Ay], () =>
-                D.Ay.getRunningGames()
+            (t = (0, r.bG)([z.Ay], () =>
+                z.Ay.getRunningGames()
                     .flatMap((e) => (null != e.id ? [e.id] : []))
                     .join(","),
             )),
@@ -150,15 +150,15 @@ function H(e) {
     });
 }
 var R = t(183265);
-let W = { values: {}, secrets: {} };
-function B(e) {
+let B = { values: {}, secrets: {} };
+function W(e) {
     var l;
     let { projectId: t, scopeKeys: g, note: p, notifyAgent: v = !1, isPreview: x = !1, onSaved: L, children: q } = e,
         $ = (0, r.bG)([A.A], () => A.A.getSettings(t)),
-        [z, D] = a.useState(W),
+        [D, z] = a.useState(B),
         [O, F] = a.useState({}),
         [U, G] = a.useState(!1),
-        [B, K] = a.useState(!1),
+        [W, K] = a.useState(!1),
         [Z, Q] = a.useState(!1),
         [V, Y] = a.useState(null),
         J = a.useId(),
@@ -168,10 +168,10 @@ function B(e) {
             et((t) => (t[e] === l ? t : { ...t, [e]: l }));
         }, []),
         ea = a.useCallback((e, l) => {
-            (K(!1), Y((l) => (l === e ? null : l)), D((t) => ({ ...t, values: { ...t.values, [e]: l } })));
+            (K(!1), Y((l) => (l === e ? null : l)), z((t) => ({ ...t, values: { ...t.values, [e]: l } })));
         }, []),
         er = a.useCallback((e, l) => {
-            (K(!1), D((t) => ({ ...t, secrets: { ...t.secrets, [e]: l } })));
+            (K(!1), z((t) => ({ ...t, secrets: { ...t.secrets, [e]: l } })));
         }, []),
         ei = a.useMemo(() => $?.schema ?? [], [$]),
         es = (0, M.Tj)(t, x),
@@ -180,7 +180,7 @@ function B(e) {
         return (0, S.$c)(e, eo);
     }
     function ef(e) {
-        return z.values[ec(e)] ?? (0, S.pn)($, e, eo);
+        return D.values[ec(e)] ?? (0, S.pn)($, e, eo);
     }
     let em = a.useMemo(
             () =>
@@ -194,13 +194,13 @@ function B(e) {
         ex = null == $ ? null : (0, C.Nx)(ep, $),
         eb = a.useMemo(() => {
             let e = {};
-            for (let [l, t] of Object.entries(z.secrets)) "" !== t.trim() && (e[l] = t.trim());
-            return { ...(0, S.DG)($, z.values), ...(0, S.mU)(ei, e) };
-        }, [z, ei, $]),
-        ej = ev && null != $ ? (0, _.ue)(ep, $, { values: z.values, secrets: z.secrets, serverId: eo }) : null,
+            for (let [l, t] of Object.entries(D.secrets)) "" !== t.trim() && (e[l] = t.trim());
+            return { ...(0, S.DG)($, D.values), ...(0, S.mU)(ei, e) };
+        }, [D, ei, $]),
+        ej = ev && null != $ ? (0, _.ue)(ep, $, { values: D.values, secrets: D.secrets, serverId: eo }) : null,
         ey = (0, _.eX)((ej ?? []).filter((e) => e.needed).map((e) => e.label));
     function ek(e) {
-        let l = ev ? (0, _.q9)(e, z.values[ec(e)]) : null;
+        let l = ev ? (0, _.q9)(e, D.values[ec(e)]) : null;
         if (null != l)
             return "min" === l.kind
                 ? N.intl.formatToPlainString(I.default.kDApFd, { min: l.min })
@@ -228,7 +228,7 @@ function B(e) {
                             ? a || (0, T.dv)(e, N.intl.string(I.default["08bsJL"]))
                             : t && (0, w.ss)(e);
                     })(t, { rebuildRequired: e, notifyAgent: v, incomplete: l }),
-                    D(W),
+                    z(B),
                     F({}),
                     Q(!1),
                     l
@@ -466,7 +466,7 @@ function B(e) {
                     replacing: !0 === O[e.name],
                     onReplace: () => F((l) => ({ ...l, [e.name]: !0 })),
                     required: e.def?.required === !0,
-                    value: z.secrets[e.name] ?? "",
+                    value: D.secrets[e.name] ?? "",
                     onChange: (l) => er(e.name, l),
                     disabled: U,
                 },
@@ -521,7 +521,7 @@ function B(e) {
                                   ? "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
                                   : void 0,
                               required: E(e.def, e.set),
-                              value: z.secrets[e.name] ?? "",
+                              value: D.secrets[e.name] ?? "",
                               onChange: (l) => er(e.name, l),
                               disabled: U,
                               fullWidth: !0,
@@ -579,7 +579,7 @@ function B(e) {
                             l.map(eN),
                         ],
                     }),
-        e$ = B
+        e$ = W
             ? (0, n.jsx)(c.E, {
                   variant: "body-xs/normal",
                   color: "text-feedback-critical",
@@ -587,9 +587,9 @@ function B(e) {
                   children: N.intl.string(I.default["A5TC+K"]),
               })
             : null,
-        ez = eh.find((e) => ec(e) === V),
-        eD = null == ez ? void 0 : ek(ez),
-        eO = null != ez && null != eD ? (0, _.hI)(ez.label, eD) : null == ej ? null : (0, _.xM)(ej),
+        eD = eh.find((e) => ec(e) === V),
+        ez = null == eD ? void 0 : ek(eD),
+        eO = null != eD && null != ez ? (0, _.hI)(eD.label, ez) : null == ej ? null : (0, _.xM)(ej),
         eF = (ex?.valueKeys ?? []).filter((e) => !eh.some((l) => l.key === e && !0 === l.per_server)),
         eU = (0, n.jsxs)("div", {
             className: ev ? R.kP : R.Ek,
@@ -676,7 +676,7 @@ function B(e) {
             isScoped: ev,
             progress: null == ej ? null : { filled: ej.filter((e) => e.filled).length, total: ej.length },
             status: eO,
-            statusIsError: null != eD,
+            statusIsError: null != ez,
             submit: eP,
         }),
     });

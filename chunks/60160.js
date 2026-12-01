@@ -1,8 +1,8 @@
 var l = n(477900);
 n(582128);
 var a = n(834730),
-    r = n(59678);
-let s = /^(.*?)\s*\(([^()]+)\)$/,
+    s = n(59678);
+let r = /^(.*?)\s*\(([^()]+)\)$/,
     i = /^([\s\S]*?)\s\((exit \d+)\)$/,
     o = /[[\]{}<>`\xab\xbb;$\\=]/,
     d = /'[^']*'|"[^"]*"/,
@@ -14,7 +14,7 @@ let s = /^(.*?)\s*\(([^()]+)\)$/,
 function c(e, t) {
     let n;
     return e.startsWith("$ ")
-        ? (0, l.jsxs)("span", { className: r.SS, children: [(0, l.jsx)("strong", { children: "$" }), e.slice(1)] })
+        ? (0, l.jsxs)("span", { className: s.SS, children: [(0, l.jsx)("strong", { children: "$" }), e.slice(1)] })
         : null == (n = /^\S+/.exec(e))
           ? e
           : (0, l.jsxs)(l.Fragment, {
@@ -31,7 +31,7 @@ n.d(
         A: function (e) {
             let { text: t, variant: n, prose: a } = e;
             if (!0 === a) return t;
-            let u = (t.startsWith("$ ") ? i : s).exec(t);
+            let u = (t.startsWith("$ ") ? i : r).exec(t);
             return null == u || o.test(u[2]) || d.test(u[2])
                 ? c(t, n)
                 : (0, l.jsxs)(l.Fragment, {
@@ -43,10 +43,10 @@ n.d(
                               return /^\s*$/.test(e)
                                   ? e
                                   : ((n = e.startsWith("+")
-                                        ? r.sI
+                                        ? s.sI
                                         : e.startsWith("-") || e.startsWith("\u2212")
-                                          ? r.eh
-                                          : r.zH),
+                                          ? s.eh
+                                          : s.zH),
                                     (0, l.jsx)("span", { className: n, children: e }, t));
                           }),
                       ],

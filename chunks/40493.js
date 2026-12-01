@@ -1,7 +1,7 @@
 var i = t(477900),
     l = t(582128),
-    r = t(855986),
-    a = t(206248),
+    a = t(855986),
+    r = t(206248),
     o = t(597770),
     s = t(406810),
     c = t(475743),
@@ -19,9 +19,9 @@ t.d(
             let { onComplete: n, onCheckItOutClick: t, markAsDismissed: A, coachmarkConfig: b, children: p } = e,
                 h = (0, d.T)(b?.asset),
                 { enabled: I } = C.J.useConfig({ location: "GiftPromotionPopout" }),
-                k = (0, r.bG)([f.A], () => f.A.getGiftPromotion()),
-                T = (0, u.dA)(k?.endDate),
-                N = null != T,
+                T = (0, a.bG)([f.A], () => f.A.getGiftPromotion()),
+                k = (0, u.dA)(T?.endDate),
+                N = null != k,
                 j = (0, c.Ay)(N),
                 x = l.useRef(null);
             l.useEffect(() => {
@@ -37,7 +37,7 @@ t.d(
             return (0, i.jsxs)(i.Fragment, {
                 children: [
                     (0, i.jsx)("div", { ref: x, children: p }),
-                    (0, i.jsx)(a.H, {
+                    (0, i.jsx)(r.H, {
                         targetElementRef: x,
                         shouldShow: !0,
                         disableMediaViewer: !0,
@@ -47,8 +47,8 @@ t.d(
                         body: b?.body ?? "",
                         assetUrl: h ?? "",
                         badge:
-                            I && null != T
-                                ? { type: { text: T.toUpperCase() }, variant: "primary", icon: s.ClockIcon }
+                            I && null != k
+                                ? { type: { text: k.toUpperCase() }, variant: "primary", icon: s.ClockIcon }
                                 : void 0,
                         action: _,
                         caretConfig: { align: "center" },

@@ -1,10 +1,10 @@
 (n(321073), n(134528), n(947204));
 var l = n(258576),
     a = n(792996);
-function r(e) {
+function s(e) {
     return e?.label_key === "testing_app";
 }
-let s = {
+let r = {
     healthcheck_failed: l.default.iwOTgo,
     preview_ready: l.default.okkgSB,
     working: l.default.t8skVB,
@@ -18,8 +18,8 @@ let s = {
 function i(e, t, n) {
     return e.map((e, l) => {
         let a = t?.[l] ?? null,
-            r = n?.[l] ?? null;
-        return { text: e, ...(null != a ? { error: a } : {}), ...(null != r ? { driven_by: r } : {}) };
+            s = n?.[l] ?? null;
+        return { text: e, ...(null != a ? { error: a } : {}), ...(null != s ? { driven_by: s } : {}) };
     });
 }
 function o(e) {
@@ -35,17 +35,17 @@ function d(e) {
         n = [],
         l = null,
         a = null,
-        s = 0;
+        r = 0;
     for (let [d, u] of e.entries()) {
         var i;
         let e = u.segment;
         if (
-            (n.push(e ?? s),
+            (n.push(e ?? r),
             "thinking" === u.kind ||
                 ((null == (i = u).task_id || "" === i.task_id) &&
                     ("error" === i.kind ||
                         "terminal_error" === i.kind ||
-                        (!("node" !== i.kind || null == i.node || o(i)) && !r(i.node)))))
+                        (!("node" !== i.kind || null == i.node || o(i)) && !s(i.node)))))
         ) {
             l = null;
             continue;
@@ -56,15 +56,15 @@ function d(e) {
             if (0 === n.length) continue;
             null != a
                 ? (a.todos = n)
-                : ((a = { type: "todos", key: `todos-${d}`, segment: e ?? s, todos: n }), t.push(a));
+                : ((a = { type: "todos", key: `todos-${d}`, segment: e ?? r, todos: n }), t.push(a));
             continue;
         }
         if ("assistant_delta" !== u.kind || (null != u.task_id && "" !== u.task_id)) continue;
         let c = u.message ?? "";
         if ("" !== c)
             if (null == l) {
-                s++;
-                let a = e ?? s;
+                r++;
+                let a = e ?? r;
                 ((n[d] = a), (l = { type: "message", key: `message-${d}`, segment: a, content: c }), t.push(l));
             } else l.content = c;
         !0 === u.message_finished && (l = null);
@@ -108,15 +108,15 @@ function m(e, t) {
             let l = { taskId: e, task: h("task", "task", t), steps: [] };
             return (a.set(e, l), l);
         }
-        function p(e, n, a, r) {
-            if ("task" === a || "task" === n) return null != e ? k(e, r).task : (t = t ?? h("task", "task", r));
-            let s = `${e ?? ""} ${n}`,
-                i = o.get(s);
+        function x(e, n, a, s) {
+            if ("task" === a || "task" === n) return null != e ? k(e, s).task : (t = t ?? h("task", "task", s));
+            let r = `${e ?? ""} ${n}`,
+                i = o.get(r);
             if (null != i) return i;
-            let d = h(n, "step", r);
-            return (o.set(s, d), null != e ? k(e, r).steps.push(d) : l.push(d), d);
+            let d = h(n, "step", s);
+            return (o.set(r, d), null != e ? k(e, s).steps.push(d) : l.push(d), d);
         }
-        let x = (function (e) {
+        let p = (function (e) {
                 let t = new Set();
                 for (let n of e) {
                     if ("node" !== n.kind || null == n.node) continue;
@@ -135,18 +135,18 @@ function m(e, t) {
                     "node" === n.kind &&
                         null != n.node &&
                         (null == n.task_id || "" === n.task_id) &&
-                        r(n.node) &&
+                        s(n.node) &&
                         t.add(n.node.id);
                 return t;
             })(e);
         for (let [t, n] of e.entries()) {
             if (
-                (0 !== x.size &&
+                (0 !== p.size &&
                     "error" !== n.kind &&
                     "terminal_error" !== n.kind &&
                     null != n.task_id &&
                     "" !== n.task_id &&
-                    x.has(n.task_id)) ||
+                    p.has(n.task_id)) ||
                 (0 !== g.size &&
                     "node" === n.kind &&
                     null != n.node &&
@@ -157,7 +157,7 @@ function m(e, t) {
             let e = f[t] ?? 0;
             if ("node" === n.kind && null != n.node) {
                 let t = n.node,
-                    l = p(n.task_id, t.id, t.node_kind ?? "step", e);
+                    l = x(n.task_id, t.id, t.node_kind ?? "step", e);
                 if (
                     ((l.touched = ++u),
                     null != t.label_key && (l.labelKey = t.label_key),
@@ -195,12 +195,12 @@ function m(e, t) {
                 continue;
             }
             if ("error" === n.kind || "terminal_error" === n.kind) {
-                let l = p(void 0, `${n.kind}-${t}`, "step", e);
+                let l = x(void 0, `${n.kind}-${t}`, "step", e);
                 ((l.touched = ++u),
                     (l.labelKey = (function (e) {
                         let t = "error" === e.kind ? e.failure_kind : void 0,
                             n = `error_${t ?? "unknown"}`;
-                        return n in s ? n : "error";
+                        return n in r ? n : "error";
                     })(n)),
                     (l.status = "failed"),
                     null != n.message && "" !== n.message && (l.detail = [n.message]));
@@ -229,7 +229,7 @@ n.d(
                 { turnActive: n = !0 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 { items: l } = (null == (t = u.get(e)) && ((t = d(e)), u.set(e, t)), t),
                 a = m(e, n),
-                r = (function (e) {
+                s = (function (e) {
                     let t = new Map();
                     for (let n of e)
                         "segment_settled" === n.kind &&
@@ -239,17 +239,17 @@ n.d(
                             t.set(n.segment, n.duration);
                     return t;
                 })(e),
-                s = new Map();
-            for (let e of l) "message" === e.type && s.set(e.segment, e);
+                r = new Map();
+            for (let e of l) "message" === e.type && r.set(e.segment, e);
             let i = new Set();
             for (let e of a.steps) i.add(e.segment);
             for (let e of a.tasks) i.add(e.task.segment);
             let o = l.find((e) => "todos" === e.type)?.segment,
                 c = null == o ? void 0 : Math.max(o, ...i),
-                f = Math.max(0, ...s.keys(), ...i, ...(null != c ? [c] : [])),
+                f = Math.max(0, ...r.keys(), ...i, ...(null != c ? [c] : [])),
                 h = [];
             for (let e = 0; e <= f; e++) {
-                let t = s.get(e),
+                let t = r.get(e),
                     n = i.has(e),
                     l = c === e;
                 (null != t || n || l) &&
@@ -259,7 +259,7 @@ n.d(
                         ...(null != t ? { prose: t } : {}),
                         hasWork: n,
                         hasTodos: l,
-                        ...(r.has(e) ? { durationMs: r.get(e) } : {}),
+                        ...(s.has(e) ? { durationMs: s.get(e) } : {}),
                     });
             }
             return h;
@@ -268,8 +268,8 @@ n.d(
             let { turnActive: n } = t,
                 l = e.filter((e) => e.hasWork || e.hasTodos).at(-1)?.index,
                 a = e.at(-1)?.index,
-                r = n && null != l && l === a ? l : void 0;
-            return { ...(null != l ? { lastWork: l } : {}), ...(null != r ? { open: r } : {}) };
+                s = n && null != l && l === a ? l : void 0;
+            return { ...(null != l ? { lastWork: l } : {}), ...(null != s ? { open: s } : {}) };
         },
         Jf: m,
         Lf: function (e) {
@@ -278,7 +278,7 @@ n.d(
                 if (null != n) {
                     if ("assistant_delta" === n.kind && null != n.message && "" !== n.message) return !0;
                     if (
-                        !(o(n) || ("node" === n.kind && r(n.node))) &&
+                        !(o(n) || ("node" === n.kind && s(n.node))) &&
                         ("node" === n.kind || "error" === n.kind || "terminal_error" === n.kind)
                     )
                         break;
@@ -294,7 +294,7 @@ n.d(
         WQ: function (e) {
             if ("running" === e.status && null != e.currentAction && "" !== e.currentAction) return e.currentAction;
             if (null != e.labelText && "" !== e.labelText) return e.labelText;
-            let t = null != e.labelKey ? s[e.labelKey] : void 0;
+            let t = null != e.labelKey ? r[e.labelKey] : void 0;
             return a.intl.string(t ?? l.default.t8skVB);
         },
         lt: function (e) {

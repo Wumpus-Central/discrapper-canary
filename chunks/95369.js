@@ -7,8 +7,8 @@ t.d(
         A: function (e) {
             let {
                 giftRecipient: n,
-                onClose: r,
-                analyticsLocations: a,
+                onClose: a,
+                analyticsLocations: r,
                 analyticsLocation: o,
                 analyticsObject: s,
                 giftMessage: c,
@@ -470,13 +470,13 @@ t.d(
                         (0, i.jsx)(e, {
                             ...t,
                             giftRecipient: n,
-                            analyticsLocations: a,
+                            analyticsLocations: r,
                             analyticsLocation: o,
                             analyticsObject: s,
                             giftMessage: c,
                         });
                 },
-                { modalKey: `gift-option-select-modal-${n.id}`, onCloseCallback: r },
+                { modalKey: `gift-option-select-modal-${n.id}`, onCloseCallback: a },
             );
         },
     },
