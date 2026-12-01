@@ -29,14 +29,17 @@ async function u(e) {
         return null == i ? c.ru.ERROR : 0 === i.length ? c.ru.NO_CHARACTERS : "eligible";
     })(e);
     if ("noop" !== t) {
-        if ("eligible" !== t)
-            return void (0, l.mM)(
+        if ("eligible" !== t) {
+            let s;
+            return void ((s = t === c.ru.NO_CHARACTERS ? c.HU.NO_CHARACTERS_AVAILABLE : c.HU.ERROR),
+            (0, l.mM)(
                 async () => {
-                    let { default: l } = await Promise.all([n.e(817670), n.e(358082)]).then(n.bind(n, 122393));
-                    return (n) => (0, i.jsx)(l, { code: e, reason: t, ...n });
+                    let { default: l } = await Promise.all([n.e(721080), n.e(358082)]).then(n.bind(n, 122393));
+                    return (n) => (0, i.jsx)(l, { code: e, reason: t, impressionStep: s, ...n });
                 },
                 { modalKey: c.s5 },
-            );
+            ));
+        }
         (0, l.mM)(
             async () => {
                 let { default: t } = await Promise.all([
@@ -44,7 +47,7 @@ async function u(e) {
                     n.e(82721),
                     n.e(540085),
                     n.e(366154),
-                    n.e(817670),
+                    n.e(721080),
                     n.e(123657),
                 ]).then(n.bind(n, 743088));
                 return (n) => (0, i.jsx)(t, { code: e, ...n });

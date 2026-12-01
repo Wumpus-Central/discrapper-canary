@@ -13,9 +13,12 @@ var i,
         (i.APP_EMBED = "app_embed"),
         (i.OFFICIAL_MESSAGE = "official_message"),
         (i.VOICE_INVITE_EMBED = "voice_invite_embed"),
+        (i.GAME_ORGANIZATION_INVITE_EMBED = "game_organization_invite_embed"),
         i);
 function E(e) {
-    return "voice_invite_embed" === e.type ? `${e.messageId}-${e.inviteCode}-${e.type}` : `${e.messageId}-${e.type}`;
+    return "voice_invite_embed" === e.type || "game_organization_invite_embed" === e.type
+        ? `${e.messageId}-${e.inviteCode}-${e.type}`
+        : `${e.messageId}-${e.type}`;
 }
 class A extends l.A {
     currentlyVisibleMessageTimers = {};
@@ -100,6 +103,23 @@ class A extends l.A {
                                 invite_instance_id: e.inviteInstanceId,
                                 has_active_stream: e.hasActiveStream,
                                 location_stack: [o.A.INVITE_EMBED],
+                            },
+                        };
+                    case "game_organization_invite_embed":
+                        return {
+                            event: s.ImpressionNames.GAME_ORGANIZATION_INVITE_EMBED,
+                            properties: {
+                                impression_type: s.ImpressionTypes.VIEW,
+                                guild_id: e.guildId,
+                                channel_id: e.channelId,
+                                invite_code: e.inviteCode,
+                                application_id: e.applicationId,
+                                game_organization_id: e.gameOrganizationId,
+                                linked_guild_id: e.linkedGuildId,
+                                is_inviter: e.isInviter,
+                                cta_state: e.ctaState,
+                                error_state: e.errorState,
+                                location_stack: [o.A.GAME_ORGANIZATION_INVITE_EMBED],
                             },
                         };
                     default:

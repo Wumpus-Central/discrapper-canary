@@ -365,6 +365,7 @@ function eE(e) {
                         let e = i().get("checkoutContext");
                         return null == e ? null : null != e.store_country ? e.store_country.country : null;
                     },
+                    checkoutPaymentOptions: () => i().order?.checkout_context?.payment_options ?? null,
                     checkoutSelectedCurrency: () => i().checkoutPriceOptions.currency ?? null,
                     checkoutPaymentSources: () => {
                         let e = i().get("checkoutContext");
@@ -541,6 +542,22 @@ function eE(e) {
                 resetPaymentAuthentication: () => e({ ...$ }),
             },
             ...(0, et.e)(e, i),
+            ...{
+                getPaymentOptionsDisplay: (e) => {
+                    var t;
+                    let { isOneButtonOneCheckoutEnabled: n } = e;
+                    return (
+                        (t = i().get("checkoutPaymentOptions")),
+                        n && null != t
+                            ? {
+                                  showGiftCardToggle: t.allow_gift_card_payment,
+                                  showPaymentSourceDropdown: t.allow_payment_source_dropdown,
+                                  showCurrencySelect: t.allow_currency_selection,
+                              }
+                            : null
+                    );
+                },
+            },
             ...((E = []),
             {
                 getPaymentSourceNotices: () => {

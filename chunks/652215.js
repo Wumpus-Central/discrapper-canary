@@ -3614,6 +3614,7 @@ var ih =
         (eP.GUILD_TEMPLATE_SELECTED = "guild_template_selected"),
         (eP.GAME_NEWS_CHANGED = "game_news_changed"),
         (eP.GAME_NEWS_OPENED = "game_news_opened"),
+        (eP.GAME_ORGANIZATION_INVITE_JOIN_CLICKED = "game_organization_invite_join_clicked"),
         (eP.APPLICATION_OPENED = "application_opened"),
         (eP.LEADERBOARD_CLICK = "leaderboard_click"),
         (eP.LEADERBOARD_END_IMPRESSION = "leaderboard_end_impression"),

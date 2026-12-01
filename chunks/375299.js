@@ -35,7 +35,7 @@ var l = n(477900),
     w = n(878014),
     D = n(202475),
     U = n(31823),
-    G = n(682689),
+    G = n(125423),
     F = n(558620),
     B = n(427675),
     H = n(169797),
@@ -319,7 +319,7 @@ function X(e) {
                 (e1(e), ey(e));
             },
         }),
-        e8 = i.useCallback(
+        e5 = i.useCallback(
             (e) =>
                 e.customerActionCancelled
                     ? ((0, c.fE)(), er(A.h.WAITING), { shouldReturnEarly: !0 })
@@ -328,7 +328,7 @@ function X(e) {
                       : (er(A.h.COMPLETED), { shouldReturnEarly: !1 }),
             [er],
         ),
-        e5 = i.useCallback(() => {
+        e8 = i.useCallback(() => {
             eq || eZ(!1);
         }, [eq]),
         e9 = i.useCallback(
@@ -451,7 +451,7 @@ function X(e) {
                             });
                         })();
                     } finally {
-                        (eg(!1), e5());
+                        (eg(!1), e8());
                     }
                 })();
             } finally {
@@ -591,8 +591,8 @@ function X(e) {
         })({
             onPurchaseAttempt: e2,
             onPurchaseError: e1,
-            onPurchaseComplete: e8,
-            onPurchaseFinalize: e5,
+            onPurchaseComplete: e5,
+            onPurchaseFinalize: e8,
             hasRedirectURL: eq,
             isGift: ej,
             analyticsLocation: M,

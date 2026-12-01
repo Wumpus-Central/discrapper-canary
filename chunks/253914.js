@@ -1,70 +1,72 @@
-l.d(e, { default: () => p });
+l.d(e, { default: () => M });
 var n,
     i = l(477900),
     a = l(582128),
-    r = l(189213),
-    s = l(772707),
-    u = l(855986),
-    o = l(345942),
-    c = l(71393),
-    d = l(674725),
-    f = l(673383),
+    r = l(613412),
+    s = l(189213),
+    u = l(772707),
+    o = l(855986),
+    c = l(345942),
+    d = l(71393),
+    f = l(674725),
+    E = l(673383),
     g = l(291848),
-    E = l(792996),
-    N = (((n = {}).SUCCESS = "SUCCESS"), (n.PENDING = "PENDING"), (n.ERROR = "ERROR"), n);
-function S(t, e) {
-    if (t !== f.Ti.JOINED) return !1;
+    N = l(792996),
+    m = (((n = {}).SUCCESS = "SUCCESS"), (n.PENDING = "PENDING"), (n.ERROR = "ERROR"), n);
+function I(t, e) {
+    if (t !== E.Ti.JOINED) return !1;
     switch (e) {
-        case f.gc.NEW_MEMBER:
-        case f.gc.ALREADY_MEMBER:
-        case f.gc.PENDING_VERIFICATION:
+        case E.gc.NEW_MEMBER:
+        case E.gc.ALREADY_MEMBER:
+        case E.gc.PENDING_VERIFICATION:
             return !0;
         default:
             return !1;
     }
 }
-function m(t, e) {
-    return null == t ? e : { text: E.intl.string(g.default.H1wMHV), action: t };
+function S(t, e) {
+    return null == t ? e : { text: N.intl.string(g.default.H1wMHV), action: t };
 }
-var I = l(646514),
-    C = l(628284),
-    T = l(406810),
-    h = l(695366),
-    A = l(331322),
-    R = l(834730),
-    D = l(404778),
-    P = l(409700);
+var C = l(575359),
+    T = l(646514),
+    A = l(628284),
+    h = l(406810),
+    R = l(695366),
+    D = l(331322),
+    O = l(834730),
+    P = l(404778),
+    p = l(409700);
 function x(t) {
     let { status: e } = t;
     switch (e) {
-        case N.SUCCESS:
-            return (0, i.jsx)(C.CircleCheckIcon, {
+        case m.SUCCESS:
+            return (0, i.jsx)(A.CircleCheckIcon, {
                 size: "refresh_sm",
-                color: I.A.colors.ICON_FEEDBACK_POSITIVE,
+                color: T.A.colors.ICON_FEEDBACK_POSITIVE,
                 "aria-hidden": !0,
             });
-        case N.PENDING:
-            return (0, i.jsx)(T.ClockIcon, {
+        case m.PENDING:
+            return (0, i.jsx)(h.ClockIcon, {
                 size: "refresh_sm",
-                color: I.A.colors.ICON_FEEDBACK_WARNING,
+                color: T.A.colors.ICON_FEEDBACK_WARNING,
                 "aria-hidden": !0,
             });
-        case N.ERROR:
-            return (0, i.jsx)(h.CircleErrorIcon, {
+        case m.ERROR:
+            return (0, i.jsx)(R.CircleErrorIcon, {
                 size: "refresh_sm",
-                color: I.A.colors.ICON_FEEDBACK_CRITICAL,
+                color: T.A.colors.ICON_FEEDBACK_CRITICAL,
                 "aria-hidden": !0,
             });
     }
 }
-function O(t) {
+function _(t) {
     let { rows: e } = t;
     return (0, i.jsx)("ul", {
-        className: P.N,
+        className: p.N,
         children: e.map((t, l) => {
             let { key: n, status: a, title: r, subtitle: s } = t;
             return (0, i.jsxs)(
-                A.B,
+                D.B,
                 {
                     as: "li",
                     direction: "horizontal",
@@ -72,21 +74,21 @@ function O(t) {
                     gap: 16,
                     children: [
                         (0, i.jsx)(x, { status: a }),
-                        (0, i.jsxs)(A.B, {
+                        (0, i.jsxs)(D.B, {
                             gap: 16,
-                            className: P.Q,
+                            className: p.Q,
                             children: [
-                                (0, i.jsxs)(A.B, {
+                                (0, i.jsxs)(D.B, {
                                     gap: 4,
                                     children: [
-                                        (0, i.jsx)(R.E, {
+                                        (0, i.jsx)(O.E, {
                                             tag: "div",
                                             variant: "heading-sm/semibold",
                                             color: "text-strong",
                                             children: r,
                                         }),
                                         null != s
-                                            ? (0, i.jsx)(R.E, {
+                                            ? (0, i.jsx)(O.E, {
                                                   variant: "body-md/normal",
                                                   color: "text-default",
                                                   children: s,
@@ -94,7 +96,7 @@ function O(t) {
                                             : null,
                                     ],
                                 }),
-                                l < e.length - 1 ? (0, i.jsx)(D.c, {}) : null,
+                                l < e.length - 1 ? (0, i.jsx)(P.c, {}) : null,
                             ],
                         }),
                     ],
@@ -104,27 +106,27 @@ function O(t) {
         }),
     });
 }
-var _ = l(380832);
-function p(t) {
-    let { code: e, result: l, transitionState: n, onClose: N } = t,
-        I = (0, d.A)(e),
+var j = l(380832);
+function M(t) {
+    let { code: e, result: l, transitionState: n, onClose: m } = t,
+        T = (0, f.A)(e),
         {
-            title: C,
-            subtitle: T,
-            rows: h,
-            cta: A,
-            isWaitingForGuild: R,
+            title: A,
+            subtitle: h,
+            rows: R,
+            cta: D,
+            isWaitingForGuild: O,
         } = (function (t, e, l) {
-            let n = (0, d.A)(t),
+            let n = (0, f.A)(t),
                 i = n?.guildId,
-                r = (0, u.bG)([c.A], () => null != i && null != c.A.getGuild(i)),
-                [s, N] = a.useState(!1),
-                I = e?.guildJoinStatus ?? null,
-                C = r && (null == I || I === f.gc.FAILED) ? f.gc.ALREADY_MEMBER : I,
-                T = null != e && !r && !s && S(e.joinStatus, C);
+                r = (0, o.bG)([d.A], () => null != i && null != d.A.getGuild(i)),
+                [s, u] = a.useState(!1),
+                m = e?.guildJoinStatus ?? null,
+                C = r && (null == m || m === E.gc.FAILED) ? E.gc.ALREADY_MEMBER : m,
+                T = null != e && !r && !s && I(e.joinStatus, C);
             return (a.useEffect(() => {
                 if (!T) return;
-                let t = setTimeout(() => N(!0), 5e3);
+                let t = setTimeout(() => u(!0), 5e3);
                 return () => clearTimeout(t);
             }, [T]),
             null == e)
@@ -133,109 +135,109 @@ function p(t) {
                       ...(function (t, e, l) {
                           let { joinStatus: n, failureReason: i, guildJoinStatus: a } = t,
                               { onClose: r, onGoToServer: s } = l;
-                          if (n === f.Ti.JOINED) {
-                              let t = { text: E.intl.string(E.t.i4jeWR), action: r };
+                          if (n === E.Ti.JOINED) {
+                              let t = { text: N.intl.string(N.t.i4jeWR), action: r };
                               return (function (t, e, l) {
                                   let { goToServerCta: n, doneCta: i } = l,
                                       { displayNoun: a, orgName: r, characterName: s } = e,
                                       u = {
                                           key: "organization",
                                           status: "SUCCESS",
-                                          title: E.intl.formatToPlainString(g.default.qJafqt, {
+                                          title: N.intl.formatToPlainString(g.default.qJafqt, {
                                               orgName: r,
                                               displayNoun: a,
                                           }),
                                           subtitle:
                                               null != s
-                                                  ? E.intl.formatToPlainString(g.default.mvLVyz, { characterName: s })
+                                                  ? N.intl.formatToPlainString(g.default.mvLVyz, { characterName: s })
                                                   : null,
                                       };
                                   return {
-                                      title: E.intl.string(g.default.i3axsB),
+                                      title: N.intl.string(g.default.i3axsB),
                                       rows: [
                                           u,
                                           (function (t, e) {
                                               let { displayNoun: l, guildName: n } = e,
-                                                  i = E.intl.formatToPlainString(g.default.YoJwLe, { guildName: n });
+                                                  i = N.intl.formatToPlainString(g.default.YoJwLe, { guildName: n });
                                               switch (t) {
-                                                  case f.gc.NEW_MEMBER:
-                                                  case f.gc.ALREADY_MEMBER:
+                                                  case E.gc.NEW_MEMBER:
+                                                  case E.gc.ALREADY_MEMBER:
                                                       return {
                                                           key: "server",
                                                           status: "SUCCESS",
-                                                          title: E.intl.formatToPlainString(g.default["Y2DU/l"], {
+                                                          title: N.intl.formatToPlainString(g.default["Y2DU/l"], {
                                                               guildName: n,
                                                           }),
-                                                          subtitle: E.intl.formatToPlainString(g.default["316Vsz"], {
+                                                          subtitle: N.intl.formatToPlainString(g.default["316Vsz"], {
                                                               displayNoun: l,
                                                           }),
                                                       };
-                                                  case f.gc.PENDING_VERIFICATION:
+                                                  case E.gc.PENDING_VERIFICATION:
                                                       return {
                                                           key: "server",
                                                           status: "PENDING",
                                                           title: i,
-                                                          subtitle: E.intl.string(g.default.MgcCQT),
+                                                          subtitle: N.intl.string(g.default.MgcCQT),
                                                       };
-                                                  case f.gc.APPLICATION:
+                                                  case E.gc.APPLICATION:
                                                       return {
                                                           key: "server",
                                                           status: "PENDING",
                                                           title: i,
-                                                          subtitle: E.intl.string(g.default["mZ/VKS"]),
+                                                          subtitle: N.intl.string(g.default["mZ/VKS"]),
                                                       };
-                                                  case f.gc.FAILED:
+                                                  case E.gc.FAILED:
                                                   default:
                                                       return {
                                                           key: "server",
                                                           status: "ERROR",
-                                                          title: E.intl.formatToPlainString(g.default["4XMetY"], {
+                                                          title: N.intl.formatToPlainString(g.default["4XMetY"], {
                                                               guildName: n,
                                                           }),
-                                                          subtitle: E.intl.formatToPlainString(g.default.FQoZBu, {
+                                                          subtitle: N.intl.formatToPlainString(g.default.FQoZBu, {
                                                               guildName: n,
                                                           }),
                                                       };
                                               }
                                           })(t, e),
                                       ],
-                                      cta: S(f.Ti.JOINED, t) ? n : i,
+                                      cta: I(E.Ti.JOINED, t) ? n : i,
                                   };
-                              })(a, e, { goToServerCta: m(s, t), doneCta: t });
+                              })(a, e, { goToServerCta: S(s, t), doneCta: t });
                           }
                           let { displayNoun: u, guildName: o, gameName: c } = e,
-                              d = { text: E.intl.string(E.t.cpT0Cq), action: r },
-                              N = m(s, d);
+                              d = { text: N.intl.string(N.t.cpT0Cq), action: r },
+                              f = S(s, d);
                           switch (i) {
-                              case f.z1.ALREADY_JOINED:
+                              case E.z1.ALREADY_JOINED:
                                   return {
-                                      title: E.intl.formatToPlainString(g.default["1PMPYk"], { displayNoun: u }),
-                                      subtitle: E.intl.formatToPlainString(
+                                      title: N.intl.formatToPlainString(g.default["1PMPYk"], { displayNoun: u }),
+                                      subtitle: N.intl.formatToPlainString(
                                           null != s ? g.default.Y9O92D : g.default["6jk81f"],
                                           { displayNoun: u, guildName: o },
                                       ),
-                                      cta: N,
+                                      cta: f,
                                   };
-                              case f.z1.IN_ANOTHER_ORGANIZATION:
+                              case E.z1.IN_ANOTHER_ORGANIZATION:
                                   return {
-                                      title: E.intl.formatToPlainString(g.default.vSlR1j, { displayNoun: u }),
-                                      subtitle: E.intl.formatToPlainString(g.default.kvDHqp, {
+                                      title: N.intl.formatToPlainString(g.default.vSlR1j, { displayNoun: u }),
+                                      subtitle: N.intl.formatToPlainString(g.default.kvDHqp, {
                                           displayNoun: u,
                                           gameName: c,
                                       }),
                                       cta: d,
                                   };
-                              case f.z1.GUILD_FULL:
+                              case E.z1.GUILD_FULL:
                                   return {
-                                      title: E.intl.formatToPlainString(g.default["/7Gy4g"], { displayNoun: u }),
-                                      subtitle: E.intl.string(g.default["8TGo9L"]),
+                                      title: N.intl.formatToPlainString(g.default["/7Gy4g"], { displayNoun: u }),
+                                      subtitle: N.intl.string(g.default["8TGo9L"]),
                                       cta: d,
                                   };
-                              case f.z1.OTHER:
+                              case E.z1.OTHER:
                               default:
                                   return {
-                                      title: E.intl.string(g.default.sXbaMb),
-                                      subtitle: E.intl.formatToPlainString(g.default.OGYgMi, { displayNoun: u }),
+                                      title: N.intl.string(g.default.sXbaMb),
+                                      subtitle: N.intl.formatToPlainString(g.default.OGYgMi, { displayNoun: u }),
                                       cta: d,
                                   };
                           }
@@ -253,24 +255,24 @@ function p(t) {
                               onGoToServer:
                                   r || T
                                       ? function () {
-                                            null != i && r && (l(), (0, o.u)(i));
+                                            null != i && r && (l(), (0, c.u)(i));
                                         }
                                       : null,
                           },
                       ),
                       isWaitingForGuild: T,
                   };
-        })(e, l, N);
-    if (null == I) return null;
-    let D = [{ text: A.text, variant: "primary", loading: R, onClick: A.action }];
-    return l.joinStatus === f.Ti.JOINED
-        ? (0, i.jsx)(s.k, {
+        })(e, l, m);
+    if (((0, C.A)({ invite: T, step: E.HU.OUTCOME, type: r.ImpressionTypes.MODAL }), null == T)) return null;
+    let P = [{ text: D.text, variant: "primary", loading: O, onClick: D.action }];
+    return l.joinStatus === E.Ti.JOINED
+        ? (0, i.jsx)(u.k, {
               transitionState: n,
-              onClose: N,
-              title: C,
-              graphic: { type: "image", src: _.A },
-              actions: D,
-              children: null != h ? (0, i.jsx)(O, { rows: h }) : null,
+              onClose: m,
+              title: A,
+              graphic: { type: "image", src: j.A },
+              actions: P,
+              children: null != R ? (0, i.jsx)(_, { rows: R }) : null,
           })
-        : (0, i.jsx)(r.a, { transitionState: n, onClose: N, title: C, subtitle: T, actions: D });
+        : (0, i.jsx)(s.a, { transitionState: n, onClose: m, title: A, subtitle: h, actions: P });
 }

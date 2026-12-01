@@ -1,4 +1,4 @@
-n.d(i, { default: () => ex });
+n.d(i, { default: () => eD });
 var l = n(477900),
     t = n(582128),
     a = n(284009),
@@ -22,107 +22,109 @@ var l = n(477900),
     m = n(686449),
     G = n(793574),
     E = n(293260),
-    v = n(5180),
-    P = n(425912),
-    S = n(383860),
-    C = n(988912),
-    U = n(839516),
+    P = n(5180),
+    v = n(425912),
+    U = n(383860),
+    S = n(988912),
+    C = n(839516),
     L = n(826603),
     T = n(899360),
     _ = n(989683),
-    w = n(291848),
-    M = n(792996),
-    N = n(435558),
-    k = n.n(N),
-    B = n(534890),
-    H = n(970278),
-    O = n(406704),
-    F = n(323384),
-    X = n(837057),
-    W = n(310419),
-    R = n(488995),
-    J = n(346247),
-    Y = n(810263),
-    Q = n(214947);
-let V = (0, n(945810).mj)({
+    w = n(673383),
+    M = n(291848),
+    N = n(792996),
+    H = n(435558),
+    O = n.n(H),
+    k = n(534890),
+    B = n(970278),
+    F = n(406704),
+    X = n(323384),
+    W = n(837057),
+    R = n(310419),
+    J = n(488995),
+    Y = n(346247),
+    Q = n(810263),
+    V = n(214947);
+let K = (0, n(945810).mj)({
     name: "2026-01-friends-in-server",
     kind: "user",
     defaultConfig: { guildFriendsEnabled: !1 },
     variations: { 1: { guildFriendsEnabled: !0 } },
 });
 var z = n(664967),
-    K = n(121210),
-    q = n(531335),
-    Z = n(957316),
-    $ = n(974103),
-    ee = n(233824),
-    ei = n(359047),
-    en = n(727419),
-    el = n(595818),
-    et = n(685073),
-    ea = n(534400),
-    eo = n(857071),
-    ec = n(36942),
-    es = n(875317),
-    ed = n(594061),
-    er = n(617617),
-    eu = n(260509),
-    eg = n(696451),
-    eI = n(576705),
-    ey = n(543465),
-    eA = n(287809),
-    ep = n(129230),
-    eb = n(652215),
-    eh = n(484134);
-let ex = t.memo(function (e) {
+    q = n(121210),
+    Z = n(531335),
+    $ = n(957316),
+    ee = n(974103),
+    ei = n(233824),
+    en = n(359047),
+    el = n(727419),
+    et = n(595818),
+    ea = n(685073),
+    eo = n(534400),
+    ec = n(857071),
+    es = n(36942),
+    ed = n(875317),
+    er = n(594061),
+    eu = n(617617),
+    eg = n(260509),
+    eI = n(696451),
+    ey = n(576705),
+    eA = n(543465),
+    ep = n(287809),
+    eb = n(129230),
+    eh = n(652215),
+    ex = n(484134);
+let eD = t.memo(function (e) {
     var i;
     let a,
-        N,
-        { guild: ex, onClose: eD, onSelect: ef } = e,
-        ej = (0, s.bG)([eA.default], () => eA.default.getCurrentUser());
-    (o()(null != ej, "GuildHeaderPopout: user cannot be undefined"),
+        H,
+        { guild: eD, onClose: ef, onSelect: ej } = e,
+        em = (0, s.bG)([ep.default], () => ep.default.getCurrentUser());
+    (o()(null != em, "GuildHeaderPopout: user cannot be undefined"),
         t.useEffect(() => {
-            ep.default.track(eb.HAw.GUILD_DROPDOWN_MENU_VIEWED, { guild_id: ex.id });
+            eb.default.track(eh.HAw.GUILD_DROPDOWN_MENU_VIEWED, { guild_id: eD.id });
         }));
-    let em = (0, s.bG)([ey.Ay], () => ey.Ay.isGuildCollapsed(ex.id), [ex.id]),
+    let eG = (0, s.bG)([eA.Ay], () => eA.Ay.isGuildCollapsed(eD.id), [eD.id]),
         {
-            canAccessSettings: eG,
-            canManageChannels: eE,
+            canAccessSettings: eE,
+            canManageChannels: eP,
             showGuildAnalytics: ev,
         } = (0, s.cf)(
-            [eI.A],
+            [ey.A],
             () => ({
-                canAccessSettings: eI.A.canAccessGuildSettings(ex),
-                canManageChannels: eI.A.can(eb.xBc.MANAGE_CHANNELS, ex),
+                canAccessSettings: ey.A.canAccessGuildSettings(eD),
+                canManageChannels: ey.A.can(eh.xBc.MANAGE_CHANNELS, eD),
                 showGuildAnalytics:
-                    eI.A.can(eb.xBc.VIEW_GUILD_ANALYTICS, ex) && ex.features.has(eb.GuildFeatures.COMMUNITY),
+                    ey.A.can(eh.xBc.VIEW_GUILD_ANALYTICS, eD) && eD.features.has(eh.GuildFeatures.COMMUNITY),
             }),
-            [ex],
+            [eD],
         ),
-        eP = (0, $.ic)(ex),
-        eS = (0, eu.bM)(ex, ej),
-        eC = (0, s.bG)([eo.A], () => eo.A.isLurking(ex.id), [ex.id]),
-        eU = (0, s.bG)([eg.Ay], () => eg.Ay.isCurrentUserGuest(ex.id)),
-        eL = (0, ei.A)(ex.id, !0),
-        eT = (0, E.Ay)(ex),
-        e_ = (0, q.A)({ source: eb.PE1.GUILD_HEADER, guild: ex }),
-        ew = (function (e) {
+        eU = (0, ee.ic)(eD),
+        eS = (0, eg.bM)(eD, em),
+        eC = (0, s.bG)([ec.A], () => ec.A.isLurking(eD.id), [eD.id]),
+        eL = (0, s.bG)([eI.Ay], () => eI.Ay.isCurrentUserGuest(eD.id)),
+        eT = (0, en.A)(eD.id, !0),
+        e_ = (0, E.Ay)(eD),
+        ew = (0, Z.A)({ source: eh.PE1.GUILD_HEADER, guild: eD }),
+        eM = (function (e) {
             let i = (0, _.Ay)(e, "guild_header_popout"),
                 { data: t } = (0, L.c)(i ? e.id : null),
-                a = (0, s.bG)([C.A], () => C.A.getDisplayNounByGuildId(e.id), [e.id]);
+                a = (0, s.bG)([S.A], () => S.A.getDisplayNounByGuildId(e.id), [e.id]);
             if (!i) return null;
-            let o = null != t && (0, U.A)(t);
+            let o = null != t && (0, C.A)(t);
             return (0, l.jsx)(I.Dr, {
                 id: "invite-to-linked-game-organization",
-                label: M.intl.formatToPlainString(w.default.EnTIIr, { displayNoun: a ?? "other" }),
+                label: N.intl.formatToPlainString(M.default.EnTIIr, { displayNoun: a ?? "other" }),
                 subtext: o ? (0, T.zA)(t, a) : void 0,
                 disabled: o,
-                icon: S.ExperimentalBannerPlusIcon,
-                leadingAccessory: { type: "icon", icon: S.ExperimentalBannerPlusIcon },
+                icon: U.ExperimentalBannerPlusIcon,
+                leadingAccessory: { type: "icon", icon: U.ExperimentalBannerPlusIcon },
                 action: () => {
-                    var i;
+                    var i, t;
                     return (
                         (i = e.id),
+                        (t = w.VK.GUILD_HEADER_POPOUT),
                         void (0, u.mM)(async () => {
                             let { default: e } = await Promise.all([
                                 n.e(652393),
@@ -133,31 +135,31 @@ let ex = t.memo(function (e) {
                                 n.e(248988),
                                 n.e(705308),
                             ]).then(n.bind(n, 418519));
-                            return (n) => (0, l.jsx)(e, { guildId: i, ...n });
+                            return (n) => (0, l.jsx)(e, { guildId: i, source: t, ...n });
                         })
                     );
                 },
             });
-        })(ex),
-        eM = (0, J.A)({
-            guildId: ex.id,
-            userId: ej.id,
-            analyticsLocation: { page: eb.liQ.GUILD_CHANNEL, section: eb.JJy.GUILD_DROPDOWN_MENU },
+        })(eD),
+        eN = (0, Y.A)({
+            guildId: eD.id,
+            userId: em.id,
+            analyticsLocation: { page: eh.liQ.GUILD_CHANNEL, section: eh.JJy.GUILD_DROPDOWN_MENU },
             icon: r.PencilIcon,
         }),
-        eN = ex.features.has(eb.GuildFeatures.HUB),
-        ek = (0, v.ai)(ex.id),
-        eB = ex.id === eb.gNP,
-        eH = (0, ec.A)(ex.id, !0),
-        eO =
-            ((a = (0, O.H_)(ex)),
-            (N = (0, s.bG)([H.A], () => !k().isEmpty(H.A.getThreadsForGuild(ex.id)))),
-            a && N
+        eH = eD.features.has(eh.GuildFeatures.HUB),
+        eO = (0, P.ai)(eD.id),
+        ek = eD.id === eh.gNP,
+        eB = (0, es.A)(eD.id, !0),
+        eF =
+            ((a = (0, F.H_)(eD)),
+            (H = (0, s.bG)([B.A], () => !O().isEmpty(B.A.getThreadsForGuild(eD.id)))),
+            a && H
                 ? (0, l.jsx)(I.Dr, {
                       id: "active-threads",
-                      label: M.intl.string(M.t.TM6err),
-                      icon: B.ChatIcon,
-                      leadingAccessory: { type: "icon", icon: B.ChatIcon },
+                      label: N.intl.string(N.t.TM6err),
+                      icon: k.ChatIcon,
+                      leadingAccessory: { type: "icon", icon: k.ChatIcon },
                       action: function () {
                           (0, u.mM)(async () => {
                               let { default: e } = await Promise.all([
@@ -183,33 +185,33 @@ let ex = t.memo(function (e) {
                                   n.e(895851),
                                   n.e(470215),
                               ]).then(n.bind(n, 400954));
-                              return (i) => (0, l.jsx)(e, { guildId: ex.id, ...i });
+                              return (i) => (0, l.jsx)(e, { guildId: eD.id, ...i });
                           });
                       },
                   })
                 : null),
-        eF = (0, l.jsx)(I.Dr, {
+        eX = (0, l.jsx)(I.Dr, {
             id: "application-directory",
-            label: M.intl.string(M.t.AKcFUj),
-            icon: F.AppsIcon,
-            leadingAccessory: { type: "icon", icon: F.AppsIcon },
+            label: N.intl.string(N.t.AKcFUj),
+            icon: X.AppsIcon,
+            leadingAccessory: { type: "icon", icon: X.AppsIcon },
             action: function () {
-                (0, X.transitionToGlobalDiscovery)({
-                    tab: R.GlobalDiscoveryTab.APPS,
-                    newSessionState: { entrypoint: { name: W.sW.GUILD_HEADER_POPOUT }, guildId: ex.id },
+                (0, W.transitionToGlobalDiscovery)({
+                    tab: J.GlobalDiscoveryTab.APPS,
+                    newSessionState: { entrypoint: { name: R.sW.GUILD_HEADER_POPOUT }, guildId: eD.id },
                 });
             },
         }),
-        eX = (0, z.A)(ex, !0),
-        eW = (0, K.E)(ex, G.A.GUILD_HEADER, { isEligible: !ek && !eB, showIcon: !0 }),
-        eR = (function (e) {
-            let { guildFriendsEnabled: i } = V.useConfig({ location: "useFriendsItem" });
+        eW = (0, z.A)(eD, !0),
+        eR = (0, q.E)(eD, G.A.GUILD_HEADER, { isEligible: !eO && !ek, showIcon: !0 }),
+        eJ = (function (e) {
+            let { guildFriendsEnabled: i } = K.useConfig({ location: "useFriendsItem" });
             return i
                 ? (0, l.jsx)(I.Dr, {
                       id: "friends",
-                      label: M.intl.string(M.t.kYxEcH),
-                      icon: Q.FriendsIcon,
-                      leadingAccessory: { type: "icon", icon: Q.FriendsIcon },
+                      label: N.intl.string(N.t.kYxEcH),
+                      icon: V.FriendsIcon,
+                      leadingAccessory: { type: "icon", icon: V.FriendsIcon },
                       action: function () {
                           (0, u.mM)(async () => {
                               let { default: i } = await Promise.all([n.e(673130), n.e(542048)]).then(
@@ -220,80 +222,80 @@ let ex = t.memo(function (e) {
                       },
                   })
                 : null;
-        })(ex),
-        eJ = (0, P.A)(),
-        eY = ((i = ex.id), null != (0, es.Kb)(i, "GuildHeaderPopout")),
-        eQ = (0, s.bG)([er.A], () => er.A.resolveGuildThemeSourcePreference(ex.id), [ex.id]),
-        eV = t.useCallback(() => {
-            let e = eQ === d.tI.GUILD ? d.tI.PERSONAL : d.tI.GUILD;
-            (0, ed.XW)(ex.id, e);
-        }, [ex.id, eQ]),
-        ez = (0, Y.A)(ex, { showIcons: !0 }),
-        eK = (0, et.Rg)(ex) && (0, et.q0)(ex),
-        eq = t.useCallback(() => {
+        })(eD),
+        eY = (0, v.A)(),
+        eQ = ((i = eD.id), null != (0, ed.Kb)(i, "GuildHeaderPopout")),
+        eV = (0, s.bG)([eu.A], () => eu.A.resolveGuildThemeSourcePreference(eD.id), [eD.id]),
+        eK = t.useCallback(() => {
+            let e = eV === d.tI.GUILD ? d.tI.PERSONAL : d.tI.GUILD;
+            (0, er.XW)(eD.id, e);
+        }, [eD.id, eV]),
+        ez = (0, Q.A)(eD, { showIcons: !0 }),
+        eq = (0, ea.Rg)(eD) && (0, ea.q0)(eD),
+        eZ = t.useCallback(() => {
             (0, u.mM)(async () => {
                 let { default: e } = await n.e(553485).then(n.bind(n, 20508));
-                return (i) => (0, l.jsx)(e, { ...i, guild: ex });
+                return (i) => (0, l.jsx)(e, { ...i, guild: eD });
             });
-        }, [ex]);
-    return eC || eU
+        }, [eD]);
+    return eC || eL
         ? (0, l.jsxs)(g.W, {
               "data-menu-migrated-auto": !0,
-              onSelect: ef,
+              onSelect: ej,
               navId: "guild-header-popout",
               variant: "fixed",
-              onClose: eD,
-              "aria-label": M.intl.string(M.t.HpQykc),
+              onClose: ef,
+              "aria-label": N.intl.string(N.t.HpQykc),
               children: [
-                  eW,
+                  eR,
                   (0, l.jsx)(I.Dr, {
                       id: "leave-guild",
-                      label: M.intl.string(M.t.J2TBi3),
+                      label: N.intl.string(N.t.J2TBi3),
                       icon: y.DoorExitIcon,
                       leadingAccessory: { type: "icon", icon: y.DoorExitIcon },
                       action: () => {
-                          en.A.leaveGuild(ex.id, !0);
+                          el.A.leaveGuild(eD.id, !0);
                       },
                   }),
                   (0, l.jsx)(I.rX, { children: ez }),
               ],
           })
-        : ek
+        : eO
           ? (0, l.jsx)(g.W, {
                 "data-menu-migrated-auto": !0,
-                onSelect: ef,
+                onSelect: ej,
                 navId: "favorites-header-popout",
                 variant: "fixed",
-                onClose: eD,
-                "aria-label": M.intl.string(M.t.HpQykc),
-                children: eJ,
+                onClose: ef,
+                "aria-label": N.intl.string(N.t.HpQykc),
+                children: eY,
             })
-          : eN
+          : eH
             ? (0, l.jsxs)(g.W, {
                   "data-menu-migrated": !0,
-                  onSelect: ef,
+                  onSelect: ej,
                   navId: "guild-header-popout",
                   variant: "fixed",
-                  onClose: eD,
-                  "aria-label": M.intl.string(M.t.HpQykc),
+                  onClose: ef,
+                  "aria-label": N.intl.string(N.t.HpQykc),
                   children: [
                       (0, l.jsxs)(I.rX, {
                           children: [
-                              eG
+                              eE
                                   ? (0, l.jsx)(I.Dr, {
                                         id: "settings",
-                                        label: M.intl.string(M.t["154/bL"]),
+                                        label: N.intl.string(N.t["154/bL"]),
                                         icon: A.SettingsIcon,
                                         leadingAccessory: { type: "icon", icon: A.SettingsIcon },
                                         action: () => {
-                                            en.A.open(ex.id, (0, el.x)());
+                                            el.A.open(eD.id, (0, et.x)());
                                         },
                                     })
                                   : null,
-                              e_,
+                              ew,
                               (0, l.jsx)(I.Dr, {
                                   id: "privacy",
-                                  label: M.intl.string(M.t.BayiAo),
+                                  label: N.intl.string(N.t.BayiAo),
                                   icon: p.ShieldIcon,
                                   leadingAccessory: { type: "icon", icon: p.ShieldIcon },
                                   action: () =>
@@ -308,85 +310,85 @@ let ex = t.memo(function (e) {
                                               n.e(767699),
                                               n.e(855979),
                                           ]).then(n.bind(n, 632038));
-                                          return (i) => (0, l.jsx)(e, { ...i, guild: ex });
+                                          return (i) => (0, l.jsx)(e, { ...i, guild: eD });
                                       }),
                               }),
-                              eM,
+                              eN,
                           ],
                       }),
                       eS
                           ? null
                           : (0, l.jsxs)(I.rX, {
                                 children: [
-                                    eW,
+                                    eR,
                                     (0, l.jsx)(I.Dr, {
                                         id: "leave",
-                                        label: M.intl.string(M.t.Dv8gFT),
+                                        label: N.intl.string(N.t.Dv8gFT),
                                         icon: y.DoorExitIcon,
                                         leadingAccessory: { type: "icon", icon: y.DoorExitIcon },
                                         color: "danger",
-                                        action: eq,
+                                        action: eZ,
                                     }),
                                 ],
                             }),
                   ],
               })
-            : eB
+            : ek
               ? null
               : (0, l.jsxs)(g.W, {
                     "data-menu-needs-review": !0,
-                    onSelect: ef,
+                    onSelect: ej,
                     navId: "guild-header-popout",
                     variant: "fixed",
-                    onClose: eD,
-                    "aria-label": M.intl.string(M.t.HpQykc),
+                    onClose: ef,
+                    "aria-label": N.intl.string(N.t.HpQykc),
                     children: [
                         (0, l.jsxs)(I.rX, {
                             children: [
                                 (0, l.jsx)(I.Dr, {
                                     id: "premium-subscribe",
-                                    label: M.intl.string(M.t.VJEVbu),
+                                    label: N.intl.string(N.t.VJEVbu),
                                     icon: b.BoostGemIcon,
                                     leadingAccessory: { type: "icon", icon: b.BoostGemIcon },
                                     action: () => {
-                                        (0, ee.K4)({
-                                            guildId: ex.id,
-                                            location: { section: eb.JJy.GUILD_HEADER_POPOUT },
+                                        (0, ei.K4)({
+                                            guildId: eD.id,
+                                            location: { section: eh.JJy.GUILD_HEADER_POPOUT },
                                         });
                                     },
                                 }),
-                                eY
+                                eQ
                                     ? (0, l.jsx)(I.sL, {
                                           id: "use-server-theme",
-                                          label: M.intl.string(M.t.CFzDOG),
+                                          label: N.intl.string(N.t.CFzDOG),
                                           leadingAccessory: { type: "icon", icon: c.PaintPaletteIcon },
-                                          checked: eQ === d.tI.GUILD,
-                                          action: eV,
+                                          checked: eV === d.tI.GUILD,
+                                          action: eK,
                                       })
                                     : null,
-                                eK &&
+                                eq &&
                                     (0, l.jsx)(I.Dr, {
                                         id: "guild-tag",
-                                        label: M.intl.string(eh.default.mf2OwH),
+                                        label: N.intl.string(ex.default.mf2OwH),
                                         leadingAccessory: {
                                             type: "guildTag",
-                                            element: (0, l.jsx)(ea.o9, {
-                                                guildId: ex.id,
-                                                guildTag: ex.profile.tag,
-                                                guildBadge: ex.profile.badge ?? void 0,
+                                            element: (0, l.jsx)(eo.o9, {
+                                                guildId: eD.id,
+                                                guildTag: eD.profile.tag,
+                                                guildBadge: eD.profile.badge ?? void 0,
                                                 inline: !1,
                                             }),
                                         },
-                                        icon: (0, l.jsx)(ea.o9, {
-                                            guildId: ex.id,
-                                            guildBadge: ex.profile.badge,
-                                            guildTag: ex.profile.tag,
+                                        icon: (0, l.jsx)(eo.o9, {
+                                            guildId: eD.id,
+                                            guildBadge: eD.profile.badge,
+                                            guildTag: eD.profile.tag,
                                             inline: !1,
                                         }),
                                         action: () => {
                                             var e;
                                             return (
-                                                (e = ex.id),
+                                                (e = eD.id),
                                                 void (0, u.mM)(async () => {
                                                     let { default: i } = await Promise.all([
                                                         n.e(212037),
@@ -405,34 +407,34 @@ let ex = t.memo(function (e) {
                         }),
                         (0, l.jsxs)(I.rX, {
                             children: [
-                                e_,
                                 ew,
-                                eG
+                                eM,
+                                eE
                                     ? (0, l.jsx)(I.Dr, {
                                           id: "settings",
-                                          label: M.intl.string(M.t["154/bL"]),
+                                          label: N.intl.string(N.t["154/bL"]),
                                           icon: A.SettingsIcon,
                                           leadingAccessory: { type: "icon", icon: A.SettingsIcon },
                                           action: () => {
-                                              en.A.open(ex.id, (0, el.x)());
+                                              el.A.open(eD.id, (0, et.x)());
                                           },
                                       })
                                     : null,
                                 ev
                                     ? (0, l.jsx)(I.Dr, {
                                           id: "insights",
-                                          label: M.intl.string(M.t["0wWfUG"]),
+                                          label: N.intl.string(N.t["0wWfUG"]),
                                           icon: h.AnalyticsIcon,
                                           leadingAccessory: { type: "icon", icon: h.AnalyticsIcon },
-                                          action: () => en.A.open(ex.id, eb.BEX.ANALYTICS),
+                                          action: () => el.A.open(eD.id, eh.BEX.ANALYTICS),
                                       })
                                     : null,
-                                eE
+                                eP
                                     ? (0, l.jsxs)(l.Fragment, {
                                           children: [
                                               (0, l.jsx)(I.Dr, {
                                                   id: "create-channel",
-                                                  label: M.intl.string(M.t["fUYU+j"]),
+                                                  label: N.intl.string(N.t["fUYU+j"]),
                                                   icon: x.CirclePlusIcon,
                                                   leadingAccessory: { type: "icon", icon: x.CirclePlusIcon },
                                                   action: () =>
@@ -461,14 +463,14 @@ let ex = t.memo(function (e) {
                                                           return (i) =>
                                                               (0, l.jsx)(e, {
                                                                   ...i,
-                                                                  channelType: eb.rbe.GUILD_TEXT,
-                                                                  guildId: ex.id,
+                                                                  channelType: eh.rbe.GUILD_TEXT,
+                                                                  guildId: eD.id,
                                                               });
                                                       }),
                                               }),
                                               (0, l.jsx)(I.Dr, {
                                                   id: "create-category",
-                                                  label: M.intl.string(M.t["ISN+NM"]),
+                                                  label: N.intl.string(N.t["ISN+NM"]),
                                                   icon: D.FolderPlusIcon,
                                                   leadingAccessory: { type: "icon", icon: D.FolderPlusIcon },
                                                   action: () =>
@@ -497,27 +499,27 @@ let ex = t.memo(function (e) {
                                                           return (i) =>
                                                               (0, l.jsx)(e, {
                                                                   ...i,
-                                                                  channelType: eb.rbe.GUILD_CATEGORY,
-                                                                  guildId: ex.id,
+                                                                  channelType: eh.rbe.GUILD_CATEGORY,
+                                                                  guildId: eD.id,
                                                               });
                                                       }),
                                               }),
                                           ],
                                       })
                                     : null,
-                                eL,
-                                eO,
-                                eF,
                                 eT,
-                                eR,
+                                eF,
+                                eX,
+                                e_,
+                                eJ,
                             ],
                         }),
                         (0, l.jsxs)(I.rX, {
                             children: [
-                                eH,
+                                eB,
                                 (0, l.jsx)(I.Dr, {
                                     id: "notifications",
-                                    label: M.intl.string(M.t.h850Ss),
+                                    label: N.intl.string(N.t.h850Ss),
                                     icon: f.BellIcon,
                                     leadingAccessory: { type: "icon", icon: f.BellIcon },
                                     action: () =>
@@ -534,12 +536,12 @@ let ex = t.memo(function (e) {
                                                 n.e(956814),
                                                 n.e(652748),
                                             ]).then(n.bind(n, 131527));
-                                            return (i) => (0, l.jsx)(e, { ...i, guildId: ex.id });
+                                            return (i) => (0, l.jsx)(e, { ...i, guildId: eD.id });
                                         }),
                                 }),
                                 (0, l.jsx)(I.Dr, {
                                     id: "privacy",
-                                    label: M.intl.string(M.t.BayiAo),
+                                    label: N.intl.string(N.t.BayiAo),
                                     icon: p.ShieldIcon,
                                     leadingAccessory: { type: "icon", icon: p.ShieldIcon },
                                     action: () =>
@@ -554,46 +556,46 @@ let ex = t.memo(function (e) {
                                                 n.e(767699),
                                                 n.e(855979),
                                             ]).then(n.bind(n, 632038));
-                                            return (i) => (0, l.jsx)(e, { ...i, guild: ex });
+                                            return (i) => (0, l.jsx)(e, { ...i, guild: eD });
                                         }),
                                 }),
                             ],
                         }),
                         (0, l.jsxs)(I.rX, {
                             children: [
-                                eM,
+                                eN,
                                 (0, l.jsx)(I.sL, {
                                     id: "hide-muted-channels",
-                                    label: M.intl.string(M.t.UwOLJO),
+                                    label: N.intl.string(N.t.UwOLJO),
                                     leadingAccessory: { type: "icon", icon: j.EyeSlashIcon },
-                                    checked: em,
-                                    action: () => m.A.toggleCollapseGuild(ex.id),
+                                    checked: eG,
+                                    action: () => m.A.toggleCollapseGuild(eD.id),
                                 }),
                             ],
                         }),
                         (0, l.jsxs)(I.rX, {
                             children: [
-                                eX,
-                                eP && ex.features.has(eb.GuildFeatures.COMMUNITY)
+                                eW,
+                                eU && eD.features.has(eh.GuildFeatures.COMMUNITY)
                                     ? (0, l.jsx)(I.Dr, {
                                           id: "report-raid",
-                                          label: M.intl.string(M.t.cswId3),
+                                          label: N.intl.string(N.t.cswId3),
                                           icon: p.ShieldIcon,
                                           leadingAccessory: { type: "icon", icon: p.ShieldIcon },
                                           color: "danger",
-                                          action: () => (0, Z.M)(ex.id),
+                                          action: () => (0, $.M)(eD.id),
                                       })
                                     : null,
-                                eW,
+                                eR,
                                 eS
                                     ? null
                                     : (0, l.jsx)(I.Dr, {
                                           id: "leave",
-                                          label: M.intl.string(M.t.J2TBi3),
+                                          label: N.intl.string(N.t.J2TBi3),
                                           icon: y.DoorExitIcon,
                                           leadingAccessory: { type: "icon", icon: y.DoorExitIcon },
                                           color: "danger",
-                                          action: eq,
+                                          action: eZ,
                                       }),
                             ],
                         }),

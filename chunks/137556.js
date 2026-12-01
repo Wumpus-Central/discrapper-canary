@@ -1,63 +1,77 @@
-var e = i(477900),
-    a = i(582128),
-    l = i(855986),
-    o = i(772707),
-    r = i(116833),
-    c = i(141628),
-    p = i(660298),
-    s = i(587895),
-    u = i(591022),
-    d = i(377840),
-    f = i(674725),
-    m = i(122393),
-    k = i(222951),
-    g = i(673383),
-    C = i(291848),
-    A = i(792996);
-i.d(
-    t,
+var t = e(477900),
+    a = e(582128),
+    l = e(613412),
+    o = e(855986),
+    r = e(772707),
+    s = e(116833),
+    p = e(141628),
+    u = e(660298),
+    c = e(587895),
+    d = e(591022),
+    f = e(377840),
+    A = e(674725),
+    k = e(575359),
+    m = e(122393),
+    C = e(222951),
+    g = e(673383),
+    L = e(291848),
+    _ = e(792996);
+e.d(
+    i,
     {},
     {
         default: function (n) {
-            let { code: t, analyticsLocations: i, transitionState: h, onClose: S } = n,
-                _ = (0, f.A)(t),
-                b = _?.application.id,
-                x = (0, l.bG)([s.A], () => s.A.getApplication(b)),
-                y = (0, u.O)(b),
-                { startAuthorization: D, canStartAuthorization: v } = (0, p.RD)(x);
-            if (
-                (a.useEffect(() => {
-                    (0, d.A)(t);
-                }, [t]),
+            let { code: i, analyticsLocations: e, transitionState: h, onClose: N } = n,
+                S = (0, A.A)(i),
+                y = S?.application.id,
+                I = (0, o.bG)([c.A], () => c.A.getApplication(y)),
+                b = (0, d.O)(y),
+                { startAuthorization: D, canStartAuthorization: v } = (0, u.RD)(I);
+            (a.useEffect(() => {
+                (0, f.A)(i);
+            }, [i]),
                 a.useEffect(() => {
-                    "linked" === y && (S(), (0, k.A)(t));
-                }, [y, t, S]),
-                null == _)
+                    "linked" === b && (N(), (0, C.A)(i));
+                }, [b, i, N]));
+            let x = "error" === b || (("needs_link" === b || "link_unavailable" === b) && !v),
+                E = null;
+            if (
+                (x
+                    ? (E = g.HU.LINK_UNAVAILABLE)
+                    : ("needs_link" === b || "link_unavailable" === b) && (E = g.HU.LINK_ACCOUNT),
+                (0, k.A)({ invite: S, step: E, type: l.ImpressionTypes.MODAL, accountLinkRequired: !0 }),
+                null == S)
             )
                 return null;
-            if ("error" === y || (("needs_link" === y || "link_unavailable" === y) && !v))
-                return (0, e.jsx)(m.default, { code: t, reason: g.ru.ERROR, transitionState: h, onClose: S });
-            let E = "loading" === y || "linked" === y,
-                G = _.displayNoun ?? "other";
-            return (0, e.jsx)(o.k, {
+            if (x)
+                return (0, t.jsx)(m.default, {
+                    code: i,
+                    reason: g.ru.ERROR,
+                    impressionStep: null,
+                    transitionState: h,
+                    onClose: N,
+                });
+            let O = "loading" === b || "linked" === b,
+                R = S.displayNoun ?? "other";
+            return (0, t.jsx)(r.k, {
                 transitionState: h,
-                onClose: S,
+                onClose: N,
                 gradientColor: "purple",
                 graphic: {
                     type: "dynamic",
-                    component: r.DynamicGraphicComponent.ACCOUNT_LINK_DISPLAY,
-                    props: { application: x, isLoading: E || null == x },
+                    component: s.DynamicGraphicComponent.ACCOUNT_LINK_DISPLAY,
+                    props: { application: I, isLoading: O || null == I },
                 },
-                title: A.intl.formatToPlainString(C.default.a1DdcF, { gameName: _.application.name, displayNoun: G }),
-                subtitle: A.intl.formatToPlainString(C.default["xd+PSv"], { displayNoun: G }),
+                title: _.intl.formatToPlainString(L.default.a1DdcF, { gameName: S.application.name, displayNoun: R }),
+                subtitle: _.intl.formatToPlainString(L.default["xd+PSv"], { displayNoun: R }),
                 actions: [
                     {
-                        text: A.intl.string(C.default.qD9GKX),
+                        text: _.intl.string(L.default.qD9GKX),
                         variant: "primary",
-                        icon: c.ExperimentalGameControllerLinkIcon,
-                        loading: E,
+                        icon: p.ExperimentalGameControllerLinkIcon,
+                        loading: O,
                         onClick: function () {
-                            (S(), D({ analyticsLocations: i, onSuccess: () => (0, k.A)(t) }));
+                            (N(), D({ analyticsLocations: e, onSuccess: () => (0, C.A)(i) }));
                         },
                     },
                 ],

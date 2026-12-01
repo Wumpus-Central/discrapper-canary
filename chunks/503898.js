@@ -3,8 +3,8 @@ var a = n(477900),
     i = n(855986),
     r = n(477782),
     l = n(570287),
-    A = n(734057),
-    u = n(994500),
+    u = n(734057),
+    A = n(994500),
     o = n(287809),
     s = n(899360),
     d = n(242225),
@@ -15,20 +15,20 @@ var a = n(477900),
     p = n(792996);
 let G = [];
 function N(e) {
-    let { user: t, location: N } = e,
-        m = (0, c.A)(N),
-        O = (0, i.bG)([o.default, u.A], () => (0, d.A)(t, o.default.getCurrentUser()?.id, u.A), [t]),
-        _ = (0, i.bG)([A.A], () => null != A.A.getDMFromUserId(t.id), [t.id]),
-        y = (0, l.A)(t.id),
-        E = m.length > 0 && O && (_ || y),
-        { data: b } = (0, I.s)(E ? m : G);
-    if (!E) return null;
-    let S = (0, s.m$)((0, s.Ay)(b));
+    let { user: t, location: N, source: m } = e,
+        O = (0, c.A)(N),
+        _ = (0, i.bG)([o.default, A.A], () => (0, d.A)(t, o.default.getCurrentUser()?.id, A.A), [t]),
+        y = (0, i.bG)([u.A], () => null != u.A.getDMFromUserId(t.id), [t.id]),
+        E = (0, l.A)(t.id),
+        b = O.length > 0 && _ && (y || E),
+        { data: S } = (0, I.s)(b ? O : G);
+    if (!b) return null;
+    let T = (0, s.m$)((0, s.Ay)(S));
     return (0, a.jsx)(r.Dr, {
         id: "invite-to-linked-game-organization",
         label: p.intl.string(f.default["wkSug+"]),
-        subtext: S,
-        disabled: null != S,
+        subtext: T,
+        disabled: null != T,
         action: () => {
             var e;
             return (
@@ -42,7 +42,7 @@ function N(e) {
                         n.e(248988),
                         n.e(184761),
                     ]).then(n.bind(n, 739103));
-                    return (n) => (0, a.jsx)(t, { userId: e, ...n });
+                    return (n) => (0, a.jsx)(t, { userId: e, source: m, ...n });
                 })
             );
         },

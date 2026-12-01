@@ -1,4 +1,4 @@
-n.d(t, { yo: () => ea, Zt: () => eo });
+n.d(t, { yo: () => eu, Zt: () => es });
 var l = n(477900),
     r = n(582128),
     i = n(365199),
@@ -90,9 +90,10 @@ var $ = n(46653),
     ee = n(256847),
     et = n(939496),
     en = n(993401),
-    el = n(996988),
-    er = n(207566);
-function ei(e) {
+    el = n(673383),
+    er = n(996988),
+    ei = n(207566);
+function eo(e) {
     let {
             user: t,
             guildId: E,
@@ -119,8 +120,8 @@ function ei(e) {
             guildId: E,
             onAction: () => v({ action: "PRESS_INVITE_TO_SERVER", analyticsLocations: C }),
         }),
-        el = (0, P.A)({ user: t, location: "user_profile_overflow_menu" }),
-        er = (0, U.A)({
+        er = (0, P.A)({ user: t, location: "user_profile_overflow_menu", source: el.VK.USER_PROFILE }),
+        ei = (0, U.A)({
             user: t,
             guildId: E,
             location: S,
@@ -129,7 +130,7 @@ function ei(e) {
             onIgnore: () => v({ action: "IGNORE", analyticsLocations: C }),
             onUnblock: () => v({ action: "UNBLOCK", analyticsLocations: C }),
         }),
-        ei = (0, Q.A)({
+        eo = (0, Q.A)({
             user: t,
             guildId: E,
             location: S,
@@ -138,7 +139,7 @@ function ei(e) {
             onIgnore: () => v({ action: "IGNORE", analyticsLocations: C }),
             onUnignore: () => v({ action: "UNIGNORE", analyticsLocations: C }),
         }),
-        eo = (function (e) {
+        es = (function (e) {
             let { user: t, guildId: n, color: r, onAction: i, location: o = u.A.CONTEXT_MENU, appContext: s } = e,
                 c = X.useExperiment({ location: o }, { autoTrackExposure: !0 }).enabled,
                 d = (0, g.bG)([$.default], () => $.default.getId() === t.id);
@@ -158,7 +159,7 @@ function ei(e) {
             color: "danger",
             onAction: () => v({ action: "REPORT", analyticsLocations: C }),
         }),
-        es = (function (e) {
+        ea = (function (e) {
             let { user: t, guildId: n, color: r, onAction: i, appContext: o } = e,
                 s = (0, g.bG)([Y.Ay], () => Y.Ay.get("iar_testing")),
                 u = (0, g.bG)([Z.default], () => Z.default.getCurrentUser());
@@ -178,7 +179,7 @@ function ei(e) {
             color: "danger",
             onAction: () => v({ action: "REPORT", analyticsLocations: C }),
         }),
-        ea = (function (e) {
+        eu = (function (e) {
             let { user: t, guildId: n, onSuccess: i } = e,
                 o = (0, K.Ay)(t.id, n ?? void 0),
                 s = W.Q_.useSetting(),
@@ -225,17 +226,17 @@ function ei(e) {
                   })
                 : null;
         })({ user: t, guildId: E, onSuccess: (e) => v({ action: e, analyticsLocations: C }) }),
-        eu = (0, f.iX)(),
-        ec = (0, p.Ay)(t, E, b),
-        ed = (0, j.p7)(t, E),
-        ef = [
+        ec = (0, f.iX)(),
+        ed = (0, p.Ay)(t, E, b),
+        ef = (0, j.p7)(t, E),
+        ep = [
             [
                 R,
                 (0, ee.A)({ user: t, location: "UserProfileOverflowMenuButton" }),
-                ed,
-                eu ? null : ec,
+                ef,
+                ec ? null : ed,
                 en,
-                el,
+                er,
                 (function (e) {
                     let { user: t } = e,
                         i = T.useConfig({ location: "user_profile_overflow_menu" }),
@@ -274,10 +275,10 @@ function ei(e) {
                         : null;
                 })({ user: t }),
             ],
-            [ei, er, eo, es],
-            [ea],
+            [eo, ei, es, ea],
+            [eu],
         ];
-    return ef.every((e) => e.every((e) => null == e))
+    return ep.every((e) => e.every((e) => null == e))
         ? null
         : (0, l.jsx)(c.f5, {
               value: C,
@@ -294,30 +295,30 @@ function ei(e) {
                           onSelect: void 0,
                           onClose: t,
                           "aria-label": N.intl.string(N.t.AXIHpV),
-                          children: ef.map((e, t) => (0, l.jsx)(a.rX, { children: e.map((e) => e) }, t)),
+                          children: ep.map((e, t) => (0, l.jsx)(a.rX, { children: e.map((e) => e) }, t)),
                       });
                   },
                   children: (e) => O({ ...e, ...F }),
               }),
           });
 }
-function eo(e) {
+function es(e) {
     let t = r.useRef(null);
     return (0, l.jsx)(E.ZQ, {
         user: e.user,
         guildId: e.guildId,
         location: "UserProfileOverflowMenuIconButton",
-        children: (0, l.jsx)(ei, {
+        children: (0, l.jsx)(eo, {
             ...e,
             popoutTargetRef: t,
             children: (e) => (0, l.jsx)(en.q3, { buttonRef: t, ...e }),
         }),
     });
 }
-function es(e) {
+function ea(e) {
     let t = r.useRef(null),
         { themeType: n } = (0, et.E)(),
-        i = n === el.d.POPOUT,
+        i = n === er.d.POPOUT,
         { isVisible: o, markAsDismissed: s } = (function (e) {
             let [t, n] = (0, _.kn)(e ? [R.M.DISPLAY_NAME_STYLES_TRY_COACHMARK] : []);
             return { isVisible: null != t, markAsDismissed: n };
@@ -327,11 +328,11 @@ function es(e) {
             (u(!0), s(O.i.TAKE_ACTION));
         }, [s]);
     return (0, l.jsxs)("div", {
-        className: er.g2,
+        className: ei.g2,
         children: [
             (0, l.jsx)("div", {
-                className: o ? er.t8 : void 0,
-                children: (0, l.jsx)(ei, {
+                className: o ? ei.t8 : void 0,
+                children: (0, l.jsx)(eo, {
                     ...e,
                     popoutTargetRef: t,
                     shouldShow: i ? a : void 0,
@@ -343,18 +344,18 @@ function es(e) {
             o &&
                 (0, l.jsxs)(l.Fragment, {
                     children: [
-                        (0, l.jsx)("div", { className: er.Vx, "aria-hidden": !0 }),
+                        (0, l.jsx)("div", { className: ei.Vx, "aria-hidden": !0 }),
                         (0, l.jsx)(S, { markAsDismissed: s, targetElementRef: t, onDismissibleContentClick: c }),
                     ],
                 }),
         ],
     });
 }
-function ea(e) {
+function eu(e) {
     return (0, l.jsx)(E.ZQ, {
         user: e.user,
         guildId: e.guildId,
         location: "UserProfileOverflowMenuBannerButton",
-        children: (0, l.jsx)(es, { ...e }),
+        children: (0, l.jsx)(ea, { ...e }),
     });
 }
