@@ -25,9 +25,7 @@ e.d(
                     onError: () => {
                         (0, l.P0)({ text: I.intl.string(I.t.R0RpRX), variant: "critical" });
                     },
-                    report: () => {
-                        (0, r.wV)(n, e, p, h);
-                    },
+                    report: () => (0, r.wV)(n, e, p, h),
                 });
             return (
                 C.attachments.length > 0 || _(),

@@ -36,14 +36,13 @@ function m(e) {
             onError: () => {
                 (0, r.P0)({ text: g.intl.string(g.t.R0RpRX), variant: "critical" });
             },
-            report: () => {
+            report: () =>
                 (0, a.XR)(
                     t,
                     n,
                     b.map((e) => e.id),
                     A.map((e) => e.id),
-                );
-            },
+                ),
         });
     return (
         b.length > 0 || A.length > 0 || P(),
