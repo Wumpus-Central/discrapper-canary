@@ -8,6 +8,7 @@ e.exports = {
     W1: "shelfLeadingCardDescriptionText_kY8v10",
     hX: "shelfLeadingCardDescriptionFade_kY8v10",
     hw: "shelfLeadingCardDescription_kY8v10",
+    d1: "shelfScrollerThumb_kY8v10",
     Bm: "shelfCardIntro_kY8v10",
     Ve: "shelfCardBackground_kY8v10",
     pv: "shelfCardIntroAsset_kY8v10",

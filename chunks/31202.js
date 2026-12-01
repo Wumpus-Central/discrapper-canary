@@ -5,15 +5,15 @@ var l = n(477900),
     i = n(503698),
     a = n.n(i),
     o = n(806163),
-    c = n(613412),
-    u = n(607399),
+    u = n(613412),
+    c = n(607399),
     d = n(323889),
     m = n(855986),
     h = n(554146),
     E = n(577473),
     g = n(825484),
-    x = n(821609),
-    f = n(509434),
+    f = n(821609),
+    x = n(509434),
     v = n(331322),
     j = n(683438),
     _ = n(944791),
@@ -63,15 +63,15 @@ function z(e) {
 var K = n(156150),
     $ = n(62617);
 function Y(e) {
-    let { alt: t, ariaLabel: n, ariaHidden: s, role: i, width: a, height: o, className: c, style: u } = e,
+    let { alt: t, ariaLabel: n, ariaHidden: s, role: i, width: a, height: o, className: u, style: c } = e,
         d = r.useMemo(
-            () => (0, $.H)({ width: a, height: o, intrinsicWidth: 182, intrinsicHeight: 78, style: u }),
-            [a, o, u],
+            () => (0, $.H)({ width: a, height: o, intrinsicWidth: 182, intrinsicHeight: 78, style: c }),
+            [a, o, c],
         );
     return (0, l.jsx)("img", {
         style: d,
         src: "https://cdn.discordapp.com/assets/content/3517a070223ca50267cf58285f0efed6b78c7047b963d66faf823d10de79c46c.svg",
-        className: (0, $.Z)(c),
+        className: (0, $.Z)(u),
         alt: t,
         "aria-label": n,
         "aria-hidden": s,
@@ -93,8 +93,8 @@ var el = n(484063),
     ei = n(792996),
     ea = n(90308);
 let eo = { transform: "translateY(-100%)" },
-    ec = { transform: "translateY(0%)" };
-function eu(e) {
+    eu = { transform: "translateY(0%)" };
+function ec(e) {
     let { style: t } = e,
         n = r.useCallback(() => {
             ((0, et.iM)({ content: Z.uF.QUEST_HOME_HERO_STICKY_HEADER, questContentCTA: ee.Cy.OPEN_AD_PERK_MODAL }),
@@ -117,7 +117,7 @@ function eu(e) {
                     }),
                 ],
             }),
-            (0, l.jsx)(x.$, {
+            (0, l.jsx)(f.$, {
                 variant: "overlay-primary",
                 size: "sm",
                 text: ei.intl.string(er.default["KX1/jp"]),
@@ -131,18 +131,18 @@ function ed() {
     r.useEffect(() => {
         e && (0, et.TW)({ content: Z.uF.QUEST_HOME_HERO_STICKY_HEADER });
     }, [e]);
-    let t = (0, X.p)(e, { from: eo, enter: ec, leave: eo, config: K.config.stiff });
+    let t = (0, X.p)(e, { from: eo, enter: eu, leave: eo, config: K.config.stiff });
     return (0, l.jsx)("div", {
         className: ea.kL,
-        children: (0, l.jsx)("div", { className: ea.$Q, children: t((e, t) => t && (0, l.jsx)(eu, { style: e })) }),
+        children: (0, l.jsx)("div", { className: ea.$Q, children: t((e, t) => t && (0, l.jsx)(ec, { style: e })) }),
     });
 }
 var em = n(62234),
     eh = n(210714),
     eE = n(318346),
     eg = n(435775),
-    ex = n(531685),
-    ef = n(676279),
+    ef = n(531685),
+    ex = n(676279),
     ev = n(975571),
     ej = n(240248),
     e_ = n(87549),
@@ -192,8 +192,8 @@ let eG = function (e) {
             title: s,
             subtitle: i,
             buttons: o,
-            background: c,
-            className: u,
+            background: u,
+            className: c,
             overlay: d,
             ref: m,
         } = e,
@@ -201,8 +201,8 @@ let eG = function (e) {
         g = r.useCallback((e) => {
             E(e.contentRect.width < 500 ? "display-md" : "display-lg");
         }, []),
-        x = (0, eq.w)(g, [], { fireOnMount: !0 }),
-        f = r.useCallback(() => eV(t, eB.HAw.QUEST_HOVER), [t]),
+        f = (0, eq.w)(g, [], { fireOnMount: !0 }),
+        x = r.useCallback(() => eV(t, eB.HAw.QUEST_HOVER), [t]),
         j = r.useCallback(() => eV(t, eB.HAw.QUEST_HOVER_OFF), [t]);
     return (0, l.jsx)(ek.N, {
         theme: eB.NJ8.ONYX,
@@ -210,11 +210,11 @@ let eG = function (e) {
         children: (e) =>
             (0, l.jsx)("div", {
                 "data-testid": "quest-home-hero-banner",
-                className: a()(eW.iE, e, u),
-                onMouseEnter: f,
+                className: a()(eW.iE, e, c),
+                onMouseEnter: x,
                 onMouseLeave: j,
                 ref: (e) => {
-                    ((x.current = e), "function" == typeof m ? m(e) : null != m && (m.current = e));
+                    ((f.current = e), "function" == typeof m ? m(e) : null != m && (m.current = e));
                 },
                 children: (0, l.jsxs)("div", {
                     className: eW.FG,
@@ -252,7 +252,7 @@ let eG = function (e) {
                                 }),
                             ],
                         }),
-                        c,
+                        u,
                     ],
                 }),
             }),
@@ -268,9 +268,9 @@ var eK = n(749401),
 let eZ = new (eY())({ max: 50 });
 var e0 = n(49491),
     e1 = n(454908),
-    e4 = n(646514),
-    e5 = n(169099),
-    e2 = n(650809),
+    e2 = n(646514),
+    e4 = n(169099),
+    e5 = n(650809),
     e8 = n(48507),
     e6 = n(111159),
     e7 = n(717421),
@@ -286,8 +286,8 @@ var te = n(535185),
     ti = n(915850);
 let ta = "data-scroll-target",
     to = `[${ta}]`,
-    tc = { anchors: [], windowSizes: [] },
-    tu = '[role="button"]:not([tabindex="-1"]):not([aria-disabled="true"])',
+    tu = { anchors: [], windowSizes: [] },
+    tc = '[role="button"]:not([tabindex="-1"]):not([aria-disabled="true"])',
     td = { overflowX: "hidden" };
 function tm(e, t, n) {
     let s = t.length - 1,
@@ -307,14 +307,14 @@ let th = r.memo(function (e) {
             itemSelector: s = to,
             maskWidth: i = 24,
             overflowAmount: o = 0,
-            maskMarginMultiplier: c = 1,
-            disableUserScroll: u = !1,
+            maskMarginMultiplier: u = 1,
+            disableUserScroll: c = !1,
             groupedArrows: d = !1,
             scrollerRef: h,
             controlRef: E,
             onScrollStart: g,
-            onScrollEnd: x,
-            singleStep: f = !1,
+            onScrollEnd: f,
+            singleStep: x = !1,
             autoCycle: v = !1,
         } = e,
         j = r.useRef(null),
@@ -350,39 +350,39 @@ let th = r.memo(function (e) {
                     } = e,
                     a = t.current?.getScrollerNode(),
                     o = n.current;
-                if (null == a || null == o || a.scrollWidth <= a.clientWidth) return tc;
-                let c = Array.from(a.querySelectorAll(s));
-                if (0 === c.length) return tc;
-                let u = a.clientWidth - 2 * r * l;
+                if (null == a || null == o || a.scrollWidth <= a.clientWidth) return tu;
+                let u = Array.from(a.querySelectorAll(s));
+                if (0 === u.length) return tu;
+                let c = a.clientWidth - 2 * r * l;
                 function d(e) {
                     return e.offsetLeft + e.offsetWidth;
                 }
                 let m = i ? [] : [0],
                     h = [],
                     E = 0;
-                for (let e = 0; e < c.length; e++) {
+                for (let e = 0; e < u.length; e++) {
                     E < e && (E = e);
-                    let t = c[e].offsetLeft;
-                    for (; E + 1 < c.length && d(c[E + 1]) - t <= u;) E++;
+                    let t = u[e].offsetLeft;
+                    for (; E + 1 < u.length && d(u[E + 1]) - t <= c;) E++;
                     let n = E - e + 1;
                     if ((h.push(n), i)) {
-                        m.push((0, tr.Rg)(a, c[e], o));
+                        m.push((0, tr.Rg)(a, u[e], o));
                         continue;
                     }
-                    if (E === c.length - 1) break;
-                    e > 0 && m.push((t + d(c[E])) / 2);
+                    if (E === u.length - 1) break;
+                    e > 0 && m.push((t + d(u[E])) / 2);
                 }
-                return h.length < 2 ? tc : (i || m.push(a.scrollWidth), { anchors: m, windowSizes: h });
+                return h.length < 2 ? tu : (i || m.push(a.scrollWidth), { anchors: m, windowSizes: h });
             })({
                 scrollerRef: j,
                 containerRef: N,
                 itemSelector: s,
                 maskWidth: i,
-                maskMarginMultiplier: c,
-                singleStep: f,
+                maskMarginMultiplier: u,
+                singleStep: x,
             });
             (y(t), Q((t) => (t.length === e.length && t.every((t, n) => t === e[n]) ? t : e)));
-        }, [i, s, c, f, Q]),
+        }, [i, s, u, x, Q]),
         D = r.useCallback(() => {
             if (null == N.current || N.current?.clientWidth === 0) return R(!0);
             R(N.current?.clientWidth >= 1260);
@@ -392,12 +392,12 @@ let th = r.memo(function (e) {
                 let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 1,
                     s = j.current?.getScrollerNode();
                 if (null == s || H.length < 2 || (null != g && !g(e * n))) return !1;
-                let { currentIndex: l, scrollLefts: r } = tm(s, H, f),
-                    i = f ? n : (M[l] ?? 1),
+                let { currentIndex: l, scrollLefts: r } = tm(s, H, x),
+                    i = x ? n : (M[l] ?? 1),
                     a = Math.max(0, Math.min(H.length - 1, l + e * i));
                 return ((S.current = t), s.scrollTo({ left: r[a], behavior: L }), !0);
             },
-            [L, H, M, f, g],
+            [L, H, M, x, g],
         ),
         P = (function (e) {
             let { isEnabled: t, advance: n } = e,
@@ -465,21 +465,21 @@ let th = r.memo(function (e) {
         V = r.useCallback(() => {
             let e = j.current?.getScrollerNode();
             if (null == e) return;
-            let { currentIndex: t } = tm(e, H, f),
+            let { currentIndex: t } = tm(e, H, x),
                 n = S.current ?? ee.pk.MANUAL;
             S.current = null;
             let s = p.current;
             p.current = e.scrollLeft;
             let l = e.scrollLeft > s ? ee.VU.RIGHT : ee.VU.LEFT,
                 r = M[t] ?? 1;
-            x?.({
+            f?.({
                 scrollingType: n,
                 scrollWindowStartIndex: t,
                 scrollWindowEndIndex: t + r - 1,
                 scrollWindowSize: r,
                 scrollingDirection: l,
             });
-        }, [x, H, M, f]),
+        }, [f, H, M, x]),
         G = r.useCallback(
             (e) => {
                 let t = "ArrowLeft" === e.key ? -1 : +("ArrowRight" === e.key);
@@ -491,7 +491,7 @@ let th = r.memo(function (e) {
                     r = e.target.closest(s),
                     i = null == r ? -1 : l.indexOf(r),
                     a = l[i + t],
-                    o = null == a ? null : a.matches(tu) ? a : a.querySelector(tu);
+                    o = null == a ? null : a.matches(tc) ? a : a.querySelector(tc);
                 null != o && (o.focus({ preventScroll: !0 }), e.repeat && B(a, "instant"));
             },
             [s, B],
@@ -574,13 +574,13 @@ let th = r.memo(function (e) {
                     onScrollEnd: V,
                     onFocusCapture: W,
                     onKeyDown: G,
-                    style: u ? td : void 0,
-                    className: a()({ [ti.x2]: K, [ti.$o]: f }, ti.XG),
+                    style: c ? td : void 0,
+                    className: a()({ [ti.x2]: K, [ti.$o]: x }, ti.XG),
                     children: (0, l.jsxs)(tl.X.Provider, {
                         value: j,
                         children: [
                             t,
-                            !f &&
+                            !x &&
                                 H.map((e, t) =>
                                     (0, l.jsx)(
                                         "div",
@@ -595,28 +595,28 @@ let th = r.memo(function (e) {
         ],
     });
 });
-var tE = n(440703),
-    tg = n(731355),
-    tx = n(621466),
+var tE = n(731355),
+    tg = n(621466),
     tf = n(805251),
-    tv = n(406810),
-    tj = n(628284),
-    t_ = n(65154),
-    tC = n(687966),
-    tS = n(155718),
-    tp = n(496431),
-    tN = n(640708),
-    tO = n(287809),
-    tT = n(5377),
-    tb = n(927813),
-    tA = n(541830),
-    tI = n(971649),
-    tR = n(651892),
-    tH = n(417404),
-    tQ = n(814793),
-    tM = n(453384),
-    ty = n(639701),
-    tL = n(398025),
+    tx = n(406810),
+    tv = n(628284),
+    tj = n(65154),
+    t_ = n(687966),
+    tC = n(155718),
+    tS = n(496431),
+    tp = n(640708),
+    tN = n(287809),
+    tO = n(5377),
+    tT = n(927813),
+    tb = n(541830),
+    tA = n(971649),
+    tI = n(651892),
+    tR = n(417404),
+    tH = n(814793),
+    tQ = n(453384),
+    tM = n(639701),
+    ty = n(398025),
+    tL = n(440703),
     tU = n(221596),
     tF = n(818348),
     tD = n(499621);
@@ -633,7 +633,7 @@ function tk(e) {
 function tP(e) {
     let { hero: t, contentPosition: n, impressionRef: s } = e,
         i = r.useRef(null),
-        { isHovering: o, hoverProps: c } = tk(
+        { isHovering: o, hoverProps: u } = tk(
             r.useCallback(
                 (e) => {
                     (0, ew.Qg)({
@@ -653,9 +653,9 @@ function tP(e) {
         );
     r.useEffect(() => {
         let e = i.current;
-        (0, tx.vq)(e, HTMLVideoElement) && (o ? ((e.currentTime = 0), e.play().catch(tF.tE)) : e.pause());
+        (0, tg.vq)(e, HTMLVideoElement) && (o ? ((e.currentTime = 0), e.play().catch(tF.tE)) : e.pause());
     }, [o]);
-    let { hoverSpring: u } = (0, e7.z)({ hoverSpring: +!!o, config: K.config.gentle }),
+    let { hoverSpring: c } = (0, e7.z)({ hoverSpring: +!!o, config: K.config.gentle }),
         m = r.useCallback(() => {
             (0, eL._Q)(
                 { adContentId: t.id, adCreativeType: d.p.QUEST_HOME_HERO, cta: t.cta },
@@ -674,7 +674,7 @@ function tP(e) {
         onClick: m,
         "aria-label": t.cta.buttonLabel,
         [ta]: !0,
-        ...c,
+        ...u,
         children: [
             (0, l.jsx)("div", {
                 className: tD.Ve,
@@ -701,8 +701,8 @@ function tP(e) {
             }),
             (0, l.jsx)(K.animated.div, {
                 className: tD.hn,
-                style: { transform: u.to([0, 1], [100, 0]).to((e) => `translateY(${e}%)`) },
-                children: (0, l.jsx)(x.$, {
+                style: { transform: c.to([0, 1], [100, 0]).to((e) => `translateY(${e}%)`) },
+                children: (0, l.jsx)(f.$, {
                     fullWidth: !0,
                     onClick: (e) => {
                         (e.stopPropagation(), m());
@@ -715,8 +715,8 @@ function tP(e) {
 }
 function tq(e) {
     let { hero: t, game: n, contentPosition: s, shelfImage: i, impressionRef: o } = e,
-        c = r.useRef(null),
-        { isHovering: u, hoverProps: m } = tk(
+        u = r.useRef(null),
+        { isHovering: c, hoverProps: m } = tk(
             r.useCallback(
                 (e) => {
                     (0, ew.Qg)({
@@ -735,9 +735,9 @@ function tq(e) {
             ),
         );
     r.useEffect(() => {
-        let e = c.current;
-        (0, tx.vq)(e, HTMLVideoElement) && (u ? ((e.currentTime = 0), e.play().catch(tF.tE)) : e.pause());
-    }, [u]);
+        let e = u.current;
+        (0, tg.vq)(e, HTMLVideoElement) && (c ? ((e.currentTime = 0), e.play().catch(tF.tE)) : e.pause());
+    }, [c]);
     let h = r.useCallback(() => {
             (0, eL._Q)(
                 { adContentId: t.id, adCreativeType: d.p.QUEST_HOME_HERO, cta: t.cta },
@@ -750,34 +750,49 @@ function tq(e) {
                 },
             );
         }, [t.cta, t.id, s, o]),
-        E = r.useRef(null),
-        [g, f] = r.useState({ top: !1, bottom: !1 }),
-        v = r.useCallback(() => {
-            let e = E.current;
-            if (null == e) return;
-            let t = e.getDistanceFromTop() > 4,
-                n = e.getDistanceFromBottom() > 4;
-            f((e) => (e.top === t && e.bottom === n ? e : { top: t, bottom: n }));
-        }, []);
-    r.useLayoutEffect(() => {
-        v();
-    }, [v]);
-    let { topFade: j, bottomFade: _ } = (0, e7.z)({
-            topFade: +!!g.top,
-            bottomFade: +!!g.bottom,
-            config: { ...K.config.gentle, duration: 100 },
-        }),
-        C = r.useMemo(() => {
+        {
+            scrollerRef: E,
+            updateFadeEdges: g,
+            maskImage: x,
+        } = (function () {
+            let e = r.useRef(null),
+                [t, n] = r.useState({ top: !1, bottom: !1 }),
+                s = r.useCallback(() => {
+                    let t = e.current;
+                    if (null == t) return;
+                    let s = t.getDistanceFromTop() > 4,
+                        l = t.getDistanceFromBottom() > 4;
+                    n((e) => (e.top === s && e.bottom === l ? e : { top: s, bottom: l }));
+                }, []);
+            r.useLayoutEffect(() => {
+                s();
+            }, [s, void 0]);
+            let { topFade: l, bottomFade: i } = (0, e7.z)({
+                topFade: +!!t.top,
+                bottomFade: +!!t.bottom,
+                config: { ...K.config.gentle, duration: 100 },
+            });
+            return {
+                scrollerRef: e,
+                updateFadeEdges: s,
+                maskImage: (0, K.to)(
+                    [l, i],
+                    (e, t) =>
+                        `linear-gradient(to bottom, rgba(0,0,0,${1 - e}), #000 48px, #000 calc(100% - 48px), rgba(0,0,0,${1 - t}))`,
+                ),
+            };
+        })(),
+        v = r.useMemo(() => {
             let e = null != n.firstReleaseDate ? new Date(n.firstReleaseDate).getFullYear() : 0 / 0,
                 t = isNaN(e) ? null : e,
                 s = n.genres.at(0);
             return [
                 t,
-                null != s ? (0, tA.du)(s) : null,
-                n.getCompanyByRole(tS.wk.DEVELOPER).at(0)?.name ?? null,
+                null != s ? (0, tb.du)(s) : null,
+                n.getCompanyByRole(tC.wk.DEVELOPER).at(0)?.name ?? null,
             ].filter((e) => null != e);
         }, [n]),
-        S = r.useMemo(() => C.length > 0, [C]);
+        j = r.useMemo(() => v.length > 0, [v]);
     return (0, l.jsxs)(eb.D, {
         tag: "div",
         className: a()(tD.FW, tD.n7),
@@ -790,7 +805,7 @@ function tq(e) {
                 className: tD.fQ,
                 children: (0, l.jsx)(eU.N, {
                     showVideo: !0,
-                    assetRef: c,
+                    assetRef: u,
                     imageAsset:
                         null != i
                             ? {
@@ -820,10 +835,10 @@ function tq(e) {
                                 color: "text-strong",
                                 children: n.name,
                             }),
-                            S &&
+                            j &&
                                 (0, l.jsx)("p", {
                                     className: tD.c9,
-                                    children: C.map((e, t) =>
+                                    children: v.map((e, t) =>
                                         (0, l.jsxs)(
                                             r.Fragment,
                                             {
@@ -834,7 +849,7 @@ function tq(e) {
                                                         tag: "span",
                                                         children: e,
                                                     }),
-                                                    t < C.length - 1 && (0, l.jsx)(tN.A, { width: 3, height: 3 }),
+                                                    t < v.length - 1 && (0, l.jsx)(tp.A, { width: 3, height: 3 }),
                                                 ],
                                             },
                                             t,
@@ -845,19 +860,13 @@ function tq(e) {
                     }),
                     (0, l.jsx)(K.animated.div, {
                         className: tD.hX,
-                        style: {
-                            maskImage: (0, K.to)(
-                                [j, _],
-                                (e, t) =>
-                                    `linear-gradient(to bottom, rgba(0,0,0,${1 - e}), #000 48px, #000 calc(100% - 48px), rgba(0,0,0,${1 - t}))`,
-                            ),
-                        },
+                        style: { maskImage: x },
                         children: (0, l.jsx)(e3.vN, {
                             children: (0, l.jsx)(e9.Ch, {
                                 ref: E,
-                                className: tD.hw,
-                                onScroll: v,
-                                fade: !u,
+                                className: a()(tD.hw, tD.d1),
+                                onScroll: g,
+                                fade: !c,
                                 children: (0, l.jsx)(J.E, {
                                     variant: "body-md/normal",
                                     color: "text-muted",
@@ -867,7 +876,7 @@ function tq(e) {
                             }),
                         }),
                     }),
-                    (0, l.jsx)(x.$, {
+                    (0, l.jsx)(f.$, {
                         fullWidth: !0,
                         variant: "secondary",
                         onClick: (e) => {
@@ -882,38 +891,40 @@ function tq(e) {
 }
 function tw(e) {
     let { heroId: t, quest: n, onQuestCtaClick: s, contentPosition: i, className: o } = e,
-        c = r.useMemo(() => new Date(n.config.expiresAt), [n.config.expiresAt]),
-        { days: u, hours: h, minutes: E, seconds: g } = (0, tp.A)(c, tb.A.Millis.MINUTE),
-        f = r.useMemo(
+        u = r.useMemo(() => new Date(n.config.expiresAt), [n.config.expiresAt]),
+        { days: c, hours: h, minutes: E, seconds: g } = (0, tS.A)(u, tT.A.Millis.MINUTE),
+        x = r.useMemo(
             () =>
-                (0, tT.uN)(
-                    { days: u, hours: h, minutes: E, seconds: g },
+                (0, tO.uN)(
+                    { days: c, hours: h, minutes: E, seconds: g },
                     { days: ei.t["Ux/De1"], hours: ei.t.Lzd5Ie, minutes: ei.t.odmpbP },
                 ),
-            [u, h, E, g],
+            [c, h, E, g],
         ),
-        j = (0, m.bG)([tO.default], () => tO.default.getCurrentUser()),
-        _ = r.useMemo(() => (0, tH.mq)(n.config, j), [n.config, j]),
-        C = r.useMemo(
-            () =>
-                (function (e, t) {
-                    switch ((0, tR.xv)(e).type) {
-                        case tE.l.IN_GAME:
+        j = (0, m.bG)([tN.default], () => tN.default.getCurrentUser()),
+        _ = r.useMemo(() => (0, tR.mq)(n.config, j), [n.config, j]),
+        C = r.useMemo(() => {
+            var e;
+            return (
+                (e = n.config),
+                (function (e) {
+                    switch (e.type) {
+                        case tL.l.IN_GAME:
                             return ei.intl.string(ei.t["O/J2kr"]);
-                        case tE.l.COLLECTIBLE:
+                        case tL.l.COLLECTIBLE:
                             return ei.intl.string(ei.t.Jg17Ut);
-                        case tE.l.VIRTUAL_CURRENCY:
+                        case tL.l.VIRTUAL_CURRENCY:
                             return ei.intl.string(ei.t.ElYQFS);
                         default:
-                            return (0, tH.mq)(e, t);
+                            return null;
                     }
-                })(n.config, j),
-            [n.config, j],
-        ),
+                })((0, tI.xv)(e)) ?? (0, tR.mq)(e, j)
+            );
+        }, [n.config, j]),
         { completedRatio: S, completedRatioDisplay: p } = (0, eO.O9)(n),
-        N = r.useMemo(() => (0, tH.wo)(n.config, j), [n.config, j]),
+        N = r.useMemo(() => (0, tR.wo)(n.config, j), [n.config, j]),
         O = (0, ey.WS)(),
-        T = (0, tI.wW)(),
+        T = (0, tA.wW)(),
         { isHovering: b, hoverProps: A } = tk(
             r.useCallback(
                 (e) => {
@@ -963,19 +974,19 @@ function tw(e) {
                 children: [
                     (0, l.jsx)(tf.E, { type: { text: C } }),
                     (0, l.jsx)(K.animated.div, {
-                        style: { opacity: (0, tL.a)(I.to([0, 1], [1, 0])) },
-                        children: (0, l.jsx)(tf.E, { type: { text: f }, icon: tv.ClockIcon }),
+                        style: { opacity: (0, ty.a)(I.to([0, 1], [1, 0])) },
+                        children: (0, l.jsx)(tf.E, { type: { text: x }, icon: tx.ClockIcon }),
                     }),
                 ],
             }),
             (0, l.jsx)(K.animated.div, {
                 className: tD.Tr,
                 style: { transform: I.to([0, 1], [1, 1.1]).to((e) => `scale(${e})`) },
-                children: (0, l.jsx)(tM.A, {
+                children: (0, l.jsx)(tQ.A, {
                     percentComplete: S,
                     overlayText: b && null != N ? `${N}` : void 0,
                     size: 120,
-                    children: (0, l.jsx)(ty.A, {
+                    children: (0, l.jsx)(tM.A, {
                         quest: n,
                         location: tU.rE.QUEST_HOME_HERO_SHELF_DESKTOP,
                         questContent: Z.uF.QUEST_HOME_HERO_SHELF,
@@ -988,7 +999,7 @@ function tw(e) {
             (0, l.jsx)(K.animated.div, {
                 className: tD.tw,
                 style: {
-                    opacity: (0, tL.a)(I.to([0, 1], [1, 0])),
+                    opacity: (0, ty.a)(I.to([0, 1], [1, 0])),
                     transform: I.to([0, 1], [1, 0.9]).to((e) => `scale(${e})`),
                     transformOrigin: "bottom left",
                 },
@@ -1012,9 +1023,9 @@ function tw(e) {
                                     fullWidth: !1,
                                     className: tD.tv,
                                     children: [
-                                        (0, l.jsx)(tj.CircleCheckIcon, {
+                                        (0, l.jsx)(tv.CircleCheckIcon, {
                                             size: "xs",
-                                            color: e4.A.colors.ICON_MUTED.css,
+                                            color: e2.A.colors.ICON_MUTED.css,
                                             className: tD.K3,
                                         }),
                                         (0, l.jsx)(J.E, {
@@ -1031,14 +1042,14 @@ function tw(e) {
                                     fullWidth: !1,
                                     className: tD.qB,
                                     children: [
-                                        (0, tQ.pv)(n.config) === tg.Z.VIDEO
-                                            ? (0, l.jsx)(t_.CirclePlayIcon, {
+                                        (0, tH.pv)(n.config) === tE.Z.VIDEO
+                                            ? (0, l.jsx)(tj.CirclePlayIcon, {
                                                   size: "xs",
-                                                  color: e4.A.colors.ICON_MUTED.css,
+                                                  color: e2.A.colors.ICON_MUTED.css,
                                               })
-                                            : (0, l.jsx)(tC.GameControllerIcon, {
+                                            : (0, l.jsx)(t_.GameControllerIcon, {
                                                   size: "xs",
-                                                  color: e4.A.colors.ICON_MUTED.css,
+                                                  color: e2.A.colors.ICON_MUTED.css,
                                               }),
                                         (0, l.jsx)(J.E, {
                                             variant: "body-sm/normal",
@@ -1055,7 +1066,7 @@ function tw(e) {
             (0, l.jsx)(K.animated.div, {
                 className: tD.um,
                 style: { transform: I.to([0, 1], [100, 0]).to((e) => `translateY(${e}%)`) },
-                children: (0, l.jsx)(x.$, {
+                children: (0, l.jsx)(f.$, {
                     fullWidth: !0,
                     onClick: (e) => {
                         (e.stopPropagation(), R());
@@ -1070,7 +1081,7 @@ var tB = n(211824),
     tW = n(164900),
     tV = n(161005);
 let tG = [
-    { key: "client-theme", icon: e2.PaintPaletteIcon, label: er.default.TTUKuI },
+    { key: "client-theme", icon: e5.PaintPaletteIcon, label: er.default.TTUKuI },
     { key: "display-name-style", icon: e8.LettersIcon, label: ei.t.NEzEws },
     { key: "app-icon", icon: e6.ClydeIcon, label: ei.t.RPh2ou },
 ];
@@ -1095,10 +1106,10 @@ function tz(e) {
                 [t.id, n],
             ),
         ),
-        c = r.useRef(null),
-        [u, m] = r.useState({ top: !1, bottom: !1 }),
+        u = r.useRef(null),
+        [c, m] = r.useState({ top: !1, bottom: !1 }),
         h = r.useCallback(() => {
-            let e = c.current;
+            let e = u.current;
             if (null == e) return;
             let t = e.getDistanceFromTop() > 4,
                 n = e.getDistanceFromBottom() > 4;
@@ -1108,11 +1119,11 @@ function tz(e) {
         h();
     }, [h]);
     let { topFade: E, bottomFade: g } = (0, e7.z)({
-            topFade: +!!u.top,
-            bottomFade: +!!u.bottom,
+            topFade: +!!c.top,
+            bottomFade: +!!c.bottom,
             config: { ...K.config.gentle, duration: 100 },
         }),
-        f = r.useCallback(() => {
+        x = r.useCallback(() => {
             ((0, eI.r)({
                 type: eR.F.CLICK_INTERNAL,
                 adCreativeType: d.p.QUEST_HOME_HERO,
@@ -1134,7 +1145,7 @@ function tz(e) {
                 className: tW.$_,
                 children: [
                     (0, l.jsx)("div", { className: tW.qx }),
-                    (0, l.jsx)(e5.r, { alt: "", ariaHidden: !0, width: 244, className: tW.yr }),
+                    (0, l.jsx)(e4.r, { alt: "", ariaHidden: !0, width: 244, className: tW.yr }),
                 ],
             }),
             (0, l.jsxs)("div", {
@@ -1151,7 +1162,7 @@ function tz(e) {
                         },
                         children: (0, l.jsx)(e3.vN, {
                             children: (0, l.jsx)(e9.zC, {
-                                ref: c,
+                                ref: u,
                                 className: tW.zH,
                                 onScroll: h,
                                 children: (0, l.jsxs)(v.B, {
@@ -1188,7 +1199,7 @@ function tz(e) {
                                                         children: [
                                                             (0, l.jsx)(n, {
                                                                 size: "refresh_sm",
-                                                                color: e4.A.colors.ICON_DEFAULT.css,
+                                                                color: e2.A.colors.ICON_DEFAULT.css,
                                                             }),
                                                             (0, l.jsx)(J.E, {
                                                                 variant: "body-sm/medium",
@@ -1207,11 +1218,11 @@ function tz(e) {
                         }),
                     }),
                     (0, l.jsx)("div", {
-                        children: (0, l.jsx)(x.$, {
+                        children: (0, l.jsx)(f.$, {
                             variant: "primary",
                             fullWidth: !0,
                             text: ei.intl.string(er.default["KX1/jp"]),
-                            onClick: f,
+                            onClick: x,
                         }),
                     }),
                 ],
@@ -1243,15 +1254,15 @@ function t1(e, t, n) {
         if (t) return { opacity: (0, K.to)([n.to({ range: [0, 0.25, 0.75, 1], output: [1, 0.4, 0.4, 1] })], (e) => e) };
     }
 }
-var t4 = n(531525),
-    t5 = n(726356);
-function t2(e) {
+var t2 = n(531525),
+    t4 = n(726356);
+function t5(e) {
     let { hero: t, shelfQuests: n, isBannerLoading: s, onQuestCtaClick: i } = e,
         o = (0, t$.C)(),
-        { enabled: c } = tZ.useConfig({ location: tU.rE.QUEST_HOME_DESKTOP }),
-        u = (0, D.kV)(t),
+        { enabled: u } = tZ.useConfig({ location: tU.rE.QUEST_HOME_DESKTOP }),
+        c = (0, D.kV)(t),
         m = V(),
-        h = c && !u,
+        h = u && !c,
         E = (function (e) {
             let [t, n] = r.useState(null),
                 s = r.useContext(tl.X),
@@ -1281,7 +1292,7 @@ function t2(e) {
                 }, [e, t, s, l]),
                 n
             );
-        })(u),
+        })(c),
         g = r.useMemo(
             () =>
                 h
@@ -1292,9 +1303,9 @@ function t2(e) {
                     : null,
             [n, h],
         ),
-        { isLoading: x, data: f, error: j } = (0, e1.I)(g),
-        _ = (0, e0.A)(f),
-        C = h && null != f && !_;
+        { isLoading: f, data: x, error: j } = (0, e1.I)(g),
+        _ = (0, e0.A)(x),
+        C = h && null != x && !_;
     r.useEffect(() => {
         h &&
             null != g &&
@@ -1308,8 +1319,8 @@ function t2(e) {
             tX.A.captureException(j, { tags: { source: tU.rE.QUEST_HOME_HERO_SHELF_DESKTOP } }));
     }, [h, j, t.id, g]);
     let S = r.useMemo(
-            () => (C ? (null != t.shelfImage ? t.shelfImage : (f?.getCoverURL(512) ?? null)) : null),
-            [C, t, f],
+            () => (C ? (null != t.shelfImage ? t.shelfImage : (x?.getCoverURL(512) ?? null)) : null),
+            [C, t, x],
         ),
         p = (function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 2,
@@ -1373,23 +1384,23 @@ function t2(e) {
                     "--custom-hero-shelf-scrim-gradient-end": N[1],
                 };
         }, [N]);
-    return s || x
-        ? (0, l.jsx)(t8, { numShelfCards: n.length + 1, hasWideLeadingTile: c || u })
+    return s || f
+        ? (0, l.jsx)(t8, { numShelfCards: n.length + 1, hasWideLeadingTile: u || c })
         : (0, l.jsx)("div", {
               ref: E,
               children: (0, l.jsx)(th, {
-                  className: a()(t5.vo, { [tV.vo]: u }),
+                  className: a()(t4.vo, { [tV.vo]: c }),
                   overflowAmount: 25,
                   maskWidth: (0, tr.Qm)(o),
                   maskMarginMultiplier: 0.75,
                   children: (0, l.jsxs)(v.B, {
-                      className: t5.I2,
+                      className: t4.I2,
                       direction: "horizontal",
                       fullWidth: !1,
                       gap: 20,
                       style: O,
                       children: [
-                          u &&
+                          c &&
                               (0, l.jsx)(eF.Z, {
                                   adContentId: t.id,
                                   adCreativeType: d.p.QUEST_HOME_HERO,
@@ -1404,8 +1415,8 @@ function t2(e) {
                                           children: (0, l.jsx)(tz, { hero: t, contentPosition: 0, impressionRef: n }),
                                       }),
                               }),
-                          !c &&
-                              !u &&
+                          !u &&
+                              !c &&
                               (0, l.jsx)(eF.Z, {
                                   adContentId: t.id,
                                   adCreativeType: d.p.QUEST_HOME_HERO,
@@ -1434,7 +1445,7 @@ function t2(e) {
                                           },
                                           children: (0, l.jsx)(tq, {
                                               hero: t,
-                                              game: f,
+                                              game: x,
                                               shelfImage: S,
                                               contentPosition: 0,
                                               impressionRef: n,
@@ -1461,7 +1472,7 @@ function t2(e) {
                                                   quest: e,
                                                   onQuestCtaClick: i,
                                                   contentPosition: n + 1,
-                                                  className: u ? a()(tV.Tp, { [tV.D7]: !m }) : void 0,
+                                                  className: c ? a()(tV.Tp, { [tV.D7]: !m }) : void 0,
                                               }),
                                           }),
                                   },
@@ -1478,18 +1489,18 @@ function t8(e) {
         s = (0, t$.C)(),
         r = n ? Math.max(t, 3) : Math.max(t, 4);
     return (0, l.jsx)(th, {
-        className: t5.vo,
+        className: t4.vo,
         overflowAmount: 25,
         maskWidth: (0, tr.Qm)(s),
         maskMarginMultiplier: 0.75,
         children: (0, l.jsx)(v.B, {
-            className: t5.I2,
+            className: t4.I2,
             direction: "horizontal",
             fullWidth: !1,
             gap: 20,
             "aria-hidden": !0,
             children: Array.from({ length: r }).map((e, t) =>
-                (0, l.jsx)("div", { className: a()(t4.m, t5.W_, { [t5.E8]: n && 0 === t }) }, t),
+                (0, l.jsx)("div", { className: a()(t2.m, t4.W_, { [t4.E8]: n && 0 === t }) }, t),
             ),
         }),
     });
@@ -1500,25 +1511,25 @@ var t6 = n(366010),
 function t9(e) {
     let { endsAt: t } = e,
         n = r.useMemo(() => new Date(t), [t]),
-        { days: s, hours: i } = (0, tp.A)(n, tb.A.Millis.MINUTE),
+        { days: s, hours: i } = (0, tS.A)(n, tT.A.Millis.MINUTE),
         a =
             s > 0
                 ? ei.intl.formatToPlainString(ei.t["TuX+HW"], { days: s })
                 : ei.intl.formatToPlainString(ei.t.jvorWm, { hours: Math.max(i, 1) });
-    return (0, l.jsx)(tf.E, { type: { text: a }, icon: tv.ClockIcon, variant: "expressive" });
+    return (0, l.jsx)(tf.E, { type: { text: a }, icon: tx.ClockIcon, variant: "expressive" });
 }
 function ne(e) {
     let { hero: t, series: n, isBannerLoading: s, onQuestCtaClick: i } = e,
         o = (0, t$.C)(),
-        c = (0, t7.Ay)(),
-        u = c === eB.NJ8.DARK || c === eB.NJ8.ASH,
+        u = (0, t7.Ay)(),
+        c = u === eB.NJ8.DARK || u === eB.NJ8.ASH,
         m = (function (e) {
             switch (e) {
-                case tE.l.REWARD_CODE:
+                case tL.l.REWARD_CODE:
                     return ei.intl.string(ei.t.UvvTv6);
-                case tE.l.COLLECTIBLE:
+                case tL.l.COLLECTIBLE:
                     return ei.intl.string(ei.t.nWBLJi);
-                case tE.l.VIRTUAL_CURRENCY:
+                case tL.l.VIRTUAL_CURRENCY:
                     return ei.intl.string(ei.t["br9VB+"]);
                 default:
                     return null;
@@ -1527,7 +1538,7 @@ function ne(e) {
         h = n.rewardQuest.config,
         E = h.cosponsorMetadata?.name ?? h.messages.gamePublisher,
         g = r.useRef(null),
-        x = r.useCallback(() => {
+        f = r.useCallback(() => {
             (0, eL._Q)(
                 { adContentId: t.id, adCreativeType: d.p.QUEST_HOME_HERO, cta: t.cta },
                 {
@@ -1541,7 +1552,7 @@ function ne(e) {
     return s
         ? (0, l.jsx)(t8, { numShelfCards: n.quests.length + 1, hasWideLeadingTile: !1 })
         : (0, l.jsxs)("div", {
-              className: a()(t3.kL, { [t3.iY]: (0, t6.q)(c), [t3.gi]: u }),
+              className: a()(t3.kL, { [t3.iY]: (0, t6.q)(u), [t3.gi]: c }),
               children: [
                   (0, l.jsxs)("div", {
                       className: t3.wx,
@@ -1550,7 +1561,7 @@ function ne(e) {
                               (0, l.jsx)(eb.D, {
                                   className: t3.V8,
                                   "aria-label": t.cta.buttonLabel,
-                                  onClick: x,
+                                  onClick: f,
                                   children: (0, l.jsx)(eT._M, {
                                       id: "QuestHomeSeriesShelf_sponsorImage",
                                       children: (e) =>
@@ -1584,7 +1595,7 @@ function ne(e) {
                       maskWidth: (0, tr.Qm)(o),
                       maskMarginMultiplier: 0.75,
                       children: (0, l.jsxs)(v.B, {
-                          className: t5.I2,
+                          className: t4.I2,
                           direction: "horizontal",
                           fullWidth: !1,
                           gap: 20,
@@ -1733,14 +1744,14 @@ function ni(e) {
     let { hero: t, onQuestCtaClick: n, isBannerLoading: s } = e,
         i = (0, m.bG)([eH.A], () => eH.A.quests),
         o = (0, m.bG)([eH.A], () => eH.A.lastFetchedCurrentQuests > 0),
-        { shelfQuests: c, isShelfEnabled: u } = (0, eO.t9)(t),
+        { shelfQuests: u, isShelfEnabled: c } = (0, eO.t9)(t),
         h = (0, eO.L0)(t),
         { dismissQuestHomeHeroContent: E } = (0, ez.I)();
     r.useEffect(() => {
         E();
     }, [E]);
-    let f = r.useMemo(() => t.questIds?.filter((e) => i.has(e)) ?? [], [i, t.questIds]),
-        j = f[0],
+    let x = r.useMemo(() => t.questIds?.filter((e) => i.has(e)) ?? [], [i, t.questIds]),
+        j = x[0],
         { enabled: _ } = eQ.Ay.useConfig({ location: tU.rE.QUEST_HOME_HERO });
     return (0, l.jsxs)(l.Fragment, {
         children: [
@@ -1753,7 +1764,7 @@ function ni(e) {
                     (0, l.jsxs)("div", {
                         className: nt.vN,
                         children: [
-                            (0, l.jsx)(nr, { hero: t, hasFetchedQuests: o, hasNoAccessibleQuests: 0 === f.length }),
+                            (0, l.jsx)(nr, { hero: t, hasFetchedQuests: o, hasNoAccessibleQuests: 0 === x.length }),
                             (0, l.jsx)(eG, {
                                 ref: (t) => {
                                     e.current = s ? null : t;
@@ -1806,7 +1817,7 @@ function ni(e) {
                                     }),
                                 buttons: (0, l.jsxs)(g.e, {
                                     children: [
-                                        (0, l.jsx)(x.$, {
+                                        (0, l.jsx)(f.$, {
                                             onClick: () => {
                                                 (0, eL._Q)(
                                                     {
@@ -1826,10 +1837,10 @@ function ni(e) {
                                             text: t.cta.buttonLabel,
                                             variant: "overlay-primary",
                                         }),
-                                        !u &&
+                                        !c &&
                                             null == h &&
                                             null != j &&
-                                            (0, l.jsx)(x.$, {
+                                            (0, l.jsx)(f.$, {
                                                 onClick: () => {
                                                     (n(j),
                                                         (0, eI.r)({
@@ -1858,7 +1869,7 @@ function ni(e) {
             }),
             null != h
                 ? (0, l.jsx)(ne, { hero: t, series: h, isBannerLoading: s, onQuestCtaClick: n })
-                : u && (0, l.jsx)(t2, { hero: t, isBannerLoading: s, shelfQuests: c, onQuestCtaClick: n }),
+                : c && (0, l.jsx)(t5, { hero: t, isBannerLoading: s, shelfQuests: u, onQuestCtaClick: n }),
         ],
     });
 }
@@ -1866,15 +1877,15 @@ function na() {
     return (0, l.jsx)("div", { className: a()(eW.iE, eW.FG, eW.B3), children: (0, l.jsx)(eA.y, {}) });
 }
 var no = n(73153),
-    nc = n(797553);
+    nu = n(797553);
 n(667532);
-var nu = n(890497),
+var nc = n(890497),
     nd = n(663417),
     nm = n(265872),
     nh = n(624479),
     nE = n(416052),
     ng = n(417098);
-function nx(e) {
+function nf(e) {
     let { error: t } = e,
         n = t.getAnyErrorMessage();
     return (0, l.jsx)(ng.$T, {
@@ -1882,7 +1893,7 @@ function nx(e) {
         children: (0, l.jsx)("div", { children: null != n ? n : ei.intl.string(ei.t.ZErSg5) }),
     });
 }
-var nf = n(602853),
+var nx = n(602853),
     nv = n(817281),
     nj = n(688810),
     n_ = n(270746),
@@ -1895,9 +1906,9 @@ let np = function () {
     r.useEffect(() => {
         null == n.current && (n.current = t);
     }, [t]);
-    let s = (0, nf.r)(e4.A.colors.BACKGROUND_BASE_LOW, eB.NJ8.LIGHT),
-        i = (0, nf.r)(e4.A.colors.BACKGROUND_BASE_LOW, eB.NJ8.DARK),
-        a = (0, nf.r)(e4.A.colors.BACKGROUND_BASE_LOW, eB.NJ8.ONYX),
+    let s = (0, nx.r)(e2.A.colors.BACKGROUND_BASE_LOW, eB.NJ8.LIGHT),
+        i = (0, nx.r)(e2.A.colors.BACKGROUND_BASE_LOW, eB.NJ8.DARK),
+        a = (0, nx.r)(e2.A.colors.BACKGROUND_BASE_LOW, eB.NJ8.ONYX),
         o = r.useMemo(
             () => [
                 { theme: eB.NJ8.LIGHT, label: ei.t.K2sFfo, color: s.hex() },
@@ -1906,16 +1917,16 @@ let np = function () {
             ],
             [s, i, a],
         ),
-        c = r.useCallback(
+        u = r.useCallback(
             (t) => {
                 ((0, n_.X8)({ isPersisted: !0, analyticsLocations: e, themeName: `default ${t}` }),
                     (0, nv.u_)({ theme: t }));
             },
             [e],
         ),
-        u = r.useCallback(() => {
-            null != n.current && c(n.current);
-        }, [c]);
+        c = r.useCallback(() => {
+            null != n.current && u(n.current);
+        }, [u]);
     return (0, l.jsx)("div", {
         className: nS.N,
         children: (0, l.jsxs)("div", {
@@ -1927,7 +1938,7 @@ let np = function () {
                         {
                             tag: "div",
                             className: nS.Du,
-                            onClick: () => c(e.theme),
+                            onClick: () => u(e.theme),
                             "aria-label": ei.intl.string(e.label),
                             "aria-pressed": t === e.theme,
                             children: [
@@ -1942,7 +1953,7 @@ let np = function () {
                     ),
                 ),
                 (0, l.jsx)(tt.K, {
-                    onClick: u,
+                    onClick: c,
                     "aria-label": ei.intl.string(ei.t.yBZMsQ),
                     icon: nd.RefreshIcon,
                     variant: "secondary",
@@ -1955,11 +1966,11 @@ var nN = n(219354);
 let nO = function (e) {
     let { questId: t, setQuestId: n, quest: s, refreshQuest: i } = e,
         [a, o] = r.useState(!1),
-        [c, u] = r.useState(!1),
+        [u, c] = r.useState(!1),
         d = r.useRef(null),
         h = (0, eO.pT)(),
         E = (0, m.bG)([eH.A], () => (null != t ? eH.A.getFetchQuestPreviewError(t) : null), [t]),
-        f = (0, m.bG)([eH.A], () => null != t && eH.A.isFetchingQuestPreview(t), [t]),
+        x = (0, m.bG)([eH.A], () => null != t && eH.A.isFetchingQuestPreview(t), [t]),
         v = r.useMemo(() => {
             let e = h.map((e) => ({
                 id: e.id,
@@ -1972,7 +1983,7 @@ let nO = function (e) {
             if (null != t) {
                 o(!0);
                 try {
-                    await (0, nc.Yb)(t, 1);
+                    await (0, nu.Yb)(t, 1);
                 } finally {
                     o(!1);
                 }
@@ -1982,7 +1993,7 @@ let nO = function (e) {
             if (null != t) {
                 o(!0);
                 try {
-                    await (0, nc.UZ)(t);
+                    await (0, nu.UZ)(t);
                 } finally {
                     o(!1);
                 }
@@ -1993,7 +2004,7 @@ let nO = function (e) {
                 o(!0);
                 try {
                     let e = Math.random();
-                    await (0, nc.Yb)(t, e);
+                    await (0, nu.Yb)(t, e);
                 } finally {
                     o(!1);
                 }
@@ -2019,7 +2030,7 @@ let nO = function (e) {
                                 className: nN.b8,
                                 children: [
                                     (0, l.jsx)(
-                                        nu.Z,
+                                        nc.Z,
                                         {
                                             selectionMode: "single",
                                             label: "Quest ID",
@@ -2047,7 +2058,7 @@ let nO = function (e) {
                                         onClick: i,
                                         "aria-label": ei.intl.string(ei.t.wzzjk9),
                                         icon: nd.RefreshIcon,
-                                        loading: f,
+                                        loading: x,
                                     }),
                                 ],
                             }),
@@ -2062,21 +2073,21 @@ let nO = function (e) {
                     children: (0, l.jsxs)(g.e, {
                         className: nN.xv,
                         children: [
-                            (0, l.jsx)(x.$, {
+                            (0, l.jsx)(f.$, {
                                 onClick: j,
                                 disabled: a,
                                 loading: a,
                                 variant: "secondary",
                                 text: ei.intl.string(ei.t.jQEfRT),
                             }),
-                            (0, l.jsx)(x.$, {
+                            (0, l.jsx)(f.$, {
                                 onClick: _,
                                 disabled: a,
                                 loading: a,
                                 variant: "secondary",
                                 text: ei.intl.string(ei.t.taqkwK),
                             }),
-                            (0, l.jsx)(x.$, {
+                            (0, l.jsx)(f.$, {
                                 onClick: C,
                                 disabled: a,
                                 loading: a,
@@ -2085,8 +2096,8 @@ let nO = function (e) {
                             }),
                             (0, l.jsx)(nm.Y, {
                                 targetElementRef: d,
-                                shouldShow: c,
-                                onRequestClose: () => u(!1),
+                                shouldShow: u,
+                                onRequestClose: () => c(!1),
                                 position: "bottom",
                                 align: "center",
                                 renderPopout: () =>
@@ -2105,7 +2116,7 @@ let nO = function (e) {
                                     (0, l.jsx)(tt.K, {
                                         ...e,
                                         buttonRef: d,
-                                        onClick: () => u(!c),
+                                        onClick: () => c(!u),
                                         "aria-label": ei.intl.string(ei.t.rNGQfD),
                                         icon: nh.CopyIcon,
                                         variant: "secondary",
@@ -2114,8 +2125,8 @@ let nO = function (e) {
                         ],
                     }),
                 }),
-            null != E ? (0, l.jsx)(nx, { error: E }) : null,
-            f ? (0, l.jsx)(eA.y, {}) : null,
+            null != E ? (0, l.jsx)(nf, { error: E }) : null,
+            x ? (0, l.jsx)(eA.y, {}) : null,
         ],
     });
 };
@@ -2264,22 +2275,22 @@ var nG = n(612324),
     nZ = n(742070),
     n0 = n(409626),
     n1 = n(870273),
-    n4 = n(646917),
-    n5 = n(866665),
-    n2 = n(743368),
+    n2 = n(646917),
+    n4 = n(866665),
+    n5 = n(743368),
     n8 = n(452411),
     n6 = n(321538),
     n7 = n(964051);
 function n3(e) {
     let { quest: t, questContent: n, sourceQuestContent: s, isHovering: r, contentPosition: i, rowIndex: o } = e,
-        c = (0, n$.Pd)(t),
-        { ctaOnHover: u } = eQ.aD.useConfig({ location: tU.rE.QUEST_HOME_DESKTOP }),
-        d = (0, m.bG)([eH.A], () => c === n$.UA.UNENROLLED && null != eH.A.questEnrollmentBlockedUntil, [c]),
-        h = !(0, t0.no)(t) || ![n$.UA.ENROLLED, n$.UA.UNENROLLED, n$.UA.INCOMPLETE].includes(c),
-        E = c === n$.UA.EXPIRED || c === n$.UA.EXPIRED_CLAIMED || (c === n$.UA.CLAIMED && (0, t0.GL)(t)),
-        f = (0, eO.do)({ quest: t, content: n, ctaContent: ee.Cy.OPEN_GAME_LINK, sourceQuestContent: s });
+        u = (0, n$.Pd)(t),
+        { ctaOnHover: c } = eQ.aD.useConfig({ location: tU.rE.QUEST_HOME_DESKTOP }),
+        d = (0, m.bG)([eH.A], () => u === n$.UA.UNENROLLED && null != eH.A.questEnrollmentBlockedUntil, [u]),
+        h = !(0, t0.no)(t) || ![n$.UA.ENROLLED, n$.UA.UNENROLLED, n$.UA.INCOMPLETE].includes(u),
+        E = u === n$.UA.EXPIRED || u === n$.UA.EXPIRED_CLAIMED || (u === n$.UA.CLAIMED && (0, t0.GL)(t)),
+        x = (0, eO.do)({ quest: t, content: n, ctaContent: ee.Cy.OPEN_GAME_LINK, sourceQuestContent: s });
     return (0, l.jsxs)("div", {
-        className: a()(n7.lO, { [n7.Fq]: r || !u }),
+        className: a()(n7.lO, { [n7.Fq]: r || !c }),
         onClick: (e) => e.stopPropagation(),
         children: [
             (0, l.jsx)("div", { className: n7.Cj }),
@@ -2297,21 +2308,21 @@ function n3(e) {
                             children: [
                                 h &&
                                     (E
-                                        ? (0, l.jsx)(x.$, {
+                                        ? (0, l.jsx)(f.$, {
                                               variant: "secondary",
                                               text: t.config.ctaConfig.buttonLabel,
-                                              onClick: f,
+                                              onClick: x,
                                           })
-                                        : (0, l.jsx)(n5.m, {
+                                        : (0, l.jsx)(n4.m, {
                                               text: ei.intl.string(ei.t.LLLLPD),
                                               position: "top",
                                               align: "center",
                                               ariaHidden: !0,
                                               children: (0, l.jsx)(tt.K, {
                                                   variant: "secondary",
-                                                  icon: n2.LinkExternalMediumIcon,
+                                                  icon: n5.LinkExternalMediumIcon,
                                                   "aria-label": ei.intl.string(ei.t.LLLLPD),
-                                                  onClick: f,
+                                                  onClick: x,
                                               }),
                                           })),
                                 !E &&
@@ -2325,7 +2336,7 @@ function n3(e) {
                                         analyticsCtxQuestContentRowIndex: o,
                                     }),
                                 d &&
-                                    (0, l.jsx)(x.$, {
+                                    (0, l.jsx)(f.$, {
                                         variant: "overlay-primary",
                                         text: ei.intl.string(ei.t.vY9GgG),
                                         onClick: () => (0, n6.m6)(t, n, s),
@@ -2344,19 +2355,19 @@ var n9 = n(443541),
     ss = n(476334);
 function sl(e) {
     let { quest: t, questContent: n, sourceQuestContent: s, isHovering: i } = e,
-        o = (0, m.bG)([tO.default], () => tO.default.getCurrentUser()),
-        c = (0, tH.mq)(t.config, o),
-        u = (0, tH.ks)(t.config),
-        d = (0, tH.wo)(t.config, o),
+        o = (0, m.bG)([tN.default], () => tN.default.getCurrentUser()),
+        u = (0, tR.mq)(t.config, o),
+        c = (0, tR.ks)(t.config),
+        d = (0, tR.wo)(t.config, o),
         { completedRatio: h } = (0, eO.O9)(t),
         E = (0, n$.Pd)(t),
         g = (0, eO.Hv)(),
-        x = E === n$.UA.CLAIMED || E === n$.UA.EXPIRED_CLAIMED,
-        f = x || E === n$.UA.COMPLETED || E === n$.UA.EXPIRED_CLAIMABLE,
+        f = E === n$.UA.CLAIMED || E === n$.UA.EXPIRED_CLAIMED,
+        x = f || E === n$.UA.COMPLETED || E === n$.UA.EXPIRED_CLAIMABLE,
         v = (0, F.ix)({ quest: t, questContent: n, sourceQuestContent: s }),
         j = r.useCallback(
             (e) => {
-                if ((e.stopPropagation(), g && !x)) {
+                if ((e.stopPropagation(), g && !f)) {
                     ((0, ew.Y5)({
                         questId: t.id,
                         questContent: n,
@@ -2368,11 +2379,11 @@ function sl(e) {
                 }
                 v();
             },
-            [v, g, x, t.id, n, s],
+            [v, g, f, t.id, n, s],
         ),
         _ = (0, l.jsxs)(l.Fragment, {
             children: [
-                (0, l.jsx)(ty.A, {
+                (0, l.jsx)(tM.A, {
                     quest: t,
                     location: tU.rE.QUEST_HOME_DESKTOP,
                     questContent: n,
@@ -2382,7 +2393,7 @@ function sl(e) {
                     fullWidth: !0,
                     sourceQuestContent: s,
                 }),
-                x &&
+                f &&
                     (0, l.jsx)("div", {
                         className: ss.EY,
                         children: (0, l.jsx)(se.CheckmarkLargeBoldIcon, {
@@ -2399,13 +2410,13 @@ function sl(e) {
             ],
         }),
         C = (0, l.jsx)("div", { className: E === n$.UA.UNENROLLED ? ss.fm : ss.n5, children: _ }),
-        S = (0, l.jsx)(tM.A, { size: 66, percentComplete: h, useAltStyle: !0, children: C }),
-        p = f
+        S = (0, l.jsx)(tQ.A, { size: 66, percentComplete: h, useAltStyle: !0, children: C }),
+        p = x
             ? (0, l.jsx)(eb.D, {
                   className: ss.q9,
                   onClick: j,
-                  "aria-label": x
-                      ? (0, tH.r7)(t.config)
+                  "aria-label": f
+                      ? (0, tR.r7)(t.config)
                           ? ei.intl.string(ei.t.bAGFz3)
                           : ei.intl.string(ei.t.vTgCWx)
                       : ei.intl.string(ei.t.cfY4PE),
@@ -2435,7 +2446,7 @@ function sl(e) {
                     (0, l.jsxs)("div", {
                         className: a()(ss.oV, { [ss.FJ]: i }),
                         children: [
-                            u && (0, l.jsx)(sn.A, { className: ss.Kq, customSize: 14 }),
+                            c && (0, l.jsx)(sn.A, { className: ss.Kq, customSize: 14 }),
                             (0, l.jsx)(
                                 J.E,
                                 {
@@ -2444,7 +2455,7 @@ function sl(e) {
                                     color: "text-overlay-light",
                                     lineClamp: 1,
                                     tag: "span",
-                                    children: u ? d : c,
+                                    children: c ? d : u,
                                 },
                                 `${t.id}_reward`,
                             ),
@@ -2457,13 +2468,13 @@ function sl(e) {
 }
 var sr = n(604970);
 function si(e) {
-    let { quest: t, questContent: n, isHovering: s, sourceQuestContent: i, contentPosition: o, rowIndex: c } = e,
-        u = r.useRef(null),
-        d = (0, n1.A9)(t, i, tU.rE.QUEST_HOME_DESKTOP, n0.GameProfileSources.QuestHome, u),
-        m = (0, n4.z)(),
+    let { quest: t, questContent: n, isHovering: s, sourceQuestContent: i, contentPosition: o, rowIndex: u } = e,
+        c = r.useRef(null),
+        d = (0, n1.A9)(t, i, tU.rE.QUEST_HOME_DESKTOP, n0.GameProfileSources.QuestHome, c),
+        m = (0, n2.z)(),
         h = (0, eO.SD)(t, m);
     return (0, l.jsxs)("div", {
-        ref: u,
+        ref: c,
         className: sr.qr,
         children: [
             (0, l.jsx)(sl, { quest: t, questContent: n, sourceQuestContent: i, isHovering: s }),
@@ -2516,14 +2527,14 @@ function si(e) {
                 sourceQuestContent: i,
                 isHovering: s,
                 contentPosition: o,
-                rowIndex: c,
+                rowIndex: u,
             }),
         ],
     });
 }
 var sa = n(434295);
 let so = { [eM.i2.TIER_2]: sa.qt, [eM.i2.TIER_3]: sa.jR, [eM.i2.TIER_4]: sa.cd };
-function sc(e) {
+function su(e) {
     let {
             quest: t,
             questContent: n,
@@ -2531,19 +2542,19 @@ function sc(e) {
             isHovering: r,
             isShareable: i,
             onCopyShareLink: o,
-            onMenuOpen: c,
-            onMenuClose: u,
+            onMenuOpen: u,
+            onMenuClose: c,
             contentPosition: d,
             rowIndex: h,
         } = e,
         { completedRatio: E, completedRatioDisplay: g } = (0, eO.O9)(t, !0),
-        x = (0, eM.tW)(t, eM.fY.LOGO_TYPE, eB.NJ8.DARK).url,
-        f = (0, m.bG)([nC.A], () => nC.A.theme) === eB.NJ8.LIGHT,
+        f = (0, eM.tW)(t, eM.fY.LOGO_TYPE, eB.NJ8.DARK).url,
+        x = (0, m.bG)([nC.A], () => nC.A.theme) === eB.NJ8.LIGHT,
         v = (0, nX.Qn)(t.config),
         j = null != v ? so[v] : void 0;
     return (0, l.jsxs)(l.Fragment, {
         children: [
-            f
+            x
                 ? (0, l.jsx)(ek.N, {
                       theme: eB.NJ8.DARK,
                       disableAdaptiveTheme: !0,
@@ -2570,8 +2581,8 @@ function sc(e) {
                         shouldShowDisclosure: !0,
                         showShareLink: !0,
                         sourceQuestContent: s,
-                        onOpen: c,
-                        onClose: u,
+                        onOpen: u,
+                        onClose: c,
                         children: (e) =>
                             (0, l.jsx)(eb.D, {
                                 ...e,
@@ -2588,7 +2599,7 @@ function sc(e) {
                 children: [
                     (0, l.jsx)("div", {
                         className: sa.Ez,
-                        children: (0, l.jsx)("img", { className: sa.dK, src: x, alt: t.config.messages.gameTitle }),
+                        children: (0, l.jsx)("img", { className: sa.dK, src: f, alt: t.config.messages.gameTitle }),
                     }),
                     (0, l.jsxs)("div", {
                         className: sa.Cd,
@@ -2627,7 +2638,7 @@ function sc(e) {
         ],
     });
 }
-var su = n(720875),
+var sc = n(720875),
     sd = n(614972),
     sm = n(688755),
     sh = n(831368),
@@ -2639,15 +2650,15 @@ function sg(e) {
             questContent: s,
             isInFeaturedSection: i,
             isActive: o,
-            className: c,
-            contentPosition: u,
+            className: u,
+            contentPosition: c,
             rowIndex: d,
             eagerLoadAssets: h,
             impressionRef: E,
             onMenuOpenChange: g,
-            sourceQuestContent: x,
+            sourceQuestContent: f,
         } = e,
-        f = r.useMemo(() => (0, eM.tW)(n, eM.fY.QUEST_BAR_HERO_IMAGE), [n]),
+        x = r.useMemo(() => (0, eM.tW)(n, eM.fY.QUEST_BAR_HERO_IMAGE), [n]),
         v = r.useMemo(() => (0, eM.tW)(n, eM.fY.QUEST_BAR_HERO_VIDEO), [n]),
         {
             isActive: j,
@@ -2662,10 +2673,10 @@ function sg(e) {
                 [l, i] = r.useState(!1),
                 a = r.useRef(!1),
                 o = r.useRef(!1),
-                c = r.useRef(!1),
-                u = r.useRef(t);
+                u = r.useRef(!1),
+                c = r.useRef(t);
             r.useEffect(() => {
-                u.current = t;
+                c.current = t;
             }, [t]);
             let d = r.useRef(null),
                 m = r.useRef(null);
@@ -2685,7 +2696,7 @@ function sg(e) {
                             });
                         })));
                 }, []),
-                x = r.useCallback(() => {
+                f = r.useCallback(() => {
                     (h(),
                         s(!1),
                         E(),
@@ -2693,40 +2704,40 @@ function sg(e) {
                             ((m.current = null), i(!1));
                         }, e)));
                 }, [e]),
-                f = r.useCallback(() => {
-                    a.current || o.current || c.current || x();
-                }, [x]),
+                x = r.useCallback(() => {
+                    a.current || o.current || u.current || f();
+                }, [f]),
                 v = r.useCallback(() => {
-                    c.current || ((c.current = !0), u.current?.(!0));
+                    u.current || ((u.current = !0), c.current?.(!0));
                 }, []),
                 j = r.useCallback(() => {
-                    (c.current && ((c.current = !1), u.current?.(!1)), f());
-                }, [f]),
+                    (u.current && ((u.current = !1), c.current?.(!1)), x());
+                }, [x]),
                 _ = r.useMemo(
                     () => ({
                         onMouseEnter: () => {
                             ((a.current = !0), g());
                         },
                         onMouseLeave: () => {
-                            ((a.current = !1), f());
+                            ((a.current = !1), x());
                         },
                         onFocus: () => {
                             ((o.current = !0), g());
                         },
                         onBlur: () => {
-                            ((o.current = !1), f());
+                            ((o.current = !1), x());
                         },
                     }),
-                    [g, f],
+                    [g, x],
                 );
             return (
                 r.useEffect(
                     () => () => {
-                        (h(), E(), c.current && ((c.current = !1), u.current?.(!1)));
+                        (h(), E(), u.current && ((u.current = !1), c.current?.(!1)));
                     },
                     [],
                 ),
-                { isActive: n, shouldRender: l, deactivate: x, hoverHandlers: _, handleMenuOpen: v, handleMenuClose: j }
+                { isActive: n, shouldRender: l, deactivate: f, hoverHandlers: _, handleMenuOpen: v, handleMenuClose: j }
             );
         })({ onMenuOpenChange: g }),
         N = j || !0 === o,
@@ -2734,7 +2745,7 @@ function sg(e) {
         T = (0, sd.c)({ onMenuOpen: S, onMenuClose: p }),
         b = (0, n$.Pd)(n),
         A = b === n$.UA.EXPIRED || b === n$.UA.EXPIRED_CLAIMED,
-        I = (0, tQ.E0)(n.config),
+        I = (0, tH.E0)(n.config),
         R = (0, m.bG)([nC.A], () => nC.A.theme),
         H = R === eB.NJ8.ASH || R === eB.NJ8.DARK,
         Q = R === eB.NJ8.LIGHT,
@@ -2747,27 +2758,27 @@ function sg(e) {
             handleHoverStart: U,
             handleHoverEnd: D,
             isEventWithinParent: k,
-        } = (0, sm.B)({ quest: n, questContent: s, contentPosition: u, rowIndex: d, sourceQuestContent: x }),
+        } = (0, sm.B)({ quest: n, questContent: s, contentPosition: c, rowIndex: d, sourceQuestContent: f }),
         P = (0, F.Lk)({
             isShareable: I,
             questId: n.id,
             trackingCtx: r.useMemo(
-                () => ({ content: s, ctaContent: ee.Cy.CONTEXT_MENU_COPY_LINK, sourceQuestContent: x }),
-                [s, x],
+                () => ({ content: s, ctaContent: ee.Cy.CONTEXT_MENU_COPY_LINK, sourceQuestContent: f }),
+                [s, f],
             ),
         }),
         q = (0, nG.A)(E, y),
         w = ei.intl.formatToPlainString(ei.t.EAYZAr, { questName: n.config.messages.questName }),
-        B = a()(sE.kL, { [sE.Cn]: O, [sE.DM]: N }, c),
-        W = (0, l.jsx)(su.A, {
+        B = a()(sE.kL, { [sE.Cn]: O, [sE.DM]: N }, u),
+        W = (0, l.jsx)(sc.A, {
             showPlaceholder: !L,
             width: 800,
             height: 450,
             className: sE.Tv,
             children: (0, l.jsx)(eU.N, {
                 imageAsset:
-                    null != f
-                        ? { asset: f, assetId: "QuestTileV2", alt: ei.intl.string(ei.t.jnijWz), className: sE.Tv }
+                    null != x
+                        ? { asset: x, assetId: "QuestTileV2", alt: ei.intl.string(ei.t.jnijWz), className: sE.Tv }
                         : void 0,
                 videoAsset:
                     null != v
@@ -2787,16 +2798,16 @@ function sg(e) {
                       W,
                       (0, l.jsx)(sd.q.Provider, {
                           value: T,
-                          children: (0, l.jsx)(sc, {
+                          children: (0, l.jsx)(su, {
                               quest: n,
                               questContent: s,
-                              sourceQuestContent: x,
+                              sourceQuestContent: f,
                               isHovering: N,
                               isShareable: I,
                               onCopyShareLink: P,
                               onMenuOpen: S,
                               onMenuClose: p,
-                              contentPosition: u,
+                              contentPosition: c,
                               rowIndex: d,
                           }),
                       }),
@@ -2829,7 +2840,7 @@ function sg(e) {
                                               hideLearnMore: !0,
                                               shouldShowDisclosure: !0,
                                               showShareLink: !0,
-                                              sourceQuestContent: x,
+                                              sourceQuestContent: f,
                                               onOpen: S,
                                               onClose: p,
                                               children: (e) =>
@@ -2853,8 +2864,8 @@ function sg(e) {
                                       quest: n,
                                       questContent: s,
                                       isHovering: N,
-                                      sourceQuestContent: x,
-                                      contentPosition: u,
+                                      sourceQuestContent: f,
+                                      contentPosition: c,
                                       rowIndex: d,
                                   }),
                               }),
@@ -2888,7 +2899,7 @@ function sg(e) {
         }),
     });
 }
-let sx = r.memo(function (e) {
+let sf = r.memo(function (e) {
     let t = (0, m.bG)([eH.A], () => (null != e.questId ? eH.A.getQuest(e.questId) : void 0), [e.questId]),
         n = r.useMemo(() => (null != e.quest ? e.quest : t), [t, e.quest]);
     return null == n
@@ -2905,7 +2916,7 @@ let sx = r.memo(function (e) {
               children: (t) => (0, l.jsx)(sg, { ...e, quest: n, impressionRef: t }),
           });
 });
-function sf(e) {
+function sx(e) {
     let { quest: t, isFeatured: n } = e,
         { useNewTile: s } = eQ.aD.useConfig({ location: tU.rE.QUEST_HOME_DESKTOP });
     return (0, l.jsx)("div", {
@@ -2920,7 +2931,7 @@ function sf(e) {
                 }),
                 s
                     ? (0, l.jsx)(nV, {
-                          children: (0, l.jsx)(sx, {
+                          children: (0, l.jsx)(sf, {
                               className: nH.d,
                               quest: t,
                               questContent: Z.uF.QUEST_HOME_DESKTOP,
@@ -2952,22 +2963,22 @@ let sN = function (e) {
     let { quest: t } = e,
         [n, s] = r.useState(!1),
         i = r.useRef(null),
-        o = (0, m.bG)([tO.default], () => tO.default.getCurrentUser()),
-        c = sC.Ay.useName(o),
-        u = (0, s_.A)(o?.id),
+        o = (0, m.bG)([tN.default], () => tN.default.getCurrentUser()),
+        u = sC.Ay.useName(o),
+        c = (0, s_.A)(o?.id),
         d = r.useCallback(
             (e) =>
                 (0, l.jsx)(sS.default, {
-                    name: c,
+                    name: u,
                     quest: t,
                     memberListItemRef: i,
-                    applicationStream: u,
+                    applicationStream: c,
                     ...e,
                     closePopout: () => {
                         s(!1);
                     },
                 }),
-            [t, u, c],
+            [t, c, u],
         );
     return (0, l.jsx)("div", {
         className: nH.x3,
@@ -3016,7 +3027,7 @@ let sN = function (e) {
                                                     (0, l.jsx)(J.E, {
                                                         variant: "body-md/semibold",
                                                         color: "text-strong",
-                                                        children: c,
+                                                        children: u,
                                                     }),
                                                     (0, l.jsx)(J.E, {
                                                         variant: "body-sm/normal",
@@ -3047,11 +3058,11 @@ function sO(e) {
     return (0, l.jsxs)(l.Fragment, {
         children: [
             a("quest_bar") && (0, l.jsxs)(l.Fragment, { children: [(0, l.jsx)(nF, { quest: s }), (0, l.jsx)(nI, {})] }),
-            a("home_card") && (0, l.jsxs)(l.Fragment, { children: [(0, l.jsx)(sf, { quest: s }), (0, l.jsx)(nI, {})] }),
+            a("home_card") && (0, l.jsxs)(l.Fragment, { children: [(0, l.jsx)(sx, { quest: s }), (0, l.jsx)(nI, {})] }),
             a("featured_tile") &&
                 i &&
                 (0, l.jsxs)(l.Fragment, {
-                    children: [(0, l.jsx)(sf, { quest: s, isFeatured: !0 }), (0, l.jsx)(nI, {})],
+                    children: [(0, l.jsx)(sx, { quest: s, isFeatured: !0 }), (0, l.jsx)(nI, {})],
                 }),
             a("share_embed") &&
                 (0, l.jsxs)(l.Fragment, { children: [(0, l.jsx)(nw, { questId: s.id }), (0, l.jsx)(nI, {})] }),
@@ -3067,7 +3078,7 @@ function sO(e) {
 var sT = n(875696);
 function sb(e) {
     let { children: t, selectedSections: n = [], onSectionSelect: s, controls: i, className: o } = e,
-        c = (function () {
+        u = (function () {
             let { useNewTile: e } = eQ.aD.useConfig({ location: tU.rE.QUEST_HOME_DESKTOP });
             return [
                 { value: "quest_bar", label: ei.intl.string(ei.t.rjVPdM) },
@@ -3079,8 +3090,8 @@ function sb(e) {
                 { value: "activity_panel", label: ei.intl.string(ei.t.L2mlUb) },
             ];
         })(),
-        u = 0 === n.length || n.length === c.length,
-        d = r.useMemo(() => (u ? "all" : 1 === n.length ? n[0] : "all"), [n, u]);
+        c = 0 === n.length || n.length === u.length,
+        d = r.useMemo(() => (c ? "all" : 1 === n.length ? n[0] : "all"), [n, c]);
     return (0, l.jsx)(nT.Ip, {
         className: a()(sT.kL, o),
         orientation: "auto",
@@ -3102,7 +3113,7 @@ function sb(e) {
                     },
                     children: [
                         (0, l.jsx)(nb.V.Item, { id: "all", children: ei.intl.string(ei.t.Y9DnPa) }),
-                        c.map((e) => (0, l.jsx)(nb.V.Item, { id: e.value, children: e.label }, e.value)),
+                        u.map((e) => (0, l.jsx)(nb.V.Item, { id: e.value, children: e.label }, e.value)),
                     ],
                 }),
                 (0, l.jsx)("div", { className: sT.tZ, children: (0, l.jsx)("div", { className: sT.Qs, children: t }) }),
@@ -3129,17 +3140,17 @@ let sA = function (e) {
             return { questId: s, setQuestId: l };
         })(t),
         a = (0, m.bG)([eH.A], () => (null != s ? eH.A.getQuest(s) : void 0), [s]),
-        c = (0, m.bG)([eH.A], () => (null != s ? eH.A.getQuestLoadedViaPreview(s) : null), [s]);
+        u = (0, m.bG)([eH.A], () => (null != s ? eH.A.getQuestLoadedViaPreview(s) : null), [s]);
     (r.useEffect(() => {
         null != s &&
-            (0, nc.dQ)(s).then(() => {
-                (0, nc.Gt)(s);
+            (0, nu.dQ)(s).then(() => {
+                (0, nu.Gt)(s);
             });
     }, [s]),
         r.useEffect(() => {
             function e(e) {
                 let { quest_id: t } = e;
-                t === s && (0, nc.dQ)(s);
+                t === s && (0, nu.dQ)(s);
             }
             return (
                 no.h.subscribe("QUEST_PREVIEW_UPDATE", e),
@@ -3148,7 +3159,7 @@ let sA = function (e) {
                 }
             );
         }, [s]));
-    let [u, d] = r.useState([]);
+    let [c, d] = r.useState([]);
     return (0, l.jsx)(sb, {
         className: n,
         controls: (0, l.jsx)(nO, {
@@ -3156,14 +3167,14 @@ let sA = function (e) {
             setQuestId: i,
             quest: a,
             refreshQuest: function () {
-                null != s && (0, nc.dQ)(s);
+                null != s && (0, nu.dQ)(s);
             },
         }),
-        selectedSections: u,
+        selectedSections: c,
         onSectionSelect: (e) => {
             "all" === e ? d([]) : d([e]);
         },
-        children: c?.id != null ? (0, l.jsx)(sO, { questId: c?.id, selectedSections: u }) : null,
+        children: u?.id != null ? (0, l.jsx)(sO, { questId: u?.id, selectedSections: c }) : null,
     });
 };
 var sI = n(203879),
@@ -3206,17 +3217,17 @@ let sD = function (e) {
             return (0, l.jsxs)("div", {
                 children: [
                     s.map((e, t) => {
-                        let s = e.options.map((e) => ({ label: (0, tR.up)(e.filter), value: e.filter })),
+                        let s = e.options.map((e) => ({ label: (0, tI.up)(e.filter), value: e.filter })),
                             o = n.filter((t) => e.options.some((e) => e.filter === t.filter)).map((e) => e.filter),
-                            c = 0 === t ? a : `${a}-${t}`;
+                            u = 0 === t ? a : `${a}-${t}`;
                         return (0, l.jsxs)(
                             r.Fragment,
                             {
                                 children: [
                                     t > 0 && (0, l.jsx)("hr", { className: sF.B }),
-                                    (0, l.jsx)(sL, { id: c, children: e.heading }),
+                                    (0, l.jsx)(sL, { id: u, children: e.heading }),
                                     (0, l.jsx)(sR.$, {
-                                        "aria-labelledby": c,
+                                        "aria-labelledby": u,
                                         options: s,
                                         selectedValues: o,
                                         onChange: i(e.options),
@@ -3229,7 +3240,7 @@ let sD = function (e) {
                     (0, l.jsx)("hr", { className: sF.B }),
                     (0, l.jsx)("div", {
                         className: sF.W,
-                        children: (0, l.jsx)(x.$, {
+                        children: (0, l.jsx)(f.$, {
                             fullWidth: !0,
                             onClick: () => {
                                 (t([]), o());
@@ -3243,7 +3254,7 @@ let sD = function (e) {
             });
         },
         children: (e, t) =>
-            (0, l.jsx)(x.$, {
+            (0, l.jsx)(f.$, {
                 ...e,
                 buttonRef: t,
                 size: "sm",
@@ -3266,7 +3277,7 @@ let sq = function (e) {
         ),
         a = (0, m.bG)([C.Ay], () => C.Ay.keyboardModeEnabled),
         o = (0, eO.XD)(),
-        c = r.useMemo(() => o.map((e) => ({ name: e.label, value: e.value, radioBarClassName: n })), [o, n]);
+        u = r.useMemo(() => o.map((e) => ({ name: e.label, value: e.value, radioBarClassName: n })), [o, n]);
     return (0, l.jsx)(sU, {
         renderPopout: (e, t) => {
             let { closePopout: n } = e;
@@ -3275,7 +3286,7 @@ let sq = function (e) {
                     (0, l.jsx)(sL, { id: t, children: ei.intl.string(ei.t.tZXJIS) }),
                     (0, l.jsx)(sk.z, {
                         "aria-labelledby": t,
-                        options: c,
+                        options: u,
                         onChange: (e) => {
                             (i(e), a || n());
                         },
@@ -3285,12 +3296,12 @@ let sq = function (e) {
             });
         },
         children: (e, t) =>
-            (0, l.jsx)(x.$, {
+            (0, l.jsx)(f.$, {
                 ...e,
-                "aria-label": ei.intl.formatToPlainString(ei.t.lPlIMo, { selected: (0, tR.Js)(s) }),
+                "aria-label": ei.intl.formatToPlainString(ei.t.lPlIMo, { selected: (0, tI.Js)(s) }),
                 buttonRef: t,
                 size: "sm",
-                text: (0, tR.Js)(s),
+                text: (0, tI.Js)(s),
                 icon: sP.ChevronLargeDownIcon,
                 iconPosition: "end",
                 variant: "secondary",
@@ -3321,7 +3332,7 @@ function sV(e, t, n) {
 }
 var sG = n(768497),
     sz = n(288613);
-let sK = 4 * tb.A.Millis.SECOND;
+let sK = 4 * tT.A.Millis.SECOND;
 function s$(e) {
     let { children: t, tileMinWidth: n, gridGap: s } = e,
         i = r.useRef(null),
@@ -3339,15 +3350,15 @@ function sY(e) {
             excludedQuests: n,
             isFetching: s,
             hasFetched: i,
-            hasFiltersApplied: c = !1,
-            onClearFilters: u,
+            hasFiltersApplied: u = !1,
+            onClearFilters: c,
             ref: d,
         } = e,
         m = (0, o.zy)(),
         { showToast: h } = sW(),
         E = r.useRef(null),
-        [g, x] = r.useState(null),
-        [f, v] = r.useState(0),
+        [g, f] = r.useState(null),
+        [x, v] = r.useState(0),
         { useNewTile: j } = eQ.aD.useConfig({ location: tU.rE.QUEST_HOME_DESKTOP }),
         [{ highlightAnimationProgress: _ }, C] = (0, e7.z)(() => ({
             highlightAnimationProgress: 1,
@@ -3357,7 +3368,7 @@ function sY(e) {
             (e) => {
                 if ((s && 0 === t.length) || !i) return !1;
                 let l = (0, sw.vc)(e, t, n);
-                return null == l ? (h(e), !1) : (x(l.id), v((e) => e + 1), !0);
+                return null == l ? (h(e), !1) : (f(l.id), v((e) => e + 1), !0);
             },
             [t, n, s, h, i],
         );
@@ -3379,10 +3390,10 @@ function sY(e) {
                 to: { highlightAnimationProgress: 1 },
                 reset: !0,
                 onRest: (e) => {
-                    e.cancelled || x(null);
+                    e.cancelled || f(null);
                 },
             }));
-    }, [g, f, C]),
+    }, [g, x, C]),
     s && 0 === t.length)
         ? (0, l.jsx)(eA.y, { className: sG.u1 })
         : 0 === t.length
@@ -3391,12 +3402,12 @@ function sY(e) {
                 children: [
                     (0, l.jsx)(eP.D, {
                         variant: "heading-xl/semibold",
-                        children: ei.intl.string(c ? ei.t.PBfFnx : ei.t.NqFP6z),
+                        children: ei.intl.string(u ? ei.t.PBfFnx : ei.t.NqFP6z),
                     }),
                     (0, l.jsx)(J.E, {
                         variant: "body-md/normal",
                         color: "text-subtle",
-                        children: c ? ei.intl.format(ei.t.LdYS1H, { onClick: u }) : ei.intl.string(ei.t.LhD4yH),
+                        children: u ? ei.intl.format(ei.t.LdYS1H, { onClick: c }) : ei.intl.string(ei.t.LhD4yH),
                     }),
                 ],
             })
@@ -3418,10 +3429,10 @@ function sY(e) {
                                         (0, l.jsx)("div", {
                                             className: sz.OA,
                                             "aria-hidden": !0,
-                                            children: (0, l.jsx)("div", { className: sz.E4 }, f),
+                                            children: (0, l.jsx)("div", { className: sz.E4 }, x),
                                         }),
                                     j
-                                        ? (0, l.jsx)(sx, {
+                                        ? (0, l.jsx)(sf, {
                                               quest: t,
                                               questContent: Z.uF.QUEST_HOME_DESKTOP,
                                               contentPosition: n,
@@ -3449,12 +3460,12 @@ var sJ = n(458518),
 let sZ = [],
     s0 = eO.L1.SORT,
     s1 = eO.L1.FILTER;
-function s4(e) {
+function s2(e) {
     let t,
         n,
         s,
         i,
-        { GridComponent: a = sY, ref: c, ...u } = e,
+        { GridComponent: a = sY, ref: u, ...c } = e,
         d = r.useRef(null),
         [m, h] =
             ((t = (0, sJ.o)()),
@@ -3492,13 +3503,13 @@ function s4(e) {
                 })(m.get(s1)) ?? sZ,
             [m],
         ),
-        x = r.useCallback(
+        f = r.useCallback(
             (e) => {
                 h({ [s0]: e });
             },
             [h],
         ),
-        f = r.useCallback(
+        x = r.useCallback(
             (e) => {
                 h({
                     [s1]:
@@ -3524,8 +3535,8 @@ function s4(e) {
             r.useMemo(() => ({ sortMethod: E, filters: g, removeExpiredQuests: !0 }), [E, g]),
         ),
         S = r.useCallback(() => {
-            f(sZ);
-        }, [f]),
+            x(sZ);
+        }, [x]),
         p = r.useRef(null),
         N = r.useRef(null),
         O = (0, o.zy)(),
@@ -3546,17 +3557,17 @@ function s4(e) {
         }, [g]),
         (0, eO.$P)({ selectedSortMethod: E, selectedFilters: g, numQuestsVisible: v.length }),
         r.useImperativeHandle(
-            c,
+            u,
             () => ({
                 scrollToQuest: (e) => {
                     (S(),
-                        x(tU.kL.SUGGESTED),
+                        f(tU.kL.SUGGESTED),
                         requestAnimationFrame(() => {
                             d.current?.scrollToQuest(e);
                         }));
                 },
             }),
-            [S, x],
+            [S, f],
         ),
         (0, l.jsxs)(l.Fragment, {
             children: [
@@ -3567,8 +3578,8 @@ function s4(e) {
                         (0, l.jsxs)("div", {
                             className: sX.Nf,
                             children: [
-                                (0, l.jsx)(sq, { onChange: x, optionClassName: sX.Uq, selectedSortMethod: E }),
-                                (0, l.jsx)(sD, { onChange: f, selectedFilters: g }),
+                                (0, l.jsx)(sq, { onChange: f, optionClassName: sX.Uq, selectedSortMethod: E }),
+                                (0, l.jsx)(sD, { onChange: x, selectedFilters: g }),
                             ],
                         }),
                     ],
@@ -3586,8 +3597,8 @@ function s4(e) {
         })
     );
 }
-var s5 = n(575593),
-    s2 = n(462887),
+var s4 = n(575593),
+    s5 = n(462887),
     s8 = n(765671),
     s6 = n(162232),
     s7 = n(734736),
@@ -3614,22 +3625,22 @@ let ls = (0, r.memo)(function (e) {
     let { quest: t } = e,
         [n, s] = (0, r.useState)(!1),
         [i, o] = (0, r.useState)(24),
-        [c, u] = (0, r.useState)(!1),
+        [u, c] = (0, r.useState)(!1),
         d = (0, r.useRef)(null),
         h = (0, r.useRef)(null),
         E = (0, r.useRef)(null),
-        g = (0, m.bG)([tO.default], () => tO.default.getCurrentUser()),
-        { ref: x, height: f = 0 } = (0, s8.Ay)(),
+        g = (0, m.bG)([tN.default], () => tN.default.getCurrentUser()),
+        { ref: f, height: x = 0 } = (0, s8.Ay)(),
         v = (0, t7.Ay)(),
         j = (0, eO.S5)(t.userStatus?.claimedAt, { month: "numeric", day: "numeric" }),
         _ = t.userStatus?.claimedTier ?? 0,
         C = t.config.rewards[_],
-        S = C?.type === tE.l.FRACTIONAL_PREMIUM,
-        p = C?.type === tE.l.COLLECTIBLE,
-        N = C?.type === tE.l.VIRTUAL_CURRENCY,
+        S = C?.type === tL.l.FRACTIONAL_PREMIUM,
+        p = C?.type === tL.l.COLLECTIBLE,
+        N = C?.type === tL.l.VIRTUAL_CURRENCY,
         O = (0, nX.Pk)(t),
         T = C?.collectibleProduct?.items?.[0],
-        b = T?.type === s5.R.AVATAR_DECORATION ? T : null,
+        b = T?.type === s4.R.AVATAR_DECORATION ? T : null,
         I = r.useMemo(
             () =>
                 null == C
@@ -3647,10 +3658,10 @@ let ls = (0, r.memo)(function (e) {
             l = E.current.getBoundingClientRect();
         o((s.top - n.top - l.height) / 2);
     });
-    let R = (0, s2.M)(v),
+    let R = (0, s5.M)(v),
         H = r.useMemo(() => null != t.config.cosponsorMetadata, [t]),
         Q = r.useMemo(() => (0, eM.tW)(t, eM.fY.REWARD, void 0, void 0, O), [t, O]),
-        M = n ? f + 8 : 0,
+        M = n ? x + 8 : 0,
         { content_position: y, row_index: L, ...U } = (0, ee.fF)(Z.uF.TROPHY_CASE_CARD);
     function F() {
         (s(!0), tY.default.track(eB.HAw.QUEST_HOVER, { quest_id: t.id, ...U }));
@@ -3659,9 +3670,9 @@ let ls = (0, r.memo)(function (e) {
         s(!1);
     }
     function k(e) {
-        (u(!0), tY.default.track(eB.HAw.QUEST_ASSET_LOADING_FAILURE, { source: e, asset_id: e, quest_id: t.id }));
+        (c(!0), tY.default.track(eB.HAw.QUEST_ASSET_LOADING_FAILURE, { source: e, asset_id: e, quest_id: t.id }));
     }
-    return null == C || c
+    return null == C || u
         ? null
         : (0, l.jsx)(e3.vN, {
               children: (0, l.jsxs)("div", {
@@ -3724,7 +3735,7 @@ let ls = (0, r.memo)(function (e) {
                           }),
                       }),
                       (0, l.jsxs)("div", {
-                          ref: x,
+                          ref: f,
                           className: ln.zH,
                           children: [
                               (0, l.jsx)(eP.D, {
@@ -3773,22 +3784,22 @@ function la(e) {
             });
 }
 var lo = n(192308);
-let lc = r.createContext({
+let lu = r.createContext({
     targetQuestId: null,
     targetSectionIdentifier: null,
     highlightCount: null,
     highlightAnimationProgress: null,
 });
-function lu(e) {
+function lc(e) {
     let { children: t, sectionIdentifier: n, questId: s, duplicate: i } = e,
         {
             targetQuestId: o,
-            targetSectionIdentifier: c,
-            highlightCount: u,
+            targetSectionIdentifier: u,
+            highlightCount: c,
             highlightAnimationProgress: d,
-        } = r.useContext(lc),
-        m = o === s && c === n && !i,
-        h = i || (null != o && (o !== s || c !== n)),
+        } = r.useContext(lu),
+        m = o === s && u === n && !i,
+        h = i || (null != o && (o !== s || u !== n)),
         { useNewTile: E } = eQ.aD.useConfig({ location: tU.rE.QUEST_HOME_DESKTOP }),
         g = r.useMemo(() => t1(m, h, d), [m, h, d]);
     return (0, l.jsxs)(K.animated.div, {
@@ -3800,7 +3811,7 @@ function lu(e) {
                 (0, l.jsx)("div", {
                     className: sz.OA,
                     "aria-hidden": !0,
-                    children: (0, l.jsx)("div", { className: sz.E4 }, u),
+                    children: (0, l.jsx)("div", { className: sz.E4 }, c),
                 }),
             t,
         ],
@@ -3813,14 +3824,14 @@ function lE(e) {
     let { containerWidth: t, questIds: n, sectionIdentifier: s, ref: i } = e,
         a = (0, t$.C)(),
         { variant: o } = eQ.Mk.useConfig({ location: tU.rE.QUEST_HOME_DESKTOP }),
-        c = o === eQ.d.LARGE_MASK_MARGIN,
-        u = n.length >= 2,
+        u = o === eQ.d.LARGE_MASK_MARGIN,
+        c = n.length >= 2,
         d = r.useRef(null),
         m = r.useRef(null),
         h = r.useRef(null),
         E = (0, lo.Rv)(),
-        { targetQuestId: g, targetSectionIdentifier: x } = r.useContext(lc),
-        f = null != g && x === s,
+        { targetQuestId: g, targetSectionIdentifier: f } = r.useContext(lu),
+        x = null != g && f === s,
         [v, j] = r.useState(!1),
         [_, C] = r.useState(!1),
         S = r.useCallback((e) => {
@@ -3835,8 +3846,8 @@ function lE(e) {
         } = (function (e) {
             let { numQuests: t, ready: n, rootRef: s, scrollerRef: l } = e,
                 [i, a] = r.useState(-2),
-                [o, c] = r.useState(0),
-                [u, d] = r.useState(!1),
+                [o, u] = r.useState(0),
+                [c, d] = r.useState(!1),
                 m = r.useRef(!1),
                 h = r.useRef(0),
                 E = r.useRef(null),
@@ -3849,13 +3860,13 @@ function lE(e) {
                     let r = n[1].offsetLeft - n[0].offsetLeft;
                     return r <= 0 ? null : { node: e, stride: r, rest: (0, tr.Rg)(e, n[2], t) };
                 }),
-                x = (0, lm.A)(() => {
+                f = (0, lm.A)(() => {
                     let e = E.current;
                     E.current = null;
                     let t = l.current?.getScrollerNode()?.scrollLeft;
                     return null != e && null != t && 1 > Math.abs(t - e);
                 }),
-                f = (0, lm.A)(() => {
+                x = (0, lm.A)(() => {
                     ((m.current = !1), 0 !== h.current && window.clearTimeout(h.current), (h.current = 0));
                 }),
                 v = (0, lm.A)(() => {
@@ -3869,21 +3880,21 @@ function lE(e) {
                             (s = Math.round(t / e.stride)),
                             (l = e.rest),
                             (0, ld.flushSync)(() => {
-                                (0 !== s && a((e) => e + s), 0 !== o && c(0));
+                                (0 !== s && a((e) => e + s), 0 !== o && u(0));
                             }),
                             (E.current = l),
                             n.scrollTo({ left: l, behavior: "instant" }));
                     }
                 }),
                 j = (0, lm.A)(() => {
-                    m.current && (f(), v());
+                    m.current && (x(), v());
                 }),
                 _ = (0, lm.A)(
                     (e) =>
                         !!n &&
                         !m.current &&
                         ((0, ld.flushSync)(() => {
-                            c(e);
+                            u(e);
                         }),
                         (m.current = !0),
                         (h.current = window.setTimeout(j, 1500)),
@@ -3902,15 +3913,15 @@ function lE(e) {
                         d(!0);
                     }
                     function s(t) {
-                        ((0, tx.vq)(t.relatedTarget, Node) && e.contains(t.relatedTarget)) || (d(!1), v());
+                        ((0, tg.vq)(t.relatedTarget, Node) && e.contains(t.relatedTarget)) || (d(!1), v());
                     }
                     function r() {
                         if (m.current) return void j();
                         let t = e.ownerDocument.activeElement;
-                        ((0, tx.vq)(t) && e.contains(t) && t.matches(":focus-visible")) || v();
+                        ((0, tg.vq)(t) && e.contains(t) && t.matches(":focus-visible")) || v();
                     }
                     let i = new ResizeObserver(() => {
-                        f();
+                        x();
                     });
                     return (
                         e.addEventListener("focusin", t),
@@ -3922,19 +3933,19 @@ function lE(e) {
                                 e.removeEventListener("scrollend", r),
                                 e.removeEventListener("focusin", t),
                                 e.removeEventListener("focusout", s),
-                                f());
+                                x());
                         }
                     );
-                }, [f, j, t, n, l, v]),
+                }, [x, j, t, n, l, v]),
                 {
                     rotation: i,
                     activeSlotIndex: t > 1 ? 2 + o : 0,
                     scrollStart: _,
-                    isRepositionScroll: x,
-                    hasFocusWithin: u,
+                    isRepositionScroll: f,
+                    hasFocusWithin: c,
                 }
             );
-        })({ numQuests: n.length, ready: null != t && u, rootRef: d, scrollerRef: m }),
+        })({ numQuests: n.length, ready: null != t && c, rootRef: d, scrollerRef: m }),
         A = v || b || _,
         I = null == t ? 0 : (0, tr.mU)(t + 50, n.length),
         R = r.useMemo(() => {
@@ -3988,15 +3999,15 @@ function lE(e) {
                 (0, l.jsx)(th, {
                     maskWidth: (0, tr.Qm)(a),
                     overflowAmount: 25,
-                    disableUserScroll: u,
-                    groupedArrows: u,
+                    disableUserScroll: c,
+                    groupedArrows: c,
                     onScrollStart: O,
                     onScrollEnd: Q,
-                    autoCycle: u && !(v || _ || b || E || f),
+                    autoCycle: c && !(v || _ || b || E || x),
                     singleStep: !0,
                     scrollerRef: m,
                     controlRef: h,
-                    maskMarginMultiplier: c ? 2 : 0.75,
+                    maskMarginMultiplier: u ? 2 : 0.75,
                     children: (0, l.jsx)("div", {
                         className: lh.FO,
                         style: { "--custom-featured-tile-gap": "4px" },
@@ -4004,12 +4015,12 @@ function lE(e) {
                         onPointerLeave: () => j(!1),
                         children: R.map((e, t) =>
                             (0, l.jsx)(
-                                lu,
+                                lc,
                                 {
                                     questId: e.questId,
                                     duplicate: e.isDuplicate,
                                     sectionIdentifier: s,
-                                    children: (0, l.jsx)(sx, {
+                                    children: (0, l.jsx)(sf, {
                                         isInFeaturedSection: !0,
                                         isActive: t === N && !A,
                                         onMenuOpenChange: S,
@@ -4031,29 +4042,29 @@ function lE(e) {
     );
 }
 var lg = n(915655);
-function lx(e) {
+function lf(e) {
     return (0, l.jsxs)("div", {
         className: lg.kL,
         ...e,
         children: [
-            (0, l.jsx)("div", { className: a()(t4.m, lg.Gf), "aria-hidden": !0 }),
+            (0, l.jsx)("div", { className: a()(t2.m, lg.Gf), "aria-hidden": !0 }),
             (0, l.jsx)("div", {
                 className: lg.Jm,
                 "aria-hidden": !0,
                 children: Array.from({ length: 6 }).map((e, t) =>
-                    (0, l.jsx)("div", { className: a()(t4.m, lg.Vr) }, t),
+                    (0, l.jsx)("div", { className: a()(t2.m, lg.Vr) }, t),
                 ),
             }),
         ],
     });
 }
-var lf = n(384343);
+var lx = n(384343);
 function lv(e) {
     let { questContent: t, questIds: n, rowIndex: s, sectionIdentifier: i } = e,
-        { targetSectionIdentifier: a } = r.useContext(lc),
+        { targetSectionIdentifier: a } = r.useContext(lu),
         { useNewTile: o } = eQ.aD.useConfig({ location: tU.rE.QUEST_HOME_DESKTOP }),
-        { variant: c } = eQ.Mk.useConfig({ location: tU.rE.QUEST_HOME_DESKTOP }),
-        u = (0, t$.C)(),
+        { variant: u } = eQ.Mk.useConfig({ location: tU.rE.QUEST_HOME_DESKTOP }),
+        c = (0, t$.C)(),
         d = a === i,
         m = r.useCallback(
             (e) => {
@@ -4076,33 +4087,33 @@ function lv(e) {
             },
             [t, n.length, d],
         ),
-        h = c === eQ.d.LARGE_MASK_MARGIN;
+        h = u === eQ.d.LARGE_MASK_MARGIN;
     return (0, l.jsx)(th, {
-        maskWidth: (0, tr.Qm)(u),
+        maskWidth: (0, tr.Qm)(c),
         overflowAmount: 25,
         maskMarginMultiplier: h ? 2 : 0.75,
         onScrollEnd: m,
         children: (0, l.jsxs)("div", {
             style: {
-                "--custom-min-quest-tile-width": `${(0, tr.Hf)(u, h)}px`,
+                "--custom-min-quest-tile-width": `${(0, tr.Hf)(c, h)}px`,
                 "--custom-extra-spacing-placeholder-size": "5px",
                 "--custom-quest-tile-border-radius": `${o ? "var(--radius-xl)" : "10px"}`,
             },
-            className: lf.FO,
+            className: lx.FO,
             children: [
                 n.map((e, n) =>
                     (0, l.jsx)(
-                        lu,
+                        lc,
                         {
                             questId: e,
                             sectionIdentifier: i,
                             children: o
-                                ? (0, l.jsx)(sx, {
+                                ? (0, l.jsx)(sf, {
                                       questId: e,
                                       questContent: t,
                                       contentPosition: n,
                                       rowIndex: s,
-                                      className: lf.d,
+                                      className: lx.d,
                                       sourceQuestContent: t,
                                       sectionIdentifier: i,
                                   })
@@ -4112,7 +4123,7 @@ function lv(e) {
                                       questContent: t,
                                       contentPosition: n,
                                       rowIndex: s,
-                                      className: lf.d,
+                                      className: lx.d,
                                       sourceQuestContent: t,
                                       sectionIdentifier: i,
                                   }),
@@ -4120,14 +4131,14 @@ function lv(e) {
                         `animated-wrapper-${e}-${i}`,
                     ),
                 ),
-                (0, l.jsx)("div", { className: lf.fu }),
+                (0, l.jsx)("div", { className: lx.fu }),
             ],
         }),
     });
 }
 var lj = n(125822),
     l_ = n(977416);
-let lC = tb.A.Millis.WEEK;
+let lC = tT.A.Millis.WEEK;
 function lS() {
     let e = eH.A.quests;
     if (0 === eH.A.lastFetchedCurrentQuests || 0 === e.size) return !1;
@@ -4203,8 +4214,8 @@ let lb = function () {
             }),
             lT,
         ),
-        c = (0, F.T2)(),
-        u = (0, m.bG)([lN], () => lN.getDiscoveredAtByQuestId(), []),
+        u = (0, F.T2)(),
+        c = (0, m.bG)([lN], () => lN.getDiscoveredAtByQuestId(), []),
         d = r.useMemo(() => (e ? !(s || (a && !i)) : (i || !s) && 0 === o.length), [e, i, s, a, o.length]),
         { useNewTile: h } = eQ.aD.useConfig({ location: tU.rE.QUEST_HOME_DESKTOP }),
         E = e && !s,
@@ -4214,16 +4225,16 @@ let lb = function () {
                     ? []
                     : (0, lO.P_)({
                           allQuestIds: o,
-                          hero: c,
-                          discoveredAtByQuestId: u,
+                          hero: u,
+                          discoveredAtByQuestId: c,
                           isStaff: t,
                           isPreviewerOnAnyQuest: n,
                           useNewTile: h,
                       }),
-            [o, E, c, u, d, t, n, h],
+            [o, E, u, c, d, t, n, h],
         ),
-        x = r.useCallback((e) => g.find((t) => t.questIds.includes(e))?.identifier ?? null, [g]);
-    return { sections: g, isFetchingCurrentQuests: d, getSectionIdentifierForTargetedQuest: x };
+        f = r.useCallback((e) => g.find((t) => t.questIds.includes(e))?.identifier ?? null, [g]);
+    return { sections: g, isFetchingCurrentQuests: d, getSectionIdentifierForTargetedQuest: f };
 };
 var lA = n(113775);
 let lI = {
@@ -4236,20 +4247,20 @@ let lI = {
         [tr.gi.PREVIEW]: Z.uF.QUEST_HOME_PREVIEW_SECTION,
         [tr.gi.SPECIAL_QUESTS]: Z.uF.QUEST_HOME_SPECIAL_QUESTS_SECTION,
     },
-    lR = 4 * tb.A.Millis.SECOND;
+    lR = 4 * tT.A.Millis.SECOND;
 function lH(e) {
     let {
             waitForInitialFetch: t = !1,
             ScrollQueueComponent: n,
             scrollQueueRef: s,
             deepLinkedQuestId: i,
-            isLoadingQuestHomeHero: c,
-            className: u,
+            isLoadingQuestHomeHero: u,
+            className: c,
             ref: d,
         } = e,
         m = (0, o.zy)(),
         { useNewTile: h, useNewFeaturedTiles: E } = eQ.aD.useConfig({ location: tU.rE.QUEST_HOME_DESKTOP }),
-        { sections: g, isFetchingCurrentQuests: x, getSectionIdentifierForTargetedQuest: f } = lb(t),
+        { sections: g, isFetchingCurrentQuests: f, getSectionIdentifierForTargetedQuest: x } = lb(t),
         v = r.useRef(null),
         j = r.useRef(null),
         { showToast: _ } = sW(),
@@ -4271,9 +4282,9 @@ function lH(e) {
         })),
         M = r.useCallback(
             (e, t) => {
-                if (null == e || null == b || x || c) return !1;
-                t && (0, nc.sB)(e);
-                let n = f(e),
+                if (null == e || null == b || f || u) return !1;
+                t && (0, nu.sB)(e);
+                let n = x(e),
                     s = !0 === t && n !== tr.gi.FEATURED ? tr.gi.DISCOVERED : n;
                 if (null == n) return (_(e), !1);
                 let l = document.getElementById((0, nB.sT)(e, s ?? void 0));
@@ -4296,7 +4307,7 @@ function lH(e) {
                     !0)
                 );
             },
-            [h, E, S, T, Q, x, c, _, b, f],
+            [h, E, S, T, Q, f, u, _, b, x],
         );
     (r.useImperativeHandle(d, () => ({ scrollToQuest: M }), [M]),
         r.useLayoutEffect(() => {
@@ -4310,15 +4321,15 @@ function lH(e) {
         () => ({ targetQuestId: C, targetSectionIdentifier: p, highlightCount: O, highlightAnimationProgress: H }),
         [C, p, O, H],
     );
-    return (0, l.jsxs)(lc.Provider, {
+    return (0, l.jsxs)(lu.Provider, {
         value: y,
         children: [
-            null != n && (0, l.jsx)(n, { ref: s, scrollToQuest: M, isReady: null != b && !x && !c }),
+            null != n && (0, l.jsx)(n, { ref: s, scrollToQuest: M, isReady: null != b && !f && !u }),
             (0, l.jsx)("div", {
-                className: a()(lA.kL, u),
+                className: a()(lA.kL, c),
                 ref: v,
-                children: x
-                    ? (0, l.jsx)(lx, { role: "status", "aria-label": ei.intl.string(ei.t.ZTNur7) })
+                children: f
+                    ? (0, l.jsx)(lf, { role: "status", "aria-label": ei.intl.string(ei.t.ZTNur7) })
                     : g.length > 0
                       ? g.map((e, t) => {
                             let { identifier: n, questIds: s, title: r } = e;
@@ -4459,14 +4470,14 @@ function lP(e) {
 }
 function lq(e) {
     let { children: t, onQuestCtaClick: n, questHomeHero: s, isLoadingQuestHomeHero: r, hasSearchResults: i } = e,
-        { hasError: o, isLoading: c } = (0, eT.zT)(),
-        u = null != s && !o,
-        d = r || (u && c);
+        { hasError: o, isLoading: u } = (0, eT.zT)(),
+        c = null != s && !o,
+        d = r || (c && u);
     return (0, l.jsxs)("div", {
         className: a()(lk.iS, { [lk.R]: i }),
         children: [
             d && (0, l.jsx)(na, {}),
-            !r && (u ? (0, l.jsx)(ni, { hero: s, isBannerLoading: c, onQuestCtaClick: n }) : t),
+            !r && (c ? (0, l.jsx)(ni, { hero: s, isBannerLoading: u, onQuestCtaClick: n }) : t),
         ],
     });
 }
@@ -4495,7 +4506,7 @@ function lV(e) {
                         className: lw.G3,
                         children: ei.intl.string(ei.t.bWuKqh),
                     }),
-                    (0, l.jsx)(x.$, {
+                    (0, l.jsx)(f.$, {
                         variant: "primary",
                         text: ei.intl.string(ei.t.UQvCf7),
                         fullWidth: !0,
@@ -4514,9 +4525,9 @@ let lK = function (e) {
         { useNewTile: s } = eQ.aD.useConfig({ location: tU.rE.QUEST_HOME_DESKTOP }),
         { variant: i } = eQ.Mk.useConfig({ location: tU.rE.QUEST_HOME_DESKTOP }),
         o = r.useRef(null),
-        c = i === eQ.d.LARGE_MASK_MARGIN,
-        u = s ? 12 : 20,
-        d = sV(o, (0, tr.Hf)(n, c), u, 3);
+        u = i === eQ.d.LARGE_MASK_MARGIN,
+        c = s ? 12 : 20,
+        d = sV(o, (0, tr.Hf)(n, u), c, 3);
     return (0, l.jsxs)(v.B, {
         gap: 16,
         direction: "vertical",
@@ -4555,8 +4566,8 @@ let lK = function (e) {
                 : (0, l.jsx)("div", {
                       className: lz.Vg,
                       style: {
-                          "--custom-quest-search-tile-min-width": `${(0, tr.Hf)(n, c)}px`,
-                          "--custom-quest-grid-gap": `${u}px`,
+                          "--custom-quest-search-tile-min-width": `${(0, tr.Hf)(n, u)}px`,
+                          "--custom-quest-grid-gap": `${c}px`,
                       },
                       children:
                           null !== d &&
@@ -4565,7 +4576,7 @@ let lK = function (e) {
                                   ? (0, l.jsx)(
                                         nV,
                                         {
-                                            children: (0, l.jsx)(sx, {
+                                            children: (0, l.jsx)(sf, {
                                                 eagerLoadAssets: !0,
                                                 questId: e,
                                                 questContent: Z.uF.QUEST_HOME_SEARCH_RESULT,
@@ -4607,7 +4618,7 @@ var lJ = n(649852),
     lZ = n(379078),
     l0 = n(704554),
     l1 = n(823784);
-let l4 = {
+let l2 = {
         searchType: lZ.n.FUZZY,
         searchStringGenerator: function (e) {
             return [
@@ -4619,7 +4630,7 @@ let l4 = {
         sortType: lZ.r.JARO_WINKLER,
         throttleMs: 200,
     },
-    l5 = function () {
+    l4 = function () {
         let [e, t] = r.useState(""),
             [n, s] = r.useState(null),
             l = (0, m.yK)([eH.A], () =>
@@ -4628,21 +4639,21 @@ let l4 = {
             i = e.trim().toLowerCase(),
             a = "" !== i,
             o = r.useMemo(() => lX()(ew.gr, 1e3), []),
-            c = r.useCallback(() => {
+            u = r.useCallback(() => {
                 o.cancel();
                 let e = (0, l1.tv)();
                 (null != e &&
                     (0, ew.XH)({ searchSessionId: e.uuid, searchSessionDurationMs: Date.now() - e.createdAtTimestamp }),
                     (0, l1.l6)());
             }, [o]),
-            u = r.useCallback(() => {
-                (c(), t(""));
-            }, [c]);
+            c = r.useCallback(() => {
+                (u(), t(""));
+            }, [u]);
         r.useEffect(
             () => () => {
-                c();
+                u();
             },
-            [c],
+            [u],
         );
         let d = r.useCallback(
             (e) => {
@@ -4668,13 +4679,13 @@ let l4 = {
                             resultsCount: e.length,
                             hasResults: e.length > 0,
                         }));
-                } else u();
+                } else c();
             },
-            [a, i, o, u],
+            [a, i, o, c],
         );
-        return ((0, l0.RT)(i, l, d, l4), { matchingQuestIds: n, query: e, setQuery: t, onSearchClose: u });
+        return ((0, l0.RT)(i, l, d, l2), { matchingQuestIds: n, query: e, setQuery: t, onSearchClose: c });
     };
-var l2 = n(877227),
+var l5 = n(877227),
     l8 = n(839214);
 let l6 = Object.freeze({ tab: eO.NC.ALL }),
     l7 = (0, l8.D)((e) => ({
@@ -4690,7 +4701,7 @@ let l6 = Object.freeze({ tab: eO.NC.ALL }),
             let n = new URLSearchParams();
             n.set(eO.L1.TAB, t);
             let s = `${eB.BVt.QUEST_HOME}?${n.toString()}`;
-            (0, l2.pX)(s.toString());
+            (0, l5.pX)(s.toString());
         },
     }));
 var l3 = n(758836),
@@ -4698,15 +4709,15 @@ var l3 = n(758836),
 let re = r.createContext({});
 function rt(e) {
     let { backdrop: t, banner: n, children: s, header: i, withFullBleedBanner: a = !1 } = e,
-        { onScroll: o, scrollerRef: c } = r.useContext(re);
+        { onScroll: o, scrollerRef: u } = r.useContext(re);
     return (0, l.jsxs)(tl.X.Provider, {
-        value: c,
+        value: u,
         children: [
             i,
             (0, l.jsx)(ed, {}),
             (0, l.jsxs)(U.A, {
                 onScroll: o,
-                ref: c,
+                ref: u,
                 children: [
                     t,
                     a && n,
@@ -4730,25 +4741,25 @@ function rn(e) {
 function rs(e) {
     let { onLoadComplete: t, className: n, isVirtualCurrencyEnabled: s } = e,
         i = (0, m.bG)([C.Ay], () => C.Ay.useReducedMotion),
-        a = (0, m.bG)([ex.A], () => ex.A.isFocused()),
-        { ref: o, inViewport: c } = (0, sI.p)(),
-        u = r.useRef(null);
+        a = (0, m.bG)([ef.A], () => ef.A.isFocused()),
+        { ref: o, inViewport: u } = (0, sI.p)(),
+        c = r.useRef(null);
     if (
         (r.useEffect(() => {
-            u?.current != null &&
-                (u.current.paused || (a && c && !i)
-                    ? u.current.paused && !i && c && a && u.current.play()
-                    : u.current.pause());
-        }, [i, c, a]),
+            c?.current != null &&
+                (c.current.paused || (a && u && !i)
+                    ? c.current.paused && !i && u && a && c.current.play()
+                    : c.current.pause());
+        }, [i, u, a]),
         s)
     ) {
-        let e = (0, ef.TM)();
+        let e = (0, ex.TM)();
         return (0, l.jsx)(eT._M, {
             id: "QuestHomeHeroBackground_bannerVideo",
             children: (s) =>
                 (0, l.jsx)(A.A, {
                     ref: (e) => {
-                        ((u.current = e), (o.current = e), (s.current = e));
+                        ((c.current = e), (o.current = e), (s.current = e));
                     },
                     loop: !0,
                     muted: !0,
@@ -4807,7 +4818,7 @@ function rr(e) {
         buttons: s
             ? (0, l.jsxs)(g.e, {
                   children: [
-                      (0, l.jsx)(x.$, {
+                      (0, l.jsx)(f.$, {
                           variant: "overlay-primary",
                           text: ei.intl.string(ei.t["3bdWzt"]),
                           onClick: () =>
@@ -4817,18 +4828,18 @@ function rr(e) {
                                   analyticsSource: S.A.INTRO_TO_ORBS_QUEST_BANNER,
                               }),
                       }),
-                      (0, l.jsx)(x.$, {
+                      (0, l.jsx)(f.$, {
                           variant: "overlay-secondary",
                           text: ei.intl.string(ei.t["7kTAgJ"]),
                           onClick: i,
                       }),
                   ],
               })
-            : (0, l.jsx)(x.$, {
+            : (0, l.jsx)(f.$, {
                   variant: "overlay-primary",
                   text: ei.intl.string(ei.t.hvVgAZ),
                   onClick: i,
-                  icon: f.LinkExternalSmallIcon,
+                  icon: x.LinkExternalSmallIcon,
                   iconPosition: "end",
               }),
         background: (0, l.jsx)(rl, { onAssetLoad: t, isVirtualCurrencyEnabled: s }),
@@ -4840,10 +4851,10 @@ let ri = function (e) {
         s = (0, o.zy)(),
         i = (0, o.W6)(),
         E = r.useMemo(() => new URLSearchParams(s.search).getAll(eO.L1.AD_CREATIVE_IDS), [s.search]),
-        g = (u.Fr || u.v1) && E.length > 0,
-        x = (0, m.bG)([O.A], () => O.A.getState("quests")),
+        g = (c.Fr || c.v1) && E.length > 0,
+        f = (0, m.bG)([O.A], () => O.A.getState("quests")),
         {
-            selectedTab: f,
+            selectedTab: x,
             onSelectTab: C,
             tabs: A,
         } = (function (e) {
@@ -4877,7 +4888,7 @@ let ri = function (e) {
                 onSelectTab: a,
             };
         })({ withClaimedQuestsTab: !0 }),
-        { query: R, setQuery: H, matchingQuestIds: y, onSearchClose: L } = l5(),
+        { query: R, setQuery: H, matchingQuestIds: y, onSearchClose: L } = l4(),
         { onScroll: U } = (0, M.G)(),
         D = e_.A.getState().getUtmCurrentContext(),
         k = lF((e) => e.registerAssetLoad),
@@ -4888,17 +4899,17 @@ let ri = function (e) {
         r.useEffect(() => {
             let { current: e } = q;
             (0, p.x)({
-                name: c.ImpressionNames.QUEST_HOME,
-                type: c.ImpressionTypes.VIEW,
+                name: u.ImpressionNames.QUEST_HOME,
+                type: u.ImpressionTypes.VIEW,
                 properties: {
                     utm_source_current: e.utmSourceCurrent,
                     utm_medium_current: e.utmMediumCurrent,
                     utm_campaign_current: e.utmCampaignCurrent,
                     utm_content_current: e.utmContentCurrent,
-                    tab: f,
+                    tab: x,
                 },
             });
-        }, [f]),
+        }, [x]),
         (0, b.HU)({ location: ei.intl.string(ei.t.JALI2K) }),
         (0, em.Ay)());
     let w = r.useRef(null),
@@ -4925,7 +4936,7 @@ let ri = function (e) {
             Q.trigger();
         }, []),
         r.useEffect(() => {
-            if (g || null != x) return;
+            if (g || null != f) return;
             let e = new URLSearchParams(s.search),
                 n = e.get(eO.L1.TAB);
             if (n === eO.NC.PREVIEW_TOOL) {
@@ -4947,7 +4958,7 @@ let ri = function (e) {
                     params: { questId: (0, ej.uJ)(t) ? void 0 : t, sort: l, filter: r, tab: n, adCreativeIds: i },
                 });
             }
-        }, [s.search, x, i.action, s.hash, t, g]),
+        }, [s.search, f, i.action, s.hash, t, g]),
         r.useEffect(() => {
             t && (0, I.Dr)(h.M.QUEST_HOME_ENTRYPOINT_ONBOARDING);
         }, [t]));
@@ -4970,9 +4981,9 @@ let ri = function (e) {
                   children: (0, l.jsx)("div", {
                       className: a()(lk.kL, { [lk.KY]: !t }),
                       children: (0, l.jsxs)(rt, {
-                          backdrop: f === eO.NC.ALL && !ee && (0, l.jsx)(z, { hero: K }),
+                          backdrop: x === eO.NC.ALL && !ee && (0, l.jsx)(z, { hero: K }),
                           header: (0, l.jsx)(rn, {
-                              selectedTab: f,
+                              selectedTab: x,
                               onSelectTab: Z,
                               tabs: A,
                               endContent: (0, l.jsxs)(v.B, {
@@ -4999,7 +5010,7 @@ let ri = function (e) {
                               }),
                           }),
                           banner:
-                              f === eO.NC.ALL &&
+                              x === eO.NC.ALL &&
                               !es &&
                               (0, l.jsx)(
                                   eT.y5,
@@ -5024,9 +5035,9 @@ let ri = function (e) {
                               ),
                           children: [
                               ee && null != y && (0, l.jsx)(lK, { matchingQuestIds: y }),
-                              f === eO.NC.CLAIMED
+                              x === eO.NC.CLAIMED
                                   ? (0, l.jsx)(la, { onSelectTab: Z, className: ee ? lk.R : void 0 })
-                                  : f === eO.NC.PREVIEW_TOOL
+                                  : x === eO.NC.PREVIEW_TOOL
                                     ? (0, l.jsx)(sA, { className: ee ? lk.R : void 0 })
                                     : B
                                       ? (0, l.jsx)(n ? lM : lH, {
@@ -5038,7 +5049,7 @@ let ri = function (e) {
                                         })
                                       : (0, l.jsxs)(l.Fragment, {
                                             children: [
-                                                (0, l.jsx)(s4, { ref: W, GridComponent: n ? ly : sY }),
+                                                (0, l.jsx)(s2, { ref: W, GridComponent: n ? ly : sY }),
                                                 !ee && (0, l.jsx)(P, {}),
                                             ],
                                         }),

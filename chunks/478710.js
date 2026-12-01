@@ -703,7 +703,7 @@ if (null == e6 || "0.0.0" !== e6.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new eW.A().log(
-    `[BUILD INFO] Release Channel: ${e5}, Build Number: 683905, Version Hash: 7960c3705c57d859fc6dd55043b0490be941c2f4`,
+    `[BUILD INFO] Release Channel: ${e5}, Build Number: 683908, Version Hash: 06af308f36c4eae61f41b4733c62a04c98bdd42a`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eg.A.initBasic(),
@@ -775,7 +775,7 @@ let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "683905";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "683908";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || eF.Ay.setCrashInformation(eU.du.BuildNumber, r);
         let s = eV?.processUtils?.getLastCrash;
@@ -17084,7 +17084,7 @@ let pT = "isHideDevBanner",
                     className: to()(pg.Wz, pg.mr),
                     children: [
                         (0, b.jsx)(pm, { className: pg.Kk }),
-                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "683905" }),
+                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "683908" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })
@@ -24059,8 +24059,8 @@ let Sl = (0, tj.Fe)({
                 n.e(268152),
                 n.e(258690),
                 n.e(505468),
-            ]).then(n.bind(n, 515430)),
-        webpackId: 515430,
+            ]).then(n.bind(n, 31202)),
+        webpackId: 31202,
         name: "QuestHomePage",
         renderLoader: re.g4,
     }),
