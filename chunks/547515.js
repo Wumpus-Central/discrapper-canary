@@ -181,6 +181,7 @@ function k(e, t) {
         (s.set(t, (s.get(t) ?? 0) + 1), w(e) && l++);
     }
     let o = [
+        { label: "Campaign ID", value: e.id },
         { label: "Starts", value: M(e.start_date) },
         { label: "Ends", value: M(e.end_date) },
         {
