@@ -84,21 +84,21 @@ var eo = n(302223),
     eh = n(74848),
     eg = n(607399),
     eA = n(646514),
-    ev = n(305866),
-    eC = n(707554),
-    eE = n(95362),
-    ex = n(22231),
-    e_ = n(329921),
-    eb = n(805251),
-    ey = n(935154),
-    eT = n(780338);
+    ev = n(935154),
+    eC = n(780338);
 if (221552 != n.j) var C = n(192308);
-var eS = n(224640),
-    eI = n(165862),
-    eN = n(877784),
-    ej = n(812993),
-    eR = n(26137),
-    eO = n(473935),
+var eE = n(224640),
+    ex = n(165862),
+    e_ = n(877784),
+    eb = n(812993),
+    ey = n(26137),
+    eT = n(473935),
+    eS = n(305866),
+    eI = n(707554),
+    eN = n(95362),
+    ej = n(22231),
+    eR = n(329921),
+    eO = n(805251),
     eM = n(765671),
     eP = n(861304),
     ek = n(287809),
@@ -119,7 +119,7 @@ var eS = n(224640),
 function eQ(e) {
     return (0, i.jsx)("div", {
         className: eq.wE,
-        children: (0, i.jsx)(eI.W, {
+        children: (0, i.jsx)(ex.W, {
             "data-menu-migrated": !0,
             variant: "fixed",
             hideScroller: !0,
@@ -354,10 +354,10 @@ function ti(e) {
                 : void 0,
     });
 }
-var tl = n(176781),
-    tr = n(780964),
-    ta = n(766075),
-    ts = n(734066),
+var tl = n(734066),
+    tr = n(176781),
+    ta = n(780964),
+    ts = n(766075),
     to = n(419490),
     tu = n(409067),
     tc = n(271597),
@@ -393,7 +393,7 @@ function tM(e) {
         );
     return (0, i.jsx)(tC.$, {
         onClick: a,
-        icon: ex.PencilIcon,
+        icon: ej.PencilIcon,
         variant: n,
         size: "sm",
         text: eY.intl.string(eY.t.bt75uw),
@@ -430,7 +430,7 @@ let tU = l.memo(function (e) {
                         n &&
                             (0, i.jsx)("div", {
                                 className: tw.Ad,
-                                children: (0, i.jsx)(eb.E, { type: "new", variant: "primary" }),
+                                children: (0, i.jsx)(eO.E, { type: "new", variant: "primary" }),
                             }),
                         (0, i.jsxs)(tD.h, {
                             isVisible: c,
@@ -531,7 +531,7 @@ function tH(e) {
                                     text: eY.intl.string(tB.default["55C2MH"]),
                                     children: (0, i.jsx)(th.K, {
                                         onClick: () => t(),
-                                        icon: tl.ClipsIcon,
+                                        icon: tr.ClipsIcon,
                                         size: "sm",
                                         variant: "icon-only",
                                         "aria-label": eY.intl.string(tB.default["55C2MH"]),
@@ -636,7 +636,7 @@ function tW(e) {
 }
 function tz(e) {
     let { onClose: t, popoutContainerRef: n } = e,
-        r = (0, ts.sw)(),
+        r = (0, tl.sw)(),
         a = !(0, c.bG)([to.Ay], () => to.Ay.getSettings().showPovClipsInGallery),
         s = (0, c.bG)(
             [to.Ay],
@@ -658,14 +658,14 @@ function tz(e) {
             [t],
         ),
         u = l.useCallback(() => {
-            (t(), (0, ta.openUserSettings)(tr.X.CLIPS_PANEL));
+            (t(), (0, ts.openUserSettings)(ta.X.CLIPS_PANEL));
         }, [t]);
     return r
         ? (0, i.jsx)(e$, {
               action: "PRESS_CLIPS",
-              icon: tl.ClipsIcon,
+              icon: tr.ClipsIcon,
               label: eY.intl.string(eY.t.z2jK6X),
-              trailing: s > 0 ? (0, i.jsx)(ej.hV, { count: s }) : null,
+              trailing: s > 0 ? (0, i.jsx)(eb.hV, { count: s }) : null,
               onClick: () => o(),
               submenuTargetElementRef: n,
               submenuAlign: "bottom",
@@ -956,9 +956,9 @@ function nF(e) {
         N = l.useMemo(
             () =>
                 u === nw.Y0.NEW_ACHIEVEMENT
-                    ? (0, i.jsx)(eb.E, { type: "new", variant: "primary" })
+                    ? (0, i.jsx)(eO.E, { type: "new", variant: "primary" })
                     : u === nw.Y0.UNCLAIMED_ACHIEVEMENT
-                      ? (0, i.jsx)(eb.E, { type: { text: eY.intl.string(eY.t.O13yhz) }, variant: "primary" })
+                      ? (0, i.jsx)(eO.E, { type: { text: eY.intl.string(eY.t.O13yhz) }, variant: "primary" })
                       : null,
             [u],
         ),
@@ -1554,7 +1554,7 @@ function iA(e) {
         hasSubmenu: r,
         label: (0, nb.MU)(t),
         subtext: l,
-        iconLeft: () => (0, i.jsx)(ey.nW, { status: t, size: 10 }),
+        iconLeft: () => (0, i.jsx)(ev.nW, { status: t, size: 10 }),
         leadingAccessory: { type: "status", status: t },
         action: () => {
             (0, ip.A)({ nextStatus: t, prevStatus: n });
@@ -1653,8 +1653,8 @@ function i_(e) {
                                           keepItemStyles: !0,
                                           hasSubmenu: !0,
                                           label: eY.intl.string(eY.t.gJRnwK),
-                                          iconLeft: eT.BellSlashIcon,
-                                          leadingAccessory: { type: "icon", icon: eT.BellSlashIcon },
+                                          iconLeft: eC.BellSlashIcon,
+                                          leadingAccessory: { type: "icon", icon: eC.BellSlashIcon },
                                           badge: { text: eY.intl.string(eY.t.ApAu9f) },
                                           subtext:
                                               null != l && "0" !== l
@@ -1846,11 +1846,130 @@ function i_(e) {
         Z = (0, K.FX)("UserProfileAccountPopout"),
         J = (0, t2.A)((e) => e.shouldScrollToOrbsMenuItem),
         { enabled: ee } = nz.useConfig({ location: "UserProfileAccountPopout" }),
-        [et, en] = (0, tZ.kn)([d.M.DISPLAY_NAME_STYLES_FLYWHEEL_EDIT_PROFILE_NEW_BADGE], {
+        et = (0, tl.sw)(),
+        [en, ei] = (0, tZ.kn)([d.M.DISPLAY_NAME_STYLES_FLYWHEEL_EDIT_PROFILE_NEW_BADGE], {
             groupName: void 0,
             bypassAutoDismiss: !0,
         }),
-        ei = l.useId();
+        el = l.useId(),
+        ea =
+            Z &&
+            (0, i.jsx)(nv.A.Overlay, {
+                className: eq.g0,
+                children: (0, i.jsx)(eX, { children: (0, i.jsx)(ti, { onClose: n }) }),
+            }),
+        es = (0, i.jsx)(e$, {
+            action: "PRESS_SET_STATUS",
+            label: (0, i.jsx)(id, {}),
+            sublabel: null != y && y,
+            icon: () => (0, i.jsx)(ev.nW, { status: b, size: 12 }),
+            trailing: (S || b === er.clD.DND) && (0, i.jsx)(eC.BellSlashIcon, { size: "xxs" }),
+            renderSubmenu: eg.Fr
+                ? void 0
+                : (e) => {
+                      let { closePopout: t } = e;
+                      return (0, i.jsx)(eQ, {
+                          navId: "set-status-submenu",
+                          className: eq.hQ,
+                          "aria-label": eY.intl.string(eY.t.E13trI),
+                          onClose: t,
+                          children: N,
+                      });
+                  },
+            onClick: eg.Fr
+                ? () => {
+                      (n(),
+                          (0, C.mM)(
+                              () =>
+                                  new Promise((e) =>
+                                      e((e) => {
+                                          let { onClose: t, ...n } = e;
+                                          return (0, i.jsx)(eE.d, {
+                                              onClose: t,
+                                              ...n,
+                                              size: "sm",
+                                              "aria-label": eY.intl.string(eY.t["3Uj+2p"]),
+                                              children: (0, i.jsx)(ex.W, {
+                                                  "data-menu-migrated": !0,
+                                                  navId: "set-status-submenu-mobile-web",
+                                                  variant: "fixed",
+                                                  "aria-label": eY.intl.string(eY.t.E13trI),
+                                                  hideScroller: !0,
+                                                  onClose: t,
+                                                  onSelect: void 0,
+                                                  children: N,
+                                              }),
+                                          });
+                                      }),
+                                  ),
+                          ));
+                  }
+                : void 0,
+        }),
+        eo =
+            M &&
+            (0, i.jsx)(e$, {
+                action: "PRESS_VIEW_BADGES",
+                icon: e_.RibbonIcon,
+                label: eY.intl.string(eY.t.l6w3Vj),
+                trailing:
+                    D > 0
+                        ? (0, i.jsxs)(i.Fragment, {
+                              children: [
+                                  (0, i.jsx)(eb.hV, {
+                                      count: D,
+                                      color: eA.A.colors.BADGE_PRIMARY_BACKGROUND.css,
+                                      "aria-hidden": !0,
+                                  }),
+                                  (0, i.jsx)(A.A, { children: eY.intl.formatToPlainString(eY.t.v9Dvub, { count: D }) }),
+                              ],
+                          })
+                        : null,
+                onClick: () => {
+                    ((0, eP.default)({
+                        actionName: "badge_directory_opened",
+                        displayedUserId: t.id,
+                        isSociallyNavigated: !1,
+                        hasUnreadIndicator: D > 0,
+                        source: "account_popout",
+                    }),
+                        n(),
+                        (0, eF.openBadgeDirectoryModal)({ viewingCurrentUserBadges: !0 }));
+                },
+            }),
+        eu = (0, i.jsx)(tz, { onClose: n, popoutContainerRef: E }),
+        ec =
+            X &&
+            (0, i.jsx)(nF, { popoutContainerRef: E, scrollerRef: G, shouldScrollIntoView: J, onCloseAccountPopout: n }),
+        ed = (0, i.jsx)(e$, {
+            action: "PRESS_SWITCH_ACCOUNTS",
+            icon: ey.UserCircleIcon,
+            label: eY.intl.string(eY.t.oMNyYN),
+            onClick: () => {
+                (n(), (0, n0.A)());
+            },
+            renderSubmenu: (e) => {
+                let { closePopout: t } = e;
+                return (0, i.jsx)(eQ, {
+                    navId: "switch-accounts-submenu",
+                    "aria-label": eY.intl.string(eY.t.wFhVqL),
+                    onClose: t,
+                    children: j,
+                });
+            },
+        }),
+        em =
+            !__OVERLAY__ &&
+            n_.p5 &&
+            I &&
+            (0, i.jsx)(e$, {
+                action: "COPY_USER_ID",
+                icon: eT.IdIcon,
+                label: eY.intl.string(eY.t["/AXYnE"]),
+                onClick: () => {
+                    ((0, n_.C)(t.id), n());
+                },
+            });
     return (0, i.jsx)(k.f5, {
         value: g,
         children: (0, i.jsx)(no.of, {
@@ -1859,16 +1978,16 @@ function i_(e) {
             fetchStartedAt: h?.fetchStartedAt,
             fetchEndedAt: h?.fetchEndedAt,
             isLoaded: h?.isLoaded,
-            children: (0, i.jsxs)(ev.l, {
+            children: (0, i.jsxs)(eS.l, {
                 ref: E,
-                "aria-labelledby": ei,
+                "aria-labelledby": el,
                 className: a()(eq.jC, u),
                 "data-layer": "base",
                 children: [
                     (0, i.jsx)(A.A, {
-                        children: (0, i.jsx)(eC.H, { id: ei, children: eY.intl.string(eY.t["5fWB8U"]) }),
+                        children: (0, i.jsx)(eI.H, { id: el, children: eY.intl.string(eY.t["5fWB8U"]) }),
                     }),
-                    (0, i.jsxs)(eC.F, {
+                    (0, i.jsxs)(eI.F, {
                         children: [
                             (0, i.jsxs)(nv.A, {
                                 className: eq.BK,
@@ -1895,7 +2014,7 @@ function i_(e) {
                                             }),
                                         ],
                                     }),
-                                    (0, i.jsxs)(eE.Ip, {
+                                    (0, i.jsxs)(eN.Ip, {
                                         ref: G,
                                         className: eq.rf,
                                         style: { pointerEvents: W ? "none" : void 0 },
@@ -1935,228 +2054,93 @@ function i_(e) {
                                                 onOpenUserProfileModal: Y,
                                                 onClose: n,
                                             }),
-                                            ee &&
-                                                (0, i.jsxs)("div", {
-                                                    ref: U,
-                                                    className: eq.Gv,
-                                                    children: [
-                                                        (0, i.jsx)(eK.FD, {
-                                                            action: "EDIT_PROFILE",
-                                                            variant: "primary",
-                                                            size: "md",
-                                                            fullWidth: !0,
-                                                            icon: ex.PencilIcon,
-                                                            text: eY.intl.string(eY.t.s5vZlQ),
-                                                            "aria-label":
-                                                                null != et
-                                                                    ? `${eY.intl.string(eY.t.s5vZlQ)}, ${eY.intl.string(eY.t.y2b7CA)}`
-                                                                    : void 0,
-                                                            onClick: function () {
-                                                                (null != et && en(ir.i.TAKE_ACTION), $());
-                                                            },
-                                                        }),
-                                                        null != et && (0, i.jsx)(e_.N, { className: eq.zW }),
-                                                    ],
-                                                }),
-                                            (0, i.jsxs)("div", {
-                                                className: eq.T_,
-                                                children: [
-                                                    Z &&
-                                                        (0, i.jsx)(nv.A.Overlay, {
-                                                            className: eq.g0,
-                                                            children: (0, i.jsx)(eX, {
-                                                                children: (0, i.jsx)(ti, { onClose: n }),
-                                                            }),
-                                                        }),
-                                                    (0, i.jsx)(nv.A.Overlay, {
-                                                        className: eq.g0,
-                                                        children: (0, i.jsxs)(eX, {
-                                                            children: [
-                                                                !ee &&
-                                                                    (0, i.jsx)(e$, {
-                                                                        action: "EDIT_PROFILE",
-                                                                        label: eY.intl.string(eY.t.s5vZlQ),
-                                                                        icon: ex.PencilIcon,
-                                                                        trailing:
-                                                                            null != et
-                                                                                ? (0, i.jsx)("div", {
-                                                                                      className: eq.IO,
-                                                                                      "aria-hidden": !0,
-                                                                                      children: (0, i.jsx)(eb.E, {
-                                                                                          type: "new",
-                                                                                          variant: "primary",
-                                                                                      }),
-                                                                                  })
-                                                                                : null,
-                                                                        onClick: () => {
-                                                                            (null != et && en(ir.i.TAKE_ACTION), $());
-                                                                        },
-                                                                        ref: U,
-                                                                    }),
-                                                                (0, i.jsx)(e$, {
-                                                                    action: "PRESS_SET_STATUS",
-                                                                    label: (0, i.jsx)(id, {}),
-                                                                    sublabel: null != y && y,
-                                                                    icon: () =>
-                                                                        (0, i.jsx)(ey.nW, { status: b, size: 12 }),
-                                                                    trailing:
-                                                                        (S || b === er.clD.DND) &&
-                                                                        (0, i.jsx)(eT.BellSlashIcon, { size: "xxs" }),
-                                                                    renderSubmenu: eg.Fr
-                                                                        ? void 0
-                                                                        : (e) => {
-                                                                              let { closePopout: t } = e;
-                                                                              return (0, i.jsx)(eQ, {
-                                                                                  navId: "set-status-submenu",
-                                                                                  className: eq.hQ,
-                                                                                  "aria-label": eY.intl.string(
-                                                                                      eY.t.E13trI,
-                                                                                  ),
-                                                                                  onClose: t,
-                                                                                  children: N,
-                                                                              });
+                                            ee
+                                                ? (0, i.jsxs)(i.Fragment, {
+                                                      children: [
+                                                          (0, i.jsxs)("div", {
+                                                              ref: U,
+                                                              className: eq.Gv,
+                                                              children: [
+                                                                  (0, i.jsx)(eK.FD, {
+                                                                      action: "EDIT_PROFILE",
+                                                                      variant: "primary",
+                                                                      size: "md",
+                                                                      fullWidth: !0,
+                                                                      icon: ej.PencilIcon,
+                                                                      text: eY.intl.string(eY.t.s5vZlQ),
+                                                                      "aria-label":
+                                                                          null != en
+                                                                              ? `${eY.intl.string(eY.t.s5vZlQ)}, ${eY.intl.string(eY.t.y2b7CA)}`
+                                                                              : void 0,
+                                                                      onClick: function () {
+                                                                          (null != en && ei(ir.i.TAKE_ACTION), $());
+                                                                      },
+                                                                  }),
+                                                                  null != en && (0, i.jsx)(eR.N, { className: eq.zW }),
+                                                              ],
+                                                          }),
+                                                          (0, i.jsxs)("div", {
+                                                              className: eq.T_,
+                                                              children: [
+                                                                  ea,
+                                                                  (M || X || et) &&
+                                                                      (0, i.jsx)(nv.A.Overlay, {
+                                                                          className: eq.g0,
+                                                                          children: (0, i.jsxs)(eX, {
+                                                                              children: [eo, ec, eu],
+                                                                          }),
+                                                                      }),
+                                                                  (0, i.jsx)(nv.A.Overlay, {
+                                                                      className: eq.g0,
+                                                                      children: (0, i.jsxs)(eX, {
+                                                                          children: [es, ed, em],
+                                                                      }),
+                                                                  }),
+                                                              ],
+                                                          }),
+                                                      ],
+                                                  })
+                                                : (0, i.jsxs)("div", {
+                                                      className: eq.T_,
+                                                      children: [
+                                                          ea,
+                                                          (0, i.jsx)(nv.A.Overlay, {
+                                                              className: eq.g0,
+                                                              children: (0, i.jsxs)(eX, {
+                                                                  children: [
+                                                                      (0, i.jsx)(e$, {
+                                                                          action: "EDIT_PROFILE",
+                                                                          label: eY.intl.string(eY.t.s5vZlQ),
+                                                                          icon: ej.PencilIcon,
+                                                                          trailing:
+                                                                              null != en
+                                                                                  ? (0, i.jsx)("div", {
+                                                                                        className: eq.IO,
+                                                                                        "aria-hidden": !0,
+                                                                                        children: (0, i.jsx)(eO.E, {
+                                                                                            type: "new",
+                                                                                            variant: "primary",
+                                                                                        }),
+                                                                                    })
+                                                                                  : null,
+                                                                          onClick: () => {
+                                                                              (null != en && ei(ir.i.TAKE_ACTION), $());
                                                                           },
-                                                                    onClick: eg.Fr
-                                                                        ? () => {
-                                                                              (n(),
-                                                                                  (0, C.mM)(
-                                                                                      () =>
-                                                                                          new Promise((e) =>
-                                                                                              e((e) => {
-                                                                                                  let {
-                                                                                                      onClose: t,
-                                                                                                      ...n
-                                                                                                  } = e;
-                                                                                                  return (0, i.jsx)(
-                                                                                                      eS.d,
-                                                                                                      {
-                                                                                                          onClose: t,
-                                                                                                          ...n,
-                                                                                                          size: "sm",
-                                                                                                          "aria-label":
-                                                                                                              eY.intl.string(
-                                                                                                                  eY.t[
-                                                                                                                      "3Uj+2p"
-                                                                                                                  ],
-                                                                                                              ),
-                                                                                                          children: (0,
-                                                                                                          i.jsx)(eI.W, {
-                                                                                                              "data-menu-migrated":
-                                                                                                                  !0,
-                                                                                                              navId: "set-status-submenu-mobile-web",
-                                                                                                              variant:
-                                                                                                                  "fixed",
-                                                                                                              "aria-label":
-                                                                                                                  eY.intl.string(
-                                                                                                                      eY
-                                                                                                                          .t
-                                                                                                                          .E13trI,
-                                                                                                                  ),
-                                                                                                              hideScroller:
-                                                                                                                  !0,
-                                                                                                              onClose:
-                                                                                                                  t,
-                                                                                                              onSelect:
-                                                                                                                  void 0,
-                                                                                                              children:
-                                                                                                                  N,
-                                                                                                          }),
-                                                                                                      },
-                                                                                                  );
-                                                                                              }),
-                                                                                          ),
-                                                                                  ));
-                                                                          }
-                                                                        : void 0,
-                                                                }),
-                                                                M &&
-                                                                    (0, i.jsx)(e$, {
-                                                                        action: "PRESS_VIEW_BADGES",
-                                                                        icon: eN.RibbonIcon,
-                                                                        label: eY.intl.string(eY.t.l6w3Vj),
-                                                                        trailing:
-                                                                            D > 0
-                                                                                ? (0, i.jsxs)(i.Fragment, {
-                                                                                      children: [
-                                                                                          (0, i.jsx)(ej.hV, {
-                                                                                              count: D,
-                                                                                              color: eA.A.colors
-                                                                                                  .BADGE_PRIMARY_BACKGROUND
-                                                                                                  .css,
-                                                                                              "aria-hidden": !0,
-                                                                                          }),
-                                                                                          (0, i.jsx)(A.A, {
-                                                                                              children:
-                                                                                                  eY.intl.formatToPlainString(
-                                                                                                      eY.t.v9Dvub,
-                                                                                                      { count: D },
-                                                                                                  ),
-                                                                                          }),
-                                                                                      ],
-                                                                                  })
-                                                                                : null,
-                                                                        onClick: () => {
-                                                                            ((0, eP.default)({
-                                                                                actionName: "badge_directory_opened",
-                                                                                displayedUserId: t.id,
-                                                                                isSociallyNavigated: !1,
-                                                                                hasUnreadIndicator: D > 0,
-                                                                                source: "account_popout",
-                                                                            }),
-                                                                                n(),
-                                                                                (0, eF.openBadgeDirectoryModal)({
-                                                                                    viewingCurrentUserBadges: !0,
-                                                                                }));
-                                                                        },
-                                                                    }),
-                                                                (0, i.jsx)(tz, { onClose: n, popoutContainerRef: E }),
-                                                                X &&
-                                                                    (0, i.jsx)(nF, {
-                                                                        popoutContainerRef: E,
-                                                                        scrollerRef: G,
-                                                                        shouldScrollIntoView: J,
-                                                                        onCloseAccountPopout: n,
-                                                                    }),
-                                                            ],
-                                                        }),
-                                                    }),
-                                                    (0, i.jsx)(nv.A.Overlay, {
-                                                        className: eq.g0,
-                                                        children: (0, i.jsxs)(eX, {
-                                                            children: [
-                                                                (0, i.jsx)(e$, {
-                                                                    action: "PRESS_SWITCH_ACCOUNTS",
-                                                                    icon: eR.UserCircleIcon,
-                                                                    label: eY.intl.string(eY.t.oMNyYN),
-                                                                    onClick: () => {
-                                                                        (n(), (0, n0.A)());
-                                                                    },
-                                                                    renderSubmenu: (e) => {
-                                                                        let { closePopout: t } = e;
-                                                                        return (0, i.jsx)(eQ, {
-                                                                            navId: "switch-accounts-submenu",
-                                                                            "aria-label": eY.intl.string(eY.t.wFhVqL),
-                                                                            onClose: t,
-                                                                            children: j,
-                                                                        });
-                                                                    },
-                                                                }),
-                                                                !__OVERLAY__ &&
-                                                                    n_.p5 &&
-                                                                    I &&
-                                                                    (0, i.jsx)(e$, {
-                                                                        action: "COPY_USER_ID",
-                                                                        icon: eO.IdIcon,
-                                                                        label: eY.intl.string(eY.t["/AXYnE"]),
-                                                                        onClick: () => {
-                                                                            ((0, n_.C)(t.id), n());
-                                                                        },
-                                                                    }),
-                                                            ],
-                                                        }),
-                                                    }),
-                                                ],
-                                            }),
+                                                                          ref: U,
+                                                                      }),
+                                                                      es,
+                                                                      eo,
+                                                                      eu,
+                                                                      ec,
+                                                                  ],
+                                                              }),
+                                                          }),
+                                                          (0, i.jsx)(nv.A.Overlay, {
+                                                              className: eq.g0,
+                                                              children: (0, i.jsxs)(eX, { children: [ed, em] }),
+                                                          }),
+                                                      ],
+                                                  }),
                                         ],
                                     }),
                                     h?.profileEffect != null &&
@@ -2260,7 +2244,7 @@ function iQ(e) {
 var i$ = n(206248);
 function iX(e) {
     let { targetElementRef: t, markAsDismissed: n, onCheckItOut: l, position: r, shouldShow: a = !0, children: s } = e,
-        o = (0, ts.sw)();
+        o = (0, tl.sw)();
     return (0, i.jsxs)(i.Fragment, {
         children: [
             s,
@@ -3023,7 +3007,7 @@ function l0(e) {
             {
                 text: eY.intl.string(eY.t.NENZhS),
                 onClick: function () {
-                    ((0, ta.openUserSettings)(tr.X.NOTIFICATION_HOLIDAY_SOUNDPACK, { analyticsLocations: l }),
+                    ((0, ts.openUserSettings)(ta.X.NOTIFICATION_HOLIDAY_SOUNDPACK, { analyticsLocations: l }),
                         t(ir.i.TAKE_ACTION));
                 },
             },
@@ -3038,7 +3022,7 @@ var l1 = n(88001),
 function l5(e) {
     let { targetElementRef: t, shouldShow: n, onDismiss: r } = e,
         a = l.useCallback(() => {
-            (r(), (0, ta.openUserSettings)(tr.X.SUBSCRIPTIONS_PANEL));
+            (r(), (0, ts.openUserSettings)(ta.X.SUBSCRIPTIONS_PANEL));
         }, [r]);
     return (0, i.jsx)(n3.A, {
         targetElementRef: t,
@@ -3061,7 +3045,7 @@ function l7(e) {
         a = nN.KP.useSetting(),
         s = r && a !== l6.KP.FRIENDS_AND_ALL_GUILDS,
         o = l.useCallback(() => {
-            (t(ir.i.TAKE_ACTION), (0, ta.openUserSettings)(tr.X.PROFILE_PRIVACY_CATEGORY));
+            (t(ir.i.TAKE_ACTION), (0, ts.openUserSettings)(ta.X.PROFILE_PRIVACY_CATEGORY));
         }, [t]),
         u = l.useCallback(() => {
             t(ir.i.USER_DISMISS);
@@ -3119,7 +3103,7 @@ function l4(e) {
         }, [a]),
         g = ef.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, l9.A)("1796158981021", !0);
+        let e = (0, l9.A)("1796159699850", !0);
         t =
             null != e
                 ? eY.intl.formatToPlainString(eY.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
@@ -3323,7 +3307,7 @@ class ra extends l.PureComponent {
     };
     handleOpenAccountSettings = () => {
         (this.dismissTooltips(),
-            iD.A.isConnected() ? (0, ta.openUserSettings)(tr.X.VOICE_AND_VIDEO_PANEL) : (0, ta.openUserSettings)());
+            iD.A.isConnected() ? (0, ts.openUserSettings)(ta.X.VOICE_AND_VIDEO_PANEL) : (0, ts.openUserSettings)());
     };
     handleOpenSettingsContextMenu = (e) => {
         let { currentUser: t } = this.props;

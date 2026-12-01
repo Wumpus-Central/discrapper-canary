@@ -5,12 +5,11 @@ var i = n(679677),
     l = n(707328);
 let o = new Set([i.j.SPENDING_LIMIT_REACHED, i.j.SPENDING_LIMIT_WILL_EXCEED]),
     d = new Set([i.j.INSUFFICIENT_ORB_BALANCE]),
-    c = new Set([r.Re.DRAFT, r.Re.SIGNING_FAILED]),
-    u = new Set([i.j.PAYMENT_SOURCE_INVALID_BILLING_ADDRESS, i.j.PAYMENT_SOURCE_REQUIRED]);
-function _(e) {
+    c = new Set([r.Re.DRAFT, r.Re.SIGNING_FAILED]);
+function u(e) {
     return o.has(e);
 }
-function E(e) {
+function _(e) {
     return e === i.j.ORDER_HYDRATION_DRIFT;
 }
 n.d(
@@ -21,17 +20,13 @@ n.d(
             if (!c.has(e)) return null;
             let n = null;
             for (let { reason_code: e, actionable: i } of t)
-                if (!(i || E(e))) {
-                    if (_(e)) return e;
+                if (!(i || _(e))) {
+                    if (u(e)) return e;
                     null != n || d.has(e) || (n = e);
                 }
             return n;
         },
-        OP: function (e) {
-            for (let { reason_code: t } of e) if (u.has(t)) return t;
-            return null;
-        },
-        bH: _,
+        bH: u,
         f$: function (e, t) {
             switch (e) {
                 case i.j.SPENDING_LIMIT_REACHED:
@@ -53,6 +48,6 @@ n.d(
                     return t;
             }
         },
-        hR: E,
+        hR: _,
     },
 );
