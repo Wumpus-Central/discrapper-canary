@@ -484,6 +484,23 @@
     width: 100%
 }
 
+.centered_xUm6kF {
+    position: relative;
+    width: -moz-fit-content;
+    width: fit-content
+}
+
+.centered_xUm6kF .width_xUm6kF {
+    padding-inline-end: 0
+}
+
+.centered_xUm6kF .rive_xUm6kF {
+    font-size: 179.2px;
+    inset: 0;
+    position: absolute;
+    transform: translateX(.05em)
+}
+
 .stat_6tX_8K {
     align-items: center;
     display: flex;
@@ -1398,4 +1415,4 @@
     z-index: 1
 }
 
-/*# sourceMappingURL=34494.c96d5dba0fe57197.css.map*/
+/*# sourceMappingURL=34494.ecf434bec5e7c67d.css.map*/

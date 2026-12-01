@@ -1,22 +1,29 @@
-a.d(e, { w: () => c });
+a.d(e, { j: () => c });
 var i = a(477900),
     o = a(582128);
 let r =
-    "https://cdn.discordapp.com/assets/content/b5a7e4dd53b173c7d1f38ddbd65142267a79529a228987d184c858c16c21ddf6.riv";
+    "https://cdn.discordapp.com/assets/content/5f0d9bbf9b8f98c8ed160086f28c299c41c0529f66a0ad13246f939059d06f27.riv";
 var g = a(729901),
     n = a(611361),
     m = a(799226),
     u = a(752540);
 let f = {
-        Artboard: { reducedMotion: "boolean", TextColor: "color", "Fire CountUp": "trigger", DisplayValue: "number" },
+        Artboard: {
+            DisplayValueString: "string",
+            reducedMotion: "boolean",
+            TextColor: "color",
+            "Fire CountUp": "trigger",
+            DisplayValue: "number",
+        },
     },
-    I = { Artboard: ["Instance"] },
+    I = { Artboard: ["default", "reducedMotion"] },
     d = { Artboard: ["State Machine 1"] },
     s = {
         Artboard: function (t) {
             let { dataBinding: e, onDataBindingChange: a } = t,
                 { instance: i, reducedMotionEnabled: o, playIfNeeded: r } = (0, n.o)();
             return (
+                (0, u.k6)("DisplayValueString", i, e?.DisplayValueString, a?.DisplayValueString, r),
                 (0, u.Dr)("reducedMotion", i, e?.reducedMotion ?? o, void 0, r),
                 (0, u.QJ)("TextColor", i, e?.TextColor, a?.TextColor, r),
                 (0, u.zJ)("Fire CountUp", i, e?.["Fire CountUp"], a?.["Fire CountUp"], r),
