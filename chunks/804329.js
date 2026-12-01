@@ -19,8 +19,8 @@ var l = t(477900),
     E = t(688810),
     p = t(915089),
     R = t(410540),
-    C = t(7584),
-    y = t(208971),
+    y = t(7584),
+    C = t(208971),
     v = t(46653),
     j = t(562153),
     P = t(183555),
@@ -29,7 +29,7 @@ var l = t(477900),
     b = t(265872),
     _ = t(403777),
     L = t(462887),
-    M = t(201614),
+    M = t(298737),
     U = t(413599),
     O = t(403362),
     w = t(427262),
@@ -181,8 +181,9 @@ function en(e) {
                 }
             );
         }, [d, f]),
-        (0, l.jsx)(M.default, {
-            headerClassName: T ? ee.X : void 0,
+        (0, l.jsx)(M.A, {
+            location: "user_profile_react",
+            legacyHeaderClassName: T ? ee.X : void 0,
             guildId: t ?? void 0,
             closePopout: J.tE,
             onSelectEmoji: async (e) => {
@@ -270,7 +271,7 @@ function ec(e) {
         [x, E] = i.useState((0, ea.x7)(m)),
         p = i.useRef(!1),
         R = i.useRef(null),
-        C = i.useCallback(
+        y = i.useCallback(
             (e) => {
                 e.key === Z.dh.ESCAPE && (e.stopPropagation(), S());
             },
@@ -279,12 +280,12 @@ function ec(e) {
     i.useEffect(() => {
         u?.(R?.current);
     }, [R, u]);
-    let y = { [eo.h5]: s === G.dS.STATUS, [eo.my]: s === G.dS.AVATAR, [eo.Eb]: s === G.dS.ACTIVITY };
+    let C = { [eo.h5]: s === G.dS.STATUS, [eo.my]: s === G.dS.AVATAR, [eo.Eb]: s === G.dS.ACTIVITY };
     return (0, l.jsx)(el.l, {
         ref: R,
-        onKeyDown: C,
+        onKeyDown: y,
         children: (0, l.jsx)("div", {
-            className: r()(eo.kL, y, { [eo.GE]: null != T }),
+            className: r()(eo.kL, C, { [eo.GE]: null != T }),
             children: (0, l.jsx)(er.Ay, {
                 parentModalKey: c,
                 emojiPickerCloseOnModalOuterClick: !0,
@@ -561,7 +562,7 @@ function eR(e) {
         }),
     });
 }
-function eC(e) {
+function ey(e) {
     let { onCloseProfile: n, prompt: i, addButtonRef: a, ref: s } = e,
         o = (0, p.GV)(),
         { analyticsLocations: u } = (0, E.Ay)(),
@@ -635,7 +636,7 @@ function eC(e) {
         ],
     });
 }
-function ey(e) {
+function eC(e) {
     let {
             emoji: n,
             text: t,
@@ -645,8 +646,8 @@ function ey(e) {
             className: x,
             referenceClassName: E,
             renderToolbar: R,
-            onShowToolbar: C,
-            placeholderText: y,
+            onShowToolbar: y,
+            placeholderText: C,
             hasEntered: v = !0,
             ref: j,
         } = e,
@@ -697,13 +698,13 @@ function ey(e) {
                 : null,
         ea = null != t ? (0, l.jsx)(f.E, { variant: "body-sm/normal", className: ep.qS, children: t }) : null,
         er =
-            void 0 !== y && null == n
+            void 0 !== C && null == n
                 ? (0, l.jsx)(f.E, {
                       variant: "body-sm/normal",
                       color: "text-muted",
-                      "aria-label": `${B.intl.string(B.t.EVV6uZ)}: ${y}`,
+                      "aria-label": `${B.intl.string(B.t.EVV6uZ)}: ${C}`,
                       className: r()(ep.qS, ep.R9),
-                      children: y ?? "",
+                      children: C ?? "",
                   })
                 : null,
         es = null == ea || "" === t ? er : ea,
@@ -745,7 +746,7 @@ function ey(e) {
             }),
         }),
         eh = (0, l.jsxs)(eR, { className: E, children: [eo, eu, ec] });
-    return null == C
+    return null == y
         ? (0, l.jsxs)(l.Fragment, {
               children: [
                   eh,
@@ -769,16 +770,16 @@ function ey(e) {
                       ref: U,
                       className: r()(ep.kL, x),
                       onFocus: () => {
-                          C(!0);
+                          y(!0);
                       },
                       onBlur: (e) => {
-                          U.current?.contains(e.relatedTarget) || C(!1);
+                          U.current?.contains(e.relatedTarget) || y(!1);
                       },
                       onMouseEnter: () => {
-                          (b({ action: "HOVER_CUSTOM_STATUS" }), C(!0), el(!0));
+                          (b({ action: "HOVER_CUSTOM_STATUS" }), y(!0), el(!0));
                       },
                       onMouseLeave: () => {
-                          (C(!1), el(!1));
+                          (y(!1), el(!1));
                       },
                       children: [eS, R?.(Q), eA],
                   }),
@@ -788,7 +789,7 @@ function ey(e) {
 function ev(e) {
     let { emoji: n, text: t, onCloseProfile: a, editButtonRef: s, className: o, ref: u, ...c } = e,
         [d, f] = i.useState(!1);
-    return (0, l.jsx)(ey, {
+    return (0, l.jsx)(eC, {
         ...c,
         ref: u,
         emoji: n,
@@ -812,7 +813,7 @@ function ej(e) {
     i.useEffect(() => {
         h === G.dS.STATUS && ((p.current !== t || R.current !== a) && T(), (p.current = t), (R.current = a));
     }, [h, T, t, a]);
-    let [y, v] = i.useState(!1),
+    let [C, v] = i.useState(!1),
         j = i.useCallback(
             (e) => {
                 (e || !x) && v(e);
@@ -825,13 +826,13 @@ function ej(e) {
         channelId: u,
         themeType: c,
         sourceDetails:
-            ((n = null == t ? null : null != t.id ? `\`:${t.name}:\`` : C.Ay.translateSurrogatesToInlineEmoji(t.name)),
+            ((n = null == t ? null : null != t.id ? `\`:${t.name}:\`` : y.Ay.translateSurrogatesToInlineEmoji(t.name)),
             null == a ? n : null == n ? a : `${n} ${a}`),
         sourceType: G.dS.STATUS,
         onAction: A,
         onClose: () => v(!1),
         children: () =>
-            (0, l.jsx)(ey, {
+            (0, l.jsx)(eC, {
                 ...f,
                 ref: E,
                 emoji: t,
@@ -844,7 +845,7 @@ function ej(e) {
                         targetRef: E,
                         user: s,
                         sourceType: G.dS.STATUS,
-                        isVisible: y && !x,
+                        isVisible: C && !x,
                         isExpandable: e,
                         onAction: A,
                     }),
@@ -869,26 +870,26 @@ let eP = function (e) {
         { analyticsLocations: m } = (0, E.Ay)(x.A.USER_PROFILE_CUSTOM_STATUS_BUBBLE),
         g = i.useRef(null),
         p = null != c || null != d,
-        C = (0, y.G)(p ? c : T?.state),
+        y = (0, C.G)(p ? c : T?.state),
         P = (0, o.bG)([v.default], () => v.default.getId() === a.id),
         N = P && !S,
         I = j.Ay.useName(r, s, a),
         b = P ? B.intl.string(B.t.SlKMnR) : B.intl.formatToPlainString(B.t["91lTRe"], { name: I }),
         _ = !P && !a.bot && !S;
     if (p) {
-        let e = null != C && "" !== C ? C : null;
+        let e = null != y && "" !== y ? y : null;
         return (0, l.jsx)(E.f5, {
             value: m,
-            children: (0, l.jsx)(ey, { emoji: d ?? null, text: e, statusLabel: b, placeholderText: f, ref: n, ...h }),
+            children: (0, l.jsx)(eC, { emoji: d ?? null, text: e, statusLabel: b, placeholderText: f, ref: n, ...h }),
         });
     }
     let L = T?.emoji ?? null,
-        M = null != C && "" !== C ? C : null;
+        M = null != y && "" !== y ? y : null;
     return null != L || null != M || N
         ? null == L && null == M
             ? (0, l.jsx)(E.f5, {
                   value: m,
-                  children: (0, l.jsx)(eC, { onCloseProfile: u, prompt: A, ref: n, addButtonRef: g }),
+                  children: (0, l.jsx)(ey, { onCloseProfile: u, prompt: A, ref: n, addButtonRef: g }),
               })
             : _
               ? (0, l.jsx)(E.f5, {
@@ -918,7 +919,7 @@ let eP = function (e) {
                   })
                 : (0, l.jsx)(E.f5, {
                       value: m,
-                      children: (0, l.jsx)(ey, { emoji: L, text: M, statusLabel: b, ref: n, ...h }),
+                      children: (0, l.jsx)(eC, { emoji: L, text: M, statusLabel: b, ref: n, ...h }),
                   })
         : null;
 };

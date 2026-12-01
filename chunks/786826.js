@@ -23,7 +23,7 @@ var t = l(477900),
     N = l(490682),
     j = l(68059),
     P = l(375499),
-    E = l(201614),
+    E = l(298737),
     w = l(267102),
     R = l(413599),
     S = l(253932),
@@ -35,7 +35,7 @@ var t = l(477900),
     O = l(465410),
     B = l(736541);
 let V = (0, D.createChannelRecord)({ id: "1", type: L.rbe.DM });
-function z(e) {
+function _(e) {
     let { editor: n, pickerIntention: l } = e,
         r = (0, o.bG)([R.A], () => R.A.theme),
         i = a.useRef(null),
@@ -67,7 +67,8 @@ function z(e) {
                     children: (e) =>
                         (0, t.jsx)("div", {
                             className: e,
-                            children: (0, t.jsx)(E.default, {
+                            children: (0, t.jsx)(E.A, {
+                                location: "user_profile_rich_text_area",
                                 persistSearch: !0,
                                 closePopout: n,
                                 onSelectEmoji: (e) => {
@@ -97,7 +98,7 @@ function z(e) {
         }),
     });
 }
-function F(e) {
+function z(e) {
     let {
             editor: n,
             placeholder: l,
@@ -167,7 +168,7 @@ function F(e) {
                                     "aria-required": o || void 0,
                                 }),
                             }),
-                            !r && (0, t.jsx)(z, { editor: n, pickerIntention: d }),
+                            !r && (0, t.jsx)(_, { editor: n, pickerIntention: d }),
                         ],
                     }),
                 }),
@@ -250,31 +251,31 @@ l.d(
                     errorMessage: O,
                     hasError: B,
                 } = (0, h.Y)({ validateOn: "change", error: d, value: P, minLength: r, maxLength: i }),
-                z = a.useRef(P);
-            z.current = P;
-            let H = a.useCallback(
+                _ = a.useRef(P);
+            _.current = P;
+            let F = a.useCallback(
                 (e) => {
                     let n = (0, I.WO)(e, { mode: "raw" });
-                    n !== z.current && (E(n), G(!0), v?.(n));
+                    n !== _.current && (E(n), G(!0), v?.(n));
                 },
                 [v, G],
             );
             return (
                 a.useEffect(() => {
-                    n !== z.current &&
+                    n !== _.current &&
                         ((N.children = (0, b.x7)(n)), (N.selection = { anchor: M.K, focus: M.K }), N.onChange(), E(n));
                 }, [n, N]),
                 (0, t.jsx)(f.D, {
                     ...R,
                     errorMessage: B ? O : void 0,
-                    children: (0, t.jsx)(F, {
+                    children: (0, t.jsx)(z, {
                         editor: N,
                         placeholder: l,
                         readOnly: D,
                         autoFocus: o,
                         required: L,
                         pickerIntention: c,
-                        onChangeValue: H,
+                        onChangeValue: F,
                         onKeyDown: m,
                         onFocus: A,
                         onBlur: y,

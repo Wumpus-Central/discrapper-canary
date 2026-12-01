@@ -3,18 +3,18 @@ var i = t(477900),
     l = t(582128),
     o = t(855986),
     a = t(452027),
-    s = t(265872),
-    u = t(862301),
-    r = t(834730),
+    r = t(265872),
+    s = t(862301),
+    u = t(834730),
     d = t(565645),
     m = t(414079),
     c = t(713517),
     j = t(375499),
-    p = t(201614),
-    f = t(808728),
-    h = t(284009),
-    N = t.n(h),
-    A = t(121681),
+    p = t(298737),
+    h = t(808728),
+    f = t(284009),
+    A = t.n(f),
+    N = t(121681),
     x = t(7584),
     E = t(307731),
     g = t(792996),
@@ -23,7 +23,7 @@ function C(e) {
     let {
             className: n,
             guildId: t,
-            error: h,
+            error: f,
             emojiId: C,
             emojiName: b,
             isRequiredField: I = !0,
@@ -33,52 +33,53 @@ function C(e) {
         } = e,
         B = (function (e) {
             let { emojiId: n, emojiName: t } = e,
-                i = (0, o.bG)([A.Ay], () => (null != n ? A.Ay.getCustomEmojiById(n) : null));
+                i = (0, o.bG)([N.Ay], () => (null != n ? N.Ay.getCustomEmojiById(n) : null));
             if (null != i || null != t)
                 if (null == n)
                     return (
-                        N()(null != t, "emojiName must be defined if emojiId is not defined"),
+                        A()(null != t, "emojiName must be defined if emojiId is not defined"),
                         x.Ay.convertSurrogateToName(t, !1)
                     );
                 else return i?.name;
         })({ emojiId: C, emojiName: b }),
-        S = (0, o.bG)([f.A], () => (null != t ? f.A.getDefaultChannel(t) : null)),
-        w = l.useRef(null),
-        { isHoveringOrFocusing: M } = (0, c.A)(w);
-    function O() {
+        S = (0, o.bG)([h.A], () => (null != t ? h.A.getDefaultChannel(t) : null)),
+        _ = l.useRef(null),
+        { isHoveringOrFocusing: w } = (0, c.A)(_);
+    function M() {
         (k(void 0), D(void 0));
     }
-    function P(e) {
-        (e.stopPropagation(), O());
+    function O(e) {
+        (e.stopPropagation(), M());
     }
-    let R = l.useMemo(() => {
+    let P = l.useMemo(() => {
             let e = null != C && "" !== C,
                 n = null != b && "" !== b,
                 t = null != B && "" !== B,
                 i = n && !Number.isNaN(parseInt(b)) && !t && !e;
             return { hasEmojiId: e, hasEmojiName: n, hasEmojiDisplayName: t, isDeletedCustomEmoji: i };
         }, [C, b, B]),
-        T = !R.isDeletedCustomEmoji && R.hasEmojiDisplayName;
+        R = !P.isDeletedCustomEmoji && P.hasEmojiDisplayName;
     return (0, i.jsx)("div", {
         className: n,
         children: (0, i.jsx)(a.D, {
             required: I,
             label: g.intl.string(g.t["3BQmiC"]),
-            errorMessage: h ?? void 0,
-            children: (0, i.jsx)(s.Y, {
-                targetElementRef: w,
-                animation: s.Y.Animation.NONE,
+            errorMessage: f ?? void 0,
+            children: (0, i.jsx)(r.Y, {
+                targetElementRef: _,
+                animation: r.Y.Animation.NONE,
                 position: "top",
                 renderPopout: (e) => {
                     let { closePopout: n } = e;
-                    return (0, i.jsx)(p.default, {
+                    return (0, i.jsx)(p.A, {
+                        location: "related_emoji_input",
                         closePopout: n,
                         pickerIntention: E.EmojiIntention.SOUNDBOARD,
                         onNavigateAway: n,
                         onSelectEmoji: (e) => {
                             let { emoji: t, willClose: i } = e,
                                 l = t?.id == null;
-                            (O(), l ? k(t?.optionallyDiverseSequence) : (y && k(t?.name), D(t?.id)), i && n());
+                            (M(), l ? k(t?.optionallyDiverseSequence) : (y && k(t?.name), D(t?.id)), i && n());
                         },
                         guildId: t,
                         channel: S,
@@ -86,26 +87,26 @@ function C(e) {
                 },
                 children: (e, n) => {
                     let { isShown: t } = n;
-                    return (0, i.jsxs)(u.F, {
+                    return (0, i.jsxs)(s.F, {
                         ...e,
                         className: v.LM,
-                        ref: w,
+                        ref: _,
                         children: [
                             (0, i.jsx)(j.A, {
                                 active: t,
                                 tabIndex: 0,
                                 renderButtonContents:
-                                    !R.isDeletedCustomEmoji && (R.hasEmojiId || R.hasEmojiName)
+                                    !P.isDeletedCustomEmoji && (P.hasEmojiId || P.hasEmojiName)
                                         ? () => (0, i.jsx)(d.A, { emojiName: b, emojiId: C })
                                         : null,
                             }),
-                            (0, i.jsx)(r.E, {
+                            (0, i.jsx)(u.E, {
                                 variant: "body-md/normal",
                                 lineClamp: 1,
-                                color: T ? "text-default" : "text-muted",
-                                children: T ? `:${B}:` : g.intl.string(g.t.QTK0TJ),
+                                color: R ? "text-default" : "text-muted",
+                                children: R ? `:${B}:` : g.intl.string(g.t.QTK0TJ),
                             }),
-                            T && M && (0, i.jsx)(m.A, { ...e, onClick: P }),
+                            R && w && (0, i.jsx)(m.A, { ...e, onClick: O }),
                         ],
                     });
                 },
