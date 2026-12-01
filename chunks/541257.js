@@ -3441,7 +3441,7 @@ let rT = (0, h.zD)(f.X.GUILD_ROOMS_REMEMBER_LAST_VIEW_SETTING, {
         },
         buildLayout: () => [rT],
     });
-var rI = n(347481),
+var rI = n(443637),
     r_ = n(852712),
     rb = n(179172),
     ry = n(868162);
