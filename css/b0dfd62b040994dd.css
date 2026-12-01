@@ -188,4 +188,16 @@
     min-width: 16px
 }
 
-/*# sourceMappingURL=16424fa180405c6c.css.map*/
+.banner_3hSwIP {
+    background-color: var(--background-surface-high);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    overflow: hidden
+}
+
+.content_3hSwIP {
+    color: var(--text-default);
+    cursor: pointer
+}
+
+/*# sourceMappingURL=b0dfd62b040994dd.css.map*/

@@ -9,16 +9,16 @@ var s = n(477900),
     u = n(331322),
     m = n(143129),
     x = n(827343),
-    A = n(688810),
-    E = n(625841),
-    g = n(74848),
-    p = n(253932),
-    N = n(912630),
-    _ = n(717359),
-    j = n(988468),
-    I = n(129230),
+    g = n(688810),
+    j = n(625841),
+    p = n(74848),
+    N = n(253932),
+    E = n(912630),
+    h = n(197777),
+    A = n(988468),
+    _ = n(129230),
     f = n(204050),
-    h = n(652215),
+    I = n(652215),
     v = n(731854),
     O = n(792996),
     y = n(357063);
@@ -35,18 +35,18 @@ n.d(
                     selectedBackgroundOption: o,
                     onSelectBackgroundOption: r,
                     renderCamera: c,
-                    hidePreviewToggle: N = !1,
-                    onCancelPreview: S,
+                    hidePreviewToggle: E = !1,
+                    onCancelPreview: C,
                 } = e,
-                { analyticsLocations: b } = (0, A.Ay)(),
-                { id: C } = (0, g.x5)(v.oh.VIDEO_INPUT),
-                D = (0, i.bG)([j.Ay], () => j.Ay.isVideoAvailable()),
-                U = p.bm.useSetting();
+                { analyticsLocations: b } = (0, g.Ay)(),
+                { id: D } = (0, p.x5)(v.oh.VIDEO_INPUT),
+                k = (0, i.bG)([A.Ay], () => A.Ay.isVideoAvailable()),
+                S = N.bm.useSetting();
             return (0, s.jsxs)(u.B, {
                 gap: 20,
                 children: [
-                    c(C),
-                    j.Ay.isEnabled()
+                    c(D),
+                    A.Ay.isEnabled()
                         ? null
                         : (0, s.jsx)(d.E, {
                               className: y.u5,
@@ -54,27 +54,27 @@ n.d(
                               variant: "body-sm/normal",
                               children: O.intl.format(O.t.stagfJ, { onEnableClick: () => x.default.enable(!0) }),
                           }),
-                    N
+                    E
                         ? null
                         : (0, s.jsx)(m.d, {
                               label: O.intl.string(O.t["3Ppr1h"]),
                               description: O.intl.string(O.t.WNbX4O),
-                              checked: U,
+                              checked: S,
                               onChange: (e) => {
-                                  (p.bm.updateSetting(e),
-                                      I.default.track(h.HAw.UPDATE_USER_SETTINGS_LOCAL, { always_preview_video: e }));
+                                  (N.bm.updateSetting(e),
+                                      _.default.track(I.HAw.UPDATE_USER_SETTINGS_LOCAL, { always_preview_video: e }));
                               },
                           }),
                     !t &&
-                        (0, s.jsx)(E.U, {
+                        (0, s.jsx)(j.U, {
                             label: n ? void 0 : O.intl.string(O.t.FsQ3OR),
                             helperText:
                                 !l && (0, f.p)()
                                     ? O.intl.format(O.t.aJYgRt, {
                                           onCameraSettingsClick: () => {
-                                              (S?.(),
-                                                  window.open((0, f.i)(C)),
-                                                  I.default.track(h.HAw.SYSTEM_CAMERA_SETTINGS_OPENED, {
+                                              (C?.(),
+                                                  window.open((0, f.i)(D)),
+                                                  _.default.track(I.HAw.SYSTEM_CAMERA_SETTINGS_OPENED, {
                                                       location_stack: b,
                                                   }));
                                           },
@@ -82,20 +82,20 @@ n.d(
                                     : void 0,
                             deviceType: v.oh.VIDEO_INPUT,
                             location: "CameraSettings",
-                            isDisabled: !D,
+                            isDisabled: !k,
                         }),
-                    (0, s.jsx)(_.A, {
+                    (0, s.jsx)(h.A, {
                         className: y.Jp,
                         onLearnMore: a,
                         selectedBackgroundOption: o,
                         onSelectBackgroundOption: r,
-                        currentDeviceId: C,
+                        currentDeviceId: D,
                     }),
                 ],
             });
         },
         eK: function () {
-            return (0, i.bG)([N.A], () => N.A.videoBackgroundPreviewUnavailable)
+            return (0, i.bG)([E.A], () => E.A.videoBackgroundPreviewUnavailable)
                 ? (0, s.jsxs)("div", {
                       className: y.AJ,
                       children: [
@@ -111,7 +111,7 @@ n.d(
         },
         kE: function () {
             let [e, t] = l.useState(!1),
-                n = (0, i.bG)([j.Ay], () => j.Ay.isMediaFilterSettingLoading());
+                n = (0, i.bG)([A.Ay], () => A.Ay.isMediaFilterSettingLoading());
             return (l.useEffect(() => {
                 let e = new a.Ep();
                 return (

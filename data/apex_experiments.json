@@ -5917,6 +5917,18 @@
     }
   },
   {
+    "name": "2026-11-per-server-profile-upsell-brand-refresh",
+    "kind": "user",
+    "defaultConfig": false,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": true
+    }
+  },
+  {
     "name": "2026-11-premium-group-continuation-40",
     "kind": "user",
     "defaultConfig": false,
@@ -6159,6 +6171,18 @@
     }
   },
   {
+    "name": "2026-11-server-cap-upsell-brand-refresh",
+    "kind": "user",
+    "defaultConfig": false,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": true
+    }
+  },
+  {
     "name": "2026-11-shop-pdp-similar-items",
     "kind": "user",
     "defaultConfig": {
@@ -6274,7 +6298,31 @@
     }
   },
   {
+    "name": "2026-11-super-react-upsell-brand-refresh",
+    "kind": "user",
+    "defaultConfig": false,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": true
+    }
+  },
+  {
     "name": "2026-11-three-month-nitro-gifting-no-copy-change",
+    "kind": "user",
+    "defaultConfig": false,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": true
+    }
+  },
+  {
+    "name": "2026-11-video-background-tile-brand-refresh",
     "kind": "user",
     "defaultConfig": false,
     "variations": {

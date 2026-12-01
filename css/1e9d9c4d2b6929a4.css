@@ -278,6 +278,57 @@
     margin-top: var(--space-24)
 }
 
+.container_iXC99J {
+    display: grid;
+    isolation: isolate
+}
+
+.modal_iXC99J,
+.preview_iXC99J,
+.scrim_iXC99J {
+    grid-area: 1/1
+}
+
+.preview_iXC99J {
+    padding: var(--space-16);
+    position: relative;
+    z-index: 0
+}
+
+.scrim_iXC99J {
+    background: var(--background-scrim-lightbox);
+    border-radius: var(--radius-md);
+    z-index: 1
+}
+
+.modal_iXC99J {
+    align-self: start;
+    margin: var(--space-128) auto var(--space-32);
+    width: min(375px, 100%);
+    z-index: 2
+}
+
+.card_iXC99J {
+    --custom-modal-padding: var(--space-32);
+    --custom-modal-padding-sm: var(--space-16);
+    --custom-modal-padding-md: var(--space-16);
+    background: var(--background-base-lowest);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-high);
+    box-sizing: border-box;
+    color: var(--text-default);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: var(--space-32);
+    position: relative;
+    width: 100%
+}
+
+.card_iXC99J>:has(>header):before {
+    display: none
+}
+
 .upsellOverlayContainer_FXDvop {
     background: linear-gradient(var(--background-base-low), var(--background-base-low)) padding-box, var(--custom-premium-colors-premium-gradient-tier-2)-diagonal border-box;
     border: 2px solid transparent;
@@ -521,4 +572,4 @@
     margin-top: var(--space-24)
 }
 
-/*# sourceMappingURL=976330ed432ce7ef.css.map*/
+/*# sourceMappingURL=1e9d9c4d2b6929a4.css.map*/
