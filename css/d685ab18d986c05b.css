@@ -297,8 +297,7 @@
 .list_XEgn-F {
     gap: var(--space-4);
     margin-block-end: var(--space-8);
-    margin-inline: calc(var(--space-8)*-1) calc(var(--space-16)*-1);
-    padding-bottom: var(--space-4)
+    margin-inline: calc(var(--space-8)*-1) calc(var(--space-16)*-1)
 }
 
 .list_XEgn-F>* {
@@ -353,4 +352,4 @@
     -webkit-app-region: no-drag
 }
 
-/*# sourceMappingURL=202eaf14903ed220.css.map*/
+/*# sourceMappingURL=d685ab18d986c05b.css.map*/
