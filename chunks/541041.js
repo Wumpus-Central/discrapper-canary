@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => R, VZ: () => j, FX: () => _ }), n(938796));
+(n.d(t, { Ay: () => R, VZ: () => H, FX: () => j }), n(938796));
 var i = n(477900),
     l = n(582128),
     a = n(665260),
@@ -17,9 +17,9 @@ var i = n(477900),
     x = n(889767),
     M = n(608628),
     v = n(530567),
-    S = n(777501),
-    P = n(792996);
-function C(e) {
+    P = n(777501),
+    C = n(792996);
+function S(e) {
     let {
             media: t,
             src: n,
@@ -31,12 +31,12 @@ function C(e) {
             renderLegacy: s,
             playerRef: d,
         } = e,
-        { useDiscordVideoPlayer: c } = (0, S.r)({ location: "MediaViewerMedia" });
+        { useDiscordVideoPlayer: c } = (0, P.r)({ location: "MediaViewerMedia" });
     if (!c) return (0, i.jsx)(i.Fragment, { children: s() });
     let { autoMute: h } = t,
         g = "function" == typeof h ? h() : (h ?? (0, m.uj)()),
         y = null != t.width && null != t.height && t.height > t.width ? "portrait" : "landscape",
-        C = o < 400;
+        S = o < 400;
     return (0, i.jsx)("div", {
         style: { width: o, height: r, display: "flex" },
         onClick: (e) => e.stopPropagation(),
@@ -44,7 +44,7 @@ function C(e) {
         children: (0, i.jsx)(f.A, {
             crossOrigin: null,
             playerRef: d,
-            alt: null != t.alt && "" !== t.alt ? t.alt : P.intl.string(P.t.FlNoSV),
+            alt: null != t.alt && "" !== t.alt ? t.alt : C.intl.string(C.t.FlNoSV),
             src: n,
             poster: l,
             autoplay: a,
@@ -62,12 +62,10 @@ function C(e) {
             onVolumeChange: m.ls,
             onMutedChange: m.y5,
             hideSkipButtons: !0,
-            autoSizeControlBar: !0,
+            autoFitControls: !0,
             autoCompactTimeDisplay: !0,
-            autoHideVolumeSlider: C,
-            floatingVolumeSlider: C,
-            hidePlaybackSpeedBtn: !!C && "inline",
-            controlBarConfig: C ? v.Xq : void 0,
+            hidePlaybackSpeedBtn: !!S && "inline",
+            controlBarConfig: S ? v.Xq : void 0,
             renderTopStartOverlay: (0, M.PR)(
                 (function (e) {
                     let { sourceMetadata: t } = e;
@@ -98,7 +96,7 @@ function I(e) {
         { x: c, y: h }
     );
 }
-let V = l.memo(function (e) {
+let W = l.memo(function (e) {
     let { children: t } = e,
         { scale: n, x: a, y: o, setOffset: r, zoomed: u, setZoomed: s } = (0, y.Q)(),
         { ref: d, width: c, height: h } = (0, A.Ay)(),
@@ -152,10 +150,10 @@ let V = l.memo(function (e) {
         children: t,
     });
 });
-var W = n(652215),
-    b = n(516653),
-    H = n(952306);
-function _(e, t) {
+var b = n(652215),
+    V = n(516653),
+    _ = n(952306);
+function j(e, t) {
     return {
         ...e,
         type: (0, r.FE)(e),
@@ -164,15 +162,15 @@ function _(e, t) {
         sourceMetadata: { message: t },
     };
 }
-function j(e) {
+function H(e) {
     let t = g.A.toURLSafe(e);
     return null == t ? null : (t.searchParams.append("format", "webp"), t.toString());
 }
 let R = l.memo(function (e) {
     var t, n, r, f, p;
     let x,
-        { media: M, playbackRef: v, obscured: S = !1, maxWidth: P, maxHeight: w, onContextMenu: A } = e,
-        { width: k, height: E, url: I, proxyUrl: _, alt: R, type: T, maxWidth: D, maxHeight: O, clip: L, ...U } = M,
+        { media: M, playbackRef: v, obscured: P = !1, maxWidth: C, maxHeight: w, onContextMenu: A } = e,
+        { width: k, height: E, url: I, proxyUrl: j, alt: R, type: T, maxWidth: D, maxHeight: O, clip: L, ...U } = M,
         { zoomed: X } = (0, y.Q)(),
         N = (function (e) {
             let { clip: t, sourceMetadata: n } = e;
@@ -180,33 +178,33 @@ let R = l.memo(function (e) {
             if (n?.identifier?.type !== "attachment" || null == n.message) return null;
             let i = n.identifier.attachmentId,
                 l = n.message.attachments.find((e) => e.id === i);
-            return null != l && (0, a.Lt)(l.flags ?? 0, W.sbO.IS_CLIP) ? l : null;
+            return null != l && (0, a.Lt)(l.flags ?? 0, b.sbO.IS_CLIP) ? l : null;
         })(M),
         F =
             ((t = X),
             (n = I),
-            (r = _),
+            (r = j),
             (f = M.contentType),
             (p = M.originalContentType),
             t && g.A.isDiscordAssetUrl(n, f, p) ? (0, d.XW)(n, f, p) : (0, h.E)({ proxyURL: r, url: n })),
         Y = null != k && 0 !== k && null != E && 0 !== E,
-        z = "VIDEO" === T && null != k && null != E && Y && null != _ && !S && (null != N || (0, b.T)(k, E)),
-        B = l.useRef(null),
-        G = l.useRef(null);
+        G = "VIDEO" === T && null != k && null != E && Y && null != j && !P && (null != N || (0, V.T)(k, E)),
+        Z = l.useRef(null),
+        z = l.useRef(null);
     if (
         (l.useImperativeHandle(
             v,
             () => ({
-                hasPlayback: () => z,
+                hasPlayback: () => G,
                 togglePlayback() {
-                    z && (null != B.current ? B.current.togglePlayback() : G.current?.togglePlayback());
+                    G && (null != Z.current ? Z.current.togglePlayback() : z.current?.togglePlayback());
                 },
             }),
-            [z],
+            [G],
         ),
-        "VIDEO" === T && Y && null != _)
+        "VIDEO" === T && Y && null != j)
     ) {
-        let e = M.poster ?? j(_);
+        let e = M.poster ?? H(j);
         if (null == e) return null;
         if (null != N)
             return (0, i.jsx)(o.A, {
@@ -214,11 +212,11 @@ let R = l.memo(function (e) {
                 src: F,
                 posterUrl: e,
                 channelId: M.sourceMetadata?.message?.channel_id,
-                maxWidth: P,
+                maxWidth: C,
                 maxHeight: w,
                 messageId: M.sourceMetadata?.message?.id,
                 initialTimeSec: M.initialTimeSec,
-                autoPlay: M.autoPlay ?? !S,
+                autoPlay: M.autoPlay ?? !P,
                 autoMute: "function" == typeof M.autoMute ? M.autoMute() : (M.autoMute ?? (0, m.uj)()),
                 volume: (0, m.GD)(),
                 onContextMenu: A,
@@ -226,17 +224,17 @@ let R = l.memo(function (e) {
                 onEnded: M.onEnded ?? void 0,
                 onVolumeChange: m.oc,
                 onMutedChange: m.y5,
-                playerRef: G,
+                playerRef: z,
             });
         let t = M.renderLinkComponent ?? c.bU,
-            n = M.autoPlay ?? !S;
-        function Z() {
+            n = M.autoPlay ?? !P;
+        function B() {
             return (0, i.jsx)(s.A, {
                 ...U,
                 src: F,
                 width: k,
                 height: E,
-                maxWidth: P,
+                maxWidth: C,
                 maxHeight: w,
                 poster: e,
                 naturalWidth: k,
@@ -250,23 +248,23 @@ let R = l.memo(function (e) {
                 alt: R,
                 onContextMenu: A,
                 disableArrowKeySeek: !0,
-                mediaPlayerRef: B,
+                mediaPlayerRef: Z,
                 showPlaybackSpeedControl: M.sourceMetadata?.message != null,
             });
         }
-        return M.sourceMetadata?.identifier?.type === "attachment" && (0, b.T)(k, E)
-            ? (0, i.jsx)(C, {
+        return M.sourceMetadata?.identifier?.type === "attachment" && (0, V.T)(k, E)
+            ? (0, i.jsx)(S, {
                   media: M,
                   src: F,
                   posterUrl: e,
                   autoPlay: n,
-                  maxWidth: P,
+                  maxWidth: C,
                   maxHeight: w,
                   onContextMenu: A,
-                  renderLegacy: Z,
-                  playerRef: G,
+                  renderLegacy: B,
+                  playerRef: z,
               })
-            : Z();
+            : B();
     }
     return (
         "IMAGE" === T &&
@@ -276,13 +274,13 @@ let R = l.memo(function (e) {
                       src: F,
                       width: k,
                       height: E,
-                      maxWidth: P,
+                      maxWidth: C,
                       maxHeight: w,
                       useFullWidth: !0,
                       shouldLink: !1,
-                      className: H.$_,
-                      animated: !S && M.animated,
-                      autoPlay: !S,
+                      className: _.$_,
+                      animated: !P && M.animated,
+                      autoPlay: !P,
                       alt: R,
                       onContextMenu: A,
                   })
@@ -290,9 +288,9 @@ let R = l.memo(function (e) {
                       src: F,
                       alt: R,
                       onContextMenu: A,
-                      className: H.xx,
-                      style: { maxWidth: P, maxHeight: w },
+                      className: _.xx,
+                      style: { maxWidth: C, maxHeight: w },
                   })),
-        null != x ? (0, i.jsx)(V, { children: x }) : null
+        null != x ? (0, i.jsx)(W, { children: x }) : null
     );
 });
