@@ -268,8 +268,8 @@ var e5 = n(858899);
 function e6(e, t) {
     (0, e5.P0)({ text: e, variant: "success" === t ? "success" : "critical" });
 }
-var e7 = n(718912);
-function e8(e, t, n) {
+var e8 = n(718912);
+function e7(e, t, n) {
     return {
         id: e,
         label: t,
@@ -283,22 +283,22 @@ function e8(e, t, n) {
     };
 }
 let e9 = [
-    e8("open", e7.default.yLZjcu),
+    e7("open", e8.default.yLZjcu),
     {
         id: "reset",
-        label: e7.default["2DL3aX"],
-        description: e7.default.X1JWCe,
+        label: e8.default["2DL3aX"],
+        description: e8.default.X1JWCe,
         action: async () => {
             (await (0, e0.sm)())
                 ? e6(eY.intl.string(eY.t.i4jeWR), "success")
                 : e6(eY.intl.string(eY.t.fEptJP), "failure");
         },
     },
-    e8("open-fake-data", e7.default.kPBZ5M, e2.FAKE_DATA),
-    e8("open-global-stats", e7.default.UwiUbM, e2.GLOBAL_STATS),
-    e8("open-zero-stats", e7.default.BYW9oX, e2.ZERO_STATS),
+    e7("open-fake-data", e8.default.kPBZ5M, e2.FAKE_DATA),
+    e7("open-global-stats", e8.default.UwiUbM, e2.GLOBAL_STATS),
+    e7("open-zero-stats", e8.default.BYW9oX, e2.ZERO_STATS),
 ];
-e8("open-unavailable", e7.default["58TARv"], e2.UNAVAILABLE);
+e7("open-unavailable", e8.default["58TARv"], e2.UNAVAILABLE);
 let e4 = ["reset"];
 var te = n(547507),
     tt = n(641214);
@@ -332,7 +332,7 @@ function ti(e) {
                       let { closePopout: n } = e;
                       return (0, i.jsx)(eQ, {
                           navId: "checkpoint-qa-submenu",
-                          "aria-label": eY.intl.string(e7.default["9dS734"]),
+                          "aria-label": eY.intl.string(e8.default["9dS734"]),
                           className: tt.gn,
                           onClose: n,
                           children: l.map((e) =>
@@ -688,12 +688,12 @@ var tK = n(971217),
     t3 = n(462887),
     t5 = n(736653),
     t6 = n(439174),
-    t7 = n(270060),
-    t8 = n(105909),
+    t8 = n(270060),
+    t7 = n(105909),
     t9 = n(682901);
 function t4() {
-    let e = (0, t8.Xb)(),
-        t = (0, t7.h)();
+    let e = (0, t7.Xb)(),
+        t = (0, t8.h)();
     if (null == e || !t) return null;
     let n = new Date().getTime();
     for (let t = t9.sp.length - 1; t >= 0; t--) {
@@ -1055,8 +1055,8 @@ var nK = n(628284),
     n3 = n(43105),
     n5 = n(661439),
     n6 = n(385113),
-    n7 = n(352003),
-    n8 = n(429913),
+    n8 = n(352003),
+    n7 = n(429913),
     n9 = n(334074),
     n4 = n(633075),
     ie = n(667049),
@@ -1071,14 +1071,14 @@ function is(e) {
         o = (0, c.bG)([it.default], () => it.default.getId()),
         { eligibleApplications: u, markAsDismissed: m } = (function () {
             let e = (0, c.yK)([n6.A], () => n6.A.getFeaturedApplicationIds());
-            ((0, n7.A)(e),
+            ((0, n8.A)(e),
                 l.useEffect(() => {
                     (0, n5.X)();
                 }, []));
             let t = (0, c.bG)([it.default], () => it.default.getId()),
                 n = (0, ie.A)(t),
                 i = l.useMemo(() => n.filter((e) => e instanceof n4.R), [n]),
-                r = (0, n8.A)(e),
+                r = (0, n7.A)(e),
                 a = l.useMemo(() => r.filter(il.Vq), [r]),
                 s = (0, c.cf)([ii.A], () => {
                     let t = {};
@@ -2297,7 +2297,7 @@ var iZ = n(379848),
     i3 = n(873909),
     i5 = n(78294);
 let i6 = new iJ.A("DisplayNameStylesFlywheelCoachmark");
-function i7(e) {
+function i8(e) {
     let { markAsDismissed: t, targetElementRef: n, children: r } = e,
         { analyticsLocations: a } = (0, k.Ay)(),
         s = (0, l.useRef)(null),
@@ -2342,7 +2342,7 @@ function i7(e) {
         ],
     });
 }
-var i8 = n(45780),
+var i7 = n(45780),
     i9 = n(696451),
     i4 = n(71393),
     le = n(685073),
@@ -2541,7 +2541,7 @@ function lA(e) {
         [r, a] = (function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 { shouldShow: n = !0 } = t,
-                i = (0, i8.G$)(d.V.ADOPT_CLAN_IDENTITY_NOTICE, e ?? ""),
+                i = (0, i7.G$)(d.V.ADOPT_CLAN_IDENTITY_NOTICE, e ?? ""),
                 l = (0, c.bG)(
                     [i4.A, ek.default, i9.Ay],
                     () => {
@@ -2599,7 +2599,7 @@ function lA(e) {
                                 let { visibleContent: n, markAsDismissed: l } = t;
                                 switch (n) {
                                     case d.M.DISPLAY_NAME_STYLES_FLYWHEEL_COACHMARK:
-                                        return (0, i.jsx)(i7, {
+                                        return (0, i.jsx)(i8, {
                                             markAsDismissed: l,
                                             targetElementRef: e.targetElementRef,
                                             children: e.children,
@@ -3054,10 +3054,10 @@ function l5(e) {
     });
 }
 var l6 = n(873298),
-    l7 = n(840387);
-function l8(e) {
+    l8 = n(840387);
+function l7(e) {
     let { markAsDismissed: t, targetElementRef: n } = e,
-        r = (0, l7.Z)(),
+        r = (0, l8.Z)(),
         a = nN.KP.useSetting(),
         s = r && a !== l6.KP.FRIENDS_AND_ALL_GUILDS,
         o = l.useCallback(() => {
@@ -3119,7 +3119,7 @@ function l4(e) {
         }, [a]),
         g = ef.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, l9.A)("1796157394995", !0);
+        let e = (0, l9.A)("1796157683364", !0);
         t =
             null != e
                 ? eY.intl.formatToPlainString(eY.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
@@ -3154,7 +3154,7 @@ function l4(e) {
                                   children: (0, i.jsx)(I.hm, { markAsDismissed: n, targetElementRef: m }),
                               })
                             : t === d.M.PRIVATE_PROFILE_COACHMARK
-                              ? (0, i.jsx)(l8, { markAsDismissed: n, targetElementRef: m })
+                              ? (0, i.jsx)(l7, { markAsDismissed: n, targetElementRef: m })
                               : t === d.M.CONSOLE_CONNECTION_COACHMARK
                                 ? (0, i.jsx)(lJ, { markAsDismissed: n, targetElementRef: m })
                                 : null != g && t === g
