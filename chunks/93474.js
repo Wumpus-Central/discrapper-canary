@@ -37,10 +37,9 @@ function h(t) {
                 e.embeds?.some((t) => {
                     let { type: e } = t;
                     return e === _.Auw.AUTO_MODERATION_NOTIFICATION;
-                })
-                    ? null == t || -1 === a.default.compare(t, e.id)
-                        ? e.id
-                        : void 0
+                }) &&
+                (null == t || -1 === a.default.compare(t, e.id))
+                    ? e.id
                     : t,
             r,
         );
