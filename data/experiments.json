@@ -513,8 +513,6 @@
     "label": "Server Theme",
     "defaultConfig": {
       "enabled": false,
-      "inExperiment": false,
-      "gatesApex": false,
       "rollbackEnabled": false
     },
     "treatments": [
@@ -523,8 +521,6 @@
         "label": "Control",
         "config": {
           "enabled": false,
-          "inExperiment": true,
-          "gatesApex": false,
           "rollbackEnabled": false
         }
       },
@@ -533,8 +529,6 @@
         "label": "Enable Server Theme",
         "config": {
           "enabled": true,
-          "inExperiment": true,
-          "gatesApex": false,
           "rollbackEnabled": false
         }
       },
@@ -543,8 +537,6 @@
         "label": "Rollback UI for Server Theme",
         "config": {
           "enabled": true,
-          "inExperiment": true,
-          "gatesApex": false,
           "rollbackEnabled": true
         }
       }
