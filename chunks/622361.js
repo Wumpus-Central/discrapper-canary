@@ -1,4 +1,4 @@
-e.exports = {
+r.exports = {
     hr: "progressBar_dm1lsC",
     Tp: "background_dm1lsC bar_dm1lsC",
     CU: "foreground_dm1lsC bar_dm1lsC",

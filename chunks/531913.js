@@ -1,34 +1,34 @@
-var l = t(582128),
-    s = t(90947),
-    a = t(855986),
-    i = t(549699),
-    r = t(29496),
-    o = t(201718),
-    u = t(339580),
-    c = t(773669),
-    d = t(403362),
-    m = t(352003);
+var l = n(582128),
+    s = n(90947),
+    a = n(855986),
+    i = n(549699),
+    r = n(29496),
+    o = n(201718),
+    u = n(339580),
+    c = n(773669),
+    d = n(403362),
+    m = n(352003);
 let x = [];
-t.d(
-    n,
+n.d(
+    t,
     {},
     {
-        A: function (e, n) {
+        A: function (e, t) {
             (0, o.P)(e);
-            let t = (0, a.bG)([u.A], () => u.A.getUserIdentityByApplication(e, n)),
+            let n = (0, a.bG)([u.A], () => u.A.getUserIdentityByApplication(e, t)),
                 h = (0, a.bG)([c.default], () => c.default.locale),
-                p = l.useMemo(() => [n], [n]),
+                p = l.useMemo(() => [t], [t]),
                 [j] = (0, m.A)(p),
-                g = l.useMemo(() => (0, s.VG)(t?.profile ?? void 0), [t?.profile]),
-                f = (0, a.bG)([u.A], () => u.A.getFetchState(e) !== u.e.FETCHED),
-                v = (0, a.bG)([r.A], () => r.A.getAssets(n)),
-                N = l.useMemo(() => Object.values(v ?? {}).filter(d.Vq), [v]),
-                I = l.useCallback((e) => (0, i.Q)(n, e, e.metadata.width), [n]);
+                g = l.useMemo(() => (0, s.VG)(n?.profile ?? void 0), [n?.profile]),
+                v = (0, a.bG)([u.A], () => u.A.getFetchState(e) !== u.e.FETCHED),
+                f = (0, a.bG)([r.A], () => r.A.getAssets(t)),
+                N = l.useMemo(() => Object.values(f ?? {}).filter(d.Vq), [f]),
+                I = l.useCallback((e) => (0, i.Q)(t, e, e.metadata.width), [t]);
             return {
                 locale: h,
                 surfaceConfigs: j?.surfaces ?? {},
-                isLoading: f,
-                hasIdentity: null != t,
+                isLoading: v,
+                hasIdentity: null != n,
                 resolutionContext: { data: g, applicationAssets: N, getApplicationAssetUrl: I, localizedStrings: x },
             };
         },

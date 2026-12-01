@@ -1,19 +1,19 @@
-var l = t(855986),
-    s = t(52133),
-    a = t(49491),
-    i = t(311043),
-    r = t(243264),
-    o = t(287809);
+var l = n(855986),
+    s = n(52133),
+    a = n(49491),
+    i = n(311043),
+    r = n(243264),
+    o = n(287809);
 function u(e) {
-    let { gameId: n, user: t, game: l, autocompleteGame: s } = e;
+    let { gameId: t, user: n, game: l, autocompleteGame: s } = e;
     if (null != l) {
-        if ((0, a.b)(l, t?.nsfwAllowed)) return;
-        return { gameId: n, gameName: l.name, gameIcon: l.media?.icon };
+        if ((0, a.b)(l, n?.nsfwAllowed)) return;
+        return { gameId: t, gameName: l.name, gameIcon: l.media?.icon };
     }
-    if (null != s) return { gameId: n, gameName: s.name, gameIcon: s.icon };
+    if (null != s) return { gameId: t, gameName: s.name, gameIcon: s.icon };
 }
-t.d(
-    n,
+n.d(
+    t,
     {},
     {
         K: function (e) {

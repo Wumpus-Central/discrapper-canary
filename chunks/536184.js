@@ -1,7 +1,7 @@
-var l = t(76788);
+var l = n(76788);
 let s = "" !== new Audio().canPlayType("audio/ogg; codecs=opus");
-t.d(
-    n,
+n.d(
+    t,
     {},
     {
         A: async function (e) {

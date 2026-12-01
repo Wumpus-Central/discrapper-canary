@@ -1,24 +1,24 @@
-t.r(n);
-var l = t(477900);
-t(582128);
-var s = t(646514),
-    a = t(996682),
-    i = t(27989);
-t.d(
-    n,
+n.r(t);
+var l = n(477900);
+n(582128);
+var s = n(646514),
+    a = n(996682),
+    i = n(27989);
+n.d(
+    t,
     {},
     {
         WaveformIcon: function (e) {
             let {
-                    size: n = "md",
-                    width: t,
+                    size: t = "md",
+                    width: n,
                     height: r,
                     color: o = s.A.colors.INTERACTIVE_ICON_DEFAULT,
                     colorClass: u = "",
                     ...c
                 } = e,
-                d = (0, i.J)(n),
-                m = d?.width ?? t,
+                d = (0, i.J)(t),
+                m = d?.width ?? n,
                 x = d?.height ?? r;
             return (0, l.jsx)("svg", {
                 ...(0, a.A)(c),

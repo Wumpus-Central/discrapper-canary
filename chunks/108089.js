@@ -1,28 +1,28 @@
 function l(e) {
     if (0 === e) return 0;
-    let n = Math.floor(Math.log10(e));
-    for (; 10 ** n > e;) n--;
-    for (; 10 ** (n + 1) <= e;) n++;
-    return n;
+    let t = Math.floor(Math.log10(e));
+    for (; 10 ** t > e;) t--;
+    for (; 10 ** (t + 1) <= e;) t++;
+    return t;
 }
-t.d(
-    n,
+n.d(
+    t,
     {},
     {
         e: function (e) {
-            let n = (function (e) {
-                    let n = new Intl.NumberFormat(e, { useGrouping: !1 }),
-                        t = new Map();
-                    for (let e = 0; e <= 9; e++) t.set(n.format(e), String(e));
-                    return t;
+            let t = (function (e) {
+                    let t = new Intl.NumberFormat(e, { useGrouping: !1 }),
+                        n = new Map();
+                    for (let e = 0; e <= 9; e++) n.set(t.format(e), String(e));
+                    return n;
                 })(e),
-                t = new Intl.NumberFormat(e, { notation: "compact", compactDisplay: "short" }),
+                n = new Intl.NumberFormat(e, { notation: "compact", compactDisplay: "short" }),
                 s = new Map();
             return {
                 format(e) {
                     var a;
                     let i, r;
-                    if (0 === e || !Number.isFinite(e)) return t.format(e);
+                    if (0 === e || !Number.isFinite(e)) return n.format(e);
                     let o = l(Math.abs(e)),
                         u =
                             o >= 0
@@ -30,18 +30,18 @@ t.d(
                                       let l = s.get(e);
                                       if (void 0 === l) {
                                           let a = 10 ** e,
-                                              i = (function (e, n) {
-                                                  let t = "";
+                                              i = (function (e, t) {
+                                                  let n = "";
                                                   for (let l of e)
                                                       "integer" === l.type || "fraction" === l.type
-                                                          ? (t += (function (e, n) {
-                                                                let t = "";
-                                                                for (let l of e) t += n.get(l) ?? l;
-                                                                return t;
-                                                            })(l.value, n))
-                                                          : "decimal" === l.type && (t += ".");
-                                                  return Number(t);
-                                              })(t.formatToParts(a), n);
+                                                          ? (n += (function (e, t) {
+                                                                let n = "";
+                                                                for (let l of e) n += t.get(l) ?? l;
+                                                                return n;
+                                                            })(l.value, t))
+                                                          : "decimal" === l.type && (n += ".");
+                                                  return Number(n);
+                                              })(n.formatToParts(a), t);
                                           ((l = i > 0 ? a / i : 1), s.set(e, l));
                                       }
                                       return l;
@@ -50,7 +50,7 @@ t.d(
                         c =
                             ((i = Math.max(Math.min(l(Math.abs((a = e / u))) - 1, 0), -15)),
                             (Math.floor(a * (r = 10 ** -i)) / r) * u);
-                    return t.format(Number.isFinite(c) ? c : e);
+                    return n.format(Number.isFinite(c) ? c : e);
                 },
             };
         },

@@ -1,4 +1,4 @@
-e.exports = {
+r.exports = {
     xZ: "nuxContainer_sjCjS1",
     Ky: "previewArt_sjCjS1",
     zc: "previewArtThemed_sjCjS1",

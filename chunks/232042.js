@@ -1,42 +1,42 @@
-var l = t(477900);
-t(582128);
-var s = t(503698),
-    a = t.n(s),
-    i = t(983851),
-    r = t(194261),
-    o = t(512474),
-    u = t(445567),
-    c = t(451394),
-    d = t(163328),
-    m = t(276293),
-    x = t(11779),
-    h = t(446057),
-    p = t(778492),
-    j = t(922288),
-    g = t(986226),
-    f = t(56059),
-    v = t(781481),
-    N = t(760911),
-    I = t(534890),
-    b = t(855473),
-    E = t(740426),
-    A = t(191023),
-    C = t(87221),
-    T = t(173936),
-    y = t(323384),
-    _ = t(367332),
-    S = t(91166),
-    O = t(936755),
-    R = t(792996),
-    M = t(924809);
-t.d(
-    n,
+var l = n(477900);
+n(582128);
+var s = n(503698),
+    a = n.n(s),
+    i = n(983851),
+    r = n(194261),
+    o = n(512474),
+    u = n(445567),
+    c = n(451394),
+    d = n(163328),
+    m = n(276293),
+    x = n(11779),
+    h = n(446057),
+    p = n(778492),
+    j = n(922288),
+    g = n(986226),
+    v = n(56059),
+    f = n(781481),
+    N = n(760911),
+    I = n(534890),
+    b = n(855473),
+    E = n(740426),
+    A = n(191023),
+    C = n(87221),
+    T = n(173936),
+    y = n(323384),
+    _ = n(367332),
+    S = n(91166),
+    O = n(936755),
+    R = n(792996),
+    M = n(924809);
+n.d(
+    t,
     {},
     {
         A: function (e) {
-            let { iconType: n, children: t } = e,
+            let { iconType: t, children: n } = e,
                 s = null;
-            switch (n) {
+            switch (t) {
                 case "voice":
                     s = (0, l.jsx)(i.VoiceNormalIcon, {
                         size: "md",
@@ -142,7 +142,7 @@ t.d(
                     });
                     break;
                 case "forum":
-                    s = (0, l.jsx)(f.ForumIcon, {
+                    s = (0, l.jsx)(v.ForumIcon, {
                         size: "md",
                         color: "currentColor",
                         className: M.Kk,
@@ -150,7 +150,7 @@ t.d(
                     });
                     break;
                 case "forum-nsfw":
-                    s = (0, l.jsx)(v.ForumWarningIcon, {
+                    s = (0, l.jsx)(f.ForumWarningIcon, {
                         size: "md",
                         color: "currentColor",
                         className: M.Kk,
@@ -257,11 +257,11 @@ t.d(
             }
             return (0, l.jsxs)("span", {
                 className: a()("channelWithIcon", {
-                    [M.bV]: "text" === n || "text-nsfw" === n || "text-spoiler" === n,
+                    [M.bV]: "text" === t || "text-nsfw" === t || "text-spoiler" === t,
                 }),
                 children: [
                     (0, l.jsx)(O.A, { children: s }),
-                    null != t && "" !== t ? (0, l.jsx)("span", { className: M.UU, children: t }) : null,
+                    null != n && "" !== n ? (0, l.jsx)("span", { className: M.UU, children: n }) : null,
                 ],
             });
         },

@@ -1,4 +1,4 @@
-e.exports = {
+r.exports = {
     iE: "wrapper_wc8r43",
     o1: "actions_wc8r43",
     Qs: "content_wc8r43",

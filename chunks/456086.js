@@ -1,65 +1,65 @@
-t.d(n, { Gq: () => K, WE: () => J, qn: () => F, Ay: () => $ });
+n.d(t, { Gq: () => K, WE: () => J, qn: () => F, Ay: () => $ });
 var l,
-    s = t(477900),
-    a = t(582128),
-    i = t(503698),
-    r = t.n(i),
-    o = t(855986),
-    u = t(939249),
-    c = t(834730),
-    d = t(893007),
-    m = t(805251),
-    x = t(403581),
-    h = t(7807),
-    p = t(265872),
-    j = t(866665),
-    g = t(983851),
-    f = t(885574),
-    v = t(967198),
-    N = t(287809),
-    I = t(824744),
-    b = t(448645),
-    E = t(704591),
-    A = t(253932),
-    C = t(862482),
-    T = t(821609),
-    y = t(778858),
-    _ = t(624793),
-    S = t(767143),
-    O = t(188645),
-    R = t(796774),
-    M = t(807348),
-    k = t(71393),
-    G = t(725807);
-t(801541);
-var P = t(889137);
-t(980504);
-var D = t(792996),
+    s = n(477900),
+    a = n(582128),
+    i = n(503698),
+    r = n.n(i),
+    o = n(855986),
+    u = n(939249),
+    c = n(834730),
+    d = n(893007),
+    m = n(805251),
+    x = n(403581),
+    h = n(7807),
+    p = n(265872),
+    j = n(866665),
+    g = n(983851),
+    v = n(885574),
+    f = n(967198),
+    N = n(287809),
+    I = n(824744),
+    b = n(448645),
+    E = n(704591),
+    A = n(253932),
+    C = n(862482),
+    T = n(821609),
+    y = n(778858),
+    _ = n(624793),
+    S = n(767143),
+    O = n(188645),
+    R = n(796774),
+    M = n(807348),
+    G = n(71393),
+    k = n(725807);
+n(801541);
+var P = n(889137);
+n(980504);
+var D = n(792996),
     w =
         (((l = {})[(l.JOIN_GUILD = 0)] = "JOIN_GUILD"),
         (l[(l.GET_NITRO = 1)] = "GET_NITRO"),
         (l[(l.NONE = 2)] = "NONE"),
         l),
-    L = t(682901),
-    U = t(652215),
-    B = t(653131);
+    L = n(682901),
+    U = n(652215),
+    B = n(653131);
 function z(e) {
-    let { discoverableGuildId: n, closePopout: t, buttonType: l } = e,
+    let { discoverableGuildId: t, closePopout: n, buttonType: l } = e,
         i = a.useCallback(async () => {
-            if ((t(), null != n))
+            if ((n(), null != t))
                 try {
-                    (await y.A.joinGuild(n), y.A.transitionToGuildSync(n));
+                    (await y.A.joinGuild(t), y.A.transitionToGuildSync(t));
                 } catch {}
-        }, [t, n]);
+        }, [n, t]);
     return l === w.GET_NITRO
-        ? (0, s.jsx)(G.A, {
+        ? (0, s.jsx)(k.A, {
               fullWidth: !0,
               showGradient: !0,
               premiumModalAnalyticsLocation: { section: U.JJy.PREMIUM_SOUNDMOJI_GUILD_INFO_POPOUT },
               subscriptionTier: L.pe.TIER_2,
               size: C.$n.Sizes.SMALL,
               color: C.$n.Colors.CUSTOM,
-              onClick: t,
+              onClick: n,
               textOptions: { textOverride: D.intl.string(D.t.pj0XBN) },
           })
         : l === w.JOIN_GUILD
@@ -73,45 +73,45 @@ function z(e) {
           : null;
 }
 function V(e) {
-    let n,
-        t,
+    let t,
+        n,
         l,
         i,
         { sound: r, channel: u, closePopout: d, refreshPosition: x, renderSoundButton: h } = e,
         p = "0" === r.guildId,
-        j = (0, o.bG)([k.A], () => k.A.getGuild(r.guildId)),
+        j = (0, o.bG)([G.A], () => G.A.getGuild(r.guildId)),
         g = !p && null != j,
-        [f, v] = a.useState(),
+        [v, f] = a.useState(),
         I = (0, E.t)({ location: "SoundmojiGuildInfo" }),
-        A = p || g || null != f || !I,
+        A = p || g || null != v || !I,
         [C, T] = a.useState(!A);
     a.useEffect(() => {
         A ||
             (T(!0),
             (0, R.nh)(r.soundId, r.guildId)
                 .then((e) => {
-                    v(e);
+                    f(e);
                 })
                 .finally(() => {
                     (T(!1), x());
                 }));
     }, [x, A, r.guildId, r.soundId]);
-    let { buttonType: y, description: G } =
-            ((n = "0" === r.guildId),
-            (t = (0, o.bG)([N.default], () => b.Ay.canUseSoundboardEverywhere(N.default.getCurrentUser()))),
+    let { buttonType: y, description: k } =
+            ((t = "0" === r.guildId),
+            (n = (0, o.bG)([N.default], () => b.Ay.canUseSoundboardEverywhere(N.default.getCurrentUser()))),
             (l = (0, E.t)({ location: "useSoundmojiGuildInfoData" })),
             (i = r.guildId !== u?.guild_id),
             {
-                buttonType: a.useMemo(() => (n || !l ? 2 : t ? (g || null == f ? 2 : 0) : 1), [n, t, l, g, f]),
+                buttonType: a.useMemo(() => (t || !l ? 2 : n ? (g || null == v ? 2 : 0) : 1), [t, n, l, g, v]),
                 description: a.useMemo(() => {
-                    let e = null != f;
+                    let e = null != v;
                     return (0, P.YW)({
-                        hasSoundmojiPermissions: t,
+                        hasSoundmojiPermissions: n,
                         isInGuild: g,
                         isGuildDiscoverable: e,
                         isSoundFromDifferentGuild: i,
                         canSendSoundmojis: l,
-                        isDefaultSound: n,
+                        isDefaultSound: t,
                     })
                         .with({ canSendSoundmojis: !1 }, () => D.intl.string(D.t.x2kyyJ))
                         .with({ isDefaultSound: !0 }, () => D.intl.string(D.t.AabHep))
@@ -141,13 +141,13 @@ function V(e) {
                             D.intl.string(D.t.qRkWhZ),
                         )
                         .exhaustive();
-                }, [n, f, t, g, i, l]),
+                }, [t, v, n, g, i, l]),
             }),
         L = y === w.JOIN_GUILD,
         U = !p && C,
         V = a.useMemo(
-            () => (g ? _.GO.createFromGuildRecord(j) : null != f ? _.GO.createFromDiscoverableGuild(f) : void 0),
-            [j, g, f],
+            () => (g ? _.GO.createFromGuildRecord(j) : null != v ? _.GO.createFromDiscoverableGuild(v) : void 0),
+            [j, g, v],
         );
     return U
         ? (0, s.jsx)(O.Y0, {})
@@ -166,7 +166,7 @@ function V(e) {
                                       isSoundmoji: !0,
                                       onSelectItem: () => {},
                                   }),
-                                  (0, s.jsx)(c.E, { variant: "body-sm/normal", children: G }),
+                                  (0, s.jsx)(c.E, { variant: "body-sm/normal", children: k }),
                               ],
                           }),
                           null != V &&
@@ -188,7 +188,7 @@ function V(e) {
                                               closePopout: d,
                                           }),
                                       }),
-                                      (0, s.jsx)(z, { buttonType: y, discoverableGuildId: f?.id, closePopout: d }),
+                                      (0, s.jsx)(z, { buttonType: y, discoverableGuildId: v?.id, closePopout: d }),
                                   ],
                               }),
                       ],
@@ -200,15 +200,15 @@ function V(e) {
               ],
           });
 }
-var W = t(948611);
+var W = n(948611);
 function F() {
-    let { volume: e, onVolumeChange: n } = (function () {
-        let [e, n] = a.useState(A.HO.getSetting());
+    let { volume: e, onVolumeChange: t } = (function () {
+        let [e, t] = a.useState(A.HO.getSetting());
         return {
             volume: e,
             onVolumeChange: a.useCallback((e) => {
-                let t = (0, I.w)(e);
-                (n(t), A.HO.updateSetting(t));
+                let n = (0, I.w)(e);
+                (t(n), A.HO.updateSetting(n));
             }, []),
         };
     })();
@@ -221,7 +221,7 @@ function F() {
                 className: B.aw,
                 children: (0, s.jsx)(d.A, {
                     "aria-label": D.intl.string(D.t["2JbvKw"]),
-                    onChangeEnd: n,
+                    onChangeEnd: t,
                     defaultValue: (0, I.M)(e),
                     maxValue: 100,
                     formatValue: (e) => `${e.toFixed(0)}%`,
@@ -231,11 +231,11 @@ function F() {
     });
 }
 function H(e) {
-    let { sound: n, forceShowBetaLabel: t = !1 } = e,
+    let { sound: t, forceShowBetaLabel: n = !1 } = e,
         l = (0, E.t)({ location: "SoundmojiBanner" }),
         a = (0, o.bG)([N.default], () => b.Ay.canUseSoundboardEverywhere(N.default.getCurrentUser())),
-        i = (0, o.bG)([v.A], () => v.A.getGuildId());
-    return t || a || "0" === n.guildId || n.guildId === i || !l
+        i = (0, o.bG)([f.A], () => f.A.getGuildId());
+    return n || a || "0" === t.guildId || t.guildId === i || !l
         ? (0, s.jsx)("div", {
               className: B.aZ,
               children: (0, s.jsx)(m.E, { type: { text: "BETA" }, variant: "primary" }),
@@ -261,11 +261,11 @@ function H(e) {
           });
 }
 function J(e) {
-    let { sound: n } = e;
+    let { sound: t } = e;
     return (0, s.jsxs)("div", {
         className: r()(B.op, B.kX),
         children: [
-            (0, s.jsx)(H, { sound: n }),
+            (0, s.jsx)(H, { sound: t }),
             (0, s.jsxs)("div", {
                 className: B.Br,
                 children: [
@@ -273,7 +273,7 @@ function J(e) {
                         className: B.tn,
                         children: [
                             (0, s.jsx)(h.SoundboardIcon, { size: "sm", className: B.nR }),
-                            (0, s.jsx)(c.E, { variant: "body-md/semibold", color: "text-strong", children: n.name }),
+                            (0, s.jsx)(c.E, { variant: "body-md/semibold", color: "text-strong", children: t.name }),
                         ],
                     }),
                     (0, s.jsx)("div", {
@@ -286,7 +286,7 @@ function J(e) {
     });
 }
 function K(e) {
-    let { renderPopout: n, position: t, tooltipText: l, children: i, setTooltipShowing: r, clickableClassName: o } = e,
+    let { renderPopout: t, position: n, tooltipText: l, children: i, setTooltipShowing: r, clickableClassName: o } = e,
         [c, d] = a.useState(!1),
         [m, x] = a.useState(String(Date.now())),
         h = a.useCallback(
@@ -298,22 +298,22 @@ function K(e) {
         g = a.useCallback(() => {
             x(String(Date.now()));
         }, []),
-        f = a.useRef(null);
+        v = a.useRef(null);
     a.useEffect(() => {
-        (c ? f.current?.focus() : f.current?.blur(), r?.(c));
+        (c ? v.current?.focus() : v.current?.blur(), r?.(c));
     }, [c, r]);
-    let v = !c;
+    let f = !c;
     return (0, s.jsx)(p.Y, {
-        targetElementRef: f,
+        targetElementRef: v,
         renderPopout: (e) =>
             (0, s.jsx)(u.D, {
                 onClick: (e) => e.stopPropagation(),
                 onMouseOver: (e) => e.stopPropagation(),
-                children: n({ ...e, refreshPosition: g }),
+                children: t({ ...e, refreshPosition: g }),
             }),
         align: "center",
         nudgeAlignIntoViewport: !0,
-        position: t,
+        position: n,
         shouldShow: c,
         onRequestClose: () => d(!1),
         animationPosition: "bottom",
@@ -322,17 +322,17 @@ function K(e) {
         children: (e) =>
             (0, s.jsx)(j.m, {
                 onTooltipHide: () => {
-                    v && r?.(!1);
+                    f && r?.(!1);
                 },
                 onTooltipShow: () => {
-                    v && r?.(!0);
+                    f && r?.(!0);
                 },
                 text: l,
                 position: "top",
-                shouldShow: v,
+                shouldShow: f,
                 children: (0, s.jsx)(u.D, {
                     ...e,
-                    innerRef: f,
+                    innerRef: v,
                     "aria-label": l,
                     onClick: h,
                     className: o,
@@ -342,7 +342,7 @@ function K(e) {
     });
 }
 function $(e) {
-    let { sound: n, channel: t, setTooltipShowing: l, renderSoundButton: a } = e;
+    let { sound: t, channel: n, setTooltipShowing: l, renderSoundButton: a } = e;
     return (0, s.jsxs)(s.Fragment, {
         children: [
             (0, s.jsx)(K, {
@@ -354,10 +354,10 @@ function $(e) {
             }),
             (0, s.jsx)(K, {
                 setTooltipShowing: l,
-                renderPopout: (e) => (0, s.jsx)(V, { sound: n, channel: t, renderSoundButton: a, ...e }),
+                renderPopout: (e) => (0, s.jsx)(V, { sound: t, channel: n, renderSoundButton: a, ...e }),
                 tooltipText: D.intl.string(D.t["KVbJU/"]),
                 position: "right",
-                children: (0, s.jsx)(f.CircleInformationIcon, { size: "md", color: "currentColor", className: W.Wo }),
+                children: (0, s.jsx)(v.CircleInformationIcon, { size: "md", color: "currentColor", className: W.Wo }),
             }),
         ],
     });

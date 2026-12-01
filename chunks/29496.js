@@ -1,33 +1,33 @@
-var l = t(435558),
-    s = t(855986),
-    a = t(73153),
-    i = t(385113);
+var l = n(435558),
+    s = n(855986),
+    a = n(73153),
+    i = n(385113);
 let r = new Map();
 function o(e) {
-    let n = !1;
+    let t = !1;
     return (
         Object.entries((0, l.groupBy)(e, (e) => e.application_id))
             .map((e) => {
-                let [n, t] = e;
+                let [t, n] = e;
                 return [
-                    n,
-                    t
+                    t,
+                    n
                         .flatMap((e) => e.resolved_assets ?? [])
                         .filter((e) => {
-                            let t;
-                            return null == (t = r.get(n)?.[e.key]) || new Date(e.updated_at) > new Date(t.updated_at);
+                            let n;
+                            return null == (n = r.get(t)?.[e.key]) || new Date(e.updated_at) > new Date(n.updated_at);
                         }),
                 ];
             })
             .filter((e) => {
-                let [n, t] = e;
-                return t.length > 0;
+                let [t, n] = e;
+                return n.length > 0;
             })
             .forEach((e) => {
-                let [t, l] = e;
-                return ((n = !0), r.set(t, { ...r.get(t), ...Object.fromEntries(l.map((e) => [e.key, e])) }));
+                let [n, l] = e;
+                return ((t = !0), r.set(n, { ...r.get(n), ...Object.fromEntries(l.map((e) => [e.key, e])) }));
             }),
-        n
+        t
     );
 }
 function u(e) {
@@ -52,4 +52,4 @@ let d = new c(a.h, {
     APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_SUCCESS: u,
     APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_SUCCESS: u,
 });
-t.d(n, {}, { A: d });
+n.d(t, {}, { A: d });

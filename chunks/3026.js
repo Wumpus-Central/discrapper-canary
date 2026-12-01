@@ -1,17 +1,17 @@
-var l = t(477900),
-    s = t(582128),
-    a = t(503698),
-    i = t.n(a),
-    r = t(664343),
-    o = t(113278);
-t.d(
-    n,
+var l = n(477900),
+    s = n(582128),
+    a = n(503698),
+    i = n.n(a),
+    r = n(664343),
+    o = n(113278);
+n.d(
+    t,
     {},
     {
         A: function (e) {
-            let { children: n, "aria-label": t, className: a, position: u, delay: c, lineClamp: d = 1, ...m } = e,
+            let { children: t, "aria-label": n, className: a, position: u, delay: c, lineClamp: d = 1, ...m } = e,
                 x = s.useRef(null),
-                h = t ?? ("string" == typeof n && n),
+                h = n ?? ("string" == typeof t && t),
                 p = {};
             return (
                 null != d && d > 1 && (p = { lineClamp: d, WebkitLineClamp: d }),
@@ -19,10 +19,10 @@ t.d(
                     ...m,
                     position: u ?? "top",
                     delay: c ?? 500,
-                    text: n,
+                    text: t,
                     "aria-label": h,
-                    children: (t) => {
-                        let { onMouseEnter: s, onMouseLeave: r } = t;
+                    children: (n) => {
+                        let { onMouseEnter: s, onMouseLeave: r } = n;
                         return (0, l.jsx)("div", {
                             className: i()(a, { [o.j]: 1 === d, [o.E]: d > 1 }),
                             ref: x,
@@ -36,7 +36,7 @@ t.d(
                             },
                             onMouseLeave: r,
                             style: p,
-                            children: n,
+                            children: t,
                         });
                     },
                 })

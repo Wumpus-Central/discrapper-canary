@@ -1,54 +1,54 @@
-t.d(n, { LF: () => O, Ay: () => M });
-var l = t(477900),
-    s = t(582128),
-    a = t(503698),
-    i = t.n(a),
-    r = t(164636),
-    o = t(939249),
-    u = t(983851),
-    c = t(866665),
-    d = t(565645),
-    m = t(864145),
-    x = t(704591),
-    h = t(470020),
-    p = t(456086),
-    j = t(102597),
-    g = t(904054),
-    f = t(584014),
-    v = t(253932),
-    N = t(129230),
-    I = t(652215);
-function b(e, n) {
-    let { isPlaying: t, playSound: l } = (0, f.A)(null != e ? (0, j.A)(e.soundId) : null);
+n.d(t, { LF: () => O, Ay: () => M });
+var l = n(477900),
+    s = n(582128),
+    a = n(503698),
+    i = n.n(a),
+    r = n(164636),
+    o = n(939249),
+    u = n(983851),
+    c = n(866665),
+    d = n(565645),
+    m = n(864145),
+    x = n(704591),
+    h = n(470020),
+    p = n(456086),
+    j = n(102597),
+    g = n(904054),
+    v = n(584014),
+    f = n(253932),
+    N = n(129230),
+    I = n(652215);
+function b(e, t) {
+    let { isPlaying: n, playSound: l } = (0, v.A)(null != e ? (0, j.A)(e.soundId) : null);
     return {
-        isPlaying: t,
+        isPlaying: n,
         playSound: s.useCallback(async () => {
-            let t = (0, g.A)(e?.volume ?? 1, v.HO.getSetting());
+            let n = (0, g.A)(e?.volume ?? 1, f.HO.getSetting());
             return (
-                !!(await l({ volume: t })) &&
+                !!(await l({ volume: n })) &&
                 (N.default.track(I.HAw.SOUNDMOJI_PLAY, {
-                    guild_id: n?.guild_id,
-                    channel_id: n?.id,
+                    guild_id: t?.guild_id,
+                    channel_id: t?.id,
                     sound_guild_id: e?.guildId,
                     sound_id: e?.soundId,
                 }),
                 !0)
             );
-        }, [n?.guild_id, n?.id, l, e?.guildId, e?.soundId, e?.volume]),
+        }, [t?.guild_id, t?.id, l, e?.guildId, e?.soundId, e?.volume]),
     };
 }
-var E = t(209932),
-    A = t(807348),
-    C = t(533491),
-    T = t(734057),
-    y = t(792996),
-    _ = t(701144);
+var E = n(209932),
+    A = n(807348),
+    C = n(533491),
+    T = n(734057),
+    y = n(792996),
+    _ = n(701144);
 function S(e) {
-    let { playSound: n } = e;
+    let { playSound: t } = e;
     return (0, l.jsxs)(o.D, {
         title: "Risky Click",
         tag: "span",
-        onClick: n,
+        onClick: t,
         className: _.Ls,
         children: [
             (0, l.jsx)(u.VoiceNormalIcon, { size: "md", color: "currentColor", className: _.uA }),
@@ -57,44 +57,44 @@ function S(e) {
     });
 }
 function O(e) {
-    let { soundId: n } = e,
-        t = (0, r.bG)([E.A], () => E.A.getSoundById(n)),
+    let { soundId: t } = e,
+        n = (0, r.bG)([E.A], () => E.A.getSoundById(t)),
         s = (0, x.t)({ location: "SoundboardMentionInline" }),
-        { isPlaying: a, playSound: i } = b(t);
+        { isPlaying: a, playSound: i } = b(n);
     return s
-        ? null == t
+        ? null == n
             ? (0, l.jsx)(S, {})
-            : (0, l.jsx)(R, { className: _.wg, isPlaying: a, playSound: i, sound: t })
+            : (0, l.jsx)(R, { className: _.wg, isPlaying: a, playSound: i, sound: n })
         : null;
 }
 function R(e) {
-    let { className: n, sound: t, playSound: s, isPlaying: a } = e,
-        r = t?.emojiId != null || t?.emojiName != null,
-        u = y.intl.formatToPlainString(y.t.tuMUJ2, { emojiName: t?.emojiName, soundName: t?.name });
+    let { className: t, sound: n, playSound: s, isPlaying: a } = e,
+        r = n?.emojiId != null || n?.emojiName != null,
+        u = y.intl.formatToPlainString(y.t.tuMUJ2, { emojiName: n?.emojiName, soundName: n?.name });
     return (0, m.X)({ location: "SoundboardMentionInline" })
         ? (0, l.jsxs)(o.D, {
               "aria-label": u,
               tag: "span",
               onClick: s,
-              className: i()(_.Ls, _.oR, { [_.he]: !0 === a }, n),
+              className: i()(_.Ls, _.oR, { [_.he]: !0 === a }, t),
               children: [
-                  r && (0, l.jsx)(d.A, { emojiId: t?.emojiId, emojiName: t?.emojiName, className: _.JS }),
-                  (0, l.jsx)("span", { children: ` ${t?.name} ` }),
+                  r && (0, l.jsx)(d.A, { emojiId: n?.emojiId, emojiName: n?.emojiName, className: _.JS }),
+                  (0, l.jsx)("span", { children: ` ${n?.name} ` }),
               ],
           })
         : null;
 }
 let M = function (e) {
-    let { channelId: n, messageId: t, soundId: a, messageSounds: i, jumbo: o = !1 } = e,
-        u = v.hH.useSetting(),
+    let { channelId: t, messageId: n, soundId: a, messageSounds: i, jumbo: o = !1 } = e,
+        u = f.hH.useSetting(),
         d = (0, r.bG)([E.A], () => E.A.getSoundById(a), [a]),
-        x = s.useMemo(() => (0, h.A)(n, t, a, i) ?? d, [n, t, a, i, d]),
-        j = (0, r.bG)([T.A], () => T.A.getChannel(n)),
+        x = s.useMemo(() => (0, h.A)(t, n, a, i) ?? d, [t, n, a, i, d]),
+        j = (0, r.bG)([T.A], () => T.A.getChannel(t)),
         g = (0, m.X)({ location: "SoundboardMention" }),
-        f = s.useRef(null),
+        v = s.useRef(null),
         { isPlaying: N, playSound: I } = b(x, j),
         y = s.useCallback(async () => {
-            (await I()) && f.current?.addAnimation();
+            (await I()) && v.current?.addAnimation();
         }, [I]);
     return g
         ? null == x
@@ -114,7 +114,7 @@ let M = function (e) {
                         tooltipClassName: _.YL,
                         tooltipContentClassName: _.R3,
                         tooltipOverride: (0, l.jsx)(p.WE, { sound: x }),
-                        soundmojiVisualEffectRef: f,
+                        soundmojiVisualEffectRef: v,
                     },
                     `${x.soundId}`,
                 )

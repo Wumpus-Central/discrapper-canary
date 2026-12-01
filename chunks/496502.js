@@ -1,14 +1,14 @@
-var l = t(477900),
-    s = t(582128),
-    a = t(442433),
-    i = t(71393),
-    r = t(287809),
-    o = t(448645);
-t.d(
-    n,
+var l = n(477900),
+    s = n(582128),
+    a = n(442433),
+    i = n(71393),
+    r = n(287809),
+    o = n(448645);
+n.d(
+    t,
     {},
     {
-        v: function (e, n) {
+        v: function (e, t) {
             return s.useCallback(
                 (s) => {
                     let u;
@@ -20,17 +20,17 @@ t.d(
                         (null != c || o.Ay.canUseCustomCallSounds(u)) &&
                             (0, a.L3)(s, async () => {
                                 let { default: s } = await Promise.all([
-                                    t.e(503376),
-                                    t.e(926132),
-                                    t.e(146652),
-                                    t.e(638221),
-                                    t.e(482861),
-                                    t.e(850424),
-                                ]).then(t.bind(t, 923819));
-                                return (t) => (0, l.jsx)(s, { ...t, soundGuild: c, activeCallGuildId: n, sound: e });
+                                    n.e(503376),
+                                    n.e(926132),
+                                    n.e(146652),
+                                    n.e(638221),
+                                    n.e(482861),
+                                    n.e(850424),
+                                ]).then(n.bind(n, 923819));
+                                return (n) => (0, l.jsx)(s, { ...n, soundGuild: c, activeCallGuildId: t, sound: e });
                             }));
                 },
-                [e, n],
+                [e, t],
             );
         },
     },
