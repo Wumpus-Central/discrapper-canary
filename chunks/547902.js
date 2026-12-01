@@ -4,12 +4,4 @@ let i = (0, t(945810).mj)({
     defaultConfig: !1,
     variations: { 0: !1, 1: !0 },
 });
-t.d(
-    n,
-    {},
-    {
-        u: function (e) {
-            return i.useConfig(e);
-        },
-    },
-);
+t.d(n, {}, { A: i });

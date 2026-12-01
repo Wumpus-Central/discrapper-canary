@@ -851,9 +851,9 @@ function eN(e) {
             trialPeriodCopy: q,
         } = eI({ selectedPlanId: n, priceOptions: a, planOptions: s, subscriptionPeriodEnd: o, showTotal: u }),
         { discountAmountOff: z, applicablePlan: $, discountOffer: Q } = (0, h.t4)((e) => e.premiumDiscountInfo),
-        J =
-            (0, T.u)({ location: "PremiumSwitchPlanSelectBody" }) &&
-            (0, x.Cu)({ isGift: y, giftRecipient: j, planOptions: s });
+        J = (0, x.Cu)({ isGift: y, giftRecipient: j, planOptions: s }),
+        X = T.A.useConfig({ location: "PremiumSwitchPlanSelectBody" }, { autoTrackExposure: J }),
+        ee = J && X;
     !(function (e) {
         let { hasClearedDefaultGiftMessage: t, setHasClearedDefaultGiftMessage: n } = (0, h.t4)((e) => ({
                 hasClearedDefaultGiftMessage: e.hasClearedDefaultGiftMessage,
@@ -863,11 +863,11 @@ function eN(e) {
         i.useEffect(() => {
             e && !t && (n(!0), l?.(void 0));
         }, [t, e, l, n]);
-    })(J);
-    let X = (0, P.ds)(),
-        { enabled: ee } = _.A.useConfig({ location: "PremiumSwitchPlanSelectBody" }),
-        et = (0, N.MW)({ isGift: y, giftRecipient: j, selectedPlanId: C?.id });
-    function en() {
+    })(ee);
+    let et = (0, P.ds)(),
+        { enabled: en } = _.A.useConfig({ location: "PremiumSwitchPlanSelectBody" }),
+        el = (0, N.MW)({ isGift: y, giftRecipient: j, selectedPlanId: C?.id });
+    function ei() {
         return (0, l.jsx)(ev, {
             disabled: t,
             planOptions: s,
@@ -881,10 +881,10 @@ function eN(e) {
             shouldShowTrialOrDiscountLayout: G,
             isEligibleForTrial: b,
             isPlansEligibleForDiscount: M,
-            isRecurringGiftEnabled: J,
+            isRecurringGiftEnabled: ee,
         });
     }
-    let { showFractionalPremiumBanner: el, fractionalPremiumInfo: ei } = (0, f._V)({
+    let { showFractionalPremiumBanner: er, fractionalPremiumInfo: ea } = (0, f._V)({
         premiumSubscription: S,
         selectedPlanId: n,
         planGroup: r,
@@ -902,37 +902,37 @@ function eN(e) {
             selectedPlan: C,
             selectedPlanPrice: W,
             useCompactGiftComponents: m,
-            isRecurringGiftEnabled: J,
+            isRecurringGiftEnabled: ee,
             quantityPresetsSelector:
-                et && ee && null != C && null != W
+                el && en && null != C && null != W
                     ? (0, l.jsx)(K, { selectedPlanId: C.id, planOptions: s, unitPrice: W })
                     : null,
             showTotal: u,
-            switchPlanSelectComponent: en(),
+            switchPlanSelectComponent: ei(),
             warningComponent: e_({ shouldShowHRKEuroWarning: V, selectedPlanPrice: W }),
         });
-    let er = !(b && el && !X),
-        ea = eE(g, { isEligibleForBOGOPromotion: I });
+    let es = !(b && er && !et),
+        eo = eE(g, { isEligibleForBOGOPromotion: I });
     return (0, l.jsxs)("div", {
         children: [
-            el &&
-                !X &&
+            er &&
+                !et &&
                 (0, l.jsx)(eu.vi, {
-                    fractionalPremiumInfo: ei,
+                    fractionalPremiumInfo: ea,
                     enablePremiumBrandRefresh: !0,
                     variant: b ? eu.uA.TRIAL : void 0,
                     trialPeriod: b ? q : void 0,
                     trialEnd: b ? o : void 0,
                 }),
-            ea &&
-                !el &&
+            eo &&
+                !er &&
                 (0, l.jsx)(d.E, {
                     variant: "body-md/medium",
                     color: "interactive-text-default",
                     className: ef.G3,
                     children: eS(g, p),
                 }),
-            er &&
+            es &&
                 (function (e, t, i) {
                     if (!G)
                         return (0, l.jsx)(c.D, {
@@ -978,7 +978,7 @@ function eN(e) {
                         });
                     }
                 })(U, b, M),
-            en(),
+            ei(),
             eb({
                 selectedPlan: C,
                 selectedPlanPrice: W,
