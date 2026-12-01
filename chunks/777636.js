@@ -3604,6 +3604,7 @@ class ns extends N.A {
     _spatialAudioSessionStats = null;
     _videoHealthManager;
     _sentVideo;
+    _videoEncoderFallbackSuppressed;
     _videoDecoderFallbackSuppressed;
     _outboundLossRate;
     _recordingEnabled;
@@ -3733,6 +3734,7 @@ class ns extends N.A {
             (this._videoQuality = null),
             (this._videoHealthManager = null),
             (this._sentVideo = !1),
+            (this._videoEncoderFallbackSuppressed = !1),
             (this._videoDecoderFallbackSuppressed = !1),
             (this._outboundLossRate = null),
             (this._connectStartTime = 0),
@@ -4930,12 +4932,19 @@ class ns extends N.A {
                 this._backoff.succeed();
             }),
             u.on(C.yq.VideoEncoderFallback, (e) => {
-                let t = e
+                let t = ew.A.getChannel(this.channelId);
+                if (t?.type === e1.rbe.GUILD_STAGE_VOICE) {
+                    this._videoEncoderFallbackSuppressed ||
+                        (this.logger.info("Suppressing video encoder fallback: stage channel"),
+                        (this._videoEncoderFallbackSuppressed = !0));
+                    return;
+                }
+                let i = e
                     .filter((e) => "video" === e.type)
                     .map((e) => e.name)
                     .join(",");
                 (this.logger.info(
-                    `The originally selected video encoder is not working, fallback to the other available encoders: ${t}`,
+                    `The originally selected video encoder is not working, fallback to the other available encoders: ${i}`,
                 ),
                     n.updateSession({ codecs: e }));
             }),

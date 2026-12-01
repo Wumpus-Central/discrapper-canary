@@ -1451,12 +1451,10 @@ function eR(e, t) {
                             (e.audioSSRC = i.id));
                     break;
                 case "video":
-                    ((t ? [D.UK.H265, D.UK.H264, D.UK.VP8, D.UK.VP9] : [D.UK.H264, D.UK.VP8, D.UK.VP9]).forEach(
-                        (t, n) => {
-                            let i = eO(a, l, r, t, n);
-                            null != i && e.codecs.push(i);
-                        },
-                    ),
+                    ((t ? [D.UK.H265, D.UK.H264, D.UK.VP8] : [D.UK.H264, D.UK.VP8]).forEach((t, n) => {
+                        let i = eO(a, l, r, t, n);
+                        null != i && e.codecs.push(i);
+                    }),
                         "sendrecv" === o &&
                             (null != (i = s?.find((e) => "cname" === e.attribute)) && (e.videoSSRC = i.id),
                             null != (i = s?.findLast((e) => "cname" === e.attribute)) &&
