@@ -1,56 +1,53 @@
 var l = n(477900),
     a = n(582128),
-    r = n(256905),
-    s = n(666476),
+    s = n(256905),
+    r = n(666476),
     i = n(989145),
     o = n(922329),
-    d = n(258576),
-    u = n(792996),
-    c = n(986109);
-function m(e) {
-    return null != e.id && s.XB.has(e.content_type);
-}
+    d = n(800284),
+    u = n(258576),
+    c = n(792996),
+    m = n(986109);
 function f(e) {
-    let { name: t, unavailable: n = !1 } = e,
-        a = n ? u.intl.formatToPlainString(d.default.nd81jR, { name: t }) : t;
-    return (0, l.jsx)(o.p, { name: a, compact: !0 });
+    return null != e.id && r.XB.has(e.content_type);
 }
 function h(e) {
-    let { projectId: t, id: n, name: r } = e,
-        [s, c] = a.useState(!1),
+    let { name: t, unavailable: n = !1 } = e,
+        a = n ? c.intl.formatToPlainString(u.default.nd81jR, { name: t }) : t;
+    return (0, l.jsx)(o.p, { name: a, compact: !0 });
+}
+function k(e) {
+    let { projectId: t, id: n, name: s } = e,
+        [r, i] = a.useState(!1),
         m = a.useCallback(() => {
-            (0, i.n6)(t, n)
-                .then(async (e) => {
-                    if (!e) return void c(!0);
-                    let l = document.createElement("a");
-                    ((l.href = await (0, i.PK)(t, n, { download: !0 })),
-                        (l.target = "_blank"),
-                        (l.rel = "noopener noreferrer"),
-                        l.click());
-                })
-                .catch(() => {});
+            (0, d.c)(t, n).then(
+                (e) => {
+                    e || i(!0);
+                },
+                () => {},
+            );
         }, [t, n]);
-    return s
-        ? (0, l.jsx)(f, { name: r, unavailable: !0 })
+    return r
+        ? (0, l.jsx)(h, { name: s, unavailable: !0 })
         : (0, l.jsx)(o.n, {
-              name: r,
+              name: s,
               thumbSrc: null,
-              ariaLabel: u.intl.formatToPlainString(d.default["g5+7Vs"], { name: r }),
+              ariaLabel: c.intl.formatToPlainString(u.default["g5+7Vs"], { name: s }),
               onClick: m,
           });
 }
-function k(e) {
-    let { projectId: t, viewableImages: n, viewerIndex: s, unavailableIds: c, markUnavailable: m } = e,
-        { id: h, name: k } = n[s],
-        [p, x] = a.useState(null),
-        g = c.has(h),
-        [j, _] = a.useState(0);
+function x(e) {
+    let { projectId: t, viewableImages: n, viewerIndex: r, unavailableIds: m, markUnavailable: f } = e,
+        { id: k, name: x } = n[r],
+        [p, g] = a.useState(null),
+        j = m.has(k),
+        [_, b] = a.useState(0);
     a.useEffect(() => {
         let e = !1;
         return (
-            (0, i.PK)(t, h).then(
+            (0, i.PK)(t, k).then(
                 (t) => {
-                    e || x(t);
+                    e || g(t);
                 },
                 () => {},
             ),
@@ -58,35 +55,39 @@ function k(e) {
                 e = !0;
             }
         );
-    }, [t, h, j]);
-    let b = a.useCallback(() => {
+    }, [t, k, _]);
+    let v = a.useCallback(() => {
         Promise.all(
-            n.map(async (e) => (c.has(e.id) ? null : { type: "IMAGE", url: await (0, i.PK)(t, e.id), alt: e.name })),
+            n.map(async (e) =>
+                m.has(e.id)
+                    ? null
+                    : { type: "IMAGE", url: await (0, i.PK)(t, e.id), alt: e.name, onDownload: (0, d.B)(t, e.id) },
+            ),
         ).then(
             (e) => {
-                null != e[s] &&
-                    (0, r.R)({
+                null != e[r] &&
+                    (0, s.R)({
                         items: e.filter((e) => null != e),
-                        startingIndex: e.slice(0, s).filter((e) => null != e).length,
+                        startingIndex: e.slice(0, r).filter((e) => null != e).length,
                         shouldHideMediaOptions: !0,
                         location: "ConjureChat",
                     });
             },
             () => {},
         );
-    }, [t, n, s, c]);
-    return g
-        ? (0, l.jsx)(f, { name: k, unavailable: !0 })
+    }, [t, n, r, m]);
+    return j
+        ? (0, l.jsx)(h, { name: x, unavailable: !0 })
         : (0, l.jsx)(o.n, {
-              name: k,
+              name: x,
               thumbSrc: p,
-              ariaLabel: u.intl.formatToPlainString(d.default.GtNukg, { name: k }),
-              onClick: b,
+              ariaLabel: c.intl.formatToPlainString(u.default.GtNukg, { name: x }),
+              onClick: v,
               onThumbError: () => {
-                  (x(null),
-                      (0, i.n6)(t, h).then(
+                  (g(null),
+                      (0, i.n6)(t, k).then(
                           (e) => {
-                              e ? 0 === j && _(1) : m(h);
+                              e ? 0 === _ && b(1) : f(k);
                           },
                           () => {},
                       ));
@@ -99,29 +100,29 @@ n.d(
     {
         A: function (e) {
             let { projectId: t, attachments: n } = e,
-                r = n.filter(m),
-                [s, i] = a.useState(() => new Set()),
+                s = n.filter(f),
+                [r, i] = a.useState(() => new Set()),
                 o = a.useCallback((e) => {
                     i((t) => (t.has(e) ? t : new Set(t).add(e)));
                 }, []);
             return (0, l.jsx)("div", {
-                className: c.KT,
+                className: m.KT,
                 children: n.map((e, n) =>
                     null == e.id
-                        ? (0, l.jsx)(f, { name: e.name }, n)
-                        : m(e)
+                        ? (0, l.jsx)(h, { name: e.name }, n)
+                        : f(e)
                           ? (0, l.jsx)(
-                                k,
+                                x,
                                 {
                                     projectId: t,
-                                    viewableImages: r,
-                                    viewerIndex: r.indexOf(e),
-                                    unavailableIds: s,
+                                    viewableImages: s,
+                                    viewerIndex: s.indexOf(e),
+                                    unavailableIds: r,
                                     markUnavailable: o,
                                 },
                                 n,
                             )
-                          : (0, l.jsx)(h, { projectId: t, id: e.id, name: e.name }, n),
+                          : (0, l.jsx)(k, { projectId: t, id: e.id, name: e.name }, n),
                 ),
             });
         },

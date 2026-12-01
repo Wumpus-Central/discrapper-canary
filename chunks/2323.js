@@ -14,8 +14,8 @@ let h = {
         ...{ [p.IWg.MODAL_CAROUSEL_NEXT]: m.$0, [p.IWg.MODAL_CAROUSEL_PREV]: m.$4, [p.IWg.CLOSE_MODAL]: m.cu },
         [p.IWg.MODAL_CAROUSEL_SPACE]: m.gT,
     },
-    g = { [p.IWg.CLOSE_MODAL]: m.cu };
-var f = n(775121),
+    f = { [p.IWg.CLOSE_MODAL]: m.cu };
+var g = n(775121),
     E = n(775602),
     x = n(188567),
     A = n(700331),
@@ -28,8 +28,8 @@ var f = n(775121),
     O = n(302031),
     _ = n(267102),
     S = n(452282),
-    T = n(967758),
-    v = n(415097),
+    v = n(967758),
+    T = n(415097),
     M = n(855986),
     D = n(676737),
     L = (((i = {}).DEFAULT = "DEFAULT"), (i.FOCUS_SENSITIVE = "FOCUS_SENSITIVE"), (i.PINNED = "PINNED"), i);
@@ -45,7 +45,7 @@ let R = l.memo(function (e) {
         a = t[n],
         o = t.length > 1,
         c = (0, _._o)(),
-        u = (0, T.A)(o, { width: a.width, height: a.height }, c),
+        u = (0, v.A)(o, { width: a.width, height: a.height }, c),
         [d, m] = l.useState(0);
     return (
         l.useEffect(() => {
@@ -58,7 +58,7 @@ let R = l.memo(function (e) {
             if (t.length > 1) {
                 let e = t[(0, S.U3)(n - 1, t.length)],
                     i = t[(0, S.U3)(n + 1, t.length)];
-                ((0, v.Z)(e, !0), t.length > 2 && (0, v.Z)(i, !0));
+                ((0, T.Z)(e, !0), t.length > 2 && (0, T.Z)(i, !0));
             }
         }, [n, t]),
         (0, r.jsx)(P, {
@@ -220,8 +220,8 @@ function en(e) {
         [c, u] = l.useState(i),
         d = l.useRef(i),
         { zoomed: m, setZoomed: h } = (0, y.Q)(),
-        g = l.useRef(null),
-        f = l.useCallback(
+        f = l.useRef(null),
+        g = l.useCallback(
             (e) => {
                 var i;
                 (u((e = ((e % (i = t.length)) + i) % i)), (d.current = e), n?.(e), h(!1));
@@ -230,14 +230,14 @@ function en(e) {
         );
     l.useEffect(() => {
         function e() {
-            return f(d.current + 1);
+            return g(d.current + 1);
         }
         function t() {
-            return f(d.current - 1);
+            return g(d.current - 1);
         }
         function n(t) {
             let { repeat: n } = t,
-                i = g.current;
+                i = f.current;
             if (i?.hasPlayback() !== !0) return e();
             n || i.togglePlayback();
         }
@@ -251,7 +251,7 @@ function en(e) {
                     x._.unsubscribe(p.jej.MODAL_CAROUSEL_SPACE, n));
             }
         );
-    }, [f, h]);
+    }, [g, h]);
     let E = t[c],
         b = (0, N.qo)({ type: I.D.GenericMedia, media: E }, a),
         O = o
@@ -297,7 +297,7 @@ function en(e) {
                         children: (n) =>
                             (0, r.jsx)(z.Ay, {
                                 media: E,
-                                playbackRef: g,
+                                playbackRef: f,
                                 maxWidth: e,
                                 maxHeight: t,
                                 obscured: n,
@@ -311,7 +311,7 @@ function en(e) {
                         (0, r.jsx)(Q, {
                             items: t,
                             currentIndex: c,
-                            onGalleryItemClick: f,
+                            onGalleryItemClick: g,
                             className: e,
                             enabledContentHarmTypeFlags: a,
                         }),
@@ -331,8 +331,8 @@ var ei = n(778712),
     em = n(661191),
     ep = n(192308),
     eh = n(408278),
-    eg = n(92259),
-    ef = n(218429),
+    ef = n(92259),
+    eg = n(218429),
     eE = n(292801),
     ex = n(858899),
     eA = n(32880),
@@ -345,8 +345,8 @@ var ei = n(778712),
     eO = n(365199),
     e_ = n(50268),
     eS = n(843626),
-    eT = n(294454),
-    ev = n(803316),
+    ev = n(294454),
+    eT = n(803316),
     eM = n(465856),
     eD = n(253932),
     eL = n(957565),
@@ -375,7 +375,7 @@ function eX() {
             (A.l.markActionPerformed(e ? A.N.ZOOM_OUT_BUTTON_PRESSED : A.N.ZOOM_IN_BUTTON_PRESSED), t(!e));
         },
         tooltipText: e ? H.intl.string(H.t.vOFof8) : H.intl.string(H.t.Kt4gZ6),
-        icon: e ? eg.MagnifyingGlassMinusIcon : ef.MagnifyingGlassPlusIcon,
+        icon: e ? ef.MagnifyingGlassMinusIcon : eg.MagnifyingGlassPlusIcon,
     });
 }
 function eF(e) {
@@ -385,13 +385,13 @@ function eF(e) {
         a = l.useCallback(() => {
             if (null != n && null != i) {
                 if ((A.l.markActionPerformed(A.N.FORWARD_PRESSED), "embed" === i.type))
-                    return void (0, eT.fO)({
+                    return void (0, ev.fO)({
                         message: n,
                         source: "media-viewer",
                         forwardOptions: { onlyEmbedIndices: [i.embedIndex] },
                         onRequestSent: eG,
                     });
-                (0, eT.fO)({
+                (0, ev.fO)({
                     message: n,
                     source: "media-viewer",
                     forwardOptions: { onlyAttachmentIds: [i.attachmentId] },
@@ -406,29 +406,37 @@ function eF(e) {
 function ez(e) {
     let { item: t } = e,
         [n, i] = l.useState(!1),
-        a = (0, ev.bc)(t.original, t.url),
-        s = "VIDEO" === t.type,
-        o = "IMAGE" === t.type,
-        c = null != t.children,
-        u = (0, ev.e7)(a, t.contentType, t.originalContentType);
-    if (!(s || (eR.isPlatformEmbedded && !c && o && u))) return null;
-    let d = (0, ev.XW)(a, t.contentType, t.originalContentType, "png");
+        { onDownload: a } = t,
+        s = (0, eT.bc)(t.original, t.url),
+        o = "VIDEO" === t.type,
+        c = "IMAGE" === t.type,
+        u = null != t.children,
+        d = (0, eT.e7)(s, t.contentType, t.originalContentType);
+    if (!(null != a || o || (eR.isPlatformEmbedded && !u && c && d))) return null;
+    let m = (0, eT.XW)(s, t.contentType, t.originalContentType, "png");
     return (0, r.jsx)(eW, {
         onClick: async function () {
-            if (
-                (A.l.markActionPerformed(A.N.SAVE_MEDIA_PRESSED),
-                "VIDEO" === t.type && (0, ek.h)({ href: d }),
-                "IMAGE" === t.type)
-            ) {
+            if ((A.l.markActionPerformed(A.N.SAVE_MEDIA_PRESSED), null != a)) {
                 i(!0);
                 try {
-                    let e = await ew.Ay.saveImage(d, t.contentType, "png");
-                    if (e === ew._0.ERRORED) throw Error(`DesktopNativeUtils.saveImage errored for ${d}`);
+                    await a();
+                } catch (e) {
+                    (0, ex.P0)({ text: H.intl.string(H.t["8Ve/S0"]), variant: "critical" });
+                } finally {
+                    i(!1);
+                }
+                return;
+            }
+            if (("VIDEO" === t.type && (0, ek.h)({ href: m }), "IMAGE" === t.type)) {
+                i(!0);
+                try {
+                    let e = await ew.Ay.saveImage(m, t.contentType, "png");
+                    if (e === ew._0.ERRORED) throw Error(`DesktopNativeUtils.saveImage errored for ${m}`);
                     e === ew._0.SAVED &&
-                        (A.l.trackMediaViewerImageSaved({ url: d, success: !0 }),
+                        (A.l.trackMediaViewerImageSaved({ url: m, success: !0 }),
                         (0, ex.P0)({ text: H.intl.string(H.t.cqpdJW), variant: "success" }));
                 } catch (e) {
-                    (A.l.trackMediaViewerImageSaved({ url: d, success: !1 }),
+                    (A.l.trackMediaViewerImageSaved({ url: m, success: !1 }),
                         (0, ex.P0)({ text: H.intl.string(H.t["8Ve/S0"]), variant: "critical" }));
                 } finally {
                     i(!1);
@@ -442,9 +450,9 @@ function ez(e) {
 }
 function eq(e) {
     let { item: t } = e,
-        n = (0, ev.bc)(t.original, t.url);
-    if (!(0, ev.fW)(n)) return null;
-    let i = (0, ev.XW)(n, t.contentType, t.originalContentType);
+        n = (0, eT.bc)(t.original, t.url);
+    if (!(0, eT.fW)(n)) return null;
+    let i = (0, eT.XW)(n, t.contentType, t.originalContentType);
     return (0, r.jsx)(eW, {
         onClick: () => {
             (A.l.markActionPerformed(A.N.OPEN_LINK_PRESSED),
@@ -495,7 +503,7 @@ function eH(e) {
                                 leadingAccessory: { type: "icon", icon: eI.CopyIcon },
                                 action: async function () {
                                     A.l.markActionPerformed(A.N.COPY_IMAGE_PRESSED);
-                                    let e = (0, ev.XW)(l, t.contentType, t.originalContentType, "png");
+                                    let e = (0, eT.XW)(l, t.contentType, t.originalContentType, "png");
                                     try {
                                         (await ew.Ay.copyImage(e, t.originalContentType ?? t.contentType),
                                             A.l.trackMediaViewerImageCopied({ url: e, success: !0 }),
@@ -518,7 +526,7 @@ function eH(e) {
                                 leadingAccessory: { type: "icon", icon: eb.LinkIcon },
                                 action: function () {
                                     A.l.markActionPerformed(A.N.COPY_LINK_PRESSED);
-                                    let e = (0, ev.XW)(l, t.contentType, t.originalContentType);
+                                    let e = (0, eT.XW)(l, t.contentType, t.originalContentType);
                                     (0, eL.C)(
                                         e,
                                         () => {
@@ -560,10 +568,10 @@ function eZ(e) {
         o = "IMAGE" === t.type,
         c = null == t.children,
         u = !t.animated,
-        d = (0, ev.bc)(t.original, t.url),
-        m = (0, ev.PK)(d, t.contentType, t.originalContentType),
+        d = (0, eT.bc)(t.original, t.url),
+        m = (0, eT.PK)(d, t.contentType, t.originalContentType),
         p = o && c && u && m,
-        h = (0, ev.fW)(d);
+        h = (0, eT.fW)(d);
     return s || p || h || t.sourceMetadata?.identifier?.type === "attachment"
         ? (0, r.jsx)(eN.Y, {
               targetElementRef: n,
@@ -597,7 +605,7 @@ let eK = l.memo(function (e) {
             !i && a.current?.contains(document.activeElement) && document.activeElement.blur();
         }, [i]);
     return (
-        ("IMAGE" === t.type || !n) &&
+        ("IMAGE" === t.type || !n || null != t.onDownload) &&
         (0, r.jsx)(P, {
             mode: L.FOCUS_SENSITIVE,
             children: (e) =>
@@ -608,14 +616,11 @@ let eK = l.memo(function (e) {
                     onMouseLeave: o,
                     children: [
                         "IMAGE" === t.type && (0, r.jsx)(eX, {}),
+                        !n && (0, r.jsx)(eF, { item: t }),
+                        (!n || null != t.onDownload) && (0, r.jsx)(ez, { item: t }, t.url),
                         !n &&
                             (0, r.jsxs)(r.Fragment, {
-                                children: [
-                                    (0, r.jsx)(eF, { item: t }),
-                                    (0, r.jsx)(ez, { item: t }),
-                                    (0, r.jsx)(eq, { item: t }),
-                                    (0, r.jsx)(eZ, { item: t }),
-                                ],
+                                children: [(0, r.jsx)(eq, { item: t }), (0, r.jsx)(eZ, { item: t })],
                             }),
                     ],
                 }),
@@ -689,13 +694,13 @@ function e1(e) {
         } = e,
         [b, N] = l.useState(a ?? 0),
         [O, _] = l.useState(!1),
-        [S, T] = (0, c.z)(() => ({
+        [S, v] = (0, c.z)(() => ({
             scale: E.Ay.useReducedMotion ? 1 : 0.9,
             x: 0,
             y: 0,
             config: { friction: 30, tension: 300 },
         })),
-        v = l.useRef(null);
+        T = l.useRef(null);
     l.useEffect(() => {
         if (null != t)
             return (
@@ -719,19 +724,19 @@ function e1(e) {
         C === u.ip.HIDDEN && O && (_(!1), S.x.set(0), S.y.set(0), S.scale.set(1)),
         l.useEffect(() => {
             function e() {
-                (f.A.disable(), C === u.ip.ENTERED ? f.A.enableTemp(h) : f.A.enableTemp(g));
+                (g.A.disable(), C === u.ip.ENTERED ? g.A.enableTemp(h) : g.A.enableTemp(f));
             }
             function t() {
-                f.A.disableTemp();
+                g.A.disableTemp();
             }
-            (C === u.ip.ENTERED && (f.A.disable(), f.A.enableTemp(h)),
-                C === u.ip.HIDDEN && (f.A.disable(), f.A.enableTemp(g)));
-            let n = v.current?.ownerDocument?.defaultView;
+            (C === u.ip.ENTERED && (g.A.disable(), g.A.enableTemp(h)),
+                C === u.ip.HIDDEN && (g.A.disable(), g.A.enableTemp(f)));
+            let n = T.current?.ownerDocument?.defaultView;
             return (
                 n?.addEventListener("focus", e),
                 n?.addEventListener("blur", t),
                 () => {
-                    (n?.removeEventListener("focus", e), n?.removeEventListener("blur", t), f.A.disableTemp());
+                    (n?.removeEventListener("focus", e), n?.removeEventListener("blur", t), g.A.disableTemp());
                 }
             );
         }, [C]));
@@ -778,7 +783,7 @@ function e1(e) {
                     value: L,
                     children: [
                         (0, r.jsx)(eY, { item: i[b], hideMediaOptions: j, onClose: t }),
-                        (0, r.jsx)("div", { style: { display: "none" }, ref: v }),
+                        (0, r.jsx)("div", { style: { display: "none" }, ref: T }),
                         (0, r.jsx)(en, {
                             items: i,
                             startIndex: b,

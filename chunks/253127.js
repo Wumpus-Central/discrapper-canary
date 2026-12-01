@@ -704,7 +704,7 @@ if (null == e6 || "0.0.0" !== e6.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new eW.A().log(
-    `[BUILD INFO] Release Channel: ${e5}, Build Number: 683000, Version Hash: 7687c1e7e3f31dccc5400a7e1dec63bbc5b07690`,
+    `[BUILD INFO] Release Channel: ${e5}, Build Number: 683002, Version Hash: 1cfa2e0e2a0c45863b56458ced93eff5b9d75e52`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eg.A.initBasic(),
@@ -776,7 +776,7 @@ let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "683000";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "683002";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || eF.Ay.setCrashInformation(eU.du.BuildNumber, r);
         let s = eV?.processUtils?.getLastCrash;
@@ -2622,7 +2622,7 @@ let rg = (0, i9.Fe)({
                 n.e(659089),
                 n.e(708747),
                 n.e(382840),
-                n.e(496914),
+                n.e(232051),
                 n.e(717934),
                 n.e(429647),
                 n.e(385540),
@@ -3272,8 +3272,8 @@ let rg = (0, i9.Fe)({
                 n.e(935412),
                 n.e(708747),
                 n.e(382840),
+                n.e(232051),
                 n.e(980737),
-                n.e(496914),
                 n.e(717934),
                 n.e(748582),
                 n.e(241989),
@@ -17266,7 +17266,7 @@ let pH = "isHideDevBanner",
                     className: to()(pV.Wz, pV.mr),
                     children: [
                         (0, b.jsx)(pB, { className: pV.Kk }),
-                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "683000" }),
+                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "683002" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })
@@ -21066,8 +21066,8 @@ let Sy = (0, tj.Fe)({
                 n.e(659089),
                 n.e(708747),
                 n.e(382840),
+                n.e(232051),
                 n.e(980737),
-                n.e(496914),
                 n.e(717934),
                 n.e(429647),
                 n.e(65694),
@@ -21714,8 +21714,8 @@ let Sy = (0, tj.Fe)({
                 n.e(935412),
                 n.e(708747),
                 n.e(382840),
+                n.e(232051),
                 n.e(980737),
-                n.e(496914),
                 n.e(717934),
                 n.e(748582),
                 n.e(241989),

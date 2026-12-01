@@ -9,9 +9,10 @@ var n = t(477900),
     c = t(932111),
     f = t(161431),
     m = t(407653),
-    h = t(258576),
-    g = t(792996),
-    p = t(587041);
+    h = t(800284),
+    g = t(258576),
+    p = t(792996),
+    v = t(587041);
 t.d(
     l,
     {},
@@ -20,14 +21,14 @@ t.d(
             let { attachmentId: l } = e,
                 t = a.useContext(c.Fu),
                 r = (0, f.Od)(t, l),
-                v = r?.name ?? g.intl.string(h.default.ff9Q4C),
-                x = (0, n.jsxs)(n.Fragment, {
-                    children: [(0, n.jsx)(m.A, { projectId: t, file: r, className: p.xn }), v],
+                x = r?.name ?? p.intl.string(g.default.ff9Q4C),
+                b = (0, n.jsxs)(n.Fragment, {
+                    children: [(0, n.jsx)(m.A, { projectId: t, file: r, className: v.xn }), x],
                 });
             return null != t && null != r && o.XB.has(r.content_type)
                 ? (0, n.jsx)(s.D, {
                       tag: "span",
-                      className: i()(p.Pq, p.Td),
+                      className: i()(v.Pq, v.Td),
                       onClick: async () => {
                           let e;
                           try {
@@ -36,16 +37,16 @@ t.d(
                               return;
                           }
                           (0, u.R)({
-                              items: [{ type: "IMAGE", url: e, alt: r.name }],
+                              items: [{ type: "IMAGE", url: e, alt: r.name, onDownload: (0, h.B)(t, r.id) }],
                               startingIndex: 0,
                               shouldHideMediaOptions: !0,
                               location: "ConjureChat",
                           });
                       },
-                      "aria-label": g.intl.formatToPlainString(h.default.GtNukg, { name: r.name }),
-                      children: x,
+                      "aria-label": p.intl.formatToPlainString(g.default.GtNukg, { name: r.name }),
+                      children: b,
                   })
-                : (0, n.jsx)("span", { className: p.Pq, children: x });
+                : (0, n.jsx)("span", { className: v.Pq, children: b });
         },
     },
 );

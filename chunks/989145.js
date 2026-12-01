@@ -42,13 +42,13 @@ n.d(
                 throw Error(null != e && "error" in e && "string" == typeof e.error ? e.error : "");
             return e;
         },
-        n6: async function (t, a) {
-            async function n() {
-                return fetch(await o(t, a), { method: "HEAD" });
+        n6: async function (t, a, n) {
+            async function r() {
+                return fetch(await o(t, a), { method: "HEAD", cache: n });
             }
-            let r = await n();
-            if ((401 === r.status && ((0, e.yn)(t), (r = await n())), 404 === r.status)) return !1;
-            if (!r.ok) throw Error(`attachment availability check failed (${r.status})`);
+            let i = await r();
+            if ((401 === i.status && ((0, e.yn)(t), (i = await r())), 404 === i.status)) return !1;
+            if (!i.ok) throw Error(`attachment availability check failed (${i.status})`);
             return !0;
         },
         vX: function (t, a) {

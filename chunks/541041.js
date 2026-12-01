@@ -170,9 +170,21 @@ let R = l.memo(function (e) {
     var t, n, r, f, p;
     let x,
         { media: M, playbackRef: v, obscured: P = !1, maxWidth: C, maxHeight: w, onContextMenu: A } = e,
-        { width: k, height: E, url: I, proxyUrl: j, alt: R, type: T, maxWidth: D, maxHeight: O, clip: L, ...U } = M,
-        { zoomed: X } = (0, y.Q)(),
-        N = (function (e) {
+        {
+            width: k,
+            height: E,
+            url: I,
+            proxyUrl: j,
+            alt: R,
+            type: T,
+            maxWidth: D,
+            maxHeight: O,
+            clip: L,
+            onDownload: U,
+            ...X
+        } = M,
+        { zoomed: N } = (0, y.Q)(),
+        F = (function (e) {
             let { clip: t, sourceMetadata: n } = e;
             if (null != t) return t;
             if (n?.identifier?.type !== "attachment" || null == n.message) return null;
@@ -180,36 +192,36 @@ let R = l.memo(function (e) {
                 l = n.message.attachments.find((e) => e.id === i);
             return null != l && (0, a.Lt)(l.flags ?? 0, b.sbO.IS_CLIP) ? l : null;
         })(M),
-        F =
-            ((t = X),
+        Y =
+            ((t = N),
             (n = I),
             (r = j),
             (f = M.contentType),
             (p = M.originalContentType),
             t && g.A.isDiscordAssetUrl(n, f, p) ? (0, d.XW)(n, f, p) : (0, h.E)({ proxyURL: r, url: n })),
-        Y = null != k && 0 !== k && null != E && 0 !== E,
-        G = "VIDEO" === T && null != k && null != E && Y && null != j && !P && (null != N || (0, V.T)(k, E)),
-        Z = l.useRef(null),
-        z = l.useRef(null);
+        G = null != k && 0 !== k && null != E && 0 !== E,
+        Z = "VIDEO" === T && null != k && null != E && G && null != j && !P && (null != F || (0, V.T)(k, E)),
+        z = l.useRef(null),
+        B = l.useRef(null);
     if (
         (l.useImperativeHandle(
             v,
             () => ({
-                hasPlayback: () => G,
+                hasPlayback: () => Z,
                 togglePlayback() {
-                    G && (null != Z.current ? Z.current.togglePlayback() : z.current?.togglePlayback());
+                    Z && (null != z.current ? z.current.togglePlayback() : B.current?.togglePlayback());
                 },
             }),
-            [G],
+            [Z],
         ),
-        "VIDEO" === T && Y && null != j)
+        "VIDEO" === T && G && null != j)
     ) {
         let e = M.poster ?? H(j);
         if (null == e) return null;
-        if (null != N)
+        if (null != F)
             return (0, i.jsx)(o.A, {
-                attachment: N,
-                src: F,
+                attachment: F,
+                src: Y,
                 posterUrl: e,
                 channelId: M.sourceMetadata?.message?.channel_id,
                 maxWidth: C,
@@ -224,14 +236,14 @@ let R = l.memo(function (e) {
                 onEnded: M.onEnded ?? void 0,
                 onVolumeChange: m.oc,
                 onMutedChange: m.y5,
-                playerRef: z,
+                playerRef: B,
             });
         let t = M.renderLinkComponent ?? c.bU,
             n = M.autoPlay ?? !P;
-        function B() {
+        function Q() {
             return (0, i.jsx)(s.A, {
-                ...U,
-                src: F,
+                ...X,
+                src: Y,
                 width: k,
                 height: E,
                 maxWidth: C,
@@ -248,30 +260,30 @@ let R = l.memo(function (e) {
                 alt: R,
                 onContextMenu: A,
                 disableArrowKeySeek: !0,
-                mediaPlayerRef: Z,
+                mediaPlayerRef: z,
                 showPlaybackSpeedControl: M.sourceMetadata?.message != null,
             });
         }
         return M.sourceMetadata?.identifier?.type === "attachment" && (0, V.T)(k, E)
             ? (0, i.jsx)(S, {
                   media: M,
-                  src: F,
+                  src: Y,
                   posterUrl: e,
                   autoPlay: n,
                   maxWidth: C,
                   maxHeight: w,
                   onContextMenu: A,
-                  renderLegacy: B,
-                  playerRef: z,
+                  renderLegacy: Q,
+                  playerRef: B,
               })
-            : B();
+            : Q();
     }
     return (
         "IMAGE" === T &&
-            (x = Y
+            (x = G
                 ? (0, i.jsx)(u.A, {
-                      ...U,
-                      src: F,
+                      ...X,
+                      src: Y,
                       width: k,
                       height: E,
                       maxWidth: C,
@@ -285,7 +297,7 @@ let R = l.memo(function (e) {
                       onContextMenu: A,
                   })
                 : (0, i.jsx)("img", {
-                      src: F,
+                      src: Y,
                       alt: R,
                       onContextMenu: A,
                       className: _.xx,
