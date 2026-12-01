@@ -26,13 +26,14 @@ function h(e, t) {
         E = a.A.isBlocked(t);
     (E && !s.has(t) ? (s.add(t), (r = !0), (i = !0)) : E || (i = s.delete(t)),
         0 === s.size && i ? delete u[e] : i && (u[e] = s));
-    let A = new Set(_[e]),
-        f = a.A.isIgnored(t);
+    let A = !1,
+        f = new Set(_[e]),
+        h = a.A.isIgnored(t);
     return (
-        f && !A.has(t) ? (A.add(t), (r = !0), (i = !0)) : f || (i = A.delete(t)),
-        0 === A.size && i ? delete _[e] : i && (_[e] = A),
+        h && !f.has(t) ? (f.add(t), (r = !0), (A = !0)) : h || (A = f.delete(t)),
+        0 === f.size && A ? delete _[e] : A && (_[e] = f),
         r && (e !== (n = o.A.getChannelId()) || (null != l.A.getChannel(e) && ((0, d.a0)(t) || (0, c.k)(n, t)))),
-        i
+        i || A
     );
 }
 class I extends i.Ay.Store {
