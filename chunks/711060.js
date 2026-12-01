@@ -704,7 +704,7 @@ if (null == e5 || "0.0.0" !== e5.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e7 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new eY.A().log(
-    `[BUILD INFO] Release Channel: ${e7}, Build Number: 683719, Version Hash: 3ecc729cde811fe3fbacb95b3f9b5ac12c7263e9`,
+    `[BUILD INFO] Release Channel: ${e7}, Build Number: 683721, Version Hash: 69d90ad3e5726eb4abd83b578d88134a2fe08f95`,
 ),
     w.A.setTags({ appContext: H.QCW }),
     eT.A.initBasic(),
@@ -776,7 +776,7 @@ let e7 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "683719";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "683721";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || eB.Ay.setCrashInformation(ew.du.BuildNumber, r);
         let s = eH?.processUtils?.getLastCrash;
@@ -17147,7 +17147,7 @@ let pv = "isHideDevBanner",
                     className: td()(pb.Wz, pb.mr),
                     children: [
                         (0, v.jsx)(pD, { className: pb.Kk }),
-                        tN.intl.format(tN.t.uyrfYF, { buildNumber: "683719" }),
+                        tN.intl.format(tN.t.uyrfYF, { buildNumber: "683721" }),
                         (0, v.jsx)(r, {}),
                     ],
                 })
@@ -23809,7 +23809,7 @@ let SI = (0, tW.Fe)({
                 n.e(974119),
                 n.e(752657),
                 n.e(747973),
-                n.e(726184),
+                n.e(235656),
                 n.e(171206),
                 n.e(546547),
                 n.e(102075),
@@ -24057,7 +24057,7 @@ let SI = (0, tW.Fe)({
                 n.e(974119),
                 n.e(752657),
                 n.e(747973),
-                n.e(726184),
+                n.e(235656),
                 n.e(171206),
                 n.e(546547),
                 n.e(102075),
@@ -24122,8 +24122,8 @@ let SI = (0, tW.Fe)({
                 n.e(268152),
                 n.e(258690),
                 n.e(505468),
-            ]).then(n.bind(n, 506717)),
-        webpackId: 506717,
+            ]).then(n.bind(n, 515430)),
+        webpackId: 515430,
         name: "QuestHomePage",
         renderLoader: rt.g4,
     }),

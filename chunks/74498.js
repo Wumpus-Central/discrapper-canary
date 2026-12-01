@@ -1,6 +1,8 @@
 e.exports = {
     Tv: "heroBackground_-l8fcd",
     lX: "heroBannerHidden_-l8fcd",
+    vN: "heroBannerAppThemeScope_-l8fcd",
+    UI: "heroBannerConnected_-l8fcd",
     Np: "backgroundOverlay_-l8fcd",
     LO: "heroAsset_-l8fcd",
     hl: "hexagonCampaignOverlay_-l8fcd",

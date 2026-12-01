@@ -333,6 +333,87 @@
     width: 620px
 }
 
+.container_exAknE {
+    border: 1px solid var(--border-subtle);
+    border-end-end-radius: var(--radius-xl);
+    border-end-start-radius: var(--radius-xl);
+    border-top: none;
+    isolation: isolate;
+    overflow: clip;
+    padding-bottom: var(--space-16);
+    position: relative
+}
+
+.container_exAknE:before {
+    background: radial-gradient(farthest-corner at 0 0, var(--background-brand), transparent);
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    opacity: .55;
+    pointer-events: none;
+    position: absolute;
+    z-index: -1
+}
+
+.containerLight_exAknE {
+    background-color: var(--background-base-lowest)
+}
+
+.containerLight_exAknE:before {
+    content: none
+}
+
+.containerDarkerCards_exAknE {
+    --custom-series-shelf-card-fill: var(--background-base-lower)
+}
+
+.card_exAknE {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-low)
+}
+
+.header_exAknE {
+    align-items: center;
+    display: flex;
+    gap: var(--space-12);
+    min-height: 40px;
+    padding-block: var(--space-12);
+    padding-inline: var(--space-20);
+    position: relative;
+    z-index: 1
+}
+
+.headerBadge_exAknE {
+    margin-inline-start: auto
+}
+
+.headerTitle_exAknE {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0
+}
+
+.unlockHeading_exAknE {
+    min-width: 0;
+    text-transform: none
+}
+
+.sponsorButton_exAknE {
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    flex-shrink: 0
+}
+
+.sponsorImage_exAknE {
+    flex-shrink: 0;
+    height: 40px;
+    max-width: 132px;
+    -o-object-fit: contain;
+    object-fit: contain
+}
+
 .heroBackground_-l8fcd {
     border-radius: inherit;
     overflow: hidden;
@@ -341,6 +422,18 @@
 
 .heroBannerHidden_-l8fcd {
     display: none
+}
+
+.heroBannerAppThemeScope_-l8fcd {
+    display: contents;
+    --custom-quest-hero-app-theme-border: var(--border-subtle)
+}
+
+.heroBannerConnected_-l8fcd>div {
+    border-color: var(--custom-quest-hero-app-theme-border);
+    border-bottom: none;
+    border-end-end-radius: 0;
+    border-end-start-radius: 0
 }
 
 .backgroundOverlay_-l8fcd,
@@ -622,4 +715,4 @@
     width: 100%
 }
 
-/*# sourceMappingURL=68f91e98fcf0a2d5.css.map*/
+/*# sourceMappingURL=0ae8deb34f27eea0.css.map*/
