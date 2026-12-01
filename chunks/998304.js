@@ -158,6 +158,10 @@ function c(e, t) {
                 let i = o(t.get("rgb.r"), t.get("rgb.g"), t.get("rgb.b"));
                 return null == i ? t?.hex() : d(i.hue, i.saturation * n, i.lightness)?.toHexString();
             },
+            Xk: function (e) {
+                let { r: t, g: n, b: i } = s(e);
+                return [t, n, i];
+            },
             cb: function (e, t) {
                 let { r: n, g: i, b: r } = s(e);
                 return `rgba(${n}, ${i}, ${r}, ${t})`;

@@ -377,6 +377,38 @@
     border: 1px solid CanvasText
 }
 
+.enable-forced-colors .glow_VJxm5P {
+    display: none
+}
+
+.glow_VJxm5P {
+    filter: blur(12px);
+    inset: 0;
+    opacity: .2;
+    pointer-events: none;
+    z-index: -1
+}
+
+.glow_VJxm5P,
+.glowFill_VJxm5P {
+    position: absolute
+}
+
+.glowFill_VJxm5P {
+    background: linear-gradient(90deg, var(--custom-inspector-glow-color-1), var(--custom-inspector-glow-color-2), var(--custom-inspector-glow-color-3));
+    height: calc(var(--space-40) + var(--space-4));
+    inset-inline: calc(var(--space-48)*-1);
+    -webkit-mask-composite: source-in, xor;
+    mask-composite: intersect;
+    -webkit-mask-image: radial-gradient(ellipse 47% 30px at 50% 100%, transparent 20%, currentColor 100%), radial-gradient(ellipse 50% 36px at 50% 100%, transparent 20%, currentColor 100%), linear-gradient(180deg, currentColor 40%, transparent);
+    mask-image: radial-gradient(ellipse 47% 30px at 50% 100%, transparent 20%, currentColor 100%), radial-gradient(ellipse 50% 36px at 50% 100%, transparent 20%, currentColor 100%), linear-gradient(180deg, currentColor 40%, transparent);
+    top: calc(var(--space-12)*-1)
+}
+
+.full-motion .glowFill_VJxm5P {
+    transition: --custom-inspector-glow-color-1 .4s ease, --custom-inspector-glow-color-2 .4s ease, --custom-inspector-glow-color-3 .4s ease
+}
+
 .emoji_qie6YN {
     height: 100%;
     -o-object-fit: contain;
@@ -1047,4 +1079,4 @@
     border: 1px solid var(--control-secondary-border-hover)
 }
 
-/*# sourceMappingURL=239905.85ebb90759fcd228.css.map*/
+/*# sourceMappingURL=239905.282e96b8e9992890.css.map*/
