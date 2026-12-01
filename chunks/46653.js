@@ -150,6 +150,7 @@ function ed(e) {
                 "NativePermissionsStore",
                 "MultiAccountStore",
                 "DraftStore",
+                "ChannelTabsStore",
                 "OverlayStoreV2",
                 "StreamerModeStore",
                 "LoginRequiredActionStore",
