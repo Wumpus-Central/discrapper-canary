@@ -15,7 +15,7 @@ var r = i(477900),
     f = i(99462),
     b = i(682901),
     x = i(792996),
-    y = i(432458);
+    y = i(210077);
 function v(t) {
     let {
             isTabSelected: e,

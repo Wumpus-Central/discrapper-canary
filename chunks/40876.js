@@ -70,7 +70,7 @@ let r = {
     },
     CustomStatusManager: {
         actions: ["USER_SETTINGS_PROTO_UPDATE", "POST_CONNECTION_OPEN"],
-        inlineRequire: () => n(340137).A,
+        inlineRequire: () => n(562518).A,
         loadAfterConnectionOpen: !0,
     },
     FrameTraceGrantManager: { actions: ["POST_CONNECTION_OPEN", "LOGOUT"], inlineRequire: () => n(397557).A },

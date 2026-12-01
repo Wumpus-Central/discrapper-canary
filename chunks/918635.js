@@ -5,7 +5,7 @@ var r = n(834647),
     s = n(794938),
     l = n(564904),
     c = n(554987),
-    u = n(655246),
+    u = n(432865),
     d = "No one promise resolved";
 r(
     { target: "Promise", stat: !0, forced: u },

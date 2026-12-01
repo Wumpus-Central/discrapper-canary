@@ -77,7 +77,7 @@ t.d(
                                 return t(831180);
                             case p.pe.TIER_2:
                             case p.pe.LEGACY:
-                                return t(29873);
+                                return t(252254);
                             default:
                                 return null;
                         }

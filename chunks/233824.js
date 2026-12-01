@@ -705,7 +705,7 @@ function ew(e) {
 ew.displayName = "GuildBoostingMarketingPerkCards";
 var eB = i(527113),
     ez = i(862482),
-    eF = i(944304),
+    eF = i(721923),
     eH = i(430815);
 let eQ = function (e) {
     let { closeLayer: t, guild: i, isVisible: r } = e,

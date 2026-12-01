@@ -91,7 +91,7 @@ let g = new Set(),
             "https://account.battle.net/connections/discord",
         ]),
     ]);
-var N = n(788995),
+var N = n(11376),
     C = n(432518),
     O = n(734057),
     R = n(71393),

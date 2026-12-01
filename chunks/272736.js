@@ -1,1 +1,1 @@
-e.exports = { Kk: "icon_l-3BKx", T: "browser_l-3BKx" };
+e.exports = "/assets/713b78da745404a9.svg";

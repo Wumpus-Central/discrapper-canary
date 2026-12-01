@@ -2,7 +2,7 @@ n.r(t);
 let { createLoader: h } = n(989324),
     d = h(
         {
-            bg: () => n.e(258259).then(n.t.bind(n, 251806, 19)),
+            bg: () => n.e(258259).then(n.t.bind(n, 29425, 19)),
             cs: () => n.e(567556).then(n.t.bind(n, 365231, 19)),
             da: () => n.e(970047).then(n.t.bind(n, 606338, 19)),
             de: () => n.e(212875).then(n.t.bind(n, 84934, 19)),
@@ -21,7 +21,7 @@ let { createLoader: h } = n(989324),
             lt: () => n.e(13546).then(n.t.bind(n, 867505, 19)),
             nl: () => n.e(267212).then(n.t.bind(n, 959175, 19)),
             no: () => n.e(751631).then(n.t.bind(n, 477650, 19)),
-            pl: () => n.e(33822).then(n.t.bind(n, 344474, 19)),
+            pl: () => n.e(33822).then(n.t.bind(n, 122093, 19)),
             "pt-BR": () => n.e(652087).then(n.t.bind(n, 574314, 19)),
             ro: () => n.e(565323).then(n.t.bind(n, 128582, 19)),
             ru: () => n.e(604281).then(n.t.bind(n, 98784, 19)),

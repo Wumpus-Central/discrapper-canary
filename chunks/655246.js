@@ -1,7 +1,1 @@
-var r = n(145595),
-    a = n(515541);
-e.exports =
-    n(976467).CONSTRUCTOR ||
-    !a(function (e) {
-        r.all(e).then(void 0, function () {});
-    });
+e.exports = "/assets/a49d11a71e48f6a5.svg";

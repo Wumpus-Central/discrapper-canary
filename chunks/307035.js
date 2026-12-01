@@ -1,1 +1,1 @@
-e.exports = "/assets/1d37291dfb15cfc8.svg";
+e.exports = { E: "base_HcMfim", H: "widget_HcMfim" };

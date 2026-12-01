@@ -1,1 +1,9 @@
-e.exports = "/assets/c9472479df5fecb0.svg";
+n.d(
+    t,
+    {},
+    {
+        T: function (e, t) {
+            return (e <= 6016 && t <= 3384) || (e <= 3384 && t <= 6016);
+        },
+    },
+);

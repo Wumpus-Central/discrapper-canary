@@ -457,7 +457,7 @@ let i = {
         languageId: "ron",
         languageExport: "tree_sitter_ron",
         wasm: new URL(a(488486), a.b),
-        highlights: new URL(a(270435), a.b),
+        highlights: new URL(a(492816), a.b),
     },
     ruby: {
         languageId: "ruby",
@@ -626,7 +626,7 @@ let i = {
         languageId: "wit",
         languageExport: "tree_sitter_wit",
         wasm: new URL(a(324854), a.b),
-        highlights: new URL(a(849976), a.b),
+        highlights: new URL(a(627595), a.b),
         injections: new URL(a(643190), a.b),
     },
     x86asm: {

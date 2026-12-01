@@ -5,7 +5,7 @@ var r = n(834647),
     s = n(564904),
     l = n(554987);
 r(
-    { target: "Promise", stat: !0, forced: n(655246) },
+    { target: "Promise", stat: !0, forced: n(432865) },
     {
         all: function (e) {
             var t = this,

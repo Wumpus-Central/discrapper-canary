@@ -8,7 +8,7 @@ function a(e) {
     (t.atelierDune = a(r(466305))),
     (t.atelierForest = a(r(234250))),
     (t.atelierHeath = a(r(990985))),
-    (t.atelierLakeside = a(r(229207))),
+    (t.atelierLakeside = a(r(451588))),
     (t.atelierSeaside = a(r(708515))),
     (t.bespin = a(r(623349))),
     (t.brewer = a(r(27707))),

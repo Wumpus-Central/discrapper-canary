@@ -1,6 +1,6 @@
 let i;
 n.d(t, { V: () => o, A: () => c });
-var r = n(833272),
+var r = n(393001),
     a = n(486020),
     s = n(998304),
     l = n(515718);
@@ -9,7 +9,7 @@ function d(e) {
     if (o.has(e)) return "";
     try {
         let t = 0 > e.indexOf("\u200D") ? e.replace("\uFE0F", "") : e;
-        return n(874629)(`./${r.A.convert.toCodePoint(t)}.svg`);
+        return n(584544)(`./${r.A.convert.toCodePoint(t)}.svg`);
     } catch (t) {
         return (console.warn(t, "no emoji for", e), "");
     }

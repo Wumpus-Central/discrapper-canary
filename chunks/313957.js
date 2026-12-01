@@ -1,7 +1,1 @@
-_.exports = {
-    yl: "modal_wRhEA_",
-    _J: "followSuccessHeader_wRhEA_",
-    Sl: "image_wRhEA_",
-    rf: "body_wRhEA_",
-    zr: "root_wRhEA_",
-};
+e.exports = "/assets/4c10665fea502727.svg";

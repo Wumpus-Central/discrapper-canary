@@ -2048,7 +2048,7 @@ var ln = n(998445),
     ls = n(967492),
     lo = n(72265),
     lc = n(454346),
-    lu = n(341904),
+    lu = n(119523),
     ld = n(423438),
     lm = n(610509),
     lh = n(575888),
@@ -3369,7 +3369,7 @@ function iN() {
             });
 }
 var iE = n(459778),
-    iy = n(281018),
+    iy = n(58637),
     iA = n(987070);
 let iC = { "--custom-similar-games-per-page": 8, "--custom-cover-min-width": "60px" };
 function ik(e) {

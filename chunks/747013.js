@@ -3,7 +3,7 @@ var l = a(782134),
     o = a(477900),
     i = a(582128),
     n = a(682176),
-    r = a(784018);
+    r = a(561637);
 let s = {
     name: "Clips Player",
     id: "clips-player",

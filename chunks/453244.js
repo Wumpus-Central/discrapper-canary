@@ -94,7 +94,7 @@ class M extends r.PureComponent {
                     ),
                     (0, i.jsx)(
                         "img",
-                        { alt: "", className: v.QP, src: n(850166), width: 85, height: 85 },
+                        { alt: "", className: v.QP, src: n(627785), width: 85, height: 85 },
                         "circle-outer",
                     ),
                     (0, i.jsx)(

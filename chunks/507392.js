@@ -22,7 +22,7 @@
     (e.exports.prototype.stopCallback = r(549198)),
     (e.exports.prototype.handleKey = r(560096)),
     (e.exports.prototype.addEvents = r(966559)),
-    (e.exports.prototype.bindSingle = r(493526)),
+    (e.exports.prototype.bindSingle = r(271145)),
     (e.exports.prototype.getKeyInfo = r(932318)),
     (e.exports.prototype.pickBestAction = r(613460)),
     (e.exports.prototype.getReverseMap = r(799689)),

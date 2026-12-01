@@ -1,10 +1,1 @@
-var i = n(652215);
-n.d(
-    t,
-    {},
-    {
-        v: function (e) {
-            return e.activity?.type === i.xL.JOIN_REQUEST;
-        },
-    },
-);
+e.exports = "/assets/0660da5b9ac3e8ba.svg";

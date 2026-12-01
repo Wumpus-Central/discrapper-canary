@@ -119,7 +119,7 @@ var M = n(742589),
     W = n(645619),
     F = n(512750),
     $ = n(554146),
-    K = n(939981),
+    K = n(162362),
     X = n(456124),
     z = n(836944),
     H = n(940456),
@@ -764,8 +764,8 @@ function e5(e) {
           })
         : null;
 }
-var e3 = n(652242);
-function e4(e) {
+var e2 = n(652242);
+function e3(e) {
     let { guildId: t, powerup: n, badge: i } = e,
         [r, o] = s.useState(void 0);
     (0, ey.A)(r);
@@ -777,7 +777,7 @@ function e4(e) {
         powerup: n,
         badge: i,
         children: [
-            (0, l.jsx)(e3.l, { className: B.Sl, powerup: n, isHovering: a }),
+            (0, l.jsx)(e2.l, { className: B.Sl, powerup: n, isHovering: a }),
             (0, l.jsx)(_.Ft, {
                 title: n.title,
                 textColor: u,
@@ -794,7 +794,7 @@ function e4(e) {
     });
 }
 var e8 = n(862482),
-    e2 = n(944304),
+    e4 = n(721923),
     e7 = n(975571),
     te = n(380572);
 function tt(e) {
@@ -871,7 +871,7 @@ function tl(e) {
                         (0, l.jsx)(tt, { count: o, type: P.yG.TOTAL }),
                     ],
                 }),
-                (0, l.jsx)(e2.A, {
+                (0, l.jsx)(e4.A, {
                     className: tn.S6,
                     guild: n,
                     analyticsLocation: {
@@ -971,7 +971,7 @@ function tA(e) {
                               className: th.$J,
                           }),
                       }),
-                  (0, l.jsx)(e2.A, {
+                  (0, l.jsx)(e4.A, {
                       guild: n,
                       className: th.Qs,
                       analyticsLocation: {
@@ -1470,7 +1470,7 @@ function tL(e) {
                                                   );
                                               case "singlePerk":
                                                   return (0, l.jsx)(
-                                                      e4,
+                                                      e3,
                                                       { guildId: N, powerup: e.powerup, badge: e.badge },
                                                       `powerup-${e.powerup.skuId}`,
                                                   );

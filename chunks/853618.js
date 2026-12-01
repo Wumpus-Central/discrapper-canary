@@ -1,6 +1,1 @@
-e.exports = {
-    hd: "sectionContainer_Fz68xB",
-    hQ: "contentContainer_Fz68xB",
-    dO: "commandContainer_Fz68xB",
-    p6: "commandName_Fz68xB",
-};
+e.exports = "/assets/8de6c681d08c3879.svg";

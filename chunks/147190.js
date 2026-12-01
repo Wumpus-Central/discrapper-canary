@@ -1,1 +1,1 @@
-p.exports = { Kk: "icon__RYHZ5", UU: "name__RYHZ5", bV: "iconMentionText__RYHZ5" };
+e.exports = "/assets/9f184972ba2c28d3.svg";

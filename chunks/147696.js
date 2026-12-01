@@ -18,7 +18,7 @@ var s = a(477900),
     C = a(7584),
     N = a(808728),
     k = a(792996),
-    p = a(499542);
+    p = a(944304);
 function f(e) {
     let { onClose: t, handleReviewPermissions: a, transitionState: l } = e;
     function i(e) {

@@ -1,1 +1,22 @@
-e.exports = "/assets/ce485fafb715634e.svg";
+e.exports = {
+    AS: "item_JIpOwA",
+    Xt: "currentItem_JIpOwA",
+    tv: "itemImage_JIpOwA",
+    NP: "currentImage_JIpOwA itemImage_JIpOwA",
+    AU: "itemImageWrapper_JIpOwA",
+    Yw: "paginationItem_JIpOwA",
+    Pr: "storePaginationImg_JIpOwA",
+    sM: "selectedStorePaginationItem_JIpOwA",
+    N7: "unselectedStorePaginationItem_JIpOwA",
+    SD: "overlappingBorder_JIpOwA",
+    eM: "paginationVideoOverlay_JIpOwA",
+    J6: "paginationVideoPlayPill_JIpOwA",
+    X$: "pagination_JIpOwA",
+    HY: "carouselButtonsContainer_JIpOwA",
+    UE: "arrow_JIpOwA",
+    h_: "arrowHovered_JIpOwA",
+    XG: "scroller_JIpOwA",
+    Ki: "video_JIpOwA",
+    yf: "mediaPlayer_JIpOwA",
+    tN: "videoWrapper_JIpOwA",
+};

@@ -414,9 +414,9 @@ var er = n(478437),
     em = n(746080),
     ep = n(121681),
     eh = n(490035),
-    ey = n(934499),
+    ey = n(156880),
     eg = n(956396),
-    eA = n(926972),
+    eA = n(704591),
     eI = n(937862),
     eM = n(361670),
     eE = n(631576),
@@ -1133,8 +1133,8 @@ let e7 = {
         return -1 === r ? null : t.length + r;
     },
 };
-var e3 = n(307731);
-let e5 = { results: { command: null, stickers: [] } };
+var e5 = n(307731);
+let e3 = { results: { command: null, stickers: [] } };
 function e9(e, t) {
     return (0, c.jsx)(D.A, { sticker: e, isInteracting: t, size: 40 });
 }
@@ -1147,7 +1147,7 @@ let te = {
         M.A.getOptionStates(e.id).query.hasValue,
     queryResults(e, t, n, l) {
         let i = M.A.getActiveCommand(e.id)?.untranslatedName;
-        if (null == i) return e5;
+        if (null == i) return e3;
         let r = [];
         return (
             (0, eE.YB)(),
@@ -1398,7 +1398,7 @@ let ti = ["h:mm:ssa", "h:mm:ss a", "H:mm:ss", "h:mma", "h:mm a", "H:mm", "HHmm",
                 let { emojis: r } = U.Ay.queryEmojiResults({
                     query: n,
                     channel: e,
-                    intention: e3.EmojiIntention.REACTION,
+                    intention: e5.EmojiIntention.REACTION,
                     maxCount: 50,
                 });
                 return { results: { emojis: r.unlocked } };
@@ -1734,7 +1734,7 @@ function tc(e) {
                 }
             } else if (e === o.DB.EMOJIS_AND_STICKERS) {
                 if (
-                    (null != r && r.length > 0 && (0, a.K)(e3.Vl.AutocompleteTyped),
+                    (null != r && r.length > 0 && (0, a.K)(e5.Vl.AutocompleteTyped),
                     null != r && to({ type: e, channel: t, guild: n, query: r, isAtStart: s, options: l }))
                 ) {
                     p = { type: e, typeInfo: h, query: r.substring(h.sentinel?.length ?? 0) };

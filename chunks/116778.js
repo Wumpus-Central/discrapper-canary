@@ -513,7 +513,7 @@ var eS = s(536637),
     e_ = s(800311),
     eD = s(999192),
     eG = s(307877),
-    eL = s(917089);
+    eL = s(139470);
 function eP(e) {
     let l,
         s,
@@ -863,7 +863,7 @@ function e7(e) {
         },
     });
 }
-function e5(e) {
+function e4(e) {
     var l;
     let { guildId: s, currentTab: t, onTabSelect: r } = e,
         [a, c] = i.useState(0),
@@ -946,15 +946,15 @@ function e5(e) {
         })
     );
 }
-var e6 = s(956972),
-    e4 = s(138298);
+var e5 = s(956972),
+    e6 = s(138298);
 function e1(e) {
     let { guildId: l } = e,
         s = (0, d.bG)([R.A], () => R.A.getGuild(l)),
         { analyticsLocations: t } = (0, m.Ay)(u.A.MEMBER_SAFETY_PAGE),
         r = (0, d.bG)([T.Ay], () => T.Ay.getGuildSidebarState(l), [l]),
         a = i.useCallback(() => {
-            e4.A.closeGuildSidebar(l);
+            e6.A.closeGuildSidebar(l);
         }, [l]),
         c = null != r;
     return null != s && c && null != r
@@ -963,7 +963,7 @@ function e1(e) {
               children: (0, n.jsx)("div", {
                   className: eZ.__invalid_sidebarContainer,
                   style: { width: 480 },
-                  children: (0, n.jsx)(e6.default, {
+                  children: (0, n.jsx)(e5.default, {
                       userId: r.details.userId,
                       guildId: r.details.guildId,
                       onClose: a,
@@ -1042,7 +1042,7 @@ function lo(e) {
             children: [
                 (0, n.jsx)(v.A.Icon, { icon: c.GroupIcon, "aria-hidden": !0 }),
                 (0, n.jsx)(v.A.Title, { children: a }),
-                i && (0, n.jsx)(e5, { guildId: l.id, currentTab: s, onTabSelect: t }),
+                i && (0, n.jsx)(e4, { guildId: l.id, currentTab: s, onTabSelect: t }),
             ],
         })
     );

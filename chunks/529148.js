@@ -53,7 +53,7 @@ var A = n(775602),
     h = n(267102),
     I = n(652215);
 let p = ["Shift", "Alt", "Meta", "Control"];
-var m = n(534409),
+var m = n(756790),
     g = n(945810);
 let T = (0, g.mj)({
     name: "2026-08-rive-web-perf",

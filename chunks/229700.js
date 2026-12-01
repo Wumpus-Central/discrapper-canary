@@ -1,1 +1,1 @@
-e.exports = "/assets/d53413041d1672a8.svg";
+e.exports = { w: "header_NytGoW", O: "danger_NytGoW" };

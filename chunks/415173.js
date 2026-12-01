@@ -3646,7 +3646,7 @@ let rS = v.memo(function (e) {
                                             n.e(552172),
                                             n.e(955630),
                                             n.e(478238),
-                                        ]).then(n.bind(n, 662554));
+                                        ]).then(n.bind(n, 440173));
                                         return (n) => (0, l.jsx)(t, { ...n, widget: e });
                                     });
                             },

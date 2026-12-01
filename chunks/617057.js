@@ -4,7 +4,7 @@
         {},
         {
             default:
-                "https://cdn.discordapp.com/assets/content/c357d57faac49918709981e6fb30e526fa62b6d440f99fd8bd2b88f0542ad6c5.png",
-            metadata: { fileBytes: 1250059 },
+                "https://cdn.discordapp.com/assets/content/56da4c4b7a8f39b29b6026ea43e1e459534a7f95686eb270e3cfbcbb14a04a12.png",
+            metadata: { fileBytes: 1265351 },
         },
     ));

@@ -525,7 +525,7 @@ function eA(e) {
     });
 }
 var eM = l(307877),
-    eV = l(917089);
+    eV = l(139470);
 function eL(e) {
     let { label: t, onFilter: l, isFiltered: n, isSorted: s, className: a, ref: r, ...d } = e,
         o = n ? "text-strong" : "text-default";
