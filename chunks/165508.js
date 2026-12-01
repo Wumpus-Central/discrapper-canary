@@ -9,7 +9,7 @@ var n = a(319400),
     p = a(295562),
     h = a(320028);
 function l(e) {
-    if (e !== n.MS.HCAPTCHA) return;
+    if (e !== n.MS.HCAPTCHA && e !== n.MS.TURNSTILE) return;
     let t = (0, s.zd)();
     if (null != t) return (0, r.TI)(t);
     let a = (0, s.g5)();

@@ -1,24 +1,23 @@
-let r, l;
-n.d(t, { default: () => K });
-var i = n(477900),
-    o = n(582128),
-    c = n(503698),
-    a = n.n(c),
-    u = n(333007),
-    s = n(231723),
-    d = n(315710),
-    f = n(289873),
-    p = n(772707),
-    h = n(129230),
-    k = n(188567),
-    E = n(964486),
-    m = n(295562),
-    y = n(652215);
-n(321073);
-var C = n(457204),
-    w = n(955205),
-    v = n(115560);
-function b(e) {
+r.d(t, { default: () => G });
+var n = r(477900),
+    l = r(582128),
+    i = r(503698),
+    o = r.n(i),
+    a = r(333007),
+    c = r(231723),
+    u = r(315710),
+    s = r(289873),
+    d = r(772707),
+    f = r(129230),
+    p = r(188567),
+    h = r(964486),
+    k = r(295562),
+    E = r(652215);
+r(321073);
+var m = r(457204),
+    y = r(955205),
+    C = r(115560);
+function v(e) {
     try {
         e();
     } catch (e) {
@@ -27,7 +26,7 @@ function b(e) {
         }, 0);
     }
 }
-let A = {
+let b = {
         110100: "invalid-sitekey",
         110110: "sitekey-not-found",
         110200: "domain-not-authorized",
@@ -38,149 +37,163 @@ let A = {
         400020: "invalid-sitekey",
         400070: "sitekey-disabled",
     },
-    g = "turnstile-script",
-    _ = "turnstileOnLoad",
-    T = "unloaded",
-    L = x();
-function x() {
-    return new Promise((e, t) => {
-        ((r = e), (l = t));
-    });
+    A = "turnstile-script",
+    w = "turnstileOnLoad",
+    g = new WeakMap();
+function _() {
+    let e = () => {},
+        t = () => {};
+    return {
+        state: "unloaded",
+        promise: new Promise((r, n) => {
+            ((e = r), (t = n));
+        }),
+        resolve: e,
+        reject: t,
+    };
 }
-function R() {
-    Reflect.deleteProperty(window, _);
+function T(e) {
+    let t = g.get(e);
+    return (null == t && ((t = _()), g.set(e, t)), t);
 }
-function S() {
-    "ready" !== T && null != window.turnstile && ((T = "ready"), R(), r?.());
+function L(e) {
+    Reflect.deleteProperty(e, w);
 }
-let P = {
+function x(e) {
+    let t = T(e);
+    "ready" !== t.state && null != e.turnstile && ((t.state = "ready"), L(e), t.resolve());
+}
+let R = {
     normal: { width: 300, height: 65 },
     compact: { width: 150, height: 140 },
     invisible: { width: 0, height: 0, overflow: "hidden" },
 };
-function j(e) {
+function S(e) {
     let {
             sitekey: t,
-            theme: n,
-            size: r,
-            onLoad: c,
+            theme: r,
+            size: i,
+            onLoad: o,
             onVerify: a,
-            onError: u,
-            onExpire: s,
-            onUnknownVendorErrorCode: d,
-            onLifecycleEvent: f,
+            onError: c,
+            onExpire: u,
+            onUnknownVendorErrorCode: s,
+            onLifecycleEvent: d,
         } = e,
-        p = o.useRef(null),
-        h = o.useRef(null),
-        k = o.useRef({
-            onLoad: c,
+        f = l.useRef(null),
+        p = l.useRef(null),
+        h = l.useRef({
+            onLoad: o,
             onVerify: a,
-            onError: u,
-            onExpire: s,
-            onUnknownVendorErrorCode: d,
-            onLifecycleEvent: f,
+            onError: c,
+            onExpire: u,
+            onUnknownVendorErrorCode: s,
+            onLifecycleEvent: d,
         });
-    ((k.current = {
-        onLoad: c,
+    ((h.current = {
+        onLoad: o,
         onVerify: a,
-        onError: u,
-        onExpire: s,
-        onUnknownVendorErrorCode: d,
-        onLifecycleEvent: f,
+        onError: c,
+        onExpire: u,
+        onUnknownVendorErrorCode: s,
+        onLifecycleEvent: d,
     }),
-        o.useEffect(() => {
+        l.useEffect(() => {
             let e = !1,
-                i = 0,
+                n = 0,
+                l = f.current?.ownerDocument.defaultView ?? window,
                 o = null,
-                c = null;
-            function a() {
-                (c?.stop(),
-                    (c = (function (e) {
+                a = null;
+            function c() {
+                (a?.stop(),
+                    (a = (function (e) {
                         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 2e4,
-                            n = !1,
-                            r = setTimeout(() => {
-                                ((r = null), e(n));
+                            r = !1,
+                            n = setTimeout(() => {
+                                ((n = null), e(r));
                             }, t);
                         return {
                             markInteractive() {
-                                n = !0;
+                                r = !0;
                             },
                             stop() {
-                                null != r && (clearTimeout(r), (r = null));
+                                null != n && (clearTimeout(n), (n = null));
                             },
                         };
                     })((e) => {
-                        b(() => k.current.onLifecycleEvent?.(e ? "interactive-stall" : "stall"));
+                        v(() => h.current.onLifecycleEvent?.(e ? "interactive-stall" : "stall"));
                     })));
             }
             return (
-                (function () {
-                    if (null != window.turnstile) return (S(), L);
-                    if (
-                        ("unloaded" === T &&
-                            ((T = "loading"),
-                            Object.assign(window, {
-                                [_]() {
-                                    S();
-                                },
-                            })),
-                        null == document.getElementById(g))
-                    ) {
-                        let e = document.createElement("script");
-                        ((e.src = `https://challenges.cloudflare.com/turnstile/v0/api.js?onload=${_}&render=explicit`),
-                            (e.id = g),
-                            (e.async = !0),
-                            (e.defer = !0),
-                            (e.onerror = () => {
-                                !(function (e) {
-                                    if ("ready" === T) return;
-                                    ((T = "unloaded"), R(), document.getElementById(g)?.remove());
-                                    let t = l;
-                                    ((L = x()), t?.(e ?? Error("Turnstile script failed to load")));
-                                })(Error("Turnstile script failed to load"));
+                (function (e) {
+                    if (null != e.turnstile) return (x(e), T(e).promise);
+                    let t = T(e);
+                    "unloaded" === t.state &&
+                        ((t.state = "loading"),
+                        Object.assign(e, {
+                            [w]() {
+                                x(e);
+                            },
+                        }));
+                    let r = e.document;
+                    if (null == r.getElementById(A)) {
+                        let t = r.createElement("script");
+                        ((t.src = `https://challenges.cloudflare.com/turnstile/v0/api.js?onload=${w}&render=explicit`),
+                            (t.id = A),
+                            (t.async = !0),
+                            (t.defer = !0),
+                            (t.onerror = () => {
+                                var t;
+                                let r;
+                                ((t = Error("Turnstile script failed to load")),
+                                    "ready" !== (r = T(e)).state &&
+                                        (L(e),
+                                        e.document.getElementById(A)?.remove(),
+                                        g.set(e, _()),
+                                        r.reject(t ?? Error("Turnstile script failed to load"))));
                             }),
-                            document.body.appendChild(e));
+                            r.body.appendChild(t));
                     }
-                    return L;
-                })()
+                    return t.promise;
+                })(l)
                     .then(() => {
-                        if (e || null == p.current || null == window.turnstile) return;
-                        let l = "invisible" === r ? "normal" : (r ?? "normal");
-                        (a(),
-                            (h.current = window.turnstile.render(p.current, {
+                        if (e || null == f.current || null == l.turnstile) return;
+                        let u = "invisible" === i ? "normal" : (i ?? "normal");
+                        (c(),
+                            (p.current = l.turnstile.render(f.current, {
                                 sitekey: t,
-                                theme: n ?? "auto",
-                                size: l,
+                                theme: r ?? "auto",
+                                size: u,
                                 retry: "never",
                                 callback: (e) => {
-                                    (c?.stop(), b(() => k.current.onVerify(e)));
+                                    (a?.stop(), v(() => h.current.onVerify(e)));
                                 },
                                 "error-callback": (t) => {
-                                    c?.stop();
-                                    let n = (function (e) {
+                                    a?.stop();
+                                    let r = (function (e) {
                                         if (null == e) return "unknown";
                                         let t = e.trim();
                                         return "" === t
                                             ? "unknown"
-                                            : null != A[t]
-                                              ? A[t]
+                                            : null != b[t]
+                                              ? b[t]
                                               : t.startsWith("300") || t.startsWith("600")
                                                 ? "generic-challenge-error"
                                                 : "unknown";
                                     })(t);
                                     return (
-                                        "unknown" === n && b(() => k.current.onUnknownVendorErrorCode?.(t)),
-                                        b(() => k.current.onError?.(n)),
+                                        "unknown" === r && v(() => h.current.onUnknownVendorErrorCode?.(t)),
+                                        v(() => h.current.onError?.(r)),
                                         null != o ||
-                                            i >= 3 ||
-                                            (i++,
+                                            n >= 3 ||
+                                            (n++,
                                             (o = setTimeout(() => {
-                                                if (((o = null), !e && null != h.current && null != window.turnstile)) {
-                                                    a();
+                                                if (((o = null), !e && null != p.current && null != l.turnstile)) {
+                                                    c();
                                                     try {
-                                                        window.turnstile.reset(h.current);
+                                                        l.turnstile.reset(p.current);
                                                     } catch (e) {
-                                                        throw (c?.stop(), e);
+                                                        throw (a?.stop(), e);
                                                     }
                                                 }
                                             }, 3e3)),
@@ -188,46 +201,46 @@ function j(e) {
                                     );
                                 },
                                 "expired-callback": () => {
-                                    b(() => k.current.onExpire?.());
+                                    v(() => h.current.onExpire?.());
                                 },
                                 "before-interactive-callback": () => {
-                                    (c?.markInteractive(), b(() => k.current.onLifecycleEvent?.("interactive")));
+                                    (a?.markInteractive(), v(() => h.current.onLifecycleEvent?.("interactive")));
                                 },
                                 "after-interactive-callback": () => {
-                                    b(() => k.current.onLifecycleEvent?.("interactive-end"));
+                                    v(() => h.current.onLifecycleEvent?.("interactive-end"));
                                 },
                                 "unsupported-callback": () => {
-                                    (c?.stop(), b(() => k.current.onLifecycleEvent?.("unsupported")));
+                                    (a?.stop(), v(() => h.current.onLifecycleEvent?.("unsupported")));
                                 },
                                 "timeout-callback": () => {
-                                    b(() => k.current.onLifecycleEvent?.("timeout"));
+                                    v(() => h.current.onLifecycleEvent?.("timeout"));
                                 },
                             })),
-                            b(() => k.current.onLoad?.()));
+                            v(() => h.current.onLoad?.()));
                     })
                     .catch(() => {
-                        (c?.stop(), e || b(() => k.current.onError?.("script-error")));
+                        (a?.stop(), e || v(() => h.current.onError?.("script-error")));
                     }),
                 () => {
                     ((e = !0),
-                        c?.stop(),
+                        a?.stop(),
                         null != o && clearTimeout(o),
-                        null != h.current &&
-                            null != window.turnstile &&
-                            (window.turnstile.remove(h.current), (h.current = null)));
+                        null != p.current &&
+                            null != l.turnstile &&
+                            (l.turnstile.remove(p.current), (p.current = null)));
                 }
             );
-        }, [t, n, r]));
-    let E = P[r ?? "normal"];
-    return (0, i.jsx)("div", { ref: p, style: E });
+        }, [t, r, i]));
+    let k = R[i ?? "normal"];
+    return (0, n.jsx)("div", { ref: f, style: k });
 }
-var M = n(731738),
-    N = n(319400),
-    H = n(267102),
-    I = n(913379),
-    O = n(856383),
-    V = n(241003);
-let D = new Set([
+var j = r(731738),
+    P = r(319400),
+    M = r(267102),
+    N = r(913379),
+    H = r(856383),
+    I = r(241003);
+let V = new Set([
         "rate-limited",
         "network-error",
         "invalid-data",
@@ -248,218 +261,218 @@ let D = new Set([
         "iframe-load-error",
         "generic-challenge-error",
     ]),
-    z = (e) => {
+    O = (e) => {
         let {
-                captchaService: t = N.MS.RECAPTCHA,
-                sitekey: n,
-                rqdata: r,
-                onRender: l,
-                onVerify: c,
-                onError: a,
+                captchaService: t = P.MS.RECAPTCHA,
+                sitekey: r,
+                rqdata: i,
+                onRender: o,
+                onVerify: a,
+                onError: c,
                 onOpen: u,
                 onClose: s,
                 onChalExpired: d,
-                size: f,
-                userflow: p,
-                ...k
+                size: p,
+                userflow: h,
+                ...b
             } = e,
-            E = o.useRef(null),
-            A = (0, v.A)(),
-            g = (0, H._o)().document.head,
-            [_, T] = o.useState(!1),
-            L = o.useCallback(
+            A = l.useRef(null),
+            w = (0, C.A)(),
+            g = (0, M._o)().document.head,
+            [_, T] = l.useState(!1),
+            L = l.useCallback(
                 (e) => {
-                    b(() =>
-                        h.default.track(y.HAw.CAPTCHA_EVENT, {
+                    v(() =>
+                        f.default.track(E.HAw.CAPTCHA_EVENT, {
                             captcha_event_name: e,
                             captcha_service: t,
-                            sitekey: n,
-                            captcha_flow_key: A,
+                            sitekey: r,
+                            captcha_flow_key: w,
                         }),
                     );
                 },
-                [A, t, n],
+                [w, t, r],
             ),
-            x = o.useCallback(
-                (e, n) => {
-                    let r = [`event_name:${e}`, `captcha_service:${t}`];
-                    (null != n && r.push(`error_code:${n}`),
-                        b(() => I.A.increment({ name: M.K.CAPTCHA_EVENT, tags: r })));
+            x = l.useCallback(
+                (e, r) => {
+                    let n = [`event_name:${e}`, `captcha_service:${t}`];
+                    (null != r && n.push(`error_code:${r}`),
+                        v(() => N.A.increment({ name: j.K.CAPTCHA_EVENT, tags: n })));
                 },
                 [t],
             ),
-            R = o.useCallback(() => {
-                t === N.MS.HCAPTCHA &&
-                    (null != r && "" !== r && null != E.current && E.current?.setData({ rqdata: r }),
-                    "invisible" === f && null != E.current && E.current?.execute());
-            }, [r, E, f, t]),
-            S = o.useCallback(() => {
+            R = l.useCallback(() => {
+                t === P.MS.HCAPTCHA &&
+                    (null != i && "" !== i && null != A.current && A.current?.setData({ rqdata: i }),
+                    "invisible" === p && null != A.current && A.current?.execute());
+            }, [i, A, p, t]),
+            O = l.useCallback(() => {
                 (_ || (L("initial-load"), x("initial-load"), T(!0)), R());
             }, [x, _, L, R]);
-        (o.useEffect(() => {
+        (l.useEffect(() => {
             R();
         }, [R]),
-            o.useEffect(() => {
-                S();
-            }, [S]));
-        let P = o.useCallback(
+            l.useEffect(() => {
+                O();
+            }, [O]));
+        let D = l.useCallback(
                 (e) => {
-                    (L("error"), x("error", null != e && D.has(e) ? e : "unknown"), R(), a?.());
+                    (L("error"), x("error", null != e && V.has(e) ? e : "unknown"), R(), c?.());
                 },
-                [L, x, R, a],
+                [L, x, R, c],
             ),
-            z = o.useCallback(
+            z = l.useCallback(
                 (e) => {
-                    (L("verify"), x("verify"), c(e));
+                    (L("verify"), x("verify"), a(e));
                 },
-                [x, c, L],
+                [x, a, L],
             ),
-            U = o.useCallback(() => {
-                (L("render"), (0, m.emitCaptchaDistributionMetric)(p), l?.());
-            }, [l, L, p]),
-            $ = o.useCallback(() => {
-                (L("open"), x("open"), (0, m.emitCaptchaDistributionMetric)(p), u?.());
-            }, [x, u, L, p]),
-            G = o.useCallback(() => {
+            U = l.useCallback(() => {
+                (L("render"), (0, k.emitCaptchaDistributionMetric)(h), o?.());
+            }, [o, L, h]),
+            $ = l.useCallback(() => {
+                (L("open"), x("open"), (0, k.emitCaptchaDistributionMetric)(h), u?.());
+            }, [x, u, L, h]),
+            G = l.useCallback(() => {
                 (L("close"), x("cancel"), s?.(), R());
             }, [s, L, x, R]),
-            B = o.useCallback(() => {
+            W = l.useCallback(() => {
                 (L("chal-expire"), x("chal-expire"), d?.());
             }, [d, L, x]),
-            K = o.useCallback((e) => {
-                O.A.captureMessage(`Unknown Turnstile error code: ${e}`, {
-                    tags: { captcha_service: N.MS.TURNSTILE, vendor_error_code: e ?? "undefined" },
+            B = l.useCallback((e) => {
+                H.A.captureMessage(`Unknown Turnstile error code: ${e}`, {
+                    tags: { captcha_service: P.MS.TURNSTILE, vendor_error_code: e ?? "undefined" },
                 });
             }, []),
-            W = o.useCallback(
+            K = l.useCallback(
                 (e) => {
                     (L(e), x(e));
                 },
                 [L, x],
             );
-        switch (((null == n || "" === n) && (n = y._Ak), t)) {
-            case N.MS.RECAPTCHA:
-                return (0, i.jsx)(w.A, { ...k, onLoad: S, onRender: U, onVerify: z, onError: P, sitekey: n });
-            case N.MS.RECAPTCHA_ENTERPRISE:
-                return (0, i.jsx)(V.d, {
-                    ...k,
-                    onLoad: S,
+        switch (((null == r || "" === r) && (r = E._Ak), t)) {
+            case P.MS.RECAPTCHA:
+                return (0, n.jsx)(y.A, { ...b, onLoad: O, onRender: U, onVerify: z, onError: D, sitekey: r });
+            case P.MS.RECAPTCHA_ENTERPRISE:
+                return (0, n.jsx)(I.d, {
+                    ...b,
+                    onLoad: O,
                     onRender: U,
                     onVerify: z,
-                    onError: P,
-                    sitekey: n,
-                    action: p,
+                    onError: D,
+                    sitekey: r,
+                    action: h,
                 });
-            case N.MS.HCAPTCHA:
-                return (0, i.jsx)(C.A, {
-                    ref: E,
-                    ...k,
-                    sitekey: n,
+            case P.MS.HCAPTCHA:
+                return (0, n.jsx)(m.A, {
+                    ref: A,
+                    ...b,
+                    sitekey: r,
                     scriptLocation: g,
-                    onLoad: S,
-                    onError: P,
+                    onLoad: O,
+                    onError: D,
                     onVerify: z,
-                    onChalExpired: B,
+                    onChalExpired: W,
                     onOpen: $,
                     onClose: G,
-                    size: f,
+                    size: p,
                     reCaptchaCompat: !1,
                 });
-            case N.MS.TURNSTILE:
-                return (0, i.jsx)(j, {
-                    sitekey: n,
-                    theme: k.theme,
-                    size: f,
-                    onLoad: S,
+            case P.MS.TURNSTILE:
+                return (0, n.jsx)(S, {
+                    sitekey: r,
+                    theme: b.theme,
+                    size: p,
+                    onLoad: O,
                     onVerify: z,
-                    onError: P,
-                    onExpire: B,
-                    onUnknownVendorErrorCode: K,
-                    onLifecycleEvent: W,
+                    onError: D,
+                    onExpire: W,
+                    onUnknownVendorErrorCode: B,
+                    onLifecycleEvent: K,
                 });
             default:
-                return (0, i.jsx)(w.A, { ...k, sitekey: n, onLoad: S, onRender: U, onVerify: z, onError: P });
+                return (0, n.jsx)(y.A, { ...b, sitekey: r, onLoad: O, onRender: U, onVerify: z, onError: D });
         }
     };
-var U = n(792996),
-    $ = n(423075);
-let G = new Set([s.ip.ENTERING, s.ip.ENTERED]);
-function B() {
-    let e = o.useRef(null);
-    return ((0, d.tj)(e, { disable: !0 }), null);
+var D = r(792996),
+    z = r(423075);
+let U = new Set([c.ip.ENTERING, c.ip.ENTERED]);
+function $() {
+    let e = l.useRef(null);
+    return ((0, u.tj)(e, { disable: !0 }), null);
 }
-function K(e) {
+function G(e) {
     let {
             onClose: t,
-            onCaptchaVerify: n,
-            onReject: r,
-            transitionState: l,
-            headerText: c,
-            bodyText: s,
-            rqtoken: d,
+            onCaptchaVerify: r,
+            onReject: i,
+            transitionState: c,
+            headerText: u,
+            bodyText: m,
+            rqtoken: y,
             serveInvisible: C,
-            ...w
+            ...v
         } = e,
-        v = (function (e) {
-            let { onReject: t, analyticsType: n = "Guild Join Captcha" } = e,
-                r = o.useRef(!0);
+        b = (function (e) {
+            let { onReject: t, analyticsType: r = "Guild Join Captcha" } = e,
+                n = l.useRef(!0);
             return (
-                (0, E.Ay)(() => () => {
-                    r.current && t?.(m.CaptchaError.CANCEL);
+                (0, h.Ay)(() => () => {
+                    n.current && t?.(k.CaptchaError.CANCEL);
                 }),
-                o.useEffect(
+                l.useEffect(
                     () => (
-                        h.default.track(y.HAw.OPEN_MODAL, { type: n }),
+                        f.default.track(E.HAw.OPEN_MODAL, { type: r }),
                         () => {
-                            r.current && h.default.track(y.HAw.MODAL_DISMISSED, { type: n });
+                            n.current && f.default.track(E.HAw.MODAL_DISMISSED, { type: r });
                         }
                     ),
-                    [n],
+                    [r],
                 ),
                 function () {
-                    r.current = !1;
+                    n.current = !1;
                 }
             );
-        })({ onReject: r }),
-        [b, A] = o.useState(!1);
+        })({ onReject: i }),
+        [A, w] = l.useState(!1);
     if (
-        (o.useEffect(() => {
-            k._.subscribe(y.jej.LAYER_POP_ESCAPE_KEY, t);
+        (l.useEffect(() => {
+            p._.subscribe(E.jej.LAYER_POP_ESCAPE_KEY, t);
         }, [t]),
-        o.useEffect(() => {
-            h.default.track(y.HAw.OPEN_MODAL, { type: "Captcha Modal" });
+        l.useEffect(() => {
+            f.default.track(E.HAw.OPEN_MODAL, { type: "Captcha Modal" });
         }, []),
-        null == l || !G.has(l))
+        null == c || !U.has(c))
     )
         return null;
-    let g = (0, i.jsxs)("div", {
-        className: a()($.GC, $.P),
+    let g = (0, n.jsxs)("div", {
+        className: o()(z.GC, z.P),
         children: [
-            C && (0, i.jsx)(f.y, { type: f.y.Type.SPINNING_CIRCLE }),
-            b && (0, i.jsx)(B, {}),
-            (0, i.jsx)(z, {
+            C && (0, n.jsx)(s.y, { type: s.y.Type.SPINNING_CIRCLE }),
+            A && (0, n.jsx)($, {}),
+            (0, n.jsx)(O, {
                 size: C ? "invisible" : void 0,
                 onVerify: function (e) {
-                    (v(), n(e, d), t());
+                    (b(), r(e, y), t());
                 },
                 onOpen: function () {
-                    (0, u.flushSync)(() => A(!0));
+                    (0, a.flushSync)(() => w(!0));
                 },
                 onClose: function () {
-                    (A(!1), C && t());
+                    (w(!1), C && t());
                 },
-                ...w,
+                ...v,
             }),
         ],
     });
-    return (0, i.jsx)(p.k, {
-        transitionState: l,
+    return (0, n.jsx)(d.k, {
+        transitionState: c,
         onClose: t,
         size: "sm",
         gradientColor: "blue",
         graphic: { type: "image", src: "/assets/a1c385fb82c39bab.svg" },
-        title: c ?? U.intl.string(U.t.FpoiHe),
-        subtitle: s ?? U.intl.string(U.t["/CidxO"]),
+        title: u ?? D.intl.string(D.t.FpoiHe),
+        subtitle: m ?? D.intl.string(D.t["/CidxO"]),
         children: g,
     });
 }
