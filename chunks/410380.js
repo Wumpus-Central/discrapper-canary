@@ -12,9 +12,9 @@ var i,
     g = n(855986),
     p = n(189213),
     A = n(770880),
-    E = n(276293),
-    I = n(146151),
-    m = n(983851),
+    m = n(276293),
+    E = n(146151),
+    I = n(983851),
     C = n(597050),
     b = n(56059),
     N = n(434831),
@@ -141,11 +141,11 @@ var er = n(458350),
     ec = n(86944),
     eh = n(915089),
     eg = n(375499),
-    ep = n(201614),
-    eA = n(770335),
-    eE = n(611371),
-    eI = n(769015);
-let em = (0, ea.mj)({
+    ep = n(770335),
+    eA = n(298737),
+    em = n(611371),
+    eE = n(769015);
+let eI = (0, ea.mj)({
     kind: "guild",
     name: "2026-06-game-invites-channel",
     defaultConfig: { enabled: !1 },
@@ -288,15 +288,15 @@ var eY = n(976860),
     e0 = n(147036),
     e1 = n(403362),
     e7 = n(188186),
-    e5 = n(47167),
-    e8 = n(280513),
+    e8 = n(47167),
+    e5 = n(280513),
     e3 = n(837011),
     e4 = n(90084);
-function e6(e) {
+function e9(e) {
     let { guildId: t, channelType: n, className: i } = e,
         { guildProfile: s, fetchGuildProfile: r, fetchStatus: o } = (0, e4.u)(t),
         d = o !== e3.X.FETCHED,
-        u = null != s && e8.i.VISIBLE.has(s.visibility);
+        u = null != s && e5.i.VISIBLE.has(s.visibility);
     a.useEffect(() => {
         r();
     }, [t, r]);
@@ -317,7 +317,7 @@ function e6(e) {
               ),
           });
 }
-var e9 = n(746080),
+var e6 = n(746080),
     e2 = n(290261),
     te = n(307731),
     tt = n(818348),
@@ -336,7 +336,7 @@ function ts(e) {
                   className: ti.Ad,
                   children: (0, l.jsx)(v.E, { type: { text: K.intl.string(K.t.psHMa6) }, variant: "primary" }),
               }))
-            : !0 === n && (i = (0, l.jsx)(eE.A, { className: ti.Ad })),
+            : !0 === n && (i = (0, l.jsx)(em.A, { className: ti.Ad })),
         i
     );
 }
@@ -355,16 +355,16 @@ function tr(e) {
             onMembersChange: p,
             pendingPermissionOverwrites: A,
         } = e,
-        [E, I] = a.useState(""),
-        [m, C] = a.useState({}),
+        [m, E] = a.useState(""),
+        [I, C] = a.useState({}),
         b = a.useRef(null),
         N = (0, g.bG)([ej.A], () => ej.A.getGuild(u)),
         S = s === ek.rbe.GUILD_STAGE_VOICE,
-        { roles: _, members: f, getRichTag: O } = (0, ec.K)(N, null, S ? eZ.QY : (0, eK.TA)(s), E, S),
+        { roles: _, members: f, getRichTag: O } = (0, ec.K)(N, null, S ? eZ.QY : (0, eK.TA)(s), m, S),
         L = eu.A.useSections({ roles: _, members: f });
     return (a.useEffect(() => {
-        p(m);
-    }, [m, p]),
+        p(I);
+    }, [I, p]),
     null == N)
         ? null
         : ((t =
@@ -375,9 +375,9 @@ function tr(e) {
                     : K.intl.string(K.t["fUYU+j"])),
           (0, l.jsx)(eu.A.Provider, {
               listRef: b,
-              query: E,
-              setQuery: I,
-              pendingAdditions: m,
+              query: m,
+              setQuery: E,
+              pendingAdditions: I,
               setPendingAdditions: C,
               roles: _,
               members: f,
@@ -438,7 +438,8 @@ function to(e) {
         r = a.useCallback(
             (e) => {
                 let { closePopout: i } = e;
-                return (0, l.jsx)(ep.default, {
+                return (0, l.jsx)(eA.A, {
+                    location: "create_channel_name",
                     channel: null,
                     guildId: n,
                     pickerIntention: te.EmojiIntention.NO_CUSTOM_EMOJI,
@@ -446,7 +447,7 @@ function to(e) {
                     onNavigateAway: i,
                     onSelectEmoji: (e) => {
                         let { emoji: n, willClose: l } = e;
-                        (null != n && n.type === eA.i.UNICODE && t(n.surrogates), l && i());
+                        (null != n && n.type === ep.i.UNICODE && t(n.surrogates), l && i());
                     },
                     showOnlyUnicode: !0,
                     analyticsOverride: s,
@@ -474,7 +475,7 @@ class td extends a.PureComponent {
         let { channelType: t, cloneChannel: n, prefillChannelName: i } = e;
         ((this.state = {
             channelTypeOption: t ?? ek.rbe.GUILD_TEXT,
-            name: null != n ? (0, e5.m1)(n, e$.default, eq.A) : (i ?? ""),
+            name: null != n ? (0, e8.m1)(n, e$.default, eq.A) : (i ?? ""),
             pendingPermissionOverwrites: {},
             isPrivate: !1,
             contentFlags: 0,
@@ -598,14 +599,14 @@ class td extends a.PureComponent {
                 name: g,
                 pendingPermissionOverwrites: p,
                 channelTypeOption: A,
-                skuId: E,
-                branchId: I,
-                applicationId: m,
+                skuId: m,
+                branchId: E,
+                applicationId: I,
                 isPrivate: C,
                 contentFlags: b,
             } = this.state,
             N = ta(A),
-            S = ((A === tl ? e9.lx.IS_GAME_INVITES_CHANNEL : null) ?? 0) | b | ((l?.flags ?? 0) & eM),
+            S = ((A === tl ? e6.lx.IS_GAME_INVITES_CHANNEL : null) ?? 0) | b | ((l?.flags ?? 0) & eM),
             _ = (function (e) {
                 if (e === tl) return [{ name: "No Mic" }];
             })(A),
@@ -642,9 +643,9 @@ class td extends a.PureComponent {
                     bitrate: n,
                     userLimit: i,
                     parentId: N !== ek.rbe.GUILD_CATEGORY ? a : null,
-                    skuId: E,
-                    branchId: I,
-                    applicationId: m,
+                    skuId: m,
+                    branchId: E,
+                    applicationId: I,
                     flags: 0 !== S ? S : null,
                     availableTags: _,
                     gameId: h?.id,
@@ -663,13 +664,13 @@ class td extends a.PureComponent {
         let { isPrivate: e, channelTypeOption: t } = this.state;
         switch (t) {
             case ek.rbe.GUILD_TEXT:
-                return e ? A.TextLockIcon : E.TextIcon;
+                return e ? A.TextLockIcon : m.TextIcon;
             case ek.rbe.GUILD_FORUM:
                 return b.ForumIcon;
             case ek.rbe.GUILD_MEDIA:
                 return _.ImageIcon;
             case ek.rbe.GUILD_VOICE:
-                return e ? I.VoiceLockIcon : m.VoiceNormalIcon;
+                return e ? E.VoiceLockIcon : I.VoiceNormalIcon;
             case ek.rbe.GUILD_STORE:
                 return O.TagIcon;
             case ek.rbe.GUILD_ANNOUNCEMENT:
@@ -682,13 +683,13 @@ class td extends a.PureComponent {
                 return e ? M.AppsLockIcon : G.AppsIcon;
             default:
                 let n = ta(t);
-                return (0, eK.ke)(n) ? E.TextIcon : tt.FX;
+                return (0, eK.ke)(n) ? m.TextIcon : tt.FX;
         }
     }
     getHelperText() {
         let { cloneChannel: e, channelType: t, guildId: i } = this.props;
         return null != e
-            ? K.intl.format(K.t.s2ZzZZ, { name: (0, e5.m1)(e, e$.default, eq.A, !0) })
+            ? K.intl.format(K.t.s2ZzZZ, { name: (0, e8.m1)(e, e$.default, eq.A, !0) })
             : t === ek.rbe.GUILD_FORUM
               ? K.intl.format(K.t.tbVWyR, {
                     forumUpsellHook: (e, t) =>
@@ -778,13 +779,13 @@ class td extends a.PureComponent {
                     } = e,
                     o = [
                         {
-                            leadingIcon: t ? A.TextLockIcon : E.TextIcon,
+                            leadingIcon: t ? A.TextLockIcon : m.TextIcon,
                             name: K.intl.string(K.t.pnuRXC),
                             value: ek.rbe.GUILD_TEXT,
                             desc: K.intl.string(K.t["Hf5Lb+"]),
                         },
                         {
-                            leadingIcon: t ? I.VoiceLockIcon : m.VoiceNormalIcon,
+                            leadingIcon: t ? E.VoiceLockIcon : I.VoiceNormalIcon,
                             name: K.intl.string(K.t.Sx55Oh),
                             value: ek.rbe.GUILD_VOICE,
                             desc: K.intl.string(K.t.pqfkoF),
@@ -927,7 +928,7 @@ class td extends a.PureComponent {
                     id: e.id,
                     label: e.name,
                     value: e.id,
-                    leading: (0, l.jsx)(eI.A, { game: e, size: eI.M.XSMALL }),
+                    leading: (0, l.jsx)(eE.A, { game: e, size: eE.M.XSMALL }),
                 })) ?? [];
         return (
             (null != i && s.some((e) => e.id === i.id)) ||
@@ -936,7 +937,7 @@ class td extends a.PureComponent {
                     id: i.id,
                     label: i.name,
                     value: i.id,
-                    leading: (0, l.jsx)(eI.A, { game: i, size: eI.M.XSMALL }),
+                    leading: (0, l.jsx)(eE.A, { game: i, size: eE.M.XSMALL }),
                 }),
             (0, l.jsx)(H.Z, {
                 label: K.intl.string(tn.default["2wS18o"]),
@@ -1046,7 +1047,7 @@ class td extends a.PureComponent {
                         s === ek.rbe.GUILD_STORE ? this.renderStoreOptions() : null,
                         n === tl ? this.renderGameInvitesChannelOptions() : null,
                         s === ek.rbe.GUILD_APP && null == d ? this.renderAppChannelOptions() : null,
-                        (0, l.jsx)(e6, { guildId: r, channelType: s, className: ti.wI }),
+                        (0, l.jsx)(e9, { guildId: r, channelType: s, className: ti.wI }),
                         s === ek.rbe.GUILD_STAGE_VOICE ? null : this.renderPrivacyOptions(),
                         null == d
                             ? (0, l.jsx)(eX, {
@@ -1125,9 +1126,9 @@ function tu(e) {
         ),
         c = new Set(o.memberRoles),
         { canManageRoles: p, canManageChannels: A } = o,
-        E = (0, ez.R)(s) && p && A,
-        I = (0, eN.V)(o?.guild),
-        m = em.useConfig({ guildId: s, location: "CreateChannel" }).enabled,
+        m = (0, ez.R)(s) && p && A,
+        E = (0, eN.V)(o?.guild),
+        I = eI.useConfig({ guildId: s, location: "CreateChannel" }).enabled,
         C = es.useConfig({ guildId: s, location: "CreateChannel web" }).enabled,
         [b, N] = a.useState(""),
         [S, _] = a.useState(null),
@@ -1147,9 +1148,9 @@ function tu(e) {
         ...o,
         memberRoleIds: c,
         applications: u,
-        canCreateStageChannel: E,
-        canCreateMediaChannel: I,
-        canCreateGameInvitesChannel: m,
+        canCreateStageChannel: m,
+        canCreateMediaChannel: E,
+        canCreateGameInvitesChannel: I,
         canCreateAppChannel: C,
         ref: t,
         width: 496,

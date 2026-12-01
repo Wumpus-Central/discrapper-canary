@@ -15,42 +15,42 @@ var l = n(477900),
     g = n(478531),
     x = n(607470),
     E = n(274652),
-    y = n(256905),
-    S = n(302031),
+    S = n(256905),
+    y = n(302031),
     A = n(734057),
     C = n(515718),
-    I = n(851023),
-    b = n(198554),
+    b = n(851023),
+    I = n(198554),
     v = n(792996),
     N = n(636107),
-    j = n(429955);
-let T = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "video/quicktime", "video/mp4"];
-function k(e) {
+    T = n(429955);
+let k = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "video/quicktime", "video/mp4"];
+function j(e) {
     let { alt: t, spoiler: n, renderContent: r, size: a } = e,
         [o, u] = i.useState(!1);
-    return (0, l.jsx)(S.Bs.Provider, {
+    return (0, l.jsx)(y.Bs.Provider, {
         value: !n,
-        children: (0, l.jsx)(S.Ay, {
-            type: S.Ay.Types.ATTACHMENT,
+        children: (0, l.jsx)(y.Ay, {
+            type: y.Ay.Types.ATTACHMENT,
             onReveal: () => u(!0),
-            className: s()(j.spoilerContainer, {
-                [j.sizeXSmall]: a === b.L.XSMALL,
-                [j.sizeXXSmall]: a === b.L.XXSMALL,
+            className: s()(T.spoilerContainer, {
+                [T.sizeXSmall]: a === I.L.XSMALL,
+                [T.sizeXXSmall]: a === I.L.XXSMALL,
             }),
             children: (e) =>
                 (0, l.jsxs)("div", {
-                    className: j.spoilerWrapper,
+                    className: T.spoilerWrapper,
                     children: [
                         r(e),
                         (0, l.jsxs)("div", {
-                            className: j.tags,
+                            className: T.tags,
                             children: [
                                 null != t && "" !== t
-                                    ? (0, l.jsx)("span", { className: j.altTag, children: v.intl.string(v.t.QEW81z) })
+                                    ? (0, l.jsx)("span", { className: T.altTag, children: v.intl.string(v.t.QEW81z) })
                                     : null,
                                 o && n
                                     ? (0, l.jsx)("span", {
-                                          className: j.altTag,
+                                          className: T.altTag,
                                           children: v.intl.string(v.t["F+x38C"]),
                                       })
                                     : null,
@@ -62,12 +62,12 @@ function k(e) {
     });
 }
 function _(e) {
-    let { file: t, alt: n, spoiler: r, size: a = b.L.MEDIUM, onMouseEnter: u } = e,
+    let { file: t, alt: n, spoiler: r, size: a = I.L.MEDIUM, onMouseEnter: u } = e,
         [c, d] = i.useState(),
         [h, m] = i.useState({ width: 0, height: 0 }),
-        f = a === b.L.SMALL;
+        f = a === I.L.SMALL;
     i.useEffect(() => {
-        if (null == t || !1 === T.includes(t.type)) return;
+        if (null == t || !1 === k.includes(t.type)) return;
         let e = URL.createObjectURL(t);
         d(e);
         let n = new Image();
@@ -89,11 +89,11 @@ function _(e) {
                     ? (0, l.jsx)(l.Fragment, {})
                     : (0, l.jsx)("img", {
                           src: c,
-                          className: s()(j.media, {
-                              [j.spoiler]: e,
-                              [j.imageSmall]: f,
-                              [j.sizeXSmall]: a === b.L.XSMALL,
-                              [j.sizeXXSmall]: a === b.L.XXSMALL,
+                          className: s()(T.media, {
+                              [T.spoiler]: e,
+                              [T.imageSmall]: f,
+                              [T.sizeXSmall]: a === I.L.XSMALL,
+                              [T.sizeXXSmall]: a === I.L.XXSMALL,
                           }),
                           "aria-hidden": !0,
                           alt: n ?? "",
@@ -104,7 +104,7 @@ function _(e) {
         ),
         g = i.useCallback(() => {
             null != c &&
-                (0, y.R)({
+                (0, S.R)({
                     location: "ChannelAttachmentUpload",
                     items: [{ type: "IMAGE", url: c }],
                     shouldHideMediaOptions: !0,
@@ -117,22 +117,22 @@ function _(e) {
                 : v.intl.formatToPlainString(v.t.lXoOEZ, { filename: x });
     return (0, l.jsx)("div", {
         onMouseEnter: u,
-        className: s()(j.mediaContainer, { [j.imageSmall]: f }),
+        className: s()(T.mediaContainer, { [T.imageSmall]: f }),
         children: (0, l.jsx)(o.D, {
             onClick: g,
-            className: j.clickableMedia,
+            className: T.clickableMedia,
             "aria-label": E,
             tabIndex: -1,
-            children: (0, l.jsx)(k, { size: a, alt: n, spoiler: r, renderContent: p }),
+            children: (0, l.jsx)(j, { size: a, alt: n, spoiler: r, renderContent: p }),
         }),
     });
 }
-function O(e) {
+function R(e) {
     let {
             file: t,
             alt: n,
             spoiler: r,
-            size: a = b.L.MEDIUM,
+            size: a = I.L.MEDIUM,
             onMouseEnter: o,
             onVideoLoadError: u,
             clip: c,
@@ -153,9 +153,9 @@ function O(e) {
         }, [t]),
         (0, l.jsxs)("div", {
             onMouseEnter: o,
-            className: j.mediaContainer,
+            className: T.mediaContainer,
             children: [
-                (0, l.jsx)(k, {
+                (0, l.jsx)(j, {
                     size: a,
                     alt: n,
                     spoiler: r,
@@ -163,10 +163,10 @@ function O(e) {
                         (0, l.jsx)(x.A, {
                             ref: f,
                             src: h,
-                            className: s()(j.media, {
-                                [j.spoiler]: e,
-                                [j.sizeXSmall]: a === b.L.XSMALL,
-                                [j.sizeXXSmall]: a === b.L.XXSMALL,
+                            className: s()(T.media, {
+                                [T.spoiler]: e,
+                                [T.sizeXSmall]: a === I.L.XSMALL,
+                                [T.sizeXXSmall]: a === I.L.XXSMALL,
                             }),
                             onError: u,
                             preload: "metadata",
@@ -175,10 +175,10 @@ function O(e) {
                 }),
                 null != c &&
                     (0, l.jsx)("div", {
-                        className: j.clipOverlayHeader,
+                        className: T.clipOverlayHeader,
                         inert: !0,
                         children: (0, l.jsx)(g.A, {
-                            className: j.clipOverlayHeaderContent,
+                            className: T.clipOverlayHeaderContent,
                             title: c.name,
                             createdAt: c.createdAt,
                             participantIds: c.users,
@@ -190,15 +190,15 @@ function O(e) {
         })
     );
 }
-function R(e) {
-    let { upload: t, size: n = b.L.MEDIUM, onMouseEnter: r, clip: a, guildId: o } = e,
+function O(e) {
+    let { upload: t, size: n = I.L.MEDIUM, onMouseEnter: r, clip: a, guildId: o } = e,
         [c, d] = i.useState(!1);
     return t.isPreparing
         ? (0, l.jsx)(u.E, { variant: "body-sm/normal", children: v.intl.string(v.t.jfKTes) })
         : t.isImage && t.item.platform === E.x.WEB
           ? (0, l.jsx)(_, { file: t.item.file, alt: t.description, spoiler: t.spoiler, size: n, onMouseEnter: r })
           : !c && t.isVideo && t.item.platform === E.x.WEB
-            ? (0, l.jsx)(O, {
+            ? (0, l.jsx)(R, {
                   file: t.item.file,
                   size: n,
                   alt: t.description,
@@ -210,15 +210,15 @@ function R(e) {
               })
             : (0, l.jsx)("div", {
                   onMouseEnter: r,
-                  className: s()(j.icon, j[t.classification ?? ""], {
-                      [j.imageSmall]: n === b.L.SMALL,
-                      [j.sizeXSmall]: n === b.L.XSMALL,
-                      [j.sizeXXSmall]: n === b.L.XXSMALL,
+                  className: s()(T.icon, T[t.classification ?? ""], {
+                      [T.imageSmall]: n === I.L.SMALL,
+                      [T.sizeXSmall]: n === I.L.XSMALL,
+                      [T.sizeXXSmall]: n === I.L.XXSMALL,
                   }),
                   children: (0, l.jsx)("div", {
-                      className: j.tags,
+                      className: T.tags,
                       children: t.spoiler
-                          ? (0, l.jsx)("span", { className: j.altTag, children: v.intl.string(v.t["F+x38C"]) })
+                          ? (0, l.jsx)("span", { className: T.altTag, children: v.intl.string(v.t["F+x38C"]) })
                           : null,
                   }),
               });
@@ -234,19 +234,19 @@ n.d(
                     upload: o,
                     keyboardModeEnabled: g,
                     label: x,
-                    size: E = b.L.MEDIUM,
-                    canEdit: y = !0,
-                    hideFileName: S = !1,
+                    size: E = I.L.MEDIUM,
+                    canEdit: S = !0,
+                    hideFileName: y = !1,
                     clip: C,
                 } = e,
-                T = null != C,
-                k = E === b.L.SMALL,
+                k = null != C,
+                j = E === I.L.SMALL,
                 _ = (0, a.bG)([A.A], () => A.A.getChannel(t)?.guild_id);
-            function O() {
+            function R() {
                 p.A.remove(t, o.id, r);
             }
             function w(e) {
-                (e.stopPropagation(), T)
+                (e.stopPropagation(), k)
                     ? (0, c.mM)(async () => {
                           let { default: e } = await Promise.all([
                               n.e(277162),
@@ -275,7 +275,6 @@ n.d(
                               n.e(466147),
                               n.e(664430),
                               n.e(501962),
-                              n.e(17736),
                               n.e(280559),
                               n.e(974049),
                               n.e(237715),
@@ -287,7 +286,7 @@ n.d(
                               n.e(159776),
                               n.e(29621),
                           ]).then(n.bind(n, 723028));
-                          return (n) => (0, l.jsx)(e, { ...n, channelId: t, clipId: C.id, onEdit: O });
+                          return (n) => (0, l.jsx)(e, { ...n, channelId: t, clipId: C.id, onEdit: R });
                       })
                     : (0, c.mM)(async () => {
                           let { default: e } = await Promise.all([
@@ -309,13 +308,13 @@ n.d(
                               });
                       });
             }
-            return (0, l.jsxs)(b.A, {
+            return (0, l.jsxs)(I.A, {
                 actions: (0, l.jsxs)(i.Fragment, {
                     children: [
-                        y
-                            ? (0, l.jsx)(I.A, {
-                                  className: s()({ [j.action]: k }),
-                                  tooltip: T ? v.intl.string(v.t.MYgdY2) : v.intl.string(v.t.cuurzA),
+                        S
+                            ? (0, l.jsx)(b.A, {
+                                  className: s()({ [T.action]: j }),
+                                  tooltip: k ? v.intl.string(v.t.MYgdY2) : v.intl.string(v.t.cuurzA),
                                   onClick: () => {
                                       p.A.update(t, o.id, r, { spoiler: !o.spoiler });
                                   },
@@ -323,36 +322,36 @@ n.d(
                                       ? (0, l.jsx)(d.EyeSlashIcon, {
                                             size: "md",
                                             color: "currentColor",
-                                            className: s()({ [j.actionBarIcon]: k }),
+                                            className: s()({ [T.actionBarIcon]: j }),
                                         })
                                       : (0, l.jsx)(h.EyeIcon, {
                                             size: "xs",
                                             color: "currentColor",
-                                            className: s()({ [j.actionBarIcon]: k }),
+                                            className: s()({ [T.actionBarIcon]: j }),
                                         }),
                               })
                             : null,
-                        y
-                            ? (0, l.jsx)(I.A, {
-                                  className: s()({ [j.action]: k }),
-                                  tooltip: T ? v.intl.string(N.default.V8YlF7) : v.intl.string(v.t.Y8ujqr),
+                        S
+                            ? (0, l.jsx)(b.A, {
+                                  className: s()({ [T.action]: j }),
+                                  tooltip: k ? v.intl.string(N.default.V8YlF7) : v.intl.string(v.t.Y8ujqr),
                                   onClick: w,
                                   children: (0, l.jsx)(m.PencilIcon, {
                                       size: "xs",
                                       color: "currentColor",
-                                      className: s()({ [j.actionBarIcon]: k }),
+                                      className: s()({ [T.actionBarIcon]: j }),
                                   }),
                               })
                             : null,
-                        (0, l.jsx)(I.A, {
-                            className: s()({ [j.action]: k }),
-                            tooltip: T ? v.intl.string(v.t.MskAXa) : v.intl.string(v.t.vN7REz),
-                            onClick: O,
+                        (0, l.jsx)(b.A, {
+                            className: s()({ [T.action]: j }),
+                            tooltip: k ? v.intl.string(v.t.MskAXa) : v.intl.string(v.t.vN7REz),
+                            onClick: R,
                             dangerous: !0,
                             children: (0, l.jsx)(f.TrashIcon, {
                                 size: "md",
                                 color: "currentColor",
-                                className: s()({ [j.actionBarIcon]: k }),
+                                className: s()({ [T.actionBarIcon]: j }),
                             }),
                         }),
                     ],
@@ -363,22 +362,22 @@ n.d(
                 handleEditModal: w,
                 keyboardModeEnabled: g,
                 size: E,
-                className: s()({ [j.attachmentItemSmall]: k }),
+                className: s()({ [T.attachmentItemSmall]: j }),
                 children: [
-                    (0, l.jsx)(R, { upload: o, size: E, clip: C, guildId: _ }),
-                    !S &&
+                    (0, l.jsx)(O, { upload: o, size: E, clip: C, guildId: _ }),
+                    !y &&
                         (0, l.jsx)("div", {
-                            className: j.filenameContainer,
+                            className: T.filenameContainer,
                             "aria-hidden": !0,
                             children: (0, l.jsx)(u.E, {
-                                className: j.filename,
+                                className: T.filename,
                                 variant: "body-sm/normal",
-                                children: null != x ? x : T ? C.name : o.filename,
+                                children: null != x ? x : k ? C.name : o.filename,
                             }),
                         }),
                 ],
             });
         },
-        J: R,
+        J: O,
     },
 );
