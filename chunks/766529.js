@@ -745,8 +745,7 @@ function eW(e) {
                     async () => {
                         let { default: e } = await Promise.all([
                             n.e(277162),
-                            n.e(648715),
-                            n.e(922095),
+                            n.e(685432),
                             n.e(269714),
                             n.e(19385),
                             n.e(718955),
@@ -788,7 +787,6 @@ function eW(e) {
                             n.e(529570),
                             n.e(507406),
                             n.e(877745),
-                            n.e(472627),
                             n.e(466147),
                             n.e(16954),
                             n.e(501962),
@@ -937,12 +935,12 @@ var eY = n(896170),
     eZ = n(939200),
     e0 = n(813832),
     e1 = n(67710);
-function e2(e) {
+function e8(e) {
     let { renderGameListItem: t } = e,
         { extraChromeEnabled: n } = ez.A.useConfig({ location: "browse_games_popout" });
     return (0, l.jsx)(eB.X2, { maxVisibleItems: 7, renderListItem: n ? t : void 0 });
 }
-function e8(e) {
+function e2(e) {
     let { widgetType: t, widget: n, onAddGame: i, children: a, ...s } = e,
         r = d.useMemo(() => new Set(n.games.map((e) => e.gameId)), [n.games]),
         { trackUserProfileEditAction: o } = (0, v.NJ)(),
@@ -1073,7 +1071,7 @@ function e8(e) {
                             autoFocus: !0,
                             onQueryChange: k,
                         }),
-                        (0, l.jsx)(e2, { renderGameListItem: T }),
+                        (0, l.jsx)(e8, { renderGameListItem: T }),
                     ],
                 }),
             });
@@ -1084,7 +1082,7 @@ function e8(e) {
 function e9(e) {
     let { disabled: t, ...n } = e,
         i = d.useRef(null);
-    return (0, l.jsx)(e8, {
+    return (0, l.jsx)(e2, {
         targetElementRef: i,
         position: "bottom",
         align: "center",
@@ -1108,7 +1106,7 @@ function e9(e) {
 }
 function e5(e) {
     let t = d.useRef(null);
-    return (0, l.jsx)(e8, {
+    return (0, l.jsx)(e2, {
         targetElementRef: t,
         position: "right",
         align: "top",

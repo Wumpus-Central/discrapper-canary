@@ -449,8 +449,8 @@ var eF = n(581007),
     e1 = n(482487),
     e3 = n(836944),
     e6 = n(828162),
-    e9 = n(517352),
-    e2 = n(641436),
+    e2 = n(517352),
+    e9 = n(641436),
     e5 = n(912510),
     e4 = n(247806);
 function e7(e) {
@@ -470,7 +470,7 @@ let e8 = { animation: { BEG: 0, END: 75 }, LOOP: { BEG: 76, END: 376 } },
         let { guildId: t, selected: i } = e,
             l = (0, e3.Ay)(t),
             { showHighlight: s, markAsDismissed: o } = (function () {
-                let e = (0, e2.uF)(e9.oW.GUILD_BOOST_TAB_BANNER),
+                let e = (0, e9.uF)(e2.oW.GUILD_BOOST_TAB_BANNER),
                     t = null != e,
                     [n, i] = (0, eo.Cc)(t ? en.M.GUILD_BOOST_TAB_HIGHLIGHT : null, e?.promotionId ?? "");
                 return { showHighlight: n === en.M.GUILD_BOOST_TAB_HIGHLIGHT, markAsDismissed: i };
@@ -758,8 +758,8 @@ var tv = n(787541),
     t1 = n(821609),
     t3 = n(499373),
     t6 = n(559106),
-    t9 = n(847374),
-    t2 = n(285796),
+    t2 = n(847374),
+    t9 = n(285796),
     t5 = n(983851),
     t4 = n(914430),
     t7 = n(47167),
@@ -932,7 +932,7 @@ let no = F(
                                                 : null,
                                             m
                                                 ? null
-                                                : (0, r.jsx)(t9.ChevronSmallDownIcon, {
+                                                : (0, r.jsx)(t2.ChevronSmallDownIcon, {
                                                       size: "md",
                                                       color: "currentColor",
                                                       className: ns.Kk,
@@ -974,7 +974,7 @@ let no = F(
                               children: (0, r.jsx)(el.D, {
                                   className: ns.r,
                                   onClick: n,
-                                  children: (0, r.jsx)(t2.CircleXIcon, {
+                                  children: (0, r.jsx)(t9.CircleXIcon, {
                                       size: "md",
                                       color: "currentColor",
                                       className: ns.X8,
@@ -1306,8 +1306,8 @@ function n3(e) {
     });
 }
 var n6 = n(588224),
-    n9 = n(672812),
-    n2 = n(447199);
+    n2 = n(672812),
+    n9 = n(447199);
 function n5(e) {
     let { thread: t, countInVoice: n, hasVideo: i, mentionCount: l, isMentionLowImportance: s } = e,
         a = n > 0 && t.userLimit > 0,
@@ -1324,7 +1324,7 @@ function n5(e) {
 }
 function n4(e) {
     let { style: t, withGuildIcon: n, inverted: i } = e,
-        l = { className: eM()(n2.GI, { [n2.a7]: n }, { [n2.BJ]: i }), style: t },
+        l = { className: eM()(n9.GI, { [n9.a7]: n }, { [n9.BJ]: i }), style: t },
         { density: s } = (0, E.wR)();
     switch (s) {
         case "cozy":
@@ -1471,20 +1471,20 @@ let n7 = a.memo(function (e) {
                 ringTarget: b,
                 offset: { top: 2, bottom: 2, right: 4 },
                 children: (0, r.jsxs)("div", {
-                    className: eM()(ef.Ki, n9.iE, n9.ZS, {
-                        [n9.J1]: i,
-                        [n9.F4]: !i && p,
-                        [n9.V2]: !p && !i && g,
-                        [n9.lY]: o,
+                    className: eM()(ef.Ki, n2.iE, n2.ZS, {
+                        [n2.J1]: i,
+                        [n2.F4]: !i && p,
+                        [n2.V2]: !p && !i && g,
+                        [n2.lY]: o,
                     }),
                     onMouseDown: E,
                     onContextMenu: N,
                     children: [
-                        !g || p || i ? null : (0, r.jsx)("div", { className: eM()(n9.gy, n9.WS) }),
+                        !g || p || i ? null : (0, r.jsx)("div", { className: eM()(n2.gy, n2.WS) }),
                         (0, r.jsx)(el.D, {
                             ..._,
                             innerRef: b,
-                            className: n9.nf,
+                            className: n2.nf,
                             onClick: C,
                             onClickCapture: x,
                             onMouseDown: nz.q,
@@ -1492,16 +1492,16 @@ let n7 = a.memo(function (e) {
                             "aria-label": j,
                             focusProps: { enabled: !1 },
                             children: (0, r.jsxs)("div", {
-                                className: eM()(n9.Y5, n9.__invalid_threadMainContent),
+                                className: eM()(n2.Y5, n2.__invalid_threadMainContent),
                                 children: [
                                     (0, r.jsx)(ti.E, {
                                         variant: "body-sm/medium",
                                         color: "none",
-                                        className: n9.UU,
+                                        className: n2.UU,
                                         children: (0, r.jsx)(t0.A, { "aria-hidden": !0, children: m }),
                                     }),
                                     (0, r.jsxs)("div", {
-                                        className: n9.Y_,
+                                        className: n2.Y_,
                                         onClick: nq.dG,
                                         onKeyDown: nq.dG,
                                         children: [
@@ -1661,29 +1661,29 @@ let ir = a.memo(function (e) {
         children: [
             (0, r.jsx)(n4, {}),
             l ? null : (0, r.jsx)(n4, { inverted: !0, style: ii }),
-            h ? (0, r.jsx)("div", { className: eM()(n9.gy, n9.WS, ie.gy) }) : null,
+            h ? (0, r.jsx)("div", { className: eM()(n2.gy, n2.WS, ie.gy) }) : null,
             (0, r.jsx)(t6.vN, {
                 focusTarget: A,
                 ringTarget: A,
                 offset: { top: 2, bottom: 2, right: 4 },
                 children: (0, r.jsx)("div", {
-                    className: eM()(ef.Ki, n9.iE, n9.ZS, { [n9.J1]: s, [n9.V2]: h }),
+                    className: eM()(ef.Ki, n2.iE, n2.ZS, { [n2.J1]: s, [n2.V2]: h }),
                     children: (0, r.jsx)(el.D, {
                         ...g,
                         innerRef: A,
-                        className: n9.nf,
+                        className: n2.nf,
                         onClick: f,
                         onContextMenu: p,
                         "aria-label": E,
                         focusProps: { enabled: !1 },
                         children: (0, r.jsxs)("div", {
-                            className: n9.Y5,
+                            className: n2.Y5,
                             children: [
                                 (0, r.jsx)(nM.A, { project: t, size: "header" }),
                                 (0, r.jsx)(ti.E, {
                                     variant: "body-sm/medium",
                                     color: "none",
-                                    className: n9.UU,
+                                    className: n2.UU,
                                     children: (0, r.jsx)(t0.A, {
                                         "aria-hidden": !0,
                                         className: u ? it.Hz : void 0,
@@ -1691,7 +1691,7 @@ let ir = a.memo(function (e) {
                                     }),
                                 }),
                                 (0, r.jsxs)("div", {
-                                    className: n9.Y_,
+                                    className: n2.Y_,
                                     children: [
                                         u ? (0, r.jsx)(il, { projectId: o }) : null,
                                         (0, r.jsx)(is, { projectId: o, guildId: i, selected: s }),
@@ -1712,12 +1712,12 @@ function ia(e) {
     return 0 === n.length
         ? null
         : (0, r.jsx)("li", {
-              className: n2.kL,
+              className: n9.kL,
               children: (0, r.jsxs)("ul", {
                   role: "group",
                   "aria-label": eg.intl.string(n8.default.e81UDK),
                   children: [
-                      (0, r.jsx)("div", { className: n2.eh }),
+                      (0, r.jsx)("div", { className: n9.eh }),
                       n.map((e, l) =>
                           (0, r.jsx)(
                               ir,
@@ -2129,7 +2129,7 @@ let iz = a.memo(function (e) {
                         }),
                     text: (0, r.jsx)(ti.E, {
                         variant: "body-md/medium",
-                        className: n9.UU,
+                        className: n2.UU,
                         children: eg.intl.string(eg.t.vyaWs7),
                     }),
                     selected: i,
@@ -2258,7 +2258,7 @@ var iQ = n(534514),
 function i6(e, t) {
     return (0, r.jsx)(ti.E, { variant: "body-xs/semibold", color: "text-default", children: e }, t);
 }
-let i9 = a.memo(function (e) {
+let i2 = a.memo(function (e) {
     let { guild: t } = e,
         n = (0, h.bG)([tW.h], () => tW.h.getNewMemberActions(t.id), [t.id]),
         i = (0, h.bG)([i1.A], () => i1.A.getCompletedActions(t.id)),
@@ -2332,12 +2332,12 @@ let i9 = a.memo(function (e) {
               ],
           });
 });
-var i2 = n(581925);
+var i9 = n(581925);
 function i5(e) {
     let { guild: t, selected: n } = e;
     return (0, r.jsx)(ed.G, {
         id: `official-messages-page-${t.id}`,
-        renderIcon: (e) => (0, r.jsx)(i2.StampIcon, { size: "md", color: "currentColor", className: e }),
+        renderIcon: (e) => (0, r.jsx)(i9.StampIcon, { size: "md", color: "currentColor", className: e }),
         text: eg.intl.string(eg.t.xHEzFh),
         selected: n,
         onClick: function () {
@@ -2415,7 +2415,7 @@ function lo(e) {
                                 (l && a) || (0, ec.bG)(H.BVt.CHANNEL(t, tT.A.getDefaultChannel(t)?.id)));
                         },
                         "aria-label": eg.intl.string(eg.t.cpT0Cq),
-                        children: (0, r.jsx)(t2.CircleXIcon, { size: "xs", color: "currentColor" }),
+                        children: (0, r.jsx)(t9.CircleXIcon, { size: "xs", color: "currentColor" }),
                     }),
             ],
         }),
@@ -2455,13 +2455,13 @@ let lc = a.memo(function (e) {
             return null == t || 0 === t.length ? 0 : i !== e.id ? 40 : 32 * t.length + 8;
         });
     return (0, r.jsx)("li", {
-        className: n2.kL,
+        className: n9.kL,
         children: (0, r.jsxs)("ul", {
             role: "group",
             "aria-label": eg.intl.formatToPlainString(eg.t.EiyIi6, { channelName: a }),
             children: [
                 (0, r.jsx)("div", {
-                    className: eM()(n2.eh, { [n2.ET]: s }),
+                    className: eM()(n9.eh, { [n9.ET]: s }),
                     style: { bottom: ("cozy" === o ? 28 : 24) + c },
                 }),
                 d.map((e, t) =>
@@ -3044,7 +3044,7 @@ function l6(e, t) {
     if (null == n) throw Error("TextChannel, preloadChannel: Channel does not have a guildId");
     nU.A.preload(n, t.id);
 }
-let l9 = F(
+let l2 = F(
         class extends iv {
             handleContextMenu = (e) => {
                 let { channel: t } = this.props,
@@ -3107,7 +3107,7 @@ let l9 = F(
             }
         },
     ),
-    l2 = a.memo(function (e) {
+    l9 = a.memo(function (e) {
         let { channel: t, guild: n, disableSorting: i } = e,
             l = (0, h.cf)([U.A, P.A], () => {
                 let e = U.A.getChannel(t.parent_id);
@@ -3118,7 +3118,7 @@ let l9 = F(
                 };
             }),
             s = (0, lg.BX)("StoreChannel");
-        return (0, r.jsx)(l9, { ...l, ...e, shouldEnlargeTargets: s });
+        return (0, r.jsx)(l2, { ...l, ...e, shouldEnlargeTargets: s });
     });
 var l5 = n(811024),
     l4 = n(323073),
@@ -3198,7 +3198,8 @@ function sA(e) {
                                           let { default: e } = await Promise.all([
                                               n.e(327744),
                                               n.e(374962),
-                                              n.e(592e3),
+                                              n.e(225307),
+                                              n.e(683426),
                                               n.e(524434),
                                               n.e(849162),
                                               n.e(927517),
@@ -4003,7 +4004,7 @@ function s6(e) {
     let { guildId: t } = e;
     return null != t && sZ(t);
 }
-class s9 extends h.Ay.Store {
+class s2 extends h.Ay.Store {
     static displayName = "ChannelListUnreadsStore";
     initialize() {
         this.waitFor(tU.A, U.A, O.A, nK.A, nY.Ay, w.A, tx.Ay, t_.A, V.Ay, lj.default);
@@ -4012,7 +4013,7 @@ class s9 extends h.Ay.Store {
         return sK[e] ?? sz;
     }
 }
-let s2 = new s9(tr.h, {
+let s9 = new s2(tr.h, {
     UPDATE_CHANNEL_LIST_DIMENSIONS: function (e) {
         let { guildId: t, channelIds: n } = e,
             i = O.A.getGuild(t);
@@ -4131,7 +4132,7 @@ function s7(e) {
 }
 function s8(e) {
     let { position: t, guildChannels: n, guildChannelsVersion: i, jumpToVoiceChannels: l, jumpToChannel: s } = e,
-        { bottomBar: o, topBar: d } = (0, h.cf)([s2], () => s2.getUnreadStateForGuildId(n.id)),
+        { bottomBar: o, topBar: d } = (0, h.cf)([s9], () => s9.getUnreadStateForGuildId(n.id)),
         c = (0, h.bG)([sB.A], () => sB.A.isFocused()),
         { mode: u, mentionCount: m, targetChannelId: g } = "bottom" === t ? o : d,
         A = u === sF.HIDDEN,
@@ -4164,7 +4165,7 @@ function s8(e) {
                             onClick: p,
                             children: [
                                 "bottom" === t
-                                    ? (0, r.jsx)(t9.ChevronSmallDownIcon, {
+                                    ? (0, r.jsx)(t2.ChevronSmallDownIcon, {
                                           size: "custom",
                                           color: "currentColor",
                                           className: s5.z_,
@@ -4282,7 +4283,7 @@ function rr(e) {
             });
         },
         showUnread: l && !a,
-        trailing: !a && s > 0 ? (0, r.jsx)(eS.hV, { className: n9.Do, disableColor: !0, count: s }) : null,
+        trailing: !a && s > 0 ? (0, r.jsx)(eS.hV, { className: n2.Do, disableColor: !0, count: s }) : null,
     });
 }
 var ra = n(350835),
@@ -5269,7 +5270,7 @@ class rH extends a.PureComponent {
                         tQ.n.GUILD_CONJURE,
                     );
                 case tQ.n.GUILD_NEW_MEMBER_ACTIONS_PROGRESS_BAR:
-                    return (0, r.jsx)(i9, { guild: i });
+                    return (0, r.jsx)(i2, { guild: i });
                 case tQ.n.CHANNELS_AND_ROLES:
                     return (0, r.jsx)(
                         iJ,
@@ -5391,7 +5392,7 @@ class rH extends a.PureComponent {
                     N,
                 );
             case H.rbe.GUILD_STORE:
-                return (0, r.jsx)(l2, { channel: x, guild: i, position: C.position, selected: s === C.id }, N);
+                return (0, r.jsx)(l9, { channel: x, guild: i, position: C.position, selected: s === C.id }, N);
             case H.rbe.GUILD_CATEGORY:
                 if (t !== c.voiceChannelsSectionNumber) return null;
                 return (0, r.jsx)(nh, { channel: x }, `readonly-${x.id}`);
