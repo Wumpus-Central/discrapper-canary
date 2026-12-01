@@ -167,10 +167,10 @@ function q(e, t) {
 function $(e) {
     return `optimistic:${e}`;
 }
-let Y = new Map();
-function F(e, t) {
+let F = new Map();
+function Y(e, t) {
     let { content: n, nonce: r, attachments: s } = t;
-    (Y.set(r, l.default.getCurrentUser()?.id),
+    (F.set(r, l.default.getCurrentUser()?.id),
         i.h.dispatch({
             type: "CONJURE_CHAT_MESSAGE_APPEND",
             projectId: e,
@@ -183,7 +183,7 @@ function F(e, t) {
 }
 function V(e, t, n) {
     let r = t.pendingSends;
-    for (let s of ((t.pendingSends = []), r)) (F(e, s), (0, d.Gu)(e, n));
+    for (let s of ((t.pendingSends = []), r)) (Y(e, s), (0, d.Gu)(e, n));
 }
 let K = {
         ...a.m,
@@ -397,7 +397,7 @@ function ee(e) {
                                                 })(n, a));
                                         let c = n.pendingSends;
                                         for (let e of ((n.pendingSends = []), c)) {
-                                            F(t, e);
+                                            Y(t, e);
                                             try {
                                                 n.ws.sendUserMessage(
                                                     e.content,
@@ -422,12 +422,12 @@ function ee(e) {
                                     case "user_message":
                                         let o, l, a;
                                         ((l =
-                                            (o = null != r.nonce && Y.has(r.nonce)) && null != r.nonce
-                                                ? Y.get(r.nonce)
+                                            (o = null != r.nonce && F.has(r.nonce)) && null != r.nonce
+                                                ? F.get(r.nonce)
                                                 : void 0),
                                             (a = o && (null == l || null == r.user_id || l === r.user_id)) &&
                                                 null != r.nonce &&
-                                                Y.delete(r.nonce),
+                                                F.delete(r.nonce),
                                             i.h.dispatch({
                                                 type: "CONJURE_CHAT_MESSAGE_APPEND",
                                                 projectId: t,
@@ -486,23 +486,25 @@ function ee(e) {
                         console.error("[conjure] ws error", e);
                     },
                 });
-            } catch (r) {
-                if ((console.error("[conjure] ws open failed", r), t.disposed)) return;
-                ((t.accessRefusedUserId = r?.status === 403 ? n : null),
+            } catch (s) {
+                if ((console.error("[conjure] ws open failed", s), t.disposed)) return;
+                let r = s?.status === 403;
+                ((t.accessRefusedUserId = r ? n : null),
                     q(e, "failed"),
-                    V(e, t, r instanceof Error ? r.message : "ws open failed"),
+                    r && i.h.dispatch({ type: "CONJURE_PROJECT_ACCESS_REFUSED", projectId: e }),
+                    V(e, t, s instanceof Error ? s.message : "ws open failed"),
                     (t.pendingModelSettings = null),
                     (t.pendingTemplatePrep = null),
                     (0, N.Mz)(e, "Connection failed before the publish result arrived"),
                     (0, k.Fc)(e),
                     (0, C.yv)(e),
-                    (0, C.OB)(e, r),
+                    (0, C.OB)(e, s),
                     (0, N.BC)(e, "Connection failed before the draft arrived"),
                     (0, N.Nc)(e),
                     (0, A.Hy)(e, {
                         location: "connection",
                         code: A.xf.WS_OPEN_FAILED,
-                        message: r instanceof Error ? r.message : "ws open failed",
+                        message: s instanceof Error ? s.message : "ws open failed",
                     }));
             }
         })(e, o));
@@ -585,7 +587,7 @@ function ea(e, t, n) {
         },
         f = G.get(e);
     if (null != f && ("connecting" === W.get(e) || f.reconnectPending)) return (f.pendingSends.push(_), !0);
-    F(e, _);
+    Y(e, _);
     try {
         if (null == f) throw Error("Not connected");
         return (
@@ -612,12 +614,12 @@ function ea(e, t, n) {
 function ec(e, t, n) {
     let r = (0, o.m)();
     return (
-        F(e, { content: t.trim(), nonce: r, attachments: null != n && n.length > 0 ? n : void 0 }),
+        Y(e, { content: t.trim(), nonce: r, attachments: null != n && n.length > 0 ? n : void 0 }),
         { nonce: r, messageKey: $(r) }
     );
 }
 function ed(e, t) {
-    (Y.delete(t), i.h.dispatch({ type: "CONJURE_CHAT_MESSAGE_CANCELLED", projectId: e, id: $(t), withdrawn: !0 }));
+    (F.delete(t), i.h.dispatch({ type: "CONJURE_CHAT_MESSAGE_CANCELLED", projectId: e, id: $(t), withdrawn: !0 }));
 }
 function eu(e) {
     let t = G.get(e);
@@ -672,13 +674,19 @@ let eE = new eg(i.h, {
         if (!ei(t)) return !1;
     },
     CONJURE_PROJECTS_FETCH_SUCCESS: function (e) {
-        let t = !1;
-        for (let e of Array.from(G.keys())) null == O.Ay.getProject(e) && ei(e) && (t = !0);
-        if (!t) return !1;
+        let { projects: t } = e,
+            n = l.default.getCurrentUser()?.id,
+            r = new Set(t.filter((e) => !0 !== e.view_only).map((e) => e.id)),
+            s = !1;
+        for (let [e, t] of Array.from(G.entries())) {
+            let i = O.Ay.getProject(e);
+            (eo(t, n) ? null != i && i.owner_user_id !== n && r.has(e) : null == i) && ei(e) && (s = !0);
+        }
+        if (!s) return !1;
     },
     LOGOUT: function () {
         if (((0, D.j_)(), 0 === G.size)) return !1;
         for (let e of Array.from(G.keys())) ei(e);
-        (Y.clear(), (0, D.j_)());
+        (F.clear(), (0, D.j_)());
     },
 });

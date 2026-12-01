@@ -245,6 +245,12 @@ let P = new v(r.h, {
         let { projectId: t } = e;
         return A.delete(t);
     },
+    CONJURE_PROJECT_ACCESS_REFUSED: function (e) {
+        let { projectId: t } = e,
+            n = d.get(t);
+        if (null == n || l(n)) return !1;
+        (d.delete(t), I.delete(t), c.delete(t));
+    },
     CONJURE_PROJECT_SELECT: function (e) {
         let { guildId: t, projectId: n } = e;
         if ((u.get(t) ?? null) === n) return !1;
