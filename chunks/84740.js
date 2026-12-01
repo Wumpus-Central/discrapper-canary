@@ -7,7 +7,7 @@ r.d(
     {
         A: function (e) {
             let t = e?.code,
-                r = (0, c.$)(e),
+                r = (0, c.$k)(e),
                 [s, o] = i.useState(!1);
             return (
                 i.useEffect(() => {

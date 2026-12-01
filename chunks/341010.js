@@ -4540,7 +4540,7 @@ function lZ(e) {
     return (0, c.jsxs)(w.Ay, {
         children: [
             (0, c.jsx)(iY, { giftCode: t }),
-            (0, iw.m)(t) &&
+            (0, iw.mn)(t) &&
                 null != o &&
                 (0, c.jsx)(w.ME, {
                     className: z.Ot,

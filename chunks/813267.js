@@ -1,4 +1,4 @@
-n.d(t, { Ay: () => w, gS: () => k, O7: () => M });
+n.d(t, { Ay: () => G, gS: () => U, O7: () => w });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -24,8 +24,11 @@ var l = n(477900),
     x = n(67640),
     _ = n(792996),
     T = n(771871),
-    b = n(574892);
-function N(e) {
+    b = n(688810),
+    N = n(129230),
+    j = n(652215),
+    R = n(574892);
+function O(e) {
     let {
             planId: t,
             subscriptionPlan: n,
@@ -40,33 +43,45 @@ function N(e) {
             setSelectedPlanId: C,
             isRecurringGift: f,
             setIsRecurringGift: E,
+            loadId: S,
         } = (0, h.t4)((e) => ({
             setSelectedPlanId: e.setSelectedPlanId,
             isRecurringGift: e.isRecurringGift,
             setIsRecurringGift: e.setIsRecurringGift,
+            loadId: e.contextMetadata.loadId,
         })),
-        S = n.interval === v.WT.YEAR ? x.default.rstMwN : x.default.Vb8FaC,
-        g = i.useMemo(
+        { analyticsLocations: g } = (0, b.Ay)(),
+        I = n.interval === v.WT.YEAR ? x.default.rstMwN : x.default.Vb8FaC,
+        A = i.useMemo(
             () => [
-                { isRecurring: !0, label: S },
+                { isRecurring: !0, label: I },
                 { isRecurring: !1, label: x.default["hs/Nr+"] },
             ],
-            [S],
+            [I],
         ),
-        I = i.useCallback(
+        P = i.useCallback(
             (e) => {
-                (C(t), E(e));
+                (C(t),
+                    E(e),
+                    e !== f &&
+                        N.default.track(j.HAw.GIFTED_SUBSCRIPTION_RENEWAL_OPTION_SELECTED, {
+                            is_recurring_gift: e,
+                            subscription_plan_id: t,
+                            gift_subscription_plan_id: e ? (0, y.o_)(t) : null,
+                            load_id: S,
+                            location_stack: g,
+                        }));
             },
-            [t, C, E],
+            [t, f, S, g, C, E],
         );
     return o
         ? (0, l.jsxs)("div", {
-              className: a()(b.Gb, b.wH),
+              className: a()(R.Gb, R.wH),
               children: [
                   m,
                   (0, l.jsx)("div", {
-                      className: b.Hg,
-                      children: g.map((e) => {
+                      className: R.Hg,
+                      children: A.map((e) => {
                           let { isRecurring: t, label: n } = e,
                               i = f === t;
                           return (0, l.jsxs)(
@@ -79,8 +94,8 @@ function N(e) {
                                       option: _.intl.string(n),
                                   }),
                                   tabIndex: i ? 0 : -1,
-                                  className: b.Mg,
-                                  onClick: () => I(t),
+                                  className: R.Mg,
+                                  onClick: () => P(t),
                                   children: [
                                       (0, l.jsx)(T.T, { disabled: u, checked: i }),
                                       (0, l.jsx)(d.E, { variant: "body-sm/medium", children: _.intl.string(n) }),
@@ -99,21 +114,21 @@ function N(e) {
               tabIndex: -1,
               focusProps: { offset: { left: -4, right: -4, top: 0, bottom: 0 } },
               onClick: c,
-              className: b.Gb,
+              className: R.Gb,
               children: m,
           });
 }
-var j = n(35587),
-    R = n(387278),
-    O = n(268431);
-function M(e, t) {
+var L = n(35587),
+    M = n(387278),
+    k = n(268431);
+function w(e, t) {
     let n = e.interval === v.WT.YEAR ? _.t.ECT4A5 : _.t.v9QeON;
     return _.intl.format(n, { price: (0, I.$g)(t.amount, t.currency) });
 }
-function L(e) {
+function D(e) {
     return { type: "badge", textBadgeVariant: "body-sm/medium", text: e };
 }
-function k(e, t, n) {
+function U(e, t, n) {
     let {
             userLocale: l,
             isEligibleForBOGOPromotion: i,
@@ -125,23 +140,23 @@ function k(e, t, n) {
             isEligibleForTrial: d,
         } = n,
         m = null != e && (e.planId === s || (null != t && e.planId === t.id));
-    if (i) return a || s !== v.gD.PREMIUM_MONTH_TIER_2 ? null : L(_.intl.string(_.t.iQTfWx));
+    if (i) return a || s !== v.gD.PREMIUM_MONTH_TIER_2 ? null : D(_.intl.string(_.t.iQTfWx));
     if (null != t && (t.interval !== v.WT.YEAR || null == e) && !(r && !m)) return null;
     if (
         null != t &&
         !m &&
-        (0, R.sR)({ targetSubscriptionPlan: t, isGift: a, shouldShowSavingsPercent: r, isEligibleForTrial: d ?? !1 })
+        (0, M.sR)({ targetSubscriptionPlan: t, isGift: a, shouldShowSavingsPercent: r, isEligibleForTrial: d ?? !1 })
     ) {
-        let e = (0, R.vK)(t, a, c);
-        return null != e ? L(e) : null;
+        let e = (0, M.vK)(t, a, c);
+        return null != e ? D(e) : null;
     }
     return null != t && t.interval === v.WT.YEAR && null != e
         ? _.intl.string(_.t["122kWB"])
         : r && !m && null != o
-          ? L(_.intl.format(_.t.IAybsG, { discount: (0, u.l9)(l, o / 100) }))
+          ? D(_.intl.format(_.t.IAybsG, { discount: (0, u.l9)(l, o / 100) }))
           : null;
 }
-function w(e) {
+function G(e) {
     let t,
         n,
         r,
@@ -150,11 +165,11 @@ function w(e) {
             planId: u,
             selected: T,
             priceOptions: b,
-            isPrepaid: R,
-            shouldShowTrialOrDiscountLayout: L,
-            isEligibleForDiscount: w,
-            isEligibleForTrial: D,
-            isCurrentPlan: U,
+            isPrepaid: N,
+            shouldShowTrialOrDiscountLayout: j,
+            isEligibleForDiscount: R,
+            isEligibleForTrial: M,
+            isCurrentPlan: D,
             disabled: G,
             isRecurringGiftEnabled: F,
         } = e,
@@ -179,12 +194,12 @@ function w(e) {
         X = Z && J === v.PremiumTypes.TIER_2,
         ee = (0, A.k)({ location: `PremiumSwitchPlanSelectOption${X ? "" : "-DISABLED"}` }),
         et = Z && (!X || !ee || T),
-        en = (0, j.Sq)(),
+        en = (0, L.Sq)(),
         el = (0, g.L_)({ planId: u, isGift: Y, priceOptions: b, subscriptionPlan: Q }),
         ei = (0, g.y8)(u, !1, Y, b),
-        er = null != el && !L,
+        er = null != el && !j,
         ea = i.useCallback(() => {
-            let e = k(s, Q, {
+            let e = U(s, Q, {
                 userLocale: B,
                 isEligibleForBOGOPromotion: en,
                 shouldShowSavingsPercent: er,
@@ -192,24 +207,24 @@ function w(e) {
                 planId: u,
                 savingsPercent: el,
                 priceOptions: b,
-                isEligibleForTrial: D,
+                isEligibleForTrial: M,
             });
             return "string" == typeof e
-                ? (0, l.jsxs)("span", { className: O.IS, children: ["(", e, ")"] })
+                ? (0, l.jsxs)("span", { className: k.IS, children: ["(", e, ")"] })
                 : null != e
                   ? (e.type,
                     (0, l.jsx)(d.E, {
                         tag: "span",
                         variant: e.textBadgeVariant,
                         color: "text-overlay-light",
-                        className: O.kP,
+                        className: k.kP,
                         children: e.text,
                     }))
                   : null;
-        }, [B, en, Q, s, er, Y, u, el, b, D]),
+        }, [B, en, Q, s, er, Y, u, el, b, M]),
         es = i.useMemo(
-            () => (0, g.D8)(Q.interval, Y, R, Q.intervalCount, Z, J),
-            [Q.interval, Q.intervalCount, Y, R, Z, J],
+            () => (0, g.D8)(Q.interval, Y, N, Q.intervalCount, Z, J),
+            [Q.interval, Q.intervalCount, Y, N, Z, J],
         ),
         eo = F && Z && (0, y.dI)(u),
         eu =
@@ -226,12 +241,12 @@ function w(e) {
     function ed() {
         (G || T || W(u, { shouldUpdateQuantity: !(0, P.bM)(u) }), eo || V(!1));
     }
-    let em = L
+    let em = j
             ? _.intl.format(_.t.hXcaLT, {
                   price:
-                      w && null != z && ec
+                      R && null != z && ec
                           ? (0, I.$g)(ei.amount - z, ei.currency)
-                          : D
+                          : M
                             ? (0, I.$g)(0, ei.currency, { minimumFractionDigits: 0, maximumFractionDigits: 0 })
                             : (0, I.$g)(ei.amount, ei.currency),
               })
@@ -239,14 +254,14 @@ function w(e) {
         ep = (0, l.jsxs)(l.Fragment, {
             children: [
                 (0, l.jsxs)("div", {
-                    className: a()(O.XM, { [O.PA]: G }),
+                    className: a()(k.XM, { [k.PA]: G }),
                     children: [
                         (0, l.jsxs)("div", {
-                            className: O.l,
+                            className: k.l,
                             children: [
                                 !Z &&
                                     (0, l.jsx)("div", {
-                                        className: O.E2,
+                                        className: k.E2,
                                         children: (0, l.jsx)(m.S, {
                                             checked: T,
                                             value: T,
@@ -258,12 +273,12 @@ function w(e) {
                                 (0, l.jsxs)("div", {
                                     children: [
                                         (0, l.jsxs)("div", {
-                                            className: a()(O.Gl, { [O.h4]: T || Z, [O.ox]: L && (T || Z) }),
+                                            className: a()(k.Gl, { [k.h4]: T || Z, [k.ox]: j && (T || Z) }),
                                             children: [es, Z && ea()],
                                         }),
                                         et &&
                                             (0, l.jsx)("div", {
-                                                className: O._R,
+                                                className: k._R,
                                                 children: eo
                                                     ? eu.priceSubtext
                                                     : _.intl.format(_.t.ori2Jm, {
@@ -272,18 +287,18 @@ function w(e) {
                                             }),
                                     ],
                                 }),
-                                U &&
+                                D &&
                                     (0, l.jsxs)("span", {
-                                        className: O.bq,
+                                        className: k.bq,
                                         children: ["(", _.intl.string(_.t.ymSxhy), ")"],
                                     }),
                                 !Z && ea(),
                             ],
                         }),
-                        L
-                            ? (0, l.jsx)("div", { className: a()({ [O.kb]: T }), children: em })
+                        j
+                            ? (0, l.jsx)("div", { className: a()({ [k.kb]: T }), children: em })
                             : (0, l.jsxs)("div", {
-                                  className: a()({ [O.h4]: T || Z }),
+                                  className: a()({ [k.h4]: T || Z }),
                                   children: [
                                       em,
                                       eo &&
@@ -303,13 +318,13 @@ function w(e) {
                               }),
                     ],
                 }),
-                L &&
+                j &&
                     (0, l.jsx)("div", {
-                        className: O.hB,
+                        className: k.hB,
                         children: (0, l.jsx)(d.E, {
                             variant: "body-md/normal",
                             color: T ? "text-default" : "interactive-text-default",
-                            className: a()(O.Ub, { [O.sw]: w || D }),
+                            className: a()(k.Ub, { [k.sw]: R || M }),
                             children: (function (e, t) {
                                 let {
                                     price: n,
@@ -332,14 +347,14 @@ function w(e) {
                                               regularPrice: (0, I.$g)(n.amount, n.currency),
                                           })
                                     : i
-                                      ? M(e, n)
+                                      ? w(e, n)
                                       : e.interval === v.WT.YEAR
                                         ? _.intl.formatToPlainString(_.t.rtLTJP, { percent: o ?? "" })
                                         : null;
                             })(Q, {
                                 price: ei,
-                                isEligibleForDiscount: w,
-                                isEligibleForTrial: D,
+                                isEligibleForDiscount: R,
+                                isEligibleForTrial: M,
                                 discountAmountOff: z,
                                 discountOffer: q,
                                 isDiscountApplicableToPlan: ec,
@@ -350,7 +365,7 @@ function w(e) {
             ],
         });
     return eo
-        ? (0, l.jsx)(N, {
+        ? (0, l.jsx)(O, {
               planId: u,
               subscriptionPlan: Q,
               planLabel: es,
@@ -358,7 +373,7 @@ function w(e) {
               selected: T,
               disabled: G,
               onSelect: ed,
-              children: (0, l.jsx)("div", { className: a()(O.G_, O.S4), children: ep }),
+              children: (0, l.jsx)("div", { className: a()(k.G_, k.S4), children: ep }),
           })
         : (0, l.jsx)(p.D, {
               role: "radio",
@@ -366,7 +381,7 @@ function w(e) {
               tabIndex: T ? 0 : -1,
               focusProps: { offset: { left: -4, right: -4, top: 0, bottom: 0 } },
               onClick: ed,
-              className: a()(O.G_, { [O.vW]: Z && T, [O.Gb]: Z }),
+              className: a()(k.G_, { [k.vW]: Z && T, [k.Gb]: Z }),
               children: ep,
           });
 }

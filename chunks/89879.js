@@ -7307,7 +7307,7 @@ class dv extends x.PureComponent {
                                         n.map((e) =>
                                             (0, T.jsx)(
                                                 dC,
-                                                { giftCode: e, sku: l, hideCode: r, canRevoke: !(0, dp.m)(e) },
+                                                { giftCode: e, sku: l, hideCode: r, canRevoke: !(0, dp.mn)(e) },
                                                 e.code,
                                             ),
                                         ),

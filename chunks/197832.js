@@ -5544,7 +5544,7 @@ class o9 extends r.Component {
     };
     renderActions(e) {
         let { libraryApplication: t, isSelfGift: n } = this.props,
-            i = n && (0, a7.m)(e) ? o2.default.P9ZU7b : K.t.nZBvUR;
+            i = n && (0, a7.mn)(e) ? o2.default.P9ZU7b : K.t.nZBvUR;
         return (0, s.jsxs)(ry.A, {
             justify: ry.A.Justify.BETWEEN,
             children: [
