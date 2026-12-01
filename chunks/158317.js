@@ -15,24 +15,33 @@ let _ = new s.A("OrderActionCreators"),
 class A extends r.Ay {
     order;
     constructor(e) {
-        let t = e.unsatisfied_constraints?.some((e) => {
-            let { reason_code: t } = e;
-            return t === o.j.PURCHASE_RESTRICTED;
-        })
-            ? (0, l.i)(e)
-            : null;
-        (super(
-            t?.message ?? "Order signing failed due to unsatisfied constraints",
-            t?.code ??
-                (function (e) {
-                    for (let t of e.unsatisfied_constraints ?? []) {
-                        let e = E[t.reason_code];
-                        if (null != e) return e;
-                    }
-                    return null;
-                })(e),
-        ),
-            (this.order = e));
+        let t,
+            n,
+            i,
+            { message: r, code: a } =
+                ((t = (e.unsatisfied_constraints ?? []).some((e) => {
+                    let { reason_code: t } = e;
+                    return t === o.j.PURCHASE_RESTRICTED;
+                })
+                    ? (0, l.i)(e)
+                    : null),
+                (n = e.error),
+                (i =
+                    null != t && null != t.code
+                        ? t.code
+                        : (function (e) {
+                              for (let t of e.unsatisfied_constraints ?? []) {
+                                  let e = E[t.reason_code];
+                                  if (null != e) return e;
+                              }
+                              return null;
+                          })(e)),
+                null != t
+                    ? { message: t.message, code: i }
+                    : null != n && 4001 === n.code
+                      ? { message: n.message, code: i }
+                      : { message: "Order signing failed due to unsatisfied constraints", code: i });
+        (super(r, a), (this.order = e));
     }
 }
 class f extends A {
