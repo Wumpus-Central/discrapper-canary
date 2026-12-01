@@ -54,6 +54,7 @@ function C(e) {
 async function O(e) {
     if (
         (Array.isArray(e) || (e = [e]),
+        (e = e.filter((e) => /^\d+$/.test(e.id))),
         c.A.isDeveloper ||
             (e = e.filter(
                 (e) =>
