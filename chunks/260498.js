@@ -7,7 +7,7 @@ function l(e) {
     return e.owner_user_id === a.default.getCurrentUser()?.id;
 }
 function o(e) {
-    return (0, s.pL)(e) && null != e.guild_id;
+    return (0, s.pL)(e) && null != e.guild_id && null != e.guild_ids;
 }
 let d = new Map(),
     c = new Map(),
@@ -82,7 +82,7 @@ class v extends i.Ay.Store {
     }
     getSharedProjects(e) {
         let t = [];
-        for (let n of d.values()) l(n) || n.guild_id !== e || t.push(n);
+        for (let n of d.values()) !l(n) && n.guild_id === e && o(n) && t.push(n);
         return t;
     }
     getSharedWithMeProjects() {
