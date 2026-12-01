@@ -6,12 +6,13 @@ var r = n(855986),
 let o = new Map(),
     d = new Set(),
     c = new Set(),
-    u = new Map(),
+    u = new Set(),
     _ = new Map(),
-    E = new Map();
-function A(e) {
+    E = new Map(),
+    A = new Map();
+function f(e) {
     var t;
-    let n = u.get(e.id),
+    let n = _.get(e.id),
         i =
             ((t = s.A.createFromServer(e)),
             null == n ||
@@ -20,81 +21,90 @@ function A(e) {
                 null == t.orbsReward && null != n.orbsReward && (t.orbsReward = n.orbsReward),
                 0 === t.eligibleOffers.length && n.eligibleOffers.length > 0 && (t.eligibleOffers = n.eligibleOffers)),
             t);
-    (u.set(e.id, i),
+    (_.set(e.id, i),
         d.delete(e.id),
-        c.delete(e.id),
+        u.delete(e.id),
         e.bundled_sku_ids?.forEach((t) => {
             o.set(t, e.id);
         }),
-        _.has(e.application_id) || _.set(e.application_id, new Set()),
-        _.get(e.application_id).add(e.id));
-}
-function f(e) {
-    (A(e.sku),
-        null != e.child_skus && e.child_skus.forEach((e) => A(e)),
-        null != e.alternative_skus && e.alternative_skus.forEach((e) => A(e)));
+        E.has(e.application_id) || E.set(e.application_id, new Set()),
+        E.get(e.application_id).add(e.id));
 }
 function h(e) {
-    let { entitlements: t } = e;
-    for (let e of t) null != e.sku && A(e.sku);
+    (f(e.sku),
+        null != e.child_skus && e.child_skus.forEach((e) => f(e)),
+        null != e.alternative_skus && e.alternative_skus.forEach((e) => f(e)));
 }
-function I() {
-    ((o = new Map()), (d = new Set()), (c = new Set()), (u = new Map()), (_ = new Map()), (E = new Map()));
+function I(e) {
+    let { entitlements: t } = e;
+    for (let e of t) null != e.sku && f(e.sku);
 }
 function p() {
-    if (i === l.default.locale) return !1;
-    ((i = l.default.locale), I());
+    ((o = new Map()),
+        (d = new Set()),
+        (c = new Set()),
+        (u = new Set()),
+        (_ = new Map()),
+        (E = new Map()),
+        (A = new Map()));
 }
-class m extends r.il {
+function m() {
+    if (i === l.default.locale) return !1;
+    ((i = l.default.locale), p());
+}
+class g extends r.il {
     static displayName = "SKUStore";
     initialize() {
-        (this.waitFor(l.default), this.syncWith([l.default], p), (i = l.default.locale));
+        (this.waitFor(l.default), this.syncWith([l.default], m), (i = l.default.locale));
     }
     get(e) {
-        return u.get(e);
+        return _.get(e);
     }
     getForApplication(e) {
-        let t = _.get(e);
-        return null == t ? [] : Array.from(t).map((e) => u.get(e));
+        let t = E.get(e);
+        return null == t ? [] : Array.from(t).map((e) => _.get(e));
     }
     isFetching(e) {
         return d.has(e);
+    }
+    isFetchingGoogleSkuIds(e) {
+        return c.has(e);
     }
     getFetchingSkuIds() {
         return [...d.keys()];
     }
     getSKUs() {
-        return Object.fromEntries(u);
+        return Object.fromEntries(_);
     }
     getParentSKU(e) {
         let t = o.get(e);
         if (null != t) return this.get(t);
     }
     didFetchingSkuFail(e) {
-        return c.has(e);
+        return u.has(e);
     }
 }
-let g = new m(a.h, {
+let T = new g(a.h, {
     STORE_LISTINGS_FETCH_START: function (e) {
-        let { skuId: t } = e;
-        d.add(t);
+        let { skuId: t, withGoogleSkuIds: n } = e;
+        (d.add(t), !0 === n && c.add(t));
     },
     STORE_LISTINGS_FETCH_FAIL: function (e) {
-        let { skuId: t } = e;
-        (d.delete(t), c.add(t));
+        let { skuId: t, withGoogleSkuIds: n } = e;
+        (d.delete(t), u.add(t), !0 === n && c.delete(t));
     },
     STORE_LISTINGS_FETCH_SUCCESS: function (e) {
         let { storeListings: t } = e;
-        for (let e of t) f(e);
+        for (let e of t) h(e);
     },
     STORE_LISTING_FETCH_SUCCESS: function (e) {
-        let { storeListing: t } = e;
-        f(t);
+        let { storeListing: t, withGoogleSkuIds: n } = e;
+        (h(t), !0 === n && c.delete(t.sku.id));
     },
     GIFT_CODE_RESOLVE_SUCCESS: function (e) {
         let { giftCode: t } = e;
         if (null == t.store_listing) return !1;
-        A(t.store_listing.sku);
+        f(t.store_listing.sku);
     },
     SKU_FETCH_START: function (e) {
         let { skuId: t } = e;
@@ -102,20 +112,20 @@ let g = new m(a.h, {
     },
     SKU_FETCH_SUCCESS: function (e) {
         let { sku: t } = e;
-        A(t);
+        f(t);
     },
     SKU_FETCH_FAIL: function (e) {
         let { skuId: t } = e;
-        (d.delete(t), c.add(t));
+        (d.delete(t), u.add(t));
     },
     SKUS_FETCH_SUCCESS: function (e) {
         let { guildId: t, skus: n } = e;
-        for (let e of n) A(e);
-        null != t && E.set(t, new Set(n.map((e) => e.id)));
+        for (let e of n) f(e);
+        null != t && A.set(t, new Set(n.map((e) => e.id)));
     },
-    ENTITLEMENTS_GIFTABLE_FETCH_SUCCESS: h,
-    APPLICATION_STORE_CLEAR_DATA: I,
-    APPLICATION_SUBSCRIPTIONS_FETCH_ENTITLEMENTS_SUCCESS: h,
-    ENTITLEMENTS_FETCH_FOR_USER_SUCCESS: h,
+    ENTITLEMENTS_GIFTABLE_FETCH_SUCCESS: I,
+    APPLICATION_STORE_CLEAR_DATA: p,
+    APPLICATION_SUBSCRIPTIONS_FETCH_ENTITLEMENTS_SUCCESS: I,
+    ENTITLEMENTS_FETCH_FOR_USER_SUCCESS: I,
 });
-n.d(t, {}, { A: g });
+n.d(t, {}, { A: T });

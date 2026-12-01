@@ -54,7 +54,7 @@ async function m(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
         { withGoogleSkuIds: i = !1, countryCode: s, paymentGateway: o } = n;
     try {
-        a.h.dispatch({ type: "STORE_LISTINGS_FETCH_START", skuId: e });
+        a.h.dispatch({ type: "STORE_LISTINGS_FETCH_START", skuId: e, withGoogleSkuIds: i });
         let n = {};
         (i && (n.with_google_sku_ids = !0), (0, d.uJ)(s) || (n.country_code = s), null != o && (n.payment_gateway = o));
         let u = l.A.getPromotionIdOverride();
@@ -73,9 +73,9 @@ async function m(e, t) {
                     applicationId: E.sku.application_id,
                     storefrontMetadata: (0, c.NE)(A),
                 }),
-            a.h.dispatch({ type: "STORE_LISTING_FETCH_SUCCESS", storeListing: E }));
+            a.h.dispatch({ type: "STORE_LISTING_FETCH_SUCCESS", storeListing: E, withGoogleSkuIds: i }));
     } catch (t) {
-        a.h.dispatch({ type: "STORE_LISTINGS_FETCH_FAIL", skuId: e });
+        a.h.dispatch({ type: "STORE_LISTINGS_FETCH_FAIL", skuId: e, withGoogleSkuIds: i });
     }
 }
 let g = 5 * o.A.Millis.MINUTE,
