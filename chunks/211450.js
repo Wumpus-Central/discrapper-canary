@@ -15,4 +15,6 @@ n.exports = {
     BK: "themeContainer_nitlyF",
     eF: "userInfo_nitlyF",
     IO: "newBadgeHost_nitlyF",
+    Gv: "editProfileButton_nitlyF",
+    zW: "editProfileNewDot_nitlyF",
 };

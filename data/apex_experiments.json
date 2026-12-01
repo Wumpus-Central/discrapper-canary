@@ -6450,5 +6450,27 @@
         "reorderEnabled": true
       }
     }
+  },
+  {
+    "name": "2026-12-account-popout-cleanup",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false,
+      "hideActivity": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true,
+        "hideActivity": false
+      },
+      "2": {
+        "enabled": true,
+        "hideActivity": true
+      }
+    }
   }
 ]
