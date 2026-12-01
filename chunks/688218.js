@@ -60,16 +60,16 @@ var N = t(915089),
     G = t(496092),
     _ = t(485394);
 t(321073);
-var k = t(931991);
+var L = t(931991);
 t(446600);
-var L = t(576705);
+var k = t(576705);
 function R(e, n) {
     let [t] = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [p.A];
     if (null == n) return [];
     let l = t.getChannels(e).VOCAL,
         i = [];
     for (let { channel: e } of l) {
-        let { canCreateGuildEvent: t, canManageAllEvents: l } = (0, k.ie)(e),
+        let { canCreateGuildEvent: t, canManageAllEvents: l } = (0, L.ie)(e),
             r = t || l;
         e.type === n && (e.isGuildVoice() && r ? i.push(e) : e.isGuildStageVoice() && r && i.push(e));
     }
@@ -83,8 +83,8 @@ var V = t(794782),
     M = t(9448),
     P = t(974930),
     U = t(70456),
-    F = t(536637),
-    O = t.n(F),
+    O = t(536637),
+    F = t.n(O),
     z = t(983851),
     w = t(146151),
     B = t(451394),
@@ -310,13 +310,13 @@ function e_(e) {
         disabled: a,
     });
 }
-function ek(e, n) {
+function eL(e, n) {
     return (t) => {
         let l = { entityType: t, scheduledEndTime: void 0 };
-        (eG(t) && (l.scheduledEndTime = (O()(n.scheduledStartTime) ?? O()()).add(2, "hour").toISOString()), e(l));
+        (eG(t) && (l.scheduledEndTime = (F()(n.scheduledStartTime) ?? F()()).add(2, "hour").toISOString()), e(l));
     };
 }
-function eL(e) {
+function ek(e) {
     let { guildId: n, guildEvent: t, onChange: l, isFocusReady: a } = e,
         { entityType: d, channelId: o } = t,
         u = (0, s.bG)([ex.A], () => ex.A.getChannel(o), [o]),
@@ -367,7 +367,7 @@ function eR(e) {
         g = (0, ej.A)(a),
         m = a?.features.has(eo.GuildFeatures.COMMUNITY),
         h = (0, T.Fd)(t),
-        x = ek(l, t),
+        x = eL(l, t),
         v = r.useMemo(() => {
             let e = !o || 0 === c.length,
                 n = o ? eu.intl.string(eu.t["DkY+cO"]) : eu.intl.string(eu.t.HeF1kV),
@@ -416,9 +416,9 @@ function eD(e) {
         { entityType: o } = l,
         u = (0, s.bG)([C.A], () => C.A.getGuild(n), [n]),
         c = (0, ej.A)(u),
-        h = (0, s.bG)([L.A], () => L.A.can(eo.xBc.MANAGE_CHANNELS, u)),
+        h = (0, s.bG)([k.A], () => k.A.can(eo.xBc.MANAGE_CHANNELS, u)),
         x = u?.features.has(eo.GuildFeatures.COMMUNITY),
-        v = ek(a, l),
+        v = eL(a, l),
         f = x && !eG(o) && 0 === c.length && h && null != o;
     return (0, i.jsxs)("div", {
         className: eT.kL,
@@ -435,127 +435,133 @@ function eD(e) {
                 ],
             }),
             (0, i.jsx)(eR, { guildId: n, guildEvent: l, onChange: a }),
-            (0, i.jsx)(eL, { guildId: n, guildEvent: l, isFocusReady: d, onChange: a }),
+            (0, i.jsx)(ek, { guildId: n, guildEvent: l, isFocusReady: d, onChange: a }),
             f
                 ? (0, i.jsx)(eI, {
                       onClick: function () {
-                          (v(eS.Ps.STAGE_INSTANCE),
-                              (0, g.mM)(async () => {
-                                  let { default: e } = await Promise.all([
-                                      t.e(377476),
-                                      t.e(597622),
-                                      t.e(746309),
-                                      t.e(720210),
-                                      t.e(813057),
-                                      t.e(991625),
-                                      t.e(230029),
-                                      t.e(891089),
-                                      t.e(728925),
-                                      t.e(569603),
-                                      t.e(174554),
-                                      t.e(196063),
-                                      t.e(392028),
-                                      t.e(124054),
-                                      t.e(441674),
-                                      t.e(152862),
-                                      t.e(357900),
-                                      t.e(148729),
-                                      t.e(650195),
-                                      t.e(401317),
-                                      t.e(778082),
-                                      t.e(311580),
-                                      t.e(67702),
-                                      t.e(662387),
-                                      t.e(31544),
-                                      t.e(334168),
-                                      t.e(641962),
-                                      t.e(271494),
-                                      t.e(997027),
-                                      t.e(521332),
-                                      t.e(424199),
-                                      t.e(342551),
-                                      t.e(596104),
-                                      t.e(615643),
-                                      t.e(721690),
-                                      t.e(374003),
-                                      t.e(832817),
-                                      t.e(893928),
-                                      t.e(480156),
-                                      t.e(416143),
-                                      t.e(844695),
-                                      t.e(844780),
-                                      t.e(594692),
-                                      t.e(988077),
-                                      t.e(561216),
-                                      t.e(692835),
-                                      t.e(943657),
-                                      t.e(829177),
-                                      t.e(106943),
-                                      t.e(348674),
-                                      t.e(526595),
-                                      t.e(482861),
-                                      t.e(786751),
-                                      t.e(422891),
-                                      t.e(790244),
-                                      t.e(592731),
-                                      t.e(723794),
-                                      t.e(470068),
-                                      t.e(894747),
-                                      t.e(170653),
-                                      t.e(240511),
-                                      t.e(718573),
-                                      t.e(203589),
-                                      t.e(377766),
-                                      t.e(545587),
-                                      t.e(376883),
-                                      t.e(647211),
-                                      t.e(799657),
-                                      t.e(810034),
-                                      t.e(817852),
-                                      t.e(996218),
-                                      t.e(509793),
-                                      t.e(831145),
-                                      t.e(187856),
-                                      t.e(960286),
-                                      t.e(610449),
-                                      t.e(32781),
-                                      t.e(488990),
-                                      t.e(746489),
-                                      t.e(662355),
-                                      t.e(872648),
-                                      t.e(565065),
-                                      t.e(464242),
-                                      t.e(88160),
-                                      t.e(736926),
-                                      t.e(209518),
-                                      t.e(586032),
-                                      t.e(122266),
-                                      t.e(967073),
-                                      t.e(837811),
-                                      t.e(338516),
-                                      t.e(649185),
-                                      t.e(60086),
-                                      t.e(692513),
-                                      t.e(460773),
-                                      t.e(2329),
-                                      t.e(208018),
-                                      t.e(589916),
-                                      t.e(562168),
-                                      t.e(740524),
-                                      t.e(298107),
-                                      t.e(258709),
-                                      t.e(28456),
-                                      t.e(819193),
-                                      t.e(507775),
-                                      t.e(637038),
-                                      t.e(102657),
-                                      t.e(524521),
-                                      t.e(358608),
-                                      t.e(640317),
-                                  ]).then(t.bind(t, 410380));
-                                  return (t) =>
-                                      (0, i.jsx)(e, { ...t, channelType: eo.rbe.GUILD_STAGE_VOICE, guildId: n });
-                              }));
+                          (0, g.mM)(async () => {
+                              let { default: e } = await Promise.all([
+                                  t.e(377476),
+                                  t.e(597622),
+                                  t.e(746309),
+                                  t.e(720210),
+                                  t.e(813057),
+                                  t.e(991625),
+                                  t.e(230029),
+                                  t.e(891089),
+                                  t.e(728925),
+                                  t.e(569603),
+                                  t.e(174554),
+                                  t.e(196063),
+                                  t.e(392028),
+                                  t.e(124054),
+                                  t.e(441674),
+                                  t.e(152862),
+                                  t.e(357900),
+                                  t.e(148729),
+                                  t.e(650195),
+                                  t.e(401317),
+                                  t.e(778082),
+                                  t.e(311580),
+                                  t.e(67702),
+                                  t.e(662387),
+                                  t.e(31544),
+                                  t.e(334168),
+                                  t.e(641962),
+                                  t.e(271494),
+                                  t.e(997027),
+                                  t.e(521332),
+                                  t.e(424199),
+                                  t.e(342551),
+                                  t.e(596104),
+                                  t.e(615643),
+                                  t.e(721690),
+                                  t.e(374003),
+                                  t.e(832817),
+                                  t.e(893928),
+                                  t.e(480156),
+                                  t.e(416143),
+                                  t.e(844695),
+                                  t.e(844780),
+                                  t.e(594692),
+                                  t.e(988077),
+                                  t.e(561216),
+                                  t.e(692835),
+                                  t.e(943657),
+                                  t.e(829177),
+                                  t.e(106943),
+                                  t.e(348674),
+                                  t.e(526595),
+                                  t.e(482861),
+                                  t.e(786751),
+                                  t.e(422891),
+                                  t.e(790244),
+                                  t.e(592731),
+                                  t.e(723794),
+                                  t.e(470068),
+                                  t.e(894747),
+                                  t.e(170653),
+                                  t.e(240511),
+                                  t.e(718573),
+                                  t.e(203589),
+                                  t.e(377766),
+                                  t.e(545587),
+                                  t.e(376883),
+                                  t.e(647211),
+                                  t.e(799657),
+                                  t.e(810034),
+                                  t.e(817852),
+                                  t.e(996218),
+                                  t.e(509793),
+                                  t.e(831145),
+                                  t.e(187856),
+                                  t.e(960286),
+                                  t.e(610449),
+                                  t.e(32781),
+                                  t.e(488990),
+                                  t.e(746489),
+                                  t.e(662355),
+                                  t.e(872648),
+                                  t.e(565065),
+                                  t.e(464242),
+                                  t.e(88160),
+                                  t.e(736926),
+                                  t.e(209518),
+                                  t.e(586032),
+                                  t.e(122266),
+                                  t.e(967073),
+                                  t.e(837811),
+                                  t.e(338516),
+                                  t.e(649185),
+                                  t.e(60086),
+                                  t.e(692513),
+                                  t.e(460773),
+                                  t.e(2329),
+                                  t.e(208018),
+                                  t.e(589916),
+                                  t.e(562168),
+                                  t.e(740524),
+                                  t.e(298107),
+                                  t.e(258709),
+                                  t.e(28456),
+                                  t.e(819193),
+                                  t.e(507775),
+                                  t.e(637038),
+                                  t.e(102657),
+                                  t.e(524521),
+                                  t.e(358608),
+                                  t.e(640317),
+                              ]).then(t.bind(t, 410380));
+                              return (t) =>
+                                  (0, i.jsx)(e, {
+                                      ...t,
+                                      channelType: eo.rbe.GUILD_STAGE_VOICE,
+                                      guildId: n,
+                                      onChannelCreated: (e) => {
+                                          e === eo.rbe.GUILD_STAGE_VOICE && v(eS.Ps.STAGE_INSTANCE);
+                                      },
+                                  });
+                          });
                       },
                   })
                 : null,
@@ -567,8 +573,8 @@ var eV = t(713654),
     eM = t(857071),
     eP = t(691012),
     eU = t(345169),
-    eF = t(819270);
-function eO(e) {
+    eO = t(819270);
+function eF(e) {
     var n;
     let { guildId: t, guildEvent: l, guildEventId: a, error: d, isSlideReady: o } = e,
         u = r.useMemo(() => (0, V.hQ)(l, t), [l, t]),
@@ -589,10 +595,10 @@ function eO(e) {
     }, [o]);
     let N = (0, eV.gU)(v, f);
     return (0, i.jsxs)("div", {
-        className: eF.Qs,
+        className: eO.Qs,
         children: [
             (0, i.jsx)(eU.A, {
-                className: eF.B0,
+                className: eO.B0,
                 guild: f,
                 channel: v,
                 location: E ?? void 0,
@@ -612,13 +618,13 @@ function eO(e) {
                 hideAgeVerificationNotice: !0,
             }),
             (0, i.jsxs)("div", {
-                className: eF.FS,
+                className: eO.FS,
                 children: [
                     (0, i.jsx)(K.D, { ref: A, variant: "heading-xl/semibold", children: eu.intl.string(eu.t.yBsFE3) }),
                     (0, i.jsx)(m.E, {
                         color: "text-subtle",
                         variant: "body-md/normal",
-                        className: eF.m_,
+                        className: eO.m_,
                         children:
                             null != location
                                 ? eu.intl.string(eu.t.KDPFi9)
@@ -626,7 +632,7 @@ function eO(e) {
                                       channelName: b ?? "",
                                       channelHook: function () {
                                           return (0, i.jsxs)("div", {
-                                              className: eF.HA,
+                                              className: eO.HA,
                                               children: [
                                                   null != N
                                                       ? (0, i.jsx)(N, {
@@ -634,14 +640,14 @@ function eO(e) {
                                                             color: "currentColor",
                                                             width: 20,
                                                             height: 20,
-                                                            className: eF.Kk,
+                                                            className: eO.Kk,
                                                         })
                                                       : (0, i.jsx)(Y.LocationIcon, {
                                                             size: "custom",
                                                             color: "currentColor",
                                                             height: 18,
                                                             width: 18,
-                                                            className: eF.NR,
+                                                            className: eO.NR,
                                                         }),
                                                   b ?? E,
                                               ],
@@ -653,7 +659,7 @@ function eO(e) {
                         (0, i.jsx)(m.E, {
                             color: "text-feedback-critical",
                             variant: "body-xs/normal",
-                            className: eF.m_,
+                            className: eO.m_,
                             children: d.getAnyErrorMessage(),
                         }),
                 ],
@@ -695,17 +701,17 @@ function eK(e) {
         p = null != n && (0, T.Fd)(n),
         C = r.useMemo(() => {
             let e = (0, P.N5)(n);
-            return null != e ? e : { startDate: O()(y) };
+            return null != e ? e : { startDate: F()(y) };
         }, [n, y]),
-        [I, S] = r.useState(() => (0, P.z7)(O()(y), b)),
+        [I, S] = r.useState(() => (0, P.z7)(F()(y), b)),
         G = r.useRef(null),
         _ = r.useRef(null);
-    function k(e) {
+    function L(e) {
         o({ image: e });
     }
-    function L(e, n) {
+    function k(e, n) {
         null == e || void 0 === n
-            ? k(null)
+            ? L(null)
             : (0, g.mM)(async () => {
                   let { default: l } = await Promise.all([
                       t.e(196063),
@@ -760,7 +766,7 @@ function eK(e) {
                           file: n,
                           onCrop: (e) => {
                               let { imageUri: n } = e;
-                              return k(n);
+                              return L(n);
                           },
                           uploadType: eQ.HL.SCHEDULED_EVENT_IMAGE,
                           returnRef: _,
@@ -860,7 +866,7 @@ function eK(e) {
                                                                   : null != a
                                                                     ? ((0, eP.A)((0, V.hQ)(n, a, l), 1024) ?? null)
                                                                     : void 0,
-                                                          onChange: L,
+                                                          onChange: k,
                                                           hint: eu.intl.string(eu.t.G44Xml),
                                                           showRemoveButton: !1,
                                                           enabled: !0,
@@ -869,14 +875,14 @@ function eK(e) {
                                                           variant: "primary",
                                                           size: "sm",
                                                           text: eu.intl.string(eu.t.gmUvO1),
-                                                          onClick: () => k(null),
+                                                          onClick: () => L(null),
                                                       }),
                                                   ],
                                               })
                                             : (0, i.jsx)(eH.A, {
                                                   size: "sm",
                                                   variant: "primary",
-                                                  onChange: L,
+                                                  onChange: k,
                                                   text: eu.intl.string(eu.t.vKCGYb),
                                               }),
                                 }),
@@ -1100,32 +1106,32 @@ function nd(e) {
         ),
         G = Object.keys(na).length,
         _ = (0, T.Fd)(t);
-    function k(e) {
+    function L(e) {
         return Math.max(0, Math.min(e, G - 1));
     }
-    let [L, R] = r.useState(+!!_),
+    let [k, R] = r.useState(+!!_),
         [D, V] = r.useState(!1),
         M = r.useMemo(
             () =>
-                S.slice(0, L + 1)
+                S.slice(0, k + 1)
                     .map((e) => e.valid)
                     .every(Boolean),
-            [S, L],
+            [S, k],
         ),
-        P = L >= S.length ? 3 : S[k(L)].slideId,
-        F = 3 === P;
-    (0, U.N)((e) => e.onUpdateCanCloseModal)(F);
-    let O = (0, s.bG)([x.Ay], () => x.Ay.useReducedMotion),
+        P = k >= S.length ? 3 : S[L(k)].slideId,
+        O = 3 === P;
+    (0, U.N)((e) => e.onUpdateCanCloseModal)(O);
+    let F = (0, s.bG)([x.Ay], () => x.Ay.useReducedMotion),
         z = r.useRef(null);
     function w(e) {
-        (V(!1), R(k(e)));
+        (V(!1), R(L(e)));
     }
     let B = r.useRef(w);
     function H() {
-        M && (2 === P ? j() : F ? y() : w(L + 1));
+        M && (2 === P ? j() : O ? y() : w(k + 1));
     }
     function X() {
-        w(L - 1);
+        w(k - 1);
     }
     (r.useEffect(() => {
         B.current = w;
@@ -1143,19 +1149,19 @@ function nd(e) {
             parentComponent: "ScheduleEventModal",
             "data-migration-pending": !0,
             children: [
-                !O && F ? (0, i.jsx)(ns, { modal: z.current }) : null,
+                !F && O ? (0, i.jsx)(ns, { modal: z.current }) : null,
                 (0, i.jsxs)(d.$m, {
                     className: nl.Qs,
                     scrollerRef: z,
                     scrollbarGutter: !1,
                     "data-migration-pending": !0,
                     children: [
-                        !F &&
+                        !O &&
                             (0, i.jsx)(A, {
-                                steps: S.map((e, n) => ({ label: e.label, disabled: n > L && !M })),
-                                stepIndex: L,
+                                steps: S.map((e, n) => ({ label: e.label, disabled: n > k && !M })),
+                                stepIndex: k,
                                 onClick: function (e) {
-                                    e < L ? X() : e > L && H();
+                                    e < k ? X() : e > k && H();
                                 },
                             }),
                         (0, i.jsxs)(o.t, {
@@ -1189,7 +1195,7 @@ function nd(e) {
                                 }),
                                 (0, i.jsx)(o.q, {
                                     id: 2,
-                                    children: (0, i.jsx)(eO, {
+                                    children: (0, i.jsx)(eF, {
                                         guildId: n,
                                         guildEvent: t,
                                         guildEventId: l,
@@ -1202,7 +1208,7 @@ function nd(e) {
                         }),
                     ],
                 }),
-                !F &&
+                !O &&
                     (0, i.jsxs)(d.jl, {
                         className: nl.qr,
                         "data-migration-pending": !0,
@@ -1286,11 +1292,11 @@ function no(e) {
                     let { startDate: i, endDate: r } = t;
                     return l === eS.Ps.EXTERNAL && null == r
                         ? eu.intl.string(eu.t["H16p/w"])
-                        : !n && i.isBefore(O()())
+                        : !n && i.isBefore(F()())
                           ? eu.intl.string(eu.t.AXR5Ss)
                           : null != r && null != i && r.isBefore(i)
                             ? eu.intl.string(eu.t.LpjF4K)
-                            : null != r && r.isBefore(O()())
+                            : null != r && r.isBefore(F()())
                               ? eu.intl.string(eu.t.ViDcm2)
                               : void 0;
                 })(x, f),

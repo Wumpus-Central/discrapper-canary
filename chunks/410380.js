@@ -652,7 +652,10 @@ class td extends a.PureComponent {
                 });
                 if (null == e || 201 !== e.status) return void this.setState({ submitting: !1 });
                 let l = e.body;
-                ((0, eK.ig)(N) && (0, eY.uh)(l.guild_id, l.id), this.setState({ submitting: !1 }), d());
+                ((0, eK.ig)(N) && (0, eY.uh)(l.guild_id, l.id),
+                    this.setState({ submitting: !1 }),
+                    this.props.onChannelCreated?.(N),
+                    d());
             } catch (e) {
                 null != e.body && "object" == typeof e.body
                     ? this.setState({ errors: e.body, submitting: !1 })
