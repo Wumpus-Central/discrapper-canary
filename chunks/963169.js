@@ -12,14 +12,14 @@ n.d(
         },
         OE: function (e) {
             if (!(0, r.TX)()) return;
-            let t = (0, a.a2)();
+            let t = (0, a.ZW)(-1);
             t === a.ug.Noop ||
                 (s.default.track(l.HAw.APP_BACK_FORWARD_NAVIGATED, { nav_direction: -1, nav_trigger: e }),
                 t !== a.ug.Navigated && (0, r.aX)());
         },
         Qb: function (e) {
             if (!(0, r.TX)()) return;
-            let t = (0, a.qu)();
+            let t = (0, a.ZW)(1);
             t === a.ug.Noop ||
                 (s.default.track(l.HAw.APP_BACK_FORWARD_NAVIGATED, { nav_direction: 1, nav_trigger: e }),
                 t !== a.ug.Navigated && (0, r.sY)());

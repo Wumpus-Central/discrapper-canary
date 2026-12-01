@@ -298,8 +298,9 @@ let J = new Q(r.h, {
             M(l));
     },
     CHANNEL_TABS_CLOSE_OTHERS: function (e) {
-        let { tabId: t, mode: n } = e,
-            i = H(t, n);
+        let { tabId: t, mode: n } = e;
+        if (!C) return !1;
+        let i = H(t, n);
         if (0 === i.length) return !1;
         let r = new Set(i.map((e) => e.id));
         (null != I && r.has(I) && (I = t), (h = h.filter((e) => !r.has(e.id))), U(r), i.reverse().forEach(M));

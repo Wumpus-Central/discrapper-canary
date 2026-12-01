@@ -11,8 +11,8 @@ var r = n(477900),
     f = n(253400),
     h = n(300259),
     g = n(442325),
-    m = n(716099),
-    p = n(858760),
+    p = n(716099),
+    m = n(858760),
     x = n(503698),
     A = n.n(x),
     b = n(574381),
@@ -25,8 +25,8 @@ var r = n(477900),
     R = n(183623),
     j = n(983851),
     w = n(264701),
-    v = n(329921),
-    k = n(866665),
+    k = n(329921),
+    v = n(866665),
     D = n(939249),
     S = n(365199),
     P = n(789645),
@@ -52,7 +52,7 @@ var r = n(477900),
     Z = n(543465),
     ee = n(287809),
     et = n(114129);
-(n(897898), n(712960));
+(n(753502), n(712960));
 var en = n(652215),
     er = n(792996),
     el = n(133281);
@@ -88,8 +88,8 @@ let ed = l.memo(function (e) {
             registerTabNode: c,
             onDragStart: d,
             onDragMove: f,
-            onDragEnd: m,
-            onExited: p,
+            onDragEnd: p,
+            onExited: m,
         } = e,
         [x, C] = l.useState(
             () => (eu || ((eu = !0), g.A.getTabs().forEach((e) => eo.add(e.id))), !eo.has(t.id) && !es()),
@@ -134,17 +134,17 @@ let ed = l.memo(function (e) {
         );
     l.useEffect(() => {
         if (!o) return;
-        if (es()) return void p(t.id);
-        let e = setTimeout(() => p(t.id), 150);
+        if (es()) return void m(t.id);
+        let e = setTimeout(() => m(t.id), 150);
         return () => clearTimeout(e);
-    }, [o, p, t.id]);
-    let em = l.useCallback(
+    }, [o, m, t.id]);
+    let ep = l.useCallback(
             (e) => {
                 1 === e.button && (e.preventDefault(), eg("middle_click"));
             },
             [eg],
         ),
-        ep = l.useCallback(
+        em = l.useCallback(
             (e) => {
                 (0, O.L3)(e, async () => {
                     let { default: e } = await n.e(99401).then(n.bind(n, 774448));
@@ -161,8 +161,8 @@ let ed = l.memo(function (e) {
             [d],
         ),
         ey = l.useCallback(() => {
-            (eA(!1), m());
-        }, [m]),
+            (eA(!1), p());
+        }, [p]),
         {
             nodeRef: eC,
             handlePointerDown: eI,
@@ -185,11 +185,9 @@ let ed = l.memo(function (e) {
                         if (null != l && l.pointerId === e.pointerId) {
                             if (!l.dragging) {
                                 if (3 > Math.hypot(e.clientX - l.startX, e.clientY - l.startY)) return;
-                                ((l.dragging = !0),
-                                    s.current?.setPointerCapture(e.pointerId),
-                                    n(t, e.clientX, e.clientY));
+                                ((l.dragging = !0), s.current?.setPointerCapture(e.pointerId), n(t, e.clientX));
                             }
-                            (e.preventDefault(), r(t, e.clientX, e.clientY));
+                            (e.preventDefault(), r(t, e.clientX));
                         }
                     },
                     [n, r, t],
@@ -221,7 +219,7 @@ let ed = l.memo(function (e) {
         {
             mentionCount: ej,
             isLowImportanceMention: ew,
-            showUnreadDot: ev,
+            showUnreadDot: ek,
         } = (0, i.cf)(
             [W.Ay, Z.Ay],
             () => {
@@ -237,7 +235,7 @@ let ed = l.memo(function (e) {
             },
             [t, s],
         ),
-        ek =
+        ev =
             (0, i.bG)(
                 [Q.A, ee.default, J.A],
                 () => {
@@ -251,7 +249,7 @@ let ed = l.memo(function (e) {
                 },
                 [t, s],
             ) && 0 === ej,
-        eD = ev && !ek,
+        eD = ek && !ev,
         eS = (0, i.bG)(
             [K.A],
             () => "channel" === t.kind && K.A.getAllApplicationStreamsForChannel(t.channelId).length > 0,
@@ -280,10 +278,10 @@ let ed = l.memo(function (e) {
     let eL = null != E ? er.intl.formatToPlainString(er.t.gT4jAr, { channelName: en, guildName: E.name }) : en,
         eO = null;
     return (
-        (a || t.pinned || ek || eD) &&
+        (a || t.pinned || ev || eD) &&
             (eO = (0, r.jsxs)(r.Fragment, {
                 children: [
-                    ek &&
+                    ev &&
                         (0, r.jsx)("span", {
                             className: el.RL,
                             "aria-hidden": !0,
@@ -293,16 +291,16 @@ let ed = l.memo(function (e) {
                         (0, r.jsx)("span", {
                             className: el.o2,
                             "aria-hidden": !0,
-                            children: (0, r.jsx)(v.N, { variant: "neutral", size: "sm" }),
+                            children: (0, r.jsx)(k.N, { variant: "neutral", size: "sm" }),
                         }),
                     t.pinned
-                        ? (0, r.jsx)(k.m, {
+                        ? (0, r.jsx)(v.m, {
                               position: "bottom",
                               text: er.intl.string(er.t.dd5Eyn),
                               ariaHidden: !0,
                               children: (0, r.jsx)(D.D, {
                                   className: el.Pu,
-                                  onClick: ep,
+                                  onClick: em,
                                   onPointerDown: (e) => e.stopPropagation(),
                                   "aria-label": er.intl.formatToPlainString(er.t.vhrMct, { channelName: en }),
                                   "aria-haspopup": "menu",
@@ -310,7 +308,7 @@ let ed = l.memo(function (e) {
                               }),
                           })
                         : a &&
-                          (0, r.jsx)(k.m, {
+                          (0, r.jsx)(v.m, {
                               position: "bottom",
                               text: er.intl.string(er.t.In6PEK),
                               keyboardShortcut: h.nK.binds["0"],
@@ -332,7 +330,7 @@ let ed = l.memo(function (e) {
                 [el.MY]: x,
                 [el.nE]: o,
                 [el.y7]: t.pinned,
-                [el.Z5]: !s && (ej > 0 || ev),
+                [el.Z5]: !s && (ej > 0 || ek),
                 [el.zL]: null != eO,
             }),
             onPointerDown: eI,
@@ -340,10 +338,10 @@ let ed = l.memo(function (e) {
             onPointerUp: eN,
             onPointerCancel: eN,
             onClickCapture: eM,
-            onContextMenu: ep,
+            onContextMenu: em,
             onDoubleClick: (e) => e.stopPropagation(),
             children: [
-                (0, r.jsx)(k.m, {
+                (0, r.jsx)(v.m, {
                     position: "bottom",
                     text: eL,
                     delay: 500,
@@ -353,7 +351,7 @@ let ed = l.memo(function (e) {
                         className: el.eg,
                         onPointerDown: ef,
                         onClick: eh,
-                        onAuxClick: em,
+                        onAuxClick: ep,
                         "aria-current": s ? "page" : void 0,
                         children: (0, r.jsxs)("span", {
                             className: el.XH,
@@ -401,11 +399,11 @@ let ed = l.memo(function (e) {
                                         : y.A.colors.BACKGROUND_FEEDBACK_NOTIFICATION.css,
                                 }),
                             }),
-                        u && null != I && I.isGuildVocal() && 0 === ej && !ek && !ev && (0, r.jsx)(ec, { channel: I }),
+                        u && null != I && I.isGuildVocal() && 0 === ej && !ev && !ek && (0, r.jsx)(ec, { channel: I }),
                         null != eP &&
                             0 === ej &&
-                            !ek &&
                             !ev &&
+                            !ek &&
                             (0, r.jsx)(V.A, { callMessageId: eP, className: el.XE }),
                         eO,
                     ],
@@ -417,8 +415,8 @@ let ed = l.memo(function (e) {
 var ef = n(621466),
     eh = n(554146),
     eg = n(195118),
-    em = n(31188),
-    ep = n(916845),
+    ep = n(31188),
+    em = n(916845),
     ex = n(890856),
     eA = n(805251),
     eb = n(534514),
@@ -459,7 +457,7 @@ function eE(e) {
                 (a(eC.i.TAKE_ACTION), i());
             },
             children: [
-                (0, r.jsx)(ep.q, {
+                (0, r.jsx)(em.q, {
                     onClick: (e) => {
                         (e.stopPropagation(), d("user:explicit"));
                     },
@@ -480,7 +478,7 @@ function eE(e) {
                         }),
                     ],
                 }),
-                (0, r.jsx)(em.F, {}),
+                (0, r.jsx)(ep.F, {}),
             ],
         }),
     });
@@ -490,8 +488,8 @@ var eN = n(305866),
     eR = n(95362),
     ej = n(662090),
     ew = n(280157),
-    ev = n(320264),
-    ek = n(319593),
+    ek = n(320264),
+    ev = n(319593),
     eD = n(576705);
 function eS(e) {
     switch (e.type) {
@@ -531,7 +529,7 @@ function eO(e) {
             }),
             [t],
         );
-    return (0, r.jsx)(ev.c3, {
+    return (0, r.jsx)(ek.c3, {
         ...n,
         channel: t,
         unread: l,
@@ -544,12 +542,12 @@ function eO(e) {
 function eG(e) {
     let { channel: t, ...n } = e,
         l = (0, i.bG)([eL.Ay], () => (null != t.guild_id ? eL.Ay.getVoiceStates(t.guild_id)[t.id] : void 0), [t]);
-    return (0, r.jsx)(ev.c3, { ...n, channel: t, voiceStates: l, showGuildIcon: !0 });
+    return (0, r.jsx)(ek.c3, { ...n, channel: t, voiceStates: l, showGuildIcon: !0 });
 }
 function eB(e) {
     let { guild: t, ...n } = e,
         l = (0, i.bG)([eT.default], () => eT.default.hasUnread(t.id), [t]);
-    return (0, r.jsx)(ev.OS, { ...n, guild: t, unread: l, inlineLabel: er.intl.string(er.t["5qyruI"]) });
+    return (0, r.jsx)(ek.OS, { ...n, guild: t, unread: l, inlineLabel: er.intl.string(er.t["5qyruI"]) });
 }
 function ez(e) {
     let { channel: t, ...n } = e,
@@ -564,7 +562,7 @@ function ez(e) {
             },
             [t],
         );
-    return (0, r.jsx)(ev.nG, { ...n, channel: t, mentions: l, status: s });
+    return (0, r.jsx)(ek.nG, { ...n, channel: t, mentions: l, status: s });
 }
 function eU(e) {
     let { user: t, comparator: n, ...l } = e,
@@ -584,7 +582,7 @@ function eU(e) {
             },
             [t],
         );
-    return (0, r.jsx)(ev.KJ, { ...l, user: t, comparator: n, mentions: s, status: a, isMobile: o });
+    return (0, r.jsx)(ek.KJ, { ...l, user: t, comparator: n, mentions: s, status: a, isMobile: o });
 }
 function eF(e) {
     let { result: t, ...n } = e;
@@ -600,7 +598,7 @@ function eF(e) {
         case ej.rD.USER:
             return (0, r.jsx)(eU, { ...n, user: t.record, comparator: t.comparator });
         case ej.rD.IN_APP_NAVIGATION:
-            return (0, r.jsx)(ev.vw, { ...n, navigationRecord: t.record });
+            return (0, r.jsx)(ek.vw, { ...n, navigationRecord: t.record });
         default:
             return null;
     }
@@ -628,8 +626,8 @@ function eX(e) {
         a.current = t.current;
     }, [t]);
     let [o, f] = l.useState(""),
-        [h, m] = l.useState(null),
-        [p, x] = l.useState(!0),
+        [h, p] = l.useState(null),
+        [m, x] = l.useState(!0),
         A = (0, i.bG)([c.A], () => c.A.getProps().results),
         b = (0, i.bG)([g.A], () => g.A.getFrequentlyOpenedChannelIds()),
         y = (0, i.yK)([g.A], () =>
@@ -689,10 +687,10 @@ function eX(e) {
                       }),
             [j, A, R],
         ),
-        v = l.useMemo(() => w.map((e) => e.result), [w]),
-        k = Math.min(h ?? (0, ej.Vv)(ej.vB.DOWN, -1, v), w.length - 1);
+        k = l.useMemo(() => w.map((e) => e.result), [w]),
+        v = Math.min(h ?? (0, ej.Vv)(ej.vB.DOWN, -1, k), w.length - 1);
     function D(e) {
-        (f(e), m(null), (0, u.$P)(e), s.current?.focus());
+        (f(e), p(null), (0, u.$P)(e), s.current?.focus());
     }
     function S(e) {
         let { result: t, section: n, sectionIndex: r } = e;
@@ -714,14 +712,14 @@ function eX(e) {
                 onClear: () => D(""),
                 onKeyDown: (e) => {
                     (x(!0),
-                        (0, ek.W)(e, {
+                        (0, ev.W)(e, {
                             query: o,
-                            results: v,
-                            selectedIndex: k,
+                            results: k,
+                            selectedIndex: v,
                             onSearch: D,
                             onDismiss: u.jD,
-                            onSelectIndex: m,
-                            onPick: () => S(w[k]),
+                            onSelectIndex: p,
+                            onPick: () => S(w[v]),
                         }));
                 },
                 placeholder: er.intl.string(er.t["++zIVN"]),
@@ -732,7 +730,7 @@ function eX(e) {
                     role: "combobox",
                     "aria-controls": n,
                     "aria-expanded": w.length > 0,
-                    "aria-activedescendant": null != w[k] ? `${n}-${k}` : void 0,
+                    "aria-activedescendant": null != w[v] ? `${n}-${v}` : void 0,
                     "aria-autocomplete": "list",
                     spellCheck: !1,
                 },
@@ -751,17 +749,17 @@ function eX(e) {
                           if (l.type === ej.rD.HEADER) return (0, r.jsx)(eK, { children: l.record.text }, i);
                           let s = {
                               id: `${n}-${t}`,
-                              focused: t === k,
+                              focused: t === v,
                               onClick: () => S(e),
                               onMouseEnter: () => {
-                                  p || m(t);
+                                  m || p(t);
                               },
                               onFocus: (e) => {
-                                  p && e.scrollIntoView({ block: "nearest" });
+                                  m && e.scrollIntoView({ block: "nearest" });
                               },
                           };
                           return l.type === ej.rD.LINK
-                              ? (0, r.jsx)(ev.N_, { link: l.record, ...s }, i)
+                              ? (0, r.jsx)(ek.N_, { link: l.record, ...s }, i)
                               : (0, r.jsx)(eF, { result: l, ...s }, i);
                       }),
                   })
@@ -806,14 +804,14 @@ function eZ(e) {
 }
 var e0 = n(266553);
 function e1() {
-    (0, m.k)("new_tab_button");
+    (0, p.k)("new_tab_button");
 }
 function e5() {
     let {
             tabs: e,
             activeTabId: t,
             isAtMaxTabs: n,
-            maxTabs: m,
+            maxTabs: p,
         } = (0, i.cf)([g.A], () => ({
             tabs: g.A.getTabs(),
             activeTabId: g.A.getActiveTabId(),
@@ -822,7 +820,7 @@ function e5() {
         })),
         x = (0, i.bG)([d.Ay], () => d.Ay.getVoiceChannelId()),
         A = (0, i.bG)([c.A], () => c.A.isTabPicker()),
-        b = "popout" === p.Ay.useConfig({ location: "ChannelTabBar" }).newTabExperience,
+        b = "popout" === m.Ay.useConfig({ location: "ChannelTabBar" }).newTabExperience,
         y = l.useRef(null),
         {
             stripRef: C,
@@ -846,8 +844,8 @@ function e5() {
                 d = l.useRef(0),
                 f = l.useRef(0),
                 h = l.useRef(0),
-                m = l.useRef(0),
                 p = l.useRef(0),
+                m = l.useRef(0),
                 x = l.useRef(0),
                 A = l.useRef(0),
                 b = l.useCallback((e, t) => {
@@ -936,45 +934,50 @@ function e5() {
                 let e = N.current;
                 return () => e.forEach((e) => clearTimeout(e));
             }, []);
-            let j = l.useCallback(() => {
-                    ((E.current = !0), M());
+            let j = l.useRef(null),
+                w = l.useCallback(() => {
+                    ((E.current = !1), j.current?.abort(), (j.current = null), M());
+                    let e = new Map();
+                    (i.current.forEach((t) => e.set(t, t.getBoundingClientRect().width)), i.current.forEach(eQ), R(e));
+                }, [M, R]),
+                k = l.useCallback(
+                    (e) => {
+                        let t = r.current;
+                        if (null == t) return;
+                        let n = t.getBoundingClientRect(),
+                            l =
+                                e.clientX >= n.left - 32 &&
+                                e.clientX <= n.right + 32 &&
+                                e.clientY >= n.top - 32 &&
+                                e.clientY <= n.bottom + 32;
+                        l !== I.current && ((I.current = l), l || w());
+                    },
+                    [w],
+                ),
+                v = l.useCallback(() => {
+                    ((E.current = !0),
+                        null == j.current &&
+                            ((j.current = new AbortController()),
+                            window.addEventListener("mousemove", k, { signal: j.current.signal })),
+                        M());
                     let e = new Map();
                     (i.current.forEach((t) => {
                         "" === t.style.flexBasis && e.set(t, t.getBoundingClientRect().width);
                     }),
                         e.forEach((e, t) => eJ(t, e)));
-                }, [M]),
-                w = l.useCallback(() => {
-                    ((E.current = !1), M());
-                    let e = new Map();
-                    (i.current.forEach((t) => e.set(t, t.getBoundingClientRect().width)), i.current.forEach(eQ), R(e));
-                }, [M, R]);
-            l.useEffect(() => {
-                function e(e) {
-                    if (!E.current) return;
-                    let t = r.current;
-                    if (null == t) return;
-                    let n = t.getBoundingClientRect(),
-                        l =
-                            e.clientX >= n.left - 32 &&
-                            e.clientX <= n.right + 32 &&
-                            e.clientY >= n.top - 32 &&
-                            e.clientY <= n.bottom + 32;
-                    l !== I.current && ((I.current = l), l || w());
-                }
-                return (window.addEventListener("mousemove", e), () => window.removeEventListener("mousemove", e));
-            }, [w]);
-            let v = l.useCallback(() => {
+                }, [M, k]);
+            l.useEffect(() => () => j.current?.abort(), []);
+            let D = l.useCallback(() => {
                     let e = r.current,
                         t = null != e && e.matches(":hover");
-                    ((I.current = t), t && j());
-                }, [j]),
-                k = l.useRef(e);
+                    ((I.current = t), t && v());
+                }, [v]),
+                S = l.useRef(e);
             l.useLayoutEffect(() => {
-                k.current = e;
+                S.current = e;
             }, [e]);
-            let D = l.useCallback((e, t) => {
-                    let n = k.current,
+            let P = l.useCallback((e, t) => {
+                    let n = S.current,
                         l = r.current,
                         g = i.current.get(e);
                     if (null == l || null == g) return;
@@ -1007,7 +1010,7 @@ function e5() {
                         R = 1 / 0,
                         j = n.find((t) => t.id === e)?.pinned === !0,
                         w = 1 / 0,
-                        v = -1 / 0;
+                        k = -1 / 0;
                     (C.forEach((t) => {
                         let { id: r, node: l } = t,
                             i = I.get(l);
@@ -1016,7 +1019,7 @@ function e5() {
                         if (
                             ((R = Math.min(R, s)),
                             n.find((e) => e.id === r)?.pinned === j &&
-                                ((w = Math.min(w, s)), (v = Math.max(v, s + i.width))),
+                                ((w = Math.min(w, s)), (k = Math.max(k, s + i.width))),
                             r === e)
                         ) {
                             f.current = i.width;
@@ -1028,23 +1031,23 @@ function e5() {
                         (c.current = M),
                         (d.current = Number.isFinite(R) ? R : 0),
                         (o.current = t));
-                    let D = parseFloat(g.style.left);
-                    u.current = D;
-                    let S = Number.isFinite(w) ? w : D,
-                        P = Number.isFinite(v) ? v : D + f.current;
-                    ((m.current = Math.min(S, D)),
-                        (p.current = Math.max(P - f.current, D)),
+                    let v = parseFloat(g.style.left);
+                    u.current = v;
+                    let D = Number.isFinite(w) ? w : v,
+                        P = Number.isFinite(k) ? k : v + f.current;
+                    ((p.current = Math.min(D, v)),
+                        (m.current = Math.max(P - f.current, v)),
                         (x.current = n.findIndex((t) => t.id === e)),
-                        (A.current = D),
+                        (A.current = v),
                         (a.current = e),
                         (g.style.zIndex = "1"),
                         (g.style.boxShadow = "var(--shadow-high)"));
                 }, []),
-                S = l.useCallback((e, t) => {
+                T = l.useCallback((e, t) => {
                     if (a.current !== e) return;
                     let n = i.current.get(e);
                     if (null == n) return;
-                    let r = Math.min(Math.max(u.current + t - o.current, m.current), p.current);
+                    let r = Math.min(Math.max(u.current + t - o.current, p.current), m.current);
                     n.style.left = `${r}px`;
                     let l = c.current,
                         s = f.current,
@@ -1065,17 +1068,17 @@ function e5() {
                         (x.current = y),
                         (A.current = E));
                 }, []),
-                P = l.useCallback(async () => {
+                _ = l.useCallback(async () => {
                     let e = a.current;
                     if (null == e) return;
                     let r = i.current.get(e),
                         l = null != r ? parseFloat(r.style.left) : 0 / 0,
                         o = A.current,
-                        u = k.current.filter((t) => t.id !== e).map((e) => e.id),
+                        u = S.current.filter((t) => t.id !== e).map((e) => e.id),
                         d = u.slice(x.current),
                         f = u.slice(0, x.current).reverse(),
                         h = !1,
-                        m = function () {
+                        p = function () {
                             let t = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
                             if (h) return;
                             ((h = !0), (n.current = null));
@@ -1083,13 +1086,13 @@ function e5() {
                                 l = r.find((t) => t.id === e),
                                 o = r.filter((t) => t.id !== e),
                                 u = (e) => o.some((t) => t.id === e && t.pinned === l?.pinned),
-                                m = d.find(u),
-                                p = f.find(u),
+                                p = d.find(u),
+                                m = f.find(u),
                                 x =
-                                    null != m
-                                        ? o.findIndex((e) => e.id === m)
-                                        : null != p
-                                          ? o.findIndex((e) => e.id === p) + 1
+                                    null != p
+                                        ? o.findIndex((e) => e.id === p)
+                                        : null != m
+                                          ? o.findIndex((e) => e.id === m) + 1
                                           : o.length,
                                 A = () => (0, et.Aq)(e, x);
                             (t ? (0, eq.flushSync)(A) : A(),
@@ -1099,14 +1102,14 @@ function e5() {
                                 (c.current = []));
                             let b = new Map();
                             (i.current.forEach((e, t) => {
-                                k.current.some((e) => e.id === t) && b.set(t, e.getBoundingClientRect().left);
+                                S.current.some((e) => e.id === t) && b.set(t, e.getBoundingClientRect().left);
                             }),
                                 (y.current = b));
                         };
                     (null == r ||
                         !Number.isFinite(l) ||
                         eW.Ay.useReducedMotion ||
-                        ((n.current = m),
+                        ((n.current = p),
                         await t({
                             from: { progress: 0 },
                             to: { progress: 1 },
@@ -1116,26 +1119,26 @@ function e5() {
                                 h || (r.style.left = `${l + (o - l) * t}px`);
                             },
                         })),
-                        m());
+                        p());
                 }, [t]);
             return {
                 stripRef: r,
                 registerTabNode: b,
                 newTabButtonRef: s,
-                handleDragStart: D,
-                handleDragMove: S,
-                handleDragEnd: P,
-                handleCloseStart: v,
+                handleDragStart: P,
+                handleDragMove: T,
+                handleDragEnd: _,
+                handleCloseStart: D,
             };
         })(e),
-        [w, v] = l.useState(() => new Map()),
-        [k, D] = l.useState(e);
-    if (k !== e) {
-        let t = k.filter((t) => !e.some((e) => e.id === t.id));
+        [w, k] = l.useState(() => new Map()),
+        [v, D] = l.useState(e);
+    if (v !== e) {
+        let t = v.filter((t) => !e.some((e) => e.id === t.id));
         (t.length > 0 &&
-            v((e) => {
+            k((e) => {
                 let n = new Map(e);
-                return (t.forEach((e) => n.set(e.id, { tab: e, index: k.indexOf(e) })), n);
+                return (t.forEach((e) => n.set(e.id, { tab: e, index: v.indexOf(e) })), n);
             }),
             D(e));
     }
@@ -1144,12 +1147,12 @@ function e5() {
         (w.size > S.current && j(), (S.current = w.size));
     }, [w, j]);
     let P = l.useCallback((e) => {
-            v((t) => {
+            k((t) => {
                 let n = new Map(t);
                 return (n.delete(e), n);
             });
         }, []),
-        T = n ? er.intl.formatToPlainString(er.t["I8l3Z+"], { count: m }) : void 0,
+        T = n ? er.intl.formatToPlainString(er.t["I8l3Z+"], { count: p }) : void 0,
         _ = e.length > 1,
         L = [...e];
     return (

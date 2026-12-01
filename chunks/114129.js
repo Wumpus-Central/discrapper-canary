@@ -93,25 +93,7 @@ function O(e, t) {
     return (C(s, { method: t, isNewTab: !0, focused: p.A.getActiveTabId() === s.id, newTabPickerSelection: n }), s);
 }
 var R = (((i = {}).Passthrough = "passthrough"), (i.Noop = "noop"), (i.Navigated = "navigated"), i);
-function L(e) {
-    let t;
-    if (!(0, m.Z6)("navigateActiveTabHistory")) return "passthrough";
-    let n = p.A.getActiveTab();
-    if (null == n || ("channel" === n.kind && E.Ay.getCurrentlySelectedChannelId() !== n.channelId))
-        return "passthrough";
-    let i = n.index + e;
-    if (i < 0 || i >= n.entries.length) return "noop";
-    let a = n.entries[i];
-    if ("route" === a.kind) t = () => (0, o.pX)(a.routePath);
-    else if (null != c.A.getChannel(a.channelId)) t = () => T(a.channelId, a.guildId);
-    else {
-        if (null == a.guildId) return "noop";
-        let { guildId: e, channelId: n } = a;
-        t = () => (0, o.pX)(g.BVt.CHANNEL(e, n));
-    }
-    return (r.h.dispatch({ type: -1 === e ? "CHANNEL_TABS_BACK" : "CHANNEL_TABS_FORWARD" }), t(), "navigated");
-}
-function y(e, t) {
+function L(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
         i = p.A.getTabs().find((t) => t.id === e);
     if (null != i) {
@@ -125,7 +107,7 @@ function y(e, t) {
             S(i, n));
     }
 }
-function D(e, t) {
+function y(e, t) {
     s.Ay.trackWithMetadata(g.HAw.CHANNEL_TAB_PIN_TOGGLED, { ...N(e), source: t, pinned: e.pinned });
 }
 n.d(
@@ -181,7 +163,7 @@ n.d(
             let i = p.A.getActiveTab();
             if (i?.kind === "channel" && i.channelId === e) return !1;
             let r = p.A.getTabs().find((t) => "channel" === t.kind && t.channelId === e);
-            return null != r && (y(r.id, t, { openVoiceChat: !1, transitionExtras: n }), !0);
+            return null != r && (L(r.id, t, { openVoiceChat: !1, transitionExtras: n }), !0);
         },
         Qg: function (e, t) {
             let n = p.A.getOtherTabsToClose(e, t);
@@ -202,7 +184,7 @@ n.d(
             let i = p.A.getTabs().find((t) => t.id === e)?.pinned;
             r.h.dispatch({ type: "CHANNEL_TABS_SET_PINNED", tabId: e, pinned: t });
             let a = p.A.getTabs().find((t) => t.id === e);
-            null != a && i !== a.pinned && D(a, n);
+            null != a && i !== a.pinned && y(a, n);
         },
         TC: function (e) {
             let t = p.A.getTabs();
@@ -210,9 +192,27 @@ n.d(
             let n = t.findIndex((e) => e.id === p.A.getActiveTabId());
             if (-1 === n) return;
             let i = (n + e + t.length) % t.length;
-            y(t[i].id, "keyboard_cycle");
+            L(t[i].id, "keyboard_cycle");
         },
-        ZD: y,
+        ZD: L,
+        ZW: function (e) {
+            let t;
+            if (!(0, m.Z6)("navigateActiveTabHistory")) return "passthrough";
+            let n = p.A.getActiveTab();
+            if (null == n || ("channel" === n.kind && E.Ay.getCurrentlySelectedChannelId() !== n.channelId))
+                return "passthrough";
+            let i = n.index + e;
+            if (i < 0 || i >= n.entries.length) return "noop";
+            let a = n.entries[i];
+            if ("route" === a.kind) t = () => (0, o.pX)(a.routePath);
+            else if (null != c.A.getChannel(a.channelId)) t = () => T(a.channelId, a.guildId);
+            else {
+                if (null == a.guildId) return "noop";
+                let { guildId: e, channelId: n } = a;
+                t = () => (0, o.pX)(g.BVt.CHANNEL(e, n));
+            }
+            return (r.h.dispatch({ type: -1 === e ? "CHANNEL_TABS_BACK" : "CHANNEL_TABS_FORWARD" }), t(), "navigated");
+        },
         _U: function (e, t) {
             let n = p.A.getActiveTabId(),
                 i = p.A.getTabs();
@@ -223,10 +223,7 @@ n.d(
                 i.some((e) => e.id === a.id) ||
                 C(a, { method: "page_navigation", isNewTab: !0, focused: !0 });
         },
-        a2: function () {
-            return L(-1);
-        },
-        bi: D,
+        bi: y,
         f5: function (e, t) {
             let n = p.A.getTabs().find((t) => t.id === e);
             if (null == n) return;
@@ -259,9 +256,6 @@ n.d(
         },
         oZ: function (e) {
             (0, m.Z6)("showCallViewOnJoin") && c.A.getChannel(e)?.isGuildVocal() === !0 && a.A.updateChatOpen(e, !1);
-        },
-        qu: function () {
-            return L(1);
         },
         ug: R,
     },

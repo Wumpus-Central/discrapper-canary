@@ -11,7 +11,7 @@ t.d(
             let o = 0 === e.button && ((0, a.cX)() ? e.metaKey : e.ctrlKey);
             return (
                 (1 === e.button || !!o) &&
-                !!(0, r.Z6)("maybeOpenChannelTabFromAuxClick") &&
+                !!(0, r.Z6)("maybeOpenChannelTabFromClick") &&
                 (e.preventDefault(),
                 e.stopPropagation(),
                 !(0, s.H)() || ((0, i.Bd)(n.id, t ?? (0, l.j)(n), o ? "modifier_click" : "middle_click"), !0))

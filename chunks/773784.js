@@ -298,8 +298,8 @@ let e8 = [
     e7("open-zero-stats", e6.default.BYW9oX, e1.ZERO_STATS),
 ];
 e7("open-unavailable", e6.default["58TARv"], e1.UNAVAILABLE);
-let e9 = ["reset"];
-var e4 = n(547507),
+let e4 = ["reset"];
+var e9 = n(547507),
     te = n(641214);
 function tt() {
     return (0, i.jsx)(eF.y, { type: eF.t.SPINNING_CIRCLE_SIMPLE, className: te.u1, itemClassName: te.$N });
@@ -312,7 +312,7 @@ function tn(e) {
                 case "off":
                     return [];
                 case "reset_only":
-                    return e8.filter((e) => e9.includes(e.id));
+                    return e8.filter((e) => e4.includes(e.id));
                 case "all":
                     return e8;
             }
@@ -320,8 +320,8 @@ function tn(e) {
         r = (0, c.bG)([eX.A], () => eX.A.isFetching);
     return (0, i.jsx)(eQ, {
         icon: r ? tt : eB.ExperimentalCheckpointIcon,
-        label: eK.intl.string(e4.default["8hclXY"]),
-        sublabel: (0, i.jsx)("span", { className: te.$B, children: eK.intl.string(e4.default.BFc4lY) }),
+        label: eK.intl.string(e9.default["8hclXY"]),
+        sublabel: (0, i.jsx)("span", { className: te.$B, children: eK.intl.string(e9.default.BFc4lY) }),
         onClick: async function () {
             (await (0, eZ.D)("user_profile_account_popout"), t());
         },
@@ -690,7 +690,7 @@ var tz = n(971217),
     t6 = n(270060),
     t7 = n(105909),
     t8 = n(682901);
-function t9() {
+function t4() {
     let e = (0, t7.Xb)(),
         t = (0, t6.h)();
     if (null == e || !t) return null;
@@ -704,7 +704,7 @@ function t9() {
     }
     return null;
 }
-let t4 = {
+let t9 = {
         [t8.Ac.PREMIUM_TENURE_1_MONTH]: { dark: " #D76C1F, #F79C53", light: " #8E2A0B, #D4681C" },
         [t8.Ac.PREMIUM_TENURE_3_MONTH]: { dark: " #8F9E9E, #C0CBD1", light: " #53555F, #697979" },
         [t8.Ac.PREMIUM_TENURE_6_MONTH]: { dark: " #ED8200, #FFCE46", light: " #744400, #CC7000" },
@@ -754,10 +754,10 @@ function ni() {
     let e = (0, c.bG)([t0.Ay], () => t0.Ay.useReducedMotion),
         t = (0, t1.A)((e) => e.shouldRenderTenureLevelUp),
         n = (function () {
-            let e = t9(),
+            let e = t4(),
                 t = (0, t2.M)((0, t3.Ay)());
             if (null == e) return null;
-            let n = t4[e],
+            let n = t9[e],
                 i = ne[e],
                 l = {
                     currentBadge: (0, t5.e0)(e),
@@ -767,7 +767,7 @@ function ni() {
                 r = t8.sp.indexOf(e);
             if (r > 0) {
                 let e = t8.sp[r - 1],
-                    n = t4[e];
+                    n = t9[e];
                 ((l.prevBadge = (0, t5.e0)(e)), (l.prevBadgeTextGradient = t ? n?.dark : n?.light));
             }
             return l;
@@ -1048,8 +1048,8 @@ var nF = n(290863),
     n6 = n(429913),
     n7 = n(334074),
     n8 = n(633075),
-    n9 = n(667049),
-    n4 = n(46653),
+    n4 = n(667049),
+    n9 = n(46653),
     ie = n(90165),
     it = n(403362),
     ii = n(49999),
@@ -1057,15 +1057,15 @@ var nF = n(290863),
 function ir(e) {
     let { targetElementRef: t, onClose: r } = e,
         [a, s] = l.useState(!1),
-        o = (0, c.bG)([n4.default], () => n4.default.getId()),
+        o = (0, c.bG)([n9.default], () => n9.default.getId()),
         { eligibleApplications: u, markAsDismissed: m } = (function () {
             let e = (0, c.yK)([n3.A], () => n3.A.getFeaturedApplicationIds());
             ((0, n5.A)(e),
                 l.useEffect(() => {
                     (0, n2.X)();
                 }, []));
-            let t = (0, c.bG)([n4.default], () => n4.default.getId()),
-                n = (0, n9.A)(t),
+            let t = (0, c.bG)([n9.default], () => n9.default.getId()),
+                n = (0, n4.A)(t),
                 i = l.useMemo(() => n.filter((e) => e instanceof n8.R), [n]),
                 r = (0, n6.A)(e),
                 a = l.useMemo(() => r.filter(it.Vq), [r]),
@@ -2208,12 +2208,12 @@ function iY(e) {
         alignmentStrategy: "edge",
         align: "left",
         caretConfig: { align: "start" },
-        title: eK.intl.string(e4.default.gY1STb),
-        body: eK.intl.string(e4.default["Vlu+rH"]),
+        title: eK.intl.string(e9.default.gY1STb),
+        body: eK.intl.string(e9.default["Vlu+rH"]),
         onRequestClose: () => n(ii.i.USER_DISMISS),
         actions: [
             {
-                text: eK.intl.string(e4.default.e3fPDg),
+                text: eK.intl.string(e9.default.e3fPDg),
                 onClick: async () => {
                     (await (0, eZ.D)("relaunch_coachmark")) && n(ii.i.TAKE_ACTION);
                 },
@@ -2309,8 +2309,8 @@ function i5(e) {
 var i6 = n(45780),
     i7 = n(696451),
     i8 = n(71393),
-    i9 = n(685073),
-    i4 = n(73153);
+    i4 = n(685073),
+    i9 = n(73153);
 let le = { lastSeenInfos: {} },
     lt = le;
 class ln extends c.Ay.PersistedStore {
@@ -2326,7 +2326,7 @@ class ln extends c.Ay.PersistedStore {
         return lt.lastSeenInfos[e] ?? null;
     }
 }
-let li = new ln(i4.h, {
+let li = new ln(i9.h, {
     GUILD_TAG_CHANGED_COACHMARK_SEEN: function (e) {
         let { guildId: t, lastSeenInfo: n } = e;
         lt.lastSeenInfos[t] = n;
@@ -2341,7 +2341,7 @@ function la(e) {
     let t = (0, c.bG)([i8.A], () => i8.A.getGuild(e.guildId));
     function n(n) {
         (t?.profile?.tag != null &&
-            i4.h.dispatch({
+            i9.h.dispatch({
                 type: "GUILD_TAG_CHANGED_COACHMARK_SEEN",
                 guildId: t.id,
                 lastSeenInfo: { tag: t.profile.tag },
@@ -2349,7 +2349,7 @@ function la(e) {
             e.onDismiss?.(n));
     }
     let { isAdopting: l, onAdoptTag: r, onEditProfile: a } = (0, ll.A)(t?.id ?? null, () => n(ii.i.TAKE_ACTION));
-    if (null == t || !(0, i9.q0)(t))
+    if (null == t || !(0, i4.q0)(t))
         return (lr.error("GuildTagChangedCoachmark rendered without guildId for a guild with tags."), e.children);
     let s = [
         { text: eK.intl.string(eK.t.jwEaiX), loading: l, onClick: r, variant: "primary" },
@@ -2382,7 +2382,7 @@ function ls(e) {
         e.onDismiss?.(t);
     }
     let { isAdopting: l, onAdoptTag: r, onEditProfile: a } = (0, ll.A)(t?.id ?? null, () => n(ii.i.TAKE_ACTION));
-    if (null == t || !(0, i9.q0)(t))
+    if (null == t || !(0, i4.q0)(t))
         return (lr.error("GuildTagAvailableCoachmark rendered without guildId for a guild with tags."), e.children);
     let s = [
         { text: eK.intl.string(eK.t.jwEaiX), loading: l, onClick: r, variant: "primary" },
@@ -2414,7 +2414,7 @@ var lo = n(843010),
     lc = n(208223);
 function ld(e) {
     let { groupName: t, targetElementRef: n } = e,
-        l = t9(),
+        l = t4(),
         r = (0, c.bG)([t0.Ay], () => t0.Ay.useReducedMotion),
         a = (0, t1.A)((e) => e.isOpen),
         s = (0, lo.G)(),
@@ -2511,7 +2511,7 @@ function lh(e) {
                     () => {
                         if (null === e) return !1;
                         let t = i8.A.getGuild(e);
-                        if (void 0 === t || !(0, i9.Rg)(t) || null == t.profile || null === t.profile.tag) return !1;
+                        if (void 0 === t || !(0, i4.Rg)(t) || null == t.profile || null === t.profile.tag) return !1;
                         let n = eP.default.getCurrentUser();
                         if (
                             void 0 === n ||
@@ -2740,7 +2740,7 @@ class lO extends c.Ay.Store {
         return lR[e] ?? !1;
     }
 }
-let lM = new lO(i4.h, {
+let lM = new lO(i9.h, {
     CALL_FEEDBACK_TUTORIAL_SHOW: function (e) {
         let { tutorialKey: t } = e;
         lR[t] = !0;
@@ -3083,7 +3083,7 @@ function l8(e) {
         }, [a]),
         g = ef.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, l7.A)("1796154093729", !0);
+        let e = (0, l7.A)("1796154266456", !0);
         t =
             null != e
                 ? eK.intl.formatToPlainString(eK.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
@@ -3130,8 +3130,8 @@ function l8(e) {
         })
     );
 }
-var l9 = n(358285);
-let l4 = iB.Ay.getEnableHardwareAcceleration() ? f.Js : f.eu,
+var l4 = n(358285);
+let l9 = iB.Ay.getEnableHardwareAcceleration() ? f.Js : f.eu,
     re = 2.5 * tv.A.Millis.SECOND,
     rt = 2 * tv.A.Millis.MINUTE,
     rn = 5 * tv.A.Millis.SECOND;
@@ -3211,7 +3211,7 @@ function ri(e) {
                           openedAt: t,
                           onClose: n,
                           setPopoutRef: l,
-                          className: a()(l9.dI, { [l9.UU]: O }),
+                          className: a()(l4.dI, { [l4.UU]: O }),
                       });
                   },
                   position: "top",
@@ -3234,7 +3234,7 @@ function ri(e) {
                           onClick: (t) => {
                               (e.onClick?.(t), d?.(t));
                           },
-                          className: a()(l9.Q9, { [l9.ZQ]: null != A }),
+                          className: a()(l4.Q9, { [l4.ZQ]: null != A }),
                           children: [
                               (0, i.jsx)(g.D, {
                                   ...m,
@@ -3243,20 +3243,20 @@ function ri(e) {
                                   },
                                   "aria-label": eK.intl.string(eK.t["5fWB8U"]),
                                   focusProps: { ringTarget: _ },
-                                  className: l9.$n,
+                                  className: l4.$n,
                                   "data-jump-section": C,
                               }),
-                              (0, i.jsx)(l4, {
+                              (0, i.jsx)(l9, {
                                   size: p._3.SIZE_32,
                                   src: u.getAvatarURL(void 0, 28, !1),
                                   avatarDecoration: b,
                                   status: o ? er.clD.STREAMING : c,
                                   voiceStatus: (0, p.n$)(n, r),
                                   voiceDb: s,
-                                  className: l9.my,
+                                  className: l4.my,
                                   "aria-hidden": !0,
                               }),
-                              (0, i.jsx)("div", { className: l9.oM, children: f(T) }),
+                              (0, i.jsx)("div", { className: l4.oM, children: f(T) }),
                           ],
                       });
                   },
@@ -4261,7 +4261,7 @@ class rl extends l.PureComponent {
                         activities: t,
                         applicationStream: n,
                         voiceChannel: s,
-                        textClassName: l9.XD,
+                        textClassName: l4.XD,
                         hideTooltip: !0,
                     }),
                 ],
@@ -4276,7 +4276,7 @@ class rl extends l.PureComponent {
                   forceHover: e,
                   children: [
                       (0, i.jsx)(A.A, { children: n_.Ay.humanizeStatus(r) }),
-                      (0, i.jsx)(eo.A, { activity: o, emojiClassName: l9.Zg, className: l9.WO }),
+                      (0, i.jsx)(eo.A, { activity: o, emojiClassName: l4.Zg, className: l4.WO }),
                   ],
               })
             : null != r && r !== er.clD.UNKNOWN && l.hasUniqueUsername()
@@ -4294,9 +4294,9 @@ class rl extends l.PureComponent {
             : (0, i.jsxs)(i.Fragment, {
                   children: [
                       (0, i.jsx)("div", {
-                          className: l9.eW,
+                          className: l4.eW,
                           children: (0, i.jsx)(iH.A, {
-                              className: a()({ [l9.e8]: null != e }),
+                              className: a()({ [l4.e8]: null != e }),
                               children: (0, i.jsx)(ed.A, {
                                   userName: n,
                                   displayNameStyles: e,
@@ -4307,7 +4307,7 @@ class rl extends l.PureComponent {
                           }),
                       }),
                       (0, i.jsx)("div", {
-                          className: l9.XP,
+                          className: l4.XP,
                           children: (0, i.jsx)(iV.A, { children: this.renderStatus() }),
                       }),
                   ],
@@ -4347,7 +4347,7 @@ class rl extends l.PureComponent {
                   children: (e) =>
                       (0, i.jsxs)("div", {
                           ref: this.containerRef,
-                          className: a()(l9.kL, { [l9.UG]: null != n, [l9.bc]: !l, [l9.G5]: r }),
+                          className: a()(l4.kL, { [l4.UG]: null != n, [l4.bc]: !l, [l4.G5]: r }),
                           onMouseEnter: this.handleMouseEnter,
                           onMouseLeave: this.handleMouseLeave,
                           children: [
@@ -4406,12 +4406,12 @@ function rr(e) {
             onClick: A,
             onContextMenu: E,
             dismissibleContents: [...C.settings, ...e],
-            iconForeground: null != x ? l9.t4 : void 0,
+            iconForeground: null != x ? l4.t4 : void 0,
             nameplate: x,
         });
     }
     return (0, i.jsxs)("div", {
-        className: l9.Uo,
+        className: l4.Uo,
         style: S,
         children: [
             (0, i.jsx)(lU, {
@@ -4424,7 +4424,7 @@ function rr(e) {
                 onMouseLeave: m,
                 onClick: p,
                 onContextMenu: h,
-                iconForeground: null != x ? l9.t4 : void 0,
+                iconForeground: null != x ? l4.t4 : void 0,
                 nameplate: x,
                 shouldShowSpeakingWhileMutedTooltip: u,
                 shouldShowInputDeviceChangedTooltip: !u && "input" === b,
@@ -4437,7 +4437,7 @@ function rr(e) {
                 onClick: f,
                 onContextMenu: g,
                 awaitingRemote: r,
-                iconForeground: null != x ? l9.t4 : void 0,
+                iconForeground: null != x ? l4.t4 : void 0,
                 nameplate: x,
                 shouldShowOutputDeviceChangedTooltip: "output" === b,
                 dismissTooltips: y,
@@ -4473,7 +4473,7 @@ function ra(e) {
 }
 function rs() {
     let e = (0, c.bG)([eP.default], () => eP.default.getCurrentUser()),
-        t = (0, c.bG)([n4.default], () => n4.default.getId()),
+        t = (0, c.bG)([n9.default], () => n9.default.getId()),
         {
             activities: n,
             streaming: r,
