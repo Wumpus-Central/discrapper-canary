@@ -1,4 +1,4 @@
-n.d(t, { yx: () => p, yv: () => m });
+n.d(t, { yx: () => m, yv: () => g });
 var i = n(435558),
     r = n.n(i),
     a = n(5180),
@@ -27,17 +27,23 @@ let E = r().throttle(function () {
 }, 50);
 var A = n(114129),
     f = n(442325),
-    h = n(858760);
-function I(e, t) {
-    return !!e.includes("tab") && !!(0, h.Z6)("serverNav") && !(f.A.getTabs().length <= 1) && ((0, A.TC)(t), !0);
+    h = n(858760),
+    I = n(487688);
+function p(e, t) {
+    return (
+        !!e.includes("tab") &&
+        !!(0, h.Z6)("serverNav") &&
+        !(f.A.getTabs().length <= 1) &&
+        ((0, I.w)() || (0, A.TC)(t), !0)
+    );
 }
-let p = {
+let m = {
         binds: ["mod+alt+down", "mod+shift+]", "ctrl+tab"],
         comboKeysBindGlobal: !0,
-        action: (e, t) => (e.preventDefault(), e.stopPropagation(), I(t, 1) || E(), !1),
+        action: (e, t) => (e.preventDefault(), e.stopPropagation(), p(t, 1) || E(), !1),
     },
-    m = {
+    g = {
         binds: ["mod+alt+up", "mod+shift+[", "ctrl+shift+tab"],
         comboKeysBindGlobal: !0,
-        action: (e, t) => (e.preventDefault(), e.stopPropagation(), I(t, -1) || E(-1), !1),
+        action: (e, t) => (e.preventDefault(), e.stopPropagation(), p(t, -1) || E(-1), !1),
     };
