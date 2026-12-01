@@ -1,0 +1,3 @@
+p.exports = JSON.parse(
+    '{"x0akIq":["\u041D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u0434\u043F\u0438\u0441\u043E\u043A Nitro"]}',
+);
