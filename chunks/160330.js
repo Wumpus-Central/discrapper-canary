@@ -101,7 +101,7 @@ n.d(
                 channelId: O ?? void 0,
                 timeline: n,
                 decision: m,
-                gameSessionId: g,
+                clipsSessionId: g,
                 remoteClipId: m?.signal?.type === I.Gy.DISTRIBUTED ? m.signal.remoteTriggerClipId : void 0,
                 length: 0,
                 thumbnail: "",

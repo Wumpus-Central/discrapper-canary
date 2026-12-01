@@ -191,6 +191,7 @@ async function W(e) {
                           isTemporary: e.boolean(),
                           isCandidate: e.boolean(),
                           remoteClipId: e.string(),
+                          clipsSessionId: e.string(),
                           gameSessionId: e.string(),
                           decision: e
                               .object()
@@ -313,6 +314,7 @@ async function W(e) {
                                   otherwise: e.forbidden(),
                               }),
                       })
+                      .unknown()
                       .required());
         })(t);
     try {
@@ -463,7 +465,7 @@ async function ef(e) {
                     timeline: a,
                     decision: l,
                     isCandidate: o,
-                    gameSessionId: d,
+                    clipsSessionId: d,
                     decisionSignals: c,
                 } = e,
                 u = y.Ay.getSettings(),
@@ -577,7 +579,7 @@ async function ef(e) {
             timeline: i,
             decision: A,
             isCandidate: N,
-            gameSessionId: C?.id,
+            clipsSessionId: C?.id,
             decisionSignals: R,
         });
         if (N && null != C && !C.isActive) {

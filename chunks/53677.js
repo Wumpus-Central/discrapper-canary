@@ -29,7 +29,7 @@ function h(e) {
     return {
         clip_type: f(e),
         num_clip_participants: e.users.length,
-        clip_session_id: e.gameSessionId,
+        clip_session_id: e.clipsSessionId,
         is_candidate: e.isCandidate,
     };
 }
