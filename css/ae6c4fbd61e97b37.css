@@ -47,9 +47,8 @@
 .row_doBhuY {
     border-bottom: 1px solid var(--border-subtle);
     display: grid;
-    gap: 8px;
-    grid-column: 1/span 3;
-    grid-template-columns: 60px minmax(0, 1fr) min(200px, 40%) 24px;
+    grid-column: 1/-1;
+    grid-template-columns: subgrid;
     min-height: 60px;
     padding: 4px 0;
     position: relative
@@ -115,15 +114,16 @@
 }
 
 .soundTable_doBhuY {
+    -moz-column-gap: 8px;
+    column-gap: 8px;
     display: grid;
-    grid-template-columns: 60px minmax(0, 1fr) min(200px, 40%) 24px
+    grid-template-columns: 60px minmax(0, 1fr) min(200px, 40%) 68px
 }
 
 .tableHeaders_doBhuY {
     display: grid;
-    gap: 8px;
-    grid-column: 1/span 3;
-    grid-template-columns: 60px minmax(0, 1fr) min(200px, 40%) 24px
+    grid-column: 1/-1;
+    grid-template-columns: subgrid
 }
 
 .tableHeader_doBhuY {
@@ -132,52 +132,21 @@
 }
 
 .soundEditContainer_doBhuY {
+    align-items: center;
     display: flex;
-    flex-direction: column;
+    gap: var(--space-4);
+    grid-column: -2;
     opacity: 0;
     transition: opacity .2s ease
-}
-
-.soundEdit_doBhuY {
-    background-color: var(--background-base-low);
-    border-radius: 50%;
-    box-shadow: var(--elevation-low), var(--elevation-stroke);
-    display: flex;
-    justify-content: center;
-    padding: 4px;
-    transition: color .2s ease
-}
-
-.soundEdit_doBhuY:not(:last-child) {
-    margin-bottom: 4px
-}
-
-.soundUpdate_doBhuY {
-    cursor: pointer;
-    color: var(--interactive-text-default)
-}
-
-.soundUpdate_doBhuY:focus,
-.soundUpdate_doBhuY:hover {
-    color: var(--interactive-text-active)
-}
-
-.soundRemove_doBhuY {
-    cursor: pointer;
-    color: var(--icon-feedback-critical)
-}
-
-.soundEditIcon_doBhuY,
-.soundPreviewIcon_doBhuY {
-    height: 16px;
-    width: 16px
 }
 
 .soundPreviewIcon_doBhuY {
     flex-shrink: 0;
+    height: 16px;
     margin-inline-start: 8px;
     opacity: 0;
-    transition: opacity .2s ease
+    transition: opacity .2s ease;
+    width: 16px
 }
 
 .emoji_doBhuY {
@@ -195,17 +164,6 @@
     display: flex;
     gap: 4px;
     justify-content: flex-start
-}
-
-.enable-forced-colors .soundEdit_doBhuY {
-    background-color: ButtonFace;
-    border: 1px solid ButtonFace;
-    color: ButtonText
-}
-
-.enable-forced-colors .soundEdit_doBhuY:focus,
-.enable-forced-colors .soundEdit_doBhuY:hover {
-    border-color: ButtonText
 }
 
 .browserUnsupportedDialog_doBhuY {
@@ -472,4 +430,4 @@
     color: var(--white)
 }
 
-/*# sourceMappingURL=72cf25ecc4d40b52.css.map*/
+/*# sourceMappingURL=ae6c4fbd61e97b37.css.map*/

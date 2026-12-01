@@ -4688,18 +4688,6 @@
     }
   },
   {
-    "kind": "user",
-    "name": "2026-10-fix-soundboard-muting-iconography",
-    "defaultConfig": false,
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": true
-    }
-  },
-  {
     "name": "2026-10-fractional-nitro-pricing",
     "kind": "user",
     "defaultConfig": null,

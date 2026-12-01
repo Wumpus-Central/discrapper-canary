@@ -1,68 +1,66 @@
-e.d(t, { default: () => D });
-var l = e(477900),
-    i = e(582128),
-    r = e(165862),
-    u = e(477782),
-    a = e(442433),
-    s = e(793574),
-    o = e(688810),
-    c = e(964355),
-    d = e(824744),
-    b = e(796774),
-    p = e(458976),
-    h = e(340368),
-    A = e(792996),
-    x = e(855986),
-    f = e(727419),
-    g = e(931991),
-    j = e(71393),
-    m = e(652215);
-function w(n) {
-    let { guildId: t, onSelect: e, onPickerClose: s, onInteraction: w } = n,
-        D = (function (n, t) {
-            let e = (0, x.bG)([j.A], () => (null != n ? j.A.getGuild(n) : null)),
-                { canCreateExpressions: i, canManageAllExpressions: r } = (0, g.nr)(e);
+l.d(t, { default: () => v });
+var e = l(477900);
+l(582128);
+var i = l(165862),
+    a = l(477782),
+    r = l(442433),
+    u = l(793574),
+    s = l(688810),
+    o = l(964355),
+    c = l(824744),
+    d = l(796774),
+    p = l(458976),
+    b = l(792996),
+    h = l(855986),
+    x = l(727419),
+    A = l(931991),
+    f = l(71393),
+    g = l(652215);
+function j(n) {
+    let { guildId: t, onSelect: l, onPickerClose: u, onInteraction: j } = n,
+        v = (function (n, t) {
+            let l = (0, h.bG)([f.A], () => (null != n ? f.A.getGuild(n) : null)),
+                { canCreateExpressions: i, canManageAllExpressions: r } = (0, A.nr)(l);
             return null != n && i && r
-                ? (0, l.jsx)(u.Dr, {
-                      id: A.intl.string(A.t["154/bL"]),
-                      label: A.intl.string(A.t["154/bL"]),
+                ? (0, e.jsx)(a.Dr, {
+                      id: b.intl.string(b.t["154/bL"]),
+                      label: b.intl.string(b.t["154/bL"]),
                       action: function () {
-                          null != n && (f.A.open(n, m.BEX.SOUNDBOARD), t?.());
+                          null != n && (x.A.open(n, g.BEX.SOUNDBOARD), t?.());
                       },
                   })
                 : null;
-        })(t, s),
-        O = (function () {
+        })(t, u),
+        w = (function () {
             let n = (0, p.wH)(),
-                { analyticsLocations: t } = (0, o.Ay)(),
-                e = (0, h._)("useEditVolumeItem"),
-                r = i.useMemo(() => (e ? A.intl.string(A.t.wQKOBb) : A.intl.string(A.t.kbFsAD)), [e]);
-            return (0, l.jsx)(u.aK, {
+                { analyticsLocations: t } = (0, s.Ay)(),
+                l = b.intl.string(b.t.wQKOBb);
+            return (0, e.jsx)(a.aK, {
                 id: "user-volume",
                 "aria-haspopup": !0,
-                label: r,
-                control: (e, i) =>
-                    (0, l.jsx)(c.i, {
-                        ...e,
-                        ref: i,
-                        value: (0, d.M)(n),
+                label: l,
+                control: (i, a) =>
+                    (0, e.jsx)(o.i, {
+                        ...i,
+                        ref: a,
+                        value: (0, c.M)(n),
                         maxValue: 100,
-                        onChange: (n) => (0, b.iy)((0, d.w)(n), t),
-                        "aria-label": r,
+                        onChange: (n) => (0, d.iy)((0, c.w)(n), t),
+                        "aria-label": l,
                     }),
             });
         })();
-    return (0, l.jsx)(r.W, {
+    return (0, e.jsx)(i.W, {
         "data-menu-migrated-auto": !0,
         navId: "user-context",
-        onClose: a.Z_,
-        "aria-label": A.intl.string(A.t.liqwPJ),
-        onSelect: e,
-        onInteraction: w,
-        children: (0, l.jsxs)(u.rX, { children: [O, D] }),
+        onClose: r.Z_,
+        "aria-label": b.intl.string(b.t.liqwPJ),
+        onSelect: l,
+        onInteraction: j,
+        children: (0, e.jsxs)(a.rX, { children: [w, v] }),
     });
 }
-function D(n) {
-    let { analyticsLocations: t } = (0, o.Ay)(n.sourceAnalyticsLocations, s.A.SOUNDBOARD_CONTEXT_MENU);
-    return (0, l.jsx)(o.f5, { value: t, children: (0, l.jsx)(w, { ...n }) });
+function v(n) {
+    let { analyticsLocations: t } = (0, s.Ay)(n.sourceAnalyticsLocations, u.A.SOUNDBOARD_CONTEXT_MENU);
+    return (0, e.jsx)(s.f5, { value: t, children: (0, e.jsx)(j, { ...n }) });
 }

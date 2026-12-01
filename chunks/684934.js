@@ -1,4 +1,4 @@
-e.exports = {
+r.exports = {
     nM: "row_doBhuY",
     vO: "soundEditContainer_doBhuY",
     Ns: "soundPreviewIcon_doBhuY",
@@ -14,9 +14,6 @@ e.exports = {
     uE: "soundTable_doBhuY",
     ZF: "tableHeaders_doBhuY",
     qd: "tableHeader_doBhuY",
-    Bw: "soundUpdate_doBhuY soundEdit_doBhuY",
-    QR: "soundRemove_doBhuY soundEdit_doBhuY",
-    J4: "soundEditIcon_doBhuY",
     Zg: "emoji_doBhuY",
     Cp: "uploaderAvatar_doBhuY",
     xp: "uploader_doBhuY",

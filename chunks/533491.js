@@ -1,217 +1,208 @@
-t.d(n, { PI: () => Z, dT: () => X, Ay: () => et });
-var l = t(477900),
-    s = t(582128),
-    a = t(503698),
-    i = t.n(a),
-    r = t(837381),
-    o = t(855986),
-    u = t(451988),
-    c = t(646514),
-    d = t(866665),
-    m = t(939249),
-    x = t(342073),
-    h = t(983851),
-    p = t(27232),
-    j = t(505930),
-    g = t(782134),
-    f = t(194261),
-    v = t(307301),
-    N = t(834730),
-    I = t(890856),
-    b = t(565645),
-    E = t(775602),
-    A = t(688810),
-    C = t(21161),
-    T = t(850992),
-    y = t(456086),
-    _ = t(435558),
-    S = t(115560),
-    O = t(716365),
-    R = t(407781),
-    M = t(287809),
-    k = t(194486),
-    G = t(178226);
-function P(e) {
-    let { sound: n, containerDimensions: t, ref: a } = e,
-        i = (0, o.bG)([M.default], () => M.default.getCurrentUser()),
-        r = (0, o.bG)([E.Ay], () => E.Ay.useReducedMotion),
+n.d(t, { PI: () => Y, dT: () => q, Ay: () => ee });
+var l = n(477900),
+    s = n(582128),
+    a = n(503698),
+    i = n.n(a),
+    r = n(837381),
+    o = n(855986),
+    u = n(451988),
+    c = n(646514),
+    d = n(866665),
+    m = n(939249),
+    x = n(342073),
+    h = n(27232),
+    p = n(505930),
+    j = n(782134),
+    g = n(194261),
+    v = n(307301),
+    f = n(834730),
+    N = n(890856),
+    I = n(565645),
+    b = n(775602),
+    E = n(688810),
+    A = n(21161),
+    C = n(850992),
+    T = n(456086),
+    y = n(435558),
+    _ = n(115560),
+    S = n(716365),
+    O = n(407781),
+    R = n(287809),
+    M = n(194486),
+    G = n(178226);
+function k(e) {
+    let { sound: t, containerDimensions: n, ref: a } = e,
+        i = (0, o.bG)([R.default], () => R.default.getCurrentUser()),
+        r = (0, o.bG)([b.Ay], () => b.Ay.useReducedMotion),
         [u, c] = s.useState([]),
         d = u.length < 50,
-        m = n?.emojiId != null || n?.emojiName != null,
+        m = t?.emojiId != null || t?.emojiName != null,
         x = s.useCallback(() => {
             if (!r && d && m && null != i) {
-                let e = (0, O.Br)({ id: n.emojiId, name: n.emojiName ?? "", animated: !1 }),
-                    t = null != n.emojiId,
-                    l = k.B.PREMIUM,
-                    s = (0, _.random)(O.Bf[l].length, !1),
-                    a = { id: (0, S.A)(), animationId: s, animationType: l, shouldResize: t, url: e, userId: i.id };
+                let e = (0, S.Br)({ id: t.emojiId, name: t.emojiName ?? "", animated: !1 }),
+                    n = null != t.emojiId,
+                    l = M.B.PREMIUM,
+                    s = (0, y.random)(S.Bf[l].length, !1),
+                    a = { id: (0, _.A)(), animationId: s, animationType: l, shouldResize: n, url: e, userId: i.id };
                 c((e) => [...e, a]);
             }
-        }, [r, d, m, i, n]);
+        }, [r, d, m, i, t]);
     s.useImperativeHandle(a, () => ({ addAnimation: x }));
     let h = s.useCallback((e) => {
-        c((n) => {
-            let t = [...n],
-                l = t.findIndex((n) => n.id === e);
-            return (t.splice(l, 1), t);
+        c((t) => {
+            let n = [...t],
+                l = n.findIndex((t) => t.id === e);
+            return (n.splice(l, 1), n);
         });
     }, []);
     return r || !m
         ? null
         : (0, l.jsx)("div", {
               className: G.z,
-              style: { width: t.width, height: t.height },
-              children: u.map((e) => (0, l.jsx)(R.A, { containerDimensions: t, effect: e, onComplete: h }, e.id)),
+              style: { width: n.width, height: n.height },
+              children: u.map((e) => (0, l.jsx)(O.A, { containerDimensions: n, effect: e, onComplete: h }, e.id)),
           });
 }
-var D = t(253932),
-    w = t(967198),
-    L = t(129230),
-    U = t(796774),
-    B = t(209932),
-    z = t(807348),
-    V = t(458976),
-    W = t(792348),
-    F = t(340368),
-    H = t(496502),
-    J = t(652215),
-    K = t(77183),
-    $ = t(257645),
-    q = t(792996),
-    Y = t(948611);
-function X(e) {
-    let { disabled: n = !1, onClick: t, text: s, children: a, tooltipPosition: r = "top", ref: o } = e;
+var P = n(253932),
+    D = n(967198),
+    w = n(129230),
+    L = n(796774),
+    U = n(209932),
+    B = n(807348),
+    z = n(458976),
+    V = n(792348),
+    W = n(496502),
+    F = n(652215),
+    H = n(77183),
+    J = n(257645),
+    K = n(792996),
+    $ = n(948611);
+function q(e) {
+    let { disabled: t = !1, onClick: n, text: s, children: a, tooltipPosition: r = "top", ref: o } = e;
     return (0, l.jsx)(d.m, {
         text: s,
         position: r,
         children: (0, l.jsx)(m.D, {
             innerRef: o,
             "aria-label": s,
-            className: i()(Y.zr, { [Y.$9]: n }),
-            onClick: t,
+            className: i()($.zr, { [$.$9]: t }),
+            onClick: n,
             children: a,
         }),
     });
 }
-function Z(e) {
-    let { sound: n, previewSound: t, disabled: a = !1, tooltipPosition: i = "top", analyticsLocations: r } = e,
-        u = (0, o.bG)([w.A], () => w.A.getGuildId()),
-        c = (0, F._)("PreviewButton"),
-        d = s.useMemo(
-            () =>
-                c
-                    ? (0, l.jsx)(x.WaveformIcon, { size: "md", color: "currentColor", className: Y.Wo })
-                    : (0, l.jsx)(h.VoiceNormalIcon, { size: "md", color: "currentColor", className: Y.Wo }),
-            [c],
-        );
-    return (0, l.jsx)(X, {
-        tooltipPosition: i,
-        disabled: a,
+function Y(e) {
+    let { sound: t, previewSound: n, disabled: s = !1, tooltipPosition: a = "top", analyticsLocations: i } = e,
+        r = (0, o.bG)([D.A], () => D.A.getGuildId()),
+        u = (0, l.jsx)(x.WaveformIcon, { size: "md", color: "currentColor", className: $.Wo });
+    return (0, l.jsx)(q, {
+        tooltipPosition: a,
+        disabled: s,
         onClick: function (e) {
-            (L.default.track(J.HAw.EXPRESSION_PICKER_SOUNDBOARD_SOUND_PREVIEWED, {
-                sound_id: n.soundId,
-                sound_name: n.name,
-                sound_guild_id: n.guildId,
-                location_guild_id: u,
-                location_stack: r,
+            (w.default.track(F.HAw.EXPRESSION_PICKER_SOUNDBOARD_SOUND_PREVIEWED, {
+                sound_id: t.soundId,
+                sound_name: t.name,
+                sound_guild_id: t.guildId,
+                location_guild_id: r,
+                location_stack: i,
             }),
                 e.stopPropagation(),
                 e.currentTarget.blur(),
-                t());
+                n());
         },
-        text: q.intl.formatToPlainString(q.t["/8fYO5"], { emojiName: n.emojiName, soundName: n.name }),
-        children: d,
+        text: K.intl.formatToPlainString(K.t["/8fYO5"], { emojiName: t.emojiName, soundName: t.name }),
+        children: u,
     });
 }
-function Q(e) {
-    let { sound: n, disabled: t = !1 } = e,
-        { analyticsLocations: a } = (0, A.Ay)(),
-        r = (0, o.bG)([B.A], () => B.A.isFavoriteSound(n.soundId), [n.soundId]),
+function X(e) {
+    let { sound: t, disabled: n = !1 } = e,
+        { analyticsLocations: a } = (0, E.Ay)(),
+        r = (0, o.bG)([U.A], () => U.A.isFavoriteSound(t.soundId), [t.soundId]),
         u = s.useCallback(
             (e) => {
                 (e.stopPropagation(),
                     e.currentTarget.blur(),
                     r
-                        ? (0, U.eS)(n.soundId)
-                        : ((0, V.Ni)({ sound: n, location: { ...a, object: J.ZSU.SOUNDBOARD_SOUND } }),
-                          (0, U.Rp)(n.soundId)));
+                        ? (0, L.eS)(t.soundId)
+                        : ((0, z.Ni)({ sound: t, location: { ...a, object: F.ZSU.SOUNDBOARD_SOUND } }),
+                          (0, L.Rp)(t.soundId)));
             },
-            [r, n, a],
+            [r, t, a],
         );
-    return (0, l.jsx)(X, {
-        disabled: t,
+    return (0, l.jsx)(q, {
+        disabled: n,
         onClick: u,
-        text: q.intl.formatToPlainString(r ? q.t.lQLsjc : q.t.Y5DOs4, { emojiName: n.emojiName, soundName: n.name }),
+        text: K.intl.formatToPlainString(r ? K.t.lQLsjc : K.t.Y5DOs4, { emojiName: t.emojiName, soundName: t.name }),
         children: r
-            ? (0, l.jsx)(p.StarIcon, {
+            ? (0, l.jsx)(h.StarIcon, {
                   size: "xs",
-                  className: i()(Y.Wo, Y.gj),
+                  className: i()($.Wo, $.gj),
                   color: c.A.unsafe_rawColors.PLATFORM_GOLD.css,
               })
-            : (0, l.jsx)(j.StarOutlineIcon, { size: "xs", color: "currentColor", className: Y.Wo }),
+            : (0, l.jsx)(p.StarOutlineIcon, { size: "xs", color: "currentColor", className: $.Wo }),
     });
 }
-function ee(e) {
-    var n, t, a;
+function Z(e) {
+    var t, n, a;
     let c,
         {
             sound: m,
             channel: x,
             containerClassName: h,
             className: p,
-            focused: j,
-            forceSecondaryActions: A = !1,
+            focused: E,
+            forceSecondaryActions: y = !1,
             interactive: _ = !0,
             enableSecondaryActions: S = !1,
             suppressPlaySound: O,
-            onMouseEnter: R,
-            onSelectItem: k,
-            analyticsLocations: G,
-            buttonOverlay: w = z.If.PLAY,
+            onMouseEnter: M,
+            onSelectItem: G,
+            analyticsLocations: D,
+            buttonOverlay: w = B.If.PLAY,
             showLockForDisabledSound: L = !0,
             inNitroLockedSection: U = !1,
-            isAnimated: B = !0,
-            isPlayingSoundOverride: F,
-            isSoundmoji: J,
-            soundmojiVisualEffectRef: X,
-            tooltipOverride: ee,
-            isNew: et = !1,
+            isAnimated: F = !0,
+            isPlayingSoundOverride: q,
+            isSoundmoji: Z,
+            soundmojiVisualEffectRef: ee,
+            tooltipOverride: et,
+            isNew: en = !1,
             ref: el,
             ...es
         } = e,
         { name: ea, emojiId: ei, emojiName: er } = m,
-        eo = (0, o.bG)([M.default], () => M.default.getCurrentUser()),
-        eu = (0, H.v)(m, x?.guild_id),
+        eo = (0, o.bG)([R.default], () => R.default.getCurrentUser()),
+        eu = (0, W.v)(m, x?.guild_id),
         {
             playSoundboardSound: ec,
             previewSound: ed,
             isPlayingSound: em,
-        } = (0, W.A)(
+        } = (0, V.A)(
             m,
             x?.id ?? null,
-            (J ? D.HO.getSetting() : D.dG.getSetting()?.volume) ?? 100,
-            !J && x?.isVocal() ? $.a.VOICE : $.a.DEFAULT,
+            (Z ? P.HO.getSetting() : P.dG.getSetting()?.volume) ?? 100,
+            !Z && x?.isVocal() ? J.a.VOICE : J.a.DEFAULT,
         ),
-        { createMultipleConfettiAt: ex } = s.useContext(C.x),
+        { createMultipleConfettiAt: ex } = s.useContext(A.x),
         eh = s.useRef(null),
         ep =
-            ((n = m.soundId),
-            (t = eh.current),
+            ((t = m.soundId),
+            (n = eh.current),
             s.useMemo(() => {
-                if (null == t || "1" !== n) return { x: 0, y: 0 };
-                let e = t.getBoundingClientRect();
+                if (null == n || "1" !== t) return { x: 0, y: 0 };
+                let e = n.getBoundingClientRect();
                 return { x: e.left + e.width / 2, y: e.top + e.height / 2 };
-            }, [t, n])),
-        ej = (0, o.bG)([E.Ay], () => E.Ay.useReducedMotion),
+            }, [n, t])),
+        ej = (0, o.bG)([b.Ay], () => b.Ay.useReducedMotion),
         eg = s.useRef(0.01),
-        ef = s.useRef(new u.IX()),
-        ev = "1" === m.soundId,
+        ev = s.useRef(new u.IX()),
+        ef = "1" === m.soundId,
         eN = `sound-${m.soundId}`,
         eI = (0, r.rm)(eN),
         eb = null != ei || null != er,
-        eE = !(0, V.Ir)(eo, m, x) && !J,
-        eA = A || (S && !eE),
-        eC = T.LW.useStore().bottomPosition ?? 0,
+        eE = !(0, z.Ir)(eo, m, x) && !Z,
+        eA = y || (S && !eE),
+        eC = C.LW.useStore().bottomPosition ?? 0,
         eT = eh.current?.getBoundingClientRect().bottom ?? 0,
         [ey, e_] = s.useState(!1),
         eS = s.useCallback(() => {
@@ -222,78 +213,78 @@ function ee(e) {
         }, []),
         eR = eE && L;
     function eM(e) {
-        (ev &&
+        (ef &&
             !ej &&
             ((eg.current = Math.min(eg.current + 0.01, 0.1)),
-            Math.random() < eg.current && ex(ep.x, ep.y, void 0, void 0, { sprite: K.dR })),
-        null != k)
-            ? k(e)
-            : O || ec(G);
+            Math.random() < eg.current && ex(ep.x, ep.y, void 0, void 0, { sprite: H.dR })),
+        null != G)
+            ? G(e)
+            : O || ec(D);
     }
-    let ek = (0, l.jsx)("div", {
+    let eG = (0, l.jsx)("div", {
         onMouseEnter: eS,
         onMouseLeave: eO,
-        children: Z({ sound: m, previewSound: ed, disabled: eE && !A, analyticsLocations: G }),
+        children: Y({ sound: m, previewSound: ed, disabled: eE && !y, analyticsLocations: D }),
     });
-    function eG(e) {
+    function ek(e) {
         return O || eE
             ? eR
-                ? (0, l.jsx)(f.LockIcon, {
+                ? (0, l.jsx)(g.LockIcon, {
                       size: "xs",
                       color: "currentColor",
-                      className: i()(Y.C4, Y.hz, e, { [Y.hn]: eb }),
+                      className: i()($.C4, $.hz, e, { [$.hn]: eb }),
                   })
                 : null
-            : (0, l.jsx)(g.PlayIcon, { size: "xs", color: "currentColor", className: i()(Y.C4, e) });
+            : (0, l.jsx)(j.PlayIcon, { size: "xs", color: "currentColor", className: i()($.C4, e) });
     }
     let eP = (0, l.jsx)("div", {
         onMouseEnter: eS,
         onMouseLeave: eO,
-        children: (0, l.jsx)(Q, { sound: m, disabled: !_ && !A }),
+        children: (0, l.jsx)(X, { sound: m, disabled: !_ && !y }),
     });
     s.useEffect(() => {
-        let e = ef.current;
+        let e = ev.current;
         return (
-            ev &&
+            ef &&
                 e.start(1e3, () => {
                     eg.current = Math.max(eg.current - 0.01, 0.01);
                 }),
             () => e.stop()
         );
-    }, [ev]);
+    }, [ef]);
     let eD =
             ((a = eh.current),
             null == (c = a?.parentElement?.getBoundingClientRect())
                 ? { width: 0, height: 0 }
                 : { width: c.width, height: c.height }),
-        ew = q.intl.formatToPlainString(q.t.tuMUJ2, { emojiName: m.emojiName, soundName: m.name });
+        ew = K.intl.formatToPlainString(K.t.tuMUJ2, { emojiName: m.emojiName, soundName: m.name });
     return (0, l.jsxs)("li", {
         ref: el,
-        className: i()(Y.H, h),
-        onMouseEnter: R,
+        className: i()($.H, h),
+        onMouseEnter: M,
         children: [
             (0, l.jsx)(d.m, {
-                "aria-label": null != ee ? m.name : void 0,
-                __unsupportedReactNodeAsText: ee ?? m.name,
+                "aria-label": null != et ? m.name : void 0,
+                __unsupportedReactNodeAsText: et ?? m.name,
                 position: eT + 50 > eC ? "top" : "bottom",
                 shouldShow: !ey,
                 delay: 500,
-                children: (0, l.jsxs)(I.s, {
+                children: (0, l.jsxs)(N.s, {
                     ...es,
                     buttonProps: { ...eI, id: eN, role: "button" },
-                    "aria-label": et ? `${ew}, ${q.intl.string(q.t.y2b7CA)}` : ew,
+                    "aria-label": en ? `${ew}, ${K.intl.string(K.t.y2b7CA)}` : ew,
                     className: i()(
-                        Y.aG,
+                        $.aG,
                         {
-                            [Y.CS]: B,
-                            [Y.he]: F ?? em,
-                            [Y.ju]: O,
-                            [Y.wT]: _,
-                            [Y.$9]: !_ && !A,
-                            [Y.Au]: eE && !A,
-                            [Y.fx]: !_ && A,
-                            [Y.in]: _ && j,
-                            [Y.ox]: et,
+                            [$.CS]: F,
+                            [$.he]: q ?? em,
+                            [$.ju]: O,
+                            [$.wT]: _,
+                            [$.$9]: !_ && !y,
+                            [$.Au]: eE && !y,
+                            [$.fx]: !_ && y,
+                            [$.in]: _ && E,
+                            [$.ox]: en,
                         },
                         p,
                     ),
@@ -303,43 +294,43 @@ function ee(e) {
                     onContextMenu: S && !eE ? eu : void 0,
                     children: [
                         (0, l.jsxs)("div", {
-                            className: i()(Y.KM, { [Y.hn]: eb }),
+                            className: i()($.KM, { [$.hn]: eb }),
                             "aria-hidden": !0,
                             ref: eh,
                             children: [
-                                eb && (0, l.jsx)(b.A, { emojiId: ei, emojiName: er, className: Y.Zg }),
-                                (0, l.jsx)(N.E, {
+                                eb && (0, l.jsx)(I.A, { emojiId: ei, emojiName: er, className: $.Zg }),
+                                (0, l.jsx)(f.E, {
                                     variant: "body-xs/medium",
                                     color: _ ? void 0 : "text-muted",
-                                    className: i()(Y.TW, { [Y.hn]: eb }),
+                                    className: i()($.TW, { [$.hn]: eb }),
                                     children: ea,
                                 }),
                             ],
                         }),
-                        et && !ej && (0, l.jsx)("span", { className: Y.wO, "aria-hidden": !0 }),
+                        en && !ej && (0, l.jsx)("span", { className: $.wO, "aria-hidden": !0 }),
                         (function () {
                             switch (w) {
-                                case z.If.ADD:
+                                case B.If.ADD:
                                     return (0, l.jsxs)("div", {
-                                        className: Y.ec,
+                                        className: $.ec,
                                         children: [
-                                            (0, l.jsx)("div", { className: Y.LQ }),
+                                            (0, l.jsx)("div", { className: $.LQ }),
                                             (0, l.jsxs)("div", {
-                                                className: Y.O5,
+                                                className: $.O5,
                                                 children: [
-                                                    ek,
+                                                    eG,
                                                     (0, l.jsxs)("div", {
-                                                        className: Y.c9,
+                                                        className: $.c9,
                                                         children: [
                                                             (0, l.jsx)(v.PlusSmallIcon, {
                                                                 size: "md",
                                                                 color: "currentColor",
-                                                                className: Y.y_,
+                                                                className: $.y_,
                                                             }),
-                                                            (0, l.jsx)(N.E, {
+                                                            (0, l.jsx)(f.E, {
                                                                 variant: "body-xs/medium",
                                                                 color: "text-strong",
-                                                                children: q.intl.string(q.t.QqqXLY),
+                                                                children: K.intl.string(K.t.QqqXLY),
                                                             }),
                                                         ],
                                                     }),
@@ -348,41 +339,41 @@ function ee(e) {
                                             }),
                                         ],
                                     });
-                                case z.If.NONE:
+                                case B.If.NONE:
                                     return null;
-                                case z.If.PLAY:
-                                case z.If.SOUNDMOJI:
+                                case B.If.PLAY:
+                                case B.If.SOUNDMOJI:
                                 default:
                                     return eR && !U
                                         ? (0, l.jsxs)(l.Fragment, {
                                               children: [
-                                                  (0, l.jsx)("div", { className: Y.LQ }),
-                                                  eG(Y.B3),
+                                                  (0, l.jsx)("div", { className: $.LQ }),
+                                                  ek($.B3),
                                                   (0, l.jsx)("div", {
-                                                      className: Y.d7,
+                                                      className: $.d7,
                                                       children: (0, l.jsxs)("div", {
-                                                          className: Y.O5,
-                                                          children: [eA && ek, eA && eP],
+                                                          className: $.O5,
+                                                          children: [eA && eG, eA && eP],
                                                       }),
                                                   }),
                                               ],
                                           })
                                         : (0, l.jsxs)("div", {
-                                              className: Y.d7,
+                                              className: $.d7,
                                               children: [
-                                                  (0, l.jsx)("div", { className: i()({ [Y.LQ]: !O }) }),
+                                                  (0, l.jsx)("div", { className: i()({ [$.LQ]: !O }) }),
                                                   (0, l.jsx)("div", {
-                                                      className: Y.O5,
+                                                      className: $.O5,
                                                       children:
-                                                          w === z.If.SOUNDMOJI
-                                                              ? (0, l.jsx)(y.Ay, {
+                                                          w === B.If.SOUNDMOJI
+                                                              ? (0, l.jsx)(T.Ay, {
                                                                     sound: m,
                                                                     channel: x,
                                                                     setTooltipShowing: e_,
-                                                                    renderSoundButton: en,
+                                                                    renderSoundButton: Q,
                                                                 })
                                                               : (0, l.jsxs)(l.Fragment, {
-                                                                    children: [eA && ek, eG(), eA && eP],
+                                                                    children: [eA && eG, ek(), eA && eP],
                                                                 }),
                                                   }),
                                               ],
@@ -394,18 +385,18 @@ function ee(e) {
             }),
             !m.available &&
                 (0, l.jsx)(d.m, {
-                    text: q.intl.string(q.t.MDOXJR),
+                    text: K.intl.string(K.t.MDOXJR),
                     shouldShow: !ey,
                     children: (0, l.jsx)("div", {
-                        className: Y.ET,
-                        children: !U && (0, l.jsxs)("div", { className: Y.ld, children: [ek, eP] }),
+                        className: $.ET,
+                        children: !U && (0, l.jsxs)("div", { className: $.ld, children: [eG, eP] }),
                     }),
                 }),
-            !0 === J && (0, l.jsx)(P, { sound: m, containerDimensions: eD, ref: X }),
+            !0 === Z && (0, l.jsx)(k, { sound: m, containerDimensions: eD, ref: ee }),
         ],
     });
 }
-function en(e) {
-    return (0, l.jsx)(ee, { ...e });
+function Q(e) {
+    return (0, l.jsx)(Z, { ...e });
 }
-let et = ee;
+let ee = Z;
