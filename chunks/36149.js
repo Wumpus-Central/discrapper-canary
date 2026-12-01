@@ -35,6 +35,10 @@ function T() {
     let e = (0, a.bG)([c.default], () => c.default.getCurrentUser());
     return m(e?.ageVerificationStatus);
 }
+function S() {
+    let e = (0, a.bG)([c.default], () => c.default.getCurrentUser());
+    return e?.ageVerificationStatus !== s.Tk.UNVERIFIED && e?.ageVerificationStatus !== s.Tk.CLIENT_ONLY_PENDING;
+}
 n.d(
     t,
     {},
@@ -43,6 +47,25 @@ n.d(
         Lb: m,
         NI: function () {
             return p(c.default.getCurrentUser()?.ageVerificationStatus);
+        },
+        Nl: function (e) {
+            let t = S(),
+                n = T(),
+                r = (0, a.bG)(
+                    [c.default],
+                    () => c.default.getCurrentUser()?.ageVerificationStatus === s.Tk.CLIENT_ONLY_PENDING,
+                ),
+                l = i.useRef(r ? null : { isAgeVerified: t, isVerifiedAdult: n }),
+                o = i.useRef(e);
+            (i.useEffect(() => {
+                o.current = e;
+            }, [e]),
+                i.useEffect(() => {
+                    if (r) return;
+                    let e = l.current;
+                    ((l.current = { isAgeVerified: t, isVerifiedAdult: n }),
+                        (null == e || t !== e.isAgeVerified || n !== e.isVerifiedAdult) && o.current());
+                }, [r, t, n]));
         },
         Q9: function () {
             let e = c.default.getCurrentUser();
@@ -71,12 +94,7 @@ n.d(
             });
             return (0, o.aX)(r.t.REACTIVE_CHECK) && e;
         },
-        b8: function () {
-            let e = (0, a.bG)([c.default], () => c.default.getCurrentUser());
-            return (
-                e?.ageVerificationStatus !== s.Tk.UNVERIFIED && e?.ageVerificationStatus !== s.Tk.CLIENT_ONLY_PENDING
-            );
-        },
+        b8: S,
         dZ: function (e) {
             let t = (0, a.bG)([c.default], () => c.default.getCurrentUser()?.ageVerificationStatus),
                 n = (0, l.Ay)(t),

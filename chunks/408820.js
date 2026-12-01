@@ -1,4 +1,4 @@
-n.d(t, { p: () => lM, A: () => lO });
+n.d(t, { p: () => lO, A: () => lG });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -2373,21 +2373,22 @@ let lE = function () {
     );
 };
 var lN = n(731738),
-    lp = n(612200),
-    ly = n(913379),
-    lT = n(210714);
-let lb = (0, n(945810).mj)({
+    lp = n(36149),
+    ly = n(612200),
+    lT = n(913379),
+    lb = n(210714);
+let lI = (0, n(945810).mj)({
         kind: "user",
         name: "2026-11-family-center-parent-age-assurance",
         defaultConfig: { enabled: !1 },
         variations: { 1: { enabled: !0 } },
     }),
-    lI = new (n(611599).Vy)("useRefetchWhenSelectedTeenMissing");
-var lS = n(33666),
-    l_ = n(204925);
-function lC(e) {
+    lS = new (n(611599).Vy)("useRefetchWhenSelectedTeenMissing");
+var l_ = n(33666),
+    lC = n(204925);
+function lL(e) {
     let { location: t, onMountEffect: n } = e,
-        l = (0, lS.A)(),
+        l = (0, l_.A)(),
         r = (0, M.W1)(),
         {
             familyCenterInitialized: s,
@@ -2401,11 +2402,11 @@ function lC(e) {
         o = (0, ed.k)(),
         { selectedTab: u, handleTabChange: m } = F(),
         x = eW.default.getCurrentUser(),
-        { enabled: h } = lb.useConfig({ location: "family_center_age_gate" }),
+        { enabled: h } = lI.useConfig({ location: "family_center_age_gate" }),
         f = null != l,
         j = s && null != x && !f && !h;
     ((0, tQ.Ay)(() => {
-        ((0, lT.d0)("family-center"), null != n && n());
+        ((0, lb.d0)("family-center"), null != n && n());
     }),
         (function () {
             let {
@@ -2432,11 +2433,12 @@ function lC(e) {
                         try {
                             await C.Ay.initialPageLoad({ showLoading: !1 });
                         } catch (e) {
-                            lI.error("Failed to refetch Family Center for a missing selected teen", e);
+                            lS.error("Failed to refetch Family Center for a missing selected teen", e);
                         }
                     })());
             }, [e, t, n, l]);
-        })());
+        })(),
+        (0, lp.Nl)(() => C.Ay.initialPageLoad({ showLoading: !1 })));
     let g = { isConsideredAdult: "adult" === l, numOfAcceptedRequests: r, selectedTab: u, selectedTeenId: o },
         A = i.useRef(g);
     return (
@@ -2453,17 +2455,17 @@ function lC(e) {
                     initial_page: D.zu[l],
                     source: D.iN[t],
                 }),
-                    ly.A.increment({ name: lN.K.FAMILY_CENTER_VIEW }));
+                    lT.A.increment({ name: lN.K.FAMILY_CENTER_VIEW }));
             }
         }, [s, f, t]),
         i.useEffect(() => {
-            j && !L.A.isLoading() && (0, lp.yO)(l_.w_.FAMILY_CENTER);
+            j && !L.A.isLoading() && (0, ly.yO)(lC.w_.FAMILY_CENTER);
         }, [j, a]),
         { isLoading: a, hasLoadFailed: c, selectedTab: u, handleTabChange: m, showAgeGateModal: j }
     );
 }
-var lL = n(220330);
-let lR = {
+var lR = n(220330);
+let lk = {
         [D.u9.REQUESTS]: lo,
         [D.u9.ACTIVITY]: nM,
         [D.u9.SETTINGS]: lE,
@@ -2471,18 +2473,18 @@ let lR = {
         [D.u9.DATA_AND_PRIVACY]: tq,
         [D.u9.SCREEN_TIME_CONTROLS]: lE,
     },
-    lk = { [D.u9.REQUESTS]: lo, [D.u9.ACTIVITY]: nM, [D.u9.CONTENT_AND_SOCIAL]: tw, [D.u9.DATA_AND_PRIVACY]: tq };
-function lD() {
-    return (0, l.jsx)(o.B, { justify: "center", align: "center", className: lL.g4, children: (0, l.jsx)(u.y, {}) });
+    lD = { [D.u9.REQUESTS]: lo, [D.u9.ACTIVITY]: nM, [D.u9.CONTENT_AND_SOCIAL]: tw, [D.u9.DATA_AND_PRIVACY]: tq };
+function lU() {
+    return (0, l.jsx)(o.B, { justify: "center", align: "center", className: lR.g4, children: (0, l.jsx)(u.y, {}) });
 }
-function lU(e) {
+function lP(e) {
     let { fillPanel: t = !1 } = e;
     return (0, l.jsxs)(o.B, {
         justify: "center",
         align: "center",
         gap: 24,
         padding: t ? 24 : { top: 96, bottom: 96 },
-        className: s()(lL._I, { [lL.TP]: t }),
+        className: s()(lR._I, { [lR.TP]: t }),
         role: "alert",
         children: [
             (0, l.jsxs)(o.B, {
@@ -2509,14 +2511,14 @@ function lU(e) {
         ],
     });
 }
-function lP(e) {
+function lF(e) {
     let { section: t, handleItemSelect: n } = e,
         i = (0, M.VT)(),
         r = (0, R.A)();
     return [D.u9.CONTENT_AND_SOCIAL, D.u9.DATA_AND_PRIVACY, D.u9.SCREEN_TIME_CONTROLS].includes(t)
         ? null
         : (0, l.jsxs)(f.V, {
-              className: lL.c5,
+              className: lR.c5,
               "aria-label": en.intl.string(et.default.RZqaJn),
               selectedItem: t,
               type: "top",
@@ -2524,22 +2526,22 @@ function lP(e) {
               onItemSelect: n,
               children: [
                   (0, l.jsx)(f.V.Item, {
-                      className: lL.jA,
+                      className: lR.jA,
                       id: D.u9.ACTIVITY,
                       children: en.intl.string(et.default.bdBmqy),
                   }),
                   (0, l.jsxs)(f.V.Item, {
-                      className: lL.jA,
+                      className: lR.jA,
                       id: D.u9.REQUESTS,
                       "aria-label": en.intl.string(et.default["gVWG+6"]),
                       children: [
                           en.intl.string(et.default["gVWG+6"]),
-                          i > 0 ? (0, l.jsx)(j.hV, { className: lL.qS, count: i }) : null,
+                          i > 0 ? (0, l.jsx)(j.hV, { className: lR.qS, count: i }) : null,
                       ],
                   }),
                   r
                       ? (0, l.jsx)(f.V.Item, {
-                            className: lL.jA,
+                            className: lR.jA,
                             id: D.u9.SETTINGS,
                             children: en.intl.string(en.t["3D5yo/"]),
                         })
@@ -2547,7 +2549,7 @@ function lP(e) {
               ],
           });
 }
-function lF(e) {
+function lM(e) {
     let { theme: t, section: n, handleItemSelect: i } = e,
         r = (0, T.GV)(),
         d = (0, M.VT)();
@@ -2555,7 +2557,7 @@ function lF(e) {
         theme: t,
         children: (e) =>
             (0, l.jsxs)(b.A, {
-                className: s()(e, lL.ZB),
+                className: s()(e, lR.ZB),
                 scrollable: a.Fr,
                 role: "navigation",
                 "aria-labelledby": r,
@@ -2572,16 +2574,16 @@ function lF(e) {
                         children: [
                             (0, l.jsx)(f.V.Item, {
                                 id: D.u9.ACTIVITY,
-                                className: lL.AS,
+                                className: lR.AS,
                                 children: en.intl.string(et.default.bdBmqy),
                             }),
                             (0, l.jsxs)(f.V.Item, {
                                 id: D.u9.REQUESTS,
-                                className: lL.AS,
+                                className: lR.AS,
                                 "aria-label": en.intl.string(et.default["gVWG+6"]),
                                 children: [
                                     en.intl.string(et.default["gVWG+6"]),
-                                    d > 0 ? (0, l.jsx)(j.hV, { className: lL.qS, count: d }) : null,
+                                    d > 0 ? (0, l.jsx)(j.hV, { className: lR.qS, count: d }) : null,
                                 ],
                             }),
                         ],
@@ -2590,7 +2592,7 @@ function lF(e) {
             }),
     });
 }
-function lM() {
+function lO() {
     let e = (0, T.GV)(),
         {
             isLoading: t,
@@ -2598,7 +2600,7 @@ function lM() {
             selectedTab: r,
             handleTabChange: s,
             showAgeGateModal: a,
-        } = lC({
+        } = lL({
             location: D.MH.SETTINGS,
             onMountEffect: () => {
                 C.Ay.initialPageLoad();
@@ -2611,13 +2613,13 @@ function lM() {
         a)
     )
         return null;
-    let d = lR[r];
+    let d = lk[r];
     return (0, l.jsxs)("main", {
-        className: lL.kL,
+        className: lR.kL,
         "aria-label": en.intl.string(et.default.RZqaJn),
         children: [
             (0, l.jsx)(y.HI, { location: en.intl.string(et.default.RZqaJn) }),
-            (0, l.jsx)(lP, {
+            (0, l.jsx)(lF, {
                 section: r,
                 handleItemSelect: function (e) {
                     s(e);
@@ -2626,13 +2628,13 @@ function lM() {
             (0, l.jsx)(f.V.Panel, {
                 id: r,
                 "aria-labelledby": e,
-                className: lL.Us,
-                children: n ? (0, l.jsx)(lU, {}) : t ? (0, l.jsx)(lD, {}) : (0, l.jsx)(d, {}),
+                className: lR.Us,
+                children: n ? (0, l.jsx)(lP, {}) : t ? (0, l.jsx)(lU, {}) : (0, l.jsx)(d, {}),
             }),
         ],
     });
 }
-function lO() {
+function lG() {
     let { analyticsLocations: e } = (0, p.Ay)(N.A.FAMILY_CENTER),
         t = (0, R.A)(),
         n = (0, d.bG)([L.A], () => L.A.getIsInitialized()),
@@ -2644,7 +2646,7 @@ function lO() {
             selectedTab: u,
             handleTabChange: m,
             showAgeGateModal: x,
-        } = lC({
+        } = lL({
             location: D.MH.SIDENAV,
             onMountEffect: () => {
                 (E.I(U.BVt.FAMILY_CENTER), !L.A.isLoading() && L.A.canRefetch() && C.Ay.initialPageLoad());
@@ -2659,15 +2661,15 @@ function lO() {
     )
         return null;
     let h = u !== D.u9.SETTINGS && u !== D.u9.SCREEN_TIME_CONTROLS ? u : D.u9.ACTIVITY,
-        j = lk[h];
+        j = lD[h];
     return (0, l.jsx)(p.f5, {
         value: e,
         children: (0, l.jsxs)("main", {
-            className: s()(lL.kL, lL.ei),
+            className: s()(lR.kL, lR.ei),
             "aria-label": en.intl.string(et.default.RZqaJn),
             children: [
                 (0, l.jsx)(y.HI, { location: en.intl.string(et.default.RZqaJn) }),
-                (0, l.jsx)(lF, {
+                (0, l.jsx)(lM, {
                     theme: r,
                     section: h,
                     handleItemSelect: function (e) {
@@ -2677,13 +2679,13 @@ function lO() {
                 (0, l.jsx)(f.V.Panel, {
                     id: h,
                     "aria-labelledby": a,
-                    className: lL.Om,
+                    className: lR.Om,
                     children: o
-                        ? (0, l.jsx)(lU, { fillPanel: !0 })
+                        ? (0, l.jsx)(lP, { fillPanel: !0 })
                         : (0, l.jsx)(v.Ip, {
                               children: (0, l.jsx)("div", {
-                                  className: lL.O4,
-                                  children: c ? (0, l.jsx)(lD, {}) : (0, l.jsx)(j, {}),
+                                  className: lR.O4,
+                                  children: c ? (0, l.jsx)(lU, {}) : (0, l.jsx)(j, {}),
                               }),
                           }),
                 }),
