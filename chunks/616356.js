@@ -23,15 +23,14 @@ var c = n(855986),
     b = n(55010);
 let v = null,
     P = {},
-    M = null,
-    U = 10 * g.A.Millis.SECOND;
-function w() {
+    M = 10 * g.A.Millis.SECOND;
+function U() {
     ((i = new Map()), (r = {}), (a = {}), (s = {}), (l = new Map()));
 }
-function G(e) {
+function w(e) {
     i.delete(e);
 }
-function x() {
+function G() {
     let e = [];
     for (let t in r) {
         let n = r[t];
@@ -39,24 +38,24 @@ function x() {
     }
     return e;
 }
-function k(e) {
+function x(e) {
     let t,
         { streamKey: n, region: r, viewerIds: s, paused: o } = e;
-    (null == (t = l.get(n)) || Date.now() - t < U || l.delete(n),
+    (null == (t = l.get(n)) || Date.now() - t < M || l.delete(n),
         i.set(n, { ...(0, A.Iy)(n), state: o ? D.XYD.PAUSED : D.XYD.ACTIVE }),
         (a[n] = { streamKey: n, region: r, viewerIds: s }));
 }
-function F(e, t) {
+function k(e, t) {
     let n = S.A.getBasicChannel(t);
     return e === b.U4.CALL || (null != n && O.A.canBasicChannel(D.hVb.VIEW_CHANNEL, n));
 }
-function B(e) {
-    if (F(e.streamType, e.channelId)) return !0;
+function F(e) {
+    if (k(e.streamType, e.channelId)) return !0;
     let t = S.A.getBasicChannel(e.channelId);
     return null != t && (0, f.eo)(t, y.A, N.A, O.A, _.default)[0];
 }
-w();
-class V extends c.Ay.PersistedStore {
+U();
+class B extends c.Ay.PersistedStore {
     static displayName = "ApplicationStreamingStore";
     static persistKey = "ApplicationStreamingStore";
     initialize(e) {
@@ -118,35 +117,32 @@ class V extends c.Ay.PersistedStore {
     getAnyStreamForUser(e) {
         if (!(0, h.A)(C.Ay)) return null;
         let t = r[e];
-        return null == t ? null : (Object.values(t).find((e) => B(e)) ?? null);
+        return null == t ? null : (Object.values(t).find((e) => F(e)) ?? null);
     }
     getAnyDiscoverableStreamForUser(e) {
         if (!(0, h.A)(C.Ay)) return null;
         let t = r[e];
-        return null == t ? null : (Object.values(t).find((e) => B(e) && !1 !== e.discoverable) ?? null);
+        return null == t ? null : (Object.values(t).find((e) => F(e) && !1 !== e.discoverable) ?? null);
     }
     getStreamForUser(e, t) {
         if (!(0, h.A)(C.Ay)) return null;
         let n = r[e]?.[t ?? "null"];
-        return null != n && B(n) ? n : null;
+        return null != n && F(n) ? n : null;
     }
     getRTCStream(e) {
         return (0, h.A)(C.Ay) ? (a[e] ?? null) : null;
     }
     getAllApplicationStreams() {
-        return (0, h.A)(C.Ay) ? x().filter((e) => null != e && F(e.streamType, e.channelId)) : [];
+        return (0, h.A)(C.Ay) ? G().filter((e) => null != e && k(e.streamType, e.channelId)) : [];
     }
     getAllApplicationStreamsForChannel(e) {
-        return (0, h.A)(C.Ay) ? x().filter((t) => null != t && t.channelId === e && F(t.streamType, t.channelId)) : [];
+        return (0, h.A)(C.Ay) ? G().filter((t) => null != t && t.channelId === e && k(t.streamType, t.channelId)) : [];
     }
     getViewerIds(e) {
         if (!(0, h.A)(C.Ay)) return [];
         let t = null,
             n = null != (t = "string" == typeof e ? e : (0, A._z)(e)) ? a[t] : null;
         return null != n ? n.viewerIds : [];
-    }
-    getCurrentAppIntent() {
-        return M;
     }
     getStreamingState() {
         return (0, h.A)(C.Ay)
@@ -159,7 +155,7 @@ class V extends c.Ay.PersistedStore {
             : { activeStreams: [], streamsByUserAndGuild: {}, rtcStreams: {}, streamerActiveStreamMetadatas: {} };
     }
 }
-let H = new V(u.h, {
+let V = new B(u.h, {
     MEDIA_ENGINE_SET_GO_LIVE_SOURCE: function (e) {
         let { settings: t, endReason: n, errorCode: r } = e;
         if (t?.desktopSettings != null || t?.cameraSettings != null || null == r) return !1;
@@ -282,8 +278,8 @@ let H = new V(u.h, {
         let { streamKey: t } = e;
         s[t] = null;
     },
-    STREAM_CREATE: k,
-    STREAM_UPDATE: k,
+    STREAM_CREATE: x,
+    STREAM_UPDATE: x,
     STREAM_TIMED_OUT: function (e) {
         let { streamKey: t } = e,
             n = i.get(t);
@@ -312,11 +308,11 @@ let H = new V(u.h, {
                 }),
                 (u = D.XYD.ENDED));
         } else c.state === D.XYD.FAILED && o === D.H2B.USER_REQUESTED && (u = D.XYD.FAILED);
-        (i.set(r, { ...c, state: u }), u === D.XYD.ENDED && v !== r && G(r));
+        (i.set(r, { ...c, state: u }), u === D.XYD.ENDED && v !== r && w(r));
     },
     STREAM_CLOSE: function (e) {
         let { streamKey: t } = e;
-        G(t);
+        w(t);
     },
     STREAM_UPDATE_SELF_HIDDEN: function (e) {
         let { channelId: t, selfStreamHidden: n } = e;
@@ -332,10 +328,6 @@ let H = new V(u.h, {
             }),
             n
         );
-    },
-    SET_STREAM_APP_INTENT: function (e) {
-        let { intent: t } = e;
-        M = t;
     },
     RTC_CONNECTION_STATE: function (e) {
         let { streamKey: t, state: n } = e;
@@ -358,12 +350,12 @@ let H = new V(u.h, {
         let { id: t, channelId: n } = e;
         ((v = t),
             Array.from(i.values()).forEach((e) => {
-                (0, A._z)(e) !== v && e.state === D.XYD.ENDED && G((0, A._z)(e));
+                (0, A._z)(e) !== v && e.state === D.XYD.ENDED && w((0, A._z)(e));
             }),
             null == t || ((0, A.wL)(t) && t.includes(T.default.getId()) && (P[n] = !1)));
     },
-    CONNECTION_OPEN: w,
-    CONNECTION_CLOSED: w,
-    LOGOUT: w,
+    CONNECTION_OPEN: U,
+    CONNECTION_CLOSED: U,
+    LOGOUT: U,
 });
-n.d(t, {}, { A: H });
+n.d(t, {}, { A: V });
