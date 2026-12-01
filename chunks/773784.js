@@ -268,7 +268,7 @@ function e5(e, t) {
     (0, e3.P0)({ text: e, variant: "success" === t ? "success" : "critical" });
 }
 var e6 = n(718912);
-function e8(e, t, n) {
+function e7(e, t, n) {
     return {
         id: e,
         label: t,
@@ -281,8 +281,8 @@ function e8(e, t, n) {
         },
     };
 }
-let e7 = [
-    e8("open", e6.default.yLZjcu),
+let e8 = [
+    e7("open", e6.default.yLZjcu),
     {
         id: "reset",
         label: e6.default["2DL3aX"],
@@ -293,13 +293,13 @@ let e7 = [
                 : e5(eK.intl.string(eK.t.fEptJP), "failure");
         },
     },
-    e8("open-fake-data", e6.default.kPBZ5M, e1.FAKE_DATA),
-    e8("open-global-stats", e6.default.UwiUbM, e1.GLOBAL_STATS),
-    e8("open-zero-stats", e6.default.BYW9oX, e1.ZERO_STATS),
+    e7("open-fake-data", e6.default.kPBZ5M, e1.FAKE_DATA),
+    e7("open-global-stats", e6.default.UwiUbM, e1.GLOBAL_STATS),
+    e7("open-zero-stats", e6.default.BYW9oX, e1.ZERO_STATS),
 ];
-e8("open-unavailable", e6.default["58TARv"], e1.UNAVAILABLE);
-let e4 = ["reset"];
-var e9 = n(547507),
+e7("open-unavailable", e6.default["58TARv"], e1.UNAVAILABLE);
+let e9 = ["reset"];
+var e4 = n(547507),
     te = n(641214);
 function tt() {
     return (0, i.jsx)(eF.y, { type: eF.t.SPINNING_CIRCLE_SIMPLE, className: te.u1, itemClassName: te.$N });
@@ -312,16 +312,16 @@ function tn(e) {
                 case "off":
                     return [];
                 case "reset_only":
-                    return e7.filter((e) => e4.includes(e.id));
+                    return e8.filter((e) => e9.includes(e.id));
                 case "all":
-                    return e7;
+                    return e8;
             }
         })(n),
         r = (0, c.bG)([eX.A], () => eX.A.isFetching);
     return (0, i.jsx)(eQ, {
         icon: r ? tt : eB.ExperimentalCheckpointIcon,
-        label: eK.intl.string(e9.default["8hclXY"]),
-        sublabel: (0, i.jsx)("span", { className: te.$B, children: eK.intl.string(e9.default.BFc4lY) }),
+        label: eK.intl.string(e4.default["8hclXY"]),
+        sublabel: (0, i.jsx)("span", { className: te.$B, children: eK.intl.string(e4.default.BFc4lY) }),
         onClick: async function () {
             (await (0, eZ.D)("user_profile_account_popout"), t());
         },
@@ -688,15 +688,15 @@ var tz = n(971217),
     t3 = n(736653),
     t5 = n(439174),
     t6 = n(270060),
-    t8 = n(105909),
-    t7 = n(682901);
-function t4() {
-    let e = (0, t8.Xb)(),
+    t7 = n(105909),
+    t8 = n(682901);
+function t9() {
+    let e = (0, t7.Xb)(),
         t = (0, t6.h)();
     if (null == e || !t) return null;
     let n = new Date().getTime();
-    for (let t = t7.sp.length - 1; t >= 0; t--) {
-        let i = t7.VD[t7.sp[t]],
+    for (let t = t8.sp.length - 1; t >= 0; t--) {
+        let i = t8.VD[t8.sp[t]],
             l = new Date(e);
         if ((l.setMonth(l.getMonth() + i.tenureReqNumMonths), l.setHours(l.getHours() + 30), n > l.getTime()))
             if (n - l.getTime() < 6048e5) return i.id;
@@ -704,46 +704,46 @@ function t4() {
     }
     return null;
 }
-let t9 = {
-        [t7.Ac.PREMIUM_TENURE_1_MONTH]: { dark: " #D76C1F, #F79C53", light: " #8E2A0B, #D4681C" },
-        [t7.Ac.PREMIUM_TENURE_3_MONTH]: { dark: " #8F9E9E, #C0CBD1", light: " #53555F, #697979" },
-        [t7.Ac.PREMIUM_TENURE_6_MONTH]: { dark: " #ED8200, #FFCE46", light: " #744400, #CC7000" },
-        [t7.Ac.PREMIUM_TENURE_12_MONTH]: { dark: " #36AAFF, #7BE7CB", light: " #006394, #0089EB" },
-        [t7.Ac.PREMIUM_TENURE_24_MONTH]: { dark: " #8670FF, #C2BDFF", light: " #5423CC, #8670FF" },
-        [t7.Ac.PREMIUM_TENURE_36_MONTH]: { dark: " #009423, #67FF33", light: " #005C15, #009E25" },
-        [t7.Ac.PREMIUM_TENURE_60_MONTH]: { dark: " #E83068, #FF8F70", light: " #881141, #DD1852" },
-        [t7.Ac.PREMIUM_TENURE_72_MONTH]: { dark: " #829AE8, #DDB4FF, #A2D6FF", light: " #6881D4, #956CB8, #5491A0" },
+let t4 = {
+        [t8.Ac.PREMIUM_TENURE_1_MONTH]: { dark: " #D76C1F, #F79C53", light: " #8E2A0B, #D4681C" },
+        [t8.Ac.PREMIUM_TENURE_3_MONTH]: { dark: " #8F9E9E, #C0CBD1", light: " #53555F, #697979" },
+        [t8.Ac.PREMIUM_TENURE_6_MONTH]: { dark: " #ED8200, #FFCE46", light: " #744400, #CC7000" },
+        [t8.Ac.PREMIUM_TENURE_12_MONTH]: { dark: " #36AAFF, #7BE7CB", light: " #006394, #0089EB" },
+        [t8.Ac.PREMIUM_TENURE_24_MONTH]: { dark: " #8670FF, #C2BDFF", light: " #5423CC, #8670FF" },
+        [t8.Ac.PREMIUM_TENURE_36_MONTH]: { dark: " #009423, #67FF33", light: " #005C15, #009E25" },
+        [t8.Ac.PREMIUM_TENURE_60_MONTH]: { dark: " #E83068, #FF8F70", light: " #881141, #DD1852" },
+        [t8.Ac.PREMIUM_TENURE_72_MONTH]: { dark: " #829AE8, #DDB4FF, #A2D6FF", light: " #6881D4, #956CB8, #5491A0" },
     },
     ne = {
-        [t7.Ac.PREMIUM_TENURE_1_MONTH]: {
+        [t8.Ac.PREMIUM_TENURE_1_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/76b6239d8631db63ae8ddfae2959791fe02bcc550c376cb35d77ef9df1a62ee5.webm",
             light: "https://cdn.discordapp.com/assets/content/f09f5aa678c2d463109f0ca84a572646c1b6b21974865e84ac92f3c3a3f50b87.webm",
         },
-        [t7.Ac.PREMIUM_TENURE_3_MONTH]: {
+        [t8.Ac.PREMIUM_TENURE_3_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/333650072ffe3aa581594ad0a78d525ce57e9e34bd236acb81db8b75aa25df7c.webm",
             light: "https://cdn.discordapp.com/assets/content/adb6e9b17112ca46167a49c50860b17c3aae5f0e56be9c82baa62ffdd664ad24.webm",
         },
-        [t7.Ac.PREMIUM_TENURE_6_MONTH]: {
+        [t8.Ac.PREMIUM_TENURE_6_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/279e3118d1cfcc6cfa8decab76b4153e4c3c1eff8a2e77888ae51b96c7292888.webm",
             light: "https://cdn.discordapp.com/assets/content/e2d18cff69e5718d2836557c0089cf5056f5e833e25e28b6e98bdbc1503d726f.webm",
         },
-        [t7.Ac.PREMIUM_TENURE_12_MONTH]: {
+        [t8.Ac.PREMIUM_TENURE_12_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/74b1267eebcf0dcd18ac9fb16c89d231604489cfa3d0eebcd71a4c24962e3538.webm",
             light: "https://cdn.discordapp.com/assets/content/20265cc95d50db21c86b4a217c967c535561fcb6bfa733df6ba1d0393ca5f980.webm",
         },
-        [t7.Ac.PREMIUM_TENURE_24_MONTH]: {
+        [t8.Ac.PREMIUM_TENURE_24_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/68ae410145a1ab508c52f2431e5f808b4cd60d89d74d41f07d6a85ce75106a2a.webm",
             light: "https://cdn.discordapp.com/assets/content/7aba50f994ce9e66bacabe14aafb881e43997136887f81054f1f025f032f7aea.webm",
         },
-        [t7.Ac.PREMIUM_TENURE_36_MONTH]: {
+        [t8.Ac.PREMIUM_TENURE_36_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/03f8fb27edf5fc0c15d71326623a871339eab9fc36316afab2fcce955049d726.webm",
             light: "https://cdn.discordapp.com/assets/content/566f4db88f64218ac2df0ac3af6bbc975dcd25044e5fdceb0ee8889b2b13c86c.webm",
         },
-        [t7.Ac.PREMIUM_TENURE_60_MONTH]: {
+        [t8.Ac.PREMIUM_TENURE_60_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/d2e0f57d4f0054e58fa2b13a28e2ccef6168ffd752760b84feff4da9b076912a.webm",
             light: "https://cdn.discordapp.com/assets/content/2bbcfd689cc2c402457c21c93b81c98537936d7e54ac6ac46d6a3133519b0101.webm",
         },
-        [t7.Ac.PREMIUM_TENURE_72_MONTH]: {
+        [t8.Ac.PREMIUM_TENURE_72_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/2d56eadb5dd14d8bc5d74a55d04cef85bfc2d083b6b0ea53f389c9f34993237a.webm",
             light: "https://cdn.discordapp.com/assets/content/c5e4aed8b111912db02d0aa12a73d162720f27aaf432000378344e94cde1ec65.webm",
         },
@@ -754,20 +754,20 @@ function ni() {
     let e = (0, c.bG)([t0.Ay], () => t0.Ay.useReducedMotion),
         t = (0, t1.A)((e) => e.shouldRenderTenureLevelUp),
         n = (function () {
-            let e = t4(),
+            let e = t9(),
                 t = (0, t2.M)((0, t3.Ay)());
             if (null == e) return null;
-            let n = t9[e],
+            let n = t4[e],
                 i = ne[e],
                 l = {
                     currentBadge: (0, t5.e0)(e),
                     currentBadgeTextGradient: t ? n?.dark : n?.light,
                     levelUpVideoSrc: t ? i?.dark : i?.light,
                 },
-                r = t7.sp.indexOf(e);
+                r = t8.sp.indexOf(e);
             if (r > 0) {
-                let e = t7.sp[r - 1],
-                    n = t9[e];
+                let e = t8.sp[r - 1],
+                    n = t4[e];
                 ((l.prevBadge = (0, t5.e0)(e)), (l.prevBadgeTextGradient = t ? n?.dark : n?.light));
             }
             return l;
@@ -1046,10 +1046,10 @@ var nF = n(290863),
     n3 = n(385113),
     n5 = n(352003),
     n6 = n(429913),
-    n8 = n(334074),
-    n7 = n(633075),
-    n4 = n(667049),
-    n9 = n(46653),
+    n7 = n(334074),
+    n8 = n(633075),
+    n9 = n(667049),
+    n4 = n(46653),
     ie = n(90165),
     it = n(403362),
     ii = n(49999),
@@ -1057,16 +1057,16 @@ var nF = n(290863),
 function ir(e) {
     let { targetElementRef: t, onClose: r } = e,
         [a, s] = l.useState(!1),
-        o = (0, c.bG)([n9.default], () => n9.default.getId()),
+        o = (0, c.bG)([n4.default], () => n4.default.getId()),
         { eligibleApplications: u, markAsDismissed: m } = (function () {
             let e = (0, c.yK)([n3.A], () => n3.A.getFeaturedApplicationIds());
             ((0, n5.A)(e),
                 l.useEffect(() => {
                     (0, n2.X)();
                 }, []));
-            let t = (0, c.bG)([n9.default], () => n9.default.getId()),
-                n = (0, n4.A)(t),
-                i = l.useMemo(() => n.filter((e) => e instanceof n7.R), [n]),
+            let t = (0, c.bG)([n4.default], () => n4.default.getId()),
+                n = (0, n9.A)(t),
+                i = l.useMemo(() => n.filter((e) => e instanceof n8.R), [n]),
                 r = (0, n6.A)(e),
                 a = l.useMemo(() => r.filter(it.Vq), [r]),
                 s = (0, c.cf)([ie.A], () => {
@@ -1085,10 +1085,10 @@ function ir(e) {
                         return null != n && e - n < 7776e6;
                     });
                 }, [a, i, s]),
-                { eligibleToShow: u, markAsDismissed: m } = (0, n8.hj)({
+                { eligibleToShow: u, markAsDismissed: m } = (0, n7.hj)({
                     applications: o,
                     dismissibleContent: d.M.APP_WIDGET_V2_PROFILE_UPSELL_COACHMARK,
-                    cooldownConfig: n8.SH,
+                    cooldownConfig: n7.SH,
                 });
             return {
                 eligibleApplications: l.useMemo(() => o.filter((e) => u.includes(e.id)), [o, u]),
@@ -2208,12 +2208,12 @@ function iY(e) {
         alignmentStrategy: "edge",
         align: "left",
         caretConfig: { align: "start" },
-        title: eK.intl.string(e9.default.gY1STb),
-        body: eK.intl.string(e9.default["Vlu+rH"]),
+        title: eK.intl.string(e4.default.gY1STb),
+        body: eK.intl.string(e4.default["Vlu+rH"]),
         onRequestClose: () => n(ii.i.USER_DISMISS),
         actions: [
             {
-                text: eK.intl.string(e9.default.e3fPDg),
+                text: eK.intl.string(e4.default.e3fPDg),
                 onClick: async () => {
                     (await (0, eZ.D)("relaunch_coachmark")) && n(ii.i.TAKE_ACTION);
                 },
@@ -2266,7 +2266,7 @@ function i5(e) {
         { analyticsLocations: a } = (0, k.Ay)(),
         s = (0, l.useRef)(null),
         o = (0, c.bG)([iJ.A], () => iJ.A.isFocused()),
-        u = (0, iZ.L)(t7.PremiumTypes.TIER_2),
+        u = (0, iZ.L)(t8.PremiumTypes.TIER_2),
         d = (0, l.useCallback)(() => {
             t(ii.i.TAKE_ACTION);
             let e = eP.default.getCurrentUser();
@@ -2307,10 +2307,10 @@ function i5(e) {
     });
 }
 var i6 = n(45780),
-    i8 = n(696451),
-    i7 = n(71393),
-    i4 = n(685073),
-    i9 = n(73153);
+    i7 = n(696451),
+    i8 = n(71393),
+    i9 = n(685073),
+    i4 = n(73153);
 let le = { lastSeenInfos: {} },
     lt = le;
 class ln extends c.Ay.PersistedStore {
@@ -2326,7 +2326,7 @@ class ln extends c.Ay.PersistedStore {
         return lt.lastSeenInfos[e] ?? null;
     }
 }
-let li = new ln(i9.h, {
+let li = new ln(i4.h, {
     GUILD_TAG_CHANGED_COACHMARK_SEEN: function (e) {
         let { guildId: t, lastSeenInfo: n } = e;
         lt.lastSeenInfos[t] = n;
@@ -2338,10 +2338,10 @@ let li = new ln(i9.h, {
 var ll = n(514661);
 let lr = new iX.A("GuildTagAvailableCoachmark");
 function la(e) {
-    let t = (0, c.bG)([i7.A], () => i7.A.getGuild(e.guildId));
+    let t = (0, c.bG)([i8.A], () => i8.A.getGuild(e.guildId));
     function n(n) {
         (t?.profile?.tag != null &&
-            i9.h.dispatch({
+            i4.h.dispatch({
                 type: "GUILD_TAG_CHANGED_COACHMARK_SEEN",
                 guildId: t.id,
                 lastSeenInfo: { tag: t.profile.tag },
@@ -2349,7 +2349,7 @@ function la(e) {
             e.onDismiss?.(n));
     }
     let { isAdopting: l, onAdoptTag: r, onEditProfile: a } = (0, ll.A)(t?.id ?? null, () => n(ii.i.TAKE_ACTION));
-    if (null == t || !(0, i4.q0)(t))
+    if (null == t || !(0, i9.q0)(t))
         return (lr.error("GuildTagChangedCoachmark rendered without guildId for a guild with tags."), e.children);
     let s = [
         { text: eK.intl.string(eK.t.jwEaiX), loading: l, onClick: r, variant: "primary" },
@@ -2377,12 +2377,12 @@ function la(e) {
     });
 }
 function ls(e) {
-    let t = (0, c.bG)([i7.A], () => i7.A.getGuild(e.guildId));
+    let t = (0, c.bG)([i8.A], () => i8.A.getGuild(e.guildId));
     function n(t) {
         e.onDismiss?.(t);
     }
     let { isAdopting: l, onAdoptTag: r, onEditProfile: a } = (0, ll.A)(t?.id ?? null, () => n(ii.i.TAKE_ACTION));
-    if (null == t || !(0, i4.q0)(t))
+    if (null == t || !(0, i9.q0)(t))
         return (lr.error("GuildTagAvailableCoachmark rendered without guildId for a guild with tags."), e.children);
     let s = [
         { text: eK.intl.string(eK.t.jwEaiX), loading: l, onClick: r, variant: "primary" },
@@ -2414,7 +2414,7 @@ var lo = n(843010),
     lc = n(208223);
 function ld(e) {
     let { groupName: t, targetElementRef: n } = e,
-        l = t4(),
+        l = t9(),
         r = (0, c.bG)([t0.Ay], () => t0.Ay.useReducedMotion),
         a = (0, t1.A)((e) => e.isOpen),
         s = (0, lo.G)(),
@@ -2439,8 +2439,8 @@ function ld(e) {
 }
 function lm(e) {
     let { recentlyLeveledTenureBadge: t, markAsDismissed: n, targetElementRef: r, shouldShow: a } = e,
-        s = t7.sp.indexOf(t),
-        o = (0, lc.I)(t7.sp[s > 0 ? s - 1 : s]).ambient,
+        s = t8.sp.indexOf(t),
+        o = (0, lc.I)(t8.sp[s > 0 ? s - 1 : s]).ambient,
         u = (0, l.useCallback)(() => {
             (n(ii.i.TAKE_ACTION),
                 t1.A.setState({ shouldRenderTenureLevelUp: !0 }),
@@ -2449,7 +2449,7 @@ function lm(e) {
         c = (0, l.useCallback)(() => {
             n(ii.i.USER_DISMISS);
         }, [n]),
-        d = t7.VD[t],
+        d = t8.VD[t],
         m = eK.intl.formatToPlainString(eK.t.ewkaVR, {
             timeMilestone: (0, lu.T)(d.id, d.tenureReqNumMonths)?.toLocaleLowerCase(),
         }),
@@ -2507,18 +2507,18 @@ function lh(e) {
                 { shouldShow: n = !0 } = t,
                 i = (0, i6.G$)(d.V.ADOPT_CLAN_IDENTITY_NOTICE, e ?? ""),
                 l = (0, c.bG)(
-                    [i7.A, eP.default, i8.Ay],
+                    [i8.A, eP.default, i7.Ay],
                     () => {
                         if (null === e) return !1;
-                        let t = i7.A.getGuild(e);
-                        if (void 0 === t || !(0, i4.Rg)(t) || null == t.profile || null === t.profile.tag) return !1;
+                        let t = i8.A.getGuild(e);
+                        if (void 0 === t || !(0, i9.Rg)(t) || null == t.profile || null === t.profile.tag) return !1;
                         let n = eP.default.getCurrentUser();
                         if (
                             void 0 === n ||
                             (n.primaryGuild?.identityGuildId === t.id && n.primaryGuild?.tag === t.profile.tag)
                         )
                             return !1;
-                        let i = i8.Ay.getMember(e, n.id);
+                        let i = i7.Ay.getMember(e, n.id);
                         return null != i && !i.isPending;
                     },
                     [e],
@@ -2531,7 +2531,7 @@ function lh(e) {
                 i = e?.primaryGuild,
                 l = i?.identityGuildId ?? null,
                 r = (0, c.bG)([li], () => (null === l ? null : li.getGuildLastSeenInfo(l))),
-                a = (0, c.bG)([i7.A], () => i7.A.getGuild(l)?.profile?.tag),
+                a = (0, c.bG)([i8.A], () => i8.A.getGuild(l)?.profile?.tag),
                 s = null != a && i?.identityGuildId === l && i?.tag === null,
                 o = null != l && r?.tag === a,
                 u = null !== l && s && !o;
@@ -2740,7 +2740,7 @@ class lO extends c.Ay.Store {
         return lR[e] ?? !1;
     }
 }
-let lM = new lO(i9.h, {
+let lM = new lO(i4.h, {
     CALL_FEEDBACK_TUTORIAL_SHOW: function (e) {
         let { tutorialKey: t } = e;
         lR[t] = !0;
@@ -3053,8 +3053,8 @@ function l6(e) {
         actions: [{ text: eK.intl.string(eK.t.eOoTMX), variant: "primary", onClick: o }],
     });
 }
-var l8 = n(415443);
-function l7(e) {
+var l7 = n(415443);
+function l8(e) {
     let t,
         n,
         {
@@ -3083,7 +3083,7 @@ function l7(e) {
         }, [a]),
         g = ef.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, l8.A)("1796154483604", !0);
+        let e = (0, l7.A)("1796155391355", !0);
         t =
             null != e
                 ? eK.intl.formatToPlainString(eK.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
@@ -3130,8 +3130,8 @@ function l7(e) {
         })
     );
 }
-var l4 = n(358285);
-let l9 = iB.Ay.getEnableHardwareAcceleration() ? f.Js : f.eu,
+var l9 = n(358285);
+let l4 = iB.Ay.getEnableHardwareAcceleration() ? f.Js : f.eu,
     re = 2.5 * tv.A.Millis.SECOND,
     rt = 2 * tv.A.Millis.MINUTE,
     rn = 5 * tv.A.Millis.SECOND;
@@ -3211,7 +3211,7 @@ function ri(e) {
                           openedAt: t,
                           onClose: n,
                           setPopoutRef: l,
-                          className: a()(l4.dI, { [l4.UU]: O }),
+                          className: a()(l9.dI, { [l9.UU]: O }),
                       });
                   },
                   position: "top",
@@ -3234,7 +3234,7 @@ function ri(e) {
                           onClick: (t) => {
                               (e.onClick?.(t), d?.(t));
                           },
-                          className: a()(l4.Q9, { [l4.ZQ]: null != A }),
+                          className: a()(l9.Q9, { [l9.ZQ]: null != A }),
                           children: [
                               (0, i.jsx)(g.D, {
                                   ...m,
@@ -3243,20 +3243,20 @@ function ri(e) {
                                   },
                                   "aria-label": eK.intl.string(eK.t["5fWB8U"]),
                                   focusProps: { ringTarget: _ },
-                                  className: l4.$n,
+                                  className: l9.$n,
                                   "data-jump-section": C,
                               }),
-                              (0, i.jsx)(l9, {
+                              (0, i.jsx)(l4, {
                                   size: p._3.SIZE_32,
                                   src: u.getAvatarURL(void 0, 28, !1),
                                   avatarDecoration: b,
                                   status: o ? er.clD.STREAMING : c,
                                   voiceStatus: (0, p.n$)(n, r),
                                   voiceDb: s,
-                                  className: l4.my,
+                                  className: l9.my,
                                   "aria-hidden": !0,
                               }),
-                              (0, i.jsx)("div", { className: l4.oM, children: f(T) }),
+                              (0, i.jsx)("div", { className: l9.oM, children: f(T) }),
                           ],
                       });
                   },
@@ -4261,7 +4261,7 @@ class rl extends l.PureComponent {
                         activities: t,
                         applicationStream: n,
                         voiceChannel: s,
-                        textClassName: l4.XD,
+                        textClassName: l9.XD,
                         hideTooltip: !0,
                     }),
                 ],
@@ -4276,7 +4276,7 @@ class rl extends l.PureComponent {
                   forceHover: e,
                   children: [
                       (0, i.jsx)(A.A, { children: n_.Ay.humanizeStatus(r) }),
-                      (0, i.jsx)(eo.A, { activity: o, emojiClassName: l4.Zg, className: l4.WO }),
+                      (0, i.jsx)(eo.A, { activity: o, emojiClassName: l9.Zg, className: l9.WO }),
                   ],
               })
             : null != r && r !== er.clD.UNKNOWN && l.hasUniqueUsername()
@@ -4294,9 +4294,9 @@ class rl extends l.PureComponent {
             : (0, i.jsxs)(i.Fragment, {
                   children: [
                       (0, i.jsx)("div", {
-                          className: l4.eW,
+                          className: l9.eW,
                           children: (0, i.jsx)(iH.A, {
-                              className: a()({ [l4.e8]: null != e }),
+                              className: a()({ [l9.e8]: null != e }),
                               children: (0, i.jsx)(ed.A, {
                                   userName: n,
                                   displayNameStyles: e,
@@ -4307,7 +4307,7 @@ class rl extends l.PureComponent {
                           }),
                       }),
                       (0, i.jsx)("div", {
-                          className: l4.XP,
+                          className: l9.XP,
                           children: (0, i.jsx)(iV.A, { children: this.renderStatus() }),
                       }),
                   ],
@@ -4347,7 +4347,7 @@ class rl extends l.PureComponent {
                   children: (e) =>
                       (0, i.jsxs)("div", {
                           ref: this.containerRef,
-                          className: a()(l4.kL, { [l4.UG]: null != n, [l4.bc]: !l, [l4.G5]: r }),
+                          className: a()(l9.kL, { [l9.UG]: null != n, [l9.bc]: !l, [l9.G5]: r }),
                           onMouseEnter: this.handleMouseEnter,
                           onMouseLeave: this.handleMouseLeave,
                           children: [
@@ -4401,17 +4401,17 @@ function rr(e) {
         S = (0, J.K)(x);
     function N() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : [];
-        return (0, i.jsx)(l7, {
+        return (0, i.jsx)(l8, {
             webBuildOverride: c,
             onClick: A,
             onContextMenu: E,
             dismissibleContents: [...C.settings, ...e],
-            iconForeground: null != x ? l4.t4 : void 0,
+            iconForeground: null != x ? l9.t4 : void 0,
             nameplate: x,
         });
     }
     return (0, i.jsxs)("div", {
-        className: l4.Uo,
+        className: l9.Uo,
         style: S,
         children: [
             (0, i.jsx)(lU, {
@@ -4424,7 +4424,7 @@ function rr(e) {
                 onMouseLeave: m,
                 onClick: p,
                 onContextMenu: h,
-                iconForeground: null != x ? l4.t4 : void 0,
+                iconForeground: null != x ? l9.t4 : void 0,
                 nameplate: x,
                 shouldShowSpeakingWhileMutedTooltip: u,
                 shouldShowInputDeviceChangedTooltip: !u && "input" === b,
@@ -4437,7 +4437,7 @@ function rr(e) {
                 onClick: f,
                 onContextMenu: g,
                 awaitingRemote: r,
-                iconForeground: null != x ? l4.t4 : void 0,
+                iconForeground: null != x ? l9.t4 : void 0,
                 nameplate: x,
                 shouldShowOutputDeviceChangedTooltip: "output" === b,
                 dismissTooltips: y,
@@ -4473,7 +4473,7 @@ function ra(e) {
 }
 function rs() {
     let e = (0, c.bG)([eP.default], () => eP.default.getCurrentUser()),
-        t = (0, c.bG)([n9.default], () => n9.default.getId()),
+        t = (0, c.bG)([n4.default], () => n4.default.getId()),
         {
             activities: n,
             streaming: r,

@@ -87,21 +87,22 @@ function B() {
     );
 }
 function V(e, t, n) {
-    let i = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
-    if ((arguments.length > 4 && void 0 !== arguments[4] && arguments[4], U.delete(e), null == t)) {
+    let i = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
+        r = !(arguments.length > 4) || void 0 === arguments[4] || arguments[4];
+    if ((U.delete(e), null == t)) {
         let n = L.A.getGuildId();
         v[w(n)] === e && (t = n);
     }
-    let r = null != C.A.getGuild(t) ? t : null,
-        a = !1;
-    l === e && ((l = null), (a = !0));
-    let s = w(r),
-        o = i && null != n ? n : x(s),
-        d = v[s] === e;
-    (d && ((v[s] = o), (a = !0)),
-        null != r && M[r] === e && (delete M[r], (a = !0)),
-        L.A.getGuildId() === r && d && (0, p.bG)(y.BVt.CHANNEL(t, o)),
-        a && G());
+    let a = null != C.A.getGuild(t) ? t : null,
+        s = !1;
+    r && l === e && ((l = null), (s = !0));
+    let o = w(a),
+        d = i && null != n ? n : x(o),
+        c = v[o] === e;
+    (c && ((v[o] = d), (s = !0)),
+        null != a && M[a] === e && (delete M[a], (s = !0)),
+        L.A.getGuildId() === a && c && (0, p.bG)(y.BVt.CHANNEL(t, d)),
+        s && G());
 }
 function H(e) {
     let { type: t, channel: n } = e;
