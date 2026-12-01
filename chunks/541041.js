@@ -269,7 +269,7 @@ let R = l.memo(function (e) {
     return (
         "IMAGE" === T &&
             (x = Y
-                ? (0, i.jsx)(u.Ay, {
+                ? (0, i.jsx)(u.A, {
                       ...U,
                       src: F,
                       width: k,

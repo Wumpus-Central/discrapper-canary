@@ -805,7 +805,7 @@ function tr(e) {
     return (0, eQ.$o)({ ...e, className: tl.tN, mediaPlayerClassName: tl.yf });
 }
 function to(e) {
-    return (0, i.jsx)(eq.Ay, { ...e });
+    return (0, i.jsx)(eq.A, { ...e });
 }
 function tc(e) {
     let t,
@@ -1073,7 +1073,7 @@ function th(e) {
 }
 function tp(e) {
     let { containerClassName: t, className: l, ...n } = e;
-    return (0, i.jsx)(eq.Ay, { ...n, className: a()(l, t) });
+    return (0, i.jsx)(eq.A, { ...n, className: a()(l, t) });
 }
 let tg = { width: 1280, height: 720 },
     tx = { width: 640, height: 360 },

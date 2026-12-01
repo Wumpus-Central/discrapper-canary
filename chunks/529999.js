@@ -83,7 +83,7 @@ function N(t) {
                 null != n &&
                     (0, l.jsx)("div", {
                         className: L.cR,
-                        children: (0, l.jsx)(w.Ay, { src: n, alt: "", width: 56, height: 56 }),
+                        children: (0, l.jsx)(w.A, { src: n, alt: "", width: 56, height: 56 }),
                     }),
                 u,
             ],

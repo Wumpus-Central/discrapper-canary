@@ -18,7 +18,7 @@ function f(e) {
         gap: 4,
         children: [
             null != a
-                ? (0, s.jsx)(d.Ay, { width: 16, height: 16, src: a, className: E.In })
+                ? (0, s.jsx)(d.A, { width: 16, height: 16, src: a, className: E.In })
                 : (0, s.jsx)("div", { className: E.Fi }),
             (0, s.jsx)(o.E, { variant: "body-xs/medium", children: n }),
         ],

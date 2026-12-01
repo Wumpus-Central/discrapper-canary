@@ -46,7 +46,7 @@ class c extends s.Component {
             alt: B = o.intl.string(o.t.FlNoSV),
             ...H
         } = this.props;
-        return (0, l.jsx)(r.Ay, {
+        return (0, l.jsx)(r.A, {
             alt: B,
             className: n,
             src: c,

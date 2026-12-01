@@ -14,8 +14,8 @@ var s = t(477900),
     g = t(707554),
     j = t(346055),
     f = t(534514),
-    v = t(805251),
-    A = t(834730),
+    A = t(805251),
+    v = t(834730),
     p = t(863610),
     N = t(534890),
     b = t(866665),
@@ -33,7 +33,7 @@ var s = t(477900),
     T = t(390248),
     z = t(338717),
     R = t(954403),
-    F = t(273185),
+    F = t(373570),
     G = t(294520),
     W = t(505527),
     B = t(863439),
@@ -77,8 +77,8 @@ let eg = l.memo(function (e) {
         } = e,
         {
             channel: f,
-            isOpen: v,
-            messageCount: A,
+            isOpen: A,
+            messageCount: v,
             firstMessage: p,
             content: N,
             media: b,
@@ -110,13 +110,13 @@ let eg = l.memo(function (e) {
         "data-item-id": n,
         onClick: _,
         onContextMenu: P,
-        className: i()(em.kL, d, { [em.nT]: v }),
+        className: i()(em.kL, d, { [em.nT]: A }),
         children: [
             (0, s.jsx)(x.D, {
                 onClick: _,
                 focusProps: { ringTarget: C },
                 onContextMenu: P,
-                "aria-label": eh.intl.formatToPlainString(eh.t.pgYN6c, { title: y ?? "", count: A }),
+                "aria-label": eh.intl.formatToPlainString(eh.t.pgYN6c, { title: y ?? "", count: v }),
                 className: em.Kv,
                 onFocus: R,
                 onBlur: F,
@@ -136,7 +136,7 @@ let eg = l.memo(function (e) {
                     }),
                     (0, s.jsx)(j.M, {
                         enabled: !z,
-                        children: (0, s.jsx)(eA, { channel: f, firstMessage: p, facepileRef: L }),
+                        children: (0, s.jsx)(ev, { channel: f, firstMessage: p, facepileRef: L }),
                     }),
                 ],
             }),
@@ -184,7 +184,7 @@ function ej(e) {
                                             className: em.pr,
                                             children: (0, s.jsx)("span", {
                                                 className: em.Ad,
-                                                children: (0, s.jsx)(v.E, { type: "new", variant: "primary" }),
+                                                children: (0, s.jsx)(A.E, { type: "new", variant: "primary" }),
                                             }),
                                         }),
                                 ],
@@ -194,14 +194,14 @@ function ej(e) {
                             m &&
                             (0, s.jsx)("div", {
                                 className: em.gi,
-                                children: (0, s.jsx)(v.E, { type: "new", variant: "primary" }),
+                                children: (0, s.jsx)(A.E, { type: "new", variant: "primary" }),
                             }),
                     ],
                 }),
             }),
             (0, s.jsx)("div", {
                 className: em.iU,
-                children: (0, s.jsx)(ev, { channel: n, message: t, content: a, hasMediaAttachment: r, hasUnreads: o }),
+                children: (0, s.jsx)(eA, { channel: n, message: t, content: a, hasMediaAttachment: r, hasUnreads: o }),
             }),
         ],
     });
@@ -213,7 +213,7 @@ function ef(e) {
         i = l.useMemo(() => (0, M.th)(t && null != a ? a : "", !0), [t, a]);
     return (0, s.jsx)(R.G.Provider, { value: i, children: (0, s.jsx)(R.z, { text: n ?? "" }) });
 }
-let ev = l.memo(function (e) {
+let eA = l.memo(function (e) {
     let { message: n, channel: t, content: l, hasMediaAttachment: a, hasUnreads: r } = e,
         { isBlocked: c, isIgnored: d } = (0, m.cf)([J.A], () => ({
             isBlocked: null != n && J.A.isBlockedForMessage(n),
@@ -224,14 +224,14 @@ let ev = l.memo(function (e) {
         h = H.gs.useSetting(),
         x = null;
     if (c)
-        x = (0, s.jsx)(A.E, {
+        x = (0, s.jsx)(v.E, {
             className: em.Wv,
             variant: "body-sm/medium",
             color: "text-muted",
             children: eh.intl.string(eh.t.Lkp2fB),
         });
     else if (d)
-        x = (0, s.jsx)(A.E, {
+        x = (0, s.jsx)(v.E, {
             className: em.Wv,
             variant: "body-sm/medium",
             color: "text-muted",
@@ -248,14 +248,14 @@ let ev = l.memo(function (e) {
                   });
         x =
             null != t
-                ? (0, s.jsx)(A.E, {
+                ? (0, s.jsx)(v.E, {
                       variant: "body-sm/semibold",
                       color: r ? "text-default" : "text-muted",
                       children: t,
                   })
                 : a
                   ? null
-                  : (0, s.jsx)(A.E, {
+                  : (0, s.jsx)(v.E, {
                         tag: "span",
                         variant: "body-sm/medium",
                         color: r ? "text-default" : "text-muted",
@@ -272,7 +272,7 @@ let ev = l.memo(function (e) {
         ],
     });
 });
-function eA(e) {
+function ev(e) {
     let { channel: n, facepileRef: t, firstMessage: l } = e,
         a = (0, w.m)(n.id),
         i = l?.reactions != null && l.reactions.length > 0;
@@ -314,7 +314,7 @@ function ep(e) {
                 : (0, s.jsx)("div", { className: em.gv, children: a }),
             null == r
                 ? null
-                : (0, s.jsxs)(A.E, {
+                : (0, s.jsxs)(v.E, {
                       className: em.bU,
                       variant: "body-sm/semibold",
                       color: "text-brand",
@@ -379,7 +379,7 @@ function ey(e) {
         i = null == a ? null : eh.intl.formatToPlainString(eh.t["13euCd"], { timestamp: (0, Y.i$)(o()(a), "LLLL") });
     return (0, s.jsx)(b.m, {
         text: i,
-        children: (0, s.jsx)(A.E, {
+        children: (0, s.jsx)(v.E, {
             className: em.__invalid_activityText,
             variant: "body-sm/normal",
             color: "text-default",
@@ -421,7 +421,7 @@ function eM(e) {
 function ek(e) {
     let { firstMedia: n, shouldObscure: t, obscureReason: l, shouldShowAgeVerification: a } = e,
         r = (0, m.bG)([Q.A], () => Q.A.isFocused()),
-        c = (0, F.ge)(n.src),
+        c = (0, F.yt)(n.src, n.srcIsAnimated),
         d = H.kt.useSetting(),
         o = (0, G.rx)(l),
         { src: u, width: h, height: x, alt: g } = n;

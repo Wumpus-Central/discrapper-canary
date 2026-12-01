@@ -19,8 +19,8 @@ var l = t(477900),
     b = t(408018),
     v = t(915089),
     w = t(123363),
-    y = t(135621),
-    j = t(378570),
+    j = t(135621),
+    y = t(378570),
     I = t(223863),
     S = t(151054),
     k = t(734057),
@@ -102,7 +102,7 @@ function z(e) {
             inputValue: o,
             setInputValue: c,
         } = e,
-        u = (0, y.A)(),
+        u = (0, j.A)(),
         d = (0, V.QK)(i),
         h = (0, H.VF)(),
         { textValue: m, richValue: g } = o,
@@ -200,14 +200,14 @@ var ep = t(573435),
     eb = t(619517),
     ev = t(448381),
     ew = t(74096),
-    ey = t(538355),
-    ej = t(253932),
+    ej = t(538355),
+    ey = t(253932),
     eI = t(659674),
     eS = t(739126);
 let ek = { formatInline: !0, allowLinks: !0, allowHeading: !0, allowList: !0, hideSimpleEmbedContent: !1 };
 function eR(e) {
     let { message: n, forwardOptions: t, channel: r } = e,
-        o = ej.hH.useSetting(),
+        o = ey.hH.useSetting(),
         {
             attachments: c,
             embeds: d,
@@ -235,7 +235,7 @@ function eR(e) {
         })({ message: n, channel: r, forwardOptions: t }),
         f = (0, ea._S)(g),
         x = a.useMemo(() => n.merge({ content: g.content, embeds: g.embeds, customRenderedContent: null }), [g, n]),
-        { content: C } = (0, ey.A)(h ? x : null, ek),
+        { content: C } = (0, ej.A)(h ? x : null, ek),
         A = c.length,
         p = null,
         b = null,
@@ -256,19 +256,19 @@ function eR(e) {
                 ? (v = (0, l.jsxs)("div", {
                       className: $()(eS.cR, eS.JZ),
                       children: [
-                          (0, l.jsx)(eb.Ay, { className: eS.xn, src: c[0].proxy_url, width: 56, height: 56 }),
+                          (0, l.jsx)(eb.A, { className: eS.xn, src: c[0].proxy_url, width: 56, height: 56 }),
                           (0, l.jsx)(en.CirclePlayIcon, { className: eS.uZ, size: "md", color: "white" }),
                       ],
                   }))
                 : A > 0
                   ? (v = (0, l.jsx)("div", {
                         className: eS.cR,
-                        children: (0, l.jsx)(eb.Ay, { src: c[0].proxy_url, width: 56, height: 56 }),
+                        children: (0, l.jsx)(eb.A, { src: c[0].proxy_url, width: 56, height: 56 }),
                     }))
                   : d[0]?.thumbnail?.proxyURL != null &&
                     (v = (0, l.jsx)("div", {
                         className: eS.cR,
-                        children: (0, l.jsx)(eb.Ay, { src: d[0].thumbnail.proxyURL, width: 56, height: 56 }),
+                        children: (0, l.jsx)(eb.A, { src: d[0].thumbnail.proxyURL, width: 56, height: 56 }),
                     })));
     }
     return (
@@ -382,29 +382,29 @@ function eN(e) {
         ef = (0, s.bG)([R.A], () => (null != el ? R.A.getDraft(el.channel_id, R.C.ForwardContextMessage) : "")),
         [ex, eC] = a.useState(() => (0, b.ur)(ef)),
         eA = (0, V.M6)(ec),
-        ep = (0, y.A)(),
+        ep = (0, j.A)(),
         [eb, ev] = a.useState(""),
-        { results: ew, updateSearchText: ey } = (0, S.R)({
+        { results: ew, updateSearchText: ej } = (0, S.R)({
             selectedDestinations: ec,
             originDestination: ee,
             includeMissingDMs: !0,
             channelFilter: B,
         }),
-        ej = a.useCallback(
+        ey = a.useCallback(
             (e) => {
-                (ev(e), ey(e));
+                (ev(e), ej(e));
             },
-            [ey],
+            [ej],
         ),
         eI = a.useCallback(
             (e) => {
-                (ej(e), (eo.current += 1), "" !== e && null != Z && null != $ && er(Z, $));
+                (ey(e), (eo.current += 1), "" !== e && null != Z && null != $ && er(Z, $));
             },
-            [Z, $, er, ej],
+            [Z, $, er, ey],
         ),
         eS = a.useCallback(() => {
-            ej("");
-        }, [ej]),
+            ey("");
+        }, [ey]),
         ek = a.useCallback(async () => {
             (null != Z &&
                 null != $ &&
@@ -448,7 +448,7 @@ function eN(e) {
                         c.O.announce(J.intl.formatToPlainString(e, { name: n, count: t ? ed + 1 : ed - 1 }), "polite");
                     }
                     ((es.current += 1),
-                        t && ej(""),
+                        t && ey(""),
                         eu((n) => {
                             let t = n.findIndex((n) => {
                                 let { type: t, id: l } = n;
@@ -460,7 +460,7 @@ function eN(e) {
                         }));
                 }
             },
-            [Z, ed, eh, $, eb, ec, ej, ei],
+            [Z, ed, eh, $, eb, ec, ey, ei],
         ),
         eD = a.useCallback(
             async function (e) {
@@ -502,7 +502,7 @@ function eN(e) {
                     F?.(),
                     i &&
                         (await w.A.fetchMessages({ channelId: o[0] }),
-                        (0, j.iN)(o[0], { openTextInVoiceIfVoiceChannel: !0 })));
+                        (0, y.iN)(o[0], { openTextInVoiceIfVoiceChannel: !0 })));
                 let c = await G.sendForwards(s, o, { ...E, withMessage: a }),
                     u = o.some((e) => {
                         let n = k.A.getChannel(e);

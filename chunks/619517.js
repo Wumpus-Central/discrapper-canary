@@ -6,21 +6,19 @@ var s = i(477900),
     l = i(251843),
     d = i(945810),
     h = i(693875),
-    u = i(776231),
-    c = i(913379),
+    c = i(776231),
+    u = i(913379),
     g = i(964404),
     p = i(544180),
     m = i(129230),
     y = i(486020),
     v = i(515718),
     _ = i(835517),
-    A = i(652215),
+    A = i(373570),
+    L = i(652215),
     b = i(838541);
-let L = /\.gif($|\?|#)/i,
-    f = /\.webp($|\?|#)/i,
-    R = /\.avif($|\?|#)/i,
-    I = /\.png($|\?|#)/i;
-class S extends a.Component {
+let R = /\.png($|\?|#)/i;
+class f extends a.Component {
     static visibilityObserver = new o.j({ threshold: 0.6 });
     static _lazyLoadTargets = new WeakMap();
     static _lazyLoadIO =
@@ -29,10 +27,10 @@ class S extends a.Component {
                   (e) => {
                       for (let t of e)
                           if (t.isIntersecting) {
-                              let e = S._lazyLoadTargets.get(t.target);
+                              let e = f._lazyLoadTargets.get(t.target);
                               null != e &&
-                                  (S._lazyLoadIO?.unobserve(t.target),
-                                  S._lazyLoadTargets.delete(t.target),
+                                  (f._lazyLoadIO?.unobserve(t.target),
+                                  f._lazyLoadTargets.delete(t.target),
                                   e._triggerLazyLoad());
                           }
                   },
@@ -50,27 +48,23 @@ class S extends a.Component {
     };
     static isAnimated(e) {
         let { src: t, original: i, animated: s, srcIsAnimated: a } = e;
-        return (
-            s ||
-            L.test(null != i && "" !== i ? i : t) ||
-            (null != a && a && (f.test(null != i && "" !== i ? i : t) || R.test(null != i && "" !== i ? i : t)))
-        );
+        return s || (0, A.yt)(null != i && "" !== i ? i : t, a);
     }
     static isSrcPNG(e) {
         let { src: t } = e;
-        return I.test(t);
+        return R.test(t);
     }
     static isSrcAVIF(e) {
         let { src: t } = e;
-        return R.test(t);
+        return A.p4.test(t);
     }
     static getFormatQuality(e) {
         let { src: t, original: i, animated: s, srcIsAnimated: a, freeze: r = !1 } = e,
             n = null,
             o = null;
         return (
-            y.QB && (r || !S.isAnimated({ src: t, original: i, animated: s, srcIsAnimated: a }))
-                ? ((n = "webp"), (S.isSrcPNG({ src: t }) || S.isSrcAVIF({ src: t })) && (o = "lossless"))
+            y.QB && (r || !f.isAnimated({ src: t, original: i, animated: s, srcIsAnimated: a }))
+                ? ((n = "webp"), (f.isSrcPNG({ src: t }) || f.isSrcAVIF({ src: t })) && (o = "lossless"))
                 : r && (n = "png"),
             { format: n, quality: o }
         );
@@ -80,39 +74,40 @@ class S extends a.Component {
             src: t,
             dimensions: { maxWidth: i, maxHeight: s, imageWidth: a, imageHeight: r },
             options: { srcIsAnimated: n, original: o, animated: l, sourceMetadata: d, freeze: h },
-            callback: c,
+            callback: u,
         } = e;
         if (1 === a && 1 === r) return;
-        let { format: g, quality: p } = S.getFormatQuality({
+        let { format: g, quality: p } = f.getFormatQuality({
                 src: t,
                 original: o,
                 animated: l,
                 srcIsAnimated: n,
                 freeze: h,
             }),
-            m = (0, u.AE)({
+            m = (0, c.AE)({
                 src: t,
                 width: a,
                 height: r,
                 maxWidth: i,
                 maxHeight: s,
                 srcIsAnimated: n,
+                animated: !h,
                 format: g,
                 quality: p,
             }),
             y = performance.now();
-        return (0, u.yt)(m, (e, i) => {
-            (S.trackLoadingCompleted({
+        return (0, c.yt)(m, (e, i) => {
+            (f.trackLoadingCompleted({
                 error: e,
                 imageData: i,
                 trigger: "PRELOAD",
                 startLoadingTime: y,
-                readyState: A.Rv1.READY,
+                readyState: L.Rv1.READY,
                 format: g,
                 quality: p,
                 imageProps: { src: t, width: a, height: r, sourceMetadata: d, original: o },
             }),
-                c?.(e, i));
+                u?.(e, i));
         });
     }
     static async trackLoadingCompleted(e) {
@@ -126,32 +121,32 @@ class S extends a.Component {
             quality: l,
             displayWidth: d = null,
             displayHeight: h = null,
-            imageProps: { src: u, height: y, width: v, original: b, sourceMetadata: L },
+            imageProps: { src: c, height: y, width: v, original: A, sourceMetadata: b },
         } = e;
-        if ((t && c.A.increment({ name: n.K.IMAGE_LOAD_ERROR }), !O.getConfig({ location: "lazy_image" }).enabled))
+        if ((t && u.A.increment({ name: n.K.IMAGE_LOAD_ERROR }), !I.getConfig({ location: "lazy_image" }).enabled))
             return;
-        let f = await fetch(i.url).catch(() => void 0),
-            R = f?.headers?.get("content-length"),
-            I = null != R ? Number(R) : null,
-            S = Math.round(performance.now() - a);
-        m.default.track(A.HAw.IMAGE_LOADING_COMPLETED, {
-            duration_ms: S,
+        let R = await fetch(i.url).catch(() => void 0),
+            f = R?.headers?.get("content-length"),
+            S = null != f ? Number(f) : null,
+            O = Math.round(performance.now() - a);
+        m.default.track(L.HAw.IMAGE_LOADING_COMPLETED, {
+            duration_ms: O,
             requested_height: i.height,
             requested_width: i.width,
             height: y,
             width: v,
-            original_url: b,
-            url: u,
+            original_url: A,
+            url: c,
             requested_url: i.url,
             format: o,
             quality: l,
-            state: t ? A.Rv1.ERROR : r,
+            state: t ? L.Rv1.ERROR : r,
             data_saving_mode: g.Ay.dataSavingMode,
             low_quality_image_mode: g.Ay.dataSavingMode,
             trigger: s,
-            size: I,
-            message_id: L?.message?.id,
-            message_sent_timestamp: L?.message?.timestamp.getTime(),
+            size: S,
+            message_id: b?.message?.id,
+            message_sent_timestamp: b?.message?.timestamp.getTime(),
             device_pixel_ratio: (0, _.A)(),
             display_width: d,
             display_height: h,
@@ -160,51 +155,51 @@ class S extends a.Component {
             service_provider: p.A.getServiceProvider(),
         });
     }
-    state = { readyState: A.Rv1.LOADING, hasMouseOver: !1, hasFocus: !1 };
+    state = { readyState: L.Rv1.LOADING, hasMouseOver: !1, hasFocus: !1 };
     startLoadingTime = performance.now();
     _cancellers = new Set();
     _unmounted = !1;
     _imageRef = a.createRef();
     constructor(e) {
         (super(e),
-            (0, u.LE)(this.getSrc(this.getRatio(), S.isAnimated(this.props))) && (this.state.readyState = A.Rv1.READY));
+            (0, c.LE)(this.getSrc(this.getRatio(), f.isAnimated(this.props))) && (this.state.readyState = L.Rv1.READY));
     }
     componentDidMount() {
         let { readyState: e } = this.state;
-        if (e === A.Rv1.LOADING)
-            if (w.getConfig({ location: "LazyImage_componentDidMount" }).enabled) {
+        if (e === L.Rv1.LOADING)
+            if (S.getConfig({ location: "LazyImage_componentDidMount" }).enabled) {
                 let e = this._imageRef.current;
-                null != e && null != S._lazyLoadIO
-                    ? (S._lazyLoadTargets.set(e, this), S._lazyLoadIO.observe(e))
-                    : this.loadImage(this.getSrc(this.getRatio(), S.isAnimated(this.props)), this.handleImageLoad);
-            } else this.loadImage(this.getSrc(this.getRatio(), S.isAnimated(this.props)), this.handleImageLoad);
-        S.isAnimated(this.props) && this.observeVisibility();
+                null != e && null != f._lazyLoadIO
+                    ? (f._lazyLoadTargets.set(e, this), f._lazyLoadIO.observe(e))
+                    : this.loadImage(this.getSrc(this.getRatio(), f.isAnimated(this.props)), this.handleImageLoad);
+            } else this.loadImage(this.getSrc(this.getRatio(), f.isAnimated(this.props)), this.handleImageLoad);
+        f.isAnimated(this.props) && this.observeVisibility();
     }
     componentDidUpdate(e) {
-        let t = S.isAnimated(this.props);
-        S.isAnimated(e) !== t && (t ? this.observeVisibility() : this.unobserveVisibility());
+        let t = f.isAnimated(this.props);
+        f.isAnimated(e) !== t && (t ? this.observeVisibility() : this.unobserveVisibility());
     }
     componentWillUnmount() {
         this._unmounted = !0;
         let e = this._imageRef.current;
-        (null != e && (S._lazyLoadIO?.unobserve(e), S._lazyLoadTargets.delete(e)),
-            S.isAnimated(this.props) && this.unobserveVisibility(),
+        (null != e && (f._lazyLoadIO?.unobserve(e), f._lazyLoadTargets.delete(e)),
+            f.isAnimated(this.props) && this.unobserveVisibility(),
             this._cancellers.forEach((e) => e()),
             this._cancellers.clear());
     }
     observeVisibility = () => {
-        S.visibilityObserver.observe(this, this._imageRef);
+        f.visibilityObserver.observe(this, this._imageRef);
     };
     unobserveVisibility = () => {
-        S.visibilityObserver.unobserve(this);
+        f.visibilityObserver.unobserve(this);
     };
     getSrc(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
             i = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
             { src: s, width: a, height: r, maxWidth: n, maxHeight: o, mediaLayoutType: l } = this.props,
             d = l === b.d.MOSAIC && !i,
-            { format: h, quality: c } = S.getFormatQuality({ ...this.props, freeze: t });
-        return (0, u.AE)({
+            { format: h, quality: u } = f.getFormatQuality({ ...this.props, freeze: t });
+        return (0, c.AE)({
             src: s,
             width: a,
             height: r,
@@ -212,7 +207,7 @@ class S extends a.Component {
             maxWidth: d ? n : void 0,
             maxHeight: d ? o : void 0,
             format: h,
-            quality: c,
+            quality: u,
             animated: !t,
             srcIsAnimated: this.props.srcIsAnimated,
         });
@@ -243,23 +238,23 @@ class S extends a.Component {
     }
     _triggerLazyLoad() {
         this._unmounted ||
-            this.state.readyState !== A.Rv1.LOADING ||
-            this.loadImage(this.getSrc(this.getRatio(), S.isAnimated(this.props)), this.handleImageLoad);
+            this.state.readyState !== L.Rv1.LOADING ||
+            this.loadImage(this.getSrc(this.getRatio(), f.isAnimated(this.props)), this.handleImageLoad);
     }
     loadImage(e, t) {
         let { width: i, height: s } = this.props;
         if (((this.startLoadingTime = performance.now()), 1 === i && 1 === s)) return;
-        let a = (0, u.yt)(e, (e, i) => {
+        let a = (0, c.yt)(e, (e, i) => {
             (null != a && this._cancellers.delete(a), t?.(e, i));
         });
         null != a && this._cancellers.add(a);
     }
     handleImageLoad = (e, t) => {
         this._unmounted ||
-            this.setState({ readyState: e ? A.Rv1.ERROR : A.Rv1.READY }, () => {
-                let { format: i, quality: s } = S.getFormatQuality(this.props),
+            this.setState({ readyState: e ? L.Rv1.ERROR : L.Rv1.READY }, () => {
+                let { format: i, quality: s } = f.getFormatQuality(this.props),
                     a = this.getDisplayDimensions(this.getRatio());
-                S.trackLoadingCompleted({
+                f.trackLoadingCompleted({
                     error: e,
                     imageData: t,
                     trigger: this.props.trigger ?? "LOAD",
@@ -274,17 +269,17 @@ class S extends a.Component {
             });
     };
     onMouseEnter = (e) => {
-        S.isAnimated(this.props) && this.setState({ hasMouseOver: !0 });
+        f.isAnimated(this.props) && this.setState({ hasMouseOver: !0 });
         let { onMouseEnter: t } = this.props;
         t?.(e);
     };
     onMouseLeave = (e) => {
-        S.isAnimated(this.props) && this.setState({ hasMouseOver: !1 });
+        f.isAnimated(this.props) && this.setState({ hasMouseOver: !1 });
         let { onMouseLeave: t } = this.props;
         t?.(e);
     };
     onFocus = (e) => {
-        S.isAnimated(this.props) && this.setState({ hasFocus: !0 });
+        f.isAnimated(this.props) && this.setState({ hasFocus: !0 });
     };
     onBlur = (e) => {
         let { currentTarget: t, relatedTarget: i } = e;
@@ -311,27 +306,27 @@ class S extends a.Component {
                 original: o,
                 className: d,
                 imageClassName: h,
-                children: u,
-                animated: c,
+                children: c,
+                animated: u,
                 shouldAnimate: g,
                 freeze: p,
                 minWidth: m,
                 minHeight: y,
                 onClick: v,
                 renderAccessory: _,
-                tabIndex: b,
-                limitResponsiveWidth: L,
-                useFullWidth: f,
-                placeholder: R,
-                placeholderVersion: I,
-                dataSafeSrc: O,
-                srcIsAnimated: M,
+                tabIndex: A,
+                limitResponsiveWidth: b,
+                useFullWidth: R,
+                placeholder: I,
+                placeholderVersion: O,
+                dataSafeSrc: M,
+                srcIsAnimated: w,
             } = this.props,
             { readyState: D, hasMouseOver: C, hasFocus: E } = this.state,
             z = null != i,
             T = this.getRatio(),
-            { width: k, height: P } = this.getDisplayDimensions(T),
-            F = w.getConfig({ location: "LazyImage_render" }).enabled,
+            { width: k, height: F } = this.getDisplayDimensions(T),
+            P = S.getConfig({ location: "LazyImage_render" }).enabled,
             V = {
                 alt: e,
                 readyState: D,
@@ -342,21 +337,21 @@ class S extends a.Component {
                 minWidth: m,
                 minHeight: y,
                 mediaLayoutType: this.getType(),
-                limitResponsiveWidth: L,
-                useFullWidth: f,
-                tabIndex: b,
+                limitResponsiveWidth: b,
+                useFullWidth: R,
+                tabIndex: A,
                 width: k,
-                height: P,
+                height: F,
                 src: "",
-                placeholder: R,
-                placeholderVersion: I,
-                dataSafeSrc: O,
-                srcIsAnimated: M,
+                placeholder: I,
+                placeholderVersion: O,
+                dataSafeSrc: M,
+                srcIsAnimated: w,
                 children:
-                    null != u
+                    null != c
                         ? (e) => {
                               let { src: t, size: i, alt: s, mediaLayoutType: a } = e;
-                              return u({ src: t, size: i, alt: s, mediaLayoutType: a });
+                              return c({ src: t, size: i, alt: s, mediaLayoutType: a });
                           }
                         : void 0,
                 onMouseEnter: this.onMouseEnter,
@@ -368,36 +363,36 @@ class S extends a.Component {
         switch (
             ((z || null != v) && (V.onClick = this.onClick), a && (V.original = null != o && "" !== o ? o : V.src), D)
         ) {
-            case A.Rv1.LOADING:
+            case L.Rv1.LOADING:
                 null != t && (V.src = t);
                 break;
-            case A.Rv1.READY:
-                if (S.isAnimated(this.props)) {
+            case L.Rv1.READY:
+                if (f.isAnimated(this.props)) {
                     V.onMouseLeave = this.onMouseLeave;
-                    let e = (n || C || E) && (null == g || g) && S.visibilityObserver.isVisible(this);
+                    let e = (n || C || E) && (null == g || g) && f.visibilityObserver.isVisible(this);
                     (e
                         ? ((V.src = this.getSrc(T, p)), (V.renderAccessory = _))
-                        : ((V.src = this.getSrc(T, p || !c || !n)), (V.renderAccessory = this.renderAccessory)),
-                        null != u &&
+                        : ((V.src = this.getSrc(T, p || !u || !n)), (V.renderAccessory = this.renderAccessory)),
+                        null != c &&
                             (V.children = (t) => {
                                 let { src: i, size: s, alt: a, mediaLayoutType: r } = t;
-                                return u({ src: i, size: s, animating: e, alt: a, mediaLayoutType: r });
+                                return c({ src: i, size: s, animating: e, alt: a, mediaLayoutType: r });
                             }));
                 } else V.src = this.getSrc(T);
         }
-        return (0, s.jsx)(l._, { disableLoadingSpinner: F, ref: this._imageRef, ...V });
+        return (0, s.jsx)(l._, { disableLoadingSpinner: P, ref: this._imageRef, ...V });
     }
 }
-let O = (0, d.mj)({
+let I = (0, d.mj)({
         name: "2026-03-image-load-metrics",
         kind: "user",
         defaultConfig: { enabled: !1 },
         variations: { 0: { enabled: !1 }, 1: { enabled: !1 }, 2: { enabled: !0 } },
     }),
-    w = (0, d.mj)({
+    S = (0, d.mj)({
         name: "2026-02-lazy-load-all-images",
         kind: "user",
         defaultConfig: { enabled: !1 },
         variations: { 1: { enabled: !0 } },
     });
-i.d(t, {}, { Ay: S, P8: f, bp: L, p4: R });
+i.d(t, {}, { A: f });

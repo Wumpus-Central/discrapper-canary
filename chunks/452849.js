@@ -272,7 +272,7 @@ let em = i.memo(function (e) {
 var ex = l(283012),
     eA = l(710948),
     ej = l(46054),
-    ef = l(273185),
+    ef = l(373570),
     eI = l(294520),
     eN = l(383055),
     eb = l(976860),
@@ -289,7 +289,7 @@ function e_(e) {
         [c, r] = (0, eI.eJ)({ media: i, channel: d }),
         o = (0, eI.rx)(r),
         u = (0, a.bG)([ep.A], () => ep.A.isFocused()),
-        m = (0, ef.ge)(i.src),
+        m = (0, ef.yt)(i.src, i.srcIsAnimated),
         g = ev.kt.useSetting(),
         { src: x, width: A, height: j, alt: f } = i;
     return (
@@ -306,6 +306,7 @@ function e_(e) {
                     alt: null != f && c && null != o ? o : f,
                     autoPlay: g,
                     animated: m && !c && u,
+                    srcIsAnimated: i.srcIsAnimated,
                     containerClassName: eE.iT,
                     imageClassName: h()({ [eE.cd]: c }),
                     analyticsSource: "ResourceChannelMedia",

@@ -55,7 +55,7 @@ function J(t) {
         "" !== n &&
             ((a = (0, l.jsx)("div", {
                 className: r()(W.cR, W.JZ),
-                children: (0, l.jsx)(g.Ay, { className: W.xn, src: n, width: 56, height: 56 }),
+                children: (0, l.jsx)(g.A, { className: W.xn, src: n, width: 56, height: 56 }),
             })),
             i.length > 1 &&
                 (a = (0, l.jsxs)("div", {

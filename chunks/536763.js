@@ -7,7 +7,7 @@ e.d(
         A: function (i) {
             let { src: t, width: e, height: a, hasMultiple: n = !1, options: r } = i,
                 { width: g, height: s } = (0, d.A)(n, { width: e, height: a });
-            h.Ay.preloadImage({
+            h.A.preloadImage({
                 src: t,
                 dimensions: { maxWidth: g, maxHeight: s, imageWidth: e, imageHeight: a },
                 options: r,

@@ -116,7 +116,7 @@ let K = l.memo(function (e) {
                   style: { width: 40, height: 40 },
                   children: (0, r.jsx)(U.ImageWarningIcon, { size: "sm", color: "white" }),
               })
-            : (0, r.jsx)(X.Ay, {
+            : (0, r.jsx)(X.A, {
                   width: t.width ?? 40,
                   height: t.height ?? 40,
                   maxWidth: 40,

@@ -141,7 +141,7 @@ function ej(e) {
     return (0, eb.$o)({ ...e, className: ep.tN, mediaPlayerClassName: ep.yf });
 }
 function ef(e) {
-    return (0, n.jsx)(eh.Ay, { ...e });
+    return (0, n.jsx)(eh.A, { ...e });
 }
 function e_(e) {
     let { item: l, isMuted: t, className: r, alt: a = "" } = e,
