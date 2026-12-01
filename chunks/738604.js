@@ -1,4 +1,4 @@
-(l.d(n, { bI: () => R, t8: () => k, Ay: () => W, qF: () => x, KL: () => L, vL: () => B, FZ: () => V, T3: () => J }),
+(l.d(n, { bI: () => R, t8: () => k, Ay: () => Z, qF: () => x, KL: () => L, vL: () => B, FZ: () => V, T3: () => J }),
     l(321073));
 var e = l(582128),
     i = l(855986),
@@ -202,7 +202,7 @@ async function V(t, n, e) {
     if (r?.ownerInstallMissing === !0) {
         F.add(t);
         try {
-            await (0, g.lZ)(t);
+            await (0, g.qQ)(t);
         } catch {
             a.showError(y.intl.string(v.default.gMWZeG));
             return;
@@ -230,11 +230,11 @@ async function V(t, n, e) {
         ? a.showPublishBlocked(N.k.MISSING_MANAGE_SERVER, d.disabledReason)
         : ((0, T.dx)(t), null != d.confirmReason)
           ? a.showPublishBlocked(N.k.MISSING_MANAGE_CHANNELS, d.confirmReason, () => {
-                Z(t, d, e, i).catch(() => {});
+                W(t, d, e, i).catch(() => {});
             })
-          : await Z(t, d, e, i);
+          : await W(t, d, e, i);
 }
-async function Z(t, n, l, e) {
+async function W(t, n, l, e) {
     let { guildId: i, platform: a } = l;
     if (E.A.isProjectPublishing(t)) return;
     if ("consent_then_publish" === n.intent) {
@@ -301,7 +301,7 @@ async function Z(t, n, l, e) {
                     ));
         })(r, n, l, e));
 }
-function W(t, n) {
+function Z(t, n) {
     let l = e.useContext(R),
         u = n ?? l,
         a = u?.guildId ?? null,
@@ -356,7 +356,7 @@ function W(t, n) {
             },
             [t, a],
         ),
-        Z = e.useMemo(
+        W = e.useMemo(
             () =>
                 null == S
                     ? null
@@ -375,21 +375,21 @@ function W(t, n) {
                       },
             [S, C, N, T, U, D, L, x, B, H, J, F],
         ),
-        W = Z?.status?.publishState ?? null,
-        $ = Z?.installScope === "guild" && Z.status?.surface === "bot";
+        Z = W?.status?.publishState ?? null,
+        $ = W?.installScope === "guild" && W.status?.surface === "bot";
     e.useEffect(() => {
-        null != S && null != m && $ && null != W && (0, I.l)(W) && q(S);
-    }, [S?.id, m, $, W]);
-    let z = S?.application_id ?? null,
-        K = null != W && (0, I.l)(W);
+        null != S && null != m && $ && null != Z && (0, I.l)(Z) && q(S);
+    }, [S?.id, m, $, Z]);
+    let Q = S?.application_id ?? null,
+        z = null != Z && (0, I.l)(Z);
     e.useEffect(() => {
-        null != z &&
-            K &&
-            null == s.A.getApplication(z) &&
-            !s.A.isFetchingApplication(z) &&
-            (0, r.TA)(z).catch(() => {});
-    }, [z, K]);
-    let Q = e.useMemo(() => (null == Z ? null : M(Z)), [Z]),
+        null != Q &&
+            z &&
+            null == s.A.getApplication(Q) &&
+            !s.A.isFetchingApplication(Q) &&
+            (0, r.TA)(Q).catch(() => {});
+    }, [Q, z]);
+    let K = e.useMemo(() => (null == W ? null : M(W)), [W]),
         X = (function (t) {
             let n = (0, i.bG)([E.A], () => (null == t ? null : E.A.getPublishProgress(t))),
                 [l, u] = e.useState(() => Date.now());
@@ -416,7 +416,7 @@ function W(t, n) {
             },
             [t, u],
         );
-    if (null == u || null == Z || null == Q) return null;
+    if (null == u || null == W || null == K) return null;
     let tt = (function (t, n) {
         let l = t.status?.publishState;
         if (!n.canPublish || null == t.installScope || null == l || "nothing_built" === l) return "hidden";
@@ -427,13 +427,13 @@ function W(t, n) {
             : "live_auto_synced" === l
               ? "auto_synced"
               : "up_to_date";
-    })(Z, { canPublish: g, publishing: b, awaitingApproval: null != P, ownerInstallMissing: A });
+    })(W, { canPublish: g, publishing: b, awaitingApproval: null != P, ownerInstallMissing: A });
     if ("hidden" === tt) return null;
-    let tn = null == P ? Q.label : y.intl.string(v.default.qru9M5);
+    let tn = null == P ? K.label : y.intl.string(v.default.qru9M5);
     return {
-        ...Q,
+        ...K,
         state: tt,
-        status: Z.status,
+        status: W.status,
         guildId: m,
         appChannelId: w,
         failure: b ? null : _,

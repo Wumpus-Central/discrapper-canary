@@ -10,7 +10,7 @@
     $N: () => e_,
     b8: () => ee,
     U1: () => er,
-    lZ: () => eg,
+    qQ: () => eg,
     GG: () => Q,
     su: () => q,
     a3: () => V,
@@ -358,7 +358,7 @@ async function em(e) {
     (el(e, n, es(e)), null != t && t !== n.project.preview_application_id && N(t));
 }
 async function eg(e) {
-    let { body: t } = await a.Bo.put({ url: `${D.Rsh.CONJURE_PROJECT(e)}/owner-install`, rejectWithError: !0 });
+    let { body: t } = await a.Bo.put({ url: `${D.Rsh.CONJURE_PROJECT(e)}/collaborator-install`, rejectWithError: !0 });
     el(e, t, es(e));
 }
 function eT(e) {
