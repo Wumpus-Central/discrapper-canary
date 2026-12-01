@@ -10,8 +10,8 @@ var i = n(477900),
     d = n(916099),
     m = n(175841),
     E = n(555704),
-    f = n(406810),
-    I = n(48507),
+    I = n(406810),
+    f = n(48507),
     g = n(165862),
     h = n(477782),
     A = n(554375),
@@ -25,16 +25,16 @@ var i = n(477900),
     S = n(522174),
     O = n(792996),
     b = n(513075);
-let T = u.A.convert.fromCodePoint("1f44b"),
-    v = [
+let v = u.A.convert.fromCodePoint("1f44b"),
+    T = [
         { order: x.N.DEFAULT, label: O.t.bBvAEH, icon: d.ListBulletsIcon },
         { order: x.N.NEWEST, label: S.default.L7XfA6, icon: m.SparklesIcon },
         { order: x.N.FREQUENT, label: S.default.rt73eS, icon: E.AnalyticsIcon },
-        { order: x.N.RECENT, label: S.default["+ARzoH"], icon: f.ClockIcon },
-        { order: x.N.ALPHABETICAL, label: S.default.LzorWu, icon: I.LettersIcon },
+        { order: x.N.RECENT, label: S.default["+ARzoH"], icon: I.ClockIcon },
+        { order: x.N.ALPHABETICAL, label: S.default.LzorWu, icon: f.LettersIcon },
     ];
 function R(e) {
-    return y.Ay.getURL(T + e);
+    return y.Ay.getURL(v + e);
 }
 function L(e) {
     let { surrogate: t } = e;
@@ -55,7 +55,7 @@ function P(e) {
                     ? (0, i.jsx)(h.Dr, {
                           id: "sort-by",
                           label: O.intl.string(O.t.LxVjvJ),
-                          children: v.map((e) => {
+                          children: T.map((e) => {
                               let { order: n, label: s, icon: r } = e;
                               return (0, i.jsx)(
                                   h.iD,

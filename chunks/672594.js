@@ -14,8 +14,8 @@ let m = s.memo(function (e) {
             gridNavigatorId: n,
             onKeyDown: m,
             onFocus: E,
-            autoFocus: f,
-            defaultSearchPlaceholder: I,
+            autoFocus: I,
+            defaultSearchPlaceholder: f,
             ref: g,
         } = e,
         h = s.useRef(null),
@@ -37,10 +37,10 @@ let m = s.memo(function (e) {
     return (
         s.useImperativeHandle(g, () => ({ focus: () => h.current?.focus() })),
         (0, i.jsx)(a.I, {
-            autoFocus: f,
+            autoFocus: I,
             query: A,
             ref: h,
-            placeholder: N ?? I,
+            placeholder: N ?? f,
             onClear: j,
             onKeyDown: function (e) {
                 switch (e.key) {

@@ -10,8 +10,8 @@ var i = n(477900),
     d = n(646514),
     m = n(534514),
     E = n(805251),
-    f = n(95362),
-    I = n(311364),
+    I = n(95362),
+    f = n(311364),
     g = n(151271),
     h = n(465794),
     A = n(683973),
@@ -25,8 +25,8 @@ var i = n(477900),
     S = n(118057),
     O = n(834730),
     b = n(847374),
-    T = n(320448),
-    v = n(834040),
+    v = n(320448),
+    T = n(834040),
     R = n(499373),
     L = n(559106),
     P = n(442433),
@@ -44,9 +44,9 @@ let F = s.memo(function (e) {
             isPinned: u,
             onAddPack: d,
             onRemovePack: E,
-            onSelectEmoji: f,
+            onSelectEmoji: I,
         } = e,
-        I = s.useId(),
+        f = s.useId(),
         g = s.useId(),
         [h, A] = s.useState(l),
         p = U.intl.string(h ? U.t.iTcuma : U.t.dcl9MQ),
@@ -63,12 +63,12 @@ let F = s.memo(function (e) {
             columnCounts: C,
             onSelect: (e, n, i) => {
                 let s = _[e];
-                null != s && t.available && f(s, e, { isFinalSelection: !i.shiftKey, toggleFavorite: i.altKey });
+                null != s && t.available && I(s, e, { isFinalSelection: !i.shiftKey, toggleFavorite: i.altKey });
             },
         }),
         K = y();
     return (0, i.jsxs)("section", {
-        "aria-labelledby": I,
+        "aria-labelledby": f,
         className: G.nM,
         ref: c,
         children: [
@@ -84,7 +84,7 @@ let F = s.memo(function (e) {
                         direction: "horizontal",
                         gap: 4,
                         children: [
-                            (0, i.jsx)(m.D, { className: G.UU, id: I, variant: "body-sm/semibold", children: t.name }),
+                            (0, i.jsx)(m.D, { className: G.UU, id: f, variant: "body-sm/semibold", children: t.name }),
                             (0, i.jsx)(O.E, {
                                 color: "text-subtle",
                                 variant: "body-sm/medium",
@@ -95,10 +95,10 @@ let F = s.memo(function (e) {
                                 children: (0, i.jsx)(o.K, {
                                     autoFocus: l,
                                     "aria-controls": g,
-                                    "aria-describedby": I,
+                                    "aria-describedby": f,
                                     "aria-expanded": h,
                                     "aria-label": p,
-                                    icon: h ? b.ChevronSmallDownIcon : T.ChevronSmallRightIcon,
+                                    icon: h ? b.ChevronSmallDownIcon : v.ChevronSmallRightIcon,
                                     onClick: () => A((e) => !e),
                                     size: "sm",
                                     variant: "icon-only",
@@ -110,7 +110,7 @@ let F = s.memo(function (e) {
                         text: N,
                         children: (0, i.jsx)(o.K, {
                             "aria-label": N,
-                            icon: u ? v.MinusIcon : R.PlusMediumIcon,
+                            icon: u ? T.MinusIcon : R.PlusMediumIcon,
                             onClick: () => (u ? E(t) : d(t)),
                             size: "sm",
                             variant: "secondary",
@@ -148,7 +148,7 @@ let F = s.memo(function (e) {
                                         disabled: !t.available,
                                         onClick: (t) => {
                                             (t.stopPropagation(),
-                                                f(e, s, { isFinalSelection: !t.shiftKey, toggleFavorite: t.altKey }));
+                                                I(e, s, { isFinalSelection: !t.shiftKey, toggleFavorite: t.altKey }));
                                         },
                                         onContextMenu: (e) => {
                                             let t = e.currentTarget;
@@ -190,15 +190,15 @@ function V(e) {
         S = (0, g.RQ)((e) => e.showSelectedEmojiPackId),
         O = (0, l.bG)([j.A], () => j.A.getPacks()),
         b = null != S && O.some((e) => e.id === S),
-        T = (0, l.bG)([p.default], () => p.default.getCurrentUser()),
-        v = (0, N.ki)(T, J.PremiumTypes.TIER_2);
+        v = (0, l.bG)([p.default], () => p.default.getCurrentUser()),
+        T = (0, N.ki)(v, J.PremiumTypes.TIER_2);
     (s.useLayoutEffect(() => {
         b &&
             (x.current?.scrollIntoView({ block: "start" }),
             x.current?.querySelector("button[aria-expanded]")?.focus({ preventScroll: !0 }));
     }, [b, S]),
-        (0, _.i3)(v),
-        (0, _.$W)("emoji_picker", v));
+        (0, _.i3)(T),
+        (0, _.$W)("emoji_picker", T));
     let R = (0, A.k)().pinnedEmojiPacks?.packIds,
         L = s.useCallback((e) => {
             (0, C.Ls)(e.id);
@@ -261,9 +261,9 @@ function V(e) {
                                 }),
                             ],
                         }),
-                        v
+                        T
                             ? null
-                            : (0, i.jsx)(I.Y, {
+                            : (0, i.jsx)(f.Y, {
                                   newLocations: [_.Vg.emoji_picker.location],
                                   children: (0, i.jsx)(h.A, {
                                       buttonTextOverride: U.intl.string(U.t.hIVbiP),
@@ -274,7 +274,7 @@ function V(e) {
                     ],
                 }),
             }),
-            (0, i.jsx)(f.d_, {
+            (0, i.jsx)(I.d_, {
                 className: K.p_,
                 scrollbarGutter: !1,
                 children: O.map((e, t) =>

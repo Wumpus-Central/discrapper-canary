@@ -56,7 +56,7 @@ function E(e) {
             },
             [m],
         ),
-        f = i.useCallback(
+        I = i.useCallback(
             (e, t, n) => {
                 let i = d(e, t);
                 null != i && o(i, n);
@@ -64,7 +64,7 @@ function E(e) {
             [d, o],
         ),
         {
-            dispatch: I,
+            dispatch: f,
             getItemProps: g,
             getRowProps: h,
             getContainerProps: A,
@@ -72,7 +72,7 @@ function E(e) {
             navId: n,
             columnCounts: t,
             onDispatch: E,
-            onSelect: f,
+            onSelect: I,
             autoFocusElement: !1,
             useVirtualFocus: !0,
         }),
@@ -88,7 +88,7 @@ function E(e) {
             return (window.addEventListener("mousemove", e), () => window.removeEventListener("mousemove", e));
         }, []),
         {
-            gridDispatch: I,
+            gridDispatch: f,
             getItemProps: g,
             getRowProps: h,
             gridContainerProps: p,
@@ -176,8 +176,8 @@ n.d(
                     gridDispatch: c,
                     getItemProps: u,
                     getRowProps: m,
-                    gridContainerProps: f,
-                    handleGridContainerKeyDown: I,
+                    gridContainerProps: I,
+                    handleGridContainerKeyDown: f,
                     isUsingKeyboardNavigation: g,
                 } = E({
                     columnCounts: t,
@@ -203,8 +203,8 @@ n.d(
                 {
                     getItemProps: u,
                     getRowProps: m,
-                    gridContainerProps: f,
-                    handleGridContainerKeyDown: I,
+                    gridContainerProps: I,
+                    handleGridContainerKeyDown: f,
                     isUsingKeyboardNavigation: g,
                 }
             );

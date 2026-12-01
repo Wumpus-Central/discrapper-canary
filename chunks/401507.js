@@ -10,8 +10,8 @@ var i = n(477900),
     d = n(566345),
     m = n(805251),
     E = n(534514),
-    f = n(834730),
-    I = n(821609),
+    I = n(834730),
+    f = n(821609),
     g = n(398590),
     h = n(523527),
     A = n(976860),
@@ -25,8 +25,8 @@ var i = n(477900),
     S = n(728666),
     O = n(632150),
     b = n(792656),
-    T = n(682901),
-    v = n(652215),
+    v = n(682901),
+    T = n(652215),
     R = n(707328),
     L = n(792996),
     P = n(237790),
@@ -46,15 +46,15 @@ function D(e) {
             useNitroGradient: K = !1,
         } = e;
     s.useEffect(() => {
-        (p.default.track(v.HAw.PREMIUM_UPSELL_VIEWED, w),
-            (0, C.sq)(v.U7l.PREMIUM_UPSELL_VIEWED, w.location_stack, () =>
+        (p.default.track(T.HAw.PREMIUM_UPSELL_VIEWED, w),
+            (0, C.sq)(T.U7l.PREMIUM_UPSELL_VIEWED, w.location_stack, () =>
                 (0, j.uq)(w.type, w.has_premium_stream_fps, w.has_premium_stream_resolution),
             ),
             U?.());
     }, [U, w]);
     let V = (0, y.V)(),
-        H = s.useCallback(() => (0, _.LE)(V, T.pe.TIER_2) ?? L.intl.string(L.t.pj0XBN), [V]),
-        B = (0, x.A)(T.pe.TIER_2),
+        H = s.useCallback(() => (0, _.LE)(V, v.pe.TIER_2) ?? L.intl.string(L.t.pj0XBN), [V]),
+        B = (0, x.A)(v.pe.TIER_2),
         W = (0, S.O9)();
     t = F
         ? (0, N.TM)()
@@ -93,7 +93,7 @@ function D(e) {
                                             color: "text-strong",
                                             children: n,
                                         }),
-                                        (0, i.jsx)(f.E, {
+                                        (0, i.jsx)(I.E, {
                                             variant: "body-md/medium",
                                             color: "text-subtle",
                                             className: P.rf,
@@ -114,25 +114,25 @@ function D(e) {
                             children: (0, i.jsxs)("div", {
                                 className: P.UD,
                                 children: [
-                                    (0, i.jsx)(I.$, {
+                                    (0, i.jsx)(f.$, {
                                         variant: "secondary",
                                         onClick: function () {
-                                            (p.default.track(v.HAw.PREMIUM_PROMOTION_OPENED, {
+                                            (p.default.track(T.HAw.PREMIUM_PROMOTION_OPENED, {
                                                 location_section: D,
-                                                location_object: v.ZSU.NAVIGATION_LINK,
+                                                location_object: T.ZSU.NAVIGATION_LINK,
                                             }),
                                                 G?.(),
                                                 (0, h.A)(),
                                                 k(),
                                                 (0, g.jH)(),
-                                                (0, A.pX)(v.BVt.APPLICATION_STORE));
+                                                (0, A.pX)(T.BVt.APPLICATION_STORE));
                                         },
                                         text: L.intl.string(L.t.ZnqyZ2),
                                         fullWidth: !0,
                                     }),
                                     (0, i.jsx)(b.A, {
-                                        premiumModalAnalyticsLocation: { section: D, object: v.ZSU.BUTTON_CTA },
-                                        subscriptionTier: T.pe.TIER_2,
+                                        premiumModalAnalyticsLocation: { section: D, object: T.ZSU.BUTTON_CTA },
+                                        subscriptionTier: v.pe.TIER_2,
                                         onClick: () => {
                                             (k(), G?.());
                                         },

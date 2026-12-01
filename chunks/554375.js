@@ -10,8 +10,8 @@ var i = n(435558),
     d = n(121681),
     m = n(7584),
     E = n(956396),
-    f = n(635222),
-    I = n(225123),
+    I = n(635222),
+    f = n(225123),
     g = n(594061),
     h = n(919638),
     A = n(403362),
@@ -20,9 +20,9 @@ var i = n(435558),
     _ = n(355097),
     C = n(792996);
 function j(e) {
-    if (h.A.totalUnavailableGuilds > 0 || !I.A.isConnected()) return e;
+    if (h.A.totalUnavailableGuilds > 0 || !f.A.isConnected()) return e;
     let t = e.map((e) => d.Ay.getCustomEmojiById(e) ?? E.A.getEmoji(e) ?? m.Ay.getByName(e)).filter(A.Vq);
-    return [...(0, f.A)(t).keys()];
+    return [...(0, I.A)(t).keys()];
 }
 function y(e) {
     return null == e ? null : (e.id ?? m.Ay.convertSurrogateToBase(e.surrogates)?.name ?? e.name);

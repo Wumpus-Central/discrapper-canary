@@ -10,8 +10,8 @@ var i,
     d = n(121681),
     m = n(770335),
     E = n(7584),
-    f = n(850992),
-    I = n(151271),
+    I = n(850992),
+    f = n(151271),
     g = n(526292),
     h = n(808728),
     A = n(71393),
@@ -25,8 +25,8 @@ var i,
     S = n(732139),
     O = n(307731),
     b = n(682901),
-    T = n(792996),
-    v = (((i = {})[(i.EMOJI = 0)] = "EMOJI"), (i[(i.EXPAND_OR_COLLAPSE_EMOJIS = 1)] = "EXPAND_OR_COLLAPSE_EMOJIS"), i);
+    v = n(792996),
+    T = (((i = {})[(i.EMOJI = 0)] = "EMOJI"), (i[(i.EXPAND_OR_COLLAPSE_EMOJIS = 1)] = "EXPAND_OR_COLLAPSE_EMOJIS"), i);
 let R = [O.Am.DISALLOW_EXTERNAL, O.Am.DISALLOW_CUSTOM];
 var L = (((s = {})[(s.PREMIUM = 0)] = "PREMIUM"), (s[(s.ROLE_SUBSCRIPTION = 1)] = "ROLE_SUBSCRIPTION"), s);
 n.d(
@@ -72,14 +72,14 @@ n.d(
             );
         },
         a2: L,
-        bm: v,
+        bm: T,
         cr: function (e) {
             let { emojiListRef: t } = e,
-                n = (0, I.RQ)((e) => e.searchQuery),
+                n = (0, f.RQ)((e) => e.searchQuery),
                 i = l.useCallback((e) => t.current?.scrollToSectionTop(e), [t]);
             return l.useCallback(
                 (e) => {
-                    "" !== n ? ((0, I.Ri)(""), f.Om.setActiveCategoryIndex(e)) : i(e);
+                    "" !== n ? ((0, f.Ri)(""), I.Om.setActiveCategoryIndex(e)) : i(e);
                 },
                 [i, n],
             );
@@ -93,13 +93,13 @@ n.d(
                     emojiSearchResults: r,
                     gridWidth: u,
                     emojiPaddingHorizontal: m,
-                    emojiSpriteSize: f,
-                    pinnedPacks: I,
-                    showOnlyUnicode: v,
+                    emojiSpriteSize: I,
+                    pinnedPacks: f,
+                    showOnlyUnicode: T,
                     sortSectionEmojis: L,
                 } = e,
                 P = (0, c.bG)([d.Ay], () => d.Ay.categories),
-                M = l.useMemo(() => (v ? E.Ay.getCategories() : P), [P, v]),
+                M = l.useMemo(() => (T ? E.Ay.getCategories() : P), [P, T]),
                 D = (0, c.bG)([A.A], () => A.A.getGuild(t?.getGuildId()), [t]),
                 w = t?.getGuildId() ?? n,
                 k = (0, c.bG)([d.Ay], () => d.Ay.getDisambiguatedEmojiContext(w), [w]),
@@ -122,17 +122,17 @@ n.d(
                     d = 0,
                     g = 0;
                 if (null != k && null != u) {
-                    let C = Math.floor(u / (f + 2 * m)),
+                    let C = Math.floor(u / (I + 2 * m)),
                         x = 3 * C;
                     function p(r, o) {
                         let u = L?.(r, o) ?? r,
                             m = new Map(),
                             E = i.has(o.sectionId),
-                            [I, h] = a().partition(u, (e) => {
+                            [f, h] = a().partition(u, (e) => {
                                 let n = _.Ay.isEmojiDisabled({ emoji: e, channel: t, intention: s });
                                 return (m.set(e, n), !n);
                             }),
-                            A = I.concat(h),
+                            A = f.concat(h),
                             p = o.guild,
                             N = A.length > x && null != p && o.isNitroLocked,
                             y = N && !H.has(p.id);
@@ -145,7 +145,7 @@ n.d(
                                 i = A.slice(t, n).map((e, t) => ({
                                     type: 0,
                                     emoji: e,
-                                    size: f,
+                                    size: I,
                                     isDisabled: m.get(e),
                                     rowIndex: g,
                                     columnIndex: t,
@@ -162,8 +162,8 @@ n.d(
                                     t.push({
                                         type: 1,
                                         guildId: p.id,
-                                        name: T.intl.string(T.t.NZI2Zk),
-                                        size: f,
+                                        name: v.intl.string(v.t.NZI2Zk),
+                                        size: I,
                                         rowIndex: e,
                                         columnIndex: t.length,
                                         visibleRowIndex: d,
@@ -174,8 +174,8 @@ n.d(
                             }
                             g++;
                         }
-                        let v = { ...o, count: u.length, previewEmojis: A.slice(0, 3) };
-                        (n.push(v), e.push(E ? 0 : O));
+                        let T = { ...o, count: u.length, previewEmojis: A.slice(0, 3) };
+                        (n.push(T), e.push(E ? 0 : O));
                     }
                     if (null != r)
                         (0 !== r.unlocked.length &&
@@ -197,7 +197,7 @@ n.d(
                         let e = M.includes(S.R2.CUSTOM) ? S.R2.CUSTOM : E.Ay.getCategories()[0];
                         for (let n of M) {
                             if (n === e)
-                                for (let e of I) {
+                                for (let e of f) {
                                     let t = a().compact(
                                         e.emojis.map((e) => {
                                             let { id: t } = e;
@@ -296,7 +296,7 @@ n.d(
                     }
                 }
                 return { columnCounts: c, emojiGrid: l, rowCountBySection: e, sectionDescriptors: n };
-            }, [k, u, f, m, r, i, Z, H, t, s, J, K, W, z, M, D, V, I, F, G, U, X, L]);
+            }, [k, u, I, m, r, i, Z, H, t, s, J, K, W, z, M, D, V, f, F, G, U, X, L]);
         },
     },
 );

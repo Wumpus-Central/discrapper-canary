@@ -9,8 +9,8 @@ var i = n(477900),
     d = n(28863),
     m = n(939249),
     E = n(789645),
-    f = n(669815),
-    I = n(404374),
+    I = n(669815),
+    f = n(404374),
     g = n(780964),
     h = n(766075),
     A = n(166403),
@@ -29,26 +29,26 @@ n.d(
         A: function (e) {
             let { closePopout: t, channel: n } = e,
                 [l, O] = s.useState(!1),
-                { subscription: b, hasFetchedSubscriptions: T } = (0, a.cf)([A.A], () => ({
+                { subscription: b, hasFetchedSubscriptions: v } = (0, a.cf)([A.A], () => ({
                     subscription: A.A.getPremiumSubscription(),
                     hasFetchedSubscriptions: A.A.hasFetchedSubscriptions(),
                 }));
             if (
                 (s.useEffect(() => {
-                    T || (0, f.hP)();
-                }, [T]),
+                    v || (0, I.hP)();
+                }, [v]),
                 null == b || !(0, p.PK)(b.status) || l)
             )
                 return null;
-            let v = b.status === _.Dmq.PAST_DUE ? (0, p.ji)(b).expiresDate : r()(b.currentPeriodStart).add(30),
-                R = `${b.id}:${v.toISOString()}`;
+            let T = b.status === _.Dmq.PAST_DUE ? (0, p.ji)(b).expiresDate : r()(b.currentPeriodStart).add(30),
+                R = `${b.id}:${T.toISOString()}`;
             if (S === R) return null;
             let L =
                 p.Ay.getPremiumType(b.planId) === C.PremiumTypes.TIER_0
-                    ? I.k0.PREMIUM_TIER_0
+                    ? f.k0.PREMIUM_TIER_0
                     : p.Ay.getPremiumType(b.planId) === C.PremiumTypes.TIER_1
-                      ? I.k0.PREMIUM_TIER_1
-                      : I.k0.PREMIUM_TIER_2;
+                      ? f.k0.PREMIUM_TIER_1
+                      : f.k0.PREMIUM_TIER_2;
             return (0, i.jsxs)(c.E, {
                 variant: "body-xs/medium",
                 color: "text-default",
@@ -62,7 +62,7 @@ n.d(
                                 variant: "body-xs/normal",
                                 children: j.intl.format(j.t.bTMjiO, {
                                     planName: p.Ay.getTierDisplayNameByPlanId(b.planId),
-                                    endsAt: v.toDate(),
+                                    endsAt: T.toDate(),
                                 }),
                             }),
                             (0, i.jsx)("div", {

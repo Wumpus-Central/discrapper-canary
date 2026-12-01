@@ -1,4 +1,4 @@
-n.exports = {
+e.exports = {
     kL: "container_IBNVLQ",
     Lt: "partnerLogotypeContainer_IBNVLQ",
     a$: "partnerLogotype_IBNVLQ",

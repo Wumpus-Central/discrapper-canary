@@ -52,8 +52,8 @@ function d(e) {
             className: d,
             tabIndex: m = -1,
             "aria-label": E,
-            filters: f,
-            setLoading: I,
+            filters: I,
+            setLoading: f,
             title: g,
             ref: h,
         } = e,
@@ -79,13 +79,13 @@ function d(e) {
                         (0, i.jsx)(e, {
                             processFiles: () =>
                                 (async function (e) {
-                                    (I?.(!0), await u(e, t), N(!0), I?.(!1));
+                                    (f?.(!0), await u(e, t), N(!0), f?.(!1));
                                 })(s),
                             ...n,
                         });
                 });
             },
-            filters: f ?? (0, a.gA)(),
+            filters: I ?? (0, a.gA)(),
             multiple: o,
             disabled: c,
             className: d,

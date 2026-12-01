@@ -10,17 +10,17 @@ var i = n(477900),
     d = n(602034),
     m = n(855986),
     E = n(775602);
-function f(e) {
+function I(e) {
     let t = document.activeElement?.getAttribute(d.eM);
     return null == t ? null : e((0, d.HP)(t));
 }
-function I(e, t, n) {
+function f(e, t, n) {
     let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 8,
         s = arguments.length > 4 ? arguments[4] : void 0,
         l = s ?? ++n.current;
     if (l !== n.current) return;
     let r = document.querySelector((0, d.Mz)((0, d.t$)(e, t)));
-    null != r ? r.focus() : i > 0 && requestAnimationFrame(() => I(e, t, n, i - 1, l));
+    null != r ? r.focus() : i > 0 && requestAnimationFrame(() => f(e, t, n, i - 1, l));
 }
 function g(e) {
     return {
@@ -53,8 +53,8 @@ let A = function (e) {
             categoryHeight: S,
             onScroll: O,
             renderCategoryListItem: b,
-            rowCountBySection: T,
-            renderSection: v,
+            rowCountBySection: v,
+            renderSection: T,
             navId: R,
             itemIdPrefix: L,
         } = e,
@@ -93,7 +93,7 @@ let A = function (e) {
                     (e, n) => {
                         let s = l(n);
                         if (null != s) {
-                            let e = f(l) ?? g.current;
+                            let e = I(l) ?? g.current;
                             (p(s, null == e || s >= e), (g.current = s));
                         } else g.current = null;
                         let r = document.querySelector(e);
@@ -101,13 +101,13 @@ let A = function (e) {
                             ((h.current += 1), r.focus());
                             return;
                         }
-                        null != s && I(t, i(s), h);
+                        null != s && f(t, i(s), h);
                     },
                     [i, t, l, p],
                 ),
                 _ = s.useCallback(
                     (e, n) => {
-                        (p(e, n), (g.current = e), I(t, i(e), h));
+                        (p(e, n), (g.current = e), f(t, i(e), h));
                     },
                     [i, t, p],
                 ),
@@ -133,11 +133,11 @@ let A = function (e) {
                     [n],
                 ),
                 y = s.useCallback(() => {
-                    let e = f(l) ?? g.current;
+                    let e = I(l) ?? g.current;
                     null == e || e >= r - 1 || _(e + 1, !0);
                 }, [_, l, r]),
                 x = s.useCallback(() => {
-                    let e = f(l) ?? g.current;
+                    let e = I(l) ?? g.current;
                     null == e || e <= 0 || _(e - 1, !1);
                 }, [_, l]),
                 S = (0, u.Ay)({
@@ -213,8 +213,8 @@ let A = function (e) {
             rowCount: j,
             rowHeight: F,
             hideScrollbar: !0,
-            rowCountBySection: T,
-            renderSection: v,
+            rowCountBySection: v,
+            renderSection: T,
             role: M ? "none presentation" : void 0,
         }),
         K = (0, i.jsxs)("div", {

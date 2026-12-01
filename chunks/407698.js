@@ -14,10 +14,10 @@ n.d(
     {
         Q: function (e) {
             let t,
-                { guild: n, children: E, subtitle: f } = e,
-                I = (0, c.A)(n),
+                { guild: n, children: E, subtitle: I } = e,
+                f = (0, c.A)(n),
                 g = s.useMemo(() => {
-                    if (I) {
+                    if (f) {
                         let e = (0, o.Jp)(n);
                         return (0, a.K)(e) !== a._.NONE;
                     }
@@ -27,9 +27,9 @@ n.d(
                         n.features.has(m.GuildFeatures.VERIFIED) ||
                         n.features.has(m.GuildFeatures.PARTNERED)
                     );
-                }, [n, I]);
-            return g || null != f
-                ? (g && I
+                }, [n, f]);
+            return g || null != I
+                ? (g && f
                       ? (t = (0, i.jsx)(d.A, { disableBoostClick: !0, guild: n, size: 20 }))
                       : g && (t = (0, i.jsx)(u.A, { guild: n, size: 20 })),
                   (0, i.jsx)(r.u, {
@@ -37,8 +37,8 @@ n.d(
                       assetSize: 20,
                       position: "right",
                       align: "center",
-                      title: null != f ? n.name : void 0,
-                      body: f ?? n.name,
+                      title: null != I ? n.name : void 0,
+                      body: I ?? n.name,
                       children: E,
                   }))
                 : (0, i.jsx)(l.m, { position: "right", align: "center", text: n.name, children: E });

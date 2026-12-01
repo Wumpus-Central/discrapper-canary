@@ -9,8 +9,8 @@ var i = n(582128),
     d = n(652215),
     m = n(307731),
     E = n(698279);
-function f(e) {
-    let { intention: t, containerWidth: n, rowSize: i, isBurstReaction: f, analyticsObject: I } = e,
+function I(e) {
+    let { intention: t, containerWidth: n, rowSize: i, isBurstReaction: I, analyticsObject: f } = e,
         g = r.A.getChannel(a.Ay.getChannelId()),
         h = g?.getGuildId(),
         A =
@@ -51,8 +51,8 @@ function f(e) {
             num_animated_expressions_top_server: S.filter((e) => e.animated).length,
             num_expressions_newly_added: O.length,
             num_animated_expressions_newly_added: O.filter((e) => e.animated).length,
-            ...(t === m.EmojiIntention.REACTION && { is_burst: f }),
-            ...(null != I && { location_object: I }),
+            ...(t === m.EmojiIntention.REACTION && { is_burst: I }),
+            ...(null != f && { location_object: f }),
         },
     );
 }
@@ -60,11 +60,11 @@ n.d(
     t,
     {},
     {
-        A: f,
+        A: I,
         y: function (e) {
             let t = i.useRef(e);
             i.useEffect(() => {
-                t.current.intention === m.EmojiIntention.REACTION && f(t.current);
+                t.current.intention === m.EmojiIntention.REACTION && I(t.current);
             }, []);
         },
     },

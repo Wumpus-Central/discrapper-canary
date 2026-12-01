@@ -3,20 +3,20 @@ var s = i(477900);
 i(582128);
 var n = i(834730),
     a = i(792996),
-    r = i(37905);
-function l(t) {
+    l = i(37905);
+function r(t) {
     let { rewardName: e } = t;
     return (0, s.jsx)(n.E, {
         variant: "body-xs/medium",
-        className: r.tI,
+        className: l.tI,
         children: a.intl.format(a.t.loyTil, {
-            rewardName: (t, i) => (0, s.jsx)(n.E, { variant: "body-xs/medium", className: r.Ht, children: e }, i),
-            verticalDivider: (t, e) => (0, s.jsx)("div", { className: r.yF }, e),
+            rewardName: (t, i) => (0, s.jsx)(n.E, { variant: "body-xs/medium", className: l.Ht, children: e }, i),
+            verticalDivider: (t, e) => (0, s.jsx)("div", { className: l.yF }, e),
         }),
     });
 }
 var c = i(682474);
 function o(t) {
     let { rewardName: e, children: i } = t;
-    return (0, s.jsxs)("div", { className: c.k, children: [(0, s.jsx)(l, { rewardName: e }), i] });
+    return (0, s.jsxs)("div", { className: c.k, children: [(0, s.jsx)(r, { rewardName: e }), i] });
 }

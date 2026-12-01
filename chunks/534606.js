@@ -11,7 +11,7 @@ var i,
     m = n(695366);
 n(582128);
 var E = n(953727);
-function f(e) {
+function I(e) {
     let { width: t = 18, height: n = 22, color: i = "currentColor", ...l } = e;
     return (0, s.jsx)("svg", {
         ...(0, E.A)(l),
@@ -27,7 +27,7 @@ function f(e) {
         }),
     });
 }
-var I = n(792996),
+var f = n(792996),
     g = n(21693),
     h =
         (((i = {})[(i.TOO_BIG = 0)] = "TOO_BIG"),
@@ -48,39 +48,39 @@ let A = function (e) {
         } = {
             0: {
                 icon: r.FileWarningIcon,
-                description: I.intl.string(I.t.YbdEFK),
+                description: f.intl.string(f.t.YbdEFK),
                 color: l.A.unsafe_rawColors.RED_400.css,
-                tooltip: I.intl.string(I.t.PanA4J),
+                tooltip: f.intl.string(f.t.PanA4J),
             },
             4: {
                 icon: a.FileDenyIcon,
-                description: I.intl.string(I.t["01Papm"]),
+                description: f.intl.string(f.t["01Papm"]),
                 color: l.A.unsafe_rawColors.RED_400.css,
-                tooltip: I.intl.string(I.t.PanA4J),
+                tooltip: f.intl.string(f.t.PanA4J),
             },
             5: {
-                icon: f,
-                description: I.intl.string(I.t["6WN/qk"]),
+                icon: I,
+                description: f.intl.string(f.t["6WN/qk"]),
                 color: l.A.unsafe_rawColors.RED_400.css,
-                tooltip: I.intl.string(I.t.PanA4J),
+                tooltip: f.intl.string(f.t.PanA4J),
             },
             1: {
                 icon: o.SpeedometerIcon,
-                description: I.intl.string(I.t["4rjikl"]),
+                description: f.intl.string(f.t["4rjikl"]),
                 color: l.A.unsafe_rawColors.ORANGE_345.css,
-                tooltip: I.intl.string(I.t.dq9aTi),
+                tooltip: f.intl.string(f.t.dq9aTi),
             },
             2: {
                 icon: c.CircleInformationIcon,
-                description: I.intl.string(I.t["5VmbbF"]),
+                description: f.intl.string(f.t["5VmbbF"]),
                 color: l.A.unsafe_rawColors.RED_400.css,
-                tooltip: I.intl.string(I.t.PanA4J),
+                tooltip: f.intl.string(f.t.PanA4J),
             },
             3: {
                 icon: c.CircleInformationIcon,
-                description: I.intl.string(I.t.rjFOZ2),
+                description: f.intl.string(f.t.rjFOZ2),
                 color: l.A.unsafe_rawColors.RED_400.css,
-                tooltip: I.intl.string(I.t.PanA4J),
+                tooltip: f.intl.string(f.t.PanA4J),
             },
         }[n];
     return (0, s.jsxs)("div", {
