@@ -6619,31 +6619,25 @@ function sp(e) {
         { upperInlineNoticeProps: n } = (function (e) {
             let { skuId: t } = e,
                 { skuApplicationId: n } = a9({ skuId: t }),
-                {
-                    orderSigningError: l,
-                    firstConstraintReasonCode: i,
-                    blockingOrderConstraintReasonCode: r,
-                } = (0, S.t4)((e) => ({
+                { orderSigningError: l, blockingOrderConstraintReasonCode: i } = (0, S.t4)((e) => ({
                     orderSigningError: e.orderSigningError,
-                    firstConstraintReasonCode:
-                        null != e.orderRecord ? e.orderRecord.firstUnsatisfiedConstraintReasonCode() : null,
                     blockingOrderConstraintReasonCode: e.getBlockingOrderConstraintReasonCode(),
                 })),
-                a = (0, c.useMemo)(() => (0, a8.$9)(l, i), [l, i]),
-                s = (0, a2.A)(r, H.intl.string(H.t.fqJZ11)),
-                o = a ?? s,
-                u = (0, aX.uS)(n) ? H.intl.string(H.t.OvMyMd) : null;
+                r = (0, c.useMemo)(() => (0, a8.$9)(l, i), [l, i]),
+                a = (0, a2.A)(i, H.intl.string(H.t.fqJZ11)),
+                s = r ?? a,
+                o = (0, aX.uS)(n) ? H.intl.string(H.t.OvMyMd) : null;
             return {
                 upperInlineNoticeProps: (0, c.useMemo)(() => {
-                    if (null != u || null != o) {
+                    if (null != o || null != s) {
                         let e = [];
                         return (
-                            null != u &&
-                                e.push({ type: "warning", message: u, role: "none", key: "test-mode-warning-notice" }),
                             null != o &&
+                                e.push({ type: "warning", message: o, role: "none", key: "test-mode-warning-notice" }),
+                            null != s &&
                                 e.push({
                                     type: "critical",
-                                    message: o,
+                                    message: s,
                                     role: "alert",
                                     key: "orb-checkout-error-notice",
                                 }),
@@ -6651,7 +6645,7 @@ function sp(e) {
                         );
                     }
                     return null;
-                }, [u, o]),
+                }, [o, s]),
             };
         })({ skuId: t });
     return (0, r.jsx)(x.zJ, { upperInlineNoticeProps: n });
