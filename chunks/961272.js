@@ -216,8 +216,8 @@ var en = n(648246),
     ed = n(188567),
     em = n(408399);
 function eA(e) {
-    let { isCurrentUser: t, applicationStream: n, onAction: i } = e,
-        a = (0, u.bG)(
+    let { isCurrentUser: t, applicationStream: n, onAction: i, primaryButton: a } = e,
+        r = (0, u.bG)(
             [ec.A],
             () =>
                 null != n &&
@@ -226,32 +226,34 @@ function eA(e) {
                     return t !== n.ownerId;
                 }).length > 0,
         ),
-        { actionString: r, canWatch: s, isWatching: o } = (0, eo.K)(n),
-        c = (0, eu.aL)();
-    function d(e) {
+        { actionString: s, canWatch: o, isWatching: c } = (0, eo.K)(n),
+        d = (0, eu.aL)();
+    function m(e) {
         null != n &&
             (i?.(),
             er.default.selectVoiceChannel(n.channelId),
-            o || (0, es.Nl)(n, { forceMultiple: e }),
-            c.dispatch(F.jej.POPOUT_CLOSE),
+            c || (0, es.Nl)(n, { forceMultiple: e }),
+            d.dispatch(F.jej.POPOUT_CLOSE),
             ed._.dispatch(F.jej.MODAL_CLOSE),
             ea.A.popAll());
     }
-    return null == n
-        ? null
-        : (0, l.jsxs)("div", {
+    if (null == n) return null;
+    let A = r && !c;
+    return null == a || A
+        ? (0, l.jsxs)("div", {
               className: em.w,
               children: [
-                  (0, l.jsx)(_.$, {
-                      size: "sm",
-                      variant: o ? "secondary" : "active",
-                      icon: el.ScreenArrowIcon,
-                      text: r,
-                      disabled: t || o || !s,
-                      onClick: () => d(!1),
-                      fullWidth: !0,
-                  }),
-                  a && !o
+                  a ??
+                      (0, l.jsx)(_.$, {
+                          size: "sm",
+                          variant: c ? "secondary" : "active",
+                          icon: el.ScreenArrowIcon,
+                          text: s,
+                          disabled: t || c || !o,
+                          onClick: () => m(!1),
+                          fullWidth: !0,
+                      }),
+                  A
                       ? (0, l.jsx)(J.m, {
                             text: R.intl.string(R.t.wCrzut),
                             children: (0, l.jsx)(Q.K, {
@@ -259,14 +261,16 @@ function eA(e) {
                                 size: "sm",
                                 icon: ei.EyePlusIcon,
                                 "aria-label": R.intl.string(R.t.wCrzut),
+                                disabled: null != a && !o,
                                 onClick: () => {
-                                    d(!0);
+                                    m(!0);
                                 },
                             }),
                         })
                       : null,
               ],
-          });
+          })
+        : a;
 }
 var ep = n(279954);
 let eh = (0, A.A)((e) => {
@@ -304,20 +308,32 @@ let eh = (0, A.A)((e) => {
         className: a()(A, ep.jx, Q ? ep.Vd : ep.xM),
         children: (function () {
             if (!(0, y.Ay)(t)) {
-                if ((0, E.A)(t))
-                    return (0, l.jsx)(O, {
-                        platform: p.A.get(F.fg2.XBOX),
-                        variant: R,
-                        onAction: U,
-                        icon: c.XboxNeutralIcon,
-                    });
-                if (t?.platform === o.y.PLAYSTATION_4 || t?.platform === o.y.PLAYSTATION_5)
-                    return (0, l.jsx)(O, {
-                        variant: R,
-                        platform: p.A.get(F.fg2.PLAYSTATION),
-                        onAction: U,
-                        icon: d.PlaystationNeutralIcon,
-                    });
+                let e = null;
+                if (
+                    ((0, E.A)(t)
+                        ? (e = (0, l.jsx)(O, {
+                              platform: p.A.get(F.fg2.XBOX),
+                              variant: R,
+                              onAction: U,
+                              icon: c.XboxNeutralIcon,
+                          }))
+                        : (t?.platform === o.y.PLAYSTATION_4 || t?.platform === o.y.PLAYSTATION_5) &&
+                          (e = (0, l.jsx)(O, {
+                              variant: R,
+                              platform: p.A.get(F.fg2.PLAYSTATION),
+                              onAction: U,
+                              icon: d.PlaystationNeutralIcon,
+                          })),
+                    null != e)
+                )
+                    return null != r
+                        ? (0, l.jsx)(eA, {
+                              isCurrentUser: L.id === i.id,
+                              applicationStream: r,
+                              onAction: U,
+                              primaryButton: e,
+                          })
+                        : e;
             }
             if (Y) {
                 let e = (0, l.jsx)(et, { activity: t, user: i, guildId: _, channelId: b, source: P, onAction: U }),
