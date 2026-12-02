@@ -1,58 +1,69 @@
 var i = n(508602),
-    r = n(138399),
-    a = n(439372),
-    s = n(755364),
-    l = n(626584),
-    o = n(473503),
-    d = n(799704),
-    c = n(734057),
-    u = n(596344),
-    _ = n(309010),
-    E = n(287809),
-    A = n(424743),
-    f = n(36149),
-    h = n(277861),
-    I = n(652215);
-let p = new l.A("AgeVerificationManager");
-function m(e) {
+    r = n(923457),
+    a = n(138399),
+    s = n(439372),
+    l = n(755364),
+    o = n(626584),
+    d = n(473503),
+    c = n(207560),
+    u = n(594061),
+    _ = n(799704),
+    E = n(734057),
+    A = n(596344),
+    f = n(309010),
+    h = n(287809),
+    I = n(424743),
+    p = n(36149),
+    m = n(277861),
+    g = n(652215);
+let T = new o.A("AgeVerificationManager");
+function S(e) {
     let { channelId: t, message: n } = e,
-        r = u.A.getMessage(t, n.id);
+        r = A.A.getMessage(t, n.id);
     if (r?.embeds?.[0]?.type !== i.A.AGE_VERIFICATION_SYSTEM_NOTIFICATION) return;
-    let a = r?.embeds?.[0]?.fields?.find((e) => e.rawName === A.uN.CONTENT_TYPE);
-    a?.rawValue === A.Wv.MANUAL_REVIEW_SUBMITTED && (0, h.xf)();
+    let a = r?.embeds?.[0]?.fields?.find((e) => e.rawName === I.uN.CONTENT_TYPE);
+    a?.rawValue === I.Wv.MANUAL_REVIEW_SUBMITTED && (0, m.xf)();
 }
-function g(e) {
-    r.A.fetchMessages({ channelId: e, limit: 30 });
+function N(e) {
+    a.A.fetchMessages({ channelId: e, limit: 30 });
 }
-class T extends a.A {
+class C extends s.A {
     _previousAgeVerificationStatus = null;
     handlePostConnectionOpen = () => {
-        this._previousAgeVerificationStatus = E.default.getCurrentUser()?.ageVerificationStatus ?? null;
+        this._previousAgeVerificationStatus = h.default.getCurrentUser()?.ageVerificationStatus ?? null;
     };
     handleCurrentUserUpdate = (e) => {
         let { user: t } = e,
-            n = (0, E.oV)(t).ageVerificationStatus ?? null,
+            n = (0, h.oV)(t).ageVerificationStatus ?? null,
             i = this._previousAgeVerificationStatus !== n,
-            r = i && (0, f.Lb)(n);
-        i && (0, h.a6)();
+            a = i && (0, p.Lb)(n);
+        i && (0, m.a6)();
         try {
-            if (r) {
-                s.A.forEach((e) => {
-                    let { channelId: t } = e;
-                    return s.A.clear(t);
-                });
-                let e = _.Ay.getChannelId();
+            if (a) {
+                ((0, c.To)(r.p.PROFILE_VISIBILITY_FRIENDS_ONLY) &&
+                    (async function () {
+                        try {
+                            await u.wc.loadIfNecessary(!0);
+                        } catch (e) {
+                            T.warn("Error reloading settings", e);
+                        }
+                    })(),
+                    l.A.forEach((e) => {
+                        let { channelId: t } = e;
+                        return l.A.clear(t);
+                    }));
+                let e = f.Ay.getChannelId();
                 if (null != e) {
                     let t;
-                    (g(e),
-                        (t = c.A.getChannel(e)),
-                        (t?.type === I.rbe.GUILD_FORUM || t?.type === I.rbe.GUILD_MEDIA) && (0, o.kB)(t));
-                    let n = d.Ay.getCurrentSidebarChannelId(e);
-                    null != n && g(n);
+                    (N(e),
+                        (t = E.A.getChannel(e)),
+                        (t?.type === g.rbe.GUILD_FORUM || t?.type === g.rbe.GUILD_MEDIA) && (0, d.kB)(t));
+                    let n = _.Ay.getCurrentSidebarChannelId(e);
+                    null != n && N(n);
                 }
             }
         } catch (e) {
-            p.warn("Error clearing cache and refetching messages", e);
+            T.warn("Error clearing cache and refetching messages", e);
         } finally {
             this._previousAgeVerificationStatus = n;
         }
@@ -60,8 +71,8 @@ class T extends a.A {
     actions = {
         POST_CONNECTION_OPEN: this.handlePostConnectionOpen,
         CURRENT_USER_UPDATE: this.handleCurrentUserUpdate,
-        MESSAGE_CREATE: m,
+        MESSAGE_CREATE: S,
     };
 }
-let S = new T();
-n.d(t, {}, { A: S });
+let O = new C();
+n.d(t, {}, { A: O });
