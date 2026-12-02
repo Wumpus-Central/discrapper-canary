@@ -703,7 +703,7 @@ if (null == e6 || "0.0.0" !== e6.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new eW.A().log(
-    `[BUILD INFO] Release Channel: ${e5}, Build Number: 684688, Version Hash: 61e4d765f820e17f946206ef2a5334e11ed1ef71`,
+    `[BUILD INFO] Release Channel: ${e5}, Build Number: 684691, Version Hash: 6b44707f42e5dd8f2fbe9617538da70d9ebfa610`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eg.A.initBasic(),
@@ -775,7 +775,7 @@ let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "684688";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "684691";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || eF.Ay.setCrashInformation(eU.du.BuildNumber, r);
         let s = eV?.processUtils?.getLastCrash;
@@ -17038,7 +17038,7 @@ let pI = "isHideDevBanner",
                     className: to()(ph.Wz, ph.mr),
                     children: [
                         (0, b.jsx)(pf, { className: ph.Kk }),
-                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "684688" }),
+                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "684691" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })
