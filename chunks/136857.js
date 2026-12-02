@@ -84,6 +84,7 @@ let A = new Set(["cardNumber", "cvc", "expirationDate", "name"]),
     f = new Set(["name", "line1", "line2", "city", "state", "postalCode", "country"]);
 class h extends l.A {
     paymentId = null;
+    cause;
     static ErrorCodes = d;
     static Fields = c;
     static Sections = E;
@@ -91,6 +92,7 @@ class h extends l.A {
     static ADDRESS_ERRORS = f;
     constructor(e, t) {
         for (let n in (super(e, t),
+        (this.cause = e instanceof Error ? e : void 0),
         100166 === this.code
             ? (this.message = o.intl.string(o.t.ngZimk))
             : 100027 === this.code
