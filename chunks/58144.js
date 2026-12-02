@@ -10,7 +10,7 @@ var a = n(477900),
     h = n(696208),
     x = n(427262),
     p = n(10005),
-    f = n(534654),
+    f = n(200197),
     C = n(208993),
     g = n(299628),
     j = n(564382),
@@ -32,7 +32,7 @@ n.d(
                 }, []),
                 { acceptLinkRequest: E, isAcceptLoading: S } = (0, p.A)({ onError: v, onSuccess: A });
             return (
-                l()(w, "FamilyCenterAcceptLinkModal should only be rendered for teens."),
+                l()(!w, "FamilyCenterAcceptLinkModal should only be rendered for teens."),
                 (0, a.jsxs)(i.d, {
                     transitionState: r,
                     onClose: b,

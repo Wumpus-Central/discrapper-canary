@@ -1,6 +1,6 @@
 n.d(e, { default: () => tt });
-var a = n(477900),
-    i = n(582128),
+var i = n(477900),
+    a = n(582128),
     s = n(164636),
     r = n(234103),
     l = n(430993),
@@ -44,7 +44,7 @@ function D(t) {
         : { section: T.ERROR, params: { failureCode: (0, h.Nv)(t) } };
 }
 var G = n(10005),
-    U = n(438732),
+    U = n(200197),
     L = n(299628),
     F = n(564382),
     V = n(792996),
@@ -54,34 +54,34 @@ var G = n(10005),
 function Q(t) {
     let e = (0, s.bG)([p.default], () => p.default.getCurrentUser()?.ageVerificationStatus),
         n = (0, g.Ay)(e);
-    i.useEffect(() => {
+    a.useEffect(() => {
         null == n || n === e || (null != e && e !== N.Tk.UNVERIFIED && t());
     }, [e, n, t]);
 }
 function W(t) {
     let { transitionState: e, onClose: n } = t;
-    return (0, a.jsx)(r.d, {
+    return (0, i.jsx)(r.d, {
         transitionState: e,
         onClose: n,
         size: "sm",
         "aria-label": V.intl.string(F.default.GH11eI),
-        children: (0, a.jsx)(l.c, {
-            children: (0, a.jsx)(E.B, {
+        children: (0, i.jsx)(l.c, {
+            children: (0, i.jsx)(E.B, {
                 justify: "center",
                 align: "center",
                 className: P.g4,
-                children: (0, a.jsx)(m.y, {}),
+                children: (0, i.jsx)(m.y, {}),
             }),
         }),
     });
 }
 function z(t) {
-    let { transitionState: e, onClose: n, title: i, description: s, primaryText: r, onPrimary: l } = t;
-    return (0, a.jsx)(o.a, {
+    let { transitionState: e, onClose: n, title: a, description: s, primaryText: r, onPrimary: l } = t;
+    return (0, i.jsx)(o.a, {
         transitionState: e,
         onClose: n,
         size: "sm",
-        title: i,
+        title: a,
         subtitle: s,
         actions: [{ variant: "primary", text: r, onClick: l }],
     });
@@ -89,11 +89,11 @@ function z(t) {
 function Y(t) {
     let { userId: e, linkCode: n, onResolved: s, transitionState: r, onClose: l } = t;
     return (
-        i.useEffect(() => {
+        a.useEffect(() => {
             let t = !1;
             return (
                 !(async function () {
-                    let a = await (async function (t, e) {
+                    let i = await (async function (t, e) {
                         try {
                             var n;
                             return (
@@ -112,23 +112,23 @@ function Y(t) {
                             return D(new v.LG(t));
                         }
                     })(e, n);
-                    t || s(a);
+                    t || s(i);
                 })(),
                 () => {
                     t = !0;
                 }
             );
         }, []),
-        (0, a.jsx)(W, { transitionState: r, onClose: l })
+        (0, i.jsx)(W, { transitionState: r, onClose: l })
     );
 }
 function q(t) {
     let { transitionState: e, onPending: n, onClose: s, teenIdentity: r } = t;
     (Q(n), (0, V.useSyncMessages)(M.messagesLoader));
-    let l = i.useCallback(() => {
+    let l = a.useCallback(() => {
         S.A.showAgeVerificationGetStartedModal({ entryPoint: _.q1.FAMILY_CENTER_CONNECTION });
     }, []);
-    return (0, a.jsx)(c.k, {
+    return (0, i.jsx)(c.k, {
         transitionState: e,
         onClose: s,
         size: "md",
@@ -150,10 +150,10 @@ function q(t) {
 function B(t) {
     let { transitionState: e, onPending: n, onClose: s } = t;
     Q(n);
-    let r = i.useCallback(() => {
+    let r = a.useCallback(() => {
         S.A.showAgeVerificationGetStartedModal({ entryPoint: _.q1.FAMILY_CENTER_CONNECTION });
     }, []);
-    return (0, a.jsx)(z, {
+    return (0, i.jsx)(z, {
         transitionState: e,
         onClose: s,
         title: V.intl.string(F.default.BQFHXW),
@@ -164,7 +164,7 @@ function B(t) {
 }
 function H(t) {
     let { transitionState: e, onClose: n } = t;
-    return (0, a.jsx)(z, {
+    return (0, i.jsx)(z, {
         transitionState: e,
         onClose: n,
         title: V.intl.string(F.default.ewSb6o),
@@ -174,63 +174,63 @@ function H(t) {
     });
 }
 function J(t) {
-    let { transitionState: e, failureCode: n, onClose: i } = t,
+    let { transitionState: e, failureCode: n, onClose: a } = t,
         r = (0, s.bG)([p.default], () => p.default.getCurrentUser()),
         l = (0, U.A)(),
         o = k.H1[n],
         c = { isAdult: l, email: r?.email ?? void 0 };
-    return (0, a.jsx)(z, {
+    return (0, i.jsx)(z, {
         transitionState: e,
-        onClose: i,
+        onClose: a,
         title: o.header(c),
         description: o.description(c),
         primaryText: V.intl.string(V.t.cpT0Cq),
-        onPrimary: i,
+        onPrimary: a,
     });
 }
 function X(t) {
     let { teenIdentity: e } = t,
         n = (0, s.bG)([p.default], () => p.default.getCurrentUser()),
-        i = e.global_name ?? e.username;
-    return (0, a.jsxs)("div", {
+        a = e.global_name ?? e.username;
+    return (0, i.jsxs)("div", {
         className: P.Il,
         children: [
-            (0, a.jsxs)("div", {
+            (0, i.jsxs)("div", {
                 className: P.Y,
                 children: [
-                    (0, a.jsx)(C.eu, {
+                    (0, i.jsx)(C.eu, {
                         src: null != n ? A.Ay.getUserAvatarURL(n) : void 0,
                         size: R._3.SIZE_48,
                         "aria-label": V.intl.formatToPlainString(F.default.kFj4h1, {
                             name: n?.globalName ?? n?.username ?? "",
                         }),
                     }),
-                    (0, a.jsxs)("div", {
+                    (0, i.jsxs)("div", {
                         className: P.I5,
                         children: [
-                            (0, a.jsx)("span", { className: P.pw }),
-                            (0, a.jsx)("span", { className: P.pw }),
-                            (0, a.jsx)("span", { className: P.pw }),
+                            (0, i.jsx)("span", { className: P.pw }),
+                            (0, i.jsx)("span", { className: P.pw }),
+                            (0, i.jsx)("span", { className: P.pw }),
                         ],
                     }),
-                    (0, a.jsx)(C.eu, {
+                    (0, i.jsx)(C.eu, {
                         src: A.Ay.getUserAvatarURL({ id: e.id, avatar: e.avatar, discriminator: "0" }),
                         size: R._3.SIZE_48,
-                        "aria-label": V.intl.formatToPlainString(F.default.kFj4h1, { name: i }),
+                        "aria-label": V.intl.formatToPlainString(F.default.kFj4h1, { name: a }),
                     }),
                 ],
             }),
-            (0, a.jsx)(I.D, {
+            (0, i.jsx)(I.D, {
                 variant: "heading-xl/semibold",
                 className: P.DD,
                 children: V.intl.string(F.default.sMmIbm),
             }),
-            (0, a.jsx)(I.D, { variant: "heading-xl/semibold", className: P._V, children: i }),
-            (0, a.jsx)(x.E, {
+            (0, i.jsx)(I.D, { variant: "heading-xl/semibold", className: P._V, children: a }),
+            (0, i.jsx)(x.E, {
                 variant: "body-sm/normal",
                 color: "text-muted",
                 className: P.vJ,
-                children: V.intl.format(F.default.yiUJNU, { username: i }),
+                children: V.intl.format(F.default.yiUJNU, { username: a }),
             }),
         ],
     });
@@ -244,34 +244,34 @@ function Z(t) {
             m(D(t));
         }),
         { requestLink: x, isRequestingLink: N } = (0, G.A)({ onSuccess: C, onError: R }),
-        g = i.useCallback(() => {
+        g = a.useCallback(() => {
             x(s, o);
         }, [x, s, o]),
-        S = i.useCallback(async () => {
+        S = a.useCallback(async () => {
             N || (await n());
         }, [N, n]);
-    return (0, a.jsxs)(r.d, {
+    return (0, i.jsxs)(r.d, {
         transitionState: e,
         onClose: S,
         "aria-label": V.intl.string(F.default.sMmIbm),
         size: "md",
         children: [
-            (0, a.jsxs)("div", {
+            (0, i.jsxs)("div", {
                 className: P.wx,
                 children: [
-                    (0, a.jsx)("div", { className: P.b, children: (0, a.jsx)(u.J, { onClick: S, disabled: N }) }),
+                    (0, i.jsx)("div", { className: P.b, children: (0, i.jsx)(u.J, { onClick: S, disabled: N }) }),
                     null != c
-                        ? (0, a.jsx)(X, { teenIdentity: c })
-                        : (0, a.jsx)(I.D, {
+                        ? (0, i.jsx)(X, { teenIdentity: c })
+                        : (0, i.jsx)(I.D, {
                               variant: "heading-xl/semibold",
                               className: P.XW,
                               children: V.intl.string(F.default.GH11eI),
                           }),
                 ],
             }),
-            (0, a.jsx)(l.c, { controls: (0, a.jsx)("div", {}), children: (0, a.jsx)(L.A, {}) }),
-            (0, a.jsx)(d.H, {
-                leading: (0, a.jsx)(f.$, {
+            (0, i.jsx)(l.c, { controls: (0, i.jsx)("div", {}), children: (0, i.jsx)(L.A, {}) }),
+            (0, i.jsx)(d.H, {
+                leading: (0, i.jsx)(f.$, {
                     variant: "secondary",
                     text: V.intl.string(V.t["ETE/oC"]),
                     onClick: S,
@@ -286,14 +286,14 @@ function Z(t) {
 }
 function K(t) {
     let { transitionState: e, onClose: n } = t,
-        i = (0, s.bG)([p.default], () => p.default.getCurrentUser());
-    return (0, a.jsx)(c.k, {
+        a = (0, s.bG)([p.default], () => p.default.getCurrentUser());
+    return (0, i.jsx)(c.k, {
         transitionState: e,
         onClose: n,
         size: "sm",
         graphic: { type: "image", src: w.A },
         title: V.intl.string(F.default.EpwfZl),
-        subtitle: V.intl.format(F.default.dVtWId, { email: i?.email }),
+        subtitle: V.intl.format(F.default.dVtWId, { email: a?.email }),
         actions: [{ variant: "primary", text: V.intl.string(V.t.cpT0Cq), onClick: n }],
     });
 }
@@ -301,11 +301,11 @@ function $(t) {
     let { transitionState: e, onVerified: n, onFailed: r, onClose: l } = t,
         o = (0, b.b8)(),
         c = (0, s.bG)([p.default], () => p.default.getCurrentUser()?.ageVerificationStatus),
-        u = i.useRef(!1),
+        u = a.useRef(!1),
         d = (0, j.A)(n),
         f = (0, j.A)(r);
     return (
-        i.useEffect(() => {
+        a.useEffect(() => {
             if (!u.current) {
                 if (o) {
                     ((u.current = !0), d());
@@ -314,25 +314,25 @@ function $(t) {
                 c === N.Tk.UNVERIFIED && ((u.current = !0), f());
             }
         }, [o, c, d, f]),
-        i.useEffect(() => {
+        a.useEffect(() => {
             let t = setTimeout(() => {
                 u.current || ((u.current = !0), f());
             }, k.tN);
             return () => clearTimeout(t);
         }, [f]),
-        (0, a.jsx)(W, { transitionState: e, onClose: l })
+        (0, i.jsx)(W, { transitionState: e, onClose: l })
     );
 }
 function tt(t) {
     let { userId: e, linkCode: n, transitionState: s, onClose: r } = t,
-        [l, o] = i.useState(T.PREREQ_LOADING),
-        [c, u] = i.useState(k.vW.GENERIC_ERROR),
-        [d, f] = i.useState(void 0),
-        E = i.useCallback(function () {
+        [l, o] = a.useState(T.PREREQ_LOADING),
+        [c, u] = a.useState(k.vW.GENERIC_ERROR),
+        [d, f] = a.useState(void 0),
+        E = a.useCallback(function () {
             let t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : k.vW.GENERIC_ERROR;
             (u(t), o(T.ERROR));
         }, []),
-        m = i.useCallback(
+        m = a.useCallback(
             (t) => {
                 t.section === T.ERROR
                     ? E(t.params.failureCode)
@@ -341,29 +341,29 @@ function tt(t) {
             },
             [E],
         ),
-        C = i.useCallback(() => {
+        C = a.useCallback(() => {
             o(T.VERIFYING);
         }, []),
-        R = i.useCallback(() => {
+        R = a.useCallback(() => {
             o(T.PREREQ_LOADING);
         }, []),
-        I = i.useCallback(() => {
+        I = a.useCallback(() => {
             E();
         }, [E]),
-        x = i.useCallback(() => {
+        x = a.useCallback(() => {
             o(T.SENT);
         }, []);
     switch (l) {
         case T.CONFIRM_AGE:
-            return (0, a.jsx)(q, { transitionState: s, onPending: C, onClose: r, teenIdentity: d });
+            return (0, i.jsx)(q, { transitionState: s, onPending: C, onClose: r, teenIdentity: d });
         case T.VERIFYING:
-            return (0, a.jsx)($, { transitionState: s, onVerified: R, onFailed: I, onClose: r });
+            return (0, i.jsx)($, { transitionState: s, onVerified: R, onFailed: I, onClose: r });
         case T.MUST_BE_ADULT:
-            return (0, a.jsx)(B, { transitionState: s, onPending: C, onClose: r });
+            return (0, i.jsx)(B, { transitionState: s, onPending: C, onClose: r });
         case T.INVALID_CODE:
-            return (0, a.jsx)(H, { transitionState: s, onClose: r });
+            return (0, i.jsx)(H, { transitionState: s, onClose: r });
         case T.REQUEST:
-            return (0, a.jsx)(Z, {
+            return (0, i.jsx)(Z, {
                 transitionState: s,
                 userId: e,
                 linkCode: n,
@@ -373,11 +373,11 @@ function tt(t) {
                 onClose: r,
             });
         case T.SENT:
-            return (0, a.jsx)(K, { transitionState: s, onClose: r });
+            return (0, i.jsx)(K, { transitionState: s, onClose: r });
         case T.ERROR:
-            return (0, a.jsx)(J, { transitionState: s, failureCode: c, onClose: r });
+            return (0, i.jsx)(J, { transitionState: s, failureCode: c, onClose: r });
         case T.PREREQ_LOADING:
         default:
-            return (0, a.jsx)(Y, { userId: e, linkCode: n, onResolved: m, transitionState: s, onClose: r });
+            return (0, i.jsx)(Y, { userId: e, linkCode: n, onResolved: m, transitionState: s, onClose: r });
     }
 }

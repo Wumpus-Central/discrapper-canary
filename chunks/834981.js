@@ -25,6 +25,13 @@ function c(t) {
 function y() {
     return d(f.Ef.ACTIVE);
 }
+function g() {
+    let t = (0, l.bG)([i.A], () => i.A.getLinkedUsers());
+    return r.useMemo(
+        () => Object.values(t).some((t) => null != t && t.link_status === f.Ef.ACTIVE && t.link_type === f.QM.CHILD),
+        [t],
+    );
+}
 n.d(
     e,
     {},
@@ -65,16 +72,7 @@ n.d(
         W1: function () {
             return y().length;
         },
-        X6: function () {
-            let t = (0, l.bG)([i.A], () => i.A.getLinkedUsers());
-            return r.useMemo(
-                () =>
-                    Object.values(t).some(
-                        (t) => null != t && t.link_status === f.Ef.ACTIVE && t.link_type === f.QM.CHILD,
-                    ),
-                [t],
-            );
-        },
+        X6: g,
         XC: function (t, e) {
             let n = (0, l.bG)([i.A], () => i.A.getLinkTimestamp(t));
             return null != n ? (0, a.mV)(Date.parse(n), e === f.Ef.PENDING ? f.lu : f.dI) : null;
@@ -87,8 +85,9 @@ n.d(
         vx: y,
         xk: c,
         xr: function () {
-            let t = (0, s.A)();
-            return y().length >= (t ? 8 : 3);
+            let t = (0, s.A)(),
+                e = g();
+            return y().length >= (t || e ? 8 : 3);
         },
     },
 );

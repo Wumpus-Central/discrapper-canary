@@ -2,7 +2,7 @@ var l = n(164636),
     i = n(287809),
     r = n(842144),
     s = n(695515),
-    a = n(438732);
+    a = n(200197);
 n.d(
     t,
     {},
@@ -27,7 +27,7 @@ n.d(
         y3: function () {
             let e = (0, a.A)();
             return (0, l.bG)([s.A, i.default], () => {
-                if (!0 !== e) return i.default.getCurrentUser();
+                if (!e) return i.default.getCurrentUser();
                 let t = s.A.getSelectedTeenId();
                 if (null !== t) return i.default.getUser(t);
             });
