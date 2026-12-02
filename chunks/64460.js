@@ -20,8 +20,11 @@ let E = {
         let n,
             E = parseInt(t.split("+")[1], 10);
         if ((0 === E && (E = 10), (0, o.Z6)("jumpToGuild"))) {
-            let e = l.A.getTabs()[E - 1];
-            return (null == e || (0, d.w)() || (0, s.ZD)(e.id, "keyboard_number"), !1);
+            let e = l.A.getTabs();
+            if (e.length > 1 || e[0]?.pinned === !0) {
+                let t = e[E - 1];
+                return (null == t || (0, d.w)() || (0, s.ZD)(t.id, "keyboard_number"), !1);
+            }
         }
         if (
             !isNaN(E) &&

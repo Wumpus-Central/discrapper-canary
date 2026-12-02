@@ -155,6 +155,7 @@ class g extends s.A {
     paymentGateway;
     paymentSourceId;
     currency;
+    pricingOption;
     invoicePreview;
     static createFromOrder(e) {
         let t = e.billing_facet;
@@ -164,6 +165,7 @@ class g extends s.A {
                   paymentGateway: t.payment_gateway,
                   paymentSourceId: t.payment_source_id ?? null,
                   currency: t.currency ?? null,
+                  pricingOption: t.pricing_option ?? null,
                   invoicePreview: l.Y.createInvoiceFromOrder(e),
               });
     }
@@ -172,6 +174,7 @@ class g extends s.A {
             (this.paymentGateway = e.paymentGateway),
             (this.paymentSourceId = e.paymentSourceId ?? null),
             (this.currency = e.currency ?? null),
+            (this.pricingOption = e.pricingOption ?? null),
             (this.invoicePreview = e.invoicePreview ?? null));
     }
     get fiatCurrency() {
@@ -301,6 +304,7 @@ let z = [P.__0.COMPLETED, P.__0.FAILED, P.__0.CANCELED],
         awaitingPaymentId: null,
         paymentAuthWasCancelled: !1,
     };
+(V.u4.ORBS, V.u4.FIAT_AND_ORBS);
 var q = n(155718),
     Q = n(202613);
 function J(e) {
@@ -372,6 +376,10 @@ function ef(e) {
                         return null == e ? null : null != e.store_country ? e.store_country.country : null;
                     },
                     checkoutPaymentOptions: () => i().order?.checkout_context?.payment_options ?? null,
+                    checkoutSelectedPricingOption: () => {
+                        let { pricingOption: e, orderRecord: t } = i();
+                        return e ?? t?.billingFacetRecord?.pricingOption ?? null;
+                    },
                     checkoutSelectedCurrency: () => i().checkoutPriceOptions.currency ?? null,
                     checkoutPaymentSources: () => {
                         let e = i().get("checkoutContext");
@@ -1028,12 +1036,14 @@ function ef(e) {
                                     l = t.billingFacetRecord,
                                     o = null != l ? l.paymentSourceId : null,
                                     d = null != l ? l.fiatCurrency : null,
-                                    c = {};
+                                    c = null != l ? l.pricingOption : null,
+                                    u = {};
                                 return (
-                                    o !== a && (c.paymentSourceId = o),
+                                    o !== a && (u.paymentSourceId = o),
                                     d !== s &&
-                                        (c.checkoutPriceOptions = { ...e.checkoutPriceOptions, currency: d ?? void 0 }),
-                                    c
+                                        (u.checkoutPriceOptions = { ...e.checkoutPriceOptions, currency: d ?? void 0 }),
+                                    (i && c !== e.pricingOption) || (u.pricingOption = null),
+                                    u
                                 );
                             })(e, n),
                         }
@@ -1091,6 +1101,8 @@ function ef(e) {
             setPaymentSourceId: (t) => e({ paymentSourceId: t ?? null }),
             applyWalletBalance: null,
             setApplyWalletBalance: (t) => e({ applyWalletBalance: t }),
+            pricingOption: null,
+            setPricingOption: (t) => e({ pricingOption: t }),
             pendingPaymentSourceId: null,
             setPendingPaymentSourceId: (t) => e({ pendingPaymentSourceId: t ?? null }),
             hasAddedPaymentSourceThisSession: !1,
