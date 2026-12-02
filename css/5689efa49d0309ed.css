@@ -1,0 +1,244 @@
+.card_fGm_vh {
+    background-color: var(--custom-series-shelf-card-fill, var(--background-base-low));
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    height: 355px;
+    overflow: clip;
+    width: 600px
+}
+
+.card_fGm_vh,
+.rewardPanel_fGm_vh {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0
+}
+
+.rewardPanel_fGm_vh {
+    border-inline-end: 1px solid var(--border-subtle);
+    flex-direction: column;
+    padding: var(--space-16);
+    position: relative;
+    width: 237px
+}
+
+.rewardBadge_fGm_vh {
+    inset-inline-start: var(--space-16);
+    position: absolute;
+    top: var(--space-16)
+}
+
+.rewardDetails_fGm_vh {
+    flex: 1;
+    min-height: 0
+}
+
+.rewardRing_fGm_vh {
+    display: inline-flex
+}
+
+.rewardArt_fGm_vh {
+    border-radius: 50%;
+    height: 108px;
+    overflow: hidden;
+    position: relative;
+    width: 108px
+}
+
+.rewardArtAsset_fGm_vh {
+    display: block;
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    width: 100%
+}
+
+.full-motion .rewardArtAsset_fGm_vh {
+    transition: transform .2s ease-out
+}
+
+.rewardRing_fGm_vh:hover .rewardArtAsset_fGm_vh {
+    transform: scale(1.1)
+}
+
+.rewardProgressOverlay_fGm_vh {
+    align-items: center;
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute
+}
+
+.rewardProgressOverlay_fGm_vh:before {
+    background-color: var(--background-base-lowest);
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    opacity: .75;
+    position: absolute
+}
+
+.full-motion .rewardProgressOverlay_fGm_vh {
+    transition: opacity .2s ease
+}
+
+.rewardRing_fGm_vh:hover .rewardProgressOverlay_fGm_vh {
+    opacity: 1
+}
+
+.rewardProgressCount_fGm_vh {
+    position: relative
+}
+
+.rewardName_fGm_vh {
+    max-width: 100%
+}
+
+.rewardText_fGm_vh {
+    text-align: center;
+    width: 100%
+}
+
+.taskPanel_fGm_vh {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding-top: var(--space-24)
+}
+
+.taskHeader_fGm_vh {
+    align-items: flex-start;
+    display: flex
+}
+
+.taskHeaderText_fGm_vh {
+    flex: 1;
+    min-width: 0
+}
+
+.previewMenu_fGm_vh {
+    flex-shrink: 0;
+    margin-top: calc(var(--space-8)*-1);
+    margin-inline-end: var(--space-16);
+    opacity: 0
+}
+
+.previewMenu_fGm_vh:focus-within,
+.previewMenuVisible_fGm_vh {
+    opacity: 1
+}
+
+.taskListHeading_fGm_vh {
+    padding-bottom: var(--space-8);
+    padding-top: calc(var(--space-24) - 2px);
+    padding-inline: var(--space-24)
+}
+
+.taskListFade_fGm_vh {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0
+}
+
+.taskList_fGm_vh {
+    flex: 1;
+    min-height: 0
+}
+
+.taskRow_fGm_vh {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    gap: var(--space-12)
+}
+
+.taskRing_fGm_vh {
+    flex-shrink: 0
+}
+
+.full-motion .taskRing_fGm_vh svg circle:last-child {
+    transition: stroke-dashoffset .35s, opacity .2s ease
+}
+
+.taskRingDimmed_fGm_vh svg circle:last-child {
+    opacity: .6
+}
+
+.taskArt_fGm_vh {
+    height: 100%;
+    position: relative;
+    width: 100%
+}
+
+.taskCompletedOverlay_fGm_vh {
+    align-items: center;
+    background-color: var(--background-scrim);
+    border-radius: var(--radius-round);
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    position: absolute
+}
+
+.taskText_fGm_vh {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0
+}
+
+.taskTitle_fGm_vh {
+    color: var(--text-strong);
+    display: block;
+    max-width: 100%;
+    min-width: 0;
+    text-align: start
+}
+
+.taskReward_fGm_vh {
+    align-items: center;
+    color: var(--icon-muted);
+    display: flex;
+    gap: var(--space-4);
+    min-width: 0
+}
+
+.taskRewardName_fGm_vh {
+    min-width: 0
+}
+
+.taskRewardSwap_fGm_vh {
+    align-items: center;
+    display: grid;
+    overflow: hidden
+}
+
+.taskRewardSwap_fGm_vh .taskReward_fGm_vh {
+    grid-area: 1/1
+}
+
+.full-motion .taskRewardSwap_fGm_vh .taskReward_fGm_vh {
+    transition: opacity .2s ease, transform .2s ease
+}
+
+.taskRewardAmount_fGm_vh {
+    opacity: 0;
+    transform: translateY(-6px)
+}
+
+.taskRewardSwap_fGm_vh[data-interacting=true] .taskRewardAmount_fGm_vh {
+    opacity: 1;
+    transform: translateY(0)
+}
+
+.taskRewardSwap_fGm_vh[data-interacting=true] .taskRewardCompleted_fGm_vh {
+    opacity: 0;
+    transform: translateY(6px)
+}
+
+/*# sourceMappingURL=5689efa49d0309ed.css.map*/

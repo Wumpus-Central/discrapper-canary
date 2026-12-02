@@ -1,0 +1,137 @@
+.container_dolXFt {
+    padding: var(--space-16)
+}
+
+.heading_dolXFt {
+    margin-bottom: 16px
+}
+
+.subheading_dolXFt {
+    margin-bottom: 8px
+}
+
+.componentPreviews_dolXFt {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 16px
+}
+
+.componentPreviewWrapper_dolXFt {
+    border-width: 0
+}
+
+.componentPreviewWrapperBordered_dolXFt {
+    border-width: 1px;
+    padding: 24px
+}
+
+.componentPreview_dolXFt {
+    isolation: isolate;
+    position: relative
+}
+
+.questBarPreviewWrapper_dolXFt {
+    display: flex;
+    flex-direction: column;
+    height: 180px;
+    place-content: flex-end
+}
+
+.questBarPreview_dolXFt,
+.questBarPreviewWrapper_dolXFt {
+    position: relative;
+    width: 362px
+}
+
+.questChannelCallHeaderPreview_dolXFt>div {
+    margin: 0;
+    position: absolute;
+    top: 0
+}
+
+.toggleSwitch_dolXFt {
+    align-items: center;
+    padding: 0 16px
+}
+
+.fields_dolXFt {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 16px;
+    margin-bottom: 24px
+}
+
+.fullWidthField_dolXFt {
+    grid-column: 1/-1
+}
+
+.fieldsVertical_dolXFt {
+    display: grid;
+    grid-gap: 16px;
+    grid-template-columns: 100%
+}
+
+.swatchContainer_dolXFt {
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    height: 48px;
+    place-content: center;
+    place-items: center;
+    width: 48px
+}
+
+.swatchIcon_dolXFt {
+    color: var(--white);
+    opacity: .5;
+    transition: opacity .125s
+}
+
+.swatchContainer_dolXFt:hover .swatchIcon_dolXFt {
+    opacity: .75
+}
+
+.errorBoundary_dolXFt {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: var(--space-16);
+    place-content: center;
+    place-items: center
+}
+
+.errorBoundaryIcon_dolXFt {
+    color: var(--text-strong);
+    height: 24px;
+    width: 24px
+}
+
+.headingWithTooltip_dolXFt {
+    display: flex;
+    gap: 4px;
+    place-items: center
+}
+
+.errorMessageWrapper_dolXFt {
+    background-color: var(--background-base-lower) !important;
+    margin-top: 12px;
+    padding: 12px
+}
+
+.errorMessage_dolXFt {
+    color: var(--text-default);
+    text-align: start;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text
+}
+
+.questTile_dolXFt {
+    max-width: 450px
+}
+
+.wideField_dolXFt {
+    grid-column: span 2
+}
+
+/*# sourceMappingURL=781c6e9c7373cc37.css.map*/
