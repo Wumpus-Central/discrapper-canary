@@ -1,9 +1,9 @@
-e.d(
-    t,
+i.d(
+    e,
     {},
     {
-        l: function (n) {
-            return "live_outdated" === n || "live_current" === n || "live_auto_synced" === n;
+        l: function (p) {
+            return "live_outdated" === p || "live_current" === p || "live_auto_synced" === p;
         },
         n: ["preparing", "approval", "approved_by_grant", "setup", "build", "deploy", "discord", "activating"],
     },

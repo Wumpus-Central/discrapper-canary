@@ -1,4 +1,5 @@
 e.exports = (() => {
+    "use strict";
     var e,
         t,
         r,
@@ -22,8 +23,8 @@ e.exports = (() => {
         w,
         _,
         E,
-        x,
         C,
+        x,
         T,
         S,
         P,
@@ -724,11 +725,11 @@ e.exports = (() => {
                                 );
                             }
                             function n() {
-                                for (let e of (0 < C.length &&
-                                    (d.Lc(x.drawWidth(), x.drawHeight(), C, T, S),
-                                    (C = []),
+                                for (let e of (0 < x.length &&
+                                    (d.Lc(C.drawWidth(), C.drawHeight(), x, T, S),
+                                    (x = []),
                                     (S = T = 0),
-                                    x.reset(512, 512)),
+                                    C.reset(512, 512)),
                                 E)) {
                                     for (let t of e.Na) t();
                                     e.Na = [];
@@ -902,8 +903,8 @@ e.exports = (() => {
                                     },
                                 });
                             let E = new Set(),
-                                x = null,
-                                C = [],
+                                C = null,
+                                x = [],
                                 T = 0,
                                 S = 0;
                             var P = (e.CanvasRenderer = l.extend("Renderer", {
@@ -1008,12 +1009,12 @@ e.exports = (() => {
                                         ((s = d.ad()),
                                             M > s && ((y *= s / M), (M = s)),
                                             k > s && ((i *= s / k), (k = s)),
-                                            x || (x = new e.DynamicRectanizer(s)).reset(512, 512),
-                                            0 > (s = x.addRect(M, k)) &&
-                                                (n(), E.add(this), console.assert(0 <= (s = x.addRect(M, k)))));
+                                            C || (C = new e.DynamicRectanizer(s)).reset(512, 512),
+                                            0 > (s = C.addRect(M, k)) &&
+                                                (n(), E.add(this), console.assert(0 <= (s = C.addRect(M, k)))));
                                         var A = 65535 & s,
                                             R = s >> 16;
-                                        (C.push({
+                                        (x.push({
                                             ib: this.Xa.slice(this.Xa.length - 6),
                                             image: r,
                                             Yb: A,
@@ -1149,7 +1150,7 @@ e.exports = (() => {
                                 (i.mc = n),
                                 (e.resolveAnimationFrame = n),
                                 (e.cleanup = function () {
-                                    x && x.delete();
+                                    C && C.delete();
                                 }));
                         };
                         var p = "./this.program";
@@ -1196,8 +1197,8 @@ e.exports = (() => {
                             w,
                             _,
                             E,
-                            x,
                             C,
+                            x,
                             T,
                             S,
                             P,
@@ -1212,9 +1213,9 @@ e.exports = (() => {
                         function L() {
                             var t = t4.buffer;
                             ((e.HEAP8 = _ = new Int8Array(t)),
-                                (x = new Int16Array(t)),
+                                (C = new Int16Array(t)),
                                 (e.HEAPU8 = E = new Uint8Array(t)),
-                                (e.HEAPU16 = C = new Uint16Array(t)),
+                                (e.HEAPU16 = x = new Uint16Array(t)),
                                 (e.HEAP32 = T = new Int32Array(t)),
                                 (e.HEAPU32 = S = new Uint32Array(t)),
                                 (e.HEAPF32 = P = new Float32Array(t)),
@@ -1725,11 +1726,11 @@ e.exports = (() => {
                             } catch (e) {}
                             return e_(e, "wx");
                         }
-                        function ex(e) {
+                        function eC(e) {
                             if (!(e = es[e])) throw new ep(8);
                             return e;
                         }
-                        function eC(e, t = -1) {
+                        function ex(e, t = -1) {
                             if (((e = Object.assign(new eh(), e)), -1 == t))
                                 e: {
                                     for (t = 0; 4096 >= t; t++) if (!es[t]) break e;
@@ -1862,7 +1863,7 @@ e.exports = (() => {
                                 ((l = l ? `${a.name}/${l}` : a.name), (a = a.parent));
                             }
                             return (
-                                (l = eC({
+                                (l = ex({
                                     node: i,
                                     path: l,
                                     flags: r,
@@ -2052,7 +2053,7 @@ e.exports = (() => {
                                     case 1:
                                         return r ? (e) => _[e] : (e) => E[e];
                                     case 2:
-                                        return r ? (e) => x[e >> 1] : (e) => C[e >> 1];
+                                        return r ? (e) => C[e >> 1] : (e) => x[e >> 1];
                                     case 4:
                                         return r ? (e) => T[e >> 2] : (e) => S[e >> 2];
                                     case 8:
@@ -2272,7 +2273,7 @@ e.exports = (() => {
                                 let t = (e = e.trim()).indexOf("(");
                                 return -1 === t ? e : e.slice(0, t);
                             },
-                            tx = (e, t, r) => {
+                            tC = (e, t, r) => {
                                 if (!(e instanceof Object)) throw new eU(`${r} with invalid "this": ${e}`);
                                 if (!(e instanceof t.wa.constructor))
                                     throw new eU(`${r} incompatible with "this" of type ${e.constructor.name}`);
@@ -2280,14 +2281,14 @@ e.exports = (() => {
                                     throw new eU(`cannot call emscripten binding method ${r} on deleted object`);
                                 return to(e.va.Ba, e.va.Da.wa, t.wa);
                             },
-                            tC = (e) => {
+                            tx = (e) => {
                                 9 < e && 0 == --e$[e + 1] && ((e$[e] = void 0), eB.push(e));
                             },
                             tT = {
                                 name: "emscripten::val",
                                 Aa: (e) => {
                                     var t = eW(e);
-                                    return (tC(e), t);
+                                    return (tx(e), t);
                                 },
                                 Ea: (e, t) => eV(t),
                                 Ma: e2,
@@ -2306,10 +2307,10 @@ e.exports = (() => {
                                     case 2:
                                         return r
                                             ? function (e) {
-                                                  return this.Aa(x[e >> 1]);
+                                                  return this.Aa(C[e >> 1]);
                                               }
                                             : function (e) {
-                                                  return this.Aa(C[e >> 1]);
+                                                  return this.Aa(x[e >> 1]);
                                               };
                                     case 4:
                                         return r
@@ -2325,9 +2326,9 @@ e.exports = (() => {
                             },
                             tP = globalThis.TextDecoder ? new TextDecoder("utf-16le") : void 0,
                             tM = (e, t, r) => {
-                                if (((e >>= 1), 16 < (t = X(C, e, t / 2, r)) - e && tP))
-                                    return tP.decode(C.subarray(e, t));
-                                for (r = ""; e < t; ++e) r += String.fromCharCode(C[e]);
+                                if (((e >>= 1), 16 < (t = X(x, e, t / 2, r)) - e && tP))
+                                    return tP.decode(x.subarray(e, t));
+                                for (r = ""; e < t; ++e) r += String.fromCharCode(x[e]);
                                 return r;
                             },
                             tk = (e, t, r) => {
@@ -2335,8 +2336,8 @@ e.exports = (() => {
                                 r -= 2;
                                 var n = t;
                                 r = r < 2 * e.length ? r / 2 : e.length;
-                                for (var i = 0; i < r; ++i) ((x[t >> 1] = e.charCodeAt(i)), (t += 2));
-                                return ((x[t >> 1] = 0), t - n);
+                                for (var i = 0; i < r; ++i) ((C[t >> 1] = e.charCodeAt(i)), (t += 2));
+                                return ((C[t >> 1] = 0), t - n);
                             },
                             tA = (e) => 2 * e.length,
                             tR = (e, t, r) => {
@@ -2482,7 +2483,7 @@ e.exports = (() => {
                                             (e.xa = { Ta: ei.xa.Ta }),
                                             (e.za = {
                                                 nb(e, t) {
-                                                    var r = ex((e = +t));
+                                                    var r = eC((e = +t));
                                                     return ((e = {
                                                         parent: null,
                                                         $a: { kc: "fake" },
@@ -2780,14 +2781,14 @@ e.exports = (() => {
                                 s: function (e, t, r) {
                                     eF = r;
                                     try {
-                                        var n = ex(e);
+                                        var n = eC(e);
                                         switch (t) {
                                             case 0:
                                                 var i = H();
                                                 if (0 > i) break;
                                                 for (; es[i];) i++;
                                                 return (function (e, t = -1) {
-                                                    return ((e = eC(e, t)), e.xa?.Cd?.(e), e);
+                                                    return ((e = ex(e, t)), e.xa?.Cd?.(e), e);
                                                 })(n, i).cb;
                                             case 1:
                                             case 2:
@@ -2799,7 +2800,7 @@ e.exports = (() => {
                                             case 4:
                                                 return ((i = H()), (n.flags |= i), 0);
                                             case 12:
-                                                return ((x[((i = H()) + 0) >> 1] = 2), 0);
+                                                return ((C[((i = H()) + 0) >> 1] = 2), 0);
                                         }
                                         return -28;
                                     } catch (e) {
@@ -2810,7 +2811,7 @@ e.exports = (() => {
                                 L: function (e, t, r) {
                                     eF = r;
                                     try {
-                                        var n = ex(e);
+                                        var n = eC(e);
                                         switch (t) {
                                             case 21509:
                                             case 21510:
@@ -2855,8 +2856,8 @@ e.exports = (() => {
                                                 return (
                                                     n.Ca.ab.Yc &&
                                                         ((a = [24, 80]),
-                                                        (x[(i = H()) >> 1] = a[0]),
-                                                        (x[(i + 2) >> 1] = a[1])),
+                                                        (C[(i = H()) >> 1] = a[0]),
+                                                        (C[(i + 2) >> 1] = a[1])),
                                                     0
                                                 );
                                             default:
@@ -2873,7 +2874,7 @@ e.exports = (() => {
                                         var i = (t = t ? J(E, t) : "");
                                         if ("/" === i.charAt(0)) t = i;
                                         else {
-                                            var a = -100 === e ? "/" : ex(e).path;
+                                            var a = -100 === e ? "/" : eC(e).path;
                                             if (0 == i.length) throw new ep(44);
                                             t = a + "/" + i;
                                         }
@@ -3210,7 +3211,7 @@ e.exports = (() => {
                                                     var o = r[0],
                                                         c = {
                                                             get() {
-                                                                var t = tx(this, e, n + " getter");
+                                                                var t = tC(this, e, n + " getter");
                                                                 return o.Aa(i(a, t));
                                                             },
                                                             enumerable: !0,
@@ -3219,7 +3220,7 @@ e.exports = (() => {
                                                         l = tm(s, l);
                                                         var d = r[1];
                                                         c.set = function (t) {
-                                                            var r = tx(this, e, n + " setter"),
+                                                            var r = tC(this, e, n + " setter"),
                                                                 i = [];
                                                             (l(u, r, d.Ea(i, t)), e1(i));
                                                         };
@@ -3486,7 +3487,7 @@ e.exports = (() => {
                                         i
                                     );
                                 },
-                                ca: tC,
+                                ca: tx,
                                 X: (t) => eV(e[(t = tF(t))]),
                                 Y: (e, t) => eV((e = eW(e))[(t = eW(t))]),
                                 v: (e) => {
@@ -3497,7 +3498,7 @@ e.exports = (() => {
                                 ba: (e) => eV(tF(e)),
                                 da: () => eV({}),
                                 w: (e) => {
-                                    (e1(eW(e)), tC(e));
+                                    (e1(eW(e)), tx(e));
                                 },
                                 g: (e, t, r) => {
                                     ((e = eW(e)), (t = eW(t)), (r = eW(r)), (e[t] = r));
@@ -3643,7 +3644,7 @@ e.exports = (() => {
                                 },
                                 r: function (e) {
                                     try {
-                                        var t = ex(e);
+                                        var t = eC(e);
                                         if (null === t.cb) throw new ep(8);
                                         t.Mb && (t.Mb = null);
                                         try {
@@ -3662,7 +3663,7 @@ e.exports = (() => {
                                 K: function (e, t, r, n) {
                                     try {
                                         e: {
-                                            var i = ex(e);
+                                            var i = eC(e);
                                             e = t;
                                             for (var a, o = (t = 0); o < r; o++) {
                                                 var s = S[e >> 2],
@@ -3698,7 +3699,7 @@ e.exports = (() => {
                                     t = -0x20000000000000 > t || 0x20000000000000 < t ? 0 / 0 : Number(t);
                                     try {
                                         if (isNaN(t)) return 61;
-                                        var i = ex(e);
+                                        var i = eC(e);
                                         return (
                                             eD(i, t, r),
                                             (k[n >> 3] = BigInt(i.position)),
@@ -3713,7 +3714,7 @@ e.exports = (() => {
                                 J: function (e, t, r, n) {
                                     try {
                                         e: {
-                                            var i = ex(e);
+                                            var i = eC(e);
                                             e = t;
                                             for (var a, o = (t = 0); o < r; o++) {
                                                 var s = S[e >> 2],
@@ -4084,16 +4085,16 @@ e.exports = (() => {
                                         this.detach(w.id),
                                         this.attach(w.id, w.parentId, w.siblingIndex));
                                 }
-                                for (var E = 0, x = e.moved; E < x.length; E++) {
-                                    var w = x[E],
+                                for (var E = 0, C = e.moved; E < C.length; E++) {
+                                    var w = C[E],
                                         _ = this._nodesById.get(w.id);
                                     if (_) {
-                                        var C = _.parentId !== w.parentId,
+                                        var x = _.parentId !== w.parentId,
                                             T = this.siblingIndexOf(w.id);
                                         (l(_, w) && (c(_, w), p(w.id)),
                                             this.detach(w.id),
                                             this.attach(w.id, w.parentId, w.siblingIndex),
-                                            (C || this.siblingIndexOf(w.id) !== T) && d());
+                                            (x || this.siblingIndexOf(w.id) !== T) && d());
                                     }
                                 }
                                 for (var S = 0, P = e.childrenUpdated; S < P.length; S++) {
@@ -4892,18 +4893,18 @@ e.exports = (() => {
                                         h(e, "aria-readonly"));
                                 if (t.hint) {
                                     var E = "rive-".concat(this.instanceId, "-desc-").concat(t.id),
-                                        x = this.descElements.get(t.id);
-                                    (x ||
-                                        (((x = document.createElement("span")).id = E),
-                                        (x.style.cssText = c),
-                                        this.container.appendChild(x),
-                                        this.descElements.set(t.id, x)),
-                                        x.textContent !== t.hint && (x.textContent = t.hint),
+                                        C = this.descElements.get(t.id);
+                                    (C ||
+                                        (((C = document.createElement("span")).id = E),
+                                        (C.style.cssText = c),
+                                        this.container.appendChild(C),
+                                        this.descElements.set(t.id, C)),
+                                        C.textContent !== t.hint && (C.textContent = t.hint),
                                         p(e, "aria-describedby", E));
                                 } else {
                                     h(e, "aria-describedby");
-                                    var C = this.descElements.get(t.id);
-                                    C && (C.parentNode && C.parentNode.removeChild(C), this.descElements.delete(t.id));
+                                    var x = this.descElements.get(t.id);
+                                    x && (x.parentNode && x.parentNode.removeChild(x), this.descElements.delete(t.id));
                                 }
                                 if (f === n.SemanticRole.text) {
                                     var T = null != (r = e.querySelector(":scope > span")) ? r : e,
@@ -5179,9 +5180,9 @@ e.exports = (() => {
                             _ = e.eventCapture,
                             E = e.wakeFromSleep;
                         if (!t || !o.length || !s || !l || !r || "u" < typeof window) return null;
-                        var x = w ? t.ownerDocument.body : t,
-                            C = !0 === w,
-                            T = null != _ ? _ : C,
+                        var C = w ? t.ownerDocument.body : t,
+                            x = !0 === w,
+                            T = null != _ ? _ : x,
                             S = null,
                             P = !1,
                             M = null,
@@ -5244,7 +5245,7 @@ e.exports = (() => {
                             $ = function (e) {
                                 var r,
                                     n = "mouseout" === e.type || "mouseleave" === e.type;
-                                if (!n || !C || null == e.relatedTarget) {
+                                if (!n || !x || null == e.relatedTarget) {
                                     if (P && e instanceof MouseEvent) {
                                         "mouseup" == e.type && (P = !1);
                                         return;
@@ -5253,7 +5254,7 @@ e.exports = (() => {
                                     var i = "mouseup" === e.type || "touchend" === e.type,
                                         o = "mousedown" === e.type || "touchstart" === e.type,
                                         s =
-                                            ((!C || o || i || null === R) && (R = t.getBoundingClientRect()),
+                                            ((!x || o || i || null === R) && (R = t.getBoundingClientRect()),
                                             null === O &&
                                                 I &&
                                                 (O = requestAnimationFrame(function () {
@@ -5277,7 +5278,7 @@ e.exports = (() => {
                                             if (Number.isFinite(t) && Number.isFinite(r)) {
                                                 var a = e.identifier,
                                                     l = k.has(a),
-                                                    u = !n && (!C || D(s, t, r));
+                                                    u = !n && (!x || D(s, t, r));
                                                 u ? d.push(e) : l && p.push(e);
                                                 var f = i && (u || A.has(a));
                                                 (f && h.push(e),
@@ -5334,25 +5335,25 @@ e.exports = (() => {
                                 }
                             }.bind(n);
                         return (
-                            x.addEventListener("mouseover", $, T),
-                            x.addEventListener("mouseout", $, T),
-                            x.addEventListener("mousemove", $, T),
-                            x.addEventListener("mousedown", $, T),
-                            x.addEventListener("mouseup", $, T),
-                            C && (x.addEventListener("mouseenter", $, T), x.addEventListener("mouseleave", $, T)),
+                            C.addEventListener("mouseover", $, T),
+                            C.addEventListener("mouseout", $, T),
+                            C.addEventListener("mousemove", $, T),
+                            C.addEventListener("mousedown", $, T),
+                            C.addEventListener("mouseup", $, T),
+                            x && (C.addEventListener("mouseenter", $, T), C.addEventListener("mouseleave", $, T)),
                             t.addEventListener("touchmove", $, { passive: f }),
                             t.addEventListener("touchstart", $, { passive: f }),
                             t.addEventListener("touchend", $),
                             t.addEventListener("touchcancel", B),
                             function () {
-                                (x.removeEventListener("mouseover", $, T),
-                                    x.removeEventListener("mouseout", $, T),
-                                    x.removeEventListener("mousemove", $, T),
-                                    x.removeEventListener("mousedown", $, T),
-                                    x.removeEventListener("mouseup", $, T),
-                                    C &&
-                                        (x.removeEventListener("mouseenter", $, T),
-                                        x.removeEventListener("mouseleave", $, T)),
+                                (C.removeEventListener("mouseover", $, T),
+                                    C.removeEventListener("mouseout", $, T),
+                                    C.removeEventListener("mousemove", $, T),
+                                    C.removeEventListener("mousedown", $, T),
+                                    C.removeEventListener("mouseup", $, T),
+                                    x &&
+                                        (C.removeEventListener("mouseenter", $, T),
+                                        C.removeEventListener("mouseleave", $, T)),
                                     t.removeEventListener("touchmove", $),
                                     t.removeEventListener("touchstart", $),
                                     t.removeEventListener("touchend", $),
@@ -5877,7 +5878,7 @@ e.exports = (() => {
             DrawOptimizationOptions: () => r,
             EventType: () => a,
             Fit: () => e,
-            Layout: () => C,
+            Layout: () => x,
             LoopType: () => o,
             Rive: () => H,
             RiveEventType: () => i,
@@ -6086,9 +6087,9 @@ e.exports = (() => {
         (E.BottomLeft = "bottomLeft"),
         (E.BottomCenter = "bottomCenter"),
         (E.BottomRight = "bottomRight"),
-        ((x = r || (r = {})).AlwaysDraw = "alwaysDraw"),
-        (x.DrawOnChanged = "drawOnChanged"),
-        (C = (function () {
+        ((C = r || (r = {})).AlwaysDraw = "alwaysDraw"),
+        (C.DrawOnChanged = "drawOnChanged"),
+        (x = (function () {
             function r(r) {
                 var n, i, a, o, s, l, u;
                 ((this.fit = null != (n = null == r ? void 0 : r.fit) ? n : e.Contain),
@@ -7200,7 +7201,7 @@ e.exports = (() => {
                     (this.src = e.src),
                     (this.buffer = e.buffer),
                     (this.riveFile = e.riveFile),
-                    (this.layout = null != (t = e.layout) ? t : new C()),
+                    (this.layout = null != (t = e.layout) ? t : new x()),
                     (this.shouldDisableRiveListeners = !!e.shouldDisableRiveListeners),
                     (this.isTouchScrollEnabled = !!e.isTouchScrollEnabled),
                     (this.automaticallyHandleEvents = !!e.automaticallyHandleEvents),
@@ -7306,7 +7307,7 @@ e.exports = (() => {
                         )
                             throw new w(t.missingErrorMessage);
                         var E = el(s),
-                            x = el(l);
+                            C = el(l);
                         ((this.loaded = !1),
                             (this.readyForPlaying = !1),
                             d.RuntimeLoader.awaitInstance()
@@ -7337,7 +7338,7 @@ e.exports = (() => {
                                             )),
                                             r.canvas.width || r.canvas.height || r.resizeDrawingSurfaceToCanvas(),
                                             r
-                                                .initData(u, E, x, p, y)
+                                                .initData(u, E, C, p, y)
                                                 .then(function (e) {
                                                     if (e) return r.setupRiveListeners();
                                                 })
@@ -7704,13 +7705,13 @@ e.exports = (() => {
                                 },
                             });
                         }
-                        var x = null == (t = this._accessibilityOverlay) ? void 0 : t.needsUpdate(this._semanticTree);
-                        if (x || this._overlayTransformDirty) {
-                            var C = null;
-                            if ((null == x ? void 0 : x.layoutChanged) || this._overlayTransformDirty) {
+                        var C = null == (t = this._accessibilityOverlay) ? void 0 : t.needsUpdate(this._semanticTree);
+                        if (C || this._overlayTransformDirty) {
+                            var x = null;
+                            if ((null == C ? void 0 : C.layoutChanged) || this._overlayTransformDirty) {
                                 var T = this._layout.runtimeFit(this.runtime),
                                     S = this._layout.runtimeAlignment(this.runtime);
-                                ((C = this.runtime.computeAlignment(
+                                ((x = this.runtime.computeAlignment(
                                     T,
                                     S,
                                     {
@@ -7726,12 +7727,12 @@ e.exports = (() => {
                             }
                             (this._accessibilityOverlay.update(
                                 this._semanticTree,
-                                C,
+                                x,
                                 this._devicePixelRatioUsed,
                                 this.artboard.bounds,
-                                x,
+                                C,
                             ),
-                                null == C || C.delete());
+                                null == x || x.delete());
                         }
                     }
                     (0 == this.animator.stateMachines.length && this.artboard.advance(e),
@@ -8842,9 +8843,9 @@ e.exports = (() => {
                             w,
                             _,
                             E,
-                            x,
-                            C = this.internalViewModelInstance(e[t]);
-                        return null !== C ? C.propertyFromPathSegments(e, t + 1, r) : null;
+                            C,
+                            x = this.internalViewModelInstance(e[t]);
+                        return null !== x ? x.propertyFromPathSegments(e, t + 1, r) : null;
                     }
                     var T = null;
                     switch (r) {
@@ -8942,8 +8943,8 @@ e.exports = (() => {
                             if (
                                 null !==
                                 (T =
-                                    null != (x = null == (E = this._runtimeInstance) ? void 0 : E.artboard(e[t]))
-                                        ? x
+                                    null != (C = null == (E = this._runtimeInstance) ? void 0 : E.artboard(e[t]))
+                                        ? C
                                         : null)
                             )
                                 return new eo(T, this);

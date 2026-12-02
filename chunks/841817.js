@@ -25,33 +25,33 @@ var l = n(477900),
     p = n(378570),
     g = n(400492),
     x = n(734057),
-    E = n(803224),
-    S = n(74477),
+    S = n(803224),
+    E = n(74477),
     y = n(934581),
-    A = n(582128),
-    C = n(189213),
-    b = n(778712),
-    I = n(97808),
-    v = n(825484),
-    N = n(821609),
+    C = n(582128),
+    A = n(189213),
+    I = n(778712),
+    b = n(97808),
+    N = n(825484),
+    v = n(821609),
     T = n(559106),
     k = n(939249),
-    j = n(834730),
-    _ = n(47167),
+    _ = n(834730),
+    j = n(47167),
     R = n(713654),
-    O = n(598104),
-    w = n(145497),
-    M = n(71393),
-    L = n(994500),
-    P = n(287809),
+    w = n(598104),
+    O = n(145497),
+    L = n(71393),
+    P = n(994500),
+    M = n(287809),
     D = n(427262),
     U = n(652215),
     V = n(792996),
     W = n(510723);
-function B(e) {
+function F(e) {
     return e.isForumPost() ? (x.A.getChannel(e.parent_id) ?? e) : e;
 }
-function F(e, t) {
+function B(e, t) {
     let n = (0, R.gU)(e);
     return null == n
         ? null
@@ -59,77 +59,77 @@ function F(e, t) {
           ? (0, l.jsx)(n, { size: "custom", width: 12, height: 12, color: "currentColor", "aria-hidden": !0 })
           : (0, l.jsx)(n, { size: t, color: "currentColor", "aria-hidden": !0 });
 }
-function G(e) {
+function K(e) {
     let { channel: t, targetChannel: n, transitionState: i, onClose: r, onReturn: s, onDiscard: a } = e,
-        o = B(t),
+        o = F(t),
         u = t.getGuildId(),
         c =
             null == u || u !== n.getGuildId()
                 ? (function (e) {
-                      let t = B(e),
-                          n = M.A.getGuild(e.getGuildId());
+                      let t = F(e),
+                          n = L.A.getGuild(e.getGuildId());
                       if (null != n)
                           return {
-                              icon: (0, l.jsx)(w.Ay, { guild: n, iconSize: 32, className: W.sm }),
+                              icon: (0, l.jsx)(O.Ay, { guild: n, iconSize: 32, className: W.sm }),
                               primary: n.name,
-                              secondary: (0, _.m1)(t, P.default, L.A),
+                              secondary: (0, j.m1)(t, M.default, P.A),
                           };
-                      let i = (e.recipients ?? []).map((e) => P.default.getUser(e)).filter(Boolean);
+                      let i = (e.recipients ?? []).map((e) => M.default.getUser(e)).filter(Boolean);
                       if (e.type === U.rbe.GROUP_DM)
                           return {
-                              icon: (0, l.jsx)(O.A, {
+                              icon: (0, l.jsx)(w.A, {
                                   channel: e,
-                                  size: b._3.SIZE_32,
+                                  size: I._3.SIZE_32,
                                   className: W.sm,
                                   "aria-hidden": !0,
                               }),
-                              primary: (0, _.m1)(e, P.default, L.A),
+                              primary: (0, j.m1)(e, M.default, P.A),
                               secondary: i.map((e) => D.Ay.getUserTag(e)).join(", "),
                           };
                       let r = i[0];
                       return {
                           icon:
                               null != r
-                                  ? (0, l.jsx)(I.eu, {
-                                        size: b._3.SIZE_32,
+                                  ? (0, l.jsx)(b.eu, {
+                                        size: I._3.SIZE_32,
                                         src: r.getAvatarURL(null, 32),
                                         className: W.sm,
                                         "aria-hidden": !0,
                                     })
                                   : null,
-                          primary: D.Ay.getName(r) ?? (0, _.m1)(e, P.default, L.A),
+                          primary: D.Ay.getName(r) ?? (0, j.m1)(e, M.default, P.A),
                           secondary: null != r ? D.Ay.getUserTag(r) : void 0,
                       };
                   })(t)
                 : null,
-        d = A.useCallback(() => {
+        d = C.useCallback(() => {
             (r(), s());
         }, [r, s]),
-        h = A.useCallback(() => {
+        h = C.useCallback(() => {
             (a(), r());
         }, [r, a]);
-    return (0, l.jsx)(C.a, {
+    return (0, l.jsx)(A.a, {
         size: "sm",
         title: V.intl.string(V.t.YeUur2),
         subtitle: (function (e) {
             if (e.type === U.rbe.GROUP_DM) return V.intl.string(V.t["8o9Emp"]);
             let t = e.recipients ?? [],
-                n = 1 === t.length ? P.default.getUser(t[0]) : null;
+                n = 1 === t.length ? M.default.getUser(t[0]) : null;
             if (e.type === U.rbe.DM)
                 return V.intl.format(V.t.UlsYSN, {
-                    recipientName: D.Ay.getName(n) ?? (0, _.m1)(e, P.default, L.A),
+                    recipientName: D.Ay.getName(n) ?? (0, j.m1)(e, M.default, P.A),
                     recipientHook: (e) => (0, l.jsx)("strong", { children: e }),
                 });
-            let i = B(e),
-                r = M.A.getGuild(e.getGuildId()),
-                s = (0, _.m1)(i, P.default, L.A),
+            let i = F(e),
+                r = L.A.getGuild(e.getGuildId()),
+                s = (0, j.m1)(i, M.default, P.A),
                 a = null != r ? s : (D.Ay.getName(n) ?? s);
             return V.intl.format(V.t.hjBbhU, {
                 destinationName: a,
                 destinationHook: (e) =>
                     (0, l.jsxs)("span", {
                         className: W.Fx,
-                        children: [null != r ? F(i, "xxs") : null, (0, l.jsx)("strong", { children: e })],
+                        children: [null != r ? B(i, "xxs") : null, (0, l.jsx)("strong", { children: e })],
                     }),
             });
         })(t),
@@ -137,13 +137,13 @@ function G(e) {
         onClose: r,
         role: "alertdialog",
         actions: [],
-        actionBarInput: (0, l.jsxs)(v.e, {
+        actionBarInput: (0, l.jsxs)(N.e, {
             className: W.o1,
             direction: "vertical",
             fullWidth: !0,
             children: [
-                (0, l.jsx)(N.$, { autoFocus: !0, text: V.intl.string(V.t.h7tN5I), variant: "secondary", onClick: d }),
-                (0, l.jsx)(N.$, { text: V.intl.string(V.t.IQrVoF), variant: "critical-primary", onClick: h }),
+                (0, l.jsx)(v.$, { autoFocus: !0, text: V.intl.string(V.t.h7tN5I), variant: "secondary", onClick: d }),
+                (0, l.jsx)(v.$, { text: V.intl.string(V.t.IQrVoF), variant: "critical-primary", onClick: h }),
             ],
         }),
         children:
@@ -159,7 +159,7 @@ function G(e) {
                               (0, l.jsxs)("div", {
                                   className: W.Yr,
                                   children: [
-                                      (0, l.jsx)(j.E, {
+                                      (0, l.jsx)(_.E, {
                                           className: W.ed,
                                           variant: "body-md/semibold",
                                           color: "text-default",
@@ -170,8 +170,8 @@ function G(e) {
                                           ? (0, l.jsxs)("div", {
                                                 className: W.lj,
                                                 children: [
-                                                    null != t.getGuildId() ? F(o, 12) : null,
-                                                    (0, l.jsx)(j.E, {
+                                                    null != t.getGuildId() ? B(o, 12) : null,
+                                                    (0, l.jsx)(_.E, {
                                                         className: W.ed,
                                                         variant: "body-xs/medium",
                                                         color: "text-muted",
@@ -189,17 +189,17 @@ function G(e) {
                 : null,
     });
 }
-var K = n(709372),
+var G = n(709372),
     H = n(198620),
     z = n(518950),
     q = n(381941);
-let $ = (z.iA + 500) / 1e3,
-    Q = "voice_message_recording_stopped",
-    Z = new c.A("VoiceMessageRecording");
-function X() {
+let Z = (z.iA + 500) / 1e3,
+    $ = "voice_message_recording_stopped",
+    Q = new c.A("VoiceMessageRecording");
+function Y() {
     (0, r.P0)({ text: V.intl.string(V.t.GjXjfk), variant: "critical" });
 }
-function Y(e) {
+function X(e) {
     e.cleanup?.();
 }
 let J = null;
@@ -220,12 +220,12 @@ function ei(e) {
 }
 function er(e) {
     let t = et;
-    t?.channelId === e && (ei(t), (et = null), (0, K.zh)(e), t.resultPromise.then(Y).catch(() => {}));
+    t?.channelId === e && (ei(t), (et = null), (0, G.zh)(e), t.resultPromise.then(X).catch(() => {}));
 }
 async function es(e) {
-    if (!(0, H.t)()) return void Z.warn("Voice message recording is not supported on this client");
-    if (!S.A.getConfig({ location: S.R }).enabled || (0, K.tO)()) return;
-    let t = (0, K.yC)();
+    if (!(0, H.t)()) return void Q.warn("Voice message recording is not supported on this client");
+    if (!E.A.getConfig({ location: E.R }).enabled || (0, G.tO)()) return;
+    let t = (0, G.yC)();
     if (null != t)
         if (null == x.A.getChannel(t)) er(t);
         else {
@@ -236,7 +236,7 @@ async function es(e) {
             null != n &&
                 null != i &&
                 (0, s.qf)((e) =>
-                    (0, l.jsx)(G, {
+                    (0, l.jsx)(K, {
                         ...e,
                         channel: n,
                         targetChannel: i,
@@ -245,46 +245,46 @@ async function es(e) {
                     }),
                 ));
         }
-    let n = (0, K.CH)();
+    let n = (0, G.CH)();
     if (null != n && n !== e) return void eu(n);
-    let i = (0, K.Mk)(e);
+    let i = (0, G.Mk)(e);
     if (i?.phase === "requesting" || i?.phase === "recording") return;
     let a = (0, H.d)(),
         o = { channelId: e, backend: a, samples: [], startedAtMs: null, maxDurationTimer: null };
-    ((J = o), (0, K.z5)(e, "requesting"));
+    ((J = o), (0, G.z5)(e, "requesting"));
     try {
         await a.start((e) => {
             o.samples.push(e);
         });
     } catch (t) {
-        (Z.error("Failed to start voice message recording", t),
+        (Q.error("Failed to start voice message recording", t),
             (J = null),
-            (0, K.zh)(e),
+            (0, G.zh)(e),
             (0, r.P0)({ text: V.intl.string(V.t.H03AqF), variant: "critical" }));
         return;
     }
     J !== o
         ? a.cancel()
         : ((o.startedAtMs = Date.now()),
-          (0, K.z5)(e, "recording", o.startedAtMs),
+          (0, G.z5)(e, "recording", o.startedAtMs),
           (o.maxDurationTimer = window.setTimeout(() => {
-              J === o && ec(o.channelId, $);
+              J === o && ec(o.channelId, Z);
           }, z.iA)));
 }
 async function ea(e) {
     let t,
         n = J;
     if (null == n || n.channelId !== e) return;
-    ((J = null), ee(n), (0, K.zh)(e), (0, K.Rz)(e, !0));
+    ((J = null), ee(n), (0, G.zh)(e), (0, G.Rz)(e, !0));
     try {
         t = await n.backend.stop();
     } catch (e) {
-        (Z.error("Failed to finalize voice message recording", e), X());
+        (Q.error("Failed to finalize voice message recording", e), Y());
         return;
     } finally {
-        (0, K.Rz)(e, !1);
+        (0, G.Rz)(e, !1);
     }
-    if (t.durationSecs < 0.5) return void Y(t);
+    if (t.durationSecs < 0.5) return void X(t);
     let l = el(n.samples);
     em(e, t.file, t.durationSecs, l, t.cleanup);
 }
@@ -298,7 +298,7 @@ function eo(e) {
 }
 function eu(e) {
     eo(e) &&
-        (E.A.isSoundDisabled(Q) || (0, g.Ak)(Q, 0.4),
+        (S.A.isSoundDisabled($) || (0, g.Ak)($, 0.4),
         (0, r.P0)({ text: V.intl.string(V.t.UM2R7g), variant: "default" }));
 }
 function ec(e, t) {
@@ -306,42 +306,42 @@ function ec(e, t) {
     if (null == n || n.channelId !== e) return;
     ((J = null), ee(n));
     let l = n.backend.stop();
-    ((0, K.Rz)(e, !0),
+    ((0, G.Rz)(e, !0),
         l.then(
             (t) => {
-                if (((0, K.Rz)(e, !1), et?.resultPromise === l)) {
+                if (((0, G.Rz)(e, !1), et?.resultPromise === l)) {
                     let n = URL.createObjectURL(t.file);
                     ((et.playbackUrl = n),
-                        (0, K.AL)(e, t.durationSecs),
-                        (0, K.o2)(e, { src: n, fileName: t.file.name, fileSize: t.file.size, waveform: et.waveform }));
+                        (0, G.AL)(e, t.durationSecs),
+                        (0, G.o2)(e, { src: n, fileName: t.file.name, fileSize: t.file.size, waveform: et.waveform }));
                 }
             },
-            () => (0, K.Rz)(e, !1),
+            () => (0, G.Rz)(e, !1),
         ),
         l.catch((t) => {
-            (Z.error("Failed to finalize voice message recording", t),
-                et?.resultPromise === l && ((et = null), (0, K.zh)(e), X()));
+            (Q.error("Failed to finalize voice message recording", t),
+                et?.resultPromise === l && ((et = null), (0, G.zh)(e), Y()));
         }),
         (et = { channelId: e, resultPromise: l, waveform: el(n.samples), samples: n.samples, playbackUrl: null }),
-        (0, K.tH)(e, t));
+        (0, G.tH)(e, t));
 }
 async function ed(e) {
     let t,
         n = et?.channelId === e ? et : null;
-    if ((null != n && ei(n), (et = null), (0, K.zh)(e), null != n)) {
+    if ((null != n && ei(n), (et = null), (0, G.zh)(e), null != n)) {
         try {
             t = await n.resultPromise;
         } catch {
-            X();
+            Y();
             return;
         }
-        if (t.durationSecs < 0.5) return void Y(t);
+        if (t.durationSecs < 0.5) return void X(t);
         em(e, t.file, t.durationSecs, n.waveform, t.cleanup);
     }
 }
 function eh(e) {
     let t = J;
-    (null != t && t.channelId === e && (ee(t), t.backend.cancel(), (J = null)), er(e), (0, K.zh)(e));
+    (null != t && t.channelId === e && (ee(t), t.backend.cancel(), (J = null)), er(e), (0, G.zh)(e));
 }
 function em(e, t, n, l, i) {
     let r = x.A.getChannel(e);
@@ -371,5 +371,5 @@ a.h.subscribe("LOGOUT", function () {
     let e = J;
     null != e && (ee(e), e.backend.cancel(), (J = null));
     let t = et;
-    (null != t && ei(t), (et = null), t?.resultPromise.then(Y).catch(() => {}), (0, K.nf)());
+    (null != t && ei(t), (et = null), t?.resultPromise.then(X).catch(() => {}), (0, G.nf)());
 });

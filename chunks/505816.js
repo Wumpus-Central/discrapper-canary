@@ -852,8 +852,8 @@ var b = r(428420),
     w = r(144367);
 let _ = { emitDefaultValues: !1, enumAsInteger: !1, useProtoFieldName: !1, prettySpaces: 0 },
     E = { ignoreUnknownFields: !1 },
-    x = Object.values;
-function C(e, t, r) {
+    C = Object.values;
+function x(e, t, r) {
     if (t === r) return !0;
     if (e !== n.LN.BYTES || t.length !== r.length) return !1;
     for (let e = 0; e < t.length; e++) if (t[e] != r[e]) return !1;
@@ -861,7 +861,7 @@ function C(e, t, r) {
 }
 function T(e, t, r) {
     if (t.length !== r.length) return !1;
-    for (let n = 0; n < t.length; n++) if (!C(e, t[n], r[n])) return !1;
+    for (let n = 0; n < t.length; n++) if (!x(e, t[n], r[n])) return !1;
     return !0;
 }
 function S(e, t, r) {
@@ -1024,13 +1024,13 @@ class R {
                     case "enum":
                     case "scalar":
                         let s = "enum" == i.kind ? n.LN.INT32 : i.T;
-                        if (!(i.repeat ? T(s, a, o) : C(s, a, o))) return !1;
+                        if (!(i.repeat ? T(s, a, o) : x(s, a, o))) return !1;
                         break;
                     case "map":
                         if (
                             !("message" == i.V.kind
-                                ? S(i.V.T(), x(a), x(o))
-                                : T("enum" == i.V.kind ? n.LN.INT32 : i.V.T, x(a), x(o)))
+                                ? S(i.V.T(), C(a), C(o))
+                                : T("enum" == i.V.kind ? n.LN.INT32 : i.V.T, C(a), C(o)))
                         )
                             return !1;
                         break;

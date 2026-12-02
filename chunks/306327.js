@@ -114,7 +114,7 @@ function E(e, t, r = 0, n = e.length) {
     }
     return r;
 }
-var x = Object.freeze({
+var C = Object.freeze({
     __proto__: null,
     bisectLeft: E,
     clamp: v,
@@ -135,7 +135,7 @@ var x = Object.freeze({
     type: o,
     zdiv: _,
 });
-let C = new (class {
+let x = new (class {
     add(e, t, r) {
         if ("string" != typeof arguments[0]) {
             for (var e in arguments[0]) this.add(e, arguments[0][e], arguments[1]);
@@ -171,7 +171,7 @@ function M(e, t, r, n = {}) {
     if (e === t) return r;
     let a = { W1: e, W2: t, XYZ: r, options: n };
     if (
-        (C.run("chromatic-adaptation-start", a),
+        (x.run("chromatic-adaptation-start", a),
         a.M ||
             (a.W1 === S.D65 && a.W2 === S.D50
                 ? (a.M = [
@@ -186,7 +186,7 @@ function M(e, t, r, n = {}) {
                       [-0.0283697093338637, 1.0099953980813041, 0.021041441191917323],
                       [0.012314014864481998, -0.020507649298898964, 1.330365926242124],
                   ])),
-        C.run("chromatic-adaptation-end", a),
+        x.run("chromatic-adaptation-end", a),
         a.M)
     )
         return i(a.M, a.XYZ);
@@ -211,7 +211,7 @@ function A(e, t, r, n) {
 }
 function R(e, { meta: t } = {}) {
     let r = { str: String(e)?.trim() };
-    if ((C.run("parse-start", r), r.color)) return r.color;
+    if ((x.run("parse-start", r), r.color)) return r.color;
     if (((r.parsed = f(r.str)), r.parsed)) {
         let e = r.parsed.name;
         if ("color" === e) {
@@ -313,7 +313,7 @@ class I {
                 enumerable: !0,
                 configurable: !0,
             }),
-            C.run("colorspace-init-end", this));
+            x.run("colorspace-init-end", this));
     }
     inGamut(e, { epsilon: t = 75e-6 } = {}) {
         if (!this.equals(this.gamutSpace))
@@ -617,8 +617,8 @@ function Q(e, t, { kL: r = 1, kC: n = 1, kH: i = 1 } = {}) {
         _ = 0 === y && 0 === u ? 0 : Math.atan2(u, y),
         E = 0 === v && 0 === p ? 0 : Math.atan2(p, v);
     (_ < 0 && (_ += 2 * q), E < 0 && (E += 2 * q), (_ *= X));
-    let x = d - s,
-        C = w - b,
+    let C = d - s,
+        x = w - b,
         S = (E *= X) - _,
         P = _ + E,
         M = Math.abs(S);
@@ -651,12 +651,12 @@ function Q(e, t, { kL: r = 1, kC: n = 1, kH: i = 1 } = {}) {
                     0.24 * Math.cos(2 * o * J) +
                     0.32 * Math.cos((3 * o + 6) * J) -
                     0.2 * Math.cos((4 * o - 63) * J)),
-        j = (x / (r * N)) ** 2;
+        j = (C / (r * N)) ** 2;
     return Math.sqrt(
         (j +=
-            (C / (n * L)) ** 2 +
+            (x / (n * L)) ** 2 +
             (k / (i * F)) ** 2 +
-            (C / (n * L)) *
+            (x / (n * L)) *
                 (-1 *
                     Math.sin(2 * (30 * Math.exp(-1 * ((o - 275) / 25) ** 2)) * J) *
                     (2 * Math.sqrt(I / (I + 0x16bcc41e9)))) *
@@ -816,8 +816,8 @@ var ew = new I({
         toBase: (e) => [e[0], e[1] * Math.cos((e[2] * Math.PI) / 180), e[1] * Math.sin((e[2] * Math.PI) / 180)],
     });
 let eE = 2413 / 128,
-    ex = 2610 / 16384,
-    eC = 2523 / 32,
+    eC = 2610 / 16384,
+    ex = 2523 / 32,
     eT = 16384 / 2610,
     eS = 32 / 2523,
     eP = [
@@ -856,7 +856,7 @@ var eR = new I({
             i(
                 eM,
                 t.map(function (e) {
-                    return ((0.8359375 + eE * (e / 1e4) ** ex) / (1 + 18.6875 * (e / 1e4) ** ex)) ** eC;
+                    return ((0.8359375 + eE * (e / 1e4) ** eC) / (1 + 18.6875 * (e / 1e4) ** eC)) ** ex;
                 }),
             )
         );
@@ -1706,12 +1706,12 @@ function tE(e) {
         i = t + 15 * r + 3 * n;
     return [(4 * t) / i, (9 * r) / i];
 }
-function tx(e) {
+function tC(e) {
     let [t, r, n] = F(e, N),
         i = t + r + n;
     return [t / i, r / i];
 }
-var tC = Object.freeze({
+var tx = Object.freeze({
     __proto__: null,
     register: function (e) {
         (Object.defineProperty(e.prototype, "uv", {
@@ -1721,12 +1721,12 @@ var tC = Object.freeze({
         }),
             Object.defineProperty(e.prototype, "xy", {
                 get() {
-                    return tx(this);
+                    return tC(this);
                 },
             }));
     },
     uv: tE,
-    xy: tx,
+    xy: tC,
 });
 function tT(e, t, r = {}) {
     a(r) && (r = { method: r });
@@ -2275,10 +2275,10 @@ function rd(e, t, r = "Bradford") {
         );
     return i(n.fromCone_M, d);
 }
-(C.add("chromatic-adaptation-start", (e) => {
+(x.add("chromatic-adaptation-start", (e) => {
     e.options.method && (e.M = rd(e.W1, e.W2, e.options.method));
 }),
-    C.add("chromatic-adaptation-end", (e) => {
+    x.add("chromatic-adaptation-end", (e) => {
         e.M || (e.M = rd(e.W1, e.W2, e.options.method));
     }),
     rc({
@@ -2527,7 +2527,7 @@ for (let e of (rm.defineFunctions({
     distance: el,
     toString: te,
 }),
-Object.assign(rm, { util: x, hooks: C, WHITES: S, Space: I, spaces: I.registry, parse: R, defaults: T }),
+Object.assign(rm, { util: C, hooks: x, WHITES: S, Space: I, spaces: I.registry, parse: R, defaults: T }),
 Object.keys(rh)))
     I.register(rh[e]);
 for (let e in I.registry) rg(e, I.registry[e]);
@@ -2568,7 +2568,7 @@ function rg(e, t) {
         enumerable: !0,
     });
 }
-(C.add("colorspace-init-end", (e) => {
+(x.add("colorspace-init-end", (e) => {
     (rg(e.id, e),
         e.aliases?.forEach((t) => {
             rg(t, e);
@@ -2593,7 +2593,7 @@ function rg(e, t) {
             throw TypeError(`Unknown contrast algorithm: ${n}`);
         },
     }),
-    rm.extend(tC),
+    rm.extend(tx),
     rm.extend(tp),
     rm.extend(tR),
     rm.extend(t_),

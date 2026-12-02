@@ -3,8 +3,8 @@ n(582128);
 var s = n(793574),
     l = n(688810),
     r = n(151271),
-    a = n(401507),
-    o = n(690521),
+    o = n(401507),
+    a = n(690521),
     c = n(448645),
     u = n(732139),
     d = n(652215),
@@ -39,9 +39,9 @@ n.d(
                           : E.e.EMOJI_PICKER_EMOJI_CLICKED;
             let C = null != h ? h.emoji : void 0,
                 j = null != C && C.animated,
-                y = null != C && !o.Ay.isInternalEmojiForGuildId(C, g?.getGuildId()),
+                y = null != C && !a.Ay.isInternalEmojiForGuildId(C, g?.getGuildId()),
                 x = null != C ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
-            return (0, i.jsx)(a.A, {
+            return (0, i.jsx)(o.A, {
                 title: f.intl.string(f.t["0+11FF"]),
                 description: f.intl.string(f.t.dURIzS),
                 analyticsLocationSection: d.JJy.EMOJI_UPSELL_POPOUT,

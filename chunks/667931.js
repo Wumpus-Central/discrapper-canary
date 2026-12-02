@@ -153,16 +153,16 @@ n.d(
                         },
                         k = new Map();
                     for (let e of S) i(e) && k.set(h(e), (k.get(h(e)) ?? 0) + 1);
-                    let R = new Set(),
-                        w = C.marker ? 1 / 0 : _;
+                    let w = new Set(),
+                        R = C.marker ? 1 / 0 : _;
                     for (let e of S) {
                         let t = h(e);
                         if (i(e) && (k.get(t) ?? 0) >= 4) {
-                            if (R.has(t)) continue;
-                            R.add(t);
+                            if (w.has(t)) continue;
+                            w.add(t);
                             let e = S.filter((e) => i(e) && h(e) === t);
-                            C.children.push(s(e, l + 1, S, w));
-                        } else C.children.push(s([e], l + 1, S, w));
+                            C.children.push(s(e, l + 1, S, R));
+                        } else C.children.push(s([e], l + 1, S, R));
                     }
                     return ((C.descendants = C.children.reduce((e, t) => e + t.count + t.descendants, 0)), C);
                 })([o], 0, [], 1 / 0),

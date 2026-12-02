@@ -14,19 +14,19 @@ let f = new Map(),
     p = new Map(),
     g = new Map(),
     x = new Map(),
-    E = new Map(),
     S = new Map(),
+    E = new Map(),
     y = new Map(),
-    A = null,
-    C = 1 / 0,
-    b = 0;
-function I(e) {
+    C = null,
+    A = 1 / 0,
+    I = 0;
+function b(e) {
     return null != e && !(0, i.Lt)(e.flags ?? 0, m.D.IS_GUEST);
 }
-function v(e, t) {
+function N(e, t) {
     return x.get(e)?.get(t);
 }
-function N(e, t, n) {
+function v(e, t, n) {
     let l = x.get(e);
     l?.get(t) === n && (l.delete(t), 0 === l.size && x.delete(e));
 }
@@ -35,27 +35,27 @@ function T(e, t) {
     (null == n && ((n = new Set()), p.set(e, n)), n.add(t));
 }
 function k(e, t) {
-    let n = E.get(e);
-    null != n && (n.delete(t), 0 === n.size && E.delete(e));
+    let n = S.get(e);
+    null != n && (n.delete(t), 0 === n.size && S.delete(e));
 }
-function j() {
-    M.delay(!1);
+function _() {
+    L.delay(!1);
 }
-function _(e) {
-    (S.get(e)?.cancel(), S.delete(e));
+function j(e) {
+    (E.get(e)?.cancel(), E.delete(e));
 }
 function R(e) {
-    if (null != A) {
-        if (C <= e) return;
-        clearTimeout(A);
+    if (null != C) {
+        if (A <= e) return;
+        clearTimeout(C);
     }
-    ((C = e), (A = setTimeout(w, Math.max(0, e - Date.now()))));
-}
-function O() {
-    (null != A && clearTimeout(A), (A = null), (C = 1 / 0));
+    ((A = e), (C = setTimeout(O, Math.max(0, e - Date.now()))));
 }
 function w() {
-    ((A = null), (C = 1 / 0));
+    (null != C && clearTimeout(C), (C = null), (A = 1 / 0));
+}
+function O() {
+    ((C = null), (A = 1 / 0));
     let e = Date.now(),
         t = 1 / 0,
         n = !1;
@@ -65,13 +65,13 @@ function w() {
                 t = Math.min(t, s);
                 continue;
             }
-            (i.delete(r), null == v(l, r) && (T(l, r), (n = !0)));
+            (i.delete(r), null == N(l, r) && (T(l, r), (n = !0)));
         }
         0 === i.size && y.delete(l);
     }
-    (1 / 0 !== t && R(t), n && j());
+    (1 / 0 !== t && R(t), n && _());
 }
-let M = new r.J_(500, () => {
+let L = new r.J_(500, () => {
     var e;
     if (
         ((e = Date.now()),
@@ -84,7 +84,7 @@ let M = new r.J_(500, () => {
         o.A.isConnected())
     )
         for (let [e, t] of p) {
-            if (S.get(e)?.pending === !0) continue;
+            if (E.get(e)?.pending === !0) continue;
             p.delete(e);
             let n = Array.from(t);
             for (let t = 0; t < n.length; t += 100)
@@ -92,10 +92,10 @@ let M = new r.J_(500, () => {
                     let n = new Map();
                     for (let l of t) {
                         let t = d.Ay.getTrueMember(e, l);
-                        I(t) ? n.set(l, t) : k(e, l);
+                        b(t) ? n.set(l, t) : k(e, l);
                     }
                     if (0 === n.size) return;
-                    let i = ((b += 1), `gmv:${Date.now().toString(36)}:${b.toString(36)}`),
+                    let i = ((I += 1), `gmv:${Date.now().toString(36)}:${I.toString(36)}`),
                         r = x.get(e);
                     for (let t of (null == r && ((r = new Map()), x.set(e, r)), n.keys())) r.set(t, i);
                     let s = setTimeout(
@@ -105,18 +105,18 @@ let M = new r.J_(500, () => {
                                 if (null == t) return;
                                 g.delete(e);
                                 let { guildId: n } = t,
-                                    i = E.get(n);
-                                null == i && ((i = new Map()), E.set(n, i));
+                                    i = S.get(n);
+                                null == i && ((i = new Map()), S.set(n, i));
                                 let r = !1;
                                 for (let l of t.members.keys()) {
-                                    N(n, l, e);
+                                    v(n, l, e);
                                     let t = (i.get(l) ?? 0) + 1;
                                     t < 3 ? (i.set(l, t), T(n, l), (r = !0)) : i.delete(l);
                                 }
-                                if ((0 === i.size && E.delete(n), r)) {
+                                if ((0 === i.size && S.delete(n), r)) {
                                     let e;
-                                    (null == (e = S.get(n)) && ((e = new l.A(1e3, 6e4)), S.set(n, e)), e.fail(j));
-                                } else (_(n), p.has(n) && j());
+                                    (null == (e = E.get(n)) && ((e = new l.A(1e3, 6e4)), E.set(n, e)), e.fail(_));
+                                } else (j(n), p.has(n) && _());
                             })(i),
                         3e4,
                     );
@@ -125,13 +125,13 @@ let M = new r.J_(500, () => {
                 })(e, n.slice(t, t + 100));
         }
 });
-function L() {
+function P() {
     for (let { timeout: e } of g.values()) clearTimeout(e);
     (g.clear(), x.clear());
 }
-function P() {
-    for (let e of S.values()) e.cancel();
-    S.clear();
+function M() {
+    for (let e of E.values()) e.cancel();
+    E.clear();
 }
 (s.h.subscribe("GUILD_MEMBERS_CHUNK_BATCH", (e) => {
     let { chunks: t } = e;
@@ -140,12 +140,12 @@ function P() {
         let t = e.nonce,
             n = g.get(t);
         if (null == n || n.guildId !== e.guildId) continue;
-        (clearTimeout(n.timeout), g.delete(t), _(e.guildId), p.has(e.guildId) && j());
+        (clearTimeout(n.timeout), g.delete(t), j(e.guildId), p.has(e.guildId) && _());
         let l = new Set(e.members.map((e) => e.user.id)),
             i = new Set(e.notFound ?? []),
             r = Date.now();
         n.members.forEach((n, a) => {
-            if ((N(e.guildId, a, t), k(e.guildId, a), l.has(a))) {
+            if ((v(e.guildId, a, t), k(e.guildId, a), l.has(a))) {
                 let t = f.get(e.guildId);
                 (null == t && ((t = new Map()), f.set(e.guildId, t)), t.set(a, r));
             } else {
@@ -166,20 +166,20 @@ function P() {
     s.h.subscribe("GUILD_DELETE", (e) => {
         let { guild: t } = e;
         var n = t.id;
-        for (let [e, t] of (f.delete(n), p.delete(n), E.delete(n), y.delete(n), _(n), g))
+        for (let [e, t] of (f.delete(n), p.delete(n), S.delete(n), y.delete(n), j(n), g))
             t.guildId === n && (clearTimeout(t.timeout), g.delete(e));
         x.delete(n);
     }),
     s.h.subscribe("CONNECTION_OPEN", function () {
         for (let e of g.values()) for (let t of e.members.keys()) T(e.guildId, t);
-        for (let [e, t] of (L(), P(), E.clear(), f.clear(), y)) for (let n of t.keys()) T(e, n);
-        (y.clear(), O(), p.size > 0 && j());
+        for (let [e, t] of (P(), M(), S.clear(), f.clear(), y)) for (let n of t.keys()) T(e, n);
+        (y.clear(), w(), p.size > 0 && _());
     }),
     s.h.subscribe("CONNECTION_RESUMED", function () {
-        p.size > 0 && j();
+        p.size > 0 && _();
     }),
     s.h.subscribe("LOGOUT", function () {
-        (f.clear(), p.clear(), E.clear(), y.clear(), O(), L(), P(), M.cancel());
+        (f.clear(), p.clear(), S.clear(), y.clear(), w(), P(), M(), L.cancel());
     }),
     n.d(
         t,
@@ -191,7 +191,7 @@ function P() {
                     i = f.get(e),
                     r = !1;
                 for (let s of t) {
-                    if (s === l || null != v(e, s) || !I(d.Ay.getTrueMember(e, s))) continue;
+                    if (s === l || null != N(e, s) || !b(d.Ay.getTrueMember(e, s))) continue;
                     let t = i?.get(s);
                     if (null != t && n - t < 3e5) {
                         !(function (e, t, n) {
@@ -202,7 +202,7 @@ function P() {
                     }
                     (T(e, s), (r = !0));
                 }
-                r && j();
+                r && _();
             },
         },
     ));

@@ -379,8 +379,8 @@ var E = {
         "te-IN": ["hB", "h", "H"],
         "zu-ZA": ["H", "hB", "hb", "h"],
     },
-    x = new RegExp("^".concat(f.source, "*")),
-    C = new RegExp("".concat(f.source, "*$"));
+    C = new RegExp("^".concat(f.source, "*")),
+    x = new RegExp("".concat(f.source, "*$"));
 function T(e, t) {
     return { start: e, end: t };
 }
@@ -451,14 +451,14 @@ var D = S
               return e.trimStart();
           }
         : function (e) {
-              return e.replace(x, "");
+              return e.replace(C, "");
           },
     B = R
         ? function (e) {
               return e.trimEnd();
           }
         : function (e) {
-              return e.replace(C, "");
+              return e.replace(x, "");
           };
 function $(e, t) {
     return new RegExp(e, t);
@@ -1127,13 +1127,13 @@ var W = (function () {
                 case "plural":
                 case "selectordinal":
                 case "select":
-                    var x = this.clonePosition();
+                    var C = this.clonePosition();
                     if ((this.bumpSpace(), !this.bumpIf(",")))
-                        return this.error(o.EXPECT_SELECT_ARGUMENT_OPTIONS, T(x, (0, d.Cl)({}, x)));
+                        return this.error(o.EXPECT_SELECT_ARGUMENT_OPTIONS, T(C, (0, d.Cl)({}, C)));
                     this.bumpSpace();
-                    var C = this.parseIdentifierIfPossible(),
+                    var x = this.parseIdentifierIfPossible(),
                         S = 0;
-                    if ("select" !== u && "offset" === C.value) {
+                    if ("select" !== u && "offset" === x.value) {
                         if (!this.bumpIf(":"))
                             return this.error(
                                 o.EXPECT_PLURAL_ARGUMENT_OFFSET_VALUE,
@@ -1145,9 +1145,9 @@ var W = (function () {
                             o.INVALID_PLURAL_ARGUMENT_OFFSET_VALUE,
                         );
                         if (m.err) return m;
-                        (this.bumpSpace(), (C = this.parseIdentifierIfPossible()), (S = m.val));
+                        (this.bumpSpace(), (x = this.parseIdentifierIfPossible()), (S = m.val));
                     }
-                    var P = this.tryParsePluralOrSelectOptions(e, u, t, C);
+                    var P = this.tryParsePluralOrSelectOptions(e, u, t, x);
                     if (P.err) return P;
                     var y = this.tryParseArgumentClose(n);
                     if (y.err) return y;

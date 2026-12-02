@@ -1,4 +1,4 @@
-r.d(t, { d: () => C });
+r.d(t, { d: () => x });
 var n = r(685485),
     i = r(560581),
     a = r(18787),
@@ -56,12 +56,12 @@ class w {
 }
 let _ = Symbol("linkClicked"),
     E = "react-aria-pressable-style",
-    x = "data-react-aria-pressable";
-function C(e) {
+    C = "data-react-aria-pressable";
+function x(e) {
     let {
             onPress: t,
             onPressChange: r,
-            onPressStart: C,
+            onPressStart: x,
             onPressEnd: k,
             onPressUp: A,
             onClick: R,
@@ -98,13 +98,13 @@ function C(e) {
                 let n = U.current;
                 if (O || n.didFirePressStart) return !1;
                 let i = !0;
-                if (((n.isTriggeringEvent = !0), C)) {
+                if (((n.isTriggeringEvent = !0), x)) {
                     let r = new w("pressstart", t, e);
-                    (C(r), (i = r.shouldStopPropagation));
+                    (x(r), (i = r.shouldStopPropagation));
                 }
                 return (r && r(!0), (n.isTriggeringEvent = !1), (n.didFirePressStart = !0), $(!0), i);
             },
-            [O, C, r],
+            [O, x, r],
         ),
         z = (0, m.useCallback)(
             function (e, n) {
@@ -361,7 +361,7 @@ function C(e) {
             (r && (t.nonce = r),
                 (t.textContent = `
 @layer {
-  [${x}] {
+  [${C}] {
     touch-action: pan-x pan-y pinch-zoom;
   }
 }
@@ -375,7 +375,7 @@ function C(e) {
                 e.disposables = [];
             };
         }, [L]),
-        { isPressed: I || B, pressProps: (0, p.v)(j, ee, { [x]: !0 }) }
+        { isPressed: I || B, pressProps: (0, p.v)(j, ee, { [C]: !0 }) }
     );
 }
 function T(e) {

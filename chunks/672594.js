@@ -2,8 +2,8 @@ var i = n(477900),
     s = n(582128),
     l = n(462180),
     r = n(602034),
-    a = n(683438),
-    o = n(850992),
+    o = n(683438),
+    a = n(850992),
     c = n(151271);
 n(732139);
 var u = n(650583),
@@ -20,12 +20,12 @@ let m = s.memo(function (e) {
         } = e,
         h = s.useRef(null),
         A = (0, c.RQ)((e) => e.searchQuery),
-        [p, N, _] = o.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], l.x),
+        [p, N, _] = a.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], l.x),
         C = s.useCallback(
             (e) => {
-                (o.Om.setActiveCategoryIndex("" === e ? 0 : -1),
-                    o.Om.setInspectedExpressionPosition(0, 0),
-                    o.Om.setSearchPlaceholder(null),
+                (a.Om.setActiveCategoryIndex("" === e ? 0 : -1),
+                    a.Om.setInspectedExpressionPosition(0, 0),
+                    a.Om.setSearchPlaceholder(null),
                     (0, c.Ri)(e),
                     t.current?.scrollTo(0));
             },
@@ -36,7 +36,7 @@ let m = s.memo(function (e) {
         }, [C]);
     return (
         s.useImperativeHandle(g, () => ({ focus: () => h.current?.focus() })),
-        (0, i.jsx)(a.I, {
+        (0, i.jsx)(o.I, {
             autoFocus: f,
             query: A,
             ref: h,

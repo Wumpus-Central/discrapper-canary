@@ -96,8 +96,8 @@ var m = h(function (e, t) {
             w = e.location,
             _ = e.sensitive,
             E = e.strict,
-            x = e.style,
-            C = e.to,
+            C = e.style,
+            x = e.to,
             T = e.innerRef,
             S = (0, l.A)(e, [
                 "aria-current",
@@ -116,13 +116,13 @@ var m = h(function (e, t) {
         return a.createElement(n.XZ.Consumer, null, function (e) {
             e || (0, u.A)(!1);
             var r = w || e.location,
-                o = f(d(C, r), r),
+                o = f(d(x, r), r),
                 l = o.pathname,
                 P = l && l.replace(/([.+*?=^!:${}()[\]|/\\])/g, "\\$1"),
                 M = P ? (0, n.B6)(r.pathname, { path: P, exact: m, sensitive: _, strict: E }) : null,
                 k = !!(b ? b(M, r) : M),
                 A = "function" == typeof h ? h(k) : h,
-                R = "function" == typeof x ? x(k) : x;
+                R = "function" == typeof C ? C(k) : C;
             k &&
                 ((A = (function () {
                     for (var e = arguments.length, t = Array(e), r = 0; r < e; r++) t[r] = arguments[r];

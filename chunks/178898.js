@@ -2,8 +2,8 @@ var i = n(477900),
     s = n(582128),
     l = n(536637),
     r = n.n(l),
-    a = n(855986),
-    o = n(506774),
+    o = n(855986),
+    a = n(506774),
     c = n(834730),
     u = n(403581),
     d = n(28863),
@@ -21,7 +21,7 @@ var i = n(477900),
     j = n(792996),
     y = n(506150);
 let x = "premiumRetentionEmojiPickerNotice",
-    S = o.w.get(x);
+    S = a.w.get(x);
 n.d(
     t,
     {},
@@ -29,7 +29,7 @@ n.d(
         A: function (e) {
             let { closePopout: t, channel: n } = e,
                 [l, O] = s.useState(!1),
-                { subscription: b, hasFetchedSubscriptions: v } = (0, a.cf)([A.A], () => ({
+                { subscription: b, hasFetchedSubscriptions: v } = (0, o.cf)([A.A], () => ({
                     subscription: A.A.getPremiumSubscription(),
                     hasFetchedSubscriptions: A.A.hasFetchedSubscriptions(),
                 }));
@@ -77,7 +77,7 @@ n.d(
                     }),
                     (0, i.jsx)(m.D, {
                         onClick: () => {
-                            (o.w.set(x, R), (S = R), O(!0));
+                            (a.w.set(x, R), (S = R), O(!0));
                         },
                         children: (0, i.jsx)(E.XSmallIcon, { size: "md", color: "currentColor", className: y.YF }),
                     }),

@@ -111,7 +111,7 @@ let i = new (r(678884))(),
     },
     b = (e, t) => (
         s("comp", e, t),
-        s("caret", (e = x(e, t))),
+        s("caret", (e = C(e, t))),
         s("tildes", (e = _(e, t))),
         s("xrange", (e = T(e, t))),
         s("stars", (e = P(e, t))),
@@ -144,13 +144,13 @@ let i = new (r(678884))(),
             );
         });
     },
-    x = (e, t) =>
+    C = (e, t) =>
         e
             .trim()
             .split(/\s+/)
-            .map((e) => C(e, t))
+            .map((e) => x(e, t))
             .join(" "),
-    C = (e, t) => {
+    x = (e, t) => {
         s("caret", e, t);
         let r = t.loose ? u[c.CARETLOOSE] : u[c.CARET],
             n = t.includePrerelease ? "-0" : "";

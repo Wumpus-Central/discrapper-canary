@@ -227,7 +227,7 @@ function g(e) {
                         : v(a) && !w((0, n.wt)(e), a)
                           ? I.current
                               ? E(I.current)
-                              : m && m.current && C(m.current)
+                              : m && m.current && x(m.current)
                           : v(a) && (I.current = (0, n.wt)(e));
                 },
                 c = (e) => {
@@ -239,7 +239,7 @@ function g(e) {
                             if (!i && o && v(a) && !w(o, a)) {
                                 m = a;
                                 let t = (0, n.wt)(e);
-                                t && t.isConnected ? ((I.current = t), E(I.current)) : m.current && C(m.current);
+                                t && t.isConnected ? ((I.current = t), E(I.current)) : m.current && x(m.current);
                             }
                         })));
                 };
@@ -336,7 +336,7 @@ function g(e) {
                                     }
                                     for (e = t.getTreeNode(c); e;) {
                                         if (e.scopeRef && e.scopeRef.current && R.getTreeNode(e.scopeRef))
-                                            return void S(x(e.scopeRef.current, !0));
+                                            return void S(C(e.scopeRef.current, !0));
                                         e = e.parent;
                                     }
                                 }
@@ -352,7 +352,7 @@ function g(e) {
             if (L.current) {
                 m = k;
                 let e = (0, l.TW)(k.current ? k.current[0] : void 0);
-                !b((0, n.bq)(e), m.current) && k.current && C(k.current);
+                !b((0, n.bq)(e), m.current) && k.current && x(k.current);
             }
             L.current = !1;
         }, [k]),
@@ -468,7 +468,7 @@ function E(e) {
             (0, o.l)(e);
         } catch {}
 }
-function x(e) {
+function C(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
         r = e[0].previousElementSibling,
         n = y(e),
@@ -477,9 +477,9 @@ function x(e) {
     let a = i.nextNode();
     return (t && !a && (((i = P((n = y(e)), { tabbable: !1 }, e)).currentNode = r), (a = i.nextNode())), a);
 }
-function C(e) {
+function x(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
-    E(x(e, t));
+    E(C(e, t));
 }
 function T(e) {
     let t = R.getTreeNode(m);

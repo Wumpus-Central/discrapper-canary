@@ -28,8 +28,8 @@ function o(e, t) {
         w = parseFloat(c.scrollMarginLeft) || 0,
         _ = parseFloat(c.scrollMarginRight) || 0,
         E = parseFloat(d.scrollPaddingTop) || 0,
-        x = parseFloat(d.scrollPaddingBottom) || 0,
-        C = parseFloat(d.scrollPaddingLeft) || 0,
+        C = parseFloat(d.scrollPaddingBottom) || 0,
+        x = parseFloat(d.scrollPaddingLeft) || 0,
         T = parseFloat(d.scrollPaddingRight) || 0,
         S = parseFloat(d.borderTopWidth) || 0,
         P = parseFloat(d.borderBottomWidth) || 0,
@@ -44,8 +44,8 @@ function o(e, t) {
         L = e === f ? 0 : e.offsetWidth - e.clientWidth - D,
         F = e === f ? 0 : e.offsetHeight - e.clientHeight - N,
         j = h + (p ? 0 : S) + E,
-        B = m - (p ? 0 : P) - x - F,
-        $ = g + (p ? 0 : M) + C,
+        B = m - (p ? 0 : P) - C - F,
+        $ = g + (p ? 0 : M) + x,
         U = y - (p ? 0 : k) - T;
     ((0, a.un)() && (0, a.Tc)()) || "ltr" === d.direction ? (U -= L) : "rtl" === d.direction && ($ += L);
     let W = A < j || R > B,

@@ -25,8 +25,8 @@
             w,
             _,
             E,
-            x,
             C,
+            x,
             T,
             S,
             P,
@@ -97,19 +97,19 @@
                             (h = F(n.v)),
                             (_ = n.h),
                             (E = p),
-                            (x = h),
+                            (C = h),
                             (_ = 6 * I(_, 360)),
                             (E = I(E, 100)),
-                            (x = I(x, 100)),
-                            (C = t.floor(_)),
-                            (T = _ - C),
-                            (S = x * (1 - E)),
-                            (P = x * (1 - T * E)),
-                            (M = x * (1 - (1 - T) * E)),
+                            (C = I(C, 100)),
+                            (x = t.floor(_)),
+                            (T = _ - x),
+                            (S = C * (1 - E)),
+                            (P = C * (1 - T * E)),
+                            (M = C * (1 - (1 - T) * E)),
                             (i = {
-                                r: 255 * [x, P, S, S, M, x][(k = C % 6)],
-                                g: 255 * [M, x, x, P, S, S][k],
-                                b: 255 * [S, S, M, x, x, P][k],
+                                r: 255 * [C, P, S, S, M, C][(k = x % 6)],
+                                g: 255 * [M, C, C, P, S, S][k],
+                                b: 255 * [S, S, M, C, C, P][k],
                             }),
                             (g = !0),
                             (y = "hsv"))
@@ -254,12 +254,12 @@
         var r = f(e).toHsl();
         return ((r.l -= t / 100), (r.l = D(r.l)), f(r));
     }
-    function x(e, t) {
+    function C(e, t) {
         var r = f(e).toHsl(),
             n = (r.h + t) % 360;
         return ((r.h = n < 0 ? 360 + n : n), f(r));
     }
-    function C(e) {
+    function x(e) {
         var t = f(e).toHsl();
         return ((t.h = (t.h + 180) % 360), f(t));
     }
@@ -488,7 +488,7 @@
             return this._applyModification(b, arguments);
         },
         spin: function () {
-            return this._applyModification(x, arguments);
+            return this._applyModification(C, arguments);
         },
         _applyCombination: function (e, t) {
             return e.apply(null, [this].concat([].slice.call(t)));
@@ -497,7 +497,7 @@
             return this._applyCombination(M, arguments);
         },
         complement: function () {
-            return this._applyCombination(C, arguments);
+            return this._applyCombination(x, arguments);
         },
         monochromatic: function () {
             return this._applyCombination(k, arguments);

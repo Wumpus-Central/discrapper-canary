@@ -2,13 +2,13 @@ var e = t(477900),
     n = t(503698),
     s = t.n(n),
     a = t(855986),
-    d = t(939249),
-    o = t(834730),
+    o = t(939249),
+    d = t(834730),
     r = t(646514),
     c = t(597798),
     u = t(963027),
-    A = t(47167),
-    h = t(378570),
+    h = t(47167),
+    A = t(378570),
     x = t(345942),
     g = t(129095),
     C = t(576705),
@@ -23,11 +23,11 @@ t.d(
     {
         A: function (i) {
             let { channel: l, guild: t, onAction: n, onClose: _ } = i,
-                f = (0, A.Ay)(l),
-                O = (0, a.bG)([C.A], () => l.isPrivate() || C.A.can(p.xB.CONNECT, l));
+                f = (0, h.Ay)(l),
+                y = (0, a.bG)([C.A], () => l.isPrivate() || C.A.can(p.xB.CONNECT, l));
             return (0, e.jsxs)("div", {
                 children: [
-                    (0, e.jsxs)(o.E, {
+                    (0, e.jsxs)(d.E, {
                         tag: "div",
                         variant: "heading-xs/semibold",
                         color: "text-default",
@@ -39,14 +39,14 @@ t.d(
                                 color: r.A.colors.TEXT_DEFAULT,
                                 className: N.Ow,
                             }),
-                            O
-                                ? (0, e.jsx)(d.D, {
+                            y
+                                ? (0, e.jsx)(o.D, {
                                       className: s()(N.sd, N.mG),
                                       onClick: (i) => {
                                           (i.stopPropagation(),
                                               l.isGuildStageVoice()
                                                   ? (0, g.av)(l)
-                                                  : (c.default.selectVoiceChannel(l.id), (0, h.iN)(l.id)),
+                                                  : (c.default.selectVoiceChannel(l.id), (0, A.iN)(l.id)),
                                               n?.({ action: "OPEN_VOICE_CHANNEL" }),
                                               _?.());
                                       },

@@ -15,29 +15,29 @@ var i = n(477900),
     g = n(557722),
     A = n(413599),
     v = n(870570),
-    C = n(446868),
-    E = n(503698),
-    x = n.n(E),
+    E = n(446868),
+    C = n(503698),
+    x = n.n(C),
     _ = n(607399),
     b = n(821609),
     y = n(331322),
     T = n(534514),
     S = n(834730),
     I = n(241003),
-    N = n(975571),
-    j = n(652215),
+    j = n(975571),
+    N = n(652215),
     R = n(792996),
     O = n(690807);
-let M = N.A.getArticleURL(j.MVz.VERIFICATION_FAQ);
+let M = j.A.getArticleURL(N.MVz.VERIFICATION_FAQ);
 class P extends l.PureComponent {
-    static defaultProps = { types: [j.Fz7.CAPTCHA], onCaptchaVerify: j.tEg, onLogout: j.tEg };
+    static defaultProps = { types: [N.Fz7.CAPTCHA], onCaptchaVerify: N.tEg, onLogout: N.tEg };
     renderFields() {
         let { types: e, captchaKey: t, theme: n, onCaptchaVerify: l } = this.props;
         return (0, i.jsx)(i.Fragment, {
             children: e.map((e) =>
-                e === j.Fz7.CAPTCHA
+                e === N.Fz7.CAPTCHA
                     ? (0, i.jsx)(I.A, { onVerify: l, theme: n }, t)
-                    : (0, i.jsx)(b.$, { onClick: () => this.handleClick(e), text: C.A.getButtonTitle(e) }, e),
+                    : (0, i.jsx)(b.$, { onClick: () => this.handleClick(e), text: E.A.getButtonTitle(e) }, e),
             ),
         });
     }
@@ -112,7 +112,7 @@ class P extends l.PureComponent {
                                 (0, i.jsx)(S.E, {
                                     variant: "body-sm/semibold",
                                     className: O.qr,
-                                    children: R.intl.format(R.t.WL51ZR, { supportURL: N.A.getSubmitRequestURL() }),
+                                    children: R.intl.format(R.t.WL51ZR, { supportURL: j.A.getSubmitRequestURL() }),
                                 }),
                                 (0, i.jsx)("div", { className: x()(O.qr, O.mf), children: "\u2022" }),
                                 (0, i.jsx)(S.E, {
@@ -136,9 +136,9 @@ var k = n(87404),
     L = n(53516);
 function D() {
     let { action: e, theme: t } = (0, a.cf)([v.A, A.A], () => ({ action: v.A.getAction(), theme: A.A.theme })),
-        E = C.A.getVerificationTypes(e),
+        C = E.A.getVerificationTypes(e),
         [x, _] = l.useState(0),
-        b = (0, m.Ay)(E);
+        b = (0, m.Ay)(C);
     function y() {
         ((0, d.Cw)(),
             (0, o.mM)(
@@ -156,10 +156,10 @@ function D() {
             {
                 type: r.ImpressionTypes.MODAL,
                 name: r.ImpressionNames.USER_ACTION_REQUIRED,
-                properties: { verification_type: E[0], verification_types: E },
+                properties: { verification_type: C[0], verification_types: C },
             },
             {},
-            [E.toString()],
+            [C.toString()],
         ),
         l.useEffect(
             () => (
@@ -171,8 +171,8 @@ function D() {
             [],
         ),
         l.useEffect(() => {
-            b?.[0] === j.Fz7.PHONE &&
-                E?.[0] === j.Fz7.EMAIL &&
+            b?.[0] === N.Fz7.PHONE &&
+                C?.[0] === N.Fz7.EMAIL &&
                 (0, o.mM)(
                     async () => {
                         let { Alert: e } = await Promise.all([n.e(844331), n.e(542369)]).then(n.bind(n, 291064));
@@ -186,13 +186,13 @@ function D() {
                     },
                     { modalKey: k.Pr, Layer: h.Ay, onCloseCallback: y },
                 );
-        }, [E, b]),
+        }, [C, b]),
         (0, i.jsx)(P, {
-            types: E,
+            types: C,
             captchaKey: x,
             onCaptchaVerify: function (e) {
                 s.Bo.post({
-                    url: j.Rsh.CAPTCHA,
+                    url: N.Rsh.CAPTCHA,
                     body: { captcha_key: e },
                     oldFormErrors: !0,
                     rejectWithError: !0,
@@ -202,7 +202,7 @@ function D() {
             },
             theme: t,
             onClick: (e) => {
-                e === j.Fz7.EMAIL_OR_PHONE || e === j.Fz7.EMAIL || e === j.Fz7.REVERIFY_EMAIL
+                e === N.Fz7.EMAIL_OR_PHONE || e === N.Fz7.EMAIL || e === N.Fz7.REVERIFY_EMAIL
                     ? y()
                     : (0, o.mM)(
                           async () => {

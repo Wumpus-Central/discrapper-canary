@@ -3,8 +3,8 @@ n(582128);
 var s = n(834730),
     l = n(926268),
     r = n(939249),
-    a = n(789645),
-    o = n(49999),
+    o = n(789645),
+    a = n(49999),
     c = n(792996),
     u = n(860197);
 n.d(
@@ -24,8 +24,8 @@ n.d(
                         children: (0, i.jsx)(s.E, { variant: "body-xs/normal", children: c.intl.string(c.t.xdRf69) }),
                     }),
                     (0, i.jsx)(r.D, {
-                        onClick: () => t(o.i.UNKNOWN),
-                        children: (0, i.jsx)(a.XSmallIcon, { size: "md", color: "currentColor", className: u.VN }),
+                        onClick: () => t(a.i.UNKNOWN),
+                        children: (0, i.jsx)(o.XSmallIcon, { size: "md", color: "currentColor", className: u.VN }),
                     }),
                 ],
             });

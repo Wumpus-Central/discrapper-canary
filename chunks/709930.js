@@ -39,11 +39,11 @@ function _(e) {
 function E(e) {
     return !("u" < typeof ArrayBuffer) && (_.working ? _(e) : e instanceof ArrayBuffer);
 }
-function x(e) {
+function C(e) {
     return "[object DataView]" === c(e);
 }
-function C(e) {
-    return !("u" < typeof DataView) && (x.working ? x(e) : e instanceof DataView);
+function x(e) {
+    return !("u" < typeof DataView) && (C.working ? C(e) : e instanceof DataView);
 }
 ((t.isArgumentsObject = n),
     (t.isGeneratorFunction = i),
@@ -55,7 +55,7 @@ function C(e) {
         );
     }),
     (t.isArrayBufferView = function (e) {
-        return "u" > typeof ArrayBuffer && ArrayBuffer.isView ? ArrayBuffer.isView(e) : o(e) || C(e);
+        return "u" > typeof ArrayBuffer && ArrayBuffer.isView ? ArrayBuffer.isView(e) : o(e) || x(e);
     }),
     (t.isUint8Array = function (e) {
         return "Uint8Array" === a(e);
@@ -108,8 +108,8 @@ function C(e) {
     }),
     (_.working = "u" > typeof ArrayBuffer && _(new ArrayBuffer())),
     (t.isArrayBuffer = E),
-    (x.working = "u" > typeof ArrayBuffer && "u" > typeof DataView && x(new DataView(new ArrayBuffer(1), 0, 1))),
-    (t.isDataView = C));
+    (C.working = "u" > typeof ArrayBuffer && "u" > typeof DataView && C(new DataView(new ArrayBuffer(1), 0, 1))),
+    (t.isDataView = x));
 var T = "u" > typeof SharedArrayBuffer ? SharedArrayBuffer : void 0;
 function S(e) {
     return "[object SharedArrayBuffer]" === c(e);

@@ -13,21 +13,21 @@ var l = n(477900),
     p = n(628284),
     g = n(775602),
     x = n(47167),
-    E = n(713654),
-    S = n(418842),
+    S = n(713654),
+    E = n(418842),
     y = n(734057),
-    A = n(696451),
-    C = n(71393),
-    b = n(225142),
-    I = n(374084),
-    v = n(101611),
-    N = n(473529),
+    C = n(696451),
+    A = n(71393),
+    I = n(225142),
+    b = n(374084),
+    N = n(101611),
+    v = n(473529),
     T = n(111487),
     k = n(652215),
-    j = n(792996),
-    _ = n(160639);
+    _ = n(792996),
+    j = n(160639);
 let R = { compact: 58, cozy: 74, default: 64 };
-function O(e) {
+function w(e) {
     let { action: t } = e,
         n = (0, o.bG)([y.A], () => y.A.getChannel(t.channelId)),
         i = (0, x.Ay)(n, !0);
@@ -35,100 +35,100 @@ function O(e) {
         ? (0, l.jsx)(u.E, {
               variant: "footnote/normal",
               color: "text-default",
-              children: j.intl.format(j.t.MkzlDL, { channelName: j.intl.string(j.t.J90oLW) }),
+              children: _.intl.format(_.t.MkzlDL, { channelName: _.intl.string(_.t.J90oLW) }),
           })
         : (0, l.jsx)(u.E, {
               variant: "footnote/normal",
               color: "text-default",
-              children: j.intl.format(j.t.MkzlDL, { channelName: i }),
+              children: _.intl.format(_.t.MkzlDL, { channelName: i }),
           });
 }
-function w(e) {
+function O(e) {
     let { channelId: t, emojiId: n, emojiName: i } = e,
         r = (0, o.bG)([y.A], () => y.A.getChannel(t));
     if (null == r) return null;
-    let s = (0, E.gU)(r) ?? c.TextIcon;
+    let s = (0, S.gU)(r) ?? c.TextIcon;
     return (0, l.jsx)(T.A, {
         emojiId: n,
         emojiName: i,
         size: T.g.MEDIUM,
-        defaultComponent: (0, l.jsx)(s, { className: _.p }),
+        defaultComponent: (0, l.jsx)(s, { className: j.p }),
     });
 }
-function M(e) {
+function L(e) {
     let { guildId: t, channel: n, className: r } = e,
-        { channelAction: c, completed: x } = (0, v.j4)(t, n),
-        E = (0, v.Lr)(t, c?.channelId),
+        { channelAction: c, completed: x } = (0, N.j4)(t, n),
+        S = (0, N.Lr)(t, c?.channelId),
         y = (0, o.bG)([g.Ay], () => g.Ay.useReducedMotion),
-        A = c?.actionType === I.NewMemberActionTypes.VIEW,
-        C = (0, d.r)(h.A.colors.WHITE),
-        N = R[(0, S.C)()],
+        C = c?.actionType === b.NewMemberActionTypes.VIEW,
+        A = (0, d.r)(h.A.colors.WHITE),
+        v = R[(0, E.C)()],
         [T, k] = i.useState(!1),
-        [M] = i.useState(new a.A.Value(0)),
-        [L] = i.useState(new a.A.Value(0));
+        [L] = i.useState(new a.A.Value(0)),
+        [P] = i.useState(new a.A.Value(0));
     (i.useEffect(() => {
         x
-            ? a.A.timing(M, { toValue: 0, duration: y ? 1 : 350, easing: a.A.Easing.quad, delay: 500 * !A }).start(() =>
+            ? a.A.timing(L, { toValue: 0, duration: y ? 1 : 350, easing: a.A.Easing.quad, delay: 500 * !C }).start(() =>
                   k(!0),
               )
-            : a.A.timing(M, { toValue: 1, duration: y ? 1 : 350, easing: a.A.Easing.quad, delay: 400 }).start();
-    }, [x, M, A, y]),
+            : a.A.timing(L, { toValue: 1, duration: y ? 1 : 350, easing: a.A.Easing.quad, delay: 400 }).start();
+    }, [x, L, C, y]),
         i.useEffect(() => {
-            x && T && a.A.timing(L, { toValue: 1, duration: 350 * !y, easing: a.A.Easing.quad, delay: 400 }).start();
-        }, [x, L, T, y]));
-    let P = i.useCallback(() => {
-        null != E && (0, b.qo)(t, E.channelId);
-    }, [t, E]);
-    return null == c || (A && !T)
+            x && T && a.A.timing(P, { toValue: 1, duration: 350 * !y, easing: a.A.Easing.quad, delay: 400 }).start();
+        }, [x, P, T, y]));
+    let M = i.useCallback(() => {
+        null != S && (0, I.qo)(t, S.channelId);
+    }, [t, S]);
+    return null == c || (C && !T)
         ? null
         : (0, l.jsx)("div", {
-              className: s()(_.kL, r),
+              className: s()(j.kL, r),
               children:
-                  T && null != E
+                  T && null != S
                       ? (0, l.jsx)(a.A.div, {
-                            style: { marginBottom: L.interpolate({ inputRange: [0, 1], outputRange: [-N, 0] }) },
+                            style: { marginBottom: P.interpolate({ inputRange: [0, 1], outputRange: [-v, 0] }) },
                             children: (0, l.jsxs)(m.D, {
-                                className: s()(_.vK, _.vk, { [_.pJ]: n.isForumChannel() }),
-                                onClick: P,
+                                className: s()(j.vK, j.vk, { [j.pJ]: n.isForumChannel() }),
+                                onClick: M,
                                 children: [
-                                    (0, l.jsx)(w, {
-                                        channelId: E.channelId,
-                                        emojiId: E.emoji?.id,
-                                        emojiName: E?.emoji?.name,
+                                    (0, l.jsx)(O, {
+                                        channelId: S.channelId,
+                                        emojiId: S.emoji?.id,
+                                        emojiName: S?.emoji?.name,
                                     }),
                                     (0, l.jsxs)("div", {
-                                        className: _.Qq,
+                                        className: j.Qq,
                                         children: [
                                             (0, l.jsx)(u.E, {
                                                 variant: "body-md/semibold",
                                                 color: "text-strong",
-                                                children: j.intl.format(j.t["/beONw"], { step: E.title }),
+                                                children: _.intl.format(_.t["/beONw"], { step: S.title }),
                                             }),
-                                            (0, l.jsx)(O, { action: E }),
+                                            (0, l.jsx)(w, { action: S }),
                                         ],
                                     }),
                                     (0, l.jsx)("div", {
-                                        className: _.kJ,
+                                        className: j.kJ,
                                         children: (0, l.jsx)(f.ArrowSmallRightIcon, {
                                             size: "xs",
-                                            color: C.hex(),
-                                            className: _.fz,
+                                            color: A.hex(),
+                                            className: j.fz,
                                         }),
                                     }),
                                 ],
                             }),
                         })
                       : (0, l.jsxs)(a.A.div, {
-                            className: s()(_.vK, { [_.pJ]: n.isForumChannel() }),
-                            style: { marginBottom: M.interpolate({ inputRange: [0, 1], outputRange: [-N, 0] }) },
+                            className: s()(j.vK, { [j.pJ]: n.isForumChannel() }),
+                            style: { marginBottom: L.interpolate({ inputRange: [0, 1], outputRange: [-v, 0] }) },
                             children: [
-                                (0, l.jsx)(w, {
+                                (0, l.jsx)(O, {
                                     channelId: c.channelId,
                                     emojiId: c.emoji?.id,
                                     emojiName: c?.emoji?.name,
                                 }),
                                 (0, l.jsxs)("div", {
-                                    className: _.Qq,
+                                    className: j.Qq,
                                     children: [
                                         (0, l.jsx)(u.E, {
                                             variant: "body-md/semibold",
@@ -138,7 +138,7 @@ function M(e) {
                                         (0, l.jsx)(u.E, {
                                             variant: "footnote/normal",
                                             color: "text-muted",
-                                            children: j.intl.string(j.t["ElGg8+"]),
+                                            children: _.intl.string(_.t["ElGg8+"]),
                                         }),
                                     ],
                                 }),
@@ -146,8 +146,8 @@ function M(e) {
                                     ? (0, l.jsx)(p.CircleCheckIcon, {
                                           size: "custom",
                                           color: "currentColor",
-                                          className: _.so,
-                                          secondaryColor: C.hex(),
+                                          className: j.so,
+                                          secondaryColor: A.hex(),
                                           width: 20,
                                           height: 20,
                                       })
@@ -162,11 +162,11 @@ n.d(
     {
         A: function (e) {
             let { guildId: t, channel: n, className: i } = e,
-                r = (0, N.d)(t),
-                s = (0, o.bG)([A.Ay], () => A.Ay.getSelfMember(t)?.isPending === !0),
-                a = (0, v.jY)(t),
-                u = (0, o.bG)([C.A], () => C.A.getGuild(t)?.features.has(k.GuildFeatures.GUILD_SERVER_GUIDE));
-            return a || s || !r || !u ? null : (0, l.jsx)(M, { guildId: t, channel: n, className: i });
+                r = (0, v.d)(t),
+                s = (0, o.bG)([C.Ay], () => C.Ay.getSelfMember(t)?.isPending === !0),
+                a = (0, N.jY)(t),
+                u = (0, o.bG)([A.A], () => A.A.getGuild(t)?.features.has(k.GuildFeatures.GUILD_SERVER_GUIDE));
+            return a || s || !r || !u ? null : (0, l.jsx)(L, { guildId: t, channel: n, className: i });
         },
     },
 );

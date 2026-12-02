@@ -12,16 +12,16 @@ var o = r(582128),
     E = r(843010),
     _ = r(467135),
     T = r(47671),
-    A = r(162772);
-function g(e) {
+    g = r(162772);
+function A(e) {
     return { colors: e?.colors ?? [], gradientAngle: e?.gradientAngle ?? 0, chassisMixAmount: e?.baseMix ?? 74 };
 }
 function O(e) {
-    return { clientThemesCSS: e, clientThemesClassName: s()(A.Gc, A.hK) };
+    return { clientThemesCSS: e, clientThemesClassName: s()(g.Gc, g.hK) };
 }
 r.d(
     t,
-    { Gc: () => A.Gc },
+    { Gc: () => g.Gc },
     {
         Ay: function () {
             let e,
@@ -34,10 +34,10 @@ r.d(
                             o = e.colors[0];
                         return null == o
                             ? null
-                            : (0, A.dY)([...(0, c.kI)(o, t)], e.gradientAngle ?? 0, e.baseMix ?? 74, t);
+                            : (0, g.dY)([...(0, c.kI)(o, t)], e.gradientAngle ?? 0, e.baseMix ?? 74, t);
                     }
                     let e = (0, c.oE)(r.preset, t);
-                    return (0, A.dY)(
+                    return (0, g.dY)(
                         e.colors.map((e) => {
                             let { hex: t } = e;
                             return t;
@@ -47,13 +47,13 @@ r.d(
                         t,
                     );
                 }, [r, t]),
-                M = o.useMemo(() => (null == r ? "" : s()(A.Gc, A.hK)), [r]),
+                M = o.useMemo(() => (null == r ? "" : s()(g.Gc, g.hK)), [r]),
                 b =
                     ((e = (0, i.bG)([T.A], () => T.A.gradientPreset)),
                     o.useMemo(() => {
                         if (null == e) return null;
                         let t = T.A.getLinearGradient();
-                        return null == t ? null : (0, A.hm)(e, t);
+                        return null == t ? null : (0, g.hm)(e, t);
                     }, [e])),
                 f = (0, E.G)(),
                 R = (function (e) {
@@ -63,7 +63,7 @@ r.d(
                         u = o.useRef(void 0);
                     return (
                         o.useEffect(() => {
-                            (0, n.isEqual)(c, u.current) || ((u.current = c), a(g(c)));
+                            (0, n.isEqual)(c, u.current) || ((u.current = c), a(A(c)));
                         }, [c, a]),
                         o.useMemo(() => {
                             let {
@@ -72,18 +72,18 @@ r.d(
                                 gradientAngle: i,
                             } = (function (e) {
                                 let { draft: t, customThemesSettings: r, isUserSettingsOpen: o } = e;
-                                return o ? g(r) : t;
+                                return o ? A(r) : t;
                             })({
                                 draft: { colors: r, chassisMixAmount: l, gradientAngle: s },
                                 customThemesSettings: c,
                                 isUserSettingsOpen: e,
                             });
-                            return 0 === o.length ? null : (0, A.dY)(o, i, n, t);
+                            return 0 === o.length ? null : (0, g.dY)(o, i, n, t);
                         }, [r, l, s, c, e, t])
                     );
                 })(f),
                 p = (0, a.fy)((e) => e.activePanel === a.HP.CUSTOM_THEME),
-                L = (0, a.fy)((e) => e.activePanel === a.HP.CLIENT_THEMES);
+                $ = (0, a.fy)((e) => e.activePanel === a.HP.CLIENT_THEMES);
             return (function (e) {
                 let {
                         guildCSS: t,
@@ -100,13 +100,13 @@ r.d(
                 return s && u && null != o
                     ? O(o)
                     : n && u && null != l
-                      ? { clientThemesCSS: l, clientThemesClassName: A.Gc }
+                      ? { clientThemesCSS: l, clientThemesClassName: g.Gc }
                       : null != t
                         ? { clientThemesCSS: t, clientThemesClassName: r }
                         : null == o || i
                           ? null == l
                               ? { clientThemesCSS: "", clientThemesClassName: "" }
-                              : { clientThemesCSS: l, clientThemesClassName: A.Gc }
+                              : { clientThemesCSS: l, clientThemesClassName: g.Gc }
                           : O(o);
             })({
                 guildCSS: l,
@@ -114,7 +114,7 @@ r.d(
                 customThemeColorCSS: R,
                 backgroundGradientCSS: b,
                 isCustomThemePreviewActive: p,
-                isClientThemesEditorPreviewActive: L,
+                isClientThemesEditorPreviewActive: $,
                 isPerModeThemingActive: (0, d.V)(),
                 isNitroLocked: (0, i.bG)([T.A], () => T.A.isPreview),
                 isUserSettingsOpen: f,

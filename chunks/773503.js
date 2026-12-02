@@ -32,7 +32,7 @@ function v(e) {
         r = (0, h.tx)(n, l, t);
     return null == t ? null : (0, i.jsx)(A, { avatarURL: t.getAvatarURL(n, 24, !1), avatarLabel: r, text: r });
 }
-function C(e) {
+function E(e) {
     let { soundboard: t, user: n, guildId: l } = e;
     if (null == n) return null;
     let r =
@@ -47,7 +47,7 @@ function C(e) {
             : (0, i.jsx)(d.SoundboardIcon, { size: "refresh_sm", color: m.A.colors.ICON_DEFAULT });
     return (0, i.jsx)(A, { avatarURL: n.getAvatarURL(l, 24, !1), avatarLabel: n.username, text: t.name, leading: r });
 }
-let E = l.memo(function (e) {
+let C = l.memo(function (e) {
     let { speakingUserIds: t, activeSoundboards: n, userIds: l, guildId: r, channelId: o } = e,
         u = (0, s.cf)([p.default], () => a().pick(p.default.getUsers(), l));
     return (0, i.jsxs)("div", {
@@ -60,7 +60,7 @@ let E = l.memo(function (e) {
             n.map((e) => {
                 let t = null != e.userId ? u[e.userId] : void 0;
                 return (0, i.jsx)(
-                    C,
+                    E,
                     { soundboard: e, user: t, guildId: r, channelId: o },
                     `${e.soundboardId}:${e.userId}`,
                 );
@@ -68,4 +68,4 @@ let E = l.memo(function (e) {
         ],
     });
 });
-n.d(t, {}, { A: E });
+n.d(t, {}, { A: C });

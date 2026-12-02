@@ -6,9 +6,9 @@ t.d(
     {},
     {
         A: function (i) {
-            let { width: l = 16, height: t = 16, color: s = "currentColor", foreground: a, ...d } = i;
+            let { width: l = 16, height: t = 16, color: s = "currentColor", foreground: a, ...o } = i;
             return (0, e.jsx)("svg", {
-                ...(0, n.A)(d),
+                ...(0, n.A)(o),
                 width: l,
                 height: t,
                 viewBox: "0 0 16 16",

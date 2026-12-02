@@ -21,8 +21,8 @@
     w,
     _,
     E,
-    x,
     C,
+    x,
     T,
     S,
     P,
@@ -63,6 +63,7 @@
     el,
     eu,
 ) {
+    "use strict";
     function ec(e) {
         return e && "object" == typeof e && "default" in e ? e : { default: e };
     }
@@ -78,14 +79,14 @@
         ew = ec(f),
         e_ = ec(p),
         eE = ec(g),
-        ex = ec(y),
-        eC = ec(v),
+        eC = ec(y),
+        ex = ec(v),
         eT = ec(b),
         eS = ec(w),
         eP = ec(_),
         eM = ec(E),
-        ek = ec(x),
-        eA = ec(C),
+        ek = ec(C),
+        eA = ec(x),
         eR = ec(T),
         eO = ec(S),
         eI = ec(P),
@@ -306,12 +307,12 @@
             em.default(e, t, { locale: n || null, awareOfUnicodeTokens: !0 })
         );
     }
-    function tx(e, t) {
+    function tC(e, t) {
         var r = t.dateFormat,
             n = t.locale;
         return (e && tE(e, Array.isArray(r) ? r[0] : r, n)) || "";
     }
-    function tC(e, t) {
+    function tx(e, t) {
         var r = t.hour,
             n = t.minute,
             i = t.second;
@@ -439,7 +440,7 @@
         var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
             r = t.minDate,
             n = t.includeDates,
-            i = eC.default(e, 1);
+            i = ex.default(e, 1);
         return (
             (r && ez.default(r, i) > 0) ||
             (n &&
@@ -1680,7 +1681,7 @@
                                     e.handleMonthNavigation(11 === r ? 0 : r + 1, ew.default(e.props.preSelection, 1));
                                     break;
                                 case "ArrowLeft":
-                                    e.handleMonthNavigation(0 === r ? 11 : r - 1, eC.default(e.props.preSelection, 1));
+                                    e.handleMonthNavigation(0 === r ? 11 : r - 1, ex.default(e.props.preSelection, 1));
                             }
                     }),
                     tl(tp(e), "onQuarterClick", function (t, r) {
@@ -2357,7 +2358,7 @@
                         n.setState(
                             function (e) {
                                 var t = e.date;
-                                return { date: eC.default(t, 1) };
+                                return { date: ex.default(t, 1) };
                             },
                             function () {
                                 return n.handleMonthChange(n.state.date);
@@ -2787,7 +2788,7 @@
                             for (
                                 var e = [],
                                     t = n.props.showPreviousMonths ? n.props.monthsShown - 1 : 0,
-                                    r = eC.default(n.state.date, t),
+                                    r = ex.default(n.state.date, t),
                                     i = 0;
                                 i < n.props.monthsShown;
                                 ++i
@@ -3391,7 +3392,7 @@
                                                 (n.props.showTimeSelect ||
                                                     n.props.showTimeSelectOnly ||
                                                     n.props.showTimeInput)) ||
-                                            (a = tC(a, {
+                                            (a = tx(a, {
                                                 hour: eM.default(n.props.selected),
                                                 minute: eP.default(n.props.selected),
                                                 second: eS.default(n.props.selected),
@@ -3428,7 +3429,7 @@
                         i && n.setState({ preSelection: e });
                     }),
                     tl(tp(n), "handleTimeChange", function (e) {
-                        var t = tC(n.props.selected ? n.props.selected : n.getPreSelection(), {
+                        var t = tx(n.props.selected ? n.props.selected : n.getPreSelection(), {
                             hour: eM.default(e),
                             minute: eP.default(e),
                         });
@@ -3486,13 +3487,13 @@
                                     t = ev.default(i, 1);
                                     break;
                                 case "ArrowUp":
-                                    t = ex.default(i, 1);
+                                    t = eC.default(i, 1);
                                     break;
                                 case "ArrowDown":
                                     t = eb.default(i, 1);
                                     break;
                                 case "PageUp":
-                                    t = eC.default(i, 1);
+                                    t = ex.default(i, 1);
                                     break;
                                 case "PageDown":
                                     t = ew.default(i, 1);
@@ -3671,11 +3672,11 @@
                                       : n.props.selectsRange
                                         ? (function (e, t, r) {
                                               if (!e) return "";
-                                              var n = tx(e, r),
-                                                  i = t ? tx(t, r) : "";
+                                              var n = tC(e, r),
+                                                  i = t ? tC(t, r) : "";
                                               return "".concat(n, " - ").concat(i);
                                           })(n.props.startDate, n.props.endDate, n.props)
-                                        : tx(n.props.selected, n.props);
+                                        : tC(n.props.selected, n.props);
                         return ed.default.cloneElement(
                             r,
                             (tl((e = {}), i, function (e) {

@@ -3,8 +3,8 @@ var i = n(582128),
     s = n(435558),
     l = n.n(s),
     r = n(741918),
-    a = n(118057),
-    o = n(788413),
+    o = n(118057),
+    a = n(788413),
     c = n(23339),
     u = n(319060),
     d = n(60587);
@@ -16,7 +16,7 @@ function E(e) {
             gridNavigatorId: n,
             itemGrid: s,
             itemList: l,
-            onGridNavigatorItemSelect: o,
+            onGridNavigatorItemSelect: a,
             onGridNavigatorPositionChange: c,
         } = e,
         u = i.useRef(!1),
@@ -59,16 +59,16 @@ function E(e) {
         f = i.useCallback(
             (e, t, n) => {
                 let i = d(e, t);
-                null != i && o(i, n);
+                null != i && a(i, n);
             },
-            [d, o],
+            [d, a],
         ),
         {
             dispatch: I,
             getItemProps: g,
             getRowProps: h,
             getContainerProps: A,
-        } = (0, a.A)({
+        } = (0, o.A)({
             navId: n,
             columnCounts: t,
             onDispatch: E,
@@ -122,8 +122,8 @@ n.d(
                     listRef: n,
                     isScrolling: s,
                     searchQuery: r,
-                    scrollOffset: a = 0,
-                    onActiveCategoryIndexChange: o,
+                    scrollOffset: o = 0,
+                    onActiveCategoryIndexChange: a,
                     disableForSearch: c = !0,
                 } = e,
                 u = i.useRef(0),
@@ -146,15 +146,15 @@ n.d(
                                     if (null == t) return;
                                     let i = t.findIndex((n, i) => {
                                             let s = t[i + 1],
-                                                l = e + a >= n.offset.top,
-                                                r = null != s && e + a < s.offset.top;
+                                                l = e + o >= n.offset.top,
+                                                r = null != s && e + o < s.offset.top;
                                             return (null != s && !l && !r) || (l && r) || (l && null == s);
                                         }),
                                         s = -1 === i ? 0 : i;
-                                    d.current !== s && o(s);
+                                    d.current !== s && a(s);
                                 })));
                         }, 0),
-                    [r, n, a, o, c],
+                    [r, n, o, a, c],
                 );
             return i.useCallback(
                 (e) => {
@@ -170,7 +170,7 @@ n.d(
                     expressionsListRef: s,
                     store: l,
                     gridNavigatorId: r,
-                    onSelectItem: a,
+                    onSelectItem: o,
                 } = e,
                 {
                     gridDispatch: c,
@@ -184,7 +184,7 @@ n.d(
                     gridNavigatorId: r,
                     itemGrid: n,
                     itemList: s,
-                    onGridNavigatorItemSelect: a,
+                    onGridNavigatorItemSelect: o,
                     onGridNavigatorPositionChange: l.setInspectedExpressionPosition,
                 });
             return (
@@ -195,7 +195,7 @@ n.d(
                             (e) => {
                                 if (null == e) return;
                                 let { columnIndex: t, rowIndex: n, source: i } = e;
-                                i !== d.t.GRID_NAVIGATOR_EVENT && c({ type: o.n.SET_FOCUSED_POSITION, x: t, y: n });
+                                i !== d.t.GRID_NAVIGATOR_EVENT && c({ type: a.n.SET_FOCUSED_POSITION, x: t, y: n });
                             },
                         ),
                     [c, l],
@@ -215,13 +215,13 @@ n.d(
                     containerWidth: n,
                     showingEmptyState: s,
                     listPaddingLeft: r = m,
-                    listScrollbarWidth: a = 8,
+                    listScrollbarWidth: o = 8,
                 } = e,
-                [o, c] = i.useState(void 0),
+                [a, c] = i.useState(void 0),
                 u = i.useCallback(() => {
                     if (null == t.current) return null;
-                    c(t.current.offsetWidth - r - a);
-                }, [t, r, a]);
+                    c(t.current.offsetWidth - r - o);
+                }, [t, r, o]);
             return (
                 i.useLayoutEffect(() => {
                     u();
@@ -230,7 +230,7 @@ n.d(
                     let e = l().debounce(u, 250);
                     return (window.addEventListener("resize", e), () => window.removeEventListener("resize", e));
                 }, [u]),
-                o
+                a
             );
         },
         se: function (e) {
@@ -240,12 +240,12 @@ n.d(
                 gridWidth: s = 0,
                 listPaddingRight: l = 0,
                 itemNodeWidth: r,
-                itemNodeMargin: a = 0,
+                itemNodeMargin: o = 0,
             } = e;
             return i.useMemo(() => {
-                let e = Math.max(1, Math.floor((s - l + a) / (r + a))),
-                    i = Math.floor(Math.max(a, (s - l - r * e) / (e - 1))),
-                    o = [],
+                let e = Math.max(1, Math.floor((s - l + o) / (r + o))),
+                    i = Math.floor(Math.max(o, (s - l - r * e) / (e - 1))),
+                    a = [],
                     c = [],
                     u = [],
                     d = 0,
@@ -261,7 +261,7 @@ n.d(
                                 for (let l = 0; l < s; l++) {
                                     let s = l * e,
                                         r = s + e,
-                                        a = t
+                                        o = t
                                             .slice(s, r)
                                             .map((e, t) => ({
                                                 item: e,
@@ -271,12 +271,12 @@ n.d(
                                                 visibleRowIndex: E,
                                                 category: n,
                                             }));
-                                    (i || (E++, u.push(a), o.push(a.length)), d++);
+                                    (i || (E++, u.push(o), a.push(o.length)), d++);
                                 }
                                 m++;
                             })(i.items, i.categoryInfo.type, n?.has(`${i.key}`) ?? !1);
-                return { expressionsGrid: u, rowCount: d, rowCountBySection: c, columnCounts: o, gutterWidth: i };
-            }, [t, n, s, a, r, l]);
+                return { expressionsGrid: u, rowCount: d, rowCountBySection: c, columnCounts: a, gutterWidth: i };
+            }, [t, n, s, o, r, l]);
         },
     },
 );

@@ -45,8 +45,8 @@ var n = r(788409),
         strictNullHandling: !1,
     },
     h = {},
-    m = function e(t, r, a, o, s, u, d, f, m, g, y, v, b, w, _, E, x, C) {
-        for (var T, S, P = t, M = C, k = 0, A = !1; void 0 !== (M = M.get(h)) && !A;) {
+    m = function e(t, r, a, o, s, u, d, f, m, g, y, v, b, w, _, E, C, x) {
+        for (var T, S, P = t, M = x, k = 0, A = !1; void 0 !== (M = M.get(h)) && !A;) {
             var R = M.get(t);
             if (((k += 1), void 0 !== R))
                 if (R === k) throw RangeError("Cyclic object value");
@@ -65,7 +65,7 @@ var n = r(788409),
                     })),
             null === P)
         ) {
-            if (u) return m && !E ? m(r, p.encoder, x, "key", w) : r;
+            if (u) return m && !E ? m(r, p.encoder, C, "key", w) : r;
             P = "";
         }
         if (
@@ -77,7 +77,7 @@ var n = r(788409),
             i.isBuffer(P)
         )
             return m
-                ? [_(E ? r : m(r, p.encoder, x, "key", w)) + "=" + _(m(P, p.encoder, x, "value", w))]
+                ? [_(E ? r : m(r, p.encoder, C, "key", w)) + "=" + _(m(P, p.encoder, C, "value", w))]
                 : [_(r) + "=" + _(String(P))];
         var O = [];
         if (void 0 === P) return O;
@@ -97,10 +97,10 @@ var n = r(788409),
             if (!d || null !== j) {
                 var B = v && f ? String(F).replace(/\./g, "%2E") : String(F),
                     $ = l(P) ? ("function" == typeof a ? a(N, B) : N) : N + (v ? "." + B : "[" + B + "]");
-                C.set(t, k);
+                x.set(t, k);
                 var U = n();
-                (U.set(h, C),
-                    c(O, e(j, $, a, o, s, u, d, f, "comma" === a && E && l(P) ? null : m, g, y, v, b, w, _, E, x, U)));
+                (U.set(h, x),
+                    c(O, e(j, $, a, o, s, u, d, f, "comma" === a && E && l(P) ? null : m, g, y, v, b, w, _, E, C, U)));
             }
         }
         return O;

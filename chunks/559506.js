@@ -1,25 +1,25 @@
-var s = t(477900);
-t(582128);
-var n = t(855986),
-    i = t(683071),
-    a = t(851767),
-    l = t(83931),
-    u = t(792996);
-t.d(
+var t = e(477900);
+e(582128);
+var i = e(855986),
+    n = e(683071),
+    a = e(851767),
+    l = e(83931),
+    c = e(792996);
+e.d(
     r,
     {},
     {
-        A: function (e) {
-            let { userId: r, className: t } = e,
-                c = (0, l.W)(r),
-                d = (0, n.bG)([a.A], () => a.A.getUserProfile(r)?.fetchError);
-            return c || null == d
+        A: function (s) {
+            let { userId: r, className: e } = s,
+                u = (0, l.W)(r),
+                p = (0, i.bG)([a.A], () => a.A.getUserProfile(r)?.fetchError);
+            return u || null == p
                 ? null
-                : (0, s.jsx)("div", {
-                      className: t,
-                      children: (0, s.jsx)(i.w, {
+                : (0, t.jsx)("div", {
+                      className: e,
+                      children: (0, t.jsx)(n.w, {
                           type: "warning",
-                          message: u.intl.string(u.t.L9wE7H),
+                          message: c.intl.string(c.t.L9wE7H),
                           role: "status",
                       }),
                   });

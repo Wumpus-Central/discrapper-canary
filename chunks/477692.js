@@ -58,12 +58,12 @@ r.d(
                     preventFocusOnPress: h,
                     ref: t,
                 }),
-                { focusableProps: x } = (0, a.Wc)(e, t);
-            m && (x.tabIndex = l ? -1 : x.tabIndex);
-            let C = (0, i.v)(x, _, (0, n.$)(e, { labelable: !0 }));
+                { focusableProps: C } = (0, a.Wc)(e, t);
+            m && (C.tabIndex = l ? -1 : C.tabIndex);
+            let x = (0, i.v)(C, _, (0, n.$)(e, { labelable: !0 }));
             return {
                 isPressed: E,
-                buttonProps: (0, i.v)(r, C, {
+                buttonProps: (0, i.v)(r, x, {
                     "aria-haspopup": e["aria-haspopup"],
                     "aria-expanded": e["aria-expanded"],
                     "aria-controls": e["aria-controls"],

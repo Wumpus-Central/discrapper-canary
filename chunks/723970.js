@@ -1,1 +1,1 @@
-c.exports = { P: "premiumIcon_uc7PyD" };
+t.exports = { P: "premiumIcon_uc7PyD" };

@@ -2,23 +2,23 @@ l.d(n, { A: () => c });
 var t = l(582128),
     r = l(855986),
     o = l(11044),
-    u = l(287809),
-    a = l(503275),
-    s = l(499466),
+    a = l(287809),
+    s = l(503275),
+    u = l(499466),
     i = l(233470),
     d = l(260498);
 function c(e, n, l) {
     let {
             project: c,
             remixProject: v,
-            editProject: f,
-            isSettled: m,
+            editProject: m,
+            isSettled: f,
         } = (function (e, n, l) {
-            let o = (0, s.m0)({ guildId: n ?? void 0, location: "ConjureAppHoverCard" }) && null != n;
+            let o = (0, u.m0)({ guildId: n ?? void 0, location: "ConjureAppHoverCard" }) && null != n;
             t.useEffect(() => {
                 l && null != e && (0, i.tF)([e]);
             }, [l, e]);
-            let { project: u, isUnavailable: a } = (0, r.cf)(
+            let { project: a, isUnavailable: s } = (0, r.cf)(
                 [d.Ay],
                 () => ({
                     project: null != e ? (d.Ay.getProject(e) ?? null) : null,
@@ -28,42 +28,42 @@ function c(e, n, l) {
             );
             return t.useMemo(
                 () => ({
-                    project: u,
-                    remixProject: o && null != u && (0, d.H_)(u) ? u : null,
-                    editProject: null != u && (0, d.PV)(u) ? u : null,
-                    isSettled: null == e || null != u || a,
+                    project: a,
+                    remixProject: o && null != a && (0, d.H_)(a) ? a : null,
+                    editProject: null != a && (0, d.PV)(a) ? a : null,
+                    isSettled: null == e || null != a || s,
                 }),
-                [u, o, e, a],
+                [a, o, e, s],
             );
         })(e?.conjureProjectId ?? null, n, l),
-        g = c?.owner_user_id ?? null,
-        [p, j] = t.useState(null);
+        j = c?.owner_user_id ?? null,
+        [g, x] = t.useState(null);
     t.useEffect(() => {
-        if (!l || null == g) return;
+        if (!l || null == j) return;
         let e = !0;
         return (
             !(async function (n) {
-                (await (0, a.Y_)(n), e && null == u.default.getUser(n) && j(n));
-            })(g),
+                (await (0, s.Y_)(n), e && null == a.default.getUser(n) && x(n));
+            })(j),
             () => {
                 e = !1;
             }
         );
-    }, [l, g]);
-    let x = (0, r.bG)([u.default], () => (null != g ? (u.default.getUser(g) ?? null) : null), [g]),
-        C = x?.getAvatarURL(n, 32);
+    }, [l, j]);
+    let p = (0, r.bG)([a.default], () => (null != j ? (a.default.getUser(j) ?? null) : null), [j]),
+        h = p?.getAvatarURL(n, 32);
     return (
         t.useEffect(() => {
-            l && null != C && (0, o.N)(C);
-        }, [l, C]),
+            l && null != h && (0, o.N)(h);
+        }, [l, h]),
         t.useMemo(
             () => ({
-                creator: x,
+                creator: p,
                 remixProject: v,
-                editProject: f,
-                isSettled: null != e && m && (null == g || null != x || p === g),
+                editProject: m,
+                isSettled: null != e && f && (null == j || null != p || g === j),
             }),
-            [x, v, f, e, m, g, p],
+            [p, v, m, e, f, j, g],
         )
     );
 }

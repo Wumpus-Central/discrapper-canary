@@ -211,7 +211,7 @@ a.Globals.assign({
     createStringInterpolator: s.createStringInterpolator,
     batchedUpdates: o.unstable_batchedUpdates,
 });
-var x = u.createHost(
+var C = u.createHost(
     [
         "a",
         "abbr",
@@ -403,5 +403,5 @@ var x = u.createHost(
             },
         });
 }),
-    (t.a = x),
-    (t.animated = x));
+    (t.a = C),
+    (t.animated = C));

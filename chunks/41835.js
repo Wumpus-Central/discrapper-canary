@@ -133,7 +133,7 @@ function f(e, r, n) {
             l);
     if (
         (e.showHidden && (E = Object.getOwnPropertyNames(r)),
-        C(r) && (E.indexOf("message") >= 0 || E.indexOf("description") >= 0))
+        x(r) && (E.indexOf("message") >= 0 || E.indexOf("description") >= 0))
     )
         return p(r);
     if (0 === E.length) {
@@ -142,8 +142,8 @@ function f(e, r, n) {
             return e.stylize("[Function" + P + "]", "special");
         }
         if (_(r)) return e.stylize(RegExp.prototype.toString.call(r), "regexp");
-        if (x(r)) return e.stylize(Date.prototype.toString.call(r), "date");
-        if (C(r)) return p(r);
+        if (C(r)) return e.stylize(Date.prototype.toString.call(r), "date");
+        if (x(r)) return p(r);
     }
     var M = "",
         A = !1,
@@ -152,8 +152,8 @@ function f(e, r, n) {
         (m(r) && ((A = !0), (R = ["[", "]"])),
         T(r) && (M = " [Function" + (r.name ? ": " + r.name : "") + "]"),
         _(r) && (M = " " + RegExp.prototype.toString.call(r)),
-        x(r) && (M = " " + Date.prototype.toUTCString.call(r)),
-        C(r) && (M = " " + p(r)),
+        C(r) && (M = " " + Date.prototype.toUTCString.call(r)),
+        x(r) && (M = " " + p(r)),
         0 === E.length && (!A || 0 == r.length))
     )
         return R[0] + M + R[1];
@@ -254,10 +254,10 @@ function _(e) {
 function E(e) {
     return "object" == typeof e && null !== e;
 }
-function x(e) {
+function C(e) {
     return E(e) && "[object Date]" === S(e);
 }
-function C(e) {
+function x(e) {
     return E(e) && ("[object Error]" === S(e) || e instanceof Error);
 }
 function T(e) {
@@ -322,10 +322,10 @@ function P(e) {
     (t.isRegExp = _),
     (t.types.isRegExp = _),
     (t.isObject = E),
-    (t.isDate = x),
-    (t.types.isDate = x),
-    (t.isError = C),
-    (t.types.isNativeError = C),
+    (t.isDate = C),
+    (t.types.isDate = C),
+    (t.isError = x),
+    (t.types.isNativeError = x),
     (t.isFunction = T),
     (t.isPrimitive = function (e) {
         return (

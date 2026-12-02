@@ -1,4 +1,4 @@
-e.exports = {
+n.exports = {
     tV: "platformIcon_BmAYlI",
     AO: "botTag_BmAYlI",
     NL: "connectionsChecksGroups_BmAYlI",

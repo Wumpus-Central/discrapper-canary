@@ -2,8 +2,8 @@ var i = n(620632),
     s = n(73153),
     l = n(626584),
     r = n(594061),
-    a = n(856383),
-    o = n(186280),
+    o = n(856383),
+    a = n(186280),
     c = n(956396),
     u = n(652215),
     d = n(355097);
@@ -26,7 +26,7 @@ n.d(
                     }
                     (e instanceof i.oh && e.status >= 400 && e.status < 500
                         ? m.warn(`GET /emoji-packs failed with status ${e.status}`)
-                        : a.A.captureException(e),
+                        : o.A.captureException(e),
                         s.h.dispatch({ type: "EMOJI_PACKS_FETCH_FAIL" }));
                 }
             }
@@ -40,7 +40,7 @@ n.d(
                         ("FETCHED" === c.A.getFetchState() &&
                             (t.packIds = t.packIds.filter((e) => c.A.getPack(e)?.available === !0)),
                             (t.packIds = [...t.packIds, e]),
-                            (0, o.$q)(e));
+                            (0, a.$q)(e));
                     },
                     d.Sb.INFREQUENT_USER_ACTION,
                     (t) => m.warn("pinEmojiPack save failed", e, t),
@@ -51,7 +51,7 @@ n.d(
                 "pinnedEmojiPacks",
                 (t) => {
                     if (!t.packIds.includes(e)) return !1;
-                    ((t.packIds = t.packIds.filter((t) => t !== e)), (0, o.nj)(e));
+                    ((t.packIds = t.packIds.filter((t) => t !== e)), (0, a.nj)(e));
                 },
                 d.Sb.INFREQUENT_USER_ACTION,
                 (t) => m.warn("unpinEmojiPack save failed", e, t),

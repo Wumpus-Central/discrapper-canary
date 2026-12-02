@@ -14,11 +14,11 @@ var l = n(477900),
     g = n(976860),
     h = n(808728),
     A = n(71393),
-    C = n(129230),
-    I = n(486418),
-    p = n(920814),
-    E = n(284683),
-    m = n(634654),
+    I = n(129230),
+    p = n(486418),
+    C = n(920814),
+    m = n(284683),
+    E = n(634654),
     v = n(652215);
 let w = 221552 == n.j ? i.createContext(void 0) : null;
 n.d(
@@ -29,33 +29,33 @@ n.d(
             let { children: t, initialTab: n, guildId: r } = e,
                 s = (0, a.bG)([A.A], () => A.A.getGuild(r)),
                 R = (0, a.bG)([S.A], () => S.A.isViewingServerShop(r)),
-                T = (0, I.P)(s),
+                T = (0, p.P)(s),
                 P = (0, c.w)(r),
                 y = s?.features.has(v.GuildFeatures.PRODUCTS_AVAILABLE_FOR_PURCHASE) === !0,
                 L = (0, f.Oh)(s?.id),
-                O = L && P,
-                b = (0, _.Tq)(r)?.server_shop_tab_order,
+                b = L && P,
+                O = (0, _.Tq)(r)?.server_shop_tab_order,
                 { categoryTabs: x, defaultInitialTab: D } = i.useMemo(() => {
                     let e = [],
-                        t = p.B.GUILD_SHOP_FULL_PREVIEW;
+                        t = C.B.GUILD_SHOP_FULL_PREVIEW;
                     return (
                         R || (y && L)
-                            ? (e.push(b === E.HA.PRODUCTS_FIRST ? p.B.GUILD_PRODUCTS : p.B.GUILD_ROLE_SUBSCRIPTIONS),
-                              e.push(b === E.HA.PRODUCTS_FIRST ? p.B.GUILD_ROLE_SUBSCRIPTIONS : p.B.GUILD_PRODUCTS),
+                            ? (e.push(O === m.HA.PRODUCTS_FIRST ? C.B.GUILD_PRODUCTS : C.B.GUILD_ROLE_SUBSCRIPTIONS),
+                              e.push(O === m.HA.PRODUCTS_FIRST ? C.B.GUILD_ROLE_SUBSCRIPTIONS : C.B.GUILD_PRODUCTS),
                               (t = e[0]))
                             : y && !L
-                              ? (e.push(p.B.GUILD_PRODUCTS), (t = p.B.GUILD_PRODUCTS))
+                              ? (e.push(C.B.GUILD_PRODUCTS), (t = C.B.GUILD_PRODUCTS))
                               : !y &&
                                 L &&
-                                (e.push(p.B.GUILD_ROLE_SUBSCRIPTIONS),
-                                (t = p.B.GUILD_ROLE_SUBSCRIPTIONS),
-                                T && e.push(p.B.GUILD_PRODUCTS_PREVIEW)),
+                                (e.push(C.B.GUILD_ROLE_SUBSCRIPTIONS),
+                                (t = C.B.GUILD_ROLE_SUBSCRIPTIONS),
+                                T && e.push(C.B.GUILD_PRODUCTS_PREVIEW)),
                         { categoryTabs: e, defaultInitialTab: t }
                     );
-                }, [R, y, L, b, T]);
+                }, [R, y, L, O, T]);
             n = n ?? D;
             let [U, N] = i.useState(n),
-                B = (T && !O) || U === p.B.GUILD_PRODUCTS_PREVIEW;
+                B = (T && !b) || U === C.B.GUILD_PRODUCTS_PREVIEW;
             i.useEffect(() => {
                 N(n);
             }, [n]);
@@ -63,13 +63,13 @@ n.d(
                     (e) => {
                         (0, d.Dr)(o.M.SERVER_SHOP_PHANTOM_PREVIEW);
                         let t = { ...(0, u.H$)(r) };
-                        (U === p.B.GUILD_PRODUCTS_PREVIEW
+                        (U === C.B.GUILD_PRODUCTS_PREVIEW
                             ? (e.stopPropagation(),
-                              N(p.B.GUILD_ROLE_SUBSCRIPTIONS),
-                              (t.action_taken = m.hN.DISMISS_TAB_PREVIEW))
+                              N(C.B.GUILD_ROLE_SUBSCRIPTIONS),
+                              (t.action_taken = E.hN.DISMISS_TAB_PREVIEW))
                             : ((0, g.bG)(v.BVt.CHANNEL(r, h.A.getDefaultChannel(r)?.id)),
-                              (t.action_taken = m.hN.DISMISS_FULL_PREVIEW)),
-                            C.default.track(v.HAw.GUILD_SHOP_PREVIEW_CLICK, t));
+                              (t.action_taken = E.hN.DISMISS_FULL_PREVIEW)),
+                            I.default.track(v.HAw.GUILD_SHOP_PREVIEW_CLICK, t));
                     },
                     [r, U],
                 ),

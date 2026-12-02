@@ -15,8 +15,8 @@ async function h(e, t, h) {
         p = i.KE.pathRef(e, t),
         g = null != e.selection ? i.KE.rangeRef(e, e.selection) : null,
         x = o.AS.isType(m, "timestampMentionInput"),
-        E = !1;
-    function S() {
+        S = !1;
+    function E() {
         return f.current.isConnected && null != p.current && i.bP.has(e, p.current) && i.bP.get(e, p.current) === m;
     }
     try {
@@ -30,9 +30,9 @@ async function h(e, t, h) {
                         inserting: x,
                         returnRef: f,
                         onSave: (t) => {
-                            S() &&
+                            E() &&
                                 null != p.current &&
-                                (E = x
+                                (S = x
                                     ? (function (e, t, n) {
                                           if (!i.bP.has(e, t) || !o.AS.isType(i.bP.get(e, t), "timestampMentionInput"))
                                               return !1;
@@ -79,12 +79,12 @@ async function h(e, t, h) {
             },
             {
                 onCloseCallback: () => {
-                    let t = S(),
+                    let t = E(),
                         n = g?.unref();
                     (p.unref(),
                         f.current.isConnected &&
-                            (E || t) &&
-                            (!E && null != n && o.Ot.isValid(e, n) && a.b.select(e, n), r.rL.focus(e)));
+                            (S || t) &&
+                            (!S && null != n && o.Ot.isValid(e, n) && a.b.select(e, n), r.rL.focus(e)));
                 },
             },
         );

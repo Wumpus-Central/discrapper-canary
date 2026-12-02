@@ -1,18 +1,18 @@
-var l = t(582128),
-    n = t(655857),
-    r = t(125423);
-t.d(
-    a,
+var l = a(582128),
+    n = a(655857),
+    r = a(125423);
+a.d(
+    t,
     {},
     {
         x: function () {
             let { displayCurrency: e } = (0, n.Jn)(),
                 {
-                    selectedSkuId: a,
-                    skuIds: t,
-                    isGift: s,
-                    isRecurringGiftCheckout: i,
-                    getOrCreateSetupIntent: u,
+                    selectedSkuId: t,
+                    skuIds: a,
+                    isGift: i,
+                    isRecurringGiftCheckout: s,
+                    getOrCreateSetupIntent: o,
                 } = (0, r.t4)((e) => ({
                     selectedSkuId: e.selectedSkuId,
                     skuIds: e.skuIds,
@@ -20,11 +20,11 @@ t.d(
                     isRecurringGiftCheckout: e.getIsRecurringGiftCheckout(),
                     getOrCreateSetupIntent: e.getOrCreateSetupIntent,
                 })),
-                o = a ?? (1 === t.length ? t[0] : void 0),
-                c = l.useMemo(() => ({ currency: e, sku_id: o, is_gift: s, is_recurring: i }), [e, o, s, i]);
+                u = t ?? (1 === a.length ? a[0] : void 0),
+                c = l.useMemo(() => ({ currency: e, sku_id: u, is_gift: i, is_recurring: s }), [e, u, i, s]);
             return {
-                createSetupIntent: l.useCallback(() => u(c, { forceRecreate: !0 }), [u, c]),
-                createSetupIntentDeduped: l.useCallback(() => u(c), [u, c]),
+                createSetupIntent: l.useCallback(() => o(c, { forceRecreate: !0 }), [o, c]),
+                createSetupIntentDeduped: l.useCallback(() => o(c), [o, c]),
             };
         },
     },

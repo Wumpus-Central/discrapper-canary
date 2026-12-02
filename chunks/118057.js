@@ -2,8 +2,8 @@ var i = n(582128),
     s = n(788413),
     l = n(741918),
     r = n(602034);
-let a = [l.D$.TAB];
-function o(e, t, n) {
+let o = [l.D$.TAB];
+function a(e, t, n) {
     return null != t && null != n ? `#${(0, r.Aq)(e, t, n)}` : `[data-ref-id=${e}]`;
 }
 function c(e) {
@@ -58,7 +58,7 @@ n.d(
                             useVirtualFocus: p,
                         } = e,
                         N = i.useRef(h),
-                        _ = c(o(t, u, d)),
+                        _ = c(a(t, u, d)),
                         [C, j] = i.useState(!1),
                         [y, x] = i.useState(!1),
                         [S, O] = i.useState(!1),
@@ -81,7 +81,7 @@ n.d(
                         ),
                         T = i.useCallback(
                             (e, n) => {
-                                let i = o(t, e, n);
+                                let i = a(t, e, n);
                                 (null != E ? E(e, n, i) : Promise.resolve()).then(() => {
                                     let e = c(i);
                                     null != e ? (v(e), x(!1)) : requestAnimationFrame(() => x(!0));
@@ -95,7 +95,7 @@ n.d(
                                     [n, i] = null != f ? f(u, d) : [u, d];
                                 if ((n !== u || i !== d) && (I({ type: s.n.SET_FOCUSED_POSITION, x: n, y: i }), !e))
                                     return void O(!0);
-                                let l = c(o(t, n, i));
+                                let l = c(a(t, n, i));
                                 null != l && (O(!0), v(l));
                             },
                             [I, u, d, f, t, v],
@@ -104,10 +104,10 @@ n.d(
                     i.useEffect(() => {
                         if (!L || !C) return;
                         P(!1);
-                        let e = c(o(t, u, d));
+                        let e = c(a(t, u, d));
                         if (null != e) return void v(e);
                         j(!1);
-                        let n = c(o(t));
+                        let n = c(a(t));
                         null != n && v(n);
                     }, [t, L, C, v, u, d]);
                     let M = i.useCallback((e) => {
@@ -124,7 +124,7 @@ n.d(
                                 if (!N.current) return;
                                 if (
                                     !p &&
-                                    a.includes(e.key) &&
+                                    o.includes(e.key) &&
                                     !(e.shiftKey || e.altKey || e.metaKey || e.ctrlKey) &&
                                     e.currentTarget === e.target
                                 ) {

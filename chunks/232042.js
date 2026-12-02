@@ -9,13 +9,13 @@ var s = n(503698),
     c = n(451394),
     d = n(163328),
     m = n(276293),
-    x = n(11779),
-    h = n(446057),
+    h = n(11779),
+    x = n(446057),
     p = n(778492),
     j = n(922288),
-    g = n(986226),
-    v = n(56059),
-    f = n(781481),
+    f = n(986226),
+    g = n(56059),
+    v = n(781481),
     N = n(760911),
     I = n(534890),
     b = n(855473),
@@ -28,7 +28,7 @@ var s = n(503698),
     S = n(91166),
     O = n(936755),
     R = n(792996),
-    M = n(924809);
+    G = n(924809);
 n.d(
     t,
     {},
@@ -41,7 +41,7 @@ n.d(
                     s = (0, l.jsx)(i.VoiceNormalIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.BVZqJl),
                     });
                     break;
@@ -49,7 +49,7 @@ n.d(
                     s = (0, l.jsx)(r.LockIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.aa0FYn),
                     });
                     break;
@@ -57,7 +57,7 @@ n.d(
                     s = (0, l.jsx)(o.VoiceWarningIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.ajeTKN),
                     });
                     break;
@@ -65,7 +65,7 @@ n.d(
                     s = (0, l.jsx)(u.VoiceNormalSpoilerIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.hGmOlP),
                     });
                     break;
@@ -73,7 +73,7 @@ n.d(
                     s = (0, l.jsx)(c.StageIcon, {
                         size: "lg",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.EErMzA),
                     });
                     break;
@@ -81,7 +81,7 @@ n.d(
                     s = (0, l.jsx)(r.LockIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.pKZ4I8),
                     });
                     break;
@@ -89,7 +89,7 @@ n.d(
                     s = (0, l.jsx)(d.ThreadIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t["7Xm5QI"]),
                     });
                     break;
@@ -97,23 +97,23 @@ n.d(
                     s = (0, l.jsx)(m.TextIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.t1yj0N),
                     });
                     break;
                 case "text-nsfw":
-                    s = (0, l.jsx)(x.TextWarningIcon, {
+                    s = (0, l.jsx)(h.TextWarningIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.vvASTb),
                     });
                     break;
                 case "text-spoiler":
-                    s = (0, l.jsx)(h.TextSpoilerIcon, {
+                    s = (0, l.jsx)(x.TextSpoilerIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t["8QsJXA"]),
                     });
                     break;
@@ -121,7 +121,7 @@ n.d(
                     s = (0, l.jsx)(p.AnnouncementsIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.GtDRi2),
                     });
                     break;
@@ -129,31 +129,31 @@ n.d(
                     s = (0, l.jsx)(j.AnnouncementsWarningIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.eRc6o9),
                     });
                     break;
                 case "announcement-spoiler":
-                    s = (0, l.jsx)(g.AnnouncementsSpoilerIcon, {
+                    s = (0, l.jsx)(f.AnnouncementsSpoilerIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t["7F1TCC"]),
                     });
                     break;
                 case "forum":
-                    s = (0, l.jsx)(v.ForumIcon, {
+                    s = (0, l.jsx)(g.ForumIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.GbryDd),
                     });
                     break;
                 case "forum-nsfw":
-                    s = (0, l.jsx)(f.ForumWarningIcon, {
+                    s = (0, l.jsx)(v.ForumWarningIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.ibmpPi),
                     });
                     break;
@@ -161,7 +161,7 @@ n.d(
                     s = (0, l.jsx)(N.ForumSpoilerIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.TDGaxd),
                     });
                     break;
@@ -169,7 +169,7 @@ n.d(
                     s = (0, l.jsx)(I.ChatIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.Y4REmB),
                     });
                     break;
@@ -178,7 +178,7 @@ n.d(
                     s = (0, l.jsx)(b.SignPostIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.VbpLyU),
                     });
                     break;
@@ -187,7 +187,7 @@ n.d(
                     s = (0, l.jsx)(E.ChannelListMagnifyingGlassIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.et6wav),
                     });
                     break;
@@ -195,7 +195,7 @@ n.d(
                     s = (0, l.jsx)(I.ChatIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.BAB0yK),
                     });
                     break;
@@ -203,7 +203,7 @@ n.d(
                     s = (0, l.jsx)(r.LockIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t["/YzI63"]),
                     });
                     break;
@@ -211,7 +211,7 @@ n.d(
                     s = (0, l.jsx)(A.ImageIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.seKITE),
                     });
                     break;
@@ -219,7 +219,7 @@ n.d(
                     s = (0, l.jsx)(C.ImageWarningIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t["pZ/fYa"]),
                     });
                     break;
@@ -227,7 +227,7 @@ n.d(
                     s = (0, l.jsx)(T.LinkIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.ghtnss),
                     });
                     break;
@@ -235,7 +235,7 @@ n.d(
                     s = (0, l.jsx)(y.AppsIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t["A+8d6M"]),
                     });
                     break;
@@ -243,7 +243,7 @@ n.d(
                     s = (0, l.jsx)(_.AppsWarningIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t.zAEV11),
                     });
                     break;
@@ -251,17 +251,17 @@ n.d(
                     s = (0, l.jsx)(S.AppsSpoilerIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
+                        className: G.Kk,
                         "aria-label": R.intl.string(R.t["HO/lY5"]),
                     });
             }
             return (0, l.jsxs)("span", {
                 className: a()("channelWithIcon", {
-                    [M.bV]: "text" === t || "text-nsfw" === t || "text-spoiler" === t,
+                    [G.bV]: "text" === t || "text-nsfw" === t || "text-spoiler" === t,
                 }),
                 children: [
                     (0, l.jsx)(O.A, { children: s }),
-                    null != n && "" !== n ? (0, l.jsx)("span", { className: M.UU, children: n }) : null,
+                    null != n && "" !== n ? (0, l.jsx)("span", { className: G.UU, children: n }) : null,
                 ],
             });
         },

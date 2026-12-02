@@ -16,8 +16,8 @@ var a = n(477900),
     N = n(607470),
     E = n(129230),
     x = n(676279),
-    A = n(406860),
-    R = n(377219),
+    R = n(406860),
+    A = n(377219),
     _ = n(652215),
     O = n(693591),
     v = n(505051);
@@ -32,8 +32,8 @@ n.d(
                     caption: i,
                     description: P,
                     descriptionCta: I,
-                    previewImage: C,
-                    videoUrl: M,
+                    previewImage: M,
+                    videoUrl: C,
                     shouldLoadVideo: T,
                     index: U,
                     customVideoStyle: j,
@@ -43,7 +43,7 @@ n.d(
                     badgeVariant: k = "gradient",
                     size: B,
                     backgroundVideoUrl: G,
-                    previewImageStyle: V = R.Tb.CONTAINED,
+                    previewImageStyle: V = A.Tb.CONTAINED,
                     actions: D,
                     mediaRef: Y,
                     boxArtContainerClassName: w,
@@ -52,11 +52,11 @@ n.d(
                 X = (0, x.TM)(),
                 F = s.useRef(null),
                 W = s.useRef(0),
-                { sectionRef: z, handleVisibilityChange: K } = (0, A.A)({ boxType: t }),
+                { sectionRef: z, handleVisibilityChange: K } = (0, R.A)({ boxType: t }),
                 q = (0, h.A)("(min-width: 1140px)"),
-                $ = V === R.Tb.OVERLAY && (B !== R.A0.LARGE || !q),
-                J = B === R.A0.LARGE && q && V === R.Tb.OVERLAY,
-                Z = null != G && q && B === R.A0.LARGE,
+                $ = V === A.Tb.OVERLAY && (B !== A.A0.LARGE || !q),
+                J = B === A.A0.LARGE && q && V === A.Tb.OVERLAY,
+                Z = null != G && q && B === A.A0.LARGE,
                 Q = s.useMemo(
                     () =>
                         (0, l.debounce)(() => {
@@ -79,7 +79,7 @@ n.d(
                 (null == F.current || y || ((W.current = F.current.currentTime), F.current.pause()),
                     y || Y?.current?.pause());
             }
-            let ea = B === R.A0.LARGE ? "heading-xxl/semibold" : "heading-xl/semibold";
+            let ea = B === A.A0.LARGE ? "heading-xxl/semibold" : "heading-xl/semibold";
             function es() {
                 let e = null != I && null != S,
                     t = null != D && D.length > 0;
@@ -128,7 +128,7 @@ n.d(
                                             className: v.badgeContainer,
                                             children: (0, a.jsx)(c.E, { type: { text: L }, variant: k }),
                                         }),
-                                null != i && B === R.A0.LARGE && ee,
+                                null != i && B === A.A0.LARGE && ee,
                                 (0, a.jsx)(b.D, {
                                     variant: ea,
                                     color: "text-strong",
@@ -151,24 +151,24 @@ n.d(
                 return (0, a.jsxs)("div", {
                     className: r()(v.boxArtContainer, v[`${B}`], w),
                     children: [
-                        null == M && (0, u.O)(C) && "string" != typeof C
-                            ? C
+                        null == C && (0, u.O)(M) && "string" != typeof M
+                            ? M
                             : (0, a.jsx)(
                                   N.A,
                                   {
                                       playsInline: !0,
                                       preload: T ? "auto" : "none",
                                       muted: !0,
-                                      poster: C,
+                                      poster: M,
                                       loop: !0,
                                       className: r()(J ? v.overlayImage : v.boxVideo, { [j]: null != j }),
                                       ref: F,
-                                      children: (0, a.jsx)("source", { src: M, type: X ? O.a.MP4 : O.a.WEBM }),
+                                      children: (0, a.jsx)("source", { src: C, type: X ? O.a.MP4 : O.a.WEBM }),
                                   },
-                                  M,
+                                  C,
                               ),
                         null != i &&
-                            B !== R.A0.LARGE &&
+                            B !== A.A0.LARGE &&
                             (0, a.jsxs)(a.Fragment, {
                                 children: [(0, a.jsx)("div", { className: v.captionGradient, "aria-hidden": !0 }), ee],
                             }),

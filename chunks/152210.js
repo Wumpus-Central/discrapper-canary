@@ -1,4 +1,4 @@
-n.d(t, { A: () => B });
+n.d(t, { A: () => F });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -14,57 +14,57 @@ var l = n(477900),
     p = n(579940),
     g = n(915089),
     x = n(462446),
-    E = n(750506),
-    S = n(513609),
+    S = n(750506),
+    E = n(513609),
     y = n(71393),
-    A = n(597184),
-    C = n(105330),
-    b = n(265431),
-    I = n(151596),
-    v = n(861382),
-    N = n(355622),
+    C = n(597184),
+    A = n(105330),
+    I = n(265431),
+    b = n(151596),
+    N = n(861382),
+    v = n(355622),
     T = n(339200),
     k = n(696451),
-    j = n(576705),
-    _ = n(351906),
+    _ = n(576705),
+    j = n(351906),
     R = n(287809),
-    O = n(31498),
-    w = n(116903),
-    M = n(741918),
-    L = n(267102),
-    P = n(652215),
+    w = n(31498),
+    O = n(116903),
+    L = n(741918),
+    P = n(267102),
+    M = n(652215),
     D = n(307731);
 let U = new Map([["thread", new Set(["name"])]]);
 var V = n(5867),
     W = n(940169);
-function B(e) {
+function F(e) {
     var t;
     let n,
-        { ref: r, ...B } = e,
-        { channel: F, type: G, editorHeight: K, onVisibilityChange: H, editorScrollerRef: z, barsHeight: q } = B,
-        $ = (0, g.GV)(),
-        Q = (0, o.bG)([y.A], () => y.A.getGuild(F.guild_id) ?? null, [F.guild_id]),
-        Z = i.useRef(null),
-        [X, Y, J] = (function (e, t, n) {
+        { ref: r, ...F } = e,
+        { channel: B, type: K, editorHeight: G, onVisibilityChange: H, editorScrollerRef: z, barsHeight: q } = F,
+        Z = (0, g.GV)(),
+        $ = (0, o.bG)([y.A], () => y.A.getGuild(B.guild_id) ?? null, [B.guild_id]),
+        Q = i.useRef(null),
+        [Y, X, J] = (function (e, t, n) {
             let { channel: l, type: r } = e,
-                [s, a] = i.useState(() => (0, O.Ur)()),
-                u = (0, b.A)(),
+                [s, a] = i.useState(() => (0, w.Ur)()),
+                u = (0, I.A)(),
                 c = (0, o.bG)([k.Ay, R.default], () => {
                     let e = R.default.getCurrentUser();
                     return (null != l.guild_id && null != e ? k.Ay.getMember(l.guild_id, e.id)?.isPending : null) ?? !1;
                 }),
                 { canMentionEveryone: d, hidePersonalInformation: h } = (0, o.cf)(
-                    [j.A, _.A],
+                    [_.A, j.A],
                     () => ({
                         canMentionEveryone:
-                            l.isPrivate() || c || r === N.oU.RULES_INPUT || j.A.can(P.xBc.MENTION_EVERYONE, l),
-                        hidePersonalInformation: _.A.hidePersonalInformation,
+                            l.isPrivate() || c || r === v.oU.RULES_INPUT || _.A.can(M.xBc.MENTION_EVERYONE, l),
+                        hidePersonalInformation: j.A.hidePersonalInformation,
                     }),
                     [l, r, c],
                 ),
-                { activeCommand: m, activeCommandOption: f } = (0, o.cf)([v.A], () => ({
-                    activeCommand: v.A.getActiveCommand(l.id),
-                    activeCommandOption: v.A.getActiveOption(l.id),
+                { activeCommand: m, activeCommandOption: f } = (0, o.cf)([N.A], () => ({
+                    activeCommand: N.A.getActiveCommand(l.id),
+                    activeCommandOption: N.A.getActiveOption(l.id),
                 })),
                 p = i.useMemo(
                     () =>
@@ -75,13 +75,13 @@ function B(e) {
                 ),
                 g = (function (e) {
                     let { navId: t, scrollerRef: n, state: l, onFocus: r } = e,
-                        { renderWindow: s } = i.useContext(L.Ay);
+                        { renderWindow: s } = i.useContext(P.Ay);
                     function a(e, t, i) {
                         if ((n.current?.scrollToTop(), e && null != l.query)) {
                             let e = l.query.typeInfo.focusMode,
                                 n =
-                                    e !== A.e.MANUAL &&
-                                    (e !== A.e.AUTO_WHEN_FILTERED || 0 !== l.query.queryText.length);
+                                    e !== C.e.MANUAL &&
+                                    (e !== C.e.AUTO_WHEN_FILTERED || 0 !== l.query.queryText.length);
                             l.isVisible && (!0 !== t || !1 !== n) && !0 !== i
                                 ? (u.setFocus("0"), r?.(0))
                                 : (u.setFocus(null), r?.(null));
@@ -93,10 +93,10 @@ function B(e) {
                             (u.setFocus(e.toString()), r?.(e));
                         }
                     }
-                    let u = (0, w.Ay)({
+                    let u = (0, O.Ay)({
                             id: t,
                             isEnabled: l.isVisible,
-                            orientation: M.Gl.VERTICAL,
+                            orientation: L.Gl.VERTICAL,
                             useVirtualFocus: !0,
                             setFocus: function (e, t) {
                                 let l = s.document.querySelector(e);
@@ -117,23 +117,23 @@ function B(e) {
                         }, [l.query?.type, l.query?.queryText, l.query?.isLoading, l.isVisible, l.isInitialAfterError]),
                         u
                     );
-                })({ navId: "channel-autocomplete", scrollerRef: n, state: s, onFocus: (e) => C.setSelectedIndex(e) }),
+                })({ navId: "channel-autocomplete", scrollerRef: n, state: s, onFocus: (e) => A.setSelectedIndex(e) }),
                 x = e.editorRef.current?.getCurrentWord(),
-                E = e.editorRef.current?.getSlateEditor(),
-                S = null;
-            null != E && (S = T.VW.getSelectedParentOfType(E, O.mk)?.[0] ?? null);
+                S = e.editorRef.current?.getSlateEditor(),
+                E = null;
+            null != S && (E = T.VW.getSelectedParentOfType(S, w.mk)?.[0] ?? null);
             let y = {
                     ...e,
                     navigator: g,
                     activeCommand: m,
                     activeCommandOption: f,
-                    activeInlineAutocompleteInput: S,
+                    activeInlineAutocompleteInput: E,
                     canMentionUsers: r.users?.allowMentioning ?? !1,
                     canMentionEveryone: d,
                     hidePersonalInformation: h,
-                    hideMentionDescription: r === N.oU.RULES_INPUT,
+                    hideMentionDescription: r === v.oU.RULES_INPUT,
                     emojiIntention:
-                        r === N.oU.RULES_INPUT
+                        r === v.oU.RULES_INPUT
                             ? D.EmojiIntention.COMMUNITY_CONTENT
                             : p
                               ? D.EmojiIntention.NO_CUSTOM_EMOJI
@@ -142,70 +142,70 @@ function B(e) {
                     currentWordIsAtStart: x?.isAtStart === !0,
                     optionText:
                         null != f
-                            ? (0, I.AA)({ [f.name]: e.editorRef.current?.getCurrentCommandOptionValue() ?? [] }, f.name)
+                            ? (0, b.AA)({ [f.name]: e.editorRef.current?.getCurrentCommandOptionValue() ?? [] }, f.name)
                             : "",
                 },
-                [C] = i.useState(() => new O.Ay(y));
+                [A] = i.useState(() => new w.Ay(y));
             return (
                 i.useEffect(() => {
-                    C.updateProps(y);
+                    A.updateProps(y);
                 }),
-                i.useImperativeHandle(t, () => C, [C]),
-                i.useEffect(() => () => C.unmount(), [C]),
+                i.useImperativeHandle(t, () => A, [A]),
+                i.useEffect(() => () => A.unmount(), [A]),
                 i.useEffect(() => {
                     function e(e) {
                         return a(e);
                     }
                     return (
-                        C.on("change", e),
-                        C.on("update", u),
+                        A.on("change", e),
+                        A.on("update", u),
                         () => {
-                            (C.off("change", e), C.off("update", u));
+                            (A.off("change", e), A.off("update", u));
                         }
                     );
-                }, [u, C]),
+                }, [u, A]),
                 i.useEffect(() => {
                     let e = s.query?.typeInfo.stores;
                     if (null != e) {
                         function t() {
-                            return C.queryResults();
+                            return A.queryResults();
                         }
                         for (let n of e) n.addChangeListener(t);
                         return () => {
                             for (let n of e) n.removeChangeListener(t);
                         };
                     }
-                }, [C, s.query?.typeInfo]),
-                [s, C, g]
+                }, [A, s.query?.typeInfo]),
+                [s, A, g]
             );
-        })({ ...B, guild: Q }, r, Z),
-        ee = G.autocomplete?.forceChatLayer ? S.Ay : E.Ay,
+        })({ ...F, guild: $ }, r, Q),
+        ee = K.autocomplete?.forceChatLayer ? E.Ay : S.Ay,
         et = i.useMemo(() => {
-            if (!X.isVisible || X.query?.type !== A.DB.MENTIONS) return null;
-            let e = X.query.results.users;
+            if (!Y.isVisible || Y.query?.type !== C.DB.MENTIONS) return null;
+            let e = Y.query.results.users;
             return (
                 e?.map((e) => {
                     let { user: t } = e;
                     return t.id;
                 }) ?? []
             );
-        }, [X.isVisible, X.query]);
-    ((t = F.guild_id),
+        }, [Y.isVisible, Y.query]);
+    ((t = B.guild_id),
         (n = (0, x.A)(t)),
         i.useEffect(() => {
             null == et ? n.cancel() : n(et);
         }, [et, n]));
-    let en = (0, f.aI)(X.selectedIndex);
-    (0, p.gf)($, X.isVisible, en);
-    let el = (0, C.l)({ editorHeight: K, type: G, state: X }),
+    let en = (0, f.aI)(Y.selectedIndex);
+    (0, p.gf)(Z, Y.isVisible, en);
+    let el = (0, A.l)({ editorHeight: G, type: K, state: Y }),
         ei = (0, o.bG)(
             [h.Ay],
             () => {
-                let e = h.Ay.getSelfEmbeddedActivityForChannel(F.id),
+                let e = h.Ay.getSelfEmbeddedActivityForChannel(B.id),
                     t = h.Ay.getActivityPanelMode();
-                return (0, d.AX)(F) && null != e && (0, m.H)(e.location) === F.id && t === V.Gd.PANEL;
+                return (0, d.AX)(B) && null != e && (0, m.H)(e.location) === B.id && t === V.Gd.PANEL;
             },
-            [F],
+            [B],
         ),
         er = i.useMemo(
             () =>
@@ -216,31 +216,31 @@ function B(e) {
         );
     if (
         (i.useEffect(() => {
-            H(X.isVisible);
-        }, [H, X.isVisible]),
-        !X.isVisible || null == X.query || void 0 === el)
+            H(Y.isVisible);
+        }, [H, Y.isVisible]),
+        !Y.isVisible || null == Y.query || void 0 === el)
     )
         return null;
     let es =
-        X.query.typeInfo.renderResults({
-            results: X.query.results,
-            selectedIndex: X.selectedIndex,
-            channel: F,
-            guild: Q,
-            query: X.query.queryText,
-            options: X.query.options,
-            onHover: (e) => Y.onResultHover(e),
-            onClick: (e) => Y.onResultClick(e),
+        Y.query.typeInfo.renderResults({
+            results: Y.query.results,
+            selectedIndex: Y.selectedIndex,
+            channel: B,
+            guild: $,
+            query: Y.query.queryText,
+            options: Y.query.options,
+            onHover: (e) => X.onResultHover(e),
+            onClick: (e) => X.onResultClick(e),
         }) ?? null;
     if (null == es) return null;
-    let ea = { [W.pK]: null == el, [W.YB]: null != el, [W.sQ]: null == el && "bottom" === B.position, [W.mO]: ei },
+    let ea = { [W.pK]: null == el, [W.YB]: null != el, [W.sQ]: null == el && "bottom" === F.position, [W.mO]: ei },
         eo = 490;
-    null != el && (eo = G.autocomplete?.small ? 200 : X.query?.type === A.DB.EMOJIS_AND_STICKERS ? 490 : 245);
-    let eu = Math.max(K, z?.current?.clientHeight ?? 0),
+    null != el && (eo = K.autocomplete?.small ? 200 : Y.query?.type === C.DB.EMOJIS_AND_STICKERS ? 490 : 245);
+    let eu = Math.max(G, z?.current?.clientHeight ?? 0),
         ec = Math.min(0.5 * window.innerHeight, eu);
     eo = Math.min(window.innerHeight - 120 - ec - (q ?? 0), eo);
     let ed = (0, l.jsx)(f.Ay, {
-        id: $,
+        id: Z,
         className: s()(W.nx, ea),
         innerClassName: W.Fv,
         onMouseDown: (e) => e.preventDefault(),
@@ -250,9 +250,9 @@ function B(e) {
                 children: (e) => {
                     let { ref: t, ...n } = e;
                     return (0, l.jsx)(u.Ch, {
-                        id: $,
+                        id: Z,
                         ref: (e) => {
-                            ((t.current = e?.getScrollerNode() ?? null), (Z.current = e));
+                            ((t.current = e?.getScrollerNode() ?? null), (Q.current = e));
                         },
                         orientation: "vertical",
                         overflow: "auto",
@@ -260,7 +260,7 @@ function B(e) {
                         className: W.XG,
                         style: { maxHeight: eo },
                         role: "listbox",
-                        "aria-labelledby": (0, f.Sz)($),
+                        "aria-labelledby": (0, f.Sz)(Z),
                         children: es,
                     });
                 },
@@ -270,10 +270,10 @@ function B(e) {
     return null != el
         ? (0, l.jsx)(ee, {
               children: (0, l.jsx)(c.Q, {
-                  targetRef: B.targetRef,
+                  targetRef: F.targetRef,
                   overrideTargetRect: el,
                   positionKey: er,
-                  position: B.position ?? "top",
+                  position: F.position ?? "top",
                   align: "left",
                   spacing: 8,
                   autoInvert: !0,

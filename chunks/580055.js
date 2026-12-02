@@ -2,14 +2,14 @@ var i = n(661191),
     s = n(627167),
     l = n(307731);
 let r = new Intl.Collator(void 0, { sensitivity: "base" });
-function a(e) {
+function o(e) {
     return e.id ?? e.uniqueName ?? e.name;
 }
-function o(e, t) {
-    return t[a(e)]?.totalUses ?? 0;
+function a(e, t) {
+    return t[o(e)]?.totalUses ?? 0;
 }
 function c(e, t) {
-    let n = t[a(e)]?.recentUses;
+    let n = t[o(e)]?.recentUses;
     return null != n && n.length > 0 ? Math.max(...n) : 0;
 }
 n.d(
@@ -23,7 +23,7 @@ n.d(
                 case s.N.NEWEST:
                     return [...e].sort((e, t) => i.default.compare(t.id, e.id));
                 case s.N.FREQUENT:
-                    return [...e].sort((e, t) => o(t, n) - o(e, n));
+                    return [...e].sort((e, t) => a(t, n) - a(e, n));
                 case s.N.RECENT:
                     return [...e].sort((e, t) => c(t, n) - c(e, n));
                 case s.N.ALPHABETICAL:

@@ -23,8 +23,8 @@ let i = n(r(806531)),
     w = n(r(629929)),
     _ = n(r(296097)),
     E = n(r(693242)),
-    x = n(r(483548)),
-    C = n(r(913912)),
+    C = n(r(483548)),
+    x = n(r(913912)),
     T = n(r(19903)),
     S = n(r(637755));
 t.default = class {
@@ -60,9 +60,9 @@ t.default = class {
         );
         return (
             r.parsers.unshift(new l.default(e)),
-            r.refiners.unshift(new x.default()),
-            r.refiners.unshift(new E.default()),
             r.refiners.unshift(new C.default()),
+            r.refiners.unshift(new E.default()),
+            r.refiners.unshift(new x.default()),
             r.refiners.push(new h.default()),
             r.refiners.push(new T.default()),
             r.refiners.push(new p.default()),

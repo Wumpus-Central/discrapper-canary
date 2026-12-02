@@ -17,15 +17,15 @@ var a = n(477900),
     N = n(534514),
     E = n(736653),
     x = n(139286),
-    A = n(914410),
-    R = n(287809),
+    R = n(914410),
+    A = n(287809),
     _ = n(129230),
     O = n(872725),
     v = n(721157),
     P = n(555393),
     I = n(51965),
-    C = n(140735),
-    M = n(496431),
+    M = n(140735),
+    C = n(496431),
     T = n(30838),
     U = n(792996),
     j = n(191740);
@@ -67,7 +67,7 @@ function k(e) {
 }
 function B(e) {
     let { endsAt: t } = e,
-        { days: n, hours: s, minutes: i } = (0, M.A)(t, 6e4);
+        { days: n, hours: s, minutes: i } = (0, C.A)(t, 6e4);
     return (0, a.jsxs)("div", {
         role: "timer",
         children: [
@@ -83,7 +83,7 @@ function B(e) {
                     (0, a.jsx)(k, { label: U.intl.string(T.default.dXR9qI) }),
                 ],
             }),
-            (0, a.jsx)(C.A, { children: U.intl.format(U.t.j6IyVe, { days: n, hours: s, minutes: i }) }),
+            (0, a.jsx)(M.A, { children: U.intl.format(U.t.j6IyVe, { days: n, hours: s, minutes: i }) }),
         ],
     });
 }
@@ -96,8 +96,8 @@ function w(e) {
             id: t,
             title: n,
             description: i,
-            descriptionNote: C,
-            caption: M,
+            descriptionNote: M,
+            caption: C,
             pillText: T,
             primaryAsset: j,
             primaryAssetClassName: y,
@@ -128,7 +128,7 @@ function w(e) {
             listItemProps: eo,
         } = e,
         eu = (0, E.DP)(),
-        em = (0, c.bG)([R.default], () => R.default.getCurrentUser()),
+        em = (0, c.bG)([A.default], () => A.default.getCurrentUser()),
         eb = em?.isFractionalPremiumWithNoStandardSub() ?? !1,
         ef = (0, P.N)(),
         ep = { name: t };
@@ -158,11 +158,11 @@ function w(e) {
     s.useEffect(() => {
         !Z || ex.current || W || eN || !eE || ((ex.current = !0), eg());
     }, [Z, eE, W, eg, eN]);
-    let eA = !(0, l.isEmpty)(S),
-        eR = eA && (0, m.q)(eu),
+    let eR = !(0, l.isEmpty)(S),
+        eA = eR && (0, m.q)(eu),
         e_ = (0, b.r)(f.A.colors.BACKGROUND_BASE_LOW).hex(),
         eO = eN || !(0, l.isEmpty)(X),
-        ev = F ?? (!eA && (0, m.q)(eu) ? "primary" : "overlay-primary"),
+        ev = F ?? (!eR && (0, m.q)(eu) ? "primary" : "overlay-primary"),
         eP = (0, l.isEmpty)(X)
             ? null
             : {
@@ -181,9 +181,9 @@ function w(e) {
             defaultTextOverride: U.intl.string(U.t.sEAnVH),
             tabIndex: eo?.tabIndex,
         }),
-        eC = null == eP ? null : $ ? (0, a.jsx)(I.A, { ...eP }) : (0, a.jsx)(o.$, { ...eP });
+        eM = null == eP ? null : $ ? (0, a.jsx)(I.A, { ...eP }) : (0, a.jsx)(o.$, { ...eP });
     return (0, a.jsx)(u.N, {
-        theme: eR ? D.NJ8.DARK : void 0,
+        theme: eA ? D.NJ8.DARK : void 0,
         children: (e) =>
             (0, a.jsxs)(O.A, {
                 id: t,
@@ -196,7 +196,7 @@ function w(e) {
                 hueRotate: 25,
                 glowAmount: (0, m.M)(eu) ? 2 : 8,
                 blurAmount: 10,
-                className: r()(Y.Ui, es, { [Y.Tn]: eA }),
+                className: r()(Y.Ui, es, { [Y.Tn]: eR }),
                 cardClassName: r()(Y.Nr, e, ea, { [Y.j8]: ee, [Y._7]: et === V.L.EXPIRED }),
                 cardStyle: {
                     backgroundImage: null != S ? `url(${S})` : void 0,
@@ -258,17 +258,17 @@ function w(e) {
                                                 }),
                                             ],
                                         }),
-                                    !(0, l.isEmpty)(M) &&
+                                    !(0, l.isEmpty)(C) &&
                                         (0, a.jsx)("div", {
                                             className: Y.OU,
                                             children:
-                                                "string" == typeof M
+                                                "string" == typeof C
                                                     ? (0, a.jsx)(h.E, {
                                                           variant: "body-sm/normal",
                                                           color: "text-muted",
-                                                          children: M,
+                                                          children: C,
                                                       })
-                                                    : M,
+                                                    : C,
                                         }),
                                     (0, a.jsx)(N.D, {
                                         variant: ee ? "display-md" : "heading-lg/semibold",
@@ -282,15 +282,15 @@ function w(e) {
                                             className: Y.h_,
                                             children: [
                                                 i,
-                                                !(0, l.isEmpty)(C) &&
-                                                    (0, a.jsx)("div", { className: Y.Ph, children: C }),
+                                                !(0, l.isEmpty)(M) &&
+                                                    (0, a.jsx)("div", { className: Y.Ph, children: M }),
                                             ],
                                         }),
                                     null != L &&
                                         (0, a.jsx)("div", {
                                             className: Y.oU,
-                                            children: (0, a.jsx)(A.Ay, {
-                                                variant: A.qP.BLUE,
+                                            children: (0, a.jsx)(R.Ay, {
+                                                variant: R.qP.BLUE,
                                                 progress: (0, l.clamp)(L, 0, 1),
                                                 maximum: 1,
                                                 glowing: Q,
@@ -303,7 +303,7 @@ function w(e) {
                                     eO && (0, a.jsx)("div", { className: Y.Cj }),
                                 ],
                             }),
-                            eO && (0, a.jsx)("div", { className: Y.yk, children: eN ? eI : eC }),
+                            eO && (0, a.jsx)("div", { className: Y.yk, children: eN ? eI : eM }),
                         ],
                     }),
                 ],

@@ -25,9 +25,9 @@ r.d(
                     inputRef: w,
                     orientation: _ = t.orientation,
                     name: E,
-                    form: x,
+                    form: C,
                 } = e,
-                C = e.isDisabled || t.isDisabled,
+                x = e.isDisabled || t.isDisabled,
                 T = "vertical" === _,
                 { direction: S } = (0, f.Y)(),
                 { addGlobalListener: P, removeGlobalListener: M } = (0, u.A)(),
@@ -99,7 +99,7 @@ r.d(
                         t.setThumbDragging(r, !1);
                     },
                 });
-            t.setThumbEditable(r, !C);
+            t.setThumbEditable(r, !x);
             let { focusableProps: $ } = (0, s.Wc)(
                     (0, o.v)(e, { onFocus: () => t.setFocusedThumb(r), onBlur: () => t.setFocusedThumb(void 0) }),
                     w,
@@ -123,7 +123,7 @@ r.d(
                 },
                 H = t.getThumbPercent(r);
             (T || "rtl" === S) && (H = 1 - H);
-            let z = C
+            let z = x
                 ? {}
                 : (0, o.v)(j, B, {
                       onMouseDown: (e) => {
@@ -143,14 +143,14 @@ r.d(
                 {
                     inputProps: (0, o.v)($, R, {
                         type: "range",
-                        tabIndex: C ? void 0 : 0,
+                        tabIndex: x ? void 0 : 0,
                         min: t.getThumbMinValue(r),
                         max: t.getThumbMaxValue(r),
                         step: t.step,
                         value: O,
                         name: E,
-                        form: x,
-                        disabled: C,
+                        form: C,
+                        disabled: x,
                         "aria-orientation": _,
                         "aria-valuetext": t.getThumbValueLabel(r),
                         "aria-required": g || void 0,
@@ -173,7 +173,7 @@ r.d(
                     },
                     labelProps: A,
                     isDragging: t.isThumbDragging(r),
-                    isDisabled: C,
+                    isDisabled: x,
                     isFocused: D,
                 }
             );

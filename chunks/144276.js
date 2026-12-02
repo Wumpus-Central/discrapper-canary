@@ -24,8 +24,8 @@ r.d(
                     validationBehavior: w = "aria",
                     "aria-label": _,
                     "aria-labelledby": E,
-                    "aria-describedby": x,
-                    onPressStart: C,
+                    "aria-describedby": C,
+                    onPressStart: x,
                     onPressEnd: T,
                     onPressChange: S,
                     onPress: P,
@@ -36,7 +36,7 @@ r.d(
                 { isInvalid: R, validationErrors: O, validationDetails: I } = A.displayValidation;
             (0, l.X)(e, A, r);
             let { pressProps: D, isPressed: N } = (0, u.d)({
-                    onPressStart: C,
+                    onPressStart: x,
                     onPressEnd: T,
                     onPressChange: S,
                     onPress: P,
@@ -49,7 +49,7 @@ r.d(
                     onPressStart(e) {
                         "keyboard" === e.pointerType || "virtual" === e.pointerType
                             ? e.continuePropagation()
-                            : (C?.(e), S?.(!0), F(!0));
+                            : (x?.(e), S?.(!0), F(!0));
                     },
                     onPressEnd(e) {
                         "keyboard" === e.pointerType || "virtual" === e.pointerType
@@ -86,7 +86,7 @@ r.d(
                     "aria-errormessage": e["aria-errormessage"],
                     "aria-controls": e["aria-controls"],
                     "aria-readonly": h || void 0,
-                    "aria-describedby": [W.id, V.id, x].filter(Boolean).join(" ") || void 0,
+                    "aria-describedby": [W.id, V.id, C].filter(Boolean).join(" ") || void 0,
                     onChange: (e) => {
                         (e.stopPropagation(), t.setSelected((0, i.wt)(e).checked));
                     },

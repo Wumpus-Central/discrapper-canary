@@ -3,8 +3,8 @@ var i = n(477900),
     s = n(582128),
     l = n(503698),
     r = n.n(l),
-    a = n(935462),
-    o = n(462824),
+    o = n(935462),
+    a = n(462824),
     c = n(315629),
     u = n(305866),
     d = n(566345),
@@ -66,7 +66,7 @@ function D(e) {
     let z = F || K ? "nitro-pink" : "green";
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, i.jsx)(o.p, { onClick: k, isVisible: !0 }),
+            (0, i.jsx)(a.p, { onClick: k, isVisible: !0 }),
             (0, i.jsx)(c.h, {
                 color: z,
                 className: P.kL,
@@ -77,7 +77,7 @@ function D(e) {
                         (0, i.jsxs)("div", {
                             className: P.Qs,
                             children: [
-                                (0, i.jsx)(a.s_, { "data-migration-pending": !0, onClick: k, className: P.b }),
+                                (0, i.jsx)(o.s_, { "data-migration-pending": !0, onClick: k, className: P.b }),
                                 (0, i.jsxs)("div", {
                                     className: P.hQ,
                                     children: [

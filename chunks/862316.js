@@ -32,8 +32,8 @@ var C = t(632760),
     N = t(441136),
     b = t(71393),
     S = t(957565),
-    _ = t(143145),
-    M = t(392605),
+    M = t(143145),
+    _ = t(392605),
     T = t(678473),
     w = t(192308),
     L = t(588975),
@@ -122,7 +122,7 @@ let ed = {
     highlight: { react: (e, n, t) => (0, l.jsx)("span", { className: "highlight", children: e.content }, t.key) },
     paragraph: { react: (e, n, t) => (0, l.jsx)("p", { children: n(e.content, t) }, t.key) },
     inlineCode: {
-        react: (e, n, t) => (0, l.jsx)("code", { className: "inline", children: (0, _.tj)(e, n, t) }, t.key),
+        react: (e, n, t) => (0, l.jsx)("code", { className: "inline", children: (0, M.tj)(e, n, t) }, t.key),
     },
     codeBlock: {
         react: (e, n, t) =>
@@ -179,13 +179,13 @@ let ed = {
     },
     staticRouteLink: {
         react: (e, n, t) =>
-            (0, _.dq)(e.id)
+            (0, M.dq)(e.id)
                 ? (0, l.jsxs)(
                       j.A,
                       {
                           role: "link",
                           onClick: function () {
-                              (0, M.i)(e.guildId, e.id, e.itemId);
+                              (0, _.i)(e.guildId, e.id, e.itemId);
                           },
                           className: "channelMention",
                           iconType: e.id,
@@ -229,10 +229,10 @@ let ed = {
     guild: {
         react: (e, n, t) => {
             let a = b.A.getGuild(e.guildId);
-            return (0, l.jsx)(g.A, { guild: a, children: (0, _.tj)(e, n, t) }, t.key);
+            return (0, l.jsx)(g.A, { guild: a, children: (0, M.tj)(e, n, t) }, t.key);
         },
     },
-    channel: { react: (e, n, t) => (0, l.jsx)(x.A, { iconType: e.iconType, children: (0, _.tj)(e, n, t) }, t.key) },
+    channel: { react: (e, n, t) => (0, l.jsx)(x.A, { iconType: e.iconType, children: (0, M.tj)(e, n, t) }, t.key) },
     message: { react: (e, n, t) => (0, l.jsx)(k, {}, t.key) },
     subtext: {
         react: (e, n, t) => {
@@ -390,7 +390,7 @@ function em(e) {
                                 className: r()(H.Kk, G.K),
                                 color: "currentColor",
                             }),
-                            (0, _.tj)(n, a, i),
+                            (0, M.tj)(n, a, i),
                         ],
                     },
                     i.key,

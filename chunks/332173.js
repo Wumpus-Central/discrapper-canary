@@ -17,46 +17,46 @@ n.d(
                     children: n,
                     className: a,
                     color: m,
-                    roleColors: x,
-                    iconType: h,
+                    roleColors: h,
+                    iconType: x,
                     onMouseEnter: p,
                     onMouseLeave: j,
-                    ...g
+                    ...f
                 } = e,
-                [v, f] = s.useState(!1),
+                [g, v] = s.useState(!1),
                 { gradientStyle: N, gradientClassname: I } = (0, o.v5)({
-                    colorStrings: x ?? null,
+                    colorStrings: h ?? null,
                     roleStyle: "username",
-                    animateGradient: v,
+                    animateGradient: g,
                 }),
                 b = s.useCallback(
                     (e) => {
-                        (f(!0), p?.(e));
+                        (v(!0), p?.(e));
                     },
-                    [f, p],
+                    [v, p],
                 ),
                 E = s.useCallback(
                     (e) => {
-                        (f(!1), j?.(e));
+                        (v(!1), j?.(e));
                     },
-                    [f, j],
+                    [v, j],
                 ),
                 A = {};
             return (
-                null != m && (A = { color: (0, r.Hl)(m), backgroundColor: v ? (0, r.gq)(m, 0.3) : (0, r.gq)(m, 0.1) }),
+                null != m && (A = { color: (0, r.Hl)(m), backgroundColor: g ? (0, r.gq)(m, 0.3) : (0, r.gq)(m, 0.1) }),
                 (0, l.jsx)(u.D, {
-                    ...g,
+                    ...f,
                     innerRef: t,
                     tag: "span",
-                    className: i()(a, { [d.i]: !0, interactive: g.onClick }),
+                    className: i()(a, { [d.i]: !0, interactive: f.onClick }),
                     onMouseEnter: b,
                     onMouseLeave: E,
                     style: A,
-                    tabIndex: null != g.onClick ? 0 : -1,
+                    tabIndex: null != f.onClick ? 0 : -1,
                     children:
-                        null != h
-                            ? (0, l.jsx)(c.A, { iconType: h, children: n })
-                            : null != x
+                        null != x
+                            ? (0, l.jsx)(c.A, { iconType: x, children: n })
+                            : null != h
                               ? (0, l.jsx)("span", { style: { ...N }, className: I, children: n })
                               : n,
                 })

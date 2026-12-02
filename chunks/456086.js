@@ -1,4 +1,4 @@
-n.d(t, { Gq: () => K, WE: () => J, qn: () => F, Ay: () => $ });
+n.d(t, { Gq: () => K, WE: () => J, qn: () => F, Ay: () => q });
 var l,
     s = n(477900),
     a = n(582128),
@@ -9,13 +9,13 @@ var l,
     c = n(834730),
     d = n(893007),
     m = n(805251),
-    x = n(403581),
-    h = n(7807),
+    h = n(403581),
+    x = n(7807),
     p = n(265872),
     j = n(866665),
-    g = n(983851),
-    v = n(885574),
-    f = n(967198),
+    f = n(983851),
+    g = n(885574),
+    v = n(967198),
     N = n(287809),
     I = n(824744),
     b = n(448645),
@@ -28,13 +28,13 @@ var l,
     S = n(767143),
     O = n(188645),
     R = n(796774),
-    M = n(807348),
-    G = n(71393),
-    k = n(725807);
+    G = n(807348),
+    M = n(71393),
+    D = n(725807);
 n(801541);
-var P = n(889137);
+var k = n(889137);
 n(980504);
-var D = n(792996),
+var P = n(792996),
     w =
         (((l = {})[(l.JOIN_GUILD = 0)] = "JOIN_GUILD"),
         (l[(l.GET_NITRO = 1)] = "GET_NITRO"),
@@ -43,7 +43,7 @@ var D = n(792996),
     L = n(682901),
     U = n(652215),
     B = n(653131);
-function z(e) {
+function V(e) {
     let { discoverableGuildId: t, closePopout: n, buttonType: l } = e,
         i = a.useCallback(async () => {
             if ((n(), null != t))
@@ -52,7 +52,7 @@ function z(e) {
                 } catch {}
         }, [n, t]);
     return l === w.GET_NITRO
-        ? (0, s.jsx)(k.A, {
+        ? (0, s.jsx)(D.A, {
               fullWidth: !0,
               showGradient: !0,
               premiumModalAnalyticsLocation: { section: U.JJy.PREMIUM_SOUNDMOJI_GUILD_INFO_POPOUT },
@@ -60,73 +60,73 @@ function z(e) {
               size: C.$n.Sizes.SMALL,
               color: C.$n.Colors.CUSTOM,
               onClick: n,
-              textOptions: { textOverride: D.intl.string(D.t.pj0XBN) },
+              textOptions: { textOverride: P.intl.string(P.t.pj0XBN) },
           })
         : l === w.JOIN_GUILD
           ? (0, s.jsx)(T.$, {
                 variant: "primary",
                 size: "sm",
-                text: D.intl.string(D.t.riu2R5),
+                text: P.intl.string(P.t.riu2R5),
                 fullWidth: !0,
                 onClick: i,
             })
           : null;
 }
-function V(e) {
+function z(e) {
     let t,
         n,
         l,
         i,
-        { sound: r, channel: u, closePopout: d, refreshPosition: x, renderSoundButton: h } = e,
+        { sound: r, channel: u, closePopout: d, refreshPosition: h, renderSoundButton: x } = e,
         p = "0" === r.guildId,
-        j = (0, o.bG)([G.A], () => G.A.getGuild(r.guildId)),
-        g = !p && null != j,
-        [v, f] = a.useState(),
+        j = (0, o.bG)([M.A], () => M.A.getGuild(r.guildId)),
+        f = !p && null != j,
+        [g, v] = a.useState(),
         I = (0, E.t)({ location: "SoundmojiGuildInfo" }),
-        A = p || g || null != v || !I,
+        A = p || f || null != g || !I,
         [C, T] = a.useState(!A);
     a.useEffect(() => {
         A ||
             (T(!0),
             (0, R.nh)(r.soundId, r.guildId)
                 .then((e) => {
-                    f(e);
+                    v(e);
                 })
                 .finally(() => {
-                    (T(!1), x());
+                    (T(!1), h());
                 }));
-    }, [x, A, r.guildId, r.soundId]);
-    let { buttonType: y, description: k } =
+    }, [h, A, r.guildId, r.soundId]);
+    let { buttonType: y, description: D } =
             ((t = "0" === r.guildId),
             (n = (0, o.bG)([N.default], () => b.Ay.canUseSoundboardEverywhere(N.default.getCurrentUser()))),
             (l = (0, E.t)({ location: "useSoundmojiGuildInfoData" })),
             (i = r.guildId !== u?.guild_id),
             {
-                buttonType: a.useMemo(() => (t || !l ? 2 : n ? (g || null == v ? 2 : 0) : 1), [t, n, l, g, v]),
+                buttonType: a.useMemo(() => (t || !l ? 2 : n ? (f || null == g ? 2 : 0) : 1), [t, n, l, f, g]),
                 description: a.useMemo(() => {
-                    let e = null != v;
-                    return (0, P.YW)({
+                    let e = null != g;
+                    return (0, k.YW)({
                         hasSoundmojiPermissions: n,
-                        isInGuild: g,
+                        isInGuild: f,
                         isGuildDiscoverable: e,
                         isSoundFromDifferentGuild: i,
                         canSendSoundmojis: l,
                         isDefaultSound: t,
                     })
-                        .with({ canSendSoundmojis: !1 }, () => D.intl.string(D.t.x2kyyJ))
-                        .with({ isDefaultSound: !0 }, () => D.intl.string(D.t.AabHep))
-                        .with({ isInGuild: !1, isGuildDiscoverable: !1 }, () => D.intl.string(D.t.MRYt06))
+                        .with({ canSendSoundmojis: !1 }, () => P.intl.string(P.t.x2kyyJ))
+                        .with({ isDefaultSound: !0 }, () => P.intl.string(P.t.AabHep))
+                        .with({ isInGuild: !1, isGuildDiscoverable: !1 }, () => P.intl.string(P.t.MRYt06))
                         .with({ hasSoundmojiPermissions: !0, isInGuild: !0, isSoundFromDifferentGuild: !1 }, () =>
-                            D.intl.string(D.t.p17MQJ),
+                            P.intl.string(P.t.p17MQJ),
                         )
                         .with({ hasSoundmojiPermissions: !0, isInGuild: !0, isSoundFromDifferentGuild: !0 }, () =>
-                            D.intl.string(D.t.Lkbm5s),
+                            P.intl.string(P.t.Lkbm5s),
                         )
                         .with({ hasSoundmojiPermissions: !0, isInGuild: !1, isGuildDiscoverable: !0 }, () =>
-                            D.intl.string(D.t.GTJmaS),
+                            P.intl.string(P.t.GTJmaS),
                         )
                         .with({ hasSoundmojiPermissions: !1, isInGuild: !0, isSoundFromDifferentGuild: !1 }, () =>
-                            D.intl.string(D.t["sj/imS"]),
+                            P.intl.string(P.t["sj/imS"]),
                         )
                         .with(
                             {
@@ -135,19 +135,19 @@ function V(e) {
                                 isSoundFromDifferentGuild: !0,
                                 canSendSoundmojis: !0,
                             },
-                            () => D.intl.string(D.t["3Ru2/x"]),
+                            () => P.intl.string(P.t["3Ru2/x"]),
                         )
                         .with({ hasSoundmojiPermissions: !1, isInGuild: !1, isGuildDiscoverable: !0 }, () =>
-                            D.intl.string(D.t.qRkWhZ),
+                            P.intl.string(P.t.qRkWhZ),
                         )
                         .exhaustive();
-                }, [t, v, n, g, i, l]),
+                }, [t, g, n, f, i, l]),
             }),
         L = y === w.JOIN_GUILD,
         U = !p && C,
-        V = a.useMemo(
-            () => (g ? _.GO.createFromGuildRecord(j) : null != v ? _.GO.createFromDiscoverableGuild(v) : void 0),
-            [j, g, v],
+        z = a.useMemo(
+            () => (f ? _.GO.createFromGuildRecord(j) : null != g ? _.GO.createFromDiscoverableGuild(g) : void 0),
+            [j, f, g],
         );
     return U
         ? (0, s.jsx)(O.Y0, {})
@@ -159,17 +159,17 @@ function V(e) {
                           (0, s.jsxs)("div", {
                               className: B.g4,
                               children: [
-                                  h({
-                                      buttonOverlay: M.If.NONE,
+                                  x({
+                                      buttonOverlay: G.If.NONE,
                                       sound: r,
                                       channel: void 0,
                                       isSoundmoji: !0,
                                       onSelectItem: () => {},
                                   }),
-                                  (0, s.jsx)(c.E, { variant: "body-sm/normal", children: k }),
+                                  (0, s.jsx)(c.E, { variant: "body-sm/normal", children: D }),
                               ],
                           }),
-                          null != V &&
+                          null != z &&
                               (0, s.jsxs)("div", {
                                   className: B.Qe,
                                   children: [
@@ -177,18 +177,18 @@ function V(e) {
                                           variant: "body-sm/medium",
                                           color: "text-muted",
                                           className: B.x$,
-                                          children: g ? D.intl.string(D.t.tGDabk) : D.intl.string(D.t.rnOmOa),
+                                          children: f ? P.intl.string(P.t.tGDabk) : P.intl.string(P.t.rnOmOa),
                                       }),
                                       (0, s.jsx)("div", {
                                           className: B.Ff,
                                           children: (0, s.jsx)(S.G7, {
-                                              expressionSourceGuild: V,
-                                              hasJoinedExpressionSourceGuild: g,
+                                              expressionSourceGuild: z,
+                                              hasJoinedExpressionSourceGuild: f,
                                               isDisplayingJoinGuildButtonInPopout: L,
                                               closePopout: d,
                                           }),
                                       }),
-                                      (0, s.jsx)(z, { buttonType: y, discoverableGuildId: v?.id, closePopout: d }),
+                                      (0, s.jsx)(V, { buttonType: y, discoverableGuildId: g?.id, closePopout: d }),
                                   ],
                               }),
                       ],
@@ -216,11 +216,11 @@ function F() {
         className: B.xJ,
         onClick: (e) => e.stopPropagation(),
         children: [
-            (0, s.jsx)(c.E, { variant: "body-sm/normal", children: D.intl.string(D.t["2JbvKw"]) }),
+            (0, s.jsx)(c.E, { variant: "body-sm/normal", children: P.intl.string(P.t["2JbvKw"]) }),
             (0, s.jsx)("div", {
                 className: B.aw,
                 children: (0, s.jsx)(d.A, {
-                    "aria-label": D.intl.string(D.t["2JbvKw"]),
+                    "aria-label": P.intl.string(P.t["2JbvKw"]),
                     onChangeEnd: t,
                     defaultValue: (0, I.M)(e),
                     maxValue: 100,
@@ -234,7 +234,7 @@ function H(e) {
     let { sound: t, forceShowBetaLabel: n = !1 } = e,
         l = (0, E.t)({ location: "SoundmojiBanner" }),
         a = (0, o.bG)([N.default], () => b.Ay.canUseSoundboardEverywhere(N.default.getCurrentUser())),
-        i = (0, o.bG)([f.A], () => f.A.getGuildId());
+        i = (0, o.bG)([v.A], () => v.A.getGuildId());
     return n || a || "0" === t.guildId || t.guildId === i || !l
         ? (0, s.jsx)("div", {
               className: B.aZ,
@@ -247,12 +247,12 @@ function H(e) {
                   (0, s.jsxs)("div", {
                       className: B.Pc,
                       children: [
-                          (0, s.jsx)(x.NitroWheelIcon, { size: "xxs", color: "white", className: B.aJ }),
+                          (0, s.jsx)(h.NitroWheelIcon, { size: "xxs", color: "white", className: B.aJ }),
                           (0, s.jsx)(c.E, {
                               variant: "body-xs/medium",
                               color: "text-overlay-light",
                               className: B.sD,
-                              children: D.intl.string(D.t["BMw+7I"]),
+                              children: P.intl.string(P.t["BMw+7I"]),
                           }),
                           (0, s.jsx)(m.E, { type: { text: "BETA" }, variant: "primary" }),
                       ],
@@ -272,13 +272,13 @@ function J(e) {
                     (0, s.jsxs)("div", {
                         className: B.tn,
                         children: [
-                            (0, s.jsx)(h.SoundboardIcon, { size: "sm", className: B.nR }),
+                            (0, s.jsx)(x.SoundboardIcon, { size: "sm", className: B.nR }),
                             (0, s.jsx)(c.E, { variant: "body-md/semibold", color: "text-strong", children: t.name }),
                         ],
                     }),
                     (0, s.jsx)("div", {
                         className: B.tn,
-                        children: (0, s.jsx)(c.E, { variant: "body-sm/normal", children: D.intl.string(D.t.D6eYmf) }),
+                        children: (0, s.jsx)(c.E, { variant: "body-sm/normal", children: P.intl.string(P.t.D6eYmf) }),
                     }),
                 ],
             }),
@@ -288,28 +288,28 @@ function J(e) {
 function K(e) {
     let { renderPopout: t, position: n, tooltipText: l, children: i, setTooltipShowing: r, clickableClassName: o } = e,
         [c, d] = a.useState(!1),
-        [m, x] = a.useState(String(Date.now())),
-        h = a.useCallback(
+        [m, h] = a.useState(String(Date.now())),
+        x = a.useCallback(
             (e) => {
                 (e.stopPropagation(), d(!c));
             },
             [c],
         ),
-        g = a.useCallback(() => {
-            x(String(Date.now()));
+        f = a.useCallback(() => {
+            h(String(Date.now()));
         }, []),
-        v = a.useRef(null);
+        g = a.useRef(null);
     a.useEffect(() => {
-        (c ? v.current?.focus() : v.current?.blur(), r?.(c));
+        (c ? g.current?.focus() : g.current?.blur(), r?.(c));
     }, [c, r]);
-    let f = !c;
+    let v = !c;
     return (0, s.jsx)(p.Y, {
-        targetElementRef: v,
+        targetElementRef: g,
         renderPopout: (e) =>
             (0, s.jsx)(u.D, {
                 onClick: (e) => e.stopPropagation(),
                 onMouseOver: (e) => e.stopPropagation(),
-                children: t({ ...e, refreshPosition: g }),
+                children: t({ ...e, refreshPosition: f }),
             }),
         align: "center",
         nudgeAlignIntoViewport: !0,
@@ -322,42 +322,42 @@ function K(e) {
         children: (e) =>
             (0, s.jsx)(j.m, {
                 onTooltipHide: () => {
-                    f && r?.(!1);
+                    v && r?.(!1);
                 },
                 onTooltipShow: () => {
-                    f && r?.(!0);
+                    v && r?.(!0);
                 },
                 text: l,
                 position: "top",
-                shouldShow: f,
+                shouldShow: v,
                 children: (0, s.jsx)(u.D, {
                     ...e,
-                    innerRef: v,
+                    innerRef: g,
                     "aria-label": l,
-                    onClick: h,
+                    onClick: x,
                     className: o,
                     children: i,
                 }),
             }),
     });
 }
-function $(e) {
+function q(e) {
     let { sound: t, channel: n, setTooltipShowing: l, renderSoundButton: a } = e;
     return (0, s.jsxs)(s.Fragment, {
         children: [
             (0, s.jsx)(K, {
                 setTooltipShowing: l,
                 renderPopout: () => (0, s.jsx)(F, {}),
-                tooltipText: D.intl.string(D.t["19lt24"]),
+                tooltipText: P.intl.string(P.t["19lt24"]),
                 position: "top",
-                children: (0, s.jsx)(g.VoiceNormalIcon, { size: "md", color: "currentColor", className: W.Wo }),
+                children: (0, s.jsx)(f.VoiceNormalIcon, { size: "md", color: "currentColor", className: W.Wo }),
             }),
             (0, s.jsx)(K, {
                 setTooltipShowing: l,
-                renderPopout: (e) => (0, s.jsx)(V, { sound: t, channel: n, renderSoundButton: a, ...e }),
-                tooltipText: D.intl.string(D.t["KVbJU/"]),
+                renderPopout: (e) => (0, s.jsx)(z, { sound: t, channel: n, renderSoundButton: a, ...e }),
+                tooltipText: P.intl.string(P.t["KVbJU/"]),
                 position: "right",
-                children: (0, s.jsx)(v.CircleInformationIcon, { size: "md", color: "currentColor", className: W.Wo }),
+                children: (0, s.jsx)(g.CircleInformationIcon, { size: "md", color: "currentColor", className: W.Wo }),
             }),
         ],
     });

@@ -12,8 +12,8 @@ function u(e, t, r, o) {
         E,
         _,
         T,
-        A,
         g,
+        A,
         O,
         M,
         b = e.slice();
@@ -22,7 +22,7 @@ function u(e, t, r, o) {
             ((d = (s = e).map((e) => l()(e).luminance())),
             { darkestColor: l()(s[d.indexOf(Math.min(...d))]), lightestColor: l()(s[d.indexOf(Math.max(...d))]) }),
         p = `linear-gradient(${t}deg, ${b.join(", ")})`,
-        L =
+        $ =
             ((c = f),
             (u = R),
             (m = r),
@@ -30,13 +30,13 @@ function u(e, t, r, o) {
             (E = (0, n.M)(h)),
             (_ = { light: l()(u).set("hsl.s", 1).set("hsl.l", 0.9), dark: l()(c).set("hsl.s", 1).set("hsl.l", 0.05) }),
             (T = 100 - m),
-            (A = `
+            (g = `
       --custom-background-gradient-chat-opacity-base-light: 0.95;
       --custom-background-gradient-highest-opacity-base-light: 1.0;
       --custom-background-gradient-opacity-mix-amount: ${((30 + 0.7 * T) / 100).toFixed(2)};
       --custom-theme-border-color-amount: 5%;
       `),
-            (g = E
+            (A = E
                 ? `
       ${i.RB.THEME_BASE_MIX_AMOUNT}: ${60 + 0.4 * T}%;
       ${i.RB.THEME_TEXT_MIX_AMOUNT}: 30%;
@@ -59,11 +59,11 @@ function u(e, t, r, o) {
           .set("hsl.l", ((0.05 * T) / 100).toFixed(2))
           .css()};
     `),
-            `${A}${g}${O}${M}`);
+            `${g}${A}${O}${M}`);
     return `.${a} {
       --custom-theme-background: ${p};
       --custom-background-gradient-opacity-multiplier: 1;
-      ${L}
+      ${$}
       }`;
 }
 function m(e, t) {

@@ -1,4 +1,4 @@
-(r.r(t), r.d(t, { Manager: () => o, Popper: () => _, Reference: () => C, usePopper: () => y }));
+(r.r(t), r.d(t, { Manager: () => o, Popper: () => _, Reference: () => x, usePopper: () => y }));
 var n = r(582128),
     i = n.createContext(),
     a = n.createContext();
@@ -148,9 +148,9 @@ function _(e) {
         g = n.useState(null),
         _ = g[0],
         E = g[1],
-        x = n.useState(null),
-        C = x[0],
-        T = x[1];
+        C = n.useState(null),
+        x = C[0],
+        T = C[1];
     n.useEffect(
         function () {
             u(p, _);
@@ -166,10 +166,10 @@ function _(e) {
                         placement: r,
                         strategy: o,
                         onFirstUpdate: f,
-                        modifiers: [].concat(c, [{ name: "arrow", enabled: null != C, options: { element: C } }]),
+                        modifiers: [].concat(c, [{ name: "arrow", enabled: null != x, options: { element: x } }]),
                     };
                 },
-                [r, o, f, c, C],
+                [r, o, f, c, x],
             ),
         ),
         P = S.state,
@@ -194,8 +194,8 @@ function _(e) {
     return s(h)(R);
 }
 var E = r(916822),
-    x = r.n(E);
-function C(e) {
+    C = r.n(E);
+function x(e) {
     var t = e.children,
         r = e.innerRef,
         i = n.useContext(a),
@@ -213,7 +213,7 @@ function C(e) {
         }, []),
         n.useEffect(
             function () {
-                x()(!!i, "`Reference` should not be used outside of a `Manager` component.");
+                C()(!!i, "`Reference` should not be used outside of a `Manager` component.");
             },
             [i],
         ),

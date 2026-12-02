@@ -1,4 +1,5 @@
 !(function (e, t) {
+    "use strict";
     function r(e, t) {
         var r = Object.keys(e);
         if (Object.getOwnPropertySymbols) {
@@ -251,7 +252,7 @@
         },
         E =
             "Invalid prop `stripe` supplied to `Elements`. We recommend using the `loadStripe` utility from `@stripe/stripe-js`. See https://stripe.com/docs/stripe-js/react#elements-props-stripe for details.",
-        x = function (e) {
+        C = function (e) {
             var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : E;
             if (
                 null === e ||
@@ -264,16 +265,16 @@
                 return e;
             throw Error(t);
         },
-        C = function (e) {
+        x = function (e) {
             var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : E;
             if (v(e) && "function" == typeof e.then)
                 return {
                     tag: "async",
                     stripePromise: Promise.resolve(e).then(function (e) {
-                        return x(e, t);
+                        return C(e, t);
                     }),
                 };
-            var r = x(e, t);
+            var r = C(e, t);
             return null === r ? { tag: "empty" } : { tag: "sync", stripe: r };
         },
         T = function (e) {
@@ -305,7 +306,7 @@
                 i = e.children,
                 a = t.useMemo(
                     function () {
-                        return C(r);
+                        return x(r);
                     },
                     [r],
                 ),
@@ -407,7 +408,7 @@
                 i = e.children,
                 a = t.useMemo(
                     function () {
-                        return C(
+                        return x(
                             r,
                             "Invalid prop `stripe` supplied to `CheckoutProvider`. We recommend using the `loadStripe` utility from `@stripe/stripe-js`. See https://stripe.com/docs/stripe-js/react#elements-props-stripe for details.",
                         );
@@ -543,8 +544,8 @@
                               b = r.onLoadError,
                               w = r.onLoaderStart,
                               E = r.onNetworksChange,
-                              x = r.onConfirm,
-                              C = r.onCancel,
+                              C = r.onConfirm,
+                              x = r.onCancel,
                               T = r.onShippingAddressChange,
                               S = r.onShippingRateChange,
                               P = F("mounts <".concat(n, ">")),
@@ -562,8 +563,8 @@
                               g(R, "loaderror", b),
                               g(R, "loaderstart", w),
                               g(R, "networkschange", E),
-                              g(R, "confirm", x),
-                              g(R, "cancel", C),
+                              g(R, "confirm", C),
+                              g(R, "cancel", x),
                               g(R, "shippingaddresschange", T),
                               g(R, "shippingratechange", S),
                               g(R, "change", h),
@@ -743,7 +744,7 @@
                 i = e.children,
                 a = t.useMemo(
                     function () {
-                        return C(
+                        return x(
                             r,
                             "Invalid prop `stripe` supplied to `EmbeddedCheckoutProvider`. We recommend using the `loadStripe` utility from `@stripe/stripe-js`. See https://stripe.com/docs/stripe-js/react#elements-props-stripe for details.",
                         );

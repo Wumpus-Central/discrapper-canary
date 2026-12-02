@@ -219,7 +219,7 @@ e.exports = (function () {
                     E = new r(function (e, r) {
                         return t.naturalOrder(e.count(), r.count());
                     });
-                function x(r, n) {
+                function C(r, n) {
                     for (var i, a = 1, o = 0; o < 1e3;) {
                         if (!(i = r.pop()).count()) {
                             (r.push(i), o++);
@@ -294,16 +294,16 @@ e.exports = (function () {
                         if (!l || (r.push(l), u && (r.push(u), a++), a >= n || o++ > 1e3)) return;
                     }
                 }
-                (E.push(_), x(E, 0.75 * o));
+                (E.push(_), C(E, 0.75 * o));
                 for (
-                    var C = new r(function (e, r) {
+                    var x = new r(function (e, r) {
                         return t.naturalOrder(e.count() * e.volume(), r.count() * r.volume());
                     });
                     E.size();
                 )
-                    C.push(E.pop());
-                x(C, o - C.size());
-                for (var T = new i(); C.size();) T.push(C.pop());
+                    x.push(E.pop());
+                C(x, o - x.size());
+                for (var T = new i(); x.size();) T.push(x.pop());
                 return T;
             },
         }

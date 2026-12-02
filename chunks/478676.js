@@ -1,4 +1,5 @@
 e.exports = (function () {
+    "use strict";
     var e,
         t,
         r,
@@ -70,10 +71,10 @@ e.exports = (function () {
                                         _ = w.order;
                                     if (_ > h) break;
                                     var E = null == o.prevCapture ? "" : o.prevCapture[0],
-                                        x = w.match(t, o, E);
-                                    if (x) {
-                                        var C = w.quality ? w.quality(x, o, E) : 0;
-                                        (_ < h || C > p) && ((c = b), (d = w), (f = x), (p = C), (h = _));
+                                        C = w.match(t, o, E);
+                                    if (C) {
+                                        var x = w.quality ? w.quality(C, o, E) : 0;
+                                        (_ < h || x > p) && ((c = b), (d = w), (f = C), (p = x), (h = _));
                                     }
                                 }
                         }
@@ -133,7 +134,7 @@ e.exports = (function () {
             var i = "";
             for (var a in (r = r || {})) {
                 var o = r[a];
-                Object.prototype.hasOwnProperty.call(r, a) && o && (i += " " + C(a) + '="' + C(o) + '"');
+                Object.prototype.hasOwnProperty.call(r, a) && o && (i += " " + x(a) + '="' + x(o) + '"');
             }
             var s = "<" + e + i + ">";
             return n ? s + t + "</" + e + ">" : s;
@@ -151,10 +152,10 @@ e.exports = (function () {
             return e;
         },
         E = /[<>&"']/g,
-        x = { "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#x27;", "/": "&#x2F;", "`": "&#96;" },
-        C = function (e) {
+        C = { "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#x27;", "/": "&#x2F;", "`": "&#96;" },
+        x = function (e) {
             return String(e).replace(E, function (e) {
-                return x[e];
+                return C[e];
             });
         },
         T = /\\([^0-9A-Za-z\s])/g,
@@ -326,7 +327,7 @@ e.exports = (function () {
                 },
                 html: function (e, t, r) {
                     var n = e.lang ? "markdown-code-" + e.lang : void 0,
-                        i = b("code", C(e.content), { class: n });
+                        i = b("code", x(e.content), { class: n });
                     return b("pre", i);
                 },
             },
@@ -683,7 +684,7 @@ e.exports = (function () {
                     return v("code", r.key, { children: e.content });
                 },
                 html: function (e, t, r) {
-                    return b("code", C(e.content));
+                    return b("code", x(e.content));
                 },
             },
             br: {
@@ -708,7 +709,7 @@ e.exports = (function () {
                     return e.content;
                 },
                 html: function (e, t, r) {
-                    return C(e.content);
+                    return x(e.content);
                 },
             },
         },
@@ -776,7 +777,7 @@ e.exports = (function () {
         defaultReactOutput: J,
         defaultHtmlOutput: Z,
         preprocess: d,
-        sanitizeText: C,
+        sanitizeText: x,
         sanitizeUrl: _,
         unescapeUrl: S,
         htmlTag: b,

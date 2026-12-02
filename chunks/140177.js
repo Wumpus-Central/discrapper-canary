@@ -13,14 +13,14 @@ var l = n(477900),
     p = n(408018),
     g = n(186306),
     x = n(654821),
-    E = n(35277),
-    S = n(339200),
+    S = n(35277),
+    E = n(339200),
     y = n(238943),
-    A = n(249431),
-    C = n(652215),
-    b = n(809067),
-    I = n(165648);
-class v extends i.PureComponent {
+    C = n(249431),
+    A = n(652215),
+    I = n(809067),
+    b = n(165648);
+class N extends i.PureComponent {
     containerRef = i.createRef();
     state;
     constructor(e) {
@@ -37,9 +37,9 @@ class v extends i.PureComponent {
             (this.handleBlurCapture = this.handleBlurCapture.bind(this)),
             (this.handleContextMenu = this.handleContextMenu.bind(this)),
             (this.handlePasteCapture = this.handlePasteCapture.bind(this)),
-            S.VW.isEditorEmpty(e.editor)
+            E.VW.isEditorEmpty(e.editor)
                 ? (this.state = { initialValue: (0, p.N3)().richValue, showPlaceholder: !0 })
-                : (this.state = { initialValue: S.VW.richValue(e.editor), showPlaceholder: !1 }));
+                : (this.state = { initialValue: E.VW.richValue(e.editor), showPlaceholder: !1 }));
     }
     componentDidMount() {
         this.props.editor.events.addListener("onChange", this.handleOnChange);
@@ -65,15 +65,15 @@ class v extends i.PureComponent {
     renderLeaf(e) {
         let { editor: t, renderExtraLeaf: n } = this.props,
             { attributes: i, children: r } = e,
-            s = n?.(e) ?? (0, A.A)(t, e);
+            s = n?.(e) ?? (0, C.A)(t, e);
         return null != s ? s : (0, l.jsx)("span", { ...i, children: r });
     }
     handleOnChange() {
         let { editor: e } = this.props,
-            t = S.VW.isEditorEmpty(e) && null == e.composition;
+            t = E.VW.isEditorEmpty(e) && null == e.composition;
         if (
             (t !== this.state.showPlaceholder && this.setState({ showPlaceholder: t }),
-            this.props.onChange?.(S.VW.richValue(e)),
+            this.props.onChange?.(E.VW.richValue(e)),
             !1 === this.props.canFocus)
         ) {
             let t = a.rL.findDocumentOrShadowRoot(e).getSelection();
@@ -105,19 +105,19 @@ class v extends i.PureComponent {
                 ("insertText" === e.inputType || "insertReplacementText" === e.inputType) &&
                 (null == i && (i = l), null != i)
             ) {
-                let n = S.VW.toSlateRange(t, i, { exactMatch: !1, suppressThrow: !0 });
+                let n = E.VW.toSlateRange(t, i, { exactMatch: !1, suppressThrow: !0 });
                 null != n &&
                     null != e.data &&
-                    (S.ZF.isExpanded(n)
+                    (E.ZF.isExpanded(n)
                         ? g.o.withSingleEntry(t, () => {
                               ((t.selection = n), t.deleteFragment(), t.insertText(e.data), e.preventDefault());
                           })
                         : (t.insertText(e.data), e.preventDefault()));
             }
             if (e.inputType.startsWith("deleteContent") && null != l && !l.collapsed) {
-                let n = S.VW.toSlateRange(t, l, { exactMatch: !0, suppressThrow: !0 });
+                let n = E.VW.toSlateRange(t, l, { exactMatch: !0, suppressThrow: !0 });
                 null != n &&
-                    S.ZF.isExpanded(n) &&
+                    E.ZF.isExpanded(n) &&
                     ((t.selection = n),
                     t.deleteFragment(e.inputType.endsWith("Backward") ? "backward" : "forward"),
                     e.preventDefault());
@@ -128,26 +128,26 @@ class v extends i.PureComponent {
         let { editor: e } = this.props,
             t = { insertedPrefix: !1, startedInsideInline: !1 };
         this.state.showPlaceholder && this.setState({ showPlaceholder: !1 });
-        let n = null != e.selection && S.ZF.isCollapsed(e.selection) ? S.VW.leaf(e, e.selection.anchor.path) : null;
+        let n = null != e.selection && E.ZF.isCollapsed(e.selection) ? E.VW.leaf(e, e.selection.anchor.path) : null;
         if (null == n) {
             e.composition = t;
             return;
         }
         if (
             (null !=
-                (null != e.selection && S.ZF.isCollapsed(e.selection)
-                    ? S.VW.above(e, { at: n[1], match: (t) => S.VW.isInline(e, t), mode: "lowest" })
+                (null != e.selection && E.ZF.isCollapsed(e.selection)
+                    ? E.VW.above(e, { at: n[1], match: (t) => E.VW.isInline(e, t), mode: "lowest" })
                     : null) && (t.startedInsideInline = !0),
-            S.VW.isEditorEmpty(e))
+            E.VW.isEditorEmpty(e))
         ) {
-            (E.b.insertNodes(e, { text: "\uFEFF" }, { select: !0 }), (t.insertedPrefix = !0), (e.composition = t));
+            (S.b.insertNodes(e, { text: "\uFEFF" }, { select: !0 }), (t.insertedPrefix = !0), (e.composition = t));
             return;
         }
         let l = a.rL.findDocumentOrShadowRoot(this.props.editor).getSelection(),
             i = (l?.rangeCount ?? 0) > 0 ? l?.getRangeAt(0) : null;
-        if (null == (null != i ? S.VW.toSlateRange(e, i, { exactMatch: !0, suppressThrow: !0 }) : null) && null != i) {
-            let t = S.VW.toSlateRange(e, i, { exactMatch: !1, suppressThrow: !0 });
-            ((e.selection = null), null != t ? E.b.select(e, t) : E.b.select(e, S.VW.end(e, [])));
+        if (null == (null != i ? E.VW.toSlateRange(e, i, { exactMatch: !0, suppressThrow: !0 }) : null) && null != i) {
+            let t = E.VW.toSlateRange(e, i, { exactMatch: !1, suppressThrow: !0 });
+            ((e.selection = null), null != t ? S.b.select(e, t) : S.b.select(e, E.VW.end(e, [])));
         }
         e.composition = t;
     }
@@ -155,12 +155,12 @@ class v extends i.PureComponent {
         let { editor: t } = this.props;
         if (null == t.composition) return;
         let { insertedPrefix: n } = t.composition;
-        if (n && null != t.selection && S.ZF.isCollapsed(t.selection)) {
+        if (n && null != t.selection && E.ZF.isCollapsed(t.selection)) {
             let e = t.selection.anchor.path,
-                n = S.AS.leaf(t, e);
-            S.VW.withoutNormalizing(t, () => {
+                n = E.AS.leaf(t, e);
+            E.VW.withoutNormalizing(t, () => {
                 let e = n.text.replace(/^\uFEFF/, "");
-                (E.b.delete(t, { unit: "offset", distance: n.text.length, reverse: !0 }), S.VW.insertText(t, e));
+                (S.b.delete(t, { unit: "offset", distance: n.text.length, reverse: !0 }), E.VW.insertText(t, e));
             });
         }
         t.composition = null;
@@ -247,13 +247,13 @@ class v extends i.PureComponent {
                         (0, l.jsx)(e, {
                             ...n,
                             editor: t,
-                            text: S.VW.getSelectedText(t, !0),
+                            text: E.VW.getSelectedText(t, !0),
                             clipboardHasMixedContent: i,
                         });
                 },
                 {
                     align: null != i && null != r && i < r / 2 ? "top" : "bottom",
-                    enableSpellCheck: s === C.BRT.APP || (0, m.GG)(),
+                    enableSpellCheck: s === A.BRT.APP || (0, m.GG)(),
                     repositionOnContentChange: !0,
                 },
             );
@@ -284,8 +284,8 @@ class v extends i.PureComponent {
             onBlur: p,
             onKeyDown: g,
             onKeyUp: x,
-            renderExtraElement: E,
-            renderExtraLeaf: S,
+            renderExtraElement: S,
+            renderExtraLeaf: E,
             ...y
         } = this.props;
         return (0, l.jsxs)("div", {
@@ -294,7 +294,7 @@ class v extends i.PureComponent {
             children: [
                 this.state.showPlaceholder
                     ? (0, l.jsx)("div", {
-                          className: s()(b.q, t),
+                          className: s()(I.q, t),
                           "aria-hidden": !0,
                           "data-slate-placeholder": "true",
                           children: o,
@@ -305,7 +305,7 @@ class v extends i.PureComponent {
                     value: [...this.state.initialValue],
                     children: (0, l.jsx)(a.Fo, {
                         ...y,
-                        className: s()(I.PT, b.E, t),
+                        className: s()(b.PT, I.E, t),
                         decorate: u,
                         renderElement: this.renderElement,
                         renderLeaf: this.renderLeaf,
@@ -330,4 +330,4 @@ class v extends i.PureComponent {
         });
     }
 }
-n.d(t, {}, { A: v });
+n.d(t, {}, { A: N });

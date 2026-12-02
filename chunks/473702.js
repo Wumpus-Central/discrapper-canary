@@ -1,6 +1,6 @@
 n(582128);
 var i,
-    a =
+    l =
         (((i = {})[(i.WHAT_YOU_LOSE = 1)] = "WHAT_YOU_LOSE"),
         (i[(i.CONFIRM = 2)] = "CONFIRM"),
         (i[(i.PREVIEW = 3)] = "PREVIEW"),
@@ -22,6 +22,6 @@ n.d(
             6: "Select Pause Duration",
             7: "Confirm Pause Duration",
         },
-        g: a,
+        g: l,
     },
 );

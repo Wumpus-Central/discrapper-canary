@@ -71,9 +71,9 @@ function m(e) {
         w = e.artboardBounds,
         _ = h(void 0 === v ? {} : v),
         E = i.useState({ height: 0, width: 0 }),
-        x = E[0],
-        C = x.height,
-        T = x.width,
+        C = E[0],
+        x = C.height,
+        T = C.width,
         S = E[1],
         P = i.useState({ height: 0, width: 0 }),
         M = P[0],
@@ -159,7 +159,7 @@ function m(e) {
                     r = e.height,
                     n = !1;
                 if (g) {
-                    var i = t !== T || r !== C;
+                    var i = t !== T || r !== x;
                     if (
                         (_.fitCanvasToArtboardHeight && i && ((y.current.style.height = r + "px"), (n = !0)),
                         _.useDevicePixelRatio)
@@ -181,7 +181,7 @@ function m(e) {
                 (b && (I || n) && b && b(), I && D(!1));
             }
         },
-        [g, y, B, $, H, I, D, k, A, C, T, b, L, N, F, m],
+        [g, y, B, $, H, I, D, k, A, x, T, b, L, N, F, m],
     ),
         i.useEffect(
             function () {
@@ -258,7 +258,7 @@ function E(e) {
         o.default.createElement("canvas", w({ ref: r, style: { verticalAlign: "top", width: 0, height: 0 } }, l), s),
     );
 }
-function x(e, t) {
+function C(e, t) {
     void 0 === t && (t = {});
     var r = i.useState(null),
         n = r[0],
@@ -271,7 +271,7 @@ function x(e, t) {
         g = !!e,
         y = h(t),
         v = s(),
-        x = i.useCallback(
+        C = i.useCallback(
             function () {
                 if (f) {
                     if (f.layout && f.layout.fit === a.Fit.Layout && n) {
@@ -290,10 +290,10 @@ function x(e, t) {
         canvasElem: n,
         containerRef: u,
         options: y,
-        onCanvasHasResized: x,
+        onCanvasHasResized: C,
         artboardBounds: null == f ? void 0 : f.bounds,
     });
-    var C = i.useCallback(function (e) {
+    var x = i.useCallback(function (e) {
         (null === e && n && ((n.height = 0), (n.width = 0)), l(e));
     }, []);
     i.useEffect(
@@ -390,18 +390,18 @@ function x(e, t) {
     );
     var A = i.useCallback(
         function (e) {
-            return o.default.createElement(E, w({ setContainerRef: T, setCanvasRef: C }, e));
+            return o.default.createElement(E, w({ setContainerRef: T, setCanvasRef: x }, e));
         },
-        [C, T],
+        [x, T],
     );
-    return { canvas: n, container: u.current, setCanvasRef: C, setContainerRef: T, rive: f, RiveComponent: A };
+    return { canvas: n, container: u.current, setCanvasRef: x, setContainerRef: T, rive: f, RiveComponent: A };
 }
-var C = new WeakSet();
+var x = new WeakSet();
 function T(e) {
-    C.has(e) ||
-        (C.add(e),
+    x.has(e) ||
+        (x.add(e),
         queueMicrotask(function () {
-            (C.delete(e), e.bind());
+            (x.delete(e), e.bind());
         }));
 }
 function S(e, t) {
@@ -542,7 +542,7 @@ function k(e, t, r, n, i, a, o) {
             "automaticallyHandleEvents",
             "children",
         ]),
-        p = x(
+        p = C(
             {
                 src: t,
                 artboard: r,
@@ -579,7 +579,7 @@ function k(e, t, r, n, i, a, o) {
         );
     }),
     (t.useResizeCanvas = m),
-    (t.useRive = x),
+    (t.useRive = C),
     (t.useRiveFile = function (e) {
         var t = i.useState(null),
             r = t[0],

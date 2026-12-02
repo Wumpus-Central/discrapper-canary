@@ -47,8 +47,8 @@ t.d(
                     else if (null != E[t]) return E[t];
                 }, [o, E, t]),
                 S = h.default.getId(),
-                _ = (0, y.Fm)(N, S),
-                M = a.useMemo(() => (0, g.GI)(N, _), [_, N]),
+                M = (0, y.Fm)(N, S),
+                _ = a.useMemo(() => (0, g.GI)(N, M), [M, N]),
                 T = (0, i.bG)([p.default], () => {
                     let e = p.default.getCurrentUser();
                     return e?.isStaff() || e?.isStaffPersonal();
@@ -61,11 +61,11 @@ t.d(
                 D = null;
             return (L === k.Ps.EXPERIMENT_TREATMENT && null != w
                 ? (D = (0, l.jsx)(c.E, { variant: "body-xs/normal", color: "text-muted", children: w.label }))
-                : null != _ &&
+                : null != M &&
                   (D = (0, l.jsxs)(c.E, {
                       variant: "body-xs/normal",
                       color: "text-muted",
-                      children: ["Server Config: ", M],
+                      children: ["Server Config: ", _],
                   })),
             T)
                 ? (0, l.jsxs)("div", {

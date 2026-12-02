@@ -1,21 +1,21 @@
-var i = e(582128);
+var E = i(582128);
 let n = new Map();
-e.d(
-    E,
+i.d(
+    e,
     {},
     {
         Pu: function (t) {
-            i.useLayoutEffect(() => {
+            E.useLayoutEffect(() => {
                 if (null != t) {
-                    let E;
+                    let e;
                     return (
                         n.set(t, (n.get(t) ?? 0) + 1),
-                        (E = !0),
+                        (e = !0),
                         () => {
-                            if (!E) return;
-                            E = !1;
-                            let e = (n.get(t) ?? 1) - 1;
-                            e > 0 ? n.set(t, e) : n.delete(t);
+                            if (!e) return;
+                            e = !1;
+                            let i = (n.get(t) ?? 1) - 1;
+                            i > 0 ? n.set(t, i) : n.delete(t);
                         }
                     );
                 }

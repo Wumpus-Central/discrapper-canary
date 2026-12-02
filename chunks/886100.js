@@ -24,14 +24,14 @@ function d() {
     return e;
 }
 var m = n(503698),
-    x = n.n(m),
-    h = n(834730),
+    h = n.n(m),
+    x = n(834730),
     p = n(779300),
     j = n(835792);
-function g(e) {
+function f(e) {
     let { variant: t, media: n, alt: l } = e;
     return null != n
-        ? (0, s.jsx)(h.E, {
+        ? (0, s.jsx)(x.E, {
               variant: t,
               children: (0, s.jsx)("img", {
                   src: n.url,
@@ -43,15 +43,15 @@ function g(e) {
           })
         : null;
 }
-var v = n(436385);
-function f(e) {
+var g = n(436385);
+function v(e) {
     let { width: t, variant: n, className: l } = e;
-    return (0, s.jsx)(h.E, {
+    return (0, s.jsx)(x.E, {
         variant: n ?? "body-md/normal",
         children: (0, s.jsx)("div", {
-            className: x()(v.z, l),
+            className: h()(g.z, l),
             style: null != t ? { "--skeleton-text-width": t } : void 0,
-            children: (0, s.jsx)("div", { className: v.v }),
+            children: (0, s.jsx)("div", { className: g.v }),
         }),
     });
 }
@@ -68,15 +68,15 @@ function I(e) {
             hideLabel: u = !1,
         } = e,
         { resolveFieldValue: c, numberFormat: m, renderText: j } = d(),
-        v = (0, p.Hx)(t, c, m, a, u);
-    if ("hidden" === v.status) return null;
-    if ("skeleton" === v.status) return (0, s.jsx)(f, { variant: n, className: i });
-    let I = null != v.icon ? (0, s.jsx)(g, { media: v.icon, variant: n }) : null;
+        g = (0, p.Hx)(t, c, m, a, u);
+    if ("hidden" === g.status) return null;
+    if ("skeleton" === g.status) return (0, s.jsx)(v, { variant: n, className: i });
+    let I = null != g.icon ? (0, s.jsx)(f, { media: g.icon, variant: n }) : null;
     return (0, s.jsxs)("div", {
-        className: x()(N.k, i),
+        className: h()(N.k, i),
         children: [
             null != I && "left" === o ? I : null,
-            (0, s.jsx)(h.E, { variant: n, color: l, lineClamp: r, children: j?.(v.text) ?? v.text }),
+            (0, s.jsx)(x.E, { variant: n, color: l, lineClamp: r, children: j?.(g.text) ?? g.text }),
             null != I && "right" === o ? I : null,
         ],
     });
@@ -103,14 +103,14 @@ function E(e) {
 var A = n(835887);
 function C(e) {
     let { className: t } = e;
-    return (0, s.jsx)("div", { className: x()(A.z, t) });
+    return (0, s.jsx)("div", { className: h()(A.z, t) });
 }
 var T = n(398251),
     y = n(836032);
 function _(e) {
     let { small: t = !1, image: n } = e;
     return (0, s.jsxs)("div", {
-        className: x()(y.kL, { [y.PG]: t }),
+        className: h()(y.kL, { [y.PG]: t }),
         children: [
             (0, s.jsxs)("div", {
                 className: y.Qs,
@@ -159,36 +159,36 @@ function R(e) {
         alt: e.alt ?? "",
     });
 }
-var M = n(506619),
-    G = n(15555);
-function k(e) {
+var G = n(506619),
+    M = n(15555);
+function D(e) {
     let { surfaceConfig: t, resolveFieldValue: n } = d(),
         l = n(t.components.hero_image?.fields.image, [T.o.MEDIA]);
     return (0, s.jsx)(_, {
         ...e,
         image: (0, s.jsx)("div", {
-            className: G.ZS,
+            className: M.ZS,
             children:
                 null != l
-                    ? (0, s.jsx)(R, { alt: "", media: l.media, className: x()(G.c8, M.g) })
-                    : (0, s.jsx)(C, { className: G.pm }),
+                    ? (0, s.jsx)(R, { alt: "", media: l.media, className: h()(M.c8, G.g) })
+                    : (0, s.jsx)(C, { className: M.pm }),
         }),
     });
 }
-var P = n(123292),
-    D = n(402233);
+var k = n(123292),
+    P = n(402233);
 function w(e) {
     let { image: t } = e,
         { header: n, surfaceConfig: l, onClick: a } = d();
     return (0, s.jsxs)("div", {
-        className: D.zr,
+        className: P.zr,
         children: [
             (0, s.jsxs)("div", {
-                className: D.rf,
+                className: P.rf,
                 children: [
                     n,
                     (0, s.jsxs)("div", {
-                        className: D.Qs,
+                        className: P.Qs,
                         children: [
                             (0, s.jsx)(I, {
                                 component: l.components.stat,
@@ -196,7 +196,7 @@ function w(e) {
                                 lineClamp: 1,
                                 required: !0,
                             }),
-                            (0, s.jsx)(P.Q, {
+                            (0, s.jsx)(k.Q, {
                                 textVariant: "body-xs/normal",
                                 variant: "secondary",
                                 text: "View All Stats",
@@ -225,7 +225,7 @@ function U() {
     });
 }
 var B = n(853512);
-function z() {
+function V() {
     let { surfaceConfig: e, resolveFieldValue: t } = d(),
         n = t(e.components.hero_image?.fields.image, [T.o.MEDIA]);
     return (0, s.jsx)(w, {
@@ -233,37 +233,37 @@ function z() {
             null != n
                 ? (0, s.jsx)("div", {
                       className: B.Xr,
-                      children: (0, s.jsx)(R, { media: n.media, className: x()(B.c8, M.g) }),
+                      children: (0, s.jsx)(R, { media: n.media, className: h()(B.c8, G.g) }),
                   })
                 : (0, s.jsx)(C, { className: B.pm }),
     });
 }
-var V = n(193396);
+var z = n(193396);
 function W(e) {
     let { resolveFieldValue: t } = d(),
         n = t(e.componentConfig?.fields.image, [T.o.MEDIA]),
         l = t(e.componentConfig?.fields.name, [T.o.STRING]),
         a = t(e.componentConfig?.fields.description, [T.o.STRING]);
     return (0, s.jsxs)("div", {
-        className: V.E4,
+        className: z.E4,
         children: [
             null != n
-                ? (0, s.jsx)("img", { src: n.media.url, className: V.bA, alt: "" })
-                : (0, s.jsx)(C, { className: V.ET }),
+                ? (0, s.jsx)("img", { src: n.media.url, className: z.bA, alt: "" })
+                : (0, s.jsx)(C, { className: z.ET }),
             (0, s.jsxs)("div", {
-                className: V.Vx,
+                className: z.Vx,
                 children: [
                     null != l
-                        ? (0, s.jsx)(h.E, { variant: "body-sm/medium", lineClamp: 2, children: l.value })
-                        : (0, s.jsx)(f, { variant: "body-sm/medium", width: "6ch" }),
+                        ? (0, s.jsx)(x.E, { variant: "body-sm/medium", lineClamp: 2, children: l.value })
+                        : (0, s.jsx)(v, { variant: "body-sm/medium", width: "6ch" }),
                     null != a
-                        ? (0, s.jsx)(h.E, {
+                        ? (0, s.jsx)(x.E, {
                               variant: "body-xs/medium",
                               color: "text-subtle",
                               lineClamp: 2,
                               children: a.value,
                           })
-                        : (0, s.jsx)(f, { variant: "body-xs/medium", width: "10ch" }),
+                        : (0, s.jsx)(v, { variant: "body-xs/medium", width: "10ch" }),
                 ],
             }),
         ],
@@ -272,7 +272,7 @@ function W(e) {
 function F() {
     let { surfaceConfig: e } = d();
     return (0, s.jsxs)("div", {
-        className: V.zr,
+        className: z.zr,
         children: [
             (0, s.jsx)(W, { componentConfig: e.components.item_1 }),
             (0, s.jsx)(W, { componentConfig: e.components.item_2 }),
@@ -316,32 +316,32 @@ function J() {
                                 className: H.n_,
                                 children: [
                                     null != i
-                                        ? (0, s.jsx)(h.E, {
+                                        ? (0, s.jsx)(x.E, {
                                               tag: "div",
                                               variant: "heading-xs/medium",
                                               id: n,
                                               lineClamp: 2,
                                               children: i.value,
                                           })
-                                        : (0, s.jsx)(f, { variant: "heading-xs/medium" }),
+                                        : (0, s.jsx)(v, { variant: "heading-xs/medium" }),
                                     null != r
-                                        ? (0, s.jsx)(h.E, {
+                                        ? (0, s.jsx)(x.E, {
                                               variant: "body-xs/medium",
                                               color: "text-subtle",
                                               lineClamp: 2,
                                               children: r.value,
                                           })
-                                        : (0, s.jsx)(f, { variant: "body-xs/medium" }),
+                                        : (0, s.jsx)(v, { variant: "body-xs/medium" }),
                                 ],
                             }),
                             null != o
-                                ? (0, s.jsx)(h.E, {
+                                ? (0, s.jsx)(x.E, {
                                       variant: "body-sm/medium",
                                       lineClamp: 1,
                                       className: H.l_,
                                       children: null != u ? `${o.value}/${u.value}` : `${(0, p.rr)(o.value)}%`,
                                   })
-                                : (0, s.jsx)(f, { variant: "body-sm/medium", width: "4ch" }),
+                                : (0, s.jsx)(v, { variant: "body-sm/medium", width: "4ch" }),
                         ],
                     }),
                 ],
@@ -350,7 +350,7 @@ function J() {
     });
 }
 var K = n(620376);
-function $(e) {
+function q(e) {
     let { component: t, required: n = !1 } = e,
         { resolveFieldValue: l, numberFormat: a, durationFormat: i, renderText: r } = d(),
         o = (0, p.CZ)(
@@ -380,41 +380,41 @@ function $(e) {
                       ? (0, s.jsxs)("div", {
                             className: K.U,
                             children: [
-                                (0, s.jsx)(h.E, {
+                                (0, s.jsx)(x.E, {
                                     variant: "body-sm/medium",
                                     lineClamp: 2,
                                     children: r?.(o.value.text) ?? o.value.text,
                                 }),
                                 null != o.value.icon &&
-                                    (0, s.jsx)(g, { variant: "body-sm/medium", media: o.value.icon }),
+                                    (0, s.jsx)(f, { variant: "body-sm/medium", media: o.value.icon }),
                             ],
                         })
-                      : (0, s.jsx)(f, { variant: "body-sm/medium", width: "8ch" }),
+                      : (0, s.jsx)(v, { variant: "body-sm/medium", width: "8ch" }),
                   "value" === o.label.status
-                      ? (0, s.jsx)(h.E, {
+                      ? (0, s.jsx)(x.E, {
                             variant: "body-xs/normal",
                             color: "text-subtle",
                             lineClamp: 2,
                             children: o.label.text,
                         })
                       : "skeleton" === o.label.status
-                        ? (0, s.jsx)(f, { variant: "body-xs/normal", width: "6ch" })
+                        ? (0, s.jsx)(v, { variant: "body-xs/normal", width: "6ch" })
                         : null,
               ],
           });
 }
-var q = n(374205);
+var $ = n(374205);
 function Y() {
     let { surfaceConfig: e } = d();
     return (0, s.jsxs)("div", {
-        className: q.w,
+        className: $.w,
         children: [
-            (0, s.jsx)($, { component: e.components.stat_1, required: !0 }),
-            (0, s.jsx)($, { component: e.components.stat_2, required: !0 }),
-            (0, s.jsx)($, { component: e.components.stat_3, required: !0 }),
-            (0, s.jsx)($, { component: e.components.stat_4, required: !0 }),
-            (0, s.jsx)($, { component: e.components.stat_5, required: !0 }),
-            (0, s.jsx)($, { component: e.components.stat_6, required: !0 }),
+            (0, s.jsx)(q, { component: e.components.stat_1, required: !0 }),
+            (0, s.jsx)(q, { component: e.components.stat_2, required: !0 }),
+            (0, s.jsx)(q, { component: e.components.stat_3, required: !0 }),
+            (0, s.jsx)(q, { component: e.components.stat_4, required: !0 }),
+            (0, s.jsx)(q, { component: e.components.stat_5, required: !0 }),
+            (0, s.jsx)(q, { component: e.components.stat_6, required: !0 }),
         ],
     });
 }
@@ -481,7 +481,7 @@ function en() {
                       className: et._j,
                       children: (0, s.jsx)("div", {
                           className: et.PX,
-                          children: (0, s.jsx)("img", { alt: "", src: l.media.url, className: x()(et.Sl, M.g) }),
+                          children: (0, s.jsx)("img", { alt: "", src: l.media.url, className: h()(et.Sl, G.g) }),
                       }),
                   })
                 : (0, s.jsx)(C, { className: et.h2 }),
@@ -499,12 +499,12 @@ let el = {
         [o.WIDGET_BOTTOM_COLLECTION]: () => (0, s.jsx)(F, {}),
     },
     [r.m.MINI_PROFILE]: {
-        [o.MINI_PROFILE_HERO_STAT]: () => (0, s.jsx)(z, {}),
+        [o.MINI_PROFILE_HERO_STAT]: () => (0, s.jsx)(V, {}),
         [o.MINI_PROFILE_CONTAINED_STAT]: () => (0, s.jsx)(U, {}),
     },
     [r.m.ACTIVITY_ACCESSORY]: { [o.ACTIVITY_ACCESSORY_STAT]: (e) => (0, s.jsx)(E, { ...e }) },
     [r.m.ADD_WIDGET_PREVIEW]: {
-        [o.ADD_WIDGET_PREVIEW_HERO]: (e) => (0, s.jsx)(k, { ...e }),
+        [o.ADD_WIDGET_PREVIEW_HERO]: (e) => (0, s.jsx)(D, { ...e }),
         [o.ADD_WIDGET_PREVIEW_CONTAINED]: (e) => (0, s.jsx)(O, { ...e }),
     },
 };
@@ -517,9 +517,9 @@ function es(e) {
             header: o,
             onClick: d,
             renderText: m,
-            layoutProps: x,
+            layoutProps: h,
         } = e,
-        h = a.useMemo(() => (0, u.e)(r), [r]),
+        x = a.useMemo(() => (0, u.e)(r), [r]),
         p = a.useMemo(() => new i.Y(r, { style: "narrow" }), [r]);
     if (null == n) return null;
     let j = el[t]?.[n.layout];
@@ -529,7 +529,7 @@ function es(e) {
               value: {
                   surfaceConfig: n,
                   locale: r,
-                  numberFormat: h,
+                  numberFormat: x,
                   durationFormat: p,
                   header: o,
                   onClick: d,
@@ -537,6 +537,6 @@ function es(e) {
                   resolutionContext: l,
                   resolveFieldValue: (0, T.J)(l),
               },
-              children: j(x),
+              children: j(h),
           });
 }

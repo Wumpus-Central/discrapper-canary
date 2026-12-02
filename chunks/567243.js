@@ -72,12 +72,12 @@ function y(e, t, r) {
         E && !(w && h[w]) && ((v = v.substr(2)), (this.slashes = !0));
     }
     if (!h[w] && (E || (w && !m[w]))) {
-        for (var x, C, T = -1, S = 0; S < c.length; S++) {
+        for (var C, x, T = -1, S = 0; S < c.length; S++) {
             var P = v.indexOf(c[S]);
             -1 !== P && (-1 === T || P < T) && (T = P);
         }
-        (-1 !== (C = -1 === T ? v.lastIndexOf("@") : v.lastIndexOf("@", T)) &&
-            ((x = v.slice(0, C)), (v = v.slice(C + 1)), (this.auth = decodeURIComponent(x))),
+        (-1 !== (x = -1 === T ? v.lastIndexOf("@") : v.lastIndexOf("@", T)) &&
+            ((C = v.slice(0, x)), (v = v.slice(x + 1)), (this.auth = decodeURIComponent(C))),
             (T = -1));
         for (var S = 0; S < u.length; S++) {
             var P = v.indexOf(u[S]);
@@ -237,9 +237,9 @@ function y(e, t, r) {
             _ = w,
             E = (r.pathname && r.pathname.split("/")) || [],
             p = (e.pathname && e.pathname.split("/")) || [],
-            x = r.protocol && !m[r.protocol];
+            C = r.protocol && !m[r.protocol];
         if (
-            (x &&
+            (C &&
                 ((r.hostname = ""),
                 (r.port = null),
                 r.host && ("" === E[0] ? (E[0] = r.host) : E.unshift(r.host)),
@@ -259,10 +259,10 @@ function y(e, t, r) {
                 (E = p));
         else if (p.length) (E || (E = []), E.pop(), (E = E.concat(p)), (r.search = e.search), (r.query = e.query));
         else if (null != e.search) {
-            if (x) {
+            if (C) {
                 ((r.host = E.shift()), (r.hostname = r.host));
-                var C = !!(r.host && r.host.indexOf("@") > 0) && r.host.split("@");
-                C && ((r.auth = C.shift()), (r.hostname = C.shift()), (r.host = r.hostname));
+                var x = !!(r.host && r.host.indexOf("@") > 0) && r.host.split("@");
+                x && ((r.auth = x.shift()), (r.hostname = x.shift()), (r.host = r.hostname));
             }
             return (
                 (r.search = e.search),
@@ -290,10 +290,10 @@ function y(e, t, r) {
         (w && "" !== E[0] && (!E[0] || "/" !== E[0].charAt(0)) && E.unshift(""),
             S && "/" !== E.join("/").substr(-1) && E.push(""));
         var k = "" === E[0] || (E[0] && "/" === E[0].charAt(0));
-        if (x) {
+        if (C) {
             ((r.hostname = k ? "" : E.length ? E.shift() : ""), (r.host = r.hostname));
-            var C = !!(r.host && r.host.indexOf("@") > 0) && r.host.split("@");
-            C && ((r.auth = C.shift()), (r.hostname = C.shift()), (r.host = r.hostname));
+            var x = !!(r.host && r.host.indexOf("@") > 0) && r.host.split("@");
+            x && ((r.auth = x.shift()), (r.hostname = x.shift()), (r.host = r.hostname));
         }
         return (
             (w = w || (r.host && E.length)) && !k && E.unshift(""),

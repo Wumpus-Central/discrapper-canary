@@ -118,12 +118,12 @@ var u = (function () {
             p = r ? 0 : b(t.paddingLeft),
             h = r ? 0 : b(t.borderTopWidth),
             E = r ? 0 : b(t.borderRightWidth),
-            x = r ? 0 : b(t.borderBottomWidth),
-            C = r ? 0 : b(t.borderLeftWidth),
+            C = r ? 0 : b(t.borderBottomWidth),
+            x = r ? 0 : b(t.borderLeftWidth),
             T = p + l,
             S = s + f,
-            P = C + E,
-            M = h + x,
+            P = x + E,
+            M = h + C,
             k = o ? e.offsetHeight - M - e.clientHeight : 0,
             A = a ? e.offsetWidth - P - e.clientWidth : 0,
             R = r ? r.width : b(t.width) - (n ? T + P : 0) - A,
@@ -138,7 +138,7 @@ var u = (function () {
             });
         return (m.set(e, N), N);
     },
-    x = function (e, t) {
+    C = function (e, t) {
         var r = E(e),
             n = r.borderBoxSize,
             a = r.contentBoxSize,
@@ -152,7 +152,7 @@ var u = (function () {
                 return a;
         }
     },
-    C = function (e) {
+    x = function (e) {
         var t = E(e);
         ((this.target = e),
             (this.contentRect = t.contentRect),
@@ -172,9 +172,9 @@ var u = (function () {
             if (0 !== r.activeTargets.length) {
                 var n = [];
                 (r.activeTargets.forEach(function (t) {
-                    var r = new C(t.target),
+                    var r = new x(t.target),
                         i = T(t.target);
-                    (n.push(r), (t.lastReportedSize = x(t.target, t.observedBox)), i < e && (e = i));
+                    (n.push(r), (t.lastReportedSize = C(t.target, t.observedBox)), i < e && (e = i));
                 }),
                     t.push(function () {
                         r.callback.call(r.observer, n, r.observer);
@@ -318,7 +318,7 @@ var u = (function () {
         return (
             (e.prototype.isActive = function () {
                 var e,
-                    t = x(this.target, this.observedBox);
+                    t = C(this.target, this.observedBox);
                 return (
                     c((e = this.target)) ||
                         p(e) ||

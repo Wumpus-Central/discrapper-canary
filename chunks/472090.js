@@ -272,8 +272,8 @@ var i = r(675106),
             );
         });
     },
-    x = Symbol.for("AnimatedComponent"),
-    C = function (e) {
+    C = Symbol.for("AnimatedComponent"),
+    x = function (e) {
         return i.is.str(e) ? e : e && i.is.str(e.displayName) ? e.displayName : (i.is.fun(e) && e.name) || null;
     };
 ((t.Animated = m),
@@ -309,14 +309,14 @@ var i = r(675106),
                         : s,
             },
             u = function (e) {
-                var t = C(e) || "Anonymous";
+                var t = x(e) || "Anonymous";
                 return (
-                    ((e = i.is.str(e) ? E(e, l) : e[x] || (e[x] = E(e, l))).displayName = "Animated(" + t + ")"), e
+                    ((e = i.is.str(e) ? E(e, l) : e[C] || (e[C] = E(e, l))).displayName = "Animated(" + t + ")"), e
                 );
             };
         return (
             i.each(e, function (e, t) {
-                (i.is.str(t) || (t = C(e)), (u[t] = u(e)));
+                (i.is.str(t) || (t = x(e)), (u[t] = u(e)));
             }),
             { animated: u }
         );

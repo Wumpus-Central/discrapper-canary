@@ -48,8 +48,8 @@ t.default = (function () {
                     w = { type: "literal", value: "date", description: '"date"' },
                     _ = "time",
                     E = { type: "literal", value: "time", description: '"time"' },
-                    x = "plural",
-                    C = { type: "literal", value: "plural", description: '"plural"' },
+                    C = "plural",
+                    x = { type: "literal", value: "plural", description: '"plural"' },
                     T = "selectordinal",
                     S = { type: "literal", value: "selectordinal", description: '"selectordinal"' },
                     P = "select",
@@ -197,9 +197,9 @@ t.default = (function () {
                                                             var e, r, n, i;
                                                             return (
                                                                 ((e = X),
-                                                                t.substr(X, 6) === x
-                                                                    ? ((r = x), (X += 6))
-                                                                    : ((r = l), 0 === et && er(C)),
+                                                                t.substr(X, 6) === C
+                                                                    ? ((r = C), (X += 6))
+                                                                    : ((r = l), 0 === et && er(x)),
                                                                 r !== l &&
                                                                     eu() !== l &&
                                                                     (44 === t.charCodeAt(X)

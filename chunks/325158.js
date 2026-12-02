@@ -1,4 +1,4 @@
-e.d(n, { C4: () => j, XN: () => L, nO: () => O, D8: () => b });
+e.d(n, { C4: () => j, XN: () => R, nO: () => O, D8: () => b });
 var l = e(582128),
     i = e(855986),
     a = e(573648),
@@ -72,7 +72,7 @@ function O(t) {
                   : null != m && l
                     ? { largeImage: { src: m }, smallImage: void 0 }
                     : { largeImage: d, smallImage: void 0 }),
-        R({ activity: a, application: s ?? r, largeImageSrc: n.largeImage?.src, trackingSource: i }),
+        L({ activity: a, application: s ?? r, largeImageSrc: n.largeImage?.src, trackingSource: i }),
         n
     );
 }
@@ -110,11 +110,11 @@ function P(t, n) {
         conjureImage: (0, A.M)((0, x.Ay)()) ? p.dark : p.light,
     });
 }
-function L(t, n, e) {
+function R(t, n, e) {
     let l = P(t, n);
-    return (R({ activity: t, application: n, largeImageSrc: l.largeImage?.src, trackingSource: e }), l);
+    return (L({ activity: t, application: n, largeImageSrc: l.largeImage?.src, trackingSource: e }), l);
 }
-function R(t) {
+function L(t) {
     let { activity: n, application: e, largeImageSrc: a, trackingSource: r } = t,
         s = n?.application_id,
         o = (0, u.h)(s),

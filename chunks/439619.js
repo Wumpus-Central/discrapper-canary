@@ -22,22 +22,22 @@ var n,
     },
     _ = r(267768),
     E = r(969001),
-    x = function () {
+    C = function () {
         throw new c();
     },
-    C = _
+    x = _
         ? (function () {
               try {
-                  return (arguments.callee, x);
+                  return (arguments.callee, C);
               } catch (e) {
                   try {
                       return _(arguments, "callee").get;
                   } catch (e) {
-                      return x;
+                      return C;
                   }
               }
           })()
-        : x,
+        : C,
     T = r(912877)(),
     S = r(428495),
     P = r(755311),
@@ -105,7 +105,7 @@ var n,
         "%StringIteratorPrototype%": T && S ? S(""[Symbol.iterator]()) : n,
         "%Symbol%": T ? Symbol : n,
         "%SyntaxError%": u,
-        "%ThrowTypeError%": C,
+        "%ThrowTypeError%": x,
         "%TypedArray%": O,
         "%TypeError%": c,
         "%Uint8Array%": "u" < typeof Uint8Array ? n : Uint8Array,

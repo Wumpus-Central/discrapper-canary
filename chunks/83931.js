@@ -1,13 +1,13 @@
-var s = t(922590),
-    n = t(652215);
-t.d(
-    r,
+var t = s(922590),
+    c = s(652215);
+s.d(
+    p,
     {},
     {
         W: function (e) {
-            let r = (0, s.KL)(e, n.eA$.FRIEND),
-                t = (0, s.KL)(e, n.eA$.PENDING_INCOMING);
-            return r || t;
+            let p = (0, t.KL)(e, c.eA$.FRIEND),
+                s = (0, t.KL)(e, c.eA$.PENDING_INCOMING);
+            return p || s;
         },
     },
 );

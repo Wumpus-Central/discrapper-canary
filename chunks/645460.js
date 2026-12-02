@@ -1,1 +1,1 @@
-c.exports = { eR: "backNotice_QQS-rv", b: "closeButton_QQS-rv" };
+t.exports = { eR: "backNotice_QQS-rv", b: "closeButton_QQS-rv" };

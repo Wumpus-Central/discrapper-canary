@@ -110,8 +110,8 @@ t.d(
                 } = e,
                 E = (0, j.n)(),
                 [N, b] = a.useState(String(Date.now())),
-                [S, _] = a.useState(!1),
-                [M, T] = a.useState(!1),
+                [S, M] = a.useState(!1),
+                [_, T] = a.useState(!1),
                 w = a.useRef(null);
             function L(e) {
                 return (0, l.jsx)(d.A, {
@@ -134,9 +134,9 @@ t.d(
                     ariaHidden: !0,
                     ...g.Uk,
                     position: t,
-                    shouldShow: !M,
+                    shouldShow: !_,
                     onTooltipShow: () => {
-                        (_(!0),
+                        (M(!0),
                             i &&
                                 (C({ emojiNode: n, isCustomEmoji: !0, nonce: O }),
                                 (0, h.K)(A.Vl.CustomEmojiTooltipShown)));
@@ -149,11 +149,11 @@ t.d(
                         },
                         onClick: i
                             ? (n) => {
-                                  (_(!1), T(!0), e?.onClick?.(n));
+                                  (M(!1), T(!0), e?.onClick?.(n));
                               }
                             : void 0,
                         onMouseLeave: () => {
-                            S && (p.default.track(f.HAw.CLOSE_POPOUT, { nonce: O }), _(!1));
+                            S && (p.default.track(f.HAw.CLOSE_POPOUT, { nonce: O }), M(!1));
                         },
                         tag: "span",
                         tabIndex: m ? 0 : -1,
@@ -168,7 +168,7 @@ t.d(
                       scrollBehavior: "close",
                       align: "center",
                       onRequestClose: () => {
-                          (p.default.track(f.HAw.CLOSE_POPOUT, { nonce: O }), _(!1), T(!1));
+                          (p.default.track(f.HAw.CLOSE_POPOUT, { nonce: O }), M(!1), T(!1));
                       },
                       autoInvert: !0,
                       nudgeAlignIntoViewport: !0,

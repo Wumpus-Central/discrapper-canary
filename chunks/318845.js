@@ -3,8 +3,8 @@ var i = n(477900),
     s = n(582128),
     l = n(503698),
     r = n.n(l),
-    a = n(837381),
-    o = n(962125),
+    o = n(837381),
+    a = n(962125),
     c = n(151271),
     u = n(116903),
     d = n(602034),
@@ -68,8 +68,8 @@ let A = function (e) {
                     itemIdForIndex: i,
                     parseIndex: l,
                     rowCount: r,
-                    activeIndex: a,
-                    getScrollOffsetForIndex: o,
+                    activeIndex: o,
+                    getScrollOffsetForIndex: a,
                     enabled: c = !0,
                 } = e,
                 d = (0, m.bG)([E.Ay], () => E.Ay.keyboardModeEnabled),
@@ -84,10 +84,10 @@ let A = function (e) {
             );
             let p = s.useCallback(
                     (e, t) => {
-                        let i = o?.(e, t) ?? 0;
+                        let i = a?.(e, t) ?? 0;
                         n.current?.scrollRowIntoView(e, { animate: !1, offset: i });
                     },
-                    [n, o],
+                    [n, a],
                 ),
                 N = s.useCallback(
                     (e, n) => {
@@ -152,19 +152,19 @@ let A = function (e) {
                 O = S.setFocus;
             return (
                 s.useEffect(() => {
-                    if (!c || a < 0 || a >= r) return;
+                    if (!c || o < 0 || o >= r) return;
                     let e = n.current?.getScrollerNode();
                     if (null != e && e.contains(document.activeElement)) return;
                     let t = 0,
                         s = requestAnimationFrame(() => {
                             t = requestAnimationFrame(() => {
-                                ((g.current = a), O(i(a)));
+                                ((g.current = o), O(i(o)));
                             });
                         });
                     return () => {
                         (cancelAnimationFrame(s), cancelAnimationFrame(t));
                     };
-                }, [a, n, c, i, O, r]),
+                }, [o, n, c, i, O, r]),
                 S
             );
         })({
@@ -203,7 +203,7 @@ let A = function (e) {
         ),
         G = s.useCallback((e) => b(l[e], e, () => U(e), P === e), [P, l, U, b]),
         F = s.useMemo(() => ("function" == typeof S ? (e) => S(l[e], e) : S), [l, S]),
-        J = (0, i.jsx)(o.A, {
+        J = (0, i.jsx)(a.A, {
             listPadding: C,
             onScroll: O,
             ref: t,
@@ -221,7 +221,7 @@ let A = function (e) {
             className: r()(h.i, _),
             children: [
                 M
-                    ? (0, i.jsx)(a.PR, {
+                    ? (0, i.jsx)(o.PR, {
                           children: (e) => {
                               let { ref: t, ...n } = e;
                               return (0, i.jsx)("div", { className: h.e, ...n, ref: t, children: J });
@@ -231,5 +231,5 @@ let A = function (e) {
                 A?.(U),
             ],
         });
-    return M ? (0, i.jsx)(a.hD, { navigator: k, children: K }) : K;
+    return M ? (0, i.jsx)(o.hD, { navigator: k, children: K }) : K;
 };

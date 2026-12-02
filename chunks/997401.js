@@ -93,8 +93,8 @@ r.d(
                     [b, w] = (0, n.useState)(y),
                     [_, E] = (0, n.useState)(!1);
                 y !== b && (w(y), E(!1));
-                let x = (0, n.useMemo)(() => c(_ ? [] : v), [_, v]),
-                    C = (0, n.useRef)(o),
+                let C = (0, n.useMemo)(() => c(_ ? [] : v), [_, v]),
+                    x = (0, n.useRef)(o),
                     [T, S] = (0, n.useState)(o),
                     P = (0, n.useRef)(o),
                     [M, k] = (0, n.useState)(!1);
@@ -102,14 +102,14 @@ r.d(
                     (0, n.useEffect)(() => {
                         if (!M) return;
                         k(!1);
-                        let e = g || f || C.current;
+                        let e = g || f || x.current;
                         d(e, P.current) || ((P.current = e), S(e));
                     }),
                     {
-                        realtimeValidation: m || x || g || f || o,
-                        displayValidation: "native" === h ? m || x || T : m || x || g || f || T,
+                        realtimeValidation: m || C || g || f || o,
+                        displayValidation: "native" === h ? m || C || T : m || C || g || f || T,
                         updateValidation(e) {
-                            "aria" !== h || d(T, e) ? (C.current = e) : S(e);
+                            "aria" !== h || d(T, e) ? (x.current = e) : S(e);
                         },
                         resetValidation() {
                             (d(o, P.current) || ((P.current = o), S(o)), "native" === h && k(!1), E(!0));

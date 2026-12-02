@@ -23,8 +23,8 @@ function b(e) {
             ref: w,
             shouldSelectOnPressUp: _,
             shouldUseVirtualFocus: E,
-            focus: x,
-            isDisabled: C,
+            focus: C,
+            isDisabled: x,
             onAction: T,
             allowsDifferentPressOrigin: S,
             linkBehavior: P = "action",
@@ -57,12 +57,12 @@ function b(e) {
     ((0, v.useEffect)(() => {
         b === r.focusedKey &&
             r.isFocused &&
-            (E ? (0, c.vX)(w.current) : x ? x() : (0, a.bq)() !== w.current && w.current && (0, i.l)(w.current));
+            (E ? (0, c.vX)(w.current) : C ? C() : (0, a.bq)() !== w.current && w.current && (0, i.l)(w.current));
     }, [w, b, r.focusedKey, r.childFocusStrategy, r.isFocused, E]),
-        (C = C || r.isDisabled(b)));
+        (x = x || r.isDisabled(b)));
     let A = {};
-    (E || C
-        ? C &&
+    (E || x
+        ? x &&
           (A.onMouseDown = (e) => {
               e.preventDefault();
           })
@@ -73,13 +73,13 @@ function b(e) {
               },
           }),
         (0, v.useEffect)(() => {
-            C && r.focusedKey === b && r.setFocusedKey(null);
-        }, [r, C, b]));
+            x && r.focusedKey === b && r.setFocusedKey(null);
+        }, [r, x, b]));
     let R = r.isLink(b) && "override" === P,
         O = T && "action" === e.UNSTABLE_itemBehavior,
         I = r.isLink(b) && "selection" !== P && "none" !== P,
-        D = !C && r.canSelectItem(b) && !R && !O,
-        N = (T || I) && !C,
+        D = !x && r.canSelectItem(b) && !R && !O,
+        N = (T || I) && !x,
         L = N && ("replace" === r.selectionBehavior ? !D : !D || r.isEmpty),
         F = N && D && "replace" === r.selectionBehavior,
         j = L || F,
@@ -214,7 +214,7 @@ function b(e) {
                 : void 0,
         Z = (0, u.v)(
             A,
-            D || L || (E && !C) ? Y : {},
+            D || L || (E && !x) ? Y : {},
             $ ? X : {},
             {
                 onDoubleClick: q,
@@ -251,7 +251,7 @@ function b(e) {
             isPressed: G,
             isSelected: r.isSelected(b),
             isFocused: r.isFocused && r.focusedKey === b,
-            isDisabled: C,
+            isDisabled: x,
             allowsSelection: D,
             hasAction: j,
         }

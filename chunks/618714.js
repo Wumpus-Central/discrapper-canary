@@ -1,5 +1,6 @@
 var n;
 ((n = function () {
+    "use strict";
     var e,
         t,
         n,
@@ -40,14 +41,14 @@ var n;
             function () {
                 ((n = Date.now()), t || (t = setTimeout(i, 99)));
             });
-    function x() {
+    function C() {
         (125 != y && ((m = 7), (y = 125), (g = 35), h && (h && (l && d(l), s && clearTimeout(s), (h = !1)), S())), E());
     }
-    function C() {
+    function x() {
         ((l = null), (s = setTimeout(P, 0)));
     }
     function T() {
-        ((s = null), c(C));
+        ((s = null), c(x));
     }
     function S() {
         h ||
@@ -101,15 +102,15 @@ var n;
             (u.cancelIdleCallback = k),
             u.document &&
                 document.addEventListener &&
-                (u.addEventListener("scroll", x, !0),
-                u.addEventListener("resize", x),
-                document.addEventListener("focus", x, !0),
-                document.addEventListener("mouseover", x, !0),
+                (u.addEventListener("scroll", C, !0),
+                u.addEventListener("resize", C),
+                document.addEventListener("focus", C, !0),
+                document.addEventListener("mouseover", C, !0),
                 ["click", "keypress", "touchstart", "mousedown"].forEach(function (e) {
-                    document.addEventListener(e, x, { capture: !0, passive: !0 });
+                    document.addEventListener(e, C, { capture: !0, passive: !0 });
                 }),
                 u.MutationObserver &&
-                    new MutationObserver(x).observe(document.documentElement, {
+                    new MutationObserver(C).observe(document.documentElement, {
                         childList: !0,
                         subtree: !0,
                         attributes: !0,

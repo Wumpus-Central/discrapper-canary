@@ -24,7 +24,7 @@ let h = (0, c.createContext)({}),
         })(m, s);
         let { focusProps: v, isFocused: b, isFocusVisible: w } = (0, d.o)(e),
             { hoverProps: _, isHovered: E } = (0, f.M)({ ...e, isDisabled: e.isDisabled || s }),
-            x = {
+            C = {
                 isHovered: E,
                 isPressed: (r.isPressed || y) && !s,
                 isFocused: b,
@@ -32,7 +32,7 @@ let h = (0, c.createContext)({}),
                 isDisabled: e.isDisabled || !1,
                 isPending: s ?? !1,
             },
-            C = (0, n.Sl)({ ...e, values: x, defaultClassName: "react-aria-Button" }),
+            x = (0, n.Sl)({ ...e, values: C, defaultClassName: "react-aria-Button" }),
             T = (0, p.Bi)(m.id),
             S = (0, p.Bi)(),
             P = m["aria-labelledby"];
@@ -49,7 +49,7 @@ let h = (0, c.createContext)({}),
             c.createElement(
                 n.tT.button,
                 {
-                    ...(0, u.v)(k, C, m, v, _),
+                    ...(0, u.v)(k, x, m, v, _),
                     type: "submit" === m.type && s ? "button" : m.type,
                     id: T,
                     ref: t,
@@ -57,13 +57,13 @@ let h = (0, c.createContext)({}),
                     slot: e.slot || void 0,
                     "aria-disabled": s ? "true" : m["aria-disabled"],
                     "data-disabled": e.isDisabled || void 0,
-                    "data-pressed": x.isPressed || void 0,
+                    "data-pressed": C.isPressed || void 0,
                     "data-hovered": E || void 0,
                     "data-focused": b || void 0,
                     "data-pending": s || void 0,
                     "data-focus-visible": w || void 0,
                 },
-                c.createElement(i.K.Provider, { value: { id: S } }, C.children),
+                c.createElement(i.K.Provider, { value: { id: S } }, x.children),
             )
         );
     }),

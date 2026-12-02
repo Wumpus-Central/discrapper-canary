@@ -378,7 +378,7 @@ function _(e, t) {
     return ((n.displayName = t.name), n);
 }
 function E(e, t) {
-    let r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : x,
+    let r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : C,
         n = (e) => {
             let { node: r } = e;
             return t(r.props, r.props.ref, r);
@@ -389,19 +389,19 @@ function E(e, t) {
         });
     return ((i.displayName = t.name), i);
 }
-function x(e) {
+function C(e) {
     return (0, s.p)({ ...e, addIdAndValue: !0 });
 }
-let C = (0, f.createContext)(null);
+let x = (0, f.createContext)(null);
 function T(e) {
-    let t = (0, f.useContext)(C),
+    let t = (0, f.useContext)(x),
         r = (t?.dependencies || []).concat(e.dependencies),
         n = e.idScope ?? t?.idScope,
-        i = x({ ...e, idScope: n, dependencies: r });
+        i = C({ ...e, idScope: n, dependencies: r });
     return (
         (0, f.useContext)(m) && (i = f.createElement(S, null, i)),
         (t = (0, f.useMemo)(() => ({ dependencies: r, idScope: n }), [n, ...r])),
-        f.createElement(C.Provider, { value: t }, i)
+        f.createElement(x.Provider, { value: t }, i)
     );
 }
 function S(e) {

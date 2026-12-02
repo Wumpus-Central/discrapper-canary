@@ -1,5 +1,6 @@
 ((e = r.nmd(e)),
     function () {
+        "use strict";
         var n = { function: !0, object: !0 },
             i = (n[typeof window] && window) || this,
             a = n[typeof t] && t,
@@ -54,10 +55,10 @@
             var w = u ? !!c.likeChrome : /\bChrome\b/.test(e) && !/internal|\n/i.test(d.toString()),
                 _ = "Object",
                 E = u && s.java ? "JavaPackage" : m(s.java),
-                x = /\bJava/.test(E) && s.java,
-                C = x && m(s.environment) == (u ? _ : "Environment"),
-                T = x ? "a" : "\u03B1",
-                S = x ? "b" : "\u03B2",
+                C = /\bJava/.test(E) && s.java,
+                x = C && m(s.environment) == (u ? _ : "Environment"),
+                T = C ? "a" : "\u03B1",
+                S = C ? "b" : "\u03B2",
                 P = s.document || {},
                 M = s.operamini || s.opera,
                 k = l.test((k = u && M ? M["[[Class]]"] : m(M))) ? k : (M = null),
@@ -397,10 +398,10 @@
                               (N = ["Trident"]),
                               (B = "Windows"));
                 else if (
-                    (x &&
-                        ((A = (a = x.lang.System).getProperty("os.arch")),
+                    (C &&
+                        ((A = (a = C.lang.System).getProperty("os.arch")),
                         (B = B || a.getProperty("os.name") + " " + a.getProperty("os.version"))),
-                    C)
+                    x)
                 ) {
                     try {
                         ((D = s.require("ringo/engine").version.join(".")), (L = "RingoJS"));

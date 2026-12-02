@@ -18,8 +18,8 @@ var n = "function" == typeof Map && Map.prototype,
     w = String.prototype.toUpperCase,
     _ = String.prototype.toLowerCase,
     E = RegExp.prototype.test,
-    x = Array.prototype.concat,
-    C = Array.prototype.join,
+    C = Array.prototype.concat,
+    x = Array.prototype.join,
     T = Array.prototype.slice,
     S = Math.floor,
     P = "function" == typeof BigInt ? BigInt.prototype.valueOf : null,
@@ -134,9 +134,9 @@ e.exports = function e(t, n, i, s) {
         if ("	" === e.indent) r = "	";
         else {
             if ("number" != typeof e.indent || !(e.indent > 0)) return null;
-            r = C.call(Array(e.indent + 1), " ");
+            r = x.call(Array(e.indent + 1), " ");
         }
-        return { base: r, prev: C.call(Array(t + 1), r) };
+        return { base: r, prev: x.call(Array(t + 1), r) };
     })(M, i);
     if (void 0 === s) s = [];
     else if (G(s, t) >= 0) return "[Circular]";
@@ -158,7 +158,7 @@ e.exports = function e(t, n, i, s) {
             "[Function" +
             (eo ? ": " + eo : " (anonymous)") +
             "]" +
-            (es.length > 0 ? " { " + C.call(es, ", ") + " }" : "")
+            (es.length > 0 ? " { " + x.call(es, ", ") + " }" : "")
         );
     }
     if (H(t)) {
@@ -189,15 +189,15 @@ e.exports = function e(t, n, i, s) {
                 return !0;
             })(eh)
             ? "[" + Q(eh, ei) + "]"
-            : "[ " + C.call(eh, ", ") + " ]";
+            : "[ " + x.call(eh, ", ") + " ]";
     }
     if ("[object Error]" === Y((l = t)) && U(l)) {
         var em = ee(t, ea);
         return "cause" in Error.prototype || !("cause" in t) || O.call(t, "cause")
             ? 0 === em.length
                 ? "[" + String(t) + "]"
-                : "{ [" + String(t) + "] " + C.call(em, ", ") + " }"
-            : "{ [" + String(t) + "] " + C.call(x.call("[cause]: " + ea(t.cause), em), ", ") + " }";
+                : "{ [" + String(t) + "] " + x.call(em, ", ") + " }"
+            : "{ [" + String(t) + "] " + x.call(C.call("[cause]: " + ea(t.cause), em), ", ") + " }";
     }
     if ("object" == typeof t && L) {
         if (F && "function" == typeof t[F] && N) return N(t, { depth: en - i });
@@ -316,8 +316,8 @@ e.exports = function e(t, n, i, s) {
             e_ = !eb && R && Object(t) === t && R in t ? v.call(Y(t), 8, -1) : ew ? "Object" : "",
             eE =
                 (eb || "function" != typeof t.constructor ? "" : t.constructor.name ? t.constructor.name + " " : "") +
-                (e_ || ew ? "[" + C.call(x.call([], e_ || [], ew || []), ": ") + "] " : "");
-        return 0 === ev.length ? eE + "{}" : ei ? eE + "{" + Q(ev, ei) + "}" : eE + "{ " + C.call(ev, ", ") + " }";
+                (e_ || ew ? "[" + x.call(C.call([], e_ || [], ew || []), ": ") + "] " : "");
+        return 0 === ev.length ? eE + "{}" : ei ? eE + "{" + Q(ev, ei) + "}" : eE + "{ " + x.call(ev, ", ") + " }";
     }
     return String(t);
 };
@@ -349,12 +349,12 @@ function J(e) {
     return e + " { ? }";
 }
 function Z(e, t, r, n) {
-    return e + " (" + t + ") {" + (n ? Q(r, n) : C.call(r, ", ")) + "}";
+    return e + " (" + t + ") {" + (n ? Q(r, n) : x.call(r, ", ")) + "}";
 }
 function Q(e, t) {
     if (0 === e.length) return "";
     var r = "\n" + t.prev + t.base;
-    return r + C.call(e, "," + r) + "\n" + t.prev;
+    return r + x.call(e, "," + r) + "\n" + t.prev;
 }
 function ee(e, t) {
     var r,

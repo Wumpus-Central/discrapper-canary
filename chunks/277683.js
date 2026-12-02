@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => I, Q9: () => L, W: () => w }), n(321073));
+(n.d(t, { Ay: () => b, Q9: () => P, W: () => O }), n(321073));
 var l = n(626551),
     i = n(635377),
     r = n.n(i),
@@ -14,13 +14,13 @@ var l = n(626551),
     p = n(323350),
     g = n(35277),
     x = n(339200),
-    E = n(551483),
-    S = n(891031),
+    S = n(551483),
+    E = n(891031),
     y = n(611818);
-let A = new o.Vy("withCodeBlocks"),
-    C = new Set(["line"]),
-    b = /^[a-z0-9_+\-.#]+$/i;
-function I(e) {
+let C = new o.Vy("withCodeBlocks"),
+    A = new Set(["line"]),
+    I = /^[a-z0-9_+\-.#]+$/i;
+function b(e) {
     let { onChange: t } = e,
         n = null,
         l = null,
@@ -57,7 +57,7 @@ function I(e) {
                             null != e.closeLine &&
                                 ((l[e.closeLine].wasInCodeBlock = !0), (l[e.closeLine].closesCodeBlock = !0));
                         }
-                        return (N(l, n), l);
+                        return (v(l, n), l);
                     })(e, n, t);
                 let l = [],
                     i = null;
@@ -66,7 +66,7 @@ function I(e) {
                         let r = (function (e) {
                                 let t,
                                     [n, l] = e;
-                                if (!C.has(n.type)) return [];
+                                if (!A.has(n.type)) return [];
                                 let i = [],
                                     r = /\\|```/g;
                                 for (let e = 0; e < n.children.length; e++) {
@@ -93,7 +93,7 @@ function I(e) {
                             c = n && 0 === r.length,
                             d = l && 0 === r.length,
                             h = (u ? r.slice(1) : r).length % 2 == 1,
-                            m = h && (null == o || "" === o || null != o.match(b)),
+                            m = h && (null == o || "" === o || null != o.match(I)),
                             f = m && null != o && "" !== o ? o.toLowerCase() : null;
                         return {
                             blockEntry: t,
@@ -114,7 +114,7 @@ function I(e) {
                         null != i && (i.opensCodeBlock || !i.closesCodeBlock) ? i.lang : null,
                     )),
                         l.push(i));
-                return (N(l, t), l);
+                return (v(l, t), l);
             })(e, t);
             var l,
                 i = e,
@@ -147,7 +147,7 @@ function I(e) {
                                     }),
                                         (n = x.VW.richValue(e)));
                                 } catch (e) {
-                                    A.warn("error applying arborium highlighting to editor", e);
+                                    C.warn("error applying arborium highlighting to editor", e);
                                 }
                             })));
                 })(t));
@@ -166,9 +166,9 @@ function I(e) {
         e
     );
 }
-let v = new Map();
-for (let [e, t] of Object.entries(y)) e.startsWith("a-") && null != t && v.set(e, t);
-function N(e, t) {
+let N = new Map();
+for (let [e, t] of Object.entries(y)) e.startsWith("a-") && null != t && N.set(e, t);
+function v(e, t) {
     let n = [],
         i = !1;
     for (let r of e) {
@@ -179,7 +179,7 @@ function N(e, t) {
             if (null != i && "ansi" === (0, c.py)(i)) {
                 let t = (function (e, t) {
                     let n = a()(e),
-                        i = O.get(n);
+                        i = w.get(n);
                     if (null != i && i.length === t) return i;
                     let r = [[]],
                         s = 0;
@@ -197,11 +197,11 @@ function N(e, t) {
                     }
                     let u = 0;
                     for (let t of (0, l.$M)(e)) {
-                        o(e.substring(u, t.position), [S.ansiControlSequence]);
+                        o(e.substring(u, t.position), [E.ansiControlSequence]);
                         let n = (0, c.OT)(t);
                         (o(t.value, null != n ? [y.ansi] : [], n), (u = t.position + t.value.length));
                     }
-                    return (o(e.substring(u), [S.ansiControlSequence]), r.length !== t) ? null : (O.set(n, r), r);
+                    return (o(e.substring(u), [E.ansiControlSequence]), r.length !== t) ? null : (w.set(n, r), r);
                 })(e, n.length);
                 for (let e = 0; e < n.length; e++) n[e].hljsTypes = t?.[e] ?? [];
             } else
@@ -219,13 +219,13 @@ function N(e, t) {
                                 for (let e of R.get(o) ?? []) l?.(e);
                                 return d;
                             }
-                            if (j.has(o) || !(0, c.VB)(e)) return null;
+                            if (_.has(o) || !(0, c.VB)(e)) return null;
                             try {
                                 let t = s.highlightToSpans(e);
                                 if (((i = t.spans), null != l && t.missingInjections.length > 0)) {
                                     let e = R.get(o);
                                     for (let n of (null == e &&
-                                        _(o) &&
+                                        j(o) &&
                                         ((e = t.missingInjections),
                                         !(async function (e, t) {
                                             (R.set(e, t), await (0, u.$z)(t), R.delete(e));
@@ -235,7 +235,7 @@ function N(e, t) {
                                 }
                             } catch (e) {
                                 return (
-                                    j.set(o, !0),
+                                    _.set(o, !0),
                                     h.A.captureException(e instanceof Error ? e : Error(String(e)), {
                                         tags: { app_context: "syntax_highlighting" },
                                         extra: { lang: r, surface: "editor" },
@@ -289,7 +289,7 @@ function N(e, t) {
                                         t >= 0 && a.splice(t, 1);
                                     }
                                 return (d(e.length), i);
-                            })(e, i, v);
+                            })(e, i, N);
                             return m.length !== n ? null : (k.set(o, m), m);
                         })(e, t, n.length, l);
                         if (null != i) for (let e = 0; e < n.length; e++) n[e].hljsTypes = i[e];
@@ -302,21 +302,21 @@ function N(e, t) {
 }
 let T = { max: 250, maxAge: +d.A.Millis.MINUTE, updateAgeOnGet: !0 },
     k = new (r())(T),
-    j = new (r())(T),
-    _ = (0, u.Gn)(),
+    _ = new (r())(T),
+    j = (0, u.Gn)(),
     R = new Map();
 (0, u.Q4)(() => {
     k.reset();
 });
-let O = new (r())(T);
-function w(e, t) {
+let w = new (r())(T);
+function O(e, t) {
     let n = (0, f.p0)(e);
-    return null != n ? (0, f.tA)(n, t) : M(e, t);
+    return null != n ? (0, f.tA)(n, t) : L(e, t);
 }
-function M(e, t) {
+function L(e, t) {
     let n = 0;
     for (let l of x.VW.nodes(e, {
-        at: { anchor: { path: E.fP, offset: 0 }, focus: t },
+        at: { anchor: { path: S.fP, offset: 0 }, focus: t },
         mode: "lowest",
         match: (e) => x.l5.isText(e),
     })) {
@@ -327,8 +327,8 @@ function M(e, t) {
     }
     return n % 2 != 0;
 }
-function L(e) {
+function P(e) {
     if (null == e.selection) return !1;
     let t = x.ZF.start(e.selection);
-    return M(e, t);
+    return L(e, t);
 }

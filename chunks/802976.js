@@ -16,7 +16,7 @@ n.d(
                 g = i.useMemo(() => (0, u.Vi)(t), [t]),
                 { enableDistributedClips: A } = o.A.useConfig({ location: "useMultiSourceConfig" }),
                 v = (0, l.bG)([s.Ay], () => s.Ay.getMatchingPOVReferences(t.id), [t.id]),
-                C = (0, l.yK)([r.A], () =>
+                E = (0, l.yK)([r.A], () =>
                     v
                         .map((e) => r.A.getMessage(e.channelId, e.messageId))
                         .filter(a.Vq)
@@ -39,7 +39,7 @@ n.d(
                         },
                         subSources: v.flatMap((e) => {
                             if (null == g) return [];
-                            let t = C.find((t) => t.id === e.messageId && t.channel_id === e.channelId);
+                            let t = E.find((t) => t.id === e.messageId && t.channel_id === e.channelId);
                             if (null == t) return [];
                             let n = t.attachments.find((t) => t.id === e.attachmentId);
                             return null == n
@@ -58,7 +58,7 @@ n.d(
                         }),
                         activeSourceId: t.id,
                     };
-            }, [v, t, m, C, h, g, A, f, p]);
+            }, [v, t, m, E, h, g, A, f, p]);
         },
     },
 );

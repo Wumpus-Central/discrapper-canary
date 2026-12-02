@@ -165,7 +165,7 @@ var n =
             }
         return !1;
     },
-    x = function (e, t) {
+    C = function (e, t) {
         return !(
             t.disabled ||
             s(t) ||
@@ -178,8 +178,8 @@ var n =
             E(t)
         );
     },
-    C = function (e, t) {
-        return !(v(t) || 0 > f(t)) && !!x(e, t);
+    x = function (e, t) {
+        return !(v(t) || 0 > f(t)) && !!C(e, t);
     },
     T = function (e) {
         var t = parseInt(e.getAttribute("tabindex"), 10);
@@ -214,24 +214,24 @@ r.d(
     {
         AO: function (e, t) {
             if (((t = t || {}), !e)) throw Error("No node provided");
-            return !1 !== a.call(e, n) && C(t, e);
+            return !1 !== a.call(e, n) && x(t, e);
         },
         Kr: function (e, t) {
             return S(
                 (t = t || {}).getShadowRoot
                     ? c([e], t.includeContainer, {
-                          filter: C.bind(null, t),
+                          filter: x.bind(null, t),
                           flatten: !1,
                           getShadowRoot: t.getShadowRoot,
                           shadowRootFilter: T,
                       })
-                    : u(e, t.includeContainer, C.bind(null, t)),
+                    : u(e, t.includeContainer, x.bind(null, t)),
             );
         },
         nq: function (e, t) {
             return (t = t || {}).getShadowRoot
-                ? c([e], t.includeContainer, { filter: x.bind(null, t), flatten: !0, getShadowRoot: t.getShadowRoot })
-                : u(e, t.includeContainer, x.bind(null, t));
+                ? c([e], t.includeContainer, { filter: C.bind(null, t), flatten: !0, getShadowRoot: t.getShadowRoot })
+                : u(e, t.includeContainer, C.bind(null, t));
         },
     },
 );

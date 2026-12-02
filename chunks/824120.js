@@ -1,5 +1,6 @@
 e = r.nmd(e);
 var n = (function () {
+    "use strict";
     var e = u(0x20000000000000),
         t = "0123456789abcdefghijklmnopqrstuvwxyz",
         r = "function" == typeof BigInt;
@@ -135,7 +136,7 @@ var n = (function () {
     function E(e, t, r) {
         return e < 1e7 ? new a(w(t, e), r) : new a(b(t, u(e)), r);
     }
-    function x(e) {
+    function C(e) {
         var t,
             r,
             n,
@@ -150,7 +151,7 @@ var n = (function () {
         }
         return (d(o), o);
     }
-    function C(e, t) {
+    function x(e, t) {
         var r,
             n,
             i,
@@ -174,7 +175,7 @@ var n = (function () {
             if (-1 == g) return [e.negate(), i[0]];
             var v = Math.abs(g);
             if (v < 1e7) {
-                n = c((l = C(m, v))[0]);
+                n = c((l = x(m, v))[0]);
                 var b = l[1];
                 return (e.sign && (b = -b), "number" == typeof n)
                     ? (e.sign !== h.sign && (n = -n), [new o(n), new o(b)])
@@ -227,7 +228,7 @@ var n = (function () {
                           }
                           p[n] = r;
                       }
-                      return ((g = C(g, m)[0]), [c(p), c(g)]);
+                      return ((g = x(g, m)[0]), [c(p), c(g)]);
                   })(m, g)
                 : (function (e, t) {
                       for (var r, n, i, a, o, s = e.length, l = t.length, u = [], f = []; s;) {
@@ -249,12 +250,12 @@ var n = (function () {
                       return (u.reverse(), [c(u), c(f)]);
                   })(m, g))[0];
         var E = e.sign !== h.sign,
-            x = l[1],
+            C = l[1],
             T = e.sign;
         return (
             "number" == typeof n ? (E && (n = -n), (n = new o(n))) : (n = new a(n, E)),
-            "number" == typeof x ? (T && (x = -x), (x = new o(x))) : (x = new a(x, T)),
-            [n, x]
+            "number" == typeof C ? (T && (C = -C), (C = new o(C))) : (C = new a(C, T)),
+            [n, C]
         );
     }
     function S(e, t) {
@@ -412,11 +413,11 @@ var n = (function () {
         }),
         (s.prototype.times = s.prototype.multiply),
         (a.prototype.square = function () {
-            return new a(x(this.value), !1);
+            return new a(C(this.value), !1);
         }),
         (o.prototype.square = function () {
             var e = this.value * this.value;
-            return l(e) ? new o(e) : new a(x(u(Math.abs(this.value))), !1);
+            return l(e) ? new o(e) : new a(C(u(Math.abs(this.value))), !1);
         }),
         (s.prototype.square = function (e) {
             return new s(this.value * this.value);

@@ -44,10 +44,10 @@ function E(e) {
         e.isTrusted &&
         (m || g || ((f = "virtual"), v("virtual", e)), (m = !1), (g = !1));
 }
-function x() {
+function C() {
     o.lR || ((m = !1), (g = !0));
 }
-function C(e) {
+function x(e) {
     if ("u" < typeof window || "u" < typeof document) return;
     let t = (0, a.mD)(e),
         r = (0, a.TW)(e);
@@ -64,7 +64,7 @@ function C(e) {
         r.addEventListener("keyup", b, !0),
         r.addEventListener("click", _, !0),
         t.addEventListener("focus", E, !0),
-        t.addEventListener("blur", x, !1),
+        t.addEventListener("blur", C, !1),
         "u" > typeof PointerEvent &&
             (r.addEventListener("pointerdown", w, !0),
             r.addEventListener("pointermove", w, !0),
@@ -92,7 +92,7 @@ let T = (e, t) => {
             n.removeEventListener("keyup", b, !0),
             n.removeEventListener("click", _, !0),
             r.removeEventListener("focus", E, !0),
-            r.removeEventListener("blur", x, !1),
+            r.removeEventListener("blur", C, !1),
             "u" > typeof PointerEvent &&
                 (n.removeEventListener("pointerdown", w, !0),
                 n.removeEventListener("pointermove", w, !0),
@@ -104,9 +104,9 @@ function S() {
 }
 "u" > typeof document &&
     ("loading" !== (n = (0, a.TW)(void 0)).readyState
-        ? C(void 0)
+        ? x(void 0)
         : n.addEventListener("DOMContentLoaded", () => {
-              C(void 0);
+              x(void 0);
           }));
 let P = new Set(["checkbox", "radio", "range", "color", "file", "image", "button", "submit", "reset"]);
 r.d(
@@ -117,7 +117,7 @@ r.d(
             ((f = e), v(e, null));
         },
         K7: function (e, t, r) {
-            (C(),
+            (x(),
                 (0, d.useEffect)(() => {
                     if (r?.enabled === !1) return;
                     let t = (t, n) => {
@@ -153,7 +153,7 @@ r.d(
             return f;
         },
         lb: function () {
-            C();
+            x();
             let [e, t] = (0, d.useState)(f);
             return (
                 (0, d.useEffect)(() => {

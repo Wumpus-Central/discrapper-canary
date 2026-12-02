@@ -1,4 +1,5 @@
 !(function (t) {
+    "use strict";
     var r,
         n = Object.prototype,
         i = n.hasOwnProperty,
@@ -107,14 +108,14 @@
         _ = w && w(w(M([])));
     _ && _ !== n && i.call(_, o) && (b = _);
     var E = (v.prototype = g.prototype = Object.create(b));
-    function x(e) {
+    function C(e) {
         ["next", "throw", "return"].forEach(function (t) {
             e[t] = function (e) {
                 return this._invoke(t, e);
             };
         });
     }
-    function C(e) {
+    function x(e) {
         var t;
         this._invoke = function (r, n) {
             function a() {
@@ -200,20 +201,20 @@
         (u.awrap = function (e) {
             return { __await: e };
         }),
-        x(C.prototype),
-        (C.prototype[s] = function () {
+        C(x.prototype),
+        (x.prototype[s] = function () {
             return this;
         }),
-        (u.AsyncIterator = C),
+        (u.AsyncIterator = x),
         (u.async = function (e, t, r, n) {
-            var i = new C(c(e, t, r, n));
+            var i = new x(c(e, t, r, n));
             return u.isGeneratorFunction(t)
                 ? i
                 : i.next().then(function (e) {
                       return e.done ? e.value : i.next();
                   });
         }),
-        x(E),
+        C(E),
         (E[l] = "Generator"),
         (E[o] = function () {
             return this;

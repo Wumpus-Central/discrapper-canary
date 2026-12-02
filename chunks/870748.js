@@ -14,29 +14,29 @@ var l = n(485845),
     p = n(853145),
     g = n(734057),
     x = n(31717),
-    E = n(317525),
-    S = n(287809),
+    S = n(317525),
+    E = n(287809),
     y = n(317681),
-    A = n(186306),
-    C = n(323350),
-    b = n(35277),
-    I = n(339200),
-    v = n(551483);
+    C = n(186306),
+    A = n(323350),
+    I = n(35277),
+    b = n(339200),
+    N = n(551483);
 (n(652215), n(827669));
-let N = new Set(["applicationCommandOption"]),
+let v = new Set(["applicationCommandOption"]),
     T = new Set([r.n4.ATTACHMENT]),
     k = new Set(["line", "applicationCommand"]);
-function j(e, t, n, l) {
-    let [i] = I.VW.blocks(e)[0],
-        r = (l ? (0, C.IQ)(i, { mode: "plain" }).trimEnd() : "")
+function _(e, t, n, l) {
+    let [i] = b.VW.blocks(e)[0],
+        r = (l ? (0, A.IQ)(i, { mode: "plain" }).trimEnd() : "")
             .split("\n")
             .map((e) => ({ type: "line", children: [{ text: e }] })),
         a = [r.length - 1];
-    for (let [, t] of (b.b.insertNodes(e, r, { at: v.Xg }), I.VW.blocks(e).reverse()))
-        I.PW.isAfter(t, a) && b.b.removeNodes(e, { at: t, voids: !0 });
+    for (let [, t] of (I.b.insertNodes(e, r, { at: N.Xg }), b.VW.blocks(e).reverse()))
+        b.PW.isAfter(t, a) && I.b.removeNodes(e, { at: t, voids: !0 });
     null != n && s.Gf({ channelId: t, command: null, section: null });
 }
-function _(e, t) {
+function j(e, t) {
     if (
         null == t.options ||
         1 !== t.options.length ||
@@ -46,14 +46,14 @@ function _(e, t) {
         null == y.n$(e)
     )
         return !1;
-    let n = I.VW.getFirstText(e);
+    let n = b.VW.getFirstText(e);
     if (null == n) return !1;
     let l = t.options[0],
-        i = { path: v.fP, offset: t.displayName.length + 2 },
-        r = { path: v.fP, offset: n.text.length };
+        i = { path: N.fP, offset: t.displayName.length + 2 },
+        r = { path: N.fP, offset: n.text.length };
     return (
-        !(!n.text.startsWith(`/${t.displayName} `.toLocaleLowerCase()) || I.Kh.equals(i, r)) &&
-        (b.b.textToInline(
+        !(!n.text.startsWith(`/${t.displayName} `.toLocaleLowerCase()) || b.Kh.equals(i, r)) &&
+        (I.b.textToInline(
             e,
             {
                 type: "applicationCommandOption",
@@ -110,24 +110,24 @@ function R(e) {
     }
     p && s.H2(n, m);
 }
-function O(e) {
+function w(e) {
     let t = y.n$(e);
     if (null == t) return { command: null, commandText: null };
     let [n] = t,
         l = n.children[0];
-    return I.l5.isText(l) ? { command: n.command, commandText: l.text } : { command: n.command, commandText: null };
+    return b.l5.isText(l) ? { command: n.command, commandText: l.text } : { command: n.command, commandText: null };
 }
-function w(e, t) {
+function O(e, t) {
     let n = y.O7(e)[0];
     t();
-    let l = I.ZF.toPoint(e.selection);
+    let l = b.ZF.toPoint(e.selection);
     if (null == l || n === y.O7(e)[0]) return;
-    let { command: i, commandText: r } = O(e);
+    let { command: i, commandText: r } = w(e);
     !(null == i || null == r || r.endsWith(" ")) &&
-        I.Kh.equals(l, { path: v.fP, offset: i.displayName.length + 1 }) &&
-        b.b.insertText(e, " ");
+        b.Kh.equals(l, { path: N.fP, offset: i.displayName.length + 1 }) &&
+        I.b.insertText(e, " ");
 }
-function M(e, t, n) {
+function L(e, t, n) {
     let l = e.activeCommand?.options?.find((e) => e.name === n),
         i = e.initialValues[n];
     if (null == l || null == i) return null;
@@ -135,9 +135,9 @@ function M(e, t, n) {
     let s = i.value?.toString();
     return l.type === r.n4.CHANNEL || (l.type === r.n4.MENTIONABLE && null != g.A.getChannel(s))
         ? `<#${s}>	`
-        : l.type === r.n4.USER || (l.type === r.n4.MENTIONABLE && null != S.default.getUser(s))
+        : l.type === r.n4.USER || (l.type === r.n4.MENTIONABLE && null != E.default.getUser(s))
           ? `<@${s}>`
-          : l.type === r.n4.ROLE || (l.type === r.n4.MENTIONABLE && null != E.A.getRole(t.guild_id, s ?? ""))
+          : l.type === r.n4.ROLE || (l.type === r.n4.MENTIONABLE && null != S.A.getRole(t.guild_id, s ?? ""))
             ? `<@&${s}>`
             : s;
 }
@@ -150,13 +150,13 @@ n.d(
                 insertData: n,
                 isInline: h,
                 isVoid: g,
-                onChange: E,
-                deleteBackward: S,
-                deleteForward: L,
-                deleteFragment: P,
+                onChange: S,
+                deleteBackward: E,
+                deleteForward: P,
+                deleteFragment: M,
             } = e;
             ((e.insertData = (l) => {
-                if (null != t && I.VW.isEditorEmpty(e) && l.types.includes("application/x-discord-interaction-data")) {
+                if (null != t && b.VW.isEditorEmpty(e) && l.types.includes("application/x-discord-interaction-data")) {
                     let e = JSON.parse(l.getData("application/x-discord-interaction-data")),
                         { commandKey: n, interactionOptions: i } = (0, d.Ez)(e),
                         { application: r, command: u } = o.EW({ channel: t, type: "channel" }, n);
@@ -185,35 +185,35 @@ n.d(
                 }
                 return n(l);
             }),
-                (e.isInline = (e) => !!N.has(e.type) || h(e)),
+                (e.isInline = (e) => !!v.has(e.type) || h(e)),
                 (e.isVoid = (e) => !!("applicationCommandOption" === e.type && T.has(e.optionType)) || g(e)),
                 (e.deleteBackward = (t) => {
-                    w(e, () => S(t));
+                    O(e, () => E(t));
                 }),
                 (e.deleteForward = (t) => {
-                    w(e, () => L(t));
+                    O(e, () => P(t));
                 }),
                 (e.deleteFragment = (t) => {
-                    w(e, () => P(t));
+                    O(e, () => M(t));
                 }));
             let D = null,
                 U = null,
                 V = null,
                 W = null,
-                B = null;
+                F = null;
             return (
                 (e.onChange = () => {
                     if (null != t) {
                         let n = u.A.getState(t.id),
                             a = o.j8({ channel: t, type: "channel" });
                         if (
-                            I.VW.richValue(e) !== D ||
-                            !I.Ot.equals(e.selection, U) ||
+                            b.VW.richValue(e) !== D ||
+                            !b.Ot.equals(e.selection, U) ||
                             n.activeCommand !== V ||
-                            null == B ||
-                            a.some((e, t) => B[t] !== e)
+                            null == F ||
+                            a.some((e, t) => F[t] !== e)
                         ) {
-                            let u = A.o.withMergedEntry(e, () =>
+                            let u = C.o.withMergedEntry(e, () =>
                                 (function (e) {
                                     let {
                                             editor: t,
@@ -222,24 +222,24 @@ n.d(
                                             commandChanged: u,
                                             previousOptionValues: d,
                                         } = e,
-                                        { command: h, commandText: g } = O(t),
-                                        E = n.activeCommand,
-                                        S = t.chatInputType.commands?.enabled === !0,
-                                        A = null != p.A.getPendingReply(a.id);
+                                        { command: h, commandText: g } = w(t),
+                                        S = n.activeCommand,
+                                        E = t.chatInputType.commands?.enabled === !0,
+                                        C = null != p.A.getPendingReply(a.id);
                                     if (
-                                        (!S && E?.integration_types?.includes(l.b.GUILD_INSTALL)) ||
-                                        (A &&
-                                            E?.inputType !== c.y$.BUILT_IN_TEXT &&
-                                            E?.inputType !== c.y$.BUILT_IN_INTEGRATION)
+                                        (!E && S?.integration_types?.includes(l.b.GUILD_INSTALL)) ||
+                                        (C &&
+                                            S?.inputType !== c.y$.BUILT_IN_TEXT &&
+                                            S?.inputType !== c.y$.BUILT_IN_INTEGRATION)
                                     )
                                         return (
                                             null != h
-                                                ? j(t, a.id, E, !0)
-                                                : null != E && s.Gf({ channelId: a.id, command: null, section: null }),
+                                                ? _(t, a.id, S, !0)
+                                                : null != S && s.Gf({ channelId: a.id, command: null, section: null }),
                                             null
                                         );
                                     if (null != h) {
-                                        if (I.VW.isEditorEmpty(t) || null == E) return (j(t, a.id, E, !1), null);
+                                        if (b.VW.isEditorEmpty(t) || null == S) return (_(t, a.id, S, !1), null);
                                         let e = `/${h.displayName}`;
                                         if (
                                             null == g ||
@@ -247,20 +247,20 @@ n.d(
                                             (0 === y.O7(t).length && (g.length < e.length + 1 || " " !== g[e.length]))
                                         )
                                             return (
-                                                i.A.clearDraftCommand(a.id, x.C.ChannelMessage), j(t, a.id, E, !0), null
+                                                i.A.clearDraftCommand(a.id, x.C.ChannelMessage), _(t, a.id, S, !0), null
                                             );
                                     } else {
-                                        if (null != E && u) {
+                                        if (null != S && u) {
                                             let e = (function (e, t, n) {
                                                     let l,
                                                         { initialValues: i, activeCommand: r } = n;
                                                     if (null == r) return null;
                                                     let s = (r.options?.length ?? 0) > 0 ? y.pY(e, r) : null,
-                                                        a = (0, C.WO)(I.VW.richValue(e), {
+                                                        a = (0, A.WO)(b.VW.richValue(e), {
                                                             mode: "raw",
                                                             range: {
-                                                                anchor: I.VW.start(e, []),
-                                                                focus: s?.[0]?.keyRange.anchor ?? I.VW.end(e, []),
+                                                                anchor: b.VW.start(e, []),
+                                                                focus: s?.[0]?.keyRange.anchor ?? b.VW.end(e, []),
                                                             },
                                                         }),
                                                         o = "",
@@ -278,7 +278,7 @@ n.d(
                                                         if (null != s)
                                                             for (let l of s) {
                                                                 e.add(l.name);
-                                                                let i = M(n, t, l.name) ?? l.text,
+                                                                let i = L(n, t, l.name) ?? l.text,
                                                                     r = {
                                                                         type: "applicationCommandOption",
                                                                         optionName: l.name,
@@ -294,7 +294,7 @@ n.d(
                                                                 let e, i;
                                                                 o.length > 0 && !T.has(l.type)
                                                                     ? ((e = o), (o = ""))
-                                                                    : (e = (i = M(n, t, l.name)) ?? "");
+                                                                    : (e = (i = L(n, t, l.name)) ?? "");
                                                                 let r = {
                                                                     type: "applicationCommandOption",
                                                                     optionName: l.name,
@@ -323,45 +323,45 @@ n.d(
                                                             displayName: r.displayName,
                                                         },
                                                     };
-                                                    I.VW.withoutNormalizing(e, () => {
-                                                        for (let [, t] of (b.b.insertNodes(e, [p], { at: v.Xg }),
-                                                        I.VW.blocks(e).reverse()))
-                                                            I.PW.isAfter(t, v.Xg) &&
-                                                                b.b.removeNodes(e, { at: t, voids: !0 });
+                                                    b.VW.withoutNormalizing(e, () => {
+                                                        for (let [, t] of (I.b.insertNodes(e, [p], { at: N.Xg }),
+                                                        b.VW.blocks(e).reverse()))
+                                                            b.PW.isAfter(t, N.Xg) &&
+                                                                I.b.removeNodes(e, { at: t, voids: !0 });
                                                     });
                                                     let g = null;
                                                     return (
                                                         null != m
-                                                            ? (b.b.selectCommandOption(e, m.optionName),
+                                                            ? (I.b.selectCommandOption(e, m.optionName),
                                                               (g = m.optionName))
                                                             : null != f
-                                                              ? (b.b.selectCommandOption(e, f.optionName, !1),
+                                                              ? (I.b.selectCommandOption(e, f.optionName, !1),
                                                                 (g = f.optionName))
-                                                              : b.b.resetSelectionToEditorEnd(e),
-                                                        null == f && _(e, r),
+                                                              : I.b.resetSelectionToEditorEnd(e),
+                                                        null == f && j(e, r),
                                                         g
                                                     );
                                                 })(t, a, n),
-                                                l = y.SQ(t, E, a.id);
+                                                l = y.SQ(t, S, a.id);
                                             return (
                                                 R({
                                                     guildId: a.guild_id,
                                                     channelId: a.id,
-                                                    command: E,
+                                                    command: S,
                                                     activeOption: e,
                                                     currentOptionValues: l,
                                                     previousOptionValues: null,
                                                     validateAll: !0,
                                                     allowEmpty: !0,
                                                 }),
-                                                { commandId: E.id, optionValues: l }
+                                                { commandId: S.id, optionValues: l }
                                             );
                                         }
-                                        if (null != E && !u)
+                                        if (null != S && !u)
                                             return (s.Gf({ channelId: a.id, command: null, section: null }), null);
-                                        let e = I.VW.richValue(t)[0],
+                                        let e = b.VW.richValue(t)[0],
                                             l = e.children[0];
-                                        if (k.has(e.type) && I.l5.isText(l)) {
+                                        if (k.has(e.type) && b.l5.isText(l)) {
                                             let e = (function (e, t) {
                                                 if (!e.startsWith("/")) return null;
                                                 let n = (0, m.p)(t, e, x.A.getDraftCommand(t.id, x.C.ChannelMessage));
@@ -395,16 +395,16 @@ n.d(
                                                 );
                                         }
                                     }
-                                    if (null != E && null != h) {
+                                    if (null != S && null != h) {
                                         !(function (e, t) {
                                             if (null == t.options || 0 === t.options.length) return !1;
                                             let n = y.pY(e, t);
                                             return (
                                                 0 !== n.length &&
-                                                (I.VW.withoutNormalizing(e, () => {
+                                                (b.VW.withoutNormalizing(e, () => {
                                                     for (let t = n.length - 1; t >= 0; t--) {
                                                         let l = n[t];
-                                                        b.b.textToInline(
+                                                        I.b.textToInline(
                                                             e,
                                                             {
                                                                 type: "applicationCommandOption",
@@ -416,22 +416,22 @@ n.d(
                                                             { anchor: l.keyRange.anchor, focus: l.valueRange.focus },
                                                         );
                                                     }
-                                                    let t = I.VW.getFirstText(e);
+                                                    let t = b.VW.getFirstText(e);
                                                     if (null == t) return !1;
                                                     let l = t.text.trim();
                                                     t.text !== l &&
-                                                        b.b.textToText(e, l, {
-                                                            anchor: { path: v.fP, offset: 0 },
-                                                            focus: { path: v.fP, offset: t.text.length },
+                                                        I.b.textToText(e, l, {
+                                                            anchor: { path: N.fP, offset: 0 },
+                                                            focus: { path: N.fP, offset: t.text.length },
                                                         });
                                                 }),
                                                 !0)
                                             );
-                                        })(t, E) && _(t, E);
-                                        let e = y.SQ(t, E, a.id),
-                                            n = I.VW.above(t, {
+                                        })(t, S) && j(t, S);
+                                        let e = y.SQ(t, S, a.id),
+                                            n = b.VW.above(t, {
                                                 match: (e) =>
-                                                    I.VW.isInline(t, e) && "applicationCommandOption" === e.type,
+                                                    b.VW.isInline(t, e) && "applicationCommandOption" === e.type,
                                                 mode: "lowest",
                                             }),
                                             l = n?.[0].optionName ?? null;
@@ -439,7 +439,7 @@ n.d(
                                             R({
                                                 guildId: a.guild_id,
                                                 channelId: a.id,
-                                                command: E,
+                                                command: S,
                                                 activeOption: l,
                                                 currentOptionValues: e,
                                                 previousOptionValues: d,
@@ -459,17 +459,17 @@ n.d(
                                 }),
                             );
                             if (null != u) {
-                                let t = A.o.currentEntry(e);
+                                let t = C.o.currentEntry(e);
                                 (null != t && (t.commandId = u.commandId), (W = u.optionValues));
                             } else W = null;
-                            ((D = I.VW.richValue(e)), (U = e.selection), (V = n.activeCommand), (B = a));
+                            ((D = b.VW.richValue(e)), (U = e.selection), (V = n.activeCommand), (F = a));
                         }
                     }
-                    E();
+                    S();
                 }),
                 e
             );
         },
-        t: j,
+        t: _,
     },
 );

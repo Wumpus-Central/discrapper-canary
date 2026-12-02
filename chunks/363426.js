@@ -1,4 +1,4 @@
-r.d(t, { Sc: () => A, BP: () => C, t7: () => T, $Q: () => M });
+r.d(t, { Sc: () => A, BP: () => x, t7: () => T, $Q: () => M });
 var n = r(980807),
     i = r(592026),
     a = r(582510),
@@ -55,8 +55,8 @@ var g = r(997401),
     w = r(736570),
     _ = r(599291),
     E = r(808529),
-    x = r(77692);
-let C = (0, h.createContext)(null),
+    C = r(77692);
+let x = (0, h.createContext)(null),
     T = (0, h.createContext)(null),
     S = (0, h.createContext)(null),
     P = (0, h.createContext)(null),
@@ -107,8 +107,8 @@ let C = (0, h.createContext)(null),
                 groupProps: w,
                 labelProps: _,
                 descriptionProps: E,
-                errorMessageProps: x,
-                ...C
+                errorMessageProps: C,
+                ...x
             } = (function (e, t) {
                 let { isDisabled: r, name: n, form: i, validationBehavior: a = "aria" } = e,
                     { isInvalid: o, validationErrors: s, validationDetails: p } = t.displayValidation,
@@ -164,8 +164,8 @@ let C = (0, h.createContext)(null),
                     values: [
                         [P, m],
                         [o.I, { ..._, ref: y, elementType: "span" }],
-                        [s.h, { slots: { description: E, errorMessage: x } }],
-                        [i.C, C],
+                        [s.h, { slots: { description: E, errorMessage: C } }],
+                        [i.C, x],
                     ],
                 },
                 T.children,
@@ -175,7 +175,7 @@ let C = (0, h.createContext)(null),
     k = (0, h.createContext)(null),
     A = (0, h.forwardRef)(function (e, t) {
         let { inputRef: r = null, ...i } = e;
-        [e, t] = (0, n.JT)(i, t, C);
+        [e, t] = (0, n.JT)(i, t, x);
         let [o, s] = (function (e, t) {
             let { validationBehavior: r } = (0, n.CC)(a.c) || {},
                 i = e.validationBehavior ?? r ?? "native",
@@ -288,7 +288,7 @@ let C = (0, h.createContext)(null),
             } = (0, h.useContext)(k),
             { isFocused: y, isFocusVisible: v, focusProps: b } = (0, w.o)(),
             E = o || s,
-            { hoverProps: C, isHovered: T } = (0, _.M)({ ...e, isDisabled: E }),
+            { hoverProps: x, isHovered: T } = (0, _.M)({ ...e, isDisabled: E }),
             S = (0, n.Sl)({
                 ...e,
                 defaultClassName: p,
@@ -312,7 +312,7 @@ let C = (0, h.createContext)(null),
             h.createElement(
                 n.tT.label,
                 {
-                    ...(0, c.v)(P, r, C, S),
+                    ...(0, c.v)(P, r, x, S),
                     ref: t,
                     slot: e.slot || void 0,
                     "data-selected": a || void 0,
@@ -326,7 +326,7 @@ let C = (0, h.createContext)(null),
                     "data-invalid": d || void 0,
                     "data-required": g || void 0,
                 },
-                h.createElement(x.s, { elementType: "span" }, h.createElement("input", { ...(0, c.v)(i, b), ref: f })),
+                h.createElement(C.s, { elementType: "span" }, h.createElement("input", { ...(0, c.v)(i, b), ref: f })),
                 S.children,
             )
         );

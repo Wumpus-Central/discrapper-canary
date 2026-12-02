@@ -1,1 +1,1 @@
-p.exports = { K: "cardPlacement_9tXtMM" };
+t.exports = { K: "cardPlacement_9tXtMM" };

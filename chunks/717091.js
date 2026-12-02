@@ -11,7 +11,7 @@ var n =
     (t.parseDate = function (e, r, n) {
         return t.casual.parseDate(e, r, n);
     }),
-    (t.createCasualConfiguration = C),
+    (t.createCasualConfiguration = x),
     (t.createConfiguration = T));
 let i = n(r(223255)),
     a = n(r(435798)),
@@ -32,8 +32,8 @@ let i = n(r(223255)),
     w = r(329454),
     _ = n(r(629929)),
     E = n(r(861797)),
-    x = n(r(104796));
-function C(e = !1) {
+    C = n(r(104796));
+function x(e = !1) {
     let t = T(!1, e);
     return (
         t.parsers.unshift(new g.default()),
@@ -59,9 +59,9 @@ function T(e = !0, t = !1) {
                 new d.default(e),
                 new f.default(e),
             ],
-            refiners: [new x.default(), new h.default(), new p.default()],
+            refiners: [new C.default(), new h.default(), new p.default()],
         },
         e,
     );
 }
-((t.casual = new w.Chrono(C(!1))), (t.strict = new w.Chrono(T(!0, !1))), (t.GB = new w.Chrono(T(!1, !0))));
+((t.casual = new w.Chrono(x(!1))), (t.strict = new w.Chrono(T(!0, !1))), (t.GB = new w.Chrono(T(!1, !0))));

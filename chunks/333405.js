@@ -373,8 +373,8 @@ function E(e, t) {
             t.send(void 0 === r ? null : r));
     }),
     (g.agent = () => new h()));
-for (var x = 0, C = ["GET", "POST", "OPTIONS", "PATCH", "PUT", "DELETE"]; x < C.length; x++) {
-    let e = C[x];
+for (var C = 0, x = ["GET", "POST", "OPTIONS", "PATCH", "PUT", "DELETE"]; C < x.length; C++) {
+    let e = x[C];
     h.prototype[e.toLowerCase()] = function (t, r) {
         let n = new g.Request(e, t);
         return (this._setDefaults(n), r && n.end(r), n);

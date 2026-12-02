@@ -45,7 +45,7 @@ r.d(
                     },
                 }),
                 E = (0, d.useRef)(void 0),
-                x = (n, i, a, o) => {
+                C = (n, i, a, o) => {
                     if (r.current && !e.isDisabled && t.values.every((e, r) => !t.isThumbDragging(r))) {
                         let e,
                             { height: s, width: l, top: u, left: c } = r.current.getBoundingClientRect(),
@@ -67,18 +67,18 @@ r.d(
                               (E.current = i),
                               t.setThumbDragging(v.current, !0),
                               t.setThumbValue(e, f),
-                              g(window, "mouseup", C, !1),
-                              g(window, "touchend", C, !1),
-                              g(window, "pointerup", C, !1))
+                              g(window, "mouseup", x, !1),
+                              g(window, "touchend", x, !1),
+                              g(window, "pointerup", x, !1))
                             : (v.current = null);
                     }
                 },
-                C = (e) => {
+                x = (e) => {
                     (e.pointerId ?? e.changedTouches?.[0].identifier) === E.current &&
                         (null != v.current && (t.setThumbDragging(v.current, !1), (v.current = null)),
-                        y(window, "mouseup", C, !1),
-                        y(window, "touchend", C, !1),
-                        y(window, "pointerup", C, !1));
+                        y(window, "mouseup", x, !1),
+                        y(window, "touchend", x, !1),
+                        y(window, "pointerup", x, !1));
                 };
             return (
                 "htmlFor" in f &&
@@ -97,14 +97,14 @@ r.d(
                                     e.altKey ||
                                     e.ctrlKey ||
                                     e.metaKey ||
-                                    x(e, void 0, e.clientX, e.clientY);
+                                    C(e, void 0, e.clientX, e.clientY);
                             },
                             onPointerDown(e) {
                                 ("mouse" === e.pointerType && (0 !== e.button || e.altKey || e.ctrlKey || e.metaKey)) ||
-                                    x(e, e.pointerId, e.clientX, e.clientY);
+                                    C(e, e.pointerId, e.clientX, e.clientY);
                             },
                             onTouchStart(e) {
-                                x(
+                                C(
                                     e,
                                     e.changedTouches[0].identifier,
                                     e.changedTouches[0].clientX,

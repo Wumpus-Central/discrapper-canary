@@ -2,8 +2,8 @@ var l = e(620632),
     i = e(73153),
     _ = e(803306),
     u = e(382483),
-    a = e(287809),
-    o = e(517244),
+    o = e(287809),
+    a = e(517244),
     r = e(513845),
     s = e(233470),
     c = e(260498),
@@ -28,7 +28,7 @@ async function h(n, t, e) {
         null !== e && A(n, t, e));
 }
 function A(n, t, e) {
-    t ? e?.integrationInstalled !== !0 || e.botPermissionsChanged || (0, o.k)(n) : (0, r.R2)(n);
+    t ? e?.integrationInstalled !== !0 || e.botPermissionsChanged || (0, a.k)(n) : (0, r.R2)(n);
 }
 e.d(
     t,
@@ -71,20 +71,20 @@ e.d(
                                   missingViews: [],
                               },
                 });
-            let o = a.default.getCurrentUser()?.id;
-            return (null != o && (0, _.eO)(o).catch(() => {}), !0);
+            let a = o.default.getCurrentUser()?.id;
+            return (null != a && (0, _.eO)(a).catch(() => {}), !0);
         },
         tZ: async function (n, t) {
             let { isPreview: e, install: l } = t,
                 i = c.Ay.getProject(n),
                 _ = null == i ? null : e ? i.preview_application_id : i.application_id,
                 u = !e || null != l,
-                a = null != _ ? h(_, e, u ? l : null) : null,
-                { bot_permissions_changed: o, integration_installed: r, project: p } = (await (0, s.U1)(n)).body,
+                o = null != _ ? h(_, e, u ? l : null) : null,
+                { bot_permissions_changed: a, integration_installed: r, project: p } = (await (0, s.U1)(n)).body,
                 d = e ? p.preview_application_id : p.application_id;
             if (null != d) {
-                let n = { integrationInstalled: r, botPermissionsChanged: o };
-                d !== _ || null == a ? await h(d, e, n) : (await a, u || A(d, e, n));
+                let n = { integrationInstalled: r, botPermissionsChanged: a };
+                d !== _ || null == o ? await h(d, e, n) : (await o, u || A(d, e, n));
             }
         },
     },

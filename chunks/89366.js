@@ -2,7 +2,7 @@ var i = n(855986),
     s = n(287809),
     l = n(166403),
     r = n(241572),
-    a = n(682901);
+    o = n(682901);
 n.d(
     t,
     {},
@@ -17,7 +17,7 @@ n.d(
             return e?.hasActiveTrial ? t?.premiumType : null;
         },
         qD: function () {
-            return a.MB.map((e) => r.A.getUserTrialOffer(e))
+            return o.MB.map((e) => r.A.getUserTrialOffer(e))
                 .filter((e) => null != e && !e.hasExpired)
                 .shift();
         },

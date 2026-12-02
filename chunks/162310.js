@@ -14,7 +14,7 @@ var n =
         t.Chrono =
             void 0),
     (t.createCasualConfiguration = E),
-    (t.createConfiguration = x),
+    (t.createConfiguration = C),
     (t.parse = function (e, r, n) {
         return t.casual.parse(e, r, n);
     }),
@@ -76,7 +76,7 @@ let b = n(r(629929)),
     w = n(r(632467)),
     _ = n(r(886217));
 function E() {
-    let e = x(!1);
+    let e = C(!1);
     return (
         e.parsers.unshift(new f.default()),
         e.parsers.unshift(new p.default()),
@@ -86,7 +86,7 @@ function E() {
         e
     );
 }
-function x(e) {
+function C(e) {
     return (0, d.includeCommonConfiguration)(
         {
             parsers: [
@@ -103,4 +103,4 @@ function x(e) {
         e,
     );
 }
-((t.casual = new g.Chrono(E())), (t.strict = new g.Chrono(x(!0))));
+((t.casual = new g.Chrono(E())), (t.strict = new g.Chrono(C(!0))));

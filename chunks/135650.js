@@ -1,4 +1,4 @@
-_.exports = {
+t.exports = {
     nM: "row__Bgzj0",
     EY: "nameplated__Bgzj0",
     Qs: "content__Bgzj0",

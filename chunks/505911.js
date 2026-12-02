@@ -59,11 +59,11 @@ function E(e) {
     var t = parseFloat(e);
     return t < 0 ? 0 : t > 1 ? 255 : Math.round(255 * t);
 }
-function x(e) {
+function C(e) {
     var t = parseFloat(e);
     return t < 0 ? 0 : t > 100 ? 1 : t / 100;
 }
-function C(e) {
+function x(e) {
     var t,
         r =
             "number" == typeof e
@@ -85,9 +85,9 @@ function C(e) {
                             : (t = m.exec(e))
                               ? parseInt(t[1] + t[1] + t[2] + t[2] + t[3] + t[3] + t[4] + t[4], 16) >>> 0
                               : (t = f.exec(e))
-                                ? (255 | b(_(t[1]), x(t[2]), x(t[3]))) >>> 0
+                                ? (255 | b(_(t[1]), C(t[2]), C(t[3]))) >>> 0
                                 : (t = p.exec(e))
-                                  ? (b(_(t[1]), x(t[2]), x(t[3])) | E(t[4])) >>> 0
+                                  ? (b(_(t[1]), C(t[2]), C(t[3])) | E(t[4])) >>> 0
                                   : null;
     return null === r
         ? e
@@ -110,7 +110,7 @@ var T = /[+\-]?(?:0|[1-9]\d*)(?:\.\d*)?(?:[eE][+\-]?\d+)?/g,
     k = function (e) {
         n || (n = v.colorNames ? RegExp("(" + Object.keys(v.colorNames).join("|") + ")", "g") : /^\b$/);
         var t = e.output.map(function (e) {
-                return (0, a.oq)(e).replace(S, C).replace(n, C);
+                return (0, a.oq)(e).replace(S, x).replace(n, x);
             }),
             r = t.map(function (e) {
                 return e.match(T).map(Number);

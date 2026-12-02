@@ -13,64 +13,64 @@ var l = n(477900),
     p = n(39623),
     g = n(559106),
     x = n(750506),
-    E = n(267102),
-    S = n(186306),
+    S = n(267102),
+    E = n(186306),
     y = n(339871),
-    A = n(339200),
-    C = n(792996),
-    b = n(9287);
-function I(e) {
+    C = n(339200),
+    A = n(792996),
+    I = n(9287);
+function b(e) {
     let { slateEditor: t, options: n, iconClassName: i, dividerClassName: r } = e;
     return null == t
         ? null
         : (0, l.jsxs)("div", {
-              className: b.Uo,
+              className: I.Uo,
               children: [
-                  (0, l.jsx)(v, {
+                  (0, l.jsx)(N, {
                       slateEditor: t,
                       markdownSyntax: "bold",
-                      children: (0, l.jsx)(u.BoldIcon, { size: "md", color: "currentColor", className: s()(b.Kk, i) }),
+                      children: (0, l.jsx)(u.BoldIcon, { size: "md", color: "currentColor", className: s()(I.Kk, i) }),
                   }),
-                  (0, l.jsx)(v, {
+                  (0, l.jsx)(N, {
                       slateEditor: t,
                       markdownSyntax: "italics",
                       children: (0, l.jsx)(c.ItalicIcon, {
                           size: "md",
                           color: "currentColor",
-                          className: s()(b.Kk, i),
+                          className: s()(I.Kk, i),
                       }),
                   }),
-                  (0, l.jsx)(v, {
+                  (0, l.jsx)(N, {
                       slateEditor: t,
                       markdownSyntax: "underline",
                       children: (0, l.jsx)(d.UnderlineIcon, {
                           size: "md",
                           color: "currentColor",
-                          className: s()(b.Kk, i),
+                          className: s()(I.Kk, i),
                       }),
                   }),
-                  (0, l.jsx)(v, {
+                  (0, l.jsx)(N, {
                       slateEditor: t,
                       markdownSyntax: "strikethrough",
                       children: (0, l.jsx)(h.StrikethroughIcon, {
                           size: "md",
                           color: "currentColor",
-                          className: s()(b.Kk, i),
+                          className: s()(I.Kk, i),
                       }),
                   }),
-                  (0, l.jsx)("div", { className: s()(b.yF, r) }),
+                  (0, l.jsx)("div", { className: s()(I.yF, r) }),
                   !n?.disableBlockQuotes &&
-                      (0, l.jsx)(N, {
+                      (0, l.jsx)(v, {
                           slateEditor: t,
                           blockType: "blockQuote",
                           children: (0, l.jsx)(m.QuoteIcon, {
                               size: "md",
                               color: "currentColor",
-                              className: s()(b.Kk, i),
+                              className: s()(I.Kk, i),
                           }),
                       }),
                   !n?.disableInlineCode &&
-                      (0, l.jsx)(v, {
+                      (0, l.jsx)(N, {
                           slateEditor: t,
                           markdownSyntax: "inlineCode",
                           children: (0, l.jsx)(f.AngleBracketsIcon, {
@@ -78,22 +78,22 @@ function I(e) {
                               width: 20,
                               height: 20,
                               color: "currentColor",
-                              className: s()(b.Kk, i),
+                              className: s()(I.Kk, i),
                           }),
                       }),
-                  (0, l.jsx)(v, {
+                  (0, l.jsx)(N, {
                       slateEditor: t,
                       markdownSyntax: "spoiler",
-                      children: (0, l.jsx)(p.EyeIcon, { size: "md", color: "currentColor", className: s()(b.Kk, i) }),
+                      children: (0, l.jsx)(p.EyeIcon, { size: "md", color: "currentColor", className: s()(I.Kk, i) }),
                   }),
               ],
           });
 }
-function v(e) {
+function N(e) {
     let { slateEditor: t, markdownSyntax: n, children: i } = e,
         r = !1;
     if (t?.selection != null) {
-        let [e, l] = A.ZF.edges(t.selection);
+        let [e, l] = C.ZF.edges(t.selection);
         r = null != (0, y.Sx)(t, e, l).before[n];
     }
     return (0, l.jsx)(g.vN, {
@@ -101,41 +101,41 @@ function v(e) {
             "aria-label": (function (e) {
                 switch (e) {
                     case "bold":
-                        return C.intl.string(C.t.XI2CUr);
+                        return A.intl.string(A.t.XI2CUr);
                     case "italics":
-                        return C.intl.string(C.t.a96YKu);
+                        return A.intl.string(A.t.a96YKu);
                     case "underline":
-                        return C.intl.string(C.t.PdIYwI);
+                        return A.intl.string(A.t.PdIYwI);
                     case "strikethrough":
-                        return C.intl.string(C.t["63uDvE"]);
+                        return A.intl.string(A.t["63uDvE"]);
                     case "inlineCode":
-                        return C.intl.string(C.t.iBerkZ);
+                        return A.intl.string(A.t.iBerkZ);
                     case "spoiler":
-                        return C.intl.string(C.t["F+x38C"]);
+                        return A.intl.string(A.t["F+x38C"]);
                 }
             })(n),
             "aria-pressed": r,
-            className: b.x6,
+            className: I.x6,
             onClick: function () {
-                null != t && S.o.withSingleEntry(t, () => (0, y.Px)(t, n));
+                null != t && E.o.withSingleEntry(t, () => (0, y.Px)(t, n));
             },
             children: i,
         }),
     });
 }
-function N(e) {
+function v(e) {
     let { blockType: t, slateEditor: n, children: i } = e,
-        r = null != n ? A.VW.getCurrentBlock(n) : null,
-        s = null != r && A.AS.isType(r[0], t);
+        r = null != n ? C.VW.getCurrentBlock(n) : null,
+        s = null != r && C.AS.isType(r[0], t);
     return (0, l.jsx)(g.vN, {
         children: (0, l.jsx)("button", {
             "aria-label": (function (e) {
-                if ("blockQuote" === e) return C.intl.string(C.t.svB7eY);
+                if ("blockQuote" === e) return A.intl.string(A.t.svB7eY);
             })(t),
             "aria-pressed": s,
-            className: b.x6,
+            className: I.x6,
             onClick: function () {
-                null != n && S.o.withSingleEntry(n, () => (0, y.fO)(n, t));
+                null != n && E.o.withSingleEntry(n, () => (0, y.fO)(n, t));
             },
             children: i,
         }),
@@ -150,7 +150,7 @@ n.d(
                 u = i.useRef(null),
                 [c, d] = i.useState(!1),
                 h = i.useRef(null),
-                m = i.useContext(E.Ay),
+                m = i.useContext(S.Ay),
                 f = i.useCallback(() => {
                     (d(!1), clearTimeout(h.current));
                 }, []),
@@ -198,9 +198,9 @@ n.d(
                         }
                     );
                 }, [m, f, p, g]));
-            let { x: S, y } = i.useMemo(() => {
+            let { x: E, y } = i.useMemo(() => {
                     let e = t();
-                    if (e?.selection == null || A.ZF.isCollapsed(e.selection) || !c) return { x: null, y: null };
+                    if (e?.selection == null || C.ZF.isCollapsed(e.selection) || !c) return { x: null, y: null };
                     let l = a.rL.findDocumentOrShadowRoot(e),
                         i = l.getSelection();
                     if (null == i || null == i.focusNode || null == i.anchorNode || i.isCollapsed)
@@ -221,15 +221,15 @@ n.d(
                         y: Math.max(n.current?.getBoundingClientRect()?.y ?? 0, Math.min(u.y, s.y)),
                     };
                 }, [n, c, t]),
-                [C, v] = i.useState(0),
-                [N, T] = i.useState(0);
+                [A, N] = i.useState(0),
+                [v, T] = i.useState(0);
             if (
                 (i.useLayoutEffect(() => {
-                    if (null == S || null == y || null == u.current) return;
+                    if (null == E || null == y || null == u.current) return;
                     let e = u.current.getBoundingClientRect();
-                    (T(e.width / 2), v(e.height + 12));
-                }, [S, y]),
-                null == S || null == y)
+                    (T(e.width / 2), N(e.height + 12));
+                }, [E, y]),
+                null == E || null == y)
             )
                 return null;
             let k = t();
@@ -239,18 +239,18 @@ n.d(
                       children: (0, l.jsx)("div", {
                           id: "slate-toolbar",
                           ref: u,
-                          className: b.KE,
-                          style: { top: y - C, left: S - N },
+                          className: I.KE,
+                          style: { top: y - A, left: E - v },
                           onMouseDown: (e) => {
                               (e.preventDefault(), e.stopPropagation());
                           },
                           onMouseUp: (e) => {
                               e.stopPropagation();
                           },
-                          children: (0, l.jsx)(I, { slateEditor: k, options: r }),
+                          children: (0, l.jsx)(b, { slateEditor: k, options: r }),
                       }),
                   });
         },
-        P: I,
+        P: b,
     },
 );

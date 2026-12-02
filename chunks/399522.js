@@ -44,8 +44,8 @@ r.d(
                 v = l(e.value, e.defaultValue, e.onChangeEnd),
                 [b, w] = (0, i.P)(m, g, y),
                 [_] = (0, a.useState)(b),
-                [E, x] = (0, a.useState)(Array(b.length).fill(!1)),
-                C = (0, a.useRef)(Array(b.length).fill(!0)),
+                [E, C] = (0, a.useState)(Array(b.length).fill(!1)),
+                x = (0, a.useRef)(Array(b.length).fill(!0)),
                 [T, S] = (0, a.useState)(void 0),
                 P = (0, a.useRef)(b),
                 M = (0, a.useRef)(E);
@@ -59,7 +59,7 @@ r.d(
                 return e === b.length - 1 ? u : b[e + 1];
             }
             function O(e) {
-                return C.current[e];
+                return x.current[e];
             }
             function I(e, r) {
                 if (t || !O(e)) return;
@@ -111,7 +111,7 @@ r.d(
                     ((M.current = o(M.current, e, r)),
                         (n = M.current),
                         (M.current = n),
-                        x(n),
+                        C(n),
                         v && i && !M.current.some(Boolean) && v(P.current));
                 },
                 focusedThumb: T,
@@ -125,7 +125,7 @@ r.d(
                 getPercentValue: L,
                 isThumbEditable: O,
                 setThumbEditable: function (e, t) {
-                    C.current[e] = t;
+                    x.current[e] = t;
                 },
                 incrementThumb: function (e) {
                     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 1,
