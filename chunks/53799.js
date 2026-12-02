@@ -592,36 +592,29 @@ let eR = (0, z.L_)((e, t, n) => {
                             return { text: i, prefix: r, wholeWord: e.length < 3 };
                         });
                 })(t, i, o),
-                E = l().memoize((e) => {
-                    let t = K.default.getUser(e);
-                    return [t?.username, en.Ay.getGlobalName(t), j.A.getNickname(e), ...x.Ay.getNicknames(e)]
-                        .filter(X.Vq)
-                        .map(o);
-                }),
-                A = {
+                E = {
                     exactQuery: RegExp(`^${Z.A.escape(s)}`, "i"),
                     containQuery: RegExp(Z.A.escape(s), "i"),
                     queryLower: s,
                 },
+                A = l().memoize((e) => {
+                    let t = K.default.getUser(e),
+                        n = [t?.username, en.Ay.getGlobalName(t), j.A.getNickname(e)].filter(X.Vq).map(o),
+                        r = 0;
+                    if (null != t) for (let e of n) r = Math.max(r, Math.min(5, eg(e, E, i)));
+                    return { score: r, names: d.length > 1 ? [...n, ...x.Ay.getNicknames(e).map(o)] : n };
+                }),
                 f = l()(_.A.getMutablePrivateChannels()).values().value(),
                 h = [];
             for (let e of f) {
                 if (!e.isMultiUserDM() || !r(e)) continue;
                 let t = (0, u.m1)(e, K.default, j.A).toLocaleLowerCase(),
                     n = (0, et.sS)((0, et.S8)(t)),
-                    s = eg(n, A, i),
+                    s = eg(n, E, i),
                     l = [];
                 for (let t of e.recipients) {
-                    let e = K.default.getUser(t);
-                    if (null == e) continue;
-                    let n = e.username,
-                        i = en.Ay.getGlobalName(e),
-                        r = j.A.getNickname(t);
-                    (null != n && l.push(n), null != i && l.push(i), null != r && l.push(r));
-                }
-                for (let e of l) {
-                    let t = Math.min(5, eg((0, et.sS)((0, et.S8)(e.toLocaleLowerCase())), A, i));
-                    t > s && (s = t);
+                    let e = A(t);
+                    (e.score > s && (s = e.score), l.push(e.names));
                 }
                 (d.length > 1 &&
                     (function (e, t) {
@@ -652,7 +645,7 @@ let eR = (0, z.L_)((e, t, n) => {
                                 return !1;
                             })(t, new Set()),
                         );
-                    })(d, e.recipients.map(E)) &&
+                    })(d, l) &&
                     (s = Math.max(s, 8)),
                     s > 0 &&
                         h.push({
