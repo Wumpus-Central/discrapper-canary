@@ -3,6 +3,7 @@ e.exports = {
     VA: "composerRow_CQ1SDL",
     wg: "composerGlow_CQ1SDL",
     EB: "composerGlowVisible_CQ1SDL",
+    bp: "composerHighlight_CQ1SDL",
     LP: "composerGlowTop_CQ1SDL",
     L3: "composerGlowBottom_CQ1SDL",
     ar: "composerHintOverlay_CQ1SDL",

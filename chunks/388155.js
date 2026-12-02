@@ -1,4 +1,5 @@
 t.exports = {
+    Os: "group_l7oXIt",
     vR: "tabs_l7oXIt",
     e$: "fadeLeft_l7oXIt",
     Rh: "fadeRight_l7oXIt",

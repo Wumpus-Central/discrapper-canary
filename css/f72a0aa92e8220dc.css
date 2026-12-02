@@ -1,10 +1,23 @@
+.add_GIXXpr {
+    display: flex;
+    flex: none
+}
+
+.group_l7oXIt {
+    flex: 1 1 auto
+}
+
+.group_l7oXIt,
 .tabs_l7oXIt {
     align-items: center;
     display: flex;
-    flex: 1 1 auto;
     gap: var(--space-8);
+    min-width: 0
+}
+
+.tabs_l7oXIt {
+    flex: 0 1 auto;
     margin-block: calc(var(--space-4)*-1);
-    min-width: 0;
     overflow-x: auto;
     overflow-y: hidden;
     padding-block: var(--space-4);
@@ -112,4 +125,4 @@
     overflow-wrap: anywhere
 }
 
-/*# sourceMappingURL=f0618ba243bba9a8.css.map*/
+/*# sourceMappingURL=f72a0aa92e8220dc.css.map*/

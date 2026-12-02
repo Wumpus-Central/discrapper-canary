@@ -273,33 +273,7 @@
 }
 
 .glow_tm_LPc {
-    box-shadow: inset 0 0 0 2px var(--background-brand), 0 0 var(--space-12) var(--background-brand);
     pointer-events: none
-}
-
-.glow_tm_LPc:after {
-    box-shadow: inset 0 0 var(--space-24) var(--background-brand), 0 0 var(--space-24) var(--background-brand);
-    content: "";
-    inset: 0;
-    opacity: .6;
-    pointer-events: none;
-    position: absolute
-}
-
-.full-motion .glow_tm_LPc:after {
-    animation: conjure-control-glow_tm_LPc 2.4s ease-in-out infinite
-}
-
-@keyframes conjure-control-glow_tm_LPc {
-
-    0%,
-    to {
-        opacity: .25
-    }
-
-    50% {
-        opacity: .8
-    }
 }
 
 .barArea_tm_LPc {
@@ -792,4 +766,4 @@
     --background-gradient-lowest: var(--background-gradient-chat)
 }
 
-/*# sourceMappingURL=7aebe4d6624fd413.css.map*/
+/*# sourceMappingURL=b59e81fc468ac70d.css.map*/
