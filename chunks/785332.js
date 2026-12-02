@@ -8,7 +8,6 @@ e.exports = {
     _I: "stageListenerCount__-eZlF",
     cN: "guildNameText__-eZlF",
     BT: "viewAsRolesWarning__-eZlF",
-    T5: "notificationContext__-eZlF",
     NT: "guildNameTextLimitedSize__-eZlF",
     LM: "muteText__-eZlF",
     Sx: "muteTextWithActivity__-eZlF",

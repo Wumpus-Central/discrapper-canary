@@ -81,14 +81,6 @@
     margin: 8px 0 4px
 }
 
-.notificationContext__-eZlF {
-    margin-top: var(--space-4)
-}
-
-.notificationContext__-eZlF+.row__-eZlF {
-    margin-top: var(--space-6)
-}
-
 .guildNameTextLimitedSize__-eZlF {
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -172,4 +164,4 @@
     color: ButtonText
 }
 
-/*# sourceMappingURL=607986.b1264fa7d047c72b.css.map*/
+/*# sourceMappingURL=607986.d076ccecd014184c.css.map*/
