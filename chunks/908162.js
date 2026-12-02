@@ -15,7 +15,7 @@ var r = n(192308),
     f = n(295405),
     h = n(652215),
     I = n(869968),
-    p = n(739053);
+    p = n(694080);
 class m extends s.A {
     _premiumPaymentModalCloseResolve = null;
     _premiumPaymentModalCloseReject = null;

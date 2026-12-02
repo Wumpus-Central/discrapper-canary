@@ -59,7 +59,7 @@ class h extends a.PureComponent {
             i.e(300699),
             i.e(976759),
             i.e(143613),
-            i.e(717907),
+            i.e(116670),
         ]).then(i.bind(i, 23658));
         e({ title: r.intl.string(r.t["0egKg3"]), help: r.intl.string(r.t["7PnXqu"]) });
     };
