@@ -3800,7 +3800,6 @@ let sw = F(
                                   targetElementRef: this.channelItemRef,
                                   disabled: !0 === N || _ || b,
                                   position: "right",
-                                  animationPosition: "left",
                                   spacing: 17,
                               }),
                     ],

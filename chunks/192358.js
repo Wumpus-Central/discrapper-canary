@@ -713,20 +713,16 @@ var tS = n(530165),
     tI = n(722701),
     tN = n(962998),
     tE = n(585412),
-    t_ = n(811587);
-function tM(e) {
-    let t = e?.id,
-        n = (0, c.bG)([tI.A], () => (null == t ? null : (tI.A.getPublishStatus(t)?.publishState ?? null)), [t]);
-    return null != n ? (0, t_.l)(n) : (e?.supported_surfaces?.length ?? 0) > 0;
-}
-var tP = n(165862),
-    tR = n(477782),
-    tT = n(442433),
-    tL = n(167483),
-    t$ = n(719593),
-    tD = n(95264),
-    tO = n(616334),
-    tq = n(265872);
+    t_ = n(533835),
+    tM = n(165862),
+    tP = n(477782),
+    tR = n(442433),
+    tT = n(167483),
+    tL = n(719593),
+    t$ = n(95264),
+    tD = n(616334),
+    tO = n(265872),
+    tq = n(811587);
 function tF(e) {
     let { projectId: t } = e,
         { canShare: l } = (0, c.cf)(
@@ -735,21 +731,25 @@ function tF(e) {
                 let e = tg.Ay.getProject(t),
                     n = tI.A.getPublishStatus(t)?.publishState,
                     l = null != e && (0, tg.PV)(e);
-                return { canShare: null != e && null != n && (l ? "nothing_built" !== n : (0, t_.l)(n)) };
+                return { canShare: null != e && null != n && (l ? "nothing_built" !== n : (0, tq.l)(n)) };
             },
             [t],
         ),
         r = a.useRef(null);
     return l
-        ? (0, i.jsx)(tq.Q, {
+        ? (0, i.jsx)(tO.Q, {
               targetElementRef: r,
               position: "bottom",
               align: "right",
               ignoreModalClicks: !0,
               renderPopout: async () => {
-                  let { default: e } = await Promise.all([n.e(440720), n.e(159957), n.e(441532), n.e(838858)]).then(
-                      n.bind(n, 958234),
-                  );
+                  let { default: e } = await Promise.all([
+                      n.e(440720),
+                      n.e(159957),
+                      n.e(441532),
+                      n.e(500704),
+                      n.e(751977),
+                  ]).then(n.bind(n, 159312));
                   return () => (0, i.jsx)(e, { projectId: t });
               },
               children: (e) =>
@@ -4476,7 +4476,7 @@ function rX(e, t) {
         }));
     }
     let { request: r, askId: a } = t;
-    (0, tO.A)(e, {
+    (0, tD.A)(e, {
         initialTab: "app",
         scopeKeys: r.keys,
         note: r.note,
@@ -9207,7 +9207,7 @@ function oF(e) {
                         [tI.A],
                         () => {
                             let e = tI.A.getPublishStatus(t)?.publishState;
-                            return null != e && (0, t_.l)(e);
+                            return null != e && (0, tq.l)(e);
                         },
                         [t],
                     )),
@@ -10097,17 +10097,17 @@ n(775443);
 var cF = n(990779),
     cG = n(155899);
 function cU(e) {
-    let { onSelect: t, onClose: n = tT.Z_, onRestoreVersion: l, onViewTrace: r } = e;
-    return (0, i.jsx)(tP.W, {
+    let { onSelect: t, onClose: n = tR.Z_, onRestoreVersion: l, onViewTrace: r } = e;
+    return (0, i.jsx)(tM.W, {
         "data-menu-migrated": !0,
         navId: "conjure-turn-context",
         onClose: n,
         "aria-label": ej.intl.string(ej.t.ogxXGq),
         onSelect: t,
-        children: (0, i.jsxs)(tR.rX, {
+        children: (0, i.jsxs)(tP.rX, {
             children: [
                 null != l
-                    ? (0, i.jsx)(tR.Dr, {
+                    ? (0, i.jsx)(tP.Dr, {
                           id: "restore-version",
                           label: ej.intl.string(eb.default.H8Jfhu),
                           icon: t7.UndoIcon,
@@ -10115,7 +10115,7 @@ function cU(e) {
                       })
                     : null,
                 null != r
-                    ? (0, i.jsx)(tR.Dr, { id: "view-trace", label: "View Trace", icon: cx.BugIcon, action: r })
+                    ? (0, i.jsx)(tP.Dr, { id: "view-trace", label: "View Trace", icon: cx.BugIcon, action: r })
                     : null,
             ],
         }),
@@ -10192,7 +10192,7 @@ function cz(e) {
                           (t = e),
                           (n = b),
                           (l = y),
-                          void (0, tT.jA)(t, (e) => (0, i.jsx)(cU, { ...e, onRestoreVersion: n, onViewTrace: l }))
+                          void (0, tR.jA)(t, (e) => (0, i.jsx)(cU, { ...e, onRestoreVersion: n, onViewTrace: l }))
                       );
                   }
                 : void 0,
@@ -11419,7 +11419,7 @@ function dl(e) {
             M && null != P && b((e) => (e === P ? null : P));
         }, [M, P]),
         L = a.useCallback(() => b(null), []);
-    return (0, i.jsx)(tq.Y, {
+    return (0, i.jsx)(tO.Y, {
         targetElementRef: g,
         position: "top",
         align: "left",
@@ -11607,7 +11607,7 @@ function dg(e) {
 function dp(e) {
     let { project: t } = e,
         n = a.useRef(null);
-    return (0, i.jsx)(tq.Y, {
+    return (0, i.jsx)(tO.Y, {
         targetElementRef: n,
         position: "top",
         align: "right",
@@ -11697,7 +11697,7 @@ function db(e) {
 function dj(e) {
     let { queued: t, className: n } = e,
         l = a.useRef(null);
-    return (0, i.jsx)(tq.Y, {
+    return (0, i.jsx)(tO.Y, {
         targetElementRef: l,
         position: "top",
         align: "right",
@@ -12564,21 +12564,21 @@ function dW(e) {
                 console.error("[conjure] trace export failed", t, e);
             });
         }, [t, n]);
-    return (0, i.jsx)(tq.Y, {
+    return (0, i.jsx)(tO.Y, {
         targetElementRef: l,
         position: "bottom",
         align: "right",
-        animation: tq.Y.Animation.NONE,
+        animation: tO.Y.Animation.NONE,
         renderPopout: (e) => {
             let { closePopout: l } = e;
-            return (0, i.jsx)(tP.W, {
+            return (0, i.jsx)(tM.W, {
                 "data-menu-migrated": !0,
                 navId: `conjure-traces-${t}`,
                 "aria-label": "Trace actions",
                 onClose: l,
                 onSelect: l,
-                children: (0, i.jsx)(tR.rX, {
-                    children: (0, i.jsx)(tR.Dr, {
+                children: (0, i.jsx)(tP.rX, {
+                    children: (0, i.jsx)(tP.Dr, {
                         id: "export",
                         label: "Export as JSON",
                         disabled: 0 === n.length,
@@ -15825,7 +15825,7 @@ function hl(e) {
         r = ej.intl.string(eb.default["xd/1IW"]);
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, i.jsx)(tq.Y, {
+            (0, i.jsx)(tO.Y, {
                 targetElementRef: n,
                 align: "left",
                 position: "bottom",
@@ -15879,16 +15879,16 @@ function hr(e) {
         r = (0, c.bG)([iL.A], () => iL.A.getBackground(t)),
         a = r?.blur !== !1,
         s = r?.imageEtag ?? null;
-    return (0, i.jsxs)(tP.W, {
+    return (0, i.jsxs)(tM.W, {
         "data-menu-migrated": !0,
         navId: "conjure-overlay-background",
         "aria-label": ej.intl.string(eb.default["xd/1IW"]),
         onClose: n,
         onSelect: void 0,
         children: [
-            (0, i.jsxs)(tR.rX, {
+            (0, i.jsxs)(tP.rX, {
                 children: [
-                    (0, i.jsx)(tR.Dr, {
+                    (0, i.jsx)(tP.Dr, {
                         id: "conjure-overlay-background-upload",
                         label: ej.intl.string(eb.default.uQpDky),
                         icon: rl.ImagePlusIcon,
@@ -15896,7 +15896,7 @@ function hr(e) {
                             (n(), l());
                         },
                     }),
-                    (0, i.jsx)(tR.Dr, {
+                    (0, i.jsx)(tP.Dr, {
                         id: "conjure-overlay-background-reset",
                         label: ej.intl.string(eb.default.AiAz8J),
                         icon: fh.RetryIcon,
@@ -15907,8 +15907,8 @@ function hr(e) {
                     }),
                 ],
             }),
-            (0, i.jsx)(tR.rX, {
-                children: (0, i.jsx)(tR.fP, {
+            (0, i.jsx)(tP.rX, {
+                children: (0, i.jsx)(tP.fP, {
                     id: "conjure-overlay-background-blur",
                     label: ej.intl.string(eb.default["hyN+kc"]),
                     checked: a,
@@ -16615,22 +16615,22 @@ function hV(e) {
         n = (0, hH.iI)(t),
         l = a.useRef(null),
         r = ej.intl.string(ej.t.h850Ss);
-    return (0, i.jsx)(tq.Y, {
+    return (0, i.jsx)(tO.Y, {
         targetElementRef: l,
-        animation: tq.Y.Animation.NONE,
+        animation: tO.Y.Animation.NONE,
         position: "bottom",
         align: "right",
         autoInvert: !1,
         renderPopout: (e) => {
             let { closePopout: l } = e;
-            return (0, i.jsx)(tP.W, {
+            return (0, i.jsx)(tM.W, {
                 "data-menu-migrated": !0,
                 navId: `conjure-project-notifications-${t}`,
                 "aria-label": r,
                 onClose: l,
                 onSelect: l,
-                children: (0, i.jsx)(tR.rX, {
-                    children: (0, i.jsx)(tR.Dr, {
+                children: (0, i.jsx)(tP.rX, {
+                    children: (0, i.jsx)(tP.Dr, {
                         id: n ? "unmute" : "mute",
                         label: ej.intl.string(n ? eb.default.s9rCuH : eb.default["a+i/As"]),
                         action: () => (0, hH.$L)(t, !n),
@@ -17137,7 +17137,7 @@ function h9(e) {
             return i;
         })({ canRefresh: !1, refreshPending: !1, offers: a.useMemo(() => (0, h0.Xl)(j), [j]), connectPending: v }),
         w = a.useMemo(() => new Map(j.map((e) => [e.type, e])), [j]);
-    return (0, i.jsxs)(tP.W, {
+    return (0, i.jsxs)(tM.W, {
         "data-menu-migrated": !0,
         navId: `conjure-editor-actions-${t}`,
         "aria-label": ej.intl.string(ej.t.ogxXGq),
@@ -17145,28 +17145,28 @@ function h9(e) {
         onSelect: h,
         children: [
             null != m
-                ? (0, i.jsx)(tR.rX, {
-                      children: (0, i.jsx)(tR.Dr, { id: "remix", label: ej.intl.string(eb.default.SKQZHi), action: m }),
+                ? (0, i.jsx)(tP.rX, {
+                      children: (0, i.jsx)(tP.Dr, { id: "remix", label: ej.intl.string(eb.default.SKQZHi), action: m }),
                   })
                 : null,
-            (0, i.jsxs)(tR.rX, {
+            (0, i.jsxs)(tP.rX, {
                 children: [
                     r
-                        ? (0, i.jsx)(tR.Dr, {
+                        ? (0, i.jsx)(tP.Dr, {
                               id: "move",
                               label: ej.intl.string(eb.default.J9OF2X),
                               action: () => (0, h6.A)(t, l),
                           })
                         : null,
-                    (0, i.jsx)(tR.Dr, { id: "export", label: ej.intl.string(eb.default.WsEEP7), action: s }),
-                    (0, i.jsx)(tR.Dr, { id: "history", label: ej.intl.string(eb.default["3hIVou"]), action: u }),
+                    (0, i.jsx)(tP.Dr, { id: "export", label: ej.intl.string(eb.default.WsEEP7), action: s }),
+                    (0, i.jsx)(tP.Dr, { id: "history", label: ej.intl.string(eb.default["3hIVou"]), action: u }),
                 ],
             }),
             cv.p5 || null != d
-                ? (0, i.jsxs)(tR.rX, {
+                ? (0, i.jsxs)(tP.rX, {
                       children: [
                           cv.p5
-                              ? (0, i.jsx)(tR.Dr, {
+                              ? (0, i.jsx)(tP.Dr, {
                                     id: "copy-link",
                                     label: ej.intl.string(ej.t.WqhZss),
                                     icon: rr.LinkIcon,
@@ -17175,7 +17175,7 @@ function h9(e) {
                                 })
                               : null,
                           cv.p5
-                              ? (0, i.jsx)(tR.Dr, {
+                              ? (0, i.jsx)(tP.Dr, {
                                     id: "copy-project-id",
                                     label: ej.intl.string(eb.default["nm/zuU"]),
                                     icon: hQ.IdIcon,
@@ -17184,7 +17184,7 @@ function h9(e) {
                                 })
                               : null,
                           null != d
-                              ? (0, i.jsx)(tR.sL, {
+                              ? (0, i.jsx)(tP.sL, {
                                     id: "debug",
                                     label: ej.intl.string(eb.default.Mt5k9d),
                                     leftIcon: cx.BugIcon,
@@ -17197,10 +17197,10 @@ function h9(e) {
                   })
                 : null,
             null != o || y.length > 0
-                ? (0, i.jsxs)(tR.rX, {
+                ? (0, i.jsxs)(tP.rX, {
                       children: [
                           null != o
-                              ? (0, i.jsx)(tR.Dr, {
+                              ? (0, i.jsx)(tP.Dr, {
                                     id: "connect-tool",
                                     label: ej.intl.string(eb.default.yOIql5),
                                     action: o,
@@ -17208,7 +17208,7 @@ function h9(e) {
                               : null,
                           y.map((e) =>
                               (0, i.jsx)(
-                                  tR.Dr,
+                                  tP.Dr,
                                   {
                                       id: e.id,
                                       label: e.label,
@@ -17226,10 +17226,10 @@ function h9(e) {
                   })
                 : null,
             r
-                ? (0, i.jsxs)(tR.rX, {
+                ? (0, i.jsxs)(tP.rX, {
                       children: [
                           p
-                              ? (0, i.jsx)(tR.Dr, {
+                              ? (0, i.jsx)(tP.Dr, {
                                     id: "unpublish",
                                     label: ej.intl.string(eb.default.jYAR58),
                                     color: "danger",
@@ -17239,7 +17239,7 @@ function h9(e) {
                                     },
                                 })
                               : null,
-                          (0, i.jsx)(tR.Dr, {
+                          (0, i.jsx)(tP.Dr, {
                               id: "delete",
                               label: ej.intl.string(ej.t.oyYWHE),
                               color: "danger",
@@ -17249,14 +17249,14 @@ function h9(e) {
                   })
                 : null,
             null != x
-                ? (0, i.jsx)(tR.rX, {
-                      children: (0, i.jsx)(tR.Dr, {
+                ? (0, i.jsx)(tP.rX, {
+                      children: (0, i.jsx)(tP.Dr, {
                           id: "unpublish-from-server",
                           label: ej.intl.string(eb.default.mS61Dm),
                           color: "danger",
                           action: () => {
                               let e = tg.Ay.getProject(t);
-                              null != e && (0, tL.A)({ project: e, target: x, action: "remove" });
+                              null != e && (0, tT.A)({ project: e, target: x, action: "remove" });
                           },
                       }),
                   })
@@ -17267,11 +17267,11 @@ function h9(e) {
 function ge(e) {
     let t = a.useRef(null),
         n = ej.intl.string(ej.t["UKOtz+"]);
-    return (0, i.jsx)(tq.Y, {
+    return (0, i.jsx)(tO.Y, {
         targetElementRef: t,
         position: "bottom",
         align: "right",
-        animation: tq.Y.Animation.NONE,
+        animation: tO.Y.Animation.NONE,
         renderPopout: (t) => {
             let { closePopout: n } = t;
             return (0, i.jsx)(h9, { ...e, onCloseMenu: n });
@@ -17341,15 +17341,15 @@ function gj(e) {
         p = ej.intl.string(eb.default.WjdaFw),
         x = (0, hM.UJ)(t),
         v = null != x ? (0, gv.FO)(x) : null;
-    return (0, i.jsx)(tP.W, {
+    return (0, i.jsx)(tM.W, {
         "data-menu-migrated": !0,
         navId: `conjure-frame-actions-${t}`,
         "aria-label": ej.intl.string(ej.t.ogxXGq),
         onClose: d,
         onSelect: d,
-        children: (0, i.jsxs)(tR.rX, {
+        children: (0, i.jsxs)(tP.rX, {
             children: [
-                (0, i.jsx)(tR.Dr, {
+                (0, i.jsx)(tP.Dr, {
                     id: "toggle-pause",
                     icon: m,
                     leadingAccessory: { type: "icon", icon: m },
@@ -17359,7 +17359,7 @@ function gj(e) {
                     action: r,
                 }),
                 null != f
-                    ? (0, i.jsx)(tR.Dr, {
+                    ? (0, i.jsx)(tP.Dr, {
                           id: "toggle-fullscreen",
                           icon: h,
                           leadingAccessory: { type: "icon", icon: h },
@@ -17368,7 +17368,7 @@ function gj(e) {
                       })
                     : null,
                 null != u
-                    ? (0, i.jsx)(tR.Dr, {
+                    ? (0, i.jsx)(tP.Dr, {
                           id: "toggle-popout",
                           icon: g,
                           leadingAccessory: { type: "icon", icon: g },
@@ -17379,7 +17379,7 @@ function gj(e) {
                       })
                     : null,
                 null != v
-                    ? (0, i.jsx)(tR.Dr, {
+                    ? (0, i.jsx)(tP.Dr, {
                           id: "open-devtools",
                           icon: gp.AngleBracketsIcon,
                           leadingAccessory: { type: "icon", icon: gp.AngleBracketsIcon },
@@ -17394,11 +17394,11 @@ function gj(e) {
 function gy(e) {
     let t = a.useRef(null),
         n = ej.intl.string(ej.t["UKOtz+"]);
-    return (0, i.jsx)(tq.Y, {
+    return (0, i.jsx)(tO.Y, {
         targetElementRef: t,
         position: "bottom",
         align: "right",
-        animation: tq.Y.Animation.NONE,
+        animation: tO.Y.Animation.NONE,
         renderPopout: (t) => {
             let { closePopout: n } = t;
             return (0, i.jsx)(gj, { ...e, onCloseMenu: n });
@@ -17471,7 +17471,7 @@ function gA(e) {
         { pending: B, refresh: K } = (0, ga.A)(b),
         W = eh(f.id) && !j,
         H =
-            ((t = tM(f)),
+            ((t = (0, t_.A)(f)),
             (n = (0, sO.fL)(f)),
             (l = f?.application_id ?? null),
             (r = f?.id ?? null),
@@ -18155,7 +18155,7 @@ function g_(e) {
                 handleToggleDesignFeedback: u,
             };
         })(O, tn && (!tt.isPoppedOut || tl), T),
-        [t_] = a.useState(() => w.isPlatformEmbedded && (0, tf.qM)());
+        [tO] = a.useState(() => w.isPlatformEmbedded && (0, tf.qM)());
     a.useEffect(() => {
         null != O && tl && !tn && ec(O);
     }, [O, tl, tn]);
@@ -18279,12 +18279,12 @@ function g_(e) {
             text: t7,
             hint: t6,
             pendingChanges: t8,
-        } = (0, t$.A)(O, k, K || B),
+        } = (0, tL.A)(O, k, K || B),
         t9 = (0, tE.A)(O, t3, t2),
         ne = (0, tS.UC)(O),
-        nt = tM(s),
+        nt = (0, t_.A)(s),
         nn = a.useCallback(() => {
-            null != s && (0, tD.A)(s, k);
+            null != s && (0, t$.A)(s, k);
         }, [s, k]),
         nl = "frame" === et && !eY && (0, tb.x1)(te) && (tt.isPoppedOut || tt.canPopout),
         nr = a.useCallback(() => {
@@ -18309,7 +18309,7 @@ function g_(e) {
             }
         }, [s, L?.status, $]);
     (0, eE.z)(O, nr);
-    let ni = null == s || Q ? void 0 : () => (0, tO.A)(s.id, { guildId: k, isPreview: !0, publishOptions: t2 }),
+    let ni = null == s || Q ? void 0 : () => (0, tD.A)(s.id, { guildId: k, isPreview: !0, publishOptions: t2 }),
         na = ee.modes.includes("widget") && "available" === ee.profileState ? ez : null,
         ns =
             null == t3 || null == s
@@ -18326,18 +18326,18 @@ function g_(e) {
                           null == ne
                               ? void 0
                               : (e) => {
-                                    (0, tT.jA)(e, () =>
-                                        (0, i.jsx)(tP.W, {
+                                    (0, tR.jA)(e, () =>
+                                        (0, i.jsx)(tM.W, {
                                             "data-menu-migrated": !0,
                                             navId: `conjure-publish-actions-${s.id}`,
                                             "aria-label": ej.intl.string(ej.t.ogxXGq),
-                                            onClose: tT.Z_,
-                                            onSelect: tT.Z_,
-                                            children: (0, i.jsx)(tR.Dr, {
+                                            onClose: tR.Z_,
+                                            onSelect: tR.Z_,
+                                            children: (0, i.jsx)(tP.Dr, {
                                                 id: "unpublish-from-server",
                                                 label: ej.intl.string(eb.default.mS61Dm),
                                                 color: "danger",
-                                                action: () => (0, tL.A)({ project: s, target: ne, action: "remove" }),
+                                                action: () => (0, tT.A)({ project: s, target: ne, action: "remove" }),
                                             }),
                                         }),
                                     );
@@ -18421,7 +18421,7 @@ function g_(e) {
                       : { mode: e, surface: t, appChannel: n };
         })(et, es, em, ek),
         nm = eX
-            ? t_
+            ? tO
                 ? (0, i.jsx)(j.A.Icon, {
                       icon: g.ExperimentalDirectSelectIcon,
                       tooltip: tU,

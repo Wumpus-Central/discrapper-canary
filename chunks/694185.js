@@ -1,40 +1,40 @@
-var u = l(951178),
-    a = l(258576),
-    r = l(792996);
+var a = o(951178),
+    l = o(258576),
+    r = o(792996);
 let n = [
-        [u.q7.APP_CHANNEL, a.default.bHLrO8],
-        [u.q7.ACTIVITY, a.default["hp+8nc"]],
-        [u.q7.VOICE_CHANNEL, a.default["4V2QWl"]],
-        [u.q7.PROFILE_WIDGET, a.default.oJ06Po],
-        [u.q7.OVERLAY, a.default.Qbnej2],
-        [u.q7.APPLICATION_COMMANDS, a.default.pEwndv],
-        [u.q7.BOT, a.default.HWOzBW],
-        [u.q7.AUTOMOD, a.default.gsIXM9],
+        [a.q7.APP_CHANNEL, l.default.bHLrO8],
+        [a.q7.ACTIVITY, l.default["hp+8nc"]],
+        [a.q7.VOICE_CHANNEL, l.default["4V2QWl"]],
+        [a.q7.PROFILE_WIDGET, l.default.oJ06Po],
+        [a.q7.OVERLAY, l.default.Qbnej2],
+        [a.q7.APPLICATION_COMMANDS, l.default.pEwndv],
+        [a.q7.BOT, l.default.HWOzBW],
+        [a.q7.AUTOMOD, l.default.gsIXM9],
     ],
-    o = {
-        [u.q7.APP_CHANNEL]: "app",
-        [u.q7.VOICE_CHANNEL]: "app",
-        [u.q7.ACTIVITY]: "app",
-        [u.q7.OVERLAY]: "overlay",
-        [u.q7.PROFILE_WIDGET]: "profile_widget",
-        [u.q7.BOT]: "bot",
-        [u.q7.APPLICATION_COMMANDS]: "bot",
-        [u.q7.AUTOMOD]: "automod",
+    u = {
+        [a.q7.APP_CHANNEL]: "app",
+        [a.q7.VOICE_CHANNEL]: "app",
+        [a.q7.ACTIVITY]: "app",
+        [a.q7.OVERLAY]: "overlay",
+        [a.q7.PROFILE_WIDGET]: "profile_widget",
+        [a.q7.BOT]: "bot",
+        [a.q7.APPLICATION_COMMANDS]: "bot",
+        [a.q7.AUTOMOD]: "automod",
     },
     d = ["app", "overlay", "profile_widget", "bot", "automod"],
-    i = 221552 == l.j ? ["app", "bot", "profile_widget", "overlay", "automod"] : null;
-function p(t, e) {
-    let l = new Set(t.map((t) => o[t]));
-    return e.filter((t) => l.has(t));
+    p = ["app", "bot", "profile_widget", "overlay", "automod"];
+function i(t, e) {
+    let o = new Set(t.map((t) => u[t]));
+    return e.filter((t) => o.has(t));
 }
 let f = {
-    app: a.default.BM4Ymz,
-    overlay: a.default["0mGHfU"],
-    profile_widget: a.default.Jipr29,
-    bot: a.default.EbvC13,
-    automod: a.default.tiMvei,
+    app: l.default.BM4Ymz,
+    overlay: l.default["0mGHfU"],
+    profile_widget: l.default.Jipr29,
+    bot: l.default.EbvC13,
+    automod: l.default.tiMvei,
 };
-l.d(
+o.d(
     e,
     {},
     {
@@ -42,16 +42,16 @@ l.d(
             return r.intl.string(f[t]);
         },
         Y$: function (t) {
-            return p(t, d);
+            return i(t, d);
         },
         bQ: function (t) {
-            return p(t, i)[0] ?? null;
+            return i(t, p)[0] ?? null;
         },
         nX: function (t) {
             return n
                 .filter((e) => {
-                    let [l] = e;
-                    return t.includes(l);
+                    let [o] = e;
+                    return t.includes(o);
                 })
                 .map((t) => {
                     let [, e] = t;

@@ -1,0 +1,722 @@
+.backdrop_-_z98I {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    background: var(--background-scrim);
+    inset: 0;
+    pointer-events: auto;
+    position: fixed
+}
+
+.ghost_-_z98I {
+    align-items: center;
+    background: var(--background-surface-high);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-high);
+    display: flex;
+    gap: var(--space-12);
+    inset-inline-start: 0;
+    opacity: 0;
+    padding: var(--space-16) var(--space-24);
+    pointer-events: none;
+    position: fixed;
+    top: 0
+}
+
+.hidden_-_z98I {
+    display: none
+}
+
+.ring_-_z98I {
+    border-radius: var(--radius-md);
+    box-shadow: 0 0 0 calc(var(--space-4)/2) var(--background-brand);
+    pointer-events: none;
+    position: fixed
+}
+
+.full-motion .ring_-_z98I {
+    animation: conjureMoveTargetPulse_-_z98I 1.2s ease-in-out infinite
+}
+
+@keyframes conjureMoveTargetPulse_-_z98I {
+
+    0%,
+    to {
+        opacity: 1
+    }
+
+    50% {
+        opacity: .3
+    }
+}
+
+.dither_wdhBkx {
+    inset-inline: 0;
+    bottom: 0;
+    height: 500px;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    z-index: 0;
+    --custom-conjure-dither-fill: 225, 240, 255;
+    --custom-conjure-dither-opacity: 0.15;
+    -webkit-mask-image: radial-gradient(ellipse 200% 50% at 50% 0, transparent 0, transparent 45%, #000 100%);
+    mask-image: radial-gradient(ellipse 200% 50% at 50% 0, transparent 0, transparent 45%, #000 100%);
+    -webkit-mask-position: center 0;
+    mask-position: center 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 200%;
+    mask-size: 100% 200%;
+    transition: height .4s cubic-bezier(.4, 0, .2, 1), -webkit-mask-position 1s ease-in-out;
+    transition: height .4s cubic-bezier(.4, 0, .2, 1), mask-position 1s ease-in-out;
+    transition: height .4s cubic-bezier(.4, 0, .2, 1), mask-position 1s ease-in-out, -webkit-mask-position 1s ease-in-out
+}
+
+[data-page=chat] .dither_wdhBkx {
+    -webkit-mask-position: center -55%;
+    mask-position: center -55%;
+    transition: height .4s cubic-bezier(.4, 0, .2, 1), -webkit-mask-position .3s ease-in-out;
+    transition: height .4s cubic-bezier(.4, 0, .2, 1), mask-position .3s ease-in-out;
+    transition: height .4s cubic-bezier(.4, 0, .2, 1), mask-position .3s ease-in-out, -webkit-mask-position .3s ease-in-out
+}
+
+.theme-light .dither_wdhBkx {
+    --custom-conjure-dither-fill: 120, 60, 200;
+    --custom-conjure-dither-opacity: 0.15
+}
+
+.ditherConversation_wdhBkx {
+    height: 204px
+}
+
+.ditherHome_wdhBkx {
+    -webkit-mask-image: radial-gradient(ellipse 100% 75% at 50% 0, transparent 0, transparent 45%, #000 100%);
+    mask-image: radial-gradient(ellipse 100% 75% at 50% 0, transparent 0, transparent 45%, #000 100%)
+}
+
+.full-motion .ditherThinking_wdhBkx {
+    animation: conjureDitherMaskRipple_wdhBkx .8s ease-in-out infinite
+}
+
+@keyframes conjureDitherMaskRipple_wdhBkx {
+
+    0%,
+    to {
+        -webkit-mask-position: center 7%;
+        mask-position: center 7%
+    }
+
+    50% {
+        -webkit-mask-position: center -7%;
+        mask-position: center -7%
+    }
+}
+
+.ditherCanvas_wdhBkx {
+    inset-inline: 0;
+    bottom: 0;
+    height: 500px;
+    mix-blend-mode: color-dodge;
+    pointer-events: none;
+    position: absolute;
+    width: 100%
+}
+
+.theme-light .ditherCanvas_wdhBkx {
+    mix-blend-mode: multiply
+}
+
+.ditherRight_wdhBkx {
+    height: 100%;
+    inset-block: 0;
+    inset-inline: auto 0;
+    -webkit-mask-image: linear-gradient(var(--custom-conjure-glow-toward), transparent 0, transparent 33%, var(--text-default) 50%);
+    mask-image: linear-gradient(var(--custom-conjure-glow-toward), transparent 0, transparent 33%, var(--text-default) 50%);
+    -webkit-mask-position: var(--custom-conjure-glow-mask-lit, 0) center;
+    mask-position: var(--custom-conjure-glow-mask-lit, 0) center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 200% 100%;
+    mask-size: 200% 100%;
+    transition: width .4s cubic-bezier(.4, 0, .2, 1), -webkit-mask-position 1s ease-in-out;
+    transition: width .4s cubic-bezier(.4, 0, .2, 1), mask-position 1s ease-in-out;
+    transition: width .4s cubic-bezier(.4, 0, .2, 1), mask-position 1s ease-in-out, -webkit-mask-position 1s ease-in-out;
+    width: var(--custom-conjure-glow-extent, 500px)
+}
+
+[data-page=chat] .ditherRight_wdhBkx {
+    -webkit-mask-position: var(--custom-conjure-glow-mask-covered, -34%) center;
+    mask-position: var(--custom-conjure-glow-mask-covered, -34%) center;
+    transition: width .4s cubic-bezier(.4, 0, .2, 1), -webkit-mask-position .3s ease-in-out;
+    transition: width .4s cubic-bezier(.4, 0, .2, 1), mask-position .3s ease-in-out;
+    transition: width .4s cubic-bezier(.4, 0, .2, 1), mask-position .3s ease-in-out, -webkit-mask-position .3s ease-in-out
+}
+
+.full-motion .ditherRight_wdhBkx.ditherThinking_wdhBkx {
+    animation: conjureDitherMaskRippleRight_wdhBkx .8s ease-in-out infinite
+}
+
+@keyframes conjureDitherMaskRippleRight_wdhBkx {
+
+    0%,
+    to {
+        -webkit-mask-position: var(--custom-conjure-glow-mask-ripple-near, 5%) center;
+        mask-position: var(--custom-conjure-glow-mask-ripple-near, 5%) center
+    }
+
+    50% {
+        -webkit-mask-position: var(--custom-conjure-glow-mask-ripple-far, -5%) center;
+        mask-position: var(--custom-conjure-glow-mask-ripple-far, -5%) center
+    }
+}
+
+.ditherCanvasRight_wdhBkx {
+    height: 100%;
+    inset-block: 0;
+    inset-inline: auto 0;
+    width: var(--custom-conjure-glow-extent, 500px)
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .dither_wdhBkx,
+    [data-page=chat] .dither_wdhBkx {
+        transition-property: height
+    }
+}
+
+.reduce-motion .dither_wdhBkx,
+.reduce-motion [data-page=chat] .dither_wdhBkx {
+    transition-property: height
+}
+
+.ditherIntro_wdhBkx,
+.ditherIntro_wdhBkx .ditherCanvas_wdhBkx {
+    height: 100%
+}
+
+.ditherIntro_wdhBkx {
+    transition: none
+}
+
+.full-motion .ditherIntro_wdhBkx.ditherThinking_wdhBkx {
+    animation: conjureDitherIntroSlide_wdhBkx 1s ease-in-out both
+}
+
+@keyframes conjureDitherIntroSlide_wdhBkx {
+    0% {
+        -webkit-mask-position: center -55%;
+        mask-position: center -55%
+    }
+
+    to {
+        -webkit-mask-position: center 0;
+        mask-position: center 0
+    }
+}
+
+.glowLayer_-FR8F3 {
+    inset: 0;
+    isolation: isolate;
+    pointer-events: none;
+    position: absolute;
+    z-index: 0;
+    --custom-conjure-glow-toward: to right;
+    --custom-conjure-glow-origin: right;
+    --custom-conjure-glow-mask-lit: 0%;
+    --custom-conjure-glow-mask-covered: -34%;
+    --custom-conjure-glow-mask-ripple-near: 5%;
+    --custom-conjure-glow-mask-ripple-far: -5%;
+    --custom-conjure-glow-mirror: 0
+}
+
+.glowLayer_-FR8F3:dir(rtl) {
+    --custom-conjure-glow-toward: to left;
+    --custom-conjure-glow-origin: left;
+    --custom-conjure-glow-mask-lit: 100%;
+    --custom-conjure-glow-mask-covered: 134%;
+    --custom-conjure-glow-mask-ripple-near: 95%;
+    --custom-conjure-glow-mask-ripple-far: 105%;
+    --custom-conjure-glow-mirror: 1
+}
+
+.glow_-FR8F3 {
+    inset-inline: 0;
+    bottom: 0;
+    filter: blur(28px);
+    height: 500px;
+    pointer-events: none;
+    position: absolute;
+    transform-origin: bottom;
+    transition: height .7s cubic-bezier(.4, 0, .2, 1);
+    z-index: 0
+}
+
+.full-motion .glow_-FR8F3 {
+    transition: height .7s cubic-bezier(.4, 0, .2, 1), transform .7s cubic-bezier(.4, 0, .2, 1)
+}
+
+.glow_-FR8F3[data-state=conversation] {
+    height: 252px
+}
+
+.glow_-FR8F3[data-state=thinking] {
+    height: 500px
+}
+
+.full-motion .glow_-FR8F3[data-state=thinking] {
+    animation: conjureGlowThinkingPulse_-FR8F3 5.5s ease infinite
+}
+
+@keyframes conjureGlowThinkingPulse_-FR8F3 {
+    0% {
+        transform: scaleY(1)
+    }
+
+    9% {
+        transform: scaleY(.95)
+    }
+
+    17% {
+        transform: scaleY(.98)
+    }
+
+    29% {
+        transform: scaleY(.86)
+    }
+
+    37% {
+        transform: scaleY(.94)
+    }
+
+    48% {
+        transform: scaleY(1)
+    }
+
+    56% {
+        transform: scaleY(.92)
+    }
+
+    64% {
+        transform: scaleY(.96)
+    }
+
+    76% {
+        transform: scaleY(.89)
+    }
+
+    84% {
+        transform: scaleY(.99)
+    }
+
+    to {
+        transform: scaleY(1)
+    }
+}
+
+.glowImage_-FR8F3 {
+    inset: 0;
+    position: absolute;
+    --custom-conjure-glow-stop-1: var(--bg-gradient-midnight-blurple-1);
+    --custom-conjure-glow-stop-2: var(--bg-gradient-midnight-blurple-2);
+    background: linear-gradient(90deg, var(--custom-conjure-glow-stop-1) 0, var(--custom-conjure-glow-stop-2) 50%, var(--custom-conjure-glow-stop-1) 100%);
+    background-position: 0 50%;
+    background-size: 200% 100%;
+    -webkit-mask-image: radial-gradient(ellipse 200% 100% at 50% 0, transparent 0, transparent 45%, #000 100%);
+    mask-image: radial-gradient(ellipse 200% 100% at 50% 0, transparent 0, transparent 45%, #000 100%);
+    opacity: .3;
+    pointer-events: none;
+    transition: opacity .7s cubic-bezier(.4, 0, .2, 1)
+}
+
+.theme-light .glowImage_-FR8F3 {
+    --custom-conjure-glow-stop-1: var(--illo-purple-30);
+    --custom-conjure-glow-stop-2: var(--illo-purple-40);
+    opacity: .2
+}
+
+.glow_-FR8F3[data-state=conversation] .glowImage_-FR8F3 {
+    opacity: .3
+}
+
+.theme-light .glow_-FR8F3[data-state=conversation] .glowImage_-FR8F3 {
+    opacity: .2
+}
+
+.full-motion .glowImage_-FR8F3 {
+    animation: conjureGlowDrift_-FR8F3 24s ease-in-out infinite
+}
+
+.glowImageThinking_-FR8F3 {
+    inset: 0;
+    position: absolute;
+    --custom-conjure-thinking-stop-1: var(--bg-gradient-chroma-glow-1);
+    --custom-conjure-thinking-stop-2: var(--bg-gradient-chroma-glow-2);
+    --custom-conjure-thinking-stop-3: var(--bg-gradient-chroma-glow-3);
+    background: linear-gradient(90deg, var(--custom-conjure-thinking-stop-1) 0, var(--custom-conjure-thinking-stop-2) 25%, var(--custom-conjure-thinking-stop-3) 50%, var(--custom-conjure-thinking-stop-2) 75%, var(--custom-conjure-thinking-stop-1) 100%);
+    background-position: 0 50%;
+    background-size: 200% 100%;
+    -webkit-mask-image: radial-gradient(ellipse 200% 50% at 50% 0, transparent 0, transparent 45%, #000 100%);
+    mask-image: radial-gradient(ellipse 200% 50% at 50% 0, transparent 0, transparent 45%, #000 100%);
+    -webkit-mask-position: center 0;
+    mask-position: center 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 200%;
+    mask-size: 100% 200%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .7s cubic-bezier(.4, 0, .2, 1)
+}
+
+.theme-light .glowImageThinking_-FR8F3 {
+    --custom-conjure-thinking-stop-1: #47e0eb;
+    --custom-conjure-thinking-stop-2: var(--illo-purple-40);
+    --custom-conjure-thinking-stop-3: var(--illo-pink-40)
+}
+
+.full-motion .glowImageThinking_-FR8F3 {
+    animation: conjureGlowDrift_-FR8F3 12s ease-in-out infinite
+}
+
+.full-motion .glow_-FR8F3[data-state=thinking] .glowImageThinking_-FR8F3 {
+    animation: conjureGlowDrift_-FR8F3 12s ease-in-out infinite, conjureGlowThinkingMaskRipple_-FR8F3 1.1s ease-in-out infinite
+}
+
+@keyframes conjureGlowThinkingMaskRipple_-FR8F3 {
+
+    0%,
+    to {
+        -webkit-mask-position: center 5%;
+        mask-position: center 5%
+    }
+
+    50% {
+        -webkit-mask-position: center -7%;
+        mask-position: center -7%
+    }
+}
+
+.glow_-FR8F3[data-state=thinking] .glowImage_-FR8F3 {
+    opacity: 0
+}
+
+.glow_-FR8F3[data-state=thinking] .glowImageThinking_-FR8F3 {
+    opacity: .3
+}
+
+.theme-light .glow_-FR8F3[data-state=thinking] .glowImageThinking_-FR8F3 {
+    opacity: .2
+}
+
+@keyframes conjureGlowDrift_-FR8F3 {
+
+    0%,
+    to {
+        background-position: 0 50%
+    }
+
+    50% {
+        background-position: 100% 50%
+    }
+}
+
+.glow_-FR8F3.glowRight_-FR8F3 {
+    filter: blur(var(--custom-conjure-glow-blur, 14px));
+    height: 100%;
+    inset-block: 0;
+    inset-inline: auto 0;
+    -webkit-mask-image: linear-gradient(var(--custom-conjure-glow-toward), transparent 0, transparent var(--custom-conjure-glow-mask-stop, 15%), var(--text-default) 50%);
+    mask-image: linear-gradient(var(--custom-conjure-glow-toward), transparent 0, transparent var(--custom-conjure-glow-mask-stop, 15%), var(--text-default) 50%);
+    -webkit-mask-position: var(--custom-conjure-glow-mask-lit, 0) center;
+    mask-position: var(--custom-conjure-glow-mask-lit, 0) center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 200% 100%;
+    mask-size: 200% 100%;
+    transform-origin: var(--custom-conjure-glow-origin);
+    width: var(--custom-conjure-glow-extent, 500px)
+}
+
+.glow_-FR8F3.glowRight_-FR8F3[data-state=conversation],
+.glow_-FR8F3.glowRight_-FR8F3[data-state=thinking] {
+    height: 100%
+}
+
+.full-motion .glow_-FR8F3.glowRight_-FR8F3[data-state=thinking] {
+    animation: conjureGlowThinkingPulseRight_-FR8F3 5.5s ease infinite
+}
+
+@keyframes conjureGlowThinkingPulseRight_-FR8F3 {
+    0% {
+        transform: scaleX(1)
+    }
+
+    9% {
+        transform: scaleX(.95)
+    }
+
+    17% {
+        transform: scaleX(.98)
+    }
+
+    29% {
+        transform: scaleX(.86)
+    }
+
+    37% {
+        transform: scaleX(.94)
+    }
+
+    48% {
+        transform: scaleX(1)
+    }
+
+    56% {
+        transform: scaleX(.92)
+    }
+
+    71% {
+        transform: scaleX(.99)
+    }
+
+    84% {
+        transform: scaleX(.9)
+    }
+
+    to {
+        transform: scaleX(1)
+    }
+}
+
+.glow_-FR8F3.glowRight_-FR8F3 .glowImageThinking_-FR8F3 {
+    -webkit-mask-image: none;
+    mask-image: none
+}
+
+.glow_-FR8F3.glowRight_-FR8F3[data-state=thinking] .glowImageThinking_-FR8F3 {
+    opacity: .75
+}
+
+.full-motion .glow_-FR8F3.glowRight_-FR8F3[data-state=thinking] .glowImageThinking_-FR8F3 {
+    animation: conjureGlowDrift_-FR8F3 12s ease-in-out infinite
+}
+
+.glowLayerIntro_-FR8F3 .glow_-FR8F3[data-state] {
+    filter: blur(12px);
+    height: 100%;
+    transition: none
+}
+
+.glowLayerIntro_-FR8F3 .glowImage_-FR8F3 {
+    display: none
+}
+
+.glowLayerIntro_-FR8F3 .glow_-FR8F3[data-state] .glowImageThinking_-FR8F3 {
+    opacity: .5;
+    transition: none
+}
+
+.theme-light .glowLayerIntro_-FR8F3 .glow_-FR8F3[data-state] .glowImageThinking_-FR8F3 {
+    opacity: .33
+}
+
+.full-motion .glowLayerIntro_-FR8F3 .glow_-FR8F3[data-state] {
+    animation: conjureGlowIntroGrow_-FR8F3 .7s cubic-bezier(.4, 0, .2, 1) both
+}
+
+.full-motion .glowLayerIntro_-FR8F3 .glow_-FR8F3[data-state] .glowImageThinking_-FR8F3 {
+    animation: conjureGlowIntroFade_-FR8F3 .7s cubic-bezier(.4, 0, .2, 1) both, conjureGlowThinkingMaskRipple_-FR8F3 1.1s ease-in-out
+}
+
+@keyframes conjureGlowIntroGrow_-FR8F3 {
+    0% {
+        transform: scaleY(.5)
+    }
+}
+
+@keyframes conjureGlowIntroFade_-FR8F3 {
+    0% {
+        opacity: 0
+    }
+}
+
+.footer_gBge6h {
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    margin-bottom: calc(var(--space-4)*-1);
+    padding: var(--space-8);
+    padding-inline-start: var(--space-16);
+    position: relative
+}
+
+.popoutInner_gBge6h:has(.footer_gBge6h) {
+    isolation: isolate
+}
+
+.footerGlow_gBge6h {
+    inset-inline: 0;
+    bottom: 0;
+    pointer-events: none;
+    position: absolute;
+    top: calc(var(--space-80)*-1);
+    z-index: -1
+}
+
+.footerRow_gBge6h {
+    justify-content: space-between;
+    min-height: var(--space-32);
+    position: relative;
+    z-index: 1
+}
+
+.creator_gBge6h,
+.footerRow_gBge6h {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8)
+}
+
+.creator_gBge6h {
+    border-radius: var(--radius-xs);
+    color: var(--text-strong);
+    cursor: pointer;
+    min-width: 0
+}
+
+.creator_gBge6h:focus-visible strong,
+.creator_gBge6h:hover strong {
+    text-decoration: underline
+}
+
+.creator_gBge6h>:first-child {
+    flex-shrink: 0
+}
+
+.glowMask_exL2K9 {
+    --custom-conjure-glow-extent: 100%;
+    border-radius: var(--custom-conjure-glow-radius, var(--radius-sm));
+    inset: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity .3s ease-in-out
+}
+
+.glowMask_exL2K9[data-thinking] {
+    opacity: 1;
+    transition: opacity 1s ease-in-out;
+
+    @starting-style {
+        opacity: 0
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .glowMask_exL2K9,
+    .glowMask_exL2K9[data-thinking] {
+        transition: none
+    }
+}
+
+.reduce-motion .glowMask_exL2K9,
+.reduce-motion .glowMask_exL2K9[data-thinking] {
+    transition: none
+}
+
+.quoteText_-cGA6K {
+    max-width: 360px
+}
+
+.full-motion .enter_-cGA6K>* {
+    animation: conjure-quote-enter_-cGA6K .6s cubic-bezier(.2, .8, .2, 1) both
+}
+
+.full-motion .enter_-cGA6K>:nth-child(2) {
+    animation-delay: .18s
+}
+
+@keyframes conjure-quote-enter_-cGA6K {
+    0% {
+        opacity: 0;
+        transform: translateY(6px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+.overlay__H_udz {
+    align-items: center;
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    background: var(--background-scrim);
+    box-sizing: border-box;
+    cursor: progress;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    inset: 0;
+    justify-content: center;
+    padding: var(--space-24);
+    pointer-events: auto;
+    position: absolute;
+    text-align: center;
+    touch-action: none
+}
+
+.full-motion .overlay__H_udz {
+    animation: conjure-live-reload-overlay-enter__H_udz .16s ease-out both
+}
+
+@keyframes conjure-live-reload-overlay-enter__H_udz {
+    0% {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+.steps__H_udz {
+    display: flex;
+    gap: var(--space-4);
+    margin-block: var(--space-4);
+    width: min(160px, 60%)
+}
+
+.step__H_udz {
+    background: var(--background-mod-strong);
+    border-radius: var(--radius-round);
+    flex: 1;
+    height: var(--space-4)
+}
+
+.step__H_udz[data-state=current],
+.step__H_udz[data-state=done] {
+    background: var(--icon-overlay-light)
+}
+
+.full-motion .step__H_udz[data-state=current] {
+    animation: conjure-live-reload-step__H_udz 1.2s ease-in-out infinite
+}
+
+@keyframes conjure-live-reload-step__H_udz {
+
+    0%,
+    to {
+        opacity: 1
+    }
+
+    50% {
+        opacity: .4
+    }
+}
+
+/*# sourceMappingURL=df0e000b955e52ef.css.map*/

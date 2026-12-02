@@ -1,76 +1,59 @@
 var t = l(477900);
 l(582128);
 var r = l(939249),
-    o = l(825484),
-    u = l(821609),
-    a = l(152367),
-    s = l(100663),
-    i = l(318774),
-    d = l(32639),
-    c = l(95264),
-    v = l(881116),
-    f = l(652215),
-    m = l(258576),
-    g = l(792996),
-    p = l(41799);
+    o = l(97808),
+    a = l(778712),
+    s = l(834730),
+    u = l(100663),
+    i = l(427262),
+    d = l(652215),
+    c = l(258576),
+    v = l(792996),
+    m = l(41799);
 l.d(
     n,
     {},
     {
         A: function (e) {
-            let { applicationId: n, creator: l, remixProject: j, editProject: x, guildId: C, onClose: h } = e;
-            return (0, t.jsxs)("div", {
-                className: p.qr,
-                children: [
-                    (0, t.jsx)("div", { className: p.xX, children: (0, t.jsx)(i.Al, {}) }),
-                    (0, t.jsxs)("div", {
-                        className: p.OZ,
-                        children: [
-                            null != l
-                                ? (0, t.jsx)(r.D, {
-                                      className: p.xL,
-                                      onClick: function () {
-                                          null != l &&
-                                              (h(),
-                                              (0, s.openUserProfileModal)({
-                                                  userId: l.id,
-                                                  guildId: C ?? void 0,
-                                                  appContext: f.BRT.APP,
-                                              }));
-                                      },
-                                      children: (0, t.jsx)(v.A, { creator: l, guildId: C }),
-                                  })
-                                : (0, t.jsx)("span", {}),
-                            null != x || null != j
-                                ? (0, t.jsxs)(o.e, {
-                                      size: "sm",
-                                      wrap: !1,
-                                      children: [
-                                          null != x
-                                              ? (0, t.jsx)(u.$, {
-                                                    variant: "secondary",
-                                                    icon: a.MagicWandIcon,
-                                                    text: g.intl.string(g.t.bt75uw),
-                                                    onClick: function () {
-                                                        null != x && (h(), (0, d.A)(x, n));
-                                                    },
-                                                })
-                                              : null,
-                                          null != j
-                                              ? (0, t.jsx)(u.$, {
-                                                    variant: "secondary",
-                                                    text: g.intl.string(m.default.XWgAfc),
-                                                    onClick: function () {
-                                                        null != j && null != C && (h(), (0, c.A)(j, C));
-                                                    },
-                                                })
-                                              : null,
-                                      ],
-                                  })
-                                : null,
-                        ],
-                    }),
-                ],
+            let { creator: n, guildId: l, onClose: f } = e;
+            return (0, t.jsx)("div", {
+                className: m.qr,
+                children:
+                    null != n
+                        ? (0, t.jsxs)(r.D, {
+                              className: m.xL,
+                              onClick: function () {
+                                  null != n &&
+                                      (f(),
+                                      (0, u.openUserProfileModal)({
+                                          userId: n.id,
+                                          guildId: l ?? void 0,
+                                          appContext: d.BRT.APP,
+                                      }));
+                              },
+                              children: [
+                                  (0, t.jsx)(o.eu, {
+                                      src: n.getAvatarURL(l, 48),
+                                      size: a._3.SIZE_24,
+                                      "aria-hidden": !0,
+                                  }),
+                                  (0, t.jsx)(s.E, {
+                                      variant: "body-sm/normal",
+                                      color: "text-subtle",
+                                      lineClamp: 1,
+                                      children: v.intl.format(c.default.ThorDA, {
+                                          name: (0, t.jsx)(s.E, {
+                                              tag: "span",
+                                              className: m.Sq,
+                                              variant: "body-sm/normal",
+                                              color: "text-strong",
+                                              children: (0, i.mG)(n),
+                                          }),
+                                      }),
+                                  }),
+                              ],
+                          })
+                        : null,
             });
         },
     },
