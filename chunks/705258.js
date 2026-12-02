@@ -382,7 +382,7 @@ var eV = n(844222),
     eZ = n(977997),
     e0 = n(312006),
     e1 = n(175203),
-    e4 = n(988468),
+    e4 = n(24898),
     e2 = n(756872);
 function e6(e) {
     let { aspectRatio: t, className: n, children: s, width: i, ...a } = e,
@@ -398,14 +398,14 @@ function e6(e) {
     });
 }
 var e5 = n(866665),
-    e8 = n(786889),
-    e3 = n(90075);
+    e3 = n(786889),
+    e8 = n(90075);
 let e9 = function () {
     return (0, l.jsx)(e5.m, {
         text: es.intl.string(es.t.GMZqSi),
         children: (0, l.jsx)("div", {
-            className: e3.k,
-            children: (0, l.jsx)(e8.A, { color: F.A.unsafe_rawColors.WHITE.css }),
+            className: e8.k,
+            children: (0, l.jsx)(e3.A, { color: F.A.unsafe_rawColors.WHITE.css }),
         }),
     });
 };

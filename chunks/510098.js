@@ -1435,43 +1435,43 @@ function eO(e, t, n, i, r) {
     }
     return { type: n, name: i, priority: r + 1, payloadType: a.payload, rtxPayloadType: l };
 }
-function eR(e, t) {
-    let n = eI.qg(e).media.reduce(
-        (e, n) => {
-            let i,
-                { type: r, rtp: a, ssrcs: s, fmtp: l, direction: o, mid: d } = n;
-            switch ((e.outboundStreams.push({ type: r, direction: o, mid: d }), r)) {
+function eR(e) {
+    let t = eI.qg(e).media.reduce(
+        (e, t) => {
+            let n,
+                { type: i, rtp: r, ssrcs: a, fmtp: s, direction: l, mid: o } = t;
+            switch ((e.outboundStreams.push({ type: i, direction: l, mid: o }), i)) {
                 case "audio":
                     ([D.UK.OPUS].forEach((t, n) => {
-                        let i = eO(a, l, r, t, n);
-                        null != i && e.codecs.push(i);
+                        let a = eO(r, s, i, t, n);
+                        null != a && e.codecs.push(a);
                     }),
-                        "sendrecv" === o &&
-                            null != (i = s?.find((e) => "cname" === e.attribute)) &&
-                            (e.audioSSRC = i.id));
+                        "sendrecv" === l &&
+                            null != (n = a?.find((e) => "cname" === e.attribute)) &&
+                            (e.audioSSRC = n.id));
                     break;
                 case "video":
-                    ((t ? [D.UK.H265, D.UK.H264, D.UK.VP8] : [D.UK.H264, D.UK.VP8]).forEach((t, n) => {
-                        let i = eO(a, l, r, t, n);
-                        null != i && e.codecs.push(i);
+                    ([D.UK.H264, D.UK.VP8].forEach((t, n) => {
+                        let a = eO(r, s, i, t, n);
+                        null != a && e.codecs.push(a);
                     }),
-                        "sendrecv" === o &&
-                            (null != (i = s?.find((e) => "cname" === e.attribute)) && (e.videoSSRC = i.id),
-                            null != (i = s?.findLast((e) => "cname" === e.attribute)) &&
-                                (i.id === e.videoSSRC && ep.warn("Unable to find a unique rtx SSRC!"),
-                                (e.rtxSSRC = i.id))));
+                        "sendrecv" === l &&
+                            (null != (n = a?.find((e) => "cname" === e.attribute)) && (e.videoSSRC = n.id),
+                            null != (n = a?.findLast((e) => "cname" === e.attribute)) &&
+                                (n.id === e.videoSSRC && ep.warn("Unable to find a unique rtx SSRC!"),
+                                (e.rtxSSRC = n.id))));
             }
             return e;
         },
         { outboundStreams: [], codecs: [], audioSSRC: 0, videoSSRC: 0, rtxSSRC: 0 },
     );
-    return ((n.codecs = eh()(n.codecs, z())), n);
+    return ((t.codecs = eh()(t.codecs, z())), t);
 }
-function eL(e, t) {
-    let { codecs: n } = eR(e, t),
-        i = n.find((e) => e.name === D.UK.VP8),
-        r = RegExp(`^a=ice|a=extmap|a=fingerprint|opus|VP8|${i?.rtxPayloadType ?? 0} rtx`, "i");
-    return { sdp: [...new Set(e.split(/\r\n/).filter((e) => r.test(e)))].join("\n"), codecs: n };
+function eL(e) {
+    let { codecs: t } = eR(e),
+        n = t.find((e) => e.name === D.UK.VP8),
+        i = RegExp(`^a=ice|a=extmap|a=fingerprint|opus|VP8|${n?.rtxPayloadType ?? 0} rtx`, "i");
+    return { sdp: [...new Set(e.split(/\r\n/).filter((e) => i.test(e)))].join("\n"), codecs: t };
 }
 function ey(e) {
     if (!e.includes("a=fingerprint")) return (ep.error("Remote SDP does not include fingerprint!"), !1);
@@ -2553,13 +2553,7 @@ class eZ extends e_ {
         let e = this.pc.localDescription;
         if (null == e) throw Error("localDescription is null");
         let t = e.sdp,
-            {
-                outboundStreams: n,
-                codecs: i,
-                audioSSRC: r,
-                videoSSRC: a,
-                rtxSSRC: s,
-            } = eR(t, this.experimentFlags.has(D.fd.BROWSER_HEVC)),
+            { outboundStreams: n, codecs: i, audioSSRC: r, videoSSRC: a, rtxSSRC: s } = eR(t),
             l = eD(t);
         return { sdp: t, outboundStreams: n, codecs: i, audioSSRC: r, videoSSRC: a, rtxSSRC: s, extensions: l };
     }
@@ -2775,9 +2769,7 @@ class eZ extends e_ {
                     u,
                     this.videoStreamParameters,
                 )),
-            null == this.sdp
-                ? this.emit(W.y.Connected, "webrtc", eL(s, this.experimentFlags.has(D.fd.BROWSER_HEVC)))
-                : this.setRemoteAnswer(l, t, n, i));
+            null == this.sdp ? this.emit(W.y.Connected, "webrtc", eL(s)) : this.setRemoteAnswer(l, t, n, i));
     }
     handlePeerConnectionStateChange = () => {
         let e = this.peerConnectionState;
@@ -2877,7 +2869,7 @@ class e1 extends e_ {
             n.on("closed", () => this.setConnectionState(D.$I.DISCONNECTED)),
             n.on("offer", (e) => {
                 let { sdp: n } = e,
-                    { outboundStreams: i, codecs: r, audioSSRC: a, videoSSRC: s, rtxSSRC: l } = eR(n, !1);
+                    { outboundStreams: i, codecs: r, audioSSRC: a, videoSSRC: s, rtxSSRC: l } = eR(n);
                 this.codecs = r;
                 let o = eD(n);
                 ((t.outboundStreams = i),
@@ -2901,7 +2893,7 @@ class e1 extends e_ {
             }),
             n.once("offer", (e) => {
                 let { sdp: t } = e;
-                this.emit(W.y.Connected, "webrtc", eL(t, !1));
+                this.emit(W.y.Connected, "webrtc", eL(t));
             }),
             null != this.input.stream ? n.setStream(this.input.stream) : n.negotiationNeeded(),
             (this.pc = n));

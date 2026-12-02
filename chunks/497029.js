@@ -3,7 +3,7 @@ var i = n(306173),
     r = n(627784),
     a = n(620632),
     s = n(626584),
-    l = n(988468),
+    l = n(24898),
     o = n(453771),
     d = n(77729),
     c = n(652215);
@@ -212,7 +212,7 @@ ${R}`;
     })()}
 
     Metadata:
-    ${JSON.stringify({ logsUploaded: new Date().toISOString(), releaseChannel: window.GLOBAL_ENV.RELEASE_CHANNEL, buildNumber: "684192", versionHash: "c712b56ce0dca7fe2eb64b88ec6989fde2c2ca8d" }, void 0, 2)}
+    ${JSON.stringify({ logsUploaded: new Date().toISOString(), releaseChannel: window.GLOBAL_ENV.RELEASE_CHANNEL, buildNumber: "684201", versionHash: "01a66ff4e6566a514745e37c8edd0314cfaa3cd2" }, void 0, 2)}
 
     ChannelStore:
     ${JSON.stringify(f.A.getDebugInfo(), void 0, 2)}
