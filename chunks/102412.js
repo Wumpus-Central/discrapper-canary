@@ -15,8 +15,8 @@ var l = n(477900),
     p = n(858760),
     b = n(503698),
     x = n.n(b),
-    A = n(574381),
-    y = n(646514),
+    y = n(574381),
+    A = n(646514),
     C = n(214947),
     I = n(34188),
     E = n(577473),
@@ -84,7 +84,7 @@ let eh = r.memo(function (e) {
     let {
             tab: t,
             isActive: a,
-            closable: s,
+            isOnlyTab: s,
             isExiting: u,
             isConnectedVoiceChannel: o,
             registerTabNode: c,
@@ -117,7 +117,7 @@ let eh = r.memo(function (e) {
         }, [t.id]),
         em = r.useCallback(
             (e) => {
-                0 !== e.button || ((0, A.cX)() && e.ctrlKey) || eg();
+                0 !== e.button || ((0, y.cX)() && e.ctrlKey) || eg();
             },
             [eg],
         ),
@@ -129,7 +129,7 @@ let eh = r.memo(function (e) {
         ),
         eb = r.useCallback(
             (e) => {
-                !u && s && (0, el.f5)(t.id, e);
+                u || s || (0, el.f5)(t.id, e);
             },
             [u, s, t.id],
         );
@@ -142,13 +142,13 @@ let eh = r.memo(function (e) {
     let ex = r.useCallback((e) => {
             1 === e.button && e.preventDefault();
         }, []),
-        eA = r.useCallback(
+        ey = r.useCallback(
             (e) => {
                 1 === e.button && (e.preventDefault(), eb("middle_click"));
             },
             [eb],
         ),
-        [ey, eC] = r.useState(!1),
+        [eA, eC] = r.useState(!1),
         eI = r.useCallback(
             (e, t) => {
                 (eC(!0), d(e, t));
@@ -219,7 +219,7 @@ let eh = r.memo(function (e) {
                         (0, l.jsx)(e, {
                             ...n,
                             tab: t,
-                            closable: s,
+                            isOnlyTab: s,
                             onRequestClose: () => {
                                 let e = eN.current?.parentElement;
                                 (eb("context_menu"),
@@ -312,7 +312,7 @@ let eh = r.memo(function (e) {
         e$ = null != N ? ei.intl.formatToPlainString(ei.t.gT4jAr, { channelName: eh, guildName: N.name }) : eh,
         eH = null;
     return (
-        (s || t.pinned || eL || e_) &&
+        (!s || t.pinned || eL || e_) &&
             (eH = (0, l.jsxs)(l.Fragment, {
                 children: [
                     eL &&
@@ -341,7 +341,7 @@ let eh = r.memo(function (e) {
                                   children: (0, l.jsx)(S.MoreHorizontalIcon, { size: "sm" }),
                               }),
                           })
-                        : s &&
+                        : !s &&
                           (0, l.jsx)(w.m, {
                               position: "bottom",
                               text: ei.intl.string(ei.t.In6PEK),
@@ -362,7 +362,7 @@ let eh = r.memo(function (e) {
         (0, l.jsxs)("div", {
             ref: ej,
             className: x()(ea.Mf, {
-                [ea.yR]: a,
+                [ea.yR]: a && !s,
                 [ea.MY]: C,
                 [ea.nE]: u,
                 [ea.y7]: t.pinned,
@@ -381,14 +381,14 @@ let eh = r.memo(function (e) {
                     position: "bottom",
                     text: e$,
                     delay: 500,
-                    shouldShow: !ey && !u,
+                    shouldShow: !eA && !u,
                     ariaHidden: null == N,
                     children: (0, l.jsx)(D.D, {
                         className: ea.eg,
                         onPointerDown: em,
                         onMouseDown: ex,
                         onClick: ep,
-                        onAuxClick: eA,
+                        onAuxClick: ey,
                         "aria-label": eF,
                         "aria-current": a ? "page" : void 0,
                         children: (0, l.jsxs)("span", {
@@ -433,8 +433,8 @@ let eh = r.memo(function (e) {
                                 children: (0, l.jsx)(_.hV, {
                                     count: eS,
                                     color: eT
-                                        ? y.A.colors.BACKGROUND_MOD_STRONG.css
-                                        : y.A.colors.BACKGROUND_FEEDBACK_NOTIFICATION.css,
+                                        ? A.A.colors.BACKGROUND_MOD_STRONG.css
+                                        : A.A.colors.BACKGROUND_FEEDBACK_NOTIFICATION.css,
                                 }),
                             }),
                         o && null != E && E.isGuildVocal() && 0 === eS && !eL && !eP && (0, l.jsx)(ef, { channel: E }),
@@ -455,8 +455,8 @@ var eg = n(621466),
     ep = n(195118),
     eb = n(31188),
     ex = n(916845),
-    eA = n(890856),
-    ey = n(805251),
+    ey = n(890856),
+    eA = n(805251),
     eC = n(534514),
     eI = n(263775),
     eE = n(49999),
@@ -487,7 +487,7 @@ function ev(e) {
         shouldShow: !n,
         position: "bottom",
         onRequestClose: (e, t) => d(t),
-        children: (0, l.jsxs)(eA.s, {
+        children: (0, l.jsxs)(ey.s, {
             className: eN.vk,
             "aria-label": ei.intl.string(ei.t.GR7NIF),
             "aria-describedby": u,
@@ -505,7 +505,7 @@ function ev(e) {
                     children: [
                         (0, l.jsx)("div", {
                             className: eN.qS,
-                            children: (0, l.jsx)(ey.E, { type: "new", variant: "primary" }),
+                            children: (0, l.jsx)(eA.E, { type: "new", variant: "primary" }),
                         }),
                         (0, l.jsx)(eC.D, { variant: "heading-sm/semibold", children: ei.intl.string(ei.t.lJzCAB) }),
                         (0, l.jsx)(L.E, {
@@ -670,8 +670,8 @@ function eJ(e) {
     let [f, h] = r.useState(""),
         [m, p] = r.useState(null),
         [b, x] = r.useState(!0),
-        A = (0, i.bG)([c.A], () => c.A.getProps().results),
-        y = (0, i.bG)([g.A], () => g.A.getFrequentlyOpenedChannelIds()),
+        y = (0, i.bG)([c.A], () => c.A.getProps().results),
+        A = (0, i.bG)([g.A], () => g.A.getFrequentlyOpenedChannelIds()),
         C = (0, i.yK)([g.A], () =>
             g.A.getRecentlyClosed().map((e) => {
                 let { channelId: t } = e;
@@ -681,7 +681,7 @@ function eJ(e) {
         I = (0, i.yK)([g.A], () => g.A.getTabs().flatMap((e) => ("channel" === e.kind ? [e.channelId] : []))),
         E = (0, i.bG)([c.A], () => c.A.getChannelHistory()),
         N = (0, i.bG)([d.Ay], () => d.Ay.getChannelId()),
-        v = r.useMemo(() => [...new Set([...y, ...C, ...E])], [y, C, E]),
+        v = r.useMemo(() => [...new Set([...A, ...C, ...E])], [A, C, E]),
         R = (0, i.yK)(
             [J.A, W.A, eP.A, Z.A],
             () =>
@@ -708,7 +708,7 @@ function eJ(e) {
                 return n;
             }
             null != N && e.delete(N);
-            let n = t(y),
+            let n = t(A),
                 l = t(C),
                 r = 0 === n.length || 0 === l.length ? t(E) : [];
             return [
@@ -716,18 +716,18 @@ function eJ(e) {
                 { section: "recently_closed", title: ei.intl.string(ei.t["94yiQK"]), channelIds: l },
                 { section: "previous_channels", title: ei.intl.string(ei.t["80lOZ1"]), channelIds: r },
             ];
-        }, [R, I, N, y, C, E]),
+        }, [R, I, N, A, C, E]),
         M = "" !== f.trim(),
         j = r.useMemo(
             () =>
                 M
-                    ? eX("search", A.filter(eL))
+                    ? eX("search", y.filter(eL))
                     : k.flatMap((e) => {
                           let { section: t, title: n, channelIds: l } = e,
                               r = l.flatMap((e) => (0, eD.A)(e) ?? []);
                           return r.length > 0 ? eX(t, [(0, ew.jF)(n), ...r]) : [];
                       }),
-            [M, A, k],
+            [M, y, k],
         ),
         w = r.useMemo(() => j.map((e) => e.result), [j]),
         D = Math.min(m ?? (0, ew.Vv)(ew.vB.DOWN, -1, w), j.length - 1),
@@ -915,8 +915,8 @@ function e6() {
         })),
         b = (0, i.bG)([d.Ay], () => d.Ay.getVoiceChannelId()),
         x = (0, i.bG)([c.A], () => c.A.isTabPicker()),
-        A = "popout" === p.Ay.useConfig({ location: "ChannelTabBar" }).newTabExperience,
-        y = r.useRef(null),
+        y = "popout" === p.Ay.useConfig({ location: "ChannelTabBar" }).newTabExperience,
+        A = r.useRef(null),
         {
             stripRef: C,
             registerTabNode: I,
@@ -945,15 +945,15 @@ function e6() {
                 p = r.useRef(0),
                 b = r.useRef(0),
                 x = r.useRef(0),
-                A = r.useCallback((e, t) => {
+                y = r.useCallback((e, t) => {
                     null != t ? i.current.set(e, t) : i.current.delete(e);
                 }, []),
-                y = r.useRef(new Map()),
+                A = r.useRef(new Map()),
                 C = e.map((e) => e.id).join(",");
             r.useLayoutEffect(() => {
                 if (null != s.current) return;
                 let e = i.current,
-                    t = y.current;
+                    t = A.current;
                 e.forEach((e) => {
                     ((e.style.transition = ""), (e.style.transform = ""));
                 });
@@ -989,7 +989,7 @@ function e6() {
                                 ));
                     }
                 }
-                y.current = l;
+                A.current = l;
             }, [C]);
             let I = r.useRef(!1),
                 E = r.useRef(!1),
@@ -1109,9 +1109,9 @@ function e6() {
                         r = l.current,
                         g = i.current.get(e);
                     if (null == r || null == g) return;
-                    let A = r.getBoundingClientRect(),
-                        y = parseFloat(getComputedStyle(r).columnGap);
-                    h.current = Number.isFinite(y) ? y : 0;
+                    let y = r.getBoundingClientRect(),
+                        A = parseFloat(getComputedStyle(r).columnGap);
+                    h.current = Number.isFinite(A) ? A : 0;
                     let C = [];
                     n.forEach((e) => {
                         let t = i.current.get(e.id);
@@ -1127,8 +1127,8 @@ function e6() {
                         I.forEach((e, t) => {
                             ((t.style.position = "absolute"),
                                 (t.style.boxSizing = "border-box"),
-                                (t.style.left = `${e.left - A.left}px`),
-                                (t.style.top = `${e.top - A.top}px`),
+                                (t.style.left = `${e.left - y.left}px`),
+                                (t.style.top = `${e.top - y.top}px`),
                                 (t.style.width = `${e.width}px`),
                                 (t.style.height = `${e.height}px`),
                                 (t.style.margin = "0"));
@@ -1143,7 +1143,7 @@ function e6() {
                         let { id: l, node: r } = t,
                             i = I.get(r);
                         if (null == i) return;
-                        let a = i.left - A.left;
+                        let a = i.left - y.left;
                         if (
                             ((R = Math.min(R, a)),
                             n.find((e) => e.id === l)?.pinned === k &&
@@ -1180,20 +1180,20 @@ function e6() {
                     let r = c.current,
                         a = f.current,
                         g = l + a,
-                        A = o.current + a / 2,
-                        y = 0;
+                        y = o.current + a / 2,
+                        A = 0;
                     for (let e of r) {
-                        let t = e.center > A ? g : l;
-                        e.center < t && y++;
+                        let t = e.center > y ? g : l;
+                        e.center < t && A++;
                     }
                     let C = h.current,
                         I = d.current,
                         E = I;
                     (r.forEach((e, t) => {
-                        (t === y && ((E = I), (I += a + C)), (e.node.style.left = `${I}px`), (I += e.size + C));
+                        (t === A && ((E = I), (I += a + C)), (e.node.style.left = `${I}px`), (I += e.size + C));
                     }),
-                        y >= r.length && (E = I),
-                        (b.current = y),
+                        A >= r.length && (E = I),
+                        (b.current = A),
                         (x.current = E));
                 }, []),
                 U = r.useCallback(async () => {
@@ -1228,11 +1228,11 @@ function e6() {
                                 null != a.current && e1(a.current),
                                 (s.current = null),
                                 (c.current = []));
-                            let A = new Map();
+                            let y = new Map();
                             (i.current.forEach((e, t) => {
-                                O.current.some((e) => e.id === t) && A.set(t, e.getBoundingClientRect().left);
+                                O.current.some((e) => e.id === t) && y.set(t, e.getBoundingClientRect().left);
                             }),
-                                (y.current = A));
+                                (A.current = y));
                         };
                     (null == l ||
                         !Number.isFinite(r) ||
@@ -1251,7 +1251,7 @@ function e6() {
                 }, [t]);
             return {
                 stripRef: l,
-                registerTabNode: A,
+                registerTabNode: y,
                 newTabButtonRef: a,
                 handleDragStart: B,
                 handleDragMove: z,
@@ -1283,7 +1283,7 @@ function e6() {
             });
         }, []),
         _ = n ? ei.intl.formatToPlainString(ei.t["I8l3Z+"], { count: m }) : void 0,
-        O = e.length > 1,
+        O = 1 === e.length,
         B = [...e];
     return (
         w.forEach((e) => {
@@ -1305,7 +1305,7 @@ function e6() {
                         {
                             tab: e,
                             isActive: e.id === t,
-                            closable: O,
+                            isOnlyTab: O,
                             isExiting: w.has(e.id),
                             isConnectedVoiceChannel: "channel" === e.kind && e.channelId === b,
                             registerTabNode: I,
@@ -1329,17 +1329,17 @@ function e6() {
                             position: "bottom",
                             align: "left",
                             animation: a.Y.Animation.FADE,
-                            renderPopout: () => (0, l.jsx)(eJ, { returnFocusRef: y }),
+                            renderPopout: () => (0, l.jsx)(eJ, { returnFocusRef: A }),
                             children: () =>
                                 (0, l.jsx)(u.A, {
-                                    ref: y,
+                                    ref: A,
                                     icon: s.PlusLargeIcon,
                                     size: "xs",
                                     onClick: e3,
                                     disabled: null != _,
                                     selected: x,
-                                    "aria-expanded": A ? x : void 0,
-                                    "aria-haspopup": A ? "dialog" : void 0,
+                                    "aria-expanded": y ? x : void 0,
+                                    "aria-haspopup": y ? "dialog" : void 0,
                                     tooltip: _ ?? ei.intl.string(ei.t.GR7NIF),
                                     tooltipKeyboardShortcut: null == _ ? h.T3.binds["0"] : void 0,
                                 }),

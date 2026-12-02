@@ -16,7 +16,7 @@ i.d(
     {},
     {
         default: function (t) {
-            let { tab: n, closable: i, onSelect: a, onRequestClose: g } = t,
+            let { tab: n, isOnlyTab: i, onSelect: a, onRequestClose: g } = t,
                 {
                     index: h,
                     count: p,
@@ -80,16 +80,16 @@ i.d(
                               ],
                           })
                         : null,
-                    i || f > 0 || A > 0
+                    !i || f > 0 || A > 0
                         ? (0, e.jsxs)(r.rX, {
                               children: [
                                   i
-                                      ? (0, e.jsx)(r.Dr, {
+                                      ? null
+                                      : (0, e.jsx)(r.Dr, {
                                             id: "close-tab",
                                             label: u.intl.string(u.t.In6PEK),
                                             action: g,
-                                        })
-                                      : null,
+                                        }),
                                   f > 0 &&
                                       (0, e.jsx)(r.Dr, {
                                           id: "close-other-tabs",
