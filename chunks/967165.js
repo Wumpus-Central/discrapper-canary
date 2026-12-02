@@ -1,214 +1,228 @@
-var t = l(477900),
-    r = l(582128),
-    o = l(503698),
-    a = l.n(o),
-    s = l(621466),
-    u = l(265872),
-    i = l(331322),
-    d = l(534514),
-    c = l(834730),
-    v = l(627363),
-    m = l(421773),
-    f = l(499466),
-    j = l(537129),
-    g = l(104299),
-    x = l(957084),
-    p = l(316980),
-    h = l(613756),
-    C = l(827656),
-    A = l(41799);
-function E(e) {
+var r = t(477900),
+    o = t(582128),
+    l = t(503698),
+    a = t.n(l),
+    s = t(621466);
+if (221552 == t.j) var i = t(265872);
+var d = t(331322),
+    u = t(534514),
+    c = t(834730),
+    v = t(627363),
+    m = t(421773),
+    g = t(499466),
+    j = t(537129),
+    p = t(104299),
+    x = t(957084),
+    f = t(416733),
+    h = t(99117),
+    C = t(827656),
+    E = t(41799);
+function I(e) {
     let {
             applicationId: n,
-            guildId: l,
-            targetElementRef: r,
-            isHovered: o,
+            guildId: t,
+            targetElementRef: o,
+            isHovered: l,
             isPointerOver: a,
             cardRef: s,
-            onCardEnter: i,
-            onCardLeave: d,
+            onCardEnter: d,
+            onCardLeave: u,
             onClose: c,
             position: m,
-            spacing: f,
+            spacing: g,
         } = e,
         j = (0, v.YY)(n).data,
-        g = j?.conjureProjectId != null ? j : null,
-        { creator: x, remixProject: h, editProject: C, isSettled: A } = (0, p.A)(g, l, a || o),
-        E = o && null != g;
-    return (0, t.jsx)(u.Y, {
-        targetElementRef: r,
+        p = j?.conjureProjectId != null ? j : null,
+        { creator: x, remixProject: h, editProject: C, isSettled: E } = (0, f.A)(p, t, a || l),
+        I = l && null != p;
+    return (0, r.jsx)(i.Y, {
+        targetElementRef: o,
         position: m,
         animationPosition: "top",
-        spacing: f,
-        shouldShow: E,
+        spacing: g,
+        shouldShow: I,
         onRequestClose: c,
         renderPopout: () =>
-            null != g
-                ? (0, t.jsx)(b, {
-                      application: g,
+            null != p
+                ? (0, r.jsx)(H, {
+                      application: p,
                       creator: x,
                       remixProject: h,
                       editProject: C,
-                      showFooter: !(A && null == x),
-                      guildId: l,
+                      showFooter: !(E && null == x),
+                      isLoading: !E,
+                      guildId: t,
                       cardRef: s,
-                      onMouseEnter: i,
-                      onMouseLeave: d,
+                      onMouseEnter: d,
+                      onMouseLeave: u,
                       onClose: c,
                   })
                 : null,
         children: () => null,
     });
 }
-function I(e) {
+function L(e) {
     e.stopPropagation();
 }
-function b(e) {
+function H(e) {
     let {
             application: n,
-            creator: l,
-            remixProject: o,
+            creator: t,
+            remixProject: l,
             editProject: s,
-            showFooter: u,
-            guildId: v,
-            cardRef: m,
-            onMouseEnter: f,
-            onMouseLeave: j,
-            onClose: p,
+            showFooter: i,
+            isLoading: v,
+            guildId: m,
+            linkRemix: g,
+            inModal: j = !1,
+            cardRef: f,
+            onMouseEnter: I,
+            onMouseLeave: H,
+            onClose: k,
         } = e,
-        E = n.getIconURL(96),
-        [b, P] = r.useState(null),
-        L = n.getCoverImageURL(720),
-        k = L !== b ? L : null,
-        H = n.description?.trim();
-    return (0, t.jsxs)("div", {
-        ref: m,
-        className: A.Nr,
-        onMouseEnter: f,
-        onMouseLeave: j,
-        onClick: I,
-        onMouseDown: I,
-        onContextMenu: I,
+        b = n.getIconURL(96),
+        [P, R] = o.useState(null),
+        A = n.getCoverImageURL(720),
+        N = A !== P ? A : null,
+        w = n.description?.trim();
+    return (0, r.jsxs)("div", {
+        ref: f,
+        className: a()(E.Nr, { [E.nR]: j }),
+        onMouseEnter: I,
+        onMouseLeave: H,
+        onClick: L,
+        onMouseDown: L,
+        onContextMenu: L,
         children: [
-            null != k ? (0, t.jsx)("img", { alt: "", src: k, className: A.Iv, onError: () => P(k) }) : null,
-            (0, t.jsxs)("div", {
-                className: a()(A.Qs, { [A.DU]: null != k }),
+            null != N ? (0, r.jsx)("img", { alt: "", src: N, className: E.Iv, onError: () => R(N) }) : null,
+            (0, r.jsxs)("div", {
+                className: a()(E.Qs, { [E.DU]: null != N }),
                 children: [
-                    null != E
-                        ? (0, t.jsx)("img", { alt: "", src: E, className: a()(A.Kk, A.Dp) })
-                        : (0, t.jsx)(g.A, { applicationId: n.id, name: n.name, glyphSize: 20, className: A.Kk }),
-                    (0, t.jsxs)(i.B, {
+                    null != b
+                        ? (0, r.jsx)("img", { alt: "", src: b, className: a()(E.Kk, E.Dp) })
+                        : (0, r.jsx)(p.A, { applicationId: n.id, name: n.name, glyphSize: 20, className: E.Kk }),
+                    (0, r.jsxs)(d.B, {
                         gap: 8,
                         children: [
-                            (0, t.jsx)(x.A, {
+                            (0, r.jsx)(x.A, {
                                 projectId: n.conjureProjectId,
-                                children: (0, t.jsx)(d.D, {
+                                children: (0, r.jsx)(u.D, {
                                     variant: "heading-lg/medium",
                                     color: "text-strong",
                                     lineClamp: 1,
                                     children: n.name,
                                 }),
                             }),
-                            null != H && H.length > 0
-                                ? (0, t.jsx)(c.E, {
+                            null != w && w.length > 0
+                                ? (0, r.jsx)(c.E, {
+                                      className: E.h_,
                                       variant: "body-sm/normal",
                                       color: "text-subtle",
-                                      lineClamp: 3,
-                                      children: H,
+                                      lineClamp: j ? void 0 : 3,
+                                      children: w,
                                   })
                                 : null,
                         ],
                     }),
-                    (0, t.jsx)(h.A, { applicationId: n.id, remixProject: o, editProject: s, guildId: v, onClose: p }),
+                    (0, r.jsx)(h.A, {
+                        applicationId: n.id,
+                        remixProject: l,
+                        editProject: s,
+                        guildId: m,
+                        linkRemix: g,
+                        isLoading: v,
+                        onClose: k,
+                    }),
                 ],
             }),
-            u ? (0, t.jsx)(C.A, { creator: l, guildId: v, onClose: p }) : null,
+            i ? (0, r.jsx)(C.A, { creator: t, guildId: m, onClose: k }) : null,
         ],
     });
 }
-l.d(
+t.d(
     n,
     {},
     {
         A: function (e) {
-            let { applicationId: n, guildId: l, targetElementRef: o, disabled: a = !1, openOnFocus: u = !1, ...i } = e,
+            let { applicationId: n, guildId: t, targetElementRef: l, disabled: a = !1, openOnFocus: i = !1, ...d } = e,
                 {
-                    isHovered: d,
+                    isHovered: u,
                     setIsHovered: c,
                     onMouseEnter: v,
-                    onMouseLeave: g,
+                    onMouseLeave: p,
                     cancelTimers: x,
                 } = (0, m.A)(500, 150),
-                [p, h] = r.useState(!1),
-                [C, A] = r.useState(!1),
-                I = r.useRef(null),
-                b = r.useRef({ targetHovered: !1, targetFocused: !1, cardHovered: !1 }),
-                P = (0, f.m0)({ guildId: l ?? void 0, location: "ConjureAppHoverCard" });
-            r.useEffect(() => {
-                P && (0, j.A)(n);
-            }, [P, n]);
-            let L = r.useCallback(() => {
-                    ((b.current = { targetHovered: !1, targetFocused: !1, cardHovered: !1 }), x(), c(!1), A(!1));
+                [f, h] = o.useState(!1),
+                [C, E] = o.useState(!1),
+                L = o.useRef(null),
+                H = o.useRef({ targetHovered: !1, targetFocused: !1, cardHovered: !1 }),
+                k = (0, g.m0)({ guildId: t ?? void 0, location: "ConjureAppHoverCard" });
+            o.useEffect(() => {
+                k && (0, j.A)(n);
+            }, [k, n]);
+            let b = o.useCallback(() => {
+                    ((H.current = { targetHovered: !1, targetFocused: !1, cardHovered: !1 }), x(), c(!1), E(!1));
                 }, [x, c]),
-                k = r.useCallback(
+                P = o.useCallback(
                     (e, n) => {
-                        let l = b.current;
-                        ((l[e] = n),
-                            A(l.targetHovered || l.targetFocused || l.cardHovered),
-                            n ? v() : l.targetHovered || l.targetFocused || l.cardHovered || g());
+                        let t = H.current;
+                        ((t[e] = n),
+                            E(t.targetHovered || t.targetFocused || t.cardHovered),
+                            n ? v() : t.targetHovered || t.targetFocused || t.cardHovered || p());
                     },
-                    [v, g],
+                    [v, p],
                 );
-            r.useEffect(() => {
-                let e = o.current;
+            o.useEffect(() => {
+                let e = l.current;
                 if (!a && null != e)
                     return (
                         e.addEventListener("mouseenter", n),
-                        e.addEventListener("mouseleave", l),
-                        e.addEventListener("mousedown", L),
-                        u && (e.addEventListener("focus", t), e.addEventListener("blur", r)),
+                        e.addEventListener("mouseleave", t),
+                        e.addEventListener("mousedown", b),
+                        i && (e.addEventListener("focus", r), e.addEventListener("blur", o)),
                         () => {
                             (e.removeEventListener("mouseenter", n),
-                                e.removeEventListener("mouseleave", l),
-                                e.removeEventListener("mousedown", L),
-                                e.removeEventListener("focus", t),
-                                e.removeEventListener("blur", r),
-                                L());
+                                e.removeEventListener("mouseleave", t),
+                                e.removeEventListener("mousedown", b),
+                                e.removeEventListener("focus", r),
+                                e.removeEventListener("blur", o),
+                                b());
                         }
                     );
                 function n() {
-                    (h(!0), k("targetHovered", !0));
+                    (h(!0), P("targetHovered", !0));
                 }
-                function l(e) {
-                    if ((0, s.vq)(e.relatedTarget, Node) && I.current?.contains(e.relatedTarget) === !0) {
-                        b.current.targetHovered = !1;
+                function t(e) {
+                    if ((0, s.vq)(e.relatedTarget, Node) && L.current?.contains(e.relatedTarget) === !0) {
+                        H.current.targetHovered = !1;
                         return;
                     }
-                    k("targetHovered", !1);
-                }
-                function t() {
-                    e?.matches(":focus-visible") === !0 && (h(!0), k("targetFocused", !0));
+                    P("targetHovered", !1);
                 }
                 function r() {
-                    k("targetFocused", !1);
+                    e?.matches(":focus-visible") === !0 && (h(!0), P("targetFocused", !0));
                 }
-            }, [a, u, o, k, L]);
-            let H = r.useCallback(() => k("cardHovered", !0), [k]),
-                y = r.useCallback(() => k("cardHovered", !1), [k]);
-            return p
-                ? (0, t.jsx)(E, {
-                      ...i,
+                function o() {
+                    P("targetFocused", !1);
+                }
+            }, [a, i, l, P, b]);
+            let R = o.useCallback(() => P("cardHovered", !0), [P]),
+                A = o.useCallback(() => P("cardHovered", !1), [P]);
+            return f
+                ? (0, r.jsx)(I, {
+                      ...d,
                       applicationId: n,
-                      guildId: l ?? null,
-                      targetElementRef: o,
-                      isHovered: d,
+                      guildId: t ?? null,
+                      targetElementRef: l,
+                      isHovered: u,
                       isPointerOver: C,
-                      cardRef: I,
-                      onCardEnter: H,
-                      onCardLeave: y,
-                      onClose: L,
+                      cardRef: L,
+                      onCardEnter: R,
+                      onCardLeave: A,
+                      onClose: b,
                   })
                 : null;
         },
+        s: H,
     },
 );

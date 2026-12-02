@@ -1,0 +1,18 @@
+.frame_R7QFNr {
+    border-radius: calc(var(--custom-border-radius) - 1px);
+    display: flex;
+    flex-direction: column;
+    margin-block: calc(var(--custom-modal-padding-top)*-1) calc(var(--custom-modal-padding-bottom)*-1);
+    min-height: 0;
+    overflow: hidden;
+    position: relative
+}
+
+.close_R7QFNr {
+    inset-block-start: var(--space-8);
+    inset-inline-end: var(--space-8);
+    position: absolute;
+    z-index: 1
+}
+
+/*# sourceMappingURL=5d09bb8473bbaa10.css.map*/

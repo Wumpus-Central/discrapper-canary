@@ -17,8 +17,6 @@ e.exports = {
     Bx: "emojiItemSelected_mq6_DG",
     XC: "emojiItemDragging_mq6_DG",
     AC: "emojiItemDropTarget_mq6_DG",
-    ek: "emojiItemLocked_mq6_DG",
-    bJ: "emojiLockBadge_mq6_DG",
     TV: "showPulse_mq6_DG",
     lG: "emojiItemLarge_mq6_DG",
     Lh: "emojiItemMedium_mq6_DG",

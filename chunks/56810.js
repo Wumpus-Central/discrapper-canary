@@ -23,7 +23,7 @@ var a = n(477900),
     R = n(140735),
     y = n(22231),
     j = n(265872),
-    I = n(564508),
+    I = n(697794),
     T = n(438457),
     S = n(144779),
     C = n(793574),
@@ -722,7 +722,7 @@ var eq = n(129230),
     e2 = n(758836),
     e5 = n(854232),
     e4 = n(816645);
-function e3(e) {
+function e7(e) {
     let t,
         {
             badges: n,
@@ -1088,8 +1088,8 @@ function e3(e) {
           })
         : eI;
 }
-var e7 = n(996988);
-let e6 = { [e7.d.POPOUT]: 12, [e7.d.SIDEBAR]: 12, [e7.d.VIDEO_TILE_BACKGROUND]: 12, [e7.d.EMBED]: 12 };
+var e3 = n(996988);
+let e6 = { [e3.d.POPOUT]: 12, [e3.d.SIDEBAR]: 12, [e3.d.VIDEO_TILE_BACKGROUND]: 12, [e3.d.EMBED]: 12 };
 function e9(e) {
     let t,
         {
@@ -1122,11 +1122,11 @@ function e9(e) {
     let C = N && !R,
         D = C ? Math.max(S.length - 6, 0) : 0;
     return (
-        (t = C ? [S.slice(0, 6)] : d === e7.d.MODAL_V2 ? [S] : (0, r.chunk)(S, e6[d])),
+        (t = C ? [S.slice(0, 6)] : d === e3.d.MODAL_V2 ? [S] : (0, r.chunk)(S, e6[d])),
         (0, a.jsx)(a.Fragment, {
             children: t.map((e, t) =>
                 (0, a.jsx)(
-                    e3,
+                    e7,
                     {
                         badges: e,
                         overflowCount: D,

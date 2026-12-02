@@ -224,9 +224,8 @@ class W extends n.PureComponent {
                     s.e(474172),
                     s.e(363269),
                     s.e(55348),
-                    s.e(967288),
                     s.e(489218),
-                    s.e(674783),
+                    s.e(967288),
                     s.e(912875),
                     s.e(22282),
                 ]).then(s.bind(s, 400017));

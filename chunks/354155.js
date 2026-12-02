@@ -1,92 +1,66 @@
-var e = i(477900);
-i(582128);
-var a = i(189213),
-    l = i(331322),
-    r = i(834730),
-    o = i(95264),
-    c = i(529424),
-    s = i(412667),
-    d = i(395009),
-    p = i(207602),
-    u = i(258576),
-    x = i(792996);
-i.d(
+var r = t(477900),
+    o = t(582128),
+    l = t(224640),
+    a = t(866665),
+    s = t(408278),
+    i = t(972213),
+    d = t(95362),
+    u = t(627363),
+    c = t(416733),
+    v = t(967165),
+    m = t(18112),
+    g = t(792996),
+    j = t(708225);
+t.d(
     n,
     {},
     {
-        default: function (t) {
-            let { applicationId: n, source: i, ticket: y = null, transitionState: j, onClose: h } = t,
-                { guildId: f } = i,
-                g = (0, c.A)(n, y),
-                {
-                    type: m,
-                    launching: v,
-                    launchFailed: k,
-                    run: C,
-                } = (0, s.A)(n, "ready" === g.type ? g.project : null, i),
-                A = { text: x.intl.string(x.t.cpT0Cq), variant: "secondary", onClick: h };
-            if ("ready" !== g.type && "info_only" !== g.type)
-                return (0, e.jsx)(a.a, {
-                    transitionState: j,
-                    onClose: h,
-                    title: x.intl.string(
-                        "loading" === g.type ? x.t.ZTNur7 : "expired" === g.type ? u.default.wahvH2 : u.default.mQma36,
-                    ),
-                    actions: [A],
-                });
-            let { application: b } = g,
-                w = "ready" === g.type && g.canRemix ? g.project : null;
-            return (0, e.jsx)(a.a, {
-                transitionState: j,
-                onClose: h,
-                title: b.name,
-                size: "md",
-                actions:
-                    null == w
-                        ? [A]
-                        : [
-                              A,
-                              {
-                                  text: x.intl.string(u.default.XWgAfc),
-                                  variant: "primary",
-                                  onClick: function () {
-                                      null != w && (h(), (0, o.A)(w, f, y ?? void 0));
-                                  },
-                              },
-                          ],
-                children: (0, e.jsxs)(l.B, {
-                    gap: 16,
+        default: function (e) {
+            let { applicationId: n, guildId: t, ticket: p, transitionState: x, onClose: f } = e,
+                h = (0, u.YY)(n).data,
+                C = h?.conjureProjectId != null ? h : null,
+                { creator: E, isSettled: I } = (0, c.A)(C, t, !0),
+                L = (0, m.A)(n, p),
+                H = "ready" === L.type && L.canRemix ? L.project : null,
+                k = o.useMemo(() => ({ project: H, ticket: p }), [H, p]),
+                b = g.intl.string(g.t.cpT0Cq);
+            return (0, r.jsx)(l.d, {
+                transitionState: x,
+                onClose: f,
+                size: "sm",
+                "aria-label": C?.name ?? g.intl.string(g.t.ZTNur7),
+                children: (0, r.jsxs)("div", {
+                    className: j.G,
                     children: [
-                        null != m
-                            ? (0, e.jsx)(d.A, {
-                                  application: b,
-                                  type: m,
-                                  launching: v,
-                                  onAction: async function () {
-                                      (await C()) && h();
-                                  },
-                              })
-                            : (0, e.jsx)(p.go, { application: b }),
-                        k
-                            ? (0, e.jsx)(r.E, {
-                                  variant: "body-sm/normal",
-                                  color: "text-feedback-critical",
-                                  children: x.intl.string(u.default.hh2nuX),
+                        (0, r.jsx)("div", {
+                            className: j.V,
+                            children: (0, r.jsx)(a.m, {
+                                text: b,
+                                children: (0, r.jsx)(s.K, {
+                                    icon: i.XLargeIcon,
+                                    size: "sm",
+                                    variant: "overlay-secondary",
+                                    "aria-label": b,
+                                    onClick: f,
+                                }),
+                            }),
+                        }),
+                        null != C
+                            ? (0, r.jsx)(d.Ip, {
+                                  orientation: "auto",
+                                  children: (0, r.jsx)(v.s, {
+                                      application: C,
+                                      creator: E,
+                                      remixProject: null,
+                                      editProject: null,
+                                      showFooter: !(I && null == E),
+                                      guildId: t,
+                                      linkRemix: k,
+                                      inModal: !0,
+                                      onClose: f,
+                                  }),
                               })
                             : null,
-                        (0, e.jsx)(p.PJ, { application: b }),
-                        "ready" === g.type
-                            ? (0, e.jsxs)(e.Fragment, {
-                                  children: [
-                                      (0, e.jsx)(p.r8, { project: g.project }),
-                                      (0, e.jsx)(p.HP, { project: g.project, guildId: f }),
-                                  ],
-                              })
-                            : (0, e.jsx)(r.E, {
-                                  variant: "body-sm/normal",
-                                  color: "text-muted",
-                                  children: x.intl.string(u.default["2DSRxV"]),
-                              }),
                     ],
                 }),
             });

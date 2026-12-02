@@ -1,5 +1,5 @@
 e.exports = {
-    iE: "wrapper_vhuLMo",
+    iE: "wrapper_vhuLMo " + r(54939).h,
     r6: "emojiPickerHasTabWrapper_vhuLMo",
     Fb: "emojiPicker_vhuLMo",
     uK: "bodyWrapper_vhuLMo",
