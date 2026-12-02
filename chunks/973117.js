@@ -4,6 +4,12 @@ try {
     ((i = window.localStorage), null == i && ((i = window[r]), delete window[r]));
 } catch (e) {}
 try {
+    for (let e = i.length - 1; e >= 0; e--) {
+        let t = i.key(e);
+        null != t && t.startsWith("XTwS61yOs521g") && i.removeItem(t);
+    }
+} catch (e) {}
+try {
     (null != window.localStorage && (window[r] = window.localStorage), delete window.localStorage);
 } catch (e) {}
 class a {
