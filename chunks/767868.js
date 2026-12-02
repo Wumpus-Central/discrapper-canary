@@ -7,7 +7,7 @@ var s = n(477900),
     o = n(91982),
     a = n(544180),
     d = n(723702),
-    c = n(797553),
+    c = n(153229),
     _ = n(506988),
     E = n(405670),
     v = n(760914),
@@ -676,7 +676,7 @@ function ec(e) {
             handleSeek: e0,
         } = (0, o.Yr)({ getCurrentVideoTime: eZ, onAnalytics: eB, emitIntervalMs: o.KI, minSegmentDurationMs: o._4 }),
         e1 = (0, r.useRef)(null),
-        e7 = r.useCallback(
+        e2 = r.useCallback(
             (e, t) => {
                 switch ((e$(e, t), e)) {
                     case l.Q6.PLAYING:
@@ -710,7 +710,7 @@ function ec(e) {
             },
             [e$, eN, eM, eG],
         ),
-        e2 = r.useCallback(() => {
+        e7 = r.useCallback(() => {
             ex(eA);
         }, [ex, eA]),
         e8 = r.useCallback(
@@ -719,14 +719,14 @@ function ec(e) {
             },
             [eX, ew],
         ),
-        e5 = r.useCallback(
+        e9 = r.useCallback(
             (e) => {
                 let t = e - h;
                 (eJ(t), eQ(t));
             },
             [eJ, eQ, h],
         ),
-        e9 = r.useCallback(
+        e5 = r.useCallback(
             (e) => {
                 (N(e), eH(e));
             },
@@ -798,14 +798,14 @@ function ec(e) {
         initialTimeSec: ef,
         maxSeekableTimeSec: eO,
         captionTrackUrl: tn?.url,
-        onPlayerStateChange: e7,
-        onLoadStart: e2,
+        onPlayerStateChange: e2,
+        onLoadStart: e7,
         onLoadEnd: e8,
-        onFirstFrame: e5,
+        onFirstFrame: e9,
         onBufferingStart: eF,
         onBufferingEnd: ey,
         onFocusChange: eP,
-        onFullscreenChange: e9,
+        onFullscreenChange: e5,
         initialVolume: ep,
         initialMuted: eS,
         onVolumeChange: e4,
