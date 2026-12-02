@@ -368,8 +368,7 @@
     pointer-events: all;
     position: absolute;
     width: 544px;
-    z-index: 1;
-    -webkit-app-region: no-drag
+    z-index: 1
 }
 
 .contentWrapper_dyDYQj {
@@ -585,4 +584,4 @@
     border-color: Highlight
 }
 
-/*# sourceMappingURL=980128.a9d0ff1b835e991f.css.map*/
+/*# sourceMappingURL=980128.6089b3fe8364f8ba.css.map*/
