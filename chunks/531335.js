@@ -64,7 +64,7 @@ i.d(
                         leadingAccessory: n === a.PE1.GUILD_HEADER ? { type: "icon", icon: o.GroupPlusIcon } : void 0,
                         action: () =>
                             (0, c.mM)(async () => {
-                                let { default: e } = await i.e(962751).then(i.bind(i, 132610));
+                                let { default: e } = await i.e(962751).then(i.bind(i, 910229));
                                 return (n) => (0, t.jsx)(e, { ...n });
                             }),
                     }));

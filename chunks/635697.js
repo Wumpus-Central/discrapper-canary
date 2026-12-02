@@ -1,1 +1,3 @@
-p.exports = { "3Kpyww": ["Gata"] };
+e.exports = JSON.parse(
+    '{"SdXXOA":["Desen \xeen stream"],"qMPZVd":["Nu s-a putut porni func\u021Bia Desen \xeen stream. \xcencearc\u0103 din nou."],"vql1fM":["D\u0103 drumul controlerului pentru a desena \xeen stream"],"MNzZ94":[[1,"username"]," a dezactivat Desen \xeen stream"],"nDG2bK":["Func\u021Bia Desen \xeen stream a fost deconectat\u0103. \xcencearc\u0103 din nou."],"3Kpyww":["Gata"],"rvEHMm":["Activeaz\u0103 Desen \xeen stream"],"EqYF6z":["Ie\u0219i din Desen \xeen stream"],"maGwHF":["Creion"],"Fr1ZLG":["Folose\u0219te culoarea avatarului"],"7haKYj":["\u0218tampil\u0103"],"InWDv7":["Instrumente pentru Desen \xeen stream"],"98MNI1":["Func\u021Bia Desen \xeen stream nu este disponibil\u0103 c\xe2nd imaginea este m\u0103rit\u0103"]}',
+);

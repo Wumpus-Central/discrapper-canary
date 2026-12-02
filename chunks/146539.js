@@ -1,1 +1,3 @@
-p.exports = JSON.parse('{"3Kpyww":["Valmis"]}');
+i.exports = JSON.parse(
+    '{"SdXXOA":["Striimiin piirto"],"qMPZVd":["Striimiin piirtoa ei voitu k\xe4ynnist\xe4\xe4. Yrit\xe4 uudelleen."],"vql1fM":["Vapauta ohjain, jotta voit k\xe4ytt\xe4\xe4 striimiin piirtoa"],"MNzZ94":[[1,"username"]," on poistanut striimiin piirron k\xe4yt\xf6st\xe4"],"nDG2bK":["Striimiin piirron yhteys katkaistiin. Yrit\xe4 uudelleen."],"3Kpyww":["Valmis"],"rvEHMm":["Ota striimiin piirto k\xe4ytt\xf6\xf6n"],"EqYF6z":["Poista striimiin piirto k\xe4yt\xf6st\xe4"],"maGwHF":["Kyn\xe4"],"Fr1ZLG":["K\xe4yt\xe4 avatarin v\xe4ri\xe4"],"7haKYj":["Leima"],"InWDv7":["Striimiin piirron ty\xf6kalut"],"98MNI1":["Striimiin piirto ei ole k\xe4ytett\xe4viss\xe4 zoomattuna"]}',
+);

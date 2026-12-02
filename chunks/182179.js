@@ -235,7 +235,7 @@ function ei(e) {
                       return (n) => (0, s.jsx)(e, { ...n, guild: a, source: Z.PE1.GUILD_HEADER_INVITE_BUTTON });
                   })
                 : (0, g.mM)(async () => {
-                      let { default: e } = await t.e(962751).then(t.bind(t, 132610));
+                      let { default: e } = await t.e(962751).then(t.bind(t, 910229));
                       return (n) => (0, s.jsx)(e, { ...n });
                   });
         }, [h, a]),

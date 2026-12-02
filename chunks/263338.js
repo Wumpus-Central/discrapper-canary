@@ -1,1 +1,3 @@
-p.exports = JSON.parse('{"3Kpyww":["Atlikta"]}');
+i.exports = JSON.parse(
+    '{"SdXXOA":["Pie\u0161imas transliacijoje"],"qMPZVd":["Nepavyko prad\u0117ti pie\u0161imo transliacijoje. Bandyk dar kart\u0105."],"vql1fM":["Atleisk valdikl\u012F, kad gal\u0117tum naudoti pie\u0161imo transliacijoje funkcij\u0105"],"MNzZ94":[[1,"username"]," i\u0161jung\u0117 pie\u0161im\u0105 transliacijoje"],"nDG2bK":["Pie\u0161imas transliacijoje nutr\u016Bko. Bandyti dar kart\u0105."],"3Kpyww":["Atlikta"],"rvEHMm":["Leisti pie\u0161im\u0105 transliacijoje"],"EqYF6z":["I\u0161eiti i\u0161 pie\u0161imo transliacijoje"],"maGwHF":["Pie\u0161tukas"],"Fr1ZLG":["Naudoti pseudoportreto spalv\u0105"],"7haKYj":["Antspaudas"],"InWDv7":["Pie\u0161imo transliacijoje \u012Frankiai"],"98MNI1":["Pie\u0161imas transliacijoje nepasiekiamas, kai vaizdas priartintas"]}',
+);
