@@ -6,8 +6,9 @@ var i = n(477900),
     o = n(160733),
     d = n(710778),
     c = n(280336),
-    u = n(402883),
-    _ = n(770915);
+    u = n(57587),
+    _ = n(402883),
+    E = n(770915);
 n.d(
     t,
     {},
@@ -16,60 +17,51 @@ n.d(
             let {
                     children: t,
                     text: n,
-                    keyboardShortcut: E,
-                    __unsupportedReactNodeAsText: A,
-                    asContainer: f = !1,
-                    tag: h = "span",
-                    position: I = "top",
-                    align: p = "center",
-                    spacing: m,
-                    targetElementRef: g,
-                    anchorRef: T,
-                    caretConfig: S,
-                    positionKey: N,
-                    ariaHidden: C = !1,
-                    ...O
+                    keyboardShortcut: A,
+                    __unsupportedReactNodeAsText: f,
+                    asContainer: h = !1,
+                    tag: I = "span",
+                    position: p = "top",
+                    align: m = "center",
+                    spacing: g,
+                    targetElementRef: T,
+                    anchorRef: S,
+                    caretConfig: N,
+                    positionKey: C,
+                    ariaHidden: O = !1,
+                    ...R
                 } = e,
-                [R, L] = r.useState(null);
-            r.useLayoutEffect(() => {
-                null != T && L(T.current);
-            }, [T]);
-            let y = r.useCallback(
-                    (e) => {
-                        (null == T && L(e), (0, d.cZ)(g, e));
-                    },
-                    [g, T],
-                ),
+                { targetElement: L, setTargetElementRef: y } = (0, u.q)(S, T),
                 {
                     tooltipId: D,
                     isVisible: b,
                     targetElementRef: v,
                     trigger: P,
-                } = (0, u.D)({
+                } = (0, _.D)({
                     children: t,
                     targetElementRef: y,
-                    asContainer: f,
-                    containerTag: h,
-                    ariaHidden: C,
-                    ...O,
+                    asContainer: h,
+                    containerTag: I,
+                    ariaHidden: O,
+                    ...R,
                 }),
                 [M, U] = r.useState(!1),
                 w = r.useMemo(
                     () =>
-                        null != A
-                            ? A
+                        null != f
+                            ? f
                             : null == n || "" === n
                               ? null
-                              : null != E && "" !== E
+                              : null != A && "" !== A
                                 ? (0, i.jsxs)("div", {
-                                      className: _.Cl,
+                                      className: E.Cl,
                                       children: [
                                           (0, i.jsx)(l.E, { variant: "body-sm/medium", children: n }),
-                                          (0, i.jsx)(s.e, { shortcut: E }),
+                                          (0, i.jsx)(s.e, { shortcut: A }),
                                       ],
                                   })
                                 : n,
-                    [n, E, A],
+                    [n, A, f],
                 ),
                 G = null != w && ("string" != typeof w || "" !== w),
                 x = b || M;
@@ -81,29 +73,29 @@ n.d(
                 }, []),
                 F = (0, c.j)({ shouldShow: b, onExitComplete: k });
             if (!G && (b || !M)) return t;
-            if (null == t || (!f && !r.isValidElement(t))) return null;
-            let B = N ?? (0, d.Xj)(n),
+            if (null == t || (!h && !r.isValidElement(t))) return null;
+            let B = C ?? (0, d.Xj)(n),
                 V = F((e, t) =>
                     t
                         ? (0, i.jsx)(o.R, {
                               isVisible: b,
                               isRendered: x,
                               targetElementRef: v,
-                              targetElement: R,
-                              anchorRef: T,
+                              targetElement: L,
+                              anchorRef: S,
                               id: D,
                               content: w,
-                              position: I,
-                              align: p,
-                              spacing: m,
-                              caretConfig: S,
+                              position: p,
+                              align: m,
+                              spacing: g,
+                              caretConfig: N,
                               animationStyle: e,
                               positionKey: B,
                           })
                         : null,
                 );
             return (0, i.jsxs)(i.Fragment, {
-                children: [P, C || null == w || "" === w ? null : (0, i.jsx)(a.A, { id: D, children: w }), V],
+                children: [P, O || null == w || "" === w ? null : (0, i.jsx)(a.A, { id: D, children: w }), V],
             });
         },
     },

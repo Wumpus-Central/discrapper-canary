@@ -1,122 +1,114 @@
-var t = n(477900),
-    i = n(582128),
-    s = n(503698),
-    a = n.n(s),
-    r = n(566345),
-    c = n(140735),
-    d = n(834730),
-    u = n(160733),
-    o = n(747556),
-    h = n(710778),
-    m = n(280336),
-    p = n(402883),
-    j = n(8777);
-n.d(
+var n = i(477900),
+    t = i(582128),
+    s = i(503698),
+    a = i.n(s),
+    r = i(566345),
+    d = i(140735),
+    o = i(834730),
+    c = i(160733),
+    u = i(747556),
+    h = i(710778),
+    m = i(280336),
+    p = i(57587),
+    j = i(402883),
+    x = i(8777);
+i.d(
     l,
     {},
     {
         u: function (e) {
             let {
                     children: l,
-                    title: n,
+                    title: i,
                     titleLineClamp: s,
-                    body: x,
+                    body: g,
                     asset: f,
-                    assetSize: g = 48,
-                    padding: E = "default",
-                    asContainer: b = !1,
+                    assetSize: E = 48,
+                    padding: b = "default",
+                    asContainer: v = !1,
                     element: y = "span",
-                    position: v = "top",
-                    align: R = "center",
-                    spacing: k,
-                    caretConfig: C,
-                    targetElementRef: w,
+                    position: R = "top",
+                    align: k = "center",
+                    spacing: C,
+                    caretConfig: w,
+                    targetElementRef: N,
                     anchorRef: S,
-                    positionKey: N,
-                    ariaHidden: T = !1,
-                    lineClamp: V,
-                    ..._
+                    positionKey: T,
+                    ariaHidden: V = !1,
+                    lineClamp: _,
+                    ...K
                 } = e,
-                [K, P] = i.useState(null);
-            i.useLayoutEffect(() => {
-                null != S && P(S.current);
-            }, [S]);
-            let X = i.useCallback(
-                    (e) => {
-                        (null == S && P(e), (0, h.cZ)(w, e));
-                    },
-                    [w, S],
-                ),
+                { targetElement: P, setTargetElementRef: X } = (0, p.q)(S, N),
                 {
                     tooltipId: $,
-                    isVisible: A,
-                    targetElementRef: B,
-                    trigger: D,
-                } = (0, p.D)({
+                    isVisible: q,
+                    targetElementRef: A,
+                    trigger: B,
+                } = (0, j.D)({
                     children: l,
                     targetElementRef: X,
-                    asContainer: b,
+                    asContainer: v,
                     containerTag: y,
-                    ariaHidden: T,
-                    ..._,
+                    ariaHidden: V,
+                    ...K,
                 }),
-                F = null != n && ("string" != typeof n || "" !== n),
-                L = null != f && !i.isValidElement(f),
-                M = i.useMemo(
+                D = null != i && ("string" != typeof i || "" !== i),
+                F = null != f && !t.isValidElement(f),
+                M = t.useMemo(
                     () =>
-                        (0, t.jsxs)("div", {
-                            className: a()(j.jk, { [j.eb]: null == f, [j.Sx]: "lg" === E }),
+                        (0, n.jsxs)("div", {
+                            className: a()(x.jk, { [x.eb]: null == f, [x.Sx]: "lg" === b }),
                             children: [
                                 null != f &&
-                                    (0, t.jsx)("div", {
-                                        className: j.s,
-                                        style: { width: g },
-                                        children: L ? (0, t.jsx)(r.v, { ...f }) : f,
+                                    (0, n.jsx)("div", {
+                                        className: x.s,
+                                        style: { width: E },
+                                        children: F ? (0, n.jsx)(r.v, { ...f }) : f,
                                     }),
-                                (0, t.jsxs)("div", {
-                                    className: j.P_,
+                                (0, n.jsxs)("div", {
+                                    className: x.P_,
                                     children: [
-                                        F && (0, t.jsx)(d.E, { variant: "body-sm/medium", lineClamp: s, children: n }),
-                                        (0, t.jsx)(d.E, {
+                                        D && (0, n.jsx)(o.E, { variant: "body-sm/medium", lineClamp: s, children: i }),
+                                        (0, n.jsx)(o.E, {
                                             variant: "body-sm/normal",
-                                            color: F ? "text-subtle" : "text-default",
-                                            lineClamp: V,
-                                            children: x,
+                                            color: D ? "text-subtle" : "text-default",
+                                            lineClamp: _,
+                                            children: g,
                                         }),
                                     ],
                                 }),
                             ],
                         }),
-                    [f, g, E, n, s, x, F, L, V],
+                    [f, E, b, i, s, g, D, F, _],
                 ),
-                Z = N ?? `${(0, h.Xj)(n ?? "")}|${(0, h.Xj)(x)}`,
-                q = (0, m.j)({ shouldShow: A });
-            if (!b && !i.isValidElement(l)) return null;
-            let z = q((e, l) =>
+                z = T ?? `${(0, h.Xj)(i ?? "")}|${(0, h.Xj)(g)}`,
+                G = (0, m.j)({ shouldShow: q });
+            if (!v && !t.isValidElement(l)) return null;
+            let H = G((e, l) =>
                 l
-                    ? (0, t.jsx)(o.Bc, {
+                    ? (0, n.jsx)(u.Bc, {
                           isRichTooltip: !0,
-                          richTooltipPadding: E,
-                          children: (0, t.jsx)(u.R, {
-                              isVisible: A,
+                          richTooltipPadding: b,
+                          children: (0, n.jsx)(c.R, {
+                              isVisible: q,
                               isRendered: !0,
-                              targetElementRef: B,
-                              targetElement: K,
+                              targetElementRef: A,
+                              targetElement: P,
                               anchorRef: S,
                               id: $,
                               content: M,
-                              position: v,
-                              align: R,
-                              spacing: k,
-                              caretConfig: C,
+                              position: R,
+                              align: k,
+                              spacing: C,
+                              caretConfig: w,
                               animationStyle: e,
-                              positionKey: Z,
+                              positionKey: z,
                           }),
                       })
                     : null,
             );
-            return (0, t.jsxs)(t.Fragment, {
-                children: [D, T || null == M ? null : (0, t.jsx)(c.A, { id: $, children: M }), z],
+            return (0, n.jsxs)(n.Fragment, {
+                children: [B, V || null == M ? null : (0, n.jsx)(d.A, { id: $, children: M }), H],
             });
         },
     },
