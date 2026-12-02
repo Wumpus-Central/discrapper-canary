@@ -182,10 +182,7 @@
 }
 
 .section_gVq5J1 {
-    border-top-color: var(--border-muted);
-    gap: var(--space-16);
-    margin-top: var(--space-20);
-    padding-top: var(--space-32)
+    gap: var(--space-16)
 }
 
 .section_gVq5J1.above_gVq5J1 {
@@ -375,4 +372,4 @@
     z-index: 1
 }
 
-/*# sourceMappingURL=8d19e8de3f06f96d.css.map*/
+/*# sourceMappingURL=2acbfbad3cb599a0.css.map*/
