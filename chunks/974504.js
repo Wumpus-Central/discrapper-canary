@@ -1,130 +1,126 @@
+n.d(t, { A: () => _ });
 var i = n(477900),
-    s = n(582128),
-    l = n(503698),
-    r = n.n(l),
-    o = n(834730),
-    a = n(194261),
-    c = n(27232),
-    u = n(825860),
-    d = n(175841),
-    m = n(732139),
-    E = n(522174),
-    f = n(792996),
-    I = n(259672);
-let g = ["--custom-inspector-glow-color-1", "--custom-inspector-glow-color-2", "--custom-inspector-glow-color-3"],
-    h = !1;
-function A() {
-    if (!h && "u" > typeof CSS && null != CSS.registerProperty)
-        for (let e of ((h = !0), g))
-            try {
-                CSS.registerProperty({ name: e, syntax: "<color>", inherits: !1, initialValue: "transparent" });
-            } catch {
-                continue;
-            }
+    l = n(582128),
+    s = n(855986),
+    r = n(36525),
+    a = n(435911),
+    o = n(207803),
+    u = n(836602),
+    c = n(624826),
+    d = n(858899),
+    m = n(792996);
+function g() {
+    (0, d.P0)({ text: m.intl.string(m.t["84MExs"]), variant: "critical" });
 }
-function p(e) {
-    let { emojiSubCategory: t } = e,
-        n = t === m.tm.TOP_GUILD_EMOJI;
-    return (0, i.jsxs)("div", {
-        className: r()(I.qS, n ? I.S7 : I.lD),
-        children: [
-            n
-                ? (0, i.jsx)(u.FireIcon, { size: "custom", color: "currentColor", className: I.rF })
-                : (0, i.jsx)(d.SparklesIcon, { size: "custom", color: "currentColor", className: I.rF }),
-            (0, i.jsx)(o.E, {
-                variant: "body-sm/semibold",
-                color: "text-overlay-light",
-                children: n ? f.intl.string(f.t.TR2B4T) : f.intl.string(f.t["1aZ4V6"]),
-            }),
-        ],
-    });
-}
-n.d(
-    t,
-    {},
-    {
-        A: function (e) {
-            let {
-                className: t,
-                graphicPrimary: n,
-                graphicSecondary: l,
-                titlePrimary: u,
-                titleSecondary: d,
-                isFavorite: h = !1,
-                isLocked: N = !1,
-                glowColors: _,
-                emojiSubCategory: C = m.tm.NONE,
-            } = e;
-            return (
-                s.useEffect(A, []),
-                (0, i.jsxs)("div", {
-                    className: r()(I.qV, t),
-                    children: [
-                        null != _
-                            ? (0, i.jsx)("div", {
-                                  className: I.ys,
-                                  "aria-hidden": !0,
-                                  children: (0, i.jsx)("div", {
-                                      className: I.Js,
-                                      style:
-                                          _.length > 0
-                                              ? (function (e) {
-                                                    let [t, n = t, i = n] = e;
-                                                    return { [g[0]]: t, [g[1]]: n, [g[2]]: i };
-                                                })(_)
-                                              : void 0,
-                                  }),
-                              })
-                            : null,
-                        (0, i.jsx)("div", { className: I.FZ, "aria-hidden": !0, children: n }),
-                        (0, i.jsxs)("div", {
-                            className: I.tC,
-                            children: [
-                                (0, i.jsx)(o.E, {
-                                    className: I.jn,
-                                    variant: "body-md/medium",
-                                    color: "text-default",
-                                    children: u,
-                                }),
-                                null != d &&
-                                    (0, i.jsx)(o.E, {
-                                        className: I.Fm,
-                                        variant: "body-xs/medium",
-                                        color: "text-muted",
-                                        children: d,
-                                    }),
-                            ],
+var A = n(159001);
+function E() {
+    let {
+            selectedGuildId: e,
+            canSubmit: t,
+            errors: n,
+        } = (0, s.cf)([u.A], () => ({
+            selectedGuildId: u.A.selectedGuildId,
+            canSubmit: u.A.canSubmit(),
+            errors: u.A.getErrors(u.A.selectedGuildId),
+        })),
+        [g, E] = l.useState(!1),
+        h = l.useMemo(
+            () =>
+                n?.guild_tag !== void 0 && n.guild_tag.length > 0
+                    ? n.guild_tag[0]
+                    : Object.keys(n ?? {}).length > 0
+                      ? m.intl.string(m.t.s35OuK)
+                      : null,
+            [n],
+        ),
+        f = l.useCallback(async () => {
+            E(!0);
+            let t = u.A.getPendingChanges(e),
+                n = (0, a.C5)(t),
+                i = (0, a.yX)(t, e),
+                l = !0;
+            if (Object.keys(n).length > 0) {
+                let i = await (0, A.GL)(e, n);
+                if (((l = l && (i?.ok ?? !1)), i?.ok)) {
+                    let e = i.body;
+                    (void 0 !== t.pendingAvatar &&
+                        (0, c.t)({
+                            isGuildProfile: !0,
+                            avatarHash: e.avatar,
+                            avatarId: n.avatarId,
+                            avatarAssetOrigin: t.pendingAvatar?.assetOrigin,
                         }),
-                        N
-                            ? (0, i.jsx)("div", {
-                                  className: I.Gy,
-                                  children: (0, i.jsx)(a.LockIcon, {
-                                      size: "custom",
-                                      color: "currentColor",
-                                      "aria-label": f.intl.string(E.default.q1D42l),
-                                      width: 20,
-                                      height: 20,
-                                  }),
-                              })
-                            : null,
-                        h
-                            ? (0, i.jsx)("div", {
-                                  className: I.Gy,
-                                  children: (0, i.jsx)(c.StarIcon, {
-                                      size: "custom",
-                                      color: "currentColor",
-                                      "aria-label": f.intl.formatToPlainString(f.t["+fdUkf"], { names: u }),
-                                      width: 20,
-                                      height: 20,
-                                  }),
-                              })
-                            : null,
-                        C === m.tm.NONE
-                            ? null != l && (0, i.jsx)("div", { className: I.vK, "aria-hidden": !0, children: l })
-                            : (0, i.jsx)(p, { emojiSubCategory: C }, C),
-                    ],
-                })
-            );
-        },
-    },
-);
+                        (0, A.go)());
+                }
+            }
+            if (Object.keys(i).length > 0) {
+                let { bannerOriginalMd5: t, ...n } = i,
+                    s = await (0, o.gi)(n, e, t);
+                ((l = l && (s?.ok ?? !1)),
+                    s?.ok ? (0, A.RE)() : (0, d.P0)({ text: m.intl.string(m.t.s35OuK), variant: "critical" }));
+            }
+            (l && (0, A.x8)(), E(!1));
+        }, [e]),
+        p = l.useCallback(() => {
+            (0, A.IM)();
+        }, []);
+    return (0, i.jsx)(r.A, { submitting: g, onSave: f, onReset: p, disabled: !t, errorMessage: h ?? void 0 });
+}
+var h = n(631670),
+    f = n(933725),
+    p = n(253932),
+    S = n(774914);
+function T() {
+    let { canSubmit: e, errors: t } = (0, s.cf)([u.A], () => ({ canSubmit: u.A.canSubmit(), errors: u.A.getErrors() })),
+        [n, d] = l.useState(!1),
+        A = l.useMemo(() => (Object.keys(t ?? {}).length > 0 ? m.intl.string(m.t["84MExs"]) : null), [t]),
+        E = l.useCallback(async () => {
+            d(!0);
+            let e = u.A.getPendingChanges(),
+                t = (0, a.Sk)(e),
+                n = (0, a.yX)(e),
+                i = (0, a.yg)(e),
+                l = !0;
+            if (Object.keys(t).length > 0) {
+                let n = await (0, h._L)(t);
+                if (((l = l && (n?.ok ?? !1)), n?.ok)) {
+                    let i = n.body;
+                    (void 0 !== e.pendingAvatar &&
+                        (0, c.t)({
+                            avatarHash: i.avatar,
+                            avatarId: t.avatarId,
+                            avatarAssetOrigin: e.pendingAvatar?.assetOrigin,
+                        }),
+                        (0, h.pZ)());
+                } else n?.body?.username != null && (0, S.E)();
+            }
+            if (Object.keys(n).length > 0) {
+                let { bannerOriginalMd5: e, ...t } = n,
+                    i = await (0, o.gi)(t, void 0, e);
+                ((l = l && (i?.ok ?? !1)), i?.ok ? (0, o.RE)() : g());
+            }
+            if (void 0 !== e.pendingLegacyUsernameDisabled)
+                try {
+                    (await p.m$.updateSetting(e.pendingLegacyUsernameDisabled), (0, h._e)());
+                } catch {
+                    (g(), (l = !1));
+                }
+            if (Object.keys(i).length > 0) {
+                let { primaryGuildId: e } = i;
+                if (void 0 !== e) {
+                    let t = await (0, f.m)(e, null !== e);
+                    ((l = l && (t?.ok ?? !1)), t?.ok ? (0, h.fw)() : g());
+                }
+            }
+            (l && (0, h.x8)(), d(!1));
+        }, []),
+        T = l.useCallback(() => {
+            (0, h.IM)();
+        }, []);
+    return (0, i.jsx)(r.A, { submitting: n, onSave: E, onReset: T, disabled: !e, errorMessage: A ?? void 0 });
+}
+var x = n(729934),
+    I = n(355097);
+function _() {
+    return x.A.useField("subsection") === I.Eq.GUILD ? (0, i.jsx)(E, {}) : (0, i.jsx)(T, {});
+}

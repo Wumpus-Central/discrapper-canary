@@ -703,7 +703,7 @@ if (null == e6 || "0.0.0" !== e6.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new eW.A().log(
-    `[BUILD INFO] Release Channel: ${e5}, Build Number: 684606, Version Hash: 6f1de4c60fbf42105ee9d0e8187e886c542d11b1`,
+    `[BUILD INFO] Release Channel: ${e5}, Build Number: 684612, Version Hash: 19bb3b4cdd8595f5b491691fc3a7bf9cd2b88358`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eg.A.initBasic(),
@@ -775,7 +775,7 @@ let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "684606";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "684612";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || eF.Ay.setCrashInformation(eU.du.BuildNumber, r);
         let s = eV?.processUtils?.getLastCrash;
@@ -17060,7 +17060,7 @@ let pm = "isHideDevBanner",
                     className: to()(pp.Wz, pp.mr),
                     children: [
                         (0, b.jsx)(pI, { className: pp.Kk }),
-                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "684606" }),
+                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "684612" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })
@@ -46613,11 +46613,11 @@ let Gg = (0, tj.Fe)({
             n.e(985236),
             n.e(254929),
             n.e(271494),
-            n.e(688911),
+            n.e(641962),
             n.e(335984),
             n.e(325619),
-            n.e(423962),
-            n.e(980128),
+            n.e(239905),
+            n.e(183362),
             n.e(799357),
             n.e(889880),
             n.e(375724),
@@ -47500,7 +47500,7 @@ let Gg = (0, tj.Fe)({
             n.e(577084),
             n.e(884601),
             n.e(782969),
-            n.e(955187),
+            n.e(319006),
             n.e(423775),
             n.e(704727),
             n.e(374916),
