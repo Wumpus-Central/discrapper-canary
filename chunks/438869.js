@@ -34,91 +34,91 @@ function m(t, e) {
     return { page: t, request: (0, f.oC)(t), errors: t.errors, responseCount: e };
 }
 function C(t) {
-    let { surveyId: e, transitionState: r, onClose: f } = t,
-        [C, b] = l.useState(null),
-        [w, E] = l.useState(!0),
-        [v, x] = l.useState(!1),
-        [j, N] = l.useState(null),
-        R = l.useRef(!0),
-        P = l.useRef(null);
+    let { surveyId: e, title: r, transitionState: f, onClose: C } = t,
+        [b, w] = l.useState(null),
+        [E, v] = l.useState(!0),
+        [x, j] = l.useState(!1),
+        [N, R] = l.useState(null),
+        P = l.useRef(!0),
+        _ = l.useRef(null);
     l.useEffect(
         () => (
-            (R.current = !0),
+            (P.current = !0),
             () => {
-                R.current = !1;
+                P.current = !1;
             }
         ),
         [],
     );
-    let _ = l.useCallback(async () => {
-        (E(!0), N(null));
+    let q = l.useCallback(async () => {
+        (v(!0), R(null));
         try {
             let t = await (async function (t) {
                 let e = await i.Bo.post({ url: c.Rsh.SURVEY_SESSION(t), rejectWithError: !0 });
                 return a.bI.fromJson(e.body, { ignoreUnknownFields: !0 });
             })(e);
-            R.current && b(m(t, 0));
+            P.current && w(m(t, 0));
         } catch (t) {
-            R.current && N(S(t));
+            P.current && R(S(t));
         } finally {
-            R.current && E(!1);
+            P.current && v(!1);
         }
     }, [e]);
     l.useEffect(() => {
-        _();
-    }, [_]);
-    let q = C?.responseCount;
-    l.useEffect(() => {
-        P.current?.getScrollerNode()?.scrollTo({ top: 0 });
+        q();
     }, [q]);
-    let B = l.useCallback((t) => {
-            P.current = null != t && "getScrollerNode" in t ? t : null;
+    let B = b?.responseCount;
+    l.useEffect(() => {
+        _.current?.getScrollerNode()?.scrollTo({ top: 0 });
+    }, [B]);
+    let I = l.useCallback((t) => {
+            _.current = null != t && "getScrollerNode" in t ? t : null;
         }, []),
-        I = y.intl.string(p.default["2HrkOr"]),
-        U = { variant: "secondary", text: y.intl.string(p.default["4LP8Gn"]), onClick: f };
-    if (null == C) {
-        let t = "network" === j;
+        U = null != r && "" !== r ? r : y.intl.string(p.default["2HrkOr"]),
+        O = { variant: "secondary", text: y.intl.string(p.default["4LP8Gn"]), onClick: C };
+    if (null == b) {
+        let t = "network" === N;
         return (0, n.jsx)(u.a, {
-            transitionState: r,
-            onClose: f,
+            transitionState: f,
+            onClose: C,
             size: "md",
-            title: I,
-            actions: t && !w ? [U, { variant: "primary", text: y.intl.string(p.default.TJmuBy), onClick: _ }] : [U],
+            title: U,
+            actions: t && !E ? [O, { variant: "primary", text: y.intl.string(p.default.TJmuBy), onClick: q }] : [O],
             children: (0, n.jsx)("div", {
                 className: g.h,
                 "aria-live": "polite",
                 children:
-                    w || null == j
+                    E || null == N
                         ? (0, n.jsx)(s.y, { "aria-label": y.intl.string(p.default["3XUf3j"]) })
-                        : (0, n.jsx)(o.E, { variant: "body-md/normal", color: "text-default", children: k(j, !1) }),
+                        : (0, n.jsx)(o.E, { variant: "body-md/normal", color: "text-default", children: k(N, !1) }),
             }),
         });
     }
-    let { page: O, request: J, errors: L } = C,
-        T = (function (t) {
+    let { page: J, request: L, errors: T } = b,
+        X = (function (t) {
             let { status: e } = t;
             return e === a.Ph.COMPLETE || e === a.Ph.ENDED;
-        })(O);
+        })(J);
     return (0, n.jsx)(u.a, {
-        transitionState: r,
-        onClose: f,
+        transitionState: f,
+        onClose: C,
         size: "md",
-        title: I,
-        scrollerRef: B,
-        notice: null != j ? { type: "critical", role: "alert", message: k(j, !0) } : void 0,
-        actions: T
-            ? [{ variant: "primary", text: y.intl.string(p.default["4LP8Gn"]), onClick: f }]
+        title: U,
+        scrollerRef: I,
+        notice: null != N ? { type: "critical", role: "alert", message: k(N, !0) } : void 0,
+        actions: X
+            ? [{ variant: "primary", text: y.intl.string(p.default["4LP8Gn"]), onClick: C }]
             : [
                   {
                       variant: "primary",
-                      text: y.intl.string((0, h.w)(O) ? p.default.GyKIes : p.default["LH/X6e"]),
-                      loading: v,
+                      text: y.intl.string((0, h.w)(J) ? p.default.GyKIes : p.default["LH/X6e"]),
+                      loading: x,
                       onClick: async function () {
-                          if (null == C || v) return;
-                          N(null);
-                          let t = (0, d.o)(C.page, C.request);
-                          if (t.length > 0) return void b({ ...C, errors: t });
-                          x(!0);
+                          if (null == b || x) return;
+                          R(null);
+                          let t = (0, d.o)(b.page, b.request);
+                          if (t.length > 0) return void w({ ...b, errors: t });
+                          j(!0);
                           try {
                               let t = await (async function (t, e) {
                                   let r = await i.Bo.post({
@@ -127,12 +127,12 @@ function C(t) {
                                       rejectWithError: !0,
                                   });
                                   return a.bI.fromJson(r.body, { ignoreUnknownFields: !0 });
-                              })(e, C.request);
-                              R.current && b(m(t, C.responseCount + 1));
+                              })(e, b.request);
+                              P.current && w(m(t, b.responseCount + 1));
                           } catch (t) {
-                              R.current && N(S(t));
+                              P.current && R(S(t));
                           } finally {
-                              R.current && x(!1);
+                              P.current && j(!1);
                           }
                       },
                   },
@@ -140,12 +140,12 @@ function C(t) {
         children: (0, n.jsx)(
             h.N,
             {
-                page: O,
-                request: J,
-                onRequestChange: (t) => b((e) => (null != e ? { ...e, request: t } : e)),
-                errors: L,
+                page: J,
+                request: L,
+                onRequestChange: (t) => w((e) => (null != e ? { ...e, request: t } : e)),
+                errors: T,
             },
-            C.responseCount,
+            b.responseCount,
         ),
     });
 }

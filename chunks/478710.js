@@ -703,7 +703,7 @@ if (null == e6 || "0.0.0" !== e6.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new eW.A().log(
-    `[BUILD INFO] Release Channel: ${e5}, Build Number: 684733, Version Hash: caa62c3590e734bc3e89ce6ca941336eb59bdc75`,
+    `[BUILD INFO] Release Channel: ${e5}, Build Number: 684738, Version Hash: bb82631744514d9f5172ce5f4e4d3ce87463df98`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eg.A.initBasic(),
@@ -775,7 +775,7 @@ let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "684733";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "684738";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || eF.Ay.setCrashInformation(eU.du.BuildNumber, r);
         let s = eV?.processUtils?.getLastCrash;
@@ -9069,8 +9069,8 @@ let ur = (0, tj.Fe)({
             case V.kqX.SURVEY: {
                 let e = i.metadata;
                 if (null == e) return null;
-                let { key: t, prompt: r, cta: a, url: s, embedded: l, native: o, id: d } = e,
-                    c = (0, b.jsxs)(lR.$T, {
+                let { key: t, prompt: r, cta: a, url: s, embedded: l, native: o, id: d, title: c } = e,
+                    u = (0, b.jsxs)(lR.$T, {
                         color: lR.Hv.CUSTOM,
                         children: [
                             (0, b.jsx)(lR.PM, {
@@ -9093,7 +9093,7 @@ let ur = (0, tj.Fe)({
                                                   n.e(754849),
                                                   n.e(842486),
                                               ]).then(n.bind(n, 438869));
-                                              return (t) => (0, b.jsx)(e, { ...t, surveyId: d });
+                                              return (t) => (0, b.jsx)(e, { ...t, surveyId: d, title: c });
                                           })
                                         : l
                                           ? (0, d_.K)(d)
@@ -9123,7 +9123,7 @@ let ur = (0, tj.Fe)({
                                           n.e(754849),
                                           n.e(842486),
                                       ]).then(n.bind(n, 438869));
-                                      return (t) => (0, b.jsx)(e, { ...t, surveyId: d });
+                                      return (t) => (0, b.jsx)(e, { ...t, surveyId: d, title: c });
                                   })
                                 : l
                                   ? (0, d_.K)(d)
@@ -9132,7 +9132,7 @@ let ur = (0, tj.Fe)({
                         },
                     },
                     onDismiss: () => (0, lU.pX)(t, !0),
-                    legacy: c,
+                    legacy: u,
                 });
             }
             case V.kqX.CORRUPT_INSTALLATION:
@@ -17040,7 +17040,7 @@ let pI = "isHideDevBanner",
                     className: to()(ph.Wz, ph.mr),
                     children: [
                         (0, b.jsx)(pf, { className: ph.Kk }),
-                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "684733" }),
+                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "684738" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })
