@@ -6,19 +6,16 @@ var r = n(277057),
     l = n(439372),
     o = n(267102),
     d = n(287809),
-    c = n(415916),
-    u = n(652215);
-let _ = "USER_PROFILE_MODAL_KEY:",
-    E = new Set();
-function A(e, t) {
-    return `${_}${e}:${null == t ? "" : t}`;
-}
-async function f(e) {
+    c = n(355942),
+    u = n(415916),
+    _ = n(652215);
+let E = new Set();
+async function A(e) {
     let {
             userId: t,
             tabSection: r,
             scrollTarget: l,
-            guildId: _,
+            guildId: A,
             originGuildId: f,
             channelId: h,
             appContext: I,
@@ -30,7 +27,7 @@ async function f(e) {
         S = d.default.getUser(t),
         N = d.default.getCurrentUser();
     if (null == S || null == N) return void g?.();
-    let C = A(t, _),
+    let C = (0, c.n)(t, A),
         O = a()();
     try {
         (E.add(
@@ -350,8 +347,8 @@ async function f(e) {
                             n.e(888499),
                             n.e(839182),
                             n.e(934487),
-                            n.e(493118),
-                            n.e(490161),
+                            n.e(535918),
+                            n.e(549553),
                             n.e(595990),
                             n.e(218781),
                             n.e(324469),
@@ -902,7 +899,7 @@ async function f(e) {
                             n.e(550260),
                             n.e(61849),
                             n.e(968622),
-                            n.e(302563),
+                            n.e(976332),
                             n.e(209195),
                             n.e(69658),
                             n.e(884373),
@@ -924,8 +921,8 @@ async function f(e) {
                             {
                                 user: S,
                                 currentUser: N,
-                                guildId: _,
-                                originGuildId: f ?? _,
+                                guildId: A,
+                                originGuildId: f ?? A,
                                 initialTabSection: r,
                                 initialScrollTarget: l,
                                 channelId: h,
@@ -938,9 +935,9 @@ async function f(e) {
                 },
                 {
                     modalKey: C,
-                    contextKey: (0, s.TI)(I ?? (0, o.zd)() ?? u.BRT.APP),
+                    contextKey: (0, s.TI)(I ?? (0, o.zd)() ?? _.BRT.APP),
                     onCloseRequest: () => {
-                        (0, c.A)(t === N.id, () => {
+                        (0, u.A)(t === N.id, () => {
                             ((0, s.Oo)(C), E.delete(C));
                         });
                     },
@@ -955,40 +952,39 @@ async function f(e) {
         throw (g?.(), e);
     }
 }
-function h() {
+function f() {
     if (0 === E.size) return;
     let e = d.default.getCurrentUser();
     for (let t of E) {
         let n =
             null != e &&
             (function (e) {
-                let t = _.length,
+                let t = c.h.length,
                     n = e.indexOf(":", t);
                 return -1 !== n ? e.slice(t, n) : e.slice(t);
             })(t) === String(e.id);
-        (0, c.A)(n, () => {
+        (0, u.A)(n, () => {
             ((0, s.Oo)(t), E.delete(t));
         });
     }
 }
-class I extends l.A {
-    actions = { USER_PROFILE_MODAL_OPEN: f, USER_PROFILE_MODAL_CLOSE: h };
+class h extends l.A {
+    actions = { USER_PROFILE_MODAL_OPEN: A, USER_PROFILE_MODAL_CLOSE: f };
 }
-let p = new I();
+let I = new h();
 n.d(
     t,
-    {},
+    { n1: () => c.n },
     {
-        Ay: p,
+        Ay: I,
         SQ: function () {
-            for (let e of (0, s.Kg)()) if (e.startsWith(_)) return !0;
+            for (let e of (0, s.Kg)()) if (e.startsWith(c.h)) return !0;
             return !1;
         },
         kN: function (e) {
-            let t = A(e, null);
+            let t = (0, c.n)(e, null);
             for (let e of (0, s.Kg)()) if (e.startsWith(t)) return !0;
             return !1;
         },
-        n1: A,
     },
 );

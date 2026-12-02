@@ -8,7 +8,7 @@ var n = t(477900),
     c = t(534514),
     u = t(834730),
     d = t(318254),
-    m = t(102726),
+    m = t(638495),
     x = t(821609),
     h = t(939249),
     b = t(597770),
@@ -648,7 +648,7 @@ function eJ(e) {
         let l = setTimeout(e, Math.max(0, eQ.current - Date.now()));
         return () => clearTimeout(l);
     }, [ek, e0, e1, ed, A, c, d, Q, eh?.amount, Z]);
-    let e2 = s.useCallback(
+    let e3 = s.useCallback(
         (e) => {
             (ey(e), eK(ew.Jq.CAROUSEL_ITEM));
         },
@@ -657,7 +657,7 @@ function eJ(e) {
     s.useEffect(() => {
         null == c || w.A.isFetching(c) || (0, Y.Pp)(d, c);
     }, [d, c]);
-    let e3 = s.useCallback(() => {
+    let e4 = s.useCallback(() => {
             null != eu &&
                 (eK(ew.Jq.FORWARD_BUTTON),
                 (0, X.d)({
@@ -668,10 +668,10 @@ function eJ(e) {
                     analyticsContext: A,
                 }));
         }, [eu, Q, eK, Z, A]),
-        e7 = s.useCallback(() => {
+        e2 = s.useCallback(() => {
             eK(ew.Jq.WISHLIST_BUTTON);
         }, [eK]),
-        e4 = s.useCallback(() => {
+        e7 = s.useCallback(() => {
             (0, J.G)({ applicationId: d });
         }, [d]),
         e8 = s.useCallback(() => {
@@ -694,7 +694,7 @@ function eJ(e) {
                 !m &&
                     (0, n.jsxs)(ez, {
                         onClick: e8,
-                        onMouseDown: e4,
+                        onMouseDown: e7,
                         ariaLabel: ee.intl.string(ee.t["+v/1Dk"]),
                         className: eG.gW,
                         children: [
@@ -714,12 +714,12 @@ function eJ(e) {
                                 sku: eu,
                                 isCardHovered: !0,
                                 className: a()(eG.jU, eG.ij),
-                                trackButtonClick: e7,
+                                trackButtonClick: e2,
                                 variant: K ? "secondary" : "overlay-secondary",
                                 location: "social_layer_storefront_product_details_modal",
                             }),
                         (0, n.jsx)(ez, {
-                            onClick: e3,
+                            onClick: e4,
                             ariaLabel: ee.intl.string(ee.t.Ej3B3Y),
                             children: (0, n.jsx)(y.A, { size: "refresh_sm", color: "currentColor" }),
                         }),
@@ -848,7 +848,7 @@ function eJ(e) {
                                                                   mediaItems: eO,
                                                                   labels: eS.map((e) => e.label),
                                                                   selectedIndex: eW,
-                                                                  onSelectIndex: e2,
+                                                                  onSelectIndex: e3,
                                                               }),
                                                           }),
                                                           (0, n.jsx)(e$, {
