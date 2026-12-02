@@ -308,8 +308,14 @@
     padding: var(--space-8) var(--space-8) var(--space-4)
 }
 
-.header_XEgn-F:not(:first-child) {
+.group_XEgn-F:not(:first-child)>.header_XEgn-F {
     padding-top: var(--space-16)
+}
+
+.group_XEgn-F {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4)
 }
 
 .emptyState_XEgn-F {
@@ -347,4 +353,4 @@
     -webkit-app-region: no-drag
 }
 
-/*# sourceMappingURL=a02e9399ccd0f61d.css.map*/
+/*# sourceMappingURL=9cb7fc8320dcd787.css.map*/
