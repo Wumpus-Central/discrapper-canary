@@ -8,7 +8,10 @@ var i,
 let c = { type: l.U.MAIN },
     u = { type: l.U.OVERLAY };
 var _ = (((r = {})[(r.MAIN = 0)] = "MAIN"), (r[(r.INLINE = 1)] = "INLINE"), r);
-function E(e) {
+function E(e, t) {
+    return null == t ? e : `${e}:${t}`;
+}
+function A(e) {
     return e?.state === "launched";
 }
 n.d(
@@ -30,9 +33,9 @@ n.d(
                 case l.U.MAIN:
                     return `main:${e}`;
                 case l.U.APP_CHANNEL:
-                    return `app-channel:${e}:${t.channelId}`;
+                    return E(`app-channel:${e}:${t.channelId}`, t.instanceKey);
                 case l.U.VOICE_CHANNEL:
-                    return `voice-channel:${e}:${t.channelId}`;
+                    return E(`voice-channel:${e}:${t.channelId}`, t.instanceKey);
                 case l.U.OVERLAY:
                     return `overlay:${e}`;
                 case l.U.INTERACTION_MODAL:
@@ -56,14 +59,14 @@ n.d(
         },
         ZN: u,
         ny: function (e) {
-            return E(e) ? e : null;
+            return A(e) ? e : null;
         },
         sV: _,
         sd: c,
-        x1: E,
+        x1: A,
         y0: d,
         zB: function (e) {
-            return E(e) ? e.data.hostWindowKey : e.hostWindowKey;
+            return A(e) ? e.data.hostWindowKey : e.hostWindowKey;
         },
     },
 );

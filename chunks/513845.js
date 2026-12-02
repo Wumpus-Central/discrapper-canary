@@ -1,31 +1,36 @@
-var i = e(620632),
-    n = e(73153),
-    p = e(457827),
-    _ = e(95701),
-    c = e(260498),
-    u = e(951178),
-    a = e(519325),
-    s = e(802905),
-    d = e(357858),
-    r = e(652215);
-function o(t) {
+var E = i(620632),
+    n = i(73153),
+    p = i(457827),
+    _ = i(95701),
+    c = i(260498),
+    u = i(951178),
+    a = i(519325),
+    r = i(802905),
+    o = i(357858),
+    d = i(754027),
+    s = i(652215);
+function h(t) {
     a.A.reloadAppFrames(t);
 }
-function h(t) {
-    s.A.isPaused(t) && n.h.dispatch({ type: "CONJURE_PREVIEW_PAUSED_SET", projectId: t, paused: !1 });
+function l(t) {
+    let e = c.Ay.getProject(t)?.preview_application_id;
+    if (null != e) for (let t of (0, d.Mm)(e)) (0, p.r)(t.id);
 }
-e.d(
-    E,
+function R(t) {
+    r.A.isPaused(t) && n.h.dispatch({ type: "CONJURE_PREVIEW_PAUSED_SET", projectId: t, paused: !1 });
+}
+i.d(
+    e,
     {},
     {
         BD: function (t) {
-            let E = c.Ay.getProject(t);
-            null != E && (o(E.application_id), (0, u._7)(E) && o(E.preview_application_id ?? null));
+            let e = c.Ay.getProject(t);
+            null != e && (h(e.application_id), (0, u._7)(e) && h(e.preview_application_id ?? null));
         },
         CN: async function (t) {
-            let { body: E } = await i.Bo.post({ url: r.Rsh.CONJURE_PROJECT_PREVIEW_DM(t), rejectWithError: !0 }),
-                e = (0, _.UE)(E);
-            return (n.h.dispatch({ type: "CHANNEL_CREATE", channel: e }), e.id);
+            let { body: e } = await E.Bo.post({ url: s.Rsh.CONJURE_PROJECT_PREVIEW_DM(t), rejectWithError: !0 }),
+                i = (0, _.UE)(e);
+            return (n.h.dispatch({ type: "CHANNEL_CREATE", channel: i }), i.id);
         },
         GG: function (t) {
             n.h.dispatch({ type: "CONJURE_BUILDER_PREVIEW_MOBILE_SET", enabled: t });
@@ -36,16 +41,17 @@ e.d(
         Lw: function (t) {
             n.h.dispatch({ type: "CONJURE_BUILDER_PREVIEW_LANDSCAPE_SET", landscape: t });
         },
-        R2: o,
+        R2: h,
         T5: function (t) {
-            (0, d.Td)(t) && h(t);
+            (0, o.Td)(t) && R(t);
         },
-        _j: h,
-        di: function (t, E) {
-            (n.h.dispatch({ type: "CONJURE_PREVIEW_PAUSED_SET", projectId: t, paused: !0 }), (0, p.r)(E));
+        _j: R,
+        di: function (t, e) {
+            (n.h.dispatch({ type: "CONJURE_PREVIEW_PAUSED_SET", projectId: t, paused: !0 }), (0, p.r)(e), l(t));
         },
-        vX: function (t, E) {
-            n.h.dispatch({ type: "CONJURE_GAME_CAPTURE_SELECT", projectId: t, captureId: E });
+        rO: l,
+        vX: function (t, e) {
+            n.h.dispatch({ type: "CONJURE_GAME_CAPTURE_SELECT", projectId: t, captureId: e });
         },
     },
 );

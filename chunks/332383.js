@@ -1,38 +1,47 @@
 var i = n(582128),
     r = n(429582),
-    a = n(484697);
-let s = new WeakSet(),
-    l = new Set(),
+    a = n(484697),
+    s = n(165610);
+let l = new WeakSet(),
     o = new Set(),
-    d = 0;
-function c(e) {
-    return (o.add(e), () => o.delete(e));
-}
-function u() {
-    return d;
+    d = new Set(),
+    c = 0;
+function u(e) {
+    return (d.add(e), () => d.delete(e));
 }
 function _() {
-    for (let e of ((d += 1), o)) e();
+    return c;
+}
+function E() {
+    for (let e of ((c += 1), d)) e();
+}
+function A(e) {
+    let { iframeId: t, proxyTicketRefreshing: n } = e.data,
+        i = null == t ? null : (0, a.fl)(t);
+    return { loaded: !n && null != i && l.has(i), waitingOnUser: o.has(e.id), nativeView: null != i && (0, r.t8)(i) };
 }
 n.d(
     t,
     {},
     {
+        Fh: function (e, t) {
+            return (
+                i.useSyncExternalStore(u, _),
+                e.every((e) => {
+                    if (!(0, s.x1)(e)) return !1;
+                    let { loaded: n, waitingOnUser: i } = A(e);
+                    return n || (i && e.id !== t);
+                })
+            );
+        },
         Nw: function (e) {
-            s.has(e) || (s.add(e), _());
+            l.has(e) || (l.add(e), E());
         },
         X7: function (e) {
-            i.useSyncExternalStore(c, u);
-            let { iframeId: t, proxyTicketRefreshing: n } = e.data,
-                o = null == t ? null : (0, a.fl)(t);
-            return {
-                loaded: !n && null != o && s.has(o),
-                waitingOnUser: l.has(e.id),
-                nativeView: null != o && (0, r.t8)(o),
-            };
+            return (i.useSyncExternalStore(u, _), A(e));
         },
         hY: function (e, t) {
-            l.has(e) !== t && (t ? l.add(e) : l.delete(e), _());
+            o.has(e) !== t && (t ? o.add(e) : o.delete(e), E());
         },
     },
 );

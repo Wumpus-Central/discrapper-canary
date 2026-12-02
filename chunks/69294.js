@@ -10,24 +10,27 @@ var n = r(582128),
     A = r(409397),
     f = r(869146),
     y = r(976860),
-    s = r(964404),
-    p = r(309010),
-    P = r(111534),
-    m = r(754027),
-    I = r(260498),
+    p = r(964404),
+    s = r(309010),
+    I = r(111534),
+    P = r(754027),
+    m = r(260498),
     h = r(566870),
     F = r(333807),
     g = r(165610);
-let E = 588245 != r.j ? [o.A, s.Ay, p.Ay, l.A, I.Ay, P.A, f.A] : null;
+let E = 588245 != r.j ? [o.A, p.Ay, s.Ay, l.A, m.Ay, I.A, f.A] : null;
 function M(e, t) {
     let r =
-        (0, m.Q5)(e.surface) && (0, F.A)(e.applicationId) && P.A.getBuilderPreviewApplicationId() !== e.applicationId;
+        (0, P.Q5)(e.surface) &&
+        (0, F.A)(e.applicationId) &&
+        I.A.getBuilderPreviewApplicationId() !== e.applicationId &&
+        (0, P.Vt)(e.applicationId) === e.id;
     return (
         (!!r || !!(0, h.A)(e)) &&
-        !!(0, d.A)(e, s.Ay) &&
+        !!(0, d.A)(e, p.Ay) &&
         o.A.getMainFrame()?.id !== e.id &&
         null == (0, A.A)(e) &&
-        (r || t || p.Ay.getChannelId() !== (0, c.A)(e.surface))
+        (r || t || s.Ay.getChannelId() !== (0, c.A)(e.surface))
     );
 }
 function v(e) {
@@ -65,7 +68,7 @@ function k(e) {
                 null != (r = (0, g.ny)(t)) &&
                     r.data.pictureInPictureInteractive &&
                     r.data.layoutMode === g.y0.PIP &&
-                    !(0, m.Q5)(r.surface)
+                    !(0, P.Q5)(r.surface)
             );
         },
         [e],
@@ -74,14 +77,14 @@ function k(e) {
 function K(e) {
     let t = (0, g.ny)(o.A.getFrame(e));
     null == t ||
-        (0, m.Q5)(t.surface) ||
+        (0, P.Q5)(t.surface) ||
         t.data.layoutMode === g.y0.PIP ||
         i.A.updateFrameLayoutMode({ frameId: e, layoutMode: g.y0.PIP });
 }
 function L(e) {
     let t = (0, g.ny)(o.A.getFrame(e));
     null == t ||
-        (0, m.Q5)(t.surface) ||
+        (0, P.Q5)(t.surface) ||
         t.data.layoutMode !== g.y0.PIP ||
         i.A.updateFrameLayoutMode({ frameId: e, layoutMode: g.y0.FOCUSED });
 }

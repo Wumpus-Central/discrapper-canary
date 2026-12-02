@@ -77,6 +77,18 @@
     padding-inline: var(--space-4)
 }
 
+.keeper_Vt9KVO {
+    inset-inline-start: -10000px;
+    pointer-events: none;
+    position: fixed;
+    top: 0
+}
+
+.desktop_Vt9KVO {
+    height: 720px;
+    width: 1280px
+}
+
 .previewWidget_No5Lww {
     align-items: center;
     box-sizing: border-box;
@@ -458,18 +470,6 @@
     width: 462px
 }
 
-.keeper_Vt9KVO {
-    inset-inline-start: -10000px;
-    pointer-events: none;
-    position: fixed;
-    top: 0
-}
-
-.desktop_Vt9KVO {
-    height: 720px;
-    width: 1280px
-}
-
 .builder_ajKoHp {
     flex: 1;
     flex-direction: column
@@ -546,46 +546,52 @@
 .canvasGrid_ajKoHp {
     --custom-conjure-canvas-grid-tile: var(--space-40);
     background-image: radial-gradient(circle, var(--border-subtle) 1.5px, transparent 1.5px);
+    background-size: var(--custom-conjure-canvas-grid-tile) var(--custom-conjure-canvas-grid-tile);
     container-type: size;
+    inset: 0;
+    position: absolute;
     z-index: -1
 }
 
-.canvasGrid_ajKoHp,
 .canvasGridRipple_ajKoHp {
-    background-size: var(--custom-conjure-canvas-grid-tile) var(--custom-conjure-canvas-grid-tile);
+    display: none;
     inset: 0;
+    -webkit-mask-image: radial-gradient(circle, var(--background-base-lower) 2.25px, transparent 3px);
+    mask-image: radial-gradient(circle, var(--background-base-lower) 2.25px, transparent 3px);
+    -webkit-mask-size: var(--custom-conjure-canvas-grid-tile) var(--custom-conjure-canvas-grid-tile);
+    mask-size: var(--custom-conjure-canvas-grid-tile) var(--custom-conjure-canvas-grid-tile);
+    overflow: hidden;
     position: absolute
 }
 
-.canvasGridRipple_ajKoHp {
-    background-image: radial-gradient(circle, var(--border-strong) 1.5px, transparent 1.5px);
-    display: none;
-    opacity: .8
-}
-
 .canvas_ajKoHp:has([data-conjure-preview-loading]) .canvasGridRipple_ajKoHp {
-    display: block
+    display: grid;
+    grid-template: minmax(0, 1fr) /minmax(0, 1fr);
+    place-items: center
 }
 
-.full-motion .canvas_ajKoHp:has([data-conjure-preview-loading]) .canvasGridRipple_ajKoHp {
+.canvasGridRipple_ajKoHp:before {
+    background: var(--text-subtle);
+    content: "";
+    height: 100%;
+    width: 100%
+}
+
+.full-motion .canvasGridRipple_ajKoHp:before {
     animation: conjure-canvas-grid-ripple-spread_ajKoHp 2.4s cubic-bezier(.25, .5, .45, 1) infinite, conjure-canvas-grid-ripple-fade_ajKoHp 2.4s linear infinite;
-    -webkit-mask-image: radial-gradient(closest-side circle, transparent 14%, var(--background-base-lower) 28%, transparent 42%, transparent 50%, var(--background-base-lower) 76%, transparent 100%);
-    mask-image: radial-gradient(closest-side circle, transparent 14%, var(--background-base-lower) 28%, transparent 42%, transparent 50%, var(--background-base-lower) 76%, transparent 100%);
-    -webkit-mask-position: center;
-    mask-position: center;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat
+    background: radial-gradient(closest-side circle, transparent 8%, var(--text-subtle) 20%, var(--text-subtle) 30%, transparent 44%, transparent 50%, var(--text-subtle) 66%, var(--text-subtle) 84%, transparent 100%);
+    height: 160cqmax;
+    width: 160cqmax;
+    will-change: transform, opacity
 }
 
 @keyframes conjure-canvas-grid-ripple-spread_ajKoHp {
     0% {
-        -webkit-mask-size: 0 0;
-        mask-size: 0 0
+        transform: scale(0)
     }
 
     to {
-        -webkit-mask-size: 160cqmax 160cqmax;
-        mask-size: 160cqmax 160cqmax
+        transform: scale(1)
     }
 }
 
@@ -595,15 +601,15 @@
     }
 
     8% {
-        opacity: .8
+        opacity: 1
     }
 
-    40% {
-        opacity: .67
+    60% {
+        opacity: .9
     }
 
-    75% {
-        opacity: .33
+    85% {
+        opacity: .5
     }
 
     to {
@@ -791,4 +797,4 @@
     --background-gradient-lowest: var(--background-gradient-chat)
 }
 
-/*# sourceMappingURL=4a01f4cd5ba96b2b.css.map*/
+/*# sourceMappingURL=8afd0f00e02f9d5d.css.map*/
