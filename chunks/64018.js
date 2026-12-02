@@ -82,28 +82,28 @@ let z = (e) => {
                 handleTransition: n,
                 category: s,
                 heroBlock: S,
-                tab: B,
-                onVisibilityChange: w,
-                badge: H,
-                hideButton: U = !1,
-                hideCards: z = !1,
-                foreground: q,
+                tab: R,
+                onVisibilityChange: B,
+                badge: w,
+                hideButton: H = !1,
+                hideCards: U = !1,
+                foreground: z,
             } = e,
-            X = (0, i.K)(
+            q = (0, i.K)(
                 (e) => {
-                    w?.(e);
+                    B?.(e);
                 },
                 0.1,
-                null != w,
+                null != B,
             ),
-            Q = r.useRef(null),
-            Z = (0, D.yB)("HeroBlock"),
-            J = (0, c.bG)([L.default], () => L.default.getCurrentUser()),
-            ee = (0, c.bG)([v.default], () => v.default.locale),
-            et = (0, y.uM)(),
-            { analyticsLocations: en } = (0, p.Ay)(f.A.COLLECTIBLES_SHOP_HERO),
-            el = (0, I.ST)(),
-            er = r.useMemo(
+            X = r.useRef(null),
+            Q = (0, D.yB)("HeroBlock"),
+            Z = (0, c.bG)([L.default], () => L.default.getCurrentUser()),
+            J = (0, c.bG)([v.default], () => v.default.locale),
+            ee = (0, y.uM)(),
+            { analyticsLocations: et } = (0, p.Ay)(f.A.COLLECTIBLES_SHOP_HERO),
+            en = (0, I.ST)(),
+            el = r.useMemo(
                 () =>
                     null != S
                         ? S
@@ -125,33 +125,32 @@ let z = (e) => {
                             },
                 [S, s],
             ),
-            es = r.useMemo(() => (0, N.HF)(el, er), [el, er]),
-            ea = es?.subtype === C.h5.TAKEOVER,
-            ei = es?.subtype === C.h5.BASIC,
-            eo = ea && el?.endsAt != null && null == (0, k.X)(el.endsAt) && B === F.G2.HOME,
-            eu = ea && !eo,
-            ec = (eu || ei) && B === F.G2.COLLECTION_INDEX,
-            ed = r.useMemo(
-                () => (null != er.foregroundBlock || null == el || eo ? er : (0, N.O8)(el, er, B, ee)),
-                [el, er, eo, B, ee],
+            er = r.useMemo(() => (0, N.HF)(en, el), [en, el]),
+            es = er?.subtype === C.h5.TAKEOVER,
+            ea = er?.subtype === C.h5.BASIC,
+            ei = es && en?.endsAt != null && null == (0, k.X)(en.endsAt) && R === F.G2.HOME,
+            eo = es && !ei,
+            eu = (eo || ea) && R === F.G2.COLLECTION_INDEX,
+            ec = r.useMemo(
+                () => (null != el.foregroundBlock || null == en || ei ? el : (0, N.O8)(en, el, R, J)),
+                [en, el, ei, R, J],
             ),
             {
-                bannerDisplayConfig: em,
-                logoDisplayConfig: eg,
-                heroLogo: eh,
-                heroBannerStatic: eE,
-                heroBannerAnimated: ef,
-                heroBannerRive: ep,
-            } = (0, T.Kk)(ed),
-            ex = em?.responsive ?? !1,
-            eC = em?.backgroundStyle,
-            ev = null != ep && !eu,
-            eA = B === F.G2.ORBS,
-            eL = null != s && s.isOrbsExclusive,
-            eb = B === F.G2.COLLECTION_INDEX ? G.S.COLLECTION_INDEX : G.S.HOME,
-            ey = eA ? V.intl.string(V.t["1CdL8d"]) : V.intl.string(V.t.xYKa1T);
-        function e_() {
-            eA
+                bannerDisplayConfig: ed,
+                logoDisplayConfig: em,
+                heroLogo: eg,
+                heroBannerStatic: eh,
+                heroBannerAnimated: eE,
+                heroBannerRive: ef,
+            } = (0, T.Kk)(ec),
+            ep = ed?.responsive ?? !1,
+            ex = ed?.backgroundStyle,
+            eC = R === F.G2.ORBS,
+            ev = null != s && s.isOrbsExclusive,
+            eA = R === F.G2.COLLECTION_INDEX ? G.S.COLLECTION_INDEX : G.S.HOME,
+            eL = eC ? V.intl.string(V.t["1CdL8d"]) : V.intl.string(V.t.xYKa1T);
+        function eb() {
+            eC
                 ? ((0, A.Y)({
                       pageType: $.liQ.SHOP_ORBS_TAB,
                       sectionType: $.JJy.ORBS_SHOP_HERO_BLOCK,
@@ -160,155 +159,147 @@ let z = (e) => {
                   (0, x.mA)({ fromContent: o.u.ORBS_SHOP_HERO_CTA }))
                 : (n?.({
                       sourceButton: "shop latest category hero",
-                      categorySkuId: ed.categorySkuId,
+                      categorySkuId: ec.categorySkuId,
                       isInternalShopDeeplink: !0,
-                      isOrbsExclusive: eL,
+                      isOrbsExclusive: ev,
                   }),
                   b.default.track($.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
-                      collectibles_shop_session_id: et?.sessionId,
-                      sku_id: ed.categorySkuId,
-                      page_type: B,
-                      page_section: et?.pageSection,
-                      page_category: et?.pageCategory,
+                      collectibles_shop_session_id: ee?.sessionId,
+                      sku_id: ec.categorySkuId,
+                      page_type: R,
+                      page_section: ee?.pageSection,
+                      page_category: ee?.pageCategory,
                       cta_name: "shop latest category hero button",
                   }));
         }
-        if (null == J || (!t && ed === W)) return null;
-        function eS() {
-            return t || U ? null : (0, l.jsx)(E.$, { variant: "overlay-primary", onClick: e_, text: ey });
+        if (null == Z || (!t && ec === W)) return null;
+        function ey() {
+            return t || H ? null : (0, l.jsx)(E.$, { variant: "overlay-primary", onClick: eb, text: eL });
         }
         return (0, l.jsx)(p.f5, {
-            value: en,
+            value: et,
             children: (0, l.jsxs)("div", {
-                ref: X,
+                ref: q,
                 className: a()(K.os, {
-                    [K.hz]: null != q || (null != ed.foregroundBlock && 0 === ed.rankedSkuIds.length),
-                    [K.MW]: null == q && null != ed.foregroundBlock && 0 === ed.rankedSkuIds.length,
+                    [K.hz]: null != z || (null != ec.foregroundBlock && 0 === ec.rankedSkuIds.length),
+                    [K.MW]: null == z && null != ec.foregroundBlock && 0 === ec.rankedSkuIds.length,
                 }),
                 children: [
-                    ev && null == q
-                        ? (0, R.VA)({ isCustomCursorEnabled: Z, className: K.Xt, riveEventTargetRef: Q })
-                        : null,
+                    null,
                     (0, l.jsx)("div", {
-                        className: a()(K.vK, { [K.cN]: ev, [K.no]: ex }),
-                        style: null != eC ? { background: eC } : void 0,
+                        className: a()(K.vK, { [K.cN]: !1, [K.no]: ep }),
+                        style: null != ex ? { background: ex } : void 0,
                         children:
-                            null != eE &&
+                            null != eh &&
                             (0, l.jsx)(P.A, {
-                                bannerStatic: eE,
-                                bannerAnimated: ef,
-                                bannerRive: ev ? ep : void 0,
-                                isResponsive: ex,
-                                eventTargetRef: Q,
+                                bannerStatic: eh,
+                                bannerAnimated: eE,
+                                bannerRive: void 0,
+                                isResponsive: ep,
+                                eventTargetRef: X,
                             }),
                     }),
                     (0, l.jsx)("div", {
-                        className: a()(K.xX, { [K.ub]: ec, [K._H]: null != q }),
+                        className: a()(K.xX, { [K.ub]: eu, [K._H]: null != z }),
                         children:
-                            q ??
+                            z ??
                             (0, l.jsxs)(l.Fragment, {
                                 children: [
-                                    ev
-                                        ? (0, l.jsx)("div", { className: K.fy, children: eS() })
-                                        : (0, l.jsxs)("div", {
-                                              className: a()(K.uZ, { [K.no]: ex, [K.RD]: ec }),
-                                              children: [
-                                                  t
-                                                      ? (0, l.jsx)("div", { className: K.Hw })
-                                                      : (0, l.jsxs)("div", {
-                                                            className: K.Hw,
-                                                            children: [
-                                                                (0, _.HF)(ed.unpublishedAt) &&
-                                                                    (0, l.jsx)("div", {
-                                                                        className: K.v0,
-                                                                        children: (0, l.jsx)(d.E, {
-                                                                            type: {
-                                                                                text: V.intl.string(V.t["h/uBCR"]),
-                                                                            },
-                                                                            variant: "inverted",
-                                                                        }),
-                                                                    }),
-                                                                (0, l.jsxs)("div", {
-                                                                    className: K.Wq,
-                                                                    children: [
-                                                                        null != H &&
-                                                                            (0, l.jsx)("div", {
-                                                                                className: K._I,
-                                                                                children: H,
-                                                                            }),
-                                                                        null != eh &&
-                                                                            (0, l.jsx)("img", {
-                                                                                className: K.rm,
-                                                                                draggable: !1,
-                                                                                src: eh,
-                                                                                alt: ed.name,
-                                                                                style: eg?.toDesktopStyles(),
-                                                                            }),
-                                                                        null != ed.title &&
-                                                                            (0, l.jsx)(m.D, {
-                                                                                variant: "heading-xxl/semibold",
-                                                                                className: eA ? K.DD : void 0,
-                                                                                color: "text-strong",
-                                                                                children: ed.title,
-                                                                            }),
-                                                                        null != ed.summary &&
-                                                                            "" !== ed.summary &&
-                                                                            (0, l.jsx)(g.B, {
-                                                                                onClick:
-                                                                                    null != el && eu
-                                                                                        ? (e) => (0, j.h)(e, el, eb)
-                                                                                        : void 0,
-                                                                                children: (0, l.jsx)(h.E, {
-                                                                                    variant: eu
-                                                                                        ? "body-sm/normal"
-                                                                                        : "body-md/normal",
-                                                                                    className: a()(eA ? K.h4 : K.Tm, {
-                                                                                        [K.vd]: eu || ei,
-                                                                                    }),
-                                                                                    style: {
-                                                                                        color:
-                                                                                            ed.bannerTextColor ??
-                                                                                            void 0,
-                                                                                    },
-                                                                                    children: ed.summary,
-                                                                                }),
-                                                                            }),
-                                                                    ],
-                                                                }),
-                                                                null != el &&
-                                                                    ec &&
-                                                                    (0, l.jsx)("div", {
-                                                                        className: K.Zz,
-                                                                        children: (0, l.jsx)(O.A, {
-                                                                            collectionId: ed.categorySkuId,
-                                                                            variant: "full",
-                                                                            surface: eb,
-                                                                        }),
-                                                                    }),
-                                                            ],
-                                                        }),
-                                                  !U && !t && (0, l.jsx)("div", { className: K.pv, children: eS() }),
-                                              ],
-                                          }),
-                                    !z &&
-                                        (B === F.G2.ORBS
-                                            ? (0, l.jsx)(Y, { heroBlockRecord: ed, isBlockLoading: t })
+                                    (0, l.jsxs)("div", {
+                                        className: a()(K.uZ, { [K.no]: ep, [K.RD]: eu }),
+                                        children: [
+                                            t
+                                                ? (0, l.jsx)("div", { className: K.Hw })
+                                                : (0, l.jsxs)("div", {
+                                                      className: K.Hw,
+                                                      children: [
+                                                          (0, _.HF)(ec.unpublishedAt) &&
+                                                              (0, l.jsx)("div", {
+                                                                  className: K.v0,
+                                                                  children: (0, l.jsx)(d.E, {
+                                                                      type: { text: V.intl.string(V.t["h/uBCR"]) },
+                                                                      variant: "inverted",
+                                                                  }),
+                                                              }),
+                                                          (0, l.jsxs)("div", {
+                                                              className: K.Wq,
+                                                              children: [
+                                                                  null != w &&
+                                                                      (0, l.jsx)("div", {
+                                                                          className: K._I,
+                                                                          children: w,
+                                                                      }),
+                                                                  null != eg &&
+                                                                      (0, l.jsx)("img", {
+                                                                          className: K.rm,
+                                                                          draggable: !1,
+                                                                          src: eg,
+                                                                          alt: ec.name,
+                                                                          style: em?.toDesktopStyles(),
+                                                                      }),
+                                                                  null != ec.title &&
+                                                                      (0, l.jsx)(m.D, {
+                                                                          variant: "heading-xxl/semibold",
+                                                                          className: eC ? K.DD : void 0,
+                                                                          color: "text-strong",
+                                                                          children: ec.title,
+                                                                      }),
+                                                                  null != ec.summary &&
+                                                                      "" !== ec.summary &&
+                                                                      (0, l.jsx)(g.B, {
+                                                                          onClick:
+                                                                              null != en && eo
+                                                                                  ? (e) => (0, j.h)(e, en, eA)
+                                                                                  : void 0,
+                                                                          children: (0, l.jsx)(h.E, {
+                                                                              variant: eo
+                                                                                  ? "body-sm/normal"
+                                                                                  : "body-md/normal",
+                                                                              className: a()(eC ? K.h4 : K.Tm, {
+                                                                                  [K.vd]: eo || ea,
+                                                                              }),
+                                                                              style: {
+                                                                                  color: ec.bannerTextColor ?? void 0,
+                                                                              },
+                                                                              children: ec.summary,
+                                                                          }),
+                                                                      }),
+                                                              ],
+                                                          }),
+                                                          null != en &&
+                                                              eu &&
+                                                              (0, l.jsx)("div", {
+                                                                  className: K.Zz,
+                                                                  children: (0, l.jsx)(O.A, {
+                                                                      collectionId: ec.categorySkuId,
+                                                                      variant: "full",
+                                                                      surface: eA,
+                                                                  }),
+                                                              }),
+                                                      ],
+                                                  }),
+                                            !H && !t && (0, l.jsx)("div", { className: K.pv, children: ey() }),
+                                        ],
+                                    }),
+                                    !U &&
+                                        (R === F.G2.ORBS
+                                            ? (0, l.jsx)(Y, { heroBlockRecord: ec, isBlockLoading: t })
                                             : (0, l.jsx)(M.A, {
-                                                  heroBlockRecord: ed,
-                                                  tab: B,
+                                                  heroBlockRecord: ec,
+                                                  tab: R,
                                                   isBlockLoading: t,
-                                                  layout: B === F.G2.HOME ? "hscroll" : "feed",
-                                                  onViewAll: e_,
+                                                  layout: R === F.G2.HOME ? "hscroll" : "feed",
+                                                  onViewAll: eb,
                                               })),
                                 ],
                             }),
                     }),
                     !t &&
-                        ei &&
-                        B === F.G2.HOME &&
+                        ea &&
+                        R === F.G2.HOME &&
                         (0, l.jsx)("div", {
                             className: a()(K.xX, K.uC),
-                            children: (0, l.jsx)(O.A, { collectionId: ed.categorySkuId, variant: "full", surface: eb }),
+                            children: (0, l.jsx)(O.A, { collectionId: ec.categorySkuId, variant: "full", surface: eA }),
                         }),
                 ],
             }),
