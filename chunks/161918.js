@@ -1,17 +1,17 @@
 var r = n(477900),
     i = n(582128);
-let l = i.createContext(null);
+let a = i.createContext(null);
 n.d(
     t,
     {},
     {
         Mk: function () {
-            return i.useContext(l);
+            return i.useContext(a);
         },
         iM: function (e) {
             let { tab: t, children: n } = e,
-                a = i.useMemo(() => ({ tab: t }), [t]);
-            return (0, r.jsx)(l.Provider, { value: a, children: n });
+                l = i.useMemo(() => ({ tab: t }), [t]);
+            return (0, r.jsx)(a.Provider, { value: l, children: n });
         },
     },
 );

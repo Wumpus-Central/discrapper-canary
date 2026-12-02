@@ -1,14 +1,14 @@
-var n = r(288106),
-    a = r(604913);
-r.d(
-    e,
+var a = e(288106),
+    c = e(604913);
+e.d(
+    r,
     {},
     {
         $: function (t) {
             switch (t?.tenantMetadata?.collectibles?.type) {
-                case a.hE.COLLECT_AND_CLAIM:
-                    return t.rewardStatus === n.GM.IN_PROGRESS;
-                case a.hE.TARGETED_OFFER:
+                case c.hE.COLLECT_AND_CLAIM:
+                    return t.rewardStatus === a.GM.IN_PROGRESS;
+                case c.hE.TARGETED_OFFER:
                     return !0;
                 default:
                     return !1;

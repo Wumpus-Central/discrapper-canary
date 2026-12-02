@@ -1,7 +1,7 @@
 var r = n(582128),
     i = n(66455),
-    l = n(688810),
-    a = n(129230),
+    a = n(688810),
+    l = n(129230),
     s = n(857512),
     u = n(298072),
     o = n(623373),
@@ -12,35 +12,35 @@ n.d(
     {
         x: function (e, t) {
             let n = (0, s.uM)(),
-                { analyticsLocations: d } = (0, l.Ay)(),
+                { analyticsLocations: d } = (0, a.Ay)(),
                 I = (0, u.Q)(t),
-                f = r.useRef(!1),
-                p = (0, i.A)(n),
-                g = (0, i.A)(t),
-                m = (0, i.A)(I),
-                v = (0, i.A)(d);
+                p = r.useRef(!1),
+                f = (0, i.A)(n),
+                m = (0, i.A)(t),
+                v = (0, i.A)(I),
+                g = (0, i.A)(d);
             r.useEffect(() => {
                 if (!e) {
-                    f.current = !1;
+                    p.current = !1;
                     return;
                 }
-                if (f.current) return;
+                if (p.current) return;
                 let t = setTimeout(() => {
-                    let e = p.current,
-                        t = g.current,
+                    let e = f.current,
+                        t = m.current,
                         n = (0, o.B1)(t);
-                    (a.default.track(c.HAw.SHOP_CARD_HOVERED, {
+                    (l.default.track(c.HAw.SHOP_CARD_HOVERED, {
                         shop_session_id: e?.sessionId,
-                        sku_id: n ? (t.variants[m.current]?.skuId ?? t.skuId) : t.skuId,
+                        sku_id: n ? (t.variants[v.current]?.skuId ?? t.skuId) : t.skuId,
                         position_in_section: e?.tilePosition,
                         card_id: e?.cardId,
                         product_sku_ids: (0, o.v8)(t),
-                        location_stack: v.current,
+                        location_stack: g.current,
                     }),
-                        (f.current = !0));
+                        (p.current = !0));
                 }, 250);
                 return () => clearTimeout(t);
-            }, [e, p, g, m, v]);
+            }, [e, f, m, v, g]);
         },
     },
 );
