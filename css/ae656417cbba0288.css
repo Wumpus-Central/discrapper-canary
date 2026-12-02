@@ -860,6 +860,16 @@
     visibility: hidden
 }
 
+@keyframes tip-rise_4lMuzg {
+    0% {
+        transform: translateY(10px)
+    }
+}
+
+.full-motion .swap_4lMuzg {
+    animation: tip-rise_4lMuzg .24s ease-out
+}
+
 @keyframes tip-enter_4lMuzg {
     0% {
         opacity: 0
@@ -1187,4 +1197,4 @@
     justify-content: flex-end
 }
 
-/*# sourceMappingURL=83cecd5962316346.css.map*/
+/*# sourceMappingURL=ae656417cbba0288.css.map*/

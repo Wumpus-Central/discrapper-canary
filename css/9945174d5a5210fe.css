@@ -806,7 +806,29 @@
     border-radius: var(--radius-md);
     flex: 0 0 auto;
     margin-block-end: var(--space-8);
-    padding: var(--space-16)
+    padding: var(--space-16);
+    position: relative
+}
+
+@keyframes card-enter_IL4opx {
+    0% {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+}
+
+.full-motion .card_IL4opx {
+    animation: card-enter_IL4opx .24s ease-out
+}
+
+.header_IL4opx {
+    padding-inline-end: var(--space-32)
+}
+
+.dismiss_IL4opx {
+    inset-block-start: var(--space-8);
+    inset-inline-end: var(--space-8);
+    position: absolute
 }
 
 .scoreRow_IL4opx {
@@ -1241,4 +1263,4 @@
     pointer-events: none
 }
 
-/*# sourceMappingURL=2dd86409ba5ce192.css.map*/
+/*# sourceMappingURL=9945174d5a5210fe.css.map*/
