@@ -1,4 +1,4 @@
-(n.d(t, { Um: () => tp, FZ: () => ty }), n(321073));
+(n.d(t, { Um: () => tm, FZ: () => tb }), n(321073));
 var i,
     r,
     a,
@@ -21,13 +21,14 @@ var i,
     S,
     N,
     C,
-    O = n(852015),
-    R = n(144367),
-    L = n(428420),
-    y = n(505816),
-    D = n(467276),
-    b = n(82180);
-class v extends y.G {
+    O,
+    R = n(852015),
+    L = n(144367),
+    y = n(428420),
+    D = n(505816),
+    b = n(467276),
+    v = n(82180);
+class P extends D.G {
     constructor() {
         super("google.protobuf.Duration", [
             { no: 1, name: "seconds", kind: "scalar", T: 3 },
@@ -35,7 +36,7 @@ class v extends y.G {
         ]);
     }
     internalJsonWrite(e, t) {
-        let n = b.h.from(e.seconds).toNumber();
+        let n = v.h.from(e.seconds).toNumber();
         if (n > 315576e6 || n < -315576e6) throw Error("Duration value out of range.");
         let i = e.seconds.toString();
         if (0 !== e.nanos) {
@@ -49,11 +50,11 @@ class v extends y.G {
     }
     internalJsonRead(e, t, n) {
         if ("string" != typeof e)
-            throw Error("Unable to parse Duration from JSON " + (0, D.V)(e) + ". Expected string.");
+            throw Error("Unable to parse Duration from JSON " + (0, b.V)(e) + ". Expected string.");
         let i = e.match(/^(-?[0-9]+)(?:\.([0-9]+))?s/);
         if (null === i) throw Error("Unable to parse Duration from JSON string. Invalid format.");
         n || (n = this.create());
-        let r = b.h.from(i[1]);
+        let r = v.h.from(i[1]);
         if (r.toNumber() > 315576e6 || -315576e6 > r.toNumber())
             throw Error("Unable to parse Duration from JSON string. Value out of range.");
         if (((n.seconds = r.toString()), "string" == typeof i[2])) {
@@ -65,8 +66,8 @@ class v extends y.G {
     create(e) {
         let t = { seconds: "0", nanos: 0 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -87,53 +88,53 @@ class v extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        ("0" !== e.seconds && t.tag(1, O.O0.Varint).int64(e.seconds),
-            0 !== e.nanos && t.tag(2, O.O0.Varint).int32(e.nanos));
+        ("0" !== e.seconds && t.tag(1, R.O0.Varint).int64(e.seconds),
+            0 !== e.nanos && t.tag(2, R.O0.Varint).int32(e.nanos));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let P = new v();
-var M = n(406935),
-    U =
+let M = new P();
+var U = n(406935),
+    w =
         (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"),
         (i[(i.EXCLUDE = 1)] = "EXCLUDE"),
         (i[(i.OVERRIDE = 2)] = "OVERRIDE"),
         (i[(i.REQUIRE = 3)] = "REQUIRE"),
         (i[(i.ASSIGNMENT = 4)] = "ASSIGNMENT"),
         i),
-    w =
+    G =
         (((r = {})[(r.REGULAR = 0)] = "REGULAR"),
         (r[(r.HOLDOUT = 1)] = "HOLDOUT"),
         (r[(r.ROLLOUT = 2)] = "ROLLOUT"),
         r);
-class G extends y.G {
+class x extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Rule", [
-            { no: 1, name: "type", kind: "enum", T: () => ["discord_protos.discord_experimentation.v1.Rule.Type", U] },
-            { no: 2, name: "filters", kind: "message", repeat: 1, T: () => V },
-            { no: 3, name: "override", kind: "message", T: () => F },
+            { no: 1, name: "type", kind: "enum", T: () => ["discord_protos.discord_experimentation.v1.Rule.Type", w] },
+            { no: 2, name: "filters", kind: "message", repeat: 1, T: () => H },
+            { no: 3, name: "override", kind: "message", T: () => B },
             {
                 no: 5,
                 name: "subtype",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.Rule.Subtype", w],
+                T: () => ["discord_protos.discord_experimentation.v1.Rule.Subtype", G],
             },
             { no: 6, name: "hash", kind: "scalar", T: 9 },
-            { no: 7, name: "title", kind: "message", T: () => M.hU },
+            { no: 7, name: "title", kind: "message", T: () => U.hU },
         ]);
     }
     create(e) {
         let t = { type: 0, filters: [], subtype: 0, hash: "" };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -147,10 +148,10 @@ class G extends y.G {
                     r.type = e.int32();
                     break;
                 case 2:
-                    r.filters.push(V.internalBinaryRead(e, e.uint32(), n));
+                    r.filters.push(H.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 3:
-                    r.override = F.internalBinaryRead(e, e.uint32(), n, r.override);
+                    r.override = B.internalBinaryRead(e, e.uint32(), n, r.override);
                     break;
                 case 5:
                     r.subtype = e.int32();
@@ -159,32 +160,32 @@ class G extends y.G {
                     r.hash = e.string();
                     break;
                 case 7:
-                    r.title = M.hU.internalBinaryRead(e, e.uint32(), n, r.title);
+                    r.title = U.hU.internalBinaryRead(e, e.uint32(), n, r.title);
                     break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        0 !== e.type && t.tag(1, O.O0.Varint).int32(e.type);
+        0 !== e.type && t.tag(1, R.O0.Varint).int32(e.type);
         for (let i = 0; i < e.filters.length; i++)
-            V.internalBinaryWrite(e.filters[i], t.tag(2, O.O0.LengthDelimited).fork(), n).join();
-        (e.override && F.internalBinaryWrite(e.override, t.tag(3, O.O0.LengthDelimited).fork(), n).join(),
-            0 !== e.subtype && t.tag(5, O.O0.Varint).int32(e.subtype),
-            "" !== e.hash && t.tag(6, O.O0.LengthDelimited).string(e.hash),
-            e.title && M.hU.internalBinaryWrite(e.title, t.tag(7, O.O0.LengthDelimited).fork(), n).join());
+            H.internalBinaryWrite(e.filters[i], t.tag(2, R.O0.LengthDelimited).fork(), n).join();
+        (e.override && B.internalBinaryWrite(e.override, t.tag(3, R.O0.LengthDelimited).fork(), n).join(),
+            0 !== e.subtype && t.tag(5, R.O0.Varint).int32(e.subtype),
+            "" !== e.hash && t.tag(6, R.O0.LengthDelimited).string(e.hash),
+            e.title && U.hU.internalBinaryWrite(e.title, t.tag(7, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let x = new G();
-class k extends y.G {
+let k = new x();
+class F extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Override", [
             { no: 1, name: "variation_id", kind: "scalar", T: 5 },
@@ -193,8 +194,8 @@ class k extends y.G {
     create(e) {
         let t = { variationId: 0 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -209,58 +210,58 @@ class k extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        0 !== e.variationId && t.tag(1, O.O0.Varint).int32(e.variationId);
+        0 !== e.variationId && t.tag(1, R.O0.Varint).int32(e.variationId);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let F = new k();
-class B extends y.G {
+let B = new F();
+class V extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Filter", [
-            { no: 2, name: "client_version", kind: "message", oneof: "filter", T: () => eM },
-            { no: 3, name: "client_os", kind: "message", oneof: "filter", T: () => eI },
-            { no: 4, name: "staff", kind: "message", oneof: "filter", T: () => j },
-            { no: 5, name: "user_in_guild", kind: "message", oneof: "filter", T: () => Y },
-            { no: 6, name: "user_ids", kind: "message", oneof: "filter", T: () => $ },
-            { no: 7, name: "client_locale", kind: "message", oneof: "filter", T: () => Q },
-            { no: 8, name: "client_location", kind: "message", oneof: "filter", T: () => et },
-            { no: 9, name: "client_ip", kind: "message", oneof: "filter", T: () => eE },
-            { no: 10, name: "user_locale", kind: "message", oneof: "filter", T: () => X },
-            { no: 11, name: "bot", kind: "message", oneof: "filter", T: () => eY },
-            { no: 12, name: "user_age_range", kind: "message", oneof: "filter", T: () => e$ },
-            { no: 13, name: "user_id_range", kind: "message", oneof: "filter", T: () => eQ },
-            { no: 14, name: "user_has_flag", kind: "message", oneof: "filter", T: () => eZ },
-            { no: 15, name: "unit_id_in_range_by_hash", kind: "message", oneof: "filter", T: () => e1 },
-            { no: 16, name: "client_release_channel", kind: "message", oneof: "filter", T: () => e3 },
-            { no: 17, name: "always", kind: "message", oneof: "filter", T: () => e7 },
-            { no: 18, name: "client_system_locale", kind: "message", oneof: "filter", T: () => Z },
-            { no: 19, name: "unit_id_in_experiment", kind: "message", oneof: "filter", T: () => e9 },
-            { no: 20, name: "user_premium_type", kind: "message", oneof: "filter", T: () => tt },
-            { no: 21, name: "unit_id_matches_filter_snapshot", kind: "message", oneof: "filter", T: () => ti },
-            { no: 22, name: "guild_ids", kind: "message", oneof: "filter", T: () => ta },
-            { no: 23, name: "guild_id_range", kind: "message", oneof: "filter", T: () => td },
-            { no: 25, name: "guild_member_count_range", kind: "message", oneof: "filter", T: () => tl },
-            { no: 26, name: "guild_has_feature", kind: "message", oneof: "filter", T: () => tu },
-            { no: 27, name: "user_location", kind: "message", oneof: "filter", T: () => ed },
-            { no: 28, name: "user_ip", kind: "message", oneof: "filter", T: () => ef },
-            { no: 29, name: "installation_ids", kind: "message", oneof: "filter", T: () => tE },
-            { no: 31, name: "user_store_country", kind: "message", oneof: "filter", T: () => eu },
-            { no: 32, name: "client_design_id", kind: "message", oneof: "filter", T: () => e5 },
+            { no: 2, name: "client_version", kind: "message", oneof: "filter", T: () => eU },
+            { no: 3, name: "client_os", kind: "message", oneof: "filter", T: () => ep },
+            { no: 4, name: "staff", kind: "message", oneof: "filter", T: () => W },
+            { no: 5, name: "user_in_guild", kind: "message", oneof: "filter", T: () => K },
+            { no: 6, name: "user_ids", kind: "message", oneof: "filter", T: () => z },
+            { no: 7, name: "client_locale", kind: "message", oneof: "filter", T: () => J },
+            { no: 8, name: "client_location", kind: "message", oneof: "filter", T: () => en },
+            { no: 9, name: "client_ip", kind: "message", oneof: "filter", T: () => eA },
+            { no: 10, name: "user_locale", kind: "message", oneof: "filter", T: () => q },
+            { no: 11, name: "bot", kind: "message", oneof: "filter", T: () => eK },
+            { no: 12, name: "user_age_range", kind: "message", oneof: "filter", T: () => ez },
+            { no: 13, name: "user_id_range", kind: "message", oneof: "filter", T: () => eJ },
+            { no: 14, name: "user_has_flag", kind: "message", oneof: "filter", T: () => e0 },
+            { no: 15, name: "unit_id_in_range_by_hash", kind: "message", oneof: "filter", T: () => e2 },
+            { no: 16, name: "client_release_channel", kind: "message", oneof: "filter", T: () => e6 },
+            { no: 17, name: "always", kind: "message", oneof: "filter", T: () => e8 },
+            { no: 18, name: "client_system_locale", kind: "message", oneof: "filter", T: () => ee },
+            { no: 19, name: "unit_id_in_experiment", kind: "message", oneof: "filter", T: () => te },
+            { no: 20, name: "user_premium_type", kind: "message", oneof: "filter", T: () => tn },
+            { no: 21, name: "unit_id_matches_filter_snapshot", kind: "message", oneof: "filter", T: () => tr },
+            { no: 22, name: "guild_ids", kind: "message", oneof: "filter", T: () => ts },
+            { no: 23, name: "guild_id_range", kind: "message", oneof: "filter", T: () => tc },
+            { no: 25, name: "guild_member_count_range", kind: "message", oneof: "filter", T: () => to },
+            { no: 26, name: "guild_has_feature", kind: "message", oneof: "filter", T: () => t_ },
+            { no: 27, name: "user_location", kind: "message", oneof: "filter", T: () => ec },
+            { no: 28, name: "user_ip", kind: "message", oneof: "filter", T: () => eh },
+            { no: 29, name: "installation_ids", kind: "message", oneof: "filter", T: () => tA },
+            { no: 31, name: "user_store_country", kind: "message", oneof: "filter", T: () => e_ },
+            { no: 32, name: "client_design_id", kind: "message", oneof: "filter", T: () => e4 },
             { no: 30, name: "negate", kind: "scalar", T: 8 },
         ]);
     }
     create(e) {
         let t = { filter: { oneofKind: void 0 }, negate: !1 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -273,115 +274,115 @@ class B extends y.G {
                 case 2:
                     r.filter = {
                         oneofKind: "clientVersion",
-                        clientVersion: eM.internalBinaryRead(e, e.uint32(), n, r.filter.clientVersion),
+                        clientVersion: eU.internalBinaryRead(e, e.uint32(), n, r.filter.clientVersion),
                     };
                     break;
                 case 3:
                     r.filter = {
                         oneofKind: "clientOs",
-                        clientOs: eI.internalBinaryRead(e, e.uint32(), n, r.filter.clientOs),
+                        clientOs: ep.internalBinaryRead(e, e.uint32(), n, r.filter.clientOs),
                     };
                     break;
                 case 4:
-                    r.filter = { oneofKind: "staff", staff: j.internalBinaryRead(e, e.uint32(), n, r.filter.staff) };
+                    r.filter = { oneofKind: "staff", staff: W.internalBinaryRead(e, e.uint32(), n, r.filter.staff) };
                     break;
                 case 5:
                     r.filter = {
                         oneofKind: "userInGuild",
-                        userInGuild: Y.internalBinaryRead(e, e.uint32(), n, r.filter.userInGuild),
+                        userInGuild: K.internalBinaryRead(e, e.uint32(), n, r.filter.userInGuild),
                     };
                     break;
                 case 6:
                     r.filter = {
                         oneofKind: "userIds",
-                        userIds: $.internalBinaryRead(e, e.uint32(), n, r.filter.userIds),
+                        userIds: z.internalBinaryRead(e, e.uint32(), n, r.filter.userIds),
                     };
                     break;
                 case 7:
                     r.filter = {
                         oneofKind: "clientLocale",
-                        clientLocale: Q.internalBinaryRead(e, e.uint32(), n, r.filter.clientLocale),
+                        clientLocale: J.internalBinaryRead(e, e.uint32(), n, r.filter.clientLocale),
                     };
                     break;
                 case 8:
                     r.filter = {
                         oneofKind: "clientLocation",
-                        clientLocation: et.internalBinaryRead(e, e.uint32(), n, r.filter.clientLocation),
+                        clientLocation: en.internalBinaryRead(e, e.uint32(), n, r.filter.clientLocation),
                     };
                     break;
                 case 9:
                     r.filter = {
                         oneofKind: "clientIp",
-                        clientIp: eE.internalBinaryRead(e, e.uint32(), n, r.filter.clientIp),
+                        clientIp: eA.internalBinaryRead(e, e.uint32(), n, r.filter.clientIp),
                     };
                     break;
                 case 10:
                     r.filter = {
                         oneofKind: "userLocale",
-                        userLocale: X.internalBinaryRead(e, e.uint32(), n, r.filter.userLocale),
+                        userLocale: q.internalBinaryRead(e, e.uint32(), n, r.filter.userLocale),
                     };
                     break;
                 case 11:
-                    r.filter = { oneofKind: "bot", bot: eY.internalBinaryRead(e, e.uint32(), n, r.filter.bot) };
+                    r.filter = { oneofKind: "bot", bot: eK.internalBinaryRead(e, e.uint32(), n, r.filter.bot) };
                     break;
                 case 12:
                     r.filter = {
                         oneofKind: "userAgeRange",
-                        userAgeRange: e$.internalBinaryRead(e, e.uint32(), n, r.filter.userAgeRange),
+                        userAgeRange: ez.internalBinaryRead(e, e.uint32(), n, r.filter.userAgeRange),
                     };
                     break;
                 case 13:
                     r.filter = {
                         oneofKind: "userIdRange",
-                        userIdRange: eQ.internalBinaryRead(e, e.uint32(), n, r.filter.userIdRange),
+                        userIdRange: eJ.internalBinaryRead(e, e.uint32(), n, r.filter.userIdRange),
                     };
                     break;
                 case 14:
                     r.filter = {
                         oneofKind: "userHasFlag",
-                        userHasFlag: eZ.internalBinaryRead(e, e.uint32(), n, r.filter.userHasFlag),
+                        userHasFlag: e0.internalBinaryRead(e, e.uint32(), n, r.filter.userHasFlag),
                     };
                     break;
                 case 15:
                     r.filter = {
                         oneofKind: "unitIdInRangeByHash",
-                        unitIdInRangeByHash: e1.internalBinaryRead(e, e.uint32(), n, r.filter.unitIdInRangeByHash),
+                        unitIdInRangeByHash: e2.internalBinaryRead(e, e.uint32(), n, r.filter.unitIdInRangeByHash),
                     };
                     break;
                 case 16:
                     r.filter = {
                         oneofKind: "clientReleaseChannel",
-                        clientReleaseChannel: e3.internalBinaryRead(e, e.uint32(), n, r.filter.clientReleaseChannel),
+                        clientReleaseChannel: e6.internalBinaryRead(e, e.uint32(), n, r.filter.clientReleaseChannel),
                     };
                     break;
                 case 17:
                     r.filter = {
                         oneofKind: "always",
-                        always: e7.internalBinaryRead(e, e.uint32(), n, r.filter.always),
+                        always: e8.internalBinaryRead(e, e.uint32(), n, r.filter.always),
                     };
                     break;
                 case 18:
                     r.filter = {
                         oneofKind: "clientSystemLocale",
-                        clientSystemLocale: Z.internalBinaryRead(e, e.uint32(), n, r.filter.clientSystemLocale),
+                        clientSystemLocale: ee.internalBinaryRead(e, e.uint32(), n, r.filter.clientSystemLocale),
                     };
                     break;
                 case 19:
                     r.filter = {
                         oneofKind: "unitIdInExperiment",
-                        unitIdInExperiment: e9.internalBinaryRead(e, e.uint32(), n, r.filter.unitIdInExperiment),
+                        unitIdInExperiment: te.internalBinaryRead(e, e.uint32(), n, r.filter.unitIdInExperiment),
                     };
                     break;
                 case 20:
                     r.filter = {
                         oneofKind: "userPremiumType",
-                        userPremiumType: tt.internalBinaryRead(e, e.uint32(), n, r.filter.userPremiumType),
+                        userPremiumType: tn.internalBinaryRead(e, e.uint32(), n, r.filter.userPremiumType),
                     };
                     break;
                 case 21:
                     r.filter = {
                         oneofKind: "unitIdMatchesFilterSnapshot",
-                        unitIdMatchesFilterSnapshot: ti.internalBinaryRead(
+                        unitIdMatchesFilterSnapshot: tr.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -392,55 +393,55 @@ class B extends y.G {
                 case 22:
                     r.filter = {
                         oneofKind: "guildIds",
-                        guildIds: ta.internalBinaryRead(e, e.uint32(), n, r.filter.guildIds),
+                        guildIds: ts.internalBinaryRead(e, e.uint32(), n, r.filter.guildIds),
                     };
                     break;
                 case 23:
                     r.filter = {
                         oneofKind: "guildIdRange",
-                        guildIdRange: td.internalBinaryRead(e, e.uint32(), n, r.filter.guildIdRange),
+                        guildIdRange: tc.internalBinaryRead(e, e.uint32(), n, r.filter.guildIdRange),
                     };
                     break;
                 case 25:
                     r.filter = {
                         oneofKind: "guildMemberCountRange",
-                        guildMemberCountRange: tl.internalBinaryRead(e, e.uint32(), n, r.filter.guildMemberCountRange),
+                        guildMemberCountRange: to.internalBinaryRead(e, e.uint32(), n, r.filter.guildMemberCountRange),
                     };
                     break;
                 case 26:
                     r.filter = {
                         oneofKind: "guildHasFeature",
-                        guildHasFeature: tu.internalBinaryRead(e, e.uint32(), n, r.filter.guildHasFeature),
+                        guildHasFeature: t_.internalBinaryRead(e, e.uint32(), n, r.filter.guildHasFeature),
                     };
                     break;
                 case 27:
                     r.filter = {
                         oneofKind: "userLocation",
-                        userLocation: ed.internalBinaryRead(e, e.uint32(), n, r.filter.userLocation),
+                        userLocation: ec.internalBinaryRead(e, e.uint32(), n, r.filter.userLocation),
                     };
                     break;
                 case 28:
                     r.filter = {
                         oneofKind: "userIp",
-                        userIp: ef.internalBinaryRead(e, e.uint32(), n, r.filter.userIp),
+                        userIp: eh.internalBinaryRead(e, e.uint32(), n, r.filter.userIp),
                     };
                     break;
                 case 29:
                     r.filter = {
                         oneofKind: "installationIds",
-                        installationIds: tE.internalBinaryRead(e, e.uint32(), n, r.filter.installationIds),
+                        installationIds: tA.internalBinaryRead(e, e.uint32(), n, r.filter.installationIds),
                     };
                     break;
                 case 31:
                     r.filter = {
                         oneofKind: "userStoreCountry",
-                        userStoreCountry: eu.internalBinaryRead(e, e.uint32(), n, r.filter.userStoreCountry),
+                        userStoreCountry: e_.internalBinaryRead(e, e.uint32(), n, r.filter.userStoreCountry),
                     };
                     break;
                 case 32:
                     r.filter = {
                         oneofKind: "clientDesignId",
-                        clientDesignId: e5.internalBinaryRead(e, e.uint32(), n, r.filter.clientDesignId),
+                        clientDesignId: e4.internalBinaryRead(e, e.uint32(), n, r.filter.clientDesignId),
                     };
                     break;
                 case 30:
@@ -451,85 +452,85 @@ class B extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         ("clientVersion" === e.filter.oneofKind &&
-            eM.internalBinaryWrite(e.filter.clientVersion, t.tag(2, O.O0.LengthDelimited).fork(), n).join(),
+            eU.internalBinaryWrite(e.filter.clientVersion, t.tag(2, R.O0.LengthDelimited).fork(), n).join(),
             "clientOs" === e.filter.oneofKind &&
-                eI.internalBinaryWrite(e.filter.clientOs, t.tag(3, O.O0.LengthDelimited).fork(), n).join(),
+                ep.internalBinaryWrite(e.filter.clientOs, t.tag(3, R.O0.LengthDelimited).fork(), n).join(),
             "staff" === e.filter.oneofKind &&
-                j.internalBinaryWrite(e.filter.staff, t.tag(4, O.O0.LengthDelimited).fork(), n).join(),
+                W.internalBinaryWrite(e.filter.staff, t.tag(4, R.O0.LengthDelimited).fork(), n).join(),
             "userInGuild" === e.filter.oneofKind &&
-                Y.internalBinaryWrite(e.filter.userInGuild, t.tag(5, O.O0.LengthDelimited).fork(), n).join(),
+                K.internalBinaryWrite(e.filter.userInGuild, t.tag(5, R.O0.LengthDelimited).fork(), n).join(),
             "userIds" === e.filter.oneofKind &&
-                $.internalBinaryWrite(e.filter.userIds, t.tag(6, O.O0.LengthDelimited).fork(), n).join(),
+                z.internalBinaryWrite(e.filter.userIds, t.tag(6, R.O0.LengthDelimited).fork(), n).join(),
             "clientLocale" === e.filter.oneofKind &&
-                Q.internalBinaryWrite(e.filter.clientLocale, t.tag(7, O.O0.LengthDelimited).fork(), n).join(),
+                J.internalBinaryWrite(e.filter.clientLocale, t.tag(7, R.O0.LengthDelimited).fork(), n).join(),
             "clientLocation" === e.filter.oneofKind &&
-                et.internalBinaryWrite(e.filter.clientLocation, t.tag(8, O.O0.LengthDelimited).fork(), n).join(),
+                en.internalBinaryWrite(e.filter.clientLocation, t.tag(8, R.O0.LengthDelimited).fork(), n).join(),
             "clientIp" === e.filter.oneofKind &&
-                eE.internalBinaryWrite(e.filter.clientIp, t.tag(9, O.O0.LengthDelimited).fork(), n).join(),
+                eA.internalBinaryWrite(e.filter.clientIp, t.tag(9, R.O0.LengthDelimited).fork(), n).join(),
             "userLocale" === e.filter.oneofKind &&
-                X.internalBinaryWrite(e.filter.userLocale, t.tag(10, O.O0.LengthDelimited).fork(), n).join(),
+                q.internalBinaryWrite(e.filter.userLocale, t.tag(10, R.O0.LengthDelimited).fork(), n).join(),
             "bot" === e.filter.oneofKind &&
-                eY.internalBinaryWrite(e.filter.bot, t.tag(11, O.O0.LengthDelimited).fork(), n).join(),
+                eK.internalBinaryWrite(e.filter.bot, t.tag(11, R.O0.LengthDelimited).fork(), n).join(),
             "userAgeRange" === e.filter.oneofKind &&
-                e$.internalBinaryWrite(e.filter.userAgeRange, t.tag(12, O.O0.LengthDelimited).fork(), n).join(),
+                ez.internalBinaryWrite(e.filter.userAgeRange, t.tag(12, R.O0.LengthDelimited).fork(), n).join(),
             "userIdRange" === e.filter.oneofKind &&
-                eQ.internalBinaryWrite(e.filter.userIdRange, t.tag(13, O.O0.LengthDelimited).fork(), n).join(),
+                eJ.internalBinaryWrite(e.filter.userIdRange, t.tag(13, R.O0.LengthDelimited).fork(), n).join(),
             "userHasFlag" === e.filter.oneofKind &&
-                eZ.internalBinaryWrite(e.filter.userHasFlag, t.tag(14, O.O0.LengthDelimited).fork(), n).join(),
+                e0.internalBinaryWrite(e.filter.userHasFlag, t.tag(14, R.O0.LengthDelimited).fork(), n).join(),
             "unitIdInRangeByHash" === e.filter.oneofKind &&
-                e1.internalBinaryWrite(e.filter.unitIdInRangeByHash, t.tag(15, O.O0.LengthDelimited).fork(), n).join(),
+                e2.internalBinaryWrite(e.filter.unitIdInRangeByHash, t.tag(15, R.O0.LengthDelimited).fork(), n).join(),
             "clientReleaseChannel" === e.filter.oneofKind &&
-                e3.internalBinaryWrite(e.filter.clientReleaseChannel, t.tag(16, O.O0.LengthDelimited).fork(), n).join(),
+                e6.internalBinaryWrite(e.filter.clientReleaseChannel, t.tag(16, R.O0.LengthDelimited).fork(), n).join(),
             "always" === e.filter.oneofKind &&
-                e7.internalBinaryWrite(e.filter.always, t.tag(17, O.O0.LengthDelimited).fork(), n).join(),
+                e8.internalBinaryWrite(e.filter.always, t.tag(17, R.O0.LengthDelimited).fork(), n).join(),
             "clientSystemLocale" === e.filter.oneofKind &&
-                Z.internalBinaryWrite(e.filter.clientSystemLocale, t.tag(18, O.O0.LengthDelimited).fork(), n).join(),
+                ee.internalBinaryWrite(e.filter.clientSystemLocale, t.tag(18, R.O0.LengthDelimited).fork(), n).join(),
             "unitIdInExperiment" === e.filter.oneofKind &&
-                e9.internalBinaryWrite(e.filter.unitIdInExperiment, t.tag(19, O.O0.LengthDelimited).fork(), n).join(),
+                te.internalBinaryWrite(e.filter.unitIdInExperiment, t.tag(19, R.O0.LengthDelimited).fork(), n).join(),
             "userPremiumType" === e.filter.oneofKind &&
-                tt.internalBinaryWrite(e.filter.userPremiumType, t.tag(20, O.O0.LengthDelimited).fork(), n).join(),
+                tn.internalBinaryWrite(e.filter.userPremiumType, t.tag(20, R.O0.LengthDelimited).fork(), n).join(),
             "unitIdMatchesFilterSnapshot" === e.filter.oneofKind &&
-                ti
+                tr
                     .internalBinaryWrite(
                         e.filter.unitIdMatchesFilterSnapshot,
-                        t.tag(21, O.O0.LengthDelimited).fork(),
+                        t.tag(21, R.O0.LengthDelimited).fork(),
                         n,
                     )
                     .join(),
             "guildIds" === e.filter.oneofKind &&
-                ta.internalBinaryWrite(e.filter.guildIds, t.tag(22, O.O0.LengthDelimited).fork(), n).join(),
+                ts.internalBinaryWrite(e.filter.guildIds, t.tag(22, R.O0.LengthDelimited).fork(), n).join(),
             "guildIdRange" === e.filter.oneofKind &&
-                td.internalBinaryWrite(e.filter.guildIdRange, t.tag(23, O.O0.LengthDelimited).fork(), n).join(),
+                tc.internalBinaryWrite(e.filter.guildIdRange, t.tag(23, R.O0.LengthDelimited).fork(), n).join(),
             "guildMemberCountRange" === e.filter.oneofKind &&
-                tl
-                    .internalBinaryWrite(e.filter.guildMemberCountRange, t.tag(25, O.O0.LengthDelimited).fork(), n)
+                to
+                    .internalBinaryWrite(e.filter.guildMemberCountRange, t.tag(25, R.O0.LengthDelimited).fork(), n)
                     .join(),
             "guildHasFeature" === e.filter.oneofKind &&
-                tu.internalBinaryWrite(e.filter.guildHasFeature, t.tag(26, O.O0.LengthDelimited).fork(), n).join(),
+                t_.internalBinaryWrite(e.filter.guildHasFeature, t.tag(26, R.O0.LengthDelimited).fork(), n).join(),
             "userLocation" === e.filter.oneofKind &&
-                ed.internalBinaryWrite(e.filter.userLocation, t.tag(27, O.O0.LengthDelimited).fork(), n).join(),
+                ec.internalBinaryWrite(e.filter.userLocation, t.tag(27, R.O0.LengthDelimited).fork(), n).join(),
             "userIp" === e.filter.oneofKind &&
-                ef.internalBinaryWrite(e.filter.userIp, t.tag(28, O.O0.LengthDelimited).fork(), n).join(),
+                eh.internalBinaryWrite(e.filter.userIp, t.tag(28, R.O0.LengthDelimited).fork(), n).join(),
             "installationIds" === e.filter.oneofKind &&
-                tE.internalBinaryWrite(e.filter.installationIds, t.tag(29, O.O0.LengthDelimited).fork(), n).join(),
+                tA.internalBinaryWrite(e.filter.installationIds, t.tag(29, R.O0.LengthDelimited).fork(), n).join(),
             "userStoreCountry" === e.filter.oneofKind &&
-                eu.internalBinaryWrite(e.filter.userStoreCountry, t.tag(31, O.O0.LengthDelimited).fork(), n).join(),
+                e_.internalBinaryWrite(e.filter.userStoreCountry, t.tag(31, R.O0.LengthDelimited).fork(), n).join(),
             "clientDesignId" === e.filter.oneofKind &&
-                e5.internalBinaryWrite(e.filter.clientDesignId, t.tag(32, O.O0.LengthDelimited).fork(), n).join(),
-            !1 !== e.negate && t.tag(30, O.O0.Varint).bool(e.negate));
+                e4.internalBinaryWrite(e.filter.clientDesignId, t.tag(32, R.O0.LengthDelimited).fork(), n).join(),
+            !1 !== e.negate && t.tag(30, R.O0.Varint).bool(e.negate));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let V = new B();
-class H extends y.G {
+let H = new V();
+class j extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.StaffUsers",
@@ -543,8 +544,8 @@ class H extends y.G {
     create(e) {
         let t = { workAccounts: !1, personalAccounts: !1 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -565,20 +566,20 @@ class H extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (!1 !== e.workAccounts && t.tag(1, O.O0.Varint).bool(e.workAccounts),
-            !1 !== e.personalAccounts && t.tag(2, O.O0.Varint).bool(e.personalAccounts));
+        (!1 !== e.workAccounts && t.tag(1, R.O0.Varint).bool(e.workAccounts),
+            !1 !== e.personalAccounts && t.tag(2, R.O0.Varint).bool(e.personalAccounts));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let j = new H();
-class W extends y.G {
+let W = new j();
+class Y extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserInGuild",
@@ -589,8 +590,8 @@ class W extends y.G {
     create(e) {
         let t = { guildIds: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -600,7 +601,7 @@ class W extends y.G {
         for (; e.pos < a;) {
             let [t, i] = e.tag();
             if (1 === t)
-                if (i === O.O0.LengthDelimited)
+                if (i === R.O0.LengthDelimited)
                     for (let t = e.int32() + e.pos; e.pos < t;) r.guildIds.push(e.fixed64().toString());
                 else r.guildIds.push(e.fixed64().toString());
             else {
@@ -608,23 +609,23 @@ class W extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         if (e.guildIds.length) {
-            t.tag(1, O.O0.LengthDelimited).fork();
+            t.tag(1, R.O0.LengthDelimited).fork();
             for (let n = 0; n < e.guildIds.length; n++) t.fixed64(e.guildIds[n]);
             t.join();
         }
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let Y = new W();
-class K extends y.G {
+let K = new Y();
+class $ extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserIds",
@@ -635,8 +636,8 @@ class K extends y.G {
     create(e) {
         let t = { userIds: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -646,7 +647,7 @@ class K extends y.G {
         for (; e.pos < a;) {
             let [t, i] = e.tag();
             if (1 === t)
-                if (i === O.O0.LengthDelimited)
+                if (i === R.O0.LengthDelimited)
                     for (let t = e.int32() + e.pos; e.pos < t;) r.userIds.push(e.fixed64().toString());
                 else r.userIds.push(e.fixed64().toString());
             else {
@@ -654,23 +655,23 @@ class K extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         if (e.userIds.length) {
-            t.tag(1, O.O0.LengthDelimited).fork();
+            t.tag(1, R.O0.LengthDelimited).fork();
             for (let n = 0; n < e.userIds.length; n++) t.fixed64(e.userIds[n]);
             t.join();
         }
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let $ = new K();
-class z extends y.G {
+let z = new $();
+class X extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserLocale",
@@ -681,8 +682,8 @@ class z extends y.G {
     create(e) {
         let t = { locales: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -697,19 +698,19 @@ class z extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        for (let n = 0; n < e.locales.length; n++) t.tag(1, O.O0.LengthDelimited).string(e.locales[n]);
+        for (let n = 0; n < e.locales.length; n++) t.tag(1, R.O0.LengthDelimited).string(e.locales[n]);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let X = new z();
-class q extends y.G {
+let q = new X();
+class Q extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.ClientLocale",
@@ -720,8 +721,8 @@ class q extends y.G {
     create(e) {
         let t = { locales: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -736,19 +737,19 @@ class q extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        for (let n = 0; n < e.locales.length; n++) t.tag(1, O.O0.LengthDelimited).string(e.locales[n]);
+        for (let n = 0; n < e.locales.length; n++) t.tag(1, R.O0.LengthDelimited).string(e.locales[n]);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let Q = new q();
-class J extends y.G {
+let J = new Q();
+class Z extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.ClientSystemLocale",
@@ -759,8 +760,8 @@ class J extends y.G {
     create(e) {
         let t = { locales: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -775,31 +776,31 @@ class J extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        for (let n = 0; n < e.locales.length; n++) t.tag(1, O.O0.LengthDelimited).string(e.locales[n]);
+        for (let n = 0; n < e.locales.length; n++) t.tag(1, R.O0.LengthDelimited).string(e.locales[n]);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let Z = new J();
-class ee extends y.G {
+let ee = new Z();
+class et extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.ClientLocation",
-            [{ no: 1, name: "locations", kind: "message", repeat: 1, T: () => el }],
+            [{ no: 1, name: "locations", kind: "message", repeat: 1, T: () => eo }],
             { "discord_protos.discord_experimentation.v1.filter_category": "FILTER_CATEGORY_CLIENT" },
         );
     }
     create(e) {
         let t = { locations: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -808,26 +809,26 @@ class ee extends y.G {
             a = e.pos + t;
         for (; e.pos < a;) {
             let [t, i] = e.tag();
-            if (1 === t) r.locations.push(el.internalBinaryRead(e, e.uint32(), n));
+            if (1 === t) r.locations.push(eo.internalBinaryRead(e, e.uint32(), n));
             else {
                 let a = n.readUnknownField;
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         for (let i = 0; i < e.locations.length; i++)
-            el.internalBinaryWrite(e.locations[i], t.tag(1, O.O0.LengthDelimited).fork(), n).join();
+            eo.internalBinaryWrite(e.locations[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let et = new ee();
-class en extends y.G {
+let en = new et();
+class ei extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.ClientLocation.Place", [
             { no: 1, name: "city", kind: "scalar", T: 9 },
@@ -838,8 +839,8 @@ class en extends y.G {
     create(e) {
         let t = { city: "", subdivision: "", country: "" };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -863,21 +864,21 @@ class en extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        ("" !== e.city && t.tag(1, O.O0.LengthDelimited).string(e.city),
-            "" !== e.subdivision && t.tag(2, O.O0.LengthDelimited).string(e.subdivision),
-            "" !== e.country && t.tag(3, O.O0.LengthDelimited).string(e.country));
+        ("" !== e.city && t.tag(1, R.O0.LengthDelimited).string(e.city),
+            "" !== e.subdivision && t.tag(2, R.O0.LengthDelimited).string(e.subdivision),
+            "" !== e.country && t.tag(3, R.O0.LengthDelimited).string(e.country));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ei = new en();
-class er extends y.G {
+let er = new ei();
+class ea extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.ClientLocation.ISORegion", [
             { no: 1, name: "iso_country", kind: "scalar", T: 9 },
@@ -887,8 +888,8 @@ class er extends y.G {
     create(e) {
         let t = { isoCountry: "", isoSubdivision: "" };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -909,32 +910,32 @@ class er extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        ("" !== e.isoCountry && t.tag(1, O.O0.LengthDelimited).string(e.isoCountry),
-            "" !== e.isoSubdivision && t.tag(2, O.O0.LengthDelimited).string(e.isoSubdivision));
+        ("" !== e.isoCountry && t.tag(1, R.O0.LengthDelimited).string(e.isoCountry),
+            "" !== e.isoSubdivision && t.tag(2, R.O0.LengthDelimited).string(e.isoSubdivision));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ea = new er();
-class es extends y.G {
+let es = new ea();
+class el extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.ClientLocation.Location", [
-            { no: 1, name: "iso_region", kind: "message", oneof: "location", T: () => ea },
+            { no: 1, name: "iso_region", kind: "message", oneof: "location", T: () => es },
             { no: 2, name: "is_eu", kind: "scalar", oneof: "location", T: 8 },
-            { no: 3, name: "place", kind: "message", oneof: "location", T: () => ei },
+            { no: 3, name: "place", kind: "message", oneof: "location", T: () => er },
         ]);
     }
     create(e) {
         let t = { location: { oneofKind: void 0 } };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -947,7 +948,7 @@ class es extends y.G {
                 case 1:
                     r.location = {
                         oneofKind: "isoRegion",
-                        isoRegion: ea.internalBinaryRead(e, e.uint32(), n, r.location.isoRegion),
+                        isoRegion: es.internalBinaryRead(e, e.uint32(), n, r.location.isoRegion),
                     };
                     break;
                 case 2:
@@ -956,7 +957,7 @@ class es extends y.G {
                 case 3:
                     r.location = {
                         oneofKind: "place",
-                        place: ei.internalBinaryRead(e, e.uint32(), n, r.location.place),
+                        place: er.internalBinaryRead(e, e.uint32(), n, r.location.place),
                     };
                     break;
                 default:
@@ -964,28 +965,28 @@ class es extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         ("isoRegion" === e.location.oneofKind &&
-            ea.internalBinaryWrite(e.location.isoRegion, t.tag(1, O.O0.LengthDelimited).fork(), n).join(),
-            "isEu" === e.location.oneofKind && t.tag(2, O.O0.Varint).bool(e.location.isEu),
+            es.internalBinaryWrite(e.location.isoRegion, t.tag(1, R.O0.LengthDelimited).fork(), n).join(),
+            "isEu" === e.location.oneofKind && t.tag(2, R.O0.Varint).bool(e.location.isEu),
             "place" === e.location.oneofKind &&
-                ei.internalBinaryWrite(e.location.place, t.tag(3, O.O0.LengthDelimited).fork(), n).join());
+                er.internalBinaryWrite(e.location.place, t.tag(3, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let el = new es();
-class eo extends y.G {
+let eo = new el();
+class ed extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserLocation",
             [
-                { no: 1, name: "locations", kind: "message", repeat: 1, T: () => el },
+                { no: 1, name: "locations", kind: "message", repeat: 1, T: () => eo },
                 { no: 2, name: "prefer_client_ip", kind: "scalar", T: 8 },
             ],
             { "discord_protos.discord_experimentation.v1.filter_category": "FILTER_CATEGORY_USER" },
@@ -994,8 +995,8 @@ class eo extends y.G {
     create(e) {
         let t = { locations: [], preferClientIp: !1 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1006,7 +1007,7 @@ class eo extends y.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.locations.push(el.internalBinaryRead(e, e.uint32(), n));
+                    r.locations.push(eo.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 2:
                     r.preferClientIp = e.bool();
@@ -1016,21 +1017,21 @@ class eo extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         for (let i = 0; i < e.locations.length; i++)
-            el.internalBinaryWrite(e.locations[i], t.tag(1, O.O0.LengthDelimited).fork(), n).join();
-        !1 !== e.preferClientIp && t.tag(2, O.O0.Varint).bool(e.preferClientIp);
+            eo.internalBinaryWrite(e.locations[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
+        !1 !== e.preferClientIp && t.tag(2, R.O0.Varint).bool(e.preferClientIp);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ed = new eo();
-class ec extends y.G {
+let ec = new ed();
+class eu extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserStoreCountry",
@@ -1041,8 +1042,8 @@ class ec extends y.G {
     create(e) {
         let t = { isoCountries: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1057,19 +1058,19 @@ class ec extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        for (let n = 0; n < e.isoCountries.length; n++) t.tag(1, O.O0.LengthDelimited).string(e.isoCountries[n]);
+        for (let n = 0; n < e.isoCountries.length; n++) t.tag(1, R.O0.LengthDelimited).string(e.isoCountries[n]);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eu = new ec();
-class e_ extends y.G {
+let e_ = new eu();
+class eE extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.ClientIP",
@@ -1080,8 +1081,8 @@ class e_ extends y.G {
     create(e) {
         let t = { blocks: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1096,19 +1097,19 @@ class e_ extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        for (let n = 0; n < e.blocks.length; n++) t.tag(1, O.O0.LengthDelimited).string(e.blocks[n]);
+        for (let n = 0; n < e.blocks.length; n++) t.tag(1, R.O0.LengthDelimited).string(e.blocks[n]);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eE = new e_();
-class eA extends y.G {
+let eA = new eE();
+class ef extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserIP",
@@ -1122,8 +1123,8 @@ class eA extends y.G {
     create(e) {
         let t = { blocks: [], preferClientIp: !1 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1144,31 +1145,31 @@ class eA extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        for (let n = 0; n < e.blocks.length; n++) t.tag(1, O.O0.LengthDelimited).string(e.blocks[n]);
-        !1 !== e.preferClientIp && t.tag(2, O.O0.Varint).bool(e.preferClientIp);
+        for (let n = 0; n < e.blocks.length; n++) t.tag(1, R.O0.LengthDelimited).string(e.blocks[n]);
+        !1 !== e.preferClientIp && t.tag(2, R.O0.Varint).bool(e.preferClientIp);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ef = new eA();
-class eh extends y.G {
+let eh = new ef();
+class eI extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.ClientOperatingSystem",
             [
-                { no: 1, name: "ios_version", kind: "message", T: () => em },
-                { no: 2, name: "android_version", kind: "message", T: () => em },
-                { no: 3, name: "macos_version", kind: "message", T: () => em },
-                { no: 4, name: "windows_version", kind: "message", T: () => em },
-                { no: 5, name: "playstation_version", kind: "message", T: () => em },
-                { no: 6, name: "xbox_version", kind: "message", T: () => em },
-                { no: 7, name: "linux_version", kind: "message", T: () => em },
+                { no: 1, name: "ios_version", kind: "message", T: () => eg },
+                { no: 2, name: "android_version", kind: "message", T: () => eg },
+                { no: 3, name: "macos_version", kind: "message", T: () => eg },
+                { no: 4, name: "windows_version", kind: "message", T: () => eg },
+                { no: 5, name: "playstation_version", kind: "message", T: () => eg },
+                { no: 6, name: "xbox_version", kind: "message", T: () => eg },
+                { no: 7, name: "linux_version", kind: "message", T: () => eg },
             ],
             { "discord_protos.discord_experimentation.v1.filter_category": "FILTER_CATEGORY_CLIENT" },
         );
@@ -1176,8 +1177,8 @@ class eh extends y.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1188,66 +1189,66 @@ class eh extends y.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.iosVersion = em.internalBinaryRead(e, e.uint32(), n, r.iosVersion);
+                    r.iosVersion = eg.internalBinaryRead(e, e.uint32(), n, r.iosVersion);
                     break;
                 case 2:
-                    r.androidVersion = em.internalBinaryRead(e, e.uint32(), n, r.androidVersion);
+                    r.androidVersion = eg.internalBinaryRead(e, e.uint32(), n, r.androidVersion);
                     break;
                 case 3:
-                    r.macosVersion = em.internalBinaryRead(e, e.uint32(), n, r.macosVersion);
+                    r.macosVersion = eg.internalBinaryRead(e, e.uint32(), n, r.macosVersion);
                     break;
                 case 4:
-                    r.windowsVersion = em.internalBinaryRead(e, e.uint32(), n, r.windowsVersion);
+                    r.windowsVersion = eg.internalBinaryRead(e, e.uint32(), n, r.windowsVersion);
                     break;
                 case 5:
-                    r.playstationVersion = em.internalBinaryRead(e, e.uint32(), n, r.playstationVersion);
+                    r.playstationVersion = eg.internalBinaryRead(e, e.uint32(), n, r.playstationVersion);
                     break;
                 case 6:
-                    r.xboxVersion = em.internalBinaryRead(e, e.uint32(), n, r.xboxVersion);
+                    r.xboxVersion = eg.internalBinaryRead(e, e.uint32(), n, r.xboxVersion);
                     break;
                 case 7:
-                    r.linuxVersion = em.internalBinaryRead(e, e.uint32(), n, r.linuxVersion);
+                    r.linuxVersion = eg.internalBinaryRead(e, e.uint32(), n, r.linuxVersion);
                     break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.iosVersion && em.internalBinaryWrite(e.iosVersion, t.tag(1, O.O0.LengthDelimited).fork(), n).join(),
+        (e.iosVersion && eg.internalBinaryWrite(e.iosVersion, t.tag(1, R.O0.LengthDelimited).fork(), n).join(),
             e.androidVersion &&
-                em.internalBinaryWrite(e.androidVersion, t.tag(2, O.O0.LengthDelimited).fork(), n).join(),
-            e.macosVersion && em.internalBinaryWrite(e.macosVersion, t.tag(3, O.O0.LengthDelimited).fork(), n).join(),
+                eg.internalBinaryWrite(e.androidVersion, t.tag(2, R.O0.LengthDelimited).fork(), n).join(),
+            e.macosVersion && eg.internalBinaryWrite(e.macosVersion, t.tag(3, R.O0.LengthDelimited).fork(), n).join(),
             e.windowsVersion &&
-                em.internalBinaryWrite(e.windowsVersion, t.tag(4, O.O0.LengthDelimited).fork(), n).join(),
+                eg.internalBinaryWrite(e.windowsVersion, t.tag(4, R.O0.LengthDelimited).fork(), n).join(),
             e.playstationVersion &&
-                em.internalBinaryWrite(e.playstationVersion, t.tag(5, O.O0.LengthDelimited).fork(), n).join(),
-            e.xboxVersion && em.internalBinaryWrite(e.xboxVersion, t.tag(6, O.O0.LengthDelimited).fork(), n).join(),
-            e.linuxVersion && em.internalBinaryWrite(e.linuxVersion, t.tag(7, O.O0.LengthDelimited).fork(), n).join());
+                eg.internalBinaryWrite(e.playstationVersion, t.tag(5, R.O0.LengthDelimited).fork(), n).join(),
+            e.xboxVersion && eg.internalBinaryWrite(e.xboxVersion, t.tag(6, R.O0.LengthDelimited).fork(), n).join(),
+            e.linuxVersion && eg.internalBinaryWrite(e.linuxVersion, t.tag(7, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eI = new eh();
-class ep extends y.G {
+let ep = new eI();
+class em extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.SDKVersion", [
-            { no: 1, name: "ranges", kind: "message", repeat: 1, T: () => eL },
+            { no: 1, name: "ranges", kind: "message", repeat: 1, T: () => ey },
             { no: 2, name: "work_around_pyoto_bug", kind: "scalar", T: 8 },
-            { no: 3, name: "os_version", kind: "message", T: () => eT },
+            { no: 3, name: "os_version", kind: "message", T: () => eS },
             { no: 4, name: "allow_sdk_fallback", kind: "scalar", T: 8 },
         ]);
     }
     create(e) {
         let t = { ranges: [], workAroundPyotoBug: !1, allowSdkFallback: !1 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1258,13 +1259,13 @@ class ep extends y.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.ranges.push(eL.internalBinaryRead(e, e.uint32(), n));
+                    r.ranges.push(ey.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 2:
                     r.workAroundPyotoBug = e.bool();
                     break;
                 case 3:
-                    r.osVersion = eT.internalBinaryRead(e, e.uint32(), n, r.osVersion);
+                    r.osVersion = eS.internalBinaryRead(e, e.uint32(), n, r.osVersion);
                     break;
                 case 4:
                     r.allowSdkFallback = e.bool();
@@ -1274,33 +1275,33 @@ class ep extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         for (let i = 0; i < e.ranges.length; i++)
-            eL.internalBinaryWrite(e.ranges[i], t.tag(1, O.O0.LengthDelimited).fork(), n).join();
-        (!1 !== e.workAroundPyotoBug && t.tag(2, O.O0.Varint).bool(e.workAroundPyotoBug),
-            e.osVersion && eT.internalBinaryWrite(e.osVersion, t.tag(3, O.O0.LengthDelimited).fork(), n).join(),
-            !1 !== e.allowSdkFallback && t.tag(4, O.O0.Varint).bool(e.allowSdkFallback));
+            ey.internalBinaryWrite(e.ranges[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
+        (!1 !== e.workAroundPyotoBug && t.tag(2, R.O0.Varint).bool(e.workAroundPyotoBug),
+            e.osVersion && eS.internalBinaryWrite(e.osVersion, t.tag(3, R.O0.LengthDelimited).fork(), n).join(),
+            !1 !== e.allowSdkFallback && t.tag(4, R.O0.Varint).bool(e.allowSdkFallback));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let em = new ep();
-class eg extends y.G {
+let eg = new em();
+class eT extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.OSVersion", [
-            { no: 1, name: "ranges", kind: "message", repeat: 1, T: () => eN },
+            { no: 1, name: "ranges", kind: "message", repeat: 1, T: () => eC },
         ]);
     }
     create(e) {
         let t = { ranges: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1309,37 +1310,37 @@ class eg extends y.G {
             a = e.pos + t;
         for (; e.pos < a;) {
             let [t, i] = e.tag();
-            if (1 === t) r.ranges.push(eN.internalBinaryRead(e, e.uint32(), n));
+            if (1 === t) r.ranges.push(eC.internalBinaryRead(e, e.uint32(), n));
             else {
                 let a = n.readUnknownField;
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         for (let i = 0; i < e.ranges.length; i++)
-            eN.internalBinaryWrite(e.ranges[i], t.tag(1, O.O0.LengthDelimited).fork(), n).join();
+            eC.internalBinaryWrite(e.ranges[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eT = new eg();
-class eS extends y.G {
+let eS = new eT();
+class eN extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.OSVersionRange", [
-            { no: 1, name: "lower_bound", kind: "message", T: () => eO },
-            { no: 2, name: "upper_bound", kind: "message", T: () => eO },
+            { no: 1, name: "lower_bound", kind: "message", T: () => eR },
+            { no: 2, name: "upper_bound", kind: "message", T: () => eR },
         ]);
     }
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1350,30 +1351,30 @@ class eS extends y.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.lowerBound = eO.internalBinaryRead(e, e.uint32(), n, r.lowerBound);
+                    r.lowerBound = eR.internalBinaryRead(e, e.uint32(), n, r.lowerBound);
                     break;
                 case 2:
-                    r.upperBound = eO.internalBinaryRead(e, e.uint32(), n, r.upperBound);
+                    r.upperBound = eR.internalBinaryRead(e, e.uint32(), n, r.upperBound);
                     break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.lowerBound && eO.internalBinaryWrite(e.lowerBound, t.tag(1, O.O0.LengthDelimited).fork(), n).join(),
-            e.upperBound && eO.internalBinaryWrite(e.upperBound, t.tag(2, O.O0.LengthDelimited).fork(), n).join());
+        (e.lowerBound && eR.internalBinaryWrite(e.lowerBound, t.tag(1, R.O0.LengthDelimited).fork(), n).join(),
+            e.upperBound && eR.internalBinaryWrite(e.upperBound, t.tag(2, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eN = new eS();
-class eC extends y.G {
+let eC = new eN();
+class eO extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.OSVersionRangeBound", [
             { no: 1, name: "version", kind: "scalar", T: 9 },
@@ -1383,8 +1384,8 @@ class eC extends y.G {
     create(e) {
         let t = { version: "", inclusive: !1 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1405,31 +1406,31 @@ class eC extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        ("" !== e.version && t.tag(1, O.O0.LengthDelimited).string(e.version),
-            !1 !== e.inclusive && t.tag(2, O.O0.Varint).bool(e.inclusive));
+        ("" !== e.version && t.tag(1, R.O0.LengthDelimited).string(e.version),
+            !1 !== e.inclusive && t.tag(2, R.O0.Varint).bool(e.inclusive));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eO = new eC();
-class eR extends y.G {
+let eR = new eO();
+class eL extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.SDKVersionRange", [
-            { no: 1, name: "lower_bound", kind: "message", T: () => eD },
-            { no: 2, name: "upper_bound", kind: "message", T: () => eD },
+            { no: 1, name: "lower_bound", kind: "message", T: () => eb },
+            { no: 2, name: "upper_bound", kind: "message", T: () => eb },
         ]);
     }
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1440,41 +1441,41 @@ class eR extends y.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.lowerBound = eD.internalBinaryRead(e, e.uint32(), n, r.lowerBound);
+                    r.lowerBound = eb.internalBinaryRead(e, e.uint32(), n, r.lowerBound);
                     break;
                 case 2:
-                    r.upperBound = eD.internalBinaryRead(e, e.uint32(), n, r.upperBound);
+                    r.upperBound = eb.internalBinaryRead(e, e.uint32(), n, r.upperBound);
                     break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.lowerBound && eD.internalBinaryWrite(e.lowerBound, t.tag(1, O.O0.LengthDelimited).fork(), n).join(),
-            e.upperBound && eD.internalBinaryWrite(e.upperBound, t.tag(2, O.O0.LengthDelimited).fork(), n).join());
+        (e.lowerBound && eb.internalBinaryWrite(e.lowerBound, t.tag(1, R.O0.LengthDelimited).fork(), n).join(),
+            e.upperBound && eb.internalBinaryWrite(e.upperBound, t.tag(2, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eL = new eR();
-class ey extends y.G {
+let ey = new eL();
+class eD extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.SDKVersionRangeBound", [
-            { no: 1, name: "version", kind: "message", T: () => ev },
+            { no: 1, name: "version", kind: "message", T: () => eP },
             { no: 2, name: "inclusive", kind: "scalar", T: 8 },
         ]);
     }
     create(e) {
         let t = { inclusive: !1 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1485,7 +1486,7 @@ class ey extends y.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.version = ev.internalBinaryRead(e, e.uint32(), n, r.version);
+                    r.version = eP.internalBinaryRead(e, e.uint32(), n, r.version);
                     break;
                 case 2:
                     r.inclusive = e.bool();
@@ -1495,20 +1496,20 @@ class ey extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.version && ev.internalBinaryWrite(e.version, t.tag(1, O.O0.LengthDelimited).fork(), n).join(),
-            !1 !== e.inclusive && t.tag(2, O.O0.Varint).bool(e.inclusive));
+        (e.version && eP.internalBinaryWrite(e.version, t.tag(1, R.O0.LengthDelimited).fork(), n).join(),
+            !1 !== e.inclusive && t.tag(2, R.O0.Varint).bool(e.inclusive));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eD = new ey();
-class eb extends y.G {
+let eb = new eD();
+class ev extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.SDKVersionSpecifier", [
             { no: 1, name: "version", kind: "scalar", T: 5 },
@@ -1517,8 +1518,8 @@ class eb extends y.G {
     create(e) {
         let t = { version: 0 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1533,29 +1534,29 @@ class eb extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        0 !== e.version && t.tag(1, O.O0.Varint).int32(e.version);
+        0 !== e.version && t.tag(1, R.O0.Varint).int32(e.version);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ev = new eb();
-class eP extends y.G {
+let eP = new ev();
+class eM extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.ClientPlatform",
             [
-                { no: 1, name: "ios_version", kind: "message", T: () => ew },
-                { no: 2, name: "android_version", kind: "message", T: () => ew },
-                { no: 3, name: "web_version", kind: "message", T: () => ew },
-                { no: 4, name: "native_version", kind: "message", T: () => ew },
+                { no: 1, name: "ios_version", kind: "message", T: () => eG },
+                { no: 2, name: "android_version", kind: "message", T: () => eG },
+                { no: 3, name: "web_version", kind: "message", T: () => eG },
+                { no: 4, name: "native_version", kind: "message", T: () => eG },
                 { no: 6, name: "allow_non_native_web", kind: "scalar", T: 8 },
-                { no: 5, name: "client_required_changes", kind: "message", T: () => ej },
+                { no: 5, name: "client_required_changes", kind: "message", T: () => eW },
             ],
             { "discord_protos.discord_experimentation.v1.filter_category": "FILTER_CATEGORY_CLIENT" },
         );
@@ -1563,8 +1564,8 @@ class eP extends y.G {
     create(e) {
         let t = { allowNonNativeWeb: !1 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1575,59 +1576,59 @@ class eP extends y.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.iosVersion = ew.internalBinaryRead(e, e.uint32(), n, r.iosVersion);
+                    r.iosVersion = eG.internalBinaryRead(e, e.uint32(), n, r.iosVersion);
                     break;
                 case 2:
-                    r.androidVersion = ew.internalBinaryRead(e, e.uint32(), n, r.androidVersion);
+                    r.androidVersion = eG.internalBinaryRead(e, e.uint32(), n, r.androidVersion);
                     break;
                 case 3:
-                    r.webVersion = ew.internalBinaryRead(e, e.uint32(), n, r.webVersion);
+                    r.webVersion = eG.internalBinaryRead(e, e.uint32(), n, r.webVersion);
                     break;
                 case 4:
-                    r.nativeVersion = ew.internalBinaryRead(e, e.uint32(), n, r.nativeVersion);
+                    r.nativeVersion = eG.internalBinaryRead(e, e.uint32(), n, r.nativeVersion);
                     break;
                 case 6:
                     r.allowNonNativeWeb = e.bool();
                     break;
                 case 5:
-                    r.clientRequiredChanges = ej.internalBinaryRead(e, e.uint32(), n, r.clientRequiredChanges);
+                    r.clientRequiredChanges = eW.internalBinaryRead(e, e.uint32(), n, r.clientRequiredChanges);
                     break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.iosVersion && ew.internalBinaryWrite(e.iosVersion, t.tag(1, O.O0.LengthDelimited).fork(), n).join(),
+        (e.iosVersion && eG.internalBinaryWrite(e.iosVersion, t.tag(1, R.O0.LengthDelimited).fork(), n).join(),
             e.androidVersion &&
-                ew.internalBinaryWrite(e.androidVersion, t.tag(2, O.O0.LengthDelimited).fork(), n).join(),
-            e.webVersion && ew.internalBinaryWrite(e.webVersion, t.tag(3, O.O0.LengthDelimited).fork(), n).join(),
-            e.nativeVersion && ew.internalBinaryWrite(e.nativeVersion, t.tag(4, O.O0.LengthDelimited).fork(), n).join(),
-            !1 !== e.allowNonNativeWeb && t.tag(6, O.O0.Varint).bool(e.allowNonNativeWeb),
+                eG.internalBinaryWrite(e.androidVersion, t.tag(2, R.O0.LengthDelimited).fork(), n).join(),
+            e.webVersion && eG.internalBinaryWrite(e.webVersion, t.tag(3, R.O0.LengthDelimited).fork(), n).join(),
+            e.nativeVersion && eG.internalBinaryWrite(e.nativeVersion, t.tag(4, R.O0.LengthDelimited).fork(), n).join(),
+            !1 !== e.allowNonNativeWeb && t.tag(6, R.O0.Varint).bool(e.allowNonNativeWeb),
             e.clientRequiredChanges &&
-                ej.internalBinaryWrite(e.clientRequiredChanges, t.tag(5, O.O0.LengthDelimited).fork(), n).join());
+                eW.internalBinaryWrite(e.clientRequiredChanges, t.tag(5, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eM = new eP();
-class eU extends y.G {
+let eU = new eM();
+class ew extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.PlatformVersion", [
-            { no: 1, name: "ranges", kind: "message", repeat: 1, T: () => ex },
+            { no: 1, name: "ranges", kind: "message", repeat: 1, T: () => ek },
             { no: 2, name: "work_around_pyoto_bug", kind: "scalar", T: 8 },
         ]);
     }
     create(e) {
         let t = { ranges: [], workAroundPyotoBug: !1 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1638,7 +1639,7 @@ class eU extends y.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.ranges.push(ex.internalBinaryRead(e, e.uint32(), n));
+                    r.ranges.push(ek.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 2:
                     r.workAroundPyotoBug = e.bool();
@@ -1648,32 +1649,32 @@ class eU extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         for (let i = 0; i < e.ranges.length; i++)
-            ex.internalBinaryWrite(e.ranges[i], t.tag(1, O.O0.LengthDelimited).fork(), n).join();
-        !1 !== e.workAroundPyotoBug && t.tag(2, O.O0.Varint).bool(e.workAroundPyotoBug);
+            ek.internalBinaryWrite(e.ranges[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
+        !1 !== e.workAroundPyotoBug && t.tag(2, R.O0.Varint).bool(e.workAroundPyotoBug);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ew = new eU();
-class eG extends y.G {
+let eG = new ew();
+class ex extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.PlatformVersionRange", [
-            { no: 1, name: "lower_bound", kind: "message", T: () => eF },
-            { no: 2, name: "upper_bound", kind: "message", T: () => eF },
+            { no: 1, name: "lower_bound", kind: "message", T: () => eB },
+            { no: 2, name: "upper_bound", kind: "message", T: () => eB },
         ]);
     }
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1684,41 +1685,41 @@ class eG extends y.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.lowerBound = eF.internalBinaryRead(e, e.uint32(), n, r.lowerBound);
+                    r.lowerBound = eB.internalBinaryRead(e, e.uint32(), n, r.lowerBound);
                     break;
                 case 2:
-                    r.upperBound = eF.internalBinaryRead(e, e.uint32(), n, r.upperBound);
+                    r.upperBound = eB.internalBinaryRead(e, e.uint32(), n, r.upperBound);
                     break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.lowerBound && eF.internalBinaryWrite(e.lowerBound, t.tag(1, O.O0.LengthDelimited).fork(), n).join(),
-            e.upperBound && eF.internalBinaryWrite(e.upperBound, t.tag(2, O.O0.LengthDelimited).fork(), n).join());
+        (e.lowerBound && eB.internalBinaryWrite(e.lowerBound, t.tag(1, R.O0.LengthDelimited).fork(), n).join(),
+            e.upperBound && eB.internalBinaryWrite(e.upperBound, t.tag(2, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ex = new eG();
-class ek extends y.G {
+let ek = new ex();
+class eF extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.PlatformVersionRangeBound", [
-            { no: 1, name: "version", kind: "message", T: () => eV },
+            { no: 1, name: "version", kind: "message", T: () => eH },
             { no: 2, name: "inclusive", kind: "scalar", T: 8 },
         ]);
     }
     create(e) {
         let t = { inclusive: !1 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1729,7 +1730,7 @@ class ek extends y.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.version = eV.internalBinaryRead(e, e.uint32(), n, r.version);
+                    r.version = eH.internalBinaryRead(e, e.uint32(), n, r.version);
                     break;
                 case 2:
                     r.inclusive = e.bool();
@@ -1739,32 +1740,32 @@ class ek extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.version && eV.internalBinaryWrite(e.version, t.tag(1, O.O0.LengthDelimited).fork(), n).join(),
-            !1 !== e.inclusive && t.tag(2, O.O0.Varint).bool(e.inclusive));
+        (e.version && eH.internalBinaryWrite(e.version, t.tag(1, R.O0.LengthDelimited).fork(), n).join(),
+            !1 !== e.inclusive && t.tag(2, R.O0.Varint).bool(e.inclusive));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eF = new ek();
-class eB extends y.G {
+let eB = new eF();
+class eV extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.PlatformVersionSpecifier", [
             { no: 1, name: "major", kind: "scalar", T: 13 },
-            { no: 2, name: "minor", kind: "message", T: () => M.ZQ },
-            { no: 3, name: "build", kind: "message", T: () => M.ol },
+            { no: 2, name: "minor", kind: "message", T: () => U.ZQ },
+            { no: 3, name: "build", kind: "message", T: () => U.ol },
         ]);
     }
     create(e) {
         let t = { major: 0 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1778,31 +1779,31 @@ class eB extends y.G {
                     r.major = e.uint32();
                     break;
                 case 2:
-                    r.minor = M.ZQ.internalBinaryRead(e, e.uint32(), n, r.minor);
+                    r.minor = U.ZQ.internalBinaryRead(e, e.uint32(), n, r.minor);
                     break;
                 case 3:
-                    r.build = M.ol.internalBinaryRead(e, e.uint32(), n, r.build);
+                    r.build = U.ol.internalBinaryRead(e, e.uint32(), n, r.build);
                     break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (0 !== e.major && t.tag(1, O.O0.Varint).uint32(e.major),
-            e.minor && M.ZQ.internalBinaryWrite(e.minor, t.tag(2, O.O0.LengthDelimited).fork(), n).join(),
-            e.build && M.ol.internalBinaryWrite(e.build, t.tag(3, O.O0.LengthDelimited).fork(), n).join());
+        (0 !== e.major && t.tag(1, R.O0.Varint).uint32(e.major),
+            e.minor && U.ZQ.internalBinaryWrite(e.minor, t.tag(2, R.O0.LengthDelimited).fork(), n).join(),
+            e.build && U.ol.internalBinaryWrite(e.build, t.tag(3, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eV = new eB();
-class eH extends y.G {
+let eH = new eV();
+class ej extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.ClientRequiredChanges", [
             { no: 1, name: "commit_hashes", kind: "scalar", repeat: 2, T: 9 },
@@ -1812,8 +1813,8 @@ class eH extends y.G {
     create(e) {
         let t = { commitHashes: [], prNumbers: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1827,7 +1828,7 @@ class eH extends y.G {
                     r.commitHashes.push(e.string());
                     break;
                 case 2:
-                    if (i === O.O0.LengthDelimited)
+                    if (i === R.O0.LengthDelimited)
                         for (let t = e.int32() + e.pos; e.pos < t;) r.prNumbers.push(e.int32());
                     else r.prNumbers.push(e.int32());
                     break;
@@ -1836,24 +1837,24 @@ class eH extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        for (let n = 0; n < e.commitHashes.length; n++) t.tag(1, O.O0.LengthDelimited).string(e.commitHashes[n]);
+        for (let n = 0; n < e.commitHashes.length; n++) t.tag(1, R.O0.LengthDelimited).string(e.commitHashes[n]);
         if (e.prNumbers.length) {
-            t.tag(2, O.O0.LengthDelimited).fork();
+            t.tag(2, R.O0.LengthDelimited).fork();
             for (let n = 0; n < e.prNumbers.length; n++) t.int32(e.prNumbers[n]);
             t.join();
         }
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ej = new eH();
-class eW extends y.G {
+let eW = new ej();
+class eY extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserIsBot",
@@ -1864,8 +1865,8 @@ class eW extends y.G {
     create(e) {
         let t = { isBot: !1 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1880,25 +1881,25 @@ class eW extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        !1 !== e.isBot && t.tag(1, O.O0.Varint).bool(e.isBot);
+        !1 !== e.isBot && t.tag(1, R.O0.Varint).bool(e.isBot);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eY = new eW();
-class eK extends y.G {
+let eK = new eY();
+class e$ extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserAgeRange",
             [
-                { no: 1, name: "min_age_years", kind: "message", T: () => M.ZQ },
-                { no: 2, name: "max_age_years", kind: "message", T: () => M.ZQ },
+                { no: 1, name: "min_age_years", kind: "message", T: () => U.ZQ },
+                { no: 2, name: "max_age_years", kind: "message", T: () => U.ZQ },
             ],
             { "discord_protos.discord_experimentation.v1.filter_category": "FILTER_CATEGORY_USER" },
         );
@@ -1906,8 +1907,8 @@ class eK extends y.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1918,30 +1919,30 @@ class eK extends y.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.minAgeYears = M.ZQ.internalBinaryRead(e, e.uint32(), n, r.minAgeYears);
+                    r.minAgeYears = U.ZQ.internalBinaryRead(e, e.uint32(), n, r.minAgeYears);
                     break;
                 case 2:
-                    r.maxAgeYears = M.ZQ.internalBinaryRead(e, e.uint32(), n, r.maxAgeYears);
+                    r.maxAgeYears = U.ZQ.internalBinaryRead(e, e.uint32(), n, r.maxAgeYears);
                     break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.minAgeYears && M.ZQ.internalBinaryWrite(e.minAgeYears, t.tag(1, O.O0.LengthDelimited).fork(), n).join(),
-            e.maxAgeYears && M.ZQ.internalBinaryWrite(e.maxAgeYears, t.tag(2, O.O0.LengthDelimited).fork(), n).join());
+        (e.minAgeYears && U.ZQ.internalBinaryWrite(e.minAgeYears, t.tag(1, R.O0.LengthDelimited).fork(), n).join(),
+            e.maxAgeYears && U.ZQ.internalBinaryWrite(e.maxAgeYears, t.tag(2, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e$ = new eK();
-class ez extends y.G {
+let ez = new e$();
+class eX extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Fixed64Value", [
             { no: 1, name: "value", kind: "scalar", T: 6 },
@@ -1950,8 +1951,8 @@ class ez extends y.G {
     create(e) {
         let t = { value: "0" };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -1966,25 +1967,25 @@ class ez extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        "0" !== e.value && t.tag(1, O.O0.Bit64).fixed64(e.value);
+        "0" !== e.value && t.tag(1, R.O0.Bit64).fixed64(e.value);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eX = new ez();
-class eq extends y.G {
+let eq = new eX();
+class eQ extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserIDRange",
             [
-                { no: 1, name: "min_id", kind: "message", T: () => eX },
-                { no: 2, name: "max_id", kind: "message", T: () => eX },
+                { no: 1, name: "min_id", kind: "message", T: () => eq },
+                { no: 2, name: "max_id", kind: "message", T: () => eq },
             ],
             { "discord_protos.discord_experimentation.v1.filter_category": "FILTER_CATEGORY_USER" },
         );
@@ -1992,8 +1993,8 @@ class eq extends y.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -2004,30 +2005,30 @@ class eq extends y.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.minId = eX.internalBinaryRead(e, e.uint32(), n, r.minId);
+                    r.minId = eq.internalBinaryRead(e, e.uint32(), n, r.minId);
                     break;
                 case 2:
-                    r.maxId = eX.internalBinaryRead(e, e.uint32(), n, r.maxId);
+                    r.maxId = eq.internalBinaryRead(e, e.uint32(), n, r.maxId);
                     break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.minId && eX.internalBinaryWrite(e.minId, t.tag(1, O.O0.LengthDelimited).fork(), n).join(),
-            e.maxId && eX.internalBinaryWrite(e.maxId, t.tag(2, O.O0.LengthDelimited).fork(), n).join());
+        (e.minId && eq.internalBinaryWrite(e.minId, t.tag(1, R.O0.LengthDelimited).fork(), n).join(),
+            e.maxId && eq.internalBinaryWrite(e.maxId, t.tag(2, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eQ = new eq();
-class eJ extends y.G {
+let eJ = new eQ();
+class eZ extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserHasFlag",
@@ -2038,8 +2039,8 @@ class eJ extends y.G {
     create(e) {
         let t = { mask: "0" };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -2054,19 +2055,19 @@ class eJ extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        "0" !== e.mask && t.tag(1, O.O0.Bit64).fixed64(e.mask);
+        "0" !== e.mask && t.tag(1, R.O0.Bit64).fixed64(e.mask);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eZ = new eJ();
-class e0 extends y.G {
+let e0 = new eZ();
+class e1 extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UnitIdInRangeByHash",
@@ -2081,8 +2082,8 @@ class e0 extends y.G {
     create(e) {
         let t = { hashKey: "", stopRingPosition: 0, startRingPosition: 0 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -2106,21 +2107,21 @@ class e0 extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        ("" !== e.hashKey && t.tag(1, O.O0.LengthDelimited).string(e.hashKey),
-            0 !== e.stopRingPosition && t.tag(2, O.O0.Varint).uint32(e.stopRingPosition),
-            0 !== e.startRingPosition && t.tag(3, O.O0.Varint).uint32(e.startRingPosition));
+        ("" !== e.hashKey && t.tag(1, R.O0.LengthDelimited).string(e.hashKey),
+            0 !== e.stopRingPosition && t.tag(2, R.O0.Varint).uint32(e.stopRingPosition),
+            0 !== e.startRingPosition && t.tag(3, R.O0.Varint).uint32(e.startRingPosition));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e1 = new e0();
-class e2 extends y.G {
+let e2 = new e1();
+class e3 extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.ClientReleaseChannel",
@@ -2131,8 +2132,8 @@ class e2 extends y.G {
     create(e) {
         let t = { releaseChannels: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -2147,19 +2148,19 @@ class e2 extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        for (let n = 0; n < e.releaseChannels.length; n++) t.tag(1, O.O0.LengthDelimited).string(e.releaseChannels[n]);
+        for (let n = 0; n < e.releaseChannels.length; n++) t.tag(1, R.O0.LengthDelimited).string(e.releaseChannels[n]);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e3 = new e2();
-class e6 extends y.G {
+let e6 = new e3();
+class e5 extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.ClientDesignId",
@@ -2170,8 +2171,8 @@ class e6 extends y.G {
     create(e) {
         let t = { designIds: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -2181,30 +2182,30 @@ class e6 extends y.G {
         for (; e.pos < a;) {
             let [t, i] = e.tag();
             if (1 === t)
-                if (i === O.O0.LengthDelimited) for (let t = e.int32() + e.pos; e.pos < t;) r.designIds.push(e.int32());
+                if (i === R.O0.LengthDelimited) for (let t = e.int32() + e.pos; e.pos < t;) r.designIds.push(e.int32());
                 else r.designIds.push(e.int32());
             else {
                 let a = n.readUnknownField;
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         if (e.designIds.length) {
-            t.tag(1, O.O0.LengthDelimited).fork();
+            t.tag(1, R.O0.LengthDelimited).fork();
             for (let n = 0; n < e.designIds.length; n++) t.int32(e.designIds[n]);
             t.join();
         }
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e5 = new e6();
-class e4 extends y.G {
+let e4 = new e5();
+class e7 extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Always", [{ no: 1, name: "value", kind: "scalar", T: 8 }], {
             "discord_protos.discord_experimentation.v1.filter_category": "FILTER_CATEGORY_UTILITY",
@@ -2213,8 +2214,8 @@ class e4 extends y.G {
     create(e) {
         let t = { value: !1 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -2229,19 +2230,19 @@ class e4 extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        !1 !== e.value && t.tag(1, O.O0.Varint).bool(e.value);
+        !1 !== e.value && t.tag(1, R.O0.Varint).bool(e.value);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e7 = new e4();
-class e8 extends y.G {
+let e8 = new e7();
+class e9 extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UnitIdInExperiment",
@@ -2258,8 +2259,8 @@ class e8 extends y.G {
     create(e) {
         let t = { experimentId: "0", variationIds: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -2273,7 +2274,7 @@ class e8 extends y.G {
                     r.experimentId = e.fixed64().toString();
                     break;
                 case 2:
-                    if (i === O.O0.LengthDelimited)
+                    if (i === R.O0.LengthDelimited)
                         for (let t = e.int32() + e.pos; e.pos < t;) r.variationIds.push(e.int32());
                     else r.variationIds.push(e.int32());
                     break;
@@ -2282,23 +2283,23 @@ class e8 extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        if (("0" !== e.experimentId && t.tag(1, O.O0.Bit64).fixed64(e.experimentId), e.variationIds.length)) {
-            t.tag(2, O.O0.LengthDelimited).fork();
+        if (("0" !== e.experimentId && t.tag(1, R.O0.Bit64).fixed64(e.experimentId), e.variationIds.length)) {
+            t.tag(2, R.O0.LengthDelimited).fork();
             for (let n = 0; n < e.variationIds.length; n++) t.int32(e.variationIds[n]);
             t.join();
         }
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e9 = new e8();
-class te extends y.G {
+let te = new e9();
+class tt extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserPremiumType",
@@ -2309,8 +2310,8 @@ class te extends y.G {
     create(e) {
         let t = { premiumTypes: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -2320,7 +2321,7 @@ class te extends y.G {
         for (; e.pos < a;) {
             let [t, i] = e.tag();
             if (1 === t)
-                if (i === O.O0.LengthDelimited)
+                if (i === R.O0.LengthDelimited)
                     for (let t = e.int32() + e.pos; e.pos < t;) r.premiumTypes.push(e.int32());
                 else r.premiumTypes.push(e.int32());
             else {
@@ -2328,23 +2329,23 @@ class te extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         if (e.premiumTypes.length) {
-            t.tag(1, O.O0.LengthDelimited).fork();
+            t.tag(1, R.O0.LengthDelimited).fork();
             for (let n = 0; n < e.premiumTypes.length; n++) t.int32(e.premiumTypes[n]);
             t.join();
         }
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tt = new te();
-class tn extends y.G {
+let tn = new tt();
+class ti extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UnitIdMatchesFilterSnapshot",
@@ -2358,8 +2359,8 @@ class tn extends y.G {
     create(e) {
         let t = { filterSnapshotName: "", targetFilterValues: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -2373,7 +2374,7 @@ class tn extends y.G {
                     r.filterSnapshotName = e.string();
                     break;
                 case 2:
-                    if (i === O.O0.LengthDelimited)
+                    if (i === R.O0.LengthDelimited)
                         for (let t = e.int32() + e.pos; e.pos < t;) r.targetFilterValues.push(e.fixed64().toString());
                     else r.targetFilterValues.push(e.fixed64().toString());
                     break;
@@ -2382,26 +2383,26 @@ class tn extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         if (
-            ("" !== e.filterSnapshotName && t.tag(1, O.O0.LengthDelimited).string(e.filterSnapshotName),
+            ("" !== e.filterSnapshotName && t.tag(1, R.O0.LengthDelimited).string(e.filterSnapshotName),
             e.targetFilterValues.length)
         ) {
-            t.tag(2, O.O0.LengthDelimited).fork();
+            t.tag(2, R.O0.LengthDelimited).fork();
             for (let n = 0; n < e.targetFilterValues.length; n++) t.fixed64(e.targetFilterValues[n]);
             t.join();
         }
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ti = new tn();
-class tr extends y.G {
+let tr = new ti();
+class ta extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.GuildIds",
@@ -2415,8 +2416,8 @@ class tr extends y.G {
     create(e) {
         let t = { guildIds: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -2426,7 +2427,7 @@ class tr extends y.G {
         for (; e.pos < a;) {
             let [t, i] = e.tag();
             if (1 === t)
-                if (i === O.O0.LengthDelimited)
+                if (i === R.O0.LengthDelimited)
                     for (let t = e.int32() + e.pos; e.pos < t;) r.guildIds.push(e.fixed64().toString());
                 else r.guildIds.push(e.fixed64().toString());
             else {
@@ -2434,29 +2435,29 @@ class tr extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         if (e.guildIds.length) {
-            t.tag(1, O.O0.LengthDelimited).fork();
+            t.tag(1, R.O0.LengthDelimited).fork();
             for (let n = 0; n < e.guildIds.length; n++) t.fixed64(e.guildIds[n]);
             t.join();
         }
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ta = new tr();
-class ts extends y.G {
+let ts = new ta();
+class tl extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.GuildMemberCountRange",
             [
-                { no: 1, name: "min_count", kind: "message", T: () => M.ZQ },
-                { no: 2, name: "max_count", kind: "message", T: () => M.ZQ },
+                { no: 1, name: "min_count", kind: "message", T: () => U.ZQ },
+                { no: 2, name: "max_count", kind: "message", T: () => U.ZQ },
             ],
             {
                 "discord_protos.discord_experimentation.v1.filter_category": "FILTER_CATEGORY_GUILD",
@@ -2467,8 +2468,8 @@ class ts extends y.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -2479,36 +2480,36 @@ class ts extends y.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.minCount = M.ZQ.internalBinaryRead(e, e.uint32(), n, r.minCount);
+                    r.minCount = U.ZQ.internalBinaryRead(e, e.uint32(), n, r.minCount);
                     break;
                 case 2:
-                    r.maxCount = M.ZQ.internalBinaryRead(e, e.uint32(), n, r.maxCount);
+                    r.maxCount = U.ZQ.internalBinaryRead(e, e.uint32(), n, r.maxCount);
                     break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.minCount && M.ZQ.internalBinaryWrite(e.minCount, t.tag(1, O.O0.LengthDelimited).fork(), n).join(),
-            e.maxCount && M.ZQ.internalBinaryWrite(e.maxCount, t.tag(2, O.O0.LengthDelimited).fork(), n).join());
+        (e.minCount && U.ZQ.internalBinaryWrite(e.minCount, t.tag(1, R.O0.LengthDelimited).fork(), n).join(),
+            e.maxCount && U.ZQ.internalBinaryWrite(e.maxCount, t.tag(2, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tl = new ts();
-class to extends y.G {
+let to = new tl();
+class td extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.GuildIdRange",
             [
-                { no: 1, name: "min_id", kind: "message", T: () => eX },
-                { no: 2, name: "max_id", kind: "message", T: () => eX },
+                { no: 1, name: "min_id", kind: "message", T: () => eq },
+                { no: 2, name: "max_id", kind: "message", T: () => eq },
             ],
             {
                 "discord_protos.discord_experimentation.v1.filter_category": "FILTER_CATEGORY_GUILD",
@@ -2519,8 +2520,8 @@ class to extends y.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -2531,30 +2532,30 @@ class to extends y.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.minId = eX.internalBinaryRead(e, e.uint32(), n, r.minId);
+                    r.minId = eq.internalBinaryRead(e, e.uint32(), n, r.minId);
                     break;
                 case 2:
-                    r.maxId = eX.internalBinaryRead(e, e.uint32(), n, r.maxId);
+                    r.maxId = eq.internalBinaryRead(e, e.uint32(), n, r.maxId);
                     break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.minId && eX.internalBinaryWrite(e.minId, t.tag(1, O.O0.LengthDelimited).fork(), n).join(),
-            e.maxId && eX.internalBinaryWrite(e.maxId, t.tag(2, O.O0.LengthDelimited).fork(), n).join());
+        (e.minId && eq.internalBinaryWrite(e.minId, t.tag(1, R.O0.LengthDelimited).fork(), n).join(),
+            e.maxId && eq.internalBinaryWrite(e.maxId, t.tag(2, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let td = new to();
-class tc extends y.G {
+let tc = new td();
+class tu extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.GuildHasFeature",
@@ -2568,8 +2569,8 @@ class tc extends y.G {
     create(e) {
         let t = { features: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -2584,19 +2585,19 @@ class tc extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        for (let n = 0; n < e.features.length; n++) t.tag(1, O.O0.LengthDelimited).string(e.features[n]);
+        for (let n = 0; n < e.features.length; n++) t.tag(1, R.O0.LengthDelimited).string(e.features[n]);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tu = new tc();
-class t_ extends y.G {
+let t_ = new tu();
+class tE extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.InstallationIds",
@@ -2607,8 +2608,8 @@ class t_ extends y.G {
     create(e) {
         let t = { installationIds: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -2618,7 +2619,7 @@ class t_ extends y.G {
         for (; e.pos < a;) {
             let [t, i] = e.tag();
             if (1 === t)
-                if (i === O.O0.LengthDelimited)
+                if (i === R.O0.LengthDelimited)
                     for (let t = e.int32() + e.pos; e.pos < t;) r.installationIds.push(e.fixed64().toString());
                 else r.installationIds.push(e.fixed64().toString());
             else {
@@ -2626,43 +2627,43 @@ class t_ extends y.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         if (e.installationIds.length) {
-            t.tag(1, O.O0.LengthDelimited).fork();
+            t.tag(1, R.O0.LengthDelimited).fork();
             for (let n = 0; n < e.installationIds.length; n++) t.fixed64(e.installationIds[n]);
             t.join();
         }
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tE = new t_();
-var tA = n(335871),
-    tf =
+let tA = new tE();
+var tf = n(335871),
+    th =
         (((a = {})[(a.EXCLUSIVE = 0)] = "EXCLUSIVE"),
         (a[(a.SYNCED = 1)] = "SYNCED"),
         (a[(a.PRE_ALLOCATED = 2)] = "PRE_ALLOCATED"),
         a),
-    th =
+    tI =
         (((s = {})[(s.CHANGE_SOURCE_UNSPECIFIED = 0)] = "CHANGE_SOURCE_UNSPECIFIED"),
         (s[(s.MANUAL = 1)] = "MANUAL"),
         (s[(s.CAP_PROPOSED = 2)] = "CAP_PROPOSED"),
         (s[(s.CAP_PROPOSED_WITH_MODIFICATIONS = 3)] = "CAP_PROPOSED_WITH_MODIFICATIONS"),
         (s[(s.CAP_AUTOMATED = 4)] = "CAP_AUTOMATED"),
         s),
-    tI =
+    tp =
         (((l = {})[(l.UNSPECIFIED = 0)] = "UNSPECIFIED"),
         (l[(l.USER = 1)] = "USER"),
         (l[(l.INSTALLATION = 2)] = "INSTALLATION"),
         (l[(l.GUILD = 3)] = "GUILD"),
         (l[(l.CUSTOM = 4)] = "CUSTOM"),
         l),
-    tp =
+    tm =
         (((o = {})[(o.SURFACE_UNSPECIFIED = 0)] = "SURFACE_UNSPECIFIED"),
         (o[(o.API = 1)] = "API"),
         (o[(o.APP = 2)] = "APP"),
@@ -2676,131 +2677,132 @@ var tA = n(335871),
         (o[(o.APP_LAUNCH = 10)] = "APP_LAUNCH"),
         (o[(o.CAP = 11)] = "CAP"),
         o),
-    tm = (((d = {})[(d.ENABLED = 0)] = "ENABLED"), (d[(d.DISABLED = 1)] = "DISABLED"), d),
-    tg =
+    tg = (((d = {})[(d.ENABLED = 0)] = "ENABLED"), (d[(d.DISABLED = 1)] = "DISABLED"), d),
+    tT =
         (((c = {})[(c.FULL = 0)] = "FULL"),
         (c[(c.FORCE_CONTROL = 3)] = "FORCE_CONTROL"),
         (c[(c.OVERRIDES_ONLY = 4)] = "OVERRIDES_ONLY"),
         (c[(c.OFF = 5)] = "OFF"),
         c),
-    tT =
+    tS =
         (((u = {})[(u.DEFAULT = 0)] = "DEFAULT"),
         (u[(u.HOLDOUT = 1)] = "HOLDOUT"),
         (u[(u.NUMBERLINE = 2)] = "NUMBERLINE"),
         u),
-    tS =
+    tN =
         (((_ = {})[(_.CUSTOM_UNIT_PREFIX_UNSPECIFIED = 0)] = "CUSTOM_UNIT_PREFIX_UNSPECIFIED"),
         (_[(_.SEO_URL_SLUG = 1)] = "SEO_URL_SLUG"),
         (_[(_.CAP_CONVERSATION = 2)] = "CAP_CONVERSATION"),
         _),
-    tN =
+    tC =
         (((E = {})[(E.EXPOSURE_POINT_ID_UNSPECIFIED = 0)] = "EXPOSURE_POINT_ID_UNSPECIFIED"),
         (E[(E.SEO_INSTALLATION_PAGE_LOAD = 1)] = "SEO_INSTALLATION_PAGE_LOAD"),
         (E[(E.MARKETING_INSTALLATION_PAGE_LOAD = 2)] = "MARKETING_INSTALLATION_PAGE_LOAD"),
         (E[(E.INVITE_GUILD_RESOLVE = 3)] = "INVITE_GUILD_RESOLVE"),
         (E[(E.ADS_BUDGET_AB_DECISION = 4)] = "ADS_BUDGET_AB_DECISION"),
         E),
-    tC =
+    tO =
         (((A = {})[(A.DEFAULT = 0)] = "DEFAULT"),
         (A[(A.OFF = 1)] = "OFF"),
         (A[(A.OVERRIDES_ONLY = 2)] = "OVERRIDES_ONLY"),
         A),
-    tO =
+    tR =
         (((f = {})[(f.STICKY = 0)] = "STICKY"),
         (f[(f.RANDOM_PER_CHECK = 1)] = "RANDOM_PER_CHECK"),
         (f[(f.LEGACY_HASH = 2)] = "LEGACY_HASH"),
         f),
-    tR =
+    tL =
         (((h = {})[(h.LEVEL_UNSPECIFIED = 0)] = "LEVEL_UNSPECIFIED"),
         (h[(h.ORGANIZATION = 1)] = "ORGANIZATION"),
         (h[(h.SQUAD = 2)] = "SQUAD"),
         h),
-    tL =
+    ty =
         (((I = {})[(I.FISCAL_PERIOD_UNSPECIFIED = 0)] = "FISCAL_PERIOD_UNSPECIFIED"),
         (I[(I.H1 = 1)] = "H1"),
         (I[(I.H2 = 2)] = "H2"),
         I),
-    ty =
-        (((p = {})[(p.UNSPECIFIED = 0)] = "UNSPECIFIED"),
-        (p[(p.CONTROL = 1)] = "CONTROL"),
-        (p[(p.TREATMENT = 2)] = "TREATMENT"),
-        (p[(p.OVERRIDE = 3)] = "OVERRIDE"),
-        p),
-    tD =
-        (((m = {})[(m.UNSPECIFIED = 0)] = "UNSPECIFIED"),
-        (m[(m.FULL = 1)] = "FULL"),
-        (m[(m.FORCE_CONTROL = 2)] = "FORCE_CONTROL"),
-        (m[(m.OFF = 3)] = "OFF"),
-        m),
+    tD = (((p = {})[(p.OFF = 0)] = "OFF"), (p[(p.MONTHLY = 1)] = "MONTHLY"), p),
     tb =
-        (((g = {})[(g.UNSPECIFIED = 0)] = "UNSPECIFIED"),
-        (g[(g.ENABLED = 1)] = "ENABLED"),
-        (g[(g.DISABLED = 2)] = "DISABLED"),
-        g),
+        (((m = {})[(m.UNSPECIFIED = 0)] = "UNSPECIFIED"),
+        (m[(m.CONTROL = 1)] = "CONTROL"),
+        (m[(m.TREATMENT = 2)] = "TREATMENT"),
+        (m[(m.OVERRIDE = 3)] = "OVERRIDE"),
+        m),
     tv =
-        (((T = {})[(T.UNSPECIFIED = 0)] = "UNSPECIFIED"),
-        (T[(T.ACTIVE = 1)] = "ACTIVE"),
-        (T[(T.UNUSED = 2)] = "UNUSED"),
-        (T[(T.BURNED = 3)] = "BURNED"),
-        (T[(T.PRESERVED = 4)] = "PRESERVED"),
-        T),
+        (((g = {})[(g.UNSPECIFIED = 0)] = "UNSPECIFIED"),
+        (g[(g.FULL = 1)] = "FULL"),
+        (g[(g.FORCE_CONTROL = 2)] = "FORCE_CONTROL"),
+        (g[(g.OFF = 3)] = "OFF"),
+        g),
     tP =
-        (((S = {})[(S.UNSPECIFIED = 0)] = "UNSPECIFIED"),
-        (S[(S.DRAFT = 1)] = "DRAFT"),
-        (S[(S.ACTIVE = 2)] = "ACTIVE"),
-        (S[(S.PAUSED_MANUAL = 3)] = "PAUSED_MANUAL"),
-        (S[(S.PAUSED_HEALTH_CHECK = 4)] = "PAUSED_HEALTH_CHECK"),
-        (S[(S.COMPLETED = 5)] = "COMPLETED"),
-        (S[(S.CANCELED = 6)] = "CANCELED"),
-        S),
+        (((T = {})[(T.UNSPECIFIED = 0)] = "UNSPECIFIED"),
+        (T[(T.ENABLED = 1)] = "ENABLED"),
+        (T[(T.DISABLED = 2)] = "DISABLED"),
+        T),
     tM =
-        (((N = {})[(N.UNSPECIFIED = 0)] = "UNSPECIFIED"),
-        (N[(N.PENDING = 1)] = "PENDING"),
-        (N[(N.IN_PROGRESS = 2)] = "IN_PROGRESS"),
-        (N[(N.AWAITING_MANUAL_APPROVAL = 3)] = "AWAITING_MANUAL_APPROVAL"),
-        (N[(N.COMPLETED = 4)] = "COMPLETED"),
-        (N[(N.AWAITING_FINAL_HEALTH_CHECK = 5)] = "AWAITING_FINAL_HEALTH_CHECK"),
-        N),
+        (((S = {})[(S.UNSPECIFIED = 0)] = "UNSPECIFIED"),
+        (S[(S.ACTIVE = 1)] = "ACTIVE"),
+        (S[(S.UNUSED = 2)] = "UNUSED"),
+        (S[(S.BURNED = 3)] = "BURNED"),
+        (S[(S.PRESERVED = 4)] = "PRESERVED"),
+        S),
     tU =
+        (((N = {})[(N.UNSPECIFIED = 0)] = "UNSPECIFIED"),
+        (N[(N.DRAFT = 1)] = "DRAFT"),
+        (N[(N.ACTIVE = 2)] = "ACTIVE"),
+        (N[(N.PAUSED_MANUAL = 3)] = "PAUSED_MANUAL"),
+        (N[(N.PAUSED_HEALTH_CHECK = 4)] = "PAUSED_HEALTH_CHECK"),
+        (N[(N.COMPLETED = 5)] = "COMPLETED"),
+        (N[(N.CANCELED = 6)] = "CANCELED"),
+        N),
+    tw =
         (((C = {})[(C.UNSPECIFIED = 0)] = "UNSPECIFIED"),
-        (C[(C.DRAFT = 1)] = "DRAFT"),
-        (C[(C.MEASUREMENT = 2)] = "MEASUREMENT"),
-        (C[(C.ROLLING_OUT = 4)] = "ROLLING_OUT"),
-        (C[(C.ARCHIVED = 6)] = "ARCHIVED"),
-        (C[(C.AA_MODE = 7)] = "AA_MODE"),
-        (C[(C.PAUSED = 8)] = "PAUSED"),
-        C);
-class tw extends y.G {
+        (C[(C.PENDING = 1)] = "PENDING"),
+        (C[(C.IN_PROGRESS = 2)] = "IN_PROGRESS"),
+        (C[(C.AWAITING_MANUAL_APPROVAL = 3)] = "AWAITING_MANUAL_APPROVAL"),
+        (C[(C.COMPLETED = 4)] = "COMPLETED"),
+        (C[(C.AWAITING_FINAL_HEALTH_CHECK = 5)] = "AWAITING_FINAL_HEALTH_CHECK"),
+        C),
+    tG =
+        (((O = {})[(O.UNSPECIFIED = 0)] = "UNSPECIFIED"),
+        (O[(O.DRAFT = 1)] = "DRAFT"),
+        (O[(O.MEASUREMENT = 2)] = "MEASUREMENT"),
+        (O[(O.ROLLING_OUT = 4)] = "ROLLING_OUT"),
+        (O[(O.ARCHIVED = 6)] = "ARCHIVED"),
+        (O[(O.AA_MODE = 7)] = "AA_MODE"),
+        (O[(O.PAUSED = 8)] = "PAUSED"),
+        O);
+class tx extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Experiment", [
             { no: 1, name: "id", kind: "scalar", T: 6 },
             { no: 2, name: "name", kind: "scalar", T: 9 },
-            { no: 3, name: "created_at", kind: "message", T: () => tA.D },
+            { no: 3, name: "created_at", kind: "message", T: () => tf.D },
             { no: 4, name: "creator_id", kind: "scalar", T: 6 },
             { no: 5, name: "version", kind: "scalar", T: 5 },
-            { no: 6, name: "edited_at", kind: "message", T: () => tA.D },
+            { no: 6, name: "edited_at", kind: "message", T: () => tf.D },
             { no: 7, name: "editor_id", kind: "scalar", T: 6 },
             { no: 8, name: "title", kind: "scalar", T: 9 },
             { no: 9, name: "description", kind: "scalar", T: 9 },
-            { no: 10, name: "hypothesis", kind: "message", T: () => M.hU },
-            { no: 11, name: "tech_spec_link", kind: "message", T: () => M.hU },
+            { no: 10, name: "hypothesis", kind: "message", T: () => U.hU },
+            { no: 11, name: "tech_spec_link", kind: "message", T: () => U.hU },
             { no: 12, name: "revision", kind: "scalar", T: 5 },
             { no: 13, name: "hash_key", kind: "scalar", T: 9 },
             {
                 no: 14,
                 name: "unit_type",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.Experiment.UnitType", tI],
+                T: () => ["discord_protos.discord_experimentation.v1.Experiment.UnitType", tp],
             },
-            { no: 15, name: "variations", kind: "message", repeat: 1, T: () => tj },
-            { no: 16, name: "rules", kind: "message", repeat: 1, T: () => x },
-            { no: 18, name: "phase", kind: "enum", T: () => ["discord_protos.discord_experimentation.v1.Phase", tU] },
+            { no: 15, name: "variations", kind: "message", repeat: 1, T: () => tY },
+            { no: 16, name: "rules", kind: "message", repeat: 1, T: () => k },
+            { no: 18, name: "phase", kind: "enum", T: () => ["discord_protos.discord_experimentation.v1.Phase", tG] },
             {
                 no: 19,
                 name: "surfaces",
                 kind: "enum",
                 repeat: 1,
-                T: () => ["discord_protos.discord_experimentation.v1.Experiment.Surface", tp],
+                T: () => ["discord_protos.discord_experimentation.v1.Experiment.Surface", tm],
             },
             { no: 20, name: "owning_team_id", kind: "scalar", T: 9 },
             { no: 21, name: "cached_notification_channel_id", kind: "scalar", T: 6 },
@@ -2808,75 +2810,75 @@ class tw extends y.G {
                 no: 22,
                 name: "exposure_tracking",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.Experiment.ExposureTracking", tm],
+                T: () => ["discord_protos.discord_experimentation.v1.Experiment.ExposureTracking", tg],
             },
             {
                 no: 25,
                 name: "assignment_mode",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.Experiment.AssignmentMode", tg],
+                T: () => ["discord_protos.discord_experimentation.v1.Experiment.AssignmentMode", tT],
             },
             { no: 23, name: "enable_edit_raw_json_ui", kind: "scalar", T: 8 },
-            { no: 46, name: "dynamic_config_size_limit_override", kind: "message", T: () => M.as },
-            { no: 53, name: "experiment_size_limit_override", kind: "message", T: () => M.as },
+            { no: 46, name: "dynamic_config_size_limit_override", kind: "message", T: () => U.as },
+            { no: 53, name: "experiment_size_limit_override", kind: "message", T: () => U.as },
             { no: 24, name: "winning_variation_id", kind: "scalar", T: 5 },
             { no: 34, name: "extra_outcome_context", kind: "scalar", T: 9 },
             {
                 no: 26,
                 name: "type",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.Experiment.Type", tT],
+                T: () => ["discord_protos.discord_experimentation.v1.Experiment.Type", tS],
             },
             { no: 27, name: "is_template", kind: "scalar", T: 8 },
             { no: 28, name: "field_numbers_to_copy", kind: "scalar", repeat: 1, T: 5 },
             { no: 29, name: "engine_feature_flags", kind: "scalar", repeat: 2, T: 9 },
-            { no: 30, name: "debug_config", kind: "message", T: () => tX },
-            { no: 31, name: "expected_end_date", kind: "message", T: () => tA.D },
+            { no: 30, name: "debug_config", kind: "message", T: () => tQ },
+            { no: 31, name: "expected_end_date", kind: "message", T: () => tf.D },
             { no: 32, name: "is_automated_change", kind: "scalar", T: 8 },
             { no: 44, name: "suppress_editor_mention", kind: "scalar", T: 8 },
-            { no: 33, name: "archive_at", kind: "message", T: () => tA.D },
-            { no: 35, name: "guild_experiment_version", kind: "message", T: () => M.as },
+            { no: 33, name: "archive_at", kind: "message", T: () => tf.D },
+            { no: 35, name: "guild_experiment_version", kind: "message", T: () => U.as },
             {
                 no: 36,
                 name: "custom_unit_prefix",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.Experiment.CustomUnitPrefix", tS],
+                T: () => ["discord_protos.discord_experimentation.v1.Experiment.CustomUnitPrefix", tN],
             },
             {
                 no: 45,
                 name: "exposure_points",
                 kind: "enum",
                 repeat: 1,
-                T: () => ["discord_protos.discord_experimentation.v1.Experiment.ExposurePointId", tN],
+                T: () => ["discord_protos.discord_experimentation.v1.Experiment.ExposurePointId", tC],
             },
             { no: 47, name: "dynamic_config_model", kind: "scalar", T: 9 },
             { no: 37, name: "growthbook_tags", kind: "scalar", repeat: 2, T: 9 },
             { no: 38, name: "allocate_right_to_left", kind: "scalar", T: 8 },
             { no: 39, name: "is_managed", kind: "scalar", T: 8 },
-            { no: 43, name: "number_line_settings", kind: "message", T: () => tx },
+            { no: 43, name: "number_line_settings", kind: "message", T: () => tF },
             {
                 no: 42,
                 name: "eligibility_persistence",
                 kind: "enum",
                 T: () => [
                     "discord_protos.discord_experimentation.v1.Experiment.EligibilityPersistence",
-                    tC,
+                    tO,
                     "ELIGIBILITY_PERSISTENCE_",
                 ],
             },
-            { no: 48, name: "lifecycle_plan", kind: "message", T: () => tQ },
+            { no: 48, name: "lifecycle_plan", kind: "message", T: () => tZ },
             { no: 49, name: "is_feature_flag", kind: "scalar", T: 8 },
             {
                 no: 56,
                 name: "feature_flag_assignment",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.Experiment.FeatureFlagAssignment", tO],
+                T: () => ["discord_protos.discord_experimentation.v1.Experiment.FeatureFlagAssignment", tR],
             },
             { no: 50, name: "is_official_holdout", kind: "scalar", T: 8 },
-            { no: 52, name: "holdout_scope", kind: "message", T: () => tV },
+            { no: 52, name: "holdout_scope", kind: "message", T: () => tj },
             { no: 54, name: "opt_out_of_official_holdout", kind: "scalar", T: 8 },
             { no: 55, name: "official_holdout_opt_out_reason", kind: "scalar", T: 9 },
-            { no: 51, name: "change_source", kind: "message", T: () => tF },
+            { no: 51, name: "change_source", kind: "message", T: () => tV },
         ]);
     }
     create(e) {
@@ -2922,8 +2924,8 @@ class tw extends y.G {
             officialHoldoutOptOutReason: "",
         };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -2940,7 +2942,7 @@ class tw extends y.G {
                     r.name = e.string();
                     break;
                 case 3:
-                    r.createdAt = tA.D.internalBinaryRead(e, e.uint32(), n, r.createdAt);
+                    r.createdAt = tf.D.internalBinaryRead(e, e.uint32(), n, r.createdAt);
                     break;
                 case 4:
                     r.creatorId = e.fixed64().toString();
@@ -2949,7 +2951,7 @@ class tw extends y.G {
                     r.version = e.int32();
                     break;
                 case 6:
-                    r.editedAt = tA.D.internalBinaryRead(e, e.uint32(), n, r.editedAt);
+                    r.editedAt = tf.D.internalBinaryRead(e, e.uint32(), n, r.editedAt);
                     break;
                 case 7:
                     r.editorId = e.fixed64().toString();
@@ -2961,10 +2963,10 @@ class tw extends y.G {
                     r.description = e.string();
                     break;
                 case 10:
-                    r.hypothesis = M.hU.internalBinaryRead(e, e.uint32(), n, r.hypothesis);
+                    r.hypothesis = U.hU.internalBinaryRead(e, e.uint32(), n, r.hypothesis);
                     break;
                 case 11:
-                    r.techSpecLink = M.hU.internalBinaryRead(e, e.uint32(), n, r.techSpecLink);
+                    r.techSpecLink = U.hU.internalBinaryRead(e, e.uint32(), n, r.techSpecLink);
                     break;
                 case 12:
                     r.revision = e.int32();
@@ -2976,16 +2978,16 @@ class tw extends y.G {
                     r.unitType = e.int32();
                     break;
                 case 15:
-                    r.variations.push(tj.internalBinaryRead(e, e.uint32(), n));
+                    r.variations.push(tY.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 16:
-                    r.rules.push(x.internalBinaryRead(e, e.uint32(), n));
+                    r.rules.push(k.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 18:
                     r.phase = e.int32();
                     break;
                 case 19:
-                    if (i === O.O0.LengthDelimited)
+                    if (i === R.O0.LengthDelimited)
                         for (let t = e.int32() + e.pos; e.pos < t;) r.surfaces.push(e.int32());
                     else r.surfaces.push(e.int32());
                     break;
@@ -3005,7 +3007,7 @@ class tw extends y.G {
                     r.enableEditRawJsonUi = e.bool();
                     break;
                 case 46:
-                    r.dynamicConfigSizeLimitOverride = M.as.internalBinaryRead(
+                    r.dynamicConfigSizeLimitOverride = U.as.internalBinaryRead(
                         e,
                         e.uint32(),
                         n,
@@ -3013,7 +3015,7 @@ class tw extends y.G {
                     );
                     break;
                 case 53:
-                    r.experimentSizeLimitOverride = M.as.internalBinaryRead(
+                    r.experimentSizeLimitOverride = U.as.internalBinaryRead(
                         e,
                         e.uint32(),
                         n,
@@ -3033,7 +3035,7 @@ class tw extends y.G {
                     r.isTemplate = e.bool();
                     break;
                 case 28:
-                    if (i === O.O0.LengthDelimited)
+                    if (i === R.O0.LengthDelimited)
                         for (let t = e.int32() + e.pos; e.pos < t;) r.fieldNumbersToCopy.push(e.int32());
                     else r.fieldNumbersToCopy.push(e.int32());
                     break;
@@ -3041,10 +3043,10 @@ class tw extends y.G {
                     r.engineFeatureFlags.push(e.string());
                     break;
                 case 30:
-                    r.debugConfig = tX.internalBinaryRead(e, e.uint32(), n, r.debugConfig);
+                    r.debugConfig = tQ.internalBinaryRead(e, e.uint32(), n, r.debugConfig);
                     break;
                 case 31:
-                    r.expectedEndDate = tA.D.internalBinaryRead(e, e.uint32(), n, r.expectedEndDate);
+                    r.expectedEndDate = tf.D.internalBinaryRead(e, e.uint32(), n, r.expectedEndDate);
                     break;
                 case 32:
                     r.isAutomatedChange = e.bool();
@@ -3053,16 +3055,16 @@ class tw extends y.G {
                     r.suppressEditorMention = e.bool();
                     break;
                 case 33:
-                    r.archiveAt = tA.D.internalBinaryRead(e, e.uint32(), n, r.archiveAt);
+                    r.archiveAt = tf.D.internalBinaryRead(e, e.uint32(), n, r.archiveAt);
                     break;
                 case 35:
-                    r.guildExperimentVersion = M.as.internalBinaryRead(e, e.uint32(), n, r.guildExperimentVersion);
+                    r.guildExperimentVersion = U.as.internalBinaryRead(e, e.uint32(), n, r.guildExperimentVersion);
                     break;
                 case 36:
                     r.customUnitPrefix = e.int32();
                     break;
                 case 45:
-                    if (i === O.O0.LengthDelimited)
+                    if (i === R.O0.LengthDelimited)
                         for (let t = e.int32() + e.pos; e.pos < t;) r.exposurePoints.push(e.int32());
                     else r.exposurePoints.push(e.int32());
                     break;
@@ -3079,13 +3081,13 @@ class tw extends y.G {
                     r.isManaged = e.bool();
                     break;
                 case 43:
-                    r.numberLineSettings = tx.internalBinaryRead(e, e.uint32(), n, r.numberLineSettings);
+                    r.numberLineSettings = tF.internalBinaryRead(e, e.uint32(), n, r.numberLineSettings);
                     break;
                 case 42:
                     r.eligibilityPersistence = e.int32();
                     break;
                 case 48:
-                    r.lifecyclePlan = tQ.internalBinaryRead(e, e.uint32(), n, r.lifecyclePlan);
+                    r.lifecyclePlan = tZ.internalBinaryRead(e, e.uint32(), n, r.lifecyclePlan);
                     break;
                 case 49:
                     r.isFeatureFlag = e.bool();
@@ -3097,7 +3099,7 @@ class tw extends y.G {
                     r.isOfficialHoldout = e.bool();
                     break;
                 case 52:
-                    r.holdoutScope = tV.internalBinaryRead(e, e.uint32(), n, r.holdoutScope);
+                    r.holdoutScope = tj.internalBinaryRead(e, e.uint32(), n, r.holdoutScope);
                     break;
                 case 54:
                     r.optOutOfOfficialHoldout = e.bool();
@@ -3106,115 +3108,115 @@ class tw extends y.G {
                     r.officialHoldoutOptOutReason = e.string();
                     break;
                 case 51:
-                    r.changeSource = tF.internalBinaryRead(e, e.uint32(), n, r.changeSource);
+                    r.changeSource = tV.internalBinaryRead(e, e.uint32(), n, r.changeSource);
                     break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        ("0" !== e.id && t.tag(1, O.O0.Bit64).fixed64(e.id),
-            "" !== e.name && t.tag(2, O.O0.LengthDelimited).string(e.name),
-            e.createdAt && tA.D.internalBinaryWrite(e.createdAt, t.tag(3, O.O0.LengthDelimited).fork(), n).join(),
-            "0" !== e.creatorId && t.tag(4, O.O0.Bit64).fixed64(e.creatorId),
-            0 !== e.version && t.tag(5, O.O0.Varint).int32(e.version),
-            e.editedAt && tA.D.internalBinaryWrite(e.editedAt, t.tag(6, O.O0.LengthDelimited).fork(), n).join(),
-            "0" !== e.editorId && t.tag(7, O.O0.Bit64).fixed64(e.editorId),
-            "" !== e.title && t.tag(8, O.O0.LengthDelimited).string(e.title),
-            "" !== e.description && t.tag(9, O.O0.LengthDelimited).string(e.description),
-            e.hypothesis && M.hU.internalBinaryWrite(e.hypothesis, t.tag(10, O.O0.LengthDelimited).fork(), n).join(),
+        ("0" !== e.id && t.tag(1, R.O0.Bit64).fixed64(e.id),
+            "" !== e.name && t.tag(2, R.O0.LengthDelimited).string(e.name),
+            e.createdAt && tf.D.internalBinaryWrite(e.createdAt, t.tag(3, R.O0.LengthDelimited).fork(), n).join(),
+            "0" !== e.creatorId && t.tag(4, R.O0.Bit64).fixed64(e.creatorId),
+            0 !== e.version && t.tag(5, R.O0.Varint).int32(e.version),
+            e.editedAt && tf.D.internalBinaryWrite(e.editedAt, t.tag(6, R.O0.LengthDelimited).fork(), n).join(),
+            "0" !== e.editorId && t.tag(7, R.O0.Bit64).fixed64(e.editorId),
+            "" !== e.title && t.tag(8, R.O0.LengthDelimited).string(e.title),
+            "" !== e.description && t.tag(9, R.O0.LengthDelimited).string(e.description),
+            e.hypothesis && U.hU.internalBinaryWrite(e.hypothesis, t.tag(10, R.O0.LengthDelimited).fork(), n).join(),
             e.techSpecLink &&
-                M.hU.internalBinaryWrite(e.techSpecLink, t.tag(11, O.O0.LengthDelimited).fork(), n).join(),
-            0 !== e.revision && t.tag(12, O.O0.Varint).int32(e.revision),
-            "" !== e.hashKey && t.tag(13, O.O0.LengthDelimited).string(e.hashKey),
-            0 !== e.unitType && t.tag(14, O.O0.Varint).int32(e.unitType));
+                U.hU.internalBinaryWrite(e.techSpecLink, t.tag(11, R.O0.LengthDelimited).fork(), n).join(),
+            0 !== e.revision && t.tag(12, R.O0.Varint).int32(e.revision),
+            "" !== e.hashKey && t.tag(13, R.O0.LengthDelimited).string(e.hashKey),
+            0 !== e.unitType && t.tag(14, R.O0.Varint).int32(e.unitType));
         for (let i = 0; i < e.variations.length; i++)
-            tj.internalBinaryWrite(e.variations[i], t.tag(15, O.O0.LengthDelimited).fork(), n).join();
+            tY.internalBinaryWrite(e.variations[i], t.tag(15, R.O0.LengthDelimited).fork(), n).join();
         for (let i = 0; i < e.rules.length; i++)
-            x.internalBinaryWrite(e.rules[i], t.tag(16, O.O0.LengthDelimited).fork(), n).join();
-        if ((0 !== e.phase && t.tag(18, O.O0.Varint).int32(e.phase), e.surfaces.length)) {
-            t.tag(19, O.O0.LengthDelimited).fork();
+            k.internalBinaryWrite(e.rules[i], t.tag(16, R.O0.LengthDelimited).fork(), n).join();
+        if ((0 !== e.phase && t.tag(18, R.O0.Varint).int32(e.phase), e.surfaces.length)) {
+            t.tag(19, R.O0.LengthDelimited).fork();
             for (let n = 0; n < e.surfaces.length; n++) t.int32(e.surfaces[n]);
             t.join();
         }
         if (
-            ("" !== e.owningTeamId && t.tag(20, O.O0.LengthDelimited).string(e.owningTeamId),
-            "0" !== e.cachedNotificationChannelId && t.tag(21, O.O0.Bit64).fixed64(e.cachedNotificationChannelId),
-            0 !== e.exposureTracking && t.tag(22, O.O0.Varint).int32(e.exposureTracking),
-            0 !== e.assignmentMode && t.tag(25, O.O0.Varint).int32(e.assignmentMode),
-            !1 !== e.enableEditRawJsonUi && t.tag(23, O.O0.Varint).bool(e.enableEditRawJsonUi),
+            ("" !== e.owningTeamId && t.tag(20, R.O0.LengthDelimited).string(e.owningTeamId),
+            "0" !== e.cachedNotificationChannelId && t.tag(21, R.O0.Bit64).fixed64(e.cachedNotificationChannelId),
+            0 !== e.exposureTracking && t.tag(22, R.O0.Varint).int32(e.exposureTracking),
+            0 !== e.assignmentMode && t.tag(25, R.O0.Varint).int32(e.assignmentMode),
+            !1 !== e.enableEditRawJsonUi && t.tag(23, R.O0.Varint).bool(e.enableEditRawJsonUi),
             e.dynamicConfigSizeLimitOverride &&
-                M.as
-                    .internalBinaryWrite(e.dynamicConfigSizeLimitOverride, t.tag(46, O.O0.LengthDelimited).fork(), n)
+                U.as
+                    .internalBinaryWrite(e.dynamicConfigSizeLimitOverride, t.tag(46, R.O0.LengthDelimited).fork(), n)
                     .join(),
             e.experimentSizeLimitOverride &&
-                M.as
-                    .internalBinaryWrite(e.experimentSizeLimitOverride, t.tag(53, O.O0.LengthDelimited).fork(), n)
+                U.as
+                    .internalBinaryWrite(e.experimentSizeLimitOverride, t.tag(53, R.O0.LengthDelimited).fork(), n)
                     .join(),
-            0 !== e.winningVariationId && t.tag(24, O.O0.Varint).int32(e.winningVariationId),
-            "" !== e.extraOutcomeContext && t.tag(34, O.O0.LengthDelimited).string(e.extraOutcomeContext),
-            0 !== e.type && t.tag(26, O.O0.Varint).int32(e.type),
-            !1 !== e.isTemplate && t.tag(27, O.O0.Varint).bool(e.isTemplate),
+            0 !== e.winningVariationId && t.tag(24, R.O0.Varint).int32(e.winningVariationId),
+            "" !== e.extraOutcomeContext && t.tag(34, R.O0.LengthDelimited).string(e.extraOutcomeContext),
+            0 !== e.type && t.tag(26, R.O0.Varint).int32(e.type),
+            !1 !== e.isTemplate && t.tag(27, R.O0.Varint).bool(e.isTemplate),
             e.fieldNumbersToCopy.length)
         ) {
-            t.tag(28, O.O0.LengthDelimited).fork();
+            t.tag(28, R.O0.LengthDelimited).fork();
             for (let n = 0; n < e.fieldNumbersToCopy.length; n++) t.int32(e.fieldNumbersToCopy[n]);
             t.join();
         }
         for (let n = 0; n < e.engineFeatureFlags.length; n++)
-            t.tag(29, O.O0.LengthDelimited).string(e.engineFeatureFlags[n]);
+            t.tag(29, R.O0.LengthDelimited).string(e.engineFeatureFlags[n]);
         if (
-            (e.debugConfig && tX.internalBinaryWrite(e.debugConfig, t.tag(30, O.O0.LengthDelimited).fork(), n).join(),
+            (e.debugConfig && tQ.internalBinaryWrite(e.debugConfig, t.tag(30, R.O0.LengthDelimited).fork(), n).join(),
             e.expectedEndDate &&
-                tA.D.internalBinaryWrite(e.expectedEndDate, t.tag(31, O.O0.LengthDelimited).fork(), n).join(),
-            !1 !== e.isAutomatedChange && t.tag(32, O.O0.Varint).bool(e.isAutomatedChange),
-            !1 !== e.suppressEditorMention && t.tag(44, O.O0.Varint).bool(e.suppressEditorMention),
-            e.archiveAt && tA.D.internalBinaryWrite(e.archiveAt, t.tag(33, O.O0.LengthDelimited).fork(), n).join(),
+                tf.D.internalBinaryWrite(e.expectedEndDate, t.tag(31, R.O0.LengthDelimited).fork(), n).join(),
+            !1 !== e.isAutomatedChange && t.tag(32, R.O0.Varint).bool(e.isAutomatedChange),
+            !1 !== e.suppressEditorMention && t.tag(44, R.O0.Varint).bool(e.suppressEditorMention),
+            e.archiveAt && tf.D.internalBinaryWrite(e.archiveAt, t.tag(33, R.O0.LengthDelimited).fork(), n).join(),
             e.guildExperimentVersion &&
-                M.as.internalBinaryWrite(e.guildExperimentVersion, t.tag(35, O.O0.LengthDelimited).fork(), n).join(),
-            0 !== e.customUnitPrefix && t.tag(36, O.O0.Varint).int32(e.customUnitPrefix),
+                U.as.internalBinaryWrite(e.guildExperimentVersion, t.tag(35, R.O0.LengthDelimited).fork(), n).join(),
+            0 !== e.customUnitPrefix && t.tag(36, R.O0.Varint).int32(e.customUnitPrefix),
             e.exposurePoints.length)
         ) {
-            t.tag(45, O.O0.LengthDelimited).fork();
+            t.tag(45, R.O0.LengthDelimited).fork();
             for (let n = 0; n < e.exposurePoints.length; n++) t.int32(e.exposurePoints[n]);
             t.join();
         }
-        "" !== e.dynamicConfigModel && t.tag(47, O.O0.LengthDelimited).string(e.dynamicConfigModel);
-        for (let n = 0; n < e.growthbookTags.length; n++) t.tag(37, O.O0.LengthDelimited).string(e.growthbookTags[n]);
-        (!1 !== e.allocateRightToLeft && t.tag(38, O.O0.Varint).bool(e.allocateRightToLeft),
-            !1 !== e.isManaged && t.tag(39, O.O0.Varint).bool(e.isManaged),
+        "" !== e.dynamicConfigModel && t.tag(47, R.O0.LengthDelimited).string(e.dynamicConfigModel);
+        for (let n = 0; n < e.growthbookTags.length; n++) t.tag(37, R.O0.LengthDelimited).string(e.growthbookTags[n]);
+        (!1 !== e.allocateRightToLeft && t.tag(38, R.O0.Varint).bool(e.allocateRightToLeft),
+            !1 !== e.isManaged && t.tag(39, R.O0.Varint).bool(e.isManaged),
             e.numberLineSettings &&
-                tx.internalBinaryWrite(e.numberLineSettings, t.tag(43, O.O0.LengthDelimited).fork(), n).join(),
-            0 !== e.eligibilityPersistence && t.tag(42, O.O0.Varint).int32(e.eligibilityPersistence),
+                tF.internalBinaryWrite(e.numberLineSettings, t.tag(43, R.O0.LengthDelimited).fork(), n).join(),
+            0 !== e.eligibilityPersistence && t.tag(42, R.O0.Varint).int32(e.eligibilityPersistence),
             e.lifecyclePlan &&
-                tQ.internalBinaryWrite(e.lifecyclePlan, t.tag(48, O.O0.LengthDelimited).fork(), n).join(),
-            !1 !== e.isFeatureFlag && t.tag(49, O.O0.Varint).bool(e.isFeatureFlag),
-            0 !== e.featureFlagAssignment && t.tag(56, O.O0.Varint).int32(e.featureFlagAssignment),
-            !1 !== e.isOfficialHoldout && t.tag(50, O.O0.Varint).bool(e.isOfficialHoldout),
-            e.holdoutScope && tV.internalBinaryWrite(e.holdoutScope, t.tag(52, O.O0.LengthDelimited).fork(), n).join(),
-            !1 !== e.optOutOfOfficialHoldout && t.tag(54, O.O0.Varint).bool(e.optOutOfOfficialHoldout),
+                tZ.internalBinaryWrite(e.lifecyclePlan, t.tag(48, R.O0.LengthDelimited).fork(), n).join(),
+            !1 !== e.isFeatureFlag && t.tag(49, R.O0.Varint).bool(e.isFeatureFlag),
+            0 !== e.featureFlagAssignment && t.tag(56, R.O0.Varint).int32(e.featureFlagAssignment),
+            !1 !== e.isOfficialHoldout && t.tag(50, R.O0.Varint).bool(e.isOfficialHoldout),
+            e.holdoutScope && tj.internalBinaryWrite(e.holdoutScope, t.tag(52, R.O0.LengthDelimited).fork(), n).join(),
+            !1 !== e.optOutOfOfficialHoldout && t.tag(54, R.O0.Varint).bool(e.optOutOfOfficialHoldout),
             "" !== e.officialHoldoutOptOutReason &&
-                t.tag(55, O.O0.LengthDelimited).string(e.officialHoldoutOptOutReason),
-            e.changeSource && tF.internalBinaryWrite(e.changeSource, t.tag(51, O.O0.LengthDelimited).fork(), n).join());
+                t.tag(55, R.O0.LengthDelimited).string(e.officialHoldoutOptOutReason),
+            e.changeSource && tV.internalBinaryWrite(e.changeSource, t.tag(51, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-new tw();
-class tG extends y.G {
+new tx();
+class tk extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Experiment.NumberLineSettings", [
             {
                 no: 1,
                 name: "mode",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.Experiment.NumberLineSettings.Mode", tf],
+                T: () => ["discord_protos.discord_experimentation.v1.Experiment.NumberLineSettings.Mode", th],
             },
             { no: 2, name: "linked_id", kind: "scalar", T: 6 },
             { no: 3, name: "shared_control", kind: "scalar", T: 8 },
@@ -3223,8 +3225,8 @@ class tG extends y.G {
     create(e) {
         let t = { mode: 0, linkedId: "0", sharedControl: !1 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -3248,28 +3250,28 @@ class tG extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (0 !== e.mode && t.tag(1, O.O0.Varint).int32(e.mode),
-            "0" !== e.linkedId && t.tag(2, O.O0.Bit64).fixed64(e.linkedId),
-            !1 !== e.sharedControl && t.tag(3, O.O0.Varint).bool(e.sharedControl));
+        (0 !== e.mode && t.tag(1, R.O0.Varint).int32(e.mode),
+            "0" !== e.linkedId && t.tag(2, R.O0.Bit64).fixed64(e.linkedId),
+            !1 !== e.sharedControl && t.tag(3, R.O0.Varint).bool(e.sharedControl));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tx = new tG();
-class tk extends y.G {
+let tF = new tk();
+class tB extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Experiment.ChangeSource", [
             {
                 no: 1,
                 name: "kind",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.Experiment.ChangeSource.Kind", th],
+                T: () => ["discord_protos.discord_experimentation.v1.Experiment.ChangeSource.Kind", tI],
             },
             { no: 2, name: "proposal_id", kind: "scalar", T: 9 },
             { no: 3, name: "agent_product", kind: "scalar", T: 9 },
@@ -3290,8 +3292,8 @@ class tk extends y.G {
             conversationType: "",
         };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -3327,47 +3329,53 @@ class tk extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (0 !== e.kind && t.tag(1, O.O0.Varint).int32(e.kind),
-            "" !== e.proposalId && t.tag(2, O.O0.LengthDelimited).string(e.proposalId),
-            "" !== e.agentProduct && t.tag(3, O.O0.LengthDelimited).string(e.agentProduct),
-            "" !== e.conversationId && t.tag(4, O.O0.LengthDelimited).string(e.conversationId),
-            "" !== e.skill && t.tag(5, O.O0.LengthDelimited).string(e.skill),
-            "" !== e.skillVersion && t.tag(6, O.O0.LengthDelimited).string(e.skillVersion),
-            "" !== e.conversationType && t.tag(7, O.O0.LengthDelimited).string(e.conversationType));
+        (0 !== e.kind && t.tag(1, R.O0.Varint).int32(e.kind),
+            "" !== e.proposalId && t.tag(2, R.O0.LengthDelimited).string(e.proposalId),
+            "" !== e.agentProduct && t.tag(3, R.O0.LengthDelimited).string(e.agentProduct),
+            "" !== e.conversationId && t.tag(4, R.O0.LengthDelimited).string(e.conversationId),
+            "" !== e.skill && t.tag(5, R.O0.LengthDelimited).string(e.skill),
+            "" !== e.skillVersion && t.tag(6, R.O0.LengthDelimited).string(e.skillVersion),
+            "" !== e.conversationType && t.tag(7, R.O0.LengthDelimited).string(e.conversationType));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tF = new tk();
-class tB extends y.G {
+let tV = new tB();
+class tH extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.HoldoutScope", [
             {
                 no: 1,
                 name: "level",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.HoldoutScope.Level", tR],
+                T: () => ["discord_protos.discord_experimentation.v1.HoldoutScope.Level", tL],
             },
             {
                 no: 2,
                 name: "fiscal_period",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.HoldoutScope.FiscalPeriod", tL],
+                T: () => ["discord_protos.discord_experimentation.v1.HoldoutScope.FiscalPeriod", ty],
             },
             { no: 3, name: "fiscal_year", kind: "scalar", T: 5 },
+            {
+                no: 4,
+                name: "readout_frequency",
+                kind: "enum",
+                T: () => ["discord_protos.discord_experimentation.v1.HoldoutScope.ReadoutFrequency", tD],
+            },
         ]);
     }
     create(e) {
-        let t = { level: 0, fiscalPeriod: 0, fiscalYear: 0 };
+        let t = { level: 0, fiscalPeriod: 0, fiscalYear: 0, readoutFrequency: 0 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -3386,39 +3394,43 @@ class tB extends y.G {
                 case 3:
                     r.fiscalYear = e.int32();
                     break;
+                case 4:
+                    r.readoutFrequency = e.int32();
+                    break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (0 !== e.level && t.tag(1, O.O0.Varint).int32(e.level),
-            0 !== e.fiscalPeriod && t.tag(2, O.O0.Varint).int32(e.fiscalPeriod),
-            0 !== e.fiscalYear && t.tag(3, O.O0.Varint).int32(e.fiscalYear));
+        (0 !== e.level && t.tag(1, R.O0.Varint).int32(e.level),
+            0 !== e.fiscalPeriod && t.tag(2, R.O0.Varint).int32(e.fiscalPeriod),
+            0 !== e.fiscalYear && t.tag(3, R.O0.Varint).int32(e.fiscalYear),
+            0 !== e.readoutFrequency && t.tag(4, R.O0.Varint).int32(e.readoutFrequency));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tV = new tB();
-class tH extends y.G {
+let tj = new tH();
+class tW extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Variation", [
             { no: 1, name: "id", kind: "scalar", T: 5 },
             { no: 2, name: "label", kind: "scalar", T: 9 },
             { no: 3, name: "target_allocation", kind: "scalar", T: 5 },
-            { no: 4, name: "buckets", kind: "message", repeat: 1, T: () => tY },
+            { no: 4, name: "buckets", kind: "message", repeat: 1, T: () => t$ },
             {
                 no: 5,
                 name: "type",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.Variation.Type", ty],
+                T: () => ["discord_protos.discord_experimentation.v1.Variation.Type", tb],
             },
-            { no: 6, name: "configuration", kind: "message", T: () => M.hU },
+            { no: 6, name: "configuration", kind: "message", T: () => U.hU },
             { no: 7, name: "owning_experiment_id", kind: "scalar", T: 6 },
             { no: 8, name: "owning_slot_id", kind: "scalar", T: 5 },
         ]);
@@ -3434,8 +3446,8 @@ class tH extends y.G {
             owningSlotId: 0,
         };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -3455,13 +3467,13 @@ class tH extends y.G {
                     r.targetAllocation = e.int32();
                     break;
                 case 4:
-                    r.buckets.push(tY.internalBinaryRead(e, e.uint32(), n));
+                    r.buckets.push(t$.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 5:
                     r.type = e.int32();
                     break;
                 case 6:
-                    r.configuration = M.hU.internalBinaryRead(e, e.uint32(), n, r.configuration);
+                    r.configuration = U.hU.internalBinaryRead(e, e.uint32(), n, r.configuration);
                     break;
                 case 7:
                     r.owningExperimentId = e.fixed64().toString();
@@ -3474,28 +3486,28 @@ class tH extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (0 !== e.id && t.tag(1, O.O0.Varint).int32(e.id),
-            "" !== e.label && t.tag(2, O.O0.LengthDelimited).string(e.label),
-            0 !== e.targetAllocation && t.tag(3, O.O0.Varint).int32(e.targetAllocation));
+        (0 !== e.id && t.tag(1, R.O0.Varint).int32(e.id),
+            "" !== e.label && t.tag(2, R.O0.LengthDelimited).string(e.label),
+            0 !== e.targetAllocation && t.tag(3, R.O0.Varint).int32(e.targetAllocation));
         for (let i = 0; i < e.buckets.length; i++)
-            tY.internalBinaryWrite(e.buckets[i], t.tag(4, O.O0.LengthDelimited).fork(), n).join();
-        (0 !== e.type && t.tag(5, O.O0.Varint).int32(e.type),
+            t$.internalBinaryWrite(e.buckets[i], t.tag(4, R.O0.LengthDelimited).fork(), n).join();
+        (0 !== e.type && t.tag(5, R.O0.Varint).int32(e.type),
             e.configuration &&
-                M.hU.internalBinaryWrite(e.configuration, t.tag(6, O.O0.LengthDelimited).fork(), n).join(),
-            "0" !== e.owningExperimentId && t.tag(7, O.O0.Bit64).fixed64(e.owningExperimentId),
-            0 !== e.owningSlotId && t.tag(8, O.O0.Varint).int32(e.owningSlotId));
+                U.hU.internalBinaryWrite(e.configuration, t.tag(6, R.O0.LengthDelimited).fork(), n).join(),
+            "0" !== e.owningExperimentId && t.tag(7, R.O0.Bit64).fixed64(e.owningExperimentId),
+            0 !== e.owningSlotId && t.tag(8, R.O0.Varint).int32(e.owningSlotId));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tj = new tH();
-class tW extends y.G {
+let tY = new tW();
+class tK extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Bucket", [
             { no: 1, name: "start", kind: "scalar", T: 5 },
@@ -3504,27 +3516,27 @@ class tW extends y.G {
                 no: 3,
                 name: "type",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.Bucket.Type", tv],
+                T: () => ["discord_protos.discord_experimentation.v1.Bucket.Type", tM],
             },
             {
                 no: 5,
                 name: "assignment_mode",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.Bucket.AllocationAssignmentMode.Enum", tD],
+                T: () => ["discord_protos.discord_experimentation.v1.Bucket.AllocationAssignmentMode.Enum", tv],
             },
             {
                 no: 6,
                 name: "exposure_mode",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.Bucket.AllocationExposureMode.Enum", tb],
+                T: () => ["discord_protos.discord_experimentation.v1.Bucket.AllocationExposureMode.Enum", tP],
             },
         ]);
     }
     create(e) {
         let t = { start: 0, stop: 0, type: 0, assignmentMode: 0, exposureMode: 0 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -3554,31 +3566,31 @@ class tW extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (0 !== e.start && t.tag(1, O.O0.Varint).int32(e.start),
-            0 !== e.stop && t.tag(2, O.O0.Varint).int32(e.stop),
-            0 !== e.type && t.tag(3, O.O0.Varint).int32(e.type),
-            0 !== e.assignmentMode && t.tag(5, O.O0.Varint).int32(e.assignmentMode),
-            0 !== e.exposureMode && t.tag(6, O.O0.Varint).int32(e.exposureMode));
+        (0 !== e.start && t.tag(1, R.O0.Varint).int32(e.start),
+            0 !== e.stop && t.tag(2, R.O0.Varint).int32(e.stop),
+            0 !== e.type && t.tag(3, R.O0.Varint).int32(e.type),
+            0 !== e.assignmentMode && t.tag(5, R.O0.Varint).int32(e.assignmentMode),
+            0 !== e.exposureMode && t.tag(6, R.O0.Varint).int32(e.exposureMode));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tY = new tW();
-class tK extends y.G {
+let t$ = new tK();
+class tz extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Bucket.AllocationAssignmentMode", []);
     }
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -3587,19 +3599,19 @@ class tK extends y.G {
     }
     internalBinaryWrite(e, t, n) {
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-new tK();
-class t$ extends y.G {
+new tz();
+class tX extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Bucket.AllocationExposureMode", []);
     }
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -3608,11 +3620,11 @@ class t$ extends y.G {
     }
     internalBinaryWrite(e, t, n) {
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-new t$();
-class tz extends y.G {
+new tX();
+class tq extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.DebugConfig", [
             { no: 1, name: "enable_decision_logging", kind: "scalar", T: 8 },
@@ -3633,8 +3645,8 @@ class tz extends y.G {
             decisionLogSampleRate: 0,
         };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -3667,35 +3679,35 @@ class tz extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (!1 !== e.enableDecisionLogging && t.tag(1, O.O0.Varint).bool(e.enableDecisionLogging),
-            0 !== e.metricsSampleRate && t.tag(2, O.O0.Bit64).double(e.metricsSampleRate),
-            !1 !== e.logContextOnFailure && t.tag(3, O.O0.Varint).bool(e.logContextOnFailure),
-            !1 !== e.logRawHeaders && t.tag(4, O.O0.Varint).bool(e.logRawHeaders),
-            !1 !== e.tagFilterMetrics && t.tag(5, O.O0.Varint).bool(e.tagFilterMetrics),
-            0 !== e.decisionLogSampleRate && t.tag(6, O.O0.Bit64).double(e.decisionLogSampleRate));
+        (!1 !== e.enableDecisionLogging && t.tag(1, R.O0.Varint).bool(e.enableDecisionLogging),
+            0 !== e.metricsSampleRate && t.tag(2, R.O0.Bit64).double(e.metricsSampleRate),
+            !1 !== e.logContextOnFailure && t.tag(3, R.O0.Varint).bool(e.logContextOnFailure),
+            !1 !== e.logRawHeaders && t.tag(4, R.O0.Varint).bool(e.logRawHeaders),
+            !1 !== e.tagFilterMetrics && t.tag(5, R.O0.Varint).bool(e.tagFilterMetrics),
+            0 !== e.decisionLogSampleRate && t.tag(6, R.O0.Bit64).double(e.decisionLogSampleRate));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tX = new tz();
-class tq extends y.G {
+let tQ = new tq();
+class tJ extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.LifecyclePlan", [
-            { no: 1, name: "measurement_plan", kind: "message", T: () => tZ },
-            { no: 2, name: "rollout_plan", kind: "message", T: () => t1 },
+            { no: 1, name: "measurement_plan", kind: "message", T: () => t1 },
+            { no: 2, name: "rollout_plan", kind: "message", T: () => t3 },
         ]);
     }
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -3706,48 +3718,48 @@ class tq extends y.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.measurementPlan = tZ.internalBinaryRead(e, e.uint32(), n, r.measurementPlan);
+                    r.measurementPlan = t1.internalBinaryRead(e, e.uint32(), n, r.measurementPlan);
                     break;
                 case 2:
-                    r.rolloutPlan = t1.internalBinaryRead(e, e.uint32(), n, r.rolloutPlan);
+                    r.rolloutPlan = t3.internalBinaryRead(e, e.uint32(), n, r.rolloutPlan);
                     break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         (e.measurementPlan &&
-            tZ.internalBinaryWrite(e.measurementPlan, t.tag(1, O.O0.LengthDelimited).fork(), n).join(),
-            e.rolloutPlan && t1.internalBinaryWrite(e.rolloutPlan, t.tag(2, O.O0.LengthDelimited).fork(), n).join());
+            t1.internalBinaryWrite(e.measurementPlan, t.tag(1, R.O0.LengthDelimited).fork(), n).join(),
+            e.rolloutPlan && t3.internalBinaryWrite(e.rolloutPlan, t.tag(2, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tQ = new tq();
-class tJ extends y.G {
+let tZ = new tJ();
+class t0 extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.LifecyclePlan.MeasurementPlan", [
             {
                 no: 1,
                 name: "status",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.LifecyclePlan.PlanStatus", tP, "PLAN_STATUS_"],
+                T: () => ["discord_protos.discord_experimentation.v1.LifecyclePlan.PlanStatus", tU, "PLAN_STATUS_"],
             },
-            { no: 2, name: "ramp_steps", kind: "message", repeat: 1, T: () => t3 },
+            { no: 2, name: "ramp_steps", kind: "message", repeat: 1, T: () => t5 },
             { no: 3, name: "id", kind: "scalar", T: 6 },
         ]);
     }
     create(e) {
         let t = { status: 0, rampSteps: [], id: "0" };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -3761,7 +3773,7 @@ class tJ extends y.G {
                     r.status = e.int32();
                     break;
                 case 2:
-                    r.rampSteps.push(t3.internalBinaryRead(e, e.uint32(), n));
+                    r.rampSteps.push(t5.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 3:
                     r.id = e.fixed64().toString();
@@ -3771,39 +3783,39 @@ class tJ extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        0 !== e.status && t.tag(1, O.O0.Varint).int32(e.status);
+        0 !== e.status && t.tag(1, R.O0.Varint).int32(e.status);
         for (let i = 0; i < e.rampSteps.length; i++)
-            t3.internalBinaryWrite(e.rampSteps[i], t.tag(2, O.O0.LengthDelimited).fork(), n).join();
-        "0" !== e.id && t.tag(3, O.O0.Bit64).fixed64(e.id);
+            t5.internalBinaryWrite(e.rampSteps[i], t.tag(2, R.O0.LengthDelimited).fork(), n).join();
+        "0" !== e.id && t.tag(3, R.O0.Bit64).fixed64(e.id);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tZ = new tJ();
-class t0 extends y.G {
+let t1 = new t0();
+class t2 extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.LifecyclePlan.RolloutPlan", [
             {
                 no: 1,
                 name: "status",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.LifecyclePlan.PlanStatus", tP, "PLAN_STATUS_"],
+                T: () => ["discord_protos.discord_experimentation.v1.LifecyclePlan.PlanStatus", tU, "PLAN_STATUS_"],
             },
-            { no: 2, name: "ramp_steps", kind: "message", repeat: 1, T: () => t3 },
+            { no: 2, name: "ramp_steps", kind: "message", repeat: 1, T: () => t5 },
             { no: 3, name: "id", kind: "scalar", T: 6 },
         ]);
     }
     create(e) {
         let t = { status: 0, rampSteps: [], id: "0" };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -3817,7 +3829,7 @@ class t0 extends y.G {
                     r.status = e.int32();
                     break;
                 case 2:
-                    r.rampSteps.push(t3.internalBinaryRead(e, e.uint32(), n));
+                    r.rampSteps.push(t5.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 3:
                     r.id = e.fixed64().toString();
@@ -3827,43 +3839,43 @@ class t0 extends y.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        0 !== e.status && t.tag(1, O.O0.Varint).int32(e.status);
+        0 !== e.status && t.tag(1, R.O0.Varint).int32(e.status);
         for (let i = 0; i < e.rampSteps.length; i++)
-            t3.internalBinaryWrite(e.rampSteps[i], t.tag(2, O.O0.LengthDelimited).fork(), n).join();
-        "0" !== e.id && t.tag(3, O.O0.Bit64).fixed64(e.id);
+            t5.internalBinaryWrite(e.rampSteps[i], t.tag(2, R.O0.LengthDelimited).fork(), n).join();
+        "0" !== e.id && t.tag(3, R.O0.Bit64).fixed64(e.id);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let t1 = new t0();
-class t2 extends y.G {
+let t3 = new t2();
+class t6 extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.LifecyclePlan.RampStep", [
-            { no: 1, name: "variation_buckets", kind: "message", repeat: 1, T: () => t5 },
-            { no: 2, name: "hold_duration", kind: "message", T: () => P },
+            { no: 1, name: "variation_buckets", kind: "message", repeat: 1, T: () => t7 },
+            { no: 2, name: "hold_duration", kind: "message", T: () => M },
             { no: 3, name: "require_manual_approval", kind: "scalar", T: 8 },
-            { no: 4, name: "started_at", kind: "message", T: () => tA.D },
+            { no: 4, name: "started_at", kind: "message", T: () => tf.D },
             {
                 no: 5,
                 name: "status",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.LifecyclePlan.StepStatus", tM, "STEP_STATUS_"],
+                T: () => ["discord_protos.discord_experimentation.v1.LifecyclePlan.StepStatus", tw, "STEP_STATUS_"],
             },
-            { no: 6, name: "paused_at", kind: "message", T: () => tA.D },
-            { no: 7, name: "paused_duration", kind: "message", T: () => P },
+            { no: 6, name: "paused_at", kind: "message", T: () => tf.D },
+            { no: 7, name: "paused_duration", kind: "message", T: () => M },
         ]);
     }
     create(e) {
         let t = { variationBuckets: [], requireManualApproval: !1, status: 0 };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -3874,63 +3886,63 @@ class t2 extends y.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.variationBuckets.push(t5.internalBinaryRead(e, e.uint32(), n));
+                    r.variationBuckets.push(t7.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 2:
-                    r.holdDuration = P.internalBinaryRead(e, e.uint32(), n, r.holdDuration);
+                    r.holdDuration = M.internalBinaryRead(e, e.uint32(), n, r.holdDuration);
                     break;
                 case 3:
                     r.requireManualApproval = e.bool();
                     break;
                 case 4:
-                    r.startedAt = tA.D.internalBinaryRead(e, e.uint32(), n, r.startedAt);
+                    r.startedAt = tf.D.internalBinaryRead(e, e.uint32(), n, r.startedAt);
                     break;
                 case 5:
                     r.status = e.int32();
                     break;
                 case 6:
-                    r.pausedAt = tA.D.internalBinaryRead(e, e.uint32(), n, r.pausedAt);
+                    r.pausedAt = tf.D.internalBinaryRead(e, e.uint32(), n, r.pausedAt);
                     break;
                 case 7:
-                    r.pausedDuration = P.internalBinaryRead(e, e.uint32(), n, r.pausedDuration);
+                    r.pausedDuration = M.internalBinaryRead(e, e.uint32(), n, r.pausedDuration);
                     break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         for (let i = 0; i < e.variationBuckets.length; i++)
-            t5.internalBinaryWrite(e.variationBuckets[i], t.tag(1, O.O0.LengthDelimited).fork(), n).join();
-        (e.holdDuration && P.internalBinaryWrite(e.holdDuration, t.tag(2, O.O0.LengthDelimited).fork(), n).join(),
-            !1 !== e.requireManualApproval && t.tag(3, O.O0.Varint).bool(e.requireManualApproval),
-            e.startedAt && tA.D.internalBinaryWrite(e.startedAt, t.tag(4, O.O0.LengthDelimited).fork(), n).join(),
-            0 !== e.status && t.tag(5, O.O0.Varint).int32(e.status),
-            e.pausedAt && tA.D.internalBinaryWrite(e.pausedAt, t.tag(6, O.O0.LengthDelimited).fork(), n).join(),
+            t7.internalBinaryWrite(e.variationBuckets[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
+        (e.holdDuration && M.internalBinaryWrite(e.holdDuration, t.tag(2, R.O0.LengthDelimited).fork(), n).join(),
+            !1 !== e.requireManualApproval && t.tag(3, R.O0.Varint).bool(e.requireManualApproval),
+            e.startedAt && tf.D.internalBinaryWrite(e.startedAt, t.tag(4, R.O0.LengthDelimited).fork(), n).join(),
+            0 !== e.status && t.tag(5, R.O0.Varint).int32(e.status),
+            e.pausedAt && tf.D.internalBinaryWrite(e.pausedAt, t.tag(6, R.O0.LengthDelimited).fork(), n).join(),
             e.pausedDuration &&
-                P.internalBinaryWrite(e.pausedDuration, t.tag(7, O.O0.LengthDelimited).fork(), n).join());
+                M.internalBinaryWrite(e.pausedDuration, t.tag(7, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let t3 = new t2();
-class t6 extends y.G {
+let t5 = new t6();
+class t4 extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.LifecyclePlan.VariationBuckets", [
             { no: 1, name: "variation_id", kind: "scalar", T: 5 },
-            { no: 2, name: "buckets", kind: "message", repeat: 1, T: () => tY },
+            { no: 2, name: "buckets", kind: "message", repeat: 1, T: () => t$ },
         ]);
     }
     create(e) {
         let t = { variationId: 0, buckets: [] };
         return (
-            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, R.x)(this, t, e),
+            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, L.x)(this, t, e),
             t
         );
     }
@@ -3944,24 +3956,24 @@ class t6 extends y.G {
                     r.variationId = e.int32();
                     break;
                 case 2:
-                    r.buckets.push(tY.internalBinaryRead(e, e.uint32(), n));
+                    r.buckets.push(t$.internalBinaryRead(e, e.uint32(), n));
                     break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? O.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? R.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        0 !== e.variationId && t.tag(1, O.O0.Varint).int32(e.variationId);
+        0 !== e.variationId && t.tag(1, R.O0.Varint).int32(e.variationId);
         for (let i = 0; i < e.buckets.length; i++)
-            tY.internalBinaryWrite(e.buckets[i], t.tag(2, O.O0.LengthDelimited).fork(), n).join();
+            t$.internalBinaryWrite(e.buckets[i], t.tag(2, R.O0.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? O.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let t5 = new t6();
+let t7 = new t4();
