@@ -1,7 +1,7 @@
 e.d(i, { default: () => c });
 var s = e(477900);
 e(582128);
-var n = e(189213),
+var n = e(404938),
     l = e(71393);
 let a = "https://support.discord.com/hc/en-us/articles/6461420677527-Limited-Access-FAQ";
 var r = e(792996);

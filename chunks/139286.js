@@ -1,68 +1,79 @@
-var i = t(582128),
-    l = t(812729),
-    r = t.n(l),
-    u = t(277057),
-    a = t.n(u),
-    d = t(613412),
-    c = t(73153),
-    s = t(964486),
-    o = t(734057),
-    h = t(309010),
-    k = t(967198),
-    p = t(129230),
-    f = t(149468),
-    g = t(686757);
-let A = (0, d.trackMaker)({ analyticEventConfigs: p.lG, dispatcher: c.h, TRACK_ACTION_NAME: "TRACK" });
-function C(e) {
-    let n = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
-        t = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-        { name: i, type: l, properties: r } = e;
-    if (e.type === d.ImpressionTypes.MODAL && null == e.name && (0, g.uJ)().some((e) => e._stackContext?.isSlide))
+var i = n(582128),
+    r = n(812729),
+    c = n.n(r),
+    l = n(277057),
+    o = n.n(l),
+    u = n(613412),
+    a = n(73153),
+    s = n(964486),
+    d = n(734057),
+    h = n(309010),
+    k = n(967198),
+    p = n(129230),
+    f = n(149468),
+    m = n(686757);
+let v = (0, u.trackMaker)({ analyticEventConfigs: p.lG, dispatcher: a.h, TRACK_ACTION_NAME: "TRACK" });
+function I(e) {
+    let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
+        n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
+        { name: i, type: r, properties: c } = e;
+    if (e.type === u.ImpressionTypes.MODAL && null == e.name && (0, m.uJ)().some((e) => e._stackContext?.isSlide))
         return;
-    t || (0, g.Vm)(e);
-    let u = r?.guild_id ?? k.A.getGuildId(),
-        a = r?.channel_id ?? h.Ay.getChannelId(u),
-        c = (0, p.kk)({
-            impression_type: l,
-            location: (0, g.g$)(),
-            ...(0, f.H$)(u),
-            ...(0, f.dI)(o.A.getChannel(a)),
-            ...r,
+    n || (0, m.Vm)(e);
+    let l = c?.guild_id ?? k.A.getGuildId(),
+        o = c?.channel_id ?? h.Ay.getChannelId(l),
+        a = (0, p.kk)({
+            impression_type: r,
+            location: (0, m.g$)(),
+            ...(0, f.H$)(l),
+            ...(0, f.dI)(d.A.getChannel(o)),
+            ...c,
         });
-    n ? (0, g.eE)(null, null) : (null != i && null != l && ((0, p.Qe)(i, c), A(i, c)), (0, g.eE)(i, c));
+    t ? (0, m.eE)(null, null) : (null != i && null != r && ((0, p.Qe)(i, a), v(i, a)), (0, m.eE)(i, a));
 }
-t.d(
-    n,
+n.d(
+    t,
     {},
     {
         A: function (e) {
-            let n =
+            let t =
                     arguments.length > 1 && void 0 !== arguments[1]
                         ? arguments[1]
                         : { disableTrack: !1, trackOnInitialLoad: !1 },
-                t = arguments.length > 2 ? arguments[2] : void 0,
+                n = arguments.length > 2 ? arguments[2] : void 0,
+                r = i.useRef(void 0),
                 l = i.useRef(void 0),
                 u = i.useRef(void 0);
+            function a() {
+                (u.current?.(), (u.current = void 0));
+            }
             function d() {
-                let i = !r()(l.current, e);
-                i && (l.current = e);
-                let d = !r()(u.current, t);
-                if ((d && (u.current = t), !i && !d)) return;
-                let c = { ...e, sequenceId: a()("impression_") };
-                return (
-                    C(c, n.disableTrack),
-                    () => {
-                        null != c && (0, g.u5)(c);
-                    }
-                );
+                let i = !c()(r.current, e);
+                i && (r.current = e);
+                let s = !c()(l.current, n);
+                if ((s && (l.current = n), !i && !s)) return;
+                a();
+                let d = { ...e, sequenceId: o()("impression_") };
+                try {
+                    I(d, t.disableTrack, t.omitFromImpressionStack);
+                } catch (e) {
+                    throw ((0, m.u5)(d), e);
+                }
+                t.omitFromImpressionStack || (u.current = () => (0, m.u5)(d));
             }
             ((0, s.Ay)(() => {
-                if (n.trackOnInitialLoad) return d();
+                t.trackOnInitialLoad && d();
             }),
                 i.useEffect(() => {
-                    if (!n.trackOnInitialLoad) return d();
-                }));
+                    t.trackOnInitialLoad || d();
+                }),
+                i.useEffect(
+                    () => () => {
+                        (a(), (r.current = void 0), (l.current = void 0));
+                    },
+                    [],
+                ));
         },
-        x: C,
+        x: I,
     },
 );

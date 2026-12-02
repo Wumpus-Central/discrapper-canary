@@ -72,11 +72,10 @@ n.d(
                     ...O
                 } = e,
                 L = t === N.ip.ENTERING || t === N.ip.ENTERED;
-            s.useContext(T.A)({
-                type: c.ImpressionTypes.PAGE,
-                name: c.ImpressionNames.MODAL_ROOT_LEGACY,
-                properties: { variant: S },
-            });
+            s.useContext(T.A)(
+                { type: c.ImpressionTypes.PAGE, name: c.ImpressionNames.MODAL_ROOT_LEGACY, properties: { variant: S } },
+                { omitFromImpressionStack: !0 },
+            );
             let { reducedMotion: D } = s.useContext(E.C),
                 b = (0, A.z)(
                     {

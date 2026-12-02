@@ -61,9 +61,12 @@ function Q(e) {
                 onClick: function () {
                     null != i &&
                         (0, C.mM)(async () => {
-                            let { default: e } = await Promise.all([n.e(685308), n.e(82721), n.e(883164)]).then(
-                                n.bind(n, 296727),
-                            );
+                            let { default: e } = await Promise.all([
+                                n.e(685308),
+                                n.e(82721),
+                                n.e(376146),
+                                n.e(883164),
+                            ]).then(n.bind(n, 296727));
                             return (t) => (0, A.jsx)(e, { ...t, game: i });
                         });
                 },
@@ -6267,7 +6270,7 @@ function rP(e) {
         disabled: n,
     });
 }
-var rU = n(189213),
+var rU = n(404938),
     rw = n(265872),
     rF = n(241326),
     rB = n(565645),
@@ -10750,7 +10753,9 @@ var cK = n(506774),
 let c$ = {
     open() {
         (0, C.mM)(async () => {
-            let { default: e } = await Promise.all([n.e(443159), n.e(82721), n.e(761120)]).then(n.bind(n, 218595));
+            let { default: e } = await Promise.all([n.e(443159), n.e(82721), n.e(376146), n.e(761120)]).then(
+                n.bind(n, 218595),
+            );
             return (t) => (0, A.jsx)(e, { ...t });
         });
     },

@@ -10,7 +10,7 @@ var n = i(477900),
     c = i(665260),
     g = i(855986),
     h = i(646514),
-    p = i(189213),
+    p = i(404938),
     A = i(695366),
     m = i(834730),
     v = i(683438),
@@ -556,7 +556,7 @@ var eZ = i(172799),
     eJ = i(746080),
     eX = i(440155);
 let { INVITE_OPTIONS_FOREVER: e0, INVITE_OPTIONS_7_DAYS: e1, INVITE_OPTIONS_UNLIMITED: e3 } = Z.Ay;
-class e2 extends l.PureComponent {
+class e4 extends l.PureComponent {
     _scroller = null;
     _headerId = o().uniqueId();
     static defaultProps = { analyticsLocation: ee.ThZ.GUILD_CREATE_INVITE_SUGGESTION, defaultMaxAge: e1.value };
@@ -848,7 +848,7 @@ class e2 extends l.PureComponent {
         if (null == i) return null;
         let l = 0 === t ? eg.intl.string(eg.t.y29JXs) : eg.intl.string(eg.t.Sd8Ixw),
             a = this.getSectionVisibility(t);
-        return (0, n.jsx)(e4, {
+        return (0, n.jsx)(e2, {
             section: t,
             heading: l,
             isOpen: a,
@@ -966,7 +966,7 @@ class e2 extends l.PureComponent {
         }
     }
 }
-function e4(e) {
+function e2(e) {
     let { section: t, heading: i, isOpen: l, onToggleVisibility: a } = e;
     return (0, n.jsxs)(f.D, {
         style: {
@@ -1215,7 +1215,7 @@ function e9(e) {
         }, [eQ, eW, eY, ef]),
         (0, n.jsx)(N.f5, {
             value: y,
-            children: (0, n.jsx)(e2, {
+            children: (0, n.jsx)(e4, {
                 ref: I,
                 canCreateInvites: ea,
                 noInvitesAvailable: ed,

@@ -1,4 +1,4 @@
-(n.d(t, { e: () => $ }), n(321073));
+(n.d(t, { e: () => W }), n(321073));
 var i,
     r = n(477900),
     a = n(582128),
@@ -193,15 +193,12 @@ function x(e) {
     return (0, r.jsx)(G.q.Provider, { value: X, children: R });
 }
 var k = n(989324),
-    F = n(613412),
-    B = n(116833),
-    V = n(449275),
-    H = n(989395),
-    j = n(750506),
-    W = n(730372),
-    Y = n(792996);
-let K = { Modal: F.ImpressionTypes.MODAL };
-function $(e) {
+    F = n(116833),
+    B = n(449275),
+    V = n(750506),
+    H = n(730372),
+    j = n(792996);
+function W(e) {
     let { windowKey: t, themeOverride: n, children: i } = e,
         s = null != t,
         [u] = a.useState(() => L.Ay.getEnableHardwareAcceleration()),
@@ -216,11 +213,11 @@ function $(e) {
             keyboardModeEnabled: U,
             saturation: w,
             desaturateUserColors: G,
-            useForcedColors: F,
-            systemForcedColors: $,
-            useReducedMotion: z,
-            alwaysShowLinkDecorations: X,
-            highContrastMode: q,
+            useForcedColors: W,
+            systemForcedColors: Y,
+            useReducedMotion: K,
+            alwaysShowLinkDecorations: $,
+            highContrastMode: z,
         } = (0, o.cf)([C.default, A.Ay, O.A, S.A, R.A], () => ({
             locale: C.default.locale,
             theme: n ?? O.A.theme,
@@ -238,7 +235,7 @@ function $(e) {
             alwaysShowLinkDecorations: A.Ay.alwaysShowLinkDecorations,
             highContrastMode: A.Ay.isHighContrastModeEnabled,
         })),
-        Q = (function (e, t) {
+        X = (function (e, t) {
             let [n, i] = a.useState(0),
                 r = (0, h.aL)();
             a.useEffect(() => {
@@ -273,48 +270,33 @@ function $(e) {
                 t && 0 === n && s
             );
         })(v, __OVERLAY__ || D),
-        J = 0;
-    1 !== w && (J |= d.REDUCE_SATURATION_ENABLED);
-    let Z = (0, y.C)(),
-        ee = (0, m.qK)("RootThemeContextProvider"),
-        et = (0, m.k5)("RootThemeContextProvider"),
-        en = (0, m.lV)("RootThemeContextProvider"),
-        ei = T.useConfig({ location: "RootThemeContextProvider" }).enabled,
-        er = (0, N.SU)("RootThemeContextProvider"),
-        ea = !s && er,
-        es = (0, f.m2)({ isPopoutWindow: s, hasChannelTabs: ea });
+        q = 0;
+    1 !== w && (q |= d.REDUCE_SATURATION_ENABLED);
+    let Q = (0, y.C)(),
+        J = (0, m.qK)("RootThemeContextProvider"),
+        Z = (0, m.k5)("RootThemeContextProvider"),
+        ee = (0, m.lV)("RootThemeContextProvider"),
+        et = T.useConfig({ location: "RootThemeContextProvider" }).enabled,
+        en = (0, N.SU)("RootThemeContextProvider"),
+        ei = !s && en,
+        er = (0, f.m2)({ isPopoutWindow: s, hasChannelTabs: ei });
     a.useEffect(() => {
-        s || L.Ay.setTrafficLightPosition(ea ? { x: 14, y: 14 } : { x: 9, y: 9 });
-    }, [s, ea]);
-    let el = (function (e) {
+        s || L.Ay.setTrafficLightPosition(ei ? { x: 14, y: 14 } : { x: 9, y: 9 });
+    }, [s, ei]);
+    let ea = (function (e) {
         let { theme: t, saturation: n, enabledExperiments: i, focused: r, mainWindowVisible: s, locale: l } = e,
-            o = a.useContext(H.A),
-            d = a.useCallback(
-                (e) => {
-                    let { componentName: t, payload: n } = e;
-                    o(
-                        {
-                            type: n.impressionType ?? K[t],
-                            name: n.impression?.impressionName,
-                            properties: n.impression?.impressionProperties,
-                        },
-                        { disableTrack: n.disableTrack },
-                    );
-                },
-                [o],
-            ),
-            [c, u] = a.useState(0);
+            [o, d] = a.useState(0);
         return (
             a.useLayoutEffect(() => {
                 let e = !0;
                 function t() {
-                    e && u((e) => e + 1);
+                    e && d((e) => e + 1);
                 }
                 !(async function () {
                     (await (0, k.waitForAllDefaultIntlMessagesLoaded)(), t());
                 })();
-                let n = Y.intl.onLocaleChange(t),
-                    i = (0, V.I)(t);
+                let n = j.intl.onLocaleChange(t),
+                    i = (0, B.I)(t);
                 return () => {
                     ((e = !1), n(), i());
                 };
@@ -322,90 +304,89 @@ function $(e) {
             a.useMemo(
                 () => ({
                     i18n: {
-                        CANCEL: Y.intl.string(Y.t["ETE/oC"]),
-                        BACK: Y.intl.string(Y.t["13/7kX"]),
-                        NEXT: Y.intl.string(Y.t.PDTjLN),
-                        SUBMIT: Y.intl.string(Y.t.geKm7t),
-                        SPINNER_LOADING_LABEL: Y.intl.string(Y.t.ZTNur7),
-                        BUTTON_LOADING_STARTED_LABEL: Y.intl.string(Y.t.pfChQr),
-                        BUTTON_LOADING_FINISHED_LABEL: Y.intl.string(Y.t.SVParY),
-                        CLOSE_BUTTON_LABEL: Y.intl.string(Y.t.cpT0Cq),
-                        DISMISS_BUTTON_LABEL: Y.intl.string(Y.t.WAI6xu),
-                        PLAY_BUTTON_LABEL: Y.intl.string(Y.t.RscU7I),
-                        PAUSE_BUTTON_LABEL: Y.intl.string(Y.t.ZcgDJX),
-                        NEW: Y.intl.string(Y.t.y2b7CA),
-                        BETA: Y.intl.string(Y.t.oW0eUd),
-                        EARLY_ACCESS: Y.intl.string(Y.t.EYxi0o),
-                        BILLING_TRIAL_FREE_TRIAL_TEXT: Y.intl.string(Y.t.IBYG5U),
-                        MODAL_DONT_SHOW_AGAIN: Y.intl.string(W.default.m3Vfcs),
-                        SEARCH: Y.intl.string(Y.t["5h0QOP"]),
-                        AUTOCOMPLETE_NO_RESULTS_HEADER: Y.intl.string(Y.t["4o4z3e"]),
-                        AUTOCOMPLETE_NO_RESULTS_BODY: Y.intl.string(Y.t.QwSXv8),
-                        LISTBOX_EMPTY_STATE: Y.intl.string(W.default.db85vU),
+                        CANCEL: j.intl.string(j.t["ETE/oC"]),
+                        BACK: j.intl.string(j.t["13/7kX"]),
+                        NEXT: j.intl.string(j.t.PDTjLN),
+                        SUBMIT: j.intl.string(j.t.geKm7t),
+                        SPINNER_LOADING_LABEL: j.intl.string(j.t.ZTNur7),
+                        BUTTON_LOADING_STARTED_LABEL: j.intl.string(j.t.pfChQr),
+                        BUTTON_LOADING_FINISHED_LABEL: j.intl.string(j.t.SVParY),
+                        CLOSE_BUTTON_LABEL: j.intl.string(j.t.cpT0Cq),
+                        DISMISS_BUTTON_LABEL: j.intl.string(j.t.WAI6xu),
+                        PLAY_BUTTON_LABEL: j.intl.string(j.t.RscU7I),
+                        PAUSE_BUTTON_LABEL: j.intl.string(j.t.ZcgDJX),
+                        NEW: j.intl.string(j.t.y2b7CA),
+                        BETA: j.intl.string(j.t.oW0eUd),
+                        EARLY_ACCESS: j.intl.string(j.t.EYxi0o),
+                        BILLING_TRIAL_FREE_TRIAL_TEXT: j.intl.string(j.t.IBYG5U),
+                        MODAL_DONT_SHOW_AGAIN: j.intl.string(H.default.m3Vfcs),
+                        SEARCH: j.intl.string(j.t["5h0QOP"]),
+                        AUTOCOMPLETE_NO_RESULTS_HEADER: j.intl.string(j.t["4o4z3e"]),
+                        AUTOCOMPLETE_NO_RESULTS_BODY: j.intl.string(j.t.QwSXv8),
+                        LISTBOX_EMPTY_STATE: j.intl.string(H.default.db85vU),
                         LISTBOX_EMPTY_STATE_WITH_QUERY: (e) =>
-                            Y.intl.formatToPlainString(W.default.bPKiId, { query: e }),
-                        KEY_CTRL_A11Y_LABEL: Y.intl.string(Y.t.jm6v8i),
-                        KEY_CMD_A11Y_LABEL: Y.intl.string(Y.t.pYkiQq),
-                        KEY_ALT_A11Y_LABEL: Y.intl.string(Y.t.R2n7d3),
-                        KEY_OPTION_A11Y_LABEL: Y.intl.string(Y.t.FMYSJY),
-                        KEY_SHIFT: Y.intl.string(Y.t["L+jWo5"]),
-                        KEY_SHIFT_A11Y_LABEL: Y.intl.string(Y.t["q+/2+S"]),
-                        KEY_UP_A11Y_LABEL: Y.intl.string(Y.t.HxzHDb),
-                        KEY_DOWN_A11Y_LABEL: Y.intl.string(Y.t["a+iRlH"]),
-                        KEY_LEFT_A11Y_LABEL: Y.intl.string(Y.t.xFjIVC),
-                        KEY_RIGHT_A11Y_LABEL: Y.intl.string(Y.t["BT3jf/"]),
-                        KEY_PAGEUP: Y.intl.string(Y.t.VdCWGI),
-                        KEY_PAGEDOWN: Y.intl.string(Y.t.gpSh3U),
-                        KEY_ANY: Y.intl.string(Y.t.CkGpcV),
-                        KEY_ENTER: Y.intl.string(Y.t.SUweGy),
-                        KEY_ENTER_A11Y_LABEL: Y.intl.string(Y.t.yLNala),
-                        KEY_RETURN_A11Y_LABEL: Y.intl.string(Y.t.V7nPj0),
-                        KEY_ESCAPE: Y.intl.string(Y.t.cQmsQF),
-                        KEY_ESCAPE_A11Y_LABEL: Y.intl.string(Y.t["2qsw5/"]),
-                        KEY_BACKSPACE: Y.intl.string(Y.t["L+36+h"]),
-                        KEY_BACKSPACE_A11Y_LABEL: Y.intl.string(Y.t["9c/Ikv"]),
-                        KEY_DELETE_A11Y_LABEL: Y.intl.string(Y.t.BTFDmq),
-                        DATE_INPUT_OPEN_CALENDAR_LABEL: Y.intl.string(W.default.I8kUqR),
-                        CALENDAR_PREVIOUS_MONTH_LABEL: Y.intl.string(W.default.raS6yf),
-                        CALENDAR_NEXT_MONTH_LABEL: Y.intl.string(W.default["/cp93l"]),
-                        INLINE_NOTICE_GENERIC_ERROR: Y.intl.string(Y.t["rTU7/z"]),
-                        FEEDBACK_CRITICAL_ICON_A11Y_LABEL: Y.intl.string(W.default.uKMqrF),
-                        FEEDBACK_WARNING_ICON_A11Y_LABEL: Y.intl.string(W.default["7vL/d/"]),
-                        FEEDBACK_INFO_ICON_A11Y_LABEL: Y.intl.string(W.default.BReS7U),
-                        FEEDBACK_POSITIVE_ICON_A11Y_LABEL: Y.intl.string(W.default["1MXXPf"]),
+                            j.intl.formatToPlainString(H.default.bPKiId, { query: e }),
+                        KEY_CTRL_A11Y_LABEL: j.intl.string(j.t.jm6v8i),
+                        KEY_CMD_A11Y_LABEL: j.intl.string(j.t.pYkiQq),
+                        KEY_ALT_A11Y_LABEL: j.intl.string(j.t.R2n7d3),
+                        KEY_OPTION_A11Y_LABEL: j.intl.string(j.t.FMYSJY),
+                        KEY_SHIFT: j.intl.string(j.t["L+jWo5"]),
+                        KEY_SHIFT_A11Y_LABEL: j.intl.string(j.t["q+/2+S"]),
+                        KEY_UP_A11Y_LABEL: j.intl.string(j.t.HxzHDb),
+                        KEY_DOWN_A11Y_LABEL: j.intl.string(j.t["a+iRlH"]),
+                        KEY_LEFT_A11Y_LABEL: j.intl.string(j.t.xFjIVC),
+                        KEY_RIGHT_A11Y_LABEL: j.intl.string(j.t["BT3jf/"]),
+                        KEY_PAGEUP: j.intl.string(j.t.VdCWGI),
+                        KEY_PAGEDOWN: j.intl.string(j.t.gpSh3U),
+                        KEY_ANY: j.intl.string(j.t.CkGpcV),
+                        KEY_ENTER: j.intl.string(j.t.SUweGy),
+                        KEY_ENTER_A11Y_LABEL: j.intl.string(j.t.yLNala),
+                        KEY_RETURN_A11Y_LABEL: j.intl.string(j.t.V7nPj0),
+                        KEY_ESCAPE: j.intl.string(j.t.cQmsQF),
+                        KEY_ESCAPE_A11Y_LABEL: j.intl.string(j.t["2qsw5/"]),
+                        KEY_BACKSPACE: j.intl.string(j.t["L+36+h"]),
+                        KEY_BACKSPACE_A11Y_LABEL: j.intl.string(j.t["9c/Ikv"]),
+                        KEY_DELETE_A11Y_LABEL: j.intl.string(j.t.BTFDmq),
+                        DATE_INPUT_OPEN_CALENDAR_LABEL: j.intl.string(H.default.I8kUqR),
+                        CALENDAR_PREVIOUS_MONTH_LABEL: j.intl.string(H.default.raS6yf),
+                        CALENDAR_NEXT_MONTH_LABEL: j.intl.string(H.default["/cp93l"]),
+                        INLINE_NOTICE_GENERIC_ERROR: j.intl.string(j.t["rTU7/z"]),
+                        FEEDBACK_CRITICAL_ICON_A11Y_LABEL: j.intl.string(H.default.uKMqrF),
+                        FEEDBACK_WARNING_ICON_A11Y_LABEL: j.intl.string(H.default["7vL/d/"]),
+                        FEEDBACK_INFO_ICON_A11Y_LABEL: j.intl.string(H.default.BReS7U),
+                        FEEDBACK_POSITIVE_ICON_A11Y_LABEL: j.intl.string(H.default["1MXXPf"]),
                         STEP_INDICATOR: (e, t) =>
-                            Y.intl.formatToPlainString(W.default["v2YSk/"], { stepNumber: e, stepCount: t }),
-                        SELECT_PLACEHOLDER: Y.intl.string(W.default["A+pfVR"]),
-                        CLEAR_SELECTION: Y.intl.string(W.default.JA5C7L),
-                        SELECTED_TAGS_HEADING: Y.intl.string(W.default.VMNfsY),
-                        PRESS_DELETE_TO_REMOVE_TAG: Y.intl.string(W.default["/Y7vRd"]),
-                        PERCENT_COMPLETE: (e) => Y.intl.formatToPlainString(W.default["2L/ygS"], { percent: e }),
-                        TEXT_INPUT_CLEAR: Y.intl.string(Y.t.VkKicb),
-                        TEXT_INPUT_VIEW_PASSWORD: Y.intl.string(Y.t.nFzpM5),
-                        TEXT_INPUT_HIDE_PASSWORD: Y.intl.string(Y.t.Nusip4),
-                        TEXT_INPUT_PASSWORD_VISIBLE: Y.intl.string(Y.t.agstwg),
-                        TEXT_INPUT_PASSWORD_HIDDEN: Y.intl.string(Y.t.SHvAer),
-                        CHARACTER_COUNT_LIMIT_REACHED: Y.intl.string(Y.t.c2Jqed),
+                            j.intl.formatToPlainString(H.default["v2YSk/"], { stepNumber: e, stepCount: t }),
+                        SELECT_PLACEHOLDER: j.intl.string(H.default["A+pfVR"]),
+                        CLEAR_SELECTION: j.intl.string(H.default.JA5C7L),
+                        SELECTED_TAGS_HEADING: j.intl.string(H.default.VMNfsY),
+                        PRESS_DELETE_TO_REMOVE_TAG: j.intl.string(H.default["/Y7vRd"]),
+                        PERCENT_COMPLETE: (e) => j.intl.formatToPlainString(H.default["2L/ygS"], { percent: e }),
+                        TEXT_INPUT_CLEAR: j.intl.string(j.t.VkKicb),
+                        TEXT_INPUT_VIEW_PASSWORD: j.intl.string(j.t.nFzpM5),
+                        TEXT_INPUT_HIDE_PASSWORD: j.intl.string(j.t.Nusip4),
+                        TEXT_INPUT_PASSWORD_VISIBLE: j.intl.string(j.t.agstwg),
+                        TEXT_INPUT_PASSWORD_HIDDEN: j.intl.string(j.t.SHvAer),
+                        CHARACTER_COUNT_LIMIT_REACHED: j.intl.string(j.t.c2Jqed),
                         CHARACTER_COUNT_A11Y_LABEL: (e) =>
-                            Y.intl.formatToPlainString(Y.t.fR1cof, { remainingCharacters: e }),
-                        MINIMUM_LENGTH_ERROR: (e) => Y.intl.formatToPlainString(Y.t["62rk1K"], { minLength: e }),
-                        MAXIMUM_LENGTH_ERROR: (e) => Y.intl.formatToPlainString(Y.t.ICT5S6, { maxLength: e }),
-                        MINIMUM_VALUE_ERROR: (e) => Y.intl.formatToPlainString(Y.t.ykmNSo, { min: e }),
-                        MAXIMUM_VALUE_ERROR: (e) => Y.intl.formatToPlainString(Y.t.KiDDCk, { max: e }),
+                            j.intl.formatToPlainString(j.t.fR1cof, { remainingCharacters: e }),
+                        MINIMUM_LENGTH_ERROR: (e) => j.intl.formatToPlainString(j.t["62rk1K"], { minLength: e }),
+                        MAXIMUM_LENGTH_ERROR: (e) => j.intl.formatToPlainString(j.t.ICT5S6, { maxLength: e }),
+                        MINIMUM_VALUE_ERROR: (e) => j.intl.formatToPlainString(j.t.ykmNSo, { min: e }),
+                        MAXIMUM_VALUE_ERROR: (e) => j.intl.formatToPlainString(j.t.KiDDCk, { max: e }),
                         GLOBAL_BANNER_COUNTDOWN_TIME_LEFT: (e) =>
-                            Y.intl.formatToPlainString(W.default.ody6zm, { time: e }),
+                            j.intl.formatToPlainString(H.default.ody6zm, { time: e }),
                     },
                     locale: l,
                     theme: t,
                     saturation: n,
-                    defaultLayerContext: j.uY,
+                    defaultLayerContext: V.uY,
                     experiments: { enabledExperiments: i },
-                    trackImpression: d,
                     isWindowFocused: () => r,
                     isMainWindowVisible: () => s,
-                    dynamicGraphicComponents: B.Q,
+                    dynamicGraphicComponents: F.Q,
                 }),
-                [t, n, i, d, r, s, l, c],
+                [t, n, i, r, s, l, o],
             )
         );
     })({
@@ -414,46 +395,46 @@ function $(e) {
         enabledExperiments: a.useMemo(() => {
             let e = [];
             return (
-                ee && e.push("refresh-fast-follow-avatars"),
-                et && e.push("refresh-fast-follow-guild-bg"),
-                en && e.push("refresh-fast-follow-distinct-borders"),
-                ei && e.push("rive-web-perf"),
+                J && e.push("refresh-fast-follow-avatars"),
+                Z && e.push("refresh-fast-follow-guild-bg"),
+                ee && e.push("refresh-fast-follow-distinct-borders"),
+                et && e.push("rive-web-perf"),
                 e
             );
-        }, [ee, et, en, ei]),
+        }, [J, Z, ee, et]),
         focused: D,
         mainWindowVisible: b,
         locale: _,
     });
     return (0, r.jsx)(c.GE, {
-        value: el,
+        value: ea,
         children: (0, r.jsx)(E, {
             theme: g,
-            flags: J,
+            flags: q,
             saturation: w,
-            density: Z,
+            density: Q,
             children: (0, r.jsx)(x, {
                 lang: _,
                 theme: g,
-                density: Z,
+                density: Q,
                 focused: D,
                 fontScale: P,
                 fontScaleClass: M,
                 keyboardModeEnabled: U,
-                mouseMode: Q,
+                mouseMode: X,
                 saturation: w,
                 desaturateUserColors: G,
-                useForcedColors: F,
-                systemForcedColors: $,
-                useReducedMotion: z,
-                alwaysShowLinkDecorations: X,
+                useForcedColors: W,
+                systemForcedColors: Y,
+                useReducedMotion: K,
+                alwaysShowLinkDecorations: $,
                 hardwareAccelerationEnabled: u,
-                highContrastMode: q,
+                highContrastMode: z,
                 isPopoutWindow: s,
-                rootClassName: l()(es, {
-                    "refresh-fast-follow-avatars": ee,
-                    "refresh-fast-follow-guild-bg": et,
-                    "refresh-fast-follow-distinct-borders": en,
+                rootClassName: l()(er, {
+                    "refresh-fast-follow-avatars": J,
+                    "refresh-fast-follow-guild-bg": Z,
+                    "refresh-fast-follow-distinct-borders": ee,
                 }),
                 children: i,
             }),

@@ -23,7 +23,7 @@ function E(e) {
         (0, a.ue)() ||
         (0, a.mM)(
             async () => {
-                let { default: e } = await Promise.all([n.e(454048), n.e(790660)]).then(n.bind(n, 22063));
+                let { default: e } = await Promise.all([n.e(454048), n.e(257709), n.e(790660)]).then(n.bind(n, 22063));
                 return (n) => (0, r.jsx)(e, { ...n, daysRemaining: t });
             },
             { modalKey: "ParentalConsentWarningModal" },

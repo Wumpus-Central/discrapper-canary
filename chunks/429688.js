@@ -1,7 +1,7 @@
 n.d(t, { ApplicationCommandShareModal: () => ex });
 var i = n(477900),
     l = n(582128),
-    a = n(189213),
+    a = n(404938),
     s = n(192308),
     r = n(858899),
     o = n(289873),

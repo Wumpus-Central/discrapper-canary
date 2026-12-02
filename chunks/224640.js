@@ -28,23 +28,20 @@ n.d(
                     maxHeight: T = "default",
                     onClose: S,
                     contentOutsideContainer: N,
-                    trackingProps: C,
-                    children: O,
+                    children: C,
                 } = e,
-                R = r.useId(),
-                L = r.useMemo(() => ({ id: R, headingId: `heading-${R}`, onClose: S, dismissable: g }), [g, R, S]),
-                y = (0, _.kS)(t, n),
-                D = r.useRef(null);
+                O = r.useId(),
+                R = r.useMemo(() => ({ id: O, headingId: `heading-${O}`, onClose: S, dismissable: g }), [g, O, S]),
+                L = (0, _.kS)(t, n),
+                y = r.useRef(null);
             return (0, i.jsx)(u.V.Provider, {
-                value: L,
+                value: R,
                 children: (0, i.jsx)(o.lG, {
-                    id: R,
+                    id: O,
                     role: p,
                     "aria-label": m,
-                    "aria-labelledby": null != m ? void 0 : L.headingId,
+                    "aria-labelledby": null != m ? void 0 : R.headingId,
                     returnRef: I,
-                    trackingProps: C,
-                    trackingComponentName: "Modal",
                     children: (0, i.jsx)(c.F, {
                         forceLevel: 1,
                         children: (0, i.jsxs)("div", {
@@ -52,14 +49,14 @@ n.d(
                             children: [
                                 N,
                                 (0, i.jsx)(l.animated.div, {
-                                    ref: D,
+                                    ref: y,
                                     "data-mana-component": "modal",
                                     className: s()(A.container, A[`size-${a}`], A[`padding-size-${f}`], {
                                         [A.maxHeightViewport]: "viewport" === T,
                                         [A.exiting]: t === E.i.EXITING || t === E.i.EXITED,
                                     }),
-                                    style: y,
-                                    children: (0, i.jsx)(d.xp, { containerRef: D, children: O }),
+                                    style: L,
+                                    children: (0, i.jsx)(d.xp, { containerRef: y, children: C }),
                                 }),
                             ],
                         }),

@@ -5,9 +5,8 @@ var i = n(477900),
     l = n(315710),
     o = n(559106),
     d = n(707554),
-    c = n(140735),
-    u = n(116711);
-function _() {
+    c = n(140735);
+function u() {
     let e = r.useId(),
         t = r.useRef(null),
         n = r.useRef(null),
@@ -31,10 +30,10 @@ function _() {
         (0, i.jsx)(c.A, { ref: t, id: e })
     );
 }
-let E = r.createContext({ firstFocusableItemProps: void 0 });
-function A(e) {
+let _ = r.createContext({ firstFocusableItemProps: void 0 });
+function E(e) {
     let { children: t, ref: n, role: r = "dialog", ...a } = e;
-    return (0, i.jsx)(E.Provider, {
+    return (0, i.jsx)(_.Provider, {
         value: { firstFocusableItemProps: void 0 },
         children: (0, i.jsxs)("div", {
             ...a,
@@ -44,23 +43,23 @@ function A(e) {
             "aria-modal": !0,
             tabIndex: -1,
             children: [
-                (0, i.jsx)(_, {}),
+                (0, i.jsx)(u, {}),
                 (0, i.jsx)(d.F, { forceLevel: 1, children: (0, i.jsx)(o.xp, { containerRef: n, children: t }) }),
             ],
         }),
     });
 }
-function f(e) {
+function A(e) {
     let { children: t, role: n = "dialog", ...r } = e;
     return (0, i.jsx)(s.sk, {
         children: (e) =>
-            (0, i.jsx)(E.Provider, {
+            (0, i.jsx)(_.Provider, {
                 value: { firstFocusableItemProps: e },
                 children: (0, i.jsxs)("div", {
                     ...r,
                     "data-dialog": "non-modal",
                     role: n,
-                    children: [(0, i.jsx)(_, {}), t],
+                    children: [(0, i.jsx)(u, {}), t],
                 }),
             }),
     });
@@ -69,37 +68,25 @@ n.d(
     t,
     {},
     {
-        MV: E,
+        MV: _,
         lG: function (e) {
-            let {
-                    ref: t,
-                    returnRef: n,
-                    modal: a = !0,
-                    setDialogRef: s,
-                    trackingProps: o,
-                    trackingComponentName: d = "Dialog",
-                    ...c
-                } = e,
-                _ = r.useRef(null);
-            (r.useImperativeHandle(t, () => _.current),
+            let { ref: t, returnRef: n, modal: a = !0, setDialogRef: s, ...o } = e,
+                d = r.useRef(null);
+            return (
+                r.useImperativeHandle(t, () => d.current),
                 r.useEffect(
                     () => (
-                        s?.(_.current),
+                        s?.(d.current),
                         () => {
                             s?.(null);
                         }
                     ),
                     [],
-                ));
-            let { trackImpression: E } = (0, u.G9)();
-            return (
-                r.useEffect(() => {
-                    null != E && null != o && E({ componentName: d, payload: o });
-                }, [E, d, o]),
-                (0, l.tj)(_, { returnRef: n, disable: !a }),
-                (0, i.jsx)(a ? A : f, { ...c, ref: _ })
+                ),
+                (0, l.tj)(d, { returnRef: n, disable: !a }),
+                (0, i.jsx)(a ? E : A, { ...o, ref: d })
             );
         },
-        zR: _,
+        zR: u,
     },
 );

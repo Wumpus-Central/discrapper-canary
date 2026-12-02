@@ -78,7 +78,6 @@ let s = {
         locale: "en-US",
         saturation: 0.5,
         defaultLayerContext: void 0,
-        trackImpression: void 0,
         isWindowFocused: void 0,
         isMainWindowVisible: void 0,
         dynamicGraphicComponents: void 0,
