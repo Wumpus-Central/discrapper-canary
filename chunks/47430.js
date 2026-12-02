@@ -1,4 +1,4 @@
-a.d(n, { default: () => m });
+a.d(n, { default: () => u });
 var e = a(477900);
 a(582128);
 var r = a(939249),
@@ -12,12 +12,12 @@ a(652215);
 var p = a(792996),
     f = a(6287),
     b = a(777133);
-function u(t, n) {
+function m(t, n) {
     return (0, e.jsx)("span", { className: b.Ad, children: (0, e.jsx)(s.E, { type: "new", variant: "primary" }) }, n);
 }
-function m(t) {
+function u(t) {
     let { guildCount: n, onClose: a, analyticsLocations: s, ...b } = t,
-        m = c.oj.useConfig({ location: "server_cap_roadblock" }),
+        u = c.oj.useConfig({ location: "server_cap_roadblock" }),
         g = function (t, n) {
             return (0, e.jsx)(
                 r.D,
@@ -37,7 +37,7 @@ function m(t) {
         value: C,
         children: (0, e.jsx)(d.A, {
             artURL: "https://cdn.discordapp.com/assets/content/e79d4cfdd618a7a39abcd4d48afd7b216dab54ca862f39d293270af910e517e7.png",
-            brandRefresh: m
+            brandRefresh: u
                 ? {
                       appearance: "server-cap",
                       graphic: {
@@ -50,9 +50,7 @@ function m(t) {
                               ? p.intl.formatToPlainString(p.t["C+Hqzs"], { guildCount: n })
                               : p.intl.string(p.t.m0xavd),
                       secondaryCTA: p.intl.string(p.t.ZnqyZ2),
-                      onSecondaryClick: function () {
-                          (a(), (0, o.e)());
-                      },
+                      onSecondaryClick: () => (0, o.x)(a),
                   }
                 : void 0,
             onClose: a,
@@ -60,8 +58,8 @@ function m(t) {
             title: p.intl.string(p.t["CoNXB+"]),
             body:
                 n < 100
-                    ? p.intl.format(p.t["5qLH7B"], { guildCount: n, onAndMore: g, newBadgeHook: u })
-                    : p.intl.format(p.t.mk9CS6, { onAndMore: g, newBadgeHook: u }),
+                    ? p.intl.format(p.t["5qLH7B"], { guildCount: n, onAndMore: g, newBadgeHook: m })
+                    : p.intl.format(p.t.mk9CS6, { onAndMore: g, newBadgeHook: m }),
             context: n < 100 ? p.intl.formatToPlainString(p.t["C+Hqzs"], { guildCount: n }) : p.intl.string(p.t.m0xavd),
             glowUp: p.intl.format(p.t["6Dl5X1"], { onAndMore: g }),
             ...b,

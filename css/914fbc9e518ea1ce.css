@@ -28,14 +28,17 @@
 
 .colorThemesBackground_A7cGXu {
     background: var(--background-base-lower);
-    border: 1px solid var(--border-normal);
-    border-radius: var(--radius-md);
     padding: 24px
 }
 
+.colorThemesBackground_A7cGXu,
 .trialColorThemesBackground_A7cGXu {
-    background: radial-gradient(101% 100% at 50% 100%, var(--background-base-low) 60%, transparent 100%), linear-gradient(90deg, var(--expressive-gradient-nitro-pink-start), var(--expressive-gradient-nitro-pink-end)), var(--background-base-low);
-    border-radius: var(--radius-md);
+    border: 1px solid var(--border-normal);
+    border-radius: var(--radius-md)
+}
+
+.trialColorThemesBackground_A7cGXu {
+    background: radial-gradient(101% 100% at 50% 100%, var(--background-base-lowest) 60%, transparent 100%), linear-gradient(90deg, var(--expressive-gradient-nitro-pink-start), var(--expressive-gradient-nitro-pink-end)), var(--background-base-lowest);
     overflow: clip;
     padding: var(--space-24)
 }
@@ -83,4 +86,4 @@
     margin-top: var(--space-16)
 }
 
-/*# sourceMappingURL=ac2f58b2b2b68197.css.map*/
+/*# sourceMappingURL=914fbc9e518ea1ce.css.map*/

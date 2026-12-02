@@ -3,29 +3,31 @@ n(582128);
 var l = n(192308),
     o = n(780964),
     a = n(766075),
-    r = n(968969),
-    s = n(831318),
-    c = n(792996),
-    u = n(271110),
-    d = n(529406);
+    r = n(87719),
+    s = n(968969),
+    c = n(831318),
+    u = n(792996),
+    d = n(271110),
+    m = n(529406);
 n.d(
     t,
     {},
     {
         default: function (e) {
             let { onClose: t, ...n } = e,
-                l = r.nz.useConfig({ location: "super_react_upsell" });
-            function m() {
-                ((0, a.openUserSettings)(o.X.NITRO_PANEL), t());
-            }
-            let f = c.intl.format(c.t["JmbS+T"], { onClick: m });
-            return (0, i.jsx)(s.A, {
+                l = s.nz.useConfig({ location: "super_react_upsell" }),
+                f = u.intl.format(u.t["JmbS+T"], {
+                    onClick: function () {
+                        ((0, a.openUserSettings)(o.X.NITRO_PANEL), t());
+                    },
+                });
+            return (0, i.jsx)(c.A, {
                 brandRefresh: l,
-                title: c.intl.string(l ? c.t.Wfl5zp : c.t.N4SCJ0),
-                subtitle: l ? c.intl.string(c.t.VgiM46) : f,
-                graphic: l ? { src: d.A, type: "image", aspectRatio: "6/4" } : { src: u, type: "image" },
-                onSecondaryClick: l ? m : t,
-                secondaryCTA: c.intl.string(l ? c.t.ZnqyZ2 : c.t.f3Pet9),
+                title: u.intl.string(l ? u.t.Wfl5zp : u.t.N4SCJ0),
+                subtitle: l ? u.intl.string(u.t.VgiM46) : f,
+                graphic: l ? { src: m.A, type: "image", aspectRatio: "6/4" } : { src: d, type: "image" },
+                onSecondaryClick: l ? () => (0, r.x)(t) : t,
+                secondaryCTA: u.intl.string(l ? u.t.ZnqyZ2 : u.t.f3Pet9),
                 onClose: t,
                 ...n,
             });

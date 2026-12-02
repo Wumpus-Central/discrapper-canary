@@ -1,80 +1,85 @@
 var e = n(477900);
 n(582128);
-var a = n(403581),
-    l = n(772707),
-    r = n(448645),
+var l = n(403581),
+    r = n(772707),
+    a = n(448645),
     s = n(423814),
     o = n(77528),
-    c = n(783420),
-    u = n(511484),
-    p = n(682901),
-    d = n(792996),
-    b = n(356757);
+    u = n(783420),
+    c = n(511484),
+    p = n(832608),
+    d = n(682901),
+    b = n(792996),
+    v = n(356757);
 n.d(
-    t,
+    i,
     {},
     {
-        A: function (i) {
+        A: function (t) {
             let {
-                    transitionState: t,
+                    transitionState: i,
                     title: n,
-                    subtitle: v,
+                    subtitle: f,
                     graphic: k,
                     guildBoostProps: h,
-                    onClose: C,
-                    onSecondaryClick: m,
-                    onSubscribeModalClose: x,
-                    secondaryCTA: T,
-                    gradientColor: y = "nitro-pink",
-                    badgeType: g = null,
-                    badgeVariant: f = "expressive",
-                    premiumModalAnalyticsLocation: j,
-                    subscriptionTier: w = p.pe.TIER_2,
-                    hidePremiumOfferUpsell: _,
-                    brandRefresh: z = !1,
-                    children: A,
-                } = i,
-                I = (0, o.V)(),
-                N = (0, s.O)(),
-                S = !_ && (I?.subscriptionTrial?.skuId === w || (0, u.U9)(N, w)) && null == h,
-                M = d.intl.string(d.t.pj0XBN);
-            S &&
-                (null != I
-                    ? (M = (0, r.FY)({
-                          intervalType: I?.subscriptionTrial?.interval,
-                          intervalCount: I?.subscriptionTrial?.intervalCount,
+                    onClose: m,
+                    onSecondaryClick: C,
+                    onSubscribeModalClose: T,
+                    secondaryCTA: g,
+                    gradientColor: x = "nitro-pink",
+                    badgeType: y = null,
+                    badgeVariant: j = "expressive",
+                    premiumModalAnalyticsLocation: A,
+                    subscriptionTier: w = d.pe.TIER_2,
+                    hidePremiumOfferUpsell: N,
+                    brandRefresh: O = !1,
+                    children: S,
+                } = t,
+                _ = null != h,
+                z = (0, o.V)(),
+                I = (0, s.O)(),
+                P = !N && (z?.subscriptionTrial?.skuId === w || (0, c.U9)(I, w)) && !_,
+                U = O
+                    ? (0, p.A)({ trialOffer: z, discountOffer: I, subscriptionTier: w, hidePremiumOfferUpsell: N || _ })
+                    : b.intl.string(b.t.pj0XBN);
+            !O &&
+                P &&
+                (null != z
+                    ? (U = (0, a.FY)({
+                          intervalType: z?.subscriptionTrial?.interval,
+                          intervalCount: z?.subscriptionTrial?.intervalCount,
                       }))
-                    : null != N && (M = d.intl.formatToPlainString(d.t.bkQ4bH, { percent: N.discount.amount })));
-            let $ = "beta" === g ? "beta" : null != I ? "free_trial" : g;
-            return (0, e.jsx)(c.A, {
+                    : null != I && (U = b.intl.formatToPlainString(b.t.bkQ4bH, { percent: I.discount.amount })));
+            let B = "beta" === y ? "beta" : null != z ? "free_trial" : y;
+            return (0, e.jsx)(u.A, {
                 subscriptionTier: w,
-                onSubscribeModalClose: x,
-                premiumModalAnalyticsLocation: j,
-                children: (i) => {
-                    let { onClick: r } = i,
-                        s = (0, e.jsx)(l.k, {
+                onSubscribeModalClose: T,
+                premiumModalAnalyticsLocation: A,
+                children: (t) => {
+                    let { onClick: a } = t,
+                        s = (0, e.jsx)(r.k, {
                             title: n,
-                            subtitle: v,
+                            subtitle: f,
                             graphic: k,
-                            gradientColor: y,
-                            transitionState: t,
-                            onClose: async () => await C(),
+                            gradientColor: x,
+                            transitionState: i,
+                            onClose: async () => await m(),
                             actions: [
-                                { text: T, variant: "secondary", size: "md", onClick: m },
+                                { text: g, variant: "secondary", size: "md", onClick: C },
                                 {
-                                    text: M,
+                                    text: U,
                                     variant: "expressive",
                                     size: "md",
-                                    onClick: async (i) => {
-                                        (null == x && (await C()), r(i));
+                                    onClick: async (t) => {
+                                        (null == T && (await m()), a(t));
                                     },
-                                    icon: a.NitroWheelIcon,
+                                    icon: l.NitroWheelIcon,
                                 },
                             ],
-                            ...(!z && null !== $ && { badge: { type: $, variant: f } }),
-                            children: A,
+                            ...(!O && null !== B && { badge: { type: B, variant: j } }),
+                            children: S,
                         });
-                    return z ? (0, e.jsx)("div", { className: `${b.z4} ${b.df}`, children: s }) : s;
+                    return O ? (0, e.jsx)("div", { className: `${v.z4} ${v.df}`, children: s }) : s;
                 },
             });
         },

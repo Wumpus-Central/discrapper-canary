@@ -98,7 +98,9 @@ function S(t) {
                         },
                         subtitle: O.intl.string(O.t["3AhdkK"]),
                         secondaryCTA: O.intl.string(O.t.ZnqyZ2),
-                        onSecondaryClick: p,
+                        onSecondaryClick: () => {
+                            (s?.(), (0, a.x)(e));
+                        },
                     }
                   : void 0,
               artContainerClassName: R.z,
