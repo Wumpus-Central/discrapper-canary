@@ -1,8 +1,9 @@
 var e,
     a = n(258576),
-    s = n(792996),
+    l = n(792996),
     r =
         (((e = {}).PUBLISH_APPROVAL_REQUIRED = "publish-approval-required"),
+        (e.PUBLISH_ENROLL_APPROVAL_REQUIRED = "publish-enroll-approval-required"),
         (e.NO_PREVIEW = "no-preview"),
         (e.MISSING_MANAGE_SERVER = "missing-manage-server"),
         (e.MISSING_MANAGE_CHANNELS = "missing-manage-channels"),
@@ -16,25 +17,32 @@ n.d(
             switch (t) {
                 case "publish-approval-required":
                     return {
-                        title: s.intl.string(a.default["5qiUbF"]),
-                        body: s.intl.string(a.default["8kdvyn"]),
-                        action: s.intl.string(a.default.z25acw),
-                        cancel: s.intl.string(s.t["ETE/oC"]),
+                        title: l.intl.string(a.default["5qiUbF"]),
+                        body: l.intl.string(a.default["8kdvyn"]),
+                        action: l.intl.string(a.default.z25acw),
+                        cancel: l.intl.string(l.t["ETE/oC"]),
+                    };
+                case "publish-enroll-approval-required":
+                    return {
+                        title: l.intl.string(a.default.UO6m21),
+                        body: l.intl.string(a.default.THVBXs),
+                        action: l.intl.string(a.default.z25acw),
+                        cancel: l.intl.string(l.t["ETE/oC"]),
                     };
                 case "no-preview":
                     return {
-                        title: s.intl.string(a.default.ZNGLFE),
-                        body: s.intl.string(a.default.ffxKGK),
-                        action: s.intl.string(a.default["/omTNx"]),
+                        title: l.intl.string(a.default.ZNGLFE),
+                        body: l.intl.string(a.default.ffxKGK),
+                        action: l.intl.string(a.default["/omTNx"]),
                     };
                 case "missing-manage-server":
-                    return { title: s.intl.string(a.default.qpffbI), body: i ?? "", action: s.intl.string(s.t.BddRzS) };
+                    return { title: l.intl.string(a.default.qpffbI), body: i ?? "", action: l.intl.string(l.t.BddRzS) };
                 case "missing-manage-channels":
                     return {
-                        title: s.intl.string(a.default.qpffbI),
+                        title: l.intl.string(a.default.qpffbI),
                         body: i ?? "",
-                        action: s.intl.string(a.default.dVtQRH),
-                        cancel: s.intl.string(s.t["ETE/oC"]),
+                        action: l.intl.string(a.default.dVtQRH),
+                        cancel: l.intl.string(l.t["ETE/oC"]),
                     };
             }
         },
