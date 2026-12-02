@@ -1940,6 +1940,7 @@ function ny(e) {
                     (0, A.jsx)(eK.D, {
                         className: nv.Nk,
                         onClick: T,
+                        "aria-label": J.intl.string(J.t.N86XcP),
                         children: (0, A.jsx)(tQ.XSmallIcon, { size: "xxs", color: "currentColor", className: nv.ut }),
                     }),
             ],

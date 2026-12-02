@@ -2593,43 +2593,41 @@ function lM(e) {
     });
 }
 function lO() {
-    let e = (0, T.GV)(),
-        {
-            isLoading: t,
-            hasLoadFailed: n,
-            selectedTab: r,
-            handleTabChange: s,
-            showAgeGateModal: a,
-        } = lL({
-            location: D.MH.SETTINGS,
-            onMountEffect: () => {
-                C.Ay.initialPageLoad();
-            },
-        });
+    let {
+        isLoading: e,
+        hasLoadFailed: t,
+        selectedTab: n,
+        handleTabChange: r,
+        showAgeGateModal: s,
+    } = lL({
+        location: D.MH.SETTINGS,
+        onMountEffect: () => {
+            C.Ay.initialPageLoad();
+        },
+    });
     if (
         (i.useEffect(() => {
-            (0, _._)(P[r]);
-        }, [r]),
-        a)
+            (0, _._)(P[n]);
+        }, [n]),
+        s)
     )
         return null;
-    let d = lk[r];
+    let a = lk[n];
     return (0, l.jsxs)("main", {
         className: lR.kL,
         "aria-label": en.intl.string(et.default.RZqaJn),
         children: [
             (0, l.jsx)(y.HI, { location: en.intl.string(et.default.RZqaJn) }),
             (0, l.jsx)(lF, {
-                section: r,
+                section: n,
                 handleItemSelect: function (e) {
-                    s(e);
+                    r(e);
                 },
             }),
             (0, l.jsx)(f.V.Panel, {
-                id: r,
-                "aria-labelledby": e,
+                id: n,
                 className: lR.Us,
-                children: n ? (0, l.jsx)(lP, {}) : t ? (0, l.jsx)(lU, {}) : (0, l.jsx)(d, {}),
+                children: t ? (0, l.jsx)(lP, {}) : e ? (0, l.jsx)(lU, {}) : (0, l.jsx)(a, {}),
             }),
         ],
     });
@@ -2639,13 +2637,12 @@ function lG() {
         t = (0, R.A)(),
         n = (0, d.bG)([L.A], () => L.A.getIsInitialized()),
         r = (0, d.bG)([I.A], () => I.A.theme),
-        a = (0, T.GV)(),
         {
-            isLoading: c,
-            hasLoadFailed: o,
-            selectedTab: u,
-            handleTabChange: m,
-            showAgeGateModal: x,
+            isLoading: a,
+            hasLoadFailed: c,
+            selectedTab: o,
+            handleTabChange: u,
+            showAgeGateModal: m,
         } = lL({
             location: D.MH.SIDENAV,
             onMountEffect: () => {
@@ -2657,11 +2654,11 @@ function lG() {
             let e = S.dm.getSetting();
             n && t && void 0 === e && S.dm.updateSetting(!0);
         }, [n, t]),
-        x)
+        m)
     )
         return null;
-    let h = u !== D.u9.SETTINGS && u !== D.u9.SCREEN_TIME_CONTROLS ? u : D.u9.ACTIVITY,
-        j = lD[h];
+    let x = o !== D.u9.SETTINGS && o !== D.u9.SCREEN_TIME_CONTROLS ? o : D.u9.ACTIVITY,
+        h = lD[x];
     return (0, l.jsx)(p.f5, {
         value: e,
         children: (0, l.jsxs)("main", {
@@ -2671,21 +2668,20 @@ function lG() {
                 (0, l.jsx)(y.HI, { location: en.intl.string(et.default.RZqaJn) }),
                 (0, l.jsx)(lM, {
                     theme: r,
-                    section: h,
+                    section: x,
                     handleItemSelect: function (e) {
-                        m(e);
+                        u(e);
                     },
                 }),
                 (0, l.jsx)(f.V.Panel, {
-                    id: h,
-                    "aria-labelledby": a,
+                    id: x,
                     className: lR.Om,
-                    children: o
+                    children: c
                         ? (0, l.jsx)(lP, { fillPanel: !0 })
                         : (0, l.jsx)(v.Ip, {
                               children: (0, l.jsx)("div", {
                                   className: lR.O4,
-                                  children: c ? (0, l.jsx)(lU, {}) : (0, l.jsx)(j, {}),
+                                  children: a ? (0, l.jsx)(lU, {}) : (0, l.jsx)(h, {}),
                               }),
                           }),
                 }),

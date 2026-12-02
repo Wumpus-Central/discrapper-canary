@@ -1253,6 +1253,7 @@ function nm(e) {
                                     }),
                                     (0, i.jsx)(y.D, {
                                         onClick: () => a(!0),
+                                        "aria-label": eZ.intl.string(eZ.t.cpT0Cq),
                                         children: (0, i.jsx)(tS.XSmallIcon, {
                                             size: "xs",
                                             color: "currentColor",

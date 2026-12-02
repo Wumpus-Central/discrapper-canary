@@ -3362,7 +3362,7 @@ function s3(e) {
     let n = (0, sX.f4)(e.embed);
     return null == n
         ? null
-        : (0, s.jsxs)(eL.D, {
+        : (0, s.jsxs)("div", {
               className: sq.o3,
               children: [
                   (0, s.jsxs)("div", {
