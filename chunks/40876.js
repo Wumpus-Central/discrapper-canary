@@ -673,6 +673,7 @@ let r = {
             "CLIPS_RESTART",
             "RTC_CONNECTION_VIDEO",
             "CLIPS_SAVE_CLIP",
+            "CLIPS_SAVE_CLIP_NO_OP",
             "CLIPS_PROMOTE_CLIP_CANDIDATE",
             "CLIPS_SESSION_START",
             "CLIPS_SESSION_STOP",

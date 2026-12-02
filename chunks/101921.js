@@ -9,6 +9,7 @@ var o,
     (o[(o.MINUTES_1 = s.A.Millis.MINUTE)] = "MINUTES_1"),
     (o[(o.MINUTES_2 = 2 * s.A.Millis.MINUTE)] = "MINUTES_2"),
     s.A.Millis.SECOND,
+    s.A.Millis.MINUTE,
     new i.A("Clips"),
     s.A.Millis.SECOND,
     s.A.Millis.DAY);

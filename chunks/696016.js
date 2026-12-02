@@ -23,16 +23,17 @@ var i,
     T = (((r = {}).DECOUPLED = "decoupled"), (r.STREAMER = "streamer"), (r.VOICE = "voice"), r),
     S = (((a = {})[(a.Error = 0)] = "Error"), (a[(a.Disabled = 1)] = "Disabled"), (a[(a.Enabled = 2)] = "Enabled"), a);
 let N = 6 * m.A.Millis.SECOND,
-    C = new p.A("Clips"),
-    O = 60 * m.A.Millis.SECOND;
+    C = m.A.Millis.MINUTE,
+    O = new p.A("Clips"),
+    R = 60 * m.A.Millis.SECOND;
 m.A.Millis.DAY;
-var R =
+var L =
         (((s = {}).ALL = ":all"),
         (s.APPLICATION = ":application"),
         (s.VOICE = ":voice"),
         (s.SOUNDBOARD = ":soundboard"),
         s),
-    L =
+    y =
         (((l = {}).MANUAL = "manual"),
         (l.DISTRIBUTED = "distributed"),
         (l.SHOUTING = "shouting"),
@@ -41,28 +42,29 @@ var R =
         (l.SPEAKING = "speaking"),
         (l.SOUNDBOARD = "soundboard"),
         l),
-    y =
+    D =
         (((o = {})[(o.LAUGHTER = 1)] = "LAUGHTER"),
         (o[(o.SHOUTING = 2)] = "SHOUTING"),
         (o[(o.GAME_EVENTS = 4)] = "GAME_EVENTS"),
         o),
-    D =
+    b =
         (((d = {}).UNKNOWN = "unknown"),
         (d.BELOW_MINIMUM = "below_minimum"),
         (d.MEETS_MINIMUM = "meets_minimum"),
         (d.MEETS_AUTO_ENABLE = "meets_auto_enable"),
         d),
-    b = (((c = {}).UNSET = "unset"), (c.DEFAULT = "default"), (c.USER = "user"), c),
-    v =
+    v = (((c = {}).UNSET = "unset"), (c.DEFAULT = "default"), (c.USER = "user"), c),
+    P =
         (((u = {}).MAX_CONCURRENT_SAVES = "max_concurrent_saves"),
         (u.NO_ELIGIBLE_SOURCE = "no_eligible_source"),
         (u.MODULE_NOT_LOADED = "module_not_loaded"),
         (u.BUFFER_WARMING_UP = "buffer_warming_up"),
         (u.BRIDGE_SHUTDOWN = "bridge_shutdown"),
         (u.RECORDING_NOT_READY = "recording_not_ready"),
+        (u.INSUFFICIENT_DISK_SPACE = "insufficient_disk_space"),
         u),
-    P = (((_ = {}).ORIGINAL = "original"), (_.PORTRAIT_9_16 = "9:16"), (_.LANDSCAPE_16_9 = "16:9"), _);
-function M(e) {
+    M = (((_ = {}).ORIGINAL = "original"), (_.PORTRAIT_9_16 = "9:16"), (_.LANDSCAPE_16_9 = "16:9"), _);
+function U(e) {
     switch (e) {
         case "9:16":
             return 9 / 16;
@@ -72,11 +74,11 @@ function M(e) {
             return null;
     }
 }
-var U = (((E = {}).TEXT = "text"), (E.IMAGE = "image"), E),
-    w = (((A = {}).NONE = "none"), (A.SMALL = "small"), (A.MEDIUM = "medium"), (A.LARGE = "large"), A),
-    G = (((f = {}).NONE = "none"), (f.SMALL = "small"), (f.MEDIUM = "medium"), (f.LARGE = "large"), f),
-    x = (((h = {}).CLIP = "clip"), (h.SCREENSHOT = "screenshot"), (h.VOICE_CLIP = "voice_clip"), h),
-    k =
+var w = (((E = {}).TEXT = "text"), (E.IMAGE = "image"), E),
+    G = (((A = {}).NONE = "none"), (A.SMALL = "small"), (A.MEDIUM = "medium"), (A.LARGE = "large"), A),
+    x = (((f = {}).NONE = "none"), (f.SMALL = "small"), (f.MEDIUM = "medium"), (f.LARGE = "large"), f),
+    k = (((h = {}).CLIP = "clip"), (h.SCREENSHOT = "screenshot"), (h.VOICE_CLIP = "voice_clip"), h),
+    F =
         (((I = {}).UNCLASSIFIED = "unclassified"),
         (I.KILL = "kill"),
         (I.MULTIKILL = "multikill"),
@@ -93,7 +95,7 @@ n.d(
     t,
     {},
     {
-        $D: b,
+        $D: v,
         A_: "killIds",
         CN: 0x3c0000000,
         DX: 40 / 608,
@@ -104,48 +106,50 @@ n.d(
         },
         Fv: T,
         G$: ["png", "jpg", "jpeg", "webp"],
-        GU: C,
-        Gy: L,
-        Hz: G,
+        GU: O,
+        Gy: y,
+        Hz: x,
         I4: "clip-share-watermark",
         LX: g,
-        Me: U,
+        Me: w,
         Mu: "clips_player",
         P4: S,
         QK: { fontSize: 0.06, color: "#FFFFFF", strokeWidth: "none", strokeColor: "#000000" },
-        QY: M,
+        QY: U,
         Qh: 0.21875,
         Qw: function (e, t) {
             return Math.max(0.02, Math.min(0.35, (0.5 * e) / t));
         },
-        RC: v,
+        RC: P,
         SC: ".autoclip-cache",
-        UY: w,
+        UY: G,
         Vi: N,
         Yj: 213 / 1080,
         _1: function (e) {
             if (e?.bounds != null) return e.bounds;
-            let t = M(e?.preset);
+            let t = U(e?.preset);
             return null != t ? { aspectRatio: t } : null;
         },
         _9: ["image/png", "image/jpeg", "image/webp"],
         _S: { x: 0.5, y: 0.5 },
         b1: 24 / 1080,
+        cF: 0x40000000,
         cM: (e) => `Clip - ${new Date(e).toLocaleString()}`,
-        gC: R,
-        k9: D,
+        fz: C,
+        gC: L,
+        k9: b,
         mO: { none: 0, small: 1 / 16, medium: 1 / 8, large: 0.25 },
         mY: { text: "#D53FAE", image: "#3F7FD5" },
-        nQ: x,
+        nQ: k,
         nm: "clips-gallery",
-        pZ: y,
+        pZ: D,
         pk: "#000000",
         rD: 2097152,
-        rb: k,
+        rb: F,
         sL: 0x2000000,
-        ut: O,
+        ut: R,
         w6: "image/webp",
         xv: "#00000024",
-        yz: P,
+        yz: M,
     },
 );

@@ -316,7 +316,15 @@ let ea = new (class extends W {
             Object.assign(this.actions, {
                 CLIPS_SAVE_CLIP: (e) => {
                     let { clip: t } = e;
-                    t.isCandidate || this.maybeOpenQuickBar();
+                    (t.isCandidate || this.maybeOpenQuickBar(),
+                        "auto" === t.clipMethod && ((0, ee.Ht)(!1), (0, ee.RL)()));
+                },
+                CLIPS_SAVE_CLIP_NO_OP: (e) => {
+                    let { clipMethod: t, reason: n } = e;
+                    "auto" !== t ||
+                        n !== P.RC.INSUFFICIENT_DISK_SPACE ||
+                        (0, ee.fk)() ||
+                        ((0, ee.Ht)(!0), (0, ee.XD)());
                 },
                 CLIPS_PROMOTE_CLIP_CANDIDATE: (e) => this.maybeOpenQuickBar(),
                 CLIPS_SESSION_STOP: (e) => {
@@ -325,7 +333,7 @@ let ea = new (class extends W {
                 },
                 CLIPS_SESSION_START: (e) => {
                     let { previousGameId: t } = e;
-                    null != t ? this.handleClipsReminder(t) : (0, ee.kF)();
+                    null != t ? this.handleClipsReminder(t) : ((0, ee.Ht)(!1), (0, ee.kF)(), (0, ee.RL)());
                 },
                 RPC_SERVER_READY: () => this.installGameEventIntegrations(),
                 CLIPS_APPLY_DEFAULT_SETTINGS: (e) => {
@@ -353,14 +361,15 @@ let ea = new (class extends W {
         null == e || (0 !== v.Ay.getGameClipIds(e).length && (Z.MZ.getState().isOpen || (0, Z.w9)()));
     }
     handleClipsReminder(e) {
-        if (null == e || !v.Ay.canShowReminders()) return;
-        let t = v.Ay.getLastClipsSession();
-        if (null == t || !t.hasClips) return;
-        let n = !v.Ay.getSettings().showPovClipsInGallery;
-        t.clipIds.some((t) => {
-            let i = v.Ay.getClipById(t);
-            return null != i && i.applicationId === e && (!n || !(0, Q.kD)(i));
-        }) && (0, ee.M8)(e);
+        let t = (0, ee.fk)();
+        if (((0, ee.Ht)(!1), null == e || !v.Ay.canShowReminders())) return;
+        let n = v.Ay.getLastClipsSession();
+        if (null == n || !n.hasClips) return;
+        let i = !v.Ay.getSettings().showPovClipsInGallery;
+        n.clipIds.some((t) => {
+            let n = v.Ay.getClipById(t);
+            return null != n && n.applicationId === e && (!i || !(0, Q.kD)(n));
+        }) && ((0, ee.M8)(e, { showDiskSpaceNotice: t }), t && (0, ee.RL)());
     }
     maybeOfferAutoclipsEaUpsell(e) {
         let { games: t, removed: n } = e;

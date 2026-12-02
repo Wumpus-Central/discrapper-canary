@@ -400,7 +400,8 @@ let Z = new J(a.h, {
         },
         CLIPS_SAVE_CLIP_NO_OP: function (e) {
             let { reason: t } = e;
-            (t === u.RC.BUFFER_WARMING_UP || t === u.RC.BRIDGE_SHUTDOWN) && (S = Math.max(S - 1, 0));
+            (t === u.RC.BUFFER_WARMING_UP || t === u.RC.BRIDGE_SHUTDOWN || t === u.RC.INSUFFICIENT_DISK_SPACE) &&
+                (S = Math.max(S - 1, 0));
         },
         CLIPS_CLEAR_LAST_CLIPS_SESSION: function () {
             if (null == M) return !1;

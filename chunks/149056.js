@@ -5,7 +5,8 @@ var r,
 (((r = {})[(r.SECONDS_30 = 30 * l.A.Millis.SECOND)] = "SECONDS_30"),
     (r[(r.MINUTES_1 = l.A.Millis.MINUTE)] = "MINUTES_1"),
     (r[(r.MINUTES_2 = 2 * l.A.Millis.MINUTE)] = "MINUTES_2"),
-    l.A.Millis.SECOND);
+    l.A.Millis.SECOND,
+    l.A.Millis.MINUTE);
 let o = new i.A("Clips");
 (l.A.Millis.SECOND,
     l.A.Millis.DAY,

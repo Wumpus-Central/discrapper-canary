@@ -498,9 +498,9 @@ async function ef(e) {
                     (await s.A.fileManager.createDirectoryIfNotExists(f, A));
                 let {
                     duration: n,
-                    clipStats: i,
-                    thumbnail: a,
-                    metadata: l,
+                    clipStats: a,
+                    thumbnail: l,
+                    metadata: d,
                 } = await L.saveClipEx({
                     filepath: R,
                     metadata: D,
@@ -510,6 +510,7 @@ async function ef(e) {
                     trimStartMs: x,
                     trimEndMs: k,
                     userId: null != h.A.getCurrentUserActiveStream() ? I.default.getId() : void 0,
+                    freeSpaceRequiredBytes: "auto" === i ? 5 * b.cF : 0,
                 });
                 if (o && null != c && y.Ay.getEnableAutoclipping())
                     try {
@@ -545,10 +546,10 @@ async function ef(e) {
                     } catch (e) {
                         b.GU.warn("Failed to build candidate clip analytics; emitting clip_saved without them:", e);
                     }
-                let d = O.u2(v, i, m, e);
-                if (null != l) t = JSON.parse(l);
+                let u = O.u2(v, a, m, e);
+                if (null != d) t = JSON.parse(d);
                 else {
-                    if (((m.length = n), void 0 !== a)) m.thumbnail = a;
+                    if (((m.length = n), void 0 !== l)) m.thumbnail = l;
                     else {
                         let e = "";
                         try {
@@ -561,13 +562,17 @@ async function ef(e) {
                     t = m;
                 }
                 return (
-                    S.default.track(ei.HAw.CLIP_SAVED, d),
+                    S.default.track(ei.HAw.CLIP_SAVED, u),
                     b.GU.info(`Clip save succeeded with ${n}ms and thumbnail ${t.thumbnail.length} bytes thumbnail.`),
-                    { ...t, filepath: R, sizeBytes: i.clipSizeBytes }
+                    { ...t, filepath: R, sizeBytes: a.clipSizeBytes }
                 );
             } catch (e) {
                 if (!("errorMessage" in e)) throw (S.default.track(ei.HAw.CLIP_SAVE_FAILURE, { ...O.lc(), ...v }), e);
-                if (e.errorAt !== b.RC.BUFFER_WARMING_UP && e.errorAt !== b.RC.BRIDGE_SHUTDOWN) {
+                if (
+                    e.errorAt !== b.RC.BUFFER_WARMING_UP &&
+                    e.errorAt !== b.RC.BRIDGE_SHUTDOWN &&
+                    e.errorAt !== b.RC.INSUFFICIENT_DISK_SPACE
+                ) {
                     let t = O.WR(v, e);
                     S.default.track(ei.HAw.CLIP_SAVE_FAILURE, t);
                 }
@@ -664,7 +669,9 @@ async function ef(e) {
                     ? b.RC.BUFFER_WARMING_UP
                     : e === b.RC.BRIDGE_SHUTDOWN
                       ? b.RC.BRIDGE_SHUTDOWN
-                      : null;
+                      : e === b.RC.INSUFFICIENT_DISK_SPACE
+                        ? b.RC.INSUFFICIENT_DISK_SPACE
+                        : null;
         null != i
             ? (b.GU.warn(`Clip save no-op (${i}): ${n ?? i}`),
               H?.stop(),
