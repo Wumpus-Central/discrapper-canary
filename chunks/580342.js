@@ -1,20 +1,20 @@
-var e = n(582128),
-    a = n(853555);
-n.d(
-    l,
+var n = l(582128),
+    i = l(853555);
+l.d(
+    e,
     {},
     {
         A: function (t) {
-            e.useEffect(() => {
-                let l = new Set();
-                function n() {
-                    let n = (0, a.UJ)(t);
-                    null == n || n.inert || ((n.inert = !0), l.add(n));
+            n.useEffect(() => {
+                let e = new Set();
+                function l() {
+                    let l = (0, i.UJ)(t);
+                    null == l || l.inert || ((l.inert = !0), e.add(l));
                 }
-                n();
-                let e = setInterval(n, 250);
+                l();
+                let n = setInterval(l, 250);
                 return () => {
-                    for (let t of (clearInterval(e), l)) t.inert = !1;
+                    for (let t of (clearInterval(n), e)) t.inert = !1;
                 };
             }, [t]);
         },

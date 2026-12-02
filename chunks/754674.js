@@ -1,23 +1,23 @@
-function i(e, t) {
+function l(e, t) {
     return e.position.order - t.position.order;
 }
-function r(e) {
+function i(e) {
     return [
         e
             .filter((e) => {
                 let { position: t } = e;
                 return 1 !== t.column;
             })
-            .sort(i),
+            .sort(l),
         e
             .filter((e) => {
                 let { position: t } = e;
                 return 1 === t.column;
             })
-            .sort(i),
+            .sort(l),
     ];
 }
-function a(e) {
+function r(e) {
     return e.flatMap((e, t) =>
         e.map((e, n) =>
             e.position.column === t && e.position.order === n ? e : { ...e, position: { column: t, order: n } },
@@ -28,14 +28,14 @@ n.d(
     t,
     {},
     {
-        Gm: function (e, t, n, i) {
-            let l = e.find((e) => {
+        Gm: function (e, t, n, l) {
+            let a = e.find((e) => {
                 let { id: n } = e;
                 return n === t;
             });
-            if (null == l) return null;
-            let s = r(e),
-                d = [
+            if (null == a) return null;
+            let s = i(e),
+                o = [
                     s[0].filter((e) => {
                         let { id: n } = e;
                         return n !== t;
@@ -45,41 +45,41 @@ n.d(
                         return n !== t;
                     }),
                 ],
-                u = d[+(1 === n)];
-            return (u.splice(Math.max(0, Math.min(i, u.length)), 0, l), a(d));
+                d = o[+(1 === n)];
+            return (d.splice(Math.max(0, Math.min(l, d.length)), 0, a), r(o));
         },
-        O6: function (e, t, n, i) {
-            let r =
-                    null == i
+        O6: function (e, t, n, l) {
+            let i =
+                    null == l
                         ? e
                         : e.filter((e) => {
                               let { id: t } = e;
-                              return t !== i;
+                              return t !== l;
                           }),
-                a = (
-                    null == i
+                r = (
+                    null == l
                         ? t
                         : t.filter((e) => {
                               let { id: t } = e;
-                              return t !== i;
+                              return t !== l;
                           })
                 )[n];
-            if (null == a) return r.length;
-            let l = r.findIndex((e) => {
+            if (null == r) return i.length;
+            let a = i.findIndex((e) => {
                 let { id: t } = e;
-                return t === a.id;
+                return t === r.id;
             });
-            return -1 === l ? r.length : l;
+            return -1 === a ? i.length : a;
         },
         QD: function (e, t, n) {
-            let i = r(e),
-                l = i[+(n?.column === 1)],
-                s = n?.index ?? l.length;
-            return (l.splice(Math.max(0, Math.min(s, l.length)), 0, t), a(i));
+            let l = i(e),
+                a = l[+(n?.column === 1)],
+                s = n?.index ?? a.length;
+            return (a.splice(Math.max(0, Math.min(s, a.length)), 0, t), r(l));
         },
-        Rl: r,
+        Rl: i,
         W$: function (e) {
-            return a(r(e));
+            return r(i(e));
         },
     },
 );

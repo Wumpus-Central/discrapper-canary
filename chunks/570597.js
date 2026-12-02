@@ -1,22 +1,22 @@
-var t = n(792996);
+var i = n(792996);
 n.d(
-    e,
+    t,
     {},
     {
-        X: function (l, e) {
-            let n = e ?? l.length;
+        X: function (e, t) {
+            let n = t ?? e.length;
             return 0 === n
                 ? ""
                 : 1 === n
-                  ? t.intl.formatToPlainString(t.t["8s9z8P"], { first: l[0] })
+                  ? i.intl.formatToPlainString(i.t["8s9z8P"], { first: e[0] })
                   : 2 === n
-                    ? t.intl.formatToPlainString(t.t["i0K/dw"], { first: l[0], second: l[1] })
+                    ? i.intl.formatToPlainString(i.t["i0K/dw"], { first: e[0], second: e[1] })
                     : 3 === n
-                      ? t.intl.formatToPlainString(t.t["/KSOKY"], { first: l[0], second: l[1], third: l[2] })
-                      : t.intl.formatToPlainString(t.t.xpU76u, {
-                            first: l[0],
-                            second: l[1],
-                            third: l[2],
+                      ? i.intl.formatToPlainString(i.t["/KSOKY"], { first: e[0], second: e[1], third: e[2] })
+                      : i.intl.formatToPlainString(i.t.xpU76u, {
+                            first: e[0],
+                            second: e[1],
+                            third: e[2],
                             count: n - 3,
                         });
         },

@@ -36,37 +36,37 @@ let h = new f(i.h, {
 });
 var g = e(786986);
 let A = { pending: null },
-    _ = A;
-class b extends u.Ay.PersistedStore {
+    b = A;
+class S extends u.Ay.PersistedStore {
     static displayName = "ConjurePublishEvalStore";
     static persistKey = "ConjurePublishEval";
     initialize(t) {
         let n = t?.pending ?? null;
-        _ = null == n || (0, g.tS)(n, Date.now()) ? A : { pending: n };
+        b = null == n || (0, g.tS)(n, Date.now()) ? A : { pending: n };
     }
     getState() {
-        return _;
+        return b;
     }
     getPending() {
-        return _.pending;
+        return b.pending;
     }
 }
-function S(t) {
+function _(t) {
     let { projectId: n, publishTurnId: e } = t,
-        { pending: l } = _;
-    return null != l && l.projectId === n && l.publishTurnId === e && ((_ = { pending: null }), !0);
+        { pending: l } = b;
+    return null != l && l.projectId === n && l.publishTurnId === e && ((b = { pending: null }), !0);
 }
 function I(t) {
     let { projectId: n } = t;
-    return _.pending?.projectId === n && ((_ = { pending: null }), !0);
+    return b.pending?.projectId === n && ((b = { pending: null }), !0);
 }
-let m = new b(i.h, {
+let m = new S(i.h, {
     CONJURE_PUBLISH_EVAL_PENDING: function (t) {
         let { pending: n } = t;
-        return ((_ = { pending: n }), !0);
+        return ((b = { pending: n }), !0);
     },
-    CONJURE_PUBLISH_EVAL_SUBMITTED: S,
-    CONJURE_PUBLISH_EVAL_DISMISSED: S,
+    CONJURE_PUBLISH_EVAL_SUBMITTED: _,
+    CONJURE_PUBLISH_EVAL_DISMISSED: _,
     CONJURE_PROJECT_DELETE_SUCCESS: I,
     CONJURE_PUBLISH_EVAL_PROJECT_GONE: I,
 });

@@ -25,8 +25,8 @@ var _ = e(454908),
     E = e(129230),
     T = e(913659),
     N = e(486020),
-    h = e(20805),
-    C = e(327098),
+    C = e(20805),
+    h = e(327098),
     v = e(652215),
     y = e(487887),
     S = e(792996);
@@ -45,7 +45,7 @@ function j(t) {
 function O(t) {
     let n,
         { entry: e, showCoverImage: l = !0, trackingSource: i } = t,
-        { activity: a, activityApplication: r, fallbackApplication: s } = (0, C.A)(e),
+        { activity: a, activityApplication: r, fallbackApplication: s } = (0, h.A)(e),
         o = s ?? r,
         { largeImage: c, smallImage: u } = b(a, r),
         { largeImage: d } = P(a, o),
@@ -53,14 +53,14 @@ function O(t) {
         { data: x } = (0, _.I)(A),
         m = x?.getCoverURL(),
         f =
-            (0, h.Tq)(e) && e.extra.entries.length > 0
+            (0, C.Tq)(e) && e.extra.entries.length > 0
                 ? { src: e.extra.entries[0].media.image_url }
-                : (0, h.Lf)(e)
+                : (0, C.Lf)(e)
                   ? {
                         src: (0, T.uD)(e.extra.application_id, e.extra.media_assets_large_image, y.iu.LARGE),
                         alt: e.extra.media_title,
                     }
-                  : (0, h.p6)(e)
+                  : (0, C.p6)(e)
                     ? { src: e.extra.media.image_url }
                     : void 0;
     return (

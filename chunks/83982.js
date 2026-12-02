@@ -25,14 +25,14 @@ var l = n(477900),
     _ = n(530804),
     N = n(46653),
     w = n(24898),
-    k = n(531685),
-    R = n(562153),
+    R = n(531685),
+    k = n(562153),
     L = n(51082),
     T = n(566566),
     D = n(289552),
     M = n(652215),
-    O = n(731854),
-    P = n(792996),
+    P = n(731854),
+    O = n(792996),
     G = n(584841);
 let V = o._3.SIZE_80,
     F = o._3.SIZE_40;
@@ -61,14 +61,14 @@ n.d(
                 { user: $, streamId: B, speaking: K } = t,
                 Y = $.id === W,
                 Z = (0, L.Ay)(t),
-                X = (0, s.bG)([k.A], () => k.A.isFocused()),
+                X = (0, s.bG)([R.A], () => R.A.isFocused()),
                 Q = (0, s.bG)([S.A], () => S.A.getWindowFocused(M.MLl.CHANNEL_CALL_POPOUT)),
                 q = (0, s.bG)([w.Ay], () => null != $.id && w.Ay.isLocalVideoDisabled($.id, (0, h.A)(t.type)), [
                     $.id,
                     t.type,
                 ]),
                 J = (0, E.A)(n.guild_id, $.id),
-                ee = R.Ay.getName(n.getGuildId(), n.id, $) + (J ? ` ${P.intl.string(P.t["pFO/Ph"])}` : ""),
+                ee = k.Ay.getName(n.getGuildId(), n.id, $) + (J ? ` ${O.intl.string(O.t["pFO/Ph"])}` : ""),
                 et = K && (Q || X),
                 en = o < 124 ? F : V,
                 { avatarSrc: el, avatarDecorationSrc: ei } = (0, b.A)({
@@ -78,7 +78,7 @@ n.d(
                     animateOnHover: !et,
                 }),
                 er = (0, s.bG)([f.A], () => f.A.getSelectedParticipant(n.id)),
-                ea = (0, v.A)(O.x.DEFAULT, t.user.id),
+                ea = (0, v.A)(P.x.DEFAULT, t.user.id),
                 es = (0, x.A)(t.user.id),
                 eo = (0, I.e)(n, "UserTile"),
                 eu = { channel: n, selectedParticipant: er, user: $, isStageUnifiedCall: eo },
@@ -90,7 +90,7 @@ n.d(
                 let { channel: e, selectedParticipant: t, user: n, isStageUnifiedCall: l } = ec.current;
                 !l && e.isGuildStageVoice() && !Z && t?.id === n.id && p.A.selectParticipant(e.id, null);
             }, [Z]),
-            r && !q && !D && Z && !u && null != z && w.Ay.supports(O.O5.VIDEO))
+            r && !q && !D && Z && !u && null != z && w.Ay.supports(P.O5.VIDEO))
                 ? null != ea && null == es
                     ? (0, l.jsx)(T.A, { avError: ea, userId: t.id, width: o, selected: u })
                     : (0, l.jsx)(
@@ -132,7 +132,7 @@ n.d(
                 p = (0, s.bG)([y.A], () => y.A.videoBackgroundUnavailable);
             return r
                 ? (0, l.jsx)(u.m, {
-                      text: P.intl.string(P.t["6mh541"]),
+                      text: O.intl.string(O.t["6mh541"]),
                       position: "bottom",
                       children: (0, l.jsx)("div", {
                           className: a()(G.h5, G.bG),
@@ -141,7 +141,7 @@ n.d(
                   })
                 : i
                   ? (0, l.jsx)(u.m, {
-                        text: P.intl.string(P.t.HFwRpk),
+                        text: O.intl.string(O.t.HFwRpk),
                         position: "bottom",
                         children: (0, l.jsx)("div", {
                             className: G.bG,
@@ -150,7 +150,7 @@ n.d(
                     })
                   : n.user.id === o && p
                     ? (0, l.jsx)(u.m, {
-                          text: P.intl.string(P.t["8n9gj5"]),
+                          text: O.intl.string(O.t["8n9gj5"]),
                           position: "bottom",
                           children: (0, l.jsx)("div", {
                               className: G.bG,

@@ -19,8 +19,8 @@ var l = e(477900),
     E = e(573648),
     T = e(541806),
     N = e(261020),
-    h = e(83971),
-    C = e(780964),
+    C = e(83971),
+    h = e(780964),
     v = e(766075),
     y = e(417869),
     S = e(652215),
@@ -71,14 +71,14 @@ function W(t) {
                     let { user: n, entry: e, display: i, onAction: a, onClose: r } = t,
                         s = (0, I.bG)([D.default], () => D.default.getCurrentUser()?.id === n.id),
                         o = (0, I.bG)([G.A], () => G.A.hasConnectedAccount());
-                    if ("recent" !== i || !(0, h.F3)(e)) return null;
+                    if ("recent" !== i || !(0, C.F3)(e)) return null;
                     if (!o)
                         return (0, l.jsx)(d.Dr, {
                             id: "connect-spotify",
                             label: j.intl.formatToPlainString(j.t.XWSHTb, { platform: V.HD }),
                             action: () => {
                                 (a?.({ action: "PRESS_CONNECT_SPOTIFY_MENU_ITEM" }),
-                                    (0, v.openUserSettings)(C.X.CONNECTIONS_CATEGORY),
+                                    (0, v.openUserSettings)(h.X.CONNECTIONS_CATEGORY),
                                     r?.());
                             },
                         });
@@ -115,7 +115,7 @@ function W(t) {
                 (function (t) {
                     let { activity: n, entry: e, display: i, onAction: a, onClose: r } = t,
                         s = (0, I.bG)([y.A], () => null != y.A.getAccount(null, S.fg2.CRUNCHYROLL));
-                    if (!(0, T.A)(n) && !(0, h.CU)(e)) return null;
+                    if (!(0, T.A)(n) && !(0, C.CU)(e)) return null;
                     if (!s)
                         return (0, l.jsx)(d.Dr, {
                             id: "connect-crunchyroll",
@@ -124,11 +124,11 @@ function W(t) {
                             }),
                             action: () => {
                                 (a?.({ action: "PRESS_CONNECT_CRUNCHYROLL_MENU_ITEM" }),
-                                    (0, v.openUserSettings)(C.X.CONNECTIONS_CATEGORY),
+                                    (0, v.openUserSettings)(h.X.CONNECTIONS_CATEGORY),
                                     r?.());
                             },
                         });
-                    if ("recent" !== i || !(0, h.CU)(e)) return null;
+                    if ("recent" !== i || !(0, C.CU)(e)) return null;
                     let o = e.extra.url;
                     return null == o || "" === o
                         ? null

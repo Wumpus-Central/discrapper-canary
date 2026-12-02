@@ -1,13 +1,13 @@
 var a = o(323384),
     l = o(757789),
-    r = o(26137),
-    n = o(430392),
+    d = o(26137),
+    p = o(430392),
     u = o(231483);
-let d = {
+let r = {
     app: a.AppsIcon,
     overlay: l.WindowTopIcon,
-    profile_widget: r.UserCircleIcon,
-    bot: n.RobotIcon,
+    profile_widget: d.UserCircleIcon,
+    bot: p.RobotIcon,
     automod: u.ShieldIcon,
 };
-o.d(e, {}, { d: d });
+o.d(e, {}, { d: r });

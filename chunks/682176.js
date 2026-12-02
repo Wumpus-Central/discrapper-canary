@@ -1,29 +1,29 @@
 (i(938796), i(321073));
 var n = i(477900),
-    l = i(582128),
-    a = i(503698),
-    s = i.n(a),
+    a = i(582128),
+    l = i(503698),
+    s = i.n(l),
     o = i(665260),
     r = i(855986),
     d = i(876230),
     c = i(26137),
     u = i(534890),
     p = i(268218),
-    h = i(614269),
-    m = i(829097),
+    m = i(614269),
+    h = i(829097),
     g = i(734057),
     C = i(501687),
-    v = i(54563),
-    w = i(349897),
-    S = i(394039),
+    S = i(54563),
+    v = i(349897),
+    b = i(394039),
     _ = i(215655),
-    b = i(802976),
-    I = i(696016),
-    k = i(652215),
-    A = i(636107),
+    k = i(802976),
+    w = i(696016),
+    y = i(652215),
+    I = i(636107),
     M = i(792996),
-    y = i(324973);
-let f = (0, p.qT)({
+    A = i(324973);
+let P = (0, p.qT)({
     createPromise: () =>
         Promise.all([
             i.e(985768),
@@ -37,7 +37,7 @@ let f = (0, p.qT)({
         ]).then(i.bind(i, 973513)),
     webpackId: 973513,
     name: "DiscordVideoPlayer",
-    renderLoader: () => (0, n.jsx)("div", { className: y.Lq }),
+    renderLoader: () => (0, n.jsx)("div", { className: A.Lq }),
 });
 i.d(
     t,
@@ -47,103 +47,103 @@ i.d(
             let {
                     attachment: t,
                     posterUrl: i,
-                    className: a,
+                    className: l,
                     autoPlay: p,
-                    src: x,
-                    fillContainer: T = !1,
-                    minWidth: V = 500,
-                    maxWidth: E = 1 / 0,
-                    maxHeight: P = 1 / 0,
-                    channelId: R,
-                    messageId: B,
-                    showTextContent: U = E >= 250,
-                    showParticipants: N = !0,
-                    volume: F,
-                    autoMute: j,
-                    onVolumeChange: G,
-                    onMutedChange: L,
-                    onClick: H,
+                    src: V,
+                    fillContainer: f = !1,
+                    minWidth: x = 500,
+                    maxWidth: T = 1 / 0,
+                    maxHeight: E = 1 / 0,
+                    channelId: B,
+                    messageId: R,
+                    showTextContent: U = T >= 250,
+                    showParticipants: F = !0,
+                    volume: G,
+                    autoMute: N,
+                    onVolumeChange: j,
+                    onMutedChange: H,
+                    onClick: L,
                     onContextMenu: O,
-                    onPlay: Z,
+                    onPlay: q,
                     onSeekRequest: D,
-                    initialTimeSec: q,
-                    onEnded: K,
-                    allowFullScreen: Q = !0,
-                    playerRef: W,
+                    initialTimeSec: K,
+                    onEnded: Q,
+                    allowFullScreen: W = !0,
+                    playerRef: Y,
                 } = e,
-                Y = t.width ?? 0,
-                J = t.height ?? 0,
-                X = (0, r.bG)([g.A], () => g.A.getBasicChannel(R)?.guild_id, [R]),
-                z = Y > 0 && J > 0 ? Y / J : 16 / 9;
-            (z > 2 || z < 1) && (z = 16 / 9);
-            let $ = l.useRef(null),
-                ee = W ?? $;
+                X = t.width ?? 0,
+                Z = t.height ?? 0,
+                z = (0, r.bG)([g.A], () => g.A.getBasicChannel(B)?.guild_id, [B]),
+                J = X > 0 && Z > 0 ? X / Z : 16 / 9;
+            (J > 2 || J < 1) && (J = 16 / 9);
+            let $ = a.useRef(null),
+                ee = Y ?? $;
             (0, _.A)(t.id, ee, D);
-            let et = Math.min(Y > 0 ? Y : V, E),
-                ei = et / z;
-            (ei > P && (et = (ei = P) * z), et < V && (ei = (et = V) / z));
-            let en = Math.round(Math.min(et, E)),
-                el = Math.round(Math.min(ei, P)),
-                ea = (0, S.s)(i, t, en, el),
-                [es, eo] = l.useState(!1),
-                [er, ed] = l.useState(!0),
-                [ec, eu] = l.useState(!0),
-                [ep, eh] = l.useState(0),
-                em = l.useRef(0),
-                eg = l.useCallback(
+            let et = Math.min(X > 0 ? X : x, T),
+                ei = et / J;
+            (ei > E && (et = (ei = E) * J), et < x && (ei = (et = x) / J));
+            let en = Math.round(Math.min(et, T)),
+                ea = Math.round(Math.min(ei, E)),
+                el = (0, b.s)(i, t, en, ea),
+                [es, eo] = a.useState(!1),
+                [er, ed] = a.useState(!0),
+                [ec, eu] = a.useState(!0),
+                [ep, em] = a.useState(0),
+                eh = a.useRef(0),
+                eg = a.useCallback(
                     (e, t) => {
                         t !== d.KB.BUFFERING_RECOVERY &&
                             e === d.Q6.PLAYING &&
-                            Z?.(t !== d.KB.USER, 1e3 * em.current, 1e3 * ep);
+                            q?.(t !== d.KB.USER, 1e3 * eh.current, 1e3 * ep);
                     },
-                    [ep, Z],
+                    [ep, q],
                 ),
-                eC = l.useCallback((e, t) => {
-                    ((em.current = e), Number.isFinite(t) && t > 0 && eh((e) => (e === t ? e : t)));
+                eC = a.useCallback((e, t) => {
+                    ((eh.current = e), Number.isFinite(t) && t > 0 && em((e) => (e === t ? e : t)));
                 }, []),
-                ev = l.useMemo(
+                eS = a.useMemo(
                     () => t.clip_events_timeline?.some((e) => null != e.speaking) ?? !1,
                     [t.clip_events_timeline],
                 ),
-                ew = (0, o.Lt)(t.flags ?? 0, k.sbO.HAS_TIMELINE_COMMENTS),
-                eS = l.useMemo(() => {
+                ev = (0, o.Lt)(t.flags ?? 0, y.sbO.HAS_TIMELINE_COMMENTS),
+                eb = a.useMemo(() => {
                     let e = [];
                     return (
-                        ev &&
+                        eS &&
                             e.push({
                                 id: "speaking-indicators",
                                 iconComponent: c.UserCircleIcon,
-                                label: M.intl.string(A.default.hFWVZQ),
+                                label: M.intl.string(I.default.hFWVZQ),
                                 active: er,
                                 onClick: () => ed((e) => !e),
                                 "data-testid": "clips-player-speaking-indicators-toggle",
                             }),
-                        ew &&
+                        ev &&
                             e.push({
                                 id: "timeline-comments",
                                 iconComponent: u.ChatIcon,
-                                label: M.intl.string(A.default.XfP4bO),
+                                label: M.intl.string(I.default.XfP4bO),
                                 active: ec,
                                 onClick: () => eu((e) => !e),
                                 "data-testid": "clips-player-timeline-comments-toggle",
                             }),
                         e
                     );
-                }, [ev, er, ew, ec]),
-                e_ = (0, m._)({ location: I.Mu }).externalAnalyticsEnabled,
-                eb = l.useMemo(
+                }, [eS, er, ev, ec]),
+                e_ = (0, h._)({ location: w.Mu }).externalAnalyticsEnabled,
+                ek = a.useMemo(
                     () =>
                         e_
                             ? {
-                                  contentId: x.split("?")[0],
-                                  videoStreamType: h.u.isHlsUrl(x) ? "hls" : "mp4",
+                                  contentId: V.split("?")[0],
+                                  videoStreamType: m.u.isHlsUrl(V) ? "hls" : "mp4",
                                   contentType: "clips",
                                   title: t.title,
                               }
                             : void 0,
-                    [e_, x, t.title],
+                    [e_, V, t.title],
                 ),
-                eI = l.useMemo(
+                ew = a.useMemo(
                     () =>
                         t.clip_participants?.map((e) => {
                             let { id: t } = e;
@@ -151,92 +151,92 @@ i.d(
                         }) ?? [],
                     [t.clip_participants],
                 ),
-                [ek, eA] = l.useState(!1),
-                eM = l.useCallback(
+                [ey, eI] = a.useState(!1),
+                eM = a.useCallback(
                     (e) => {
                         let {
                             playerState: i,
-                            isControlBarExpanded: l,
-                            videoRef: a,
+                            isControlBarExpanded: a,
+                            videoRef: l,
                             isActive: s,
                             isVolumeExpanded: o,
                             controlBarAnimationSpring: r,
                         } = e;
-                        return (0, n.jsx)(v.A, {
+                        return (0, n.jsx)(S.A, {
                             attachment: t,
                             controlBarAnimationSpring: r,
-                            guildId: X,
+                            guildId: z,
                             isFullScreen: es,
-                            showParticipants: N,
+                            showParticipants: F,
                             showTextContent: U,
-                            channelId: R,
-                            messageId: B,
+                            channelId: B,
+                            messageId: R,
                             showSpeakingIndicators: er,
-                            clipUserIds: eI,
+                            clipUserIds: ew,
                             durationSeconds: ep,
                             playerState: i,
-                            isControlBarExpanded: l,
-                            videoRef: a,
+                            isControlBarExpanded: a,
+                            videoRef: l,
                             isActive: s,
                             isVolumeExpanded: o,
                             showTimelineComments: ec,
-                            isGridView: ek,
-                            setIsGridView: eA,
+                            isGridView: ey,
+                            setIsGridView: eI,
                         });
                     },
-                    [t, X, es, N, U, R, B, er, eI, ep, ec, ek],
+                    [t, z, es, F, U, B, R, er, ew, ep, ec, ey],
                 ),
-                ey = (0, w.T)(t.clip_events_timeline ?? [], t.application?.id, t.duration_secs ?? ep),
-                ef = (0, b.A)({ attachment: t, channelId: R, guildId: X, messageId: B, width: en, height: el }),
-                ex = l.useCallback(
+                eA = (0, v.T)(t.clip_events_timeline ?? [], t.application?.id, t.duration_secs ?? ep),
+                eP = (0, k.A)({ attachment: t, channelId: B, guildId: z, messageId: R, width: en, height: ea }),
+                eV = a.useCallback(
                     (e) =>
-                        null == ef
+                        null == eP
                             ? null
                             : (0, n.jsx)(C.A, {
                                   ...e,
-                                  original: ef.original,
-                                  subSources: ef.subSources,
-                                  isGridView: ek,
-                                  setIsGridView: eA,
-                                  suppressSourceSelection: ek,
+                                  original: eP.original,
+                                  subSources: eP.subSources,
+                                  isGridView: ey,
+                                  setIsGridView: eI,
+                                  suppressSourceSelection: ey,
                               }),
-                    [ef, ek],
+                    [eP, ey],
                 );
             return (0, n.jsx)("div", {
-                className: s()(y.kL, { [y.HA]: T }, a),
+                className: s()(A.kL, { [A.HA]: f }, l),
                 onClick: (e) => e.stopPropagation(),
                 onContextMenu: O,
-                style: T ? void 0 : { width: en, height: el },
-                children: (0, n.jsx)(f, {
-                    src: x,
+                style: f ? void 0 : { width: en, height: ea },
+                children: (0, n.jsx)(P, {
+                    src: V,
                     downloadUrl: t.url,
-                    renderVideo: null != ef ? ex : void 0,
+                    renderVideo: null != eP ? eV : void 0,
                     downloadContentType: t.content_type,
-                    extraButtons: eS,
-                    poster: ea,
+                    extraButtons: eb,
+                    poster: el,
                     autoplay: p,
                     initialActive: !1,
-                    initialTimeSec: q,
-                    initialVolume: F,
-                    initialMuted: j,
-                    onVolumeChange: G,
-                    onMutedChange: L,
+                    initialTimeSec: K,
+                    initialVolume: G,
+                    initialMuted: N,
+                    onVolumeChange: j,
+                    onMutedChange: H,
                     onProgressUpdate: eC,
                     orientation: "landscape",
-                    timelineIndicatorConfig: ey,
+                    timelineIndicatorConfig: eA,
                     minWidth: 0,
                     minHeight: 0,
                     loadingSpinnerPosition: "center",
                     renderPersistentOverlay: eM,
                     parentTransitionState: null,
                     onFullscreenChange: eo,
-                    onClick: H,
+                    onClick: L,
                     onPlayerStateChange: eg,
-                    onEnded: K,
-                    withVideoHalo: !ek,
-                    objectFit: T ? "cover" : void 0,
-                    muxContentMetadata: eb,
-                    hideFullScreenBtn: !Q,
+                    onEnded: Q,
+                    withVideoHalo: !ey,
+                    objectFit: f ? "cover" : void 0,
+                    muxContentMetadata: ek,
+                    hideFullScreenBtn: !W,
                     hideSkipButtons: !0,
                     compactTimeDisplay: !0,
                     autoHideVolumeSlider: !0,
@@ -248,7 +248,7 @@ i.d(
             });
         },
         v: function () {
-            f.preload();
+            P.preload();
         },
     },
 );

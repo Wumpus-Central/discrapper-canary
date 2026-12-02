@@ -13,11 +13,11 @@ var l = n(284009),
     g = n(149468),
     h = n(448741),
     A = n(857071),
-    I = n(458914),
-    p = n(505527),
-    C = n(9842),
-    m = n(46653),
-    E = n(734057),
+    C = n(458914),
+    I = n(505527),
+    p = n(9842),
+    E = n(46653),
+    m = n(734057),
     v = n(31717),
     w = n(834942),
     R = n(596344),
@@ -25,8 +25,8 @@ var l = n(284009),
     P = n(491037),
     y = n(335759),
     L = n(862780),
-    b = n(951727),
-    O = n(652215),
+    O = n(951727),
+    b = n(652215),
     x = n(792996);
 function D(e, t) {
     let n = [...t],
@@ -46,13 +46,13 @@ function U(e) {
         confirmText: x.intl.string(x.t["9VLmlZ"]),
         cancelText: x.intl.string(x.t["2m+Sqk"]),
         onConfirm: () => {
-            _.A.joinGuild(t, { source: O.Q4z.POLL_ALERT }).catch(h._);
+            _.A.joinGuild(t, { source: b.Q4z.POLL_ALERT }).catch(h._);
         },
     });
 }
 function N(e) {
     let { channelId: t, messageId: n, answerId: l } = e,
-        i = E.A.getChannel(t);
+        i = m.A.getChannel(t);
     if (null == i) return;
     if (A.A.isLurking(i.guild_id))
         return void U({ guildId: i.guild_id, title: x.intl.string(x.t["7LpysO"]), body: x.intl.string(x.t["5sHHoy"]) });
@@ -81,7 +81,7 @@ async function j(e) {
         i = M({ channelId: t, messageId: n }),
         r = s().difference(i, l),
         a = s().difference(l, i),
-        u = m.default.getId(),
+        u = E.default.getId(),
         c = [
             ...r.map((e) => ({ type: "MESSAGE_REACTION_REMOVE", id: e })),
             ...a.map((e) => ({ type: "MESSAGE_REACTION_ADD", id: e })),
@@ -96,7 +96,7 @@ async function j(e) {
                     emoji: { id: l, name: l },
                     userId: u,
                     optimistic: !0,
-                    reactionType: p.v6.VOTE,
+                    reactionType: I.v6.VOTE,
                 });
             return e;
         });
@@ -104,7 +104,7 @@ async function j(e) {
 }
 async function G(e) {
     let { channelId: t, messageId: n } = e,
-        l = E.A.getChannel(t);
+        l = m.A.getChannel(t);
     if (null == l) return;
     if (A.A.isLurking(l.guild_id))
         return void U({ guildId: l.guild_id, title: x.intl.string(x.t.Qic1FD), body: x.intl.string(x.t["5sHHoy"]) });
@@ -153,11 +153,11 @@ n.d(
                         let { channelId: t, messageId: n } = e,
                             l = R.A.getMessage(t, n);
                         if (null != l) return { message: l, channelId: t, messageId: n };
-                        let r = C.A.getMessage(t, n);
+                        let r = p.A.getMessage(t, n);
                         if (null != r.message) return { channelId: t, messageId: n, message: r.message };
                         throw (i()(null != l, "Tapped on a non-existent poll message"), Error());
                     })(n),
-                    { tapShouldOpenVotersModal: a } = (0, b.j8)(s) ?? {};
+                    { tapShouldOpenVotersModal: a } = (0, O.j8)(s) ?? {};
                 if (!0 === a) return void N({ channelId: l, messageId: r, answerId: t });
                 let o = s.poll?.allow_multiselect;
                 (0, L.A2)(l, r, (e) => {
@@ -169,7 +169,7 @@ n.d(
                                 selectedEmojiAnswersCount: a,
                             } = D(s.poll?.answers, e);
                         return (
-                            g.Ay.trackWithMetadata(O.HAw.POLL_VOTE_SELECTED, {
+                            g.Ay.trackWithMetadata(b.HAw.POLL_VOTE_SELECTED, {
                                 channel_id: l,
                                 message_id: r,
                                 selected_answer_ids: n,
@@ -192,7 +192,7 @@ n.d(
                         selectedEmojiAnswersCount: d,
                     } = D(s.poll?.answers, i);
                     return (
-                        g.Ay.trackWithMetadata(O.HAw.POLL_VOTE_SELECTED, {
+                        g.Ay.trackWithMetadata(b.HAw.POLL_VOTE_SELECTED, {
                             channel_id: l,
                             message_id: r,
                             selected_answer_ids: a,
@@ -214,7 +214,7 @@ n.d(
                     case "remove":
                         await (async function (e) {
                             let { channelId: t, messageId: n } = e,
-                                l = E.A.getChannel(t);
+                                l = m.A.getChannel(t);
                             if (null != l)
                                 return A.A.isLurking(l.guild_id)
                                     ? void U({
@@ -246,7 +246,7 @@ n.d(
                                             ? i.reactions.reduce((e, t) => e + (t.count_details?.vote ?? 0), 0)
                                             : 0;
                                 return (
-                                    g.Ay.trackWithMetadata(O.HAw.POLL_SHOW_RESULTS_CLICKED, {
+                                    g.Ay.trackWithMetadata(b.HAw.POLL_SHOW_RESULTS_CLICKED, {
                                         channel_id: t,
                                         message_id: n,
                                         show_results: l,
@@ -302,7 +302,7 @@ n.d(
                         attachmentsToUpload: d,
                         scheduledTimestamp: u,
                         onAttachmentUploadError: (e, n, l) => {
-                            (0, I.k)({ file: e, guildId: t.getGuildId(), analyticsLocations: [], code: n, reason: l });
+                            (0, C.k)({ file: e, guildId: t.getGuildId(), analyticsLocations: [], code: n, reason: l });
                         },
                     }),
                         o?.(u));

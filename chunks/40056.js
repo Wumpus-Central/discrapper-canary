@@ -72,7 +72,7 @@ let p = { x: 0, y: 0 },
                 },
                 [c],
             ),
-            k = i.useCallback(
+            R = i.useCallback(
                 (e, l, i) => {
                     let s = (0, r.clamp)(e, n, o);
                     if (null == l || s === c) return;
@@ -88,7 +88,7 @@ let p = { x: 0, y: 0 },
                 },
                 [w, o, n, t, c],
             ),
-            R = i.useMemo(
+            k = i.useMemo(
                 () => ({
                     enabled: !0,
                     zoomLevel: c,
@@ -105,15 +105,15 @@ let p = { x: 0, y: 0 },
                     setIsSlidering: j,
                     videoAspectRatio: S,
                     setVideoAspectRatio: I,
-                    doZoom: k,
+                    doZoom: R,
                     panOffset: b,
                     setPanOffset: y,
                     wrapperRef: _,
                     clampPanOffset: w,
                 }),
-                [w, k, A, C, v, m, o, n, b, S, c],
+                [w, R, A, C, v, m, o, n, b, S, c],
             );
-        return (0, l.jsx)(g.Provider, { value: R, children: u });
+        return (0, l.jsx)(g.Provider, { value: k, children: u });
     });
 n.d(
     t,

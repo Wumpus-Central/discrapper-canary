@@ -20,8 +20,8 @@ let d = r.memo((e) => {
             renderSectionHeader: f,
             renderSectionFooter: m,
             renderListHeader: h,
-            rowCount: b,
-            rowCountBySection: x,
+            rowCount: x,
+            rowCountBySection: b,
             rowHeight: y,
             sectionMarginBottom: g,
             sectionHeaderHeight: v,
@@ -36,12 +36,12 @@ let d = r.memo((e) => {
             ref: S,
         } = e,
         [T, w] = r.useState(-1),
-        [R, F] = r.useState(-1),
-        _ = r.useRef(null),
-        M = r.useRef(0),
+        [R, M] = r.useState(-1),
+        F = r.useRef(null),
+        _ = r.useRef(0),
         D = r.useRef(-1);
     (0, i.u5)(() => {
-        let e = _.current?.getScrollerNode();
+        let e = F.current?.getScrollerNode();
         null != e && (e.scrollTop = A);
     });
     let L = r.useCallback(() => {
@@ -74,22 +74,22 @@ let d = r.memo((e) => {
             [g],
         ),
         G = r.useRef([]),
-        K = r.useRef([]),
+        H = r.useRef([]),
         {
-            totalHeight: H,
+            totalHeight: K,
             rowDescriptors: $,
             sectionDescriptors: W,
         } = r.useMemo(() => {
             let e = 0,
-                t = null != x,
-                n = t ? x.length : 1,
+                t = null != b,
+                n = t ? b.length : 1,
                 l = s[0],
                 r = [],
                 a = [];
             l += L();
             for (let s = 0; s < n; s++) {
-                let n = t ? x[s] : b,
-                    o = x?.[s] !== 0;
+                let n = t ? b[s] : x,
+                    o = b?.[s] !== 0;
                 ((a[s] = { firstRowIndex: e, offset: { top: l, bottom: -1 } }), (l += U(s)));
                 for (let t = 0; t < n; t++) {
                     let n = l + (o ? O(s, t, e) : 0),
@@ -99,33 +99,33 @@ let d = r.memo((e) => {
                 ((l += V(s) + X(s)), (a[s].offset.bottom = l));
             }
             return { totalHeight: (l += s[2]), rowDescriptors: r, sectionDescriptors: a };
-        }, [O, V, U, X, s, b, x, L]);
-    ((G.current = W), (K.current = $));
+        }, [O, V, U, X, s, x, b, L]);
+    ((G.current = W), (H.current = $));
     let q = r.useCallback(() => {
-        let e = _.current?.getScrollerNode();
+        let e = F.current?.getScrollerNode();
         if (null == e) return;
         let { offsetWidth: t, offsetHeight: l, scrollTop: r } = e;
-        (F(l), w(r), n?.({ width: t, height: l }));
+        (M(l), w(r), n?.({ width: t, height: l }));
     }, [n]);
     (r.useLayoutEffect(() => {
         -1 === R && q();
     }, [R, q]),
         r.useEffect(() => {
-            let e = _.current?.getScrollerNode(),
-                t = c(_);
+            let e = F.current?.getScrollerNode(),
+                t = c(F);
             if (null == e || null == t) return;
             let n = new t.ResizeObserver(q);
             return (n.observe(e), () => n.disconnect());
         }, [q]));
     let B = r.useCallback(() => {
-        let e = _.current?.getScrollerNode(),
-            n = c(_);
+        let e = F.current?.getScrollerNode(),
+            n = c(F);
         null != e &&
             null != n &&
             (n.cancelAnimationFrame(D.current),
             (D.current = n.requestAnimationFrame(() => {
                 let { scrollTop: n } = e;
-                ((M.current = n), t?.(n), w(n));
+                ((_.current = n), t?.(n), w(n));
             })));
     }, [t]);
     r.useImperativeHandle(
@@ -134,13 +134,13 @@ let d = r.memo((e) => {
             scrollTo: function (e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                     { animate: n = !1 } = t;
-                _.current?.scrollTo({ to: e, animate: n });
+                F.current?.scrollTo({ to: e, animate: n });
             },
             scrollRowIntoView: function (e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                     { animate: n = !1, offset: l = 0 } = t,
-                    r = K.current[e],
-                    s = c(_);
+                    r = H.current[e],
+                    s = c(F);
                 null != r &&
                     null != s &&
                     s.requestAnimationFrame(() => {
@@ -149,15 +149,15 @@ let d = r.memo((e) => {
                                 offset: { top: s, bottom: a },
                             } = r,
                             o = U(t),
-                            i = s - (N ? o : 0) - l <= M.current,
-                            u = a + l >= M.current + R;
+                            i = s - (N ? o : 0) - l <= _.current,
+                            u = a + l >= _.current + R;
                         if (i) {
-                            let t = M.current + o - s,
-                                r = N ? M.current - t : s;
-                            _.current?.scrollTo({ to: 0 === e ? 0 : r - l, animate: n });
+                            let t = _.current + o - s,
+                                r = N ? _.current - t : s;
+                            F.current?.scrollTo({ to: 0 === e ? 0 : r - l, animate: n });
                         } else if (u) {
-                            let e = a - (M.current + R);
-                            _.current?.scrollTo({ to: M.current + e + l, animate: n });
+                            let e = a - (_.current + R);
+                            F.current?.scrollTo({ to: _.current + e + l, animate: n });
                         }
                     });
             },
@@ -165,20 +165,20 @@ let d = r.memo((e) => {
                 let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                     { animate: n = !1, offset: l = 0 } = t,
                     r = G.current[e],
-                    s = c(_);
+                    s = c(F);
                 null != r &&
                     null != s &&
                     s.requestAnimationFrame(() => {
-                        _.current?.scrollTo({ to: (0 === e ? 0 : r.offset.top) + l, animate: n });
+                        F.current?.scrollTo({ to: (0 === e ? 0 : r.offset.top) + l, animate: n });
                     });
             },
-            getListDimensions: () => ({ height: R, totalHeight: H }),
+            getListDimensions: () => ({ height: R, totalHeight: K }),
             getSectionDescriptors: () => G.current,
-            getRowDescriptors: () => K.current,
-            getScrollerNode: () => _.current?.getScrollerNode(),
-            scrollIntoViewNode: (e) => _.current?.scrollIntoViewNode({ node: e }),
+            getRowDescriptors: () => H.current,
+            getScrollerNode: () => F.current?.getScrollerNode(),
+            scrollIntoViewNode: (e) => F.current?.scrollIntoViewNode({ node: e }),
         }),
-        [U, N, H, R],
+        [U, N, K, R],
     );
     let { visibleItems: z, listOffset: Q } = r.useMemo(() => {
             if (-1 === R || -1 === T) return { visibleItems: null, listOffset: 0 };
@@ -202,36 +202,36 @@ let d = r.memo((e) => {
                 else if (o > T && a < e) {
                     t = s;
                     let o = [],
-                        b = 0,
                         x = 0,
+                        b = 0,
                         y = a + u >= T && a <= e;
-                    for (null != f && (N || y) && o.push(f(r)), y || N || (n += u); b + u + c < i - h;) {
-                        let l = O(r, x, t),
-                            s = a + b + u,
+                    for (null != f && (N || y) && o.push(f(r)), y || N || (n += u); x + u + c < i - h;) {
+                        let l = O(r, b, t),
+                            s = a + x + u,
                             i = s + l;
                         if (i <= T) n = i - (N ? u : 0);
-                        else if (i > T && s < e) o.push(d(t, { sectionIndex: r, sectionRowIndex: x }));
+                        else if (i > T && s < e) o.push(d(t, { sectionIndex: r, sectionRowIndex: b }));
                         else break;
-                        ((b += l), x++, t++);
+                        ((x += l), b++, t++);
                     }
-                    let g = a + u + b,
+                    let g = a + u + x,
                         v = g + c >= T && g <= e;
                     (null != m && v && o.push(m(r)), null != p ? l.push(p(r, o)) : (l = [...l, ...o]));
                 } else break;
             }
             return { visibleItems: l, listOffset: n };
         }, [O, V, U, X, s, d, p, m, f, T, W, N, h, L, R]),
-        Y = r.useMemo(() => ({ top: Q, right: s?.[1] ?? 0, bottom: s?.[2] ?? 0, left: s?.[3] ?? 0 }), [Q, s]),
-        J = r.useMemo(() => ({ height: H }), [H]),
+        J = r.useMemo(() => ({ top: Q, right: s?.[1] ?? 0, bottom: s?.[2] ?? 0, left: s?.[3] ?? 0 }), [Q, s]),
+        Y = r.useMemo(() => ({ height: K }), [K]),
         Z = k ? o.zC : o.Ch;
     return (0, l.jsxs)(Z, {
         fade: E,
         className: a()(u.XG, I),
-        ref: _,
+        ref: F,
         onScroll: B,
         children: [
-            (0, l.jsx)("div", { role: P, className: u.Dw, style: Y, children: z }),
-            (0, l.jsx)("div", { className: u.W7, style: J }),
+            (0, l.jsx)("div", { role: P, className: u.Dw, style: J, children: z }),
+            (0, l.jsx)("div", { className: u.W7, style: Y }),
         ],
     });
 });

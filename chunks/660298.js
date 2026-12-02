@@ -1,92 +1,92 @@
-(n.d(e, { RD: () => I }), n(321073));
-var i = n(582128),
-    o = n(868714),
-    l = n(855986),
-    a = n(975807),
-    r = n(149468),
-    c = n(223769),
-    s = n(889558),
-    u = n(878118),
-    p = n(281020),
-    _ = n(975460),
-    d = n(704824);
+(i.d(e, { RD: () => E }), i(321073));
+var n = i(582128),
+    o = i(868714),
+    l = i(855986),
+    a = i(975807),
+    r = i(149468),
+    c = i(223769),
+    s = i(889558),
+    u = i(878118),
+    p = i(281020),
+    d = i(975460),
+    _ = i(704824);
 let A = Symbol();
-var T = n(942370),
-    h = n(652215);
-let b = "AUTHORIZE_REQUEST",
-    C = [T._M.RPC, T._M.WEB];
-function I(t) {
+var h = i(942370),
+    b = i(652215);
+let T = "AUTHORIZE_REQUEST",
+    C = [h._M.RPC, h._M.WEB];
+function E(t) {
     let e = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-        { debug: n = !1 } = e,
-        I = (0, _.g)(t),
-        O = (0, l.bG)([u.A], () => u.A.getGloballyDisabledAuthorizationFlows()),
-        S = i.useMemo(
+        { debug: i = !1 } = e,
+        E = (0, d.g)(t),
+        w = (0, l.bG)([u.A], () => u.A.getGloballyDisabledAuthorizationFlows()),
+        y = n.useMemo(
             () => ({
                 ...e,
                 allowedFlows:
-                    null != e.allowedFlows ? e.allowedFlows.filter((t) => !O.has(t)) : C.filter((t) => !O.has(t)),
+                    null != e.allowedFlows ? e.allowedFlows.filter((t) => !w.has(t)) : C.filter((t) => !w.has(t)),
             }),
-            [e, O],
+            [e, w],
         ),
-        E = (function (t, e) {
-            var n, l, u;
-            let _,
-                d,
-                I,
-                O,
-                S =
-                    ((n = i.useMemo(() => (null != t ? [t] : []), [t])),
-                    (_ = (0, o.A)(e?.allowedFlows ?? C)),
-                    (l = L),
-                    (u = i.useCallback(
+        R = (function (t, e) {
+            var i, l, u;
+            let d,
+                _,
+                E,
+                w,
+                y =
+                    ((i = n.useMemo(() => (null != t ? [t] : []), [t])),
+                    (d = (0, o.A)(e?.allowedFlows ?? C)),
+                    (l = S),
+                    (u = n.useCallback(
                         () =>
-                            n.map((t) => ({
+                            i.map((t) => ({
                                 application: t,
-                                isSubscribedToAuthorizeRequest: c.A.isSubscribed(t.id, b),
+                                isSubscribedToAuthorizeRequest: c.A.isSubscribed(t.id, T),
                             })),
-                        [n],
+                        [i],
                     )),
-                    (d = i.useRef(A)),
-                    (I = i.useRef(u)),
-                    (O = i.useSyncExternalStore(
-                        i.useCallback(
+                    (_ = n.useRef(A)),
+                    (E = n.useRef(u)),
+                    (w = n.useSyncExternalStore(
+                        n.useCallback(
                             (t) =>
                                 l(() => {
-                                    ((d.current = A), t());
+                                    ((_.current = A), t());
                                 }),
                             [l],
                         ),
-                        i.useCallback(
+                        n.useCallback(
                             () => (
-                                I.current !== u && ((I.current = u), (d.current = A)),
-                                d.current === A && (d.current = u()),
-                                d.current
+                                E.current !== u && ((E.current = u), (_.current = A)),
+                                _.current === A && (_.current = u()),
+                                _.current
                             ),
                             [u],
                         ),
                     )),
-                    i.useMemo(
+                    n.useMemo(
                         () =>
-                            O.map((t) => {
+                            w.map((t) => {
                                 let e = [];
                                 if (
-                                    (_.includes(T._M.RPC) &&
+                                    (d.includes(h._M.RPC) &&
                                         t.isSubscribedToAuthorizeRequest &&
                                         e.push({
-                                            type: T._M.RPC,
+                                            type: h._M.RPC,
                                             initiate(e) {
                                                 (c.A.dispatchToSubscriptions(
-                                                    b,
+                                                    T,
                                                     (e) => e.socket.application.id === t.application.id,
                                                     {},
                                                 ),
                                                     e.onConfirm?.(),
                                                     r.Ay.trackWithMetadata(
-                                                        h.HAw.ON_PLATFORM_ACCOUNT_LINK_FLOW_STARTED,
+                                                        b.HAw.ON_PLATFORM_ACCOUNT_LINK_FLOW_STARTED,
                                                         {
                                                             location_stack: e.analyticsLocations,
                                                             application_id: t.application.id,
-                                                            flow_type: T._M.RPC,
+                                                            flow_type: h._M.RPC,
                                                         },
                                                     ),
                                                     (0, p.gk)(t.application.id, {
@@ -95,16 +95,16 @@ function I(t) {
                                                     }));
                                             },
                                         }),
-                                    _.includes(T._M.WEB) && null != t.application.connectionEntrypointUrl)
+                                    d.includes(h._M.WEB) && null != t.application.connectionEntrypointUrl)
                                 ) {
-                                    let n = t.application.connectionEntrypointUrl;
+                                    let i = t.application.connectionEntrypointUrl;
                                     e.push({
-                                        type: T._M.WEB,
+                                        type: h._M.WEB,
                                         initiate(e) {
                                             ((0, s.h)({
-                                                href: n,
+                                                href: i,
                                                 onConfirm: () => {
-                                                    ((0, a.A)(n),
+                                                    ((0, a.A)(i),
                                                         e?.onConfirm?.(),
                                                         (0, p.gk)(t.application.id, {
                                                             onSuccess: e.onSuccess,
@@ -112,41 +112,41 @@ function I(t) {
                                                         }));
                                                 },
                                             }),
-                                                r.Ay.trackWithMetadata(h.HAw.ON_PLATFORM_ACCOUNT_LINK_FLOW_STARTED, {
+                                                r.Ay.trackWithMetadata(b.HAw.ON_PLATFORM_ACCOUNT_LINK_FLOW_STARTED, {
                                                     location_stack: e.analyticsLocations,
                                                     application_id: t.application.id,
-                                                    flow_type: T._M.WEB,
+                                                    flow_type: h._M.WEB,
                                                 }));
                                         },
                                     });
                                 }
                                 return { context: t, availableFlows: e, preferredFlow: e.length > 0 ? e[0] : null };
                             }),
-                        [O, _],
+                        [w, d],
                     ));
-            return S.length > 0 ? S[0] : null;
-        })(I, S),
-        w = E?.preferredFlow,
-        y = null != w,
-        { token: R, fetched: f } = (0, d.U)(I?.parentId ?? I?.id, { disableFetch: S.disableFetch });
+            return y.length > 0 ? y[0] : null;
+        })(E, y),
+        f = R?.preferredFlow,
+        k = null != f,
+        { token: F, fetched: L } = (0, _.U)(E?.parentId ?? E?.id, { disableFetch: y.disableFetch });
     return {
-        fetched: f,
-        hasAlreadyLinked: f && null != R,
-        canStartAuthorization: y,
-        startAuthorization: i.useCallback((t) => (null == w ? null : (w.initiate(t), w.type)), [w]),
-        connectionApp: I,
-        chosenFlow: w?.type ?? null,
-        token: R,
-        debug: n
+        fetched: L,
+        hasAlreadyLinked: L && null != F,
+        canStartAuthorization: k,
+        startAuthorization: n.useCallback((t) => (null == f ? null : (f.initiate(t), f.type)), [f]),
+        connectionApp: E,
+        chosenFlow: f?.type ?? null,
+        token: F,
+        debug: i
             ? {
-                  isSubscribedToAuthorizeRequest: E?.context?.isSubscribedToAuthorizeRequest ?? !1,
-                  oauth2Token: R,
-                  hasConnectionEntrypointUrl: I?.connectionEntrypointUrl != null,
-                  validFlows: E?.availableFlows?.map((t) => t.type) ?? [],
+                  isSubscribedToAuthorizeRequest: R?.context?.isSubscribedToAuthorizeRequest ?? !1,
+                  oauth2Token: F,
+                  hasConnectionEntrypointUrl: E?.connectionEntrypointUrl != null,
+                  validFlows: R?.availableFlows?.map((t) => t.type) ?? [],
               }
             : void 0,
     };
 }
-function L(t) {
+function S(t) {
     return c.A.listenIsSubscribed(t);
 }

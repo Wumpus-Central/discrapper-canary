@@ -22,11 +22,11 @@ e.d(
             let { applicationId: n, onAction: e, onClose: I, activity: E } = t,
                 { analyticsLocations: T } = (0, c.Ay)(o.A.USER_PROFILE_ACTIVITY_CLOUD_PLAY_SECTION),
                 { data: N } = (0, u.YY)(n),
-                h = (0, s.JC)(N),
-                { themeType: C } = (0, m.E)(),
-                v = C === g.d.MODAL_V2,
+                C = (0, s.JC)(N),
+                { themeType: h } = (0, m.E)(),
+                v = h === g.d.MODAL_V2,
                 y = (0, A.o)(E?.application_id ?? n),
-                S = h && v && null != N && !y,
+                S = C && v && null != N && !y,
                 j = S ? [i.M.CLOUD_PLAY_NEW_BADGE] : [],
                 [O] = (0, d.kn)(j);
             return S

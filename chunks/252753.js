@@ -1,18 +1,18 @@
-n.d(l, { A: () => z });
-var e = n(477900),
-    a = n(582128),
-    i = n(331322),
-    r = n(404778),
-    s = n(834730),
-    o = n(821609),
-    c = n(668639),
-    u = n(416052);
-function d(t, l) {
-    let n,
-        e = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
-        a = `https://${window.GLOBAL_ENV.RELEASE_CHANNEL.startsWith("staging") ? "conjure.town" : "conjure.city"}/${t}/${
+l.d(e, { A: () => L });
+var n = l(477900),
+    i = l(582128),
+    a = l(331322),
+    r = l(404778),
+    s = l(834730),
+    o = l(821609),
+    d = l(668639),
+    c = l(416052);
+function u(t, e) {
+    let l,
+        n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
+        i = `https://${window.GLOBAL_ENV.RELEASE_CHANNEL.startsWith("staging") ? "conjure.town" : "conjure.city"}/${t}/${
             "" ===
-            (n = l
+            (l = e
                 .normalize("NFKD")
                 .replace(/[\u0300-\u036f]/g, "")
                 .toLowerCase()
@@ -20,221 +20,221 @@ function d(t, l) {
                 .slice(0, 48)
                 .replace(/^-+|-+$/g, ""))
                 ? "app"
-                : n
+                : l
         }`;
-    return null == e ? a : `${a}/${e}`;
+    return null == n ? i : `${i}/${n}`;
 }
-var h = n(314116),
-    g = n(858899),
-    f = n(534514),
-    x = n(691885),
-    b = n(95477),
-    m = n(957565),
-    j = n(233470),
-    p = n(792996);
+var h = l(314116),
+    x = l(858899),
+    g = l(534514),
+    m = l(691885),
+    j = l(95477),
+    f = l(957565),
+    p = l(233470),
+    b = l(792996);
 let v = [1800, 3600, 21600, 43200, 86400, 604800];
-var k = n(620632),
-    C = n(652215),
-    y = n(258576);
+var C = l(620632),
+    k = l(652215),
+    y = l(258576);
 function E(t) {
-    let { project: l, isOwner: n, disabled: r = !1 } = t,
-        [c, u] = a.useState(604800),
-        [E, w] = a.useState(null),
-        [_, B] = a.useState(!1),
-        [S, P] = a.useState(!1),
-        I = a.useMemo(
+    let { project: e, isOwner: l, disabled: r = !1 } = t,
+        [d, c] = i.useState(604800),
+        [E, w] = i.useState(null),
+        [B, S] = i.useState(!1),
+        [P, _] = i.useState(!1),
+        z = i.useMemo(
             () =>
                 v.map((t) => ({
                     id: String(t),
                     label:
                         t < 3600
-                            ? p.intl.formatToPlainString(p.t.iXLF9W, { minutes: t / 60 })
+                            ? b.intl.formatToPlainString(b.t.iXLF9W, { minutes: t / 60 })
                             : t < 86400
-                              ? p.intl.formatToPlainString(p.t.xCjYxK, { hours: t / 3600 })
-                              : p.intl.formatToPlainString(p.t["k2UNz+"], { days: t / 86400 }),
+                              ? b.intl.formatToPlainString(b.t.xCjYxK, { hours: t / 3600 })
+                              : b.intl.formatToPlainString(b.t["k2UNz+"], { days: t / 86400 }),
                     value: t,
                 })),
             [],
         ),
-        L = a.useCallback(async () => {
-            (B(!0), P(!1));
+        I = i.useCallback(async () => {
+            (S(!0), _(!1));
             try {
-                let t = await (async function (t, l) {
-                    let { body: n } = await k.Bo.post({
-                        url: C.Rsh.CONJURE_PROJECT_REMIX_TICKET(t),
-                        body: { share_max_age: l },
+                let t = await (async function (t, e) {
+                    let { body: l } = await C.Bo.post({
+                        url: k.Rsh.CONJURE_PROJECT_REMIX_TICKET(t),
+                        body: { share_max_age: e },
                         rejectWithError: !0,
                     });
-                    return n.ticket;
-                })(l.id, c);
-                w(d(l.application_id, l.name, t));
+                    return l.ticket;
+                })(e.id, d);
+                w(u(e.application_id, e.name, t));
             } catch {
-                P(!0);
+                _(!0);
             }
-            B(!1);
-        }, [l.id, l.application_id, l.name, c]),
-        z = a.useCallback(async () => {
-            B(!0);
+            S(!1);
+        }, [e.id, e.application_id, e.name, d]),
+        L = i.useCallback(async () => {
+            S(!0);
             try {
-                (await (0, j.CW)(l.id, { reset_share_links: !0 }),
+                (await (0, p.CW)(e.id, { reset_share_links: !0 }),
                     w(null),
-                    P(!1),
-                    (0, g.P0)({ text: p.intl.string(y.default.w9w1Zh), variant: "success" }));
+                    _(!1),
+                    (0, x.P0)({ text: b.intl.string(y.default.w9w1Zh), variant: "success" }));
             } catch {
-                (0, g.P0)({ text: p.intl.string(y.default["5lL390"]), variant: "critical" });
+                (0, x.P0)({ text: b.intl.string(y.default["5lL390"]), variant: "critical" });
             }
-            B(!1);
-        }, [l.id]),
-        A = a.useCallback(() => {
+            S(!1);
+        }, [e.id]),
+        N = i.useCallback(() => {
             (0, h.A)({
-                title: p.intl.string(y.default.LQawVH),
-                subtitle: p.intl.string(y.default.xBBqXx),
-                confirmText: p.intl.string(y.default.oq0hBy),
+                title: b.intl.string(y.default.LQawVH),
+                subtitle: b.intl.string(y.default.xBBqXx),
+                confirmText: b.intl.string(y.default.oq0hBy),
                 variant: "critical",
-                onConfirm: z,
+                onConfirm: L,
             });
-        }, [z]),
-        N = a.useCallback(() => {
+        }, [L]),
+        $ = i.useCallback(() => {
             null != E &&
-                (0, m.C)(
+                (0, f.C)(
                     E,
-                    () => (0, g.P0)({ text: p.intl.string(p.t["L/PwZf"]), variant: "success" }),
-                    () => (0, g.P0)({ text: p.intl.string(y.default["8m6QAX"]), variant: "critical" }),
+                    () => (0, x.P0)({ text: b.intl.string(b.t["L/PwZf"]), variant: "success" }),
+                    () => (0, x.P0)({ text: b.intl.string(y.default["8m6QAX"]), variant: "critical" }),
                 );
         }, [E]);
-    return (0, e.jsxs)(i.B, {
+    return (0, n.jsxs)(a.B, {
         gap: 12,
         children: [
-            (0, e.jsxs)(i.B, {
+            (0, n.jsxs)(a.B, {
                 gap: 4,
                 children: [
-                    (0, e.jsx)(f.D, { variant: "heading-md/semibold", children: p.intl.string(y.default["/lZVfj"]) }),
-                    (0, e.jsx)(s.E, {
+                    (0, n.jsx)(g.D, { variant: "heading-md/semibold", children: b.intl.string(y.default["/lZVfj"]) }),
+                    (0, n.jsx)(s.E, {
                         variant: "body-sm/normal",
                         color: "text-muted",
-                        children: p.intl.string(y.default.wp7r6t),
+                        children: b.intl.string(y.default.wp7r6t),
                     }),
                 ],
             }),
-            (0, e.jsxs)(i.B, {
+            (0, n.jsxs)(a.B, {
                 direction: "horizontal",
                 gap: 8,
                 align: "end",
                 children: [
-                    (0, e.jsx)(x.l, {
+                    (0, n.jsx)(m.l, {
                         selectionMode: "single",
-                        label: p.intl.string(y.default.eMlOXz),
-                        options: I,
-                        value: c,
-                        onSelectionChange: (t) => u(t),
+                        label: b.intl.string(y.default.eMlOXz),
+                        options: z,
+                        value: d,
+                        onSelectionChange: (t) => c(t),
                         disabled: r,
                         fullWidth: !0,
                     }),
-                    (0, e.jsx)(o.$, {
+                    (0, n.jsx)(o.$, {
                         variant: "primary",
-                        text: p.intl.string(y.default.wELODD),
-                        loading: _,
+                        text: b.intl.string(y.default.wELODD),
+                        loading: B,
                         disabled: r,
-                        onClick: L,
+                        onClick: I,
                     }),
                 ],
             }),
-            S
-                ? (0, e.jsx)(s.E, {
+            P
+                ? (0, n.jsx)(s.E, {
                       variant: "body-sm/normal",
                       color: "text-feedback-critical",
-                      children: p.intl.string(y.default.KIrnzC),
+                      children: b.intl.string(y.default.KIrnzC),
                   })
                 : null,
             null != E
-                ? (0, e.jsxs)(i.B, {
+                ? (0, n.jsxs)(a.B, {
                       direction: "horizontal",
                       gap: 8,
                       align: "end",
                       children: [
-                          (0, e.jsx)(b.k, {
-                              label: p.intl.string(y.default.IPmhvk),
+                          (0, n.jsx)(j.k, {
+                              label: b.intl.string(y.default.IPmhvk),
                               value: E,
                               readOnly: !0,
                               fullWidth: !0,
                           }),
-                          (0, e.jsx)(o.$, { variant: "secondary", text: p.intl.string(p.t.OpuAlK), onClick: N }),
+                          (0, n.jsx)(o.$, { variant: "secondary", text: b.intl.string(b.t.OpuAlK), onClick: $ }),
                       ],
                   })
                 : null,
-            n
-                ? (0, e.jsx)(i.B, {
+            l
+                ? (0, n.jsx)(a.B, {
                       direction: "horizontal",
                       justify: "start",
-                      children: (0, e.jsx)(o.$, {
+                      children: (0, n.jsx)(o.$, {
                           variant: "critical-secondary",
                           size: "sm",
-                          text: p.intl.string(y.default.oq0hBy),
-                          disabled: _ || r,
-                          onClick: A,
+                          text: b.intl.string(y.default.oq0hBy),
+                          disabled: B || r,
+                          onClick: N,
                       }),
                   })
                 : null,
         ],
     });
 }
-var w = n(265872),
-    _ = n(165862),
-    B = n(477782),
-    S = n(559106),
-    P = n(847374),
-    I = n(883282);
-function L(t) {
-    let { sharing: l } = t,
-        { isOwner: n, options: r, mode: o, canChange: c, changing: u, changeMode: d } = l,
-        [h, g] = a.useState(!1),
-        f = a.useCallback(() => g(!1), []),
-        x = a.useCallback(() => g((t) => !t), []),
-        b = a.useRef(null),
-        m = a.useId(),
-        j = p.intl.string(y.default.jDBYrs),
+var w = l(265872),
+    B = l(165862),
+    S = l(477782),
+    P = l(559106),
+    _ = l(847374),
+    z = l(883282);
+function I(t) {
+    let { sharing: e } = t,
+        { isOwner: l, options: r, mode: o, canChange: d, changing: c, changeMode: u } = e,
+        [h, x] = i.useState(!1),
+        g = i.useCallback(() => x(!1), []),
+        m = i.useCallback(() => x((t) => !t), []),
+        j = i.useRef(null),
+        f = i.useId(),
+        p = b.intl.string(y.default.jDBYrs),
         v = r.find((t) => t.value === o),
-        k = !c || u;
-    return (0, e.jsxs)("div", {
-        className: I.n,
+        C = !d || c;
+    return (0, n.jsxs)("div", {
+        className: z.n,
         children: [
-            (0, e.jsxs)(i.B, {
+            (0, n.jsxs)(a.B, {
                 gap: 4,
                 children: [
-                    (0, e.jsx)(s.E, { id: m, variant: "body-md/medium", color: "text-strong", children: j }),
-                    n
+                    (0, n.jsx)(s.E, { id: f, variant: "body-md/medium", color: "text-strong", children: p }),
+                    l
                         ? null
-                        : (0, e.jsx)(s.E, {
+                        : (0, n.jsx)(s.E, {
                               variant: "body-sm/normal",
                               color: "text-subtle",
-                              children: p.intl.string(y.default.WLBlI4),
+                              children: b.intl.string(y.default.WLBlI4),
                           }),
                 ],
             }),
-            (0, e.jsx)(w.Y, {
-                targetElementRef: b,
-                shouldShow: h && !k,
-                onRequestClose: f,
+            (0, n.jsx)(w.Y, {
+                targetElementRef: j,
+                shouldShow: h && !C,
+                onRequestClose: g,
                 position: "bottom",
                 align: "right",
                 animation: w.Y.Animation.NONE,
                 renderPopout: (t) => {
-                    let { closePopout: l } = t;
-                    return (0, e.jsx)(_.W, {
+                    let { closePopout: e } = t;
+                    return (0, n.jsx)(B.W, {
                         navId: "conjure-sharing-mode",
-                        "aria-label": j,
-                        onClose: l,
-                        onSelect: l,
+                        "aria-label": p,
+                        onClose: e,
+                        onSelect: e,
                         children: r.map((t) =>
-                            (0, e.jsx)(
-                                B.iD,
+                            (0, n.jsx)(
+                                S.iD,
                                 {
                                     id: `conjure-sharing-mode-${t.value}`,
                                     group: "conjure-sharing-mode",
                                     label: t.label,
                                     checked: t.value === o,
                                     action: () => {
-                                        (f(), t.value !== o && d(t.value));
+                                        (g(), t.value !== o && u(t.value));
                                     },
                                 },
                                 t.value,
@@ -242,28 +242,28 @@ function L(t) {
                         ),
                     });
                 },
-                children: (t, l) => {
-                    let { onClick: n, ...a } = t,
-                        { isShown: i } = l;
-                    return (0, e.jsx)(S.vN, {
-                        children: (0, e.jsxs)("button", {
-                            ...a,
-                            ref: b,
+                children: (t, e) => {
+                    let { onClick: l, ...i } = t,
+                        { isShown: a } = e;
+                    return (0, n.jsx)(P.vN, {
+                        children: (0, n.jsxs)("button", {
+                            ...i,
+                            ref: j,
                             type: "button",
-                            className: I.h,
-                            "aria-labelledby": m,
+                            className: z.h,
+                            "aria-labelledby": f,
                             "aria-haspopup": "menu",
-                            "aria-expanded": i,
-                            disabled: k,
-                            onClick: x,
+                            "aria-expanded": a,
+                            disabled: C,
+                            onClick: m,
                             children: [
-                                (0, e.jsx)(s.E, {
+                                (0, n.jsx)(s.E, {
                                     tag: "span",
                                     variant: "body-md/medium",
                                     color: "none",
                                     children: v?.label,
                                 }),
-                                (0, e.jsx)(P.ChevronSmallDownIcon, { size: "sm", color: "currentColor" }),
+                                (0, n.jsx)(_.ChevronSmallDownIcon, { size: "sm", color: "currentColor" }),
                             ],
                         }),
                     });
@@ -272,67 +272,67 @@ function L(t) {
         ],
     });
 }
-function z(t) {
-    let { project: l, sharing: n } = t,
-        { isOwner: a, mode: c, changing: u, loadFailed: d } = n;
-    return (0, e.jsxs)(i.B, {
+function L(t) {
+    let { project: e, sharing: l } = t,
+        { isOwner: i, mode: d, changing: c, loadFailed: u } = l;
+    return (0, n.jsxs)(a.B, {
         gap: 16,
         children: [
-            "public" === c || "link" === c
-                ? (0, e.jsxs)(e.Fragment, {
+            "public" === d || "link" === d
+                ? (0, n.jsxs)(n.Fragment, {
                       children: [
-                          "public" === c
-                              ? (0, e.jsx)(A, { project: l, disabled: u })
-                              : (0, e.jsx)(E, { project: l, isOwner: a, disabled: u }),
-                          (0, e.jsx)(r.c, {}),
+                          "public" === d
+                              ? (0, n.jsx)(N, { project: e, disabled: c })
+                              : (0, n.jsx)(E, { project: e, isOwner: i, disabled: c }),
+                          (0, n.jsx)(r.c, {}),
                       ],
                   })
                 : null,
-            (0, e.jsx)(L, { sharing: n }),
-            d && !u && "public" !== c
-                ? (0, e.jsxs)(i.B, {
+            (0, n.jsx)(I, { sharing: l }),
+            u && !c && "public" !== d
+                ? (0, n.jsxs)(a.B, {
                       direction: "horizontal",
                       gap: 8,
                       align: "center",
                       children: [
-                          (0, e.jsx)(s.E, {
+                          (0, n.jsx)(s.E, {
                               variant: "body-sm/normal",
                               color: "text-feedback-critical",
-                              children: p.intl.string(y.default["0e9nOP"]),
+                              children: b.intl.string(y.default["0e9nOP"]),
                           }),
-                          (0, e.jsx)(o.$, {
+                          (0, n.jsx)(o.$, {
                               variant: "secondary",
                               size: "sm",
-                              text: p.intl.string(p.t["5911Lb"]),
-                              onClick: n.reload,
+                              text: b.intl.string(b.t["5911Lb"]),
+                              onClick: l.reload,
                           }),
                       ],
                   })
                 : null,
-            n.saveFailed
-                ? (0, e.jsx)(s.E, {
+            l.saveFailed
+                ? (0, n.jsx)(s.E, {
                       variant: "body-sm/normal",
                       color: "text-feedback-critical",
-                      children: p.intl.string(y.default.wzqQPR),
+                      children: b.intl.string(y.default.wzqQPR),
                   })
                 : null,
         ],
     });
 }
-function A(t) {
-    let { project: l, disabled: n } = t,
-        r = d(l.application_id, l.name),
-        o = a.useId();
-    return (0, e.jsxs)(i.B, {
+function N(t) {
+    let { project: e, disabled: l } = t,
+        r = u(e.application_id, e.name),
+        o = i.useId();
+    return (0, n.jsxs)(a.B, {
         gap: 8,
         children: [
-            (0, e.jsx)(s.E, {
+            (0, n.jsx)(s.E, {
                 id: o,
                 variant: "body-sm/medium",
                 color: "text-default",
-                children: p.intl.string(y.default.IPmhvk),
+                children: b.intl.string(y.default.IPmhvk),
             }),
-            (0, e.jsx)(c.hN, { titleId: o, children: (0, e.jsx)(u.A, { value: r, disabled: n }) }),
+            (0, n.jsx)(d.hN, { titleId: o, children: (0, n.jsx)(c.A, { value: r, disabled: l }) }),
         ],
     });
 }

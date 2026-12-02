@@ -10,8 +10,8 @@ var i = n(477900),
     d = n(97808),
     h = n(778712),
     m = n(939249),
-    p = n(717421),
-    f = n(684013),
+    f = n(717421),
+    p = n(684013),
     g = n(789645),
     A = n(616566);
 let v = (e) => {
@@ -40,15 +40,15 @@ let T = r.memo(function (e) {
         n,
         {
             maxBodyLines: l,
-            expand: p = !1,
-            onNotificationShow: f,
+            expand: f = !1,
+            onNotificationShow: p,
             onDismissClick: g,
             onConfirmClick: A,
             onCancelClick: E,
             onNotificationClick: C,
             hint: T,
-            cancelText: R,
-            confirmText: _,
+            cancelText: _,
+            confirmText: R,
             confirmVariant: k = "active",
             icon: P,
             body: M,
@@ -62,11 +62,11 @@ let T = r.memo(function (e) {
             unreadAccessory: G,
         } = e,
         [W, V] = r.useState(!1),
-        F = p || W || j === S.yFH.FOCUSED,
+        F = f || W || j === S.yFH.FOCUSED,
         q = (0, o.bG)([y.A, I.A], () => y.A.isInputLocked(I.A.getTargetPID()));
     r.useEffect(() => {
-        f?.();
-    }, [f]);
+        p?.();
+    }, [p]);
     let H = r.useCallback(
             (e) => {
                 (e.stopPropagation(), g?.(e));
@@ -162,7 +162,7 @@ let T = r.memo(function (e) {
                                                                                 size: "sm",
                                                                                 variant: k,
                                                                                 onClick: B,
-                                                                                text: _ ?? b.intl.string(b.t.BddRzS),
+                                                                                text: R ?? b.intl.string(b.t.BddRzS),
                                                                             }),
                                                                         })
                                                                       : null,
@@ -173,7 +173,7 @@ let T = r.memo(function (e) {
                                                                                 size: "sm",
                                                                                 variant: "secondary",
                                                                                 onClick: K,
-                                                                                text: R ?? b.intl.string(b.t["ETE/oC"]),
+                                                                                text: _ ?? b.intl.string(b.t["ETE/oC"]),
                                                                             }),
                                                                         })
                                                                       : null,
@@ -200,7 +200,7 @@ let T = r.memo(function (e) {
         ],
     });
 });
-function R(e) {
+function _(e) {
     let {
         springs: { opacity: t, scale: n, transform: r, height: l },
         scaleOverride: o,
@@ -223,7 +223,7 @@ function R(e) {
         children: c,
     });
 }
-function _(e) {
+function R(e) {
     let { observe: t, className: n, children: r } = e;
     return t ? (0, i.jsx)(E.A, { className: s()(w.VC, n), children: r }) : r;
 }
@@ -247,14 +247,14 @@ function P(e) {
         }, [c, u]),
         I = r.useCallback(
             (e) => {
-                (f.A.updateNotificationStatus(u), d?.(e, u));
+                (p.A.updateNotificationStatus(u), d?.(e, u));
             },
             [u, d],
         ),
         { clickSpring: y, handleMouseClick: S } = (function () {
             let [e, t] = r.useState(!1),
                 [n, i] = r.useState(!1),
-                l = (0, p.z)({
+                l = (0, f.z)({
                     scale: e ? 0.975 : 1,
                     config: k,
                     onRest: () => {
@@ -307,14 +307,14 @@ function P(e) {
         V = !s && l,
         F = 0 === n && !U && !V,
         { ref: q, springs: H } = (0, C.Ru)(t.id, a, o);
-    return (0, i.jsx)(R, {
+    return (0, i.jsx)(_, {
         transitionState: a,
         springs: H,
         scaleOverride: y?.scale,
         index: n,
         locked: l,
         animationWrapperClassName: v,
-        children: (0, i.jsx)(_, {
+        children: (0, i.jsx)(R, {
             observe: F,
             className: z,
             children: (0, i.jsx)(T, {

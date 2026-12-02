@@ -1,41 +1,41 @@
-l.d(n, { A: () => c });
-var e = l(477900);
-l(582128);
-var u = l(683071),
-    r = l(5377),
-    a = l(258576),
-    i = l(792996),
-    s = l(838117);
+e.d(n, { A: () => c });
+var l = e(477900);
+e(582128);
+var i = e(683071),
+    u = e(5377),
+    r = e(258576),
+    a = e(792996),
+    s = e(838117);
 function c(t) {
     let { projectId: n } = t,
-        l = (0, s.Ay)(n),
+        e = (0, s.Ay)(n),
         c = (0, s.cg)(n);
-    if (null == l) return null;
-    let o = l.updatesPaused;
-    return (0, e.jsx)(u.w, {
-        type: o || c?.status !== "failed" ? "info" : "critical",
+    if (null == e) return null;
+    let d = e.updatesPaused;
+    return (0, l.jsx)(i.w, {
+        type: d || c?.status !== "failed" ? "info" : "critical",
         role: "none",
-        title: i.intl.string(a.default["+QBNDE"]),
+        title: a.intl.string(r.default["+QBNDE"]),
         message: `${(function (t, n) {
-            let { sourceName: l } = t;
-            return null == l
-                ? i.intl.string(n ? a.default["5wuDGB"] : a.default.rxvuqx)
-                : i.intl.formatToPlainString(n ? a.default.HHthpS : a.default.qpGg7d, { name: l });
-        })(l, o)} ${(function (t, n) {
-            if (n) return i.intl.string(a.default["uV/luq"]);
-            if (null == t || null == t.atMs) return i.intl.string(a.default.gHndTq);
-            let l = (0, r.i$)(new Date(t.atMs), "LLL");
+            let { sourceName: e } = t;
+            return null == e
+                ? a.intl.string(n ? r.default["5wuDGB"] : r.default.rxvuqx)
+                : a.intl.formatToPlainString(n ? r.default.HHthpS : r.default.qpGg7d, { name: e });
+        })(e, d)} ${(function (t, n) {
+            if (n) return a.intl.string(r.default["uV/luq"]);
+            if (null == t || null == t.atMs) return a.intl.string(r.default.gHndTq);
+            let e = (0, u.i$)(new Date(t.atMs), "LLL");
             switch (t.status) {
                 case "updated":
-                    return i.intl.formatToPlainString(a.default["6rQ8So"], { time: l });
+                    return a.intl.formatToPlainString(r.default["6rQ8So"], { time: e });
                 case "failed":
-                    return i.intl.formatToPlainString(a.default.HZnsMq, { time: l });
+                    return a.intl.formatToPlainString(r.default.HZnsMq, { time: e });
                 case "held":
-                    return i.intl.string(a.default.AwPHix);
+                    return a.intl.string(r.default.AwPHix);
                 case "current":
                 case "paused":
-                    return i.intl.formatToPlainString(a.default.yc0AaP, { time: l });
+                    return a.intl.formatToPlainString(r.default.yc0AaP, { time: e });
             }
-        })(c, o)}`,
+        })(c, d)}`,
     });
 }

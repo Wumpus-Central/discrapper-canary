@@ -1,14 +1,14 @@
-var e = l(855986),
-    u = l(627363),
-    r = l(260498);
-l.d(
+var l = e(855986),
+    i = e(627363),
+    u = e(260498);
+e.d(
     n,
     {},
     {
         Ay: function (t) {
-            let n = (0, e.bG)([r.Ay], () => r.Ay.getProject(t)?.preview_application_id, [t]),
-                { data: l } = (0, u.YY)(n);
-            return { iconURL: l?.getIconURL(160) ?? null, description: l?.description ?? "" };
+            let n = (0, l.bG)([u.Ay], () => u.Ay.getProject(t)?.preview_application_id, [t]),
+                { data: e } = (0, i.YY)(n);
+            return { iconURL: e?.getIconURL(160) ?? null, description: e?.description ?? "" };
         },
         En: ["png", "jpg", "jpeg", "gif", "webp"],
         Q0: 2097152,

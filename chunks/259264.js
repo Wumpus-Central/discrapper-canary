@@ -34,8 +34,8 @@ let v = r.memo(function (e) {
             streamKey: _,
             emptyPreviewAspectRatio: N = "16 / 9",
         } = e,
-        [w, k] = r.useState(!0),
-        [R, L] = r.useState(null),
+        [w, R] = r.useState(!0),
+        [k, L] = r.useState(null),
         T = r.useCallback(
             (e) => {
                 ("cover-landscape" === x && L((t) => (t?.width === e.width && t?.height === e.height ? t : e)), n?.(e));
@@ -43,7 +43,7 @@ let v = r.memo(function (e) {
             [x, n],
         ),
         D = x;
-    ("cover-landscape" === x && ((D = "cover"), null != R && R.width < R.height && (D = "contain")),
+    ("cover-landscape" === x && ((D = "cover"), null != k && k.width < k.height && (D = "contain")),
         (function (e) {
             let { location: t, videoSpinnerContext: n, userId: l, streamId: i, loading: a, paused: s = !1 } = e,
                 [o] = r.useState(() => new d.M(t));
@@ -75,8 +75,8 @@ let v = r.memo(function (e) {
                 }
             );
         })({ streamId: t, userId: y, loading: w, videoSpinnerContext: b, streamKey: _, paused: E }),
-        O = r.useCallback(() => {
-            (k(!1), M());
+        P = r.useCallback(() => {
+            (R(!1), M());
         }, [M]);
     return (0, i.jsxs)("div", {
         hidden: C,
@@ -87,7 +87,7 @@ let v = r.memo(function (e) {
                     className: s()(A.video, (0, h.t)(A, "video", D), { [A.mirror]: v }, p),
                     streamId: t,
                     onResize: T,
-                    onReady: O,
+                    onReady: P,
                     onVideoElement: S,
                     paused: E,
                 }),

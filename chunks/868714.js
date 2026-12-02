@@ -1,11 +1,11 @@
-var i = n(52133),
-    o = n(125822);
-n.d(
+var n = i(52133),
+    o = i(125822);
+i.d(
     e,
     {},
     {
         A: function (t) {
-            return (0, o.A)(() => t, t, i.v);
+            return (0, o.A)(() => t, t, n.v);
         },
     },
 );

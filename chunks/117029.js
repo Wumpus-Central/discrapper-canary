@@ -30,14 +30,14 @@ let I = i.memo(function (e) {
             enabled: _,
             zoomLevel: N,
             minZoom: w,
-            maxZoom: k,
-            isDragging: R,
+            maxZoom: R,
+            isDragging: k,
             isWheeling: L,
             isSlidering: T,
             setIsSlidering: D,
             doZoom: M,
-            isZooming: O,
-            videoAspectRatio: P,
+            isZooming: P,
+            videoAspectRatio: O,
             wrapperRef: G,
             panOffset: V,
             setPanOffset: F,
@@ -53,9 +53,9 @@ let I = i.memo(function (e) {
             (z(!1), y("interact"));
         }, [y]),
         Y = i.useMemo(() => {
-            let e = 120 * Math.min(P, 32 / 9);
+            let e = 120 * Math.min(O, 32 / 9);
             return { "--custom-zoom-minimap-width": `${e}px`, "--custom-zoom-minimap-height": "120px" };
-        }, [P]),
+        }, [O]),
         Z = i.useCallback(
             (e) => {
                 if (null == W.current || null == G.current) return;
@@ -100,11 +100,11 @@ let I = i.memo(function (e) {
                 "--custom-zoom-indicator-width": `${100 * n}%`,
                 "--custom-zoom-indicator-height": `${100 * l}%`,
                 "--custom-zoom-indicator-transition":
-                    R || U || L || T
+                    k || U || L || T
                         ? "none"
                         : "top 0.1s ease-out, left 0.1s ease-out, width 0.1s ease-out, height 0.1s ease-out",
             };
-        }, [R, U, L, T, V, N, G]),
+        }, [k, U, L, T, V, N, G]),
         et = i.useCallback(
             (e) => {
                 (e.preventDefault(), e.stopPropagation(), M(N - 0.25, x.qd, "button"));
@@ -135,12 +135,12 @@ let I = i.memo(function (e) {
     }),
     _ && null != n)
         ? (0, l.jsxs)("div", {
-              className: a()(C.ne, { [C.Ge]: O || $ }),
+              className: a()(C.ne, { [C.Ge]: P || $ }),
               onMouseEnter: B,
               onMouseLeave: K,
               onClick: j,
               children: [
-                  (O || $) &&
+                  (P || $) &&
                       (0, l.jsx)(u.D, {
                           onClick: j,
                           onMouseEnter: B,
@@ -169,7 +169,7 @@ let I = i.memo(function (e) {
                   (0, l.jsxs)("div", {
                       className: C.xu,
                       children: [
-                          (O || $) &&
+                          (P || $) &&
                               (0, l.jsxs)(l.Fragment, {
                                   children: [
                                       (0, l.jsx)(c.m, {
@@ -186,7 +186,7 @@ let I = i.memo(function (e) {
                                       }),
                                       (0, l.jsx)(p.A, {
                                           minValue: w,
-                                          maxValue: k,
+                                          maxValue: R,
                                           step: 0.01,
                                           value: N,
                                           onChange: ei,
@@ -201,7 +201,7 @@ let I = i.memo(function (e) {
                               children: (0, l.jsx)(d.K, {
                                   icon: g.MagnifyingGlassPlusIcon,
                                   onClick: en,
-                                  disabled: N >= k,
+                                  disabled: N >= R,
                                   variant: "overlay-secondary",
                                   size: "sm",
                                   "aria-label": v.intl.string(v.t["9hMafy"]),

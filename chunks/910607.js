@@ -19,8 +19,8 @@ var i = e(855986),
     E = e(575731),
     T = e(21241),
     N = e(939496),
-    h = e(10862),
-    C = e(652215),
+    C = e(10862),
+    h = e(652215),
     v = e(996988),
     y = e(792996),
     S = e(260155);
@@ -34,8 +34,8 @@ e.d(
                 L = (0, E.A)(j),
                 b = (0, f.Ay)(j),
                 { canViewChannel: U, canConnect: M } = (0, i.cf)([I.A], () => ({
-                    canViewChannel: I.A.can(C.xBc.VIEW_CHANNEL, j),
-                    canConnect: j.isPrivate() || I.A.can(C.xBc.CONNECT, j),
+                    canViewChannel: I.A.can(h.xBc.VIEW_CHANNEL, j),
+                    canConnect: j.isPrivate() || I.A.can(h.xBc.CONNECT, j),
                 }));
             if (!U) return null;
             let G = R !== v.d.MODAL_V2 && R !== v.d.SIDEBAR;
@@ -65,7 +65,7 @@ e.d(
                             (0, l.jsxs)("div", {
                                 className: S.FH,
                                 children: [
-                                    (0, l.jsx)(h.A, {
+                                    (0, l.jsx)(C.A, {
                                         channel: j,
                                         size: "xxs",
                                         color: d.A.colors.TEXT_SUBTLE,

@@ -33,7 +33,7 @@ n.d(
                     guildScheduledEvent: S,
                     guild: k,
                     channel: R,
-                    isMember: M,
+                    isMember: L,
                 } = (0, s.cf)(
                     [f.Ay, p.A, h.A, g.Ay, A.default],
                     () => {
@@ -74,7 +74,7 @@ n.d(
                       guild: k,
                       channel: R,
                       guildScheduledEvent: S,
-                      isMember: M,
+                      isMember: L,
                       onAcceptInstantInvite: function () {
                           function e() {
                               (0, d.V)(n)
@@ -84,7 +84,7 @@ n.d(
                                             (0, u.showInaccessibleLinkModal)({ kind: "channel" });
                                     });
                           }
-                          (0, c.g0)({ guildId: n, guild: k, isMember: M, analyticsLocations: T, onGateConfirm: e }) ===
+                          (0, c.g0)({ guildId: n, guild: k, isMember: L, analyticsLocations: T, onGateConfirm: e }) ===
                               c.Wx.PROCEED && e();
                       },
                       onTransitionToInviteChannel: function () {
