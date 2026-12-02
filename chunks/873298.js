@@ -3960,6 +3960,7 @@ class tR extends v.G {
             },
             { no: 2, name: "ignore_profile_speedbump_disabled", kind: "scalar", T: 8 },
             { no: 3, name: "spending_limit_settings", kind: "message", T: () => tO },
+            { no: 4, name: "subscription_purchases_allowed", kind: "message", T: () => P._t },
         ]);
     }
     create(e) {
@@ -3985,6 +3986,14 @@ class tR extends v.G {
                 case 3:
                     r.spendingLimitSettings = tO.internalBinaryRead(e, e.uint32(), n, r.spendingLimitSettings);
                     break;
+                case 4:
+                    r.subscriptionPurchasesAllowed = P._t.internalBinaryRead(
+                        e,
+                        e.uint32(),
+                        n,
+                        r.subscriptionPurchasesAllowed,
+                    );
+                    break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
@@ -3999,7 +4008,11 @@ class tR extends v.G {
         (0 !== e.safetySettingsPreset && t.tag(1, y.O0.Varint).int32(e.safetySettingsPreset),
             !1 !== e.ignoreProfileSpeedbumpDisabled && t.tag(2, y.O0.Varint).bool(e.ignoreProfileSpeedbumpDisabled),
             e.spendingLimitSettings &&
-                tO.internalBinaryWrite(e.spendingLimitSettings, t.tag(3, y.O0.LengthDelimited).fork(), n).join());
+                tO.internalBinaryWrite(e.spendingLimitSettings, t.tag(3, y.O0.LengthDelimited).fork(), n).join(),
+            e.subscriptionPurchasesAllowed &&
+                P._t
+                    .internalBinaryWrite(e.subscriptionPurchasesAllowed, t.tag(4, y.O0.LengthDelimited).fork(), n)
+                    .join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
     }
