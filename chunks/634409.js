@@ -25,10 +25,10 @@ var d = s(477900),
     _ = s(501925),
     U = s(946356),
     k = s(465829),
-    L = s(35241),
-    R = s(587168),
-    g = s(518477),
-    C = s(652215),
+    C = s(603131),
+    L = s(587168),
+    R = s(518477),
+    g = s(652215),
     S = s(996988),
     b = s(207634),
     N = s(792996),
@@ -56,12 +56,12 @@ s.d(
                 X = (0, A.aL)(),
                 { analyticsLocations: Y } = (0, u.Ay)([...B, c.A.USER_PROFILE_POPOUT]),
                 J = (0, j.pb)({ layout: "POPOUT", userId: i.id, guildId: s, channelId: F, messageId: V, roleId: q });
-            (0, x.A)(Y, K, g.R7.POPOUT);
+            (0, x.A)(Y, K, R.R7.POPOUT);
             let Q = l.useRef(null),
                 Z = (0, h.M)(Q);
             function $() {
                 (M?.(),
-                    X.dispatch(C.jej.POPOUT_CLOSE),
+                    X.dispatch(g.jej.POPOUT_CLOSE),
                     (0, v.openUserProfileModal)({ sourceAnalyticsLocations: Y, hideRestrictedProfile: !0, ...J }));
             }
             l.useEffect(() => {
@@ -95,8 +95,8 @@ s.d(
                                 displayProfile: K,
                                 themeType: S.d.POPOUT,
                                 children: [
-                                    (0, d.jsx)(R.A, {
-                                        children: (0, d.jsx)(L.A, {
+                                    (0, d.jsx)(L.A, {
+                                        children: (0, d.jsx)(C.C, {
                                             user: i,
                                             viewProfileItem: ee
                                                 ? (0, d.jsx)(t.Dr, {

@@ -604,8 +604,8 @@ function e5(e) {
         ],
     });
 }
-var e7 = n(633965),
-    e4 = n(857071),
+var e4 = n(633965),
+    e7 = n(857071),
     e8 = n(851109),
     e9 = n(72314),
     te = n(543897),
@@ -913,7 +913,7 @@ class tK extends r.PureComponent {
         null != r
             ? (0, tL.L3)(e, async () => {
                   let { default: e } = await Promise.all([
-                      n.e(339715),
+                      n.e(848798),
                       n.e(790484),
                       n.e(24312),
                       n.e(622936),
@@ -1155,8 +1155,8 @@ var t0 = n(245604),
     t3 = n(398884),
     t6 = n(772366),
     t5 = n(728321),
-    t7 = n(260509),
-    t4 = n(531053),
+    t4 = n(260509),
+    t7 = n(531053),
     t8 = n(819638),
     t9 = n(260727);
 let ne = { origin: { x: -16, y: 0 }, targetWidth: 48, targetHeight: 48, offset: { x: 0, y: 0 } };
@@ -1175,7 +1175,7 @@ function ni(e) {
     let { disableTooltip: t, lastTargetNode: n } = e,
         a = (0, _.yK)([tn.A], () => tn.A.getGuildsArray()),
         s = (0, _.bG)([ek.default], () => ek.default.getCurrentUser()),
-        l = r.useMemo(() => a.some((e) => (0, t7.bM)(e, s)), [a, s]),
+        l = r.useMemo(() => a.some((e) => (0, t4.bM)(e, s)), [a, s]),
         o = (0, y.re)((e) => (0, y.fD)(e, t8.fc)),
         { analyticsLocations: d } = (0, O.Ay)(),
         c = a.length >= 100 && !(0, t3.Om)(s);
@@ -1201,7 +1201,7 @@ function ni(e) {
                     ? (0, i.jsx)(G, { ...E, onClick: () => u(!1), tooltip: j.intl.string(j.t.l5WIbf) })
                     : (0, i.jsx)(nn, { ...E, onClick: u }),
                 null != n &&
-                    (0, i.jsx)(t4.Ay, { name: j.intl.string(j.t["45xjM5"]), targetNode: n, below: !0, noCombine: !0 }),
+                    (0, i.jsx)(t7.Ay, { name: j.intl.string(j.t["45xjM5"]), targetNode: n, below: !0, noCombine: !0 }),
             ],
         }),
     });
@@ -1507,8 +1507,8 @@ function n3(e) {
 }
 var n6 = n(36412),
     n5 = n(283001),
-    n7 = n(354583);
-let n4 = r.memo(function (e) {
+    n4 = n(354583);
+let n7 = r.memo(function (e) {
     let t,
         a,
         s,
@@ -1534,7 +1534,7 @@ let n4 = r.memo(function (e) {
             (o = !1),
             (d = !1),
             (c = (0, _.bG)([tC.A], () => tC.A.getChannelId())),
-            (E = null != (u = (0, n7.A)()?.guild_id) && a.includes(u)),
+            (E = null != (u = (0, n4.A)()?.guild_id) && a.includes(u)),
             (A = (0, _.bG)([eI.A], () => null != c && eI.A.hasVideo(c), [c])),
             (f = (0, _.bG)([eA.A], () => eA.A.getCurrentUserActiveStream())),
             s && ((l = !A), (o = A), (d = null != f && null != f.guildId && a.includes(f.guildId))),
@@ -2187,7 +2187,7 @@ function iV(e, t) {
             n.e(568960),
             n.e(459257),
             n.e(790484),
-            n.e(339715),
+            n.e(848798),
             n.e(985301),
             n.e(981059),
             n.e(631323),
@@ -2385,6 +2385,7 @@ function iV(e, t) {
             n.e(495786),
             n.e(53102),
             n.e(717479),
+            n.e(606949),
             n.e(344502),
             n.e(146070),
             n.e(836863),
@@ -2474,18 +2475,18 @@ function iV(e, t) {
             n.e(985794),
             n.e(695358),
             n.e(767837),
+            n.e(493344),
             n.e(473384),
-            n.e(129080),
             n.e(432209),
             n.e(229657),
             n.e(996868),
             n.e(238232),
             n.e(368062),
-            n.e(859991),
+            n.e(252552),
             n.e(667092),
             n.e(608032),
+            n.e(859991),
             n.e(474610),
-            n.e(477970),
             n.e(299854),
             n.e(709371),
             n.e(330724),
@@ -2541,7 +2542,6 @@ function iV(e, t) {
             n.e(582405),
             n.e(848625),
             n.e(458273),
-            n.e(606949),
             n.e(968763),
             n.e(495861),
             n.e(163069),
@@ -2555,7 +2555,7 @@ function iV(e, t) {
             n.e(658216),
             n.e(740524),
             n.e(147540),
-            n.e(294607),
+            n.e(516988),
             n.e(618706),
             n.e(430997),
             n.e(182305),
@@ -2867,7 +2867,7 @@ let iH = r.memo(function (e) {
                   onMouseDown: ee,
                   onContextMenu: en,
                   onKeyDown: ei,
-                  icon: (0, t7.Iv)(d, 2 * ec, W && u, !0),
+                  icon: (0, t4.Iv)(d, 2 * ec, W && u, !0),
                   selected: _ || W,
                   ...B,
                   "aria-setsize": y,
@@ -2894,7 +2894,7 @@ let iH = r.memo(function (e) {
                           onMouseDown: ee,
                           onContextMenu: en,
                           onKeyDown: ei,
-                          icon: (0, t7.Iv)(d, 2 * ec, W && u, !0),
+                          icon: (0, t4.Iv)(d, 2 * ec, W && u, !0),
                           selected: _ || W,
                           ...B,
                           "aria-setsize": y,
@@ -2904,7 +2904,7 @@ let iH = r.memo(function (e) {
                   }),
               }),
         eh = $ || Y ? eE : eA,
-        eI = (0, i.jsx)(t4.g4, { children: (0, i.jsx)(iG.A, {}) }),
+        eI = (0, i.jsx)(t7.g4, { children: (0, i.jsx)(iG.A, {}) }),
         ep = q
             ? (0, i.jsx)(Z.animated.div, {
                   ref: S
@@ -2948,7 +2948,7 @@ let iH = r.memo(function (e) {
                 shouldShowNotificationContext: !I && (E || m > 0),
                 children: k ? eI : ep,
             }),
-            S ? (0, i.jsx)(t4.Ay, { name: d.name, targetNode: t, onDragOverChanged: er }) : null,
+            S ? (0, i.jsx)(t7.Ay, { name: d.name, targetNode: t, onDragOverChanged: er }) : null,
         ],
     });
 });
@@ -3180,8 +3180,8 @@ function i5(e) {
         ? null
         : (0, i.jsx)(iH, { guildNode: n, guild: a, animatable: s, selected: l, draggable: !1, mediaState: o });
 }
-var i7 = n(987566);
-let i4 = (0, ei.Fe)({
+var i4 = n(987566);
+let i7 = (0, ei.Fe)({
         createPromise: () =>
             Promise.all([
                 n.e(831854),
@@ -3260,7 +3260,7 @@ class rt {
             (this.setIsScrolledToBottom = n),
             (this.onScroll = i),
             (this.sizes = r),
-            (0, e7.u9)(this.getVisibleGuildIds));
+            (0, e4.u9)(this.getVisibleGuildIds));
     }
     setResizeObserver = () => {
         let e = this.scrollerRef.current?.getScrollerNode();
@@ -3367,7 +3367,7 @@ function rn(e) {
         children: [
             (0, i.jsx)(nV, {}),
             s ? null : l,
-            c === e8.RK.SERVER_RAIL_TOP && (0, i.jsx)(i4, {}),
+            c === e8.RK.SERVER_RAIL_TOP && (0, i.jsx)(i7, {}),
             s ? (0, i.jsx)(eX, {}) : null,
             s ? l : null,
             !t && (0, i.jsx)(tz, {}),
@@ -3414,7 +3414,7 @@ function rr(e) {
             let e = ti.Ay.getGuildsTree();
             return [e, e.version];
         }),
-        L = (0, _.bG)([e4.A], () => e4.A.lurkingGuildIds()),
+        L = (0, _.bG)([e7.A], () => e7.A.lurkingGuildIds()),
         y = r.useMemo(() => (E ? [] : L), [L, E]),
         D = (0, _.bG)([R.A], () => R.A.isFullscreenInContext()),
         { isSorting: b, startSorting: v, stopSorting: P } = (0, ta.A)(),
@@ -3535,7 +3535,7 @@ function rr(e) {
                 switch (t.type) {
                     case ts.PJ.FOLDER:
                         return (0, i.jsx)(
-                            n4,
+                            n7,
                             {
                                 folderNode: t,
                                 treeVersion: N.version,
@@ -3571,7 +3571,7 @@ function rr(e) {
             },
             [v, P, b, en.setNodeRef, N.version],
         ),
-        e_ = (0, i.jsx)(nf, { ref: ea, selected: er, className: i7.ai, onClick: eo }),
+        e_ = (0, i.jsx)(nf, { ref: ea, selected: er, className: i4.ai, onClick: eo }),
         eA = ee === e8.RK.SERVER_RAIL_BOTTOM;
     return (0, i.jsx)(O.f5, {
         value: ei,
@@ -3579,15 +3579,15 @@ function rr(e) {
             theme: T,
             children: (e) =>
                 (0, i.jsxs)("nav", {
-                    className: s()(i7.iE, h, e, { [i7.R]: D }),
+                    className: s()(i4.iE, h, e, { [i4.R]: D }),
                     "aria-label": j.intl.string(j.t.PjnF2t),
                     children: [
                         (0, i.jsx)(tS, {
                             ref: w,
                             isVisible: en.isItemVisible,
                             onJumpTo: en.handleJumpToGuild,
-                            className: i7.Xl,
-                            barClassName: i7.Sh,
+                            className: i4.Xl,
+                            barClassName: i4.Sh,
                         }),
                         (0, i.jsxs)("div", {
                             ref: x,
@@ -3595,10 +3595,10 @@ function rr(e) {
                             ...F,
                             role: "tree",
                             "aria-multiselectable": !1,
-                            className: i7.B2,
+                            className: i4.B2,
                             children: [
                                 (0, i.jsxs)(g.Ch, {
-                                    className: s()({ [i7.XG]: !0, [i7.qw]: B }),
+                                    className: s()({ [i4.XG]: !0, [i4.qw]: B }),
                                     fade: !0,
                                     experimental_useStack: !0,
                                     gap: "xs",
@@ -3620,7 +3620,7 @@ function rr(e) {
                                     (0, i.jsxs)("div", {
                                         children: [
                                             (0, i.jsx)(nj, { fullWidth: !0 }),
-                                            (0, i.jsx)("div", { className: i7.JU, children: (0, i.jsx)(i4, {}) }),
+                                            (0, i.jsx)("div", { className: i4.JU, children: (0, i.jsx)(i7, {}) }),
                                         ],
                                     }),
                             ],
@@ -3638,8 +3638,8 @@ function rr(e) {
                             ref: G,
                             isVisible: en.isItemVisible,
                             onJumpTo: en.handleJumpToGuild,
-                            className: s()(i7.LZ, { [i7.CH]: !E && !eA, [i7.c0]: !E && eA }),
-                            barClassName: i7.Sh,
+                            className: s()(i4.LZ, { [i4.CH]: !E && !eA, [i4.c0]: !E && eA }),
+                            barClassName: i4.Sh,
                         }),
                     ],
                 }),

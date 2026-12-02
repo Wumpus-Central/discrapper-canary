@@ -14,7 +14,7 @@ var i = {
     "./EmojiDottedLineFaceIcon.web.tsx": ["194243", [136704]],
     "./AccessibilityIcon.web.tsx": ["550640", [939081]],
     "./EmojiGrinningFaceWithSweatIcon.web.tsx": ["503059", [117264]],
-    "./PaymentTypeDiscoverIcon.web.tsx": ["798688", [505264]],
+    "./PaymentTypeDiscoverIcon.web.tsx": ["576307", [505264]],
     "./PaymentTypePixLogotypeIcon.web.tsx": ["92620", [56061]],
     "./RemoveReactionIcon.web.tsx": ["769297", [559754]],
     "./WalletIcon.web.tsx": ["428103", [172876]],

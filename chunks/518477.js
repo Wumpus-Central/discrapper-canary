@@ -13,7 +13,7 @@ var i,
     f =
         (((i = {}).FEATURED = "FEATURED"),
         (i.USER_INFO = "USER_INFO"),
-        (i.BOT_INFO = "BOT_INFO"),
+        (i.BOT_COMMANDS = "BOT_COMMANDS"),
         (i.ACTIVITY = "ACTIVITY"),
         (i.MUTUALS = "MUTUALS"),
         (i.MUTUAL_GUILDS = "MUTUAL_GUILDS"),

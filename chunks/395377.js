@@ -13,17 +13,17 @@ var s = l(477900),
     f = l(688810),
     A = l(971217),
     I = l(577390),
-    h = l(287727),
-    j = l(31956),
+    j = l(287727),
+    h = l(31956),
     P = l(744808),
     m = l(915089),
-    O = l(713517),
-    g = l(645507),
+    g = l(713517),
+    O = l(645507),
     y = l(267102),
     N = l(397562),
     v = l(71393),
-    T = l(562153),
-    C = l(183555),
+    C = l(562153),
+    T = l(183555),
     E = l(741534),
     S = l(342053),
     _ = l(527212),
@@ -130,17 +130,17 @@ function ex(e) {
 var ef = l(922590),
     eA = l(433380),
     eI = l(994500),
-    eh = l(351906),
-    ej = l(448645),
+    ej = l(351906),
+    eh = l(448645),
     eP = l(56810),
     em = l(689233),
-    eO = l(559506),
-    eg = l(477534),
+    eg = l(559506),
+    eO = l(477534),
     ey = l(791556),
     eN = l(501193),
     ev = l(383448),
-    eT = l(900179),
-    eC = l(646986),
+    eC = l(900179),
+    eT = l(646986),
     eE = l(494213),
     eS = l(465829),
     e_ = l(243166),
@@ -154,7 +154,7 @@ var ef = l(922590),
     eG = l(482007);
 function eM(e) {
     let { user: i, onOpenProfile: l } = e,
-        { trackUserProfileAction: r } = (0, C.NJ)(),
+        { trackUserProfileAction: r } = (0, T.NJ)(),
         { hasNewWishlistItems: o, newWishlistItemCount: t, shouldLogExposure: a } = (0, eL.A)(i),
         d = null != l,
         u = d && o,
@@ -202,21 +202,21 @@ function eH(e) {
             channelId: d,
             onClose: u,
         } = e,
-        c = T.Ay.useName(r?.id, d, i),
+        c = C.Ay.useName(r?.id, d, i),
         { relationshipType: p, originApplicationId: x } = (0, o.cf)([eI.A], () => ({
             relationshipType: eI.A.getRelationshipType(i.id),
             originApplicationId: eI.A.getOriginApplicationId(i.id),
         })),
         f = (0, ef.fi)(i.id),
-        A = (0, o.bG)([eh.A], () => eh.A.hidePersonalInformation),
+        A = (0, o.bG)([ej.A], () => ej.A.hidePersonalInformation),
         I = i.id === l.id,
-        h = n?.widgets != null && n.widgets.length > 0,
-        j = (0, ej.TW)(l);
+        j = n?.widgets != null && n.widgets.length > 0,
+        h = (0, eh.TW)(l);
     return (0, s.jsxs)(el.Ip, {
         fade: !0,
         className: eV.rf,
         children: [
-            (0, s.jsx)(eO.A, { userId: i.id }),
+            (0, s.jsx)(eg.A, { userId: i.id }),
             (0, s.jsx)(eS.Ay, {
                 user: i,
                 guildId: r?.id,
@@ -230,13 +230,13 @@ function eH(e) {
             }),
             p === J.eA$.PENDING_INCOMING &&
                 (0, s.jsx)(w.A.Overlay, {
-                    children: (0, s.jsx)(eg.A, { user: i, guildId: r?.id, channelId: d, applicationId: x }),
+                    children: (0, s.jsx)(eO.A, { user: i, guildId: r?.id, channelId: d, applicationId: x }),
                 }),
             f.map((e) =>
                 (0, s.jsx)(
                     w.A.Overlay,
                     {
-                        children: (0, s.jsx)(eg.A, {
+                        children: (0, s.jsx)(eO.A, {
                             user: i,
                             isGameRelationship: !0,
                             applicationId: e.applicationId,
@@ -249,11 +249,11 @@ function eH(e) {
             (0, s.jsx)(ev.A, { user: i }),
             !I && (0, s.jsx)(ey.A, { user: i, onOpenProfile: (e) => a?.({ tabSection: e }) }),
             n?.private && (0, s.jsx)(w.A.Overlay, { children: (0, s.jsx)(eN.A, { username: c }) }),
-            I && (0, s.jsx)(em.A, { isPremiumUser: j, onInteraction: u }),
+            I && (0, s.jsx)(em.A, { isPremiumUser: h, onInteraction: u }),
             i.isProvisional
                 ? (0, s.jsx)(w.A.Overlay, {
                       className: eV.Nr,
-                      children: (0, s.jsx)(eT.A, {
+                      children: (0, s.jsx)(eC.A, {
                           heading: Q.intl.string(Q.t.Iyka0U),
                           headingIcon: es.CircleErrorIcon,
                           headingColor: "text-strong",
@@ -262,8 +262,8 @@ function eH(e) {
                   })
                 : (0, s.jsx)(ek.A, { userId: i.id, userBio: n?.bio, hidePersonalInformation: A, onClose: u }),
             (0, s.jsx)(eM, { user: i, onOpenProfile: a }),
-            h && (0, s.jsx)(eE.A, { user: i, widgets: n?.widgets, onOpenUserProfileModal: a }),
-            (0, s.jsx)(eC.A, { user: i, currentUser: l, guildId: r?.id, onOpenUserProfileModal: a, onClose: u }),
+            j && (0, s.jsx)(eE.A, { user: i, widgets: n?.widgets, onOpenUserProfileModal: a }),
+            (0, s.jsx)(eT.A, { user: i, currentUser: l, guildId: r?.id, onOpenUserProfileModal: a, onClose: u }),
             I && (0, s.jsx)(ex, { onClose: u }),
             null != r && (0, s.jsx)(eb.A, { userId: i.id, guild: r }),
         ],
@@ -290,26 +290,26 @@ function eB(e) {
         } = e,
         { analyticsLocations: es } = (0, f.Ay)([...Y, x.A.USER_PROFILE_POPOUT]),
         en = (0, y.aL)(),
-        er = (0, C.pb)({ layout: "POPOUT", userId: i.id, guildId: W, channelId: V, messageId: H, roleId: z }),
+        er = (0, T.pb)({ layout: "POPOUT", userId: i.id, guildId: W, channelId: V, messageId: H, roleId: z }),
         eo = (0, o.bG)([v.A], () => (null != W ? v.A.getGuild(W) : null)),
         et = n.useMemo(() => (null != W ? { [W]: [i.id] } : {}), [W, i.id]);
     (0, p.Eq)(et, "UserProfilePopout");
     let ea = n.useRef(null),
         ed = (0, _.Ay)(i.id, W);
     (0, N.A)(es, ed, ew.R7.POPOUT);
-    let { isHoveringOrFocusing: eu, isHovering: ec } = (0, O.A)(ea),
+    let { isHoveringOrFocusing: eu, isHovering: ec } = (0, g.A)(ea),
         ep = (0, k.fC)(),
-        ex = (0, h.A)(ed?.profileFrame?.skuId),
+        ex = (0, j.A)(ed?.profileFrame?.skuId),
         ef = (0, I.A)(ed?.profileFrame?.skuId);
-    (0, j.A)({ skuId: ed?.profileFrame?.skuId, openedAt: D, context: er, analyticsLocations: es });
+    (0, h.A)({ skuId: ed?.profileFrame?.skuId, openedAt: D, context: er, analyticsLocations: es });
     let eA = (0, t.z)({ opacity: +(null != ep.interactionType), config: { duration: 150 } });
     n.useEffect(() => {
         K?.(ea?.current);
     }, [ea, K, ex?.skuId]);
     let eI = n.useRef(null),
-        eh = i.id === l.id,
-        ej = (0, S.g)("UserProfilePopout"),
-        eP = n.useMemo(() => (0, g.A)(), []);
+        ej = i.id === l.id,
+        eh = (0, S.g)("UserProfilePopout"),
+        eP = n.useMemo(() => (0, O.A)(), []);
     function em(e) {
         (B?.(),
             en.dispatch(J.jej.POPOUT_CLOSE),
@@ -322,12 +322,12 @@ function eB(e) {
                 appContext: X,
             }));
     }
-    let eO = $ ? "div" : d.l,
-        eg = (0, m.GV)(),
-        ey = T.Ay.useName(eo?.id, V, i);
+    let eg = $ ? "div" : d.l,
+        eO = (0, m.GV)(),
+        ey = C.Ay.useName(eo?.id, V, i);
     return (0, s.jsx)(f.f5, {
         value: es,
-        children: (0, s.jsx)(C.of, {
+        children: (0, s.jsx)(T.of, {
             value: er,
             openedAt: D,
             fetchStartedAt: ed?.fetchStartedAt,
@@ -335,13 +335,13 @@ function eB(e) {
             isLoaded: ed?.isLoaded,
             children: (0, s.jsx)(k.Hl, {
                 value: ep,
-                children: (0, s.jsxs)(eO, {
+                children: (0, s.jsxs)(eg, {
                     ref: ea,
-                    "aria-labelledby": eg,
+                    "aria-labelledby": eO,
                     onClick: el,
                     children: [
                         (0, s.jsx)(u.A, {
-                            children: (0, s.jsx)(c.H, { id: eg, children: Q.intl.format(Q.t.KRe1Fk, { name: ey }) }),
+                            children: (0, s.jsx)(c.H, { id: eO, children: Q.intl.format(Q.t.KRe1Fk, { name: ey }) }),
                         }),
                         (0, s.jsx)(c.F, {
                             children: (0, s.jsxs)(w.A, {
@@ -364,12 +364,12 @@ function eB(e) {
                                                 onClose: B,
                                                 appContext: X,
                                             }),
-                                            (0, s.jsx)(M.A, { themeType: eW.d.POPOUT, user: i }),
-                                            (!eh || ej) &&
+                                            (0, s.jsx)(M.A, { user: i }),
+                                            (!ej || eh) &&
                                                 (0, s.jsx)(ee.yo, {
                                                     user: i,
                                                     guildId: W,
-                                                    viewProfileItem: eh
+                                                    viewProfileItem: ej
                                                         ? void 0
                                                         : q
                                                           ? null

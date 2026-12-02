@@ -9,14 +9,6 @@ let r = {
         bannerHeight: 105,
         themePadding: 2,
     },
-    [l.d.MODAL]: {
-        avatarSize: a._3.SIZE_120,
-        avatarOffsetX: 16,
-        avatarOffsetY: 5,
-        bannerWidth: 600,
-        bannerHeight: 210,
-        themePadding: 0,
-    },
     [l.d.MODAL_V2]: {
         avatarSize: a._3.SIZE_120,
         avatarOffsetX: 24,

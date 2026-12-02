@@ -29,10 +29,10 @@ var l = t(477900),
     b = t(265872),
     _ = t(403777),
     L = t(462887),
-    M = t(298737),
-    U = t(413599),
-    O = t(403362),
-    w = t(427262),
+    U = t(298737),
+    M = t(413599),
+    w = t(403362),
+    O = t(427262),
     V = t(448613),
     k = t(866665),
     $ = t(460905),
@@ -163,7 +163,7 @@ function en(e) {
         } = e,
         { resetInteraction: f, setInteractionToast: A } = (0, N.Pq)(),
         { theme: S } = (0, W.E)(),
-        h = (0, o.bG)([U.A], () => U.A.theme),
+        h = (0, o.bG)([M.A], () => M.A.theme),
         T = (0, L.M)(h) ? !(0, L.M)(S) : (0, L.M)(S),
         m = i.useRef(null);
     return (
@@ -181,7 +181,7 @@ function en(e) {
                 }
             );
         }, [d, f]),
-        (0, l.jsx)(M.A, {
+        (0, l.jsx)(U.A, {
             location: "user_profile_react",
             legacyHeaderClassName: T ? ee.X : void 0,
             guildId: t ?? void 0,
@@ -222,9 +222,9 @@ ${a}`
                                     : `> -# *${u}*
 ${a}`;
                             default:
-                                (0, O.xb)(l);
+                                (0, w.xb)(l);
                         }
-                    })({ emoji: e, username: w.Ay.getName(n), sourceType: r, sourceDetails: s });
+                    })({ emoji: e, username: O.Ay.getName(n), sourceType: r, sourceDetails: s });
                     A(null);
                     try {
                         await (0, V.p)({
@@ -303,7 +303,7 @@ function ec(e) {
                             case G.dS.STATUS:
                                 return B.t.g9BTCM;
                             default:
-                                (0, O.xb)(e);
+                                (0, w.xb)(e);
                         }
                     })(s),
                     { username: j.Ay.getName(t, a, n) },
@@ -357,9 +357,9 @@ ${n}`
                                                 : `> -# *${o}*
 ${n}`;
                                         default:
-                                            (0, O.xb)(l);
+                                            (0, w.xb)(l);
                                     }
-                                })({ input: e, username: w.Ay.getName(n), sourceType: s, sourceDetails: o });
+                                })({ input: e, username: O.Ay.getName(n), sourceType: s, sourceDetails: o });
                                 h(null);
                                 try {
                                     await (0, V.p)({
@@ -395,7 +395,7 @@ function ef(e) {
             interactionSourceId: f,
             interactionPopoutTargetRef: A,
         } = (0, N.Pq)(),
-        S = [ed.d.MODAL, ed.d.MODAL_V2].includes(a) ? (0, _.n1)(n.id, t) : void 0,
+        S = a === ed.d.MODAL_V2 ? (0, _.n1)(n.id, t) : void 0,
         h = c === o.sourceType && u === G.AQ.REACT,
         T = c === o.sourceType && u === G.AQ.REPLY,
         m = (h || T) && f === o.sourceId;
@@ -424,7 +424,7 @@ function ef(e) {
                 let { interactionType: n, interactionSource: t, themeType: l } = e;
                 return n === G.AQ.REACT
                     ? { position: "left", align: "top", animationPosition: "right", spacing: 8 }
-                    : l === ed.d.MODAL || l === ed.d.MODAL_V2 || t === G.dS.ACTIVITY
+                    : l === ed.d.MODAL_V2 || t === G.dS.ACTIVITY
                       ? { position: "bottom", align: "center", animationPosition: "top", spacing: 6 }
                       : { position: "bottom", align: "left", animationPosition: "top", spacing: 6 };
             })({ interactionType: u, interactionSource: c, themeType: a }),
@@ -505,7 +505,7 @@ function eE(e) {
                                         t.e(775417),
                                         t.e(865429),
                                         t.e(25300),
-                                        t.e(291103),
+                                        t.e(616287),
                                         t.e(275363),
                                         t.e(875762),
                                         t.e(526807),
@@ -596,7 +596,7 @@ function ey(e) {
                                         t.e(775417),
                                         t.e(865429),
                                         t.e(25300),
-                                        t.e(291103),
+                                        t.e(616287),
                                         t.e(275363),
                                         t.e(875762),
                                         t.e(526807),
@@ -655,10 +655,10 @@ function eC(e) {
         { trackUserProfileAction: b } = (0, P.NJ)(),
         _ = 1.25 * (null != n),
         L = 36 + _,
-        M = 144 + _,
-        U = i.useRef(null),
-        O = i.useRef(null),
+        U = 144 + _,
+        M = i.useRef(null),
         w = i.useRef(null),
+        O = i.useRef(null),
         V = (0, p.GV)(),
         k = i.useRef(L),
         $ = i.useRef(L),
@@ -668,13 +668,13 @@ function eC(e) {
         [Q, z] = i.useState(!D && v),
         [K, q] = i.useState(!1),
         W = v && Y,
-        X = c === ed.d.MODAL || c === ed.d.MODAL_V2,
-        J = i.useCallback((e) => (X ? e : Math.min(e, M)), [M, X]),
+        X = c === ed.d.MODAL_V2,
+        J = i.useCallback((e) => (X ? e : Math.min(e, U)), [U, X]),
         Z = (0, o.bG)([m.Ay], () => m.Ay.useReducedMotion),
         [ee] = i.useState(() => new u.Ep());
     (i.useEffect(() => () => ee.stop(), [ee]),
         i.useEffect(() => {
-            I?.onInteractionPopoutTargetRefChange(U);
+            I?.onInteractionPopoutTargetRefChange(M);
         }, [I]));
     let [en, et] = (0, h.z)(() => ({ maxHeight: `${k.current}px`, config: { clamp: !0, duration: 150 } }));
     function el(e) {
@@ -686,9 +686,9 @@ function eC(e) {
             Z ? G(!e) : ee.start(e ? 300 : 150, () => G(!e)));
     }
     i.useLayoutEffect(() => {
-        if ((F(!0), null == O.current || null == w.current || !W)) return;
-        let e = O.current.getBoundingClientRect().height,
-            n = w.current.getBoundingClientRect().height,
+        if ((F(!0), null == w.current || null == O.current || !W)) return;
+        let e = w.current.getBoundingClientRect().height,
+            n = O.current.getBoundingClientRect().height,
             t = J(n);
         (z(t > e), (k.current = e), ($.current = n), et({ maxHeight: `${H ? Math.min(k.current, L) : t}px` }));
     }, [W, t, n, et, H, L, J]);
@@ -709,8 +709,8 @@ function eC(e) {
                 : null,
         es = null == ea || "" === t ? er : ea,
         eo = (0, l.jsxs)("div", { className: ep.Qs, children: [ei, es] }),
-        eu = (0, l.jsxs)("div", { ref: O, className: r()(ep.Qs, ep.mj), children: [ei, es] }),
-        ec = (0, l.jsxs)("div", { ref: w, className: r()(ep.Qs, ep.m2, ep.mj), children: [ei, es] }),
+        eu = (0, l.jsxs)("div", { ref: w, className: r()(ep.Qs, ep.mj), children: [ei, es] }),
+        ec = (0, l.jsxs)("div", { ref: O, className: r()(ep.Qs, ep.m2, ep.mj), children: [ei, es] }),
         ef = B.intl.string(K ? B.t.fFaN1b : B.t.xPkLPy),
         eA = Q
             ? (0, l.jsx)(S.A, {
@@ -751,7 +751,7 @@ function eC(e) {
               children: [
                   eh,
                   (0, l.jsxs)("div", {
-                      ref: U,
+                      ref: M,
                       className: r()(ep.kL, x),
                       onMouseEnter: () => {
                           (b({ action: "HOVER_CUSTOM_STATUS" }), el(!0));
@@ -767,13 +767,13 @@ function eC(e) {
               children: [
                   eh,
                   (0, l.jsxs)("div", {
-                      ref: U,
+                      ref: M,
                       className: r()(ep.kL, x),
                       onFocus: () => {
                           y(!0);
                       },
                       onBlur: (e) => {
-                          U.current?.contains(e.relatedTarget) || y(!1);
+                          M.current?.contains(e.relatedTarget) || y(!1);
                       },
                       onMouseEnter: () => {
                           (b({ action: "HOVER_CUSTOM_STATUS" }), y(!0), el(!0));
@@ -884,9 +884,9 @@ let eP = function (e) {
         });
     }
     let L = T?.emoji ?? null,
-        M = null != y && "" !== y ? y : null;
-    return null != L || null != M || N
-        ? null == L && null == M
+        U = null != y && "" !== y ? y : null;
+    return null != L || null != U || N
+        ? null == L && null == U
             ? (0, l.jsx)(E.f5, {
                   value: m,
                   children: (0, l.jsx)(ey, { onCloseProfile: u, prompt: A, ref: n, addButtonRef: g }),
@@ -899,7 +899,7 @@ let eP = function (e) {
                         guildId: r,
                         channelId: s,
                         emoji: L,
-                        text: M,
+                        text: U,
                         statusLabel: b,
                         ...h,
                     }),
@@ -909,7 +909,7 @@ let eP = function (e) {
                       value: m,
                       children: (0, l.jsx)(ev, {
                           emoji: L,
-                          text: M,
+                          text: U,
                           statusLabel: b,
                           onCloseProfile: u,
                           editButtonRef: g,
@@ -919,7 +919,7 @@ let eP = function (e) {
                   })
                 : (0, l.jsx)(E.f5, {
                       value: m,
-                      children: (0, l.jsx)(eC, { emoji: L, text: M, statusLabel: b, ref: n, ...h }),
+                      children: (0, l.jsx)(eC, { emoji: L, text: U, statusLabel: b, ref: n, ...h }),
                   })
         : null;
 };

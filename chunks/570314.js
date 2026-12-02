@@ -1,98 +1,87 @@
 var i = n(477900),
     l = n(582128),
-    r = n(855986),
-    a = n(192308),
-    o = n(509434),
-    d = n(307301),
-    u = n(265872),
-    c = n(165862),
-    s = n(477782),
-    p = n(177640),
-    A = n(212613),
-    P = n(342384),
-    g = n(48726),
-    C = n(204776),
-    b = n(474047),
-    x = n(734057),
-    _ = n(309010),
-    f = n(129230),
-    h = n(957565),
-    I = n(998218),
-    j = n(692848),
-    k = n(851767),
-    D = n(403777),
-    S = n(993401),
-    m = n(652215),
-    v = n(792996);
+    r = n(192308),
+    a = n(509434),
+    o = n(307301),
+    d = n(265872),
+    u = n(165862),
+    c = n(477782),
+    s = n(212613),
+    p = n(342384),
+    A = n(129230),
+    P = n(957565),
+    g = n(998218),
+    C = n(692848),
+    b = n(771855),
+    f = n(403777),
+    x = n(993401),
+    _ = n(652215),
+    h = n(792996);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { user: t, closePopout: n, variant: E, hideIcon: R = !1, ...O } = e,
-                y = l.useRef(null),
-                F = (0, r.bG)([k.A], () => k.A.getUserProfile(t.id)?.application),
-                T = (0, r.bG)([_.Ay, x.A], () => x.A.getChannel(_.Ay.getChannelId())),
-                U = (0, p.A)(T);
-            (0, b.A)(t, "BotUserProfileAddOrOpenAppButton");
-            let G = (0, g.A)(F),
-                w = t.id,
-                B = l.useCallback(() => {
-                    null != F &&
-                        (U
-                            ? ((0, A.hg)(F.id),
-                              (0, a.Oo)((0, D.n1)(w, T?.guild_id)),
+            let { user: t, closePopout: n, variant: I, hideIcon: j = !1, ...k } = e,
+                v = l.useRef(null),
+                { application: D, selectedChannel: S, showOpenAppButton: m, isVisible: E } = (0, b.A)(t),
+                R = t.id,
+                O = l.useCallback(() => {
+                    null != D &&
+                        (m
+                            ? ((0, s.hg)(D.id),
+                              (0, r.Oo)((0, f.n1)(R, S?.guild_id)),
                               n?.(),
-                              f.default.track(m.HAw.APP_PROFILE_OPEN_APP_BUTTON_CLICKED, { application_id: F.id }))
-                            : (0, j.o)({ applicationId: F.id, ...F }));
-                }, [F, U, w, T?.guild_id, n]),
-                N = U ? v.intl.string(v.t["Cia+A8"]) : v.intl.string(v.t.NgXl3C);
-            if (null == F || !(U ? (0, C.Aj)(F) : G)) return null;
-            let { customInstallUrl: L } = F,
-                V = null == L || I.A.isDiscordUrl(L) ? d.PlusSmallIcon : o.LinkExternalSmallIcon,
-                W = U || R ? void 0 : V;
-            return h.p5
-                ? (0, i.jsx)(u.Y, {
-                      targetElementRef: y,
+                              A.default.track(_.HAw.APP_PROFILE_OPEN_APP_BUTTON_CLICKED, { application_id: D.id }))
+                            : (0, C.o)({ applicationId: D.id, ...D }));
+                }, [D, m, R, S?.guild_id, n]),
+                y = m ? h.intl.string(h.t["Cia+A8"]) : h.intl.string(h.t.NgXl3C);
+            if (null == D || !E) return null;
+            let { customInstallUrl: F } = D,
+                T = null == F || g.A.isDiscordUrl(F) ? o.PlusSmallIcon : a.LinkExternalSmallIcon,
+                U = m || j ? void 0 : T;
+            return P.p5
+                ? (0, i.jsx)(d.Y, {
+                      targetElementRef: v,
                       renderPopout: (e) => {
                           let { closePopout: t } = e;
-                          return (0, i.jsx)(c.W, {
+                          return (0, i.jsx)(u.W, {
                               "data-menu-migrated-auto": !0,
                               navId: "user-bot-profile-add-app",
                               onClose: t,
-                              "aria-label": v.intl.string(v.t.dbkxVm),
+                              "aria-label": h.intl.string(h.t.dbkxVm),
                               onSelect: void 0,
-                              children: (0, i.jsx)(s.rX, {
-                                  children: (0, i.jsx)(s.Dr, {
+                              children: (0, i.jsx)(c.rX, {
+                                  children: (0, i.jsx)(c.Dr, {
                                       id: "copy",
-                                      label: v.intl.string(v.t.XWDihq),
-                                      action: () => (0, h.C)((0, P.V)(F)),
+                                      label: h.intl.string(h.t.XWDihq),
+                                      action: () => (0, P.C)((0, p.V)(D)),
                                   }),
                               }),
                           });
                       },
                       children: (e) => {
                           let { onClick: t, ...n } = e;
-                          return (0, i.jsx)(S.FD, {
-                              buttonRef: y,
+                          return (0, i.jsx)(x.FD, {
+                              buttonRef: v,
                               action: "PRESS_ADD_APP",
-                              text: N,
-                              icon: W,
+                              text: y,
+                              icon: U,
                               onContextMenu: t,
-                              onClick: B,
-                              variant: E,
+                              onClick: O,
+                              variant: I,
                               ...n,
-                              ...O,
+                              ...k,
                           });
                       },
                   })
-                : (0, i.jsx)(S.FD, {
+                : (0, i.jsx)(x.FD, {
                       action: "PRESS_ADD_APP",
-                      text: N,
-                      icon: W,
-                      onClick: B,
-                      variant: E ?? "primary",
-                      ...O,
+                      text: y,
+                      icon: U,
+                      onClick: O,
+                      variant: I ?? "primary",
+                      ...k,
                   });
         },
     },

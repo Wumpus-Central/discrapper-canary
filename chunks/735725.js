@@ -45,9 +45,9 @@ var A = l(915089),
     O = l(718019),
     R = l(915614),
     N = l(946356),
-    k = l(630891),
-    T = l(587168),
-    $ = l(804329),
+    $ = l(200035),
+    k = l(587168),
+    T = l(804329),
     E = l(95362),
     U = l(825484),
     F = l(734057),
@@ -71,7 +71,7 @@ var z = l(696451),
     B = l(309010),
     D = l(351906),
     X = l(851767),
-    H = l(612770),
+    H = l(987112),
     Y = l(56810),
     J = l(559506),
     K = l(791556),
@@ -228,8 +228,8 @@ function eh(e) {
                         themeType: eo.d.POPOUT,
                         innerClassName: x,
                         children: [
-                            (0, n.jsx)(T.A, {
-                                children: (0, n.jsx)(k.A, {
+                            (0, n.jsx)(k.A, {
+                                children: (0, n.jsx)($.$, {
                                     user: t,
                                     guildId: f,
                                     viewProfileItem: S
@@ -260,7 +260,7 @@ function eh(e) {
                                         avatarSize: ef.T[eo.d.POPOUT].avatarSize,
                                         onOpenProfile: S ? void 0 : J,
                                     }),
-                                    (0, n.jsx)($.A, {
+                                    (0, n.jsx)(T.A, {
                                         user: t,
                                         guildId: f,
                                         channelId: h,

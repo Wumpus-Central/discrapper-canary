@@ -46,8 +46,8 @@ var a = n(477900),
     K = n(451395),
     W = n(327791),
     Y = n(315629),
-    Z = n(403581),
-    q = n(87719),
+    q = n(403581),
+    Z = n(87719),
     Q = n(792996),
     J = n(207711);
 function ee(e) {
@@ -65,10 +65,10 @@ function ee(e) {
             (0, a.jsx)($.$, {
                 variant: "expressive",
                 size: "sm",
-                icon: Z.NitroWheelIcon,
+                icon: q.NitroWheelIcon,
                 text: Q.intl.string(Q.t.pj0XBN),
                 onClick: function () {
-                    (t(), (0, q.e)());
+                    (t(), (0, Z.e)());
                 },
             }),
         ],
@@ -453,9 +453,9 @@ function ex(e) {
             ? ((t = W), (n = z), (r = `${W} ${z}`))
             : ((n = W), (r = W));
     let Y = x ? void 0 : H?.complex_icon_animated_url,
-        Z = Y ?? H?.complex_icon_static_url ?? H?.simple_icon_url ?? g,
-        q = null != Y && Z === Y;
-    if ($) return (0, a.jsx)(e_, { userId: u, title: n, badgeImage: Z, shouldShow: p, children: o });
+        q = Y ?? H?.complex_icon_static_url ?? H?.simple_icon_url ?? g,
+        Z = null != Y && q === Y;
+    if ($) return (0, a.jsx)(e_, { userId: u, title: n, badgeImage: q, shouldShow: p, children: o });
     let J = v?.previous_acked_tier,
         ee =
             null != v
@@ -490,10 +490,10 @@ function ex(e) {
         eyebrow: t,
         body: en,
         screenReaderBody: null != K ? (H?.info_label ?? `${K.value} ${K.label}`) : void 0,
-        badgeImage: Z,
+        badgeImage: q,
         badgeName: r,
         variant: V ? "nitro" : "default",
-        isAnimated: q,
+        isAnimated: Z,
         unlock: ee,
         isUnlockPending: O && k,
         shouldShow: p,
@@ -712,8 +712,8 @@ function eY(e) {
         ],
     });
 }
-var eZ = n(129230),
-    eq = n(474090),
+var eq = n(129230),
+    eZ = n(474090),
     eQ = n(439174),
     eJ = n(741534),
     e0 = n(527212),
@@ -744,12 +744,12 @@ function e3(e) {
         K = l.useRef(null),
         W = l.useRef(null),
         Y = l.useRef(null),
-        Z = l.useRef(!1),
-        { analyticsLocations: q } = (0, D.Ay)(C.A.BADGE),
+        q = l.useRef(!1),
+        { analyticsLocations: Z } = (0, D.Ay)(C.A.BADGE),
         { context: J, trackUserProfileAction: ee } = (0, X.NJ)(),
         en = m.default.getCurrentUser(),
         ea = u?.userId === en?.id,
-        el = (0, eq.CC)(en?.premiumType, eS.PremiumTypes.TIER_2),
+        el = (0, eZ.CC)(en?.premiumType, eS.PremiumTypes.TIER_2),
         er = (0, o.d)({ location: "UserProfileBadgeList" });
     l.useEffect(() => {
         er && u?.userId != null && !i.Ay.hasCatalogFor(u.userId) && (0, U.RS)(u.userId);
@@ -784,8 +784,8 @@ function e3(e) {
     let eb = ei && V;
     function e_(e) {
         if ((B.A.setState({ isOpen: e }), !e)) {
-            if (Z.current) {
-                Z.current = !1;
+            if (q.current) {
+                q.current = !1;
                 return;
             }
             requestAnimationFrame(() => Y.current?.focus());
@@ -863,7 +863,7 @@ function e3(e) {
                                     badgeId: (0, M.w0)(e.id),
                                     badgeAction: "PRESS_BADGE",
                                     position: t,
-                                    analyticsLocations: q,
+                                    analyticsLocations: Z,
                                     ...J,
                                 }),
                                 ei)
@@ -884,13 +884,13 @@ function e3(e) {
                             if ((0, M.w0)(e.id) === h.$.GIFTING) {
                                 (a.preventDefault(),
                                     g?.(),
-                                    (0, eV.openUserSettings)(eH.X.GIFT_PANEL, { analyticsLocations: q }));
+                                    (0, eV.openUserSettings)(eH.X.GIFT_PANEL, { analyticsLocations: Z }));
                                 return;
                             }
                             if (n) {
                                 ((0, eA.Cz)({
                                     tab: e2.G2.ORBS,
-                                    analyticsLocations: q,
+                                    analyticsLocations: Z,
                                     analyticsSource: C.A.VIRTUAL_CURRENCY_ORB_PROFILE_BADGE,
                                 }),
                                     g?.(),
@@ -900,7 +900,7 @@ function e3(e) {
                             if (r) {
                                 if (
                                     (a.preventDefault(),
-                                    eZ.default.track(e8.HAw.TIERED_TENURE_BADGE_CLICKED, {
+                                    eq.default.track(e8.HAw.TIERED_TENURE_BADGE_CLICKED, {
                                         badge: e.id,
                                         premium_type: el,
                                         viewed_user_id: u?.userId,
@@ -909,18 +909,18 @@ function e3(e) {
                                 ) {
                                     (ea
                                         ? ((0, eL.pX)(e8.BVt.NITRO_HOME), (0, A.s7)())
-                                        : (0, ek.D)({ analyticsLocations: q, displayProfile: u }),
+                                        : (0, ek.D)({ analyticsLocations: Z, displayProfile: u }),
                                         g?.());
                                     return;
                                 }
                                 if (ea) {
-                                    let t = null != e.link ? (0, I.default)(e.link, { analyticsLocations: q }) : null;
+                                    let t = null != e.link ? (0, I.default)(e.link, { analyticsLocations: Z }) : null;
                                     if (null == t) return;
                                     return (g?.(), (0, A.s7)(), t(a));
                                 }
-                                return ((0, ek.D)({ analyticsLocations: q, displayProfile: u }), void g?.());
+                                return ((0, ek.D)({ analyticsLocations: Z, displayProfile: u }), void g?.());
                             }
-                            let s = null != e.link ? (0, I.default)(e.link, { analyticsLocations: q }) : null;
+                            let s = null != e.link ? (0, I.default)(e.link, { analyticsLocations: Z }) : null;
                             if (null != s) return (g?.(), (0, A.s7)(), s(a));
                         },
                         onMouseEnter: () => {
@@ -935,7 +935,7 @@ function e3(e) {
                                     badgeId: (0, M.w0)(e.id),
                                     badgeAction: "HOVER_BADGE",
                                     position: t,
-                                    analyticsLocations: q,
+                                    analyticsLocations: Z,
                                     ...J,
                                 }));
                         },
@@ -968,7 +968,7 @@ function e3(e) {
                                 mode: "tooltip",
                                 body: e.description,
                                 onShow: () => {
-                                    eZ.default.track(e8.HAw.TOOLTIP_VIEWED, {
+                                    eq.default.track(e8.HAw.TOOLTIP_VIEWED, {
                                         type: "tiered_tenure_badge_profile_" + (ea ? "self" : "other"),
                                     });
                                 },
@@ -1081,21 +1081,15 @@ function e3(e) {
                       onClose: t,
                       hasUnreadIndicator: eg,
                       returnFocusRef: Y,
-                      skipReturnFocusRef: Z,
+                      skipReturnFocusRef: q,
                   });
               },
               children: () => eI,
           })
         : eI;
 }
-var e6 = n(996988);
-let e7 = {
-    [e6.d.POPOUT]: 12,
-    [e6.d.MODAL]: 26,
-    [e6.d.SIDEBAR]: 12,
-    [e6.d.VIDEO_TILE_BACKGROUND]: 12,
-    [e6.d.EMBED]: 12,
-};
+var e7 = n(996988);
+let e6 = { [e7.d.POPOUT]: 12, [e7.d.SIDEBAR]: 12, [e7.d.VIDEO_TILE_BACKGROUND]: 12, [e7.d.EMBED]: 12 };
 function e9(e) {
     let t,
         {
@@ -1128,7 +1122,7 @@ function e9(e) {
     let C = N && !R,
         D = C ? Math.max(S.length - 6, 0) : 0;
     return (
-        (t = C ? [S.slice(0, 6)] : d === e6.d.MODAL_V2 ? [S] : (0, r.chunk)(S, e7[d])),
+        (t = C ? [S.slice(0, 6)] : d === e7.d.MODAL_V2 ? [S] : (0, r.chunk)(S, e6[d])),
         (0, a.jsx)(a.Fragment, {
             children: t.map((e, t) =>
                 (0, a.jsx)(

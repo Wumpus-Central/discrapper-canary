@@ -46,10 +46,6 @@
     --custom-user-profile-banner-height: 105px
 }
 
-:root .user-profile-modal {
-    --custom-user-profile-banner-height: 210px
-}
-
 :root .user-profile-modal-v2 {
     --custom-user-profile-banner-height: 140px;
     --custom-user-profile-avatar-size: 120px
@@ -68,10 +64,6 @@
 
 :root .custom-user-profile-theme.user-profile-popout {
     --custom-user-profile-theme-padding: 2px
-}
-
-:root .custom-user-profile-theme.user-profile-modal {
-    --custom-user-profile-theme-padding: 4px
 }
 
 :root .custom-user-profile-theme.user-profile-embed {
@@ -108,14 +100,6 @@
     box-shadow: var(--shadow-border), var(--shadow-high);
     max-height: calc(100vh - 20px);
     width: var(--custom-user-profile-popout-width)
-}
-
-:where(.outer_P1YEjQ).user-profile-modal {
-    border-radius: var(--radius-sm);
-    height: 780px;
-    max-height: calc(100vh - 32px);
-    min-height: 0;
-    width: 600px
 }
 
 :where(.outer_P1YEjQ).user-profile-modal-v2 {
@@ -175,16 +159,6 @@
 .user-profile-popout .inner_P1YEjQ {
     gap: 8px;
     padding-bottom: 4px
-}
-
-.user-profile-modal .inner_P1YEjQ {
-    height: 100%
-}
-
-.user-profile-modal .inner_P1YEjQ:before {
-    border-radius: var(--radius-xs);
-    height: calc(100% - 8px);
-    width: calc(100% - 8px)
 }
 
 .user-profile-modal-v2 .inner_P1YEjQ {
@@ -257,8 +231,6 @@
     scrollbar-color: var(--user-profile-border) var(--scrollbar-thin-track)
 }
 
-.enable-forced-colors .user-profile-modal .inner_P1YEjQ,
-.enable-forced-colors .user-profile-modal.outer_P1YEjQ,
 .enable-forced-colors .user-profile-popout .inner_P1YEjQ,
 .enable-forced-colors .user-profile-popout.outer_P1YEjQ {
     border: 2px solid CanvasText
@@ -270,4 +242,4 @@
     background-color: Canvas
 }
 
-/*# sourceMappingURL=253781.63b02f3f5d17fef5.css.map*/
+/*# sourceMappingURL=253781.097fd9feed0c479a.css.map*/

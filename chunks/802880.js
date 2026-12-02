@@ -27,11 +27,11 @@ var l = e(477900),
     j = e(257367),
     O = e(770689),
     P = e(53257),
-    L = e(100663),
-    R = e(939496),
+    R = e(100663),
+    L = e(939496),
     b = e(964195),
-    M = e(855986),
-    U = e(55730),
+    U = e(855986),
+    M = e(55730),
     G = e(682261),
     D = e(874546),
     V = e(141639),
@@ -49,7 +49,7 @@ var l = e(477900),
     J = e(792996);
 function Z(t) {
     let { application: n, onAction: e, onClose: a } = t,
-        r = (0, M.bG)([X.default], () => X.default.getId()),
+        r = (0, U.bG)([X.default], () => X.default.getId()),
         s = (0, $.Ay)(r, null),
         o = n.getCanonicalGameId(),
         { data: c } = (0, z.I)(o),
@@ -71,7 +71,7 @@ function Z(t) {
                     (t.stopPropagation(),
                     e?.({ action: "PRESS_ADD_TO_CURRENT_GAMES_WIDGET" }),
                     (0, H.ew)({ widgetType: W.x.CURRENT_GAMES, game: { gameId: o }, ignoreMaxGames: !0 }),
-                    (0, L.openUserProfileModal)({
+                    (0, R.openUserProfileModal)({
                         userId: r,
                         tabSection: Q.RP.WIDGETS,
                         scrollTarget: W.x.CURRENT_GAMES,
@@ -106,7 +106,7 @@ async function to(t) {
 }
 function tc(t) {
     let { user: n, activity: e, onAction: i } = t,
-        { themeType: a } = (0, R.E)();
+        { themeType: a } = (0, L.E)();
     if (e?.buttons == null || e.buttons.length < 1) return null;
     let r = (0, A.A)(e);
     return a === tr.d.MODAL_V2
@@ -159,7 +159,7 @@ var tu = e(323384),
     tE = e(695311);
 function tT(t) {
     let { user: n, activity: e, onAction: i, onClose: a } = t,
-        { themeType: r } = (0, R.E)(),
+        { themeType: r } = (0, L.E)(),
         s = (0, tE.A)({ applicationId: e?.application_id, onClose: a }),
         o = (0, tI.l)({ activity: e ?? void 0, embeddedActivity: void 0, user: n, onClose: a }),
         c = (0, t_.dB)(e?.application_id),
@@ -205,7 +205,7 @@ var tN = e(141628);
 function th(t) {
     let { startAuthorization: n, onAction: e } = t,
         { newestAnalyticsLocation: i } = (0, p.Ay)(),
-        { themeType: a } = (0, R.E)(),
+        { themeType: a } = (0, L.E)(),
         r = a === tr.d.MODAL_V2;
     return (0, l.jsx)(F.FD, {
         icon: () => (0, l.jsx)(tN.ExperimentalGameControllerLinkIcon, {}),
@@ -220,9 +220,9 @@ var tC = e(626584),
     tv = e(652215);
 function ty(t) {
     let { user: n, activity: e, onAction: i } = t,
-        { themeType: a } = (0, R.E)(),
+        { themeType: a } = (0, L.E)(),
         r = a === tr.d.MODAL_V2;
-    return (0, U.A)(e, tv.jUm.INSTANCE)
+    return (0, M.A)(e, tv.jUm.INSTANCE)
         ? (0, l.jsx)(F.FD, {
               text: J.intl.string(J.t.vwl1PK),
               fullWidth: !r,
@@ -240,9 +240,9 @@ var tS = e(573648),
 function tP(t) {
     let { platformType: n, icon: e, onAction: i } = t,
         { newestAnalyticsLocation: a } = (0, p.Ay)(),
-        { themeType: r } = (0, R.E)(),
+        { themeType: r } = (0, L.E)(),
         s = r === tr.d.MODAL_V2;
-    return (0, M.bG)([tO.A], () => null != tO.A.getAccount(null, n))
+    return (0, U.bG)([tO.A], () => null != tO.A.getAccount(null, n))
         ? null
         : (0, l.jsx)(F.FD, {
               icon: e,
@@ -256,23 +256,23 @@ function tP(t) {
               },
           });
 }
-var tL = e(890615),
-    tR = e(378570),
+var tR = e(890615),
+    tL = e(378570),
     tb = e(129095),
-    tM = e(734057),
-    tU = e(576705),
+    tU = e(734057),
+    tM = e(576705),
     tG = e(977997);
 function tD(t) {
     let { activity: n, onAction: e, onClose: i } = t,
-        { themeType: a } = (0, R.E)(),
+        { themeType: a } = (0, L.E)(),
         r = a === tr.d.MODAL_V2,
         { channelId: s, guildId: o } = (0, y.UW)(n) ?? {},
-        c = (0, M.bG)([tG.A], () => null != s && tG.A.isInChannel(s), [s]),
-        u = (0, M.bG)(
-            [tM.A, tU.A],
+        c = (0, U.bG)([tG.A], () => null != s && tG.A.isInChannel(s), [s]),
+        u = (0, U.bG)(
+            [tU.A, tM.A],
             () => {
-                let t = tM.A.getBasicChannel(s);
-                return null != t && (0, tL.A)(t, tU.A);
+                let t = tU.A.getBasicChannel(s);
+                return null != t && (0, tR.A)(t, tM.A);
             },
             [s],
         );
@@ -287,7 +287,7 @@ function tD(t) {
                       (t.stopPropagation(),
                       e?.({ action: "PRESS_STAGE_CHANNEL_LISTEN_BUTTON" }),
                       tb.CH(o, s),
-                      (0, tR.iN)(s),
+                      (0, tL.iN)(s),
                       i?.());
               },
           })
@@ -296,7 +296,7 @@ function tD(t) {
 var tV = e(908289);
 function tY(t) {
     let { activity: n, onAction: e } = t,
-        { themeType: i } = (0, R.E)(),
+        { themeType: i } = (0, L.E)(),
         a = i === tr.d.MODAL_V2,
         r = (0, tV.A)(n);
     return (0, f.A)(n) && null != r
@@ -310,16 +310,16 @@ function tY(t) {
 var tw = e(985629);
 function tk(t) {
     let { user: n, activity: e, onAction: i, onClose: a, application: r, containerClassName: o } = t,
-        { themeType: c } = (0, R.E)(),
-        u = (0, M.bG)([X.default], () => X.default.getId() === n.id),
+        { themeType: c } = (0, L.E)(),
+        u = (0, U.bG)([X.default], () => X.default.getId() === n.id),
         d = (0, k.JC)(r),
-        A = (0, tt.o)(e?.application_id ?? r?.id) || (0, U.A)(e, tv.jUm.SUPPORTS_JOIN_URL),
+        A = (0, tt.o)(e?.application_id ?? r?.id) || (0, M.A)(e, tv.jUm.SUPPORTS_JOIN_URL),
         { analyticsLocations: m } = (0, p.Ay)(g.A.USER_PROFILE_ACTIVITY_BUTTONS),
         _ = (0, w.A)(e?.application_id),
         { fetched: I, canStartAuthorization: E, hasAlreadyLinked: T, startAuthorization: N } = (0, K.RD)(r),
-        h = c === tr.d.MODAL || c === tr.d.MODAL_V2,
+        h = c === tr.d.MODAL_V2,
         C = c === tr.d.POPOUT,
-        v = c === tr.d.MODAL_V2 ? ts.g6 : ts.Zu,
+        v = h ? ts.g6 : ts.Zu,
         S =
             _.length > 0
                 ? (0, l.jsx)(q.A, {
@@ -327,7 +327,7 @@ function tk(t) {
                       applicationId: e?.application_id ?? "",
                       analyticsLocations: m,
                       buttonVariant: "secondary",
-                      fullWidth: c !== tr.d.MODAL_V2,
+                      fullWidth: !h,
                       stopPropagation: !0,
                       onAction: i,
                       onClose: a,
@@ -372,7 +372,7 @@ function tk(t) {
                 ? (0, l.jsx)(tY, { activity: e, onAction: i })
                 : (0, D.Ay)(e)
                   ? (0, l.jsx)(tT, { user: n, activity: e, onAction: i, onClose: a })
-                  : (0, U.A)(e, tv.jUm.INSTANCE)
+                  : (0, M.A)(e, tv.jUm.INSTANCE)
                     ? (0, l.jsx)(ty, { user: n, activity: e, onAction: i })
                     : (0, y.Cy)(e)
                       ? (0, l.jsx)(tD, { activity: e, onAction: i, onClose: a })
@@ -398,8 +398,8 @@ function t0(t) {
             currentUser: e,
             activity: i,
             application: a,
-            voiceGuild: M,
-            voiceChannel: U,
+            voiceGuild: U,
+            voiceChannel: M,
             className: G,
             onClose: D,
             appContext: V,
@@ -407,11 +407,11 @@ function t0(t) {
         Y = (0, h.GV)(),
         w = (0, h.GV)(),
         { analyticsLocations: k } = (0, p.Ay)(g.A.USER_PROFILE_LIVE_ACTIVITY_CARD),
-        { themeType: W } = (0, R.E)(),
+        { themeType: W } = (0, L.E)(),
         z = (0, N.A)({ activity: i, user: n }),
         B = (0, S.A)({ display: "live", user: n, activity: i, entry: z, analyticsLocations: k }),
         H = (0, j.A)({ userId: n.id, onAction: B }),
-        $ = (0, _.Ay)(U),
+        $ = (0, _.Ay)(M),
         F = (0, O.A)(i),
         X = null != F.text && "" !== F.text,
         { largeImage: Z, smallImage: q } = (0, I.XN)(i, a, "user_profile_activity_card"),
@@ -442,7 +442,7 @@ function t0(t) {
             onClose: D,
         });
     function tt() {
-        return (0, f.A)(i) && null != U
+        return (0, f.A)(i) && null != M
             ? (0, l.jsxs)("div", {
                   className: ts.FH,
                   children: [
@@ -462,12 +462,12 @@ function t0(t) {
     function tn() {
         return i.type === s.$.HANG_STATUS
             ? null
-            : (0, f.A)(i) && null != M
+            : (0, f.A)(i) && null != U
               ? (0, l.jsx)(t$.A, {
                     variant: "body-xs/normal",
-                    text: J.intl.formatToPlainString(J.t["hq/Qze"], { guildName: M.name }),
+                    text: J.intl.formatToPlainString(J.t["hq/Qze"], { guildName: U.name }),
                     onClick: () => {
-                        ((0, v.u)(M.id), B({ action: "OPEN_VOICE_GUILD" }), D?.());
+                        ((0, v.u)(U.id), B({ action: "OPEN_VOICE_GUILD" }), D?.());
                     },
                 })
               : (0, m.A)(i)
@@ -627,18 +627,16 @@ function t0(t) {
                                                 W === tr.d.MODAL_V2 && tl(),
                                             ],
                                         }),
-                                        W === tr.d.MODAL && tl(),
                                     ],
                                 }),
-                                null == M || null == U
+                                null == U || null == M
                                     ? null
-                                    : (0, l.jsx)(tF.A, { user: n, guild: M, channel: U, onAction: B, onClose: D }),
+                                    : (0, l.jsx)(tF.A, { user: n, guild: U, channel: M, onAction: B, onClose: D }),
                             ],
                         });
                     },
                 }),
-                W !== tr.d.MODAL &&
-                    W !== tr.d.MODAL_V2 &&
+                W !== tr.d.MODAL_V2 &&
                     (0, l.jsxs)(l.Fragment, {
                         children: [
                             tl(),
@@ -650,7 +648,7 @@ function t0(t) {
                                     (t.stopPropagation(),
                                         B({ action: "PRESS_APPLICATION_WIDGET_PREVIEW_VIEW_MORE" }),
                                         D?.(),
-                                        (0, L.openUserProfileModal)({ userId: n.id, tabSection: Q.RP.WIDGETS }));
+                                        (0, R.openUserProfileModal)({ userId: n.id, tabSection: Q.RP.WIDGETS }));
                                 },
                             }),
                         ],

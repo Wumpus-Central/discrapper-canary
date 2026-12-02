@@ -65,49 +65,49 @@ function F(e) {
     });
 }
 var Y = n(46653),
-    z = n(630891),
-    K = n(35241),
+    z = n(200035),
+    K = n(603131),
     W = n(587168),
     J = n(193738),
-    Z = n(666297),
-    X = n(996988);
-function q(e) {
+    Z = n(666297);
+function X(e) {
     let { user: t, guildId: n } = e;
     return t.isNonUserBot()
-        ? (0, i.jsx)(K.A, { user: t })
+        ? (0, i.jsx)(K.C, { user: t })
         : t.bot
-          ? (0, i.jsx)(z.A, { user: t, guildId: n })
+          ? (0, i.jsx)(z.$, { user: t, guildId: n })
           : (0, i.jsx)(Z.yo, { user: t, guildId: n });
 }
-function $(e) {
+function q(e) {
     let { user: t, guildId: n } = e;
     return (0, r.bG)([Y.default], () => Y.default.getId() === t.id)
         ? null
         : (0, i.jsxs)(W.A, {
               children: [
-                  !t.isNonUserBot() && (0, i.jsx)(J.A, { user: t, themeType: X.d.EMBED }),
-                  (0, i.jsx)(q, { user: t, guildId: n ?? void 0 }),
+                  !t.isNonUserBot() && (0, i.jsx)(J.A, { user: t }),
+                  (0, i.jsx)(X, { user: t, guildId: n ?? void 0 }),
               ],
           });
 }
-var Q = n(213994),
-    ee = n(821609),
-    et = n(792996),
-    en = n(820555);
-function ei(e) {
+var $ = n(213994),
+    Q = n(821609),
+    ee = n(792996),
+    et = n(820555);
+function en(e) {
     let { onOpenProfile: t } = e;
     return (0, i.jsx)("div", {
-        className: en.k,
-        children: (0, i.jsx)(ee.$, {
+        className: et.k,
+        children: (0, i.jsx)(Q.$, {
             variant: "primary",
             size: "sm",
             fullWidth: !0,
-            text: et.intl.string(et.t.iXAna6),
+            text: ee.intl.string(ee.t.iXAna6),
             onClick: t,
         }),
     });
 }
-var el = n(332757);
+var ei = n(996988),
+    el = n(332757);
 let es = a._3.SIZE_80,
     er = {
         "--custom-user-profile-banner-height": "105px",
@@ -167,14 +167,14 @@ function ed(e) {
             fetchStartedAt: y?.fetchStartedAt,
             fetchEndedAt: y?.fetchEndedAt,
             isLoaded: y?.isLoaded === !0 && w,
-            children: (0, i.jsxs)(Q.A, {
+            children: (0, i.jsxs)($.A, {
                 user: t,
                 displayProfile: y,
                 size: "sm",
                 style: G ? ea : er,
                 containerRef: H,
                 headingRef: E,
-                headingText: et.intl.formatToPlainString(et.t["8yRya1"], { name: L }),
+                headingText: ee.intl.formatToPlainString(ee.t["8yRya1"], { name: L }),
                 profileEffect:
                     null != K ? (0, i.jsx)(u.A, { skuId: K, autoPlay: Y, isHovering: V, useOpacityOnHover: !W }) : null,
                 profileFrame: null != D ? (0, i.jsx)(h.A, { frame: D, fadeIn: !1 }) : null,
@@ -188,7 +188,7 @@ function ed(e) {
                         avatarSize: es,
                         avatarInsetStart: 16,
                     }),
-                    (0, i.jsx)($, { user: t, guildId: n }),
+                    (0, i.jsx)(q, { user: t, guildId: n }),
                     (0, i.jsx)(_.A, {
                         user: t,
                         displayProfile: y,
@@ -202,7 +202,7 @@ function ed(e) {
                         user: t,
                         guildId: M ?? void 0,
                         channelId: a ?? void 0,
-                        themeType: X.d.EMBED,
+                        themeType: ei.d.EMBED,
                         className: el.WO,
                         referenceClassName: el.RQ,
                         disableToolbar: !0,
@@ -216,11 +216,11 @@ function ed(e) {
                         onClickName: J,
                         pronouns: y?.pronouns,
                         className: el.eF,
-                        trailing: (0, i.jsx)(j.A, { displayProfile: y, themeType: X.d.EMBED }),
+                        trailing: (0, i.jsx)(j.A, { displayProfile: y, themeType: ei.d.EMBED }),
                     }),
                     (0, i.jsx)(eo, { user: t, guildId: n, channelId: a }),
                     G && (0, i.jsx)(S.A.Overlay, { className: el.In, children: (0, i.jsx)(T.A, { username: L }) }),
-                    (0, i.jsx)(ei, { onOpenProfile: J }),
+                    (0, i.jsx)(en, { onOpenProfile: J }),
                 ],
             }),
         }),

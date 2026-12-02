@@ -1,4 +1,4 @@
-s.d(a, { A: () => $ });
+s.d(a, { A: () => D });
 var i = s(477900);
 s(582128);
 var n = s(793574),
@@ -29,13 +29,13 @@ var n = s(793574),
     g = s(946356),
     P = s(939496),
     b = s(624951),
-    O = s(584904),
-    k = s(531648),
+    k = s(584904),
+    O = s(531648),
     M = s(695311),
-    L = s(518477),
-    G = s(272984),
-    V = s(996988),
-    z = s(260155);
+    G = s(518477),
+    V = s(272984),
+    z = s(996988),
+    L = s(260155);
 function U(e) {
     let { user: a, entry: s, header: n, className: r, onClose: t } = e,
         c = (0, C.GV)(),
@@ -49,27 +49,27 @@ function U(e) {
             sourceUserId: a.id,
             trackEntryPointImpression: !0,
         }),
-        { analyticsLocations: G } = (0, l.Ay)(),
-        U = (0, R.A)({ display: "recent", user: a, entry: s, analyticsLocations: G }),
+        { analyticsLocations: V } = (0, l.Ay)(),
+        U = (0, R.A)({ display: "recent", user: a, entry: s, analyticsLocations: V }),
         w = (0, f.A)({ userId: a.id, onAction: U });
     return null == M
         ? (0, i.jsx)("article", {
               "aria-labelledby": c,
               children: (0, i.jsxs)(g.A.Overlay, {
-                  className: o()(z.Nr, r),
+                  className: o()(L.Nr, r),
                   ref: w,
                   children: [
                       n,
                       (0, i.jsx)("div", {
-                          className: z.rf,
+                          className: L.rf,
                           children: (0, i.jsxs)("div", {
-                              className: z.Qs,
+                              className: L.Qs,
                               children: [
-                                  (0, i.jsx)(_.d, { image: A, size: _.w.SIZE_60, className: z.Sl }),
+                                  (0, i.jsx)(_.d, { image: A, size: _.w.SIZE_60, className: L.Sl }),
                                   (0, i.jsx)("div", {
-                                      className: z.zH,
+                                      className: L.zH,
                                       children: (0, i.jsx)("div", {
-                                          children: (0, i.jsx)(k.Q, { variant: "heading-xs/semibold", text: u, id: c }),
+                                          children: (0, i.jsx)(O.Q, { variant: "heading-xs/semibold", text: u, id: c }),
                                       }),
                                   }),
                               ],
@@ -78,10 +78,10 @@ function U(e) {
                   ],
               }),
           })
-        : (0, i.jsxs)(O.A, {
+        : (0, i.jsxs)(k.A, {
               ref: w,
               className: r,
-              profileModalScrollTarget: L.bk.RECENT_ACTIVITY,
+              profileModalScrollTarget: G.bk.RECENT_ACTIVITY,
               onAction: U,
               onClose: t,
               "aria-labelledby": c,
@@ -92,34 +92,34 @@ function U(e) {
                       questContent: x.u.USER_PROFILE_ACTIVITY,
                       children: (e) =>
                           (0, i.jsx)("div", {
-                              className: z.rf,
+                              className: L.rf,
                               ref: e,
                               children: (0, i.jsxs)("div", {
-                                  className: z.Qs,
+                                  className: L.Qs,
                                   children: [
                                       (0, i.jsx)(_.d, {
                                           image: A,
                                           size: _.w.SIZE_60,
-                                          className: z.mM,
+                                          className: L.mM,
                                           onClick: (e) => {
                                               (e.stopPropagation(),
                                                   U({ action: "PRESS_IMAGE" }),
                                                   M(e),
-                                                  j !== V.d.MODAL && j !== V.d.MODAL_V2 && t?.());
+                                                  j !== z.d.MODAL_V2 && t?.());
                                           },
                                       }),
                                       (0, i.jsxs)("div", {
-                                          className: z.zH,
+                                          className: L.zH,
                                           children: [
                                               (0, i.jsx)(m.D, {
-                                                  className: z.sd,
+                                                  className: L.sd,
                                                   onClick: (e) => {
                                                       (e.stopPropagation(),
                                                           U({ action: "PRESS_TEXT" }),
                                                           M(e),
-                                                          j !== V.d.MODAL && j !== V.d.MODAL_V2 && t?.());
+                                                          j !== z.d.MODAL_V2 && t?.());
                                                   },
-                                                  children: (0, i.jsx)(k.Q, {
+                                                  children: (0, i.jsx)(O.Q, {
                                                       variant: "heading-xs/semibold",
                                                       text: u,
                                                       id: c,
@@ -127,7 +127,7 @@ function U(e) {
                                               }),
                                               (0, i.jsx)(I.mG, {
                                                   location: I.N5.USER_PROFILE,
-                                                  className: z.jp,
+                                                  className: L.jp,
                                                   children:
                                                       s.content_type === d.ContentInventoryEntryType.TOP_GAME
                                                           ? y.ac.map((e, a) =>
@@ -155,65 +155,65 @@ function w(e) {
         { analyticsLocations: x } = (0, l.Ay)(),
         A = (0, R.A)({ display: "recent", user: a, entry: s, analyticsLocations: x }),
         h = (0, f.A)({ userId: a.id, onAction: A });
-    return (0, i.jsxs)(O.A, {
+    return (0, i.jsxs)(k.A, {
         ref: h,
         className: r,
-        profileModalScrollTarget: L.bk.RECENT_ACTIVITY,
+        profileModalScrollTarget: G.bk.RECENT_ACTIVITY,
         onAction: A,
         onClose: t,
         "aria-labelledby": c,
         children: [
             n,
             (0, i.jsx)("div", {
-                className: z.rf,
+                className: L.rf,
                 children: (0, i.jsxs)("div", {
-                    className: z.Qs,
+                    className: L.Qs,
                     children: [
                         null == d || "" === d
                             ? (0, i.jsx)(_.d, {
                                   aspectRatio: "crunchyroll",
                                   image: o,
                                   size: _.w.SIZE_60,
-                                  className: z.Sl,
+                                  className: L.Sl,
                               })
                             : (0, i.jsx)(_.d, {
                                   aspectRatio: "crunchyroll",
                                   image: o,
                                   size: _.w.SIZE_60,
-                                  className: z.mM,
+                                  className: L.mM,
                                   onClick: (e) => {
                                       (e.stopPropagation(), A({ action: "PRESS_IMAGE" }), (0, j.C)(d));
                                   },
                               }),
                         (0, i.jsxs)("div", {
-                            className: z.zH,
+                            className: L.zH,
                             children: [
                                 null == d || "" === d
                                     ? (0, i.jsxs)("div", {
                                           children: [
-                                              (0, i.jsx)(k.Q, {
+                                              (0, i.jsx)(O.Q, {
                                                   variant: "heading-xs/semibold",
                                                   text: s.extra.media_title,
                                                   id: c,
                                               }),
-                                              (0, i.jsx)(k.A, {
+                                              (0, i.jsx)(O.A, {
                                                   variant: "body-xs/normal",
                                                   text: s.extra.media_subtitle,
                                               }),
                                           ],
                                       })
                                     : (0, i.jsxs)(m.D, {
-                                          className: z.sd,
+                                          className: L.sd,
                                           onClick: (e) => {
                                               (e.stopPropagation(), A({ action: "PRESS_TEXT" }), (0, j.C)(d));
                                           },
                                           children: [
-                                              (0, i.jsx)(k.Q, {
+                                              (0, i.jsx)(O.Q, {
                                                   variant: "heading-xs/semibold",
                                                   text: s.extra.media_title,
                                                   id: c,
                                               }),
-                                              (0, i.jsx)(k.A, {
+                                              (0, i.jsx)(O.A, {
                                                   variant: "body-xs/normal",
                                                   text: s.extra.media_subtitle,
                                               }),
@@ -221,7 +221,7 @@ function w(e) {
                                       }),
                                 (0, i.jsx)(I.mG, {
                                     location: I.N5.USER_PROFILE,
-                                    className: z.jp,
+                                    className: L.jp,
                                     children: E.R.map((e, a) => (0, i.jsx)(e, { entry: s }, `entry-${a}`)),
                                 }),
                             ],
@@ -242,57 +242,57 @@ function Q(e) {
         A = s.extra.entries[0]?.media;
     return null == A
         ? null
-        : (0, i.jsxs)(O.A, {
+        : (0, i.jsxs)(k.A, {
               ref: m,
               className: r,
-              profileModalScrollTarget: L.bk.RECENT_ACTIVITY,
+              profileModalScrollTarget: G.bk.RECENT_ACTIVITY,
               onAction: x,
               onClose: t,
               "aria-labelledby": c,
               children: [
                   n,
                   (0, i.jsx)("div", {
-                      className: z.rf,
+                      className: L.rf,
                       children: (0, i.jsxs)("div", {
-                          className: z.Qs,
+                          className: L.Qs,
                           children: [
                               (0, i.jsx)(_.d, {
                                   image: o,
                                   size: _.w.SIZE_60,
-                                  className: z.mM,
+                                  className: L.mM,
                                   onClick: (e) => {
                                       (e.stopPropagation(),
                                           x({ action: "OPEN_SPOTIFY_ALBUM" }),
-                                          (0, j.n)(G.M0.ALBUM, A.external_parent_id));
+                                          (0, j.n)(V.M0.ALBUM, A.external_parent_id));
                                   },
                               }),
                               (0, i.jsxs)("div", {
-                                  className: z.zH,
+                                  className: L.zH,
                                   children: [
                                       (0, i.jsxs)("div", {
                                           children: [
-                                              (0, i.jsx)(k.Q, {
+                                              (0, i.jsx)(O.Q, {
                                                   variant: "heading-xs/semibold",
                                                   text: A.title,
                                                   onClick: () => {
                                                       (x({ action: "OPEN_SPOTIFY_TRACK" }),
-                                                          (0, j.n)(G.M0.TRACK, A.external_id));
+                                                          (0, j.n)(V.M0.TRACK, A.external_id));
                                                   },
                                                   id: c,
                                               }),
-                                              (0, i.jsx)(k.A, {
+                                              (0, i.jsx)(O.A, {
                                                   variant: "body-xs/normal",
                                                   text: A.artists[0]?.name,
                                                   onClick: () => {
                                                       (x({ action: "OPEN_SPOTIFY_ARTIST" }),
-                                                          (0, j.n)(G.M0.ARTIST, A.artists[0]?.external_id));
+                                                          (0, j.n)(V.M0.ARTIST, A.artists[0]?.external_id));
                                                   },
                                               }),
                                           ],
                                       }),
                                       (0, i.jsx)(I.mG, {
                                           location: I.N5.USER_PROFILE,
-                                          className: z.jp,
+                                          className: L.jp,
                                           children: u.hh.map((e, a) => (0, i.jsx)(e, { entry: s }, `entry-${a}`)),
                                       }),
                                   ],
@@ -315,10 +315,10 @@ function F(e) {
         m = (0, R.A)({ display: "recent", user: a, entry: s, analyticsLocations: d }),
         j = (0, f.A)({ userId: a.id, onAction: m }),
         h = (0, M.A)({ applicationId: s.extra.application_id, onClose: t });
-    return (0, i.jsxs)(O.A, {
+    return (0, i.jsxs)(k.A, {
         ref: j,
         className: r,
-        profileModalScrollTarget: L.bk.RECENT_ACTIVITY,
+        profileModalScrollTarget: G.bk.RECENT_ACTIVITY,
         onAction: m,
         onClose: t,
         "aria-labelledby": c,
@@ -329,24 +329,24 @@ function F(e) {
                 questContent: x.u.USER_PROFILE_ACTIVITY,
                 children: (e) =>
                     (0, i.jsx)("div", {
-                        className: z.rf,
+                        className: L.rf,
                         ref: e,
                         children: (0, i.jsxs)("div", {
-                            className: z.Qs,
+                            className: L.Qs,
                             children: [
                                 (0, i.jsx)(_.d, {
                                     image: o,
                                     size: _.w.SIZE_60,
-                                    className: z.mM,
+                                    className: L.mM,
                                     onClick: (e) => {
                                         (e.stopPropagation(), m({ action: "PRESS_IMAGE" }), h());
                                     },
                                 }),
                                 (0, i.jsxs)("div", {
-                                    className: z.zH,
+                                    className: L.zH,
                                     children: [
                                         (0, i.jsx)("div", {
-                                            children: (0, i.jsx)(k.Q, {
+                                            children: (0, i.jsx)(O.Q, {
                                                 variant: "heading-xs/semibold",
                                                 text: s.extra.activity_name,
                                                 onClick: () => {
@@ -357,7 +357,7 @@ function F(e) {
                                         }),
                                         (0, i.jsx)(I.mG, {
                                             location: I.N5.USER_PROFILE,
-                                            className: z.jp,
+                                            className: L.jp,
                                             children: A.$.map((e, a) => (0, i.jsx)(e, { entry: s }, `entry-${a}`)),
                                         }),
                                     ],
@@ -381,8 +381,8 @@ function Y(e) {
               ? (0, i.jsx)(F, { entry: a, ...s })
               : null;
 }
-var D = s(285909);
-function $(e) {
+var $ = s(285909);
+function D(e) {
     let { user: a, entry: s, className: c, onClose: o, hideContextMenu: d = !1, appContext: x } = e,
         { analyticsLocations: m } = (0, l.Ay)(n.A.USER_PROFILE_RECENT_ACTIVITY_CARD);
     return (0, r.$R)(s)
@@ -396,7 +396,7 @@ function $(e) {
                   header: (0, i.jsx)(t.A, {
                       contextMenu: d
                           ? null
-                          : (0, i.jsx)(D.A, { display: "recent", entry: s, user: a, onClose: o, appContext: x }),
+                          : (0, i.jsx)($.A, { display: "recent", entry: s, user: a, onClose: o, appContext: x }),
                   }),
               }),
           })

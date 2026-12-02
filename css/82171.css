@@ -29,10 +29,6 @@ html:not(.chat-input) .inputInner_-dEX_A {
     width: 300px
 }
 
-.user-profile-modal .container_-dEX_A.activity_-dEX_A {
-    width: 400px
-}
-
 .user-profile-sidebar:not(.user-profile-sidebar-redesign) .container_-dEX_A {
     width: 276px
 }
@@ -230,11 +226,6 @@ html:not(.chat-input) .inputInner_-dEX_A {
     top: calc(var(--custom-user-profile-banner-height) - 7px)
 }
 
-.user-profile-modal .container_rmCN9_ {
-    inset-inline-start: 161px;
-    top: -10px
-}
-
 .user-profile-modal-v2 .container_rmCN9_ {
     inset-block-start: calc(var(--custom-user-profile-banner-height) - var(--space-8));
     inset-inline-end: var(--space-16);
@@ -267,15 +258,6 @@ html:not(.chat-input) .inputInner_-dEX_A {
 
 .custom-user-profile-theme .user-profile-popout .referenceContainer_rmCN9_ {
     margin-inline: 105px 8px
-}
-
-.user-profile-modal .referenceContainer_rmCN9_ {
-    margin-top: -10px;
-    margin-inline: 161px 16px
-}
-
-.user-profile-modal .referenceContainer_rmCN9_.withLabel_rmCN9_ {
-    margin-top: -24px
 }
 
 .user-profile-modal-v2 .referenceContainer_rmCN9_ {
@@ -487,4 +469,4 @@ html:not(.chat-input) .inputInner_-dEX_A {
     margin-bottom: 2px
 }
 
-/*# sourceMappingURL=82171.06aa45b6c7dab2b3.css.map*/
+/*# sourceMappingURL=82171.b810f32e2255eacc.css.map*/

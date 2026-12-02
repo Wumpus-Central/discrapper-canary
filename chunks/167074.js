@@ -5,28 +5,23 @@ var l = n(136722),
     a = n(576705),
     o = n(287809),
     u = n(652215);
+function c(e, t, n, i) {
+    let s = e.getGuildId(),
+        a = n.getCurrentUser();
+    if (null != s && null != a && t.getMember(s, a.id)?.isPending) return !1;
+    if (!e.isPrivate()) {
+        let t = i.computePermissions(e);
+        if (!l.zy(t, u.xBc.SEND_MESSAGES)) return !1;
+    }
+    return !(0, r.UJ)(e);
+}
 n.d(
     t,
     {},
     {
+        D: c,
         f: function (e) {
-            let t = e.getGuildId(),
-                n = (0, i.bG)([s.Ay, o.default], () => {
-                    let e = o.default.getCurrentUser();
-                    return (null != t && null != e ? s.Ay.getMember(t, e.id)?.isPending : null) ?? !1;
-                }),
-                { messagesDisabled: c } = (0, i.cf)(
-                    [a.A],
-                    () => {
-                        let t = e.isPrivate(),
-                            i = a.A.computePermissions(e),
-                            s = l.zy(i, u.xBc.SEND_MESSAGES),
-                            o = (0, r.UJ)(e);
-                        return { messagesDisabled: n || (!t && !s) || o };
-                    },
-                    [e, n],
-                );
-            return !c;
+            return (0, i.bG)([s.Ay, o.default, a.A], () => c(e, s.Ay, o.default, a.A), [e]);
         },
     },
 );

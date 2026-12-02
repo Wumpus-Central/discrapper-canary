@@ -14,11 +14,6 @@
     top: 59px
 }
 
-.user-profile-modal :where(.avatar_WRLIGC) {
-    inset-inline-start: 24px;
-    top: -68px
-}
-
 .user-profile-modal-v2 :where(.avatar_WRLIGC) {
     inset-block-start: calc(var(--custom-user-profile-banner-height) - var(--custom-user-profile-avatar-size)/2);
     inset-inline-start: var(--custom-modal-v2-profile-card-padding)
@@ -62,4 +57,4 @@
     border-radius: var(--radius-round)
 }
 
-/*# sourceMappingURL=875762.58ffb07e949b499d.css.map*/
+/*# sourceMappingURL=875762.f27d37c0dece664f.css.map*/

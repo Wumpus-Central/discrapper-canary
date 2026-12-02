@@ -1,48 +1,43 @@
-var t = i(477900);
-i(582128);
-var a = i(855986),
-    s = i(688810),
-    r = i(46653),
-    u = i(994500),
-    d = i(508882),
-    l = i(102951),
-    c = i(652215),
-    o = i(996988);
-i.d(
-    n,
+var a = n(477900);
+n(582128);
+var s = n(855986),
+    t = n(688810),
+    r = n(46653),
+    c = n(994500),
+    d = n(508882),
+    u = n(102951),
+    o = n(652215);
+n.d(
+    i,
     {},
     {
         A: function (e) {
-            let { user: n, themeType: i } = e,
-                { newestAnalyticsLocation: A } = (0, s.Ay)(),
-                I = (0, a.bG)([r.default], () => r.default.getId() === n.id),
-                h = (0, a.bG)([u.A], () => u.A.getRelationshipType(n.id)),
+            let { user: i } = e,
+                { newestAnalyticsLocation: n } = (0, t.Ay)(),
+                l = (0, s.bG)([r.default], () => r.default.getId() === i.id),
+                h = (0, s.bG)([c.A], () => c.A.getRelationshipType(i.id)),
                 {
                     gameFriends: p,
-                    hasOutgoingPendingGameFriends: N,
-                    hasIncomingPendingGameFriends: g,
-                } = (0, l.J)({ userId: n.id }),
-                G = p.length > 0 || N || g;
-            if (null == n || n.bot || I || h === c.eA$.BLOCKED) return null;
-            if (h === c.eA$.NONE && G)
-                return i === o.d.MODAL
-                    ? null
-                    : (0, t.jsx)(d.VI, {
-                          user: n,
-                          gameFriends: p,
-                          hasOutgoingPendingGameFriends: N,
-                          hasIncomingPendingGameFriends: g,
-                          analyticsLocation: A,
-                      });
+                    hasOutgoingPendingGameFriends: I,
+                    hasIncomingPendingGameFriends: A,
+                } = (0, u.J)({ userId: i.id }),
+                N = p.length > 0 || I || A;
+            if (null == i || i.bot || l || h === o.eA$.BLOCKED) return null;
+            if (h === o.eA$.NONE && N)
+                return (0, a.jsx)(d.VI, {
+                    user: i,
+                    gameFriends: p,
+                    hasOutgoingPendingGameFriends: I,
+                    hasIncomingPendingGameFriends: A,
+                    analyticsLocation: n,
+                });
             switch (h) {
-                case c.eA$.FRIEND:
-                case c.eA$.PENDING_INCOMING:
-                case c.eA$.PENDING_OUTGOING:
-                    if (i === o.d.MODAL && h !== c.eA$.FRIEND) return null;
-                    return (0, t.jsx)(d.bc, { user: n, relationshipType: h, analyticsLocation: A });
+                case o.eA$.FRIEND:
+                case o.eA$.PENDING_INCOMING:
+                case o.eA$.PENDING_OUTGOING:
+                    return (0, a.jsx)(d.bc, { user: i, relationshipType: h, analyticsLocation: n });
                 default:
-                    if (i === o.d.MODAL) return null;
-                    return (0, t.jsx)(d.SE, { userId: n.id, analyticsLocation: A });
+                    return (0, a.jsx)(d.SE, { userId: i.id, analyticsLocation: n });
             }
         },
     },

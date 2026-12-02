@@ -103,7 +103,7 @@
             }
             return b(f);
         }
-        function x(e) {
+        function C(e) {
             var t,
                 r,
                 n,
@@ -142,10 +142,10 @@
                 version: "1.4.1",
                 ucs2: { decode: v, encode: b },
                 decode: E,
-                encode: x,
+                encode: C,
                 toASCII: function (e) {
                     return y(e, function (e) {
-                        return c.test(e) ? "xn--" + x(e) : e;
+                        return c.test(e) ? "xn--" + C(e) : e;
                     });
                 },
                 toUnicode: function (e) {

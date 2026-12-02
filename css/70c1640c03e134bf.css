@@ -747,6 +747,14 @@
     min-width: 0
 }
 
+.nonUserBotIllustration_s3DB6Y {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    min-width: 0
+}
+
 .backgroundImage_s3DB6Y {
     background-size: 100%;
     border-radius: inherit;
@@ -868,4 +876,4 @@
     margin-top: 4px
 }
 
-/*# sourceMappingURL=8e8eccd890e9820b.css.map*/
+/*# sourceMappingURL=70c1640c03e134bf.css.map*/

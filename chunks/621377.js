@@ -590,7 +590,7 @@ function eQ(e) {
                                                         n.e(736663),
                                                         n.e(730931),
                                                         n.e(361243),
-                                                        n.e(291103),
+                                                        n.e(616287),
                                                         n.e(419121),
                                                         n.e(121046),
                                                         n.e(489020),
@@ -612,7 +612,7 @@ function eQ(e) {
                                                         n.e(485480),
                                                         n.e(641877),
                                                         n.e(866212),
-                                                        n.e(535308),
+                                                        n.e(706714),
                                                         n.e(762309),
                                                         n.e(340341),
                                                         n.e(918786),
@@ -717,6 +717,7 @@ function eQ(e) {
                                                         n.e(126437),
                                                         n.e(268582),
                                                         n.e(41250),
+                                                        n.e(606949),
                                                         n.e(146070),
                                                         n.e(590365),
                                                         n.e(989088),
@@ -766,7 +767,7 @@ function eQ(e) {
                                                         n.e(50097),
                                                         n.e(143549),
                                                         n.e(18188),
-                                                        n.e(686618),
+                                                        n.e(334294),
                                                         n.e(154630),
                                                         n.e(860177),
                                                         n.e(284898),
@@ -785,11 +786,10 @@ function eQ(e) {
                                                         n.e(209729),
                                                         n.e(800311),
                                                         n.e(431136),
-                                                        n.e(791824),
                                                         n.e(474907),
                                                         n.e(24922),
                                                         n.e(678050),
-                                                        n.e(225612),
+                                                        n.e(294607),
                                                         n.e(168031),
                                                         n.e(99534),
                                                         n.e(320428),
@@ -971,14 +971,14 @@ function e1(e) {
         })
     );
 }
-var e8 = n(34188),
-    e2 = n(700623),
-    e3 = n(177953),
-    e7 = n(825484),
-    e4 = n(683071),
+var e2 = n(34188),
+    e8 = n(700623),
+    e7 = n(177953),
+    e4 = n(825484),
+    e3 = n(683071),
     e9 = n(900797),
-    e5 = n(847374),
-    e6 = n(10716),
+    e6 = n(847374),
+    e5 = n(10716),
     te = n(164636),
     tt = n(150934),
     tn = n(95477),
@@ -992,11 +992,11 @@ function ta(e) {
             useActivityUrlOverride: i,
             filter: s,
         } = (0, te.cf)(
-            [e6.A],
+            [e5.A],
             () => ({
-                activityUrlOverride: e6.A.getActivityUrlOverride(),
-                useActivityUrlOverride: e6.A.getUseActivityUrlOverride(),
-                filter: e6.A.getFilter(),
+                activityUrlOverride: e5.A.getActivityUrlOverride(),
+                useActivityUrlOverride: e5.A.getUseActivityUrlOverride(),
+                filter: e5.A.getFilter(),
             }),
             [],
         );
@@ -1158,7 +1158,7 @@ var tI = n(576917),
 function tj(e) {
     let { context: t, application: n, videoUrl: l, imageCoverUrl: i, sectionName: s, hasCommands: a } = e,
         c = o.useMemo(() => (0, I.u8)(n) ?? "", [n]),
-        d = (0, A.bG)([e6.A], () => e6.A.inDevModeForApplication(n.id)),
+        d = (0, A.bG)([e5.A], () => e5.A.inDevModeForApplication(n.id)),
         { isSlideReady: u } = (0, h.uM)(),
         [m, p] = o.useState(!1);
     o.useEffect(() => {
@@ -1231,7 +1231,7 @@ function tv(e) {
                       ? (0, r.jsxs)("div", {
                             className: tI.wi,
                             children: [
-                                (0, r.jsx)(e8.ShopIcon, { size: "sm", color: e_.A.colors.ICON_MUTED }),
+                                (0, r.jsx)(e2.ShopIcon, { size: "sm", color: e_.A.colors.ICON_MUTED }),
                                 (0, r.jsx)(b.E, {
                                     variant: "body-sm/normal",
                                     color: "text-subtle",
@@ -1244,7 +1244,7 @@ function tv(e) {
                       ? (0, r.jsxs)("div", {
                             className: tI.wi,
                             children: [
-                                (0, r.jsx)(e2.BillIcon, { size: "sm", color: e_.A.colors.ICON_MUTED }),
+                                (0, r.jsx)(e8.BillIcon, { size: "sm", color: e_.A.colors.ICON_MUTED }),
                                 (0, r.jsx)(b.E, {
                                     variant: "body-sm/normal",
                                     color: "text-subtle",
@@ -1312,7 +1312,7 @@ function tb(e) {
         className: tI.I8,
         "aria-label": n > 0 ? et.intl.formatToPlainString(et.t["p/YmkR"], { count: n }) : et.intl.string(et.t.s1vQIL),
         children: [
-            (0, r.jsx)(e3.GroupIcon, { size: "xs", color: e_.A.colors.INTERACTIVE_TEXT_DEFAULT }),
+            (0, r.jsx)(e7.GroupIcon, { size: "xs", color: e_.A.colors.INTERACTIVE_TEXT_DEFAULT }),
             (0, r.jsx)(b.E, {
                 variant: "body-sm/semibold",
                 color: "interactive-text-default",
@@ -1348,7 +1348,7 @@ function tT(e) {
     }, [n, a, d, u]),
     (0, I.$B)(n) && (0, I.Z$)(n))
         ? null != a && null != d
-            ? (0, r.jsxs)(e7.e, {
+            ? (0, r.jsxs)(e4.e, {
                   fullWidth: !0,
                   children: [
                       (0, r.jsx)(tg, { context: t, application: n, sectionName: l, primaryEntryPointCommand: a }),
@@ -1358,7 +1358,7 @@ function tT(e) {
             : s && !i && (0, I.Z$)(n)
               ? (0, r.jsx)("div", {
                     className: tI.ai,
-                    children: (0, r.jsx)(e4.w, {
+                    children: (0, r.jsx)(e3.w, {
                         type: "warning",
                         message: et.intl.format(et.t["s/3hjE"], {}),
                         role: "none",
@@ -1425,7 +1425,7 @@ function tL(e) {
                           }),
                           h
                               ? (0, r.jsx)(e9.ChevronSmallUpIcon, { size: "sm", color: e_.A.colors.TEXT_BRAND })
-                              : (0, r.jsx)(e5.ChevronSmallDownIcon, { size: "sm", color: e_.A.colors.TEXT_BRAND }),
+                              : (0, r.jsx)(e6.ChevronSmallDownIcon, { size: "sm", color: e_.A.colors.TEXT_BRAND }),
                       ],
                   })
                 : null,
@@ -1515,10 +1515,10 @@ var tU = n(724002),
 function tK() {
     let e = (0, tX.z)(),
         t = eK.Q_.getSetting(),
-        n = (0, A.bG)([e6.A], () => e6.A.getFetchState(), []);
+        n = (0, A.bG)([e5.A], () => e5.A.getFetchState(), []);
     return (
         o.useEffect(() => {
-            e && t && n === e6.$.INITIALIZED && (0, tz.S)();
+            e && t && n === e5.$.INITIALIZED && (0, tz.S)();
         }, [e, n, t]),
         null
     );
@@ -1530,14 +1530,14 @@ var tY = n(111042),
     tJ = n(179771),
     t0 = n(168186),
     t1 = n(594061),
-    t8 = n(661191),
-    t2 = n(630248),
-    t3 = n(355097);
-function t7(e, t) {
+    t2 = n(661191),
+    t8 = n(630248),
+    t7 = n(355097);
+function t4(e, t) {
     o.useEffect(() => {
-        t1.bW.loadIfUncached(t3.oD.FRECENCY_AND_FAVORITES_SETTINGS);
+        t1.bW.loadIfUncached(t7.oD.FRECENCY_AND_FAVORITES_SETTINGS);
     }, []);
-    let n = (0, A.bG)([t2.A], () => t2.A.getApplicationFrecencyWithoutLoadingLatest()),
+    let n = (0, A.bG)([t8.A], () => t8.A.getApplicationFrecencyWithoutLoadingLatest()),
         l = o.useMemo(
             () =>
                 null == t || 0 === t.length
@@ -1548,7 +1548,7 @@ function t7(e, t) {
         i = o.useMemo(() => t?.filter((t) => !e.some((e) => e.id === t.application.id)), [e, t]),
         s = o.useMemo(() => {
             (i?.forEach((e) => {
-                let t = t8.default.extractTimestamp(e.id);
+                let t = t2.default.extractTimestamp(e.id);
                 null == n.getEntry(e.application.id) && n.track(e.application.id, { timestamp: t });
             }),
                 n.compute());
@@ -1566,7 +1566,7 @@ function t7(e, t) {
     return o.useMemo(() => {
         let e, i;
         (t?.forEach((t) => {
-            let n = t8.default.extractTimestamp(t.id);
+            let n = t2.default.extractTimestamp(t.id);
             (null == i || n > i) && ((e = t), (i = n));
         }),
             l.forEach((t) => {
@@ -1579,10 +1579,10 @@ function t7(e, t) {
         return [...r, ...o];
     }, [s, l, n, t]);
 }
-var t4 = n(785728),
+var t3 = n(785728),
     t9 = n(712440),
-    t5 = n(733110),
-    t6 = n(73153);
+    t6 = n(733110),
+    t5 = n(73153);
 let ne = 10 * K.A.Millis.MINUTE,
     nt = { lastUsedCommandId: null, lastUsedTimeMs: null };
 class nn extends A.Ay.PersistedStore {
@@ -1602,7 +1602,7 @@ class nn extends A.Ay.PersistedStore {
               nt.lastUsedCommandId);
     }
 }
-new nn(t6.h, {
+new nn(t5.h, {
     APPLICATION_COMMAND_USED: function (e) {
         let { command: t } = e;
         ((nt.lastUsedCommandId = t.id), (nt.lastUsedTimeMs = Date.now()));
@@ -1999,7 +1999,7 @@ function nG(e) {
                 o.useEffect(() => {
                     let e = eE().sortBy(Object.entries(n), (e) => {
                         let [t, n] = e;
-                        return -t8.default.extractTimestamp(n);
+                        return -t2.default.extractTimestamp(n);
                     });
                     i(
                         eE()
@@ -2218,13 +2218,13 @@ function n0(e) {
         });
     }));
 var n1 = n(984516),
-    n8 = n(935573),
-    n2 = n(651753),
-    n3 = n(485845),
-    n7 = n(994369),
-    n4 = n(240591),
+    n2 = n(935573),
+    n8 = n(651753),
+    n7 = n(485845),
+    n4 = n(994369),
+    n3 = n(240591),
     n9 = n(46477);
-function n5(e, t) {
+function n6(e, t) {
     var n, l;
     let i = t.limit ?? 1 / 0,
         s = ((n = e), (l = t.filterPredicates ?? []), n.filter((e) => l.every((t) => t(e))));
@@ -2274,9 +2274,9 @@ function n5(e, t) {
         i,
     ).slice(0, i);
 }
-function n6(e, t) {
-    let n = t2.A.getScoreWithoutLoadingLatest(e.id);
-    return t2.A.getScoreWithoutLoadingLatest(t.id) - n;
+function n5(e, t) {
+    let n = t8.A.getScoreWithoutLoadingLatest(e.id);
+    return t8.A.getScoreWithoutLoadingLatest(t.id) - n;
 }
 function le(e, t) {
     let n = (0, I.lq)(e),
@@ -2480,7 +2480,7 @@ function lA(e) {
                             includeNonEmbeddedApps: a,
                         } = e,
                         r = "channel" === t.type ? t.channel : void 0,
-                        c = (0, n4.MW)(r, [M.kc.CHAT]).hasBaseAccessPermissions,
+                        c = (0, n3.MW)(r, [M.kc.CHAT]).hasBaseAccessPermissions,
                         d = (0, g.SD)(t, c, i),
                         u = (0, g.A4)(c, i),
                         m = o.useCallback(
@@ -2522,10 +2522,10 @@ function lA(e) {
                     var e, i, a, r, o, d, u;
                     let m, p, h, A, f;
                     if (!s) return [];
-                    return n5(c, {
+                    return n6(c, {
                         limit: l,
                         filterPredicates: [
-                            ((m = (0, n4.Bh)("channel" === t.type ? t.channel : void 0, [M.kc.CHAT])),
+                            ((m = (0, n3.Bh)("channel" === t.type ? t.channel : void 0, [M.kc.CHAT])),
                             (p = {}),
                             (e) => {
                                 let { context: n, userId: l, roleIds: i, isImpersonating: s } = m;
@@ -2659,10 +2659,10 @@ function lA(e) {
                                     }),
                             ));
                     } else a && (u = m);
-                    return n5(u, {
+                    return n6(u, {
                         limit: i,
                         filterPredicates: [
-                            ((d = (0, n4.Bh)("channel" === t.type ? t.channel : void 0, [
+                            ((d = (0, n3.Bh)("channel" === t.type ? t.channel : void 0, [
                                 M.kc.CHAT,
                                 M.kc.PRIMARY_ENTRY_POINT,
                             ])),
@@ -2706,7 +2706,7 @@ function lA(e) {
                                 return t?.includes(c.toLocaleLowerCase()) ?? !1;
                             }),
                         ],
-                        sortComparers: [n6, le],
+                        sortComparers: [n5, le],
                     });
                 }, [a, r, i, t, n, m, p]),
                 x = A.length > 0,
@@ -2733,30 +2733,30 @@ function lA(e) {
                 u = o.useRef(c);
             u.current = c;
             let { fetchState: m, totalPages: p } = (0, A.cf)(
-                    [n2.A],
+                    [n8.A],
                     () => ({
-                        fetchState: n2.A.getFetchState({
+                        fetchState: n8.A.getFetchState({
                             query: n,
                             guildId: r,
                             page: c,
-                            integrationType: n3.b.USER_INSTALL,
+                            integrationType: n7.b.USER_INSTALL,
                             minUserInstallCommandCount: 1,
                             excludeAppsWithCustomInstallUrl: !0,
                             excludeNonEmbeddedApps: a,
                             excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                            source: n7.V.APP_LAUNCHER,
+                            source: n4.V.APP_LAUNCHER,
                         }),
                         totalPages:
-                            n2.A.getSearchResults({
+                            n8.A.getSearchResults({
                                 query: n,
                                 guildId: r,
                                 page: c,
-                                integrationType: n3.b.USER_INSTALL,
+                                integrationType: n7.b.USER_INSTALL,
                                 minUserInstallCommandCount: 1,
                                 excludeAppsWithCustomInstallUrl: !0,
                                 excludeNonEmbeddedApps: a,
                                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                                source: n7.V.APP_LAUNCHER,
+                                source: n4.V.APP_LAUNCHER,
                             })?.totalPages ?? 0,
                     }),
                     [n, r, c, a],
@@ -2764,25 +2764,25 @@ function lA(e) {
                 h = o.useMemo(
                     () =>
                         Array.from(
-                            { length: m === n2.e.FETCHED || m === n2.e.ERROR ? c : c - 1 },
+                            { length: m === n8.e.FETCHED || m === n8.e.ERROR ? c : c - 1 },
                             (e, t) =>
-                                n2.A.getSearchResults({
+                                n8.A.getSearchResults({
                                     query: n,
                                     guildId: r,
                                     page: t + 1,
-                                    integrationType: n3.b.USER_INSTALL,
+                                    integrationType: n7.b.USER_INSTALL,
                                     minUserInstallCommandCount: 1,
                                     excludeAppsWithCustomInstallUrl: !0,
                                     excludeNonEmbeddedApps: a,
                                     excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                                    source: n7.V.APP_LAUNCHER,
+                                    source: n4.V.APP_LAUNCHER,
                                 })?.results ?? [],
                         ),
                     [m, r, n, c, a],
                 ),
                 f = o.useCallback(() => {
                     let e = h.length;
-                    m === n2.e.FETCHED &&
+                    m === n8.e.FETCHED &&
                         e === u.current &&
                         e > 0 &&
                         e < p &&
@@ -2798,12 +2798,12 @@ function lA(e) {
                             guildId: l,
                             options: {
                                 page: n,
-                                integrationType: n3.b.USER_INSTALL,
+                                integrationType: n7.b.USER_INSTALL,
                                 minUserInstallCommandCount: 1,
                                 excludeAppsWithCustomInstallUrl: !0,
                                 excludeNonEmbeddedApps: a,
                                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                                source: n7.V.APP_LAUNCHER,
+                                source: n4.V.APP_LAUNCHER,
                             },
                         });
                     },
@@ -2820,9 +2820,9 @@ function lA(e) {
             );
         })({ query: n, context: t, fetches: !0, pageLimit: 5, entrypoint: l });
     o.useEffect(() => {
-        i && h === n2.e.FETCHED && x();
+        i && h === n8.e.FETCHED && x();
     }, [x, h, i]);
-    let N = null == h || h === n2.e.FETCHING,
+    let N = null == h || h === n8.e.FETCHING,
         E = o.useMemo(() => {
             let e = p.map((e) => ({ application: e, installOnDemand: !0 })),
                 t = new Set(
@@ -2833,7 +2833,7 @@ function lA(e) {
                 ),
                 n = eE().compact(
                     f.map((e) =>
-                        e.type === n8.j.CONNECTION || t.has(e.data.id)
+                        e.type === n2.j.CONNECTION || t.has(e.data.id)
                             ? null
                             : { application: e.data, installOnDemand: !0 },
                     ),
@@ -3049,7 +3049,7 @@ let l_ = [],
     lj = tw.K.APP_LAUNCHER_IN_TEXT;
 function lv(e) {
     let { context: t, entrypoint: n, searchQuery: l, setSearchQuery: i, setScroller: s, isScrollCloseToBottom: a } = e,
-        c = (0, A.bG)([e6.A], () => e6.A.getIsEnabled(), []),
+        c = (0, A.bG)([e5.A], () => e5.A.getIsEnabled(), []),
         d = n === _.s4.TEXT && "channel" === t.type && null != t.channel && !t.channel.isPrivate(),
         u = (0, I.sw)(n),
         m = !(0, I.sw)(n),
@@ -3191,13 +3191,13 @@ function lb(e) {
                             onlyActivityApps: l,
                             includeAuthorizedAppsAndFetch: i,
                         } = e,
-                        s = (0, A.bG)([t5.A], () => t5.A.getFetchState());
+                        s = (0, A.bG)([t6.A], () => t6.A.getFetchState());
                     o.useEffect(() => {
-                        i && s === t5.FetchState.NOT_FETCHED && t9.A.fetch();
+                        i && s === t6.FetchState.NOT_FETCHED && t9.A.fetch();
                     }, [i, s]);
-                    let a = (0, A.yK)([t5.A], () =>
+                    let a = (0, A.yK)([t6.A], () =>
                             i
-                                ? t5.A.getNewestTokens().filter((e) => e.scopes.includes(tJ.F.APPLICATIONS_COMMANDS))
+                                ? t6.A.getNewestTokens().filter((e) => e.scopes.includes(tJ.F.APPLICATIONS_COMMANDS))
                                 : [],
                         ),
                         r = t.filter((e) => e.id !== ea.Ik.FRECENCY && e.id !== ea.Ik.BUILT_IN),
@@ -3206,11 +3206,11 @@ function lb(e) {
                             let e = [];
                             return (c && e.push(nl.gq), e);
                         }, [c]),
-                        u = t7(r, a),
+                        u = t4(r, a),
                         m = (0, A.bG)([eB.default], () => eB.default.getCurrentUser()?.nsfwAllowed);
                     return o.useMemo(() => {
                         function e(e) {
-                            return !(!1 === m && (0, t4.A)(e.id));
+                            return !(!1 === m && (0, t3.A)(e.id));
                         }
                         return l
                             ? u
@@ -3385,7 +3385,7 @@ function lL(e) {
                         }, new Set()),
                     [s],
                 ),
-                c = t7(
+                c = t4(
                     o.useMemo(
                         () =>
                             Object.values(l.result?.sections ?? {})
@@ -3407,7 +3407,7 @@ function lL(e) {
                                     return t;
                                 }),
                             )
-                            .filter((e) => !(!1 === i && (0, t4.A)(e.id)))
+                            .filter((e) => !(!1 === i && (0, t3.A)(e.id)))
                             .map((e) => ({ application: e })),
                     [i, c],
                 ),

@@ -1,3 +1,150 @@
+.discordMemberCreatedAt_XvCt_s {
+    display: flex;
+    gap: 10px
+}
+
+.discordMemberCreatedAtIconContainer_XvCt_s {
+    background-color: var(--interactive-background-hover);
+    border-radius: 50%;
+    color: var(--interactive-text-active);
+    height: 24px;
+    padding: 8px;
+    width: 24px
+}
+
+.discordMemberCreatedAtIcon_XvCt_s {
+    align-self: center
+}
+
+.discordMemberCreatedAtText_XvCt_s {
+    display: flex;
+    flex-direction: column
+}
+
+.connectedAccounts_XvCt_s {
+    display: flex;
+    flex-direction: row;
+    width: 100%
+}
+
+.connectedAccountsColumn_XvCt_s {
+    display: flex;
+    flex-direction: column;
+    width: calc(50% - 8px)
+}
+
+.connectedAccountsColumn_XvCt_s+.connectedAccountsColumn_XvCt_s {
+    margin-inline-start: 16px
+}
+
+.connectedAccountContainer_XvCt_s {
+    border: 1px solid var(--user-profile-border);
+    border-radius: var(--radius-sm);
+    margin-top: 16px;
+    padding: 8px
+}
+
+.connectedAccountContainerWithMetadata_XvCt_s {
+    padding-bottom: 8px;
+    padding-top: 8px
+}
+
+.connectedAccount_XvCt_s {
+    align-items: center;
+    display: flex;
+    flex: 0 1;
+    gap: 8px
+}
+
+.connectedAccountChildren_XvCt_s {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-inline-start: 32px;
+    overflow: hidden
+}
+
+.connectedAccountChildrenNoIcon_XvCt_s {
+    margin-inline-start: 0
+}
+
+.connectedAccountPoweredBy_XvCt_s {
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 8px
+}
+
+.connectedAccountPoweredByText_XvCt_s {
+    display: inline-flex;
+    flex-direction: row;
+    gap: 4px;
+    vertical-align: text-top
+}
+
+.connectedAccountIcon_XvCt_s {
+    flex-shrink: 0;
+    height: 24px;
+    width: 24px
+}
+
+.connectedAccountNameContainer_XvCt_s {
+    flex-grow: 1;
+    overflow: hidden
+}
+
+.connectedAccountNameContainerClickable_XvCt_s {
+    cursor: pointer
+}
+
+.connectedAccountName_XvCt_s,
+.connectedAccountNameTextContainer_XvCt_s {
+    align-items: center;
+    display: flex;
+    overflow: hidden
+}
+
+.connectedAccountNameTextContainer_XvCt_s {
+    flex: 1
+}
+
+.connectedAccountNameText_XvCt_s {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+    white-space: nowrap
+}
+
+.connectedAccountVerifiedIcon_XvCt_s {
+    margin-inline-start: 4px
+}
+
+.connectedAccountHideIcon_XvCt_s {
+    color: var(--interactive-text-default);
+    height: 14px;
+    margin: 2px;
+    width: 14px
+}
+
+.connectedAccountContainer_XvCt_s .connectedAccountOpenIcon_XvCt_s {
+    color: var(--interactive-text-default);
+    display: block;
+    height: 16px;
+    transform: rotate(45deg);
+    width: 16px
+}
+
+.connectedAccountContainer_XvCt_s .connectedAccountOpenIcon_XvCt_s:hover {
+    color: var(--interactive-text-hover)
+}
+
+.connectedAccountContainer_XvCt_s .connectedAccountOpenIcon_XvCt_s:active {
+    color: var(--interactive-text-active)
+}
+
 .platformIcon_BmAYlI {
     height: 32px;
     width: 32px
@@ -198,4 +345,4 @@
     white-space: nowrap
 }
 
-/*# sourceMappingURL=92fadca9161301bf.css.map*/
+/*# sourceMappingURL=de70f9dc5c1ab1b2.css.map*/

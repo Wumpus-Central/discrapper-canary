@@ -81,7 +81,6 @@
     gap: 8px
 }
 
-.user-profile-modal .content_Bu4Al8,
 .user-profile-modal-v2 .content_Bu4Al8 {
     gap: 12px
 }
@@ -100,12 +99,6 @@
     display: flex;
     gap: 8px;
     margin: 4px 0 0
-}
-
-.user-profile-modal .actions_Bu4Al8 {
-    flex-wrap: nowrap;
-    margin-block: 0;
-    margin-inline: 20px 0
 }
 
 .user-profile-modal-v2 .actions_Bu4Al8 {
@@ -287,4 +280,4 @@
     margin-inline: calc(var(--custom-activity-card-padding)*-1)
 }
 
-/*# sourceMappingURL=747400.a324fc3e25f09906.css.map*/
+/*# sourceMappingURL=747400.dec1d05407afafd1.css.map*/

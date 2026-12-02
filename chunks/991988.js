@@ -13,14 +13,13 @@ var o = r(582128),
     E = r(164636),
     _ = r(374994),
     T = r(646514),
-    A = r(996988);
-let g = {
-        [A.d.POPOUT]: "user-profile-popout",
-        [A.d.MODAL]: "user-profile-modal",
-        [A.d.MODAL_V2]: "user-profile-modal-v2",
-        [A.d.SIDEBAR]: "user-profile-sidebar",
-        [A.d.VIDEO_TILE_BACKGROUND]: "user-profile-video-tile-background",
-        [A.d.EMBED]: "user-profile-embed",
+    g = r(996988);
+let A = {
+        [g.d.POPOUT]: "user-profile-popout",
+        [g.d.MODAL_V2]: "user-profile-modal-v2",
+        [g.d.SIDEBAR]: "user-profile-sidebar",
+        [g.d.VIDEO_TILE_BACKGROUND]: "user-profile-video-tile-background",
+        [g.d.EMBED]: "user-profile-embed",
     },
     O = Object.freeze({
         "--profile-gradient-primary-color": "var(--background-surface-high)",
@@ -31,7 +30,7 @@ let g = {
     });
 function M(e) {
     let t,
-        { theme: r, themeType: l, primaryColor: A, secondaryColor: M, forceUserTheme: b = !1 } = e,
+        { theme: r, themeType: l, primaryColor: g, secondaryColor: M, forceUserTheme: b = !1 } = e,
         [f, R] = (0, i.yK)([u.Ay], () => [u.Ay.desaturateUserColors, u.Ay.syncProfileThemeWithUserTheme]),
         p =
             ((t = (0, E.bG)([u.Ay], () => u.Ay.saturation)),
@@ -47,32 +46,32 @@ function M(e) {
                     rolePillBackgroundColor: T.A.colors.PROFILE_GRADIENT_ROLE_PILL_BACKGROUND.resolve(e).hex(),
                 };
             }, [r, t])),
-        L = R || b ? p?.overlaySyncedWithUserTheme : p?.overlay;
+        $ = R || b ? p?.overlaySyncedWithUserTheme : p?.overlay;
     return {
         profileThemeStyle: (0, o.useMemo)(() => {
-            if (null == A || null == M || null == p || null == L) return O;
+            if (null == g || null == M || null == p || null == $) return O;
             function e(e, t) {
                 return (0, n.$k)(e, f, null, t);
             }
             return {
-                "--profile-gradient-primary-color": e(A),
+                "--profile-gradient-primary-color": e(g),
                 "--profile-gradient-secondary-color": e(M),
-                "--profile-gradient-overlay-color": L,
-                "--profile-gradient-button-color": e((0, d.wg)(A)),
-                "--profile-gradient-modal-background-color": e((0, d.v2)(A, M, R || b ? r : void 0)),
+                "--profile-gradient-overlay-color": $,
+                "--profile-gradient-button-color": e((0, d.wg)(g)),
+                "--profile-gradient-modal-background-color": e((0, d.v2)(g, M, R || b ? r : void 0)),
                 ...(0, m.Zk)({
                     enabled: !0,
-                    primaryColor: A,
+                    primaryColor: g,
                     secondaryColor: M,
                     isDarkTheme: (0, a.M)(r),
                     textMixAmount: 25,
                 }),
             };
-        }, [A, M, p, L, R, b, r, f]),
-        profileThemeClassName: s()((0, c.m)(r), null != l ? { [g[l]]: !0 } : void 0, {
-            [h.Gc]: null != A,
-            "custom-user-profile-theme": null != A,
-            "profile-theme-synced-with-user-theme": null != A && (R || b),
+        }, [g, M, p, $, R, b, r, f]),
+        profileThemeClassName: s()((0, c.m)(r), null != l ? { [A[l]]: !0 } : void 0, {
+            [h.Gc]: null != g,
+            "custom-user-profile-theme": null != g,
+            "profile-theme-synced-with-user-theme": null != g && (R || b),
         }),
     };
 }

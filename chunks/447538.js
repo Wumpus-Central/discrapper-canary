@@ -18,6 +18,7 @@ t.r(
         noticeContainer: "noticeContainer_s3DB6Y",
         profileCardToastContainer: "profileCardToastContainer_s3DB6Y",
         profileContentColumns: "profileContentColumns_s3DB6Y",
+        nonUserBotIllustration: "nonUserBotIllustration_s3DB6Y",
         backgroundImage: "backgroundImage_s3DB6Y",
         profile: "profile_s3DB6Y",
         "compact-xs": "compact-xs_s3DB6Y",

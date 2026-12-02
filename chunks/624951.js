@@ -24,7 +24,7 @@ e.d(
                 { data: N } = (0, u.YY)(n),
                 h = (0, s.JC)(N),
                 { themeType: C } = (0, m.E)(),
-                v = C === g.d.MODAL || C === g.d.MODAL_V2,
+                v = C === g.d.MODAL_V2,
                 y = (0, A.o)(E?.application_id ?? n),
                 S = h && v && null != N && !y,
                 j = S ? [i.M.CLOUD_PLAY_NEW_BADGE] : [],

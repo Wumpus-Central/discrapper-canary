@@ -30,7 +30,7 @@ e.d(
                 { themeType: T } = (0, d.E)(),
                 { analyticsLocations: N } = (0, s.Ay)(),
                 { context: h } = (0, o.NJ)();
-            return T === x.d.MODAL || T === x.d.MODAL_V2 || h?.userId == null
+            return T === x.d.MODAL_V2 || h?.userId == null
                 ? (0, l.jsx)("article", {
                       "aria-labelledby": _,
                       children: (0, l.jsx)(u.A.Overlay, { ref: I, className: a()(f.Nr, e), ...E, children: n }),

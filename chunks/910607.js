@@ -30,15 +30,15 @@ e.d(
     {
         A: function (t) {
             let { user: n, guild: e, channel: j, onAction: O, onClose: P } = t,
-                { themeType: L } = (0, N.E)(),
-                R = (0, E.A)(j),
+                { themeType: R } = (0, N.E)(),
+                L = (0, E.A)(j),
                 b = (0, f.Ay)(j),
-                { canViewChannel: M, canConnect: U } = (0, i.cf)([I.A], () => ({
+                { canViewChannel: U, canConnect: M } = (0, i.cf)([I.A], () => ({
                     canViewChannel: I.A.can(C.xBc.VIEW_CHANNEL, j),
                     canConnect: j.isPrivate() || I.A.can(C.xBc.CONNECT, j),
                 }));
-            if (!M) return null;
-            let G = L !== v.d.MODAL && L !== v.d.MODAL_V2 && L !== v.d.SIDEBAR;
+            if (!U) return null;
+            let G = R !== v.d.MODAL_V2 && R !== v.d.SIDEBAR;
             return (0, l.jsxs)(l.Fragment, {
                 children: [
                     (0, l.jsx)(T.A, { className: S.Ph }),
@@ -71,7 +71,7 @@ e.d(
                                         color: d.A.colors.TEXT_SUBTLE,
                                         className: S.Ow,
                                     }),
-                                    U
+                                    M
                                         ? (0, l.jsx)(c.D, {
                                               onClick: (t) => {
                                                   (t.stopPropagation(),
@@ -98,7 +98,7 @@ e.d(
                                 ],
                             }),
                             (0, l.jsx)(r.A, {
-                                users: R,
+                                users: L,
                                 guildId: e.id,
                                 channelId: j.id,
                                 maxUsers: 3,

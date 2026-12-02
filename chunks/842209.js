@@ -21,9 +21,13 @@ function I(e, t) {
         ? (0, _.Oe)({ rootCommand: n, command: n, applicationId: e.descriptor.application?.id ?? "" })
         : void 0;
 }
-let p = [a.kc.CHAT],
-    m = { id: "placeholder-section", type: u.Hf.APPLICATION, name: "" };
-function g(e, t) {
+function p(e) {
+    let { result: t, fetchState: n } = e;
+    return null != t || (!n.fetching && null != n.retryAfter);
+}
+let m = [a.kc.CHAT],
+    g = { id: "placeholder-section", type: u.Hf.APPLICATION, name: "" };
+function T(e, t) {
     let n = [];
     for (let r = 0; r < e; r++) {
         var i;
@@ -38,7 +42,7 @@ function g(e, t) {
                 untranslatedDescription: "",
                 displayDescription: "",
                 applicationId: "",
-                section: m,
+                section: g,
             }),
         );
     }
@@ -84,20 +88,25 @@ n.d(
             var r;
             let a,
                 s,
+                o,
+                c,
                 {
-                    commands: o,
-                    application: c,
-                    sectionDescriptor: u,
-                    isGuildInstalled: f,
-                    isUserInstalled: h,
+                    commands: u,
+                    application: f,
+                    sectionDescriptor: h,
+                    isGuildInstalled: I,
+                    isUserInstalled: g,
                 } = ((r = i.useMemo(() => ({ channel: e, type: "channel" }), [e])),
                 (a = (0, d.A4)(!0, !0)),
                 (s = (0, d.SD)(r, !0, !0)),
+                (o = p(a)),
+                (c = p(s)),
                 i.useMemo(() => {
                     let e = a.result?.sections?.[t] != null,
                         i = s.result?.sections?.[t] != null,
                         r = a.result?.sections?.[t] ?? s.result?.sections[t],
-                        o = Object.values(r?.commands ?? {})
+                        d = null == r && (!o || !c),
+                        u = Object.values(r?.commands ?? {})
                             .map((e) =>
                                 null == e.rootCommand
                                     ? e
@@ -110,33 +119,33 @@ n.d(
                             .reduce((e, t) => ((e[t.id] = t), e), {});
                     return {
                         application: r?.descriptor?.application,
-                        commands: n.map((e) => o[e]).filter(l.Vq),
+                        commands: d ? void 0 : n.map((e) => u[e]).filter(l.Vq),
                         sectionDescriptor: r?.descriptor,
                         isGuildInstalled: i,
                         isUserInstalled: e,
                     };
-                }, [a?.result, s?.result, t, n])),
-                I = (0, E.MW)(e, p);
+                }, [a?.result, s?.result, o, c, t, n])),
+                T = (0, E.MW)(e, m);
             return {
-                application: c,
+                application: f,
                 commands: i.useMemo(() => {
-                    if (null == o) return;
+                    if (null == u) return;
                     let t =
-                            null != e.guild_id && u?.permissions != null
-                                ? A.we(u.permissions, e.guild_id, I.userId, I.roleIds, I.isImpersonating)
+                            null != e.guild_id && h?.permissions != null
+                                ? A.we(h.permissions, e.guild_id, T.userId, T.roleIds, T.isImpersonating)
                                 : null,
-                        n = null != e.guild_id && u?.permissions != null ? A._W(u.permissions, e, e.guild_id) : null;
-                    return o.filter(
+                        n = null != e.guild_id && h?.permissions != null ? A._W(h.permissions, e, e.guild_id) : null;
+                    return u.filter(
                         (e) =>
-                            A.zl(e, I, {
+                            A.zl(e, T, {
                                 applicationAllowedForUser: t,
                                 applicationAllowedForChannel: n,
-                                isGuildInstalled: f,
-                                isUserInstalled: h,
-                                commandBotId: u?.botId,
+                                isGuildInstalled: I,
+                                isUserInstalled: g,
+                                commandBotId: h?.botId,
                             }) === A.CA.ALLOWED,
                     );
-                }, [o, I, u, f, h, e]),
+                }, [u, T, h, I, g, e]),
             };
         },
         cu: function (e) {
@@ -150,8 +159,8 @@ n.d(
                     loading: I,
                 } = (0, d.XC)(t, u, n, { ...a, allowFetch: l }),
                 [p, m] = i.useState(null),
-                T = i.useMemo(
-                    () => g(a.placeholderCount ?? 0, n.commandTypes[0]),
+                g = i.useMemo(
+                    () => T(a.placeholderCount ?? 0, n.commandTypes[0]),
                     [n.commandTypes, a.placeholderCount],
                 );
             return i.useMemo(() => {
@@ -162,7 +171,7 @@ n.d(
                     commandsByActiveSection: A,
                     filteredSectionId: p,
                     hasMoreAfter: !1,
-                    placeholders: I ? T : [],
+                    placeholders: I ? g : [],
                     sectionDescriptors: _,
                     filterSection: (e) => {
                         m(e);
@@ -177,19 +186,19 @@ n.d(
                 if (I) {
                     let t = A[0];
                     if (null != t)
-                        e.commandsByActiveSection = [{ section: t.section, data: [...t.data, ...T] }, ...A.slice(1)];
+                        e.commandsByActiveSection = [{ section: t.section, data: [...t.data, ...g] }, ...A.slice(1)];
                     else {
                         let t = o.gZ[f.Ik.BUILT_IN];
-                        ((e.activeSections = [t]), (e.commandsByActiveSection = [{ section: t, data: T }]));
+                        ((e.activeSections = [t]), (e.commandsByActiveSection = [{ section: t, data: g }]));
                     }
-                    e.commands = [...E, ...T];
+                    e.commands = [...E, ...g];
                 }
                 return e;
-            }, [I, E, _, A, p, T]);
+            }, [I, E, _, A, p, g]);
         },
         eW: function (e, t, n) {
             let { descriptors: i, commands: r, loading: a } = d.Ay.query(e, t, n),
-                s = g(a ? (n.placeholderCount ?? 0) : 0, t.commandTypes[0]);
+                s = T(a ? (n.placeholderCount ?? 0) : 0, t.commandTypes[0]);
             return { commands: a ? [...r, ...s] : r, sections: a && 0 === i.length ? [o.gZ[f.Ik.BUILT_IN]] : i };
         },
         j8: function (e) {

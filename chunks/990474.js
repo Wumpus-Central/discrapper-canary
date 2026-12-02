@@ -92,19 +92,22 @@ t.d(
         Ay: function (e) {
             return { react: (e, n, t) => (0, l.jsx)(v, { node: e, stateKey: t.key, children: n(e.content, t) }) };
         },
+        Ml: C,
         Oh: function (e) {
-            let { commandId: n, commandName: t, commandDescription: a, applicationId: r, onClick: c } = e,
-                u = (0, i.bG)([f.Ay], () => f.Ay.getChannelId());
+            let { command: n, onClick: t } = e,
+                a = (0, i.bG)([f.Ay], () => f.Ay.getChannelId());
             return (0, l.jsx)(s.m, {
-                text: a,
+                text: n.displayDescription,
                 position: "top",
                 children: (0, l.jsx)(o.$, {
                     size: "sm",
                     variant: "secondary",
                     onClick: function (e) {
-                        (e?.stopPropagation(), C(u, t, n, d.Oh.POPULAR_COMMANDS, r), c?.(n));
+                        (e?.stopPropagation(),
+                            C(a, n.untranslatedName, n.id, d.Oh.POPULAR_COMMANDS, n.applicationId),
+                            t?.(n.id));
                     },
-                    text: `/${t}`,
+                    text: `/${n.displayName}`,
                 }),
             });
         },
