@@ -31,7 +31,7 @@ var s = n(477900),
     O = n(606128),
     Q = n(260024),
     B = n(584723);
-function T() {
+function M() {
     let l = (0, N.A)("home"),
         e = (0, b.A)(),
         n = t.useMemo(() => (0, w.H)().slice(0, 6), []),
@@ -109,7 +109,7 @@ function T() {
         }),
     });
 }
-var M = n(233470),
+var T = n(233470),
     W = n(434279),
     _ = n(260498),
     F = n(16619),
@@ -174,14 +174,14 @@ function Z(l) {
     let { projectId: e } = l,
         n = (0, F.rX)(U);
     return (t.useEffect(() => {
-        _.Ay.hasFetchedOwnedProjects() || (0, M.listProjects)();
+        _.Ay.hasFetchedOwnedProjects() || (0, T.listMyProjects)();
     }, []),
     t.useEffect(() => {
         null == e && (0, z.jQ)(null);
     }, [e]),
     t.useEffect(() => z.mE, []),
     null == e)
-        ? (0, s.jsx)("div", { className: S.i, children: null == n ? (0, s.jsx)(V, {}) : (0, s.jsx)(T, {}) })
+        ? (0, s.jsx)("div", { className: S.i, children: null == n ? (0, s.jsx)(V, {}) : (0, s.jsx)(M, {}) })
         : (0, s.jsx)(K, { projectId: e, workspaceGuildId: n }, e);
 }
 function $(l) {

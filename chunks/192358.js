@@ -18508,7 +18508,7 @@ function g_(e) {
                                             variant: "secondary",
                                             size: "sm",
                                             text: ej.intl.string(eb.default["WFJ/vb"]),
-                                            onClick: () => (0, tm.listProjects)(k),
+                                            onClick: () => (0, tm.EY)(k),
                                         }),
                                     ],
                                 }),

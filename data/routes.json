@@ -910,6 +910,7 @@
   "GUILD_ROOM_OBJECT_UPDATE": "/guilds/:param/rooms/:param/objects/:param/update",
   "GUILD_ROOM_OBJECT_DELETE": "/guilds/:param/rooms/:param/objects/:param",
   "CONJURE_PROJECTS": "/conjure/projects",
+  "CONJURE_USER_PROJECTS": "/conjure/users/@me/projects",
   "CONJURE_PROJECT": "/conjure/projects/:param",
   "CONJURE_PROJECT_UNPUBLISH": "/conjure/projects/:param/unpublish",
   "CONJURE_PROJECT_LIMIT": "/conjure/project-limit",

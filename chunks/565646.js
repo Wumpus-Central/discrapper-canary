@@ -18535,7 +18535,7 @@ let xS = (0, h.FW)(f.X.OVERLAY_WIDGETS_LIST, {
                 t = (0, xd.TW)("overlay_settings_conjure_apps"),
                 n = (0, I.bG)([xm.A], () => xm.A.getServerProjects());
             (x.useEffect(() => {
-                t && (0, xA.listProjects)();
+                t && (0, xA.listMyProjects)();
             }, [t]),
                 (0, xg.A)({ refetchOnMount: !0 }));
             let i = t ? e : xh;

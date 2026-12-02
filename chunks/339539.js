@@ -84,16 +84,16 @@ function x(e) {
 function y(e) {
     ("user:escape" === e || "user:explicit" === e) && (0, g.rK)({ open: !1 });
 }
-function N() {
+function A() {
     (0, g.rK)({ open: !1, dontShowAgain: !0 });
 }
-function A(e) {
+function C(e) {
     let { walkthrough: t } = e,
         { target: n, blocking: o, landed: u, appName: s } = t,
         [d] = l.useState(() => (0, g.US)(n)),
         p = l.useRef(d),
-        A = l.useRef(null),
         C = l.useRef(null),
+        N = l.useRef(null),
         R = l.useRef(null),
         [$, b] = l.useState(0),
         S = l.useCallback(() => b((e) => e + 1), []);
@@ -114,13 +114,13 @@ function A(e) {
                     c = `${u} ${a} ${s} ${d} ${window.innerWidth} ${window.innerHeight}`;
                 if (c !== n) {
                     n = c;
-                    let e = C.current;
+                    let e = N.current;
                     (null != e &&
                         ((e.style.left = `${u}px`),
                         (e.style.top = `${a}px`),
                         (e.style.width = `${s - u}px`),
                         (e.style.height = `${d - a}px`)),
-                        A.current?.style.setProperty(
+                        C.current?.style.setProperty(
                             "clip-path",
                             `path(evenodd, "M0 0H${window.innerWidth}V${window.innerHeight}H0Z M${u + 12} ${a}H${s - 12}A12 12 0 0 1 ${s} ${a + 12}V${d - 12}A12 12 0 0 1 ${s - 12} ${d}H${u + 12}A12 12 0 0 1 ${u} ${d - 12}V${a + 12}A12 12 0 0 1 ${u + 12} ${a}Z")`,
                         ));
@@ -129,7 +129,7 @@ function A(e) {
             })(),
             () => cancelAnimationFrame(e)
         );
-    }, [t, p, A, C, S]),
+    }, [t, p, C, N, S]),
         l.useEffect(() => {
             function e(e) {
                 let t = p.current;
@@ -221,29 +221,29 @@ function A(e) {
                 (0, r.jsx)(f.Ay, {
                     children: (0, r.jsxs)("div", {
                         children: [
-                            o ? (0, r.jsx)("div", { ref: A, className: j.tB }) : null,
-                            (0, r.jsx)("div", { ref: C, className: u ? j.hN : j.R, "aria-hidden": !0 }),
+                            o ? (0, r.jsx)("div", { ref: C, className: j.tB }) : null,
+                            (0, r.jsx)("div", { ref: N, className: u ? j.hN : j.R, "aria-hidden": !0 }),
                             u ? null : (0, r.jsx)(x, { walkthrough: t, targetRef: p }),
                         ],
                     }),
                 }),
                 (0, r.jsx)(a.A, {
-                    targetElementRef: C,
+                    targetElementRef: N,
                     position: _,
                     shouldShow: u,
                     onRequestClose: y,
                     popoverRef: R,
                     title: k,
                     body: T,
-                    textLink: { text: E.intl.string(v.default.jnib0s), onClick: N, external: !1 },
+                    textLink: { text: E.intl.string(v.default.jnib0s), onClick: A, external: !1 },
                 }),
             ],
         })
     );
 }
-function C() {
+function N() {
     let e = (0, g.bP)();
-    return null != e ? (0, r.jsx)(A, { walkthrough: e }, `${e.projectId} ${JSON.stringify(e.target)}`) : null;
+    return null != e ? (0, r.jsx)(C, { walkthrough: e }, `${e.projectId} ${JSON.stringify(e.target)}`) : null;
 }
 var R = n(503698),
     $ = n.n(R),
@@ -253,8 +253,8 @@ var R = n(503698),
     T = n(152367),
     _ = n(265872),
     P = n(189252),
-    I = n(318774),
-    O = n(831283);
+    O = n(318774),
+    I = n(831283);
 function L(e) {
     let { working: t } = e,
         [n, i] = l.useState(t);
@@ -266,18 +266,18 @@ function L(e) {
             return () => clearTimeout(e);
         }, [t, n]),
         (0, r.jsx)("span", {
-            className: O.W,
+            className: I.W,
             "data-page": t ? void 0 : "chat",
             "data-thinking": t ? "" : void 0,
             role: t ? "img" : void 0,
             "aria-label": t ? E.intl.string(v.default["Y8pS+n"]) : void 0,
             "aria-hidden": !t || void 0,
-            children: n ? (0, r.jsx)(I.DA, {}) : null,
+            children: n ? (0, r.jsx)(O.DA, {}) : null,
         })
     );
 }
-var U = n(381991),
-    q = n(738601),
+var q = n(381991),
+    U = n(738601),
     D = n(806163),
     H = n(751841),
     M = n(352571),
@@ -347,7 +347,7 @@ let Q = new z(J.h, {
         let { projectId: t, turnId: n } = e;
         return null != n && X(t, n);
     },
-    CONJURE_PROJECT_RUNNING_UPDATE: function (e) {
+    CONJURE_PROJECT_UPDATE: function (e) {
         let { projectId: t, running: n } = e;
         return n && X(t, null);
     },
@@ -382,7 +382,7 @@ function et(e) {
         }),
         a = t.id,
         s = l.useCallback(() => {
-            (o(), (0, U.A)(a));
+            (o(), (0, q.A)(a));
         }, [o, a]);
     return (0, r.jsxs)(b.D, {
         tag: "div",
@@ -411,7 +411,7 @@ function et(e) {
 }
 function en(e) {
     let { project: t, wandLabel: n, wandRef: l, popoutProps: i, popoverOpen: o, onNavigate: u } = e,
-        a = (0, q.yX)(t.id),
+        a = (0, U.yX)(t.id),
         s = "working" === a,
         d = !s && "unread" === a;
     return (0, r.jsxs)("div", {
@@ -558,5 +558,5 @@ function er() {
     });
 }
 function el() {
-    return (0, r.jsxs)(r.Fragment, { children: [(0, r.jsx)(er, {}), (0, r.jsx)(C, {})] });
+    return (0, r.jsxs)(r.Fragment, { children: [(0, r.jsx)(er, {}), (0, r.jsx)(N, {})] });
 }

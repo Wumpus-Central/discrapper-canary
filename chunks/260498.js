@@ -165,7 +165,7 @@ let P = new v(r.h, {
     },
     CONJURE_PROJECTS_FETCH_START: function (e) {
         let { guildId: t } = e;
-        (null != t ? L.set(t, "loading") : ((y = "loading"), (D = "loading"), (p = !1)), (O = { type: "loading" }));
+        null != t ? L.set(t, "loading") : ((y = "loading"), (D = "loading"), (p = !1), (O = { type: "loading" }));
     },
     CONJURE_PROJECTS_FETCH_SUCCESS: function (e) {
         let { projects: t, guildId: n } = e,
@@ -177,16 +177,18 @@ let P = new v(r.h, {
         for (let e of ((function (e) {
             for (let t of e) !0 === t.running ? I.add(t.id) : I.delete(t.id);
         })(i),
-        null != n ? (R.add(n), L.set(n, "success")) : (D = "success"),
         c.keys()))
             d.has(e) || c.delete(e);
         for (let [e, t] of u) d.has(t) || u.delete(e);
-        ((T = !0), (y = "success"), (O = { type: "success", fetchedAt: Date.now() }));
+        if (null != n) {
+            (R.add(n), L.set(n, "success"));
+            return;
+        }
+        ((D = "success"), (T = !0), (y = "success"), (O = { type: "success", fetchedAt: Date.now() }));
     },
     CONJURE_PROJECTS_FETCH_FAIL: function (e) {
         let { guildId: t } = e;
-        (null != t ? L.set(t, "error") : ((y = "error"), (D = "error")),
-            (O = { type: "error", fetchedAt: Date.now() }));
+        null != t ? L.set(t, "error") : ((y = "error"), (D = "error"), (O = { type: "error", fetchedAt: Date.now() }));
     },
     CONJURE_PARTICIPATING_PROJECTS_MARK: function (e) {
         let { projectIds: t } = e,
@@ -202,9 +204,11 @@ let P = new v(r.h, {
         if (m === t) return !1;
         m = t;
     },
-    CONJURE_PROJECT_RUNNING_UPDATE: function (e) {
-        let { projectId: t, running: n } = e;
-        if (h.has(t) && I.has(t) === n) return !1;
+    CONJURE_PROJECT_UPDATE: function (e) {
+        let { projectId: t, running: n, project: i, removed: r } = e;
+        if (r) return !1;
+        if (null != i) d.set(i.id, i);
+        else if (h.has(t) && I.has(t) === n) return !1;
         (h.add(t), n ? I.add(t) : I.delete(t));
     },
     CONJURE_TURN_SETTLED: function (e) {

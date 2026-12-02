@@ -1,47 +1,39 @@
-var t = e(582128),
-    i = e(855986),
-    u = e(696451),
-    c = e(71393),
-    r = e(576705),
-    o = e(661191),
-    a = e(233470),
-    d = e(260498),
-    s = e(951178),
-    A = e(246338),
-    g = e(652215);
+var t = e(855986),
+    i = e(696451),
+    u = e(71393),
+    c = e(576705),
+    r = e(661191),
+    o = e(260498),
+    a = e(951178),
+    d = e(246338),
+    s = e(652215);
 e.d(
     n,
     {},
     {
         A: function (l) {
-            let n = (0, A.us)(l),
-                e = null != n,
-                p = l?.guild_id ?? null,
-                y = (0, i.bG)(
-                    [c.A, r.A],
+            let n = (0, d.us)(l),
+                e = l?.guild_id ?? null,
+                A = (0, t.bG)(
+                    [u.A, c.A],
                     () => {
-                        let l = null != p ? c.A.getGuild(p) : null;
-                        return null != l && r.A.can(g.xBc.MANAGE_GUILD, l);
+                        let l = null != e ? u.A.getGuild(e) : null;
+                        return null != l && c.A.can(s.xBc.MANAGE_GUILD, l);
                     },
-                    [p],
+                    [e],
                 ),
-                f = (0, i.yK)([u.Ay], () => (null != p ? (u.Ay.getSelfMember(p)?.roles ?? []) : []), [p]);
-            return (
-                t.useEffect(() => {
-                    e && null != n && (0, a.listProjects)(p ?? void 0);
-                }, [e, n, p, y, f]),
-                (0, i.bG)(
-                    [d.Ay],
-                    () => {
-                        if (null == n) return null;
-                        let l = d.Ay.findProjectByApplicationId(n);
-                        if (null == l || (0, d.PV)(l)) return l;
-                        let e = null != p ? o.default.castGuildIdAsEveryoneGuildRoleId(p) : null,
-                            t = (l.collaborator_role_ids ?? []).some((l) => l === e || f.includes(l));
-                        return l.guild_id === p && (0, s.pL)(l) && (y || t) ? l : null;
-                    },
-                    [n, y, f, p],
-                )
+                g = (0, t.yK)([i.Ay], () => (null != e ? (i.Ay.getSelfMember(e)?.roles ?? []) : []), [e]);
+            return (0, t.bG)(
+                [o.Ay],
+                () => {
+                    if (null == n) return null;
+                    let l = o.Ay.findProjectByApplicationId(n);
+                    if (null == l || (0, o.PV)(l)) return l;
+                    let t = null != e ? r.default.castGuildIdAsEveryoneGuildRoleId(e) : null,
+                        i = (l.collaborator_role_ids ?? []).some((l) => l === t || g.includes(l));
+                    return l.guild_id === e && (0, a.pL)(l) && (A || i) ? l : null;
+                },
+                [n, A, g, e],
             );
         },
     },

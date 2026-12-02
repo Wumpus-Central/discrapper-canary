@@ -20,8 +20,8 @@ s.d(
             return (
                 r.useEffect(() => {
                     if (("success" === c && o.succeed(), s)) {
-                        if (null == c) return void (0, i.listProjects)();
-                        "error" !== c || o.pending || o.fail(() => (0, i.listProjects)());
+                        if (null == c) return void (0, i.listMyProjects)();
+                        "error" !== c || o.pending || o.fail(() => (0, i.listMyProjects)());
                     }
                 }, [s, c]),
                 (0, n.bG)(

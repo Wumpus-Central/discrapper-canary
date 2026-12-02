@@ -18,7 +18,7 @@ let d = new o(r.h, {
         for (let e of t) !0 !== e.running ? s.delete(e.id) : s.has(e.id) || (l(e.id), (n = !0));
         return n;
     },
-    CONJURE_PROJECT_RUNNING_UPDATE: function (e) {
+    CONJURE_PROJECT_UPDATE: function (e) {
         let { projectId: t, running: n } = e;
         return n ? (l(t), !0) : (s.delete(t), !1);
     },

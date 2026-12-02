@@ -36,7 +36,7 @@ s.d(
                                 variant: "secondary",
                                 size: "sm",
                                 text: u.intl.string(d.default["WFJ/vb"]),
-                                onClick: () => (0, c.listProjects)(),
+                                onClick: () => (0, c.listMyProjects)(),
                             }),
                         ],
                     })

@@ -816,7 +816,7 @@ function t_() {
         }),
         ((b = (0, tt.H)()),
         i.useEffect(() => {
-            b && (0, e7.listProjects)();
+            b && (0, e7.listMyProjects)();
         }, [b]),
         (0, e6.A)({ refetchOnMount: !1 }),
         (C = (0, eS.A)()),

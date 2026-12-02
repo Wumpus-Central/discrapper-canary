@@ -1735,6 +1735,7 @@ let nL = Object.freeze({
         GUILD_ROOM_OBJECT_UPDATE: (e, t, n) => `/guilds/${e}/rooms/${t}/objects/${n}/update`,
         GUILD_ROOM_OBJECT_DELETE: (e, t, n) => `/guilds/${e}/rooms/${t}/objects/${n}`,
         CONJURE_PROJECTS: "/conjure/projects",
+        CONJURE_USER_PROJECTS: "/conjure/users/@me/projects",
         CONJURE_PROJECT: (e) => `/conjure/projects/${e}`,
         CONJURE_PROJECT_UNPUBLISH: (e) => `/conjure/projects/${e}/unpublish`,
         CONJURE_PROJECT_LIMIT: "/conjure/project-limit",
