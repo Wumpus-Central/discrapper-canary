@@ -3868,6 +3868,7 @@ var ih =
         (eP.STREAMER_FIRST_FRAME_ENCRYPTED = "streamer_first_frame_encrypted"),
         (eP.STREAM_WARNING_TRIGGERED = "stream_warning_triggered"),
         (eP.STREAM_REPORT_PROBLEM = "stream_report_problem"),
+        (eP.STREAM_DRAWING_EXITED = "stream_drawing_exited"),
         (eP.STREAM_SETTINGS_UPDATE = "stream_settings_update"),
         (eP.VIDEO_INPUT_INITIALIZED = "video_input_initialized"),
         (eP.AUDIO_INPUT_INITIALIZED = "audio_input_initialized"),

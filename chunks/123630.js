@@ -26,14 +26,14 @@ var l = n(477900),
     _ = n(734057),
     N = n(562153),
     w = n(382730),
-    k = n(210608),
-    R = n(461782),
+    R = n(466754),
+    k = n(461782),
     L = n(307731),
     T = n(461571),
     D = n(792996),
     M = n(269049);
-let O = i.lazy(() => Promise.resolve().then(n.bind(n, 279548)));
-function P(e) {
+let P = i.lazy(() => Promise.resolve().then(n.bind(n, 279548)));
+function O(e) {
     return (0, l.jsxs)("span", {
         className: M.N$,
         children: [(0, l.jsx)(A.PencilIcon, { ...e }), (0, l.jsx)("span", { className: M.OE, "aria-hidden": !0 })],
@@ -98,7 +98,7 @@ function V(e) {
 }
 function F(e) {
     let { streamKey: t, connection: n, avatarColor: a, disabled: o = !1, zoomed: u = !1, disallowed: c = !1 } = e,
-        d = (0, r.bG)([k.A], () => k.A.getActiveStreamKey() === t),
+        d = (0, r.bG)([R.A], () => R.A.getActiveStreamKey() === t),
         {
             rootRef: p,
             entryRef: g,
@@ -129,7 +129,7 @@ function F(e) {
                 E = i.useRef(!1),
                 C = i.useRef(!1),
                 j = i.useId(),
-                { onPreventIdle: S, onAllowIdle: I } = i.useContext(R.k3),
+                { onPreventIdle: S, onAllowIdle: I } = i.useContext(k.k3),
                 b = t && (s || null != u) && !n,
                 _ = d || p || null != u,
                 N = i.useCallback(() => c(null), []);
@@ -249,9 +249,9 @@ function F(e) {
         ee = (0, r.bG)([m.default], () => m.default.getUser(J), [J]),
         et = N.Ay.useName(Q, q, ee),
         en = (0, r.bG)([_.A], () => _.A.getChannel(q), [q]),
-        el = (0, r.bG)([k.A], () => k.A.getSelectedTool()),
-        ei = (0, r.bG)([k.A], () => k.A.getEmoji()),
-        er = (0, r.bG)([k.A], () => k.A.getColor()),
+        el = (0, r.bG)([R.A], () => R.A.getSelectedTool()),
+        ei = (0, r.bG)([R.A], () => R.A.getEmoji()),
+        er = (0, r.bG)([R.A], () => R.A.getColor()),
         ea = null == er ? a : (0, h.Hl)(er),
         es = T.default.SdXXOA;
     (d && (es = T.default.InWDv7), F && (es = T.default.EqYF6z));
@@ -323,7 +323,7 @@ function F(e) {
                     children: [
                         (0, l.jsx)(V, {
                             buttonRef: Z,
-                            icon: P,
+                            icon: O,
                             label: ed,
                             selected: d && "pencil" === el,
                             disabled: o || null == n,
@@ -381,7 +381,7 @@ function F(e) {
                             renderPopout: () =>
                                 (0, l.jsx)(i.Suspense, {
                                     fallback: null,
-                                    children: (0, l.jsx)(O, {
+                                    children: (0, l.jsx)(P, {
                                         channel: en,
                                         guildId: Q ?? void 0,
                                         pickerIntention: L.EmojiIntention.CHAT,
@@ -445,7 +445,7 @@ function U(e) {
         A = n > h,
         x = (0, g.TC)((0, s.Iy)(t).channelId, "FocusedStreamTile"),
         v = (0, p.BC)(t),
-        E = (0, r.bG)([k.A], () => k.A.isStreamDrawingAllowed(t), [t]),
+        E = (0, r.bG)([R.A], () => R.A.isStreamDrawingAllowed(t), [t]),
         C = x && v,
         j = (0, r.bG)(
             [c.A],
@@ -461,7 +461,7 @@ function U(e) {
         y = (0, a.Ay)(b?.getAvatarURL(null, 80), "#ffffff", !1);
     return (i.useEffect(() => {
         function e() {
-            k.A.getActiveStreamKey() === t && (0, f.w3)(null);
+            R.A.getActiveStreamKey() === t && (0, f.w3)(null);
         }
         return ((C && j && !A && E) || e(), e);
     }, [C, j, t, A, E]),
