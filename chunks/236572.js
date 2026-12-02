@@ -1,58 +1,58 @@
-let l;
-var i = n(350036);
-let r = new Map(),
+let r;
+var s = t(476767);
+let n = new Map(),
     a = new Map(),
-    s = new Set(),
-    o = Promise.resolve(),
-    u = 0;
-function d(e) {
-    let t = r.get(e);
-    if (null != t) return t;
-    if (!(e in i.pb)) {
-        let t = Promise.resolve(null);
-        return (r.set(e, t), t);
+    o = new Set(),
+    i = Promise.resolve(),
+    c = 0;
+function p(e) {
+    let l = n.get(e);
+    if (null != l) return l;
+    if (!(e in s.pb)) {
+        let l = Promise.resolve(null);
+        return (n.set(e, l), l);
     }
-    let n = u;
+    let t = c;
     return (
-        (o = (t = o
+        (i = (l = i
             .then(async () => {
-                let t = await (null == l &&
-                    (l = Promise.resolve()
-                        .then(() => (0, i.A)())
+                let l = await (null == r &&
+                    (r = Promise.resolve()
+                        .then(() => (0, s.A)())
                         .catch(() => null)
-                        .then((e) => (null == e && (l = void 0), e))),
-                l);
-                return null == t ? null : t.loadGrammar(i.pb[e]);
+                        .then((e) => (null == e && (r = void 0), e))),
+                r);
+                return null == l ? null : l.loadGrammar(s.pb[e]);
             })
-            .then((t) => {
-                if (n !== u) return null;
-                if (null == t) return (r.delete(e), a.delete(e), null);
-                for (let n of (a.set(e, t), s)) n(e);
-                return t;
+            .then((l) => {
+                if (t !== c) return null;
+                if (null == l) return (n.delete(e), a.delete(e), null);
+                for (let t of (a.set(e, l), o)) t(e);
+                return l;
             })
-            .catch(() => (n !== u || (r.delete(e), a.delete(e)), null))).then(
+            .catch(() => (t !== c || (n.delete(e), a.delete(e)), null))).then(
             () => {},
             () => {},
         )),
-        r.set(e, t),
-        t
+        n.set(e, l),
+        l
     );
 }
-n.d(
-    t,
+t.d(
+    l,
     {},
     {
         W6: function () {
-            (u++, (l = void 0), r.clear(), a.clear());
+            (c++, (r = void 0), n.clear(), a.clear());
         },
         gf: function (e) {
-            return (s.add(e), () => s.delete(e));
+            return (o.add(e), () => o.delete(e));
         },
         k3: function (e) {
-            return d(e);
+            return p(e);
         },
         vo: function (e) {
-            return a.has(e) ? (a.get(e) ?? null) : (d(e), null);
+            return a.has(e) ? (a.get(e) ?? null) : (p(e), null);
         },
     },
 );

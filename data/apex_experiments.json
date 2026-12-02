@@ -6350,5 +6350,21 @@
         "hideActivity": true
       }
     }
+  },
+  {
+    "name": "2026-12-syntax-highlighting-2",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
   }
 ]

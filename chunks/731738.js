@@ -2,6 +2,8 @@ var i,
     r =
         (((i = {}).APP_CRASHED = "app_crashed"),
         (i.SOCKET_CRASHED = "socket_crashed"),
+        (i.SYNTAX_HIGHLIGHTING_DURATION = "syntax_highlighting_duration"),
+        (i.SYNTAX_HIGHLIGHTING_PLAINTEXT = "syntax_highlighting_plaintext"),
         (i.MESSAGE_REQUEST_VIEW = "message_request_view"),
         (i.SPAM_MESSAGE_REQUEST_VIEW = "spam_message_request_view"),
         (i.SPAM_MESSAGE_REQUEST_ERROR_VIEW = "spam_message_request_error_view"),
