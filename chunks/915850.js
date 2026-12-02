@@ -1,5 +1,7 @@
 t.exports = {
     m7: "scrollerWrapper_ak4stN",
+    dJ: "edgeFadeLeft_ak4stN",
+    a8: "edgeFadeRight_ak4stN",
     sF: "maskLeft_ak4stN",
     RC: "maskRight_ak4stN",
     XG: "scroller_ak4stN",
