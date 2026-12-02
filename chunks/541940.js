@@ -6,7 +6,6 @@ e.exports = {
     zt: "chatSidebarOpen_ajKoHp",
     Ji: "canvas_ajKoHp",
     qj: "canvasGround_ajKoHp",
-    W3: "canvasShade_ajKoHp",
     p0: "canvasGrid_ajKoHp",
     RB: "canvasGridRipple_ajKoHp",
     jN: "canvasBody_ajKoHp",

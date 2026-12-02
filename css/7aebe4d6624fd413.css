@@ -510,7 +510,6 @@
 
 .canvas_ajKoHp {
     --custom-conjure-canvas-background: var(--background-gradient-chat, var(--background-base-lower));
-    --custom-conjure-canvas-shade-opacity: 0.5;
     box-sizing: border-box;
     display: flex;
     flex: 1;
@@ -523,34 +522,22 @@
     position: relative
 }
 
-.custom-theme-background .canvas_ajKoHp {
-    --custom-conjure-canvas-shade-opacity: 0
-}
-
-.canvasGround_ajKoHp,
-.canvasShade_ajKoHp {
-    inset: 0;
-    position: absolute;
-    z-index: -1
-}
-
 .canvasGround_ajKoHp {
     background: var(--custom-conjure-canvas-background)
 }
 
-.canvasShade_ajKoHp {
-    background: var(--background-base-lowest);
-    opacity: var(--custom-conjure-canvas-shade-opacity)
+.canvasGrid_ajKoHp,
+.canvasGround_ajKoHp {
+    inset: 0;
+    position: absolute;
+    z-index: -1
 }
 
 .canvasGrid_ajKoHp {
     --custom-conjure-canvas-grid-tile: var(--space-40);
     background-image: radial-gradient(circle, var(--border-subtle) 1.5px, transparent 1.5px);
     background-size: var(--custom-conjure-canvas-grid-tile) var(--custom-conjure-canvas-grid-tile);
-    container-type: size;
-    inset: 0;
-    position: absolute;
-    z-index: -1
+    container-type: size
 }
 
 .canvasGridRipple_ajKoHp {
@@ -721,7 +708,15 @@
 }
 
 .pill_KUyZhJ {
-    gap: var(--space-4)
+    --chat-input-icon-size: var(--icon-size-xs)
+}
+
+.pill_KUyZhJ>:first-child {
+    margin-inline-start: -1px
+}
+
+.pill_KUyZhJ>:last-child {
+    margin-inline-end: -1px
 }
 
 .open_KUyZhJ {
@@ -797,4 +792,4 @@
     --background-gradient-lowest: var(--background-gradient-chat)
 }
 
-/*# sourceMappingURL=8afd0f00e02f9d5d.css.map*/
+/*# sourceMappingURL=7aebe4d6624fd413.css.map*/
