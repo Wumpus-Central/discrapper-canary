@@ -226,7 +226,7 @@ function U(e, t) {
 }
 function D(e, t) {
     let { adContentId: n, adCreativeType: r, cta: u } = e;
-    !(function (e, t, n) {
+    return (function (e, t, n) {
         let { adContentId: r, adCreativeType: u, cta: i } = e,
             { preferExternalAppStore: l } = n,
             f = i.url,
@@ -259,42 +259,40 @@ function D(e, t) {
                       impressionId: t.impressionId,
                   });
         }
-        if (l && null == O) {
-            ((0, o.A)(f), g(!1));
-            return;
-        }
-        k({
-            link: f,
-            directLink: A,
-            inlineStoreParams: m,
-            trackOverlayEvent: (e, n, i, l, o) =>
-                (0, C.YE)({
-                    adContentId: r,
-                    adCreativeType: u,
-                    trackingCtx: t,
-                    inlineStoreAppId: n,
-                    overlayVariant: i,
-                    event: e,
-                    timeSpentMs: l,
-                    overlaySurface: o,
-                }),
-            trackOverlaySurfaceClick: (e) =>
-                (function (e) {
-                    let { adContentId: t, adCreativeType: n, trackingCtx: r, overlaySurface: u } = e;
-                    S(
-                        u,
-                        {
-                            surfaceId: p.uF.CUSTOM_APP_STORE_OVERLAY,
-                            sourceQuestContent: r.sourceQuestContent,
-                            questContentPosition: r.position,
-                            impressionId: r.impressionId,
-                        },
-                        { adCreativeType: n, adCreativeId: t },
-                    );
-                })({ adContentId: r, adCreativeType: u, trackingCtx: t, overlaySurface: e }),
-            appStoreOverlayCarouselScrollContext: { adContentId: r },
-            getIosAttribution: O,
-        }).then(g);
+        return l && null == O
+            ? ((0, o.A)(f), g(!1), Promise.resolve(!1))
+            : k({
+                  link: f,
+                  directLink: A,
+                  inlineStoreParams: m,
+                  trackOverlayEvent: (e, n, i, l, o) =>
+                      (0, C.YE)({
+                          adContentId: r,
+                          adCreativeType: u,
+                          trackingCtx: t,
+                          inlineStoreAppId: n,
+                          overlayVariant: i,
+                          event: e,
+                          timeSpentMs: l,
+                          overlaySurface: o,
+                      }),
+                  trackOverlaySurfaceClick: (e) =>
+                      (function (e) {
+                          let { adContentId: t, adCreativeType: n, trackingCtx: r, overlaySurface: u } = e;
+                          S(
+                              u,
+                              {
+                                  surfaceId: p.uF.CUSTOM_APP_STORE_OVERLAY,
+                                  sourceQuestContent: r.sourceQuestContent,
+                                  questContentPosition: r.position,
+                                  impressionId: r.impressionId,
+                              },
+                              { adCreativeType: n, adCreativeId: t },
+                          );
+                      })({ adContentId: r, adCreativeType: u, trackingCtx: t, overlaySurface: e }),
+                  appStoreOverlayCarouselScrollContext: { adContentId: r },
+                  getIosAttribution: O,
+              }).then((e) => (g(e), e));
     })({ adContentId: n, adCreativeType: r, cta: u }, t, { preferExternalAppStore: !1 });
 }
 function Q(e, t) {
