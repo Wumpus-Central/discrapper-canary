@@ -56,6 +56,7 @@ var L =
         (u.DYNAMIC = "dynamic"),
         (u.PROMO_DISCOUNT = "promo_discount"),
         (u.PROMO_ORBS_BACK = "promo_orbs_back"),
+        (u.PROMOTION = "promotion"),
         u),
     y =
         (((_ = {})[(_.FIAT = 0)] = "FIAT"),

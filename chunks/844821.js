@@ -11,8 +11,8 @@ var i,
     m = t(231723),
     p = t(224640),
     f = t(793574),
-    E = t(688810),
-    g = t(139286),
+    g = t(688810),
+    E = t(139286),
     h = t(468450),
     x = t(101058),
     v = t(836602),
@@ -232,8 +232,8 @@ function ep(e) {
     return (0, s.jsx)(em.B, { product: t ?? n });
 }
 var ef = t(975571),
-    eE = t(740076),
-    eg = t(784054),
+    eg = t(740076),
+    eE = t(784054),
     eh = t(422460);
 function ex(e) {
     let { skuId: n } = e;
@@ -252,21 +252,21 @@ function ev(e) {
         { previewingVariantIndex: a, handleEntering: c, handleLeaving: d } = l,
         o = w(n, a) ?? i,
         u = J(o),
-        { disabledReason: m } = (0, eE.I)(i.skuId),
+        { disabledReason: m } = (0, eg.I)(i.skuId),
         p = (0, R.Q)(n),
         f = (0, P.B1)(n),
-        E = f ? n.variants[a ?? p] : null,
-        g = r.useRef(null);
+        g = f ? n.variants[a ?? p] : null,
+        E = r.useRef(null);
     return (
         r.useLayoutEffect(() => {
-            null != g.current && ((g.current.tabIndex = -1), g.current.focus());
+            null != E.current && ((E.current.tabIndex = -1), E.current.focus());
         }, [n.skuId]),
         (0, s.jsxs)(s.Fragment, {
             children: [
                 (0, s.jsxs)("div", {
                     className: eh.sn,
                     children: [
-                        (0, s.jsx)(z.D, { ref: g, variant: "heading-xl/semibold", className: eh.R_, children: t }),
+                        (0, s.jsx)(z.D, { ref: E, variant: "heading-xl/semibold", className: eh.R_, children: t }),
                         (0, s.jsx)(U.E, { variant: "body-sm/normal", children: u }),
                         (0, s.jsx)(ex, { skuId: o.skuId }),
                         null !== m && (0, s.jsx)(U.E, { variant: "body-xs/normal", className: eh.H$, children: m }),
@@ -275,19 +275,19 @@ function ev(e) {
                 f &&
                     (0, s.jsxs)(s.Fragment, {
                         children: [
-                            null != E &&
+                            null != g &&
                                 (0, s.jsx)(U.E, {
                                     variant: "body-xs/medium",
                                     color: "text-subtle",
                                     className: eh.a9,
                                     lineClamp: 1,
                                     children: $.intl.format($.t.EcaRWt, {
-                                        value: (0, s.jsx)("span", { className: eh.I8, children: E.variantLabel }),
+                                        value: (0, s.jsx)("span", { className: eh.I8, children: g.variantLabel }),
                                     }),
                                 }),
                             (0, s.jsx)("div", {
                                 className: eh._x,
-                                children: (0, s.jsx)(eg.A, {
+                                children: (0, s.jsx)(eE.A, {
                                     skuId: n.skuId,
                                     onVariantEnter: c,
                                     onVariantExit: d,
@@ -451,11 +451,11 @@ function eM(e) {
         u = o?.type ?? n.type,
         m = u === D.R.AVATAR_DECORATION,
         p = u === D.R.PROFILE_EFFECT || u === D.R.PROFILE_FRAME,
-        { firstAvatarDecoration: f, firstProfileEffect: E, firstNameplate: g, firstProfileFrame: h } = (0, es.f5)(n),
+        { firstAvatarDecoration: f, firstProfileEffect: g, firstNameplate: E, firstProfileFrame: h } = (0, es.f5)(n),
         x = o?.type === D.R.AVATAR_DECORATION ? o : f,
-        v = o?.type === D.R.PROFILE_EFFECT ? o : E,
+        v = o?.type === D.R.PROFILE_EFFECT ? o : g,
         I = o?.type === D.R.PROFILE_FRAME ? o : h,
-        N = o?.type === D.R.NAMEPLATE ? o : g;
+        N = o?.type === D.R.NAMEPLATE ? o : E;
     if (u === D.R.NAMEPLATE && null != N)
         return (0, s.jsx)("div", {
             className: eD.Zj,
@@ -607,8 +607,8 @@ let e0 = {
                 m = null != u ? (0, C.Dm)(u) : null,
                 p = $.intl.string($.t.cTbdgu),
                 f = J(n),
-                E = r.useRef(null),
-                g = r.useCallback(
+                g = r.useRef(null),
+                E = r.useCallback(
                     (e) => {
                         c.length <= 1 ||
                             ("ArrowLeft" === e.key || "ArrowUp" === e.key
@@ -622,7 +622,7 @@ let e0 = {
                     [c.length, l],
                 );
             r.useEffect(() => {
-                let e = E.current;
+                let e = g.current;
                 if (null == e || !e.contains(document.activeElement)) return;
                 let n = e.querySelectorAll('[role="radio"]');
                 n[i]?.focus();
@@ -649,12 +649,12 @@ let e0 = {
                                 (0, s.jsx)("div", {
                                     className: ee.vg,
                                     children: (0, s.jsx)("div", {
-                                        ref: E,
+                                        ref: g,
                                         className: ee.hK,
                                         role: "radiogroup",
                                         "aria-label": p,
                                         tabIndex: -1,
-                                        onKeyDown: g,
+                                        onKeyDown: E,
                                         children: c.map((e, n) => {
                                             let t = d?.[n]?.name ?? e.skuId,
                                                 r = d?.[n]?.skuId ?? e.skuId;
@@ -704,8 +704,8 @@ function e1(e) {
 }
 var e8 = t(347478),
     e2 = t(664749),
-    e6 = t(470085),
-    e4 = t(325802),
+    e6 = t(844477),
+    e4 = t(268959),
     e5 = t(252125);
 function e3(e) {
     let n,
@@ -720,9 +720,12 @@ function e3(e) {
             !t.hideBadge &&
             null == t.badgeOverride &&
             (0, P.JQ)({ skuId: d.skuId, type: d.type, items: [d] })
-                ? (0, s.jsx)(e6.s, {})
-                : (0, s.jsx)(e6.A, { skuId: t.skuId, prioritizedCurrency: c })),
-        (0, s.jsxs)("div", { className: e5.N, children: [n, null != l && a && (0, s.jsx)(e4.A, { promotion: l })] })
+                ? (0, s.jsx)(e4.s, {})
+                : (0, s.jsx)(e4.A, { skuId: t.skuId, prioritizedCurrency: c })),
+        (0, s.jsxs)("div", {
+            className: e5.N,
+            children: [n, null != l && a && (0, s.jsx)(e6.A, { badge: { type: Q.Le.PROMOTION, promotion: l } })],
+        })
     );
 }
 var e9 = t(462887),
@@ -742,7 +745,7 @@ var e9 = t(462887),
     nm = t(314458),
     np = t(885574),
     nf = t(495900);
-function nE(e) {
+function ng(e) {
     let { className: n, isPartiallyPurchased: t } = e;
     return t
         ? (0, s.jsx)(e7.m, {
@@ -766,7 +769,7 @@ function nE(e) {
           })
         : (0, s.jsx)(U.E, { variant: "body-md/semibold", className: n, children: $.intl.string($.t["6cfuDj"]) });
 }
-var ng = t(878112),
+var nE = t(878112),
     nh = t(572595),
     nx = t(722258),
     nv = t(206835),
@@ -817,13 +820,13 @@ function nk(e) {
             className: G()(ny.kG, a),
             children: (0, s.jsx)(nj.x, { priceAmount: m.amount, priceCurrency: m.currency }),
         });
-    let { showDiscountPrice: f, originalPrice: E, finalPrice: g } = u,
+    let { showDiscountPrice: f, originalPrice: g, finalPrice: E } = u,
         h = f && null != d ? { displayMode: d, source: r ?? C.D0.NITRO, size: o } : void 0;
     return null != t
         ? (0, s.jsxs)("div", {
               className: G()(ny.kG, a),
               children: [
-                  (0, s.jsx)(nA.a, { price: g, className: ny.q9 }),
+                  (0, s.jsx)(nA.a, { price: E, className: ny.q9 }),
                   (0, s.jsx)(nj.x, {
                       priceAmount: t.amount,
                       priceCurrency: t.currency,
@@ -835,10 +838,10 @@ function nk(e) {
         : (0, s.jsxs)("div", {
               className: G()(ny.kG, a),
               children: [
-                  c ? null : (0, s.jsx)(nA.a, { price: E, className: ny.q9 }),
+                  c ? null : (0, s.jsx)(nA.a, { price: g, className: ny.q9 }),
                   (0, s.jsx)(nj.x, {
-                      priceAmount: g.amount,
-                      priceCurrency: g.currency,
+                      priceAmount: E.amount,
+                      priceCurrency: E.currency,
                       discount: l,
                       className: ny.q9,
                       discountIconConfig: h,
@@ -852,7 +855,7 @@ var nR = t(403581),
     nT = t(843625);
 function nO(e) {
     let { text: n, onTrackClick: t } = e,
-        { analyticsLocations: i } = (0, E.Ay)(),
+        { analyticsLocations: i } = (0, g.Ay)(),
         l = r.useRef(null);
     return (0, s.jsx)(H.D, {
         className: nT.F,
@@ -983,8 +986,8 @@ function nK(e) {
             giftingOrigin: m,
             analyticsLocations: p,
             returnRef: f,
-            onClose: E,
-            onTrackClick: g,
+            onClose: g,
+            onTrackClick: E,
         } = e,
         { cardId: h, sessionId: x, tilePosition: v } = (0, k.uM)() ?? {},
         I = (0, na.L)(eW.PremiumTypes.TIER_2),
@@ -995,7 +998,7 @@ function nK(e) {
         T = (0, e2.fP)(R),
         L = (0, nu.h)(a),
         { isPurchased: P, isPartiallyOwnedBundle: b } = (0, nu.h)(c),
-        { isDisabled: S } = (0, eE.I)(c.skuId),
+        { isDisabled: S } = (0, eg.I)(c.skuId),
         D = (0, C.Zu)({ product: c, isPartiallyOwnedBundle: b, isPurchased: P }),
         w = (0, o.bG)([no.A], () => no.A.isClaiming === c?.skuId),
         B = (0, ns.Ay)(),
@@ -1080,19 +1083,19 @@ function nK(e) {
         et = r.useMemo(() => K.some((e) => e.currency === nb.Yr.DISCORD_ORB), [K]);
     (0, nc.W0)({ disableFetch: !et });
     let ei = r.useCallback(() => {
-        (g(Q.sH.BUY_WITH_FIAT),
+        (E(Q.sH.BUY_WITH_FIAT),
             (0, nr.A)({
                 skuId: c.skuId,
                 analyticsLocations: p,
                 discoverySessionId: x,
-                onClose: (e) => (e ? E() : (0, nb.tE)()),
+                onClose: (e) => (e ? g() : (0, nb.tE)()),
             }));
-    }, [p, E, c.skuId, g, x]);
+    }, [p, g, c.skuId, E, x]);
     return (0, s.jsxs)("div", {
         className: nY.iw,
         children: [
             L.isPurchased || L.isPartiallyOwnedBundle
-                ? (0, s.jsx)(nE, { className: nY.On, isPartiallyPurchased: b })
+                ? (0, s.jsx)(ng, { className: nY.On, isPartiallyPurchased: b })
                 : M
                   ? (0, s.jsxs)("div", {
                         className: nY.pq,
@@ -1115,7 +1118,7 @@ function nK(e) {
                         discount: en,
                         hasSufficientOrbs: J,
                         isProductDisabled: S,
-                        onTrackClick: g,
+                        onTrackClick: E,
                     }),
             null != ee && (0, s.jsx)(n$.Q, { ...ee }),
             (0, s.jsx)(ni.B, {
@@ -1131,7 +1134,7 @@ function nK(e) {
                                 fullWidth: !0,
                                 buttonTextOverride: e,
                                 onClick: () => {
-                                    (g(Q.sH.UNLOCK_WITH_NITRO), (0, nh.M)());
+                                    (E(Q.sH.UNLOCK_WITH_NITRO), (0, nh.M)());
                                 },
                                 onSubscribeModalClose: () => {
                                     (0, nx.B)({
@@ -1157,27 +1160,27 @@ function nK(e) {
                                       wrap: !1,
                                       fullWidth: !0,
                                       children: [
-                                          (0, s.jsx)(nN, { product: c, onSuccess: E, onTrackClick: g }),
-                                          (0, s.jsx)(ng.A, {
+                                          (0, s.jsx)(nN, { product: c, onSuccess: g, onTrackClick: E }),
+                                          (0, s.jsx)(nE.A, {
                                               primary: !0,
                                               product: c,
-                                              onSuccess: E,
+                                              onSuccess: g,
                                               giftRecipient: u,
                                               giftingOrigin: m,
-                                              onTrackClick: g,
+                                              onTrackClick: E,
                                           }),
                                       ],
                                   })
-                                : (0, s.jsx)(nN, { product: c, onSuccess: E, onTrackClick: g })
+                                : (0, s.jsx)(nN, { product: c, onSuccess: g, onTrackClick: E })
                             : M
                               ? (0, s.jsx)(ne.$, {
                                     loading: w,
                                     loadingStartedLabel: $.intl.string($.t["TYw+9s"]),
                                     loadingFinishedLabel: $.intl.string($.t.Pg1UP5),
                                     onClick: async () => {
-                                        (g(Q.sH.ADD_TO_COLLECTION),
+                                        (E(Q.sH.ADD_TO_COLLECTION),
                                             await (0, y.iJ)(c.skuId),
-                                            E(),
+                                            g(),
                                             (0, nM.A)({
                                                 product: c,
                                                 analyticsLocations: p,
@@ -1211,12 +1214,12 @@ function nK(e) {
                                                           children: (0, s.jsx)(ne.$, {
                                                               variant: o ? "primary" : "secondary",
                                                               onClick: function () {
-                                                                  (g(Q.sH.BUY_WITH_ORBS),
+                                                                  (E(Q.sH.BUY_WITH_ORBS),
                                                                       (0, N.B4)({
                                                                           skuId: c.skuId,
                                                                           onComplete: (e) => {
                                                                               ((0, y.gB)(),
-                                                                                  E(),
+                                                                                  g(),
                                                                                   (0, nM.A)({
                                                                                       product: c,
                                                                                       analyticsLocations: p,
@@ -1260,13 +1263,13 @@ function nK(e) {
                                                                   fullWidth: !0,
                                                               }),
                                                               V &&
-                                                                  (0, s.jsx)(ng.A, {
+                                                                  (0, s.jsx)(nE.A, {
                                                                       primary: o,
                                                                       product: c,
-                                                                      onSuccess: E,
+                                                                      onSuccess: g,
                                                                       giftRecipient: u,
                                                                       giftingOrigin: m,
-                                                                      onTrackClick: g,
+                                                                      onTrackClick: E,
                                                                   }),
                                                           ],
                                                       }));
@@ -1274,14 +1277,14 @@ function nK(e) {
                                     }),
                                 })
                         : V
-                          ? (0, s.jsx)(ng.A, {
+                          ? (0, s.jsx)(nE.A, {
                                 primary: !0,
                                 product: c,
-                                onSuccess: E,
+                                onSuccess: g,
                                 fullWidth: !0,
                                 giftRecipient: u,
                                 giftingOrigin: m,
-                                onTrackClick: g,
+                                onTrackClick: E,
                             })
                           : null;
                 })(),
@@ -1423,8 +1426,8 @@ function tl(e) {
             isOrbCheckoutModalOpen: m,
             pdpBackground: p,
             category: f,
-            tab: E,
-            onClose: g,
+            tab: g,
+            onClose: E,
             onTrackClick: h,
         } = e,
         x = e1(i),
@@ -1454,8 +1457,8 @@ function tl(e) {
             );
         })(),
         A = r.useCallback(() => {
-            (h(Q.sH.GO_TO_COLLECTION), g(), N(f, "go_to_collection_button"));
-        }, [f, g, h, N]),
+            (h(Q.sH.GO_TO_COLLECTION), E(), N(f, "go_to_collection_button"));
+        }, [f, E, h, N]),
         y = r.useCallback(() => {
             I <= 1 || o((e) => (e - 1 + I) % I);
         }, [I, o]),
@@ -1476,8 +1479,8 @@ function tl(e) {
             [I, y, R],
         ),
         T = r.useCallback(() => {
-            (h(Q.sH.CLOSE_DETAIL), g());
-        }, [h, g]),
+            (h(Q.sH.CLOSE_DETAIL), E());
+        }, [h, E]),
         L = r.useRef(null),
         P = r.useRef(!0);
     return (
@@ -1536,7 +1539,7 @@ function tl(e) {
                             skuId: a.skuId,
                             product: a,
                             productName: (0, b.VG)(a),
-                            tab: E,
+                            tab: g,
                             onTrackClick: h,
                         }),
                         (0, s.jsx)(n0.K, {
@@ -1578,7 +1581,7 @@ let tc = (0, u.FT)(u._3.SIZE_152),
             Z = w(i, Y),
             J = (0, P.rb)(i, K);
         a()(null != J, "Selected product should not be null");
-        let { analyticsLocations: Q } = (0, E.Ay)([...M, f.A.COLLECTIBLES_SHOP_DETAILS_MODAL]);
+        let { analyticsLocations: Q } = (0, g.Ay)([...M, f.A.COLLECTIBLES_SHOP_DETAILS_MODAL]);
         (0, S.Yr)(J.skuId);
         let ee = (0, B.U1)(l),
             [en] = r.useState(Math.random),
@@ -1628,7 +1631,7 @@ let tc = (0, u.FT)(u._3.SIZE_152),
                     [n, i, s, t, l, c],
                 );
             })({ skuId: J.skuId, productSkuIds: eo, analyticsLocations: Q });
-        (0, g.A)({
+        (0, E.A)({
             type: c.ImpressionTypes.MODAL,
             name: c.ImpressionNames.SHOP_PRODUCT_DETAIL,
             properties: {
@@ -1644,7 +1647,7 @@ let tc = (0, u.FT)(u._3.SIZE_152),
             ep = n === m.ip.EXITING,
             ef = (0, _.c)("product_details_modal");
         if (null == X || (i.skuId === d.j.PREMIUM_TIER_2_1_DAY && !ef)) return null;
-        let eE = {
+        let eg = {
                 pendingChanges: q,
                 pendingAvatarSrc:
                     void 0 !== q.pendingAvatar
@@ -1653,12 +1656,12 @@ let tc = (0, u.FT)(u._3.SIZE_152),
                           })
                         : void 0,
             },
-            eg = (0, b.VG)(i),
+            eE = (0, b.VG)(i),
             eh = {
                 user: X,
-                pendingProfile: eE,
+                pendingProfile: eg,
                 productRecord: i,
-                productName: eg,
+                productName: eE,
                 selectedProduct: J,
                 previewingProduct: Z ?? null,
                 category: l,
@@ -1674,7 +1677,7 @@ let tc = (0, u.FT)(u._3.SIZE_152),
                 onClose: t,
                 onTrackClick: eu,
             };
-        return (0, s.jsx)(E.f5, {
+        return (0, s.jsx)(g.f5, {
             value: Q,
             children: (0, s.jsx)(p.d, {
                 returnRef: u,
@@ -1682,7 +1685,7 @@ let tc = (0, u.FT)(u._3.SIZE_152),
                 onClose: t,
                 size: "xl",
                 paddingSize: "sm",
-                "aria-label": eg,
+                "aria-label": eE,
                 children: (0, s.jsxs)("div", {
                     className: ta.C,
                     "data-testid": "collectibles-shop-product-details-modal",

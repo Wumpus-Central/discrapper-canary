@@ -1,8 +1,8 @@
 var r = n(477900);
 n(582128);
 var i = n(192308),
-    l = n(857512),
-    a = n(4227),
+    a = n(857512),
+    l = n(4227),
     s = n(466459);
 let u = "collectibles shop product details modal";
 n.d(
@@ -19,15 +19,15 @@ n.d(
                 analyticsSource: c,
                 analyticsLocations: d,
                 returnRef: I,
-                tab: f,
-                giftRecipient: p,
-                giftingOrigin: g,
-                cardId: m,
-                sessionId: v,
+                tab: p,
+                giftRecipient: f,
+                giftingOrigin: m,
+                cardId: v,
+                sessionId: g,
                 tilePosition: x,
             } = e;
             if (t.isCategoryReward) {
-                let { isPurchased: e } = (0, s.o)(a.A, t);
+                let { isPurchased: e } = (0, s.o)(l.A, t);
                 if (!e) return;
             }
             (0, i.mM)(
@@ -154,9 +154,7 @@ n.d(
                         n.e(141648),
                         n.e(17256),
                         n.e(377016),
-                        n.e(328423),
-                        n.e(209315),
-                        n.e(939341),
+                        n.e(161560),
                         n.e(84663),
                         n.e(60955),
                         n.e(3952),
@@ -426,8 +424,8 @@ n.d(
                         n.e(561454),
                         n.e(375966),
                         n.e(48303),
-                        n.e(211349),
                         n.e(535874),
+                        n.e(673680),
                         n.e(519125),
                         n.e(993734),
                         n.e(864316),
@@ -435,8 +433,8 @@ n.d(
                         n.e(585782),
                     ]).then(n.bind(n, 844821));
                     return (n) =>
-                        (0, r.jsx)(l.R9, {
-                            newValue: { cardId: m, sessionId: v, tilePosition: x },
+                        (0, r.jsx)(a.R9, {
+                            newValue: { cardId: v, sessionId: g, tilePosition: x },
                             children: (0, r.jsx)(e, {
                                 ...n,
                                 product: t,
@@ -444,9 +442,9 @@ n.d(
                                 analyticsSource: c,
                                 analyticsLocations: d,
                                 returnRef: I,
-                                tab: f,
-                                giftRecipient: p,
-                                giftingOrigin: g,
+                                tab: p,
+                                giftRecipient: f,
+                                giftingOrigin: m,
                             }),
                         });
                 },
