@@ -3,8 +3,8 @@ var r = n(582128),
     u = n(287809),
     i = n(695515),
     a = n(923531),
-    o = n(438732),
-    s = n(500470),
+    s = n(438732),
+    o = n(500470),
     f = n(191627);
 function d(t) {
     let e = (0, l.bG)([i.A], () => i.A.getLinkedUsers());
@@ -65,19 +65,29 @@ n.d(
         W1: function () {
             return y().length;
         },
+        X6: function () {
+            let t = (0, l.bG)([i.A], () => i.A.getLinkedUsers());
+            return r.useMemo(
+                () =>
+                    Object.values(t).some(
+                        (t) => null != t && t.link_status === f.Ef.ACTIVE && t.link_type === f.QM.CHILD,
+                    ),
+                [t],
+            );
+        },
         XC: function (t, e) {
             let n = (0, l.bG)([i.A], () => i.A.getLinkTimestamp(t));
             return null != n ? (0, a.mV)(Date.parse(n), e === f.Ef.PENDING ? f.lu : f.dI) : null;
         },
         v4: function (t) {
-            let e = (0, s.k)(),
+            let e = (0, o.k)(),
                 n = (0, l.bG)([i.A], () => (null == e ? null : i.A.getRangeStartTimestamp()));
             return null == n ? null : (0, a.i6)(new Date(n).getTime(), () => t, 7);
         },
         vx: y,
         xk: c,
         xr: function () {
-            let t = (0, o.A)();
+            let t = (0, s.A)();
             return y().length >= (t ? 8 : 3);
         },
     },

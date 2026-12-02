@@ -406,8 +406,8 @@ let e3 = function (e) {
     });
 };
 var e2 = n(683063),
-    e9 = n(372777);
-let e8 = function (e) {
+    e8 = n(372777);
+let e9 = function (e) {
     let { userId: t, dmsSent: n, callCount: i } = e,
         r = (0, d.bG)([eW.default], () => eW.default.getUser(t));
     return void 0 === r
@@ -417,7 +417,7 @@ let e8 = function (e) {
               body: (0, ei.fq)(n, i),
               asContainer: !0,
               children: (0, l.jsx)("div", {
-                  className: e9.k,
+                  className: e8.k,
                   children: (0, l.jsx)(eX.H, { user: r, avatarSize: G._3.SIZE_40 }),
               }),
           });
@@ -451,7 +451,7 @@ let e6 = function () {
                                             })
                                           : e.map((e) =>
                                                 (0, l.jsx)(
-                                                    e8,
+                                                    e9,
                                                     { userId: e.user_id, dmsSent: e.dms_sent, callCount: e.call_count },
                                                     e.user_id,
                                                 ),
@@ -1242,7 +1242,7 @@ function t3() {
     });
 }
 var t2 = n(769062);
-function t9() {
+function t8() {
     let e = (0, M.Li)(),
         t = (0, R.A)(),
         { handleTabChange: n } = F();
@@ -1259,7 +1259,7 @@ function t9() {
                   : (0, l.jsx)(t1, {}),
           });
 }
-let t8 = function () {
+let t9 = function () {
     let e = (0, R.A)(),
         t = (0, er.y)(en.intl.string(et.default["T7GyW+"]), en.intl.string(et.default.goKE2b)),
         n = (0, er.y)(
@@ -1287,7 +1287,7 @@ let t8 = function () {
                             ],
                         }),
                     }),
-                    (0, l.jsx)(t9, {}),
+                    (0, l.jsx)(t8, {}),
                 ],
             }),
             (0, l.jsx)("div", {
@@ -1823,7 +1823,7 @@ let nM = function () {
                       ? null
                       : (0, l.jsxs)(l.Fragment, {
                             children: [
-                                (0, l.jsx)("div", { className: nF.vK, children: (0, l.jsx)(t8, {}) }),
+                                (0, l.jsx)("div", { className: nF.vK, children: (0, l.jsx)(t9, {}) }),
                                 (0, l.jsxs)("div", {
                                     className: nF.yk,
                                     children: [
@@ -1953,7 +1953,7 @@ function n3(e) {
     });
 }
 var n2 = n(933832);
-function n9(e) {
+function n8(e) {
     let { user: t } = e,
         r = (0, R.A)(),
         s = (0, M.xr)(),
@@ -2013,7 +2013,7 @@ function n9(e) {
         ],
     });
 }
-var n8 = n(615300),
+var n9 = n(615300),
     n5 = n(559106),
     n6 = n(100663),
     n7 = n(487565);
@@ -2035,7 +2035,7 @@ let n4 = function (e) {
         children: (e) =>
             (0, l.jsx)(n5.vN, {
                 offset: { left: -8, right: -8 },
-                children: (0, l.jsx)(n8.A.div, {
+                children: (0, l.jsx)(n9.A.div, {
                     style: { opacity: 1 },
                     className: s()(n7.KG, a, { [n7.HV]: r, [n7.vu]: d }),
                     onMouseEnter: m,
@@ -2164,7 +2164,7 @@ function lr(e) {
                               userId: s.id,
                               isLast: a,
                               children: () =>
-                                  t === D.Ef.ACTIVE ? (0, l.jsx)(n3, { user: s }) : (0, l.jsx)(n9, { user: s }),
+                                  t === D.Ef.ACTIVE ? (0, l.jsx)(n3, { user: s }) : (0, l.jsx)(n8, { user: s }),
                           },
                           s.id,
                       );
@@ -2376,14 +2376,9 @@ var lN = n(731738),
     lp = n(36149),
     ly = n(612200),
     lT = n(913379),
-    lb = n(210714);
-let lI = (0, n(945810).mj)({
-        kind: "user",
-        name: "2026-11-family-center-parent-age-assurance",
-        defaultConfig: { enabled: !1 },
-        variations: { 1: { enabled: !0 } },
-    }),
-    lS = new (n(611599).Vy)("useRefetchWhenSelectedTeenMissing");
+    lb = n(210714),
+    lI = n(888292);
+let lS = new (n(611599).Vy)("useRefetchWhenSelectedTeenMissing");
 var l_ = n(33666),
     lC = n(204925);
 function lL(e) {
@@ -2402,7 +2397,7 @@ function lL(e) {
         o = (0, ed.k)(),
         { selectedTab: u, handleTabChange: m } = F(),
         x = eW.default.getCurrentUser(),
-        { enabled: h } = lI.useConfig({ location: "family_center_age_gate" }),
+        { enabled: h } = lI.A.useConfig({ location: "family_center_age_gate" }),
         f = null != l,
         j = s && null != x && !f && !h;
     ((0, tQ.Ay)(() => {

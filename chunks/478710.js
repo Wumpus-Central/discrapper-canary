@@ -703,7 +703,7 @@ if (null == e6 || "0.0.0" !== e6.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new eW.A().log(
-    `[BUILD INFO] Release Channel: ${e5}, Build Number: 684868, Version Hash: 229a1bc8e464dd7cdd428d6cfa992b621750962e`,
+    `[BUILD INFO] Release Channel: ${e5}, Build Number: 684896, Version Hash: 90269e0eb3dba2de014a0b252baf00796bd29c0f`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eg.A.initBasic(),
@@ -775,7 +775,7 @@ let e5 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "684868";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "684896";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || eF.Ay.setCrashInformation(eU.du.BuildNumber, r);
         let s = eV?.processUtils?.getLastCrash;
@@ -4965,7 +4965,7 @@ let ss = (0, i9.Fe)({
                 n.e(492618),
                 n.e(213919),
                 n.e(352351),
-                n.e(129639),
+                n.e(293285),
                 n.e(46071),
                 n.e(784170),
                 n.e(272887),
@@ -17043,7 +17043,7 @@ let pI = "isHideDevBanner",
                     className: to()(ph.Wz, ph.mr),
                     children: [
                         (0, b.jsx)(pf, { className: ph.Kk }),
-                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "684868" }),
+                        tS.intl.format(tS.t.uyrfYF, { buildNumber: "684896" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })
@@ -23948,12 +23948,12 @@ let Sr = (0, tj.Fe)({
                 n.e(531997),
                 n.e(918339),
                 n.e(82384),
-                n.e(129639),
+                n.e(293285),
                 n.e(767699),
                 n.e(468544),
                 n.e(125252),
-            ]).then(n.bind(n, 767060)),
-        webpackId: 767060,
+            ]).then(n.bind(n, 405458)),
+        webpackId: 405458,
         name: "FamilyCenterRouter",
         renderLoader: re.c5,
     }),
@@ -48111,7 +48111,7 @@ let Gp = (0, tj.Fe)({
             n.e(124981),
             n.e(213919),
             n.e(352351),
-            n.e(129639),
+            n.e(293285),
             n.e(46071),
             n.e(784170),
             n.e(272887),
