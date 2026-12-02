@@ -282,7 +282,7 @@ function e7(e, t, n) {
         },
     };
 }
-let e9 = [
+let e4 = [
     e7("open", e8.default.yLZjcu),
     {
         id: "reset",
@@ -299,7 +299,7 @@ let e9 = [
     e7("open-zero-stats", e8.default.BYW9oX, e2.ZERO_STATS),
 ];
 e7("open-unavailable", e8.default["58TARv"], e2.UNAVAILABLE);
-let e4 = ["reset"];
+let e9 = ["reset"];
 var te = n(547507),
     tt = n(641214);
 function tn() {
@@ -313,9 +313,9 @@ function ti(e) {
                 case "off":
                     return [];
                 case "reset_only":
-                    return e9.filter((e) => e4.includes(e.id));
+                    return e4.filter((e) => e9.includes(e.id));
                 case "all":
-                    return e9;
+                    return e4;
             }
         })(n),
         r = (0, c.bG)([eZ.A], () => eZ.A.isFetching);
@@ -690,14 +690,14 @@ var tK = n(971217),
     t6 = n(439174),
     t8 = n(270060),
     t7 = n(105909),
-    t9 = n(682901);
-function t4() {
+    t4 = n(682901);
+function t9() {
     let e = (0, t7.Xb)(),
         t = (0, t8.h)();
     if (null == e || !t) return null;
     let n = new Date().getTime();
-    for (let t = t9.sp.length - 1; t >= 0; t--) {
-        let i = t9.VD[t9.sp[t]],
+    for (let t = t4.sp.length - 1; t >= 0; t--) {
+        let i = t4.VD[t4.sp[t]],
             l = new Date(e);
         if ((l.setMonth(l.getMonth() + i.tenureReqNumMonths), l.setHours(l.getHours() + 30), n > l.getTime()))
             if (n - l.getTime() < 6048e5) return i.id;
@@ -706,45 +706,45 @@ function t4() {
     return null;
 }
 let ne = {
-        [t9.Ac.PREMIUM_TENURE_1_MONTH]: { dark: " #D76C1F, #F79C53", light: " #8E2A0B, #D4681C" },
-        [t9.Ac.PREMIUM_TENURE_3_MONTH]: { dark: " #8F9E9E, #C0CBD1", light: " #53555F, #697979" },
-        [t9.Ac.PREMIUM_TENURE_6_MONTH]: { dark: " #ED8200, #FFCE46", light: " #744400, #CC7000" },
-        [t9.Ac.PREMIUM_TENURE_12_MONTH]: { dark: " #36AAFF, #7BE7CB", light: " #006394, #0089EB" },
-        [t9.Ac.PREMIUM_TENURE_24_MONTH]: { dark: " #8670FF, #C2BDFF", light: " #5423CC, #8670FF" },
-        [t9.Ac.PREMIUM_TENURE_36_MONTH]: { dark: " #009423, #67FF33", light: " #005C15, #009E25" },
-        [t9.Ac.PREMIUM_TENURE_60_MONTH]: { dark: " #E83068, #FF8F70", light: " #881141, #DD1852" },
-        [t9.Ac.PREMIUM_TENURE_72_MONTH]: { dark: " #829AE8, #DDB4FF, #A2D6FF", light: " #6881D4, #956CB8, #5491A0" },
+        [t4.Ac.PREMIUM_TENURE_1_MONTH]: { dark: " #D76C1F, #F79C53", light: " #8E2A0B, #D4681C" },
+        [t4.Ac.PREMIUM_TENURE_3_MONTH]: { dark: " #8F9E9E, #C0CBD1", light: " #53555F, #697979" },
+        [t4.Ac.PREMIUM_TENURE_6_MONTH]: { dark: " #ED8200, #FFCE46", light: " #744400, #CC7000" },
+        [t4.Ac.PREMIUM_TENURE_12_MONTH]: { dark: " #36AAFF, #7BE7CB", light: " #006394, #0089EB" },
+        [t4.Ac.PREMIUM_TENURE_24_MONTH]: { dark: " #8670FF, #C2BDFF", light: " #5423CC, #8670FF" },
+        [t4.Ac.PREMIUM_TENURE_36_MONTH]: { dark: " #009423, #67FF33", light: " #005C15, #009E25" },
+        [t4.Ac.PREMIUM_TENURE_60_MONTH]: { dark: " #E83068, #FF8F70", light: " #881141, #DD1852" },
+        [t4.Ac.PREMIUM_TENURE_72_MONTH]: { dark: " #829AE8, #DDB4FF, #A2D6FF", light: " #6881D4, #956CB8, #5491A0" },
     },
     nt = {
-        [t9.Ac.PREMIUM_TENURE_1_MONTH]: {
+        [t4.Ac.PREMIUM_TENURE_1_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/76b6239d8631db63ae8ddfae2959791fe02bcc550c376cb35d77ef9df1a62ee5.webm",
             light: "https://cdn.discordapp.com/assets/content/f09f5aa678c2d463109f0ca84a572646c1b6b21974865e84ac92f3c3a3f50b87.webm",
         },
-        [t9.Ac.PREMIUM_TENURE_3_MONTH]: {
+        [t4.Ac.PREMIUM_TENURE_3_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/333650072ffe3aa581594ad0a78d525ce57e9e34bd236acb81db8b75aa25df7c.webm",
             light: "https://cdn.discordapp.com/assets/content/adb6e9b17112ca46167a49c50860b17c3aae5f0e56be9c82baa62ffdd664ad24.webm",
         },
-        [t9.Ac.PREMIUM_TENURE_6_MONTH]: {
+        [t4.Ac.PREMIUM_TENURE_6_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/279e3118d1cfcc6cfa8decab76b4153e4c3c1eff8a2e77888ae51b96c7292888.webm",
             light: "https://cdn.discordapp.com/assets/content/e2d18cff69e5718d2836557c0089cf5056f5e833e25e28b6e98bdbc1503d726f.webm",
         },
-        [t9.Ac.PREMIUM_TENURE_12_MONTH]: {
+        [t4.Ac.PREMIUM_TENURE_12_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/74b1267eebcf0dcd18ac9fb16c89d231604489cfa3d0eebcd71a4c24962e3538.webm",
             light: "https://cdn.discordapp.com/assets/content/20265cc95d50db21c86b4a217c967c535561fcb6bfa733df6ba1d0393ca5f980.webm",
         },
-        [t9.Ac.PREMIUM_TENURE_24_MONTH]: {
+        [t4.Ac.PREMIUM_TENURE_24_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/68ae410145a1ab508c52f2431e5f808b4cd60d89d74d41f07d6a85ce75106a2a.webm",
             light: "https://cdn.discordapp.com/assets/content/7aba50f994ce9e66bacabe14aafb881e43997136887f81054f1f025f032f7aea.webm",
         },
-        [t9.Ac.PREMIUM_TENURE_36_MONTH]: {
+        [t4.Ac.PREMIUM_TENURE_36_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/03f8fb27edf5fc0c15d71326623a871339eab9fc36316afab2fcce955049d726.webm",
             light: "https://cdn.discordapp.com/assets/content/566f4db88f64218ac2df0ac3af6bbc975dcd25044e5fdceb0ee8889b2b13c86c.webm",
         },
-        [t9.Ac.PREMIUM_TENURE_60_MONTH]: {
+        [t4.Ac.PREMIUM_TENURE_60_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/d2e0f57d4f0054e58fa2b13a28e2ccef6168ffd752760b84feff4da9b076912a.webm",
             light: "https://cdn.discordapp.com/assets/content/2bbcfd689cc2c402457c21c93b81c98537936d7e54ac6ac46d6a3133519b0101.webm",
         },
-        [t9.Ac.PREMIUM_TENURE_72_MONTH]: {
+        [t4.Ac.PREMIUM_TENURE_72_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/2d56eadb5dd14d8bc5d74a55d04cef85bfc2d083b6b0ea53f389c9f34993237a.webm",
             light: "https://cdn.discordapp.com/assets/content/c5e4aed8b111912db02d0aa12a73d162720f27aaf432000378344e94cde1ec65.webm",
         },
@@ -755,7 +755,7 @@ function nl() {
     let e = (0, c.bG)([t1.Ay], () => t1.Ay.useReducedMotion),
         t = (0, t2.A)((e) => e.shouldRenderTenureLevelUp),
         n = (function () {
-            let e = t4(),
+            let e = t9(),
                 t = (0, t3.M)((0, t5.Ay)());
             if (null == e) return null;
             let n = ne[e],
@@ -765,9 +765,9 @@ function nl() {
                     currentBadgeTextGradient: t ? n?.dark : n?.light,
                     levelUpVideoSrc: t ? i?.dark : i?.light,
                 },
-                r = t9.sp.indexOf(e);
+                r = t4.sp.indexOf(e);
             if (r > 0) {
-                let e = t9.sp[r - 1],
+                let e = t4.sp[r - 1],
                     n = ne[e];
                 ((l.prevBadge = (0, t6.e0)(e)), (l.prevBadgeTextGradient = t ? n?.dark : n?.light));
             }
@@ -1057,8 +1057,8 @@ var nK = n(628284),
     n6 = n(385113),
     n8 = n(352003),
     n7 = n(429913),
-    n9 = n(334074),
-    n4 = n(633075),
+    n4 = n(334074),
+    n9 = n(633075),
     ie = n(667049),
     it = n(46653),
     ii = n(90165),
@@ -1077,7 +1077,7 @@ function is(e) {
                 }, []));
             let t = (0, c.bG)([it.default], () => it.default.getId()),
                 n = (0, ie.A)(t),
-                i = l.useMemo(() => n.filter((e) => e instanceof n4.R), [n]),
+                i = l.useMemo(() => n.filter((e) => e instanceof n9.R), [n]),
                 r = (0, n7.A)(e),
                 a = l.useMemo(() => r.filter(il.Vq), [r]),
                 s = (0, c.cf)([ii.A], () => {
@@ -1096,10 +1096,10 @@ function is(e) {
                         return null != n && e - n < 7776e6;
                     });
                 }, [a, i, s]),
-                { eligibleToShow: u, markAsDismissed: m } = (0, n9.hj)({
+                { eligibleToShow: u, markAsDismissed: m } = (0, n4.hj)({
                     applications: o,
                     dismissibleContent: d.M.APP_WIDGET_V2_PROFILE_UPSELL_COACHMARK,
-                    cooldownConfig: n9.SH,
+                    cooldownConfig: n4.SH,
                 });
             return {
                 eligibleApplications: l.useMemo(() => o.filter((e) => u.includes(e.id)), [o, u]),
@@ -2274,7 +2274,7 @@ function i8(e) {
         { analyticsLocations: a } = (0, k.Ay)(),
         s = (0, l.useRef)(null),
         o = (0, c.bG)([i1.A], () => i1.A.isFocused()),
-        u = (0, i0.L)(t9.PremiumTypes.TIER_2),
+        u = (0, i0.L)(t4.PremiumTypes.TIER_2),
         d = (0, l.useCallback)(() => {
             t(ir.i.TAKE_ACTION);
             let e = ek.default.getCurrentUser();
@@ -2315,8 +2315,8 @@ function i8(e) {
     });
 }
 var i7 = n(45780),
-    i9 = n(696451),
-    i4 = n(71393),
+    i4 = n(696451),
+    i9 = n(71393),
     le = n(685073),
     lt = n(73153);
 let ln = { lastSeenInfos: {} },
@@ -2346,7 +2346,7 @@ let lr = new ll(lt.h, {
 var la = n(514661);
 let ls = new iJ.A("GuildTagAvailableCoachmark");
 function lo(e) {
-    let t = (0, c.bG)([i4.A], () => i4.A.getGuild(e.guildId));
+    let t = (0, c.bG)([i9.A], () => i9.A.getGuild(e.guildId));
     function n(n) {
         (t?.profile?.tag != null &&
             lt.h.dispatch({
@@ -2385,7 +2385,7 @@ function lo(e) {
     });
 }
 function lu(e) {
-    let t = (0, c.bG)([i4.A], () => i4.A.getGuild(e.guildId));
+    let t = (0, c.bG)([i9.A], () => i9.A.getGuild(e.guildId));
     function n(t) {
         e.onDismiss?.(t);
     }
@@ -2422,7 +2422,7 @@ var lc = n(843010),
     lm = n(208223);
 function lf(e) {
     let { groupName: t, targetElementRef: n } = e,
-        l = t4(),
+        l = t9(),
         r = (0, c.bG)([t1.Ay], () => t1.Ay.useReducedMotion),
         a = (0, t2.A)((e) => e.isOpen),
         s = (0, lc.G)(),
@@ -2447,8 +2447,8 @@ function lf(e) {
 }
 function lp(e) {
     let { recentlyLeveledTenureBadge: t, markAsDismissed: n, targetElementRef: r, shouldShow: a } = e,
-        s = t9.sp.indexOf(t),
-        o = (0, lm.I)(t9.sp[s > 0 ? s - 1 : s]).ambient,
+        s = t4.sp.indexOf(t),
+        o = (0, lm.I)(t4.sp[s > 0 ? s - 1 : s]).ambient,
         u = (0, l.useCallback)(() => {
             (n(ir.i.TAKE_ACTION),
                 t2.A.setState({ shouldRenderTenureLevelUp: !0 }),
@@ -2457,7 +2457,7 @@ function lp(e) {
         c = (0, l.useCallback)(() => {
             n(ir.i.USER_DISMISS);
         }, [n]),
-        d = t9.VD[t],
+        d = t4.VD[t],
         m = eY.intl.formatToPlainString(eY.t.ewkaVR, {
             timeMilestone: (0, ld.T)(d.id, d.tenureReqNumMonths)?.toLocaleLowerCase(),
         }),
@@ -2515,10 +2515,10 @@ function lA(e) {
                 { shouldShow: n = !0 } = t,
                 i = (0, i7.G$)(d.V.ADOPT_CLAN_IDENTITY_NOTICE, e ?? ""),
                 l = (0, c.bG)(
-                    [i4.A, ek.default, i9.Ay],
+                    [i9.A, ek.default, i4.Ay],
                     () => {
                         if (null === e) return !1;
-                        let t = i4.A.getGuild(e);
+                        let t = i9.A.getGuild(e);
                         if (void 0 === t || !(0, le.Rg)(t) || null == t.profile || null === t.profile.tag) return !1;
                         let n = ek.default.getCurrentUser();
                         if (
@@ -2526,7 +2526,7 @@ function lA(e) {
                             (n.primaryGuild?.identityGuildId === t.id && n.primaryGuild?.tag === t.profile.tag)
                         )
                             return !1;
-                        let i = i9.Ay.getMember(e, n.id);
+                        let i = i4.Ay.getMember(e, n.id);
                         return null != i && !i.isPending;
                     },
                     [e],
@@ -2539,7 +2539,7 @@ function lA(e) {
                 i = e?.primaryGuild,
                 l = i?.identityGuildId ?? null,
                 r = (0, c.bG)([lr], () => (null === l ? null : lr.getGuildLastSeenInfo(l))),
-                a = (0, c.bG)([i4.A], () => i4.A.getGuild(l)?.profile?.tag),
+                a = (0, c.bG)([i9.A], () => i9.A.getGuild(l)?.profile?.tag),
                 s = null != a && i?.identityGuildId === l && i?.tag === null,
                 o = null != l && r?.tag === a,
                 u = null !== l && s && !o;
@@ -3039,7 +3039,7 @@ function l5(e) {
 var l6 = n(88001),
     l8 = n(707328),
     l7 = n(438705);
-function l9(e) {
+function l4(e) {
     let { targetElementRef: t, shouldShow: n, onDismiss: r } = e,
         a = l.useCallback(() => {
             (r(), (0, ts.openUserSettings)(ta.X.SUBSCRIPTIONS_PANEL));
@@ -3057,13 +3057,13 @@ function l9(e) {
         actions: [{ text: eY.intl.string(l8.default.DD26QR), onClick: a }],
     });
 }
-var l4 = n(873298),
+var l9 = n(873298),
     re = n(840387);
 function rt(e) {
     let { markAsDismissed: t, targetElementRef: n } = e,
         r = (0, re.Z)(),
         a = nj.KP.useSetting(),
-        s = r && a !== l4.KP.FRIENDS_AND_ALL_GUILDS,
+        s = r && a !== l9.KP.FRIENDS_AND_ALL_GUILDS,
         o = l.useCallback(() => {
             (t(ir.i.TAKE_ACTION), (0, ts.openUserSettings)(ta.X.PROFILE_PRIVACY_CATEGORY));
         }, [t]),
@@ -3071,7 +3071,7 @@ function rt(e) {
             t(ir.i.USER_DISMISS);
         }, [t]),
         c = s
-            ? a === l4.KP.FRIENDS_ONLY
+            ? a === l9.KP.FRIENDS_ONLY
                 ? eY.intl.string(eY.t["/hogEy"])
                 : eY.intl.string(eY.t["6hEfm1"])
             : eY.intl.string(eY.t.bnNxW1);
@@ -3123,7 +3123,7 @@ function ri(e) {
         }, [a]),
         g = ef.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, rn.A)("1796249973031", !0);
+        let e = (0, rn.A)("1796250080774", !0);
         t =
             null != e
                 ? eY.intl.formatToPlainString(eY.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
@@ -3146,7 +3146,7 @@ function ri(e) {
                     ...v.events,
                     plated: null != c,
                 }),
-                (0, i.jsx)(l9, { targetElementRef: m, shouldShow: f, onDismiss: () => p(!1) }),
+                (0, i.jsx)(l4, { targetElementRef: m, shouldShow: f, onDismiss: () => p(!1) }),
                 (0, i.jsx)(lK, { targetElementRef: m }),
                 (0, i.jsx)(iZ.Ay, {
                     contentTypes: o,
