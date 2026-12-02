@@ -78,7 +78,7 @@ class f extends a.Ay.DeviceSettingsStore {
     }
     get emojiPickerSortOrder() {
         let e = A.emojiPickerSortOrder;
-        return null != e && Object.values(u.N).includes(e) ? e : u.N.DEFAULT;
+        return null != e && Object.values(u.h).includes(e) ? e : u.h.DEFAULT;
     }
     get messageRequestSidebarWidth() {
         return A.messageRequestSidebarWidth ?? 650;
