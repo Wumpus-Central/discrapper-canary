@@ -1,6 +1,7 @@
 n(435558);
-var i = n(926675),
-    l = n(761915),
+var i = n(926675);
+n(270544);
+var l = n(761915),
     s = n(501592),
     r = n(454908),
     u = n(287809),
@@ -40,11 +41,18 @@ function I(e) {
     }
 }
 function T() {
+    let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : m();
+    return e.length >= 10;
+}
+function y(e) {
+    return null == h(e) && T();
+}
+function A() {
     return m().find((e) => e instanceof d.kM) ?? null;
 }
-function y(e, t) {
+function G(e, t) {
     if (t.length > 20) return;
-    let n = T();
+    let n = A();
     if (null == n) return;
     let i = new d.kM({
         id: n.id,
@@ -52,7 +60,7 @@ function y(e, t) {
     });
     o.A.setPendingWidgets(I(i));
 }
-function A(e, t, n) {
+function S(e, t, n) {
     let i = Object.values(l.X).length;
     if (n.length > i) return;
     let s = h(e);
@@ -68,9 +76,9 @@ n.d(
     t,
     {},
     {
-        $6: y,
+        $6: G,
         $C: function (e) {
-            let t = T(),
+            let t = A(),
                 n = t?.clips ?? [];
             if (n.length >= 4 || n.some((t) => "uploading" === t.status && t.localClipId === e.localClipId)) return !1;
             let i = new d.kM({ id: t?.id, clips: [...n, e] });
@@ -86,12 +94,12 @@ n.d(
                     : f.intl.format(f.t["zR1+0/"], { numGames: i.u[e.type] });
         },
         Fo: function (e, t) {
-            let n = T();
+            let n = A();
             if (null == n) return;
             let i = n.clips.find((t) => t.id === e);
             i?.tags != null &&
                 0 !== i.tags.length &&
-                y(
+                G(
                     e,
                     i.tags.filter((e) => e !== t),
                 );
@@ -100,7 +108,7 @@ n.d(
             return _.Ok[e.type](e);
         },
         N5: function (e, t) {
-            let n = T();
+            let n = A();
             if (null == n || e === t) return;
             let i = [...n.clips];
             if (e < 0 || e >= i.length || t < 0 || t >= i.length) return;
@@ -109,8 +117,9 @@ n.d(
             let s = new d.kM({ id: n.id, clips: i });
             o.A.setPendingWidgets(I(s));
         },
+        NL: y,
         QN: function (e, t) {
-            let n = T(),
+            let n = A(),
                 i = n?.clips.find((t) => t.id === e);
             if (null == n || null == i || "saved" === i.status) return;
             let l = new d.kM({ id: n.id, clips: n.clips.map((e) => (e === i ? { ...i, thumbnail: t } : e)) });
@@ -140,7 +149,7 @@ n.d(
             o.A.setPendingWidgets(r);
         },
         WX: function (e, t) {
-            let n = T(),
+            let n = A(),
                 i = n?.clips.find((t) => t.id === e);
             if (null == n || i?.status !== "uploading") return !1;
             let l = new d.kM({
@@ -154,9 +163,13 @@ n.d(
         },
         Y5: function (e) {
             let t = m();
-            null == t.find((t) => t.getUniqueKey() === e.getUniqueKey()) && o.A.setPendingWidgets([e, ...t]);
+            return (
+                !(null != t.find((t) => t.getUniqueKey() === e.getUniqueKey()) || T(t)) &&
+                (o.A.setPendingWidgets([e, ...t]), !0)
+            );
         },
         cv: p,
+        eH: T,
         ef: function (e, t) {
             let n = h(e);
             if (null == n) return;
@@ -172,23 +185,23 @@ n.d(
             if (null != s) {
                 let e = s.games?.length ?? 0;
                 if ((!l && e >= u) || (s.games ?? []).some((e) => e.gameId === i.gameId)) return !1;
-            }
+            } else if (y(n)) return !1;
             let d = { gameId: i.gameId, comment: i.comment, tags: i.tags };
             t = null != s ? [d, ...(s.games ?? [])] : [d];
             let a = I(new g.Yy({ ...(s ?? { type: n }), games: t }));
             return (o.A.setPendingWidgets(a), r.I.fetchMany([i.gameId]), !0);
         },
         iu: function (e) {
-            return T()?.clips.some((t) => t.id === e && "uploading" === t.status) ?? !1;
+            return A()?.clips.some((t) => t.id === e && "uploading" === t.status) ?? !1;
         },
         mC: function (e) {
-            let t = T();
+            let t = A();
             if (null == t || !t.clips.some((t) => t.id === e)) return;
             let n = new d.kM({ id: t.id, clips: t.clips.filter((t) => t.id !== e) });
             o.A.setPendingWidgets(I(n));
         },
         mI: function (e, t) {
-            let n = T();
+            let n = A();
             if (null == n) return;
             let i = t.trim(),
                 l = new d.kM({
@@ -211,14 +224,14 @@ n.d(
             let t = m().filter((t) => t.getUniqueKey() !== e.getUniqueKey());
             o.A.setPendingWidgets(t);
         },
-        s1: A,
+        s1: S,
         tg: function (e, t, n) {
             let i = h(e);
             if (null == i) return;
             let l = i.games.find((e) => e.gameId === t);
             if (null == l || null == l.tags || 0 === l.tags.length) return;
             let s = l.tags.filter((e) => e !== n);
-            A(i.type, t, s.length > 0 ? s : []);
+            S(i.type, t, s.length > 0 ? s : []);
         },
         uA: function (e) {
             let t = p(e.type);

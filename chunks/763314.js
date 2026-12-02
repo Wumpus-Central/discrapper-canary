@@ -1,9 +1,10 @@
-a.d(e, { A: () => R });
+a.d(e, { A: () => m });
 var i = a(858899),
     n = a(610056),
     l = a(485845),
-    r = a(179771),
-    s = a(384739),
+    r = a(179771);
+a(270544);
+var s = a(384739),
     c = a(633075),
     o = a(958805),
     d = a(61881),
@@ -12,15 +13,15 @@ var i = a(858899),
     E = a(998218),
     A = a(361504),
     f = a(316601),
-    I = a(258576),
-    _ = a(792996);
-let g = new Set();
-function R(t, e) {
+    g = a(258576),
+    I = a(792996);
+let _ = new Set();
+function m(t, e) {
     var a;
-    let R,
-        m =
+    let m,
+        R =
             ((a = { onTurnedOn: e, showToast: i.P0 }),
-            null == (R = f.A.getProject(t)?.id)
+            null == (m = f.A.getProject(t)?.id)
                 ? null
                 : {
                       clientId: t,
@@ -34,11 +35,12 @@ function R(t, e) {
                           return (
                               null != n &&
                                   (async function (t, e, a, i) {
-                                      if (!g.has(e)) {
-                                          g.add(e);
+                                      if (!_.has(e)) {
+                                          _.add(e);
                                           try {
                                               await (async function (t, e, a, i) {
-                                                  let { onTurnedOn: n, showToast: l } = i;
+                                                  let { onTurnedOn: n, showToast: l } = i,
+                                                      r = !1;
                                                   try {
                                                       (await (async function (t, e) {
                                                           let a,
@@ -52,20 +54,35 @@ function R(t, e) {
                                                               );
                                                           if (!i.ok) throw Error(`widget consent failed (${i.status})`);
                                                       })(t, a),
-                                                          await (async function (t) {
+                                                          (r = await (async function (t) {
                                                               let e = new c.R({ applicationId: t });
-                                                              if (d.A.hasPendingChanges()) (0, u.Y5)(e);
-                                                              else {
+                                                              if (d.A.hasPendingChanges())
+                                                                  return (
+                                                                      !!(d.A.getPendingWidgets() ?? []).some(
+                                                                          (t) => t.getUniqueKey() === e.getUniqueKey(),
+                                                                      ) || (0, u.Y5)(e)
+                                                                  );
+                                                              {
                                                                   let t = (0, u.BF)().filter(
                                                                       (t) => t.getUniqueKey() !== e.getUniqueKey(),
                                                                   );
-                                                                  await o.A.savePendingWidgets([e, ...t]);
+                                                                  return (
+                                                                      !(0, u.eH)(t) &&
+                                                                      (await o.A.savePendingWidgets([e, ...t]), !0)
+                                                                  );
                                                               }
-                                                          })(e));
+                                                          })(e)));
                                                   } catch {
-                                                      l({ text: _.intl.string(I.default.to9Sp4), variant: "critical" });
+                                                      l({ text: I.intl.string(g.default.to9Sp4), variant: "critical" });
                                                       return;
                                                   }
+                                                  if (!r)
+                                                      return void l({
+                                                          text: I.intl.formatToPlainString(I.t.PnKwcR, {
+                                                              maxWidgets: 10,
+                                                          }),
+                                                          variant: "critical",
+                                                      });
                                                   try {
                                                       n?.();
                                                   } catch (t) {
@@ -74,13 +91,13 @@ function R(t, e) {
                                                   await (0, s.i)(e);
                                               })(t, e, a, i);
                                           } finally {
-                                              g.delete(e);
+                                              _.delete(e);
                                           }
                                       }
-                                  })(R, t, n, a),
+                                  })(m, t, n, a),
                               !0
                           );
                       },
                   });
-    null != m && (0, n.openOAuth2Modal)(m);
+    null != R && (0, n.openOAuth2Modal)(R);
 }

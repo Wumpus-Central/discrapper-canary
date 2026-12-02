@@ -1,4 +1,4 @@
-a.d(e, { A: () => J });
+a.d(e, { A: () => K });
 var i = a(477900),
     n = a(582128),
     l = a(503698),
@@ -12,10 +12,10 @@ var i = a(477900),
     E = a(793574),
     A = a(688810),
     f = a(660298),
-    I = a(587895),
-    _ = a(429913),
-    g = a(403362);
-let R = {
+    g = a(587895),
+    I = a(429913),
+    _ = a(403362);
+let m = {
     LEAGUE_OF_LEGENDS: "1402418696126992445",
     VALORANT: "700136079562375258",
     PEAK: "1384276457596911676",
@@ -27,26 +27,26 @@ let R = {
     BATTLEFIELD_6: "1402692356343599254",
     SILKSONG: "1413176957381771337",
 };
-Object.values(R);
-var m = a(229231),
+Object.values(m);
+var R = a(229231),
     L = a(792996);
 let h = {
     [s.x.FAVORITE_GAMES]: {
-        placeholder: () => ({ variant: "details", applicationId: R.LEAGUE_OF_LEGENDS }),
+        placeholder: () => ({ variant: "details", applicationId: m.LEAGUE_OF_LEGENDS }),
         getAriaLabel: () => L.intl.string(L.t.xJtdIm),
     },
     [s.x.CURRENT_GAMES]: {
-        placeholder: () => ({ variant: "details", applicationId: R.VALORANT }),
+        placeholder: () => ({ variant: "details", applicationId: m.VALORANT }),
         getAriaLabel: () => L.intl.string(L.t.Ae8tRi),
     },
     [s.x.PLAYED_GAMES]: {
-        placeholder: () => ({ variant: "grid", applicationIds: [R.PEAK, R.BATTLEFIELD_6, R.REPO, R.BALDURS_GATE_3] }),
+        placeholder: () => ({ variant: "grid", applicationIds: [m.PEAK, m.BATTLEFIELD_6, m.REPO, m.BALDURS_GATE_3] }),
         getAriaLabel: () => L.intl.string(L.t["pBR+4j"]),
     },
     [s.x.WANT_TO_PLAY_GAMES]: {
         placeholder: () => ({
             variant: "grid",
-            applicationIds: [R.MARVEL_RIVALS, R.WORLD_OF_WARCRAFT, R.RUST, R.SILKSONG],
+            applicationIds: [m.MARVEL_RIVALS, m.WORLD_OF_WARCRAFT, m.RUST, m.SILKSONG],
         }),
         getAriaLabel: () => L.intl.string(L.t.NtoBi1),
     },
@@ -54,7 +54,7 @@ let h = {
         placeholder: (t) => ({ variant: "application-widget", applicationId: t.applicationId }),
         getAriaLabel: (t) =>
             L.intl.formatToPlainString(L.t.KfGahB, {
-                applicationName: I.A.getApplication(t.applicationId)?.name ?? "",
+                applicationName: g.A.getApplication(t.applicationId)?.name ?? "",
             }),
     },
     [s.x.CLIPS_GALLERY]: {
@@ -76,19 +76,19 @@ var P = a(384377),
     y = a(492280),
     C = a(886100),
     O = a(598748),
-    D = a(855986),
-    x = a(141628),
-    G = a(531913),
-    j = a(287809),
-    v = a(183555),
+    x = a(855986),
+    v = a(141628),
+    D = a(531913),
+    G = a(287809),
+    j = a(183555),
     b = a(378145);
 function w(t) {
-    let e = (0, D.bG)([j.default], () => j.default.getCurrentUser());
+    let e = (0, x.bG)([G.default], () => G.default.getCurrentUser());
     return null == e ? null : (0, i.jsx)(F, { ...t, userId: e.id });
 }
 function F(t) {
     let { applicationId: e, size: a = "default", userId: n } = t,
-        l = (0, G.A)(n, e),
+        l = (0, D.A)(n, e),
         r = l.surfaceConfigs[O.m.ADD_WIDGET_PREVIEW];
     return null == r
         ? null
@@ -104,11 +104,11 @@ function F(t) {
 }
 function U(t) {
     let { applicationId: e, size: a = "default" } = t,
-        { trackUserProfileAction: l } = (0, v.NJ)(),
-        r = (0, _.h)(e),
+        { trackUserProfileAction: l } = (0, j.NJ)(),
+        r = (0, I.h)(e),
         { hasAlreadyLinked: s, canStartAuthorization: c, startAuthorization: o, fetched: d } = (0, f.RD)(r),
         { analyticsLocations: u } = (0, A.Ay)(E.A.USER_PROFILE_APPLICATION_WIDGET),
-        I = n.useCallback(() => {
+        g = n.useCallback(() => {
             c &&
                 (l({ action: "PRESS_APPLICATION_WIDGET_PLACEHOLDER_CONNECT", applicationId: e }),
                 o({ analyticsLocations: u }));
@@ -118,7 +118,7 @@ function U(t) {
         : (0, i.jsxs)("div", {
               className: b.qr,
               children: [
-                  (0, i.jsx)(x.ExperimentalGameControllerLinkIcon, { size: "xs" }),
+                  (0, i.jsx)(v.ExperimentalGameControllerLinkIcon, { size: "xs" }),
                   (0, i.jsx)(p.E, {
                       variant: "body-sm/medium",
                       color: "text-subtle",
@@ -126,7 +126,7 @@ function U(t) {
                           ? s
                               ? L.intl.format(L.t.wiyuG9, { applicationName: r.name })
                               : c
-                                ? L.intl.format(L.t.RNWFOQ, { onConnect: I })
+                                ? L.intl.format(L.t.RNWFOQ, { onConnect: g })
                                 : L.intl.string(L.t["9TX4UT"])
                           : (0, i.jsx)("div", { className: b.bg }),
                   }),
@@ -156,41 +156,41 @@ function k(t) {
 }
 var V = a(518477),
     B = a(866680);
-let H = { [s.x.APPLICATION]: { icon: (t) => I.A.getApplication(t.applicationId)?.getIconURL(16) } };
-function J(t) {
+let H = { [s.x.APPLICATION]: { icon: (t) => g.A.getApplication(t.applicationId)?.getIconURL(16) } };
+function K(t) {
     let e,
         {
             widget: a,
             onAddWidget: l,
-            listItemProps: I,
-            size: R = "default",
+            listItemProps: g,
+            size: m = "default",
             compact: C = !1,
             loading: O = !1,
-            trackUserProfileEditAction: D,
-            isHighlighted: x = !1,
-            onSelect: G,
+            trackUserProfileEditAction: x,
+            isHighlighted: v = !1,
+            onSelect: D,
         } = t,
-        { icon: j } = H[a.type] ?? {},
-        v = "small" === R,
+        { icon: G } = H[a.type] ?? {},
+        j = "small" === m,
         b = a.type === s.x.APPLICATION,
         F = b ? a.applicationId : void 0,
-        W = (0, _.h)(F),
-        { hasAlreadyLinked: J, canStartAuthorization: M, startAuthorization: K } = (0, f.RD)(W),
-        q = null == G && b && !J && M,
+        W = (0, I.h)(F),
+        { hasAlreadyLinked: K, canStartAuthorization: J, startAuthorization: q } = (0, f.RD)(W),
+        M = null == D && b && !K && J,
         { analyticsLocations: X } = (0, A.Ay)(E.A.USER_PROFILE_APPLICATION_WIDGET),
         Y = n.useCallback(() => {
             if (!O) {
-                if (null != G) return void G();
-                ((0, S.Y5)(a),
-                    D({ action: "WIDGET_ADDED", ...a.getProfileEditAnalyticsOptions() }),
+                if (null != D) return void D();
+                (0, S.Y5)(a) &&
+                    (x({ action: "WIDGET_ADDED", ...a.getProfileEditAnalyticsOptions() }),
                     (0, P.XA)(V.jM.WIDGET_ADDED),
                     l?.(),
-                    q &&
+                    M &&
                         !N.getConfig({ location: "UserProfileWidgetOptionAddButton" }).enabled &&
-                        K({ analyticsLocations: X }));
+                        q({ analyticsLocations: X }));
             }
-        }, [O, G, q, a, D, l, K, X]),
-        z = j?.(a),
+        }, [O, D, M, a, x, l, q, X]),
+        z = G?.(a),
         Q =
             null == z
                 ? null
@@ -198,18 +198,18 @@ function J(t) {
                   ? (0, i.jsx)("img", { src: z, alt: "", width: 16, height: 16, className: B.Kk })
                   : z,
         $ = C && b,
-        Z = q ? c.LinkIcon : o.CirclePlusIcon,
+        Z = M ? c.LinkIcon : o.CirclePlusIcon,
         tt = !b,
-        te = x ? (0, i.jsx)(d.E, { type: "new", variant: "primary" }) : null;
+        te = v ? (0, i.jsx)(d.E, { type: "new", variant: "primary" }) : null;
     return (0, i.jsxs)("div", {
         className: r()(B.LG, C && B.oE),
         children: [
             (0, i.jsxs)(u.D, {
-                className: r()(B.PH, v && B.PG, O && B.Lq),
-                ...I,
+                className: r()(B.PH, j && B.PG, O && B.Lq),
+                ...g,
                 onClick: Y,
                 "aria-label":
-                    q && null != W
+                    M && null != W
                         ? L.intl.formatToPlainString(L.t.ATS0FK, { applicationName: W.name })
                         : h[a.type].getAriaLabel(a),
                 "aria-busy": O,
@@ -230,11 +230,11 @@ function J(t) {
                                     gameIds: t.applicationIds,
                                 });
                             case "application-widget":
-                                return (0, i.jsx)(w, { applicationId: t.applicationId, size: R });
+                                return (0, i.jsx)(w, { applicationId: t.applicationId, size: m });
                             case "clips-gallery":
-                                return (0, i.jsx)(k, { className: B.l4, size: R });
+                                return (0, i.jsx)(k, { className: B.l4, size: m });
                             default:
-                                return (0, g.xb)(t);
+                                return (0, _.xb)(t);
                         }
                     })(),
                     tt && null != te && (0, i.jsx)("div", { className: B.X4, children: te }),
@@ -251,11 +251,11 @@ function J(t) {
                                         color: C ? "text-default" : "text-strong",
                                         children: (function (t) {
                                             let { getTitle: e } = h[t.type];
-                                            return null != e ? e(t) : m.Ok[t.type](t);
+                                            return null != e ? e(t) : R.Ok[t.type](t);
                                         })(a),
                                     }),
                                     $ && Q,
-                                    x && !tt && (0, i.jsx)(d.E, { type: "new", variant: "primary" }),
+                                    v && !tt && (0, i.jsx)(d.E, { type: "new", variant: "primary" }),
                                 ],
                             }),
                         ],
@@ -263,7 +263,7 @@ function J(t) {
                 ],
             }),
             "application-widget" === (e = T(a)).variant
-                ? (0, i.jsx)(U, { applicationId: e.applicationId, size: R })
+                ? (0, i.jsx)(U, { applicationId: e.applicationId, size: m })
                 : null,
         ],
     });

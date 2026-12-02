@@ -1,0 +1,22 @@
+.header_J4L9gE {
+    align-items: center;
+    -moz-column-gap: var(--space-16);
+    column-gap: var(--space-16);
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    row-gap: var(--space-4)
+}
+
+.title_J4L9gE {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-inline-end: auto
+}
+
+.limitHint_J4L9gE {
+    flex-basis: 100%;
+    margin: 0
+}
+
+/*# sourceMappingURL=fddbeb517d874188.css.map*/
