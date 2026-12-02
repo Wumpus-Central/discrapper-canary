@@ -981,7 +981,7 @@ let ng = (0, h.zD)(f.X.APPEARANCE_DISPLAY_COMPACT_AVATARS, {
         buildLayout: () => [no, nu, nc, nA, nE, ng, ns, t9],
     });
 var nf = n(753806),
-    np = n(145331);
+    np = n(369013);
 let nS = (0, h.Qx)(f.X.MESSAGE_SEARCH_DEFAULT_DM_SEARCH_BEHAVIOR, {
         useTitle: () => V.intl.string(V.t.VkoLsy),
         useSearchTerms: () => [V.intl.string(V.t["t4+fbe"])],
