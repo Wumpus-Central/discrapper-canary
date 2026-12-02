@@ -8,8 +8,8 @@ var l = n(477900),
     c = n(534514),
     d = n(821609),
     m = n(975807),
-    h = n(975571),
-    g = n(707296);
+    g = n(975571),
+    h = n(707296);
 let E = {
         "eligible-items": {
             headingVariant: "heading-lg/semibold",
@@ -23,7 +23,7 @@ let E = {
         "sequenced-offer": {
             headingVariant: "heading-lg/medium",
             headingColor: "text-overlay-light",
-            titleClassName: g.ns,
+            titleClassName: h.ns,
             buttonVariant: "overlay-secondary",
             buttonSize: "md",
             align: "end",
@@ -34,12 +34,12 @@ let E = {
         let { helpArticle: t } = e,
             { id: n, label: s } = t,
             a = r.useCallback(() => {
-                (0, m.A)(h.A.getArticleURL(n));
+                (0, m.A)(g.A.getArticleURL(n));
             }, [n]);
         return (0, l.jsx)(i.D, {
             "aria-label": s,
             onClick: a,
-            className: g.oZ,
+            className: h.oZ,
             children: (0, l.jsx)(o.CircleInformationIcon, { size: "sm", color: "currentColor" }),
         });
     };
@@ -58,28 +58,28 @@ n.d(
                 } = e,
                 {
                     headingVariant: m,
-                    headingColor: h,
+                    headingColor: g,
                     titleClassName: p,
                     buttonVariant: x,
-                    buttonSize: v,
-                    align: C,
+                    buttonSize: C,
+                    align: v,
                     fullWidth: A,
                 } = E[n];
             return (0, l.jsxs)(u.B, {
                 direction: "horizontal",
                 justify: "space-between",
-                align: C,
+                align: v,
                 fullWidth: A,
                 className: o,
                 children: [
                     (0, l.jsxs)("div", {
-                        className: a()(g.DD, p),
+                        className: a()(h.DD, p),
                         children: [
-                            (0, l.jsx)(c.D, { variant: m, color: h, children: t }),
+                            (0, l.jsx)(c.D, { variant: m, color: g, children: t }),
                             null != r && (0, l.jsx)(f, { helpArticle: r }),
                         ],
                     }),
-                    null != s && null != i && (0, l.jsx)(d.$, { variant: x, size: v, onClick: i, text: s }),
+                    null != s && null != i && (0, l.jsx)(d.$, { variant: x, size: C, onClick: i, text: s }),
                 ],
             });
         },

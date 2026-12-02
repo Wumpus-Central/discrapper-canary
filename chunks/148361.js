@@ -10,7 +10,7 @@ var s = n(793574),
     d = n(652215),
     m = n(307731),
     E = n(682901),
-    I = n(792996);
+    f = n(792996);
 n.d(
     t,
     {},
@@ -19,7 +19,7 @@ n.d(
             let t,
                 {
                     onClose: n,
-                    onUpsellClicked: f,
+                    onUpsellClicked: I,
                     channel: g,
                     emojiDescriptor: h,
                     pickerIntention: A,
@@ -42,11 +42,11 @@ n.d(
                 y = null != C && !o.Ay.isInternalEmojiForGuildId(C, g?.getGuildId()),
                 x = null != C ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
             return (0, i.jsx)(a.A, {
-                title: I.intl.string(I.t["0+11FF"]),
-                description: I.intl.string(I.t.dURIzS),
+                title: f.intl.string(f.t["0+11FF"]),
+                description: f.intl.string(f.t.dURIzS),
                 analyticsLocationSection: d.JJy.EMOJI_UPSELL_POPOUT,
                 onClose: n,
-                onUpsellClicked: f,
+                onUpsellClicked: I,
                 upsellViewedTrackingData: {
                     type: t,
                     is_external: y,

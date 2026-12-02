@@ -31,8 +31,8 @@ let E = (e) => {
               },
     });
 };
-var I = n(486020),
-    f = n(690521),
+var f = n(486020),
+    I = n(690521),
     g = n(307731),
     h = n(955388);
 let A = o().memoize(
@@ -46,9 +46,9 @@ let A = o().memoize(
         let { emoji: t, size: l, surrogateCodePoint: a, allowAnimatedEmoji: o, "aria-label": d, isLocked: m } = e,
             N = (() => {
                 if (!t.useSpriteSheet) {
-                    let e = null == t.id ? t.url : I.Ay.getEmojiURL({ id: t.id, animated: o && t.animated, size: 48 });
+                    let e = null == t.id ? t.url : f.Ay.getEmojiURL({ id: t.id, animated: o && t.animated, size: 48 });
                     return null != e
-                        ? (0, i.jsx)(E, { className: h.N1, "aria-label": d, src: e, size: l, alt: (0, f.N)(t) ?? "" })
+                        ? (0, i.jsx)(E, { className: h.N1, "aria-label": d, src: e, size: l, alt: (0, I.N)(t) ?? "" })
                         : null;
                 }
                 return (0, i.jsx)("div", {

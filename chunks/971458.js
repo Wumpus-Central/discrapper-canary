@@ -1,4 +1,4 @@
-n.d(t, { A: () => S });
+n.d(t, { A: () => I });
 var l = n(477900),
     r = n(582128),
     s = n(503698),
@@ -9,16 +9,16 @@ var l = n(477900),
     c = n(834730),
     d = n(477782),
     m = n(847374),
-    h = n(265872),
-    g = n(165862),
+    g = n(265872),
+    h = n(165862),
     E = n(955572),
     f = n(775602),
     p = n(421773),
     x = n(361779);
-function v(e) {
+function C(e) {
     return !e.defaultPrevented && 0 === e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 }
-function C(e) {
+function v(e) {
     let { navId: t, option: n, selectedKey: r } = e;
     return "page" === n.type
         ? (0, l.jsx)(A, { option: n, selectedKey: r })
@@ -30,7 +30,7 @@ function A(e) {
         i = n.key === s,
         d = r.useCallback(
             (e) => {
-                v(e) && (e.preventDefault(), n.onClick(e));
+                C(e) && (e.preventDefault(), n.onClick(e));
             },
             [n],
         ),
@@ -60,16 +60,16 @@ function L(e) {
     let { navId: t, option: n, selectedKey: s } = e,
         { route: i } = n,
         o = `${t}-${n.key}`,
-        C = (function e(t, n) {
+        v = (function e(t, n) {
             return t.key === n || ("menu" === t.type && t.options.some((t) => e(t, n)));
         })(n, s),
         A = r.useRef(null),
         L = r.useRef(null),
         b = r.useRef(!1),
-        { isHovered: y, setIsHovered: _, onMouseEnter: I, onMouseLeave: S, cancelTimers: N } = (0, p.A)(100, 100),
+        { isHovered: y, setIsHovered: _, onMouseEnter: S, onMouseLeave: I, cancelTimers: N } = (0, p.A)(100, 100),
         j = r.useCallback(() => {
-            ((b.current = f.Ay.keyboardModeEnabled), I());
-        }, [I]),
+            ((b.current = f.Ay.keyboardModeEnabled), S());
+        }, [S]),
         k = r.useCallback(() => {
             (N(), _(!0), (b.current = f.Ay.keyboardModeEnabled));
         }, [N, _]),
@@ -87,7 +87,7 @@ function L(e) {
         }, [y, k, O]),
         R = r.useCallback(
             (e) => {
-                (O(!1), null != n.route && v(e) && (e.preventDefault(), n.onClick(e)));
+                (O(!1), null != n.route && C(e) && (e.preventDefault(), n.onClick(e)));
             },
             [n, O],
         ),
@@ -106,7 +106,7 @@ function L(e) {
         });
     return (0, l.jsx)("li", {
         className: x.I,
-        children: (0, l.jsx)(h.Y, {
+        children: (0, l.jsx)(g.Y, {
             targetElementRef: A,
             shouldShow: y,
             position: "bottom",
@@ -114,12 +114,12 @@ function L(e) {
             spacing: 4,
             onRequestOpen: k,
             onRequestClose: () => O(!0),
-            animation: h.Y.Animation.NONE,
+            animation: g.Y.Animation.NONE,
             renderPopout: () =>
                 (0, l.jsx)("div", {
-                    onMouseEnter: I,
-                    onMouseLeave: S,
-                    children: (0, l.jsx)(g.W, {
+                    onMouseEnter: S,
+                    onMouseLeave: I,
+                    children: (0, l.jsx)(h.W, {
                         navId: o,
                         "aria-label": n.expandLabel,
                         onClose: () => O(!0),
@@ -153,7 +153,7 @@ function L(e) {
                 null != i
                     ? (0, l.jsxs)("span", {
                           ref: A,
-                          className: a()(x.ie, x.iL, { [x.wH]: C }),
+                          className: a()(x.ie, x.iL, { [x.wH]: v }),
                           children: [
                               (0, l.jsx)(u.D, {
                                   tag: "a",
@@ -161,7 +161,7 @@ function L(e) {
                                   href: i,
                                   onClick: R,
                                   onMouseEnter: j,
-                                  onMouseLeave: S,
+                                  onMouseLeave: I,
                                   "aria-current": n.key === s ? "page" : void 0,
                                   focusProps: { offset: { top: -2, bottom: -2 } },
                                   className: a()(x.LA, x.tH),
@@ -176,7 +176,7 @@ function L(e) {
                                   onClick: T,
                                   onKeyDown: D,
                                   onMouseEnter: j,
-                                  onMouseLeave: S,
+                                  onMouseLeave: I,
                                   focusProps: { offset: { top: -2, bottom: -2 } },
                                   className: a()(x.LA, x.nE),
                                   children: M,
@@ -191,8 +191,8 @@ function L(e) {
                           onClick: T,
                           onKeyDown: D,
                           onMouseEnter: j,
-                          onMouseLeave: S,
-                          className: a()(x.ie, x.LA, { [x.wH]: C }),
+                          onMouseLeave: I,
+                          className: a()(x.ie, x.LA, { [x.wH]: v }),
                           children: [P, M],
                       }),
         }),
@@ -205,7 +205,7 @@ function _(e, t) {
         l = n.indexOf(document.activeElement);
     -1 !== l && n[l + t]?.focus();
 }
-function I(e) {
+function S(e) {
     switch (e.key) {
         case "ArrowRight":
             (e.preventDefault(), _(e.currentTarget, 1));
@@ -223,13 +223,13 @@ function I(e) {
         }
     }
 }
-function S(e) {
+function I(e) {
     let { options: t, selectedKey: n, overflowLabel: s, overflowExpandLabel: o, className: u, ...c } = e,
         d = r.useId(),
         m = `collectibles-shop-navigation-menu-${d}`,
         {
-            containerRef: h,
-            isMeasured: g,
+            containerRef: g,
+            isMeasured: h,
             visibleOptions: E,
             onItemLayout: f,
             overflowItemsRef: p,
@@ -255,7 +255,7 @@ function S(e) {
     return (0, l.jsxs)("nav", {
         "aria-label": c["aria-label"],
         className: a()(x.C$, u),
-        ref: h,
+        ref: g,
         children: [
             (0, l.jsx)(N, {
                 navId: m,
@@ -265,11 +265,11 @@ function S(e) {
                 onItemLayout: f,
                 overflowItemsRef: p,
             }),
-            g &&
+            h &&
                 (0, l.jsx)("ul", {
-                    onKeyDown: I,
+                    onKeyDown: S,
                     className: x.P_,
-                    children: E.map((e) => (0, l.jsx)(C, { navId: m, option: e, selectedKey: n }, e.key)),
+                    children: E.map((e) => (0, l.jsx)(v, { navId: m, option: e, selectedKey: n }, e.key)),
                 }),
         ],
     });
@@ -284,13 +284,13 @@ function N(e) {
             t.map((e, t) =>
                 (0, l.jsx)(
                     i.Ae,
-                    { index: t, onItemLayout: a, children: (0, l.jsx)(C, { navId: u, option: e }) },
+                    { index: t, onItemLayout: a, children: (0, l.jsx)(v, { navId: u, option: e }) },
                     e.key,
                 ),
             ),
             (0, l.jsx)("div", {
                 ref: o,
-                children: (0, l.jsx)(C, {
+                children: (0, l.jsx)(v, {
                     navId: u,
                     option: { type: "menu", key: "more-measure", text: r, expandLabel: s, options: [] },
                 }),

@@ -10,8 +10,8 @@ var i = n(477900),
     d = n(646514),
     m = n(534514),
     E = n(805251),
-    I = n(95362),
-    f = n(311364),
+    f = n(95362),
+    I = n(311364),
     g = n(151271),
     h = n(465794),
     A = n(683973),
@@ -44,9 +44,9 @@ let F = s.memo(function (e) {
             isPinned: u,
             onAddPack: d,
             onRemovePack: E,
-            onSelectEmoji: I,
+            onSelectEmoji: f,
         } = e,
-        f = s.useId(),
+        I = s.useId(),
         g = s.useId(),
         [h, A] = s.useState(l),
         p = U.intl.string(h ? U.t.iTcuma : U.t.dcl9MQ),
@@ -63,12 +63,12 @@ let F = s.memo(function (e) {
             columnCounts: C,
             onSelect: (e, n, i) => {
                 let s = _[e];
-                null != s && t.available && I(s, e, { isFinalSelection: !i.shiftKey, toggleFavorite: i.altKey });
+                null != s && t.available && f(s, e, { isFinalSelection: !i.shiftKey, toggleFavorite: i.altKey });
             },
         }),
         K = y();
     return (0, i.jsxs)("section", {
-        "aria-labelledby": f,
+        "aria-labelledby": I,
         className: G.nM,
         ref: c,
         children: [
@@ -84,7 +84,7 @@ let F = s.memo(function (e) {
                         direction: "horizontal",
                         gap: 4,
                         children: [
-                            (0, i.jsx)(m.D, { className: G.UU, id: f, variant: "body-sm/semibold", children: t.name }),
+                            (0, i.jsx)(m.D, { className: G.UU, id: I, variant: "body-sm/semibold", children: t.name }),
                             (0, i.jsx)(O.E, {
                                 color: "text-subtle",
                                 variant: "body-sm/medium",
@@ -95,7 +95,7 @@ let F = s.memo(function (e) {
                                 children: (0, i.jsx)(o.K, {
                                     autoFocus: l,
                                     "aria-controls": g,
-                                    "aria-describedby": f,
+                                    "aria-describedby": I,
                                     "aria-expanded": h,
                                     "aria-label": p,
                                     icon: h ? b.ChevronSmallDownIcon : v.ChevronSmallRightIcon,
@@ -148,7 +148,7 @@ let F = s.memo(function (e) {
                                         disabled: !t.available,
                                         onClick: (t) => {
                                             (t.stopPropagation(),
-                                                I(e, s, { isFinalSelection: !t.shiftKey, toggleFavorite: t.altKey }));
+                                                f(e, s, { isFinalSelection: !t.shiftKey, toggleFavorite: t.altKey }));
                                         },
                                         onContextMenu: (e) => {
                                             let t = e.currentTarget;
@@ -263,7 +263,7 @@ function V(e) {
                         }),
                         T
                             ? null
-                            : (0, i.jsx)(f.Y, {
+                            : (0, i.jsx)(I.Y, {
                                   newLocations: [_.Vg.emoji_picker.location],
                                   children: (0, i.jsx)(h.A, {
                                       buttonTextOverride: U.intl.string(U.t.hIVbiP),
@@ -274,7 +274,7 @@ function V(e) {
                     ],
                 }),
             }),
-            (0, i.jsx)(I.d_, {
+            (0, i.jsx)(f.d_, {
                 className: K.p_,
                 scrollbarGutter: !1,
                 children: O.map((e, t) =>

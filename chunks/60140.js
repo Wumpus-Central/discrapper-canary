@@ -8,21 +8,21 @@ var l = n(477900),
     c = n(924473),
     d = n(511265),
     m = n(654512),
-    h = n(313276),
-    g = n(206077),
+    g = n(313276),
+    h = n(206077),
     E = n(695960),
     f = n(251256),
     p = n(987421),
     x = n(561769),
-    v = n(484469),
-    C = n(127329),
+    C = n(484469),
+    v = n(127329),
     A = n(579720),
     L = n(504820),
     b = n(758836),
     y = n(792996),
     _ = n(105499);
-let I = { flattenProductVariants: !1 };
-function S(e) {
+let S = { flattenProductVariants: !1 };
+function I(e) {
     return String(e);
 }
 function N(e) {
@@ -34,12 +34,12 @@ function j(e) {
     return t
         ? (0, l.jsx)("div", {
               className: _.hm,
-              children: [void 0, void 0, void 0, void 0].map((e, t) => (0, l.jsx)(v.A, {}, t)),
+              children: [void 0, void 0, void 0, void 0].map((e, t) => (0, l.jsx)(C.A, {}, t)),
           })
         : (0, l.jsx)("div", {
               className: _.hm,
               children: (0, l.jsx)(x.v3.Provider, {
-                  value: I,
+                  value: S,
                   children: n.map((e, t) => (0, l.jsx)(D, { item: e, index: t, prioritizedCurrency: s }, e.skuId)),
               }),
           });
@@ -54,12 +54,12 @@ function k(e) {
             gap: "xl",
             "aria-label": i,
             items: e,
-            getItemKey: S,
-            renderItem: (e) => (0, l.jsx)(v.A, {}, e),
+            getItemKey: I,
+            renderItem: (e) => (0, l.jsx)(C.A, {}, e),
         });
     }
     return (0, l.jsx)(x.v3.Provider, {
-        value: I,
+        value: S,
         children: (0, l.jsx)(a.A, {
             gap: "xl",
             "aria-label": i,
@@ -77,7 +77,7 @@ function O(e) {
 }
 function T(e, t) {
     let { tileProps: n } = e;
-    return (0, l.jsx)(C.A, { ...n, surface: L.L.HOME, aspectRatio: "auto", tag: "div", listItemProps: t });
+    return (0, l.jsx)(v.A, { ...n, surface: L.L.HOME, aspectRatio: "auto", tag: "div", listItemProps: t });
 }
 function R(e) {
     let { collectionId: t, sequencedOffers: n, products: s, onViewAll: o } = e,
@@ -87,8 +87,8 @@ function R(e) {
             let { tileProps: t } = e;
             return t.day === u;
         }),
-        { helpCenterArticleId: h } = n,
-        g = r.useMemo(() => (null != h ? { id: h, label: y.intl.string(y.t.vaqebJ) } : null), [h]);
+        { helpCenterArticleId: g } = n,
+        h = r.useMemo(() => (null != g ? { id: g, label: y.intl.string(y.t.vaqebJ) } : null), [g]);
     return (0, l.jsx)(i.R9, {
         newValue: { pageSection: "top 4", categoryPosition: 0 },
         children: (0, l.jsxs)("div", {
@@ -97,13 +97,13 @@ function R(e) {
                 (0, l.jsx)(f.A, {
                     variant: "sequenced-offer",
                     title: y.intl.string(y.t.a05zGh),
-                    helpArticle: g,
+                    helpArticle: h,
                     buttonText: y.intl.string(y.t["kJSKt+"]),
                     onButtonClick: o,
                     className: _.NF,
                 }),
                 (0, l.jsx)(x.v3.Provider, {
-                    value: I,
+                    value: S,
                     children: (0, l.jsx)(a.A, {
                         gap: "xl",
                         "aria-label": y.intl.string(y.t.HP8LNG),
@@ -136,42 +136,42 @@ n.d(
                 n,
                 a,
                 { heroBlockRecord: i, layout: m, tab: f, isBlockLoading: p = !1, onViewAll: x } = e,
-                { products: v } =
-                    ((t = (0, h.A)()),
+                { products: C } =
+                    ((t = (0, g.A)()),
                     (n = (0, d.p)()),
                     (a = r.useMemo(() => (p ? [] : n(t(i.rankedSkuIds))), [p, t, i.rankedSkuIds, n])),
-                    { products: (0, g.X)(a) }),
-                C = i.categorySkuId,
-                A = (0, E.A)(C),
+                    { products: (0, h.X)(a) }),
+                v = i.categorySkuId,
+                A = (0, E.A)(v),
                 L = (0, c.A)(),
-                y = (0, s.bG)([o.A], () => (null != C ? o.A.getCategory(C)?.products : void 0)),
+                y = (0, s.bG)([o.A], () => (null != v ? o.A.getCategory(v)?.products : void 0)),
                 _ = r.useMemo(
                     () =>
                         !p &&
                         0 !== i.rankedSkuIds.length &&
-                        !(v.length > 0) &&
+                        !(C.length > 0) &&
                         i.rankedSkuIds.every((e) => o.A.getProduct(e)?.variantGroupStoreListingId != null),
-                    [p, i.rankedSkuIds, v.length],
+                    [p, i.rankedSkuIds, C.length],
                 ),
-                I = p || _,
-                S = r.useMemo(() => v.filter((e) => null != o.A.getCategoryForProduct(e.skuId)), [v]),
+                S = p || _,
+                I = r.useMemo(() => C.filter((e) => null != o.A.getCategoryForProduct(e.skuId)), [C]),
                 N =
                     "hscroll" === m &&
                     f === b.G2.HOME &&
-                    !I &&
-                    null != C &&
+                    !S &&
+                    null != v &&
                     null != A &&
                     A.promotions.length > 0 &&
                     null != y,
                 O = (0, u.t)("shop_home_carousel", { autoTrackExposure: N }).enabled,
-                T = "hscroll" === m && f === b.G2.HOME && null != C && O && !L;
+                T = "hscroll" === m && f === b.G2.HOME && null != v && O && !L;
             switch (m) {
                 case "feed":
-                    return (0, l.jsx)(j, { isLoading: I, products: S, tab: f });
+                    return (0, l.jsx)(j, { isLoading: S, products: I, tab: f });
                 case "hscroll":
                     if (N && O)
-                        return (0, l.jsx)(R, { collectionId: C, sequencedOffers: A, products: y, onViewAll: x });
-                    return (0, l.jsx)(k, { isLoading: I || T, products: S, tab: f });
+                        return (0, l.jsx)(R, { collectionId: v, sequencedOffers: A, products: y, onViewAll: x });
+                    return (0, l.jsx)(k, { isLoading: S || T, products: I, tab: f });
             }
         },
     },

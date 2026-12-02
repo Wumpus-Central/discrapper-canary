@@ -1,4 +1,4 @@
-e.exports = {
+_.exports = {
     Nr: "card_fGm_vh",
     Kg: "rewardPanel_fGm_vh",
     b7: "rewardBadge_fGm_vh",

@@ -1,9 +1,9 @@
 var l = n(882035),
     i = n(121894),
-    s = n(52133);
+    r = n(52133);
 n(661191);
-let r = {},
-    o = (0, l.h)((e) => ({
+let s = {},
+    a = (0, l.h)((e) => ({
         pollsByChannelId: {},
         pollsByMessageId: {},
         updatePollState(t, n, l) {
@@ -23,13 +23,13 @@ n.d(
     {},
     {
         A2: function (e, t, n) {
-            o.getState().updatePollState(e, t, n);
+            a.getState().updatePollState(e, t, n);
         },
         d$: function (e) {
-            return o((t) => t.pollsByChannelId[e] ?? r, s.A);
+            return a((t) => t.pollsByChannelId[e] ?? s, r.A);
         },
         xt: function (e, t) {
-            return o.getState().pollsByChannelId[e]?.[t];
+            return a.getState().pollsByChannelId[e]?.[t];
         },
     },
 );

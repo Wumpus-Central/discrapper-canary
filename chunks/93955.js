@@ -9,28 +9,28 @@ var l = n(477900),
     c = n(406810),
     d = n(534514),
     m = n(866665),
-    h = n(408278),
-    g = n(885574),
+    g = n(408278),
+    h = n(885574),
     E = n(975807),
     f = n(688810),
     p = n(812095),
     x = n(288106),
-    v = n(604913),
-    C = n(65238),
+    C = n(604913),
+    v = n(65238),
     A = n(773669),
     L = n(975571),
     b = n(304210),
     y = n(324157),
     _ = n(258369),
-    I = n(727142);
-let S = function (e) {
+    S = n(727142);
+let I = function (e) {
     let { text: t, icon: n, indicatorColor: r } = e;
     return (0, l.jsxs)("span", {
-        className: I.I,
+        className: S.I,
         children: [
             null != r &&
                 (0, l.jsx)("svg", {
-                    className: I.q,
+                    className: S.q,
                     viewBox: "0 0 8 8",
                     "aria-hidden": !0,
                     children: (0, l.jsx)("circle", { cx: "4", cy: "4", r: "3.5", fill: r }),
@@ -114,9 +114,9 @@ var H = n(436733),
     G = n(61750),
     F = n(602051),
     $ = n(119739);
-let V = { [v.RB.LIGHT]: "theme-light", [v.RB.DARK]: "theme-dark" },
-    K = { [v.RB.LIGHT]: "overlay-secondary", [v.RB.DARK]: "overlay-primary" },
-    W = v.RB.DARK;
+let V = { [C.RB.LIGHT]: "theme-light", [C.RB.DARK]: "theme-dark" },
+    K = { [C.RB.LIGHT]: "overlay-secondary", [C.RB.DARK]: "overlay-primary" },
+    W = C.RB.DARK;
 function Y(e, t, n) {
     let l = r.useCallback((n) => (0, _.h)(n, e, t), [e, t]);
     return {
@@ -139,19 +139,19 @@ function z(e) {
             title: i,
             progressText: d,
             timeLeftText: m,
-            contentThemeClassName: h,
-            rewardProduct: g,
+            contentThemeClassName: g,
+            rewardProduct: h,
             claimRewardButtonVariant: E,
             isClaiming: f,
             onClaim: x,
         } = e,
-        v = null != s ? d : i,
-        { handleInlineHelpTextClick: C, handleClaim: A, handleUseNowClick: L } = Y(t, n, x);
+        C = null != s ? d : i,
+        { handleInlineHelpTextClick: v, handleClaim: A, handleUseNowClick: L } = Y(t, n, x);
     return (0, l.jsxs)(o.B, {
         direction: "horizontal",
         gap: 16,
         align: "center",
-        className: h,
+        className: g,
         children: [
             (0, l.jsx)(T, { assetPath: r, progress: s, progressText: d, progressColor: a }),
             (0, l.jsxs)(o.B, {
@@ -159,14 +159,14 @@ function z(e) {
                 gap: 8,
                 align: "start",
                 className: $._,
-                onClick: C,
+                onClick: v,
                 children: [
-                    null != v &&
-                        (0, l.jsx)(u.E, { variant: "body-md/semibold", color: "text-strong", children: (0, p.U)(v) }),
-                    null != m && (0, l.jsx)(S, { icon: c.ClockIcon, text: m }),
+                    null != C &&
+                        (0, l.jsx)(u.E, { variant: "body-md/semibold", color: "text-strong", children: (0, p.U)(C) }),
+                    null != m && (0, l.jsx)(I, { icon: c.ClockIcon, text: m }),
                     (0, l.jsx)(w, {
                         promotionRewardStatus: t.rewardStatus,
-                        rewardProduct: g,
+                        rewardProduct: h,
                         claimRewardButtonVariant: E,
                         useNowButtonVariant: E,
                         isClaiming: f,
@@ -185,12 +185,12 @@ function q(e) {
             assetPath: s,
             progress: i,
             progressColor: f,
-            backgroundUrl: v,
-            title: C,
+            backgroundUrl: C,
+            title: v,
             description: A,
             progressText: b,
             timeLeftText: y,
-            contentThemeClassName: I,
+            contentThemeClassName: S,
             rewardProduct: j,
             claimRewardButtonVariant: k,
             helpCenterId: O,
@@ -208,8 +208,8 @@ function q(e) {
         padding: { top: 16, bottom: 16, left: 24, right: 24 },
         align: "center",
         justify: "space-between",
-        className: a()($.N, I),
-        style: { backgroundImage: `url(${v})` },
+        className: a()($.N, S),
+        style: { backgroundImage: `url(${C})` },
         children: [
             (0, l.jsx)(T, { assetPath: s, progress: i, progressText: b, progressColor: f }),
             (0, l.jsxs)(o.B, {
@@ -227,7 +227,7 @@ function q(e) {
                             (0, l.jsx)(d.D, {
                                 variant: "heading-lg/semibold",
                                 color: "text-strong",
-                                children: (0, p.U)(C),
+                                children: (0, p.U)(v),
                             }),
                             null != A &&
                                 (0, l.jsx)(u.E, {
@@ -243,8 +243,8 @@ function q(e) {
                         align: "center",
                         wrap: !0,
                         children: [
-                            null != b && (0, l.jsx)(S, { text: b, indicatorColor: f ?? N.W }),
-                            null != y && (0, l.jsx)(S, { icon: c.ClockIcon, text: y }),
+                            null != b && (0, l.jsx)(I, { text: b, indicatorColor: f ?? N.W }),
+                            null != y && (0, l.jsx)(I, { icon: c.ClockIcon, text: y }),
                         ],
                     }),
                 ],
@@ -268,9 +268,9 @@ function q(e) {
                         (0, l.jsx)(m.m, {
                             text: P.intl.string(P.t.FdGl5A),
                             ariaHidden: !0,
-                            children: (0, l.jsx)(h.K, {
+                            children: (0, l.jsx)(g.K, {
                                 "aria-label": P.intl.string(P.t.FdGl5A),
-                                icon: g.CircleInformationIcon,
+                                icon: h.CircleInformationIcon,
                                 variant: "overlay-secondary",
                                 size: "md",
                                 onClick: G,
@@ -288,9 +288,9 @@ function X(e) {
         (0, _.l)(s, n, F.Z.PROMO_VIEWED);
     }, [s.id, n]);
     let { shared: m } = a,
-        { assets: h, style: g } = m.progressIndicator,
+        { assets: g, style: h } = m.progressIndicator,
         E = m.helpCenter?.id,
-        f = g?.contentTheme ?? W,
+        f = h?.contentTheme ?? W,
         p = (function (e, t) {
             let { hiddenUrl: n, revealedUrl: l } = t;
             switch (e.rewardStatus) {
@@ -303,41 +303,41 @@ function X(e) {
                 default:
                     return null;
             }
-        })(s, h.rewardPreview),
-        v = (0, U.A)(p?.timeLeftDate);
+        })(s, g.rewardPreview),
+        C = (0, U.A)(p?.timeLeftDate);
     if (null == p) return null;
-    let { progress: C } = s;
+    let { progress: v } = s;
     if (
-        (null == C &&
+        (null == v &&
             (s.rewardStatus === x.GM.EARNED || s.rewardStatus === x.GM.CONSUMED) &&
-            (C = { current: 4, target: 4, label: "collected" }),
-        p.showProgressRing && null == C)
+            (v = { current: 4, target: 4, label: "collected" }),
+        p.showProgressRing && null == v)
     )
         return null;
-    let L = p.showProgressRing && null != C,
+    let L = p.showProgressRing && null != v,
         {
             title: b,
-            description: I,
-            progressText: S,
+            description: S,
+            progressText: I,
             timeLeftText: N,
         } = (0, y.MZ)({
             promotion: s,
-            promotionProgress: C,
+            promotionProgress: v,
             progressIndicator: m.progressIndicator,
             helpCenterId: E,
-            daysRemaining: v,
+            daysRemaining: C,
             locale: d,
         }),
         j = {
             promotion: s,
             surface: n,
             assetPath: p.assetPath,
-            progress: L ? C : null,
-            progressColor: g?.progressColor,
-            backgroundUrl: h.backgroundUrl,
+            progress: L ? v : null,
+            progressColor: h?.progressColor,
+            backgroundUrl: g.backgroundUrl,
             title: b,
-            description: I,
-            progressText: S,
+            description: S,
+            progressText: I,
             timeLeftText: N,
             contentThemeClassName: V[f],
             rewardProduct: o,
@@ -359,7 +359,7 @@ let Q = function (e) {
             [i],
         ),
         { onClaim: u, isClaiming: c, rewardProduct: d } = (0, H.G)(a, o),
-        m = (0, C.XF)(a);
+        m = (0, v.XF)(a);
     return null == a || null == m || null == s || m.collectionId !== s
         ? null
         : (0, l.jsx)(X, {

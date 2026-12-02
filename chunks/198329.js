@@ -9,8 +9,8 @@ var u = (((r = {}).UP = "UP"), (r.LEFT = "LEFT"), r);
 let c = { [s.G.SMALL_SQUARE]: "UP", [s.G.WIDE]: "UP", [s.G.TALL]: "UP", [s.G.LARGE_SQUARE]: "LEFT" },
     d = "none",
     m = { matrix: 6, matrix3d: 16 },
-    h = /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i,
-    g = {
+    g = /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i,
+    h = {
         [s.G.SMALL_SQUARE]: { columns: 1, rows: 1 },
         [s.G.TALL]: { columns: 1, rows: 2 },
         [s.G.WIDE]: { columns: 2, rows: 1 },
@@ -64,13 +64,13 @@ n.d(
             let t = /^(matrix|matrix3d)\((.*)\)$/.exec(e.trim());
             if (null == t) return d;
             let n = t[2].split(",").map((e) => e.trim());
-            if (n.length !== m[t[1]] || !n.every((e) => h.test(e))) return d;
+            if (n.length !== m[t[1]] || !n.every((e) => g.test(e))) return d;
             let l = n.map(Number);
             return l.every(Number.isFinite) ? `${t[1]}(${l.join(", ")})` : d;
         },
         Vv: function (e, t) {
             let n = e.map((e) => {
-                let n = g[e] ?? g[s.G.SMALL_SQUARE];
+                let n = h[e] ?? h[s.G.SMALL_SQUARE];
                 return { columns: Math.min(n.columns, t), rows: n.rows };
             });
             if (0 === n.length) return [];

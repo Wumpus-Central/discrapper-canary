@@ -8,8 +8,8 @@ var l = n(477900),
     c = n(421108),
     d = n(873297),
     m = n(682901),
-    h = n(792996),
-    g = n(804280);
+    g = n(792996),
+    h = n(804280);
 n.d(
     t,
     {},
@@ -22,16 +22,16 @@ n.d(
                     gradientColors: f,
                     gradientAngle: p,
                     skuIds: x,
-                    resolvedSkuIds: v,
-                    isLoading: C,
+                    resolvedSkuIds: C,
+                    isLoading: v,
                     tab: A,
                     endTime: L,
                     ctaType: b = "storefront",
                     logoUrl: y,
                     termsUrl: _,
-                    backgroundImageUrl: I,
+                    backgroundImageUrl: S,
                 } = e,
-                S = (0, c.ur)(L) ?? void 0,
+                I = (0, c.ur)(L) ?? void 0,
                 N = (0, o.W8)(),
                 j = (0, s.bG)([a.A], () => a.A.getApplication(t)?.name, [t]),
                 k = r.useMemo(() => {
@@ -41,8 +41,8 @@ n.d(
                                   kind: "button",
                                   text:
                                       null != j
-                                          ? h.intl.formatToPlainString(g.default["8OFeFD"], { applicationName: j })
-                                          : h.intl.string(h.t.apFNLU),
+                                          ? g.intl.formatToPlainString(h.default["8OFeFD"], { applicationName: j })
+                                          : g.intl.string(g.t.apFNLU),
                                   onClick: () => (0, u.default)({ applicationId: t }),
                                   onMouseDown: () => (0, u.G)({ applicationId: t }),
                               }
@@ -52,23 +52,23 @@ n.d(
                                       size: "sm",
                                       applicationId: t,
                                       subscriptionTier: m.pe.TIER_2,
-                                      buttonTextOverride: h.intl.string(h.t.pj0XBN),
+                                      buttonTextOverride: g.intl.string(g.t.pj0XBN),
                                   }),
                               };
                 }, [b, t, j, N]);
             return (0, l.jsx)(d.A, {
                 skuIds: x,
-                resolvedSkuIds: v,
-                isLoading: C,
+                resolvedSkuIds: C,
+                isLoading: v,
                 tab: A,
                 applicationId: t,
                 headerText: n,
                 subheaderText: E,
                 logoUrl: y,
                 cta: k,
-                timeLeftText: S,
+                timeLeftText: I,
                 termsUrl: _,
-                backgroundImageUrl: I,
+                backgroundImageUrl: S,
                 analyticsSection: "slayer-storefront-promotional-banner",
                 analyticsTileType: "SOCIAL_LAYER_STOREFRONT_PROMOTIONAL_BANNER",
                 analyticsImpressionType: "social_layer_storefront_promotional_banner",

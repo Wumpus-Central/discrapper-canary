@@ -10,8 +10,8 @@ var i,
     d = n(121681),
     m = n(770335),
     E = n(7584),
-    I = n(850992),
-    f = n(151271),
+    f = n(850992),
+    I = n(151271),
     g = n(526292),
     h = n(808728),
     A = n(71393),
@@ -75,11 +75,11 @@ n.d(
         bm: T,
         cr: function (e) {
             let { emojiListRef: t } = e,
-                n = (0, f.RQ)((e) => e.searchQuery),
+                n = (0, I.RQ)((e) => e.searchQuery),
                 i = l.useCallback((e) => t.current?.scrollToSectionTop(e), [t]);
             return l.useCallback(
                 (e) => {
-                    "" !== n ? ((0, f.Ri)(""), I.Om.setActiveCategoryIndex(e)) : i(e);
+                    "" !== n ? ((0, I.Ri)(""), f.Om.setActiveCategoryIndex(e)) : i(e);
                 },
                 [i, n],
             );
@@ -93,8 +93,8 @@ n.d(
                     emojiSearchResults: r,
                     gridWidth: u,
                     emojiPaddingHorizontal: m,
-                    emojiSpriteSize: I,
-                    pinnedPacks: f,
+                    emojiSpriteSize: f,
+                    pinnedPacks: I,
                     showOnlyUnicode: T,
                     sortSectionEmojis: L,
                 } = e,
@@ -122,17 +122,17 @@ n.d(
                     d = 0,
                     g = 0;
                 if (null != k && null != u) {
-                    let C = Math.floor(u / (I + 2 * m)),
+                    let C = Math.floor(u / (f + 2 * m)),
                         x = 3 * C;
                     function p(r, o) {
                         let u = L?.(r, o) ?? r,
                             m = new Map(),
                             E = i.has(o.sectionId),
-                            [f, h] = a().partition(u, (e) => {
+                            [I, h] = a().partition(u, (e) => {
                                 let n = _.Ay.isEmojiDisabled({ emoji: e, channel: t, intention: s });
                                 return (m.set(e, n), !n);
                             }),
-                            A = f.concat(h),
+                            A = I.concat(h),
                             p = o.guild,
                             N = A.length > x && null != p && o.isNitroLocked,
                             y = N && !H.has(p.id);
@@ -145,7 +145,7 @@ n.d(
                                 i = A.slice(t, n).map((e, t) => ({
                                     type: 0,
                                     emoji: e,
-                                    size: I,
+                                    size: f,
                                     isDisabled: m.get(e),
                                     rowIndex: g,
                                     columnIndex: t,
@@ -163,7 +163,7 @@ n.d(
                                         type: 1,
                                         guildId: p.id,
                                         name: v.intl.string(v.t.NZI2Zk),
-                                        size: I,
+                                        size: f,
                                         rowIndex: e,
                                         columnIndex: t.length,
                                         visibleRowIndex: d,
@@ -197,7 +197,7 @@ n.d(
                         let e = M.includes(S.R2.CUSTOM) ? S.R2.CUSTOM : E.Ay.getCategories()[0];
                         for (let n of M) {
                             if (n === e)
-                                for (let e of f) {
+                                for (let e of I) {
                                     let t = a().compact(
                                         e.emojis.map((e) => {
                                             let { id: t } = e;
@@ -296,7 +296,7 @@ n.d(
                     }
                 }
                 return { columnCounts: c, emojiGrid: l, rowCountBySection: e, sectionDescriptors: n };
-            }, [k, u, I, m, r, i, Z, H, t, s, J, K, W, z, M, D, V, f, F, G, U, X, L]);
+            }, [k, u, f, m, r, i, Z, H, t, s, J, K, W, z, M, D, V, I, F, G, U, X, L]);
         },
     },
 );

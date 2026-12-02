@@ -16,10 +16,10 @@ n.d(
     {
         A: function (e) {
             let { targetElementRef: t, shouldShow: n, onDismiss: u } = e,
-                I = m.intl.string(m.t.eikz43),
-                f = (0, a.V)(),
+                f = m.intl.string(m.t.eikz43),
+                I = (0, a.V)(),
                 g = (0, r.O)(),
-                h = f?.subscriptionTrial,
+                h = I?.subscriptionTrial,
                 A = null != h || null != g,
                 p = h?.skuId ?? d.pe.TIER_2,
                 N = A
@@ -44,7 +44,7 @@ n.d(
                         disableMediaViewer: !0,
                         badge: A ? { type: "free_trial", variant: "expressive" } : void 0,
                         title: m.intl.string(m.t.N4SCJ0),
-                        body: I,
+                        body: f,
                         action: { text: N, variant: "expressive", icon: l.NitroWheelIcon, onClick: r },
                     });
                 },

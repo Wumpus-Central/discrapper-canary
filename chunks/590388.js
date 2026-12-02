@@ -8,27 +8,27 @@ if (221552 == n.j) var u = n(625903);
 if (221552 == n.j) var d = n(939249);
 if (221552 == n.j) var c = n(365199);
 var _ = n(442433),
-    E = n(793574),
-    f = n(363487),
-    A = n(889558),
-    S = n(981381),
-    I = n(144977),
-    g = n(628049),
-    C = n(53776),
-    h = n(792996),
-    p = n(784420);
-let R = { steps: { [g.HS.SERVER_SETTINGS]: { onBack: { type: "close" }, onNext: { type: "save" } } } };
+    f = n(793574),
+    S = n(363487),
+    g = n(889558),
+    h = n(981381),
+    A = n(144977),
+    C = n(628049),
+    I = n(53776),
+    p = n(792996),
+    E = n(784420);
+let m = { steps: { [C.HS.SERVER_SETTINGS]: { onBack: { type: "close" }, onNext: { type: "save" } } } };
 n.d(
     t,
     {},
     {
         A: function (e) {
             let { guildId: t, instance: n } = e,
-                g = i.useRef(null),
-                m = (0, S.A)(n.providerType, n.gameServerPanelUrl);
-            return (0, f.A)(t)
+                C = i.useRef(null),
+                v = (0, h.A)(n.providerType, n.gameServerPanelUrl);
+            return (0, S.A)(t)
                 ? (0, l.jsx)(r.Y, {
-                      targetElementRef: g,
+                      targetElementRef: C,
                       align: "top",
                       position: "right",
                       animationPosition: "bottom",
@@ -41,31 +41,31 @@ n.d(
                               onClose: () => {
                                   ((0, _.Z_)(), i());
                               },
-                              "aria-label": h.intl.string(C.default["yb+ork"]),
+                              "aria-label": p.intl.string(I.default["yb+ork"]),
                               onSelect: void 0,
                               children: (0, l.jsxs)(a.rX, {
                                   children: [
-                                      null != m &&
+                                      null != v &&
                                           (0, l.jsx)(a.Dr, {
                                               id: "get-support",
                                               icon: o.ChatIcon,
                                               leadingAccessory: { type: "icon", icon: o.ChatIcon },
-                                              label: h.intl.string(C.default.bBkeMs),
+                                              label: p.intl.string(I.default.bBkeMs),
                                               action: () => {
-                                                  (0, A.h)({ href: m });
+                                                  (0, g.h)({ href: v });
                                               },
                                           }),
                                       (0, l.jsx)(a.Dr, {
                                           id: "settings",
                                           icon: u.SettingsIcon,
                                           leadingAccessory: { type: "icon", icon: u.SettingsIcon },
-                                          label: h.intl.string(C.default["feUiM/"]),
+                                          label: p.intl.string(I.default["feUiM/"]),
                                           action: () => {
-                                              (0, I.A)({
+                                              (0, A.A)({
                                                   guildId: t,
-                                                  stepConfig: R,
+                                                  stepConfig: m,
                                                   initialGameServerInstance: n,
-                                                  analyticsLocation: E.A.GAME_SERVER_PAGE,
+                                                  analyticsLocation: f.A.GAME_SERVER_PAGE,
                                               });
                                           },
                                       }),
@@ -75,10 +75,10 @@ n.d(
                       },
                       children: (e) =>
                           (0, l.jsx)(d.D, {
-                              "aria-label": h.intl.string(h.t["UKOtz+"]),
-                              className: p.v,
+                              "aria-label": p.intl.string(p.t["UKOtz+"]),
+                              className: E.v,
                               ...e,
-                              innerRef: g,
+                              innerRef: C,
                               children: (0, l.jsx)(c.MoreHorizontalIcon, { color: "currentColor", size: "sm" }),
                           }),
                   })

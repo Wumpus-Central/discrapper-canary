@@ -4,30 +4,30 @@ var s = n(477900),
     r = n.n(o),
     a = n(323889),
     l = n(855986),
-    c = n(189213),
-    u = n(462887),
+    u = n(189213),
+    c = n(462887),
     C = n(866665),
     d = n(834730),
     E = n(939249),
-    x = n(31300),
-    A = n(687966),
+    A = n(31300),
+    x = n(687966),
     I = n(653766),
     f = n(200192),
     T = n(738188),
     O = n(192308),
     L = n(775602),
-    y = n(438457),
-    g = n(144779),
-    S = n(413599),
-    _ = n(178540),
-    m = n(506988),
-    N = n(61387),
-    Q = n(760914),
-    h = n(590202),
-    v = n(971649),
-    R = n(574112),
-    P = n(792620),
-    D = n(280905),
+    S = n(438457),
+    _ = n(144779),
+    y = n(413599),
+    g = n(178540),
+    N = n(506988),
+    m = n(61387),
+    D = n(760914),
+    R = n(590202),
+    Q = n(971649),
+    P = n(574112),
+    h = n(792620),
+    v = n(280905),
     U = n(201805),
     p = n(818348),
     j = n(792996),
@@ -87,53 +87,53 @@ n.d(
     {
         default: function (t) {
             let { quest: e, transitionState: n, onClose: o, sourceQuestContent: I, refreshOnOpen: f = !1 } = t,
-                T = (0, _.O)((t) => t.getErrorHints(e.id)),
+                T = (0, g.O)((t) => t.getErrorHints(e.id)),
                 O = (0, i.useRef)(!1),
-                D = (0, N.UX)(),
-                w = (0, v.vU)()?.getId(),
+                v = (0, m.UX)(),
+                w = (0, Q.vU)()?.getId(),
                 q = (0, l.bG)([L.Ay], () => L.Ay.useReducedMotion),
-                W = (0, U.Xf)({ useReducedMotion: q, className: M.Zf }),
-                k = T.filter((t) => ["xbox", "playstation"].includes(t.connected_account_type)),
-                X = (0, P.YL)(e),
-                z = (0, l.bG)([S.A], () => S.A.getState().theme),
-                V = (0, u.M)(z) ? p.NJ.DARK : p.NJ.LIGHT,
-                { startConsoleQuest: F, startingConsoleQuest: K } = (0, N.Wj)({
+                k = (0, U.Xf)({ useReducedMotion: q, className: M.Zf }),
+                W = T.filter((t) => ["xbox", "playstation"].includes(t.connected_account_type)),
+                X = (0, h.YL)(e),
+                z = (0, l.bG)([y.A], () => y.A.getState().theme),
+                F = (0, c.M)(z) ? p.NJ.DARK : p.NJ.LIGHT,
+                { startConsoleQuest: B, startingConsoleQuest: V } = (0, m.Wj)({
                     questId: e.id,
                     beforeRequest: () => {
-                        (W.startAnimation(),
-                            (0, y.r)({
-                                type: g.F.CLICK_INTERNAL,
+                        (k.startAnimation(),
+                            (0, S.r)({
+                                type: _.F.CLICK_INTERNAL,
                                 adCreativeType: a.p.QUEST,
                                 adCreativeId: e.id,
-                                questContentCTA: h.Cy.DEFIBRILLATOR,
-                                surfaceId: m.uF.CONNECTIONS_MODAL,
+                                questContentCTA: R.Cy.DEFIBRILLATOR,
+                                surfaceId: N.uF.CONNECTIONS_MODAL,
                                 sourceQuestContent: I,
                                 impressionId: w,
                             }));
                     },
                     afterRequest: () => {
-                        W.stopAnimation();
+                        k.stopAnimation();
                     },
                 });
             return (
                 (0, i.useEffect)(() => {
-                    f && !O.current && (F(), (O.current = !0));
-                }, [f, F]),
-                (0, s.jsx)(c.a, {
+                    f && !O.current && (B(), (O.current = !0));
+                }, [f, B]),
+                (0, s.jsx)(u.a, {
                     transitionState: n,
                     onClose: o,
                     title: j.intl.string(j.t.W5lmKt),
-                    subtitle: D.message,
+                    subtitle: v.message,
                     actions: [
                         {
                             variant: "secondary",
                             onClick: () =>
                                 void (o(),
-                                (0, R.b6)(
+                                (0, P.b6)(
                                     { quest: e },
                                     {
-                                        content: m.uF.CONNECTIONS_MODAL,
-                                        ctaContent: h.Cy.VIEW_CONSOLE_CONNECTIONS_LINK,
+                                        content: N.uF.CONNECTIONS_MODAL,
+                                        ctaContent: R.Cy.VIEW_CONSOLE_CONNECTIONS_LINK,
                                         impressionId: w,
                                         sourceQuestContent: I,
                                     },
@@ -153,10 +153,10 @@ n.d(
                                         children: j.intl.string(j.t["+/hZM/"]),
                                     }),
                                     (0, s.jsxs)(E.D, {
-                                        className: r()(M.Tm, { [M.r9]: K }),
-                                        onClick: F,
+                                        className: r()(M.Tm, { [M.r9]: V }),
+                                        onClick: B,
                                         children: [
-                                            W.render(),
+                                            k.render(),
                                             (0, s.jsx)(d.E, {
                                                 variant: "body-sm/medium",
                                                 color: "currentColor",
@@ -171,13 +171,13 @@ n.d(
                                 className: M.ei,
                                 children: [
                                     (0, s.jsx)(b, {
-                                        icon: (0, s.jsx)(x.ScreenIcon, { size: "sm" }),
+                                        icon: (0, s.jsx)(A.ScreenIcon, { size: "sm" }),
                                         text: j.intl.string(j.t.br3uIi),
                                     }),
                                     (0, s.jsx)(b, {
-                                        icon: (0, s.jsx)(A.GameControllerIcon, { size: "sm" }),
+                                        icon: (0, s.jsx)(x.GameControllerIcon, { size: "sm" }),
                                         text: j.intl.string(j.t.XF4wuA),
-                                        errors: X ? void 0 : k.map((t) => t.message),
+                                        errors: X ? void 0 : W.map((t) => t.message),
                                         gameTile: X
                                             ? (0, s.jsx)(C.m, {
                                                   "aria-label": e.config.messages.gameTitle,
@@ -198,7 +198,7 @@ n.d(
                                                   children: (0, s.jsx)("img", {
                                                       className: M.rC,
                                                       alt: e.config.messages.gameTitle,
-                                                      src: (0, Q.tW)(e, Q.fY.GAME_TILE, V).url,
+                                                      src: (0, D.tW)(e, D.fY.GAME_TILE, F).url,
                                                   }),
                                               })
                                             : null,
@@ -214,10 +214,10 @@ n.d(
             (0, O.mM)(async () => {
                 let { default: e } = await Promise.resolve().then(n.bind(n, 988436));
                 return function (n) {
-                    return (0, s.jsx)(D.R, {
+                    return (0, s.jsx)(v.R, {
                         overrideVisibility: !0,
                         questOrQuests: t.quest,
-                        questContent: m.uF.CONNECTIONS_MODAL,
+                        questContent: N.uF.CONNECTIONS_MODAL,
                         sourceQuestContent: t.sourceQuestContent,
                         children: () => (0, s.jsx)(e, { ...n, ...t }),
                     });

@@ -4,8 +4,8 @@ var s,
     r = n(814793),
     a = n(79545),
     l = n(221596),
-    c = n(792996),
-    u =
+    u = n(792996),
+    c =
         588245 != n.j
             ? (((s = {})[(s.PLAY = 0)] = "PLAY"),
               (s[(s.WATCH = 1)] = "WATCH"),
@@ -38,21 +38,21 @@ n.d(
         C0: function (t) {
             switch (C(t)) {
                 case 0:
-                    return c.intl.string(c.t.U7cCLU);
+                    return u.intl.string(u.t.U7cCLU);
                 case 1:
-                    return c.intl.string(c.t.kfks9Y);
+                    return u.intl.string(u.t.kfks9Y);
                 case 2:
-                    return c.intl.string(c.t.U0sDwa);
+                    return u.intl.string(u.t.U0sDwa);
                 case 3:
-                    return c.intl.string(c.t.V5Qt9D);
+                    return u.intl.string(u.t.V5Qt9D);
                 case 4:
-                    return c.intl.string(c.t.P1uOM8);
+                    return u.intl.string(u.t.P1uOM8);
             }
         },
         CK: function (t, e, n, s) {
             switch (t) {
                 case a.UA.UNENROLLED:
-                    if (s) return c.intl.string(c.t.G6np6x);
+                    if (s) return u.intl.string(u.t.G6np6x);
                 case a.UA.ENROLLED:
                 case a.UA.INCOMPLETE:
                     if (null != n) return `${n.progress}/${n.target}`;
@@ -70,31 +70,31 @@ n.d(
             if (n) return null;
             switch (e) {
                 case a.UA.UNENROLLED:
-                    if (s) return c.intl.string(c.t.X6ziWN);
+                    if (s) return u.intl.string(u.t.X6ziWN);
                     return null;
                 case a.UA.COMPLETED:
                 case a.UA.EXPIRED_CLAIMABLE:
                 case a.UA.CLAIMED:
-                    return c.intl.string(c.t.uOGFB6);
+                    return u.intl.string(u.t.uOGFB6);
                 case a.UA.EXPIRED:
                 case a.UA.EXPIRED_CLAIMED:
-                    return c.intl.string(c.t["zX/gnV"]);
+                    return u.intl.string(u.t["zX/gnV"]);
                 default:
                     return null;
             }
         },
-        UK: u,
+        UK: c,
         pv: C,
         vj: function (t) {
             switch (C(t)) {
                 case 3:
-                    return c.intl.string(c.t.C2kQR8);
+                    return u.intl.string(u.t.C2kQR8);
                 case 1:
-                    return c.intl.string(c.t.PMVy7M);
+                    return u.intl.string(u.t.PMVy7M);
                 case 2:
-                    return c.intl.string(c.t.RPSnmI);
+                    return u.intl.string(u.t.RPSnmI);
                 default:
-                    return c.intl.string(c.t.cfY4PE);
+                    return u.intl.string(u.t.cfY4PE);
             }
         },
     },

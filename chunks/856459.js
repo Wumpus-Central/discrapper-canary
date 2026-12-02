@@ -9,24 +9,24 @@ var i = n(477900),
     d = n(821609),
     m = n(866665),
     E = n(408278),
-    I = n(789645),
-    f = n(240248),
+    f = n(789645),
+    I = n(240248),
     g = n(49999),
     h = n(997758),
     A = n(792996),
     p = n(857913),
     N = n(298079);
-let _ = (0, f.xI)(l.A.space.PX_128) - 1;
+let _ = (0, I.xI)(l.A.space.PX_128) - 1;
 n.d(
     t,
     {},
     {
         A: function (e) {
             let { onViewEmojiPacks: t, onDismiss: n } = e,
-                f = s.useId();
+                I = s.useId();
             return (0, i.jsxs)(r.B, {
                 as: "section",
-                "aria-labelledby": f,
+                "aria-labelledby": I,
                 className: p.vK,
                 direction: "horizontal",
                 align: "center",
@@ -59,7 +59,7 @@ n.d(
                                                 size: "xs",
                                             }),
                                             (0, i.jsx)(o.D, {
-                                                id: f,
+                                                id: I,
                                                 variant: "body-sm/semibold",
                                                 color: "text-default",
                                                 children: A.intl.string(h.default["0+5+Oy"]),
@@ -95,7 +95,7 @@ n.d(
                             text: A.intl.string(A.t.WAI6xu),
                             children: (0, i.jsx)(E.K, {
                                 "aria-label": A.intl.string(A.t.WAI6xu),
-                                icon: I.XSmallIcon,
+                                icon: f.XSmallIcon,
                                 size: "sm",
                                 variant: "icon-only",
                                 onClick: () => n(g.i.USER_DISMISS),

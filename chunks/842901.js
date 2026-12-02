@@ -1,24 +1,24 @@
 n(801541);
 var l = n(889137),
     i = n(744593),
-    s = n(191567);
+    r = n(191567);
 n.d(
     t,
     {},
     {
         E: function (e, t) {
             let n = (0, l.YW)(t)
-                .with(i.Z.IMAGE_ONLY_ANSWERS, () => s.EK)
-                .otherwise(() => s.fD);
+                .with(i.Z.IMAGE_ONLY_ANSWERS, () => r.EK)
+                .otherwise(() => r.fD);
             return {
                 styles: {
                     loserSelected: n,
                     normal: n,
                     notVoted: n,
                     selected: n,
-                    voted: s.pq,
-                    victorSelected: s.iu,
-                    victorNotSelected: s.iu,
+                    voted: r.pq,
+                    victorSelected: r.iu,
+                    victorNotSelected: r.iu,
                     normalVote: n,
                 },
             };

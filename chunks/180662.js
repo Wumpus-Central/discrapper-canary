@@ -1,34 +1,34 @@
 var l = n(284009),
     i = n.n(l),
-    s = n(435558),
-    r = n.n(s),
-    o = n(744593),
-    a = n(855986),
+    r = n(435558),
+    s = n.n(r),
+    a = n(744593),
+    o = n(855986),
     u = n(765178),
     d = n(73153),
     c = n(157559),
-    g = n(778858),
+    _ = n(778858),
     f = n(138399),
-    w = n(627784),
-    h = n(149468),
-    A = n(448741),
-    m = n(857071),
-    _ = n(458914),
-    p = n(505527),
-    C = n(9842),
-    v = n(46653),
-    y = n(734057),
-    E = n(31717),
-    I = n(834942),
-    S = n(596344),
-    x = n(522602),
-    b = n(491037),
-    T = n(335759),
+    S = n(627784),
+    g = n(149468),
+    h = n(448741),
+    A = n(857071),
+    C = n(458914),
+    I = n(505527),
+    p = n(9842),
+    E = n(46653),
+    m = n(734057),
+    v = n(31717),
+    w = n(834942),
+    R = n(596344),
+    T = n(522602),
+    P = n(491037),
+    y = n(335759),
     L = n(862780),
-    M = n(951727),
-    O = n(652215),
-    R = n(792996);
-function k(e, t) {
+    O = n(951727),
+    b = n(652215),
+    x = n(792996);
+function D(e, t) {
     let n = [...t],
         l = 0,
         i = 0;
@@ -38,30 +38,30 @@ function k(e, t) {
     }
     return { analyticsSelectedAnswerIds: n, selectedTextAnswersCount: l, selectedEmojiAnswersCount: i };
 }
-function B(e) {
+function U(e) {
     let { guildId: t, title: n, body: l } = e;
     c.A.show({
         title: n,
         body: l,
-        confirmText: R.intl.string(R.t["9VLmlZ"]),
-        cancelText: R.intl.string(R.t["2m+Sqk"]),
+        confirmText: x.intl.string(x.t["9VLmlZ"]),
+        cancelText: x.intl.string(x.t["2m+Sqk"]),
         onConfirm: () => {
-            g.A.joinGuild(t, { source: O.Q4z.POLL_ALERT }).catch(A._);
+            _.A.joinGuild(t, { source: b.Q4z.POLL_ALERT }).catch(h._);
         },
     });
 }
-function P(e) {
-    let { channelId: t, messageId: n, answerId: l } = e,
-        i = y.A.getChannel(t);
-    if (null == i) return;
-    if (m.A.isLurking(i.guild_id))
-        return void B({ guildId: i.guild_id, title: R.intl.string(R.t["7LpysO"]), body: R.intl.string(R.t["5sHHoy"]) });
-    let s = S.A.getMessage(t, n);
-    if (null == s || null == s.poll || 0 === s.poll.answers.length) return;
-    let r = l ?? String(s.poll.answers[0].answer_id);
-    b.W({ message: s, initialAnswerId: r });
-}
 function N(e) {
+    let { channelId: t, messageId: n, answerId: l } = e,
+        i = m.A.getChannel(t);
+    if (null == i) return;
+    if (A.A.isLurking(i.guild_id))
+        return void U({ guildId: i.guild_id, title: x.intl.string(x.t["7LpysO"]), body: x.intl.string(x.t["5sHHoy"]) });
+    let r = R.A.getMessage(t, n);
+    if (null == r || null == r.poll || 0 === r.poll.answers.length) return;
+    let s = l ?? String(r.poll.answers[0].answer_id);
+    P.W({ message: r, initialAnswerId: s });
+}
+function B(e) {
     let { channelId: t, messageId: n, isEditing: l } = e;
     (0, L.A2)(t, n, (e) => ({
         channelId: t,
@@ -71,22 +71,22 @@ function N(e) {
         showResults: e?.showResults ?? !1,
     }));
 }
-function j(e) {
+function M(e) {
     let { channelId: t, messageId: n } = e,
-        l = S.A.getMessage(t, n);
+        l = R.A.getMessage(t, n);
     return null == l ? [] : l.reactions.flatMap((e) => (!0 === e.me_vote ? e.emoji.name : []));
 }
-async function D(e) {
+async function j(e) {
     let { channelId: t, messageId: n, answerIds: l } = e,
-        i = j({ channelId: t, messageId: n }),
-        s = r().difference(i, l),
-        o = r().difference(l, i),
-        u = v.default.getId(),
+        i = M({ channelId: t, messageId: n }),
+        r = s().difference(i, l),
+        a = s().difference(l, i),
+        u = E.default.getId(),
         c = [
-            ...s.map((e) => ({ type: "MESSAGE_REACTION_REMOVE", id: e })),
-            ...o.map((e) => ({ type: "MESSAGE_REACTION_ADD", id: e })),
+            ...r.map((e) => ({ type: "MESSAGE_REACTION_REMOVE", id: e })),
+            ...a.map((e) => ({ type: "MESSAGE_REACTION_ADD", id: e })),
         ],
-        g = a.Ay.Emitter.batched(() => {
+        _ = o.Ay.Emitter.batched(() => {
             let e;
             for (let { id: l, type: i } of c)
                 e = d.h.dispatch({
@@ -96,25 +96,25 @@ async function D(e) {
                     emoji: { id: l, name: l },
                     userId: u,
                     optimistic: !0,
-                    reactionType: p.v6.VOTE,
+                    reactionType: I.v6.VOTE,
                 });
             return e;
         });
-    null != g && (await g);
+    null != _ && (await _);
 }
-async function U(e) {
+async function G(e) {
     let { channelId: t, messageId: n } = e,
-        l = y.A.getChannel(t);
+        l = m.A.getChannel(t);
     if (null == l) return;
-    if (m.A.isLurking(l.guild_id))
-        return void B({ guildId: l.guild_id, title: R.intl.string(R.t.Qic1FD), body: R.intl.string(R.t["5sHHoy"]) });
-    if (!I.A.canChatInGuild(l.guild_id))
-        return void c.A.show({ title: R.intl.string(R.t.p245wu), body: R.intl.string(R.t["U/uodt"]) });
-    let s = (0, L.xt)(t, n);
-    i()(null != s, "Must not be able to vote without existing state!");
-    let r = j({ channelId: t, messageId: n });
+    if (A.A.isLurking(l.guild_id))
+        return void U({ guildId: l.guild_id, title: x.intl.string(x.t.Qic1FD), body: x.intl.string(x.t["5sHHoy"]) });
+    if (!w.A.canChatInGuild(l.guild_id))
+        return void c.A.show({ title: x.intl.string(x.t.p245wu), body: x.intl.string(x.t["U/uodt"]) });
+    let r = (0, L.xt)(t, n);
+    i()(null != r, "Must not be able to vote without existing state!");
+    let s = M({ channelId: t, messageId: n });
     try {
-        let e = [...s.selectedAnswerIds.values()];
+        let e = [...r.selectedAnswerIds.values()];
         ((0, L.A2)(
             t,
             n,
@@ -123,16 +123,16 @@ async function U(e) {
                 { ...e, submitting: !0, editing: !1 }
             ),
         ),
-            await D({ channelId: t, messageId: n, answerIds: e }),
-            await T.Q({ channelId: t, messageId: n, answerIds: e }),
+            await j({ channelId: t, messageId: n, answerIds: e }),
+            await y.Q({ channelId: t, messageId: n, answerIds: e }),
             (0, L.A2)(t, n, () => void 0),
-            u.O.announce(0 === e.length ? R.intl.string(R.t["xcvy+3"]) : R.intl.string(R.t.o20GSo)));
+            u.O.announce(0 === e.length ? x.intl.string(x.t["xcvy+3"]) : x.intl.string(x.t.o20GSo)));
     } catch (e) {
         (c.A.show({
-            title: R.intl.string(R.t.iufib1),
-            body: e.getAnyErrorMessage?.() ?? e.message ?? R.intl.string(R.t.eAn6z2),
+            title: x.intl.string(x.t.iufib1),
+            body: e.getAnyErrorMessage?.() ?? e.message ?? x.intl.string(x.t.eAn6z2),
         }),
-            await D({ channelId: t, messageId: n, answerIds: r }),
+            await j({ channelId: t, messageId: n, answerIds: s }),
             (0, L.A2)(t, n, (e) => {
                 if (null != e) return { ...e, submitting: !1, editing: !1 };
             }));
@@ -147,34 +147,34 @@ n.d(
                 let { answerId: t, ...n } = e,
                     {
                         channelId: l,
-                        messageId: s,
-                        message: r,
+                        messageId: r,
+                        message: s,
                     } = (function (e) {
                         let { channelId: t, messageId: n } = e,
-                            l = S.A.getMessage(t, n);
+                            l = R.A.getMessage(t, n);
                         if (null != l) return { message: l, channelId: t, messageId: n };
-                        let s = C.A.getMessage(t, n);
-                        if (null != s.message) return { channelId: t, messageId: n, message: s.message };
+                        let r = p.A.getMessage(t, n);
+                        if (null != r.message) return { channelId: t, messageId: n, message: r.message };
                         throw (i()(null != l, "Tapped on a non-existent poll message"), Error());
                     })(n),
-                    { tapShouldOpenVotersModal: o } = (0, M.j8)(r) ?? {};
-                if (!0 === o) return void P({ channelId: l, messageId: s, answerId: t });
-                let a = r.poll?.allow_multiselect;
-                (0, L.A2)(l, s, (e) => {
+                    { tapShouldOpenVotersModal: a } = (0, O.j8)(s) ?? {};
+                if (!0 === a) return void N({ channelId: l, messageId: r, answerId: t });
+                let o = s.poll?.allow_multiselect;
+                (0, L.A2)(l, r, (e) => {
                     if (null == e) {
                         let e = new Set([t]),
                             {
                                 analyticsSelectedAnswerIds: n,
                                 selectedTextAnswersCount: i,
-                                selectedEmojiAnswersCount: o,
-                            } = k(r.poll?.answers, e);
+                                selectedEmojiAnswersCount: a,
+                            } = D(s.poll?.answers, e);
                         return (
-                            h.Ay.trackWithMetadata(O.HAw.POLL_VOTE_SELECTED, {
+                            g.Ay.trackWithMetadata(b.HAw.POLL_VOTE_SELECTED, {
                                 channel_id: l,
-                                message_id: s,
+                                message_id: r,
                                 selected_answer_ids: n,
                                 selected_text_answers_count: i,
-                                selected_emoji_answers_count: o,
+                                selected_emoji_answers_count: a,
                             }),
                             { channelId: l, selectedAnswerIds: e, submitting: !1, editing: !1, showResults: !1 }
                         );
@@ -183,19 +183,19 @@ n.d(
                         i = new Set(n.selectedAnswerIds);
                     if (((n.selectedAnswerIds = i), i.has(t))) i.delete(t);
                     else {
-                        if (!a) for (let e of i) i.delete(e);
+                        if (!o) for (let e of i) i.delete(e);
                         i.add(t);
                     }
                     let {
-                        analyticsSelectedAnswerIds: o,
+                        analyticsSelectedAnswerIds: a,
                         selectedTextAnswersCount: u,
                         selectedEmojiAnswersCount: d,
-                    } = k(r.poll?.answers, i);
+                    } = D(s.poll?.answers, i);
                     return (
-                        h.Ay.trackWithMetadata(O.HAw.POLL_VOTE_SELECTED, {
+                        g.Ay.trackWithMetadata(b.HAw.POLL_VOTE_SELECTED, {
                             channel_id: l,
-                            message_id: s,
-                            selected_answer_ids: o,
+                            message_id: r,
+                            selected_answer_ids: a,
                             selected_text_answers_count: u,
                             selected_emoji_answers_count: d,
                         }),
@@ -203,24 +203,24 @@ n.d(
                     );
                 });
             },
-            handlePollSubmitVote: U,
-            handleUpdateVoteEditingState: N,
+            handlePollSubmitVote: G,
+            handleUpdateVoteEditingState: B,
             handlePollActionTapped: async function (e) {
                 let { channelId: t, messageId: n, type: l } = e;
                 switch (l) {
                     case "submit":
-                        await U({ channelId: t, messageId: n });
+                        await G({ channelId: t, messageId: n });
                         break;
                     case "remove":
                         await (async function (e) {
                             let { channelId: t, messageId: n } = e,
-                                l = y.A.getChannel(t);
+                                l = m.A.getChannel(t);
                             if (null != l)
-                                return m.A.isLurking(l.guild_id)
-                                    ? void B({
+                                return A.A.isLurking(l.guild_id)
+                                    ? void U({
                                           guildId: l.guild_id,
-                                          title: R.intl.string(R.t.B9QnBp),
-                                          body: R.intl.string(R.t.BVZCTn),
+                                          title: x.intl.string(x.t.B9QnBp),
+                                          body: x.intl.string(x.t.BVZCTn),
                                       })
                                     : ((0, L.A2)(t, n, (e) => ({
                                           channelId: t,
@@ -229,28 +229,28 @@ n.d(
                                           editing: !1,
                                           showResults: e?.showResults ?? !1,
                                       })),
-                                      await U({ channelId: t, messageId: n }));
+                                      await G({ channelId: t, messageId: n }));
                         })({ channelId: t, messageId: n });
                         break;
                     case "cancel":
-                        N({ channelId: t, messageId: n, isEditing: !1 });
+                        B({ channelId: t, messageId: n, isEditing: !1 });
                         break;
                     case "showVotes":
                         !(function (e) {
                             let { channelId: t, messageId: n } = e;
                             (0, L.A2)(t, n, (e) => {
                                 let l = null == e || !e.showResults,
-                                    i = S.A.getMessage(t, n),
-                                    s =
+                                    i = R.A.getMessage(t, n),
+                                    r =
                                         null != i
                                             ? i.reactions.reduce((e, t) => e + (t.count_details?.vote ?? 0), 0)
                                             : 0;
                                 return (
-                                    h.Ay.trackWithMetadata(O.HAw.POLL_SHOW_RESULTS_CLICKED, {
+                                    g.Ay.trackWithMetadata(b.HAw.POLL_SHOW_RESULTS_CLICKED, {
                                         channel_id: t,
                                         message_id: n,
                                         show_results: l,
-                                        votes_count: s,
+                                        votes_count: r,
                                     }),
                                     {
                                         channelId: t,
@@ -264,7 +264,7 @@ n.d(
                         })({ channelId: t, messageId: n });
                         break;
                     case "showVoterDetails":
-                        P({ channelId: t, messageId: n });
+                        N({ channelId: t, messageId: n });
                         break;
                     default:
                         i()(!1, `Unknown poll action type: ${l}`);
@@ -276,16 +276,16 @@ n.d(
                         question: n,
                         answers: l,
                         allowMultiSelect: i,
-                        duration: s,
-                        layout: r,
-                        onClose: a,
+                        duration: r,
+                        layout: s,
+                        onClose: o,
                         scheduledTimestamp: u,
                     } = e,
-                    d = x.A.getUploads(t.id, E.C.Poll),
+                    d = T.A.getUploads(t.id, v.C.Poll),
                     c = l.map((e) => {
                         let t = d?.findIndex((t) => t.id === e.localCreationAnswerId),
                             n = { attachment_ids: -1 !== t ? [`${t}`] : void 0 };
-                        r === o.Z.DEFAULT && (n.text = e.text?.trim());
+                        s === a.Z.DEFAULT && (n.text = e.text?.trim());
                         let l = e.image?.emoji;
                         return (
                             null != l &&
@@ -296,18 +296,18 @@ n.d(
                             { poll_media: n }
                         );
                     }),
-                    g = { question: { text: n.trim() }, answers: c, allow_multiselect: i, duration: s, layout_type: r };
+                    _ = { question: { text: n.trim() }, answers: c, allow_multiselect: i, duration: r, layout_type: s };
                 try {
-                    (await f.A.sendPollMessage(t.id, g, {
+                    (await f.A.sendPollMessage(t.id, _, {
                         attachmentsToUpload: d,
                         scheduledTimestamp: u,
                         onAttachmentUploadError: (e, n, l) => {
-                            (0, _.k)({ file: e, guildId: t.getGuildId(), analyticsLocations: [], code: n, reason: l });
+                            (0, C.k)({ file: e, guildId: t.getGuildId(), analyticsLocations: [], code: n, reason: l });
                         },
                     }),
-                        a?.(u));
+                        o?.(u));
                 } catch (e) {
-                    if ("poll" === (e instanceof w.LG ? e : new w.LG(e)).getAnyErrorMessage() && null != e.text)
+                    if ("poll" === (e instanceof S.LG ? e : new S.LG(e)).getAnyErrorMessage() && null != e.text)
                         throw { ...e, body: JSON.parse(e.text) };
                     if (null != u) return;
                     throw e;
@@ -315,10 +315,10 @@ n.d(
             },
             endPollEarly: async function (e) {
                 let { channelId: t, messageId: n } = e;
-                (await c.A.confirm({ title: R.intl.string(R.t["+rfkTK"]), body: R.intl.string(R.t.H2I1gL) })) &&
-                    (await T.w({ channelId: t, messageId: n }));
+                (await c.A.confirm({ title: x.intl.string(x.t["+rfkTK"]), body: x.intl.string(x.t.H2I1gL) })) &&
+                    (await y.w({ channelId: t, messageId: n }));
             },
         },
-        e: P,
+        e: N,
     },
 );

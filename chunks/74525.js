@@ -1,4 +1,4 @@
-n.d(e, { A: () => D });
+n.d(e, { A: () => L });
 var i = n(477900),
     l = n(582128),
     o = n(570287),
@@ -20,16 +20,16 @@ var i = n(477900),
     f = n(792996);
 function h(t) {
     let { user: e, guildId: n, fullWidth: o, appContext: h, onClose: C } = t,
-        m = (0, s.bG)([E.default], () => E.default.getId() === e.id),
-        D = (0, s.bG)([b.A], () => (null != n ? b.A.getGuild(n) : null)),
-        L = (0, s.bG)([v.A], () => v.A.hasUnsavedChanges()),
-        j = (0, c.Us)() === I.BRT.OVERLAY,
-        F = (0, p.A)({ guild: D }),
+        D = (0, s.bG)([E.default], () => E.default.getId() === e.id),
+        L = (0, s.bG)([b.A], () => (null != n ? b.A.getGuild(n) : null)),
+        j = (0, s.bG)([v.A], () => v.A.hasUnsavedChanges()),
+        m = (0, c.Us)() === I.BRT.OVERLAY,
+        F = (0, p.A)({ guild: L }),
         O = (0, p.A)({}),
         { trackUserProfileAction: _ } = (0, R.NJ)(),
         P = l.useRef(null);
-    return m
-        ? null == D
+    return D
+        ? null == L
             ? (0, i.jsx)(x.FD, {
                   action: "EDIT_PROFILE",
                   text: f.intl.string(f.t.s5vZlQ),
@@ -38,9 +38,9 @@ function h(t) {
                   fullWidth: o,
                   variant: "primary",
                   onClick: () => {
-                      L ? (0, g.VQ)() : (C?.(), O(), (0, A.A)(h));
+                      j ? (0, g.VQ)() : (C?.(), O(), (0, A.A)(h));
                   },
-                  disabled: j,
+                  disabled: m,
               })
             : (0, i.jsx)(a.Y, {
                   targetElementRef: P,
@@ -83,22 +83,22 @@ function h(t) {
                           fullWidth: o,
                           variant: "primary",
                           onClick: () => {
-                              L ? (0, g.VQ)() : e?.();
+                              j ? (0, g.VQ)() : e?.();
                           },
                           ...n,
-                          disabled: j,
+                          disabled: m,
                       });
                   },
               })
         : null;
 }
 var C = n(784886),
-    m = n(47453);
-function D(t) {
+    D = n(47453);
+function L(t) {
     let { user: e, guildId: n, channelId: l, onClose: s, appContext: r, disableAutoFocus: a = !1 } = t,
         d = (0, o.A)(e.id, n);
     return (0, i.jsxs)("div", {
-        className: m.qr,
+        className: D.qr,
         children: [
             d && (0, i.jsx)(C.A, { user: e, guildId: n, channelId: l, onClose: s, disableAutoFocus: a }),
             !d && (0, i.jsx)(h, { user: e, guildId: n, onClose: s, fullWidth: !0, appContext: r }),

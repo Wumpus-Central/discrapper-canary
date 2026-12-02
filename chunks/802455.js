@@ -9,14 +9,14 @@ var i = n(477900),
     d = n(267102),
     m = n(652215),
     E = n(792996),
-    I = n(603109);
+    f = n(603109);
 n.d(
     t,
     {},
     {
         A: function (e) {
             let { channel: t, closePopout: n } = e,
-                f = s.useRef(null),
+                I = s.useRef(null),
                 g = s.useRef(0),
                 [h, A] = s.useState(!1),
                 [p, N] = s.useState(!1),
@@ -57,14 +57,14 @@ n.d(
                                     location_section: m.JJy.EXPRESSION_PICKER,
                                     location_page: t?.guild_id != null ? m.liQ.GUILD_CHANNEL : m.liQ.DM_CHANNEL,
                                 }),
-                                    f.current?.activateUploadDialogue());
+                                    I.current?.activateUploadDialogue());
                             },
                             disabled: C || _,
                         }),
                     }),
                     (0, i.jsx)("div", {
-                        className: I.F,
-                        children: (0, i.jsx)(u.Ay, { ref: f, onChange: j, setLoading: A, disabled: C }, g.current),
+                        className: f.F,
+                        children: (0, i.jsx)(u.Ay, { ref: I, onChange: j, setLoading: A, disabled: C }, g.current),
                     }),
                 ],
             });

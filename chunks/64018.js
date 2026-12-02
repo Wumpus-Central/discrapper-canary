@@ -9,26 +9,26 @@ var l = n(477900),
     c = n(855986),
     d = n(805251),
     m = n(534514),
-    h = n(331322),
-    g = n(834730),
+    g = n(331322),
+    h = n(834730),
     E = n(821609),
     f = n(793574),
     p = n(688810),
     x = n(321538),
-    v = n(604913),
-    C = n(773669),
+    C = n(604913),
+    v = n(773669),
     A = n(318346),
     L = n(287809),
     b = n(129230),
     y = n(857512),
     _ = n(993408);
-let I = (0, n(945810).mj)({
+let S = (0, n(945810).mj)({
     name: "2026-09-orbs-hero-carousel",
     kind: "user",
     defaultConfig: { enabled: !1 },
     variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
 });
-var S = n(304210),
+var I = n(304210),
     N = n(39196),
     j = n(258369),
     k = n(808598),
@@ -73,7 +73,7 @@ let W = {
 };
 function Y(e) {
     let { heroBlockRecord: t, isBlockLoading: n } = e,
-        r = I.useConfig({ location: "orbs_hero_block_cards" }).enabled;
+        r = S.useConfig({ location: "orbs_hero_block_cards" }).enabled;
     return (0, l.jsx)(M.A, { heroBlockRecord: t, tab: F.G2.ORBS, isBlockLoading: n, layout: r ? "hscroll" : "feed" });
 }
 let z = (e) => {
@@ -81,7 +81,7 @@ let z = (e) => {
                 isLoading: t,
                 handleTransition: n,
                 category: s,
-                heroBlock: I,
+                heroBlock: S,
                 tab: B,
                 onVisibilityChange: w,
                 badge: H,
@@ -99,14 +99,14 @@ let z = (e) => {
             Q = r.useRef(null),
             Z = (0, D.yB)("HeroBlock"),
             J = (0, c.bG)([L.default], () => L.default.getCurrentUser()),
-            ee = (0, c.bG)([C.default], () => C.default.locale),
+            ee = (0, c.bG)([v.default], () => v.default.locale),
             et = (0, y.uM)(),
             { analyticsLocations: en } = (0, p.Ay)(f.A.COLLECTIBLES_SHOP_HERO),
-            el = (0, S.ST)(),
+            el = (0, I.ST)(),
             er = r.useMemo(
                 () =>
-                    null != I
-                        ? I
+                    null != S
+                        ? S
                         : null == s
                           ? W
                           : {
@@ -123,11 +123,11 @@ let z = (e) => {
                                 heroBannerUrl: s.heroBannerUrl,
                                 heroBannerAnimatedUrl: s.heroBannerAnimatedUrl,
                             },
-                [I, s],
+                [S, s],
             ),
             es = r.useMemo(() => (0, N.HF)(el, er), [el, er]),
-            ea = es?.subtype === v.h5.TAKEOVER,
-            ei = es?.subtype === v.h5.BASIC,
+            ea = es?.subtype === C.h5.TAKEOVER,
+            ei = es?.subtype === C.h5.BASIC,
             eo = ea && el?.endsAt != null && null == (0, k.X)(el.endsAt) && B === F.G2.HOME,
             eu = ea && !eo,
             ec = (eu || ei) && B === F.G2.COLLECTION_INDEX,
@@ -137,15 +137,15 @@ let z = (e) => {
             ),
             {
                 bannerDisplayConfig: em,
-                logoDisplayConfig: eh,
-                heroLogo: eg,
+                logoDisplayConfig: eg,
+                heroLogo: eh,
                 heroBannerStatic: eE,
                 heroBannerAnimated: ef,
                 heroBannerRive: ep,
             } = (0, T.Kk)(ed),
             ex = em?.responsive ?? !1,
-            ev = em?.backgroundStyle,
-            eC = null != ep && !eu,
+            eC = em?.backgroundStyle,
+            ev = null != ep && !eu,
             eA = B === F.G2.ORBS,
             eL = null != s && s.isOrbsExclusive,
             eb = B === F.G2.COLLECTION_INDEX ? G.S.COLLECTION_INDEX : G.S.HOME,
@@ -174,7 +174,7 @@ let z = (e) => {
                   }));
         }
         if (null == J || (!t && ed === W)) return null;
-        function eI() {
+        function eS() {
             return t || U ? null : (0, l.jsx)(E.$, { variant: "overlay-primary", onClick: e_, text: ey });
         }
         return (0, l.jsx)(p.f5, {
@@ -186,18 +186,18 @@ let z = (e) => {
                     [K.MW]: null == q && null != ed.foregroundBlock && 0 === ed.rankedSkuIds.length,
                 }),
                 children: [
-                    eC && null == q
+                    ev && null == q
                         ? (0, R.VA)({ isCustomCursorEnabled: Z, className: K.Xt, riveEventTargetRef: Q })
                         : null,
                     (0, l.jsx)("div", {
-                        className: a()(K.vK, { [K.cN]: eC, [K.no]: ex }),
-                        style: null != ev ? { background: ev } : void 0,
+                        className: a()(K.vK, { [K.cN]: ev, [K.no]: ex }),
+                        style: null != eC ? { background: eC } : void 0,
                         children:
                             null != eE &&
                             (0, l.jsx)(P.A, {
                                 bannerStatic: eE,
                                 bannerAnimated: ef,
-                                bannerRive: eC ? ep : void 0,
+                                bannerRive: ev ? ep : void 0,
                                 isResponsive: ex,
                                 eventTargetRef: Q,
                             }),
@@ -208,8 +208,8 @@ let z = (e) => {
                             q ??
                             (0, l.jsxs)(l.Fragment, {
                                 children: [
-                                    eC
-                                        ? (0, l.jsx)("div", { className: K.fy, children: eI() })
+                                    ev
+                                        ? (0, l.jsx)("div", { className: K.fy, children: eS() })
                                         : (0, l.jsxs)("div", {
                                               className: a()(K.uZ, { [K.no]: ex, [K.RD]: ec }),
                                               children: [
@@ -236,13 +236,13 @@ let z = (e) => {
                                                                                 className: K._I,
                                                                                 children: H,
                                                                             }),
-                                                                        null != eg &&
+                                                                        null != eh &&
                                                                             (0, l.jsx)("img", {
                                                                                 className: K.rm,
                                                                                 draggable: !1,
-                                                                                src: eg,
+                                                                                src: eh,
                                                                                 alt: ed.name,
-                                                                                style: eh?.toDesktopStyles(),
+                                                                                style: eg?.toDesktopStyles(),
                                                                             }),
                                                                         null != ed.title &&
                                                                             (0, l.jsx)(m.D, {
@@ -253,12 +253,12 @@ let z = (e) => {
                                                                             }),
                                                                         null != ed.summary &&
                                                                             "" !== ed.summary &&
-                                                                            (0, l.jsx)(h.B, {
+                                                                            (0, l.jsx)(g.B, {
                                                                                 onClick:
                                                                                     null != el && eu
                                                                                         ? (e) => (0, j.h)(e, el, eb)
                                                                                         : void 0,
-                                                                                children: (0, l.jsx)(g.E, {
+                                                                                children: (0, l.jsx)(h.E, {
                                                                                     variant: eu
                                                                                         ? "body-sm/normal"
                                                                                         : "body-md/normal",
@@ -287,7 +287,7 @@ let z = (e) => {
                                                                     }),
                                                             ],
                                                         }),
-                                                  !U && !t && (0, l.jsx)("div", { className: K.pv, children: eI() }),
+                                                  !U && !t && (0, l.jsx)("div", { className: K.pv, children: eS() }),
                                               ],
                                           }),
                                     !z &&

@@ -9,8 +9,8 @@ var i = n(477900),
     d = n(604121),
     m = n(403581),
     E = n(834730),
-    I = n(736653),
-    f = n(775602),
+    f = n(736653),
+    I = n(775602),
     g = n(263775),
     h = n(49999),
     A = n(792996),
@@ -21,7 +21,7 @@ n.d(
     {
         A: function (e) {
             let { className: t } = e,
-                n = (0, I.Ay)(),
+                n = (0, f.Ay)(),
                 s = (0, c.q)(n);
             return (0, i.jsxs)("div", {
                 className: r()(p.gg, t),
@@ -44,7 +44,7 @@ n.d(
             });
         },
         a: function () {
-            let e = (0, a.bG)([f.Ay], () => f.Ay.useReducedMotion),
+            let e = (0, a.bG)([I.Ay], () => I.Ay.useReducedMotion),
                 [t, l] = (0, g.kn)([o.M.TRIAL_NUX_EMOJI_PICKER]),
                 c = t === o.M.TRIAL_NUX_EMOJI_PICKER;
             return (

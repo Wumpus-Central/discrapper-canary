@@ -10,8 +10,8 @@ var i = n(477900),
     d = n(566345),
     m = n(805251),
     E = n(534514),
-    I = n(834730),
-    f = n(821609),
+    f = n(834730),
+    I = n(821609),
     g = n(398590),
     h = n(523527),
     A = n(976860),
@@ -93,7 +93,7 @@ function D(e) {
                                             color: "text-strong",
                                             children: n,
                                         }),
-                                        (0, i.jsx)(I.E, {
+                                        (0, i.jsx)(f.E, {
                                             variant: "body-md/medium",
                                             color: "text-subtle",
                                             className: P.rf,
@@ -114,7 +114,7 @@ function D(e) {
                             children: (0, i.jsxs)("div", {
                                 className: P.UD,
                                 children: [
-                                    (0, i.jsx)(f.$, {
+                                    (0, i.jsx)(I.$, {
                                         variant: "secondary",
                                         onClick: function () {
                                             (p.default.track(T.HAw.PREMIUM_PROMOTION_OPENED, {
