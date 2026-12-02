@@ -418,6 +418,7 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-medium);
+    color: var(--text-default);
     margin: var(--space-4) 0;
     padding: var(--space-12);
     position: relative
@@ -487,12 +488,10 @@
 }
 
 .idRow_xcDWbx:hover {
-    text-decoration: underline;
-    text-decoration-color: var(--white)
+    text-decoration: underline
 }
 
 .icon_xcDWbx {
-    color: var(--white);
     height: 12px;
     margin-inline-start: -10px
 }
@@ -532,7 +531,8 @@
 }
 
 .gradientWrapperTier0_xcDWbx {
-    background-image: linear-gradient(90deg, var(--premium-tier-0-purple-for-gradients) 0, var(--premium-tier-0-blue-for-gradients-2) 50%, var(--premium-tier-0-blue-for-gradients) 100%)
+    background-image: linear-gradient(90deg, var(--premium-tier-0-purple-for-gradients) 0, var(--premium-tier-0-blue-for-gradients-2) 50%, var(--premium-tier-0-blue-for-gradients) 100%);
+    color: var(--text-overlay-light)
 }
 
 .gradientWrapperTier2_xcDWbx {
@@ -589,4 +589,4 @@
     margin-bottom: 0
 }
 
-/*# sourceMappingURL=c2c89aa3b09410a7.css.map*/
+/*# sourceMappingURL=61d8d0258bfbe7c3.css.map*/

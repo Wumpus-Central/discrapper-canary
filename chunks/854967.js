@@ -10919,33 +10919,28 @@ async function oW(e, t) {
 function oz(e) {
     let { acked: t, expired: a, inStore: n, onClick: l, secondaryBadge: i } = e,
         s = "Created";
-    return (
-        a ? (s = "Expired") : t ? (s = "Acked") : n && (s = "Active"),
-        (0, r.jsxs)("div", {
-            className: i4.fC,
-            children: [
-                (0, r.jsx)(Z.D, {
-                    onClick: l,
-                    className: X()(i4.qS, i4.vk, { [i4.vu]: n, [i4.R1]: t, [i4._7]: a }),
-                    children: (0, r.jsxs)(g.E, {
+    a ? (s = "Expired") : t ? (s = "Acked") : n && (s = "Active");
+    let o = n && !t ? "text-overlay-light" : "none";
+    return (0, r.jsxs)("div", {
+        className: i4.fC,
+        children: [
+            (0, r.jsx)(Z.D, {
+                onClick: l,
+                className: X()(i4.qS, i4.vk, { [i4.vu]: n, [i4.R1]: t, [i4._7]: a }),
+                children: (0, r.jsxs)(g.E, { variant: "body-sm/medium", color: o, children: [s, n ? " *" : ""] }),
+            }),
+            null != i &&
+                i.active &&
+                (0, r.jsx)("div", {
+                    className: X()(i4.qS, i4.k3),
+                    children: (0, r.jsx)(g.E, {
                         variant: "body-sm/medium",
-                        color: t ? void 0 : "text-overlay-light",
-                        children: [s, n ? " *" : ""],
+                        color: "text-overlay-light",
+                        children: i.label,
                     }),
                 }),
-                null != i &&
-                    i.active &&
-                    (0, r.jsx)("div", {
-                        className: X()(i4.qS, i4.k3),
-                        children: (0, r.jsx)(g.E, {
-                            variant: "body-sm/medium",
-                            color: "text-overlay-light",
-                            children: i.label,
-                        }),
-                    }),
-            ],
-        })
-    );
+        ],
+    });
 }
 function oH(e) {
     let { offer: t, offerOptions: a, forceRefetch: n, inStore: l = !1 } = e,
@@ -10972,8 +10967,9 @@ function oH(e) {
     let E = null != b,
         C = t.hasExpired,
         S = t.isRedeemed,
-        _ = j?.skuId === tU.pe.TIER_0;
-    async function N(e) {
+        _ = j?.skuId === tU.pe.TIER_0,
+        N = _ ? "text-overlay-light" : "text-default";
+    async function A(e) {
         m(!0);
         try {
             await lN.Bo.patch({
@@ -11012,11 +11008,7 @@ function oH(e) {
             children: [
                 (0, r.jsx)("div", {
                     className: X()(i4.nM, i4.S7),
-                    children: (0, r.jsx)(et.D, {
-                        variant: "heading-lg/semibold",
-                        color: "text-overlay-light",
-                        children: y,
-                    }),
+                    children: (0, r.jsx)(et.D, { variant: "heading-lg/semibold", color: N, children: y }),
                 }),
                 (0, r.jsxs)(Z.D, {
                     className: X()(i4.nM, i4.QB),
@@ -11024,11 +11016,7 @@ function oH(e) {
                         (0, nq.C)(x, () => s(!0));
                     },
                     children: [
-                        (0, r.jsxs)(g.E, {
-                            variant: "body-sm/medium",
-                            color: "text-overlay-light",
-                            children: ["Offer: ", x],
-                        }),
+                        (0, r.jsxs)(g.E, { variant: "body-sm/medium", color: N, children: ["Offer: ", x] }),
                         i
                             ? (0, r.jsx)(oP.CheckmarkLargeIcon, { size: "md", color: "currentColor", className: i4.Kk })
                             : (0, r.jsx)(nB.CopyIcon, { size: "xs", color: "currentColor", className: i4.Kk }),
@@ -11040,11 +11028,7 @@ function oH(e) {
                         (0, nq.C)(v, () => c(!0));
                     },
                     children: [
-                        (0, r.jsxs)(g.E, {
-                            variant: "body-sm/medium",
-                            color: "text-overlay-light",
-                            children: ["Trial: ", v],
-                        }),
+                        (0, r.jsxs)(g.E, { variant: "body-sm/medium", color: N, children: ["Trial: ", v] }),
                         d
                             ? (0, r.jsx)(oP.CheckmarkLargeIcon, { size: "md", color: "currentColor", className: i4.Kk })
                             : (0, r.jsx)(nB.CopyIcon, { size: "xs", color: "currentColor", className: i4.Kk }),
@@ -11054,7 +11038,7 @@ function oH(e) {
                     className: i4.nM,
                     children: (0, r.jsxs)(g.E, {
                         variant: "body-sm/medium",
-                        color: "text-overlay-light",
+                        color: N,
                         children: [
                             "Trial Length:",
                             " ",
@@ -11071,14 +11055,14 @@ function oH(e) {
                     children: [
                         (0, r.jsxs)(g.E, {
                             variant: "body-sm/medium",
-                            color: "text-overlay-light",
+                            color: N,
                             children: ["Expires (", (0, oL.A)(), "):"],
                         }),
                         (0, r.jsx)("input", {
                             type: "datetime-local",
                             value: (0, nJ.Xm)(b?.toISOString()),
                             onChange: (e) => {
-                                N({ expiresAt: "" !== e.target.value ? new Date(e.target.value).toISOString() : null });
+                                A({ expiresAt: "" !== e.target.value ? new Date(e.target.value).toISOString() : null });
                             },
                         }),
                     ],
@@ -11086,15 +11070,11 @@ function oH(e) {
                 (0, r.jsxs)("div", {
                     className: i4.nM,
                     children: [
-                        (0, r.jsx)(g.E, {
-                            variant: "body-sm/medium",
-                            color: "text-overlay-light",
-                            children: "Referrer ID:",
-                        }),
+                        (0, r.jsx)(g.E, { variant: "body-sm/medium", color: N, children: "Referrer ID:" }),
                         (0, r.jsx)("input", {
                             type: "text",
                             value: f?.id ?? "",
-                            onChange: (e) => N({ referrerId: e.target.value }),
+                            onChange: (e) => A({ referrerId: e.target.value }),
                         }),
                     ],
                 }),
@@ -11103,7 +11083,7 @@ function oH(e) {
                     expired: C,
                     inStore: l,
                     onClick: async function () {
-                        (m(!0), E ? await N({ expiresAt: null }) : await (0, oU.u1)(t), n(), m(!1));
+                        (m(!0), E ? await A({ expiresAt: null }) : await (0, oU.u1)(t), n(), m(!1));
                     },
                     secondaryBadge: { active: S, label: "Redeemed" },
                 }),
@@ -11238,7 +11218,7 @@ function oK(e) {
                     children: [
                         (0, r.jsxs)(g.E, {
                             variant: "body-sm/medium",
-                            color: "text-overlay-light",
+                            color: "text-default",
                             children: ["Expires (", (0, oL.A)(), "):"],
                         }),
                         (0, r.jsx)("input", {
