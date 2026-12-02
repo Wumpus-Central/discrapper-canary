@@ -74,6 +74,12 @@ let r = {
         loadAfterConnectionOpen: !0,
     },
     FrameTraceGrantManager: { actions: ["POST_CONNECTION_OPEN", "LOGOUT"], inlineRequire: () => n(397557).A },
+    GiftExpirationManager: {
+        actions: ["POST_CONNECTION_OPEN", "LOGOUT"],
+        inlineRequire: () => n(205095).A,
+        neverLoadBeforeConnectionOpen: !0,
+        hasStoreChangeListeners: !0,
+    },
     NotificationsManager: { actions: ["POST_CONNECTION_OPEN"], inlineRequire: () => n(287542).A },
     DesktopPerfAnalyticsManager: { actions: ["POST_CONNECTION_OPEN"], inlineRequire: () => n(311849).A },
     DesktopPerfHeartbeatManager: { actions: ["POST_CONNECTION_OPEN"], inlineRequire: () => n(687829).A },
