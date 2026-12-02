@@ -29,7 +29,7 @@ n.d(
                                 return !1;
                         }
                     })(n) &&
-                    c < a.zY &&
+                    c < a.Wu &&
                     c > 0,
                 { days: x, hours: m, minutes: E, seconds: h } = (0, i.A)(u, l.A.Millis.SECOND, void 0, !d);
             return d && (0 !== x || 0 !== m || 0 !== E || 0 !== h)
