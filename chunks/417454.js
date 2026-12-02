@@ -32,13 +32,13 @@ var n = s(477900),
     T = s(967144),
     G = s(69282),
     H = s(657048),
-    L = s(1659),
-    z = s(465738),
-    Y = s(34457),
-    O = s(696451),
-    U = s(317525),
-    $ = s(576705),
-    D = s(287809),
+    L = s(465738),
+    z = s(34457),
+    Y = s(696451),
+    O = s(317525),
+    U = s(576705),
+    $ = s(287809),
+    D = s(7864),
     J = s(488926),
     V = s(652215),
     W = s(792996),
@@ -174,16 +174,16 @@ function Z(e) {
         { guild: s, user: t, handleAddRole: o, roleClassName: a, addButtonClassName: d, addButtonIconClassName: u } = e,
         m = (0, c.rm)(`overflow-add-roles-${t.id}`),
         f = (0, x.bG)([_.Ay], () => _.Ay.roleStyle),
-        h = $.A.getHighestRole(s),
-        g = O.Ay.getMember(s.id, t.id);
+        h = U.A.getHighestRole(s),
+        g = Y.Ay.getMember(s.id, t.id);
     function b(e) {
-        return !(0, Y.Oy)(e) && !e.managed && $.A.isRoleHigher(s, h, e) && (null == g || -1 === g.roles.indexOf(e.id));
+        return !(0, z.Oy)(e) && !e.managed && U.A.isRoleHigher(s, h, e) && (null == g || -1 === g.roles.indexOf(e.id));
     }
     return (0, n.jsx)(y.Y, {
         targetElementRef: l,
         renderPopout: (e) => {
             let { closePopout: l } = e;
-            return (0, n.jsx)(z.A, { guild: s, roleStyle: f, roleFilter: b, onSelect: o, onClose: l });
+            return (0, n.jsx)(L.A, { guild: s, roleStyle: f, roleFilter: b, onSelect: o, onClose: l });
         },
         position: "bottom",
         align: "center",
@@ -237,7 +237,7 @@ function ee(e) {
             [o, t.id, s.id],
         ),
         [v, N] = r.useState(null),
-        y = (0, x.yK)([U.A], () => U.A.getManyRoles(t.id, o).sort(L.m)),
+        y = (0, x.yK)([O.A], () => O.A.getManyRoles(t.id, o).sort(D.AT)),
         C = r.useMemo(() => (null != v ? y.slice(0, v) : y), [y, v]),
         w = o.length - C.length;
     r.useLayoutEffect(() => {
@@ -257,9 +257,9 @@ function ee(e) {
         }
         N((l) => (e < C.length ? e : l));
     }, [m, f, C]);
-    let M = D.default.getCurrentUser();
+    let M = $.default.getCurrentUser();
     a()(null != M, "MemberRolesList: currentUser cannot be undefined");
-    let _ = !g && $.A.can(V.xBc.MANAGE_ROLES, t),
+    let _ = !g && U.A.can(V.xBc.MANAGE_ROLES, t),
         E = J.HJ(t, M.id),
         S = r.useMemo(() => `roles-${(0, d.A)()}`, []),
         I = (0, u.Ay)({ id: S, isEnabled: !0, scrollToStart: F, scrollToEnd: F, wrap: !0 }),
@@ -309,7 +309,7 @@ s.d(
     {
         Ay: function (e) {
             return (
-                (0, x.bG)([$.A], () => $.A.getGuildVersion(e.guild?.id)),
+                (0, x.bG)([U.A], () => U.A.getGuildVersion(e.guild?.id)),
                 !1 === e.wrap ? (0, n.jsx)(el, { ...e }) : (0, n.jsx)(ee, { ...e })
             );
         },
