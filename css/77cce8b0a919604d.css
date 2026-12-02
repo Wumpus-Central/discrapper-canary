@@ -1,3 +1,8 @@
+.container_TkORMu {
+    height: 100%;
+    width: 100%
+}
+
 .boxBackdrop_iPIbS8 {
     align-items: center;
     display: flex;
@@ -210,10 +215,6 @@
     background: linear-gradient(180deg, #3e000cbf 0, var(--background-base-lower) 100%)
 }
 
-.macaronGradient_iPIbS8:before {
-    background: linear-gradient(180deg, #001e73 0, var(--background-base-lower) 100%)
-}
-
 .voicemodGradient_iPIbS8:before {
     background: linear-gradient(180deg, #1c163a 0, var(--background-base-lower) 100%)
 }
@@ -327,4 +328,4 @@
     }
 }
 
-/*# sourceMappingURL=447272.36c2d0036b5c3a53.css.map*/
+/*# sourceMappingURL=77cce8b0a919604d.css.map*/

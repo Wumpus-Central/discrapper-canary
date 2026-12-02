@@ -4806,44 +4806,6 @@
     }
   },
   {
-    "name": "2026-10-macaron",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false,
-      "phase": 0
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true,
-        "phase": 1
-      },
-      "2": {
-        "enabled": true,
-        "phase": 2
-      }
-    }
-  },
-  {
-    "name": "2026-10-macaron-non-sub-marketing",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
     "kind": "user",
     "name": "2026-10-mana-badge-refresh",
     "defaultConfig": {

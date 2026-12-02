@@ -1,5 +1,5 @@
 var i,
-    a =
+    l =
         (((i = {}).REFERRAL_PROGRAM = "referralProgram"),
         (i.SERVER_PROFILES = "serverProfiles"),
         (i.SHOW_YOUR_STYLE = "showYourStyle"),
@@ -13,9 +13,8 @@ var i,
         (i.ORB_MULTIPLIER = "orbMultiplier"),
         (i.YOUTUBE = "youtube"),
         (i.XBOX_PARTNER_PASS = "xboxPartnerPass"),
-        (i.MACARON = "macaron"),
         (i.CODE_BLURPLE = "codeBlurple"),
         (i.HEXAGON_CAMPAIGN = "hexagonCampaign"),
         (i.VOICEMOD = "voicemod"),
         i);
-n.d(t, {}, { N: a });
+n.d(t, {}, { N: l });

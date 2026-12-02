@@ -8075,7 +8075,7 @@ let me = (0, h.zZ)(f.X.REDEEM_GIFT_CATEGORY, {
         buildLayout: () => [mn],
     });
 var ml = n(659758),
-    ms = n(858950),
+    ms = n(508699),
     mr = n(517352),
     ma = n(831259),
     mo = n(462887),
