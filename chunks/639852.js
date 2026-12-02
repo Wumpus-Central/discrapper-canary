@@ -32,11 +32,11 @@ var s = n(477900),
     S = n(280905),
     T = n(646764),
     b = n(280249),
-    Q = n(87501),
-    O = n(221596),
+    O = n(87501),
+    Q = n(221596),
     M = n(792996),
-    U = n(50026);
-function F(e) {
+    F = n(50026);
+function U(e) {
     let { rewardCode: t, questContent: n, questId: r, sourceQuestContent: o, className: l, inputClassName: u } = e,
         c = (0, a.bG)([f.A], () => f.A.hidePersonalInformation),
         m = (0, L.wW)();
@@ -76,7 +76,7 @@ function W(e) {
             let e = (0, k.cg)({ quest: t, idx: 0 })?.redemptionLink;
             if ((0, v.uJ)(e)) return null;
             let n = d?.code;
-            return (0, v.uJ)(n) ? e : e.replace(O.mg, encodeURIComponent(n));
+            return (0, v.uJ)(n) ? e : e.replace(Q.mg, encodeURIComponent(n));
         }, [t, d?.code]),
         p = (function (e) {
             let { quest: t, redemptionLink: n, questContent: s, questContentPosition: a, sourceQuestContent: o } = e,
@@ -121,10 +121,10 @@ function W(e) {
                     (0, s.jsx)(l.E, {
                         variant: "body-sm/medium",
                         color: "interactive-text-default",
-                        className: U.V6,
+                        className: F.V6,
                         children: M.intl.string(M.t.srzsU2),
                     }),
-                    (0, s.jsx)(F, { rewardCode: d, questContent: n, questId: t.id, sourceQuestContent: a }),
+                    (0, s.jsx)(U, { rewardCode: d, questContent: n, questId: t.id, sourceQuestContent: a }),
                 ],
             }),
             onClose: u,
@@ -132,7 +132,7 @@ function W(e) {
             children: (0, s.jsx)(l.E, {
                 variant: "body-sm/medium",
                 color: "text-default",
-                className: U.tG,
+                className: F.tG,
                 children: x.A.parse(m, !1, { allowLinks: !0 }),
             }),
         }),
@@ -141,25 +141,25 @@ function W(e) {
 function P(e) {
     let { quest: t, questContent: n, rewardCode: r, sourceQuestContent: i, onClaimInstructions: a } = e;
     return (0, s.jsxs)("div", {
-        className: U.hQ,
+        className: F.hQ,
         children: [
             (0, s.jsx)("div", {
-                className: U.tE,
+                className: F.tE,
                 children: (0, s.jsx)(T.A, {
-                    className: U.Ag,
+                    className: F.Ag,
                     quest: t,
-                    location: O.rE.REWARD_CODE_MODAL,
+                    location: Q.rE.REWARD_CODE_MODAL,
                     questContent: n,
                     sourceQuestContent: i,
                 }),
             }),
             (0, s.jsxs)("div", {
-                className: U.dD,
+                className: F.dD,
                 children: [
                     (0, s.jsx)(u.D, {
                         variant: "heading-xl/semibold",
                         color: "text-strong",
-                        className: U.R_,
+                        className: F.R_,
                         children: M.intl.string(M.t["5j/Zym"]),
                     }),
                     (0, s.jsx)(l.E, {
@@ -169,13 +169,13 @@ function P(e) {
                     }),
                 ],
             }),
-            (0, s.jsx)(F, {
-                className: U.DA,
+            (0, s.jsx)(U, {
+                className: F.DA,
                 rewardCode: r,
                 questContent: n,
                 questId: t.id,
                 sourceQuestContent: i,
-                inputClassName: U.Uy,
+                inputClassName: F.Uy,
             }),
         ],
     });
@@ -185,22 +185,29 @@ function K(e) {
         n,
         i,
         o,
-        { initialQuest: d, questSeriesHero: l, onClose: u, transitionState: C, sourceQuestContent: R } = e,
-        E = (0, N.Kf)(d, l),
-        x = j.uF.REWARD_MODAL,
-        f = (0, a.bG)([I.default], () => I.default.getCurrentUser()),
         {
-            rewardCode: g,
-            isFetchingRewardCode: v,
-            isClaimingQuestReward: y,
+            initialQuest: d,
+            location: l = j.uF.REWARD_MODAL,
+            questSeriesHero: u,
+            onClose: C,
+            transitionState: R,
+            sourceQuestContent: E,
+        } = e,
+        x = (0, N.Kf)(d, u),
+        f = j.uF.REWARD_MODAL,
+        g = (0, a.bG)([I.default], () => I.default.getCurrentUser()),
+        {
+            rewardCode: v,
+            isFetchingRewardCode: y,
+            isClaimingQuestReward: _,
         } = (0, a.cf)([w.A], () => ({
-            rewardCode: w.A.getRewardCode(E.id),
-            isFetchingRewardCode: w.A.isFetchingRewardCode(E.id),
-            isClaimingQuestReward: w.A.isClaimingReward(E.id),
+            rewardCode: w.A.getRewardCode(x.id),
+            isFetchingRewardCode: w.A.isFetchingRewardCode(x.id),
+            isClaimingQuestReward: w.A.isClaimingReward(x.id),
         })),
-        _ = (0, a.bG)([p.A], () => null != l && p.A.isClaimingQuestSeriesReward(l.id)),
-        D = y || _,
-        { hasError: L, setHasError: T } = (function (e) {
+        D = (0, a.bG)([p.A], () => null != u && p.A.isClaimingQuestSeriesReward(u.id)),
+        L = _ || D,
+        { hasError: T, setHasError: M } = (function (e) {
             let {
                     isClaimingReward: t,
                     isFetchingRewardCode: n,
@@ -245,15 +252,15 @@ function K(e) {
                 { claimCode: m, fetchCode: A, hasError: l, setHasError: u }
             );
         })({
-            isClaimingReward: D,
-            isFetchingRewardCode: v,
-            quest: E,
-            questContent: x,
-            rewardCode: g,
-            questSeriesHero: l,
+            isClaimingReward: L,
+            isFetchingRewardCode: y,
+            quest: x,
+            questContent: l,
+            rewardCode: v,
+            questSeriesHero: u,
         });
     ((t = (0, A.A)(() => {
-        T(!0);
+        M(!0);
     })),
         (n = h.default.useIsCaptchaModalOpen()),
         (i = (0, m.Ay)(n)),
@@ -261,42 +268,42 @@ function K(e) {
         r.useEffect(() => {
             o && t();
         }, [o, t]));
-    let M = null == g && (v || D),
-        U = L && !D && !v;
-    return (0, s.jsx)(Q.A, {
-        questSeriesHero: l,
-        onClose: u,
-        transitionState: C,
-        quest: E,
-        sourceQuestContent: R,
-        location: O.rE.REWARD_CODE_MODAL,
-        isRewardContentLoading: M,
+    let F = null == v && (y || L),
+        U = T && !L && !y;
+    return (0, s.jsx)(O.A, {
+        questSeriesHero: u,
+        onClose: C,
+        transitionState: R,
+        quest: x,
+        sourceQuestContent: E,
+        location: Q.rE.REWARD_CODE_MODAL,
+        isRewardContentLoading: F,
         rewardContentHasError: U,
         rewardContent: U
             ? null
             : (0, s.jsx)(b.A, {
-                  rewardName: (0, k.mq)(E.config, f),
+                  rewardName: (0, k.mq)(x.config, g),
                   children: (0, s.jsx)(P, {
-                      quest: E,
-                      questContent: x,
-                      rewardCode: g,
-                      sourceQuestContent: R,
+                      quest: x,
+                      questContent: f,
+                      rewardCode: v,
+                      sourceQuestContent: E,
                       onClaimInstructions: () => {
                           (0, c.mM)(
                               () =>
                                   Promise.resolve((e) =>
                                       (0, s.jsx)(S.R, {
-                                          questOrQuests: E,
-                                          questContent: x,
-                                          sourceQuestContent: R,
+                                          questOrQuests: x,
+                                          questContent: f,
+                                          sourceQuestContent: E,
                                           children: (t) =>
                                               (0, s.jsx)(W, {
                                                   ...e,
                                                   impressionRef: t,
-                                                  quest: E,
-                                                  questContent: x,
-                                                  sourceQuestContent: R,
-                                                  rewardCode: g,
+                                                  quest: x,
+                                                  questContent: f,
+                                                  sourceQuestContent: E,
+                                                  rewardCode: v,
                                               }),
                                       }),
                                   ),

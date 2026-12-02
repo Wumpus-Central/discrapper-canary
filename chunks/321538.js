@@ -98,7 +98,7 @@ async function W(e) {
     }
 }
 function z(e) {
-    let { quest: t, sourceQuestContent: s, questSeriesHero: r } = e;
+    let { quest: t, sourceQuestContent: s, questSeriesHero: r, location: a } = e;
     (0, u.mM)(async () => {
         let { default: e } = await Promise.all([
             n.e(730931),
@@ -310,7 +310,7 @@ function z(e) {
             n.e(536037),
             n.e(482205),
         ]).then(n.bind(n, 639852));
-        return (n) => (0, i.jsx)(e, { ...n, initialQuest: t, sourceQuestContent: s, questSeriesHero: r });
+        return (n) => (0, i.jsx)(e, { ...n, initialQuest: t, sourceQuestContent: s, questSeriesHero: r, location: a });
     });
 }
 function X(e) {

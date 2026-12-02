@@ -27,13 +27,13 @@ var r = n(477900),
     U = n(61387),
     x = n(760914),
     N = n(971276),
-    P = n(590202),
-    k = n(971649),
-    H = n(773545),
-    L = n(651892),
-    R = n(710969),
-    D = n(574112),
-    F = n(417404),
+    H = n(590202),
+    P = n(971649),
+    k = n(773545),
+    R = n(651892),
+    L = n(710969),
+    F = n(574112),
+    D = n(417404),
     w = n(792620),
     B = n(814793),
     q = n(753386),
@@ -47,46 +47,50 @@ function j(e) {
         o = (0, a.bG)([m.default], () => m.default.getCurrentUser()),
         c = o?.hasVerifiedEmailOrPhone(),
         d = o?.verified,
-        f = (0, k.wW)();
+        f = (0, P.wW)();
     return i.useCallback(() => {
         null != t &&
             ((0, E.r)({
                 type: A.F.CLICK_INTERNAL,
                 adCreativeType: l.p.QUEST,
                 adCreativeId: t.id,
-                questContentCTA: P.Cy.CLAIM_REWARD,
+                questContentCTA: H.Cy.CLAIM_REWARD,
                 surfaceId: n,
                 sourceQuestContent: u,
                 impressionId: f(),
                 questContentPosition: r,
                 questContentRowIndex: s,
             }),
-            (0, F.ks)(t.config) && !d
+            (0, D.ks)(t.config) && !d
                 ? (0, M.E)()
                 : c
-                  ? (0, F.K9)(t.config)
+                  ? (0, D.K9)(t.config)
                       ? (0, g.x)()
-                      : (0, F.tU)(t.config)
+                      : (0, D.tU)(t.config)
                         ? (0, G.hJ)(t, n, u)
-                        : (0, F.HG)(t.config)
+                        : (0, D.HG)(t.config)
                           ? (0, G.cf)(t, n, u)
-                          : (0, F.ks)(t.config)
+                          : (0, D.ks)(t.config)
                             ? (0, G.Df)(t, n, u)
-                            : (0, G.rx)({ quest: t, sourceQuestContent: u })
+                            : (0, G.rx)({
+                                  quest: t,
+                                  sourceQuestContent: u,
+                                  location: n === h.uF.QUEST_HOME_HERO_SHELF_QUEST_SERIES ? n : void 0,
+                              })
                   : (0, M.E)());
     }, [t, f, n, r, s, c, d, u]);
 }
 function K(e) {
     return (0, w.vl)(e)
         ? e.config.features.includes(V.Li.CLOUD_GAMING_ACTIVITY)
-            ? { text: W.intl.string(W.t["+qoymD"]), questContentCTA: P.Cy.START_QUEST }
-            : { text: W.intl.string(W.t.E4kW5O), questContentCTA: P.Cy.START_QUEST }
+            ? { text: W.intl.string(W.t["+qoymD"]), questContentCTA: H.Cy.START_QUEST }
+            : { text: W.intl.string(W.t.E4kW5O), questContentCTA: H.Cy.START_QUEST }
         : (0, w.Ov)(e)
-          ? { text: W.intl.string(W.t.CkUzLd), questContentCTA: P.Cy.START_QUEST }
-          : { text: W.intl.string(W.t.l7E81v), questContentCTA: P.Cy.ACCEPT_QUEST };
+          ? { text: W.intl.string(W.t.CkUzLd), questContentCTA: H.Cy.START_QUEST }
+          : { text: W.intl.string(W.t.l7E81v), questContentCTA: H.Cy.ACCEPT_QUEST };
 }
 function $() {
-    return ((0, H.kW)(h.p9.DESKTOP_ACCOUNT_PANEL_AREA), (0, H.r8)(h.p9.DESKTOP_ACCOUNT_PANEL_AREA, h.uF.QUEST_BAR_V2));
+    return ((0, k.kW)(h.p9.DESKTOP_ACCOUNT_PANEL_AREA), (0, k.r8)(h.p9.DESKTOP_ACCOUNT_PANEL_AREA, h.uF.QUEST_BAR_V2));
 }
 function z(e) {
     let { quest: t } = e,
@@ -97,9 +101,9 @@ function z(e) {
     if (null == t) return { isQuestBarVisible: !1, reason: "quest_is_null" };
     let l = t.userStatus?.claimedAt != null;
     if (s && !l) return { isQuestBarVisible: !0, reason: "quest_bar_visible" };
-    if ((0, F.K9)(t.config) && i?.isPurchasedExternally)
+    if ((0, D.K9)(t.config) && i?.isPurchasedExternally)
         return { isQuestBarVisible: !1, reason: "premium_subscription_is_purchased_externally" };
-    let u = null != t.userStatus && (0, R.gO)(t.userStatus, h.uF.QUEST_BAR);
+    let u = null != t.userStatus && (0, L.gO)(t.userStatus, h.uF.QUEST_BAR);
     return l
         ? { isQuestBarVisible: !1, reason: "quest_claimed" }
         : r
@@ -148,15 +152,15 @@ n.d(
     {
         H1: (e, t, n) => {
             let { message: i, xboxURL: s } = (0, U.UX)(),
-                a = (0, k.wW)();
+                a = (0, P.wW)();
             return (0, r.jsx)("span", {
                 onClick: function (r) {
                     let i = r.target;
                     if (i?.tagName?.toLowerCase() !== "a") return;
                     let u =
                         i.getAttribute("href") === s
-                            ? P.Cy.HOW_TO_HELP_ARTICLE_XBOX
-                            : P.Cy.HOW_TO_HELP_ARTICLE_PLAYSTATION;
+                            ? H.Cy.HOW_TO_HELP_ARTICLE_XBOX
+                            : H.Cy.HOW_TO_HELP_ARTICLE_PLAYSTATION;
                     (0, E.r)({
                         type: A.F.CLICK_INTERNAL,
                         adCreativeType: l.p.QUEST,
@@ -172,11 +176,11 @@ n.d(
         },
         Lk: function (e) {
             let { isShareable: t, questId: n, trackingCtx: r } = e,
-                s = (0, k.wW)();
+                s = (0, P.wW)();
             return (0, d.I)(
                 i.useCallback(() => {
                     t &&
-                        ((0, L.Xm)(n, { ...r, impressionId: s() }),
+                        ((0, R.Xm)(n, { ...r, impressionId: s() }),
                         (0, c.P0)({ text: W.intl.string(W.t["+5kSoW"]), variant: "success" }));
                 }, [t, n, r, s]),
                 3e3,
@@ -234,16 +238,16 @@ n.d(
                 }),
                 f = (0, U.RR)({ quest: t }),
                 E = (0, U.fc)(t),
-                A = (0, k.vU)()?.getId(),
+                A = (0, P.vU)()?.getId(),
                 { launchInGameActivity: C } = (0, U.zW)(t),
                 _ = (0, B.vA)(t);
             return i.useMemo(() => {
                 switch (n) {
                     case U.F3.UNACCEPTED:
                         let e = W.intl.string(W.t.kUQLMJ),
-                            i = P.Cy.ACCEPT_QUEST;
+                            i = H.Cy.ACCEPT_QUEST;
                         return (
-                            u && ((e = W.intl.string(W.t.umdNin)), (i = P.Cy.START_QUEST)),
+                            u && ((e = W.intl.string(W.t.umdNin)), (i = H.Cy.START_QUEST)),
                             (o || (0, w.vl)(t)) && ({ text: e, questContentCTA: i } = K(t)),
                             {
                                 text: e,
@@ -274,7 +278,7 @@ n.d(
                                                   questContent: r,
                                                   questContentCTA: i,
                                                   sourceQuestContent: c,
-                                                  sourceQuestContentCTA: P.Cy.ACCEPT_QUEST,
+                                                  sourceQuestContentCTA: H.Cy.ACCEPT_QUEST,
                                                   questContentPosition: s,
                                                   questContentRowIndex: l,
                                               })
@@ -297,11 +301,11 @@ n.d(
                                 text: W.intl.string(W.t.Cfye4v),
                                 tooltipText: null,
                                 onClick: () =>
-                                    (0, D.se)(
+                                    (0, F.se)(
                                         { quest: t },
                                         {
                                             content: r,
-                                            ctaContent: P.Cy.CONNECT_CONSOLE,
+                                            ctaContent: H.Cy.CONNECT_CONSOLE,
                                             position: s,
                                             rowIndex: l,
                                             impressionId: A,
@@ -326,7 +330,7 @@ n.d(
                                         quest: t,
                                         questContent: r,
                                         sourceQuestContent: c,
-                                        sourceQuestContentCTA: P.Cy.WATCH_VIDEO,
+                                        sourceQuestContentCTA: H.Cy.WATCH_VIDEO,
                                     }),
                             };
                         else if (_) {
@@ -350,7 +354,7 @@ n.d(
                         return {
                             tooltipText: null,
                             onClick: d,
-                            text: (0, F.r7)(t.config) ? W.intl.string(W.t.bAGFz3) : W.intl.string(W.t.vTgCWx),
+                            text: (0, D.r7)(t.config) ? W.intl.string(W.t.bAGFz3) : W.intl.string(W.t.vTgCWx),
                         };
                 }
             }, [n, u, f, a, d, t, r, s, l, A, E, o, C, c, _]);

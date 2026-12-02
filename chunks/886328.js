@@ -2049,7 +2049,7 @@ function sw(e) {
                 className: o()(sk.MK, { [sk.q_]: I }),
                 children: (0, r.jsx)(sR.C, {
                     quest: t,
-                    questContent: ee.uF.QUEST_HOME_HERO_SHELF,
+                    questContent: ee.uF.QUEST_HOME_HERO_SHELF_QUEST_SERIES,
                     sourceQuestContent: ee.uF.QUEST_HOME_DESKTOP,
                     questContentPosition: s,
                     onOpen: () => N(!0),
@@ -2182,7 +2182,7 @@ function sw(e) {
                                         value: b,
                                         children: (0, r.jsx)(sD, {
                                             quest: t,
-                                            questContent: ee.uF.QUEST_HOME_HERO_SHELF,
+                                            questContent: ee.uF.QUEST_HOME_HERO_SHELF_QUEST_SERIES,
                                             sourceQuestContent: ee.uF.QUEST_HOME_DESKTOP,
                                             contentPosition: s,
                                         }),
