@@ -45,27 +45,6 @@
     width: 100%
 }
 
-.closeButton_hFq1lM {
-    inset-inline-end: 18px;
-    position: absolute;
-    top: 18px
-}
-
-.heading_hFq1lM {
-    margin-bottom: 4px
-}
-
-.bodyCopy_hFq1lM {
-    margin-bottom: 24px;
-    -webkit-user-select: text;
-    -moz-user-select: text;
-    user-select: text
-}
-
-.errorInput_hFq1lM {
-    border: 1px solid var(--background-feedback-mod-critical) !important
-}
-
 .videoCont_hFq1lM {
     align-items: center;
     background-color: #000;
@@ -292,16 +271,6 @@
     cursor: not-allowed
 }
 
-.videoControlsBtnTooltip_hFq1lM {
-    align-items: center;
-    display: flex;
-    gap: var(--space-4)
-}
-
-.videoControlsBtnTooltipKeyCombo_hFq1lM {
-    transform: translateY(2px)
-}
-
 .volumeControlGroup_hFq1lM {
     align-items: center;
     display: flex
@@ -461,29 +430,6 @@
     .full-motion .volumeWave_hFq1lM {
         transition: opacity var(--motion-spring-subtle-duration) var(--motion-spring-subtle), stroke-dashoffset var(--motion-spring-subtle-duration) var(--motion-spring-subtle)
     }
-}
-
-.contentHeader_hFq1lM {
-    align-items: center;
-    background-image: linear-gradient(90deg, rgba(205, 216, 255, .08) 23%, rgba(35, 36, 40, 0));
-    display: flex;
-    flex-shrink: 0;
-    height: 77px;
-    padding: 4px 24px
-}
-
-.contentHeaderGameInfo_hFq1lM {
-    align-items: center;
-    cursor: pointer;
-    display: flex;
-    min-width: 0;
-    overflow: hidden;
-    width: 100%
-}
-
-.contentHeaderLogotype_hFq1lM {
-    height: 32px;
-    opacity: .9
 }
 
 .full-motion .accentOnHover_hFq1lM {
@@ -764,19 +710,6 @@
     outline-offset: 3px
 }
 
-.closeModalBtnWrapper_hFq1lM {
-    inset-inline-end: max(calc(-50vw + 50% + 8px), calc(max(40px, (100vw - 100%) / 2 - 80px)*-1));
-    position: absolute;
-    top: calc(-50vh - -50% - -80px);
-    z-index: 1
-}
-
-.inactivePoster_hFq1lM {
-    display: block;
-    height: 100%;
-    width: 100%
-}
-
 .inactivePlayButton_hFq1lM {
     background-color: var(--black);
     border-radius: var(--radius-round);
@@ -984,4 +917,4 @@
     }
 }
 
-/*# sourceMappingURL=734818.cf51f3040b58d2f4.css.map*/
+/*# sourceMappingURL=734818.ecadec059b1c801f.css.map*/

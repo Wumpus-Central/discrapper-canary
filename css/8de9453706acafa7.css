@@ -113,12 +113,6 @@
     pointer-events: all
 }
 
-.wreathIcon_BSEPzZ {
-    height: 24px;
-    margin-inline: -4px 4px;
-    width: 24px
-}
-
 .rightContent_BSEPzZ {
     flex: 0 0 auto;
     height: 20px;
@@ -201,27 +195,6 @@
     flex: 0 0 auto;
     height: 12px;
     width: 12px
-}
-
-.background_BSEPzZ {
-    background-color: transparent
-}
-
-.backgroundAnimation_BSEPzZ {
-    opacity: .5
-}
-
-.backgroundWrapper_BSEPzZ {
-    pointer-events: none
-}
-
-.rewardHighlightLogotypeHeightBoost_BSEPzZ {
-    height: 32px;
-    max-width: 130px
-}
-
-.rewardHighlightLogotype_BSEPzZ {
-    height: 24px
 }
 
 .partnerBranding_BSEPzZ {
@@ -311,4 +284,4 @@
     width: 20px
 }
 
-/*# sourceMappingURL=d181835032b7356b.css.map*/
+/*# sourceMappingURL=8de9453706acafa7.css.map*/
