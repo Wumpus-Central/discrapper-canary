@@ -1831,20 +1831,20 @@ function i_(e) {
         X = (0, nj.Hy)({ location: "UserProfileAccountPopout" }),
         Z = (0, K.FX)("UserProfileAccountPopout"),
         J = (0, t2.A)((e) => e.shouldScrollToOrbsMenuItem),
-        { enabled: ee } = nz.useConfig({ location: "UserProfileAccountPopout" }),
-        et = (0, tl.sw)(),
-        [en, ei] = (0, tZ.kn)([d.M.DISPLAY_NAME_STYLES_FLYWHEEL_EDIT_PROFILE_NEW_BADGE], {
+        { enabled: ee, hideActivity: et } = nz.useConfig({ location: "UserProfileAccountPopout" }),
+        en = (0, tl.sw)(),
+        [ei, el] = (0, tZ.kn)([d.M.DISPLAY_NAME_STYLES_FLYWHEEL_EDIT_PROFILE_NEW_BADGE], {
             groupName: void 0,
             bypassAutoDismiss: !0,
         }),
-        el = l.useId(),
-        ea =
+        ea = l.useId(),
+        es =
             Z &&
             (0, i.jsx)(nv.A.Overlay, {
                 className: eq.g0,
                 children: (0, i.jsx)(eX, { children: (0, i.jsx)(ti, { onClose: n }) }),
             }),
-        es = (0, i.jsx)(e$, {
+        eo = (0, i.jsx)(e$, {
             action: "PRESS_SET_STATUS",
             label: (0, i.jsx)(id, {}),
             sublabel: null != y && y,
@@ -1892,7 +1892,7 @@ function i_(e) {
                   }
                 : void 0,
         }),
-        eo =
+        eu =
             M &&
             (0, i.jsx)(e$, {
                 action: "PRESS_VIEW_BADGES",
@@ -1923,11 +1923,11 @@ function i_(e) {
                         (0, eF.openBadgeDirectoryModal)({ viewingCurrentUserBadges: !0 }));
                 },
             }),
-        eu = (0, i.jsx)(tz, { onClose: n, popoutContainerRef: E }),
-        ec =
+        ec = (0, i.jsx)(tz, { onClose: n, popoutContainerRef: E }),
+        ed =
             X &&
             (0, i.jsx)(nF, { popoutContainerRef: E, scrollerRef: G, shouldScrollIntoView: J, onCloseAccountPopout: n }),
-        ed = (0, i.jsx)(e$, {
+        em = (0, i.jsx)(e$, {
             action: "PRESS_SWITCH_ACCOUNTS",
             icon: ey.UserCircleIcon,
             label: eY.intl.string(eY.t.oMNyYN),
@@ -1944,7 +1944,7 @@ function i_(e) {
                 });
             },
         }),
-        em =
+        ef =
             !__OVERLAY__ &&
             n_.p5 &&
             I &&
@@ -1966,12 +1966,12 @@ function i_(e) {
             isLoaded: h?.isLoaded,
             children: (0, i.jsxs)(eS.l, {
                 ref: E,
-                "aria-labelledby": el,
+                "aria-labelledby": ea,
                 className: a()(eq.jC, u),
                 "data-layer": "base",
                 children: [
                     (0, i.jsx)(A.A, {
-                        children: (0, i.jsx)(eI.H, { id: el, children: eY.intl.string(eY.t["5fWB8U"]) }),
+                        children: (0, i.jsx)(eI.H, { id: ea, children: eY.intl.string(eY.t["5fWB8U"]) }),
                     }),
                     (0, i.jsxs)(eI.F, {
                         children: [
@@ -2007,7 +2007,7 @@ function i_(e) {
                                         children: [
                                             (0, i.jsx)(nh.A, { userId: t.id }),
                                             (0, i.jsx)(nC.Ay, {
-                                                className: eq.eF,
+                                                className: ee ? void 0 : eq.eF,
                                                 user: t,
                                                 displayName: nH.Ay.getName(void 0, null, t),
                                                 onClickName: m ? void 0 : Y,
@@ -2022,24 +2022,27 @@ function i_(e) {
                                                 }),
                                             }),
                                             (0, i.jsx)(np.A, { isPremiumUser: O, onInteraction: n }),
-                                            (0, i.jsx)(nI.A, {
-                                                userId: t.id,
-                                                userBio: h?.bio,
-                                                hidePersonalInformation: T,
-                                                onClose: n,
-                                            }),
-                                            q &&
+                                            !ee &&
+                                                (0, i.jsx)(nI.A, {
+                                                    userId: t.id,
+                                                    userBio: h?.bio,
+                                                    hidePersonalInformation: T,
+                                                    onClose: n,
+                                                }),
+                                            !ee &&
+                                                q &&
                                                 (0, i.jsx)(nA.A, {
                                                     user: t,
                                                     widgets: h?.widgets,
                                                     onOpenUserProfileModal: Y,
                                                 }),
-                                            (0, i.jsx)(ng.A, {
-                                                user: t,
-                                                currentUser: t,
-                                                onOpenUserProfileModal: Y,
-                                                onClose: n,
-                                            }),
+                                            !et &&
+                                                (0, i.jsx)(ng.A, {
+                                                    user: t,
+                                                    currentUser: t,
+                                                    onOpenUserProfileModal: Y,
+                                                    onClose: n,
+                                                }),
                                             ee
                                                 ? (0, i.jsxs)(i.Fragment, {
                                                       children: [
@@ -2055,31 +2058,31 @@ function i_(e) {
                                                                       icon: ej.PencilIcon,
                                                                       text: eY.intl.string(eY.t.s5vZlQ),
                                                                       "aria-label":
-                                                                          null != en
+                                                                          null != ei
                                                                               ? `${eY.intl.string(eY.t.s5vZlQ)}, ${eY.intl.string(eY.t.y2b7CA)}`
                                                                               : void 0,
                                                                       onClick: function () {
-                                                                          (null != en && ei(ir.i.TAKE_ACTION), $());
+                                                                          (null != ei && el(ir.i.TAKE_ACTION), $());
                                                                       },
                                                                   }),
-                                                                  null != en && (0, i.jsx)(eR.N, { className: eq.zW }),
+                                                                  null != ei && (0, i.jsx)(eR.N, { className: eq.zW }),
                                                               ],
                                                           }),
                                                           (0, i.jsxs)("div", {
                                                               className: eq.T_,
                                                               children: [
-                                                                  ea,
-                                                                  (M || X || et) &&
+                                                                  es,
+                                                                  (M || X || en) &&
                                                                       (0, i.jsx)(nv.A.Overlay, {
                                                                           className: eq.g0,
                                                                           children: (0, i.jsxs)(eX, {
-                                                                              children: [eo, ec, eu],
+                                                                              children: [eu, ed, ec],
                                                                           }),
                                                                       }),
                                                                   (0, i.jsx)(nv.A.Overlay, {
                                                                       className: eq.g0,
                                                                       children: (0, i.jsxs)(eX, {
-                                                                          children: [es, ed, em],
+                                                                          children: [eo, em, ef],
                                                                       }),
                                                                   }),
                                                               ],
@@ -2089,7 +2092,7 @@ function i_(e) {
                                                 : (0, i.jsxs)("div", {
                                                       className: eq.T_,
                                                       children: [
-                                                          ea,
+                                                          es,
                                                           (0, i.jsx)(nv.A.Overlay, {
                                                               className: eq.g0,
                                                               children: (0, i.jsxs)(eX, {
@@ -2099,7 +2102,7 @@ function i_(e) {
                                                                           label: eY.intl.string(eY.t.s5vZlQ),
                                                                           icon: ej.PencilIcon,
                                                                           trailing:
-                                                                              null != en
+                                                                              null != ei
                                                                                   ? (0, i.jsx)("div", {
                                                                                         className: eq.IO,
                                                                                         "aria-hidden": !0,
@@ -2110,20 +2113,20 @@ function i_(e) {
                                                                                     })
                                                                                   : null,
                                                                           onClick: () => {
-                                                                              (null != en && ei(ir.i.TAKE_ACTION), $());
+                                                                              (null != ei && el(ir.i.TAKE_ACTION), $());
                                                                           },
                                                                           ref: U,
                                                                       }),
-                                                                      es,
                                                                       eo,
                                                                       eu,
                                                                       ec,
+                                                                      ed,
                                                                   ],
                                                               }),
                                                           }),
                                                           (0, i.jsx)(nv.A.Overlay, {
                                                               className: eq.g0,
-                                                              children: (0, i.jsxs)(eX, { children: [ed, em] }),
+                                                              children: (0, i.jsxs)(eX, { children: [em, ef] }),
                                                           }),
                                                       ],
                                                   }),
@@ -3089,7 +3092,7 @@ function l4(e) {
         }, [a]),
         g = ef.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, l9.A)("1796204510962", !0);
+        let e = (0, l9.A)("1796205331607", !0);
         t =
             null != e
                 ? eY.intl.formatToPlainString(eY.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
