@@ -351,7 +351,6 @@ class p extends s.G {
             { no: 2, name: "subheader", kind: "scalar", T: 9 },
             { no: 3, name: "video_link", kind: "scalar", T: 9 },
             { no: 4, name: "help_article_id", kind: "scalar", T: 9 },
-            { no: 5, name: "feature_cards", kind: "message", repeat: 1, T: () => u },
             { no: 6, name: "button", kind: "message", T: () => l.$J },
             { no: 8, name: "hero_art_video_link_light_theme", kind: "scalar", T: 9 },
             { no: 9, name: "hero_art_image_link_dark_theme", kind: "scalar", T: 9 },
@@ -366,6 +365,7 @@ class p extends s.G {
             { no: 21, name: "modal_top_pill_localized", kind: "message", T: () => d.X },
             { no: 7, name: "dismiss_key", kind: "scalar", T: 9 },
             { no: 12, name: "body", kind: "scalar", T: 9 },
+            { no: 5, name: "feature_cards", kind: "message", repeat: 1, T: () => u },
         ]);
     }
     create(e) {
@@ -374,7 +374,6 @@ class p extends s.G {
             subheader: "",
             videoLink: "",
             helpArticleId: "",
-            featureCards: [],
             heroArtVideoLinkLightTheme: "",
             heroArtImageLinkDarkTheme: "",
             heroArtImageLinkLightTheme: "",
@@ -382,6 +381,7 @@ class p extends s.G {
             heroArtVideoSubtitles: [],
             dismissKey: "",
             body: "",
+            featureCards: [],
         };
         return (
             globalThis.Object.defineProperty(t, a.$, { enumerable: !1, value: this }),
@@ -406,9 +406,6 @@ class p extends s.G {
                     break;
                 case 4:
                     a.helpArticleId = e.string();
-                    break;
-                case 5:
-                    a.featureCards.push(u.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 6:
                     a.button = l.$J.internalBinaryRead(e, e.uint32(), n, a.button);
@@ -452,6 +449,9 @@ class p extends s.G {
                 case 12:
                     a.body = e.string();
                     break;
+                case 5:
+                    a.featureCards.push(u.internalBinaryRead(e, e.uint32(), n));
+                    break;
                 default:
                     let s = n.readUnknownField;
                     if ("throw" === s)
@@ -466,10 +466,8 @@ class p extends s.G {
         ("" !== e.header && t.tag(1, i.O0.LengthDelimited).string(e.header),
             "" !== e.subheader && t.tag(2, i.O0.LengthDelimited).string(e.subheader),
             "" !== e.videoLink && t.tag(3, i.O0.LengthDelimited).string(e.videoLink),
-            "" !== e.helpArticleId && t.tag(4, i.O0.LengthDelimited).string(e.helpArticleId));
-        for (let r = 0; r < e.featureCards.length; r++)
-            u.internalBinaryWrite(e.featureCards[r], t.tag(5, i.O0.LengthDelimited).fork(), n).join();
-        (e.button && l.$J.internalBinaryWrite(e.button, t.tag(6, i.O0.LengthDelimited).fork(), n).join(),
+            "" !== e.helpArticleId && t.tag(4, i.O0.LengthDelimited).string(e.helpArticleId),
+            e.button && l.$J.internalBinaryWrite(e.button, t.tag(6, i.O0.LengthDelimited).fork(), n).join(),
             "" !== e.heroArtVideoLinkLightTheme && t.tag(8, i.O0.LengthDelimited).string(e.heroArtVideoLinkLightTheme),
             "" !== e.heroArtImageLinkDarkTheme && t.tag(9, i.O0.LengthDelimited).string(e.heroArtImageLinkDarkTheme),
             "" !== e.heroArtImageLinkLightTheme && t.tag(10, i.O0.LengthDelimited).string(e.heroArtImageLinkLightTheme),
@@ -487,6 +485,8 @@ class p extends s.G {
                 d.X.internalBinaryWrite(e.modalTopPillLocalized, t.tag(21, i.O0.LengthDelimited).fork(), n).join(),
             "" !== e.dismissKey && t.tag(7, i.O0.LengthDelimited).string(e.dismissKey),
             "" !== e.body && t.tag(12, i.O0.LengthDelimited).string(e.body));
+        for (let r = 0; r < e.featureCards.length; r++)
+            u.internalBinaryWrite(e.featureCards[r], t.tag(5, i.O0.LengthDelimited).fork(), n).join();
         let r = n.writeUnknownFields;
         return (!1 !== r && (!0 == r ? i.f$.onWrite : r)(this.typeName, e, t), t);
     }
