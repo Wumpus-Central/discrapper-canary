@@ -1820,6 +1820,7 @@ function sI(e) {
                                                     questContent: ee.uF.QUEST_HOME_HERO_SHELF,
                                                     sourceQuestContent: ee.uF.QUEST_HOME_HERO_SHELF,
                                                     className: sO.x6,
+                                                    autoplay: x,
                                                     fullWidth: !0,
                                                 }),
                                                 (0, r.jsx)("div", {
