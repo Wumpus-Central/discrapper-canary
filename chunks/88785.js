@@ -921,49 +921,80 @@ function tW(e) {
         }, [n.config, v]),
         { completedRatio: S, completedRatioDisplay: N } = (0, eT.O9)(n),
         p = i.useMemo(() => (0, tH.wo)(n.config, v), [n.config, v]),
-        O = (0, eQ.WS)(),
-        T = (0, tI.wW)(),
-        { isHovering: b, hoverProps: A } = tq(
-            i.useCallback(
-                (e) => {
-                    O({
-                        adContentId: t,
-                        relatedQuestId: n.id,
-                        adCreativeType: m.p.QUEST_HOME_HERO,
-                        event: e ? eW.HAw.QUEST_HOVER : eW.HAw.QUEST_HOVER_OFF,
-                        properties: {
-                            content_id: ee.uF.QUEST_HOME_HERO_SHELF,
-                            content_name: (0, et.jO)(ee.uF.QUEST_HOME_HERO_SHELF),
-                            content_position: l,
-                        },
-                        sourceQuestContent: ee.uF.QUEST_HOME_HERO_SHELF,
-                    });
-                },
-                [t, O, l, n.id],
-            ),
-        ),
-        { hoverSpring: I } = (0, e3.z)({ hoverSpring: +!!b, config: $.config.gentle }),
-        R = i.useCallback(() => {
-            (s(n.id),
-                (0, eR.r)({
-                    type: eH.F.CLICK_INTERNAL,
-                    adCreativeType: m.p.QUEST_HOME_HERO,
-                    adCreativeId: t,
-                    relatedQuestId: n.id,
-                    questContentCTA: et.Cy.VIEW_QUESTS,
-                    surfaceId: ee.uF.QUEST_HOME_HERO_SHELF,
-                    sourceQuestContent: ee.uF.QUEST_HOME_HERO_SHELF,
-                    questContentPosition: l,
-                    impressionId: T(),
-                }));
-        }, [s, t, n.id, l, T]);
+        {
+            isHovering: O,
+            hoverProps: T,
+            handleClick: b,
+        } = (function (e) {
+            let { heroId: t, questId: n, contentPosition: s, onQuestCtaClick: l } = e,
+                r = (0, eQ.WS)(),
+                a = (0, tI.wW)(),
+                o = i.useCallback(
+                    (e) => {
+                        r({
+                            adContentId: t,
+                            relatedQuestId: n,
+                            adCreativeType: m.p.QUEST_HOME_HERO,
+                            event: e ? eW.HAw.QUEST_HOVER : eW.HAw.QUEST_HOVER_OFF,
+                            properties: {
+                                content_id: ee.uF.QUEST_HOME_HERO_SHELF,
+                                content_name: (0, et.jO)(ee.uF.QUEST_HOME_HERO_SHELF),
+                                content_position: s,
+                            },
+                            sourceQuestContent: ee.uF.QUEST_HOME_HERO_SHELF,
+                        });
+                    },
+                    [t, r, s, n],
+                ),
+                [c, u] = i.useState(!1),
+                [d, h] = i.useState(!1),
+                E = c || d,
+                x = i.useRef(!1);
+            return (
+                i.useEffect(() => {
+                    x.current !== E && ((x.current = E), o(E));
+                }, [E, o]),
+                {
+                    isHovering: E,
+                    hoverProps: i.useMemo(
+                        () => ({
+                            onMouseEnter: () => u(!0),
+                            onMouseLeave: () => u(!1),
+                            onPointerDown: () => h(!1),
+                            onFocus: (e) => {
+                                e.target.matches(":focus-visible") && h(!0);
+                            },
+                            onBlur: (e) => {
+                                e.currentTarget.contains(e.relatedTarget) || h(!1);
+                            },
+                        }),
+                        [],
+                    ),
+                    handleClick: i.useCallback(() => {
+                        (l(n),
+                            (0, eR.r)({
+                                type: eH.F.CLICK_INTERNAL,
+                                adCreativeType: m.p.QUEST_HOME_HERO,
+                                adCreativeId: t,
+                                relatedQuestId: n,
+                                questContentCTA: et.Cy.VIEW_QUESTS,
+                                surfaceId: ee.uF.QUEST_HOME_HERO_SHELF,
+                                sourceQuestContent: ee.uF.QUEST_HOME_HERO_SHELF,
+                                questContentPosition: s,
+                                impressionId: a(),
+                            }));
+                    }, [l, t, n, s, a]),
+                }
+            );
+        })({ heroId: t, questId: n.id, contentPosition: l, onQuestCtaClick: s }),
+        { hoverSpring: A } = (0, e3.z)({ hoverSpring: +!!O, config: $.config.gentle });
     return (0, r.jsxs)(eA.D, {
         tag: "div",
         className: o()(tP.FW, tP.$R, a),
-        onClick: R,
+        onClick: b,
         "aria-label": ea.intl.string(ea.t["th2+0j"]),
         [to]: !0,
-        ...A,
+        ...T,
         children: [
             (0, r.jsx)("div", { className: tP.hu }),
             (0, r.jsxs)(j.B, {
@@ -972,24 +1003,24 @@ function tW(e) {
                 children: [
                     (0, r.jsx)(tf.E, { type: { text: _ } }),
                     (0, r.jsx)($.animated.div, {
-                        style: { opacity: (0, tQ.a)(I.to([0, 1], [1, 0])) },
+                        style: { opacity: (0, tQ.a)(A.to([0, 1], [1, 0])) },
                         children: (0, r.jsx)(tf.E, { type: { text: g }, icon: tv.ClockIcon }),
                     }),
                 ],
             }),
             (0, r.jsx)($.animated.div, {
                 className: tP.Tr,
-                style: { transform: I.to([0, 1], [1, 1.1]).to((e) => `scale(${e})`) },
+                style: { transform: A.to([0, 1], [1, 1.1]).to((e) => `scale(${e})`) },
                 children: (0, r.jsx)(tM.A, {
                     percentComplete: S,
-                    overlayText: b && null != p ? `${p}` : void 0,
+                    overlayText: O && null != p ? `${p}` : void 0,
                     size: 120,
                     children: (0, r.jsx)(ty.A, {
                         quest: n,
                         location: tk.rE.QUEST_HOME_HERO_SHELF_DESKTOP,
                         questContent: ee.uF.QUEST_HOME_HERO_SHELF,
                         sourceQuestContent: ee.uF.QUEST_HOME_HERO_SHELF,
-                        autoplay: b,
+                        autoplay: O,
                         fullWidth: !0,
                     }),
                 }),
@@ -997,8 +1028,8 @@ function tW(e) {
             (0, r.jsx)($.animated.div, {
                 className: tP.tw,
                 style: {
-                    opacity: (0, tQ.a)(I.to([0, 1], [1, 0])),
-                    transform: I.to([0, 1], [1, 0.9]).to((e) => `scale(${e})`),
+                    opacity: (0, tQ.a)(A.to([0, 1], [1, 0])),
+                    transform: A.to([0, 1], [1, 0.9]).to((e) => `scale(${e})`),
                     transformOrigin: "bottom left",
                 },
                 children: (0, r.jsxs)(j.B, {
@@ -1063,11 +1094,11 @@ function tW(e) {
             }),
             (0, r.jsx)($.animated.div, {
                 className: tP.um,
-                style: { transform: I.to([0, 1], [100, 0]).to((e) => `translateY(${e}%)`) },
+                style: { transform: A.to([0, 1], [100, 0]).to((e) => `translateY(${e}%)`) },
                 children: (0, r.jsx)(f.$, {
                     fullWidth: !0,
                     onClick: (e) => {
-                        (e.stopPropagation(), R());
+                        (e.stopPropagation(), b());
                     },
                     text: ea.intl.string(ea.t["th2+0j"]),
                 }),
