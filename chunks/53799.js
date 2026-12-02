@@ -576,19 +576,40 @@ let eR = (0, z.L_)((e, t, n) => {
         },
         queryGroupDMs(e) {
             let { query: t, limit: n = 10, fuzzy: i = !0, filter: r = el, boosters: a = {} } = e,
-                s = (0, et.sS)((0, et.S8)(t.toLocaleLowerCase())),
-                o = {
+                s = (0, et.sS)((0, et.S8)(t.toLocaleLowerCase()));
+            function o(e) {
+                return (0, et.sS)((0, et.S8)(e.toLocaleLowerCase()));
+            }
+            let d = (function (e) {
+                    let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
+                        n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : (e) => e;
+                    return e
+                        .split(/[\s,]+/)
+                        .filter((e) => "" !== e)
+                        .map((e) => {
+                            let i = n(e),
+                                r = t && e.length >= 6 ? n(e.slice(0, -1)) : i;
+                            return { text: i, prefix: r, wholeWord: e.length < 3 };
+                        });
+                })(t, i, o),
+                E = l().memoize((e) => {
+                    let t = K.default.getUser(e);
+                    return [t?.username, en.Ay.getGlobalName(t), j.A.getNickname(e), ...x.Ay.getNicknames(e)]
+                        .filter(X.Vq)
+                        .map(o);
+                }),
+                A = {
                     exactQuery: RegExp(`^${Z.A.escape(s)}`, "i"),
                     containQuery: RegExp(Z.A.escape(s), "i"),
                     queryLower: s,
                 },
-                d = l()(_.A.getMutablePrivateChannels()).values().value(),
-                E = [];
-            for (let e of d) {
+                f = l()(_.A.getMutablePrivateChannels()).values().value(),
+                h = [];
+            for (let e of f) {
                 if (!e.isMultiUserDM() || !r(e)) continue;
                 let t = (0, u.m1)(e, K.default, j.A).toLocaleLowerCase(),
                     n = (0, et.sS)((0, et.S8)(t)),
-                    s = eg(n, o, i),
+                    s = eg(n, A, i),
                     l = [];
                 for (let t of e.recipients) {
                     let e = K.default.getUser(t);
@@ -599,19 +620,50 @@ let eR = (0, z.L_)((e, t, n) => {
                     (null != n && l.push(n), null != i && l.push(i), null != r && l.push(r));
                 }
                 for (let e of l) {
-                    let t = Math.min(5, eg((0, et.sS)((0, et.S8)(e.toLocaleLowerCase())), o, i));
+                    let t = Math.min(5, eg((0, et.sS)((0, et.S8)(e.toLocaleLowerCase())), A, i));
                     t > s && (s = t);
                 }
-                s > 0 &&
-                    E.push({
-                        type: ei.rD.GROUP_DM,
-                        record: e,
-                        score: ef(s, a[e.id]),
-                        comparator: (0, u.m1)(e, K.default, j.A),
-                        sortable: n,
-                    });
+                (d.length > 1 &&
+                    (function (e, t) {
+                        if (e.length > t.length) return !1;
+                        let n = e.map((e) =>
+                                t.flatMap((t, n) =>
+                                    t.some((t) =>
+                                        (function (e, t) {
+                                            let { text: n, prefix: i, wholeWord: r } = e;
+                                            return t
+                                                .split(/\s+/)
+                                                .some((e) => (r ? e === n : e.length >= n.length && e.startsWith(i)));
+                                        })(e, t),
+                                    )
+                                        ? [n]
+                                        : [],
+                                ),
+                            ),
+                            i = new Map();
+                        return e.every((e, t) =>
+                            (function e(t, r) {
+                                for (let a of n[t]) {
+                                    if (r.has(a)) continue;
+                                    r.add(a);
+                                    let n = i.get(a);
+                                    if (null == n || e(n, r)) return (i.set(a, t), !0);
+                                }
+                                return !1;
+                            })(t, new Set()),
+                        );
+                    })(d, e.recipients.map(E)) &&
+                    (s = Math.max(s, 8)),
+                    s > 0 &&
+                        h.push({
+                            type: ei.rD.GROUP_DM,
+                            record: e,
+                            score: ef(s, a[e.id]),
+                            comparator: (0, u.m1)(e, K.default, j.A),
+                            sortable: n,
+                        }));
             }
-            return (E.sort(c.A), E.length > n && (E.length = n), E);
+            return (h.sort(c.A), h.length > n && (h.length = n), h);
         },
         queryApplications(e) {
             let { query: t, limit: n = 10, fuzzy: i = !0, filter: r = el } = e,

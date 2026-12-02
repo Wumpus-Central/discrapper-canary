@@ -193,7 +193,7 @@ var q = n(435558),
     j = n(537652),
     H = n(166862),
     U = n(545152),
-    W = n(997625),
+    W = n(53799),
     G = n(74448);
 let P = { results: { choices: [] } },
     Q = { results: { choices: [], isLoading: !0 } },
@@ -965,11 +965,11 @@ function e4(e) {
         "aria-label": r,
     });
 }
-var e6 = n(696451),
-    e8 = n(427262);
-let e7 = {
+var e8 = n(696451),
+    e6 = n(427262);
+let e3 = {
     sentinel: "@",
-    stores: [e6.Ay],
+    stores: [e8.Ay],
     matches: (e, t, n, l, i) =>
         i.mentions.user !== a.Vf.DENY || i.mentions.role !== a.eP.DENY || i.mentions.global !== a.VN.DENY,
     queryResults(e, t, n, l, i) {
@@ -1105,7 +1105,7 @@ let e7 = {
                 (l = m.hidePersonalInformation),
                 W.Ay.hasSameRoleAsUsername(n, t)
                     ? `@${t.tag}`
-                    : `@${e8.Ay.getUserTag(t, { identifiable: l ? "never" : "always" })}`),
+                    : `@${e6.Ay.getUserTag(t, { identifiable: l ? "never" : "always" })}`),
                 ((i = y.user), `<@${i.id}>`),
             );
         } else if (null != h)
@@ -1133,7 +1133,7 @@ let e7 = {
         return -1 === r ? null : t.length + r;
     },
 };
-var e3 = n(307731);
+var e7 = n(307731);
 let e5 = { results: { command: null, stickers: [] } };
 function e9(e, t) {
     return (0, c.jsx)(O.A, { sticker: e, isInteracting: t, size: 40 });
@@ -1470,7 +1470,7 @@ let tp = [
         [a.DB.STICKERS]: te,
         [a.DB.GIFS]: eX,
         [a.DB.LEGACY_COMMANDS]: e2,
-        [a.DB.MENTIONS]: e7,
+        [a.DB.MENTIONS]: e3,
         [a.DB.REACTIONS]: {
             sentinel: "+:",
             matches: (e, t, n, l, i) =>
@@ -1481,7 +1481,7 @@ let tp = [
                 let { emojis: r } = W.Ay.queryEmojiResults({
                     query: n,
                     channel: e,
-                    intention: e3.EmojiIntention.REACTION,
+                    intention: e7.EmojiIntention.REACTION,
                     maxCount: 50,
                 });
                 return { results: { emojis: r.unlocked } };
@@ -1758,7 +1758,7 @@ function tA(e) {
                 }
             } else if (e === a.DB.EMOJIS_AND_STICKERS) {
                 if (
-                    (null != r && r.length > 0 && (0, u.K)(e3.Vl.AutocompleteTyped),
+                    (null != r && r.length > 0 && (0, u.K)(e7.Vl.AutocompleteTyped),
                     null != r && tg({ type: e, channel: t, guild: n, query: r, isAtStart: s, options: l }))
                 ) {
                     p = { type: e, typeInfo: y, query: r.substring(y.sentinel?.length ?? 0) };
