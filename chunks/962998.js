@@ -80,6 +80,9 @@ n.d(
                 console.warn("[conjure] could not record sent patch notes", e, t);
             }
         },
+        JP: function (e) {
+            return S.has(e);
+        },
         Mz: y,
         Nc: E,
         TV: function (e, t) {

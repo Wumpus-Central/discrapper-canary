@@ -1,9 +1,10 @@
 (n.d(t, {
-    Bn: () => ef,
-    Ay: () => eE,
+    Bn: () => ey,
+    Ay: () => eT,
     ensureConnection: () => el,
     fu: () => eu,
     P6: () => e_,
+    y5: () => eE,
     dv: () => ea,
     Wx: () => ec,
     r2: () => ep,
@@ -35,8 +36,8 @@ var r = n(158390),
     N = n(962998),
     C = n(991238),
     k = n(416473),
-    R = n(525530),
-    w = n(743082),
+    w = n(525530),
+    R = n(743082),
     A = n(385081),
     v = n(519325);
 class U {
@@ -198,8 +199,8 @@ let K = {
         ...N.qy,
         ...C.Wh,
         ...k.Rd,
-        ...R.ow,
-        ...w.WO,
+        ...w.ow,
+        ...R.WO,
         ...p.V5,
     },
     z = {
@@ -284,28 +285,30 @@ function ee(e) {
     if (null == n) {
         var s;
         let t = new P.u();
-        ((n = {
-            ws: t,
-            backoff: new r.A(1e3, 3e4),
-            heartbeat: new U(
-                () => t.sendPing(),
-                () => {
-                    let t = G.get(e);
-                    null != t && (t.ws.close(), Z(e, t));
-                },
-            ),
-            helloSeen: !1,
-            disposed: !1,
-            reconnectPending: !1,
-            pendingSends: [],
-            pendingEvents: [],
-            pendingModelSettings: null,
-            pendingTemplatePrep: null,
-            warmTemplateId: null,
-            debugOnDemand: !1,
-            endedTurnIds: new Set(),
-            accessRefusedUserId: null,
-        }),
+        ((ef ??= setInterval(eS, 6e4)),
+            (n = {
+                lastUsedAt: Date.now(),
+                ws: t,
+                backoff: new r.A(1e3, 3e4),
+                heartbeat: new U(
+                    () => t.sendPing(),
+                    () => {
+                        let t = G.get(e);
+                        null != t && (t.ws.close(), Z(e, t));
+                    },
+                ),
+                helloSeen: !1,
+                disposed: !1,
+                reconnectPending: !1,
+                pendingSends: [],
+                pendingEvents: [],
+                pendingModelSettings: null,
+                pendingTemplatePrep: null,
+                warmTemplateId: null,
+                debugOnDemand: !1,
+                endedTurnIds: new Set(),
+                accessRefusedUserId: null,
+            }),
             G.set(e, n),
             (0, M.Sm)(e, n.ws),
             (s = et),
@@ -560,6 +563,7 @@ function el(e) {
     let { templateId: t } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
         n = G.get(e);
     if (null == n) return void ee(e, t ?? null);
+    n.lastUsedAt = Date.now();
     let r = W.get(e);
     ("closed" !== r && "failed" !== r) || n.reconnectPending || eo(n, l.default.getCurrentUser()?.id) || ee(e);
 }
@@ -645,10 +649,32 @@ function e_(e) {
     let n = G.get(e);
     return null != n && "open" === W.get(e) && (eh.set(e, t), n.ws.sendLoadHistory(t), !0);
 }
-function ef(e) {
+let ef = null,
+    eg = new Map();
+function eE(e) {
+    return (
+        eg.set(e, (eg.get(e) ?? 0) + 1),
+        el(e),
+        () => {
+            let t = (eg.get(e) ?? 1) - 1;
+            t > 0 ? eg.set(e, t) : eg.delete(e);
+            let n = G.get(e);
+            null != n && (n.lastUsedAt = Date.now());
+        }
+    );
+}
+function eS() {
+    let e = Date.now();
+    for (let [t, n] of Array.from(G))
+        eg.has(t) || null != n.runningTurnId || n.pendingSends.length > 0 || (0, N.JP)(t) || c.A.isThinking(t)
+            ? (n.lastUsedAt = e)
+            : e - n.lastUsedAt >= 6e5 && ei(t);
+    0 === G.size && null != ef && (clearInterval(ef), (ef = null));
+}
+function ey(e) {
     ei(e);
 }
-class eg extends s.Ay.Store {
+class em extends s.Ay.Store {
     initialize() {
         this.waitFor(c.A, h.A, O.Ay, l.default);
     }
@@ -659,7 +685,7 @@ class eg extends s.Ay.Store {
         return eo(G.get(e), t);
     }
 }
-let eE = new eg(i.h, {
+let eT = new em(i.h, {
     APP_STATE_UPDATE: function (e) {
         let { state: t } = e;
         return ("active" === t && et(), !1);

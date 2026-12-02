@@ -16928,17 +16928,19 @@ function hZ(e) {
             };
         }, [d, $]),
         a.useEffect(() => {
-            null != s &&
-                ((0, ey.ensureConnection)(s),
-                hL ||
-                    ((hL = !0),
-                    rR.A.addChangeListener(h$),
-                    tg.Ay.addChangeListener(h$),
-                    mc.A.addChangeListener(h$),
-                    tv.A.addChangeListener(h$),
-                    eq.A.addChangeListener(h$),
-                    (0, eS.W3)(h$),
-                    h$()));
+            if (null != s)
+                return (
+                    hL ||
+                        ((hL = !0),
+                        rR.A.addChangeListener(h$),
+                        tg.Ay.addChangeListener(h$),
+                        mc.A.addChangeListener(h$),
+                        tv.A.addChangeListener(h$),
+                        eq.A.addChangeListener(h$),
+                        (0, eS.W3)(h$),
+                        h$()),
+                    (0, ey.y5)(s)
+                );
         }, [s]),
         a.useLayoutEffect(() => {
             let e = D.current;
