@@ -400,7 +400,7 @@ var ev = n(279208),
     eQ = n(640708),
     e0 = n(290863),
     e1 = n(294910);
-function e9(e) {
+function e2(e) {
     let {
             user: t,
             row: n,
@@ -498,7 +498,7 @@ function e9(e) {
     });
 }
 if (221552 != n.j) var Z = n(43105);
-function e2(e) {
+function e9(e) {
     let { targetElementRef: t, markAsDismissed: n } = e,
         l = r.useCallback(() => {
             n(ee.i.USER_DISMISS);
@@ -598,7 +598,7 @@ function tl(e) {
         [n, r] = (0, K.kn)([u.M.INVITE_NONFRIENDS_TO_GDM_COACHMARK]);
     return n !== u.M.INVITE_NONFRIENDS_TO_GDM_COACHMARK
         ? null
-        : (0, i.jsx)(e2, { targetElementRef: t, markAsDismissed: r });
+        : (0, i.jsx)(e9, { targetElementRef: t, markAsDismissed: r });
 }
 class ts extends r.PureComponent {
     state = { separator: !1, copied: !1, newChannelName: "", previewIcon: void 0, collapsedSections: new Set() };
@@ -1043,7 +1043,7 @@ class ts extends r.PureComponent {
             c = r.has(o.id) || a?.recipients.includes(o.id),
             h = (!c && 0 >= this.getRemaining() && !this.shouldShowNitroCapRoadblock()) || a?.recipients.includes(o.id);
         return (0, i.jsx)(
-            e9,
+            e2,
             {
                 row: t,
                 user: o,
@@ -1634,7 +1634,7 @@ function th(e) {
                 icon: s,
                 fullWidth: n,
             }),
-            A === u.M.INVITE_NONFRIENDS_TO_GDM_COACHMARK && (0, i.jsx)(e2, { targetElementRef: h, markAsDismissed: p }),
+            A === u.M.INVITE_NONFRIENDS_TO_GDM_COACHMARK && (0, i.jsx)(e9, { targetElementRef: h, markAsDismissed: p }),
         ],
     });
 }

@@ -1,226 +1,226 @@
-(l.d(n, { bI: () => R, t8: () => k, Ay: () => Z, qF: () => x, KL: () => L, vL: () => B, FZ: () => V, T3: () => J }),
-    l(321073));
-var e = l(582128),
-    i = l(855986),
-    u = l(73153),
-    a = l(803306),
-    r = l(627363),
-    s = l(587895),
-    o = l(851767),
-    d = l(734057),
-    c = l(808728),
-    p = l(71393),
-    f = l(576705),
-    g = l(233470),
-    h = l(260498),
-    A = l(951178),
-    b = l(426035),
-    _ = l(890698),
-    P = l(385081),
-    S = l(519325),
-    m = l(246338),
-    w = l(664619),
-    E = l(722701),
-    I = l(811587),
-    C = l(238490),
-    v = l(258576),
-    y = l(792996);
+(e.d(n, { bI: () => j, t8: () => x, Ay: () => Z, qF: () => k, KL: () => R, vL: () => O, FZ: () => F, T3: () => H }),
+    e(321073));
+var l = e(582128),
+    u = e(855986),
+    i = e(73153),
+    a = e(803306),
+    r = e(627363),
+    s = e(587895),
+    o = e(851767),
+    d = e(734057),
+    c = e(808728),
+    p = e(71393),
+    f = e(576705),
+    h = e(233470),
+    g = e(260498),
+    A = e(951178),
+    _ = e(426035),
+    b = e(890698),
+    S = e(385081),
+    I = e(519325),
+    m = e(246338),
+    E = e(664619),
+    P = e(722701),
+    w = e(811587),
+    v = e(238490),
+    C = e(258576),
+    y = e(792996);
 function M(t) {
-    let { installScope: n, integrationStatus: l } = t,
-        e = t.status ?? { publishState: "not_live", surface: null, previewAppChannels: [] },
-        i = "live_current" === e.publishState && t.liveNameOutdated ? { ...e, publishState: "live_outdated" } : e,
-        u = (function (t) {
+    let { installScope: n, integrationStatus: e } = t,
+        l = t.status ?? { publishState: "not_live", surface: null, previewAppChannels: [] },
+        u = "live_current" === l.publishState && t.liveNameOutdated ? { ...l, publishState: "live_outdated" } : l,
+        i = (function (t) {
             let {
                 installScope: n,
-                status: l,
-                appChannelName: e,
-                appChannelPending: i,
-                usesAppChannels: u,
+                status: e,
+                appChannelName: l,
+                appChannelPending: u,
+                usesAppChannels: i,
                 botInGuild: a,
             } = t;
             return (
                 "guild" === n &&
-                null != l &&
-                !!(0, I.l)(l.publishState) &&
-                (!1 === a || ("activity" === l.surface && u && null == e && !0 !== i))
+                null != e &&
+                !!(0, w.l)(e.publishState) &&
+                (!1 === a || ("activity" === e.surface && i && null == l && !0 !== u))
             );
-        })({ ...t, status: i }),
+        })({ ...t, status: u }),
         a = (function (t) {
-            let { installScope: n, guildName: l, canManageGuild: e } = t;
-            return "guild" !== n || !1 !== e ? null : y.intl.format(v.default.N4NkyR, { server: l ?? "" });
+            let { installScope: n, guildName: e, canManageGuild: l } = t;
+            return "guild" !== n || !1 !== l ? null : y.intl.format(C.default.N4NkyR, { server: e ?? "" });
         })(t),
-        r = (0, C.Qg)({
+        r = (0, v.Qg)({
             installScope: n,
-            previewReady: l?.preview_ready === !0,
-            integrationInstalled: l?.integration_installed ?? null,
-            botPermissionsChanged: l?.bot_permissions_changed === !0,
+            previewReady: e?.preview_ready === !0,
+            integrationInstalled: e?.integration_installed ?? null,
+            botPermissionsChanged: e?.bot_permissions_changed === !0,
         });
     return {
-        label: y.intl.string(v.default["120EFN"]),
+        label: y.intl.string(C.default["120EFN"]),
         intent: r ? "consent_then_publish" : "publish",
-        permissionsChanged: r && l?.bot_permissions_changed === !0,
-        isUpdate: "live_outdated" === i.publishState && !u,
-        upToDate: ("live_current" === i.publishState || "live_auto_synced" === i.publishState) && !u,
+        permissionsChanged: r && e?.bot_permissions_changed === !0,
+        isUpdate: "live_outdated" === u.publishState && !i,
+        upToDate: ("live_current" === u.publishState || "live_auto_synced" === u.publishState) && !i,
         disabledReason: a,
         confirmReason:
             null == a
                 ? (function (t) {
-                      let { installScope: n, guildName: l, canManageChannels: e, usesAppChannels: i } = t;
-                      return "guild" === n && i && !1 === e
-                          ? y.intl.format(v.default.eHYXFg, { server: l ?? "" })
+                      let { installScope: n, guildName: e, canManageChannels: l, usesAppChannels: u } = t;
+                      return "guild" === n && u && !1 === l
+                          ? y.intl.format(C.default.eHYXFg, { server: e ?? "" })
                           : null;
                   })(t)
                 : null,
-        missingSurface: u ? ("activity" === i.surface && !1 !== t.botInGuild ? "channel" : "bot") : null,
+        missingSurface: i ? ("activity" === u.surface && !1 !== t.botInGuild ? "channel" : "bot") : null,
     };
 }
-var N = l(516288),
-    T = l(962998),
-    U = l(868193),
-    G = l(615839);
-let j = {
-    preparing: v.default.GQeas1,
-    approval: v.default["TkHHD+"],
-    approved_by_grant: v.default["9+kNt8"],
-    setup: v.default["F+AxgM"],
-    build: v.default.oQeMIy,
-    deploy: v.default.LqZvZ2,
-    discord: v.default.LFcGAT,
-    activating: v.default.ff1Fq1,
+var N = e(516288),
+    T = e(962998),
+    U = e(868193),
+    D = e(615839);
+let G = {
+    preparing: C.default.GQeas1,
+    approval: C.default["TkHHD+"],
+    approved_by_grant: C.default["9+kNt8"],
+    setup: C.default["F+AxgM"],
+    build: C.default.oQeMIy,
+    deploy: C.default.LqZvZ2,
+    discord: C.default.LFcGAT,
+    activating: C.default.ff1Fq1,
 };
-var D = l(652215);
-let R = e.createContext(null);
-function L(t, n) {
+var L = e(652215);
+let j = l.createContext(null);
+function R(t, n) {
     return "guild" === t.install_scope ? (t.guild_id ?? n) : null;
 }
-function x(t) {
+function k(t) {
     if (!(0, A._7)(t)) return !1;
     let n = s.A.getApplication(t.application_id)?.name;
     return null != n && n !== t.name;
 }
-function k(t) {
-    if (null == E.A.getPublishApprovalUrl(t)) return !1;
-    let n = E.A.getPublishProgress(t)?.stage;
+function x(t) {
+    if (null == P.A.getPublishApprovalUrl(t)) return !1;
+    let n = P.A.getPublishProgress(t)?.stage;
     return null == n || "preparing" === n || "approval" === n;
 }
-function O(t, n) {
-    let l = h.Ay.getProject(t);
-    if (null == l) return null;
-    let e = L(l, n),
-        i = null == e ? null : (0, m.i8)(e, l.application_id),
-        u = null == e ? null : p.A.getGuild(e);
+function J(t, n) {
+    let e = g.Ay.getProject(t);
+    if (null == e) return null;
+    let l = R(e, n),
+        u = null == l ? null : (0, m.i8)(l, e.application_id),
+        i = null == l ? null : p.A.getGuild(l);
     return {
-        project: l,
-        guildId: e,
-        appChannelId: i,
+        project: e,
+        guildId: l,
+        appChannelId: u,
         ownerInstallMissing:
-            "user" === l.install_scope &&
-            (0, h.PV)(l) &&
-            h.Ay.getIntegrationStatus(t)?.owner_authorization_revoked === !0,
+            "user" === e.install_scope &&
+            (0, g.PV)(e) &&
+            g.Ay.getIntegrationStatus(t)?.owner_authorization_revoked === !0,
         input: {
-            installScope: l.install_scope,
-            status: E.A.getPublishStatus(t),
-            integrationStatus: h.Ay.getIntegrationStatus(t),
-            guildName: u?.name ?? null,
-            appChannelName: null == i ? null : (d.A.getChannel(i)?.name ?? null),
-            appChannelPending: E.A.isAppChannelPending(t),
+            installScope: e.install_scope,
+            status: P.A.getPublishStatus(t),
+            integrationStatus: g.Ay.getIntegrationStatus(t),
+            guildName: i?.name ?? null,
+            appChannelName: null == u ? null : (d.A.getChannel(u)?.name ?? null),
+            appChannelPending: P.A.isAppChannelPending(t),
             canManageGuild:
-                null == u
+                null == i
                     ? null
-                    : !!f.A.can(D.xBc.MANAGE_GUILD, u) ||
-                      (!!(0, h.PV)(l) &&
-                          (0, A.Jr)(l).some((t) => {
+                    : !!f.A.can(L.xBc.MANAGE_GUILD, i) ||
+                      (!!(0, g.PV)(e) &&
+                          (0, A.Jr)(e).some((t) => {
                               let n = p.A.getGuild(t);
-                              return null != n && f.A.can(D.xBc.MANAGE_GUILD, n);
+                              return null != n && f.A.can(L.xBc.MANAGE_GUILD, n);
                           })),
-            canManageChannels: null == u ? null : f.A.can(D.xBc.MANAGE_CHANNELS, u),
-            usesAppChannels: (0, A.Hv)(l),
-            botInGuild: (0, b.AS)(l, e),
-            liveNameOutdated: x(l),
+            canManageChannels: null == i ? null : f.A.can(L.xBc.MANAGE_CHANNELS, i),
+            usesAppChannels: (0, A.Hv)(e),
+            botInGuild: (0, _.AS)(e, l),
+            liveNameOutdated: k(e),
         },
     };
 }
-async function B(t, n) {
-    let l,
-        e = h.Ay.getProject(t),
-        i = e?.preview_application_id;
-    if (null == e || null == i) return "failed";
-    let u = e?.install_scope === "guild" && null != e.guild_id ? e.guild_id : n,
+async function O(t, n) {
+    let e,
+        l = g.Ay.getProject(t),
+        u = l?.preview_application_id;
+    if (null == l || null == u) return "failed";
+    let i = l?.install_scope === "guild" && null != l.guild_id ? l.guild_id : n,
         a = [];
     function o(t) {
         a.push(t);
     }
-    await (0, r.TA)(i).catch(o);
+    await (0, r.TA)(u).catch(o);
     let d = () => {},
         c = new Promise((t) => {
             d = t;
         });
     try {
-        (await S.A.openConjureAppInstallModal({
-            applicationId: i,
-            application: s.A.getApplication(i) ?? null,
-            guildId: u,
+        (await I.A.openConjureAppInstallModal({
+            applicationId: u,
+            application: s.A.getApplication(u) ?? null,
+            guildId: i,
             onClose: d,
         }),
-            (l = await c));
+            (e = await c));
     } catch {
         return "failed";
     }
     return (await (async function (t, n) {
         "guild" === t.install_scope &&
             (null == t.guild_id
-                ? await (0, g.xo)(t.id, n)
-                : t.preview_guild_id !== n && (await (0, g.CW)(t.id, { preview_guild_id: n })));
-    })(e, u).catch(o),
-    await (0, g.U1)(t).catch(o),
-    l)
+                ? await (0, h.xo)(t.id, n)
+                : t.preview_guild_id !== n && (await (0, h.CW)(t.id, { preview_guild_id: n })));
+    })(l, i).catch(o),
+    await (0, h.U1)(t).catch(o),
+    e)
         ? a.length > 0
             ? "failed"
             : "approved"
         : "cancelled";
 }
-function H(t, n) {
-    u.h.dispatch({ type: "CONJURE_PROJECT_APP_CHANNEL_PENDING", projectId: t, pending: n });
+function B(t, n) {
+    i.h.dispatch({ type: "CONJURE_PROJECT_APP_CHANNEL_PENDING", projectId: t, pending: n });
 }
-async function J(t, n) {
-    let l = Date.now() + 5e3,
-        e = O(t, n)?.appChannelId ?? null;
-    for (; null == e && Date.now() < l;)
-        (await new Promise((t) => setTimeout(t, 250)), (e = O(t, n)?.appChannelId ?? null));
-    return e;
+async function H(t, n) {
+    let e = Date.now() + 5e3,
+        l = J(t, n)?.appChannelId ?? null;
+    for (; null == l && Date.now() < e;)
+        (await new Promise((t) => setTimeout(t, 250)), (l = J(t, n)?.appChannelId ?? null));
+    return l;
 }
 function q(t) {
-    (0, a.eO)((0, b.Du)(t), { withMutualGuilds: !0 }).catch(() => {});
+    (0, a.eO)((0, _.Du)(t), { withMutualGuilds: !0 }).catch(() => {});
 }
-let F = new Set();
-async function V(t, n, e) {
-    let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
-        { guildId: u, platform: a } = e;
-    if (!0 === e.busy || F.has(t)) return;
-    let r = O(t, u),
+let V = new Set();
+async function F(t, n, l) {
+    let u = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
+        { guildId: i, platform: a } = l;
+    if (!0 === l.busy || V.has(t)) return;
+    let r = J(t, i),
         s = r?.input.status?.publishState;
     if (r?.ownerInstallMissing === !0) {
-        F.add(t);
+        V.add(t);
         try {
-            await (0, g.qQ)(t);
+            await (0, h.qQ)(t);
         } catch {
-            a.showError(y.intl.string(v.default.gMWZeG));
+            a.showError(y.intl.string(C.default.gMWZeG));
             return;
         } finally {
-            F.delete(t);
+            V.delete(t);
         }
     }
     if (null == r || null == s || "nothing_built" === s) return;
     if (r.input.status?.safetyHold === !0) return void a.showSafetyHold(t);
-    let o = k(t) ? E.A.getPublishApprovalUrl(t) : null;
-    if (null != o && (0, h.PV)(r.project)) {
-        let { promptPublishApproval: t } = await Promise.all([l.e(241989), l.e(574246)]).then(l.bind(l, 200389));
+    let o = x(t) ? P.A.getPublishApprovalUrl(t) : null;
+    if (null != o && (0, g.PV)(r.project)) {
+        let { promptPublishApproval: t } = await Promise.all([e.e(241989), e.e(574246)]).then(e.bind(e, 200389));
         t(o);
         return;
     }
-    if (E.A.isProjectPublishing(t) || r.input.status?.publishing === !0) return;
+    if (P.A.isProjectPublishing(t) || r.input.status?.publishing === !0) return;
     let d = M(r.input);
-    ((0, P.yJ)(t, {
+    ((0, S.yJ)(t, {
         entryPoint: n,
         publishState: s,
         surface: r.input.status?.surface ?? null,
@@ -230,117 +230,117 @@ async function V(t, n, e) {
         ? a.showPublishBlocked(N.k.MISSING_MANAGE_SERVER, d.disabledReason)
         : ((0, T.dx)(t), null != d.confirmReason)
           ? a.showPublishBlocked(N.k.MISSING_MANAGE_CHANNELS, d.confirmReason, () => {
-                W(t, d, e, i).catch(() => {});
+                W(t, d, l, u).catch(() => {});
             })
-          : await W(t, d, e, i);
+          : await W(t, d, l, u);
 }
-async function W(t, n, l, e) {
-    let { guildId: i, platform: a } = l;
-    if (E.A.isProjectPublishing(t)) return;
+async function W(t, n, e, l) {
+    let { guildId: u, platform: a } = e;
+    if (P.A.isProjectPublishing(t)) return;
     if ("consent_then_publish" === n.intent) {
         let n,
-            l = a.requestConsent ?? ((t) => B(t, i));
-        F.add(t);
+            e = a.requestConsent ?? ((t) => O(t, u));
+        V.add(t);
         try {
-            n = await l(t);
+            n = await e(t);
         } catch {
             n = "failed";
         } finally {
-            F.delete(t);
+            V.delete(t);
         }
-        if ("failed" === n) return void a.showError(y.intl.string(v.default.gMWZeG));
-        if ("cancelled" === n || E.A.isProjectPublishing(t)) return;
+        if ("failed" === n) return void a.showError(y.intl.string(C.default.gMWZeG));
+        if ("cancelled" === n || P.A.isProjectPublishing(t)) return;
     }
-    let r = O(t, i);
+    let r = J(t, u);
     null != r &&
-        (await (async function (t, n, l, e) {
-            let i,
+        (await (async function (t, n, e, l) {
+            let u,
                 { project: a } = t,
-                { platform: r, guildId: s } = l,
+                { platform: r, guildId: s } = e,
                 o = a.id;
-            F.add(o);
+            V.add(o);
             try {
                 let t = await (0, T.xQ)(o);
-                i = 1 === t.destinations.length ? t.selected_destination_id : await r.promptPublishDestination(t);
+                u = 1 === t.destinations.length ? t.selected_destination_id : await r.promptPublishDestination(t);
             } catch (t) {
-                r.showError(t instanceof Error ? t.message : y.intl.string(v.default.gMWZeG));
+                r.showError(t instanceof Error ? t.message : y.intl.string(C.default.gMWZeG));
                 return;
             } finally {
-                F.delete(o);
+                V.delete(o);
             }
-            if (null == i) return;
-            if (E.A.isProjectPublishing(o) || E.A.getPublishStatus(o)?.publishing === !0)
-                return void r.showError(y.intl.string(v.default["TD/ze/"]));
+            if (null == u) return;
+            if (P.A.isProjectPublishing(o) || P.A.getPublishStatus(o)?.publishing === !0)
+                return void r.showError(y.intl.string(C.default["TD/ze/"]));
             let d =
                 null != t.guildId && t.input.status?.surface === "activity" && null == t.appChannelId && !n.isUpdate;
-            (d && H(o, !0),
-                (0, T.TV)(o, i, e)
+            (d && B(o, !0),
+                (0, T.TV)(o, u, l)
                     .then((t) => {
                         if (!0 === t.ok) return t;
-                        throw (20088 === t.code && (0, g.U1)(o).catch(() => {}), Error((0, U.A)(t)));
+                        throw (20088 === t.code && (0, h.U1)(o).catch(() => {}), Error((0, U.A)(t)));
                     })
                     .then(
                         (n) => {
-                            (r.showConfirmation(y.intl.string(v.default.S6Px3n)),
-                                (0, _.$w)(o),
+                            (r.showConfirmation(y.intl.string(C.default.S6Px3n)),
+                                (0, b.$w)(o),
                                 null != t.guildId && q(a),
-                                (0, w.tZ)(o, { isPreview: !1 })
+                                (0, E.tZ)(o, { isPreview: !1 })
                                     .catch((t) => {
                                         console.error("[conjure] post-publish refresh failed", o, t);
                                     })
-                                    .then(() => (d && !0 !== n.channel_skipped ? J(o, s) : void 0))
-                                    .finally(() => H(o, !1))
+                                    .then(() => (d && !0 !== n.channel_skipped ? H(o, s) : void 0))
+                                    .finally(() => B(o, !1))
                                     .catch(() => {}));
                         },
                         (t) => {
-                            H(o, !1);
-                            let n = t instanceof Error ? t.message : y.intl.string(v.default.gMWZeG);
-                            (u.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_FAILED", projectId: o, message: n }),
+                            B(o, !1);
+                            let n = t instanceof Error ? t.message : y.intl.string(C.default.gMWZeG);
+                            (i.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_FAILED", projectId: o, message: n }),
                                 r.showError(n));
                         },
                     ));
-        })(r, n, l, e));
+        })(r, n, e, l));
 }
 function Z(t, n) {
-    let l = e.useContext(R),
-        u = n ?? l,
-        a = u?.guildId ?? null,
+    let e = l.useContext(j),
+        i = n ?? e,
+        a = i?.guildId ?? null,
         {
-            viewerCanPublish: g,
+            viewerCanPublish: h,
             ownerInstallMissing: A,
-            publishing: b,
-            failure: _,
-            approvalUrl: P,
-            project: S,
+            publishing: _,
+            failure: b,
+            approvalUrl: S,
+            project: I,
             guildId: m,
-            appChannelId: w,
-            installScope: C,
+            appChannelId: E,
+            installScope: v,
             status: N,
             integrationStatus: T,
             guildName: U,
-            appChannelName: D,
-            appChannelPending: L,
-            canManageGuild: x,
-            canManageChannels: B,
-            usesAppChannels: H,
-            botInGuild: J,
-            liveNameOutdated: F,
-        } = (0, i.cf)(
-            [h.Ay, E.A, p.A, c.A, d.A, f.A, o.A, s.A],
+            appChannelName: L,
+            appChannelPending: R,
+            canManageGuild: k,
+            canManageChannels: O,
+            usesAppChannels: B,
+            botInGuild: H,
+            liveNameOutdated: V,
+        } = (0, u.cf)(
+            [g.Ay, P.A, p.A, c.A, d.A, f.A, o.A, s.A],
             () => {
-                let n = null == t || null == a ? null : O(t, a);
+                let n = null == t || null == a ? null : J(t, a);
                 return {
-                    viewerCanPublish: null != n && (0, h.jf)(n.project),
+                    viewerCanPublish: null != n && (0, g.jf)(n.project),
                     ownerInstallMissing: n?.ownerInstallMissing === !0,
                     project: n?.project ?? null,
                     guildId: n?.guildId ?? null,
                     appChannelId: n?.appChannelId ?? null,
                     publishing:
                         null != t &&
-                        !1 === k(t) &&
-                        (E.A.isProjectPublishing(t) || E.A.getPublishStatus(t)?.publishing === !0),
-                    failure: null == t ? null : E.A.getPublishFailure(t),
-                    approvalUrl: null != t && k(t) ? E.A.getPublishApprovalUrl(t) : null,
+                        !1 === x(t) &&
+                        (P.A.isProjectPublishing(t) || P.A.getPublishStatus(t)?.publishing === !0),
+                    failure: null == t ? null : P.A.getPublishFailure(t),
+                    approvalUrl: null != t && x(t) ? P.A.getPublishApprovalUrl(t) : null,
                     installScope: n?.input.installScope ?? null,
                     status: n?.input.status ?? null,
                     integrationStatus: n?.input.integrationStatus ?? null,
@@ -356,90 +356,90 @@ function Z(t, n) {
             },
             [t, a],
         ),
-        W = e.useMemo(
+        W = l.useMemo(
             () =>
-                null == S
+                null == I
                     ? null
                     : {
-                          installScope: C,
+                          installScope: v,
                           status: N,
                           integrationStatus: T,
                           guildName: U,
-                          appChannelName: D,
-                          appChannelPending: L,
-                          canManageGuild: x,
-                          canManageChannels: B,
-                          usesAppChannels: H,
-                          botInGuild: J,
-                          liveNameOutdated: F,
+                          appChannelName: L,
+                          appChannelPending: R,
+                          canManageGuild: k,
+                          canManageChannels: O,
+                          usesAppChannels: B,
+                          botInGuild: H,
+                          liveNameOutdated: V,
                       },
-            [S, C, N, T, U, D, L, x, B, H, J, F],
+            [I, v, N, T, U, L, R, k, O, B, H, V],
         ),
         Z = W?.status?.publishState ?? null,
-        $ = W?.installScope === "guild" && W.status?.surface === "bot";
-    e.useEffect(() => {
-        null != S && null != m && $ && null != Z && (0, I.l)(Z) && q(S);
-    }, [S?.id, m, $, Z]);
-    let Q = S?.application_id ?? null,
-        z = null != Z && (0, I.l)(Z);
-    e.useEffect(() => {
+        Y = W?.installScope === "guild" && W.status?.surface === "bot";
+    l.useEffect(() => {
+        null != I && null != m && Y && null != Z && (0, w.l)(Z) && q(I);
+    }, [I?.id, m, Y, Z]);
+    let Q = I?.application_id ?? null,
+        X = null != Z && (0, w.l)(Z);
+    l.useEffect(() => {
         null != Q &&
-            z &&
+            X &&
             null == s.A.getApplication(Q) &&
             !s.A.isFetchingApplication(Q) &&
             (0, r.TA)(Q).catch(() => {});
-    }, [Q, z]);
-    let K = e.useMemo(() => (null == W ? null : M(W)), [W]),
-        X = (function (t) {
-            let n = (0, i.bG)([E.A], () => (null == t ? null : E.A.getPublishProgress(t))),
-                [l, u] = e.useState(() => Date.now());
-            return (e.useEffect(() => {
+    }, [Q, X]);
+    let $ = l.useMemo(() => (null == W ? null : M(W)), [W]),
+        z = (function (t) {
+            let n = (0, u.bG)([P.A], () => (null == t ? null : P.A.getPublishProgress(t))),
+                [e, i] = l.useState(() => Date.now());
+            return (l.useEffect(() => {
                 if (null == n) return;
-                u(Date.now());
-                let t = setInterval(() => u(Date.now()), 1e3);
+                i(Date.now());
+                let t = setInterval(() => i(Date.now()), 1e3);
                 return () => clearInterval(t);
             }, [n]),
             null == n)
                 ? null
-                : y.intl.formatToPlainString(v.default["ndkR+x"], {
-                      action: y.intl.string(j[n.stage]),
-                      detail: (0, G.C7)(l - n.stageStartedAt),
+                : y.intl.formatToPlainString(C.default["ndkR+x"], {
+                      action: y.intl.string(G[n.stage]),
+                      detail: (0, D.C7)(e - n.stageStartedAt),
                   });
-        })(b ? t : null),
-        Y = e.useCallback(
-            (n, l) => {
+        })(_ ? t : null),
+        K = l.useCallback(
+            (n, e) => {
                 null != t &&
-                    null != u &&
-                    V(t, n, u, l).catch((n) => {
+                    null != i &&
+                    F(t, n, i, e).catch((n) => {
                         console.error("[conjure] publish action failed", t, n);
                     });
             },
-            [t, u],
+            [t, i],
         );
-    if (null == u || null == W || null == K) return null;
+    if (null == i || null == W || null == $) return null;
     let tt = (function (t, n) {
-        let l = t.status?.publishState;
-        if (!n.canPublish || null == t.installScope || null == l || "nothing_built" === l) return "hidden";
+        let e = t.status?.publishState;
+        if (!n.canPublish || null == t.installScope || null == e || "nothing_built" === e) return "hidden";
         if (n.publishing) return "publishing";
-        let { upToDate: e, permissionsChanged: i } = M(t);
-        return !e || i || n.awaitingApproval || n.ownerInstallMissing
+        let { upToDate: l, permissionsChanged: u } = M(t);
+        return !l || u || n.awaitingApproval || n.ownerInstallMissing
             ? "action_needed"
-            : "live_auto_synced" === l
+            : "live_auto_synced" === e
               ? "auto_synced"
               : "up_to_date";
-    })(W, { canPublish: g, publishing: b, awaitingApproval: null != P, ownerInstallMissing: A });
+    })(W, { canPublish: h, publishing: _, awaitingApproval: null != S, ownerInstallMissing: A });
     if ("hidden" === tt) return null;
-    let tn = null == P ? K.label : y.intl.string(v.default.qru9M5);
+    let tn = null == S ? $.label : y.intl.string(C.default.qru9M5);
     return {
-        ...K,
+        ...$,
         state: tt,
         status: W.status,
         guildId: m,
-        appChannelId: w,
-        failure: b ? null : _,
-        showsProgress: null != X,
-        label: b ? (X ?? y.intl.string(v.default.Rhx0rn)) : tn,
-        disabled: b || !0 === u.busy,
-        run: Y,
+        appChannelId: E,
+        failure: _ ? null : b,
+        showsProgress: null != z,
+        label: _ ? (z ?? y.intl.string(C.default.Rhx0rn)) : tn,
+        disabled: _ || !0 === i.busy,
+        run: K,
     };
 }

@@ -1,6 +1,6 @@
-var e = l(258576),
-    i = l(792996);
-l.d(
+var l = e(258576),
+    u = e(792996);
+e.d(
     n,
     {},
     {
@@ -9,8 +9,8 @@ l.d(
             return null != n && "" !== n
                 ? n
                 : 20088 === t.code
-                  ? i.intl.string(e.default.UXEDPw)
-                  : i.intl.string(e.default.gMWZeG);
+                  ? u.intl.string(l.default.UXEDPw)
+                  : u.intl.string(l.default.gMWZeG);
         },
     },
 );
