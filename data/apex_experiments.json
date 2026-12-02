@@ -6352,6 +6352,22 @@
     }
   },
   {
+    "name": "2026-12-super-lettuce",
+    "kind": "user",
+    "defaultConfig": {
+      "tc": null
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "tc": "sl-v1"
+      }
+    }
+  },
+  {
     "name": "2026-12-syntax-highlighting-2",
     "kind": "user",
     "defaultConfig": {
