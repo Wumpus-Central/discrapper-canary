@@ -1,7 +1,7 @@
 n(321073);
 var t = n(477900),
-    l = n(582128),
-    i = n(834730),
+    i = n(582128),
+    l = n(834730),
     r = n(858899),
     s = n(173936),
     c = n(138399),
@@ -27,19 +27,19 @@ function w(e) {
             (0, t.jsxs)("div", {
                 className: N.kx,
                 children: [
-                    (0, t.jsx)(i.E, {
+                    (0, t.jsx)(l.E, {
                         variant: "body-md/medium",
                         color: "text-default",
                         lineClamp: 1,
                         children: a.serverName,
                     }),
-                    (0, t.jsx)(i.E, {
+                    (0, t.jsx)(l.E, {
                         variant: "body-sm/medium",
                         color: "text-muted",
                         lineClamp: 1,
                         children: `${a.gameName}  \u{2022}  ${a.planName}`,
                     }),
-                    (0, t.jsx)(i.E, {
+                    (0, t.jsx)(l.E, {
                         variant: "body-sm/medium",
                         color: "text-muted",
                         lineClamp: 1,
@@ -60,15 +60,14 @@ n.d(
     {},
     {
         default: function (e) {
-            let { server: a, source: n, onClose: i, ...h } = e,
-                N = l.useMemo(() => {
+            let { server: a, source: n, onClose: l, ...h } = e,
+                N = i.useMemo(() => {
                     let e = {
                         v: 1,
                         name: a.serverName,
                         game_id: a.gameId ?? "",
                         sku_id: a.instance.planId,
                         plan_name: a.planName,
-                        image_url: a.coverUrl ?? null,
                         region_name: a.location,
                         provider: a.instance.providerType ?? null,
                         ip: a.instance.serverIP ?? null,
@@ -77,14 +76,14 @@ n.d(
                     };
                     return (0, g.gG)(e);
                 }, [a]),
-                _ = l.useCallback(
-                    async (e, t, l) => {
+                j = i.useCallback(
+                    async (e, t, i) => {
                         let { withMessage: s, transitionToDestination: o, closeAfterSend: v } = t;
-                        l(!0);
+                        i(!0);
                         try {
                             let t = (await Promise.all(e.map(u.pk))).filter(x.Vq);
-                            if (0 === t.length) return void l(!1);
-                            v && i();
+                            if (0 === t.length) return void i(!1);
+                            v && l();
                             let h = null != s && "" !== s,
                                 g = h
                                     ? `${N}
@@ -106,12 +105,12 @@ ${s}`
                         } catch (e) {
                             (0, r.P0)({ text: C.intl.string(C.t.iufib1), variant: "critical" });
                         } finally {
-                            l(!1);
+                            i(!1);
                         }
                     },
-                    [i, N, a, n],
+                    [l, N, a, n],
                 ),
-                j = l.useMemo(
+                y = i.useMemo(
                     () => [
                         {
                             variant: "secondary",
@@ -128,11 +127,11 @@ ${s}`
                 );
             return (0, t.jsx)(o.ForwardModal, {
                 ...h,
-                onClose: i,
+                onClose: l,
                 source: n,
                 customPreview: (0, t.jsx)(w, { server: a }),
-                customSendHandler: _,
-                additionalActions: j,
+                customSendHandler: j,
+                additionalActions: y,
             });
         },
     },

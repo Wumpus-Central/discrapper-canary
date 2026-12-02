@@ -1,21 +1,21 @@
-(t(508300), t(393431), t(532706), t(42231), t(232424), t(949626), t(767709), t(65162));
-var n = t(281445);
+(r(508300), r(393431), r(532706), r(42231), r(232424), r(949626), r(767709), r(65162));
+var n = r(281445);
 let o = /^[0-9]+$/,
     a = new Set(Object.values(n.X));
 function i(e) {
     return null == e || "string" == typeof e;
 }
-t.d(
-    r,
+r.d(
+    t,
     {},
     {
         GF: function (e) {
             try {
-                var r, t;
+                var t, r;
                 let n = e.replace(/-/g, "+").replace(/_/g, "/"),
-                    l = n.padEnd(4 * Math.ceil(n.length / 4), "="),
-                    c = atob(l),
-                    p = Uint8Array.from(c, (e) => e.charCodeAt(0)),
+                    c = n.padEnd(4 * Math.ceil(n.length / 4), "="),
+                    l = atob(c),
+                    p = Uint8Array.from(l, (e) => e.charCodeAt(0)),
                     s = new TextDecoder().decode(p),
                     u = JSON.parse(s);
                 if (
@@ -23,12 +23,11 @@ t.d(
                         "string" == typeof u.name &&
                         "string" == typeof u.game_id &&
                         i(u.plan_name) &&
-                        i(u.image_url) &&
                         i(u.region_name) &&
                         i(u.ip) &&
                         i(u.port) &&
-                        (null == (r = u.sku_id) || "" === r || ("string" == typeof r && o.test(r))) &&
-                        (null == (t = u.provider) || ("string" == typeof t && a.has(t)))
+                        (null == (t = u.sku_id) || "" === t || ("string" == typeof t && o.test(t))) &&
+                        (null == (r = u.provider) || ("string" == typeof r && a.has(r)))
                     )
                 )
                     return null;
@@ -39,10 +38,10 @@ t.d(
         },
         gG: function (e) {
             return `${location.protocol}//${location.host}/game-servers/share/${(function (e) {
-                let r = JSON.stringify(e),
-                    t = new TextEncoder().encode(r),
+                let t = JSON.stringify(e),
+                    r = new TextEncoder().encode(t),
                     n = "";
-                for (let e of t) n += String.fromCharCode(e);
+                for (let e of r) n += String.fromCharCode(e);
                 return btoa(n).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
             })(e)}`;
         },
