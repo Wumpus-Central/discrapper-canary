@@ -39,7 +39,18 @@
 .categoryIconIcon_X9_kMu {
     color: var(--interactive-text-default);
     height: 24px;
+    position: relative;
     width: 24px
 }
 
-/*# sourceMappingURL=916885.741ec7d59b9f1c90.css.map*/
+.categoryIconWithExpressiveGradient_X9_kMu {
+    background-color: var(--background-mod-strong)
+}
+
+.categoryIconGradient_X9_kMu {
+    border-radius: inherit;
+    inset: 0;
+    position: absolute
+}
+
+/*# sourceMappingURL=916885.4259f6fe33ff6102.css.map*/

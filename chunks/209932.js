@@ -100,9 +100,10 @@ class K extends o.Ay.Store {
         return (N.get(e) ?? []).find((e) => e.soundId === t);
     }
     getSoundById(e) {
-        return Array.from(N.values())
+        let t = Array.from(N.values())
             .flat()
             .find((t) => t.soundId === e);
+        return null != t ? t : C.find((t) => t.soundId === e);
     }
     isFetchingSounds() {
         return 1 === M;

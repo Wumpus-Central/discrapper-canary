@@ -5707,6 +5707,28 @@
     }
   },
   {
+    "name": "2026-11-nitro-default-sounds",
+    "kind": "user",
+    "defaultConfig": {
+      "placement": "off"
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "placement": "action_bar"
+      },
+      "2": {
+        "placement": "picker_carousel"
+      },
+      "3": {
+        "placement": "quick_access_takeover"
+      }
+    }
+  },
+  {
     "name": "2026-11-nitro-trials-brand-refresh",
     "kind": "user",
     "defaultConfig": false,
