@@ -42,8 +42,8 @@ var p = n(777334),
     R = n(244055),
     L = n(761821),
     y = n(46653),
-    D = n(760751),
-    b = n(83880),
+    b = n(760751),
+    D = n(83880),
     v = n(129230),
     P = n(253400),
     M = n(9302),
@@ -315,7 +315,7 @@ function en(e, t) {
                         if (Array.isArray(e) && 0 !== e.length)
                             for (let t of (X.log("transitionOverlayPIDStatus: Uploaded minidumps", e), e)) {
                                 if (null == t) continue;
-                                let e = null != t.processName ? D.A.getGameByExecutable(t.processName) : null;
+                                let e = null != t.processName ? b.A.getGameByExecutable(t.processName) : null;
                                 v.default.track(w.HAw.OVERLAY_HOOK_CRASHED, {
                                     process_name: t?.processName,
                                     game_name: e?.name ?? null,
@@ -530,11 +530,11 @@ function ed(e) {
 }
 function ec(e, t, n) {
     let i = A.Ay.getGameForPID(e),
-        r = null != i ? D.A.findGame(i) : null;
+        r = null != i ? b.A.findGame(i) : null;
     (J(e, {
         ...{ game_name: i?.name, game_id: null == r ? null : r.id, success: t, overlay_method: g.Ue[g.Ue.Hook], ...n },
     }),
-        (0, l.Vz)(M.YU, b.A.getDefaultLayout(M.YU), 0, { width: n.graphics_width, height: n.graphics_height }));
+        (0, l.Vz)(M.YU, D.A.getDefaultLayout(M.YU), 0, { width: n.graphics_width, height: n.graphics_height }));
     let a = Q(e);
     (v.default.track(w.HAw.OVERLAY_HOOK_RESULT, a),
         X.info(`Overlay connection to ${e} ${t ? "succeeded" : "failed"}`, a),
@@ -570,7 +570,7 @@ function eE(e) {
         case w.kGV.CONNECT:
             let t = y.default.getToken();
             if (null == t) break;
-            ((0, l.Vz)(M.YU, b.A.getDefaultLayout(M.YU), 0),
+            ((0, l.Vz)(M.YU, D.A.getDefaultLayout(M.YU), 0),
                 Promise.all([
                     (function (e, t) {
                         let i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : new T.A();
@@ -637,7 +637,7 @@ class ep extends r.Ay.Store {
     initialize() {
         !(0, M.kA)() ||
             __OVERLAY__ ||
-            (this.waitFor(y.default, E.A, D.A, b.A, S.default, O.A, R.A, C.A, A.Ay),
+            (this.waitFor(y.default, E.A, b.A, D.A, S.default, O.A, R.A, C.A, A.Ay),
             this.syncWith([E.A], eI),
             u.Le(eE, e_),
             y.default.addChangeListener(eu),
@@ -754,7 +754,7 @@ let em = new ep(
                       let { port: t } = e;
                       W = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(8))));
                       let n = new URLSearchParams();
-                      (n.append("build_id", "df5276ee0a7e954688a93f9405b03161bd0ac1c3"),
+                      (n.append("build_id", "10b82f49bba3a0521783fac4dd6e10f0cb419238"),
                           n.append("rpc", String(t)),
                           n.append("rpc_auth_token", W),
                           (i = `${location.protocol}//${location.host}/overlay?${n.toString()}`));
