@@ -253,7 +253,7 @@ class V extends D.G {
             { no: 28, name: "user_ip", kind: "message", oneof: "filter", T: () => eh },
             { no: 29, name: "installation_ids", kind: "message", oneof: "filter", T: () => tA },
             { no: 31, name: "user_store_country", kind: "message", oneof: "filter", T: () => e_ },
-            { no: 32, name: "client_design_id", kind: "message", oneof: "filter", T: () => e7 },
+            { no: 32, name: "client_design_id", kind: "message", oneof: "filter", T: () => e4 },
             { no: 30, name: "negate", kind: "scalar", T: 8 },
         ]);
     }
@@ -441,7 +441,7 @@ class V extends D.G {
                 case 32:
                     r.filter = {
                         oneofKind: "clientDesignId",
-                        clientDesignId: e7.internalBinaryRead(e, e.uint32(), n, r.filter.clientDesignId),
+                        clientDesignId: e4.internalBinaryRead(e, e.uint32(), n, r.filter.clientDesignId),
                     };
                     break;
                 case 30:
@@ -523,7 +523,7 @@ class V extends D.G {
             "userStoreCountry" === e.filter.oneofKind &&
                 e_.internalBinaryWrite(e.filter.userStoreCountry, t.tag(31, R.O0.LengthDelimited).fork(), n).join(),
             "clientDesignId" === e.filter.oneofKind &&
-                e7.internalBinaryWrite(e.filter.clientDesignId, t.tag(32, R.O0.LengthDelimited).fork(), n).join(),
+                e4.internalBinaryWrite(e.filter.clientDesignId, t.tag(32, R.O0.LengthDelimited).fork(), n).join(),
             !1 !== e.negate && t.tag(30, R.O0.Varint).bool(e.negate));
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
@@ -2204,8 +2204,8 @@ class e5 extends D.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e7 = new e5();
-class e4 extends D.G {
+let e4 = new e5();
+class e7 extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Always", [{ no: 1, name: "value", kind: "scalar", T: 8 }], {
             "discord_protos.discord_experimentation.v1.filter_category": "FILTER_CATEGORY_UTILITY",
@@ -2241,7 +2241,7 @@ class e4 extends D.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e8 = new e4();
+let e8 = new e7();
 class e9 extends D.G {
     constructor() {
         super(
@@ -2693,6 +2693,7 @@ var tf = n(335871),
         (((_ = {})[(_.CUSTOM_UNIT_PREFIX_UNSPECIFIED = 0)] = "CUSTOM_UNIT_PREFIX_UNSPECIFIED"),
         (_[(_.SEO_URL_SLUG = 1)] = "SEO_URL_SLUG"),
         (_[(_.CAP_CONVERSATION = 2)] = "CAP_CONVERSATION"),
+        (_[(_.CAP_SCHEDULE = 3)] = "CAP_SCHEDULE"),
         _),
     tC =
         (((E = {})[(E.EXPOSURE_POINT_ID_UNSPECIFIED = 0)] = "EXPOSURE_POINT_ID_UNSPECIFIED"),
@@ -3857,7 +3858,7 @@ let t3 = new t2();
 class t6 extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.LifecyclePlan.RampStep", [
-            { no: 1, name: "variation_buckets", kind: "message", repeat: 1, T: () => t4 },
+            { no: 1, name: "variation_buckets", kind: "message", repeat: 1, T: () => t7 },
             { no: 2, name: "hold_duration", kind: "message", T: () => M },
             { no: 3, name: "require_manual_approval", kind: "scalar", T: 8 },
             { no: 4, name: "started_at", kind: "message", T: () => tf.D },
@@ -3886,7 +3887,7 @@ class t6 extends D.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.variationBuckets.push(t4.internalBinaryRead(e, e.uint32(), n));
+                    r.variationBuckets.push(t7.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 2:
                     r.holdDuration = M.internalBinaryRead(e, e.uint32(), n, r.holdDuration);
@@ -3918,7 +3919,7 @@ class t6 extends D.G {
     }
     internalBinaryWrite(e, t, n) {
         for (let i = 0; i < e.variationBuckets.length; i++)
-            t4.internalBinaryWrite(e.variationBuckets[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
+            t7.internalBinaryWrite(e.variationBuckets[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
         (e.holdDuration && M.internalBinaryWrite(e.holdDuration, t.tag(2, R.O0.LengthDelimited).fork(), n).join(),
             !1 !== e.requireManualApproval && t.tag(3, R.O0.Varint).bool(e.requireManualApproval),
             e.startedAt && tf.D.internalBinaryWrite(e.startedAt, t.tag(4, R.O0.LengthDelimited).fork(), n).join(),
@@ -3931,7 +3932,7 @@ class t6 extends D.G {
     }
 }
 let t5 = new t6();
-class t7 extends D.G {
+class t4 extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.LifecyclePlan.VariationBuckets", [
             { no: 1, name: "variation_id", kind: "scalar", T: 5 },
@@ -3976,4 +3977,4 @@ class t7 extends D.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let t4 = new t7();
+let t7 = new t4();
