@@ -1,10 +1,10 @@
-var l,
+var n,
     r =
-        (((l = {}).BURNT_ORBS = "burnt_orbs"),
-        (l.DAYS = "days"),
-        (l.GAMES = "games"),
-        (l.HOURS = "hours"),
-        (l.MONTHS = "months"),
-        (l.YEARS = "years"),
-        l);
-n.d(t, {}, { m: r });
+        (((n = {}).BURNT_ORBS = "burnt_orbs"),
+        (n.DAYS = "days"),
+        (n.GAMES = "games"),
+        (n.HOURS = "hours"),
+        (n.MONTHS = "months"),
+        (n.YEARS = "years"),
+        n);
+l.d(t, {}, { m: r });

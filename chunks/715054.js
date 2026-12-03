@@ -9,22 +9,22 @@ n.d(
     {
         Q: function (e) {
             let [t, n] = (0, r.useState)(""),
-                [u, s] = (0, r.useState)([]),
+                [s, u] = (0, r.useState)([]),
                 [c, d] = (0, r.useState)(null),
-                [f, _] = (0, r.useState)(!1),
-                p = e.useOrdersAPI,
-                m = e.order ?? null,
-                w = e.onSignFailure,
+                [f, p] = (0, r.useState)(!1),
+                _ = e.useOrdersAPI,
+                w = e.order ?? null,
+                m = e.onSignFailure,
                 {
                     error: h,
                     signOrder: g,
                     reportError: y,
-                } = (0, a.f)({ order: m, errorSource: "orb_redeem_orders_api", onSignFailure: w }),
-                x = p ? h : c,
+                } = (0, a.f)({ order: w, errorSource: "orb_redeem_orders_api", onSignFailure: m }),
+                x = _ ? h : c,
                 S = e.onSetIsSubmitting,
                 E = (0, r.useCallback)(
                     (e) => {
-                        (_(e), null != S && S(e));
+                        (p(e), null != S && S(e));
                     },
                     [S],
                 ),
@@ -36,7 +36,7 @@ n.d(
                         try {
                             let t = await (0, i.Vw)(r.order.id);
                             if (0 === t.length) throw new i.j2();
-                            (s(t), (0, l.sn)({ skuId: e, entitlements: t }), n?.(t));
+                            (u(t), (0, l.sn)({ skuId: e, entitlements: t }), n?.(t));
                         } catch (n) {
                             y(n, { skuId: e, loadId: t, orderId: r.order.id });
                         } finally {
@@ -54,7 +54,7 @@ n.d(
                                 (E(!0), d(null));
                             },
                             onRedeemSucceed: function (e) {
-                                (s(e), E(!1), n?.(e));
+                                (u(e), E(!1), n?.(e));
                             },
                             onRedeemFail: function (e) {
                                 (d(e), E(!1));
@@ -64,27 +64,27 @@ n.d(
                 ),
                 v = (0, r.useCallback)(
                     (e, t, n) => {
-                        p ? I(e, t, n) : b(e, t, n);
+                        _ ? I(e, t, n) : b(e, t, n);
                     },
-                    [p, I, b],
+                    [_, I, b],
                 );
             return (
                 (0, r.useEffect)(() => {
                     if (null != x)
                         return void n(o.intl.format(o.t["7gHWrd"], { amount: "1 orb", errorMessage: x.message }));
-                    if (null != u && u.length > 0) {
-                        let e = u.map((e) => e.sku?.name);
+                    if (null != s && s.length > 0) {
+                        let e = s.map((e) => e.sku?.name);
                         n(
                             o.intl.format(o.t.JxNFav, {
                                 amountDescription: "1 orb",
-                                redeemedItemDescription: `${1 === e.length ? "SKU" : "SKUs"}: ${e.join(", ")}. Entitlement ${1 === u.length ? "ID" : "IDs"}: ${u.map((e) => e.id).join(", ")}`,
+                                redeemedItemDescription: `${1 === e.length ? "SKU" : "SKUs"}: ${e.join(", ")}. Entitlement ${1 === s.length ? "ID" : "IDs"}: ${s.map((e) => e.id).join(", ")}`,
                             }),
                         );
                         return;
                     }
                     n("");
-                }, [u, x]),
-                { entitlements: u, error: x, isSubmitting: f, responseMessage: t, redeemVirtualCurrency: v }
+                }, [s, x]),
+                { entitlements: s, error: x, isSubmitting: f, responseMessage: t, redeemVirtualCurrency: v }
             );
         },
     },

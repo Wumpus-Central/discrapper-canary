@@ -1,11 +1,11 @@
-t.d(s, { A: () => n });
-var a = t(477900),
-    c = t(742967);
-let n = function (e) {
-    let { className: s, animationState: t = "on" } = e;
-    return (0, a.jsx)(c.x, {
-        className: s,
-        animationState: t,
+c.d(t, { A: () => o });
+var n = c(477900),
+    s = c(742967);
+let o = function (e) {
+    let { className: t, animationState: c = "on" } = e;
+    return (0, n.jsx)(s.x, {
+        className: t,
+        animationState: c,
         staticAsset:
             "https://cdn.discordapp.com/assets/content/615334270467aa3d5adc86cc67efee89f8380a87b945a96e89ec2eb37c27993d.png",
         webmAsset:

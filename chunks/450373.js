@@ -1,20 +1,20 @@
-var a = n(582128),
-    l = n(440745),
-    r = n.n(l),
-    s = n(317097),
-    i = n(855986),
-    o = n(775602);
-n.d(
-    t,
+var l = t(582128),
+    a = t(440745),
+    r = t.n(a),
+    i = t(317097),
+    s = t(855986),
+    o = t(775602);
+t.d(
+    n,
     {},
     {
         A: function (e) {
-            let t = (0, i.bG)([o.Ay], () => (o.Ay.desaturateUserColors ? o.Ay.saturation : 1));
-            return (0, a.useMemo)(() => {
-                let { h: n, s: a, l } = r()((0, s.Hl)(e)).toHsl(),
-                    i = r()({ h: n, s: a * t, l });
-                return { hex: i.toHexString(), hsl: i.toHslString() };
-            }, [e, t]);
+            let n = (0, s.bG)([o.Ay], () => (o.Ay.desaturateUserColors ? o.Ay.saturation : 1));
+            return (0, l.useMemo)(() => {
+                let { h: t, s: l, l: a } = r()((0, i.Hl)(e)).toHsl(),
+                    s = r()({ h: t, s: l * n, l: a });
+                return { hex: s.toHexString(), hsl: s.toHslString() };
+            }, [e, n]);
         },
     },
 );

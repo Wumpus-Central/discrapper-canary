@@ -1,24 +1,24 @@
-var a = n(164636),
-    l = n(253932),
-    r = n(351906),
-    s = n(287809),
-    i = n(792996);
+var l = t(164636),
+    a = t(253932),
+    r = t(351906),
+    i = t(287809),
+    s = t(792996);
 let o = "legacy_username";
-n.d(
-    t,
+t.d(
+    n,
     {},
     {
-        A: function (e, t) {
-            let n = l.m$.useSetting(),
-                d = (0, a.bG)([s.default], () => s.default.getCurrentUser()),
-                c = (0, a.bG)([r.A], () => r.A.hidePersonalInformation);
+        A: function (e, n) {
+            let t = a.m$.useSetting(),
+                d = (0, l.bG)([i.default], () => i.default.getCurrentUser()),
+                u = (0, l.bG)([r.A], () => r.A.hidePersonalInformation);
             if (null == e) return [];
-            let u = e?.getBadges() ?? [];
+            let c = e?.getBadges() ?? [];
             return (
-                null != d && d.id === e.userId && (void 0 !== t ? t : n) && (u = u.filter((e) => e.id !== o)),
-                c &&
-                    (u = u.map((e) => ({ ...e, description: e.id === o ? i.intl.string(i.t.Br1ls3) : e.description }))),
-                u
+                null != d && d.id === e.userId && (void 0 !== n ? n : t) && (c = c.filter((e) => e.id !== o)),
+                u &&
+                    (c = c.map((e) => ({ ...e, description: e.id === o ? s.intl.string(s.t.Br1ls3) : e.description }))),
+                c
             );
         },
         h: "quest_completed",

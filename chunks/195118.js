@@ -1,76 +1,76 @@
-r.d(t, { x: () => w, e: () => b });
+r.d(t, { x: () => C, e: () => b });
 var n = r(477900),
-    o = r(582128),
-    a = r(503698),
-    s = r.n(a),
-    i = r(156150),
-    l = r(113325),
+    a = r(582128),
+    o = r(503698),
+    s = r.n(o),
+    l = r(156150),
+    i = r(113325),
     c = r(315629),
     u = r(855986),
     d = r(453903),
-    p = r(765671),
-    f = r(186111),
+    f = r(765671),
+    p = r(186111),
     m = r(795127),
     h = r(844222),
     x = r(866323),
     g = r(555115),
     v = r(231723),
     y = r(818348),
-    C = r(489387);
-let b = o.createContext(null),
+    j = r(489387);
+let b = a.createContext(null),
     k = y.FX;
-function w(e) {
+function C(e) {
     let {
             children: t,
             targetElementRef: r,
-            shouldShow: a = !0,
+            shouldShow: o = !0,
             onRequestClose: y,
-            position: w = "top",
-            align: j,
-            alignmentStrategy: L = "trigger-center",
-            caretConfig: M,
-            hasVideo: N = !1,
-            gradientColor: R,
-            gradientOffsetBottom: E = 0.4,
+            position: C = "top",
+            align: w,
+            alignmentStrategy: N = "trigger-center",
+            caretConfig: L,
+            hasVideo: E = !1,
+            gradientColor: M,
+            gradientOffsetBottom: R = 0.4,
             onPositionChange: $,
-            onNudgeChange: Q,
-            scrollBehavior: P = "sticky",
-            trackTargetPosition: S = !0,
-            modal: A = !1,
-            returnRef: B,
+            onNudgeChange: A,
+            scrollBehavior: Q = "sticky",
+            trackTargetPosition: P = !0,
+            modal: B = !1,
+            returnRef: S,
             experimental_ignoreModalClicks: G = !0,
             closeOnClickOutside: Z = !1,
         } = e,
-        { transitionState: F } = o.useContext(v.CP),
-        _ = null != F && F !== v.ip.ENTERED,
-        [z, I] = o.useState(a),
-        [O, T] = o.useState(w),
-        W = o.useRef(w),
-        D = o.useRef(0),
-        { ref: K, width: U, height: q } = (0, p.Ay)(),
-        V = (0, u.bG)([f.A], () => f.A.getLayers()),
+        { transitionState: _ } = a.useContext(v.CP),
+        D = null != _ && _ !== v.ip.ENTERED,
+        [F, z] = a.useState(o),
+        [I, O] = a.useState(C),
+        T = a.useRef(C),
+        U = a.useRef(0),
+        { ref: W, width: K, height: q } = (0, f.Ay)(),
+        V = (0, u.bG)([p.A], () => p.A.getLayers()),
         X = V[V.length - 1] ?? "base",
-        H = o.useRef($);
-    o.useEffect(() => {
+        H = a.useRef($);
+    a.useEffect(() => {
         H.current = $;
     }, [$]);
-    let J = o.useCallback((e) => {
-            null != e && e !== W.current && ((W.current = e), T(e), H.current?.(e));
+    let J = a.useCallback((e) => {
+            null != e && e !== T.current && ((T.current = e), O(e), H.current?.(e));
         }, []),
-        Y = o.useMemo(
+        Y = a.useMemo(
             () => null == r.current || (r.current.closest("[data-layer]")?.getAttribute("data-layer") ?? "base") === X,
             [r, X],
         );
-    (o.useEffect(() => {
-        _ ? I(!1) : Y && a ? I(!0) : Y || I(!1);
-    }, [Y, a, _]),
-        o.useEffect(() => {
-            J(w);
-        }, [w, J]));
+    (a.useEffect(() => {
+        D ? z(!1) : Y && o ? z(!0) : Y || z(!1);
+    }, [Y, o, D]),
+        a.useEffect(() => {
+            J(C);
+        }, [C, J]));
     let ee = (function (e) {
             let { shouldShow: t, caretPosition: r, onExitComplete: n } = e,
-                { reducedMotion: a } = o.useContext(h.C),
-                { config: s, ...i } = (function (e, t) {
+                { reducedMotion: o } = a.useContext(h.C),
+                { config: s, ...l } = (function (e, t) {
                     let r = { opacity: 0, transform: "" },
                         n = { opacity: 0, transform: "" };
                     if (t)
@@ -99,11 +99,11 @@ function w(e) {
                         leave: n,
                         config: void 0,
                     };
-                })(r, a.enabled);
+                })(r, o.enabled);
             return (0, x.p)(
                 t,
                 {
-                    ...i,
+                    ...l,
                     config: s ?? ((e, r) => (t ? g.n : g.t)),
                     onRest: () => {
                         t || null == n || n();
@@ -112,34 +112,34 @@ function w(e) {
                 "animate-always",
             );
         })({
-            shouldShow: a && !_,
-            caretPosition: (0, m.g)(O),
+            shouldShow: o && !D,
+            caretPosition: (0, m.g)(I),
             onExitComplete: function () {
-                I(!1);
+                z(!1);
             },
         }),
-        et = o.useMemo(() => {
-            if ("edge" === L && null != j) {
-                let e = "top" === O || "bottom" === O,
-                    t = "left" === O || "right" === O;
+        et = a.useMemo(() => {
+            if ("edge" === N && null != w) {
+                let e = "top" === I || "bottom" === I,
+                    t = "left" === I || "right" === I;
                 if (e) {
-                    if ("left" === j || "center" === j || "right" === j) return j;
-                } else if (t && ("top" === j || "center" === j || "bottom" === j)) return j;
+                    if ("left" === w || "center" === w || "right" === w) return w;
+                } else if (t && ("top" === w || "center" === w || "bottom" === w)) return w;
             }
             return "center";
-        }, [L, j, O]),
-        er = o.useMemo(() => {
-            if ("edge" !== L)
+        }, [N, w, I]),
+        er = a.useMemo(() => {
+            if ("edge" !== N)
                 return (function () {
                     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "center",
                         t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "top",
                         r = arguments.length > 2 ? arguments[2] : void 0,
                         n = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 0;
                     if ("center" === e || "custom" === e) return 0;
-                    let o = "left" === t || "right" === t,
-                        a = o ? n : (r ?? 240);
-                    if (0 === a) return 0;
-                    let s = a / 2 - (o ? 22 : 20);
+                    let a = "left" === t || "right" === t,
+                        o = a ? n : (r ?? 240);
+                    if (0 === o) return 0;
+                    let s = o / 2 - (a ? 22 : 20);
                     switch (e) {
                         case "start":
                             return s;
@@ -148,62 +148,62 @@ function w(e) {
                         default:
                             return 0;
                     }
-                })(M?.align ?? "center", O, U, q);
-        }, [L, M, O, U, q]),
-        en = o.useMemo(() => ({ position: O, caretConfig: M ?? { align: "center" } }), [O, M]);
+                })(L?.align ?? "center", I, K, q);
+        }, [N, L, I, K, q]),
+        en = a.useMemo(() => ({ position: I, caretConfig: L ?? { align: "center" } }), [I, L]);
     return (0, n.jsx)(d.$n, {
         targetElementRef: r,
-        shouldShow: z && !_,
+        shouldShow: F && !D,
         onRequestClose: y,
-        position: O,
+        position: I,
         align: et,
         spacing: 14,
         offset: er,
         layerContext: void 0,
-        positionKey: null != er ? `${O}-${er}` : void 0,
+        positionKey: null != er ? `${I}-${er}` : void 0,
         popoutKey: void 0,
         fixed: !1,
-        trackTargetPosition: S,
+        trackTargetPosition: P,
         autoInvert: !0,
-        nudgeAlignIntoViewport: "top" === O || "bottom" === O,
+        nudgeAlignIntoViewport: "top" === I || "bottom" === I,
         closeOnClickOutside: Z,
         ignoreModalClicks: G,
-        scrollBehavior: P,
+        scrollBehavior: Q,
         renderPopout: function (e) {
-            let { setPopoutRef: r, position: o, nudge: a, ...u } = e;
+            let { setPopoutRef: r, position: a, nudge: o, ...u } = e;
             return (
-                J(o),
-                a !== D.current && ((D.current = a), Q?.(a)),
-                ee((e, o) => {
-                    if (!o) return null;
-                    let d = (0, n.jsx)(l.lG, {
+                J(a),
+                o !== U.current && ((U.current = o), A?.(o)),
+                ee((e, a) => {
+                    if (!a) return null;
+                    let d = (0, n.jsx)(i.lG, {
                             ...u,
                             setDialogRef: r,
-                            modal: A,
-                            className: s()(null != R ? C.popoverContentWithGradient : C.popover, {
-                                [C["popover--video"]]: N,
+                            modal: B,
+                            className: s()(null != M ? j.popoverContentWithGradient : j.popover, {
+                                [j["popover--video"]]: E,
                             }),
-                            returnRef: B,
+                            returnRef: S,
                             children: (0, n.jsx)(b.Provider, { value: en, children: t }),
                         }),
-                        p = {
+                        f = {
                             ...e,
                             "--custom-caret-edge-offset-horizontal": "20px",
                             "--custom-caret-edge-offset-vertical": "22px",
-                            "--custom-caret-edge-offset-horizontal-nudge": `${a}px`,
+                            "--custom-caret-edge-offset-horizontal-nudge": `${o}px`,
                             "--custom-popover-width": "240px",
                         };
-                    return (0, n.jsx)(i.animated.div, {
-                        ref: K,
+                    return (0, n.jsx)(l.animated.div, {
+                        ref: W,
                         "data-mana-component": "popover",
-                        className: C.popoverRoot,
-                        style: p,
+                        className: j.popoverRoot,
+                        style: f,
                         children:
-                            null != R
+                            null != M
                                 ? (0, n.jsx)(c.h, {
-                                      offsetBottom: E,
-                                      color: R,
-                                      className: C.popoverGradientWrapper,
+                                      offsetBottom: R,
+                                      color: M,
+                                      className: j.popoverGradientWrapper,
                                       children: d,
                                   })
                                 : d,

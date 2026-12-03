@@ -48,8 +48,8 @@ function v(e) {
         {
             order: T,
             isCreateOrderLoading: M,
-            createOrderError: L,
-            retryCreateOrder: b,
+            createOrderError: b,
+            retryCreateOrder: L,
             shouldBlockOnOrderCreation: k,
             isOrderCreationEnabled: N,
         } = (function (e) {
@@ -71,8 +71,8 @@ function v(e) {
                 [P, x] = (0, r.useState)(null),
                 [v, R] = (0, r.useState)(null),
                 [T, M] = (0, r.useState)(I),
-                L = (0, r.useRef)(!1),
-                b = (0, r.useCallback)(
+                b = (0, r.useRef)(!1),
+                L = (0, r.useCallback)(
                     async (e) => {
                         let { skuId: t } = e;
                         (M(!0), R(null));
@@ -107,12 +107,12 @@ function v(e) {
                     [l, i, a, u, c],
                 ),
                 k = (0, r.useCallback)(() => {
-                    null != A && b({ skuId: A });
-                }, [A, b]);
+                    null != A && L({ skuId: A });
+                }, [A, L]);
             return (
                 (0, r.useEffect)(() => {
-                    t && null != A && (null != P || null != v || L.current || ((L.current = !0), b({ skuId: A })));
-                }, [A, t, P, b, v]),
+                    t && null != A && (null != P || null != v || b.current || ((b.current = !0), L({ skuId: A })));
+                }, [A, t, P, L, v]),
                 {
                     order: P,
                     isCreateOrderLoading: T,
@@ -134,15 +134,15 @@ function v(e) {
         j = r.useMemo(() => ({ order: T, isOrderCreationEnabled: N }), [T, N]);
     if (k) {
         if (M) return (0, l.jsx)(x, { renderModalProps: v, children: (0, l.jsx)(o.A, {}) });
-        else if (null != L)
+        else if (null != b)
             return (0, l.jsx)(x, {
                 renderModalProps: v,
                 children: (0, l.jsxs)(s.B, {
                     gap: 16,
                     align: "start",
                     children: [
-                        (0, l.jsx)(u.E, { variant: "body-md/normal", children: L.getUserFacingMessage() }),
-                        (0, l.jsx)(c.$, { text: I.intl.string(I.t["7NqTJn"]), onClick: b }),
+                        (0, l.jsx)(u.E, { variant: "body-md/normal", children: b.getUserFacingMessage() }),
+                        (0, l.jsx)(c.$, { text: I.intl.string(I.t["7NqTJn"]), onClick: L }),
                     ],
                 }),
             });

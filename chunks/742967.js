@@ -1,43 +1,43 @@
-var a = t(477900),
-    c = t(582128),
-    n = t(855986),
-    o = t(775602),
-    r = t(607470);
-t.d(
+var o = r(477900),
+    u = r(582128),
+    n = r(855986),
+    c = r(775602),
+    t = r(607470);
+r.d(
     s,
     {},
     {
         x: function (e) {
-            let { className: s, animationState: t = "on", staticAsset: u, webmAsset: d, assetAltText: i } = e,
-                l = (0, n.bG)([o.Ay], () => o.Ay.useReducedMotion),
-                [p, m] = (0, c.useState)(!1),
-                f = (0, c.useRef)(null),
-                h = !l && ("on" === t || ("on_hover" === t && p));
-            (0, c.useEffect)(() => {
-                null !== f.current && (h ? f.current.play() : ((f.current.currentTime = 0), f.current.pause()));
-            }, [h]);
-            let b = (0, c.useMemo)(
+            let { className: s, animationState: r = "on", staticAsset: a, webmAsset: l, assetAltText: i } = e,
+                d = (0, n.bG)([c.Ay], () => c.Ay.useReducedMotion),
+                [p, h] = (0, u.useState)(!1),
+                m = (0, u.useRef)(null),
+                v = !d && ("on" === r || ("on_hover" === r && p));
+            (0, u.useEffect)(() => {
+                null !== m.current && (v ? m.current.play() : ((m.current.currentTime = 0), m.current.pause()));
+            }, [v]);
+            let x = (0, u.useMemo)(
                     () =>
-                        (0, a.jsxs)(r.A, {
+                        (0, o.jsxs)(t.A, {
                             className: s,
                             autoPlay: !0,
                             loop: !0,
-                            ref: f,
+                            ref: m,
                             children: [
-                                (0, a.jsx)("source", { src: d, type: "video/webm" }),
-                                (0, a.jsx)("img", { src: u, className: s, alt: i }),
+                                (0, o.jsx)("source", { src: l, type: "video/webm" }),
+                                (0, o.jsx)("img", { src: a, className: s, alt: i }),
                             ],
                         }),
-                    [s, u, d, i],
+                    [s, a, l, i],
                 ),
-                v = (0, c.useMemo)(
-                    () => (l && null != u ? (0, a.jsx)("img", { src: u, className: s, alt: i }) : b),
-                    [s, u, i, l, b],
+                f = (0, u.useMemo)(
+                    () => (d && null != a ? (0, o.jsx)("img", { src: a, className: s, alt: i }) : x),
+                    [s, a, i, d, x],
                 );
-            return (0, a.jsx)("div", {
-                onMouseEnter: "on_hover" === t ? () => m(!0) : void 0,
-                onMouseLeave: "on_hover" === t ? () => m(!1) : void 0,
-                children: v,
+            return (0, o.jsx)("div", {
+                onMouseEnter: "on_hover" === r ? () => h(!0) : void 0,
+                onMouseLeave: "on_hover" === r ? () => h(!1) : void 0,
+                children: f,
             });
         },
     },

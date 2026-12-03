@@ -15,8 +15,8 @@ var p = n(156150),
     h = n(665260),
     g = n(683063),
     A = n(265872),
-    v = n(460905),
-    E = n(110384),
+    E = n(460905),
+    v = n(110384),
     x = n(939249),
     C = n(834730),
     _ = n(138399),
@@ -186,7 +186,7 @@ function z(e) {
                             ref: et,
                             type: "button",
                             className: H.x6,
-                            children: (0, i.jsx)(v.ReactionIcon, { size: "sm" }),
+                            children: (0, i.jsx)(E.ReactionIcon, { size: "sm" }),
                         }),
                     }),
             }),
@@ -209,7 +209,7 @@ function z(e) {
                         }),
                             D._.dispatch(N.jej.FOCUS_CHANNEL_TEXT_AREA, { channelId: q.id }));
                     },
-                    children: (0, i.jsx)(E.ArrowAngleLeftUpIcon, { size: "sm" }),
+                    children: (0, i.jsx)(v.ArrowAngleLeftUpIcon, { size: "sm" }),
                 }),
             }),
             ei > 0 &&
@@ -265,12 +265,12 @@ function el(e) {
         { enableMediaComments: d } = U.useConfig({ location: "ClipEmbedMediaMentionTimeline" }),
         m = (0, h.Lt)(n.flags ?? 0, N.sbO.HAS_TIMELINE_COMMENTS),
         { isActive: g, isControlBarExpanded: A } = (0, f.X$)(),
-        v = (0, u.bG)([j.A], () => j.A.getMessage(s, o), [s, o]),
-        { data: E } = R(n, s, a, v?.author.id, d && m && g);
+        E = (0, u.bG)([j.A], () => j.A.getMessage(s, o), [s, o]),
+        { data: v } = R(n, s, a, E?.author.id, d && m && g);
     return (l.useEffect(() => {
-        g && R.refetch(n, s, a, v?.author.id, d && m && g);
-    }, [g, n, s, a, v?.author.id, d, m]),
-    !d || null == E || r <= 0)
+        g && R.refetch(n, s, a, E?.author.id, d && m && g);
+    }, [g, n, s, a, E?.author.id, d, m]),
+    !d || null == v || r <= 0)
         ? null
         : (0, i.jsxs)(i.Fragment, {
               children: [
@@ -283,7 +283,7 @@ function el(e) {
                               ? (0, p.to)([t.to({ range: [0, 1], output: [60, 0] })], (e) => `translateY(${e}px)`)
                               : "translateY(60px)",
                       },
-                      children: E.map((e) => (0, i.jsx)(ea, { hidden: c, message: e, durationSeconds: r }, e.id)),
+                      children: v.map((e) => (0, i.jsx)(ea, { hidden: c, message: e, durationSeconds: r }, e.id)),
                   }),
               ],
           });
@@ -310,7 +310,7 @@ function ea(e) {
         u = "" !== t.content ? o : null,
         { videoRef: c, isActive: d, isControlBarExpanded: m } = (0, f.X$)(),
         [h, A] = l.useState(!1),
-        [v, E] = l.useState(!1),
+        [E, v] = l.useState(!1),
         [C, y] = l.useState(!1);
     l.useEffect(() => {
         let e = c.current;
@@ -322,7 +322,7 @@ function ea(e) {
             null != i && A(1e3 >= Math.abs(1e3 * n - i));
         }
     }, [t?.mediaMention?.timestamp, c]);
-    let T = h || !d || v,
+    let T = h || !d || E,
         [S, I] = (0, q.z)(() => ({ ...ei(T), config: { ...Y.n } }));
     if (
         (l.useEffect(() => {
@@ -345,8 +345,8 @@ function ea(e) {
         className: en.xL,
         style: { left: a, display: r ? "none" : "block" },
         inert: r,
-        onMouseEnter: () => E(!0),
-        onMouseLeave: () => E(!1),
+        onMouseEnter: () => v(!0),
+        onMouseLeave: () => v(!1),
         onClick: function (e) {
             e.stopPropagation();
             let n = t.messageReference?.channel_id,
@@ -422,8 +422,8 @@ var ef = n(419490),
     eh = n(42502),
     eg = n(110742),
     eA = n(352527),
-    ev = n(996682),
-    eE = n(27989);
+    eE = n(996682),
+    ev = n(27989);
 function ex(e) {
     let {
             size: t = "md",
@@ -433,11 +433,11 @@ function ex(e) {
             colorClass: a = "",
             ...s
         } = e,
-        o = (0, eE.J)(t),
+        o = (0, ev.J)(t),
         u = o?.width ?? n,
         c = o?.height ?? l;
     return (0, i.jsxs)("svg", {
-        ...(0, ev.A)(s),
+        ...(0, eE.A)(s),
         width: u,
         height: c,
         viewBox: "0 0 32 32",
@@ -545,8 +545,8 @@ function ey(e) {
             attachment: h,
             guildId: g,
             isFullScreen: A,
-            showParticipants: v,
-            showTextContent: E,
+            showParticipants: E,
+            showTextContent: v,
             channelId: x,
             messageId: C,
             showSpeakingIndicators: _,
@@ -568,7 +568,7 @@ function ey(e) {
                 children: [
                     (0, i.jsx)(es.A, {
                         createdAt: null != h.clip_created_at ? Date.parse(h.clip_created_at) : void 0,
-                        participantIds: v ? b : [],
+                        participantIds: E ? b : [],
                         applicationId: h.application?.id,
                         title: h.title,
                         guildId: g,
@@ -576,7 +576,7 @@ function ey(e) {
                         isControlBarExpanded: l,
                         isFullScreen: A,
                         activeLayer: N,
-                        showTextContent: E,
+                        showTextContent: v,
                         isGridView: I,
                         setIsGridView: S,
                     }),

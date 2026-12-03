@@ -3,12 +3,12 @@ var l = a(477900),
     i = a(503698),
     s = a.n(i),
     r = a(566345),
-    o = a(195118),
-    c = a(208756),
+    c = a(195118),
+    o = a(208756),
     d = a(31188),
-    g = a(916845),
-    h = a(627330),
-    u = a(489387);
+    u = a(916845),
+    g = a(627330),
+    h = a(489387);
 function p(e) {
     let {
             title: t,
@@ -18,55 +18,55 @@ function p(e) {
             size: x = "md",
             actions: m,
             textLink: j,
-            gradientColor: k,
-            onRequestClose: C,
-            popoverRef: v,
+            gradientColor: C,
+            onRequestClose: v,
+            popoverRef: k,
             position: b,
             caretConfig: f,
             scrollBehavior: R,
             trackTargetPosition: S,
-            ...w
+            ...q
         } = e,
-        y = n.useCallback(
+        w = n.useCallback(
             (e, t) => {
-                C?.(t);
+                v?.(t);
             },
-            [C],
+            [v],
         ),
-        q = n.useCallback(() => {
-            C?.("user:explicit");
-        }, [C]),
-        E = {
-            targetElementRef: w.targetElementRef,
-            shouldShow: w.shouldShow,
-            hasVideo: w.hasVideo,
+        y = n.useCallback(() => {
+            v?.("user:explicit");
+        }, [v]),
+        V = {
+            targetElementRef: q.targetElementRef,
+            shouldShow: q.shouldShow,
+            hasVideo: q.hasVideo,
             position: b,
             caretConfig: f,
-            onRequestClose: y,
-            gradientColor: k,
+            onRequestClose: w,
+            gradientColor: C,
             scrollBehavior: R,
             trackTargetPosition: S,
-            ...("edge" === w.alignmentStrategy
-                ? { alignmentStrategy: "edge", align: w.align }
+            ...("edge" === q.alignmentStrategy
+                ? { alignmentStrategy: "edge", align: q.align }
                 : { alignmentStrategy: "trigger-center" }),
         };
-    return (0, l.jsx)(o.x, {
-        ...E,
+    return (0, l.jsx)(c.x, {
+        ...V,
         children: (0, l.jsxs)("div", {
-            ref: v,
+            ref: k,
             "data-mana-component": "popover",
             children: [
-                (0, l.jsx)(g.q, { onClick: q, variant: null != k ? "color-mix" : void 0 }),
+                (0, l.jsx)(u.q, { onClick: y, variant: null != C ? "color-mix" : void 0 }),
                 null != p &&
                     (0, l.jsx)("div", {
-                        className: s()(u.graphic, { [u[`graphic--${x}`]]: null != x }),
+                        className: s()(h.graphic, { [h[`graphic--${x}`]]: null != x }),
                         children: (0, l.jsx)(r.v, {
                             ...p,
                             aspectRatio: p.aspectRatio ?? ("sm" === x ? "2/1" : "16/9"),
                         }),
                     }),
-                (0, l.jsx)(h.D, { title: t, body: a, badge: i, textLink: j }),
-                null != m && m.length > 0 ? (0, l.jsx)(c.Z, { actions: m }) : null,
+                (0, l.jsx)(g.D, { title: t, body: a, badge: i, textLink: j }),
+                null != m && m.length > 0 ? (0, l.jsx)(o.Z, { actions: m }) : null,
                 (0, l.jsx)(d.F, {}),
             ],
         }),

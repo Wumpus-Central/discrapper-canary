@@ -95,7 +95,7 @@ function T(e) {
 }
 var A = l(601107),
     I = l(682901),
-    _ = l(818348);
+    k = l(818348);
 let P = () => {
     let [e, t] = n.useState(I.PremiumTypes.TIER_0),
         [l, p] = n.useState(d.g.WHAT_YOU_LOSE),
@@ -107,9 +107,9 @@ let P = () => {
             return (e.setMonth(e.getMonth() + 1), e);
         }),
         [S, T] = n.useState(null),
-        [P, R] = n.useState(!1),
-        [M, N] = n.useState(!1),
-        [D, O] = n.useState(!1);
+        [P, _] = n.useState(!1),
+        [R, N] = n.useState(!1),
+        [O, D] = n.useState(!1);
     ((0, n.useEffect)(() => {
         (0, u.zS)();
     }, []),
@@ -153,7 +153,7 @@ let P = () => {
             }
         }, [e]),
         (0, n.useEffect)(() => {
-            ([d.g.CONFIRM_DISCOUNT, d.g.DISCOUNT_APPLIED].includes(l) && null === b && h(k()),
+            ([d.g.CONFIRM_DISCOUNT, d.g.DISCOUNT_APPLIED].includes(l) && null === b && h(M()),
                 l === d.g.PREVIEW &&
                     null === S &&
                     T(
@@ -178,7 +178,7 @@ let P = () => {
                                 },
                             ],
                             total: 200,
-                            currency: _.Yr.USD,
+                            currency: k.Yr.USD,
                             tax: 0,
                             taxInclusive: !0,
                             subscriptionPeriodStart: new Date(),
@@ -189,13 +189,13 @@ let P = () => {
                 l !== d.g.PREVIEW && null !== S && T(null));
         }, [l, b, g, x, S]));
     let L = n.useCallback(async () => {
-        (O(!0),
+        (D(!0),
             await (0, i.mM)(
                 async () => (t) =>
                     (0, a.jsx)(C, {
                         ...t,
                         onClose: () => {
-                            (t.onClose(), O(!1));
+                            (t.onClose(), D(!1));
                         },
                         premiumType: e,
                         churnDiscount: b,
@@ -203,7 +203,7 @@ let P = () => {
                         renewalInvoice: S,
                         renewalInvoiceDetails: { intervalType: I.WT.MONTH, intervalCount: 1 },
                         errorOnCancel: P,
-                        errorOnRedeem: M,
+                        errorOnRedeem: R,
                         setActiveStep: (e) => {
                             (p(e), t.onClose());
                         },
@@ -211,7 +211,7 @@ let P = () => {
                         premiumSubscription: {
                             id: "",
                             planId: x,
-                            type: _.rz.PREMIUM,
+                            type: k.rz.PREMIUM,
                             items: [],
                             createdAt: new Date(),
                             canceledAt: null,
@@ -226,17 +226,17 @@ let P = () => {
                             trialEndsAt: null,
                             renewalMutations: null,
                             streakStartedAt: null,
-                            currency: _.Yr.USD,
+                            currency: k.Yr.USD,
                             pauseEndsAt: null,
                             pauseReason: A.qf.UNKNOWN,
                         },
                     }),
             ));
-    }, [e, b, x, S, P, M, l, g]);
+    }, [e, b, x, S, P, R, l, g]);
     return (
         (0, n.useEffect)(() => {
-            D && L();
-        }, [l, D, L]),
+            O && L();
+        }, [l, O, L]),
         (0, a.jsxs)(c.LB, {
             children: [
                 (0, a.jsx)(c.MG, {
@@ -291,16 +291,16 @@ let P = () => {
                     children: (0, a.jsx)(o.S, {
                         checked: null !== b,
                         onChange: () => {
-                            null === b ? h(k()) : h(null);
+                            null === b ? h(M()) : h(null);
                         },
                         label: "Churn Discount",
                     }),
                 }),
                 (0, a.jsx)(c.MG, {
                     children: (0, a.jsx)(o.S, {
-                        checked: M,
+                        checked: R,
                         onChange: () => {
-                            N(!M);
+                            N(!R);
                         },
                         label: "Error on Redeem Offer",
                     }),
@@ -309,7 +309,7 @@ let P = () => {
                     children: (0, a.jsx)(o.S, {
                         checked: P,
                         onChange: () => {
-                            R(!P);
+                            _(!P);
                         },
                         label: "Error on Cancel",
                     }),
@@ -317,7 +317,7 @@ let P = () => {
                 (0, a.jsx)(c.nB, {}),
                 (0, a.jsx)(s.$, {
                     onClick: () => {
-                        O(!0);
+                        D(!0);
                     },
                     variant: "primary",
                     size: "md",
@@ -327,7 +327,7 @@ let P = () => {
         })
     );
 };
-function k() {
+function M() {
     return p.A.createFromServer({
         id: "",
         discount_id: "",

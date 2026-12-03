@@ -14,13 +14,13 @@ var i = n(477900),
     h = n(97808),
     g = n(778712),
     A = n(339350),
-    v = n(834730);
-function E(e, t) {
+    E = n(834730);
+function v(e, t) {
     return t >= e.startSec && t < e.startSec + e.durationSec;
 }
 function x(e, t, n) {
     return (
-        !E(t, n) ||
+        !v(t, n) ||
         (null != e &&
             !(e.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) &&
             !e.seeking &&
@@ -40,7 +40,7 @@ let T = l.memo(function (e) {
         { source: n, masterSec: r, isPlaying: s, playbackRate: o, isGridView: c, onMediaElement: d, children: x } = e,
         T = l.useRef(null),
         [S, I] = l.useState(!1),
-        j = E(n, r),
+        j = v(n, r),
         N = r - n.startSec,
         R = r < n.startSec,
         O = Math.ceil(C(n, r)),
@@ -107,7 +107,7 @@ let T = l.memo(function (e) {
                         "aria-hidden": !0,
                         children: [
                             (0, i.jsx)(A.HourglassIcon, { size: "xs", color: "currentColor" }),
-                            (0, i.jsx)(v.E, { variant: "body-xs/medium", color: "none", children: M }),
+                            (0, i.jsx)(E.E, { variant: "body-xs/medium", color: "none", children: M }),
                         ],
                     }),
             ],
@@ -119,8 +119,8 @@ var S = n(683063),
 let j = l.memo(function (e) {
     let { source: t, label: n, isActive: l, isOriginal: r, currentMasterTimeSec: s, onSelect: o } = e,
         d = t.owner?.name ?? n ?? b.intl.string(_.default["6XuC8e"]),
-        m = E(t, s),
-        { ref: v, width: x, height: y } = (0, u.Ay)(m, l, r);
+        m = v(t, s),
+        { ref: E, width: x, height: y } = (0, u.Ay)(m, l, r);
     if (!m && !l && !r) {
         let e = (0, p.rB)(C(t, s));
         return (0, i.jsx)(S.u, {
@@ -153,7 +153,7 @@ let j = l.memo(function (e) {
                 children:
                     null != t.poster &&
                     (0, i.jsx)("img", {
-                        ref: v,
+                        ref: E,
                         className: I.a1,
                         src: (0, f.s)(t.poster, t, x, y),
                         alt: "",
@@ -179,7 +179,7 @@ function R(e) {
             isScrubbing: h,
             onTimeUpdate: g,
             onEnded: A,
-            onLoadedMetadata: v,
+            onLoadedMetadata: E,
             onError: C,
             onPlay: y,
             onPause: S,
@@ -326,7 +326,7 @@ function R(e) {
                     },
                     [h],
                 ),
-                v = l.useCallback(() => {
+                E = l.useCallback(() => {
                     if (c.current) {
                         c.current = !1;
                         return;
@@ -364,7 +364,7 @@ function R(e) {
                     raiseSyncGate: h,
                     clearSyncGate: g,
                     handleDriverPlay: A,
-                    handleDriverPause: v,
+                    handleDriverPause: E,
                 }
             );
         })({ elementRef: D, sources: en, activeSourceId: ei.id, isGridView: M }),
@@ -380,9 +380,9 @@ function R(e) {
     }
     function eA() {
         let e = ep.current;
-        null != e && ((ep.current = null), eg(), ev(e.sourceId, e.masterSec));
+        null != e && ((ep.current = null), eg(), eE(e.sourceId, e.masterSec));
     }
-    function ev(e, t) {
+    function eE(e, t) {
         let n = en.find((t) => t.id === e);
         if (null == n) return;
         if (n.id === R.id) ((ep.current = null), eg());
@@ -416,14 +416,14 @@ function R(e) {
             W(n.id),
             K(i));
     }
-    function eE(e) {
-        ev(R.id, e);
+    function ev(e) {
+        eE(R.id, e);
     }
     let ex = l.useRef({
         activeSource: ei,
         masterDurationSec: B,
         isScrubbing: h,
-        revertToOriginal: eE,
+        revertToOriginal: ev,
         applyDeferredSwitch: eA,
     });
     l.useLayoutEffect(() => {
@@ -432,7 +432,7 @@ function R(e) {
             activeSource: ei,
             masterDurationSec: B,
             isScrubbing: h,
-            revertToOriginal: eE,
+            revertToOriginal: ev,
             applyDeferredSwitch: eA,
         };
     });
@@ -496,7 +496,7 @@ function R(e) {
                 },
                 seekTo: (e) => {
                     let t = o()(e, 0, ex.current.masterDurationSec);
-                    if ((K(t), E(ex.current.activeSource, t))) {
+                    if ((K(t), v(ex.current.activeSource, t))) {
                         ed.current = null;
                         let e = D.current;
                         (null != e && (e.currentTime = t - ex.current.activeSource.startSec),
@@ -521,7 +521,7 @@ function R(e) {
         ));
     let e_ = l.useRef(H);
     function eb(e) {
-        e.id !== ei.id && ev(e.id, z);
+        e.id !== ei.id && eE(e.id, z);
     }
     function ey(e) {
         er() || L.onCanPlay?.(e);
@@ -532,9 +532,9 @@ function R(e) {
         l.useEffect(() => {
             if (h) return;
             let e = ed.current;
-            null == e || null != ec.current || E(ex.current.activeSource, e) || ex.current.revertToOriginal(e);
+            null == e || null != ec.current || v(ex.current.activeSource, e) || ex.current.revertToOriginal(e);
         }, [h]));
-    let eT = !E(ei, z);
+    let eT = !v(ei, z);
     return (0, i.jsxs)(i.Fragment, {
         children: [
             (0, i.jsxs)(c.D, {
@@ -560,12 +560,12 @@ function R(e) {
                                     if (null != t && null == ec.current && null == ed.current) {
                                         $(t.playbackRate);
                                         let e = Math.max(0, ei.startSec + t.currentTime);
-                                        (K(e), ei.id !== R.id && e >= ei.startSec + ei.durationSec - 0.12 && eE(e));
+                                        (K(e), ei.id !== R.id && e >= ei.startSec + ei.durationSec - 0.12 && ev(e));
                                     }
                                     g?.(e);
                                 },
                                 onEnded: function (e) {
-                                    ei.id !== R.id ? eE(ei.startSec + ei.durationSec) : A?.(e);
+                                    ei.id !== R.id ? ev(ei.startSec + ei.durationSec) : A?.(e);
                                 },
                                 onLoadedMetadata: function (e) {
                                     let t = D.current,
@@ -579,7 +579,7 @@ function R(e) {
                                                 (ex.current = { ...ex.current, masterDurationSec: t.duration }))),
                                         null == n)
                                     ) {
-                                        (v?.(e), eA());
+                                        (E?.(e), eA());
                                         return;
                                     }
                                     if (((ec.current = null), null != t)) {
@@ -592,7 +592,7 @@ function R(e) {
                                     ((ed.current = null), et());
                                 },
                                 onError: function (e) {
-                                    ei.id !== R.id ? eE(ei.startSec + (D.current?.currentTime ?? 0)) : C?.(e);
+                                    ei.id !== R.id ? ev(ei.startSec + (D.current?.currentTime ?? 0)) : C?.(e);
                                 },
                                 onPlay: function (e) {
                                     (q(!0), eo(z), y?.(e));
@@ -658,10 +658,10 @@ function R(e) {
                                 if ((e.stopPropagation(), M)) {
                                     (er() && es(!0), P(!1));
                                     let e = en.find((e) => e.id === em.current);
-                                    ev(null != e && E(e, z) ? e.id : R.id, z);
+                                    eE(null != e && v(e, z) ? e.id : R.id, z);
                                     return;
                                 }
-                                ((em.current = ei.id), P(!0), ea(z, !0), ev(R.id, z));
+                                ((em.current = ei.id), P(!0), ea(z, !0), eE(R.id, z));
                             },
                             "data-testid": "discord-web-multi-video-player-grid-toggle",
                             children: (0, i.jsx)(d.GridSquareIcon, { size: "xs", color: "currentColor" }),

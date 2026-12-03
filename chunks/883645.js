@@ -15,10 +15,10 @@ function u(e) {
 function d(e) {
     return e.setStep;
 }
-function m(e) {
+function E(e) {
     return e.steps;
 }
-function E(e) {
+function m(e) {
     return e.stepsHistory;
 }
 s.d(
@@ -27,7 +27,7 @@ s.d(
     {
         Ay: c,
         BQ: function () {
-            return c(E);
+            return c(m);
         },
         Gf: function (e) {
             let { stepConfigs: t, breadcrumbs: s, children: a } = e,
@@ -60,7 +60,7 @@ s.d(
             return (0, n.jsx)(o, { value: i, children: a });
         },
         S1: function () {
-            return c(m);
+            return c(E);
         },
         Z8: function () {
             let { step: e, stepConfigs: t } = c();

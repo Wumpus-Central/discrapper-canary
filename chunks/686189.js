@@ -1,32 +1,32 @@
-var a,
-    l = n(582128),
-    r = n(253932),
-    s = n(486020),
-    i = (((a = {}).SHOULD_LOAD = "SHOULD_LOAD"), (a.LOADING = "LOADING"), (a.COMPLETE = "COMPLETE"), a);
-n.d(
-    t,
+var l,
+    a = t(582128),
+    r = t(253932),
+    i = t(486020),
+    s = (((l = {}).SHOULD_LOAD = "SHOULD_LOAD"), (l.LOADING = "LOADING"), (l.COMPLETE = "COMPLETE"), l);
+t.d(
+    n,
     {},
     {
         A: function (e) {
-            let { displayProfile: t, size: n, canAnimate: a, pendingBanner: i } = e,
+            let { displayProfile: n, size: t, canAnimate: l, pendingBanner: s } = e,
                 o = r.kt.getSetting(),
-                d = t?.getPreviewBanner(i, a, n),
-                [c, u] = (0, l.useState)(t?.banner == null ? "COMPLETE" : "SHOULD_LOAD");
+                d = n?.getPreviewBanner(s, l, t),
+                [u, c] = (0, a.useState)(n?.banner == null ? "COMPLETE" : "SHOULD_LOAD");
             return (
-                (0, l.useEffect)(() => {
-                    if (null == d || "SHOULD_LOAD" !== c) return;
-                    u("LOADING");
+                (0, a.useEffect)(() => {
+                    if (null == d || "SHOULD_LOAD" !== u) return;
+                    c("LOADING");
                     let e = new Image();
-                    ((e.src = d), (e.onload = () => u("COMPLETE")));
-                }, [d, c]),
-                (0, l.useEffect)(() => {
+                    ((e.src = d), (e.onload = () => c("COMPLETE")));
+                }, [d, u]),
+                (0, a.useEffect)(() => {
                     if (o) return;
-                    let e = t?.getPreviewBanner(i, !0, n);
-                    null != e && (0, s.o4)(e) && (new Image().src = e);
-                }, [o, t, n, i]),
-                { bannerSrc: d, status: c }
+                    let e = n?.getPreviewBanner(s, !0, t);
+                    null != e && (0, i.o4)(e) && (new Image().src = e);
+                }, [o, n, t, s]),
+                { bannerSrc: d, status: u }
             );
         },
-        D: i,
+        D: s,
     },
 );

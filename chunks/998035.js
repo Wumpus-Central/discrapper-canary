@@ -26,8 +26,8 @@ var l = n(477900),
     R = n(810498),
     T = n(531536),
     M = n(404885),
-    L = n(812020),
-    b = n(7133),
+    b = n(812020),
+    L = n(7133),
     k = n(994500),
     N = n(351906),
     j = n(287809),
@@ -73,11 +73,11 @@ function ei(e) {
             r.useEffect(() => {
                 (g.A.fetchRelationships(), (0, M.u)());
             }, []);
-            let { userAffinities: e, isLoading: t } = (0, c.cf)([L.A], () => ({
-                    userAffinities: L.A.getUserAffinitiesMap(),
-                    isLoading: L.A.isFetching(),
+            let { userAffinities: e, isLoading: t } = (0, c.cf)([b.A], () => ({
+                    userAffinities: b.A.getUserAffinitiesMap(),
+                    isLoading: b.A.isFetching(),
                 })),
-                n = r.useMemo(() => Array.from(e.keys()).sort((e, t) => L.A.compare(e, t)), [e]),
+                n = r.useMemo(() => Array.from(e.keys()).sort((e, t) => b.A.compare(e, t)), [e]),
                 l = (0, c.bG)([k.A], () => k.A.getFriendIDs()),
                 i = r.useMemo(() => [...n, ...u().difference(l, n)], [l, n]);
             return {
@@ -95,8 +95,8 @@ function ei(e) {
         })(),
         { analyticsLocations: R } = (0, q.Ay)(Y.A.PREMIUM_GIFT_SUCCESS_MODAL),
         T = (0, c.yK)([j.default], () => C.map(j.default.getUser).filter(ee.Vq), [C]),
-        b = i > 1,
-        N = b ? !s : null == t,
+        L = i > 1,
+        N = L ? !s : null == t,
         w = 1 === C.length,
         U = C.length > 1 && null == a,
         H = I || 0 === C.length || C.length > i || T.length !== C.length || (w ? null == t : !s) || U,
@@ -105,7 +105,7 @@ function ei(e) {
             value: e.id,
             label: O.Ay.getUserTag(e),
             leading: (0, l.jsx)(S.A, { user: e, size: m._3.SIZE_20 }),
-            disabled: b && C.length >= i && !C.includes(e.id),
+            disabled: L && C.length >= i && !C.includes(e.id),
         })),
         ei = (0, Q.D)(d),
         [es, ...eu] = (0, c.yK)([z.A], () => d.map((e) => z.A.getProduct(e)).filter((e) => null != e));
@@ -120,7 +120,7 @@ function ei(e) {
                     (0, l.jsxs)("div", {
                         className: er.OA,
                         children: [
-                            b
+                            L
                                 ? (0, l.jsxs)(B.B, {
                                       gap: 8,
                                       children: [
@@ -287,7 +287,7 @@ function eo(e) {
             selectedGiftStyle: v,
             onClose: T,
             hasSentMessage: M,
-            giftRecipient: L,
+            giftRecipient: b,
             giftMessageError: k,
             isSendingMessage: j,
             orbsBack: B,
@@ -295,7 +295,7 @@ function eo(e) {
         [G, K] = r.useState(h.e.Modes.DEFAULT),
         Z = (0, I.t4)((e) => e.getIsRecurringGiftCheckout()),
         W = (0, c.bG)([N.A], () => N.A.enabled),
-        Y = M || (null != v && null != L),
+        Y = M || (null != v && null != b),
         q = g?.productLine === es.EZt.COLLECTIBLES,
         {
             selectedGiftingPromotionRewards: z,
@@ -313,7 +313,7 @@ function eo(e) {
             ? en.intl.string(en.t.qB8aya)
             : null == A
               ? null
-              : Z && null != L
+              : Z && null != b
                 ? en.intl.string(A.interval === eu.WT.MONTH ? el.default.hPbnzP : el.default["00+8Q2"])
                 : ((e =
                       A.interval === eu.WT.MONTH
@@ -346,7 +346,7 @@ function eo(e) {
                 mode: G,
                 text: e,
                 onCopy: (e) => {
-                    (null != g && (0, U.AK)(new b.A({ code: t, maxUses: 1 }), g),
+                    (null != g && (0, U.AK)(new L.A({ code: t, maxUses: 1 }), g),
                         (0, w.C)(
                             e,
                             () => K(h.e.Modes.SUCCESS),
@@ -402,24 +402,24 @@ function eo(e) {
                                 variant: "heading-lg/semibold",
                                 className: a()({ [ec.wx]: null == v && !q, [ec.$A]: null != v && !q }),
                                 children:
-                                    Z && null != L
+                                    Z && null != b
                                         ? en.intl.string(el.default.yizhZK)
-                                        : null != L || (M && null == k)
+                                        : null != b || (M && null == k)
                                           ? en.intl.string(en.t.zOmK9N)
                                           : null != k
                                             ? en.intl.string(en.t.d1lrmU)
                                             : en.intl.string(en.t["/s1xR7"]),
                             }),
-                            (M && null != L && null == k) || Y
+                            (M && null != b && null == k) || Y
                                 ? (0, l.jsxs)(l.Fragment, {
                                       children: [
                                           (0, l.jsxs)("div", {
                                               className: ec.jx,
                                               children: [
-                                                  (0, l.jsx)(S.A, { user: L, size: m._3.SIZE_24 }),
+                                                  (0, l.jsx)(S.A, { user: b, size: m._3.SIZE_24 }),
                                                   (0, l.jsx)(C.D, {
                                                       variant: "heading-lg/semibold",
-                                                      children: O.Ay.getName(L),
+                                                      children: O.Ay.getName(b),
                                                   }),
                                               ],
                                           }),
@@ -499,11 +499,11 @@ function ep(e) {
     let [i, a] = r.useState(),
         [s, o] = r.useState(!1),
         [p, h] = r.useState(!1),
-        { userAffinities: f, isLoading: C } = (0, c.cf)([L.A], () => ({
-            userAffinities: L.A.getUserAffinitiesMap(),
-            isLoading: L.A.isFetching(),
+        { userAffinities: f, isLoading: C } = (0, c.cf)([b.A], () => ({
+            userAffinities: b.A.getUserAffinitiesMap(),
+            isLoading: b.A.isFetching(),
         })),
-        _ = Array.from(f.keys()).sort((e, t) => L.A.compare(e, t)),
+        _ = Array.from(f.keys()).sort((e, t) => b.A.compare(e, t)),
         E = (0, c.bG)([k.A], () => k.A.getFriendIDs()),
         I = u().difference(E, _),
         A = [..._, ...I],

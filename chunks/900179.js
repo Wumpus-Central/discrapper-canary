@@ -1,76 +1,76 @@
-var a = n(477900),
-    l = n(582128),
-    r = n(503698),
-    s = n.n(r),
-    i = n(282802),
-    o = n.n(i),
-    d = n(646514),
-    c = n(866665),
-    u = n(140735),
-    m = n(707554),
-    f = n(534514),
-    g = n(834730),
-    p = n(915089),
-    E = n(94343),
-    h = n(716804),
-    b = n(161185);
-let x = Object.fromEntries(Object.keys(d.A.colors).map((e) => [o()(e), e]));
-function _(e) {
-    let { icon: t, size: n = "xxs", tooltip: l } = e,
-        r = (0, a.jsx)(t, { size: n, color: "currentColor", className: b.yK, "aria-hidden": !0 });
-    return null == l ? r : (0, a.jsx)(c.m, { text: l, asContainer: !0, children: r });
+var l = t(477900),
+    a = t(582128),
+    r = t(503698),
+    i = t.n(r),
+    s = t(282802),
+    o = t.n(s),
+    d = t(646514),
+    u = t(866665),
+    c = t(140735),
+    m = t(707554),
+    g = t(534514),
+    f = t(834730),
+    x = t(915089),
+    h = t(94343),
+    p = t(716804),
+    A = t(161185);
+let b = Object.fromEntries(Object.keys(d.A.colors).map((e) => [o()(e), e]));
+function v(e) {
+    let { icon: n, size: t = "xxs", tooltip: a } = e,
+        r = (0, l.jsx)(n, { size: t, color: "currentColor", className: A.yK, "aria-hidden": !0 });
+    return null == a ? r : (0, l.jsx)(u.m, { text: a, asContainer: !0, children: r });
 }
-n.d(
-    t,
+t.d(
+    n,
     {},
     {
         A: function (e) {
             let {
-                    children: t,
-                    heading: n,
+                    children: n,
+                    heading: t,
                     headingClassName: r,
-                    headingVariant: i = "body-xs/semibold",
+                    headingVariant: s = "body-xs/semibold",
                     headingColor: o = "text-default",
-                    headingIcon: c,
-                    hideHeading: A = !1,
-                    introText: N,
-                    className: v,
-                    scrollTargetId: R,
+                    headingIcon: u,
+                    hideHeading: y = !1,
+                    introText: j,
+                    className: N,
+                    scrollTargetId: I,
                 } = e,
-                y = (0, p.GV)(),
-                j = l.useRef(null),
-                I = (0, h.g)(),
-                T = null != R && I === R;
-            (0, E.A)(j, T);
-            let S = "function" == typeof c ? { icon: c } : c;
-            return (0, a.jsxs)("section", {
-                ref: T ? j : void 0,
-                className: s()(b.uW, v),
-                "aria-labelledby": y,
+                _ = (0, x.GV)(),
+                C = a.useRef(null),
+                E = (0, p.g)(),
+                S = null != I && E === I;
+            (0, h.A)(C, S);
+            let R = "function" == typeof u ? { icon: u } : u;
+            return (0, l.jsxs)("section", {
+                ref: S ? C : void 0,
+                className: i()(A.uW, N),
+                "aria-labelledby": _,
                 children: [
-                    A
-                        ? (0, a.jsx)(u.A, { children: (0, a.jsx)(m.H, { id: y, children: n }) })
-                        : (0, a.jsxs)("div", {
-                              className: b.so,
+                    y
+                        ? (0, l.jsx)(c.A, { children: (0, l.jsx)(m.H, { id: _, children: t }) })
+                        : (0, l.jsxs)("div", {
+                              className: A.so,
                               children: [
-                                  (0, a.jsxs)("div", {
-                                      className: b.wx,
-                                      style: { color: d.A.colors[x[o]]?.css },
+                                  (0, l.jsxs)("div", {
+                                      className: A.wx,
+                                      style: { color: d.A.colors[b[o]]?.css },
                                       children: [
-                                          (0, a.jsx)(f.D, {
-                                              variant: i,
+                                          (0, l.jsx)(g.D, {
+                                              variant: s,
                                               color: "currentColor",
                                               className: r,
-                                              id: y,
-                                              children: n,
+                                              id: _,
+                                              children: t,
                                           }),
-                                          null != S && (0, a.jsx)(_, { ...S }),
+                                          null != R && (0, l.jsx)(v, { ...R }),
                                       ],
                                   }),
-                                  null != N && (0, a.jsx)(g.E, { variant: "body-xs/normal", children: N }),
+                                  null != j && (0, l.jsx)(f.E, { variant: "body-xs/normal", children: j }),
                               ],
                           }),
-                    (0, a.jsx)(m.F, { children: t }),
+                    (0, l.jsx)(m.F, { children: n }),
                 ],
             });
         },

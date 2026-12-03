@@ -1,39 +1,39 @@
-var c = n(477900),
-    o = n(582128),
-    r = n(758836);
-let s = o.createContext(null);
-function u(t) {
-    let { clientX: e, clientY: n, currentTarget: c } = t;
-    c.style.pointerEvents = "none";
-    let o = document.elementFromPoint(e, n);
-    return ((c.style.pointerEvents = "auto"), { elementBelow: o, button: o?.closest("button") ?? null });
+var n = c(477900),
+    s = c(582128),
+    o = c(758836);
+let a = s.createContext(null);
+function r(e) {
+    let { clientX: t, clientY: c, currentTarget: n } = e;
+    n.style.pointerEvents = "none";
+    let s = document.elementFromPoint(t, c);
+    return ((n.style.pointerEvents = "auto"), { elementBelow: s, button: s?.closest("button") ?? null });
 }
-n.d(
-    e,
+c.d(
+    t,
     {},
     {
-        $c: function (t) {
-            return (0, r.EZ)(t);
+        $c: function (e) {
+            return (0, o.EZ)(e);
         },
-        VA: function (t) {
-            let { isCustomCursorEnabled: e, className: n, riveEventTargetRef: o } = t,
-                r = (t) => {
-                    let { button: n } = u(t),
-                        c = t.currentTarget;
-                    e
-                        ? (c.style.cursor = null != n ? "var(--custom-cursor-pointer)" : "var(--custom-cursor)")
-                        : (c.style.cursor = null != n ? "pointer" : "default");
+        VA: function (e) {
+            let { isCustomCursorEnabled: t, className: c, riveEventTargetRef: s } = e,
+                o = (e) => {
+                    let { button: c } = r(e),
+                        n = e.currentTarget;
+                    t
+                        ? (n.style.cursor = null != c ? "var(--custom-cursor-pointer)" : "var(--custom-cursor)")
+                        : (n.style.cursor = null != c ? "pointer" : "default");
                 };
-            return (0, c.jsx)("div", {
-                ref: o,
-                className: n,
-                onMouseMove: r,
-                onMouseDown: (t) => {
-                    let { button: e } = u(t);
-                    null != e && e.click();
+            return (0, n.jsx)("div", {
+                ref: s,
+                className: c,
+                onMouseMove: o,
+                onMouseDown: (e) => {
+                    let { button: t } = r(e);
+                    null != t && t.click();
                 },
             });
         },
-        vf: s,
+        vf: a,
     },
 );

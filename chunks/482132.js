@@ -48,7 +48,7 @@ n.d(
                 R = x?.options?.hideDefaultModalBody ?? !1,
                 T = x?.options?.sliderBodyClassName,
                 M = s === C.pn.REVIEW,
-                L = r.useCallback(
+                b = r.useCallback(
                     (e, t) => {
                         t === s && E(e);
                     },
@@ -82,7 +82,7 @@ n.d(
                                                                 id: e.key,
                                                                 children: (0, l.jsx)("form", {
                                                                     className: a()(_.OO, { [_.Wq]: M }, T),
-                                                                    ref: (t) => L(t, e.key),
+                                                                    ref: (t) => b(t, e.key),
                                                                     onSubmit: (e) => e.preventDefault(),
                                                                 }),
                                                             },

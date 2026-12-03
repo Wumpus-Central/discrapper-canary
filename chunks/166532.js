@@ -7,7 +7,7 @@ var n,
     c = s(566980),
     u = s(792996);
 let d = new l.A("PaymentSteps");
-var m =
+var E =
     (((n = {}).PAYMENT_ELEMENT = "payment_element"),
     (n.CREDIT_CARD_INFORMATION = "credit_card_information"),
     (n.PAYPAL_INFORMATION = "paypal_information"),
@@ -38,12 +38,12 @@ var m =
     (n.GIFT_CUSTOMIZATION = "gift_customization"),
     (n.SELECT_FREE_SKU = "select_free_sku"),
     n);
-let E = new Set([
+let m = new Set([
     "awaiting_browser_checkout",
     "awaiting_browser_checkout_google_pay",
     "awaiting_browser_checkout_apple_pay",
 ]);
-function p(e) {
+function _(e) {
     if (null != e) {
         if (!(e instanceof a.Ey)) throw (d.error(e), (0, o.pM)(e), Error("Unexpected error type"));
         if (e.hasCardError()) return "credit_card_information";
@@ -85,11 +85,11 @@ s.d(
             throw new i.v({ message: `Unexpected step: ${e}`, extraSentryInformation: { step: e } });
         },
         h5: function (e, t) {
-            return null != e && (null == p(e) || !!t);
+            return null != e && (null == _(e) || !!t);
         },
-        l_: E,
-        ou: p,
-        pn: m,
+        l_: m,
+        ou: _,
+        pn: E,
         zT: function (e, t, s) {
             r.useEffect(() => {
                 null != e && "review" !== e && t !== c.h.WAITING && t !== c.h.COMPLETED && s(c.h.WAITING);

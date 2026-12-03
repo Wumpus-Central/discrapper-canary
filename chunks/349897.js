@@ -14,8 +14,8 @@ var i = n(477900),
     h = n(762555),
     g = n(608333),
     A = n(696016),
-    v = n(636107),
-    E = n(792996),
+    E = n(636107),
+    v = n(792996),
     x = n(328115);
 function C(e) {
     let {
@@ -147,9 +147,9 @@ n.d(
                             u = S(t, a),
                             m =
                                 null != a.emotion
-                                    ? E.intl.string(v.default.Ek6GZO)
+                                    ? v.intl.string(E.default.Ek6GZO)
                                     : null != a.game
-                                      ? E.intl.string(v.default["347DBb"])
+                                      ? v.intl.string(E.default["347DBb"])
                                       : null;
                         return null == u || null == m
                             ? null

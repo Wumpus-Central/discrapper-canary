@@ -1,14 +1,14 @@
-var a = n(855986),
-    l = n(836602);
-n.d(
-    t,
+var l = t(855986),
+    a = t(836602);
+t.d(
+    n,
     {},
     {
         A: function () {
-            return (0, a.cf)(
-                [l.A],
+            return (0, l.cf)(
+                [a.A],
                 () => {
-                    let e = l.A.getPendingChanges();
+                    let e = a.A.getPendingChanges();
                     return {
                         pendingBadgeDisplayOrder: e.pendingBadgeDisplayOrder,
                         pendingBadgeHiddenBadges: e.pendingBadgeHiddenBadges,

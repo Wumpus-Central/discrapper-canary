@@ -1,10 +1,10 @@
-n.d(t, { W0: () => r.W, rQ: () => u, Qr: () => s.Q });
+n.d(t, { W0: () => r.W, rQ: () => s, Qr: () => u.Q });
 var r = n(309954),
     i = n(582128),
     a = n(855986),
     l = n(786953),
     o = n(505274);
-function u(e) {
+function s(e) {
     let {
         totalRedeemed: t,
         isFetching: n,
@@ -21,4 +21,4 @@ function u(e) {
         { totalRedeemed: t, isFetching: n, error: r }
     );
 }
-var s = n(715054);
+var u = n(715054);

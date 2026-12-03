@@ -27,12 +27,12 @@ function A(e) {
         ],
     });
 }
-function v(e) {
+function E(e) {
     let { user: t, guildId: n, channelId: l } = e,
         r = (0, h.tx)(n, l, t);
     return null == t ? null : (0, i.jsx)(A, { avatarURL: t.getAvatarURL(n, 24, !1), avatarLabel: r, text: r });
 }
-function E(e) {
+function v(e) {
     let { soundboard: t, user: n, guildId: l } = e;
     if (null == n) return null;
     let r =
@@ -55,12 +55,12 @@ let x = l.memo(function (e) {
         children: [
             t.map((e) => {
                 let t = u[e];
-                return (0, i.jsx)(v, { user: t, guildId: r, channelId: o }, e);
+                return (0, i.jsx)(E, { user: t, guildId: r, channelId: o }, e);
             }),
             n.map((e) => {
                 let t = null != e.userId ? u[e.userId] : void 0;
                 return (0, i.jsx)(
-                    E,
+                    v,
                     { soundboard: e, user: t, guildId: r, channelId: o },
                     `${e.soundboardId}:${e.userId}`,
                 );

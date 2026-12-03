@@ -8,11 +8,11 @@ function l(e) {
 function o(e) {
     return l(e)?.stripe_next_action_context ?? null;
 }
-function u(e) {
+function s(e) {
     let t = o(e)?.expires_at;
     return null != t ? new Date(t).getTime() : null;
 }
-class s extends Error {
+class u extends Error {
     name = "PaymentRedirectUrlMissing";
     constructor() {
         super("Payment redirect context has no redirect url");
@@ -32,7 +32,7 @@ class d extends Error {
 }
 function f(e) {
     let { redirect_url: t } = e;
-    if (null == t) throw new s();
+    if (null == t) throw new u();
     window.open(t);
 }
 n.d(
@@ -40,12 +40,12 @@ n.d(
     {},
     {
         A9: function (e) {
-            let t = u(e);
+            let t = s(e);
             return null != t && Date.now() >= t;
         },
         DL: f,
         FU: function (e) {
-            let t = u(e);
+            let t = s(e);
             return null != t ? t + 12e4 : null;
         },
         qn: function (e) {

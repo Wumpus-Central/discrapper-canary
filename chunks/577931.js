@@ -1,40 +1,40 @@
-var a = n(582128),
-    l = n(855986),
-    r = n(287809),
-    s = n(982240),
-    i = n(988341),
-    o = n(234e3),
-    d = n(248284),
-    c = n(555149);
-n.d(
-    t,
+var l = t(582128),
+    a = t(855986),
+    r = t(287809),
+    i = t(982240),
+    s = t(988341),
+    o = t(234e3),
+    d = t(248284),
+    u = t(555149);
+t.d(
+    n,
     {},
     {
         A: function () {
             let e = r.default.getCurrentUser()?.id,
-                t = (0, l.yK)([s.Ay], () => (null == e ? [] : s.Ay.getBadges(e)), [e]),
-                { pendingBadgeDisplayOrder: n, pendingBadgeHiddenBadges: u } = (0, c.A)(),
-                m = a.useMemo(
-                    () => (0, i.Cw)((0, o.S0)(t, { pendingBadgeDisplayOrder: n, pendingBadgeHiddenBadges: u })),
-                    [t, n, u],
+                n = (0, a.yK)([i.Ay], () => (null == e ? [] : i.Ay.getBadges(e)), [e]),
+                { pendingBadgeDisplayOrder: t, pendingBadgeHiddenBadges: c } = (0, u.A)(),
+                m = l.useMemo(
+                    () => (0, s.Cw)((0, o.S0)(n, { pendingBadgeDisplayOrder: t, pendingBadgeHiddenBadges: c })),
+                    [n, t, c],
                 ),
-                f = (0, d.A)((e) => e.hiddenOrder),
-                { hiddenBadges: g, nextHiddenOrder: p } = a.useMemo(() => {
+                g = (0, d.A)((e) => e.hiddenOrder),
+                { hiddenBadges: f, nextHiddenOrder: x } = l.useMemo(() => {
                     let e = new Map(m.hiddenBadges.map((e) => [e.badge_id, e])),
-                        t = f.flatMap((t) => {
-                            let n = e.get(t);
-                            return null != n ? [n] : [];
+                        n = g.flatMap((n) => {
+                            let t = e.get(n);
+                            return null != t ? [t] : [];
                         }),
-                        n = new Set(t.map((e) => e.badge_id)),
-                        a = m.hiddenBadges.filter((e) => !n.has(e.badge_id)),
-                        l = [...t, ...a];
-                    return { hiddenBadges: l, nextHiddenOrder: l.map((e) => e.badge_id) };
-                }, [m.hiddenBadges, f]);
+                        t = new Set(n.map((e) => e.badge_id)),
+                        l = m.hiddenBadges.filter((e) => !t.has(e.badge_id)),
+                        a = [...n, ...l];
+                    return { hiddenBadges: a, nextHiddenOrder: a.map((e) => e.badge_id) };
+                }, [m.hiddenBadges, g]);
             return (
-                a.useEffect(() => {
-                    (p.length === f.length && p.every((e, t) => e === f[t])) || d.A.setState({ hiddenOrder: p });
-                }, [p, f]),
-                { ...m, hiddenBadges: g }
+                l.useEffect(() => {
+                    (x.length === g.length && x.every((e, n) => e === g[n])) || d.A.setState({ hiddenOrder: x });
+                }, [x, g]),
+                { ...m, hiddenBadges: f }
             );
         },
     },

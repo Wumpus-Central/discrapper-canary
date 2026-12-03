@@ -1,202 +1,202 @@
-var a = n(477900);
-n(582128);
-var l = n(503698),
-    r = n.n(l),
-    s = n(834730),
-    i = n(939249),
-    o = n(140735),
-    d = n(866665),
-    c = n(297413),
-    u = n(296948),
-    m = n(709066),
-    f = n(609425),
-    g = n(922301),
-    p = n(16371),
-    E = n(534400);
-n(518477);
-var h = n(792996),
-    b = n(956495);
-let x = { sm: "heading-lg/semibold", lg: "heading-xl/semibold" };
-function _(e) {
+var l = t(477900);
+t(582128);
+var a = t(503698),
+    r = t.n(a),
+    i = t(834730),
+    s = t(939249),
+    o = t(140735),
+    d = t(866665),
+    u = t(297413),
+    c = t(296948),
+    m = t(709066),
+    g = t(609425),
+    f = t(922301),
+    x = t(16371),
+    h = t(534400);
+t(518477);
+var p = t(792996),
+    A = t(956495);
+let b = { sm: "heading-lg/semibold", lg: "heading-xl/semibold" };
+function v(e) {
     let {
-            user: t,
-            guildId: n,
-            displayName: l,
-            size: i = "sm",
+            user: n,
+            guildId: t,
+            displayName: a,
+            size: s = "sm",
             pendingDisplayNameStyles: o,
             shouldUnderlineOnHover: d = !1,
-            displayNameTrailing: c,
-            className: u,
+            displayNameTrailing: u,
+            className: c,
         } = e,
-        m = (0, f.A)({ userId: t.id, guildId: n, pendingDisplayNameStyles: o }),
-        E = x[i];
+        m = (0, g.A)({ userId: n.id, guildId: t, pendingDisplayNameStyles: o }),
+        h = b[s];
     return null != m
-        ? (0, a.jsx)(s.E, {
-              variant: E,
-              className: u,
-              children: (0, a.jsx)(p.A, {
-                  userName: l,
+        ? (0, l.jsx)(i.E, {
+              variant: h,
+              className: c,
+              children: (0, l.jsx)(x.A, {
+                  userName: a,
                   displayNameStyles: m,
-                  effectDisplayType: g.G.ANIMATED,
-                  textClassName: b.QC,
+                  effectDisplayType: f.G.ANIMATED,
+                  textClassName: A.QC,
                   shouldWrap: !0,
                   loop: !0,
                   inProfile: !0,
                   shouldUnderlineOnHover: d,
-                  appendedInlineContent: null != c ? (0, a.jsxs)(a.Fragment, { children: [" ", c] }) : null,
+                  appendedInlineContent: null != u ? (0, l.jsxs)(l.Fragment, { children: [" ", u] }) : null,
               }),
           })
-        : (0, a.jsxs)(s.E, { className: r()(b.QC, b.O2, u), variant: E, children: [l, " ", c] });
+        : (0, l.jsxs)(i.E, { className: r()(A.QC, A.O2, c), variant: h, children: [a, " ", u] });
 }
-function A(e) {
+function y(e) {
     let {
-            user: t,
-            guildId: n,
-            displayName: l,
-            trailing: s,
+            user: n,
+            guildId: t,
+            displayName: a,
+            trailing: i,
             size: o = "sm",
             pendingDisplayNameStyles: d,
-            onClickDisplayName: c,
+            onClickDisplayName: u,
         } = e,
-        f = (0, u.r)(t),
-        g = null != f ? (0, a.jsx)(m.A, { type: f, verified: t.isVerifiedBot(), className: b.AO }) : null,
-        p = (0, a.jsx)(_, {
-            user: t,
-            guildId: n,
-            displayName: l,
+        g = (0, c.r)(n),
+        f = null != g ? (0, l.jsx)(m.A, { type: g, verified: n.isVerifiedBot(), className: A.AO }) : null,
+        x = (0, l.jsx)(v, {
+            user: n,
+            guildId: t,
+            displayName: a,
             size: o,
             pendingDisplayNameStyles: d,
-            shouldUnderlineOnHover: null != c,
-            displayNameTrailing: g,
+            shouldUnderlineOnHover: null != u,
+            displayNameTrailing: f,
         });
-    return (0, a.jsxs)("div", {
-        className: r()(b.K$, "lg" === o && b.lg),
+    return (0, l.jsxs)("div", {
+        className: r()(A.K$, "lg" === o && A.lg),
         children: [
-            null != c ? (0, a.jsx)(i.D, { onClick: c, className: b.vk, children: p }) : p,
-            null != s && !1 !== s && (0, a.jsx)("div", { className: b.MU, children: s }),
+            null != u ? (0, l.jsx)(s.D, { onClick: u, className: A.vk, children: x }) : x,
+            null != i && !1 !== i && (0, l.jsx)("div", { className: A.MU, children: i }),
         ],
     });
 }
-function N(e) {
-    let { pronouns: t, className: n } = e;
-    return (0, a.jsxs)(s.E, {
-        className: r()(b.hI, n),
+function j(e) {
+    let { pronouns: n, className: t } = e;
+    return (0, l.jsxs)(i.E, {
+        className: r()(A.hI, t),
         variant: "body-sm/normal",
         color: "text-strong",
         children: [
-            (0, a.jsx)(o.A, { tag: "span", children: h.intl.formatToPlainString(h.t["DRI+T7"], { pronouns: t }) }),
-            (0, a.jsx)("span", { "aria-hidden": "true", children: t }),
+            (0, l.jsx)(o.A, { tag: "span", children: p.intl.formatToPlainString(p.t["DRI+T7"], { pronouns: n }) }),
+            (0, l.jsx)("span", { "aria-hidden": "true", children: n }),
         ],
     });
 }
-function v() {
-    return (0, a.jsx)("div", { "aria-hidden": "true", className: b.SC });
+function N() {
+    return (0, l.jsx)("div", { "aria-hidden": "true", className: A.SC });
 }
-function R(e) {
+function I(e) {
     let {
-            user: t,
-            usernameIcon: n,
-            onClickUsername: l,
-            pronouns: s,
+            user: n,
+            usernameIcon: t,
+            onClickUsername: a,
+            pronouns: i,
             primaryGuild: o,
             contextGuildId: m,
-            trailing: f,
-            onClose: g,
-            onCreateTag: p,
+            trailing: g,
+            onClose: f,
+            onCreateTag: x,
         } = e,
-        x = null != s && s.length > 0,
-        _ = (0, u.r)(t),
-        A = t.isProvisional
+        b = null != i && i.length > 0,
+        v = (0, c.r)(n),
+        y = n.isProvisional
             ? null
-            : (0, a.jsx)(c.A, {
-                  user: t,
-                  usernameIcon: n,
+            : (0, l.jsx)(u.A, {
+                  user: n,
+                  usernameIcon: t,
                   forceUsername: !0,
-                  className: b.a1,
-                  usernameClass: b.eb,
-                  discriminatorClass: b.sw,
+                  className: A.a1,
+                  usernameClass: A.eb,
+                  discriminatorClass: A.sw,
                   hideBotTag: !0,
               });
-    return (0, a.jsxs)("div", {
-        className: r()(b.AK, { [b.j6]: x, [b.w2]: null != _ }),
+    return (0, l.jsxs)("div", {
+        className: r()(A.AK, { [A.j6]: b, [A.w2]: null != v }),
         children: [
-            null != A && null != l ? (0, a.jsx)(i.D, { onClick: l, className: r()(b.qp, b.vk), children: A }) : A,
-            x &&
-                (0, a.jsxs)(a.Fragment, {
+            null != y && null != a ? (0, l.jsx)(s.D, { onClick: a, className: r()(A.qp, A.vk), children: y }) : y,
+            b &&
+                (0, l.jsxs)(l.Fragment, {
                     children: [
-                        (0, a.jsx)(v, {}),
-                        (0, a.jsx)(d.m, {
-                            text: h.intl.string(h.t.GI2A8C),
+                        (0, l.jsx)(N, {}),
+                        (0, l.jsx)(d.m, {
+                            text: p.intl.string(p.t.GI2A8C),
                             delay: 300,
                             ariaHidden: !0,
-                            children: (0, a.jsx)("span", { className: b.Ez, children: (0, a.jsx)(N, { pronouns: s }) }),
+                            children: (0, l.jsx)("span", { className: A.Ez, children: (0, l.jsx)(j, { pronouns: i }) }),
                         }),
                     ],
                 }),
-            (0, a.jsx)(E.Ay, {
+            (0, l.jsx)(h.Ay, {
                 primaryGuild: o,
-                userId: t.id,
+                userId: n.id,
                 contextGuildId: m,
-                onClose: g,
-                onCreateTag: p,
+                onClose: f,
+                onCreateTag: x,
                 textVariant: "body-xs/normal",
-                className: b.Bb,
+                className: A.Bb,
             }),
-            f,
+            g,
         ],
     });
 }
-n.d(
-    t,
+t.d(
+    n,
     {},
     {
         Ay: function (e) {
             let {
-                user: t,
-                guildId: n,
-                className: l,
+                user: n,
+                guildId: t,
+                className: a,
                 onClickName: r,
-                displayName: s,
-                displayNameSize: i,
+                displayName: i,
+                displayNameSize: s,
                 pendingDisplayNameStyles: o,
                 displayNameTrailing: d,
-                usernameIcon: c,
-                pronouns: u,
+                usernameIcon: u,
+                pronouns: c,
                 primaryGuild: m,
-                contextGuildId: f,
-                trailing: g,
-                onClose: p,
-                onCreateTag: E,
+                contextGuildId: g,
+                trailing: f,
+                onClose: x,
+                onCreateTag: h,
             } = e;
-            return (0, a.jsxs)("div", {
-                className: l,
+            return (0, l.jsxs)("div", {
+                className: a,
                 children: [
-                    (0, a.jsx)(A, {
-                        user: t,
-                        guildId: n,
-                        displayName: s,
-                        size: i,
+                    (0, l.jsx)(y, {
+                        user: n,
+                        guildId: t,
+                        displayName: i,
+                        size: s,
                         pendingDisplayNameStyles: o,
                         onClickDisplayName: r,
                         trailing: d,
                     }),
-                    (0, a.jsx)(R, {
-                        user: t,
-                        usernameIcon: c,
-                        pronouns: u,
+                    (0, l.jsx)(I, {
+                        user: n,
+                        usernameIcon: u,
+                        pronouns: c,
                         primaryGuild: m,
-                        contextGuildId: f,
+                        contextGuildId: g,
                         onClickUsername: r,
-                        onClose: p,
-                        onCreateTag: E,
-                        trailing: g,
+                        onClose: x,
+                        onCreateTag: h,
+                        trailing: f,
                     }),
                 ],
             });
         },
-        Ce: v,
-        c$: _,
-        gU: x,
-        n2: N,
+        Ce: N,
+        c$: v,
+        gU: b,
+        n2: j,
     },
 );

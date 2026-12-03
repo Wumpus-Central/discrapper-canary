@@ -1,4 +1,4 @@
-s.d(t, { A: () => U });
+s.d(t, { A: () => B });
 var n = s(477900),
     r = s(582128),
     a = s(503698),
@@ -8,16 +8,16 @@ var n = s(477900),
     c = s(775602),
     u = s(166532),
     d = s(45938),
-    m = s(935462),
-    E = s(834730),
-    p = s(235986),
-    _ = s(224016),
-    L = s(217392),
-    A = s(953727);
-function h(e) {
+    E = s(935462),
+    m = s(834730),
+    _ = s(235986),
+    N = s(224016),
+    A = s(217392),
+    p = s(953727);
+function T(e) {
     let { width: t = 143, height: s = 41, color: r = "currentColor", foreground: a, ...i } = e;
     return (0, n.jsxs)("svg", {
-        ...(0, A.A)(i),
+        ...(0, p.A)(i),
         width: t,
         height: s,
         viewBox: "0 0 143 41",
@@ -35,7 +35,7 @@ function h(e) {
         ],
     });
 }
-function N(e) {
+function I(e) {
     let { className: t } = e;
     return (0, n.jsxs)("svg", {
         width: "135",
@@ -65,32 +65,32 @@ function N(e) {
     });
 }
 var S = s(448645),
-    I = s(580630),
-    T = s(423814),
+    L = s(580630),
+    h = s(423814),
     f = s(77528),
     C = s(682901),
-    x = s(792996),
-    g = s(294230);
-function y(e) {
+    R = s(792996),
+    x = s(294230);
+function g(e) {
     let { isTier0: t, discountAmount: s } = e,
         r = (0, f.V)(),
         a = null != r && r.isReferralTrial,
-        l = x.intl.string(x.t.IBYG5U);
+        l = R.intl.string(R.t.IBYG5U);
     return (
         void 0 !== s
-            ? (l = x.intl.formatToPlainString(x.t.iiLbvu, { percent: s }))
-            : a && (l = x.intl.string(x.t.gtNqJQ)),
+            ? (l = R.intl.formatToPlainString(R.t.iiLbvu, { percent: s }))
+            : a && (l = R.intl.string(R.t.gtNqJQ)),
         (0, n.jsx)("div", {
-            className: g.TX,
-            children: (0, n.jsx)(E.E, {
+            className: x.TX,
+            children: (0, n.jsx)(m.E, {
                 variant: "body-xs/semibold",
-                className: i()(g.El, { [g.LD]: t }),
+                className: i()(x.El, { [x.LD]: t }),
                 children: l,
             }),
         })
     );
 }
-let j = function (e) {
+let D = function (e) {
     let t,
         {
             hideCloseButton: s = !1,
@@ -101,54 +101,54 @@ let j = function (e) {
             onClose: c,
             isGift: u,
             upgradeToPremiumType: d,
-            className: E,
-            showTrialBadge: A = !1,
+            className: m,
+            showTrialBadge: p = !1,
             showDiscountBadge: f = !1,
         } = e,
-        j = d === C.PremiumTypes.TIER_2;
-    t = d === C.PremiumTypes.TIER_0 ? L.A : d === C.PremiumTypes.TIER_1 ? h : _.A;
-    let R = (0, T.O)(),
-        O = R?.discount?.amount;
+        D = d === C.PremiumTypes.TIER_2;
+    t = d === C.PremiumTypes.TIER_0 ? A.A : d === C.PremiumTypes.TIER_1 ? T : N.A;
+    let y = (0, h.O)(),
+        j = y?.discount?.amount;
     return (0, n.jsxs)("div", {
         "aria-hidden": !0,
-        className: i()({ [g.y2]: !j, [g.qG]: j }, E),
+        className: i()({ [x.y2]: !D, [x.qG]: D }, m),
         children: [
-            (A || f) && (0, n.jsx)(N, { className: g.N8 }),
+            (p || f) && (0, n.jsx)(I, { className: x.N8 }),
             o(),
-            (0, n.jsxs)(p.A, {
-                align: p.A.Align.START,
-                justify: p.A.Justify.BETWEEN,
-                className: g.LI,
+            (0, n.jsxs)(_.A, {
+                align: _.A.Align.START,
+                justify: _.A.Justify.BETWEEN,
+                className: x.LI,
                 children: [
                     (0, n.jsxs)("div", {
                         children: [
-                            (0, n.jsx)(t, { className: i()(g.nr, { [g.w6]: !j }) }),
-                            (A || f) &&
-                                (0, n.jsx)(y, { isTier0: d === C.PremiumTypes.TIER_0, discountAmount: f ? O : void 0 }),
+                            (0, n.jsx)(t, { className: i()(x.nr, { [x.w6]: !D }) }),
+                            (p || f) &&
+                                (0, n.jsx)(g, { isTier0: d === C.PremiumTypes.TIER_0, discountAmount: f ? j : void 0 }),
                         ],
                     }),
                     !s &&
-                        (0, n.jsx)(m.s_, {
+                        (0, n.jsx)(E.s_, {
                             "data-migration-pending": !0,
                             hideOnFullscreen: r,
                             onClick: c,
-                            className: g.b,
+                            className: x.b,
                         }),
                 ],
             }),
             a && null != l
                 ? (0, n.jsx)("div", {
-                      className: g.q9,
+                      className: x.q9,
                       children: (function (e, t) {
                           let s = S.Ay.getDefaultPrice(e),
                               { intervalType: n } = S.Ay.getInterval(e),
-                              r = (0, I.$g)(s.amount, s.currency);
+                              r = (0, L.$g)(s.amount, s.currency);
                           if (t) return r;
                           switch (n) {
                               case C.WT.MONTH:
-                                  return x.intl.formatToPlainString(x.t.AbOLNu, { price: r });
+                                  return R.intl.formatToPlainString(R.t.AbOLNu, { price: r });
                               case C.WT.YEAR:
-                                  return x.intl.formatToPlainString(x.t["rS8FA+"], { price: r });
+                                  return R.intl.formatToPlainString(R.t["rS8FA+"], { price: r });
                           }
                       })(l, u),
                   })
@@ -156,14 +156,14 @@ let j = function (e) {
         ],
     });
 };
-var R = s(332030),
-    O = s(566980);
-function D(e) {
+var y = s(332030),
+    j = s(566980);
+function O(e) {
     let { purchaseState: t, currentStep: s, initialScene: n, purchaseScene: a, errorScene: i, successScene: l } = e,
         [o, c] = (0, r.useState)(n);
     return (
         (0, r.useEffect)(() => {
-            t === O.h.PURCHASING ? c(a) : t === O.h.FAIL && c(i);
+            t === j.h.PURCHASING ? c(a) : t === j.h.FAIL && c(i);
         }, [t, a, i]),
         (0, r.useEffect)(() => {
             s === u.pn.CONFIRM && c(l);
@@ -172,9 +172,9 @@ function D(e) {
     );
 }
 var P = s(312335);
-function v(e) {
+function M(e) {
     let { currentStep: t, purchaseState: s, className: r, pause: a } = e,
-        [i, l] = D({
+        [i, l] = O({
             purchaseState: s,
             currentStep: t,
             initialScene: P.yh.Scenes.NORMAL,
@@ -190,9 +190,9 @@ function v(e) {
         pause: a,
     });
 }
-function M(e) {
+function v(e) {
     let { currentStep: t, purchaseState: s, className: r, pause: a } = e,
-        [i, l] = D({
+        [i, l] = O({
             purchaseState: s,
             currentStep: t,
             initialScene: P.rF.Scenes.NORMAL,
@@ -208,9 +208,9 @@ function M(e) {
         pause: a,
     });
 }
-function b(e) {
+function U(e) {
     let { currentStep: t, purchaseState: s, className: r, pause: a } = e,
-        [i, l] = D({
+        [i, l] = O({
             purchaseState: s,
             currentStep: t,
             initialScene: P.yC.Scenes.IDLE_ENTRY,
@@ -226,73 +226,73 @@ function b(e) {
         pause: a,
     });
 }
-var w = s(429625);
-function U(e) {
+var b = s(429625);
+function B(e) {
     let {
             currentStep: t,
             className: s,
             purchaseState: r,
             premiumType: a,
-            onClose: m,
-            hideCloseButton: E,
-            showTrialBadge: p,
-            showDiscountBadge: _,
-            isGift: L,
-            giftRecipient: A,
-            isEligibleForTrial: h,
-            enablePremiumBrandRefresh: N,
+            onClose: E,
+            hideCloseButton: m,
+            showTrialBadge: _,
+            showDiscountBadge: N,
+            isGift: A,
+            giftRecipient: p,
+            isEligibleForTrial: T,
+            enablePremiumBrandRefresh: I,
             forceBrandRefreshHeader: S,
-            isDisplayingWowMomentConfirmation: I,
-            isPremiumGroupPurchase: T,
+            isDisplayingWowMomentConfirmation: L,
+            isPremiumGroupPurchase: h,
         } = e,
         f = (0, l.bG)([c.Ay], () => c.Ay.useReducedMotion);
-    return L && (0, d.Ik)(A) && t !== u.pn.CONFIRM
+    return A && (0, d.Ik)(p) && t !== u.pn.CONFIRM
         ? (0, n.jsx)(o.rQ, {
               title: (function () {
                   switch (t) {
                       case u.pn.PLAN_SELECT:
-                          return a === C.PremiumTypes.TIER_0 ? x.intl.string(x.t.rk4Uu8) : x.intl.string(x.t["7YWj6+"]);
+                          return a === C.PremiumTypes.TIER_0 ? R.intl.string(R.t.rk4Uu8) : R.intl.string(R.t["7YWj6+"]);
                       case u.pn.ADD_PAYMENT_STEPS:
-                          return x.intl.string(x.t.vHqbJE);
+                          return R.intl.string(R.t.vHqbJE);
                       case u.pn.REVIEW:
-                          return x.intl.string(x.t.wKaVLC);
+                          return R.intl.string(R.t.wKaVLC);
                       default:
-                          return x.intl.string(x.t["7YWj6+"]);
+                          return R.intl.string(R.t["7YWj6+"]);
                   }
               })(),
               titleTextVariant: "heading-lg/semibold",
           })
-        : N || I
-          ? (0, n.jsx)(R.A, {
+        : I || L
+          ? (0, n.jsx)(y.A, {
                 hideCloseOnFullScreen: !0,
                 forceBrandRefreshHeader: S,
-                hideCloseButton: E,
+                hideCloseButton: m,
                 upgradeToPremiumType: a,
-                onClose: m,
-                isEligibleForTrial: h,
-                showTrialBadge: p,
-                showDiscountBadge: _,
-                isPremiumGroupPurchase: T,
+                onClose: E,
+                isEligibleForTrial: T,
+                showTrialBadge: _,
+                showDiscountBadge: N,
+                isPremiumGroupPurchase: h,
             })
           : (0, n.jsx)("div", {
-                className: i()(w.Q$, s),
-                children: (0, n.jsx)(j, {
+                className: i()(b.Q$, s),
+                children: (0, n.jsx)(D, {
                     hideCloseOnFullScreen: !0,
-                    hideCloseButton: E,
+                    hideCloseButton: m,
                     shouldShowPrice: !0,
                     upgradeToPremiumType: a,
                     renderAnimation: () =>
                         a === C.PremiumTypes.TIER_0
-                            ? (0, n.jsx)(v, { className: w.mv, currentStep: t, purchaseState: r, pause: f })
+                            ? (0, n.jsx)(M, { className: b.mv, currentStep: t, purchaseState: r, pause: f })
                             : a === C.PremiumTypes.TIER_1
-                              ? (0, n.jsx)(M, { className: w.mv, currentStep: t, purchaseState: r, pause: f })
-                              : (0, n.jsx)(b, { className: w.mv, currentStep: t, purchaseState: r, pause: f }),
+                              ? (0, n.jsx)(v, { className: b.mv, currentStep: t, purchaseState: r, pause: f })
+                              : (0, n.jsx)(U, { className: b.mv, currentStep: t, purchaseState: r, pause: f }),
                     plan: null,
                     isGift: !1,
-                    className: w.wx,
-                    onClose: m,
-                    showTrialBadge: p,
-                    showDiscountBadge: _,
+                    className: b.wx,
+                    onClose: E,
+                    showTrialBadge: _,
+                    showDiscountBadge: N,
                 }),
             });
 }

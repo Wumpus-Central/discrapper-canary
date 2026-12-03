@@ -14,8 +14,8 @@ var i = n(477900),
     h = n(80556),
     g = n(557722),
     A = n(413599),
-    v = n(870570),
-    E = n(446868),
+    E = n(870570),
+    v = n(446868),
     x = n(503698),
     C = n.n(x),
     _ = n(607399),
@@ -37,7 +37,7 @@ class P extends l.PureComponent {
             children: e.map((e) =>
                 e === N.Fz7.CAPTCHA
                     ? (0, i.jsx)(I.A, { onVerify: l, theme: n }, t)
-                    : (0, i.jsx)(b.$, { onClick: () => this.handleClick(e), text: E.A.getButtonTitle(e) }, e),
+                    : (0, i.jsx)(b.$, { onClick: () => this.handleClick(e), text: v.A.getButtonTitle(e) }, e),
             ),
         });
     }
@@ -135,8 +135,8 @@ class P extends l.PureComponent {
 var k = n(87404),
     L = n(53516);
 function D() {
-    let { action: e, theme: t } = (0, a.cf)([v.A, A.A], () => ({ action: v.A.getAction(), theme: A.A.theme })),
-        x = E.A.getVerificationTypes(e),
+    let { action: e, theme: t } = (0, a.cf)([E.A, A.A], () => ({ action: E.A.getAction(), theme: A.A.theme })),
+        x = v.A.getVerificationTypes(e),
         [C, _] = l.useState(0),
         b = (0, m.Ay)(x);
     function y() {

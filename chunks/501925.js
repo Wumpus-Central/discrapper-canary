@@ -1,85 +1,85 @@
-n.d(t, { E: () => R, A: () => v });
-var a = n(477900),
-    l = n(582128),
-    r = n(503698),
-    s = n.n(r),
-    i = n(855986),
-    o = n(834730),
-    d = n(28863),
-    c = n(129230),
-    u = n(559868),
-    m = n(652215),
-    f = n(792996);
-function g() {
-    c.default.track(m.HAw.CHANGE_LOG_CTA_CLICKED, { cta_type: "profile_bio", target: u.Do });
+t.d(n, { E: () => I, A: () => N });
+var l = t(477900),
+    a = t(582128),
+    r = t(503698),
+    i = t.n(r),
+    s = t(855986),
+    o = t(834730),
+    d = t(28863),
+    u = t(129230),
+    c = t(559868),
+    m = t(652215),
+    g = t(792996);
+function f() {
+    u.default.track(m.HAw.CHANGE_LOG_CTA_CLICKED, { cta_type: "profile_bio", target: c.Do });
 }
-function p() {
-    return (0, a.jsxs)(a.Fragment, {
+function x() {
+    return (0, l.jsxs)(l.Fragment, {
         children: [
-            (0, a.jsx)("span", { children: f.intl.string(f.t.OJmNR9) }),
-            (0, a.jsx)("br", {}),
-            (0, a.jsx)("br", {}),
-            (0, a.jsx)("span", {
-                children: f.intl.format(f.t.RCYeBL, {
-                    blogHook: (e, t) =>
-                        (0, a.jsx)(
+            (0, l.jsx)("span", { children: g.intl.string(g.t.OJmNR9) }),
+            (0, l.jsx)("br", {}),
+            (0, l.jsx)("br", {}),
+            (0, l.jsx)("span", {
+                children: g.intl.format(g.t.RCYeBL, {
+                    blogHook: (e, n) =>
+                        (0, l.jsx)(
                             d.Anchor,
-                            { onClick: g, target: "_blank", rel: "noreferrer noopener", href: u.Do, children: e },
-                            t,
+                            { onClick: f, target: "_blank", rel: "noreferrer noopener", href: c.Do, children: e },
+                            n,
                         ),
                 }),
             }),
         ],
     });
 }
-var E = n(311016),
-    h = n(692051),
-    b = n(713804),
-    x = n(967198),
-    _ = n(900179),
-    A = n(165668),
-    N = n(165648);
-function v(e) {
+var h = t(311016),
+    p = t(692051),
+    A = t(713804),
+    b = t(967198),
+    v = t(900179),
+    y = t(165668),
+    j = t(165648);
+function N(e) {
     let {
-            userBio: t,
-            className: n,
+            userBio: n,
+            className: t,
             animateOnHoverOrFocusOnly: r = !1,
             isHoveringOrFocusing: d = !1,
-            lineClamp: c = 6,
-            setLineClamp: u = !0,
+            lineClamp: u = 6,
+            setLineClamp: c = !0,
             textColor: m,
-            userId: f,
-            guildId: g,
+            userId: g,
+            guildId: f,
         } = e,
-        _ = (0, i.bG)([x.A], () => x.A.getGuildId()),
-        v = g ?? _,
-        R = l.useMemo(
+        v = (0, s.bG)([b.A], () => b.A.getGuildId()),
+        N = f ?? v,
+        I = a.useMemo(
             () =>
-                (0, E.A)(f)
-                    ? (0, a.jsx)(p, {})
-                    : null == t || "" === t
+                (0, h.A)(g)
+                    ? (0, l.jsx)(x, {})
+                    : null == n || "" === n
                       ? null
-                      : (0, b.parseBioReact)(t, void 0, { guildId: v }),
-            [f, t, v],
+                      : (0, A.parseBioReact)(n, void 0, { guildId: N }),
+            [g, n, N],
         ),
-        y = r && !d,
-        j = l.useMemo(() => ({ disableAnimations: y, disableInteractions: !1 }), [y]);
-    return null == R
+        _ = r && !d,
+        C = a.useMemo(() => ({ disableAnimations: _, disableInteractions: !1 }), [_]);
+    return null == I
         ? null
-        : (0, a.jsx)("div", {
-              className: s()(n, N.PT, A.z),
-              children: (0, a.jsx)(o.E, {
+        : (0, l.jsx)("div", {
+              className: i()(t, j.PT, y.z),
+              children: (0, l.jsx)(o.E, {
                   variant: "body-sm/normal",
-                  lineClamp: u ? c : void 0,
+                  lineClamp: c ? u : void 0,
                   color: void 0 !== m ? m : void 0,
-                  className: A.w,
-                  children: (0, a.jsx)(h.Y.Provider, { value: j, children: R }),
+                  className: y.w,
+                  children: (0, l.jsx)(p.Y.Provider, { value: C, children: I }),
               }),
           });
 }
-function R(e) {
-    let { userBio: t, userId: n } = e;
-    return (0, E.A)(n) || (null != t && "" !== t)
-        ? (0, a.jsx)(_.A, { heading: f.intl.string(f.t.ZzAR2Y), hideHeading: !0, children: (0, a.jsx)(v, { ...e }) })
+function I(e) {
+    let { userBio: n, userId: t } = e;
+    return (0, h.A)(t) || (null != n && "" !== n)
+        ? (0, l.jsx)(v.A, { heading: g.intl.string(g.t.ZzAR2Y), hideHeading: !0, children: (0, l.jsx)(N, { ...e }) })
         : null;
 }

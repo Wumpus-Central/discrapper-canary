@@ -1,105 +1,105 @@
-var l = n(477900),
-    r = n(582128),
-    a = n(503698),
-    i = n.n(a),
-    s = n(855986),
-    u = n(765178),
-    o = n(943654),
-    d = n(775602),
-    c = n(287809),
-    m = n(998304),
-    _ = n(253400),
-    f = n(988341),
-    g = n(861304),
-    b = n(873571),
-    p = n(97192),
-    x = n(193579);
-let v = _.Ay.getEnableHardwareAcceleration();
+var n = l(477900),
+    r = l(582128),
+    a = l(503698),
+    i = l.n(a),
+    s = l(855986),
+    u = l(765178),
+    o = l(943654),
+    d = l(775602),
+    c = l(287809),
+    _ = l(998304),
+    m = l(253400),
+    f = l(988341),
+    g = l(861304),
+    b = l(873571),
+    p = l(97192),
+    x = l(193579);
+let v = m.Ay.getEnableHardwareAcceleration();
 function y(e) {
     return (0, b.ux)(e) + 1e3;
 }
-n.d(
+l.d(
     t,
     {},
     {
         $: function (e) {
-            let { isLevelUp: t, startDelay: n = 200, isMotionSkipped: l = !1 } = e,
-                r = l ? 0 : n + y(t);
+            let { isLevelUp: t, startDelay: l = 200, isMotionSkipped: n = !1 } = e,
+                r = n ? 0 : l + y(t);
             return { "--custom-badge-unlock-reveal": `${r}ms` };
         },
         A: function (e) {
             let {
                     badge: t,
-                    previousTierKey: n,
+                    previousTierKey: l,
                     canStart: a,
-                    surface: _,
+                    surface: m,
                     size: S = "large",
                     startDelay: N = 200,
                     onStart: T,
                     onEnd: A,
                 } = e,
                 h = (0, s.bG)([d.Ay], () => d.Ay.useReducedMotion),
-                { previousTier: E, currentTier: C } = (0, b.VR)(t, n),
-                R = null != E,
-                k = N + y(R),
-                [U, j] = r.useState(!1),
+                { previousTier: E, currentTier: R } = (0, b.VR)(t, l),
+                C = null != E,
+                U = N + y(C),
+                [k, j] = r.useState(!1),
                 [w, O] = r.useState(!1),
                 [$, M] = r.useState(!1),
-                [H, P] = r.useState(!1),
-                I = v && !h,
-                B = w && I && !H,
-                F = (0, p.C)((0, b.AO)(t, C, !1)) ?? p.P,
-                L = r.useMemo(() => ({ fill: (0, m.E2)(F) }), [F]),
-                q = r.useCallback(
+                [P, I] = r.useState(!1),
+                F = v && !h,
+                H = w && F && !P,
+                L = (0, p.C)((0, b.AO)(t, R, !1)) ?? p.P,
+                q = r.useMemo(() => ({ fill: (0, _.E2)(L) }), [L]),
+                B = r.useCallback(
                     (e) => {
-                        (j(!0), P(e), T?.(e));
+                        (j(!0), I(e), T?.(e));
                     },
                     [T],
                 );
             return (
                 r.useEffect(() => {
-                    U &&
-                        (u.O.announce((0, f.kD)(t, n), "polite"),
+                    k &&
+                        (u.O.announce((0, f.kD)(t, l), "polite"),
                         (0, g.default)({
                             actionName: "badge_unlock_viewed",
                             badge: t,
                             displayedUserId: c.default.getCurrentUser()?.id,
                             isSociallyNavigated: !1,
-                            surface: _,
+                            surface: m,
                         }));
-                }, [U]),
+                }, [k]),
                 r.useEffect(() => {
-                    if (!U) return;
-                    let e = setTimeout(() => O(!0), H ? 0 : k);
+                    if (!k) return;
+                    let e = setTimeout(() => O(!0), P ? 0 : U);
                     return () => clearTimeout(e);
-                }, [H, U, k]),
+                }, [P, k, U]),
                 r.useEffect(() => {
-                    if (!U) return;
-                    let e = N + (0, b.ux)(R) + 1500,
-                        t = setTimeout(() => M(!0), H || h ? 0 : e);
+                    if (!k) return;
+                    let e = N + (0, b.ux)(C) + 1500,
+                        t = setTimeout(() => M(!0), P || h ? 0 : e);
                     return () => clearTimeout(t);
-                }, [R, H, h, U, N]),
+                }, [C, P, h, k, N]),
                 r.useEffect(() => {
                     $ && A?.();
                 }, [$]),
-                (0, l.jsxs)("div", {
+                (0, n.jsxs)("div", {
                     className: x.Tl,
                     "aria-hidden": !0,
                     children: [
-                        I &&
-                            (0, l.jsx)(o.x, {
+                        F &&
+                            (0, n.jsx)(o.x, {
                                 artboard: "Web",
-                                autoplay: B,
-                                dataBinding: L,
-                                className: i()(x.U6, "small" === S && x.Pv, !B && x.qJ),
+                                autoplay: H,
+                                dataBinding: q,
+                                className: i()(x.U6, "small" === S && x.Pv, !H && x.qJ),
                             }),
-                        (0, l.jsx)(b.Ay, {
+                        (0, n.jsx)(b.Ay, {
                             badge: t,
-                            previousTierKey: n,
+                            previousTierKey: l,
                             size: S,
                             startDelay: N,
                             canStart: a,
-                            onStart: q,
+                            onStart: B,
                         }),
                     ],
                 })
