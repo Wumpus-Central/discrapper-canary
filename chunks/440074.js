@@ -242,7 +242,7 @@ function eb(e) {
     let { guildId: t, powerup: n, className: s } = e,
         i = (0, ex.Ay)(t, n),
         r = i.type !== P.b_.LEVEL_ACTIVATED,
-        o = (0, eI.Ay)(t, n, "GuildPowerupCardBodyFooter"),
+        o = (0, eI.A)(t, n, "GuildPowerupCardBodyFooter"),
         a = (0, ev.e)(n, i, o);
     return (0, l.jsx)(_.$L, { status: a, cost: r ? n.cost : void 0, className: s });
 }
@@ -251,7 +251,7 @@ function ej(e) {
         a = (0, ex.Ay)(t, n),
         d = a.type !== P.b_.INACTIVE,
         u = a.sourceEntitlement?.ends_at != null,
-        c = (0, eI.Ay)(t, n, "GuildPowerupCard"),
+        c = (0, eI.A)(t, n, "GuildPowerupCard"),
         m = (0, eE.A)(t, n);
     return (0, l.jsx)(_.NI, {
         label: n.title,

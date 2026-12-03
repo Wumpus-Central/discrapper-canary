@@ -8,22 +8,17 @@ var i = n(607399),
     c = n(967198),
     u = n(533993),
     _ = n(645619),
-    E = n(383272),
-    A = n(363487),
-    f = n(342220);
-class h extends a.A {
+    E = n(363487),
+    A = n(342220);
+class f extends a.A {
     handleSelectedGuildChange() {
         let e = c.A.getGuildId();
         if (null == e || (0, s.ai)(e)) return;
         let t = o.A.getGuild(e);
         if (null != t) {
-            if (
-                (l.x1.trackExposure({ guildId: t.id, location: "GuildPowerupsManager" }),
-                E.g$.trackExposure({ guildId: t.id, location: "GuildPowerupsManager" }),
-                !(0, A.G)(d.A, t))
-            ) {
-                let e = (0, f.X)(),
-                    t = i.Fr && (0, f.X)();
+            if ((l.x1.trackExposure({ guildId: t.id, location: "GuildPowerupsManager" }), !(0, E.G)(d.A, t))) {
+                let e = (0, A.X)(),
+                    t = i.Fr && (0, A.X)();
                 if (!(i.Fr ? t : e)) return;
             }
             (_.A.shouldFetchCatalogForGuild(e) && (0, u.AK)(e), _.A.shouldFetchPowerupsForGuild(e) && (0, u.Xd)(e));
@@ -38,7 +33,7 @@ class h extends a.A {
         this.refreshGuildPowerups(t);
     }
     refreshGuildPowerups(e) {
-        !0 === (0, A.G)(d.A, o.A.getGuild(e)) && ((0, u.Xd)(e), (0, r.VU)(e, { includeEnded: !0 }));
+        !0 === (0, E.G)(d.A, o.A.getGuild(e)) && ((0, u.Xd)(e), (0, r.VU)(e, { includeEnded: !0 }));
     }
     stores = new Map().set(c.A, this.handleSelectedGuildChange);
     actions = {
@@ -47,5 +42,5 @@ class h extends a.A {
         GUILD_APPLIED_BOOSTS_UPDATE: this.handleAppliedBoostUpdate.bind(this),
     };
 }
-let I = new h();
-n.d(t, {}, { A: I });
+let h = new f();
+n.d(t, {}, { A: h });

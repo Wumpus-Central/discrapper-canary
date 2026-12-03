@@ -1,4 +1,4 @@
-i.d(t, { K4: () => eX });
+i.d(t, { K4: () => e$ });
 var s = i(477900),
     n = i(582128),
     r = i(855986),
@@ -406,15 +406,14 @@ i(628049);
 var ej = i(568065),
     eG = i(53776);
 let eC =
-    "https://cdn.discordapp.com/assets/content/2b844e74bd90a5e0ccb408b039a4915f295d8b9c192c823a4afc69c1fc3604a2.png";
-var ey = i(383272);
-let eM = new Set([...Array.from(ej.aH), ...Array.from(ej.m_), eN.FB]);
-var eV = i(998418),
-    eP = i(828162);
+        "https://cdn.discordapp.com/assets/content/2b844e74bd90a5e0ccb408b039a4915f295d8b9c192c823a4afc69c1fc3604a2.png",
+    ey = new Set([...Array.from(ej.aH), ...Array.from(ej.m_), eN.FB, eN.d0]);
+var eM = i(998418),
+    eV = i(828162);
 i(667532);
-var eU = i(975571),
-    eO = i(658937);
-function eL(e) {
+var eP = i(975571),
+    eU = i(658937);
+function eO(e) {
     let {
             guildId: t,
             activeStatus: i,
@@ -451,7 +450,7 @@ function eL(e) {
                 });
         }, [t, p]),
         M = n.useCallback(() => {
-            (_(), (0, eP.A)(t, l.A.GUILD_POWERUPS_MARKETING, E.skuId));
+            (_(), (0, eV.A)(t, l.A.GUILD_POWERUPS_MARKETING, E.skuId));
         }, [t, E.skuId, _]),
         V = { tension: 400, friction: 30 },
         P = (0, ef.z)({ scale: C ? 0.85 : 1, y: C ? -32 : 0, config: V }),
@@ -471,29 +470,29 @@ function eL(e) {
         W = (0, ep.K)(F),
         K = "0" === E.skuId;
     return (0, s.jsxs)("div", {
-        className: O()(eO.Nr, { [eO.fM]: x }),
+        className: O()(eU.Nr, { [eU.fM]: x }),
         onFocus: H,
         onBlur: Q,
         onMouseEnter: () => b(!0),
         onMouseLeave: () => b(!1),
         children: [
-            (0, s.jsx)("div", { className: eO.sL, ref: W }),
+            (0, s.jsx)("div", { className: eU.sL, ref: W }),
             (0, s.jsx)("div", {
-                className: eO.kQ,
+                className: eU.kQ,
                 children: K
                     ? (0, s.jsx)(e_.animated.div, {
-                          className: eO.bm,
+                          className: eU.bm,
                           style: { transform: (0, e_.to)([U.scale, U.y], (e, t) => `scale(${e}) translateY(${t}px)`) },
                           children: (0, s.jsx)(eA.E, {
                               withReducedMotion: "halt",
                               eventTargetRef: S,
                               fit: "contain",
-                              className: eO.Sq,
+                              className: eU.Sq,
                               stateMachine: "SM_Main_Int",
                           }),
                       })
                     : (0, s.jsx)(e_.animated.img, {
-                          className: eO.bm,
+                          className: eU.bm,
                           src: C && null != T && "" !== T && !I ? T : g,
                           alt: "",
                           style: { transform: (0, e_.to)([P.scale, P.y], (e, t) => `scale(${e}) translateY(${t}px)`) },
@@ -501,27 +500,27 @@ function eL(e) {
             }),
             (0, s.jsxs)(e_.animated.div, {
                 style: { ...B, transform: B.y.to((e) => `translateY(${e}px)`) },
-                className: eO.Qs,
+                className: eU.Qs,
                 children: [
                     (0, s.jsxs)("div", {
-                        className: eO.P_,
+                        className: eU.P_,
                         children: [
-                            (0, s.jsx)(L.D, { className: eO.DD, variant: "heading-lg/semibold", children: a }),
-                            (0, s.jsx)(R.E, { className: eO.h_, variant: "body-md/medium", children: c }),
+                            (0, s.jsx)(L.D, { className: eU.DD, variant: "heading-lg/semibold", children: a }),
+                            (0, s.jsx)(R.E, { className: eU.h_, variant: "body-md/medium", children: c }),
                         ],
                     }),
                     (0, s.jsxs)("div", {
-                        className: eO.jp,
+                        className: eU.jp,
                         children: [
                             (0, s.jsxs)("div", {
-                                className: eO.qS,
+                                className: eU.qS,
                                 children: [
                                     (0, s.jsx)(D.BoostGemIcon, {
                                         size: "xs",
                                         color: k.A.unsafe_rawColors.GUILD_BOOSTING_PINK_REFRESH,
                                     }),
                                     (0, s.jsx)(R.E, {
-                                        className: eO.Vv,
+                                        className: eU.Vv,
                                         variant: "body-sm/semibold",
                                         children: q.intl.formatToPlainString(
                                             null != m ? eG.default["G/aTXi"] : eG.default.r9pa9K,
@@ -532,11 +531,11 @@ function eL(e) {
                             }),
                             f &&
                                 (0, s.jsxs)("div", {
-                                    className: O()(eO.qS, eO.nt),
+                                    className: O()(eU.qS, eU.nt),
                                     children: [
                                         (0, s.jsx)(eI.CircleCheckIcon, { size: "xs", color: "currentColor" }),
                                         (0, s.jsx)(R.E, {
-                                            className: eO.nt,
+                                            className: eU.nt,
                                             variant: "body-sm/semibold",
                                             children: q.intl.string(q.t.pCMkDb),
                                         }),
@@ -548,10 +547,10 @@ function eL(e) {
             }),
             (0, s.jsxs)(e_.animated.div, {
                 style: z,
-                className: eO.NC,
+                className: eU.NC,
                 children: [
                     (0, s.jsx)("div", {
-                        className: eO.x6,
+                        className: eU.x6,
                         children: (0, s.jsx)(w.$, {
                             variant: "primary",
                             text: q.intl.string(q.t.oPAx73),
@@ -561,7 +560,7 @@ function eL(e) {
                     }),
                     A &&
                         (0, s.jsx)("div", {
-                            className: eO.x6,
+                            className: eU.x6,
                             children: (0, s.jsx)(w.$, {
                                 variant: "secondary",
                                 text: q.intl.string(q.t.GoCQxU),
@@ -573,21 +572,21 @@ function eL(e) {
             }),
             "new" === h &&
                 (0, s.jsx)("div", {
-                    className: eO.AP,
+                    className: eU.AP,
                     children: (0, s.jsx)(eS.E, { type: "new", variant: "primary" }),
                 }),
             "beta" === h &&
                 (0, s.jsx)("div", {
-                    className: eO.AP,
+                    className: eU.AP,
                     children: (0, s.jsx)(eS.E, { type: "beta", variant: "primary" }),
                 }),
         ],
     });
 }
-function eD(e) {
+function eL(e) {
     let { guildId: t, powerup: i, costDecorator: n, badge: r, onClose: a } = e,
-        l = (0, eV.Ay)(t, i).type;
-    return (0, s.jsx)(eL, {
+        l = (0, eM.Ay)(t, i).type;
+    return (0, s.jsx)(eO, {
         guildId: t,
         activeStatus: l,
         title: i.title,
@@ -601,19 +600,17 @@ function eD(e) {
         onClose: a,
     });
 }
-let ek = new Map([["0", "+"]]);
-function ew(e) {
+let eD = new Map([["0", "+"]]);
+function ek(e) {
     var t;
     let i,
         a,
-        l,
-        o,
-        { guild: c, onClose: d, ref: u } = e;
+        { guild: l, onClose: o, ref: c } = e;
     n.useEffect(() => {
-        (S.A.shouldFetchCatalogForGuild(c.id) && (0, ev.AK)(c.id),
-            S.A.shouldFetchPowerupsForGuild(c.id) && (0, ev.Xd)(c.id));
-    }, [c.id]);
-    let m = (function (e) {
+        (S.A.shouldFetchCatalogForGuild(l.id) && (0, ev.AK)(l.id),
+            S.A.shouldFetchPowerupsForGuild(l.id) && (0, ev.Xd)(l.id));
+    }, [l.id]);
+    let d = (function (e) {
         let t = [...e].reverse(),
             i = t.findIndex((e) => e.skuId === eN.d0);
         if (i > 0) {
@@ -627,7 +624,7 @@ function ew(e) {
         }
         return t;
     })(
-        ((t = c.id),
+        ((t = l.id),
         (i = (0, r.bG)([S.A], () => S.A.getStateForGuild(t)?.powerupCatalog?.[ej.o9.PERK])),
         (a = (function (e) {
             let t = (0, A.C$)(e, "useGameServerPerk"),
@@ -650,50 +647,45 @@ function ew(e) {
                 [t, i, s, a],
             );
         })(t)),
-        (l = (0, ey.lY)(t, "useMarketablePowerupPerks")),
-        (o = n.useMemo(() => {
-            let e = new Set(eM);
-            return (l && e.add(eN.d0), e);
-        }, [l])),
         n.useMemo(() => {
             let e = [...(i ?? [])];
-            return (null != a && e.push(a), e.filter((e) => !o.has(e.skuId)));
-        }, [i, a, o]) ?? []),
+            return (null != a && e.push(a), e.filter((e) => !ey.has(e.skuId)));
+        }, [i, a]) ?? []),
     ).slice(0, 6);
-    return 0 === m.length
+    return 0 === d.length
         ? null
         : (0, s.jsxs)("div", {
-              ref: u,
-              className: eO.iE,
+              ref: c,
+              className: eU.iE,
               children: [
                   (0, s.jsxs)("div", {
-                      className: eO.ND,
+                      className: eU.ND,
                       children: [
                           (0, s.jsx)(L.D, {
-                              className: eO.R_,
+                              className: eU.R_,
                               variant: "heading-xxl/semibold",
                               children: q.intl.string(em.default.wjI18Q),
                           }),
                           (0, s.jsx)(R.E, {
-                              className: eO.fV,
+                              className: eU.fV,
                               variant: "body-md/medium",
                               children: q.intl.format(em.default.S562fn, {
-                                  helpDeskArticle: eU.A.getArticleURL(J.MVz.GUILD_BOOSTING_FAQ),
+                                  helpDeskArticle: eP.A.getArticleURL(J.MVz.GUILD_BOOSTING_FAQ),
                               }),
                           }),
                       ],
                   }),
                   (0, s.jsx)("div", {
-                      className: eO.vY,
-                      children: m.map((e) =>
+                      className: eU.vY,
+                      children: d.map((e) =>
                           (0, s.jsx)(
-                              eD,
+                              eL,
                               {
-                                  guildId: c.id,
+                                  guildId: l.id,
                                   powerup: e,
-                                  costDecorator: ek.get(e.skuId),
+                                  costDecorator: eD.get(e.skuId),
                                   badge: ej.ys[e.skuId],
-                                  onClose: d,
+                                  onClose: o,
                               },
                               `perk-card-${e.skuId}`,
                           ),
@@ -702,12 +694,12 @@ function ew(e) {
               ],
           });
 }
-ew.displayName = "GuildBoostingMarketingPerkCards";
-var eB = i(527113),
-    ez = i(862482),
-    eF = i(721923),
-    eH = i(430815);
-let eQ = function (e) {
+ek.displayName = "GuildBoostingMarketingPerkCards";
+var ew = i(527113),
+    eB = i(862482),
+    ez = i(721923),
+    eF = i(430815);
+let eH = function (e) {
     let { closeLayer: t, guild: i, isVisible: r } = e,
         a = n.useRef(null),
         l = (0, ef.z)({
@@ -715,23 +707,23 @@ let eQ = function (e) {
             config: { tension: 120, friction: 12 },
         });
     return (0, s.jsx)(e_.animated.div, {
-        className: eH.iE,
+        className: eF.iE,
         style: l,
         children: (0, s.jsx)("div", {
             ref: a,
-            className: eH.iJ,
+            className: eF.iJ,
             children: (0, s.jsxs)(E.xp, {
                 containerRef: a,
                 children: [
                     (0, s.jsxs)("div", {
-                        className: eH.OA,
+                        className: eF.OA,
                         children: [
-                            (0, s.jsx)(z.Ay, { className: eH.$f, guild: i, size: z.Ay.Sizes.SMALL }),
-                            (0, s.jsx)(R.E, { className: eH.J5, variant: "body-md/semibold", children: i.name }),
+                            (0, s.jsx)(z.Ay, { className: eF.$f, guild: i, size: z.Ay.Sizes.SMALL }),
+                            (0, s.jsx)(R.E, { className: eF.J5, variant: "body-md/semibold", children: i.name }),
                         ],
                     }),
-                    (0, s.jsx)(eF.A, {
-                        className: eH.lI,
+                    (0, s.jsx)(ez.A, {
+                        className: eF.lI,
                         guild: i,
                         analyticsLocation: {
                             page: J.liQ.PREMIUM_GUILD_USER_MODAL,
@@ -741,7 +733,7 @@ let eQ = function (e) {
                         },
                         closeLayer: t,
                         pauseAnimation: !r,
-                        size: ez.$n.Sizes.SMALL,
+                        size: eB.$n.Sizes.SMALL,
                         useExpressiveButton: !0,
                     }),
                 ],
@@ -749,14 +741,14 @@ let eQ = function (e) {
         }),
     });
 };
-var eW = i(192308),
-    eK = i(65154),
-    eY = i(149881),
-    eJ = i(519636);
-function eZ(e) {
+var eQ = i(192308),
+    eW = i(65154),
+    eK = i(149881),
+    eY = i(519636);
+function eJ(e) {
     let { guild: t, analyticsLocation: r, videoPlacement: a, sourceAnalyticsLocations: l } = e,
         o = n.useCallback(() => {
-            (0, eW.mM)(async () => {
+            (0, eQ.mM)(async () => {
                 let { default: e } = await Promise.all([
                     i.e(985768),
                     i.e(476662),
@@ -805,20 +797,20 @@ function eZ(e) {
             });
         }, [r, t.id, l, a]);
     return (0, s.jsxs)(h.D, {
-        className: eY.kL,
+        className: eK.kL,
         onClick: o,
         "aria-label": q.intl.string(em.default["103aY+"]),
         children: [
-            (0, s.jsx)("img", { alt: "", className: eY.xn, src: eJ.A }),
-            (0, s.jsx)("div", { className: eY.Lw }),
+            (0, s.jsx)("img", { alt: "", className: eK.xn, src: eY.A }),
+            (0, s.jsx)("div", { className: eK.Lw }),
             (0, s.jsx)("div", {
-                className: eY.Rr,
-                children: (0, s.jsx)(eK.CirclePlayIcon, { size: "custom", width: 76, height: 76, color: "white" }),
+                className: eK.Rr,
+                children: (0, s.jsx)(eW.CirclePlayIcon, { size: "custom", width: 76, height: 76, color: "white" }),
             }),
         ],
     });
 }
-function eq(e) {
+function eZ(e) {
     let { analyticsLocation: t, guild: i, onClose: a, scrollToPowerupCards: l } = e,
         [c, d] = n.useState(!0),
         u = n.useRef(!1),
@@ -908,7 +900,7 @@ function eq(e) {
                                             className: er.Oh,
                                         }),
                                         (0, s.jsx)(V, {}),
-                                        (0, s.jsx)(eZ, {
+                                        (0, s.jsx)(eJ, {
                                             guild: i,
                                             analyticsLocation: t,
                                             videoPlacement: "top",
@@ -921,14 +913,14 @@ function eq(e) {
                         }),
                         (0, s.jsx)("div", {
                             className: er.uE,
-                            children: (0, s.jsx)(ew, { ref: R, guild: e.guild, onClose: b }),
+                            children: (0, s.jsx)(ek, { ref: R, guild: e.guild, onClose: b }),
                         }),
                         (0, s.jsx)("div", {
                             className: er.o6,
                             children: (0, s.jsxs)("div", {
                                 className: er.y$,
                                 children: [
-                                    (0, s.jsx)(eB.A, { className: er.Q, guild: i }),
+                                    (0, s.jsx)(ew.A, { className: er.Q, guild: i }),
                                     (0, s.jsx)(P.A, {}),
                                     (0, s.jsx)(ee.A, {}),
                                 ],
@@ -941,12 +933,12 @@ function eq(e) {
                         }),
                     ],
                 }),
-                (0, s.jsx)(eQ, { guild: i, isVisible: !c, closeLayer: b }),
+                (0, s.jsx)(eH, { guild: i, isVisible: !c, closeLayer: b }),
             ],
         })
     );
 }
-function e$(e) {
+function eq(e) {
     let { guildId: t, close: i, location: c, registerDismissModalHandler: g, scrollToPowerupCards: T } = e,
         E = (0, r.bG)([u.default], () => u.default.getCurrentUser()),
         h = (0, r.bG)([d.A], () => d.A.getGuild(t), [t]),
@@ -972,10 +964,10 @@ function e$(e) {
         ? null
         : (0, s.jsx)(o.f5, {
               value: p,
-              children: (0, s.jsx)(eq, { analyticsLocation: c, onClose: A, guild: h, scrollToPowerupCards: T }),
+              children: (0, s.jsx)(eZ, { analyticsLocation: c, onClose: A, guild: h, scrollToPowerupCards: T }),
           });
 }
-function eX(e) {
+function e$(e) {
     let { guildId: t, location: i, scrollToPowerupCards: n } = e,
         r = { current: null };
     (0, c.B8)(
@@ -983,7 +975,7 @@ function eX(e) {
             let { closeLayer: a } = e;
             return (
                 null == r.current && (r.current = a),
-                (0, s.jsx)(e$, {
+                (0, s.jsx)(eq, {
                     close: a,
                     guildId: t,
                     location: i,

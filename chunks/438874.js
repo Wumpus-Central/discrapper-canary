@@ -15,7 +15,7 @@ n.d(
                 c = t.skuId === l.d0,
                 m = n.type !== a.b_.INACTIVE || (c && u),
                 p = n.type === a.b_.TIER_OVERRIDE_ACTIVATED,
-                g = (0, r.Ay)(e, t, "GuildPowerupCardFooterAdmin"),
+                g = (0, r.A)(e, t, "GuildPowerupCardFooterAdmin"),
                 f = a.HO,
                 h = m && f.has(t.skuId);
             return { showToggleButton: (m || !g) && !p, showConfigureButton: h, isPowerupActive: m };

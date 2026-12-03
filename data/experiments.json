@@ -509,41 +509,6 @@
   },
   {
     "kind": "guild",
-    "id": "2026-04_server_theme",
-    "label": "Server Theme",
-    "defaultConfig": {
-      "enabled": false,
-      "rollbackEnabled": false
-    },
-    "treatments": [
-      {
-        "id": 0,
-        "label": "Control",
-        "config": {
-          "enabled": false,
-          "rollbackEnabled": false
-        }
-      },
-      {
-        "id": 1,
-        "label": "Enable Server Theme",
-        "config": {
-          "enabled": true,
-          "rollbackEnabled": false
-        }
-      },
-      {
-        "id": 2,
-        "label": "Rollback UI for Server Theme",
-        "config": {
-          "enabled": true,
-          "rollbackEnabled": true
-        }
-      }
-    ]
-  },
-  {
-    "kind": "guild",
     "id": "2026-04_voice_call_trigger_point",
     "label": "Voice Call Trigger Point Experiment",
     "commonTriggerPoint": null,

@@ -711,7 +711,7 @@ if (null == e5 || "0.0.0" !== e5.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e7 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new eY.A().log(
-    `[BUILD INFO] Release Channel: ${e7}, Build Number: 685919, Version Hash: 8a51ebe5c128487fe8f99afbf3b863cf85345cd6`,
+    `[BUILD INFO] Release Channel: ${e7}, Build Number: 685927, Version Hash: e481ede96d0cca96bedc72008e41e06c0102258a`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eT.A.initBasic(),
@@ -783,7 +783,7 @@ let e7 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "685919";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "685927";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || eB.Ay.setCrashInformation(ew.du.BuildNumber, r);
         let s = eH?.processUtils?.getLastCrash;
@@ -17060,7 +17060,7 @@ let pp = "isHideDevBanner",
                     className: td()(pI.Wz, pI.mr),
                     children: [
                         (0, b.jsx)(ph, { className: pI.Kk }),
-                        tN.intl.format(tN.t.uyrfYF, { buildNumber: "685919" }),
+                        tN.intl.format(tN.t.uyrfYF, { buildNumber: "685927" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })
@@ -23422,12 +23422,11 @@ let Sa = (0, tW.Fe)({
                 n.e(902552),
                 n.e(149379),
                 n.e(445046),
-                n.e(781449),
                 n.e(25159),
                 n.e(986872),
                 n.e(833751),
                 n.e(825903),
-                n.e(135016),
+                n.e(526185),
                 n.e(486032),
                 n.e(788615),
             ]).then(n.bind(n, 440074)),
@@ -23614,7 +23613,6 @@ let Sa = (0, tW.Fe)({
                 n.e(79362),
                 n.e(168871),
                 n.e(515398),
-                n.e(781449),
                 n.e(25159),
                 n.e(57729),
                 n.e(986872),
@@ -50913,7 +50911,6 @@ let x1 = (0, re.Fe)({
                 n.e(168871),
                 n.e(833484),
                 n.e(515398),
-                n.e(781449),
                 n.e(390797),
                 n.e(25159),
                 n.e(986872),
