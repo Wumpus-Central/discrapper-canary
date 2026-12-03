@@ -7,21 +7,27 @@ class a extends Error {
     }
 }
 class l extends Error {
+    name = "NextActionClientSecretMissing";
+    constructor() {
+        super("Stripe next action context has no client secret");
+    }
+}
+class o extends Error {
     name = "StripeNextActionFailed";
     constructor(e) {
         super(`Stripe next action failed: ${e}`);
     }
 }
-function o(e) {
-    if (null == e) throw new a();
-    window.open(e);
-}
-async function u(e, t) {
+async function s(e, t) {
     let { client_secret: n, instructions_url: r } = e;
-    if (null == n) return void o(r);
-    let a = await (0, i.h)(t),
-        { error: u } = await a.handleNextAction({ clientSecret: n });
-    if (null != u) throw new l(u.message);
+    if (null == n)
+        return void (function (e) {
+            if (null == e) throw new a();
+            window.open(e);
+        })(r);
+    let l = await (0, i.h)(t),
+        { error: s } = await l.handleNextAction({ clientSecret: n });
+    if (null != s) throw new o(s.message);
 }
 n.d(
     t,
@@ -29,12 +35,12 @@ n.d(
     {
         A: async function (e, t) {
             try {
-                await u(e, t);
-            } catch (t) {
-                (r.r.report({ site: "order_signing_reopen_next_action" }, t),
-                    null != e.client_secret && null != e.instructions_url && o(e.instructions_url));
+                if (null == e.client_secret) throw new l();
+                await s(e, t);
+            } catch (e) {
+                r.r.report({ site: "order_signing_reopen_next_action" }, e);
             }
         },
-        Z: u,
+        Z: s,
     },
 );
