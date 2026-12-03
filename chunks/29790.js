@@ -28,12 +28,15 @@ function c(e) {
     let { name: n, existing: t } = e;
     return t?.recordedName ?? n.trim();
 }
-function p(e) {
+function f(e) {
     return {
         activity: e.activity,
         voice_channel: e.voiceChannel,
         app_channels: e.appChannels.map((e) => ({ name: c(e), view: e.view })),
     };
+}
+function p(e, n) {
+    return !n.some((n) => n.name === (0, a.A)(c(e)));
 }
 t.d(
     n,
@@ -41,10 +44,10 @@ t.d(
     {
         $0: function (e, n) {
             var t;
-            let { personal: l, live: u, channelName: s = () => void 0, buildAppChannels: p = [] } = n,
-                [f] = e.views,
+            let { personal: l, live: u, channelName: s = () => void 0, buildAppChannels: f = [] } = n,
+                [p] = e.views,
                 o =
-                    e.placed || u || null == f
+                    e.placed || u || null == p
                         ? ((t = e.mounts),
                           {
                               activity: t.activity,
@@ -68,8 +71,8 @@ t.d(
                                   : { activity: l, voiceChannel: a, appChannels: i(u).slice(0, 5) };
                           })(e.views, l) ??
                           (l
-                              ? { activity: f.id, voiceChannel: null, appChannels: [] }
-                              : { activity: null, voiceChannel: null, appChannels: i([f]) }));
+                              ? { activity: p.id, voiceChannel: null, appChannels: [] }
+                              : { activity: null, voiceChannel: null, appChannels: i([p]) }));
             return l
                 ? { activity: o.activity ?? o.appChannels[0]?.view ?? null, voiceChannel: null, appChannels: [] }
                 : u && !e.placed
@@ -88,16 +91,16 @@ t.d(
                                 return "" === n || i.has(n) ? [] : (i.add(n), [r(e, u.has(e) ? e : l.id)]);
                             });
                         return { ...e, appChannels: [...e.appChannels, ...s].slice(0, 5) };
-                    })(o, e.views, p)
+                    })(o, e.views, f)
                   : o;
         },
         F7: function (e, n) {
-            return e.appChannels.filter((e) => !n.some((n) => n.name === (0, a.A)(c(e)))).length;
+            return e.appChannels.filter((e) => p(e, n)).length;
         },
         OT: function (e, n, t) {
             let { live: a, placed: u } = t,
-                r = p(e);
-            return a && !u && (0, l.isEqual)(r, p(n)) ? null : r;
+                r = f(e);
+            return a && !u && (0, l.isEqual)(r, f(n)) ? null : r;
         },
         RX: function (e, n) {
             let t = new Set(
@@ -159,8 +162,44 @@ t.d(
                 ],
             };
         },
+        k5: function (e, n, t) {
+            let l = "activity" === e ? n.activity : n.voiceChannel;
+            return null != l &&
+                t.some((e) => {
+                    let { id: n } = e;
+                    return n === l;
+                })
+                ? l
+                : ((t.find((n) => n.suggestedSurfaces.includes(e)) ?? t[0])?.id ?? null);
+        },
         oH: function (e) {
             return null != e && (!e.placed || e.missingViews.length > 0);
+        },
+        zw: function (e, n, t) {
+            function l(n, l, u) {
+                let r = e.appChannels.filter((e) => e.view === n);
+                return {
+                    view: n,
+                    name: l,
+                    missing: u,
+                    channels: r.map((e) => e.existing?.currentName ?? (0, a.A)(e.name)),
+                    createsChannel: r.some((e) => p(e, t)),
+                };
+            }
+            let u = new Set(
+                    n.map((e) => {
+                        let { id: n } = e;
+                        return n;
+                    }),
+                ),
+                r = [...s(e)].filter((e) => !u.has(e));
+            return [
+                ...n.map((e) => {
+                    let { id: n, name: t } = e;
+                    return l(n, t, !1);
+                }),
+                ...r.map((e) => l(e, e, !0)),
+            ];
         },
     },
 );

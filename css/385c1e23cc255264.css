@@ -1,0 +1,236 @@
+.row_ksdmEE {
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-16);
+    justify-content: space-between;
+    min-height: var(--space-24)
+}
+
+.label_ksdmEE,
+.row_ksdmEE {
+    align-items: center;
+    display: flex
+}
+
+.label_ksdmEE {
+    gap: var(--space-8);
+    min-width: 0
+}
+
+.info_ksdmEE {
+    border-radius: var(--radius-round);
+    color: var(--icon-muted)
+}
+
+.info_ksdmEE,
+.trigger_ksdmEE {
+    display: inline-flex
+}
+
+.trigger_ksdmEE {
+    align-items: center;
+    background: none;
+    border: none;
+    color: var(--text-default);
+    cursor: pointer;
+    gap: var(--space-8);
+    margin-inline-start: auto;
+    max-width: 100%;
+    min-width: 0;
+    padding: var(--space-4) 0
+}
+
+.trigger_ksdmEE:disabled {
+    color: var(--text-default);
+    cursor: default
+}
+
+.chevron_ksdmEE {
+    flex-shrink: 0
+}
+
+.details_g-OkTl {
+    gap: var(--space-24)
+}
+
+.details_g-OkTl,
+.field_g-OkTl,
+.intro_g-OkTl {
+    display: flex;
+    flex-direction: column;
+    min-width: 0
+}
+
+.field_g-OkTl,
+.intro_g-OkTl {
+    gap: var(--space-8)
+}
+
+.iconPicker_g-OkTl {
+    align-items: center;
+    display: flex
+}
+
+.iconButton_g-OkTl {
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    position: relative
+}
+
+.uploadTile_g-OkTl {
+    align-items: center;
+    background: var(--background-surface-higher);
+    border: 1px solid var(--border-subtle);
+    box-sizing: border-box;
+    color: var(--icon-default);
+    height: var(--space-48);
+    justify-content: center;
+    width: var(--space-48)
+}
+
+.uploadTile_g-OkTl:focus-visible,
+.uploadTile_g-OkTl:hover {
+    background: var(--background-mod-strong);
+    color: var(--icon-strong)
+}
+
+.iconImage_g-OkTl,
+.readOnlyIcon_g-OkTl {
+    border-radius: inherit;
+    height: var(--space-48);
+    width: var(--space-48)
+}
+
+.readOnlyIcon_g-OkTl {
+    border-radius: var(--radius-sm)
+}
+
+.iconOverlay_g-OkTl {
+    align-items: center;
+    background: var(--background-scrim);
+    border-radius: inherit;
+    color: var(--icon-overlay-light);
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    opacity: 0;
+    position: absolute;
+    transition: opacity .15s ease-out
+}
+
+.iconButton_g-OkTl:focus-visible .iconOverlay_g-OkTl,
+.iconButton_g-OkTl:hover .iconOverlay_g-OkTl {
+    opacity: 1
+}
+
+.fileInput_g-OkTl {
+    display: none
+}
+
+.section_g-OkTl {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    min-width: 0
+}
+
+.rows_g-OkTl {
+    background: var(--background-surface-higher);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    list-style: none;
+    margin: 0;
+    padding: 0
+}
+
+.row_g-OkTl,
+.rows_g-OkTl {
+    min-width: 0
+}
+
+.row_g-OkTl {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8);
+    padding: var(--space-12)
+}
+
+.rowIcon_g-OkTl {
+    color: var(--icon-subtle);
+    flex-shrink: 0
+}
+
+.rowLabel_g-OkTl {
+    min-width: 0
+}
+
+.rowDetail_g-OkTl {
+    flex: 1 1 0;
+    min-width: var(--space-48);
+    padding: 0 var(--space-4);
+    text-align: end
+}
+
+.rowBadge_g-OkTl,
+.rowKind_g-OkTl {
+    flex-shrink: 0
+}
+
+.rowBadge_g-OkTl {
+    display: flex;
+    margin-inline-start: auto
+}
+
+.settings_g-OkTl {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    min-width: 0
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .iconOverlay_g-OkTl {
+        transition: none
+    }
+}
+
+.scroller_55km3z {
+    border-start-end-radius: inherit;
+    border-start-start-radius: inherit;
+    margin-top: calc(var(--custom-modal-padding-top)*-1)
+}
+
+.content_55km3z {
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+    padding: calc(var(--custom-modal-padding-top) + var(--space-16)) var(--space-24) var(--space-24)
+}
+
+.has-webkit-scrollbar .content_55km3z {
+    padding-inline-end: var(--space-16)
+}
+
+.fade_55km3z {
+    background: linear-gradient(to top, var(--background-surface-high), transparent);
+    flex: none;
+    height: var(--space-48);
+    margin-top: calc(var(--space-48)*-1);
+    margin-inline-end: var(--space-8);
+    opacity: 0;
+    pointer-events: none;
+    position: relative;
+    transition: opacity .15s ease-out;
+    z-index: 1
+}
+
+.fadeShown_55km3z {
+    opacity: 1
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .fade_55km3z {
+        transition: none
+    }
+}
+
+/*# sourceMappingURL=385c1e23cc255264.css.map*/
