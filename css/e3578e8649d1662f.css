@@ -2,6 +2,7 @@
     background-color: var(--custom-series-shelf-card-fill, var(--background-base-low));
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-low);
     height: 355px;
     overflow: clip;
     width: 600px
@@ -241,4 +242,4 @@
     transform: translateY(6px)
 }
 
-/*# sourceMappingURL=5689efa49d0309ed.css.map*/
+/*# sourceMappingURL=e3578e8649d1662f.css.map*/
