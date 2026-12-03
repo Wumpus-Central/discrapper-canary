@@ -231,7 +231,7 @@ async function Module(moduleArg = {}) {
             throw _;
         },
         _scriptName =
-            "file:///ci/build/discord/discord/node_modules/.pnpm/@discord+arborium-rt-wasm@https+++github.com+discord+arborium-rt+releases+download+arborium-r_ke5sxxazlehkdtob3nppztb4wu/node_modules/@discord/arborium-rt-wasm/dist/host/web-tree-sitter.mjs",
+            "file:///ci/build/discord/discord/node_modules/.pnpm/@discord+arborium-rt-wasm@https+++github.com+discord+arborium-rt+releases+download+arborium-r_2f2i7mvhkk54jqmgtetyakcpj4/node_modules/@discord/arborium-rt-wasm/dist/host/web-tree-sitter.mjs",
         scriptDirectory = "";
     function locateFile(e) {
         return Module.locateFile ? Module.locateFile(e, scriptDirectory) : scriptDirectory + e;
@@ -307,7 +307,7 @@ async function Module(moduleArg = {}) {
     function findWasmBinary() {
         return Module.locateFile
             ? locateFile("web-tree-sitter.wasm")
-            : new URL(__webpack_require__(242655), __webpack_require__.b).href;
+            : new URL(__webpack_require__(558832), __webpack_require__.b).href;
     }
     function getBinarySync(e) {
         if (e == wasmBinaryFile && wasmBinary) return new Uint8Array(wasmBinary);

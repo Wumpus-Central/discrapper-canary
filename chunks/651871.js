@@ -3,7 +3,7 @@ var l = o(783285),
     a = o(200503),
     d = o(936391),
     r = o(660539),
-    s = o(289065),
+    s = o(511446),
     c = /^(?:[\u{1F1E6}-\u{1F1FF}]{2}|\p{Extended_Pictographic})\s*/u;
 o.d(
     t,
