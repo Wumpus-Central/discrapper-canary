@@ -22629,7 +22629,7 @@ var N6 = n(738188),
     N8 = n(987197),
     N7 = n(822585),
     N9 = n(840387),
-    Ce = n(281906),
+    Ce = n(23922),
     Ct = n(564382);
 let Cn = (0, h.E2)(f.X.FAMILY_CENTER_SETTING, {
         Component: Ce.p,

@@ -893,6 +893,11 @@
     overflow: hidden
 }
 
+.lockedContainer_1qoVzk {
+    flex: 1 1 auto;
+    justify-content: center
+}
+
 .max-width_1qoVzk {
     max-width: 800px
 }
@@ -972,6 +977,13 @@
     .sideNavContent_XtY2mm {
         padding: 40px
     }
+}
+
+.sideNavContent_XtY2mm:has([data-locked-parent]) {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%
 }
 
 .sideNavContent_XtY2mm:has([data-parental-consent-notice]) {
@@ -1581,4 +1593,4 @@ html .tabBadge_u88IQl {
     opacity: .3
 }
 
-/*# sourceMappingURL=206303.2aa10bee583a8b70.css.map*/
+/*# sourceMappingURL=206303.4f0dbce56e12e18e.css.map*/

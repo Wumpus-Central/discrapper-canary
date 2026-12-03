@@ -200,6 +200,20 @@
     }
 }
 
+.container_nZXZQa {
+    box-sizing: border-box;
+    margin-inline: auto;
+    max-width: 640px;
+    text-align: center;
+    text-wrap: balance;
+    width: 100%
+}
+
+.fullWidth_nZXZQa {
+    margin-inline: 0;
+    max-width: none
+}
+
 .loadingContainer_UpEWJT {
     min-height: 160px
 }
@@ -270,4 +284,4 @@
     top: 0
 }
 
-/*# sourceMappingURL=89f81eff373fe542.css.map*/
+/*# sourceMappingURL=f8412882c8f6f88f.css.map*/
