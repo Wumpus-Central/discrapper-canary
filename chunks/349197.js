@@ -837,9 +837,8 @@ function tZ(e) {
                   let { default: e } = await Promise.all([
                       n.e(369167),
                       n.e(768625),
-                      n.e(159957),
                       n.e(155326),
-                      n.e(876773),
+                      n.e(973180),
                       n.e(751977),
                   ]).then(n.bind(n, 159312));
                   return () => (0, i.jsx)(e, { projectId: t });
