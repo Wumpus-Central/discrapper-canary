@@ -88,7 +88,7 @@ class p extends s.A {
                 rejectWithError: !0,
             }).then(
                 (e) => {
-                    if (null == e.body || "ab4ad5f4ea447c42fa4ea5ea813d5578af696d7f" === e.body.hash)
+                    if (null == e.body || "fa6eb7664b1cafee2b8d98c07f50d8f412ff4807" === e.body.hash)
                         return this._handleUpdateNotAvailable();
                     if (e.body.required || (0, l.kK)()) return this._handleUpdateDownloaded(!1);
                     let t = "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL ? E : A;
