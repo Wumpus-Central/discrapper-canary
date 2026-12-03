@@ -264,10 +264,10 @@
 
 .icon_dM3t6a {
     flex-shrink: 0;
-    height: 40px;
+    height: var(--space-32);
     -o-object-fit: contain;
     object-fit: contain;
-    width: 40px
+    width: var(--space-32)
 }
 
 .label_dM3t6a {
@@ -318,4 +318,4 @@ button.user_dM3t6a:focus-visible {
     min-width: 0
 }
 
-/*# sourceMappingURL=4f36975c8ced005a.css.map*/
+/*# sourceMappingURL=34bd350f5eeb0c39.css.map*/
