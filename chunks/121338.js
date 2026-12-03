@@ -1,103 +1,109 @@
-e.r(a);
-var s = e(477900),
-    i = e(234103),
-    n = e(20742),
-    l = e(97808),
-    r = e(778712),
-    o = e(430993),
-    c = e(683071),
-    d = e(696208),
-    u = e(192308),
-    x = e(176634),
-    h = e(911408),
-    j = e(750128),
-    m = e(969508),
-    p = e(713235),
-    f = e(818348),
-    g = e(792996),
-    v = e(900998);
-function k(t) {
-    let { title: a, onClose: e, transitionState: u } = t,
+a.r(t);
+var n = a(477900),
+    i = a(582128),
+    s = a(234103),
+    l = a(20742),
+    r = a(97808),
+    o = a(778712),
+    c = a(430993),
+    d = a(683071),
+    u = a(696208),
+    x = a(192308),
+    m = a(176634),
+    p = a(723702),
+    h = a(911408),
+    v = a(750128),
+    j = a(969508),
+    f = a(713235),
+    g = a(818348),
+    k = a(792996),
+    y = a(900998);
+function E(e) {
+    let { title: t, onClose: a, transitionState: x } = e,
         {
-            components: k,
-            applicationIconURL: E,
+            components: E,
+            applicationIconURL: C,
             applicationName: b,
             submissionState: w,
-            error: y,
-            validators: C,
-            validationErrors: N,
-            setValidationErrors: F,
-            onSubmit: I,
-        } = (0, m.uD)(t, e);
-    return (
-        (0, x.A)({ onPasteFiles: f.tE, onPasteBackgroundText: f.tE }),
-        (0, s.jsx)("form", {
-            onSubmit: (t) => {
-                (t.preventDefault(), I());
+            error: D,
+            validators: N,
+            validationErrors: F,
+            setValidationErrors: I,
+            onSubmit: K,
+        } = (0, j.uD)(e, a);
+    (0, m.A)({ onPasteFiles: g.tE, onPasteBackgroundText: g.tE });
+    let S = w === v.Z.IN_FLIGHT,
+        T = i.useCallback(
+            (e) => {
+                "Enter" !== e.key ||
+                    !((0, p.cX)() || (0, p.Sn)() ? e.metaKey : e.ctrlKey) ||
+                    e.nativeEvent.isComposing ||
+                    229 === e.nativeEvent.keyCode ||
+                    (e.preventDefault(), e.repeat || S || K());
             },
-            children: (0, s.jsxs)(i.d, {
-                transitionState: u,
-                onClose: e,
-                "aria-label": a,
-                children: [
-                    (0, s.jsx)(n.rQ, {
-                        leading: (0, s.jsx)(l.eu, { src: E, size: r._3.SIZE_24, "aria-label": b, className: v.In }),
-                        title: a,
-                        titleTextVariant: "heading-xl/semibold",
-                    }),
-                    (0, s.jsxs)(o.c, {
-                        children: [
-                            null != y && "" !== y
-                                ? (0, s.jsx)("div", {
-                                      className: v.$Q,
-                                      children: (0, s.jsx)(c.w, { type: "critical", message: y, role: "alert" }),
-                                  })
-                                : null,
-                            (0, s.jsx)("div", {
-                                className: v.$Q,
-                                children: (0, s.jsx)(c.w, {
-                                    type: "warning",
-                                    message: g.intl.format(g.t["dSTy/w"], { applicationName: b }),
-                                    role: "none",
-                                }),
+            [S, K],
+        );
+    return (0, n.jsx)("form", {
+        onSubmit: (e) => {
+            (e.preventDefault(), K());
+        },
+        onKeyDown: T,
+        children: (0, n.jsxs)(s.d, {
+            transitionState: x,
+            onClose: a,
+            "aria-label": t,
+            children: [
+                (0, n.jsx)(l.rQ, {
+                    leading: (0, n.jsx)(r.eu, { src: C, size: o._3.SIZE_24, "aria-label": b, className: y.In }),
+                    title: t,
+                    titleTextVariant: "heading-xl/semibold",
+                }),
+                (0, n.jsxs)(c.c, {
+                    children: [
+                        null != D && "" !== D
+                            ? (0, n.jsx)("div", {
+                                  className: y.$Q,
+                                  children: (0, n.jsx)(d.w, { type: "critical", message: D, role: "alert" }),
+                              })
+                            : null,
+                        (0, n.jsx)("div", {
+                            className: y.$Q,
+                            children: (0, n.jsx)(d.w, {
+                                type: "warning",
+                                message: k.intl.format(k.t["dSTy/w"], { applicationName: b }),
+                                role: "none",
                             }),
-                            (0, s.jsx)("div", {
-                                className: v.dK,
-                                children: (0, s.jsx)(h.f5, {
-                                    modal: t,
-                                    validators: C,
-                                    validationErrors: N,
-                                    setValidationErrors: F,
-                                    children: (0, p.fD)(k),
-                                }),
+                        }),
+                        (0, n.jsx)("div", {
+                            className: y.dK,
+                            children: (0, n.jsx)(h.f5, {
+                                modal: e,
+                                validators: N,
+                                validationErrors: F,
+                                setValidationErrors: I,
+                                children: (0, f.fD)(E),
                             }),
-                        ],
-                    }),
-                    (0, s.jsx)(d.H, {
-                        actions: [
-                            { variant: "secondary", text: g.intl.string(g.t["ETE/oC"]), onClick: e, autoFocus: !1 },
-                            {
-                                variant: "primary",
-                                text: g.intl.string(g.t.geKm7t),
-                                loading: w === j.Z.IN_FLIGHT,
-                                onClick: I,
-                                autoFocus: !1,
-                            },
-                        ],
-                        actionsFullWidth: !0,
-                    }),
-                ],
-            }),
-        })
-    );
+                        }),
+                    ],
+                }),
+                (0, n.jsx)(u.H, {
+                    actions: [
+                        { variant: "secondary", text: k.intl.string(k.t["ETE/oC"]), onClick: a, autoFocus: !1 },
+                        { variant: "primary", text: k.intl.string(k.t.geKm7t), loading: S, onClick: K, autoFocus: !1 },
+                    ],
+                    actionsFullWidth: !0,
+                }),
+            ],
+        }),
+    });
 }
-e.d(
-    a,
+a.d(
+    t,
     {},
     {
-        default: k,
-        openInteractionModal: function (t) {
-            (0, u.qf)((a) => (0, s.jsx)(k, { ...a, ...t }), { stackNextByDefault: !0 });
+        default: E,
+        openInteractionModal: function (e) {
+            (0, x.qf)((t) => (0, n.jsx)(E, { ...t, ...e }), { stackNextByDefault: !0 });
         },
     },
 );
