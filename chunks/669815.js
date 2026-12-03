@@ -760,27 +760,29 @@ async function ec() {
     }
 }
 async function eu() {
-    s.h.dispatch({ type: "BILLING_MOST_RECENT_SUBSCRIPTION_FETCH_START" });
-    try {
-        let e = await a.Bo.get({
-            url: N.Rsh.BILLING_SUBSCRIPTIONS,
-            query: { include_inactive: !0, limit: 2, exclude_unpaid_statuses: !0, subscription_type: v.rz.PREMIUM },
-            oldFormErrors: !0,
-            rejectWithError: !0,
-        });
-        return (
-            s.h.dispatch({
-                type: "BILLING_MOST_RECENT_SUBSCRIPTION_FETCH_SUCCESS",
-                subscription: e.body.length > 0 ? e.body[0] : null,
-            }),
-            s.h.dispatch({
-                type: "BILLING_PREVIOUS_PREMIUM_SUBSCRIPTION_FETCH_SUCCESS",
-                subscription: e.body.length > 1 ? e.body[1] : null,
-            }),
-            e
-        );
-    } catch (e) {
-        s.h.dispatch({ type: "BILLING_MOST_RECENT_SUBSCRIPTION_FETCH_FAIL" });
+    if (!u.A.getIsFetchingMostRecentSubscription()) {
+        s.h.dispatch({ type: "BILLING_MOST_RECENT_SUBSCRIPTION_FETCH_START" });
+        try {
+            let e = await a.Bo.get({
+                url: N.Rsh.BILLING_SUBSCRIPTIONS,
+                query: { include_inactive: !0, limit: 2, exclude_unpaid_statuses: !0, subscription_type: v.rz.PREMIUM },
+                oldFormErrors: !0,
+                rejectWithError: !0,
+            });
+            return (
+                s.h.dispatch({
+                    type: "BILLING_MOST_RECENT_SUBSCRIPTION_FETCH_SUCCESS",
+                    subscription: e.body.length > 0 ? e.body[0] : null,
+                }),
+                s.h.dispatch({
+                    type: "BILLING_PREVIOUS_PREMIUM_SUBSCRIPTION_FETCH_SUCCESS",
+                    subscription: e.body.length > 1 ? e.body[1] : null,
+                }),
+                e
+            );
+        } catch (e) {
+            s.h.dispatch({ type: "BILLING_MOST_RECENT_SUBSCRIPTION_FETCH_FAIL" });
+        }
     }
 }
 async function e_(e) {

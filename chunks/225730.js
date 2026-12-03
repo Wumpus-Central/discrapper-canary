@@ -5451,33 +5451,37 @@ function r9(e) {
         i = (0, D.bG)([eh.A], () => eh.A.getMostRecentPremiumTypeSubscription()),
         a = (0, D.bG)([eh.A], () => eh.A.hasFetchedMostRecentPremiumTypeSubscription()),
         s = (0, D.bG)([eh.A], () => eh.A.getPremiumTypeSubscription()),
-        [u, d] = c.useState(!1),
-        [m, p] = c.useState(null),
+        u = (0, D.bG)([eh.A], () => eh.A.getIsFetchingMostRecentSubscription()),
+        d = c.useRef(0),
+        [m, p] = c.useState(!1),
         [h, C] = c.useState(null),
-        [f, E] = c.useState(!1),
-        [g, I] = c.useState(!1);
-    c.useEffect(() => {
-        (u ||
+        [f, E] = c.useState(null),
+        [g, I] = c.useState(!1),
+        [y, A] = c.useState(!1);
+    (c.useEffect(() => {
+        m ||
             (0, ie.GM)(t, { withSubscriptionPlan: !0 })
                 .then((e) => {
                     let t = r7.A.createFromServer(e);
-                    (p(t), d(!0), E(t.promotion?.promotionType === r4.pt.THIRD_PARTY_DIRECT_FULFILLMENT));
+                    (C(t), p(!0), I(t.promotion?.promotionType === r4.pt.THIRD_PARTY_DIRECT_FULFILLMENT));
                 })
                 .catch((e) => {
-                    (C(e), d(!0));
-                }),
-            a || (0, nS.I8)());
-    }, [t, a, u]);
-    let y = (0, e_.p)(),
-        { paymentSources: A, paymentSourceId: P, paymentAuthenticationState: v, setIsSubmittingCurrentStep: x } = y,
-        _ = (0, ea.qv)(),
-        T = (0, ea.s2)(),
+                    (E(e), p(!0));
+                });
+    }, [t, m]),
+        c.useEffect(() => {
+            a || u || d.current >= 2 || ((d.current += 1), (0, nS.I8)());
+        }, [a, u]));
+    let P = (0, e_.p)(),
+        { paymentSources: v, paymentSourceId: x, paymentAuthenticationState: _, setIsSubmittingCurrentStep: T } = P,
+        b = (0, ea.qv)(),
+        N = (0, ea.s2)(),
         {
-            setPurchaseState: b,
-            setPurchaseError: N,
-            purchaseState: j,
-            contextMetadata: R,
-            renewalInvoicePreview: O,
+            setPurchaseState: j,
+            setPurchaseError: R,
+            purchaseState: O,
+            contextMetadata: L,
+            renewalInvoicePreview: k,
         } = (0, S.t4)((e) => ({
             setPurchaseState: e.setPurchaseState,
             setPurchaseError: e.setPurchaseError,
@@ -5485,100 +5489,100 @@ function r9(e) {
             contextMetadata: e.contextMetadata,
             renewalInvoicePreview: e.checkoutInvoicePreview,
         })),
-        { displayCurrency: L } = (0, eA.Jn)(),
-        k = m?.subscriptionPlan,
-        w = m?.promotion,
-        U = m?.subscriptionTrial,
-        G = null != k ? (0, r6._w)(k, P, !1) : [],
-        F = O?.currency ?? L ?? G[0],
-        B = c.useMemo(() => (null != P ? { paymentSourceId: P, currency: F } : { currency: F }), [P, F]),
-        H = c.useMemo(
+        { displayCurrency: w } = (0, eA.Jn)(),
+        U = h?.subscriptionPlan,
+        G = h?.promotion,
+        F = h?.subscriptionTrial,
+        B = null != U ? (0, r6._w)(U, x, !1) : [],
+        H = k?.currency ?? w ?? B[0],
+        W = c.useMemo(() => (null != x ? { paymentSourceId: x, currency: H } : { currency: H }), [x, H]),
+        V = c.useMemo(
             () => ({
-                load_id: R.loadId,
+                load_id: L.loadId,
                 location: eU.ThZ.INBOUND_PARTNER_PROMOTION_REDEMPTION_MODAL,
                 subscription_type: eU.rzx.PREMIUM,
                 payment_type: e0.fr[e0.VV.SUBSCRIPTION],
-                subscription_plan_id: k?.id,
-                sku_id: k?.skuId,
+                subscription_plan_id: U?.id,
+                sku_id: U?.skuId,
                 checkout_flow: en.C.INBOUND_PREMIUM_PROMOTION_CHECKOUT,
             }),
-            [R.loadId, k?.id, k?.skuId],
+            [L.loadId, U?.id, U?.skuId],
         ),
-        W = c.useCallback(() => {
-            n?.(j === ed.h.COMPLETED);
-        }, [n, j]),
-        V = c.useCallback(async () => {
-            let e = (0, M.W)(A, P);
+        Y = c.useCallback(() => {
+            n?.(O === ed.h.COMPLETED);
+        }, [n, O]),
+        K = c.useCallback(async () => {
+            let e = (0, M.W)(v, x);
             if (null == e) return !1;
-            (x(!0), N(null), b(ed.h.PURCHASING));
+            (T(!0), R(null), j(ed.h.PURCHASING));
             try {
                 return (
-                    await r3.Ay.redeemGiftCode({ code: t, options: { paymentSource: e, loadId: R.loadId } }),
-                    b(ed.h.COMPLETED),
-                    ex.default.track(eU.HAw.PAYMENT_FLOW_COMPLETED, { ...H }),
+                    await r3.Ay.redeemGiftCode({ code: t, options: { paymentSource: e, loadId: L.loadId } }),
+                    j(ed.h.COMPLETED),
+                    ex.default.track(eU.HAw.PAYMENT_FLOW_COMPLETED, { ...V }),
                     !0
                 );
             } catch (t) {
                 return (
-                    b(ed.h.FAIL),
-                    N(t),
+                    j(ed.h.FAIL),
+                    R(t),
                     ex.default.track(eU.HAw.PAYMENT_FLOW_FAILED, {
-                        ...H,
+                        ...V,
                         payment_error_code: t?.code,
                         payment_source_id: e.id,
                     }),
                     !1
                 );
             } finally {
-                x(!1);
+                T(!1);
             }
-        }, [H, R.loadId, t, P, A, x, N, b]),
-        Y = c.useRef(!1),
-        K = c.useCallback(() => {
-            Y.current ||
-                ((Y.current = !0),
-                V()
+        }, [V, L.loadId, t, x, v, T, R, j]),
+        Z = c.useRef(!1),
+        q = c.useCallback(() => {
+            Z.current ||
+                ((Z.current = !0),
+                K()
                     .then((e) => {
-                        _(e ? o.pn.CONFIRM : o.pn.REVIEW);
+                        b(e ? o.pn.CONFIRM : o.pn.REVIEW);
                     })
                     .finally(() => {
-                        Y.current = !1;
+                        Z.current = !1;
                     }));
-        }, [V, _]);
-    ((0, ei.QR)(v),
+        }, [K, b]);
+    ((0, ei.QR)(_),
         (0, ei.b)({
-            currentStep: T,
-            paymentAuthenticationState: v,
-            setStep: _,
-            setPurchaseState: b,
+            currentStep: N,
+            paymentAuthenticationState: _,
+            setStep: b,
+            setPurchaseState: j,
             requiresSeparateAuthentication: !0,
-            handlePurchase: K,
+            handlePurchase: q,
             disabled: !1,
         }));
-    let Z = c.useMemo(
+    let z = c.useMemo(
         () => ({
             code: t,
-            giftCode: m,
-            plan: k,
-            promotion: w,
-            trial: U,
-            isDirectFulfillment: f,
-            hasResolvedGiftCode: u,
-            giftCodeResolveError: h,
+            giftCode: h,
+            plan: U,
+            promotion: G,
+            trial: F,
+            isDirectFulfillment: g,
+            hasResolvedGiftCode: m,
+            giftCodeResolveError: f,
             hasFetchedMostRecentPremiumTypeSubscription: a,
             recentSubscription: i,
             premiumSubscription: s,
-            addPaymentMethodStepState: y,
-            priceOptions: B,
-            analyticsData: H,
-            handleClose: W,
-            redeemPromotion: V,
-            confirmedUpgrade: g,
-            setConfirmedUpgrade: I,
+            addPaymentMethodStepState: P,
+            priceOptions: W,
+            analyticsData: V,
+            handleClose: Y,
+            redeemPromotion: K,
+            confirmedUpgrade: y,
+            setConfirmedUpgrade: A,
         }),
-        [t, m, k, w, U, f, u, h, a, i, s, y, B, H, W, V, g],
+        [t, h, U, G, F, g, m, f, a, i, s, P, W, V, Y, K, y],
     );
-    return (0, r.jsx)(r5.Provider, { value: Z, children: l });
+    return (0, r.jsx)(r5.Provider, { value: z, children: l });
 }
 var ae = n(830215),
     at = n(264779),
