@@ -18,14 +18,15 @@ n.d(
                     customBackgroundClassName: u,
                     children: _,
                 } = e,
-                { theme: E } = r.useContext(l.Dx);
+                { theme: E } = r.useContext(l.Dx),
+                A = n?.theme ?? t;
             return (0, i.jsx)(o.w, {
-                theme: t,
+                theme: A,
                 gradient: n,
                 disableAdaptiveTheme: a,
                 reduceAdaptiveTheme: c,
                 children: _(
-                    s()((0, d.m)(n?.theme ?? t ?? E), {
+                    s()((0, d.m)(A ?? E), {
                         [u ?? ""]: null != n && null != u,
                         "disable-adaptive-theme": a,
                         "reduce-adaptive-theme": c,
