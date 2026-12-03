@@ -1,4 +1,4 @@
-(t.r(s), t.d(s, { default: () => eI }), t(801541));
+(t.r(s), t.d(s, { default: () => eA }), t(801541));
 var i = t(477900),
     n = t(582128),
     r = t(503698),
@@ -12,15 +12,15 @@ var i = t(477900),
     m = t(939249),
     T = t(285796),
     _ = t(707554),
-    I = t(95362),
-    A = t(817281),
+    A = t(95362),
+    I = t(817281),
     h = t(82495),
     S = t(775602),
     f = t(793574),
     x = t(688810),
-    p = t(793943),
-    N = t(340479),
-    j = t(248797),
+    N = t(793943),
+    j = t(340479),
+    p = t(248797),
     v = t(996254),
     C = t(694080),
     M = t(82498),
@@ -39,7 +39,7 @@ var i = t(477900),
     G = t(463057),
     V = t(823459),
     W = t(47671),
-    z = t(46075),
+    z = t(292413),
     Y = t(11029),
     X = t(964404),
     B = t(617617),
@@ -107,7 +107,7 @@ function er() {
                     text: et.intl.string(es.default.eGxkmm),
                     onClick: function () {
                         ((0, ee.b0)(ee.G8.PREVIEW_THEMES),
-                            (0, p.nf)(p.HP.CUSTOM_THEME, { from: p.xv.CLIENT_THEMES_EDITOR }));
+                            (0, N.nf)(N.HP.CUSTOM_THEME, { from: N.xv.CLIENT_THEMES_EDITOR }));
                     },
                     fullWidth: !0,
                 }),
@@ -122,10 +122,10 @@ var ea = t(270746),
     ed = t(737440);
 function eu(e) {
     let { iconSize: s } = e,
-        t = (0, j.R)();
+        t = (0, p.R)();
     return t === eo.S9.HIDDEN
         ? null
-        : (0, i.jsx)(N.A, { type: ea.v0.EDITOR, isLocked: t === eo.S9.LOCKED, iconSize: s, className: ed.Gg });
+        : (0, i.jsx)(j.A, { type: ea.v0.EDITOR, isLocked: t === eo.S9.LOCKED, iconSize: s, className: ed.Gg });
 }
 function eE() {
     return (0, i.jsx)("div", {
@@ -188,13 +188,12 @@ function eT(e) {
                 return;
             }
             ((0, ea.X8)({ isPersisted: !0, themeName: o.ju[r.id], analyticsLocations: n }),
-                (0, A.u_)({ backgroundGradientPresetId: r.id, theme: r.theme }),
+                (0, I.u_)({ backgroundGradientPresetId: r.id, theme: r.theme }),
                 (0, g.XG)());
         }
     }
-    return E && d?.subscriptionTrial?.skuId === q.pe.TIER_2
-        ? (0, i.jsx)(z.r, {
-              trialOffer: d,
+    return E
+        ? (0, i.jsx)(z.P, {
               premiumModalAnalyticsLocation: { object: $.ZSU.BUTTON_CTA, objectType: $.btD.BUY },
               onSubscribeModalClose: _,
           })
@@ -254,7 +253,7 @@ function e_(e) {
         ],
     });
 }
-function eI(e) {
+function eA(e) {
     let { markAsDismissed: s, showClientThemesCoachmark: t, iconSize: r = el.ni.SIZE_60 } = e,
         { analyticsLocations: l } = (0, x.Ay)(f.A.CLIENT_THEMES_EDITOR),
         o = (0, c.bG)([O.A], () => O.A.hasLayers()),
@@ -262,7 +261,7 @@ function eI(e) {
             isPreview: W.A.isPreview,
             shouldEditorAnimate: t && !S.Ay.useReducedMotion,
         })),
-        E = (0, p.fy)().activePanel === p.HP.CLIENT_THEMES,
+        E = (0, N.fy)().activePanel === N.HP.CLIENT_THEMES,
         m = F();
     (n.useEffect(() => m($.HAw.CLIENT_THEME_PREVIEW_VIEWED), [m]),
         n.useEffect(() => {
@@ -286,11 +285,11 @@ function eI(e) {
                 }, [e, t])
             );
         })(),
-        A = (0, h.A)(null, d ? T : $.tEg);
+        I = (0, h.A)(null, d ? T : $.tEg);
     n.useEffect(() => {
         if (d && !E) return T;
     }, [d, E, T]);
-    let N = n.useMemo(
+    let j = n.useMemo(
         () => ({
             "--custom-client-themes-editor-content-width": `${3 * r + 48}px`,
             "--custom-client-themes-editor-padding": "16px",
@@ -302,15 +301,15 @@ function eI(e) {
         : (0, i.jsx)(x.f5, {
               value: l,
               children: (0, i.jsx)("div", {
-                  ref: A,
+                  ref: I,
                   "data-app-right-panel": !0,
                   className: a()(ed.HS, u ? ed.hP : null),
-                  style: N,
+                  style: j,
                   children: (0, i.jsxs)(_.F, {
                       children: [
                           t ? (0, i.jsx)(eE, {}) : (0, i.jsx)(em, { markAsDismissed: s }),
                           (0, i.jsx)(er, {}),
-                          (0, i.jsx)(I.Ip, {
+                          (0, i.jsx)(A.Ip, {
                               className: ed.sV,
                               children: (0, i.jsxs)(ea.Ay, {
                                   type: ea.v0.EDITOR,

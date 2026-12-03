@@ -8,4 +8,5 @@ e.exports = {
     VO: "lightOverlay_lUEm2A",
     JU: "borderOverlay_lUEm2A",
     r9: "disabled_lUEm2A",
+    WB: "neutralBorder_lUEm2A",
 };

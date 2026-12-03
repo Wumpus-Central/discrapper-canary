@@ -7,4 +7,5 @@ e.exports = {
     Hq: "displayPremiumIcon_A7cGXu",
     _$: "colorThemesBackground_A7cGXu",
     OM: "trialColorThemesBackground_A7cGXu",
+    sU: "lightTrialColorThemesBackground_A7cGXu trialColorThemesBackground_A7cGXu",
 };

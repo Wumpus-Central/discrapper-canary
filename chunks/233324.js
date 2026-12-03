@@ -1,4 +1,4 @@
-n.d(t, { m: () => b });
+n.d(t, { m: () => k });
 var i = n(477900);
 n(582128);
 var r = n(855986),
@@ -15,125 +15,126 @@ var r = n(855986),
     E = n(766075),
     _ = n(287809),
     g = n(463057),
-    p = n(24181),
-    m = n(503698),
-    T = n.n(m),
+    m = n(24181),
+    p = n(503698),
+    T = n.n(p),
     N = n(38021),
     f = n(366010),
     I = n(866665),
     x = n(408278),
     S = n(465794),
-    O = n(652215),
-    v = n(49999),
-    U = n(682901),
-    L = n(792996),
-    R = n(591888);
-function j(e) {
+    O = n(326616),
+    v = n(652215),
+    U = n(49999),
+    L = n(682901),
+    R = n(792996),
+    j = n(591888);
+function D(e) {
+    let { markAsDismissed: t } = e,
+        { theme: n } = (0, N.wR)(),
+        r = (0, O.A)({ location: "custom_call_sound_cta", fallback: R.intl.string(R.t.pj0XBN) });
+    return (0, i.jsx)(S.A, {
+        size: "sm",
+        variantOverride: (0, f.q)(n) ? "primary" : "overlay-primary",
+        subscriptionTier: L.pe.TIER_2,
+        buttonTextOverride: r,
+        premiumModalAnalyticsLocation: { section: v.JJy.SOUNDBOARD_SOUND_PICKER, object: v.ZSU.BUTTON_CTA },
+        onSubscribeModalClose: () => t?.(U.i.PRIMARY),
+    });
+}
+function b(e) {
     let { description: t, canUseCustomCallSounds: n, onNavigateToFeature: r, markAsDismissed: s } = e,
         { theme: l } = (0, N.wR)();
     return (0, i.jsxs)("div", {
-        className: T()(R.Du, { [R.BB]: (0, f.q)(l), [R.Zt]: null != s }),
+        className: T()(j.Du, { [j.BB]: (0, f.q)(l), [j.Zt]: null != s }),
         children: [
             null != s
                 ? (0, i.jsx)("div", {
-                      className: R.VN,
+                      className: j.VN,
                       children: (0, i.jsx)(I.m, {
-                          text: L.intl.string(L.t.cpT0Cq),
+                          text: R.intl.string(R.t.cpT0Cq),
                           children: (0, i.jsx)(x.K, {
                               icon: a.XSmallIcon,
-                              "aria-label": L.intl.string(L.t.cpT0Cq),
+                              "aria-label": R.intl.string(R.t.cpT0Cq),
                               size: "sm",
                               variant: "icon-only",
-                              onClick: () => s(v.i.DISMISS),
+                              onClick: () => s(U.i.DISMISS),
                           }),
                       }),
                   })
                 : null,
             (0, i.jsxs)("div", {
-                className: R.rd,
+                className: j.rd,
                 children: [
-                    (0, i.jsx)(o.NitroWheelIcon, { size: "xs", color: "currentColor", className: R.ax }),
+                    (0, i.jsx)(o.NitroWheelIcon, { size: "xs", color: "currentColor", className: j.ax }),
                     (0, i.jsx)(c.D, {
                         variant: "heading-xs/semibold",
                         color: "text-strong",
-                        children: L.intl.string(L.t.dTbAxx),
+                        children: R.intl.string(R.t.dTbAxx),
                     }),
                 ],
             }),
-            (0, i.jsx)(d.E, { variant: "body-sm/normal", color: "none", className: R.h_, children: t }),
+            (0, i.jsx)(d.E, { variant: "body-sm/normal", color: "none", className: j.h_, children: t }),
             (0, i.jsx)("div", {
-                className: R.lO,
+                className: j.lO,
                 children: n
-                    ? (0, i.jsx)(u.$, { size: "sm", onClick: r, text: L.intl.string(L.t.RzWDqY) })
-                    : (0, i.jsx)("div", {
-                          className: R.xF,
-                          children: (0, i.jsx)(S.A, {
-                              size: "sm",
-                              variantOverride: (0, f.q)(l) ? "primary" : "overlay-primary",
-                              subscriptionTier: U.pe.TIER_2,
-                              buttonTextOverride: L.intl.string(L.t.pj0XBN),
-                              premiumModalAnalyticsLocation: {
-                                  section: O.JJy.SOUNDBOARD_SOUND_PICKER,
-                                  object: O.ZSU.BUTTON_CTA,
-                              },
-                              onSubscribeModalClose: () => s?.(v.i.PRIMARY),
-                          }),
-                      }),
+                    ? (0, i.jsx)(u.$, { size: "sm", onClick: r, text: R.intl.string(R.t.RzWDqY) })
+                    : (0, i.jsx)("div", { className: j.xF, children: (0, i.jsx)(D, { markAsDismissed: s }) }),
             }),
         ],
     });
 }
-var D = n(316632);
-function b(e) {
+var y = n(316632);
+function k(e) {
     var t;
-    let { onClose: n, markAsDismissed: m } = e,
-        T = p.H.useConfig({ location: "entrance_sound_picker_upsell" }),
+    let { onClose: n, markAsDismissed: p } = e,
+        T = m.H.useConfig({ location: "entrance_sound_picker_upsell" }),
         N = (0, r.bG)([_.default], () => _.default.getCurrentUser()),
         f =
-            (t = N?.premiumType) === U.PremiumTypes.TIER_2
-                ? L.intl.string(L.t.jqO5Qn)
+            (t = N?.premiumType) === L.PremiumTypes.TIER_2
+                ? R.intl.string(R.t.jqO5Qn)
                 : null == t
-                  ? L.intl.string(L.t.f2qjw5)
-                  : L.intl.string(L.t.SblICW),
+                  ? R.intl.string(R.t.f2qjw5)
+                  : R.intl.string(R.t.SblICW),
         I = g.Ay.canUseCustomCallSounds(N);
     function x() {
-        ((0, E.openUserSettings)(A.X.SOUNDBOARD_CATEGORY), n?.(), m?.(v.i.PRIMARY));
+        ((0, E.openUserSettings)(A.X.SOUNDBOARD_CATEGORY), n?.(), p?.(U.i.PRIMARY));
     }
     return T
-        ? (0, i.jsx)(j, { description: f, canUseCustomCallSounds: I, onNavigateToFeature: x, markAsDismissed: m })
+        ? (0, i.jsx)(b, { description: f, canUseCustomCallSounds: I, onNavigateToFeature: x, markAsDismissed: p })
         : (0, i.jsxs)(C.A, {
               isShown: !0,
               type: C.i.PREMIUM,
-              className: D.ne,
-              backgroundClassName: D.u4,
+              className: y.ne,
+              backgroundClassName: y.u4,
               children: [
-                  null != m
+                  null != p
                       ? (0, i.jsx)(l.D, {
-                            className: D.VN,
-                            onClick: () => m?.(v.i.DISMISS),
-                            "aria-label": L.intl.string(L.t.cpT0Cq),
-                            children: (0, i.jsx)(a.XSmallIcon, { size: "xs", color: "currentColor", className: D.ut }),
+                            className: y.VN,
+                            onClick: () => p?.(U.i.DISMISS),
+                            "aria-label": R.intl.string(R.t.cpT0Cq),
+                            children: (0, i.jsx)(a.XSmallIcon, { size: "xs", color: "currentColor", className: y.ut }),
                         })
                       : null,
                   (0, i.jsxs)("div", {
-                      className: D.ex,
+                      className: y.ex,
                       children: [
-                          (0, i.jsx)(o.NitroWheelIcon, { size: "sm", color: "currentColor", className: D.ax }),
-                          (0, i.jsx)(c.D, { variant: "heading-xs/semibold", children: L.intl.string(L.t.dTbAxx) }),
+                          (0, i.jsx)(o.NitroWheelIcon, { size: "sm", color: "currentColor", className: y.ax }),
+                          (0, i.jsx)(c.D, { variant: "heading-xs/semibold", children: R.intl.string(R.t.dTbAxx) }),
                       ],
                   }),
                   (0, i.jsx)(d.E, { variant: "body-sm/normal", children: f }),
                   I
-                      ? (0, i.jsx)(u.$, { onClick: x, text: L.intl.string(L.t.RzWDqY), fullWidth: !0 })
+                      ? (0, i.jsx)(u.$, { onClick: x, text: R.intl.string(R.t.RzWDqY), fullWidth: !0 })
                       : (0, i.jsx)(h.A, {
-                            textOptions: { textOverride: L.intl.string(L.t.pj0XBN) },
-                            subscriptionTier: U.pe.TIER_2,
+                            textOptions: { textOverride: R.intl.string(R.t.pj0XBN) },
+                            subscriptionTier: L.pe.TIER_2,
                             premiumModalAnalyticsLocation: {
-                                section: O.JJy.SOUNDBOARD_SOUND_PICKER,
-                                object: O.ZSU.BUTTON_CTA,
+                                section: v.JJy.SOUNDBOARD_SOUND_PICKER,
+                                object: v.ZSU.BUTTON_CTA,
                             },
                             color: s.$n.Colors.GREEN,
-                            onSubscribeModalClose: () => m?.(v.i.PRIMARY),
+                            onSubscribeModalClose: () => p?.(U.i.PRIMARY),
                         }),
               ],
           });

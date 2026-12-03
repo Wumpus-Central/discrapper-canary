@@ -516,6 +516,21 @@
     margin-inline-start: 16px
 }
 
+.banner_RbQ22m {
+    background: var(--background-surface-highest);
+    border-radius: var(--radius-md);
+    box-sizing: border-box;
+    padding-block: var(--space-8);
+    padding-inline-end: var(--space-8);
+    padding-inline-start: var(--space-16);
+    width: 100%
+}
+
+.text_RbQ22m {
+    flex: 1;
+    min-width: 0
+}
+
 .root_gec8jb {
     background: var(--background-base-lower);
     background-color: var(--background-surface-highest);
@@ -567,6 +582,16 @@
 
 .upsell_A7cPID {
     margin-top: 8px
+}
+
+.brandRefresh_A7cPID {
+    bottom: var(--space-16);
+    inset-inline-end: var(--space-16);
+    inset-inline-start: var(--space-16)
+}
+
+.brandRefresh_A7cPID .upsell_A7cPID {
+    align-self: stretch
 }
 
 .toolbar_hPmUPu {
@@ -675,4 +700,4 @@
     border-inline-start: 1px solid var(--border-subtle)
 }
 
-/*# sourceMappingURL=331249.9d0687ec1cc57676.css.map*/
+/*# sourceMappingURL=83342.f714934aa6c33ee2.css.map*/

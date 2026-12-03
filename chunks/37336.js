@@ -6,11 +6,12 @@ var i = n(477900),
     o = n(366010),
     d = n(834730),
     c = n(465794),
-    u = n(463057),
-    _ = n(652215),
-    E = n(682901),
-    A = n(792996),
-    f = n(212e3);
+    u = n(326616),
+    _ = n(463057),
+    E = n(652215),
+    A = n(682901),
+    f = n(792996),
+    h = n(212e3);
 n.d(
     t,
     {},
@@ -18,25 +19,26 @@ n.d(
         A: function (e) {
             let { onNitroClick: t } = e,
                 { theme: n } = (0, l.wR)(),
-                a = r.useMemo(
-                    () => A.intl.format(A.t["tw/SSq"], { nitroTierName: (0, u.Dd)(E.PremiumTypes.TIER_2), onClick: t }),
+                a = (0, u.A)({ location: "soundboard_quick_access_cta", fallback: f.intl.string(f.t.pj0XBN) }),
+                I = r.useMemo(
+                    () => f.intl.format(f.t["tw/SSq"], { nitroTierName: (0, _.Dd)(A.PremiumTypes.TIER_2), onClick: t }),
                     [t],
                 ),
-                h = (0, i.jsx)(c.A, {
+                p = (0, i.jsx)(c.A, {
                     size: "sm",
                     variantOverride: (0, o.q)(n) ? "primary" : void 0,
-                    subscriptionTier: E.pe.TIER_2,
-                    buttonTextOverride: A.intl.string(A.t.pj0XBN),
+                    subscriptionTier: A.pe.TIER_2,
+                    buttonTextOverride: a,
                     premiumModalAnalyticsLocation: {
-                        section: _.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL,
-                        object: _.ZSU.BUTTON_CTA,
+                        section: E.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL,
+                        object: E.ZSU.BUTTON_CTA,
                     },
                 });
             return (0, i.jsxs)("div", {
-                className: s()(f.Du, f.D7, (0, o.q)(n) && f.B9),
+                className: s()(h.Du, h.D7, (0, o.q)(n) && h.B9),
                 children: [
-                    (0, i.jsx)(d.E, { variant: "body-sm/medium", color: "text-default", children: a }),
-                    (0, o.q)(n) ? (0, i.jsx)("div", { className: f.xF, children: h }) : h,
+                    (0, i.jsx)(d.E, { variant: "body-sm/medium", color: "text-default", children: I }),
+                    (0, o.q)(n) ? (0, i.jsx)("div", { className: h.xF, children: p }) : p,
                 ],
             });
         },

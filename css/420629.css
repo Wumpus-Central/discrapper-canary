@@ -1510,6 +1510,20 @@
     vertical-align: sub
 }
 
+.trialDivider_GQxISZ {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8)
+}
+
+.trialDivider_GQxISZ:after,
+.trialDivider_GQxISZ:before {
+    background: var(--border-normal);
+    content: "";
+    flex: 1;
+    height: 1px
+}
+
 .themeSelectionContainer_IhyaN_ {
     box-sizing: border-box;
     height: var(--custom-theme-selection-size);
@@ -1686,6 +1700,10 @@
     pointer-events: none
 }
 
+.neutralBorder_lUEm2A {
+    box-shadow: inset 0 0 0 1px var(--border-normal)
+}
+
 .header_QF5mJe {
     align-items: center;
     display: flex;
@@ -1799,4 +1817,4 @@
     gap: var(--space-16)
 }
 
-/*# sourceMappingURL=436803.ce2fe77e433efa24.css.map*/
+/*# sourceMappingURL=420629.39c11afc0ab64742.css.map*/

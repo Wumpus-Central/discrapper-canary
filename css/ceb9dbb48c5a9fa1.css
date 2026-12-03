@@ -43,6 +43,15 @@
     padding: var(--space-24)
 }
 
+.lightTrialColorThemesBackground_A7cGXu {
+    background: var(--background-base-lowest)
+}
+
+.lightTrialColorThemesBackground_A7cGXu:before {
+    -webkit-mask-image: radial-gradient(100% 100% at 50% 100%, transparent 60%, var(--background-base-lowest) 220%);
+    mask-image: radial-gradient(100% 100% at 50% 100%, transparent 60%, var(--background-base-lowest) 220%)
+}
+
 .container_yH_g_W {
     align-items: center;
     background-color: var(--background-base-lowest);
@@ -86,4 +95,4 @@
     margin-top: var(--space-16)
 }
 
-/*# sourceMappingURL=914fbc9e518ea1ce.css.map*/
+/*# sourceMappingURL=ceb9dbb48c5a9fa1.css.map*/

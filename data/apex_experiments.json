@@ -6317,5 +6317,17 @@
         "enabled": true
       }
     }
+  },
+  {
+    "name": "2026-12-word-count-upsell-brand-refresh",
+    "kind": "user",
+    "defaultConfig": false,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": true
+    }
   }
 ]

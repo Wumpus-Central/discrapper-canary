@@ -1,18 +1,27 @@
-var e = n(463057),
-    l = n(511484),
-    r = n(792996);
+var i = n(463057),
+    r = n(511484),
+    a = n(682901),
+    s = n(792996);
 n.d(
-    i,
+    t,
     {},
     {
-        A: function (t) {
-            let { trialOffer: i, discountOffer: n, subscriptionTier: a, hidePremiumOfferUpsell: s = !1 } = t,
-                o = s ? null : (0, e.LE)(i, a);
-            return null != o
-                ? o
-                : !s && null != n && (0, l.U9)(n, a)
-                  ? r.intl.formatToPlainString(r.t.bkQ4bH, { percent: n.discount.amount })
-                  : r.intl.string(r.t.pj0XBN);
+        A: function (e) {
+            let {
+                    trialOffer: t,
+                    discountOffer: n,
+                    subscriptionTier: l,
+                    hidePremiumOfferUpsell: o = !1,
+                    currentPremiumType: d,
+                } = e,
+                c = o ? null : (0, i.LE)(t, l);
+            return null != c
+                ? c
+                : !o && null != n && (0, r.U9)(n, l)
+                  ? s.intl.formatToPlainString(s.t.bkQ4bH, { percent: n.discount.amount })
+                  : d === a.PremiumTypes.TIER_0 || d === a.PremiumTypes.TIER_1
+                    ? s.intl.string(s.t.IJI7yk)
+                    : s.intl.string(s.t.pj0XBN);
         },
     },
 );

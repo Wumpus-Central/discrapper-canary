@@ -32,7 +32,7 @@ var i,
     M = n(975571),
     U = n(823459),
     w = n(47671),
-    G = n(46075),
+    G = n(292413),
     x = n(11029),
     k = n(650809),
     F = n(554146),
@@ -86,9 +86,9 @@ function Z() {
 }
 function ee(e) {
     let t,
-        { isDisabled: n, onSelect: i, size: s, ariaDescribedBy: o } = e,
-        c = b.eh.useSetting().customUserThemeSettings,
-        { shouldShowNewBadge: u, markNewBadgeAsDismissed: _ } =
+        { isDisabled: n, onSelect: i, size: s, ariaDescribedBy: o, hidePromotionBorder: c = !1 } = e,
+        u = b.eh.useSetting().customUserThemeSettings,
+        { shouldShowNewBadge: _, markNewBadgeAsDismissed: E } =
             ((t = (0, W.HX)(F.M.CUSTOM_THEME_ENTRYPOINT_NEW_BADGE)),
             a.useEffect(() => {
                 if (!t)
@@ -105,51 +105,53 @@ function ee(e) {
                     (0, W.Dr)(F.M.CUSTOM_THEME_ENTRYPOINT_NEW_BADGE, { dismissAction: X.i.TAKE_ACTION });
                 }, []),
             }),
-        E = (0, W.HX)(F.M.CUSTOM_THEME_ENTRYPOINT_GRADIENT),
-        A = (0, j.Ay)(),
-        f = (0, V.M)(A) ? J.Xu : J.VO,
-        h = null != c && null != c.colors && c.colors.length > 0,
-        I = (0, d.bG)([Y.A], () => Y.A.getSavedCustomTheme()),
-        p = h || null != I,
-        m = a.useMemo(() => {
+        A = (0, W.HX)(F.M.CUSTOM_THEME_ENTRYPOINT_GRADIENT),
+        f = (0, j.Ay)(),
+        h = (0, V.M)(f) ? J.Xu : J.VO,
+        I = null != u && null != u.colors && u.colors.length > 0,
+        p = (0, d.bG)([Y.A], () => Y.A.getSavedCustomTheme()),
+        m = I || null != p,
+        g = a.useMemo(() => {
             let e, t;
-            if (h) ((e = c.colors), (t = c.gradientAngle));
+            if (I) ((e = u.colors), (t = u.gradientAngle));
             else {
-                if (null === I) return;
-                ((e = I.colors), (t = I.gradient_angle));
+                if (null === p) return;
+                ((e = p.colors), (t = p.gradient_angle));
             }
             let n = e[0];
             return (
                 e.length > 1 && (n = `linear-gradient(${t}deg, ${e.join(", ")})`),
                 { background: `var(--background-gradient), ${n}` }
             );
-        }, [h, c, I]),
-        g = p ? B.A.unsafe_rawColors.WHITE.css : void 0,
-        T = a.useCallback(() => {
-            (u && _(), i?.());
-        }, [u, _, i]);
+        }, [I, u, p]),
+        T = m ? B.A.unsafe_rawColors.WHITE.css : void 0,
+        S = a.useCallback(() => {
+            (_ && E(), i?.());
+        }, [_, E, i]);
     return (0, r.jsxs)("div", {
         className: J.fC,
         children: [
             (0, r.jsxs)(K.S4, {
-                onSelect: n ? void 0 : T,
+                onSelect: n ? void 0 : S,
                 isSelected: !1,
-                showSelectionCircle: h,
+                showSelectionCircle: I,
                 size: s,
                 name: Q.intl.string(q.default.KSBBpC),
-                className: l()(J.kL, p && f, n && J.r9),
+                className: l()(J.kL, m && h, n && J.r9),
                 tabIndex: 0,
                 showBadge: !1,
                 showLockedBadge: !1,
-                style: m,
+                style: g,
                 ariaDescribedBy: o,
                 children: [
-                    !E && !p && (0, r.jsx)(Z, {}),
-                    (0, r.jsx)("div", { className: J.JU }),
-                    (0, r.jsx)(k.PaintPaletteIcon, { color: g, className: J.vL }),
+                    !c && !A && !m && (0, r.jsx)(Z, {}),
+                    (0, r.jsx)("div", { className: l()(J.JU, c && J.WB) }),
+                    (0, r.jsx)(k.PaintPaletteIcon, { color: T, className: J.vL }),
                 ],
             }),
-            u && (0, r.jsx)("div", { className: J.Ad, children: (0, r.jsx)(H.E, { type: "new", variant: "primary" }) }),
+            _ &&
+                !c &&
+                (0, r.jsx)("div", { className: J.Ad, children: (0, r.jsx)(H.E, { type: "new", variant: "primary" }) }),
         ],
     });
 }
@@ -230,9 +232,9 @@ function eA(e) {
         { type: u } = a.useContext(ec),
         [_] = (0, d.yK)([w.A], () => [w.A.isPreview]),
         E = (0, C.V)()?.subscriptionTrial?.skuId === ei.pe.TIER_2,
-        A = N.R.useConfig({ location: "theme_preview_trial_header" }) && E;
+        A = N.R.useConfig({ location: "theme_preview_trial_header" });
     return "EDITOR" === u && _ && A
-        ? (0, r.jsx)(G.W, {})
+        ? (0, r.jsx)(G.Q, {})
         : "EDITOR" === u && _ && E
           ? (0, r.jsx)(O.Ay, {
                 type: ei.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT,
@@ -263,51 +265,50 @@ function eA(e) {
 function ef(e) {
     let { disabled: t, size: i } = e,
         s = N.R.useConfig({ location: "theme_trial_palette" }),
-        l = (0, C.V)()?.subscriptionTrial?.skuId === ei.pe.TIER_2,
-        o = s && l,
-        { type: u, delay: _ } = a.useContext(ec),
-        { analyticsLocations: f } = (0, m.Ay)(p.A.CLIENT_THEMES_THEME_SELECTOR),
-        [S, O] = (0, d.yK)([w.A], () => [w.A.isPreview, w.A.gradientPreset?.id]),
-        [R, y] = a.useState(!1),
-        [D, b] = a.useState(-1),
-        P = (0, d.bG)([I.Ay], () => I.Ay.useReducedMotion),
-        M = "SETTINGS" === u,
-        G = (0, T.GV)(),
-        k = M && S ? G : void 0,
-        F = M ? G : void 0;
-    function B(e, t) {
+        { type: l, delay: o } = a.useContext(ec),
+        { analyticsLocations: u } = (0, m.Ay)(p.A.CLIENT_THEMES_THEME_SELECTOR),
+        [_, f] = (0, d.yK)([w.A], () => [w.A.isPreview, w.A.gradientPreset?.id]),
+        [S, C] = a.useState(!1),
+        [O, R] = a.useState(-1),
+        y = (0, d.bG)([I.Ay], () => I.Ay.useReducedMotion),
+        D = "SETTINGS" === l,
+        b = (0, T.GV)(),
+        P = D && _ ? b : void 0,
+        M = D ? b : void 0;
+    function G(e, t) {
         var n;
         if (
             ((0, U.bc)(e.id),
-            eu({ isPersisted: !S, analyticsLocations: f, themeName: c.ju[e.id] }),
-            S && "SETTINGS" === u
+            eu({ isPersisted: !_, analyticsLocations: u, themeName: c.ju[e.id] }),
+            _ && "SETTINGS" === l
                 ? ((n = e), (0, L.GQ)(n.theme), (0, g.nf)(g.HP.CLIENT_THEMES), (0, v.default)())
-                : S
+                : _
                   ? (0, L.GQ)(e.theme)
-                  : (0, h.u_)({ backgroundGradientPresetId: e.id, theme: e.theme }, _),
-            M && (0, x.cO)(),
+                  : (0, h.u_)({ backgroundGradientPresetId: e.id, theme: e.theme }, o),
+            D && (0, x.cO)(),
             null != t)
         ) {
-            if ((R && y(!1), t <= D || 0 === t)) return void b(0);
-            b((e) => e + 1);
+            if ((S && C(!1), t <= O || 0 === t)) return void R(0);
+            R((e) => e + 1);
         }
     }
     return (
         a.useEffect(() => {
-            ((D === et.Jm.length - 2 && "EDITOR" === u) || O === c.ju.EASTER_EGG) && y(!0);
-        }, [D, u, O]),
+            ((O === et.Jm.length - 2 && "EDITOR" === l) || f === c.ju.EASTER_EGG) && C(!0);
+        }, [O, l, f]),
         (0, r.jsxs)(r.Fragment, {
             children: [
-                M && (0, r.jsx)(A.A, { id: G, children: Q.intl.string(Q.t.JIZSqz) }),
+                D && (0, r.jsx)(A.A, { id: b, children: Q.intl.string(Q.t.JIZSqz) }),
                 (0, r.jsx)(ee, {
+                    hidePromotionBorder: s,
                     size: i,
                     isDisabled: t,
-                    ariaDescribedBy: F,
+                    ariaDescribedBy: M,
                     onSelect: () => {
                         ((0, g.nf)(g.HP.CUSTOM_THEME, {
-                            from: "SETTINGS" === u ? g.xv.SETTING : g.xv.CLIENT_THEMES_EDITOR,
+                            from: "SETTINGS" === l ? g.xv.SETTING : g.xv.CLIENT_THEMES_EDITOR,
                         }),
-                            "SETTINGS" === u && (0, v.default)());
+                            "SETTINGS" === l && (0, v.default)());
                     },
                 }),
                 et.Jm.filter(et.Qm).map((e, n) =>
@@ -316,20 +317,20 @@ function ef(e) {
                         {
                             size: i,
                             preset: e,
-                            isSelected: O === e.id,
-                            onSelect: () => B(e, n),
+                            isSelected: f === e.id,
+                            onSelect: () => G(e, n),
                             disabled: t,
                             tabIndex: 0 !== n || t ? void 0 : 0,
                             showBadge: !1,
                             showLockedBadge: !1,
-                            hideSelectionBorder: o,
-                            ariaDescribedBy: k,
+                            hideSelectionBorder: s,
+                            ariaDescribedBy: P,
                         },
                         e.id,
                     ),
                 ),
                 (function () {
-                    if (!R) return null;
+                    if (!S) return null;
                     let e = et.ag[c.ju.EASTER_EGG];
                     return null == e
                         ? null
@@ -339,16 +340,16 @@ function ef(e) {
                                   (0, r.jsx)(K.MX, {
                                       size: i,
                                       preset: e,
-                                      isSelected: O === c.ju.EASTER_EGG,
-                                      onSelect: () => B(e),
-                                      ariaDescribedBy: k,
+                                      isSelected: f === c.ju.EASTER_EGG,
+                                      onSelect: () => G(e),
+                                      ariaDescribedBy: P,
                                   }),
                                   (0, r.jsx)(E.a, {
                                       importData: async function () {
                                           let { default: e } = await n.e(103408).then(n.t.bind(n, 707827, 19));
                                           return e;
                                       },
-                                      shouldAnimate: !P,
+                                      shouldAnimate: !y,
                                       className: el._7,
                                   }),
                               ],
