@@ -803,12 +803,14 @@ function ex(e) {
                     contextMetadata: y,
                     order: o,
                     initialPaymentSourceId: A,
-                    initialCurrency: (0, eh.el)({
-                        activeSubscription: i.activeSubscription,
-                        skuIds: i.skuIds,
-                        paymentSourceId: A,
-                        isGift: i.isGift,
-                    }),
+                    initialCurrency: _
+                        ? void 0
+                        : (0, eh.el)({
+                              activeSubscription: i.activeSubscription,
+                              skuIds: i.skuIds,
+                              paymentSourceId: A,
+                              isGift: i.isGift,
+                          }),
                 })
             );
         });
