@@ -46,6 +46,7 @@ async function O(e) {
         let t = e.adCreativeId;
         (0, l.av)({
             questId: t,
+            quest: e.quest,
             event: C.HAw.QUEST_CONTENT_CLICKED,
             properties: {
                 ..._,

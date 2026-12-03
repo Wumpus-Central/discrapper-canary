@@ -45,28 +45,29 @@ function O(e, t) {
 function R(e) {
     let {
             questId: t,
-            event: n,
-            properties: i,
-            trackGuildAndChannelMetadata: a,
-            shouldExtendSession: s = !1,
-            sourceQuestContent: l,
+            quest: n,
+            event: i,
+            properties: a,
+            trackGuildAndChannelMetadata: s,
+            shouldExtendSession: l = !1,
+            sourceQuestContent: o,
         } = e,
-        o = A.A.quests.get(t);
-    null != o &&
+        d = A.A.quests.get(t) ?? n;
+    null != d &&
         O(
-            n,
+            i,
             {
                 ...{
-                    quest_id: o.id,
-                    quest_type: (0, I.pv)(o.config),
-                    application_ids: (0, h._3)(o) ?? [],
-                    quest_status: (0, p.NI)(o),
-                    ...C(o.id, l, r.p.QUEST, s),
+                    quest_id: d.id,
+                    quest_type: (0, I.pv)(d.config),
+                    application_ids: (0, h._3)(d) ?? [],
+                    quest_status: (0, p.NI)(d),
+                    ...C(d.id, o, r.p.QUEST, l),
                 },
-                ...i,
+                ...a,
             },
-            a,
-            o.preview,
+            s,
+            d.preview,
         );
 }
 function L(e) {

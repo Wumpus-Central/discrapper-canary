@@ -2296,11 +2296,12 @@ function sJ(e) {
             if (
                 ((0, eR.r)({
                     type: eH.F.CLICK_INTERNAL,
-                    adCreativeType: m.p.QUEST_HOME_HERO,
-                    adCreativeId: t.id,
+                    adCreativeType: m.p.QUEST,
+                    adCreativeId: s.rewardQuest.id,
+                    quest: s.rewardQuest,
                     questContentCTA: e ? et.Cy.SHOW_REWARD : n ? et.Cy.QUEST_ACCESS_SUSPENDED : et.Cy.CLAIM_REWARD,
-                    surfaceId: ee.uF.QUEST_HOME_HERO_SHELF,
-                    sourceQuestContent: ee.uF.QUEST_HOME_HERO_SHELF,
+                    surfaceId: ee.uF.QUEST_HOME_HERO_SHELF_QUEST_SERIES,
+                    sourceQuestContent: ee.uF.QUEST_HOME_DESKTOP,
                     questContentPosition: 0,
                     impressionId: l(),
                 }),
