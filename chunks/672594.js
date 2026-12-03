@@ -15,13 +15,14 @@ let m = s.memo(function (e) {
             onKeyDown: m,
             onFocus: f,
             autoFocus: E,
-            defaultSearchPlaceholder: h,
-            ref: g,
+            defaultSearchPlaceholder: g,
+            activeDescendant: h,
+            ref: I,
         } = e,
-        I = s.useRef(null),
-        p = (0, c.RQ)((e) => e.searchQuery),
-        [A, _, y] = o.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], l.x),
-        x = s.useCallback(
+        p = s.useRef(null),
+        A = (0, c.RQ)((e) => e.searchQuery),
+        [x, _, y] = o.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], l.x),
+        j = s.useCallback(
             (e) => {
                 (o.Om.setActiveCategoryIndex("" === e ? 0 : -1),
                     o.Om.setInspectedExpressionPosition(0, 0),
@@ -32,15 +33,15 @@ let m = s.memo(function (e) {
             [t],
         ),
         N = s.useCallback(() => {
-            x("");
-        }, [x]);
+            j("");
+        }, [j]);
     return (
-        s.useImperativeHandle(g, () => ({ focus: () => I.current?.focus() })),
+        s.useImperativeHandle(I, () => ({ focus: () => p.current?.focus() })),
         (0, i.jsx)(a.I, {
             autoFocus: E,
-            query: p,
-            ref: I,
-            placeholder: _ ?? h,
+            query: A,
+            ref: p,
+            placeholder: _ ?? g,
             onClear: N,
             onKeyDown: function (e) {
                 switch (e.key) {
@@ -53,15 +54,19 @@ let m = s.memo(function (e) {
                 m(e);
             },
             onFocus: f,
-            onChange: x,
+            onChange: j,
             inputProps: {
                 role: "combobox",
                 "aria-label": d.intl.string(d.t.tCauZX),
-                "aria-haspopup": "grid",
+                "aria-haspopup": null != h ? "listbox" : "grid",
                 "aria-autocomplete": "list",
-                "aria-controls": n,
+                "aria-controls": null != h ? (h.controlsId ?? void 0) : n,
                 "aria-expanded": !0,
-                ...(y ? { "aria-activedescendant": (0, r.Aq)(n, A.columnIndex, A.rowIndex) } : void 0),
+                ...(null != h
+                    ? { "aria-activedescendant": h.id ?? void 0 }
+                    : y
+                      ? { "aria-activedescendant": (0, r.Aq)(n, x.columnIndex, x.rowIndex) }
+                      : void 0),
             },
         })
     );

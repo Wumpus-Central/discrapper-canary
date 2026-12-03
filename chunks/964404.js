@@ -77,6 +77,10 @@ class h extends a.Ay.DeviceSettingsStore {
     get expressionPickerHeight() {
         return A.expressionPickerHeight;
     }
+    get expressionSearchCollapsedSections() {
+        let e = A.expressionSearchCollapsedSections;
+        return Array.isArray(e) ? e : f;
+    }
     get gifPickerCollapsedSections() {
         let e = A.gifPickerCollapsedSections;
         return Array.isArray(e) ? e : f;

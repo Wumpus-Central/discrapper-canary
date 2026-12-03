@@ -3,8 +3,6 @@ e.exports = {
     HE: "frontPageWithCategories_pqm5Ls",
     p_: "list_pqm5Ls",
     wx: "header_pqm5Ls",
-    kk: "tileSkeleton_pqm5Ls",
-    kH: "previewItem_pqm5Ls",
     Yq: "categoryContent_pqm5Ls",
     bV: "categoryHeading_pqm5Ls",
     Ec: "categoryBar_pqm5Ls",

@@ -12,6 +12,8 @@ e.exports = {
     sd: "stickerGrid_QkVRhi",
     fo: "stickerItem_QkVRhi",
     VB: "itemInspected_QkVRhi",
+    p8: "gifGrid_QkVRhi",
+    $7: "gifTile_QkVRhi",
     R_: "nitroBleed_QkVRhi",
     Dq: "nitroSubsectionContent_QkVRhi",
     a3: "nitroHeader_QkVRhi",

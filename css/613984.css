@@ -314,6 +314,19 @@
     margin-inline-start: 0
 }
 
+.tileSkeleton_6FoSux {
+    background-color: var(--background-mod-subtle);
+    border-radius: var(--radius-sm)
+}
+
+.previewItem_6FoSux {
+    display: block;
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    width: 100%
+}
+
 .tile_YImZbI {
     position: relative
 }
@@ -739,6 +752,15 @@
     background-color: var(--background-mod-subtle)
 }
 
+.gifGrid_QkVRhi {
+    margin-inline-end: var(--space-8);
+    position: relative
+}
+
+.gifTile_QkVRhi {
+    position: absolute
+}
+
 .nitroBleed_QkVRhi {
     margin-inline: calc(var(--space-16)*-1) calc(var(--space-8)*-1)
 }
@@ -877,4 +899,4 @@
     top: 0
 }
 
-/*# sourceMappingURL=794196.c8bd1aff5fdc23a6.css.map*/
+/*# sourceMappingURL=613984.15b7812d93775b4d.css.map*/

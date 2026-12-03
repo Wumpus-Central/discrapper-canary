@@ -41,19 +41,6 @@
     --custom-expression-picker-section-icon-color: var(--icon-default)
 }
 
-.tileSkeleton_pqm5Ls {
-    background-color: var(--background-mod-subtle);
-    border-radius: var(--radius-sm)
-}
-
-.previewItem_pqm5Ls {
-    display: block;
-    height: 100%;
-    -o-object-fit: cover;
-    object-fit: cover;
-    width: 100%
-}
-
 .categoryContent_pqm5Ls {
     display: flex;
     flex: 1 1 auto;
@@ -187,6 +174,8 @@
     background-color: var(--custom-expression-picker-list-background);
     border-start-end-radius: var(--radius-md);
     border-start-start-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
     min-height: 0;
     overflow: hidden;
     position: relative
@@ -774,4 +763,4 @@
     border-color: Highlight
 }
 
-/*# sourceMappingURL=60860.bf1fa5687f6855c4.css.map*/
+/*# sourceMappingURL=60860.8d734f3935dba7a5.css.map*/
