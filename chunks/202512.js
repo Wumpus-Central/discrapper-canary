@@ -97,8 +97,18 @@ n.d(
                                         gameId: "string" == typeof i ? i : null,
                                     };
                                 }
-                                case "game_card":
-                                    return { type: "game_card", card: E(e.card), reason: e.reason };
+                                case "game_card": {
+                                    let t = e.attribution;
+                                    return {
+                                        type: "game_card",
+                                        card: E(e.card),
+                                        reason: e.reason,
+                                        attribution:
+                                            d(t) && "similar" === t.kind && "string" == typeof t.game_id
+                                                ? { kind: "similar", gameId: t.game_id }
+                                                : void 0,
+                                    };
+                                }
                                 case "carousel": {
                                     let { header: t, items: n, ...i } = e;
                                     return {
