@@ -467,6 +467,7 @@
 
 .badge_VJxm5P {
     align-self: stretch;
+    color: var(--custom-expression-picker-badge-text);
     flex-direction: row;
     gap: 2px;
     isolation: isolate;
@@ -498,7 +499,7 @@
 }
 
 .badge_VJxm5P:before {
-    opacity: .8
+    opacity: var(--custom-expression-picker-badge-tint-opacity)
 }
 
 .badge_VJxm5P:after {
@@ -522,7 +523,7 @@
 }
 
 .badgeIcon_VJxm5P {
-    color: var(--icon-overlay-light);
+    color: var(--custom-expression-picker-badge-icon);
     height: 14px;
     width: 14px
 }
@@ -899,4 +900,4 @@
     top: 0
 }
 
-/*# sourceMappingURL=613984.15b7812d93775b4d.css.map*/
+/*# sourceMappingURL=613984.a14acd6e9dc05053.css.map*/

@@ -7,11 +7,17 @@
     --custom-expression-picker-list-background: var(--background-surface-higher);
     --custom-expression-picker-inspector-height: calc(var(--space-48) + var(--space-8));
     --custom-expression-picker-nitro-glow: linear-gradient(90deg, var(--expressive-gradient-nitro-pink-start) 0%, var(--expressive-gradient-nitro-pink-end) 100%);
-    --custom-expression-picker-nitro-glow-opacity: 0.8
+    --custom-expression-picker-nitro-glow-opacity: 0.8;
+    --custom-expression-picker-badge-tint-opacity: 0.8;
+    --custom-expression-picker-badge-text: var(--text-overlay-light);
+    --custom-expression-picker-badge-icon: var(--icon-overlay-light)
 }
 
 .theme-light .chrome_6w6tje {
-    --custom-expression-picker-nitro-glow-opacity: 0.4
+    --custom-expression-picker-nitro-glow-opacity: 0.4;
+    --custom-expression-picker-badge-tint-opacity: 0.3;
+    --custom-expression-picker-badge-text: var(--text-strong);
+    --custom-expression-picker-badge-icon: var(--icon-strong)
 }
 
 .wrapper_vhuLMo {
@@ -536,4 +542,4 @@
     border: 1px solid var(--control-secondary-border-hover)
 }
 
-/*# sourceMappingURL=577008.2738b3e53024db53.css.map*/
+/*# sourceMappingURL=577008.66f1e85f37234905.css.map*/

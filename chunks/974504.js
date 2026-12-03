@@ -33,7 +33,7 @@ function A(e) {
                 : (0, i.jsx)(d.SparklesIcon, { size: "custom", color: "currentColor", className: g.rF }),
             (0, i.jsx)(a.E, {
                 variant: "body-sm/semibold",
-                color: "text-overlay-light",
+                color: "none",
                 children: n ? E.intl.string(E.t.TR2B4T) : E.intl.string(E.t["1aZ4V6"]),
             }),
         ],
