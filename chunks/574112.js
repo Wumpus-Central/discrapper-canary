@@ -216,6 +216,7 @@ function U(e, t) {
                       type: s.F.CLICK_EXTERNAL_ADVERTISER_CTA,
                       adCreativeType: u.p.QUEST,
                       adCreativeId: e.id,
+                      quest: e,
                       questContentCTA: t.ctaContent,
                       surfaceId: t.content,
                       sourceQuestContent: t.sourceQuestContent,
