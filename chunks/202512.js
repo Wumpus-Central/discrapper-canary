@@ -89,8 +89,13 @@ n.d(
                                 case "server_row":
                                     return _(e);
                                 case "post": {
-                                    let { image_url: t, action_label: n, ...i } = e;
-                                    return { ...i, imageUrl: t, actionLabel: n };
+                                    let { image_url: t, action_label: n, game_id: i, ...r } = e;
+                                    return {
+                                        ...r,
+                                        imageUrl: t,
+                                        actionLabel: n,
+                                        gameId: "string" == typeof i ? i : null,
+                                    };
                                 }
                                 case "game_card":
                                     return { type: "game_card", card: E(e.card), reason: e.reason };
