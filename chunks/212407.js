@@ -80,7 +80,7 @@ r.d(
             return (r ? t : null) ?? e?.assetUrl ?? n?.featuredBlockUrl;
         },
         w$: function (n) {
-            return { bannerURL: n.bannerURL, bannerAnimatedURL: n.bannerAnimatedURL };
+            return { bannerURL: n.bannerURL };
         },
     },
 );
