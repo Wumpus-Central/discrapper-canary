@@ -116,6 +116,11 @@ let r = {
         inlineRequire: () => n(486917).A,
         loadRightBeforeConnectionOpen: !0,
     },
+    NPSTriggerManager: {
+        actions: ["POST_CONNECTION_OPEN", "LOGOUT"],
+        inlineRequire: () => n(20337).A,
+        neverLoadBeforeConnectionOpen: !0,
+    },
     TopEmojisDataManager: { actions: ["EMOJI_INTERACTION_INITIATED"], inlineRequire: () => n(347209).A },
     FrameLaunchReportManager: {
         actions: [
