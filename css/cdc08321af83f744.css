@@ -180,7 +180,8 @@
 
 @media (max-width:960px) {
     .tray_Tek8Yo {
-        overflow-x: auto
+        overflow-x: auto;
+        overflow-y: hidden
     }
 }
 
@@ -192,4 +193,4 @@
     min-width: 320px
 }
 
-/*# sourceMappingURL=8056c2ab6272befe.css.map*/
+/*# sourceMappingURL=cdc08321af83f744.css.map*/
