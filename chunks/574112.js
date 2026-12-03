@@ -82,8 +82,9 @@ function L(e) {
 }
 function R(e) {
     let t = (0, O.vv)(e),
-        n = (0, O.vl)(e);
-    return t || n;
+        n = (0, O.vl)(e),
+        r = (0, O.Hi)(e);
+    return t || n || r;
 }
 function P(e) {
     return "xbox" === e.connected_account_type ? h.fg2.XBOX : h.fg2.PLAYSTATION;

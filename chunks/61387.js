@@ -669,7 +669,7 @@ function eY(e, t) {
                     .with({ taskType: f.n.PLAY_ON_PLAYSTATION }, () => ei.fO.CONSOLE)
                     .with({ taskType: f.n.ACHIEVEMENT_IN_GAME }, () => ei.fO.DESKTOP)
                     .with({ taskType: f.n.ACHIEVEMENT_IN_ACTIVITY }, () => ei.fO.DESKTOP)
-                    .with({ taskType: f.n.ACHIEVEMENT_IN_PLATFORM }, () => null)
+                    .with({ taskType: f.n.ACHIEVEMENT_IN_PLATFORM }, () => ei.fO.DESKTOP)
                     .exhaustive(),
             [t],
         ),

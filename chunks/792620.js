@@ -19,48 +19,51 @@ function c(e) {
     return null != t.config.taskConfigV2.tasks[r.n.PLAY_ON_DESKTOP];
 }
 function u(e) {
-    return null != e.config.taskConfigV2.tasks[r.n.PLAY_ACTIVITY];
+    return null != e.config.taskConfigV2.tasks[r.n.ACHIEVEMENT_IN_PLATFORM];
 }
 function _(e) {
-    return null != e && c({ quest: e });
+    return null != e.config.taskConfigV2.tasks[r.n.PLAY_ACTIVITY];
 }
 function E(e) {
-    return (t) => e.some((e) => null != t.config.taskConfigV2.tasks[e]);
+    return null != e && c({ quest: e });
 }
 function A(e) {
+    return (t) => e.some((e) => null != t.config.taskConfigV2.tasks[e]);
+}
+function f(e) {
     return Array.from(r.o.IN_GAME).some((t) => null != e.config.taskConfigV2.tasks[t]);
 }
-let f = E([r.n.PLAY_ON_XBOX, r.n.PLAY_ON_PLAYSTATION]),
-    h = E([r.n.WATCH_VIDEO]),
-    I = E([r.n.WATCH_VIDEO_ON_MOBILE]),
-    p = E([r.n.WATCH_VIDEO, r.n.WATCH_VIDEO_ON_MOBILE]),
-    m = E([
+let h = A([r.n.PLAY_ON_XBOX, r.n.PLAY_ON_PLAYSTATION]),
+    I = A([r.n.WATCH_VIDEO]),
+    p = A([r.n.WATCH_VIDEO_ON_MOBILE]),
+    m = A([r.n.WATCH_VIDEO, r.n.WATCH_VIDEO_ON_MOBILE]),
+    g = A([
         r.n.PLAY_ON_DESKTOP,
         r.n.STREAM_ON_DESKTOP,
         r.n.PLAY_ON_PLAYSTATION,
         r.n.PLAY_ON_XBOX,
         r.n.ACHIEVEMENT_IN_GAME,
     ]),
-    g = E([r.n.ACHIEVEMENT_IN_ACTIVITY, r.n.PLAY_ACTIVITY]);
-function T(e) {
-    return f(e);
+    T = A([r.n.ACHIEVEMENT_IN_ACTIVITY, r.n.PLAY_ACTIVITY]);
+function S(e) {
+    return h(e);
 }
-function S(e, t) {
+function N(e, t) {
     let n = e?.progress[t]?.heartbeat?.expiresAt;
     if (null == n) return !1;
     let i = new Date(n).valueOf();
     return !isNaN(i) && i > Date.now();
 }
-function N(e) {
-    return null != e.userStatus && (S(e.userStatus, r.n.PLAY_ON_XBOX) || S(e.userStatus, r.n.PLAY_ON_PLAYSTATION));
-}
 function C(e) {
+    return null != e.userStatus && (N(e.userStatus, r.n.PLAY_ON_XBOX) || N(e.userStatus, r.n.PLAY_ON_PLAYSTATION));
+}
+function O(e) {
     return e?.type === r.n.PLAY_ON_DESKTOP;
 }
-function O(e, t) {
+function R(e, t) {
     return e > 0 ? (0, i.floor)(Math.min(t / e, 1), 4) : 0;
 }
-function R(e) {
+function L(e) {
     let { quest: t, taskType: n, includeTaskTypes: s = r.o.ALL } = e,
         d = t.config.taskConfigV2,
         c = n ?? Object.values(d.tasks).filter((e) => s.has(e.type))[0]?.type,
@@ -82,7 +85,7 @@ function R(e) {
                 (function (e, t) {
                     let n = e.userStatus?.progress?.[t.type],
                         r = n?.value ?? e.userStatus?.streamProgressSeconds ?? 0;
-                    if (p(e)) {
+                    if (m(e)) {
                         let n = l.A.getOptimisticProgress(e.id, t.type);
                         return null == n || n < r ? r : n;
                     }
@@ -90,7 +93,7 @@ function R(e) {
                         r +
                         (function (e, t) {
                             let n = e.userStatus?.progress?.[t.type]?.heartbeat?.lastBeatAt;
-                            if (null == n || !(N(e) || l.A.isProgressingOnDesktop(e.id))) return 0;
+                            if (null == n || !(C(e) || l.A.isProgressingOnDesktop(e.id))) return 0;
                             let r = Date.now() - new Date(n).valueOf();
                             return (0, i.floor)(r / a.A.Millis.SECOND, 2);
                         })(e, t)
@@ -99,42 +102,43 @@ function R(e) {
             );
             return Math.max((0, i.floor)(r, 2), 0);
         })(t, u),
-        A = Object.values(d.tasks).find(C),
+        A = Object.values(d.tasks).find(O),
         f = A?.applications?.map((e) => e.id);
     return {
         progressSeconds: E,
         targetSeconds: _,
         targetMinutes: Math.ceil(_ / a.A.Seconds.MINUTE),
-        percentComplete: O(_, E),
+        percentComplete: R(_, E),
         taskType: c,
         applications: f,
     };
 }
-function L(e) {
+function y(e) {
     let t = e.taskConfigV2.tasks[r.n.WATCH_VIDEO],
         n = e.taskConfigV2.tasks[r.n.WATCH_VIDEO_ON_MOBILE];
     return null != t && null != n ? t : (n ?? t ?? null);
 }
-function y(e) {
+function D(e) {
     return { minutes: Math.max(0, Math.floor(e / 60)), seconds: Math.max(0, Math.floor(e % 60)) };
 }
-function D(e, t) {
+function b(e, t) {
     return `${String(e).padStart(2, "0")}:${String(t).padStart(2, "0")}`;
 }
 n.d(
     t,
     {},
     {
-        Cr: A,
+        Cr: f,
         F9: function (e) {
             let t = d(e, [r.n.PLAY_ON_XBOX, r.n.PLAY_ON_PLAYSTATION]);
             return t?.[0];
         },
-        GL: m,
+        GL: g,
+        Hi: u,
         I6: function (e) {
             return null != e.config.taskConfigV2.tasks[r.n.ACHIEVEMENT_IN_GAME];
         },
-        IO: h,
+        IO: I,
         JC: function (e) {
             let t,
                 n,
@@ -145,7 +149,7 @@ n.d(
                     n ?? i ?? null);
             if (null == a) return null;
             let s = e.userStatus?.progress?.[a.type]?.value ?? 0,
-                l = O(a.target, s);
+                l = R(a.target, s);
             return {
                 title: a.messages.taskTitle,
                 description: a.messages.taskDescription,
@@ -155,9 +159,9 @@ n.d(
             };
         },
         K$: function (e) {
-            return I(e) && !h(e);
+            return p(e) && !I(e);
         },
-        Ki: g,
+        Ki: T,
         Ov: function (e) {
             return null != e.config.taskConfigV2.tasks[r.n.ACHIEVEMENT_IN_ACTIVITY];
         },
@@ -171,20 +175,20 @@ n.d(
                 progressSeconds: t,
                 targetSeconds: n,
                 targetMinutes: Math.ceil(n / a.A.Seconds.MINUTE),
-                percentComplete: O(n, t),
+                percentComplete: R(n, t),
                 taskType: r.n.WATCH_VIDEO_ON_MOBILE,
             };
         },
-        Xi: L,
-        YL: N,
+        Xi: y,
+        YL: C,
         Yh: function (e, t) {
             var n, i;
             let a =
                 ((n = e),
                 (i = t),
-                null != n.config.taskConfigV2.tasks[r.n.ACHIEVEMENT_IN_PLATFORM]
-                    ? R({ quest: n, taskType: r.n.ACHIEVEMENT_IN_PLATFORM })
-                    : A(n)
+                u(n)
+                    ? L({ quest: n, taskType: r.n.ACHIEVEMENT_IN_PLATFORM })
+                    : f(n)
                       ? {
                             progressSeconds: 0,
                             targetSeconds: 1,
@@ -192,7 +196,7 @@ n.d(
                             percentComplete: 0,
                             taskType: r.n.STREAM_ON_DESKTOP,
                         }
-                      : f(n)
+                      : h(n)
                         ? (function (e) {
                               let { quest: t, includeTaskTypes: n = r.o.ALL } = e;
                               for (let e of Object.values(t.userStatus?.progress ?? {})
@@ -215,20 +219,20 @@ n.d(
                                   var i;
                                   let a = ((i = e.eventName), r.o.ALL.has(i) ? i : null);
                                   if (null == a || !n?.has(a)) continue;
-                                  let s = R({ quest: t, taskType: a, includeTaskTypes: n });
+                                  let s = L({ quest: t, taskType: a, includeTaskTypes: n });
                                   if (null != s) return s;
                               }
-                              return R({ quest: t, includeTaskTypes: n });
-                          })({ quest: n, includeTaskTypes: i ?? (N(n) ? r.o.CONSOLE : r.o.ALL) })
-                        : p(n)
-                          ? R({ quest: n, taskType: L(n.config)?.type })
-                          : _(n)
-                            ? R({ quest: n, taskType: r.n.PLAY_ON_DESKTOP })
-                            : u(n)
-                              ? R({ quest: n, taskType: r.n.PLAY_ACTIVITY })
-                              : R({ quest: n, taskType: r.n.STREAM_ON_DESKTOP }));
+                              return L({ quest: t, includeTaskTypes: n });
+                          })({ quest: n, includeTaskTypes: i ?? (C(n) ? r.o.CONSOLE : r.o.ALL) })
+                        : m(n)
+                          ? L({ quest: n, taskType: y(n.config)?.type })
+                          : E(n)
+                            ? L({ quest: n, taskType: r.n.PLAY_ON_DESKTOP })
+                            : _(n)
+                              ? L({ quest: n, taskType: r.n.PLAY_ACTIVITY })
+                              : L({ quest: n, taskType: r.n.STREAM_ON_DESKTOP }));
             if (null != a) return a;
-            let l = R({ quest: e });
+            let l = L({ quest: e });
             return null != l
                 ? l
                 : {
@@ -252,28 +256,28 @@ n.d(
             let { quest: t } = e;
             return null != t.config.taskConfigV2.tasks[r.n.STREAM_ON_DESKTOP];
         },
-        g5: T,
+        g5: S,
         hL: function (e) {
             return new Set(Object.keys(e.config.taskConfigV2.tasks));
         },
         lG: function (e) {
-            return y(e.targetSeconds - e.progressSeconds);
+            return D(e.targetSeconds - e.progressSeconds);
         },
         no: function (e) {
-            return !T(e) && c({ quest: e });
+            return !S(e) && c({ quest: e });
         },
         pU: function (e) {
             return d(e, [r.n.PLAY_ON_DESKTOP]);
         },
         t: c,
-        uD: f,
+        uD: h,
         vS: function (e) {
             let t = d(e, [r.n.PLAY_ACTIVITY]);
             return t?.[0];
         },
-        vl: u,
-        vv: p,
-        xZ: _,
+        vl: _,
+        vv: m,
+        xZ: E,
         xc: function (e) {
             let t = d(e, [r.n.ACHIEVEMENT_IN_GAME]);
             return t?.[0];
@@ -281,8 +285,8 @@ n.d(
         xm: function (e) {
             var t = e.targetSeconds - e.progressSeconds;
             !1;
-            let n = y(t);
-            return D(n.minutes, n.seconds);
+            let n = D(t);
+            return b(n.minutes, n.seconds);
         },
     },
 );
