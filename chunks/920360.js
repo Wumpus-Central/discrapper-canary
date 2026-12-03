@@ -1194,10 +1194,16 @@ function td(e) {
                       return (t) => (0, i.jsx)(e, { ...t, onConfirm: d });
                   });
         }, [d, r]),
-        m = new Intl.NumberFormat(D.intl.currentLocale).format(a),
-        h = (0, P.Y0)(t.id),
-        { canAccessBulkActions: g } = (0, P.lN)(t.id),
-        f = s.useMemo(() => 1 + +!!h + +!!g, [h, g]);
+        m = s.useCallback(
+            (e) => {
+                (e.stopPropagation(), u());
+            },
+            [u],
+        ),
+        h = new Intl.NumberFormat(D.intl.currentLocale).format(a),
+        g = (0, P.Y0)(t.id),
+        { canAccessBulkActions: f } = (0, P.lN)(t.id),
+        x = s.useMemo(() => 1 + +!!g + +!!f, [g, f]);
     return 0 === a
         ? null
         : (0, i.jsxs)("tr", {
@@ -1209,16 +1215,16 @@ function td(e) {
                       children: (0, i.jsx)(M.E, {
                           variant: "body-sm/normal",
                           color: "text-overlay-light",
-                          children: D.intl.format(D.t["/i5uJ1"], { count: m, date: C }),
+                          children: D.intl.format(D.t["/i5uJ1"], { count: h, date: C }),
                       }),
                   }),
-                  (0, i.jsx)("td", { colSpan: f }),
+                  (0, i.jsx)("td", { colSpan: x }),
                   (0, i.jsx)("td", {
                       colSpan: 2,
                       children: (0, i.jsx)("div", {
                           className: eV.$E,
                           children: (0, i.jsx)(S.D, {
-                              onClick: u,
+                              onClick: m,
                               className: tr.Fu,
                               children: (0, i.jsxs)(M.E, {
                                   variant: "body-sm/normal",
