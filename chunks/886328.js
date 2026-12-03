@@ -1796,7 +1796,7 @@ function sR(e) {
         [f, v] = i.useState(!1),
         { scrollerRef: j, updateFadeEdges: _, maskImage: S } = tF(s.quests.length);
     return (0, r.jsxs)("div", {
-        className: sT.Nr,
+        className: o()(sT.Nr, { [sT.$_]: 2 === s.quests.length }),
         ...g,
         children: [
             (0, r.jsxs)("div", {
@@ -2383,7 +2383,11 @@ function s0(e) {
         T = s.rewardQuest.config,
         A = T.cosponsorMetadata?.name ?? T.messages.gamePublisher;
     return n
-        ? (0, r.jsx)(t9, { numShelfCards: s.quests.length + 1, hasWideLeadingTile: !0, leadingTileClassName: sK.Ye })
+        ? (0, r.jsx)(t9, {
+              numShelfCards: s.quests.length + 1,
+              hasWideLeadingTile: !0,
+              leadingTileClassName: o()(sK.Ye, { [sK.Fr]: 2 === s.quests.length }),
+          })
         : (0, r.jsxs)("div", {
               className: o()(sK.kL, { [sK.iY]: (0, st.q)(a), [sK.gi]: c }),
               children: [
