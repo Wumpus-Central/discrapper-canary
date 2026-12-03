@@ -284,6 +284,7 @@
     box-sizing: border-box;
     gap: var(--space-8);
     max-height: min(calc(var(--space-192)*2), calc(100vh - var(--space-96)));
+    overflow: hidden;
     padding: var(--space-16) var(--space-16) 0;
     width: 356px
 }
@@ -296,20 +297,24 @@
 
 .list_XEgn-F {
     gap: var(--space-4);
-    margin-block-end: var(--space-8);
-    margin-inline: calc(var(--space-8)*-1) calc(var(--space-16)*-1)
+    margin-inline: calc(var(--space-8)*-1) calc(var(--space-16)*-1);
+    padding-block-end: var(--space-8)
 }
 
 .list_XEgn-F>* {
     flex-shrink: 0
 }
 
+.list_XEgn-F::-webkit-scrollbar-track {
+    margin-block-end: var(--space-12)
+}
+
 .header_XEgn-F {
-    padding: var(--space-8) var(--space-8) var(--space-4)
+    padding: var(--space-4) var(--space-8) 0
 }
 
 .group_XEgn-F:not(:first-child)>.header_XEgn-F {
-    padding-top: var(--space-16)
+    padding-top: var(--space-8)
 }
 
 .group_XEgn-F {
@@ -353,4 +358,4 @@
     -webkit-app-region: no-drag
 }
 
-/*# sourceMappingURL=4f6305cd5a8dc7f7.css.map*/
+/*# sourceMappingURL=4d4e612b43677065.css.map*/

@@ -5,11 +5,11 @@ var s = i(477900),
     E = i(834730),
     a = i(792996),
     m = i(310421);
-let d = { BLOCK: m.om, INLINE: m.mG };
-class u extends n.PureComponent {
-    static Types = d;
+let u = { BLOCK: m.om, INLINE: m.mG };
+class d extends n.PureComponent {
+    static Types = u;
     render() {
-        let { children: e, className: t, textClassName: i, type: n = d.BLOCK, style: l } = this.props;
+        let { children: e, className: t, textClassName: i, type: n = u.BLOCK, style: l } = this.props;
         return (0, s.jsxs)("div", {
             className: r()(t, n),
             style: l,
@@ -21,9 +21,14 @@ class u extends n.PureComponent {
                     className: m.AD,
                     children: [a.intl.string(a.t["8tvIiN"]), ":"],
                 }),
-                (0, s.jsx)(E.E, { className: r()(m.uN, i), variant: "body-sm/normal", children: e }),
+                (0, s.jsx)(E.E, {
+                    className: r()(m.uN, i),
+                    variant: "body-sm/normal",
+                    color: "text-subtle",
+                    children: e,
+                }),
             ],
         });
     }
 }
-i.d(t, {}, { A: u });
+i.d(t, {}, { A: d });
