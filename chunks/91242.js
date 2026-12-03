@@ -34,6 +34,10 @@ function T(e, t) {
 }
 class S extends i.Ay.Store {
     static displayName = "FramesStore";
+    isPageLoaded(e, t) {
+        let n = _.get(e);
+        return (0, d.x1)(n) && n.data.iframeId === t && n.data.pageLoaded;
+    }
     getFrame(e) {
         if (null != e) return _.get(e);
     }
@@ -132,6 +136,7 @@ let N = new S(r.h, {
                 userMuted: !1,
                 ...E,
                 iframeId: null,
+                pageLoaded: !1,
                 hostWindowKey: s ?? null,
                 launch: i,
                 invite: r,
@@ -217,12 +222,20 @@ let N = new S(r.h, {
         let { iframeId: t } = e;
         return T(t, (e) => ({ ...e, ...E }));
     },
+    FRAME_PAGE_LOADED: function (e) {
+        let { frameId: t, iframeId: n } = e;
+        return p(
+            t,
+            (e) => e.iframeId === n && !e.pageLoaded,
+            (e) => ({ ...e, pageLoaded: !0 }),
+        );
+    },
     FRAME_IFRAME_MOUNT: function (e) {
         let { frameId: t, iframeId: n } = e;
         return p(
             t,
             (e) => e.iframeId !== n,
-            (e) => ({ ...e, iframeId: n, pictureInPictureInteractive: !1, ...E }),
+            (e) => ({ ...e, iframeId: n, pageLoaded: !1, pictureInPictureInteractive: !1, ...E }),
         );
     },
     FRAME_IFRAME_UNMOUNT: function (e) {
