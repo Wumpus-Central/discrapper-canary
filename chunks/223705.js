@@ -7,7 +7,6 @@ e.exports = {
     jP: "drawerSizingWrapper_dyDYQj",
     FG: "contentWrapper_dyDYQj",
     D0: "positionContainerOnlyEmoji_dyDYQj",
-    $D: "contentWrapperEmojiPacks_dyDYQj",
     iT: "resizeHandleTarget_dyDYQj",
     Di: "resizeHandle_dyDYQj",
     C$: "nav_dyDYQj",

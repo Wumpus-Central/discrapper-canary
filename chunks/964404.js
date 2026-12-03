@@ -12,8 +12,9 @@ var c = n(698279),
 n(276831);
 let _ = (window.innerWidth - 240) / 2,
     E = null,
-    A = {};
-class f extends a.Ay.DeviceSettingsStore {
+    A = {},
+    f = [];
+class h extends a.Ay.DeviceSettingsStore {
     static displayName = "UnsyncedUserSettingsStore";
     static persistKey = "UnsyncedUserSettingsStore";
     static migrations = [
@@ -75,6 +76,10 @@ class f extends a.Ay.DeviceSettingsStore {
     }
     get expressionPickerHeight() {
         return A.expressionPickerHeight;
+    }
+    get gifPickerCollapsedSections() {
+        let e = A.gifPickerCollapsedSections;
+        return Array.isArray(e) ? e : f;
     }
     get emojiPickerSortOrder() {
         let e = A.emojiPickerSortOrder;
@@ -159,7 +164,7 @@ class f extends a.Ay.DeviceSettingsStore {
         return A.videoBackground ?? null;
     }
 }
-let h = new f(l.h, {
+let I = new h(l.h, {
     UNSYNCED_USER_SETTINGS_UPDATE: function (e) {
         A = { ...A, ...e.settings };
     },
@@ -171,4 +176,4 @@ let h = new f(l.h, {
     },
     REGISTER_SUCCESS: function () {},
 });
-n.d(t, {}, { Ay: h });
+n.d(t, {}, { Ay: I });

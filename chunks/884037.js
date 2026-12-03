@@ -1,4 +1,4 @@
-s.d(t, { uG: () => H, Ay: () => U, d5: () => Q });
+s.d(t, { uG: () => W, Ay: () => K, $A: () => L, d5: () => U });
 var r = s(477900),
     n = s(582128),
     l = s(503698),
@@ -66,7 +66,19 @@ function O(e, t) {
 function b(e) {
     return e === u.TL.VIDEO;
 }
-function L(e) {
+function L(e, t) {
+    let s = e.split("/").pop(),
+        r = s?.split(".")[0];
+    return null == r ||
+        "" === r ||
+        r.length < 4 ||
+        (r.length >= 8 && /^[0-9a-f]+$/i.test(r)) ||
+        (r.length > 12 && !/[-_ ]/.test(r) && /\d/.test(r)) ||
+        /^(giphy|tenor|\d+[wh]?|xs|sm|md|lg|xl)$/i.test(r)
+        ? D.intl.formatToPlainString(D.t["5iIGZI"], { index: t + 1 })
+        : r;
+}
+function H(e) {
     let t = w.A.toURLSafe(e, document.baseURI),
         s = null != t && (S.BX(t) || S.i(t)) && t.pathname.toLowerCase().endsWith(".gif");
     return null != t &&
@@ -76,7 +88,7 @@ function L(e) {
         ? (s && t.searchParams.set("format", "webp"), t.searchParams.set("animated", "true"), t.toString())
         : e;
 }
-class H extends n.PureComponent {
+class W extends n.PureComponent {
     ref = null;
     _video = null;
     _image = null;
@@ -88,7 +100,7 @@ class H extends n.PureComponent {
             b(t) ||
                 ((this._image = r.getElement()),
                 (this._image.onload = () => this.setState({ loaded: !0 })),
-                (this._image.src = L(e.src))));
+                (this._image.src = H(e.src))));
     }
     componentDidMount() {
         let {
@@ -138,14 +150,25 @@ class H extends n.PureComponent {
                 coords: { width: t, height: s },
             } = this.props,
             { loaded: n } = this.state;
-        return n ? (0, r.jsx)("img", { src: L(e), width: t, height: s, className: T.nX, alt: "" }) : null;
+        return n ? (0, r.jsx)("img", { src: H(e), width: t, height: s, className: T.nX, alt: "" }) : null;
     }
     render() {
-        let { item: e, renderExtras: t, format: s, coords: n, focused: l, selected: i, "aria-label": a } = this.props,
-            { color: o, loaded: h } = this.state;
+        let {
+                item: e,
+                renderExtras: t,
+                format: s,
+                coords: n,
+                focused: l,
+                selected: i,
+                tabIndex: a = -1,
+                "aria-pressed": o,
+                "aria-label": h,
+            } = this.props,
+            { color: u, loaded: d } = this.state;
         return (0, r.jsxs)(c.D, {
-            tabIndex: -1,
-            "aria-label": a,
+            tabIndex: a,
+            "aria-pressed": o,
+            "aria-label": h,
             innerRef: (e) => {
                 this.ref = e;
             },
@@ -154,12 +177,12 @@ class H extends n.PureComponent {
             "data-selected": i,
             onClick: this.handleClick,
             onContextMenu: this.handleContextMenu,
-            style: { backgroundColor: h ? void 0 : o, ...n },
+            style: { backgroundColor: d ? void 0 : u, ...n },
             children: [b(s) ? null : this.renderGIF(), null != t ? t(e) : null],
         });
     }
 }
-class W extends n.PureComponent {
+class Q extends n.PureComponent {
     _masonryRef = n.createRef();
     _footerContent = null;
     prevResultQuery = null;
@@ -240,40 +263,28 @@ class W extends n.PureComponent {
         r - s <= 1180 && (e !== this.prevResultQuery && (0, C._E)(e), (this.prevResultQuery = e));
     };
     renderItem = (e, t, s, n) => {
-        var l;
-        let i, a;
         if (e > 0) return null;
-        let { focusedId: o } = this.state,
-            { selectedGIF: h } = this.props,
-            u = this.props.data[t];
-        if (null == u) return null;
-        let d = null != h && P(h) === P(u);
+        let { focusedId: l } = this.state,
+            { selectedGIF: i } = this.props,
+            a = this.props.data[t];
+        if (null == a) return null;
+        let o = null != i && P(i) === P(a);
         return (0, r.jsx)(
-            H,
+            W,
             {
-                item: u,
+                item: a,
                 index: t,
-                format: u.format,
-                src: u.src,
+                format: a.format,
+                src: a.src,
                 coords: s,
                 onClick: this.handleClickItem,
                 onContextMenu: this.handleContextMenu,
-                renderExtras: () => (0, r.jsx)(A.A, { className: T.uJ, ...u }),
-                focused: P(u) === o,
+                renderExtras: () => (0, r.jsx)(A.A, { className: T.uJ, ...a }),
+                focused: P(a) === l,
                 imagePool: this.props.imagePool,
                 videoPool: this.props.videoPool,
-                selected: d,
-                "aria-label":
-                    ((l = u.src),
-                    (i = l.split("/").pop()),
-                    null == (a = i?.split(".")[0]) ||
-                    "" === a ||
-                    a.length < 4 ||
-                    (a.length >= 8 && /^[0-9a-f]+$/i.test(a)) ||
-                    (a.length > 12 && !/[-_ ]/.test(a) && /\d/.test(a)) ||
-                    /^(giphy|tenor|\d+[wh]?|xs|sm|md|lg|xl)$/i.test(a)
-                        ? D.intl.formatToPlainString(D.t["5iIGZI"], { index: t + 1 })
-                        : a),
+                selected: o,
+                "aria-label": L(a.src, t),
             },
             n,
         );
@@ -369,8 +380,17 @@ class W extends n.PureComponent {
         });
     }
     renderContent = (e, t, s) => {
-        let { className: n, data: l, resultQuery: a, query: o, resultType: h, suggestions: u } = this.props,
-            d = u.length > 0;
+        let {
+                className: n,
+                data: l,
+                resultQuery: a,
+                query: o,
+                resultType: h,
+                suggestions: u,
+                padding: d,
+                itemGutter: c = 12,
+            } = this.props,
+            m = u.length > 0;
         return 0 === l.length && (a !== o || h === N.dD.TRENDING_GIFS)
             ? (0, r.jsx)(
                   y.f,
@@ -379,7 +399,8 @@ class W extends n.PureComponent {
                       className: i()(T.Xv, n),
                       sections: [G.length],
                       columns: e,
-                      itemGutter: 12,
+                      itemGutter: c,
+                      padding: d,
                       getItemKey: O,
                       getItemHeight: M,
                       renderItem: k,
@@ -392,10 +413,11 @@ class W extends n.PureComponent {
                   {
                       ref: this._masonryRef,
                       fade: !0,
-                      itemGutter: 12,
+                      itemGutter: c,
+                      padding: d,
                       className: i()(T.Xv, n),
                       columns: e,
-                      sections: d ? [l.length, 0] : [l.length],
+                      sections: m ? [l.length, 0] : [l.length],
                       getItemKey: this.getItemKey,
                       getItemHeight: this.getItemHeight,
                       renderItem: this.renderItem,
@@ -437,7 +459,7 @@ class W extends n.PureComponent {
         );
     }
 }
-function Q() {
+function U() {
     let { renderWindow: e } = n.useContext(_.Ay),
         t = e.document,
         [s] = n.useState(
@@ -474,7 +496,7 @@ function Q() {
         );
     return { imagePool: s, videoPool: r };
 }
-let U = function (e) {
-    let t = Q();
-    return (0, r.jsx)(W, { ...e, ...t });
+let K = function (e) {
+    let t = U();
+    return (0, r.jsx)(Q, { ...e, ...t });
 };

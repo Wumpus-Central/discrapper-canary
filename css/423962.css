@@ -90,11 +90,6 @@
     width: min(544px, calc(100vw - var(--space-16)*2))
 }
 
-.wrapper_vhuLMo:not(.emojiPickerHasTabWrapper_vhuLMo) .emojiPicker_vhuLMo.emojiPickerViewingPacks_vhuLMo {
-    border-radius: var(--radius-lg);
-    height: calc(var(--custom-emoji-picker-header-height) + var(--custom-emoji-picker-standalone-height))
-}
-
 .wrapper_vhuLMo:not(.emojiPickerHasTabWrapper_vhuLMo) .emojiPicker_vhuLMo:before {
     inset-block: 0
 }
@@ -182,8 +177,20 @@
 
 .emojiPickerListWrapper_vhuLMo {
     grid-row: 2/2;
+    isolation: isolate;
     overflow: hidden;
     position: relative
+}
+
+.emojiPacksOverlay_vhuLMo {
+    background-color: var(--custom-expression-picker-list-background);
+    border-radius: inherit;
+    display: flex;
+    flex-direction: column;
+    inset: 0;
+    overflow: hidden;
+    position: absolute;
+    z-index: 3
 }
 
 .inspector_vhuLMo {
@@ -1084,4 +1091,4 @@
     border: 1px solid var(--control-secondary-border-hover)
 }
 
-/*# sourceMappingURL=423962.d4661419d0988ccf.css.map*/
+/*# sourceMappingURL=423962.aa988306bda8e992.css.map*/
