@@ -21,7 +21,7 @@ let E = {
                 s.h.dispatch({
                     type: "GAME_ORGANIZATION_INVITE_RESOLVE_FAILURE",
                     code: e,
-                    error: { code: t.code, message: t.message },
+                    error: { code: t.code, message: t.message, status: t.status },
                 }),
                 n
             );

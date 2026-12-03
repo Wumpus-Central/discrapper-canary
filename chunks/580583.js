@@ -23,7 +23,7 @@ class c extends i.Ay.Store {
 let u = new c(r.h, {
     GAME_ORGANIZATION_INVITE_RESOLVE: function (e) {
         let { code: t } = e;
-        if (o.get(t)?.state === l.Zb.RESOLVED) return !1;
+        if (o.has(t)) return !1;
         (o = new Map(o)).set(t, { code: t, state: l.Zb.RESOLVING });
     },
     GAME_ORGANIZATION_INVITE_RESOLVE_SUCCESS: function (e) {
@@ -49,7 +49,7 @@ let u = new c(r.h, {
     },
     GAME_ORGANIZATION_INVITE_RESOLVE_FAILURE: function (e) {
         let { code: t, error: n } = e;
-        if (o.get(t)?.state === l.Zb.RESOLVED) return !1;
+        if (o.get(t)?.state === l.Zb.RESOLVED && 404 !== n.status) return !1;
         (o = new Map(o)).set(t, { code: t, state: l.Zb.ERROR, error: n });
     },
     GAME_ORGANIZATION_INVITE_ACCEPT_SUCCESS: function (e) {
