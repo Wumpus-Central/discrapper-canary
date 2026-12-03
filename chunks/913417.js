@@ -16,8 +16,8 @@ var i = n(477900),
     A = n(140735),
     v = n(312138);
 if (221552 == n.j) var E = n(192308);
-var C = n(442433),
-    x = n(820284),
+var x = n(442433),
+    C = n(820284),
     _ = n(717558),
     b = n(964486),
     y = n(220839),
@@ -87,8 +87,8 @@ var eo = n(302223),
     ev = n(935154),
     eE = n(780338);
 if (221552 != n.j) var E = n(192308);
-var eC = n(234103),
-    ex = n(165862),
+var ex = n(234103),
+    eC = n(165862),
     e_ = n(877784),
     eb = n(812993),
     ey = n(26137),
@@ -119,7 +119,7 @@ var eC = n(234103),
 function eQ(e) {
     return (0, i.jsx)("div", {
         className: eq.wE,
-        children: (0, i.jsx)(ex.W, {
+        children: (0, i.jsx)(eC.W, {
             "data-menu-migrated": !0,
             variant: "fixed",
             hideScroller: !0,
@@ -144,16 +144,16 @@ function e$(e) {
         } = e,
         p = null != n,
         A = (0, eK.rE)({ action: t, onClick: n }),
-        [v, C] = l.useState(!1),
-        x = l.useRef(null),
-        _ = c ?? x,
+        [v, x] = l.useState(!1),
+        C = l.useRef(null),
+        _ = c ?? C,
         b = null != u,
         y = b && p,
         T = l.useCallback(() => {
-            C(!0);
+            x(!0);
         }, []),
         S = l.useCallback(() => {
-            (0, E.ue)() || f?.() || C(!1);
+            (0, E.ue)() || f?.() || x(!1);
         }, [f]);
     function I() {
         return (0, i.jsxs)(i.Fragment, {
@@ -370,8 +370,8 @@ var tl = n(734066),
     tA = n(404778),
     tv = n(516521),
     tE = n(821609),
-    tC = n(532624),
-    tx = n(927813),
+    tx = n(532624),
+    tC = n(927813),
     t_ = n(879631),
     tb = n(350535),
     ty = n(341923),
@@ -470,7 +470,7 @@ function tH(e) {
         f = (0, c.bG)([to.Ay], () => to.Ay.getNewClipIds()),
         p = (0, ty.H)(),
         h = (0, c.bG)([to.Ay], () => to.Ay.getEnableAutoclipping()),
-        g = (0, c.bG)([tC.Ay], () => tC.Ay.getKeybindForAction(er.hCu.SAVE_CLIP)),
+        g = (0, c.bG)([tx.Ay], () => tx.Ay.getKeybindForAction(er.hCu.SAVE_CLIP)),
         A = l.useCallback(
             (e) => {
                 ((u.current = e), s?.(e));
@@ -482,11 +482,11 @@ function tH(e) {
             let e = d.filter((e) => e.type === tG.nQ.CLIP && "" !== e.thumbnail && (!v || !(0, tu.kD)(e)));
             return (e.sort((e, t) => t.createdAt - e.createdAt), e);
         }, [d, v]),
-        C = l.useMemo(() => E.slice(0, 16), [E]),
-        x = E.length > 16,
+        x = l.useMemo(() => E.slice(0, 16), [E]),
+        C = E.length > 16,
         _ = null != g ? tb.dI(g.shortcut, !0) : null,
         b = [
-            (0, t_.$)(m.clipsLength / tx.A.Millis.SECOND),
+            (0, t_.$)(m.clipsLength / tC.A.Millis.SECOND),
             (0, tF.zr)(m.clipsQuality.resolution),
             eY.intl.formatToPlainString(eY.t.Qb44XH, { fps: m.clipsQuality.frameRate }),
         ];
@@ -573,14 +573,14 @@ function tH(e) {
                     ],
                 }),
                 (0, i.jsx)(tA.c, {}),
-                C.length > 0
+                x.length > 0
                     ? (0, i.jsxs)(tv.Ch, {
                           className: tV.Vg,
                           fade: !0,
                           disableFocusRingScope: !0,
                           children: [
-                              C.map((e) => (0, i.jsx)(tU, { clip: e, isNew: f.includes(e.id), onClose: r }, e.id)),
-                              x &&
+                              x.map((e) => (0, i.jsx)(tU, { clip: e, isNew: f.includes(e.id), onClose: r }, e.id)),
+                              C &&
                                   (0, i.jsx)("div", {
                                       className: tV.qr,
                                       children: (0, i.jsx)(tE.$, {
@@ -819,8 +819,8 @@ var na = n(397562),
     nA = n(494213),
     nv = n(946356),
     nE = n(465829),
-    nC = n(624479),
-    nx = n(206845),
+    nx = n(624479),
+    nC = n(206845),
     n_ = n(957565),
     nb = n(427262),
     ny = n(62119);
@@ -828,7 +828,7 @@ function nT(e) {
     let { user: t, isVisible: n } = e,
         { trackUserProfileAction: l } = (0, no.NJ)();
     return n_.p5
-        ? (0, i.jsx)(nx.A, {
+        ? (0, i.jsx)(nC.A, {
               text: eY.intl.string(eY.t.y5MwJy),
               delay: 0,
               "aria-label": !1,
@@ -839,7 +839,7 @@ function nT(e) {
                       ...e,
                       className: a()(ny.c, { [ny.R]: n }),
                       "aria-label": eY.intl.string(eY.t.y5MwJy),
-                      children: (0, i.jsx)(nC.CopyIcon, { size: "xs", color: "currentColor" }),
+                      children: (0, i.jsx)(nx.CopyIcon, { size: "xs", color: "currentColor" }),
                   }),
           })
         : null;
@@ -875,8 +875,8 @@ function nF(e) {
         v = l.useCallback(() => {
             (0, E.ue)() || f();
         }, [f]),
-        C = l.useRef(null),
         x = l.useRef(null),
+        C = l.useRef(null),
         _ = l.useRef(null),
         b = l.useCallback(
             (e) => {
@@ -898,7 +898,7 @@ function nF(e) {
                 if ((0, E.ue)()) return;
                 let t = (0, nR.vq)(e.target, Element) ? e.target : null,
                     n = t?.closest(`.${eq.j$}`);
-                null != n && n !== C.current && (A(), p(!1));
+                null != n && n !== x.current && (A(), p(!1));
             }
         }, [d, A, p]));
     let y = l.useRef(!1);
@@ -918,7 +918,7 @@ function nF(e) {
         S = (0, eK.rE)({ action: "PRESS_ORBS", onClick: T });
     l.useEffect(() => {
         let e = n?.current,
-            t = C.current;
+            t = x.current;
         if (!r || null == e || null == t) return;
         function i() {
             if (null == e || null == t) return;
@@ -968,12 +968,12 @@ function nF(e) {
         R = l.useCallback(
             (e) => {
                 let { relatedTarget: t } = e;
-                (0, nR.vq)(t, Node) && null != C.current && C.current.contains(t) && A();
+                (0, nR.vq)(t, Node) && null != x.current && x.current.contains(t) && A();
             },
             [A],
         );
     return (0, i.jsx)("li", {
-        ref: C,
+        ref: x,
         className: eq.j$,
         onMouseEnter: T,
         onMouseLeave: v,
@@ -986,7 +986,7 @@ function nF(e) {
                     ref: b,
                     onMouseEnter: m,
                     onMouseLeave: R,
-                    children: (0, i.jsx)(nU.vG, { onCloseWallet: N, returnRef: x, isProfilePopout: !0 }),
+                    children: (0, i.jsx)(nU.vG, { onCloseWallet: N, returnRef: C, isProfilePopout: !0 }),
                 }),
             shouldShow: d,
             onRequestClose: v,
@@ -994,7 +994,7 @@ function nF(e) {
                 (0, i.jsx)("div", {
                     className: eq.jG,
                     children: (0, i.jsxs)(g.D, {
-                        innerRef: x,
+                        innerRef: C,
                         className: eq.ef,
                         ...e,
                         onClick: S,
@@ -1263,6 +1263,7 @@ function is(e) {
                 n.e(960235),
                 n.e(585968),
                 n.e(486137),
+                n.e(365625),
                 n.e(80421),
                 n.e(206027),
                 n.e(393471),
@@ -1287,7 +1288,7 @@ function is(e) {
                 n.e(755936),
                 n.e(147662),
                 n.e(316344),
-                n.e(801012),
+                n.e(920913),
                 n.e(274501),
                 n.e(965152),
                 n.e(544571),
@@ -1507,11 +1508,11 @@ function id() {
 var im = n(146901),
     ip = n(827827);
 let ih = [
-        { duration: 15 * tx.A.Millis.MINUTE, label: () => eY.intl.string(eY.t["8ot6gv"]) },
-        { duration: tx.A.Millis.HOUR, label: () => eY.intl.string(eY.t.UMWBZr) },
-        { duration: 8 * tx.A.Millis.HOUR, label: () => eY.intl.string(eY.t.EpAXPC) },
-        { duration: tx.A.Millis.DAY, label: () => eY.intl.string(eY.t["755t4q"]) },
-        { duration: 3 * tx.A.Millis.DAY, label: () => eY.intl.string(eY.t["f3/1ch"]) },
+        { duration: 15 * tC.A.Millis.MINUTE, label: () => eY.intl.string(eY.t["8ot6gv"]) },
+        { duration: tC.A.Millis.HOUR, label: () => eY.intl.string(eY.t.UMWBZr) },
+        { duration: 8 * tC.A.Millis.HOUR, label: () => eY.intl.string(eY.t.EpAXPC) },
+        { duration: tC.A.Millis.DAY, label: () => eY.intl.string(eY.t["755t4q"]) },
+        { duration: 3 * tC.A.Millis.DAY, label: () => eY.intl.string(eY.t["f3/1ch"]) },
         { duration: void 0, label: () => eY.intl.string(eY.t["46dqJY"]) },
     ],
     ig = "forever";
@@ -1556,8 +1557,8 @@ function iv(e) {
         : eY.intl.formatToPlainString(eY.t["9OFjSe"], { dateString: n, timeString: i });
 }
 var iE = n(996988),
-    iC = n(207634),
-    ix = n(47453);
+    ix = n(207634),
+    iC = n(47453);
 function i_(e) {
     let { currentUser: t, onClose: n, setPopoutRef: r, highlightBadge: s, openedAt: o, className: u } = e,
         m = __OVERLAY__,
@@ -1565,11 +1566,11 @@ function i_(e) {
         { analyticsLocations: g } = (0, k.Ay)(P.A.USER_PROFILE_ACCOUNT_POPOUT),
         v = (0, no.pb)({ layout: "ACCOUNT_POPOUT", userId: t.id, guildId: void 0 });
     (0, na.A)(g, h, ia.R7.ACCOUNT_POPOUT);
-    let { ref: C } = (0, eM.Ay)(),
-        { isHoveringOrFocusing: x, isHovering: _ } = (0, tN.A)(C);
+    let { ref: x } = (0, eM.Ay)(),
+        { isHoveringOrFocusing: C, isHovering: _ } = (0, tN.A)(x);
     (l.useEffect(() => {
-        r?.(C.current);
-    }, [C, r]),
+        r?.(x.current);
+    }, [x, r]),
         l.useEffect(
             () => (
                 t2.A.setState({ isOpen: !0 }),
@@ -1869,12 +1870,12 @@ function i_(e) {
                                   new Promise((e) =>
                                       e((e) => {
                                           let { onClose: t, ...n } = e;
-                                          return (0, i.jsx)(eC.d, {
+                                          return (0, i.jsx)(ex.d, {
                                               onClose: t,
                                               ...n,
                                               size: "sm",
                                               "aria-label": eY.intl.string(eY.t["3Uj+2p"]),
-                                              children: (0, i.jsx)(ex.W, {
+                                              children: (0, i.jsx)(eC.W, {
                                                   "data-menu-migrated": !0,
                                                   navId: "set-status-submenu-mobile-web",
                                                   variant: "fixed",
@@ -1922,10 +1923,10 @@ function i_(e) {
                         (0, eF.openBadgeDirectoryModal)({ viewingCurrentUserBadges: !0 }));
                 },
             }),
-        ec = (0, i.jsx)(tz, { onClose: n, popoutContainerRef: C }),
+        ec = (0, i.jsx)(tz, { onClose: n, popoutContainerRef: x }),
         ed =
             X &&
-            (0, i.jsx)(nF, { popoutContainerRef: C, scrollerRef: G, shouldScrollIntoView: J, onCloseAccountPopout: n }),
+            (0, i.jsx)(nF, { popoutContainerRef: x, scrollerRef: G, shouldScrollIntoView: J, onCloseAccountPopout: n }),
         em = (0, i.jsx)(e$, {
             action: "PRESS_SWITCH_ACCOUNTS",
             icon: ey.UserCircleIcon,
@@ -1964,7 +1965,7 @@ function i_(e) {
             fetchEndedAt: h?.fetchEndedAt,
             isLoaded: h?.isLoaded,
             children: (0, i.jsxs)(eS.l, {
-                ref: C,
+                ref: x,
                 "aria-labelledby": ea,
                 className: a()(eq.jC, u),
                 "data-layer": "base",
@@ -1981,13 +1982,13 @@ function i_(e) {
                                 themeType: iE.d.POPOUT,
                                 children: [
                                     (0, i.jsxs)("div", {
-                                        className: ix.wx,
+                                        className: iC.wx,
                                         children: [
                                             (0, i.jsx)(nf.A, { user: t, displayProfile: h, themeType: iE.d.POPOUT }),
                                             (0, i.jsx)(nd.A, {
                                                 user: t,
                                                 displayProfile: h,
-                                                avatarSize: iC.T[iE.d.POPOUT].avatarSize,
+                                                avatarSize: ix.T[iE.d.POPOUT].avatarSize,
                                                 onOpenProfile: m ? void 0 : Y,
                                             }),
                                             (0, i.jsx)(nS.A, {
@@ -2010,7 +2011,7 @@ function i_(e) {
                                                 user: t,
                                                 displayName: nH.Ay.getName(void 0, null, t),
                                                 onClickName: m ? void 0 : Y,
-                                                displayNameTrailing: (0, i.jsx)(nT, { user: t, isVisible: x }),
+                                                displayNameTrailing: (0, i.jsx)(nT, { user: t, isVisible: C }),
                                                 pronouns: h?.pronouns,
                                                 trailing: (0, i.jsx)(nm.A, {
                                                     displayProfile: h,
@@ -2616,8 +2617,8 @@ function lA(e) {
 }
 var lv = n(348858),
     lE = n(615675),
-    lC = n(900797),
-    lx = n(847374),
+    lx = n(900797),
+    lC = n(847374),
     l_ = n(617354),
     lb = n(96020),
     ly = n(42473),
@@ -2643,13 +2644,13 @@ function lj(e) {
         } = (0, lv.I)(m ? "undeafen" : "deafen"),
         v = n ? lE.HeadphonesDenyIcon : f,
         { name: E } = (0, eh.x5)(lT.oh.AUDIO_OUTPUT),
-        C = (0, l_.A)(t, n, r),
-        { analyticsLocations: x } = (0, k.Ay)(P.A.AUDIO_OUTPUT_BUTTON),
+        x = (0, l_.A)(t, n, r),
+        { analyticsLocations: C } = (0, k.Ay)(P.A.AUDIO_OUTPUT_BUTTON),
         _ = l.useRef(null);
     return (
         l.useEffect(() => () => p(), [m, p]),
         (0, i.jsx)(k.f5, {
-            value: x,
+            value: C,
             children: (0, i.jsx)(h.Y, {
                 targetElementRef: _,
                 renderPopout: (e) => {
@@ -2657,7 +2658,7 @@ function lj(e) {
                     return (
                         d(),
                         (0, i.jsx)(k.f5, {
-                            value: x,
+                            value: C,
                             children: (0, i.jsx)(lb.A, {
                                 onInteraction: (0, W.s)("AudioDeviceMenu", P.A.ACCOUNT),
                                 onClose: t,
@@ -2676,7 +2677,7 @@ function lj(e) {
                 children: (e, t) => {
                     let { onClick: l } = e,
                         { isShown: d } = t,
-                        f = d ? lC.ChevronSmallUpIcon : lx.ChevronSmallDownIcon;
+                        f = d ? lx.ChevronSmallUpIcon : lC.ChevronSmallDownIcon;
                     return (0, i.jsxs)("div", {
                         ref: _,
                         className: a()(lS.Lh, { [lS.v8]: m, [lS.q6]: d }),
@@ -2702,7 +2703,7 @@ function lj(e) {
                                 plated: null != u,
                                 redGlow: m,
                                 role: "switch",
-                                tooltipText: C,
+                                tooltipText: x,
                             }),
                             (0, i.jsx)(ly.A, {
                                 className: a()(lS.UT, { [lS.q6]: d }),
@@ -2779,8 +2780,8 @@ function lF(e) {
             shouldShowSpeakingWhilePTTTooltip: A,
             shouldShowInputDeviceChangedTooltip: v,
             shouldShowPTTJoinTooltip: E,
-            dismissTooltips: C,
-            speaking: x,
+            dismissTooltips: x,
+            speaking: C,
         } = e,
         _ = (0, c.bG)([iL.Ay], () => iL.Ay.getMode() === lT.TB.PUSH_TO_TALK),
         b = (0, c.bG)([iL.Ay], () => iL.Ay.getSettings().modeOptions.shortcut),
@@ -2818,7 +2819,7 @@ function lF(e) {
                 renderPopout: (e) => {
                     let { closePopout: t } = e;
                     return (
-                        C(),
+                        x(),
                         (0, i.jsx)(k.f5, {
                             value: O,
                             children: (0, i.jsx)(lb.A, {
@@ -2841,7 +2842,7 @@ function lF(e) {
                 children: (e, n) => {
                     let { onClick: l } = e,
                         { isShown: r } = n,
-                        s = r ? lC.ChevronSmallUpIcon : lx.ChevronSmallDownIcon;
+                        s = r ? lx.ChevronSmallUpIcon : lC.ChevronSmallDownIcon;
                     return (0, i.jsxs)("div", {
                         ref: j,
                         className: a()(lS.Lh, { [lS.v8]: N, [lS.q6]: r }),
@@ -2864,7 +2865,7 @@ function lF(e) {
                                 redGlow: N,
                                 role: "switch",
                                 ...t,
-                                children: G ? (0, i.jsx)("div", { className: a()(lU.U, { [lU.z]: x }) }) : null,
+                                children: G ? (0, i.jsx)("div", { className: a()(lU.U, { [lU.z]: C }) }) : null,
                             }),
                             (0, i.jsx)(ly.A, {
                                 "aria-label": v
@@ -3123,7 +3124,7 @@ function ri(e) {
         }, [a]),
         g = ef.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, rn.A)("1796253392617", !0);
+        let e = (0, rn.A)("1796253397083", !0);
         t =
             null != e
                 ? eY.intl.formatToPlainString(eY.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
@@ -3173,9 +3174,9 @@ function ri(e) {
 }
 var rl = n(358285);
 let rr = iH.Ay.getEnableHardwareAcceleration() ? f.Js : f.eu,
-    ra = 2.5 * tx.A.Millis.SECOND,
-    rs = 2 * tx.A.Millis.MINUTE,
-    ro = 5 * tx.A.Millis.SECOND;
+    ra = 2.5 * tC.A.Millis.SECOND,
+    rs = 2 * tC.A.Millis.MINUTE,
+    ro = 5 * tC.A.Millis.SECOND;
 function ru(e) {
     let {
             ref: t,
@@ -3192,8 +3193,8 @@ function ru(e) {
             avatarDecoration: v,
             "data-jump-section": E,
         } = e,
-        C = l.useRef(null),
-        _ = t ?? C,
+        x = l.useRef(null),
+        _ = t ?? x,
         b = (0, iF.F_)({ avatarDecoration: v, size: (0, X.Te)(p._3.SIZE_32) }),
         T = (0, eu.A)(),
         {
@@ -3231,7 +3232,7 @@ function ru(e) {
         O = (0, Q.Td)();
     return null == u
         ? null
-        : (0, i.jsx)(x.A, {
+        : (0, i.jsx)(C.A, {
               object: er.ZSU.AVATAR,
               children: (0, i.jsx)(iI.A, {
                   user: u,
@@ -3333,7 +3334,7 @@ class rc extends l.PureComponent {
     handleOpenSettingsContextMenu = (e) => {
         let { currentUser: t } = this.props;
         null != t &&
-            (0, C.L3)(e, async () => {
+            (0, x.L3)(e, async () => {
                 let { default: e } = await Promise.all([
                     n.e(317446),
                     n.e(71866),
@@ -3626,7 +3627,7 @@ class rc extends l.PureComponent {
                     n.e(577885),
                     n.e(643167),
                     n.e(280999),
-                    n.e(942186),
+                    n.e(391384),
                     n.e(242967),
                     n.e(557729),
                     n.e(463143),
@@ -3695,6 +3696,7 @@ class rc extends l.PureComponent {
                     n.e(960235),
                     n.e(585968),
                     n.e(486137),
+                    n.e(365625),
                     n.e(80421),
                     n.e(206027),
                     n.e(393471),
@@ -3720,7 +3722,7 @@ class rc extends l.PureComponent {
                     n.e(755936),
                     n.e(147662),
                     n.e(316344),
-                    n.e(801012),
+                    n.e(920913),
                     n.e(274501),
                     n.e(965152),
                     n.e(544571),
@@ -4071,6 +4073,7 @@ class rc extends l.PureComponent {
                     n.e(645830),
                     n.e(733771),
                     n.e(946039),
+                    n.e(799657),
                     n.e(995602),
                     n.e(349740),
                     n.e(795752),
@@ -4158,7 +4161,7 @@ class rc extends l.PureComponent {
                     n.e(334624),
                     n.e(816799),
                     n.e(492618),
-                    n.e(45601),
+                    n.e(88449),
                     n.e(352351),
                     n.e(293285),
                     n.e(311525),
@@ -4194,20 +4197,20 @@ class rc extends l.PureComponent {
                     n.e(96857),
                 ]).then(n.bind(n, 230016));
                 return (t) =>
-                    (0, i.jsx)(e, { ...t, onClose: C.Z_, onInteraction: (0, W.s)("UserSettingsMenu", P.A.ACCOUNT) });
+                    (0, i.jsx)(e, { ...t, onClose: x.Z_, onInteraction: (0, W.s)("UserSettingsMenu", P.A.ACCOUNT) });
             });
     };
     audioOnInteractionHandler = (0, W.s)("AudioDeviceMenu", P.A.ACCOUNT);
     handleInputAudioContextMenu = (e, t) => {
         (this.dismissTooltips(),
-            (0, C.L3)(e, async () => {
+            (0, x.L3)(e, async () => {
                 let { default: e } = await Promise.all([n.e(360536), n.e(678827)]).then(n.bind(n, 385318));
                 return () => {
                     let { enabledInputProfiles: n } = (0, ij.d)({ location: "Account" });
                     return (0, i.jsx)(k.f5, {
                         value: t,
                         children: (0, i.jsx)(e, {
-                            onClose: C.Z_,
+                            onClose: x.Z_,
                             renderInputDevices: !0,
                             renderInputProfiles: n.length > 0,
                             renderInputVolume: !0,
@@ -4220,13 +4223,13 @@ class rc extends l.PureComponent {
     };
     handleOutputAudioContextMenu = (e, t) => {
         (this.dismissTooltips(),
-            (0, C.L3)(e, async () => {
+            (0, x.L3)(e, async () => {
                 let { default: e } = await Promise.all([n.e(360536), n.e(678827)]).then(n.bind(n, 385318));
                 return () =>
                     (0, i.jsx)(k.f5, {
                         value: t,
                         children: (0, i.jsx)(e, {
-                            onClose: C.Z_,
+                            onClose: x.Z_,
                             renderOutputDevices: !0,
                             renderOutputVolume: !0,
                             minimal: !0,
@@ -4431,14 +4434,14 @@ function rd(e) {
             handleOpenAccountSettings: A,
             handleOpenSettingsContextMenu: v,
             dismissibleContents: E,
-            occluded: C,
-            nameplate: x,
+            occluded: x,
+            nameplate: C,
             accountContainerRef: _,
             deviceChangedTooltipType: b,
             dismissTooltips: y,
             speaking: T,
         } = e,
-        S = (0, J.K)(x);
+        S = (0, J.K)(C);
     function j() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : [];
         return (0, i.jsx)(ri, {
@@ -4446,8 +4449,8 @@ function rd(e) {
             onClick: A,
             onContextMenu: v,
             dismissibleContents: [...E.settings, ...e],
-            iconForeground: null != x ? rl.t4 : void 0,
-            nameplate: x,
+            iconForeground: null != C ? rl.t4 : void 0,
+            nameplate: C,
         });
     }
     return (0, i.jsxs)("div", {
@@ -4464,8 +4467,8 @@ function rd(e) {
                 onMouseLeave: m,
                 onClick: p,
                 onContextMenu: h,
-                iconForeground: null != x ? rl.t4 : void 0,
-                nameplate: x,
+                iconForeground: null != C ? rl.t4 : void 0,
+                nameplate: C,
                 shouldShowSpeakingWhileMutedTooltip: u,
                 shouldShowInputDeviceChangedTooltip: !u && "input" === b,
                 dismissTooltips: y,
@@ -4477,13 +4480,13 @@ function rd(e) {
                 onClick: f,
                 onContextMenu: g,
                 awaitingRemote: r,
-                iconForeground: null != x ? rl.t4 : void 0,
-                nameplate: x,
+                iconForeground: null != C ? rl.t4 : void 0,
+                nameplate: C,
                 shouldShowOutputDeviceChangedTooltip: "output" === b,
                 dismissTooltips: y,
             }),
             null != I.hE
-                ? (0, i.jsx)(l.Suspense, { fallback: j(), children: (0, i.jsx)(I.hE, { occluded: C, children: j }) })
+                ? (0, i.jsx)(l.Suspense, { fallback: j(), children: (0, i.jsx)(I.hE, { occluded: x, children: j }) })
                 : j(),
         ],
     });
@@ -4540,8 +4543,8 @@ function rf() {
             let e = iD.A.getChannelId();
             return null != e ? iM.A.getChannel(e) : null;
         }),
-        { mute: A, selfMute: v, suppress: C } = (0, iR.A)(g),
-        { selfDeaf: x, deaf: b } = (0, iN.A)(g),
+        { mute: A, selfMute: v, suppress: x } = (0, iR.A)(g),
+        { selfDeaf: C, deaf: b } = (0, iN.A)(g),
         y = (0, c.bG)([w.A], () => ((0, U.kK)() ? w.A.getCurrentBuildOverride().overrides?.discord_web : null)),
         T = (0, c.bG)(
             [iL.Ay, iG.A],
@@ -4550,10 +4553,10 @@ function rf() {
                 return (
                     iL.Ay.getSpeakingWhileMuted() &&
                     ((e = null != g ? iG.A.getVoiceStateForChannel(g.id) : null),
-                    !(C || e?.mute) && (!g?.isGuildStageVoice() || (0, F.eY)(e) === F.zF.ON_STAGE))
+                    !(x || e?.mute) && (!g?.isGuildStageVoice() || (0, F.eY)(e) === F.zF.ON_STAGE))
                 );
             },
-            [g, C],
+            [g, x],
         ),
         S = (0, c.bG)([G.A], () => G.A.isFullscreenInContext()),
         I = (0, c.bG)([ik.A], () => ik.A.hasLayers()),
@@ -4649,7 +4652,7 @@ function rf() {
             isOrbchievementsEnabled: J,
             userTag: h,
             occluded: j,
-            selfDeaf: x,
+            selfDeaf: C,
             selfMute: v,
             serverDeaf: b,
             serverMute: A,
@@ -4659,7 +4662,7 @@ function rf() {
             speakingWhileMuted: T,
             status: a,
             streaming: r,
-            suppress: C,
+            suppress: x,
             webBuildOverride: y,
             awaitingRemote: N,
             nameplate: H,

@@ -118,10 +118,6 @@
     transition: max-height .4s var(--custom-bezier), -webkit-line-clamp 0s .4s allow-discrete
 }
 
-.description_ualTdV .premiumGroupLink_ualTdV {
-    margin-top: var(--space-16)
-}
-
 .descriptionNote_ualTdV {
     margin-top: var(--space-8)
 }
@@ -392,4 +388,4 @@
     }
 }
 
-/*# sourceMappingURL=909b47350bd7f623.css.map*/
+/*# sourceMappingURL=6f1c9b71bd72bde7.css.map*/

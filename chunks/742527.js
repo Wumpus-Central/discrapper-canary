@@ -1650,22 +1650,10 @@ let tx = (e) => {
     let { analyticsLocation: t, onClose: i } = e;
     (0, th.mM)(async () => {
         let { default: e } = await Promise.all([
-            s.e(629972),
             s.e(307318),
-            s.e(334168),
             s.e(454048),
             s.e(257709),
             s.e(300699),
-            s.e(976759),
-            s.e(620506),
-            s.e(221825),
-            s.e(143613),
-            s.e(930758),
-            s.e(776195),
-            s.e(593600),
-            s.e(707826),
-            s.e(799657),
-            s.e(960286),
             s.e(668867),
             s.e(18630),
         ]).then(s.bind(s, 826789));

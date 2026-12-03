@@ -5,7 +5,6 @@ a.exports = {
     _7: "expired_ualTdV",
     Io: "pill_ualTdV",
     h_: "description_ualTdV",
-    LF: "premiumGroupLink_ualTdV",
     Ph: "descriptionNote_ualTdV",
     Cj: "ctaPlaceholder_ualTdV",
     yk: "ctaButtonWrapper_ualTdV",

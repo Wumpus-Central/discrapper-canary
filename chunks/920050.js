@@ -20,7 +20,6 @@
             NITRO_FILE_UPLOAD_WHATS_NEW_CARD_ID: "nitroFileUpload1gb",
             NITRO_ORBS_REWARDS_CARD_ID: "nitroOrbsRewards",
             PERMADECOS_CARD_ID: "permadecos",
-            PREMIUM_GROUP_CARD_ID: "premiumGroup",
             PROFILES_CARD_ID: "profiles",
             QUEST_ORB_MULTIPLIER_CARD_ID: "orbMultiplier",
             RECURRING_3P_PROMOTIONS_CARD_ID: "3p",
