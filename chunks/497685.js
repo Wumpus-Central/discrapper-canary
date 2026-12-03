@@ -14,39 +14,39 @@ var c = r(679164),
     I = r(11187),
     h = r(998218),
     S = r(157559),
-    m = r(652215),
-    g = r(355097),
+    g = r(652215),
+    m = r(355097),
     p = r(792996);
 let R = /-/g;
-function F(e) {
+function y(e) {
     let t = null != e ? { [e]: 1 } : {};
-    u.Ay.trackWithMetadata(m.HAw.SEARCH_STARTED, {
-        search_type: m.I4_.GIF,
+    u.Ay.trackWithMetadata(g.HAw.SEARCH_STARTED, {
+        search_type: g.I4_.GIF,
         load_id: f.A.getAnalyticsID(),
         num_modifiers: Object.keys(t).length,
         modifiers: t,
         gif_provider: "klipy",
     });
 }
-function y(e, t) {
+function F(e, t) {
     let { startTime: r, ...n } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
         i = { offset: 0, limit: null, totalResults: e.length },
         l = (0, I.QL)(f.A.getAnalyticsID(), t, { ...i, ...n, results: e.length }),
         o = null == r ? {} : { load_duration_ms: Date.now() - r };
-    u.Ay.trackWithMetadata(m.HAw.SEARCH_RESULT_VIEWED, { ...l, ...o, gif_provider: "klipy" });
+    u.Ay.trackWithMetadata(g.HAw.SEARCH_RESULT_VIEWED, { ...l, ...o, gif_provider: "klipy" });
 }
 function G(e, t, r) {
     let n = Date.now();
-    (F(t),
+    (y(t),
         o.Bo.get({
-            url: m.Rsh.GIFS_SEARCH,
+            url: g.Rsh.GIFS_SEARCH,
             query: { q: e, media_format: f.A.getSelectedFormat(), locale: d.default.locale, limit: r },
             oldFormErrors: !0,
             rejectWithError: !0,
         }).then(
             (i) => {
                 let l = i.body;
-                (y(l, t, { startTime: n, limit: r }),
+                (F(l, t, { startTime: n, limit: r }),
                     s.h.dispatch({ type: "GIF_PICKER_QUERY_SUCCESS", query: e, items: l }));
             },
             () => s.h.dispatch({ type: "GIF_PICKER_QUERY_FAILURE", query: e }),
@@ -74,36 +74,36 @@ r.d(
                 n = arguments.length > 3 ? arguments[3] : void 0;
             "" === e ? A() : (s.h.dispatch({ type: "GIF_PICKER_QUERY", query: e }), r ? G(e, t, n) : C(e, t, n));
         },
-        H9: y,
-        Qh: F,
+        H9: F,
+        Qh: y,
         Se: A,
         Tr: function (e) {
             _.bW.updateAsync(
                 "favoriteGifs",
                 (t) => {
                     (e in t.gifs ? delete t.gifs[e] : delete t.gifs[T(e)],
-                        E.default.track(m.HAw.GIF_UNFAVORITED, { total_num_favorited: i().size(t.gifs) }));
+                        E.default.track(g.HAw.GIF_UNFAVORITED, { total_num_favorited: i().size(t.gifs) }));
                 },
-                g.Sb.INFREQUENT_USER_ACTION,
+                m.Sb.INFREQUENT_USER_ACTION,
             );
         },
         V$: function () {
             let e = (0, l.A)().replace(R, "");
-            (u.Ay.trackWithMetadata(m.HAw.SEARCH_OPENED, { search_type: m.I4_.GIF, load_id: e }),
+            (u.Ay.trackWithMetadata(g.HAw.SEARCH_OPENED, { search_type: g.I4_.GIF, load_id: e }),
                 s.h.dispatch({ type: "GIF_PICKER_INITIALIZE", analyticsID: e }));
         },
         Z4: function (e) {
             let t = Date.now();
-            (F(m.dD.TRENDING_GIFS),
+            (y(g.dD.TRENDING_GIFS),
                 o.Bo.get({
-                    url: m.Rsh.GIFS_TRENDING_GIFS,
+                    url: g.Rsh.GIFS_TRENDING_GIFS,
                     query: { media_format: f.A.getSelectedFormat(), locale: d.default.locale, limit: e },
                     oldFormErrors: !0,
                     rejectWithError: !0,
                 }).then(
                     (r) => {
                         let { body: n } = r;
-                        (y(n, m.dD.TRENDING_GIFS, { startTime: t, limit: e }),
+                        (F(n, g.dD.TRENDING_GIFS, { startTime: t, limit: e }),
                             s.h.dispatch({ type: "GIF_PICKER_QUERY_SUCCESS", items: n }));
                     },
                     () => {
@@ -115,7 +115,7 @@ r.d(
             "" !== e &&
                 null != e &&
                 o.Bo.get({
-                    url: m.Rsh.GIFS_SUGGEST,
+                    url: g.Rsh.GIFS_SUGGEST,
                     query: { q: e, limit: 5, locale: d.default.locale },
                     oldFormErrors: !0,
                     rejectWithError: !0,
@@ -127,7 +127,7 @@ r.d(
         g4: function (e) {
             let { type: t, index: r, offset: n, limit: i, results: l, totalResults: a, query: s, gifId: c } = e,
                 d = (0, I.QL)(f.A.getAnalyticsID(), t, { offset: n, limit: i, results: l, totalResults: a });
-            (u.Ay.trackWithMetadata(m.HAw.SEARCH_RESULT_SELECTED, {
+            (u.Ay.trackWithMetadata(g.HAw.SEARCH_RESULT_SELECTED, {
                 ...d,
                 index_num: r,
                 source_object: "GIF Picker",
@@ -135,7 +135,7 @@ r.d(
             }),
                 null != c &&
                     o.Bo.post({
-                        url: m.Rsh.GIFS_SELECT,
+                        url: g.Rsh.GIFS_SELECT,
                         body: { id: c, q: s },
                         oldFormErrors: !0,
                         rejectWithError: !0,
@@ -143,7 +143,7 @@ r.d(
         },
         k8: function () {
             o.Bo.get({
-                url: m.Rsh.GIFS_TRENDING,
+                url: g.Rsh.GIFS_TRENDING,
                 query: { locale: d.default.locale, media_format: f.A.getSelectedFormat() },
                 oldFormErrors: !0,
                 rejectWithError: !0,
@@ -189,16 +189,23 @@ r.d(
                                 : l).startsWith("//")
                             ? `https:${r}`
                             : r,
-                        s = D.test(o) ? a.TL.IMAGE : e.format;
+                        s = D.test(o) ? a.TL.IMAGE : e.format,
+                        u = T(e.url);
                     if (
-                        ((t.gifs[T(e.url)] = { ...e, src: o, format: s, order: n + 1 }),
+                        ((t.gifs[u] = {
+                            ...e,
+                            src: o,
+                            format: s,
+                            order: n + 1,
+                            categoryIds: t.gifs[u]?.categoryIds ?? [],
+                        }),
                         a.uz.toBinary(t).length > 762880)
                     )
                         return (S.A.show({ title: p.intl.string(p.t["+XYXtZ"]), body: p.intl.string(p.t.YSDH9n) }), !1);
-                    let u = i().size(t.gifs);
-                    (u > 2 && (t.hideTooltip = !0), E.default.track(m.HAw.GIF_FAVORITED, { total_num_favorited: u }));
+                    let c = i().size(t.gifs);
+                    (c > 2 && (t.hideTooltip = !0), E.default.track(g.HAw.GIF_FAVORITED, { total_num_favorited: c }));
                 },
-                g.Sb.INFREQUENT_USER_ACTION,
+                m.Sb.INFREQUENT_USER_ACTION,
             );
         },
         xo: T,

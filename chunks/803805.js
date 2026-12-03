@@ -11,18 +11,18 @@ class c extends l.G {
         super("discord_protos.discord_users.v1.FrecencyUserSettings", [
             { no: 1, name: "versions", kind: "message", T: () => o.u },
             { no: 2, name: "favorite_gifs", kind: "message", T: () => E },
-            { no: 3, name: "favorite_stickers", kind: "message", T: () => I },
-            { no: 4, name: "sticker_frecency", kind: "message", T: () => m },
-            { no: 5, name: "favorite_emojis", kind: "message", T: () => T },
-            { no: 6, name: "emoji_frecency", kind: "message", T: () => O },
-            { no: 7, name: "application_command_frecency", kind: "message", T: () => L },
-            { no: 8, name: "favorite_soundboard_sounds", kind: "message", T: () => v },
-            { no: 9, name: "application_frecency", kind: "message", T: () => x },
-            { no: 10, name: "heard_sound_frecency", kind: "message", T: () => M },
-            { no: 11, name: "played_sound_frecency", kind: "message", T: () => w },
-            { no: 12, name: "guild_and_channel_frecency", kind: "message", T: () => F },
-            { no: 13, name: "emoji_reaction_frecency", kind: "message", T: () => O },
-            { no: 14, name: "pinned_emoji_packs", kind: "message", T: () => N },
+            { no: 3, name: "favorite_stickers", kind: "message", T: () => m },
+            { no: 4, name: "sticker_frecency", kind: "message", T: () => T },
+            { no: 5, name: "favorite_emojis", kind: "message", T: () => N },
+            { no: 6, name: "emoji_frecency", kind: "message", T: () => L },
+            { no: 7, name: "application_command_frecency", kind: "message", T: () => D },
+            { no: 8, name: "favorite_soundboard_sounds", kind: "message", T: () => M },
+            { no: 9, name: "application_frecency", kind: "message", T: () => F },
+            { no: 10, name: "heard_sound_frecency", kind: "message", T: () => w },
+            { no: 11, name: "played_sound_frecency", kind: "message", T: () => x },
+            { no: 12, name: "guild_and_channel_frecency", kind: "message", T: () => V },
+            { no: 13, name: "emoji_reaction_frecency", kind: "message", T: () => L },
+            { no: 14, name: "pinned_emoji_packs", kind: "message", T: () => O },
         ]);
     }
     create(e) {
@@ -46,40 +46,40 @@ class c extends l.G {
                     a.favoriteGifs = E.internalBinaryRead(e, e.uint32(), n, a.favoriteGifs);
                     break;
                 case 3:
-                    a.favoriteStickers = I.internalBinaryRead(e, e.uint32(), n, a.favoriteStickers);
+                    a.favoriteStickers = m.internalBinaryRead(e, e.uint32(), n, a.favoriteStickers);
                     break;
                 case 4:
-                    a.stickerFrecency = m.internalBinaryRead(e, e.uint32(), n, a.stickerFrecency);
+                    a.stickerFrecency = T.internalBinaryRead(e, e.uint32(), n, a.stickerFrecency);
                     break;
                 case 5:
-                    a.favoriteEmojis = T.internalBinaryRead(e, e.uint32(), n, a.favoriteEmojis);
+                    a.favoriteEmojis = N.internalBinaryRead(e, e.uint32(), n, a.favoriteEmojis);
                     break;
                 case 6:
-                    a.emojiFrecency = O.internalBinaryRead(e, e.uint32(), n, a.emojiFrecency);
+                    a.emojiFrecency = L.internalBinaryRead(e, e.uint32(), n, a.emojiFrecency);
                     break;
                 case 7:
-                    a.applicationCommandFrecency = L.internalBinaryRead(e, e.uint32(), n, a.applicationCommandFrecency);
+                    a.applicationCommandFrecency = D.internalBinaryRead(e, e.uint32(), n, a.applicationCommandFrecency);
                     break;
                 case 8:
-                    a.favoriteSoundboardSounds = v.internalBinaryRead(e, e.uint32(), n, a.favoriteSoundboardSounds);
+                    a.favoriteSoundboardSounds = M.internalBinaryRead(e, e.uint32(), n, a.favoriteSoundboardSounds);
                     break;
                 case 9:
-                    a.applicationFrecency = x.internalBinaryRead(e, e.uint32(), n, a.applicationFrecency);
+                    a.applicationFrecency = F.internalBinaryRead(e, e.uint32(), n, a.applicationFrecency);
                     break;
                 case 10:
-                    a.heardSoundFrecency = M.internalBinaryRead(e, e.uint32(), n, a.heardSoundFrecency);
+                    a.heardSoundFrecency = w.internalBinaryRead(e, e.uint32(), n, a.heardSoundFrecency);
                     break;
                 case 11:
-                    a.playedSoundFrecency = w.internalBinaryRead(e, e.uint32(), n, a.playedSoundFrecency);
+                    a.playedSoundFrecency = x.internalBinaryRead(e, e.uint32(), n, a.playedSoundFrecency);
                     break;
                 case 12:
-                    a.guildAndChannelFrecency = F.internalBinaryRead(e, e.uint32(), n, a.guildAndChannelFrecency);
+                    a.guildAndChannelFrecency = V.internalBinaryRead(e, e.uint32(), n, a.guildAndChannelFrecency);
                     break;
                 case 13:
-                    a.emojiReactionFrecency = O.internalBinaryRead(e, e.uint32(), n, a.emojiReactionFrecency);
+                    a.emojiReactionFrecency = L.internalBinaryRead(e, e.uint32(), n, a.emojiReactionFrecency);
                     break;
                 case 14:
-                    a.pinnedEmojiPacks = N.internalBinaryRead(e, e.uint32(), n, a.pinnedEmojiPacks);
+                    a.pinnedEmojiPacks = O.internalBinaryRead(e, e.uint32(), n, a.pinnedEmojiPacks);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -95,28 +95,28 @@ class c extends l.G {
         (e.versions && o.u.internalBinaryWrite(e.versions, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
             e.favoriteGifs && E.internalBinaryWrite(e.favoriteGifs, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
             e.favoriteStickers &&
-                I.internalBinaryWrite(e.favoriteStickers, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
+                m.internalBinaryWrite(e.favoriteStickers, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
             e.stickerFrecency &&
-                m.internalBinaryWrite(e.stickerFrecency, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
+                T.internalBinaryWrite(e.stickerFrecency, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             e.favoriteEmojis &&
-                T.internalBinaryWrite(e.favoriteEmojis, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
-            e.emojiFrecency && O.internalBinaryWrite(e.emojiFrecency, t.tag(6, r.O0.LengthDelimited).fork(), n).join(),
+                N.internalBinaryWrite(e.favoriteEmojis, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
+            e.emojiFrecency && L.internalBinaryWrite(e.emojiFrecency, t.tag(6, r.O0.LengthDelimited).fork(), n).join(),
             e.applicationCommandFrecency &&
-                L.internalBinaryWrite(e.applicationCommandFrecency, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
+                D.internalBinaryWrite(e.applicationCommandFrecency, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
             e.favoriteSoundboardSounds &&
-                v.internalBinaryWrite(e.favoriteSoundboardSounds, t.tag(8, r.O0.LengthDelimited).fork(), n).join(),
+                M.internalBinaryWrite(e.favoriteSoundboardSounds, t.tag(8, r.O0.LengthDelimited).fork(), n).join(),
             e.applicationFrecency &&
-                x.internalBinaryWrite(e.applicationFrecency, t.tag(9, r.O0.LengthDelimited).fork(), n).join(),
+                F.internalBinaryWrite(e.applicationFrecency, t.tag(9, r.O0.LengthDelimited).fork(), n).join(),
             e.heardSoundFrecency &&
-                M.internalBinaryWrite(e.heardSoundFrecency, t.tag(10, r.O0.LengthDelimited).fork(), n).join(),
+                w.internalBinaryWrite(e.heardSoundFrecency, t.tag(10, r.O0.LengthDelimited).fork(), n).join(),
             e.playedSoundFrecency &&
-                w.internalBinaryWrite(e.playedSoundFrecency, t.tag(11, r.O0.LengthDelimited).fork(), n).join(),
+                x.internalBinaryWrite(e.playedSoundFrecency, t.tag(11, r.O0.LengthDelimited).fork(), n).join(),
             e.guildAndChannelFrecency &&
-                F.internalBinaryWrite(e.guildAndChannelFrecency, t.tag(12, r.O0.LengthDelimited).fork(), n).join(),
+                V.internalBinaryWrite(e.guildAndChannelFrecency, t.tag(12, r.O0.LengthDelimited).fork(), n).join(),
             e.emojiReactionFrecency &&
-                O.internalBinaryWrite(e.emojiReactionFrecency, t.tag(13, r.O0.LengthDelimited).fork(), n).join(),
+                L.internalBinaryWrite(e.emojiReactionFrecency, t.tag(13, r.O0.LengthDelimited).fork(), n).join(),
             e.pinnedEmojiPacks &&
-                N.internalBinaryWrite(e.pinnedEmojiPacks, t.tag(14, r.O0.LengthDelimited).fork(), n).join());
+                O.internalBinaryWrite(e.pinnedEmojiPacks, t.tag(14, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -125,12 +125,13 @@ let u = new c();
 class _ extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.FavoriteGIFs", [
-            { no: 1, name: "gifs", kind: "map", K: 9, V: { kind: "message", T: () => f } },
+            { no: 1, name: "gifs", kind: "map", K: 9, V: { kind: "message", T: () => I } },
             { no: 2, name: "hide_tooltip", kind: "scalar", T: 8 },
+            { no: 3, name: "categories", kind: "message", repeat: 1, T: () => f },
         ]);
     }
     create(e) {
-        let t = { gifs: {}, hideTooltip: !1 };
+        let t = { gifs: {}, hideTooltip: !1, categories: [] };
         return (
             globalThis.Object.defineProperty(t, s.$, { enumerable: !1, value: this }),
             void 0 !== e && (0, a.x)(this, t, e),
@@ -148,6 +149,9 @@ class _ extends l.G {
                     break;
                 case 2:
                     a.hideTooltip = e.bool();
+                    break;
+                case 3:
+                    a.categories.push(f.internalBinaryRead(e, e.uint32(), n));
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -171,7 +175,7 @@ class _ extends l.G {
                     a = t.string();
                     break;
                 case 2:
-                    s = f.internalBinaryRead(t, t.uint32(), n);
+                    s = I.internalBinaryRead(t, t.uint32(), n);
                     break;
                 default:
                     throw new globalThis.Error(
@@ -179,15 +183,17 @@ class _ extends l.G {
                     );
             }
         }
-        e[a ?? ""] = s ?? f.create();
+        e[a ?? ""] = s ?? I.create();
     }
     internalBinaryWrite(e, t, n) {
         for (let i of Object.keys(e.gifs))
             (t.tag(1, r.O0.LengthDelimited).fork().tag(1, r.O0.LengthDelimited).string(i),
                 t.tag(2, r.O0.LengthDelimited).fork(),
-                f.internalBinaryWrite(e.gifs[i], t, n),
+                I.internalBinaryWrite(e.gifs[i], t, n),
                 t.join().join());
         !1 !== e.hideTooltip && t.tag(2, r.O0.Varint).bool(e.hideTooltip);
+        for (let i = 0; i < e.categories.length; i++)
+            f.internalBinaryWrite(e.categories[i], t.tag(3, r.O0.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -195,16 +201,67 @@ class _ extends l.G {
 let E = new _();
 class A extends l.G {
     constructor() {
+        super("discord_protos.discord_users.v1.GIFCategory", [
+            { no: 1, name: "id", kind: "scalar", T: 9 },
+            { no: 2, name: "name", kind: "scalar", T: 9 },
+            { no: 3, name: "order", kind: "scalar", T: 13 },
+        ]);
+    }
+    create(e) {
+        let t = { id: "", name: "", order: 0 };
+        return (
+            globalThis.Object.defineProperty(t, s.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, a.x)(this, t, e),
+            t
+        );
+    }
+    internalBinaryRead(e, t, n, i) {
+        let a = i ?? this.create(),
+            s = e.pos + t;
+        for (; e.pos < s;) {
+            let [t, i] = e.tag();
+            switch (t) {
+                case 1:
+                    a.id = e.string();
+                    break;
+                case 2:
+                    a.name = e.string();
+                    break;
+                case 3:
+                    a.order = e.uint32();
+                    break;
+                default:
+                    let s = n.readUnknownField;
+                    if ("throw" === s)
+                        throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
+                    let l = e.skip(i);
+                    !1 !== s && (!0 === s ? r.f$.onRead : s)(this.typeName, a, t, i, l);
+            }
+        }
+        return a;
+    }
+    internalBinaryWrite(e, t, n) {
+        ("" !== e.id && t.tag(1, r.O0.LengthDelimited).string(e.id),
+            "" !== e.name && t.tag(2, r.O0.LengthDelimited).string(e.name),
+            0 !== e.order && t.tag(3, r.O0.Varint).uint32(e.order));
+        let i = n.writeUnknownFields;
+        return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
+    }
+}
+let f = new A();
+class h extends l.G {
+    constructor() {
         super("discord_protos.discord_users.v1.FavoriteGIF", [
             { no: 1, name: "format", kind: "enum", T: () => ["discord_protos.discord_users.v1.GIFType", d] },
             { no: 2, name: "src", kind: "scalar", T: 9 },
             { no: 3, name: "width", kind: "scalar", T: 13 },
             { no: 4, name: "height", kind: "scalar", T: 13 },
             { no: 5, name: "order", kind: "scalar", T: 13 },
+            { no: 6, name: "category_ids", kind: "scalar", repeat: 2, T: 9 },
         ]);
     }
     create(e) {
-        let t = { format: 0, src: "", width: 0, height: 0, order: 0 };
+        let t = { format: 0, src: "", width: 0, height: 0, order: 0, categoryIds: [] };
         return (
             globalThis.Object.defineProperty(t, s.$, { enumerable: !1, value: this }),
             void 0 !== e && (0, a.x)(this, t, e),
@@ -232,6 +289,9 @@ class A extends l.G {
                 case 5:
                     a.order = e.uint32();
                     break;
+                case 6:
+                    a.categoryIds.push(e.string());
+                    break;
                 default:
                     let s = n.readUnknownField;
                     if ("throw" === s)
@@ -248,12 +308,13 @@ class A extends l.G {
             0 !== e.width && t.tag(3, r.O0.Varint).uint32(e.width),
             0 !== e.height && t.tag(4, r.O0.Varint).uint32(e.height),
             0 !== e.order && t.tag(5, r.O0.Varint).uint32(e.order));
+        for (let n = 0; n < e.categoryIds.length; n++) t.tag(6, r.O0.LengthDelimited).string(e.categoryIds[n]);
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let f = new A();
-class h extends l.G {
+let I = new h();
+class p extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.FavoriteStickers", [
             { no: 1, name: "sticker_ids", kind: "scalar", repeat: 1, T: 6 },
@@ -296,11 +357,11 @@ class h extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let I = new h();
-class p extends l.G {
+let m = new p();
+class g extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.StickerFrecency", [
-            { no: 1, name: "stickers", kind: "map", K: 6, V: { kind: "message", T: () => D } },
+            { no: 1, name: "stickers", kind: "map", K: 6, V: { kind: "message", T: () => v } },
         ]);
     }
     create(e) {
@@ -339,7 +400,7 @@ class p extends l.G {
                     a = t.fixed64().toString();
                     break;
                 case 2:
-                    s = D.internalBinaryRead(t, t.uint32(), n);
+                    s = v.internalBinaryRead(t, t.uint32(), n);
                     break;
                 default:
                     throw new globalThis.Error(
@@ -347,20 +408,20 @@ class p extends l.G {
                     );
             }
         }
-        e[a ?? "0"] = s ?? D.create();
+        e[a ?? "0"] = s ?? v.create();
     }
     internalBinaryWrite(e, t, n) {
         for (let i of Object.keys(e.stickers))
             (t.tag(1, r.O0.LengthDelimited).fork().tag(1, r.O0.Bit64).fixed64(i),
                 t.tag(2, r.O0.LengthDelimited).fork(),
-                D.internalBinaryWrite(e.stickers[i], t, n),
+                v.internalBinaryWrite(e.stickers[i], t, n),
                 t.join().join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let m = new p();
-class g extends l.G {
+let T = new g();
+class S extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.FavoriteEmojis", [
             { no: 1, name: "emojis", kind: "scalar", repeat: 2, T: 9 },
@@ -396,8 +457,8 @@ class g extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let T = new g();
-class S extends l.G {
+let N = new S();
+class C extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.PinnedEmojiPacks", [
             { no: 1, name: "pack_ids", kind: "scalar", repeat: 1, T: 6 },
@@ -440,11 +501,11 @@ class S extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let N = new S();
-class C extends l.G {
+let O = new C();
+class R extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.EmojiFrecency", [
-            { no: 1, name: "emojis", kind: "map", K: 9, V: { kind: "message", T: () => D } },
+            { no: 1, name: "emojis", kind: "map", K: 9, V: { kind: "message", T: () => v } },
         ]);
     }
     create(e) {
@@ -483,7 +544,7 @@ class C extends l.G {
                     a = t.string();
                     break;
                 case 2:
-                    s = D.internalBinaryRead(t, t.uint32(), n);
+                    s = v.internalBinaryRead(t, t.uint32(), n);
                     break;
                 default:
                     throw new globalThis.Error(
@@ -491,23 +552,23 @@ class C extends l.G {
                     );
             }
         }
-        e[a ?? ""] = s ?? D.create();
+        e[a ?? ""] = s ?? v.create();
     }
     internalBinaryWrite(e, t, n) {
         for (let i of Object.keys(e.emojis))
             (t.tag(1, r.O0.LengthDelimited).fork().tag(1, r.O0.LengthDelimited).string(i),
                 t.tag(2, r.O0.LengthDelimited).fork(),
-                D.internalBinaryWrite(e.emojis[i], t, n),
+                v.internalBinaryWrite(e.emojis[i], t, n),
                 t.join().join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let O = new C();
-class R extends l.G {
+let L = new R();
+class y extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.ApplicationCommandFrecency", [
-            { no: 1, name: "application_commands", kind: "map", K: 9, V: { kind: "message", T: () => D } },
+            { no: 1, name: "application_commands", kind: "map", K: 9, V: { kind: "message", T: () => v } },
         ]);
     }
     create(e) {
@@ -546,7 +607,7 @@ class R extends l.G {
                     a = t.string();
                     break;
                 case 2:
-                    s = D.internalBinaryRead(t, t.uint32(), n);
+                    s = v.internalBinaryRead(t, t.uint32(), n);
                     break;
                 default:
                     throw new globalThis.Error(
@@ -554,20 +615,20 @@ class R extends l.G {
                     );
             }
         }
-        e[a ?? ""] = s ?? D.create();
+        e[a ?? ""] = s ?? v.create();
     }
     internalBinaryWrite(e, t, n) {
         for (let i of Object.keys(e.applicationCommands))
             (t.tag(1, r.O0.LengthDelimited).fork().tag(1, r.O0.LengthDelimited).string(i),
                 t.tag(2, r.O0.LengthDelimited).fork(),
-                D.internalBinaryWrite(e.applicationCommands[i], t, n),
+                v.internalBinaryWrite(e.applicationCommands[i], t, n),
                 t.join().join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let L = new R();
-class y extends l.G {
+let D = new y();
+class b extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.FrecencyItem", [
             { no: 1, name: "total_uses", kind: "scalar", T: 13 },
@@ -626,8 +687,8 @@ class y extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let D = new y();
-class b extends l.G {
+let v = new b();
+class P extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.FavoriteSoundboardSounds", [
             { no: 1, name: "sound_ids", kind: "scalar", repeat: 1, T: 6 },
@@ -683,11 +744,11 @@ class b extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let v = new b();
-class P extends l.G {
+let M = new P();
+class U extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.HeardSoundFrecency", [
-            { no: 1, name: "heard_sounds", kind: "map", K: 9, V: { kind: "message", T: () => D } },
+            { no: 1, name: "heard_sounds", kind: "map", K: 9, V: { kind: "message", T: () => v } },
         ]);
     }
     create(e) {
@@ -726,7 +787,7 @@ class P extends l.G {
                     a = t.string();
                     break;
                 case 2:
-                    s = D.internalBinaryRead(t, t.uint32(), n);
+                    s = v.internalBinaryRead(t, t.uint32(), n);
                     break;
                 default:
                     throw new globalThis.Error(
@@ -734,23 +795,23 @@ class P extends l.G {
                     );
             }
         }
-        e[a ?? ""] = s ?? D.create();
+        e[a ?? ""] = s ?? v.create();
     }
     internalBinaryWrite(e, t, n) {
         for (let i of Object.keys(e.heardSounds))
             (t.tag(1, r.O0.LengthDelimited).fork().tag(1, r.O0.LengthDelimited).string(i),
                 t.tag(2, r.O0.LengthDelimited).fork(),
-                D.internalBinaryWrite(e.heardSounds[i], t, n),
+                v.internalBinaryWrite(e.heardSounds[i], t, n),
                 t.join().join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let M = new P();
-class U extends l.G {
+let w = new U();
+class G extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.PlayedSoundFrecency", [
-            { no: 1, name: "played_sounds", kind: "map", K: 9, V: { kind: "message", T: () => D } },
+            { no: 1, name: "played_sounds", kind: "map", K: 9, V: { kind: "message", T: () => v } },
         ]);
     }
     create(e) {
@@ -789,7 +850,7 @@ class U extends l.G {
                     a = t.string();
                     break;
                 case 2:
-                    s = D.internalBinaryRead(t, t.uint32(), n);
+                    s = v.internalBinaryRead(t, t.uint32(), n);
                     break;
                 default:
                     throw new globalThis.Error(
@@ -797,23 +858,23 @@ class U extends l.G {
                     );
             }
         }
-        e[a ?? ""] = s ?? D.create();
+        e[a ?? ""] = s ?? v.create();
     }
     internalBinaryWrite(e, t, n) {
         for (let i of Object.keys(e.playedSounds))
             (t.tag(1, r.O0.LengthDelimited).fork().tag(1, r.O0.LengthDelimited).string(i),
                 t.tag(2, r.O0.LengthDelimited).fork(),
-                D.internalBinaryWrite(e.playedSounds[i], t, n),
+                v.internalBinaryWrite(e.playedSounds[i], t, n),
                 t.join().join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let w = new U();
-class G extends l.G {
+let x = new G();
+class k extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.ApplicationFrecency", [
-            { no: 1, name: "applications", kind: "map", K: 9, V: { kind: "message", T: () => D } },
+            { no: 1, name: "applications", kind: "map", K: 9, V: { kind: "message", T: () => v } },
         ]);
     }
     create(e) {
@@ -852,7 +913,7 @@ class G extends l.G {
                     a = t.string();
                     break;
                 case 2:
-                    s = D.internalBinaryRead(t, t.uint32(), n);
+                    s = v.internalBinaryRead(t, t.uint32(), n);
                     break;
                 default:
                     throw new globalThis.Error(
@@ -860,23 +921,23 @@ class G extends l.G {
                     );
             }
         }
-        e[a ?? ""] = s ?? D.create();
+        e[a ?? ""] = s ?? v.create();
     }
     internalBinaryWrite(e, t, n) {
         for (let i of Object.keys(e.applications))
             (t.tag(1, r.O0.LengthDelimited).fork().tag(1, r.O0.LengthDelimited).string(i),
                 t.tag(2, r.O0.LengthDelimited).fork(),
-                D.internalBinaryWrite(e.applications[i], t, n),
+                v.internalBinaryWrite(e.applications[i], t, n),
                 t.join().join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let x = new G();
-class k extends l.G {
+let F = new k();
+class B extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.GuildAndChannelFrecency", [
-            { no: 1, name: "guild_and_channels", kind: "map", K: 6, V: { kind: "message", T: () => D } },
+            { no: 1, name: "guild_and_channels", kind: "map", K: 6, V: { kind: "message", T: () => v } },
         ]);
     }
     create(e) {
@@ -915,7 +976,7 @@ class k extends l.G {
                     a = t.fixed64().toString();
                     break;
                 case 2:
-                    s = D.internalBinaryRead(t, t.uint32(), n);
+                    s = v.internalBinaryRead(t, t.uint32(), n);
                     break;
                 default:
                     throw new globalThis.Error(
@@ -923,17 +984,17 @@ class k extends l.G {
                     );
             }
         }
-        e[a ?? "0"] = s ?? D.create();
+        e[a ?? "0"] = s ?? v.create();
     }
     internalBinaryWrite(e, t, n) {
         for (let i of Object.keys(e.guildAndChannels))
             (t.tag(1, r.O0.LengthDelimited).fork().tag(1, r.O0.Bit64).fixed64(i),
                 t.tag(2, r.O0.LengthDelimited).fork(),
-                D.internalBinaryWrite(e.guildAndChannels[i], t, n),
+                v.internalBinaryWrite(e.guildAndChannels[i], t, n),
                 t.join().join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let F = new k();
-n.d(t, {}, { Do: m, F1: F, Q8: O, Qn: v, TL: d, Zc: L, aw: u, cC: x, gW: T, kc: w, tC: f, tQ: I, uz: E, zT: D });
+let V = new B();
+n.d(t, {}, { Do: T, F1: V, Q8: L, Qn: M, TL: d, Zc: D, aw: u, cC: F, gW: N, kc: x, tC: I, tQ: m, uz: E, zT: v });
