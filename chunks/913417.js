@@ -267,7 +267,7 @@ function e3(e, t) {
     (0, e2.P0)({ text: e, variant: "success" === t ? "success" : "critical" });
 }
 var e5 = n(718912);
-function e8(e, t, n) {
+function e6(e, t, n) {
     return {
         id: e,
         label: t,
@@ -280,8 +280,8 @@ function e8(e, t, n) {
         },
     };
 }
-let e6 = [
-    e8("open", e5.default.yLZjcu),
+let e8 = [
+    e6("open", e5.default.yLZjcu),
     {
         id: "reset",
         label: e5.default["2DL3aX"],
@@ -292,11 +292,11 @@ let e6 = [
                 : e3(ez.intl.string(ez.t.fEptJP), "failure");
         },
     },
-    e8("open-fake-data", e5.default.kPBZ5M, e0.FAKE_DATA),
-    e8("open-global-stats", e5.default.UwiUbM, e0.GLOBAL_STATS),
-    e8("open-zero-stats", e5.default.BYW9oX, e0.ZERO_STATS),
+    e6("open-fake-data", e5.default.kPBZ5M, e0.FAKE_DATA),
+    e6("open-global-stats", e5.default.UwiUbM, e0.GLOBAL_STATS),
+    e6("open-zero-stats", e5.default.BYW9oX, e0.ZERO_STATS),
 ];
-e8("open-unavailable", e5.default["58TARv"], e0.UNAVAILABLE);
+e6("open-unavailable", e5.default["58TARv"], e0.UNAVAILABLE);
 let e7 = ["reset"];
 var e9 = n(547507),
     e4 = n(641214);
@@ -311,9 +311,9 @@ function tt(e) {
                 case "off":
                     return [];
                 case "reset_only":
-                    return e6.filter((e) => e7.includes(e.id));
+                    return e8.filter((e) => e7.includes(e.id));
                 case "all":
-                    return e6;
+                    return e8;
             }
         })(n),
         r = (0, c.bG)([e$.A], () => e$.A.isFetching);
@@ -687,15 +687,15 @@ var tW = n(971217),
     t2 = n(736653),
     t3 = n(439174),
     t5 = n(270060),
-    t8 = n(105909),
-    t6 = n(682901);
+    t6 = n(105909),
+    t8 = n(682901);
 function t7() {
-    let e = (0, t8.Xb)(),
+    let e = (0, t6.Xb)(),
         t = (0, t5.h)();
     if (null == e || !t) return null;
     let n = new Date().getTime();
-    for (let t = t6.sp.length - 1; t >= 0; t--) {
-        let i = t6.VD[t6.sp[t]],
+    for (let t = t8.sp.length - 1; t >= 0; t--) {
+        let i = t8.VD[t8.sp[t]],
             l = new Date(e);
         if ((l.setMonth(l.getMonth() + i.tenureReqNumMonths), l.setHours(l.getHours() + 30), n > l.getTime()))
             if (n - l.getTime() < 6048e5) return i.id;
@@ -704,45 +704,45 @@ function t7() {
     return null;
 }
 let t9 = {
-        [t6.Ac.PREMIUM_TENURE_1_MONTH]: { dark: " #D76C1F, #F79C53", light: " #8E2A0B, #D4681C" },
-        [t6.Ac.PREMIUM_TENURE_3_MONTH]: { dark: " #8F9E9E, #C0CBD1", light: " #53555F, #697979" },
-        [t6.Ac.PREMIUM_TENURE_6_MONTH]: { dark: " #ED8200, #FFCE46", light: " #744400, #CC7000" },
-        [t6.Ac.PREMIUM_TENURE_12_MONTH]: { dark: " #36AAFF, #7BE7CB", light: " #006394, #0089EB" },
-        [t6.Ac.PREMIUM_TENURE_24_MONTH]: { dark: " #8670FF, #C2BDFF", light: " #5423CC, #8670FF" },
-        [t6.Ac.PREMIUM_TENURE_36_MONTH]: { dark: " #009423, #67FF33", light: " #005C15, #009E25" },
-        [t6.Ac.PREMIUM_TENURE_60_MONTH]: { dark: " #E83068, #FF8F70", light: " #881141, #DD1852" },
-        [t6.Ac.PREMIUM_TENURE_72_MONTH]: { dark: " #829AE8, #DDB4FF, #A2D6FF", light: " #6881D4, #956CB8, #5491A0" },
+        [t8.Ac.PREMIUM_TENURE_1_MONTH]: { dark: " #D76C1F, #F79C53", light: " #8E2A0B, #D4681C" },
+        [t8.Ac.PREMIUM_TENURE_3_MONTH]: { dark: " #8F9E9E, #C0CBD1", light: " #53555F, #697979" },
+        [t8.Ac.PREMIUM_TENURE_6_MONTH]: { dark: " #ED8200, #FFCE46", light: " #744400, #CC7000" },
+        [t8.Ac.PREMIUM_TENURE_12_MONTH]: { dark: " #36AAFF, #7BE7CB", light: " #006394, #0089EB" },
+        [t8.Ac.PREMIUM_TENURE_24_MONTH]: { dark: " #8670FF, #C2BDFF", light: " #5423CC, #8670FF" },
+        [t8.Ac.PREMIUM_TENURE_36_MONTH]: { dark: " #009423, #67FF33", light: " #005C15, #009E25" },
+        [t8.Ac.PREMIUM_TENURE_60_MONTH]: { dark: " #E83068, #FF8F70", light: " #881141, #DD1852" },
+        [t8.Ac.PREMIUM_TENURE_72_MONTH]: { dark: " #829AE8, #DDB4FF, #A2D6FF", light: " #6881D4, #956CB8, #5491A0" },
     },
     t4 = {
-        [t6.Ac.PREMIUM_TENURE_1_MONTH]: {
+        [t8.Ac.PREMIUM_TENURE_1_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/76b6239d8631db63ae8ddfae2959791fe02bcc550c376cb35d77ef9df1a62ee5.webm",
             light: "https://cdn.discordapp.com/assets/content/f09f5aa678c2d463109f0ca84a572646c1b6b21974865e84ac92f3c3a3f50b87.webm",
         },
-        [t6.Ac.PREMIUM_TENURE_3_MONTH]: {
+        [t8.Ac.PREMIUM_TENURE_3_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/333650072ffe3aa581594ad0a78d525ce57e9e34bd236acb81db8b75aa25df7c.webm",
             light: "https://cdn.discordapp.com/assets/content/adb6e9b17112ca46167a49c50860b17c3aae5f0e56be9c82baa62ffdd664ad24.webm",
         },
-        [t6.Ac.PREMIUM_TENURE_6_MONTH]: {
+        [t8.Ac.PREMIUM_TENURE_6_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/279e3118d1cfcc6cfa8decab76b4153e4c3c1eff8a2e77888ae51b96c7292888.webm",
             light: "https://cdn.discordapp.com/assets/content/e2d18cff69e5718d2836557c0089cf5056f5e833e25e28b6e98bdbc1503d726f.webm",
         },
-        [t6.Ac.PREMIUM_TENURE_12_MONTH]: {
+        [t8.Ac.PREMIUM_TENURE_12_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/74b1267eebcf0dcd18ac9fb16c89d231604489cfa3d0eebcd71a4c24962e3538.webm",
             light: "https://cdn.discordapp.com/assets/content/20265cc95d50db21c86b4a217c967c535561fcb6bfa733df6ba1d0393ca5f980.webm",
         },
-        [t6.Ac.PREMIUM_TENURE_24_MONTH]: {
+        [t8.Ac.PREMIUM_TENURE_24_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/68ae410145a1ab508c52f2431e5f808b4cd60d89d74d41f07d6a85ce75106a2a.webm",
             light: "https://cdn.discordapp.com/assets/content/7aba50f994ce9e66bacabe14aafb881e43997136887f81054f1f025f032f7aea.webm",
         },
-        [t6.Ac.PREMIUM_TENURE_36_MONTH]: {
+        [t8.Ac.PREMIUM_TENURE_36_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/03f8fb27edf5fc0c15d71326623a871339eab9fc36316afab2fcce955049d726.webm",
             light: "https://cdn.discordapp.com/assets/content/566f4db88f64218ac2df0ac3af6bbc975dcd25044e5fdceb0ee8889b2b13c86c.webm",
         },
-        [t6.Ac.PREMIUM_TENURE_60_MONTH]: {
+        [t8.Ac.PREMIUM_TENURE_60_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/d2e0f57d4f0054e58fa2b13a28e2ccef6168ffd752760b84feff4da9b076912a.webm",
             light: "https://cdn.discordapp.com/assets/content/2bbcfd689cc2c402457c21c93b81c98537936d7e54ac6ac46d6a3133519b0101.webm",
         },
-        [t6.Ac.PREMIUM_TENURE_72_MONTH]: {
+        [t8.Ac.PREMIUM_TENURE_72_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/2d56eadb5dd14d8bc5d74a55d04cef85bfc2d083b6b0ea53f389c9f34993237a.webm",
             light: "https://cdn.discordapp.com/assets/content/c5e4aed8b111912db02d0aa12a73d162720f27aaf432000378344e94cde1ec65.webm",
         },
@@ -763,9 +763,9 @@ function nn() {
                     currentBadgeTextGradient: t ? n?.dark : n?.light,
                     levelUpVideoSrc: t ? i?.dark : i?.light,
                 },
-                r = t6.sp.indexOf(e);
+                r = t8.sp.indexOf(e);
             if (r > 0) {
-                let e = t6.sp[r - 1],
+                let e = t8.sp[r - 1],
                     n = t9[e];
                 ((l.prevBadge = (0, t3.e0)(e)), (l.prevBadgeTextGradient = t ? n?.dark : n?.light));
             }
@@ -1054,8 +1054,8 @@ var nW = n(628284),
     n2 = n(661439),
     n3 = n(385113),
     n5 = n(352003),
-    n8 = n(429913),
-    n6 = n(334074),
+    n6 = n(429913),
+    n8 = n(334074),
     n7 = n(633075),
     n9 = n(667049),
     n4 = n(46653),
@@ -1076,7 +1076,7 @@ function ir(e) {
             let t = (0, c.bG)([n4.default], () => n4.default.getId()),
                 n = (0, n9.A)(t),
                 i = l.useMemo(() => n.filter((e) => e instanceof n7.R), [n]),
-                r = (0, n8.A)(e),
+                r = (0, n6.A)(e),
                 a = l.useMemo(() => r.filter(it.Vq), [r]),
                 s = (0, c.cf)([ie.A], () => {
                     let t = {};
@@ -1094,10 +1094,10 @@ function ir(e) {
                         return null != n && e - n < 7776e6;
                     });
                 }, [a, i, s]),
-                { eligibleToShow: u, markAsDismissed: m } = (0, n6.hj)({
+                { eligibleToShow: u, markAsDismissed: m } = (0, n8.hj)({
                     applications: o,
                     dismissibleContent: d.M.APP_WIDGET_V2_PROFILE_UPSELL_COACHMARK,
-                    cooldownConfig: n6.SH,
+                    cooldownConfig: n8.SH,
                 });
             return {
                 eligibleApplications: l.useMemo(() => o.filter((e) => u.includes(e.id)), [o, u]),
@@ -2269,7 +2269,7 @@ function i5(e) {
         { analyticsLocations: a } = (0, P.Ay)(),
         s = (0, l.useRef)(null),
         o = (0, c.bG)([iJ.A], () => iJ.A.isFocused()),
-        u = (0, iZ.L)(t6.PremiumTypes.TIER_2),
+        u = (0, iZ.L)(t8.PremiumTypes.TIER_2),
         d = (0, l.useCallback)(() => {
             t(ii.i.TAKE_ACTION);
             let e = eM.default.getCurrentUser();
@@ -2309,8 +2309,8 @@ function i5(e) {
         ],
     });
 }
-var i8 = n(45780),
-    i6 = n(696451),
+var i6 = n(45780),
+    i8 = n(696451),
     i7 = n(71393),
     i9 = n(685073),
     i4 = n(73153);
@@ -2442,8 +2442,8 @@ function ld(e) {
 }
 function lm(e) {
     let { recentlyLeveledTenureBadge: t, markAsDismissed: n, targetElementRef: r, shouldShow: a } = e,
-        s = t6.sp.indexOf(t),
-        o = (0, lc.I)(t6.sp[s > 0 ? s - 1 : s]).ambient,
+        s = t8.sp.indexOf(t),
+        o = (0, lc.I)(t8.sp[s > 0 ? s - 1 : s]).ambient,
         u = (0, l.useCallback)(() => {
             (n(ii.i.TAKE_ACTION),
                 t0.A.setState({ shouldRenderTenureLevelUp: !0 }),
@@ -2452,7 +2452,7 @@ function lm(e) {
         c = (0, l.useCallback)(() => {
             n(ii.i.USER_DISMISS);
         }, [n]),
-        d = t6.VD[t],
+        d = t8.VD[t],
         m = ez.intl.formatToPlainString(ez.t.ewkaVR, {
             timeMilestone: (0, lu.T)(d.id, d.tenureReqNumMonths)?.toLocaleLowerCase(),
         }),
@@ -2508,9 +2508,9 @@ function lh(e) {
         [r, a] = (function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 { shouldShow: n = !0 } = t,
-                i = (0, i8.G$)(d.V.ADOPT_CLAN_IDENTITY_NOTICE, e ?? ""),
+                i = (0, i6.G$)(d.V.ADOPT_CLAN_IDENTITY_NOTICE, e ?? ""),
                 l = (0, c.bG)(
-                    [i7.A, eM.default, i6.Ay],
+                    [i7.A, eM.default, i8.Ay],
                     () => {
                         if (null === e) return !1;
                         let t = i7.A.getGuild(e);
@@ -2521,7 +2521,7 @@ function lh(e) {
                             (n.primaryGuild?.identityGuildId === t.id && n.primaryGuild?.tag === t.profile.tag)
                         )
                             return !1;
-                        let i = i6.Ay.getMember(e, n.id);
+                        let i = i8.Ay.getMember(e, n.id);
                         return null != i && !i.isPending;
                     },
                     [e],
@@ -3033,8 +3033,8 @@ function l2(e) {
 }
 var l3 = n(88001),
     l5 = n(707328),
-    l8 = n(438705);
-function l6(e) {
+    l6 = n(438705);
+function l8(e) {
     let { targetElementRef: t, shouldShow: n, onDismiss: r } = e,
         a = l.useCallback(() => {
             (r(), (0, tl.openUserSettings)(ti.X.SUBSCRIPTIONS_PANEL));
@@ -3044,7 +3044,7 @@ function l6(e) {
         position: "top",
         caretConfig: { align: "start" },
         size: "md",
-        graphic: { type: "image", src: l8 },
+        graphic: { type: "image", src: l6 },
         shouldShow: n,
         title: ez.intl.format(l5.default.bx8sR9, { premiumGroupProductName: (0, l3.DP)() }),
         body: ez.intl.format(l5.default.Pw4OFZ, { premiumGroupProductName: (0, l3.DP)() }),
@@ -3118,7 +3118,7 @@ function rt(e) {
         }, [a]),
         g = ed.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, re.A)("1796333149055", !0);
+        let e = (0, re.A)("1796333199206", !0);
         t =
             null != e
                 ? ez.intl.formatToPlainString(ez.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
@@ -3141,7 +3141,7 @@ function rt(e) {
                     ...E.events,
                     plated: null != c,
                 }),
-                (0, i.jsx)(l6, { targetElementRef: m, shouldShow: f, onDismiss: () => p(!1) }),
+                (0, i.jsx)(l8, { targetElementRef: m, shouldShow: f, onDismiss: () => p(!1) }),
                 (0, i.jsx)(lW, { targetElementRef: m }),
                 (0, i.jsx)(i$.Ay, {
                     contentTypes: o,
