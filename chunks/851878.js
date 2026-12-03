@@ -1,4 +1,4 @@
-(n.d(t, { A: () => x }), n(574332));
+(n.d(t, { A: () => k }), n(574332));
 var i = n(439372),
     r = n(372058),
     a = n(377840),
@@ -45,34 +45,35 @@ var A = n(292572),
         variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
     }));
 var N = n(637893),
-    C = n(227327);
-let O = new Set();
-function R(e, t) {
-    O.has(e) ||
-        (O.add(e),
+    C = n(137277),
+    O = n(227327);
+let R = new Set();
+function L(e, t) {
+    R.has(e) ||
+        (R.add(e),
         (0, m.f)(async () => {
             try {
                 await t();
             } finally {
-                O.delete(e);
+                R.delete(e);
             }
         }));
 }
-var L = n(734057),
-    y = n(168543);
-let D = (0, S.mj)({
+var y = n(734057),
+    D = n(168543);
+let b = (0, S.mj)({
     name: "2026-11-profile-embed-rendering-mobile",
     kind: "user",
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var b = n(917445);
-let v = "MessageCodedLinkManager";
+var v = n(917445);
+let P = "MessageCodedLinkManager";
 n(299091);
-var P = n(780788),
-    M = n(818348);
-function U(e, t) {
-    let n = (0, P.Ay)(e);
+var M = n(780788),
+    U = n(818348);
+function w(e, t) {
+    let n = (0, M.Ay)(e);
     null != n &&
         0 !== n.length &&
         n.forEach((e) => {
@@ -110,16 +111,16 @@ function U(e, t) {
                         if (
                             !(n
                                 ? (function (e) {
-                                      let { enabled: t } = D.getConfig({ location: e });
+                                      let { enabled: t } = b.getConfig({ location: e });
                                       return t;
-                                  })(v)
-                                : (0, y.l)(v))
+                                  })(P)
+                                : (0, D.l)(P))
                         )
                             return;
-                        let i = null == t ? void 0 : (L.A.getChannel(t)?.guild_id ?? void 0);
+                        let i = null == t ? void 0 : (y.A.getChannel(t)?.guild_id ?? void 0);
                         (0, m.f)(async () => {
                             try {
-                                await (0, b.A)(e, void 0, { guildId: i, withMutualGuilds: !0, withMutualFriends: !0 });
+                                await (0, v.A)(e, void 0, { guildId: i, withMutualGuilds: !0, withMutualFriends: !0 });
                             } catch {}
                         });
                     })(i, t);
@@ -127,13 +128,13 @@ function U(e, t) {
                 case p.I.GAME_ORGANIZATION_INVITE:
                     (0, r.bz)("MessageCodedLinkManager") &&
                         (0, m.f)(async () => {
-                            (await E.fetchMany([i]), (0, a.A)(i).catch(M.tE));
+                            (await E.fetchMany([i]), (0, a.A)(i).catch(U.tE));
                         });
                     break;
                 case p.I.SOCIAL_LAYER_STOREFRONT:
                 case p.I.SOCIAL_LAYER_STOREFRONT_APP:
                     !(function (e, t) {
-                        let n = (0, C.rg)(t);
+                        let n = (0, O.rg)(t);
                         if (null == n) return;
                         let i =
                             e === p.I.SOCIAL_LAYER_STOREFRONT_APP
@@ -141,7 +142,7 @@ function U(e, t) {
                                 : { type: "guild", guildId: n.scopeId };
                         if (n.skuIds.length > 1) {
                             if (!(0, N.x)("resolveStorefrontCodedLink")) return;
-                            R(`${e}:${n.scopeId}`, async () => {
+                            L(`${e}:${n.scopeId}`, async () => {
                                 "application" === i.type
                                     ? await (0, T.ap)(i.applicationId, { eager: !1 })
                                     : await (0, T.Rw)(i.guildId, { eager: !1 });
@@ -152,9 +153,13 @@ function U(e, t) {
                         null != g.A.get(r) ||
                             g.A.isFetching(r) ||
                             g.A.didFetchingSkuFail(r) ||
-                            (I.h.dispatch({ type: "STORE_LISTINGS_FETCH_START", skuId: r, withGoogleSkuIds: void 0 }),
-                            R((0, C.m5)([r], n.scopeId), async () => {
-                                let e = {};
+                            (I.h.dispatch({
+                                type: "STORE_LISTINGS_FETCH_START",
+                                skuId: r,
+                                withGoogleSkuIds: (0, C.A)().withGoogleSkuIds,
+                            }),
+                            L((0, O.m5)([r], n.scopeId), async () => {
+                                let e = (0, C.A)();
                                 "application" === i.type
                                     ? await (0, T.Pp)(i.applicationId, r, e)
                                     : await (0, T.qf)(i.guildId, r, e);
@@ -168,16 +173,16 @@ function U(e, t) {
             }
         });
 }
-function w(e) {
-    (U(e.content ?? null, e.channel_id),
+function G(e) {
+    (w(e.content ?? null, e.channel_id),
         e.message_snapshots?.forEach((t) => {
             let { message: n } = t;
-            return U(n.content, e.channel_id);
+            return w(n.content, e.channel_id);
         }));
 }
-class G extends i.A {
+class x extends i.A {
     constructor() {
-        (super(), (0, h.A)(this, w));
+        (super(), (0, h.A)(this, G));
     }
 }
-let x = new G();
+let k = new x();

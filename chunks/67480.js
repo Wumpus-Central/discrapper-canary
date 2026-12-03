@@ -19,7 +19,8 @@ function f(e) {
                 (null == t.price && null != n.price && (t.price = n.price),
                 0 === Object.keys(t.prices).length && Object.keys(n.prices).length > 0 && (t.prices = n.prices),
                 null == t.orbsReward && null != n.orbsReward && (t.orbsReward = n.orbsReward),
-                0 === t.eligibleOffers.length && n.eligibleOffers.length > 0 && (t.eligibleOffers = n.eligibleOffers)),
+                0 === t.eligibleOffers.length && n.eligibleOffers.length > 0 && (t.eligibleOffers = n.eligibleOffers),
+                null == t.googleSkuIds && null != n.googleSkuIds && (t.googleSkuIds = n.googleSkuIds)),
             t);
     (_.set(e.id, i),
         d.delete(e.id),
