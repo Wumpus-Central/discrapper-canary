@@ -4346,24 +4346,6 @@
     }
   },
   {
-    "name": "2026-10-collectibles-upgraded-search",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false,
-      "searchBarWidthPx": null
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true,
-        "searchBarWidthPx": null
-      }
-    }
-  },
-  {
     "name": "2026-10-conjure-clips-library",
     "kind": "user",
     "defaultConfig": {
