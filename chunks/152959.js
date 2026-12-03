@@ -1,46 +1,67 @@
 var a = n(582128),
-    i = n(359787),
-    r = n(856383);
-let l = !1,
-    s = null,
-    o = null,
-    d = new Set();
-function u() {
-    return (s ??= (async () => {
-        (await (0, i.Ts)(), (l = !0), d.forEach((e) => e()));
-    })());
+    r = n(158390),
+    i = n(856383),
+    l = n(602345);
+let s = !1,
+    o = 0,
+    u = null,
+    d = new Set(),
+    c = new r.A(2e3, 3e4);
+function f() {
+    return (
+        u ??
+        (function e() {
+            let t = (async function (t) {
+                try {
+                    await (0, l.P)();
+                } catch (a) {
+                    let n = a instanceof l.X ? a : new l.X(a);
+                    throw (i.A.captureException(n), n.retryable && t <= 3 && c.fail(e), n);
+                }
+                (c.succeed(), (s = !0), d.forEach((e) => e()));
+            })((o += 1));
+            return (
+                !(async function (e) {
+                    try {
+                        await e;
+                    } catch {}
+                })(t),
+                (u = t),
+                t
+            );
+        })()
+    );
 }
-function c() {
-    return l;
+function b() {
+    return s;
+}
+function g(e) {
+    return (
+        d.add(e),
+        () => {
+            d.delete(e);
+        }
+    );
 }
 n.d(
     t,
     {},
     {
-        YK: c,
+        WS: g,
+        YK: b,
         bf: function (e) {
-            e && !l && a.use(u());
+            e && !s && a.use(f());
         },
-        initNativeMarkdown: u,
+        initNativeMarkdown: f,
         n9: function (e) {
             let t = a.useCallback(
-                (t) => (
-                    d.add(t),
-                    e &&
-                        (o ??= (async () => {
-                            try {
-                                await u();
-                            } catch (e) {
-                                r.A.captureException(e);
-                            }
-                        })()),
-                    () => {
-                        d.delete(t);
-                    }
-                ),
+                (t) => {
+                    let n = g(t);
+                    return (e && f(), n);
+                },
                 [e],
             );
-            return a.useSyncExternalStore(t, c);
+            return a.useSyncExternalStore(t, b);
         },
     },
 );

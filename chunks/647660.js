@@ -1,8 +1,8 @@
-t.d(n, { A: () => eX, N: () => eU });
+t.d(n, { A: () => eY, N: () => eV });
 var l = t(477900),
     r = t(582128),
     i = t(621902),
-    a = t(359787),
+    a = t(670934),
     u = t(292442),
     s = t(834730),
     o = t(791606),
@@ -16,8 +16,8 @@ var l = t(477900),
     v = t(624479),
     g = t(304072),
     j = t(143145),
-    I = t(441136),
-    y = t(957565),
+    y = t(441136),
+    I = t(957565),
     A = t(165648),
     C = t(969490);
 function k(e) {
@@ -25,7 +25,7 @@ function k(e) {
         [t, r] = (0, g.A)(!1, 2e3);
     return (0, l.jsx)(p.D, {
         onClick: function () {
-            (0, y.C)(
+            (0, I.C)(
                 n,
                 () => r(!0),
                 () => r(!1),
@@ -84,21 +84,21 @@ var $ = t(588975),
     B = t(679164),
     D = t(734057),
     R = t(889558),
-    Q = t(376943);
-function Z(e) {
-    let n = Q.En.exec(e);
+    K = t(376943);
+function Q(e) {
+    let n = K.En.exec(e);
     if (null != n) {
         let [, e, t, l, r] = n;
         return { guildId: e, channelId: l, messageId: r, parentChannelId: t, conversationId: void 0 };
     }
-    let t = Q.BM.exec(e);
+    let t = K.BM.exec(e);
     if (null == t) return null;
     let [, l, r, i, a] = t;
     return null == r || /\D/.test(r) || (null != i && /\D/.test(i))
         ? null
-        : { guildId: l, channelId: r, messageId: i, parentChannelId: void 0, conversationId: (0, Q.te)(a) };
+        : { guildId: l, channelId: r, messageId: i, parentChannelId: void 0, conversationId: (0, K.te)(a) };
 }
-var K = t(333421),
+var Z = t(333421),
     U = t(100392),
     V = t(836156);
 let X = /^dev:\/\//i,
@@ -132,7 +132,7 @@ function et(e) {
                   ? (0, l.jsx)(O, { url: n })
                   : (0, V.i)(n)
                     ? (0, l.jsx)(ee, { url: n })
-                    : (0, K.my)(n)
+                    : (0, Z.my)(n)
                       ? (0, l.jsx)(en, { url: n })
                       : null;
     return null == t ? null : (0, l.jsx)(r.Suspense, { fallback: null, children: t });
@@ -154,8 +154,8 @@ var el = t(192308),
     ev = t(753502),
     eg = t(317525),
     ej = t(71393),
-    eI = t(994500),
-    ey = t(287809),
+    ey = t(994500),
+    eI = t(287809),
     eA = t(147036),
     eC = t(403362),
     ek = t(240248);
@@ -175,16 +175,16 @@ function eS(e) {
             parentName: m,
             parentIconType: p,
         } = (0, b.cf)(
-            [D.A, ey.default, eI.A],
+            [D.A, eI.default, ey.A],
             () => {
                 let e = D.A.getChannel(t),
                     n = e?.isForumPost() ? D.A.getChannel(e.parent_id) : void 0;
                 return {
-                    name: null != e ? (0, ek.EJ)((0, er.m1)(e, ey.default, eI.A), 32) : void 0,
+                    name: null != e ? (0, ek.EJ)((0, er.m1)(e, eI.default, ey.A), 32) : void 0,
                     iconType: (0, eA.QG)(e),
                     isForumPost: e?.isForumPost(),
-                    hasAccess: null == e || (0, Q.nc)(e),
-                    parentName: null != n ? (0, ek.EJ)((0, er.m1)(n, ey.default, eI.A), 32) : void 0,
+                    hasAccess: null == e || (0, K.nc)(e),
+                    parentName: null != n ? (0, ek.EJ)((0, er.m1)(n, eI.default, ey.A), 32) : void 0,
                     parentIconType: null != n ? (0, eA.QG)(n) : void 0,
                 };
             },
@@ -194,19 +194,19 @@ function eS(e) {
         v = x?.noStyleAndInteraction !== !0,
         g = (0, em.A)({ channelId: t, messageId: i }),
         j = v && null == i;
-    function I(e) {
+    function y(e) {
         let n = D.A.getChannel(t);
         null != n && (0, ev.A)(e, n);
     }
     if (null == c) return;
-    let y = r === x?.guildId || null == r,
+    let I = r === x?.guildId || null == r,
         A = (0, l.jsx)(ec.A, {
             iconType: c,
             children: o ?? (0, l.jsx)("em", { children: ew.intl.string(ew.t.J90oLW) }),
         }),
         C = (0, l.jsx)(ec.A, { iconType: h ? "post" : "message" });
     if (f || u.isSubscriptionGated)
-        if (y || null == s || null == o)
+        if (I || null == s || null == o)
             if (null != i) {
                 let e = h && null != m && null != p;
                 n = (0, l.jsxs)(l.Fragment, {
@@ -231,8 +231,8 @@ function eS(e) {
             : void 0,
         onContextMenu: v ? g : void 0,
         onMouseDown: j ? ev.q : void 0,
-        onClickCapture: j ? I : void 0,
-        onAuxClick: j ? I : void 0,
+        onClickCapture: j ? y : void 0,
+        onAuxClick: j ? y : void 0,
         className: "channelMention",
         children: n,
     });
@@ -349,53 +349,54 @@ function eG(e) {
 var eT = t(886609),
     eH = t(678473),
     eq = t(379418),
-    eJ = t(152959);
+    eJ = t(152959),
+    e_ = t(602345);
 t(321073);
-var e_ = t(448767),
-    eW = t(886737);
-function eB(e) {
+var eW = t(448767),
+    eB = t(886737);
+function eD(e) {
     return "link" === e.type;
 }
-function eD(e) {
+function eR(e) {
     switch (e.type) {
         case "paragraph":
-            return { ...e, value: eR(e.value) };
+            return { ...e, value: eK(e.value) };
         case "heading":
-            return { ...e, value: { ...e.value, content: eR(e.value.content) } };
+            return { ...e, value: { ...e.value, content: eK(e.value.content) } };
         case "subtext":
-            return { ...e, value: { content: eR(e.value.content) } };
+            return { ...e, value: { content: eK(e.value.content) } };
         case "quote":
-            return { ...e, value: e.value.map(eD) };
+            return { ...e, value: e.value.map(eR) };
         case "list":
-            return { ...e, value: { ...e.value, items: e.value.items.map((e) => ({ content: e.content.map(eD) })) } };
+            return { ...e, value: { ...e.value, items: e.value.items.map((e) => ({ content: e.content.map(eR) })) } };
         default:
             return e;
     }
 }
-function eR(e) {
+function eK(e) {
     return e.map(eQ);
 }
 function eQ(e) {
     switch (e.type) {
         case "link":
-            if ((null == e.value.text || 0 === e.value.text.length) && null != Z(e.value.url)) return e;
+            if ((null == e.value.text || 0 === e.value.text.length) && null != Q(e.value.url)) return e;
             return { type: "code", value: e.value.url };
         case "emoji":
-            return "custom" === e.value.type ? { type: "text", value: (0, eW.u)(e.value.value.name) } : e;
+            return "custom" === e.value.type ? { type: "text", value: (0, eB.u)(e.value.value.name) } : e;
         case "bold":
         case "italic":
         case "underline":
         case "strikethrough":
-            return { ...e, value: eR(e.value) };
+            return { ...e, value: eK(e.value) };
         case "spoiler":
-            return { ...e, value: { ...e.value, content: eR(e.value.content) } };
+            return { ...e, value: { ...e.value, content: eK(e.value.content) } };
         default:
             return e;
     }
 }
 var eZ = t(254221);
-let eK = [];
-function eU(e, n) {
+let eU = [];
+function eV(e, n) {
     let { enabled: t, syntax: l } = n,
         i = (0, eJ.n9)(t);
     return r.useMemo(() => {
@@ -407,7 +408,7 @@ function eU(e, n) {
         }
     }, [t, i, e, l]);
 }
-let eV = {
+let eX = {
     text: function (e) {
         let { node: n } = e;
         return (0, l.jsx)(h.z, { text: n.value });
@@ -439,7 +440,7 @@ let eV = {
             u = a?.noStyleAndInteraction === !0,
             s = null == n || 0 === n.length;
         if (s) {
-            let e = Z(t);
+            let e = Q(t);
             if (null != e) return (0, l.jsx)(eF, { ...e });
             let n = (0, J.h)(t);
             if (null != n) return (0, l.jsx)(eG, { url: t, name: n.name, interactive: !u });
@@ -529,8 +530,8 @@ let eV = {
             children: (0, l.jsxs)("div", {
                 className: A.Hy,
                 children: [
-                    y.p5 ? (0, l.jsx)("div", { className: A.lB, children: (0, l.jsx)(k, { text: t }) }) : null,
-                    (0, l.jsx)(I.E, { code: t, lang: n, className: m()(C.kw, "hljs") }),
+                    I.p5 ? (0, l.jsx)("div", { className: A.lB, children: (0, l.jsx)(k, { text: t }) }) : null,
+                    (0, l.jsx)(y.E, { code: t, lang: n, className: m()(C.kw, "hljs") }),
                 ],
             }),
         });
@@ -599,7 +600,7 @@ let eV = {
         return null == r ? null : (0, l.jsx)(eH.A, { node: r });
     },
 };
-function eX(e) {
+function eY(e) {
     let {
         content: n,
         parsed: t,
@@ -610,9 +611,10 @@ function eX(e) {
     return (0, l.jsx)(u.tH, {
         fallbackRender: (e) => {
             let { error: t } = e;
-            return (0, l.jsx)(eO, { content: n, error: t });
+            return (0, l.jsx)(e0, { content: n, error: t });
         },
-        children: (0, l.jsx)(eY, {
+        resetKeys: [t],
+        children: (0, l.jsx)(eO, {
             content: n,
             parsed: t,
             allowJumboEmoji: r,
@@ -621,10 +623,10 @@ function eX(e) {
         }),
     });
 }
-function eY(e) {
+function eO(e) {
     let { content: n, parsed: t, allowJumboEmoji: u, hideSingleLinkContent: s, redactRestrictedContent: o } = e;
     if (((0, eJ.bf)(null == t), null != t && "error" in t)) throw t.error;
-    let c = t?.ast ?? eK,
+    let c = t?.ast ?? eU,
         d = r.useMemo(
             () =>
                 u &&
@@ -654,9 +656,9 @@ function eY(e) {
                     let { hideSingleLinkContent: t, redactRestrictedContent: l = !1 } = n,
                         r = (function (e) {
                             let [n] = e;
-                            return 1 !== e.length || "paragraph" !== n.type ? e_.tq : (0, e_.dn)(n.value, eB);
+                            return 1 !== e.length || "paragraph" !== n.type ? eW.tq : (0, eW.dn)(n.value, eD);
                         })(e);
-                    if (t && (0, e_.iz)(r)) return [];
+                    if (t && (0, eW.iz)(r)) return [];
                     let i = (function (e, n) {
                         let t = [],
                             l = !1;
@@ -666,8 +668,8 @@ function eY(e) {
                                 continue;
                             }
                             let e = r.value.filter((e) => {
-                                let t = eB(e) ? e.value.url : null;
-                                return null == t || !(0, e_.c_)(t, n);
+                                let t = eD(e) ? e.value.url : null;
+                                return null == t || !(0, eW.c_)(t, n);
                             });
                             if (e.length === r.value.length) {
                                 t.push(r);
@@ -677,20 +679,20 @@ function eY(e) {
                         }
                         return l ? t : e;
                     })(e, { onlyLinkContent: r.onlyLinks, stripGameServerShareLinks: !0 });
-                    return l ? i.map(eD) : i;
+                    return l ? i.map(eR) : i;
                 })(c, { hideSingleLinkContent: s, redactRestrictedContent: o }),
             [c, s, o],
         );
     return (0, l.jsx)(P.Provider, {
         value: d,
-        children: (0, l.jsx)(eT.L1, { children: (0, l.jsx)(i.$, { nodes: h, renderers: eV }) }, n),
+        children: (0, l.jsx)(eT.L1, { children: (0, l.jsx)(i.$, { nodes: h, renderers: eX }) }, n),
     });
 }
-function eO(e) {
+function e0(e) {
     let { content: n, error: t } = e;
     return (
         r.useEffect(() => {
-            c.A.captureException(t);
+            t instanceof e_.X || c.A.captureException(t);
         }, [t]),
         (0, l.jsxs)(l.Fragment, {
             children: [

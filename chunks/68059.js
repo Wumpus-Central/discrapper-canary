@@ -124,20 +124,8 @@ function D(e) {
                 null == g || (0, d.YK)())
             )
                 return;
-            let n = !1;
-            return (
-                !(async function () {
-                    try {
-                        await (0, d.initNativeMarkdown)();
-                    } catch {
-                        return;
-                    }
-                    n || x.onChange();
-                })(),
-                () => {
-                    n = !0;
-                }
-            );
+            let n = (0, d.WS)(() => x.onChange());
+            return ((0, d.initNativeMarkdown)(), n);
         }, [x, g]),
         l.useEffect(() => {
             function e() {
