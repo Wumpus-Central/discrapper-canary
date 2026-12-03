@@ -26,8 +26,8 @@ var l = n(477900),
     I = n(652215),
     T = n(746080),
     M = n(834730),
-    k = n(123292),
-    R = n(688810),
+    R = n(123292),
+    k = n(688810),
     _ = n(359800),
     w = n(660298),
     P = n(769015),
@@ -37,7 +37,7 @@ var l = n(477900),
 function G(e) {
     let t,
         { application: n, size: i = "md", analyticsLocation: s = d.A.GAME_INVITE_CHANNEL_ACCOUNT_LINK_BANNER } = e,
-        { analyticsLocations: a } = (0, R.Ay)(s),
+        { analyticsLocations: a } = (0, k.Ay)(s),
         { canStartAuthorization: r, hasAlreadyLinked: o, startAuthorization: c, fetched: u } = (0, w.RD)(n),
         m = (0, _.z)(c, o);
     if (!u || !r || o) return null;
@@ -52,7 +52,7 @@ function G(e) {
                 (0, l.jsx)(P.A, { game: n, size: P.M.MEDIUM }),
                 (0, l.jsx)(M.E, { variant: "body-sm/medium", color: "text-default", className: O.d, children: t }),
                 h
-                    ? (0, l.jsx)(k.Q, {
+                    ? (0, l.jsx)(R.Q, {
                           variant: "primary",
                           size: "sm",
                           text: L.intl.string(D.default.EBSaL4),
@@ -80,7 +80,7 @@ let B = () => Promise.resolve({ shouldClear: !1, shouldRefocus: !1 });
 function V(e) {
     let { parentChannel: t, transitionState: n, onClose: a } = e,
         u = i.useMemo(() => t.availableTags ?? [], [t.availableTags]),
-        [{ textValue: M, richValue: k }, R] = i.useState(() => (0, m.N3)()),
+        [{ textValue: M, richValue: R }, k] = i.useState(() => (0, m.N3)()),
         [_, w] = i.useState(!1),
         [P, O] = i.useState(() => new Set()),
         H = (0, v.t4)(P),
@@ -90,8 +90,8 @@ function V(e) {
             voiceChatEnabled: $,
             voiceToggleDisabled: q,
             isTagRequired: K,
-            hasTagRequiredError: Q,
-            isSlowmodeEnabled: Y,
+            hasTagRequiredError: Y,
+            isSlowmodeEnabled: Q,
             rateLimitPerUser: X,
             slowmodeCooldownGuess: J,
             isBypassSlowmode: Z,
@@ -131,11 +131,11 @@ function V(e) {
                 f = x && 0 === l.size,
                 { rateLimitPerUser: j } = t,
                 M = j > 0,
-                k = (0, p.bG)([S.A], () => S.A.getSlowmodeCooldownGuess(t.id, S.R.CreateThread)),
-                R = (0, C._i)(t),
+                R = (0, p.bG)([S.A], () => S.A.getSlowmodeCooldownGuess(t.id, S.R.CreateThread)),
+                k = (0, C._i)(t),
                 [_, w] = i.useState(!1),
                 [P, D] = i.useState(!1),
-                L = !_ && n.trim().length > 0 && n.length <= 120 && !(M && !R && k > 0),
+                L = !_ && n.trim().length > 0 && n.length <= 120 && !(M && !k && R > 0),
                 O = i.useCallback(async () => {
                     if (L) {
                         if (f) return void D(!0);
@@ -156,8 +156,8 @@ function V(e) {
                 hasTagRequiredError: P && f,
                 isSlowmodeEnabled: M,
                 rateLimitPerUser: j,
-                slowmodeCooldownGuess: k,
-                isBypassSlowmode: R,
+                slowmodeCooldownGuess: R,
+                isBypassSlowmode: k,
                 submitting: _,
                 canSubmit: L,
                 submit: O,
@@ -172,7 +172,7 @@ function V(e) {
             },
         }),
         el = i.useCallback((e, t, n) => {
-            R({ textValue: t, richValue: n });
+            k({ textValue: t, richValue: n });
         }, []),
         ei = i.useCallback((e) => {
             O((t) => {
@@ -209,7 +209,7 @@ function V(e) {
                         channel: t,
                         placeholder: L.intl.string(D.default["SU/IAE"]),
                         textValue: M,
-                        richValue: k,
+                        richValue: R,
                         focused: _,
                         onChange: el,
                         onFocus: () => w(!0),
@@ -226,7 +226,7 @@ function V(e) {
                     ? (0, l.jsx)(r.D, {
                           label: L.intl.string(L.t.KM6lRG),
                           required: K,
-                          errorMessage: Q ? L.intl.string(L.t.xPfNQi) : void 0,
+                          errorMessage: Y ? L.intl.string(L.t.xPfNQi) : void 0,
                           description: L.intl.formatToPlainString(D.default["yoIAe/"], { tagsMax: 5 }),
                           children: (0, l.jsx)("div", {
                               className: F.GA,
@@ -263,7 +263,7 @@ function V(e) {
                         size: "md",
                         analyticsLocation: d.A.GAME_INVITE_CHANNEL_POST_CREATION,
                     }),
-                Y
+                Q
                     ? (0, l.jsx)("div", {
                           className: F.Vw,
                           children: (0, l.jsx)(x.A, {

@@ -5,8 +5,8 @@ var l = n(477900),
     i = n(866665),
     r = n(442433),
     o = n(152465),
-    u = n(442247),
-    c = n(60465),
+    c = n(442247),
+    u = n(60465),
     d = n(409626),
     m = n(106191),
     h = n(332173),
@@ -111,7 +111,7 @@ var b = n(792996),
 let A = function (e) {
     let { gameId: t, authorId: p, onKeyDown: f } = e,
         g = (0, o.I)(),
-        v = (0, u.K)(t),
+        v = (0, c.K)(t),
         N = null != v,
         A = v?.gameName ?? b.intl.string(b.t["11pdXZ"]),
         C = v?.gameIcon;
@@ -126,7 +126,7 @@ let A = function (e) {
     );
     let T = s.useCallback(
             (e) => {
-                let s = (0, u.v)(t);
+                let s = (0, c.v)(t);
                 null != s &&
                     (0, r.L3)(e, async () => {
                         let { default: e } = await Promise.all([
@@ -145,24 +145,24 @@ let A = function (e) {
             },
             [t, p, g],
         ),
-        y = s.useCallback(() => {
+        _ = s.useCallback(() => {
             (0, a.mM)(async () => {
                 let { default: e } = await n.e(256466).then(n.bind(n, 188841));
                 return (t) => (0, l.jsx)(e, { ...t });
             });
         }, []),
-        _ = s.useCallback(
+        y = s.useCallback(
             (e) => {
                 (e.stopPropagation(), e.preventDefault(), N)
-                    ? c.default.openGameProfileModal({
+                    ? u.default.openGameProfileModal({
                           gameId: t,
                           gameProfileModalChecks: { shouldOpenGameProfile: !0, gameId: t },
                           source: d.GameProfileSources.GameMention,
                           sourceUserId: p,
                       })
-                    : y();
+                    : _();
             },
-            [t, N, y, p],
+            [t, N, _, p],
         ),
         S = N ? `@game ${A}` : void 0;
     return (0, l.jsx)(i.m, {
@@ -174,7 +174,7 @@ let A = function (e) {
         children: (0, l.jsxs)(h.A, {
             "data-mention-game-id": t,
             onContextMenu: T,
-            onClick: _,
+            onClick: y,
             onKeyDown: f,
             children: [
                 (0, l.jsx)(x.A, {

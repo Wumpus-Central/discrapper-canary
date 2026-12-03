@@ -11,35 +11,35 @@ n.d(
         A: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 { audioRef: n } = l.useContext(r.A),
-                u = l.useRef(null),
-                [c, d] = l.useState(
+                c = l.useRef(null),
+                [u, d] = l.useState(
                     () => null != t.soundId && n.current?.dataset.soundId === t.soundId && !n.current.paused,
                 );
             (0, s.Ay)(() => {
                 let { current: e } = n;
-                null != e && null != t.soundId && c && e.addEventListener("pause", () => d(!1), { once: !0 });
+                null != e && null != t.soundId && u && e.addEventListener("pause", () => d(!1), { once: !0 });
             });
             let m = l.useCallback(async () => {
                 if (null == e) {
-                    u.current = null;
+                    c.current = null;
                     return;
                 }
-                if (null != u.current && u.current.src === e) return;
+                if (null != c.current && c.current.src === e) return;
                 let t = new (await (0, i.A)(e))();
-                ((t.src = e), (u.current = t));
-            }, [u, e]);
+                ((t.src = e), (c.current = t));
+            }, [c, e]);
             return (
                 l.useEffect(() => {
                     m();
                 }, [m]),
                 {
-                    isPlaying: c,
+                    isPlaying: u,
                     playSound: l.useCallback(
                         async function () {
                             let { volume: e, outputChannel: l = o.a.DEFAULT } =
                                 arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
                             (await m(), n.current?.pause());
-                            let { current: s } = u;
+                            let { current: s } = c;
                             return (
                                 null != s &&
                                 ((n.current = s),

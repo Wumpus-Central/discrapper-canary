@@ -3,8 +3,8 @@ var i = n(477900),
     s = n(582128),
     l = n(265872),
     r = n(866665),
-    o = n(408278),
-    a = n(783977),
+    a = n(408278),
+    o = n(783977),
     c = n(855986),
     u = n(393001),
     d = n(916099),
@@ -45,7 +45,7 @@ function P(e) {
         s = "sticker" === n.type || n.showSortOptions,
         l = "emoji" === n.type,
         r = (0, c.bG)([_.Ay], () => _.Ay.diversitySurrogate),
-        o = (0, c.bG)([j.Ay], () => j.Ay.emojiPickerSortOrder);
+        a = (0, c.bG)([j.Ay], () => j.Ay.emojiPickerSortOrder);
     return (0, i.jsx)(g.W, {
         navId: "expression-picker-options",
         onClose: t,
@@ -67,7 +67,7 @@ function P(e) {
                                       label: O.intl.string(s),
                                       leftIcon: l,
                                       leadingAccessory: { type: "icon", icon: l },
-                                      checked: o === n,
+                                      checked: a === n,
                                       action: () => {
                                           (t(), p.Ay.updatedUnsyncedSettings({ emojiPickerSortOrder: n }));
                                       },
@@ -125,9 +125,9 @@ function M(e) {
                     text: O.intl.string(O.t["+1H47t"]),
                     shouldShow: !s,
                     ariaHidden: !0,
-                    children: (0, i.jsx)(o.K, {
+                    children: (0, i.jsx)(a.K, {
                         ...e,
-                        icon: a.FiltersHorizontalIcon,
+                        icon: o.FiltersHorizontalIcon,
                         variant: "icon-only",
                         size: "sm",
                         "aria-label": O.intl.string(O.t["+1H47t"]),

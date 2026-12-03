@@ -12,8 +12,8 @@ n.d(
                 r = arguments.length > 4 && void 0 !== arguments[4] && arguments[4];
             if (null == e) return r ? { value: { status: "skeleton" }, label: { status: "skeleton" } } : null;
             let o = t(e.fields.value, [s.o.STRING, s.o.NUMBER]),
-                u = t(e.fields.label, [s.o.STRING]),
-                c = t(e.fields.icon, [s.o.MEDIA]);
+                c = t(e.fields.label, [s.o.STRING]),
+                u = t(e.fields.icon, [s.o.MEDIA]);
             if (null == o) i = { status: "skeleton" };
             else
                 i = {
@@ -24,16 +24,16 @@ n.d(
                             : o.presentationType === l.P.DURATION
                               ? a(o.value)
                               : n.format(o.value),
-                    icon: c?.media ?? null,
+                    icon: u?.media ?? null,
                 };
             return {
                 value: i,
                 label:
                     null == e.fields.label
                         ? { status: "hidden" }
-                        : null == u
+                        : null == c
                           ? { status: "skeleton" }
-                          : { status: "value", text: u.value },
+                          : { status: "value", text: c.value },
             };
         },
         Hx: function (e, t, n) {
@@ -44,9 +44,9 @@ n.d(
                 r = a ? null : t(e.fields.label, [s.o.STRING, s.o.NUMBER]);
             if (null == i && null == r) return { status: "skeleton" };
             let o = t(e.fields.icon, [s.o.MEDIA]),
-                u = null == r || "" === r.value ? "" : `${"number" == typeof r.value ? n.format(r.value) : r.value}: `,
-                c = null == i || "" === i.value ? "\u2013" : "number" == typeof i.value ? n.format(i.value) : i.value;
-            return { status: "value", text: `${u}${c}`, icon: o?.media ?? null };
+                c = null == r || "" === r.value ? "" : `${"number" == typeof r.value ? n.format(r.value) : r.value}: `,
+                u = null == i || "" === i.value ? "\u2013" : "number" == typeof i.value ? n.format(i.value) : i.value;
+            return { status: "value", text: `${c}${u}`, icon: o?.media ?? null };
         },
         eq: function (e, t) {
             return null == e ? 0 : null == t ? a(e.value) : 0 === t.value ? 0 : a(e.value / t.value);

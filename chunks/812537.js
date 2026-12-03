@@ -27,13 +27,13 @@ var I = i(325499),
     v = i(975571),
     _ = i(398523),
     y = i(881373),
-    P = i(682901),
-    S = i(652215),
+    S = i(682901),
+    P = i(652215),
     D = i(221596),
     M = i(107540),
     O = i(792996),
-    k = i(873909),
-    U = i(336506),
+    U = i(873909),
+    k = i(336506),
     L = i(55647),
     G = i(202600);
 function w(e) {
@@ -104,7 +104,7 @@ function H(e) {
 }
 function F(e) {
     let { premiumType: t, priceString: i } = e,
-        n = t === P.PremiumTypes.TIER_0 ? O.intl.string(O.t.tUbSDK) : O.intl.string(O.t.Ipxkog);
+        n = t === S.PremiumTypes.TIER_0 ? O.intl.string(O.t.tUbSDK) : O.intl.string(O.t.Ipxkog);
     return (0, s.jsxs)("div", {
         className: L.nn,
         children: [
@@ -129,7 +129,7 @@ function V(e) {
         } = e,
         r = n ? a : (0, A.$g)(i.amount, i.currency);
     function c(e) {
-        return l ? `${e}/${(0, N.FJ)(P.WT.MONTH)}` : e;
+        return l ? `${e}/${(0, N.FJ)(S.WT.MONTH)}` : e;
     }
     return (0, s.jsx)("thead", {
         children: (0, s.jsxs)("tr", {
@@ -144,14 +144,14 @@ function V(e) {
                     scope: "col",
                     className: L.Hn,
                     children: (0, s.jsx)(F, {
-                        premiumType: P.PremiumTypes.TIER_0,
+                        premiumType: S.PremiumTypes.TIER_0,
                         priceString: c((0, A.$g)(t.amount, t.currency)),
                     }),
                 }),
                 (0, s.jsx)("th", {
                     scope: "col",
                     className: L.Hn,
-                    children: (0, s.jsx)(F, { premiumType: P.PremiumTypes.TIER_2, priceString: n ? r : c(r) }),
+                    children: (0, s.jsx)(F, { premiumType: S.PremiumTypes.TIER_2, priceString: n ? r : c(r) }),
                 }),
             ],
         }),
@@ -163,7 +163,7 @@ let W = function (e) {
             className: i,
             headingOverride: a,
             hidePill: r = !1,
-            selectedPlanTier: c = P.PremiumTypes.TIER_2,
+            selectedPlanTier: c = S.PremiumTypes.TIER_2,
             variant: o = "default",
         } = e,
         d = "settings" === o,
@@ -174,11 +174,11 @@ let W = function (e) {
         F = B?.subscriptionTrial?.skuId,
         W = (0, j.O)(),
         z = (0, E.YJ)(W),
-        K = null != W && (0, E.U9)(W, P.pe.TIER_2) && z === P.gD.PREMIUM_MONTH_TIER_2,
+        K = null != W && (0, E.U9)(W, S.pe.TIER_2) && z === S.gD.PREMIUM_MONTH_TIER_2,
         Y = (0, E.N1)(z),
-        X = null != Y ? `${Y}/${(0, N.FJ)(P.WT.MONTH)}` : "",
-        q = (0, N.JM)(P.gD.PREMIUM_MONTH_TIER_0),
-        Z = (0, N.JM)(P.gD.PREMIUM_MONTH_TIER_2),
+        X = null != Y ? `${Y}/${(0, N.FJ)(S.WT.MONTH)}` : "",
+        q = (0, N.JM)(S.gD.PREMIUM_MONTH_TIER_0),
+        Z = (0, N.JM)(S.gD.PREMIUM_MONTH_TIER_2),
         J = (function () {
             let e = (0, I.b)("premium_marketing_comparison"),
                 t = [
@@ -202,7 +202,7 @@ let W = function (e) {
                     },
                     {
                         id: 22,
-                        label: O.intl.string(k.default["86GtGH"]),
+                        label: O.intl.string(U.default["86GtGH"]),
                         tier0ColumnData: { includes: !1 },
                         tier2ColumnData: { includes: !0 },
                     },
@@ -217,13 +217,13 @@ let W = function (e) {
                     ((i = {
                         id: 23,
                         title: O.intl.string(O.t.NG1e6l),
-                        subtitle: O.intl.format(U.default.uJcbMv, {
-                            termsLink: v.A.getArticleURL(S.MVz.NITRO_2_POINT_0),
+                        subtitle: O.intl.format(k.default.uJcbMv, {
+                            termsLink: v.A.getArticleURL(P.MVz.NITRO_2_POINT_0),
                         }),
                         rows: [
                             {
                                 id: 24,
-                                label: O.intl.string(U.default.OpOEmk),
+                                label: O.intl.string(k.default.OpOEmk),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
@@ -232,7 +232,7 @@ let W = function (e) {
                     l &&
                         i.rows.push({
                             id: 25,
-                            label: O.intl.string(U.default.Q0A42h),
+                            label: O.intl.string(k.default.Q0A42h),
                             tier0ColumnData: { includes: !1 },
                             tier2ColumnData: { includes: !0 },
                         }),
@@ -296,8 +296,8 @@ let W = function (e) {
                             {
                                 id: 4,
                                 label: O.intl.string(O.t["ufhQC+"]),
-                                tier0ColumnData: { text: (0, N.EJ)(P.PremiumTypes.TIER_0) },
-                                tier2ColumnData: { text: (0, N.EJ)(P.PremiumTypes.TIER_2) },
+                                tier0ColumnData: { text: (0, N.EJ)(S.PremiumTypes.TIER_0) },
+                                tier2ColumnData: { text: (0, N.EJ)(S.PremiumTypes.TIER_2) },
                             },
                             {
                                 id: 11,
@@ -373,7 +373,7 @@ let W = function (e) {
         let e = null != B ? O.intl.string(O.t.IBYG5U) : O.intl.string(O.t.TR2B4T);
         t = (0, s.jsx)(T.R, { disableGradient: x, className: l()(L.Io, { [L.SP]: !x, [L.u8]: x }), text: e });
     }
-    let Q = F === P.pe.TIER_0 || c === P.PremiumTypes.TIER_0;
+    let Q = F === S.pe.TIER_0 || c === S.PremiumTypes.TIER_0;
     return (0, s.jsx)(f.f5, {
         value: w,
         children: (0, s.jsxs)("div", {

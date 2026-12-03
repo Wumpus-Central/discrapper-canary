@@ -1,5 +1,5 @@
-var l = n(7584),
-    i = n(776231),
+var i = n(7584),
+    l = n(776231),
     r = n(486020),
     a = n(723702),
     s = n(652215);
@@ -19,22 +19,22 @@ n.d(
         sE: function (e, t) {
             if (null == e) return null;
             let n = (function (e, t) {
-                    let { id: n, icon: l } = e;
-                    if (null == l) return;
-                    if (l.startsWith("data:")) return l;
+                    let { id: n, icon: i } = e;
+                    if (null == i) return;
+                    if (i.startsWith("data:")) return i;
                     let a = r.QB ? "webp" : "png",
                         c = "",
                         m = "quality=lossless";
-                    return (null != t && ((c = "size=" + (0, i.kr)(t * (0, i.mZ)())), (m = d ? "" : "&" + m)),
+                    return (null != t && ((c = "size=" + (0, l.kr)(t * (0, l.mZ)())), (m = d ? "" : "&" + m)),
                     null != window.GLOBAL_ENV.CDN_HOST)
-                        ? `${o}/${n}/${l}.${a}?${c}${m}`
-                        : `${u}${s.Rsh.ROLE_ICON(n, l)}?${c}`;
+                        ? `${o}/${n}/${i}.${a}?${c}${m}`
+                        : `${u}${s.Rsh.ROLE_ICON(n, i)}?${c}`;
                 })(e, t),
-                a = null != e.unicodeEmoji ? l.Ay.getByName(l.Ay.convertSurrogateToName(e.unicodeEmoji, !1)) : void 0;
+                a = null != e.unicodeEmoji ? i.Ay.getByName(i.Ay.convertSurrogateToName(e.unicodeEmoji, !1)) : void 0;
             return null == n && null == a ? null : { customIconSrc: n, unicodeEmoji: a ?? void 0 };
         },
         ux: function (e, t) {
-            return e.replace(/size=[0-9]+/g, `size=${(0, i.kr)(t * (0, i.mZ)())}`);
+            return e.replace(/size=[0-9]+/g, `size=${(0, l.kr)(t * (0, l.mZ)())}`);
         },
     },
 );

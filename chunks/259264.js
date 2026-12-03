@@ -2,8 +2,8 @@ n.d(t, { $: () => x, A: () => v });
 var l,
     i = n(477900),
     r = n(582128),
-    a = n(503698),
-    s = n.n(a),
+    s = n(503698),
+    a = n.n(s),
     o = n(289873),
     u = n(205693),
     c = n(451988),
@@ -20,44 +20,44 @@ let v = r.memo(function (e) {
             streamId: t,
             onResize: n,
             wrapperClassName: l,
-            videoComponent: a,
+            videoComponent: s,
             className: p,
             fit: x = "contain",
             mirror: v = !1,
             paused: E = !1,
             hidden: C = !1,
             children: j,
-            onVideoElement: S,
-            streamPreviewURL: I,
+            onVideoElement: I,
+            streamPreviewURL: S,
             videoSpinnerContext: b,
             userId: y,
             streamKey: _,
             emptyPreviewAspectRatio: N = "16 / 9",
         } = e,
         [w, R] = r.useState(!0),
-        [k, L] = r.useState(null),
-        T = r.useCallback(
+        [k, T] = r.useState(null),
+        D = r.useCallback(
             (e) => {
-                ("cover-landscape" === x && L((t) => (t?.width === e.width && t?.height === e.height ? t : e)), n?.(e));
+                ("cover-landscape" === x && T((t) => (t?.width === e.width && t?.height === e.height ? t : e)), n?.(e));
             },
             [x, n],
         ),
-        D = x;
-    ("cover-landscape" === x && ((D = "cover"), null != k && k.width < k.height && (D = "contain")),
+        L = x;
+    ("cover-landscape" === x && ((L = "cover"), null != k && k.width < k.height && (L = "contain")),
         (function (e) {
-            let { location: t, videoSpinnerContext: n, userId: l, streamId: i, loading: a, paused: s = !1 } = e,
+            let { location: t, videoSpinnerContext: n, userId: l, streamId: i, loading: s, paused: a = !1 } = e,
                 [o] = r.useState(() => new d.M(t));
             r.useEffect(() => {
-                s || (a ? o.onSpinnerStarted() : null != i && o.trackSpinnerDuration(n, l, i));
-            }, [a, s, i, o, n, l]);
+                a || (s ? o.onSpinnerStarted() : null != i && o.trackSpinnerDuration(n, l, i));
+            }, [s, a, i, o, n, l]);
         })({ location: "VideoStream", videoSpinnerContext: b, userId: y, streamId: t, loading: w, paused: E }));
     let { onReady: M } = (function (e) {
-            let { streamId: t, userId: n, videoSpinnerContext: l, streamKey: i, loading: a, paused: s = !1 } = e,
+            let { streamId: t, userId: n, videoSpinnerContext: l, streamKey: i, loading: s, paused: a = !1 } = e,
                 o = r.useRef(new c.Ep()),
                 p = l === d.u.SELF_STREAM || l === d.u.REMOTE_STREAM ? u.x.STREAM : u.x.DEFAULT;
             return (
                 r.useEffect(() => {
-                    if (!a || s || !m.X.isIncomingVideoEnabled()) return;
+                    if (!s || a || !m.X.isIncomingVideoEnabled()) return;
                     let e = o.current;
                     return (
                         e.start(f, () => {
@@ -67,7 +67,7 @@ let v = r.memo(function (e) {
                             e.stop();
                         }
                     );
-                }, [s, t, a, p, i, n]),
+                }, [a, t, s, p, i, n]),
                 {
                     onReady: r.useCallback(() => {
                         (o.current.stop(), (0, g.W)(p, n));
@@ -75,33 +75,33 @@ let v = r.memo(function (e) {
                 }
             );
         })({ streamId: t, userId: y, loading: w, videoSpinnerContext: b, streamKey: _, paused: E }),
-        P = r.useCallback(() => {
+        O = r.useCallback(() => {
             (R(!1), M());
         }, [M]);
     return (0, i.jsxs)("div", {
         hidden: C,
-        className: s()(A.wrapper, l),
+        className: a()(A.wrapper, l),
         children: [
             null != t &&
-                (0, i.jsx)(a, {
-                    className: s()(A.video, (0, h.t)(A, "video", D), { [A.mirror]: v }, p),
+                (0, i.jsx)(s, {
+                    className: a()(A.video, (0, h.t)(A, "video", L), { [A.mirror]: v }, p),
                     streamId: t,
-                    onResize: T,
-                    onReady: P,
-                    onVideoElement: S,
+                    onResize: D,
+                    onReady: O,
+                    onVideoElement: I,
                     paused: E,
                 }),
             j,
             E
                 ? null
                 : (0, i.jsx)("div", {
-                      className: s()(A.previewWrapper, { [A.loading]: w }),
+                      className: a()(A.previewWrapper, { [A.loading]: w }),
                       children:
                           w &&
                           (0, i.jsxs)(r.Fragment, {
                               children: [
-                                  null != I
-                                      ? (0, i.jsx)("img", { src: I, alt: "", className: A.previewImage })
+                                  null != S
+                                      ? (0, i.jsx)("img", { src: S, alt: "", className: A.previewImage })
                                       : (0, i.jsx)("div", {
                                             className: A.emptyPreviewWrapper,
                                             style: { aspectRatio: N },

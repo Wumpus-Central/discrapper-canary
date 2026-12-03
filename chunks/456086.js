@@ -5,8 +5,8 @@ var l,
     i = n(503698),
     r = n.n(i),
     o = n(855986),
-    u = n(939249),
-    c = n(834730),
+    c = n(939249),
+    u = n(834730),
     d = n(893007),
     m = n(805251),
     h = n(403581),
@@ -23,8 +23,8 @@ var l,
     A = n(253932),
     C = n(862482),
     T = n(821609),
-    y = n(778858),
-    _ = n(624793),
+    _ = n(778858),
+    y = n(624793),
     S = n(767143),
     O = n(188645),
     R = n(796774),
@@ -48,7 +48,7 @@ function V(e) {
         i = a.useCallback(async () => {
             if ((n(), null != t))
                 try {
-                    (await y.A.joinGuild(t), y.A.transitionToGuildSync(t));
+                    (await _.A.joinGuild(t), _.A.transitionToGuildSync(t));
                 } catch {}
         }, [n, t]);
     return l === w.GET_NITRO
@@ -77,7 +77,7 @@ function z(e) {
         n,
         l,
         i,
-        { sound: r, channel: u, closePopout: d, refreshPosition: h, renderSoundButton: x } = e,
+        { sound: r, channel: c, closePopout: d, refreshPosition: h, renderSoundButton: x } = e,
         p = "0" === r.guildId,
         j = (0, o.bG)([M.A], () => M.A.getGuild(r.guildId)),
         f = !p && null != j,
@@ -96,11 +96,11 @@ function z(e) {
                     (T(!1), h());
                 }));
     }, [h, A, r.guildId, r.soundId]);
-    let { buttonType: y, description: D } =
+    let { buttonType: _, description: D } =
             ((t = "0" === r.guildId),
             (n = (0, o.bG)([N.default], () => b.Ay.canUseSoundboardEverywhere(N.default.getCurrentUser()))),
             (l = (0, E.t)({ location: "useSoundmojiGuildInfoData" })),
-            (i = r.guildId !== u?.guild_id),
+            (i = r.guildId !== c?.guild_id),
             {
                 buttonType: a.useMemo(() => (t || !l ? 2 : n ? (f || null == g ? 2 : 0) : 1), [t, n, l, f, g]),
                 description: a.useMemo(() => {
@@ -143,10 +143,10 @@ function z(e) {
                         .exhaustive();
                 }, [t, g, n, f, i, l]),
             }),
-        L = y === w.JOIN_GUILD,
+        L = _ === w.JOIN_GUILD,
         U = !p && C,
         z = a.useMemo(
-            () => (f ? _.GO.createFromGuildRecord(j) : null != g ? _.GO.createFromDiscoverableGuild(g) : void 0),
+            () => (f ? y.GO.createFromGuildRecord(j) : null != g ? y.GO.createFromDiscoverableGuild(g) : void 0),
             [j, f, g],
         );
     return U
@@ -166,14 +166,14 @@ function z(e) {
                                       isSoundmoji: !0,
                                       onSelectItem: () => {},
                                   }),
-                                  (0, s.jsx)(c.E, { variant: "body-sm/normal", children: D }),
+                                  (0, s.jsx)(u.E, { variant: "body-sm/normal", children: D }),
                               ],
                           }),
                           null != z &&
                               (0, s.jsxs)("div", {
                                   className: B.Qe,
                                   children: [
-                                      (0, s.jsx)(c.E, {
+                                      (0, s.jsx)(u.E, {
                                           variant: "body-sm/medium",
                                           color: "text-muted",
                                           className: B.x$,
@@ -188,7 +188,7 @@ function z(e) {
                                               closePopout: d,
                                           }),
                                       }),
-                                      (0, s.jsx)(V, { buttonType: y, discoverableGuildId: g?.id, closePopout: d }),
+                                      (0, s.jsx)(V, { buttonType: _, discoverableGuildId: g?.id, closePopout: d }),
                                   ],
                               }),
                       ],
@@ -212,11 +212,11 @@ function F() {
             }, []),
         };
     })();
-    return (0, s.jsxs)(u.D, {
+    return (0, s.jsxs)(c.D, {
         className: B.xJ,
         onClick: (e) => e.stopPropagation(),
         children: [
-            (0, s.jsx)(c.E, { variant: "body-sm/normal", children: P.intl.string(P.t["2JbvKw"]) }),
+            (0, s.jsx)(u.E, { variant: "body-sm/normal", children: P.intl.string(P.t["2JbvKw"]) }),
             (0, s.jsx)("div", {
                 className: B.aw,
                 children: (0, s.jsx)(d.A, {
@@ -248,7 +248,7 @@ function H(e) {
                       className: B.Pc,
                       children: [
                           (0, s.jsx)(h.NitroWheelIcon, { size: "xxs", color: "white", className: B.aJ }),
-                          (0, s.jsx)(c.E, {
+                          (0, s.jsx)(u.E, {
                               variant: "body-xs/medium",
                               color: "text-overlay-light",
                               className: B.sD,
@@ -273,12 +273,12 @@ function J(e) {
                         className: B.tn,
                         children: [
                             (0, s.jsx)(x.SoundboardIcon, { size: "sm", className: B.nR }),
-                            (0, s.jsx)(c.E, { variant: "body-md/semibold", color: "text-strong", children: t.name }),
+                            (0, s.jsx)(u.E, { variant: "body-md/semibold", color: "text-strong", children: t.name }),
                         ],
                     }),
                     (0, s.jsx)("div", {
                         className: B.tn,
-                        children: (0, s.jsx)(c.E, { variant: "body-sm/normal", children: P.intl.string(P.t.D6eYmf) }),
+                        children: (0, s.jsx)(u.E, { variant: "body-sm/normal", children: P.intl.string(P.t.D6eYmf) }),
                     }),
                 ],
             }),
@@ -287,26 +287,26 @@ function J(e) {
 }
 function K(e) {
     let { renderPopout: t, position: n, tooltipText: l, children: i, setTooltipShowing: r, clickableClassName: o } = e,
-        [c, d] = a.useState(!1),
+        [u, d] = a.useState(!1),
         [m, h] = a.useState(String(Date.now())),
         x = a.useCallback(
             (e) => {
-                (e.stopPropagation(), d(!c));
+                (e.stopPropagation(), d(!u));
             },
-            [c],
+            [u],
         ),
         f = a.useCallback(() => {
             h(String(Date.now()));
         }, []),
         g = a.useRef(null);
     a.useEffect(() => {
-        (c ? g.current?.focus() : g.current?.blur(), r?.(c));
-    }, [c, r]);
-    let v = !c;
+        (u ? g.current?.focus() : g.current?.blur(), r?.(u));
+    }, [u, r]);
+    let v = !u;
     return (0, s.jsx)(p.Y, {
         targetElementRef: g,
         renderPopout: (e) =>
-            (0, s.jsx)(u.D, {
+            (0, s.jsx)(c.D, {
                 onClick: (e) => e.stopPropagation(),
                 onMouseOver: (e) => e.stopPropagation(),
                 children: t({ ...e, refreshPosition: f }),
@@ -314,7 +314,7 @@ function K(e) {
         align: "center",
         nudgeAlignIntoViewport: !0,
         position: n,
-        shouldShow: c,
+        shouldShow: u,
         onRequestClose: () => d(!1),
         animationPosition: "bottom",
         positionKey: m,
@@ -330,7 +330,7 @@ function K(e) {
                 text: l,
                 position: "top",
                 shouldShow: v,
-                children: (0, s.jsx)(u.D, {
+                children: (0, s.jsx)(c.D, {
                     ...e,
                     innerRef: g,
                     "aria-label": l,

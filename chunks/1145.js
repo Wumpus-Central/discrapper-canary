@@ -1,87 +1,87 @@
-var r = l(635377),
-    s = l.n(r),
-    n = l(236572);
-function a(e) {
-    return (t) => {
+var r = t(635377),
+    l = t.n(r),
+    i = t(236572);
+function u(e) {
+    return (n) => {
         try {
-            return e(t);
+            return e(n);
         } catch (e) {
-            throw (e instanceof WebAssembly.RuntimeError && (o.clear(), (0, n.W6)()), e);
+            throw (e instanceof WebAssembly.RuntimeError && (a.clear(), (0, i.W6)()), e);
         }
     };
 }
-function i(e) {
+function o(e) {
     return {
-        highlightToSpans: a((t) => {
-            let l = e.createSession();
+        highlightToSpans: u((n) => {
+            let t = e.createSession();
             try {
-                l.setText(
-                    t.endsWith("\n")
-                        ? t
-                        : `${t}
+                t.setText(
+                    n.endsWith("\n")
+                        ? n
+                        : `${n}
 `,
                 );
-                let { spans: e, missingInjections: r } = l.highlightToSpans();
+                let { spans: e, missingInjections: r } = t.highlightToSpans();
                 return { spans: e, missingInjections: r.sort() };
             } finally {
-                l.free();
+                t.free();
             }
         }),
-        highlightToHtml: a((t) => {
-            let l = e.createSession();
+        highlightToHtml: u((n) => {
+            let t = e.createSession();
             try {
-                l.setText(
-                    t.endsWith("\n")
-                        ? t
-                        : `${t}
+                t.setText(
+                    n.endsWith("\n")
+                        ? n
+                        : `${n}
 `,
                 );
-                let { html: e, missingInjections: r } = l.highlightToHtml();
+                let { html: e, missingInjections: r } = t.highlightToHtml();
                 return { html: e, missingInjections: r.sort() };
             } finally {
-                l.free();
+                t.free();
             }
         }),
     };
 }
-let o = new Map();
-function c(e) {
-    let t = o.get(e);
+let a = new Map();
+function s(e) {
+    let n = a.get(e);
     return (
-        null == t &&
-            ((t = (async function (e) {
+        null == n &&
+            ((n = (async function (e) {
                 try {
-                    let t = await (0, n.k3)(e);
-                    return null == t ? null : i(t);
+                    let n = await (0, i.k3)(e);
+                    return null == n ? null : o(n);
                 } catch {
                     return null;
                 }
             })(e)),
-            o.set(e, t)),
-        t
+            a.set(e, n)),
+        n
     );
 }
-l.d(
-    t,
+t.d(
+    n,
     {},
     {
         $z: function (e) {
-            return Promise.all(Array.from(e, c)).then((e) => e.some((e) => null != e));
+            return Promise.all(Array.from(e, s)).then((e) => e.some((e) => null != e));
         },
         F: function (e) {
-            let t = (0, n.vo)(e);
-            return null != t ? i(t) : null;
+            let n = (0, i.vo)(e);
+            return null != n ? o(n) : null;
         },
         Gn: function () {
-            let e = new (s())({ max: 256 });
-            return (t) => {
-                let l = e.get(t) ?? 0;
-                return !(l >= 3) && (e.set(t, l + 1), !0);
+            let e = new (l())({ max: 256 });
+            return (n) => {
+                let t = e.get(n) ?? 0;
+                return !(t >= 3) && (e.set(n, t + 1), !0);
             };
         },
         Q4: function (e) {
-            return (0, n.gf)(e);
+            return (0, i.gf)(e);
         },
-        W9: c,
+        W9: s,
     },
 );

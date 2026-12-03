@@ -1,5 +1,5 @@
-var l = n(582128),
-    i = n(164636),
+var i = n(582128),
+    l = n(164636),
     r = n(71393),
     a = n(121681),
     s = n(770335),
@@ -11,38 +11,38 @@ n.d(
     {
         y: function (e) {
             let { emojiId: t, refreshPositionKey: n, skipKnownGuildEmojiFetch: d = !1 } = e,
-                { joinedEmojiSourceGuildRecord: c, emoji: m } = (0, i.cf)([a.Ay, r.A], () => {
+                { joinedEmojiSourceGuildRecord: c, emoji: m } = (0, l.cf)([a.Ay, r.A], () => {
                     var e, n;
-                    let l;
+                    let i;
                     return (
                         (e = a.Ay),
                         (n = r.A),
-                        (l = null != t ? e.getCustomEmojiById(t) : null),
-                        l?.type === s.i.GUILD
-                            ? { emoji: l, joinedEmojiSourceGuildRecord: n.getGuild(l?.guildId) }
+                        (i = null != t ? e.getCustomEmojiById(t) : null),
+                        i?.type === s.i.GUILD
+                            ? { emoji: i, joinedEmojiSourceGuildRecord: n.getGuild(i?.guildId) }
                             : { emoji: null, joinedEmojiSourceGuildRecord: null }
                     );
                 }),
-                h = null != c,
-                f = null != c && c.features.has(u.GuildFeatures.DISCOVERABLE),
-                p = null != t && !(d && null != m) && (!h || f),
-                [A, E] = l.useState(p),
-                [v, g] = l.useState(null),
+                f = null != c,
+                h = null != c && c.features.has(u.GuildFeatures.DISCOVERABLE),
+                p = null != t && !(d && null != m) && (!f || h),
+                [A, g] = i.useState(p),
+                [E, v] = i.useState(null),
                 j = null != c ? o.GO.createFromGuildRecord(c) : null,
-                [x, _] = l.useState(j),
-                [I, b] = l.useState(null),
-                [S, N] = l.useState(null),
-                L = l.useRef(n);
+                [x, _] = i.useState(j),
+                [I, b] = i.useState(null),
+                [y, T] = i.useState(null),
+                S = i.useRef(n);
             return (
-                l.useEffect(() => {
-                    L.current = n;
+                i.useEffect(() => {
+                    S.current = n;
                 }),
-                l.useEffect(() => {
-                    (L.current?.(), p)
+                i.useEffect(() => {
+                    (S.current?.(), p)
                         ? (async function () {
                               let e = null != t ? await (0, o.g_)(t) : null;
                               if (null != e)
-                                  switch ((g(e.type), e.type)) {
+                                  switch ((v(e.type), e.type)) {
                                       case o.rV.APPLICATION:
                                           b(e.application);
                                           break;
@@ -50,19 +50,19 @@ n.d(
                                           _(e.guild);
                                           break;
                                       case o.rV.PACK:
-                                          N(e.pack);
+                                          T(e.pack);
                                   }
-                              (E(!1), L.current?.());
+                              (g(!1), S.current?.());
                           })()
-                        : L.current?.();
+                        : S.current?.();
                 }, [t, p]),
                 {
                     expressionSourceGuild: x,
                     expressionSourceApplication: I,
-                    expressionSourcePack: S,
-                    sourceType: v,
+                    expressionSourcePack: y,
+                    sourceType: E,
                     joinedEmojiSourceGuildRecord: c,
-                    hasJoinedEmojiSourceGuild: h,
+                    hasJoinedEmojiSourceGuild: f,
                     emoji: m,
                     isFetching: A,
                 }

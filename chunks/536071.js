@@ -1,19 +1,19 @@
 n.d(t, { p: () => d, A: () => g });
 var r = n(477900);
 n(582128);
-var i = n(805251),
-    l = n(953727),
+var l = n(805251),
+    i = n(953727),
     a = n(503698),
     s = n.n(a),
     o = n(771104),
     c = n(63517);
 function u(e) {
-    let { className: t, children: n, forceUseColor: i = !1, hideStars: l } = e;
+    let { className: t, children: n, forceUseColor: l = !1, hideStars: i } = e;
     return (0, r.jsxs)("span", {
-        className: s()(c.kL, t, { [c.cu]: i }),
+        className: s()(c.kL, t, { [c.cu]: l }),
         children: [
             n,
-            l
+            i
                 ? null
                 : (0, r.jsxs)(r.Fragment, {
                       children: [
@@ -28,7 +28,7 @@ function u(e) {
 var m = n(975117);
 function d(e) {
     return (0, r.jsx)("svg", {
-        ...(0, l.A)({ ...e }),
+        ...(0, i.A)({ ...e }),
         width: "25",
         height: "48",
         viewBox: "0 0 25 48",
@@ -41,10 +41,10 @@ function d(e) {
     });
 }
 function g(e) {
-    let { className: t, forceUseColorForSparkles: n = !1, variant: l = "premium" } = e;
+    let { className: t, forceUseColorForSparkles: n = !1, variant: i = "premium" } = e;
     return (0, r.jsx)(u, {
         className: t,
         forceUseColor: n,
-        children: (0, r.jsx)("span", { className: m.Z, children: (0, r.jsx)(i.E, { type: "new", variant: l }) }),
+        children: (0, r.jsx)("span", { className: m.Z, children: (0, r.jsx)(l.E, { type: "new", variant: i }) }),
     });
 }

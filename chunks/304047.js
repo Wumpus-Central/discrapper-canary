@@ -1,8 +1,8 @@
 var l = n(477900),
     i = n(582128),
     r = n(503698),
-    a = n.n(r),
-    s = n(866665),
+    s = n.n(r),
+    a = n(866665),
     o = n(939249),
     u = n(834730),
     c = n(265872),
@@ -28,7 +28,7 @@ n.d(
                 h = i.useRef(null),
                 x = i.useCallback(() => f(!0), []),
                 v = i.useCallback(() => f(!1), []),
-                S = C.intl.string(C.t["wg/30i"]);
+                I = C.intl.string(C.t["wg/30i"]);
             return (0, l.jsx)(c.Y, {
                 targetElementRef: h,
                 shouldShow: g,
@@ -46,18 +46,18 @@ n.d(
                 children: () =>
                     (0, l.jsx)("div", {
                         ref: h,
-                        children: (0, l.jsx)(s.m, {
-                            text: S,
+                        children: (0, l.jsx)(a.m, {
+                            text: I,
                             shouldShow: !g && void 0,
                             children: (0, l.jsx)("div", {
-                                className: a()(j.V7, { [j.kl]: o, [j.N7]: u }),
+                                className: s()(j.V7, { [j.kl]: o, [j.N7]: u }),
                                 children: (0, l.jsx)(m.K, {
                                     size: "sm",
                                     variant: "overlay-secondary",
                                     onClick: (e) => {
                                         (e.stopPropagation(), x());
                                     },
-                                    "aria-label": S,
+                                    "aria-label": I,
                                     icon: p.GiftIcon,
                                 }),
                             }),
@@ -77,10 +77,10 @@ n.d(
                 d = r?.getIconURL(v.iu.SMALL);
             if (null == c || null == r || (0, x.uJ)(d)) return null;
             let m = C.intl.string(C.t.ajHoOr);
-            return (0, l.jsx)(s.m, {
+            return (0, l.jsx)(a.m, {
                 text: m,
                 children: (0, l.jsxs)(o.D, {
-                    className: a()(j.dY, j.ac, { [j.M7]: n }),
+                    className: s()(j.dY, j.ac, { [j.M7]: n }),
                     onClick: c,
                     "aria-label": m,
                     children: [

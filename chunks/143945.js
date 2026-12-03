@@ -3,8 +3,8 @@ var i = n(192308),
     s = n(486020),
     l = n(339143),
     r = n(80569),
-    o = n(157559),
-    a = n(792996);
+    a = n(157559),
+    o = n(792996);
 function c() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
     if (!(0, l.W)()) {
@@ -13,15 +13,15 @@ function c() {
     }
     !(function (e) {
         let { onConfirm: t } = e;
-        o.A.show({
-            title: a.intl.string(a.t.rWQr9U),
-            body: a.intl.string(a.t["7Aa3S7"]),
-            confirmText: a.intl.string(a.t["/k52hw"]),
+        a.A.show({
+            title: o.intl.string(o.t.rWQr9U),
+            body: o.intl.string(o.t["7Aa3S7"]),
+            confirmText: o.intl.string(o.t["/k52hw"]),
             confirmVariant: "critical-primary",
-            cancelText: a.intl.string(a.t["4nkxA+"]),
+            cancelText: o.intl.string(o.t["4nkxA+"]),
             onConfirm: t,
             onCancel: () => {
-                o.A.close();
+                a.A.close();
             },
         });
     })({

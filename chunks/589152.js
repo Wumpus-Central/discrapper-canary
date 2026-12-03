@@ -1,62 +1,62 @@
-i.d(t, { b: () => I });
+i.d(t, { b: () => E });
 var n = i(582128),
-    a = i(855986),
-    r = i(73153);
-let s = { fetched: !1, fetching: !1, affinities: [] };
-class c extends a.Ay.Store {
+    c = i(855986),
+    I = i(73153);
+let f = { fetched: !1, fetching: !1, affinities: [] };
+class h extends c.Ay.Store {
     get hasFetched() {
-        return s.fetched;
+        return f.fetched;
     }
     get isFetching() {
-        return s.fetching;
+        return f.fetching;
     }
     get affinities() {
-        return s.affinities;
+        return f.affinities;
     }
 }
-let l = new c(r.h, {
+let s = new h(I.h, {
     BILLING_PREMIUM_AFFINITY_FETCH_START: function (e) {
         let {} = e;
-        s.fetching = !0;
+        f.fetching = !0;
     },
     BILLING_PREMIUM_AFFINITY_FETCHED: function (e) {
         let {} = e;
-        ((s.fetched = !0), (s.fetching = !1));
+        ((f.fetched = !0), (f.fetching = !1));
     },
     BILLING_PREMIUM_AFFINITY_FETCH_SUCCEEDED: function (e) {
         let { res: t } = e;
-        s.affinities = t;
+        f.affinities = t;
     },
     LOGOUT: function () {
-        ((s.fetched = !1), (s.fetching = !1), (s.affinities = []));
+        ((f.fetched = !1), (f.fetching = !1), (f.affinities = []));
     },
 });
-var h = i(620632),
-    f = i(619019),
-    d = i(949192),
-    o = i(652215);
-function I() {
+var a = i(620632),
+    F = i(619019),
+    _ = i(949192),
+    r = i(652215);
+function E() {
     let {
         affinities: e,
         hasFetched: t,
         isFetching: i,
-    } = (0, a.cf)([l], () => ({ affinities: l.affinities, hasFetched: l.hasFetched, isFetching: l.isFetching }));
+    } = (0, c.cf)([s], () => ({ affinities: s.affinities, hasFetched: s.hasFetched, isFetching: s.isFetching }));
     return (
         n.useEffect(() => {
             t ||
                 i ||
                 (async function () {
-                    r.h.dispatch({ type: "BILLING_PREMIUM_AFFINITY_FETCH_START" });
+                    I.h.dispatch({ type: "BILLING_PREMIUM_AFFINITY_FETCH_START" });
                     try {
-                        let e = await h.Bo.get({ url: o.Rsh.BILLING_NITRO_AFFINITY, rejectWithError: !0 });
-                        r.h.dispatch({
+                        let e = await a.Bo.get({ url: r.Rsh.BILLING_NITRO_AFFINITY, rejectWithError: !0 });
+                        I.h.dispatch({
                             type: "BILLING_PREMIUM_AFFINITY_FETCH_SUCCEEDED",
-                            res: e.body.map((e) => new f.A(e)),
+                            res: e.body.map((e) => new F.A(e)),
                         });
                     } catch (e) {
-                        (0, d.gr)(e) || (0, d.pM)(e);
+                        (0, _.gr)(e) || (0, _.pM)(e);
                     } finally {
-                        r.h.dispatch({ type: "BILLING_PREMIUM_AFFINITY_FETCHED" });
+                        I.h.dispatch({ type: "BILLING_PREMIUM_AFFINITY_FETCHED" });
                     }
                 })();
         }, [t, i]),

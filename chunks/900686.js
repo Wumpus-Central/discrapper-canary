@@ -4,26 +4,26 @@ var i = n(582128),
     s = n(723702);
 class o extends i.Component {
     getFileContents() {
-        let { fileContents: t } = this.props;
-        return ("function" == typeof t && (t = t()), t);
+        let { fileContents: e } = this.props;
+        return ("function" == typeof e && (e = e()), e);
     }
-    handleFileDownload = (t) => {
-        t.preventDefault();
-        let e = this.getFileContents(),
+    handleFileDownload = (e) => {
+        e.preventDefault();
+        let t = this.getFileContents(),
             { fileName: n, onDownload: i } = this.props;
-        (s.isPlatformEmbedded ? this.downloadNative(e, n) : this.downloadHtml5(e, n), i?.());
+        (s.isPlatformEmbedded ? this.downloadNative(t, n) : this.downloadHtml5(t, n), i?.());
     };
-    downloadNative(t, e) {
-        l.A.fileManager.saveWithDialog(t, e);
+    downloadNative(e, t) {
+        l.A.fileManager.saveWithDialog(e, t);
     }
-    downloadHtml5(t, e) {
-        let n = new Blob([t], { type: this.props.contentType });
-        (0, a.saveAs)(n, e);
+    downloadHtml5(e, t) {
+        let n = new Blob([e], { type: this.props.contentType });
+        (0, a.saveAs)(n, t);
     }
     render() {
-        let { children: t } = this.props,
-            e = i.Children.only(t);
-        return i.cloneElement(e, { onClick: this.handleFileDownload });
+        let { children: e } = this.props,
+            t = i.Children.only(e);
+        return i.cloneElement(t, { onClick: this.handleFileDownload });
     }
 }
-n.d(e, {}, { A: o });
+n.d(t, {}, { A: o });

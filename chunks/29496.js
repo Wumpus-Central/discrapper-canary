@@ -30,10 +30,10 @@ function o(e) {
         t
     );
 }
-function u(e) {
+function c(e) {
     return o(Object.values(e.configs).flat());
 }
-class c extends s.Ay.Store {
+class u extends s.Ay.Store {
     static displayName = "ApplicationAssetsV2Store";
     initialize() {
         (this.waitFor(i.A), o(Object.values(i.A.getAllConfigsByApplication()).flat()));
@@ -42,14 +42,14 @@ class c extends s.Ay.Store {
         return r.get(e);
     }
 }
-let d = new c(a.h, {
+let d = new u(a.h, {
     LOGOUT: function () {
         r.clear();
     },
     APPLICATION_WIDGET_CONFIG_FETCH_SUCCESS: function (e) {
         return o(e.configs);
     },
-    APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_SUCCESS: u,
-    APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_SUCCESS: u,
+    APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_SUCCESS: c,
+    APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_SUCCESS: c,
 });
 n.d(t, {}, { A: d });

@@ -13,21 +13,21 @@ n.d(
             let n = (0, i.yK)([a.A], () => e.map((e) => a.A.get(e))),
                 o = (0, i.yK)([u.A], () => e.map((e) => u.A.getProduct(e))),
                 d = (0, i.yK)([u.A], () => e.map((e) => u.A.getProductFetch(e))),
-                h = (0, i.yK)([u.A], () => e.map((e) => u.A.isProductFetchBackedOff(e)));
+                p = (0, i.yK)([u.A], () => e.map((e) => u.A.isProductFetchBackedOff(e)));
             return (
                 (0, l.useEffect)(() => {
                     for (let [l, i] of e.entries()) {
                         let e = n[l],
                             a = o[l],
                             u = d[l],
-                            p = !0 === t && a?.type === r.R.BUNDLE && 0 === a.items.length;
-                        (null == a || p) &&
+                            h = !0 === t && a?.type === r.R.BUNDLE && 0 === a.items.length;
+                        (null == a || h) &&
                             (null == e || e.productLine === c.EZt.COLLECTIBLES) &&
                             u?.state !== "fetching" &&
-                            !h[l] &&
+                            !p[l] &&
                             (0, s.Jp)(i, { includeBundles: t });
                     }
-                }, [e, n, d, o, t, h]),
+                }, [e, n, d, o, t, p]),
                 o.some((e, t) => d[t]?.state === "fetching" || (null == e && d[t]?.state !== "error"))
             );
         },

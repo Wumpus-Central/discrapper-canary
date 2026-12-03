@@ -2,8 +2,8 @@ var i = n(477900),
     s = n(582128),
     l = n(646514),
     r = n(331322),
-    o = n(403581),
-    a = n(534514),
+    a = n(403581),
+    o = n(534514),
     c = n(805251),
     u = n(834730),
     d = n(821609),
@@ -54,11 +54,11 @@ n.d(
                                         gap: 4,
                                         fullWidth: !1,
                                         children: [
-                                            (0, i.jsx)(o.NitroWheelIcon, {
+                                            (0, i.jsx)(a.NitroWheelIcon, {
                                                 color: l.A.colors.ICON_DEFAULT,
                                                 size: "xs",
                                             }),
-                                            (0, i.jsx)(a.D, {
+                                            (0, i.jsx)(o.D, {
                                                 id: I,
                                                 variant: "body-sm/semibold",
                                                 color: "text-default",

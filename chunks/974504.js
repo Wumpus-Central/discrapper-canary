@@ -2,8 +2,8 @@ var i = n(477900),
     s = n(582128),
     l = n(503698),
     r = n.n(l),
-    o = n(834730),
-    a = n(194261),
+    a = n(834730),
+    o = n(194261),
     c = n(27232),
     u = n(825860),
     d = n(175841),
@@ -31,7 +31,7 @@ function p(e) {
             n
                 ? (0, i.jsx)(u.FireIcon, { size: "custom", color: "currentColor", className: I.rF })
                 : (0, i.jsx)(d.SparklesIcon, { size: "custom", color: "currentColor", className: I.rF }),
-            (0, i.jsx)(o.E, {
+            (0, i.jsx)(a.E, {
                 variant: "body-sm/semibold",
                 color: "text-overlay-light",
                 children: n ? f.intl.string(f.t.TR2B4T) : f.intl.string(f.t["1aZ4V6"]),
@@ -80,14 +80,14 @@ n.d(
                         (0, i.jsxs)("div", {
                             className: I.tC,
                             children: [
-                                (0, i.jsx)(o.E, {
+                                (0, i.jsx)(a.E, {
                                     className: I.jn,
                                     variant: "body-md/medium",
                                     color: "text-default",
                                     children: u,
                                 }),
                                 null != d &&
-                                    (0, i.jsx)(o.E, {
+                                    (0, i.jsx)(a.E, {
                                         className: I.Fm,
                                         variant: "body-xs/medium",
                                         color: "text-muted",
@@ -98,7 +98,7 @@ n.d(
                         N
                             ? (0, i.jsx)("div", {
                                   className: I.Gy,
-                                  children: (0, i.jsx)(a.LockIcon, {
+                                  children: (0, i.jsx)(o.LockIcon, {
                                       size: "custom",
                                       color: "currentColor",
                                       "aria-label": f.intl.string(E.default.q1D42l),

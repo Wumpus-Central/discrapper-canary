@@ -1,13 +1,13 @@
-var l = n(477900);
+var i = n(477900);
 n(582128);
-var i = n(821609),
+var l = n(821609),
     r = n(35275);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            return (0, l.jsx)(i.$, { ...e, variant: "expressive", icon: r.A });
+            return (0, i.jsx)(l.$, { ...e, variant: "expressive", icon: r.A });
         },
     },
 );

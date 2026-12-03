@@ -26,8 +26,8 @@ var s = i(477900),
     v = i(427262),
     _ = i(622017),
     y = i(113090),
-    P = i(88001),
-    S = i(707328),
+    S = i(88001),
+    P = i(707328),
     D = i(792996);
 let M = function (e, t) {
     let i,
@@ -49,20 +49,20 @@ let M = function (e, t) {
                           ? (0, R.bV)(n, { withIntervals: !0 })
                           : null == s
                             ? null
-                            : D.intl.format(S.default.Nu9LNm, { primaryName: s, premiumGroupProductName: (0, P.DP)() }))
+                            : D.intl.format(P.default.Nu9LNm, { primaryName: s, premiumGroupProductName: (0, S.DP)() }))
                       ? "..."
                       : i,
               bodyString:
                   e === C.qT.PRIMARY
-                      ? D.intl.format(S.default["+R/K74"], {
-                            helpCenterLink: P.TE,
-                            premiumGroupProductName: (0, P.DP)(),
+                      ? D.intl.format(P.default["+R/K74"], {
+                            helpCenterLink: S.TE,
+                            premiumGroupProductName: (0, S.DP)(),
                         })
-                      : D.intl.format(t ? S.default["xF+upx"] : S.default.qqfnOm, { helpCenterLink: P.TE }),
+                      : D.intl.format(t ? P.default["xF+upx"] : P.default.qqfnOm, { helpCenterLink: S.TE }),
           };
 };
 var O = i(139996);
-function k(e) {
+function U(e) {
     let { className: t, premiumGroupRole: i } = e,
         n = M(i, !0);
     if (null == n) return null;
@@ -76,7 +76,7 @@ function k(e) {
                 align: "center",
                 className: O.wx,
                 children: [
-                    (0, s.jsx)(d.D, { variant: "nitro-sm", children: (0, P.DP)() }),
+                    (0, s.jsx)(d.D, { variant: "nitro-sm", children: (0, S.DP)() }),
                     (0, s.jsx)(T.E, { type: "beta", variant: "expressive" }),
                 ],
             }),
@@ -85,7 +85,7 @@ function k(e) {
         ],
     });
 }
-var U = i(194509),
+var k = i(194509),
     L = i(396375),
     G = i(511484),
     w = i(774774),
@@ -205,8 +205,8 @@ let et = function (e) {
             selectedPlanTier: _ = z.PremiumTypes.TIER_2,
         } = e,
         { analyticsLocations: y } = (0, x.Ay)(m.A.PREMIUM_MARKETING_PLAN_COMPARISON),
-        P = (0, r.bG)([f.A], () => f.A.hasFetchedSubscriptions()),
-        S = (0, h.Y)(z.T7),
+        S = (0, r.bG)([f.A], () => f.A.hasFetchedSubscriptions()),
+        P = (0, h.Y)(z.T7),
         M = (0, u.Ay)(),
         O = (0, c.q)(M),
         B = (0, r.bG)([p.default], () => p.default.getCurrentUser()),
@@ -400,7 +400,7 @@ let et = function (e) {
                 i[23],
                 i[24],
             ]);
-    if (!P || !S) return null;
+    if (!S || !P) return null;
     let em = {
         label: (0, s.jsx)(d.D, {
             className: Y.__invalid_textColor,
@@ -435,7 +435,7 @@ let et = function (e) {
                           : (0, s.jsx)(L.A, { className: Y.x6, subscriptionTier: z.pe.TIER_0, showIcon: !1 }),
                       es === z.PremiumTypes.TIER_2 || null != ei
                           ? null
-                          : (0, s.jsx)(U.A, { className: Y.x6, subscriptionTier: z.pe.TIER_0 }),
+                          : (0, s.jsx)(k.A, { className: Y.x6, subscriptionTier: z.pe.TIER_0 }),
                   ],
               }),
               column2: (0, s.jsxs)(s.Fragment, {
@@ -451,7 +451,7 @@ let et = function (e) {
                           : (0, s.jsx)(L.A, { className: Y.x6, subscriptionTier: z.pe.TIER_2, showIcon: !1 }),
                       es === z.PremiumTypes.TIER_0 || null != ei
                           ? null
-                          : (0, s.jsx)(U.A, { className: Y.x6, subscriptionTier: z.pe.TIER_2 }),
+                          : (0, s.jsx)(k.A, { className: Y.x6, subscriptionTier: z.pe.TIER_2 }),
                   ],
               }),
               withBottomBorder: !1,
@@ -488,7 +488,7 @@ let et = function (e) {
                     variant: "heading-xxl/semibold",
                     children: C ?? D.intl.string(D.t.FIbMh9),
                 }),
-                H && (0, s.jsx)(k, { premiumGroupRole: B.premiumGroupRole, className: Y.vg }),
+                H && (0, s.jsx)(U, { premiumGroupRole: B.premiumGroupRole, className: Y.vg }),
                 (0, s.jsxs)("div", {
                     className: Y.wY,
                     children: [

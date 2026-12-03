@@ -1,16 +1,16 @@
-var l,
-    i = n(624793),
+var i,
+    l = n(624793),
     r = n(975571),
     a = n(652215),
     s = n(792996),
     o = n(997758),
-    u = (((l = {}).GET_PREMIUM = "GET_PREMIUM"), (l.JOIN_GUILD = "JOIN_GUILD"), (l.UNAVAILABLE = "UNAVAILABLE"), l);
+    u = (((i = {}).GET_PREMIUM = "GET_PREMIUM"), (i.JOIN_GUILD = "JOIN_GUILD"), (i.UNAVAILABLE = "UNAVAILABLE"), i);
 n.d(
     t,
     {},
     {
         O: function (e) {
-            if (e.sourceType === i.rV.PACK)
+            if (e.sourceType === l.rV.PACK)
                 return {
                     type: "UNAVAILABLE",
                     text: null,
@@ -24,7 +24,7 @@ n.d(
                     let {
                         sourceType: t,
                         expressionSourceApplication: n,
-                        isPremium: l,
+                        isPremium: i,
                         hasJoinedEmojiSourceGuild: r,
                         isUnusableRoleSubscriptionEmoji: a,
                         isDiscoverable: o,
@@ -32,11 +32,11 @@ n.d(
                         userIsRoleSubscriber: d,
                         isRoleSubscriptionEmoji: c,
                         shouldHideRoleSubscriptionCTA: m,
-                        onOpenPremiumSettings: h,
+                        onOpenPremiumSettings: f,
                     } = e;
-                    return t === i.rV.APPLICATION && null != n
+                    return t === l.rV.APPLICATION && null != n
                         ? s.intl.formatToPlainString(s.t.uERlTd, { appName: n.name })
-                        : l
+                        : i
                           ? r
                               ? c
                                   ? m && a
@@ -64,27 +64,27 @@ n.d(
                                     : s.intl.string(s.t.jQy3aM)
                             : o
                               ? s.intl.string(s.t.FJ6Z01)
-                              : s.intl.format(s.t.U6vLcA, { openPremiumSettings: h });
+                              : s.intl.format(s.t.U6vLcA, { openPremiumSettings: f });
                 })(e),
                 n = (function (e) {
                     let {
                             isPremium: t,
                             hasJoinedEmojiSourceGuild: n,
-                            isUnusableRoleSubscriptionEmoji: l,
-                            emojiComesFromCurrentGuild: i,
+                            isUnusableRoleSubscriptionEmoji: i,
+                            emojiComesFromCurrentGuild: l,
                             isDiscoverable: r,
                         } = e,
                         a = "Custom Emoji Popout";
                     return (
                         t && !n && r
                             ? (a = "Custom Emoji Popout (Cross-Server)")
-                            : t || !n || l
+                            : t || !n || i
                               ? t ||
                                 n ||
                                 (a = r
                                     ? "Custom Emoji Popout (Upsell Not-Joined Cross-Server)"
                                     : "Custom Emoji Popout (Soft Upsell)")
-                              : (a = i
+                              : (a = l
                                     ? "Custom Emoji Popout (Upsell Joined Current-Server)"
                                     : "Custom Emoji Popout (Upsell Joined Cross-Server)"),
                         a
@@ -95,13 +95,13 @@ n.d(
                     let {
                             isPremium: t,
                             hasJoinedEmojiSourceGuild: n,
-                            isUnusableRoleSubscriptionEmoji: l,
-                            isDiscoverable: i,
+                            isUnusableRoleSubscriptionEmoji: i,
+                            isDiscoverable: l,
                         } = e,
-                        r = !n && i;
+                        r = !n && l;
                     return t && r
                         ? { type: "JOIN_GUILD", text: s.intl.string(s.t.riu2R5), description: null }
-                        : !t && ((n && !l) || r)
+                        : !t && ((n && !i) || r)
                           ? { type: "GET_PREMIUM", text: s.intl.string(s.t["gl/XHJ"]), description: null }
                           : { type: "UNAVAILABLE", text: null, description: null };
                 })(e),

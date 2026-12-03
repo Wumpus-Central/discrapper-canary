@@ -17,9 +17,9 @@ var i,
 n(181658);
 var v = n(499785),
     E = n(652215);
-let C = a.createContext(null);
-function x() {
-    let e = a.useContext(C);
+let x = a.createContext(null);
+function C() {
+    let e = a.useContext(x);
     if (null == e) throw Error("useSafetyFlowTask must be used within a SafetyFlowTaskContext Provider");
     return e;
 }
@@ -172,14 +172,14 @@ function eh(e) {
                 o = "declined" === n;
             return { isConnected: s, isDeclined: o, isResolved: s || o };
         })(n.parent_id),
-        C = ((t = n.created_at), (0, ed.mV)(Date.parse(t), em)),
-        x = ec.Ay.getUserAvatarURL({ id: n.parent_id, avatar: A }, !1, (0, er.FT)(er._3.SIZE_40));
+        x = ((t = n.created_at), (0, ed.mV)(Date.parse(t), em)),
+        C = ec.Ay.getUserAvatarURL({ id: n.parent_id, avatar: A }, !1, (0, er.FT)(er._3.SIZE_40));
     return (0, r.jsxs)("div", {
         className: ep.nM,
         children: [
             (0, r.jsx)("div", {
                 className: ep.R3,
-                children: (0, r.jsx)(ea.eu, { src: x, size: er._3.SIZE_40, "aria-label": h }),
+                children: (0, r.jsx)(ea.eu, { src: C, size: er._3.SIZE_40, "aria-label": h }),
             }),
             (0, r.jsxs)("div", {
                 className: ep.zH,
@@ -197,7 +197,7 @@ function eh(e) {
                             lineClamp: 1,
                             children: h,
                         }),
-                    (0, r.jsx)(d.E, { variant: "body-xs/normal", color: "text-muted", children: C }),
+                    (0, r.jsx)(d.E, { variant: "body-xs/normal", color: "text-muted", children: x }),
                 ],
             }),
             E
@@ -286,20 +286,20 @@ function eg(e) {
                     [m, h, u],
                 ),
                 [v, E] = a.useState(t),
-                [C, x] = a.useState(t),
+                [x, C] = a.useState(t),
                 [_, b] = a.useState(n);
             return (
                 n && !_
                     ? (b(!0),
-                      x(t),
+                      C(t),
                       E((e) => {
                           let n = new Map();
                           for (let t of e) f.has(t.parent_id) && n.set(t.parent_id, t);
                           for (let e of t) n.set(e.parent_id, e);
                           return Array.from(n.values());
                       }))
-                    : t !== C &&
-                      (x(t),
+                    : t !== x &&
+                      (C(t),
                       E((e) => {
                           let n = new Map(e.map((e) => [e.parent_id, e]));
                           for (let e of t) n.set(e.parent_id, e);
@@ -347,25 +347,25 @@ function eg(e) {
 var eA = n(818348),
     ev = n(703687);
 let eE = "https://support.discord.com/hc/articles/14155060633623";
-var eC = n(846330);
-let ex = {
+var ex = n(846330);
+let eC = {
         refresh_app: (e) => {
             let { onSubmit: t, disabled: n } = e,
                 i = a.useCallback(async () => {
                     (await t({ type: N.Empty }), window.location.reload());
                 }, [t]);
             return (0, r.jsxs)("div", {
-                className: eC.kL,
+                className: ex.kL,
                 children: [
                     (0, r.jsx)(c.D, {
                         variant: "heading-lg/semibold",
-                        className: eC.DD,
+                        className: ex.DD,
                         children: b.intl.string(_.default.v52itt),
                     }),
                     (0, r.jsx)(d.E, {
                         variant: "body-md/normal",
                         color: "text-muted",
-                        className: eC.h_,
+                        className: ex.h_,
                         children: b.intl.string(_.default["5am8D3"]),
                     }),
                     (0, r.jsx)(u.B, {
@@ -436,13 +436,13 @@ let ex = {
                 A = (0, ee.VT)(),
                 v = (0, ee.Du)(),
                 E = (0, O.bG)([$.A], () => $.A.getLinkedUsers()),
-                C = (0, O.bG)([$.A], () => $.A.getAreLinkedUsersProcessed()),
-                x =
+                x = (0, O.bG)([$.A], () => $.A.getAreLinkedUsersProcessed()),
+                C =
                     ((t = g.pending_requests),
                     (n = (0, O.bG)([$.A], () => $.A.getLinkedUsers())),
                     (i = (0, O.bG)([k.default], () => k.default.getCurrentUser()?.id)),
                     a.useMemo(() => {
-                        if (!C) return t;
+                        if (!x) return t;
                         let e = new Map(t.map((e) => [e.parent_id, e])),
                             l = [];
                         for (let t of Object.values(n)) {
@@ -457,9 +457,9 @@ let ex = {
                             });
                         }
                         return l;
-                    }, [C, n, i, t])),
-                y = C ? Object.values(E).some((e) => null != e) : g.pending_requests.length > 0,
-                T = C ? A : g.pending_requests.length,
+                    }, [x, n, i, t])),
+                y = x ? Object.values(E).some((e) => null != e) : g.pending_requests.length > 0,
+                T = x ? A : g.pending_requests.length,
                 S = (0, O.bG)([$.A], () => $.A.getLinkCode()),
                 I = (0, O.bG)([$.A], () => $.A.getLinkCodeExpiresAt()),
                 j = S ?? g.link_code,
@@ -512,7 +512,7 @@ let ex = {
                                 }),
                             (0, r.jsx)("div", {
                                 hidden: B,
-                                children: (0, r.jsx)(eg, { pendingRequests: x, linkedUsersProcessed: C }),
+                                children: (0, r.jsx)(eg, { pendingRequests: C, linkedUsersProcessed: x }),
                             }),
                         ],
                     }),
@@ -599,8 +599,8 @@ let ex = {
     },
     e_ = (e) => {
         let { onSubmit: t, disabled: n, transitionState: i } = e,
-            { task: l } = x(),
-            a = ex[l.ui_component.component.type];
+            { task: l } = C(),
+            a = eC[l.ui_component.component.type];
         return null == a
             ? null
             : (0, r.jsx)(a, {
@@ -623,7 +623,7 @@ let eT = {
         [y.APP_STORE_PARENTAL_REVOCATION]: b.intl.string(_.default.Z87TFb),
     },
     eS = function () {
-        let { task: e } = x(),
+        let { task: e } = C(),
             t = e.flow_context.tasks,
             n = t.findIndex((t) => t.task_type === e.task_type),
             i = !j.has(e.task_type);
@@ -683,7 +683,7 @@ function eN(e) {
         o(t);
     }, [t]);
     let c = I.has(s.task_type);
-    return (0, r.jsxs)(C.Provider, {
+    return (0, r.jsxs)(x.Provider, {
         value: u,
         children: [!c && (0, r.jsx)(eS, {}), (0, r.jsx)(e_, { onSubmit: n, disabled: i, transitionState: l })],
     });
@@ -691,11 +691,11 @@ function eN(e) {
 let eR = function (e) {
     let { transitionState: t, onClose: n } = e,
         [i, l] = a.useState(null),
-        [C, x] = a.useState(!0),
+        [x, C] = a.useState(!0),
         [j, O] = a.useState(null),
         [M, P] = a.useState(!1),
         k = a.useCallback(async () => {
-            (x(!0), O(null));
+            (C(!0), O(null));
             try {
                 let e = await (async function () {
                     let e = await v.A.get({
@@ -718,7 +718,7 @@ let eR = function (e) {
             } catch {
                 O(b.intl.string(_.default["/f++3g"]));
             } finally {
-                x(!1);
+                C(!1);
             }
         }, [n]),
         L = a.useCallback(
@@ -771,7 +771,7 @@ let eR = function (e) {
                   ? (0, r.jsx)(eN, { task: i, handleSubmit: L, disabled: M, transitionState: t ?? s.ip.ENTERED })
                   : (0, r.jsx)("div", {
                         className: eI.nA,
-                        children: C
+                        children: x
                             ? (0, r.jsx)(o.y, { type: o.y.Type.SPINNING_CIRCLE })
                             : (0, r.jsx)("div", {
                                   className: eI.kL,

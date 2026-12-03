@@ -10,11 +10,11 @@ n.d(
     {
         I: function (e) {
             let { guildId: t, context: n } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-                u = l.useContext(o),
-                c = void 0 !== e ? e : u,
+                c = l.useContext(o),
+                u = void 0 !== e ? e : c,
                 d = (0, a.Us)(),
                 m = (0, s.bG)([i.Ay], () => i.Ay.getChannelId(t), [t]);
-            return void 0 !== c ? c : (n ?? d) === r.BRT.POPOUT ? null : (m ?? null);
+            return void 0 !== u ? u : (n ?? d) === r.BRT.POPOUT ? null : (m ?? null);
         },
         j: o,
     },

@@ -34,16 +34,16 @@ var l = n(477900),
     b = n(97808),
     v = n(825484),
     N = n(821609),
-    T = n(559106),
-    k = n(939249),
+    k = n(559106),
+    T = n(939249),
     j = n(834730),
     _ = n(47167),
     R = n(713654),
     w = n(598104),
     O = n(145497),
-    L = n(71393),
-    P = n(994500),
-    M = n(287809),
+    P = n(71393),
+    M = n(994500),
+    L = n(287809),
     D = n(427262),
     U = n(652215),
     V = n(792996),
@@ -51,7 +51,7 @@ var l = n(477900),
 function F(e) {
     return e.isForumPost() ? (x.A.getChannel(e.parent_id) ?? e) : e;
 }
-function B(e, t) {
+function G(e, t) {
     let n = (0, R.gU)(e);
     return null == n
         ? null
@@ -59,7 +59,7 @@ function B(e, t) {
           ? (0, l.jsx)(n, { size: "custom", width: 12, height: 12, color: "currentColor", "aria-hidden": !0 })
           : (0, l.jsx)(n, { size: t, color: "currentColor", "aria-hidden": !0 });
 }
-function K(e) {
+function B(e) {
     let { channel: t, targetChannel: n, transitionState: i, onClose: r, onReturn: s, onDiscard: a } = e,
         o = F(t),
         u = t.getGuildId(),
@@ -67,14 +67,14 @@ function K(e) {
             null == u || u !== n.getGuildId()
                 ? (function (e) {
                       let t = F(e),
-                          n = L.A.getGuild(e.getGuildId());
+                          n = P.A.getGuild(e.getGuildId());
                       if (null != n)
                           return {
                               icon: (0, l.jsx)(O.Ay, { guild: n, iconSize: 32, className: W.sm }),
                               primary: n.name,
-                              secondary: (0, _.m1)(t, M.default, P.A),
+                              secondary: (0, _.m1)(t, L.default, M.A),
                           };
-                      let i = (e.recipients ?? []).map((e) => M.default.getUser(e)).filter(Boolean);
+                      let i = (e.recipients ?? []).map((e) => L.default.getUser(e)).filter(Boolean);
                       if (e.type === U.rbe.GROUP_DM)
                           return {
                               icon: (0, l.jsx)(w.A, {
@@ -83,7 +83,7 @@ function K(e) {
                                   className: W.sm,
                                   "aria-hidden": !0,
                               }),
-                              primary: (0, _.m1)(e, M.default, P.A),
+                              primary: (0, _.m1)(e, L.default, M.A),
                               secondary: i.map((e) => D.Ay.getUserTag(e)).join(", "),
                           };
                       let r = i[0];
@@ -97,7 +97,7 @@ function K(e) {
                                         "aria-hidden": !0,
                                     })
                                   : null,
-                          primary: D.Ay.getName(r) ?? (0, _.m1)(e, M.default, P.A),
+                          primary: D.Ay.getName(r) ?? (0, _.m1)(e, L.default, M.A),
                           secondary: null != r ? D.Ay.getUserTag(r) : void 0,
                       };
                   })(t)
@@ -114,22 +114,22 @@ function K(e) {
         subtitle: (function (e) {
             if (e.type === U.rbe.GROUP_DM) return V.intl.string(V.t["8o9Emp"]);
             let t = e.recipients ?? [],
-                n = 1 === t.length ? M.default.getUser(t[0]) : null;
+                n = 1 === t.length ? L.default.getUser(t[0]) : null;
             if (e.type === U.rbe.DM)
                 return V.intl.format(V.t.UlsYSN, {
-                    recipientName: D.Ay.getName(n) ?? (0, _.m1)(e, M.default, P.A),
+                    recipientName: D.Ay.getName(n) ?? (0, _.m1)(e, L.default, M.A),
                     recipientHook: (e) => (0, l.jsx)("strong", { children: e }),
                 });
             let i = F(e),
-                r = L.A.getGuild(e.getGuildId()),
-                s = (0, _.m1)(i, M.default, P.A),
+                r = P.A.getGuild(e.getGuildId()),
+                s = (0, _.m1)(i, L.default, M.A),
                 a = null != r ? s : (D.Ay.getName(n) ?? s);
             return V.intl.format(V.t.hjBbhU, {
                 destinationName: a,
                 destinationHook: (e) =>
                     (0, l.jsxs)("span", {
                         className: W.Fx,
-                        children: [null != r ? B(i, "xxs") : null, (0, l.jsx)("strong", { children: e })],
+                        children: [null != r ? G(i, "xxs") : null, (0, l.jsx)("strong", { children: e })],
                     }),
             });
         })(t),
@@ -148,9 +148,9 @@ function K(e) {
         }),
         children:
             null != c
-                ? (0, l.jsx)(T.vN, {
+                ? (0, l.jsx)(k.vN, {
                       offset: { right: 4, bottom: 4 },
-                      children: (0, l.jsxs)(k.D, {
+                      children: (0, l.jsxs)(T.D, {
                           className: W.j_,
                           onClick: d,
                           "aria-label": V.intl.string(V.t.h7tN5I),
@@ -170,7 +170,7 @@ function K(e) {
                                           ? (0, l.jsxs)("div", {
                                                 className: W.lj,
                                                 children: [
-                                                    null != t.getGuildId() ? B(o, 12) : null,
+                                                    null != t.getGuildId() ? G(o, 12) : null,
                                                     (0, l.jsx)(j.E, {
                                                         className: W.ed,
                                                         variant: "body-xs/medium",
@@ -189,13 +189,13 @@ function K(e) {
                 : null,
     });
 }
-var G = n(709372),
+var K = n(709372),
     H = n(198620),
     z = n(518950),
     q = n(381941);
-let Z = (z.iA + 500) / 1e3,
+let Q = (z.iA + 500) / 1e3,
     $ = "voice_message_recording_stopped",
-    Q = new c.A("VoiceMessageRecording");
+    Z = new c.A("VoiceMessageRecording");
 function Y() {
     (0, r.P0)({ text: V.intl.string(V.t.GjXjfk), variant: "critical" });
 }
@@ -220,12 +220,12 @@ function ei(e) {
 }
 function er(e) {
     let t = et;
-    t?.channelId === e && (ei(t), (et = null), (0, G.zh)(e), t.resultPromise.then(X).catch(() => {}));
+    t?.channelId === e && (ei(t), (et = null), (0, K.zh)(e), t.resultPromise.then(X).catch(() => {}));
 }
 async function es(e) {
-    if (!(0, H.t)()) return void Q.warn("Voice message recording is not supported on this client");
-    if (!E.A.getConfig({ location: E.R }).enabled || (0, G.tO)()) return;
-    let t = (0, G.yC)();
+    if (!(0, H.t)()) return void Z.warn("Voice message recording is not supported on this client");
+    if (!E.A.getConfig({ location: E.R }).enabled || (0, K.tO)()) return;
+    let t = (0, K.yC)();
     if (null != t)
         if (null == x.A.getChannel(t)) er(t);
         else {
@@ -236,7 +236,7 @@ async function es(e) {
             null != n &&
                 null != i &&
                 (0, s.qf)((e) =>
-                    (0, l.jsx)(K, {
+                    (0, l.jsx)(B, {
                         ...e,
                         channel: n,
                         targetChannel: i,
@@ -245,44 +245,44 @@ async function es(e) {
                     }),
                 ));
         }
-    let n = (0, G.CH)();
+    let n = (0, K.CH)();
     if (null != n && n !== e) return void eu(n);
-    let i = (0, G.Mk)(e);
+    let i = (0, K.Mk)(e);
     if (i?.phase === "requesting" || i?.phase === "recording") return;
     let a = (0, H.d)(),
         o = { channelId: e, backend: a, samples: [], startedAtMs: null, maxDurationTimer: null };
-    ((J = o), (0, G.z5)(e, "requesting"));
+    ((J = o), (0, K.z5)(e, "requesting"));
     try {
         await a.start((e) => {
             o.samples.push(e);
         });
     } catch (t) {
-        (Q.error("Failed to start voice message recording", t),
+        (Z.error("Failed to start voice message recording", t),
             (J = null),
-            (0, G.zh)(e),
+            (0, K.zh)(e),
             (0, r.P0)({ text: V.intl.string(V.t.H03AqF), variant: "critical" }));
         return;
     }
     J !== o
         ? a.cancel()
         : ((o.startedAtMs = Date.now()),
-          (0, G.z5)(e, "recording", o.startedAtMs),
+          (0, K.z5)(e, "recording", o.startedAtMs),
           (o.maxDurationTimer = window.setTimeout(() => {
-              J === o && ec(o.channelId, Z);
+              J === o && ec(o.channelId, Q);
           }, z.iA)));
 }
 async function ea(e) {
     let t,
         n = J;
     if (null == n || n.channelId !== e) return;
-    ((J = null), ee(n), (0, G.zh)(e), (0, G.Rz)(e, !0));
+    ((J = null), ee(n), (0, K.zh)(e), (0, K.Rz)(e, !0));
     try {
         t = await n.backend.stop();
     } catch (e) {
-        (Q.error("Failed to finalize voice message recording", e), Y());
+        (Z.error("Failed to finalize voice message recording", e), Y());
         return;
     } finally {
-        (0, G.Rz)(e, !1);
+        (0, K.Rz)(e, !1);
     }
     if (t.durationSecs < 0.5) return void X(t);
     let l = el(n.samples);
@@ -306,29 +306,29 @@ function ec(e, t) {
     if (null == n || n.channelId !== e) return;
     ((J = null), ee(n));
     let l = n.backend.stop();
-    ((0, G.Rz)(e, !0),
+    ((0, K.Rz)(e, !0),
         l.then(
             (t) => {
-                if (((0, G.Rz)(e, !1), et?.resultPromise === l)) {
+                if (((0, K.Rz)(e, !1), et?.resultPromise === l)) {
                     let n = URL.createObjectURL(t.file);
                     ((et.playbackUrl = n),
-                        (0, G.AL)(e, t.durationSecs),
-                        (0, G.o2)(e, { src: n, fileName: t.file.name, fileSize: t.file.size, waveform: et.waveform }));
+                        (0, K.AL)(e, t.durationSecs),
+                        (0, K.o2)(e, { src: n, fileName: t.file.name, fileSize: t.file.size, waveform: et.waveform }));
                 }
             },
-            () => (0, G.Rz)(e, !1),
+            () => (0, K.Rz)(e, !1),
         ),
         l.catch((t) => {
-            (Q.error("Failed to finalize voice message recording", t),
-                et?.resultPromise === l && ((et = null), (0, G.zh)(e), Y()));
+            (Z.error("Failed to finalize voice message recording", t),
+                et?.resultPromise === l && ((et = null), (0, K.zh)(e), Y()));
         }),
         (et = { channelId: e, resultPromise: l, waveform: el(n.samples), samples: n.samples, playbackUrl: null }),
-        (0, G.tH)(e, t));
+        (0, K.tH)(e, t));
 }
 async function ed(e) {
     let t,
         n = et?.channelId === e ? et : null;
-    if ((null != n && ei(n), (et = null), (0, G.zh)(e), null != n)) {
+    if ((null != n && ei(n), (et = null), (0, K.zh)(e), null != n)) {
         try {
             t = await n.resultPromise;
         } catch {
@@ -341,7 +341,7 @@ async function ed(e) {
 }
 function eh(e) {
     let t = J;
-    (null != t && t.channelId === e && (ee(t), t.backend.cancel(), (J = null)), er(e), (0, G.zh)(e));
+    (null != t && t.channelId === e && (ee(t), t.backend.cancel(), (J = null)), er(e), (0, K.zh)(e));
 }
 function em(e, t, n, l, i) {
     let r = x.A.getChannel(e);
@@ -371,5 +371,5 @@ a.h.subscribe("LOGOUT", function () {
     let e = J;
     null != e && (ee(e), e.backend.cancel(), (J = null));
     let t = et;
-    (null != t && ei(t), (et = null), t?.resultPromise.then(X).catch(() => {}), (0, G.nf)());
+    (null != t && ei(t), (et = null), t?.resultPromise.then(X).catch(() => {}), (0, K.nf)());
 });

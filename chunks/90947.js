@@ -5,9 +5,9 @@ var l,
     i = n(598748),
     r = n(894279),
     o = n(500620);
-let u = a.Ikc({ value_type: a.k5n(o.o), presentation_type: a.k5n(r.P), value: a.YjP() }),
-    c = a.Ikc({ value_type: a.k5n(o.o), presentation_type: a.k5n(r.P), value: a.YjP(), fallback: u.nullish() }),
-    d = a.Ikc({ fields: a.jgl(a.YjP(), c) }),
+let c = a.Ikc({ value_type: a.k5n(o.o), presentation_type: a.k5n(r.P), value: a.YjP() }),
+    u = a.Ikc({ value_type: a.k5n(o.o), presentation_type: a.k5n(r.P), value: a.YjP(), fallback: c.nullish() }),
+    d = a.Ikc({ fields: a.jgl(a.YjP(), u) }),
     m = a.Ikc({ layout: a.YjP(), components: a.jgl(a.YjP(), d) }),
     h = a.jgl(a.k5n(i.m), m);
 var x = (((l = {})[(l.STRING = 1)] = "STRING"), (l[(l.NUMBER = 2)] = "NUMBER"), (l[(l.MEDIA = 3)] = "MEDIA"), l);

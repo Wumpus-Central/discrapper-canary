@@ -17,8 +17,8 @@ var p = n(156150),
     A = n(265872),
     v = n(460905),
     E = n(110384),
-    C = n(939249),
-    x = n(834730),
+    x = n(939249),
+    C = n(834730),
     _ = n(138399),
     b = n(565645),
     y = n(822123),
@@ -217,14 +217,14 @@ function z(e) {
                 (0, i.jsxs)(i.Fragment, {
                     children: [
                         (0, i.jsx)(K, {}),
-                        (0, i.jsx)(C.D, {
+                        (0, i.jsx)(x.D, {
                             className: H.jC,
                             tag: "span",
                             onClick: function (e) {
                                 (e.stopPropagation(), null != Q && (w._U(Z.current) && w.sP(Z.current), (0, P.JA)(Q)));
                             },
                             "aria-label": el,
-                            children: (0, i.jsx)(x.E, {
+                            children: (0, i.jsx)(C.E, {
                                 variant: "body-sm/semibold",
                                 color: "text-link",
                                 lineClamp: 1,
@@ -311,7 +311,7 @@ function ea(e) {
         { videoRef: c, isActive: d, isControlBarExpanded: m } = (0, f.X$)(),
         [h, A] = l.useState(!1),
         [v, E] = l.useState(!1),
-        [x, y] = l.useState(!1);
+        [C, y] = l.useState(!1);
     l.useEffect(() => {
         let e = c.current;
         if (null != e) return (e.addEventListener("timeupdate", n), () => e.removeEventListener("timeupdate", n));
@@ -341,7 +341,7 @@ function ea(e) {
         null == t)
     )
         return null;
-    let j = (0, i.jsx)(C.D, {
+    let j = (0, i.jsx)(x.D, {
         className: en.xL,
         style: { left: a, display: r ? "none" : "block" },
         inert: r,
@@ -379,7 +379,7 @@ function ea(e) {
         ? j
         : (0, i.jsx)(g.u, {
               positionKey: `${m}`,
-              forceOpen: h && null == s && !x,
+              forceOpen: h && null == s && !C,
               asset: (0, i.jsx)(X.eu, {
                   src: t.author.getAvatarURL(void 0, 16),
                   size: Z._3.SIZE_16,
@@ -424,7 +424,7 @@ var ef = n(419490),
     eA = n(352527),
     ev = n(996682),
     eE = n(27989);
-function eC(e) {
+function ex(e) {
     let {
             size: t = "md",
             width: n,
@@ -469,7 +469,7 @@ function eC(e) {
         ],
     });
 }
-var ex = n(879241);
+var eC = n(879241);
 function e_(e) {
     let { attachment: t, channelId: n, messageId: r, isControlBarExpanded: s, isPlayerActive: o } = e,
         { enableDistributedClips: c } = ep.A.useConfig({ location: "DistributedClipShareCTA" }),
@@ -521,11 +521,11 @@ function e_(e) {
         );
     return c && null != d && !p && f
         ? (0, i.jsxs)("button", {
-              className: a()(ex.eZ, { [ex.vu]: s, [ex.jn]: !o }),
+              className: a()(eC.eZ, { [eC.vu]: s, [eC.jn]: !o }),
               onClick: h,
               children: [
-                  (0, i.jsx)(eC, { size: "refresh_sm", color: $.A.colors.WHITE }),
-                  (0, i.jsx)(x.E, {
+                  (0, i.jsx)(ex, { size: "refresh_sm", color: $.A.colors.WHITE }),
+                  (0, i.jsx)(C.E, {
                       variant: "body-xs/semibold",
                       color: "text-overlay-light",
                       children: V.intl.string(B.default.YKst58),
@@ -547,8 +547,8 @@ function ey(e) {
             isFullScreen: A,
             showParticipants: v,
             showTextContent: E,
-            channelId: C,
-            messageId: x,
+            channelId: x,
+            messageId: C,
             showSpeakingIndicators: _,
             clipUserIds: b,
             durationSeconds: y,
@@ -581,44 +581,44 @@ function ey(e) {
                         setIsGridView: S,
                     }),
                     !I &&
-                        null != x &&
                         null != C &&
+                        null != x &&
                         (0, i.jsx)(e_, {
                             isControlBarExpanded: l,
                             isPlayerActive: r,
                             attachment: h,
-                            messageId: x,
-                            channelId: C,
+                            messageId: C,
+                            channelId: x,
                         }),
                     !I &&
                         _ &&
                         null != h.clip_events_timeline &&
-                        null != C &&
-                        (0, i.jsx)(em, { guildId: g, timeline: h.clip_events_timeline, userIds: b, channelId: C }),
+                        null != x &&
+                        (0, i.jsx)(em, { guildId: g, timeline: h.clip_events_timeline, userIds: b, channelId: x }),
                     r &&
                         null != g &&
-                        null != C &&
                         null != x &&
+                        null != C &&
                         (0, i.jsx)(d.NA.Provider, {
                             value: j,
                             children: (0, i.jsx)(z, {
                                 controlBarAnimationSpring: n,
                                 attachment: h,
-                                channelId: C,
-                                messageId: x,
+                                channelId: x,
+                                messageId: C,
                                 guildId: g,
                                 containerWidth: O,
                                 hidden: !l || p,
                             }),
                         }),
                     null != g &&
-                        null != C &&
                         null != x &&
+                        null != C &&
                         (0, i.jsx)(el, {
                             controlBarAnimationSpring: n,
                             attachment: h,
-                            channelId: C,
-                            messageId: x,
+                            channelId: x,
+                            messageId: C,
                             guildId: g,
                             durationSeconds: h.duration_secs ?? y,
                             hidden: !T,

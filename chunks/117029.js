@@ -1,8 +1,8 @@
 var l = n(477900),
     i = n(582128),
     r = n(503698),
-    a = n.n(r),
-    s = n(435558),
+    s = n.n(r),
+    a = n(435558),
     o = n(451988),
     u = n(939249),
     c = n(866665),
@@ -20,24 +20,24 @@ var l = n(477900),
 function j(e) {
     (e.preventDefault(), e.stopPropagation());
 }
-function S(e) {
+function I(e) {
     return (1 & e.buttons) == 1;
 }
-let I = i.memo(function (e) {
+let S = i.memo(function (e) {
     let { mirror: t = !1, streamId: n, paused: r } = e,
-        { onActive: I, onPreventIdle: b, onAllowIdle: y } = i.useContext(h.k3),
+        { onActive: S, onPreventIdle: b, onAllowIdle: y } = i.useContext(h.k3),
         {
             enabled: _,
             zoomLevel: N,
             minZoom: w,
             maxZoom: R,
             isDragging: k,
-            isWheeling: L,
-            isSlidering: T,
-            setIsSlidering: D,
+            isWheeling: T,
+            isSlidering: D,
+            setIsSlidering: L,
             doZoom: M,
-            isZooming: P,
-            videoAspectRatio: O,
+            isZooming: O,
+            videoAspectRatio: P,
             wrapperRef: G,
             panOffset: V,
             setPanOffset: F,
@@ -53,10 +53,10 @@ let I = i.memo(function (e) {
             (z(!1), y("interact"));
         }, [y]),
         Y = i.useMemo(() => {
-            let e = 120 * Math.min(O, 32 / 9);
+            let e = 120 * Math.min(P, 32 / 9);
             return { "--custom-zoom-minimap-width": `${e}px`, "--custom-zoom-minimap-height": "120px" };
-        }, [O]),
-        Z = i.useCallback(
+        }, [P]),
+        X = i.useCallback(
             (e) => {
                 if (null == W.current || null == G.current) return;
                 let t = W.current.getBoundingClientRect(),
@@ -68,21 +68,21 @@ let I = i.memo(function (e) {
             },
             [H, N, G, F],
         ),
-        X = i.useCallback(
+        Z = i.useCallback(
             (e) => {
-                S(e) && (e.preventDefault(), e.stopPropagation(), z(!0), Z({ x: e.clientX, y: e.clientY }));
+                I(e) && (e.preventDefault(), e.stopPropagation(), z(!0), X({ x: e.clientX, y: e.clientY }));
             },
-            [Z],
+            [X],
         ),
         Q = i.useCallback(
             (e) => {
-                U && (e.preventDefault(), e.stopPropagation(), Z({ x: e.clientX, y: e.clientY }));
+                U && (e.preventDefault(), e.stopPropagation(), X({ x: e.clientX, y: e.clientY }));
             },
-            [U, Z],
+            [U, X],
         ),
         q = i.useCallback(
             (e) => {
-                !U || S(e) || (e.preventDefault(), e.stopPropagation(), z(!1));
+                !U || I(e) || (e.preventDefault(), e.stopPropagation(), z(!1));
             },
             [U],
         ),
@@ -95,16 +95,16 @@ let I = i.memo(function (e) {
                 i = 0.5 - V.x / (e * N),
                 r = 0.5 - V.y / (t * N);
             return {
-                "--custom-zoom-indicator-left": `${100 * (0, s.clamp)(i - n / 2, 0, 1 - n)}%`,
-                "--custom-zoom-indicator-top": `${100 * (0, s.clamp)(r - l / 2, 0, 1 - l)}%`,
+                "--custom-zoom-indicator-left": `${100 * (0, a.clamp)(i - n / 2, 0, 1 - n)}%`,
+                "--custom-zoom-indicator-top": `${100 * (0, a.clamp)(r - l / 2, 0, 1 - l)}%`,
                 "--custom-zoom-indicator-width": `${100 * n}%`,
                 "--custom-zoom-indicator-height": `${100 * l}%`,
                 "--custom-zoom-indicator-transition":
-                    k || U || L || T
+                    k || U || T || D
                         ? "none"
                         : "top 0.1s ease-out, left 0.1s ease-out, width 0.1s ease-out, height 0.1s ease-out",
             };
-        }, [k, U, L, T, V, N, G]),
+        }, [k, U, T, D, V, N, G]),
         et = i.useCallback(
             (e) => {
                 (e.preventDefault(), e.stopPropagation(), M(N - 0.25, x.qd, "button"));
@@ -120,27 +120,27 @@ let I = i.memo(function (e) {
         el = i.useRef(null),
         ei = i.useCallback(
             (e) => {
-                (D(!0),
+                (L(!0),
                     M(e, x.qd, "slider"),
-                    I(),
+                    S(),
                     null == el.current && (el.current = new o.Ep()),
                     el.current.start(100, () => {
-                        D(!1);
+                        L(!1);
                     }));
             },
-            [M, I, D],
+            [M, S, L],
         );
     return ((0, f.l0)(() => {
         el.current?.stop();
     }),
     _ && null != n)
         ? (0, l.jsxs)("div", {
-              className: a()(C.ne, { [C.Ge]: P || $ }),
+              className: s()(C.ne, { [C.Ge]: O || $ }),
               onMouseEnter: B,
               onMouseLeave: K,
               onClick: j,
               children: [
-                  (P || $) &&
+                  (O || $) &&
                       (0, l.jsx)(u.D, {
                           onClick: j,
                           onMouseEnter: B,
@@ -150,14 +150,14 @@ let I = i.memo(function (e) {
                               className: C.Wc,
                               style: Y,
                               onPointerDown: function (e) {
-                                  S(e) && e.currentTarget.setPointerCapture(e.pointerId);
+                                  I(e) && e.currentTarget.setPointerCapture(e.pointerId);
                               },
-                              onMouseDown: X,
+                              onMouseDown: Z,
                               onMouseMove: Q,
                               onMouseUp: q,
                               children: [
                                   (0, l.jsx)(J, {
-                                      className: a()(C.BZ, { [E.mirror]: t }),
+                                      className: s()(C.BZ, { [E.mirror]: t }),
                                       streamId: n,
                                       paused: r,
                                       reportContainerResized: !1,
@@ -169,7 +169,7 @@ let I = i.memo(function (e) {
                   (0, l.jsxs)("div", {
                       className: C.xu,
                       children: [
-                          (P || $) &&
+                          (O || $) &&
                               (0, l.jsxs)(l.Fragment, {
                                   children: [
                                       (0, l.jsx)(c.m, {
@@ -213,4 +213,4 @@ let I = i.memo(function (e) {
           })
         : null;
 });
-n.d(t, {}, { A: I });
+n.d(t, {}, { A: S });

@@ -77,8 +77,8 @@ var L = n(947641),
     H = n(856383),
     V = n(652215),
     W = n(107540),
-    G = n(792996);
-function Y() {
+    Y = n(792996);
+function G() {
     let e = (0, B.N5)(),
         t = (0, B.P6)();
     return (0, l.jsxs)("div", {
@@ -88,7 +88,7 @@ function Y() {
                 variant: "body-sm/normal",
                 color: "text-muted",
                 className: I.kT,
-                children: G.intl.format(W.default["65EEvD"], { days: t }),
+                children: Y.intl.format(W.default["65EEvD"], { days: t }),
             }),
             (0, l.jsx)(k.Ay, {
                 progress: e,
@@ -146,7 +146,7 @@ let F = (e) => {
                         size: "sm",
                         text:
                             t.redeemCtaText ??
-                            G.intl.formatToPlainString(G.t.DF68t7, { redemptionURL: t.redemptionURL }),
+                            Y.intl.formatToPlainString(Y.t.DF68t7, { redemptionURL: t.redemptionURL }),
                         onClick: () => {
                             (window.open(t.redemptionURL, "_blank"),
                                 P.default.track(V.HAw.RECURRING_PROMOTION_CLAIMED),
@@ -186,7 +186,7 @@ function X(e) {
                       variant: "critical-secondary",
                       size: "sm",
                       disabled: !0,
-                      text: G.intl.string(G.t["8LKchl"]),
+                      text: Y.intl.string(Y.t["8LKchl"]),
                   }),
               })
             : (0, l.jsx)("div", {
@@ -195,7 +195,7 @@ function X(e) {
                       icon: v.LockIcon,
                       variant: "secondary",
                       size: "sm",
-                      text: t.claimCtaText ?? G.intl.string(G.t.vwASIl),
+                      text: t.claimCtaText ?? Y.intl.string(Y.t.vwASIl),
                       loading: u,
                       onClick: () => {
                           (null != d
@@ -264,20 +264,20 @@ function q(e) {
                                                 variant: "heading-xs/medium",
                                                 color: "text-subtle",
                                                 children: P
-                                                    ? G.intl.format(G.t.i2EuFO, {
+                                                    ? Y.intl.format(Y.t.i2EuFO, {
                                                           helpdeskArticle: w.A.getArticleURL(V.MVz.RECURRING_PROMOTION),
                                                       })
                                                     : T
                                                       ? t.body
                                                       : null != t.bodyClaimed
-                                                        ? G.intl.format(t.bodyClaimed, { date: t.endDate })
+                                                        ? Y.intl.format(t.bodyClaimed, { date: t.endDate })
                                                         : t.body,
                                             }),
                                             null != t.bodyNote &&
                                                 (0, l.jsx)(x.D, {
                                                     variant: "heading-xs/medium",
                                                     color: "text-subtle",
-                                                    children: G.intl.format(t.bodyNote, {
+                                                    children: Y.intl.format(t.bodyNote, {
                                                         partnerName: R.CD[t.partnerId].label,
                                                         helpdeskArticle: w.A.getArticleURL(V.MVz.RECURRING_PROMOTION),
                                                     }),
@@ -370,10 +370,10 @@ function ed(e, t) {
     if (null != e) return "single_promo" === e.type ? e.config : e.configsByOutboundTitle[t];
 }
 function ec() {
-    return G.intl.formatToPlainString(G.t.p7BkHh, { discountPercentage: 20 });
+    return Y.intl.formatToPlainString(Y.t.p7BkHh, { discountPercentage: 20 });
 }
 function eu() {
-    return (0, Q.i)("ThirdPartyPromotionPartnerConfigs") ? G.intl.string(G.t.nmvvaN) : G.intl.string(G.t.igiSKe);
+    return (0, Q.i)("ThirdPartyPromotionPartnerConfigs") ? Y.intl.string(Y.t.nmvvaN) : Y.intl.string(Y.t.igiSKe);
 }
 let em = {
     [R.KS]: {
@@ -382,17 +382,17 @@ let em = {
         recurringCardAsset: ea,
         outboundConfigs: {
             type: "single_promo",
-            config: { getTitle: ec, getBody: eu, getBodyClaimed: () => G.t.w8CXUl },
+            config: { getTitle: ec, getBody: eu, getBodyClaimed: () => Y.t.w8CXUl },
         },
     },
     [R.XY]: {
         getLockedPreview: () => ({
             title: (0, Q.i)("ThirdPartyPromotionPartnerConfigs")
-                ? G.intl.formatToPlainString(W.default.PF1aT5, { discountPercentage: 30 })
-                : G.intl.formatToPlainString(W.default.LsJ9hj, { discountPercent: 30 }),
+                ? Y.intl.formatToPlainString(W.default.PF1aT5, { discountPercentage: 30 })
+                : Y.intl.formatToPlainString(W.default.LsJ9hj, { discountPercent: 30 }),
             body: (0, Q.i)("ThirdPartyPromotionPartnerConfigs")
-                ? G.intl.formatToPlainString(W.default.KoKwMn, {})
-                : G.intl.formatToPlainString(W.default.Yl5ww1, {}),
+                ? Y.intl.formatToPlainString(W.default.KoKwMn, {})
+                : Y.intl.formatToPlainString(W.default.Yl5ww1, {}),
             asset: er,
         }),
         landingUrl: "https://www.logitech.com/",
@@ -401,24 +401,24 @@ let em = {
             type: "multiple_promo",
             configsByOutboundTitle: {
                 "Logitech G": {
-                    getTitle: () => G.intl.formatToPlainString(W.default.jkdhZq, { discountPercent: 30 }),
-                    getBody: () => G.intl.formatToPlainString(W.default.mH30Yx, {}),
+                    getTitle: () => Y.intl.formatToPlainString(W.default.jkdhZq, { discountPercent: 30 }),
+                    getBody: () => Y.intl.formatToPlainString(W.default.mH30Yx, {}),
                 },
                 "Logitech 5%": {
-                    getTitle: () => G.intl.formatToPlainString(W.default.zeBjoX, { discountPercent: 5 }),
-                    getBody: () => G.intl.formatToPlainString(W.default.fC4abC, { months: 6 }),
+                    getTitle: () => Y.intl.formatToPlainString(W.default.zeBjoX, { discountPercent: 5 }),
+                    getBody: () => Y.intl.formatToPlainString(W.default.fC4abC, { months: 6 }),
                 },
                 "Logitech PRO Series Sim": {
-                    getTitle: () => G.intl.formatToPlainString(W.default.pSBCjv, { discountPercent: 5 }),
-                    getBody: () => G.intl.formatToPlainString(W.default.lsRjfl, {}),
+                    getTitle: () => Y.intl.formatToPlainString(W.default.pSBCjv, { discountPercent: 5 }),
+                    getBody: () => Y.intl.formatToPlainString(W.default.lsRjfl, {}),
                 },
             },
         },
     },
     [R.uV]: {
         getLockedPreview: () => ({
-            title: G.intl.string(el.default["qyXYB/"]),
-            body: G.intl.string(el.default.tvS3wV),
+            title: Y.intl.string(el.default["qyXYB/"]),
+            body: Y.intl.string(el.default.tvS3wV),
             asset: eo,
         }),
         recurringCardAsset: eo,
@@ -426,17 +426,17 @@ let em = {
         outboundConfigs: {
             type: "single_promo",
             config: {
-                getTitle: () => G.intl.string(el.default["qyXYB/"]),
-                getBody: () => G.intl.string(el.default.tvS3wV),
-                getClaimCtaText: () => G.intl.string(G.t.zA9d1J),
-                getRedeemCtaText: () => G.intl.string(G.t["+zx47d"]),
+                getTitle: () => Y.intl.string(el.default["qyXYB/"]),
+                getBody: () => Y.intl.string(el.default.tvS3wV),
+                getClaimCtaText: () => Y.intl.string(Y.t.zA9d1J),
+                getRedeemCtaText: () => Y.intl.string(Y.t["+zx47d"]),
             },
         },
     },
     [R.NC]: {
         getLockedPreview: () => ({
-            title: G.intl.string(en.default.CwMGMb),
-            body: G.intl.formatToPlainString(en.default["7b+4f6"], { discountPercentage: 20, months: 6 }),
+            title: Y.intl.string(en.default.CwMGMb),
+            body: Y.intl.formatToPlainString(en.default["7b+4f6"], { discountPercentage: 20, months: 6 }),
             asset: es,
         }),
         landingUrl: "https://www.youtube.com/redeem",
@@ -444,9 +444,9 @@ let em = {
         outboundConfigs: {
             type: "single_promo",
             config: {
-                getTitle: () => G.intl.string(en.default.CwMGMb),
-                getBody: () => G.intl.formatToPlainString(en.default["7b+4f6"], { discountPercentage: 20, months: 6 }),
-                getRedeemCtaText: () => G.intl.string(en.default.KfOPbQ),
+                getTitle: () => Y.intl.string(en.default.CwMGMb),
+                getBody: () => Y.intl.formatToPlainString(en.default["7b+4f6"], { discountPercentage: 20, months: 6 }),
+                getRedeemCtaText: () => Y.intl.string(en.default.KfOPbQ),
                 claimButtonPlacement: z.FOOTER,
             },
         },
@@ -454,19 +454,19 @@ let em = {
     },
     [R.Bt]: {
         getLockedPreview: () => ({
-            title: G.intl.string(ei.default.xDMrVa),
-            body: G.intl.formatToPlainString(ei.default.LUOF3v, { date: ee.AQ }),
+            title: Y.intl.string(ei.default.xDMrVa),
+            body: Y.intl.formatToPlainString(ei.default.LUOF3v, { date: ee.AQ }),
             asset: (0, Z.VO)(R.Bt, J.oW.OUTBOUND_PROMOTION_CLAIM_MODAL_CARD, V.NJ8.DARK),
         }),
         showSectionHeaders: !1,
         outboundConfigs: {
             type: "single_promo",
             config: {
-                getTitle: () => G.intl.string(ei.default.xDMrVa),
-                getBody: () => G.intl.formatToPlainString(ei.default.LUOF3v, { date: ee.AQ }),
+                getTitle: () => Y.intl.string(ei.default.xDMrVa),
+                getBody: () => Y.intl.formatToPlainString(ei.default.LUOF3v, { date: ee.AQ }),
                 getAsset: (e, t) => (0, Z.VO)(R.Bt, J.oW.OUTBOUND_PROMOTION_CLAIM_MODAL_CARD, t),
-                getClaimCtaText: () => G.intl.string(et.default["lbyFG+"]),
-                getRedeemCtaText: () => G.intl.string(et.default["6rwUm2"]),
+                getClaimCtaText: () => Y.intl.string(et.default["lbyFG+"]),
+                getRedeemCtaText: () => Y.intl.string(et.default["6rwUm2"]),
                 claimButtonPlacement: z.FOOTER,
             },
         },
@@ -475,8 +475,8 @@ let em = {
 var eg = n(336506);
 function ef() {
     return (0, l.jsx)(j, {
-        title: G.intl.string(eg.default.oDfh3O),
-        body: G.intl.string(eg.default.nDEuO1),
+        title: Y.intl.string(eg.default.oDfh3O),
+        body: Y.intl.string(eg.default.nDEuO1),
         asset: "https://cdn.discordapp.com/assets/content/7ce3849519c8d8cd4657b08bd2c689ea934bb60f53b959a04eb3b1db5d2f002a.png",
     });
 }
@@ -547,7 +547,7 @@ function eC(e) {
                             partnerLogo: _,
                             showPartnerImage: !0,
                             claimButtonPlacement: z.FOOTER,
-                            footerContent: (0, l.jsx)(Y, {}),
+                            footerContent: (0, l.jsx)(G, {}),
                             analyticsLocations: [A.A.THIRD_PARTY_PROMOTIONS_MODAL],
                         },
                         e.id,
@@ -563,7 +563,7 @@ function eC(e) {
                     children: (0, l.jsx)(m.E, {
                         variant: "body-sm/medium",
                         color: "text-subtle",
-                        children: G.intl.string(G.t.rjjZxV),
+                        children: Y.intl.string(Y.t.rjjZxV),
                     }),
                 }),
         ],
@@ -669,7 +669,7 @@ function e_(e) {
             .map((e) => em[e])
             .filter(Boolean)
             .every((e) => !1 !== e.showSectionHeaders),
-        T = E ? { recurring: G.intl.string(W.default["9Y2p6p"]), oneTime: G.intl.string(W.default.Wm58LR) } : void 0,
+        T = E ? { recurring: Y.intl.string(W.default["9Y2p6p"]), oneTime: Y.intl.string(W.default.Wm58LR) } : void 0,
         _ = (0, l.jsx)(c.B, {
             direction: "vertical",
             gap: 12,

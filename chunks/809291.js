@@ -16,11 +16,11 @@ function u(e) {
     }
     return { num_citation_authors: t.size, citation_source_types: s, citation_channel_ids: r, citation_message_ids: n };
 }
-function d(e) {
+function _(e) {
     let t = e.trim();
     return { length: t.length, wordCount: t.split(l).filter(Boolean).length };
 }
-let _ = new (class {
+let o = new (class {
     rowVisibilityState = {
         isRowViewable: !1,
         isTabActive: !1,
@@ -101,14 +101,14 @@ let _ = new (class {
                 responseStatus: a,
                 smartSearchStatus: i,
                 answerText: l,
-                citations: _,
-                contextualProperties: o,
+                citations: o,
+                contextualProperties: d,
             } = e,
-            h = d(t.queryText),
-            S = d(l);
+            h = _(t.queryText),
+            S = _(l);
         n.Ay.trackWithMetadata(c.HAw.SMART_SEARCH_ANSWER_RETURNED, {
-            ...o,
-            ...u(_),
+            ...d,
+            ...u(o),
             request_id: s,
             duration_ms: Math.round(r),
             response_status: a,
@@ -118,7 +118,7 @@ let _ = new (class {
             num_query_words: h.wordCount,
             answer_length: S.length,
             num_answer_words: S.wordCount,
-            num_citations_returned: _.length,
+            num_citations_returned: o.length,
         });
     }
     trackSuggestedSearchesReturned(e) {
@@ -152,16 +152,16 @@ let _ = new (class {
     }
     trackSuggestedSearchStarted(e, t) {
         let { smartSearchQuery: s, suggestedSearch: r, suggestionSource: a, index: l, numSuggestedSearches: u } = e,
-            d = i.A.getStateForScope(s),
-            _ = d?.suggestedSearches.findIndex((e) => e.suggestionId === r.suggestionId) ?? -1;
+            _ = i.A.getStateForScope(s),
+            o = _?.suggestedSearches.findIndex((e) => e.suggestionId === r.suggestionId) ?? -1;
         (n.Ay.trackWithMetadata(c.HAw.SUGGESTED_SEARCH_STARTED, {
             ...this.getContextualProperties(s, t),
             suggested_search_id: r.suggestionId,
             shown_index: l,
             suggestion_source: a,
             num_suggested_searches: u,
-            fetch_request_id: d?.requestId,
-            global_index: _ >= 0 ? _ : null,
+            fetch_request_id: _?.requestId,
+            global_index: o >= 0 ? o : null,
         }),
             (this.parentSuggestedSearch = r));
     }
@@ -180,7 +180,7 @@ let _ = new (class {
         let { smartSearchQuery: s, answerText: r, presentedCitations: a, hasKeywordResults: i } = e;
         if (this.lastShownAnswerKey === s.requestKey) return;
         this.lastShownAnswerKey = s.requestKey;
-        let l = d(r);
+        let l = _(r);
         n.Ay.trackWithMetadata(c.HAw.SMART_SEARCH_ANSWER_SHOWN, {
             ...t,
             ...u(a),
@@ -203,4 +203,4 @@ let _ = new (class {
         });
     }
 })();
-s.d(t, {}, { A: _ });
+s.d(t, {}, { A: o });

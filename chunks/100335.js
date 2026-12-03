@@ -1,5 +1,5 @@
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    l = n(582128),
     r = n(83827),
     a = n(665902),
     s = n(125858),
@@ -8,112 +8,112 @@ var l = n(477900),
     d = n(834730),
     c = n(821609),
     m = n(265872),
-    h = n(939249),
-    f = n(964486),
+    f = n(939249),
+    h = n(964486),
     p = n(421773),
     A = n(378570),
-    E = n(71393),
-    v = n(309010),
-    g = n(287809),
+    g = n(71393),
+    E = n(309010),
+    v = n(287809),
     j = n(129230),
     x = n(562153),
     _ = n(49303),
     I = n(313627),
     b = n(251812),
-    S = n(651026),
-    N = n(32090),
-    L = n(652215),
-    T = n(746080),
-    P = n(925440),
-    y = n(792996),
+    y = n(651026),
+    T = n(32090),
+    S = n(652215),
+    N = n(746080),
+    L = n(925440),
+    P = n(792996),
     C = n(631949),
     U = n(318626);
-function O(e) {
-    let { variant: t, isStreak: n, placement: i } = e,
-        o = "leader" === t ? r.t : n ? a.m : s.b,
-        u = "badge" === i ? 16 : 48;
-    return (0, l.jsx)(o, { width: u, height: u, alt: "", ariaHidden: !0 });
-}
 function k(e) {
+    let { variant: t, isStreak: n, placement: l } = e,
+        o = "leader" === t ? r.t : n ? a.m : s.b,
+        u = "badge" === l ? 16 : 48;
+    return (0, i.jsx)(o, { width: u, height: u, alt: "", ariaHidden: !0 });
+}
+function w(e) {
     let {
             guildId: t,
             userId: n,
-            onClose: i,
+            onClose: l,
             onMouseEnter: r,
             onMouseLeave: a,
             variant: s,
             isStreak: m,
-            statName: h,
+            statName: f,
             title: p,
-            detailText: E,
+            detailText: g,
         } = e,
-        I = (0, o.bG)([v.Ay], () => v.Ay.getChannelId(t)),
-        b = (0, o.bG)([g.default], () => g.default.getUser(n)),
-        S = x.Ay.useName(t, I, b),
-        N = "winner" === s ? "Leaderboard Winner Badge Popout" : "Leaderboard Leader Badge Popout";
-    (0, f.Ay)(() => {
-        j.default.track(L.HAw.OPEN_POPOUT, { type: N, guild_id: t, channel_id: I });
+        I = (0, o.bG)([E.Ay], () => E.Ay.getChannelId(t)),
+        b = (0, o.bG)([v.default], () => v.default.getUser(n)),
+        y = x.Ay.useName(t, I, b),
+        T = "winner" === s ? "Leaderboard Winner Badge Popout" : "Leaderboard Leader Badge Popout";
+    (0, h.Ay)(() => {
+        j.default.track(S.HAw.OPEN_POPOUT, { type: T, guild_id: t, channel_id: I });
     });
     let U =
         "winner" === s
-            ? y.intl.formatToPlainString(y.t["LRh/OJ"], { username: S, statName: h })
-            : y.intl.formatToPlainString(P.default.HervnJ, { username: S, statName: h });
-    return (0, l.jsxs)("div", {
+            ? P.intl.formatToPlainString(P.t["LRh/OJ"], { username: y, statName: f })
+            : P.intl.formatToPlainString(L.default.HervnJ, { username: y, statName: f });
+    return (0, i.jsxs)("div", {
         role: "dialog",
         "aria-label": U,
         className: C.Nr,
         onMouseEnter: r,
         onMouseLeave: a,
         children: [
-            (0, l.jsxs)("div", {
+            (0, i.jsxs)("div", {
                 className: C.rb,
                 children: [
-                    (0, l.jsx)(O, { variant: s, isStreak: m, placement: "card" }),
-                    (0, l.jsxs)("div", {
+                    (0, i.jsx)(k, { variant: s, isStreak: m, placement: "card" }),
+                    (0, i.jsxs)("div", {
                         className: C.C,
                         children: [
-                            (0, l.jsx)(u.D, { variant: "heading-sm/semibold", children: p }),
-                            null != E
-                                ? (0, l.jsx)(d.E, { variant: "body-sm/normal", color: "text-muted", children: E })
+                            (0, i.jsx)(u.D, { variant: "heading-sm/semibold", children: p }),
+                            null != g
+                                ? (0, i.jsx)(d.E, { variant: "body-sm/normal", color: "text-muted", children: g })
                                 : null,
                         ],
                     }),
                 ],
             }),
-            (0, l.jsx)("div", {
+            (0, i.jsx)("div", {
                 "data-button-hoisted-classname-wrapper": !0,
-                children: (0, l.jsx)(c.$, {
+                children: (0, i.jsx)(c.$, {
                     variant: "secondary",
                     size: "sm",
-                    text: y.intl.string(P.default.npZ6IB),
+                    text: P.intl.string(L.default.npZ6IB),
                     fullWidth: !0,
                     onClick: function () {
-                        (i(),
+                        (l(),
                             (0, _.jb)(t, "winner" === s ? _.Rk.WINNER_BADGE : _.Rk.LEADER_BADGE),
-                            (0, A.vn)(t, T.VV.GUILD_SPACE, { source: N }));
+                            (0, A.vn)(t, N.VV.GUILD_SPACE, { source: T }));
                     },
                 }),
             }),
         ],
     });
 }
-function M(e) {
+function O(e) {
     let { guildId: t, userId: n, winnerData: r, leaderData: a } = e,
-        s = (0, o.bG)([E.A], () => E.A.getGuild(t), [t]),
+        s = (0, o.bG)([g.A], () => g.A.getGuild(t), [t]),
         u = (0, I.mN)(s),
         d = null != s && (0, I.W8)(s, u),
-        c = i.useRef(null),
-        { isHovered: f, setIsHovered: A, onMouseEnter: v, onMouseLeave: g, cancelTimers: j } = (0, p.A)(200, 100),
-        x = i.useCallback(() => {
+        c = l.useRef(null),
+        { isHovered: h, setIsHovered: A, onMouseEnter: E, onMouseLeave: v, cancelTimers: j } = (0, p.A)(200, 100),
+        x = l.useCallback(() => {
             (j(), A(!1));
         }, [j, A]),
-        _ = i.useCallback(
+        _ = l.useCallback(
             (e) => {
-                (e.preventDefault(), e.stopPropagation(), j(), A(!f));
+                (e.preventDefault(), e.stopPropagation(), j(), A(!h));
             },
-            [j, f, A],
+            [j, h, A],
         ),
-        N = (function (e, t) {
+        T = (function (e, t) {
             if (null != e) {
                 let t = (0, b.K)(e.winningStat).name,
                     n = (e.winningStreak ?? 0) > 1;
@@ -121,44 +121,44 @@ function M(e) {
                     variant: "winner",
                     isStreak: n,
                     statName: t,
-                    title: n ? y.intl.string(P.default["/Z2sDF"]) : t,
-                    detailText: (0, S.Hc)(e),
+                    title: n ? P.intl.string(L.default["/Z2sDF"]) : t,
+                    detailText: (0, y.Hc)(e),
                 };
             }
             if (null != t) {
                 let e = (0, b.K)(t.currentLeaderStat).name;
-                return { variant: "leader", isStreak: !1, statName: e, title: e, detailText: (0, S.Xf)() };
+                return { variant: "leader", isStreak: !1, statName: e, title: e, detailText: (0, y.Xf)() };
             }
             return null;
         })(r, a);
-    if (null == N || !d) return null;
-    let { variant: L, isStreak: T, title: C, detailText: M } = N,
-        R = null != M ? `${C}. ${M}` : C;
-    return (0, l.jsx)(m.Y, {
+    if (null == T || !d) return null;
+    let { variant: S, isStreak: N, title: C, detailText: O } = T,
+        R = null != O ? `${C}. ${O}` : C;
+    return (0, i.jsx)(m.Y, {
         targetElementRef: c,
         animation: m.Y.Animation.TRANSLATE,
         align: "center",
         autoInvert: !0,
         nudgeAlignIntoViewport: !0,
         position: "top",
-        shouldShow: f && d,
+        shouldShow: h && d,
         onRequestClose: x,
         renderPopout: (e) => {
-            let { closePopout: i } = e;
-            return (0, l.jsx)(k, { guildId: t, userId: n, onClose: i, onMouseEnter: v, onMouseLeave: g, ...N });
+            let { closePopout: l } = e;
+            return (0, i.jsx)(w, { guildId: t, userId: n, onClose: l, onMouseEnter: E, onMouseLeave: v, ...T });
         },
         children: () =>
-            (0, l.jsx)(h.D, {
+            (0, i.jsx)(f.D, {
                 tag: "span",
                 innerRef: c,
                 className: U.UT,
                 "aria-label": R,
                 "aria-haspopup": "dialog",
-                "aria-expanded": f && d,
+                "aria-expanded": h && d,
                 onClick: _,
-                onMouseEnter: v,
-                onMouseLeave: g,
-                children: (0, l.jsx)(O, { variant: L, isStreak: T, placement: "badge" }),
+                onMouseEnter: E,
+                onMouseLeave: v,
+                children: (0, i.jsx)(k, { variant: S, isStreak: N, placement: "badge" }),
             }),
     });
 }
@@ -168,10 +168,10 @@ n.d(
     {
         A: function (e) {
             let { guildId: t, userId: n } = e,
-                i = (0, N.Ay)(t, n),
-                r = (0, N.iW)(t, n);
-            return (0, l.jsx)(M, { guildId: t, userId: n, winnerData: i, leaderData: r });
+                l = (0, T.Ay)(t, n),
+                r = (0, T.iW)(t, n);
+            return (0, i.jsx)(O, { guildId: t, userId: n, winnerData: l, leaderData: r });
         },
-        J: M,
+        J: O,
     },
 );

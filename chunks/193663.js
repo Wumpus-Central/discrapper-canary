@@ -1,5 +1,5 @@
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    l = n(582128),
     r = n(503698),
     a = n.n(r),
     s = n(561028),
@@ -17,74 +17,74 @@ n.d(
                 ref: t,
                 avatar: n,
                 name: r,
-                nameplate: h,
-                children: f,
+                nameplate: f,
+                children: h,
                 subText: p,
                 decorators: A,
-                onClick: E,
-                hovered: v,
-                selected: g,
+                onClick: g,
+                hovered: E,
+                selected: v,
                 muted: j,
                 to: x,
                 avatarClassName: _,
                 selectedClassName: I,
                 innerClassName: b,
-                wrapContent: S,
-                highlighted: N,
-                focusProps: L,
-                ...T
+                wrapContent: y,
+                highlighted: T,
+                focusProps: S,
+                ...N
             } = e;
-            ((T.className = a()(T.className, m.kL, {
-                [m.wH]: g,
-                [m.mr]: N,
-                [I ?? ""]: g,
-                [m.vk]: !g && (null != x || null != E),
+            ((N.className = a()(N.className, m.kL, {
+                [m.wH]: v,
+                [m.mr]: T,
+                [I ?? ""]: v,
+                [m.vk]: !v && (null != x || null != g),
             })),
-                (T["aria-selected"] = T["aria-selected"] ?? g));
-            let P = i.useRef(null),
-                y = (0, l.jsxs)("div", {
-                    className: a()(m.sn, { [m.EY]: null != h }),
+                (N["aria-selected"] = N["aria-selected"] ?? v));
+            let L = l.useRef(null),
+                P = (0, i.jsxs)("div", {
+                    className: a()(m.sn, { [m.EY]: null != f }),
                     children: [
-                        (0, l.jsx)(c.A, {
-                            nameplate: h,
-                            hovered: v,
-                            selected: g,
-                            content: P,
+                        (0, i.jsx)(c.A, {
+                            nameplate: f,
+                            hovered: E,
+                            selected: v,
+                            content: L,
                             placement: d.u.MEMBER_LIST,
                         }),
-                        (0, l.jsxs)("div", {
-                            ref: P,
-                            className: a()(b, m.Zp, { [m.SU]: !g && j, [m.Ib]: S }),
+                        (0, i.jsxs)("div", {
+                            ref: L,
+                            className: a()(b, m.Zp, { [m.SU]: !v && j, [m.Ib]: y }),
                             children: [
-                                (0, l.jsx)("div", { className: a()(m.my, _), children: n }),
-                                (0, l.jsxs)("div", {
+                                (0, i.jsx)("div", { className: a()(m.my, _), children: n }),
+                                (0, i.jsxs)("div", {
                                     className: m.Qs,
                                     children: [
-                                        (0, l.jsxs)("div", {
+                                        (0, i.jsxs)("div", {
                                             className: m.BG,
                                             children: [
-                                                (0, l.jsx)("div", { className: a()(m.UU, { [m.to]: S }), children: r }),
+                                                (0, i.jsx)("div", { className: a()(m.UU, { [m.to]: y }), children: r }),
                                                 A,
                                             ],
                                         }),
-                                        null != p ? (0, l.jsx)("div", { className: m.Sv, children: p }) : null,
+                                        null != p ? (0, i.jsx)("div", { className: m.Sv, children: p }) : null,
                                     ],
                                 }),
-                                null != f ? (0, l.jsx)("div", { className: m.Y_, children: f }) : null,
+                                null != h ? (0, i.jsx)("div", { className: m.Y_, children: h }) : null,
                             ],
                         }),
                     ],
                 });
             return null != x
-                ? (0, l.jsx)(o.vN, {
-                      ...L,
-                      children: (0, l.jsx)(s.N_, { to: x, onClick: E, ...T, role: "listitem", ref: t, children: y }),
+                ? (0, i.jsx)(o.vN, {
+                      ...S,
+                      children: (0, i.jsx)(s.N_, { to: x, onClick: g, ...N, role: "listitem", ref: t, children: P }),
                   })
-                : null != E
-                  ? (0, l.jsx)(u.D, { onClick: E, focusProps: L, ...T, role: "listitem", innerRef: t, children: y })
-                  : (0, l.jsx)(o.vN, {
-                        ...L,
-                        children: (0, l.jsx)("div", { ...T, role: "listitem", ref: t, children: y }),
+                : null != g
+                  ? (0, i.jsx)(u.D, { onClick: g, focusProps: S, ...N, role: "listitem", innerRef: t, children: P })
+                  : (0, i.jsx)(o.vN, {
+                        ...S,
+                        children: (0, i.jsx)("div", { ...N, role: "listitem", ref: t, children: P }),
                     });
         },
     },

@@ -2,8 +2,8 @@ n.d(t, { V: () => ez, Z: () => eW });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
-    a = n.n(r),
-    s = n(115560),
+    s = n.n(r),
+    a = n(115560),
     o = n(494012);
 n(270544);
 var u = n(855986),
@@ -20,8 +20,8 @@ if (/^(221552|614256)$/.test(n.j)) var v = n(858899);
 var E = n(289873),
     C = n(793574),
     j = n(688810),
-    S = n(660298),
-    I = n(294323),
+    I = n(660298),
+    S = n(294323),
     b = n(409626),
     y = n(692969),
     _ = n(980822),
@@ -29,12 +29,12 @@ var E = n(289873),
     w = n(741534),
     R = n(633075),
     k = n(851767),
-    L = n(61881),
-    T = n(735321),
-    D = n(100663),
+    T = n(61881),
+    D = n(735321),
+    L = n(100663),
     M = n(384377),
-    P = n(591410),
-    O = n(246356),
+    O = n(591410),
+    P = n(246356),
     G = n(634110),
     V = n(802494),
     F = n(310209),
@@ -46,8 +46,8 @@ var E = n(289873),
     B = n(453774),
     K = n(831024),
     Y = n(44724),
-    Z = n(310784),
-    X = n.n(Z),
+    X = n(310784),
+    Z = n.n(X),
     Q = n(778712),
     q = n(318254),
     J = n(366010),
@@ -57,8 +57,8 @@ var E = n(289873),
     el = n(587895),
     ei = n(713517),
     er = n(993046),
-    ea = n(413599),
-    es = n(627001),
+    es = n(413599),
+    ea = n(627001),
     eo = n(532423),
     eu = n(205177),
     ec = n(317560),
@@ -76,15 +76,15 @@ let eA = Object.freeze({
         avatarSize: Q._3.SIZE_24,
         wishlistButtonSize: "md",
     }),
-    ex = X()("#000000").darken(1.5).alpha(0.9).hex(),
-    ev = X()("#000000").alpha(0).hex(),
+    ex = Z()("#000000").darken(1.5).alpha(0.9).hex(),
+    ev = Z()("#000000").alpha(0).hex(),
     eE = `linear-gradient(to top, ${ex} 30%, ${ev} 80%)`;
 function eC(e) {
     let {
             sku: t,
             targetUser: n,
             isTargetingCurrentUser: r,
-            source: s,
+            source: a,
             showIcons: o,
             guildId: c,
             channelId: d,
@@ -93,12 +93,12 @@ function eC(e) {
             onButtonClick: h,
         } = e,
         A = i.useRef(null),
-        x = (0, u.bG)([ea.A], () => (0, J.M)(ea.A.theme)),
+        x = (0, u.bG)([es.A], () => (0, J.M)(es.A.theme)),
         v = (0, u.bG)([en.Ay], () => en.Ay.useReducedMotion),
         { isHoveringOrFocusing: E } = (0, ei.A)(A),
         { guildId: C } = (0, $.nG)(t.applicationId),
         j = (0, u.bG)([el.A], () => el.A.getApplication(t.applicationId)),
-        { primaryIconAsset: S, primaryIconLabel: I } = i.useMemo(() => (0, $.Cv)(t, t.applicationId), [t]),
+        { primaryIconAsset: I, primaryIconLabel: S } = i.useMemo(() => (0, $.Cv)(t, t.applicationId), [t]),
         {
             priceComponent: b,
             extendedHeight: y,
@@ -107,7 +107,7 @@ function eC(e) {
         } = (function (e) {
             let { sku: t, priceSetAssignmentPurchaseType: n } = e,
                 r = (0, er.ou)({ sku: t, priceSetAssignmentPurchaseType: n }),
-                { normalPrice: a, discountedPrice: s, discountPercent: o, userPrice: u } = (0, er.j9)(r),
+                { normalPrice: s, discountedPrice: a, discountPercent: o, userPrice: u } = (0, er.j9)(r),
                 c = (0, eu.$)(r, u),
                 d = null != u,
                 m = i.useMemo(
@@ -133,26 +133,26 @@ function eC(e) {
                     [t],
                 );
             return null != t && d
-                ? null != o && null != s
+                ? null != o && null != a
                     ? {
                           priceComponent: (0, l.jsxs)("div", {
                               children: [
                                   (0, l.jsxs)("div", {
                                       className: eh.p6,
                                       children: [
-                                          null != a &&
+                                          null != s &&
                                               (0, l.jsx)(p.E, {
                                                   className: eh.of,
                                                   variant: "body-md/medium",
                                                   color: "text-muted",
                                                   lineClamp: 1,
-                                                  children: a,
+                                                  children: s,
                                               }),
                                           (0, l.jsx)(p.E, {
                                               variant: "body-md/semibold",
                                               color: "text-overlay-light",
                                               lineClamp: 1,
-                                              children: s,
+                                              children: a,
                                           }),
                                           (0, l.jsxs)(p.E, {
                                               variant: "body-md/semibold",
@@ -176,7 +176,7 @@ function eC(e) {
                                       variant: "body-md/semibold",
                                       color: "text-overlay-light",
                                       lineClamp: 1,
-                                      children: a,
+                                      children: s,
                                   }),
                                   m,
                               ],
@@ -216,12 +216,12 @@ function eC(e) {
         );
     return (0, l.jsxs)(ee.s, {
         onClick: w,
-        className: a()(eh.Nr, { [eh.Zl]: !v, [eh.BN]: x, [eh.YF]: E }),
+        className: s()(eh.Nr, { [eh.Zl]: !v, [eh.BN]: x, [eh.YF]: E }),
         ref: A,
         "aria-label": t.name,
         children: [
-            (0, l.jsx)(es.P, { spec: eA, application: j }),
-            o && !r && s === G.uS.WISHLIST
+            (0, l.jsx)(ea.P, { spec: eA, application: j }),
+            o && !r && a === G.uS.WISHLIST
                 ? (0, l.jsx)(eo.n, { spec: eA, user: n, guildId: c ?? void 0, channelId: d ?? void 0 })
                 : null,
             (0, l.jsx)(em.e, {
@@ -237,12 +237,12 @@ function eC(e) {
                 theme: ep.NJ8.DARK,
                 children: (e) =>
                     (0, l.jsxs)("div", {
-                        className: a()(eh.zH, e),
+                        className: s()(eh.zH, e),
                         children: [
                             (0, l.jsxs)("div", {
-                                className: a()(eh.gn, { [eh.ov]: null == b, [eh.w4]: y }),
+                                className: s()(eh.gn, { [eh.ov]: null == b, [eh.w4]: y }),
                                 children: [
-                                    null != S && (0, l.jsx)("img", { src: S.toString(), alt: I, className: eh.ye }),
+                                    null != I && (0, l.jsx)("img", { src: I.toString(), alt: S, className: eh.ye }),
                                     (0, l.jsx)(p.E, {
                                         color: "text-overlay-light",
                                         variant: "body-md/medium",
@@ -269,16 +269,16 @@ function eC(e) {
     });
 }
 var ej = n(661492),
-    eS = n(146423),
-    eI = n(662349);
+    eI = n(146423),
+    eS = n(662349);
 let eb = n(699976).Z.SIZE_90;
 function ey(e) {
     let {
             sku: t,
             targetUser: n,
             isTargetingCurrentUser: r,
-            source: a,
-            showIcons: s,
+            source: s,
+            showIcons: a,
             guildId: o,
             channelId: u,
             analyticsLocations: c,
@@ -306,8 +306,8 @@ function ey(e) {
                     { analyticsLocations: c, guildId: f },
                 ));
         }, [t, n, r, c, f, m]),
-        { label: x, icon: v } = (0, eI.h)({ wishlistOwner: n, isOwned: !1, shortText: !0 });
-    return (0, l.jsxs)(eS.A, {
+        { label: x, icon: v } = (0, eS.h)({ wishlistOwner: n, isOwned: !1, shortText: !0 });
+    return (0, l.jsxs)(eI.A, {
         sku: t,
         user: n,
         spec: eb,
@@ -315,8 +315,8 @@ function ey(e) {
         "aria-label": ef.intl.formatToPlainString(ef.t.ZBB4Ty, { productName: (0, ej.T)(t) }),
         onHoverOrFocusChange: g,
         children: [
-            (0, l.jsx)(eI.A, { spec: eb, onClick: A, isHoveringOrFocusing: p, label: x, icon: v }),
-            s && !r && a === G.uS.WISHLIST
+            (0, l.jsx)(eS.A, { spec: eb, onClick: A, isHoveringOrFocusing: p, label: x, icon: v }),
+            a && !r && s === G.uS.WISHLIST
                 ? (0, l.jsx)(eo.n, { spec: eb, user: n, guildId: o ?? void 0, channelId: u ?? void 0 })
                 : null,
         ],
@@ -326,30 +326,30 @@ var e_ = n(910200),
     eN = n(487887),
     ew = n(518477),
     eR = n(774240);
-let ek = `vc-gifting-${(0, s.A)()}`,
-    eL = Object.freeze([]);
-function eT(e) {
+let ek = `vc-gifting-${(0, a.A)()}`,
+    eT = Object.freeze([]);
+function eD(e) {
     let { className: t, "aria-label": n, "aria-labelledby": i, children: r } = e,
-        { ref: s, height: u = 1 / 0 } = (0, o.Ay)(),
+        { ref: a, height: u = 1 / 0 } = (0, o.Ay)(),
         { ref: m, height: p = 1 / 0 } = (0, o.Ay)(),
         g = p > u ? d.Ch : "div";
     return (0, l.jsx)("div", {
         onClick: (e) => e.stopPropagation(),
-        children: (0, l.jsx)(O.A, {
+        children: (0, l.jsx)(P.A, {
             children: (0, l.jsx)(c.lG, {
                 "aria-label": n,
                 "aria-labelledby": i,
                 modal: !1,
                 children: (0, l.jsx)("div", {
-                    ref: s,
-                    className: a()(t, eR.kL),
+                    ref: a,
+                    className: s()(t, eR.kL),
                     children: (0, l.jsx)(g, { className: eR.U, children: (0, l.jsx)("div", { ref: m, children: r }) }),
                 }),
             }),
         }),
     });
 }
-function eD(e) {
+function eL(e) {
     let { application: t } = e;
     if (null == t) return null;
     let n = t.getIconURL(eN.iu.SMALL);
@@ -381,13 +381,13 @@ function eM(e) {
         })
     );
 }
-function eP(e) {
+function eO(e) {
     let { application: t, onClose: n } = e,
         r = t?.id,
-        a = i.useCallback(() => {
+        s = i.useCallback(() => {
             null != r && (0, Y.G)({ applicationId: r });
         }, [r]),
-        s = i.useCallback(() => {
+        a = i.useCallback(() => {
             null != r && (n(), (0, Y.default)({ applicationId: r }));
         }, [r, n]);
     return null == t
@@ -397,12 +397,12 @@ function eP(e) {
               icon: h.LinkExternalSmallIcon,
               iconPosition: "end",
               text: ef.intl.format(ef.t["HDT/rg"], { applicationName: t.name }),
-              onClick: s,
-              onMouseDown: a,
+              onClick: a,
+              onMouseDown: s,
               fullWidth: !0,
           });
 }
-function eO(e) {
+function eP(e) {
     let { applicationId: t, onClose: n } = e,
         { gameId: i } = (0, _.A)({ applicationId: t }),
         r = (0, y.A)({ gameId: i ?? void 0, source: b.GameProfileSources.VcHeaderActivity });
@@ -419,13 +419,13 @@ function eO(e) {
 }
 function eG(e) {
     let { userId: t, applicationId: n, channel: l, numItems: r } = e,
-        a = i.useMemo(() => [t], [t]),
-        s = i.useMemo(() => (null != n ? [n] : []), [n]),
+        s = i.useMemo(() => [t], [t]),
+        a = i.useMemo(() => (null != n ? [n] : []), [n]),
         {
             status: o,
             recommendations: u,
             skusToUserAndReason: c,
-        } = (0, V.XQ)({ userIds: a, applicationIds: s, numItems: r }),
+        } = (0, V.XQ)({ userIds: s, applicationIds: a, numItems: r }),
         d = (function (e, t) {
             let [n, l] = i.useState(() => ({ items: e, orderedItems: e }));
             return (
@@ -439,11 +439,11 @@ function eG(e) {
                     }),
                 n.orderedItems
             );
-        })("loading" === o ? eL : u, eV),
+        })("loading" === o ? eT : u, eV),
         m = i.useMemo(() => {
-            let { hasWishlist: e, hasPopular: t } = (0, $.wH)(u, c, new Set(a));
+            let { hasWishlist: e, hasPopular: t } = (0, $.wH)(u, c, new Set(s));
             return e && t;
-        }, [u, c, a]);
+        }, [u, c, s]);
     return (
         i.useEffect(() => {
             0 !== u.length &&
@@ -462,7 +462,7 @@ function eV(e, t) {
 function eF(e) {
     let { className: t } = e;
     return (0, l.jsxs)("div", {
-        className: a()(eR.RQ, t),
+        className: s()(eR.RQ, t),
         children: [
             (0, l.jsx)("img", {
                 className: eR.Vt,
@@ -504,7 +504,7 @@ function eU(e) {
     return null == i ? null : (0, l.jsx)(e_.O0, { Icon: i.Icon, text: i.text, endDatetime: i.endsAt });
 }
 function ez(e) {
-    let { className: t, userId: n, applicationId: r, channel: s, onClose: o, canShowCTA: c, onDismissCTA: d } = e;
+    let { className: t, userId: n, applicationId: r, channel: a, onClose: o, canShowCTA: c, onDismissCTA: d } = e;
     (0, N.P)(n);
     let { analyticsLocations: p } = (0, j.Ay)(C.A.SLAYER_STOREFRONT_VC_GIFTING_PANEL),
         g = (0, u.bG)([U.default], () => U.default.getUser(n)),
@@ -517,8 +517,8 @@ function ez(e) {
                     currentUserId: t,
                     applicationId: n,
                     onClose: r,
-                    canShowCTA: a,
-                    onDismissCTA: s,
+                    canShowCTA: s,
+                    onDismissCTA: a,
                     isTargetingCurrentUser: o,
                 } = e,
                 {
@@ -526,22 +526,22 @@ function ez(e) {
                     application: c,
                     applicationWidgetConfig: d,
                     profileApplicationWidget: m,
-                } = (0, I.A)(a ? t : void 0, a ? n : void 0),
+                } = (0, S.A)(s ? t : void 0, s ? n : void 0),
                 {
                     fetched: p,
                     hasAlreadyLinked: g,
                     canStartAuthorization: f,
                     startAuthorization: h,
-                } = (0, S.RD)(a ? c : void 0),
+                } = (0, I.RD)(s ? c : void 0),
                 { analyticsLocations: A } = (0, j.Ay)(C.A.SLAYER_STOREFRONT_VC_GIFTING_PANEL),
                 x = i.useCallback(() => {
                     f && h({ analyticsLocations: A });
                 }, [A, f, h]),
                 E = i.useCallback(() => {
                     let e = new R.R({ applicationId: n }),
-                        l = L.A.getPendingWidgets()?.some((t) => t.getUniqueKey() === e.getUniqueKey()) ?? !1;
-                    if (!l && !(0, T.Y5)(e)) {
-                        (0, T.eH)() &&
+                        l = T.A.getPendingWidgets()?.some((t) => t.getUniqueKey() === e.getUniqueKey()) ?? !1;
+                    if (!l && !(0, D.Y5)(e)) {
+                        (0, D.eH)() &&
                             (0, v.P0)({
                                 text: ef.intl.formatToPlainString(ef.t.PnKwcR, { maxWidgets: 10 }),
                                 variant: "critical",
@@ -549,21 +549,21 @@ function ez(e) {
                         return;
                     }
                     (r(),
-                        (0, D.openUserProfileModal)({ userId: t, sourceAnalyticsLocations: A }),
+                        (0, L.openUserProfileModal)({ userId: t, sourceAnalyticsLocations: A }),
                         l ||
                             ((0, w.un)({ action: "WIDGET_ADDED", ...e.getProfileEditAnalyticsOptions() }),
                             setTimeout(() => (0, M.XA)(ew.jM.WIDGET_ADDED), 700)));
                 }, [A, n, t, r]);
-            return a && !u && p && null != d
+            return s && !u && p && null != d
                 ? !g && f
                     ? (0, l.jsx)(eH, {
                           text: ef.intl.format(o ? ef.t.YWa8L2 : ef.t.xxPgmT, { onClick: x }),
-                          onDismiss: s,
+                          onDismiss: a,
                       })
                     : g && null == m && null != c
                       ? (0, l.jsx)(eH, {
                             text: ef.intl.format(ef.t.QuIwht, { applicationName: c.name, onClick: E }),
-                            onDismiss: s,
+                            onDismiss: a,
                         })
                       : null
                 : null;
@@ -578,16 +578,16 @@ function ez(e) {
         y = (0, B.A)(r),
         {
             status: _,
-            recommendations: O,
+            recommendations: P,
             skusToUserAndReason: V,
             hasBothSources: z,
-        } = eG({ userId: n, applicationId: r, channel: s, numItems: 8 }),
+        } = eG({ userId: n, applicationId: r, channel: a, numItems: 8 }),
         W = "loading" === _ || null == g,
         $ = i.useMemo(
             () =>
-                null == g || 0 === O.length
+                null == g || 0 === P.length
                     ? []
-                    : (O.length > 8 ? O.slice(0, 8) : O).map((e) => {
+                    : (P.length > 8 ? P.slice(0, 8) : P).map((e) => {
                           let t = (V[e.id] ?? {})[n] === F.j.WISHLIST;
                           return (0, l.jsx)(
                               ey,
@@ -596,8 +596,8 @@ function ez(e) {
                                   targetUser: g,
                                   isTargetingCurrentUser: x,
                                   source: t ? G.uS.WISHLIST : G.uS.POPULAR,
-                                  guildId: s.guild_id,
-                                  channelId: s.id,
+                                  guildId: a.guild_id,
+                                  channelId: a.id,
                                   showIcons: z,
                                   analyticsLocations: p,
                                   onCardClick: o,
@@ -606,7 +606,7 @@ function ez(e) {
                               e.id,
                           );
                       }),
-            [g, O, s.guild_id, s.id, V, n, x, z, p, o],
+            [g, P, a.guild_id, a.id, V, n, x, z, p, o],
         ),
         K = null != y,
         Y = i.useMemo(() => {
@@ -639,13 +639,13 @@ function ez(e) {
                         ],
                     });
         }, [r, K, W, x, $]),
-        Z = i.useMemo(
+        X = i.useMemo(
             () =>
-                K ? (0, l.jsx)(eP, { application: y, onClose: o }) : (0, l.jsx)(eO, { applicationId: r, onClose: o }),
+                K ? (0, l.jsx)(eO, { application: y, onClose: o }) : (0, l.jsx)(eP, { applicationId: r, onClose: o }),
             [y, r, K, o],
         );
-    return (0, l.jsxs)(eT, {
-        className: a()(t, { [eR.gi]: !K }),
+    return (0, l.jsxs)(eD, {
+        className: s()(t, { [eR.gi]: !K }),
         "aria-label": K ? void 0 : ef.intl.string(ef.t.EKR8Ps),
         "aria-labelledby": K ? ek : void 0,
         children: [
@@ -658,11 +658,11 @@ function ez(e) {
                         ? (0, l.jsxs)("div", {
                               className: eR.p,
                               children: [
-                                  (0, l.jsx)(P.A, {
+                                  (0, l.jsx)(O.A, {
                                       user: g,
                                       widget: h ?? f,
-                                      guildId: s.guild_id,
-                                      channelId: s.id,
+                                      guildId: a.guild_id,
+                                      channelId: a.id,
                                       allowEditing: !1,
                                       disableInteraction: !0,
                                       disableCTA: null != b,
@@ -671,17 +671,17 @@ function ez(e) {
                                   b,
                               ],
                           })
-                        : (0, l.jsx)(eD, { application: y }),
+                        : (0, l.jsx)(eL, { application: y }),
                     K && (0, l.jsx)(eM, { user: g, isGift: !x }),
                 ],
             }),
             Y,
-            Z,
+            X,
         ],
     });
 }
 function eW(e) {
-    let { className: t, userId: n, applicationId: r, channel: a, onClose: s } = e,
+    let { className: t, userId: n, applicationId: r, channel: s, onClose: a } = e,
         { analyticsLocations: o } = (0, j.Ay)(C.A.SLAYER_STOREFRONT_VC_GIFTING_PANEL),
         c = (0, u.bG)([U.default], () => U.default.getUser(n)),
         d = n === (0, u.bG)([H.default], () => H.default.getId()),
@@ -691,9 +691,9 @@ function eW(e) {
             recommendations: f,
             skusToUserAndReason: h,
             hasBothSources: A,
-        } = eG({ userId: n, applicationId: r, channel: a, numItems: 8 }),
+        } = eG({ userId: n, applicationId: r, channel: s, numItems: 8 }),
         x = "loading" === g || null == c,
-        [v, S] = i.useMemo(() => {
+        [v, I] = i.useMemo(() => {
             if (null == c || 0 === f.length) return [null, []];
             let e = f.length > 7 ? f.slice(0, 7) : f,
                 t = (h[e[0].id] ?? {})[n] === F.j.WISHLIST;
@@ -703,12 +703,12 @@ function eW(e) {
                     targetUser: c,
                     isTargetingCurrentUser: d,
                     source: t ? G.uS.WISHLIST : G.uS.POPULAR,
-                    guildId: a.guild_id,
-                    channelId: a.id,
+                    guildId: s.guild_id,
+                    channelId: s.id,
                     showIcons: A,
                     analyticsLocations: o,
-                    onCardClick: s,
-                    onButtonClick: s,
+                    onCardClick: a,
+                    onButtonClick: a,
                 }),
                 e.slice(1).map((e) => {
                     let t = (h[e.id] ?? {})[n] === F.j.WISHLIST;
@@ -719,23 +719,23 @@ function eW(e) {
                             targetUser: c,
                             isTargetingCurrentUser: d,
                             source: t ? G.uS.WISHLIST : G.uS.POPULAR,
-                            guildId: a.guild_id,
-                            channelId: a.id,
+                            guildId: s.guild_id,
+                            channelId: s.id,
                             showIcons: A,
                             analyticsLocations: o,
-                            onCardClick: s,
-                            onButtonClick: s,
+                            onCardClick: a,
+                            onButtonClick: a,
                         },
                         e.id,
                     );
                 }),
             ];
-        }, [c, f, h, n, d, a.guild_id, a.id, A, o, s]),
-        I = i.useMemo(
+        }, [c, f, h, n, d, s.guild_id, s.id, A, o, a]),
+        S = i.useMemo(
             () =>
                 x
                     ? (0, l.jsx)(E.y, { className: eR.kc })
-                    : null != v || S.length > 0
+                    : null != v || I.length > 0
                       ? (0, l.jsxs)(m.B, {
                             direction: "vertical",
                             gap: 12,
@@ -745,13 +745,13 @@ function eW(e) {
                                     surface: d ? "vc_purchase_recommendations" : "vc_gift_recommendations",
                                 }),
                                 v,
-                                (0, l.jsx)("div", { className: eR.aS, children: S }),
+                                (0, l.jsx)("div", { className: eR.aS, children: I }),
                             ],
                         })
                       : (0, l.jsx)(eF, { className: eR.kc }),
-            [r, x, d, v, S],
+            [r, x, d, v, I],
         );
-    return (0, l.jsxs)(eT, {
+    return (0, l.jsxs)(eD, {
         className: t,
         "aria-labelledby": ek,
         children: [
@@ -759,10 +759,10 @@ function eW(e) {
                 className: eR.wx,
                 direction: "vertical",
                 gap: 12,
-                children: [(0, l.jsx)(eD, { application: p }), (0, l.jsx)(eM, { user: c, isGift: !d })],
+                children: [(0, l.jsx)(eL, { application: p }), (0, l.jsx)(eM, { user: c, isGift: !d })],
             }),
-            I,
-            (0, l.jsx)(eP, { application: p, onClose: s }),
+            S,
+            (0, l.jsx)(eO, { application: p, onClose: a }),
         ],
     });
 }

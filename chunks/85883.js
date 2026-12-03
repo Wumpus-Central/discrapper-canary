@@ -8,7 +8,7 @@ n.d(
     {
         A: function (e, t) {
             let n = null != e ? r.get(e) : void 0,
-                [o, a] = i.useState(null);
+                [a, o] = i.useState(null);
             return (i.useEffect(() => {
                 if (null == e || null != n) return;
                 let i = !0;
@@ -23,7 +23,7 @@ n.d(
                         } catch {
                             n = l;
                         }
-                        (r.set(e, n), i && a({ key: e, colors: n }));
+                        (r.set(e, n), i && o({ key: e, colors: n }));
                     })(),
                     () => {
                         i = !1;
@@ -32,7 +32,7 @@ n.d(
             }, [e, n, t]),
             null == e)
                 ? l
-                : (n ?? o?.colors ?? l);
+                : (n ?? a?.colors ?? l);
         },
     },
 );

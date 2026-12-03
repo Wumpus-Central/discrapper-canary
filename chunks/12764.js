@@ -59,43 +59,43 @@ let b = function (e) {
             }),
         });
     },
-    N = i.memo(function (e) {
+    v = i.memo(function (e) {
         let { type: t, channelId: n } = e;
         return (0, l.jsx)(b, { type: t, channelId: n });
     });
-var v = n(931664),
-    T = n(951260),
-    k = n(87207),
-    _ = n(188567),
-    j = n(709372),
+var N = n(931664),
+    k = n(951260),
+    T = n(87207),
+    j = n(188567),
+    _ = n(709372),
     R = n(841817),
     w = n(652215),
     O = n(522602),
-    L = n(287809),
-    P = n(448645),
-    M = n(462180),
+    P = n(287809),
+    M = n(448645),
+    L = n(462180),
     D = n(375499),
     U = n(554146),
     V = n(43105),
     W = n(263775),
     F = n(151271),
-    B = n(490035),
-    K = n(49999),
-    G = n(698279),
+    G = n(490035),
+    B = n(49999),
+    K = n(698279),
     H = n(997758),
     z = n(298079);
 function q(e) {
     let { targetElementRef: t, type: n, channelId: r } = e,
         a = (0, s.bG)([o.Ay], () => o.Ay.useReducedMotion),
-        u = (0, B.H)("DefaultEmojisPopover"),
+        u = (0, G.H)("DefaultEmojisPopover"),
         c = (0, F.RQ)((e) => null != e.activeView),
         [d, h] = (0, W.kn)(u && !c ? [U.M.DEFAULT_EMOJIS_POPOVER] : []),
         m = d === U.M.DEFAULT_EMOJIS_POPOVER,
         f = i.useCallback(() => {
-            (h(K.i.TAKE_ACTION), (0, F.bf)(G.kx.EMOJI, n, r, { showEmojiPacks: !0 }));
+            (h(B.i.TAKE_ACTION), (0, F.bf)(K.kx.EMOJI, n, r, { showEmojiPacks: !0 }));
         }, [h, n, r]),
         p = i.useCallback(() => {
-            h(K.i.USER_DISMISS);
+            h(B.i.USER_DISMISS);
         }, [h]);
     return m
         ? (0, l.jsx)(V.A, {
@@ -119,27 +119,27 @@ function q(e) {
           })
         : null;
 }
-var Z = n(355622),
+var Q = n(355622),
     $ = n(495088);
-let Q = i.memo(function (e) {
+let Z = i.memo(function (e) {
     let { disabled: t, type: n, channelId: r, ref: s } = e,
-        [a, o, u, c] = (0, F.RQ)((e) => [e.activeView, e.activeViewType, e.pickerId, e.activeChannelId], M.x),
-        d = n === Z.oU.NORMAL,
+        [a, o, u, c] = (0, F.RQ)((e) => [e.activeView, e.activeViewType, e.pickerId, e.activeChannelId], L.x),
+        d = n === Q.oU.NORMAL,
         h = i.useRef(null),
         f = i.useCallback(() => {
-            (0, F.r$)(G.kx.EMOJI, n, r);
+            (0, F.r$)(K.kx.EMOJI, n, r);
         }, [n, r]);
     return t
         ? null
         : (0, l.jsxs)("div", {
-              className: m()(G.VQ, $.UD),
+              className: m()(K.VQ, $.UD),
               ref: s,
               children: [
                   (0, l.jsx)(D.A, {
                       ref: h,
                       className: $.Z8,
                       onClick: f,
-                      active: a === G.kx.EMOJI && o === n && c === r,
+                      active: a === K.kx.EMOJI && o === n && c === r,
                       "aria-controls": u,
                       tabIndex: 0,
                       focusProps: { offset: { top: 4, bottom: 4, left: -4, right: -4 } },
@@ -162,7 +162,7 @@ let el = i.memo(function (e) {
             [ee.A],
             () => o && Object.values(ee.A.frecencyWithoutFetchingLatest.favoriteGifs?.gifs ?? {}).length <= 2,
         ),
-        [d, h, f, p] = (0, F.RQ)((e) => [e.activeView, e.activeViewType, e.pickerId, e.activeChannelId], M.x),
+        [d, h, f, p] = (0, F.RQ)((e) => [e.activeView, e.activeViewType, e.pickerId, e.activeChannelId], L.x),
         g = i.useRef(0),
         x = i.useCallback(() => {
             (u(!0),
@@ -173,18 +173,18 @@ let el = i.memo(function (e) {
         }, []);
     (0, et.Vo)({ event: w.jej.FAVORITE_GIF, handler: x });
     let S = i.useCallback(() => {
-            (0, F.r$)(G.kx.GIF, n, r.id);
+            (0, F.r$)(K.kx.GIF, n, r.id);
         }, [n, r.id]),
         { Component: E, events: y, play: C } = (0, X.V)();
     if (t) return null;
-    let I = d === G.kx.GIF && h === n && p === r.id;
+    let I = d === K.kx.GIF && h === n && p === r.id;
     return (0, l.jsx)(J.m, {
         text: A.intl.string(c ? A.t.mE2e8A : A.t.nffuyb),
         shouldShow: c,
         forceOpen: c,
         children: (0, l.jsx)("div", {
             ref: a,
-            className: m()(G.VQ, $.UD),
+            className: m()(K.VQ, $.UD),
             children: (0, l.jsx)(en.A, {
                 className: $.x6,
                 onMouseEnter: y.onMouseEnter,
@@ -243,10 +243,10 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
             a,
             o,
             { disabled: u, type: c, channel: d, ref: h } = e,
-            [f, p, g, x] = (0, F.RQ)((e) => [e.activeView, e.pickerId, e.activeChannelId, e.activeViewType], M.x),
-            S = f === G.kx.STICKER && x === c && g === d.id,
+            [f, p, g, x] = (0, F.RQ)((e) => [e.activeView, e.pickerId, e.activeChannelId, e.activeViewType], L.x),
+            S = f === K.kx.STICKER && x === c && g === d.id,
             E = i.useCallback(() => {
-                (0, F.r$)(G.kx.STICKER, c, d.id);
+                (0, F.r$)(K.kx.STICKER, c, d.id);
             }, [c, d.id]),
             {
                 Component: y,
@@ -277,7 +277,7 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
         return u
             ? null
             : (0, l.jsx)("div", {
-                  className: m()(G.VQ, $.UD),
+                  className: m()(K.VQ, $.UD),
                   ref: h,
                   children: (0, l.jsx)(en.A, {
                       className: m()($.x6, $.KE),
@@ -307,7 +307,7 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
                 showAllButtons: y,
                 expressionButtonsHidden: C,
             } = e,
-            A = (0, T.n)("ChannelTextAreaButtons"),
+            A = (0, k.n)("ChannelTextAreaButtons"),
             I = (0, s.cf)([o.Ay], () => ({
                 isSubmitButtonEnabled: o.Ay.isSubmitButtonEnabled,
                 isAppsButtonEnabled: o.Ay.isAppsButtonEnabled,
@@ -316,7 +316,7 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
                 isStickerButtonEnabled: o.Ay.isStickerButtonEnabled,
             })),
             b = I.isSubmitButtonEnabled,
-            M = !A || I.isAppsButtonEnabled,
+            L = !A || I.isAppsButtonEnabled,
             D = !A || I.isEmojiButtonEnabled,
             U = !A || I.isGifButtonEnabled,
             V = !A || I.isStickerButtonEnabled,
@@ -324,19 +324,19 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
                 ((n = x.id),
                 (h = p),
                 (m = E),
-                (0, s.bG)([v.A, O.A], () => {
-                    let e = v.A.getStickerPreview(n, h.drafts.type),
+                (0, s.bG)([N.A, O.A], () => {
+                    let e = N.A.getStickerPreview(n, h.drafts.type),
                         t = null != e && e.length > 0;
                     return 0 === O.A.getUploads(n, h.drafts.type).length && m && !t;
                 })),
-            { activeCommand: F, activeCommandOption: B } = (0, s.cf)([u.A], () => ({
+            { activeCommand: F, activeCommandOption: G } = (0, s.cf)([u.A], () => ({
                 activeCommand: u.A.getActiveCommand(x.id),
                 activeCommandOption: u.A.getActiveOption(x.id),
             })),
-            K = (0, d.dw)(),
-            G = [],
+            B = (0, d.dw)(),
+            K = [],
             H = !x.isDM() || void 0 === x.recipients || x.recipients.length > 1,
-            z = (0, s.bG)([L.default], () => (H ? null : L.default.getUser(x.recipients[0]))),
+            z = (0, s.bG)([P.default], () => (H ? null : P.default.getUser(x.recipients[0]))),
             q = (function (e) {
                 let { channel: t, chatInputType: n } = e,
                     l = n.commands?.enabled ?? !1,
@@ -346,50 +346,50 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
                     }));
                 return l && i && null == r;
             })({ channel: x, chatInputType: p }),
-            Z = p.submit?.button != null && (p.submit?.ignorePreference || b),
-            X = (0, k.A)(x, p);
+            Q = p.submit?.button != null && (p.submit?.ignorePreference || b),
+            X = (0, T.A)(x, p);
         ((t = x.id),
-            (f = (0, j.wX)()),
+            (f = (0, _.wX)()),
             i.useEffect(() => {
                 if (X && !f)
                     return (
-                        _._.subscribe(w.jej.RECORD_VOICE_MESSAGE, e),
+                        j._.subscribe(w.jej.RECORD_VOICE_MESSAGE, e),
                         () => {
-                            _._.unsubscribe(w.jej.RECORD_VOICE_MESSAGE, e);
+                            j._.unsubscribe(w.jej.RECORD_VOICE_MESSAGE, e);
                         }
                     );
                 function e() {
                     (0, R.K3)(t);
                 }
             }, [t, X, f]));
-        let J = null == F || (null != B && B.type !== a.n4.ATTACHMENT);
+        let J = null == F || (null != G && G.type !== a.n4.ATTACHMENT);
         return (!r.Fr &&
             (p.gifts?.button != null &&
                 null == F &&
-                !K &&
-                (null == z || P.Ay.isPremiumEligible(z)) &&
-                G.push((0, l.jsx)(ei.A, { disabled: g, channel: x }, "gift")),
+                !B &&
+                (null == z || M.Ay.isPremiumEligible(z)) &&
+                K.push((0, l.jsx)(ei.A, { disabled: g, channel: x }, "gift")),
             p.gifs?.button != null &&
                 null == F &&
                 y &&
                 U &&
                 !C &&
-                G.push((0, l.jsx)(el, { disabled: g, type: p, channel: x }, "gif")),
+                K.push((0, l.jsx)(el, { disabled: g, type: p, channel: x }, "gif")),
             p.stickers?.button != null &&
                 null == F &&
                 y &&
                 V &&
                 !C &&
-                G.push((0, l.jsx)(ec, { disabled: g, type: p, channel: x }, "sticker"))),
+                K.push((0, l.jsx)(ec, { disabled: g, type: p, channel: x }, "sticker"))),
         p.emojis?.button != null &&
             !C &&
             J &&
             (y || C
-                ? D && G.push((0, l.jsx)(Q, { disabled: g, type: p, channelId: x.id }, "emoji"))
-                : G.push((0, l.jsx)(Y.A, { disabled: g, type: p, channel: x }, "expression"))),
-        q && M && G.push((0, l.jsx)(N, { channelId: x.id, type: p }, "appLauncher")),
-        Z && G.push((0, l.jsx)(ea, { onClick: S, disabled: g || W }, "submit")),
-        0 === G.length)
+                ? D && K.push((0, l.jsx)(Z, { disabled: g, type: p, channelId: x.id }, "emoji"))
+                : K.push((0, l.jsx)(Y.A, { disabled: g, type: p, channel: x }, "expression"))),
+        q && L && K.push((0, l.jsx)(v, { channelId: x.id, type: p }, "appLauncher")),
+        Q && K.push((0, l.jsx)(ea, { onClick: S, disabled: g || W }, "submit")),
+        0 === K.length)
             ? null
-            : (0, l.jsx)("div", { className: $.Uo, children: G });
+            : (0, l.jsx)("div", { className: $.Uo, children: K });
     });

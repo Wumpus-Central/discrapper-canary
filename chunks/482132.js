@@ -7,12 +7,12 @@ var l = n(477900),
     c = n(430993),
     o = n(430690),
     d = n(71804),
-    h = n(883645),
-    p = n(601194),
+    p = n(883645),
+    h = n(601194),
     f = n(125423),
     m = n(573359),
     C = n(166532),
-    y = n(819252);
+    _ = n(819252);
 n.d(
     t,
     {},
@@ -26,14 +26,14 @@ n.d(
                     let { header: t, disableDefaultSlideTransformStyling: n, ...l } = e;
                     return { header: t, disableDefaultSlideTransformStyling: n, stepProps: l };
                 })(e),
-                { step: s, stepConfigs: _ } = (0, h.Ay)(),
-                { setBodyNode: E, setFooterNode: g, setModalOverlayNode: S } = (0, p.Gm)(),
+                { step: s, stepConfigs: y } = (0, p.Ay)(),
+                { setBodyNode: E, setFooterNode: g, setModalOverlayNode: S } = (0, h.Gm)(),
                 I = (0, u.bG)([m.A], () => m.A.isDisplayingWowMomentConfirmation),
                 { setReadySlideId: A, unifiedCheckoutFlow: P } = (0, f.t4)((e) => ({
                     setReadySlideId: e.setReadySlideId,
                     unifiedCheckoutFlow: e.unifiedCheckoutFlow,
                 })),
-                x = _.find((e) => e.key === s);
+                x = y.find((e) => e.key === s);
             if (
                 (r.useEffect(() => {
                     S(null);
@@ -42,13 +42,13 @@ n.d(
             )
                 throw new d.v({
                     message: "Unknown step for current payment flow (PaymentModalStep)",
-                    extraSentryInformation: { stepConfig: x, step: s, unifiedCheckoutFlow: P, stepConfigs: _ },
+                    extraSentryInformation: { stepConfig: x, step: s, unifiedCheckoutFlow: P, stepConfigs: y },
                 });
             let v = x?.options?.hideSlider ?? !1,
                 R = x?.options?.hideDefaultModalBody ?? !1,
                 T = x?.options?.sliderBodyClassName,
                 M = s === C.pn.REVIEW,
-                b = r.useCallback(
+                L = r.useCallback(
                     (e, t) => {
                         t === s && E(e);
                     },
@@ -73,20 +73,22 @@ n.d(
                                                 width: "100%",
                                                 disableDefaultTransformStyling: M || n,
                                                 overflow: I ? "visible" : void 0,
-                                                children: _.filter((e) => null != e.key).map((e) =>
-                                                    (0, l.jsx)(
-                                                        o.q,
-                                                        {
-                                                            id: e.key,
-                                                            children: (0, l.jsx)("form", {
-                                                                className: a()(y.OO, { [y.Wq]: M }, T),
-                                                                ref: (t) => b(t, e.key),
-                                                                onSubmit: (e) => e.preventDefault(),
-                                                            }),
-                                                        },
-                                                        e.key,
+                                                children: y
+                                                    .filter((e) => null != e.key)
+                                                    .map((e) =>
+                                                        (0, l.jsx)(
+                                                            o.q,
+                                                            {
+                                                                id: e.key,
+                                                                children: (0, l.jsx)("form", {
+                                                                    className: a()(_.OO, { [_.Wq]: M }, T),
+                                                                    ref: (t) => L(t, e.key),
+                                                                    onSubmit: (e) => e.preventDefault(),
+                                                                }),
+                                                            },
+                                                            e.key,
+                                                        ),
                                                     ),
-                                                ),
                                             }),
                                         }),
                                   (0, l.jsx)("div", { ref: (e) => g(e) }),
@@ -102,12 +104,12 @@ n.d(
         },
         UX: function (e) {
             let { children: t } = e,
-                { footerNode: n } = (0, p.Gm)();
+                { footerNode: n } = (0, h.Gm)();
             return null == n ? null : s.createPortal(t, n);
         },
         dZ: function (e) {
             let { children: t } = e,
-                { bodyNode: n } = (0, p.Gm)();
+                { bodyNode: n } = (0, h.Gm)();
             return null == n ? null : s.createPortal(t, n);
         },
     },

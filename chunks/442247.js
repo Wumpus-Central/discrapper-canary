@@ -4,7 +4,7 @@ var l = n(855986),
     i = n(311043),
     r = n(243264),
     o = n(287809);
-function u(e) {
+function c(e) {
     let { gameId: t, user: n, game: l, autocompleteGame: s } = e;
     if (null != l) {
         if ((0, a.b)(l, n?.nsfwAllowed)) return;
@@ -20,7 +20,7 @@ n.d(
             return (0, l.bG)(
                 [i.A, r.A, o.default],
                 () =>
-                    u({
+                    c({
                         gameId: e,
                         user: o.default.getCurrentUser(),
                         game: i.A.getGame(e),
@@ -31,7 +31,7 @@ n.d(
             );
         },
         v: function (e) {
-            return u({
+            return c({
                 gameId: e,
                 user: o.default.getCurrentUser(),
                 game: i.A.getGame(e),

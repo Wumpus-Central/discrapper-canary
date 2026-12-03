@@ -7,13 +7,13 @@ var l = n(477900),
     c = n(331322),
     o = n(234103),
     d = n(231723),
-    h = n(430993),
-    p = n(632088),
+    p = n(430993),
+    h = n(632088),
     f = n(500380),
     m = n(956956),
     C = n(820287),
-    y = n(708791),
-    _ = n(981036),
+    _ = n(708791),
+    y = n(981036),
     E = n(725836),
     g = n(125423),
     S = n(520149),
@@ -31,28 +31,28 @@ function x(e) {
             relocationCountryCode: o,
             ...d
         } = e,
-        h = r.useCallback(
+        p = r.useCallback(
             () => (null == c ? null : (0, l.jsx)("img", { alt: "", className: P.bI, src: (0, f.t)(c) })),
             [c],
         ),
-        p = r.useMemo(() => {
+        h = r.useMemo(() => {
             if (null != a) return { icon: u, type: { text: a ?? "" }, variant: i };
         }, [a, u, i]),
         C = null != c && null != o,
-        y = r.useMemo(() => {
-            if (!C && null != c) return { text: (0, m.j7)((0, m.ni)(c)), leadingIcon: h };
-        }, [C, c, h]);
+        _ = r.useMemo(() => {
+            if (!C && null != c) return { text: (0, m.j7)((0, m.ni)(c)), leadingIcon: p };
+        }, [C, c, p]);
     return (0, l.jsxs)(l.Fragment, {
         children: [
             (0, l.jsx)(s.rQ, {
                 ...d,
-                badge: p,
+                badge: h,
                 badgePosition: "end",
                 gradientColor: t,
                 titleTextVariant: "heading-lg/semibold",
                 alignCenter: !1,
                 title: n,
-                subtitle: y,
+                subtitle: _,
             }),
             C && (0, l.jsx)(S.w, { countryCode: c, relocationCountryCode: o }),
         ],
@@ -63,16 +63,16 @@ function R(e) {
     let { onBackClick: t, primaryButtonProps: n, portalClassName: i, stripeExpressCheckoutComponent: s } = e,
         { variant: o } = n,
         { setCheckoutFooterContentNode: d } = (0, E.ck)(),
-        { isExpressCheckoutEnabledForFooter: h, shouldExpressCheckoutBeVisible: p } = (0, g.t4)((e) => {
+        { isExpressCheckoutEnabledForFooter: p, shouldExpressCheckoutBeVisible: h } = (0, g.t4)((e) => {
             let t = e.getExpressCheckoutVisibilityState();
             return {
                 isExpressCheckoutEnabledForFooter: t.isExpressCheckoutEnabledForFooter,
                 shouldExpressCheckoutBeVisible: t.shouldExpressCheckoutBeVisible,
             };
         }),
-        f = (0, l.jsx)(_.p, { ...n, variant: o ?? "active", autoFocus: !0 }),
-        m = h && null != s,
-        S = m && p,
+        f = (0, l.jsx)(y.p, { ...n, variant: o ?? "active", autoFocus: !0 }),
+        m = p && null != s,
+        S = m && h,
         I = null != t,
         {
             direction: A,
@@ -97,8 +97,8 @@ function R(e) {
                 padding: { ...v, bottom: S ? 8 : v.bottom },
                 children: [
                     S ? null : T,
-                    S ? (0, l.jsx)(y.rI, {}) : null,
-                    m ? (0, l.jsx)(y.Zr, { stripeExpressCheckoutComponent: s, fallbackComponent: f }) : f,
+                    S ? (0, l.jsx)(_.rI, {}) : null,
+                    m ? (0, l.jsx)(_.Zr, { stripeExpressCheckoutComponent: s, fallbackComponent: f }) : f,
                     S && null != T ? (0, l.jsx)("div", { className: P.aY, children: T }) : null,
                 ],
             }),
@@ -116,7 +116,7 @@ function M(e) {
             size: n,
             ...a,
             maxHeight: r,
-            contentOutsideContainer: (0, l.jsx)(p.A, {}),
+            contentOutsideContainer: (0, l.jsx)(h.A, {}),
             children: i ? (0, l.jsx)(T, {}) : t,
         }),
     });
@@ -147,11 +147,11 @@ n.d(
                 onBackClick: u,
                 primaryButtonProps: c,
                 children: d,
-                ...p
+                ...h
             } = e;
             return (0, l.jsx)(E.e0, {
                 children: (0, l.jsxs)(o.d, {
-                    ...p,
+                    ...h,
                     children: [
                         (0, l.jsx)(x, {
                             gradientColor: n,
@@ -161,7 +161,7 @@ n.d(
                             headerBadgeText: a,
                             headerBadgeIcon: s,
                         }),
-                        (0, l.jsx)(h.c, { children: d }),
+                        (0, l.jsx)(p.c, { children: d }),
                         (0, l.jsx)(R, { onBackClick: u, primaryButtonProps: c }),
                     ],
                 }),

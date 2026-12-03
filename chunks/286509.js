@@ -2,8 +2,8 @@ var i = n(477900),
     s = n(582128),
     l = n(503698),
     r = n.n(l),
-    o = n(939249),
-    a = n(834730),
+    a = n(939249),
+    o = n(834730),
     c = n(847374),
     u = n(650583),
     d = n(146583);
@@ -12,7 +12,7 @@ let m = s.memo(function (e) {
     return (0, i.jsxs)("div", {
         className: r()(d.iE, s),
         children: [
-            (0, i.jsxs)(o.D, {
+            (0, i.jsxs)(a.D, {
                 onClick: E,
                 onKeyDown: (e) => {
                     e.key !== u.dh.ESCAPE && e.stopPropagation();
@@ -22,7 +22,7 @@ let m = s.memo(function (e) {
                 "aria-label": f,
                 children: [
                     null != l && (0, i.jsx)("div", { "aria-hidden": !0, className: d.nr, children: l }),
-                    (0, i.jsx)(a.E, {
+                    (0, i.jsx)(o.E, {
                         tag: "span",
                         variant: "body-sm/semibold",
                         color: "none",

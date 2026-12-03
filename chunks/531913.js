@@ -4,8 +4,8 @@ var l = n(582128),
     i = n(549699),
     r = n(29496),
     o = n(201718),
-    u = n(339580),
-    c = n(773669),
+    c = n(339580),
+    u = n(773669),
     d = n(403362),
     m = n(352003);
 let h = [];
@@ -15,12 +15,12 @@ n.d(
     {
         A: function (e, t) {
             (0, o.P)(e);
-            let n = (0, a.bG)([u.A], () => u.A.getUserIdentityByApplication(e, t)),
-                x = (0, a.bG)([c.default], () => c.default.locale),
+            let n = (0, a.bG)([c.A], () => c.A.getUserIdentityByApplication(e, t)),
+                x = (0, a.bG)([u.default], () => u.default.locale),
                 p = l.useMemo(() => [t], [t]),
                 [j] = (0, m.A)(p),
                 f = l.useMemo(() => (0, s.VG)(n?.profile ?? void 0), [n?.profile]),
-                g = (0, a.bG)([u.A], () => u.A.getFetchState(e) !== u.e.FETCHED),
+                g = (0, a.bG)([c.A], () => c.A.getFetchState(e) !== c.e.FETCHED),
                 v = (0, a.bG)([r.A], () => r.A.getAssets(t)),
                 N = l.useMemo(() => Object.values(v ?? {}).filter(d.Vq), [v]),
                 I = l.useCallback((e) => (0, i.Q)(t, e, e.metadata.width), [t]);

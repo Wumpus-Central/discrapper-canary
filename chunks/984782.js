@@ -18,7 +18,7 @@ let i = [
             return n;
         }),
     ]);
-function p(e) {
+function f(e) {
     let n = new Set(e.supported_surfaces ?? []);
     return (e.preview_supported_surfaces ?? []).filter((e) => c.has(e) && !n.has(e));
 }
@@ -30,7 +30,7 @@ t.d(
             var a;
             let s,
                 c = [...new Set([...(e.preview_supported_surfaces ?? []), ...(e.supported_surfaces ?? [])])],
-                f = "adds_surfaces" === t ? p(e) : [],
+                p = "adds_surfaces" === t ? f(e) : [],
                 o = "adds_surfaces" === t ? (n?.newAppChannels ?? []) : [],
                 d = "user" === e.install_scope,
                 h = d ? l.q7.ACTIVITY : l.q7.APP_CHANNEL,
@@ -38,7 +38,7 @@ t.d(
                 v =
                     C.length > 0
                         ? C.map((e) => {
-                              let n = d ? f.includes(h) : o.includes(e);
+                              let n = d ? p.includes(h) : o.includes(e);
                               return {
                                   key: `channel:${e}`,
                                   icon: "app_channel",
@@ -53,12 +53,12 @@ t.d(
                                     key: "channel",
                                     icon: "app_channel",
                                     label: r.intl.string(u.default.xI4N6Q),
-                                    isNew: f.includes(h),
-                                    creates: !d && ("first_publish" === t || f.includes(h)),
+                                    isNew: p.includes(h),
+                                    creates: !d && ("first_publish" === t || p.includes(h)),
                                 },
                             ]
                           : [],
-                A = ((a = v.length > 0 && d ? c.filter((e) => e !== l.q7.ACTIVITY) : c),
+                w = ((a = v.length > 0 && d ? c.filter((e) => e !== l.q7.ACTIVITY) : c),
                 (0 ===
                     (s = i.filter((e) => {
                         let [n] = e;
@@ -74,15 +74,15 @@ t.d(
                     return { surface: n, label: r.intl.string(t) };
                 })).map((e) => {
                     let { surface: n, label: t } = e;
-                    return { key: `surface:${n}`, icon: n, label: t, isNew: f.includes(n), creates: !1 };
+                    return { key: `surface:${n}`, icon: n, label: t, isNew: p.includes(n), creates: !1 };
                 });
-            return [...v, ...A];
+            return [...v, ...w];
         },
         a1: function (e, n) {
             return null == n || !0 === n.safetyHold
                 ? null
                 : (0, a.l)(n.publishState)
-                  ? p(e).length > 0 || (n.newAppChannels ?? []).length > 0
+                  ? f(e).length > 0 || (n.newAppChannels ?? []).length > 0
                       ? "adds_surfaces"
                       : null
                   : "first_publish";

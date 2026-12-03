@@ -3,23 +3,23 @@ var i = n(477900),
     s = n(582128),
     l = n(503698),
     r = n.n(l),
-    o = n(435558),
-    a = n.n(o),
+    a = n(435558),
+    o = n.n(a),
     c = n(140735),
     u = n(194261),
     d = n(7584),
     m = n(703413);
 let E = (e) => {
-    let { src: t, alt: n, size: l, "aria-label": o, className: a } = e,
+    let { src: t, alt: n, size: l, "aria-label": a, className: o } = e,
         c = s.useRef(null),
         u = s.useRef(!1),
         d = u.current ? m.S : m.Y;
     return (0, i.jsx)("img", {
-        className: r()(d, a),
+        className: r()(d, o),
         alt: n,
         src: t,
         ref: c,
-        "aria-label": o,
+        "aria-label": a,
         style: { backgroundSize: l, height: l, width: l },
         onLoad: u.current
             ? void 0
@@ -35,18 +35,18 @@ var f = n(486020),
     I = n(690521),
     g = n(307731),
     h = n(955388);
-let A = a().memoize(
+let A = o().memoize(
         (e) =>
             `${e * g.he.NonDiversityPerRow}px ${e * Math.ceil(d.Ay.numNonDiversitySprites / g.he.NonDiversityPerRow)}px`,
     ),
-    p = a().memoize(
+    p = o().memoize(
         (e) => `${e * g.he.DiversityPerRow}px ${e * Math.ceil(d.Ay.numDiversitySprites / g.he.DiversityPerRow)}px`,
     ),
     N = s.memo(function (e) {
-        let { emoji: t, size: l, surrogateCodePoint: o, allowAnimatedEmoji: a, "aria-label": d, isLocked: m } = e,
+        let { emoji: t, size: l, surrogateCodePoint: a, allowAnimatedEmoji: o, "aria-label": d, isLocked: m } = e,
             N = (() => {
                 if (!t.useSpriteSheet) {
-                    let e = null == t.id ? t.url : f.Ay.getEmojiURL({ id: t.id, animated: a && t.animated, size: 48 });
+                    let e = null == t.id ? t.url : f.Ay.getEmojiURL({ id: t.id, animated: o && t.animated, size: 48 });
                     return null != e
                         ? (0, i.jsx)(E, { className: h.N1, "aria-label": d, src: e, size: l, alt: (0, I.N)(t) ?? "" })
                         : null;
@@ -56,7 +56,7 @@ let A = a().memoize(
                     style: (function (e, t, i) {
                         let s, l, r;
                         if (!e.useSpriteSheet) return;
-                        let o = null != e.index ? e.index : 0;
+                        let a = null != e.index ? e.index : 0;
                         e.hasDiversity
                             ? ((s = n(12303)(`./spritesheet-${t}-${i}.png.js`).default),
                               (l = p(i)),
@@ -64,16 +64,16 @@ let A = a().memoize(
                             : ((s = n(145519)(`./spritesheet-emoji-${i}.png.js`).default),
                               (l = A(i)),
                               (r = g.he.NonDiversityPerRow));
-                        let a = (-o % r) * i,
-                            c = -Math.floor(o / r) * i;
+                        let o = (-a % r) * i,
+                            c = -Math.floor(a / r) * i;
                         return {
                             backgroundImage: `url('${s}')`,
-                            backgroundPosition: `${a}px ${c}px`,
+                            backgroundPosition: `${o}px ${c}px`,
                             backgroundSize: l,
                             height: i,
                             width: i,
                         };
-                    })(t, o, l),
+                    })(t, a, l),
                     children: (0, i.jsx)(c.A, { children: d }),
                 });
             })();

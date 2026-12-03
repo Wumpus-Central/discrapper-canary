@@ -5,10 +5,10 @@ var r = s(158390),
     c = s(705912),
     l = s(386649),
     u = s(163839),
-    d = s(652215);
-let _ = new r.A(u.mC, u.qz, !0);
-function o(e) {
-    return !(!(0, c.Qc)(e.guildId, "suggested_searches") || l.A.isLoadingSuggestedSearches(e)) && !_.pending;
+    _ = s(652215);
+let o = new r.A(u.mC, u.qz, !0);
+function d(e) {
+    return !(!(0, c.Qc)(e.guildId, "suggested_searches") || l.A.isLoadingSuggestedSearches(e)) && !o.pending;
 }
 async function h(e, t) {
     let s = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
@@ -18,13 +18,13 @@ async function h(e, t) {
     let u = performance.now();
     try {
         let t = await n.Bo.post({
-            url: d.Rsh.SUGGESTED_SEARCHES(r),
+            url: _.Rsh.SUGGESTED_SEARCHES(r),
             body: { channel_ids: c, limit: 20 },
             oldFormErrors: !0,
             rejectWithError: !0,
         });
-        _.succeed();
-        let o = t.body.suggestions.map((e) => ({
+        o.succeed();
+        let d = t.body.suggestions.map((e) => ({
             suggestionId: e.suggestion_id,
             suggestedSearchText: e.suggested_search_text,
         }));
@@ -32,18 +32,18 @@ async function h(e, t) {
             type: "SUGGESTED_SEARCHES_FETCH_SUCCESS",
             scope: e,
             requestId: t.body.request_id,
-            suggestedSearches: o,
+            suggestedSearches: d,
             windowSize: s,
         }),
             i.A.trackSuggestedSearchesReturned({
                 requestId: t.body.request_id,
                 durationMs: performance.now() - u,
                 responseStatusCode: t.status,
-                suggestedSearches: o,
+                suggestedSearches: d,
                 contextualProperties: l,
             }));
     } catch (t) {
-        (_.fail(d.tEg),
+        (o.fail(_.tEg),
             a.h.dispatch({ type: "SUGGESTED_SEARCHES_FETCH_FAILURE", scope: e, windowSize: s }),
             i.A.trackSuggestedSearchesReturned({
                 requestId: null,
@@ -60,12 +60,12 @@ s.d(
     {
         A: function (e, t, s) {
             l.A.isLoadingSuggestedSearches(e) ||
-                (l.A.willExhaustSuggestedSearches(e, s) && o(e)
+                (l.A.willExhaustSuggestedSearches(e, s) && d(e)
                     ? h(e, t, s)
                     : a.h.dispatch({ type: "SUGGESTED_SEARCH_ADVANCE", scope: e, windowSize: s }));
         },
         E: async function (e, t) {
-            l.A.hasSuggestions(e) || (o(e) && (await h(e, t)));
+            l.A.hasSuggestions(e) || (d(e) && (await h(e, t)));
         },
     },
 );

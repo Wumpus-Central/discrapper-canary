@@ -3,8 +3,8 @@ n(582128);
 var s = n(613412),
     l = n(855986),
     r = n(462887),
-    o = n(939249),
-    a = n(789645),
+    a = n(939249),
+    o = n(789645),
     c = n(696986),
     u = n(534514),
     d = n(834730),
@@ -45,11 +45,11 @@ n.d(
                     (0, i.jsxs)("div", {
                         className: j.Qs,
                         children: [
-                            (0, i.jsx)(o.D, {
+                            (0, i.jsx)(a.D, {
                                 className: j.b,
                                 "aria-label": C.intl.string(C.t.cpT0Cq),
                                 onClick: y,
-                                children: (0, i.jsx)(a.XSmallIcon, {
+                                children: (0, i.jsx)(o.XSmallIcon, {
                                     size: "xs",
                                     color: "currentColor",
                                     "aria-label": C.intl.string(C.t.cpT0Cq),

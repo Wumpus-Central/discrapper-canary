@@ -1,7 +1,7 @@
 var r = n(477900);
 n(582128);
-var i = n(517352),
-    l = n(834730),
+var l = n(517352),
+    i = n(834730),
     a = n(28863),
     s = n(641436),
     o = n(807098),
@@ -13,7 +13,7 @@ n.d(
     {},
     {
         K: function () {
-            let e = (0, s.uF)(i.oW.PLAN_SELECT_CARD_BANNER),
+            let e = (0, s.uF)(l.oW.PLAN_SELECT_CARD_BANNER),
                 t = (0, o.T)(e?.surface.asset);
             if (null == e || "" === e.surface.body) return null;
             let { surface: n, id: d, promotionId: g, componentType: I } = e,
@@ -23,7 +23,7 @@ n.d(
                 children: [
                     (0, r.jsx)(u.A, { componentType: I, componentId: d, promotionId: g }),
                     null != t && (0, r.jsx)("img", { alt: "", className: m.Sl, src: t }),
-                    (0, r.jsxs)(l.E, {
+                    (0, r.jsxs)(i.E, {
                         variant: "body-md/normal",
                         color: "text-default",
                         className: m.rf,

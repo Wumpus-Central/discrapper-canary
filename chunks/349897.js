@@ -16,8 +16,8 @@ var i = n(477900),
     A = n(696016),
     v = n(636107),
     E = n(792996),
-    C = n(328115);
-function x(e) {
+    x = n(328115);
+function C(e) {
     let {
         leftPx: t,
         rightPx: n,
@@ -38,7 +38,7 @@ function x(e) {
                 body: A,
                 position: "top",
                 children: (0, i.jsx)(s.animated.div, {
-                    className: a()(C.z, e),
+                    className: a()(x.z, e),
                     onMouseEnter: () => l(m),
                     onMouseLeave: () => l(null),
                     style: {
@@ -153,7 +153,7 @@ n.d(
                                       : null;
                         return null == u || null == m
                             ? null
-                            : (0, i.jsx)(x, {
+                            : (0, i.jsx)(C, {
                                   ...e,
                                   activated: s,
                                   gapPx: 4,

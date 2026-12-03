@@ -6,17 +6,17 @@ var r = s(149468),
     c = s(963144),
     l = s(115560),
     u = s(705912);
-function d() {
+function _() {
     return { sessionId: (0, l.A)(), searchQueryId: null };
 }
-class _ {
+class o {
     sessions = new Map();
     getSession(e) {
         return this.sessions.get((0, i.bS)(e)) ?? null;
     }
     setSession(e, t) {
         let s = (0, i.bS)(e),
-            r = this.sessions.get(s) ?? d();
+            r = this.sessions.get(s) ?? _();
         this.sessions.set(s, { ...r, ...t });
     }
     deleteSession(e) {
@@ -47,11 +47,11 @@ class _ {
     transferSession(e, t) {
         this._transferSession(e, t);
         let s = this.getSession(e);
-        (this.sessions.set((0, i.bS)(t), s ?? d()), this.deleteSession(e));
+        (this.sessions.set((0, i.bS)(t), s ?? _()), this.deleteSession(e));
     }
 }
-var o = s(652215);
-let h = new (class extends _ {
+var d = s(652215);
+let h = new (class extends o {
     viewStates = new Map();
     pendingTimeouts = new Map();
     pendingEvents = new Map();
@@ -98,14 +98,14 @@ let h = new (class extends _ {
     }
     trackSearchOpened(e) {
         (this.initialize(e),
-            r.Ay.trackWithMetadata(o.HAw.SEARCH_OPENED, {
+            r.Ay.trackWithMetadata(d.HAw.SEARCH_OPENED, {
                 search_id: (0, c.l)(e),
                 search_session_id: this.getSessionId(e),
                 search_type: e.type,
             }));
     }
     trackSearchClosed(e) {
-        (r.Ay.trackWithMetadata(o.HAw.SEARCH_CLOSED, {
+        (r.Ay.trackWithMetadata(d.HAw.SEARCH_CLOSED, {
             search_id: (0, c.l)(e),
             search_session_id: this.getSessionId(e),
             search_query_id: this.getQueryId(e),

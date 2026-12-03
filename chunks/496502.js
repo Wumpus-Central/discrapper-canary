@@ -11,13 +11,13 @@ n.d(
         v: function (e, t) {
             return s.useCallback(
                 (s) => {
-                    let u;
+                    let c;
                     s.stopPropagation();
-                    let c = i.A.getGuild(e.guildId),
+                    let u = i.A.getGuild(e.guildId),
                         d = r.default.getCurrentUser();
-                    (null != c || o.Ay.canUseCustomCallSounds(d)) &&
-                        ((u = r.default.getCurrentUser()),
-                        (null != c || o.Ay.canUseCustomCallSounds(u)) &&
+                    (null != u || o.Ay.canUseCustomCallSounds(d)) &&
+                        ((c = r.default.getCurrentUser()),
+                        (null != u || o.Ay.canUseCustomCallSounds(c)) &&
                             (0, a.L3)(s, async () => {
                                 let { default: s } = await Promise.all([
                                     n.e(503376),
@@ -27,7 +27,7 @@ n.d(
                                     n.e(482861),
                                     n.e(850424),
                                 ]).then(n.bind(n, 923819));
-                                return (n) => (0, l.jsx)(s, { ...n, soundGuild: c, activeCallGuildId: t, sound: e });
+                                return (n) => (0, l.jsx)(s, { ...n, soundGuild: u, activeCallGuildId: t, sound: e });
                             }));
                 },
                 [e, t],

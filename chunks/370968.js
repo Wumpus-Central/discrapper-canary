@@ -3,8 +3,8 @@ n(582128);
 var s = n(206248),
     l = n(403581),
     r = n(423814),
-    o = n(77528),
-    a = n(783420),
+    a = n(77528),
+    o = n(783420),
     c = n(448645),
     u = n(652215),
     d = n(682901),
@@ -17,7 +17,7 @@ n.d(
         A: function (e) {
             let { targetElementRef: t, shouldShow: n, onDismiss: u } = e,
                 f = m.intl.string(m.t.eikz43),
-                I = (0, o.V)(),
+                I = (0, a.V)(),
                 g = (0, r.O)(),
                 h = I?.subscriptionTrial,
                 A = null != h || null != g,
@@ -27,7 +27,7 @@ n.d(
                         ? m.intl.formatToPlainString(m.t.bkQ4bH, { percent: g.discount.amount })
                         : (0, c.FY)({ intervalType: h?.interval, intervalCount: h?.intervalCount })
                     : m.intl.string(m.t.sEAnVH);
-            return (0, i.jsx)(a.A, {
+            return (0, i.jsx)(o.A, {
                 subscriptionTier: p,
                 premiumModalAnalyticsLocation: E,
                 onSubscribeModalClose: (e) => {

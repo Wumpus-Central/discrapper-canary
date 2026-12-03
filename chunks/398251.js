@@ -10,7 +10,7 @@ n.d(
         J: function (e) {
             return function (t, n) {
                 return (function e(t, n, l) {
-                    let { data: i, applicationAssets: o, getApplicationAssetUrl: u } = l;
+                    let { data: i, applicationAssets: o, getApplicationAssetUrl: c } = l;
                     if (null == t) return null;
                     if (t.value_type === a.o.DATA) {
                         let a = i[t.value],
@@ -34,7 +34,7 @@ n.d(
                             ? null
                             : {
                                   type: "media",
-                                  media: { url: u(e), width: e.metadata.width, height: e.metadata.height },
+                                  media: { url: c(e), width: e.metadata.width, height: e.metadata.height },
                                   presentationType: s.P.IMAGE,
                               };
                     }

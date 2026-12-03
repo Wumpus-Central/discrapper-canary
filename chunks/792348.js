@@ -4,8 +4,8 @@ var l = n(582128),
     i = n(536184),
     r = n(523006),
     o = n(253932),
-    u = n(723702),
-    c = n(209932),
+    c = n(723702),
+    u = n(209932),
     d = n(458976),
     m = n(102597),
     h = n(904054),
@@ -19,7 +19,7 @@ n.d(
                 p = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : x.a.DEFAULT,
                 { audioRef: j } = l.useContext(r.A),
                 [f, g] = l.useState(!1),
-                v = (0, s.bG)([c.A], () => c.A.isPlayingSound(e.soundId), [e]);
+                v = (0, s.bG)([u.A], () => u.A.isPlayingSound(e.soundId), [e]);
             return {
                 playSoundboardSound: l.useCallback(
                     (n) => {
@@ -33,7 +33,7 @@ n.d(
                         l = new (await (0, i.A)(t))();
                     ((l.src = t),
                         null != j.current && j.current.pause(),
-                        u.isPlatformEmbedded && p === x.a.VOICE && l.setSinkId?.(a.B),
+                        c.isPlatformEmbedded && p === x.a.VOICE && l.setSinkId?.(a.B),
                         (j.current = l),
                         (l.currentTime = 0),
                         (l.volume = (0, h.A)(e.volume, n)),

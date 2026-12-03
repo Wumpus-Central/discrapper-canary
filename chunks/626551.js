@@ -16,9 +16,9 @@ var n = [
         "brightCyan",
         "brightWhite",
     ],
-    i = { 1: "bold", 2: "dim", 3: "italic", 4: "underline", 7: "reverse", 8: "hidden", 9: "strikethrough" },
-    s = /\x1B\[([0-?]*)([ -/]*)([@-~])/g;
-function r(e) {
+    l = { 1: "bold", 2: "dim", 3: "italic", 4: "underline", 7: "reverse", 8: "hidden", 9: "strikethrough" },
+    o = /\x1B\[([0-?]*)([ -/]*)([@-~])/g;
+function u(e) {
     let t = e.shift();
     if ("2" === t) {
         let t = e.splice(0, 3).map((e) => Number.parseInt(e));
@@ -30,7 +30,7 @@ function r(e) {
         if (t) return { type: "table", index: Number(t) };
     }
 }
-var g = {
+var i = {
     black: "#000000",
     red: "#bb0000",
     green: "#00bb00",
@@ -48,147 +48,147 @@ var g = {
     brightCyan: "#55ffff",
     brightWhite: "#ffffff",
 };
-a.d(
+r.d(
     t,
     {},
     {
         $M: function (e) {
-            let t, a, g;
+            let t, r, i;
             return ((t = null),
-            (a = null),
-            (g = new Set()),
+            (r = null),
+            (i = new Set()),
             {
                 parse(e) {
-                    let l = [],
-                        h = 0;
+                    let s = [],
+                        a = 0;
                     do {
-                        let o = (function (e, t) {
-                                s.lastIndex = t;
-                                let a = s.exec(e);
-                                if (a) {
-                                    let [, e, t, n] = a;
+                        let f = (function (e, t) {
+                                o.lastIndex = t;
+                                let r = o.exec(e);
+                                if (r) {
+                                    let [, e, t, n] = r;
                                     return {
                                         sequence: "m" !== n || t || /^[<=>?]/.test(e) ? [] : e.split(";"),
-                                        startPosition: a.index,
-                                        position: a.index + a[0].length,
+                                        startPosition: r.index,
+                                        position: r.index + r[0].length,
                                     };
                                 }
                                 return { position: e.length };
-                            })(e, h),
-                            u = o.sequence ? e.substring(h, o.startPosition) : e.substring(h);
+                            })(e, a),
+                            p = f.sequence ? e.substring(a, f.startPosition) : e.substring(a);
                         if (
-                            (u.length > 0 &&
-                                l.push({
-                                    value: u,
-                                    position: h,
+                            (p.length > 0 &&
+                                s.push({
+                                    value: p,
+                                    position: a,
                                     foreground: t,
-                                    background: a,
-                                    decorations: new Set(g),
+                                    background: r,
+                                    decorations: new Set(i),
                                 }),
-                            o.sequence)
+                            f.sequence)
                         ) {
                             let e = (function (e) {
                                 let t = [];
                                 for (; e.length > 0;) {
-                                    let a = e.shift();
-                                    if (!a) continue;
-                                    let s = Number.parseInt(a);
-                                    if (!Number.isNaN(s))
-                                        if (0 === s) t.push({ type: "resetAll" });
-                                        else if (s <= 9) i[s] && t.push({ type: "setDecoration", value: i[s] });
-                                        else if (s <= 29) {
-                                            let e = i[s - 20];
+                                    let r = e.shift();
+                                    if (!r) continue;
+                                    let o = Number.parseInt(r);
+                                    if (!Number.isNaN(o))
+                                        if (0 === o) t.push({ type: "resetAll" });
+                                        else if (o <= 9) l[o] && t.push({ type: "setDecoration", value: l[o] });
+                                        else if (o <= 29) {
+                                            let e = l[o - 20];
                                             e &&
                                                 (t.push({ type: "resetDecoration", value: e }),
                                                 "dim" === e && t.push({ type: "resetDecoration", value: "bold" }));
-                                        } else if (s <= 37)
+                                        } else if (o <= 37)
                                             t.push({
                                                 type: "setForegroundColor",
-                                                value: { type: "named", name: n[s - 30] },
+                                                value: { type: "named", name: n[o - 30] },
                                             });
-                                        else if (38 === s) {
-                                            let a = r(e);
-                                            a && t.push({ type: "setForegroundColor", value: a });
-                                        } else if (39 === s) t.push({ type: "resetForegroundColor" });
-                                        else if (s <= 47)
+                                        else if (38 === o) {
+                                            let r = u(e);
+                                            r && t.push({ type: "setForegroundColor", value: r });
+                                        } else if (39 === o) t.push({ type: "resetForegroundColor" });
+                                        else if (o <= 47)
                                             t.push({
                                                 type: "setBackgroundColor",
-                                                value: { type: "named", name: n[s - 40] },
+                                                value: { type: "named", name: n[o - 40] },
                                             });
-                                        else if (48 === s) {
-                                            let a = r(e);
-                                            a && t.push({ type: "setBackgroundColor", value: a });
+                                        else if (48 === o) {
+                                            let r = u(e);
+                                            r && t.push({ type: "setBackgroundColor", value: r });
                                         } else
-                                            49 === s
+                                            49 === o
                                                 ? t.push({ type: "resetBackgroundColor" })
-                                                : 53 === s
+                                                : 53 === o
                                                   ? t.push({ type: "setDecoration", value: "overline" })
-                                                  : 55 === s
+                                                  : 55 === o
                                                     ? t.push({ type: "resetDecoration", value: "overline" })
-                                                    : s >= 90 && s <= 97
+                                                    : o >= 90 && o <= 97
                                                       ? t.push({
                                                             type: "setForegroundColor",
-                                                            value: { type: "named", name: n[s - 90 + 8] },
+                                                            value: { type: "named", name: n[o - 90 + 8] },
                                                         })
-                                                      : s >= 100 &&
-                                                        s <= 107 &&
+                                                      : o >= 100 &&
+                                                        o <= 107 &&
                                                         t.push({
                                                             type: "setBackgroundColor",
-                                                            value: { type: "named", name: n[s - 100 + 8] },
+                                                            value: { type: "named", name: n[o - 100 + 8] },
                                                         });
                                 }
                                 return t;
-                            })(o.sequence);
+                            })(f.sequence);
                             for (let n of e)
                                 "resetAll" === n.type
-                                    ? ((t = null), (a = null), g.clear())
+                                    ? ((t = null), (r = null), i.clear())
                                     : "resetForegroundColor" === n.type
                                       ? (t = null)
                                       : "resetBackgroundColor" === n.type
-                                        ? (a = null)
-                                        : "resetDecoration" === n.type && g.delete(n.value);
+                                        ? (r = null)
+                                        : "resetDecoration" === n.type && i.delete(n.value);
                             for (let n of e)
                                 "setForegroundColor" === n.type
                                     ? (t = n.value)
                                     : "setBackgroundColor" === n.type
-                                      ? (a = n.value)
-                                      : "setDecoration" === n.type && g.add(n.value);
+                                      ? (r = n.value)
+                                      : "setDecoration" === n.type && i.add(n.value);
                         }
-                        h = o.position;
-                    } while (h < e.length);
-                    return l;
+                        a = f.position;
+                    } while (a < e.length);
+                    return s;
                 },
             }).parse(e);
         },
         W$: n,
-        rQ: function (e = g) {
+        rQ: function (e = i) {
             let t;
-            function a(e) {
+            function r(e) {
                 return `#${e.map((e) => Math.max(0, Math.min(e, 255)).toString(16).padStart(2, "0")).join("")}`;
             }
             return {
-                value: function (i) {
-                    switch (i.type) {
+                value: function (l) {
+                    switch (l.type) {
                         case "named":
-                            return e[i.name];
+                            return e[l.name];
                         case "rgb":
-                            return a(i.rgb);
+                            return r(l.rgb);
                         case "table":
-                            var s;
+                            var o;
                             return (
-                                (s = i.index),
+                                (o = l.index),
                                 (function () {
                                     if (t) return t;
                                     t = [];
-                                    for (let a = 0; a < n.length; a++) t.push(e[n[a]]);
-                                    let i = [0, 95, 135, 175, 215, 255];
+                                    for (let r = 0; r < n.length; r++) t.push(e[n[r]]);
+                                    let l = [0, 95, 135, 175, 215, 255];
                                     for (let e = 0; e < 6; e++)
                                         for (let n = 0; n < 6; n++)
-                                            for (let s = 0; s < 6; s++) t.push(a([i[e], i[n], i[s]]));
-                                    let s = 8;
-                                    for (let e = 0; e < 24; e++, s += 10) t.push(a([s, s, s]));
+                                            for (let o = 0; o < 6; o++) t.push(r([l[e], l[n], l[o]]));
+                                    let o = 8;
+                                    for (let e = 0; e < 24; e++, o += 10) t.push(r([o, o, o]));
                                     return t;
-                                })()[s]
+                                })()[o]
                             );
                     }
                 },

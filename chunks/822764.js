@@ -53,14 +53,14 @@ n.d(
         c: function (e, t) {
             let { loadId: n, paymentSourceType: s, error: u, errorMessage: c, expressPaymentType: o } = e,
                 d = u instanceof l.Ey ? u : null,
-                h = null != d ? d.code : null,
-                p = u instanceof l.Ey || null == u ? null : u,
+                p = null != d ? d.code : null,
+                h = u instanceof l.Ey || null == u ? null : u,
                 f = {
                     load_id: n,
                     analytics_location: t,
                     payment_source_type: s,
-                    error_code: h,
-                    error_message: null != p ? a(p, c) : c,
+                    error_code: p,
+                    error_message: null != h ? a(h, c) : c,
                     express_payment_type: o ?? null,
                 };
             return (r.default.track(i.HAw.PAYMENT_FLOW_ADD_SOURCE_ERROR, f), f);

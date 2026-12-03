@@ -21,18 +21,18 @@ let C = new Set(["line", "blockQuote"]);
 var A = n(155718);
 let I = ["applicationCommand"],
     b = ["gameMentionInput", "timestampMentionInput"];
-function N(e) {
+function v(e) {
     let t = E.VW.getCurrentBlock(e),
         n = E.VW.getCurrentInline(e);
     return null != t && !I.includes(t[0].type) && !b.includes(n?.[0]?.type);
 }
-function v(e) {
+function N(e) {
     return null != e && "applicationCommandOption" === e.type && e.optionType === A.n4.STRING;
 }
-function T(e) {
-    return v(E.VW.getCurrentInline(e)?.[0]);
+function k(e) {
+    return N(E.VW.getCurrentInline(e)?.[0]);
 }
-function k(e, t, n) {
+function T(e, t, n) {
     let l,
         i,
         r,
@@ -45,10 +45,10 @@ function k(e, t, n) {
           ? l.length
           : i) > 0 && S.b.delete(e, { distance: r, unit: "offset", reverse: n });
 }
-function _(e) {
+function j(e) {
     return { type: "other", mergeable: !1, createdAt: Date.now(), value: E.VW.richValue(e), selection: e.selection };
 }
-var j = n(113001),
+var _ = n(113001),
     R = n(2368);
 function w(e, t, n) {
     let l = E.VW.getCurrentInline(e);
@@ -95,9 +95,9 @@ function w(e, t, n) {
     return (S.b.delete(e, { at: u, unit: t, reverse: n, select: !0 }), !0);
 }
 var O = n(694403),
-    L = n(323350),
-    P = n(235599),
-    M = n(551483);
+    P = n(323350),
+    M = n(235599),
+    L = n(551483);
 function D(e) {
     let t = l.useContext(o.Ay),
         n = m.SI.useSetting(),
@@ -108,7 +108,7 @@ function D(e) {
             let l = (0, r.ie)();
             return (
                 (l.children = (0, f.x7)("")),
-                (l.selection = { anchor: M.K, focus: M.K }),
+                (l.selection = { anchor: L.K, focus: L.K }),
                 U({ ...e, editor: l, windowContext: t, previewMarkdown: n }),
                 (l.nativeMarkdownSyntax = g),
                 l
@@ -196,7 +196,7 @@ function U(e) {
                     insertTextData: u,
                 } = e;
                 return (
-                    ((e = (0, P.o$)(e)).addMark = n),
+                    ((e = (0, M.o$)(e)).addMark = n),
                     (e.removeMark = l),
                     (e.setFragmentData = s),
                     (e.insertData = a),
@@ -238,7 +238,7 @@ function U(e) {
                 );
             })(m, !0 === u)).setFragmentData = (e) => {
             if (null != t.selection && !E.Kh.equals(t.selection.anchor, t.selection.focus)) {
-                let n = (0, L.WO)(E.VW.richValue(t), { mode: "plain", range: t.selection, preventEmojiSurrogates: !0 });
+                let n = (0, P.WO)(E.VW.richValue(t), { mode: "plain", range: t.selection, preventEmojiSurrogates: !0 });
                 e.setData("text/plain", n);
             }
         }),
@@ -472,7 +472,7 @@ function U(e) {
             ((e.history = { index: 0, stack: [] }),
                 (e.onChange = () => {
                     let { history: t } = e;
-                    (0 === t.stack.length && ((t.stack = [_(e)]), (t.index = 0)),
+                    (0 === t.stack.length && ((t.stack = [j(e)]), (t.index = 0)),
                         null != e.selection && (g.o.currentEntry(e).selection = e.selection),
                         (d = null),
                         o());
@@ -492,7 +492,7 @@ function U(e) {
                     n(t);
                     let i = E.VW.richValue(e);
                     i !== h &&
-                        (0 === l.stack.length && ((l.stack = [_(e)]), (l.index = 0)),
+                        (0 === l.stack.length && ((l.stack = [j(e)]), (l.index = 0)),
                         g.o.isSaving(e) &&
                             ((function (e, t, n) {
                                 var l, i;
@@ -604,12 +604,12 @@ function U(e) {
                                     r = !1;
                                 for (
                                     ;
-                                    null != l && null != (t = E.VW.getParentVoid(e, l)) && !M.XR.includes(t[0].type);
+                                    null != l && null != (t = E.VW.getParentVoid(e, l)) && !L.XR.includes(t[0].type);
                                 )
                                     ((l = E.VW.before(e, l, { unit: "offset" })), (r = !0));
                                 for (
                                     ;
-                                    null != i && null != (n = E.VW.getParentVoid(e, i)) && !M.XR.includes(n[0].type);
+                                    null != i && null != (n = E.VW.getParentVoid(e, i)) && !L.XR.includes(n[0].type);
                                 )
                                     ((i = E.VW.after(e, i, { unit: "offset" })), (r = !0));
                                 r &&
@@ -627,27 +627,27 @@ function U(e) {
                     (m = (function (e) {
                         let { deleteBackward: t, deleteForward: n, insertBreak: l, insertText: i } = e;
                         return (
-                            (e.rendersTrailingNewline = v),
+                            (e.rendersTrailingNewline = N),
                             (e.insertBreak = () => {
-                                T(e) ? i("\n") : N(e) && l();
+                                k(e) ? i("\n") : v(e) && l();
                             }),
                             (e.insertSoftBreak = () => {
                                 e.insertBreak();
                             }),
                             (e.deleteBackward = (n) => {
                                 let l = E.ZF.toPoint(e.selection);
-                                "line" === n && null != l && T(e) ? k(e, l, !0) : t(n);
+                                "line" === n && null != l && k(e) ? T(e, l, !0) : t(n);
                             }),
                             (e.deleteForward = (t) => {
                                 let l = E.ZF.toPoint(e.selection);
-                                "line" === t && null != l && T(e) ? k(e, l, !1) : n(t);
+                                "line" === t && null != l && k(e) ? T(e, l, !1) : n(t);
                             }),
                             (e.insertText = (t) => {
                                 if (0 > t.indexOf("\r") && 0 > t.indexOf("\n")) return void i(t);
                                 let n = t.split(/\r\n|\r|\n/);
-                                T(e)
+                                k(e)
                                     ? i(n.join("\n"))
-                                    : N(e)
+                                    : v(e)
                                       ? g.o.withSingleEntry(e, () => {
                                             let t = !1;
                                             for (let l of n) (t && S.b.splitNodes(e, { always: !0 }), i(l), (t = !0));
@@ -656,7 +656,7 @@ function U(e) {
                             }),
                             e
                         );
-                    })((m = (0, j.A)(m)))),
+                    })((m = (0, _.A)(m)))),
                 )),
                 c,
                 d,

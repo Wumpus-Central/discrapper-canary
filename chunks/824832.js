@@ -3,8 +3,8 @@ var i = n(477900),
     s = n(582128),
     l = n(192308),
     r = n(307955),
-    o = n(946274),
-    a = n(534606),
+    a = n(946274),
+    o = n(534606),
     c = n(693591);
 async function u(e, t) {
     var s;
@@ -28,7 +28,7 @@ async function u(e, t) {
                             n = new Image();
                         return ((n.src = t), await n.decode(), { image: n, dataURI: t });
                     } catch {
-                        throw a.o.WRONG_TYPE;
+                        throw o.o.WRONG_TYPE;
                     }
                 })(i),
                 s = i.type === c.a.MP4 ? await t(n, i) : await t(n, i, e);
@@ -47,7 +47,7 @@ async function u(e, t) {
 function d(e) {
     let {
             onChange: t,
-            multiple: a = !0,
+            multiple: o = !0,
             disabled: c,
             className: d,
             tabIndex: m = -1,
@@ -85,8 +85,8 @@ function d(e) {
                         });
                 });
             },
-            filters: f ?? (0, o.gA)(),
-            multiple: a,
+            filters: f ?? (0, a.gA)(),
+            multiple: o,
             disabled: c,
             className: d,
             tabIndex: m,

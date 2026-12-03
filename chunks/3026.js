@@ -9,7 +9,7 @@ n.d(
     {},
     {
         A: function (e) {
-            let { children: t, "aria-label": n, className: a, position: u, delay: c, lineClamp: d = 1, ...m } = e,
+            let { children: t, "aria-label": n, className: a, position: c, delay: u, lineClamp: d = 1, ...m } = e,
                 h = s.useRef(null),
                 x = n ?? ("string" == typeof t && t),
                 p = {};
@@ -17,8 +17,8 @@ n.d(
                 null != d && d > 1 && (p = { lineClamp: d, WebkitLineClamp: d }),
                 (0, l.jsx)(r.ST, {
                     ...m,
-                    position: u ?? "top",
-                    delay: c ?? 500,
+                    position: c ?? "top",
+                    delay: u ?? 500,
                     text: t,
                     "aria-label": x,
                     children: (n) => {

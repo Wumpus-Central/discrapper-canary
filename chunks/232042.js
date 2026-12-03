@@ -5,8 +5,8 @@ var s = n(503698),
     i = n(983851),
     r = n(194261),
     o = n(512474),
-    u = n(445567),
-    c = n(451394),
+    c = n(445567),
+    u = n(451394),
     d = n(163328),
     m = n(276293),
     h = n(11779),
@@ -23,8 +23,8 @@ var s = n(503698),
     A = n(191023),
     C = n(87221),
     T = n(173936),
-    y = n(323384),
-    _ = n(367332),
+    _ = n(323384),
+    y = n(367332),
     S = n(91166),
     O = n(936755),
     R = n(792996),
@@ -62,7 +62,7 @@ n.d(
                     });
                     break;
                 case "voice-spoiler":
-                    s = (0, l.jsx)(u.VoiceNormalSpoilerIcon, {
+                    s = (0, l.jsx)(c.VoiceNormalSpoilerIcon, {
                         size: "md",
                         color: "currentColor",
                         className: G.Kk,
@@ -70,7 +70,7 @@ n.d(
                     });
                     break;
                 case "stage":
-                    s = (0, l.jsx)(c.StageIcon, {
+                    s = (0, l.jsx)(u.StageIcon, {
                         size: "lg",
                         color: "currentColor",
                         className: G.Kk,
@@ -232,7 +232,7 @@ n.d(
                     });
                     break;
                 case "app":
-                    s = (0, l.jsx)(y.AppsIcon, {
+                    s = (0, l.jsx)(_.AppsIcon, {
                         size: "md",
                         color: "currentColor",
                         className: G.Kk,
@@ -240,7 +240,7 @@ n.d(
                     });
                     break;
                 case "app-nsfw":
-                    s = (0, l.jsx)(_.AppsWarningIcon, {
+                    s = (0, l.jsx)(y.AppsWarningIcon, {
                         size: "md",
                         color: "currentColor",
                         className: G.Kk,

@@ -2,15 +2,15 @@ var i = n(477900),
     s = n(192308),
     l = n(129230),
     r = n(80569),
-    o = n(143945),
-    a = n(652215);
+    a = n(143945),
+    o = n(652215);
 n.d(
     t,
     {},
     {
         f: async function (e) {
             let { analyticsLocation: t = null, ...c } = e;
-            (l.default.track(a.HAw.OPEN_MODAL, { type: "Emoji Studio", source: t }),
+            (l.default.track(o.HAw.OPEN_MODAL, { type: "Emoji Studio", source: t }),
                 await (0, s.mM)(
                     async () => {
                         let { EmojiStudioModal: e } = await Promise.all([
@@ -33,7 +33,7 @@ n.d(
                     {
                         modalKey: r.y,
                         onCloseRequest: () => {
-                            (0, o.p)();
+                            (0, a.p)();
                         },
                     },
                 ));

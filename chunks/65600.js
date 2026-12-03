@@ -17,35 +17,35 @@ function u(e) {
     };
     return (i.set(e, t), t);
 }
-function d(e, t) {
+function _(e, t) {
     let s = i.get(e);
     return null == s ? null : t(s);
 }
-class _ extends r.Ay.Store {
+class o extends r.Ay.Store {
     static displayName = "SearchQueryStore";
     getQueryText(e) {
-        return d(e, (e) => e.queryText);
+        return _(e, (e) => e.queryText);
     }
     shouldShowBlockedResults(e) {
-        return d(e, (e) => e.showBlockedResults) ?? !1;
+        return _(e, (e) => e.showBlockedResults) ?? !1;
     }
     shouldShowNoResultsAlt(e) {
-        return d(e, (e) => e.showNoResultsAlt) ?? !1;
+        return _(e, (e) => e.showNoResultsAlt) ?? !1;
     }
     getSearchSubmissionId(e) {
-        return d(e, (e) => e.searchSubmissionId) ?? 0;
+        return _(e, (e) => e.searchSubmissionId) ?? 0;
     }
     getSearchResultsQueryString(e) {
-        return d(e, (e) => e.searchResultsQueryString);
+        return _(e, (e) => e.searchResultsQueryString);
     }
     getSearchResultsQuery(e) {
-        return d(e, (e) => e.searchResultsQuery);
+        return _(e, (e) => e.searchResultsQuery);
     }
     getSearchMode(e) {
-        return d(e, (e) => e.searchMode);
+        return _(e, (e) => e.searchMode);
     }
     getSearchResultsOffset(e) {
-        return d(e, (e) => e.searchResultsOffset);
+        return _(e, (e) => e.searchResultsOffset);
     }
     getIsSearchTokensInitialized() {
         return c;
@@ -54,7 +54,7 @@ class _ extends r.Ay.Store {
         return Array.from(i.keys());
     }
 }
-let o = new _(n.h, {
+let d = new o(n.h, {
     SEARCH_RESULTS_QUERY_UPDATE: function (e) {
         let { id: t, queryString: s, query: r, offset: n, isNewSearch: a } = e,
             i = u(t);
@@ -91,4 +91,4 @@ let o = new _(n.h, {
         c = !0;
     },
 });
-s.d(t, {}, { A: o });
+s.d(t, {}, { A: d });

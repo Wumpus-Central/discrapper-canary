@@ -47,7 +47,7 @@ function E(e) {
             : (0, i.jsx)(d.SoundboardIcon, { size: "refresh_sm", color: m.A.colors.ICON_DEFAULT });
     return (0, i.jsx)(A, { avatarURL: n.getAvatarURL(l, 24, !1), avatarLabel: n.username, text: t.name, leading: r });
 }
-let C = l.memo(function (e) {
+let x = l.memo(function (e) {
     let { speakingUserIds: t, activeSoundboards: n, userIds: l, guildId: r, channelId: o } = e,
         u = (0, s.cf)([p.default], () => a().pick(p.default.getUsers(), l));
     return (0, i.jsxs)("div", {
@@ -68,4 +68,4 @@ let C = l.memo(function (e) {
         ],
     });
 });
-n.d(t, {}, { A: C });
+n.d(t, {}, { A: x });

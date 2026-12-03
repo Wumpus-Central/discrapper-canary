@@ -24,7 +24,7 @@ n.d(
                     let i, r;
                     if (0 === e || !Number.isFinite(e)) return n.format(e);
                     let o = l(Math.abs(e)),
-                        u =
+                        c =
                             o >= 0
                                 ? (function (e) {
                                       let l = s.get(e);
@@ -47,10 +47,10 @@ n.d(
                                       return l;
                                   })(o)
                                 : 1,
-                        c =
-                            ((i = Math.max(Math.min(l(Math.abs((a = e / u))) - 1, 0), -15)),
-                            (Math.floor(a * (r = 10 ** -i)) / r) * u);
-                    return n.format(Number.isFinite(c) ? c : e);
+                        u =
+                            ((i = Math.max(Math.min(l(Math.abs((a = e / c))) - 1, 0), -15)),
+                            (Math.floor(a * (r = 10 ** -i)) / r) * c);
+                    return n.format(Number.isFinite(u) ? u : e);
                 },
             };
         },

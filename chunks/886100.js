@@ -16,10 +16,10 @@ var l,
         (l.ADD_WIDGET_PREVIEW_HERO = "add_widget_preview_hero"),
         (l.ADD_WIDGET_PREVIEW_CONTAINED = "add_widget_preview_contained"),
         l),
-    u = n(108089);
-let c = a.createContext(null);
+    c = n(108089);
+let u = a.createContext(null);
 function d() {
-    let e = a.useContext(c);
+    let e = a.useContext(u);
     if (null == e) throw Error("useLayoutRendererContext must be used within a LayoutRenderer");
     return e;
 }
@@ -65,10 +65,10 @@ function I(e) {
             className: i,
             lineClamp: r,
             imagePosition: o = "right",
-            hideLabel: u = !1,
+            hideLabel: c = !1,
         } = e,
-        { resolveFieldValue: c, numberFormat: m, renderText: j } = d(),
-        g = (0, p.Hx)(t, c, m, a, u);
+        { resolveFieldValue: u, numberFormat: m, renderText: j } = d(),
+        g = (0, p.Hx)(t, u, m, a, c);
     if ("hidden" === g.status) return null;
     if ("skeleton" === g.status) return (0, s.jsx)(v, { variant: n, className: i });
     let I = null != g.icon ? (0, s.jsx)(f, { media: g.icon, variant: n }) : null;
@@ -106,26 +106,26 @@ function C(e) {
     return (0, s.jsx)("div", { className: h()(A.z, t) });
 }
 var T = n(398251),
-    y = n(836032);
-function _(e) {
+    _ = n(836032);
+function y(e) {
     let { small: t = !1, image: n } = e;
     return (0, s.jsxs)("div", {
-        className: h()(y.kL, { [y.PG]: t }),
+        className: h()(_.kL, { [_.PG]: t }),
         children: [
             (0, s.jsxs)("div", {
-                className: y.Qs,
+                className: _.Qs,
                 children: [
-                    (0, s.jsx)("div", { className: y.wx }),
-                    (0, s.jsx)("div", { className: y.yF }),
+                    (0, s.jsx)("div", { className: _.wx }),
+                    (0, s.jsx)("div", { className: _.yF }),
                     (0, s.jsxs)("div", {
-                        className: y.M1,
+                        className: _.M1,
                         children: [
-                            (0, s.jsx)("div", { className: y.dJ }),
-                            (0, s.jsx)("div", { className: y.dJ }),
-                            (0, s.jsx)("div", { className: y.dJ }),
-                            (0, s.jsx)("div", { className: y.dJ }),
-                            (0, s.jsx)("div", { className: y.dJ }),
-                            (0, s.jsx)("div", { className: y.dJ }),
+                            (0, s.jsx)("div", { className: _.dJ }),
+                            (0, s.jsx)("div", { className: _.dJ }),
+                            (0, s.jsx)("div", { className: _.dJ }),
+                            (0, s.jsx)("div", { className: _.dJ }),
+                            (0, s.jsx)("div", { className: _.dJ }),
+                            (0, s.jsx)("div", { className: _.dJ }),
                         ],
                     }),
                 ],
@@ -139,7 +139,7 @@ function O(e) {
     let { small: t = !1 } = e,
         { surfaceConfig: n, resolveFieldValue: l } = d(),
         a = l(n.components.contained_image?.fields.image, [T.o.MEDIA]);
-    return (0, s.jsx)(_, {
+    return (0, s.jsx)(y, {
         small: t,
         image: (0, s.jsx)("div", {
             className: S.ZS,
@@ -164,7 +164,7 @@ var G = n(506619),
 function D(e) {
     let { surfaceConfig: t, resolveFieldValue: n } = d(),
         l = n(t.components.hero_image?.fields.image, [T.o.MEDIA]);
-    return (0, s.jsx)(_, {
+    return (0, s.jsx)(y, {
         ...e,
         image: (0, s.jsx)("div", {
             className: M.ZS,
@@ -289,8 +289,8 @@ function J() {
         i = t(e.components.objective?.fields.name, [T.o.STRING]),
         r = t(e.components.objective?.fields.description, [T.o.STRING]),
         o = t(e.components.progress?.fields.current, [T.o.NUMBER]),
-        u = t(e.components.progress?.fields.max, [T.o.NUMBER]),
-        c = (0, p.eq)(o, u);
+        c = t(e.components.progress?.fields.max, [T.o.NUMBER]),
+        u = (0, p.eq)(o, c);
     return (0, s.jsxs)("div", {
         className: H.zr,
         children: [
@@ -305,9 +305,9 @@ function J() {
                         role: "progressbar",
                         "aria-labelledby": n,
                         "aria-valuenow": o?.value ?? 0,
-                        "aria-valuemax": u?.value ?? 1,
-                        "aria-valuetext": null != u && null != o ? `${o.value} of ${u.value}` : void 0,
-                        children: (0, s.jsx)("div", { className: H.qB, style: { "--custom-progress": `${c}%` } }),
+                        "aria-valuemax": c?.value ?? 1,
+                        "aria-valuetext": null != c && null != o ? `${o.value} of ${c.value}` : void 0,
+                        children: (0, s.jsx)("div", { className: H.qB, style: { "--custom-progress": `${u}%` } }),
                     }),
                     (0, s.jsxs)("div", {
                         className: H.P_,
@@ -339,7 +339,7 @@ function J() {
                                       variant: "body-sm/medium",
                                       lineClamp: 1,
                                       className: H.l_,
-                                      children: null != u ? `${o.value}/${u.value}` : `${(0, p.rr)(o.value)}%`,
+                                      children: null != c ? `${o.value}/${c.value}` : `${(0, p.rr)(o.value)}%`,
                                   })
                                 : (0, s.jsx)(v, { variant: "body-sm/medium", width: "4ch" }),
                         ],
@@ -519,13 +519,13 @@ function es(e) {
             renderText: m,
             layoutProps: h,
         } = e,
-        x = a.useMemo(() => (0, u.e)(r), [r]),
+        x = a.useMemo(() => (0, c.e)(r), [r]),
         p = a.useMemo(() => new i.Y(r, { style: "narrow" }), [r]);
     if (null == n) return null;
     let j = el[t]?.[n.layout];
     return null == j
         ? null
-        : (0, s.jsx)(c.Provider, {
+        : (0, s.jsx)(u.Provider, {
               value: {
                   surfaceConfig: n,
                   locale: r,

@@ -21,27 +21,27 @@ var l = n(485845),
     A = n(323350),
     I = n(35277),
     b = n(339200),
-    N = n(551483);
+    v = n(551483);
 (n(652215), n(827669));
-let v = new Set(["applicationCommandOption"]),
-    T = new Set([r.n4.ATTACHMENT]),
-    k = new Set(["line", "applicationCommand"]);
-function _(e, t, n, l) {
+let N = new Set(["applicationCommandOption"]),
+    k = new Set([r.n4.ATTACHMENT]),
+    T = new Set(["line", "applicationCommand"]);
+function j(e, t, n, l) {
     let [i] = b.VW.blocks(e)[0],
         r = (l ? (0, A.IQ)(i, { mode: "plain" }).trimEnd() : "")
             .split("\n")
             .map((e) => ({ type: "line", children: [{ text: e }] })),
         a = [r.length - 1];
-    for (let [, t] of (I.b.insertNodes(e, r, { at: N.Xg }), b.VW.blocks(e).reverse()))
+    for (let [, t] of (I.b.insertNodes(e, r, { at: v.Xg }), b.VW.blocks(e).reverse()))
         b.PW.isAfter(t, a) && I.b.removeNodes(e, { at: t, voids: !0 });
     null != n && s.Gf({ channelId: t, command: null, section: null });
 }
-function j(e, t) {
+function _(e, t) {
     if (
         null == t.options ||
         1 !== t.options.length ||
         !0 === t.options[0].required ||
-        T.has(t.options[0].type) ||
+        k.has(t.options[0].type) ||
         y.O7(e).length > 0 ||
         null == y.n$(e)
     )
@@ -49,8 +49,8 @@ function j(e, t) {
     let n = b.VW.getFirstText(e);
     if (null == n) return !1;
     let l = t.options[0],
-        i = { path: N.fP, offset: t.displayName.length + 2 },
-        r = { path: N.fP, offset: n.text.length };
+        i = { path: v.fP, offset: t.displayName.length + 2 },
+        r = { path: v.fP, offset: n.text.length };
     return (
         !(!n.text.startsWith(`/${t.displayName} `.toLocaleLowerCase()) || b.Kh.equals(i, r)) &&
         (I.b.textToInline(
@@ -124,10 +124,10 @@ function O(e, t) {
     if (null == l || n === y.O7(e)[0]) return;
     let { command: i, commandText: r } = w(e);
     !(null == i || null == r || r.endsWith(" ")) &&
-        b.Kh.equals(l, { path: N.fP, offset: i.displayName.length + 1 }) &&
+        b.Kh.equals(l, { path: v.fP, offset: i.displayName.length + 1 }) &&
         I.b.insertText(e, " ");
 }
-function L(e, t, n) {
+function P(e, t, n) {
     let l = e.activeCommand?.options?.find((e) => e.name === n),
         i = e.initialValues[n];
     if (null == l || null == i) return null;
@@ -152,8 +152,8 @@ n.d(
                 isVoid: g,
                 onChange: S,
                 deleteBackward: E,
-                deleteForward: P,
-                deleteFragment: M,
+                deleteForward: M,
+                deleteFragment: L,
             } = e;
             ((e.insertData = (l) => {
                 if (null != t && b.VW.isEditorEmpty(e) && l.types.includes("application/x-discord-interaction-data")) {
@@ -185,16 +185,16 @@ n.d(
                 }
                 return n(l);
             }),
-                (e.isInline = (e) => !!v.has(e.type) || h(e)),
-                (e.isVoid = (e) => !!("applicationCommandOption" === e.type && T.has(e.optionType)) || g(e)),
+                (e.isInline = (e) => !!N.has(e.type) || h(e)),
+                (e.isVoid = (e) => !!("applicationCommandOption" === e.type && k.has(e.optionType)) || g(e)),
                 (e.deleteBackward = (t) => {
                     O(e, () => E(t));
                 }),
                 (e.deleteForward = (t) => {
-                    O(e, () => P(t));
+                    O(e, () => M(t));
                 }),
                 (e.deleteFragment = (t) => {
-                    O(e, () => M(t));
+                    O(e, () => L(t));
                 }));
             let D = null,
                 U = null,
@@ -234,12 +234,12 @@ n.d(
                                     )
                                         return (
                                             null != h
-                                                ? _(t, a.id, S, !0)
+                                                ? j(t, a.id, S, !0)
                                                 : null != S && s.Gf({ channelId: a.id, command: null, section: null }),
                                             null
                                         );
                                     if (null != h) {
-                                        if (b.VW.isEditorEmpty(t) || null == S) return (_(t, a.id, S, !1), null);
+                                        if (b.VW.isEditorEmpty(t) || null == S) return (j(t, a.id, S, !1), null);
                                         let e = `/${h.displayName}`;
                                         if (
                                             null == g ||
@@ -247,7 +247,7 @@ n.d(
                                             (0 === y.O7(t).length && (g.length < e.length + 1 || " " !== g[e.length]))
                                         )
                                             return (
-                                                i.A.clearDraftCommand(a.id, x.C.ChannelMessage), _(t, a.id, S, !0), null
+                                                i.A.clearDraftCommand(a.id, x.C.ChannelMessage), j(t, a.id, S, !0), null
                                             );
                                     } else {
                                         if (null != S && u) {
@@ -278,7 +278,7 @@ n.d(
                                                         if (null != s)
                                                             for (let l of s) {
                                                                 e.add(l.name);
-                                                                let i = L(n, t, l.name) ?? l.text,
+                                                                let i = P(n, t, l.name) ?? l.text,
                                                                     r = {
                                                                         type: "applicationCommandOption",
                                                                         optionName: l.name,
@@ -292,9 +292,9 @@ n.d(
                                                         for (let l of r.options)
                                                             if (!e.has(l.name) && (l.required || null != i[l.name])) {
                                                                 let e, i;
-                                                                o.length > 0 && !T.has(l.type)
+                                                                o.length > 0 && !k.has(l.type)
                                                                     ? ((e = o), (o = ""))
-                                                                    : (e = (i = L(n, t, l.name)) ?? "");
+                                                                    : (e = (i = P(n, t, l.name)) ?? "");
                                                                 let r = {
                                                                     type: "applicationCommandOption",
                                                                     optionName: l.name,
@@ -324,9 +324,9 @@ n.d(
                                                         },
                                                     };
                                                     b.VW.withoutNormalizing(e, () => {
-                                                        for (let [, t] of (I.b.insertNodes(e, [p], { at: N.Xg }),
+                                                        for (let [, t] of (I.b.insertNodes(e, [p], { at: v.Xg }),
                                                         b.VW.blocks(e).reverse()))
-                                                            b.PW.isAfter(t, N.Xg) &&
+                                                            b.PW.isAfter(t, v.Xg) &&
                                                                 I.b.removeNodes(e, { at: t, voids: !0 });
                                                     });
                                                     let g = null;
@@ -338,7 +338,7 @@ n.d(
                                                               ? (I.b.selectCommandOption(e, f.optionName, !1),
                                                                 (g = f.optionName))
                                                               : I.b.resetSelectionToEditorEnd(e),
-                                                        null == f && j(e, r),
+                                                        null == f && _(e, r),
                                                         g
                                                     );
                                                 })(t, a, n),
@@ -361,7 +361,7 @@ n.d(
                                             return (s.Gf({ channelId: a.id, command: null, section: null }), null);
                                         let e = b.VW.richValue(t)[0],
                                             l = e.children[0];
-                                        if (k.has(e.type) && b.l5.isText(l)) {
+                                        if (T.has(e.type) && b.l5.isText(l)) {
                                             let e = (function (e, t) {
                                                 if (!e.startsWith("/")) return null;
                                                 let n = (0, m.p)(t, e, x.A.getDraftCommand(t.id, x.C.ChannelMessage));
@@ -421,13 +421,13 @@ n.d(
                                                     let l = t.text.trim();
                                                     t.text !== l &&
                                                         I.b.textToText(e, l, {
-                                                            anchor: { path: N.fP, offset: 0 },
-                                                            focus: { path: N.fP, offset: t.text.length },
+                                                            anchor: { path: v.fP, offset: 0 },
+                                                            focus: { path: v.fP, offset: t.text.length },
                                                         });
                                                 }),
                                                 !0)
                                             );
-                                        })(t, S) && j(t, S);
+                                        })(t, S) && _(t, S);
                                         let e = y.SQ(t, S, a.id),
                                             n = b.VW.above(t, {
                                                 match: (e) =>
@@ -470,6 +470,6 @@ n.d(
                 e
             );
         },
-        t: _,
+        t: j,
     },
 );

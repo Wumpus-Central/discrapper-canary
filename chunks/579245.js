@@ -1,71 +1,71 @@
-var n = i(477900),
-    a = i(582128),
-    r = i(503698),
-    s = i.n(r),
-    c = i(834730),
-    l = i(534514),
-    h = i(97808),
-    f = i(854627),
-    d = i(589152),
-    o = i(778712),
-    I = i(792996),
-    u = i(27535);
-function _(e) {
-    let { affinity: t, applyMask: i, size: a } = e,
-        { avatarSrc: r, eventHandlers: c } = (0, f.A)({ userId: t?.id, size: a, animateOnHover: !0 });
-    return (0, n.jsx)(h.eu, { className: s()(u.Kk, { [u.dK]: i }), src: r, "aria-label": t.username, size: a, ...c });
+var r = a(477900),
+    i = a(582128),
+    s = a(503698),
+    l = a.n(s),
+    t = a(834730),
+    m = a(534514),
+    o = a(97808),
+    c = a(854627),
+    d = a(589152),
+    u = a(778712),
+    h = a(792996),
+    g = a(27535);
+function p(e) {
+    let { affinity: n, applyMask: a, size: i } = e,
+        { avatarSrc: s, eventHandlers: t } = (0, c.A)({ userId: n?.id, size: i, animateOnHover: !0 });
+    return (0, r.jsx)(o.eu, { className: l()(g.Kk, { [g.dK]: a }), src: s, "aria-label": n.username, size: i, ...t });
 }
-i.d(
-    t,
+a.d(
+    n,
     {},
     {
         A: function (e) {
-            let { smallerText: t, className: i, textColor: r, isApplicationHome: h, enablePremiumBrandRefresh: f } = e,
-                m = (0, d.b)().slice(0, 3).reverse(),
-                E = m.map((e, t) =>
-                    (0, n.jsx)(
-                        _,
-                        { affinity: e, applyMask: t !== m.length - 1, size: f ? o._3.SIZE_24 : o._3.SIZE_32 },
+            let { smallerText: n, className: a, textColor: s, isApplicationHome: o, enablePremiumBrandRefresh: c } = e,
+                b = (0, d.b)().slice(0, 3).reverse(),
+                j = b.map((e, n) =>
+                    (0, r.jsx)(
+                        p,
+                        { affinity: e, applyMask: n !== b.length - 1, size: c ? u._3.SIZE_24 : u._3.SIZE_32 },
                         e.id,
                     ),
                 );
-            function F(e) {
+            function x(e) {
                 return null != e.globalName ? e.globalName : e.username;
             }
-            let g = a.useMemo(
+            let f = i.useMemo(
                 () =>
-                    3 === m.length
-                        ? I.intl.formatToPlainString(I.t.c7ETJH, { username: F(m[2]) })
-                        : 2 === m.length
-                          ? I.intl.formatToPlainString(I.t["st8Rh/"], { username: F(m[1]), otherUsername: F(m[0]) })
-                          : 1 === m.length
-                            ? I.intl.formatToPlainString(I.t.dpjXPL, { username: F(m[0]) })
+                    3 === b.length
+                        ? h.intl.formatToPlainString(h.t.c7ETJH, { username: x(b[2]) })
+                        : 2 === b.length
+                          ? h.intl.formatToPlainString(h.t["st8Rh/"], { username: x(b[1]), otherUsername: x(b[0]) })
+                          : 1 === b.length
+                            ? h.intl.formatToPlainString(h.t.dpjXPL, { username: x(b[0]) })
                             : "",
-                [m],
+                [b],
             );
-            return 0 === m.length
+            return 0 === b.length
                 ? null
-                : (0, n.jsxs)("div", {
-                      className: s()(f ? u.bD : u.kL, i, { [u.gr]: !f && h }),
+                : (0, r.jsxs)("div", {
+                      className: l()(c ? g.bD : g.kL, a, { [g.gr]: !c && o }),
                       children: [
-                          (0, n.jsx)("div", { className: u.zc, children: E }),
-                          (0, n.jsx)("div", {
-                              className: u.FS,
-                              children: (0, n.jsx)(function () {
-                                  return f
-                                      ? (0, n.jsx)(c.E, { variant: "body-sm/medium", color: r, children: g })
-                                      : t || h
-                                        ? (0, n.jsx)(c.E, {
-                                              variant: h ? "body-sm/normal" : "body-lg/medium",
-                                              color: r,
-                                              children: g,
+                          (0, r.jsx)("div", { className: g.zc, children: j }),
+                          (0, r.jsx)("div", {
+                              className: g.FS,
+                              children: (0, r.jsx)(function () {
+                                  return c
+                                      ? (0, r.jsx)(t.E, { variant: "body-sm/medium", color: s, children: f })
+                                      : n || o
+                                        ? (0, r.jsx)(t.E, {
+                                              variant: o ? "body-sm/normal" : "body-lg/medium",
+                                              color: s,
+                                              children: f,
                                           })
-                                        : (0, n.jsx)(l.D, { variant: "heading-xl/medium", color: r, children: g });
+                                        : (0, r.jsx)(m.D, { variant: "heading-xl/medium", color: s, children: f });
                               }, {}),
                           }),
                       ],
                   });
         },
-        n: _,
+        n: p,
     },
 );
