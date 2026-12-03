@@ -9,7 +9,7 @@ let u = new l.E([], a.$G.QUEST_BAR_RENDERED, { location: "quest bar rendered" })
 var c = n(186111),
     d = n(506988),
     x = n(61387),
-    C = n(34648),
+    C = n(205844),
     m = n(561844),
     E = n(792620),
     p = n(557637),
@@ -1006,8 +1006,8 @@ var e$ = n(889137),
     e7 = n(117634),
     e8 = n(976019),
     e5 = n(442734),
-    e3 = n(114046),
-    e9 = n(695366),
+    e9 = n(114046),
+    e3 = n(695366),
     e4 = n(438457),
     te = n(144779),
     tt = n(417869),
@@ -1093,7 +1093,7 @@ function tx(e) {
                     ? function () {
                           return (0, s.jsx)(s.Fragment, {
                               children: u.map((e, n) => {
-                                  if (e.type === e3._.EXPIRED_CREDENTIAL) {
+                                  if (e.type === e9._.EXPIRED_CREDENTIAL) {
                                       let r = tt.A.getAccount(e.connected_account_id, e.connected_account_type),
                                           i = (0, es.IG)(e),
                                           o = (0, es.$J)(e);
@@ -1139,7 +1139,7 @@ function tx(e) {
             (0, s.jsxs)("div", {
                 className: tc.oK,
                 children: [
-                    (0, s.jsx)(e9.CircleErrorIcon, {
+                    (0, s.jsx)(e3.CircleErrorIcon, {
                         size: "custom",
                         color: "currentColor",
                         className: 0 === u.length ? tc.pH : tc.JA,
@@ -1224,7 +1224,7 @@ function tE(e) {
             (0, s.jsxs)("div", {
                 className: tm.wx,
                 children: [
-                    (0, s.jsx)(e9.CircleErrorIcon, {
+                    (0, s.jsx)(e3.CircleErrorIcon, {
                         size: "custom",
                         color: "currentColor",
                         className: tm.Kk,
@@ -1906,7 +1906,7 @@ let tX =
     221552 == n.j
         ? function () {
               let e = (0, h.wo)(),
-                  t = (0, C.A)(d.p9.DESKTOP_ACCOUNT_PANEL_AREA);
+                  t = (0, C.A)(d.p9.DESKTOP_ACCOUNT_PANEL_AREA, "useNoFillAd");
               switch (e.type) {
                   case i.p.QUEST: {
                       let { quest: t } = e;
