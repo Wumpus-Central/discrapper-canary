@@ -19,21 +19,21 @@ n.d(
                     isLocked: d = !1,
                     size: m = 40,
                 } = e,
-                E = (0, o.Iv)(n, m, u && s);
+                f = (0, o.Iv)(n, m, u && s);
             return (0, i.jsxs)("div", {
                 className: l()(c.Vs, t),
                 children: [
                     (0, i.jsx)("div", {
                         className: c.Kk,
                         children:
-                            null == E
+                            null == f
                                 ? (0, i.jsx)(r.E, {
                                       variant: "body-xs/medium",
                                       color: "text-default",
                                       className: c.Hj,
                                       children: (0, o.Rb)(n),
                                   })
-                                : (0, i.jsx)("img", { alt: n.name, src: E, className: c.Sl }),
+                                : (0, i.jsx)("img", { alt: n.name, src: f, className: c.Sl }),
                     }),
                     d
                         ? (0, i.jsx)("div", {

@@ -1,4 +1,4 @@
-n.d(t, { A: () => N });
+n.d(t, { A: () => _ });
 var i = n(477900),
     s = n(582128),
     l = n(503698),
@@ -9,7 +9,7 @@ var i = n(477900),
     u = n(194261),
     d = n(7584),
     m = n(703413);
-let E = (e) => {
+let f = (e) => {
     let { src: t, alt: n, size: l, "aria-label": a, className: o } = e,
         c = s.useRef(null),
         u = s.useRef(!1),
@@ -31,38 +31,38 @@ let E = (e) => {
               },
     });
 };
-var f = n(486020),
-    I = n(690521),
+var E = n(486020),
+    h = n(690521),
     g = n(307731),
-    h = n(955388);
-let A = o().memoize(
+    I = n(955388);
+let p = o().memoize(
         (e) =>
             `${e * g.he.NonDiversityPerRow}px ${e * Math.ceil(d.Ay.numNonDiversitySprites / g.he.NonDiversityPerRow)}px`,
     ),
-    p = o().memoize(
+    A = o().memoize(
         (e) => `${e * g.he.DiversityPerRow}px ${e * Math.ceil(d.Ay.numDiversitySprites / g.he.DiversityPerRow)}px`,
     ),
-    N = s.memo(function (e) {
+    _ = s.memo(function (e) {
         let { emoji: t, size: l, surrogateCodePoint: a, allowAnimatedEmoji: o, "aria-label": d, isLocked: m } = e,
-            N = (() => {
+            _ = (() => {
                 if (!t.useSpriteSheet) {
-                    let e = null == t.id ? t.url : f.Ay.getEmojiURL({ id: t.id, animated: o && t.animated, size: 48 });
+                    let e = null == t.id ? t.url : E.Ay.getEmojiURL({ id: t.id, animated: o && t.animated, size: 48 });
                     return null != e
-                        ? (0, i.jsx)(E, { className: h.N1, "aria-label": d, src: e, size: l, alt: (0, I.N)(t) ?? "" })
+                        ? (0, i.jsx)(f, { className: I.N1, "aria-label": d, src: e, size: l, alt: (0, h.N)(t) ?? "" })
                         : null;
                 }
                 return (0, i.jsx)("div", {
-                    className: r()(h.xA, { [h.N1]: m }),
+                    className: r()(I.xA, { [I.N1]: m }),
                     style: (function (e, t, i) {
                         let s, l, r;
                         if (!e.useSpriteSheet) return;
                         let a = null != e.index ? e.index : 0;
                         e.hasDiversity
                             ? ((s = n(12303)(`./spritesheet-${t}-${i}.png.js`).default),
-                              (l = p(i)),
+                              (l = A(i)),
                               (r = g.he.DiversityPerRow))
                             : ((s = n(145519)(`./spritesheet-emoji-${i}.png.js`).default),
-                              (l = A(i)),
+                              (l = p(i)),
                               (r = g.he.NonDiversityPerRow));
                         let o = (-a % r) * i,
                             c = -Math.floor(a / r) * i;
@@ -79,12 +79,12 @@ let A = o().memoize(
             })();
         return (0, i.jsxs)(s.Fragment, {
             children: [
-                N,
+                _,
                 m
                     ? (0, i.jsx)("div", {
-                          className: h.iD,
+                          className: I.iD,
                           style: { width: l, height: l },
-                          children: (0, i.jsx)(u.LockIcon, { size: "xs", color: "currentColor", className: h.fi }),
+                          children: (0, i.jsx)(u.LockIcon, { size: "xs", color: "currentColor", className: I.fi }),
                       })
                     : null,
             ],

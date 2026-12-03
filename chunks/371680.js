@@ -1,4 +1,4 @@
-n.d(t, { A: () => I });
+n.d(t, { A: () => h });
 var i = n(477900);
 n(582128);
 var s = n(503698),
@@ -25,13 +25,13 @@ function c(e) {
 var u = n(771104),
     d = n(732139),
     m = n(792996),
-    E = n(248736);
-function f(e) {
+    f = n(248736);
+function E(e) {
     let { emojiSubCategory: t } = e;
     return (0, i.jsxs)("div", {
-        className: l()(E.KT, t === d.tm.TOP_GUILD_EMOJI ? E.S7 : E.lD),
+        className: l()(f.KT, t === d.tm.TOP_GUILD_EMOJI ? f.S7 : f.lD),
         children: [
-            t === d.tm.TOP_GUILD_EMOJI ? (0, i.jsx)(c, { foreground: E.Gb }) : (0, i.jsx)(u.A, { foreground: E.Gb }),
+            t === d.tm.TOP_GUILD_EMOJI ? (0, i.jsx)(c, { foreground: f.Gb }) : (0, i.jsx)(u.A, { foreground: f.Gb }),
             (0, i.jsx)(r.E, {
                 variant: "body-sm/semibold",
                 color: "text-overlay-light",
@@ -40,7 +40,7 @@ function f(e) {
         ],
     });
 }
-let I = function (e) {
+let h = function (e) {
     let {
         className: t,
         graphicPrimary: n,
@@ -48,17 +48,17 @@ let I = function (e) {
         titlePrimary: o,
         titleSecondary: c,
         isFavorite: u = !1,
-        emojiSubCategory: I = d.tm.NONE,
+        emojiSubCategory: h = d.tm.NONE,
     } = e;
     return (0, i.jsxs)("div", {
-        className: l()(E.qV, t),
+        className: l()(f.qV, t),
         children: [
-            (0, i.jsx)("div", { className: E.FZ, "aria-hidden": !0, children: n }),
+            (0, i.jsx)("div", { className: f.FZ, "aria-hidden": !0, children: n }),
             (0, i.jsxs)("div", {
-                className: E.tC,
+                className: f.tC,
                 children: [
                     (0, i.jsxs)(r.E, {
-                        className: E.jn,
+                        className: f.jn,
                         variant: "body-md/semibold",
                         children: [
                             u
@@ -68,18 +68,18 @@ let I = function (e) {
                                       "aria-label": m.intl.formatToPlainString(m.t["+fdUkf"], { names: o }),
                                       width: 15,
                                       height: 15,
-                                      className: E.BI,
+                                      className: f.BI,
                                   })
                                 : null,
                             o,
                         ],
                     }),
-                    null != c && (0, i.jsx)(r.E, { className: E.Fm, variant: "body-xs/normal", children: c }),
+                    null != c && (0, i.jsx)(r.E, { className: f.Fm, variant: "body-xs/normal", children: c }),
                 ],
             }),
-            I === d.tm.NONE
-                ? null != s && (0, i.jsx)("div", { className: E.vK, "aria-hidden": !0, children: s })
-                : (0, i.jsx)(f, { emojiSubCategory: I }),
+            h === d.tm.NONE
+                ? null != s && (0, i.jsx)("div", { className: f.vK, "aria-hidden": !0, children: s })
+                : (0, i.jsx)(E, { emojiSubCategory: h }),
         ],
     });
 };

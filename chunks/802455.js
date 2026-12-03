@@ -8,17 +8,17 @@ var i = n(477900),
     u = n(824832),
     d = n(267102),
     m = n(652215),
-    E = n(792996),
-    f = n(603109);
-function I(e) {
+    f = n(792996),
+    E = n(603109);
+function h(e) {
     let { channel: t, closePopout: n } = e,
         l = s.useRef(null),
         r = s.useRef(0),
-        [a, E] = s.useState(!1),
-        [I, g] = s.useState(!1),
-        h = (0, d.Us)() === m.BRT.OVERLAY,
-        A = I || a,
-        p = s.useCallback(() => {
+        [a, f] = s.useState(!1),
+        [h, g] = s.useState(!1),
+        I = (0, d.Us)() === m.BRT.OVERLAY,
+        p = h || a,
+        A = s.useCallback(() => {
             (o.Ay.trackWithMetadata(m.HAw.EXPRESSION_PICKER_ADD_EMOJI_CLICKED, {
                 guild_id: t?.guild_id ?? null,
                 channel_id: t?.id ?? null,
@@ -27,7 +27,7 @@ function I(e) {
             }),
                 l.current?.activateUploadDialogue());
         }, [t]),
-        N = s.useCallback(
+        _ = s.useCallback(
             async (e, i, s) => {
                 (g(!0),
                     n(),
@@ -44,11 +44,11 @@ function I(e) {
             },
             [t, n],
         ),
-        _ = (0, i.jsx)("div", {
-            className: f.F,
-            children: (0, i.jsx)(u.Ay, { ref: l, onChange: N, setLoading: E, disabled: A }, r.current),
+        y = (0, i.jsx)("div", {
+            className: E.F,
+            children: (0, i.jsx)(u.Ay, { ref: l, onChange: _, setLoading: f, disabled: p }, r.current),
         });
-    return { openFilePicker: p, loading: A, isOverlay: h, fileInput: _ };
+    return { openFilePicker: A, loading: p, isOverlay: I, fileInput: y };
 }
 n.d(
     t,
@@ -56,18 +56,18 @@ n.d(
     {
         A: function (e) {
             let { channel: t, closePopout: n } = e,
-                { openFilePicker: s, loading: o, isOverlay: c, fileInput: u } = I({ channel: t, closePopout: n });
+                { openFilePicker: s, loading: o, isOverlay: c, fileInput: u } = h({ channel: t, closePopout: n });
             return (0, i.jsxs)(i.Fragment, {
                 children: [
                     (0, i.jsx)(l.m, {
                         asContainer: !0,
                         ariaHidden: !c,
-                        text: c ? E.intl.string(E.t.RMbedC) : E.intl.string(E.t.iMJO37),
+                        text: c ? f.intl.string(f.t.RMbedC) : f.intl.string(f.t.iMJO37),
                         children: (0, i.jsx)(r.K, {
                             icon: a.PlusLargeIcon,
                             variant: "icon-only",
                             size: "sm",
-                            "aria-label": E.intl.string(E.t.iMJO37),
+                            "aria-label": f.intl.string(f.t.iMJO37),
                             onClick: s,
                             disabled: o || c,
                         }),
@@ -76,6 +76,6 @@ n.d(
                 ],
             });
         },
-        a: I,
+        a: h,
     },
 );

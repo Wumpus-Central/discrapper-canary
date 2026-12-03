@@ -14,9 +14,9 @@ let m = s.memo(function (e) {
         trailing: s,
         className: l,
         style: m,
-        icon: E,
-        isCollapsed: f,
-        onClick: I,
+        icon: f,
+        isCollapsed: E,
+        onClick: h,
         "aria-label": g,
     } = e;
     return (0, i.jsxs)("div", {
@@ -24,15 +24,15 @@ let m = s.memo(function (e) {
         style: m,
         children: [
             (0, i.jsxs)(a.D, {
-                onClick: I,
+                onClick: h,
                 onKeyDown: (e) => {
                     e.key !== u.dh.ESCAPE && e.stopPropagation();
                 },
-                className: r()(d.wx, { [d.bG]: null != f }),
-                "aria-expanded": null != f ? !f : void 0,
+                className: r()(d.wx, { [d.bG]: null != E }),
+                "aria-expanded": null != E ? !E : void 0,
                 "aria-label": g,
                 children: [
-                    null != E && (0, i.jsx)("div", { "aria-hidden": !0, className: d.nr, children: E }),
+                    null != f && (0, i.jsx)("div", { "aria-hidden": !0, className: d.nr, children: f }),
                     (0, i.jsx)(o.E, {
                         tag: "span",
                         variant: "body-sm/semibold",
@@ -41,16 +41,16 @@ let m = s.memo(function (e) {
                         className: d.Gp,
                         children: t,
                     }),
-                    null != f
+                    null != E
                         ? (0, i.jsx)(c.ChevronSmallDownIcon, {
                               size: "custom",
                               color: "currentColor",
-                              className: r()(d.Cj, { [d.Tu]: f }),
+                              className: r()(d.Cj, { [d.Tu]: E }),
                               height: 16,
                               width: 16,
                           })
                         : null,
-                    !0 === f ? n : null,
+                    !0 === E ? n : null,
                 ],
             }),
             s,

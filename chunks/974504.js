@@ -8,33 +8,33 @@ var i = n(477900),
     u = n(825860),
     d = n(175841),
     m = n(732139),
-    E = n(522174),
-    f = n(792996),
-    I = n(259672);
+    f = n(522174),
+    E = n(792996),
+    h = n(259672);
 let g = ["--custom-inspector-glow-color-1", "--custom-inspector-glow-color-2", "--custom-inspector-glow-color-3"],
-    h = !1;
-function A() {
-    if (!h && "u" > typeof CSS && null != CSS.registerProperty)
-        for (let e of ((h = !0), g))
+    I = !1;
+function p() {
+    if (!I && "u" > typeof CSS && null != CSS.registerProperty)
+        for (let e of ((I = !0), g))
             try {
                 CSS.registerProperty({ name: e, syntax: "<color>", inherits: !1, initialValue: "transparent" });
             } catch {
                 continue;
             }
 }
-function p(e) {
+function A(e) {
     let { emojiSubCategory: t } = e,
         n = t === m.tm.TOP_GUILD_EMOJI;
     return (0, i.jsxs)("div", {
-        className: r()(I.qS, n ? I.S7 : I.lD),
+        className: r()(h.qS, n ? h.S7 : h.lD),
         children: [
             n
-                ? (0, i.jsx)(u.FireIcon, { size: "custom", color: "currentColor", className: I.rF })
-                : (0, i.jsx)(d.SparklesIcon, { size: "custom", color: "currentColor", className: I.rF }),
+                ? (0, i.jsx)(u.FireIcon, { size: "custom", color: "currentColor", className: h.rF })
+                : (0, i.jsx)(d.SparklesIcon, { size: "custom", color: "currentColor", className: h.rF }),
             (0, i.jsx)(a.E, {
                 variant: "body-sm/semibold",
                 color: "text-overlay-light",
-                children: n ? f.intl.string(f.t.TR2B4T) : f.intl.string(f.t["1aZ4V6"]),
+                children: n ? E.intl.string(E.t.TR2B4T) : E.intl.string(E.t["1aZ4V6"]),
             }),
         ],
     });
@@ -50,78 +50,78 @@ n.d(
                 graphicSecondary: l,
                 titlePrimary: u,
                 titleSecondary: d,
-                isFavorite: h = !1,
-                isLocked: N = !1,
-                glowColors: _,
-                emojiSubCategory: C = m.tm.NONE,
+                isFavorite: I = !1,
+                isLocked: _ = !1,
+                glowColors: y,
+                emojiSubCategory: x = m.tm.NONE,
             } = e;
             return (
-                s.useEffect(A, []),
+                s.useEffect(p, []),
                 (0, i.jsxs)("div", {
-                    className: r()(I.qV, t),
+                    className: r()(h.qV, t),
                     children: [
-                        null != _
+                        null != y
                             ? (0, i.jsx)("div", {
-                                  className: I.ys,
+                                  className: h.ys,
                                   "aria-hidden": !0,
                                   children: (0, i.jsx)("div", {
-                                      className: I.Js,
+                                      className: h.Js,
                                       style:
-                                          _.length > 0
+                                          y.length > 0
                                               ? (function (e) {
                                                     let [t, n = t, i = n] = e;
                                                     return { [g[0]]: t, [g[1]]: n, [g[2]]: i };
-                                                })(_)
+                                                })(y)
                                               : void 0,
                                   }),
                               })
                             : null,
-                        (0, i.jsx)("div", { className: I.FZ, "aria-hidden": !0, children: n }),
+                        (0, i.jsx)("div", { className: h.FZ, "aria-hidden": !0, children: n }),
                         (0, i.jsxs)("div", {
-                            className: I.tC,
+                            className: h.tC,
                             children: [
                                 (0, i.jsx)(a.E, {
-                                    className: I.jn,
+                                    className: h.jn,
                                     variant: "body-md/medium",
                                     color: "text-default",
                                     children: u,
                                 }),
                                 null != d &&
                                     (0, i.jsx)(a.E, {
-                                        className: I.Fm,
+                                        className: h.Fm,
                                         variant: "body-xs/medium",
                                         color: "text-muted",
                                         children: d,
                                     }),
                             ],
                         }),
-                        N
+                        _
                             ? (0, i.jsx)("div", {
-                                  className: I.Gy,
+                                  className: h.Gy,
                                   children: (0, i.jsx)(o.LockIcon, {
                                       size: "custom",
                                       color: "currentColor",
-                                      "aria-label": f.intl.string(E.default.q1D42l),
+                                      "aria-label": E.intl.string(f.default.q1D42l),
                                       width: 20,
                                       height: 20,
                                   }),
                               })
                             : null,
-                        h
+                        I
                             ? (0, i.jsx)("div", {
-                                  className: I.Gy,
+                                  className: h.Gy,
                                   children: (0, i.jsx)(c.StarIcon, {
                                       size: "custom",
                                       color: "currentColor",
-                                      "aria-label": f.intl.formatToPlainString(f.t["+fdUkf"], { names: u }),
+                                      "aria-label": E.intl.formatToPlainString(E.t["+fdUkf"], { names: u }),
                                       width: 20,
                                       height: 20,
                                   }),
                               })
                             : null,
-                        C === m.tm.NONE
-                            ? null != l && (0, i.jsx)("div", { className: I.vK, "aria-hidden": !0, children: l })
-                            : (0, i.jsx)(p, { emojiSubCategory: C }, C),
+                        x === m.tm.NONE
+                            ? null != l && (0, i.jsx)("div", { className: h.vK, "aria-hidden": !0, children: l })
+                            : (0, i.jsx)(A, { emojiSubCategory: x }, x),
                     ],
                 })
             );

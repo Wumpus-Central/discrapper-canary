@@ -9,27 +9,27 @@ var s = n(206248),
     u = n(652215),
     d = n(682901),
     m = n(792996);
-let E = { object: u.ZSU.BUTTON_CTA, section: u.JJy.SUPER_REACTION_PICKER };
+let f = { object: u.ZSU.BUTTON_CTA, section: u.JJy.SUPER_REACTION_PICKER };
 n.d(
     t,
     {},
     {
         A: function (e) {
             let { targetElementRef: t, shouldShow: n, onDismiss: u } = e,
-                f = m.intl.string(m.t.eikz43),
-                I = (0, a.V)(),
+                E = m.intl.string(m.t.eikz43),
+                h = (0, a.V)(),
                 g = (0, r.O)(),
-                h = I?.subscriptionTrial,
-                A = null != h || null != g,
-                p = h?.skuId ?? d.pe.TIER_2,
-                N = A
+                I = h?.subscriptionTrial,
+                p = null != I || null != g,
+                A = I?.skuId ?? d.pe.TIER_2,
+                _ = p
                     ? null != g
                         ? m.intl.formatToPlainString(m.t.bkQ4bH, { percent: g.discount.amount })
-                        : (0, c.FY)({ intervalType: h?.interval, intervalCount: h?.intervalCount })
+                        : (0, c.FY)({ intervalType: I?.interval, intervalCount: I?.intervalCount })
                     : m.intl.string(m.t.sEAnVH);
             return (0, i.jsx)(o.A, {
-                subscriptionTier: p,
-                premiumModalAnalyticsLocation: E,
+                subscriptionTier: A,
+                premiumModalAnalyticsLocation: f,
                 onSubscribeModalClose: (e) => {
                     e && u();
                 },
@@ -42,10 +42,10 @@ n.d(
                         position: "bottom",
                         assetUrl: "https://cdn.discordapp.com/assets/22_211_SuperReactions_GTM_Hero_v09.mp4",
                         disableMediaViewer: !0,
-                        badge: A ? { type: "free_trial", variant: "expressive" } : void 0,
+                        badge: p ? { type: "free_trial", variant: "expressive" } : void 0,
                         title: m.intl.string(m.t.N4SCJ0),
-                        body: f,
-                        action: { text: N, variant: "expressive", icon: l.NitroWheelIcon, onClick: r },
+                        body: E,
+                        action: { text: _, variant: "expressive", icon: l.NitroWheelIcon, onClick: r },
                     });
                 },
             });

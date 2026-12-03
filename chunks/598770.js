@@ -42,7 +42,7 @@ class m extends l.Ay.PersistedStore {
         }
     }
 }
-let E = new m(r.h, {
+let f = new m(r.h, {
     LOGOUT: function () {
         ((c = o), (u = {}));
     },
@@ -64,4 +64,4 @@ let E = new m(r.h, {
     },
     CONNECTION_CLOSED: d,
 });
-n.d(t, {}, { A: E });
+n.d(t, {}, { A: f });

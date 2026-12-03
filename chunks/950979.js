@@ -8,12 +8,12 @@ var i = n(477900),
     u = n(713517),
     d = n(941971),
     m = n(468785);
-let E = { categoryIcon: m.Yl };
+let f = { categoryIcon: m.Yl };
 n.d(
     t,
     {},
     {
-        FB: E,
+        FB: f,
         V$: function (e) {
             let { icon: t, label: n, onClick: s } = e;
             return (0, i.jsx)("div", {
@@ -25,30 +25,30 @@ n.d(
             let { categoryListRef: t, categoryCount: n, hasShortcut: i, getShortcutTop: l, hasSeparatorAt: a } = e,
                 [o, c] = s.useState(!1),
                 [u, d] = s.useState(!0),
-                [E, f] = s.useState(!0),
-                I = s.useCallback(
+                [f, E] = s.useState(!0),
+                h = s.useCallback(
                     (e) => {
                         let n = t.current?.getListDimensions();
                         if (null == n) return;
                         let i = e + n.height;
-                        (c(e > 0), d(i < n.totalHeight - 1), f(l() > i - 40));
+                        (c(e > 0), d(i < n.totalHeight - 1), E(l() > i - 40));
                     },
                     [t, l],
                 );
             s.useEffect(() => {
                 let e = t.current?.getScrollerNode();
                 if (null == e) return;
-                let n = () => I(e.scrollTop),
+                let n = () => h(e.scrollTop),
                     i = new ResizeObserver(n);
                 return (i.observe(e), n(), () => i.disconnect());
-            }, [t, n, I]);
-            let g = i && E,
-                h = s.useCallback((e, t) => (t ? 20 + 40 * !!g - 25 * !!a(e) : 24), [a, g]);
+            }, [t, n, h]);
+            let g = i && f,
+                I = s.useCallback((e, t) => (t ? 20 + 40 * !!g - 25 * !!a(e) : 24), [a, g]);
             return {
                 railClassName: r()(m.H$, { [m.GO]: o, [m.BN]: u, [m.z9]: g }),
                 isShowingShortcut: g,
-                updateScrollState: I,
-                getScrollOffsetForIndex: h,
+                updateScrollState: h,
+                getScrollOffsetForIndex: I,
             };
         },
         iQ: function () {
@@ -60,12 +60,12 @@ n.d(
                     isSelected: n,
                     isGlyph: l = !1,
                     className: c,
-                    listItemProps: E,
-                    onClick: f,
-                    children: I,
+                    listItemProps: f,
+                    onClick: E,
+                    children: h,
                 } = e,
                 g = s.useRef(null),
-                { isHoveringOrFocusing: h } = (0, u.A)(g);
+                { isHoveringOrFocusing: I } = (0, u.A)(g);
             return (0, i.jsx)(a.m, {
                 text: t,
                 position: "right",
@@ -73,16 +73,16 @@ n.d(
                 children: (0, i.jsx)("div", {
                     children: (0, i.jsxs)(o.D, {
                         innerRef: g,
-                        ...E,
+                        ...f,
                         "aria-label": t,
                         className: r()(m.Vs, { [m._V]: l, [m.z]: l && n }, c),
-                        onClick: f,
+                        onClick: E,
                         children: [
                             (0, i.jsx)("div", {
                                 className: m.G3,
-                                children: (0, i.jsx)(d.A, { selected: n, hovered: h }),
+                                children: (0, i.jsx)(d.A, { selected: n, hovered: I }),
                             }),
-                            I,
+                            h,
                         ],
                     }),
                 }),

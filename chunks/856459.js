@@ -8,26 +8,26 @@ var i = n(477900),
     u = n(834730),
     d = n(821609),
     m = n(866665),
-    E = n(408278),
-    f = n(789645),
-    I = n(240248),
+    f = n(408278),
+    E = n(789645),
+    h = n(240248),
     g = n(49999),
-    h = n(997758),
-    A = n(792996),
-    p = n(857913),
-    N = n(298079);
-let _ = (0, I.xI)(l.A.space.PX_128) - 1;
+    I = n(997758),
+    p = n(792996),
+    A = n(857913),
+    _ = n(298079);
+let y = (0, h.xI)(l.A.space.PX_128) - 1;
 n.d(
     t,
     {},
     {
         A: function (e) {
             let { onViewEmojiPacks: t, onDismiss: n } = e,
-                I = s.useId();
+                h = s.useId();
             return (0, i.jsxs)(r.B, {
                 as: "section",
-                "aria-labelledby": I,
-                className: p.vK,
+                "aria-labelledby": h,
+                className: A.vK,
                 direction: "horizontal",
                 align: "center",
                 gap: 8,
@@ -35,7 +35,7 @@ n.d(
                 fullWidth: !1,
                 children: [
                     (0, i.jsxs)(r.B, {
-                        className: p.C,
+                        className: A.C,
                         direction: "vertical",
                         align: "start",
                         gap: 12,
@@ -48,7 +48,7 @@ n.d(
                                 fullWidth: !1,
                                 children: [
                                     (0, i.jsxs)(r.B, {
-                                        className: p.$,
+                                        className: A.$,
                                         direction: "horizontal",
                                         align: "center",
                                         gap: 4,
@@ -59,10 +59,10 @@ n.d(
                                                 size: "xs",
                                             }),
                                             (0, i.jsx)(o.D, {
-                                                id: I,
+                                                id: h,
                                                 variant: "body-sm/semibold",
                                                 color: "text-default",
-                                                children: A.intl.string(h.default["0+5+Oy"]),
+                                                children: p.intl.string(I.default["0+5+Oy"]),
                                             }),
                                             (0, i.jsx)(c.E, { type: "beta", variant: "primary" }),
                                         ],
@@ -71,14 +71,14 @@ n.d(
                                         variant: "body-sm/medium",
                                         color: "text-default",
                                         lineClamp: 2,
-                                        children: A.intl.string(h.default["6mcVBm"]),
+                                        children: p.intl.string(I.default["6mcVBm"]),
                                     }),
                                 ],
                             }),
                             (0, i.jsx)(d.$, {
                                 size: "sm",
                                 variant: "secondary",
-                                text: A.intl.string(h.default.Nj8Y3C),
+                                text: p.intl.string(I.default.Nj8Y3C),
                                 onClick: function () {
                                     (n(g.i.TAKE_ACTION), t());
                                 },
@@ -86,16 +86,16 @@ n.d(
                         ],
                     }),
                     (0, i.jsx)("div", {
-                        className: p.Sl,
-                        children: (0, i.jsx)("img", { alt: "", className: p.Qw, src: N.A }),
+                        className: A.Sl,
+                        children: (0, i.jsx)("img", { alt: "", className: A.Qw, src: _.A }),
                     }),
                     (0, i.jsx)("div", {
-                        className: p.VN,
+                        className: A.VN,
                         children: (0, i.jsx)(m.m, {
-                            text: A.intl.string(A.t.WAI6xu),
-                            children: (0, i.jsx)(E.K, {
-                                "aria-label": A.intl.string(A.t.WAI6xu),
-                                icon: f.XSmallIcon,
+                            text: p.intl.string(p.t.WAI6xu),
+                            children: (0, i.jsx)(f.K, {
+                                "aria-label": p.intl.string(p.t.WAI6xu),
+                                icon: E.XSmallIcon,
                                 size: "sm",
                                 variant: "icon-only",
                                 onClick: () => n(g.i.USER_DISMISS),
@@ -105,6 +105,6 @@ n.d(
                 ],
             });
         },
-        D: _,
+        D: y,
     },
 );

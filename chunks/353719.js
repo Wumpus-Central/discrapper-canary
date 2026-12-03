@@ -50,22 +50,22 @@ function o(t, e) {
             m = n[4],
             v = n[5],
             y = n[6],
-            _ = n[7];
+            w = n[7];
         s && (i.push(s), (s = ""));
-        var b = null != p && null != d && d !== p,
-            w = "+" === y || "*" === y,
-            x = "?" === y || "*" === y,
+        var x = null != p && null != d && d !== p,
+            b = "+" === y || "*" === y,
+            _ = "?" === y || "*" === y,
             E = n[2] || c,
             T = m || v;
         i.push({
             name: g || o++,
             prefix: p || "",
             delimiter: E,
-            optional: x,
-            repeat: w,
-            partial: b,
-            asterisk: !!_,
-            pattern: T ? T.replace(/([=!:$\/()])/g, "\\$1") : _ ? ".*" : "[^" + l(E) + "]+?",
+            optional: _,
+            repeat: b,
+            partial: x,
+            asterisk: !!w,
+            pattern: T ? T.replace(/([=!:$\/()])/g, "\\$1") : w ? ".*" : "[^" + l(E) + "]+?",
         });
     }
     return (a < t.length && (s += t.substr(a)), s && i.push(s), i);

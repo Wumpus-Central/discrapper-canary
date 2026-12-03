@@ -10,7 +10,7 @@ var i = n(582128),
     d = n(60587);
 n(652215);
 let m = (0, c.xI)(u.A.EMOJI_PICKER_CONSTANTS_EMOJI_LIST_PADDING_LEFT);
-function E(e) {
+function f(e) {
     let {
             columnCounts: t,
             gridNavigatorId: n,
@@ -38,7 +38,7 @@ function E(e) {
             },
             [d, l, c],
         ),
-        E = i.useCallback(
+        f = i.useCallback(
             (e, t, n) => {
                 switch (n.type) {
                     case r.X2.NAVIGATE_UP:
@@ -56,7 +56,7 @@ function E(e) {
             },
             [m],
         ),
-        f = i.useCallback(
+        E = i.useCallback(
             (e, t, n) => {
                 let i = d(e, t);
                 null != i && o(i, n);
@@ -64,22 +64,22 @@ function E(e) {
             [d, o],
         ),
         {
-            dispatch: I,
+            dispatch: h,
             getItemProps: g,
-            getRowProps: h,
-            getContainerProps: A,
+            getRowProps: I,
+            getContainerProps: p,
         } = (0, a.A)({
             navId: n,
             columnCounts: t,
-            onDispatch: E,
-            onSelect: f,
+            onDispatch: f,
+            onSelect: E,
             autoFocusElement: !1,
             useVirtualFocus: !0,
         }),
-        { gridContainerProps: p, handleGridContainerKeyDown: N } = i.useMemo(() => {
-            let e = A();
+        { gridContainerProps: A, handleGridContainerKeyDown: _ } = i.useMemo(() => {
+            let e = p();
             return { gridContainerProps: e, handleGridContainerKeyDown: e.onKeyDown };
-        }, [A]);
+        }, [p]);
     return (
         i.useEffect(() => {
             function e() {
@@ -88,11 +88,11 @@ function E(e) {
             return (window.addEventListener("mousemove", e), () => window.removeEventListener("mousemove", e));
         }, []),
         {
-            gridDispatch: I,
+            gridDispatch: h,
             getItemProps: g,
-            getRowProps: h,
-            gridContainerProps: p,
-            handleGridContainerKeyDown: N,
+            getRowProps: I,
+            gridContainerProps: A,
+            handleGridContainerKeyDown: _,
             isUsingKeyboardNavigation: u,
         }
     );
@@ -115,7 +115,7 @@ n.d(
                     l.current = s;
                 }, [s]));
         },
-        Ff: E,
+        Ff: f,
         Fk: (e) => {
             let {
                     activeCategoryIndex: t,
@@ -136,7 +136,7 @@ n.d(
                         }, 250),
                     [s],
                 ),
-                E = i.useMemo(
+                f = i.useMemo(
                     () =>
                         l().debounce((e) => {
                             ("" !== r && c) ||
@@ -158,9 +158,9 @@ n.d(
                 );
             return i.useCallback(
                 (e) => {
-                    ((s.current = !0), m(), E(e));
+                    ((s.current = !0), m(), f(e));
                 },
-                [s, m, E],
+                [s, m, f],
             );
         },
         JZ: function (e) {
@@ -176,10 +176,10 @@ n.d(
                     gridDispatch: c,
                     getItemProps: u,
                     getRowProps: m,
-                    gridContainerProps: f,
-                    handleGridContainerKeyDown: I,
+                    gridContainerProps: E,
+                    handleGridContainerKeyDown: h,
                     isUsingKeyboardNavigation: g,
-                } = E({
+                } = f({
                     columnCounts: t,
                     gridNavigatorId: r,
                     itemGrid: n,
@@ -203,8 +203,8 @@ n.d(
                 {
                     getItemProps: u,
                     getRowProps: m,
-                    gridContainerProps: f,
-                    handleGridContainerKeyDown: I,
+                    gridContainerProps: E,
+                    handleGridContainerKeyDown: h,
                     isUsingKeyboardNavigation: g,
                 }
             );
@@ -250,7 +250,7 @@ n.d(
                     u = [],
                     d = 0,
                     m = 0,
-                    E = 0;
+                    f = 0;
                 if (0 !== s)
                     for (let i of t)
                         i.items.length > 0 &&
@@ -268,10 +268,10 @@ n.d(
                                                 gridSectionIndex: m,
                                                 rowIndex: d,
                                                 columnIndex: t,
-                                                visibleRowIndex: E,
+                                                visibleRowIndex: f,
                                                 category: n,
                                             }));
-                                    (i || (E++, u.push(a), o.push(a.length)), d++);
+                                    (i || (f++, u.push(a), o.push(a.length)), d++);
                                 }
                                 m++;
                             })(i.items, i.categoryInfo.type, n?.has(`${i.key}`) ?? !1);

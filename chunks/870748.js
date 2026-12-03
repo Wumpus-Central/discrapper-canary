@@ -199,8 +199,8 @@ n.d(
             let D = null,
                 U = null,
                 V = null,
-                W = null,
-                F = null;
+                F = null,
+                W = null;
             return (
                 (e.onChange = () => {
                     if (null != t) {
@@ -210,8 +210,8 @@ n.d(
                             b.VW.richValue(e) !== D ||
                             !b.Ot.equals(e.selection, U) ||
                             n.activeCommand !== V ||
-                            null == F ||
-                            a.some((e, t) => F[t] !== e)
+                            null == W ||
+                            a.some((e, t) => W[t] !== e)
                         ) {
                             let u = C.o.withMergedEntry(e, () =>
                                 (function (e) {
@@ -455,14 +455,14 @@ n.d(
                                     storeCommandState: n,
                                     channel: t,
                                     commandChanged: n.activeCommand?.id !== V?.id,
-                                    previousOptionValues: W,
+                                    previousOptionValues: F,
                                 }),
                             );
                             if (null != u) {
                                 let t = C.o.currentEntry(e);
-                                (null != t && (t.commandId = u.commandId), (W = u.optionValues));
-                            } else W = null;
-                            ((D = b.VW.richValue(e)), (U = e.selection), (V = n.activeCommand), (F = a));
+                                (null != t && (t.commandId = u.commandId), (F = u.optionValues));
+                            } else F = null;
+                            ((D = b.VW.richValue(e)), (U = e.selection), (V = n.activeCommand), (W = a));
                         }
                     }
                     S();

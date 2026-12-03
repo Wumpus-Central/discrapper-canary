@@ -42,9 +42,9 @@ n.d(
                 } = e,
                 L = a?.categorySkuId;
             null == L && null != a && (L = u.A.getCategoryByStoreListingId(a?.categoryStoreListingId)?.skuId);
-            let b = L ?? n?.skuId ?? "",
-                { handleCardVisibilityChange: y } = (0, m.Z)(b, d, "marketing featured block"),
-                _ = (0, f.s4)(n, a, c),
+            let _ = L ?? n?.skuId ?? "",
+                { handleCardVisibilityChange: b } = (0, m.Z)(_, d, "marketing featured block"),
+                y = (0, f.s4)(n, a, c),
                 S = r.useRef(null),
                 I = a?.bodyText,
                 N = n?.isOrbsExclusive,
@@ -53,10 +53,10 @@ n.d(
                 O = (0, o.uM)(),
                 T = r.useCallback(
                     (e, t) => {
-                        (g({ sourceButton: e, categorySkuId: b, isInternalShopDeeplink: !0, isOrbsExclusive: N }),
+                        (g({ sourceButton: e, categorySkuId: _, isInternalShopDeeplink: !0, isOrbsExclusive: N }),
                             i.default.track(x.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
                                 collectibles_shop_session_id: O?.sessionId,
-                                sku_id: b,
+                                sku_id: _,
                                 page_type: d,
                                 page_section: O?.pageSection,
                                 page_category: O?.pageCategory,
@@ -65,7 +65,7 @@ n.d(
                                 cta_name: t,
                             }));
                     },
-                    [g, b, N, d, O?.sessionId, O?.pageSection, O?.pageCategory, O?.tilePosition],
+                    [g, _, N, d, O?.sessionId, O?.pageSection, O?.pageCategory, O?.tilePosition],
                 ),
                 R = r.useCallback(() => {
                     T("shop marketing take me there button", "Take me there button");
@@ -75,17 +75,17 @@ n.d(
                 }, [T]);
             return (0, l.jsx)(s.L, {
                 innerRef: S,
-                onChange: y,
+                onChange: b,
                 threshold: 0,
                 children: (0, l.jsx)(h.Ay, {
                     layout: t,
                     innerRef: S,
-                    backgroundImageUrl: _,
+                    backgroundImageUrl: y,
                     title:
                         null != I
                             ? { text: I, variant: "heading-sm/medium", color: a?.bannerTextColor, className: v.D }
                             : void 0,
-                    badge: (0, l.jsx)(A, { skuId: b, unpublishedAt: a?.unpublishedAt ?? n?.unpublishedAt }),
+                    badge: (0, l.jsx)(A, { skuId: _, unpublishedAt: a?.unpublishedAt ?? n?.unpublishedAt }),
                     ctaText: C.intl.string(C.t.jVcuVY),
                     "aria-label": k,
                     onButtonClick: R,

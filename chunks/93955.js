@@ -19,9 +19,9 @@ var l = n(477900),
     v = n(65238),
     A = n(773669),
     L = n(975571),
-    b = n(304210),
-    y = n(324157),
-    _ = n(258369),
+    _ = n(304210),
+    b = n(324157),
+    y = n(258369),
     S = n(727142);
 let I = function (e) {
     let { text: t, icon: n, indicatorColor: r } = e;
@@ -65,7 +65,7 @@ var R = n(821609),
     D = n(450481),
     P = n(792996),
     M = n(634293);
-function B(e) {
+function w(e) {
     let { product: t, onUseNowClick: n, useNowButtonVariant: r = "overlay-secondary" } = e,
         { handleUseNow: s, isApplying: a } = (0, D.p)({ product: t });
     return (0, l.jsx)("div", {
@@ -83,7 +83,7 @@ function B(e) {
         }),
     });
 }
-let w = function (e) {
+let B = function (e) {
     let {
         promotionRewardStatus: t,
         rewardProduct: n,
@@ -94,7 +94,7 @@ let w = function (e) {
         onUseNowClick: o,
     } = e;
     return t === x.GM.CONSUMED && null != n
-        ? (0, l.jsx)(B, { product: n, onUseNowClick: o, useNowButtonVariant: s })
+        ? (0, l.jsx)(w, { product: n, onUseNowClick: o, useNowButtonVariant: s })
         : t === x.GM.EARNED
           ? (0, l.jsx)("div", {
                 className: M.l,
@@ -118,14 +118,14 @@ let V = { [C.RB.LIGHT]: "theme-light", [C.RB.DARK]: "theme-dark" },
     K = { [C.RB.LIGHT]: "overlay-secondary", [C.RB.DARK]: "overlay-primary" },
     W = C.RB.DARK;
 function Y(e, t, n) {
-    let l = r.useCallback((n) => (0, _.h)(n, e, t), [e, t]);
+    let l = r.useCallback((n) => (0, y.h)(n, e, t), [e, t]);
     return {
         handleInlineHelpTextClick: l,
         handleClaim: r.useCallback(() => {
-            ((0, _.l)(e, t, F.Z.CLAIM_BUTTON_CLICKED), n());
+            ((0, y.l)(e, t, F.Z.CLAIM_BUTTON_CLICKED), n());
         }, [e, t, n]),
         handleUseNowClick: r.useCallback(() => {
-            (0, _.l)(e, t, F.Z.USE_NOW_BUTTON_CLICKED);
+            (0, y.l)(e, t, F.Z.USE_NOW_BUTTON_CLICKED);
         }, [e, t]),
     };
 }
@@ -164,7 +164,7 @@ function z(e) {
                     null != C &&
                         (0, l.jsx)(u.E, { variant: "body-md/semibold", color: "text-strong", children: (0, p.U)(C) }),
                     null != m && (0, l.jsx)(I, { icon: c.ClockIcon, text: m }),
-                    (0, l.jsx)(w, {
+                    (0, l.jsx)(B, {
                         promotionRewardStatus: t.rewardStatus,
                         rewardProduct: h,
                         claimRewardButtonVariant: E,
@@ -188,8 +188,8 @@ function q(e) {
             backgroundUrl: C,
             title: v,
             description: A,
-            progressText: b,
-            timeLeftText: y,
+            progressText: _,
+            timeLeftText: b,
             contentThemeClassName: S,
             rewardProduct: j,
             claimRewardButtonVariant: k,
@@ -198,9 +198,9 @@ function q(e) {
             onClaim: D,
         } = e,
         M = null != O && "" !== O ? L.A.getArticleURL(O) : null,
-        { handleInlineHelpTextClick: B, handleClaim: H, handleUseNowClick: U } = Y(t, n, D),
+        { handleInlineHelpTextClick: w, handleClaim: H, handleUseNowClick: U } = Y(t, n, D),
         G = r.useCallback(() => {
-            null != M && ((0, _.l)(t, n, F.Z.INFO_BUTTON_CLICKED), (0, E.A)(M));
+            null != M && ((0, y.l)(t, n, F.Z.INFO_BUTTON_CLICKED), (0, E.A)(M));
         }, [t, n, M]);
     return (0, l.jsxs)(o.B, {
         direction: "horizontal",
@@ -211,13 +211,13 @@ function q(e) {
         className: a()($.N, S),
         style: { backgroundImage: `url(${C})` },
         children: [
-            (0, l.jsx)(T, { assetPath: s, progress: i, progressText: b, progressColor: f }),
+            (0, l.jsx)(T, { assetPath: s, progress: i, progressText: _, progressColor: f }),
             (0, l.jsxs)(o.B, {
                 direction: "vertical",
                 gap: 10,
                 align: "start",
                 className: $._,
-                onClick: B,
+                onClick: w,
                 children: [
                     (0, l.jsxs)(o.B, {
                         direction: "vertical",
@@ -243,8 +243,8 @@ function q(e) {
                         align: "center",
                         wrap: !0,
                         children: [
-                            null != b && (0, l.jsx)(I, { text: b, indicatorColor: f ?? N.W }),
-                            null != y && (0, l.jsx)(I, { icon: c.ClockIcon, text: y }),
+                            null != _ && (0, l.jsx)(I, { text: _, indicatorColor: f ?? N.W }),
+                            null != b && (0, l.jsx)(I, { icon: c.ClockIcon, text: b }),
                         ],
                     }),
                 ],
@@ -255,7 +255,7 @@ function q(e) {
                 align: "center",
                 fullWidth: !1,
                 children: [
-                    (0, l.jsx)(w, {
+                    (0, l.jsx)(B, {
                         promotionRewardStatus: t.rewardStatus,
                         rewardProduct: j,
                         claimRewardButtonVariant: k,
@@ -285,7 +285,7 @@ function X(e) {
     let { variant: t, surface: n, promotion: s, collectAndClaim: a, rewardProduct: o, isClaiming: u, onClaim: c } = e,
         d = (0, i.bG)([A.default], () => A.default.locale);
     r.useEffect(() => {
-        (0, _.l)(s, n, F.Z.PROMO_VIEWED);
+        (0, y.l)(s, n, F.Z.PROMO_VIEWED);
     }, [s.id, n]);
     let { shared: m } = a,
         { assets: g, style: h } = m.progressIndicator,
@@ -316,11 +316,11 @@ function X(e) {
         return null;
     let L = p.showProgressRing && null != v,
         {
-            title: b,
+            title: _,
             description: S,
             progressText: I,
             timeLeftText: N,
-        } = (0, y.MZ)({
+        } = (0, b.MZ)({
             promotion: s,
             promotionProgress: v,
             progressIndicator: m.progressIndicator,
@@ -335,7 +335,7 @@ function X(e) {
             progress: L ? v : null,
             progressColor: h?.progressColor,
             backgroundUrl: g.backgroundUrl,
-            title: b,
+            title: _,
             description: S,
             progressText: I,
             timeLeftText: N,
@@ -350,7 +350,7 @@ function X(e) {
 }
 let Q = function (e) {
     let { variant: t, surface: n, collectionId: s } = e,
-        a = (0, b.ST)(),
+        a = (0, _.ST)(),
         { analyticsLocations: i } = (0, f.Ay)(),
         o = r.useCallback(
             (e) => {

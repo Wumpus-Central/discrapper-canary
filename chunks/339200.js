@@ -149,7 +149,7 @@ function L(e, t, n, l, r) {
         case "paragraph":
         case "text":
         case "emoticon":
-            return W(e, t, s || "", l, r);
+            return F(e, t, s || "", l, r);
         case "emoji":
         case "customEmoji":
             if ((t.startsWith(u[0], l) || (l = H(e, t, l, t.length)), t.startsWith(u[0], l)))
@@ -246,11 +246,11 @@ function L(e, t, n, l, r) {
                     type: a,
                 });
             return (
-                (l = F({ result: e, sourceText: t, syntaxCharacters: n, pos: l, attributes: o })),
+                (l = W({ result: e, sourceText: t, syntaxCharacters: n, pos: l, attributes: o })),
                 r.push(a),
-                (l = W(e, t, s ?? "", l, r)),
+                (l = F(e, t, s ?? "", l, r)),
                 r.pop(),
-                (l = F({ result: e, sourceText: t, syntaxCharacters: i, pos: l, attributes: c })),
+                (l = W({ result: e, sourceText: t, syntaxCharacters: i, pos: l, attributes: c })),
                 B(t, l)
             );
         }
@@ -291,7 +291,7 @@ function U(e, t) {
 function V(e) {
     return "text" === e.type && "string" == typeof e.content && "" === e.content.trim();
 }
-function W(e, t, n, l, i) {
+function F(e, t, n, l, i) {
     return (
         "string" == typeof n
             ? (l = G({ result: e, sourceText: t, text: n, originalStart: l, attributes: i, data: null }))
@@ -302,7 +302,7 @@ function W(e, t, n, l, i) {
         B(t, l)
     );
 }
-function F(e) {
+function W(e) {
     let { result: t, sourceText: n, syntaxCharacters: l, pos: i, attributes: r } = e;
     if (l.length > 0) {
         let e = n.indexOf(l, i);
@@ -334,7 +334,7 @@ function K(e, t, n) {
 function H(e, t, n, l) {
     for (; n < l;)
         if (A.has(t[n]))
-            ((n = F({ result: e, sourceText: t, syntaxCharacters: t[n], pos: n, attributes: ["syntaxBefore"] })),
+            ((n = W({ result: e, sourceText: t, syntaxCharacters: t[n], pos: n, attributes: ["syntaxBefore"] })),
                 (n = B(t, n)));
         else break;
     return n;

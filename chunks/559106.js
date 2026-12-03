@@ -182,7 +182,7 @@ function v(t, e) {
 function y(t) {
     if (t) return parseInt(t) > 0 ? t : void 0;
 }
-class _ {
+class w {
     constructor() {
         (l(this, "targetElement"),
             l(this, "targetAncestry"),
@@ -312,10 +312,10 @@ class _ {
         return e;
     }
 }
-let b = new _();
-"u" > typeof window && b.setContainer(document.body);
-let w = o.createContext(b);
-var x = function (t, e, n, i) {
+let x = new w();
+"u" > typeof window && x.setContainer(document.body);
+let b = o.createContext(x);
+var _ = function (t, e, n, i) {
     var r = n ? n.call(i, t, e) : void 0;
     if (void 0 !== r) return !!r;
     if (t === e) return !0;
@@ -334,30 +334,30 @@ var x = function (t, e, n, i) {
 };
 let E = !1,
     T,
-    A = {};
-function S() {
+    S = {};
+function A() {
     if (!E) return;
     let t = null == i ? void 0 : i.getStyle();
-    (null == t || x(t, A) ? null != T && cancelAnimationFrame(T) : ((A = t), null == i || i.invalidate()),
-        (T = requestAnimationFrame(S)));
+    (null == t || _(t, S) ? null != T && cancelAnimationFrame(T) : ((S = t), null == i || i.invalidate()),
+        (T = requestAnimationFrame(A)));
 }
-let R = !1,
-    C = {
+let C = !1,
+    R = {
         get ringsEnabled() {
-            return R;
+            return C;
         },
         setRingsEnabled(t) {
-            ((R = t), null == i || i.invalidate());
+            ((C = t), null == i || i.invalidate());
         },
         enableAnimationTracking() {
-            ((E = !0), (T = requestAnimationFrame(S)));
+            ((E = !0), (T = requestAnimationFrame(A)));
         },
         disableAnimationTracking() {
             ((E = !1), null != T && cancelAnimationFrame(T));
         },
     };
 function P() {
-    let t = o.useContext(w),
+    let t = o.useContext(b),
         [, e] = o.useState({});
     return (
         o.useEffect(
@@ -369,12 +369,12 @@ function P() {
             ),
             [t],
         ),
-        C.ringsEnabled && t.visible
+        R.ringsEnabled && t.visible
             ? (0, a.jsx)("div", { className: f("focus-rings-ring", t.className), style: t.getStyle() })
             : null
     );
 }
-let M =
+let k =
     "u" > typeof window && (null == (r = window.document) ? void 0 : r.createElement) != null
         ? o.useLayoutEffect
         : o.useEffect;
@@ -382,7 +382,7 @@ n.d(
     e,
     {},
     {
-        oP: C,
+        oP: R,
         vN: function (t) {
             let {
                 within: e = !1,
@@ -408,11 +408,11 @@ n.d(
                     ));
             let p = o.useRef(!1),
                 [g, m] = o.useState(!1),
-                v = o.useContext(w),
+                v = o.useContext(b),
                 y = o.Children.only(h),
-                { onBlur: _, onFocus: b, ...x } = y.props,
+                { onBlur: w, onFocus: x, ..._ } = y.props,
                 E = o.useMemo(() => ({ className: l, offset: r }), [l, r]);
-            (M(() => {
+            (k(() => {
                 n && v.invalidate();
             }),
                 o.useEffect(() => {
@@ -428,7 +428,7 @@ n.d(
                     let t = null == s ? void 0 : s.current;
                     null == i || null == t || ((p.current = i), i ? v.showElement(t, E) : !1 === i && v.hide());
                 }, [i, E, v, s]),
-                M(() => {
+                k(() => {
                     if (null != i) return;
                     let t = null == a ? void 0 : a.current,
                         n = null == s ? void 0 : s.current;
@@ -455,37 +455,37 @@ n.d(
                 }, [e, E, i, v, a, s]));
             let T = o.useCallback(
                     (t) => {
-                        (v.hide(), (p.current = !1), m(!1), null == _ || _(t));
+                        (v.hide(), (p.current = !1), m(!1), null == w || w(t));
                     },
-                    [_, v],
+                    [w, v],
                 ),
-                A = o.useCallback(
+                S = o.useCallback(
                     (t) => {
                         let n = null == s ? void 0 : s.current;
                         (t.currentTarget === t.target
                             ? ((p.current = !0), v.showElement(null != n ? n : t.currentTarget, E))
                             : (m(!0), e && v.showElement(null != n ? n : t.currentTarget, E)),
-                            null == b || b(t));
+                            null == x || x(t));
                     },
-                    [s, e, b, v, E],
+                    [s, e, x, v, E],
                 );
             return n && null == a && null == i
                 ? o.cloneElement(y, {
-                      ...x,
-                      className: f(x.className, p.current ? c : void 0, g ? u : void 0),
+                      ..._,
+                      className: f(_.className, p.current ? c : void 0, g ? u : void 0),
                       onBlur: T,
-                      onFocus: A,
+                      onFocus: S,
                   })
                 : y;
         },
         xp: function (t) {
             let { containerRef: e, children: n, themeOptions: i } = t,
-                r = o.useRef(new _());
+                r = o.useRef(new w());
             return (
                 o.useEffect(() => {
                     (r.current.setContainer(e.current), r.current.setThemeOptions(i));
                 }, [e.current]),
-                (0, a.jsxs)(w.Provider, { value: r.current, children: [n, (0, a.jsx)(P, {})] })
+                (0, a.jsxs)(b.Provider, { value: r.current, children: [n, (0, a.jsx)(P, {})] })
             );
         },
     },

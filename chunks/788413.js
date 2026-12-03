@@ -52,8 +52,8 @@ n.d(
                 case s.X2.NAVIGATE_START:
                     return { ...e, focusedX: 0, focusedY: 0 };
                 case s.X2.NAVIGATE_END:
-                    let E;
-                    return ((E = e.columnCounts.length - 1), { ...e, focusedX: e.columnCounts[E] - 1, focusedY: E });
+                    let f;
+                    return ((f = e.columnCounts.length - 1), { ...e, focusedX: e.columnCounts[f] - 1, focusedY: f });
                 case "UPDATE_COLUMN_COUNTS":
                     return (function (e, t) {
                         let { columnCounts: n } = t,

@@ -1,4 +1,4 @@
-n.d(t, { o: () => h, A: () => A });
+n.d(t, { o: () => I, A: () => p });
 var i,
     s = n(477900),
     l = n(646514),
@@ -10,11 +10,11 @@ var i,
     d = n(866665),
     m = n(695366);
 n(582128);
-var E = n(953727);
-function f(e) {
+var f = n(953727);
+function E(e) {
     let { width: t = 18, height: n = 22, color: i = "currentColor", ...l } = e;
     return (0, s.jsx)("svg", {
-        ...(0, E.A)(l),
+        ...(0, f.A)(l),
         width: t,
         height: n,
         viewBox: "0 0 18 22",
@@ -27,9 +27,9 @@ function f(e) {
         }),
     });
 }
-var I = n(792996),
+var h = n(792996),
     g = n(21693),
-    h =
+    I =
         (((i = {})[(i.TOO_BIG = 0)] = "TOO_BIG"),
         (i[(i.RATE_LIMIT = 1)] = "RATE_LIMIT"),
         (i[(i.TOO_MANY_EMOJI = 2)] = "TOO_MANY_EMOJI"),
@@ -37,68 +37,68 @@ var I = n(792996),
         (i[(i.WRONG_TYPE = 4)] = "WRONG_TYPE"),
         (i[(i.RESIZE_ANIMATED = 5)] = "RESIZE_ANIMATED"),
         i);
-let A = function (e) {
+let p = function (e) {
     let { error: t } = e,
         { type: n, filename: i } = t,
         {
-            icon: E,
-            description: h,
-            color: A,
-            tooltip: p,
+            icon: f,
+            description: I,
+            color: p,
+            tooltip: A,
         } = {
             0: {
                 icon: r.FileWarningIcon,
-                description: I.intl.string(I.t.YbdEFK),
+                description: h.intl.string(h.t.YbdEFK),
                 color: l.A.unsafe_rawColors.RED_400.css,
-                tooltip: I.intl.string(I.t.PanA4J),
+                tooltip: h.intl.string(h.t.PanA4J),
             },
             4: {
                 icon: a.FileDenyIcon,
-                description: I.intl.string(I.t["01Papm"]),
+                description: h.intl.string(h.t["01Papm"]),
                 color: l.A.unsafe_rawColors.RED_400.css,
-                tooltip: I.intl.string(I.t.PanA4J),
+                tooltip: h.intl.string(h.t.PanA4J),
             },
             5: {
-                icon: f,
-                description: I.intl.string(I.t["6WN/qk"]),
+                icon: E,
+                description: h.intl.string(h.t["6WN/qk"]),
                 color: l.A.unsafe_rawColors.RED_400.css,
-                tooltip: I.intl.string(I.t.PanA4J),
+                tooltip: h.intl.string(h.t.PanA4J),
             },
             1: {
                 icon: o.SpeedometerIcon,
-                description: I.intl.string(I.t["4rjikl"]),
+                description: h.intl.string(h.t["4rjikl"]),
                 color: l.A.unsafe_rawColors.ORANGE_345.css,
-                tooltip: I.intl.string(I.t.dq9aTi),
+                tooltip: h.intl.string(h.t.dq9aTi),
             },
             2: {
                 icon: c.CircleInformationIcon,
-                description: I.intl.string(I.t["5VmbbF"]),
+                description: h.intl.string(h.t["5VmbbF"]),
                 color: l.A.unsafe_rawColors.RED_400.css,
-                tooltip: I.intl.string(I.t.PanA4J),
+                tooltip: h.intl.string(h.t.PanA4J),
             },
             3: {
                 icon: c.CircleInformationIcon,
-                description: I.intl.string(I.t.rjFOZ2),
+                description: h.intl.string(h.t.rjFOZ2),
                 color: l.A.unsafe_rawColors.RED_400.css,
-                tooltip: I.intl.string(I.t.PanA4J),
+                tooltip: h.intl.string(h.t.PanA4J),
             },
         }[n];
     return (0, s.jsxs)("div", {
         className: g._Z,
         children: [
-            (0, s.jsx)(E, { className: g.Yg, color: l.A.unsafe_rawColors.PRIMARY_300.css }),
+            (0, s.jsx)(f, { className: g.Yg, color: l.A.unsafe_rawColors.PRIMARY_300.css }),
             (0, s.jsxs)("div", {
                 className: g.XE,
                 children: [
                     (0, s.jsx)(u.E, { variant: "body-md/normal", className: g.Md, children: i }),
-                    (0, s.jsx)(u.E, { variant: "body-sm/normal", color: "text-subtle", children: h }),
+                    (0, s.jsx)(u.E, { variant: "body-sm/normal", color: "text-subtle", children: I }),
                 ],
             }),
             (0, s.jsx)(d.m, {
                 asContainer: !0,
                 position: "right",
-                text: p,
-                children: (0, s.jsx)(m.CircleErrorIcon, { size: "custom", width: 20, height: 20, color: A }),
+                text: A,
+                children: (0, s.jsx)(m.CircleErrorIcon, { size: "custom", width: 20, height: 20, color: p }),
             }),
         ],
     });

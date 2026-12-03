@@ -259,8 +259,8 @@ class V extends i.PureComponent {
         return this.props.value;
     }
 }
-var W = n(149468),
-    F = n(146849),
+var F = n(149468),
+    W = n(146849),
     G = n(152959),
     B = n(505668),
     K = n(235599),
@@ -498,9 +498,9 @@ function eP(e) {
             "aria-invalid": eD,
             "aria-describedby": eU,
             "aria-labelledby": eV,
-            "aria-autocomplete": eW,
+            "aria-autocomplete": eF,
         } = d,
-        eF = i.useRef(null),
+        eW = i.useRef(null),
         eG = i.useRef(null),
         eB = i.useRef(!0),
         eK = i.useRef(!0),
@@ -586,7 +586,7 @@ function eP(e) {
                     let e = n[0];
                     (eo.b.selectCommandOption(eZ, e.name),
                         (i = !0),
-                        (0, W.zV)(L.HAw.APPLICATION_COMMAND_VALIDATION_FAILED, {
+                        (0, F.zV)(L.HAw.APPLICATION_COMMAND_VALIDATION_FAILED, {
                             application_id: l?.applicationId,
                             command_id: l?.rootCommand?.id,
                             argument_type: m.n4[e?.type ?? 3],
@@ -771,15 +771,15 @@ function eP(e) {
             let e = n.current;
             if (null == e) return;
             let l = e.offsetHeight;
-            t.current !== l && (null != eF.current && (eF.current.style.height = `${l}px`), (t.current = l), j?.(l));
-        }, [eF, j])),
+            t.current !== l && (null != eW.current && (eW.current.style.height = `${l}px`), (t.current = l), j?.(l));
+        }, [eW, j])),
         (0, eI.g)(n, a, [a, eZ, j], ev),
         i.useLayoutEffect(() => {
             let e = K.rL.findDocumentOrShadowRoot(eZ).defaultView;
             if (e?.ResizeObserver == null) return;
             let n = eN(eZ);
             null != n && ((t.current = n.offsetHeight), j?.(t.current));
-        }, [eF, eZ, j]));
+        }, [eW, eZ, j]));
     let { handleKeyDown: eJ, handleKeyUp: e0 } = (function (e) {
             let {
                 editor: t,
@@ -915,12 +915,12 @@ function eP(e) {
             }
             return (S.A.addChangeListener(e), () => S.A.removeChangeListener(e));
         }, [g, eZ, eY]));
-    let e8 = (0, F.I2)({ location: "SlateChannelTextArea" }).enabled,
-        e6 = (0, G.n9)(e8),
-        e4 = i.useCallback(
+    let e6 = (0, W.I2)({ location: "SlateChannelTextArea" }).enabled,
+        e8 = (0, G.n9)(e6),
+        e7 = i.useCallback(
             (e) => [
-                ...(e8
-                    ? e6
+                ...(e6
+                    ? e8
                         ? ((function (e, t) {
                               let n = (0, eh.p0)(e);
                               if (null == n) return null;
@@ -950,9 +950,9 @@ function eP(e) {
                     );
                 })(eZ, e),
             ],
-            [eZ, g, e8, e6],
+            [eZ, g, e6, e8],
         ),
-        e7 = i.useCallback(
+        e4 = i.useCallback(
             (e) => {
                 if ("timestamp" === e.element.type)
                     return (0, l.jsx)(et, { ...e, element: e.element, editor: eZ }, g.id);
@@ -1019,7 +1019,7 @@ function eP(e) {
         children: [
             (0, l.jsx)(E.EG, { event: L.jej.GLOBAL_CLIPBOARD_PASTE, handler: e2 }),
             (0, l.jsx)("div", {
-                ref: eF,
+                ref: eW,
                 className: s()(x, eO.pC),
                 children: (0, l.jsx)(ee.Provider, {
                     value: ez,
@@ -1041,8 +1041,8 @@ function eP(e) {
                         onPaste: e1,
                         onKeyDown: eJ,
                         onKeyUp: e0,
-                        decorate: e4,
-                        renderExtraElement: e7,
+                        decorate: e7,
+                        renderExtraElement: e4,
                         renderExtraLeaf: e9,
                         "aria-owns": eT,
                         "aria-haspopup": eP,
@@ -1052,7 +1052,7 @@ function eP(e) {
                         "aria-labelledby": eV,
                         "aria-describedby": eU,
                         "aria-invalid": eD,
-                        "aria-autocomplete": eW,
+                        "aria-autocomplete": eF,
                         "aria-required": v,
                     }),
                 }),

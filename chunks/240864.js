@@ -21,12 +21,12 @@
                     u = !1,
                     d = !1,
                     m = "function" == typeof l ? l : () => l,
-                    E = "function" == typeof r ? r : () => r;
+                    f = "function" == typeof r ? r : () => r;
                 return (
                     i.forEach((e, t) => {
                         let n = a[t],
                             i = n.offset.top + m(t);
-                        Math.min(n.offset.bottom - E(t), c) - Math.max(i, s) >= 20 &&
+                        Math.min(n.offset.bottom - f(t), c) - Math.max(i, s) >= 20 &&
                             (e.isNitroLocked ? (u = !0) : (d = !0));
                     }),
                     { isNitroLockedSectionVisible: u, areOnlyNitroLockedSectionsVisible: u && !d }

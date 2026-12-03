@@ -1,9 +1,9 @@
 n.d(t, { A: () => eo });
 var l = n(477900),
     s = n(582128),
-    a = n(503698),
-    i = n.n(a),
-    r = n(156150),
+    r = n(503698),
+    a = n.n(r),
+    i = n(156150),
     o = n(323889),
     u = n(939249),
     c = n(43990),
@@ -17,9 +17,9 @@ var l = n(477900),
     v = n(557637),
     N = n(398025),
     A = n(321538),
-    g = n(139210),
-    y = n(568329),
-    j = n(165862),
+    y = n(139210),
+    j = n(568329),
+    g = n(165862),
     R = n(477782),
     E = n(743368),
     T = n(265872),
@@ -34,10 +34,10 @@ var l = n(477900),
 function U(e) {
     let { onSelect: t, onClose: n } = e,
         s = (0, Q.o5)(),
-        a = (0, Q.Q8)(s),
-        i = (0, h.wW)(),
-        r = (0, P.Yh)(a);
-    return (0, l.jsxs)(j.W, {
+        r = (0, Q.Q8)(s),
+        a = (0, h.wW)(),
+        i = (0, P.Yh)(r);
+    return (0, l.jsxs)(g.W, {
         "data-menu-migrated": !0,
         variant: "fixed",
         onSelect: function () {
@@ -59,7 +59,7 @@ function U(e) {
                                 {
                                     content: m.uF.QUEST_BAR_V2,
                                     ctaContent: f.Cy.CONTEXT_MENU_OPEN_GAME_LINK,
-                                    impressionId: i(),
+                                    impressionId: a(),
                                     sourceQuestContent: m.uF.QUEST_BAR_V2,
                                 },
                             );
@@ -78,10 +78,10 @@ function U(e) {
                             id: "display-disclosure",
                             label: M.intl.string(M.t.GcsZKJ),
                             action: function () {
-                                (0, A.Zc)(a, {
+                                (0, A.Zc)(r, {
                                     content: m.uF.QUEST_BAR_V2,
                                     ctaContent: f.Cy.CONTEXT_MENU_OPEN_DISCLOSURE,
-                                    impressionId: i(),
+                                    impressionId: a(),
                                     sourceQuestContent: m.uF.QUEST_BAR_V2,
                                 });
                             },
@@ -92,13 +92,13 @@ function U(e) {
                             action: function () {
                                 ((0, b.r)({
                                     type: I.F.CLICK_INTERNAL,
-                                    ...r,
+                                    ...i,
                                     questContentCTA: f.Cy.CONTEXT_MENU_HIDE_CONTENT,
                                     surfaceId: m.uF.QUEST_BAR_V2,
                                     sourceQuestContent: m.uF.QUEST_BAR_V2,
-                                    impressionId: i(),
+                                    impressionId: a(),
                                 }),
-                                    (0, B.Xo)(r, m.uF.QUEST_BAR_V2));
+                                    (0, B.Xo)(i, m.uF.QUEST_BAR_V2));
                             },
                         }),
                     ],
@@ -109,9 +109,9 @@ function U(e) {
     });
 }
 function w(e) {
-    let { children: t, onOpen: n, onClose: a, onSelect: i } = e,
-        r = (0, Q.o5)(),
-        o = (0, Q.Q8)(r),
+    let { children: t, onOpen: n, onClose: r, onSelect: a } = e,
+        i = (0, Q.o5)(),
+        o = (0, Q.Q8)(i),
         u = (0, h.wW)(),
         c = s.useRef(null),
         d = s.useCallback(() => {
@@ -128,10 +128,10 @@ function w(e) {
     return (0, l.jsx)(T.Y, {
         targetElementRef: c,
         onRequestOpen: d,
-        onRequestClose: a,
+        onRequestClose: r,
         renderPopout: (e) => {
             let { closePopout: t } = e;
-            return (0, l.jsx)(U, { onSelect: i, onClose: t });
+            return (0, l.jsx)(U, { onSelect: a, onClose: t });
         },
         animation: T.Y.Animation.NONE,
         children: (e) => (0, l.jsx)("div", { ref: c, children: t(e) }),
@@ -145,9 +145,9 @@ function L() {
     let e = (0, Q.o5)(),
         t = (0, Q.Q8)(e),
         n = (0, h.wW)(),
-        { expansionSpring: a } = s.useContext(y.PW),
+        { expansionSpring: r } = s.useContext(j.PW),
         {
-            onCtxMenuOpen: j,
+            onCtxMenuOpen: g,
             onCtxMenuClose: R,
             onCtxMenuSelect: E,
             isExpanded: T,
@@ -173,25 +173,25 @@ function L() {
                 },
             );
         }, [e.cta, e.id, n]);
-    return (0, l.jsxs)(g.A, {
+    return (0, l.jsxs)(y.A, {
         className: k.bU,
         children: [
-            (0, l.jsx)(g.h, { className: k.Tu }),
-            (0, l.jsxs)(r.animated.div, {
+            (0, l.jsx)(y.h, { className: k.Tu }),
+            (0, l.jsxs)(i.animated.div, {
                 className: k.W2,
                 style: {
-                    marginInlineStart: a.to({ range: [0, 1], output: [4, 0] }).to((e) => `${e}px`),
-                    transform: a.to({ range: [0, 1], output: [b / 2 - 24 - 6, 0] }).to((e) => `translateY(${e}px)`),
+                    marginInlineStart: r.to({ range: [0, 1], output: [4, 0] }).to((e) => `${e}px`),
+                    transform: r.to({ range: [0, 1], output: [b / 2 - 24 - 6, 0] }).to((e) => `translateY(${e}px)`),
                 },
                 children: [
                     null != I &&
                         (0, l.jsx)(u.D, {
                             onClick: B,
-                            className: i()(k.iY, k.vk, { [k.wm]: T && _ }),
-                            children: (0, l.jsx)(r.animated.div, {
+                            className: a()(k.iY, k.vk, { [k.wm]: T && _ }),
+                            children: (0, l.jsx)(i.animated.div, {
                                 className: k.U$,
                                 style: {
-                                    transform: a.to({ range: [0, 1], output: [1, 0.75] }).to((e) => `scale(${e})`),
+                                    transform: r.to({ range: [0, 1], output: [1, 0.75] }).to((e) => `scale(${e})`),
                                 },
                                 children: (0, l.jsx)(v._M, {
                                     id: "QuestBarBounty_productIcon",
@@ -214,10 +214,10 @@ function L() {
                                 theme: F.NJ8.DARK,
                                 disableAdaptiveTheme: !0,
                                 children: (t) =>
-                                    (0, l.jsx)(r.animated.div, {
+                                    (0, l.jsx)(i.animated.div, {
                                         "aria-hidden": !0,
-                                        className: i()(t, k.it),
-                                        style: { opacity: (0, N.a)(a.to({ range: [0, 1], output: [1, 0] })) },
+                                        className: a()(t, k.it),
+                                        style: { opacity: (0, N.a)(r.to({ range: [0, 1], output: [1, 0] })) },
                                         children: (0, l.jsx)(d.E, {
                                             variant: "body-sm/medium",
                                             color: "text-strong",
@@ -227,10 +227,10 @@ function L() {
                                         }),
                                     }),
                             }),
-                            (0, l.jsx)(g.h, {
+                            (0, l.jsx)(y.h, {
                                 className: k.OO,
                                 children: (0, l.jsx)(u.D, {
-                                    className: i()(k.y8, k.RK),
+                                    className: a()(k.y8, k.RK),
                                     onClick: P,
                                     children: (0, l.jsx)(d.E, {
                                         color: "text-overlay-light",
@@ -244,21 +244,21 @@ function L() {
                     }),
                 ],
             }),
-            (0, l.jsx)(g.h, {
+            (0, l.jsx)(y.h, {
                 className: k.jd,
                 children: (0, l.jsx)(w, {
-                    onOpen: j,
+                    onOpen: g,
                     onClose: R,
                     onSelect: E,
                     children: (e) =>
                         (0, l.jsx)(u.D, {
                             ...e,
-                            className: i()(k.oz, k.rb),
+                            className: a()(k.oz, k.rb),
                             "aria-label": M.intl.string(M.t.DEoVWZ),
                             children: (0, l.jsx)(p.MoreHorizontalIcon, {
                                 size: "md",
                                 color: "currentColor",
-                                className: i()(k.Bx, k.ON),
+                                className: a()(k.Bx, k.ON),
                             }),
                         }),
                 }),
@@ -281,7 +281,7 @@ function Z(e) {
     let { isAnimated: t, className: n } = e,
         s = (0, V.bG)([q.Ay], () => q.Ay.useReducedMotion);
     return (0, l.jsx)("img", {
-        className: i()(z.Q, n),
+        className: a()(z.Q, n),
         src:
             t && !s
                 ? "https://cdn.discordapp.com/assets/content/64e328defbecc228c5ed250346b964b80c3fcdc293982496962fc482f917864c.webp"
@@ -297,13 +297,13 @@ var J = n(783569),
     el = n(970908);
 let es =
         "https://cdn.discordapp.com/assets/content/305f47e78a81697b98faffc80e5b7c0dfdc1829144937eec1665324417d146f2.png",
-    ea = { url: el.A, mimetype: "video/webm", isAnimated: !0 };
-function ei() {
+    er = { url: el.A, mimetype: "video/webm", isAnimated: !0 };
+function ea() {
     let e = (0, Q.o5)(),
-        { imagePreview: t, productName: a, videoDurationSeconds: u } = e,
+        { imagePreview: t, productName: r, videoDurationSeconds: u } = e,
         p = (0, X.IW)(e, D.x.LANDSCAPE),
-        { isExpanded: C, isExpansionAnimationComplete: A, collapsedHeight: g } = (0, O.H)(),
-        { expansionSpring: j } = s.useContext(y.PW),
+        { isExpanded: C, isExpansionAnimationComplete: A, collapsedHeight: y } = (0, O.H)(),
+        { expansionSpring: g } = s.useContext(j.PW),
         R = (0, h.wW)(),
         E = (0, V.bG)([q.Ay], () => q.Ay.useReducedMotion),
         [T, _] = s.useState(!1),
@@ -325,7 +325,7 @@ function ei() {
             }),
                 (function (e) {
                     let { bounty: t, sourceQuestContent: s } = e,
-                        a = performance.now();
+                        r = performance.now();
                     (0, G.mM)(
                         async () => {
                             let { default: e } = await Promise.all([
@@ -339,7 +339,7 @@ function ei() {
                                 n.e(182045),
                                 n.e(361233),
                             ]).then(n.bind(n, 166376));
-                            return (n) => (0, l.jsx)(e, { ...n, bounty: t, sourceQuestContent: s, openedAtMs: a });
+                            return (n) => (0, l.jsx)(e, { ...n, bounty: t, sourceQuestContent: s, openedAtMs: r });
                         },
                         { modalKey: "BOUNTY_VIDEO_MODAL" },
                     );
@@ -360,9 +360,9 @@ function ei() {
             (0, l.jsxs)("div", {
                 className: en.xX,
                 children: [
-                    (0, l.jsxs)(r.animated.div, {
+                    (0, l.jsxs)(i.animated.div, {
                         className: en.Tj,
-                        style: { opacity: (0, N.a)(j.to({ range: [0, 1], output: [0, 1] })) },
+                        style: { opacity: (0, N.a)(g.to({ range: [0, 1], output: [0, 1] })) },
                         children: [
                             null != t &&
                                 (0, l.jsx)(v._M, {
@@ -378,19 +378,19 @@ function ei() {
                                             isHovered: T,
                                             asset: P,
                                             poster: t,
-                                            className: i()(en.$_, null != t && en.Ki, { [en.mv]: B || null == t }),
+                                            className: a()(en.$_, null != t && en.Ki, { [en.mv]: B || null == t }),
                                         }),
                                 }),
                         ],
                     }),
-                    (0, l.jsx)(r.animated.div, {
+                    (0, l.jsx)(i.animated.div, {
                         className: en.PY,
-                        style: { top: g, opacity: (0, N.a)(j.to({ range: [0, 1], output: [1, 0] })) },
+                        style: { top: y, opacity: (0, N.a)(g.to({ range: [0, 1], output: [1, 0] })) },
                         children: (0, l.jsx)(Z, { isAnimated: !w }),
                     }),
-                    (0, l.jsx)(r.animated.div, {
+                    (0, l.jsx)(i.animated.div, {
                         className: en.ch,
-                        style: { opacity: (0, N.a)(j.to({ range: [0, 1], output: [1, 0] })) },
+                        style: { opacity: (0, N.a)(g.to({ range: [0, 1], output: [1, 0] })) },
                         children: (0, l.jsx)("img", { src: L, alt: "", className: en.QF }),
                     }),
                 ],
@@ -403,22 +403,22 @@ function ei() {
                     disableAdaptiveTheme: !0,
                     children: (e) =>
                         (0, l.jsxs)("div", {
-                            className: i()(e, en.Qs),
+                            className: a()(e, en.Qs),
                             children: [
                                 (0, l.jsx)("div", {
-                                    className: i()(et.al, et.Yi, en.Qq),
+                                    className: a()(et.al, et.Yi, en.Qq),
                                     children: (0, l.jsx)($.N, {
                                         showVideo: w,
                                         imageAsset: {
-                                            asset: ea,
+                                            asset: er,
                                             assetId: "QuestBarBounty_rewardTileStatic",
                                             alt: M.intl.string(M.t.UMclVN),
                                             className: et.XM,
                                         },
                                         videoAsset: {
-                                            asset: ea,
+                                            asset: er,
                                             assetId: "QuestBarBounty_rewardTileAnimated",
-                                            className: i()(et.eB, et.WY),
+                                            className: a()(et.eB, et.WY),
                                         },
                                         imageSize: { width: 64, height: 64 },
                                     }),
@@ -431,7 +431,7 @@ function ei() {
                                             variant: "heading-sm/medium",
                                             lineClamp: 2,
                                             className: en.YW,
-                                            children: a,
+                                            children: r,
                                         }),
                                         (0, l.jsx)(d.E, {
                                             variant: "body-xs/normal",
@@ -442,7 +442,7 @@ function ei() {
                                     ],
                                 }),
                                 (0, l.jsx)("div", {
-                                    className: i()({ [en._o]: !k }),
+                                    className: a()({ [en._o]: !k }),
                                     children: (0, l.jsx)(Y.$, {
                                         variant: "primary",
                                         size: "md",
@@ -458,7 +458,7 @@ function ei() {
         ],
     });
 }
-var er = n(742860);
+var ei = n(742860);
 function eo() {
-    return (0, l.jsx)(er.A, { layoutVariant: "inset", header: (0, l.jsx)(L, {}), children: (0, l.jsx)(ei, {}) });
+    return (0, l.jsx)(ei.A, { layoutVariant: "inset", header: (0, l.jsx)(L, {}), children: (0, l.jsx)(ea, {}) });
 }

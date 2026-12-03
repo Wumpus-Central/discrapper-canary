@@ -183,8 +183,8 @@ function U(e) {
     });
 }
 var V = n(524007),
-    W = n(47167),
-    F = n(713654),
+    F = n(47167),
+    W = n(713654),
     G = n(688810),
     B = n(573435),
     K = n(694080),
@@ -445,11 +445,11 @@ class eA extends ep {
 class eI extends ep {
     renderContent() {
         let { channel: e, category: t } = this.props,
-            n = e.type === Q.rbe.GUILD_CATEGORY ? g.FolderIcon : (0, F.gU)(e);
+            n = e.type === Q.rbe.GUILD_CATEGORY ? g.FolderIcon : (0, W.gU)(e);
         return (0, l.jsxs)(b, {
             children: [
                 null != n && (0, l.jsx)(N, { children: (0, l.jsx)(n, { className: I.Kk }) }),
-                (0, l.jsx)(v, { children: (0, l.jsx)(k, { children: (0, W.m1)(e, ec.default, eu.A) }) }),
+                (0, l.jsx)(v, { children: (0, l.jsx)(k, { children: (0, F.m1)(e, ec.default, eu.A) }) }),
                 null != t ? (0, l.jsx)(j, { children: t.name }) : null,
             ],
         });

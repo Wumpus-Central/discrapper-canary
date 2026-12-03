@@ -465,8 +465,8 @@ function e2(e) {
 var e3 = n(976860),
     e6 = n(95701),
     e5 = n(46653),
-    e4 = n(734057),
-    e7 = n(184989),
+    e7 = n(734057),
+    e4 = n(184989),
     e8 = n(71393),
     e9 = n(576705),
     te = n(290863),
@@ -753,9 +753,9 @@ let t3 = a.memo(function (e) {
         a.useEffect(() => {
             O && (Z(!1), null != q.current && (clearTimeout(q.current), (q.current = null)));
         }, [O]));
-    let ee = null == b || null == p ? null : (0, r.jsx)(t7, { applicationId: b.id }),
+    let ee = null == b || null == p ? null : (0, r.jsx)(t4, { applicationId: b.id }),
         et = w
-            ? (0, r.jsx)(t4, { gameName: z, runningGameId: _?.id, isGameServerHostingInShopEnabled: P, onClick: X })
+            ? (0, r.jsx)(t7, { gameName: z, runningGameId: _?.id, isGameServerHostingInShopEnabled: P, onClick: X })
             : null,
         en =
             !K || $
@@ -930,7 +930,7 @@ function t5(e) {
         ],
     });
 }
-function t4(e) {
+function t7(e) {
     let { gameName: t, runningGameId: n, isGameServerHostingInShopEnabled: i, onClick: a } = e,
         s = (function (e) {
             let { location: t } = e;
@@ -957,7 +957,7 @@ function t4(e) {
         },
     });
 }
-function t7(e) {
+function t4(e) {
     let { applicationId: t } = e,
         n = a.useRef(null);
     a.useEffect(() => {
@@ -1788,9 +1788,9 @@ let n6 = (0, C.A)(function (e) {
             let i = e - n.endedAt;
             return { previouslyRunningGame: n, isWithinThreshold: i < eF };
         })(),
-        p = (0, E.bG)([tn.Ay, e4.A], () => e4.A.getChannel(tn.Ay.getVoiceChannelId())),
+        p = (0, E.bG)([tn.Ay, e7.A], () => e7.A.getChannel(tn.Ay.getVoiceChannelId())),
         m = (0, E.bG)([y.Ay], () => y.Ay.getConnectedActivityChannelId()),
-        g = (0, E.bG)([e4.A], () => e4.A.getChannel(m)),
+        g = (0, E.bG)([e7.A], () => e7.A.getChannel(m)),
         T = (0, E.bG)([e8.A], () => e8.A.getGuild(g?.guild_id)),
         [S, N] = (0, E.yK)([eJ.A], () => [eJ.A.getCurrentUserActiveStream(), eJ.A.getStreamerActiveStreamMetadata()]),
         C = (0, E.bG)([y.Ay], () => y.Ay.getCurrentEmbeddedActivity()),
@@ -1853,7 +1853,7 @@ let n6 = (0, C.A)(function (e) {
             let e = c?.id ?? h?.id;
             return null != e ? nH[e] : void 0;
         }, [c?.id, h?.id]),
-        es = (0, E.bG)([e7.A], () => null != ea && e7.A.isMember(ea), [ea]),
+        es = (0, E.bG)([e4.A], () => null != ea && e4.A.isMember(ea), [ea]),
         eo = f && null != ea && !es && (null != c || I) ? ea : void 0,
         ec = !(0, E.bG)([b.Ay], () => b.Ay.supports(nW.O5.VIDEO)) && ((0, ts.uF)() || G),
         eu = null != c && (k || q || ec) && (!V || N?.pid != null),

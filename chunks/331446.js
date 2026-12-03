@@ -1,11 +1,11 @@
 var a = n(477900),
-    i = n(582128),
-    r = n(265872),
+    r = n(582128),
+    i = n(265872),
     l = n(866665),
     s = n(939249),
     o = n(834730),
-    d = n(7834);
-let u = i.lazy(() =>
+    u = n(7834);
+let d = r.lazy(() =>
     Promise.all([n.e(131223), n.e(446054)])
         .then(n.bind(n, 680901))
         .then((e) => ({ default: e.ClipParticipantsList })),
@@ -16,14 +16,14 @@ n.d(
     {
         w: function (e) {
             let { participants: t, maxVisibleParticipants: n, overflowLabel: c, guildId: f, layerContext: b } = e,
-                g = i.useRef(null),
-                p = t.length - n,
-                h = (0, i.useCallback)(
-                    () => (0, a.jsx)(i.Suspense, { fallback: null, children: (0, a.jsx)(u, { users: t, guildId: f }) }),
+                g = r.useRef(null),
+                h = t.length - n,
+                p = (0, r.useCallback)(
+                    () => (0, a.jsx)(r.Suspense, { fallback: null, children: (0, a.jsx)(d, { users: t, guildId: f }) }),
                     [t, f],
                 );
-            return (0, a.jsx)(r.Y, {
-                renderPopout: h,
+            return (0, a.jsx)(i.Y, {
+                renderPopout: p,
                 layerContext: b,
                 targetElementRef: g,
                 position: "right",
@@ -34,16 +34,16 @@ n.d(
                         children: (0, a.jsx)(s.D, {
                             ...e,
                             innerRef: g,
-                            className: d.x,
+                            className: u.x,
                             "aria-label": c,
                             onClick: (t) => {
                                 (t.stopPropagation(), e.onClick?.(t));
                             },
                             children: (0, a.jsxs)(o.E, {
-                                className: d.s,
+                                className: u.s,
                                 variant: "body-xs/medium",
                                 color: "interactive-text-default",
-                                children: ["+", p],
+                                children: ["+", h],
                             }),
                         }),
                     }),

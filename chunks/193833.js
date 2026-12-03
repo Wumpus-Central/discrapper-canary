@@ -1,4 +1,4 @@
-e.exports = {
+r.exports = {
     c6: "assetWrapper_1399Om",
     v2: "assetWrapperMasked_1399Om",
     ex: "lottieCanvas_1399Om stickerAsset_1399Om",

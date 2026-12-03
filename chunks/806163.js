@@ -186,22 +186,22 @@ var y = (function (t) {
             e
         );
     })(r.Component),
-    _ = {},
-    b = 0;
-function w(t, e) {
+    w = {},
+    x = 0;
+function b(t, e) {
     return (
         void 0 === t && (t = "/"),
         void 0 === e && (e = {}),
         "/" === t
             ? t
             : (function (t) {
-                  if (_[t]) return _[t];
+                  if (w[t]) return w[t];
                   var e = h().compile(t);
-                  return (b < 1e4 && ((_[t] = e), b++), e);
+                  return (x < 1e4 && ((w[t] = e), x++), e);
               })(t)(e, { pretty: !0 })
     );
 }
-var x = {},
+var _ = {},
     E = 0;
 function T(t, e) {
     (void 0 === e && (e = {}), ("string" == typeof e || Array.isArray(e)) && (e = { path: e }));
@@ -218,7 +218,7 @@ function T(t, e) {
         if (e) return e;
         var i = (function (t, e) {
                 var n = "" + e.end + e.strict + e.sensitive,
-                    i = x[n] || (x[n] = {});
+                    i = _[n] || (_[n] = {});
                 if (i[t]) return i[t];
                 var r = [],
                     o = { regexp: h()(t, r, e), keys: r };
@@ -243,7 +243,7 @@ function T(t, e) {
               };
     }, null);
 }
-var A = (function (t) {
+var S = (function (t) {
     function e() {
         return t.apply(this, arguments) || this;
     }
@@ -287,7 +287,7 @@ var A = (function (t) {
     );
 })(r.Component);
 r.Component;
-var S = (function (t) {
+var A = (function (t) {
         function e() {
             return t.apply(this, arguments) || this;
         }
@@ -315,9 +315,9 @@ var S = (function (t) {
             e
         );
     })(r.Component),
-    R = r.useContext;
-function C() {
-    return R(m).location;
+    C = r.useContext;
+function R() {
+    return C(m).location;
 }
 n.d(
     e,
@@ -326,20 +326,20 @@ n.d(
         B6: T,
         Ix: v,
         W5: function (t) {
-            var e = C(),
-                n = R(m).match;
+            var e = R(),
+                n = C(m).match;
             return t ? T(e.pathname, t) : n;
         },
         W6: function () {
-            return R(g);
+            return C(g);
         },
         XZ: m,
-        dO: S,
+        dO: A,
         g: function () {
-            var t = R(m).match;
+            var t = C(m).match;
             return t ? t.params : {};
         },
-        qh: A,
+        qh: S,
         rd: function (t) {
             var e = t.computedMatch,
                 n = t.to,
@@ -353,8 +353,8 @@ n.d(
                     h = (0, s.yJ)(
                         e
                             ? "string" == typeof n
-                                ? w(n, e.params)
-                                : (0, c.A)({}, n, { pathname: w(n.pathname, e.params) })
+                                ? b(n, e.params)
+                                : (0, c.A)({}, n, { pathname: b(n.pathname, e.params) })
                             : n,
                     );
                 return a
@@ -371,6 +371,6 @@ n.d(
                       });
             });
         },
-        zy: C,
+        zy: R,
     },
 );

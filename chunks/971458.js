@@ -65,26 +65,26 @@ function L(e) {
         })(n, s),
         A = r.useRef(null),
         L = r.useRef(null),
-        b = r.useRef(!1),
-        { isHovered: y, setIsHovered: _, onMouseEnter: S, onMouseLeave: I, cancelTimers: N } = (0, p.A)(100, 100),
+        _ = r.useRef(!1),
+        { isHovered: b, setIsHovered: y, onMouseEnter: S, onMouseLeave: I, cancelTimers: N } = (0, p.A)(100, 100),
         j = r.useCallback(() => {
-            ((b.current = f.Ay.keyboardModeEnabled), S());
+            ((_.current = f.Ay.keyboardModeEnabled), S());
         }, [S]),
         k = r.useCallback(() => {
-            (N(), _(!0), (b.current = f.Ay.keyboardModeEnabled));
-        }, [N, _]),
+            (N(), y(!0), (_.current = f.Ay.keyboardModeEnabled));
+        }, [N, y]),
         O = r.useCallback(
             (e) => {
                 (N(),
-                    b.current && !f.Ay.keyboardModeEnabled && (0, E.uS)(),
-                    _(!1),
+                    _.current && !f.Ay.keyboardModeEnabled && (0, E.uS)(),
+                    y(!1),
                     e && requestAnimationFrame(() => (null != L.current ? L.current.focus() : A.current?.focus())));
             },
-            [N, _],
+            [N, y],
         ),
         T = r.useCallback(() => {
-            y ? O(!1) : k();
-        }, [y, k, O]),
+            b ? O(!1) : k();
+        }, [b, k, O]),
         R = r.useCallback(
             (e) => {
                 (O(!1), null != n.route && C(e) && (e.preventDefault(), n.onClick(e)));
@@ -94,21 +94,21 @@ function L(e) {
         D = r.useCallback(
             (e) => {
                 "ArrowDown" === e.key &&
-                    (e.preventDefault(), e.stopPropagation(), y ? (O(!1), requestAnimationFrame(k)) : k());
+                    (e.preventDefault(), e.stopPropagation(), b ? (O(!1), requestAnimationFrame(k)) : k());
             },
-            [y, k, O],
+            [b, k, O],
         ),
         P = (0, l.jsx)(c.E, { variant: "body-md/medium", color: "none", children: n.text }),
         M = (0, l.jsx)(m.ChevronSmallDownIcon, {
             size: "sm",
             color: "currentColor",
-            className: a()(x.OW, { [x.g3]: y }),
+            className: a()(x.OW, { [x.g3]: b }),
         });
     return (0, l.jsx)("li", {
         className: x.I,
         children: (0, l.jsx)(g.Y, {
             targetElementRef: A,
-            shouldShow: y,
+            shouldShow: b,
             position: "bottom",
             align: "left",
             spacing: 4,
@@ -198,27 +198,27 @@ function L(e) {
         }),
     });
 }
-var b = n(765671);
-let y = 'a[href], [role="button"]';
-function _(e, t) {
-    let n = Array.from(e.querySelectorAll(y)),
+var _ = n(765671);
+let b = 'a[href], [role="button"]';
+function y(e, t) {
+    let n = Array.from(e.querySelectorAll(b)),
         l = n.indexOf(document.activeElement);
     -1 !== l && n[l + t]?.focus();
 }
 function S(e) {
     switch (e.key) {
         case "ArrowRight":
-            (e.preventDefault(), _(e.currentTarget, 1));
+            (e.preventDefault(), y(e.currentTarget, 1));
             return;
         case "ArrowLeft":
-            (e.preventDefault(), _(e.currentTarget, -1));
+            (e.preventDefault(), y(e.currentTarget, -1));
             return;
         case "Home":
-            (e.preventDefault(), e.currentTarget.querySelector(y)?.focus());
+            (e.preventDefault(), e.currentTarget.querySelector(b)?.focus());
             return;
         case "End": {
             e.preventDefault();
-            let t = e.currentTarget.querySelectorAll(y);
+            let t = e.currentTarget.querySelectorAll(b);
             t[t.length - 1]?.focus();
         }
     }
@@ -234,7 +234,7 @@ function I(e) {
             onItemLayout: f,
             overflowItemsRef: p,
         } = (function (e, t, n, l) {
-            let { ref: s, width: a } = (0, b.Ay)(),
+            let { ref: s, width: a } = (0, _.Ay)(),
                 {
                     lastVisibleIndex: o,
                     onItemLayout: u,

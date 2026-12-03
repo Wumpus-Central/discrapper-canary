@@ -51,20 +51,20 @@ function d(e) {
             disabled: c,
             className: d,
             tabIndex: m = -1,
-            "aria-label": E,
-            filters: f,
-            setLoading: I,
+            "aria-label": f,
+            filters: E,
+            setLoading: h,
             title: g,
-            ref: h,
+            ref: I,
         } = e,
-        A = s.useRef(null),
-        [p, N] = s.useState(!1);
+        p = s.useRef(null),
+        [A, _] = s.useState(!1);
     return (
         s.useEffect(() => {
-            p && null !== A.current && ((0, l.Oo)(A.current), (A.current = null));
-        }, [p]),
+            A && null !== p.current && ((0, l.Oo)(p.current), (p.current = null));
+        }, [A]),
         (0, i.jsx)(r.A, {
-            ref: h,
+            ref: I,
             onChange: async function (e) {
                 if (
                     (e.stopPropagation(),
@@ -73,24 +73,24 @@ function d(e) {
                 )
                     return;
                 let s = e.currentTarget.files;
-                A.current = await (0, l.mM)(async () => {
+                p.current = await (0, l.mM)(async () => {
                     let { default: e } = await Promise.all([n.e(886895), n.e(817259)]).then(n.bind(n, 897126));
                     return (n) =>
                         (0, i.jsx)(e, {
                             processFiles: () =>
                                 (async function (e) {
-                                    (I?.(!0), await u(e, t), N(!0), I?.(!1));
+                                    (h?.(!0), await u(e, t), _(!0), h?.(!1));
                                 })(s),
                             ...n,
                         });
                 });
             },
-            filters: f ?? (0, a.gA)(),
+            filters: E ?? (0, a.gA)(),
             multiple: o,
             disabled: c,
             className: d,
             tabIndex: m,
-            "aria-label": E,
+            "aria-label": f,
             title: g,
         })
     );

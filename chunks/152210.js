@@ -1,4 +1,4 @@
-n.d(t, { A: () => F });
+n.d(t, { A: () => W });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -36,12 +36,12 @@ var l = n(477900),
     D = n(307731);
 let U = new Map([["thread", new Set(["name"])]]);
 var V = n(5867),
-    W = n(940169);
-function F(e) {
+    F = n(940169);
+function W(e) {
     var t;
     let n,
-        { ref: r, ...F } = e,
-        { channel: G, type: B, editorHeight: K, onVisibilityChange: H, editorScrollerRef: z, barsHeight: q } = F,
+        { ref: r, ...W } = e,
+        { channel: G, type: B, editorHeight: K, onVisibilityChange: H, editorScrollerRef: z, barsHeight: q } = W,
         Q = (0, g.GV)(),
         $ = (0, o.bG)([y.A], () => y.A.getGuild(G.guild_id) ?? null, [G.guild_id]),
         Z = i.useRef(null),
@@ -178,7 +178,7 @@ function F(e) {
                 }, [A, s.query?.typeInfo]),
                 [s, A, g]
             );
-        })({ ...F, guild: $ }, r, Z),
+        })({ ...W, guild: $ }, r, Z),
         ee = B.autocomplete?.forceChatLayer ? E.Ay : S.Ay,
         et = i.useMemo(() => {
             if (!Y.isVisible || Y.query?.type !== C.DB.MENTIONS) return null;
@@ -233,7 +233,7 @@ function F(e) {
             onClick: (e) => X.onResultClick(e),
         }) ?? null;
     if (null == es) return null;
-    let ea = { [W.pK]: null == el, [W.YB]: null != el, [W.sQ]: null == el && "bottom" === F.position, [W.mO]: ei },
+    let ea = { [F.pK]: null == el, [F.YB]: null != el, [F.sQ]: null == el && "bottom" === W.position, [F.mO]: ei },
         eo = 490;
     null != el && (eo = B.autocomplete?.small ? 200 : Y.query?.type === C.DB.EMOJIS_AND_STICKERS ? 490 : 245);
     let eu = Math.max(K, z?.current?.clientHeight ?? 0),
@@ -241,8 +241,8 @@ function F(e) {
     eo = Math.min(window.innerHeight - 120 - ec - (q ?? 0), eo);
     let ed = (0, l.jsx)(f.Ay, {
         id: Q,
-        className: s()(W.nx, ea),
-        innerClassName: W.Fv,
+        className: s()(F.nx, ea),
+        innerClassName: F.Fv,
         onMouseDown: (e) => e.preventDefault(),
         children: (0, l.jsx)(a.hD, {
             navigator: J,
@@ -257,7 +257,7 @@ function F(e) {
                         orientation: "vertical",
                         overflow: "auto",
                         ...n,
-                        className: W.XG,
+                        className: F.XG,
                         style: { maxHeight: eo },
                         role: "listbox",
                         "aria-labelledby": (0, f.Sz)(Q),
@@ -270,10 +270,10 @@ function F(e) {
     return null != el
         ? (0, l.jsx)(ee, {
               children: (0, l.jsx)(c.Q, {
-                  targetRef: F.targetRef,
+                  targetRef: W.targetRef,
                   overrideTargetRect: el,
                   positionKey: er,
-                  position: F.position ?? "top",
+                  position: W.position ?? "top",
                   align: "left",
                   spacing: 8,
                   autoInvert: !0,

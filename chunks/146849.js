@@ -1,6 +1,6 @@
 var a = n(945810),
-    i = n(813645),
-    r = n(735729);
+    r = n(813645),
+    i = n(735729);
 let l = (0, a.mj)({
         name: "2025-04-native-markdown",
         kind: "user",
@@ -21,15 +21,15 @@ n.d(
         I2: function (e) {
             let { location: t } = e,
                 n = s.useConfig({ location: t }).enabled,
-                a = (0, r.A)(o),
-                i = l.useConfig({ location: t }).enabled;
-            return { enabled: n ? a : i };
+                a = (0, i.A)(o),
+                r = l.useConfig({ location: t }).enabled;
+            return { enabled: n ? a : r };
         },
         XQ: o,
         wG: s,
         wr: function (e, t) {
             let { location: n } = e;
-            return s.getConfig({ location: n }, t).enabled ? i.A.get(o) : l.getConfig({ location: n }, t).enabled;
+            return s.getConfig({ location: n }, t).enabled ? r.A.get(o) : l.getConfig({ location: n }, t).enabled;
         },
     },
 );

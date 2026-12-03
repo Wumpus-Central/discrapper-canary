@@ -26,17 +26,17 @@ n.d(
                     isLoading: v,
                     tab: A,
                     endTime: L,
-                    ctaType: b = "storefront",
-                    logoUrl: y,
-                    termsUrl: _,
+                    ctaType: _ = "storefront",
+                    logoUrl: b,
+                    termsUrl: y,
                     backgroundImageUrl: S,
                 } = e,
                 I = (0, c.ur)(L) ?? void 0,
                 N = (0, o.W8)(),
                 j = (0, s.bG)([a.A], () => a.A.getApplication(t)?.name, [t]),
                 k = r.useMemo(() => {
-                    if ("none" !== b)
-                        return "nitro" !== b || N
+                    if ("none" !== _)
+                        return "nitro" !== _ || N
                             ? {
                                   kind: "button",
                                   text:
@@ -55,7 +55,7 @@ n.d(
                                       buttonTextOverride: g.intl.string(g.t.pj0XBN),
                                   }),
                               };
-                }, [b, t, j, N]);
+                }, [_, t, j, N]);
             return (0, l.jsx)(d.A, {
                 skuIds: x,
                 resolvedSkuIds: C,
@@ -64,10 +64,10 @@ n.d(
                 applicationId: t,
                 headerText: n,
                 subheaderText: E,
-                logoUrl: y,
+                logoUrl: b,
                 cta: k,
                 timeLeftText: I,
-                termsUrl: _,
+                termsUrl: y,
                 backgroundImageUrl: S,
                 analyticsSection: "slayer-storefront-promotional-banner",
                 analyticsTileType: "SOCIAL_LAYER_STOREFRONT_PROMOTIONAL_BANNER",

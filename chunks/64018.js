@@ -19,9 +19,9 @@ var l = n(477900),
     v = n(773669),
     A = n(318346),
     L = n(287809),
-    b = n(129230),
-    y = n(857512),
-    _ = n(993408);
+    _ = n(129230),
+    b = n(857512),
+    y = n(993408);
 let S = (0, n(945810).mj)({
     name: "2026-09-orbs-hero-carousel",
     kind: "user",
@@ -38,8 +38,8 @@ var I = n(304210),
     D = n(532603),
     P = n(815280),
     M = n(60140),
-    B = n(700444),
-    w = n(467499);
+    w = n(700444),
+    B = n(467499);
 function H(e) {
     let { block: t, ...n } = e;
     return t.type === u.g.SOCIAL_LAYER_STOREFRONT_PROMOTIONAL_BANNER
@@ -51,10 +51,10 @@ function U(e) {
         [i, o] = r.useState(!n);
     n || i || o(!0);
     let u = !0 === n && !i,
-        { skuIds: c, isLoading: d } = (0, w.l)(t.skuIds, t.applicationId),
+        { skuIds: c, isLoading: d } = (0, B.l)(t.skuIds, t.applicationId),
         m = u || (d && 0 === c.length);
     return d || 0 !== c.length
-        ? a((0, l.jsx)(B.A, { ...t, resolvedSkuIds: c, isLoading: m, tab: s }), m)
+        ? a((0, l.jsx)(w.A, { ...t, resolvedSkuIds: c, isLoading: m, tab: s }), m)
         : a(void 0, u);
 }
 var G = n(602051),
@@ -83,24 +83,24 @@ let z = (e) => {
                 category: s,
                 heroBlock: S,
                 tab: R,
-                onVisibilityChange: B,
-                badge: w,
+                onVisibilityChange: w,
+                badge: B,
                 hideButton: H = !1,
                 hideCards: U = !1,
                 foreground: z,
             } = e,
             q = (0, i.K)(
                 (e) => {
-                    B?.(e);
+                    w?.(e);
                 },
                 0.1,
-                null != B,
+                null != w,
             ),
             X = r.useRef(null),
             Q = (0, D.yB)("HeroBlock"),
             Z = (0, c.bG)([L.default], () => L.default.getCurrentUser()),
             J = (0, c.bG)([v.default], () => v.default.locale),
-            ee = (0, y.uM)(),
+            ee = (0, b.uM)(),
             { analyticsLocations: et } = (0, p.Ay)(f.A.COLLECTIBLES_SHOP_HERO),
             en = (0, I.ST)(),
             el = r.useMemo(
@@ -149,7 +149,7 @@ let z = (e) => {
             ev = null != s && s.isOrbsExclusive,
             eA = R === F.G2.COLLECTION_INDEX ? G.S.COLLECTION_INDEX : G.S.HOME,
             eL = eC ? V.intl.string(V.t["1CdL8d"]) : V.intl.string(V.t.xYKa1T);
-        function eb() {
+        function e_() {
             eC
                 ? ((0, A.Y)({
                       pageType: $.liQ.SHOP_ORBS_TAB,
@@ -163,7 +163,7 @@ let z = (e) => {
                       isInternalShopDeeplink: !0,
                       isOrbsExclusive: ev,
                   }),
-                  b.default.track($.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
+                  _.default.track($.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
                       collectibles_shop_session_id: ee?.sessionId,
                       sku_id: ec.categorySkuId,
                       page_type: R,
@@ -173,8 +173,8 @@ let z = (e) => {
                   }));
         }
         if (null == Z || (!t && ec === W)) return null;
-        function ey() {
-            return t || H ? null : (0, l.jsx)(E.$, { variant: "overlay-primary", onClick: eb, text: eL });
+        function eb() {
+            return t || H ? null : (0, l.jsx)(E.$, { variant: "overlay-primary", onClick: e_, text: eL });
         }
         return (0, l.jsx)(p.f5, {
             value: et,
@@ -213,7 +213,7 @@ let z = (e) => {
                                                 : (0, l.jsxs)("div", {
                                                       className: K.Hw,
                                                       children: [
-                                                          (0, _.HF)(ec.unpublishedAt) &&
+                                                          (0, y.HF)(ec.unpublishedAt) &&
                                                               (0, l.jsx)("div", {
                                                                   className: K.v0,
                                                                   children: (0, l.jsx)(d.E, {
@@ -224,10 +224,10 @@ let z = (e) => {
                                                           (0, l.jsxs)("div", {
                                                               className: K.Wq,
                                                               children: [
-                                                                  null != w &&
+                                                                  null != B &&
                                                                       (0, l.jsx)("div", {
                                                                           className: K._I,
-                                                                          children: w,
+                                                                          children: B,
                                                                       }),
                                                                   null != eg &&
                                                                       (0, l.jsx)("img", {
@@ -278,7 +278,7 @@ let z = (e) => {
                                                               }),
                                                       ],
                                                   }),
-                                            !H && !t && (0, l.jsx)("div", { className: K.pv, children: ey() }),
+                                            !H && !t && (0, l.jsx)("div", { className: K.pv, children: eb() }),
                                         ],
                                     }),
                                     !U &&
@@ -289,7 +289,7 @@ let z = (e) => {
                                                   tab: R,
                                                   isBlockLoading: t,
                                                   layout: R === F.G2.HOME ? "hscroll" : "feed",
-                                                  onViewAll: eb,
+                                                  onViewAll: e_,
                                               })),
                                 ],
                             }),

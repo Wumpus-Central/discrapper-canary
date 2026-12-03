@@ -1,12 +1,12 @@
 var l = n(477900),
     s = n(582128);
-let a = s.createContext(null);
+let r = s.createContext(null);
 n.d(
     t,
     {},
     {
         H: function () {
-            let e = s.useContext(a);
+            let e = s.useContext(r);
             if (null == e)
                 throw Error("useQuestBarExpansionContext requires a QuestBarExpansionContextProvider ancestor");
             return e;
@@ -15,8 +15,8 @@ n.d(
             let {
                     children: t,
                     isExpanded: n,
-                    isExpansionAnimationComplete: i,
-                    collapsedHeight: r,
+                    isExpansionAnimationComplete: a,
+                    collapsedHeight: i,
                     onCtxMenuClose: o,
                     onCtxMenuOpen: u,
                     onCtxMenuSelect: c,
@@ -26,17 +26,17 @@ n.d(
                 m = s.useMemo(
                     () => ({
                         isExpanded: n,
-                        isExpansionAnimationComplete: i,
-                        collapsedHeight: r,
+                        isExpansionAnimationComplete: a,
+                        collapsedHeight: i,
                         onCtxMenuClose: o,
                         onCtxMenuOpen: u,
                         onCtxMenuSelect: c,
                         onGameSheetOpen: d,
                         onGameSheetClose: p,
                     }),
-                    [n, i, r, o, u, c, d, p],
+                    [n, a, i, o, u, c, d, p],
                 );
-            return (0, l.jsx)(a.Provider, { value: m, children: t });
+            return (0, l.jsx)(r.Provider, { value: m, children: t });
         },
     },
 );

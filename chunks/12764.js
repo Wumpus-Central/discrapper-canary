@@ -77,8 +77,8 @@ var N = n(931664),
     D = n(375499),
     U = n(554146),
     V = n(43105),
-    W = n(263775),
-    F = n(151271),
+    F = n(263775),
+    W = n(151271),
     G = n(490035),
     B = n(49999),
     K = n(698279),
@@ -88,11 +88,11 @@ function q(e) {
     let { targetElementRef: t, type: n, channelId: r } = e,
         a = (0, s.bG)([o.Ay], () => o.Ay.useReducedMotion),
         u = (0, G.H)("DefaultEmojisPopover"),
-        c = (0, F.RQ)((e) => null != e.activeView),
-        [d, h] = (0, W.kn)(u && !c ? [U.M.DEFAULT_EMOJIS_POPOVER] : []),
+        c = (0, W.RQ)((e) => null != e.activeView),
+        [d, h] = (0, F.kn)(u && !c ? [U.M.DEFAULT_EMOJIS_POPOVER] : []),
         m = d === U.M.DEFAULT_EMOJIS_POPOVER,
         f = i.useCallback(() => {
-            (h(B.i.TAKE_ACTION), (0, F.bf)(K.kx.EMOJI, n, r, { showEmojiPacks: !0 }));
+            (h(B.i.TAKE_ACTION), (0, W.bf)(K.kx.EMOJI, n, r, { showEmojiPacks: !0 }));
         }, [h, n, r]),
         p = i.useCallback(() => {
             h(B.i.USER_DISMISS);
@@ -123,11 +123,11 @@ var Q = n(355622),
     $ = n(495088);
 let Z = i.memo(function (e) {
     let { disabled: t, type: n, channelId: r, ref: s } = e,
-        [a, o, u, c] = (0, F.RQ)((e) => [e.activeView, e.activeViewType, e.pickerId, e.activeChannelId], L.x),
+        [a, o, u, c] = (0, W.RQ)((e) => [e.activeView, e.activeViewType, e.pickerId, e.activeChannelId], L.x),
         d = n === Q.oU.NORMAL,
         h = i.useRef(null),
         f = i.useCallback(() => {
-            (0, F.r$)(K.kx.EMOJI, n, r);
+            (0, W.r$)(K.kx.EMOJI, n, r);
         }, [n, r]);
     return t
         ? null
@@ -162,7 +162,7 @@ let el = i.memo(function (e) {
             [ee.A],
             () => o && Object.values(ee.A.frecencyWithoutFetchingLatest.favoriteGifs?.gifs ?? {}).length <= 2,
         ),
-        [d, h, f, p] = (0, F.RQ)((e) => [e.activeView, e.activeViewType, e.pickerId, e.activeChannelId], L.x),
+        [d, h, f, p] = (0, W.RQ)((e) => [e.activeView, e.activeViewType, e.pickerId, e.activeChannelId], L.x),
         g = i.useRef(0),
         x = i.useCallback(() => {
             (u(!0),
@@ -173,7 +173,7 @@ let el = i.memo(function (e) {
         }, []);
     (0, et.Vo)({ event: w.jej.FAVORITE_GIF, handler: x });
     let S = i.useCallback(() => {
-            (0, F.r$)(K.kx.GIF, n, r.id);
+            (0, W.r$)(K.kx.GIF, n, r.id);
         }, [n, r.id]),
         { Component: E, events: y, play: C } = (0, X.V)();
     if (t) return null;
@@ -243,10 +243,10 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
             a,
             o,
             { disabled: u, type: c, channel: d, ref: h } = e,
-            [f, p, g, x] = (0, F.RQ)((e) => [e.activeView, e.pickerId, e.activeChannelId, e.activeViewType], L.x),
+            [f, p, g, x] = (0, W.RQ)((e) => [e.activeView, e.pickerId, e.activeChannelId, e.activeViewType], L.x),
             S = f === K.kx.STICKER && x === c && g === d.id,
             E = i.useCallback(() => {
-                (0, F.r$)(K.kx.STICKER, c, d.id);
+                (0, W.r$)(K.kx.STICKER, c, d.id);
             }, [c, d.id]),
             {
                 Component: y,
@@ -320,7 +320,7 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
             D = !A || I.isEmojiButtonEnabled,
             U = !A || I.isGifButtonEnabled,
             V = !A || I.isStickerButtonEnabled,
-            W =
+            F =
                 ((n = x.id),
                 (h = p),
                 (m = E),
@@ -329,7 +329,7 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
                         t = null != e && e.length > 0;
                     return 0 === O.A.getUploads(n, h.drafts.type).length && m && !t;
                 })),
-            { activeCommand: F, activeCommandOption: G } = (0, s.cf)([u.A], () => ({
+            { activeCommand: W, activeCommandOption: G } = (0, s.cf)([u.A], () => ({
                 activeCommand: u.A.getActiveCommand(x.id),
                 activeCommandOption: u.A.getActiveOption(x.id),
             })),
@@ -362,21 +362,21 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
                     (0, R.K3)(t);
                 }
             }, [t, X, f]));
-        let J = null == F || (null != G && G.type !== a.n4.ATTACHMENT);
+        let J = null == W || (null != G && G.type !== a.n4.ATTACHMENT);
         return (!r.Fr &&
             (p.gifts?.button != null &&
-                null == F &&
+                null == W &&
                 !B &&
                 (null == z || M.Ay.isPremiumEligible(z)) &&
                 K.push((0, l.jsx)(ei.A, { disabled: g, channel: x }, "gift")),
             p.gifs?.button != null &&
-                null == F &&
+                null == W &&
                 y &&
                 U &&
                 !C &&
                 K.push((0, l.jsx)(el, { disabled: g, type: p, channel: x }, "gif")),
             p.stickers?.button != null &&
-                null == F &&
+                null == W &&
                 y &&
                 V &&
                 !C &&
@@ -388,7 +388,7 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
                 ? D && K.push((0, l.jsx)(Z, { disabled: g, type: p, channelId: x.id }, "emoji"))
                 : K.push((0, l.jsx)(Y.A, { disabled: g, type: p, channel: x }, "expression"))),
         q && L && K.push((0, l.jsx)(v, { channelId: x.id, type: p }, "appLauncher")),
-        Q && K.push((0, l.jsx)(ea, { onClick: S, disabled: g || W }, "submit")),
+        Q && K.push((0, l.jsx)(ea, { onClick: S, disabled: g || F }, "submit")),
         0 === K.length)
             ? null
             : (0, l.jsx)("div", { className: $.Uo, children: K });
