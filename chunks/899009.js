@@ -1,3 +1,3 @@
 e.exports = JSON.parse(
-    '{"LzorWu":["Alphabetisch"],"rt73eS":["H\xe4ufig verwendet"],"L7XfA6":["Brandneu"],"BYt55g":["T\xf6ne"]}',
+    '{"q1D42l":["Gesperrt"],"Qaxl2i":["Hautfarbe"],"LzorWu":["Alphabetisch"],"rt73eS":["H\xe4ufig verwendet"],"L7XfA6":["Brandneu"],"+ARzoH":["K\xfcrzlich verwendet"],"BYt55g":["T\xf6ne"]}',
 );
