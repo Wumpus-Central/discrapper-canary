@@ -9,31 +9,28 @@ var t = n(477900),
     g = n(952270),
     u = n(442433),
     b = n(287809),
-    h = n(643056),
-    p = n(620143),
-    f = n(988341),
-    y = n(234e3),
-    I = n(861304),
-    _ = n(327791),
-    x = n(470739),
-    m = n(577931),
-    C = n(792996);
+    h = n(620143),
+    p = n(988341),
+    f = n(234e3),
+    y = n(861304),
+    I = n(327791),
+    _ = n(470739),
+    x = n(577931),
+    m = n(792996);
 n.d(
     i,
     {},
     {
         default: function (e) {
             let { badge: i, onClosePopout: n, onAction: A, onSelect: L } = e,
-                { reorderableBadges: v, hiddenBadges: B } = (0, m.A)(),
-                { tenureBadgeHideable: j } = h.A.useConfig({ location: "BadgeCustomizationContextMenu" }),
-                w = o.useMemo(() => (0, f.jg)({ tenureBadgeHideable: j }), [j]),
-                k = (0, _.A)(),
-                D = w.has(i.badge_id),
-                M = i.hidden ?? !1,
-                S = !0 === i.has_updates,
-                z = (0, p.e)({ location: "BadgeCustomizationContextMenu", hasUnread: S }) && S,
-                E = z ? C.intl.string(null != i.previous_acked_tier ? C.t.s0Zos2 : C.t.QMt1Qx) : void 0,
-                R = o.useMemo(
+                { reorderableBadges: v, hiddenBadges: C } = (0, x.A)(),
+                w = (0, I.A)(),
+                B = p.HG.has(i.badge_id),
+                j = i.hidden ?? !1,
+                k = !0 === i.has_updates,
+                D = (0, h.e)({ location: "BadgeCustomizationContextMenu", hasUnread: k }) && k,
+                S = D ? m.intl.string(null != i.previous_acked_tier ? m.t.s0Zos2 : m.t.QMt1Qx) : void 0,
+                E = o.useMemo(
                     () =>
                         v.map((e) => {
                             let { badge_id: i } = e;
@@ -41,27 +38,27 @@ n.d(
                         }),
                     [v],
                 ),
-                U = R.indexOf(i.badge_id),
-                X = k && -1 !== U,
-                N = 0 === U,
-                O = U === R.length - 1;
-            function P(e) {
+                M = E.indexOf(i.badge_id),
+                R = w && -1 !== M,
+                U = 0 === M,
+                z = M === E.length - 1;
+            function X(e) {
                 (A(i.badge_id),
-                    (0, y.RC)({
+                    (0, f.RC)({
                         badgeId: i.badge_id,
                         hidden: e,
-                        reorderableBadgeIds: R,
-                        hiddenBadgeIds: B.map((e) => {
+                        reorderableBadgeIds: E,
+                        hiddenBadgeIds: C.map((e) => {
                             let { badge_id: i } = e;
                             return i;
                         }),
-                        canReorder: k,
+                        canReorder: w,
                     }));
             }
             return (0, t.jsx)(a.W, {
                 navId: "badge-customization-context",
                 onClose: u.Z_,
-                "aria-label": C.intl.string(C.t["2ia+9V"]),
+                "aria-label": m.intl.string(m.t["2ia+9V"]),
                 onSelect: L,
                 children: (0, t.jsxs)(d.rX, {
                     label: i.name,
@@ -70,61 +67,61 @@ n.d(
                             id: "view-badge-details",
                             iconLeft: c.CircleInformationIcon,
                             leadingAccessory: { type: "icon", icon: c.CircleInformationIcon },
-                            label: C.intl.string(C.t["2ia+9V"]),
-                            subtext: E ?? (D ? C.intl.string((0, f.hK)(i.badge_id)) : void 0),
+                            label: m.intl.string(m.t["2ia+9V"]),
+                            subtext: S ?? (B ? m.intl.string((0, p.hK)(i.badge_id)) : void 0),
                             action: function () {
-                                ((0, I.default)({
+                                ((0, y.default)({
                                     actionName: "badge_directory_opened",
                                     badge: i,
                                     displayedUserId: b.default.getCurrentUser()?.id,
                                     isSociallyNavigated: !1,
-                                    hasUnreadIndicator: z,
+                                    hasUnreadIndicator: D,
                                     source: "customize_popout",
                                 }),
                                     n(),
-                                    (0, x.openBadgeDirectoryModal)({
+                                    (0, _.openBadgeDirectoryModal)({
                                         initialBadgeId: i.badge_id,
                                         viewingCurrentUserBadges: !0,
                                     }));
                             },
                         }),
-                        X &&
-                            !N &&
+                        R &&
+                            !U &&
                             (0, t.jsx)(d.Dr, {
                                 id: "move-badge-to-front",
                                 iconLeft: r.ArrowLargeLeftIcon,
                                 leadingAccessory: { type: "icon", icon: r.ArrowLargeLeftIcon },
-                                label: C.intl.string(C.t.BpXa17),
+                                label: m.intl.string(m.t.BpXa17),
                                 action: function () {
-                                    (0, y.hB)((0, y.i1)(R, U, 0));
+                                    (0, f.hB)((0, f.i1)(E, M, 0));
                                 },
                             }),
-                        X &&
-                            !O &&
+                        R &&
+                            !z &&
                             (0, t.jsx)(d.Dr, {
                                 id: "move-badge-to-back",
                                 iconLeft: s.ArrowLargeRightIcon,
                                 leadingAccessory: { type: "icon", icon: s.ArrowLargeRightIcon },
-                                label: C.intl.string(C.t["4/7x+3"]),
+                                label: m.intl.string(m.t["4/7x+3"]),
                                 action: function () {
-                                    (0, y.hB)((0, y.i1)(R, U, R.length - 1));
+                                    (0, f.hB)((0, f.i1)(E, M, E.length - 1));
                                 },
                             }),
-                        M
+                        j
                             ? (0, t.jsx)(d.Dr, {
                                   id: "unhide-badge",
                                   iconLeft: l.EyeIcon,
                                   leadingAccessory: { type: "icon", icon: l.EyeIcon },
-                                  label: C.intl.string(C.t.RXOPc3),
-                                  action: () => P(!1),
+                                  label: m.intl.string(m.t.RXOPc3),
+                                  action: () => X(!1),
                               })
-                            : !D &&
+                            : !B &&
                               (0, t.jsx)(d.Dr, {
                                   id: "hide-badge",
                                   iconLeft: g.EyeSlashIcon,
                                   leadingAccessory: { type: "icon", icon: g.EyeSlashIcon },
-                                  label: C.intl.string(C.t.xSWJPo),
-                                  action: () => P(!0),
+                                  label: m.intl.string(m.t.xSWJPo),
+                                  action: () => X(!0),
                               }),
                     ],
                 }),

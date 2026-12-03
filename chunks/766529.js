@@ -771,7 +771,6 @@ function eW(e) {
                             n.e(696123),
                             n.e(73500),
                             n.e(237834),
-                            n.e(959134),
                             n.e(371482),
                             n.e(480436),
                             n.e(875842),
@@ -1104,7 +1103,7 @@ function e9(e) {
             }),
     });
 }
-function e5(e) {
+function e6(e) {
     let t = d.useRef(null);
     return (0, l.jsx)(e2, {
         targetElementRef: t,
@@ -1121,12 +1120,12 @@ function e5(e) {
             }),
     });
 }
-var e6 = n(61881);
+var e5 = n(61881);
 let e7 = d.createContext(null);
 function e3(e) {
     let { widgetType: t, children: n } = e,
-        i = (0, u.bG)([e6.A], () => {
-            let e = e6.A.getPendingWidgets();
+        i = (0, u.bG)([e5.A], () => {
+            let e = e5.A.getPendingWidgets();
             if (null == e) return !1;
             let n = e.find((e) => e.type === t);
             if (null == n) return !1;
@@ -1152,7 +1151,7 @@ function tt(e) {
     return (0, l.jsxs)("div", {
         className: i ? te.O : te.k,
         children: [
-            i && (0, l.jsx)(e5, { widget: t, widgetType: t.type }),
+            i && (0, l.jsx)(e6, { widget: t, widgetType: t.type }),
             (0, l.jsx)(h.E, { variant: "body-xs/normal", color: "text-subtle", children: a }),
         ],
     });
@@ -1452,7 +1451,7 @@ var tT = n(646514),
 function tR(e) {
     let { gameId: t, userId: n, onClick: i } = e,
         { coverImageUrl: a, iconImageUrl: s, gameName: r, isLoading: d } = (0, tI.A)(t),
-        o = (0, u.bG)([e6.A], () => e6.A.suggestedFetchIsLoading),
+        o = (0, u.bG)([e5.A], () => e5.A.suggestedFetchIsLoading),
         c = K.intl.formatToPlainString(K.t["3mb1s5"], { game: r });
     return d || o
         ? (0, l.jsx)("div", { className: tE.mD })

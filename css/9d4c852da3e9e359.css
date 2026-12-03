@@ -137,12 +137,6 @@
     margin-top: var(--space-24)
 }
 
-.section_zae0GE:not(:last-child) {
-    border-bottom: 1px solid var(--border-subtle);
-    margin-bottom: var(--space-24);
-    padding-bottom: var(--space-24)
-}
-
 .sectionsContainer_tOQHbK {
     flex: 1;
     padding-bottom: var(--space-48)
@@ -224,4 +218,4 @@
     gap: var(--space-4)
 }
 
-/*# sourceMappingURL=72d352529a8643c1.css.map*/
+/*# sourceMappingURL=9d4c852da3e9e359.css.map*/

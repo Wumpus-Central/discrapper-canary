@@ -6,8 +6,9 @@ function a(e) {
     return e === i.$.STAFF;
 }
 let s = new Set([i.$.GAME_VARIETY, i.$.GAME_TIME, i.$.STREAMING]),
-    l = new Set([i.$.ACCOUNT_AGE, i.$.STREAMING, i.$.GAME_TIME, i.$.GAME_VARIETY]);
-function o(e, t) {
+    l = new Set([i.$.ACCOUNT_AGE, i.$.STREAMING, i.$.GAME_TIME, i.$.GAME_VARIETY]),
+    o = new Set([i.$.STAFF, i.$.PREMIUM_TENURE]);
+function d(e, t) {
     return null != t ? e.tiers.find((e) => e.key === t) : void 0;
 }
 n.d(
@@ -28,6 +29,7 @@ n.d(
             let n = e.owned ? e.current_tier : e.next_tier;
             return (null != n ? t.find((e) => e.key === n) : void 0) ?? t[0];
         },
+        HG: o,
         HW: function (e) {
             return l.has(e);
         },
@@ -38,7 +40,7 @@ n.d(
             let { tier: t, isUnlocked: n, isViewingOtherUser: i, isViewerOnUpgradeableNitro: a } = e;
             return n || !a || i ? (t.milestone_text ?? "") : r.intl.string(r.t.VPu695);
         },
-        YU: o,
+        YU: d,
         hK: function (e) {
             return a(e) ? r.t.t3udZb : r.t.nPQVxb;
         },
@@ -48,12 +50,8 @@ n.d(
             for (let i of e) i.owned ? n.push(i) : i.is_earnable && t.push(i);
             return { earnable: t, owned: n };
         },
-        jg: function (e) {
-            let { tenureBadgeHideable: t } = e;
-            return new Set(t ? [i.$.STAFF] : [i.$.STAFF, i.$.PREMIUM_TENURE]);
-        },
         kD: function (e, t) {
-            return r.intl.string(null != o(e, t) ? r.t.K3TdAp : r.t["4oIsxf"]);
+            return r.intl.string(null != d(e, t) ? r.t.K3TdAp : r.t["4oIsxf"]);
         },
         sC: l,
     },

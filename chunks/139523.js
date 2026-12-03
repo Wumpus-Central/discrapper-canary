@@ -7,39 +7,38 @@ var t = l(582128),
     m = l(982240),
     d = l(988341);
 function u(e) {
-    let { currentUserId: s, enabled: l, fetchCatalog: u = !0 } = e,
-        c = l ? s : null,
-        p = (0, n.bG)([m.Ay], () => null != c && m.Ay.hasCatalogFor(c), [c]),
-        f = (0, n.bG)([m.Ay], () => null != c && m.Ay.hasCatalogFetchErrorFor(c), [c]),
-        [S] = t.useState(() => new i.A(5 * a.A.Millis.SECOND, 5 * a.A.Millis.MINUTE)),
-        g = t.useRef(null);
+    let { currentUserId: s, fetchCatalog: l = !0 } = e,
+        u = (0, n.bG)([m.Ay], () => null != s && m.Ay.hasCatalogFor(s), [s]),
+        c = (0, n.bG)([m.Ay], () => null != s && m.Ay.hasCatalogFetchErrorFor(s), [s]),
+        [p] = t.useState(() => new i.A(5 * a.A.Millis.SECOND, 5 * a.A.Millis.MINUTE)),
+        f = t.useRef(null);
     t.useEffect(() => {
-        if (null != c && u) {
-            if (p) return void S.succeed();
-            if (f) {
-                if (S.fails >= 3) return;
-                return (S.fail(() => (0, o.RS)(c, { isRetry: !0 })), () => S.cancel());
+        if (null != s && l) {
+            if (u) return void p.succeed();
+            if (c) {
+                if (p.fails >= 3) return;
+                return (p.fail(() => (0, o.RS)(s, { isRetry: !0 })), () => p.cancel());
             }
-            g.current !== c && ((g.current = c), (0, o.RS)(c));
+            f.current !== s && ((f.current = s), (0, o.RS)(s));
         }
-    }, [c, u, p, f, S]);
-    let h = (0, n.bG)(
+    }, [s, l, u, c, p]);
+    let S = (0, n.bG)(
             [m.Ay],
-            () => (null != c ? m.Ay.getBadges(c).filter((e) => d.sC.has(e.badge_id) && e.owned).length : 0),
-            [c],
+            () => (null != s ? m.Ay.getBadges(s).filter((e) => d.sC.has(e.badge_id) && e.owned).length : 0),
+            [s],
         ),
-        A = (0, n.yK)([m.Ay], () => (null != c ? (0, r.z)(m.Ay.getBadges(c)) : []), [c]),
-        y = t.useMemo(
+        g = (0, n.yK)([m.Ay], () => (null != s ? (0, r.z)(m.Ay.getBadges(s)) : []), [s]),
+        h = t.useMemo(
             () =>
-                null != c && p
-                    ? h > 0
-                        ? { variant: "progress", newBadgeCount: h, badgeIconUrls: A }
+                null != s && u
+                    ? S > 0
+                        ? { variant: "progress", newBadgeCount: S, badgeIconUrls: g }
                         : { variant: "no-progress" }
                     : null,
-            [c, p, h, A],
+            [s, u, S, g],
         ),
-        C = u && S.fails < 3;
-    return { variantProps: y, isPending: null != c && !p && (!f || C) };
+        A = l && p.fails < 3;
+    return { variantProps: h, isPending: null != s && !u && (!c || A) };
 }
 l.d(
     s,

@@ -228,14 +228,5 @@ n.d(
                   }, []);
         },
         rB: R,
-        sg: function (e) {
-            return (
-                null != e &&
-                "object" == typeof e &&
-                "nativeEvent" in e &&
-                0 === e.nativeEvent.clientX &&
-                0 === e.nativeEvent.clientY
-            );
-        },
     },
 );
