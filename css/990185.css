@@ -1,8 +1,7 @@
 .popoutContainer_f4FLXc {
     background-color: var(--background-surface-high);
-    border: 1px solid var(--border-muted);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-high);
+    box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-high);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -42,24 +41,13 @@
     opacity: 1
 }
 
-.streamPreviewLiveIndicator_f4FLXc {
-    inset-inline-end: var(--space-4);
-    position: absolute;
-    top: var(--space-4);
-    z-index: 1
-}
-
 .popoutHeader_f4FLXc {
     align-items: center;
-    background-color: var(--background-mod-muted);
+    background-color: var(--opacity-4);
     display: flex;
-    gap: var(--space-8);
+    gap: var(--space-xs);
     justify-content: space-between;
-    padding: var(--space-8) var(--space-12)
-}
-
-.crossGuildHeader_f4FLXc {
-    padding: var(--space-12)
+    padding: var(--space-sm) var(--space-md)
 }
 
 .guildIcon_f4FLXc {
@@ -100,15 +88,20 @@
 }
 
 .popoutContent_f4FLXc {
-    border-top: 1px solid var(--border-muted);
+    border-top: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
-    gap: var(--space-12);
-    padding: var(--space-12)
+    gap: var(--space-sm);
+    padding: var(--space-md)
 }
 
 .avatarOverflow_f4FLXc {
     background-color: var(--background-mod-strong)
+}
+
+.activitySection_f4FLXc+.activitySection_f4FLXc {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: var(--space-sm)
 }
 
 .voiceChannelBadge_M2o0HZ {
@@ -131,4 +124,4 @@
     display: inline
 }
 
-/*# sourceMappingURL=990185.2fc05349f9c8fe3a.css.map*/
+/*# sourceMappingURL=990185.f57df2030e7dd996.css.map*/

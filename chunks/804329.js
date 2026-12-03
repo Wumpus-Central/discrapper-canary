@@ -25,7 +25,7 @@ var l = t(477900),
     j = t(562153),
     P = t(183555),
     N = t(679492),
-    I = t(453903),
+    I = t(633861),
     b = t(265872),
     _ = t(403777),
     L = t(462887),
@@ -399,7 +399,7 @@ function ef(e) {
         h = c === o.sourceType && u === G.AQ.REACT,
         T = c === o.sourceType && u === G.AQ.REPLY,
         m = (h || T) && f === o.sourceId;
-    return (0, l.jsx)(I.NA.Provider, {
+    return (0, l.jsx)(I.N.Provider, {
         value: null,
         children: (0, l.jsx)(b.Y, {
             targetElementRef: A ?? void 0,

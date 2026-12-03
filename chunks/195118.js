@@ -151,7 +151,7 @@ function C(e) {
                 })(L?.align ?? "center", I, K, q);
         }, [N, L, I, K, q]),
         en = a.useMemo(() => ({ position: I, caretConfig: L ?? { align: "center" } }), [I, L]);
-    return (0, n.jsx)(d.$n, {
+    return (0, n.jsx)(d.$, {
         targetElementRef: r,
         shouldShow: F && !D,
         onRequestClose: y,

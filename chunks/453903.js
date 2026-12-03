@@ -7,37 +7,37 @@ var i = n(477900),
     d = n(621466),
     c = n(707554),
     u = n(365912),
-    _ = n(86182),
-    E = n(623646),
-    A = n(451988),
-    f = n(192308),
-    h = n(750506),
-    I = n(267102),
-    p = n(712687),
-    m = n(856383),
-    g = n(292036),
-    T = n(652215);
-let S = Symbol("POPOUT_PREVENT_CLOSE"),
-    N = r.createContext(null),
+    _ = n(633861),
+    E = n(86182),
+    A = n(623646),
+    f = n(451988),
+    h = n(192308),
+    I = n(750506),
+    p = n(267102),
+    m = n(712687),
+    g = n(856383),
+    T = n(292036),
+    S = n(652215);
+let N = Symbol("POPOUT_PREVENT_CLOSE"),
     C = new Set(["Spacebar", " ", "Enter"]);
 class O extends r.Component {
     static defaultProps = {
         autoInvert: !1,
         nudgeAlignIntoViewport: !1,
         spacing: 0,
-        loadingComponent: (0, i.jsx)(g.s, {}),
+        loadingComponent: (0, i.jsx)(T.s, {}),
         closeOnClickOutside: !0,
     };
     domElementRef = r.createRef();
     layerRef = r.createRef();
     popoutRef = r.createRef();
     popoutId = `popout_${o()()}`;
-    loadingTimeout = new A.Ep();
-    validClickTimeout = new A.Ep();
+    loadingTimeout = new f.Ep();
+    validClickTimeout = new f.Ep();
     isValidClickStart = !1;
     modalsAtOpen = new Set();
     unsubscribeModalChanges = null;
-    static contextType = I.Ay;
+    static contextType = p.Ay;
     state = {
         renderedPosition: this.props.position,
         shouldShowPopout: !1,
@@ -76,14 +76,14 @@ class O extends r.Component {
         let e = this.props.targetElementRef?.current;
         if (!(0, d.vq)(e)) {
             let e = Error("Popout cannot find DOM node");
-            return (console.error(e), m.A.captureException(e), null);
+            return (console.error(e), g.A.captureException(e), null);
         }
         return e;
     }
     get closeAction() {
-        return this.props.ignoreModalClicks && (0, f.PD)(this.modalsAtOpen)
-            ? T.jej.POPOUT_CLOSE_AFTER_MODALS
-            : T.jej.POPOUT_CLOSE;
+        return this.props.ignoreModalClicks && (0, h.PD)(this.modalsAtOpen)
+            ? S.jej.POPOUT_CLOSE_AFTER_MODALS
+            : S.jej.POPOUT_CLOSE;
     }
     setupShowPopout() {
         let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0],
@@ -98,25 +98,25 @@ class O extends r.Component {
                   t.ownerDocument?.addEventListener("scroll", this.handleStickyScroll, !0),
             (this.domElementRef.current = t),
             (this.isValidClickStart = !1),
-            e && (this.modalsAtOpen = (0, f.Kg)()),
+            e && (this.modalsAtOpen = (0, h.Kg)()),
             this.subscribeEscapeClose(),
             this.subscribeToModalStack(),
             this.forceUpdate());
     }
     subscribeEscapeClose() {
-        (this.context.windowDispatch.unsubscribe(T.jej.POPOUT_CLOSE, this.handleEscapeClose),
-            this.context.windowDispatch.unsubscribe(T.jej.POPOUT_CLOSE_AFTER_MODALS, this.handleEscapeClose),
+        (this.context.windowDispatch.unsubscribe(S.jej.POPOUT_CLOSE, this.handleEscapeClose),
+            this.context.windowDispatch.unsubscribe(S.jej.POPOUT_CLOSE_AFTER_MODALS, this.handleEscapeClose),
             this.context.windowDispatch.subscribe(this.closeAction, this.handleEscapeClose));
     }
     subscribeToModalStack() {
         (!0 === this.props.clickTrap || this.props.ignoreModalClicks) &&
             (this.updateModalStackedOnTop(),
             null == this.unsubscribeModalChanges &&
-                (this.unsubscribeModalChanges = (0, f.mc)(this.updateModalStackedOnTop)));
+                (this.unsubscribeModalChanges = (0, h.mc)(this.updateModalStackedOnTop)));
     }
     updateModalStackedOnTop = () => {
         this.subscribeEscapeClose();
-        let e = (0, f.PD)(this.modalsAtOpen);
+        let e = (0, h.PD)(this.modalsAtOpen);
         this.state.isModalStackedOnTop !== e && this.setState({ isModalStackedOnTop: e });
     };
     unsubscribe() {
@@ -127,8 +127,8 @@ class O extends r.Component {
             e.ownerDocument?.removeEventListener("click", this.handleDocumentClick, !0),
             e.ownerDocument?.removeEventListener("scroll", this.handleScroll, !0),
             e.ownerDocument?.removeEventListener("scroll", this.handleStickyScroll, !0)),
-            this.context.windowDispatch.unsubscribe(T.jej.POPOUT_CLOSE, this.handleEscapeClose),
-            this.context.windowDispatch.unsubscribe(T.jej.POPOUT_CLOSE_AFTER_MODALS, this.handleEscapeClose),
+            this.context.windowDispatch.unsubscribe(S.jej.POPOUT_CLOSE, this.handleEscapeClose),
+            this.context.windowDispatch.unsubscribe(S.jej.POPOUT_CLOSE_AFTER_MODALS, this.handleEscapeClose),
             this.unsubscribeModalChanges?.(),
             (this.unsubscribeModalChanges = null));
     }
@@ -171,21 +171,21 @@ class O extends r.Component {
                 autoInvert: o,
                 fixed: d,
                 trackTargetPosition: c,
-                positionKey: A,
-                disablePointerEvents: f,
-                layerContext: I,
-                clickTrap: p = !1,
+                positionKey: f,
+                disablePointerEvents: h,
+                layerContext: p,
+                clickTrap: m = !1,
             } = this.props,
-            { isLoading: m, shouldShowLoadingState: g } = this.state;
-        return m && !g
+            { isLoading: g, shouldShowLoadingState: T } = this.state;
+        return g && !T
             ? null
             : (0, i.jsx)(u.Wd, {
-                  layerContext: I ?? h.uY,
-                  children: (0, i.jsx)(N.Consumer, {
+                  layerContext: p ?? I.uY,
+                  children: (0, i.jsx)(_.N.Consumer, {
                       children: (u) =>
-                          (0, i.jsx)(_.w, {
+                          (0, i.jsx)(E.w, {
                               theme: u ?? void 0,
-                              children: (0, i.jsx)(E.Q, {
+                              children: (0, i.jsx)(A.Q, {
                                   ref: this.layerRef,
                                   onMount: this.handlePopoutShow,
                                   onUnmount: this.handlePopoutHide,
@@ -201,10 +201,10 @@ class O extends r.Component {
                                   autoInvert: o,
                                   fixed: d,
                                   trackTargetPosition: c,
-                                  positionKey: A,
-                                  disablePointerEvents: f,
+                                  positionKey: f,
+                                  disablePointerEvents: h,
                                   onPositionChange: this.handlePopoutPositionChange,
-                                  clickTrap: p && !this.state.isModalStackedOnTop,
+                                  clickTrap: m && !this.state.isModalStackedOnTop,
                                   children: this.renderPopout,
                               }),
                           }),
@@ -212,10 +212,10 @@ class O extends r.Component {
               });
     }
     handlePopoutShow = () => {
-        this.context.windowDispatch.dispatch(T.jej.POPOUT_SHOW, this.props.popoutKey);
+        this.context.windowDispatch.dispatch(S.jej.POPOUT_SHOW, this.props.popoutKey);
     };
     handlePopoutHide = () => {
-        this.context.windowDispatch.dispatch(T.jej.POPOUT_HIDE, this.props.popoutKey);
+        this.context.windowDispatch.dispatch(S.jej.POPOUT_HIDE, this.props.popoutKey);
     };
     handleSetPopoutRef = (e) => {
         null != e && (this.popoutRef.current = e);
@@ -231,7 +231,7 @@ class O extends r.Component {
     }
     close = (e, t) => {
         let { onRequestClose: n, shouldShow: i } = this.props;
-        n?.(e, t) === S || (null == i && this.toggleShow(!1));
+        n?.(e, t) === N || (null == i && this.toggleShow(!1));
     };
     handleClick = (e) => {
         let { onShiftClick: t, shouldShow: n, onRequestOpen: i, onRequestClose: r } = this.props;
@@ -267,7 +267,7 @@ class O extends r.Component {
         let { ignoreModalClicks: t, closeOnClickOutside: n } = this.props;
         if (!1 === n) return !1;
         let i = this.domElementRef.current;
-        return !(null == i || (0, E.H)(i, e.target) || p.A.isOpen() || (t && (0, f.PD)(this.modalsAtOpen)));
+        return !(null == i || (0, A.H)(i, e.target) || m.A.isOpen() || (t && (0, h.PD)(this.modalsAtOpen)));
     }
     handleDocumentMouseDown = (e) => {
         this.isDismissingEventOutside(e) && (this.isValidClickStart = !0);
@@ -306,4 +306,4 @@ class O extends r.Component {
         });
     }, 1e3 / 60);
 }
-n.d(t, {}, { $n: O, NA: N, oU: S });
+n.d(t, {}, { $: O, o: N });

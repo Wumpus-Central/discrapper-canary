@@ -3,7 +3,7 @@ var n = t(477900),
     i = t(503698),
     u = t.n(i),
     s = t(38021),
-    d = t(453903),
+    d = t(633861),
     o = t(86182),
     a = t(77157),
     h = t(875741),
@@ -46,7 +46,7 @@ let y = Object.assign(
             { profileFrameStyle: S, profileFrameClassName: H } = (0, h.A)(M),
             L = (0, m.VI)(t?.banner),
             { theme: W } = (0, s.wR)(),
-            q = l.useContext(d.NA) ?? W;
+            q = l.useContext(d.N) ?? W;
         return (0, n.jsx)("div", {
             className: u()(f.A7, I, H, p, x && f.Gw, L && "has-animated-banner"),
             style: { ...k, ...S, ...N },
@@ -61,7 +61,7 @@ let y = Object.assign(
                         primaryColor: J,
                         secondaryColor: R,
                         userId: r.id,
-                        children: (0, n.jsx)(d.NA.Provider, { value: q, children: w }),
+                        children: (0, n.jsx)(d.N.Provider, { value: q, children: w }),
                     }),
                 }),
             }),

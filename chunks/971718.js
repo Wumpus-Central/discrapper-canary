@@ -3,9 +3,7 @@ e.exports = {
     yt: "streamPreviewWrapper_f4FLXc",
     Rh: "streamPreview_f4FLXc",
     H_: "streamPreviewHover_f4FLXc",
-    wI: "streamPreviewLiveIndicator_f4FLXc",
     hY: "popoutHeader_f4FLXc",
-    JB: "crossGuildHeader_f4FLXc",
     $f: "guildIcon_f4FLXc",
     gI: "guildDetails_f4FLXc",
     Ow: "voiceIcon_f4FLXc",
@@ -14,4 +12,5 @@ e.exports = {
     Kw: "channelNameText_f4FLXc",
     Bm: "popoutContent_f4FLXc",
     el: "avatarOverflow_f4FLXc",
+    tL: "activitySection_f4FLXc",
 };

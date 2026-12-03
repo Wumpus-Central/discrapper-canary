@@ -38,7 +38,7 @@ class E extends a.Component {
             spacing: C = 8,
             clickTrap: O = !1,
         } = this.props;
-        return (0, r.jsx)(o.$n, {
+        return (0, r.jsx)(o.$, {
             ref: this.ref,
             targetElementRef: this.props.targetElementRef,
             preload: _,

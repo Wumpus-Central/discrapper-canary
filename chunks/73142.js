@@ -1109,7 +1109,7 @@ function Q(e) {
                 }));
         },
         onRequestClose: function () {
-            if (A) return o.oU;
+            if (A) return o.o;
             c?.();
         },
         position: p ? "right" : "top",

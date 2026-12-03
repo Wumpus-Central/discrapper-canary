@@ -6,7 +6,7 @@ var l = a(477900),
     o = a(834730),
     d = a(140735),
     u = a(939249),
-    c = a(453903),
+    c = a(633861),
     m = a(517905),
     g = a(287809),
     p = a(685073),
@@ -138,7 +138,7 @@ let C = s.memo(function (e) {
                       badgeSize: f,
                       inline: C,
                   })
-                : (0, l.jsx)(c.NA.Provider, {
+                : (0, l.jsx)(c.N.Provider, {
                       value: null,
                       children: (0, l.jsx)(m.A, {
                           guildId: y,

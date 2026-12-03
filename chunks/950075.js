@@ -46,7 +46,7 @@ n.d(
                       spacing: 16,
                       shouldShow: !0,
                       onRequestClose: function (e, n) {
-                          if ("system:click_outside" === n ? y.current : x) return (C.current?.focus(), s.oU);
+                          if ("system:click_outside" === n ? y.current : x) return (C.current?.focus(), s.o);
                           (0, u.HW)(t);
                       },
                       renderPopout: () =>
