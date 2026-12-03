@@ -2696,7 +2696,7 @@ let lZ = {
 };
 var lY = a(270003),
     lK = a(691885),
-    lQ = a(508274),
+    lQ = a(79800),
     lJ = a(109802),
     l0 = a(885105);
 let l1 = [
@@ -2795,15 +2795,15 @@ function l3(e) {
             (0, o.jsx)(l4, {
                 title: "ColorPicker",
                 auxiliaryContentPosition: l,
-                children: (0, o.jsx)(lQ.sk, {
+                children: (0, o.jsx)(lQ._S, {
                     defaultColor: l2[0],
                     customColor: null,
                     colors: l2,
                     value: l2[0],
                     disabled: !0,
                     onChange: () => {},
-                    renderDefaultButton: (e) => (0, o.jsx)(lQ.fy, { ...e }),
-                    renderCustomButton: (e) => (0, o.jsx)(lQ.nJ, { ...e }),
+                    renderDefaultButton: (e) => (0, o.jsx)(lQ.Jg, { ...e }),
+                    renderCustomButton: (e) => (0, o.jsx)(lQ.N5, { ...e }),
                 }),
             }),
             (0, o.jsx)(l4, {

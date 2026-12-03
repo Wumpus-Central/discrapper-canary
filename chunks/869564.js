@@ -19,7 +19,7 @@ var l = n(477900),
     E = n(866665),
     C = n(408278),
     j = n(581925),
-    I = n(508274),
+    I = n(79800),
     S = n(123292),
     b = n(821609),
     y = n(775602),
@@ -395,7 +395,7 @@ function K(e) {
                                 (ef("pencil"), v("color"));
                             },
                             renderPopout: () =>
-                                (0, l.jsx)(I.VN, {
+                                (0, l.jsx)(I.H7, {
                                     value: (0, h.LX)(ea),
                                     onChange: (e) => {
                                         null != n && (0, f.cW)(t, { color: e });

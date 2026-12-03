@@ -1270,7 +1270,7 @@ var n1 = n(487233),
     n4 = n(317097),
     n2 = n(602853),
     n3 = n(265872),
-    n7 = n(508274),
+    n7 = n(79800),
     n8 = n(654107),
     n5 = n(930349);
 function n9(e) {
@@ -1286,7 +1286,7 @@ function n9(e) {
         g = l.useCallback((e) => (0, ty.p)({ accentColor: e }), []);
     return (0, i.jsx)(n3.Y, {
         targetElementRef: r,
-        renderPopout: (e) => (0, i.jsx)(n7.VN, { ...e, value: c, onChange: g, suggestedColors: o, showEyeDropper: !0 }),
+        renderPopout: (e) => (0, i.jsx)(n7.H7, { ...e, value: c, onChange: g, suggestedColors: o, showEyeDropper: !0 }),
         children: (e) =>
             (0, i.jsx)(n5.A, {
                 ...e,
@@ -2115,7 +2115,7 @@ function i5(e) {
         shouldShow: a,
         onRequestOpen: o,
         onRequestClose: d,
-        renderPopout: (e) => (0, i.jsx)(n7.VN, { ...e, value: t, onChange: u, suggestedColors: r, showEyeDropper: !0 }),
+        renderPopout: (e) => (0, i.jsx)(n7.H7, { ...e, value: t, onChange: u, suggestedColors: r, showEyeDropper: !0 }),
         children: (e) => {
             let { onClick: r, ...a } = e;
             return (0, i.jsx)(i8, {
