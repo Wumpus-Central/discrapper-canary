@@ -9,35 +9,45 @@
                 socket = null;
                 supportsPublishOptions = !1;
                 open(e) {
-                    let { url: t, ticket: n, templateId: r, onEvent: s, onPong: i, onClose: o, onError: l } = e;
+                    let {
+                        url: t,
+                        ticket: n,
+                        templateId: r,
+                        builder: s = !1,
+                        onEvent: i,
+                        onPong: o,
+                        onClose: l,
+                        onError: a,
+                    } = e;
                     this.close();
-                    let a = t.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:"),
-                        c = new URLSearchParams({
+                    let c = t.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:"),
+                        d = new URLSearchParams({
                             ticket: n,
                             debug: "on_demand",
                             preview_add_bot_prompt: "1",
                             ...(null != r ? { template: r } : {}),
+                            builder: s ? "1" : "0",
                         }),
-                        d = new WebSocket(`${a}/agent/ws?${c}`);
-                    ((this.socket = d),
-                        d.addEventListener("message", (e) => {
+                        u = new WebSocket(`${c}/agent/ws?${d}`);
+                    ((this.socket = u),
+                        u.addEventListener("message", (e) => {
                             let t;
-                            if (this.socket === d) {
-                                if ("pong" === e.data) return void i?.();
+                            if (this.socket === u) {
+                                if ("pong" === e.data) return void o?.();
                                 try {
                                     t = JSON.parse(e.data);
                                 } catch (e) {
                                     console.error("[conjure] ws frame parse failed", e);
                                     return;
                                 }
-                                ("hello" === t.type && (this.supportsPublishOptions = !0 === t.publish_options), s(t));
+                                ("hello" === t.type && (this.supportsPublishOptions = !0 === t.publish_options), i(t));
                             }
                         }),
-                        d.addEventListener("error", (e) => {
-                            this.socket === d && l?.(e);
+                        u.addEventListener("error", (e) => {
+                            this.socket === u && a?.(e);
                         }),
-                        d.addEventListener("close", () => {
-                            this.socket === d && o?.();
+                        u.addEventListener("close", () => {
+                            this.socket === u && l?.();
                         }));
                 }
                 sendPublishScheduleMessage(e) {
@@ -224,10 +234,23 @@
                         throw Error("WebSocket not open");
                     this.socket.send(JSON.stringify(e));
                 }
-                sendPreviewBotAnswer(e, t) {
+                sendBuilderOpened() {
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
                         throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "preview_bot_answer", id: e, answer: t }));
+                    this.socket.send(JSON.stringify({ type: "builder_opened" }));
+                }
+                sendPreviewBotAnswer(e, t) {
+                    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [];
+                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
+                        throw Error("WebSocket not open");
+                    this.socket.send(
+                        JSON.stringify({
+                            type: "preview_bot_answer",
+                            id: e,
+                            answer: t,
+                            ...(n.length > 0 ? { allowed: n } : {}),
+                        }),
+                    );
                 }
                 sendRestartSandbox() {
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)

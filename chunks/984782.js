@@ -1,16 +1,16 @@
 var l = t(951178),
-    a = t(811587),
-    u = t(258576),
+    u = t(811587),
+    a = t(258576),
     r = t(792996);
 let i = [
-        [l.q7.BOT, u.default.UnoAgo],
-        [l.q7.ACTIVITY, u.default["I88/iG"]],
-        [l.q7.VOICE_CHANNEL, u.default.skjf5I],
-        [l.q7.PROFILE_WIDGET, u.default.gXY1x1],
-        [l.q7.AUTOMOD, u.default.Q9ruoM],
-        [l.q7.OVERLAY, u.default.KR5R34],
+        [l.q7.BOT, a.default.UnoAgo],
+        [l.q7.ACTIVITY, a.default["I88/iG"]],
+        [l.q7.VOICE_CHANNEL, a.default.skjf5I],
+        [l.q7.PROFILE_WIDGET, a.default.gXY1x1],
+        [l.q7.AUTOMOD, a.default.Q9ruoM],
+        [l.q7.OVERLAY, a.default.KR5R34],
     ],
-    s = { screen_capture: u.default["8/7kE7"], connect_user_to_voice: u.default.uvDWXa },
+    s = { screen_capture: a.default["8/7kE7"], connect_user_to_voice: a.default.uvDWXa },
     c = new Set([
         l.q7.APP_CHANNEL,
         ...i.map((e) => {
@@ -27,7 +27,7 @@ t.d(
     {},
     {
         Dy: function (e, n, t) {
-            var a;
+            var u;
             let s,
                 c = [...new Set([...(e.preview_supported_surfaces ?? []), ...(e.supported_surfaces ?? [])])],
                 p = "adds_surfaces" === t ? f(e) : [],
@@ -52,18 +52,18 @@ t.d(
                                 {
                                     key: "channel",
                                     icon: "app_channel",
-                                    label: r.intl.string(u.default.xI4N6Q),
+                                    label: r.intl.string(a.default.xI4N6Q),
                                     isNew: p.includes(h),
                                     creates: !d && ("first_publish" === t || p.includes(h)),
                                 },
                             ]
                           : [],
-                w = ((a = v.length > 0 && d ? c.filter((e) => e !== l.q7.ACTIVITY) : c),
+                g = ((u = v.length > 0 && d ? c.filter((e) => e !== l.q7.ACTIVITY) : c),
                 (0 ===
                     (s = i.filter((e) => {
                         let [n] = e;
-                        return a.includes(n);
-                    })).length && a.includes(l.q7.APPLICATION_COMMANDS)
+                        return u.includes(n);
+                    })).length && u.includes(l.q7.APPLICATION_COMMANDS)
                     ? i.filter((e) => {
                           let [n] = e;
                           return n === l.q7.BOT;
@@ -76,13 +76,13 @@ t.d(
                     let { surface: n, label: t } = e;
                     return { key: `surface:${n}`, icon: n, label: t, isNew: p.includes(n), creates: !1 };
                 });
-            return [...v, ...w];
+            return [...v, ...g];
         },
-        a1: function (e, n) {
+        a1: function (e, n, t) {
             return null == n || !0 === n.safetyHold
                 ? null
-                : (0, a.l)(n.publishState)
-                  ? f(e).length > 0 || (n.newAppChannels ?? []).length > 0
+                : (0, u.l)(n.publishState)
+                  ? f(e).length > 0 || (n.newAppChannels ?? []).length > 0 || null != t
                       ? "adds_surfaces"
                       : null
                   : "first_publish";

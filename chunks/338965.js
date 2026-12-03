@@ -451,8 +451,8 @@ var eF = n(581007),
     e6 = n(828162),
     e2 = n(517352),
     e9 = n(641436),
-    e5 = n(912510),
-    e4 = n(247806);
+    e4 = n(912510),
+    e5 = n(247806);
 function e7(e) {
     let { indicator: t } = e;
     if (null == t) return null;
@@ -530,16 +530,16 @@ let e8 = { animation: { BEG: 0, END: 75 }, LOOP: { BEG: 76, END: 376 } },
             children: [
                 (0, r.jsx)(ed.G, {
                     ref: A,
-                    className: e4.kL,
+                    className: e5.kL,
                     id: `skill-trees-${t}`,
                     renderIcon: (e) => (0, r.jsx)(e$.BoostGemIcon, { size: "md", className: e, color: "currentColor" }),
                     background:
                         N &&
                         (0, r.jsx)("div", {
-                            className: e4.Fi,
+                            className: e5.Fi,
                             children: (0, r.jsx)(eZ.t, {
                                 nextScene: null == I ? "animation" : "LOOP",
-                                className: e4.UU,
+                                className: e5.UU,
                                 sceneSegments: e8,
                                 importData: () => n.e(90188).then(n.t.bind(n, 217762, 19)),
                                 onScenePlay: b,
@@ -547,8 +547,8 @@ let e8 = { animation: { BEG: 0, END: 75 }, LOOP: { BEG: 76, END: 376 } },
                             }),
                         }),
                     text: (0, r.jsx)("span", {
-                        className: eM()({ [e4.A7]: l?.showUnread === !0 }),
-                        children: eg.intl.string(e5.default.yv3DJJ),
+                        className: eM()({ [e5.A7]: l?.showUnread === !0 }),
+                        children: eg.intl.string(e4.default.yv3DJJ),
                     }),
                     selected: i,
                     onClick: u,
@@ -637,7 +637,7 @@ let tA = (e) => {
                                 (0, r.jsx)(ti.E, {
                                     className: tg.Qq,
                                     variant: "body-xs/semibold",
-                                    children: eg.intl.string(e5.default.NI6Ihe),
+                                    children: eg.intl.string(e4.default.NI6Ihe),
                                 }),
                                 i >= n &&
                                     (0, r.jsx)(ti.E, {
@@ -654,8 +654,8 @@ let tA = (e) => {
                                     className: eM()(tg.Qq, tg.ue),
                                     variant: "body-xs/semibold",
                                     children: o
-                                        ? eg.intl.formatToPlainString(e5.default["Ehpq+7"], { appliedBoostCount: t })
-                                        : eg.intl.formatToPlainString(e5.default["/rbPDs"], {
+                                        ? eg.intl.formatToPlainString(e4.default["Ehpq+7"], { appliedBoostCount: t })
+                                        : eg.intl.formatToPlainString(e4.default["/rbPDs"], {
                                               appliedBoostCount: t,
                                               maxBoostCount: n,
                                           }),
@@ -760,8 +760,8 @@ var tv = n(787541),
     t6 = n(559106),
     t2 = n(847374),
     t9 = n(285796),
-    t5 = n(983851),
-    t4 = n(914430),
+    t4 = n(983851),
+    t5 = n(914430),
     t7 = n(47167),
     t8 = n(485947),
     ne = n(970853),
@@ -806,7 +806,7 @@ let no = F(
                 C = (0, t7.Ay)(i);
             t = null != u ? (d > u ? ns.mU : ns.TR) : ns.fx;
             let E = a.useCallback(() => {
-                    f ? (0, t4.fh)(i.id) : (0, t4.Gv)(i.id);
+                    f ? (0, t5.fh)(i.id) : (0, t5.Gv)(i.id);
                 }, [i.id, f]),
                 x = a.useCallback(
                     (e) => {
@@ -1001,7 +1001,7 @@ let no = F(
                 variant: "secondary",
                 fullWidth: !0,
                 onClick: i,
-                icon: t5.VoiceNormalIcon,
+                icon: t4.VoiceNormalIcon,
                 text: n ? eg.intl.string(eg.t["/eB9Bg"]) : eg.intl.string(eg.t.Q2gPWl),
             }),
         });
@@ -1230,7 +1230,7 @@ function nW(e) {
                     onClick: s,
                     tabIndex: n,
                     "aria-label": eg.intl.string(eg.t["96ANUN"]),
-                    children: (0, r.jsx)(t5.VoiceNormalIcon, { size: "xs", color: "currentColor", className: ef.gE }),
+                    children: (0, r.jsx)(t4.VoiceNormalIcon, { size: "xs", color: "currentColor", className: ef.gE }),
                 }),
             }),
             (0, r.jsx)(ei.m, {
@@ -1308,7 +1308,7 @@ function n3(e) {
 var n6 = n(588224),
     n2 = n(672812),
     n9 = n(447199);
-function n5(e) {
+function n4(e) {
     let { thread: t, countInVoice: n, hasVideo: i, mentionCount: l, isMentionLowImportance: s } = e,
         a = n > 0 && t.userLimit > 0,
         o = nX(l);
@@ -1322,7 +1322,7 @@ function n5(e) {
           })
         : null;
 }
-function n4(e) {
+function n5(e) {
     let { style: t, withGuildIcon: n, inverted: i } = e,
         l = { className: eM()(n9.GI, { [n9.a7]: n }, { [n9.BJ]: i }), style: t },
         { density: s } = (0, E.wR)();
@@ -1458,10 +1458,10 @@ let n7 = a.memo(function (e) {
         role: S,
         className: eM()(ef.fx, { [ef.wH]: i }),
         children: [
-            (0, r.jsx)(n4, { withGuildIcon: o }),
+            (0, r.jsx)(n5, { withGuildIcon: o }),
             s
                 ? null
-                : (0, r.jsx)(n4, {
+                : (0, r.jsx)(n5, {
                       withGuildIcon: o,
                       inverted: !0,
                       style: { transform: "rotateX(180deg) translateY(-9px)" },
@@ -1505,7 +1505,7 @@ let n7 = a.memo(function (e) {
                                         onClick: nq.dG,
                                         onKeyDown: nq.dG,
                                         children: [
-                                            (0, r.jsx)(n5, {
+                                            (0, r.jsx)(n4, {
                                                 thread: t,
                                                 countInVoice: I,
                                                 hasVideo: u,
@@ -1635,9 +1635,9 @@ let ir = a.memo(function (e) {
                                 n.e(753376),
                                 n.e(916519),
                                 n.e(46233),
-                                n.e(895269),
+                                n.e(36509),
                                 n.e(659089),
-                                n.e(645207),
+                                n.e(708747),
                                 n.e(241989),
                                 n.e(397605),
                                 n.e(385540),
@@ -1659,8 +1659,8 @@ let ir = a.memo(function (e) {
         role: m,
         className: eM()(ef.fx, ie.nM, { [ef.wH]: s }),
         children: [
-            (0, r.jsx)(n4, {}),
-            l ? null : (0, r.jsx)(n4, { inverted: !0, style: ii }),
+            (0, r.jsx)(n5, {}),
+            l ? null : (0, r.jsx)(n5, { inverted: !0, style: ii }),
             h ? (0, r.jsx)("div", { className: eM()(n2.gy, n2.WS, ie.gy) }) : null,
             (0, r.jsx)(t6.vN, {
                 focusTarget: A,
@@ -2333,7 +2333,7 @@ let i2 = a.memo(function (e) {
           });
 });
 var i9 = n(581925);
-function i5(e) {
+function i4(e) {
     let { guild: t, selected: n } = e;
     return (0, r.jsx)(ed.G, {
         id: `official-messages-page-${t.id}`,
@@ -2345,12 +2345,12 @@ function i5(e) {
         },
     });
 }
-var i4 = n(514179);
+var i5 = n(514179);
 function i7(e) {
     let { guild: t, selected: i } = e;
     return (0, r.jsx)(ed.G, {
         id: `subscriptions-${t.id}`,
-        renderIcon: (e) => (0, r.jsx)(i4.A, { className: e }),
+        renderIcon: (e) => (0, r.jsx)(i5.A, { className: e }),
         text: eg.intl.string(eg.t["KzCF/6"]),
         selected: i,
         onClick: function () {
@@ -3120,8 +3120,8 @@ let l2 = F(
             s = (0, lg.BX)("StoreChannel");
         return (0, r.jsx)(l2, { ...l, ...e, shouldEnlargeTargets: s });
     });
-var l5 = n(811024),
-    l4 = n(323073),
+var l4 = n(811024),
+    l5 = n(323073),
     l7 = n(911040);
 function l8(e) {
     if (null == e) return null;
@@ -3830,8 +3830,8 @@ function sV(e) {
         g = (0, h.bG)([iq.A], () => iq.A.shouldIndicateNewChannel(n.id, t.id)),
         { needSubscriptionToAccess: A, isSubscriptionGated: f } = (0, nP.A)(t.id),
         p = (0, h.bG)([V.Ay], () => V.Ay.isFavorite(n.id, t.id)),
-        C = (0, l4.ni)(t),
-        E = (0, l5.Gp)(t.id),
+        C = (0, l5.ni)(t),
+        E = (0, l4.Gp)(t.id),
         x = lQ({
             channel: t,
             isChannelCollapsed: !1,
@@ -4088,8 +4088,8 @@ let s9 = new s2(tr.h, {
     USER_GUILD_SETTINGS_GUILD_UPDATE: s6,
     USER_GUILD_SETTINGS_GUILD_AND_CHANNELS_UPDATE: s6,
 });
-var s5 = n(350536);
-let s4 = { friction: 30, tension: 300 };
+var s4 = n(350536);
+let s5 = { friction: 30, tension: 300 };
 function s7(e) {
     let { guildChannels: t, jumpToVoiceChannels: n } = e,
         i = t.getCategoryFromSection(t.voiceChannelsSectionNumber),
@@ -4103,24 +4103,24 @@ function s7(e) {
         o = i?.getChannelRecords() ?? [],
         d = (0, nN.fK)({ channels: o, selectedChannelId: null, selectedVoiceChannelId: null, voiceStates: l });
     return (0, r.jsxs)(el.D, {
-        className: eM()(s5.M0, s5.OF),
+        className: eM()(s4.M0, s4.OF),
         onClick: s,
         children: [
-            (0, r.jsx)(t5.VoiceNormalIcon, {
+            (0, r.jsx)(t4.VoiceNormalIcon, {
                 size: "custom",
-                className: s5.Gs,
+                className: s4.Gs,
                 width: 14,
                 height: 14,
                 color: "currentColor",
             }),
             (0, r.jsx)(ti.E, {
                 variant: "body-xs/semibold",
-                className: s5.pM,
+                className: s4.pM,
                 children: eg.intl.format(eg.t["fDlr+F"], { count: d.length }),
             }),
             (0, r.jsx)(sk.A, {
                 guildId: t.id,
-                className: s5.J$,
+                className: s4.J$,
                 users: d.slice(0, 4),
                 renderMoreUsers: () => null,
                 max: 4,
@@ -4138,7 +4138,7 @@ function s8(e) {
         f = (0, tn.z)(
             {
                 to: { transform: A ? ("bottom" === t ? "translateY(180%)" : "translateY(-180%)") : "translateY(0%)" },
-                config: s4,
+                config: s5,
             },
             c ? "respect-motion-settings" : "animate-never",
         ),
@@ -4149,51 +4149,51 @@ function s8(e) {
             [s, g],
         );
     return (0, r.jsx)("div", {
-        className: eM()(s5.kL, { [s5.Mn]: "top" === t, [s5.sQ]: "bottom" === t }),
+        className: eM()(s4.kL, { [s4.Mn]: "top" === t, [s4.sQ]: "bottom" === t }),
         children: (0, r.jsx)(tt.animated.div, {
-            className: s5.pK,
+            className: s4.pK,
             style: f,
             "aria-hidden": A,
             children: (function () {
                 switch (u) {
                     case sF.HIDDEN:
-                        return (0, r.jsx)("div", { className: eM()(s5.M0, s5.Te) });
+                        return (0, r.jsx)("div", { className: eM()(s4.M0, s4.Te) });
                     case sF.UNREAD:
                         return (0, r.jsxs)(el.D, {
-                            className: s5.M0,
+                            className: s4.M0,
                             onClick: p,
                             children: [
                                 "bottom" === t
                                     ? (0, r.jsx)(t2.ChevronSmallDownIcon, {
                                           size: "custom",
                                           color: "currentColor",
-                                          className: s5.z_,
+                                          className: s4.z_,
                                           height: 14,
                                           width: 14,
                                       })
                                     : (0, r.jsx)(sH.ChevronSmallUpIcon, {
                                           size: "custom",
                                           color: "currentColor",
-                                          className: s5.z_,
+                                          className: s4.z_,
                                           height: 14,
                                           width: 14,
                                       }),
                                 (0, r.jsx)(ti.E, {
                                     variant: "body-xs/semibold",
                                     color: "interactive-text-default",
-                                    className: s5.pM,
+                                    className: s4.pM,
                                     children: eg.intl.string(eg.t.FCRiT3),
                                 }),
                             ],
                         });
                     case sF.MENTIONS:
                         return (0, r.jsx)(el.D, {
-                            className: eM()(s5.M0, s5.vU),
+                            className: eM()(s4.M0, s4.vU),
                             onClick: p,
                             children: (0, r.jsx)(ti.E, {
                                 variant: "body-xs/semibold",
                                 color: "badge-primary-text",
-                                className: s5.pM,
+                                className: s4.pM,
                                 children: eg.intl.format(eg.t.EQcLyp, { count: m }),
                             }),
                         });
@@ -5300,7 +5300,7 @@ class rH extends a.PureComponent {
                     );
                 case tQ.n.GUILD_OFFICIAL_MESSAGES:
                     return (0, r.jsx)(
-                        i5,
+                        i4,
                         { guild: i, selected: s === eu.VV.GUILD_OFFICIAL_MESSAGES },
                         tQ.n.GUILD_OFFICIAL_MESSAGES,
                     );

@@ -1,28 +1,31 @@
-t.d(n, { A: () => d, K: () => o });
+t.d(n, { A: () => C, K: () => h });
 var l = t(582128),
+    u = t(71393),
     a = t(260498),
-    u = t(29790),
-    r = t(722701),
-    i = t(984782),
-    s = t(477900),
-    c = t(192308);
-let f = "conjure-publish";
-var p = t(769732);
-function o(e, n, l) {
+    r = t(426035),
+    i = t(29790),
+    s = t(722701),
+    c = t(984782),
+    f = t(477900),
+    p = t(192308);
+let o = "conjure-publish";
+var d = t(738604);
+function h(e, n, l) {
     if (
         (function (e, n) {
             let t = a.Ay.getProject(e);
-            if (null == t || !0 === n.busy || (0, p.t8)(e) || r.A.isProjectPublishing(e)) return !1;
-            let l = r.A.getPublishStatus(e);
-            return null != (0, i.a1)(t, l) || (l?.safetyHold !== !0 && (0, u.oH)(l?.views));
+            if (null == t || !0 === n.busy || (0, d.t8)(e) || s.A.isProjectPublishing(e)) return !1;
+            let l = s.A.getPublishStatus(e),
+                f = (0, r.P8)(t, null == t.guild_id ? null : u.A.getGuild(t.guild_id), a.Ay.getIntegrationStatus(e));
+            return null != (0, c.a1)(t, l, f) || (l?.safetyHold !== !0 && (0, i.oH)(l?.views));
         })(e, l)
     ) {
-        var o;
-        let a, u;
-        return void ((o = { projectId: e, publishOptions: l, entryPoint: n }),
-        (a = (0, c.lx)()),
-        (u = { current: !1 }),
-        (0, c.mM)(
+        var h;
+        let u, a;
+        return void ((h = { projectId: e, publishOptions: l, entryPoint: n }),
+        (u = (0, p.lx)()),
+        (a = { current: !1 }),
+        (0, p.mM)(
             async () => {
                 let { default: e } = await Promise.all([
                     t.e(354042),
@@ -42,32 +45,32 @@ function o(e, n, l) {
                     t.e(322408),
                     t.e(560114),
                 ]).then(t.bind(t, 516681));
-                return (n) => (0, s.jsx)(e, { ...n, ...o, savingRef: u });
+                return (n) => (0, f.jsx)(e, { ...n, ...h, savingRef: a });
             },
             {
-                modalKey: f,
-                contextKey: a,
+                modalKey: o,
+                contextKey: u,
                 onCloseRequest: () => {
-                    u.current || (0, c.Oo)(f, a);
+                    a.current || (0, p.Oo)(o, u);
                 },
             },
         ));
     }
     !(async function (e, n, t) {
         try {
-            await (0, p.FZ)(e, n, t);
+            await (0, d.FZ)(e, n, t);
         } catch (n) {
             console.error("[conjure] publish action failed", e, n);
         }
     })(e, n, l);
 }
-function d(e, n, t) {
-    let a = l.useContext(p.bI),
-        u = t ?? a;
+function C(e, n, t) {
+    let u = l.useContext(d.bI),
+        a = t ?? u;
     return l.useCallback(
         (t) => {
-            null == e || null == n || null == u || n.disabled || o(e, t, u);
+            null == e || null == n || null == a || n.disabled || h(e, t, a);
         },
-        [e, n, u],
+        [e, n, a],
     );
 }

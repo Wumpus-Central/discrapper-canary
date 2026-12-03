@@ -1,15 +1,15 @@
 (n.d(t, {
-    Bn: () => ey,
-    Ay: () => eT,
-    ensureConnection: () => el,
-    fu: () => eu,
-    P6: () => e_,
-    y5: () => eE,
-    dv: () => ea,
-    Wx: () => ec,
-    r2: () => ep,
-    Rw: () => es,
-    re: () => ed,
+    Bn: () => eO,
+    Ay: () => eN,
+    ensureConnection: () => ec,
+    fu: () => eh,
+    P6: () => eg,
+    y5: () => ey,
+    dv: () => ed,
+    Wx: () => eu,
+    r2: () => e_,
+    Rw: () => eo,
+    re: () => ep,
 }),
     n(321073));
 var r = n(158390),
@@ -28,19 +28,20 @@ var r = n(158390),
     g = n(788493),
     E = n(821759),
     S = n(223347),
-    y = n(392739),
-    m = n(463660),
-    T = n(141299),
-    O = n(260498),
-    b = n(233470),
-    N = n(962998),
-    C = n(991238),
-    k = n(416473),
-    w = n(525530),
-    R = n(743082),
-    A = n(385081),
-    v = n(519325);
-class U {
+    y = n(378749),
+    m = n(392739),
+    T = n(463660),
+    O = n(141299),
+    b = n(260498),
+    N = n(233470),
+    C = n(962998),
+    w = n(991238),
+    R = n(416473),
+    k = n(525530),
+    A = n(743082),
+    v = n(385081),
+    U = n(519325);
+class P {
     sendPing;
     onDead;
     interval = null;
@@ -88,10 +89,10 @@ class U {
         (null != this.expeditedTimeout && clearTimeout(this.expeditedTimeout), (this.expeditedTimeout = null));
     }
 }
-var P = n(736553),
-    I = n(382541);
+var I = n(736553),
+    J = n(382541);
 n(205816);
-let J = {
+let D = {
     app_build_request: !0,
     app_profile_updated: !0,
     assistant_delta: !0,
@@ -140,12 +141,12 @@ let J = {
     turn_result: !0,
     usage: !0,
 };
-var D = n(649121),
-    M = n(975189),
-    H = n(77729),
-    L = n(209489),
-    x = n(723702);
-let j = !1;
+var M = n(649121),
+    H = n(975189),
+    L = n(77729),
+    x = n(209489),
+    j = n(723702);
+let W = !1;
 (n(643210),
     n(285411),
     n(209695),
@@ -159,34 +160,35 @@ let j = !1;
     n(442331),
     n(427123),
     n(677683));
-let G = new Map(),
-    W = new Map(),
-    B = new Set();
-function q(e, t) {
+let B = new Map(),
+    G = new Map(),
+    q = new Set(),
+    $ = new Set();
+function V(e, t) {
     i.h.dispatch({ type: "CONJURE_CHAT_CONN_STATE", projectId: e, connState: t });
 }
-function $(e) {
+function Y(e) {
     return `optimistic:${e}`;
 }
 let F = new Map();
-function Y(e, t) {
+function K(e, t) {
     let { content: n, nonce: r, attachments: s } = t;
     (F.set(r, l.default.getCurrentUser()?.id),
         i.h.dispatch({
             type: "CONJURE_CHAT_MESSAGE_APPEND",
             projectId: e,
             content: n,
-            id: $(r),
+            id: Y(r),
             userId: l.default.getCurrentUser()?.id,
             timestamp: new Date().toISOString(),
             attachments: s,
         }));
 }
-function V(e, t, n) {
+function z(e, t, n) {
     let r = t.pendingSends;
-    for (let s of ((t.pendingSends = []), r)) (Y(e, s), (0, d.Gu)(e, n));
+    for (let s of ((t.pendingSends = []), r)) (K(e, s), (0, d.Gu)(e, n));
 }
-let K = {
+let Q = {
         ...a.m,
         ...d.NW,
         ..._.eI,
@@ -194,16 +196,16 @@ let K = {
         ...g.U,
         ...E.j,
         ...S.p,
-        ...m.VY,
-        ...T.lD,
-        ...N.qy,
-        ...C.Wh,
-        ...k.Rd,
-        ...w.ow,
-        ...R.WO,
+        ...T.VY,
+        ...O.lD,
+        ...C.qy,
+        ...w.Wh,
+        ...R.Rd,
+        ...k.ow,
+        ...A.WO,
         ...p.V5,
     },
-    z = {
+    X = {
         ...{
             app_build_request(e, t) {
                 let { projectId: n } = t;
@@ -218,22 +220,22 @@ let K = {
         },
         ...d.Un,
         ..._.d5,
-        ...m.uk,
+        ...T.uk,
         ...{
             project_named(e, t) {
                 let { projectId: n } = t,
-                    r = O.Ay.getProject(n);
+                    r = b.Ay.getProject(n);
                 (null != r &&
                     null != e.name &&
                     i.h.dispatch({ type: "CONJURE_PROJECT_UPDATE_SUCCESS", project: { ...r, name: e.name } }),
-                    (0, b._b)(n).catch(() => {}));
+                    (0, N._b)(n).catch(() => {}));
             },
             app_profile_updated(e, t) {
                 let { projectId: n } = t;
-                (0, b._b)(n).catch(() => {});
+                (0, N._b)(n).catch(() => {});
             },
         },
-        ...N.rS,
+        ...C.rS,
         ...{
             spend_limit(e, t) {
                 let { projectId: n } = t;
@@ -246,8 +248,9 @@ let K = {
             },
         },
     },
-    Q = new Set([
+    Z = new Set([
         "hello",
+        "preview_bot_ready",
         "history",
         "capture_preview",
         "control_preview",
@@ -259,42 +262,42 @@ let K = {
         "host_approvals",
         "preview_add_bot_prompt",
     ]);
-function X(e, t, n) {
+function ee(e, t, n) {
     ((t.runningTurnId = n), i.h.dispatch({ type: "CONJURE_CHAT_RUNNING_TURN_SET", projectId: e, turnId: n }));
 }
-function Z(e, t) {
+function et(e, t) {
     (t.heartbeat.stop(),
-    (0, N.Mz)(e, "Connection closed before the publish result arrived"),
-    (0, k.Fc)(e),
-    (0, C.yv)(e),
-    (0, N.BC)(e, "Connection closed before the draft arrived"),
-    (0, N.Nc)(e),
-    (0, y.RP)(e),
+    (0, C.Mz)(e, "Connection closed before the publish result arrived"),
+    (0, R.Fc)(e),
+    (0, w.yv)(e),
+    (0, C.BC)(e, "Connection closed before the draft arrived"),
+    (0, C.Nc)(e),
+    (0, m.RP)(e),
     t.disposed)
-        ? q(e, "closed")
+        ? V(e, "closed")
         : t.helloSeen
-          ? ((t.reconnectPending = !0), q(e, "connecting"), t.backoff.fail(() => ee(e)))
-          : (q(e, "closed"),
-            V(e, t, "Connection closed before the message was sent"),
+          ? ((t.reconnectPending = !0), V(e, "connecting"), t.backoff.fail(() => en(e)))
+          : (V(e, "closed"),
+            z(e, t, "Connection closed before the message was sent"),
             (t.pendingModelSettings = null),
             (t.pendingTemplatePrep = null));
 }
-function ee(e) {
+function en(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null,
-        n = G.get(e);
+        n = B.get(e);
     if (null == n) {
         var s;
-        let t = new P.u();
-        ((ef ??= setInterval(eS, 6e4)),
+        let t = new I.u();
+        ((eE ??= setInterval(eT, 6e4)),
             (n = {
                 lastUsedAt: Date.now(),
                 ws: t,
                 backoff: new r.A(1e3, 3e4),
-                heartbeat: new U(
+                heartbeat: new P(
                     () => t.sendPing(),
                     () => {
-                        let t = G.get(e);
-                        null != t && (t.ws.close(), Z(e, t));
+                        let t = B.get(e);
+                        null != t && (t.ws.close(), et(e, t));
                     },
                 ),
                 helloSeen: !1,
@@ -308,14 +311,15 @@ function ee(e) {
                 debugOnDemand: !1,
                 endedTurnIds: new Set(),
                 accessRefusedUserId: null,
+                builderAnnounced: !1,
             }),
-            G.set(e, n),
-            (0, M.Sm)(e, n.ws),
-            (s = et),
-            !j &&
-                ((j = !0),
-                (0, x.xl)() && H.A.powerMonitor.on("resume", s),
-                L.A.addOnlineCallback(s),
+            B.set(e, n),
+            (0, H.Sm)(e, n.ws),
+            (s = er),
+            !W &&
+                ((W = !0),
+                (0, j.xl)() && L.A.powerMonitor.on("resume", s),
+                x.A.addOnlineCallback(s),
                 "u" > typeof document &&
                     document.addEventListener("visibilitychange", () => {
                         "visible" === document.visibilityState && s();
@@ -325,34 +329,37 @@ function ee(e) {
     ((o.warmTemplateId = t ?? o.warmTemplateId),
         (o.pendingEvents = []),
         (o.helloSeen = !1),
+        (o.builderAnnounced = eS.has(e)),
+        $.delete(e),
         (o.debugOnDemand = !1),
         (o.runningTurnId = void 0),
         o.endedTurnIds.clear(),
         (o.disposed = !1),
         (o.reconnectPending = !1),
         o.heartbeat.stop(),
-        q(e, "connecting"),
+        V(e, "connecting"),
         (async function (e, t) {
-            (t.ws.close(), t.helloSeen && (0, I.$Y)(e));
+            (t.ws.close(), t.helloSeen && (0, J.$Y)(e));
             let n = l.default.getCurrentUser()?.id ?? null;
             try {
-                let { ticket: n, baseUrl: r } = await (0, I.dv)(e);
+                let { ticket: n, baseUrl: r } = await (0, J.dv)(e);
                 if (t.disposed) return;
                 t.ws.open({
                     url: r,
                     ticket: n,
                     templateId: t.warmTemplateId ?? void 0,
+                    builder: t.builderAnnounced,
                     onEvent: (n) => {
                         (t.heartbeat.received(),
                             (function e(t, n, r) {
                                 if (
-                                    (console.debug("[conjure] ws event", r.type), !Q.has(r.type) && "open" !== W.get(t))
+                                    (console.debug("[conjure] ws event", r.type), !Z.has(r.type) && "open" !== G.get(t))
                                 )
                                     return void n.pendingEvents.push(r);
                                 let s = { projectId: t, ws: n.ws };
                                 switch (r.type) {
                                     case "history_page":
-                                        if (r.requested !== eh.get(t) || (eh.delete(t), !0 === r.failed)) return;
+                                        if (r.requested !== ef.get(t) || (ef.delete(t), !0 === r.failed)) return;
                                         i.h.dispatch({
                                             type: "CONJURE_CHAT_HISTORY_PREPEND",
                                             projectId: t,
@@ -365,7 +372,12 @@ function ee(e) {
                                             (n.warmTemplateId = null),
                                             (n.debugOnDemand = !0 === r.debug_on_demand),
                                             n.backoff.succeed(),
-                                            !0 === r.heartbeat && n.heartbeat.start());
+                                            !0 === r.heartbeat && n.heartbeat.start(),
+                                            eS.has(t) && em(n));
+                                        return;
+                                    case "preview_bot_ready":
+                                        (i.h.dispatch({ type: "CONJURE_PREVIEW_BOT_READY", projectId: t }),
+                                            r.checked && (0, y.g)(t));
                                         return;
                                     case "history": {
                                         let s = (r.messages ?? []).slice();
@@ -376,11 +388,11 @@ function ee(e) {
                                             cursor: !0 === r.has_more ? (r.cursor ?? null) : null,
                                             degraded: !0 === r.degraded,
                                         }),
-                                            void 0 !== r.active_turn_id && X(t, n, r.active_turn_id),
-                                            eh.delete(t));
+                                            void 0 !== r.active_turn_id && ee(t, n, r.active_turn_id),
+                                            ef.delete(t));
                                         let o = n.pendingEvents;
-                                        for (let r of ((n.pendingEvents = []), q(t, "open"), o)) e(t, n, r);
-                                        (en.get(t) ?? 0) > 0 && er(t, n);
+                                        for (let r of ((n.pendingEvents = []), V(t, "open"), o)) e(t, n, r);
+                                        (es.get(t) ?? 0) > 0 && ei(t, n);
                                         let l = n.pendingModelSettings;
                                         if (((n.pendingModelSettings = null), null != l))
                                             try {
@@ -400,7 +412,7 @@ function ee(e) {
                                                 })(n, a));
                                         let c = n.pendingSends;
                                         for (let e of ((n.pendingSends = []), c)) {
-                                            Y(t, e);
+                                            K(t, e);
                                             try {
                                                 n.ws.sendUserMessage(
                                                     e.content,
@@ -436,7 +448,7 @@ function ee(e) {
                                                 projectId: t,
                                                 content: r.content,
                                                 id: r.id,
-                                                ...(a && null != r.nonce ? { optimisticId: $(r.nonce) } : {}),
+                                                ...(a && null != r.nonce ? { optimisticId: Y(r.nonce) } : {}),
                                                 userId: r.user_id,
                                                 timestamp: r.ts,
                                                 attachments: r.attachments,
@@ -445,8 +457,8 @@ function ee(e) {
                                     case "step": {
                                         !(function (e, t) {
                                             let { projectId: n } = t;
-                                            if (("error" === e.kind && (0, N.Nc)(n), "turn_result" === e.kind)) {
-                                                ((0, A.hV)(n, e),
+                                            if (("error" === e.kind && (0, C.Nc)(n), "turn_result" === e.kind)) {
+                                                ((0, v.hV)(n, e),
                                                     "deployed" === e.result &&
                                                         i.h.dispatch({
                                                             type: "CONJURE_CHAT_TURN_PATCH",
@@ -460,7 +472,7 @@ function ee(e) {
                                                         turnId: e.turn_id,
                                                         summary: e.summary,
                                                     }),
-                                                    B.delete(n) &&
+                                                    q.delete(n) &&
                                                         "cancelled" === e.result &&
                                                         i.h.dispatch({
                                                             type: "CONJURE_CHAT_INTERRUPTED",
@@ -468,23 +480,23 @@ function ee(e) {
                                                         }));
                                                 return;
                                             }
-                                            let r = z[e.kind];
-                                            null != r ? r(e, t) : Object.hasOwn(J, e.kind) && (0, d.OA)(n, e);
+                                            let r = X[e.kind];
+                                            null != r ? r(e, t) : Object.hasOwn(D, e.kind) && (0, d.OA)(n, e);
                                         })(r, s);
                                         let e = r.turn_id;
                                         if (void 0 === n.runningTurnId || null == e) return;
                                         "turn_result" === r.kind
-                                            ? (n.endedTurnIds.add(e), e === n.runningTurnId && X(t, n, null))
-                                            : e === n.runningTurnId || n.endedTurnIds.has(e) || X(t, n, e);
+                                            ? (n.endedTurnIds.add(e), e === n.runningTurnId && ee(t, n, null))
+                                            : e === n.runningTurnId || n.endedTurnIds.has(e) || ee(t, n, e);
                                         return;
                                     }
                                     default:
-                                        (K[r.type] ?? K.log)?.(r, s);
+                                        (Q[r.type] ?? Q.log)?.(r, s);
                                 }
                             })(e, t, n));
                     },
                     onPong: () => t.heartbeat.pong(),
-                    onClose: () => Z(e, t),
+                    onClose: () => et(e, t),
                     onError: (e) => {
                         console.error("[conjure] ws error", e);
                     },
@@ -493,81 +505,82 @@ function ee(e) {
                 if ((console.error("[conjure] ws open failed", s), t.disposed)) return;
                 let r = s?.status === 403;
                 ((t.accessRefusedUserId = r ? n : null),
-                    q(e, "failed"),
+                    V(e, "failed"),
                     r && i.h.dispatch({ type: "CONJURE_PROJECT_ACCESS_REFUSED", projectId: e }),
-                    V(e, t, s instanceof Error ? s.message : "ws open failed"),
+                    z(e, t, s instanceof Error ? s.message : "ws open failed"),
                     (t.pendingModelSettings = null),
                     (t.pendingTemplatePrep = null),
-                    (0, N.Mz)(e, "Connection failed before the publish result arrived"),
-                    (0, k.Fc)(e),
-                    (0, C.yv)(e),
-                    (0, C.OB)(e, s),
-                    (0, N.BC)(e, "Connection failed before the draft arrived"),
-                    (0, N.Nc)(e),
-                    (0, A.Hy)(e, {
+                    (0, C.Mz)(e, "Connection failed before the publish result arrived"),
+                    (0, R.Fc)(e),
+                    (0, w.yv)(e),
+                    (0, w.OB)(e, s),
+                    (0, C.BC)(e, "Connection failed before the draft arrived"),
+                    (0, C.Nc)(e),
+                    (0, v.Hy)(e, {
                         location: "connection",
-                        code: A.xf.WS_OPEN_FAILED,
+                        code: v.xf.WS_OPEN_FAILED,
                         message: s instanceof Error ? s.message : "ws open failed",
                     }));
             }
         })(e, o));
 }
-function et() {
-    for (let [e, t] of Array.from(G.entries()))
-        t.reconnectPending ? (t.backoff.succeed(), ee(e)) : t.heartbeat.expedite();
+function er() {
+    for (let [e, t] of Array.from(B.entries()))
+        t.reconnectPending ? (t.backoff.succeed(), en(e)) : t.heartbeat.expedite();
 }
-let en = new Map();
-function er(e, t) {
+let es = new Map();
+function ei(e, t) {
     t.debugOnDemand && t.ws.sendDebugSubscribe();
 }
-function es(e) {
-    let t = en.get(e) ?? 0;
-    en.set(e, t + 1);
-    let n = G.get(e);
+function eo(e) {
+    let t = es.get(e) ?? 0;
+    es.set(e, t + 1);
+    let n = B.get(e);
     return (
-        0 === t && null != n && "open" === W.get(e) && er(e, n),
+        0 === t && null != n && "open" === G.get(e) && ei(e, n),
         () => {
-            let t = (en.get(e) ?? 1) - 1;
-            t > 0 ? en.set(e, t) : en.delete(e);
+            let t = (es.get(e) ?? 1) - 1;
+            t > 0 ? es.set(e, t) : es.delete(e);
         }
     );
 }
-function ei(e) {
+function el(e) {
     var t;
-    let n = G.get(e);
+    let n = B.get(e);
     return (
         null != n &&
         ((n.disposed = !0),
         n.backoff.cancel(),
         n.heartbeat.stop(),
-        (0, N.Mz)(e, "Connection closed before the publish result arrived"),
-        (0, k.Fc)(e),
-        (0, C.yv)(e),
-        (0, N.BC)(e, "Connection closed before the draft arrived"),
-        (0, N.Nc)(e),
+        (0, C.Mz)(e, "Connection closed before the publish result arrived"),
+        (0, R.Fc)(e),
+        (0, w.yv)(e),
+        (0, C.BC)(e, "Connection closed before the draft arrived"),
+        (0, C.Nc)(e),
         n.ws.close(),
-        G.delete(e),
-        (0, M.ng)(e),
+        B.delete(e),
+        (0, H.ng)(e),
         (t = e),
-        eh.delete(t),
-        v.A.releasePreviewControl(e),
-        (0, y.RP)(e),
-        q(e, "closed"),
+        ef.delete(t),
+        U.A.releasePreviewControl(e),
+        (0, m.RP)(e),
+        $.delete(e),
+        V(e, "closed"),
         !0)
     );
 }
-function eo(e, t) {
+function ea(e, t) {
     return e?.accessRefusedUserId != null && e.accessRefusedUserId === t;
 }
-function el(e) {
+function ec(e) {
     let { templateId: t } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-        n = G.get(e);
-    if (null == n) return void ee(e, t ?? null);
+        n = B.get(e);
+    if (null == n) return void en(e, t ?? null);
     n.lastUsedAt = Date.now();
-    let r = W.get(e);
-    ("closed" !== r && "failed" !== r) || n.reconnectPending || eo(n, l.default.getCurrentUser()?.id) || ee(e);
+    let r = G.get(e);
+    ("closed" !== r && "failed" !== r) || n.reconnectPending || ea(n, l.default.getCurrentUser()?.id) || en(e);
 }
-function ea(e, t, n) {
+function ed(e, t, n) {
     let {
             templateId: r,
             remix: s,
@@ -589,9 +602,9 @@ function ea(e, t, n) {
             ...(null != l ? { clarificationAnswers: l } : {}),
             ...(null != h ? { linkEmbeds: h } : {}),
         },
-        f = G.get(e);
-    if (null != f && ("connecting" === W.get(e) || f.reconnectPending)) return (f.pendingSends.push(_), !0);
-    Y(e, _);
+        f = B.get(e);
+    if (null != f && ("connecting" === G.get(e) || f.reconnectPending)) return (f.pendingSends.push(_), !0);
+    K(e, _);
     try {
         if (null == f) throw Error("Not connected");
         return (
@@ -615,104 +628,123 @@ function ea(e, t, n) {
         return (null == a && (0, d.Gu)(e, t), !1);
     }
 }
-function ec(e, t, n) {
+function eu(e, t, n) {
     let r = (0, o.m)();
     return (
-        Y(e, { content: t.trim(), nonce: r, attachments: null != n && n.length > 0 ? n : void 0 }),
-        { nonce: r, messageKey: $(r) }
+        K(e, { content: t.trim(), nonce: r, attachments: null != n && n.length > 0 ? n : void 0 }),
+        { nonce: r, messageKey: Y(r) }
     );
 }
-function ed(e, t) {
-    (F.delete(t), i.h.dispatch({ type: "CONJURE_CHAT_MESSAGE_CANCELLED", projectId: e, id: $(t), withdrawn: !0 }));
+function ep(e, t) {
+    (F.delete(t), i.h.dispatch({ type: "CONJURE_CHAT_MESSAGE_CANCELLED", projectId: e, id: Y(t), withdrawn: !0 }));
 }
-function eu(e) {
-    let t = G.get(e);
+function eh(e) {
+    let t = B.get(e);
     try {
         if (null == t) throw Error("Not connected");
         (t.ws.sendInterrupt(),
-            c.A.isThinking(e) && (B.add(e), i.h.dispatch({ type: "CONJURE_CHAT_STOP_REQUESTED", projectId: e })));
+            c.A.isThinking(e) && (q.add(e), i.h.dispatch({ type: "CONJURE_CHAT_STOP_REQUESTED", projectId: e })));
     } catch (e) {
         console.error("[conjure] interrupt send failed", e);
     }
 }
-function ep(e, t) {
-    let n = G.get(e);
+function e_(e, t) {
+    let n = B.get(e);
     null == n
         ? console.error("[conjure] stageModelSettings with no connection \u2014 call ensureConnection first")
         : (n.pendingModelSettings = t);
 }
-let eh = new Map();
-function e_(e) {
+let ef = new Map();
+function eg(e) {
     let t = (0, c.b)(e);
     if (null == t) return !1;
-    if (eh.get(e) === t) return !0;
-    let n = G.get(e);
-    return null != n && "open" === W.get(e) && (eh.set(e, t), n.ws.sendLoadHistory(t), !0);
+    if (ef.get(e) === t) return !0;
+    let n = B.get(e);
+    return null != n && "open" === G.get(e) && (ef.set(e, t), n.ws.sendLoadHistory(t), !0);
 }
-let ef = null,
-    eg = new Map();
-function eE(e) {
+let eE = null,
+    eS = new Map();
+function ey(e) {
+    (eS.set(e, (eS.get(e) ?? 0) + 1), ec(e));
+    let t = B.get(e);
     return (
-        eg.set(e, (eg.get(e) ?? 0) + 1),
-        el(e),
+        t?.helloSeen === !0 && em(t),
         () => {
-            let t = (eg.get(e) ?? 1) - 1;
-            t > 0 ? eg.set(e, t) : eg.delete(e);
-            let n = G.get(e);
+            let t = (eS.get(e) ?? 1) - 1;
+            t > 0 ? eS.set(e, t) : eS.delete(e);
+            let n = B.get(e);
             null != n && (n.lastUsedAt = Date.now());
         }
     );
 }
-function eS() {
+function em(e) {
+    if (!e.builderAnnounced) {
+        e.builderAnnounced = !0;
+        try {
+            e.ws.sendBuilderOpened();
+        } catch (e) {
+            console.error("[conjure] builder opened send failed", e);
+        }
+    }
+}
+function eT() {
     let e = Date.now();
-    for (let [t, n] of Array.from(G))
-        eg.has(t) || null != n.runningTurnId || n.pendingSends.length > 0 || (0, N.JP)(t) || c.A.isThinking(t)
+    for (let [t, n] of Array.from(B))
+        eS.has(t) || null != n.runningTurnId || n.pendingSends.length > 0 || (0, C.JP)(t) || c.A.isThinking(t)
             ? (n.lastUsedAt = e)
-            : e - n.lastUsedAt >= 6e5 && ei(t);
-    0 === G.size && null != ef && (clearInterval(ef), (ef = null));
+            : e - n.lastUsedAt >= 6e5 && el(t);
+    0 === B.size && null != eE && (clearInterval(eE), (eE = null));
 }
-function ey(e) {
-    ei(e);
+function eO(e) {
+    el(e);
 }
-class em extends s.Ay.Store {
+class eb extends s.Ay.Store {
     initialize() {
-        this.waitFor(c.A, h.A, O.Ay, l.default);
+        this.waitFor(c.A, h.A, b.Ay, l.default);
     }
     getConnState(e) {
-        return W.get(e) ?? "connecting";
+        return G.get(e) ?? "connecting";
+    }
+    isPreviewBotReady(e) {
+        return $.has(e);
     }
     isAccessRefused(e, t) {
-        return eo(G.get(e), t);
+        return ea(B.get(e), t);
     }
 }
-let eT = new em(i.h, {
+let eN = new eb(i.h, {
     APP_STATE_UPDATE: function (e) {
         let { state: t } = e;
-        return ("active" === t && et(), !1);
+        return ("active" === t && er(), !1);
     },
     CONJURE_CHAT_CONN_STATE: function (e) {
         let { projectId: t, connState: n } = e;
-        if (W.get(t) === n) return !1;
-        (W.set(t, n), ("closed" === n || "failed" === n) && B.delete(t));
+        if (G.get(t) === n) return !1;
+        (G.set(t, n), ("closed" === n || "failed" === n) && q.delete(t));
+    },
+    CONJURE_PREVIEW_BOT_READY: function (e) {
+        let { projectId: t } = e;
+        if ($.has(t)) return !1;
+        $.add(t);
     },
     CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
         let { projectId: t } = e;
-        if (!ei(t)) return !1;
+        if (!el(t)) return !1;
     },
     CONJURE_PROJECTS_FETCH_SUCCESS: function (e) {
         let { projects: t } = e,
             n = l.default.getCurrentUser()?.id,
             r = new Set(t.filter((e) => !0 !== e.view_only).map((e) => e.id)),
             s = !1;
-        for (let [e, t] of Array.from(G.entries())) {
-            let i = O.Ay.getProject(e);
-            (eo(t, n) ? null != i && i.owner_user_id !== n && r.has(e) : null == i) && ei(e) && (s = !0);
+        for (let [e, t] of Array.from(B.entries())) {
+            let i = b.Ay.getProject(e);
+            (ea(t, n) ? null != i && i.owner_user_id !== n && r.has(e) : null == i) && el(e) && (s = !0);
         }
         if (!s) return !1;
     },
     LOGOUT: function () {
-        if (((0, D.j_)(), 0 === G.size)) return !1;
-        for (let e of Array.from(G.keys())) ei(e);
-        (F.clear(), (0, D.j_)());
+        if (((0, M.j_)(), 0 === B.size)) return !1;
+        for (let e of Array.from(B.keys())) el(e);
+        (F.clear(), (0, M.j_)());
     },
 });

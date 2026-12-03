@@ -6,4 +6,6 @@ t.exports = {
     sP: "source_1a2dfO",
     VZ: "sourceName_1a2dfO",
     pI: "sourceIcon_1a2dfO",
+    sY: "forward_1a2dfO",
+    aX: "back_1a2dfO",
 };
