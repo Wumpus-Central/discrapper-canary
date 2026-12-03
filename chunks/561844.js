@@ -294,7 +294,14 @@ n.d(
             R({
                 questId: i,
                 event: g.HAw.QUEST_BAR_MODE_CHANGED,
-                properties: { content_id: s.content_id, content_name: s.content_name, mode: r, previous_mode: a },
+                properties: {
+                    content_id: s.content_id,
+                    content_name: s.content_name,
+                    mode: r,
+                    previous_mode: a,
+                    metadata_sealed: (0, f.L4)(n, i) ?? null,
+                    traffic_metadata_sealed: (0, f.Gp)(n, i) ?? null,
+                },
                 sourceQuestContent: n,
             });
         },
