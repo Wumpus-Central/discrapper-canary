@@ -1,32 +1,32 @@
 (r(323874), r(14289), r(35956));
 var n = r(73153),
-    l = r(839214),
-    a = r(540665),
+    a = r(839214),
+    l = r(540665),
     i = r(666476),
     o = r(989145),
     s = r(258576),
     c = r(792996);
 let u = [],
     d = 1,
-    f = (0, l.D)(() => ({ draftsByProject: {} }));
+    f = (0, a.D)(() => ({ draftsByProject: {} }));
 function m(e, t, r) {
     return e.draftsByProject[t]?.[r] ?? u;
 }
 function p(e, t) {
     return m(f.getState(), e, t);
 }
-function g(e, t, r) {
+function h(e, t, r) {
     let { draftsByProject: n } = f.getState();
     f.setState({ draftsByProject: { ...n, [e]: { ...n[e], [t]: r } } });
 }
-function h(e, t, r, n) {
-    let l = p(e, t);
+function g(e, t, r, n) {
+    let a = p(e, t);
     return (
-        !!l.some((e) => e.localId === r) &&
-        (g(
+        !!a.some((e) => e.localId === r) &&
+        (h(
             e,
             t,
-            l.map((e) => (e.localId === r ? { ...e, ...n } : e)),
+            a.map((e) => (e.localId === r ? { ...e, ...n } : e)),
         ),
         !0)
     );
@@ -42,11 +42,11 @@ function b(e, t) {
 function v(e, t) {
     let { deleteFromWorker: r } = t,
         { draftsByProject: n } = f.getState(),
-        l = n[e];
-    if (null == l) return;
-    for (let t of Object.values(l))
+        a = n[e];
+    if (null == a) return;
+    for (let t of Object.values(a))
         for (let n of t ?? u) r ? b(e, n) : null != n.previewUrl && URL.revokeObjectURL(n.previewUrl);
-    let { [e]: a, ...i } = n;
+    let { [e]: l, ...i } = n;
     f.setState({ draftsByProject: i });
 }
 function j(e) {
@@ -56,7 +56,7 @@ function y(e, t) {
     let r = p(e, t);
     if (0 === r.length) return [];
     for (let e of r) null != e.previewUrl && URL.revokeObjectURL(e.previewUrl);
-    return (g(e, t, u), r.flatMap((e) => (null != e.ref ? [e.ref] : [])));
+    return (h(e, t, u), r.flatMap((e) => (null != e.ref ? [e.ref] : [])));
 }
 (n.h.subscribe("LOGOUT", () => {
     for (let e of Object.keys(f.getState().draftsByProject)) v(e, { deleteFromWorker: !0 });
@@ -76,16 +76,16 @@ function y(e, t) {
             RQ: function (e, t) {
                 let { clarificationAnswers: r, attachments: n = [] } =
                         arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                    l = p(e, "chat"),
-                    i = l.length > 0 && l.every((e) => "ready" === e.status) ? y(e, "chat") : [];
-                (0, a.dv)(e, t, [...n, ...i], { clarificationAnswers: r });
+                    a = p(e, "chat"),
+                    i = a.length > 0 && a.every((e) => "ready" === e.status) ? y(e, "chat") : [];
+                (0, l.dv)(e, t, [...n, ...i], { clarificationAnswers: r });
             },
             XR: function (e, t, r) {
                 let n = p(e, t),
-                    l = n.find((e) => e.localId === r);
-                null != l &&
-                    (b(e, l),
-                    g(
+                    a = n.find((e) => e.localId === r);
+                null != a &&
+                    (b(e, a),
+                    h(
                         e,
                         t,
                         n.filter((e) => e.localId !== r),
@@ -97,7 +97,7 @@ function y(e, t) {
                     let { draft: t, upload: r } = e;
                     return { draft: { ...t, localId: d++ }, upload: r };
                 });
-                for (let { draft: r, upload: l } of (g(e, t, [
+                for (let { draft: r, upload: a } of (h(e, t, [
                     ...p(e, t),
                     ...n.map((e) => {
                         let { draft: t } = e;
@@ -105,38 +105,43 @@ function y(e, t) {
                     }),
                 ]),
                 n))
-                    l?.().then(
+                    a?.().then(
                         (n) => {
                             if ("errorText" in n)
-                                return void h(e, t, r.localId, { status: "error", errorText: n.errorText });
-                            let { converted: l, ...a } = n;
-                            h(e, t, r.localId, { ...l, status: "ready", ref: a })
+                                return void g(e, t, r.localId, { status: "error", errorText: n.errorText });
+                            let { converted: a, ...l } = n;
+                            g(e, t, r.localId, { ...a, status: "ready", ref: l })
                                 ? setTimeout(
                                       () =>
-                                          h(e, t, r.localId, {
+                                          g(e, t, r.localId, {
                                               status: "error",
                                               errorText: c.intl.string(s.default.E7dS5n),
                                           }),
                                       i.o2 - 3e5,
                                   )
-                                : x(e, a.id);
+                                : x(e, l.id);
                         },
                         (n) => {
                             (console.error("[conjure] attachment upload failed", n),
-                                h(e, t, r.localId, { status: "error", errorText: c.intl.string(s.default["kUw/b1"]) }));
+                                g(e, t, r.localId, { status: "error", errorText: c.intl.string(s.default["kUw/b1"]) }));
                         },
                     );
             },
             iW: j,
             lc: y,
             rh: function (e, t, r, n) {
-                return (0, i.Oq)(t.size, n) ? (0, o.c9)(e, t, r, n) : Promise.resolve({ errorText: j(n) });
+                return (0, i.Oq)(t.size, n)
+                    ? (0, o.c9)(e, t, r, n).catch((e) => {
+                          if (e instanceof o.bI) return { errorText: j(n) };
+                          throw e;
+                      })
+                    : Promise.resolve({ errorText: j(n) });
             },
             xJ: function (e, t) {
                 let r = p(e, t);
                 if (0 !== r.length) {
                     for (let t of r) b(e, t);
-                    g(e, t, u);
+                    h(e, t, u);
                 }
             },
         },
