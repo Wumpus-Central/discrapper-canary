@@ -18527,7 +18527,7 @@ function gB(e) {
     let nm = null == s || ee ? void 0 : () => (0, tX.A)(s.id, { guildId: A, isPreview: !0, publishOptions: ne }),
         nh = et.modes.includes("widget") && "available" === et.profileState ? eK : null,
         ng =
-            null == nt || null == s
+            null == nt || null == s || ("guild" !== s.install_scope && ("up_to_date" === nn || "auto_synced" === nn))
                 ? null
                 : (0, i.jsx)("div", {
                       className: gz.As,
@@ -18563,7 +18563,7 @@ function gB(e) {
                               size: "sm",
                               variant: nl,
                               icon: "publishing" === nn ? gK : void 0,
-                              text: nr,
+                              text: "secondary" === nl ? ej.intl.string(eb.default["120EFN"]) : nr,
                               onClick: () => ns("header"),
                           }),
                       }),
