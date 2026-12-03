@@ -1,10 +1,10 @@
 var r = n(582128),
-    d = n(855986),
-    a = n(682618),
-    s = n(257339);
-let i = n(988341).sC;
+    a = n(855986),
+    d = n(682618),
+    s = n(257339),
+    i = n(988341);
 function c(e) {
-    return i.has(e);
+    return i.IG.has(e);
 }
 n.d(
     t,
@@ -14,12 +14,12 @@ n.d(
         G5: function (e) {
             let { badgeId: t, enabled: n } = e;
             r.useEffect(() => {
-                null != t && n && c(t) && (0, a.PV)(t);
+                null != t && n && c(t) && (0, d.PV)(t);
             }, [t, n]);
         },
         Vv: function (e) {
             let { badges: t, enabled: n } = e,
-                a = (0, d.bG)([s.A], () => s.A.getSeenBadgeIndicators());
+                d = (0, a.bG)([s.A], () => s.A.getSeenBadgeIndicators());
             return {
                 badgeIndicatorIds: r.useMemo(
                     () =>
@@ -28,7 +28,7 @@ n.d(
                                   t
                                       .filter((e) => {
                                           let { badge_id: t } = e;
-                                          return c(t) && !a.has(t);
+                                          return c(t) && !d.has(t);
                                       })
                                       .map((e) => {
                                           let { badge_id: t } = e;
@@ -36,7 +36,7 @@ n.d(
                                       }),
                               )
                             : new Set(),
-                    [t, n, a],
+                    [t, n, d],
                 ),
             };
         },

@@ -1,6 +1,6 @@
 var r = n(855986),
-    d = n(73153),
-    a = n(988341);
+    a = n(73153),
+    d = n(988341);
 let s = { seenBadgeIndicatorIds: new Set() };
 function i(e) {
     if (s.seenBadgeIndicatorIds.has(e)) return !1;
@@ -19,14 +19,14 @@ class c extends r.Ay.PersistedStore {
         return s.seenBadgeIndicatorIds;
     }
 }
-let o = new c(d.h, {
+let o = new c(a.h, {
     BADGE_DIRECTORY_MARK_BADGE_INDICATOR_SEEN: function (e) {
         let { badgeId: t } = e;
         return i(t);
     },
     BADGE_ACK_SUCCESS: function (e) {
         let { badgeId: t } = e;
-        return !!(0, a.HW)(t) && i(t);
+        return !!d.IG.has(t) && i(t);
     },
 });
 n.d(t, {}, { A: o });
