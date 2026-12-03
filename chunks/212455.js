@@ -5,9 +5,10 @@ var i = n(855986),
     l = n(821124);
 let o = null,
     d = {},
-    c = !1,
-    u = {};
-function _(e) {
+    c = new Set(),
+    u = !1,
+    _ = {};
+function E(e) {
     return {
         joinRequestId: e.join_request_id,
         guildId: e.guild_id,
@@ -23,18 +24,18 @@ function _(e) {
         interviewChannelId: e.interview_channel_id,
     };
 }
-function E(e) {
-    (delete d[e], o === e && (o = null));
-}
 function A(e) {
+    (delete d[e], c.delete(e), o === e && (o = null));
+}
+function f(e) {
     let { guildId: t, request: n } = e;
     if (null == n) return;
-    let i = _(n),
+    let i = E(n),
         r = a.default.getCurrentUser();
     if (null != r && i.userId !== r.id) return !1;
-    (0, l.NK)(i) ? E(t) : (d[t] = i);
+    (0, l.NK)(i) ? A(t) : (d[t] = i);
 }
-class f extends i.Ay.Store {
+class h extends i.Ay.Store {
     initialize() {
         this.waitFor(a.default);
     }
@@ -42,61 +43,73 @@ class f extends i.Ay.Store {
     getRequest(e) {
         return d[e];
     }
+    isDiscoverVerificationRequired(e) {
+        return c.has(e);
+    }
     computeGuildIds() {
         return Object.values(d)
             .map((e) => e?.guildId)
             .filter((e) => null != e);
     }
     getJoinRequestGuild(e) {
-        return null != u[e] ? (0, s.yF)(u[e]) : null;
+        return null != _[e] ? (0, s.yF)(_[e]) : null;
     }
     get hasFetchedRequestToJoinGuilds() {
-        return c;
+        return u;
     }
     hasJoinRequestCoackmark() {
         return null != o;
     }
 }
-let h = new f(r.h, {
+let I = new h(r.h, {
     CONNECTION_OPEN: function (e) {
         let { guildJoinRequests: t } = e;
-        ((c = !1),
-            (u = {}),
+        ((u = !1),
+            (_ = {}),
             (d = {}),
             t.forEach((e) => {
                 let { guild_id: t } = e;
-                null != t && (d[t] = _(e));
+                null != t && (d[t] = E(e));
             }));
     },
-    GUILD_JOIN_REQUEST_UPDATE: A,
-    GUILD_JOIN_REQUEST_CREATE: A,
+    LOGOUT: function () {
+        if (0 === c.size) return !1;
+        c.clear();
+    },
+    DISCOVER_GUILD_VERIFICATION_REQUIRED: function (e) {
+        let { guildId: t } = e;
+        if (c.has(t)) return !1;
+        c.add(t);
+    },
+    GUILD_JOIN_REQUEST_UPDATE: f,
+    GUILD_JOIN_REQUEST_CREATE: f,
     GUILD_JOIN_REQUEST_DELETE: function (e) {
         let { guildId: t } = e;
-        E(t);
+        A(t);
     },
     USER_GUILD_JOIN_REQUEST_UPDATE: function (e) {
         let { request: t, guildId: n } = e;
-        if (null == t) return void E(n);
-        let i = _(t);
-        (0, l.NK)(i) ? E(n) : (d[n] = i);
+        if (null == t) return void A(n);
+        let i = E(t);
+        (0, l.NK)(i) ? A(n) : (d[n] = i);
     },
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
-        E(t.id);
+        A(t.id);
     },
     USER_JOIN_REQUEST_GUILDS_FETCH: function (e) {
         let { guilds: t } = e;
-        ((c = !0),
+        ((u = !0),
             t.forEach((e) => {
                 let { id: t, name: n, features: i, icon: r, splash: a } = e;
-                u[t] = { id: t, name: n, features: i, icon: r, splash: a };
+                _[t] = { id: t, name: n, features: i, icon: r, splash: a };
             }));
     },
     MEMBER_VERIFICATION_FORM_UPDATE: function (e) {
         let { form: t, guildId: n } = e;
         if (t?.guild != null) {
             let { id: e, name: i, icon: r, features: a, splash: s } = t.guild;
-            u[n] = { id: e, name: i, icon: r, features: a ?? [], splash: s };
+            _[n] = { id: e, name: i, icon: r, features: a ?? [], splash: s };
         }
     },
     INVITE_ACCEPT_SUCCESS: function (e) {
@@ -104,14 +117,14 @@ let h = new f(r.h, {
             { guild: n, join_request: i } = t;
         if (null != n && null != i) {
             let { guild_id: e } = i;
-            d[e] = _(i);
+            d[e] = E(i);
             let { id: t, name: r, icon: a, features: s, splash: l } = n;
-            u[t] = { id: t, name: r, icon: a, features: s ?? [], splash: l };
+            _[t] = { id: t, name: r, icon: a, features: s ?? [], splash: l };
         }
     },
     ACK_APPROVED_GUILD_JOIN_REQUEST: function (e) {
         let { guildId: t } = e;
-        E(t);
+        A(t);
     },
     USER_GUILD_JOIN_REQUEST_COACHMARK_SHOW: function (e) {
         let { guildId: t } = e;
@@ -121,4 +134,4 @@ let h = new f(r.h, {
         o = null;
     },
 });
-n.d(t, {}, { A: h, j: _ });
+n.d(t, {}, { A: I, j: E });
