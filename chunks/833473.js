@@ -80,7 +80,8 @@ class P extends a.Ay.DeviceSettingsStore {
             t.on(s.bg.SpatialAudioStatus, (e) => {
                 v(e) &&
                     (!(function (e) {
-                        if ((e !== f.D1.INIT_FAILED && e !== f.D1.HRTF_FAILED) || T.has(e)) return;
+                        if ((e !== f.D1.INIT_FAILED && e !== f.D1.HRTF_FAILED && e !== f.D1.MIX_TIMEOUT) || T.has(e))
+                            return;
                         T.add(e);
                         let t = f.D1[e];
                         E.A.captureMessage(`Spatial audio failed: ${t}`, {

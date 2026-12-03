@@ -545,6 +545,7 @@ let eS = {
         active_mono: "duration_active_mono_ms",
         failed_init: "duration_failed_init_ms",
         failed_hrtf: "duration_failed_hrtf_ms",
+        failed_mix_timeout: "duration_failed_mix_timeout_ms",
     },
     eN = Object.values(eh),
     eC = {
@@ -592,6 +593,8 @@ function ey(e, t) {
                     return "failed_init";
                 case q.D1.HRTF_FAILED:
                     return "failed_hrtf";
+                case q.D1.MIX_TIMEOUT:
+                    return "failed_mix_timeout";
                 default:
                     return "idle";
             }
@@ -763,7 +766,7 @@ class eD {
             (this.firstFailureStatus = this.isFailure(this.current.state) ? this.current.state : null));
     }
     isFailure(e) {
-        return "failed_init" === e || "failed_hrtf" === e;
+        return "failed_init" === e || "failed_hrtf" === e || "failed_mix_timeout" === e;
     }
     add(e, t) {
         this.durations.set(e, (this.durations.get(e) ?? 0) + t);
@@ -928,8 +931,8 @@ let e5 = (0, B.mj)({
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var e4 = n(111162),
-    e7 = n(927813);
+var e7 = n(111162),
+    e4 = n(927813);
 function e8() {}
 var e9 =
     (((l = {})[(l.AUTHENTICATION_FAILED = 4004)] = "AUTHENTICATION_FAILED"),
@@ -944,9 +947,9 @@ var e9 =
     (l[(l.DAVE_DOWNGRADE_REFUSED = 4804)] = "DAVE_DOWNGRADE_REFUSED"),
     (l[(l.DAVE_INVALID_MESSAGE = 4805)] = "DAVE_INVALID_MESSAGE"),
     l);
-let te = 20 * e7.A.Millis.SECOND,
-    tt = +e7.A.Millis.MINUTE,
-    tn = 5 * e7.A.Millis.SECOND;
+let te = 20 * e4.A.Millis.SECOND,
+    tt = +e4.A.Millis.MINUTE,
+    tn = 5 * e4.A.Millis.SECOND;
 function ti(e) {
     return e.map((e) => ({
         name: e.name,
@@ -1119,7 +1122,7 @@ class tl extends N.A {
                 if (
                     (this.emit("receive-message", i, a),
                     r && (this.lastRecvSeqNum = r),
-                    e4.default.isLoggingGatewayEvents)
+                    e7.default.isLoggingGatewayEvents)
                 )
                     if (a instanceof Uint8Array) {
                         let e = [...a].map((e) => e.toString(16).padStart(2, "0")).join("");
@@ -1286,7 +1289,7 @@ class tl extends N.A {
             n = this.webSocket;
         if (null == n || n.readyState !== WebSocket.OPEN) return;
         let i = JSON.stringify({ op: e, d: t });
-        (e4.default.isLoggingGatewayEvents && this.logger.info(`<~ ${i}`), this.emit("send-message", e, t));
+        (e7.default.isLoggingGatewayEvents && this.logger.info(`<~ ${i}`), this.emit("send-message", e, t));
         try {
             n.send(i);
         } catch (e) {}
@@ -1599,8 +1602,8 @@ var to = n(4511),
     t_ = n(590087);
 let tE = { any: 100 },
     tA = { any: 0 },
-    tf = 30 * e7.A.Millis.SECOND,
-    th = 120 * e7.A.Millis.SECOND,
+    tf = 30 * e4.A.Millis.SECOND,
+    th = 120 * e4.A.Millis.SECOND,
     tI = -1 !== (0, tc.EL)();
 var tp = (((d = {}).UserSSRCUpdate = "user-ssrc-update"), (d.Update = "update"), d);
 function tm(e) {
@@ -3541,8 +3544,8 @@ function t6(e, t) {
     return { accumulated: i > e ? n + e : n + (e - i), lastValue: e };
 }
 var t5 = n(753070),
-    t4 = n(396574),
-    t7 = n(792996);
+    t7 = n(396574),
+    t4 = n(792996);
 let t8 = /^https/.test("https:") ? "wss:" : "ws:",
     t9 = null;
 function ne() {
@@ -4793,7 +4796,7 @@ class ns extends N.A {
                 ...this.getExtraConnectionOptions(),
             });
         ((this._mediaEngineConnectDuration = (0, O.tB)() - c),
-            (0, eY.HZ)() && !t4.PF && e$.A.captureMessage("Browser does not support Unified Plan"),
+            (0, eY.HZ)() && !t7.PF && e$.A.captureMessage("Browser does not support Unified Plan"),
             u.setUseElectronVideo(l.supports(q.O5.ELECTRON_VIDEO)),
             this.context === q.x.STREAM &&
                 this.isStreamSender() &&
@@ -5839,7 +5842,7 @@ class ns extends N.A {
                 eventLog: na(),
             }),
             e.includes("GetPersistedKeyPair")
-                ? L.A.show({ title: t7.intl.string(t7.t.fJUioH), body: t7.intl.string(t7.t.CQLWvo) })
+                ? L.A.show({ title: t4.intl.string(t4.t.fJUioH), body: t4.intl.string(t4.t.CQLWvo) })
                 : this._alertMLSFailureDebouced(e, t));
     }
     _trackMLSFailures(e) {

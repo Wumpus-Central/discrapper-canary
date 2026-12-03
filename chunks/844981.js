@@ -11,6 +11,7 @@ var i,
         (i.BLOCKED_MONO_OUTPUT = "BLOCKED_MONO_OUTPUT"),
         (i.BLOCKED_INIT_FAILED = "BLOCKED_INIT_FAILED"),
         (i.BLOCKED_HRTF_FAILED = "BLOCKED_HRTF_FAILED"),
+        (i.BLOCKED_MIX_TIMEOUT = "BLOCKED_MIX_TIMEOUT"),
         i);
 n.d(
     t,
@@ -33,6 +34,8 @@ n.d(
                                 return "BLOCKED_INIT_FAILED";
                             case u.D1.HRTF_FAILED:
                                 return "BLOCKED_HRTF_FAILED";
+                            case u.D1.MIX_TIMEOUT:
+                                return "BLOCKED_MIX_TIMEOUT";
                             default:
                                 return "AVAILABLE";
                         }

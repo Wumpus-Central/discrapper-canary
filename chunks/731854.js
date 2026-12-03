@@ -191,6 +191,7 @@ var i,
         (N[(N.MONO_OUTPUT = 2)] = "MONO_OUTPUT"),
         (N[(N.INIT_FAILED = 3)] = "INIT_FAILED"),
         (N[(N.HRTF_FAILED = 4)] = "HRTF_FAILED"),
+        (N[(N.MIX_TIMEOUT = 5)] = "MIX_TIMEOUT"),
         N),
     $ =
         (((C = {})[(C.LOW = 2)] = "LOW"),

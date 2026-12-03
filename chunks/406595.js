@@ -40,12 +40,12 @@ function v(e) {
 function M(e, t) {
     return `${e}:${t}`;
 }
-function R(e) {
+function D(e) {
     let t = C.get(e);
     return (null == t && ((t = new Map()), C.set(e, t)), t);
 }
-function D(e) {
-    return Array.from(R(e).values());
+function R(e) {
+    return Array.from(D(e).values());
 }
 function O() {
     let e = u.A.affinities,
@@ -76,7 +76,7 @@ function L(e, t) {
             return e;
     }
 }
-function w(e) {
+function U(e) {
     var t;
     let n,
         { tab: i, targetId: r, isOnline: l, affinityScore: s, hasMention: a, hasUnread: o, addedTimestampMs: u } = e,
@@ -104,7 +104,7 @@ function w(e) {
         d
     );
 }
-function U(e) {
+function w(e) {
     let { tab: t, targetId: n, addedTimestampMs: i, guildAffinityNormalizationMax: r, pruneInvalid: l } = e;
     if (t === A.x.FRIENDS) {
         if (null == g.default.getUser(n)) return { kind: "NOT_READY_YET" };
@@ -116,7 +116,7 @@ function U(e) {
                 l = s.A.getUserAffinity(t)?.communicationProbability ?? 0,
                 a = o.A.getDMFromUserId(t),
                 { hasMention: u, hasUnread: d } = null != a ? x(a) : { hasMention: !1, hasUnread: !1 };
-            return w({
+            return U({
                 tab: e,
                 targetId: t,
                 isOnline: r,
@@ -140,7 +140,7 @@ function U(e) {
                 (0, a.ke)(r.type) || r.isDM() || r.isMultiUserDM() || r.isPrivate()
                     ? x(t)
                     : { hasMention: !1, hasUnread: !1 };
-        return w({
+        return U({
             tab: e,
             targetId: t,
             isOnline: !1,
@@ -171,10 +171,10 @@ function b(e) {
         i = O(),
         r = !1;
     for (let e of S) {
-        let l = R(e);
+        let l = D(e);
         for (let [s, a] of l.entries()) {
             let o = M(e, s),
-                u = U({
+                u = w({
                     tab: e,
                     targetId: s,
                     addedTimestampMs: a.addedTimestampMs,
@@ -203,17 +203,17 @@ function b(e) {
     return r;
 }
 function G(e, t) {
-    let n = R(e).delete(t),
+    let n = D(e).delete(t),
         i = E.delete(M(e, t));
     return n || i;
 }
 function F(e) {
     let { tab: t, targetId: n, pruneInvalid: i, guildAffinityNormalizationMax: r } = e,
-        l = R(t),
+        l = D(t),
         s = l.get(n),
         a = M(t, n);
     if (null == s) return E.delete(a);
-    let o = U({
+    let o = w({
         tab: t,
         targetId: n,
         addedTimestampMs: s.addedTimestampMs,
@@ -236,7 +236,7 @@ function F(e) {
 }
 function j(e, t) {
     let { pruneInvalid: n } = t,
-        i = R(e);
+        i = D(e);
     if (0 === i.size && 0 === E.values(e).length) return !1;
     let r = O(),
         l = !1,
@@ -248,7 +248,7 @@ function j(e, t) {
 }
 function k(e, t) {
     let { pruneInvalid: n } = t,
-        i = R(A.x.FRIENDS);
+        i = D(A.x.FRIENDS);
     if (0 === i.size) return !1;
     let r = O(),
         l = !1;
@@ -262,7 +262,7 @@ function V(e) {
         n = O(),
         i = !1;
     return (
-        R(A.x.MESSAGES).has(e) &&
+        D(A.x.MESSAGES).has(e) &&
             (i = F({ tab: A.x.MESSAGES, targetId: e, pruneInvalid: t, guildAffinityNormalizationMax: n }) || i),
         (i = k(e, { pruneInvalid: t }) || i)
     );
@@ -292,7 +292,7 @@ class B extends i.Ay.PersistedStore {
                                         return t;
                                 }
                             })(e, t),
-                            i = R(t),
+                            i = D(t),
                             r = 0;
                         for (let e of n) {
                             let t =
@@ -307,16 +307,16 @@ class B extends i.Ay.PersistedStore {
     }
     getState() {
         return {
-            friendsFavoriteTargetIds: D(A.x.FRIENDS),
-            messagesFavoriteTargetIds: D(A.x.MESSAGES),
-            voiceFavoriteTargetIds: D(A.x.VOICE),
+            friendsFavoriteTargetIds: R(A.x.FRIENDS),
+            messagesFavoriteTargetIds: R(A.x.MESSAGES),
+            voiceFavoriteTargetIds: R(A.x.VOICE),
         };
     }
     getFavoriteTargetIdsForTab(e) {
         return [E.values(e).map((e) => e.targetId), E.version];
     }
     isFavorite(e, t) {
-        return [R(e).has(t), E.version];
+        return [D(e).has(t), E.version];
     }
 }
 function W(e) {
@@ -330,15 +330,15 @@ let Y = new B(
               OVERLAY_FRIENDS_WIDGET_SET_FAVORITE: W(function (e) {
                   let t = M(e.tab, e.targetId);
                   if (!e.isFavorite) {
-                      let n = R(e.tab).delete(e.targetId),
+                      let n = D(e.tab).delete(e.targetId),
                           i = E.delete(t);
                       return n || i;
                   }
-                  let n = y(e.addedTimestampMs ?? R(e.tab).get(e.targetId)?.addedTimestampMs ?? Date.now()),
-                      i = R(e.tab);
+                  let n = y(e.addedTimestampMs ?? D(e.tab).get(e.targetId)?.addedTimestampMs ?? Date.now()),
+                      i = D(e.tab);
                   i.set(e.targetId, { targetId: e.targetId, addedTimestampMs: n });
                   let r = O(),
-                      l = U({
+                      l = w({
                           tab: e.tab,
                           targetId: e.targetId,
                           addedTimestampMs: n,
@@ -369,7 +369,7 @@ let Y = new B(
               CACHE_LOADED_LAZY: W(H),
               FRIENDS_LIST_POPOUT_MOUNTED: W(H),
               PRESENCE_UPDATES: W(function (e) {
-                  let t = R(A.x.FRIENDS);
+                  let t = D(A.x.FRIENDS);
                   if (0 === t.size) return !1;
                   let n = O(),
                       i = !1;
@@ -384,7 +384,7 @@ let Y = new B(
                   return i;
               }),
               PRESENCES_REPLACE: W(function (e) {
-                  let t = R(A.x.FRIENDS);
+                  let t = D(A.x.FRIENDS);
                   if (0 === t.size) return !1;
                   let n = O(),
                       i = !1;
@@ -412,8 +412,8 @@ let Y = new B(
                   let t = _,
                       n = O(),
                       i = !1,
-                      r = R(A.x.MESSAGES),
-                      l = R(A.x.VOICE);
+                      r = D(A.x.MESSAGES),
+                      l = D(A.x.VOICE);
                   for (let s of e.channels) {
                       let e = s?.id;
                       null != e &&
@@ -447,7 +447,7 @@ let Y = new B(
               }),
               RELATIONSHIP_ADD: W(function (e) {
                   let t = e.relationship?.id;
-                  if (null == t || !R(A.x.FRIENDS).has(t)) return !1;
+                  if (null == t || !D(A.x.FRIENDS).has(t)) return !1;
                   let n = O();
                   return F({ tab: A.x.FRIENDS, targetId: t, pruneInvalid: _, guildAffinityNormalizationMax: n });
               }),
