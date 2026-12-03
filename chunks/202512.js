@@ -1,7 +1,7 @@
 var i = n(435558),
     r = n(626584),
     a = n(54546);
-let s = ["post", "carousel", "server_row"],
+let s = ["post", "carousel", "server_row", "game_card"],
     l = /[\s:\x00-\x1f\x7f]/u,
     o = new r.A("WaterwheelsCardParser");
 function d(e) {
@@ -45,6 +45,18 @@ function _(e) {
     };
 }
 function E(e) {
+    let { game_id: t, cover_url: n, server: i, description: r, hero_url: a, l30_rank: s, ...l } = e;
+    return {
+        ...l,
+        gameId: t,
+        description: "string" == typeof r && "" !== r.trim() ? r : null,
+        heroUrl: "string" == typeof a ? a : null,
+        l30Rank: "number" == typeof s && Number.isSafeInteger(s) && s > 0 ? s : null,
+        coverUrl: n,
+        server: null == i ? null : _(i),
+    };
+}
+function A(e) {
     return (o.warn(`Rejected Waterwheels card: ${e}`), { ok: !1, reason: e });
 }
 n.d(
@@ -61,12 +73,12 @@ n.d(
                     !d(e.layout) ||
                     !Array.isArray(e.actions)
                 )
-                    return E("invalid_card");
-                if (!s.includes(e.layout.type)) return E("unknown_layout");
-                if (!e.actions.every((e) => d(e) && Object.values(a.Y).includes(e.type))) return E("unknown_action");
+                    return A("invalid_card");
+                if (!s.includes(e.layout.type)) return A("unknown_layout");
+                if (!e.actions.every((e) => d(e) && Object.values(a.Y).includes(e.type))) return A("unknown_action");
                 if (void 0 !== e.client_eligibility && "notifications_permission" !== e.client_eligibility)
-                    return E("unknown_eligibility");
-                if (!e.actions.every(u)) return E("invalid_card");
+                    return A("unknown_eligibility");
+                if (!e.actions.every(u)) return A("invalid_card");
                 return {
                     ok: !0,
                     card: {
@@ -80,32 +92,14 @@ n.d(
                                     let { image_url: t, action_label: n, ...i } = e;
                                     return { ...i, imageUrl: t, actionLabel: n };
                                 }
+                                case "game_card":
+                                    return { type: "game_card", card: E(e.card), reason: e.reason };
                                 case "carousel": {
                                     let { header: t, items: n, ...i } = e;
                                     return {
                                         ...i,
                                         header: { title: t.title, subtitle: t.subtitle, iconUrl: t.icon_url },
-                                        items: n.map((e) => {
-                                            let {
-                                                game_id: t,
-                                                cover_url: n,
-                                                server: i,
-                                                description: r,
-                                                hero_url: a,
-                                                l30_rank: s,
-                                                ...l
-                                            } = e;
-                                            return {
-                                                ...l,
-                                                gameId: t,
-                                                description: "string" == typeof r && "" !== r.trim() ? r : null,
-                                                heroUrl: "string" == typeof a ? a : null,
-                                                l30Rank:
-                                                    "number" == typeof s && Number.isSafeInteger(s) && s > 0 ? s : null,
-                                                coverUrl: n,
-                                                server: null == i ? null : _(i),
-                                            };
-                                        }),
+                                        items: n.map(E),
                                     };
                                 }
                             }
@@ -115,7 +109,7 @@ n.d(
                     },
                 };
             } catch {
-                return E("invalid_card");
+                return A("invalid_card");
             }
         },
         l: c,

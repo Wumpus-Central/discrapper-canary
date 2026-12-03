@@ -359,7 +359,7 @@ function F(e, t, n, i, a) {
                 unread: n,
             };
         case M.Mm.DISCOVER_ITEM:
-            if (!i || a?.(t.card) === !1) return null;
+            if (!i || "game_card" === t.card.layout.type || a?.(t.card) === !1) return null;
             return {
                 id: e.id,
                 timestamp: Date.now(),
