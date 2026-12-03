@@ -3013,6 +3013,7 @@ var nX =
         (eu.GAME_PROFILE_ANNOUNCEMENTS = "Game Profile Announcements"),
         (eu.GAME_PROFILE_COMMUNITIES = "Game Profile Communities"),
         (eu.WATERWHEELS_INTEREST_SERVERS = "Waterwheels Interest Servers"),
+        (eu.WATERWHEELS_DISCOVER = "Waterwheels Discover"),
         (eu.DISCOVERABLE_GUILD_INVITE_LURKER = "Discoverable Guild Invite - Lurker Mode"),
         (eu.LEAVE_PROMPT_LURKER = "Leave Prompt - Lurker Mode"),
         eu),
