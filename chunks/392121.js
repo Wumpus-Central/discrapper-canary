@@ -106,6 +106,7 @@ let r = (0, n(945810).mj)({
         i.M.CUSTOM_TYPING_INDICATOR_MOBILE_NEW_PRESETS_SETTINGS_BADGE,
         i.M.BADGES_USER_PROFILE_NEW_BADGE,
         i.M.SOUNDBOARD_DESKTOP_NUX,
+        i.M.STREAM_DRAWING_STREAMER_EDUCATION_POPOVER,
         i.M.TINY_BRONCO,
         i.M.TINY_BRONCO_SETTINGS,
         i.M.TINY_BRONCO_NOTICE,
@@ -431,6 +432,7 @@ let l = {
     917: { is_server_arbitrated: !0 },
     918: { is_server_arbitrated: !0 },
     919: { is_server_arbitrated: !1 },
+    920: { is_server_arbitrated: !1 },
 };
 function o(e) {
     return l[e]?.is_server_arbitrated === !0;

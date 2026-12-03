@@ -1,14 +1,3 @@
-n.d(t, {
-    DP: () => N,
-    AA: () => D,
-    Vu: () => R,
-    b5: () => L,
-    Bo: () => O,
-    PP: () => b,
-    Tr: () => y,
-    eE: () => C,
-    tE: () => T,
-});
 var i = n(582128),
     r = n(855986),
     a = n(554146),
@@ -23,7 +12,7 @@ var c = n(898660),
     E = n(517057),
     A = n(543862),
     f = n(68656),
-    h = n(826673),
+    h = n(717494),
     I = n(652215),
     p = n(355097);
 let m = {};
@@ -59,8 +48,8 @@ function T(e, t, n) {
         O = T.find((e) => (!g(e) || N.includes(e.content)) && (0, c.z)(e, S, C)) ?? null,
         { version: R, snowflakeId: L } = null != O ? (0, _.JK)(O) : m,
         y = T.some((e) => !(0, _.vv)(e)),
-        D = (0, r.bG)([o.A], () => (y ? o.A.getGuildId() : null)),
-        b = null != O && (0, _.vv)(O) ? O.scope.guildId : D,
+        b = (0, r.bG)([o.A], () => (y ? o.A.getGuildId() : null)),
+        D = null != O && (0, _.vv)(O) ? O.scope.guildId : b,
         v = O?.content ?? null,
         P = (function (e, t, n, o) {
             let { version: c, snowflakeId: _, deduplicateImpressions: f } = o,
@@ -106,31 +95,12 @@ function T(e, t, n) {
                 }, [e, n, S, T, c, _, f]),
                 h && null != e ? e : null
             );
-        })(v, b, t, { version: R, snowflakeId: L, deduplicateImpressions: n }),
+        })(v, D, t, { version: R, snowflakeId: L, deduplicateImpressions: n }),
         M = i.useCallback(
             (e, n) => {
-                null != O &&
-                    (function (e, t) {
-                        switch (e.kind) {
-                            case "single_use":
-                                return (0, h.Dr)(e.content, t);
-                            case "single_use_guild":
-                                return (0, h.dX)(e.content, e.scope.guildId, t);
-                            case "versioned":
-                                return (0, A.$l)(e.content, e.scope.version, { ...t, version: e.scope.version });
-                            case "time_recurring":
-                                return (0, A.uh)(e.content, t);
-                            case "time_recurring_guild":
-                                return (0, h.KO)(e.content, e.scope.guildId, t);
-                            case "snowflake_bound":
-                            case "time_recurring_snowflake_bound":
-                                return (0, A.qr)(e.content, e.scope.snowflakeId, t);
-                            case "snowflake_bound_guild":
-                                return (0, h.in)(e.content, e.scope.snowflakeId, e.scope.guildId, t);
-                        }
-                    })(O, { dismissAction: e, groupName: t, guildId: b, forceTrack: n });
+                null != O && (0, h.c)(O, { dismissAction: e, groupName: t, guildId: D, forceTrack: n });
             },
-            [v, t, b, R, L],
+            [v, t, D, R, L],
         );
     return { candidate: O, visibleContent: P, markAsDismissed: M };
 }
@@ -138,51 +108,60 @@ function S(e, t) {
     let { visibleContent: n, markAsDismissed: i } = T(e, t);
     return [n, i];
 }
-function N(e, t) {
-    let [n, i] = S(
-        e.flatMap((e) => (0, _.qd)(e) ?? []),
-        t,
-    );
-    return [n, i];
-}
-function C(e, t, n) {
-    return S(null != e ? [{ kind: "versioned", content: e, scope: { version: t } }] : [], n);
-}
-function O(e, t, n) {
-    return S(null != e ? [{ kind: "time_recurring", content: e, scope: { timeRecurringConfig: t } }] : [], n);
-}
-function R(e, t, n) {
-    return S(null != e ? [{ kind: "snowflake_bound", content: e, scope: { snowflakeId: t } }] : [], n);
-}
-function L(e, t, n, i) {
-    return S(
-        null != e ? [{ kind: "snowflake_bound_guild", content: e, scope: { snowflakeId: t, guildId: n } }] : [],
-        i,
-    );
-}
-function y(e, t, n, i) {
-    return S(
-        null != e
-            ? [
-                  {
-                      kind: "time_recurring_snowflake_bound",
-                      content: e,
-                      scope: { snowflakeId: n, timeRecurringConfig: t },
-                  },
-              ]
-            : [],
-        i,
-    );
-}
-function D(e, t, n) {
-    return S(
-        e.map((e) => ({ kind: "single_use_guild", content: e, scope: { guildId: t } })),
-        n,
-    );
-}
-function b(e, t, n, i) {
-    return S(
-        null != e ? [{ kind: "time_recurring_guild", content: e, scope: { timeRecurringConfig: n, guildId: t } }] : [],
-        i,
-    );
-}
+n.d(
+    t,
+    {},
+    {
+        AA: function (e, t, n) {
+            return S(
+                e.map((e) => ({ kind: "single_use_guild", content: e, scope: { guildId: t } })),
+                n,
+            );
+        },
+        Bo: function (e, t, n) {
+            return S(null != e ? [{ kind: "time_recurring", content: e, scope: { timeRecurringConfig: t } }] : [], n);
+        },
+        DP: function (e, t) {
+            let [n, i] = S(
+                e.flatMap((e) => (0, _.qd)(e) ?? []),
+                t,
+            );
+            return [n, i];
+        },
+        PP: function (e, t, n, i) {
+            return S(
+                null != e
+                    ? [{ kind: "time_recurring_guild", content: e, scope: { timeRecurringConfig: n, guildId: t } }]
+                    : [],
+                i,
+            );
+        },
+        Tr: function (e, t, n, i) {
+            return S(
+                null != e
+                    ? [
+                          {
+                              kind: "time_recurring_snowflake_bound",
+                              content: e,
+                              scope: { snowflakeId: n, timeRecurringConfig: t },
+                          },
+                      ]
+                    : [],
+                i,
+            );
+        },
+        Vu: function (e, t, n) {
+            return S(null != e ? [{ kind: "snowflake_bound", content: e, scope: { snowflakeId: t } }] : [], n);
+        },
+        b5: function (e, t, n, i) {
+            return S(
+                null != e ? [{ kind: "snowflake_bound_guild", content: e, scope: { snowflakeId: t, guildId: n } }] : [],
+                i,
+            );
+        },
+        eE: function (e, t, n) {
+            return S(null != e ? [{ kind: "versioned", content: e, scope: { version: t } }] : [], n);
+        },
+        tE: T,
+    },
+);
