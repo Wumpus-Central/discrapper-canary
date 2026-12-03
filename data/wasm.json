@@ -1,9 +1,9 @@
 {
   "libdiscore": {
-    "asset": "ddd901461036b6e0.module.wasm",
+    "asset": "b22ac3682f70445d.module.wasm",
     "toolchain": [
       "Rust",
-      "rustc 1.99.0-nightly (73dc9167f 2026-08-01)",
+      "rustc 1.102.0-nightly (739adecd4 2026-11-24)",
       "walrus 0.23.3",
       "wasm-bindgen 0.2.100 (2405ec2b4)"
     ],
@@ -157,7 +157,6 @@
       "tertiary_color",
       "unicode_emoji",
       "user_id",
-      "valid_up_to",
       "verification_level",
       "verification_role_id"
     ],
