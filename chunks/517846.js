@@ -21,5 +21,6 @@ var i,
         (i.USER_BLOCKED = "user_blocked"),
         (i.REPORT_SUBMITTED = "report_submitted"),
         (i.GROUP_DM_CREATED = "group_dm_created"),
+        (i.NPS_TRIGGER = "nps_trigger"),
         i);
 n.d(t, {}, { w: r });

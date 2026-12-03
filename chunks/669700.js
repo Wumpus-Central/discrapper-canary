@@ -21,6 +21,7 @@ let i = {
     user_blocked: 1,
     report_submitted: 2,
     group_dm_created: 2,
+    nps_trigger: 1,
 };
 var r = n(620632),
     a = n(73153),
