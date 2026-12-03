@@ -62,7 +62,7 @@ var s = n(477900),
     ed = n(635885),
     er = n(209932),
     eu = n(58303),
-    ep = n(123630),
+    ep = n(869564),
     eh = n(698547),
     em = n(253932),
     eA = n(461782),
@@ -220,12 +220,12 @@ let eB = [ew.lp.ACTIVITY],
                 },
                 [T, I],
             ),
-            e7 = null,
             e5 = null,
+            e7 = null,
             e4 = "";
         switch (I.type) {
             case ew.lp.STREAM:
-                ((e7 = (0, s.jsx)(eP.A, {
+                ((e5 = (0, s.jsx)(eP.A, {
                     participant: I,
                     selected: M,
                     popoutType: x,
@@ -234,7 +234,7 @@ let eB = [ew.lp.ACTIVITY],
                     onVideoResize: C,
                     paused: w,
                 })),
-                    (e5 = (0, s.jsx)(eP.D, {
+                    (e7 = (0, s.jsx)(eP.D, {
                         participant: I,
                         selected: M,
                         width: v,
@@ -245,7 +245,7 @@ let eB = [ew.lp.ACTIVITY],
                     (e4 = eH.intl.formatToPlainString(eH.t.gHPz3Q, { streamerName: I.user.username })));
                 break;
             case ew.lp.USER:
-                ((e7 = (0, s.jsx)(eL.A, {
+                ((e5 = (0, s.jsx)(eL.A, {
                     channel: b,
                     inCall: R,
                     participant: I,
@@ -260,7 +260,7 @@ let eB = [ew.lp.ACTIVITY],
                     noVideoRender: V || eS,
                     pulseSpeakingIndicator: z,
                 })),
-                    (e5 = (0, s.jsxs)(s.Fragment, {
+                    (e7 = (0, s.jsxs)(s.Fragment, {
                         children: [
                             (0, s.jsx)(eL.s, { participant: I, channelId: b.id }),
                             b.isGuildStageVoice() && !V ? (0, s.jsx)(eu.A, { channel: b, userId: I.user.id }) : null,
@@ -269,11 +269,11 @@ let eB = [ew.lp.ACTIVITY],
                     (e4 = eH.intl.formatToPlainString(eH.t["iC/x/Q"], { username: I.user.username })));
                 break;
             case ew.lp.ACTIVITY:
-                ((e7 = (0, s.jsx)(eV.Ay, { interactible: D, participant: I, selected: M, channel: b, width: v })),
+                ((e5 = (0, s.jsx)(eV.Ay, { interactible: D, participant: I, selected: M, channel: b, width: v })),
                     (e4 = eH.intl.formatToPlainString(eH.t.YCvOsO, { activityName: ed?.name })));
                 break;
             case ew.lp.HIDDEN_STREAM:
-                e7 = (0, s.jsx)(eP.A, {
+                e5 = (0, s.jsx)(eP.A, {
                     participant: I,
                     selected: M,
                     width: v,
@@ -346,8 +346,8 @@ let eB = [ew.lp.ACTIVITY],
                                                   }),
                                               })
                                             : null,
-                                        e7,
-                                        O ? null : (0, s.jsx)("div", { className: eX.hD, children: e5 }),
+                                        e5,
+                                        O ? null : (0, s.jsx)("div", { className: eX.hD, children: e7 }),
                                         M
                                             ? (0, s.jsx)("div", {
                                                   className: eX._Q,
