@@ -9,28 +9,31 @@ var n = t(477900),
     c = t(80682),
     A = t(845056),
     m = t(685399),
-    g = t(960076),
-    h = t(323073),
+    h = t(960076),
+    g = t(323073),
     f = t(597306),
     p = t(268218),
-    I = t(834757),
-    v = t(727353),
-    S = t(208284),
-    y = t(729829),
-    _ = t(25528),
-    x = t(655724),
-    N = t(832163),
-    E = t(533562),
-    C = t(854627),
-    b = t(616356),
-    j = t(696451),
-    T = t(290863),
-    G = t(129230),
-    O = t(427262),
-    P = t(329554),
-    V = t(699976),
-    w = t(8936);
-let k = (0, p.Fe)({
+    I = t(609425),
+    v = t(16371),
+    S = t(834757),
+    y = t(727353),
+    x = t(217356),
+    N = t(208284),
+    _ = t(729829),
+    E = t(25528),
+    C = t(655724),
+    b = t(832163),
+    j = t(533562),
+    T = t(854627),
+    G = t(616356),
+    O = t(696451),
+    P = t(290863),
+    V = t(129230),
+    w = t(427262),
+    k = t(329554),
+    R = t(699976),
+    M = t(8936);
+let U = (0, p.Fe)({
     createPromise: () =>
         Promise.all([
             t.e(419121),
@@ -198,57 +201,67 @@ let k = (0, p.Fe)({
         ]).then(t.bind(t, 128790)),
     webpackId: 128790,
 });
-function R(e) {
+function D(e) {
     let { user: i, channel: t, activity: l, activityApplicationId: s, withGiftingBreadcrumb: a, onAction: r } = e,
-        d = (0, n.jsx)(P.A, { presenceActivity: l, channel: t, userId: i.id, onAction: r });
+        d = (0, n.jsx)(k.A, { presenceActivity: l, channel: t, userId: i.id, onAction: r });
     return a && null != s
         ? (0, n.jsxs)(n.Fragment, {
               children: [
                   d,
-                  (0, n.jsx)(k, {
-                      className: w.L,
+                  (0, n.jsx)(U, {
+                      className: M.L,
                       applicationId: s,
                       userIds: [i.id],
                       location: "voice_channel",
                       guildId: t.guild_id,
                       channelId: t.id,
                       numWishlistItems: 2,
-                      cardSpec: V.Z.SIZE_110,
+                      cardSpec: R.Z.SIZE_110,
                   }),
               ],
           })
         : d;
 }
-function M(e) {
+function L(e) {
     let { user: i, guildId: t } = e,
-        l = (0, s.bG)([j.Ay], () => j.Ay.getMember(t, i.id)),
-        u = O.Ay.useName(i),
+        l = (0, s.bG)([O.Ay], () => O.Ay.getMember(t, i.id)),
+        u = w.Ay.useName(i),
         c = l?.nick ?? u,
-        { avatarDecorationSrc: A, avatarSrc: m } = (0, C.A)({ userId: i.id, size: a._3.SIZE_32, guildId: t }),
+        A = (0, I.A)({ userId: i.id, guildId: t }),
+        { avatarDecorationSrc: m, avatarSrc: g } = (0, T.A)({ userId: i.id, size: a._3.SIZE_32, guildId: t }),
         {
-            status: h,
-            isMobileOnline: f,
-            activities: p,
-        } = (0, s.cf)([T.A], () => ({
-            status: T.A.getStatus(i.id, t),
-            isMobileOnline: T.A.isMobileOnline(i.id),
-            activities: T.A.getActivities(i.id, t),
+            status: f,
+            isMobileOnline: p,
+            activities: S,
+        } = (0, s.cf)([P.A], () => ({
+            status: P.A.getStatus(i.id, t),
+            isMobileOnline: P.A.isMobileOnline(i.id),
+            activities: P.A.getActivities(i.id, t),
         }));
     return (0, n.jsxs)("div", {
-        className: w.N1,
+        className: M.N1,
         children: [
             (0, n.jsx)(r.eu, {
-                src: m,
+                src: g,
                 size: a._3.SIZE_32,
                 "aria-label": c,
-                avatarDecoration: A,
-                status: (0, g.A)(p) ? d.clD.STREAMING : h === d.clD.OFFLINE ? void 0 : h,
-                isMobile: f,
-                className: w.my,
+                avatarDecoration: m,
+                status: (0, h.A)(S) ? d.clD.STREAMING : f === d.clD.OFFLINE ? void 0 : f,
+                isMobile: p,
+                className: M.my,
             }),
             (0, n.jsx)("div", {
-                className: w.Qq,
-                children: (0, n.jsx)(o.E, { variant: "body-sm/medium", lineClamp: 1, children: c }),
+                className: M.Qq,
+                children: (0, n.jsx)(x.default, {
+                    primaryGuild: i.primaryGuild,
+                    userId: i.id,
+                    contextGuildId: t,
+                    children: (0, n.jsx)(o.E, {
+                        variant: "body-sm/medium",
+                        lineClamp: 1,
+                        children: (0, n.jsx)(v.A, { userName: c, displayNameStyles: A }),
+                    }),
+                }),
             }),
         ],
     });
@@ -260,30 +273,30 @@ t.d(
         A: function (e) {
             let i,
                 t,
-                { channel: a, user: r, onAction: o, excludeActivity: g, onWatchStream: p, setPopoutRef: C } = e,
-                j = l.useMemo(() => ({ [a.guild_id]: [r.id] }), [a.guild_id, r.id]);
-            (0, c.Eq)(j, "VoiceUserActivities");
-            let O = (0, s.bG)([b.A], () => b.A.getStreamForUser(r.id, a.getGuildId()), [a, r.id]),
-                V = (0, s.bG)([T.A], () => (0, I.nr)(O, T.A), [O]),
-                k = (0, f.r)() && (0, h.UK)(a.id),
-                U =
+                { channel: a, user: r, onAction: o, excludeActivity: h, onWatchStream: p, setPopoutRef: I } = e,
+                v = l.useMemo(() => ({ [a.guild_id]: [r.id] }), [a.guild_id, r.id]);
+            (0, c.Eq)(v, "VoiceUserActivities");
+            let x = (0, s.bG)([G.A], () => G.A.getStreamForUser(r.id, a.getGuildId()), [a, r.id]),
+                T = (0, s.bG)([P.A], () => (0, S.nr)(x, P.A), [x]),
+                O = (0, f.r)() && (0, g.UK)(a.id),
+                w =
                     ((i = (0, m.Ay)(a)),
                     (t = l.useMemo(() => i.filter((e) => e.embeddedActivity.userIds.has(r.id)), [i, r.id])),
                     [...(0, m.Rz)(t).values()]),
-                D = (0, E.W)(),
-                L = (0, s.bG)([N.A], () => N.A.getDetectableIdsToApplicationIds()),
-                F = g ?? V,
+                R = (0, j.W)(),
+                U = (0, s.bG)([b.A], () => b.A.getDetectableIdsToApplicationIds()),
+                F = h ?? T,
                 B = (0, A.m)(r, F),
-                { enabled: z } = S.A.useConfig({ guildId: a.guild_id, location: "VoiceUserPopout" }),
-                K = (0, y.u)(r.id, a),
-                Y = (0, _.Ay)(r.id),
+                { enabled: z } = N.A.useConfig({ guildId: a.guild_id, location: "VoiceUserPopout" }),
+                K = (0, _.u)(r.id, a),
+                Y = (0, E.Ay)(r.id),
                 q = z && null != K && 0 === Y.length,
-                H = null != O && null != p && !k,
-                $ = H || B.length > 0 || U.length > 0 || q;
+                H = null != x && null != p && !O,
+                $ = H || B.length > 0 || w.length > 0 || q;
             if (
                 (l.useEffect(() => {
                     $ &&
-                        G.default.track(d.HAw.OPEN_POPOUT, {
+                        V.default.track(d.HAw.OPEN_POPOUT, {
                             type: "Voice User Activities",
                             channel_id: a.id,
                             other_user_id: r.id,
@@ -295,17 +308,17 @@ t.d(
             let W = (0, n.jsxs)(n.Fragment, {
                 children: [
                     H &&
-                        (0, n.jsx)(v.P, {
-                            stream: O,
-                            streamActivity: V,
+                        (0, n.jsx)(y.P, {
+                            stream: x,
+                            streamActivity: T,
                             user: r,
                             onWatchStream: p,
                             onAction: o,
                             showHeader: !0,
                         }),
-                    U.map((e) =>
+                    w.map((e) =>
                         (0, n.jsx)(
-                            P.A,
+                            k.A,
                             {
                                 userId: r.id,
                                 embeddedApp: e,
@@ -317,29 +330,29 @@ t.d(
                         ),
                     ),
                     B.map((e) => {
-                        let i = D ?? e.application_id;
+                        let i = R ?? e.application_id;
                         return (0, n.jsx)(
-                            R,
+                            D,
                             {
                                 user: r,
                                 channel: a,
                                 activityApplicationId: i,
                                 activity: e,
-                                withGiftingBreadcrumb: null != i && null != L[i],
+                                withGiftingBreadcrumb: null != i && null != U[i],
                                 onAction: o,
                             },
                             e.application_id,
                         );
                     }),
-                    q && (0, n.jsx)(x.B, { userId: r.id, channel: a, onAction: o }),
+                    q && (0, n.jsx)(C.B, { userId: r.id, channel: a, onAction: o }),
                 ],
             });
             return (0, n.jsxs)("div", {
-                className: w.kL,
-                ref: C,
+                className: M.kL,
+                ref: I,
                 children: [
-                    (0, n.jsx)(M, { user: r, guildId: a.guild_id }),
-                    (0, n.jsx)(u.Ip, { className: w.XG, children: W }),
+                    (0, n.jsx)(L, { user: r, guildId: a.guild_id }),
+                    (0, n.jsx)(u.Ip, { className: M.XG, children: W }),
                 ],
             });
         },
