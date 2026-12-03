@@ -9,15 +9,17 @@ n.d(
         r: function (e, t) {
             let { theme: n, saturation: l, experiments: o } = (0, a.G9)(),
                 d = i.useContext(s.Dx),
-                c = d === s.PQ ? n : d.theme,
-                { highContrastModeEnabled: u } = i.useContext(r.C),
-                _ = o?.enabledExperiments ?? [];
+                c = d !== s.PQ,
+                u = c ? d.theme : n,
+                _ = c ? d.saturation : l,
+                { highContrastModeEnabled: E } = i.useContext(r.C),
+                A = o?.enabledExperiments ?? [];
             return e.resolve({
-                theme: t ?? c,
-                saturation: l,
-                enabledExperiments: _,
+                theme: t ?? u,
+                saturation: _,
+                enabledExperiments: A,
                 density: "compact",
-                highContrastModeEnabled: u,
+                highContrastModeEnabled: E,
             });
         },
     },
