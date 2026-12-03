@@ -1,19 +1,19 @@
-var i = n(855986),
-    l = n(616356),
-    s = n(46653),
-    a = n(734057),
-    r = n(279250),
-    c = n(652215),
-    d = n(792996);
-n.d(
+var n = i(855986),
+    l = i(616356),
+    s = i(46653),
+    a = i(734057),
+    r = i(279250),
+    c = i(652215),
+    d = i(792996);
+i.d(
     t,
     {},
     {
         K: function (e) {
             let t = e?.channelId,
-                n = (0, i.bG)([a.A], () => a.A.getChannel(t), [t]),
-                [o, u] = (0, r.zP)(n),
-                { activeStream: m, isOwnStream: h } = (0, i.cf)(
+                i = (0, n.bG)([a.A], () => a.A.getChannel(t), [t]),
+                [o, u] = (0, r.zP)(i),
+                { activeStream: h, isOwnStream: m } = (0, n.cf)(
                     [l.A, s.default],
                     () => ({
                         activeStream: l.A.getActiveStreamForApplicationStream(e),
@@ -21,11 +21,11 @@ n.d(
                     }),
                     [e],
                 ),
-                A = null != m && m.state !== c.XYD.ENDED;
+                A = null != h && h.state !== c.XYD.ENDED;
             return {
-                ...(function (e, t, n) {
-                    let i =
-                        null != n
+                ...(function (e, t, i) {
+                    let n =
+                        null != i
                             ? (function (e) {
                                   switch (e) {
                                       case r.OT.REMOTE_MODE:
@@ -37,18 +37,18 @@ n.d(
                                       case r.OT.AGE_RESTRICTED:
                                           return d.intl.string(d.t.b5FqhF);
                                   }
-                              })(n)
+                              })(i)
                             : null;
                     if (e || t) {
                         let t = e ? d.intl.string(d.t.XvBdeT) : d.intl.string(d.t["JH1SJ+"]);
-                        return { actionString: t, actionAriaLabel: null != i ? `${t}: ${i}` : `${t}` };
+                        return { actionString: t, actionAriaLabel: null != n ? `${t}: ${n}` : `${t}` };
                     }
                     let l = d.intl.string(d.t["7Xq/nV"]);
-                    return { actionString: i ?? l, actionAriaLabel: `${l}: ${i ?? d.intl.string(d.t["9C444m"])}` };
-                })(h, A, u),
+                    return { actionString: n ?? l, actionAriaLabel: `${l}: ${n ?? d.intl.string(d.t["9C444m"])}` };
+                })(m, A, u),
                 canWatch: o,
                 isWatching: A,
-                channel: n,
+                channel: i,
             };
         },
     },

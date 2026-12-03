@@ -1,4 +1,4 @@
-n.d(t, { A: () => _ });
+n.d(t, { A: () => x });
 var i = n(477900),
     s = n(582128),
     l = n(503698),
@@ -32,23 +32,23 @@ let f = (e) => {
     });
 };
 var E = n(486020),
-    h = n(690521),
-    g = n(307731),
+    g = n(690521),
+    h = n(307731),
     I = n(955388);
 let p = o().memoize(
         (e) =>
-            `${e * g.he.NonDiversityPerRow}px ${e * Math.ceil(d.Ay.numNonDiversitySprites / g.he.NonDiversityPerRow)}px`,
+            `${e * h.he.NonDiversityPerRow}px ${e * Math.ceil(d.Ay.numNonDiversitySprites / h.he.NonDiversityPerRow)}px`,
     ),
     A = o().memoize(
-        (e) => `${e * g.he.DiversityPerRow}px ${e * Math.ceil(d.Ay.numDiversitySprites / g.he.DiversityPerRow)}px`,
+        (e) => `${e * h.he.DiversityPerRow}px ${e * Math.ceil(d.Ay.numDiversitySprites / h.he.DiversityPerRow)}px`,
     ),
-    _ = s.memo(function (e) {
+    x = s.memo(function (e) {
         let { emoji: t, size: l, surrogateCodePoint: a, allowAnimatedEmoji: o, "aria-label": d, isLocked: m } = e,
-            _ = (() => {
+            x = (() => {
                 if (!t.useSpriteSheet) {
                     let e = null == t.id ? t.url : E.Ay.getEmojiURL({ id: t.id, animated: o && t.animated, size: 48 });
                     return null != e
-                        ? (0, i.jsx)(f, { className: I.N1, "aria-label": d, src: e, size: l, alt: (0, h.N)(t) ?? "" })
+                        ? (0, i.jsx)(f, { className: I.N1, "aria-label": d, src: e, size: l, alt: (0, g.N)(t) ?? "" })
                         : null;
                 }
                 return (0, i.jsx)("div", {
@@ -60,10 +60,10 @@ let p = o().memoize(
                         e.hasDiversity
                             ? ((s = n(12303)(`./spritesheet-${t}-${i}.png.js`).default),
                               (l = A(i)),
-                              (r = g.he.DiversityPerRow))
+                              (r = h.he.DiversityPerRow))
                             : ((s = n(145519)(`./spritesheet-emoji-${i}.png.js`).default),
                               (l = p(i)),
-                              (r = g.he.NonDiversityPerRow));
+                              (r = h.he.NonDiversityPerRow));
                         let o = (-a % r) * i,
                             c = -Math.floor(a / r) * i;
                         return {
@@ -79,7 +79,7 @@ let p = o().memoize(
             })();
         return (0, i.jsxs)(s.Fragment, {
             children: [
-                _,
+                x,
                 m
                     ? (0, i.jsx)("div", {
                           className: I.iD,

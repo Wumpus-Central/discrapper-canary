@@ -16,21 +16,21 @@ let m = s.memo(function (e) {
         style: m,
         icon: f,
         isCollapsed: E,
-        onClick: h,
-        "aria-label": g,
+        onClick: g,
+        "aria-label": h,
     } = e;
     return (0, i.jsxs)("div", {
         className: r()(d.iE, l),
         style: m,
         children: [
             (0, i.jsxs)(a.D, {
-                onClick: h,
+                onClick: g,
                 onKeyDown: (e) => {
                     e.key !== u.dh.ESCAPE && e.stopPropagation();
                 },
                 className: r()(d.wx, { [d.bG]: null != E }),
                 "aria-expanded": null != E ? !E : void 0,
-                "aria-label": g,
+                "aria-label": h,
                 children: [
                     null != f && (0, i.jsx)("div", { "aria-hidden": !0, className: d.nr, children: f }),
                     (0, i.jsx)(o.E, {

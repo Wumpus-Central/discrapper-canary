@@ -10,17 +10,17 @@ var n = t(477900),
     c = t(191424),
     A = t(627363),
     m = t(429913),
-    g = t(202163),
-    h = t(550946),
+    h = t(202163),
+    g = t(550946),
     f = t(220995),
     p = t(582904),
     I = t(551826),
     v = t(209932),
     S = t(541157),
     y = t(530804),
-    _ = t(955283),
-    x = t(481947),
-    N = t(616356),
+    x = t(955283),
+    N = t(481947),
+    _ = t(616356),
     E = t(46653),
     C = t(24898),
     b = t(576705),
@@ -38,7 +38,7 @@ let U = l.memo((e) => {
     let { mute: i, deaf: t, user: l, channel: s, sessionId: a, nick: d } = e,
         f = l.id,
         p = (0, r.bG)([E.default], () => E.default.getId() === f, [f]),
-        [S, x, b] = (0, r.yK)(
+        [S, N, b] = (0, r.yK)(
             [C.Ay],
             () =>
                 p
@@ -49,7 +49,7 @@ let U = l.memo((e) => {
         j = (0, r.bG)([O.A], () => O.A.isPrioritySpeaker(f)),
         M = (0, o.A)({ userId: f, checkSoundSharing: !0 }),
         U = (0, r.bG)([v.A], () => v.A.isUserPlayingSounds(f)),
-        D = (0, h.A)(s.guild_id, f),
+        D = (0, g.A)(s.guild_id, f),
         L = (0, r.bG)([v.A], () => v.A.isLocalSoundboardMuted(f)),
         F = (0, r.bG)(
             [u.Ay],
@@ -63,10 +63,10 @@ let U = l.memo((e) => {
         B = (0, m.A)(null != F ? [F.applicationId] : []),
         z = (0, c.A)(f, s.guild_id)[0],
         K = (0, A.YY)(z?.application_id).data ?? void 0,
-        { gameRecord: Y } = (0, g.Ay)(z?.application_id),
+        { gameRecord: Y } = (0, h.Ay)(z?.application_id),
         [q, H] = (0, r.yK)(
-            [N.A],
-            () => [N.A.getStreamForUser(f, s.getGuildId()), N.A.getActiveStreamForUser(f, s.getGuildId())],
+            [_.A],
+            () => [_.A.getStreamForUser(f, s.getGuildId()), _.A.getActiveStreamForUser(f, s.getGuildId())],
             [s, f],
         ),
         $ = (0, r.bG)([G.A], () => G.A.getSessionById(a)),
@@ -79,7 +79,7 @@ let U = l.memo((e) => {
                 p &&
                 T.A.getChannelId() === s.id &&
                 T.A.getState() !== k.S7L.RTC_CONNECTED &&
-                _.A.getConfig({ location: "ConnectedVoiceUser" }).showSelfConnectingUI,
+                x.A.getConfig({ location: "ConnectedVoiceUser" }).showSelfConnectingUI,
             [p, s.id],
         );
     return (0, n.jsx)(I.A, {
@@ -96,7 +96,7 @@ let U = l.memo((e) => {
             localMute: S && !p,
             localVideoDisabled: b,
             mute: i || S,
-            deaf: t || x,
+            deaf: t || N,
             speaking: M,
             playingSoundboard: U,
             priority: j,
@@ -126,13 +126,13 @@ t.d(
                     collapsed: u,
                     collapsedMax: c = 6,
                     tabIndex: A,
-                    numAudience: g,
-                    withGuildIcon: h = !1,
+                    numAudience: h,
+                    withGuildIcon: g = !1,
                     className: I,
                     children: v,
-                    isThread: _ = !1,
+                    isThread: x = !1,
                 } = e,
-                [N, C] = l.useState(null),
+                [_, C] = l.useState(null),
                 T = l.useRef(null),
                 G = (0, y.$n)(s.id, o ?? D),
                 { shouldShow: O, dismiss: P } = (0, p.Z0)(s, { collapsed: u }),
@@ -197,15 +197,15 @@ t.d(
                             canDrag: z,
                             showPreview: L,
                             hidePreview: F,
-                            shouldShowHoverPopout: N === i.id,
+                            shouldShowHoverPopout: _ === i.id,
                             tabIndex: A,
                         },
                         `voice-user-${i.id}`,
                     );
                 });
                 return (
-                    null != g && g > 0
-                        ? e.push((0, n.jsx)(w.aI, { collapsed: u, numAudience: g }, "audience"))
+                    null != h && h > 0
+                        ? e.push((0, n.jsx)(w.aI, { collapsed: u, numAudience: h }, "audience"))
                         : u &&
                           G.length > c + 1 &&
                           e.push((0, n.jsx)(w.LR, { numUsers: G.length - c }, "collapsed-users")),
@@ -215,8 +215,8 @@ t.d(
             })();
             return null == q && null == v
                 ? null
-                : (0, n.jsxs)(x.Wr, {
-                      className: a()(I, M.p_, { [M.yZ]: u, [M.lY]: h, [M.fT]: _ }),
+                : (0, n.jsxs)(N.Wr, {
+                      className: a()(I, M.p_, { [M.yZ]: u, [M.lY]: g, [M.fT]: x }),
                       collapsed: u,
                       children: [q, v],
                   });

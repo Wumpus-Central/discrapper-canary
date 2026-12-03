@@ -27,8 +27,8 @@ function E(e) {
         }),
     });
 }
-var h = n(792996),
-    g = n(21693),
+var g = n(792996),
+    h = n(21693),
     I =
         (((i = {})[(i.TOO_BIG = 0)] = "TOO_BIG"),
         (i[(i.RATE_LIMIT = 1)] = "RATE_LIMIT"),
@@ -48,49 +48,49 @@ let p = function (e) {
         } = {
             0: {
                 icon: r.FileWarningIcon,
-                description: h.intl.string(h.t.YbdEFK),
+                description: g.intl.string(g.t.YbdEFK),
                 color: l.A.unsafe_rawColors.RED_400.css,
-                tooltip: h.intl.string(h.t.PanA4J),
+                tooltip: g.intl.string(g.t.PanA4J),
             },
             4: {
                 icon: a.FileDenyIcon,
-                description: h.intl.string(h.t["01Papm"]),
+                description: g.intl.string(g.t["01Papm"]),
                 color: l.A.unsafe_rawColors.RED_400.css,
-                tooltip: h.intl.string(h.t.PanA4J),
+                tooltip: g.intl.string(g.t.PanA4J),
             },
             5: {
                 icon: E,
-                description: h.intl.string(h.t["6WN/qk"]),
+                description: g.intl.string(g.t["6WN/qk"]),
                 color: l.A.unsafe_rawColors.RED_400.css,
-                tooltip: h.intl.string(h.t.PanA4J),
+                tooltip: g.intl.string(g.t.PanA4J),
             },
             1: {
                 icon: o.SpeedometerIcon,
-                description: h.intl.string(h.t["4rjikl"]),
+                description: g.intl.string(g.t["4rjikl"]),
                 color: l.A.unsafe_rawColors.ORANGE_345.css,
-                tooltip: h.intl.string(h.t.dq9aTi),
+                tooltip: g.intl.string(g.t.dq9aTi),
             },
             2: {
                 icon: c.CircleInformationIcon,
-                description: h.intl.string(h.t["5VmbbF"]),
+                description: g.intl.string(g.t["5VmbbF"]),
                 color: l.A.unsafe_rawColors.RED_400.css,
-                tooltip: h.intl.string(h.t.PanA4J),
+                tooltip: g.intl.string(g.t.PanA4J),
             },
             3: {
                 icon: c.CircleInformationIcon,
-                description: h.intl.string(h.t.rjFOZ2),
+                description: g.intl.string(g.t.rjFOZ2),
                 color: l.A.unsafe_rawColors.RED_400.css,
-                tooltip: h.intl.string(h.t.PanA4J),
+                tooltip: g.intl.string(g.t.PanA4J),
             },
         }[n];
     return (0, s.jsxs)("div", {
-        className: g._Z,
+        className: h._Z,
         children: [
-            (0, s.jsx)(f, { className: g.Yg, color: l.A.unsafe_rawColors.PRIMARY_300.css }),
+            (0, s.jsx)(f, { className: h.Yg, color: l.A.unsafe_rawColors.PRIMARY_300.css }),
             (0, s.jsxs)("div", {
-                className: g.XE,
+                className: h.XE,
                 children: [
-                    (0, s.jsx)(u.E, { variant: "body-md/normal", className: g.Md, children: i }),
+                    (0, s.jsx)(u.E, { variant: "body-md/normal", className: h.Md, children: i }),
                     (0, s.jsx)(u.E, { variant: "body-sm/normal", color: "text-subtle", children: I }),
                 ],
             }),

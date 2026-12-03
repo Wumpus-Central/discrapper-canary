@@ -11,20 +11,20 @@ var i = n(477900),
     m = n(534514),
     f = n(805251),
     E = n(95362),
-    h = n(311364),
-    g = n(151271),
+    g = n(311364),
+    h = n(151271),
     I = n(465794),
     p = n(683973),
     A = n(287809),
-    _ = n(474090),
-    y = n(186280),
-    x = n(156880),
-    N = n(956396),
-    j = n(503698),
-    C = n.n(j),
+    x = n(474090),
+    _ = n(186280),
+    y = n(156880),
+    j = n(956396),
+    N = n(503698),
+    C = n.n(N),
     S = n(118057),
-    v = n(834730),
-    b = n(847374),
+    b = n(834730),
+    v = n(847374),
     O = n(320448),
     T = n(834040),
     R = n(499373),
@@ -46,29 +46,29 @@ let F = s.memo(function (e) {
             onRemovePack: f,
             onSelectEmoji: E,
         } = e,
-        h = s.useId(),
         g = s.useId(),
+        h = s.useId(),
         [I, p] = s.useState(l),
         A = U.intl.string(I ? U.t.iTcuma : U.t.dcl9MQ),
-        _ = U.intl.string(u ? w.default["2zxYCx"] : w.default.Tvdb5N),
-        y = s.useMemo(() => t.emojis.filter((e) => e.available), [t.emojis]),
-        x = s.useMemo(() => [y.length], [y.length]),
-        N = (0, M.GV)(),
+        x = U.intl.string(u ? w.default["2zxYCx"] : w.default.Tvdb5N),
+        _ = s.useMemo(() => t.emojis.filter((e) => e.available), [t.emojis]),
+        y = s.useMemo(() => [_.length], [_.length]),
+        j = (0, M.GV)(),
         {
-            getContainerProps: j,
+            getContainerProps: N,
             getItemProps: F,
             getRowProps: K,
         } = (0, S.A)({
-            navId: N,
-            columnCounts: x,
+            navId: j,
+            columnCounts: y,
             onSelect: (e, n, i) => {
-                let s = y[e];
+                let s = _[e];
                 null != s && t.available && E(s, e, { isFinalSelection: !i.shiftKey, toggleFavorite: i.altKey });
             },
         }),
-        J = j();
+        J = N();
     return (0, i.jsxs)("section", {
-        "aria-labelledby": h,
+        "aria-labelledby": g,
         className: G.nM,
         ref: c,
         children: [
@@ -84,21 +84,21 @@ let F = s.memo(function (e) {
                         direction: "horizontal",
                         gap: 4,
                         children: [
-                            (0, i.jsx)(m.D, { className: G.UU, id: h, variant: "body-sm/semibold", children: t.name }),
-                            (0, i.jsx)(v.E, {
+                            (0, i.jsx)(m.D, { className: G.UU, id: g, variant: "body-sm/semibold", children: t.name }),
+                            (0, i.jsx)(b.E, {
                                 color: "text-subtle",
                                 variant: "body-sm/medium",
-                                children: U.intl.format(w.default.UA8cNe, { count: y.length }),
+                                children: U.intl.format(w.default.UA8cNe, { count: _.length }),
                             }),
                             (0, i.jsx)(a.m, {
                                 text: A,
                                 children: (0, i.jsx)(o.K, {
                                     autoFocus: l,
-                                    "aria-controls": g,
-                                    "aria-describedby": h,
+                                    "aria-controls": h,
+                                    "aria-describedby": g,
                                     "aria-expanded": I,
                                     "aria-label": A,
-                                    icon: I ? b.ChevronSmallDownIcon : O.ChevronSmallRightIcon,
+                                    icon: I ? v.ChevronSmallDownIcon : O.ChevronSmallRightIcon,
                                     onClick: () => p((e) => !e),
                                     size: "sm",
                                     variant: "icon-only",
@@ -107,9 +107,9 @@ let F = s.memo(function (e) {
                         ],
                     }),
                     (0, i.jsx)(a.m, {
-                        text: _,
+                        text: x,
                         children: (0, i.jsx)(o.K, {
-                            "aria-label": _,
+                            "aria-label": x,
                             icon: u ? T.MinusIcon : R.PlusMediumIcon,
                             onClick: () => (u ? f(t) : d(t)),
                             size: "sm",
@@ -119,15 +119,15 @@ let F = s.memo(function (e) {
                 ],
             }),
             (0, i.jsx)("div", {
-                id: g,
+                id: h,
                 ...J,
                 "aria-label": t.name,
                 className: C()(G.gm, { [G.jE]: I }),
-                tabIndex: t.available && y.length > 0 ? J.tabIndex : -1,
+                tabIndex: t.available && _.length > 0 ? J.tabIndex : -1,
                 children: (0, i.jsx)("div", {
                     className: G.nI,
                     ...K(0),
-                    children: y.map((e, s) => {
+                    children: _.map((e, s) => {
                         let { ref: l, ...r } = F(s, 0);
                         return (0, i.jsx)(
                             a.m,
@@ -182,26 +182,26 @@ var K = n(682901),
     J = n(429800);
 function V(e) {
     let { onBack: t, onSelectEmoji: n } = e,
-        j = U.intl.string(w.default.Nwj3fK),
+        N = U.intl.string(w.default.Nwj3fK),
         C = s.useRef(null),
-        S = (0, g.RQ)((e) => e.showSelectedEmojiPackId),
-        v = (0, l.bG)([N.A], () => N.A.getPacks()),
-        b = null != S && v.some((e) => e.id === S),
+        S = (0, h.RQ)((e) => e.showSelectedEmojiPackId),
+        b = (0, l.bG)([j.A], () => j.A.getPacks()),
+        v = null != S && b.some((e) => e.id === S),
         O = (0, l.bG)([A.default], () => A.default.getCurrentUser()),
-        T = (0, _.ki)(O, K.PremiumTypes.TIER_2);
+        T = (0, x.ki)(O, K.PremiumTypes.TIER_2);
     (s.useLayoutEffect(() => {
-        b &&
+        v &&
             (C.current?.scrollIntoView({ block: "start" }),
             C.current?.querySelector("button[aria-expanded]")?.focus({ preventScroll: !0 }));
-    }, [b, S]),
-        (0, y.i3)(T),
-        (0, y.$W)("emoji_picker", T));
+    }, [v, S]),
+        (0, _.i3)(T),
+        (0, _.$W)("emoji_picker", T));
     let R = (0, p.k)().pinnedEmojiPacks?.packIds,
         L = s.useCallback((e) => {
-            (0, x.Ls)(e.id);
+            (0, y.Ls)(e.id);
         }, []),
         P = s.useCallback((e) => {
-            (0, x.M5)(e.id);
+            (0, y.M5)(e.id);
         }, []);
     return (0, i.jsxs)("div", {
         className: J.kL,
@@ -224,10 +224,10 @@ function V(e) {
                             children: [
                                 (0, i.jsx)(a.m, {
                                     position: "right",
-                                    text: j,
+                                    text: N,
                                     children: (0, i.jsx)(o.K, {
-                                        autoFocus: !b,
-                                        "aria-label": j,
+                                        autoFocus: !v,
+                                        "aria-label": N,
                                         icon: c.ArrowSmallLeftIcon,
                                         onClick: t,
                                         size: "sm",
@@ -260,8 +260,8 @@ function V(e) {
                         }),
                         T
                             ? null
-                            : (0, i.jsx)(h.Y, {
-                                  newLocations: [y.Vg.emoji_picker.location],
+                            : (0, i.jsx)(g.Y, {
+                                  newLocations: [_.Vg.emoji_picker.location],
                                   children: (0, i.jsx)(I.A, {
                                       buttonTextOverride: U.intl.string(U.t.hIVbiP),
                                       size: "sm",
@@ -274,7 +274,7 @@ function V(e) {
             (0, i.jsx)(E.d_, {
                 className: J.p_,
                 scrollbarGutter: !1,
-                children: v.map((e, t) =>
+                children: b.map((e, t) =>
                     (0, i.jsxs)(
                         s.Fragment,
                         {

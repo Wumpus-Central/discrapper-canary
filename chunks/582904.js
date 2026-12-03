@@ -10,7 +10,7 @@ var n = t(582128),
     c = t(488926),
     A = t(605431),
     m = t(366251),
-    g = t(652215);
+    h = t(652215);
 t.d(
     i,
     {},
@@ -19,7 +19,7 @@ t.d(
             let i = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 { collapsed: t = !1 } = i,
                 n = m.A.getShouldShowPopover(e.id),
-                l = d.A.can(g.xBc.CREATE_INSTANT_INVITE, e);
+                l = d.A.can(h.xBc.CREATE_INSTANT_INVITE, e);
             return n && l && !t;
         },
         Z0: function (e) {

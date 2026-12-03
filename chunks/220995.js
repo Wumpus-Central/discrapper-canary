@@ -9,17 +9,17 @@ var n = t(477900),
     c = t(717421),
     A = t(265872),
     m = t(939249),
-    g = t(283973),
-    h = t(866665),
+    h = t(283973),
+    g = t(866665),
     f = t(834730),
     p = t(789645),
     I = t(320448),
     v = t(775602),
     S = t(793574),
     y = t(688810),
-    _ = t(139286),
-    x = t(713517),
-    N = t(71393),
+    x = t(139286),
+    N = t(713517),
+    _ = t(71393),
     E = t(576705),
     C = t(129230),
     b = t(778768),
@@ -42,19 +42,19 @@ t.d(
                 [k, R] = l.useState(!1),
                 [M, U] = l.useState(0),
                 { analyticsLocations: D } = (0, y.Ay)(S.A.VOICE_INVITE_SUGGESTIONS);
-            (0, _.A)({
+            (0, x.A)({
                 name: d.ImpressionNames.VOICE_INVITE_SUGGESTIONS_ENTRYPOINT,
                 type: d.ImpressionTypes.VIEW,
                 properties: { voice_channel_id: i.id, voice_guild_id: i.guild_id, location_stack: D },
             });
             let L = (0, o.bG)([E.A], () => E.A.can(j.xBc.CREATE_INSTANT_INVITE, i), [i]),
-                F = (0, o.bG)([N.A], () => N.A.getGuild(i.guild_id)),
+                F = (0, o.bG)([_.A], () => _.A.getGuild(i.guild_id)),
                 B = (0, o.bG)([v.Ay], () => v.Ay.useReducedMotion),
                 [z, K] = l.useState(!1),
                 Y = l.useRef(null),
-                q = (0, x.M)(L ? V : Y),
+                q = (0, N.M)(L ? V : Y),
                 [H, $] = l.useState(!1),
-                { isFocusing: W } = (0, x.A)(w),
+                { isFocusing: W } = (0, N.A)(w),
                 [Z, J] = l.useState(!1),
                 X = q || H || Z,
                 Q = l.useCallback(
@@ -181,7 +181,7 @@ t.d(
                                                             },
                                                             `voice-invite-suggestions-timer-${M}`,
                                                         ),
-                                                  (0, n.jsx)(g.UserPlusIcon, {
+                                                  (0, n.jsx)(h.UserPlusIcon, {
                                                       size: "custom",
                                                       width: 14,
                                                       height: 14,
@@ -190,7 +190,7 @@ t.d(
                                                   }),
                                               ],
                                           }),
-                                          (0, n.jsx)(h.m, {
+                                          (0, n.jsx)(g.m, {
                                               text: T.intl.string(T.t["EE+P0H"]),
                                               overflowOnly: !0,
                                               children: (0, n.jsx)(f.E, {

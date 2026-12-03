@@ -8,8 +8,8 @@ var n = r(435558),
 r(336807);
 var c = r(679164),
     d = r(773669),
-    _ = r(594061),
-    f = r(821102),
+    f = r(594061),
+    _ = r(821102),
     E = r(129230),
     I = r(11187),
     h = r(998218),
@@ -22,7 +22,7 @@ function y(e) {
     let t = null != e ? { [e]: 1 } : {};
     u.Ay.trackWithMetadata(g.HAw.SEARCH_STARTED, {
         search_type: g.I4_.GIF,
-        load_id: f.A.getAnalyticsID(),
+        load_id: _.A.getAnalyticsID(),
         num_modifiers: Object.keys(t).length,
         modifiers: t,
         gif_provider: "klipy",
@@ -31,7 +31,7 @@ function y(e) {
 function F(e, t) {
     let { startTime: r, ...n } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
         i = { offset: 0, limit: null, totalResults: e.length },
-        l = (0, I.QL)(f.A.getAnalyticsID(), t, { ...i, ...n, results: e.length }),
+        l = (0, I.QL)(_.A.getAnalyticsID(), t, { ...i, ...n, results: e.length }),
         o = null == r ? {} : { load_duration_ms: Date.now() - r };
     u.Ay.trackWithMetadata(g.HAw.SEARCH_RESULT_VIEWED, { ...l, ...o, gif_provider: "klipy" });
 }
@@ -40,7 +40,7 @@ function G(e, t, r) {
     (y(t),
         o.Bo.get({
             url: g.Rsh.GIFS_SEARCH,
-            query: { q: e, media_format: f.A.getSelectedFormat(), locale: d.default.locale, limit: r },
+            query: { q: e, media_format: _.A.getSelectedFormat(), locale: d.default.locale, limit: r },
             oldFormErrors: !0,
             rejectWithError: !0,
         }).then(
@@ -64,7 +64,7 @@ function w(e) {
     let t = h.A.toURLSafe(e.src);
     return null != t && (c.BX(t) || c.i(t));
 }
-let D = /\.(webp|avif|gif)(\?|$)/i;
+let N = /\.(webp|avif|gif)(\?|$)/i;
 r.d(
     t,
     {},
@@ -78,7 +78,7 @@ r.d(
         Qh: y,
         Se: A,
         Tr: function (e) {
-            _.bW.updateAsync(
+            f.bW.updateAsync(
                 "favoriteGifs",
                 (t) => {
                     (e in t.gifs ? delete t.gifs[e] : delete t.gifs[T(e)],
@@ -97,7 +97,7 @@ r.d(
             (y(g.dD.TRENDING_GIFS),
                 o.Bo.get({
                     url: g.Rsh.GIFS_TRENDING_GIFS,
-                    query: { media_format: f.A.getSelectedFormat(), locale: d.default.locale, limit: e },
+                    query: { media_format: _.A.getSelectedFormat(), locale: d.default.locale, limit: e },
                     oldFormErrors: !0,
                     rejectWithError: !0,
                 }).then(
@@ -126,7 +126,7 @@ r.d(
         },
         g4: function (e) {
             let { type: t, index: r, offset: n, limit: i, results: l, totalResults: a, query: s, gifId: c } = e,
-                d = (0, I.QL)(f.A.getAnalyticsID(), t, { offset: n, limit: i, results: l, totalResults: a });
+                d = (0, I.QL)(_.A.getAnalyticsID(), t, { offset: n, limit: i, results: l, totalResults: a });
             (u.Ay.trackWithMetadata(g.HAw.SEARCH_RESULT_SELECTED, {
                 ...d,
                 index_num: r,
@@ -144,7 +144,7 @@ r.d(
         k8: function () {
             o.Bo.get({
                 url: g.Rsh.GIFS_TRENDING,
-                query: { locale: d.default.locale, media_format: f.A.getSelectedFormat() },
+                query: { locale: d.default.locale, media_format: _.A.getSelectedFormat() },
                 oldFormErrors: !0,
                 rejectWithError: !0,
             }).then((e) => {
@@ -158,7 +158,7 @@ r.d(
             });
         },
         wg: function (e) {
-            _.bW.updateAsync(
+            f.bW.updateAsync(
                 "favoriteGifs",
                 (t) => {
                     var r;
@@ -172,7 +172,7 @@ r.d(
                                 ? e.gifSrc
                                 : e.src,
                         o = (r =
-                            w(e) && D.test(l)
+                            w(e) && N.test(l)
                                 ? (function (e) {
                                       let t = h.A.toURLSafe(e);
                                       if (null == t) return e;
@@ -189,7 +189,7 @@ r.d(
                                 : l).startsWith("//")
                             ? `https:${r}`
                             : r,
-                        s = D.test(o) ? a.TL.IMAGE : e.format,
+                        s = N.test(o) ? a.TL.IMAGE : e.format,
                         u = T(e.url);
                     if (
                         ((t.gifs[u] = {

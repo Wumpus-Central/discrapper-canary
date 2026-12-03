@@ -149,14 +149,14 @@ function L(e, t, n, l, r) {
         case "paragraph":
         case "text":
         case "emoticon":
-            return F(e, t, s || "", l, r);
+            return W(e, t, s || "", l, r);
         case "emoji":
         case "customEmoji":
             if ((t.startsWith(u[0], l) || (l = H(e, t, l, t.length)), t.startsWith(u[0], l)))
-                return G({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: n });
+                return B({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: n });
             throw Error(`Slate: Unable to find emoji: ${u[0]} in ${t} at ${l}`);
         case "soundboard":
-            return G({
+            return B({
                 result: e,
                 sourceText: t,
                 text: u[0],
@@ -174,7 +174,7 @@ function L(e, t, n, l, r) {
             if (null != r)
                 return (
                     i()(r === u[0], "Slate: text mentions must exactly match the regex match"),
-                    G({
+                    B({
                         result: e,
                         sourceText: t,
                         text: r,
@@ -183,11 +183,11 @@ function L(e, t, n, l, r) {
                         data: { text: r },
                     })
                 );
-            return G({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: { id: s } });
+            return B({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: { id: s } });
         }
         case "staticRouteLink":
             let { id: c, itemId: d } = n;
-            return G({
+            return B({
                 result: e,
                 sourceText: t,
                 text: u[0],
@@ -196,7 +196,7 @@ function L(e, t, n, l, r) {
                 data: { id: c, itemId: d },
             });
         case "gameMention":
-            return G({
+            return B({
                 result: e,
                 sourceText: t,
                 text: u[0],
@@ -206,7 +206,7 @@ function L(e, t, n, l, r) {
             });
         case "timestamp":
         case "timestampMentionInput":
-            return G({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: n });
+            return B({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: n });
         case "em":
         case "autolink":
         case "mailto":
@@ -222,7 +222,7 @@ function L(e, t, n, l, r) {
         case "url":
         case "link":
         case "subtext": {
-            l = B(t, l);
+            l = G(t, l);
             let { before: n, after: i } = (function (e, t) {
                     if ("inlineCode" === e) return { before: t[1], after: t[1] };
                     if ("em" === e && t[0].startsWith("_")) return { before: "_", after: "_" };
@@ -246,12 +246,12 @@ function L(e, t, n, l, r) {
                     type: a,
                 });
             return (
-                (l = W({ result: e, sourceText: t, syntaxCharacters: n, pos: l, attributes: o })),
+                (l = F({ result: e, sourceText: t, syntaxCharacters: n, pos: l, attributes: o })),
                 r.push(a),
-                (l = F(e, t, s ?? "", l, r)),
+                (l = W(e, t, s ?? "", l, r)),
                 r.pop(),
-                (l = W({ result: e, sourceText: t, syntaxCharacters: i, pos: l, attributes: c })),
-                B(t, l)
+                (l = F({ result: e, sourceText: t, syntaxCharacters: i, pos: l, attributes: c })),
+                G(t, l)
             );
         }
         default:
@@ -291,18 +291,18 @@ function U(e, t) {
 function V(e) {
     return "text" === e.type && "string" == typeof e.content && "" === e.content.trim();
 }
-function F(e, t, n, l, i) {
+function W(e, t, n, l, i) {
     return (
         "string" == typeof n
-            ? (l = G({ result: e, sourceText: t, text: n, originalStart: l, attributes: i, data: null }))
+            ? (l = B({ result: e, sourceText: t, text: n, originalStart: l, attributes: i, data: null }))
             : (n instanceof Array || (n = [n]),
               n.forEach((n) => {
                   l = L(e, t, n, l, i);
               })),
-        B(t, l)
+        G(t, l)
     );
 }
-function W(e) {
+function F(e) {
     let { result: t, sourceText: n, syntaxCharacters: l, pos: i, attributes: r } = e;
     if (l.length > 0) {
         let e = n.indexOf(l, i);
@@ -312,9 +312,9 @@ function W(e) {
     }
     return i;
 }
-function G(e) {
+function B(e) {
     let { result: t, sourceText: n, text: l, originalStart: i, attributes: r, data: s } = e,
-        a = B(n, i);
+        a = G(n, i);
     for (; "\n" === l.charAt(0) || " " === l.charAt(0);) l = l.substring(1);
     let o = n.indexOf(l, a);
     if ((o !== a ? (a = i = H(t, n, a, o)) : "\\" === l && "\\" === n.charAt(o + 1) && (o++, (i = ++a)), o !== a))
@@ -323,7 +323,7 @@ function G(e) {
         c = n.substring(i, u);
     return (t.push({ text: c, attributes: r.slice(), start: i, data: s }), u);
 }
-function B(e, t) {
+function G(e, t) {
     for (; "\n" === e.charAt(t) || " " === e.charAt(t);) t++;
     return t;
 }
@@ -334,8 +334,8 @@ function K(e, t, n) {
 function H(e, t, n, l) {
     for (; n < l;)
         if (A.has(t[n]))
-            ((n = W({ result: e, sourceText: t, syntaxCharacters: t[n], pos: n, attributes: ["syntaxBefore"] })),
-                (n = B(t, n)));
+            ((n = F({ result: e, sourceText: t, syntaxCharacters: t[n], pos: n, attributes: ["syntaxBefore"] })),
+                (n = G(t, n)));
         else break;
     return n;
 }

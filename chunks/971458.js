@@ -18,13 +18,13 @@ var l = n(477900),
 function C(e) {
     return !e.defaultPrevented && 0 === e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 }
-function v(e) {
+function A(e) {
     let { navId: t, option: n, selectedKey: r } = e;
     return "page" === n.type
-        ? (0, l.jsx)(A, { option: n, selectedKey: r })
+        ? (0, l.jsx)(v, { option: n, selectedKey: r })
         : (0, l.jsx)(L, { navId: t, option: n, selectedKey: r });
 }
-function A(e) {
+function v(e) {
     var t;
     let { option: n, selectedKey: s } = e,
         i = n.key === s,
@@ -60,31 +60,31 @@ function L(e) {
     let { navId: t, option: n, selectedKey: s } = e,
         { route: i } = n,
         o = `${t}-${n.key}`,
-        v = (function e(t, n) {
+        A = (function e(t, n) {
             return t.key === n || ("menu" === t.type && t.options.some((t) => e(t, n)));
         })(n, s),
-        A = r.useRef(null),
+        v = r.useRef(null),
         L = r.useRef(null),
         _ = r.useRef(!1),
-        { isHovered: b, setIsHovered: y, onMouseEnter: S, onMouseLeave: I, cancelTimers: N } = (0, p.A)(100, 100),
+        { isHovered: y, setIsHovered: b, onMouseEnter: S, onMouseLeave: I, cancelTimers: N } = (0, p.A)(100, 100),
         j = r.useCallback(() => {
             ((_.current = f.Ay.keyboardModeEnabled), S());
         }, [S]),
         k = r.useCallback(() => {
-            (N(), y(!0), (_.current = f.Ay.keyboardModeEnabled));
-        }, [N, y]),
+            (N(), b(!0), (_.current = f.Ay.keyboardModeEnabled));
+        }, [N, b]),
         O = r.useCallback(
             (e) => {
                 (N(),
                     _.current && !f.Ay.keyboardModeEnabled && (0, E.uS)(),
-                    y(!1),
-                    e && requestAnimationFrame(() => (null != L.current ? L.current.focus() : A.current?.focus())));
+                    b(!1),
+                    e && requestAnimationFrame(() => (null != L.current ? L.current.focus() : v.current?.focus())));
             },
-            [N, y],
+            [N, b],
         ),
         T = r.useCallback(() => {
-            b ? O(!1) : k();
-        }, [b, k, O]),
+            y ? O(!1) : k();
+        }, [y, k, O]),
         R = r.useCallback(
             (e) => {
                 (O(!1), null != n.route && C(e) && (e.preventDefault(), n.onClick(e)));
@@ -94,21 +94,21 @@ function L(e) {
         D = r.useCallback(
             (e) => {
                 "ArrowDown" === e.key &&
-                    (e.preventDefault(), e.stopPropagation(), b ? (O(!1), requestAnimationFrame(k)) : k());
+                    (e.preventDefault(), e.stopPropagation(), y ? (O(!1), requestAnimationFrame(k)) : k());
             },
-            [b, k, O],
+            [y, k, O],
         ),
         P = (0, l.jsx)(c.E, { variant: "body-md/medium", color: "none", children: n.text }),
         M = (0, l.jsx)(m.ChevronSmallDownIcon, {
             size: "sm",
             color: "currentColor",
-            className: a()(x.OW, { [x.g3]: b }),
+            className: a()(x.OW, { [x.g3]: y }),
         });
     return (0, l.jsx)("li", {
         className: x.I,
         children: (0, l.jsx)(g.Y, {
-            targetElementRef: A,
-            shouldShow: b,
+            targetElementRef: v,
+            shouldShow: y,
             position: "bottom",
             align: "left",
             spacing: 4,
@@ -152,8 +152,8 @@ function L(e) {
             children: (e) =>
                 null != i
                     ? (0, l.jsxs)("span", {
-                          ref: A,
-                          className: a()(x.ie, x.iL, { [x.wH]: v }),
+                          ref: v,
+                          className: a()(x.ie, x.iL, { [x.wH]: A }),
                           children: [
                               (0, l.jsx)(u.D, {
                                   tag: "a",
@@ -185,40 +185,40 @@ function L(e) {
                       })
                     : (0, l.jsxs)(u.D, {
                           ...e,
-                          innerRef: A,
+                          innerRef: v,
                           role: "button",
                           "aria-haspopup": "true",
                           onClick: T,
                           onKeyDown: D,
                           onMouseEnter: j,
                           onMouseLeave: I,
-                          className: a()(x.ie, x.LA, { [x.wH]: v }),
+                          className: a()(x.ie, x.LA, { [x.wH]: A }),
                           children: [P, M],
                       }),
         }),
     });
 }
 var _ = n(765671);
-let b = 'a[href], [role="button"]';
-function y(e, t) {
-    let n = Array.from(e.querySelectorAll(b)),
+let y = 'a[href], [role="button"]';
+function b(e, t) {
+    let n = Array.from(e.querySelectorAll(y)),
         l = n.indexOf(document.activeElement);
     -1 !== l && n[l + t]?.focus();
 }
 function S(e) {
     switch (e.key) {
         case "ArrowRight":
-            (e.preventDefault(), y(e.currentTarget, 1));
+            (e.preventDefault(), b(e.currentTarget, 1));
             return;
         case "ArrowLeft":
-            (e.preventDefault(), y(e.currentTarget, -1));
+            (e.preventDefault(), b(e.currentTarget, -1));
             return;
         case "Home":
-            (e.preventDefault(), e.currentTarget.querySelector(b)?.focus());
+            (e.preventDefault(), e.currentTarget.querySelector(y)?.focus());
             return;
         case "End": {
             e.preventDefault();
-            let t = e.currentTarget.querySelectorAll(b);
+            let t = e.currentTarget.querySelectorAll(y);
             t[t.length - 1]?.focus();
         }
     }
@@ -269,7 +269,7 @@ function I(e) {
                 (0, l.jsx)("ul", {
                     onKeyDown: S,
                     className: x.P_,
-                    children: E.map((e) => (0, l.jsx)(v, { navId: m, option: e, selectedKey: n }, e.key)),
+                    children: E.map((e) => (0, l.jsx)(A, { navId: m, option: e, selectedKey: n }, e.key)),
                 }),
         ],
     });
@@ -284,13 +284,13 @@ function N(e) {
             t.map((e, t) =>
                 (0, l.jsx)(
                     i.Ae,
-                    { index: t, onItemLayout: a, children: (0, l.jsx)(v, { navId: u, option: e }) },
+                    { index: t, onItemLayout: a, children: (0, l.jsx)(A, { navId: u, option: e }) },
                     e.key,
                 ),
             ),
             (0, l.jsx)("div", {
                 ref: o,
-                children: (0, l.jsx)(v, {
+                children: (0, l.jsx)(A, {
                     navId: u,
                     option: { type: "menu", key: "more-measure", text: r, expandLabel: s, options: [] },
                 }),

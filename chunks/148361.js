@@ -19,14 +19,14 @@ n.d(
             let t,
                 {
                     onClose: n,
-                    onUpsellClicked: h,
-                    channel: g,
+                    onUpsellClicked: g,
+                    channel: h,
                     emojiDescriptor: I,
                     pickerIntention: p,
                     analyticsLocation: A,
                 } = e,
-                _ = (0, r.RQ)((e) => e.searchQuery),
-                { analyticsLocations: y } = (0, l.Ay)(s.A.EMOJI_PICKER);
+                x = (0, r.RQ)((e) => e.searchQuery),
+                { analyticsLocations: _ } = (0, l.Ay)(s.A.EMOJI_PICKER);
             t =
                 p === m.EmojiIntention.REACTION
                     ? f.e.EMOJI_PICKER_REACTION_EMOJI_CLICKED
@@ -37,24 +37,24 @@ n.d(
                         : I.subCategory === u.tm.NEWLY_ADDED_EMOJI
                           ? f.e.EMOJI_PICKER_NEWLY_ADDED_EMOJI_CLICKED
                           : f.e.EMOJI_PICKER_EMOJI_CLICKED;
-            let x = null != I ? I.emoji : void 0,
-                N = null != x && x.animated,
-                j = null != x && !o.Ay.isInternalEmojiForGuildId(x, g?.getGuildId()),
-                C = null != x ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
+            let y = null != I ? I.emoji : void 0,
+                j = null != y && y.animated,
+                N = null != y && !o.Ay.isInternalEmojiForGuildId(y, h?.getGuildId()),
+                C = null != y ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
             return (0, i.jsx)(a.A, {
                 title: E.intl.string(E.t["0+11FF"]),
                 description: E.intl.string(E.t.dURIzS),
                 analyticsLocationSection: d.JJy.EMOJI_UPSELL_POPOUT,
                 onClose: n,
-                onUpsellClicked: h,
+                onUpsellClicked: g,
                 upsellViewedTrackingData: {
                     type: t,
-                    is_external: j,
+                    is_external: N,
                     location: { ...A, object: C },
-                    location_stack: y,
+                    location_stack: _,
                     sku_id: (0, c.mH)(c.Ay.getSkuIdForPremiumType(f.PremiumTypes.TIER_2)),
-                    has_search_query: null != _ && "" !== _,
-                    is_animated: N,
+                    has_search_query: null != x && "" !== x,
+                    is_animated: j,
                 },
                 isEmojiPickerOverlay: !0,
             });

@@ -15,8 +15,8 @@ var l = n(477900),
     p = n(758836),
     x = n(652215),
     C = n(792996),
-    v = n(762917);
-function A(e) {
+    A = n(762917);
+function v(e) {
     let { skuId: t, unpublishedAt: n } = e,
         r = (0, d.ty)(t),
         s = (0, g.$)(r) ? r : null;
@@ -43,8 +43,8 @@ n.d(
                 L = a?.categorySkuId;
             null == L && null != a && (L = u.A.getCategoryByStoreListingId(a?.categoryStoreListingId)?.skuId);
             let _ = L ?? n?.skuId ?? "",
-                { handleCardVisibilityChange: b } = (0, m.Z)(_, d, "marketing featured block"),
-                y = (0, f.s4)(n, a, c),
+                { handleCardVisibilityChange: y } = (0, m.Z)(_, d, "marketing featured block"),
+                b = (0, f.s4)(n, a, c),
                 S = r.useRef(null),
                 I = a?.bodyText,
                 N = n?.isOrbsExclusive,
@@ -75,17 +75,17 @@ n.d(
                 }, [T]);
             return (0, l.jsx)(s.L, {
                 innerRef: S,
-                onChange: b,
+                onChange: y,
                 threshold: 0,
                 children: (0, l.jsx)(h.Ay, {
                     layout: t,
                     innerRef: S,
-                    backgroundImageUrl: y,
+                    backgroundImageUrl: b,
                     title:
                         null != I
-                            ? { text: I, variant: "heading-sm/medium", color: a?.bannerTextColor, className: v.D }
+                            ? { text: I, variant: "heading-sm/medium", color: a?.bannerTextColor, className: A.D }
                             : void 0,
-                    badge: (0, l.jsx)(A, { skuId: _, unpublishedAt: a?.unpublishedAt ?? n?.unpublishedAt }),
+                    badge: (0, l.jsx)(v, { skuId: _, unpublishedAt: a?.unpublishedAt ?? n?.unpublishedAt }),
                     ctaText: C.intl.string(C.t.jVcuVY),
                     "aria-label": k,
                     onButtonClick: R,

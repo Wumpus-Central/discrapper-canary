@@ -53,12 +53,12 @@ function d(e) {
             tabIndex: m = -1,
             "aria-label": f,
             filters: E,
-            setLoading: h,
-            title: g,
+            setLoading: g,
+            title: h,
             ref: I,
         } = e,
         p = s.useRef(null),
-        [A, _] = s.useState(!1);
+        [A, x] = s.useState(!1);
     return (
         s.useEffect(() => {
             A && null !== p.current && ((0, l.Oo)(p.current), (p.current = null));
@@ -79,7 +79,7 @@ function d(e) {
                         (0, i.jsx)(e, {
                             processFiles: () =>
                                 (async function (e) {
-                                    (h?.(!0), await u(e, t), _(!0), h?.(!1));
+                                    (g?.(!0), await u(e, t), x(!0), g?.(!1));
                                 })(s),
                             ...n,
                         });
@@ -91,7 +91,7 @@ function d(e) {
             className: d,
             tabIndex: m,
             "aria-label": f,
-            title: g,
+            title: h,
         })
     );
 }

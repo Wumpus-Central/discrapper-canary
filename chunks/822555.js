@@ -259,10 +259,10 @@ class V extends i.PureComponent {
         return this.props.value;
     }
 }
-var F = n(149468),
-    W = n(146849),
-    G = n(152959),
-    B = n(505668),
+var W = n(149468),
+    F = n(146849),
+    B = n(152959),
+    G = n(505668),
     K = n(235599),
     H = n(123292),
     z = n(238943),
@@ -498,14 +498,14 @@ function eP(e) {
             "aria-invalid": eD,
             "aria-describedby": eU,
             "aria-labelledby": eV,
-            "aria-autocomplete": eF,
+            "aria-autocomplete": eW,
         } = d,
-        eW = i.useRef(null),
-        eG = i.useRef(null),
-        eB = i.useRef(!0),
+        eF = i.useRef(null),
+        eB = i.useRef(null),
+        eG = i.useRef(!0),
         eK = i.useRef(!0),
         eH = C || I,
-        ez = B.A.useConfig({ location: "SlateChannelTextArea" }).enabled,
+        ez = G.A.useConfig({ location: "SlateChannelTextArea" }).enabled,
         eq = i.useCallback(
             (e, t, n) => {
                 let { value: l, selection: i } = n,
@@ -553,10 +553,10 @@ function eP(e) {
             [g.id, g.guild_id],
         ),
         eQ = i.useCallback(() => {
-            eB.current = !1;
+            eG.current = !1;
         }, []),
         e$ = i.useCallback(() => {
-            eB.current = !0;
+            eG.current = !0;
         }, []),
         eZ = (0, ef.A)({ channel: g, chatInputType: p, onChangeStart: eQ, onChangeEnd: e$, updateState: eq }),
         eY = i.useCallback(
@@ -586,7 +586,7 @@ function eP(e) {
                     let e = n[0];
                     (eo.b.selectCommandOption(eZ, e.name),
                         (i = !0),
-                        (0, F.zV)(L.HAw.APPLICATION_COMMAND_VALIDATION_FAILED, {
+                        (0, W.zV)(L.HAw.APPLICATION_COMMAND_VALIDATION_FAILED, {
                             application_id: l?.applicationId,
                             command_id: l?.rootCommand?.id,
                             argument_type: m.n4[e?.type ?? 3],
@@ -771,15 +771,15 @@ function eP(e) {
             let e = n.current;
             if (null == e) return;
             let l = e.offsetHeight;
-            t.current !== l && (null != eW.current && (eW.current.style.height = `${l}px`), (t.current = l), j?.(l));
-        }, [eW, j])),
+            t.current !== l && (null != eF.current && (eF.current.style.height = `${l}px`), (t.current = l), j?.(l));
+        }, [eF, j])),
         (0, eI.g)(n, a, [a, eZ, j], ev),
         i.useLayoutEffect(() => {
             let e = K.rL.findDocumentOrShadowRoot(eZ).defaultView;
             if (e?.ResizeObserver == null) return;
             let n = eN(eZ);
             null != n && ((t.current = n.offsetHeight), j?.(t.current));
-        }, [eW, eZ, j]));
+        }, [eF, eZ, j]));
     let { handleKeyDown: eJ, handleKeyUp: e0 } = (function (e) {
             let {
                 editor: t,
@@ -901,12 +901,12 @@ function eP(e) {
         ),
         e3 = i.useCallback(
             (e) => {
-                e !== eG.current ? eK.current && k?.(null, (0, ea.WO)(e, { mode: "raw" }), e) : eK.current && q();
+                e !== eB.current ? eK.current && k?.(null, (0, ea.WO)(e, { mode: "raw" }), e) : eK.current && q();
             },
             [q, k],
         );
     (i.useLayoutEffect(() => {
-        eB.current && ((eG.current = h), eq(eZ, "parent", { value: h }));
+        eG.current && ((eB.current = h), eq(eZ, "parent", { value: h }));
     }, [eZ, h, eq]),
         i.useEffect(() => {
             function e() {
@@ -915,8 +915,8 @@ function eP(e) {
             }
             return (S.A.addChangeListener(e), () => S.A.removeChangeListener(e));
         }, [g, eZ, eY]));
-    let e6 = (0, W.I2)({ location: "SlateChannelTextArea" }).enabled,
-        e8 = (0, G.n9)(e6),
+    let e6 = (0, F.I2)({ location: "SlateChannelTextArea" }).enabled,
+        e8 = (0, B.n9)(e6),
         e7 = i.useCallback(
             (e) => [
                 ...(e6
@@ -1019,7 +1019,7 @@ function eP(e) {
         children: [
             (0, l.jsx)(E.EG, { event: L.jej.GLOBAL_CLIPBOARD_PASTE, handler: e2 }),
             (0, l.jsx)("div", {
-                ref: eW,
+                ref: eF,
                 className: s()(x, eO.pC),
                 children: (0, l.jsx)(ee.Provider, {
                     value: ez,
@@ -1052,7 +1052,7 @@ function eP(e) {
                         "aria-labelledby": eV,
                         "aria-describedby": eU,
                         "aria-invalid": eD,
-                        "aria-autocomplete": eF,
+                        "aria-autocomplete": eW,
                         "aria-required": v,
                     }),
                 }),

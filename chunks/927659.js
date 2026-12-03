@@ -183,10 +183,10 @@ function U(e) {
     });
 }
 var V = n(524007),
-    F = n(47167),
-    W = n(713654),
-    G = n(688810),
-    B = n(573435),
+    W = n(47167),
+    F = n(713654),
+    B = n(688810),
+    G = n(573435),
     K = n(694080),
     H = n(82498),
     z = n(129230),
@@ -197,7 +197,7 @@ var $ = n(682901),
     Z = n(211319);
 let Y = function (e) {
     let { emojis: t } = e,
-        { analyticsLocations: n } = (0, G.Ay)();
+        { analyticsLocations: n } = (0, B.Ay)();
     i.useEffect(() => {
         (z.default.track(Q.HAw.PREMIUM_UPSELL_VIEWED, { type: $.e.EMOJI_AUTOCOMPLETE_INLINE, location_stack: n }),
             (0, K.sq)(Q.U7l.PREMIUM_UPSELL_VIEWED, n, () => (0, H.uq)($.e.EMOJI_AUTOCOMPLETE_INLINE)));
@@ -221,8 +221,8 @@ let Y = function (e) {
             return 2 === t
                 ? n
                 : (0, l.jsx)(
-                      B.Ay,
-                      { className: Z.j3, mask: B.Ay.Masks.AUTOCOMPLETE_EMOJI_UPSELL_EMOJI, children: n },
+                      G.Ay,
+                      { className: Z.j3, mask: G.Ay.Masks.AUTOCOMPLETE_EMOJI_UPSELL_EMOJI, children: n },
                       e.id,
                   );
         }),
@@ -445,11 +445,11 @@ class eA extends ep {
 class eI extends ep {
     renderContent() {
         let { channel: e, category: t } = this.props,
-            n = e.type === Q.rbe.GUILD_CATEGORY ? g.FolderIcon : (0, W.gU)(e);
+            n = e.type === Q.rbe.GUILD_CATEGORY ? g.FolderIcon : (0, F.gU)(e);
         return (0, l.jsxs)(b, {
             children: [
                 null != n && (0, l.jsx)(N, { children: (0, l.jsx)(n, { className: I.Kk }) }),
-                (0, l.jsx)(v, { children: (0, l.jsx)(k, { children: (0, F.m1)(e, ec.default, eu.A) }) }),
+                (0, l.jsx)(v, { children: (0, l.jsx)(k, { children: (0, W.m1)(e, ec.default, eu.A) }) }),
                 null != t ? (0, l.jsx)(j, { children: t.name }) : null,
             ],
         });

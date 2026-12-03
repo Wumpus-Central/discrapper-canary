@@ -10,8 +10,8 @@ var i = n(477900),
     m = n(115979),
     f = n(524501),
     E = n(926268),
-    h = n(138134),
-    g = n(403581),
+    g = n(138134),
+    h = n(403581),
     I = n(732139);
 let p = s.memo(function (e) {
     let { categoryId: t, ...n } = e,
@@ -38,9 +38,9 @@ let p = s.memo(function (e) {
                 case I.R2.SYMBOLS:
                     return E.HeartIcon;
                 case I.R2.FLAGS:
-                    return h.FlagIcon;
+                    return g.FlagIcon;
                 case I.R2.PREMIUM_UPSELL:
-                    return g.NitroWheelIcon;
+                    return h.NitroWheelIcon;
                 default:
                     return;
             }

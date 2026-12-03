@@ -9,17 +9,17 @@ var n = t(477900),
     c = t(855986),
     A = t(192308),
     m = t(315710),
-    g = t(939249),
-    h = t(177953),
+    h = t(939249),
+    g = t(177953),
     f = t(834730),
     p = t(935154),
     I = t(652215),
     v = t(778712),
     S = t(97808),
     y = t(863610),
-    _ = t(283973),
-    x = t(574332),
-    N = t(774300),
+    x = t(283973),
+    N = t(574332),
+    _ = t(774300),
     E = t(566903),
     C = t(714114),
     b = t(864436),
@@ -49,7 +49,7 @@ function q(e) {
         { isHoveringOrFocusing: o } = (0, V.A)(r),
         [A, m] = l.useState(null),
         {
-            status: h,
+            status: g,
             isMobileOnline: T,
             activities: G,
         } = (0, c.cf)(
@@ -77,7 +77,7 @@ function q(e) {
                 if (null == e) {
                     if (!D.A.can(I.xBc.CREATE_INSTANT_INVITE, i)) return null;
                     try {
-                        await x.Ay.createInvite(i.id, {}, Y);
+                        await N.Ay.createInvite(i.id, {}, Y);
                     } catch (e) {
                         return null;
                     }
@@ -87,9 +87,9 @@ function q(e) {
             })();
             null == e
                 ? m(null)
-                : N.A.enqueue(
+                : _.A.enqueue(
                       {
-                          type: N.F.USER,
+                          type: _.F.USER,
                           user: t,
                           inviteKey: e,
                           location: Y,
@@ -108,10 +108,10 @@ function q(e) {
     if (null == d) return null;
     let Q = F.Ay.getName(t),
         ee = z.intl.string(z.t.jYnGPG),
-        ei = h !== I.clD.OFFLINE ? h : void 0,
+        ei = g !== I.clD.OFFLINE ? g : void 0,
         et = null != O.text,
         en = null != B && null != q;
-    return (0, n.jsxs)(g.D, {
+    return (0, n.jsxs)(h.D, {
         innerRef: r,
         tag: "li",
         className: a()(K.nM, { [K.vk]: !$ }),
@@ -165,7 +165,7 @@ function q(e) {
             null == A &&
                 (0, n.jsx)("div", {
                     className: K.SB,
-                    children: (0, n.jsx)(_.UserPlusIcon, { color: "currentColor", size: "sm", className: K.Kk }),
+                    children: (0, n.jsx)(x.UserPlusIcon, { color: "currentColor", size: "sm", className: K.Kk }),
                 }),
         ],
     });
@@ -194,7 +194,7 @@ t.d(
                 l.useEffect(() => {
                     r?.(v);
                 }, [r, v]));
-            let _ = l.useCallback(() => {
+            let x = l.useCallback(() => {
                 let e = M.A.getGuild(i.guild_id);
                 (d()(null != e, "VoiceInviteSuggestionsPopover must be used in context of a guild"),
                     (0, A.mM)(async () => {
@@ -228,14 +228,14 @@ t.d(
                             className: K.p_,
                             children: [
                                 S.map((e) => (0, n.jsx)(q, { channel: i, user: e }, e.id)),
-                                (0, n.jsxs)(g.D, {
+                                (0, n.jsxs)(h.D, {
                                     tag: "li",
-                                    onClick: _,
+                                    onClick: x,
                                     className: a()(K.nM, K.vk),
                                     children: [
                                         (0, n.jsx)("div", {
                                             className: K.R4,
-                                            children: (0, n.jsx)(h.GroupIcon, { size: "custom", className: K.Kk }),
+                                            children: (0, n.jsx)(g.GroupIcon, { size: "custom", className: K.Kk }),
                                         }),
                                         (0, n.jsx)(f.E, {
                                             variant: "body-sm/medium",

@@ -9,17 +9,17 @@ var n = t(477900),
     c = t(367513),
     A = t(442433),
     m = t(597798),
-    g = t(401843),
-    h = t(296216),
+    h = t(401843),
+    g = t(296216),
     f = t(793574),
     p = t(480890),
     I = t(47167),
     v = t(643501),
     S = t(916641),
     y = t(652896),
-    _ = t(279250),
-    x = t(346846),
-    N = t(342296),
+    x = t(279250),
+    N = t(346846),
+    _ = t(342296),
     E = t(481947),
     C = t(46653),
     b = t(71393),
@@ -32,13 +32,13 @@ var P = t(544105),
     V = t(55010),
     w = t(792996),
     k = t(321313);
-let R = (0, h.J)(function (e) {
+let R = (0, g.J)(function (e) {
     let {
             collapsed: i,
             user: s,
             channel: r,
             mute: d,
-            localMute: h,
+            localMute: g,
             localVideoDisabled: R,
             deaf: M,
             video: U,
@@ -71,16 +71,16 @@ let R = (0, h.J)(function (e) {
         } = e,
         ec = (0, I.Ay)(r),
         eA = l.useRef(null),
-        [em, eg] = l.useState(!1),
-        eh = l.useRef(null);
+        [em, eh] = l.useState(!1),
+        eg = l.useRef(null);
     function ef() {
-        eg(!em);
+        eh(!em);
     }
     function ep(e) {
         eI();
     }
     function eI() {
-        (clearTimeout(eh.current), ei?.(s.id));
+        (clearTimeout(eg.current), ei?.(s.id));
     }
     let ev = W
         ? null
@@ -91,10 +91,10 @@ let R = (0, h.J)(function (e) {
               },
           };
     function eS() {
-        if (!Z || !(0, _.eo)(r, G.A, b.A, j.A, v.default)[0]) return;
+        if (!Z || !(0, x.eo)(r, G.A, b.A, j.A, v.default)[0]) return;
         let e = { streamType: V.U4.GUILD, ownerId: s.id, channelId: r.id, guildId: r.guild_id };
         (C.default.getId() !== s.id && m.default.selectVoiceChannel(r.id),
-            J ? ((0, x.A)(e), c.A.selectParticipant(e.channelId, (0, y._z)(e))) : (0, g.Nl)(e),
+            J ? ((0, N.A)(e), c.A.selectParticipant(e.channelId, (0, y._z)(e))) : (0, h.Nl)(e),
             ei?.(s.id));
     }
     function ey(e) {
@@ -164,21 +164,21 @@ let R = (0, h.J)(function (e) {
     }
     l.useEffect(
         () => () => {
-            clearTimeout(eh.current);
+            clearTimeout(eg.current);
         },
         [],
     );
-    let e_ = (0, n.jsx)("div", {
+    let ex = (0, n.jsx)("div", {
         className: k.kZ,
         "data-dnd-name": ec,
         ...ev,
         onMouseEnter: es
             ? void 0
             : function () {
-                  em || (eh.current = setTimeout(() => ee?.(s.id), 100));
+                  em || (eg.current = setTimeout(() => ee?.(s.id), 100));
               },
         onMouseLeave: es ? void 0 : eI,
-        children: (0, n.jsx)(N.A, {
+        children: (0, n.jsx)(_.A, {
             clickTrap: s?.id === T.default.getCurrentUser()?.id && em,
             targetElementRef: eA,
             user: s,
@@ -186,7 +186,7 @@ let R = (0, h.J)(function (e) {
             channelId: r.id,
             newAnalyticsLocations: [f.A.VOICE_USER],
             shouldShow: em,
-            onRequestClose: () => eg(!1),
+            onRequestClose: () => eh(!1),
             children: (e) => {
                 let t, l;
                 return (
@@ -198,7 +198,7 @@ let R = (0, h.J)(function (e) {
                         disconnected: q,
                         connecting: H,
                         mute: d,
-                        localMute: h,
+                        localMute: g,
                         localVideoDisabled: R,
                         isStreaming: Z,
                         isGuest: X,
@@ -261,7 +261,7 @@ let R = (0, h.J)(function (e) {
             },
         }),
     });
-    return W ? $(e_) : e_;
+    return W ? $(ex) : ex;
 });
 t.d(
     i,

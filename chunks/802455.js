@@ -10,14 +10,14 @@ var i = n(477900),
     m = n(652215),
     f = n(792996),
     E = n(603109);
-function h(e) {
+function g(e) {
     let { channel: t, closePopout: n } = e,
         l = s.useRef(null),
         r = s.useRef(0),
         [a, f] = s.useState(!1),
-        [h, g] = s.useState(!1),
+        [g, h] = s.useState(!1),
         I = (0, d.Us)() === m.BRT.OVERLAY,
-        p = h || a,
+        p = g || a,
         A = s.useCallback(() => {
             (o.Ay.trackWithMetadata(m.HAw.EXPRESSION_PICKER_ADD_EMOJI_CLICKED, {
                 guild_id: t?.guild_id ?? null,
@@ -27,9 +27,9 @@ function h(e) {
             }),
                 l.current?.activateUploadDialogue());
         }, [t]),
-        _ = s.useCallback(
+        x = s.useCallback(
             async (e, i, s) => {
-                (g(!0),
+                (h(!0),
                     n(),
                     await (0, c.f)({
                         userImage: { data: e, file: i, image: s },
@@ -40,15 +40,15 @@ function h(e) {
                         },
                     }),
                     (r.current += 1),
-                    g(!1));
+                    h(!1));
             },
             [t, n],
         ),
-        y = (0, i.jsx)("div", {
+        _ = (0, i.jsx)("div", {
             className: E.F,
-            children: (0, i.jsx)(u.Ay, { ref: l, onChange: _, setLoading: f, disabled: p }, r.current),
+            children: (0, i.jsx)(u.Ay, { ref: l, onChange: x, setLoading: f, disabled: p }, r.current),
         });
-    return { openFilePicker: A, loading: p, isOverlay: I, fileInput: y };
+    return { openFilePicker: A, loading: p, isOverlay: I, fileInput: _ };
 }
 n.d(
     t,
@@ -56,7 +56,7 @@ n.d(
     {
         A: function (e) {
             let { channel: t, closePopout: n } = e,
-                { openFilePicker: s, loading: o, isOverlay: c, fileInput: u } = h({ channel: t, closePopout: n });
+                { openFilePicker: s, loading: o, isOverlay: c, fileInput: u } = g({ channel: t, closePopout: n });
             return (0, i.jsxs)(i.Fragment, {
                 children: [
                     (0, i.jsx)(l.m, {
@@ -76,6 +76,6 @@ n.d(
                 ],
             });
         },
-        a: h,
+        a: g,
     },
 );

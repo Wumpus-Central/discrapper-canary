@@ -22,25 +22,25 @@ n.d(
                     onSelect: m,
                     prepareFocus: f,
                     getNewFocusPosition: E,
-                    maintainFocusPosition: h = !0,
-                    enabled: g = !0,
+                    maintainFocusPosition: g = !0,
+                    enabled: h = !0,
                     onDispatch: I,
                     autoFocusElement: p = !0,
                     useVirtualFocus: A = !1,
                 } = e,
-                _ = i.useCallback(
+                x = i.useCallback(
                     (e, t) => {
                         let n = (0, s.A)(e, t);
                         return (null != I && I(e, n, t), n);
                     },
                     [I],
                 ),
-                [y, x] = i.useReducer(_, { focusedX: u, focusedY: d, columnCounts: n }),
-                { columnCounts: N, focusedX: j, focusedY: C } = y,
-                [S] = i.useState(() => (0, r.nF)(x, 16));
+                [_, y] = i.useReducer(x, { focusedX: u, focusedY: d, columnCounts: n }),
+                { columnCounts: j, focusedX: N, focusedY: C } = _,
+                [S] = i.useState(() => (0, r.nF)(y, 16));
             return (
                 i.useEffect(() => {
-                    x({ type: s.n.UPDATE_COLUMN_COUNTS, columnCounts: n });
+                    y({ type: s.n.UPDATE_COLUMN_COUNTS, columnCounts: n });
                 }, [n]),
                 (function (e) {
                     let {
@@ -51,30 +51,30 @@ n.d(
                             onSelect: m,
                             prepareFocus: f,
                             getNewFocusPosition: E,
-                            dispatch: h,
-                            maintainFocusPosition: g,
+                            dispatch: g,
+                            maintainFocusPosition: h,
                             enabled: I,
                             autoFocusElement: p,
                             useVirtualFocus: A,
                         } = e,
-                        _ = i.useRef(I),
-                        y = c(o(t, u, d)),
-                        [x, N] = i.useState(!1),
-                        [j, C] = i.useState(!1),
-                        [S, v] = i.useState(!1),
-                        [b] = i.useState(
+                        x = i.useRef(I),
+                        _ = c(o(t, u, d)),
+                        [y, j] = i.useState(!1),
+                        [N, C] = i.useState(!1),
+                        [S, b] = i.useState(!1),
+                        [v] = i.useState(
                             () =>
                                 new r.Lp((e) => {
                                     let [t, n] = e.split(",").map(Number);
                                     return () => {
-                                        (N(!0), h({ type: s.n.SET_FOCUSED_POSITION, x: t, y: n }));
+                                        (j(!0), g({ type: s.n.SET_FOCUSED_POSITION, x: t, y: n }));
                                     };
                                 }),
                         );
-                    i.useEffect(() => () => b.clean(), [b]);
+                    i.useEffect(() => () => v.clean(), [v]);
                     let O = i.useCallback(
                             (e) => {
-                                if (!_.current || !p) return !1;
+                                if (!x.current || !p) return !1;
                                 e.focus();
                             },
                             [p],
@@ -93,35 +93,35 @@ n.d(
                             function () {
                                 let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0],
                                     [n, i] = null != E ? E(u, d) : [u, d];
-                                if ((n !== u || i !== d) && (h({ type: s.n.SET_FOCUSED_POSITION, x: n, y: i }), !e))
-                                    return void v(!0);
+                                if ((n !== u || i !== d) && (g({ type: s.n.SET_FOCUSED_POSITION, x: n, y: i }), !e))
+                                    return void b(!0);
                                 let l = c(o(t, n, i));
-                                null != l && (v(!0), O(l));
+                                null != l && (b(!0), O(l));
                             },
-                            [h, u, d, E, t, O],
+                            [g, u, d, E, t, O],
                         ),
                         [L, P] = i.useState(!1);
                     i.useEffect(() => {
-                        if (!L || !x) return;
+                        if (!L || !y) return;
                         P(!1);
                         let e = c(o(t, u, d));
                         if (null != e) return void O(e);
-                        N(!1);
+                        j(!1);
                         let n = c(o(t));
                         null != n && O(n);
-                    }, [t, L, x, O, u, d]);
+                    }, [t, L, y, O, u, d]);
                     let k = i.useCallback((e) => {
-                        _.current && null == e && P(!0);
+                        x.current && null == e && P(!0);
                     }, []);
                     (i.useEffect(() => {
-                        x && j && null != y && (O(y), C(!1));
-                    }, [j, y]),
+                        y && N && null != _ && (O(_), C(!1));
+                    }, [N, _]),
                         i.useEffect(() => {
-                            x && (S || T(u, d), v(!1));
+                            y && (S || T(u, d), b(!1));
                         }, [u, d]));
                     let M = i.useCallback(
                             (e) => {
-                                if (!_.current) return;
+                                if (!x.current) return;
                                 if (
                                     !A &&
                                     a.includes(e.key) &&
@@ -163,31 +163,31 @@ n.d(
                                         (0 !== n.length &&
                                             (0 !== u || 0 !== d || t !== l.X2.NAVIGATE_LEFT) &&
                                             (e.preventDefault(), e.stopPropagation()),
-                                            h({ type: t }));
+                                            g({ type: t }));
                                         return;
                                     case l.X2.SELECT_FOCUSED_ITEM:
-                                        if ((p && y?.ownerDocument.activeElement !== y) || e.repeat) return;
+                                        if ((p && _?.ownerDocument.activeElement !== _) || e.repeat) return;
                                         (e.preventDefault(),
                                             e.stopPropagation(),
-                                            h({ type: t }),
-                                            null != m ? m(u, d, e) : null != y && y.click());
+                                            g({ type: t }),
+                                            null != m ? m(u, d, e) : null != _ && _.click());
                                 }
                             },
-                            [R, h, p, y, m, u, d],
+                            [R, g, p, _, m, u, d],
                         ),
                         D = i.useCallback(
                             (e) =>
                                 e.currentTarget !== e.target
-                                    ? (x || (N(!0), v(!0)), !1)
-                                    : x
+                                    ? (y || (j(!0), b(!0)), !1)
+                                    : y
                                       ? (R(!1), !1)
-                                      : void (g && null != y ? T(u, d) : R(!0)),
-                            [x, g, y, R, T, u, d],
+                                      : void (h && null != _ ? T(u, d) : R(!0)),
+                            [y, h, _, R, T, u, d],
                         ),
                         w = i.useCallback((e) => {
                             if (e.target !== e.currentTarget) {
                                 if (e.currentTarget.contains(e.relatedTarget)) return !1;
-                                N(!1);
+                                j(!1);
                             }
                         }, []),
                         U = i.useMemo(() => Math.max(...n), [n]),
@@ -196,13 +196,13 @@ n.d(
                                 role: "grid",
                                 "aria-rowcount": n.length,
                                 "aria-colcount": U,
-                                tabIndex: x && g ? -1 : 0,
+                                tabIndex: y && h ? -1 : 0,
                                 "data-ref-id": t,
                                 onKeyDown: M,
                                 onFocus: D,
                                 onBlur: w,
                             }),
-                            [n.length, U, x, g, t, M, D, w],
+                            [n.length, U, y, h, t, M, D, w],
                         ),
                         F = i.useCallback(
                             (e, n) => {
@@ -211,29 +211,29 @@ n.d(
                                     "aria-rowindex": n + 1,
                                     "aria-colindex": e + 1,
                                     id: (0, r.Aq)(t, e, n),
-                                    tabIndex: g && e === u && n === d ? 0 : -1,
-                                    onFocus: b.get(`${e},${n}`),
+                                    tabIndex: h && e === u && n === d ? 0 : -1,
+                                    onFocus: v.get(`${e},${n}`),
                                 };
                                 return (e === u && n === d && (i.ref = k), i);
                             },
-                            [t, g, u, d, b, k],
+                            [t, h, u, d, v, k],
                         ),
                         K = i.useCallback((e) => ({ role: "row", "aria-rowindex": e + 1 }), []);
                     return i.useMemo(
-                        () => ({ dispatch: h, getContainerProps: G, getItemProps: F, getRowProps: K }),
-                        [h, G, F, K],
+                        () => ({ dispatch: g, getContainerProps: G, getItemProps: F, getRowProps: K }),
+                        [g, G, F, K],
                     );
                 })({
                     navId: t,
-                    columnCounts: N,
-                    focusedX: j,
+                    columnCounts: j,
+                    focusedX: N,
                     focusedY: C,
                     dispatch: S,
                     onSelect: m,
                     prepareFocus: f,
                     getNewFocusPosition: E,
-                    maintainFocusPosition: h,
-                    enabled: g,
+                    maintainFocusPosition: g,
+                    enabled: h,
                     autoFocusElement: p,
                     useVirtualFocus: A,
                 })

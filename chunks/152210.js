@@ -1,4 +1,4 @@
-n.d(t, { A: () => W });
+n.d(t, { A: () => F });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -36,14 +36,14 @@ var l = n(477900),
     D = n(307731);
 let U = new Map([["thread", new Set(["name"])]]);
 var V = n(5867),
-    F = n(940169);
-function W(e) {
+    W = n(940169);
+function F(e) {
     var t;
     let n,
-        { ref: r, ...W } = e,
-        { channel: G, type: B, editorHeight: K, onVisibilityChange: H, editorScrollerRef: z, barsHeight: q } = W,
+        { ref: r, ...F } = e,
+        { channel: B, type: G, editorHeight: K, onVisibilityChange: H, editorScrollerRef: z, barsHeight: q } = F,
         Q = (0, g.GV)(),
-        $ = (0, o.bG)([y.A], () => y.A.getGuild(G.guild_id) ?? null, [G.guild_id]),
+        $ = (0, o.bG)([y.A], () => y.A.getGuild(B.guild_id) ?? null, [B.guild_id]),
         Z = i.useRef(null),
         [Y, X, J] = (function (e, t, n) {
             let { channel: l, type: r } = e,
@@ -178,8 +178,8 @@ function W(e) {
                 }, [A, s.query?.typeInfo]),
                 [s, A, g]
             );
-        })({ ...W, guild: $ }, r, Z),
-        ee = B.autocomplete?.forceChatLayer ? E.Ay : S.Ay,
+        })({ ...F, guild: $ }, r, Z),
+        ee = G.autocomplete?.forceChatLayer ? E.Ay : S.Ay,
         et = i.useMemo(() => {
             if (!Y.isVisible || Y.query?.type !== C.DB.MENTIONS) return null;
             let e = Y.query.results.users;
@@ -190,22 +190,22 @@ function W(e) {
                 }) ?? []
             );
         }, [Y.isVisible, Y.query]);
-    ((t = G.guild_id),
+    ((t = B.guild_id),
         (n = (0, x.A)(t)),
         i.useEffect(() => {
             null == et ? n.cancel() : n(et);
         }, [et, n]));
     let en = (0, f.aI)(Y.selectedIndex);
     (0, p.gf)(Q, Y.isVisible, en);
-    let el = (0, A.l)({ editorHeight: K, type: B, state: Y }),
+    let el = (0, A.l)({ editorHeight: K, type: G, state: Y }),
         ei = (0, o.bG)(
             [h.Ay],
             () => {
-                let e = h.Ay.getSelfEmbeddedActivityForChannel(G.id),
+                let e = h.Ay.getSelfEmbeddedActivityForChannel(B.id),
                     t = h.Ay.getActivityPanelMode();
-                return (0, d.AX)(G) && null != e && (0, m.H)(e.location) === G.id && t === V.Gd.PANEL;
+                return (0, d.AX)(B) && null != e && (0, m.H)(e.location) === B.id && t === V.Gd.PANEL;
             },
-            [G],
+            [B],
         ),
         er = i.useMemo(
             () =>
@@ -225,7 +225,7 @@ function W(e) {
         Y.query.typeInfo.renderResults({
             results: Y.query.results,
             selectedIndex: Y.selectedIndex,
-            channel: G,
+            channel: B,
             guild: $,
             query: Y.query.queryText,
             options: Y.query.options,
@@ -233,16 +233,16 @@ function W(e) {
             onClick: (e) => X.onResultClick(e),
         }) ?? null;
     if (null == es) return null;
-    let ea = { [F.pK]: null == el, [F.YB]: null != el, [F.sQ]: null == el && "bottom" === W.position, [F.mO]: ei },
+    let ea = { [W.pK]: null == el, [W.YB]: null != el, [W.sQ]: null == el && "bottom" === F.position, [W.mO]: ei },
         eo = 490;
-    null != el && (eo = B.autocomplete?.small ? 200 : Y.query?.type === C.DB.EMOJIS_AND_STICKERS ? 490 : 245);
+    null != el && (eo = G.autocomplete?.small ? 200 : Y.query?.type === C.DB.EMOJIS_AND_STICKERS ? 490 : 245);
     let eu = Math.max(K, z?.current?.clientHeight ?? 0),
         ec = Math.min(0.5 * window.innerHeight, eu);
     eo = Math.min(window.innerHeight - 120 - ec - (q ?? 0), eo);
     let ed = (0, l.jsx)(f.Ay, {
         id: Q,
-        className: s()(F.nx, ea),
-        innerClassName: F.Fv,
+        className: s()(W.nx, ea),
+        innerClassName: W.Fv,
         onMouseDown: (e) => e.preventDefault(),
         children: (0, l.jsx)(a.hD, {
             navigator: J,
@@ -257,7 +257,7 @@ function W(e) {
                         orientation: "vertical",
                         overflow: "auto",
                         ...n,
-                        className: F.XG,
+                        className: W.XG,
                         style: { maxHeight: eo },
                         role: "listbox",
                         "aria-labelledby": (0, f.Sz)(Q),
@@ -270,10 +270,10 @@ function W(e) {
     return null != el
         ? (0, l.jsx)(ee, {
               children: (0, l.jsx)(c.Q, {
-                  targetRef: W.targetRef,
+                  targetRef: F.targetRef,
                   overrideTargetRect: el,
                   positionKey: er,
-                  position: W.position ?? "top",
+                  position: F.position ?? "top",
                   align: "left",
                   spacing: 8,
                   autoInvert: !0,

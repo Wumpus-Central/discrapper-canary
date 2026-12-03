@@ -10,39 +10,39 @@ var i = n(582128),
     m = n(432779),
     f = n(423814),
     E = n(77528),
-    h = n(682901);
-let g = () => {
+    g = n(682901);
+let h = () => {
     let e = (0, r.bG)([o.A], () => o.A.getPremiumTypeSubscription()),
         t = e?.metadata?.active_discount_expires_at;
     return null != t && l()(Date.now()) <= l()(t);
 };
 function I(e) {
     switch (e) {
-        case h.q:
-        case h.lj:
+        case g.q:
+        case g.lj:
             return { duration: 1, percentage: 30, discountId: e };
-        case h.W7:
+        case g.W7:
             return { duration: 1, percentage: 10, discountId: e };
-        case h.Qo:
+        case g.Qo:
             return { duration: 1, percentage: 50, discountId: e };
-        case h.EG:
-        case h.TU:
-        case h.KG:
+        case g.EG:
+        case g.TU:
+        case g.KG:
             return { duration: 3, percentage: 30, discountId: e };
-        case h.HF:
-        case h.Ki:
+        case g.HF:
+        case g.Ki:
             return { duration: 1, percentage: 40, discountId: e };
-        case h.BR:
+        case g.BR:
             return { duration: 1, percentage: 20, discountId: e };
-        case h.CW:
+        case g.CW:
             return { duration: 1, percentage: 25, discountId: e };
-        case h.UX:
+        case g.UX:
             return { duration: 12, percentage: 20, discountId: e };
-        case h.RG:
+        case g.RG:
             return { duration: 12, percentage: 30, discountId: e };
-        case h.V2:
+        case g.V2:
             return { duration: 1, percentage: 40, discountId: e };
-        case h.sC:
+        case g.sC:
             return { duration: 1, percentage: 30, discountId: e };
         default:
             return;
@@ -55,7 +55,7 @@ n.d(
         Bv: function (e) {
             for (let t of e.invoiceItems) {
                 let e = t.discounts.find((e) => e.type === a.iS.SUBSCRIPTION_PLAN);
-                if (e?.discount_id != null && h.i_.includes(e.discount_id))
+                if (e?.discount_id != null && g.i_.includes(e.discount_id))
                     return {
                         duration: I(e.discount_id)?.duration,
                         percentage: e.percentage_amount,
@@ -68,27 +68,27 @@ n.d(
             let e = (0, E.V)(),
                 t = (0, c.QQ)(),
                 n = (0, f.O)(),
-                i = g();
+                i = h();
             return null != e || t || null != n || i;
         },
         f9: function () {
             let e = (0, r.bG)([o.A], () => o.A.getPremiumTypeSubscription()),
-                t = g(),
+                t = h(),
                 n = null !== e && e.hasPremiumNitroMonthly,
                 i = !!e?.hasActiveTrial;
             return n && !t && !i;
         },
         g5: function (e) {
-            let t = (0, m.A)(h.q),
-                n = (0, m.A)(h.W7),
-                s = (0, m.A)(h.Qo),
-                l = (0, m.A)(h.EG),
-                r = (0, m.A)(h.Ki),
+            let t = (0, m.A)(g.q),
+                n = (0, m.A)(g.W7),
+                s = (0, m.A)(g.Qo),
+                l = (0, m.A)(g.EG),
+                r = (0, m.A)(g.Ki),
                 [a, o] = i.useState(!1),
                 [c, u] = i.useState(!1),
                 [f, E] = i.useState(null),
-                g = t ?? n ?? s ?? l ?? r ?? null;
-            if (null != g) return { churnUserDiscountOffer: g, isFetchingChurnDiscountOffer: !1 };
+                h = t ?? n ?? s ?? l ?? r ?? null;
+            if (null != h) return { churnUserDiscountOffer: h, isFetchingChurnDiscountOffer: !1 };
             if (e) return { churnUserDiscountOffer: f, isFetchingChurnDiscountOffer: c };
             function I() {
                 (o(!0), u(!1));
@@ -110,7 +110,7 @@ n.d(
         k0: function () {
             return (0, u.ds)();
         },
-        k5: g,
+        k5: h,
         nf: function () {
             let e = (0, r.bG)([o.A], () => o.A.getPremiumTypeSubscription());
             return I(e?.metadata?.active_discount_id);

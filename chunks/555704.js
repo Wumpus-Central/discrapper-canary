@@ -1,38 +1,38 @@
-t.r(i);
-var a = t(477900);
-t(582128);
-var c = t(646514),
-    l = t(996682),
-    n = t(27989);
-t.d(
-    i,
+s.r(t);
+var n = s(477900);
+s(582128);
+var l = s(646514),
+    i = s(996682),
+    r = s(27989);
+s.d(
+    t,
     {},
     {
         AnalyticsIcon: function (e) {
             let {
-                    size: i = "md",
-                    width: t,
-                    height: s,
-                    color: o = c.A.colors.INTERACTIVE_ICON_DEFAULT,
-                    colorClass: v = "",
-                    ...d
+                    size: t = "md",
+                    width: s,
+                    height: o,
+                    color: a = l.A.colors.INTERACTIVE_ICON_DEFAULT,
+                    colorClass: h = "",
+                    ...c
                 } = e,
-                w = (0, n.J)(i),
-                h = w?.width ?? t,
-                r = w?.height ?? s;
-            return (0, a.jsx)("svg", {
-                ...(0, l.A)(d),
+                d = (0, r.J)(t),
+                u = d?.width ?? s,
+                m = d?.height ?? o;
+            return (0, n.jsx)("svg", {
+                ...(0, i.A)(c),
                 xmlns: "http://www.w3.org/2000/svg",
-                width: h,
-                height: r,
+                width: u,
+                height: m,
                 fill: "none",
                 viewBox: "0 0 24 24",
-                children: (0, a.jsx)("path", {
-                    fill: "string" == typeof o ? o : o.css,
+                children: (0, n.jsx)("path", {
+                    fill: "string" == typeof a ? a : a.css,
                     fillRule: "evenodd",
                     d: "M2 19V5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3Zm16-9.59V13a1 1 0 1 0 2 0V7a1 1 0 0 0-1-1h-6a1 1 0 1 0 0 2h3.59l-5.09 5.09-1.8-1.8a1 1 0 0 0-1.4 0l-4 4a1 1 0 1 0 1.4 1.42L9 13.4l1.8 1.8a1 1 0 0 0 1.4 0L18 9.4Z",
                     clipRule: "evenodd",
-                    className: v,
+                    className: h,
                 }),
             });
         },

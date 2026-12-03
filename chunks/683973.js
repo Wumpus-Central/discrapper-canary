@@ -1,18 +1,18 @@
-var s = c(582128),
-    i = c(855986),
-    a = c(594061),
-    h = c(617617);
-c.d(
+var n = r(582128),
+    i = r(855986),
+    l = r(594061),
+    o = r(617617);
+r.d(
     t,
     {},
     {
         k: function () {
             let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
             return (
-                s.useEffect(() => {
-                    e && a.bW.loadIfNecessary();
+                n.useEffect(() => {
+                    e && l.bW.loadIfNecessary();
                 }, [e]),
-                (0, i.bG)([h.A], () => h.A.frecencyWithoutFetchingLatest)
+                (0, i.bG)([o.A], () => o.A.frecencyWithoutFetchingLatest)
             );
         },
     },

@@ -37,10 +37,10 @@ var w = n(342296),
     D = n(287809),
     U = n(147036),
     V = n(562153),
-    F = n(427262),
-    W = n(650583),
-    G = n(792996),
-    B = n(307126);
+    W = n(427262),
+    F = n(650583),
+    B = n(792996),
+    G = n(307126);
 function K(e) {
     let { emoji: t } = e;
     return (0, l.jsx)(u.m, {
@@ -64,7 +64,7 @@ function z(e) {
     return (0, l.jsx)(v.A, { children: t });
 }
 function q(e) {
-    (e.key === W.dh.ENTER || e.key === W.dh.SPACE) && e.stopPropagation();
+    (e.key === F.dh.ENTER || e.key === F.dh.SPACE) && e.stopPropagation();
 }
 function Q(e) {
     let { id: t, name: n, targetRef: i, popoutProps: r, onContextMenu: s } = e;
@@ -93,16 +93,16 @@ function $(e) {
         let e = a || s.hasUniqueUsername() ? null : `#${s.discriminator}`;
         return (0, l.jsx)(u.m, {
             __unsupportedReactNodeAsText: (0, l.jsxs)("div", {
-                className: B.fX,
+                className: G.fX,
                 children: [
-                    (0, l.jsx)(f.A, { user: s, animate: !0, size: c._3.SIZE_16, className: B.my }),
-                    F.Ay.getUserTag(s, { mode: "username", identifiable: a ? "never" : "always" }),
-                    (0, l.jsx)("span", { className: B.D2, children: e }),
+                    (0, l.jsx)(f.A, { user: s, animate: !0, size: c._3.SIZE_16, className: G.my }),
+                    W.Ay.getUserTag(s, { mode: "username", identifiable: a ? "never" : "always" }),
+                    (0, l.jsx)("span", { className: G.D2, children: e }),
                 ],
             }),
             delay: 750,
             position: "top",
-            "aria-label": F.Ay.getUserTag(s, { decoration: "never" }),
+            "aria-label": W.Ay.getUserTag(s, { decoration: "never" }),
             asContainer: !0,
             children: (0, l.jsx)(w.A, {
                 targetElementRef: d,
@@ -124,7 +124,7 @@ function Z(e) {
         u = (0, o.bG)([p.Ay], () => p.Ay.roleStyle),
         c = (0, R.X_)(n, s, s?.colorStrings),
         m = i.useRef(null);
-    if (null == s) return (0, l.jsxs)("span", { children: ["@", G.intl.string(G.t["YV4F/n"])] });
+    if (null == s) return (0, l.jsxs)("span", { children: ["@", B.intl.string(B.t["YV4F/n"])] });
     let f = null != s.color && 0 !== s.color,
         g = "dot" === u,
         x = "username" === u && f;
@@ -160,11 +160,11 @@ function Y(e) {
     let { id: t } = e,
         n = (0, o.bG)([O.A], () => O.A.getChannel(t)),
         i = (0, k.A)({ channelId: t }),
-        r = G.intl.string(G.t.zLZPmk).toLowerCase(),
+        r = B.intl.string(B.t.zLZPmk).toLowerCase(),
         s = "text",
         a = !0;
     return (null != n &&
-        ((r = (0, y.nc)(n) ? (0, g.m1)(n, D.default, M.A) : G.intl.string(G.t["/YzI63"])),
+        ((r = (0, y.nc)(n) ? (0, g.m1)(n, D.default, M.A) : B.intl.string(B.t["/YzI63"])),
         (s = (0, y.nc)(n) ? ((0, U.QG)(n) ?? "text") : "locked"),
         (a = (0, C.Y)(n.type))),
     a)
@@ -183,7 +183,7 @@ function J(e) {
 }
 function ee(e) {
     let { timestamp: t } = e;
-    return (0, l.jsx)(I.A, { node: t, className: "R" === t.format ? B.gS : null });
+    return (0, l.jsx)(I.A, { node: t, className: "R" === t.format ? G.gS : null });
 }
 function et(e) {
     let { id: t } = e,

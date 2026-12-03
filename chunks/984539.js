@@ -18,8 +18,8 @@ n.d(
         A: function (e) {
             let { onUpsellClicked: t } = e,
                 { location: n } = (0, l.p)(),
-                { analyticsLocations: h } = (0, a.Ay)(r.A.STICKER_PICKER),
-                g = (0, o.RQ)((e) => e.searchQuery);
+                { analyticsLocations: g } = (0, a.Ay)(r.A.STICKER_PICKER),
+                h = (0, o.RQ)((e) => e.searchQuery);
             return (0, i.jsx)(c.A, {
                 title: E.intl.string(E.t.Eukdgl),
                 description: E.intl.string(E.t.sMmd7s),
@@ -29,9 +29,9 @@ n.d(
                 upsellViewedTrackingData: {
                     type: f.e.STICKER_PICKER_UPSELL,
                     location: { ...n, object: m.ZSU.STICKER },
-                    location_stack: h,
+                    location_stack: g,
                     sku_id: (0, u.mH)(u.Ay.getSkuIdForPremiumType(f.PremiumTypes.TIER_2)),
-                    has_search_query: "" !== g,
+                    has_search_query: "" !== h,
                 },
                 graphic: (0, i.jsx)(s.n, { alt: "", ariaHidden: !0 }),
                 useNitroGradient: !0,

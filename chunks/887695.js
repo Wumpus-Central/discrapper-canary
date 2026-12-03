@@ -64,8 +64,8 @@ function f(e) {
             [d, o],
         ),
         {
-            dispatch: h,
-            getItemProps: g,
+            dispatch: g,
+            getItemProps: h,
             getRowProps: I,
             getContainerProps: p,
         } = (0, a.A)({
@@ -76,7 +76,7 @@ function f(e) {
             autoFocusElement: !1,
             useVirtualFocus: !0,
         }),
-        { gridContainerProps: A, handleGridContainerKeyDown: _ } = i.useMemo(() => {
+        { gridContainerProps: A, handleGridContainerKeyDown: x } = i.useMemo(() => {
             let e = p();
             return { gridContainerProps: e, handleGridContainerKeyDown: e.onKeyDown };
         }, [p]);
@@ -88,11 +88,11 @@ function f(e) {
             return (window.addEventListener("mousemove", e), () => window.removeEventListener("mousemove", e));
         }, []),
         {
-            gridDispatch: h,
-            getItemProps: g,
+            gridDispatch: g,
+            getItemProps: h,
             getRowProps: I,
             gridContainerProps: A,
-            handleGridContainerKeyDown: _,
+            handleGridContainerKeyDown: x,
             isUsingKeyboardNavigation: u,
         }
     );
@@ -177,8 +177,8 @@ n.d(
                     getItemProps: u,
                     getRowProps: m,
                     gridContainerProps: E,
-                    handleGridContainerKeyDown: h,
-                    isUsingKeyboardNavigation: g,
+                    handleGridContainerKeyDown: g,
+                    isUsingKeyboardNavigation: h,
                 } = f({
                     columnCounts: t,
                     gridNavigatorId: r,
@@ -204,8 +204,8 @@ n.d(
                     getItemProps: u,
                     getRowProps: m,
                     gridContainerProps: E,
-                    handleGridContainerKeyDown: h,
-                    isUsingKeyboardNavigation: g,
+                    handleGridContainerKeyDown: g,
+                    isUsingKeyboardNavigation: h,
                 }
             );
         },
