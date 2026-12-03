@@ -229,7 +229,15 @@
 }
 
 .searchBarContainer_OfZRPz {
-    flex-grow: 0
+    align-items: center;
+    display: flex;
+    flex-grow: 0;
+    gap: var(--space-12)
+}
+
+.searchBar_OfZRPz {
+    flex: 1;
+    min-width: 0
 }
 
 .scrollableContent_OfZRPz {
@@ -343,4 +351,4 @@
     border: 3px solid CanvasText
 }
 
-/*# sourceMappingURL=72cec4ac6f7afcf7.css.map*/
+/*# sourceMappingURL=7f17633e248f237f.css.map*/
