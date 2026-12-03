@@ -1,5 +1,5 @@
 (n.d(t, {
-    F3: () => eB,
+    F3: () => eV,
     L1: () => eO,
     NC: () => em,
     mn: () => ep,
@@ -17,7 +17,7 @@
     zW: () => e1,
     Wj: () => eK,
     do: () => ew,
-    In: () => eV,
+    In: () => eB,
     C5: () => e$,
     UH: () => tr,
     H6: () => ez,
@@ -102,8 +102,8 @@ let F = (0, W.mj)({
         defaultConfig: { enabled: !1 },
         variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
     }),
-    B = 221552 == n.j ? F : null;
-var V = n(760914),
+    V = 221552 == n.j ? F : null;
+var B = n(760914),
     X = n(971276),
     x = n(561844);
 n(590202);
@@ -357,7 +357,7 @@ function eg(e) {
                 let e = (0, I.bG)([m.A], () => m.A.getQuestHomeHero()),
                     { isShelfEnabled: t } = tt(e),
                     n = (0, I.bG)([b.default], () => b.default.getCurrentUser()?.id ?? null),
-                    { enabled: r } = B.useConfig({ location: ei.rE.QUEST_HOME_MOBILE }),
+                    { enabled: r } = V.useConfig({ location: ei.rE.QUEST_HOME_MOBILE }),
                     { enabled: u } = K.NN.useConfig({ location: ei.rE.QUEST_HOME_MOBILE });
                 return l.useMemo(
                     () => ({
@@ -622,14 +622,14 @@ function eF() {
         o = ea.intl.format(ea.t.HVS7nh, { helpdeskArticle: r ? u : i });
     return { message: (n && !r) || (!n && r) ? o : l, xboxURL: i, playstationURL: u };
 }
-var eB =
+var eV =
     (((i = {})[(i.UNACCEPTED = 0)] = "UNACCEPTED"),
     (i[(i.ACCEPTED = 1)] = "ACCEPTED"),
     (i[(i.IN_PROGRESS = 2)] = "IN_PROGRESS"),
     (i[(i.COMPLETED = 3)] = "COMPLETED"),
     (i[(i.CLAIMED = 4)] = "CLAIMED"),
     i);
-function eV(e) {
+function eB(e) {
     let t = e.userStatus?.enrolledAt != null,
         n = e.userStatus?.completedAt != null,
         r = e.userStatus?.claimedAt != null,
@@ -669,6 +669,7 @@ function eY(e, t) {
                     .with({ taskType: f.n.PLAY_ON_PLAYSTATION }, () => ei.fO.CONSOLE)
                     .with({ taskType: f.n.ACHIEVEMENT_IN_GAME }, () => ei.fO.DESKTOP)
                     .with({ taskType: f.n.ACHIEVEMENT_IN_ACTIVITY }, () => ei.fO.DESKTOP)
+                    .with({ taskType: f.n.ACHIEVEMENT_IN_PLATFORM }, () => null)
                     .exhaustive(),
             [t],
         ),
@@ -779,7 +780,7 @@ function eZ(e, t) {
     return l.useMemo(() => {
         if (null == n) return null;
         let e = t ?? ((0, C.M)(r) ? el.NJ8.DARK : el.NJ8.LIGHT);
-        return (0, V.tW)(n, V.fY.COSPONSOR_LOGO_TYPE, e);
+        return (0, B.tW)(n, B.fY.COSPONSOR_LOGO_TYPE, e);
     }, [r, t, n]);
 }
 function e0(e) {

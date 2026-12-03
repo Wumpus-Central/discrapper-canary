@@ -230,6 +230,14 @@ function E(e) {
                                                     },
                                                     applications: e.applications,
                                                 };
+                                            case o.n.ACHIEVEMENT_IN_PLATFORM:
+                                                return {
+                                                    type: o.n.ACHIEVEMENT_IN_PLATFORM,
+                                                    target: e.target,
+                                                    eventName: e.event_name,
+                                                    entityIds: e.entity_ids,
+                                                    deepLink: e.deep_link,
+                                                };
                                             default:
                                                 return null;
                                         }

@@ -9,6 +9,7 @@ var i,
         (i.PLAY_ACTIVITY = "PLAY_ACTIVITY"),
         (i.ACHIEVEMENT_IN_GAME = "ACHIEVEMENT_IN_GAME"),
         (i.ACHIEVEMENT_IN_ACTIVITY = "ACHIEVEMENT_IN_ACTIVITY"),
+        (i.ACHIEVEMENT_IN_PLATFORM = "ACHIEVEMENT_IN_PLATFORM"),
         i);
 let a = {
     ALL: new Set([

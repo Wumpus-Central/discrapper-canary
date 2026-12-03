@@ -182,49 +182,51 @@ n.d(
             let a =
                 ((n = e),
                 (i = t),
-                A(n)
-                    ? {
-                          progressSeconds: 0,
-                          targetSeconds: 1,
-                          targetMinutes: 1,
-                          percentComplete: 0,
-                          taskType: r.n.STREAM_ON_DESKTOP,
-                      }
-                    : f(n)
-                      ? (function (e) {
-                            let { quest: t, includeTaskTypes: n = r.o.ALL } = e;
-                            for (let e of Object.values(t.userStatus?.progress ?? {})
-                                .sort((e, t) => {
-                                    let n = e?.heartbeat?.lastBeatAt,
-                                        i = t?.heartbeat?.lastBeatAt;
-                                    return null != n && null != i
-                                        ? new Date(n).valueOf() > new Date(i).valueOf()
-                                            ? -1
-                                            : 1
-                                        : null == n && null == i && e?.updatedAt != null && t?.updatedAt != null
-                                          ? new Date(e.updatedAt).valueOf() > new Date(t.updatedAt).valueOf()
+                null != n.config.taskConfigV2.tasks[r.n.ACHIEVEMENT_IN_PLATFORM]
+                    ? R({ quest: n, taskType: r.n.ACHIEVEMENT_IN_PLATFORM })
+                    : A(n)
+                      ? {
+                            progressSeconds: 0,
+                            targetSeconds: 1,
+                            targetMinutes: 1,
+                            percentComplete: 0,
+                            taskType: r.n.STREAM_ON_DESKTOP,
+                        }
+                      : f(n)
+                        ? (function (e) {
+                              let { quest: t, includeTaskTypes: n = r.o.ALL } = e;
+                              for (let e of Object.values(t.userStatus?.progress ?? {})
+                                  .sort((e, t) => {
+                                      let n = e?.heartbeat?.lastBeatAt,
+                                          i = t?.heartbeat?.lastBeatAt;
+                                      return null != n && null != i
+                                          ? new Date(n).valueOf() > new Date(i).valueOf()
                                               ? -1
                                               : 1
-                                          : null != n && null == i
-                                            ? -1
-                                            : 1;
-                                })
-                                .filter(s.Vq)) {
-                                var i;
-                                let a = ((i = e.eventName), r.o.ALL.has(i) ? i : null);
-                                if (null == a || !n?.has(a)) continue;
-                                let s = R({ quest: t, taskType: a, includeTaskTypes: n });
-                                if (null != s) return s;
-                            }
-                            return R({ quest: t, includeTaskTypes: n });
-                        })({ quest: n, includeTaskTypes: i ?? (N(n) ? r.o.CONSOLE : r.o.ALL) })
-                      : p(n)
-                        ? R({ quest: n, taskType: L(n.config)?.type })
-                        : _(n)
-                          ? R({ quest: n, taskType: r.n.PLAY_ON_DESKTOP })
-                          : u(n)
-                            ? R({ quest: n, taskType: r.n.PLAY_ACTIVITY })
-                            : R({ quest: n, taskType: r.n.STREAM_ON_DESKTOP }));
+                                          : null == n && null == i && e?.updatedAt != null && t?.updatedAt != null
+                                            ? new Date(e.updatedAt).valueOf() > new Date(t.updatedAt).valueOf()
+                                                ? -1
+                                                : 1
+                                            : null != n && null == i
+                                              ? -1
+                                              : 1;
+                                  })
+                                  .filter(s.Vq)) {
+                                  var i;
+                                  let a = ((i = e.eventName), r.o.ALL.has(i) ? i : null);
+                                  if (null == a || !n?.has(a)) continue;
+                                  let s = R({ quest: t, taskType: a, includeTaskTypes: n });
+                                  if (null != s) return s;
+                              }
+                              return R({ quest: t, includeTaskTypes: n });
+                          })({ quest: n, includeTaskTypes: i ?? (N(n) ? r.o.CONSOLE : r.o.ALL) })
+                        : p(n)
+                          ? R({ quest: n, taskType: L(n.config)?.type })
+                          : _(n)
+                            ? R({ quest: n, taskType: r.n.PLAY_ON_DESKTOP })
+                            : u(n)
+                              ? R({ quest: n, taskType: r.n.PLAY_ACTIVITY })
+                              : R({ quest: n, taskType: r.n.STREAM_ON_DESKTOP }));
             if (null != a) return a;
             let l = R({ quest: e });
             return null != l
