@@ -566,15 +566,15 @@
     }
 
     8% {
-        opacity: 1
+        opacity: .5
     }
 
     60% {
-        opacity: .9
+        opacity: .45
     }
 
     85% {
-        opacity: .5
+        opacity: .25
     }
 
     to {
@@ -756,4 +756,4 @@
     --background-gradient-lowest: var(--background-gradient-chat)
 }
 
-/*# sourceMappingURL=8242226b927929fc.css.map*/
+/*# sourceMappingURL=6d6e9b6531c50ce0.css.map*/
