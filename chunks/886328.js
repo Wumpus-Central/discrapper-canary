@@ -271,8 +271,8 @@ var e1 = s(49491),
     e2 = s(454908),
     e4 = s(646514),
     e8 = s(169099),
-    e6 = s(650809),
-    e5 = s(48507),
+    e5 = s(650809),
+    e6 = s(48507),
     e3 = s(111159),
     e7 = s(717421),
     e9 = s(559106),
@@ -1121,8 +1121,8 @@ var tK = s(211824),
     tz = s(164900),
     t$ = s(161005);
 let tY = [
-    { key: "client-theme", icon: e6.PaintPaletteIcon, label: ei.default.TTUKuI },
-    { key: "display-name-style", icon: e5.LettersIcon, label: ea.t.NEzEws },
+    { key: "client-theme", icon: e5.PaintPaletteIcon, label: ei.default.TTUKuI },
+    { key: "display-name-style", icon: e6.LettersIcon, label: ea.t.NEzEws },
     { key: "app-icon", icon: e3.ClydeIcon, label: ea.t.RPh2ou },
 ];
 function tX(e) {
@@ -1282,7 +1282,7 @@ let t4 = (0, eS.mj)({
     variations: { 1: { enabled: !0 } },
 });
 var t8 = s(792620);
-function t6(e, t, s) {
+function t5(e, t, s) {
     if (null != s) {
         if (e) {
             let e = s.to({ range: [0, 0.25, 0.75, 1], output: [0, 1, 1, 0] });
@@ -1294,7 +1294,7 @@ function t6(e, t, s) {
         if (t) return { opacity: (0, $.to)([s.to({ range: [0, 0.25, 0.75, 1], output: [1, 0.4, 0.4, 1] })], (e) => e) };
     }
 }
-var t5 = s(531525),
+var t6 = s(531525),
     t3 = s(726356);
 function t7(e) {
     let { hero: t, shelfQuests: s, isBannerLoading: n, onQuestCtaClick: l } = e,
@@ -1540,7 +1540,7 @@ function t9(e) {
             gap: 20,
             "aria-hidden": !0,
             children: Array.from({ length: i }).map((e, t) =>
-                (0, r.jsx)("div", { className: o()(t5.m, t3.W_, { [n]: s && 0 === t }) }, t),
+                (0, r.jsx)("div", { className: o()(t6.m, t3.W_, { [n]: s && 0 === t }) }, t),
             ),
         }),
     });
@@ -2318,7 +2318,7 @@ function sJ(e) {
 }
 function sZ(e) {
     let { isHighlighted: t, isDimmed: s, highlightAnimationProgress: n, highlightCount: l, ref: a, children: c } = e,
-        u = i.useMemo(() => t6(t, s, n), [t, s, n]);
+        u = i.useMemo(() => t5(t, s, n), [t, s, n]);
     return (0, r.jsxs)($.animated.div, {
         ref: a,
         className: o()(sK.Nr, { [sG.XB]: t, [sK.Gh]: t }),
@@ -2554,7 +2554,7 @@ function s8(e) {
               ],
           });
 }
-function s6(e) {
+function s5(e) {
     let { hero: t, hasFetchedQuests: s, hasNoAccessibleQuests: n } = e,
         l = (0, ey.WS)(),
         r = i.useRef(!1);
@@ -2578,7 +2578,7 @@ function s6(e) {
         null
     );
 }
-function s5(e) {
+function s6(e) {
     let { hero: t, onQuestCtaClick: s, isBannerLoading: n } = e,
         l = (0, E.bG)([eL.A], () => eL.A.quests),
         a = (0, E.bG)([eL.A], () => eL.A.lastFetchedCurrentQuests > 0),
@@ -2602,7 +2602,7 @@ function s5(e) {
                     (0, r.jsxs)("div", {
                         className: s1.vN,
                         children: [
-                            (0, r.jsx)(s6, { hero: t, hasFetchedQuests: a, hasNoAccessibleQuests: 0 === x.length }),
+                            (0, r.jsx)(s5, { hero: t, hasFetchedQuests: a, hasNoAccessibleQuests: 0 === x.length }),
                             (0, r.jsx)(eK, {
                                 ref: (t) => {
                                     e.current = n ? null : t;
@@ -3039,7 +3039,7 @@ let nO = function (e) {
         }),
     });
 };
-var nT = s(10394);
+var nT = s(425887);
 function nA(e) {
     let { quest: t } = e;
     return (0, r.jsx)("div", {
@@ -3778,8 +3778,8 @@ var n1 = s(97808),
     n2 = s(778712),
     n4 = s(87664),
     n8 = s(427262),
-    n6 = s(198525),
-    n5 = s(381351);
+    n5 = s(198525),
+    n6 = s(381351);
 let n3 = function (e) {
     let { quest: t } = e,
         [s, n] = i.useState(!1),
@@ -3789,7 +3789,7 @@ let n3 = function (e) {
         u = (0, n4.A)(a?.id),
         d = i.useCallback(
             (e) =>
-                (0, r.jsx)(n6.default, {
+                (0, r.jsx)(n5.default, {
                     name: c,
                     quest: t,
                     memberListItemRef: l,
@@ -3807,13 +3807,13 @@ let n3 = function (e) {
             className: nC.B0,
             children: [
                 (0, r.jsx)(eq.D, {
-                    className: n5.R_,
+                    className: n6.R_,
                     variant: "heading-sm/semibold",
                     children: ea.intl.string(ea.t.jY7Zxg),
                 }),
-                (0, r.jsx)("div", { className: n5.$Q, children: ea.intl.string(ea.t.q3hbne) }),
+                (0, r.jsx)("div", { className: n6.$Q, children: ea.intl.string(ea.t.q3hbne) }),
                 (0, r.jsx)("div", {
-                    className: n5.k0,
+                    className: n6.k0,
                     children: (0, r.jsx)(sC.Y, {
                         targetElementRef: l,
                         renderPopout: d,
@@ -3829,12 +3829,12 @@ let n3 = function (e) {
                         children: () =>
                             (0, r.jsx)("div", {
                                 ref: l,
-                                className: o()(n5.Tn, { [n5.wH]: s }),
+                                className: o()(n6.Tn, { [n6.wH]: s }),
                                 children: (0, r.jsx)(eb.D, {
                                     onClick: () => n(!s),
                                     tabIndex: 0,
                                     children: (0, r.jsxs)("div", {
-                                        className: n5.lm,
+                                        className: n6.lm,
                                         children: [
                                             (0, r.jsx)(n1.eu, {
                                                 size: n2._3.SIZE_32,
@@ -3843,7 +3843,7 @@ let n3 = function (e) {
                                                 "aria-label": a?.username,
                                             }),
                                             (0, r.jsxs)("div", {
-                                                className: n5.Fj,
+                                                className: n6.Fj,
                                                 children: [
                                                     (0, r.jsx)(J.E, {
                                                         variant: "body-md/semibold",
@@ -4243,7 +4243,7 @@ function lS(e) {
                             $.animated.div,
                             {
                                 className: o()({ [sG.XB]: l, [nL.y]: C }),
-                                style: t6(l, i, j),
+                                style: t5(l, i, j),
                                 children: [
                                     l &&
                                         (0, r.jsx)("div", {
@@ -4621,7 +4621,7 @@ function lG(e) {
         m = a === n && c === s && !l,
         E = l || (null != a && (a !== n || c !== s)),
         { useNewTile: h } = eM.aD.useConfig({ location: tD.rE.QUEST_HOME_DESKTOP }),
-        x = i.useMemo(() => t6(m, E, d), [m, E, d]);
+        x = i.useMemo(() => t5(m, E, d), [m, E, d]);
     return (0, r.jsxs)($.animated.div, {
         [to]: "",
         className: o()({ [sG.XB]: m, [sG.FR]: h, [nL.y]: h }),
@@ -4867,12 +4867,12 @@ function lJ(e) {
         className: lX.kL,
         ...e,
         children: [
-            (0, r.jsx)("div", { className: o()(t5.m, lX.Gf), "aria-hidden": !0 }),
+            (0, r.jsx)("div", { className: o()(t6.m, lX.Gf), "aria-hidden": !0 }),
             (0, r.jsx)("div", {
                 className: lX.Jm,
                 "aria-hidden": !0,
                 children: Array.from({ length: 6 }).map((e, t) =>
-                    (0, r.jsx)("div", { className: o()(t5.m, lX.Vr) }, t),
+                    (0, r.jsx)("div", { className: o()(t6.m, lX.Vr) }, t),
                 ),
             }),
         ],
@@ -4969,7 +4969,7 @@ function l8() {
     }
     return null != t && ((n = t), !0);
 }
-class l6 extends E.Ay.PersistedStore {
+class l5 extends E.Ay.PersistedStore {
     static displayName = "DiscoveredQuestStore";
     static persistKey = "DiscoveredQuestStore";
     initialize(e) {
@@ -4996,7 +4996,7 @@ class l6 extends E.Ay.PersistedStore {
         return n;
     }
 }
-let l5 = new l6(s7.h, {
+let l6 = new l5(s7.h, {
     QUESTS_MARK_DISCOVERED: function (e) {
         if (null == eL.A.getQuest(e.questId)) return !1;
         let t = new Map(n);
@@ -5035,7 +5035,7 @@ let l9 = function () {
             l7,
         ),
         c = (0, D.T2)(),
-        u = (0, E.bG)([l5], () => l5.getDiscoveredAtByQuestId(), []),
+        u = (0, E.bG)([l6], () => l6.getDiscoveredAtByQuestId(), []),
         d = i.useMemo(() => (e ? !(n || (a && !r)) : (r || !n) && 0 === o.length), [e, r, n, a, o.length]),
         { useNewTile: m } = eM.aD.useConfig({ location: tD.rE.QUEST_HOME_DESKTOP }),
         h = e && !n,
@@ -5297,7 +5297,7 @@ function rE(e) {
         className: o()(rd.iS, { [rd.R]: i }),
         children: [
             d && (0, r.jsx)(s3, {}),
-            !l && (u ? (0, r.jsx)(s5, { hero: n, isBannerLoading: c, onQuestCtaClick: s }) : t),
+            !l && (u ? (0, r.jsx)(s6, { hero: n, isBannerLoading: c, onQuestCtaClick: s }) : t),
         ],
     });
 }
