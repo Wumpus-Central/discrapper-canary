@@ -8,9 +8,6 @@ n.d(
     t,
     {},
     {
-        P: function (e) {
-            return e?.hasExpired ?? !1;
-        },
         k: function (e) {
             let t = (0, r.bG)([l.A], () => l.A.getUserTrialOffer(e)),
                 [n, d] = i.useState(t?.hasExpired ?? !1),
