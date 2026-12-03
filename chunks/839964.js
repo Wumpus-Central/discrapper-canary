@@ -624,8 +624,8 @@ var eL = n(837381),
     e7 = n(51183),
     e8 = n(323073),
     e4 = n(597306),
-    e2 = n(80558),
-    e5 = n(47167),
+    e5 = n(80558),
+    e2 = n(47167),
     e9 = n(713654),
     te = n(449582),
     tt = n(88686),
@@ -825,7 +825,7 @@ function tI(e) {
 }
 function tC(e) {
     let { userId: t, voiceChannel: n, tabIndex: i, onMoreClick: s } = e,
-        r = (0, e5.Ay)(n),
+        r = (0, e2.Ay)(n),
         a = null != r ? ef.intl.formatToPlainString(eh.default.gOIq4P, { channel: r }) : ef.intl.string(ef.t["96ANUN"]);
     return (0, l.jsxs)("div", {
         className: tp.o1,
@@ -892,7 +892,7 @@ function tb(e) {
 }
 function tv(e) {
     let { gameAppId: t, gameAssetUrl: n } = e,
-        i = (0, e2.O)(null == n ? t : null),
+        i = (0, e5.O)(null == n ? t : null),
         s = n ?? (0, tl.C4)(i)?.src;
     return (0, l.jsx)(ti.V, { src: s, size: 32 });
 }
@@ -1246,7 +1246,7 @@ function tK(e) {
 }
 function tY(e) {
     let { appId: t, assetUrl: n } = e,
-        i = (0, e2.O)(null == n ? t : null),
+        i = (0, e5.O)(null == n ? t : null),
         s = n ?? (0, tl.C4)(i)?.src,
         r = tX(t),
         a = (0, l.jsx)(ti.V, { src: s, size: 18, "aria-hidden": !0 });
@@ -1266,8 +1266,8 @@ var tJ = n(214947),
     t7 = n(103557),
     t8 = n(574332),
     t4 = n(279208),
-    t2 = n(237309),
-    t5 = n(957565),
+    t5 = n(237309),
+    t2 = n(957565),
     t9 = n(499516);
 let ne = { sending: !1, success: null, error: null };
 function nt(e, t) {
@@ -1306,7 +1306,7 @@ function nn() {
                     x(!0);
                     try {
                         let e = await t8.Ay.createFriendInvite(null, ex.PE1.ADD_FRIENDS_POPOUT);
-                        (0, t5.C)(
+                        (0, t2.C)(
                             (0, t4.A)(e.code),
                             () => (0, $.P0)({ text: ef.intl.string(ef.t.tBOSx4), variant: "success" }),
                             () => (0, $.P0)({ text: ef.intl.string(ef.t.R0RpRX), variant: "critical" }),
@@ -1327,11 +1327,11 @@ function nn() {
                 onSubmit: function (e) {
                     (e.preventDefault(),
                         t({ type: "SENDING" }),
-                        (0, t2.A)({
+                        (0, t5.A)({
                             discordTag: a,
                             note: "" !== c ? c : void 0,
                             location: "Add Friend Popout",
-                            errorUxConfig: t2.g.SHOW_ONLY_IF_ACTION_NEEDED,
+                            errorUxConfig: t5.g.SHOW_ONLY_IF_ACTION_NEEDED,
                         })
                             .then((e) => {
                                 (t({ type: "SUCCESS", text: e }), o(""), u(""));
@@ -1390,7 +1390,7 @@ function nn() {
 function nl(e) {
     return (0, l.jsx)(ek, { ...e, renderPopout: () => (0, l.jsx)(nn, {}) });
 }
-var ni = n(184322);
+var ni = n(961941);
 let ns = Array.from({ length: 10 }, (e, t) =>
     (0, l.jsxs)(
         "div",
@@ -1497,7 +1497,7 @@ var nc = n(983851),
 function nx(e) {
     let { row: t, sectionType: n } = e,
         i = (0, N.bG)([tx.A], () => tx.A.getChannel(t.channelId), [t.channelId]),
-        s = (0, e5.Ay)(i) ?? ef.intl.string(ef.t["/YzI63"]),
+        s = (0, e2.Ay)(i) ?? ef.intl.string(ef.t["/YzI63"]),
         a = (0, e9.gU)(i) ?? nc.VoiceNormalIcon,
         o = (0, N.bG)([tm.A], () => tm.A.isInChannel(t.channelId));
     return (0, l.jsxs)(E.B, {

@@ -111,7 +111,7 @@ var i = {
     "./MicrophoneIcon.web.tsx": ["831544", []],
     "./PencilSparkleIcon.web.tsx": ["566679", [327900]],
     "./ArrowsUpDownIcon.web.tsx": ["112173", [583518]],
-    "./HammerRetryIcon.web.tsx": ["552596", [984546]],
+    "./HammerRetryIcon.web.tsx": ["552596", [762165]],
     "./BattlenetNeutralIcon.web.tsx": ["422688", [340729]],
     "./FoodIcon.web.tsx": ["141060", []],
     "./UserRetryIcon.web.tsx": ["370089", [254482]],
