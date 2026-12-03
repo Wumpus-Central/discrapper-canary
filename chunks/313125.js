@@ -45,31 +45,33 @@ n.d(
                 signOrder: (0, r.useCallback)(
                     async function () {
                         let {
-                            loadId: e,
-                            purchaseToken: n,
-                            gatewayCheckoutContext: r,
-                            errorExtra: a,
-                            onSigningDeferred: p,
+                            expectedRevision: e,
+                            loadId: n,
+                            purchaseToken: r,
+                            gatewayCheckoutContext: a,
+                            errorExtra: p,
+                            onSigningDeferred: m,
                         } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
                         if (null == t) return (h(new i.Ay("Order not created yet")), { type: "failed" });
                         w(null);
                         try {
                             let i = await (0, l.Ub)({
                                 orderId: t.id,
-                                loadId: e,
-                                purchaseToken: n,
-                                gatewayCheckoutContext: r,
+                                expectedRevision: e,
+                                loadId: n,
+                                purchaseToken: r,
+                                gatewayCheckoutContext: a,
                             });
                             if (i.status === s.Re.SIGNED) return { type: "signed", order: i };
                             if (i.status === s.Re.SIGNING_IN_PROGRESS) {
                                 let e = i.billing_facet,
                                     n = null != e ? e.order_signing_deferral_context : null;
-                                if ((p?.(i), null != n))
+                                if ((m?.(i), null != n))
                                     try {
                                         await (0, o.yu)(n);
                                     } catch (e) {
                                         return (
-                                            g(e, { ...a, orderId: t.id }, c.intl.string(c.t.khEaRI)), { type: "failed" }
+                                            g(e, { ...p, orderId: t.id }, c.intl.string(c.t.khEaRI)), { type: "failed" }
                                         );
                                     }
                                 return { type: "pending", order: i };
@@ -79,8 +81,8 @@ n.d(
                             if (null != i.error) throw new d(i.error.code);
                             throw new f(i.status);
                         } catch (e) {
-                            if (e instanceof l.FY) return (_?.(e.order), h(e), { type: "failed" });
-                            return (g(e, { ...a, orderId: t.id }), { type: "failed" });
+                            if (e instanceof l.FY) return (await _?.(e.order), h(e), { type: "failed" });
+                            return (g(e, { ...p, orderId: t.id }), { type: "failed" });
                         }
                     },
                     [t, _, g, h],

@@ -464,6 +464,14 @@ function ef(e) {
                         a.id === n &&
                         e((e) => (r > e.lastOrderUpdateRevision ? { lastOrderUpdateRevision: r } : e));
                 },
+                storeNewerOrderRevision: (e) => {
+                    let { order: t, setOrder: n } = i();
+                    null != t && t.id === e.id && e.revision > t.revision && n(e);
+                },
+                fetchAndStoreNewerOrder: async (e) => {
+                    let t = await (0, B.r$)(e);
+                    null != t && i().storeNewerOrderRevision(t);
+                },
                 getIsOrderLocked: () => {
                     let { order: e, isOrderSyncing: t, isOrderSigning: n } = i();
                     return null != e && (t || n);

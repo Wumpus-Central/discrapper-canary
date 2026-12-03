@@ -1,4 +1,4 @@
-n.d(t, { U: () => X });
+n.d(t, { U: () => J });
 var l = n(477900),
     i = n(582128),
     r = n(284009),
@@ -95,11 +95,7 @@ function z(e, t) {
     return null == n || n.id !== t.id || n.revision <= t.revision || n.status === V.Re.SIGNING_IN_PROGRESS ? null : n;
 }
 let $ = [1e3, 2e3, 4e3, 8e3, 1e4];
-function Q(e, t) {
-    let { order: n, setOrder: l } = e.getState();
-    null != n && n.id === t.id && t.revision > n.revision && l(t);
-}
-function J(e) {
+function Q(e) {
     let {
         renderFooter: t,
         tenantProvidedReviewButtonProps: n,
@@ -156,7 +152,7 @@ function J(e) {
         }),
     );
 }
-function X(e) {
+function J(e) {
     let {
             onBack: t,
             baseAnalyticsData: n,
@@ -172,30 +168,32 @@ function X(e) {
             tenantProvidedReviewButtonProps: K,
         } = e,
         {
-            activeSubscription: X,
-            selectedSkuId: ee,
-            invoicePreview: et,
-            renewalInvoicePreview: en,
-            giftSubscriptionPlanId: el,
-            setHasAcceptedTerms: ei,
-            setPurchaseState: er,
-            contextMetadata: ea,
-            paymentSourceId: es,
-            setPurchaseError: eo,
-            priceOptions: eu,
-            purchaseType: ec,
-            quantity: ed,
-            setEntitlementsGranted: em,
-            setAppliedUserDiscounts: ep,
-            setUpdatedSubscription: eh,
-            isExpressCheckoutEnabledForFooter: eC,
-            setExpressCheckoutStatus: ef,
-            order: eE,
-            isOrderAwaitingSettlement: eS,
-            setIsOrderSigning: eg,
-            applyWalletBalance: eI,
-            handleBillingErrorForPurchaseTokenAuth: ey,
-            openInvoiceId: eA,
+            activeSubscription: J,
+            selectedSkuId: X,
+            invoicePreview: ee,
+            renewalInvoicePreview: et,
+            giftSubscriptionPlanId: en,
+            setHasAcceptedTerms: el,
+            setPurchaseState: ei,
+            contextMetadata: er,
+            paymentSourceId: ea,
+            setPurchaseError: es,
+            priceOptions: eo,
+            purchaseType: eu,
+            quantity: ec,
+            setEntitlementsGranted: ed,
+            setAppliedUserDiscounts: em,
+            setUpdatedSubscription: ep,
+            isExpressCheckoutEnabledForFooter: eh,
+            setExpressCheckoutStatus: eC,
+            order: ef,
+            expectedRevision: eE,
+            fetchAndStoreNewerOrder: eS,
+            isOrderAwaitingSettlement: eg,
+            setIsOrderSigning: eI,
+            applyWalletBalance: ey,
+            handleBillingErrorForPurchaseTokenAuth: eA,
+            openInvoiceId: eP,
         } = (0, G.t4)((e) => ({
             openInvoiceId: e.getSharedCheckoutParams().openInvoiceId,
             selectedSkuId: e.selectedSkuId,
@@ -217,134 +215,141 @@ function X(e) {
             isExpressCheckoutEnabledForFooter: e.getExpressCheckoutVisibilityState().isExpressCheckoutEnabledForFooter,
             setExpressCheckoutStatus: e.setExpressCheckoutStatus,
             order: e.order,
+            expectedRevision: e.order?.revision,
+            fetchAndStoreNewerOrder: e.fetchAndStoreNewerOrder,
             isOrderAwaitingSettlement: e.getIsOrderAwaitingSettlement(),
             setIsOrderSigning: e.setIsOrderSigning,
             applyWalletBalance: e.applyWalletBalance,
             handleBillingErrorForPurchaseTokenAuth: e.handleBillingErrorForPurchaseTokenAuth,
         })),
-        eP = (0, G.t4)((e) => e.getTenantParams(O.C.PREMIUM_CHECKOUT)),
-        ev = null != eP ? eP.referralCode : void 0,
-        ex = ea.startTime,
-        e_ = (0, G.Q9)(),
-        { paymentSources: eT } = (0, D.j)(),
-        eb = (0, F.A)(),
-        eN = (0, B.gU)(),
+        ev = (0, G.t4)((e) => e.getTenantParams(O.C.PREMIUM_CHECKOUT)),
+        ex = null != ev ? ev.referralCode : void 0,
+        e_ = er.startTime,
+        eT = (0, G.Q9)(),
+        { paymentSources: eb } = (0, D.j)(),
+        eN = (0, F.A)(),
+        ej = (0, B.gU)(),
         {
-            isGift: ej,
-            selectedGiftStyle: eR,
-            customGiftMessage: eO,
-            emojiConfetti: eM,
-            soundEffect: eL,
-            giftRecipient: ek,
-            selectedGiftingPromotionRewards: ew,
+            isGift: eR,
+            selectedGiftStyle: eO,
+            customGiftMessage: eM,
+            emojiConfetti: eL,
+            soundEffect: ek,
+            giftRecipient: ew,
+            selectedGiftingPromotionRewards: eD,
         } = (0, C.Pv)(),
-        eD = (0, v.Mq)(eb),
-        eU = (0, N.lo)(ek),
-        eG = {};
-    ((eG.gift_style = eR),
-        (eG.reward_sku_ids = eD ? ew : []),
-        eU === N.tB.CUSTOM_MESSAGE_EMOJI_SOUNDBOARD &&
-            (a()(null != ek, "Gift recipient must be set at purchase review step for these gift options."),
-            (eG.recipient_id = ek.id),
-            (eG.custom_message = eO),
-            (eG.emoji_id = eM?.id),
-            (eG.emoji_name = eM?.id == null ? eM?.surrogates : void 0),
-            (eG.sound_id = eL?.soundId)));
-    let eF = eb?.id,
-        { analyticsLocations: eB } = (0, u.Ay)(),
-        eH = (0, P.W)(eT, es),
-        { giftCardBalance: eW, giftCardCurrency: eV } = (0, d.h)(),
-        { balance: eY } = (0, _.W0)(),
-        [eK, eZ] = i.useState(!1),
-        [eq, ez] = i.useState(!1),
-        e$ = i.useRef(!0),
-        eQ = i.useRef(!1),
-        [eJ] = i.useState(Z);
+        eU = (0, v.Mq)(eN),
+        eG = (0, N.lo)(ew),
+        eF = {};
+    ((eF.gift_style = eO),
+        (eF.reward_sku_ids = eU ? eD : []),
+        eG === N.tB.CUSTOM_MESSAGE_EMOJI_SOUNDBOARD &&
+            (a()(null != ew, "Gift recipient must be set at purchase review step for these gift options."),
+            (eF.recipient_id = ew.id),
+            (eF.custom_message = eM),
+            (eF.emoji_id = eL?.id),
+            (eF.emoji_name = eL?.id == null ? eL?.surrogates : void 0),
+            (eF.sound_id = ek?.soundId)));
+    let eB = eN?.id,
+        { analyticsLocations: eH } = (0, u.Ay)(),
+        eW = (0, P.W)(eb, ea),
+        { giftCardBalance: eV, giftCardCurrency: eY } = (0, d.h)(),
+        { balance: eK } = (0, _.W0)(),
+        [eZ, eq] = i.useState(!1),
+        [ez, e$] = i.useState(!1),
+        eQ = i.useRef(!0),
+        eJ = i.useRef(!1),
+        [eX] = i.useState(Z);
     i.useEffect(
         () => () => {
-            ((e$.current = !1), eJ.stop());
+            ((eQ.current = !1), eX.stop());
         },
-        [eJ],
+        [eX],
     );
-    let { hasEntitlements: eX } = (0, x.X)(eF, ej),
-        e0 = null;
-    ec === g.VVm.ONE_TIME &&
-        (a()(null != ee, "SKU must be selected for one-time purchases"),
-        (e0 = eN[ee] ?? null),
-        a()(null != e0, "SKU must exist and be fetched."));
-    let e2 = i.useCallback(() => {
-            (er(A.h.PURCHASING),
-                ei(!0),
-                eZ(!0),
+    let { hasEntitlements: e0 } = (0, x.X)(eB, eR),
+        e2 = null;
+    eu === g.VVm.ONE_TIME &&
+        (a()(null != X, "SKU must be selected for one-time purchases"),
+        (e2 = ej[X] ?? null),
+        a()(null != e2, "SKU must exist and be fetched."));
+    let e1 = i.useCallback(() => {
+            (ei(A.h.PURCHASING),
+                el(!0),
+                eq(!0),
                 (0, s.ET)(),
-                eo(null),
+                es(null),
                 T.default.track(g.HAw.PAYMENT_FLOW_COMPLETED, {
                     ...n,
-                    subtotal: et?.subtotal,
-                    tax: et?.tax,
-                    expected_amount: et?.total,
-                    expected_currency: et?.currency,
-                    duration_ms: Date.now() - ex,
-                    gift_card_balance: eW,
-                    gift_card_currency: eV,
-                    is_split_with_gift_card: et?.isSplitWithGiftCard,
-                    virtual_currency_balance: eY,
+                    subtotal: ee?.subtotal,
+                    tax: ee?.tax,
+                    expected_amount: ee?.total,
+                    expected_currency: ee?.currency,
+                    duration_ms: Date.now() - e_,
+                    gift_card_balance: eV,
+                    gift_card_currency: eY,
+                    is_split_with_gift_card: ee?.isSplitWithGiftCard,
+                    virtual_currency_balance: eK,
                 }));
-        }, [er, ei, eo, n, ex, et, eW, eV, eY]),
-        e1 = i.useCallback(
+        }, [ei, el, es, n, e_, ee, eV, eY, eK]),
+        e3 = i.useCallback(
             (e) => {
-                (er(A.h.FAIL),
-                    eo(e),
+                (ei(A.h.FAIL),
+                    es(e),
                     T.default.track(g.HAw.PAYMENT_FLOW_FAILED, {
                         ...n,
                         payment_error_code: e?.code,
-                        payment_source_id: eH?.id,
-                        payment_source_type: eH?.type,
-                        duration_ms: Date.now() - ex,
-                        gift_card_balance: eW,
-                        gift_card_currency: eV,
-                        is_split_with_gift_card: et?.isSplitWithGiftCard,
-                        virtual_currency_balance: eY,
+                        payment_source_id: eW?.id,
+                        payment_source_type: eW?.type,
+                        duration_ms: Date.now() - e_,
+                        gift_card_balance: eV,
+                        gift_card_currency: eY,
+                        is_split_with_gift_card: ee?.isSplitWithGiftCard,
+                        virtual_currency_balance: eK,
                     }));
             },
-            [er, eo, n, ex, eH, eW, eV, et, eY],
+            [ei, es, n, e_, eW, eV, eY, ee, eK],
         ),
-        e3 = i.useCallback(() => eo(null), [eo]),
-        e4 = i.useCallback((e) => Q(e_, e), [e_]),
-        { signOrder: e7, reportError: e6 } = (0, h.f)({
-            order: eE,
+        e4 = i.useCallback(() => es(null), [es]),
+        e7 = i.useCallback(
+            async (e) => {
+                null != ef && e.revision > ef.revision && (await eS(e.id));
+            },
+            [ef, eS],
+        ),
+        { signOrder: e6, reportError: e5 } = (0, h.f)({
+            order: ef,
             errorSource: "checkout_sign_order",
-            onSignFailure: e4,
+            onSignFailure: e7,
             onError: (e) => {
-                (e1(e), ey(e));
+                (e3(e), eA(e));
             },
         }),
-        e5 = i.useCallback(
+        e8 = i.useCallback(
             (e) =>
                 e.customerActionCancelled
-                    ? ((0, c.fE)(), er(A.h.WAITING), { shouldReturnEarly: !0 })
+                    ? ((0, c.fE)(), ei(A.h.WAITING), { shouldReturnEarly: !0 })
                     : e.redirectConfirmation || e.pendingCustomerAction
-                      ? (ez(null != e.redirectURL), { shouldReturnEarly: !0 })
-                      : (er(A.h.COMPLETED), { shouldReturnEarly: !1 }),
-            [er],
+                      ? (e$(null != e.redirectURL), { shouldReturnEarly: !0 })
+                      : (ei(A.h.COMPLETED), { shouldReturnEarly: !1 }),
+            [ei],
         ),
-        e8 = i.useCallback(() => {
-            eq || eZ(!1);
-        }, [eq]),
-        e9 = i.useCallback(
+        e9 = i.useCallback(() => {
+            ez || eq(!1);
+        }, [ez]),
+        te = i.useCallback(
             (e, t, n) => {
                 let l = e ?? null;
-                (eh(l),
-                    null != t && em(t),
-                    null != n && ep(n),
+                (ep(l),
+                    null != t && ed(t),
+                    null != n && em(n),
                     V(Y, { fulfillment: { subscription: l, entitlements: t } }));
             },
-            [V, Y, eh, em, ep],
+            [V, Y, ep, ed, em],
         );
-    function te(e, t) {
+    function tt(e, t) {
         return (async function (e, t, n, l) {
             let i;
-            Q(e, t);
+            e.getState().storeNewerOrderRevision(t);
             let r = (async function (e, t, n) {
                     let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : null;
                     for (let i = 0; ; i++) {
@@ -357,7 +362,7 @@ function X(e) {
                         )
                             return;
                         let a = await (0, m.r$)(t.id);
-                        null != a && n() && Q(e, a);
+                        null != a && n() && e.getState().storeNewerOrderRevision(a);
                     }
                 })(e, t, l, n),
                 a = await (null != (i = z(e.getState(), t))
@@ -381,32 +386,31 @@ function X(e) {
                       }));
             return null == a && l()
                 ? (async function (e, t) {
-                      let n = await (0, m.r$)(t.id);
-                      return (null != n && Q(e, n), z(e.getState(), t));
+                      return (await e.getState().fetchAndStoreNewerOrder(t.id), z(e.getState(), t));
                   })(e, t)
                 : a;
-        })(e_, e, (0, p.FU)(e), () => e$.current && t());
+        })(eT, e, (0, p.FU)(e), () => eQ.current && t());
     }
-    async function tt(e) {
+    async function tn(e) {
         try {
             let t = await (0, m.Vw)(e.id);
             if (
                 (t.length > 0 &&
-                    null != ee &&
-                    (0, o.mF)({ skuId: ee, entitlements: t, libraryApplications: [], loadId: ea.loadId }),
-                !e$.current)
+                    null != X &&
+                    (0, o.mF)({ skuId: X, entitlements: t, libraryApplications: [], loadId: er.loadId }),
+                !eQ.current)
             )
                 return;
             if (0 === t.length) throw new m.j2();
-            (er(A.h.COMPLETED), e9(null, t));
+            (ei(A.h.COMPLETED), te(null, t));
         } catch (t) {
-            e6(t, { orderId: e.id, loadId: ea.loadId });
+            e5(t, { orderId: e.id, loadId: er.loadId });
         }
     }
-    async function tn(e) {
-        if (null != eE) {
-            if (eQ.current || (0, p.z1)(e_.getState().order)) return;
-            eQ.current = !0;
+    async function tl(e) {
+        if (null != ef) {
+            if (eJ.current || (0, p.z1)(eT.getState().order)) return;
+            eJ.current = !0;
             try {
                 if (
                     (await (async function (e) {
@@ -421,45 +425,46 @@ function X(e) {
                                       null != i && (l(), n(i));
                                   });
                               }));
-                    })(e_),
-                    !e$.current)
+                    })(eT),
+                    !eQ.current)
                 )
                     return;
                 await (async function () {
-                    (e2(), eg(!0));
+                    (e1(), eI(!0));
                     try {
                         await (async function () {
                             let e = await (0, b.ob)(
                                 (function () {
-                                    let { order: e } = e_.getState(),
+                                    let { order: e } = eT.getState(),
                                         t = null != e ? e.billing_facet : null;
-                                    return (0, P.W)(eT, null != t ? t.payment_source_id : null);
+                                    return (0, P.W)(eb, null != t ? t.payment_source_id : null);
                                 })(),
                             ).catch(() => null);
-                            await eJ.signAndFulfill({
+                            await eX.signAndFulfill({
                                 signOrder: (t) =>
-                                    e7({
-                                        loadId: ea.loadId,
+                                    e6({
+                                        expectedRevision: eE,
+                                        loadId: er.loadId,
                                         purchaseToken: (0, j.r)(),
                                         gatewayCheckoutContext: e,
                                         onSigningDeferred: t,
                                     }),
-                                watch: te,
-                                fulfill: tt,
-                                onError: e1,
-                                clearError: e3,
+                                watch: tt,
+                                fulfill: tn,
+                                onError: e3,
+                                clearError: e4,
                             });
                         })();
                     } finally {
-                        (eg(!1), e8());
+                        (eI(!1), e9());
                     }
                 })();
             } finally {
-                eQ.current = !1;
+                eJ.current = !1;
             }
             return;
         }
-        let t = e ?? eH;
+        let t = e ?? eW;
         await (async function (e) {
             let {
                 onPurchaseAttempt: t,
@@ -589,68 +594,68 @@ function X(e) {
                 i();
             }
         })({
-            onPurchaseAttempt: e2,
-            onPurchaseError: e1,
-            onPurchaseComplete: e5,
-            onPurchaseFinalize: e8,
-            hasRedirectURL: eq,
-            isGift: ej,
+            onPurchaseAttempt: e1,
+            onPurchaseError: e3,
+            onPurchaseComplete: e8,
+            onPurchaseFinalize: e9,
+            hasRedirectURL: ez,
+            isGift: eR,
             analyticsLocation: L,
-            analyticsLocations: eB,
-            subscriptionPlan: eb,
+            analyticsLocations: eH,
+            subscriptionPlan: eN,
             planGroup: M,
             trialId: r,
-            priceOptions: eu,
+            priceOptions: eo,
             paymentSource: t,
-            openInvoiceId: eA,
-            premiumSubscription: X ?? null,
-            onNext: e9,
+            openInvoiceId: eP,
+            premiumSubscription: J ?? null,
+            onNext: te,
             metadata: k,
-            sku: e0,
-            purchaseType: ec,
-            referralCode: ev,
-            loadId: ea.loadId,
-            giftInfoOptions: eG,
-            invoicePreview: et,
-            renewalInvoicePreview: en,
-            giftSubscriptionPlanId: el,
-            quantity: ed,
-            applyWalletBalance: eI ?? et?.applyWalletBalance,
+            sku: e2,
+            purchaseType: eu,
+            referralCode: ex,
+            loadId: er.loadId,
+            giftInfoOptions: eF,
+            invoicePreview: ee,
+            renewalInvoicePreview: et,
+            giftSubscriptionPlanId: en,
+            quantity: ec,
+            applyWalletBalance: ey ?? ee?.applyWalletBalance,
         });
     }
-    let tl = null != eA || (ec === g.VVm.ONE_TIME && !ej),
-        ti = w && !tl;
+    let ti = null != eP || (eu === g.VVm.ONE_TIME && !eR),
+        tr = w && !ti;
     i.useLayoutEffect(() => {
-        eC && null != r && ef(q.i.UNAVAILABLE);
-    }, [eC, r, ef]);
-    let tr = !0 === U || (0, p.z1)(eE),
-        ta =
-            eC && null == r
+        eh && null != r && eC(q.i.UNAVAILABLE);
+    }, [eh, r, eC]);
+    let ta = !0 === U || (0, p.z1)(ef),
+        ts =
+            eh && null == r
                 ? (0, l.jsx)(R.E1, {
                       type: "purchase_if_possible",
-                      disablePurchase: tr,
-                      makePurchase: tn,
-                      isSubmitting: eK,
-                      setIsSubmitting: eZ,
+                      disablePurchase: ta,
+                      makePurchase: tl,
+                      isSubmitting: eZ,
+                      setIsSubmitting: eq,
                   })
                 : null;
-    return eS
+    return eg
         ? null
-        : (0, l.jsx)(J, {
+        : (0, l.jsx)(Q, {
               renderFooter: function (e) {
                   return (0, l.jsx)(H.lo, {
-                      onBackClick: ti ? t : void 0,
+                      onBackClick: tr ? t : void 0,
                       primaryButtonProps: e,
-                      stripeExpressCheckoutComponent: ta,
+                      stripeExpressCheckoutComponent: ts,
                   });
               },
               tenantProvidedReviewButtonProps: K,
-              disableSubmit: tr,
-              isSubmitting: eK,
+              disableSubmit: ta,
+              isSubmitting: eZ,
               onReviewButtonClick: function () {
-                  return tn();
+                  return tl();
               },
-              needsPaymentSource: null == eH && !eX,
+              needsPaymentSource: null == eW && !e0,
               onPaymentSourceAdd: W,
           });
 }

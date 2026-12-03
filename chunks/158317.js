@@ -69,7 +69,10 @@ class I extends Error {
 function p(e) {
     return null != e && "object" == typeof e && "id" in e && "status" in e;
 }
-async function m(e) {
+function m(e) {
+    return e instanceof i.oh && 409 === e.status && p(e.body) ? e.body : null;
+}
+async function g(e) {
     try {
         let t = await i.Bo.get({ url: d.Rsh.ORDER_ENTITLEMENTS(e), rejectWithError: !1 });
         return null != t.body ? t.body : [];
@@ -77,11 +80,12 @@ async function m(e) {
         return [];
     }
 }
-let g = [250, 500, 1e3, 1500, 2500, 4250];
+let T = [250, 500, 1e3, 1500, 2500, 4250];
 n.d(
     t,
     {},
     {
+        Bs: m,
         FY: A,
         LG: I,
         Ub: async function (e) {
@@ -98,22 +102,23 @@ n.d(
                     context: null != a && "" !== a ? { load_id: a } : void 0,
                     rejectWithError: !0,
                 });
-            } catch (e) {
-                if (e instanceof i.oh && 409 === e.status && p(e.body)) throw new f(e.body);
+            } catch (t) {
+                let e = m(t);
+                if (null != e) throw new f(e);
                 throw (
-                    (null != e && "object" == typeof e && "status" in e && 400 === e.status && "body" in e && p(e.body)
-                        ? new A(e.body)
-                        : null) ?? e
+                    (null != t && "object" == typeof t && "status" in t && 400 === t.status && "body" in t && p(t.body)
+                        ? new A(t.body)
+                        : null) ?? t
                 );
             }
             if (null == t.body) throw new I();
             return t.body;
         },
         Vw: async function (e) {
-            let t = await m(e);
-            for (let n of g) {
+            let t = await g(e);
+            for (let n of T) {
                 if (t.length > 0) break;
-                (await new Promise((e) => setTimeout(e, n)), (t = await m(e)));
+                (await new Promise((e) => setTimeout(e, n)), (t = await g(e)));
             }
             return t;
         },

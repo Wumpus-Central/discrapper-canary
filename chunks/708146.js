@@ -291,11 +291,19 @@ class L extends Error {
                     : {};
         }
     }
+    getUserFacingApiError() {
+        let { returnFallbackBillingError: e = !1 } =
+                arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+            t = this.getApiError();
+        return t?.status != null && t.status < 500 && (t.code > 0 || 429 === t.status)
+            ? t
+            : e
+              ? new r.Ay(d.intl.string(d.t["5mlOCW"]))
+              : null;
+    }
     getUserFacingMessage() {
-        let e = this.getApiError();
-        return e?.status != null && e.status < 500 && (e.code > 0 || 429 === e.status)
-            ? e.message
-            : d.intl.string(d.t["5mlOCW"]);
+        let e = this.getUserFacingApiError();
+        return null != e ? e.message : d.intl.string(d.t["5mlOCW"]);
     }
     getSentryOptions(e) {
         let { site: t, selectedElementType: n, tags: i, extra: r } = this.source;

@@ -145,8 +145,8 @@ function T() {
     );
 }
 var M = n(459357),
-    L = n(566980),
-    b = n(830382),
+    b = n(566980),
+    L = n(830382),
     k = n(543767),
     N = n(570221);
 function j(e) {
@@ -187,7 +187,7 @@ function O() {
             setPurchasePreviewError: e.setPurchasePreviewError,
             invoicePreviewRefetchKey: e.invoicePreviewRefetchKey,
         })),
-        m = c === L.h.PURCHASING || c === L.h.COMPLETED,
+        m = c === b.h.PURCHASING || c === b.h.COMPLETED,
         { applyWalletBalance: C, currency: _ } = H({ currency: o.loaded ? o.currency : void 0 }),
         { enabled: y } = (0, M.c)({ location: "HeadlessCheckoutStoreOTPInvoiceFetcher" }),
         E = (0, d.t4)((e) =>
@@ -234,7 +234,7 @@ function O() {
                             if (null != l && l.pricingKey === j(n) && l.paymentSourceId !== n.paymentSourceId)
                                 return t.total;
                         })(l.current, e, s),
-                        c = await (0, b.NY)({ ...s, previousTotal: u }),
+                        c = await (0, L.NY)({ ...s, previousTotal: u }),
                         o = null != c ? N.A.createFromOTPPreview(c) : null;
                     return (
                         (r = l.current),
@@ -351,16 +351,17 @@ function Y() {
           }));
 }
 var q = n(708146),
-    z = n(428865),
-    Q = n(624210);
-class V {
+    z = n(158317),
+    Q = n(428865),
+    V = n(624210);
+class X {
     checkoutStore;
     isPatchingRef;
     constructor(e, t) {
         ((this.checkoutStore = e), (this.isPatchingRef = t));
     }
     shouldPatchOrder(e) {
-        return !(0, z.L)(e);
+        return !(0, Q.L)(e);
     }
     persistedPaymentSourceId(e) {
         let t = e.billing_facet;
@@ -399,10 +400,15 @@ class V {
         if (null == t || !this.shouldPatchOrder(t) || null != l) return;
         let r = this.pendingOrderUpdates(t, n);
         if (null == r || this.isPatchingRef.current) return;
-        let { setOrder: i, setIsOrderSyncing: a, setOrderSyncError: s } = this.checkoutStore.getState();
+        let {
+            setOrder: i,
+            setIsOrderSyncing: a,
+            setOrderSyncError: s,
+            fetchAndStoreNewerOrder: u,
+        } = this.checkoutStore.getState();
         ((this.isPatchingRef.current = !0), a(!0));
         try {
-            let e = await (0, Q.iY)({ orderId: t.id, updates: r, expectedRevision: t.revision });
+            let e = await (0, V.iY)({ orderId: t.id, updates: r, expectedRevision: t.revision });
             if (null != e) {
                 i(e);
                 let { currency: n, ...l } = r;
@@ -412,13 +418,14 @@ class V {
                 }
             }
         } catch (e) {
+            if (null != (0, z.Bs)(e)) return void (await u(t.id));
             s(q.r.report({ site: "order_sync", extra: { orderId: t.id } }, e));
         } finally {
             ((this.isPatchingRef.current = !1), a(!1));
         }
     }
 }
-function X() {
+function $() {
     let {
         paymentSourceId: e,
         paymentGateway: t,
@@ -438,7 +445,7 @@ function X() {
         !(function (e) {
             let t = (0, d.Q9)(),
                 n = (0, r.useRef)(!1),
-                l = (0, r.useMemo)(() => new V(t, n), [t]),
+                l = (0, r.useMemo)(() => new X(t, n), [t]),
                 { order: i, orderSyncError: a } = (0, d.t4)((e) => ({
                     order: e.order,
                     orderSyncError: e.orderSyncError,
@@ -462,24 +469,24 @@ function X() {
         null
     );
 }
-var $ = n(991690),
-    J = n(10716),
-    ee = n(578983),
-    et = n(627363),
-    en = n(253932);
-function el() {
+var J = n(991690),
+    ee = n(10716),
+    et = n(578983),
+    en = n(627363),
+    el = n(253932);
+function er() {
     let e = (0, d.t4)((e) => e.applicationId),
-        { data: t } = (0, et.YY)(e),
-        n = en.Q_.useSetting(),
-        l = (0, C.bG)([J.A], () => J.A.getFetchState());
+        { data: t } = (0, en.YY)(e),
+        n = el.Q_.useSetting(),
+        l = (0, C.bG)([ee.A], () => ee.A.getFetchState());
     return (
         r.useEffect(() => {
-            null != t && t.supportsEmbeddedSurface($.U.MAIN) && n && null == l && (0, ee.S)();
+            null != t && t.supportsEmbeddedSurface(J.U.MAIN) && n && null == l && (0, et.S)();
         }, [t, n, l]),
         null
     );
 }
-function er() {
+function ei() {
     let {
             orderRecord: e,
             orderSyncError: t,
@@ -488,6 +495,7 @@ function er() {
             setCheckoutCurrency: i,
             setApplyWalletBalance: a,
             setPricingOption: s,
+            setPurchaseError: u,
         } = (0, d.t4)((e) => ({
             orderRecord: e.orderRecord,
             orderSyncError: e.orderSyncError,
@@ -496,18 +504,20 @@ function er() {
             setCheckoutCurrency: e.setCheckoutCurrency,
             setApplyWalletBalance: e.setApplyWalletBalance,
             setPricingOption: e.setPricingOption,
+            setPurchaseError: e.setPurchaseError,
         })),
-        u = null != e ? e.billingFacetRecord : null,
-        c = null != u ? u.paymentSourceId : null,
-        o = null != u ? u.fiatCurrency : null;
+        c = null != e ? e.billingFacetRecord : null,
+        o = null != c ? c.paymentSourceId : null,
+        p = null != c ? c.fiatCurrency : null;
     return (
         r.useEffect(() => {
-            null != e && null != t && (l(c), i(o), a(null), s(null), n(null));
-        }, [e, t, c, o, l, i, a, s, n]),
+            null != e &&
+                null != t &&
+                (l(o), i(p), a(null), s(null), u(t.getUserFacingApiError({ returnFallbackBillingError: !0 })), n(null));
+        }, [e, t, o, p, l, i, a, s, u, n]),
         null
     );
 }
-var ei = n(158317);
 function ea() {
     let e = (0, d.Q9)(),
         {
@@ -526,7 +536,7 @@ function ea() {
             if (null == i || l <= a) return;
             let t = !1;
             return (
-                (0, ei.r$)(i).then((l) => {
+                (0, z.r$)(i).then((l) => {
                     if (t || null == l) return;
                     let r = e.getState().order;
                     (null != r && r.id === l.id && l.revision <= r.revision) || n(l);
@@ -740,7 +750,7 @@ function ex(e) {
             eligiblePaymentGateways: v,
             hasFetchedPaymentSources: R,
             paymentSources: M,
-            hasPaymentSources: L,
+            hasPaymentSources: b,
         } = (function (e) {
             let { skuId: t, isGift: n, activeSubscription: l, initialPaymentSourceId: i } = e,
                 a = (0, C.bG)([E.A], () => E.A.get(t), [t]),
@@ -780,13 +790,13 @@ function ex(e) {
             activeSubscription: i.activeSubscription,
             initialPaymentSourceId: i.sharedCheckoutParams.initialPaymentSourceId,
         }),
-        [b] = r.useState(() => {
+        [L] = r.useState(() => {
             let e = {
                 startedPaymentFlowWithPaymentSources: null,
                 startingPremiumSubscriptionPlanId: null != i.activeSubscription ? i.activeSubscription?.planId : null,
             };
             return (
-                R && (e.startedPaymentFlowWithPaymentSources = L),
+                R && (e.startedPaymentFlowWithPaymentSources = b),
                 (0, d.y$)({
                     checkoutInitParameters: i,
                     startingValues: e,
@@ -803,24 +813,24 @@ function ex(e) {
             );
         });
     r.useEffect(() => {
-        b.getState().setCheckoutInitParameters(i);
-    }, [b, i]);
+        L.getState().setCheckoutInitParameters(i);
+    }, [L, i]);
     let k = ((t = i.purchaseType), null != (n = i.unifiedCheckoutFlow) && t === ef.VVm.SUBSCRIPTION && eP.includes(n)),
         N = i.unifiedCheckoutFlow === m.C.GUILD_ROLE_CHECKOUT,
         j = i.purchaseType === ef.VVm.ONE_TIME && i.unifiedCheckoutFlow !== m.C.ORB_CHECKOUT,
         w = !_ && j;
     return (0, l.jsxs)(d.Ni, {
-        value: b,
+        value: L,
         children: [
-            (0, l.jsx)(P, { hasFetchedPaymentSources: R, hasPaymentSources: L }),
+            (0, l.jsx)(P, { hasFetchedPaymentSources: R, hasPaymentSources: b }),
             (0, l.jsx)(eA, {}),
             (0, l.jsx)(ed, {}),
             i.unifiedCheckoutFlow !== m.C.ORB_CHECKOUT && (0, l.jsx)(eE, {}),
             (0, l.jsx)(eg, {}),
-            (0, l.jsx)(el, {}),
-            (0, l.jsx)(em, {}),
-            (0, l.jsx)(X, {}),
             (0, l.jsx)(er, {}),
+            (0, l.jsx)(em, {}),
+            (0, l.jsx)($, {}),
+            (0, l.jsx)(ei, {}),
             (0, l.jsx)(es, {}),
             (0, l.jsx)(ea, {}),
             (0, l.jsx)(I, {
