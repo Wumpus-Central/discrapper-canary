@@ -708,21 +708,22 @@ function ev(e) {
                 var t;
                 if (!m) return void C(e);
                 let n =
-                    (t = e.key) === R.dh.ARROW_DOWN || t === R.dh.ARROW_RIGHT
-                        ? 1
-                        : t === R.dh.ARROW_UP || t === R.dh.ARROW_LEFT
-                          ? -1
-                          : 0;
-                if (0 === n) return;
-                let l = e.currentTarget,
-                    i = e.target.closest('[role="radio"]'),
-                    r = Array.from(l.querySelectorAll('[role="radio"]')),
-                    a = null != i ? r.indexOf(i) : -1;
-                a < 0 ||
+                        (t = e.key) === R.dh.ARROW_DOWN || t === R.dh.ARROW_RIGHT
+                            ? 1
+                            : t === R.dh.ARROW_UP || t === R.dh.ARROW_LEFT
+                              ? -1
+                              : 0,
+                    l = e.key === R.dh.SPACE || e.key === R.dh.ENTER;
+                if (0 === n && (!l || e.repeat)) return;
+                let i = e.currentTarget,
+                    r = e.target.closest('[role="radio"]'),
+                    a = Array.from(i.querySelectorAll('[role="radio"]')),
+                    s = null != r ? a.indexOf(r) : -1;
+                s < 0 ||
                     (e.preventDefault(),
                     e.stopPropagation(),
-                    r[(a + n + r.length) % r.length].click(),
-                    requestAnimationFrame(() => l.querySelector('[role="radio"][aria-checked="true"]')?.focus()));
+                    a[(s + n + a.length) % a.length].click(),
+                    requestAnimationFrame(() => i.querySelector('[role="radio"][aria-checked="true"]')?.focus()));
             },
             [m, C],
         ),
