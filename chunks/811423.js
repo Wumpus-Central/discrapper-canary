@@ -1,5 +1,5 @@
 s.r(t);
-let l = JSON.parse(
-    '{"q1D42l":["Locked"],"Qaxl2i":["Skin tone"],"LzorWu":["Alphabetical"],"rt73eS":["Frequently used"],"L7XfA6":["Newest"],"+ARzoH":["Recently used"],"PwbnCt":["No slots left"],"BYt55g":["Sounds"],"eMPWlT":["Scroll to sticker packs"]}',
+let i = JSON.parse(
+    '{"q1D42l":["Locked"],"Qaxl2i":["Skin tone"],"LzorWu":["Alphabetical"],"rt73eS":["Frequently used"],"L7XfA6":["Newest"],"+ARzoH":["Recently used"],"PwbnCt":["No slots left"],"T/w5HF":["Emoji results"],"flJBig":["Emoji available with Nitro"],"prSmEH":["No results"],"5x+7Jv":["Find the perfect expression"],"ewW6pM":["Stickers available with Nitro"],"u3qPjv":["Sticker results"],"BYt55g":["Sounds"],"eMPWlT":["Scroll to sticker packs"]}',
 );
-s.d(t, {}, { default: l });
+s.d(t, {}, { default: i });
