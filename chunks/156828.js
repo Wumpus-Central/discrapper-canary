@@ -1,11 +1,11 @@
 var i = n(477900),
     r = n(582128),
     a = n(841117);
-let s = function () {
+function s() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "transparent";
     return () =>
         (0, i.jsx)("div", { style: { position: "absolute", width: "100%", height: "100%", backgroundColor: e } });
-};
+}
 n.d(
     t,
     { Cu: () => a.Cu, sq: () => a.sq },
@@ -20,12 +20,14 @@ n.d(
         qT: function (e) {
             let { createPromise: t, webpackId: n, renderLoader: l, name: o, memo: d = !1 } = e,
                 c = null,
-                u = null,
-                _ = () => (
+                u = null;
+            function _() {
+                return (
                     null == c && (c = (0, a.sq)({ createPromise: t, webpackId: n }).then((e) => ((u = e.default), e))),
                     c
-                ),
-                E = r.lazy(_),
+                );
+            }
+            let E = r.lazy(_),
                 A = (e) => {
                     let [t] = r.useState(() => u);
                     return null != t
