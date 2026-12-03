@@ -914,13 +914,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eY.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "686353",
-        r = "73b048b540ccbf7915927a21fc587e2714c351e1".substring(0, 7),
+        n = "686358",
+        r = "a04b9a47cc3dd69ca27a2c7ee4487287f9d53717".substring(0, 7),
         i = eU.A?.app.getVersion(),
         s = eU.A?.app.getBuildNumber(),
         o = eU.A?.app.getAppArch(),
         c = eq.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eZ.A)("1796340847273", !1) : null,
+        u = null != c ? (0, eZ.A)("1796341046238", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eX()?.os?.toString();

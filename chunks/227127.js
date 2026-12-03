@@ -1,4 +1,4 @@
-n(321073);
+(n.d(t, { A: () => T }), n(321073));
 var i = n(620632),
     r = n(506774),
     a = n(73153),
@@ -8,19 +8,28 @@ var i = n(620632),
     d = n(927813),
     c = n(723702),
     u = n(253400);
-let _ = +d.A.Millis.HOUR,
-    E = 7 * d.A.Millis.DAY,
-    A = +d.A.Millis.DAY,
-    f = r.w.get("lastNonRequiredUpdateShown", Date.now()),
-    h = ["win", "osx"],
-    I = new o.A("AutoUpdateManager");
-class p extends s.A {
+let _ = (0, n(945810).mj)({
+        name: "2026-11-phoenix-install",
+        kind: "user",
+        defaultConfig: { enabled: !1 },
+        variations: { 1: { enabled: !0 } },
+    }),
+    E = +d.A.Millis.HOUR,
+    A = 5 * d.A.Millis.MINUTE,
+    f = 7 * d.A.Millis.DAY,
+    h = +d.A.Millis.DAY,
+    I = r.w.get("lastNonRequiredUpdateShown", Date.now()),
+    p = ["win", "osx"],
+    m = new o.A("AutoUpdateManager");
+class g extends s.A {
     _checkInterval = null;
     _callbacks = [];
     updateAvailable = !1;
     nativeUpdateAvailable = !1;
     nativeUpdatesDownloaded = 0;
     nativeUpdateCountThreshold = 3;
+    canInstallPhoenix = null;
+    phoenixInstallExposureTracked = !1;
     actions = {
         POST_CONNECTION_OPEN: () => this.handlePostConnectionOpen(),
         AUTO_UPDATER_QUIT_AND_INSTALL: () => this.quitAndInstall(),
@@ -42,19 +51,55 @@ class p extends s.A {
             (this.nativeUpdateAvailable
                 ? (r.w.set("discord_update_restart_timestamp", Date.now().toString()),
                   u.Ay.flushStorageData()
-                      .catch((e) => I.warn("Failed to flush storage before update restart", e))
+                      .catch((e) => m.warn("Failed to flush storage before update restart", e))
                       .finally(() => {
                           u.Ay.send("QUIT_AND_INSTALL");
                       }))
                 : location.reload(!0));
     }
     isNewUpdater() {
-        return h.includes((0, c.cZ)() ?? "");
+        return p.includes((0, c.cZ)() ?? "");
     }
     handlePostConnectionOpen() {
-        (this.checkForUpdates(),
+        (this.runScheduledCheck(),
             clearInterval(this._checkInterval),
-            (this._checkInterval = setInterval(this.checkForUpdates, _)));
+            (this._checkInterval = setInterval(this.runScheduledCheck, E)));
+    }
+    runScheduledCheck = () => {
+        let e = this.checkForUpdates();
+        c.isPlatformEmbedded && u.Ay.hasUpdater && this.syncPhoenixIfActive(e);
+    };
+    async syncPhoenixIfActive(e) {
+        (await this.isPhoenixInstallActive()) && (await this.syncPhoenixAfter(e));
+    }
+    async isPhoenixInstallActive() {
+        if (!(await this.hostCanInstallPhoenix())) return !1;
+        let e = (function (e) {
+            let { location: t } = e,
+                { autoTrackExposure: n = !0 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+            return _.getConfig({ location: t }, { autoTrackExposure: n }).enabled;
+        })({ location: "AutoUpdateManager" }, { autoTrackExposure: !this.phoenixInstallExposureTracked });
+        return ((this.phoenixInstallExposureTracked = !0), e);
+    }
+    async hostCanInstallPhoenix() {
+        if (null == this.canInstallPhoenix) {
+            try {
+                this.canInstallPhoenix = await u.Ay.canInstallPhoenix();
+            } catch (e) {
+                return (m.warn("Phoenix install check failed", e), !1);
+            }
+            m.log("Phoenix can be installed:", this.canInstallPhoenix);
+        }
+        return this.canInstallPhoenix;
+    }
+    async syncPhoenixAfter(e) {
+        await Promise.race([e, new Promise((e) => setTimeout(e, A))]);
+        try {
+            let e = await u.Ay.updatePhoenix();
+            m.log("Phoenix update:", e ?? "unsupported");
+        } catch (e) {
+            m.warn("Phoenix update request failed", e);
+        }
     }
     checkForUpdates = (() => {
         var e = this;
@@ -88,11 +133,11 @@ class p extends s.A {
                 rejectWithError: !0,
             }).then(
                 (e) => {
-                    if (null == e.body || "73b048b540ccbf7915927a21fc587e2714c351e1" === e.body.hash)
+                    if (null == e.body || "a04b9a47cc3dd69ca27a2c7ee4487287f9d53717" === e.body.hash)
                         return this._handleUpdateNotAvailable();
                     if (e.body.required || (0, l.kK)()) return this._handleUpdateDownloaded(!1);
-                    let t = "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL ? E : A;
-                    if (Date.now() - f > t)
+                    let t = "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL ? f : h;
+                    if (Date.now() - I > t)
                         return (r.w.set("lastNonRequiredUpdateShown", Date.now()), this._handleUpdateDownloaded(!1));
                 },
                 () => this._handleUpdateError(),
@@ -117,5 +162,4 @@ class p extends s.A {
             this._emitCallbacks());
     };
 }
-let m = new p();
-n.d(t, {}, { A: m });
+let T = new g();

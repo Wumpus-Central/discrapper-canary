@@ -42,6 +42,8 @@ var i,
         (i.APP_GET_PREFERRED_SYSTEM_LANGUAGES = "DISCORD_APP_GET_PREFERRED_SYSTEM_LANGUAGES"),
         (i.APP_GET_SYSTEM_UI_DIRECTION_SYNC = "DISCORD_APP_GET_SYSTEM_UI_DIRECTION_SYNC"),
         (i.APP_GET_OPEN_ON_START = "DISCORD_APP_GET_OPEN_ON_START"),
+        (i.APP_UPDATE_PHOENIX = "DISCORD_APP_UPDATE_PHOENIX"),
+        (i.APP_CAN_INSTALL_PHOENIX = "DISCORD_APP_CAN_INSTALL_PHOENIX"),
         (i.CLIPBOARD_COPY = "DISCORD_CLIPBOARD_COPY"),
         (i.CLIPBOARD_CUT = "DISCORD_CLIPBOARD_CUT"),
         (i.CLIPBOARD_PASTE = "DISCORD_CLIPBOARD_PASTE"),
@@ -810,6 +812,11 @@ let Y = {
         },
         setChromiumSwitches(e) {
             T.gpuSettings.setChromiumSwitches(e);
+        },
+        updatePhoenix: () => T?.app.updatePhoenix?.() ?? Promise.resolve(void 0),
+        async canInstallPhoenix() {
+            let e = T?.app;
+            return e?.updatePhoenix != null && null != e.canInstallPhoenix && (await e.canInstallPhoenix()) === !0;
         },
         getOpenOnStart: async () => (await T.app.getOpenOnStart?.()) ?? (await T.settings.get("OPEN_ON_STARTUP", !0)),
         getGPUDriverVersions() {
