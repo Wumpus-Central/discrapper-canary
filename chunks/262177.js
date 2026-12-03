@@ -605,8 +605,8 @@ var e2 = n(607399),
     e4 = n(194261),
     e8 = n(646514),
     e6 = n(765178),
-    e9 = n(331322),
-    e7 = n(537652),
+    e7 = n(331322),
+    e9 = n(537652),
     te = n(962125),
     tt = n(856459),
     tn = n(240864),
@@ -617,7 +617,7 @@ var e2 = n(607399),
     ta = n(202639),
     to = n(414872),
     tc = n(521440),
-    tu = n(448645),
+    tu = n(463057),
     td = n(240248),
     tm = n(546117),
     tE = n(415078);
@@ -1495,13 +1495,13 @@ let tB = tt.D + (0, td.xI)(e8.A.space.PX_10),
                           ref: o,
                       })
                     : U
-                      ? (0, i.jsxs)(e9.B, {
+                      ? (0, i.jsxs)(e7.B, {
                             className: tK.wL,
                             direction: "vertical",
                             gap: 0,
-                            children: [W(), (0, i.jsx)(e7.A, { message: eS, className: tK.XE })],
+                            children: [W(), (0, i.jsx)(e9.A, { message: eS, className: tK.XE })],
                         })
-                      : (0, i.jsx)(e7.A, { message: eS, className: tK.BZ }),
+                      : (0, i.jsx)(e9.A, { message: eS, className: tK.BZ }),
                 et || e2.Fr
                     ? null
                     : (0, i.jsx)(ta.d, {
@@ -1633,7 +1633,7 @@ let t2 = o()(j.bo, 200),
             e2 = (0, q.ki)(e0),
             e3 = e$ && e2,
             { location: e5 } = (0, I.p)(),
-            { page: e4, section: e8, object: e6, openPopoutType: e9, popoutLocation: e7 } = eo,
+            { page: e4, section: e8, object: e6, openPopoutType: e7, popoutLocation: e9 } = eo,
             te = s.useMemo(() => ({ ...e5, section: e8 ?? eC.JJy.EMOJI_PICKER_POPOUT }), [e5, e8]),
             { analyticsLocations: tt } = (0, N.Ay)(A.A.EMOJI_PICKER),
             tn = (0, tZ.M)(o, eY, em),
@@ -1864,16 +1864,16 @@ let t2 = o()(j.bo, 200),
             s.useEffect(
                 () => (
                     $.default.track(eC.HAw.OPEN_POPOUT, {
-                        type: e9 ?? "Emoji Picker",
+                        type: e7 ?? "Emoji Picker",
                         guild_id: eY,
-                        location: e7,
+                        location: e9,
                         ...(0, p.dI)(eZ),
                     }),
                     () => {
                         (t2.cancel(), t3.cancel());
                     }
                 ),
-                [e9, eY, e7, eZ],
+                [e7, eY, e9, eZ],
             ),
             (0, g.Ay)(() => ((0, j.V$)({ intention: o, location: te }), (eN.current = e_), F.Om.resetStoreState)),
             s.useEffect(() => () => (0, B.sF)(B._2.FAVORITE_EMOJI_TOOLTIP), []),

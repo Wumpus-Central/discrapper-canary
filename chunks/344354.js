@@ -38,7 +38,7 @@ var x = n(613412),
     U = n(887695),
     V = n(435558),
     W = n(962125),
-    F = n(448645),
+    F = n(463057),
     G = n(240864),
     B = n(212633);
 let K = (0, V.throttle)(
@@ -689,8 +689,8 @@ function e5(e, t, n) {
         : (null == n && e.type === eh.Cx.GUILD && !t) || (e.type === eh.Cx.GUILD && e.guild.id !== n && !t);
 }
 var e3 = n(554146),
-    e8 = n(191023),
-    e6 = n(192308),
+    e6 = n(191023),
+    e8 = n(192308),
     e4 = n(28863),
     e7 = n(695366),
     e9 = n(834730),
@@ -717,7 +717,7 @@ function tc(e) {
             graphicPrimary:
                 null != t.emojiId || null != t.emojiName
                     ? (0, l.jsx)(tt.A, { emojiId: t.emojiId, emojiName: t.emojiName, className: tu.Zg })
-                    : (0, l.jsx)(e8.ImageIcon, { size: "md", color: "currentColor", className: tu.Zg }),
+                    : (0, l.jsx)(e6.ImageIcon, { size: "md", color: "currentColor", className: tu.Zg }),
             graphicSecondary: null != a ? (0, l.jsx)(L.A, { guild: a, shouldAnimate: !o && u }) : null,
             titlePrimary: (0, ed._9)(t),
             titleSecondary: a?.name,
@@ -725,7 +725,7 @@ function tc(e) {
         });
     function h() {
         (i(),
-            (0, e6.mM)(async () => {
+            (0, e8.mM)(async () => {
                 let { default: e } = await Promise.all([n.e(161411), n.e(498640), n.e(454085), n.e(912618)]).then(
                     n.bind(n, 29681),
                 );
@@ -770,7 +770,7 @@ var td = n(49714),
     tp = n(727419);
 function tg(e) {
     (tp.A.open(e, eT.BEX.SOUNDBOARD),
-        (0, e6.mM)(async () => {
+        (0, e8.mM)(async () => {
             let { default: t } = await Promise.all([
                 n.e(860350),
                 n.e(207998),
@@ -1297,14 +1297,14 @@ function tk(e) {
         e0 = !B && y && -1 !== eJ,
         e1 = !B && y && -1 !== eJ,
         e3 = er.b0.useSetting(),
-        e8 = i.useMemo(() => new Set(e3), [e3]),
-        e6 = null == o,
+        e6 = i.useMemo(() => new Set(e3), [e3]),
+        e8 = null == o,
         e4 = F.Ay.canUseCustomCallSounds(G),
         e7 = i.useCallback(
             (e) => {
-                (e8.has(e) ? e8.delete(e) : e8.add(e), er.b0.updateSetting(Array.from(e8)));
+                (e6.has(e) ? e6.delete(e) : e6.add(e), er.b0.updateSetting(Array.from(e6)));
             },
-            [e8],
+            [e6],
         ),
         e9 = i.useCallback(() => {
             (m(),
@@ -1370,7 +1370,7 @@ function tk(e) {
                                     descriptor: e,
                                     soundButtonProps: {
                                         channel: o,
-                                        interactive: e6 ? e4 : !H,
+                                        interactive: e8 ? e4 : !H,
                                         forceSecondaryActions: !0,
                                         analyticsLocations: ((s = e.category), [...R, tA[s]]),
                                     },
@@ -1394,7 +1394,7 @@ function tk(e) {
                     `row-${t["aria-rowindex"]}`,
                 );
             },
-            [eX, y, B, a, E, tt, o, e6, e4, H, R, A, e0, k, eK, eF],
+            [eX, y, B, a, E, tt, o, e8, e4, H, R, A, e0, k, eK, eF],
         ),
         tl = i.useCallback(
             (e, t) => {
@@ -1428,7 +1428,7 @@ function tk(e) {
                 let n = `${e.key}`,
                     i = y && e5(e.categoryInfo, B, a),
                     r = tl(t, a),
-                    s = e8.has(n),
+                    s = e6.has(n),
                     { categoryInfo: o } = e,
                     u = o.type === eh.Cx.GUILD && eB.has(o.guild.id) ? o.guild.id : null;
                 return (0, l.jsx)(
@@ -1455,7 +1455,7 @@ function tk(e) {
                     `header-${n}`,
                 );
             },
-            [e8, e7, a, tl, y, B, e0, eB, eK, eG],
+            [e6, e7, a, tl, y, B, e0, eB, eK, eG],
         ),
         th = i.useCallback(
             (e, t) => {
@@ -1594,7 +1594,7 @@ function tk(e) {
                     : void 0,
                 (0, l.jsx)(X, {
                     categories: eX,
-                    collapsedCategories: e8,
+                    collapsedCategories: e6,
                     containerWidth: h,
                     store: D.LW,
                     onSelectItem: tt,

@@ -1,4 +1,4 @@
-(n.r(t), n.d(t, { EmojiPickerContainerContext: () => t9, default: () => nl }), n(321073));
+(n.r(t), n.d(t, { EmojiPickerContainerContext: () => t7, default: () => nl }), n(321073));
 var i,
     s = n(477900),
     l = n(582128),
@@ -394,7 +394,7 @@ var eV = n(624751),
     eB = n(717421),
     eW = n(343032),
     ez = n(683063),
-    eX = n(448645),
+    eX = n(463057),
     eZ = n(748798);
 let eY = { tension: 750, mass: 2.5, friction: 70 };
 function e$(e) {
@@ -503,7 +503,7 @@ var e5 = n(4703),
     e4 = n(672594),
     e8 = n(307731),
     e6 = n(381575);
-let e9 = function (e) {
+let e7 = function (e) {
     let {
             channel: t,
             accessory: n,
@@ -540,7 +540,7 @@ let e9 = function (e) {
         });
     return (0, s.jsx)("div", { className: a()(e6.wx, l), children: null != g ? g(p) : p });
 };
-var e7 = n(462887),
+var e9 = n(462887),
     te = n(834730),
     tt = n(956396),
     tn = n(371680),
@@ -622,8 +622,8 @@ let tc = l.memo(function (e) {
                     a = n(600003),
                     o = n(318121);
                 return l.has(e.guildId)
-                    ? (0, s.jsx)("img", { className: ta.Kk, src: (0, e7.M)(r) ? a : o, alt: "" })
-                    : (0, s.jsx)("img", { className: ta.Kk, src: (0, e7.M)(r) ? t : i, alt: "" });
+                    ? (0, s.jsx)("img", { className: ta.Kk, src: (0, e9.M)(r) ? a : o, alt: "" })
+                    : (0, s.jsx)("img", { className: ta.Kk, src: (0, e9.M)(r) ? t : i, alt: "" });
             }
         })(t, { allowAnimatedEmoji: A, sectionsExpandedFromThreeRows: N, theme: ti.A.theme }),
         y =
@@ -913,17 +913,17 @@ let tK = (e) => {
                     c = k.rowIndex === n && k.columnIndex === i,
                     d = e.sectionCollapsedToThreeRows
                         ? c
-                            ? (0, e7.M)(D)
+                            ? (0, e9.M)(D)
                                 ? T
                                 : M
-                            : (0, e7.M)(D)
+                            : (0, e9.M)(D)
                               ? y
                               : x
                         : c
-                          ? (0, e7.M)(D)
+                          ? (0, e9.M)(D)
                               ? v
                               : L
-                          : (0, e7.M)(D)
+                          : (0, e9.M)(D)
                             ? O
                             : b,
                     I = eu.intl.string(e.sectionCollapsedToThreeRows ? eu.t.NZI2Zk : eu.t["/K2RDH"]);
@@ -1559,12 +1559,12 @@ let t4 = (0, B.xI)(E.A.EMOJI_PICKER_CONSTANTS_EMOJI_CONTAINER_PADDING_HORIZONTAL
 function t6(e) {
     return e.stopPropagation();
 }
-var t9 =
+var t7 =
     (((i = {})[(i.NONE = 0)] = "NONE"),
     (i[(i.TABS_EXPRESSION_PICKER = 1)] = "TABS_EXPRESSION_PICKER"),
     (i[(i.NO_TABS_EXPRESSION_PICKER = 2)] = "NO_TABS_EXPRESSION_PICKER"),
     i);
-function t7(e, t) {
+function t9(e, t) {
     P.Om.setInspectedExpressionPosition(e, t, D.t.GRID_NAVIGATOR_EVENT);
 }
 let ne = c()(W.bo, 200),
@@ -1641,7 +1641,7 @@ let ne = c()(W.bo, 200),
         let { location: eQ } = (0, h.p)(),
             { page: e0, section: e1, object: e2, openPopoutType: e3, popoutLocation: e5 } = ei,
             e4 = l.useMemo(() => ({ ...eQ, section: e1 ?? eC.JJy.EMOJI_PICKER_POPOUT }), [eQ, e1]),
-            { analyticsLocations: e7 } = (0, C.Ay)(N.A.EMOJI_PICKER),
+            { analyticsLocations: e9 } = (0, C.Ay)(N.A.EMOJI_PICKER),
             { diversitySurrogate: te } = (0, d.cf)([x.Ay], () => ({ diversitySurrogate: x.Ay.diversitySurrogate })),
             tt = (0, W.sL)(eb, r, i, em),
             tn = null == tt ? 0 : tt.locked.length + tt.unlocked.length,
@@ -1685,10 +1685,10 @@ let ne = c()(W.bo, 200),
                     Q?.(),
                     (0, G.A)({
                         subscriptionTier: tV.pe.TIER_2,
-                        analyticsLocations: [...e7, N.A.EMOJI_PACKS],
+                        analyticsLocations: [...e9, N.A.EMOJI_PACKS],
                         analyticsObject: { ...e4, object: eC.ZSU.EMOJI },
                     }));
-            }, [e4, e7, c, Q]),
+            }, [e4, e9, c, Q]),
             tI = (0, eN.Mq)({
                 pickerIntention: i,
                 selectedChannel: r,
@@ -1802,7 +1802,7 @@ let ne = c()(W.bo, 200),
                         itemGrid: a,
                         itemList: o,
                         onGridNavigatorItemSelect: f,
-                        onGridNavigatorPositionChange: t7,
+                        onGridNavigatorPositionChange: t9,
                     });
                 return (
                     l.useEffect(
@@ -1923,7 +1923,7 @@ let ne = c()(W.bo, 200),
                     n,
                 );
             }),
-            tS = (0, s.jsx)(e9, {
+            tS = (0, s.jsx)(e7, {
                 channel: r,
                 pickerIntention: i,
                 emojiListRef: eT,
@@ -2042,5 +2042,5 @@ let ne = c()(W.bo, 200),
                     ],
                 }),
             });
-        return (0, s.jsx)(C.f5, { value: e7, children: tv });
+        return (0, s.jsx)(C.f5, { value: e9, children: tv });
     });

@@ -3,36 +3,37 @@ n.d(t, {
     oz: () => x,
     ly: () => ev,
     U4: () => eU,
-    Ae: () => e3,
-    tz: () => e6,
+    Ae: () => e6,
+    tz: () => e5,
     FB: () => Z,
-    TG: () => e0,
-    pd: () => ti,
+    TG: () => e1,
+    pd: () => tr,
     i_: () => eO,
-    XE: () => e5,
+    XE: () => e7,
     ON: () => eF,
     Ff: () => q,
-    NL: () => tE,
-    T: () => t_,
-    xc: () => tu,
+    NL: () => tA,
+    T: () => tE,
+    xc: () => t_,
     V4: () => B,
-    l1: () => ts,
+    l1: () => tl,
     np: () => D,
     MM: () => V,
-    vQ: () => tl,
-    JR: () => te,
-    nk: () => eq,
-    uJ: () => tr,
-    Wx: () => ta,
-    w6: () => ez,
-    q9: () => eX,
-    eZ: () => e$,
+    vQ: () => to,
+    JR: () => tt,
+    nk: () => eQ,
+    uJ: () => ta,
+    Wx: () => ts,
+    ks: () => eY,
+    w6: () => eX,
+    q9: () => eq,
+    eZ: () => ez,
     DC: () => eW,
-    f3: () => eY,
-    gb: () => eK,
+    f3: () => eK,
+    gb: () => e$,
     YV: () => K,
-    DA: () => e2,
-    LE: () => e1,
+    DA: () => e3,
+    LE: () => e2,
     Ki: () => eC,
     pW: () => W,
     BL: () => Y,
@@ -71,35 +72,35 @@ n.d(t, {
     MB: () => eI,
     Mr: () => Q,
     Jm: () => P,
-    TP: () => eZ,
-    o2: () => e9,
-    tU: () => e8,
+    TP: () => e0,
+    o2: () => te,
+    tU: () => e9,
     Vk: () => b,
     WN: () => k,
     pe: () => w,
     ci: () => M,
     PremiumTypes: () => v,
     e: () => eV,
-    f5: () => tn,
-    $3: () => tt,
+    f5: () => ti,
+    $3: () => tn,
     lA: () => eH,
     OO: () => ej,
     Bu: () => ee,
     uP: () => e4,
-    Kq: () => e7,
+    Kq: () => e8,
     WT: () => X,
     hd: () => J,
     gD: () => F,
     kb: () => eB,
-    VD: () => tc,
-    sp: () => td,
+    VD: () => tu,
+    sp: () => tc,
     CA: () => ei,
     Pn: () => ek,
     ZC: () => eG,
     iu: () => ex,
-    Ac: () => to,
-    y7: () => eJ,
-    d8: () => eQ,
+    Ac: () => td,
+    y7: () => eZ,
+    d8: () => eJ,
     h7: () => en,
     Eg: () => et,
 });
@@ -551,20 +552,21 @@ let ej = Object.freeze({
         "590663762298667008": 4,
     }),
     eW = 0x3200000,
-    eY = 524288e3,
-    eK = 0x40000000,
-    e$ = 0x3200000,
-    ez = 0x6400000,
-    eX = 262144e3,
-    eq = { [L.TVA.NONE]: 5, [L.TVA.TIER_1]: 10, [L.TVA.TIER_2]: 15, [L.TVA.TIER_3]: 30 },
-    eQ = {
-        [L.TVA.NONE]: eq[L.TVA.NONE],
-        [L.TVA.TIER_1]: eq[L.TVA.NONE] + eq[L.TVA.TIER_1],
-        [L.TVA.TIER_2]: eq[L.TVA.NONE] + eq[L.TVA.TIER_1] + eq[L.TVA.TIER_2],
-        [L.TVA.TIER_3]: eq[L.TVA.NONE] + eq[L.TVA.TIER_1] + eq[L.TVA.TIER_2] + eq[L.TVA.TIER_3],
+    eY = 0x6400000,
+    eK = 524288e3,
+    e$ = 0x40000000,
+    ez = 0x3200000,
+    eX = 0x6400000,
+    eq = 262144e3,
+    eQ = { [L.TVA.NONE]: 5, [L.TVA.TIER_1]: 10, [L.TVA.TIER_2]: 15, [L.TVA.TIER_3]: 30 },
+    eJ = {
+        [L.TVA.NONE]: eQ[L.TVA.NONE],
+        [L.TVA.TIER_1]: eQ[L.TVA.NONE] + eQ[L.TVA.TIER_1],
+        [L.TVA.TIER_2]: eQ[L.TVA.NONE] + eQ[L.TVA.TIER_1] + eQ[L.TVA.TIER_2],
+        [L.TVA.TIER_3]: eQ[L.TVA.NONE] + eQ[L.TVA.TIER_1] + eQ[L.TVA.TIER_2] + eQ[L.TVA.TIER_3],
     },
-    eJ = { [L.TVA.NONE]: 8, [L.TVA.TIER_1]: 24, [L.TVA.TIER_2]: 36, [L.TVA.TIER_3]: 48 };
-var eZ =
+    eZ = { [L.TVA.NONE]: 8, [L.TVA.TIER_1]: 24, [L.TVA.TIER_2]: 36, [L.TVA.TIER_3]: 48 };
+var e0 =
     (((_ = {})[(_.EMOJI = 1)] = "EMOJI"),
     (_[(_.AUDIO = 2)] = "AUDIO"),
     (_[(_.ANIMATED = 3)] = "ANIMATED"),
@@ -577,7 +579,7 @@ var eZ =
     (_[(_.STAGE_VIDEO = 12)] = "STAGE_VIDEO"),
     (_[(_.SOUNDBOARD = 13)] = "SOUNDBOARD"),
     _);
-let e0 = Object.freeze({
+let e1 = Object.freeze({
         [L.TVA.NONE]: {
             features: [],
             limits: {
@@ -586,8 +588,8 @@ let e0 = Object.freeze({
                 fileSize: L.TbF,
                 screenShareQualityFramerate: 30,
                 screenShareQualityResolution: "720p",
-                soundboardSounds: eJ[L.TVA.NONE],
-                stickers: eQ[L.TVA.NONE],
+                soundboardSounds: eZ[L.TVA.NONE],
+                stickers: eJ[L.TVA.NONE],
                 stageVideoUsers: 50,
             },
         },
@@ -599,8 +601,8 @@ let e0 = Object.freeze({
                 fileSize: L.TbF,
                 screenShareQualityFramerate: 60,
                 screenShareQualityResolution: "720p",
-                soundboardSounds: eJ[L.TVA.TIER_1],
-                stickers: eQ[L.TVA.TIER_1],
+                soundboardSounds: eZ[L.TVA.TIER_1],
+                stickers: eJ[L.TVA.TIER_1],
                 stageVideoUsers: 50,
             },
         },
@@ -617,8 +619,8 @@ let e0 = Object.freeze({
                 fileSize: 0x3200000,
                 screenShareQualityFramerate: 60,
                 screenShareQualityResolution: "1080p",
-                soundboardSounds: eJ[L.TVA.TIER_2],
-                stickers: eQ[L.TVA.TIER_2],
+                soundboardSounds: eZ[L.TVA.TIER_2],
+                stickers: eJ[L.TVA.TIER_2],
                 stageVideoUsers: 150,
             },
         },
@@ -637,13 +639,13 @@ let e0 = Object.freeze({
                 fileSize: 0x6400000,
                 screenShareQualityFramerate: 60,
                 screenShareQualityResolution: "1080p",
-                soundboardSounds: eJ[L.TVA.TIER_3],
-                stickers: eQ[L.TVA.TIER_3],
+                soundboardSounds: eZ[L.TVA.TIER_3],
+                stickers: eJ[L.TVA.TIER_3],
                 stageVideoUsers: 300,
             },
         },
     }),
-    e1 = [
+    e2 = [
         "978380692553465866",
         "1024422698568122368",
         "511651871736201216",
@@ -654,8 +656,8 @@ let e0 = Object.freeze({
         "511651885459963904",
         "1432523012455792640",
     ],
-    e2 = ["590665532894740483", "944037355453415424", "944037391444738048", "590665538238152709"];
-var e3 =
+    e3 = ["590665532894740483", "944037355453415424", "944037391444738048", "590665538238152709"];
+var e6 =
         (((E = {}).SOUNDBOARD_PLAY = "soundboard play"),
         (E.PROFILE_THEME_COLOR = "profile_theme_color"),
         (E.PROFILE_BANNER = "profile_banner"),
@@ -667,8 +669,8 @@ var e3 =
         (E.TYPING_INDICATOR = "typing_indicator"),
         (E.PRESET = "preset"),
         E),
-    e6 = (((A = {}).FREE = "free"), (A.PREMIUM_STANDARD = "premium-standard"), A);
-let e5 = {
+    e5 = (((A = {}).FREE = "free"), (A.PREMIUM_STANDARD = "premium-standard"), A);
+let e7 = {
     "1024422698568122368": 16,
     "511651876987469824": 16,
     "511651885459963904": 16,
@@ -679,12 +681,12 @@ var e4 =
     (((f = {}).HIGH_STREAMING_QUALITY = "high_streaming_quality"),
     (f.MID_STREAMING_QUALITY = "mid_streaming_quality"),
     f);
-let e7 = Object.freeze({ high_streaming_quality: 2, mid_streaming_quality: 1 });
-var e8 =
+let e8 = Object.freeze({ high_streaming_quality: 2, mid_streaming_quality: 1 });
+var e9 =
         (((h = {})[(h.UserSettings = 0)] = "UserSettings"),
         (h[(h.ApplicationStoreHome = 1)] = "ApplicationStoreHome"),
         h),
-    e9 =
+    te =
         (((I = {})[(I.SNOWGLOBE = 1)] = "SNOWGLOBE"),
         (I[(I.BOX = 2)] = "BOX"),
         (I[(I.CUP = 3)] = "CUP"),
@@ -698,7 +700,7 @@ var e8 =
         (I[(I.SEASONAL_COFFEE = 11)] = "SEASONAL_COFFEE"),
         (I[(I.NITROWEEN_STANDARD = 12)] = "NITROWEEN_STANDARD"),
         I),
-    te =
+    tt =
         (((p = {}).USER_NOT_VERIFIED = "user_not_verified"),
         (p.NO_CODE_BODY = "no_code_body"),
         (p.NO_PROMOTION = "no_promotion"),
@@ -707,14 +709,14 @@ var e8 =
         (p.PREVIOUS_SUBSCRIBER = "previous_subscriber"),
         (p.BLOCKED_PAYMENT = "blocked_payment"),
         p);
-let tt = Object.freeze({ IS_BLOCKED_IOS: 32, IS_OUTBOUND_REDEEMABLE_BY_TRIAL_USERS: 64, SUPPRESS_NOTIFICATION: 128 }),
-    tn = Object.freeze({ 3: { fileSize: eW }, 1: { fileSize: 0x3200000 }, 2: { fileSize: eY } });
-var ti = (((m = {}).BOOST = "boost"), (m.DISMISS = "dismiss"), m);
-let tr = new Set(["PL", "TR"]),
-    ta = [1, 2, 3];
-[8, 9, 11, 10].concat(ta);
-var ts = (((g = {}).VIEW_ALL = "view_all"), (g.SEND_MESSAGE = "send_message"), g),
-    tl =
+let tn = Object.freeze({ IS_BLOCKED_IOS: 32, IS_OUTBOUND_REDEEMABLE_BY_TRIAL_USERS: 64, SUPPRESS_NOTIFICATION: 128 }),
+    ti = Object.freeze({ 3: { fileSize: eW }, 1: { fileSize: 0x3200000 }, 2: { fileSize: eK } });
+var tr = (((m = {}).BOOST = "boost"), (m.DISMISS = "dismiss"), m);
+let ta = new Set(["PL", "TR"]),
+    ts = [1, 2, 3];
+[8, 9, 11, 10].concat(ts);
+var tl = (((g = {}).VIEW_ALL = "view_all"), (g.SEND_MESSAGE = "send_message"), g),
+    to =
         (((T = {})[(T.DM_CHANNEL = 0)] = "DM_CHANNEL"),
         (T[(T.SHOP_PAGE = 1)] = "SHOP_PAGE"),
         (T[(T.USER_PROFILE_WISHLIST = 2)] = "USER_PROFILE_WISHLIST"),
@@ -722,7 +724,7 @@ var ts = (((g = {}).VIEW_ALL = "view_all"), (g.SEND_MESSAGE = "send_message"), g
         (T[(T.GUILD_CHANNEL = 4)] = "GUILD_CHANNEL"),
         (T[(T.BADGE_DIRECTORY = 5)] = "BADGE_DIRECTORY"),
         T),
-    to =
+    td =
         (((S = {}).PREMIUM_TENURE_1_MONTH = "premium_tenure_1_month_v2"),
         (S.PREMIUM_TENURE_3_MONTH = "premium_tenure_3_month_v2"),
         (S.PREMIUM_TENURE_6_MONTH = "premium_tenure_6_month_v2"),
@@ -732,7 +734,7 @@ var ts = (((g = {}).VIEW_ALL = "view_all"), (g.SEND_MESSAGE = "send_message"), g
         (S.PREMIUM_TENURE_60_MONTH = "premium_tenure_60_month_v2"),
         (S.PREMIUM_TENURE_72_MONTH = "premium_tenure_72_month_v2"),
         S);
-let td = [
+let tc = [
         "premium_tenure_1_month_v2",
         "premium_tenure_3_month_v2",
         "premium_tenure_6_month_v2",
@@ -742,7 +744,7 @@ let td = [
         "premium_tenure_60_month_v2",
         "premium_tenure_72_month_v2",
     ],
-    tc = {
+    tu = {
         premium_tenure_1_month_v2: {
             id: "premium_tenure_1_month_v2",
             nameUnformatted: y.t.LR1C0a,
@@ -816,13 +818,13 @@ let td = [
             rarity: O.x.MYTHIC,
         },
     };
-var tu =
+var t_ =
         (((N = {})[(N.NONE = 0)] = "NONE"),
         (N[(N.FP_ONLY = 1)] = "FP_ONLY"),
         (N[(N.FP_SUB_PAUSED = 2)] = "FP_SUB_PAUSED"),
         N),
-    t_ = (((C = {})[(C.HOUR = 1)] = "HOUR"), (C[(C.DAY = 2)] = "DAY"), C);
-let tE = {
+    tE = (((C = {})[(C.HOUR = 1)] = "HOUR"), (C[(C.DAY = 2)] = "DAY"), C);
+let tA = {
     [R.j.PREMIUM_TIER_2_1_HOUR]: [1, 1],
     [R.j.PREMIUM_TIER_2_1_DAY]: [2, 1],
     [R.j.PREMIUM_TIER_2_3_DAY]: [2, 3],

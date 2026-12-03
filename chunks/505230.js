@@ -466,7 +466,7 @@ var eK = n(404778),
     ez = n(962125),
     eq = n(286509),
     eQ = n(414872),
-    e$ = n(448645),
+    e$ = n(463057),
     eZ = n(631576),
     eY = n(369163),
     eX = n(123292),
@@ -476,7 +476,7 @@ var eK = n(404778),
     e2 = n(473145),
     e5 = n(598933),
     e3 = n(136123);
-let e8 = function (e) {
+let e6 = function (e) {
     let { className: t, guildId: n, channel: r, shouldTrackUpsellViewed: a, setTrackedUpsellViewed: o } = e,
         { location: u } = (0, U.p)(),
         { analyticsLocations: c } = (0, W.Ay)(),
@@ -552,7 +552,7 @@ let e8 = function (e) {
               })
         : null;
 };
-var e6 = n(240864),
+var e8 = n(240864),
     e4 = n(89366),
     e7 = n(202639);
 function e9(e) {
@@ -631,7 +631,7 @@ let te = (0, a.throttle)(
                 sectionFooterHeight: s,
                 setShowUpsell: a,
             } = e,
-            { areOnlyNitroLockedSectionsVisible: o } = (0, e6.s)({
+            { areOnlyNitroLockedSectionsVisible: o } = (0, e8.s)({
                 listRef: t,
                 searchQuery: n,
                 nitroLockedSectionStates: l,
@@ -1274,7 +1274,7 @@ let tV = function (e) {
                                 n.type !== ee.Z2.EMPTY_GUILD_UPSELL || i
                                     ? null
                                     : (0, l.jsx)(
-                                          e8,
+                                          e6,
                                           {
                                               className: tg.Ij,
                                               guildId: n.id,
@@ -1543,8 +1543,8 @@ let tZ = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_BREAKPOINT_SMALL),
     t2 = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_DIMENSIONS_SMALL),
     t5 = t1 + 2,
     t3 = t2 + 2,
-    t8 = P()(J.Qz, 200),
-    t6 = P()(J.HA, 200);
+    t6 = P()(J.Qz, 200),
+    t8 = P()(J.HA, 200);
 function t4(e) {
     let { containerWidth: t, channel: r, onSelectSticker: s, closePopout: a, ref: o } = e,
         { location: u } = (0, U.p)(),
@@ -1673,7 +1673,7 @@ function t4(e) {
             ("" === E.current && "" !== x && (0, J.Fg)(), (E.current = x));
         }, [x]),
         i.useEffect(() => {
-            0 === L ? t8(x) : t6(x, L, S);
+            0 === L ? t6(x) : t8(x, L, S);
         }, [x, L, S]),
         i.useLayoutEffect(() => {
             p.current?.focus();
@@ -2268,12 +2268,12 @@ var n0 = n(358726),
 let n2 = (0, q.xI)(nT.A.space.PX_40),
     n5 = (0, q.xI)(nT.A.space.PX_8),
     n3 = (0, q.xI)(nT.A.space.PX_16),
-    n8 = (0, q.xI)(nT.A.space.PX_8),
     n6 = (0, q.xI)(nT.A.space.PX_8),
+    n8 = (0, q.xI)(nT.A.space.PX_8),
     n4 = (0, q.xI)(nT.A.space.PX_64),
-    n7 = n4 + 2 * (n6 + 1) + 2 * n8,
+    n7 = n4 + 2 * (n8 + 1) + 2 * n6,
     n9 = { top: 0, bottom: n7, left: n3, right: n3 },
-    le = { ...n9, bottom: n8 },
+    le = { ...n9, bottom: n6 },
     lt = [133, 100, 56, 100, 120, 80, 100, 60, 133, 100, 90, 110],
     ln = ":skeleton:",
     ll = "gif-favorites";
@@ -3295,8 +3295,8 @@ let l$ = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_BREAKPOINT_SMALL),
     l2 = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_DIMENSIONS_SMALL),
     l5 = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_MARGIN),
     l3 = l1 + 2 + l5,
-    l8 = l2 + 2 + l5,
-    l6 = [lY, lJ, 72, 0],
+    l6 = l2 + 2 + l5,
+    l8 = [lY, lJ, 72, 0],
     l4 = [lX, lJ, 72, 0],
     l7 = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_EMPTY_GUILD_UPSELL_HEIGHT),
     l9 = "sticker-search-nitro",
@@ -3678,7 +3678,7 @@ let ir = function (e) {
                                 n.type !== ee.Z2.EMPTY_GUILD_UPSELL || i
                                     ? null
                                     : (0, l.jsx)(
-                                          e8,
+                                          e6,
                                           {
                                               className: lQ.Ij,
                                               guildId: n.id,
@@ -3815,7 +3815,7 @@ let ir = function (e) {
                               })
                             : (0, l.jsx)(ez.A, {
                                   role: "none presentation",
-                                  listPadding: null != r ? l4 : l6,
+                                  listPadding: null != r ? l4 : l8,
                                   onScroll: Q,
                                   renderRow: T,
                                   renderSection: j,
@@ -3823,7 +3823,7 @@ let ir = function (e) {
                                   renderSectionFooter: _,
                                   rowCount: m,
                                   rowCountBySection: f,
-                                  rowHeight: n > l$ ? l3 : l8,
+                                  rowHeight: n > l$ ? l3 : l6,
                                   sectionHeaderHeight: P,
                                   sectionFooterHeight: R,
                                   stickyHeaders: !0,
