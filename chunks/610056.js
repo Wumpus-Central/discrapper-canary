@@ -36,8 +36,8 @@ var i = n(477900),
     R = n(73153),
     L = n(830215),
     y = n(803306),
-    D = n(736653),
-    b = n(573648),
+    b = n(736653),
+    D = n(573648),
     v = n(149468),
     P = n(269815),
     M = n(627363),
@@ -255,8 +255,8 @@ function ey(e) {
         ],
     });
 }
-var eD = n(285796),
-    eb = n(628284),
+var eb = n(285796),
+    eD = n(628284),
     ev = n(444927),
     eP = n(698403);
 function eM(e) {
@@ -269,13 +269,13 @@ function eM(e) {
         "aria-label": l,
         children: [
             !0 === r
-                ? (0, i.jsx)(eD.CircleXIcon, {
+                ? (0, i.jsx)(eb.CircleXIcon, {
                       size: "md",
                       color: "currentColor",
                       className: s()(eP.Kk, eP.RC),
                       "aria-hidden": !0,
                   })
-                : (0, i.jsx)(eb.CircleCheckIcon, {
+                : (0, i.jsx)(eD.CircleCheckIcon, {
                       size: "md",
                       color: "currentColor",
                       className: s()(eP.Kk, eP.sc),
@@ -760,7 +760,7 @@ let e6 = (0, F.Fe)({
             n.e(951811),
             n.e(151016),
             n.e(591591),
-            n.e(787672),
+            n.e(661852),
             n.e(910006),
             n.e(55348),
             n.e(401590),
@@ -947,8 +947,8 @@ function e4(e) {
     let { clientId: t, platformType: n, platformName: a } = e,
         s = (0, f.bG)([U.A], () => U.A.getApplication(t), [t]),
         l = (0, f.bG)([$.default, X.default], () => (null != $.default.getId() ? X.default.getCurrentUser() : null)),
-        o = (0, D.Ay)(),
-        d = b.A.get(n),
+        o = (0, b.Ay)(),
+        d = D.A.get(n),
         c = null != d ? ((0, p.q)(o) ? d.icon.lightSVG : d.icon.darkSVG) : null,
         u = null != s ? q.Ay.getApplicationIconURL({ id: s.id, icon: s.icon }) : null,
         _ = null != l ? q.Ay.getUserAvatarURL(l) : null,
@@ -1012,8 +1012,8 @@ function e4(e) {
 }
 function e8(e) {
     let { platformType: t, platformName: n, connectedAccount: r, applicationName: a } = e,
-        s = (0, D.Ay)(),
-        l = b.A.get(t),
+        s = (0, b.Ay)(),
+        l = D.A.get(t),
         o = null != l ? ((0, p.q)(s) ? l.icon.lightSVG : l.icon.darkSVG) : null;
     return (0, i.jsxs)("div", {
         className: e3.E4,
@@ -1066,7 +1066,7 @@ function te(e) {
             nonce: S,
             prompt: N,
             authorizations: O,
-            scopes: D,
+            scopes: b,
             permissions: P,
             guildId: U,
             channelId: x,
@@ -1095,8 +1095,8 @@ function te(e) {
         [eS, eN] = r.useState(null),
         [eC, eO] = r.useState(!1),
         [eR, ey] = r.useState(!1),
-        eD = eI?.guilds,
-        [eb, ev] = r.useState(U ?? null),
+        eb = eI?.guilds,
+        [eD, ev] = r.useState(U ?? null),
         [eP, eM] = r.useState(x ?? null),
         [ew, eG] = r.useState(Q.x3),
         ex = (0, f.bG)([z.A], () => (null == eE ? null : (z.A.getAccounts().find((e) => e.type === eE) ?? null)), [eE]),
@@ -1104,9 +1104,9 @@ function te(e) {
         eB = r.useMemo(() => (eI?.user != null ? new K.A(eI.user) : null), [eI?.user]),
         eH = (0, f.bG)([X.default], () => X.default.getCurrentUser()?.nsfwAllowed),
         ej = (0, G.A)(eI?.application ?? null),
-        eW = r.useMemo(() => eD?.find((e) => e.id === eb), [eD, eb]),
+        eW = r.useMemo(() => eb?.find((e) => e.id === eD), [eb, eD]),
         [eY, eK] = r.useState(null),
-        e$ = r.useMemo(() => null == eA && null == k && (D?.length ?? 0) === 0 && null == I, [eA, D?.length, I, k]),
+        e$ = r.useMemo(() => null == eA && null == k && (b?.length ?? 0) === 0 && null == I, [eA, b?.length, I, k]),
         [ez, eX] = r.useState(null);
     r.useEffect(() => {
         e$ && M.Ay.fetchApplication(A).then((e) => eX(Y.Ay.createFromServer(e)));
@@ -1116,11 +1116,11 @@ function te(e) {
             [ez?.integrationTypesConfig, eY],
         ),
         { requestedScopes: eQ, accountScopes: eZ } = r.useMemo(() => {
-            let e = e$ ? eq?.scopes : D,
+            let e = e$ ? eq?.scopes : b,
                 t = (0, Z.e)(e ?? []),
                 n = es.k$.filter((e) => t.includes(e));
             return { requestedScopes: t, accountScopes: n };
-        }, [eq?.scopes, D, e$]),
+        }, [eq?.scopes, b, e$]),
         e2 = r.useMemo(() => (e$ ? E.iu(eq?.permissions ?? 0) : P) ?? Q.x3, [eq?.permissions, P, e$]),
         e5 = r.useRef(!1),
         [e7, te] = r.useState(ed ?? []),
@@ -1173,7 +1173,7 @@ function te(e) {
                         integrationType: eY,
                         connectedAccountProvider: eE,
                         permissions: E.TF(e2, ew),
-                        guildId: eY === u.b.GUILD_INSTALL && null != eb ? eb : void 0,
+                        guildId: eY === u.b.GUILD_INSTALL && null != eD ? eD : void 0,
                         channelId: eY === u.b.GUILD_INSTALL && null != eP ? eP : void 0,
                     });
                     if ((e && (await (0, w.Yx)(A, e7)), null != q))
@@ -1194,7 +1194,7 @@ function te(e) {
                         eO(!1));
                 }
             },
-            [ee, q, eI?.application, eW, eo, A, eQ, h, I, p, m, T, S, e2, ew, eb, eY, eE, eP, e7],
+            [ee, q, eI?.application, eW, eo, A, eQ, h, I, p, m, T, S, e2, ew, eD, eY, eE, eP, e7],
         ),
         ta = r.useRef(!1),
         ts = r.useCallback(async () => {
@@ -1315,7 +1315,7 @@ function te(e) {
                     subtitle: eS.message,
                     actions: [{ onClick: eo, text: en.intl.string(en.t.cpT0Cq) }],
                 };
-    let tu = null != eE ? (b.A.get(eE)?.name ?? "") : "",
+    let tu = null != eE ? (D.A.get(eE)?.name ?? "") : "",
         t_ = !1,
         tE = !1,
         tA = !0,
@@ -1349,7 +1349,7 @@ function te(e) {
             if (null == eI || null == eB || null == eY)
                 return { label: en.intl.string(en.t.ZTNur7), body: (0, i.jsx)(e9, {}) };
             let tp = null == eS || eS instanceof Error ? {} : eS,
-                tm = eD?.sort((e, t) => e.name.toLowerCase().localeCompare(t.name.toLowerCase())),
+                tm = eb?.sort((e, t) => e.name.toLowerCase().localeCompare(t.name.toLowerCase())),
                 tg = eY === u.b.GUILD_INSTALL && eQ.includes(_.F.WEBHOOK_INCOMING),
                 tT =
                     tg ||
@@ -1377,17 +1377,17 @@ function te(e) {
                     tT
                         ? (0, i.jsx)(eV, {
                               error: (tp[_.F.BOT] ?? tp[_.F.APPLICATIONS_COMMANDS] ?? [])[0],
-                              selectedGuildId: eb,
+                              selectedGuildId: eD,
                               onGuildChange: ev,
                               guilds: tm ?? [],
-                              disabled: "" !== eb && null != eb && !0 === F,
+                              disabled: "" !== eD && null != eD && !0 === F,
                           })
                         : null,
                     tg
                         ? (0, i.jsx)(e1, {
                               error: (tp[_.F.WEBHOOK_INCOMING] ?? [])[0],
                               selectedChannelId: eP,
-                              selectedGuildId: eb,
+                              selectedGuildId: eD,
                               onChannelChange: eM,
                           })
                         : null,

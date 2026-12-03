@@ -1,8 +1,8 @@
 (n.d(t, {
-    F3: () => eV,
+    F3: () => eB,
     L1: () => eO,
-    NC: () => em,
-    mn: () => ep,
+    NC: () => eI,
+    mn: () => em,
     FA: () => e0,
     Iq: () => eh,
     Du: () => eH,
@@ -10,53 +10,53 @@
     Qh: () => eg,
     oH: () => eQ,
     Cv: () => e2,
-    Hv: () => eR,
-    Yl: () => eP,
-    LS: () => eL,
+    Hv: () => eL,
+    Yl: () => eR,
+    LS: () => eb,
     Vn: () => ek,
     zW: () => e1,
     Wj: () => eK,
     do: () => ew,
-    In: () => eB,
+    In: () => eV,
     C5: () => e$,
     UH: () => tr,
     H6: () => ez,
     O9: () => eX,
     YW: () => eG,
-    S5: () => eb,
-    Nb: () => e7,
+    S5: () => eP,
+    Nb: () => e8,
     t9: () => tt,
-    XD: () => e8,
+    XD: () => e7,
     $P: () => e3,
-    UX: () => eF,
-    ZP: () => ev,
+    UX: () => eW,
+    ZP: () => eN,
     j$: () => eq,
     L0: () => tn,
-    fc: () => eU,
+    fc: () => eD,
     aC: () => ej,
-    mL: () => ec,
+    mL: () => ed,
     pT: () => e6,
     Kf: () => eJ,
     tZ: () => ex,
-    SD: () => eN,
+    SD: () => ev,
     p5: () => e5,
     Ns: () => e4,
     sb: () => e9,
     Qo: () => eY,
-    I3: () => eD,
-    RR: () => eW,
+    I3: () => eU,
+    RR: () => eF,
 }),
     n(321073),
     n(801541));
 var r,
     u,
-    i,
-    l = n(582128),
+    l,
+    i = n(582128),
     o = n(435558),
     a = n(181370),
     s = n.n(a),
-    c = n(889137),
-    d = n(323889),
+    d = n(889137),
+    c = n(323889),
     f = n(412703),
     A = n(114046),
     E = n(334951);
@@ -64,46 +64,64 @@ n(731355);
 var T = n(517846),
     _ = n(118751),
     C = n(462887),
-    I = n(855986),
-    p = n(736653),
-    S = n(787389),
-    m = n(157695),
-    O = n(183636),
+    S = n(855986),
+    m = n(736653),
+    p = n(787389),
+    I = n(157695);
+(n(907191), n(107195));
+var O = n(183636),
     g = n(429913),
     h = n(855531),
-    N = n(669700),
-    v = n(773669),
-    L = n(253932),
-    R = n(734057),
-    P = n(417869),
-    b = n(287809),
+    v = n(669700),
+    N = n(773669),
+    b = n(253932),
+    L = n(734057),
+    R = n(417869),
+    P = n(287809),
     w = n(129230),
     y = n(927813),
     M = n(403362),
     k = n(975571),
-    U = n(723702),
-    D = n(463057);
+    D = n(723702),
+    U = n(463057);
 (n(845890), n(265704));
 var Q = n(178540),
     G = n(153229),
     q = n(122760),
     H = n(506988),
     K = n(914313),
-    W = n(945810);
-(0, W.mj)({
+    F = n(945810);
+((0, F.mj)({
     name: "2026-09-quest-home-bounties-feature-gate",
     kind: "user",
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
-});
-let F = (0, W.mj)({
+}),
+    (0, F.mj)({
+        name: "2026-11-quest-home-bounties-shared-ad-refresh",
+        kind: "user",
+        defaultConfig: { enabled: !1 },
+        variations: {
+            0: { enabled: !1 },
+            1: { enabled: !1 },
+            2: { enabled: !1 },
+            3: { enabled: !1 },
+            4: { enabled: !1 },
+            5: { enabled: !1 },
+            6: { enabled: !1 },
+            7: { enabled: !1 },
+            8: { enabled: !1 },
+            9: { enabled: !1 },
+        },
+    }));
+let W = (0, F.mj)({
         name: "2026-07-renewable-end-date-sort",
         kind: "user",
         defaultConfig: { enabled: !1 },
         variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
     }),
-    V = 221552 == n.j ? F : null;
-var B = n(760914),
+    B = 221552 == n.j ? W : null;
+var V = n(760914),
     X = n(971276),
     x = n(561844);
 n(590202);
@@ -118,26 +136,26 @@ var Y = n(971649),
     en = n(792620),
     er = n(814793),
     eu = n(753386),
-    ei = n(221596),
-    el = n(652215),
+    el = n(221596),
+    ei = n(652215),
     eo = n(682901),
     ea = n(792996);
 let es = 221552 == n.j ? -1 : null;
-function ec() {
+function ed() {
     let e =
             arguments.length > 0 && void 0 !== arguments[0]
                 ? arguments[0]
                 : { fetchPolicy: "cache-only", callerSource: "unknown" },
-        [t, n] = l.useState(!1),
-        r = (0, I.yK)([q.A], () => [...q.A.quests.values()]),
-        u = (0, I.yK)([q.A], () => [...q.A.excludedQuests.values()]),
-        { isFetchingCurrentQuests: i, lastFetchedCurrentQuests: o } = (0, I.cf)([q.A], () => ({
+        [t, n] = i.useState(!1),
+        r = (0, S.yK)([q.A], () => [...q.A.quests.values()]),
+        u = (0, S.yK)([q.A], () => [...q.A.excludedQuests.values()]),
+        { isFetchingCurrentQuests: l, lastFetchedCurrentQuests: o } = (0, S.cf)([q.A], () => ({
             isFetchingCurrentQuests: q.A.isFetchingCurrentQuests,
             lastFetchedCurrentQuests: q.A.lastFetchedCurrentQuests,
         })),
         a = (0, X.s)();
     return (
-        l.useEffect(() => {
+        i.useEffect(() => {
             let r;
             switch (e.fetchPolicy) {
                 case "cache-only":
@@ -152,32 +170,32 @@ function ec() {
                     e.fetchPolicy;
                     return;
             }
-            if (r && a && !t && !i && (n(!0), (0, G.N1)(), (0, U.cX)() && "focused" !== O.A.getState())) return;
-        }, [e.fetchPolicy, a, t, i, o, e.callerSource]),
-        { quests: r, excludedQuests: u, isFetchingCurrentQuests: i, hasFetched: t }
+            if (r && a && !t && !l && (n(!0), (0, G.N1)(), (0, D.cX)() && "focused" !== O.A.getState())) return;
+        }, [e.fetchPolicy, a, t, l, o, e.callerSource]),
+        { quests: r, excludedQuests: u, isFetchingCurrentQuests: l, hasFetched: t }
     );
 }
-function ed(e, t, n, r) {
-    let u = e.id === ei.aJ,
-        i = t.id === ei.aJ,
-        l = u && e.userStatus?.completedAt == null;
-    if (l !== (i && t.userStatus?.completedAt == null)) return l ? es : 1;
+function ec(e, t, n, r) {
+    let u = e.id === el.aJ,
+        l = t.id === el.aJ,
+        i = u && e.userStatus?.completedAt == null;
+    if (i !== (l && t.userStatus?.completedAt == null)) return i ? es : 1;
     let o = !(0, J.Ic)(e),
         a = e.userStatus?.claimedAt != null,
         s = t.userStatus?.claimedAt != null,
-        c = e.userStatus?.enrolledAt != null,
-        d = t.userStatus?.enrolledAt != null,
+        d = e.userStatus?.enrolledAt != null,
+        c = t.userStatus?.enrolledAt != null,
         f = 20 * y.A.Millis.MINUTE,
         A = te(e, f),
         E = te(t, f);
     if (o) {
         var T, _, C;
         let u,
-            i,
-            { questHomeHero: l, isQuestHomeHeroShelfEnabled: o } = n;
-        if (null != l && !o) {
-            let n = (0, er.I0)(l, e.id),
-                r = (0, er.I0)(l, t.id);
+            l,
+            { questHomeHero: i, isQuestHomeHeroShelfEnabled: o } = n;
+        if (null != i && !o) {
+            let n = (0, er.I0)(i, e.id),
+                r = (0, er.I0)(i, t.id);
             if (n || r) return n ? es : 1;
         }
         return A !== E && (A || E)
@@ -188,17 +206,17 @@ function ed(e, t, n, r) {
               ? a
                   ? 1
                   : es
-              : c !== d
-                ? c
+              : d !== c
+                ? d
                     ? es
                     : 1
                 : ((T = e),
                   (_ = t),
                   (u = (C = r).get(T.id)),
-                  (i = C.get(_.id)),
-                  null != u && null != i
-                      ? u !== i
-                          ? u - i
+                  (l = C.get(_.id)),
+                  null != u && null != l
+                      ? u !== l
+                          ? u - l
                           : T.id !== _.id
                             ? T.id < _.id
                                 ? es
@@ -206,34 +224,34 @@ function ed(e, t, n, r) {
                             : 0
                       : null != u
                         ? es
-                        : null != i
+                        : null != l
                           ? 1
-                          : eS(T.config.expiresAt, _.config.expiresAt, 1));
+                          : ep(T.config.expiresAt, _.config.expiresAt, 1));
     }
-    return a !== s ? (a ? es : 1) : c !== d ? (c ? es : 1) : eS(e.config.expiresAt, t.config.expiresAt, 0);
+    return a !== s ? (a ? es : 1) : d !== c ? (d ? es : 1) : ep(e.config.expiresAt, t.config.expiresAt, 0);
 }
 function ef(e, t, n) {
-    return eS(e.config.startsAt, t.config.startsAt, 0);
+    return ep(e.config.startsAt, t.config.startsAt, 0);
 }
 function eA(e, t, n) {
     let r = e.userStatus?.enrolledAt,
         u = t.userStatus?.enrolledAt;
     return null == r && null == u
-        ? eS(e.config.expiresAt, t.config.expiresAt, 0)
+        ? ep(e.config.expiresAt, t.config.expiresAt, 0)
         : null != r && null == u
           ? es
           : null == r && null != u
             ? 1
-            : eS(r, u, 0);
+            : ep(r, u, 0);
 }
 function eE(e, t, n) {
-    return eS(e.config.expiresAt, t.config.expiresAt, 1);
+    return ep(e.config.expiresAt, t.config.expiresAt, 1);
 }
 function eT(e, t) {
     switch (t) {
-        case ei.Pc.VIDEO:
+        case el.Pc.VIDEO:
             return (0, en.vv)(e);
-        case ei.Pc.PLAY:
+        case el.Pc.PLAY:
             return (
                 (0, en.t)({ quest: e }) || (0, en.fE)({ quest: e }) || (0, en.vl)(e) || (0, en.g5)(e) || (0, en.Cr)(e)
             );
@@ -243,18 +261,18 @@ function eT(e, t) {
 }
 function e_(e, t) {
     switch (t) {
-        case ei.BQ.VIRTUAL_CURRENCY:
+        case el.BQ.VIRTUAL_CURRENCY:
             return (0, et.ks)(e.config);
-        case ei.BQ.COLLECTIBLE:
+        case el.BQ.COLLECTIBLE:
             return (0, et.tU)(e.config);
-        case ei.BQ.IN_GAME:
+        case el.BQ.IN_GAME:
             return (0, et.HG)(e.config) || (0, et.r7)(e.config);
         default:
             return !1;
     }
 }
 let eC = 221552 == n.j ? {} : null,
-    eI =
+    eS =
         221552 == n.j
             ? {
                   questHomeHero: null,
@@ -264,13 +282,13 @@ let eC = 221552 == n.j ? {} : null,
                   isMobileQuestHomeSortPriorityEnabled: !1,
               }
             : null;
-function ep(e) {
+function em(e) {
     var t;
     let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : eC,
-        r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : eI,
-        { sortMethod: u, filters: i } = n,
-        l =
-            null == i || 0 === i.length
+        r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : eS,
+        { sortMethod: u, filters: l } = n,
+        i =
+            null == l || 0 === l.length
                 ? e
                 : (function (e, t) {
                       if (0 === t.length) return e;
@@ -292,40 +310,40 @@ function ep(e) {
                               );
                           }),
                       );
-                  })(e, i),
+                  })(e, l),
         a = (function (e, t, n) {
             let r = new Map();
             if (!n || null == t) return r;
             for (let n of e) {
                 var u;
-                (0, er.iM)(n, ei.Li.RENEWABLE_END_DATE) && r.set(n.id, ((u = n.id), s().v3(`${t}:${u}`) >>> 0));
+                (0, er.iM)(n, el.Li.RENEWABLE_END_DATE) && r.set(n.id, ((u = n.id), s().v3(`${t}:${u}`) >>> 0));
             }
             return r;
-        })(l, r.currentUserId, r.isRenewableEndDateSortEnabled),
-        c =
+        })(i, r.currentUserId, r.isRenewableEndDateSortEnabled),
+        d =
             ((t = (function (e) {
                 switch (e) {
-                    case ei.kL.MOST_RECENT:
+                    case el.kL.MOST_RECENT:
                         return ef;
-                    case ei.kL.RECENTLY_ENROLLED:
+                    case el.kL.RECENTLY_ENROLLED:
                         return eA;
-                    case ei.kL.EXPIRING_SOON:
+                    case el.kL.EXPIRING_SOON:
                         return eE;
-                    case ei.kL.SUGGESTED:
+                    case el.kL.SUGGESTED:
                     default:
-                        return ed;
+                        return ec;
                 }
             })(u)),
             function (e, n) {
                 let u = !(0, J.Ic)(e);
                 return u !== !(0, J.Ic)(n) ? (u ? es : 1) : t(e, n, r, a);
             });
-    return l.sort(c);
+    return i.sort(d);
 }
-function eS(e, t, n) {
+function ep(e, t, n) {
     return e.localeCompare(t) * (0 === n ? es : 1);
 }
-var em = 221552 == n.j ? (((r = {}).ALL = "all"), (r.CLAIMED = "claimed"), (r.PREVIEW_TOOL = "preview_tool"), r) : null,
+var eI = 221552 == n.j ? (((r = {}).ALL = "all"), (r.CLAIMED = "claimed"), (r.PREVIEW_TOOL = "preview_tool"), r) : null,
     eO =
         221552 == n.j
             ? (((u = {}).TAB = "tab"),
@@ -340,26 +358,26 @@ function eg(e) {
         n,
         r,
         u,
-        i,
+        l,
         o,
         a,
         s,
-        c = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : eC,
+        d = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : eC,
         {
-            quests: d,
+            quests: c,
             excludedQuests: f,
             isFetchingCurrentQuests: A,
             hasFetched: E,
-        } = ec({ fetchPolicy: "cache-and-network", callerSource: "use_filtered_quests" }),
-        T = new Map(d.map((e) => [e.id, e])),
+        } = ed({ fetchPolicy: "cache-and-network", callerSource: "use_filtered_quests" }),
+        T = new Map(c.map((e) => [e.id, e])),
         _ =
             ((t = (function () {
-                let e = (0, I.bG)([m.A], () => m.A.getQuestHomeHero()),
+                let e = (0, S.bG)([I.A], () => I.A.getQuestHomeHero()),
                     { isShelfEnabled: t } = tt(e),
-                    n = (0, I.bG)([b.default], () => b.default.getCurrentUser()?.id ?? null),
-                    { enabled: r } = V.useConfig({ location: ei.rE.QUEST_HOME_MOBILE }),
-                    { enabled: u } = K.NN.useConfig({ location: ei.rE.QUEST_HOME_MOBILE });
-                return l.useMemo(
+                    n = (0, S.bG)([P.default], () => P.default.getCurrentUser()?.id ?? null),
+                    { enabled: r } = B.useConfig({ location: el.rE.QUEST_HOME_MOBILE }),
+                    { enabled: u } = K.NN.useConfig({ location: el.rE.QUEST_HOME_MOBILE });
+                return i.useMemo(
                     () => ({
                         questHomeHero: e,
                         isQuestHomeHeroShelfEnabled: t,
@@ -370,43 +388,43 @@ function eg(e) {
                     [e, t, n, !1, !1],
                 );
             })()),
-            (n = l.useRef([])),
-            (r = l.useRef(c.sortMethod)),
-            (u = l.useRef(c.filters)),
-            (i = l.useRef(0)),
-            (o = l.useRef(t)),
-            l.useMemo(() => {
-                if (0 === d.length) return [];
+            (n = i.useRef([])),
+            (r = i.useRef(d.sortMethod)),
+            (u = i.useRef(d.filters)),
+            (l = i.useRef(0)),
+            (o = i.useRef(t)),
+            i.useMemo(() => {
+                if (0 === c.length) return [];
                 if (
                     n.current.length > 0 &&
-                    i.current === d.length &&
-                    r.current === c.sortMethod &&
-                    u.current === c.filters &&
+                    l.current === c.length &&
+                    r.current === d.sortMethod &&
+                    u.current === d.filters &&
                     o.current === t
                 )
                     return n.current;
-                let e = ep(d, c, t).map((e) => e.id);
+                let e = em(c, d, t).map((e) => e.id);
                 return (
                     (n.current = e),
-                    (r.current = c.sortMethod),
-                    (u.current = c.filters),
-                    (i.current = d.length),
+                    (r.current = d.sortMethod),
+                    (u.current = d.filters),
+                    (l.current = c.length),
                     (o.current = t),
                     e
                 );
-            }, [d, c, t])),
+            }, [c, d, t])),
         C =
-            ((a = l.useMemo(
+            ((a = i.useMemo(
                 () =>
-                    d.filter((e) => {
+                    c.filter((e) => {
                         let t = e.userStatus?.completedAt != null,
                             n = e.userStatus?.claimedAt != null;
                         return t && n;
                     }),
-                [d],
+                [c],
             )),
-            (s = l.useRef([])),
-            l.useMemo(() => {
+            (s = i.useRef([])),
+            i.useMemo(() => {
                 if (0 === a.length) return [];
                 if (s.current.length > 0 && s.current.length === a.length) return s.current;
                 let e = a
@@ -416,39 +434,39 @@ function eg(e) {
                             ? n
                                 ? es
                                 : 1
-                            : eS(e.config.rewardsConfig.rewardsExpireAt, t.config.rewardsConfig.rewardsExpireAt, 0);
+                            : ep(e.config.rewardsConfig.rewardsExpireAt, t.config.rewardsConfig.rewardsExpireAt, 0);
                     })
                     .map((e) => e.id);
                 return ((s.current = e), e);
             }, [a])),
-        p = [];
+        m = [];
     for (let t of "all" === e ? _ : C) {
         let n = T.get(t),
-            r = null != n && "all" === e && c.removeExpiredQuests && (0, J.Ic)(n) && !(0, $.GR)(n.userStatus);
-        null == n || r || p.push(n);
+            r = null != n && "all" === e && d.removeExpiredQuests && (0, J.Ic)(n) && !(0, $.GR)(n.userStatus);
+        null == n || r || m.push(n);
     }
-    return { quests: p, excludedQuests: f, isFetchingCurrentQuests: A, hasFetched: E };
+    return { quests: m, excludedQuests: f, isFetchingCurrentQuests: A, hasFetched: E };
 }
 function eh() {
-    let e = l.useRef(!1),
-        t = (0, I.yK)([q.A], () => Array.from(q.A.claimedQuests.values())),
-        n = (0, I.bG)([q.A], () => q.A.isFetchingClaimedQuests);
+    let e = i.useRef(!1),
+        t = (0, S.yK)([q.A], () => Array.from(q.A.claimedQuests.values())),
+        n = (0, S.bG)([q.A], () => q.A.isFetchingClaimedQuests);
     return (
-        l.useEffect(() => {
+        i.useEffect(() => {
             n || e.current || ((e.current = !0), (0, G.HA)());
         }, [n]),
         { claimedQuests: t, isFetchingClaimedQuests: n }
     );
 }
-function eN(e, t) {
-    let n = eL(e),
+function ev(e, t) {
+    let n = eb(e),
         r = (0, et.ks)(e.config),
         u = (0, et.KK)(e.config),
-        i = t !== Z.MA.INELIGIBLE;
-    return !n && r && u && i;
+        l = t !== Z.MA.INELIGIBLE;
+    return !n && r && u && l;
 }
-function ev(e) {
-    return (0, I.bG)(
+function eN(e) {
+    return (0, S.bG)(
         [q.A],
         () => {
             let t = q.A.getQuest(e);
@@ -457,63 +475,63 @@ function ev(e) {
         [e],
     );
 }
-function eL(e) {
-    return (0, I.bG)([q.A], () => null != e && q.A.isQuestExpired(e.id), [e]);
+function eb(e) {
+    return (0, S.bG)([q.A], () => null != e && q.A.isQuestExpired(e.id), [e]);
 }
-function eR() {
-    return (0, I.bG)([q.A], () => q.A.isQuestAccessSuspended, []);
+function eL() {
+    return (0, S.bG)([q.A], () => q.A.isQuestAccessSuspended, []);
 }
-function eP(e, t, n) {
-    let r = (0, I.bG)([R.A], () => R.A.getChannel(t?.channelId) ?? null),
-        u = (0, I.bG)([q.A], () => null != q.A.questEnrollmentBlockedUntil, []),
-        i = (0, I.bG)([b.default], () => b.default.getCurrentUser()?.id),
-        l = (0, I.bG)([q.A], () => null != e && q.A.isQuestExpired(e.id), [e]);
-    if (null == e || u || l || i === n) return !1;
+function eR(e, t, n) {
+    let r = (0, S.bG)([L.A], () => L.A.getChannel(t?.channelId) ?? null),
+        u = (0, S.bG)([q.A], () => null != q.A.questEnrollmentBlockedUntil, []),
+        l = (0, S.bG)([P.default], () => P.default.getCurrentUser()?.id),
+        i = (0, S.bG)([q.A], () => null != e && q.A.isQuestExpired(e.id), [e]);
+    if (null == e || u || i || l === n) return !1;
     let o = e.userStatus?.claimedAt != null,
         a = (0, er.Ll)(t, r);
     return !o || !!a;
 }
-function eb(e) {
+function eP(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : { dateStyle: "short" },
-        n = (0, I.bG)([v.default], () => v.default.locale);
-    return l.useMemo(() => (null == e ? "" : new Date(e).toLocaleDateString(n, t)), [e, t, n]);
+        n = (0, S.bG)([N.default], () => N.default.locale);
+    return i.useMemo(() => (null == e ? "" : new Date(e).toLocaleDateString(n, t)), [e, t, n]);
 }
 function ew(e) {
     let { quest: t, content: n, ctaContent: r, sourceQuestContent: u } = e,
-        i = (0, Y.wW)();
-    return l.useCallback(() => {
-        t.id === ei.Fw
-            ? window.open(k.A.getArticleURL(el.MVz.VIRTUAL_CURRENCY_LEARN_MORE))
-            : (0, ee.pu)(t, { content: n, ctaContent: r, impressionId: i(), sourceQuestContent: u });
-    }, [t, n, r, i, u]);
+        l = (0, Y.wW)();
+    return i.useCallback(() => {
+        t.id === el.Fw
+            ? window.open(k.A.getArticleURL(ei.MVz.VIRTUAL_CURRENCY_LEARN_MORE))
+            : (0, ee.pu)(t, { content: n, ctaContent: r, impressionId: l(), sourceQuestContent: u });
+    }, [t, n, r, l, u]);
 }
 function ey(e) {
-    return (0, I.bG)([q.A], () => q.A.isProgressingOnDesktop(e.id));
+    return (0, S.bG)([q.A], () => q.A.isProgressingOnDesktop(e.id));
 }
 function eM(e) {
-    return l.useMemo(() => (0, en.YL)(e), [e]);
+    return i.useMemo(() => (0, en.YL)(e), [e]);
 }
 function ek(e) {
     let t,
         n = ey(e),
         r = eM(e),
         u =
-            ((t = (0, I.bG)([q.A], () => q.A.getOptimisticProgress(e.id, f.n.WATCH_VIDEO))),
-            l.useMemo(() => (0, eu.J$)(e), [e, t]));
+            ((t = (0, S.bG)([q.A], () => q.A.getOptimisticProgress(e.id, f.n.WATCH_VIDEO))),
+            i.useMemo(() => (0, eu.J$)(e), [e, t]));
     return n || r || u;
 }
-let eU = (e) => {
-    let t = l.useCallback(() => (0, en.Yh)(e), [e]),
-        [n, r] = l.useState(t()),
-        u = l.useCallback(() => r(t()), [t]),
-        i = ek(e);
+let eD = (e) => {
+    let t = i.useCallback(() => (0, en.Yh)(e), [e]),
+        [n, r] = i.useState(t()),
+        u = i.useCallback(() => r(t()), [t]),
+        l = ek(e);
     return (
-        l.useEffect(() => {
+        i.useEffect(() => {
             if (
                 e.userStatus?.enrolledAt == null ||
                 e.userStatus?.completedAt != null ||
                 e.userStatus?.claimedAt != null ||
-                !i
+                !l
             )
                 return void u();
             let t = window.setInterval(() => {
@@ -522,15 +540,15 @@ let eU = (e) => {
             return () => {
                 (clearInterval(t), u());
             };
-        }, [e, i, u]),
+        }, [e, l, u]),
         n
     );
 };
-function eD(e) {
-    return l.useMemo(() => (0, en.JC)(e), [e]);
+function eU(e) {
+    return i.useMemo(() => (0, en.JC)(e), [e]);
 }
 function eQ(e) {
-    let t = l.useMemo(() => {
+    let t = i.useMemo(() => {
         let t = new Set();
         for (let n of e) {
             let e = (0, en.F9)(n);
@@ -541,40 +559,40 @@ function eQ(e) {
     return (0, g.A)(t);
 }
 function eG(e) {
-    let t = (0, I.bG)([q.A], () => q.A.quests),
+    let t = (0, S.bG)([q.A], () => q.A.quests),
         n = eQ(Array.from(t.values())),
-        r = l.useMemo(() => {
-            let n = (0, er.$e)(t, ei.zO);
+        r = i.useMemo(() => {
+            let n = (0, er.$e)(t, el.zO);
             return (0, z.BM)(n, e);
         }, [e, t, n]);
-    return eL(r) ? null : r;
+    return eb(r) ? null : r;
 }
 function eq(e) {
-    return l.useMemo(
+    return i.useMemo(
         () => ({
             handleComplete: () => (0, G.Yb)(e),
             handleProgress: (t) => (0, G.Yb)(e, t),
             handleResetStatusClick: () => (0, G.UZ)(e),
             handleResetDismissibilityClick: () => (0, G.Gt)(e),
             handleOverridePreviewClick: (t) => (0, G.L4)(t, e),
-            handleResetHasBeenSeenClick: () => (0, G.qV)(d.p.QUEST, [e]),
+            handleResetHasBeenSeenClick: () => (0, G.qV)(c.p.QUEST, [e]),
         }),
         [e],
     );
 }
 function eH() {
-    let { fetching: e, accounts: t } = (0, I.cf)([P.A], () => ({
-            fetching: P.A.isFetching(),
-            accounts: P.A.getAccounts(),
+    let { fetching: e, accounts: t } = (0, S.cf)([R.A], () => ({
+            fetching: R.A.isFetching(),
+            accounts: R.A.getAccounts(),
         })),
         {
             xboxAccounts: n,
             playstationAccounts: r,
             xboxAndPlaystationAccounts: u,
-        } = l.useMemo(() => {
+        } = i.useMemo(() => {
             let e = t.filter((e) => !1 === e.revoked),
-                n = e.filter((e) => e.type === el.fg2.XBOX),
-                r = e.filter((e) => e.type === el.fg2.PLAYSTATION),
+                n = e.filter((e) => e.type === ei.fg2.XBOX),
+                r = e.filter((e) => e.type === ei.fg2.PLAYSTATION),
                 u = n.concat(r);
             return { xboxAccounts: n, playstationAccounts: r, xboxAndPlaystationAccounts: u };
         }, [t]);
@@ -582,111 +600,111 @@ function eH() {
 }
 function eK(e) {
     let { questId: t, preview: n, beforeRequest: r, afterRequest: u } = e,
-        [i, o] = l.useState(!1),
-        a = (0, I.bG)([P.A], () => P.A.getAccounts()),
+        [l, o] = i.useState(!1),
+        a = (0, S.bG)([R.A], () => R.A.getAccounts()),
         s = (0, Q.O)((e) => e.clearErrorHintsByType),
-        c = l.useCallback((e) => Q.O.getState().setErrorHints(t, e), [t]);
+        d = i.useCallback((e) => Q.O.getState().setErrorHints(t, e), [t]);
     return (
-        l.useEffect(() => {
+        i.useEffect(() => {
             s(t, A._.EXPIRED_CREDENTIAL);
         }, [a, s, t]),
         {
-            startConsoleQuest: l.useCallback(async () => {
-                if (i) return;
+            startConsoleQuest: i.useCallback(async () => {
+                if (l) return;
                 (r?.(), o(!0));
                 let e = null;
                 try {
-                    ((e = await (0, G.vD)(t, n)), c(e.errorHints));
+                    ((e = await (0, G.vD)(t, n)), d(e.errorHints));
                 } finally {
                     (o(!1), u?.());
                 }
-            }, [i, r, u, n, t, c]),
-            startingConsoleQuest: i,
+            }, [l, r, u, n, t, d]),
+            startingConsoleQuest: l,
         }
     );
 }
-function eW(e) {
+function eF(e) {
     let { quest: t } = e,
         { xboxAndPlaystationAccounts: n } = eH(),
         r = ek(t),
         u = 0 === n.length;
     return (0, en.g5)(t) && u && !r;
 }
-function eF() {
+function eW() {
     let { xboxAccounts: e, playstationAccounts: t } = eH(),
         n = e.length > 0,
         r = t.length > 0,
-        u = k.A.getArticleURL(el.MVz.QUEST_HOW_TO_PLAYSTATION),
-        i = k.A.getArticleURL(el.MVz.QUEST_HOW_TO_XBOX),
-        l = ea.intl.format(ea.t.beN4DG, { psHelpdeskArticle: u, xboxHelpdeskArticle: i }),
-        o = ea.intl.format(ea.t.HVS7nh, { helpdeskArticle: r ? u : i });
-    return { message: (n && !r) || (!n && r) ? o : l, xboxURL: i, playstationURL: u };
+        u = k.A.getArticleURL(ei.MVz.QUEST_HOW_TO_PLAYSTATION),
+        l = k.A.getArticleURL(ei.MVz.QUEST_HOW_TO_XBOX),
+        i = ea.intl.format(ea.t.beN4DG, { psHelpdeskArticle: u, xboxHelpdeskArticle: l }),
+        o = ea.intl.format(ea.t.HVS7nh, { helpdeskArticle: r ? u : l });
+    return { message: (n && !r) || (!n && r) ? o : i, xboxURL: l, playstationURL: u };
 }
-var eV =
-    (((i = {})[(i.UNACCEPTED = 0)] = "UNACCEPTED"),
-    (i[(i.ACCEPTED = 1)] = "ACCEPTED"),
-    (i[(i.IN_PROGRESS = 2)] = "IN_PROGRESS"),
-    (i[(i.COMPLETED = 3)] = "COMPLETED"),
-    (i[(i.CLAIMED = 4)] = "CLAIMED"),
-    i);
-function eB(e) {
+var eB =
+    (((l = {})[(l.UNACCEPTED = 0)] = "UNACCEPTED"),
+    (l[(l.ACCEPTED = 1)] = "ACCEPTED"),
+    (l[(l.IN_PROGRESS = 2)] = "IN_PROGRESS"),
+    (l[(l.COMPLETED = 3)] = "COMPLETED"),
+    (l[(l.CLAIMED = 4)] = "CLAIMED"),
+    l);
+function eV(e) {
     let t = e.userStatus?.enrolledAt != null,
         n = e.userStatus?.completedAt != null,
         r = e.userStatus?.claimedAt != null,
-        u = eU(e).percentComplete > 0;
+        u = eD(e).percentComplete > 0;
     return r ? 4 : n ? 3 : u && t ? 2 : 1 * !!t;
 }
 function eX(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
-        n = (0, I.bG)([v.default], () => v.default.locale),
-        { percentComplete: r } = eU(e),
-        u = eD(e),
-        i = null != u ? u.percentComplete : r,
-        l = 100 * i,
-        o = null == u || t ? (0, _.l9)(n, i, { roundingMode: "floor" }) : `${u?.progress}/${u?.target}`;
-    return { completedRatio: i, percentComplete: l, completedRatioDisplay: o };
+        n = (0, S.bG)([N.default], () => N.default.locale),
+        { percentComplete: r } = eD(e),
+        u = eU(e),
+        l = null != u ? u.percentComplete : r,
+        i = 100 * l,
+        o = null == u || t ? (0, _.l9)(n, l, { roundingMode: "floor" }) : `${u?.progress}/${u?.target}`;
+    return { completedRatio: l, percentComplete: i, completedRatioDisplay: o };
 }
 function ex(e) {
-    return [(0, I.bG)([q.A], () => q.A.selectedTaskPlatform(e)), l.useCallback((t) => (0, G.lx)(e, t), [e])];
+    return [(0, S.bG)([q.A], () => q.A.selectedTaskPlatform(e)), i.useCallback((t) => (0, G.lx)(e, t), [e])];
 }
 function eY(e, t) {
     let [n, r] = ex(e.id),
-        u = l.useMemo(() => (0, ee.UR)(e), [e]),
-        i = u.includes(ei.fO.DESKTOP),
-        o = u.includes(ei.fO.CONSOLE),
+        u = i.useMemo(() => (0, ee.UR)(e), [e]),
+        l = u.includes(el.fO.DESKTOP),
+        o = u.includes(el.fO.CONSOLE),
         a = ey(e),
         s = eM(e),
-        d = l.useMemo(
+        c = i.useMemo(
             () =>
-                (0, c.YW)(t)
+                (0, d.YW)(t)
                     .with({ percentComplete: 0 }, () => null)
-                    .with({ taskType: f.n.PLAY_ON_DESKTOP }, () => ei.fO.DESKTOP)
-                    .with({ taskType: f.n.PLAY_ACTIVITY }, () => ei.fO.DESKTOP)
-                    .with({ taskType: f.n.WATCH_VIDEO }, () => ei.fO.DESKTOP)
-                    .with({ taskType: f.n.WATCH_VIDEO_ON_MOBILE }, () => ei.fO.DESKTOP)
-                    .with({ taskType: f.n.STREAM_ON_DESKTOP }, () => ei.fO.DESKTOP)
-                    .with({ taskType: f.n.PLAY_ON_XBOX }, () => ei.fO.CONSOLE)
-                    .with({ taskType: f.n.PLAY_ON_PLAYSTATION }, () => ei.fO.CONSOLE)
-                    .with({ taskType: f.n.ACHIEVEMENT_IN_GAME }, () => ei.fO.DESKTOP)
-                    .with({ taskType: f.n.ACHIEVEMENT_IN_ACTIVITY }, () => ei.fO.DESKTOP)
-                    .with({ taskType: f.n.ACHIEVEMENT_IN_PLATFORM }, () => ei.fO.DESKTOP)
+                    .with({ taskType: f.n.PLAY_ON_DESKTOP }, () => el.fO.DESKTOP)
+                    .with({ taskType: f.n.PLAY_ACTIVITY }, () => el.fO.DESKTOP)
+                    .with({ taskType: f.n.WATCH_VIDEO }, () => el.fO.DESKTOP)
+                    .with({ taskType: f.n.WATCH_VIDEO_ON_MOBILE }, () => el.fO.DESKTOP)
+                    .with({ taskType: f.n.STREAM_ON_DESKTOP }, () => el.fO.DESKTOP)
+                    .with({ taskType: f.n.PLAY_ON_XBOX }, () => el.fO.CONSOLE)
+                    .with({ taskType: f.n.PLAY_ON_PLAYSTATION }, () => el.fO.CONSOLE)
+                    .with({ taskType: f.n.ACHIEVEMENT_IN_GAME }, () => el.fO.DESKTOP)
+                    .with({ taskType: f.n.ACHIEVEMENT_IN_ACTIVITY }, () => el.fO.DESKTOP)
+                    .with({ taskType: f.n.ACHIEVEMENT_IN_PLATFORM }, () => el.fO.DESKTOP)
                     .exhaustive(),
             [t],
         ),
-        A = a ? ei.fO.DESKTOP : s ? ei.fO.CONSOLE : null;
+        A = a ? el.fO.DESKTOP : s ? el.fO.CONSOLE : null;
     return [
-        l.useMemo(
+        i.useMemo(
             () =>
-                (0, c.YW)({ lastPlatformProgress: d, currentProgressingPlatform: A, selectedPlatform: n })
-                    .with({ currentProgressingPlatform: ei.fO.CONSOLE }, () => H.X0.CONSOLE)
-                    .with({ currentProgressingPlatform: ei.fO.DESKTOP }, () => H.X0.DESKTOP)
-                    .with({ currentProgressingPlatform: null, lastPlatformProgress: ei.fO.CONSOLE }, () => H.X0.CONSOLE)
-                    .with({ currentProgressingPlatform: null, lastPlatformProgress: ei.fO.DESKTOP }, () => H.X0.DESKTOP)
+                (0, d.YW)({ lastPlatformProgress: c, currentProgressingPlatform: A, selectedPlatform: n })
+                    .with({ currentProgressingPlatform: el.fO.CONSOLE }, () => H.X0.CONSOLE)
+                    .with({ currentProgressingPlatform: el.fO.DESKTOP }, () => H.X0.DESKTOP)
+                    .with({ currentProgressingPlatform: null, lastPlatformProgress: el.fO.CONSOLE }, () => H.X0.CONSOLE)
+                    .with({ currentProgressingPlatform: null, lastPlatformProgress: el.fO.DESKTOP }, () => H.X0.DESKTOP)
                     .with(
                         {
                             currentProgressingPlatform: null,
                             lastPlatformProgress: null,
-                            selectedPlatform: ei.fO.CONSOLE,
+                            selectedPlatform: el.fO.CONSOLE,
                         },
                         () => H.X0.CONSOLE,
                     )
@@ -694,45 +712,45 @@ function eY(e, t) {
                         {
                             currentProgressingPlatform: null,
                             lastPlatformProgress: null,
-                            selectedPlatform: ei.fO.DESKTOP,
+                            selectedPlatform: el.fO.DESKTOP,
                         },
                         () => H.X0.DESKTOP,
                     )
                     .with(
                         { currentProgressingPlatform: null, lastPlatformProgress: null, selectedPlatform: null },
-                        () => (o && i ? H.X0.SELECT : o ? H.X0.CONSOLE : H.X0.DESKTOP),
+                        () => (o && l ? H.X0.SELECT : o ? H.X0.CONSOLE : H.X0.DESKTOP),
                     )
                     .exhaustive(),
-            [o, i, d, A, n],
+            [o, l, c, A, n],
         ),
         u,
         r,
     ];
 }
 function ej(e) {
-    let t = eD(e),
-        n = eU(e),
+    let t = eU(e),
+        n = eD(e),
         [r] = eY(e, n),
-        u = eL(e),
-        i = e.userStatus?.enrolledAt != null,
-        l = e.userStatus?.completedAt != null,
+        u = eb(e),
+        l = e.userStatus?.enrolledAt != null,
+        i = e.userStatus?.completedAt != null,
         o = f.o.DESKTOP.has(n.taskType) && n.percentComplete > 0,
         a = 0 === n.percentComplete,
-        s = i && !l && !u && null == t && (o || (a && r === H.X0.DESKTOP)),
-        c = (0, U.HZ)() && s && !(0, ee.W1)(e),
-        d = (0, U.cX)() && n.taskType === f.n.STREAM_ON_DESKTOP && s,
+        s = l && !i && !u && null == t && (o || (a && r === H.X0.DESKTOP)),
+        d = (0, D.HZ)() && s && !(0, ee.W1)(e),
+        c = (0, D.cX)() && n.taskType === f.n.STREAM_ON_DESKTOP && s,
         A = [];
-    return (d && A.push(ea.intl.string(ea.t.MFGxFM)), c && A.push(ea.intl.string(ea.t.BV6xDm)), A);
+    return (c && A.push(ea.intl.string(ea.t.MFGxFM)), d && A.push(ea.intl.string(ea.t.BV6xDm)), A);
 }
 function e$(e) {
-    return (0, I.bG)([q.A], () => q.A.quests).get(e) ?? null;
+    return (0, S.bG)([q.A], () => q.A.quests).get(e) ?? null;
 }
 function eJ(e, t) {
     let n = e$(e.id),
         r = t?.id;
     return (
-        (0, I.bG)([m.A], () => {
-            let e = m.A.getQuestHomeHero();
+        (0, S.bG)([I.A], () => {
+            let e = I.A.getQuestHomeHero();
             return null != r && e?.id === r ? e.questSeries?.rewardQuest : void 0;
         }) ??
         n ??
@@ -743,12 +761,12 @@ function ez(e) {
     let t,
         n,
         r,
-        { mode: u, questContent: i, sourceQuestContent: o } = e;
+        { mode: u, questContent: l, sourceQuestContent: o } = e;
     "questId" in e ? (t = e.questId) : ((n = e.adContentId), (r = e.adCreativeType));
-    let a = l.useCallback(
+    let a = i.useCallback(
             (e, u) => {
                 null != t
-                    ? (0, x.Zu)({ mode: e, prevMode: u, questContent: i, questId: t, sourceQuestContent: o })
+                    ? (0, x.Zu)({ mode: e, prevMode: u, questContent: l, questId: t, sourceQuestContent: o })
                     : null != n &&
                       null != r &&
                       (0, x.Wc)({
@@ -756,80 +774,80 @@ function ez(e) {
                           adCreativeType: r,
                           mode: e,
                           prevMode: u,
-                          questContent: i,
+                          questContent: l,
                           sourceQuestContent: o,
                       });
             },
-            [i, o, t, n, r],
+            [l, o, t, n, r],
         ),
         s = t ?? n,
-        c = l.useRef(null);
-    (l.useEffect(() => {
-        null != s && c.current !== u && (a(u, c.current), (c.current = u));
+        d = i.useRef(null);
+    (i.useEffect(() => {
+        null != s && d.current !== u && (a(u, d.current), (d.current = u));
     }, [u, s, a]),
-        l.useEffect(() => {
+        i.useEffect(() => {
             if (null != s)
                 return () => {
-                    a(null, c.current);
+                    a(null, d.current);
                 };
         }, [s, a]));
 }
 function eZ(e, t) {
-    let n = (0, I.bG)([q.A], () => q.A.getQuest(e), [e]),
-        r = (0, p.Ay)();
-    return l.useMemo(() => {
+    let n = (0, S.bG)([q.A], () => q.A.getQuest(e), [e]),
+        r = (0, m.Ay)();
+    return i.useMemo(() => {
         if (null == n) return null;
-        let e = t ?? ((0, C.M)(r) ? el.NJ8.DARK : el.NJ8.LIGHT);
-        return (0, B.tW)(n, B.fY.COSPONSOR_LOGO_TYPE, e);
+        let e = t ?? ((0, C.M)(r) ? ei.NJ8.DARK : ei.NJ8.LIGHT);
+        return (0, V.tW)(n, V.fY.COSPONSOR_LOGO_TYPE, e);
     }, [r, t, n]);
 }
 function e0(e) {
-    let t = (0, I.bG)([b.default], () => b.default.getCurrentUser()),
+    let t = (0, S.bG)([P.default], () => P.default.getCurrentUser()),
         n = (0, et.mq)(e, t),
         r = (0, et.k5)(e),
         u = (0, et.$5)(e),
-        i = (0, et.Y7)(e),
-        l = (0, et.JX)(e),
-        o = (0, D.TW)(t, eo.PremiumTypes.TIER_2);
+        l = (0, et.Y7)(e),
+        i = (0, et.JX)(e),
+        o = (0, U.TW)(t, eo.PremiumTypes.TIER_2);
     if (null == r) return ea.intl.formatToPlainString(ea.t.l9uXL8, { decorationName: n });
     let a = ea.intl.formatToPlainString(ea.t.o97tNn, { rewardName: n }),
         s = ea.intl.formatToPlainString(ea.t.PkyRZo, { rewardName: n, expirationDate: u }),
-        c = ea.intl.formatToPlainString(ea.t.ie4YK0, { rewardName: n, duration: r }),
-        d = ea.intl.formatToPlainString(ea.t.yCpc0U, { duration: r, rewardName: n });
-    return l
-        ? i
+        d = ea.intl.formatToPlainString(ea.t.ie4YK0, { rewardName: n, duration: r }),
+        c = ea.intl.formatToPlainString(ea.t.yCpc0U, { duration: r, rewardName: n });
+    return i
+        ? l
             ? o
                 ? a
-                : c
+                : d
             : o
               ? s
-              : d
+              : c
         : ea.intl.formatToPlainString(ea.t.tTlItm, { duration: r, decorationName: n });
 }
 function e1(e) {
     let t = (0, en.TP)(e);
-    return { launchInGameActivity: (0, S.A)({ applicationId: t }) };
+    return { launchInGameActivity: (0, p.A)({ applicationId: t }) };
 }
 function e2() {
-    return (0, I.yK)([q.A], () => [...q.A.quests.values()]).some((e) => e.preview);
+    return (0, S.yK)([q.A], () => [...q.A.quests.values()]).some((e) => e.preview);
 }
 function e5() {
     return e2();
 }
 function e9(e) {
     let t = e?.userStatus != null && (0, $.gO)(e.userStatus, H.uF.ACTIVITY_PANEL),
-        n = eL(e ?? null),
+        n = eb(e ?? null),
         r = e?.userStatus?.claimedAt != null,
-        u = (0, I.bG)([q.A], () => null != q.A.questEnrollmentBlockedUntil, []);
+        u = (0, S.bG)([q.A], () => null != q.A.questEnrollmentBlockedUntil, []);
     return !t && !n && !r && !u;
 }
 function e6() {
-    let e = (0, I.yK)([q.A], () => [...q.A.quests.values()]);
-    return l.useMemo(() => e.filter((e) => e.preview), [e]);
+    let e = (0, S.yK)([q.A], () => [...q.A.quests.values()]);
+    return i.useMemo(() => e.filter((e) => e.preview), [e]);
 }
-function e7() {
-    let e = ei.pc;
-    return l.useMemo(
+function e8() {
+    let e = el.pc;
+    return i.useMemo(
         () =>
             e.map((e) => {
                 let [t, n] = e;
@@ -838,39 +856,39 @@ function e7() {
         [e],
     );
 }
-function e8() {
-    return l.useMemo(() => Object.keys(ei.kL).map((e) => ({ label: (0, j.Js)(ei.kL[e]), value: ei.kL[e] })), []);
+function e7() {
+    return i.useMemo(() => Object.keys(el.kL).map((e) => ({ label: (0, j.Js)(el.kL[e]), value: el.kL[e] })), []);
 }
 function e3(e) {
     let { selectedSortMethod: t, selectedFilters: n, numQuestsVisible: r } = e,
-        u = l.useRef(null),
-        i = l.useRef(null);
-    (l.useEffect(() => {
-        (w.default.track(el.HAw.QUEST_HOME_SORT_METHOD_CHANGED, { sort_method: t, previous_sort_method: u.current }),
+        u = i.useRef(null),
+        l = i.useRef(null);
+    (i.useEffect(() => {
+        (w.default.track(ei.HAw.QUEST_HOME_SORT_METHOD_CHANGED, { sort_method: t, previous_sort_method: u.current }),
             (u.current = t));
     }, [t]),
-        l.useEffect(() => {
+        i.useEffect(() => {
             let e = n.map((e) => e.filter);
-            (w.default.track(el.HAw.QUEST_HOME_FILTERS_CHANGED, {
+            (w.default.track(ei.HAw.QUEST_HOME_FILTERS_CHANGED, {
                 filters: e,
-                previous_filters: i.current ?? [],
+                previous_filters: l.current ?? [],
                 num_quests_visible: r,
             }),
-                (i.current = e));
+                (l.current = e));
         }, [n, r]));
 }
 function e4(e) {
-    return l.useMemo(() => b.default.getCurrentUser()?.isStaff() === !0, []) || e.preview;
+    return i.useMemo(() => P.default.getCurrentUser()?.isStaff() === !0, []) || e.preview;
 }
 function te(e, t) {
     let n = e.userStatus?.completedAt != null;
     return e.userStatus?.enrolledAt != null && !n && Date.now() - new Date(e.userStatus?.enrolledAt).getTime() > t;
 }
 function tt(e) {
-    let t = (0, I.bG)([q.A], () => q.A.quests),
+    let t = (0, S.bG)([q.A], () => q.A.quests),
         n = e?.questIds,
         r = (0, h.kV)(e);
-    return l.useMemo(() => {
+    return i.useMemo(() => {
         if (null == n) return { shelfQuests: [], isShelfEnabled: r };
         let e = n
             .map((e) => t.get(e))
@@ -880,18 +898,18 @@ function tt(e) {
     }, [t, n, r]);
 }
 function tn(e) {
-    let t = (0, I.bG)([q.A], () => q.A.quests),
+    let t = (0, S.bG)([q.A], () => q.A.quests),
         n = e?.id,
-        r = (0, I.bG)([m.A], () => null != n && m.A.isClaimingQuestSeriesReward(n)),
+        r = (0, S.bG)([I.A], () => null != n && I.A.isClaimingQuestSeriesReward(n)),
         u = e?.questIds,
-        i = e?.questSeries,
+        l = e?.questSeries,
         o = e?.features.includes(E.v.REWARDED_QUEST_SERIES) ?? !1;
-    return l.useMemo(() => {
-        if (!o || null == i || null == u || 0 === u.length) return null;
+    return i.useMemo(() => {
+        if (!o || null == l || null == u || 0 === u.length) return null;
         let e = u.map((e) => t.get(e));
         if (!e.every(M.Vq)) return null;
-        let { rewardQuest: n } = i,
-            l = n.userStatus,
+        let { rewardQuest: n } = l,
+            i = n.userStatus,
             a = new Set(e.filter((e) => e.userStatus?.completedAt != null).map((e) => e.id));
         return {
             quests: e,
@@ -899,21 +917,21 @@ function tn(e) {
             completedCount: a.size,
             totalCount: e.length,
             isAllCompleted: a.size === e.length,
-            isClaimed: l?.claimedAt != null,
+            isClaimed: i?.claimedAt != null,
             isClaiming: r,
             rewardsConfig: n.config.rewardsConfig,
             rewardQuest: n,
-            rewardUserStatus: l,
+            rewardUserStatus: i,
         };
-    }, [o, i, u, t, r]);
+    }, [o, l, u, t, r]);
 }
 function tr(e) {
-    let t = L.H1.useSetting(),
+    let t = b.H1.useSetting(),
         n = e.userStatus?.enrolledAt != null;
-    return l.useCallback(() => {
+    return i.useCallback(() => {
         if (n) return;
         let r = t ? T.w.AD_IMPRESSION_QUEST_BAR_OPT_OUT : T.w.AD_IMPRESSION_QUEST_BAR_OPT_IN;
-        (0, N.hs)(r, { quest_id: e.id });
+        (0, v.hs)(r, { quest_id: e.id });
     }, [t, n, e.id]);
 }
 (y.A.Millis.HOUR, y.A.Millis.MINUTE);

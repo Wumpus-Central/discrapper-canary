@@ -24,8 +24,8 @@ var i = n(477900),
     R = n(334463),
     L = n(309010),
     y = n(531685),
-    D = n(403362),
-    b = n(652215),
+    b = n(403362),
+    D = n(652215),
     v = n(5867),
     P = n(806931),
     M = n(165610),
@@ -152,7 +152,7 @@ let w = (0, a.Fe)({
                 n.e(951811),
                 n.e(151016),
                 n.e(591591),
-                n.e(787672),
+                n.e(661852),
                 n.e(910006),
                 n.e(401590),
                 n.e(243710),
@@ -178,7 +178,7 @@ let w = (0, a.Fe)({
         webpackId: 677793,
         name: "ConjureAppPictureInPictures",
     }),
-    G = { [b.o1q.VIDEO]: C.A, [b.o1q.ACTIVITY]: E.A, [b.o1q.FRAME]: p.A },
+    G = { [D.o1q.VIDEO]: C.A, [D.o1q.ACTIVITY]: E.A, [D.o1q.FRAME]: p.A },
     x = { minWidth: P.mn[P.R8.VIDEO], maxWidth: P.cF[P.R8.VIDEO] },
     k = [];
 class F extends r.PureComponent {
@@ -249,8 +249,8 @@ class F extends r.PureComponent {
 let B = l.Ay.connectStores([S.A, d.Ay, y.A, O.A, L.Ay, R.A, A.A, N.Ay, h.A], (e) => {
     let t,
         { popoutWindowKey: n, popoutWindowHasTitleBar: i = !1, showConjureAppPictureInPictures: r = !1 } = e,
-        a = S.A.getWindowOpen(b.MLl.CHANNEL_CALL_POPOUT),
-        l = S.A.getWindowOpen(b.MLl.ACTIVITY_POPOUT),
+        a = S.A.getWindowOpen(D.MLl.CHANNEL_CALL_POPOUT),
+        l = S.A.getWindowOpen(D.MLl.ACTIVITY_POPOUT),
         o = d.Ay.getCurrentEmbeddedActivity(),
         E = (0, u.H)(o?.location),
         p = null != o && !(0, _.A)(E, O.A, L.Ay),
@@ -264,7 +264,7 @@ let B = l.Ay.connectStores([S.A, d.Ay, y.A, O.A, L.Ay, R.A, A.A, N.Ay, h.A], (e)
         F = !!G && S.A.isWindowFullScreen(n),
         B = y.A.windowSize();
     G && (B = null == x ? B : { width: x.innerWidth, height: x.innerHeight });
-    let V = G ? b.BRT.POPOUT : b.BRT.APP;
+    let V = G ? D.BRT.POPOUT : D.BRT.APP;
     t =
         (null != o && l) || (G && p) || (G && null != U)
             ? null
@@ -277,9 +277,9 @@ let B = l.Ay.connectStores([S.A, d.Ay, y.A, O.A, L.Ay, R.A, A.A, N.Ay, h.A], (e)
               : null;
     let H = Array.from(R.A.pipWindows.values()),
         j = R.A.pipWidth(P.R8.VIDEO),
-        W = H.find((e) => e.component === b.o1q.VIDEO),
-        Y = H.find((e) => e.component === b.o1q.ACTIVITY),
-        K = [W, Y, H.find((e) => e.component === b.o1q.FRAME)].filter(D.Vq),
+        W = H.find((e) => e.component === D.o1q.VIDEO),
+        Y = H.find((e) => e.component === D.o1q.ACTIVITY),
+        K = [W, Y, H.find((e) => e.component === D.o1q.FRAME)].filter(b.Vq),
         $ = N.Ay.callChatSidebarWidth,
         z = L.Ay.getVoiceChannelId(),
         X = L.Ay.getChannelId() === z,

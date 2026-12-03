@@ -5818,6 +5818,46 @@
     }
   },
   {
+    "name": "2026-11-quest-home-bounties-shared-ad-refresh",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": false
+      },
+      "2": {
+        "enabled": false
+      },
+      "3": {
+        "enabled": false
+      },
+      "4": {
+        "enabled": false
+      },
+      "5": {
+        "enabled": false
+      },
+      "6": {
+        "enabled": false
+      },
+      "7": {
+        "enabled": false
+      },
+      "8": {
+        "enabled": false
+      },
+      "9": {
+        "enabled": false
+      }
+    }
+  },
+  {
     "name": "2026-11-quest-home-hero-shared-ad-refresh",
     "kind": "user",
     "defaultConfig": {

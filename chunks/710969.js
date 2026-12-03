@@ -44,8 +44,9 @@ function g(e, t) {
         return null != n ? p(n) : null;
     })(e, t);
     if (null != n) return n;
-    let i = a.A.getAdDecisionsForPlacement(e)[0] ?? null;
-    return null == i ? null : p(i);
+    let r = a.A.getAdDecisionsForPlacement(e),
+        s = m.has(e) ? r.find((e) => e.creative?.type === i.p.BOUNTY && e.creative.bounty.id === t) : r[0];
+    return null == s ? null : p(s);
 }
 n.d(
     t,

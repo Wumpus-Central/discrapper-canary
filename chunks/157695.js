@@ -95,44 +95,45 @@ let y = new L(E.h, {
     QUESTS_FETCH_QUEST_TO_DELIVER_SUCCESS: function (e) {
         let {
             quest: t,
-            creative: n,
-            isNoFill: i,
-            noFillAdContentId: d,
-            placement: c,
-            adDecisionData: u,
-            adContext: _,
-            responseTtlSeconds: E,
-            metadataSealed: A,
-            trafficMetadataSealed: f,
-            provenanceMetadataSealed: I,
-            fetchedAt: p,
+            adDecisions: n,
+            creative: i,
+            isNoFill: d,
+            noFillAdContentId: c,
+            placement: u,
+            adDecisionData: _,
+            adContext: E,
+            responseTtlSeconds: A,
+            metadataSealed: f,
+            trafficMetadataSealed: I,
+            provenanceMetadataSealed: p,
+            fetchedAt: m,
         } = e;
         ((r = Date.now()),
-            C(c, !1),
+            C(u, !1),
             (s = new Map(s)),
-            !0 === i && null == t && u?.decision_id != null
-                ? s.set(c, {
-                      decisionId: u.decision_id,
-                      adContentId: d ?? void 0,
-                      metadataSealed: A,
-                      trafficMetadataSealed: f,
-                      fetchedAt: p,
-                      ttlMillis: (0, h.Ce)(E),
+            !0 === d && null == t && _?.decision_id != null
+                ? s.set(u, {
+                      decisionId: _.decision_id,
+                      adContentId: c ?? void 0,
+                      metadataSealed: f,
+                      trafficMetadataSealed: I,
+                      fetchedAt: m,
+                      ttlMillis: (0, h.Ce)(A),
                   })
-                : s.delete(c),
-            l.get(c)?.succeed(),
-            o.delete(c));
-        let m = {
-            creative: n ?? null,
-            fetchedAt: p,
-            ttlMillis: (0, h.Ce)(E),
-            adDecisionData: u,
-            adContext: _,
-            metadataSealed: A,
-            trafficMetadataSealed: f,
-            provenanceMetadataSealed: I,
+                : s.delete(u),
+            l.get(u)?.succeed(),
+            o.delete(u));
+        let g = {
+            creative: i ?? null,
+            fetchedAt: m,
+            ttlMillis: (0, h.Ce)(A),
+            adDecisionData: _,
+            adContext: E,
+            metadataSealed: f,
+            trafficMetadataSealed: I,
+            provenanceMetadataSealed: p,
         };
-        (a = new Map(a)).set(c, [m]);
+        (a = new Map(a)).set(u, n ?? [g]);
     },
     QUESTS_FETCH_QUEST_TO_DELIVER_FAILURE: function (e) {
         let { placement: t } = e;
