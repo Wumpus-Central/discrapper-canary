@@ -33,6 +33,7 @@ n.d(
     t,
     {},
     {
+        $I: 18e5,
         C2: i,
         Sw: function (e, t) {
             switch (t.type) {

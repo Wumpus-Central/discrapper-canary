@@ -711,7 +711,7 @@ if (null == e5 || "0.0.0" !== e5.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e7 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new eY.A().log(
-    `[BUILD INFO] Release Channel: ${e7}, Build Number: 685510, Version Hash: 60afd7490bc39b3b45448e4397b95cc1f726c2a2`,
+    `[BUILD INFO] Release Channel: ${e7}, Build Number: 685526, Version Hash: e4a60ebcbef3b095068fe8aaa80447f2ba41b537`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eT.A.initBasic(),
@@ -783,7 +783,7 @@ let e7 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "685510";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "685526";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || eB.Ay.setCrashInformation(ew.du.BuildNumber, r);
         let s = eH?.processUtils?.getLastCrash;
@@ -17060,7 +17060,7 @@ let pp = "isHideDevBanner",
                     className: td()(pI.Wz, pI.mr),
                     children: [
                         (0, b.jsx)(ph, { className: pI.Kk }),
-                        tN.intl.format(tN.t.uyrfYF, { buildNumber: "685510" }),
+                        tN.intl.format(tN.t.uyrfYF, { buildNumber: "685526" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })
@@ -29593,8 +29593,7 @@ class Oc extends nc.A {
                     null != Od && clearTimeout(Od),
                     (Od = setTimeout(() => e(), 15 * iu.A.Millis.MINUTE)));
             })(!0),
-            Oo.A.getGuildChannelScores(),
-            Oo.A.getRecommendedGuilds());
+            (0, Ol.SL)("ICYMIManager") || (Oo.A.getGuildChannelScores(), Oo.A.getRecommendedGuilds()));
     }
 }
 let Ou = new Oc();

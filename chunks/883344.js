@@ -585,6 +585,16 @@ let eF = new ek(a.h, {
                     }),
                 discoverItems: i,
             });
+        if (
+            null != d &&
+            0 === c.discoverItems.length &&
+            eI.items.length > 0 &&
+            null != eI.loadedAt &&
+            Date.now() - eI.loadedAt < R.$I
+        ) {
+            ((eI = { ...eI, status: "success", retryAfterAt: null }), (ep = d));
+            return;
+        }
         ((W = c.items),
             null != d && ((eI = (0, R.Sw)(eI, { type: "success", items: c.discoverItems, loadId: a })), (ep = d)),
             ey(),
