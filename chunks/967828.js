@@ -1,13 +1,13 @@
-var a = o(323384),
-    l = o(757789),
-    d = o(26137),
-    p = o(430392),
-    u = o(231483);
-let r = {
-    app: a.AppsIcon,
-    overlay: l.WindowTopIcon,
-    profile_widget: d.UserCircleIcon,
-    bot: p.RobotIcon,
-    automod: u.ShieldIcon,
+var p = e(323384),
+    a = e(757789),
+    i = e(26137),
+    r = e(430392),
+    l = e(231483);
+let n = {
+    app: p.AppsIcon,
+    overlay: a.WindowTopIcon,
+    profile_widget: i.UserCircleIcon,
+    bot: r.RobotIcon,
+    automod: l.ShieldIcon,
 };
-o.d(e, {}, { d: r });
+e.d(o, {}, { d: n });

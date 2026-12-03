@@ -13,8 +13,8 @@ var o,
     new i.A("Clips"),
     s.A.Millis.SECOND,
     s.A.Millis.DAY);
-var f = (((l = {}).TEXT = "text"), (l.IMAGE = "image"), l);
-let c = { none: 0, small: 1 / 16, medium: 1 / 8, large: 0.25 },
+var c = (((l = {}).TEXT = "text"), (l.IMAGE = "image"), l);
+let f = { none: 0, small: 1 / 16, medium: 1 / 8, large: 0.25 },
     d = { none: 0, small: 0.02, medium: 0.05, large: 0.1 },
     u = Promise.allSettled(
         [
@@ -57,14 +57,14 @@ self.addEventListener("message", async (e) => {
             t.map((e) =>
                 (function (e, t, r, a) {
                     switch (e.type) {
-                        case f.TEXT:
+                        case c.TEXT:
                             return (async function (e, t, r, a) {
                                 let { canvas: n, ctx: o } = h(t, r);
                                 await u;
                                 let { text: l, style: i, position: s } = e.data,
-                                    f = i.fontSize * r,
-                                    d = c[i.strokeWidth] * f;
-                                ((o.font = `700 ${f}px ${a}`),
+                                    c = i.fontSize * r,
+                                    d = f[i.strokeWidth] * c;
+                                ((o.font = `700 ${c}px ${a}`),
                                     (o.textAlign = "center"),
                                     (o.textBaseline = "alphabetic"));
                                 let { fontBoundingBoxAscent: p, fontBoundingBoxDescent: y } = o.measureText(l),
@@ -83,7 +83,7 @@ self.addEventListener("message", async (e) => {
                                     w(n)
                                 );
                             })(e, t, r, a);
-                        case f.IMAGE:
+                        case c.IMAGE:
                             return (async function (e, t, r) {
                                 let { canvas: a, ctx: n } = h(t, r),
                                     {
@@ -91,8 +91,8 @@ self.addEventListener("message", async (e) => {
                                         position: l,
                                         widthFraction: i,
                                         rotationDeg: s,
-                                        naturalWidth: f,
-                                        naturalHeight: c,
+                                        naturalWidth: c,
+                                        naturalHeight: f,
                                     } = e.data,
                                     u = await createImageBitmap(
                                         (function (e) {
@@ -106,7 +106,7 @@ self.addEventListener("message", async (e) => {
                                     );
                                 try {
                                     let a = i * t,
-                                        o = a / (f / c),
+                                        o = a / (c / f),
                                         p = g(s),
                                         h = d[e.data.shadow ?? "none"];
                                     if (h > 0) {

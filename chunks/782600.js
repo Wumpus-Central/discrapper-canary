@@ -89,13 +89,13 @@ function M(e) {
         ],
     });
 }
-var R = n(747016),
-    D = n(24898),
+var D = n(747016),
+    R = n(24898),
     O = n(495867),
     x = n(129230),
     L = n(652215),
-    w = n(792996),
-    U = n(193221);
+    U = n(792996),
+    w = n(193221);
 class P extends l.PureComponent {
     _initTimeout = new h.Ep();
     _silenceTimeout = new h.Ep();
@@ -106,13 +106,13 @@ class P extends l.PureComponent {
         this._initTimeout.start(1e3, this.setupVoiceActivity);
     }
     setupVoiceActivity = () => {
-        D.Ay.getMediaEngine().on(c.bg.VoiceActivity, this.handleVoiceActivity);
+        R.Ay.getMediaEngine().on(c.bg.VoiceActivity, this.handleVoiceActivity);
     };
     componentWillUnmount() {
         (this._initTimeout.stop(),
             this._silenceTimeout.stop(),
             this._micTestStop(),
-            D.Ay.getMediaEngine().removeListener(c.bg.VoiceActivity, this.handleVoiceActivity));
+            R.Ay.getMediaEngine().removeListener(c.bg.VoiceActivity, this.handleVoiceActivity));
     }
     handleVoiceActivity = (e) => {
         let { isMicTesting: t } = this.state;
@@ -148,10 +148,10 @@ class P extends l.PureComponent {
             this.setState({ isMicTesting: !0, isDetectingInput: !0, didDeafenUser: h }),
             x.default.track(L.HAw.MIC_TESTING_STARTED, {
                 input_device_name: t,
-                input_device_hardware_id: (0, R.A)(n),
+                input_device_hardware_id: (0, D.A)(n),
                 input_device_volume: i,
                 output_device_name: r,
-                output_device_hardware_id: (0, R.A)(l),
+                output_device_hardware_id: (0, D.A)(l),
                 output_device_volume: s,
                 input_mode: a,
                 input_sensitivity_is_automatic: o,
@@ -182,11 +182,11 @@ class P extends l.PureComponent {
             : (0, r.jsx)("span", {
                   "aria-live": "polite",
                   "aria-atomic": "true",
-                  className: U.b_,
+                  className: w.b_,
                   children: (0, r.jsx)(f.E, {
                       variant: "body-xs/normal",
                       color: "text-subtle",
-                      className: U.Qe,
+                      className: w.Qe,
                       children: n ? (i ? e : t) : void 0,
                   }),
               });
@@ -209,24 +209,24 @@ class P extends l.PureComponent {
                 helpText: E,
             } = this.props,
             { isMicTesting: S, volume: C, isDetectingInput: _ } = this.state,
-            N = e && !S ? w.intl.string(w.t["9viE2A"]) : null;
+            N = e && !S ? U.intl.string(U.t["9viE2A"]) : null;
         S && e && !d && this._micTestStop();
         let T = s.length >= l.length ? s : l;
         return (0, r.jsxs)("div", {
-            className: a()(U.kL, m),
+            className: a()(w.kL, m),
             children: [
                 (0, r.jsx)(g.D, {
                     label: t ?? void 0,
                     hideLabel: I,
                     description: I ? null : n,
                     children: (0, r.jsxs)("div", {
-                        className: a()(U.ak, { [U.mi]: I, [U.EX]: "sm" === u }),
+                        className: a()(w.ak, { [w.mi]: I, [w.EX]: "sm" === u }),
                         children: [
                             !I &&
                                 (0, r.jsxs)(r.Fragment, {
                                     children: [
                                         (0, r.jsx)("div", {
-                                            className: U.km,
+                                            className: w.km,
                                             "aria-hidden": !0,
                                             children: (0, r.jsx)(A.$, {
                                                 buttonRef: h,
@@ -282,22 +282,22 @@ function b(e) {
             outputVolume: a,
             inputMode: o,
             isDeafened: c,
-        } = (0, d.cf)([D.Ay], () => {
-            let e = D.Ay.getInputDeviceId(),
-                t = D.Ay.getInputDevices(),
+        } = (0, d.cf)([R.Ay], () => {
+            let e = R.Ay.getInputDeviceId(),
+                t = R.Ay.getInputDevices(),
                 n = u().find(t, (t) => {
                     let { id: n } = t;
                     return n === e;
                 }),
-                i = D.Ay.getOutputDeviceId(),
-                r = D.Ay.getOutputDevices(),
+                i = R.Ay.getOutputDeviceId(),
+                r = R.Ay.getOutputDevices(),
                 l = u().find(r, (e) => {
                     let { id: t } = e;
                     return t === i;
                 }),
-                { threshold: s, autoThreshold: a } = D.Ay.getModeOptions(),
-                o = D.Ay.getInputVolume(),
-                d = D.Ay.getOutputVolume();
+                { threshold: s, autoThreshold: a } = R.Ay.getModeOptions(),
+                o = R.Ay.getInputVolume(),
+                d = R.Ay.getOutputVolume();
             return {
                 inputDevice: n,
                 outputDevice: l,
@@ -305,8 +305,8 @@ function b(e) {
                 autoThreshold: a,
                 inputVolume: o,
                 outputVolume: d,
-                inputMode: D.Ay.getMode(),
-                isDeafened: D.Ay.isSelfDeaf(),
+                inputMode: R.Ay.getMode(),
+                isDeafened: R.Ay.isSelfDeaf(),
             };
         }),
         h = (0, d.bG)([O.A], () => O.A.isConnected()),

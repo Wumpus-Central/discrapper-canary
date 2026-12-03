@@ -1,7 +1,7 @@
 (r(323874), r(14289), r(35956));
 var n = r(477900),
-    l = r(582128),
-    a = r(834730),
+    a = r(582128),
+    l = r(834730),
     i = r(289873),
     o = r(285796),
     s = r(666476),
@@ -11,12 +11,12 @@ var n = r(477900),
     f = r(258576),
     m = r(792996),
     p = r(153171);
-function g(e, t, r, n) {
-    let l = (0, c.GU)(e, t).length,
-        a = r.map((e) => {
+function h(e, t, r, n) {
+    let a = (0, c.GU)(e, t).length,
+        l = r.map((e) => {
             let t = (0, d.Ft)(e),
                 r = { name: e.name, contentType: t };
-            if (l++ >= 10) return { draft: { ...r, status: "error", errorText: (0, d.XV)() } };
+            if (a++ >= 10) return { draft: { ...r, status: "error", errorText: (0, d.XV)() } };
             switch ((0, d.R9)(e, t)) {
                 case "too-large":
                     return { draft: { ...r, status: "error", errorText: (0, c.iW)(t) } };
@@ -31,12 +31,12 @@ function g(e, t, r, n) {
                         },
                     };
                 case "fits": {
-                    let l = s.XB.has(t) ? URL.createObjectURL(e) : void 0;
-                    return { draft: { ...r, status: "uploading", previewUrl: l }, upload: () => n(e) };
+                    let a = s.XB.has(t) ? URL.createObjectURL(e) : void 0;
+                    return { draft: { ...r, status: "uploading", previewUrl: a }, upload: () => n(e) };
                 }
             }
         });
-    (0, c.fD)(e, t, a);
+    (0, c.fD)(e, t, l);
 }
 r.d(
     t,
@@ -44,17 +44,17 @@ r.d(
     {
         FM: function (e) {
             let { projectId: t, surface: r, onUploadFile: n } = e,
-                a = (0, c.G)(t, r),
-                i = l.useCallback((e) => g(t, r, e, n), [t, r, n]),
+                l = (0, c.G)(t, r),
+                i = a.useCallback((e) => h(t, r, e, n), [t, r, n]),
                 o = (0, d.sm)(i),
-                s = l.useCallback((e) => (0, c.XR)(t, r, e), [t, r]),
-                u = l.useCallback(() => (0, c.lc)(t, r), [t, r]);
+                s = a.useCallback((e) => (0, c.XR)(t, r, e), [t, r]),
+                u = a.useCallback(() => (0, c.lc)(t, r), [t, r]);
             return {
-                drafts: a,
+                drafts: l,
                 addFiles: i,
                 pasteFiles: o,
                 removeDraft: s,
-                settled: a.every((e) => "ready" === e.status),
+                settled: l.every((e) => "ready" === e.status),
                 takeRefs: u,
             };
         },
@@ -65,7 +65,7 @@ r.d(
                 thumbSrc: t.previewUrl,
                 subText:
                     "error" === t.status
-                        ? (0, n.jsx)(a.E, {
+                        ? (0, n.jsx)(l.E, {
                               variant: "body-xs/normal",
                               color: "text-feedback-critical",
                               children: t.errorText,
@@ -85,6 +85,6 @@ r.d(
                 ],
             });
         },
-        gn: g,
+        gn: h,
     },
 );

@@ -32,15 +32,15 @@ var T = n(652215),
     y = n(473718);
 let v = { [T.vkP.CONNECTED]: y.nf, [T.vkP.CONNECTING]: y._6, [T.vkP.ERROR]: y.Il },
     M = { [T.bFR.FINE]: y.LP, [T.bFR.AVERAGE]: y.mq, [T.bFR.BAD]: y.yA, [T.bFR.UNKNOWN]: null },
-    R = {
+    D = {
         [T.bFR.FINE]: a.ConnectionFineIcon,
         [T.bFR.AVERAGE]: o.ConnectionAverageIcon,
         [T.bFR.BAD]: u.ConnectionBadIcon,
         [T.bFR.UNKNOWN]: d.ConnectionUnknownIcon,
     };
-function D(e) {
+function R(e) {
     let { quality: t, largePing: n, ...r } = e,
-        l = R[t];
+        l = D[t];
     return (0, i.jsx)(l, { className: s()(y.hU, { [y.kV]: n }), ...r });
 }
 function O(e) {
@@ -61,10 +61,10 @@ function x(e) {
             statusAccessory: C,
         } = e,
         _ = r.useRef(null),
-        R = l === T.S7L.RTC_CONNECTED,
+        D = l === T.S7L.RTC_CONNECTED,
         x = r.useCallback((e) => (0, i.jsx)(m.A, { ...e, channelId: u }), [u]),
-        { connectionStatus: L, connectionStatusText: w } = I.A.getStatus(l, S),
-        U = (0, g.KN)("RTCConnectionStatus");
+        { connectionStatus: L, connectionStatusText: U } = I.A.getStatus(l, S),
+        w = (0, g.KN)("RTCConnectionStatus");
     return (0, i.jsxs)("div", {
         className: y.pe,
         children: [
@@ -79,7 +79,7 @@ function x(e) {
                         let { onClick: r } = e;
                         return (0, i.jsxs)(i.Fragment, {
                             children: [
-                                R &&
+                                D &&
                                     (0, i.jsx)(h.m, {
                                         text: t !== T.bFR.UNKNOWN && null != n ? `${n.toFixed(0)} ms` : null,
                                         children: (0, i.jsx)(f.D, {
@@ -87,13 +87,13 @@ function x(e) {
                                             onClick: (e) => {
                                                 ((0, p.XJ)(A.A.RTC_PANEL, p.OP.CONNECTION_STATUS), r(e));
                                             },
-                                            children: (0, i.jsx)(D, { quality: t, largePing: d }),
+                                            children: (0, i.jsx)(R, { quality: t, largePing: d }),
                                         }),
                                     }),
                                 (0, i.jsxs)("div", {
                                     className: y.ei,
                                     children: [
-                                        d && U
+                                        d && w
                                             ? null
                                             : (0, i.jsx)(O, {
                                                   accessory: C,
@@ -102,7 +102,7 @@ function x(e) {
                                                           ((0, p.XJ)(A.A.RTC_PANEL, p.OP.CONNECTION_STATUS), r(e));
                                                       },
                                                       children: (0, i.jsx)(N, {
-                                                          text: w,
+                                                          text: U,
                                                           textVariant: E,
                                                           hasVideo: S,
                                                           className: v[L],
@@ -111,7 +111,7 @@ function x(e) {
                                                   }),
                                               }),
                                         d
-                                            ? (0, i.jsx)(O, { accessory: U ? C : null, enlarged: !0, children: o })
+                                            ? (0, i.jsx)(O, { accessory: w ? C : null, enlarged: !0, children: o })
                                             : null,
                                     ],
                                 }),

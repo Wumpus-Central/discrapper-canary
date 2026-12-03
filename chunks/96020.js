@@ -48,8 +48,8 @@ function T(e) {
 var y = n(819027),
     v = n(652215),
     M = n(621380),
-    R = n(731854),
-    D = n(792996),
+    D = n(731854),
+    R = n(792996),
     O = n(160100),
     x = n(788066);
 function L(e) {
@@ -59,8 +59,8 @@ function L(e) {
             onSelect: r,
             onClose: N,
             maybeRenderPTTCheckbox: L = !1,
-            renderDeafenCheckbox: w = !1,
-            renderInputProfiles: U = !1,
+            renderDeafenCheckbox: U = !1,
+            renderInputProfiles: w = !1,
             renderOutputDevices: P = !1,
             renderOutputVolume: b = !1,
             renderInputDevices: G = !1,
@@ -76,15 +76,15 @@ function L(e) {
         properties: { location_stack: H },
     });
     let B = (0, y.A)(t),
-        W = (0, g.H)({ deviceType: R.oh.AUDIO_INPUT, analyticsLocations: H, asSubmenu: !0 }),
-        Y = (0, g.H)({ deviceType: R.oh.AUDIO_OUTPUT, analyticsLocations: H, asSubmenu: !0 }),
+        W = (0, g.H)({ deviceType: D.oh.AUDIO_INPUT, analyticsLocations: H, asSubmenu: !0 }),
+        Y = (0, g.H)({ deviceType: D.oh.AUDIO_OUTPUT, analyticsLocations: H, asSubmenu: !0 }),
         z = (0, s.bG)([S.Ay], () => S.Ay.getActiveInputProfile()),
         K = (0, m.A)(H),
         $ = (0, I.A)(H),
         q = (0, E.A)(H),
         J = a.x.DEFAULT,
-        Z = S.Ay.isSelfDeaf(J),
-        X = (0, p.Ay)("AudioDeviceMenu"),
+        X = S.Ay.isSelfDeaf(J),
+        Z = (0, p.Ay)("AudioDeviceMenu"),
         Q = (0, s.bG)([A.A], () => A.A.isSpatialAudioEnabled()),
         ee = (0, s.bG)([S.Ay], () => S.Ay.getMode()),
         et = ee === v.TBI.VOICE_ACTIVITY ? v.TBI.PUSH_TO_TALK : v.TBI.VOICE_ACTIVITY,
@@ -104,10 +104,10 @@ function L(e) {
             onClose: N,
             navId: "audio-device-context",
             variant: "fixed",
-            "aria-label": D.intl.string(D.t.ZR1Ss6),
+            "aria-label": R.intl.string(R.t.ZR1Ss6),
             className: x.MK,
             children: [
-                (0, i.jsxs)(u.rX, { children: [G && W, U && K, P && Y] }),
+                (0, i.jsxs)(u.rX, { children: [G && W, w && K, P && Y] }),
                 (0, i.jsxs)(u.rX, {
                     children: [
                         F && $,
@@ -116,12 +116,12 @@ function L(e) {
                             (0, i.jsx)(u.aK, {
                                 id: "input-device-meter",
                                 interactive: !1,
-                                label: D.intl.string(D.t["ye+BAy"]),
+                                label: R.intl.string(R.t["ye+BAy"]),
                                 control: (e, t) =>
                                     (0, i.jsx)(T, {
                                         ...e,
                                         ref: t,
-                                        "aria-label": D.intl.string(D.t["ye+BAy"]),
+                                        "aria-label": R.intl.string(R.t["ye+BAy"]),
                                         location: { section: v.JJy.CONTEXT_MENU },
                                         containerClassName: x.Eq,
                                         notchClassName: x.CO,
@@ -137,35 +137,35 @@ function L(e) {
                             (0, i.jsx)(u.sL, {
                                 checked: ee === v.TBI.PUSH_TO_TALK,
                                 id: "input-mode",
-                                label: D.intl.string(D.t.Q8gkVL),
+                                label: R.intl.string(R.t.Q8gkVL),
                                 action: () => d.default.setMode(et, void 0, void 0, { analyticsLocations: H }),
                                 disabled: z === M.m.STUDIO,
                             }),
-                        w &&
+                        U &&
                             (0, i.jsx)(
                                 u.sL,
                                 {
                                     id: "deafen",
-                                    label: D.intl.string(D.t.wjcRFX),
+                                    label: R.intl.string(R.t.wjcRFX),
                                     action: () => d.default.toggleSelfDeaf({ context: J, location: "AudioDeviceMenu" }),
-                                    checked: Z,
+                                    checked: X,
                                 },
                                 "self-deafen",
                             ),
                         V &&
-                            X !== p.L3.HIDDEN &&
+                            Z !== p.L3.HIDDEN &&
                             (0, i.jsx)(u.sL, {
                                 id: "spatial-audio",
-                                label: D.intl.string(O.default.EWQJcc),
+                                label: R.intl.string(O.default.EWQJcc),
                                 checked: Q,
-                                disabled: (0, p.Xt)(X),
+                                disabled: (0, p.Xt)(Z),
                                 subtext: (function (e) {
                                     if ((0, p.Xt)(e))
-                                        return D.intl.format(
+                                        return R.intl.format(
                                             e === p.L3.BLOCKED_MONO_OUTPUT ? O.default.rOXfEw : O.default.O7Aa3Y,
                                             {},
                                         );
-                                })(X),
+                                })(Z),
                                 action: () => d.default.setSpatialAudio(!Q, H),
                             }),
                         k && B,

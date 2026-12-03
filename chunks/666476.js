@@ -3,16 +3,16 @@ let r = new Set(["image/png", "image/jpeg", "image/gif", "image/webp"]),
     i = 221552 == n.j ? 5242880 : null,
     o = 221552 == n.j ? 0x3200000 : null,
     u = 221552 == n.j ? 36e5 : null;
-function c(t) {
+function s(t) {
     return r.has(t) ? i : o;
 }
 n.d(
     a,
     {},
     {
-        Ju: c,
+        Ju: s,
         Oq: function (t, a) {
-            return t <= c(a);
+            return t <= s(a);
         },
         XB: r,
         aI: i,

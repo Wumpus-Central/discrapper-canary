@@ -70,9 +70,9 @@ let o = new i.A("Clips");
                     l.releaseUsedSamples(e, r.length);
                     let d = i.getTrackById(e),
                         c = u.getTrackById(e),
-                        f = l.getTrackById(e);
-                    if (null != f.edts) {
-                        let e = f.edts.elst;
+                        p = l.getTrackById(e);
+                    if (null != p.edts) {
+                        let e = p.edts.elst;
                         (d.add("edts").boxes.push(e), c.add("edts").boxes.push(e));
                     }
                     (delete s[e], 0 === Object.keys(s).length && t?.());
@@ -82,13 +82,13 @@ let o = new i.A("Clips");
             l.appendBuffer(r),
             l.flush(),
             await c);
-        let f = [],
-            p = u.getBuffer(),
-            m = [r, p];
+        let p = [],
+            f = u.getBuffer(),
+            m = [r, f];
         for (let [e, t] of Object.entries(n)) {
             let a = parseInt(e, 10),
                 r = t.getBuffer();
-            (f.push({ trackId: a, trackName: d[a], buffer: r }), m.push(r));
+            (p.push({ trackId: a, trackName: d[a], buffer: r }), m.push(r));
         }
-        self.postMessage({ videoBuffer: r, audioTracks: f, audioBuffer: p }, m);
+        self.postMessage({ videoBuffer: r, audioTracks: p, audioBuffer: f }, m);
     }));

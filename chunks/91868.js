@@ -103,7 +103,7 @@ function M(e) {
     let t = u.A.getDMFromUserId(e);
     return null != t && T(t);
 }
-class R extends r.Ay.Store {
+class D extends r.Ay.Store {
     static displayName = "FriendsWidgetMessagesStore";
     initialize() {
         (this.waitFor(u.A, I.A, a.A, d.Ay, c.A, h.A, p.A), v());
@@ -115,18 +115,18 @@ class R extends r.Ay.Store {
         return S.get(e);
     }
 }
-function D(e) {
+function R(e) {
     return (0, A.v$)(e, "FriendsWidgetMessagesStore");
 }
-let O = new R(
+let O = new D(
     s.h,
     __OVERLAY__
         ? {}
         : {
-              OVERLAY_FRIENDS_WIDGET_SET_FAVORITE: D(function (e) {
+              OVERLAY_FRIENDS_WIDGET_SET_FAVORITE: R(function (e) {
                   return e.tab === g.x.MESSAGES && T(e.targetId);
               }),
-              CHANNEL_SELECT: D(function (e) {
+              CHANNEL_SELECT: R(function (e) {
                   let t = e.channelId ?? null,
                       n = C;
                   C = t;
@@ -135,16 +135,16 @@ let O = new R(
                   let r = y();
                   return i || r;
               }),
-              MESSAGE_CREATE: D(function (e) {
+              MESSAGE_CREATE: R(function (e) {
                   if (e.optimistic) return !1;
                   let t = T(e.channelId),
                       n = y();
                   return t || n;
               }),
-              MESSAGE_ACK: D(function (e) {
+              MESSAGE_ACK: R(function (e) {
                   return T(e.channelId);
               }),
-              TYPING_START: D(function (e) {
+              TYPING_START: R(function (e) {
                   var t = e.channelId;
                   let n = new Set(I.A.getActiveNowChannelIds({ kind: I.u.Text })),
                       i = !1;
@@ -152,25 +152,25 @@ let O = new R(
                   for (let e of _) n.has(e) || (i = T(e) || i);
                   return ((_ = n), i);
               }),
-              RTC_CONNECTION_STATE: D(function () {
+              RTC_CONNECTION_STATE: R(function () {
                   return y();
               }),
-              VOICE_CHANNEL_SELECT: D(function () {
+              VOICE_CHANNEL_SELECT: R(function () {
                   return y();
               }),
-              USER_GUILD_SETTINGS_CHANNEL_UPDATE: D(y),
-              USER_GUILD_SETTINGS_GUILD_UPDATE: D(y),
-              USER_GUILD_SETTINGS_GUILD_AND_CHANNELS_UPDATE: D(y),
-              RELATIONSHIP_ADD: D(function (e) {
+              USER_GUILD_SETTINGS_CHANNEL_UPDATE: R(y),
+              USER_GUILD_SETTINGS_GUILD_UPDATE: R(y),
+              USER_GUILD_SETTINGS_GUILD_AND_CHANNELS_UPDATE: R(y),
+              RELATIONSHIP_ADD: R(function (e) {
                   return M(e.relationship.id);
               }),
-              RELATIONSHIP_REMOVE: D(function (e) {
+              RELATIONSHIP_REMOVE: R(function (e) {
                   return M(e.relationship.id);
               }),
-              RELATIONSHIP_UPDATE: D(function (e) {
+              RELATIONSHIP_UPDATE: R(function (e) {
                   return M(e.relationship.id);
               }),
-              RELATIONSHIP_PENDING_INCOMING_REMOVED: D(function (e) {
+              RELATIONSHIP_PENDING_INCOMING_REMOVED: R(function (e) {
                   let t = !1;
                   for (let e of h.A.getPrivateChannelIds()) {
                       let n = u.A.getChannel(e);
@@ -178,12 +178,12 @@ let O = new R(
                   }
                   return t;
               }),
-              OVERLAY_INITIALIZE: D(v),
-              POST_CONNECTION_OPEN: D(v),
-              CACHE_LOADED: D(v),
-              CACHE_LOADED_LAZY: D(v),
-              FRIENDS_LIST_POPOUT_MOUNTED: D(v),
-              LOGOUT: D(function () {
+              OVERLAY_INITIALIZE: R(v),
+              POST_CONNECTION_OPEN: R(v),
+              CACHE_LOADED: R(v),
+              CACHE_LOADED_LAZY: R(v),
+              FRIENDS_LIST_POPOUT_MOUNTED: R(v),
+              LOGOUT: R(function () {
                   let e = S.size() > 0;
                   return (S.clear(), (C = null), (_ = new Set()), e);
               }),

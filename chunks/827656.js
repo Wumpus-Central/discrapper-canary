@@ -1,53 +1,53 @@
-var t = l(477900);
-l(582128);
-var i = l(939249),
-    a = l(97808),
-    r = l(778712),
-    s = l(834730),
-    d = l(100663),
-    c = l(427262),
-    o = l(652215),
-    u = l(258576),
-    x = l(792996),
-    m = l(41799);
-l.d(
-    n,
+var l = n(477900);
+n(582128);
+var i = n(939249),
+    r = n(97808),
+    a = n(778712),
+    s = n(834730),
+    c = n(100663),
+    o = n(427262),
+    d = n(652215),
+    u = n(258576),
+    p = n(792996),
+    x = n(41799);
+n.d(
+    t,
     {},
     {
         A: function (e) {
-            let { creator: n, guildId: l, onClose: p } = e;
-            return (0, t.jsx)("div", {
-                className: m.qr,
+            let { creator: t, guildId: n, onClose: j } = e;
+            return (0, l.jsx)("div", {
+                className: x.qr,
                 children:
-                    null != n
-                        ? (0, t.jsxs)(i.D, {
-                              className: m.xL,
+                    null != t
+                        ? (0, l.jsxs)(i.D, {
+                              className: x.xL,
                               onClick: function () {
-                                  null != n &&
-                                      (p(),
-                                      (0, d.openUserProfileModal)({
-                                          userId: n.id,
-                                          guildId: l ?? void 0,
-                                          appContext: o.BRT.APP,
+                                  null != t &&
+                                      (j(),
+                                      (0, c.openUserProfileModal)({
+                                          userId: t.id,
+                                          guildId: n ?? void 0,
+                                          appContext: d.BRT.APP,
                                       }));
                               },
                               children: [
-                                  (0, t.jsx)(a.eu, {
-                                      src: n.getAvatarURL(l, 48),
-                                      size: r._3.SIZE_24,
+                                  (0, l.jsx)(r.eu, {
+                                      src: t.getAvatarURL(n, 48),
+                                      size: a._3.SIZE_24,
                                       "aria-hidden": !0,
                                   }),
-                                  (0, t.jsx)(s.E, {
+                                  (0, l.jsx)(s.E, {
                                       variant: "body-sm/normal",
                                       color: "text-subtle",
                                       lineClamp: 1,
-                                      children: x.intl.format(u.default.ThorDA, {
-                                          name: (0, t.jsx)(s.E, {
+                                      children: p.intl.format(u.default.ThorDA, {
+                                          name: (0, l.jsx)(s.E, {
                                               tag: "span",
-                                              className: m.Sq,
+                                              className: x.Sq,
                                               variant: "body-sm/normal",
                                               color: "text-strong",
-                                              children: (0, c.mG)(n),
+                                              children: (0, o.mG)(t),
                                           }),
                                       }),
                                   }),

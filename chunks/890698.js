@@ -1,12 +1,12 @@
-e.d(n, { wy: () => L, MF: () => j, $w: () => U, pL: () => N, PM: () => R, XY: () => T });
-var l = e(582128),
-    u = e(855986),
-    i = e(73153),
-    a = e(71393),
-    r = e(287809),
-    s = e(513425),
-    o = e(722701),
-    d = e(985751);
+l.d(n, { wy: () => L, MF: () => j, $w: () => U, pL: () => N, PM: () => R, XY: () => T });
+var e = l(582128),
+    u = l(855986),
+    i = l(73153),
+    a = l(71393),
+    r = l(287809),
+    s = l(513425),
+    o = l(722701),
+    d = l(985751);
 let c = { submittedAt: {} };
 function p(t, n) {
     return `${t}:${n}`;
@@ -26,18 +26,18 @@ class f extends u.Ay.DeviceSettingsStore {
 }
 let h = new f(i.h, {
     CONJURE_PUBLISH_EVAL_SUBMITTED: function (t) {
-        let { userId: n, projectId: e, stored: l } = t;
-        return !!l && ((c = { submittedAt: { ...c.submittedAt, [p(n, e)]: Date.now() } }), !0);
+        let { userId: n, projectId: l, stored: e } = t;
+        return !!e && ((c = { submittedAt: { ...c.submittedAt, [p(n, l)]: Date.now() } }), !0);
     },
     CONJURE_PUBLISH_EVAL_DISMISSED: function (t) {
-        let { userId: n, projectId: e } = t;
-        return ((c = { submittedAt: { ...c.submittedAt, [p(n, e)]: Date.now() } }), !0);
+        let { userId: n, projectId: l } = t;
+        return ((c = { submittedAt: { ...c.submittedAt, [p(n, l)]: Date.now() } }), !0);
     },
 });
-var g = e(786986);
+var g = l(786986);
 let A = { pending: null },
     b = A;
-class S extends u.Ay.PersistedStore {
+class _ extends u.Ay.PersistedStore {
     static displayName = "ConjurePublishEvalStore";
     static persistKey = "ConjurePublishEval";
     initialize(t) {
@@ -51,59 +51,59 @@ class S extends u.Ay.PersistedStore {
         return b.pending;
     }
 }
-function _(t) {
-    let { projectId: n, publishTurnId: e } = t,
-        { pending: l } = b;
-    return null != l && l.projectId === n && l.publishTurnId === e && ((b = { pending: null }), !0);
+function S(t) {
+    let { projectId: n, publishTurnId: l } = t,
+        { pending: e } = b;
+    return null != e && e.projectId === n && e.publishTurnId === l && ((b = { pending: null }), !0);
 }
-function I(t) {
+function m(t) {
     let { projectId: n } = t;
     return b.pending?.projectId === n && ((b = { pending: null }), !0);
 }
-let m = new S(i.h, {
+let P = new _(i.h, {
     CONJURE_PUBLISH_EVAL_PENDING: function (t) {
         let { pending: n } = t;
         return ((b = { pending: n }), !0);
     },
-    CONJURE_PUBLISH_EVAL_SUBMITTED: _,
-    CONJURE_PUBLISH_EVAL_DISMISSED: _,
-    CONJURE_PROJECT_DELETE_SUCCESS: I,
-    CONJURE_PUBLISH_EVAL_PROJECT_GONE: I,
+    CONJURE_PUBLISH_EVAL_SUBMITTED: S,
+    CONJURE_PUBLISH_EVAL_DISMISSED: S,
+    CONJURE_PROJECT_DELETE_SUCCESS: m,
+    CONJURE_PUBLISH_EVAL_PROJECT_GONE: m,
 });
-var E = e(991238),
-    P = e(722268),
-    w = e(258576),
-    v = e(792996);
+var I = l(991238),
+    E = l(722268),
+    w = l(258576),
+    v = l(792996);
 function C(t) {
     return g.n_.some((n) => null != t.getGuild(n));
 }
-let y = 221552 == e.j ? [] : null;
+let y = 221552 == l.j ? [] : null;
 function M(t, n) {
-    let e = (0, u.bG)(
-            [m, r.default, a.A],
+    let l = (0, u.bG)(
+            [P, r.default, a.A],
             () => {
-                let n = m.getPending();
+                let n = P.getPending();
                 return n?.projectId === t && n.userId === r.default.getCurrentUser()?.id && C(a.A) ? n : null;
             },
             [t],
         ),
-        i = null != e ? (0, g.YR)(e, n) : null,
-        s = l.useMemo(() => (null != e && null != i ? [i - e.createdAt, g.LJ] : y), [e, i]),
-        o = (0, d.r)(e?.createdAt ?? null, s);
-    return null == e || null == i || (0, g.tS)(e, o) ? { active: null, soaked: !1 } : { active: e, soaked: o >= i };
+        i = null != l ? (0, g.YR)(l, n) : null,
+        s = e.useMemo(() => (null != l && null != i ? [i - l.createdAt, g.LJ] : y), [l, i]),
+        o = (0, d.r)(l?.createdAt ?? null, s);
+    return null == l || null == i || (0, g.tS)(l, o) ? { active: null, soaked: !1 } : { active: l, soaked: o >= i };
 }
 function N(t) {
     return M(t, 0).active;
 }
-function T(t, n, e, u) {
-    let i = (0, P.yE)(t, n),
+function T(t, n, l, u) {
+    let i = (0, E.yE)(t, n),
         { active: a, soaked: r } = M(t, i?.openedAt ?? 0),
         s = null != a && i?.shownEvalId === a.publishTurnId,
-        o = null != i && r && (s || (!e && !u)) ? a : null,
+        o = null != i && r && (s || (!l && !u)) ? a : null,
         d = o?.publishTurnId;
     return (
-        l.useEffect(() => {
-            null != t && null != d && (0, P.qr)(t, d);
+        e.useEffect(() => {
+            null != t && null != d && (0, E.qr)(t, d);
         }, [t, d]),
         o
     );
@@ -111,9 +111,9 @@ function T(t, n, e, u) {
 function U(t) {
     let n = r.default.getCurrentUser()?.id;
     if (null == n || !C(a.A)) return;
-    let e = h.getSubmittedAt(n, t);
-    if (null != e && Date.now() - e < g.hr) return;
-    let l = Date.now();
+    let l = h.getSubmittedAt(n, t);
+    if (null != l && Date.now() - l < g.hr) return;
+    let e = Date.now();
     i.h.dispatch({
         type: "CONJURE_PUBLISH_EVAL_PENDING",
         pending: {
@@ -122,17 +122,17 @@ function U(t) {
             publishTurnId: (function (t) {
                 let n = s.A.getMessages(t);
                 for (let t = n.length - 1; t >= 0; t--) {
-                    let e = n[t];
-                    if ("assistant" === e.role) return e.turn_id ?? e.id;
+                    let l = n[t];
+                    if ("assistant" === l.role) return l.turn_id ?? l.id;
                 }
                 return n[n.length - 1]?.id ?? t;
             })(t),
-            createdAt: l,
-            showAfter: l + 12e4,
+            createdAt: e,
+            showAfter: e + 12e4,
         },
     });
 }
-let D = 221552 == e.j ? { quality: null, metExpectations: null, speed: null } : null,
+let D = 221552 == l.j ? { quality: null, metExpectations: null, speed: null } : null,
     G = { quality: w.default["N94/JU"], metExpectations: w.default["7mnit0"], speed: w.default["J/xftE"] };
 function L(t) {
     return v.intl.string(G[t]);
@@ -141,30 +141,30 @@ function j(t, n) {
     return v.intl.formatToPlainString(w.default.fML8aJ, { score: n, dimension: L(t) });
 }
 function R(t) {
-    let [n, e] = l.useState(D),
-        [u, a] = l.useState(""),
-        [r, s] = l.useState(!1),
-        [d, c] = l.useState(!1),
+    let [n, l] = e.useState(D),
+        [u, a] = e.useState(""),
+        [r, s] = e.useState(!1),
+        [d, c] = e.useState(!1),
         p = (function (t) {
-            let { quality: n, metExpectations: e, speed: l } = t;
-            return null != n && null != e && null != l ? { quality: n, metExpectations: e, speed: l } : null;
+            let { quality: n, metExpectations: l, speed: e } = t;
+            return null != n && null != l && null != e ? { quality: n, metExpectations: l, speed: e } : null;
         })(n),
-        f = l.useCallback((t, n) => {
-            e((e) => ({ ...e, [t]: n }));
+        f = e.useCallback((t, n) => {
+            l((l) => ({ ...l, [t]: n }));
         }, []),
-        h = l.useCallback(async () => {
+        h = e.useCallback(async () => {
             if (null != p && !r) {
                 (s(!0), c(!1));
                 try {
-                    await (async function (t, n, e) {
-                        let l = o.A.getPublishStatus(t.projectId)?.publishedRevision,
-                            u = await (0, E.yD)(t.projectId, {
+                    await (async function (t, n, l) {
+                        let e = o.A.getPublishStatus(t.projectId)?.publishedRevision,
+                            u = await (0, I.yD)(t.projectId, {
                                 publish_turn_id: t.publishTurnId,
-                                published_revision: l ?? null,
+                                published_revision: e ?? null,
                                 quality: n.quality,
                                 met_expectations: n.metExpectations,
                                 speed: n.speed,
-                                feedback: e.trim().slice(0, 2e3),
+                                feedback: l.trim().slice(0, 2e3),
                             });
                         if (!u.ok && "gone" !== u.error && "forbidden" !== u.error) throw Error(u.error);
                         i.h.dispatch({
@@ -180,7 +180,7 @@ function R(t) {
                 }
             }
         }, [p, u, t, r]),
-        A = l.useCallback(() => {
+        A = e.useCallback(() => {
             i.h.dispatch({
                 type: "CONJURE_PUBLISH_EVAL_DISMISSED",
                 userId: t.userId,

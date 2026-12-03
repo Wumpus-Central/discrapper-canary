@@ -84,8 +84,8 @@ function y() {
 }
 var v = n(179913),
     M = n(71393),
-    R = n(967198),
-    D = n(303634);
+    D = n(967198),
+    R = n(303634);
 let O = {
     "voice-conversations": function (e) {
         return (0, i.jsx)(E, {
@@ -97,7 +97,7 @@ let O = {
         });
     },
     "writing-messages": function (e) {
-        let t = (0, d.bG)([M.A, R.A], () => M.A.getGuild(R.A.getGuildId()))?.name;
+        let t = (0, d.bG)([M.A, D.A], () => M.A.getGuild(D.A.getGuildId()))?.name;
         return (0, i.jsx)(E, {
             ...e,
             graphicSrc:
@@ -202,30 +202,30 @@ class x extends r.PureComponent {
             m = { left: null != A ? r.x + A : void 0, top: null != p ? r.y + p : void 0 };
         function E(e) {
             let t = n && !e;
-            return { [D.bW]: t, [D.EO]: !t, [D.TX]: d };
+            return { [R.bW]: t, [R.EO]: !t, [R.TX]: d };
         }
         let S = (e, t) => {
                 let r;
                 return (0, i.jsx)(c.D, {
                     ...e,
                     "aria-label": I.intl.string(I.t.IyCzIF),
-                    className: D.q3,
+                    className: R.q3,
                     style: m,
                     innerRef: this.contentRef,
                     children: (0, i.jsxs)("div", {
-                        className: s()(D.Mp, E(t)),
+                        className: s()(R.Mp, E(t)),
                         children: [
                             ((r = n && !t),
                             !0 !== d
                                 ? null
                                 : (0, i.jsxs)("div", {
                                       children: [
-                                          (0, i.jsx)("div", { className: s()(D.Mn, { [D.bW]: r, [D.EO]: !r }) }),
-                                          (0, i.jsx)("div", { className: s()(D.sQ, { [D.bW]: r, [D.EO]: !r }) }),
+                                          (0, i.jsx)("div", { className: s()(R.Mn, { [R.bW]: r, [R.EO]: !r }) }),
+                                          (0, i.jsx)("div", { className: s()(R.sQ, { [R.bW]: r, [R.EO]: !r }) }),
                                       ],
                                   })),
-                            (0, i.jsx)("div", { className: s()(D.r6, E(t)) }),
-                            (0, i.jsx)("div", { className: s()(D.CY, E(t)) }),
+                            (0, i.jsx)("div", { className: s()(R.r6, E(t)) }),
+                            (0, i.jsx)("div", { className: s()(R.CY, E(t)) }),
                         ],
                     }),
                 });

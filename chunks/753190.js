@@ -24,13 +24,13 @@ var i = n(477900),
     y = n(109802),
     v = n(231723),
     M = n(765178),
-    R = n(192308);
-if (221552 == n.j) var D = n(888366);
+    D = n(192308);
+if (221552 == n.j) var R = n(888366);
 if (221552 == n.j) var O = n(241541);
 var x = n(387755),
     L = n(308528),
-    w = n(711950),
-    U = n(574332),
+    U = n(711950),
+    w = n(574332),
     P = n(73153);
 let b = {
     search(e, t) {
@@ -67,8 +67,8 @@ var G = n(49229),
     $ = n(727245),
     q = n(247676),
     J = n(66442);
-if (221552 == n.j) var Z = n(43105);
-var X = n(799704),
+if (221552 == n.j) var X = n(43105);
+var Z = n(799704),
     Q = n(695526);
 n(696101);
 var ee = n(49999),
@@ -76,7 +76,7 @@ var ee = n(49999),
 function en(e) {
     let { targetElementRef: t, channelId: n, location: l, onAddToGroup: s } = e,
         a = (0, Q.qH)(),
-        d = (0, o.bG)([X.Ay], () => X.Ay.getSection(n)),
+        d = (0, o.bG)([Z.Ay], () => Z.Ay.getSection(n)),
         { enabled: c } = $.A.useConfig({ location: l }),
         [h, f] = (0, K.kn)(c && "entitled" === a ? [u.M.NITRO_GDM_CAP_COACHMARK] : []),
         g = h === u.M.NITRO_GDM_CAP_COACHMARK,
@@ -85,7 +85,7 @@ function en(e) {
         }, [s, f]);
     return g
         ? (0, i.jsx)(
-              Z.A,
+              X.A,
               {
                   targetElementRef: t,
                   position: "bottom",
@@ -304,7 +304,7 @@ async function ey(e, t) {
     }
     if (0 !== n.length)
         try {
-            let t = await U.Ay.createInvite(
+            let t = await w.Ay.createInvite(
                     e,
                     {
                         max_age: (function (e) {
@@ -372,13 +372,13 @@ async function ey(e, t) {
 }
 var ev = n(279208),
     eM = n(267102),
-    eR = n(976860),
-    eD = n(404885),
+    eD = n(976860),
+    eR = n(404885),
     eO = n(812020),
     ex = n(95701),
     eL = n(734057),
-    ew = n(71393),
-    eU = n(958590),
+    eU = n(71393),
+    ew = n(958590),
     eP = n(584777),
     eb = n(495867),
     eG = n(218461),
@@ -395,8 +395,8 @@ var ev = n(279208),
     e$ = n(658675),
     eq = n(297413),
     eJ = n(966327),
-    eZ = n(235986),
-    eX = n(682163),
+    eX = n(235986),
+    eZ = n(682163),
     eQ = n(640708),
     e0 = n(290863),
     e1 = n(294910);
@@ -432,8 +432,8 @@ function e2(e) {
         "aria-disabled": d,
         "aria-setsize": g,
         "aria-posinset": A,
-        children: (0, i.jsxs)(eZ.A, {
-            align: eZ.A.Align.CENTER,
+        children: (0, i.jsxs)(eX.A, {
+            align: eX.A.Align.CENTER,
             className: ec()(e1.Bc, { [e1.oz]: a }),
             children: [
                 (0, i.jsx)(eJ.A, { user: t, status: I, className: e1.my }),
@@ -476,7 +476,7 @@ function e2(e) {
                                                   className: e1.gP,
                                                   guilds: s,
                                                   maxGuilds: 3,
-                                                  size: eX.Ay.Sizes.SMOL,
+                                                  size: eZ.Ay.Sizes.SMOL,
                                               }),
                                               (0, i.jsx)("span", {
                                                   className: e1.tz,
@@ -497,13 +497,13 @@ function e2(e) {
         }),
     });
 }
-if (221552 != n.j) var Z = n(43105);
+if (221552 != n.j) var X = n(43105);
 function e9(e) {
     let { targetElementRef: t, markAsDismissed: n } = e,
         l = r.useCallback(() => {
             n(ee.i.USER_DISMISS);
         }, [n]);
-    return (0, i.jsx)(Z.A, {
+    return (0, i.jsx)(X.A, {
         targetElementRef: t,
         position: "left",
         alignmentStrategy: "edge",
@@ -547,7 +547,7 @@ function ti(e) {
         l = (0, o.bG)([eG.Ay], () => eG.Ay.lastMessageId(t.id) ?? t.id);
     return (0, i.jsx)(f.D, {
         onClick: () => {
-            ((0, eR.uh)(ea.ME, t.id), n());
+            ((0, eD.uh)(ea.ME, t.id), n());
         },
         children: (0, i.jsxs)("div", {
             className: e7.us,
@@ -702,7 +702,7 @@ class ts extends r.PureComponent {
         null == e ||
             !e.isMultiUserDM() ||
             this.isPartyFull() ||
-            U.Ay.createInvite(e.id, { max_age: this.props.inviteMaxAgeSeconds }, ea.PE1.GROUP_DM);
+            w.Ay.createInvite(e.id, { max_age: this.props.inviteMaxAgeSeconds }, ea.PE1.GROUP_DM);
     }
     isPartyFull() {
         let { channel: e } = this.props;
@@ -1305,7 +1305,7 @@ class ts extends r.PureComponent {
         };
     })();
     handleAddFriendNavigation = () => {
-        (w.A.transitionToSection(ea.m3P.ADD_FRIEND, { explicit: !0 }), this.props.onClose());
+        (U.A.transitionToSection(ea.m3P.ADD_FRIEND, { explicit: !0 }), this.props.onClose());
     };
     handleScroll = () => {
         let e = this.scrollerRef.current;
@@ -1422,19 +1422,19 @@ class ts extends r.PureComponent {
         if (null != e) {
             let t = tf(Array.from(new Set([...e.recipients, ...r])));
             t.size > 0
-                ? (0, R.qf)(
+                ? (0, D.qf)(
                       (n) => (0, i.jsx)(tr, { ...n, onConfirm: () => this.pushToExistingDM(e, r), channelIds: t }),
                       {},
-                      (0, R.TI)(this.context.appContext),
+                      (0, D.TI)(this.context.appContext),
                   )
                 : this.pushToExistingDM(e, r);
         } else {
             let e = tf(r);
             r.length > 1 && e.size > 0
-                ? (0, R.qf)(
+                ? (0, D.qf)(
                       (t) => (0, i.jsx)(tr, { ...t, onConfirm: () => this.createNewDM(r), channelIds: e }),
                       {},
-                      (0, R.TI)(this.context.appContext),
+                      (0, D.TI)(this.context.appContext),
                   )
                 : this.createNewDM(r);
         }
@@ -1496,17 +1496,17 @@ function ta(e) {
 }
 function to(e) {
     let { channel: t, onComplete: n, entryPointType: r, ...l } = e,
-        s = (0, o.cf)([ej.A, eP.A, eU.A, ew.A, eF.A], () => {
+        s = (0, o.cf)([ej.A, eP.A, ew.A, eU.A, eF.A], () => {
             let e;
             return (
-                null != t && null != (e = eU.A.getInvite(t.id)) && e.isExpired() && (e = null),
+                null != t && null != (e = ew.A.getInvite(t.id)) && e.isExpired() && (e = null),
                 {
                     ...eP.A.getState(),
                     hasFriends: eF.A.getFriendCount() > 0,
                     invite: e,
                     hideDiscriminator: ej.A.hidePersonalInformation,
                     hideInstantInvites: ej.A.hideInstantInvites,
-                    hasGuilds: ew.A.getGuildCount() > 0,
+                    hasGuilds: eU.A.getGuildCount() > 0,
                 }
             );
         }),
@@ -1541,15 +1541,15 @@ function to(e) {
 function tu(e) {
     let { channel: t, subscribeToGlobalHotkey: n, entryPointType: l } = e,
         s = `channel-invite-modal-${t?.id}`,
-        a = (0, R.Ry)(s),
+        a = (0, D.Ry)(s),
         o = r.useCallback(
             () =>
-                (0, R.mM)(() => Promise.resolve((e) => (0, i.jsx)(to, { ...e, channel: t, entryPointType: l })), {
+                (0, D.mM)(() => Promise.resolve((e) => (0, i.jsx)(to, { ...e, channel: t, entryPointType: l })), {
                     modalKey: s,
                 }),
             [t, l, s],
         ),
-        u = r.useCallback(() => (a ? (0, R.Oo)(s) : o()), [a, s, o]);
+        u = r.useCallback(() => (a ? (0, D.Oo)(s) : o()), [a, s, o]);
     return (
         r.useEffect(
             () => (
@@ -1561,7 +1561,7 @@ function tu(e) {
             [n, u],
         ),
         (0, j.Ay)(() => {
-            (0, eD.u)();
+            (0, eR.u)();
         }),
         { showModal: o, toggleVisible: u }
     );
@@ -1569,7 +1569,7 @@ function tu(e) {
 function td(e) {
     let { channel: t, onComplete: n } = e,
         r = t?.id != null ? `channel-invite-modal-${t.id}` : "channel-invite-modal-new";
-    (0, R.mM)(() => Promise.resolve((e) => (0, i.jsx)(to, { ...e, channel: t, onComplete: n })), { modalKey: r });
+    (0, D.mM)(() => Promise.resolve((e) => (0, i.jsx)(to, { ...e, channel: t, onComplete: n })), { modalKey: r });
 }
 function tc(e) {
     let {
@@ -1582,7 +1582,7 @@ function tc(e) {
             subscribeToGlobalHotkey: d = !1,
         } = e,
         c = r.useRef(null),
-        h = s ?? (null == t ? D.ChatPlusIcon : O.GroupPlusIcon),
+        h = s ?? (null == t ? R.ChatPlusIcon : O.GroupPlusIcon),
         { showModal: f } = tu({ channel: t, subscribeToGlobalHotkey: d }),
         g = (0, o.bG)([eN.default], () => eN.default.getUser(t?.getRecipientId()));
     return g?.bot || g?.isProvisional

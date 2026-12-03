@@ -23,13 +23,13 @@ var i = n(477900),
     y = n(793574),
     v = n(688810),
     M = n(698141),
-    R = n(429913),
-    D = n(625180),
+    D = n(429913),
+    R = n(625180),
     O = n(91242),
     x = n(898879),
     L = n(293495),
-    w = n(267102),
-    U = n(293432),
+    U = n(267102),
+    w = n(293432),
     P = n(46653),
     b = n(186111),
     G = n(287809),
@@ -77,10 +77,10 @@ function z(e) {
         N = j.Ay.getName(l.getGuildId(), l.id, E?.[0]),
         T = (0, I.vG)({ userId: G.default.getCurrentUser()?.id, channelId: l.id, application: n }) === I.Gy.CAN_JOIN,
         y = l.getGuildId() ?? void 0,
-        R = r.useId(),
-        D = n.id,
+        D = r.useId(),
+        R = n.id,
         O = r.useMemo(() => ({ channel: l, type: "channel" }), [l]),
-        { submitting: x } = (0, M.A)({ applicationId: D, context: O, launchingComponentId: R });
+        { submitting: x } = (0, M.A)({ applicationId: R, context: O, launchingComponentId: D });
     return (0, i.jsxs)("div", {
         className: B.Yi,
         children: [
@@ -111,7 +111,7 @@ function z(e) {
                                           activityChannelId: l.id,
                                           locationObject: _.location,
                                           analyticsLocations: C,
-                                          componentId: R,
+                                          componentId: D,
                                       }));
                           },
                           loading: x,
@@ -133,17 +133,17 @@ n.d(
                 { applicationId: d, frameId: c } = t,
                 h = (0, m.A)(),
                 f = (0, a.bG)([O.A], () => (0, V.ny)(O.A.getFrame(c)), [c]),
-                g = (0, w.Us)() === k.BRT.APP,
+                g = (0, U.Us)() === k.BRT.APP,
                 A = null != h && (0, p.H)(h.location) === o.id && h.applicationId === d,
                 I = f?.id,
                 _ = f?.data.layoutMode,
                 M = null != I || A,
                 P = null != I ? g : A,
-                [G] = (0, R.A)([d]),
+                [G] = (0, D.A)([d]),
                 { url: F } = (0, E.A)({ applicationId: d, names: W, size: 1024 }),
                 j = !l && P,
                 H = !P,
-                Y = (0, a.bG)([b.A, U.A], () => (0, T.A)({ LayerStore: b.A, PopoutWindowStore: U.A }));
+                Y = (0, a.bG)([b.A, w.A], () => (0, T.A)({ LayerStore: b.A, PopoutWindowStore: w.A }));
             return (
                 r.useEffect(() => {
                     if (j && null == I && null != h && !Y) {
@@ -155,7 +155,7 @@ n.d(
                     j &&
                         null != I &&
                         _ !== V.y0.FOCUSED &&
-                        D.A.updateFrameLayoutMode({ frameId: I, layoutMode: V.y0.FOCUSED });
+                        R.A.updateFrameLayoutMode({ frameId: I, layoutMode: V.y0.FOCUSED });
                 }, [j, I, _]),
                 (0, i.jsx)(v.f5, {
                     value: u,

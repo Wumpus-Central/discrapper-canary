@@ -1,6 +1,6 @@
 var n = r(477900),
-    l = r(582128),
-    a = r(477262),
+    a = r(582128),
+    l = r(477262),
     i = r(432017),
     o = r(81369),
     s = r(265872),
@@ -10,12 +10,12 @@ var n = r(477900),
     f = r(99677),
     m = r(663341),
     p = r(258576),
-    g = r(792996);
-let h = [
+    h = r(792996);
+let g = [
     {
         id: "add-images-videos",
         label: p.default["51+9lc"],
-        icon: a.ImagesIcon,
+        icon: l.ImagesIcon,
         accept: "image/*,video/*,.png,.jpg,.jpeg,.gif,.webp,.avif,.heic,.heif,.svg,.bmp,.mp4,.m4v,.mov,.webm,.mkv,.avi",
     },
     {
@@ -34,20 +34,20 @@ r.d(
             let {
                     navId: t,
                     disabled: r,
-                    buttonClassName: a,
+                    buttonClassName: l,
                     iconClassName: i,
                     onAddFiles: o,
                     onImport: x,
                     onSendToOtherProjects: b,
                 } = e,
-                v = l.useRef(null),
-                j = l.useRef(null),
-                y = g.intl.string(g.t.d56gCa),
-                w = l.useCallback((e) => {
+                v = a.useRef(null),
+                j = a.useRef(null),
+                y = h.intl.string(h.t.d56gCa),
+                w = a.useCallback((e) => {
                     let t = v.current;
                     null != t && ((t.accept = e), t.click());
                 }, []),
-                C = l.useCallback(
+                C = a.useCallback(
                     (e) => {
                         (o(Array.from(e.currentTarget.files ?? [])), (e.currentTarget.value = ""));
                     },
@@ -79,12 +79,12 @@ r.d(
                                 onSelect: r,
                                 children: (0, n.jsxs)(u.rX, {
                                     children: [
-                                        h.map((e) =>
+                                        g.map((e) =>
                                             (0, n.jsx)(
                                                 u.Dr,
                                                 {
                                                     id: e.id,
-                                                    label: g.intl.string(e.label),
+                                                    label: h.intl.string(e.label),
                                                     iconLeft: e.icon,
                                                     leadingAccessory: { type: "icon", icon: e.icon },
                                                     action: () => w(e.accept),
@@ -95,7 +95,7 @@ r.d(
                                         null != x
                                             ? (0, n.jsx)(u.Dr, {
                                                   id: "import-project",
-                                                  label: g.intl.string(p.default["p/k5i7"]),
+                                                  label: h.intl.string(p.default["p/k5i7"]),
                                                   iconLeft: d.BrowserPlusIcon,
                                                   leadingAccessory: { type: "icon", icon: d.BrowserPlusIcon },
                                                   action: x,
@@ -104,7 +104,7 @@ r.d(
                                         null != b
                                             ? (0, n.jsx)(u.Dr, {
                                                   id: "send-to-other-projects",
-                                                  label: g.intl.string(p.default["5HmLrK"]),
+                                                  label: h.intl.string(p.default["5HmLrK"]),
                                                   iconLeft: f.ChatArrowRightIcon,
                                                   leadingAccessory: { type: "icon", icon: f.ChatArrowRightIcon },
                                                   action: b,
@@ -115,16 +115,16 @@ r.d(
                             });
                         },
                         children: (e, t) => {
-                            let { isShown: l } = t;
+                            let { isShown: a } = t;
                             return (0, n.jsx)("button", {
                                 ...e,
                                 ref: j,
                                 type: "button",
-                                className: a,
+                                className: l,
                                 disabled: r,
                                 "aria-label": y,
                                 "aria-haspopup": "menu",
-                                "aria-expanded": l,
+                                "aria-expanded": a,
                                 children: (0, n.jsx)(m.PlusLargeIcon, {
                                     size: "refresh_sm",
                                     color: "currentColor",

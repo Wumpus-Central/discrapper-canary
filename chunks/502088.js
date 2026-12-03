@@ -137,7 +137,7 @@ class v {
                 ...this._textualScore.scoreInfo,
                 rawSignalsScore: { ...this.scoreInfo.rawSignalsScore, ...this._textualScore.scoreInfo.rawSignalsScore },
             }),
-            R(t, 2)
+            D(t, 2)
         );
     }
     _computeVoiceUsersScore(e) {
@@ -203,11 +203,11 @@ function M(e, t, n) {
     let i = t - e;
     return i <= 0 ? 1 : i >= n ? 0 : 1 - i / n;
 }
-function R(e) {
+function D(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 1;
     return e <= 0 ? 0 : e >= t ? t : e;
 }
-function D(e) {
+function R(e) {
     let t = e.getGuildId?.() ?? null;
     if (e.isDM?.()) {
         let t = e.getRecipientId?.() ?? null;
@@ -234,9 +234,9 @@ function x(e, t) {
     );
 }
 function L(e, t) {
-    return 0.8 * (null != e.guildId ? R(t.getNormalizedGuildAffinity(e.guildId)) : 0);
+    return 0.8 * (null != e.guildId ? D(t.getNormalizedGuildAffinity(e.guildId)) : 0);
 }
-class w {
+class U {
     candidate;
     signals;
     _activeNowScoreSource;
@@ -279,7 +279,7 @@ class w {
         );
     }
 }
-var U = n(406595),
+var w = n(406595),
     P = n(240516),
     b = n(652215),
     G = (((r = {}).Text = "TEXT"), (r.Voice = "VOICE"), r);
@@ -409,7 +409,7 @@ function J() {
         t = $({ includeVcProbability: !0 });
     (H.rebuildSortedIndexIfDirty((t) => q(t, e)), B.rebuildSortedIndexIfDirty((e) => q(e, t)));
 }
-function Z() {
+function X() {
     return {
         mentionCount: 0,
         lastDirectMentionAtMs: null,
@@ -425,9 +425,9 @@ function Z() {
         unreadOrMentionAgeMs: null,
     };
 }
-function X() {
+function Z() {
     return {
-        ...Z(),
+        ...X(),
         voiceUsersWithJoinTimestampMs: new Map(),
         lastVoiceJoinAtMs: null,
         lastUnmuteActivityAtMs: new Map(),
@@ -439,7 +439,7 @@ function X() {
 function Q(e, t) {
     let n = u.A.getChannel(e);
     if (null == n) return !1;
-    let [i] = U.A.isFavorite(E.x.MESSAGES, e);
+    let [i] = w.A.isFavorite(E.x.MESSAGES, e);
     if (i || n.isPrivate?.()) return !1;
     let r = n.getGuildId?.() ?? null;
     return (
@@ -452,7 +452,7 @@ function ee(e, t, n) {
     if (!Q(e, "TEXT")) return null;
     let i = u.A.getChannel(e);
     if (null == i) return null;
-    let r = D({
+    let r = R({
         id: i.id,
         getGuildId: () => i.getGuildId?.() ?? null,
         isDM: () => i.isDM?.() ?? !1,
@@ -464,14 +464,14 @@ function ee(e, t, n) {
     if (null == r || r.kind !== N.GuildText) return null;
     let l = H.getChannel(e);
     if (null != l) return l;
-    let s = new w(r, t, n);
+    let s = new U(r, t, n);
     return (H.upsert(s), s);
 }
 function et(e, t, n) {
     if (!Q(e, "VOICE")) return null;
     let i = u.A.getChannel(e);
     if (null == i) return null;
-    let r = D({
+    let r = R({
         id: i.id,
         getGuildId: () => i.getGuildId?.() ?? null,
         isDM: () => i.isDM?.() ?? !1,
@@ -483,7 +483,7 @@ function et(e, t, n) {
     if (null == r || r.kind !== N.GuildVoice) return null;
     let l = B.getChannel(e);
     if (null != l) return l;
-    let s = new w(r, t, n);
+    let s = new U(r, t, n);
     return (B.upsert(s), s);
 }
 let en = 30 * I.A.Millis.MINUTE;
@@ -508,7 +508,7 @@ function ei() {
                     if (null == e) continue;
                     let n = m.default.extractTimestamp(e);
                     if (n < t || null != H.getChannel(i)) continue;
-                    let l = Z();
+                    let l = X();
                     ((l.lastMessageAtMs = n),
                         (l.unread = f.Ay.hasUnread(i)),
                         (l.mentionCount = f.Ay.getMentionCount(i)),
@@ -522,7 +522,7 @@ function ei() {
                     if (0 === t.length) continue;
                     let n = new Map();
                     for (let [i] of t) n.set(i, e);
-                    et(i, { ...X(), voiceUsersWithJoinTimestampMs: n, lastVoiceJoinAtMs: e }, l);
+                    et(i, { ...Z(), voiceUsersWithJoinTimestampMs: n, lastVoiceJoinAtMs: e }, l);
                 }
             }
         }
@@ -541,7 +541,7 @@ function er(e) {
 class el extends l.Ay.Store {
     static displayName = "OverlayActiveNowStore";
     initialize() {
-        this.waitFor(u.A, d.A, U.A, _.default, c.A, f.Ay, h.A, a.A, A.default, g.Ay, p.A);
+        this.waitFor(u.A, d.A, w.A, _.default, c.A, f.Ay, h.A, a.A, A.default, g.Ay, p.A);
     }
     getActiveNowChannelByChannelId(e, t) {
         return "TEXT" === t ? H.getChannel(e) : B.getChannel(e);
@@ -644,7 +644,7 @@ let ea = new el(
                       })
                   )
                       return !1;
-                  let a = ee(e.channelId, Z(), l);
+                  let a = ee(e.channelId, X(), l);
                   if (null == a) return !1;
                   let d = (e.message?.mentions ?? []).some((e) => e?.id === t),
                       c = e.message?.mention_roles,
@@ -708,7 +708,7 @@ let ea = new el(
                       })
                   )
                       return !1;
-                  let s = ee(e.channelId, Z(), r);
+                  let s = ee(e.channelId, X(), r);
                   if (null == s) return !1;
                   let a = new Map(s.prepareForUpdate(i).typingUserIdsWithTimestampMs);
                   a.set(e.userId, i);
@@ -777,7 +777,7 @@ let ea = new el(
                                       })
                                   )
                                       continue;
-                                  let d = et(l, X(), n);
+                                  let d = et(l, Z(), n);
                                   if (null == d) continue;
                                   let c = d.prepareForUpdate(t),
                                       h = null == s || s !== l,
