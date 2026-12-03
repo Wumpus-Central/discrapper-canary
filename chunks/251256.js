@@ -6,7 +6,7 @@ var l = n(477900),
     o = n(885574),
     u = n(331322),
     c = n(534514),
-    d = n(821609),
+    d = n(43990),
     m = n(975807),
     g = n(975571),
     h = n(707296);
@@ -62,14 +62,14 @@ n.d(
                     titleClassName: p,
                     buttonVariant: x,
                     buttonSize: C,
-                    align: v,
-                    fullWidth: A,
+                    align: A,
+                    fullWidth: v,
                 } = E[n];
             return (0, l.jsxs)(u.B, {
                 direction: "horizontal",
                 justify: "space-between",
-                align: v,
-                fullWidth: A,
+                align: A,
+                fullWidth: v,
                 className: o,
                 children: [
                     (0, l.jsxs)("div", {

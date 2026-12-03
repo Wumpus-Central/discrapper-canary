@@ -9,7 +9,7 @@ var n = t(477900),
     u = t(834730),
     d = t(318254),
     m = t(638495),
-    x = t(821609),
+    x = t(43990),
     h = t(939249),
     b = t(597770),
     p = t(366010),
@@ -668,10 +668,10 @@ function eJ(e) {
                     analyticsContext: A,
                 }));
         }, [eu, Q, eK, Z, A]),
-        e2 = s.useCallback(() => {
+        e7 = s.useCallback(() => {
             eK(ew.Jq.WISHLIST_BUTTON);
         }, [eK]),
-        e7 = s.useCallback(() => {
+        e2 = s.useCallback(() => {
             (0, J.G)({ applicationId: d });
         }, [d]),
         e8 = s.useCallback(() => {
@@ -694,7 +694,7 @@ function eJ(e) {
                 !m &&
                     (0, n.jsxs)(ez, {
                         onClick: e8,
-                        onMouseDown: e7,
+                        onMouseDown: e2,
                         ariaLabel: ee.intl.string(ee.t["+v/1Dk"]),
                         className: eG.gW,
                         children: [
@@ -714,7 +714,7 @@ function eJ(e) {
                                 sku: eu,
                                 isCardHovered: !0,
                                 className: a()(eG.jU, eG.ij),
-                                trackButtonClick: e2,
+                                trackButtonClick: e7,
                                 variant: K ? "secondary" : "overlay-secondary",
                                 location: "social_layer_storefront_product_details_modal",
                             }),

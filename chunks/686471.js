@@ -1,4 +1,4 @@
-n.d(t, { A: () => Y });
+n.d(t, { A: () => z });
 var l = n(477900),
     r = n(582128),
     s = n(503698),
@@ -16,18 +16,18 @@ var l = n(477900),
     p = n(857512),
     x = n(993408),
     C = n(212407),
-    v = n(775602),
-    A = n(620632),
+    A = n(775602),
+    v = n(620632),
     L = n(403362);
 let _ = "https://cdn.discordapp.com/";
-function b(e) {
+function y(e) {
     return null != e && e.startsWith(_) && ((0, L.iT)() || null != (0, L.fb)())
-        ? `${(0, A.TP)()}/_cdn_storage/${e.slice(_.length)}`
+        ? `${(0, v.TP)()}/_cdn_storage/${e.slice(_.length)}`
         : e;
 }
-var y = n(815280),
+var b = n(815280),
     S = n(665414),
-    I = n(821609),
+    I = n(43990),
     N = n(313217),
     j = n(172218),
     k = n(140735),
@@ -237,12 +237,12 @@ let $ = (e) => {
 var V = n(758836),
     K = n(652215),
     W = n(105499);
-let Y = (e) => {
+let z = (e) => {
     let {
             heroBlock: t,
             collectionPromotion: n,
             handleTransition: s,
-            tab: A,
+            tab: v,
             onPromotionEnd: L,
             hideCards: _ = !1,
             forceHideCountdownCta: S = !1,
@@ -253,17 +253,17 @@ let Y = (e) => {
         { analyticsLocations: k } = (0, g.Ay)(m.A.COLLECTIBLES_SHOP_HERO),
         O = (0, C.Kk)(t),
         { bannerDisplayConfig: T, logoDisplayConfig: R } = O,
-        P = b(O.heroLogo),
-        M = b(O.heroBannerStatic),
-        H = b(O.heroBannerAnimated),
-        U = b(O.heroBannerRive),
+        P = y(O.heroLogo),
+        M = y(O.heroBannerStatic),
+        H = y(O.heroBannerAnimated),
+        U = y(O.heroBannerRive),
         {
             shouldRenderRive: G,
             isRiveLoaded: F,
-            handleRiveLoad: Y,
+            handleRiveLoad: z,
         } = (function (e) {
             let { heroBannerRive: t, promotionType: n } = e,
-                l = (0, o.bG)([v.Ay], () => v.Ay.useReducedMotion),
+                l = (0, o.bG)([A.Ay], () => A.Ay.useReducedMotion),
                 s = null != t && n === h.hE.COLLECTION_SEQUENCED_OFFER && !l,
                 [a, i] = r.useState(null);
             s || null == a || i(null);
@@ -272,7 +272,7 @@ let Y = (e) => {
             }, [t]);
             return { shouldRenderRive: s, isRiveLoaded: s && a === t, handleRiveLoad: u };
         })({ heroBannerRive: U, promotionType: n.type }),
-        z = T?.responsive ?? !1,
+        Y = T?.responsive ?? !1,
         q = T?.backgroundStyle,
         { sourceButton: X, ctaName: Q } = (function (e) {
             switch (e.type) {
@@ -292,12 +292,12 @@ let Y = (e) => {
                 f.default.track(K.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
                     collectibles_shop_session_id: j?.sessionId,
                     sku_id: t.categorySkuId,
-                    page_type: A,
+                    page_type: v,
                     page_section: j?.pageSection,
                     page_category: j?.pageCategory,
                     cta_name: Q,
                 }));
-        }, [s, X, t.categorySkuId, j, A, Q]);
+        }, [s, X, t.categorySkuId, j, v, Q]);
     if (null == N) return null;
     let J = n.countdownPosition === i.l.LEFT,
         ee = (0, l.jsx)(w, {
@@ -314,11 +314,11 @@ let Y = (e) => {
             className: W.os,
             children: [
                 (0, l.jsxs)("div", {
-                    className: a()(W.vK, { [W.cN]: F, [W.no]: z }),
+                    className: a()(W.vK, { [W.cN]: F, [W.no]: Y }),
                     style: null != q ? { background: q } : void 0,
                     children: [
-                        !F && null != M && (0, l.jsx)(y.A, { bannerStatic: M, bannerAnimated: H, isResponsive: z }),
-                        G && null != U && (0, l.jsx)($, { src: U, isVisible: F, eventTargetRef: I, onFirstFrame: Y }),
+                        !F && null != M && (0, l.jsx)(b.A, { bannerStatic: M, bannerAnimated: H, isResponsive: Y }),
+                        G && null != U && (0, l.jsx)($, { src: U, isVisible: F, eventTargetRef: I, onFirstFrame: z }),
                     ],
                 }),
                 (0, l.jsxs)("div", {
@@ -326,8 +326,8 @@ let Y = (e) => {
                     children: [
                         (0, l.jsxs)("div", {
                             className: a()(W.uZ, W.bC, {
-                                [W.no]: z,
-                                [W.BI]: A === V.G2.COLLECTION_INDEX && n.type === h.hE.COLLECTION_SEQUENCED_OFFER,
+                                [W.no]: Y,
+                                [W.BI]: v === V.G2.COLLECTION_INDEX && n.type === h.hE.COLLECTION_SEQUENCED_OFFER,
                             }),
                             children: [
                                 (0, l.jsxs)("div", {
@@ -377,9 +377,9 @@ let Y = (e) => {
                         !_ &&
                             (0, l.jsx)(B.A, {
                                 heroBlockRecord: t,
-                                tab: A,
+                                tab: v,
                                 isBlockLoading: !1,
-                                layout: A === V.G2.HOME ? "hscroll" : "feed",
+                                layout: v === V.G2.HOME ? "hscroll" : "feed",
                                 onViewAll: Z,
                             }),
                     ],

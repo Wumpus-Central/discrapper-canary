@@ -8,7 +8,7 @@ var c = a(284009),
     s = a(32880),
     u = a(871109),
     o = a(59375),
-    r = a(821609),
+    r = a(43990),
     h = a(228105);
 function m(t) {
     let { guildId: n, productId: a, attachmentId: c, ...e } = t,

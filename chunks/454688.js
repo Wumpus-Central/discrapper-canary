@@ -5,7 +5,7 @@ var l,
     i = n.n(a),
     o = n(939249),
     u = n(534514),
-    c = n(821609),
+    c = n(43990),
     d = n(915032),
     m = 221552 == n.j ? (((l = {}).FILL = "fill"), (l.CAROUSEL = "carousel"), l) : null;
 let g = { fill: d.GS, carousel: d.Dk };
@@ -27,7 +27,7 @@ n.d(
                     listItemProps: x,
                 } = e,
                 C = s.useId(),
-                v = s.useCallback(
+                A = s.useCallback(
                     (e) => {
                         (e.stopPropagation(), h());
                     },
@@ -62,7 +62,7 @@ n.d(
                         text: a,
                         tabIndex: -1,
                         "aria-hidden": !0,
-                        onClick: v,
+                        onClick: A,
                     }),
                 ],
             });

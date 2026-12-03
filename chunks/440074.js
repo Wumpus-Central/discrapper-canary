@@ -22,7 +22,7 @@ var p = n(503698),
     b = n(263775),
     j = n(831617),
     y = n(828334),
-    S = n(821609),
+    S = n(43990),
     _ = n(577930),
     N = n(646514);
 function w(e) {
@@ -700,7 +700,7 @@ function e6(e) {
         children: (0, l.jsx)(I.E, { variant: "body-sm/normal", children: t }),
     });
 }
-function e5(e) {
+function e3(e) {
     let { guildId: t } = e,
         n = (0, r.bG)([c.A], () => c.A.getGuild(t)?.features.has(eu.GuildFeatures.PREMIUM_TIER_3_OVERRIDE) === !0)
             ? { shouldShow: !0, text: k.intl.string(L.default.l9n4QZ) }
@@ -764,8 +764,8 @@ function e5(e) {
           })
         : null;
 }
-var e2 = n(652242);
-function e3(e) {
+var e5 = n(652242);
+function e4(e) {
     let { guildId: t, powerup: n, badge: i } = e,
         [r, o] = s.useState(void 0);
     (0, ey.A)(r);
@@ -777,7 +777,7 @@ function e3(e) {
         powerup: n,
         badge: i,
         children: [
-            (0, l.jsx)(e2.l, { className: B.Sl, powerup: n, isHovering: a }),
+            (0, l.jsx)(e5.l, { className: B.Sl, powerup: n, isHovering: a }),
             (0, l.jsx)(_.Ft, {
                 title: n.title,
                 textColor: u,
@@ -793,8 +793,8 @@ function e3(e) {
         ],
     });
 }
-var e8 = n(862482),
-    e4 = n(721923),
+var e2 = n(862482),
+    e8 = n(721923),
     e7 = n(975571),
     te = n(380572);
 function tt(e) {
@@ -871,15 +871,15 @@ function tl(e) {
                         (0, l.jsx)(tt, { count: o, type: P.yG.TOTAL }),
                     ],
                 }),
-                (0, l.jsx)(e4.A, {
+                (0, l.jsx)(e8.A, {
                     className: tn.S6,
                     guild: n,
                     analyticsLocation: {
                         page: eu.liQ.GUILD_POWERUPS_OVERVIEW,
                         section: eu.JJy.GUILD_POWERUPS_OVERVIEW_SIDEBAR,
                     },
-                    color: e8.XD.CUSTOM,
-                    size: e8.lO.LARGE,
+                    color: e2.XD.CUSTOM,
+                    size: e2.lO.LARGE,
                     icon: (0, l.jsx)(x.BoostGemIcon, {
                         className: tn.Ng,
                         size: "sm",
@@ -971,15 +971,15 @@ function tA(e) {
                               className: th.$J,
                           }),
                       }),
-                  (0, l.jsx)(e4.A, {
+                  (0, l.jsx)(e8.A, {
                       guild: n,
                       className: th.Qs,
                       analyticsLocation: {
                           page: eu.liQ.GUILD_POWERUPS_OVERVIEW,
                           section: eu.JJy.GUILD_POWERUPS_OVERVIEW_SIDEBAR,
                       },
-                      color: e8.XD.BRAND,
-                      size: e8.lO.MEDIUM,
+                      color: e2.XD.BRAND,
+                      size: e2.lO.MEDIUM,
                       fullWidth: !0,
                       icon: (0, l.jsx)(x.BoostGemIcon, { className: th.Ng, color: "currentColor", size: "sm" }),
                   }),
@@ -1470,7 +1470,7 @@ function tL(e) {
                                                   );
                                               case "singlePerk":
                                                   return (0, l.jsx)(
-                                                      e3,
+                                                      e4,
                                                       { guildId: N, powerup: e.powerup, badge: e.badge },
                                                       `powerup-${e.powerup.skuId}`,
                                                   );
@@ -1516,7 +1516,7 @@ function tL(e) {
                               children: [
                                   T
                                       ? (0, l.jsxs)(l.Fragment, {
-                                            children: [(0, l.jsx)(tl, { guildId: N }), (0, l.jsx)(e5, { guildId: N })],
+                                            children: [(0, l.jsx)(tl, { guildId: N }), (0, l.jsx)(e3, { guildId: N })],
                                         })
                                       : (0, l.jsx)(tR, { guildId: N }),
                                   (0, l.jsx)(tG, { guildId: N }),

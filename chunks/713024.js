@@ -19,7 +19,7 @@ var s,
     y = n(834730),
     I = n(289873),
     N = n(516521),
-    v = n(821609),
+    v = n(43990),
     C = n(695366),
     E = n(646514),
     S = n(534514),
@@ -676,8 +676,8 @@ var eW = n(164636),
     e3 = n(322387),
     e2 = n(912309),
     e6 = n(129230),
-    e8 = n(198476);
-function e7(e) {
+    e7 = n(198476);
+function e8(e) {
     let { closePopout: t } = e,
         n = (0, e2.kX)();
     return (0, a.jsx)(p.m, {
@@ -685,7 +685,7 @@ function e7(e) {
         text: er.intl.string(er.t["lMR96+"]),
         children: (0, a.jsxs)(w.D, {
             "aria-label": `${er.intl.string(er.t["lMR96+"])}, ${n}`,
-            className: e8.b,
+            className: e7.b,
             onClick: () => {
                 (e6.default.track(ek.HAw.NOTIFICATION_CENTER_ACTION, {
                     action_type: e3.e1.FRIEND_REQUESTS_BUTTON_CLICK,
@@ -695,7 +695,7 @@ function e7(e) {
             },
             children: [
                 (0, a.jsx)(e0.FriendsIcon, { size: "xs", color: "currentColor" }),
-                n > 0 && (0, a.jsx)(B.hV, { count: n, color: E.A.colors.BACKGROUND_MOD_STRONG.css, className: e8.D }),
+                n > 0 && (0, a.jsx)(B.hV, { count: n, color: E.A.colors.BACKGROUND_MOD_STRONG.css, className: e7.D }),
             ],
         }),
     });
@@ -1070,8 +1070,8 @@ var tq = n(536637),
     t3 = n(202501),
     t2 = n(33358),
     t6 = n(384231),
-    t8 = n(207133),
-    t7 = n(704413),
+    t7 = n(207133),
+    t8 = n(704413),
     t5 = n(9842),
     t4 = n(994500),
     t9 = n(320889),
@@ -1119,7 +1119,7 @@ let ny = i.memo(function e(t) {
         p = ej.rs.useSetting(),
         y = ej.kt.useSetting(),
         I = (0, t6.S)((l.editedTimestamp ?? l.timestamp).valueOf()),
-        N = (0, t8.A)(s?.id),
+        N = (0, t7.A)(s?.id),
         { disableReactionCreates: v } = (0, nn.A)(s),
         { setPopout: C } = (0, nr.A)(l.id, nf.Fd),
         E = (0, ni.VL)(l, s, C, N),
@@ -1144,7 +1144,7 @@ let ny = i.memo(function e(t) {
         D = (0, nc.A)({ message: l, channel: s, announcementEnabled: T }),
         k = (0, t2.P)(l),
         O = (0, t9._f)(l.id, l.channel_id),
-        G = (0, t7.A)(l),
+        G = (0, t8.A)(l),
         F = (0, nl.fF)(l);
     return L
         ? (0, a.jsx)(e, { ...t, message: g.message, channel: x, hasThread: !1 })
@@ -1722,8 +1722,8 @@ function n3(e) {
 }
 var n2 = n(81466),
     n6 = n(508654),
-    n8 = n(327241);
-let n7 = { top: 8, bottom: 8, left: -4, right: -4 };
+    n7 = n(327241);
+let n8 = { top: 8, bottom: 8, left: -4, right: -4 };
 function n5(e) {
     let {
             guild: t,
@@ -1740,7 +1740,7 @@ function n5(e) {
     return (0, a.jsx)("div", {
         className: ed.N1,
         children: (0, a.jsx)(K.vN, {
-            offset: n7,
+            offset: n8,
             children: (0, a.jsxs)("div", {
                 className: m()(ed.ZO, { [ed.yZ]: r }),
                 ...u,
@@ -1877,7 +1877,7 @@ function n9(e) {
                 collapsed: t.collapsed,
                 children: (0, a.jsx)("div", {
                     className: n4.k,
-                    children: m.map((e) => (0, a.jsx)(n8.A, { className: n4.f, guildEvent: e, truncate: !0 }, e.id)),
+                    children: m.map((e) => (0, a.jsx)(n7.A, { className: n4.f, guildEvent: e, truncate: !0 }, e.id)),
                 }),
             }),
         }),
@@ -2292,7 +2292,7 @@ function so(e) {
                         onClick: (e) => e.stopPropagation(),
                         focusProps: { enabled: !1 },
                         "aria-label": er.intl.string(er.t["8k+6QY"]),
-                        children: [(0, a.jsx)(su, { tab: t }), (0, a.jsx)(e7, { closePopout: s })],
+                        children: [(0, a.jsx)(su, { tab: t }), (0, a.jsx)(e8, { closePopout: s })],
                     }),
                 ],
             }),

@@ -68,7 +68,7 @@ let y = (0, n(945810).mj)({
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var N = n(821609),
+var N = n(43990),
     E = n(329554),
     C = n(100663),
     j = n(518477),

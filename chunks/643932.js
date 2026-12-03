@@ -720,10 +720,10 @@ var eq = l(619517),
     e1 = l(456412),
     e8 = l(910915),
     e7 = l(516521),
-    e5 = l(532197),
-    e4 = l(837344);
-let e6 = { CENTER: e4.Hu, LEFT: e4.Vl };
-class e2 extends n.PureComponent {
+    e4 = l(532197),
+    e5 = l(837344);
+let e6 = { CENTER: e5.Hu, LEFT: e5.Vl };
+class e3 extends n.PureComponent {
     static Align = e6;
     static defaultProps = { scrollToPadding: { top: 0, left: 0, bottom: 0, right: 0 }, align: e6.CENTER };
     _scrollerRef = null;
@@ -747,7 +747,7 @@ class e2 extends n.PureComponent {
     };
     render() {
         let { renderItem: e, items: t, vertical: l, paginationContainerClass: s, align: r } = this.props,
-            o = l ? e4.XA : e4.BU;
+            o = l ? e5.XA : e5.BU;
         return (0, i.jsx)(e7.Gt, {
             orientation: l ? "vertical" : "horizontal",
             className: a()(o, s, r),
@@ -764,7 +764,7 @@ class e2 extends n.PureComponent {
         });
     }
 }
-class e3 extends n.PureComponent {
+class e2 extends n.PureComponent {
     handlePrevClick = (e) => {
         (e.stopPropagation(), e.preventDefault());
         let { onClick: t } = this.props;
@@ -773,9 +773,9 @@ class e3 extends n.PureComponent {
     render() {
         let { className: e } = this.props;
         return (0, i.jsx)(ek.D, {
-            className: a()(e4.t1, e),
+            className: a()(e5.t1, e),
             onClick: this.handlePrevClick,
-            children: (0, i.jsx)(e5.A, { className: e4.UE, direction: e5.A.Directions.LEFT }),
+            children: (0, i.jsx)(e4.A, { className: e5.UE, direction: e4.A.Directions.LEFT }),
         });
     }
 }
@@ -788,9 +788,9 @@ class e9 extends n.PureComponent {
     render() {
         let { className: e } = this.props;
         return (0, i.jsx)(ek.D, {
-            className: a()(e4.XS, e),
+            className: a()(e5.XS, e),
             onClick: this.handleNextClick,
-            children: (0, i.jsx)(e5.A, { className: e4.UE, direction: e5.A.Directions.RIGHT }),
+            children: (0, i.jsx)(e4.A, { className: e5.UE, direction: e4.A.Directions.RIGHT }),
         });
     }
 }
@@ -995,7 +995,7 @@ class tu extends n.PureComponent {
                   className: tl.HY,
                   children: [
                       r,
-                      (0, i.jsx)(e3, { onClick: this.manualPrevious, className: a()(tl.UE, { [tl.h_]: n }) }),
+                      (0, i.jsx)(e2, { onClick: this.manualPrevious, className: a()(tl.UE, { [tl.h_]: n }) }),
                       (0, i.jsx)(e9, { onClick: this.manualNext, className: a()(tl.UE, { [tl.h_]: s }) }),
                   ],
               });
@@ -1046,14 +1046,14 @@ class tu extends n.PureComponent {
                 this.renderCarousel(),
                 (0, i.jsx)("div", {
                     className: tl.X$,
-                    children: (0, i.jsx)(e2, {
+                    children: (0, i.jsx)(e3, {
                         renderItem: this.renderPaginationItem,
                         scrollToPadding: 85,
                         items: e,
                         selectedIndex: s,
                         onSetItem: (e) => this.setItem(e, !0),
                         paginationContainerClass: tl.XG,
-                        align: e.length < 6 ? e2.Align.LEFT : e2.Align.CENTER,
+                        align: e.length < 6 ? e3.Align.LEFT : e3.Align.CENTER,
                     }),
                 }),
             ],
@@ -1607,19 +1607,19 @@ function t1(e) {
 }
 var t8 = l(449054),
     t7 = l(664343),
-    t5 = l(950305),
-    t4 = l(573435),
+    t4 = l(950305),
+    t5 = l(573435),
     t6 = l(714991),
-    t2 = l(776231),
-    t3 = l(537975),
+    t3 = l(776231),
+    t2 = l(537975),
     t9 = l(882553),
     le = l(937495),
     lt = l(517061);
 function ll(e) {
     let { guild: t, className: l, onClick: n } = e,
         s = (0, tZ.Ay)(),
-        r = (0, t3.dangerouslyConstructGuildRecordFromUntypedObject)({ name: t.name, icon: t.icon }),
-        o = eo.Ay.getGuildDiscoverySplashURL({ id: t.id, splash: t.discovery_splash, size: 192 * (0, t2.mZ)() }),
+        r = (0, t2.dangerouslyConstructGuildRecordFromUntypedObject)({ name: t.name, icon: t.icon }),
+        o = eo.Ay.getGuildDiscoverySplashURL({ id: t.id, splash: t.discovery_splash, size: 192 * (0, t3.mZ)() }),
         c =
             null != o
                 ? o
@@ -1643,8 +1643,8 @@ function ll(e) {
                     (0, i.jsx)("img", { src: c, alt: "", className: t9.j0 }),
                     (0, i.jsx)("div", {
                         className: t9.$f,
-                        children: (0, i.jsx)(t4.Ay, {
-                            mask: t4.Ay.Masks.AVATAR_DEFAULT,
+                        children: (0, i.jsx)(t5.Ay, {
+                            mask: t5.Ay.Masks.AVATAR_DEFAULT,
                             width: 58,
                             height: 58,
                             children: (0, i.jsx)("div", {
@@ -1682,7 +1682,7 @@ function ll(e) {
                         children: (0, i.jsxs)("div", {
                             className: t9.FG,
                             children: [
-                                (0, i.jsx)(t5.UserIcon, { color: "currentColor", className: t9.NP, size: "xs" }),
+                                (0, i.jsx)(t4.UserIcon, { color: "currentColor", className: t9.NP, size: "xs" }),
                                 (0, i.jsx)(g.E, {
                                     variant: "body-xs/normal",
                                     color: "text-default",
@@ -2046,7 +2046,7 @@ var lU = l(607399),
     lF = l(265872),
     lH = l(365199),
     lz = l(663341),
-    lB = l(821609),
+    lB = l(43990),
     lY = l(782134),
     lX = l(787389),
     lK = l(688810),
@@ -2060,11 +2060,11 @@ var lU = l(607399),
     l1 = l(928658),
     l8 = l(327891),
     l7 = l(957565),
-    l5 = l(692848),
-    l4 = l(108861);
+    l4 = l(692848),
+    l5 = l(108861);
 let l6 = "start_application_install",
-    l2 = "launch_activity";
-function l3(e) {
+    l3 = "launch_activity";
+function l2(e) {
     let { renderDropdown: t, size: l } = e,
         s = n.useRef(null);
     return (0, i.jsx)(lF.Y, {
@@ -2099,7 +2099,7 @@ function l9(e) {
             (s = (0, l$.A)(n.useMemo(() => (0, ea.SU)(t), [t]))),
             (a = n.useCallback(() => {
                 let e = D.h.getField("guildId") ?? void 0;
-                (0, l5.o)({
+                (0, l4.o)({
                     applicationId: t.id,
                     customInstallUrl: t.custom_install_url,
                     installParams: t.install_params,
@@ -2122,7 +2122,7 @@ function l9(e) {
                         (k(O.HAw.APP_DIRECTORY_INSTALL_CLICKED, { application_id: t.id }),
                         (lU.Fr || lU.v1) && null == t.custom_install_url)
                     ) {
-                        let e = (0, l5.Z)({
+                        let e = (0, l4.Z)({
                             applicationId: t.id,
                             customInstallUrl: t.custom_install_url,
                             installParams: t.install_params,
@@ -2247,9 +2247,9 @@ let it = function (e) {
                 });
             n.useEffect(() => {
                 let e = new URL(location.href),
-                    t = "true" === e.searchParams.get(l2);
+                    t = "true" === e.searchParams.get(l3);
                 if (u && r && t && null != i && null != m) {
-                    e.searchParams.delete(l2);
+                    e.searchParams.delete(l3);
                     let t = e.pathname + e.search;
                     ((0, N.bG)(t), h());
                 }
@@ -2257,7 +2257,7 @@ let it = function (e) {
             let p = n.useCallback(async () => {
                 if (null != i) {
                     if ((k(O.HAw.APP_DIRECTORY_LAUNCH_CLICKED, { application_id: l }), !u))
-                        return void w({ [l2]: "true" });
+                        return void w({ [l3]: "true" });
                     await h();
                 }
             }, [l, i, u, h]);
@@ -2273,7 +2273,7 @@ let it = function (e) {
         ref: o,
         children: [
             (0, i.jsxs)("div", {
-                className: a()(l4.Ik, l4.U),
+                className: a()(l5.Ik, l5.U),
                 children: [
                     v && (0, i.jsx)(ie, { size: r, contentWidth: "normal", onClick: g, isSubmitting: x }),
                     A && (0, i.jsx)(l9, { application: s, size: r, contentWidth: "normal", variant: j }),
@@ -2286,23 +2286,23 @@ let it = function (e) {
                               "aria-label": G.intl.string(G.t.z4sP5J),
                           })
                         : null,
-                    (0, i.jsx)(l3, { renderDropdown: (e) => p(!1, e), size: r }),
+                    (0, i.jsx)(l2, { renderDropdown: (e) => p(!1, e), size: r }),
                 ],
             }),
             (0, i.jsxs)("div", {
-                className: a()(l4.Ik, l4.EX),
+                className: a()(l5.Ik, l5.EX),
                 children: [
                     v && (0, i.jsx)(ie, { size: r, contentWidth: "small", onClick: g, isSubmitting: x }),
                     A && (0, i.jsx)(l9, { application: s, size: r, contentWidth: "small", variant: j }),
-                    (0, i.jsx)(l3, { renderDropdown: (e) => p(l7.p5, e), size: r }),
+                    (0, i.jsx)(l2, { renderDropdown: (e) => p(l7.p5, e), size: r }),
                 ],
             }),
             (0, i.jsxs)("div", {
-                className: a()(l4.Ik, l4.nU),
+                className: a()(l5.Ik, l5.nU),
                 children: [
                     v && (0, i.jsx)(ie, { size: r, contentWidth: "icon", onClick: g, isSubmitting: x }),
                     A && (0, i.jsx)(l9, { application: s, size: r, contentWidth: "icon", variant: j }),
-                    (0, i.jsx)(l3, { renderDropdown: (e) => p(l7.p5, e), size: r }),
+                    (0, i.jsx)(l2, { renderDropdown: (e) => p(l7.p5, e), size: r }),
                 ],
             }),
         ],

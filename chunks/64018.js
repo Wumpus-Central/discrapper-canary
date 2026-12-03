@@ -11,17 +11,17 @@ var l = n(477900),
     m = n(534514),
     g = n(331322),
     h = n(834730),
-    E = n(821609),
+    E = n(43990),
     f = n(793574),
     p = n(688810),
     x = n(321538),
     C = n(604913),
-    v = n(773669),
-    A = n(318346),
+    A = n(773669),
+    v = n(318346),
     L = n(287809),
     _ = n(129230),
-    b = n(857512),
-    y = n(993408);
+    y = n(857512),
+    b = n(993408);
 let S = (0, n(945810).mj)({
     name: "2026-09-orbs-hero-carousel",
     kind: "user",
@@ -71,12 +71,12 @@ let W = {
     type: u.g.HERO,
     categoryStoreListingId: "",
 };
-function Y(e) {
+function z(e) {
     let { heroBlockRecord: t, isBlockLoading: n } = e,
         r = S.useConfig({ location: "orbs_hero_block_cards" }).enabled;
     return (0, l.jsx)(M.A, { heroBlockRecord: t, tab: F.G2.ORBS, isBlockLoading: n, layout: r ? "hscroll" : "feed" });
 }
-let z = (e) => {
+let Y = (e) => {
         let {
                 isLoading: t,
                 handleTransition: n,
@@ -87,7 +87,7 @@ let z = (e) => {
                 badge: B,
                 hideButton: H = !1,
                 hideCards: U = !1,
-                foreground: z,
+                foreground: Y,
             } = e,
             q = (0, i.K)(
                 (e) => {
@@ -99,8 +99,8 @@ let z = (e) => {
             X = r.useRef(null),
             Q = (0, D.yB)("HeroBlock"),
             Z = (0, c.bG)([L.default], () => L.default.getCurrentUser()),
-            J = (0, c.bG)([v.default], () => v.default.locale),
-            ee = (0, b.uM)(),
+            J = (0, c.bG)([A.default], () => A.default.locale),
+            ee = (0, y.uM)(),
             { analyticsLocations: et } = (0, p.Ay)(f.A.COLLECTIBLES_SHOP_HERO),
             en = (0, I.ST)(),
             el = r.useMemo(
@@ -146,12 +146,12 @@ let z = (e) => {
             ep = ed?.responsive ?? !1,
             ex = ed?.backgroundStyle,
             eC = R === F.G2.ORBS,
-            ev = null != s && s.isOrbsExclusive,
-            eA = R === F.G2.COLLECTION_INDEX ? G.S.COLLECTION_INDEX : G.S.HOME,
+            eA = null != s && s.isOrbsExclusive,
+            ev = R === F.G2.COLLECTION_INDEX ? G.S.COLLECTION_INDEX : G.S.HOME,
             eL = eC ? V.intl.string(V.t["1CdL8d"]) : V.intl.string(V.t.xYKa1T);
         function e_() {
             eC
-                ? ((0, A.Y)({
+                ? ((0, v.Y)({
                       pageType: $.liQ.SHOP_ORBS_TAB,
                       sectionType: $.JJy.ORBS_SHOP_HERO_BLOCK,
                       ctaObject: $.ZSU.CTA_TO_QUEST_HOME,
@@ -161,7 +161,7 @@ let z = (e) => {
                       sourceButton: "shop latest category hero",
                       categorySkuId: ec.categorySkuId,
                       isInternalShopDeeplink: !0,
-                      isOrbsExclusive: ev,
+                      isOrbsExclusive: eA,
                   }),
                   _.default.track($.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
                       collectibles_shop_session_id: ee?.sessionId,
@@ -173,7 +173,7 @@ let z = (e) => {
                   }));
         }
         if (null == Z || (!t && ec === W)) return null;
-        function eb() {
+        function ey() {
             return t || H ? null : (0, l.jsx)(E.$, { variant: "overlay-primary", onClick: e_, text: eL });
         }
         return (0, l.jsx)(p.f5, {
@@ -181,8 +181,8 @@ let z = (e) => {
             children: (0, l.jsxs)("div", {
                 ref: q,
                 className: a()(K.os, {
-                    [K.hz]: null != z || (null != ec.foregroundBlock && 0 === ec.rankedSkuIds.length),
-                    [K.MW]: null == z && null != ec.foregroundBlock && 0 === ec.rankedSkuIds.length,
+                    [K.hz]: null != Y || (null != ec.foregroundBlock && 0 === ec.rankedSkuIds.length),
+                    [K.MW]: null == Y && null != ec.foregroundBlock && 0 === ec.rankedSkuIds.length,
                 }),
                 children: [
                     null,
@@ -200,9 +200,9 @@ let z = (e) => {
                             }),
                     }),
                     (0, l.jsx)("div", {
-                        className: a()(K.xX, { [K.ub]: eu, [K._H]: null != z }),
+                        className: a()(K.xX, { [K.ub]: eu, [K._H]: null != Y }),
                         children:
-                            z ??
+                            Y ??
                             (0, l.jsxs)(l.Fragment, {
                                 children: [
                                     (0, l.jsxs)("div", {
@@ -213,7 +213,7 @@ let z = (e) => {
                                                 : (0, l.jsxs)("div", {
                                                       className: K.Hw,
                                                       children: [
-                                                          (0, y.HF)(ec.unpublishedAt) &&
+                                                          (0, b.HF)(ec.unpublishedAt) &&
                                                               (0, l.jsx)("div", {
                                                                   className: K.v0,
                                                                   children: (0, l.jsx)(d.E, {
@@ -249,7 +249,7 @@ let z = (e) => {
                                                                       (0, l.jsx)(g.B, {
                                                                           onClick:
                                                                               null != en && eo
-                                                                                  ? (e) => (0, j.h)(e, en, eA)
+                                                                                  ? (e) => (0, j.h)(e, en, ev)
                                                                                   : void 0,
                                                                           children: (0, l.jsx)(h.E, {
                                                                               variant: eo
@@ -273,17 +273,17 @@ let z = (e) => {
                                                                   children: (0, l.jsx)(O.A, {
                                                                       collectionId: ec.categorySkuId,
                                                                       variant: "full",
-                                                                      surface: eA,
+                                                                      surface: ev,
                                                                   }),
                                                               }),
                                                       ],
                                                   }),
-                                            !H && !t && (0, l.jsx)("div", { className: K.pv, children: eb() }),
+                                            !H && !t && (0, l.jsx)("div", { className: K.pv, children: ey() }),
                                         ],
                                     }),
                                     !U &&
                                         (R === F.G2.ORBS
-                                            ? (0, l.jsx)(Y, { heroBlockRecord: ec, isBlockLoading: t })
+                                            ? (0, l.jsx)(z, { heroBlockRecord: ec, isBlockLoading: t })
                                             : (0, l.jsx)(M.A, {
                                                   heroBlockRecord: ec,
                                                   tab: R,
@@ -299,7 +299,7 @@ let z = (e) => {
                         R === F.G2.HOME &&
                         (0, l.jsx)("div", {
                             className: a()(K.xX, K.uC),
-                            children: (0, l.jsx)(O.A, { collectionId: ec.categorySkuId, variant: "full", surface: eA }),
+                            children: (0, l.jsx)(O.A, { collectionId: ec.categorySkuId, variant: "full", surface: ev }),
                         }),
                 ],
             }),
@@ -308,11 +308,11 @@ let z = (e) => {
     q = function (e) {
         let t = e.heroBlock?.foregroundBlock;
         return null == t
-            ? (0, l.jsx)(z, { ...e })
+            ? (0, l.jsx)(Y, { ...e })
             : (0, l.jsx)(H, {
                   block: t,
                   isLoading: e.isLoading,
                   tab: e.tab,
-                  renderHero: (t, n) => (0, l.jsx)(z, { ...e, foreground: t, isLoading: n }),
+                  renderHero: (t, n) => (0, l.jsx)(Y, { ...e, foreground: t, isLoading: n }),
               });
     };

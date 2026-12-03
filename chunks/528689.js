@@ -39,7 +39,7 @@ function m(e) {
     return (0, r.jsx)(x.B, { className: j.n, gap: 0, padding: { top: "xs", bottom: "xs" }, children: n });
 }
 var f = t(834730),
-    g = t(821609),
+    g = t(43990),
     h = t(374193),
     p = t(176524);
 t(321073);
@@ -1042,7 +1042,7 @@ function e1(e) {
               }),
           });
 }
-function e6(e) {
+function e5(e) {
     let { layout: n, decoration: t, renderSetting: i } = e;
     return (0, r.jsxs)("div", {
         className: eJ.LZ,
@@ -1061,7 +1061,7 @@ function e6(e) {
         ],
     });
 }
-function e5(e) {
+function e6(e) {
     let { node: n, renderSetting: t } = e,
         { layout: l } = n;
     if ((0, i.zS)(l))
@@ -1070,14 +1070,14 @@ function e5(e) {
             {
                 notice: n.notice,
                 useObscuredNotice: n.useObscuredNotice,
-                children: (0, r.jsx)(e6, { layout: l, decoration: n.decoration, renderSetting: t }),
+                children: (0, r.jsx)(e5, { layout: l, decoration: n.decoration, renderSetting: t }),
             },
             n.key,
         );
     throw Error("Panels must have a list of categories");
 }
-var e8 = t(749364);
-function e7(e) {
+var e7 = t(749364);
+function e8(e) {
     let { node: n, renderSetting: t } = e;
     return (0, r.jsxs)(x.B, {
         gap: 8,
@@ -1086,7 +1086,7 @@ function e7(e) {
             (0, r.jsx)(E.D, {
                 variant: "heading-sm/semibold",
                 color: "text-muted",
-                className: e8.D,
+                className: e7.D,
                 children: eZ.intl.string(eZ.t.rPREPG),
             }),
             n.layout.map(t),
@@ -1116,13 +1116,13 @@ function e4(e) {
         case i.Z6.SIDEBAR_ITEM:
             throw Error(`${t.type} nodes should never be rendered directly`);
         case i.Z6.PANEL:
-            return (0, r.jsx)(e5, { node: t, renderSetting: ne });
+            return (0, r.jsx)(e6, { node: t, renderSetting: ne });
         case i.Z6.LIST:
             return (0, r.jsx)(eG, { node: t, renderSetting: ne });
         case i.Z6.FIELD_SET:
             return (0, r.jsx)(e_, { node: t, renderSetting: ne });
         case i.Z6.RELATED:
-            return (0, r.jsx)(e7, { node: t, renderSetting: ne });
+            return (0, r.jsx)(e8, { node: t, renderSetting: ne });
         case i.Z6.CARD:
             return (0, r.jsx)(ex, { node: t, renderSetting: ne });
         case i.Z6.CATEGORY:

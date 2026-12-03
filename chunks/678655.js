@@ -67,7 +67,7 @@ class H extends r.Ay.Store {
 let B = new H(O.h);
 var K = n(534514),
     V = n(834730),
-    z = n(821609),
+    z = n(43990),
     W = n(521790);
 let $ = function (e) {
     let { guild: t, onClose: i } = e;

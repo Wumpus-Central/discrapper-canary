@@ -5,7 +5,7 @@ var l = n(477900),
     a = n.n(i),
     r = n(435558),
     o = n(855986),
-    c = n(43990),
+    c = n(821609),
     d = n(367513),
     u = n(138399),
     p = n(765671),
@@ -398,14 +398,14 @@ function e6(e) {
     });
 }
 var e5 = n(866665),
-    e3 = n(786889),
-    e8 = n(90075);
+    e8 = n(786889),
+    e3 = n(90075);
 let e9 = function () {
     return (0, l.jsx)(e5.m, {
         text: es.intl.string(es.t.GMZqSi),
         children: (0, l.jsx)("div", {
-            className: e8.k,
-            children: (0, l.jsx)(e3.A, { color: F.A.unsafe_rawColors.WHITE.css }),
+            className: e3.k,
+            children: (0, l.jsx)(e8.A, { color: F.A.unsafe_rawColors.WHITE.css }),
         }),
     });
 };
