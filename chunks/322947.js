@@ -316,6 +316,7 @@ var B =
         (r.KRISP_NATIVE_ERROR = "krisp_native_error"),
         (r.UDP_ENDPOINT_UPDATE = "udp_endpoint_update"),
         (r.ACTIVITY_CAPTURE = "activity_capture"),
+        (r.SECURE_FRAMES_EXECUTE_CALLBACK = "secure_frames_execute_callback"),
         r),
     V =
         (((a = {})[(a.Started = 0)] = "Started"),
@@ -387,6 +388,7 @@ class W extends N.A {
     numFastUdpReconnects = 0;
     lastPreparedTransitionId = -1;
     lastExecutedTransitionId = -1;
+    passSecureFramesExecuteCallback = !1;
     currentVideoCodec = null;
     lastDesktopEncodingOptions = null;
     logger;
@@ -581,6 +583,7 @@ class W extends N.A {
         } else
             r = (e, t, i) => new n.VoiceConnection(t.ssrc, e, t.address, t.port, i, t.experiments, t.streamParameters);
         ((t = this.conn = r(this.userId, e, i)),
+            (this.passSecureFramesExecuteCallback = (0, P.$b)(B.SECURE_FRAMES_EXECUTE_CALLBACK)),
             t.setOnConnectionFailedCallback?.(this.handleConnectionFailed),
             t.setSecureFramesStateUpdateCallback?.((e) => {
                 (this.logger.info(`DAVE protocol state update: ${JSON.stringify(e)}`),
@@ -1664,7 +1667,7 @@ class W extends N.A {
     prepareSecureFramesEpoch(e, t, n) {
         this.conn.prepareSecureFramesEpoch?.(e, t, n);
     }
-    executeSecureFramesTransition(e) {
+    executeSecureFramesTransition(e, t) {
         if (
             !(
                 -1 === this.lastExecutedTransitionId ||
@@ -1677,7 +1680,11 @@ class W extends N.A {
             let t = `Skipping invalid transition ${e} outside of range (${this.lastExecutedTransitionId}-${this.lastPreparedTransitionId}]`;
             throw (this.logger.warn(t), Error(t));
         }
-        ((this.lastExecutedTransitionId = e), this.conn.executeSecureFramesTransition?.(e));
+        if (((this.lastExecutedTransitionId = e), !this.passSecureFramesExecuteCallback)) {
+            (this.conn.executeSecureFramesTransition?.(e), t?.("unreported"));
+            return;
+        }
+        this.conn.executeSecureFramesTransition?.(e, (e) => t?.(e ? "applied" : "ignored"));
     }
     getMLSKeyPackage(e) {
         this.conn.getMLSKeyPackage?.(e);

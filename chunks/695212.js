@@ -13,39 +13,42 @@ var i,
         (i[(i.DESTROY_USER = 5)] = "DESTROY_USER"),
         i),
     s = (((l = {})[(l.ENCRYPT = 0)] = "ENCRYPT"), (l[(l.DECRYPT = 1)] = "DECRYPT"), l),
-    f = (((u = {})[(u.PROTOCOL_VERSION_CHANGED = 0)] = "PROTOCOL_VERSION_CHANGED"), u),
+    f =
+        (((u = {})[(u.PROTOCOL_VERSION_CHANGED = 0)] = "PROTOCOL_VERSION_CHANGED"),
+        (u[(u.KEY_RATCHET_SET = 1)] = "KEY_RATCHET_SET"),
+        u),
     p = t(214958),
     y = t.n(p);
-let S = parseInt(y().version ?? "0", 10),
-    C = null != y().ua && y().ua.indexOf("OculusBrowser") > -1;
+let T = parseInt(y().version ?? "0", 10),
+    S = null != y().ua && y().ua.indexOf("OculusBrowser") > -1;
 ((() => {
     if (!("u" > typeof window) || null != window.WebSocket) return y().name;
 })(),
-    C ||
-        ("Firefox" === y().name && S >= 80) ||
-        ("Chrome" === y().name && S >= 37) ||
-        ("Opera" === y().name && S >= 66) ||
-        ("Node.js" === y().name && S >= 6) ||
-        ("Electron" === y().name && S >= 1) ||
-        ("Safari" === y().name && S >= 13) ||
+    S ||
+        ("Firefox" === y().name && T >= 80) ||
+        ("Chrome" === y().name && T >= 37) ||
+        ("Opera" === y().name && T >= 66) ||
+        ("Node.js" === y().name && T >= 6) ||
+        ("Electron" === y().name && T >= 1) ||
+        ("Safari" === y().name && T >= 13) ||
         y().name,
     "Chrome" === y().name ||
         "Safari" === y().name ||
-        ("Firefox" === y().name && S >= 80) ||
+        ("Firefox" === y().name && T >= 80) ||
         "Opera" === y().name ||
         y().name,
     "u" > typeof RTCPeerConnection && RTCPeerConnection.prototype.addTransceiver,
     "u" > typeof RTCRtpSender && ("transform" in RTCRtpSender.prototype || RTCRtpSender.prototype),
-    ("Chrome" === y().name && S >= 58) || ("Safari" === y().name && S >= 15) || y().name,
-    ("Chrome" === y().name && S >= 72) ||
-        ("Safari" === y().name && S >= 11) ||
-        ("Opera" === y().name && S >= 60) ||
+    ("Chrome" === y().name && T >= 58) || ("Safari" === y().name && T >= 15) || y().name,
+    ("Chrome" === y().name && T >= 72) ||
+        ("Safari" === y().name && T >= 11) ||
+        ("Opera" === y().name && T >= 60) ||
         y().name);
-let T = new d.Vy("LibDaveManager"),
-    E = null,
+let E = new d.Vy("LibDaveManager"),
+    C = null,
     R = {
         onRuntimeInitialized: () => {
-            T.info("DAVE loaded");
+            E.info("DAVE loaded");
         },
     },
     h = new d.Vy("EncryptionWorker");
@@ -55,15 +58,15 @@ let m = "uninitialized",
     w = new Map(),
     A = new Map(),
     g = [];
-function O(e) {
+function _(e) {
     let r,
         { operation: t, readable: n, writable: o } = e;
     switch (t) {
         case s.ENCRYPT:
-            r = v;
+            r = P;
             break;
         case s.DECRYPT:
-            r = _;
+            r = v;
             break;
         default:
             (h.error("DAVE worker transform with unknown operation", t), (r = () => {}));
@@ -71,10 +74,10 @@ function O(e) {
     let a = new TransformStream({ transform: r });
     n.pipeThrough(a).pipeTo(o);
 }
-function P(e) {
+function O(e) {
     postMessage({ type: f.PROTOCOL_VERSION_CHANGED, protocolVersion: e });
 }
-function v(e, r) {
+function P(e, r) {
     try {
         let t = b;
         if (null == t) return;
@@ -106,7 +109,7 @@ function v(e, r) {
         h.warn("error encrypting frame", e);
     }
 }
-function _(e, r) {
+function v(e, r) {
     try {
         let t = e.getMetadata().synchronizationSource;
         if (null == t) return void h.warn("no ssrc found in frame metadata");
@@ -166,9 +169,9 @@ function D(e) {
                 !(async function () {
                     if ("uninitialized" === m)
                         for (let r of ((m = "initializing"),
-                        (n = await (null != E
-                            ? E
-                            : (E = (async function () {
+                        (n = await (null != C
+                            ? C
+                            : (C = (async function () {
                                   let e;
                                   try {
                                       e = await Promise.all([
@@ -179,58 +182,67 @@ function D(e) {
                                           t.e(483083),
                                       ]).then(t.bind(t, 882566));
                                   } catch (e) {
-                                      throw (T.error("Failed to load DAVE module", e), e);
+                                      throw (E.error("Failed to load DAVE module", e), e);
                                   }
                                   try {
                                       let r = await e.DaveModuleFactory(R);
-                                      return (T.info("Successfully initialized DAVE"), r);
+                                      return (E.info("Successfully initialized DAVE"), r);
                                   } catch (e) {
-                                      throw (T.error("Failed to initialize DAVE", e), e);
+                                      throw (E.error("Failed to initialize DAVE", e), e);
                                   }
                               })()))),
                         (m = "initialized"),
-                        g))
-                            e(r);
+                        g.splice(0)))
+                            try {
+                                e(r);
+                            } catch (e) {
+                                h.error("DAVE worker failed to handle a queued message", e);
+                            }
                 })();
                 break;
             case c.RTC_TRANSFORM:
-                O(i);
+                _(i);
                 break;
             case c.SET_KEY_RATCHET:
                 !(function (e) {
-                    let { userId: r, operation: t, protocolVersion: o, keyRatchet: a } = e,
-                        i = !a && o === n.kDisabledVersion;
-                    if (t === s.ENCRYPT) {
-                        let e = (function () {
-                            if (null == b) {
-                                let e = new n.Encryptor();
-                                (e.SetProtocolVersionChangedCallback(() => {
-                                    P(e.GetProtocolVersion());
-                                }),
-                                    P(e.GetProtocolVersion()),
-                                    (b = e));
+                    let { userId: r, operation: t, protocolVersion: o, keyRatchet: a, requestId: i } = e,
+                        l = !1;
+                    try {
+                        let e = !a && o === n.kDisabledVersion;
+                        if (t === s.ENCRYPT) {
+                            let r = (function () {
+                                if (null == b) {
+                                    let e = new n.Encryptor();
+                                    (e.SetProtocolVersionChangedCallback(() => {
+                                        O(e.GetProtocolVersion());
+                                    }),
+                                        O(e.GetProtocolVersion()),
+                                        (b = e));
+                                }
+                                return b;
+                            })();
+                            r.SetPassthroughMode(e);
+                            try {
+                                (r.SetKeyRatchet(a), (l = null != a || e));
+                            } catch (e) {
+                                h.error("DAVE worker failed to set encryptor key ratchet", e);
                             }
-                            return b;
-                        })();
-                        e.SetPassthroughMode(i);
-                        try {
-                            e.SetKeyRatchet(a);
-                        } catch (e) {
-                            h.error("DAVE worker failed to set encryptor key ratchet", e);
+                        } else {
+                            let t,
+                                o =
+                                    ((t = A.get(r)),
+                                    null == t && ((t = { audioSSRC: 0, videoSSRCs: [], decryptor: null }), A.set(r, t)),
+                                    null == t.decryptor && (t.decryptor = new n.Decryptor()),
+                                    t.decryptor);
+                            o.TransitionToPassthroughMode(e);
+                            try {
+                                (o.TransitionToKeyRatchet(a), (l = null != a || e));
+                            } catch (e) {
+                                h.error(`DAVE worker failed to set decryptor key ratchet for ${r}`, e);
+                            }
                         }
-                    } else {
-                        let e,
-                            t =
-                                (null == (e = A.get(r)) &&
-                                    ((e = { audioSSRC: 0, videoSSRCs: [], decryptor: null }), A.set(r, e)),
-                                null == e.decryptor && (e.decryptor = new n.Decryptor()),
-                                e.decryptor);
-                        t.TransitionToPassthroughMode(i);
-                        try {
-                            t.TransitionToKeyRatchet(a);
-                        } catch (e) {
-                            h.error(`DAVE worker failed to set decryptor key ratchet for ${r}`, e);
-                        }
+                    } finally {
+                        null != i && postMessage({ type: f.KEY_RATCHET_SET, requestId: i, installed: l });
                     }
                 })(i);
                 break;
@@ -276,7 +288,7 @@ function D(e) {
 }),
     (self.onrtctransform = (e) => {
         let r = e.transformer.options;
-        O({
+        _({
             type: c.RTC_TRANSFORM,
             operation: r?.operation,
             readable: e.transformer.readable,

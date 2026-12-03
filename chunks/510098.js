@@ -1248,7 +1248,9 @@ class e_ extends S.A {
     setBandwidthEstimationExperiments(e) {}
     prepareSecureFramesTransition(e, t, n) {}
     prepareSecureFramesEpoch(e, t, n) {}
-    executeSecureFramesTransition(e) {}
+    executeSecureFramesTransition(e, t) {
+        t?.("ignored");
+    }
     getMLSKeyPackage(e) {}
     updateMLSExternalSender(e) {}
     processMLSProposals(e, t) {}
@@ -1865,7 +1867,10 @@ var ex =
         (d[(d.DESTROY_USER = 5)] = "DESTROY_USER"),
         d),
     ek = (((c = {})[(c.ENCRYPT = 0)] = "ENCRYPT"), (c[(c.DECRYPT = 1)] = "DECRYPT"), c),
-    eF = (((u = {})[(u.PROTOCOL_VERSION_CHANGED = 0)] = "PROTOCOL_VERSION_CHANGED"), u),
+    eF =
+        (((u = {})[(u.PROTOCOL_VERSION_CHANGED = 0)] = "PROTOCOL_VERSION_CHANGED"),
+        (u[(u.KEY_RATCHET_SET = 1)] = "KEY_RATCHET_SET"),
+        u),
     eB = n(264572).hp;
 function eV(e) {
     return null != e ? Array.from(e, String) : null;
@@ -1883,6 +1888,8 @@ class eH extends p.A {
     secureFramesTransitions = new Map();
     latestPreparedTransitionVersion = null;
     lastSecureFramesStateUpdate = null;
+    pendingKeyRatchets = new Map();
+    nextKeyRatchetRequestId = 0;
     constructor(e, t, n) {
         (super(),
             (this.logger = new T.Vy("DaveSessionManager")),
@@ -1895,14 +1902,25 @@ class eH extends p.A {
             (this.encryptionWorker = this.setupEncryptionWorker()));
     }
     destroy() {
-        this.destroyed ||
-            ((this.destroyed = !0),
-            (this.encryptionWorker.onmessage = null),
-            (this.encryptionWorker.onerror = null),
-            (this.encryptionWorker.onmessageerror = null),
-            this.encryptionWorker.terminate(),
-            this.mlsSession.delete(),
-            this.removeAllListeners());
+        if (!this.destroyed) {
+            this.destroyed = !0;
+            try {
+                for (let e of [...this.pendingKeyRatchets.keys()]) this.answerKeyRatchet(e, !1);
+            } finally {
+                try {
+                    ((this.encryptionWorker.onmessage = null),
+                        (this.encryptionWorker.onerror = null),
+                        (this.encryptionWorker.onmessageerror = null),
+                        this.encryptionWorker.terminate());
+                } finally {
+                    try {
+                        this.mlsSession.delete();
+                    } finally {
+                        this.removeAllListeners();
+                    }
+                }
+            }
+        }
     }
     createUser(e) {
         e === this.userId
@@ -1937,13 +1955,16 @@ class eH extends p.A {
                 this.onSecureFramesStateChanged());
         } else this.mlsSession.SetProtocolVersion(t);
     }
-    executeSecureFramesTransition(e) {
-        if (!this.secureFramesTransitions.has(e))
-            return void this.logger.warn("[TAG] Transition ID " + e + " not found, ignoring.");
-        let t = this.secureFramesTransitions.get(e);
+    executeSecureFramesTransition(e, t) {
+        if (this.destroyed) return void t?.(!1);
+        if (!this.secureFramesTransitions.has(e)) {
+            (this.logger.warn("[TAG] Transition ID " + e + " not found, ignoring."), t?.(!1));
+            return;
+        }
+        let n = this.secureFramesTransitions.get(e);
         (this.secureFramesTransitions.delete(e),
-            t === this.dave.kDisabledVersion && this.mlsSession.Reset(),
-            this.setupKeyRatchetForUser(this.userId, t, ek.ENCRYPT),
+            n === this.dave.kDisabledVersion && this.mlsSession.Reset(),
+            this.setupKeyRatchetForUser(this.userId, n, ek.ENCRYPT, t),
             this.onSecureFramesStateChanged());
     }
     getMLSKeyPackage(e) {
@@ -1983,9 +2004,16 @@ class eH extends p.A {
         return (
             (e.onmessage = (e) => {
                 let { data: t } = e;
-                t.type === eF.PROTOCOL_VERSION_CHANGED
-                    ? ((this.currentEncryptorProtocolVersion = t.protocolVersion), this.onSecureFramesStateChanged())
-                    : this.logger.warn("Unknown message type from encryption worker", t);
+                switch (t.type) {
+                    case eF.PROTOCOL_VERSION_CHANGED:
+                        ((this.currentEncryptorProtocolVersion = t.protocolVersion), this.onSecureFramesStateChanged());
+                        break;
+                    case eF.KEY_RATCHET_SET:
+                        this.answerKeyRatchet(t.requestId, t.installed);
+                        break;
+                    default:
+                        this.logger.warn("Unknown message type from encryption worker", t);
+                }
             }),
             (e.onerror = (e) => {
                 this.logger.error("Encryption worker error", e);
@@ -2010,13 +2038,30 @@ class eH extends p.A {
             ]);
         } else throw Error("Encoded transforms not supported");
     }
-    setupKeyRatchetForUser(e, t, n) {
-        let i = this.makeUserKeyRatchet(e, t),
-            r = i?.baseSecret;
-        this.encryptionWorker.postMessage(
-            { type: ex.SET_KEY_RATCHET, userId: e, operation: n, protocolVersion: t, keyRatchet: i },
-            r instanceof ArrayBuffer ? [r] : [],
-        );
+    setupKeyRatchetForUser(e, t, n, i) {
+        let r;
+        null != i && ((r = this.nextKeyRatchetRequestId++), this.pendingKeyRatchets.set(r, i));
+        try {
+            let i = this.makeUserKeyRatchet(e, t),
+                a = i?.baseSecret;
+            this.encryptionWorker.postMessage(
+                { type: ex.SET_KEY_RATCHET, userId: e, operation: n, protocolVersion: t, keyRatchet: i, requestId: r },
+                a instanceof ArrayBuffer ? [a] : [],
+            );
+        } catch (e) {
+            throw (null != r && this.answerKeyRatchet(r, !1), e);
+        }
+    }
+    answerKeyRatchet(e, t) {
+        let n = this.pendingKeyRatchets.get(e);
+        if (null != n) {
+            this.pendingKeyRatchets.delete(e);
+            try {
+                n(t);
+            } catch (e) {
+                this.logger.error("DAVE key ratchet callback failed", e);
+            }
+        }
     }
     prepareSecureFramesRatchets(e, t) {
         for (let e of this.remoteUserIds) this.setupKeyRatchetForUser(e, t, ek.DECRYPT);
@@ -2158,7 +2203,12 @@ class eZ extends e_ {
     }
     destroy() {
         let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
-        (this.daveSessionManager?.destroy(), super.destroy(e), "closed" !== this.signalingState && this.pc.close());
+        try {
+            this.daveSessionManager?.destroy();
+        } catch (e) {
+            this.logger.error("UnifiedConnection.destroy: DAVE session teardown failed", e);
+        }
+        (super.destroy(e), "closed" !== this.signalingState && this.pc.close());
     }
     setCodecs(e, t, n) {
         let i;
@@ -2293,8 +2343,10 @@ class eZ extends e_ {
     prepareSecureFramesEpoch(e, t, n) {
         this.daveSessionManager?.prepareSecureFramesEpoch(e, t, n);
     }
-    executeSecureFramesTransition(e) {
-        this.daveSessionManager?.executeSecureFramesTransition(e);
+    executeSecureFramesTransition(e, t) {
+        null == this.daveSessionManager
+            ? t?.("ignored")
+            : this.daveSessionManager.executeSecureFramesTransition(e, (e) => t?.(e ? "applied" : "ignored"));
     }
     getMLSKeyPackage(e) {
         this.daveSessionManager?.getMLSKeyPackage(e);
