@@ -13,8 +13,8 @@ var i = n(503698),
     p = n(71393),
     g = n(287809),
     f = n(129230),
-    h = n(834708),
-    A = n(154486);
+    A = n(834708),
+    h = n(154486);
 let x = (0, n(945810).mj)({
     name: "2026-10-hd-streaming-contextual-referrals",
     kind: "user",
@@ -31,13 +31,13 @@ function S(e) {
         r = (0, s.bG)([g.default], () => g.default.getUser(t) ?? null, [t]),
         a = (0, s.bG)([p.A], () => (null != n ? (p.A.getGuild(n)?.premiumTier ?? null) : null), [n]),
         o = (0, m.A)(C.jQ.PRESET_VIDEO, C.on.RESOLUTION_1080, C.kn.FPS_60, r ?? void 0, a),
-        u = (0, h.d)(r),
+        u = (0, A.d)(r),
         c = x.useConfig({ location: "HD_STREAMING_CONTEXTUAL_UPSELL" }).enabled;
     return null != r && u && !o && c ? (0, l.jsx)(b, { streamer: r, idle: i }) : null;
 }
 function b(e) {
     let { streamer: t, idle: n } = e;
-    return (0, A.p)(t.id) ? (0, l.jsx)(y, { recipient: t, idle: n }) : null;
+    return (0, h.p)(t.id) ? (0, l.jsx)(y, { recipient: t, idle: n }) : null;
 }
 function y(e) {
     let { recipient: t, idle: i } = e,

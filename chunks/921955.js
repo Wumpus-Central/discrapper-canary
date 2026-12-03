@@ -11,18 +11,18 @@ var i = n(855986),
     h = n(290863),
     f = n(994500),
     g = n(287809),
-    m = n(645959),
-    p = n(652215),
+    p = n(645959),
+    m = n(652215),
     A = n(792996);
 let y = [o.rD.TEXT_CHANNEL, o.rD.GROUP_DM, o.rD.USER],
     v = null,
     E = null,
-    w = [],
     x = [],
+    w = [],
     b = [];
 function C(e) {
-    ((w = [...w, e]),
-        (b = _((x = x.map((e) => (e.type === o.rD.HEADER ? e : { ...e, sent: w.includes(e.data.record.id) }))))),
+    ((x = [...x, e]),
+        (b = _((w = w.map((e) => (e.type === o.rD.HEADER ? e : { ...e, sent: x.includes(e.data.record.id) }))))),
         k.emitChange());
 }
 function N(e) {
@@ -58,13 +58,13 @@ function S(e) {
                       }),
                   )
                 : null,
-        n = x.map((e) => {
+        n = w.map((e) => {
             if (e.type !== o.rD.USER || (null != t && !t.has(e.data.record.id))) return e;
             let n = h.A.getStatus(e.data.record.id),
                 r = N(e.data.record.id);
             return n === e.status && r === e.playingSameGame ? e : { ...e, status: n, playingSameGame: r };
         });
-    return !n.every((e, t) => e === x[t]) && ((b = _((x = n))), !0);
+    return !n.every((e, t) => e === w[t]) && ((b = _((w = n))), !0);
 }
 function I() {
     return S(null);
@@ -76,7 +76,7 @@ function j() {
 class T extends i.Ay.Store {
     static displayName = "ActivityInviteModalStore";
     initialize() {
-        this.waitFor(u.A, d.A, c.A, h.A, m.A, g.default);
+        this.waitFor(u.A, d.A, c.A, h.A, p.A, g.default);
     }
     getActivity() {
         return v;
@@ -92,19 +92,19 @@ let k = new T(l.h, {
         ACTIVITY_INVITE_MODAL_OPEN: function (e) {
             ((v = e.activity),
                 (E = e.resolve),
-                (w = []),
+                (x = []),
                 null == r &&
                     (r = new o.Ay(
                         (e, t) => {
                             let n;
                             ((b = _(
-                                (x = (
+                                (w = (
                                     "" === t.trim()
                                         ? ((n = []),
-                                          m.A.getPrivateChannelIds().forEach((e) => {
+                                          p.A.getPrivateChannelIds().forEach((e) => {
                                               let t = u.A.getChannel(e);
                                               if (null != t)
-                                                  if (t.type === p.rbe.DM) {
+                                                  if (t.type === m.rbe.DM) {
                                                       let e = t.getRecipientId(),
                                                           r = null != e ? g.default.getUser(e) : null;
                                                       null != r && n.push({ type: o.rD.USER, record: r, score: 0 });
@@ -121,7 +121,7 @@ let k = new T(l.h, {
                                                 let { record: t } = e;
                                                 return {
                                                     type: o.rD.USER,
-                                                    sent: w.includes(t.id),
+                                                    sent: x.includes(t.id),
                                                     status: h.A.getStatus(t.id),
                                                     playingSameGame: N(t.id),
                                                     data: e,
@@ -133,7 +133,7 @@ let k = new T(l.h, {
                                                     r = d.A.getGuild(t.guild_id);
                                                 return {
                                                     type: o.rD.TEXT_CHANNEL,
-                                                    sent: w.includes(t.id),
+                                                    sent: x.includes(t.id),
                                                     categoryName: null != n ? (0, a.m1)(n, g.default, f.A) : "",
                                                     guildName: r?.name ?? "",
                                                     data: e,
@@ -141,7 +141,7 @@ let k = new T(l.h, {
                                             }
                                             case o.rD.GROUP_DM: {
                                                 let { record: t } = e;
-                                                return { type: o.rD.GROUP_DM, sent: w.includes(t.id), data: e };
+                                                return { type: o.rD.GROUP_DM, sent: x.includes(t.id), data: e };
                                             }
                                             default:
                                                 return null;
@@ -169,14 +169,14 @@ let k = new T(l.h, {
                 null != t
                     ? s.A.sendActivityInvite({
                           channelId: t,
-                          type: p.xL.JOIN,
+                          type: m.xL.JOIN,
                           activity: v,
                           location: "Channel Text Area - Invite to Join Modal",
                       }).then(() => C(t))
                     : null != n &&
                       s.A.sendActivityInviteUser({
                           userId: n,
-                          type: p.xL.JOIN,
+                          type: m.xL.JOIN,
                           activity: v,
                           location: "Channel Text Area - Invite to Join Modal",
                       }).then(() => C(n)),

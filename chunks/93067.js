@@ -11,8 +11,8 @@ var l = n(477900),
     p = n(540999),
     g = n(975571),
     f = n(447404),
-    h = n(652215),
-    A = n(792996),
+    A = n(652215),
+    h = n(792996),
     x = n(640393);
 n.d(
     t,
@@ -25,10 +25,10 @@ n.d(
                 { text: C, node: j } = (function (e) {
                     if (null == e) return { text: null, node: null };
                     let t = (0, m.B1)(e)?.errorCode,
-                        n = A.intl.formatToPlainString(A.t.ejOT95, { errorCode: t }),
-                        i = A.intl.format(A.t.If5Q0h, {
+                        n = h.intl.formatToPlainString(h.t.ejOT95, { errorCode: t }),
+                        i = h.intl.format(h.t.If5Q0h, {
                             errorCode: t,
-                            helpDeskURL: g.A.getArticleURL(h.MVz.AV_ERROR_CODES),
+                            helpDeskURL: g.A.getArticleURL(A.MVz.AV_ERROR_CODES),
                         }),
                         r = p.A.isDeveloper;
                     return {

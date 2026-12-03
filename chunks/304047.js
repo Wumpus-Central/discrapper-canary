@@ -11,8 +11,8 @@ var l = n(477900),
     p = n(597770),
     g = n(409626),
     f = n(692969),
-    h = n(980822),
-    A = n(909004),
+    A = n(980822),
+    h = n(909004),
     x = n(240248),
     v = n(487887),
     E = n(818348),
@@ -25,12 +25,12 @@ n.d(
         M: function (e) {
             let { userId: t, applicationId: n, channel: r, hideWhenInactive: o, idle: u } = e,
                 [g, f] = i.useState(!1),
-                h = i.useRef(null),
+                A = i.useRef(null),
                 x = i.useCallback(() => f(!0), []),
                 v = i.useCallback(() => f(!1), []),
                 I = C.intl.string(C.t["wg/30i"]);
             return (0, l.jsx)(c.Y, {
-                targetElementRef: h,
+                targetElementRef: A,
                 shouldShow: g,
                 animation: c.Y.Animation.FADE,
                 position: "left",
@@ -41,11 +41,11 @@ n.d(
                     (0, l.jsx)(d.N, {
                         theme: E.NJ.DARK,
                         children: (e) =>
-                            (0, l.jsx)(A.Z, { className: e, userId: t, channel: r, applicationId: n, onClose: v }),
+                            (0, l.jsx)(h.Z, { className: e, userId: t, channel: r, applicationId: n, onClose: v }),
                     }),
                 children: () =>
                     (0, l.jsx)("div", {
-                        ref: h,
+                        ref: A,
                         children: (0, l.jsx)(a.m, {
                             text: I,
                             shouldShow: !g && void 0,
@@ -67,7 +67,7 @@ n.d(
         },
         X: function (e) {
             let { applicationId: t, hideApplicationName: n } = e,
-                { gameId: i, gameRecord: r } = (0, h.A)({ applicationId: t }),
+                { gameId: i, gameRecord: r } = (0, A.A)({ applicationId: t }),
                 c = (0, f.A)({
                     location: "SocialLayerCommerceGameDetailsButton",
                     gameId: i ?? void 0,

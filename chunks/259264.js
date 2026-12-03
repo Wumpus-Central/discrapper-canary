@@ -12,8 +12,8 @@ var l,
     p = n(927813),
     g = n(37965);
 let f = 20 * p.A.Millis.SECOND;
-var h = n(821589),
-    A = n(950183),
+var A = n(821589),
+    h = n(950183),
     x = (((l = {}).CONTAIN = "contain"), (l.COVER = "cover"), (l.COVER_LANDSCAPE = "cover-landscape"), l);
 let v = r.memo(function (e) {
     let {
@@ -80,11 +80,11 @@ let v = r.memo(function (e) {
         }, [M]);
     return (0, i.jsxs)("div", {
         hidden: C,
-        className: a()(A.wrapper, l),
+        className: a()(h.wrapper, l),
         children: [
             null != t &&
                 (0, i.jsx)(s, {
-                    className: a()(A.video, (0, h.t)(A, "video", L), { [A.mirror]: v }, p),
+                    className: a()(h.video, (0, A.t)(h, "video", L), { [h.mirror]: v }, p),
                     streamId: t,
                     onResize: D,
                     onReady: O,
@@ -95,19 +95,19 @@ let v = r.memo(function (e) {
             E
                 ? null
                 : (0, i.jsx)("div", {
-                      className: a()(A.previewWrapper, { [A.loading]: w }),
+                      className: a()(h.previewWrapper, { [h.loading]: w }),
                       children:
                           w &&
                           (0, i.jsxs)(r.Fragment, {
                               children: [
                                   null != S
-                                      ? (0, i.jsx)("img", { src: S, alt: "", className: A.previewImage })
+                                      ? (0, i.jsx)("img", { src: S, alt: "", className: h.previewImage })
                                       : (0, i.jsx)("div", {
-                                            className: A.emptyPreviewWrapper,
+                                            className: h.emptyPreviewWrapper,
                                             style: { aspectRatio: N },
-                                            children: (0, i.jsx)("div", { className: A.emptyPreview }),
+                                            children: (0, i.jsx)("div", { className: h.emptyPreview }),
                                         }),
-                                  (0, i.jsx)(o.y, { className: A.spinner }),
+                                  (0, i.jsx)(o.y, { className: h.spinner }),
                               ],
                           }),
                   }),

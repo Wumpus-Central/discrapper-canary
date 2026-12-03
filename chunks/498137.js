@@ -1,5 +1,5 @@
-var i = a(477900),
-    r = a(582128),
+var r = a(477900),
+    i = a(582128),
     n = a(503698),
     s = a.n(n),
     c = a(373955),
@@ -20,7 +20,7 @@ a.d(
                     animate: f = !0,
                     children: b,
                 } = e,
-                p = r.useMemo(() => {
+                p = i.useMemo(() => {
                     let e = (0, c.j)(t);
                     return {
                         "--custom-checkpoint-card-primary": e.primaryBackgroundColor,
@@ -29,10 +29,10 @@ a.d(
                         ...o,
                     };
                 }, [t, o]),
-                _ = r.useMemo(() => ({ size: a }), [a]);
-            return (0, i.jsx)(d.I.Provider, {
+                _ = i.useMemo(() => ({ size: a }), [a]);
+            return (0, r.jsx)(d.I.Provider, {
                 value: _,
-                children: (0, i.jsx)("div", {
+                children: (0, r.jsx)("div", {
                     className: s()(l.container, l[a], { [l.reveal]: f, [l.loading]: u }, n),
                     style: p,
                     inert: h,

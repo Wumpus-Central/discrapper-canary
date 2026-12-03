@@ -106,7 +106,7 @@ function v(e) {
 function N(e) {
     return { type: "autolink", content: e[1], originalMatch: e };
 }
-let k = {
+let T = {
         url: {
             parse: (e) =>
                 null == (0, h.W1)(e[1])
@@ -130,14 +130,14 @@ let k = {
                     : { type: "codeBlockSyntax", content: e[0], originalMatch: e },
         },
     },
-    T = /(-# +)/,
-    j = (0, p.A)([I, k]),
-    _ = (0, p.A)([b, k]),
+    k = /(-# +)/,
+    j = (0, p.A)([I, T]),
+    _ = (0, p.A)([b, T]),
     R = c.X(j),
     w = c.X(_),
     O = { max: 250, maxAge: +g.A.Millis.MINUTE, updateAgeOnGet: !0 },
-    P = new (o())(O),
-    M = new (o())(O);
+    M = new (o())(O),
+    P = new (o())(O);
 function L(e, t, n, l, r) {
     let { content: s, type: a } = n,
         o = null == n.originalMatch && "text" === a && "string" == typeof s;
@@ -226,7 +226,7 @@ function L(e, t, n, l, r) {
             let { before: n, after: i } = (function (e, t) {
                     if ("inlineCode" === e) return { before: t[1], after: t[1] };
                     if ("em" === e && t[0].startsWith("_")) return { before: "_", after: "_" };
-                    if ("subtext" === e) return { before: T.exec(t.input)[1], after: "" };
+                    if ("subtext" === e) return { before: k.exec(t.input)[1], after: "" };
                     let n = E["link" === e ? "url" : e];
                     if ("inlineStyle" === n.type) return n;
                     throw Error("Slate: rule must be an inlineStyle");
@@ -596,7 +596,7 @@ let q = {
                             "" !== o &&
                                 (function (e, t, n) {
                                     let l = [],
-                                        i = n ? M : P,
+                                        i = n ? P : M,
                                         r = i.get(e);
                                     if (null != r) return r;
                                     let s =

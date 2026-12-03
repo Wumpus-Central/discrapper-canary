@@ -29,10 +29,10 @@ function v(e) {
 function N(e) {
     return null != e && "applicationCommandOption" === e.type && e.optionType === A.n4.STRING;
 }
-function k(e) {
+function T(e) {
     return N(E.VW.getCurrentInline(e)?.[0]);
 }
-function T(e, t, n) {
+function k(e, t, n) {
     let l,
         i,
         r,
@@ -95,8 +95,8 @@ function w(e, t, n) {
     return (S.b.delete(e, { at: u, unit: t, reverse: n, select: !0 }), !0);
 }
 var O = n(694403),
-    P = n(323350),
-    M = n(235599),
+    M = n(323350),
+    P = n(235599),
     L = n(551483);
 function D(e) {
     let t = l.useContext(o.Ay),
@@ -184,7 +184,7 @@ function U(e) {
                     insertTextData: u,
                 } = e;
                 return (
-                    ((e = (0, M.o$)(e)).addMark = n),
+                    ((e = (0, P.o$)(e)).addMark = n),
                     (e.removeMark = l),
                     (e.setFragmentData = s),
                     (e.insertData = a),
@@ -226,7 +226,7 @@ function U(e) {
                 );
             })(m, !0 === u)).setFragmentData = (e) => {
             if (null != t.selection && !E.Kh.equals(t.selection.anchor, t.selection.focus)) {
-                let n = (0, P.WO)(E.VW.richValue(t), { mode: "plain", range: t.selection, preventEmojiSurrogates: !0 });
+                let n = (0, M.WO)(E.VW.richValue(t), { mode: "plain", range: t.selection, preventEmojiSurrogates: !0 });
                 e.setData("text/plain", n);
             }
         }),
@@ -617,23 +617,23 @@ function U(e) {
                         return (
                             (e.rendersTrailingNewline = N),
                             (e.insertBreak = () => {
-                                k(e) ? i("\n") : v(e) && l();
+                                T(e) ? i("\n") : v(e) && l();
                             }),
                             (e.insertSoftBreak = () => {
                                 e.insertBreak();
                             }),
                             (e.deleteBackward = (n) => {
                                 let l = E.ZF.toPoint(e.selection);
-                                "line" === n && null != l && k(e) ? T(e, l, !0) : t(n);
+                                "line" === n && null != l && T(e) ? k(e, l, !0) : t(n);
                             }),
                             (e.deleteForward = (t) => {
                                 let l = E.ZF.toPoint(e.selection);
-                                "line" === t && null != l && k(e) ? T(e, l, !1) : n(t);
+                                "line" === t && null != l && T(e) ? k(e, l, !1) : n(t);
                             }),
                             (e.insertText = (t) => {
                                 if (0 > t.indexOf("\r") && 0 > t.indexOf("\n")) return void i(t);
                                 let n = t.split(/\r\n|\r|\n/);
-                                k(e)
+                                T(e)
                                     ? i(n.join("\n"))
                                     : v(e)
                                       ? g.o.withSingleEntry(e, () => {

@@ -46,11 +46,11 @@ let p = { x: 0, y: 0 },
             share_application_id: i,
         });
     }, 2e3),
-    h = i.memo(function (e) {
+    A = i.memo(function (e) {
         let { streamKey: t, minZoom: n = 1, maxZoom: o = 5, children: u } = e,
             [c, d] = i.useState(n),
-            [m, h] = i.useState(!1),
-            [A, x] = i.useState(!1),
+            [m, A] = i.useState(!1),
+            [h, x] = i.useState(!1),
             [v, E] = i.useState(!1),
             [C, j] = i.useState(!1),
             [I, S] = i.useState(16 / 9),
@@ -76,14 +76,14 @@ let p = { x: 0, y: 0 },
                 (e, l, i) => {
                     let a = (0, r.clamp)(e, n, o);
                     if (null == l || a === c) return;
-                    h(!0);
+                    A(!0);
                     let u = a / c;
                     (y((e) => w({ x: (e.x - l.x) * u + l.x, y: (e.y - l.y) * u + l.y }, a)),
                         d(a),
                         f(a, i, t),
                         null == N.current && (N.current = new s.Ep()),
                         N.current.start(2e3, () => {
-                            h(!1);
+                            A(!1);
                         }));
                 },
                 [w, o, n, t, c],
@@ -96,8 +96,8 @@ let p = { x: 0, y: 0 },
                     maxZoom: o,
                     setZoomLevel: d,
                     isZooming: m,
-                    setIsZooming: h,
-                    isDragging: A,
+                    setIsZooming: A,
+                    isDragging: h,
                     setIsDragging: x,
                     isWheeling: v,
                     setIsWheeling: E,
@@ -111,7 +111,7 @@ let p = { x: 0, y: 0 },
                     wrapperRef: _,
                     clampPanOffset: w,
                 }),
-                [w, R, A, C, v, m, o, n, b, I, c],
+                [w, R, h, C, v, m, o, n, b, I, c],
             );
         return (0, l.jsx)(g.Provider, { value: k, children: u });
     });
@@ -120,7 +120,7 @@ n.d(
     {},
     {
         Ay: function (e) {
-            return e.enableZoom ? (0, l.jsx)(h, { ...e }) : e.children;
+            return e.enableZoom ? (0, l.jsx)(A, { ...e }) : e.children;
         },
         e9: g,
         qd: p,

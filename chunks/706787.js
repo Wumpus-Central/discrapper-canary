@@ -11,7 +11,7 @@ var l = n(477900),
 let p = 6 * c.A.Millis.SECOND,
     g = 2 * c.A.Millis.SECOND,
     f = 2 * c.A.Millis.SECOND;
-function h(e) {
+function A(e) {
     return `scale(${1 - -(e / 120)}) rotate(${e}deg)`;
 }
 n.d(
@@ -20,7 +20,7 @@ n.d(
     {
         A: function (e) {
             let { userId: t, voiceChannelEffect: n, onComplete: c } = e,
-                { emoji: A, sentAt: x } = n,
+                { emoji: h, sentAt: x } = n,
                 v = (0, s.bG)([u.Ay], () => u.Ay.useReducedMotion),
                 [E, C] = i.useState(!0),
                 j = !v,
@@ -58,12 +58,12 @@ n.d(
                           t &&
                           (0, l.jsx)(r.animated.div, {
                               className: m._,
-                              style: { transform: n.to(h) },
+                              style: { transform: n.to(A) },
                               children: (0, l.jsx)(o.A, {
                                   className: m.F,
-                                  emojiId: A.id,
-                                  emojiName: A.name,
-                                  animated: A.animated ?? !1,
+                                  emojiId: h.id,
+                                  emojiName: h.name,
+                                  animated: h.animated ?? !1,
                               }),
                           })
                       );

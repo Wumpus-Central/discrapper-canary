@@ -23,15 +23,15 @@ var l = n(477900),
     b = n(151596),
     v = n(861382),
     N = n(355622),
-    k = n(339200),
-    T = n(696451),
+    T = n(339200),
+    k = n(696451),
     j = n(576705),
     _ = n(351906),
     R = n(287809),
     w = n(31498),
     O = n(116903),
-    P = n(741918),
-    M = n(267102),
+    M = n(741918),
+    P = n(267102),
     L = n(652215),
     D = n(307731);
 let U = new Map([["thread", new Set(["name"])]]);
@@ -49,9 +49,9 @@ function F(e) {
             let { channel: l, type: r } = e,
                 [s, a] = i.useState(() => (0, w.Ur)()),
                 u = (0, I.A)(),
-                c = (0, o.bG)([T.Ay, R.default], () => {
+                c = (0, o.bG)([k.Ay, R.default], () => {
                     let e = R.default.getCurrentUser();
-                    return (null != l.guild_id && null != e ? T.Ay.getMember(l.guild_id, e.id)?.isPending : null) ?? !1;
+                    return (null != l.guild_id && null != e ? k.Ay.getMember(l.guild_id, e.id)?.isPending : null) ?? !1;
                 }),
                 { canMentionEveryone: d, hidePersonalInformation: h } = (0, o.cf)(
                     [j.A, _.A],
@@ -75,7 +75,7 @@ function F(e) {
                 ),
                 g = (function (e) {
                     let { navId: t, scrollerRef: n, state: l, onFocus: r } = e,
-                        { renderWindow: s } = i.useContext(M.Ay);
+                        { renderWindow: s } = i.useContext(P.Ay);
                     function a(e, t, i) {
                         if ((n.current?.scrollToTop(), e && null != l.query)) {
                             let e = l.query.typeInfo.focusMode,
@@ -96,7 +96,7 @@ function F(e) {
                     let u = (0, O.Ay)({
                             id: t,
                             isEnabled: l.isVisible,
-                            orientation: P.Gl.VERTICAL,
+                            orientation: M.Gl.VERTICAL,
                             useVirtualFocus: !0,
                             setFocus: function (e, t) {
                                 let l = s.document.querySelector(e);
@@ -121,7 +121,7 @@ function F(e) {
                 x = e.editorRef.current?.getCurrentWord(),
                 S = e.editorRef.current?.getSlateEditor(),
                 E = null;
-            null != S && (E = k.VW.getSelectedParentOfType(S, w.mk)?.[0] ?? null);
+            null != S && (E = T.VW.getSelectedParentOfType(S, w.mk)?.[0] ?? null);
             let y = {
                     ...e,
                     navigator: g,

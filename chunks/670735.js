@@ -10,21 +10,21 @@ var r = n(477900),
     h = n(143592),
     f = n(43990),
     g = n(825484),
-    m = n(148810),
-    p = n(521502),
+    p = n(148810),
+    m = n(521502),
     A = n(380610),
     y = n(913379),
     v = n(976860),
     E = n(129230),
-    w = n(856383),
-    x = n(253400),
+    x = n(856383),
+    w = n(253400),
     b = n(721668),
     C = n(652215),
     N = n(792996),
     O = n(684637);
 function _() {
     let [e, t] = i.useState(!1);
-    return null == (0, c.bG)([p.A], () => ((0, A.kK)() ? p.A.getCurrentBuildOverride().overrides?.discord_web : null))
+    return null == (0, c.bG)([m.A], () => ((0, A.kK)() ? m.A.getCurrentBuildOverride().overrides?.discord_web : null))
         ? null
         : (0, r.jsx)(f.$, {
               variant: "primary",
@@ -32,7 +32,7 @@ function _() {
               text: N.intl.string(N.t["/Nz9rY"]),
               onClick: async function () {
                   try {
-                      (t(!0), await (0, m.iD)(), window.location.reload(!0));
+                      (t(!0), await (0, p.iD)(), window.location.reload(!0));
                   } catch (e) {
                       t(!1);
                   }
@@ -63,7 +63,7 @@ class S extends i.PureComponent {
         let n = (0, v.JK)().location;
         this.setState({ error: e, info: t });
         let r = (0, d.b)(),
-            i = w.A.captureCrash(e, { extra: t });
+            i = x.A.captureCrash(e, { extra: t });
         (E.default.track(C.HAw.APP_CRASHED, {
             path: n.pathname,
             extra: t,
@@ -74,7 +74,7 @@ class S extends i.PureComponent {
             error_level: "fatal",
         }),
             D(r),
-            x.Ay.cleanupDisplaySleep());
+            w.Ay.cleanupDisplaySleep());
     }
     _handleSubmitReport() {
         location.reload(!0);

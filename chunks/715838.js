@@ -1,5 +1,5 @@
 n.r(
-    (a.exports = {
+    (i.exports = {
         wishlistButton: "wishlistButton_M2FQyv",
         disabled: "disabled_M2FQyv",
         visuallyHidden: "visuallyHidden_M2FQyv",

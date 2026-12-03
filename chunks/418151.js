@@ -1,21 +1,21 @@
-r.d(n, { n7: () => c, RV: () => O });
-var e = r(574211),
-    s = r(792996);
-let i = [e.Z.DESKTOP, e.Z.MOBILE, e.Z.CONSOLE, e.Z.ROBLOX];
-function O(t) {
-    if (null == t || 0 === t.length) return [];
-    let n = new Set(t);
-    return i.filter((t) => n.has(t));
+n.d(t, { n7: () => s, RV: () => a });
+var l = n(574211),
+    i = n(792996);
+let r = [l.Z.DESKTOP, l.Z.MOBILE, l.Z.CONSOLE, l.Z.ROBLOX];
+function a(e) {
+    if (null == e || 0 === e.length) return [];
+    let t = new Set(e);
+    return r.filter((e) => t.has(e));
 }
-function c(t) {
-    switch (t) {
-        case e.Z.DESKTOP:
-            return s.intl.string(s.t.KT6uCJ);
-        case e.Z.MOBILE:
-            return s.intl.string(s.t["0DvssQ"]);
-        case e.Z.CONSOLE:
-            return s.intl.string(s.t.RT9Ccb);
-        case e.Z.ROBLOX:
-            return s.intl.string(s.t.MPURhG);
+function s(e) {
+    switch (e) {
+        case l.Z.DESKTOP:
+            return i.intl.string(i.t.KT6uCJ);
+        case l.Z.MOBILE:
+            return i.intl.string(i.t["0DvssQ"]);
+        case l.Z.CONSOLE:
+            return i.intl.string(i.t.RT9Ccb);
+        case l.Z.ROBLOX:
+            return i.intl.string(i.t.MPURhG);
     }
 }

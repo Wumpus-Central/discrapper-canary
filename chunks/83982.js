@@ -11,8 +11,8 @@ var l = n(477900),
     p = n(367513),
     g = n(684339),
     f = n(628983),
-    h = n(520698),
-    A = n(164617),
+    A = n(520698),
+    h = n(164617),
     x = n(958713),
     v = n(525505),
     E = n(550946),
@@ -63,7 +63,7 @@ n.d(
                 X = (0, T.Ay)(t),
                 Z = (0, a.bG)([R.A], () => R.A.isFocused()),
                 Q = (0, a.bG)([I.A], () => I.A.getWindowFocused(M.MLl.CHANNEL_CALL_POPOUT)),
-                q = (0, a.bG)([w.Ay], () => null != $.id && w.Ay.isLocalVideoDisabled($.id, (0, h.A)(t.type)), [
+                q = (0, a.bG)([w.Ay], () => null != $.id && w.Ay.isLocalVideoDisabled($.id, (0, A.A)(t.type)), [
                     $.id,
                     t.type,
                 ]),
@@ -97,7 +97,7 @@ n.d(
                           j.A,
                           {
                               onResize: m,
-                              wrapperClassName: c !== A.N.CALL_TILE ? G.tN : void 0,
+                              wrapperClassName: c !== h.N.CALL_TILE ? G.tN : void 0,
                               className: G.Qs,
                               mirror: Y,
                               streamId: B,

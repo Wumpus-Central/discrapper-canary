@@ -1,4 +1,4 @@
-n.d(t, { N: () => w });
+n.d(t, { N: () => x });
 var r = n(477900),
     i = n(582128),
     l = n(503698),
@@ -11,8 +11,8 @@ var r = n(477900),
     h = n(435462);
 let f = (0, u.v)(() => ({ containerIdsBySurface: new Map() })),
     g = 0;
-var m = n(435871);
-function p(e) {
+var p = n(435871);
+function m(e) {
     return "number" == typeof e ? `${e}px` : e;
 }
 function A(e) {
@@ -46,15 +46,15 @@ function A(e) {
                 a = null != l ? (l.toast.position ?? "top") : s;
             a !== s && o(a);
             let { minToastDurationMs: u } = i.useContext(c.C),
-                m = Math.max(l?.toast.duration ?? 3e3, u);
+                p = Math.max(l?.toast.duration ?? 3e3, u);
             return (
                 i.useEffect(() => {
                     if (null == l) return;
                     let t = setTimeout(() => {
                         h.WE.getState().currentToastMap.get(e) === l && (0, h.VD)(e);
-                    }, m);
+                    }, p);
                     return () => clearTimeout(t);
-                }, [l, m, e]),
+                }, [l, p, e]),
                 i.useEffect(() => {
                     let e = l?.toast.text;
                     null != l &&
@@ -71,19 +71,19 @@ function A(e) {
     let v = i.useCallback(() => y((e) => ({ ...e, leaving: null })), []);
     return (0, r.jsxs)("div", {
         "aria-hidden": !0,
-        className: s()(m.container, m[u]),
+        className: s()(p.container, p[u]),
         style: {
             "--custom-toast-animation-duration": `${o.A.modules.toast.ANIMATION_DURATION_MS.resolve()}ms`,
             "--custom-toast-queue-enter-delay": `${o.A.modules.toast.QUEUE_ENTER_DELAY_MS.resolve()}ms`,
-            "--toast-container-offset-top": p(n?.top),
-            "--toast-container-offset-bottom": p(n?.bottom),
+            "--toast-container-offset-top": m(n?.top),
+            "--toast-container-offset-bottom": m(n?.bottom),
         },
         children: [
             null != A.leaving &&
                 (0, r.jsx)(
                     "div",
                     {
-                        className: s()(m.toast, m.leave),
+                        className: s()(p.toast, p.leave),
                         onAnimationEnd: v,
                         children: (0, r.jsx)(a.y, { ...A.leaving.toast }),
                     },
@@ -93,7 +93,7 @@ function A(e) {
                 (0, r.jsx)(
                     "div",
                     {
-                        className: s()(m.toast, m.enter, { [m.delayed]: A.isDelayed }),
+                        className: s()(p.toast, p.enter, { [p.delayed]: A.isDelayed }),
                         children: (0, r.jsx)(a.y, { ...A.entry.toast }),
                     },
                     A.entry.key,
@@ -104,7 +104,7 @@ function A(e) {
 var y = n(335144),
     v = n(8062),
     E = n(652215);
-function w(e) {
+function x(e) {
     let { appContext: t } = e,
         n = v.a[t],
         l = (0, y.A)(n),

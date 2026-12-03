@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => N, Q9: () => D, W: () => M }), n(321073));
+(n.d(t, { Ay: () => N, Q9: () => D, W: () => P }), n(321073));
 var l = n(626551),
     i = n(635377),
     r = n.n(i),
@@ -59,7 +59,7 @@ function N(e) {
                             null != e.closeLine &&
                                 ((l[e.closeLine].wasInCodeBlock = !0), (l[e.closeLine].closesCodeBlock = !0));
                         }
-                        return (T(l, n), l);
+                        return (k(l, n), l);
                     })(e, n, t);
                 let l = [],
                     i = null;
@@ -116,7 +116,7 @@ function N(e) {
                         null != i && (i.opensCodeBlock || !i.closesCodeBlock) ? i.lang : null,
                     )),
                         l.push(i));
-                return (T(l, t), l);
+                return (k(l, t), l);
             })(e, t);
             var l,
                 i = e,
@@ -169,9 +169,9 @@ function N(e) {
         e
     );
 }
-let k = new Map();
-for (let [e, t] of Object.entries(A)) e.startsWith("a-") && null != t && k.set(e, t);
-function T(e, t) {
+let T = new Map();
+for (let [e, t] of Object.entries(A)) e.startsWith("a-") && null != t && T.set(e, t);
+function k(e, t) {
     let n = [],
         i = !1;
     for (let r of e) {
@@ -182,7 +182,7 @@ function T(e, t) {
             if (null != i && "ansi" === (0, d.py)(i)) {
                 let t = (function (e, t) {
                     let n = a()(e),
-                        i = P.get(n);
+                        i = M.get(n);
                     if (null != i && i.length === t) return i;
                     let r = [[]],
                         s = 0;
@@ -204,7 +204,7 @@ function T(e, t) {
                         let n = (0, d.OT)(t);
                         (o(t.value, null != n ? [A.ansi] : [], n), (u = t.position + t.value.length));
                     }
-                    return (o(e.substring(u), [C.ansiControlSequence]), r.length !== t) ? null : (P.set(n, r), r);
+                    return (o(e.substring(u), [C.ansiControlSequence]), r.length !== t) ? null : (M.set(n, r), r);
                 })(e, n.length);
                 for (let e = 0; e < n.length; e++) n[e].hljsTypes = t?.[e] ?? [];
             } else
@@ -299,7 +299,7 @@ function T(e, t) {
                                         t >= 0 && a.splice(t, 1);
                                     }
                                 return (d(e.length), i);
-                            })(e, i, k);
+                            })(e, i, T);
                             return x.length !== n ? null : (_.set(p, x), x);
                         })(e, t, n.length, l);
                         if (null != i) for (let e = 0; e < n.length; e++) n[e].hljsTypes = i[e];
@@ -318,8 +318,8 @@ let j = { max: 250, maxAge: +m.A.Millis.MINUTE, updateAgeOnGet: !0 },
 (0, h.cP)(() => {
     _.reset();
 });
-let P = new (r())(j);
-function M(e, t) {
+let M = new (r())(j);
+function P(e, t) {
     let n = (0, g.p0)(e);
     return null != n ? (0, g.tA)(n, t) : L(e, t);
 }

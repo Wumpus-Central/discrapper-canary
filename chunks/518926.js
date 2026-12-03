@@ -19,18 +19,18 @@ let d = s.memo(function (t) {
             offsetYPercentageMax: m,
             offsetYPercentageMin: g,
             customConfettiCanvas: A,
-            speedValues: x = o,
-            dragCoefficientValue: R = 1.66,
-            onAnimationEnd: y,
+            speedValues: y = o,
+            dragCoefficientValue: x = 1.66,
+            onAnimationEnd: R,
         } = t,
-        [C, S] = s.useState(null),
+        [S, C] = s.useState(null),
         { confettiCanvas: I } = s.useContext(r.x),
-        T = (0, l.f9)(A ?? I, C),
+        T = (0, l.f9)(A ?? I, S),
         [j, E] = s.useState(!1);
     s.useEffect(() => {
-        j && y?.();
+        j && R?.();
     });
-    let v = s.useMemo(() => {
+    let N = s.useMemo(() => {
         if (null != d) return [{ src: d, colorize: !1 }];
     }, [d]);
     return (
@@ -64,18 +64,18 @@ let d = s.memo(function (t) {
                                     size: { type: "static-random", minValue: 28, maxValue: 28 },
                                     dragCoefficient: { type: "static", value: r },
                                 };
-                            })(e.getBoundingClientRect(), p, h, m, g, x, R),
+                            })(e.getBoundingClientRect(), p, h, m, g, y, x),
                             f ?? 50,
                         ),
-                            n === t.length - 1 && null != y && E(!0));
+                            n === t.length - 1 && null != R && E(!0));
                     }, 60 * n),
                 )),
                 () => {
                     for (let e of t) clearTimeout(e);
                 }
             );
-        }, [T, e, c, f, p, h, m, g, x, R, y]),
-        (0, n.jsx)(l.K_, { ref: S, sprites: v ?? a.uI, colors: i ?? a._t, spriteWidth: 28, spriteHeight: 28 })
+        }, [T, e, c, f, p, h, m, g, y, x, R]),
+        (0, n.jsx)(l.K_, { ref: C, sprites: N ?? a.uI, colors: i ?? a._t, spriteWidth: 28, spriteHeight: 28 })
     );
 });
 i.d(e, {}, { A: d });

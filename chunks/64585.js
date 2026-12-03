@@ -14,8 +14,8 @@ let A = (0, s.aN)("poggermode_applause", l.A.getSoundpack()),
     E = !1,
     _ = !1,
     g = [],
-    p = null;
-function m() {
+    m = null;
+function p() {
     (A.stop(), (E = !1));
 }
 function T() {
@@ -27,7 +27,7 @@ function N() {
     if (0 === g.length || !T() || _) return;
     _ = !0;
     let [e, t] = g[g.length - 1];
-    ((0, s.Ak)(e, t), (p = setTimeout(f, 1e3)));
+    ((0, s.Ak)(e, t), (m = setTimeout(f, 1e3)));
 }
 function f() {
     (g.pop(), (_ = !1), N());
@@ -48,7 +48,7 @@ class I extends r.A {
             i.h.unsubscribe("TYPING_STOP_LOCAL", this.stopAudio),
             i.h.unsubscribe("CHANNEL_SELECT", this.stopAudio),
             i.h.unsubscribe("POGGERMODE_SETTINGS_UPDATE", this.stopAudio),
-            clearTimeout(p));
+            clearTimeout(m));
     }
     setVolume(e) {
         let { state: t } = e;
@@ -56,10 +56,10 @@ class I extends r.A {
     }
     handleTypingStop(e) {
         let { userId: t } = e;
-        a.default.getId() === t && m();
+        a.default.getId() === t && p();
     }
     stopAudio() {
-        m();
+        p();
     }
     startAudio() {
         if (!T()) return;
@@ -69,7 +69,7 @@ class I extends r.A {
             n = d.A.isTyping(e, t),
             i = h.Ay.getUserCombo(t, e),
             r = i?.multiplier ?? 1;
-        n && r >= 7 ? E || (A.loop(), (E = !0)) : m();
+        n && r >= 7 ? E || (A.loop(), (E = !0)) : p();
     }
     playAchievementUnlockSound() {
         T() &&

@@ -64,15 +64,15 @@ let b = function (e) {
         return (0, l.jsx)(b, { type: t, channelId: n });
     });
 var N = n(931664),
-    k = n(951260),
-    T = n(87207),
+    T = n(951260),
+    k = n(87207),
     j = n(188567),
     _ = n(709372),
     R = n(841817),
     w = n(652215),
     O = n(522602),
-    P = n(287809),
-    M = n(463057),
+    M = n(287809),
+    P = n(463057),
     L = n(462180),
     D = n(375499),
     U = n(554146),
@@ -307,7 +307,7 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
                 showAllButtons: y,
                 expressionButtonsHidden: C,
             } = e,
-            A = (0, k.n)("ChannelTextAreaButtons"),
+            A = (0, T.n)("ChannelTextAreaButtons"),
             I = (0, s.cf)([o.Ay], () => ({
                 isSubmitButtonEnabled: o.Ay.isSubmitButtonEnabled,
                 isAppsButtonEnabled: o.Ay.isAppsButtonEnabled,
@@ -336,7 +336,7 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
             G = (0, d.dw)(),
             K = [],
             H = !x.isDM() || void 0 === x.recipients || x.recipients.length > 1,
-            z = (0, s.bG)([P.default], () => (H ? null : P.default.getUser(x.recipients[0]))),
+            z = (0, s.bG)([M.default], () => (H ? null : M.default.getUser(x.recipients[0]))),
             q = (function (e) {
                 let { channel: t, chatInputType: n } = e,
                     l = n.commands?.enabled ?? !1,
@@ -347,7 +347,7 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
                 return l && i && null == r;
             })({ channel: x, chatInputType: p }),
             Q = p.submit?.button != null && (p.submit?.ignorePreference || b),
-            X = (0, T.A)(x, p);
+            X = (0, k.A)(x, p);
         ((t = x.id),
             (f = (0, _.wX)()),
             i.useEffect(() => {
@@ -367,7 +367,7 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
             (p.gifts?.button != null &&
                 null == F &&
                 !G &&
-                (null == z || M.Ay.isPremiumEligible(z)) &&
+                (null == z || P.Ay.isPremiumEligible(z)) &&
                 K.push((0, l.jsx)(ei.A, { disabled: g, channel: x }, "gift")),
             p.gifs?.button != null &&
                 null == F &&

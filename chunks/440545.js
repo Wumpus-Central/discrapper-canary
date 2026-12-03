@@ -12,8 +12,8 @@ var l = n(477900),
     p = n(401843),
     g = n(964486),
     f = n(684339),
-    h = n(164617),
-    A = n(402216),
+    A = n(164617),
+    h = n(402216),
     x = n(626584),
     v = n(525505),
     E = n(753727),
@@ -92,8 +92,8 @@ let q = i.memo(function (e) {
             setIsDragging: m,
             panOffset: p,
             setPanOffset: f,
-            zoomLevel: h,
-            isWheeling: A,
+            zoomLevel: A,
+            isWheeling: h,
             setIsWheeling: x,
             isSlidering: v,
             setVideoAspectRatio: E,
@@ -112,7 +112,7 @@ let q = i.memo(function (e) {
         G = i.useRef(0),
         V = i.useRef(new B.Ep()),
         F = i.useRef(null),
-        H = h > c,
+        H = A > c,
         U = i.useCallback(
             (e) => {
                 (e.width > 0 && e.height > 0 && E(e.width / e.height), r?.(e));
@@ -175,7 +175,7 @@ let q = i.memo(function (e) {
                     P.current.start(
                         40,
                         () => {
-                            (j(h * 1.1 ** (0, $.clamp)(G.current / 100, -1, 1), q(e), "wheel"), (G.current = 0));
+                            (j(A * 1.1 ** (0, $.clamp)(G.current / 100, -1, 1), q(e), "wheel"), (G.current = 0));
                         },
                         !1,
                     ),
@@ -184,7 +184,7 @@ let q = i.memo(function (e) {
                         x(!1);
                     }));
             },
-            [u, j, h, q, o, x],
+            [u, j, A, q, o, x],
         );
     ((0, K.i4)(
         C,
@@ -201,10 +201,10 @@ let q = i.memo(function (e) {
                 (1 > Math.abs(t - i) && 1 > Math.abs(n - r)) ||
                     (M(!0),
                     f((e) => {
-                        let l = (i * (h - 1)) / 2,
-                            s = (r * (h - 1)) / 2,
-                            a = (t * (h - 1)) / 2,
-                            o = (n * (h - 1)) / 2;
+                        let l = (i * (A - 1)) / 2,
+                            s = (r * (A - 1)) / 2,
+                            a = (t * (A - 1)) / 2,
+                            o = (n * (A - 1)) / 2;
                         return I({ x: (0 !== l ? e.x / l : 0) * a, y: (0 !== s ? e.y / s : 0) * o });
                     }),
                     (F.current = { width: t, height: n }),
@@ -212,25 +212,25 @@ let q = i.memo(function (e) {
                         M(!1);
                     }));
             },
-            [I, H, h, f],
+            [I, H, A, f],
         ),
-        [H, h],
+        [H, A],
     ),
         (0, g.l0)(() => {
             (O.current.stop(), P.current.stop(), V.current.stop());
         }),
         i.useEffect(() => {
-            null != n && (0, X.c)(n, void 0, u && H ? h : 1);
-        }, [u, H, n, h]));
+            null != n && (0, X.c)(n, void 0, u && H ? A : 1);
+        }, [u, H, n, A]));
     let er = i.useMemo(() => {
         let e = I(p);
         return {
-            "--custom-zoom-scale": h,
+            "--custom-zoom-scale": A,
             "--custom-pan-x": `${e.x}px`,
             "--custom-pan-y": `${e.y}px`,
-            "--custom-zoom-transition": d || L || A || v ? "none" : "transform 0.15s ease-out",
+            "--custom-zoom-transition": d || L || h || v ? "none" : "transform 0.15s ease-out",
         };
-    }, [I, d, L, A, v, p, h]);
+    }, [I, d, L, h, v, p, A]);
     return (0, l.jsx)("div", {
         ref: C,
         className: s()(Z.iE, a, { [Z.rc]: u && H, [Z.d$]: d }),
@@ -260,19 +260,19 @@ function et(e) {
         g = i.useCallback((e) => {
             p.current = e;
         }, []),
-        h = i.useCallback(
+        A = i.useCallback(
             (e) => {
                 (m((t) => (t?.width === e.width && t?.height === e.height ? t : e)), n?.(e));
             },
             [n],
         ),
-        A = r;
+        h = r;
     return (
-        r === z.$.COVER_LANDSCAPE && ((A = z.$.COVER), null != d && d.width < d.height && (A = z.$.CONTAIN)),
+        r === z.$.COVER_LANDSCAPE && ((h = z.$.COVER), null != d && d.width < d.height && (h = z.$.CONTAIN)),
         (0, l.jsx)(q, {
             ...s,
-            fit: A,
-            onResize: h,
+            fit: h,
+            onResize: A,
             onVideoElement: g,
             children:
                 o && null != t && u <= c
@@ -282,7 +282,7 @@ function et(e) {
                               streamKey: t,
                               dimensions: d,
                               visible: !(s.videoSpinnerContext === f.u.SELF_STREAM && s.paused),
-                              fit: A,
+                              fit: h,
                               videoRef: p,
                           },
                           t,
@@ -307,7 +307,7 @@ function eo(e) {
             i || null == u || u.state === ei.XYD.ENDED || u.state === ei.XYD.FAILED
                 ? null
                 : (0, l.jsx)(S.A, {
-                      size: A.Ay.Sizes.SMALL,
+                      size: h.Ay.Sizes.SMALL,
                       className: H.Ok,
                       participant: t,
                       showQuality: !c && !r,
@@ -322,7 +322,7 @@ function eu(e) {
             participant: t,
             selected: n,
             onVideoResize: r,
-            fit: A,
+            fit: h,
             popoutType: x,
             width: S,
             wrapperClassName: G,
@@ -340,7 +340,7 @@ function eu(e) {
         ee = (0, a.bG)([D.A], () => D.A.isFocused()),
         en = (0, a.bG)([_.Ay], () => _.Ay.pauseSelfStreamPreviewWhenUnfocused),
         el = q?.ownerId === B,
-        eo = el && en && !ee && x === h.N.NO_POPOUT,
+        eo = el && en && !ee && x === A.N.NO_POPOUT,
         eu = null != q ? (0, j.A)(q, X, X.id === B, eo) : null,
         ec = S < 195;
     (0, g.Ay)(() => {
@@ -371,11 +371,11 @@ function eu(e) {
                     et,
                     {
                         onResize: r,
-                        wrapperClassName: s()(x !== h.N.CALL_TILE ? H.tN : void 0, G),
+                        wrapperClassName: s()(x !== A.N.CALL_TILE ? H.tN : void 0, G),
                         className: H.Qs,
                         streamId: Z,
                         videoComponent: $,
-                        fit: A,
+                        fit: h,
                         paused: V || q?.state === ei.XYD.PAUSED || eo,
                         videoSpinnerContext: el ? f.u.SELF_STREAM : f.u.REMOTE_STREAM,
                         userId: X.id,

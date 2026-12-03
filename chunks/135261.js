@@ -222,18 +222,18 @@ n.d(
                     };
                 }, [n, c, t]),
                 [A, v] = i.useState(0),
-                [N, k] = i.useState(0);
+                [N, T] = i.useState(0);
             if (
                 (i.useLayoutEffect(() => {
                     if (null == E || null == y || null == u.current) return;
                     let e = u.current.getBoundingClientRect();
-                    (k(e.width / 2), v(e.height + 12));
+                    (T(e.width / 2), v(e.height + 12));
                 }, [E, y]),
                 null == E || null == y)
             )
                 return null;
-            let T = t();
-            return null == T
+            let k = t();
+            return null == k
                 ? null
                 : (0, l.jsx)(x.Ay, {
                       children: (0, l.jsx)("div", {
@@ -247,7 +247,7 @@ n.d(
                           onMouseUp: (e) => {
                               e.stopPropagation();
                           },
-                          children: (0, l.jsx)(b, { slateEditor: T, options: r }),
+                          children: (0, l.jsx)(b, { slateEditor: k, options: r }),
                       }),
                   });
         },

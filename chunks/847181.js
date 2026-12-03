@@ -186,8 +186,8 @@ var tK = i(941971),
     t2 = i(451909),
     t9 = i(135621),
     t4 = i(381941),
-    t5 = i(158602);
-function t3(t) {
+    t3 = i(158602);
+function t5(t) {
     let { id: e, replyToMessageId: i, channel: n, onSend: l } = t,
         a = (0, t9.A)(),
         { placeholder: r, accessibilityLabel: o } = (0, tQ.A)({ channel: n }),
@@ -226,9 +226,9 @@ function t3(t) {
             [d, a, n, e, l],
         );
     return (0, $.jsx)("div", {
-        className: t5.k,
+        className: t3.k,
         children: (0, $.jsx)(t8.Ay, {
-            innerClassName: t5.T,
+            innerClassName: t3.T,
             onChange: g,
             placeholder: r,
             accessibilityLabel: o,
@@ -937,7 +937,7 @@ let ew = new ej(s.h, {
                         l || (0, tW.$)()
                             ? null
                             : i && !a
-                              ? (0, $.jsx)(t3, { id: n, replyToMessageId: e.id, channel: t, onSend: () => c("send") })
+                              ? (0, $.jsx)(t5, { id: n, replyToMessageId: e.id, channel: t, onSend: () => c("send") })
                               : null,
                     onNotificationShow: () => {
                         (et(n), s());

@@ -42,7 +42,7 @@ function C(e) {
         }),
             (0, c.sq)(S.U7l.PREMIUM_UPSELL_VIEWED, v, () => (0, d.uq)(C)));
     });
-    let k = (0, i.useCallback)(() => {
+    let T = (0, i.useCallback)(() => {
         (p.default.track(S.HAw.PREMIUM_PROMOTION_OPENED, {
             location_section: S.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL,
             location_object: S.ZSU.NAVIGATION_LINK,
@@ -63,7 +63,7 @@ function C(e) {
                 ? { section: S.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL, object: S.ZSU.BUTTON_CTA }
                 : void 0,
             secondaryCTA: y.intl.string(y.t.ZnqyZ2),
-            onSecondaryClick: k,
+            onSecondaryClick: T,
             onClose: t,
             ...I,
         }),

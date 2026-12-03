@@ -11,8 +11,8 @@ var i = n(73153),
     h = n(177303),
     f = n(980504),
     g = n(652215),
-    m = n(792996);
-let p = {
+    p = n(792996);
+let m = {
         width: f.ed.width,
         height: f.ed.height,
         resizable: !1,
@@ -27,8 +27,8 @@ let p = {
         titleBarStyle: null,
     },
     A = f.ed.padding,
-    y = p.width - A,
-    v = p.height - A;
+    y = m.width - A,
+    v = m.height - A;
 function E() {
     (0, o.close)(g.MLl.SOUNDBOARD);
 }
@@ -48,7 +48,7 @@ n.d(
                     (0, r.jsx)(s.A, {
                         windowKey: n,
                         withTitleBar: !1,
-                        title: m.intl.string(m.t["IiA///"]),
+                        title: p.intl.string(p.t["IiA///"]),
                         onBlur: E,
                         children: (0, r.jsx)(h.A, {
                             guildId: t,
@@ -60,7 +60,7 @@ n.d(
                             analyticsSource: "global",
                         }),
                     }),
-                { ...p, left: l - p.width / 2, top: d - p.height / 2 },
+                { ...m, left: l - m.width / 2, top: d - m.height / 2 },
             );
         },
         Lk: function (e) {

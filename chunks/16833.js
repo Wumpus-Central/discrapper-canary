@@ -22,8 +22,8 @@ var l = n(582128),
                     n = null != e ? (0, s._z)(e) : null,
                     g = (0, i.bG)([o.default], () => o.default.getId()),
                     f = (0, i.bG)([r.default], () => null != r.default.getRemoteSessionId()),
-                    h = e?.channelId ?? null,
-                    A = (0, i.bG)([u.A], () => u.A.getChannel(h)?.isGuildStageVoice() ?? !1, [h]),
+                    A = e?.channelId ?? null,
+                    h = (0, i.bG)([u.A], () => u.A.getChannel(A)?.isGuildStageVoice() ?? !1, [A]),
                     x = (0, i.bG)(
                         [a.A],
                         () => {
@@ -46,7 +46,7 @@ var l = n(582128),
                     }, [e]);
                 if (null == e || !t) return null;
                 let j = e.ownerId === g;
-                return f || j || A || !x || !v ? null : { isActive: E, label: E ? d.Q.DROP : d.Q.GRAB, toggle: C };
+                return f || j || h || !x || !v ? null : { isActive: E, label: E ? d.Q.DROP : d.Q.GRAB, toggle: C };
             },
         },
     ));

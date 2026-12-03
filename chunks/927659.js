@@ -1,4 +1,4 @@
-n.d(t, { Ay: () => eM, aI: () => eh, Sz: () => em });
+n.d(t, { Ay: () => eP, aI: () => eh, Sz: () => em });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -32,7 +32,7 @@ function N(e) {
     let { children: t, className: n } = e;
     return (0, l.jsx)("div", { className: s()(I.wq, n), children: t });
 }
-function k(e) {
+function T(e) {
     let { children: t, className: n } = e;
     return (0, l.jsx)(C.E, {
         className: s()(n, I.hf),
@@ -41,7 +41,7 @@ function k(e) {
         children: t,
     });
 }
-function T(e) {
+function k(e) {
     let { children: t, className: n } = e;
     return (0, l.jsx)(C.E, {
         className: s()(n, I.p3),
@@ -79,10 +79,10 @@ function w(e) {
 }
 var O = n(664929);
 n(827669);
-var P = n(792996),
-    M = n(633331);
+var M = n(792996),
+    P = n(633331);
 function L(e, t, n) {
-    return (0, l.jsx)(w, { className: M.uK, name: e.displayName, state: t, onClick: n }, e.name);
+    return (0, l.jsx)(w, { className: P.uK, name: e.displayName, state: t, onClick: n }, e.name);
 }
 function D(e) {
     let { command: t, optionStates: n, onOptionClick: r } = e,
@@ -100,7 +100,7 @@ function D(e) {
             };
         }, [t.options, n]),
         u = (0, l.jsx)("div", {
-            className: M.$2,
+            className: P.$2,
             children: o.map((e) => (0, l.jsx)(C.E, { variant: "body-sm/normal", children: e.displayName }, e.name)),
         }),
         c = s.map((e) => L(e, n?.[e.name], r)),
@@ -109,9 +109,9 @@ function D(e) {
                 ? (0, l.jsxs)(l.Fragment, {
                       children: [
                           (0, l.jsx)(d.D, {
-                              className: M.Ki,
+                              className: P.Ki,
                               variant: "body-xs/semibold",
-                              children: P.intl.string(P.t["5C107K"]),
+                              children: M.intl.string(M.t["5C107K"]),
                           }),
                           a.map((e) => L(e, n?.[e.name], r)),
                       ],
@@ -124,18 +124,18 @@ function D(e) {
                       "aria-label": !1,
                       delay: 200,
                       children: (0, l.jsx)(C.E, {
-                          className: M.kP,
+                          className: P.kP,
                           color: "text-muted",
                           variant: "body-sm/normal",
                           children:
                               0 === a.length
-                                  ? P.intl.formatToPlainString(P.t["0mI72g"], { count: o.length })
-                                  : P.intl.formatToPlainString(P.t.BP8N0K, { count: o.length }),
+                                  ? M.intl.formatToPlainString(M.t["0mI72g"], { count: o.length })
+                                  : M.intl.formatToPlainString(M.t.BP8N0K, { count: o.length }),
                       }),
                   })
                 : null;
     return (0, l.jsxs)(l.Fragment, {
-        children: [c, null != h || null != m ? (0, l.jsxs)("div", { className: M.gM, children: [h, m] }) : null],
+        children: [c, null != h || null != m ? (0, l.jsxs)("div", { className: P.gM, children: [h, m] }) : null],
     });
 }
 function U(e) {
@@ -159,26 +159,26 @@ function U(e) {
             if (null != a.guild_id && h?.botId != null) return _.Ay.getMember(a.guild_id, h.botId)?.nick;
         });
     return (0, l.jsxs)("div", {
-        className: s()(M.iE, m ? null : M.r9),
+        className: s()(P.iE, m ? null : P.r9),
         children: [
-            null != g ? (0, l.jsx)(g, { className: M.Sl, channel: a, section: h, width: 32, height: 32 }) : null,
+            null != g ? (0, l.jsx)(g, { className: P.Sl, channel: a, section: h, width: 32, height: 32 }) : null,
             (0, l.jsxs)("div", {
-                className: M.QR,
+                className: P.QR,
                 children: [
                     (0, l.jsxs)("div", {
-                        className: M.nY,
+                        className: P.nY,
                         children: [
-                            (0, l.jsx)(k, { className: M.DD, children: "/" + n.displayName }),
+                            (0, l.jsx)(T, { className: P.DD, children: "/" + n.displayName }),
                             o ? (0, l.jsx)(D, { command: n, optionStates: c, onOptionClick: d }) : null,
                         ],
                     }),
-                    (0, l.jsx)(T, {
-                        className: s()(M.h_, null != t ? M.z3 : null),
+                    (0, l.jsx)(k, {
+                        className: s()(P.h_, null != t ? P.z3 : null),
                         children: t ?? f?.displayDescription ?? n.displayDescription,
                     }),
                 ],
             }),
-            (0, l.jsx)(j, { className: M.sP, children: x ?? h?.name }),
+            (0, l.jsx)(j, { className: P.sP, children: x ?? h?.name }),
         ],
     });
 }
@@ -230,7 +230,7 @@ let Y = function (e) {
     return (0, l.jsxs)(b, {
         className: Z.UX,
         children: [
-            (0, l.jsx)(v, { children: (0, l.jsx)(k, { children: P.intl.format(P.t.uEky42, { count: t.length }) }) }),
+            (0, l.jsx)(v, { children: (0, l.jsx)(T, { children: M.intl.format(M.t.uEky42, { count: t.length }) }) }),
             (0, l.jsx)(j, { children: r }),
         ],
     });
@@ -244,12 +244,12 @@ var X = n(168017),
     ei = n(71393);
 function er(e) {
     let { sound: t } = e,
-        n = (0, y.bG)([ei.A], () => ("0" === t.guildId ? P.intl.string(P.t.Rtvk9X) : ei.A.getGuild(t.guildId)?.name));
+        n = (0, y.bG)([ei.A], () => ("0" === t.guildId ? M.intl.string(M.t.Rtvk9X) : ei.A.getGuild(t.guildId)?.name));
     return (0, l.jsxs)(b, {
         children: [
             (null != t.emojiId || null != t.emojiName) &&
                 (0, l.jsx)(N, { children: (0, l.jsx)(el.A, { emojiId: t.emojiId, emojiName: t.emojiName }) }),
-            (0, l.jsx)(v, { children: (0, l.jsx)(k, { children: t.name }) }),
+            (0, l.jsx)(v, { children: (0, l.jsx)(T, { children: t.name }) }),
             null != n && (0, l.jsx)(j, { children: n }),
         ],
     });
@@ -324,7 +324,7 @@ class ep extends i.PureComponent {
 class eg extends ep {
     renderContent() {
         let { text: e, description: t, badge: n, icon: i } = this.props,
-            r = (0, l.jsx)(k, { children: e });
+            r = (0, l.jsx)(T, { children: e });
         return (0, l.jsxs)(b, {
             children: [
                 null != i ? (0, l.jsx)(N, { children: i }) : null,
@@ -341,7 +341,7 @@ function ex(e) {
         "aria-busy": !0,
         children: (0, l.jsx)(b, {
             children: (0, l.jsx)(v, {
-                children: (0, l.jsx)(k, { children: (0, l.jsx)("div", { className: I.M, style: { width: t } }) }),
+                children: (0, l.jsx)(T, { children: (0, l.jsx)("div", { className: I.M, style: { width: t } }) }),
             }),
         }),
     });
@@ -381,7 +381,7 @@ class ey extends ep {
                         status: n,
                     }),
                 }),
-                (0, l.jsx)(v, { children: (0, l.jsx)(k, { children: t ?? s ?? ed.Ay.getName(e) }) }),
+                (0, l.jsx)(v, { children: (0, l.jsx)(T, { children: t ?? s ?? ed.Ay.getName(e) }) }),
                 (0, l.jsxs)(j, {
                     children: [
                         ed.Ay.getUserTag(e, { mode: "username", identifiable: i ? "never" : "always" }),
@@ -412,7 +412,7 @@ class eC extends ep {
         return (0, l.jsxs)(b, {
             children: [
                 (0, l.jsx)(v, {
-                    children: (0, l.jsxs)(k, {
+                    children: (0, l.jsxs)(T, {
                         children: [
                             a && (0, l.jsx)(p.W, { className: I.m4, color: i, colors: u, tooltip: !1 }),
                             (0, l.jsxs)("span", {
@@ -424,7 +424,7 @@ class eC extends ep {
                         ],
                     }),
                 }),
-                t ? null : (0, l.jsx)(j, { children: P.intl.string(P.t["/91tbr"]) }),
+                t ? null : (0, l.jsx)(j, { children: M.intl.string(M.t["/91tbr"]) }),
             ],
         });
     }
@@ -435,7 +435,7 @@ class eA extends ep {
         return (0, l.jsxs)(b, {
             children: [
                 (0, l.jsx)(v, {
-                    children: (0, l.jsx)(k, { children: (0, l.jsx)(et.A, { node: e, showTooltip: !1 }) }),
+                    children: (0, l.jsx)(T, { children: (0, l.jsx)(et.A, { node: e, showTooltip: !1 }) }),
                 }),
                 null != t ? (0, l.jsx)(j, { children: t }) : null,
             ],
@@ -449,7 +449,7 @@ class eI extends ep {
         return (0, l.jsxs)(b, {
             children: [
                 null != n && (0, l.jsx)(N, { children: (0, l.jsx)(n, { className: I.Kk }) }),
-                (0, l.jsx)(v, { children: (0, l.jsx)(k, { children: (0, W.m1)(e, ec.default, eu.A) }) }),
+                (0, l.jsx)(v, { children: (0, l.jsx)(T, { children: (0, W.m1)(e, ec.default, eu.A) }) }),
                 null != t ? (0, l.jsx)(j, { children: t.name }) : null,
             ],
         });
@@ -468,7 +468,7 @@ class eb extends ep {
                         colorClass: I.t4,
                     }),
                 }),
-                (0, l.jsx)(v, { children: (0, l.jsx)(k, { children: e.displayName }) }),
+                (0, l.jsx)(v, { children: (0, l.jsx)(T, { children: e.displayName }) }),
                 (0, l.jsx)(j, { children: e.displayDescription }),
             ],
         });
@@ -514,13 +514,13 @@ class eN extends ep {
         return (0, l.jsxs)(b, {
             children: [
                 (0, l.jsx)(N, { children: r }),
-                (0, l.jsx)(v, { children: (0, l.jsxs)(k, { children: [t, e.name, t] }) }),
+                (0, l.jsx)(v, { children: (0, l.jsxs)(T, { children: [t, e.name, t] }) }),
                 s,
             ],
         });
     }
 }
-class ek extends ep {
+class eT extends ep {
     layoutClass = s()(I.rT, I.Mf);
     renderContent() {
         let e,
@@ -535,8 +535,8 @@ class ek extends ep {
                     (0, l.jsx)(N, { children: n(r, s || !0 === i) }),
                     (0, l.jsxs)(v, {
                         children: [
-                            (0, l.jsx)(k, { children: r.name }),
-                            null != t && (0, l.jsx)(T, { children: P.intl.format(P.t.PAutaQ, { queryMatch: t }) }),
+                            (0, l.jsx)(T, { children: r.name }),
+                            null != t && (0, l.jsx)(k, { children: M.intl.format(M.t.PAutaQ, { queryMatch: t }) }),
                         ],
                     }),
                     null != e && (0, l.jsx)(j, { children: e }),
@@ -545,7 +545,7 @@ class ek extends ep {
         );
     }
 }
-class eT extends ep {
+class ek extends ep {
     layoutClass = I.ju;
     renderContent() {
         let { width: e, height: t, src: n } = this.props;
@@ -572,7 +572,7 @@ class ew extends ep {
         return (0, l.jsxs)(b, {
             children: [
                 (0, l.jsx)(N, { children: (0, l.jsx)(eR, { game: this.props.game }) }),
-                (0, l.jsx)(v, { children: (0, l.jsx)(k, { children: this.props.game.name }) }),
+                (0, l.jsx)(v, { children: (0, l.jsx)(T, { children: this.props.game.name }) }),
                 (0, l.jsx)(ee.A, {
                     platforms: this.props.game.platformAvailability,
                     location: "game_mention_autocomplete",
@@ -586,7 +586,7 @@ function eO(e) {
         r = i.useMemo(() => ({ id: t }), [t]);
     return (0, l.jsx)(ef.Provider, { value: r, children: n });
 }
-class eP extends i.PureComponent {
+class eM extends i.PureComponent {
     static Generic = eg;
     static Loading = ex;
     static Title = eS;
@@ -597,8 +597,8 @@ class eP extends i.PureComponent {
     static Command = eb;
     static NewCommand = ev;
     static Emoji = eN;
-    static GIFIntegration = eT;
-    static Sticker = ek;
+    static GIFIntegration = ek;
+    static Sticker = eT;
     static EmojiUpsell = ej;
     static Soundmoji = e_;
     static Game = ew;
@@ -616,4 +616,4 @@ class eP extends i.PureComponent {
             : null;
     }
 }
-let eM = eP;
+let eP = eM;

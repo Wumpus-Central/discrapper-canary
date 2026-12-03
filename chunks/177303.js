@@ -11,17 +11,17 @@ var r = n(477900),
     h = n(661191),
     f = n(796774),
     g = n(209932),
-    m = n(458976),
-    p = n(933204),
+    p = n(458976),
+    m = n(933204),
     A = n(805143),
     y = n(435558),
     v = n.n(y),
     E = n(939249);
-function w(e, t, n) {
+function x(e, t, n) {
     return (n.y - e.y) * (t.x - e.x) > (t.y - e.y) * (n.x - e.x);
 }
-function x(e, t, n, r) {
-    return w(e, n, r) !== w(t, n, r) && w(e, t, n) !== w(e, t, r);
+function w(e, t, n, r) {
+    return x(e, n, r) !== x(t, n, r) && x(e, t, n) !== x(e, t, r);
 }
 var b = n(792996),
     C = n(229834);
@@ -101,18 +101,18 @@ let S = i.memo(function (e) {
             children: f,
         } = e,
         g = i.useRef(null),
-        m = i.useRef([]),
-        p = i.useRef(!1),
+        p = i.useRef([]),
+        m = i.useRef(!1),
         A = i.useRef(null),
-        [w, S] = i.useState(0),
+        [x, S] = i.useState(0),
         [I, j] = i.useState({ x: 0, y: 0 }),
         T = Math.abs(I.x) + Math.abs(I.y) > 0,
         k = i.useMemo(() => v().chunk(f, _), [f]),
         R = i.useCallback(
             (e, t) => {
-                null == m.current[w] ? (m.current[w] = []) : (m.current[w][t] = e);
+                null == p.current[x] ? (p.current[x] = []) : (p.current[x][t] = e);
             },
-            [w],
+            [x],
         ),
         P = i.useCallback(
             (e, t) => {
@@ -125,13 +125,13 @@ let S = i.memo(function (e) {
         }, [u]),
         M = i.useCallback(
             (e) => {
-                (L(), (p.current = e));
+                (L(), (m.current = e));
             },
             [L],
         ),
         G = i.useCallback((e, t, n) => {
             let r, i, l;
-            if (p.current) return void j({ x: 0, y: 0 });
+            if (m.current) return void j({ x: 0, y: 0 });
             let s = { x: e.x - t.x, y: e.y - t.y },
                 o = s.x < 0,
                 a = s.y < 0,
@@ -149,9 +149,9 @@ let S = i.memo(function (e) {
         }, []),
         U = i.useCallback(
             (e) => {
-                null != A.current && (e.preventDefault(), e.stopPropagation(), d?.(_ * w + A.current));
+                null != A.current && (e.preventDefault(), e.stopPropagation(), d?.(_ * x + A.current));
             },
-            [d, w],
+            [d, x],
         ),
         K = i.useMemo(
             () =>
@@ -162,7 +162,7 @@ let S = i.memo(function (e) {
                     let l = g.current.getBoundingClientRect(),
                         s = { x: l.left + l.width / 2, y: l.top + l.height / 2 },
                         o = { x: e.clientX, y: e.clientY };
-                    if ((G(o, s, Math.max(t, n)), p.current)) {
+                    if ((G(o, s, Math.max(t, n)), m.current)) {
                         null != a && L();
                         return;
                     }
@@ -170,8 +170,8 @@ let S = i.memo(function (e) {
                         ((r = Math.max(t, n)),
                         (i = Math.sqrt(Math.pow(s.x - o.x, 2) + Math.pow(s.y - o.y, 2))),
                         { x: o.x + ((o.x - s.x) / i) * r, y: o.y + ((o.y - s.y) / i) * r });
-                    for (let e = 0; e < m.current[w].length; e++) {
-                        let t = m.current[w][e];
+                    for (let e = 0; e < p.current[x].length; e++) {
+                        let t = p.current[x][e];
                         if (
                             null != t &&
                             (function (e, t, n) {
@@ -179,28 +179,28 @@ let S = i.memo(function (e) {
                                     i = { x: n.x + n.width, y: n.y },
                                     l = { x: n.x, y: n.y + n.height },
                                     s = { x: n.x + n.width, y: n.y + n.height };
-                                return x(e, t, r, i) || x(e, t, i, s) || x(e, t, s, l) || x(e, t, l, r);
+                                return w(e, t, r, i) || w(e, t, i, s) || w(e, t, s, l) || w(e, t, l, r);
                             })(s, u, t.getBoundingClientRect())
                         )
-                            return void P(w, e);
+                            return void P(x, e);
                     }
                     L();
                 }, 16),
-            [a, G, L, P, w, n, t],
+            [a, G, L, P, x, n, t],
         ),
         W = i.useCallback(
             (e) => {
                 if (!c) return;
-                let t = w + (e.deltaY > 0 ? 1 : -1);
+                let t = x + (e.deltaY > 0 ? 1 : -1);
                 t >= 0 &&
                     t < k.length &&
                     (null != A.current && (k[t].length > A.current ? P(t, A.current) : L()), S(t));
             },
-            [c, w, k, P, L],
+            [c, x, k, P, L],
         ),
         B = i.useMemo(
             () =>
-                k[w].map((e, i) => {
+                k[x].map((e, i) => {
                     let o = O[i];
                     if (null == o) throw Error(`Too many items supplied ${f.length} expected max of ${O.length}`);
                     let a = D(o.x, t, l),
@@ -216,7 +216,7 @@ let S = i.memo(function (e) {
                         i,
                     );
                 }),
-            [k, w, t, l, n, s, f.length, R],
+            [k, x, t, l, n, s, f.length, R],
         );
     return (0, r.jsx)(E.D, {
         className: C.Pw,
@@ -325,8 +325,8 @@ function k(e) {
             width: y,
             height: v,
             keepOpen: E,
-            interactive: w = !0,
-            analyticsSource: x,
+            interactive: x = !0,
+            analyticsSource: w,
             onClose: b,
         } = e,
         C = (function (e) {
@@ -343,14 +343,14 @@ function k(e) {
                 return (i.forEach((e) => l(e, !0)), i.forEach((e) => l(e, !1)), r);
             }, [t, n, e]);
         })((0, A.Y)(n, !0)),
-        N = (0, p.T)(),
+        N = (0, m.T)(),
         O = i.useRef(null),
         [_, D] = i.useState(void 0),
         k = (0, s.bG)([c.A], () => c.A.getMediaSessionId()),
         { analyticsLocations: R } = (0, a.Ay)(o.A.SOUNDBOARD_WHEEL),
         P = i.useCallback(
             (e) => {
-                ((0, m.Ak)(e, n.id, R), b());
+                ((0, p.Ak)(e, n.id, R), b());
             },
             [R, n.id, b],
         );
@@ -371,9 +371,9 @@ function k(e) {
             {
                 type: l.ImpressionTypes.POPOUT,
                 name: l.ImpressionNames.SOUNDBOARD_POPOUT,
-                properties: { source: x, guild_id: t, media_session_id: k, type: j.c4.WHEEL },
+                properties: { source: w, guild_id: t, media_session_id: k, type: j.c4.WHEEL },
             },
-            { disableTrack: !w },
+            { disableTrack: !x },
         ));
     let L = i.useCallback((e) => {
             ((O.current = e), D(e?.soundId));
@@ -399,11 +399,11 @@ function k(e) {
                 C.map((e) =>
                     (0, r.jsx)(
                         I.Ay,
-                        { interactive: w, className: T.a, sound: e, focused: _ === e.soundId, channel: n },
+                        { interactive: x, className: T.a, sound: e, focused: _ === e.soundId, channel: n },
                         e.soundId,
                     ),
                 ),
-            [_, n, w, C],
+            [_, n, x, C],
         );
     return 0 === C.length
         ? null
@@ -419,7 +419,7 @@ function k(e) {
                   onItemSelect: M,
                   onItemAction: G,
                   onClose: b,
-                  interactive: w,
+                  interactive: x,
                   children: U,
               }),
           });

@@ -1,5 +1,5 @@
-var i = a(477900),
-    r = a(582128),
+var r = a(477900),
+    i = a(582128),
     n = a(503698),
     s = a.n(n),
     c = a(646514),
@@ -36,83 +36,83 @@ let L = {
 };
 function k(e) {
     let { src: t } = e;
-    return (0, i.jsx)("img", { src: t, alt: "", className: y.Gl, draggable: !1 });
+    return (0, r.jsx)("img", { src: t, alt: "", className: y.Gl, draggable: !1 });
 }
 function D() {
-    return (0, i.jsx)(d.UnknownGameIcon, { color: c.A.colors.ICON_OVERLAY_DARK, size: "xs" });
+    return (0, r.jsx)(d.UnknownGameIcon, { color: c.A.colors.ICON_OVERLAY_DARK, size: "xs" });
 }
 function P(e) {
     let { character: t } = e;
-    return (0, i.jsx)("div", {
+    return (0, r.jsx)("div", {
         className: y.Ij,
-        children: (0, i.jsx)(l.E, { variant: "footnote/normal", color: "text-overlay-dark", children: t }),
+        children: (0, r.jsx)(l.E, { variant: "footnote/normal", color: "text-overlay-dark", children: t }),
     });
 }
 function U(e) {
     let { icon: t, stat: a } = e;
-    return (0, i.jsxs)("li", {
+    return (0, r.jsxs)("li", {
         className: y.N8,
         children: [
             t,
-            (0, i.jsx)(l.E, {
+            (0, r.jsx)(l.E, {
                 variant: "body-sm/medium",
                 color: "text-overlay-dark",
                 lineClamp: 1,
                 "aria-hidden": !0,
                 children: a.text,
             }),
-            (0, i.jsx)(o.A, { children: a.accessibilityLabel }),
+            (0, r.jsx)(o.A, { children: a.accessibilityLabel }),
         ],
     });
 }
 function G(e) {
     let { stats: t, iconSize: a } = e,
         { topGuild: n, topGuildAcronymCharacter: s, topEmoji: d, topGame: l } = t,
-        o = r.useMemo(
+        o = i.useMemo(
             () => (null != n ? N.Ay.getGuildIconURL({ id: n.guildId, icon: n.guildIcon, size: a }) : void 0),
             [n, a],
         ),
-        _ = r.useMemo(
+        _ = i.useMemo(
             () =>
                 l?.applicationImageId != null
                     ? N.Ay.getApplicationIconURL({ id: l.applicationId, icon: l.applicationImageId, size: a })
                     : void 0,
             [l, a],
         ),
-        m = r.useMemo(() => (null != o ? (0, i.jsx)(k, { src: o }) : (0, i.jsx)(P, { character: s })), [o, s]);
-    return (0, i.jsxs)("ul", {
+        m = i.useMemo(() => (null != o ? (0, r.jsx)(k, { src: o }) : (0, r.jsx)(P, { character: s })), [o, s]);
+    return (0, r.jsxs)("ul", {
         className: y.M1,
         children: [
-            (0, i.jsx)(U, {
-                icon: (0, i.jsx)(u.MicrophoneIcon, { color: c.A.colors.ICON_OVERLAY_DARK, size: "xs" }),
+            (0, r.jsx)(U, {
+                icon: (0, r.jsx)(u.MicrophoneIcon, { color: c.A.colors.ICON_OVERLAY_DARK, size: "xs" }),
                 stat: t.voice,
             }),
-            (0, i.jsx)(U, {
-                icon: (0, i.jsx)(h.ChatIcon, { color: c.A.colors.ICON_OVERLAY_DARK, size: "xs" }),
+            (0, r.jsx)(U, {
+                icon: (0, r.jsx)(h.ChatIcon, { color: c.A.colors.ICON_OVERLAY_DARK, size: "xs" }),
                 stat: t.messages,
             }),
-            null != t.topGuildName ? (0, i.jsx)(U, { icon: m, stat: t.topGuildName }) : null,
-            (0, i.jsx)(U, {
-                icon: (0, i.jsx)(f.ServerIcon, { color: c.A.colors.ICON_OVERLAY_DARK, size: "xs" }),
+            null != t.topGuildName ? (0, r.jsx)(U, { icon: m, stat: t.topGuildName }) : null,
+            (0, r.jsx)(U, {
+                icon: (0, r.jsx)(f.ServerIcon, { color: c.A.colors.ICON_OVERLAY_DARK, size: "xs" }),
                 stat: t.topGuildDaysInteracted,
             }),
-            (0, i.jsx)(U, {
-                icon: (0, i.jsx)(b.ReactionIcon, { color: c.A.colors.ICON_OVERLAY_DARK, size: "xs" }),
+            (0, r.jsx)(U, {
+                icon: (0, r.jsx)(b.ReactionIcon, { color: c.A.colors.ICON_OVERLAY_DARK, size: "xs" }),
                 stat: t.reactions,
             }),
             null != t.topEmojiName && null != d
-                ? (0, i.jsx)(U, {
-                      icon: (0, i.jsx)(g.A, { emojiId: d.emojiId, emojiName: d.emojiName, alt: "", className: y.Gl }),
+                ? (0, r.jsx)(U, {
+                      icon: (0, r.jsx)(g.A, { emojiId: d.emojiId, emojiName: d.emojiName, alt: "", className: y.Gl }),
                       stat: t.topEmojiName,
                   })
                 : null,
-            (0, i.jsx)(U, {
-                icon: (0, i.jsx)(p.GameControllerIcon, { color: c.A.colors.ICON_OVERLAY_DARK, size: "xs" }),
+            (0, r.jsx)(U, {
+                icon: (0, r.jsx)(p.GameControllerIcon, { color: c.A.colors.ICON_OVERLAY_DARK, size: "xs" }),
                 stat: t.daysPlayed,
             }),
             null != t.topGameName
-                ? (0, i.jsx)(U, {
-                      icon: null != _ ? (0, i.jsx)(k, { src: _ }) : (0, i.jsx)(D, {}),
+                ? (0, r.jsx)(U, {
+                      icon: null != _ ? (0, r.jsx)(k, { src: _ }) : (0, r.jsx)(D, {}),
                       stat: t.topGameName,
                   })
                 : null,
@@ -120,10 +120,10 @@ function G(e) {
     });
 }
 function H() {
-    return (0, i.jsx)("div", {
+    return (0, r.jsx)("div", {
         className: y.qr,
         "aria-hidden": !0,
-        children: (0, i.jsx)(l.E, {
+        children: (0, r.jsx)(l.E, {
             variant: "display-xs",
             color: "text-overlay-dark",
             className: y.K8,
@@ -132,7 +132,7 @@ function H() {
     });
 }
 function F() {
-    return (0, i.jsx)(_.ArrowLargeRightIcon, {
+    return (0, r.jsx)(_.ArrowLargeRightIcon, {
         color: c.A.colors.ICON_OVERLAY_DARK,
         size: "custom",
         width: 14,
@@ -141,11 +141,11 @@ function F() {
 }
 function K(e) {
     let { onClick: t } = e,
-        [a, n] = r.useState(!1);
-    return (0, i.jsx)(m.m, {
+        [a, n] = i.useState(!1);
+    return (0, r.jsx)(m.m, {
         text: R.intl.string(M.default.UjtEWE),
         ariaHidden: !0,
-        children: (0, i.jsx)(I.f, {
+        children: (0, r.jsx)(I.f, {
             size: "custom",
             className: y.lI,
             onClick: async function () {
@@ -161,8 +161,8 @@ function K(e) {
             "aria-label": R.intl.string(M.default.UjtEWE),
             "aria-busy": a,
             children: a
-                ? (0, i.jsx)(x.y, { type: x.t.SPINNING_CIRCLE_SIMPLE, className: y.KV, itemClassName: y.bZ })
-                : (0, i.jsx)(F, {}),
+                ? (0, r.jsx)(x.y, { type: x.t.SPINNING_CIRCLE_SIMPLE, className: y.KV, itemClassName: y.bZ })
+                : (0, r.jsx)(F, {}),
         }),
     });
 }
@@ -176,8 +176,8 @@ a.d(
                 h = (0, w.A)(d, 224 * n),
                 f = null != d && null != l,
                 b = (0, A.FX)("Checkpoint2026CardDisplayComponent") ? a : void 0,
-                p = r.useMemo(() => (null != l ? (0, v.R8)(l) : null), [l]);
-            return (0, i.jsxs)(j.A, {
+                p = i.useMemo(() => (null != l ? (0, v.R8)(l) : null), [l]);
+            return (0, r.jsxs)(j.A, {
                 cardColorPalette: u,
                 size: T.W.SM,
                 className: s()(y.Nr, { [y.Q9]: f, [y.jI]: null != b }),
@@ -186,13 +186,13 @@ a.d(
                 inert: "loading" === h.status,
                 animate: c,
                 children: [
-                    (0, i.jsx)(o.A, { children: R.intl.string(M.default.Og2R9d) }),
-                    (0, i.jsx)(S.A, {}),
-                    (0, i.jsx)(C.A, { variant: null != d ? "full" : "short", className: y.Ss }),
-                    null != d ? (0, i.jsx)(E.A, { character: d, images: h, className: y.AM }) : null,
-                    null != p ? (0, i.jsx)(G, { stats: p, iconSize: 16 * n }) : null,
-                    (0, i.jsx)(H, {}),
-                    null != b ? (0, i.jsx)(K, { onClick: b }) : null,
+                    (0, r.jsx)(o.A, { children: R.intl.string(M.default.Og2R9d) }),
+                    (0, r.jsx)(S.A, {}),
+                    (0, r.jsx)(C.A, { variant: null != d ? "full" : "short", className: y.Ss }),
+                    null != d ? (0, r.jsx)(E.A, { character: d, images: h, className: y.AM }) : null,
+                    null != p ? (0, r.jsx)(G, { stats: p, iconSize: 16 * n }) : null,
+                    (0, r.jsx)(H, {}),
+                    null != b ? (0, r.jsx)(K, { onClick: b }) : null,
                 ],
             });
         },

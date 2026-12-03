@@ -11,8 +11,8 @@ var l = n(477900),
     p = n(893007),
     g = n(218429),
     f = n(964486),
-    h = n(461782),
-    A = n(24898),
+    A = n(461782),
+    h = n(24898),
     x = n(40056),
     v = n(792996),
     E = n(950183),
@@ -25,7 +25,7 @@ function I(e) {
 }
 let S = i.memo(function (e) {
     let { mirror: t = !1, streamId: n, paused: r } = e,
-        { onActive: S, onPreventIdle: b, onAllowIdle: y } = i.useContext(h.k3),
+        { onActive: S, onPreventIdle: b, onAllowIdle: y } = i.useContext(A.k3),
         {
             enabled: _,
             zoomLevel: N,
@@ -86,7 +86,7 @@ let S = i.memo(function (e) {
             },
             [U],
         ),
-        J = A.Ay.getVideoComponent(),
+        J = h.Ay.getVideoComponent(),
         ee = i.useMemo(() => {
             let e = null != G.current ? G.current.clientWidth : 1,
                 t = null != G.current ? G.current.clientHeight : 1,

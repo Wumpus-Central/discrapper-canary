@@ -166,15 +166,15 @@ class p extends l.EventEmitter {
         for (let e of Object.values(I)) Array.isArray(e) && (v += e.length);
         l && E.length > 0 && E !== this.state.query?.queryText && (0, s.AR)(x, d);
         let N = !0 === I.isLoading,
-            k = this.shouldShow(v, N, S),
-            T = this.state.selectedIndex;
-        (!k || N ? (T = null) : null != T && T >= v && (T = v - 1),
-            k && !this.state.isVisible && (0, s.uA)(x, this.props.channel, b),
+            T = this.shouldShow(v, N, S),
+            k = this.state.selectedIndex;
+        (!T || N ? (k = null) : null != k && k >= v && (k = v - 1),
+            T && !this.state.isVisible && (0, s.uA)(x, this.props.channel, b),
             this.endGameSearchSessionIfLeaving(x),
             this.setState({
                 query: { type: x, typeInfo: S, queryText: E, results: I, resultCount: v, options: d, isLoading: N },
-                isVisible: k,
-                selectedIndex: T,
+                isVisible: T,
+                selectedIndex: k,
                 hadInitialResults: !0,
                 isInitialAfterError: !0 !== this.state.hadInitialResults && (e?.[0].error ?? !1),
             }));

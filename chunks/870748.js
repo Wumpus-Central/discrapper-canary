@@ -24,8 +24,8 @@ var l = n(485845),
     v = n(551483);
 (n(652215), n(827669));
 let N = new Set(["applicationCommandOption"]),
-    k = new Set([r.n4.ATTACHMENT]),
-    T = new Set(["line", "applicationCommand"]);
+    T = new Set([r.n4.ATTACHMENT]),
+    k = new Set(["line", "applicationCommand"]);
 function j(e, t, n, l) {
     let [i] = b.VW.blocks(e)[0],
         r = (l ? (0, A.IQ)(i, { mode: "plain" }).trimEnd() : "")
@@ -41,7 +41,7 @@ function _(e, t) {
         null == t.options ||
         1 !== t.options.length ||
         !0 === t.options[0].required ||
-        k.has(t.options[0].type) ||
+        T.has(t.options[0].type) ||
         y.O7(e).length > 0 ||
         null == y.n$(e)
     )
@@ -127,7 +127,7 @@ function O(e, t) {
         b.Kh.equals(l, { path: v.fP, offset: i.displayName.length + 1 }) &&
         I.b.insertText(e, " ");
 }
-function P(e, t, n) {
+function M(e, t, n) {
     let l = e.activeCommand?.options?.find((e) => e.name === n),
         i = e.initialValues[n];
     if (null == l || null == i) return null;
@@ -152,7 +152,7 @@ n.d(
                 isVoid: g,
                 onChange: S,
                 deleteBackward: E,
-                deleteForward: M,
+                deleteForward: P,
                 deleteFragment: L,
             } = e;
             ((e.insertData = (l) => {
@@ -186,12 +186,12 @@ n.d(
                 return n(l);
             }),
                 (e.isInline = (e) => !!N.has(e.type) || h(e)),
-                (e.isVoid = (e) => !!("applicationCommandOption" === e.type && k.has(e.optionType)) || g(e)),
+                (e.isVoid = (e) => !!("applicationCommandOption" === e.type && T.has(e.optionType)) || g(e)),
                 (e.deleteBackward = (t) => {
                     O(e, () => E(t));
                 }),
                 (e.deleteForward = (t) => {
-                    O(e, () => M(t));
+                    O(e, () => P(t));
                 }),
                 (e.deleteFragment = (t) => {
                     O(e, () => L(t));
@@ -278,7 +278,7 @@ n.d(
                                                         if (null != s)
                                                             for (let l of s) {
                                                                 e.add(l.name);
-                                                                let i = P(n, t, l.name) ?? l.text,
+                                                                let i = M(n, t, l.name) ?? l.text,
                                                                     r = {
                                                                         type: "applicationCommandOption",
                                                                         optionName: l.name,
@@ -292,9 +292,9 @@ n.d(
                                                         for (let l of r.options)
                                                             if (!e.has(l.name) && (l.required || null != i[l.name])) {
                                                                 let e, i;
-                                                                o.length > 0 && !k.has(l.type)
+                                                                o.length > 0 && !T.has(l.type)
                                                                     ? ((e = o), (o = ""))
-                                                                    : (e = (i = P(n, t, l.name)) ?? "");
+                                                                    : (e = (i = M(n, t, l.name)) ?? "");
                                                                 let r = {
                                                                     type: "applicationCommandOption",
                                                                     optionName: l.name,
@@ -361,7 +361,7 @@ n.d(
                                             return (s.Gf({ channelId: a.id, command: null, section: null }), null);
                                         let e = b.VW.richValue(t)[0],
                                             l = e.children[0];
-                                        if (T.has(e.type) && b.l5.isText(l)) {
+                                        if (k.has(e.type) && b.l5.isText(l)) {
                                             let e = (function (e, t) {
                                                 if (!e.startsWith("/")) return null;
                                                 let n = (0, m.p)(t, e, x.A.getDraftCommand(t.id, x.C.ChannelMessage));

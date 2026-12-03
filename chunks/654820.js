@@ -14,9 +14,9 @@ n.d(
                 [u, c] = i.useState(),
                 [d, m] = i.useState(),
                 [p, g] = i.useState(),
-                [f, h] = i.useState(),
-                A = n.id.split(":").at(-1),
-                x = t === A,
+                [f, A] = i.useState(),
+                h = n.id.split(":").at(-1),
+                x = t === h,
                 v = i.useCallback((e, t, n) => {
                     var l, i;
                     let r = n ? s.Ay.getOutboundStats(t) : s.Ay.getInboundStats(e, t),
@@ -31,17 +31,17 @@ n.d(
                                 ? ((i = r.bitrateEstimate), `${(i / 1e3).toFixed(2)} Kbps`)
                                 : "unknown",
                         ),
-                        h("unknown" === a || r?.fps === void 0 ? "-" : String(r.fps)));
+                        A("unknown" === a || r?.fps === void 0 ? "-" : String(r.fps)));
                 }, []);
             return (
                 i.useEffect(() => {
                     function e() {
-                        return v(A, o, x);
+                        return v(h, o, x);
                     }
                     e();
                     let t = setInterval(e, 1e3);
                     return () => clearInterval(t);
-                }, [x, A, o, v]),
+                }, [x, h, o, v]),
                 (0, l.jsxs)("div", {
                     className: a.w,
                     children: [

@@ -16,7 +16,7 @@ let c = [],
         let e = (0, u.fr)(m);
         (s.O.announce(e, "polite"), (m = []));
     }, 500);
-class h extends r.Ay.Store {
+class A extends r.Ay.Store {
     static displayName = "VoiceChannelEffectsStore";
     get recentlyUsedEmojis() {
         return c;
@@ -31,7 +31,7 @@ class h extends r.Ay.Store {
         return d[e];
     }
 }
-let A = new h(a.h, {
+let h = new A(a.h, {
     VOICE_CHANNEL_EFFECT_CLEAR: function (e) {
         let { userId: t } = e;
         null != d[t] && delete d[t];
@@ -65,7 +65,7 @@ n.d(
     t,
     {},
     {
-        A: A,
+        A: h,
         a: function (e) {
             null != e && a.h.dispatch({ type: "VOICE_CHANNEL_EFFECT_CLEAR", userId: e });
         },
