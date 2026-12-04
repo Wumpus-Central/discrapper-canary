@@ -216,10 +216,6 @@ function x(e) {
                 let { product: t, isPartiallyOwnedBundle: n, isPurchased: i } = e;
                 return !n && !(I.Dp.ORB_PROFILE_BADGE === t?.skuId && i);
             },
-            aT: function (e) {
-                let t = I.Tq[e];
-                return null != t && new Date().getTime() < t;
-            },
             aw: x,
             b_: function (e) {
                 return null != e ? S[e] : null;

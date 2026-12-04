@@ -1,1 +1,1 @@
-e.exports = { A: "newBadge_JJ37Ii", b: "iconBadge_JJ37Ii" };
+e.exports = { b: "iconBadge_JJ37Ii" };

@@ -70,21 +70,12 @@
     outline: 2px solid Canvas
 }
 
-.newBadge_JJ37Ii {
-    display: flex;
-    top: -4px
-}
-
-.iconBadge_JJ37Ii,
-.newBadge_JJ37Ii {
-    inset-inline-end: -4px;
-    position: absolute
-}
-
 .iconBadge_JJ37Ii {
     border-radius: 50%;
     height: 20px;
+    inset-inline-end: -4px;
     padding: 2px;
+    position: absolute;
     top: -6px;
     width: 20px
 }
@@ -378,4 +369,4 @@
     margin-inline-end: 6px
 }
 
-/*# sourceMappingURL=116145.5c47c03a93ea15a2.css.map*/
+/*# sourceMappingURL=116145.8731e496933246d7.css.map*/

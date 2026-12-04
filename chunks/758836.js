@@ -122,7 +122,6 @@ n.d(
         P1: "category",
         Pf: p,
         QB: D,
-        Tq: {},
         Vf: T,
         Xi: g,
         _6: b,

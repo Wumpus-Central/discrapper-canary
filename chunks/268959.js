@@ -8,90 +8,86 @@ var i = n(855986),
     o = n(993408),
     c = n(478168),
     d = n(818296),
-    I = n(466459),
-    p = n(623373),
-    f = n(248180),
-    m = n(844477),
-    v = n(561769),
-    g = n(57020),
-    x = n(758836);
-function C(e) {
+    I = n(623373),
+    p = n(248180),
+    f = n(844477),
+    m = n(561769),
+    v = n(57020),
+    g = n(758836);
+function x(e) {
     let {
             product: t,
             badgeOverride: n,
             productBadgeOverride: u,
-            className: v,
-            prioritizedCurrency: C,
-            tabIndex: h,
+            className: m,
+            prioritizedCurrency: x,
+            tabIndex: C,
         } = e,
-        { isPurchased: _, isPartiallyOwnedBundle: E } = (0, I.h)(t),
-        A = (0, o.G0)(t),
-        b = (0, i.bG)([s.A], () => s.A.getCategoryForProduct(t.skuId)),
-        R = t.categoryWillUnpublishAt ?? b?.unpublishedAt,
-        k = (0, i.bG)([a.default], () => a.default.getCurrentUser()),
-        y = l.Ay.canUseShopDiscounts(k),
-        { isOrbExclusive: L, shouldCheckoutWithOrbs: O } = (0, g.F)({
+        h = (0, o.G0)(t),
+        _ = (0, i.bG)([s.A], () => s.A.getCategoryForProduct(t.skuId)),
+        E = t.categoryWillUnpublishAt ?? _?.unpublishedAt,
+        A = (0, i.bG)([a.default], () => a.default.getCurrentUser()),
+        b = l.Ay.canUseShopDiscounts(A),
+        { isOrbExclusive: R, shouldCheckoutWithOrbs: y } = (0, v.F)({
             product: t,
-            hasShopDiscount: y,
-            prioritizedCurrency: C,
+            hasShopDiscount: b,
+            prioritizedCurrency: x,
         }),
-        S = (0, d.g)(t),
-        T = (0, f.G)(S),
-        j = (0, c.w)(S, t.skuId),
-        P = n;
+        k = (0, d.g)(t),
+        O = (0, p.G)(k),
+        L = (0, c.w)(k, t.skuId),
+        S = n;
     if (
-        (null == P &&
+        (null == S &&
             (null != u
-                ? (P = x.Le.BADGE_OVERRIDE)
-                : O || null == T
-                  ? O || null == j
-                      ? (0, p.JQ)(t)
-                          ? (P = x.Le.DYNAMIC)
-                          : (0, o.HF)(R)
-                            ? (P = x.Le.LIMITED_TIME)
-                            : !E && !_ && (0, o.aT)(t.skuId)
-                              ? (P = x.Le.NEW)
-                              : L
-                                ? (P = x.Le.ORBS_EXCLUSIVE)
-                                : A && (P = x.Le.NITRO_EXCLUSIVE)
-                      : (P = x.Le.PROMO_ORBS_BACK)
-                  : (P = x.Le.PROMO_DISCOUNT)),
-        null == P || P === x.Le.NONE)
+                ? (S = g.Le.BADGE_OVERRIDE)
+                : y || null == O
+                  ? y || null == L
+                      ? (0, I.JQ)(t)
+                          ? (S = g.Le.DYNAMIC)
+                          : (0, o.HF)(E)
+                            ? (S = g.Le.LIMITED_TIME)
+                            : R
+                              ? (S = g.Le.ORBS_EXCLUSIVE)
+                              : h && (S = g.Le.NITRO_EXCLUSIVE)
+                      : (S = g.Le.PROMO_ORBS_BACK)
+                  : (S = g.Le.PROMO_DISCOUNT)),
+        null == S || S === g.Le.NONE)
     )
         return null;
-    let N = null;
-    switch (P) {
-        case x.Le.PROMO_DISCOUNT:
-            null != T && (N = { type: P, percentOff: T });
+    let T = null;
+    switch (S) {
+        case g.Le.PROMO_DISCOUNT:
+            null != O && (T = { type: S, percentOff: O });
             break;
-        case x.Le.PROMO_ORBS_BACK:
-            null != j && (N = { type: P, orbCount: j });
+        case g.Le.PROMO_ORBS_BACK:
+            null != L && (T = { type: S, orbCount: L });
             break;
-        case x.Le.LIMITED_TIME:
-            N = { type: P, unpublishedAt: R };
+        case g.Le.LIMITED_TIME:
+            T = { type: S, unpublishedAt: E };
             break;
-        case x.Le.BADGE_OVERRIDE:
-            null != u && "" !== u && (N = { type: P, text: u });
+        case g.Le.BADGE_OVERRIDE:
+            null != u && "" !== u && (T = { type: S, text: u });
             break;
-        case x.Le.DYNAMIC:
-        case x.Le.NEW:
-        case x.Le.ORBS_EXCLUSIVE:
-        case x.Le.NITRO_EXCLUSIVE:
-            N = { type: P };
+        case g.Le.DYNAMIC:
+        case g.Le.NEW:
+        case g.Le.ORBS_EXCLUSIVE:
+        case g.Le.NITRO_EXCLUSIVE:
+            T = { type: S };
     }
-    return null == N ? null : (0, r.jsx)(m.A, { badge: N, className: v, tabIndex: h });
+    return null == T ? null : (0, r.jsx)(f.A, { badge: T, className: m, tabIndex: C });
 }
 n.d(
     t,
-    { s: () => m.s },
+    { s: () => f.s },
     {
         A: function (e) {
             let { skuId: t, badgeOverride: n, className: i, prioritizedCurrency: a, tabIndex: l } = e,
-                s = (0, v.Vm)(t),
+                s = (0, m.Vm)(t),
                 o = (0, u.Q)(s);
             if (null == s || s.hideBadge) return null;
-            let c = (0, p.rb)(s, o);
-            return (0, r.jsx)(C, {
+            let c = (0, I.rb)(s, o);
+            return (0, r.jsx)(x, {
                 product: c,
                 badgeOverride: n,
                 productBadgeOverride: s.badgeOverride,
