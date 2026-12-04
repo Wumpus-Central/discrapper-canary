@@ -3,7 +3,7 @@ var i = n(855986),
     r = n(73153),
     a = n(683760),
     s = n(832946),
-    l = n(191115),
+    l = n(389605),
     o = n(46653),
     d = n(652215);
 let c = null,
@@ -142,15 +142,22 @@ let L = new R(r.h, {
             (T = n));
     },
     BILLING_SUBSCRIPTION_UPDATE_SUCCESS: function (e) {
-        let { subscription: t } = e;
-        if (t.user_id !== o.default.getId()) return;
-        let n = l.h.createFromServer(t),
-            i = c?.[n.id],
-            r = void 0 === n.giftSubscription && null != i ? n.set("giftSubscription", i.giftSubscription) : n;
-        ((c = { ...c, [r.id]: r }),
-            C(r) && (u = { ...u, [r.id]: r }),
-            null != E && r.type === d.rzx.GUILD && (E = S({ activeSubscriptions: E, record: r })),
-            null != A && r.type === d.rzx.APPLICATION && (E = S({ activeSubscriptions: A, record: r })));
+        var t;
+        let n,
+            { subscription: i } = e;
+        if (i.user_id !== o.default.getId()) return;
+        let r = l.h.createFromServer(i),
+            a = c?.[r.id],
+            s =
+                ((t = void 0 !== r.giftSubscription || null == a ? r : r.set("giftSubscription", a.giftSubscription)),
+                (n = a?.activeDiscount),
+                null != t.activeDiscount || null == n || n.id !== t.metadata?.active_discount_id
+                    ? t
+                    : t.set("activeDiscount", n));
+        ((c = { ...c, [s.id]: s }),
+            C(s) && (u = { ...u, [s.id]: s }),
+            null != E && s.type === d.rzx.GUILD && (E = S({ activeSubscriptions: E, record: s })),
+            null != A && s.type === d.rzx.APPLICATION && (E = S({ activeSubscriptions: A, record: s })));
     },
     BILLING_MOST_RECENT_SUBSCRIPTION_FETCH_START: function () {
         g = !0;

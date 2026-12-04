@@ -1,10 +1,34 @@
-n.d(t, { h: () => h, A: () => I });
+n.d(t, { h: () => I, A: () => p });
 var i = n(284009),
     r = n.n(i),
-    a = n(315069),
-    s = n(981088),
-    l = n(367888);
-class o extends a.A {
+    a = n(315069);
+class s extends a.A {
+    id;
+    amount;
+    expiresAt;
+    userUsageLimit;
+    userUsageLimitInterval;
+    static createFromServer(e) {
+        return new s({
+            id: e.id,
+            amount: e.amount,
+            expiresAt: null != e.expires_at ? new Date(e.expires_at) : null,
+            userUsageLimit: e.user_usage_limit,
+            userUsageLimitInterval: e.user_usage_limit_interval,
+        });
+    }
+    constructor(e) {
+        (super(),
+            (this.id = e.id),
+            (this.amount = e.amount),
+            (this.expiresAt = e.expiresAt ?? null),
+            (this.userUsageLimit = e.userUsageLimit ?? null),
+            (this.userUsageLimitInterval = e.userUsageLimitInterval ?? null));
+    }
+}
+var l = n(981088),
+    o = n(367888);
+class d extends a.A {
     userId;
     subscriptionId;
     oldCurrency;
@@ -15,7 +39,7 @@ class o extends a.A {
     expectedChargeTime;
     priceChangeId;
     static createFromServer(e) {
-        return new o({
+        return new d({
             userId: e.user_id,
             subscriptionId: e.subscription_id,
             oldCurrency: e.old_currency,
@@ -52,16 +76,16 @@ class o extends a.A {
         return this.expectedChargeTime > new Date().toISOString();
     }
 }
-var d = n(723702),
-    c = n(474090),
-    u = n(570221),
-    _ = n(652215),
-    E = n(601107),
-    A = n(682901);
-function f(e) {
+var c = n(723702),
+    u = n(474090),
+    _ = n(570221),
+    E = n(652215),
+    A = n(601107),
+    f = n(682901);
+function h(e) {
     return { id: e.id, planId: e.plan_id, quantity: e.quantity };
 }
-class h extends a.A {
+class I extends a.A {
     id;
     type;
     items;
@@ -84,6 +108,7 @@ class h extends a.A {
     planId;
     additionalPlans;
     metadata;
+    activeDiscount;
     latestInvoice;
     useStorekitResubscribe;
     price;
@@ -93,7 +118,7 @@ class h extends a.A {
     giftSubscription;
     static createFromServer(e) {
         var t;
-        return new h({
+        return new I({
             id: e.id,
             type: e.type,
             createdAt: new Date(e.created_at),
@@ -107,11 +132,11 @@ class h extends a.A {
             paymentGatewaySubscriptionId: e.payment_gateway_subscription_id,
             trialId: e.trial_id,
             trialEndsAt: null != e.trial_ends_at ? new Date(e.trial_ends_at) : null,
-            items: e.items.map(f),
+            items: e.items.map(h),
             renewalMutations:
                 null != e.renewal_mutations
                     ? {
-                          items: e.renewal_mutations.items.map(f),
+                          items: e.renewal_mutations.items.map(h),
                           paymentGatewayPlanId: e.renewal_mutations.payment_gateway_plan_id,
                       }
                     : null,
@@ -120,12 +145,13 @@ class h extends a.A {
             pauseEndsAt: null != e.pause_ends_at ? new Date(e.pause_ends_at) : null,
             pauseReason: e.pause_reason,
             metadata: e.metadata,
+            activeDiscount: null != e.active_discount ? s.createFromServer(e.active_discount) : null,
             useStorekitResubscribe: e.use_storekit_resubscribe,
             price: e.price,
             userId: e.user_id,
-            ...(null != e.latest_invoice ? { latestInvoice: u.A.createInvoiceFromServer(e.latest_invoice) } : {}),
+            ...(null != e.latest_invoice ? { latestInvoice: _.A.createInvoiceFromServer(e.latest_invoice) } : {}),
             eligiblePaymentGateways: e.eligible_payment_gateways ?? null,
-            priceChange: null != e.price_change ? o.createFromServer(e.price_change) : null,
+            priceChange: null != e.price_change ? d.createFromServer(e.price_change) : null,
             giftSubscription:
                 null == (t = e.gift_subscription)
                     ? t
@@ -160,6 +186,7 @@ class h extends a.A {
             (this.pauseEndsAt = e.pauseEndsAt),
             (this.pauseReason = e.pauseReason),
             (this.metadata = e.metadata),
+            (this.activeDiscount = e.activeDiscount ?? null),
             (this.latestInvoice = e.latestInvoice),
             (this.useStorekitResubscribe = e.useStorekitResubscribe),
             (this.price = e.price),
@@ -171,11 +198,11 @@ class h extends a.A {
         let t = this.renewalMutations,
             n = e.items[0].planId,
             i = null;
-        if (e.type === _.rzx.PREMIUM) {
-            let r = A.hd[e.items[0].planId],
+        if (e.type === E.rzx.PREMIUM) {
+            let r = f.hd[e.items[0].planId],
                 a = r.interval,
                 s = r.intervalCount;
-            ((n = (0, l.a9)(e.items, a, s)), null != t && (i = (0, l.a9)(t.items, a, s)));
+            ((n = (0, o.a9)(e.items, a, s)), null != t && (i = (0, o.a9)(t.items, a, s)));
         } else null != t && t.items.length > 0 && (i = t.items[0].planId);
         ((this.planId = n),
             (this.additionalPlans = e.items.filter((e) => e.planId !== n)),
@@ -185,10 +212,10 @@ class h extends a.A {
         return this.items.find((t) => e.includes(t.planId))?.planId;
     }
     get isPremium() {
-        return this.type === _.rzx.PREMIUM;
+        return this.type === E.rzx.PREMIUM;
     }
     get isACOM() {
-        return this.paymentGateway === _.kM_.APPLE_ADVANCED_COMMERCE;
+        return this.paymentGateway === E.kM_.APPLE_ADVANCED_COMMERCE;
     }
     get planIdForCurrencies() {
         let e;
@@ -204,28 +231,28 @@ class h extends a.A {
         );
     }
     get planIdFromItems() {
-        return this.getCurrentSubscriptionPlanIdForGroup(Object.values(A.gD));
+        return this.getCurrentSubscriptionPlanIdForGroup(Object.values(f.gD));
     }
     get premiumPlanIdFromItems() {
-        return this.getCurrentSubscriptionPlanIdForGroup([...A.JM]);
+        return this.getCurrentSubscriptionPlanIdForGroup([...f.JM]);
     }
     get isPurchasedViaDesktop() {
         return null == this.paymentGateway;
     }
     get isPurchasedViaAppleGeneric() {
-        return this.paymentGateway === _.kM_.APPLE_PARTNER || this.isACOM;
+        return this.paymentGateway === E.kM_.APPLE_PARTNER || this.isACOM;
     }
     get isPurchasedViaApple() {
-        return this.paymentGateway === _.kM_.APPLE || this.isACOM;
+        return this.paymentGateway === E.kM_.APPLE || this.isACOM;
     }
     get isPurchasedViaGoogle() {
-        return this.paymentGateway === _.kM_.GOOGLE;
+        return this.paymentGateway === E.kM_.GOOGLE;
     }
     get isPurchasedExternally() {
         return this.isPurchasedViaApple || this.isPurchasedViaGoogle;
     }
     get isOnPlatformMatchingExternalPaymentGateway() {
-        return (this.isPurchasedViaApple && (0, d.un)()) || (this.isPurchasedViaGoogle && (0, s.xv)());
+        return (this.isPurchasedViaApple && (0, c.un)()) || (this.isPurchasedViaGoogle && (0, l.xv)());
     }
     get hasExternalPlanChange() {
         return (
@@ -235,44 +262,44 @@ class h extends a.A {
         );
     }
     get hasPremiumNitroMonthly() {
-        return null != this.items.find((e) => e.planId === A.gD.PREMIUM_MONTH_TIER_2);
+        return null != this.items.find((e) => e.planId === f.gD.PREMIUM_MONTH_TIER_2);
     }
     get isBoostOnly() {
-        return this.items.every((e) => [A.gD.PREMIUM_MONTH_GUILD, A.gD.PREMIUM_YEAR_GUILD].includes(e.planId));
+        return this.items.every((e) => [f.gD.PREMIUM_MONTH_GUILD, f.gD.PREMIUM_YEAR_GUILD].includes(e.planId));
     }
     get isPausedOrPausePending() {
-        return _.Uyk.ALL_PAUSE.has(this.status);
+        return E.Uyk.ALL_PAUSE.has(this.status);
     }
     get isPaused() {
-        return this.status === _.Dmq.PAUSED;
+        return this.status === E.Dmq.PAUSED;
     }
     get isPausedForFractionalPremium() {
-        return this.status === _.Dmq.PAUSED && this.pauseReason === E.qf.FRACTIONAL_PREMIUM;
+        return this.status === E.Dmq.PAUSED && this.pauseReason === A.qf.FRACTIONAL_PREMIUM;
     }
     get isPausedAllowsUpdatesButNotResume() {
-        return this.status === _.Dmq.PAUSED && E.FZ.CAN_MAKE_SUBSCRIPTION_UPDATES.has(this.pauseReason);
+        return this.status === E.Dmq.PAUSED && A.FZ.CAN_MAKE_SUBSCRIPTION_UPDATES.has(this.pauseReason);
     }
     get isPausedAllowsResumeButNotUpdates() {
         return (
-            this.status === _.Dmq.PAUSED &&
-            (null === this.pauseReason || !E.FZ.CAN_MAKE_SUBSCRIPTION_UPDATES.has(this.pauseReason))
+            this.status === E.Dmq.PAUSED &&
+            (null === this.pauseReason || !A.FZ.CAN_MAKE_SUBSCRIPTION_UPDATES.has(this.pauseReason))
         );
     }
     get isEnded() {
-        return this.status === _.Dmq.ENDED;
+        return this.status === E.Dmq.ENDED;
     }
     get endedAt() {
-        return this.status !== _.Dmq.ENDED
+        return this.status !== E.Dmq.ENDED
             ? null
             : this.metadata?.ended_at != null
               ? new Date(this.metadata.ended_at)
               : this.currentPeriodEnd;
     }
     get isActive() {
-        return this.status === _.Dmq.ACTIVE;
+        return this.status === E.Dmq.ACTIVE;
     }
     get statusAllowsPerks() {
-        return _.Uyk.ALLOW_PERKS.has(this.status);
+        return E.Uyk.ALLOW_PERKS.has(this.status);
     }
     get hasActiveTrial() {
         return null != this.trialId && null != this.trialEndsAt && new Date() < this.trialEndsAt;
@@ -287,19 +314,19 @@ class h extends a.A {
         return this.streakStartedAt ?? this.createdAt;
     }
     get hasAnyPremiumNitro() {
-        return this.items.some((e) => A.JM.has(e.planId));
+        return this.items.some((e) => f.JM.has(e.planId));
     }
     get hasAnyPremiumGroup() {
-        return this.items.some((e) => e.planId === A.gD.PREMIUM_GROUP_MONTH);
+        return this.items.some((e) => e.planId === f.gD.PREMIUM_GROUP_MONTH);
     }
     hasPremiumAtLeast(e) {
         return (
             !!this.isPremium &&
             this.items.some((t) => {
-                let n = A.hd[t.planId];
-                return (0, c.CC)(n.premiumType, e);
+                let n = f.hd[t.planId];
+                return (0, u.CC)(n.premiumType, e);
             })
         );
     }
 }
-let I = h;
+let p = I;
