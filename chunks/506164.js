@@ -1,19 +1,19 @@
-var l = t(477900),
-    i = t(582128),
-    a = t(43990),
-    s = t(331322),
-    r = t(534514),
-    o = t(834730),
-    c = t(171576),
-    u = t(349164);
-t.d(
+var t = l(477900),
+    i = l(582128),
+    a = l(43990),
+    s = l(331322),
+    r = l(534514),
+    c = l(834730),
+    o = l(171576),
+    u = l(349164);
+l.d(
     n,
     {},
     {
         A: function (e) {
             let {
                 title: n,
-                subtitle: t,
+                subtitle: l,
                 description: d,
                 agreement: h,
                 agreementButtonVariant: g = "primary",
@@ -27,17 +27,17 @@ t.d(
                 "data-testid": b,
             } = e;
             i.useEffect(() => {
-                (0, c.Bf)(f, x, N);
+                (0, o.Bf)(f, x, N);
             }, [f, x, N]);
             let C = i.useCallback(() => {
-                    ((0, c.mU)(c.IY.NSFW_CHANNEL_DISAGREE_CTA, f, x, N), j?.());
+                    ((0, o.mU)(o.IY.NSFW_CHANNEL_DISAGREE_CTA, f, x, N), j?.());
                 }, [j, f, x, N]),
                 I = i.useCallback(() => {
-                    ((0, c.mU)(c.IY.NSFW_CHANNEL_AGREE_CTA, f, x, N), p?.());
+                    ((0, o.mU)(o.IY.NSFW_CHANNEL_AGREE_CTA, f, x, N), p?.());
                 }, [p, f, x, N]),
-                E = null != h && null != p ? (0, l.jsx)(a.$, { variant: g, text: h, onClick: I }, "agree") : null,
-                _ = null != m && null != j ? (0, l.jsx)(a.$, { variant: A, text: m, onClick: C }, "disagree") : null;
-            return (0, l.jsxs)(s.B, {
+                E = null != h && null != p ? (0, t.jsx)(a.$, { variant: g, text: h, onClick: I }, "agree") : null,
+                _ = null != m && null != j ? (0, t.jsx)(a.$, { variant: A, text: m, onClick: C }, "disagree") : null;
+            return (0, t.jsxs)(s.B, {
                 justify: "center",
                 align: "center",
                 direction: "vertical",
@@ -45,30 +45,30 @@ t.d(
                 className: u.XG,
                 "data-testid": b,
                 children: [
-                    (0, l.jsxs)(s.B, {
+                    (0, t.jsxs)(s.B, {
                         gap: 8,
                         justify: "center",
                         align: "center",
                         direction: "vertical",
                         children: [
-                            (0, l.jsx)(r.D, { variant: "body-lg/semibold", className: u.DD, children: n }),
-                            null != t
-                                ? (0, l.jsx)(o.E, {
+                            (0, t.jsx)(r.D, { variant: "heading-xl/semibold", className: u.DD, children: n }),
+                            null != l
+                                ? (0, t.jsx)(c.E, {
                                       variant: "body-md/medium",
                                       className: u.VA,
                                       color: "text-muted",
-                                      children: t,
+                                      children: l,
                                   })
                                 : null,
-                            (0, l.jsx)(o.E, {
+                            (0, t.jsx)(c.E, {
                                 variant: "body-md/medium",
                                 className: u.h_,
-                                color: "text-muted",
+                                color: "text-subtle",
                                 children: d,
                             }),
                         ],
                     }),
-                    (0, l.jsx)(s.B, {
+                    (0, t.jsx)(s.B, {
                         direction: "horizontal",
                         justify: "center",
                         align: "center",
