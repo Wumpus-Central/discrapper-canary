@@ -2626,7 +2626,7 @@ function li(e) {
                           (0, r.jsx)(n8.A, {
                               confettiTarget: m.current,
                               confettiCanvas: e.confettiCanvas,
-                              sprites: (0, n9.rA)(C?.categorySkuId),
+                              sprites: (0, n9.r)(C?.categorySkuId),
                               colors: f?.map((e) => e.toHexString()),
                           }),
                   ],

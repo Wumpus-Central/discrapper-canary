@@ -143,7 +143,7 @@ a.d(
                             : (0, s.jsx)(h.A, {
                                   confettiTarget: K.current,
                                   confettiCanvas: Q,
-                                  sprites: (0, k.rA)(N.categorySkuId),
+                                  sprites: (0, k.r)(N.categorySkuId),
                                   colors: tc?.map((t) => t.toHexString()),
                               }),
                     ],

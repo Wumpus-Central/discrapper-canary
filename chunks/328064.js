@@ -32,14 +32,14 @@ s.d(
                     overrideTitle: v,
                     overrideDescription: G,
                     itemConsumed: S = !0,
-                    purchaseType: A = _.gs.ORB,
+                    purchaseType: b = _.gs.ORB,
                 } = t,
-                b = (0, l.Q)(s),
-                g = (0, L.rb)(s, b),
+                g = (0, l.Q)(s),
+                A = (0, L.rb)(s, g),
                 { analyticsLocations: B } = (0, u.Ay)([...j, p.A.COLLECTIBLES_COLLECTED_MODAL]);
             o.useEffect(() => {
-                _.Dp.ORB_PROFILE_BADGE === g.skuId && (0, d.Gr)([(0, I._)()], 600);
-            }, [g.skuId]);
+                _.Dp.ORB_PROFILE_BADGE === A.skuId && (0, d.Gr)([(0, I._)()], 600);
+            }, [A.skuId]);
             let { isLoading: D, isFractionalPremiumActive: R, expiresAt: T } = (0, C.EZ)(),
                 {
                     environment: N,
@@ -47,13 +47,13 @@ s.d(
                     confettiCanvas: V,
                     setConfettiCanvas: w,
                     customConfettiDisplayOptions: F,
-                } = (0, f.mO)(g, A);
-            (0, f.$V)(g, B);
-            let $ = (0, h.VG)(g),
-                { handleUseNow: K, isApplying: M, canUseNow: Q } = (0, E.p)({ product: g, onSuccess: O, onError: O });
+                } = (0, f.mO)(A, b);
+            (0, f.$V)(A, B);
+            let $ = (0, h.VG)(A),
+                { handleUseNow: K, isApplying: M, canUseNow: Q } = (0, E.p)({ product: A, onSuccess: O, onError: O });
             if (D) return (0, n.jsx)(i.y, { type: i.y.Type.SPINNING_CIRCLE });
             let W = (0, f.$k)({
-                    product: g,
+                    product: A,
                     overrideTitle: v,
                     isVariantsGroupEnabled: !1,
                     shouldShowPromotionalExperience: !1,
@@ -61,7 +61,7 @@ s.d(
                     itemConsumed: S,
                 }),
                 Z = (0, f.v8)({
-                    product: g,
+                    product: A,
                     overrideDescription: G,
                     productName: $,
                     itemConsumed: S,
@@ -70,7 +70,7 @@ s.d(
                 }),
                 q = (0, f.aG)({
                     props: { product: s, analyticsLocations: j, onClose: O, itemConsumed: S },
-                    product: g,
+                    product: A,
                     analyticsLocations: B,
                     handleUseNow: K,
                     isApplying: M,
@@ -86,7 +86,7 @@ s.d(
                             graphic: {
                                 type: "dynamic",
                                 component: c.DynamicGraphicComponent.COLLECTIBLES_PREVIEW,
-                                props: { product: g, itemConsumed: S },
+                                props: { product: A, itemConsumed: S },
                             },
                             title: W,
                             subtitle: Z ?? void 0,
@@ -99,7 +99,7 @@ s.d(
                             : (0, n.jsx)(y.A, {
                                   confettiTarget: P.current,
                                   confettiCanvas: V,
-                                  sprites: (0, k.rA)(g.categorySkuId),
+                                  sprites: (0, k.r)(A.categorySkuId),
                               }),
                     ],
                 }),
