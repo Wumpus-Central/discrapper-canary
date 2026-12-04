@@ -560,6 +560,13 @@
     cursor: pointer
 }
 
+.bannerBlockContainerClickable_XBXDcd>[role=button]:first-child {
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    width: 100%
+}
+
 .bannerBlockContainerClickable_XBXDcd:hover {
     filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .14))
 }
@@ -693,4 +700,4 @@
     transform: translateX(250px)
 }
 
-/*# sourceMappingURL=9f3fec1952928b46.css.map*/
+/*# sourceMappingURL=20d2c73dba4dd457.css.map*/

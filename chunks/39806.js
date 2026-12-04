@@ -1312,7 +1312,8 @@ let tN = function (e) {
             r = a.useRef(null),
             i = a.useRef(null),
             [u, d] = a.useState(),
-            [E, x] = a.useState(!1);
+            [E, x] = a.useState(!1),
+            C = a.useId();
         a.useEffect(() => {
             let e = i.current;
             if (null != e)
@@ -1326,39 +1327,39 @@ let tN = function (e) {
                 null != e && e.naturalWidth > 0 && e.naturalHeight > 0 && d(1080 * (e.naturalHeight / e.naturalWidth));
             }
         }, []);
-        let C = l?.skuId ?? "",
-            { handleCardVisibilityChange: A } = (0, tf.Z)(C, "home", "marketing wide banner"),
-            v = (0, p.uM)(),
-            { bannerURL: L } = (0, eU.w$)(t),
-            _ = n === ek.G2.ORBS,
-            y = null != t.ctaRoute && "" !== t.ctaRoute,
-            b = !0 !== t.disableCta && ((null != t.ctaText && "" !== t.ctaText) || y),
-            S = null != t.logoURL && "" !== t.logoURL,
-            I = a.useCallback(() => {
+        let A = l?.skuId ?? "",
+            { handleCardVisibilityChange: v } = (0, tf.Z)(A, "home", "marketing wide banner"),
+            L = (0, p.uM)(),
+            { bannerURL: _ } = (0, eU.w$)(t),
+            y = n === ek.G2.ORBS,
+            b = null != t.ctaRoute && "" !== t.ctaRoute,
+            S = !0 !== t.disableCta && ((null != t.ctaText && "" !== t.ctaText) || b),
+            I = null != t.logoURL && "" !== t.logoURL,
+            N = a.useCallback(() => {
                 if ((x(!0), t.isDismissible)) {
                     let e = t.dismissibleContentVersion ?? 0;
                     (0, h.$l)(c.M.COLLECTIBLES_SHOP_WIDE_BANNER, e, { dismissAction: eO.i.USER_DISMISS });
                 }
             }, [t.isDismissible, t.dismissibleContentVersion]),
-            N = a.useCallback(
+            j = a.useCallback(
                 (e) => {
                     f.default.track(eg.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
-                        collectibles_shop_session_id: v?.sessionId,
-                        sku_id: C,
+                        collectibles_shop_session_id: L?.sessionId,
+                        sku_id: A,
                         page_type: n,
-                        page_section: v?.pageSection,
-                        page_category: v?.pageCategory,
+                        page_section: L?.pageSection,
+                        page_category: L?.pageCategory,
                         tile_type: "WIDE_BANNER",
-                        tile_position: String(v?.tilePosition),
+                        tile_position: String(L?.tilePosition),
                         cta_name: e,
                     });
                 },
-                [v, C, n],
+                [L, A, n],
             ),
-            j = a.useCallback(
+            O = a.useCallback(
                 function () {
                     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : null;
-                    if ((N(e), null != t.ctaRoute && "" !== t.ctaRoute)) {
+                    if ((j(e), null != t.ctaRoute && "" !== t.ctaRoute)) {
                         let e = t.ctaRoute;
                         if (e.includes("game-shop")) {
                             let t = e.match(/\/channels\/([0-9]+)\/game-shop\/([0-9]+)/);
@@ -1370,11 +1371,11 @@ let tN = function (e) {
                         } else (0, ej.pX)(e);
                     }
                 },
-                [t.ctaRoute, N],
+                [t.ctaRoute, j],
             );
-        if (null == L || E) return null;
-        let O = o()($.nM, $.Tq, $.TS, $.YB, { [$._1]: _, [$.vb]: y }),
-            T = (0, s.jsxs)(s.Fragment, {
+        if (null == _ || E) return null;
+        let T = o()($.nM, $.Tq, $.TS, $.YB, { [$._1]: y, [$.vb]: b }),
+            D = (0, s.jsxs)(s.Fragment, {
                 children: [
                     t.isDismissible &&
                         (0, s.jsx)("div", {
@@ -1382,51 +1383,52 @@ let tN = function (e) {
                             children: (0, s.jsx)(tS.J, {
                                 size: "sm",
                                 onClick: (e) => {
-                                    (e.stopPropagation(), I());
+                                    (e.stopPropagation(), N());
                                 },
                                 "aria-label": R.intl.string(R.t.WAI6xu),
                             }),
                         }),
                     (0, s.jsx)("div", {
-                        className: o()($.zK, { [$._1]: _ }),
+                        className: o()($.zK, { [$._1]: y }),
                         style: null != u ? { height: `${u}px` } : void 0,
                         children: (0, s.jsx)("img", {
                             ref: i,
-                            src: L,
+                            src: _,
                             alt: t.title,
-                            className: o()($.LN, { [$.d5]: _ }),
+                            className: o()($.LN, { [$.d5]: y }),
                         }),
                     }),
                     (0, s.jsx)("div", {
-                        className: o()($.Ep, { [$.Qq]: b }),
+                        className: o()($.Ep, { [$.Qq]: S }),
                         style: { maxHeight: null != u ? `${u}px` : "auto" },
                         children: (0, s.jsxs)("div", {
                             className: $.E8,
                             children: [
                                 (0, s.jsx)(m.D, {
                                     style: { color: t.bannerTextColor ?? "var(--text-strong)" },
-                                    className: _ ? $.O2 : void 0,
+                                    className: y ? $.O2 : void 0,
                                     variant: "heading-xl/semibold",
                                     children: t.title,
                                 }),
                                 (0, s.jsx)(k.E, {
+                                    id: C,
                                     style: { color: t.bannerBodyTextColor ?? t.bannerTextColor ?? "var(--text-muted)" },
                                     lineClamp: 2,
-                                    variant: _ ? "body-md/medium" : "body-sm/medium",
-                                    children: _
+                                    variant: y ? "body-md/medium" : "body-sm/medium",
+                                    children: y
                                         ? R.intl.format(R.t.SFFP7K, {
                                               helpdeskArticle: eC.A.getArticleURL(eg.MVz.VIRTUAL_CURRENCY_LEARN_MORE),
                                           })
                                         : t.body,
                                 }),
-                                b &&
+                                S &&
                                     (0, s.jsxs)("div", {
                                         className: $.nP,
                                         children: [
                                             (0, s.jsx)(g.$, {
                                                 variant: "overlay-primary",
                                                 onClick: (e) => {
-                                                    (e.stopPropagation(), j(t.ctaText ?? R.intl.string(R.t.jVcuVY)));
+                                                    (e.stopPropagation(), O(t.ctaText ?? R.intl.string(R.t.jVcuVY)));
                                                 },
                                                 text: t.ctaText ?? R.intl.string(R.t.jVcuVY),
                                                 "aria-label":
@@ -1436,7 +1438,7 @@ let tN = function (e) {
                                                           })
                                                         : void 0,
                                             }),
-                                            S && (0, s.jsx)("img", { src: t.logoURL, alt: "", className: $.bU }),
+                                            I && (0, s.jsx)("img", { src: t.logoURL, alt: "", className: $.bU }),
                                         ],
                                     }),
                             ],
@@ -1445,15 +1447,22 @@ let tN = function (e) {
                 ],
             });
         return (0, s.jsx)(eb.N, {
-            theme: _ ? void 0 : eT.NJ.DARK,
+            theme: y ? void 0 : eT.NJ.DARK,
             children: (e) =>
                 (0, s.jsx)(ey.L, {
                     innerRef: r,
-                    onChange: A,
+                    onChange: v,
                     threshold: 0,
-                    children: y
-                        ? (0, s.jsx)(ef.D, { innerRef: r, onClick: () => j(null), className: o()(e, O), children: T })
-                        : (0, s.jsx)("div", { ref: r, className: o()(e, O), children: T }),
+                    children: b
+                        ? (0, s.jsx)(eS.s, {
+                              ref: r,
+                              onClick: () => O(null),
+                              "aria-label": null != t.title && "" !== t.title ? t.title : R.intl.string(R.t.pWG4ze),
+                              "aria-describedby": C,
+                              className: o()(e, T),
+                              children: D,
+                          })
+                        : (0, s.jsx)("div", { ref: r, className: o()(e, T), children: D }),
                 }),
         });
     },
