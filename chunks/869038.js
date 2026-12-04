@@ -38,6 +38,7 @@ function p(e) {
     return (
         e instanceof s.A
             ? 404 !== e.status &&
+              429 !== e.status &&
               A.A.captureException(e.error, { tags: { gift_code_resolve_status: String(e.status ?? "unknown") } })
             : e instanceof Error && A.A.captureException(e),
         null
