@@ -75,11 +75,14 @@ function h(e, t, n, i) {
         let { guildId: e, channelId: n } = t.record;
         return { ...l, ...d, name: t.name, channel_id: n, guild_id: e };
     }
+    if (t.name === S.t0.VOICE_CALL) {
+        let { id: e, guild_id: n } = t.record;
+        return { ...l, ...d, name: t.name, channel_id: e, guild_id: n };
+    }
     if (t.name === S.t0.STAGE_CHANNEL) {
         let { id: e, guild_id: n, channel_id: i } = t.record;
         return { ...l, ...d, name: t.name, channel_id: i, guild_id: n, stage_instance_id: e };
-    }
-    if (t.name === S.t0.GUILD_SCHEDULED_EVENT) {
+    } else if (t.name === S.t0.GUILD_SCHEDULED_EVENT) {
         let { id: e, guild_id: n } = t.record;
         return { ...l, ...d, name: t.name, guild_id: n, guild_scheduled_event_id: e };
     } else if (t.name === S.t0.USER)
@@ -133,15 +136,17 @@ n.d(
                         ? e.record.id
                         : e.name === S.t0.GUILD_DIRECTORY_ENTRY
                           ? e.record.guildId
-                          : e.name === S.t0.GUILD_SCHEDULED_EVENT
+                          : e.name === S.t0.GUILD_SCHEDULED_EVENT || e.name === S.t0.VOICE_CALL
                             ? e.record.guild_id
                             : void 0,
                 channel_id:
-                    e.name === S.t0.GUILD_SCHEDULED_EVENT
-                        ? e.record.channel_id
-                        : e.name === S.t0.GUILD_DIRECTORY_ENTRY
-                          ? e.record.channelId
-                          : void 0,
+                    e.name === S.t0.VOICE_CALL
+                        ? e.record.id
+                        : e.name === S.t0.GUILD_SCHEDULED_EVENT
+                          ? e.record.channel_id
+                          : e.name === S.t0.GUILD_DIRECTORY_ENTRY
+                            ? e.record.channelId
+                            : void 0,
                 application_id: e.name === S.t0.APPLICATION ? e.record.id : void 0,
             });
         },
