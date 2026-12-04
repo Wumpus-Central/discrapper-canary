@@ -48,8 +48,8 @@ var i = n(477900),
     q = n(113090),
     Z = n(778712),
     Q = n(97808),
-    $ = n(123292),
-    J = n(950305),
+    J = n(123292),
+    $ = n(950305),
     ee = n(854627),
     et = n(707328),
     en = n(792996),
@@ -87,7 +87,7 @@ function el(e) {
                 g &&
                 (0, i.jsx)("div", {
                     className: ei.dM,
-                    children: (0, i.jsx)($.Q, {
+                    children: (0, i.jsx)(J.Q, {
                         textVariant: "body-sm/medium",
                         variant: "secondary",
                         text: a.label,
@@ -135,7 +135,7 @@ function eu(e) {
                 children: [
                     (0, i.jsx)("div", {
                         className: r()(ei.vG, ei.my),
-                        children: (0, i.jsx)(J.UserIcon, { size: "xxs", color: c.A.colors.ICON_SUBTLE }),
+                        children: (0, i.jsx)($.UserIcon, { size: "xxs", color: c.A.colors.ICON_SUBTLE }),
                     }),
                     (0, i.jsx)(m.E, {
                         className: ei.Xh,
@@ -149,7 +149,7 @@ function eu(e) {
                 n &&
                 (0, i.jsx)("div", {
                     className: ei.dM,
-                    children: (0, i.jsx)($.Q, {
+                    children: (0, i.jsx)(J.Q, {
                         textVariant: "body-sm/medium",
                         variant: "secondary",
                         text: en.intl.string(et.default.O15JWp),

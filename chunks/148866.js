@@ -22,7 +22,7 @@ let S = {
     [h.Cx.FREQUENTLY_USED]: s.A.SOUNDBOARD_FREQUENTLY_USED_SECTION,
     [h.Cx.TOP_SOUNDS]: s.A.SOUNDBOARD_TOP_SOUNDS_SECTION,
 };
-function y(e, t) {
+function E(e, t) {
     return [...e, S[t]];
 }
 n.d(
@@ -35,7 +35,7 @@ n.d(
                     onClose: n,
                     onSelect: s,
                     shouldValidateSelectedSound: S,
-                    suppressPlaySound: E,
+                    suppressPlaySound: y,
                     shouldShowLockedSounds: C,
                     shouldIncludeNitroPremiumSounds: A,
                 } = e,
@@ -59,7 +59,7 @@ n.d(
                         if (null != s && !S) return s(e, l);
                         let r = (0, m.Ir)(v, e, t, !1);
                         if (null != s && S && r) s(e, l);
-                        else if (!E && r && (0, m.Au)(t))
+                        else if (!y && r && (0, m.Au)(t))
                             ((0, m.Ak)(e, t?.id ?? "", n, i),
                                 k &&
                                     c.default.track(g.HAw.SEARCH_RESULT_SELECTED, {
@@ -73,13 +73,13 @@ n.d(
                             C && j();
                         }
                     },
-                    [E, v, t, C, k, T, s, S, A, j],
+                    [y, v, t, C, k, T, s, S, A, j],
                 ),
                 R = l.useCallback(
                     (e, t) => {
                         switch (e.item.type) {
                             case h.uq.SOUND:
-                                return _(e.item.sound, y(I, e.category), t?.shiftKey !== !0, e.item.index);
+                                return _(e.item.sound, E(I, e.category), t?.shiftKey !== !0, e.item.index);
                             case h.uq.ADD_SOUND:
                                 return (n(), (0, p.A)(e.item.guild.id));
                         }
@@ -94,6 +94,6 @@ n.d(
                 openPremiumUpsellForSound: j,
             };
         },
-        M: y,
+        M: E,
     },
 );

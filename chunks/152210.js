@@ -15,8 +15,8 @@ var l = n(477900),
     g = n(915089),
     x = n(462446),
     S = n(750506),
-    y = n(513609),
-    E = n(71393),
+    E = n(513609),
+    y = n(71393),
     C = n(597184),
     A = n(105330),
     I = n(265431),
@@ -31,8 +31,8 @@ var l = n(477900),
     O = n(31498),
     w = n(116903),
     P = n(741918),
-    M = n(267102),
-    L = n(652215),
+    L = n(267102),
+    M = n(652215),
     D = n(307731);
 let U = new Map([["thread", new Set(["name"])]]);
 var V = n(5867),
@@ -43,7 +43,7 @@ function W(e) {
         { ref: r, ...W } = e,
         { channel: G, type: B, editorHeight: K, onVisibilityChange: H, editorScrollerRef: z, barsHeight: q } = W,
         Q = (0, g.GV)(),
-        $ = (0, o.bG)([E.A], () => E.A.getGuild(G.guild_id) ?? null, [G.guild_id]),
+        $ = (0, o.bG)([y.A], () => y.A.getGuild(G.guild_id) ?? null, [G.guild_id]),
         Z = i.useRef(null),
         [X, Y, J] = (function (e, t, n) {
             let { channel: l, type: r } = e,
@@ -57,7 +57,7 @@ function W(e) {
                     [j.A, _.A],
                     () => ({
                         canMentionEveryone:
-                            l.isPrivate() || c || r === v.oU.RULES_INPUT || j.A.can(L.xBc.MENTION_EVERYONE, l),
+                            l.isPrivate() || c || r === v.oU.RULES_INPUT || j.A.can(M.xBc.MENTION_EVERYONE, l),
                         hidePersonalInformation: _.A.hidePersonalInformation,
                     }),
                     [l, r, c],
@@ -75,7 +75,7 @@ function W(e) {
                 ),
                 g = (function (e) {
                     let { navId: t, scrollerRef: n, state: l, onFocus: r } = e,
-                        { renderWindow: s } = i.useContext(M.Ay);
+                        { renderWindow: s } = i.useContext(L.Ay);
                     function a(e, t, i) {
                         if ((n.current?.scrollToTop(), e && null != l.query)) {
                             let e = l.query.typeInfo.focusMode,
@@ -120,14 +120,14 @@ function W(e) {
                 })({ navId: "channel-autocomplete", scrollerRef: n, state: s, onFocus: (e) => A.setSelectedIndex(e) }),
                 x = e.editorRef.current?.getCurrentWord(),
                 S = e.editorRef.current?.getSlateEditor(),
-                y = null;
-            null != S && (y = T.VW.getSelectedParentOfType(S, O.mk)?.[0] ?? null);
-            let E = {
+                E = null;
+            null != S && (E = T.VW.getSelectedParentOfType(S, O.mk)?.[0] ?? null);
+            let y = {
                     ...e,
                     navigator: g,
                     activeCommand: m,
                     activeCommandOption: f,
-                    activeInlineAutocompleteInput: y,
+                    activeInlineAutocompleteInput: E,
                     canMentionUsers: r.users?.allowMentioning ?? !1,
                     canMentionEveryone: d,
                     hidePersonalInformation: h,
@@ -145,10 +145,10 @@ function W(e) {
                             ? (0, b.AA)({ [f.name]: e.editorRef.current?.getCurrentCommandOptionValue() ?? [] }, f.name)
                             : "",
                 },
-                [A] = i.useState(() => new O.Ay(E));
+                [A] = i.useState(() => new O.Ay(y));
             return (
                 i.useEffect(() => {
-                    A.updateProps(E);
+                    A.updateProps(y);
                 }),
                 i.useImperativeHandle(t, () => A, [A]),
                 i.useEffect(() => () => A.unmount(), [A]),
@@ -179,7 +179,7 @@ function W(e) {
                 [s, A, g]
             );
         })({ ...W, guild: $ }, r, Z),
-        ee = B.autocomplete?.forceChatLayer ? y.Ay : S.Ay,
+        ee = B.autocomplete?.forceChatLayer ? E.Ay : S.Ay,
         et = i.useMemo(() => {
             if (!X.isVisible || X.query?.type !== C.DB.MENTIONS) return null;
             let e = X.query.results.users;

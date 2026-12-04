@@ -1,4 +1,4 @@
-s.d(t, { A: () => B });
+s.d(t, { A: () => G });
 var n = s(477900),
     r = s(582128),
     a = s(503698),
@@ -12,12 +12,12 @@ var n = s(477900),
     m = s(834730),
     _ = s(235986),
     N = s(224016),
-    A = s(217392),
-    p = s(953727);
+    p = s(217392),
+    A = s(953727);
 function T(e) {
     let { width: t = 143, height: s = 41, color: r = "currentColor", foreground: a, ...i } = e;
     return (0, n.jsxs)("svg", {
-        ...(0, p.A)(i),
+        ...(0, A.A)(i),
         width: t,
         height: s,
         viewBox: "0 0 143 41",
@@ -102,18 +102,18 @@ let D = function (e) {
             isGift: u,
             upgradeToPremiumType: d,
             className: m,
-            showTrialBadge: p = !1,
+            showTrialBadge: A = !1,
             showDiscountBadge: f = !1,
         } = e,
         D = d === C.PremiumTypes.TIER_2;
-    t = d === C.PremiumTypes.TIER_0 ? A.A : d === C.PremiumTypes.TIER_1 ? T : N.A;
-    let y = (0, h.O)(),
-        j = y?.discount?.amount;
+    t = d === C.PremiumTypes.TIER_0 ? p.A : d === C.PremiumTypes.TIER_1 ? T : N.A;
+    let j = (0, h.O)(),
+        y = j?.discount?.amount;
     return (0, n.jsxs)("div", {
         "aria-hidden": !0,
         className: i()({ [x.y2]: !D, [x.qG]: D }, m),
         children: [
-            (p || f) && (0, n.jsx)(I, { className: x.N8 }),
+            (A || f) && (0, n.jsx)(I, { className: x.N8 }),
             o(),
             (0, n.jsxs)(_.A, {
                 align: _.A.Align.START,
@@ -123,8 +123,8 @@ let D = function (e) {
                     (0, n.jsxs)("div", {
                         children: [
                             (0, n.jsx)(t, { className: i()(x.nr, { [x.w6]: !D }) }),
-                            (p || f) &&
-                                (0, n.jsx)(g, { isTier0: d === C.PremiumTypes.TIER_0, discountAmount: f ? j : void 0 }),
+                            (A || f) &&
+                                (0, n.jsx)(g, { isTier0: d === C.PremiumTypes.TIER_0, discountAmount: f ? y : void 0 }),
                         ],
                     }),
                     !s &&
@@ -156,14 +156,14 @@ let D = function (e) {
         ],
     });
 };
-var y = s(332030),
-    j = s(566980);
+var j = s(332030),
+    y = s(566980);
 function O(e) {
     let { purchaseState: t, currentStep: s, initialScene: n, purchaseScene: a, errorScene: i, successScene: l } = e,
         [o, c] = (0, r.useState)(n);
     return (
         (0, r.useEffect)(() => {
-            t === j.h.PURCHASING ? c(a) : t === j.h.FAIL && c(i);
+            t === y.h.PURCHASING ? c(a) : t === y.h.FAIL && c(i);
         }, [t, a, i]),
         (0, r.useEffect)(() => {
             s === u.pn.CONFIRM && c(l);
@@ -227,7 +227,7 @@ function U(e) {
     });
 }
 var b = s(429625);
-function B(e) {
+function G(e) {
     let {
             currentStep: t,
             className: s,
@@ -237,8 +237,8 @@ function B(e) {
             hideCloseButton: m,
             showTrialBadge: _,
             showDiscountBadge: N,
-            isGift: A,
-            giftRecipient: p,
+            isGift: p,
+            giftRecipient: A,
             isEligibleForTrial: T,
             enablePremiumBrandRefresh: I,
             forceBrandRefreshHeader: S,
@@ -246,7 +246,7 @@ function B(e) {
             isPremiumGroupPurchase: h,
         } = e,
         f = (0, l.bG)([c.Ay], () => c.Ay.useReducedMotion);
-    return A && (0, d.Ik)(p) && t !== u.pn.CONFIRM
+    return p && (0, d.Ik)(A) && t !== u.pn.CONFIRM
         ? (0, n.jsx)(o.rQ, {
               title: (function () {
                   switch (t) {
@@ -263,7 +263,7 @@ function B(e) {
               titleTextVariant: "heading-lg/semibold",
           })
         : I || L
-          ? (0, n.jsx)(y.A, {
+          ? (0, n.jsx)(j.A, {
                 hideCloseOnFullScreen: !0,
                 forceBrandRefreshHeader: S,
                 hideCloseButton: m,

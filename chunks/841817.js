@@ -26,8 +26,8 @@ var l = n(477900),
     g = n(400492),
     x = n(734057),
     S = n(803224),
-    y = n(74477),
-    E = n(934581),
+    E = n(74477),
+    y = n(934581),
     C = n(582128),
     A = n(404938),
     I = n(778712),
@@ -42,8 +42,8 @@ var l = n(477900),
     O = n(598104),
     w = n(145497),
     P = n(71393),
-    M = n(994500),
-    L = n(287809),
+    L = n(994500),
+    M = n(287809),
     D = n(427262),
     U = n(652215),
     V = n(792996),
@@ -72,9 +72,9 @@ function B(e) {
                           return {
                               icon: (0, l.jsx)(w.Ay, { guild: n, iconSize: 32, className: F.sm }),
                               primary: n.name,
-                              secondary: (0, _.m1)(t, L.default, M.A),
+                              secondary: (0, _.m1)(t, M.default, L.A),
                           };
-                      let i = (e.recipients ?? []).map((e) => L.default.getUser(e)).filter(Boolean);
+                      let i = (e.recipients ?? []).map((e) => M.default.getUser(e)).filter(Boolean);
                       if (e.type === U.rbe.GROUP_DM)
                           return {
                               icon: (0, l.jsx)(O.A, {
@@ -83,7 +83,7 @@ function B(e) {
                                   className: F.sm,
                                   "aria-hidden": !0,
                               }),
-                              primary: (0, _.m1)(e, L.default, M.A),
+                              primary: (0, _.m1)(e, M.default, L.A),
                               secondary: i.map((e) => D.Ay.getUserTag(e)).join(", "),
                           };
                       let r = i[0];
@@ -97,7 +97,7 @@ function B(e) {
                                         "aria-hidden": !0,
                                     })
                                   : null,
-                          primary: D.Ay.getName(r) ?? (0, _.m1)(e, L.default, M.A),
+                          primary: D.Ay.getName(r) ?? (0, _.m1)(e, M.default, L.A),
                           secondary: null != r ? D.Ay.getUserTag(r) : void 0,
                       };
                   })(t)
@@ -114,15 +114,15 @@ function B(e) {
         subtitle: (function (e) {
             if (e.type === U.rbe.GROUP_DM) return V.intl.string(V.t["8o9Emp"]);
             let t = e.recipients ?? [],
-                n = 1 === t.length ? L.default.getUser(t[0]) : null;
+                n = 1 === t.length ? M.default.getUser(t[0]) : null;
             if (e.type === U.rbe.DM)
                 return V.intl.format(V.t.UlsYSN, {
-                    recipientName: D.Ay.getName(n) ?? (0, _.m1)(e, L.default, M.A),
+                    recipientName: D.Ay.getName(n) ?? (0, _.m1)(e, M.default, L.A),
                     recipientHook: (e) => (0, l.jsx)("strong", { children: e }),
                 });
             let i = W(e),
                 r = P.A.getGuild(e.getGuildId()),
-                s = (0, _.m1)(i, L.default, M.A),
+                s = (0, _.m1)(i, M.default, L.A),
                 a = null != r ? s : (D.Ay.getName(n) ?? s);
             return V.intl.format(V.t.hjBbhU, {
                 destinationName: a,
@@ -212,7 +212,7 @@ function en(e) {
 }
 function el(e) {
     if (0 === e.length) return "";
-    let t = (e.length > 256 ? (0, E.A)(e, 256) : e).map((e) => Math.min(Math.round(e), 255));
+    let t = (e.length > 256 ? (0, y.A)(e, 256) : e).map((e) => Math.min(Math.round(e), 255));
     return i.fromByteArray(new Uint8Array(t));
 }
 function ei(e) {
@@ -224,7 +224,7 @@ function er(e) {
 }
 async function es(e) {
     if (!(0, H.t)()) return void Z.warn("Voice message recording is not supported on this client");
-    if (!y.A.getConfig({ location: y.R }).enabled || (0, K.tO)()) return;
+    if (!E.A.getConfig({ location: E.R }).enabled || (0, K.tO)()) return;
     let t = (0, K.yC)();
     if (null != t)
         if (null == x.A.getChannel(t)) er(t);

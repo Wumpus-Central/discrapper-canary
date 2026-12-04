@@ -15,8 +15,8 @@ var i = n(477900),
     I = n(776231),
     p = n(750506),
     A = n(218394),
-    y = n(256449),
-    x = n(832628),
+    x = n(256449),
+    y = n(832628),
     _ = n(378058),
     j = n(792996),
     N = n(193833);
@@ -85,8 +85,8 @@ function R(e) {
         } = e,
         E = s.useRef(null),
         p = s.useRef(null),
-        [A, y] = s.useState(!0),
-        [x, C] = s.useState(!1),
+        [A, x] = s.useState(!0),
+        [y, C] = s.useState(!1),
         S = s.useRef(!1);
     S.current = t && u;
     let b = null == a ? (0, _.zg)(r) : a;
@@ -107,10 +107,10 @@ function R(e) {
                         assetUrl: b,
                         assetData: c,
                         onInitialDraw: () => {
-                            t || y(!1);
+                            t || x(!1);
                         },
                         onError: () => {
-                            t || (y(!1), C(!0), h?.());
+                            t || (x(!1), C(!0), h?.());
                         },
                     })),
                     S.current && p.current.setState(!0));
@@ -129,10 +129,10 @@ function R(e) {
         : (0, i.jsx)("div", {
               role: "img",
               className: d,
-              "aria-label": x ? j.intl.string(j.t.yEvsK9) : O(r),
+              "aria-label": y ? j.intl.string(j.t.yEvsK9) : O(r),
               ref: f,
               children: (0, i.jsx)(T, {
-                  hasError: x,
+                  hasError: y,
                   isLoading: A,
                   maskAsset: m,
                   size: l,
@@ -156,8 +156,8 @@ let L = (e) => {
             [g, h] = s.useState(!1),
             [E, I] = s.useState(!0),
             [p, A] = s.useState(!1),
-            y = s.useRef(null),
             x = s.useRef(null),
+            y = s.useRef(null),
             j = f ?? (0, _.zg)(n, { isPreview: !t || !g || !l, size: a }),
             S = s.useCallback(() => {
                 I(!1);
@@ -166,19 +166,19 @@ let L = (e) => {
                 A(!0);
             }, []);
         return (s.useEffect(() => {
-            if (null != y.current) {
-                let { isVisible: e } = y.current;
+            if (null != x.current) {
+                let { isVisible: e } = x.current;
                 h(e);
             }
         }, []),
         s.useLayoutEffect(() => {
-            x.current?.complete === !0 && I(!1);
+            y.current?.complete === !0 && I(!1);
         }, []),
         null == j)
             ? null
             : (0, i.jsx)(d.L, {
                   innerRef: u,
-                  ref: y,
+                  ref: x,
                   onChange: h,
                   threshold: 0.7,
                   children: (0, i.jsx)("div", {
@@ -199,7 +199,7 @@ let L = (e) => {
                                   onError: b,
                                   onLoad: S,
                                   onContextMenu: C,
-                                  ref: x,
+                                  ref: y,
                               }),
                               n,
                           ),
@@ -220,15 +220,15 @@ let L = (e) => {
             m = (0, u.bG)([E.Ay], () => E.Ay.useReducedMotion),
             I = s.useRef(null),
             A = { transform: `scale(${m ? 1 : 1 / n})`, opacity: 0 },
-            y = (0, g.p)(r, { ref: I, from: A, enter: { transform: "scale(1)", opacity: 1 }, leave: A, config: S }),
-            x = s.useRef(null),
+            x = (0, g.p)(r, { ref: I, from: A, enter: { transform: "scale(1)", opacity: 1 }, leave: A, config: S }),
+            y = s.useRef(null),
             _ = (0, h.z)(
-                { ref: x, transform: r || m ? "translateY(0)" : "translateY(-25px)", opacity: +!!r, config: b },
+                { ref: y, transform: r || m ? "translateY(0)" : "translateY(-25px)", opacity: +!!r, config: b },
                 "animate-always",
             );
         return (
-            (0, c.useChain)(r ? [I, x] : [x, I], r ? [0, 0.0625] : [0, 0]),
-            y(
+            (0, c.useChain)(r ? [I, y] : [y, I], r ? [0, 0.0625] : [0, 0]),
+            x(
                 (e, s) =>
                     s &&
                     (0, i.jsx)(p.nE, {
@@ -288,10 +288,10 @@ function k(e) {
             onError: h,
         } = e,
         E = (0, A.j)(),
-        I = (0, y.Th)(t) && !n,
+        I = (0, x.Th)(t) && !n,
         p = s.useRef(null);
     if (null == u) return null;
-    let _ = u.format_type === x.TG.LOTTIE ? R : L;
+    let _ = u.format_type === y.TG.LOTTIE ? R : L;
     return (0, i.jsxs)(
         s.Fragment,
         {

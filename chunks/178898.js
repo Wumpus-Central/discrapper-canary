@@ -15,8 +15,8 @@ var i = n(477900),
     I = n(766075),
     p = n(166403),
     A = n(463057),
-    y = n(822123),
-    x = n(652215),
+    x = n(822123),
+    y = n(652215),
     _ = n(682901),
     j = n(792996),
     N = n(506150);
@@ -40,7 +40,7 @@ n.d(
                 null == v || !(0, A.PK)(v.status) || l)
             )
                 return null;
-            let T = v.status === x.Dmq.PAST_DUE ? (0, A.ji)(v).expiresDate : r()(v.currentPeriodStart).add(30),
+            let T = v.status === y.Dmq.PAST_DUE ? (0, A.ji)(v).expiresDate : r()(v.currentPeriodStart).add(30),
                 R = `${v.id}:${T.toISOString()}`;
             if (S === R) return null;
             let L =
@@ -68,7 +68,7 @@ n.d(
                             (0, i.jsx)("div", {
                                 children: (0, i.jsx)(d.Anchor, {
                                     onClick: () => {
-                                        ((0, y.xf)(n), t(), (0, I.openUserSettings)(E.X.NITRO_PANEL));
+                                        ((0, x.xf)(n), t(), (0, I.openUserSettings)(E.X.NITRO_PANEL));
                                     },
                                     children: j.intl.string(j.t.W3aavh),
                                 }),

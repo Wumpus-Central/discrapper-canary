@@ -16,8 +16,8 @@ var i = n(477900),
     I = n(516521),
     p = n(497685),
     A = n(817281),
-    y = n(537652),
-    x = n(770178),
+    x = n(537652),
+    y = n(770178),
     _ = n(822123),
     j = n(484333),
     N = n(148361),
@@ -113,8 +113,8 @@ var ec = n(710790),
     eI = n(510366),
     ep = n(581184);
 let eA = "data-search-index",
-    ey = "data-search-columns",
-    ex = "search-emoji",
+    ex = "data-search-columns",
+    ey = "search-emoji",
     e_ = "search-stickers",
     ej = "search-gifs",
     eN = "expression-search-results",
@@ -269,7 +269,7 @@ function eJ(e) {
         u = (function (e) {
             let [t, n] = s.useState(0),
                 i = s.useCallback((e) => n(e.contentRect.width), []);
-            return ((0, x.g)(e, i, [], { fireOnMount: !0 }), t);
+            return ((0, y.g)(e, i, [], { fireOnMount: !0 }), t);
         })(c),
         { imagePool: d, videoPool: m } = (0, v.d5)(),
         f = s.useMemo(() => ({ root: r, rootMargin: "100% 0px" }), [r]),
@@ -298,7 +298,7 @@ function eJ(e) {
         "aria-label": eg.intl.string(ef.default.uSmpaV),
         className: ep.p8,
         style: { height: g?.height ?? 0 },
-        [ey]: 2,
+        [ex]: 2,
         children:
             null == g
                 ? null
@@ -351,7 +351,7 @@ function eV(e) {
     });
 }
 function eH(e) {
-    let t = e.closest(`[${ey}]`)?.getAttribute(ey);
+    let t = e.closest(`[${ex}]`)?.getAttribute(ex);
     if (null != t) return Number(t);
     let n = e.parentElement;
     return null == n ? 1 : getComputedStyle(n).gridTemplateColumns.split(" ").length;
@@ -368,7 +368,7 @@ function ez(e) {
             config: { onSelectEmoji: o, stickers: c, gifs: u },
             primaryType: m,
             setUpsellConfigs: f,
-            analyticsLocation: x,
+            analyticsLocation: y,
             closePopout: b,
             isBurstReaction: v = !1,
             messageId: J,
@@ -377,7 +377,7 @@ function ez(e) {
         $ = s.useRef(null),
         Z = (0, S.RQ)((e) => e.searchQuery),
         X = (0, S.RQ)((e) => e.isSearchSuggestion),
-        Y = s.useMemo(() => ({ ...x, section: eu.JJy.EMOJI_PICKER_POPOUT }), [x]),
+        Y = s.useMemo(() => ({ ...y, section: eu.JJy.EMOJI_PICKER_POPOUT }), [y]),
         q = (0, _.sL)(Z, l, a),
         Q = s.useMemo(() => q?.unlocked ?? [], [q]),
         ee = s.useMemo(() => q?.locked ?? [], [q]);
@@ -398,9 +398,9 @@ function ez(e) {
         s.useEffect(() => {
             eI && (0, ec.X)();
         }, [eI]));
-    let ey = (0, d.bG)([K.A], () => K.A.getResultQuery()),
+    let ex = (0, d.bG)([K.A], () => K.A.getResultQuery()),
         eS = (0, d.bG)([K.A], () => K.A.getResultItems()),
-        ev = eI && ey !== Z,
+        ev = eI && ex !== Z,
         eO = s.useMemo(() => (eI ? eS : []), [eI, eS]),
         eR = ev && 0 === eO.length;
     (s.useEffect(() => {
@@ -437,10 +437,10 @@ function ez(e) {
             },
             [eK],
         ),
-        eW = s.useCallback(() => ez(ex), [ez]),
+        eW = s.useCallback(() => ez(ey), [ez]),
         e$ = s.useCallback(() => ez(e_), [ez]),
         eZ = s.useCallback(() => ez(ej), [ez]),
-        eX = eK.includes(ex),
+        eX = eK.includes(ey),
         eY = eK.includes(e_),
         eq = eK.includes(ej),
         eQ = s.useMemo(() => [m, ...eC.filter((e) => e !== m)], [m]),
@@ -541,7 +541,7 @@ function ez(e) {
                         limit: null,
                         results: eO.length,
                         totalResults: eO.length,
-                        query: ey,
+                        query: ex,
                         gifId: e.gif.id,
                     }),
                         u.onSelect(e.gif, { shiftKey: n }));
@@ -567,7 +567,7 @@ function ez(e) {
                     },
                 });
             },
-            [e7, v, c, u, eO, ey, et, l, Z, ea],
+            [e7, v, c, u, eO, ex, et, l, Z, ea],
         ),
         te = s.useCallback(
             (e, t) => {
@@ -840,7 +840,7 @@ function ez(e) {
         className: r()(ep.zr, { [ep.oG]: tf }),
         onMouseLeave: e8,
         children: [
-            tm ? (0, i.jsx)(y.A, { className: ep.wV, message: eg.intl.string(ef.default.prSmEH) }) : null,
+            tm ? (0, i.jsx)(x.A, { className: ep.wV, message: eg.intl.string(ef.default.prSmEH) }) : null,
             td
                 ? (0, i.jsx)(I.Ch, {
                       className: ep.XG,

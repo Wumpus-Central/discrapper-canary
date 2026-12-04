@@ -1,4 +1,4 @@
-n.d(t, { SE: () => y, cO: () => T, VI: () => w, ES: () => G, bc: () => F, Ef: () => U });
+n.d(t, { SE: () => y, cO: () => M, VI: () => w, ES: () => G, bc: () => F, Ef: () => U });
 var l = n(477900),
     r = n(582128),
     i = n(283973),
@@ -12,15 +12,15 @@ var l = n(477900),
     p = n(803664),
     E = n(509302),
     R = n(460597),
-    _ = n(994500),
-    g = n(403362),
-    A = n(183555),
-    m = n(652215),
-    I = n(792996);
-function h(e) {
+    g = n(994500),
+    m = n(403362),
+    _ = n(183555),
+    I = n(652215),
+    h = n(792996);
+function A(e) {
     let { user: t, analyticsLocation: n } = e,
-        l = (0, c.bG)([_.A], () => _.A.getRelationshipType(t.id) === m.eA$.PENDING_OUTGOING),
-        { trackUserProfileAction: i } = (0, A.NJ)(),
+        l = (0, c.bG)([g.A], () => g.A.getRelationshipType(t.id) === I.eA$.PENDING_OUTGOING),
+        { trackUserProfileAction: i } = (0, _.NJ)(),
         o = (0, p.A)({
             user: t,
             location: n,
@@ -29,7 +29,7 @@ function h(e) {
         }),
         s = (0, E.A)({ user: t }),
         a = (0, R.A)({ user: t });
-    return r.useMemo(() => [l ? null : o, s, a].filter(g.Vq), [s, o, l, a]);
+    return r.useMemo(() => [l ? null : o, s, a].filter(m.Vq), [s, o, l, a]);
 }
 function x(e) {
     let { menuItems: t, children: n, targetElementRef: r } = e;
@@ -42,18 +42,18 @@ function x(e) {
                 navId: "user-profile-friend-request-buttons",
                 onSelect: void 0,
                 onClose: n,
-                "aria-label": I.intl.string(I.t.Jszi3G),
+                "aria-label": h.intl.string(h.t.Jszi3G),
                 children: t,
             });
         },
         children: (e) => n(e),
     });
 }
-var O = n(682348),
-    b = n(429913),
+var b = n(682348),
+    O = n(429913),
     N = n(834730),
     v = n(769015),
-    C = n(773544);
+    j = n(773544);
 function S(e) {
     let { applications: t } = e;
     return (0, l.jsxs)(l.Fragment, {
@@ -61,17 +61,17 @@ function S(e) {
             (0, l.jsx)(N.E, {
                 variant: "body-xs/semibold",
                 color: "text-default",
-                className: C.wx,
-                children: I.intl.string(I.t["Uv/eTx"]),
+                className: j.wx,
+                children: h.intl.string(h.t["Uv/eTx"]),
             }),
             (0, l.jsx)("div", {
-                className: C.p_,
+                className: j.p_,
                 children: t.map((e) => {
                     if (null != e)
                         return (0, l.jsxs)(
                             "div",
                             {
-                                className: C.nM,
+                                className: j.nM,
                                 children: [
                                     (0, l.jsx)(v.A, { game: e, size: v.M.XXSMALL }),
                                     (0, l.jsx)(N.E, {
@@ -88,7 +88,7 @@ function S(e) {
         ],
     });
 }
-let j = [];
+let C = [];
 function P(e) {
     let { gameFriends: t, hasIncomingPendingGameFriends: n, hasOutgoingPendingGameFriends: i } = e,
         [o, a] = r.useState(!1),
@@ -100,11 +100,11 @@ function P(e) {
                           let { applicationId: t } = e;
                           return t;
                       })
-                    : j,
+                    : C,
             [o, t],
         ),
-        d = (0, b.A)(c, o),
-        f = r.useMemo(() => d.filter(g.Vq), [d]),
+        d = (0, O.A)(c, o),
+        f = r.useMemo(() => d.filter(m.Vq), [d]),
         { tooltipText: p, ariaLabel: E } = r.useMemo(() => {
             if (t.length > 0)
                 return {
@@ -117,7 +117,7 @@ function P(e) {
                                 case 1:
                                     return e[0].name;
                                 case 2:
-                                    return I.intl.formatToPlainString(I.t["G/lpQU"], {
+                                    return h.intl.formatToPlainString(h.t["G/lpQU"], {
                                         item1: e[0].name,
                                         item2: e[1].name,
                                     });
@@ -130,16 +130,16 @@ function P(e) {
                                             })
                                             .join(", "),
                                         n = e[e.length - 1];
-                                    return I.intl.formatToPlainString(I.t.PIMweg, { items: t, last: n.name });
+                                    return h.intl.formatToPlainString(h.t.PIMweg, { items: t, last: n.name });
                             }
-                        })(f) ?? I.intl.string(I.t.ujfP6f),
+                        })(f) ?? h.intl.string(h.t.ujfP6f),
                 };
             if (n) {
-                let e = I.intl.string(I.t["0eWeav"]);
+                let e = h.intl.string(h.t["0eWeav"]);
                 return { tooltipText: e, ariaLabel: e };
             }
             if (i) {
-                let e = I.intl.string(I.t.MCgl9c);
+                let e = h.intl.string(h.t.MCgl9c);
                 return { tooltipText: e, ariaLabel: e };
             }
             throw Error("[GameRelationshipButton] Tooltip text and aria label should not be undefined.");
@@ -149,27 +149,27 @@ function P(e) {
         ariaLabel: E,
         tooltipText: p,
         icon: r.useMemo(() => {
-            if (t.length > 0) return O.UserPlatformIcon;
+            if (t.length > 0) return b.UserPlatformIcon;
             if (n || i) return s.UserClockIcon;
             throw Error("[GameRelationshipButton] Icon should not be undefined.");
         }, [t.length, n, i]),
     };
 }
 var k = n(518477);
-function M(e) {
+function T(e) {
     let { userId: t, analyticsLocation: n } = e,
         l = r.useCallback(() => a.A.addRelationship({ userId: t, context: { location: n } }), [n, t]);
-    return { action: k.pt.SEND_FRIEND_REQUEST, icon: i.UserPlusIcon, text: I.intl.string(I.t.w5uwoI), onClick: l };
+    return { action: k.pt.SEND_FRIEND_REQUEST, icon: i.UserPlusIcon, text: h.intl.string(h.t.w5uwoI), onClick: l };
 }
-function T(e) {
+function M(e) {
     let { userId: t, analyticsLocation: n, ...r } = e,
-        i = M({ userId: t, analyticsLocation: n });
+        i = T({ userId: t, analyticsLocation: n });
     return (0, l.jsx)(u.FD, { ...i, ...r });
 }
 function y(e) {
     let { userId: t, analyticsLocation: n } = e,
         [i, o] = r.useState(!1),
-        { text: s, onClick: a, ...c } = M({ userId: t, analyticsLocation: n }),
+        { text: s, onClick: a, ...c } = T({ userId: t, analyticsLocation: n }),
         d = r.useCallback(async () => {
             o(!0);
             try {
@@ -180,21 +180,21 @@ function y(e) {
         }, [a]);
     return (0, l.jsx)(u.br, { tooltipText: s, ...c, onClick: d, loading: i });
 }
-let L = {
-        [m.eA$.FRIEND]: o.UserCheckIcon,
-        [m.eA$.PENDING_OUTGOING]: s.UserClockIcon,
-        [m.eA$.PENDING_INCOMING]: s.UserClockIcon,
+let D = {
+        [I.eA$.FRIEND]: o.UserCheckIcon,
+        [I.eA$.PENDING_OUTGOING]: s.UserClockIcon,
+        [I.eA$.PENDING_INCOMING]: s.UserClockIcon,
     },
-    D = {
-        [m.eA$.FRIEND]: () => I.intl.string(I.t.G7jMpU),
-        [m.eA$.PENDING_OUTGOING]: () => I.intl.string(I.t["s/+byI"]),
-        [m.eA$.PENDING_INCOMING]: () => I.intl.string(I.t["6QQCQ+"]),
+    L = {
+        [I.eA$.FRIEND]: () => h.intl.string(h.t.G7jMpU),
+        [I.eA$.PENDING_OUTGOING]: () => h.intl.string(h.t["s/+byI"]),
+        [I.eA$.PENDING_INCOMING]: () => h.intl.string(h.t["6QQCQ+"]),
     };
 function U(e) {
     let { user: t, relationshipType: n, analyticsLocation: i, ...o } = e,
-        s = L[n],
-        a = D[n](),
-        c = h({ user: t, analyticsLocation: i }),
+        s = D[n],
+        a = L[n](),
+        c = A({ user: t, analyticsLocation: i }),
         d = r.useRef(null),
         f = { icon: s, tooltipText: a, ...o };
     return 0 === c.length
@@ -207,9 +207,9 @@ function U(e) {
 }
 function F(e) {
     let { user: t, relationshipType: n, analyticsLocation: i, ...o } = e,
-        s = L[n],
-        a = D[n](),
-        c = h({ user: t, analyticsLocation: i }),
+        s = D[n],
+        a = L[n](),
+        c = A({ user: t, analyticsLocation: i }),
         d = r.useRef(null),
         f = { icon: s, tooltipText: a, ...o };
     return 0 === c.length
@@ -235,11 +235,11 @@ function G(e) {
             ariaLabel: f,
             icon: p,
         } = P({ gameFriends: n, hasOutgoingPendingGameFriends: i, hasIncomingPendingGameFriends: o }),
-        E = h({ user: t, analyticsLocation: s }),
+        E = A({ user: t, analyticsLocation: s }),
         R = r.useRef(null),
-        _ = { icon: p, __unsupportedReactNodeAsText: c, "aria-label": f, onMouseEnter: d, ...a };
+        g = { icon: p, __unsupportedReactNodeAsText: c, "aria-label": f, onMouseEnter: d, ...a };
     return 0 === E.length
-        ? (0, l.jsx)(u.q3, { ..._, disabled: !0 })
+        ? (0, l.jsx)(u.q3, { ...g, disabled: !0 })
         : (0, l.jsx)(x, {
               targetElementRef: R,
               menuItems: E,
@@ -247,7 +247,7 @@ function G(e) {
                   (0, l.jsx)(u.q3, {
                       buttonRef: R,
                       ...e,
-                      ..._,
+                      ...g,
                       onMouseEnter: function () {
                           (d?.(), e.onMouseEnter?.());
                       },
@@ -269,11 +269,11 @@ function w(e) {
             ariaLabel: f,
             icon: p,
         } = P({ gameFriends: n, hasOutgoingPendingGameFriends: i, hasIncomingPendingGameFriends: o }),
-        E = h({ user: t, analyticsLocation: s }),
+        E = A({ user: t, analyticsLocation: s }),
         R = r.useRef(null),
-        _ = { icon: p, __unsupportedReactNodeAsText: c, "aria-label": f, onMouseEnter: d, ...a };
+        g = { icon: p, __unsupportedReactNodeAsText: c, "aria-label": f, onMouseEnter: d, ...a };
     return 0 === E.length
-        ? (0, l.jsx)(u.br, { tooltipPosition: "left", tooltipAlign: "top", ..._, disabled: !0 })
+        ? (0, l.jsx)(u.br, { tooltipPosition: "left", tooltipAlign: "top", ...g, disabled: !0 })
         : (0, l.jsx)(x, {
               targetElementRef: R,
               menuItems: E,
@@ -283,7 +283,7 @@ function w(e) {
                       tooltipPosition: "left",
                       tooltipAlign: "top",
                       ...e,
-                      ..._,
+                      ...g,
                       onMouseEnter: function () {
                           (d?.(), e.onMouseEnter?.());
                       },

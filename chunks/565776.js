@@ -6,8 +6,8 @@ var i = n(435558),
     s = n(619019),
     o = n(287809),
     u = n(38910);
-let c = {},
-    d = 0,
+let d = {},
+    c = 0,
     S = !1,
     E = !1;
 function _(e) {
@@ -26,22 +26,22 @@ class h extends l.Ay.Store {
         this.waitFor(o.default);
     }
     getSuggestionCount() {
-        return d;
+        return c;
     }
     getSuggestions() {
-        return Object.entries(c).map((e) => {
+        return Object.entries(d).map((e) => {
             let [t, n] = e;
             return n;
         });
     }
     getSuggestion(e) {
-        return c[e];
+        return d[e];
     }
 }
 let C = new h(a.h, {
     CONNECTION_OPEN: function (e) {
-        ((c = {}),
-            (d = e.friendSuggestionCount) > 0
+        ((d = {}),
+            (c = e.friendSuggestionCount) > 0
                 ? ((E = !0), !S && E && ((S = !0), (E = !1), u.A.fetch()))
                 : (function () {
                       arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
@@ -49,24 +49,24 @@ let C = new h(a.h, {
     },
     FRIEND_SUGGESTION_CREATE: function (e) {
         let t = _(e.suggestion);
-        if (null != c[t.key]) return !1;
-        (d++, (c = { ...c, [t.key]: t }));
+        if (null != d[t.key]) return !1;
+        (c++, (d = { ...d, [t.key]: t }));
     },
     FRIEND_SUGGESTION_DELETE: function (e) {
-        ((d = Math.max(0, --d)), delete c[e.suggestedUserId]);
+        ((c = Math.max(0, --c)), delete d[e.suggestedUserId]);
     },
     LOAD_FRIEND_SUGGESTIONS_SUCCESS: function (e) {
         var t;
         ((S = !1),
             (t = e.suggestions),
-            (c = r()
+            (d = r()
                 .chain(t)
                 .map((e) => _(e))
                 .keyBy((e) => e.key)
                 .value()),
-            (d = r().keys(c).length));
+            (c = r().keys(d).length));
     },
     LOAD_FRIEND_SUGGESTIONS_FAILURE: function () {
-        ((S = !1), (c = {}));
+        ((S = !1), (d = {}));
     },
 });

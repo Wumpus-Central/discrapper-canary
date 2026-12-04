@@ -12,9 +12,9 @@ var n,
     m = s(544048),
     _ = s(844222),
     N = s(384494),
-    A = s(837508),
-    p =
-        (((n = p || {}).NORMAL = "normal"),
+    p = s(837508),
+    A =
+        (((n = A || {}).NORMAL = "normal"),
         (n.SPEED_START = "speed_start"),
         (n.SPEED_LOOP = "speed_loop"),
         (n.FINISH = "finish"),
@@ -28,7 +28,7 @@ let T = {
     idle: { BEG: 871, END: 878 },
 };
 class I extends o.PureComponent {
-    static Scenes = p;
+    static Scenes = A;
     static getNextScene(e) {
         switch (e) {
             case I.Scenes.SPEED_START:
@@ -58,7 +58,7 @@ class I extends o.PureComponent {
             pauseWhileUnfocused: a,
         } = this.props;
         return (0, l.jsx)(m.t, {
-            className: u()(A.AI, e),
+            className: u()(p.AI, e),
             importData: this.importDefault,
             nextScene: r ? "idle" : t,
             sceneSegments: T,
@@ -114,7 +114,7 @@ class h extends o.PureComponent {
             pauseWhileUnfocused: a,
         } = this.props;
         return (0, l.jsx)(m.t, {
-            className: u()(A.AI, e),
+            className: u()(p.AI, e),
             importData: this.importDefault,
             nextScene: r ? "idle" : t,
             sceneSegments: L,
@@ -161,7 +161,7 @@ class R extends o.PureComponent {
     render() {
         let { className: e } = this.props;
         return (0, l.jsxs)("div", {
-            className: A.I5,
+            className: p.I5,
             children: [
                 (0, l.jsx)(E.A.div, { className: e, style: this.getStyle(!1) }),
                 (0, l.jsx)(E.A.div, { className: e, style: this.getStyle(!0) }),
@@ -276,21 +276,21 @@ class g extends o.PureComponent {
     render() {
         let { className: e, nextScene: t, pause: s, onSceneComplete: n } = this.props;
         return (0, l.jsxs)("div", {
-            className: u()(A.nv, e),
+            className: u()(p.nv, e),
             children: [
                 s
                     ? (0, l.jsxs)("div", {
-                          className: A.I5,
-                          children: [(0, l.jsx)("div", { className: A.RK }), (0, l.jsx)("div", { className: A.aM })],
+                          className: p.I5,
+                          children: [(0, l.jsx)("div", { className: p.RK }), (0, l.jsx)("div", { className: p.aM })],
                       })
                     : (0, l.jsxs)(l.Fragment, {
                           children: [
-                              (0, l.jsx)(R, { className: A.RK, animation: this.backgroundAnimation }),
-                              (0, l.jsx)(R, { className: A.aM, animation: this.foregroundAnimation }),
+                              (0, l.jsx)(R, { className: p.RK, animation: this.backgroundAnimation }),
+                              (0, l.jsx)(R, { className: p.aM, animation: this.foregroundAnimation }),
                           ],
                       }),
                 (0, l.jsx)(m.t, {
-                    className: A.AI,
+                    className: p.AI,
                     importData: this.importData,
                     nextScene: s ? "idle_loop" : t,
                     sceneSegments: C,
@@ -310,21 +310,21 @@ var D =
     (i.ERROR = "error"),
     (i.SUCCESS = "success"),
     i);
-let y = {
+let j = {
         entry: { BEG: 0, END: 180 },
         idle: { BEG: 180, END: 360, shouldForcePlayAfter: !0 },
         stars: { BEG: 180, END: 360, shouldForcePlayAfter: !0 },
         error: { BEG: 360, END: 540 },
         success: { BEG: 540, END: 778 },
     },
-    j = Object.freeze({ WHITE: "#ebf0f7", PINK: "#fa6ef6" }),
+    y = Object.freeze({ WHITE: "#ebf0f7", PINK: "#fa6ef6" }),
     O = [
-        { left: 29, top: 100, color: j.WHITE },
-        { left: 245, top: 11, color: j.PINK },
-        { left: 393, top: 22, color: j.WHITE },
-        { left: 74, top: 30, color: j.PINK },
-        { left: 188, top: 9, color: j.WHITE },
-        { left: 379, top: 97, color: j.PINK },
+        { left: 29, top: 100, color: y.WHITE },
+        { left: 245, top: 11, color: y.PINK },
+        { left: 393, top: 22, color: y.WHITE },
+        { left: 74, top: 30, color: y.PINK },
+        { left: 188, top: 9, color: y.WHITE },
+        { left: 379, top: 97, color: y.PINK },
     ],
     P = Object.freeze({
         SCALE_INITIAL: 0,
@@ -398,7 +398,7 @@ function M(e) {
                 d.animated.svg,
                 {
                     style: e,
-                    className: A.Sw,
+                    className: p.Sw,
                     xmlns: "http://www.w3.org/2000/svg",
                     viewBox: "0 0 12.14 12.24",
                     children: (0, l.jsx)("path", {
@@ -442,13 +442,13 @@ class v extends o.PureComponent {
             pauseWhileUnfocused: a,
         } = this.props;
         return (0, l.jsxs)("div", {
-            className: u()(A.JL, e),
+            className: u()(p.JL, e),
             children: [
                 (0, l.jsx)(m.t, {
-                    className: A.i_,
+                    className: p.i_,
                     importData: this.importData,
                     nextScene: s ? "idle" : t,
-                    sceneSegments: y,
+                    sceneSegments: j,
                     onScenePlay: n,
                     onSceneComplete: r,
                     pauseWhileUnfocused: a,

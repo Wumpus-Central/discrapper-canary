@@ -1,8 +1,8 @@
-var s,
-    l =
-        (((s = {}).NO_POPOUT = "NO_POPOUT"),
-        (s.OVERLAY = "OVERLAY"),
-        (s.VOICE_UI = "VOICE_UI"),
-        (s.CALL_TILE = "CALL_TILE"),
-        s);
-a.d(t, {}, { N: l });
+var i,
+    s =
+        (((i = {}).NO_POPOUT = "NO_POPOUT"),
+        (i.OVERLAY = "OVERLAY"),
+        (i.VOICE_UI = "VOICE_UI"),
+        (i.CALL_TILE = "CALL_TILE"),
+        i);
+l.d(t, {}, { N: s });

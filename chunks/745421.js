@@ -48,15 +48,15 @@ let A = s.memo(function (e) {
             titlePrimary: m.name,
         });
     if (null == f) return null;
-    let { graphic: A, title: y } = p(f),
-        x = (0, a.W$)(f, s, n) !== a.Ux.SENDABLE;
+    let { graphic: A, title: x } = p(f),
+        y = (0, a.W$)(f, s, n) !== a.Ux.SENDABLE;
     return (0, i.jsx)(g.A, {
         className: o,
         graphicPrimary: (0, i.jsx)(d.A, { isInteracting: !0, size: 40, sticker: f, disableAnimation: !0 }),
         graphicSecondary: A,
         titlePrimary: f.name,
-        titleSecondary: y,
-        isLocked: x,
+        titleSecondary: x,
+        isLocked: y,
         glowColors: E,
     });
 });

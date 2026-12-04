@@ -28,7 +28,7 @@ var a = n(635377),
     g = n(927813);
 let x = /^[a-z0-9_+\-.#]+$/i,
     S = new d.A("MarkdownToSlate"),
-    y = {
+    E = {
         link: { type: "skip" },
         highlight: { type: "skip" },
         blockQuote: { type: "skip" },
@@ -72,23 +72,23 @@ let x = /^[a-z0-9_+\-.#]+$/i,
         inlineCode: { type: "inlineStyle", before: "`", after: "`" },
         subtext: { type: "inlineStyle", before: "-# ", after: "" },
     },
-    E = new Set(["start", "end"]),
+    y = new Set(["start", "end"]),
     C = new Map([
-        ["inlineCode", E],
-        ["spoiler", E],
-        ["s", E],
+        ["inlineCode", y],
+        ["spoiler", y],
+        ["s", y],
         ["subtext", new Set(["start"])],
-        ["u", E],
+        ["u", y],
     ]),
     A = new Set(["*", "_", "~", "|", "\\"]),
     I = {},
     b = {};
 for (let e in m.Ay.RULES) {
-    if (!(e in y))
+    if (!(e in E))
         throw Error(
             `Slate: Unknown markdown rule: ${e}.  If you have just added a new markdown rule then you probably need to add it to this file so that the rich chat box understands it.`,
         );
-    let t = y[e];
+    let t = E[e];
     ("skip" !== t.type && (I[e] = N(m.Ay.RULES[e])),
         "skip" !== t.type && "inlineObject" !== t.type && (b[e] = N("text" === e ? f.Ay : m.Ay.RULES[e])));
 }
@@ -137,8 +137,8 @@ let T = {
     O = c.X(_),
     w = { max: 250, maxAge: +g.A.Millis.MINUTE, updateAgeOnGet: !0 },
     P = new (o())(w),
-    M = new (o())(w);
-function L(e, t, n, l, r) {
+    L = new (o())(w);
+function M(e, t, n, l, r) {
     let { content: s, type: a } = n,
         o = null == n.originalMatch && "text" === a && "string" == typeof s;
     o && S.warn(`Slate: parser bailed out past MAX_PARSE_DEPTH, rendering ${s.length} chars as plain text`);
@@ -227,7 +227,7 @@ function L(e, t, n, l, r) {
                     if ("inlineCode" === e) return { before: t[1], after: t[1] };
                     if ("em" === e && t[0].startsWith("_")) return { before: "_", after: "_" };
                     if ("subtext" === e) return { before: k.exec(t.input)[1], after: "" };
-                    let n = y["link" === e ? "url" : e];
+                    let n = E["link" === e ? "url" : e];
                     if ("inlineStyle" === n.type) return n;
                     throw Error("Slate: rule must be an inlineStyle");
                 })(a, u),
@@ -297,7 +297,7 @@ function F(e, t, n, l, i) {
             ? (l = G({ result: e, sourceText: t, text: n, originalStart: l, attributes: i, data: null }))
             : (n instanceof Array || (n = [n]),
               n.forEach((n) => {
-                  l = L(e, t, n, l, i);
+                  l = M(e, t, n, l, i);
               })),
         B(t, l)
     );
@@ -365,15 +365,15 @@ if ((n(827669), n(654821), !r.KE._addedDiscordOverrides)) {
             g = o ? p : f,
             x = o ? f : p,
             S = !1;
-        function* y(n) {
+        function* E(n) {
             let [s, h] = n,
                 f = h.length,
                 p = X.isAncestor(h, c.path),
                 g = X.isAncestor(h, d.path),
                 x = p ? c.path[f] : 0,
-                E = g ? d.path[f] : s.children.length - 1,
-                C = o ? E : x,
-                A = o ? x : E;
+                y = g ? d.path[f] : s.children.length - 1,
+                C = o ? y : x,
+                A = o ? x : y;
             for (let n = C; !S && (!o ? n <= A : n >= A); n += m) {
                 let m = s.children[n],
                     f = X.child(h, n);
@@ -387,7 +387,7 @@ if ((n(827669), n(654821), !r.KE._addedDiscordOverrides)) {
                         }
                         if (!u && e) continue;
                     }
-                    for (let e of y([m, f])) yield e;
+                    for (let e of E([m, f])) yield e;
                 } else if (Z.isText(m))
                     if ("line" === a) l = { path: f, offset: o ? 0 : m.text.length };
                     else if (0 === m.text.length) yield { path: f, offset: 0 };
@@ -402,7 +402,7 @@ if ((n(827669), n(654821), !r.KE._addedDiscordOverrides)) {
             "line" === a && $.isElement(s) && !t.isVoid(s) && (null != l && (yield l, (l = void 0)), (S = !0));
         }
         "line" === a && (yield o ? d : c);
-        for (let e = g; !S && (!o ? e <= x : e >= x); e += m) for (let t of y(h[e])) yield t;
+        for (let e = g; !S && (!o ? e <= x : e >= x); e += m) for (let t of E(h[e])) yield t;
     };
     let t = s.rL.findDocumentOrShadowRoot;
     ((s.rL.findDocumentOrShadowRoot = (e) => e.windowContext?.renderWindow.document ?? t(e)),
@@ -596,7 +596,7 @@ let q = {
                             "" !== o &&
                                 (function (e, t, n) {
                                     let l = [],
-                                        i = n ? M : P,
+                                        i = n ? L : P,
                                         r = i.get(e);
                                     if (null != r) return r;
                                     let s =
@@ -616,7 +616,7 @@ let q = {
                                                 allowTimeMentionInput: !0,
                                             }),
                                         };
-                                    L(l, s, a, 0, []);
+                                    M(l, s, a, 0, []);
                                     let o = (function (e) {
                                         if (0 === (e = e.filter((e) => e.text.length > 0)).length) return e;
                                         let t = [e[0]];

@@ -16,8 +16,8 @@ var i = n(582128),
     I = n(898578),
     p = n(832628),
     A = n(378058),
-    y = n(652215),
-    x = n(792996);
+    x = n(652215),
+    y = n(792996);
 function _() {
     i.useEffect(() => {
         (0, h.YB)();
@@ -123,7 +123,7 @@ n.d(
                     h = [],
                     E = [],
                     I = 0,
-                    y = 0,
+                    x = 0,
                     _ = 0;
                 if (0 !== r) {
                     function j(t, n) {
@@ -136,7 +136,7 @@ n.d(
                             j = t.length;
                         null != s && a === s.id && r && t.length < (0, m.aG)(s.premiumTier) && j++;
                         let N = Math.ceil(j / e);
-                        h[y] = i ? 0 : N;
+                        h[x] = i ? 0 : N;
                         for (let l = 0; l < N; l++) {
                             let r = l * e,
                                 a = r + e,
@@ -146,21 +146,21 @@ n.d(
                                         type: p.op.STICKER,
                                         sticker: e,
                                         packId: (0, A.FD)(e) ? e.pack_id : "TODO - fix",
-                                        gridSectionIndex: y,
+                                        gridSectionIndex: x,
                                         rowIndex: I,
                                         columnIndex: t,
                                         visibleRowIndex: _,
                                         category: n,
                                     }));
-                            (y > f &&
-                                y > u &&
+                            (x > f &&
+                                x > u &&
                                 null != s &&
                                 j > t.length &&
                                 o.push({
                                     type: p.op.CREATE_STICKER,
                                     guild_id: s.id,
-                                    name: x.intl.string(x.t["UwF+Cw"]),
-                                    gridSectionIndex: y,
+                                    name: y.intl.string(y.t["UwF+Cw"]),
+                                    gridSectionIndex: x,
                                     rowIndex: I,
                                     columnIndex: o.length,
                                     visibleRowIndex: _,
@@ -168,13 +168,13 @@ n.d(
                                 i || (_++, E.push(o), g.push(o.length)),
                                 I++);
                         }
-                        y++;
+                        x++;
                     }
                     if (null == n)
                         for (let e of d)
                             e.stickers.length > 0
                                 ? (I++, j(e.stickers, e.type, t?.has(e.id) === !0))
-                                : e.type === p.Z2.EMPTY_GUILD_UPSELL && ((h[y] = 0), y++);
+                                : e.type === p.Z2.EMPTY_GUILD_UPSELL && ((h[x] = 0), x++);
                     else
                         (n.sendable.length > 0 && j(n.sendable, p.Z2.SEARCH_RESULTS),
                             n.sendableWithPremium.length > 0 && j(n.sendableWithPremium, p.Z2.SEARCH_RESULTS, f));
@@ -240,7 +240,7 @@ n.d(
                                           stickers: [],
                                       }),
                                     null == r ||
-                                        f.$3({ permission: y.xBc.USE_EXTERNAL_EMOJIS, user: r, context: e }) ||
+                                        f.$3({ permission: x.xBc.USE_EXTERNAL_EMOJIS, user: r, context: e }) ||
                                         (i = i.filter((t) => t.id === e.getGuildId())));
                             }
                             return i;
@@ -248,11 +248,11 @@ n.d(
                 return i.useMemo(() => {
                     let t = c.map(A.T5);
                     return [
-                        { type: p.Z2.FAVORITE, id: p.Z2.FAVORITE, name: x.intl.string(x.t.y3LQCG), stickers: a },
+                        { type: p.Z2.FAVORITE, id: p.Z2.FAVORITE, name: y.intl.string(y.t.y3LQCG), stickers: a },
                         {
                             type: p.Z2.RECENT,
                             id: p.Z2.RECENT,
-                            name: x.intl.string(x.t["6hjpXW"]),
+                            name: y.intl.string(y.t["6hjpXW"]),
                             stickers:
                                 m?.filter((t) =>
                                     (0, A.Xw)(t)

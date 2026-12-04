@@ -15,8 +15,8 @@ var l = n(477900),
     g = n(968969),
     x = n(287809),
     S = n(463057),
-    y = n(192308),
-    E = n(939249),
+    E = n(192308),
+    y = n(939249),
     C = n(404374),
     A = n(694080),
     I = n(82498),
@@ -55,9 +55,9 @@ function P(e) {
         }),
     });
 }
-var M = n(845210);
-function L() {
-    (0, y.mM)(async () => {
+var L = n(845210);
+function M() {
+    (0, E.mM)(async () => {
         let { default: e } = await Promise.all([n.e(235257), n.e(66920)]).then(n.bind(n, 220763));
         return (t) => (0, l.jsx)(e, { ...t });
     });
@@ -79,25 +79,25 @@ function D(e) {
             (0, A.sq)(_.U7l.PREMIUM_UPSELL_VIEWED, h, () => (0, I.uq)("longer messages inline")));
     }, [a, h]),
     r && !n)
-        ? (0, l.jsx)(P, { className: t, onLearnMore: L })
+        ? (0, l.jsx)(P, { className: t, onLearnMore: M })
         : n
-          ? (0, l.jsx)(E.D, {
-                className: M.e7,
-                onClick: () => L(),
+          ? (0, l.jsx)(y.D, {
+                className: L.e7,
+                onClick: () => M(),
                 children: (0, l.jsx)(u.m, {
                     text: O.intl.string(O.t["+eFIjX"]),
                     position: "top",
-                    children: (0, l.jsx)(c.NitroWheelIcon, { size: "md", color: "currentColor", className: M.M2 }),
+                    children: (0, l.jsx)(c.NitroWheelIcon, { size: "md", color: "currentColor", className: L.M2 }),
                 }),
             })
           : (0, l.jsxs)("div", {
-                className: s()(M.zr, t),
+                className: s()(L.zr, t),
                 children: [
-                    (0, l.jsx)(c.NitroWheelIcon, { size: "md", className: M.M2, color: C.k0.PREMIUM_TIER_2 }),
+                    (0, l.jsx)(c.NitroWheelIcon, { size: "md", className: L.M2, color: C.k0.PREMIUM_TIER_2 }),
                     (0, l.jsx)(d.E, {
-                        className: M.Qq,
+                        className: L.Qq,
                         variant: "body-sm/normal",
-                        children: O.intl.format(O.t.BNAIBU, { onLearnMore: L }),
+                        children: O.intl.format(O.t.BNAIBU, { onLearnMore: M }),
                     }),
                 ],
             });
@@ -105,8 +105,8 @@ function D(e) {
 var U = n(263582),
     V = n(412028);
 function F(e) {
-    let { type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r, className: y } = e,
-        E = g.at.useConfig({ location: "message_length_composer_layout" }, { autoTrackExposure: !1 }),
+    let { type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r, className: E } = e,
+        y = g.at.useConfig({ location: "message_length_composer_layout" }, { autoTrackExposure: !1 }),
         C = (0, o.bG)([x.default], () => S.Ay.canUseIncreasedMessageLength(x.default.getCurrentUser())),
         A = (0, p.A)(),
         I = i ?? A,
@@ -130,7 +130,7 @@ function F(e) {
     return (0, l.jsx)(f.f5, {
         value: R,
         children: (0, l.jsxs)("div", {
-            className: s()(y, V.Dq, { [V.N4]: E && T && !j && !t.upsellLongMessages?.iconOnly }),
+            className: s()(E, V.Dq, { [V.N4]: y && T && !j && !t.upsellLongMessages?.iconOnly }),
             children: [
                 (0, l.jsxs)("div", {
                     className: V.SW,

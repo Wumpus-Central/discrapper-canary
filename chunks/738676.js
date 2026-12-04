@@ -1,4 +1,4 @@
-n.d(t, { kc: () => A, vy: () => g, iX: () => R });
+n.d(t, { kc: () => _, vy: () => m, iX: () => R });
 var l = n(477900),
     r = n(582128),
     i = n(265872),
@@ -21,24 +21,24 @@ function R() {
         { themeType: t } = (0, a.E)();
     return e && t === f.d.MODAL_V2;
 }
-function _(e) {
+function g(e) {
     let { children: t } = e,
         { enabled: n } = c.useConfig({ location: "FullProfileShopThisLook" });
     return (0, l.jsx)(E.Provider, { value: n, children: t });
 }
-function g(e) {
+function m(e) {
     let { user: t, guildId: n, children: r } = e,
         { visible: i } = (0, d.aC)(t, n, null);
-    return i ? (0, l.jsx)(_, { children: r }) : r;
+    return i ? (0, l.jsx)(g, { children: r }) : r;
 }
-function A(e) {
+function _(e) {
     let { user: t, guildId: n } = e,
         a = R(),
         { visible: c, contents: f, hasRenderableContent: E } = (0, d.aC)(t, n, "full_profile_button"),
-        _ = r.useRef(null);
+        g = r.useRef(null);
     return a && c && E
         ? (0, l.jsx)(i.Y, {
-              targetElementRef: _,
+              targetElementRef: g,
               renderPopout: (e) => {
                   let { closePopout: t } = e;
                   return (0, l.jsx)(o.W, {
@@ -52,7 +52,7 @@ function A(e) {
               children: (e) =>
                   (0, l.jsx)(u.q3, {
                       ...e,
-                      buttonRef: _,
+                      buttonRef: g,
                       action: "PRESS_SHOP_THIS_LOOK",
                       icon: s.ShopSparkleIcon,
                       tooltipText: p.intl.string(p.t.xNdRDO),

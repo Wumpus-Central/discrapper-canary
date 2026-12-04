@@ -1,38 +1,38 @@
-var n = s(855986),
-    r = s(73153);
-let a = {},
-    i = new Set(),
-    l = new Set();
-function o(e) {
-    ((i = new Set(i)).delete(e), (l = new Set(l)).add(e));
+var c = t(855986),
+    a = t(73153);
+let u = {},
+    r = new Set(),
+    L = new Set();
+function S(e) {
+    ((r = new Set(r)).delete(e), (L = new Set(L)).add(e));
 }
-class c extends n.Ay.Store {
+class d extends c.Ay.Store {
     static displayName = "WalletBalanceStore";
     getBalance(e) {
-        return a[e] ?? null;
+        return u[e] ?? null;
     }
     getIsFetching(e) {
-        return i.has(e);
+        return r.has(e);
     }
     hasSettled(e) {
-        return l.has(e);
+        return L.has(e);
     }
 }
-let u = new c(r.h, {
+let o = new d(a.h, {
     BILLING_WALLET_BALANCE_FETCH_START: function (e) {
-        (i = new Set(i)).add(e.paymentSourceId);
+        (r = new Set(r)).add(e.paymentSourceId);
     },
     BILLING_WALLET_BALANCE_FETCH_SUCCESS: function (e) {
-        (o(e.paymentSourceId), (a = { ...a, [e.paymentSourceId]: { currency: e.currency, amount: e.amount } }));
+        (S(e.paymentSourceId), (u = { ...u, [e.paymentSourceId]: { currency: e.currency, amount: e.amount } }));
     },
     BILLING_WALLET_BALANCE_FETCH_FAIL: function (e) {
-        o(e.paymentSourceId);
+        S(e.paymentSourceId);
     },
     WALLET_BALANCE_UPDATE: function (e) {
-        a = { ...a, [e.paymentSourceId]: { currency: e.currency, amount: e.balance } };
+        u = { ...u, [e.paymentSourceId]: { currency: e.currency, amount: e.balance } };
     },
     LOGOUT: function () {
-        ((a = {}), (i = new Set()), (l = new Set()));
+        ((u = {}), (r = new Set()), (L = new Set()));
     },
 });
-s.d(t, {}, { A: u });
+t.d(n, {}, { A: o });

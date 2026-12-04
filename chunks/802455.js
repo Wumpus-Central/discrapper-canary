@@ -27,7 +27,7 @@ function h(e) {
             }),
                 l.current?.activateUploadDialogue());
         }, [t]),
-        y = s.useCallback(
+        x = s.useCallback(
             async (e, i, s) => {
                 (E(!0),
                     n(),
@@ -44,11 +44,11 @@ function h(e) {
             },
             [t, n],
         ),
-        x = (0, i.jsx)("div", {
+        y = (0, i.jsx)("div", {
             className: g.F,
-            children: (0, i.jsx)(u.Ay, { ref: l, onChange: y, setLoading: f, disabled: p }, r.current),
+            children: (0, i.jsx)(u.Ay, { ref: l, onChange: x, setLoading: f, disabled: p }, r.current),
         });
-    return { openFilePicker: A, loading: p, isOverlay: I, fileInput: x };
+    return { openFilePicker: A, loading: p, isOverlay: I, fileInput: y };
 }
 n.d(
     t,

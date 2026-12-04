@@ -44,8 +44,8 @@ let p = function (e) {
             store: d,
             children: p,
             renderListHeader: A,
-            listHeaderHeight: y,
-            className: x,
+            listHeaderHeight: x,
+            className: y,
             listPadding: _,
             rowCount: j,
             getScrollOffsetForIndex: N,
@@ -89,7 +89,7 @@ let p = function (e) {
                     },
                     [n, o],
                 ),
-                y = s.useCallback(
+                x = s.useCallback(
                     (e, n) => {
                         let s = l(n);
                         if (null != s) {
@@ -105,7 +105,7 @@ let p = function (e) {
                     },
                     [i, t, l, A],
                 ),
-                x = s.useCallback(
+                y = s.useCallback(
                     (e, n) => {
                         (A(e, n), (E.current = e), h(t, i(e), I));
                     },
@@ -134,16 +134,16 @@ let p = function (e) {
                 ),
                 N = s.useCallback(() => {
                     let e = g(l) ?? E.current;
-                    null == e || e >= r - 1 || x(e + 1, !0);
-                }, [x, l, r]),
+                    null == e || e >= r - 1 || y(e + 1, !0);
+                }, [y, l, r]),
                 C = s.useCallback(() => {
                     let e = g(l) ?? E.current;
-                    null == e || e <= 0 || x(e - 1, !1);
-                }, [x, l]),
+                    null == e || e <= 0 || y(e - 1, !1);
+                }, [y, l]),
                 S = (0, u.Ay)({
                     id: t,
                     isEnabled: p,
-                    setFocus: y,
+                    setFocus: x,
                     scrollToStart: _,
                     scrollToEnd: j,
                     onNavigateNextAtEnd: N,
@@ -208,7 +208,7 @@ let p = function (e) {
             onScroll: b,
             ref: t,
             renderListHeader: A,
-            listHeaderHeight: y,
+            listHeaderHeight: x,
             renderRow: G,
             rowCount: j,
             rowHeight: F,
@@ -218,7 +218,7 @@ let p = function (e) {
             role: k ? "none presentation" : void 0,
         }),
         J = (0, i.jsxs)("div", {
-            className: r()(I.i, x),
+            className: r()(I.i, y),
             children: [
                 k
                     ? (0, i.jsx)(a.PR, {

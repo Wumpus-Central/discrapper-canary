@@ -12,9 +12,9 @@ var r,
             n
         );
     },
-    c = { exports: {} },
-    u = {}.hasOwnProperty;
-function h() {
+    u = { exports: {} },
+    h = {}.hasOwnProperty;
+function c() {
     for (var t = [], e = 0; e < arguments.length; e++) {
         var n = arguments[e];
         if (n) {
@@ -22,7 +22,7 @@ function h() {
             if ("string" === i || "number" === i) t.push(n);
             else if (Array.isArray(n)) {
                 if (n.length) {
-                    var r = h.apply(null, n);
+                    var r = c.apply(null, n);
                     r && t.push(r);
                 }
             } else if ("object" === i) {
@@ -30,15 +30,15 @@ function h() {
                     t.push(n.toString());
                     continue;
                 }
-                for (var o in n) u.call(n, o) && n[o] && t.push(o);
+                for (var o in n) h.call(n, o) && n[o] && t.push(o);
             }
         }
     }
     return t.join(" ");
 }
-c.exports ? ((h.default = h), (c.exports = h)) : (window.classNames = h);
-let f = c.exports;
-var d = function (t, e, n, i, r, o, a, s) {
+u.exports ? ((c.default = c), (u.exports = c)) : (window.classNames = c);
+let p = u.exports;
+var f = function (t, e, n, i, r, o, a, s) {
     if (!t) {
         var l;
         if (void 0 === e)
@@ -46,18 +46,18 @@ var d = function (t, e, n, i, r, o, a, s) {
                 "Minified exception occurred; use the non-minified dev environment for the full error message and additional helpful warnings.",
             );
         else {
-            var c = [n, i, r, o, a, s],
-                u = 0;
+            var u = [n, i, r, o, a, s],
+                h = 0;
             (l = Error(
                 e.replace(/%s/g, function () {
-                    return c[u++];
+                    return u[h++];
                 }),
             )).name = "Invariant Violation";
         }
         throw ((l.framesToPop = 1), l);
     }
 };
-let p = /^#[0-9a-f]{3,8}$/i,
+let d = /^#[0-9a-f]{3,8}$/i,
     g = /^((?:rgb|hsl)a?)\s*\(([^)]*)\)/i;
 class m {
     constructor(t, e, n, i) {
@@ -72,13 +72,13 @@ class m {
         );
     }
     static parseString(t) {
-        return t.match(g) ? this.parseColorFnString(t) : t.match(p) ? this.parseHexString(t) : void 0;
+        return t.match(g) ? this.parseColorFnString(t) : t.match(d) ? this.parseHexString(t) : void 0;
     }
     static parseRgbString(t) {
         return "transparent" === t ? new m(0, 0, 0, 0) : this.parseColorFnString(t);
     }
     static parseHexString(t) {
-        if (!t.match(p) || [6, 8].includes(t.length)) return;
+        if (!t.match(d) || [6, 8].includes(t.length)) return;
         if ((t = t.replace("#", "")).length < 6) {
             let [e, n, i, r] = t.split("");
             ((t = e + e + n + n + i + i), r && (t += r + r));
@@ -141,22 +141,22 @@ class m {
                 a = n / 255,
                 s = Math.max(r, o, a),
                 l = Math.min(r, o, a),
-                c = s - l,
-                u = (s + l) / 2,
-                h = c > 0 ? c / (1 - Math.abs(2 * u - 1)) : 0;
-            if (0 === c) return { hue: 0, saturation: h, lightness: u, alpha: i };
-            let f = 0;
+                u = s - l,
+                h = (s + l) / 2,
+                c = u > 0 ? u / (1 - Math.abs(2 * h - 1)) : 0;
+            if (0 === u) return { hue: 0, saturation: c, lightness: h, alpha: i };
+            let p = 0;
             switch (s) {
                 case r:
-                    f = ((o - a) / c) % 6;
+                    p = ((o - a) / u) % 6;
                     break;
                 case o:
-                    f = (a - r) / c + 2;
+                    p = (a - r) / u + 2;
                     break;
                 case a:
-                    f = (o - a) / c + 4;
+                    p = (o - a) / u + 4;
             }
-            return { hue: 60 * f, saturation: h, lightness: u, alpha: i };
+            return { hue: 60 * p, saturation: c, lightness: h, alpha: i };
         })({ red: this.red, green: this.green, blue: this.blue, alpha: this.alpha });
     }
     getRelativeLuminance() {
@@ -182,7 +182,7 @@ function v(t, e) {
 function y(t) {
     if (t) return parseInt(t) > 0 ? t : void 0;
 }
-class w {
+class x {
     constructor() {
         (l(this, "targetElement"),
             l(this, "targetAncestry"),
@@ -242,33 +242,33 @@ class w {
     }
     getBorderRadius(t) {
         var e, n, i, r, o, a, s, l;
-        let c = null != (n = y(null == (e = t.styles[0]) ? void 0 : e.borderTopLeftRadius)) ? n : "0",
-            u = null != (r = y(null == (i = t.styles[0]) ? void 0 : i.borderTopRightRadius)) ? r : "0",
-            h = null != (a = y(null == (o = t.styles[0]) ? void 0 : o.borderBottomRightRadius)) ? a : "0",
-            f = null != (l = y(null == (s = t.styles[0]) ? void 0 : s.borderBottomLeftRadius)) ? l : "0";
-        if ("0" !== c || "0" !== u || "0" !== h || "0" !== f) return `${c} ${u} ${h} ${f}`;
+        let u = null != (n = y(null == (e = t.styles[0]) ? void 0 : e.borderTopLeftRadius)) ? n : "0",
+            h = null != (r = y(null == (i = t.styles[0]) ? void 0 : i.borderTopRightRadius)) ? r : "0",
+            c = null != (a = y(null == (o = t.styles[0]) ? void 0 : o.borderBottomRightRadius)) ? a : "0",
+            p = null != (l = y(null == (s = t.styles[0]) ? void 0 : s.borderBottomLeftRadius)) ? l : "0";
+        if ("0" !== u || "0" !== h || "0" !== c || "0" !== p) return `${u} ${h} ${c} ${p}`;
     }
     makePositionFromDOMRect(t) {
         var e, n, i, r;
         if (null == this.container) return {};
         let o = this.container.getBoundingClientRect(),
-            { scrollTop: a, scrollLeft: s, clientTop: l, clientLeft: c } = this.container,
-            u = 0,
+            { scrollTop: a, scrollLeft: s, clientTop: l, clientLeft: u } = this.container,
             h = 0,
-            f = 0,
-            d = 0;
+            c = 0,
+            p = 0,
+            f = 0;
         return (
             "number" == typeof this.offset
-                ? ((u = this.offset), (h = this.offset), (f = this.offset), (d = this.offset))
-                : ((u = null != (e = this.offset.top) ? e : 0),
-                  (h = null != (n = this.offset.right) ? n : 0),
-                  (f = null != (i = this.offset.bottom) ? i : 0),
-                  (d = null != (r = this.offset.left) ? r : 0)),
+                ? ((h = this.offset), (c = this.offset), (p = this.offset), (f = this.offset))
+                : ((h = null != (e = this.offset.top) ? e : 0),
+                  (c = null != (n = this.offset.right) ? n : 0),
+                  (p = null != (i = this.offset.bottom) ? i : 0),
+                  (f = null != (r = this.offset.left) ? r : 0)),
             {
-                top: a + t.top - (o.top + l) + u,
-                width: t.width - (h + d),
-                height: t.height - (f + u),
-                left: s + t.left - (o.left + c) + d,
+                top: a + t.top - (o.top + l) + h,
+                width: t.width - (c + f),
+                height: t.height - (p + h),
+                left: s + t.left - (o.left + u) + f,
             }
         );
     }
@@ -312,10 +312,10 @@ class w {
         return e;
     }
 }
-let x = new w();
-"u" > typeof window && x.setContainer(document.body);
-let b = o.createContext(x);
-var _ = function (t, e, n, i) {
+let b = new x();
+"u" > typeof window && b.setContainer(document.body);
+let _ = o.createContext(b);
+var w = function (t, e, n, i) {
     var r = n ? n.call(i, t, e) : void 0;
     if (void 0 !== r) return !!r;
     if (t === e) return !0;
@@ -324,40 +324,40 @@ var _ = function (t, e, n, i) {
         a = Object.keys(e);
     if (o.length !== a.length) return !1;
     for (var s = Object.prototype.hasOwnProperty.bind(e), l = 0; l < o.length; l++) {
-        var c = o[l];
-        if (!s(c)) return !1;
-        var u = t[c],
-            h = e[c];
-        if (!1 === (r = n ? n.call(i, u, h, c) : void 0) || (void 0 === r && u !== h)) return !1;
+        var u = o[l];
+        if (!s(u)) return !1;
+        var h = t[u],
+            c = e[u];
+        if (!1 === (r = n ? n.call(i, h, c, u) : void 0) || (void 0 === r && h !== c)) return !1;
     }
     return !0;
 };
 let E = !1,
-    T,
-    S = {};
-function A() {
+    S,
+    T = {};
+function C() {
     if (!E) return;
     let t = null == i ? void 0 : i.getStyle();
-    (null == t || _(t, S) ? null != T && cancelAnimationFrame(T) : ((S = t), null == i || i.invalidate()),
-        (T = requestAnimationFrame(A)));
+    (null == t || w(t, T) ? null != S && cancelAnimationFrame(S) : ((T = t), null == i || i.invalidate()),
+        (S = requestAnimationFrame(C)));
 }
-let C = !1,
-    R = {
+let R = !1,
+    A = {
         get ringsEnabled() {
-            return C;
+            return R;
         },
         setRingsEnabled(t) {
-            ((C = t), null == i || i.invalidate());
+            ((R = t), null == i || i.invalidate());
         },
         enableAnimationTracking() {
-            ((E = !0), (T = requestAnimationFrame(A)));
+            ((E = !0), (S = requestAnimationFrame(C)));
         },
         disableAnimationTracking() {
-            ((E = !1), null != T && cancelAnimationFrame(T));
+            ((E = !1), null != S && cancelAnimationFrame(S));
         },
     };
-function P() {
-    let t = o.useContext(b),
+function M() {
+    let t = o.useContext(_),
         [, e] = o.useState({});
     return (
         o.useEffect(
@@ -369,12 +369,12 @@ function P() {
             ),
             [t],
         ),
-        R.ringsEnabled && t.visible
-            ? (0, a.jsx)("div", { className: f("focus-rings-ring", t.className), style: t.getStyle() })
+        A.ringsEnabled && t.visible
+            ? (0, a.jsx)("div", { className: p("focus-rings-ring", t.className), style: t.getStyle() })
             : null
     );
 }
-let k =
+let P =
     "u" > typeof window && (null == (r = window.document) ? void 0 : r.createElement) != null
         ? o.useLayoutEffect
         : o.useEffect;
@@ -382,7 +382,7 @@ n.d(
     e,
     {},
     {
-        oP: R,
+        oP: A,
         vN: function (t) {
             let {
                 within: e = !1,
@@ -392,27 +392,27 @@ n.d(
                 focusTarget: a,
                 ringTarget: s,
                 ringClassName: l,
-                focusClassName: c,
-                focusWithinClassName: u,
-                children: h,
+                focusClassName: u,
+                focusWithinClassName: h,
+                children: c,
             } = t;
             (null != a &&
-                d(
+                f(
                     null != s,
                     "FocusRing was given a focusTarget but the required ringTarget was not provided. A ringTarget is required to avoid ambiguity of where the ring will be applied.",
                 ),
                 null != i &&
-                    d(
+                    f(
                         null != s,
                         "FocusRing was given a controlled focused prop but no ringTarget to apply the ring to. A ringTarget is required since it cannot be inferred through regular focus events.",
                     ));
-            let p = o.useRef(!1),
+            let d = o.useRef(!1),
                 [g, m] = o.useState(!1),
-                v = o.useContext(b),
-                y = o.Children.only(h),
-                { onBlur: w, onFocus: x, ..._ } = y.props,
+                v = o.useContext(_),
+                y = o.Children.only(c),
+                { onBlur: x, onFocus: b, ...w } = y.props,
                 E = o.useMemo(() => ({ className: l, offset: r }), [l, r]);
-            (k(() => {
+            (P(() => {
                 n && v.invalidate();
             }),
                 o.useEffect(() => {
@@ -420,15 +420,15 @@ n.d(
                 }, [n, v]),
                 o.useEffect(
                     () => () => {
-                        p.current && v.hide();
+                        d.current && v.hide();
                     },
                     [v],
                 ),
                 o.useEffect(() => {
                     let t = null == s ? void 0 : s.current;
-                    null == i || null == t || ((p.current = i), i ? v.showElement(t, E) : !1 === i && v.hide());
+                    null == i || null == t || ((d.current = i), i ? v.showElement(t, E) : !1 === i && v.hide());
                 }, [i, E, v, s]),
-                k(() => {
+                P(() => {
                     if (null != i) return;
                     let t = null == a ? void 0 : a.current,
                         n = null == s ? void 0 : s.current;
@@ -443,49 +443,49 @@ n.d(
                     function r(t) {
                         if (null != n) {
                             if (t.currentTarget === t.target) {
-                                ((p.current = !0), v.showElement(n, E));
+                                ((d.current = !0), v.showElement(n, E));
                                 return;
                             }
                             (m(!0), e && v.showElement(n, E));
                         }
                     }
                     function o() {
-                        (v.hide(), (p.current = !1), m(!1));
+                        (v.hide(), (d.current = !1), m(!1));
                     }
                 }, [e, E, i, v, a, s]));
-            let T = o.useCallback(
+            let S = o.useCallback(
                     (t) => {
-                        (v.hide(), (p.current = !1), m(!1), null == w || w(t));
+                        (v.hide(), (d.current = !1), m(!1), null == x || x(t));
                     },
-                    [w, v],
+                    [x, v],
                 ),
-                S = o.useCallback(
+                T = o.useCallback(
                     (t) => {
                         let n = null == s ? void 0 : s.current;
                         (t.currentTarget === t.target
-                            ? ((p.current = !0), v.showElement(null != n ? n : t.currentTarget, E))
+                            ? ((d.current = !0), v.showElement(null != n ? n : t.currentTarget, E))
                             : (m(!0), e && v.showElement(null != n ? n : t.currentTarget, E)),
-                            null == x || x(t));
+                            null == b || b(t));
                     },
-                    [s, e, x, v, E],
+                    [s, e, b, v, E],
                 );
             return n && null == a && null == i
                 ? o.cloneElement(y, {
-                      ..._,
-                      className: f(_.className, p.current ? c : void 0, g ? u : void 0),
-                      onBlur: T,
-                      onFocus: S,
+                      ...w,
+                      className: p(w.className, d.current ? u : void 0, g ? h : void 0),
+                      onBlur: S,
+                      onFocus: T,
                   })
                 : y;
         },
         xp: function (t) {
             let { containerRef: e, children: n, themeOptions: i } = t,
-                r = o.useRef(new w());
+                r = o.useRef(new x());
             return (
                 o.useEffect(() => {
                     (r.current.setContainer(e.current), r.current.setThemeOptions(i));
                 }, [e.current]),
-                (0, a.jsxs)(b.Provider, { value: r.current, children: [n, (0, a.jsx)(P, {})] })
+                (0, a.jsxs)(_.Provider, { value: r.current, children: [n, (0, a.jsx)(M, {})] })
             );
         },
     },

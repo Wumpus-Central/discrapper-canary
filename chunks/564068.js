@@ -16,8 +16,8 @@ var s = n(613412),
     I = n(71393),
     p = n(384684),
     A = n(985242),
-    y = n(652215),
-    x = n(746080),
+    x = n(652215),
+    y = n(746080),
     _ = n(792996),
     j = n(196404);
 n.d(
@@ -75,7 +75,7 @@ n.d(
                             (0, i.jsx)(A.A, {
                                 text: L,
                                 onClick: function () {
-                                    (0, E.pX)(y.BVt.CHANNEL(C, x.VV.ROLE_SUBSCRIPTIONS), { sourceLocationStack: v });
+                                    (0, E.pX)(x.BVt.CHANNEL(C, y.VV.ROLE_SUBSCRIPTIONS), { sourceLocationStack: v });
                                 },
                             }),
                         ],

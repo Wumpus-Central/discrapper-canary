@@ -32,7 +32,7 @@ n.d(
             i.useLayoutEffect(() => {
                 A.current = n;
             }, [n]);
-            let y = i.useCallback((e) => {
+            let x = i.useCallback((e) => {
                     (clearTimeout(h.current.get(e)),
                         h.current.delete(e),
                         g((t) => {
@@ -41,7 +41,7 @@ n.d(
                             return (n.delete(e), n);
                         }));
                 }, []),
-                x = i.useCallback((e, t, n, i) => {
+                y = i.useCallback((e, t, n, i) => {
                     (clearTimeout(h.current.get(e)),
                         g((n) => new Map(n).set(e, t)),
                         h.current.set(
@@ -122,12 +122,12 @@ n.d(
                 }, [a]));
             let N = i.useCallback(
                 (e, t) => {
-                    if ("closing" === f.get(e)) return (E.current.delete(e), x(e, "opening", 320, () => y(e)), !0);
+                    if ("closing" === f.get(e)) return (E.current.delete(e), y(e, "opening", 320, () => x(e)), !0);
                     let i = n.has(e),
                         s = !m && t >= 0;
                     if (i) {
                         let i = new Set(n);
-                        return (i.delete(e), s && (_(t), x(e, "opening", 320, () => y(e))), a(i), !0);
+                        return (i.delete(e), s && (_(t), y(e, "opening", 320, () => x(e))), a(i), !0);
                     }
                     let l = () => {
                         t >= 0 && j(t);
@@ -137,14 +137,14 @@ n.d(
                     return (
                         s
                             ? (E.current.add(e),
-                              x(e, "closing", 120, () => {
-                                  (E.current.delete(e), _(t), l(), y(e));
+                              y(e, "closing", 120, () => {
+                                  (E.current.delete(e), _(t), l(), x(e));
                               }))
                             : l(),
                         !1
                     );
                 },
-                [n, f, m, _, j, x, y, a],
+                [n, f, m, _, j, y, x, a],
             );
             return {
                 toggleSection: N,

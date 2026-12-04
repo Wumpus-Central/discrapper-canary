@@ -126,8 +126,8 @@ var z = n(327479),
     q = n(704277);
 let Z = new I.A("SubscriptionHeader.tsx"),
     Q = { page: W.liQ.USER_SETTINGS, section: W.JJy.SETTINGS_PREMIUM, object: W.ZSU.CARD },
-    $ = [W.Dmq.PAUSED, W.Dmq.PAUSE_PENDING, W.Dmq.BILLING_RETRY];
-function J(e) {
+    J = [W.Dmq.PAUSED, W.Dmq.PAUSE_PENDING, W.Dmq.BILLING_RETRY];
+function $(e) {
     let {
         wordMark: t,
         subscriptionInfo: n,
@@ -225,7 +225,7 @@ function et() {
 }
 function en() {
     let { analyticsLocations: e } = (0, T.Ay)(S.A.ACCOUNT_CREDIT_BANNER);
-    return (0, i.jsx)(J, {
+    return (0, i.jsx)($, {
         wordMark: (0, i.jsx)(et, {}),
         subscriptionInfo: (0, i.jsx)("div", { className: q.MS, children: F.intl.string(F.t.R0GJL2) }),
         buttons: (0, i.jsx)(z.A, {
@@ -345,7 +345,7 @@ function ei(e) {
             }
         },
         resume: async function () {
-            if ((g(null), !$.includes(t.status) || null == t.pauseEndsAt)) {
+            if ((g(null), !J.includes(t.status) || null == t.pauseEndsAt)) {
                 ((0, j.pM)(Error("Invalid subscription to resume"), {
                     extra: { subscriptionId: t.id, status: t.status, pauseEndsAt: t.pauseEndsAt },
                 }),
@@ -446,7 +446,7 @@ let el = function (e) {
         case Y.PremiumTypes.TIER_2:
             el = (0, i.jsx)(C, { className: q.V6, "aria-label": F.intl.string(F.t.lpNrPu) });
     }
-    let es = $.includes(t.status) && !I ? ee : J;
+    let es = J.includes(t.status) && !I ? ee : $;
     return (0, i.jsxs)(E.B, {
         gap: 12,
         children: [

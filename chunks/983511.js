@@ -143,7 +143,7 @@ function w(e) {
             return L.pW.has(t);
         }),
         Q = q || Z ? K.total - Y.total : -Y.total,
-        { interval: $, intervalCount: J } = X,
+        { interval: J, intervalCount: $ } = X,
         ee = M.intl.format(M.t["0W23cu"], { endDate: K.subscriptionPeriodStart });
     return (
         t.isPausedForFractionalPremium &&
@@ -171,7 +171,7 @@ function w(e) {
                                     (0, i.jsx)(b.Xd, { children: M.intl.string(M.t.iqhIp4) }),
                                     (0, i.jsx)(b.oR, {
                                         label: M.intl.format(M.t["Vg+LRr"], { subscriptionCount: 1 }),
-                                        value: (0, D.CE)((0, D.$g)(Q, t.currency), $, J),
+                                        value: (0, D.CE)((0, D.$g)(Q, t.currency), J, $),
                                         className: U.Au,
                                     }),
                                     null != W && W.length > 0

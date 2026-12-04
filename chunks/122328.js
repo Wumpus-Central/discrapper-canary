@@ -12,8 +12,8 @@ var n = s(477900),
     m = s(364840),
     _ = s(462887),
     N = s(97808),
-    A = s(834730),
-    p = s(123292),
+    p = s(834730),
+    A = s(123292),
     T = s(602853),
     I = s(646514),
     S = s(403581),
@@ -25,16 +25,16 @@ var n = s(477900),
     x = s(559201),
     g = s(736653),
     D = s(775602),
-    y = s(793574),
-    j = s(688810),
+    j = s(793574),
+    y = s(688810),
     O = s(822123),
     P = s(770335),
     M = s(682163),
     v = s(931959),
     U = s(148355),
     b = s(527212),
-    B = s(917445),
-    G = s(270574),
+    G = s(917445),
+    B = s(270574),
     w = s(100663),
     V = s(915614),
     F = s(946356),
@@ -114,7 +114,7 @@ let ed = function (e) {
                               (0, n.jsxs)("div", {
                                   className: eu.t2,
                                   children: [
-                                      (0, n.jsx)(A.E, {
+                                      (0, n.jsx)(p.E, {
                                           variant: "body-md/medium",
                                           className: eu.PU,
                                           children: ec.intl.format(ec.t["2gem05"], {
@@ -138,7 +138,7 @@ let ed = function (e) {
                                                           color: "currentColor",
                                                           className: eu.Fl,
                                                       }),
-                                                      (0, n.jsx)(A.E, {
+                                                      (0, n.jsx)(p.E, {
                                                           variant: "body-sm/semibold",
                                                           className: eu.H0,
                                                           children: ec.intl.string(ec.t.zrCzVB),
@@ -164,26 +164,26 @@ var eE = s(683166),
     em = s(652215),
     e_ = s(518144);
 let eN = "/assets/34c8999cfe272b23.svg",
-    eA = "/assets/893dc4a04464a54a.svg",
-    ep = "/assets/b3a9ce9d2cf3ff2f.svg",
+    ep = "/assets/893dc4a04464a54a.svg",
+    eA = "/assets/b3a9ce9d2cf3ff2f.svg",
     eT = $.Ay.getEnableHardwareAcceleration() ? N.Js : N.eu,
     eI = {
         boostItemVisual: "/assets/f30ca678d7e3549e.svg",
         emojiStickersVisual: "/assets/27244382f9e8cc5f.svg",
-        screenShareItemVisual: eA,
+        screenShareItemVisual: ep,
         uploadsMessagesItemVisual: "/assets/b8183e94e7ff0020.svg",
         uploadsMessagesItemVisualV2: "/assets/17f762a38d0747e7.svg",
         PL: eN,
-        TR: ep,
+        TR: eA,
     },
     eS = {
         boostItemVisual: "/assets/b5a84c68f2051c39.svg",
         emojiStickersVisual: "/assets/d403174a2d73fc48.svg",
-        screenShareItemVisual: eA,
+        screenShareItemVisual: ep,
         uploadsMessagesItemVisual: "/assets/351b85bf9e59346f.svg",
         uploadsMessagesItemVisualV2: "/assets/cd3b44e57a5e6597.svg",
         PL: eN,
-        TR: ep,
+        TR: eA,
     };
 function eL() {
     let e = (0, g.Ay)();
@@ -191,15 +191,15 @@ function eL() {
 }
 function eh(e) {
     let { description: t, onLearnMore: s, renderVisual: a } = e,
-        l = r.useContext(ej).isPremiumRebrand;
+        l = r.useContext(ey).isPremiumRebrand;
     return (0, n.jsxs)("div", {
         className: i()(e_.Kw, { [e_.u0]: l }),
         children: [
             (0, n.jsxs)("div", {
                 className: i()(e_.p3, { [e_.u0]: l }),
                 children: [
-                    (0, n.jsx)(A.E, { variant: "body-md/normal", children: t }),
-                    (0, n.jsx)(p.Q, { onClick: s, text: ec.intl.string(ec.t.hvVgAZ) }),
+                    (0, n.jsx)(p.E, { variant: "body-md/normal", children: t }),
+                    (0, n.jsx)(A.Q, { onClick: s, text: ec.intl.string(ec.t.hvVgAZ) }),
                 ],
             }),
             (0, n.jsx)("div", { className: i()(e_.aS, { [e_.u0]: l }), children: a() }),
@@ -247,7 +247,7 @@ function eC(e) {
                           (0, n.jsxs)("div", {
                               className: e_.b$,
                               children: [
-                                  (0, n.jsx)(G.A, { className: e_.Bj, usernameClass: e_.TE, name: s.toString() }),
+                                  (0, n.jsx)(B.A, { className: e_.Bj, usernameClass: e_.TE, name: s.toString() }),
                                   (0, n.jsx)(ef, { className: e_.kC }),
                               ],
                           }),
@@ -265,7 +265,7 @@ function eC(e) {
                           (0, n.jsxs)("div", {
                               className: e_.Un,
                               children: [
-                                  (0, n.jsx)(G.A, { className: e_.Bj, usernameClass: e_.TE, name: s.toString() }),
+                                  (0, n.jsx)(B.A, { className: e_.Bj, usernameClass: e_.TE, name: s.toString() }),
                                   (0, n.jsx)(S.NitroWheelIcon, { size: "md", color: "currentColor", className: e_.kC }),
                               ],
                           }),
@@ -288,7 +288,7 @@ function eR(e) {
     let t,
         { currentUser: s, onClose: r } = e,
         a = (0, J.$F)(),
-        { analyticsLocations: i } = (0, j.Ay)(y.A.PREMIUM_UNCANCEL_MODAL),
+        { analyticsLocations: i } = (0, y.Ay)(j.A.PREMIUM_UNCANCEL_MODAL),
         l = (0, J.Xb)(),
         o = (0, ee.t)(),
         c = a?.id ?? et.Ac.PREMIUM_TENURE_1_MONTH,
@@ -299,14 +299,14 @@ function eR(e) {
         m = (0, er.I)(c).standard,
         _ = ec.intl.string(E),
         N = d === J.Wo.EARNED || d === J.Wo.WITHHELD,
-        A = o?.days ?? 1,
-        p = ec.t.pwkxYF;
+        p = o?.days ?? 1,
+        A = ec.t.pwkxYF;
     if (N) {
         let e = Math.max((0, Q.To)(l), 1);
-        e >= 365 ? ((A = Math.floor(e / 365)), (p = ec.t["/ojPfi"])) : ((A = e), (p = ec.t.IItWYo));
+        e >= 365 ? ((p = Math.floor(e / 365)), (A = ec.t["/ojPfi"])) : ((p = e), (A = ec.t.IItWYo));
     }
     return (0, n.jsx)(eh, {
-        description: ec.intl.format(p, { time: A }),
+        description: ec.intl.format(A, { time: p }),
         onLearnMore: function () {
             (r(),
                 (0, ea.D)({ analyticsLocations: i, displayProfile: null }),
@@ -410,7 +410,7 @@ function eg(e) {
                               (0, n.jsxs)("div", {
                                   className: e_.IA,
                                   children: [
-                                      (0, n.jsx)(A.E, {
+                                      (0, n.jsx)(p.E, {
                                           variant: "body-md/normal",
                                           className: i()(e_.v, e_.e0),
                                           children: l.name,
@@ -422,7 +422,7 @@ function eg(e) {
                                                   color: I.A.unsafe_rawColors.GUILD_BOOSTING_PINK,
                                                   className: e_.jZ,
                                               }),
-                                              (0, n.jsx)(A.E, {
+                                              (0, n.jsx)(p.E, {
                                                   variant: "body-xs/normal",
                                                   className: i()(e_.v, e_.x2),
                                                   children: ec.intl.format(ec.t["Ou/g/P"], { boostCount: o }),
@@ -448,7 +448,7 @@ function eD() {
         renderVisual: () => (0, n.jsx)("img", { className: e_.OP, alt: "", src: e }),
     });
 }
-function ey(e) {
+function ej(e) {
     let { premiumType: t } = e,
         s = eL().uploadsMessagesItemVisual;
     return (0, n.jsx)(eh, {
@@ -460,14 +460,14 @@ function ey(e) {
         renderVisual: () => (0, n.jsx)("img", { className: e_.OP, alt: "", src: s }),
     });
 }
-let ej = r.createContext({ isPremiumRebrand: !1 });
+let ey = r.createContext({ isPremiumRebrand: !1 });
 function eO(e) {
     let { currentUser: t, premiumType: s, onClose: a, isDowngrade: l = !1, isPremiumRebrand: o = !1 } = e,
         c = r.useMemo(() => {
             let e = [];
             switch (s) {
                 case et.PremiumTypes.TIER_0:
-                    e.push((0, n.jsx)(ex, { premiumType: s }), (0, n.jsx)(ey, { premiumType: s }));
+                    e.push((0, n.jsx)(ex, { premiumType: s }), (0, n.jsx)(ej, { premiumType: s }));
                     break;
                 case et.PremiumTypes.TIER_1:
                     l
@@ -480,7 +480,7 @@ function eO(e) {
                               (0, n.jsx)(eC, { currentUser: t, premiumType: s, onClose: a }, "profile-item"),
                               (0, n.jsx)(ex, { premiumType: s }, "emoji-stickers-item"),
                               (0, n.jsx)(eD, {}, "screen-share-item"),
-                              (0, n.jsx)(ey, { premiumType: s }, "uploads-item"),
+                              (0, n.jsx)(ej, { premiumType: s }, "uploads-item"),
                               (0, n.jsx)(eg, { premiumType: s, onClose: a }, "boost-item"),
                           );
                     break;
@@ -497,13 +497,13 @@ function eO(e) {
                               (0, n.jsx)(ex, { premiumType: s }, "emoji-stickers-item"),
                               (0, n.jsx)(eg, { premiumType: s, onClose: a }, "boost-item"),
                               (0, n.jsx)(eD, {}, "screen-share-item"),
-                              (0, n.jsx)(ey, { premiumType: s }, "uploads-item"),
+                              (0, n.jsx)(ej, { premiumType: s }, "uploads-item"),
                           );
             }
             return e;
         }, [s, t, a, l]),
         u = r.useMemo(() => ({ isPremiumRebrand: o }), [o]);
-    return (0, n.jsx)(ej.Provider, {
+    return (0, n.jsx)(ey.Provider, {
         value: u,
         children: (0, n.jsx)("div", {
             className: i()(e_.xP, { [e_.u0]: o, [e_.mK]: o && c.length <= 2 }),
@@ -522,7 +522,7 @@ let eP = function (e) {
             onContinue: u,
             analyticsLocations: _,
             isLoading: N = !1,
-            churnUserDiscountOffer: p = null,
+            churnUserDiscountOffer: A = null,
             isDowngrade: T = !1,
             subtitleIcon: I,
             subtitleClassName: S,
@@ -532,16 +532,16 @@ let eP = function (e) {
             return (o()(null != e, "ProfileItem: currentUser cannot be undefined"), e);
         });
     r.useEffect(() => {
-        (0, B.A)(L.id, L.getAvatarURL(null, 80));
+        (0, G.A)(L.id, L.getAvatarURL(null, 80));
     }, [L]);
-    let h = null != p && !N;
+    let h = null != A && !N;
     return (r.useEffect(() => {
         h &&
             X.default.track(em.HAw.CANCELLATION_FLOW_DISCOUNT_OFFER_PROMPT_VIEWED, {
                 location_stack: _,
-                discount_id: p?.discountId,
+                discount_id: A?.discountId,
             });
-    }, [h, _, p]),
+    }, [h, _, A]),
     N)
         ? (0, n.jsxs)(n.Fragment, {
               children: [
@@ -569,14 +569,14 @@ let eP = function (e) {
                               }),
                               (0, n.jsxs)("div", {
                                   className: S,
-                                  children: [I, (0, n.jsx)(A.E, { variant: "body-md/normal", children: a })],
+                                  children: [I, (0, n.jsx)(p.E, { variant: "body-md/normal", children: a })],
                               }),
                               (0, n.jsx)(eO, { currentUser: L, premiumType: t, onClose: l, isDowngrade: T }),
                           ],
                       }),
                   }),
                   !h && (0, n.jsx)(m.j, { children: i }),
-                  h && (0, n.jsx)(ed, { churnUserDiscountOffer: p, onDiscountClaim: c, onContinue: u }),
+                  h && (0, n.jsx)(ed, { churnUserDiscountOffer: A, onDiscountClaim: c, onContinue: u }),
               ],
           });
 };

@@ -1,18 +1,18 @@
-var t = r(855986),
-    s = r(498642);
-r(424994);
-var a = r(652215);
-r.d(
-    u,
+var i = n(855986),
+    r = n(498642);
+n(424994);
+var l = n(652215);
+n.d(
+    e,
     {},
     {
-        T: function (e) {
-            return (0, t.bG)([s.A], () => {
-                if (null == e) return;
-                let u = s.A.getMemberCount(e.id),
-                    r = e.features.has(a.GuildFeatures.ACTIVITY_FEED_ENABLED_BY_USER),
-                    t = e.features.has(a.GuildFeatures.ACTIVITY_FEED_DISABLED_BY_USER);
-                return r || t ? r : null != u && u < 1e4;
+        T: function (t) {
+            return (0, i.bG)([r.A], () => {
+                if (null == t) return;
+                let e = r.A.getMemberCount(t.id),
+                    n = t.features.has(l.GuildFeatures.ACTIVITY_FEED_ENABLED_BY_USER),
+                    i = t.features.has(l.GuildFeatures.ACTIVITY_FEED_DISABLED_BY_USER);
+                return n || i ? n : null != e && e < 1e4;
             });
         },
     },

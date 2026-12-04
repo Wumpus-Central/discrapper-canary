@@ -15,8 +15,8 @@ var l = n(477900),
     g = n(47167),
     x = n(442247),
     S = n(454908),
-    y = n(545868),
-    E = n(376943),
+    E = n(545868),
+    y = n(376943),
     C = n(465365),
     A = n(78390),
     I = n(678473),
@@ -32,8 +32,8 @@ n(209932);
 var O = n(342296),
     w = n(734057),
     P = n(317525),
-    M = n(994500),
-    L = n(351906),
+    L = n(994500),
+    M = n(351906),
     D = n(287809),
     U = n(147036),
     V = n(562153),
@@ -81,7 +81,7 @@ function Q(e) {
 function $(e) {
     let { id: t, guildId: n, channelId: r } = e,
         s = (0, o.bG)([D.default], () => D.default.getUser(t)),
-        a = (0, o.bG)([L.A], () => L.A.hidePersonalInformation),
+        a = (0, o.bG)([M.A], () => M.A.hidePersonalInformation),
         d = i.useRef(null),
         h = (0, j.A)({ channelId: r, userId: t }),
         m = V.Ay.useName(n, r, s),
@@ -149,7 +149,7 @@ function Z(e) {
         : (0, l.jsx)(h.Y, {
               targetElementRef: m,
               preload: async () => {
-                  await (0, y.a)(n, t);
+                  await (0, E.a)(n, t);
               },
               renderPopout: (e) => (0, l.jsx)(_.Y, { guildId: n, channelId: r, roleId: t, popoutProps: e }),
               position: "top",
@@ -164,8 +164,8 @@ function X(e) {
         s = "text",
         a = !0;
     return (null != n &&
-        ((r = (0, E.nc)(n) ? (0, g.m1)(n, D.default, M.A) : G.intl.string(G.t["/YzI63"])),
-        (s = (0, E.nc)(n) ? ((0, U.QG)(n) ?? "text") : "locked"),
+        ((r = (0, y.nc)(n) ? (0, g.m1)(n, D.default, L.A) : G.intl.string(G.t["/YzI63"])),
+        (s = (0, y.nc)(n) ? ((0, U.QG)(n) ?? "text") : "locked"),
         (a = (0, C.Y)(n.type))),
     a)
         ? (0, l.jsx)(N.A, { iconType: s, onContextMenu: null == n ? void 0 : i, children: r })

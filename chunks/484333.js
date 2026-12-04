@@ -16,8 +16,8 @@ var i,
     I = n(808728),
     p = n(71393),
     A = n(711014),
-    y = n(287809),
-    x = n(690521),
+    x = n(287809),
+    y = n(690521),
     _ = n(474090),
     j = n(822123),
     N = n(818645),
@@ -49,7 +49,7 @@ n.d(
                     if (0 === e.type) {
                         let { emoji: l } = e;
                         if (null == l) return;
-                        let c = x.Ay.getEmojiUnavailableReason({ emoji: l, channel: n, intention: t });
+                        let c = y.Ay.getEmojiUnavailableReason({ emoji: l, channel: n, intention: t });
                         if (i.toggleFavorite)
                             return void (f.isFavoriteEmojiWithoutFetchingLatest(l) || null != c
                                 ? (0, u.Sw)(l)
@@ -109,7 +109,7 @@ n.d(
                 { topEmojis: K, newlyAddedEmojis: J } = (0, C.A)(w, s),
                 V = (0, c.yK)([A.Ay], () => A.Ay.getFlattenedGuildIds(), []),
                 H = (0, c.bG)([d.Ay], () => d.Ay.expandedSectionsByGuildIds),
-                B = (0, c.bG)([y.default], () => y.default.getCurrentUser()),
+                B = (0, c.bG)([x.default], () => x.default.getCurrentUser()),
                 z = (0, _.ki)(B),
                 W = (0, _.ki)(B, v.PremiumTypes.TIER_2),
                 $ = (0, E.k0)(),
@@ -129,15 +129,15 @@ n.d(
                             m = new Map(),
                             f = i.has(o.sectionId),
                             [h, I] = a().partition(u, (e) => {
-                                let n = x.Ay.isEmojiDisabled({ emoji: e, channel: t, intention: s });
+                                let n = y.Ay.isEmojiDisabled({ emoji: e, channel: t, intention: s });
                                 return (m.set(e, n), !n);
                             }),
                             p = h.concat(I),
                             A = o.guild,
-                            y = p.length > C && null != A && o.isNitroLocked,
-                            N = y && !H.has(A.id);
+                            x = p.length > C && null != A && o.isNitroLocked,
+                            N = x && !H.has(A.id);
                         N && p.splice(C - 1);
-                        let b = Math.ceil((y ? p.length + 1 : p.length) / _),
+                        let b = Math.ceil((x ? p.length + 1 : p.length) / _),
                             v = [];
                         for (let e = 0; e < b; e++) {
                             let t = e * _,
@@ -159,7 +159,7 @@ n.d(
                                                 : S.tm.NONE,
                                     }));
                             if ((v.push(i), !f)) {
-                                if (y && e === b - 1) {
+                                if (x && e === b - 1) {
                                     let t = v[e];
                                     t.push({
                                         type: 1,
@@ -215,13 +215,13 @@ n.d(
                                     });
                                 }
                             if (n === S.R2.CUSTOM) {
-                                function y(e) {
+                                function x(e) {
                                     let i = Z.get(e);
                                     if (null == i) return;
                                     let l = i.filter(
                                         (n) =>
                                             !R.includes(
-                                                x.Ay.getEmojiUnavailableReason({
+                                                y.Ay.getEmojiUnavailableReason({
                                                     emoji: n,
                                                     channel: t ?? I.A.getDefaultChannel(e),
                                                     intention: s,
@@ -233,7 +233,7 @@ n.d(
                                         a =
                                             $ ||
                                             (!z &&
-                                                x.Ay.isEmojiCategoryNitroLocked({
+                                                y.Ay.isEmojiCategoryNitroLocked({
                                                     categoryEmojis: l,
                                                     channel: t,
                                                     intention: s,
@@ -247,8 +247,8 @@ n.d(
                                         isNitroLocked: a,
                                     });
                                 }
-                                if ((null != M && y(M.id), (0, b.Re)(s)))
-                                    for (let e of V) (null == M || M.id !== e) && y(e);
+                                if ((null != M && x(M.id), (0, b.Re)(s)))
+                                    for (let e of V) (null == M || M.id !== e) && x(e);
                             } else if (n === S.R2.TOP_GUILD_EMOJI) {
                                 if (null != M) {
                                     let { allEmojis: e } = (0, N.W)({ topEmojis: K, newlyAddedEmojis: J });
@@ -264,7 +264,7 @@ n.d(
                                 }
                             } else if (n === S.R2.RECENT) {
                                 let e = (s === b.EmojiIntention.REACTION ? F : G).filter(
-                                    (e) => !x.Ay.isEmojiFiltered({ emoji: e, channel: t, intention: s }),
+                                    (e) => !y.Ay.isEmojiFiltered({ emoji: e, channel: t, intention: s }),
                                 );
                                 A(e, {
                                     categoryId: n,
@@ -274,7 +274,7 @@ n.d(
                                     isNitroLocked: !1,
                                 });
                             } else if (n === S.R2.FAVORITES) {
-                                let e = U.filter((e) => !x.Ay.isEmojiFiltered({ emoji: e, channel: t, intention: s }));
+                                let e = U.filter((e) => !y.Ay.isEmojiFiltered({ emoji: e, channel: t, intention: s }));
                                 0 !== e.length &&
                                     A(e, {
                                         categoryId: n,

@@ -16,8 +16,8 @@ var i = n(477900),
     I = n(477782),
     p = n(554375),
     A = n(817281),
-    y = n(4703),
-    x = n(121681),
+    x = n(4703),
+    y = n(121681),
     _ = n(7584),
     j = n(964404),
     N = n(690521),
@@ -44,7 +44,7 @@ function P(e) {
     let { onClose: t, options: n } = e,
         s = "sticker" === n.type || n.showSortOptions,
         l = "emoji" === n.type,
-        r = (0, c.bG)([x.Ay], () => x.Ay.diversitySurrogate),
+        r = (0, c.bG)([y.Ay], () => y.Ay.diversitySurrogate),
         a = (0, c.bG)([j.Ay], () => j.Ay.emojiPickerSortOrder);
     return (0, i.jsx)(E.W, {
         navId: "expression-picker-options",
@@ -89,7 +89,7 @@ function P(e) {
                                   {
                                       id: `skin-tone-${"" === e ? "default" : e}`,
                                       group: "emoji-skin-tone",
-                                      label: (0, y.r)(e),
+                                      label: (0, x.r)(e),
                                       leftIcon: (0, i.jsx)(L, { surrogate: e }),
                                       leadingAccessory: { type: "emoji", src: R(e) },
                                       checked: r === e,

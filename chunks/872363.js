@@ -1,178 +1,178 @@
-var s = a(477900),
-    l = a(582128),
-    i = a(503698),
-    r = a.n(i),
-    n = a(156150),
-    c = a(23339),
-    o = a(855986),
-    _ = a(646514),
-    d = a(319060),
-    u = a(192308),
-    p = a(403581),
-    m = a(866665),
-    A = a(939249),
-    E = a(844222),
-    y = a(866323),
-    I = a(717421),
-    R = a(212245),
-    x = a(688810),
-    T = a(402216),
-    L = a(694080),
-    S = a(82498),
-    h = a(287809),
-    O = a(129230),
-    U = a(463057),
-    N = a(650338),
-    f = a(821715),
-    D = a(286134),
-    C = a(652215),
-    M = a(682901),
-    P = a(792996),
-    b = a(288507);
-let j = (0, c.xI)(d.A.LIVE_INDICATOR_BORDER_RADIUS),
-    k = { opacity: 0, transform: "translate3d(100%, 0, 0)" },
+var i = l(477900),
+    s = l(582128),
+    a = l(503698),
+    n = l.n(a),
+    r = l(156150),
+    c = l(23339),
+    u = l(855986),
+    d = l(646514),
+    o = l(319060),
+    A = l(192308),
+    _ = l(403581),
+    m = l(866665),
+    p = l(939249),
+    E = l(844222),
+    y = l(866323),
+    I = l(717421),
+    R = l(212245),
+    f = l(688810),
+    h = l(402216),
+    x = l(694080),
+    S = l(82498),
+    T = l(287809),
+    U = l(129230),
+    b = l(463057),
+    L = l(650338),
+    O = l(821715),
+    g = l(286134),
+    N = l(652215),
+    D = l(682901),
+    C = l(792996),
+    k = l(288507);
+let M = (0, c.xI)(o.A.LIVE_INDICATOR_BORDER_RADIUS),
+    P = { opacity: 0, transform: "translate3d(100%, 0, 0)" },
     v = { opacity: 1, transform: "translate3d(0%, 0, 0)" },
-    V = { opacity: 0 },
-    g = { opacity: 1 },
-    w = { borderRadius: `${j}px ${j}px ${j}px ${j}px` },
-    H = { borderRadius: `0px ${j}px ${j}px 0px` },
-    W = { mass: 1, tension: 500, friction: 18, clamp: !0 };
-function Y(e) {
+    j = { opacity: 0 },
+    V = { opacity: 1 },
+    G = { borderRadius: `${M}px ${M}px ${M}px ${M}px` },
+    w = { borderRadius: `0px ${M}px ${M}px 0px` },
+    F = { mass: 1, tension: 500, friction: 18, clamp: !0 };
+function H(e) {
     let t,
-        i,
+        a,
         {
-            participant: n,
+            participant: r,
             isUpsellEnabled: c,
-            shape: d,
+            shape: o,
             size: E,
             didTrackUpsellViewed: y,
             setDidTrackUpsellViewed: I,
-            className: T,
-            premiumIndicator: j,
-            quality: k,
+            className: h,
+            premiumIndicator: M,
+            quality: P,
         } = e,
-        { analyticsLocations: v } = (0, x.Ay)(),
-        V = null != (0, f.A)(n);
+        { analyticsLocations: v } = (0, f.Ay)(),
+        j = null != (0, O.A)(r);
     try {
-        t = (0, N.HB)(k);
+        t = (0, L.HB)(P);
     } catch (e) {
         t = !1;
     }
     try {
-        i = (0, N.OI)(k);
+        a = (0, L.OI)(P);
     } catch (e) {
-        i = !1;
+        a = !1;
     }
-    let g = t || i,
-        { location: w } = (0, R.p)(),
-        H = (0, o.bG)([h.default], () => h.default.getCurrentUser()),
-        W = c && !U.Ay.isPremium(H, M.PremiumTypes.TIER_1) && !U.Ay.canStreamQuality(U.Ay.StreamQuality.MID, H),
-        Y = l.useCallback(() => {
-            W &&
-                g &&
-                (0, u.mM)(async () => {
-                    let { default: e } = await Promise.all([a.e(668867), a.e(18630)]).then(a.bind(a, 826789));
-                    return (t) => (0, s.jsx)(e, { ...t, analyticsSource: w });
+    let V = t || a,
+        { location: G } = (0, R.p)(),
+        w = (0, u.bG)([T.default], () => T.default.getCurrentUser()),
+        F = c && !b.Ay.isPremium(w, D.PremiumTypes.TIER_1) && !b.Ay.canStreamQuality(b.Ay.StreamQuality.MID, w),
+        H = s.useCallback(() => {
+            F &&
+                V &&
+                (0, A.mM)(async () => {
+                    let { default: e } = await Promise.all([l.e(668867), l.e(18630)]).then(l.bind(l, 826789));
+                    return (t) => (0, i.jsx)(e, { ...t, analyticsSource: G });
                 });
-        }, [W, g, w]);
+        }, [F, V, G]);
     if (
-        (l.useEffect(() => {
+        (s.useEffect(() => {
             !y &&
-                g &&
-                (O.default.track(C.HAw.PREMIUM_UPSELL_VIEWED, {
-                    type: M.e.STREAM_QUALITY_INDICATOR,
+                V &&
+                (U.default.track(N.HAw.PREMIUM_UPSELL_VIEWED, {
+                    type: D.e.STREAM_QUALITY_INDICATOR,
                     has_premium_stream_fps: t,
-                    has_premium_stream_resolution: i,
+                    has_premium_stream_resolution: a,
                     location_stack: v,
                 }),
-                (0, L.sq)(C.U7l.PREMIUM_UPSELL_VIEWED, v, () => (0, S.uq)(M.e.STREAM_QUALITY_INDICATOR, t, i)),
+                (0, x.sq)(N.U7l.PREMIUM_UPSELL_VIEWED, v, () => (0, S.uq)(D.e.STREAM_QUALITY_INDICATOR, t, a)),
                 I(!0));
-        }, [t, i, g, y, I, v]),
-        null == k)
+        }, [t, a, V, y, I, v]),
+        null == P)
     )
         return null;
-    let Q = W && g,
-        F = r()(b.t5, d, V ? b.Y5 : b.Lc, { [b.vk]: Q, [b.CF]: E === D.oY.SMALL }),
-        $ = (0, s.jsxs)(s.Fragment, {
+    let W = F && V,
+        Y = n()(k.t5, o, j ? k.Y5 : k.Lc, { [k.vk]: W, [k.CF]: E === g.oY.SMALL }),
+        Q = (0, i.jsxs)(i.Fragment, {
             children: [
-                g ? (0, s.jsx)(p.NitroWheelIcon, { size: "md", color: "currentColor", className: b.fY }) : null,
-                (0, s.jsx)("span", { className: b.UD, children: (0, N.ME)(k.maxResolution) }),
-                (0, s.jsx)("span", { children: (0, N.Bs)(k.maxFrameRate) }),
+                V ? (0, i.jsx)(_.NitroWheelIcon, { size: "md", color: "currentColor", className: k.fY }) : null,
+                (0, i.jsx)("span", { className: k.UD, children: (0, L.ME)(P.maxResolution) }),
+                (0, i.jsx)("span", { children: (0, L.Bs)(P.maxFrameRate) }),
             ],
         }),
-        z = (0, s.jsx)(m.m, {
-            text: V ? P.intl.string(P.t.q8TiVt) : g ? P.intl.string(P.t.IHgpEn) : P.intl.string(P.t.vLb0VW),
+        $ = (0, i.jsx)(m.m, {
+            text: j ? C.intl.string(C.t.q8TiVt) : V ? C.intl.string(C.t.IHgpEn) : C.intl.string(C.t.vLb0VW),
             position: "bottom",
-            children: Q
-                ? (0, s.jsx)(A.D, { onClick: Y, className: F, children: $ })
-                : (0, s.jsx)("span", { className: F, children: $ }),
+            children: W
+                ? (0, i.jsx)(p.D, { onClick: H, className: Y, children: Q })
+                : (0, i.jsx)("span", { className: Y, children: Q }),
         });
-    return (0, s.jsx)(D.Ay, {
-        text: z,
-        className: r()(T, { [b.Dc]: g && j }),
-        color: _.A.unsafe_rawColors.PRIMARY_500.css,
-        shape: d,
+    return (0, i.jsx)(g.Ay, {
+        text: $,
+        className: n()(h, { [k.Dc]: V && M }),
+        color: d.A.unsafe_rawColors.PRIMARY_500.css,
+        shape: o,
         size: E,
     });
 }
-a.d(
+l.d(
     t,
     {},
     {
         A: (e) => {
             let {
                     participant: t,
-                    showQuality: a,
-                    isUpsellEnabled: i = !0,
+                    showQuality: l,
+                    isUpsellEnabled: a = !0,
                     size: c,
-                    className: o,
-                    premiumIndicator: _,
+                    className: u,
+                    premiumIndicator: d,
                 } = e,
-                [d, u] = l.useState(!1),
-                p = (0, N.N5)(t),
-                { reducedMotion: m } = l.useContext(E.C),
-                A = a && null != p,
+                [o, A] = s.useState(!1),
+                _ = (0, L.N5)(t),
+                { reducedMotion: m } = s.useContext(E.C),
+                p = l && null != _,
                 R = (0, y.p)(
-                    A,
-                    { enter: { from: m.enabled ? V : k, to: m.enabled ? g : v }, leave: m.enabled ? V : k, config: W },
+                    p,
+                    { enter: { from: m.enabled ? j : P, to: m.enabled ? V : v }, leave: m.enabled ? j : P, config: F },
                     "animate-always",
                 ),
-                x = (0, I.z)({ to: A ? H : w, config: W }, "animate-always");
+                f = (0, I.z)({ to: p ? w : G, config: F }, "animate-always");
             return ((e) => {
-                let { className: a, popoutProps: l } = e;
-                return (0, s.jsxs)("div", {
-                    className: r()(b.dr, a),
-                    ...l,
+                let { className: l, popoutProps: s } = e;
+                return (0, i.jsxs)("div", {
+                    className: n()(k.dr, l),
+                    ...s,
                     children: [
-                        R((e, a) =>
-                            a
-                                ? (0, s.jsx)(n.animated.div, {
+                        R((e, l) =>
+                            l
+                                ? (0, i.jsx)(r.animated.div, {
                                       style: e,
-                                      children: (0, s.jsx)(Y, {
+                                      children: (0, i.jsx)(H, {
                                           participant: t,
                                           size: c,
-                                          shape: D.Qo.ROUND_LEFT,
-                                          isUpsellEnabled: i,
-                                          didTrackUpsellViewed: d,
-                                          setDidTrackUpsellViewed: u,
-                                          premiumIndicator: _,
-                                          quality: p,
+                                          shape: g.Qo.ROUND_LEFT,
+                                          isUpsellEnabled: a,
+                                          didTrackUpsellViewed: o,
+                                          setDidTrackUpsellViewed: A,
+                                          premiumIndicator: d,
+                                          quality: _,
                                       }),
                                   })
                                 : null,
                         ),
-                        (0, s.jsx)(n.animated.div, {
-                            style: x,
-                            className: b.Ok,
-                            children: (0, s.jsx)(T.Ay, {
-                                look: T.gv.RED,
+                        (0, i.jsx)(r.animated.div, {
+                            style: f,
+                            className: k.Ok,
+                            children: (0, i.jsx)(h.Ay, {
+                                look: h.gv.RED,
                                 size: c,
-                                shape: A ? D.Qo.ROUND_RIGHT : void 0,
+                                shape: p ? g.Qo.ROUND_RIGHT : void 0,
                             }),
                         }),
                     ],
                 });
-            })({ className: o });
+            })({ className: u });
         },
     },
 );

@@ -16,8 +16,8 @@ var i = n(477900),
     I = n(465794),
     p = n(683973),
     A = n(287809),
-    y = n(474090),
-    x = n(186280),
+    x = n(474090),
+    y = n(186280),
     _ = n(156880),
     j = n(956396),
     N = n(503698),
@@ -50,9 +50,9 @@ let F = s.memo(function (e) {
         E = s.useId(),
         [I, p] = s.useState(l),
         A = U.intl.string(I ? U.t.iTcuma : U.t.dcl9MQ),
-        y = U.intl.string(u ? D.default["2zxYCx"] : D.default.Tvdb5N),
-        x = s.useMemo(() => t.emojis.filter((e) => e.available), [t.emojis]),
-        _ = s.useMemo(() => [x.length], [x.length]),
+        x = U.intl.string(u ? D.default["2zxYCx"] : D.default.Tvdb5N),
+        y = s.useMemo(() => t.emojis.filter((e) => e.available), [t.emojis]),
+        _ = s.useMemo(() => [y.length], [y.length]),
         j = (0, M.GV)(),
         {
             getContainerProps: N,
@@ -62,7 +62,7 @@ let F = s.memo(function (e) {
             navId: j,
             columnCounts: _,
             onSelect: (e, n, i) => {
-                let s = x[e];
+                let s = y[e];
                 null != s && t.available && g(s, e, { isFinalSelection: !i.shiftKey, toggleFavorite: i.altKey });
             },
         }),
@@ -88,7 +88,7 @@ let F = s.memo(function (e) {
                             (0, i.jsx)(b.E, {
                                 color: "text-subtle",
                                 variant: "body-sm/medium",
-                                children: U.intl.format(D.default.UA8cNe, { count: x.length }),
+                                children: U.intl.format(D.default.UA8cNe, { count: y.length }),
                             }),
                             (0, i.jsx)(a.m, {
                                 text: A,
@@ -107,9 +107,9 @@ let F = s.memo(function (e) {
                         ],
                     }),
                     (0, i.jsx)(a.m, {
-                        text: y,
+                        text: x,
                         children: (0, i.jsx)(o.K, {
-                            "aria-label": y,
+                            "aria-label": x,
                             icon: u ? T.MinusIcon : R.PlusMediumIcon,
                             onClick: () => (u ? f(t) : d(t)),
                             size: "sm",
@@ -123,11 +123,11 @@ let F = s.memo(function (e) {
                 ...J,
                 "aria-label": t.name,
                 className: C()(G.gm, { [G.jE]: I }),
-                tabIndex: t.available && x.length > 0 ? J.tabIndex : -1,
+                tabIndex: t.available && y.length > 0 ? J.tabIndex : -1,
                 children: (0, i.jsx)("div", {
                     className: G.nI,
                     ...K(0),
-                    children: x.map((e, s) => {
+                    children: y.map((e, s) => {
                         let { ref: l, ...r } = F(s, 0);
                         return (0, i.jsx)(
                             a.m,
@@ -188,14 +188,14 @@ function V(e) {
         b = (0, l.bG)([j.A], () => j.A.getPacks()),
         v = null != S && b.some((e) => e.id === S),
         O = (0, l.bG)([A.default], () => A.default.getCurrentUser()),
-        T = (0, y.ki)(O, K.PremiumTypes.TIER_2);
+        T = (0, x.ki)(O, K.PremiumTypes.TIER_2);
     (s.useLayoutEffect(() => {
         v &&
             (C.current?.scrollIntoView({ block: "start" }),
             C.current?.querySelector("button[aria-expanded]")?.focus({ preventScroll: !0 }));
     }, [v, S]),
-        (0, x.i3)(T),
-        (0, x.$W)("emoji_picker", T));
+        (0, y.i3)(T),
+        (0, y.$W)("emoji_picker", T));
     let R = (0, p.k)().pinnedEmojiPacks?.packIds,
         L = s.useCallback((e) => {
             (0, _.Ls)(e.id);
@@ -261,7 +261,7 @@ function V(e) {
                         T
                             ? null
                             : (0, i.jsx)(h.Y, {
-                                  newLocations: [x.Vg.emoji_picker.location],
+                                  newLocations: [y.Vg.emoji_picker.location],
                                   children: (0, i.jsx)(I.A, {
                                       buttonTextOverride: U.intl.string(U.t.hIVbiP),
                                       size: "sm",

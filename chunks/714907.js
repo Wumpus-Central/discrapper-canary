@@ -151,8 +151,8 @@ var B = n(873298),
     q = n(145359),
     Z = n(967535),
     Q = n(506988),
-    $ = n(287809),
-    J = n(973654),
+    J = n(287809),
+    $ = n(973654),
     ee = n(185928),
     et = n(652215),
     en = n(211824),
@@ -170,7 +170,7 @@ let el = (0, i.E2)(l.X.APPEARANCE_DUAL_THEME_SELECTOR, {
                 r.A.isPreview,
             ]),
             c = (0, q.Lz)(en.vB.CLIENT_THEME, "DualThemeSelector"),
-            g = (0, s.bG)([$.default], () => $.default.getCurrentUser()?.premiumType),
+            g = (0, s.bG)([J.default], () => J.default.getCurrentUser()?.premiumType),
             A = (0, Z.YY)(en.vB.CLIENT_THEME, g),
             E = (0, Z.oB)(a),
             h = c === en.S9.SELECTABLE || (c === en.S9.HIDDEN && E && !A),
@@ -179,7 +179,7 @@ let el = (0, i.E2)(l.X.APPEARANCE_DUAL_THEME_SELECTOR, {
             I = m.useRef(!1);
         function _(e, n, i) {
             if (e === ee.Fc.DARK && I.current) return;
-            ((0, J.NA)({ [e]: n }), (0, J.qX)(e, null != i ? { backgroundGradientPresetId: i } : { theme: n }));
+            ((0, $.NA)({ [e]: n }), (0, $.qX)(e, null != i ? { backgroundGradientPresetId: i } : { theme: n }));
             let l = null != i ? `${e}-mode-${B.ju[i]}` : `${e}-mode-${n}`;
             ((0, w.X8)({ isPersisted: !0, analyticsLocations: t, themeName: l }), (0, H.cO)(), (0, H.by)());
         }

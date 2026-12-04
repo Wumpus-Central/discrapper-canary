@@ -82,20 +82,20 @@ function k(e) {
         } = (0, D.A)(t, R),
         { analyticsLocations: K } = (0, _.Ay)(),
         [q, Z] = l.useState(!1),
-        [Q, $] = l.useState(null),
-        [J, ee] = l.useState(t.currency);
+        [Q, J] = l.useState(null),
+        [$, ee] = l.useState(t.currency);
     async function et(e, n, i) {
-        (Z(!0), $(null));
+        (Z(!0), J(null));
         try {
             (null == e ? await p.r6(t, n, i, K, P) : await p.uK(t, e, i, K, P), ee(n));
         } catch (e) {
-            $(e instanceof I.Ay ? e : new I.Ay(e));
+            J(e instanceof I.Ay ? e : new I.Ay(e));
         } finally {
             Z(!1);
         }
     }
     async function en(e, l, s) {
-        (Z(!0), $(null));
+        (Z(!0), J(null));
         try {
             var r, a;
             let o = await (0, O.OQ)({
@@ -144,19 +144,19 @@ function k(e) {
                   }))
                 : await s(e, o.currency, u);
         } catch (e) {
-            $(e instanceof I.Ay ? e : new I.Ay(e));
+            J(e instanceof I.Ay ? e : new I.Ay(e));
         } finally {
             Z(!1);
         }
     }
     async function ei(e) {
-        (Z(!0), $(null));
+        (Z(!0), J(null));
         let n = (0, v.c_)(e.id, (0, j.MP)(t));
         s?.(e.id);
         try {
             (await n, await en(e, void 0, et));
         } catch (e) {
-            ($(e instanceof I.Ay ? e : new I.Ay(e)), Z(!1));
+            (J(e instanceof I.Ay ? e : new I.Ay(e)), Z(!1));
         }
     }
     let el = () => {
@@ -209,7 +209,7 @@ function k(e) {
             c = u?.type === M.hes.TDS_WALLET,
             d = (0, i.jsx)(T.A, {
                 label: U.intl.string(U.t["0YjaXf"]),
-                selectedCurrency: J,
+                selectedCurrency: $,
                 currencies: a,
                 onChange: (e) => {
                     en(void 0, e, et);

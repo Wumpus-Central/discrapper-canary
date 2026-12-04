@@ -51,8 +51,8 @@ n.d(
                 titlePrimary: u,
                 titleSecondary: d,
                 isFavorite: I = !1,
-                isLocked: y = !1,
-                glowColors: x,
+                isLocked: x = !1,
+                glowColors: y,
                 emojiSubCategory: _ = m.tm.NONE,
             } = e;
             return (
@@ -60,18 +60,18 @@ n.d(
                 (0, i.jsxs)("div", {
                     className: r()(h.qV, t),
                     children: [
-                        null != x
+                        null != y
                             ? (0, i.jsx)("div", {
                                   className: h.ys,
                                   "aria-hidden": !0,
                                   children: (0, i.jsx)("div", {
                                       className: h.Js,
                                       style:
-                                          x.length > 0
+                                          y.length > 0
                                               ? (function (e) {
                                                     let [t, n = t, i = n] = e;
                                                     return { [E[0]]: t, [E[1]]: n, [E[2]]: i };
-                                                })(x)
+                                                })(y)
                                               : void 0,
                                   }),
                               })
@@ -95,7 +95,7 @@ n.d(
                                     }),
                             ],
                         }),
-                        y
+                        x
                             ? (0, i.jsx)("div", {
                                   className: h.Gy,
                                   children: (0, i.jsx)(o.LockIcon, {

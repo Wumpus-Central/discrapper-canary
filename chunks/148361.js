@@ -25,8 +25,8 @@ n.d(
                     pickerIntention: p,
                     analyticsLocation: A,
                 } = e,
-                y = (0, r.RQ)((e) => e.searchQuery),
-                { analyticsLocations: x } = (0, l.Ay)(s.A.EMOJI_PICKER);
+                x = (0, r.RQ)((e) => e.searchQuery),
+                { analyticsLocations: y } = (0, l.Ay)(s.A.EMOJI_PICKER);
             t =
                 p === m.EmojiIntention.REACTION
                     ? f.e.EMOJI_PICKER_REACTION_EMOJI_CLICKED
@@ -51,9 +51,9 @@ n.d(
                     type: t,
                     is_external: N,
                     location: { ...A, object: C },
-                    location_stack: x,
+                    location_stack: y,
                     sku_id: (0, c.mH)(c.Ay.getSkuIdForPremiumType(f.PremiumTypes.TIER_2)),
-                    has_search_query: null != y && "" !== y,
+                    has_search_query: null != x && "" !== x,
                     is_animated: j,
                 },
                 isEmojiPickerOverlay: !0,

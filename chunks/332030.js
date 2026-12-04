@@ -13,15 +13,15 @@ var r = s(503698),
     m = s(166532),
     _ = s(834730),
     N = s(147925),
-    A = s(792996),
-    p = s(629979);
+    p = s(792996),
+    A = s(629979);
 function T(e) {
     let { breadcrumb: t, isActiveBreadcrumb: s, isFinalBreadcrumb: r, separatorClassName: i } = e;
     return (0, n.jsxs)(
         "div",
         {
             "aria-current": s ? "step" : void 0,
-            className: a()(p.hj, { [p.jQ]: r }),
+            className: a()(A.hj, { [A.jQ]: r }),
             children: [
                 (0, n.jsx)(_.E, {
                     variant: "body-sm/medium",
@@ -30,7 +30,7 @@ function T(e) {
                 }),
                 r
                     ? null
-                    : (0, n.jsx)(N.A, { "aria-hidden": !0, className: a()(p.LJ, i), direction: N.A.Directions.RIGHT }),
+                    : (0, n.jsx)(N.A, { "aria-hidden": !0, className: a()(A.LJ, i), direction: N.A.Directions.RIGHT }),
             ],
         },
         t.id,
@@ -39,8 +39,8 @@ function T(e) {
 let I = function (e) {
     let { breadcrumbs: t, activeId: s, className: r, separatorClassName: i } = e;
     return (0, n.jsx)("nav", {
-        "aria-label": A.intl.string(A.t.TfxqUO),
-        className: a()(p.jD, r),
+        "aria-label": p.intl.string(p.t.TfxqUO),
+        className: a()(A.jD, r),
         children: t.map((e, r) =>
             (0, n.jsx)(
                 T,
@@ -64,19 +64,19 @@ let R = function (e) {
     let { discountAmount: t } = e,
         s = (0, h.V)(),
         r = null != s && s.isReferralTrial,
-        a = A.intl.string(A.t.IBYG5U);
+        a = p.intl.string(p.t.IBYG5U);
     return (
         void 0 !== t
-            ? (a = A.intl.formatToPlainString(A.t.iiLbvu, { percent: t }))
-            : r && (a = A.intl.string(A.t.gtNqJQ)),
+            ? (a = p.intl.formatToPlainString(p.t.iiLbvu, { percent: t }))
+            : r && (a = p.intl.string(p.t.gtNqJQ)),
         (0, n.jsx)("div", { className: C.f, children: (0, n.jsx)(f.R, { text: a }) })
     );
 };
 var x = s(682901),
     g = s(88001),
     D = s(910705),
-    y = s(592551),
-    j = s(232266),
+    j = s(592551),
+    y = s(232266),
     O = s(243002),
     P = s(303930),
     M = s(241988);
@@ -101,7 +101,7 @@ function U(e) {
         s = t ? O : "/assets/947416a0e8a7172a.svg";
     return (0, n.jsxs)(n.Fragment, {
         children: [
-            (0, n.jsx)("img", { src: t ? j : "/assets/792ab98da2b21b02.svg", alt: "", className: D.mR }),
+            (0, n.jsx)("img", { src: t ? y : "/assets/792ab98da2b21b02.svg", alt: "", className: D.mR }),
             (0, n.jsx)("img", { src: s, alt: "", className: D.dz }),
             (0, n.jsx)("img", { src: s, alt: "", className: D.lM }),
         ],
@@ -114,20 +114,20 @@ let b = function (e) {
             onClose: r,
             upgradeToPremiumType: _,
             isEligibleForTrial: N = !1,
-            showTrialBadge: p = !1,
+            showTrialBadge: A = !1,
             showDiscountBadge: T = !1,
             isPremiumGroupPurchase: I = !1,
             forceBrandRefreshHeader: h = !1,
         } = e,
         f = _ === x.PremiumTypes.TIER_2,
         C = (0, L.O)(),
-        j = C?.discount?.amount,
+        y = C?.discount?.amount,
         { startedPaymentFlowWithPaymentSources: O, isInOneStepSubscriptionCheckout: b } = (0, E.t4)((e) => ({
             startedPaymentFlowWithPaymentSources: e.startedPaymentFlowWithPaymentSources,
             isInOneStepSubscriptionCheckout: e.getIsInOneStepSubscriptionCheckout({ isTrial: N }),
         })),
-        B = (0, i.bG)([S.A], () => S.A.isDisplayingWowMomentConfirmation),
-        { step: G, breadcrumbsData: w } = (0, d.Ay)();
+        G = (0, i.bG)([S.A], () => S.A.isDisplayingWowMomentConfirmation),
+        { step: B, breadcrumbsData: w } = (0, d.Ay)();
     if (!h && (null == w || 0 === w.length)) return null;
     let V = (w ?? []).flatMap((e) => {
         let t = e.useBreadcrumbLabel(N),
@@ -140,15 +140,15 @@ let b = function (e) {
             let t = e.id !== m.pn.ADD_PAYMENT_STEPS,
                 s = e.id === m.pn.ADD_PAYMENT_STEPS && !O;
             return !N || t || s;
-        })).find((e) => e.id === G),
+        })).find((e) => e.id === B),
         H = F?.sectionHeaderText?.() ?? F?.label,
-        k = (null == G || G !== m.pn.PLAN_SELECT) && null != H && null != G,
-        W = b && k && G === m.pn.REVIEW,
+        k = (null == B || B !== m.pn.PLAN_SELECT) && null != H && null != B,
+        W = b && k && B === m.pn.REVIEW,
         Y = f ? "nitro-pink" : "nitro-green",
-        z = I ? (0, g.DP)() : f ? A.intl.string(A.t.lG6a5x) : A.intl.string(A.t["t9uG/o"]),
+        z = I ? (0, g.DP)() : f ? p.intl.string(p.t.lG6a5x) : p.intl.string(p.t["t9uG/o"]),
         K = D.kL,
-        X = a()(D.N1, y.headerGradient);
-    return B
+        X = a()(D.N1, j.headerGradient);
+    return G
         ? (0, n.jsx)("div", { className: K, children: (0, n.jsx)(c.h, { color: Y, className: X }) })
         : (0, n.jsxs)("div", {
               className: K,
@@ -179,8 +179,8 @@ let b = function (e) {
                           }),
                       ],
                   }),
-                  (p || T) && (0, n.jsx)(R, { discountAmount: j }),
-                  k && (0, n.jsx)(v, { isOneStepCheckout: b, headerText: H, step: G, filteredBreadcrumbs: V }),
+                  (A || T) && (0, n.jsx)(R, { discountAmount: y }),
+                  k && (0, n.jsx)(v, { isOneStepCheckout: b, headerText: H, step: B, filteredBreadcrumbs: V }),
               ],
           });
 };

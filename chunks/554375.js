@@ -16,8 +16,8 @@ var i = n(435558),
     I = n(919638),
     p = n(403362),
     A = n(157559),
-    y = n(652215),
-    x = n(355097),
+    x = n(652215),
+    y = n(355097),
     _ = n(792996);
 function j(e) {
     if (I.A.totalUnavailableGuilds > 0 || !h.A.isConnected()) return e;
@@ -35,7 +35,7 @@ n.d(
             let { guildId: t, emojiId: n, name: i, roles: s } = e;
             try {
                 return await l.Bo.patch({
-                    url: y.Rsh.GUILD_EMOJI(t, n),
+                    url: x.Rsh.GUILD_EMOJI(t, n),
                     body: { name: i, roles: s },
                     oldFormErrors: !0,
                     rejectWithError: !0,
@@ -49,7 +49,7 @@ n.d(
             return (
                 o.h.dispatch({ type: "EMOJI_UPLOAD_START", guildId: t }),
                 l.Bo.post({
-                    url: y.Rsh.GUILD_EMOJIS(t),
+                    url: x.Rsh.GUILD_EMOJIS(t),
                     body: { image: n, name: i, roles: s },
                     headers: u.A.buildHeadersForMd5(a),
                     context: { client_event_source: r?.page },
@@ -70,7 +70,7 @@ n.d(
                         if (((e.emojis = j(e.emojis)), !e.emojis.includes(t))) return !1;
                         e.emojis = e.emojis.filter((e) => t !== e);
                     },
-                    x.Sb.INFREQUENT_USER_ACTION,
+                    y.Sb.INFREQUENT_USER_ACTION,
                 );
         },
         Sx: function (e, t) {
@@ -88,7 +88,7 @@ n.d(
                         if (-1 === t || -1 === s || t === s) return !1;
                         (e.emojis.splice(t, 1), e.emojis.splice(s, 0, n));
                     },
-                    x.Sb.INFREQUENT_USER_ACTION,
+                    y.Sb.INFREQUENT_USER_ACTION,
                 );
         },
         V4: function (e) {
@@ -104,14 +104,14 @@ n.d(
                               }),
                               !1)
                             : !e.emojis.includes(t) && void e.emojis.push(t),
-                    x.Sb.INFREQUENT_USER_ACTION,
+                    y.Sb.INFREQUENT_USER_ACTION,
                 );
         },
         ak: function (e, t, n) {
             return (
                 o.h.dispatch({ type: "EMOJI_DELETE", guildId: e, emojiId: t }),
                 l.Bo.del({
-                    url: y.Rsh.GUILD_EMOJI(e, t),
+                    url: x.Rsh.GUILD_EMOJI(e, t),
                     body: null != n ? { replaced_by: n } : void 0,
                     oldFormErrors: !0,
                     rejectWithError: (0, l.fT)(),
@@ -126,12 +126,12 @@ n.d(
                 (t) => {
                     ((t.diversitySurrogate = r.hU.create()), (t.diversitySurrogate.value = e));
                 },
-                x.Sb.FREQUENT_USER_ACTION,
+                y.Sb.FREQUENT_USER_ACTION,
             );
         },
         dZ: function (e) {
             (o.h.dispatch({ type: "EMOJI_FETCH", guildId: e }),
-                l.Bo.get({ url: y.Rsh.GUILD_EMOJIS(e), oldFormErrors: !0, rejectWithError: !0 }).then(
+                l.Bo.get({ url: x.Rsh.GUILD_EMOJIS(e), oldFormErrors: !0, rejectWithError: !0 }).then(
                     (t) => o.h.dispatch({ type: "EMOJI_FETCH_SUCCESS", guildId: e, emojis: t.body }),
                     () => o.h.dispatch({ type: "EMOJI_FETCH_FAILURE", guildId: e }),
                 ));

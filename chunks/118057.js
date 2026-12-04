@@ -28,15 +28,15 @@ n.d(
                     autoFocusElement: p = !0,
                     useVirtualFocus: A = !1,
                 } = e,
-                y = i.useCallback(
+                x = i.useCallback(
                     (e, t) => {
                         let n = (0, s.A)(e, t);
                         return (null != I && I(e, n, t), n);
                     },
                     [I],
                 ),
-                [x, _] = i.useReducer(y, { focusedX: u, focusedY: d, columnCounts: n }),
-                { columnCounts: j, focusedX: N, focusedY: C } = x,
+                [y, _] = i.useReducer(x, { focusedX: u, focusedY: d, columnCounts: n }),
+                { columnCounts: j, focusedX: N, focusedY: C } = y,
                 [S] = i.useState(() => (0, r.nF)(_, 16));
             return (
                 i.useEffect(() => {
@@ -57,8 +57,8 @@ n.d(
                             autoFocusElement: p,
                             useVirtualFocus: A,
                         } = e,
-                        y = i.useRef(I),
-                        x = c(o(t, u, d)),
+                        x = i.useRef(I),
+                        y = c(o(t, u, d)),
                         [_, j] = i.useState(!1),
                         [N, C] = i.useState(!1),
                         [S, b] = i.useState(!1),
@@ -74,7 +74,7 @@ n.d(
                     i.useEffect(() => () => v.clean(), [v]);
                     let O = i.useCallback(
                             (e) => {
-                                if (!y.current || !p) return !1;
+                                if (!x.current || !p) return !1;
                                 e.focus();
                             },
                             [p],
@@ -111,17 +111,17 @@ n.d(
                         null != n && O(n);
                     }, [t, L, _, O, u, d]);
                     let k = i.useCallback((e) => {
-                        y.current && null == e && P(!0);
+                        x.current && null == e && P(!0);
                     }, []);
                     (i.useEffect(() => {
-                        _ && N && null != x && (O(x), C(!1));
-                    }, [N, x]),
+                        _ && N && null != y && (O(y), C(!1));
+                    }, [N, y]),
                         i.useEffect(() => {
                             _ && (S || T(u, d), b(!1));
                         }, [u, d]));
                     let M = i.useCallback(
                             (e) => {
-                                if (!y.current) return;
+                                if (!x.current) return;
                                 if (
                                     !A &&
                                     a.includes(e.key) &&
@@ -166,14 +166,14 @@ n.d(
                                             h({ type: t }));
                                         return;
                                     case l.X2.SELECT_FOCUSED_ITEM:
-                                        if ((p && x?.ownerDocument.activeElement !== x) || e.repeat) return;
+                                        if ((p && y?.ownerDocument.activeElement !== y) || e.repeat) return;
                                         (e.preventDefault(),
                                             e.stopPropagation(),
                                             h({ type: t }),
-                                            null != m ? m(u, d, e) : null != x && x.click());
+                                            null != m ? m(u, d, e) : null != y && y.click());
                                 }
                             },
-                            [R, h, p, x, m, u, d],
+                            [R, h, p, y, m, u, d],
                         ),
                         w = i.useCallback(
                             (e) =>
@@ -181,8 +181,8 @@ n.d(
                                     ? (_ || (j(!0), b(!0)), !1)
                                     : _
                                       ? (R(!1), !1)
-                                      : void (E && null != x ? T(u, d) : R(!0)),
-                            [_, E, x, R, T, u, d],
+                                      : void (E && null != y ? T(u, d) : R(!0)),
+                            [_, E, y, R, T, u, d],
                         ),
                         D = i.useCallback((e) => {
                             if (e.target !== e.currentTarget) {
