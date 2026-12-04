@@ -4,7 +4,7 @@ var s = n(206248),
     l = n(403581),
     r = n(423814),
     a = n(77528),
-    o = n(783420),
+    o = n(957389),
     c = n(463057),
     u = n(652215),
     d = n(682901),
@@ -22,7 +22,7 @@ n.d(
                 I = h?.subscriptionTrial,
                 p = null != I || null != E,
                 A = I?.skuId ?? d.pe.TIER_2,
-                y = p
+                x = p
                     ? null != E
                         ? m.intl.formatToPlainString(m.t.bkQ4bH, { percent: E.discount.amount })
                         : (0, c.FY)({ intervalType: I?.interval, intervalCount: I?.intervalCount })
@@ -45,7 +45,7 @@ n.d(
                         badge: p ? { type: "free_trial", variant: "expressive" } : void 0,
                         title: m.intl.string(m.t.N4SCJ0),
                         body: g,
-                        action: { text: y, variant: "expressive", icon: l.NitroWheelIcon, onClick: r },
+                        action: { text: x, variant: "expressive", icon: l.NitroWheelIcon, onClick: r },
                     });
                 },
             });

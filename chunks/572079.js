@@ -1,4 +1,4 @@
-n.d(t, { A: () => h });
+n.d(t, { A: () => I });
 var i = n(855986),
     r = n(400845);
 function a(e, t, n, i) {
@@ -56,9 +56,10 @@ var d = n(832946),
     u = n(166403),
     _ = n(463057),
     E = n(683760),
-    A = n(682901),
-    f = n(652215);
-function h(e) {
+    A = n(363075),
+    f = n(682901),
+    h = n(652215);
+function I(e) {
     let {
             subscriptionTier: t,
             subscriptionPlanId: n,
@@ -66,29 +67,31 @@ function h(e) {
             defaultTextOverride: a,
             enableMarketingSubscribeCopyTest: o = !1,
         } = e,
-        h = (0, i.bG)([c.default], () => c.default.getCurrentUser()),
-        I = (0, i.bG)([u.A], () => u.A.getPremiumTypeSubscription()),
-        p = (0, i.bG)([E.A], () => E.A.getPremiumTypeOverride()),
-        m = l(s.t["2pG5Ga"], "2026-11-nitro-mking-page-main-cta", "element1", o),
-        g = a ?? s.intl.string(m),
-        T = null != I ? (0, _.EL)(I) : null,
-        S = void 0 !== p ? p : null != T ? (0, _.m6)(T.planId) : h?.premiumType,
-        N = t === A.pe.TIER_2 && null != S && [A.PremiumTypes.TIER_0, A.PremiumTypes.TIER_1].includes(S),
-        C = null != n && null != T && T?.planId !== n;
-    (N || C) && (g = s.intl.string(s.t.IJI7yk));
-    let O = null != I && (0, _.Nc)(I);
-    if (!((null != I && I.status !== f.Dmq.ACCOUNT_HOLD && !(0, d.m1)(I.planId) && !N && !C && void 0 === p) || O))
-        return { buttonText: r ?? g };
+        I = (0, i.bG)([c.default], () => c.default.getCurrentUser()),
+        p = (0, i.bG)([u.A], () => u.A.getPremiumTypeSubscription()),
+        m = (0, i.bG)([E.A], () => E.A.getPremiumTypeOverride()),
+        g = l(s.t["2pG5Ga"], "2026-11-nitro-mking-page-main-cta", "element1", o),
+        T = (0, A.T)();
+    if (null != T) return { buttonText: T, disabled: !1 };
+    let S = a ?? s.intl.string(g),
+        N = null != p ? (0, _.EL)(p) : null,
+        C = void 0 !== m ? m : null != N ? (0, _.m6)(N.planId) : I?.premiumType,
+        O = t === f.pe.TIER_2 && null != C && [f.PremiumTypes.TIER_0, f.PremiumTypes.TIER_1].includes(C),
+        R = null != n && null != N && N?.planId !== n;
+    (O || R) && (S = s.intl.string(s.t.IJI7yk));
+    let L = null != p && (0, _.Nc)(p);
+    if (!((null != p && p.status !== h.Dmq.ACCOUNT_HOLD && !(0, d.m1)(p.planId) && !O && !R && void 0 === m) || L))
+        return { buttonText: r ?? S };
     {
         let e = (function (e) {
             let t,
                 n,
                 { ctaSubscriptionSkuId: i, currentPremiumType: r, isSwitchingDisabled: a, subscription: l } = e;
-            if (null != i && i !== A.pe.LEGACY && i !== A.pe.TIER_0 && i !== A.pe.TIER_1 && i !== A.pe.TIER_2)
+            if (null != i && i !== f.pe.LEGACY && i !== f.pe.TIER_0 && i !== f.pe.TIER_1 && i !== f.pe.TIER_2)
                 return { disabledButtonText: t, disabledButtonTooltipText: n };
-            let o = null != i ? A.WN[(0, _.mH)(i)] : null,
-                d = null != o ? A.ci[o] : null,
-                c = null != r ? A.ci[r] : null;
+            let o = null != i ? f.WN[(0, _.mH)(i)] : null,
+                d = null != o ? f.ci[o] : null,
+                c = null != r ? f.ci[r] : null;
             return (
                 a
                     ? (n = (0, _.Q8)(l) ?? void 0)
@@ -96,12 +99,12 @@ function h(e) {
                       ? ((t = s.intl.string(s.t["2pG5Ga"])), (n = s.intl.string(s.t.jXaaRk)))
                       : null != o && null != r && o === r
                         ? ((t = s.intl.string(s.t.ymSxhy)), (n = s.intl.string(s.t.jXaaRk)))
-                        : null == o && null != r && r === A.PremiumTypes.TIER_2 && (n = s.intl.string(s.t.jXaaRk)),
+                        : null == o && null != r && r === f.PremiumTypes.TIER_2 && (n = s.intl.string(s.t.jXaaRk)),
                 { disabledButtonText: t, disabledButtonTooltipText: n }
             );
-        })({ ctaSubscriptionSkuId: t, currentPremiumType: S, isSwitchingDisabled: O, subscription: I });
+        })({ ctaSubscriptionSkuId: t, currentPremiumType: C, isSwitchingDisabled: L, subscription: p });
         return {
-            buttonText: e.disabledButtonText ?? r ?? g,
+            buttonText: e.disabledButtonText ?? r ?? S,
             buttonTooltipText: e.disabledButtonTooltipText,
             disabled: !0,
         };
