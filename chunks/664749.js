@@ -1,19 +1,20 @@
-n.d(t, { L0: () => c, fP: () => m, g5: () => d });
+n.d(t, { AD: () => p, L0: () => d, fP: () => m });
 var l = n(604913),
     i = n(306396),
     r = n(288106),
     a = n(65238),
     s = n(181170),
-    o = n(669470),
-    u = n(518865);
-function c(e, t) {
+    o = n(248180),
+    u = n(669470),
+    c = n(518865);
+function d(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null;
     if (null != n) return n;
     switch (t?.tenantMetadata?.collectibles?.type) {
         case l.hE.COLLECT_AND_CLAIM:
             return (0, i.av)(e, t);
         case l.hE.TARGETED_OFFER:
-            return (0, u.PY)(e, t);
+            return (0, c.PY)(e, t);
         case l.hE.COLLECTION_SALE:
             return (function (e, t) {
                 let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : Date.now();
@@ -25,15 +26,30 @@ function c(e, t) {
                     : null;
             })(e, t);
         case l.hE.COLLECTION_SEQUENCED_OFFER:
-            return (0, o.yH)(e, t);
+            return (0, u.yH)(e, t);
         default:
             return null;
     }
 }
-function d(e, t) {
-    let n = t?.rewardConfig?.discount?.id;
-    return null != n && e?.getDiscountIdIfExists() === String(n);
-}
 function m(e) {
     return e?.rewardConfig?.discount?.fiatEnabled === !0;
+}
+function p(e, t) {
+    let n,
+        i = e?.tenantMetadata?.collectibles;
+    if (null == e || null == i) return null;
+    if (null != (n = e?.rewardConfig?.discount?.id) && t?.getDiscountIdIfExists() === String(n))
+        switch (i.type) {
+            case l.hE.TARGETED_OFFER: {
+                let { reward: t } = i;
+                return null != t ? { type: i.type, promotion: e, reward: t } : null;
+            }
+            case l.hE.COLLECTION_SALE: {
+                let t = (0, o.G)(e);
+                return null != t ? { type: i.type, promotion: e, percentOff: t } : null;
+            }
+            case l.hE.COLLECTION_SEQUENCED_OFFER:
+                return { type: i.type, promotion: e, position: i.position };
+        }
+    return i.type === l.hE.COLLECT_AND_CLAIM ? { type: i.type, promotion: e, collectionId: i.collectionId } : null;
 }
