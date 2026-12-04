@@ -1,13 +1,13 @@
 n.d(t, {
-    Lr: () => T,
+    Lr: () => S,
     j2: () => b,
-    p4: () => S,
-    kC: () => N,
+    p4: () => N,
+    kC: () => C,
     fw: () => D,
-    We: () => C,
-    zv: () => m,
-    wT: () => O,
-    c7: () => g,
+    We: () => O,
+    zv: () => g,
+    wT: () => R,
+    c7: () => T,
     U: () => L,
     so: () => y,
     ZV: () => v,
@@ -27,21 +27,22 @@ var l = n(792996),
     E = n(486020),
     A = n(403362),
     f = n(489414),
-    h = n(532294);
-let I = new d.A("InteractionComponentUtils"),
-    p = (e, t) => ({
+    h = n(369392),
+    I = n(532294);
+let p = new d.A("InteractionComponentUtils"),
+    m = (e, t) => ({
         id: e.id,
         name: e.name,
         animated: e.animated,
         src: t && null != e.id ? E.Ay.getEmojiURL({ id: e.id, animated: e.animated || !1, size: 48 }) : void 0,
     });
-function m(e, t, n) {
+function g(e, t, n) {
     let i = e?.data.interactionType === r.G.MESSAGE_COMPONENT && e?.state === c.m.FAILED ? e.data.componentId : null;
     if (
         null !=
         (null != i
             ? (function e(t, n) {
-                  for (let i of R(t)) {
+                  for (let i of (0, h.H)(t)) {
                       if (i.id === n) return i;
                       let t = e(i, n);
                       if (null != t) return t;
@@ -62,30 +63,30 @@ function m(e, t, n) {
             })(e)
         );
 }
-function g(e) {
+function T(e) {
     return e.placeholder ?? l.intl.string(l.t.Otr6W2);
 }
-function T(e, t) {
+function S(e, t) {
     let { minValues: n, required: i } = e;
     return "modal" === t ? !i : 0 === n;
 }
-function S(e) {
+function N(e) {
     let t = new Map();
     for (let n of e)
         !(function e(t, n) {
-            for (let i of (t.set(n.id, n), R(n))) e(t, i);
+            for (let i of (t.set(n.id, n), (0, h.H)(n))) e(t, i);
         })(t, n);
     return t;
 }
-function N(e) {
-    let t = Array.from(S(e).values())
+function C(e) {
+    let t = Array.from(N(e).values())
         .filter((e) => e.type === a.I5.TEXT_DISPLAY)
         .map((e) => e.content)
         .join("\n");
     return "" !== t ? t : null;
 }
-function C(e) {
-    for (let t of S(e).values())
+function O(e) {
+    for (let t of N(e).values())
         if (t.type === a.I5.MEDIA_GALLERY) {
             let e = t.items[0];
             if (null == e) continue;
@@ -97,53 +98,17 @@ function C(e) {
         }
     return null;
 }
-function O(e, t) {
+function R(e, t) {
     return (function e(n) {
         let i = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [];
         for (let r of n) {
-            let n = R(r);
+            let n = (0, h.H)(r);
             if (n.some((e) => e.id === t.id)) return [r, ...i];
             let a = e(n, [r, ...i]);
             if (null != a) return a;
         }
         return null;
     })(e);
-}
-function R(e) {
-    switch (e.type) {
-        case a.I5.ACTION_ROW:
-            return e.components;
-        case a.I5.SECTION:
-            return null != e.accessory ? [...e.components, e.accessory] : e.components;
-        case a.I5.CONTAINER:
-            return e.components;
-        case a.I5.LABEL:
-            return [e.component];
-        case a.I5.OVERFLOW_MENU:
-            return e.groups.flatMap((e) => e.components);
-        case a.I5.MENU_ACTION_ITEM:
-        case a.I5.BUTTON:
-        case a.I5.STRING_SELECT:
-        case a.I5.TEXT_INPUT:
-        case a.I5.USER_SELECT:
-        case a.I5.ROLE_SELECT:
-        case a.I5.MENTIONABLE_SELECT:
-        case a.I5.CHANNEL_SELECT:
-        case a.I5.TEXT_DISPLAY:
-        case a.I5.THUMBNAIL:
-        case a.I5.MEDIA_GALLERY:
-        case a.I5.FILE:
-        case a.I5.SEPARATOR:
-        case a.I5.CONTENT_INVENTORY_ENTRY:
-        case a.I5.FILE_UPLOAD:
-        case a.I5.CHECKPOINT_CARD:
-        case a.I5.RADIO_GROUP:
-        case a.I5.CHECKBOX_GROUP:
-        case a.I5.CHECKBOX:
-            return [];
-        default:
-            return (I.warn("getComponentChildren: Unknown component type", e.type), []);
-    }
 }
 function L(e) {
     switch (e.type) {
@@ -162,16 +127,17 @@ function L(e) {
             return !0;
         case a.I5.ACTION_ROW:
         case a.I5.SECTION:
-        case a.I5.CONTAINER:
-        case a.I5.LABEL:
-        case a.I5.OVERFLOW_MENU:
         case a.I5.TEXT_DISPLAY:
         case a.I5.THUMBNAIL:
         case a.I5.MEDIA_GALLERY:
         case a.I5.FILE:
         case a.I5.SEPARATOR:
         case a.I5.CONTENT_INVENTORY_ENTRY:
+        case a.I5.CONTAINER:
+        case a.I5.LABEL:
         case a.I5.CHECKPOINT_CARD:
+        case a.I5.COLLAPSIBLE:
+        case a.I5.OVERFLOW_MENU:
         default:
             return !1;
     }
@@ -206,6 +172,8 @@ function v(e) {
             if (
                 !(function (e) {
                     switch (e) {
+                        case a.I5.UNKNOWN:
+                            return !1;
                         case a.I5.ACTION_ROW:
                         case a.I5.BUTTON:
                         case a.I5.STRING_SELECT:
@@ -220,6 +188,7 @@ function v(e) {
                         case a.I5.MEDIA_GALLERY:
                         case a.I5.FILE:
                         case a.I5.SEPARATOR:
+                        case a.I5.CONTENT_INVENTORY_ENTRY:
                         case a.I5.CONTAINER:
                         case a.I5.LABEL:
                         case a.I5.FILE_UPLOAD:
@@ -227,11 +196,10 @@ function v(e) {
                         case a.I5.RADIO_GROUP:
                         case a.I5.CHECKBOX_GROUP:
                         case a.I5.CHECKBOX:
-                        case a.I5.CONTENT_INVENTORY_ENTRY:
+                        case a.I5.COLLAPSIBLE:
                         case a.I5.OVERFLOW_MENU:
                         case a.I5.MENU_ACTION_ITEM:
                             return !0;
-                        case a.I5.UNKNOWN:
                         default:
                             return !1;
                     }
@@ -248,7 +216,7 @@ function v(e) {
                     return { type: a.I5.ACTION_ROW, id: t.id, components: e };
                 }
                 case a.I5.BUTTON: {
-                    let e = null != t.emoji ? p(t.emoji, !1) : void 0;
+                    let e = null != t.emoji ? m(t.emoji, !1) : void 0;
                     return {
                         type: a.I5.BUTTON,
                         id: t.id,
@@ -274,7 +242,7 @@ function v(e) {
                             value: e.value,
                             default: e.default,
                             description: e.description,
-                            emoji: null != e.emoji ? p(e.emoji, !1) : void 0,
+                            emoji: null != e.emoji ? m(e.emoji, !1) : void 0,
                         })),
                         placeholder: t.placeholder,
                         minValues: t.min_values,
@@ -422,7 +390,7 @@ function v(e) {
                     return (function (e) {
                         let t = e.checkpoint_data;
                         switch (t.version) {
-                            case h.wk.V2025:
+                            case I.wk.V2025:
                                 return {
                                     type: e.type,
                                     id: e.id,
@@ -461,7 +429,7 @@ function v(e) {
                                                 : void 0,
                                     },
                                 };
-                            case h.wk.V2026:
+                            case I.wk.V2026:
                                 let n = (0, o.q6)(t);
                                 if (null == n) break;
                                 return { type: e.type, id: e.id, checkpointData: n };
@@ -488,6 +456,15 @@ function v(e) {
                     };
                 case a.I5.CHECKBOX:
                     return { type: t.type, id: t.id, customId: t.custom_id, default: t.default };
+                case a.I5.COLLAPSIBLE: {
+                    let e = t.items.map((e) => ({
+                        label: e.label,
+                        description: e.description,
+                        expanded: e.expanded ?? !1,
+                        components: e.components.map(n).filter(A.Vq),
+                    }));
+                    return { type: a.I5.COLLAPSIBLE, id: t.id, items: e };
+                }
                 case a.I5.OVERFLOW_MENU: {
                     let e = t.groups
                         .map((e) => ({ label: e.label, components: e.components.map(n).filter(A.Vq) }))
@@ -505,10 +482,10 @@ function v(e) {
                         style: t.style,
                         description: t.description,
                         url: t.url,
-                        emoji: null != t.emoji ? p(t.emoji, !1) : void 0,
+                        emoji: null != t.emoji ? m(t.emoji, !1) : void 0,
                     };
                 default:
-                    return (I.warn("transformComponent: Unknown component type", t.type), null);
+                    return (p.warn("transformComponent: Unknown component type", t.type), null);
             }
         })
         .filter((e) => null != e);

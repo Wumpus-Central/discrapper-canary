@@ -465,7 +465,7 @@ function Q(e) {
 }
 var ee = t(435558),
     en = t(770178),
-    et = t(101396),
+    et = t(647364),
     er = t(51340),
     el = t(138017),
     ei = t(646514),
@@ -1042,7 +1042,7 @@ function e1(e) {
               }),
           });
 }
-function e5(e) {
+function e6(e) {
     let { layout: n, decoration: t, renderSetting: i } = e;
     return (0, r.jsxs)("div", {
         className: eJ.LZ,
@@ -1061,7 +1061,7 @@ function e5(e) {
         ],
     });
 }
-function e6(e) {
+function e5(e) {
     let { node: n, renderSetting: t } = e,
         { layout: l } = n;
     if ((0, i.zS)(l))
@@ -1070,7 +1070,7 @@ function e6(e) {
             {
                 notice: n.notice,
                 useObscuredNotice: n.useObscuredNotice,
-                children: (0, r.jsx)(e5, { layout: l, decoration: n.decoration, renderSetting: t }),
+                children: (0, r.jsx)(e6, { layout: l, decoration: n.decoration, renderSetting: t }),
             },
             n.key,
         );
@@ -1093,12 +1093,12 @@ function e8(e) {
         ],
     });
 }
-var e9 = t(187707);
+var e4 = t(187707);
 let e3 = l.memo(function (e) {
     let { node: n, renderSetting: t } = e;
-    return (0, r.jsx)("div", { className: e9.l, children: n.layout.map(t) });
+    return (0, r.jsx)("div", { className: e4.l, children: n.layout.map(t) });
 });
-function e4(e) {
+function e9(e) {
     var n;
     let { node: t } = e;
     switch (
@@ -1116,7 +1116,7 @@ function e4(e) {
         case i.Z6.SIDEBAR_ITEM:
             throw Error(`${t.type} nodes should never be rendered directly`);
         case i.Z6.PANEL:
-            return (0, r.jsx)(e6, { node: t, renderSetting: ne });
+            return (0, r.jsx)(e5, { node: t, renderSetting: ne });
         case i.Z6.LIST:
             return (0, r.jsx)(eG, { node: t, renderSetting: ne });
         case i.Z6.FIELD_SET:
@@ -1154,8 +1154,8 @@ function e4(e) {
 function e2(e) {
     let { node: n } = e;
     return n.type === i.Z6.PANEL
-        ? (0, r.jsx)(e4, { node: n })
-        : (0, r.jsx)(d, { node: n, children: (0, r.jsx)(e4, { node: n }) });
+        ? (0, r.jsx)(e9, { node: n })
+        : (0, r.jsx)(d, { node: n, children: (0, r.jsx)(e9, { node: n }) });
 }
 function ne(e) {
     return (0, r.jsx)(e2, { node: e }, e.key);

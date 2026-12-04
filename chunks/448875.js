@@ -9,12 +9,12 @@ var i = n(155718),
     u = n(403362),
     d = n(130946),
     p = n(639621),
-    _ = n(652215);
-function m(e) {
+    m = n(652215);
+function _(e) {
     return (
         "customEmoji" === e.type && (e.type = "emoji"),
         "emoji" === e.type && e.src && (e.src = (0, d.A)(e.src)),
-        Array.isArray(e.content) && (e.content = e.content.map(m)),
+        Array.isArray(e.content) && (e.content = e.content.map(_)),
         e
     );
 }
@@ -135,6 +135,12 @@ function g(e) {
                         spoiler: t.spoiler,
                         components: g(t.components),
                     };
+                case i.I5.COLLAPSIBLE:
+                    return {
+                        type: t.type,
+                        id: t.id,
+                        items: t.items.map((e) => ({ ...e, components: g(e.components) })),
+                    };
                 case i.I5.OVERFLOW_MENU:
                     return {
                         type: t.type,
@@ -153,20 +159,13 @@ function g(e) {
                         url: t.url,
                         emoji: h(t.emoji),
                     };
-                case i.I5.TEXT_INPUT:
-                case i.I5.LABEL:
-                case i.I5.FILE_UPLOAD:
-                case i.I5.RADIO_GROUP:
-                case i.I5.CHECKBOX_GROUP:
-                case i.I5.CHECKBOX:
-                case i.I5.CHECKPOINT_CARD:
                 default:
-                    return null;
+                    return (t.type, null);
             }
         })
         .filter(u.Vq);
 }
-function I(e) {
+function A(e) {
     if (null != e)
         return {
             url: e.url,
@@ -180,8 +179,8 @@ function I(e) {
             content_type: e.contentType,
         };
 }
-function A(e) {
-    let t = (e.type === _.Auw.ARTICLE || e.type === _.Auw.IMAGE) && null == e.images,
+function I(e) {
+    let t = (e.type === m.Auw.ARTICLE || e.type === m.Auw.IMAGE) && null == e.images,
         n = t ? e.image : e.thumbnail,
         i = t ? void 0 : e.image;
     return {
@@ -201,9 +200,9 @@ function A(e) {
             if (null != e) return { name: e.name, url: e.url, icon_url: e.iconURL, proxy_icon_url: e.iconProxyURL };
         })(e.author),
         provider: e.provider,
-        thumbnail: I(n),
-        image: I(i),
-        video: I(e.video),
+        thumbnail: A(n),
+        image: A(i),
+        video: A(e.video),
         footer: (function (e) {
             if (null != e) return { text: e.text, icon_url: e.iconURL, proxy_icon_url: e.iconProxyURL };
         })(e.footer),
@@ -215,18 +214,18 @@ function v(e) {
     return e.map((e) => ({ ...e, emoji: { ...e.emoji, id: e.emoji.id ?? null } }));
 }
 function E(e, t, n) {
-    let i = null != t ? o.A.parseToAST(t, !0, { channelId: e }).map(m) : [],
+    let i = null != t ? o.A.parseToAST(t, !0, { channelId: e }).map(_) : [],
         l = null != e ? a.A.getChannel(e) : void 0,
         s = null != n ? (0, r.FT)(n, l) : void 0;
     return { content_parsed: i.length ? i : void 0, nick: s?.nick, author_color: s?.colorString };
 }
-function C(e) {
+function S(e) {
     return {
         ...e,
         user: (0, p.A)(new l.A(e.user)),
         target_user: "target_user" in e && null != e.target_user ? (0, p.A)(new l.A(e.target_user)) : void 0,
         triggering_interaction_metadata:
-            "triggering_interaction_metadata" in e ? C(e.triggering_interaction_metadata) : void 0,
+            "triggering_interaction_metadata" in e ? S(e.triggering_interaction_metadata) : void 0,
     };
 }
 n.d(
@@ -253,7 +252,7 @@ n.d(
                 attachments: e.attachments,
                 embeds: e.embeds.flatMap((e) => {
                     let t = (e.images ?? []).filter((t) => t !== e.image);
-                    return [A(e), ...t.map((t) => A({ id: e.id, type: _.Auw.RICH, url: e.url, image: t }))];
+                    return [I(e), ...t.map((t) => I({ id: e.id, type: m.Auw.RICH, url: e.url, image: t }))];
                 }),
                 components: g(e.components),
                 reactions: v(
@@ -294,7 +293,7 @@ n.d(
                                 : void 0,
                     };
                 })(e),
-                interaction_metadata: null != e.interactionMetadata ? C(e.interactionMetadata) : void 0,
+                interaction_metadata: null != e.interactionMetadata ? S(e.interactionMetadata) : void 0,
                 role_subscription_data: e.roleSubscriptionData,
                 blocked: e.blocked,
                 ...E(e.channel_id, e.content, e.author),
@@ -330,7 +329,7 @@ n.d(
                 flags: e.flags,
                 sticker_items: e.sticker_items,
                 poll: e.poll,
-                interaction_metadata: null != e.interaction_metadata ? C(e.interaction_metadata) : void 0,
+                interaction_metadata: null != e.interaction_metadata ? S(e.interaction_metadata) : void 0,
                 role_subscription_data: e.role_subscription_data,
                 blocked: null != t ? s.A.isBlockedForMessage(e) : void 0,
                 ...E(e.channel_id, e.content, t),

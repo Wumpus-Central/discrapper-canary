@@ -1,5 +1,6 @@
 var i = n(155718),
-    r = n(731068);
+    r = n(369392),
+    a = n(731068);
 n.d(
     t,
     {},
@@ -7,23 +8,23 @@ n.d(
         A: function e(t) {
             return (Array.isArray(t) ? t : [t])
                 .flatMap((t) => {
+                    let n = [];
                     switch (t.type) {
-                        case i.I5.MEDIA_GALLERY:
-                            return t.items.map((e) => e.media);
                         case i.I5.THUMBNAIL:
-                            return t.media;
+                            n = [t.media];
+                            break;
+                        case i.I5.MEDIA_GALLERY:
+                            n = t.items.map((e) => e.media);
+                            break;
                         case i.I5.FILE:
-                            return t.file;
-                        case i.I5.SECTION:
-                            return [...t.components.flatMap(e), ...(null != t.accessory ? e(t.accessory) : [])];
-                        case i.I5.ACTION_ROW:
-                        case i.I5.CONTAINER:
-                            return t.components.flatMap(e);
+                            n = [t.file];
+                            break;
                         default:
-                            return [];
+                            t.type;
                     }
+                    return [...n, ...(0, r.H)(t).flatMap(e)];
                 })
-                .map((e) => ("proxy_url" in e ? (0, r.Uv)(e) : e));
+                .map((e) => ("proxy_url" in e ? (0, a.Uv)(e) : e));
         },
     },
 );

@@ -37,7 +37,8 @@ function g(e, t) {
     if (t === f.LO.NONE || null == e) return !1;
     if (
         e.attachments?.some((e) => S({ type: E.D.Attachment, media: e }, t).length > 0) ||
-        e.embeds?.some((e) => S({ type: E.D.Embed, media: e }, t).length > 0)
+        e.embeds?.some((e) => S({ type: E.D.Embed, media: e }, t).length > 0) ||
+        T(e).some((e) => S({ type: E.D.GenericMedia, media: e }, t).length > 0)
     )
         return !0;
     let n = null;
