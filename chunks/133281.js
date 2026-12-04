@@ -14,6 +14,7 @@ e.exports = {
     HA: "channelName_ve0N80",
     Z5: "tabUnread_ve0N80",
     $f: "guildIcon_ve0N80",
+    Hj: "guildAcronym_ve0N80",
     ro: "dmIcon_ve0N80",
     NR: "locationIcon_ve0N80",
     Ne: "pinIcon_ve0N80",

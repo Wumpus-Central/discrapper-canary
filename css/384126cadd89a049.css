@@ -138,7 +138,9 @@
 
 .channelTypeIcon_ve0N80 {
     color: var(--icon-muted);
-    flex-shrink: 0
+    flex-shrink: 0;
+    height: var(--icon-size-xs);
+    width: var(--icon-size-xs)
 }
 
 .tabActive_ve0N80 .channelTypeIcon_ve0N80 {
@@ -161,20 +163,24 @@
 }
 
 .guildIcon_ve0N80 {
-    border-radius: var(--radius-xs)
-}
-
-.dmIcon_ve0N80,
-.guildIcon_ve0N80 {
+    border-radius: var(--radius-xs);
     flex-shrink: 0;
     height: var(--icon-size-sm);
     width: var(--icon-size-sm)
 }
 
-.dmIcon_ve0N80 {
-    border-radius: var(--radius-round)
+.tabActive_ve0N80 .guildAcronym_ve0N80 {
+    background-color: var(--background-brand);
+    color: var(--text-overlay-light)
 }
 
+.dmIcon_ve0N80 {
+    border-radius: var(--radius-round);
+    height: var(--icon-size-sm);
+    width: var(--icon-size-sm)
+}
+
+.dmIcon_ve0N80,
 .locationIcon_ve0N80,
 .pinIcon_ve0N80 {
     flex-shrink: 0
@@ -358,4 +364,4 @@
     -webkit-app-region: no-drag
 }
 
-/*# sourceMappingURL=4d4e612b43677065.css.map*/
+/*# sourceMappingURL=384126cadd89a049.css.map*/

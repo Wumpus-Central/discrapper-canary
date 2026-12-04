@@ -96,16 +96,11 @@ var R = (((i = {}).Passthrough = "passthrough"), (i.Noop = "noop"), (i.Navigated
 function L(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
         i = p.A.getTabs().find((t) => t.id === e);
-    if (null != i) {
-        if (p.A.getActiveTabId() === e) {
-            if ("channel" !== i.kind) return;
-            E.Ay.getCurrentlySelectedChannelId() !== i.channelId && T(i.channelId, i.guildId);
-            return;
-        }
-        (r.h.dispatch({ type: "CHANNEL_TABS_SET_ACTIVE", tabId: i.id }),
+    null == i ||
+        (p.A.getActiveTabId() !== e &&
+            (r.h.dispatch({ type: "CHANNEL_TABS_SET_ACTIVE", tabId: i.id }),
             C(i, { method: t, isNewTab: !1, focused: !0 }),
-            S(i, n));
-    }
+            S(i, n)));
 }
 function y(e, t) {
     s.Ay.trackWithMetadata(g.HAw.CHANNEL_TAB_PIN_TOGGLED, { ...N(e), source: t, pinned: e.pinned });
@@ -199,8 +194,7 @@ n.d(
             let t;
             if (!(0, m.Z6)("navigateActiveTabHistory")) return "passthrough";
             let n = p.A.getActiveTab();
-            if (null == n || ("channel" === n.kind && E.Ay.getCurrentlySelectedChannelId() !== n.channelId))
-                return "passthrough";
+            if (null == n) return "passthrough";
             let i = n.index + e;
             if (i < 0 || i >= n.entries.length) return "noop";
             let a = n.entries[i];
@@ -213,15 +207,15 @@ n.d(
             }
             return (r.h.dispatch({ type: -1 === e ? "CHANNEL_TABS_BACK" : "CHANNEL_TABS_FORWARD" }), t(), "navigated");
         },
-        _U: function (e, t) {
-            let n = p.A.getActiveTabId(),
-                i = p.A.getTabs();
-            r.h.dispatch({ type: "CHANNEL_TABS_NAVIGATE_ROUTE", routePath: e, routeLabel: t });
-            let a = p.A.getActiveTab();
-            null == n ||
-                null == a ||
-                i.some((e) => e.id === a.id) ||
-                C(a, { method: "page_navigation", isNewTab: !0, focused: !0 });
+        _U: function (e, t, n) {
+            let i = p.A.getActiveTabId(),
+                a = p.A.getTabs();
+            r.h.dispatch({ type: "CHANNEL_TABS_NAVIGATE_ROUTE", routePath: e, routeLabel: t, replace: n });
+            let s = p.A.getActiveTab();
+            null == i ||
+                null == s ||
+                a.some((e) => e.id === s.id) ||
+                C(s, { method: "page_navigation", isNewTab: !0, focused: !0 });
         },
         bi: y,
         f5: function (e, t) {

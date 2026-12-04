@@ -366,8 +366,32 @@ let er = new ei(r.h, {
     CHANNEL_TABS_BACK: M(() => $(-1)),
     CHANNEL_TABS_FORWARD: M(() => $(1)),
     CHANNEL_TABS_NAVIGATE_ROUTE: M(function (e) {
-        let { routePath: t, routeLabel: n } = e;
-        return K({ kind: "route", routePath: t, routeLabel: n });
+        var t;
+        let n,
+            i,
+            { routePath: r, routeLabel: a, replace: s } = e;
+        if (!O) return !1;
+        ((T = null), (S = null));
+        let l = { kind: "route", routePath: r, routeLabel: a },
+            o = I.find((e) => e.id === p);
+        if (
+            null == o ||
+            "route" !== o.kind ||
+            !(
+                s ||
+                (o.pinned &&
+                    ((t = o.routePath),
+                    (n = (0, _.aZ)(t)),
+                    (i = (0, _.aZ)(r)),
+                    "other" !== n.page && n.page === i.page && n.guildId === i.guildId))
+            )
+        )
+            return K(l);
+        if ((0, _.Pp)(o, l)) return !1;
+        if (s) {
+            let e = o.entries.map((e, t) => (t === o.index ? l : e));
+            I = I.map((t) => (t.id === p ? F(t, l, e, o.index) : t));
+        } else (G(), x(l));
     }),
     CHANNEL_SELECT: M(function (e) {
         let { channelId: t, guildId: n } = e;
