@@ -44,8 +44,8 @@ var F = n(156150),
     V = n(559106),
     z = n(43990),
     W = n(834730),
-    $ = n(559647),
-    q = n(163328),
+    q = n(559647),
+    $ = n(163328),
     Z = n(165862),
     J = n(477782),
     X = n(241326),
@@ -202,7 +202,7 @@ function eW(e, t, n) {
         spoiler: n,
     };
 }
-let e$ = i.memo(function (e) {
+let eq = i.memo(function (e) {
     let t,
         n,
         { ref: s, ...r } = e,
@@ -266,7 +266,7 @@ let e$ = i.memo(function (e) {
             canEveryoneSendMessages: eF,
         } = (0, eG.Sk)(C, E, eM, A),
         eB = !eC.D_.useSetting() && !(0, ey.Ct)() && null != window.ResizeObserver,
-        e$ = !eB || !E.commands?.enabled || !x || "/" !== c,
+        eq = !eB || !E.commands?.enabled || !x || "/" !== c,
         eY = (0, eA.A)(),
         { fontSize: eQ } = (0, h.cf)([_.Ay], () => ({
             fontSize: _.Ay.fontSize,
@@ -375,17 +375,17 @@ let e$ = i.memo(function (e) {
             handleSpace: to,
             handleMoveSelection: tc,
         } = ((t = i.useCallback(
-            () => !!(!e$ && eS.current?.onTabOrEnter(!1)) || te.current?.onTabOrEnter(!1) || !1,
-            [e$],
+            () => !!(!eq && eS.current?.onTabOrEnter(!1)) || te.current?.onTabOrEnter(!1) || !1,
+            [eq],
         )),
-        (n = i.useCallback(() => !!(!e$ && eS.current?.onTabOrEnter(!0)) || te.current?.onTabOrEnter(!1) || !1, [e$])),
+        (n = i.useCallback(() => !!(!eq && eS.current?.onTabOrEnter(!0)) || te.current?.onTabOrEnter(!1) || !1, [eq])),
         {
             handleTab: t,
             handleEnter: n,
             handleSpace: i.useCallback(() => te.current?.onSpace() || !1, [te]),
             handleMoveSelection: i.useCallback(
-                (e) => !!(!e$ && eS.current?.onMoveSelection(e)) || te.current?.onMoveSelection(e) || !1,
-                [e$],
+                (e) => !!(!eq && eS.current?.onMoveSelection(e)) || te.current?.onMoveSelection(e) || !1,
+                [eq],
             ),
         }),
         { expressionPickerView: td, shouldHideExpressionPicker: tu, handleOuterClick: th } = (0, eG.MD)(E, eb, C.id),
@@ -572,7 +572,7 @@ let e$ = i.memo(function (e) {
                                         children: (0, l.jsx)(m.Y, {
                                             targetElementRef: ty,
                                             renderPopout: () =>
-                                                (0, l.jsx)(eq, { channelId: C.id, canCreateThread: e4 }),
+                                                (0, l.jsx)(e$, { channelId: C.id, canCreateThread: e4 }),
                                             shouldShow: tb,
                                             autoInvert: !0,
                                             nudgeAlignIntoViewport: !0,
@@ -599,12 +599,12 @@ let e$ = i.memo(function (e) {
                                                             (0, l.jsxs)("div", {
                                                                 className: eV.pj,
                                                                 children: [
-                                                                    (0, l.jsx)($.SendMessageIcon, {
+                                                                    (0, l.jsx)(q.SendMessageIcon, {
                                                                         size: "xs",
                                                                         color: "white",
                                                                     }),
                                                                     e4 && eu
-                                                                        ? (0, l.jsx)(q.ThreadIcon, {
+                                                                        ? (0, l.jsx)($.ThreadIcon, {
                                                                               size: "xxs",
                                                                               color: "white",
                                                                               className: eV.Q5,
@@ -663,7 +663,7 @@ let e$ = i.memo(function (e) {
         }),
     });
 });
-function eq(e) {
+function e$(e) {
     let { channelId: t, canCreateThread: n } = e,
         i = ea.useField("channelDrafts")[t],
         s = i?.createThread ?? !0,
@@ -1051,7 +1051,7 @@ var tR = n(982024),
     tO = n(751258),
     tG = n(451909),
     tU = n(926262),
-    tw = n(730276),
+    tw = n(875282),
     tF = n(537174),
     tH = n(973196),
     tB = n(313855),
@@ -1065,9 +1065,9 @@ function tV() {
 }
 var tz = n(591563),
     tW = n(3137),
-    t$ = n(559908);
+    tq = n(559908);
 n(142703);
-var tq = n(765671),
+var t$ = n(765671),
     tZ = n(741961),
     tJ = n(459793),
     tX = n(103640);
@@ -1078,7 +1078,7 @@ var tQ = n(93219);
 let t0 = i.memo(function (e) {
         let { channelId: t, width: n } = e,
             s = (0, h.bG)([_.Ay], () => _.Ay.useReducedMotion),
-            a = (0, h.bG)([t$.Ay], () => t$.Ay.getMostRecentMessageCombo(t), [t]),
+            a = (0, h.bG)([tq.Ay], () => tq.Ay.getMostRecentMessageCombo(t), [t]),
             [r, o] = i.useState(!1);
         i.useEffect(() => {
             if (a?.displayed) return;
@@ -1168,14 +1168,14 @@ let t0 = i.memo(function (e) {
             s = (0, h.bG)([tn.default], () => tn.default.getId()),
             a = (0, h.bG)([tZ.A], () => tZ.A.isTyping(n, s), [n, s]),
             r = (0, h.bG)([tW.A], () => tW.A.isEnabled()),
-            o = (0, h.bG)([t$.Ay], () => t$.Ay.isComboing(s, n), [n, s]),
-            { ref: c, width: d = 0 } = (0, tq.Ay)(),
+            o = (0, h.bG)([tq.Ay], () => tq.Ay.isComboing(s, n), [n, s]),
+            { ref: c, width: d = 0 } = (0, t$.Ay)(),
             [u, m] = i.useState(!1),
             g =
                 ((t = (0, h.bG)([tW.A], () => !!tW.A.isEnabled() && tW.A.combosEnabled)),
                 (0, h.bG)(
-                    [t$.Ay, tn.default],
-                    () => (t ? t$.Ay.getUserCombo(tn.default.getId(), n) : void 0),
+                    [tq.Ay, tn.default],
+                    () => (t ? tq.Ay.getUserCombo(tn.default.getId(), n) : void 0),
                     [n, t],
                     tY,
                 )),
@@ -1365,10 +1365,10 @@ function nz(e) {
 }
 function nW(e) {
     let { ref: t, ...n } = e;
-    return (0, l.jsx)(n$, { ...n, ref: t });
+    return (0, l.jsx)(nq, { ...n, ref: t });
 }
 nW.displayName = "ChannelTextAreaForm";
-class n$ extends i.PureComponent {
+class nq extends i.PureComponent {
     focusEditor() {
         this.editorRef?.focus();
     }
@@ -1479,7 +1479,7 @@ class n$ extends i.PureComponent {
         if (!this.props.poggermodeEnabled) return;
         let n = this.props.channel.id,
             l = tn.default.getId(),
-            i = t$.Ay.getUserCombo(l, n),
+            i = tq.Ay.getUserCombo(l, n),
             s = (i?.value ?? 0) + 1;
         (0, tz.oG)({ channelId: n, userId: l, value: null != e ? e.length : s, multiplier: t });
     };
@@ -1697,7 +1697,7 @@ class n$ extends i.PureComponent {
             { contentWarningProps: C } = this.state,
             E =
                 e.type === eF.rbe.GUILD_ANNOUNCEMENT && f
-                    ? (0, l.jsx)(e$, {
+                    ? (0, l.jsx)(eq, {
                           ref: this.props.refInstance,
                           textValue: this.state.textValue,
                           richValue: this.state.richValue,
@@ -1763,7 +1763,7 @@ class n$ extends i.PureComponent {
         });
     }
 }
-class nq extends i.PureComponent {
+class n$ extends i.PureComponent {
     static getDerivedStateFromProps(e, t) {
         let { channel: n } = e,
             { currentChannelId: l } = t;
@@ -2047,14 +2047,14 @@ let nJ = i.memo(function (e) {
             ((t = a.id),
             (i = (0, t3.A)(t4.uD.CHAT_INPUT)),
             (s = (0, h.bG)([tW.A], () => tW.A.isEnabled({ shakeLocation: t4.uD.CHAT_INPUT }))),
-            (0, h.bG)([tZ.A, t$.Ay, tn.default], () =>
+            (0, h.bG)([tZ.A, tq.Ay, tn.default], () =>
                 s && tZ.A.isTyping(t, tn.default.getId())
-                    ? t$.Ay.getUserComboShakeIntensity(tn.default.getId(), t, i)
+                    ? tq.Ay.getUserComboShakeIntensity(tn.default.getId(), t, i)
                     : 0,
             )),
         y = (0, tb.A)(a.id),
         b = ((n = a.id), (0, h.bG)([eE.A], () => eE.A.getScheduledMessage(n))),
-        j = (0, h.bG)([t$.Ay, tn.default], () => t$.Ay.getUserCombo(tn.default.getId(), a.id)),
+        j = (0, h.bG)([tq.Ay, tn.default], () => tq.Ay.getUserCombo(tn.default.getId(), a.id)),
         v = (0, S.rj)(a),
         T = (0, S.aW)(a),
         N = (0, e7.L)(a.id),
@@ -2065,7 +2065,7 @@ let nJ = i.memo(function (e) {
         L = (0, tL.U)();
     return (0, l.jsx)(nN.j.Provider, {
         value: a.id,
-        children: (0, l.jsx)(nq, {
+        children: (0, l.jsx)(n$, {
             channel: a,
             restrictedPreview: L,
             guildOfficialMessageStyle: k,

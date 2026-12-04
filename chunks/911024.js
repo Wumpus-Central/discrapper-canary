@@ -606,8 +606,8 @@ n(607470);
 var eq = n(644727),
     e0 = n(880144),
     e1 = n(905552),
-    e3 = n(453244),
-    e5 = n(910839),
+    e5 = n(453244),
+    e3 = n(910839),
     e2 = n(616356),
     e6 = n(734057),
     e8 = n(71393),
@@ -717,11 +717,11 @@ function t1(e) {
     let t = t$.length;
     return (t$ = t$.filter((t) => 1 !== t.type || t.channelId !== e)).length !== t;
 }
-function t3(e) {
+function t5(e) {
     let t = t$.find((t) => 2 === t.type && t.channelId === e);
     return null != t ? t.id : null;
 }
-function t5(e, t) {
+function t3(e, t) {
     let n = { ...tQ, ...t };
     if (2 !== n.priority && !ts.default.isInstanceFocused()) return null;
     let i = (0, tp.A)(),
@@ -731,14 +731,14 @@ function t5(e, t) {
 }
 function t2(e) {
     let { channelId: t, ongoingRings: n } = e,
-        i = t3(t);
+        i = t5(t);
     if (!Object.keys(n).includes(tH.default.getId())) return t0(i);
     if (null != i) return !1;
     let s = e6.A.getChannel(t);
     if (null == s || !s.isRingable() || tB.A.getStatus() === ey.clD.DND || tz.NO.getSetting()) return !1;
     let l = t$.find((e) => 1 === e.type && e.channelId === t && e.messageType === ey.lAJ.CALL);
     (null != l && t0(l.id),
-        t5(
+        t3(
             (function (e) {
                 let t = (0, tT.m1)(e, tx.default, tj.A),
                     n = U.intl.string(U.t.ssrVzG),
@@ -996,7 +996,7 @@ let t8 = new t6(
                               })(e);
                       }
                   })(i);
-                  null != s && t5(s, { priority: 2, duration: tX });
+                  null != s && t3(s, { priority: 2, duration: tX });
               },
               OVERLAY_SET_INPUT_LOCKED: function (e) {
                   let { locked: t } = e;
@@ -1135,7 +1135,7 @@ let t8 = new t6(
                                   })(e, n, l, i);
                           }
                           if (null == s) return !1;
-                          let a = t5(s, { priority: 2, expirationExternallyManaged: !0, channelId: e.id });
+                          let a = t3(s, { priority: 2, expirationExternallyManaged: !0, channelId: e.id });
                           return (null != a && tq(a, !1, tJ), !0);
                       })(i, n, s);
                       if (!1 !== e) return e;
@@ -1148,7 +1148,7 @@ let t8 = new t6(
                       !(0, tm.lx)(n, t)
                   )
                       return !1;
-                  t5(
+                  t3(
                       (function (e, t, n, i) {
                           let { icon: s, title: a, body: o } = (0, tm.TB)(e, t, n),
                               { trackView: r, trackClick: d } = tf(eD.KS.TextChat, {
@@ -1208,7 +1208,7 @@ let t8 = new t6(
               CALL_UPDATE: t2,
               CALL_DELETE: function (e) {
                   let { channelId: t } = e;
-                  t0(t3(t));
+                  t0(t5(t));
               },
               ACTIVITY_USER_ACTION: function (e) {
                   let t,
@@ -1247,14 +1247,14 @@ let t8 = new t6(
                                   },
                               };
                           })(i, a)),
-                      null != t && void t5(t, { priority: 2, type: 0 }))
+                      null != t && void t3(t, { priority: 2, type: 0 }))
                   );
               },
               CLIPS_SAVE_CLIP_START: function (e) {
-                  "manual" === e.clipMethod && t5(tG(U.intl.string(U.t.NBMK9m)));
+                  "manual" === e.clipMethod && t3(tG(U.intl.string(U.t.NBMK9m)));
               },
               CLIPS_SAVE_CLIP_ERROR: function () {
-                  t5(tG(U.intl.string(U.t["1ZbZuh"])));
+                  t3(tG(U.intl.string(U.t["1ZbZuh"])));
               },
               STREAM_START: function (e) {
                   let t = (function () {
@@ -1283,7 +1283,7 @@ let t8 = new t6(
                           },
                       };
                   })();
-                  null != t && t5(t);
+                  null != t && t3(t);
               },
           },
 );
@@ -1805,7 +1805,7 @@ var np = n(193408),
     nq = n(834730),
     n0 = n(220540);
 let n1 = 0;
-function n3(e) {
+function n5(e) {
     switch (e) {
         case ey.G6Q.TOP_LEFT:
             return U.intl.string(U.t.xlchpU);
@@ -1819,14 +1819,14 @@ function n3(e) {
             return U.intl.string(U.t.AlY4Za);
     }
 }
-let n5 = [ey.G6Q.DISABLED, ey.G6Q.TOP_LEFT, ey.G6Q.TOP_RIGHT, ey.G6Q.BOTTOM_LEFT, ey.G6Q.BOTTOM_RIGHT];
+let n3 = [ey.G6Q.DISABLED, ey.G6Q.TOP_LEFT, ey.G6Q.TOP_RIGHT, ey.G6Q.BOTTOM_LEFT, ey.G6Q.BOTTOM_RIGHT];
 function n2(e) {
     let { position: t, onChange: n } = e,
         [i] = a.useState(() => `notification-position-selector-${n1++}`),
         s =
             t === ey.G6Q.DISABLED
                 ? U.intl.string(U.t.R6LxVf)
-                : U.intl.formatToPlainString(U.t["XXHDM/"], { position: n3(t) });
+                : U.intl.formatToPlainString(U.t["XXHDM/"], { position: n5(t) });
     return (0, l.jsxs)("div", {
         children: [
             (0, l.jsx)(nQ.vN, {
@@ -1834,7 +1834,7 @@ function n2(e) {
                 offset: -2,
                 children: (0, l.jsx)("div", {
                     className: v()(n0.iE, { [n0.wX]: t === ey.G6Q.DISABLED }),
-                    children: n5.map((e) =>
+                    children: n3.map((e) =>
                         (0, l.jsxs)(
                             "label",
                             {
@@ -1847,7 +1847,7 @@ function n2(e) {
                                     [n0.RV]: e === ey.G6Q.BOTTOM_LEFT,
                                 }),
                                 children: [
-                                    n3(e),
+                                    n5(e),
                                     e === ey.G6Q.DISABLED
                                         ? (0, l.jsx)(n$.DenyIcon, {
                                               size: "md",
@@ -2392,7 +2392,7 @@ var iE = n(465532),
     ib = n(692051),
     iR = n(451909),
     iw = n(926262),
-    iL = n(730276),
+    iL = n(875282),
     iM = n(118517),
     ik = n(853145),
     iP = n(522556),
@@ -2425,15 +2425,15 @@ function i1(e) {
             return eD.Li.TOP;
     }
 }
-var i3 = n(620505);
-let i5 = Object.values(eD.Li).map((e) => 100 * e),
-    i2 = i5.map((e, t) => ({ value: t }));
+var i5 = n(620505);
+let i3 = Object.values(eD.Li).map((e) => 100 * e),
+    i2 = i3.map((e, t) => ({ value: t }));
 class i6 extends a.PureComponent {
     initialIndex = (function (e) {
         let t = 0;
         return (
-            i5.forEach((n, i) => {
-                Math.abs(n - e) < Math.abs(i5[t] - e) && (t = i);
+            i3.forEach((n, i) => {
+                Math.abs(n - e) < Math.abs(i3[t] - e) && (t = i);
             }),
             t
         );
@@ -2447,19 +2447,19 @@ class i6 extends a.PureComponent {
     }
     render() {
         return (0, l.jsx)("div", {
-            className: i3.kL,
+            className: i5.kL,
             children: (0, l.jsx)("div", {
-                className: i3.xJ,
+                className: i5.xJ,
                 children: (0, l.jsx)(i0.A, {
                     label: U.intl.string(U.t.OVovCb),
                     defaultValue: this.initialIndex,
                     minValue: 0,
                     maxValue: i2.length - 1,
-                    onChangeEnd: (e) => this.handleUpdateBackgroundOpacity(i5[e]),
-                    onChange: (e) => this.handlePreviewBackgroundOpacity(i5[e]),
+                    onChangeEnd: (e) => this.handleUpdateBackgroundOpacity(i3[e]),
+                    onChange: (e) => this.handlePreviewBackgroundOpacity(i3[e]),
                     marks: i2,
                     snapToMarks: !0,
-                    formatValue: (e) => `${i5[e]}%`,
+                    formatValue: (e) => `${i3[e]}%`,
                 }),
             }),
         });
@@ -3669,7 +3669,7 @@ class s1 extends a.PureComponent {
               });
     }
 }
-let s3 = r.Ay.connectStores([e9.A, ts.default], (e) => {
+let s5 = r.Ay.connectStores([e9.A, ts.default], (e) => {
     let { widgetId: t } = e,
         n = e9.A.getWidget(t),
         i = ts.default.getActiveRegions();
@@ -3681,13 +3681,13 @@ let s3 = r.Ay.connectStores([e9.A, ts.default], (e) => {
         isActiveRegion: null != n && n.type === ey.uss.TEXT && i.has(ey.ajI.TEXT_WIDGET),
     };
 })(s1);
-function s5(e, t) {
-    return (0, l.jsx)(s3, { widgetId: e, layoutSize: t }, e);
+function s3(e, t) {
+    return (0, l.jsx)(s5, { widgetId: e, layoutSize: t }, e);
 }
 let s2 = r.Ay.connectStores([e9.A, tl.A], () => ({
     layout: e9.A.getLayout(Q.YU) ?? void 0,
     layoutSize: tl.A.windowSize(),
-    renderWidget: s5,
+    renderWidget: s3,
 }))(nn);
 var s6 = n(806163),
     s8 = n(778858),
@@ -3813,7 +3813,7 @@ class lg extends a.Component {
         es.default.isFocusedPidOutOfProcess() ? this.forceUpdate() : this.debouncedForceUpdate();
     };
     componentDidMount() {
-        (ei.A.startSession(), e3.A.initialize(), eX.A.initialize(), e5.A.initialize());
+        (ei.A.startSession(), e5.A.initialize(), eX.A.initialize(), e3.A.initialize());
     }
     componentDidUpdate(e) {
         let { initialized: t } = this.props;
@@ -3900,9 +3900,9 @@ class lg extends a.Component {
             window.removeEventListener("keydown", this.onKeyDownGlobal, !0),
             window.removeEventListener("keyup", this.onKeyUpGlobal, !0),
             this.props.locked && window.removeEventListener("contextmenu", lc, !1),
-            e3.A.terminate(),
+            e5.A.terminate(),
             eX.A.terminate(),
-            e5.A.terminate());
+            e3.A.terminate());
     }
     activeKeyEventShapes = [];
     lockEventShape = (0, tr.pi)(this.props.keybindKeyCodes);
