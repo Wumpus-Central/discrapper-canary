@@ -82,9 +82,10 @@ class S extends i.Ay.Store {
 }
 let N = new S(r.h, {
     CONJURE_SERVER_OVERLAY_WIDGETS_FETCH_SUCCESS: function (e) {
-        let { projects: t } = e,
-            n = t.filter(l.j);
-        ((E = 0 === n.length ? c : n), (A = !0), (f = 0), m());
+        let { projects: t, projectIds: n } = e,
+            i = null != n ? new Set([...n, ...t.map((e) => e.id)]) : null,
+            r = [...(null != i ? E.filter((e) => !i.has(e.id)) : []), ...t.filter(l.j)];
+        ((E = 0 === r.length ? c : r), (A = !0), (f = 0), m());
     },
     CONJURE_SERVER_OVERLAY_WIDGETS_FETCH_FAIL: function () {
         f++;

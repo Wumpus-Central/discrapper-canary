@@ -34,8 +34,8 @@ a.d(
                     a.e(773144),
                     a.e(944047),
                     a.e(411594),
-                    a.e(64098),
-                ]).then(a.bind(a, 525369));
+                    a.e(310194),
+                ]).then(a.bind(a, 655817));
                 return (a) => (0, r.jsx)(i, { ...a, project: e, currentGuildId: t, shareTicket: s });
             });
         },

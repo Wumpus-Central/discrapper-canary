@@ -18490,7 +18490,7 @@ let xa = (0, h.E2)(f.X.OVERLAY_VOICE_WIDGET_PREVIEW, {
         buildLayout: () => [xa, T6, T4, T5, xn],
     });
 var xu = n(667419),
-    xc = n(776162),
+    xc = n(36620),
     xd = n(499466),
     xm = n(934058),
     xg = n(630398),
@@ -18537,7 +18537,7 @@ let xS = (0, h.FW)(f.X.OVERLAY_WIDGETS_LIST, {
             (x.useEffect(() => {
                 t && (0, xA.listMyProjects)();
             }, [t]),
-                (0, xg.A)({ refetchOnMount: !0 }));
+                (0, xg.A)({ enabledOnly: !1 }));
             let i = t ? e : xh;
             return 0 === i.length && 0 === n.length
                 ? null

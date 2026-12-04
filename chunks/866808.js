@@ -39,14 +39,17 @@ function m(e) {
         p(new Set([...r, ...a])));
 }
 function g(e) {
-    let { projects: t } = e,
-        n = new Set(t.map((e) => e.application_id));
+    let { projects: t, projectIds: n } = e,
+        i = new Set(t.map((e) => e.application_id)),
+        r = null != n ? new Set(n) : null;
     p(
         I((e) => {
             let {
-                meta: { applicationId: t, guildId: i },
+                meta: { applicationId: t, projectId: n, guildId: a },
             } = e;
-            return null != i && !n.has(t) && null == d.A.getGuild(i) && !o.A.isUnavailable(i);
+            return (
+                null != a && (null == r || r.has(n)) && !i.has(t) && null == d.A.getGuild(a) && !o.A.isUnavailable(a)
+            );
         }),
     );
 }

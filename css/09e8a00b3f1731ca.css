@@ -1,15 +1,3 @@
-.notification_U6UPzL {
-    position: relative
-}
-
-.icon_U6UPzL {
-    border-radius: var(--radius-sm);
-    height: 40px;
-    -o-object-fit: cover;
-    object-fit: cover;
-    width: 40px
-}
-
 .nowPlayingNotification_LCQ2_0 {
     align-items: center;
     display: flex;
@@ -94,4 +82,4 @@
     color: var(--interactive-text-active)
 }
 
-/*# sourceMappingURL=71b566414f9611b1.css.map*/
+/*# sourceMappingURL=09e8a00b3f1731ca.css.map*/

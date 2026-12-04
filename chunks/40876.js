@@ -356,6 +356,7 @@ let r = {
         ],
         inlineRequire: () => n(294278).A,
     },
+    PollsInteractionManager: { actions: ["LOGOUT"], inlineRequire: () => n(762606).A },
     OverlayBridgeManager: {
         actions: __OVERLAY__
             ? ["OVERLAY_RELAY_CLICK_ZONE_CLICKED"]
