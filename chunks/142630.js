@@ -38,7 +38,7 @@ var r = i(477900),
     k = i(792996),
     P = i(43850);
 let V = { x: 0, y: 0 };
-function F(e, t) {
+function U(e, t) {
     let i = (function (e) {
         switch (e) {
             case j.HL.BANNER:
@@ -65,7 +65,7 @@ function F(e, t) {
           ? { width: i.width, height: i.width / t }
           : { width: i.height * t, height: i.height };
 }
-function U(e) {
+function F(e) {
     let { zoomRatio: t, imageRotation: i, imageTransformCoordinates: r } = e;
     return 1 !== t || 0 !== i || 0 !== r.x || 0 !== r.y;
 }
@@ -96,7 +96,7 @@ function K(e, t) {
                 ...e,
                 isDragging: !1,
                 imageTransformCoordinates: t.imageTransformCoordinates,
-                hasImageEdits: U({
+                hasImageEdits: F({
                     zoomRatio: e.zoomRatio,
                     imageRotation: e.imageRotation,
                     imageTransformCoordinates: t.imageTransformCoordinates,
@@ -110,7 +110,7 @@ function K(e, t) {
                 imageDimensions: t.imageDimensions ?? e.imageDimensions,
                 cropDimensions: t.cropDimensions ?? e.cropDimensions,
                 dragBoundaries: t.dragBoundaries ?? e.dragBoundaries,
-                hasImageEdits: U({
+                hasImageEdits: F({
                     zoomRatio: e.zoomRatio,
                     imageRotation: t.imageRotation,
                     imageTransformCoordinates: t.imageTransformCoordinates,
@@ -122,7 +122,7 @@ function K(e, t) {
                 imageTransformCoordinates: t.imageTransformCoordinates,
                 zoomRatio: t.zoomRatio,
                 dragBoundaries: t.dragBoundaries,
-                hasImageEdits: U({
+                hasImageEdits: F({
                     zoomRatio: t.zoomRatio,
                     imageRotation: e.imageRotation,
                     imageTransformCoordinates: t.imageTransformCoordinates,
@@ -137,7 +137,7 @@ function K(e, t) {
                 imageTransformCoordinates: t.imageTransformCoordinates,
                 imageRotation: t.imageRotation,
                 zoomRatio: t.zoomRatio,
-                hasImageEdits: U({
+                hasImageEdits: F({
                     zoomRatio: t.zoomRatio,
                     imageRotation: t.imageRotation,
                     imageTransformCoordinates: t.imageTransformCoordinates,
@@ -169,7 +169,7 @@ i.d(
                     originalAsset: n,
                     transitionState: v,
                     onCrop: B,
-                    onClose: U,
+                    onClose: F,
                     uploadType: Q = j.HL.AVATAR,
                     showUpsellHeader: X = !1,
                     analyticsPage: Y,
@@ -217,11 +217,11 @@ i.d(
             let ek = ec.right > 0 ? Math.round(50 + (eh.x / ec.right) * 50) : 50,
                 eP = ec.top > 0 ? Math.round(50 - (eh.y / ec.top) * 50) : 50,
                 eV = 2 * ec.right + ed.width,
-                eF = 2 * ec.top + ed.height,
-                eU = eV > 0 ? Math.round(((ec.right - eh.x) / eV) * 100) : 0,
+                eU = 2 * ec.top + ed.height,
+                eF = eV > 0 ? Math.round(((ec.right - eh.x) / eV) * 100) : 0,
                 e$ = eV > 0 ? Math.round(((ec.right + eh.x) / eV) * 100) : 0,
-                eK = eF > 0 ? Math.round(((ec.top - eh.y) / eF) * 100) : 0,
-                eQ = eF > 0 ? Math.round(((ec.top + eh.y) / eF) * 100) : 0;
+                eK = eU > 0 ? Math.round(((ec.top - eh.y) / eU) * 100) : 0,
+                eQ = eU > 0 ? Math.round(((ec.top + eh.y) / eU) * 100) : 0;
             a.useEffect(() => {
                 eL &&
                     X &&
@@ -370,7 +370,7 @@ i.d(
                     }
                 }, [ed, e0, em, eg, eX]),
                 e3 = a.useCallback(() => {
-                    let e = F(Q);
+                    let e = U(Q);
                     return e.width !== e.height;
                 }, [Q]),
                 e4 = a.useCallback(() => {
@@ -434,7 +434,7 @@ i.d(
                     if (null == et.current) return;
                     eC(!0);
                     let a = et.current,
-                        o = F(Q, Z);
+                        o = U(Q, Z);
                     if (eM)
                         try {
                             let { result: e, cancelFn: n } = await (0, M.ny)({
@@ -489,15 +489,15 @@ i.d(
                         },
                     }),
                         eC(!1),
-                        await U());
-                }, [q, Z, ed, ec, t, eA, eg, eM, U, B, n, Q, ef]),
+                        await F());
+                }, [q, Z, ed, ec, t, eA, eg, eM, F, B, n, Q, ef]),
                 e7 = a.useCallback(async () => {
                     if (null != eo.current) {
                         (eo.current(), (eo.current = null), eC(!1));
                         return;
                     }
-                    await U();
-                }, [U]);
+                    await F();
+                }, [F]);
             (a.useEffect(
                 () => (
                     window.addEventListener("mouseup", eZ),
@@ -532,18 +532,11 @@ i.d(
                     }),
                     actions: [
                         { text: k.intl.string(k.t["9TG40l"]), onClick: e7, variant: "secondary" },
-                        {
-                            text: k.intl.string(k.t.ZSHmKD),
-                            onClick: e8,
-                            variant: "primary",
-                            autoFocus: !1,
-                            loading: eT,
-                            disabled: eH,
-                        },
+                        { text: k.intl.string(k.t.ZSHmKD), onClick: e8, variant: "primary", loading: eT, disabled: eH },
                     ],
                     transitionState: v,
                     returnRef: J,
-                    onClose: U,
+                    onClose: F,
                     children: [
                         X &&
                             !tt &&
@@ -589,7 +582,7 @@ i.d(
                                                                     step: 1,
                                                                     "aria-valuetext": k.intl.formatToPlainString(
                                                                         k.t["8drK3z"],
-                                                                        { leftValue: eU, rightValue: e$ },
+                                                                        { leftValue: eF, rightValue: e$ },
                                                                     ),
                                                                     disabled: eH,
                                                                     onFocus: () => eS("x"),
