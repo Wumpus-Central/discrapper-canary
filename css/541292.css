@@ -243,6 +243,7 @@
     border-radius: var(--radius-sm);
     display: flex;
     gap: var(--space-8);
+    min-height: var(--custom-expression-picker-inspector-height);
     padding: var(--space-8)
 }
 
@@ -353,6 +354,10 @@
 
 .wrapper_OqO3ZE:not(:has(>.categoryList_OqO3ZE)) .listWrapper_OqO3ZE {
     border-start-start-radius: 0
+}
+
+.wrapper_OqO3ZE:has(>:is(.inspector_OqO3ZE, .keybindHint_OqO3ZE)) {
+    --custom-expression-picker-floating-upsell-bottom: calc(var(--space-8) + var(--custom-expression-picker-inspector-height) + var(--space-8))
 }
 
 .wrapper_OqO3ZE:has(>.inspector_OqO3ZE) .listWrapper_OqO3ZE:after {
@@ -971,4 +976,4 @@
     border-color: Highlight
 }
 
-/*# sourceMappingURL=541292.20b2c3647a63b3b3.css.map*/
+/*# sourceMappingURL=541292.c9570054111f187f.css.map*/

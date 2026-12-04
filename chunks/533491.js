@@ -232,7 +232,7 @@ function ee(e) {
             eG(!1);
         }, []),
         ek = ey && U,
-        eP = ek && "badge" === ea;
+        eP = "badge" === ea && (ek || B);
     function ew(e) {
         (eE &&
             !eN &&

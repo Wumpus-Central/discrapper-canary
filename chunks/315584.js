@@ -10,5 +10,4 @@ e.exports = {
     jl: "categorySectionCollapsed_jerwYp",
     YD: "categorySectionLast_jerwYp",
     T5: "categorySectionNitroDivider_jerwYp",
-    ij: "wishlistButton_jerwYp",
 };

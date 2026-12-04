@@ -417,6 +417,17 @@
     margin-inline-start: 0
 }
 
+.wishlistButton_re8xnR {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--control-secondary-background-hover);
+    border: 1px solid var(--control-secondary-border-hover)
+}
+
+.floatingUpsellSlot_re8xnR {
+    display: contents
+}
+
 .tileSkeleton_6FoSux {
     background-color: var(--background-mod-subtle);
     border-radius: var(--radius-sm)
@@ -995,4 +1006,4 @@
     top: 0
 }
 
-/*# sourceMappingURL=163367.022fb409a6622c77.css.map*/
+/*# sourceMappingURL=163367.ce1d7c84c7475b67.css.map*/

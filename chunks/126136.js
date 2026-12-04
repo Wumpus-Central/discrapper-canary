@@ -1,19 +1,23 @@
 var i = n(621466);
-function s(e) {
+let s = "data-expression-picker-floating-upsell";
+function l(e) {
     let { inspectedExpressionPosition: t } = e.getState();
     null != t.source && (e.setInspectedExpressionPosition(t.columnIndex, t.rowIndex), e.setSearchPlaceholder(null));
 }
-function l(e) {
-    return (0, i.vq)(e.target, Element) && null == e.target.closest('[role="row"]');
+function r(e) {
+    return (
+        (0, i.vq)(e.target, Element) && null == e.target.closest('[role="row"]') && null == e.target.closest(`[${s}]`)
+    );
 }
 n.d(
     t,
     {},
     {
         Hn: function (e, t) {
-            l(t) && s(e);
+            r(t) && l(e);
         },
-        J2: l,
-        Uf: s,
+        J2: r,
+        Uf: l,
+        se: s,
     },
 );
