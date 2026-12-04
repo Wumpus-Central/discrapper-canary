@@ -5734,6 +5734,47 @@
     }
   },
   {
+    "name": "2026-11-phoenix-rollout",
+    "kind": "user",
+    "defaultConfig": {
+      "forcedClient": null
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "forcedClient": null
+      },
+      "2": {
+        "forcedClient": null
+      }
+    }
+  },
+  {
+    "name": "2026-11-phoenix-switch-entrypoint",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false,
+      "requiresNitro": true
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true,
+        "requiresNitro": false
+      },
+      "2": {
+        "enabled": true,
+        "requiresNitro": true
+      }
+    }
+  },
+  {
     "name": "2026-11-premium-group-continuation-40",
     "kind": "user",
     "defaultConfig": false,

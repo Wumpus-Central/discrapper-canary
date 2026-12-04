@@ -43,6 +43,10 @@ var i,
         (i.APP_GET_SYSTEM_UI_DIRECTION_SYNC = "DISCORD_APP_GET_SYSTEM_UI_DIRECTION_SYNC"),
         (i.APP_GET_OPEN_ON_START = "DISCORD_APP_GET_OPEN_ON_START"),
         (i.APP_UPDATE_PHOENIX = "DISCORD_APP_UPDATE_PHOENIX"),
+        (i.APP_BEGIN_DISTRIBUTION_SWITCH = "DISCORD_APP_BEGIN_DISTRIBUTION_SWITCH"),
+        (i.APP_FINISH_DISTRIBUTION_SWITCH = "DISCORD_APP_FINISH_DISTRIBUTION_SWITCH"),
+        (i.APP_IS_PHOENIX_INSTALLED = "DISCORD_APP_IS_PHOENIX_INSTALLED"),
+        (i.APP_SELECT_LAUNCHER_DISTRIBUTION = "DISCORD_APP_SELECT_LAUNCHER_DISTRIBUTION"),
         (i.APP_CAN_INSTALL_PHOENIX = "DISCORD_APP_CAN_INSTALL_PHOENIX"),
         (i.CLIPBOARD_COPY = "DISCORD_CLIPBOARD_COPY"),
         (i.CLIPBOARD_CUT = "DISCORD_CLIPBOARD_CUT"),
@@ -814,6 +818,11 @@ let Y = {
             T.gpuSettings.setChromiumSwitches(e);
         },
         updatePhoenix: () => T?.app.updatePhoenix?.() ?? Promise.resolve(void 0),
+        canSwitchDistribution: () => "function" == typeof T?.app.beginDistributionSwitch,
+        beginDistributionSwitch: (e) => T?.app.beginDistributionSwitch?.(e) ?? Promise.resolve(void 0),
+        finishDistributionSwitch: (e) => T?.app.finishDistributionSwitch?.(e) ?? Promise.resolve(),
+        isPhoenixInstalled: () => T?.app.isPhoenixInstalled?.() ?? Promise.resolve(void 0),
+        selectLauncherDistribution: (e) => T?.app.selectLauncherDistribution?.(e) ?? Promise.resolve(void 0),
         async canInstallPhoenix() {
             let e = T?.app;
             return e?.updatePhoenix != null && null != e.canInstallPhoenix && (await e.canInstallPhoenix()) === !0;
