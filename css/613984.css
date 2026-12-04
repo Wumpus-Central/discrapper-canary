@@ -150,7 +150,10 @@
 .headerIcon_PqimkX {
     align-items: center;
     color: var(--custom-expression-picker-section-icon-color, var(--icon-muted));
-    display: flex
+    display: flex;
+    flex: none;
+    height: var(--space-16);
+    width: var(--space-16)
 }
 
 .interactive_PqimkX:hover .headerIcon_PqimkX {
@@ -189,6 +192,106 @@
 
 .enable-forced-colors .interactive_PqimkX:hover {
     color: ButtonText
+}
+
+.section_rV69ht:hover {
+    --custom-expression-picker-section-label-color: var(--text-default);
+    --custom-expression-picker-section-icon-color: var(--icon-default)
+}
+
+.stickyHeader_rV69ht {
+    position: sticky;
+    top: 0;
+    z-index: 2
+}
+
+.stickyHeader_rV69ht:before {
+    background-color: var(--custom-expression-picker-list-background);
+    content: "";
+    inset: 0 0 calc(var(--space-8)*-1);
+    -webkit-mask-image: linear-gradient(180deg, currentColor 60%, 85%, transparent);
+    mask-image: linear-gradient(180deg, currentColor 60%, 85%, transparent);
+    pointer-events: none;
+    position: absolute;
+    z-index: -1
+}
+
+.sectionGuildIcon_rV69ht {
+    --custom-guild-tile-radius: var(--radius-xs)
+}
+
+.full-motion .sectionOpening_rV69ht>:not(.stickyHeader_rV69ht, [data-expression-section-footer]) {
+    animation: expression-picker-rows-in_rV69ht .2s cubic-bezier(.22, 1, .36, 1) both;
+    animation-delay: var(--custom-expression-picker-row-delay, 0s);
+    transform-origin: top center
+}
+
+.sectionOpening_rV69ht>:nth-child(3) {
+    --custom-expression-picker-row-delay: 10ms
+}
+
+.sectionOpening_rV69ht>:nth-child(4) {
+    --custom-expression-picker-row-delay: 20ms
+}
+
+.sectionOpening_rV69ht>:nth-child(5) {
+    --custom-expression-picker-row-delay: 30ms
+}
+
+.sectionOpening_rV69ht>:nth-child(6) {
+    --custom-expression-picker-row-delay: 40ms
+}
+
+.sectionOpening_rV69ht>:nth-child(7) {
+    --custom-expression-picker-row-delay: 50ms
+}
+
+.sectionOpening_rV69ht>:nth-child(8) {
+    --custom-expression-picker-row-delay: 60ms
+}
+
+.sectionOpening_rV69ht>:nth-child(9) {
+    --custom-expression-picker-row-delay: 70ms
+}
+
+.sectionOpening_rV69ht>:nth-child(10) {
+    --custom-expression-picker-row-delay: 80ms
+}
+
+.sectionOpening_rV69ht>:nth-child(11) {
+    --custom-expression-picker-row-delay: 90ms
+}
+
+.sectionOpening_rV69ht>:nth-child(12) {
+    --custom-expression-picker-row-delay: 100ms
+}
+
+.sectionOpening_rV69ht>:nth-child(13) {
+    --custom-expression-picker-row-delay: 110ms
+}
+
+.sectionOpening_rV69ht>:nth-child(n+14) {
+    --custom-expression-picker-row-delay: 120ms
+}
+
+.full-motion .sectionClosing_rV69ht>:not(.stickyHeader_rV69ht, [data-expression-section-footer]) {
+    animation: expression-picker-rows-out_rV69ht .12s ease-in both;
+    pointer-events: none;
+    transform-origin: top center
+}
+
+@keyframes expression-picker-rows-in_rV69ht {
+    0% {
+        opacity: 0;
+        scale: .96
+    }
+}
+
+@keyframes expression-picker-rows-out_rV69ht {
+    to {
+        opacity: 0;
+        scale: .96
+    }
 }
 
 .sectionNitroLocked_re8xnR {
@@ -354,9 +457,9 @@
 }
 
 .guildAcronym_YImZbI {
-    overflow: hidden;
-    text-align: center;
-    text-overflow: ellipsis
+    flex: none;
+    scale: var(--custom-guild-acronym-scale, 1);
+    white-space: nowrap
 }
 
 .lockBadge_YImZbI {
@@ -537,6 +640,7 @@
 }
 
 .glow_VJxm5P {
+    clip-path: inset(0 round calc(var(--radius-sm) - 1px));
     filter: blur(12px);
     inset: 0;
     opacity: .2;
@@ -604,34 +708,6 @@
 .icon_TkUUKk {
     height: 12px;
     width: 12px
-}
-
-.section_rV69ht:hover {
-    --custom-expression-picker-section-label-color: var(--text-default);
-    --custom-expression-picker-section-icon-color: var(--icon-default)
-}
-
-.stickyHeader_rV69ht {
-    position: sticky;
-    top: 0;
-    z-index: 2
-}
-
-.stickyHeader_rV69ht:before {
-    background-color: var(--custom-expression-picker-list-background);
-    content: "";
-    inset: 0 0 calc(var(--space-8)*-1);
-    -webkit-mask-image: linear-gradient(180deg, currentColor 60%, 85%, transparent);
-    mask-image: linear-gradient(180deg, currentColor 60%, 85%, transparent);
-    pointer-events: none;
-    position: absolute;
-    z-index: -1
-}
-
-.sectionGuildIcon_rV69ht {
-    --custom-guild-tile-radius: var(--radius-xs);
-    height: var(--space-16);
-    width: var(--space-16)
 }
 
 .root_QkVRhi {
@@ -900,4 +976,4 @@
     top: 0
 }
 
-/*# sourceMappingURL=613984.a14acd6e9dc05053.css.map*/
+/*# sourceMappingURL=613984.3bc679eb303d0bfa.css.map*/

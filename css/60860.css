@@ -28,12 +28,23 @@
 .header_pqm5Ls.header_pqm5Ls {
     --custom-expression-picker-section-label-color: var(--text-muted);
     --custom-expression-picker-section-icon-color: var(--icon-muted);
-    background-color: var(--custom-expression-picker-list-background);
     box-sizing: border-box;
     height: var(--space-40);
     padding-block: 0 var(--space-8);
     padding-inline: 0 var(--space-8);
-    z-index: 2
+    z-index: 5
+}
+
+.header_pqm5Ls.header_pqm5Ls:before {
+    background-color: var(--custom-expression-picker-list-background);
+    content: "";
+    inset-block: 0 calc(var(--space-8)*-1);
+    inset-inline: calc(var(--space-16)*-1);
+    -webkit-mask-image: linear-gradient(180deg, currentColor 60%, 85%, transparent);
+    mask-image: linear-gradient(180deg, currentColor 60%, 85%, transparent);
+    pointer-events: none;
+    position: absolute;
+    z-index: -1
 }
 
 .header_pqm5Ls.header_pqm5Ls:hover {
@@ -788,4 +799,4 @@
     border-color: Highlight
 }
 
-/*# sourceMappingURL=60860.b72b78ecc21d47bc.css.map*/
+/*# sourceMappingURL=60860.399ef2a02f30c6f2.css.map*/

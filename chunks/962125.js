@@ -136,6 +136,14 @@ let d = r.memo((e) => {
                     { animate: n = !1 } = t;
                 F.current?.scrollTo({ to: e, animate: n });
             },
+            scrollToSync: (e) => {
+                let n = F.current?.getScrollerNode(),
+                    l = c(F);
+                if (null == n || null == l) return;
+                (l.cancelAnimationFrame(D.current), (n.scrollTop = e));
+                let { scrollTop: r } = n;
+                ((_.current = r), t?.(r), w(r));
+            },
             scrollRowIntoView: function (e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                     { animate: n = !1, offset: l = 0 } = t,
@@ -178,7 +186,7 @@ let d = r.memo((e) => {
             getScrollerNode: () => F.current?.getScrollerNode(),
             scrollIntoViewNode: (e) => F.current?.scrollIntoViewNode({ node: e }),
         }),
-        [U, N, K, R],
+        [U, N, K, R, t],
     );
     let { visibleItems: z, listOffset: Q } = r.useMemo(() => {
             if (-1 === R || -1 === T) return { visibleItems: null, listOffset: 0 };

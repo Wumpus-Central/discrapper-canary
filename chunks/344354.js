@@ -137,6 +137,10 @@ let K = (0, V.throttle)(
                         for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
                         return I.current?.scrollTo(...t);
                     },
+                    scrollToSync: function () {
+                        for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+                        return I.current?.scrollToSync(...t);
+                    },
                     getRowDescriptors: () => I.current?.getRowDescriptors() ?? [],
                     getSectionDescriptors: () => I.current?.getSectionDescriptors() ?? [],
                     scrollToSectionTop: function () {

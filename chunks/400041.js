@@ -1,49 +1,62 @@
 var i = n(477900);
 n(582128);
-var s = n(503698),
-    l = n.n(s),
-    r = n(834730),
-    a = n(194261),
-    o = n(260509),
-    c = n(69379);
+var l = n(503698),
+    s = n.n(l),
+    r = n(206471),
+    a = n(834730),
+    o = n(194261),
+    c = n(682163),
+    u = n(260509),
+    d = n(69379);
+let m = "body-xs/medium",
+    f = r.n.find((e) => e.name === m)?.size ?? 12,
+    g = Object.values(c.DN).sort((e, t) => c.iu[e] - c.iu[t]);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let {
-                    className: t,
-                    guild: n,
-                    isSelected: s = !0,
-                    shouldAnimate: u = !0,
-                    isLocked: d = !1,
-                    size: m = 40,
+            let t,
+                n,
+                {
+                    className: l,
+                    guild: r,
+                    isSelected: E = !0,
+                    shouldAnimate: h = !0,
+                    isLocked: I = !1,
+                    size: p = 40,
                 } = e,
-                f = (0, o.Iv)(n, m, u && s);
+                A = (0, u.Iv)(r, p, h && E),
+                x = (0, u.Rb)(r);
             return (0, i.jsxs)("div", {
-                className: l()(c.Vs, t),
+                className: s()(d.Vs, l),
                 children: [
                     (0, i.jsx)("div", {
-                        className: c.Kk,
+                        className: d.Kk,
                         children:
-                            null == f
-                                ? (0, i.jsx)(r.E, {
-                                      variant: "body-xs/medium",
+                            null == A
+                                ? (0, i.jsx)(a.E, {
+                                      variant: m,
                                       color: "text-default",
-                                      className: c.Hj,
-                                      children: (0, o.Rb)(n),
+                                      className: d.Hj,
+                                      style: {
+                                          "--custom-guild-acronym-scale":
+                                              ((t = g.filter((e) => c.iu[e] <= p).pop() ?? c.DN.SMOL),
+                                              Math.min(1, ((n = c.s[t])[x.length] ?? n[n.length - 1]) / f)),
+                                      },
+                                      children: x,
                                   })
-                                : (0, i.jsx)("img", { alt: n.name, src: f, className: c.Sl }),
+                                : (0, i.jsx)("img", { alt: r.name, src: A, className: d.Sl }),
                     }),
-                    d
+                    I
                         ? (0, i.jsx)("div", {
-                              className: c.NE,
-                              children: (0, i.jsx)(a.LockIcon, {
+                              className: d.NE,
+                              children: (0, i.jsx)(o.LockIcon, {
                                   size: "custom",
                                   color: "currentColor",
                                   width: 10,
                                   height: 10,
-                                  className: c.hz,
+                                  className: d.hz,
                               }),
                           })
                         : null,
