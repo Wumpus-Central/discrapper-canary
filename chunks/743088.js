@@ -9,8 +9,8 @@ var n = l(477900),
     d = l(664947),
     u = l(674008),
     m = l(674725),
-    g = l(575359),
-    h = l(192308),
+    h = l(575359),
+    g = l(192308),
     x = l(673383),
     f = l(534514),
     p = l(834730),
@@ -87,12 +87,12 @@ function y(e) {
         }),
     });
 }
-var v = l(503698),
-    S = l.n(v),
+var S = l(503698),
+    v = l.n(S),
     I = l(333007),
     T = l(559106),
-    E = l(516521),
-    C = l(939249),
+    C = l(516521),
+    E = l(939249),
     P = l(958583),
     B = l(909639),
     z = l(652180),
@@ -106,8 +106,8 @@ function k(e) {
         o = r.useRef(null),
         c = r.useRef(void 0),
         [d, u] = r.useState(0),
-        [m, g] = r.useState("idle");
-    function h(e, t) {
+        [m, h] = r.useState("idle");
+    function g(e, t) {
         let l = i.current[0],
             n = i.current[t];
         return null == l || null == n ? null : Math.min(n.offsetLeft - l.offsetLeft, e.scrollWidth - e.clientWidth);
@@ -117,7 +117,7 @@ function k(e) {
             l = 1 / 0;
         return (
             B.G.forEach((n, r) => {
-                let i = h(e, r);
+                let i = g(e, r);
                 if (null == i) return;
                 let a = Math.abs(i - e.scrollLeft);
                 a <= l && ((t = r), (l = a));
@@ -126,7 +126,7 @@ function k(e) {
         );
     }
     function f() {
-        (window.clearTimeout(c.current), (o.current = null), g("idle"));
+        (window.clearTimeout(c.current), (o.current = null), h("idle"));
     }
     return (
         r.useEffect(() => () => window.clearTimeout(c.current), []),
@@ -135,10 +135,10 @@ function k(e) {
             children: [
                 (0, n.jsx)(T.vN, {
                     offset: A,
-                    children: (0, n.jsx)(E.zC, {
+                    children: (0, n.jsx)(C.zC, {
                         ref: l,
                         orientation: "horizontal",
-                        className: S()(M.XG, { [M.cB]: "dragging" === m, [M.Ni]: "settling" === m }),
+                        className: v()(M.XG, { [M.cB]: "dragging" === m, [M.Ni]: "settling" === m }),
                         role: "region",
                         "aria-label": b.intl.string(z.default.Tt5YbA),
                         tabIndex: 0,
@@ -159,7 +159,7 @@ function k(e) {
                                     startIndex: x(t),
                                 }),
                                 f(),
-                                g("dragging"));
+                                h("dragging"));
                         },
                         onPointerMove: function (e) {
                             let t = a.current,
@@ -178,10 +178,10 @@ function k(e) {
                             r === t.startIndex &&
                                 Math.abs(i) > 40 &&
                                 (r = Math.min(Math.max(r + Math.sign(i), 0), B.G.length - 1));
-                            let s = h(n, r);
+                            let s = g(n, r);
                             null == s || 1 > Math.abs(n.scrollLeft - s)
-                                ? g("idle")
-                                : ((0, I.flushSync)(() => g("settling")),
+                                ? h("idle")
+                                : ((0, I.flushSync)(() => h("settling")),
                                   (o.current = s),
                                   (c.current = window.setTimeout(f, 1e3)),
                                   n.scrollTo({ left: s }));
@@ -219,16 +219,16 @@ function k(e) {
                     children: B.G.map((e, t) => {
                         let { key: r } = e;
                         return (0, n.jsx)(
-                            C.D,
+                            E.D,
                             {
-                                className: S()(M.Om, { [M.o]: t === d }),
+                                className: v()(M.Om, { [M.o]: t === d }),
                                 "aria-label": b.intl.formatToPlainString(b.t["2SXOrM"], { pageNumber: t + 1 }),
                                 "aria-current": t === d || void 0,
                                 onClick: () =>
                                     (function (e) {
                                         let t = l.current?.getScrollerNode();
                                         if (null == t) return;
-                                        let n = h(t, e);
+                                        let n = g(t, e);
                                         null != n && t.scrollTo({ left: n });
                                     })(t),
                             },
@@ -285,18 +285,16 @@ var W = l(646514),
     X = l(892672),
     V = l(532049);
 function O(e) {
-    let { id: t, text: l, eligible: r } = e;
-    return r
-        ? (0, n.jsx)(p.E, { id: t, tag: "span", variant: "body-sm/medium", color: "text-subtle", children: l })
-        : (0, n.jsxs)(s.B, {
-              direction: "horizontal",
-              align: "center",
-              gap: 4,
-              children: [
-                  (0, n.jsx)(_.CircleErrorIcon, { size: "xs", color: W.A.colors.ICON_MUTED, "aria-hidden": !0 }),
-                  (0, n.jsx)(p.E, { id: t, tag: "span", variant: "body-sm/medium", color: "text-muted", children: l }),
-              ],
-          });
+    let { id: t, text: l } = e;
+    return (0, n.jsxs)(s.B, {
+        direction: "horizontal",
+        align: "center",
+        gap: 4,
+        children: [
+            (0, n.jsx)(_.CircleErrorIcon, { size: "xs", color: W.A.colors.ICON_MUTED, "aria-hidden": !0 }),
+            (0, n.jsx)(p.E, { id: t, tag: "span", variant: "body-sm/medium", color: "text-muted", children: l }),
+        ],
+    });
 }
 let K = r.memo(function (e) {
     let { character: t, displayNoun: l } = e,
@@ -304,9 +302,7 @@ let K = r.memo(function (e) {
         a = r.useId(),
         o = r.useRef(null),
         c = !t.eligible,
-        d = t.eligible
-            ? t.description
-            : (t.description ?? b.intl.formatToPlainString(w.default.VNY3C1, { displayNoun: l ?? "other" }));
+        d = c ? b.intl.formatToPlainString(w.default.VNY3C1, { displayNoun: l ?? "other" }) : null;
     return (0, n.jsx)(R.A1, {
         value: t.id,
         isDisabled: c,
@@ -332,7 +328,7 @@ let K = r.memo(function (e) {
                                 color: c ? "text-muted" : "text-strong",
                                 children: t.name,
                             }),
-                            null != d ? (0, n.jsx)(O, { id: a, text: d, eligible: t.eligible }) : null,
+                            null != d ? (0, n.jsx)(O, { id: a, text: d }) : null,
                         ],
                     }),
                 ],
@@ -444,18 +440,18 @@ function F(e) {
         p = (0, m.A)(t),
         [j, N] = r.useState("VIEW"),
         y = p?.characterMode === x.Wy.MULTI,
-        { data: v } = (0, u.P)(y ? t : null),
-        [S, I] = r.useState(null),
-        T = v?.find((e) => e.id === S) ?? null,
-        [E, C] = r.useState(!1),
+        { data: S } = (0, u.P)(y ? t : null),
+        [v, I] = r.useState(null),
+        T = S?.find((e) => e.id === v) ?? null,
+        [C, E] = r.useState(!1),
         [P, B] = r.useState(!1);
     if (
-        ((0, g.A)({ invite: p, step: y && "VIEW" === j ? x.HU.VIEW : x.HU.ACCEPT, type: i.ImpressionTypes.MODAL }),
+        ((0, h.A)({ invite: p, step: y && "VIEW" === j ? x.HU.VIEW : x.HU.ACCEPT, type: i.ImpressionTypes.MODAL }),
         null == p)
     )
         return null;
     async function z(e) {
-        C(!0);
+        E(!0);
         try {
             var r;
             let {
@@ -464,7 +460,7 @@ function F(e) {
                 guild_join_status: s,
             } = await d.A.acceptGameOrganizationInvite(t, e?.id);
             ((r = { joinStatus: i, failureReason: a, guildJoinStatus: s, character: e }),
-                (0, h.mM)(
+                (0, g.mM)(
                     async () => {
                         let { default: e } = await Promise.all([l.e(525189), l.e(490279)]).then(l.bind(l, 253914));
                         return (l) => (0, n.jsx)(e, { code: t, result: r, ...l });
@@ -472,7 +468,7 @@ function F(e) {
                     { modalKey: x.Vi },
                 ));
         } catch (e) {
-            throw (C(!1), e);
+            throw (E(!1), e);
         }
         return !0;
     }
@@ -481,21 +477,21 @@ function F(e) {
         k = (0, n.jsx)(J, {
             invite: p,
             isMultiCharacter: y,
-            characters: v,
-            selectedCharacterId: S,
+            characters: S,
+            selectedCharacterId: v,
             onSelectCharacter: I,
         });
     if (!y)
         return (0, n.jsx)(a.a, {
             ...f,
             title: M,
-            dismissable: !E,
+            dismissable: !C,
             notice: P ? { message: b.intl.string(b.t["rTU7/z"]), type: "critical", role: "alert" } : void 0,
             actions: [
                 {
                     text: A,
                     variant: "primary",
-                    loading: E,
+                    loading: C,
                     onClick: async function () {
                         B(!1);
                         try {
@@ -525,8 +521,8 @@ function F(e) {
             body: (0, n.jsx)(D, { invite: p }),
             nextButtonProps: { text: A },
             onNext: () => z(T),
-            backButtonProps: { text: b.intl.string(b.t["13/7kX"]), disabled: E },
+            backButtonProps: { text: b.intl.string(b.t["13/7kX"]), disabled: C },
         },
     ];
-    return (0, n.jsx)(c.t, { ...f, dismissable: !E, steps: L, currentStepKey: j, numberedSteps: q, onStepChange: N });
+    return (0, n.jsx)(c.t, { ...f, dismissable: !C, steps: L, currentStepKey: j, numberedSteps: q, onStepChange: N });
 }
