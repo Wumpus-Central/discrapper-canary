@@ -104,6 +104,8 @@ var v =
     (_.OPEN_DETAILS = "open_details"),
     (_.VARIANT_CLICK = "variant_click"),
     (_.VARIANT_CLICK_MORE = "variant_click_more"),
+    (_.OPEN_RECOMMENDATION_TRAY = "open_recommendation_tray"),
+    (_.CLOSE_RECOMMENDATION_TRAY = "close_recommendation_tray"),
     _);
 n.d(
     t,

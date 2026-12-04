@@ -429,8 +429,8 @@ n.d(
                         n.e(993734),
                         n.e(864316),
                         n.e(806221),
-                        n.e(585782),
-                    ]).then(n.bind(n, 844821));
+                        n.e(656332),
+                    ]).then(n.bind(n, 777671));
                     return (n) =>
                         (0, r.jsx)(l.R9, {
                             newValue: { cardId: v, sessionId: g, tilePosition: x },
