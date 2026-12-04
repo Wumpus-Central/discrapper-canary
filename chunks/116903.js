@@ -116,12 +116,13 @@ function c(e) {
                 M(!0);
             }
             function i(e) {
-                e.currentTarget.contains(e.relatedTarget) ||
-                    (M(!1),
-                    requestAnimationFrame(() => {
-                        let e = S.current;
-                        null !== e && null == R((0, s.Mz)(e)) && b((0, s.Mz)(t, s.KE));
-                    }));
+                if (e.currentTarget.contains(e.relatedTarget)) return;
+                M(!1);
+                let n = e.target;
+                requestAnimationFrame(() => {
+                    let e = S.current;
+                    null === e || n.isConnected || (null == R((0, s.Mz)(e)) && b((0, s.Mz)(t, s.KE)));
+                });
             }
             async function r() {
                 let e = C.current;
