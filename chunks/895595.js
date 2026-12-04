@@ -1,37 +1,26 @@
-var i = n(73153),
-    r = n(393033),
-    a = n(462714),
-    s = n(482876),
-    l = n(757319);
-let o = null;
+var i = n(462714),
+    r = n(645769),
+    a = n(757319);
+let s = null;
 n.d(
     t,
     {},
     {
         L: function (e) {
-            return (0, l._)(e)
-                ? null != o
-                    ? o
-                    : (o = (async () => {
+            return (0, a._)(e)
+                ? null != s
+                    ? s
+                    : (s = (async () => {
                           try {
-                              let e = (0, r.qn)() ? await (0, s.j)() : await (0, s.J)();
-                              if (
-                                  (i.h.dispatch({
-                                      type: "AGE_VERIFICATION_METHODS_V2_LOAD_SUCCESS",
-                                      methods: e.methods,
-                                      footerMessage: e.footerMessage,
-                                      outageBannerMessage: e.outageBannerMessage,
-                                  }),
-                                  null != e.outageBannerMessage)
-                              )
-                                  return !1;
-                              let t = await (0, a.Y)(e.methods);
+                              let e = await (0, r.X)();
+                              if (null != e.outageBannerMessage) return !1;
+                              let t = await (0, i.Y)(e.methods);
                               return 0 === t.length;
                           } catch {
                               return !1;
                           }
                       })().finally(() => {
-                          o = null;
+                          s = null;
                       }))
                 : Promise.resolve(!1);
         },
