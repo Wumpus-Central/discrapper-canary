@@ -1721,6 +1721,7 @@ let nL = Object.freeze({
         GAME_ANNOUNCEMENTS_LATEST: "/games/announcements/latest",
         GAME_ANNOUNCEMENTS: (e) => `/games/${e}/announcements`,
         GAME_ORGANIZATION: (e) => `/guilds/${e}/game-organizations`,
+        GAME_ORGANIZATIONS: "/game-organizations",
         LINKABLE_GAME_ORGANIZATIONS: (e) => `/game-organizations/linkable/@me/${e}`,
         GAME_ORGANIZATION_INVITES: (e, t) => `/game-organizations/${e}/${t}/invites`,
         GAME_ORGANIZATION_INVITE: (e) => `/game-organization-invites/${e}`,

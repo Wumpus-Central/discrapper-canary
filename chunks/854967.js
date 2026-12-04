@@ -9182,7 +9182,7 @@ let ol = {
         GuildContextMenu: async () => {
             let { default: e } = await Promise.all([
                     a.e(876364),
-                    a.e(668756),
+                    a.e(228550),
                     a.e(996907),
                     a.e(8159),
                     a.e(361922),
@@ -9346,7 +9346,7 @@ let ol = {
                     a.e(694529),
                     a.e(303807),
                     a.e(995210),
-                    a.e(129034),
+                    a.e(899032),
                     a.e(317699),
                     a.e(204309),
                     a.e(772238),
