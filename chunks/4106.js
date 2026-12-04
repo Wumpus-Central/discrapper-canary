@@ -232,10 +232,15 @@ function w() {
                                         })();
                                     } catch (e) {
                                         if (M && k()) {
-                                            let t = C.fail();
+                                            if (null == U) {
+                                                let e = C.fail();
+                                                N = Date.now() + e + (e === C.max ? Math.random() * e : 0);
+                                            }
                                             if (
-                                                ((N = Date.now() + t + (t === C.max ? Math.random() * t : 0)),
-                                                null != e && "object" == typeof e && "status" in e && 429 === e.status)
+                                                null != e &&
+                                                "object" == typeof e &&
+                                                "status" in e &&
+                                                429 === e.status
                                             ) {
                                                 let t = e.retryAfter ?? e.body?.retry_after,
                                                     n =
