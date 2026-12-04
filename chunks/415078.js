@@ -1,7 +1,7 @@
 var i = n(477900);
 n(582128);
-var s = n(503698),
-    l = n.n(s),
+var l = n(503698),
+    s = n.n(l),
     r = n(834730),
     a = n(259594);
 n.d(
@@ -9,18 +9,18 @@ n.d(
     {},
     {
         A: function (e) {
-            let { items: t, totalCount: n, framed: s, className: o } = e,
+            let { items: t, totalCount: n, framed: l, className: o } = e,
                 c = t.slice(0, 3);
             return 0 === c.length
                 ? null
                 : (0, i.jsxs)("div", {
-                      className: l()(a.t$, { [a.g$]: s }, o),
+                      className: s()(a.t$, { [a.g$]: l }, o),
                       "aria-hidden": !0,
                       children: [
                           c.map((e, t) =>
                               (0, i.jsx)(
                                   "div",
-                                  { className: l()(a.AS, { [a.ly]: s, [a.FR]: t === c.length - 1 }), children: e },
+                                  { className: s()(a.AS, { [a.ly]: l, [a.FR]: t === c.length - 1 }), children: e },
                                   t,
                               ),
                           ),

@@ -818,7 +818,7 @@ function eG(e) {
             },
             [G],
         ),
-        e7 = i.useCallback(
+        e4 = i.useCallback(
             () =>
                 k
                     ? (0, l.jsx)(z.Gq, {
@@ -841,7 +841,7 @@ function eG(e) {
                       }),
             [k, e6],
         ),
-        e4 = i.useCallback(
+        e7 = i.useCallback(
             (e, t) =>
                 (0, l.jsx)(ec.A, {
                     soundboardListRef: e,
@@ -944,8 +944,8 @@ function eG(e) {
                     renderSectionHeader: e5,
                     renderSectionFooter: e8,
                     renderSection: e2,
-                    renderCategoryList: e4,
-                    renderHeaderAccessories: e7,
+                    renderCategoryList: e7,
+                    renderHeaderAccessories: e4,
                     rowHeight: 48,
                     sectionHeaderHeight: e0,
                     sectionFooterHeight: e1,

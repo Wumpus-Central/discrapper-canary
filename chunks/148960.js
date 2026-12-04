@@ -10,8 +10,8 @@ var i = n(477900),
     d = n(316884),
     m = n(484333),
     f = n(121681),
-    g = n(770335),
-    h = n(956396),
+    h = n(770335),
+    g = n(956396),
     E = n(598770),
     I = n(451731),
     p = n(850992),
@@ -35,8 +35,8 @@ function P(e) {
         u = (0, s.bG)([c.Ay], () => c.Ay.useReducedMotion, []),
         d = y.Sf.useSetting(),
         m = l.useRef(null),
-        [f, g] = l.useState(null),
-        [h, E] = l.useState(null),
+        [f, h] = l.useState(null),
+        [g, E] = l.useState(null),
         [I, p] = l.useState(!1),
         A = a && d && !u,
         [x, _] = l.useState(A);
@@ -49,7 +49,7 @@ function P(e) {
             !(async function () {
                 try {
                     let t = await (0, N.D_)({ id: j, name: C });
-                    e && Array.isArray(t) && t.length > 0 && g(t[0]);
+                    e && Array.isArray(t) && t.length > 0 && h(t[0]);
                 } catch {
                     return;
                 }
@@ -76,15 +76,15 @@ function P(e) {
             return () => clearTimeout(e);
         }, [A, f, j, C, S, n, r]),
         l.useEffect(() => {
-            if (null == h || I) return;
+            if (null == g || I) return;
             let e = setTimeout(() => E(null), 1500);
             return () => clearTimeout(e);
-        }, [h, I]));
+        }, [g, I]));
     let b = l.useCallback(() => p(!0), []),
         P = l.useCallback(() => {
             (E(null), p(!1));
         }, []),
-        M = A && null != h;
+        M = A && null != g;
     return (0, i.jsxs)(i.Fragment, {
         children: [
             (0, i.jsx)("span", { ref: m, className: M && I ? L.H : void 0, children: o }),
@@ -92,12 +92,12 @@ function P(e) {
                 ? (0, i.jsx)(v.Ay, {
                       children: (0, i.jsx)("div", {
                           className: L.N,
-                          style: { left: h.left, top: h.top, width: 40, height: 40 },
+                          style: { left: g.left, top: g.top, width: 40, height: 40 },
                           "aria-hidden": !0,
                           children: (0, i.jsx)(
                               O.A,
-                              { className: "", effect: h.effect, emojiSize: k, onStart: b, onComplete: P },
-                              h.effect.animationId,
+                              { className: "", effect: g.effect, emojiSize: k, onStart: b, onComplete: P },
+                              g.effect.animationId,
                           ),
                       }),
                   })
@@ -179,8 +179,8 @@ let V = l.memo(function (e) {
         default:
             t = null;
     }
-    let k = (0, s.bG)([x.A], () => (null !== t && t.type === g.i.GUILD ? x.A.getGuild(t.guildId) : null), [t]),
-        U = (0, s.bG)([h.A], () => (null !== t && t.type === g.i.PACK ? h.A.getPack(t.packId) : null), [t]),
+    let k = (0, s.bG)([x.A], () => (null !== t && t.type === h.i.GUILD ? x.A.getGuild(t.guildId) : null), [t]),
+        U = (0, s.bG)([g.A], () => (null !== t && t.type === h.i.PACK ? g.A.getPack(t.packId) : null), [t]),
         G = (0, s.bG)([_.A], () => _.A.isFocused()),
         V = (0, s.bG)([c.Ay], () => c.Ay.useReducedMotion, []),
         H = y.Sf.useSetting(),
@@ -194,7 +194,7 @@ let V = l.memo(function (e) {
             Date.now() - e >= 250 &&
                 F(t) &&
                 $ !== w.tm.NONE &&
-                ($ === w.tm.NEWLY_ADDED_EMOJI && null !== t && t.type === g.i.GUILD && (0, I.mz)(t.guildId, W[0].id),
+                ($ === w.tm.NEWLY_ADDED_EMOJI && null !== t && t.type === h.i.GUILD && (0, I.mz)(t.guildId, W[0].id),
                 null != O.source &&
                     null != T &&
                     (0, u.yB)({

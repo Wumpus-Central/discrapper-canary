@@ -10,8 +10,8 @@ var i = n(477900),
     d = n(477155),
     m = n(403581),
     f = n(646514),
-    g = n(534514),
-    h = n(805251),
+    h = n(534514),
+    g = n(805251),
     E = n(95362),
     I = n(311364),
     p = n(151271),
@@ -44,7 +44,7 @@ let F = l.memo(function (e) {
             isPinned: d,
             onAddPack: m,
             onRemovePack: f,
-            onSelectEmoji: h,
+            onSelectEmoji: g,
         } = e,
         E = l.useId(),
         I = l.useId(),
@@ -63,7 +63,7 @@ let F = l.memo(function (e) {
             columnCounts: j,
             onSelect: (e, n, i) => {
                 let l = _[e];
-                null != l && t.available && h(l, e, { isFinalSelection: !i.shiftKey, toggleFavorite: i.altKey });
+                null != l && t.available && g(l, e, { isFinalSelection: !i.shiftKey, toggleFavorite: i.altKey });
             },
         }),
         J = C();
@@ -84,7 +84,7 @@ let F = l.memo(function (e) {
                         direction: "horizontal",
                         gap: 4,
                         children: [
-                            (0, i.jsx)(g.D, { className: G.UU, id: E, variant: "body-sm/semibold", children: t.name }),
+                            (0, i.jsx)(h.D, { className: G.UU, id: E, variant: "body-sm/semibold", children: t.name }),
                             (0, i.jsx)(b.E, {
                                 color: "text-subtle",
                                 variant: "body-sm/medium",
@@ -148,7 +148,7 @@ let F = l.memo(function (e) {
                                         disabled: !t.available,
                                         onClick: (t) => {
                                             (t.stopPropagation(),
-                                                h(e, l, { isFinalSelection: !t.shiftKey, toggleFavorite: t.altKey }));
+                                                g(e, l, { isFinalSelection: !t.shiftKey, toggleFavorite: t.altKey }));
                                         },
                                         onContextMenu: (e) => {
                                             let t = e.currentTarget;
@@ -247,11 +247,11 @@ function V(e) {
                                             gap: 8,
                                             fullWidth: !1,
                                             children: [
-                                                (0, i.jsx)(g.D, {
+                                                (0, i.jsx)(h.D, {
                                                     variant: "heading-sm/semibold",
                                                     children: U.intl.string(D.default["0+5+Oy"]),
                                                 }),
-                                                (0, i.jsx)(h.E, { type: "beta", variant: "primary" }),
+                                                (0, i.jsx)(g.E, { type: "beta", variant: "primary" }),
                                             ],
                                         }),
                                     ],

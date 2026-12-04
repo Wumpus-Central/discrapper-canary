@@ -1,6 +1,6 @@
 var i = n(149468),
-    s = n(129230),
-    l = n(832628),
+    l = n(129230),
+    s = n(832628),
     r = n(652215),
     a = n(698279),
     o = n(682901);
@@ -10,20 +10,20 @@ n.d(
     {
         Dt: function (e) {
             let t,
-                { sticker: n, location: s } = e;
-            (n.type === l.NL.GUILD && (t = n.guild_id),
+                { sticker: n, location: l } = e;
+            (n.type === s.NL.GUILD && (t = n.guild_id),
                 i.Ay.trackWithMetadata(r.HAw.EXPRESSION_FAVORITED, {
-                    location: s,
+                    location: l,
                     expression_type: a.kx.STICKER,
                     expression_id: n.id,
                     expression_name: n.name,
                     expression_guild_id: t,
-                    is_animated: (0, l.Tw)(n.format_type),
-                    is_custom: (0, l.zN)(n.type),
+                    is_animated: (0, s.Tw)(n.format_type),
+                    is_custom: (0, s.zN)(n.type),
                 }));
         },
         Fg: function () {
-            s.default.track(r.HAw.SEARCH_STARTED, { search_type: r.I4_.STICKER });
+            l.default.track(r.HAw.SEARCH_STARTED, { search_type: r.I4_.STICKER });
         },
         HA: function (e, t, n) {
             i.Ay.trackWithMetadata(r.HAw.SEARCH_RESULT_VIEWED, {
@@ -43,15 +43,15 @@ n.d(
                 });
         },
         nQ: function (e, t, n) {
-            let s,
+            let l,
                 { sticker: a } = e;
-            (a.type === l.NL.GUILD && (s = a.guild_id),
+            (a.type === s.NL.GUILD && (l = a.guild_id),
                 i.Ay.trackWithMetadata(r.HAw.SEARCH_RESULT_SELECTED, {
                     load_id: a.id,
                     search_type: r.I4_.STICKER,
                     source_object: "Sticker Picker",
                     total_results: n,
-                    expression_guild_id: s,
+                    expression_guild_id: l,
                     sticker_id: a.id,
                     query: t,
                 }));
@@ -60,7 +60,7 @@ n.d(
             let {
                 containerWidth: t,
                 favoriteStickers: n,
-                frequentlyUsedStickers: s,
+                frequentlyUsedStickers: l,
                 guildStickers: o,
                 stickersTotal: c,
             } = e;
@@ -69,29 +69,29 @@ n.d(
                 tab: a.kx.STICKER,
                 badged: !1,
                 num_expressions_favorites: n.length,
-                num_animated_expressions_favorites: n.filter((e) => (0, l.Tw)(e.format_type)).length,
-                num_custom_expressions_favorites: n.filter((e) => (0, l.zN)(e.type)).length,
-                num_standard_expressions_favorites: n.filter((e) => !(0, l.zN)(e.type)).length,
-                num_expressions_frecent: s.length,
-                num_custom_expressions_frecent: s.filter((e) => (0, l.zN)(e.type)).length,
-                num_animated_expressions_frecent: s.filter((e) => (0, l.Tw)(e.format_type)).length,
-                num_standard_expressions_frecent: s.filter((e) => !(0, l.zN)(e.type)).length,
+                num_animated_expressions_favorites: n.filter((e) => (0, s.Tw)(e.format_type)).length,
+                num_custom_expressions_favorites: n.filter((e) => (0, s.zN)(e.type)).length,
+                num_standard_expressions_favorites: n.filter((e) => !(0, s.zN)(e.type)).length,
+                num_expressions_frecent: l.length,
+                num_custom_expressions_frecent: l.filter((e) => (0, s.zN)(e.type)).length,
+                num_animated_expressions_frecent: l.filter((e) => (0, s.Tw)(e.format_type)).length,
+                num_standard_expressions_frecent: l.filter((e) => !(0, s.zN)(e.type)).length,
                 num_current_guild_expressions: o.length,
                 num_custom_expressions_total: c,
             });
         },
         ry: function (e) {
             let t,
-                { sticker: n, category: s } = e;
-            (n.type === l.NL.GUILD && (t = n.guild_id),
+                { sticker: n, category: l } = e;
+            (n.type === s.NL.GUILD && (t = n.guild_id),
                 i.Ay.trackWithMetadata(r.HAw.EXPRESSION_PICKER_EXPRESSION_SELECTED, {
                     type: o.e.EMOJI_PICKER_STICKER_CLICKED,
                     expression_id: n.id,
                     expression_name: n.name,
-                    expression_picker_section: s,
+                    expression_picker_section: l,
                     expression_guild_id: t,
-                    is_animated: (0, l.Tw)(n.format_type),
-                    is_custom: (0, l.zN)(n.type),
+                    is_animated: (0, s.Tw)(n.format_type),
+                    is_custom: (0, s.zN)(n.type),
                 }));
         },
     },

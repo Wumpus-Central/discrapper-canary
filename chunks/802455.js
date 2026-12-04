@@ -1,6 +1,6 @@
 var i = n(477900),
-    s = n(582128),
-    l = n(866665),
+    l = n(582128),
+    s = n(866665),
     r = n(408278),
     a = n(663341),
     o = n(149468),
@@ -9,30 +9,30 @@ var i = n(477900),
     d = n(267102),
     m = n(652215),
     f = n(792996),
-    g = n(603109);
-function h(e) {
+    h = n(603109);
+function g(e) {
     let { channel: t, closePopout: n } = e,
-        l = s.useRef(null),
-        r = s.useRef(0),
-        [a, f] = s.useState(!1),
-        [h, E] = s.useState(!1),
+        s = l.useRef(null),
+        r = l.useRef(0),
+        [a, f] = l.useState(!1),
+        [g, E] = l.useState(!1),
         I = (0, d.Us)() === m.BRT.OVERLAY,
-        p = h || a,
-        A = s.useCallback(() => {
+        p = g || a,
+        A = l.useCallback(() => {
             (o.Ay.trackWithMetadata(m.HAw.EXPRESSION_PICKER_ADD_EMOJI_CLICKED, {
                 guild_id: t?.guild_id ?? null,
                 channel_id: t?.id ?? null,
                 location_section: m.JJy.EXPRESSION_PICKER,
                 location_page: t?.guild_id != null ? m.liQ.GUILD_CHANNEL : m.liQ.DM_CHANNEL,
             }),
-                l.current?.activateUploadDialogue());
+                s.current?.activateUploadDialogue());
         }, [t]),
-        x = s.useCallback(
-            async (e, i, s) => {
+        y = l.useCallback(
+            async (e, i, l) => {
                 (E(!0),
                     n(),
                     await (0, c.f)({
-                        userImage: { data: e, file: i, image: s },
+                        userImage: { data: e, file: i, image: l },
                         guildId: t?.guild_id ?? null,
                         analyticsLocation: {
                             section: m.JJy.EXPRESSION_PICKER,
@@ -44,11 +44,11 @@ function h(e) {
             },
             [t, n],
         ),
-        y = (0, i.jsx)("div", {
-            className: g.F,
-            children: (0, i.jsx)(u.Ay, { ref: l, onChange: x, setLoading: f, disabled: p }, r.current),
+        x = (0, i.jsx)("div", {
+            className: h.F,
+            children: (0, i.jsx)(u.Ay, { ref: s, onChange: y, setLoading: f, disabled: p }, r.current),
         });
-    return { openFilePicker: A, loading: p, isOverlay: I, fileInput: y };
+    return { openFilePicker: A, loading: p, isOverlay: I, fileInput: x };
 }
 n.d(
     t,
@@ -56,10 +56,10 @@ n.d(
     {
         A: function (e) {
             let { channel: t, closePopout: n } = e,
-                { openFilePicker: s, loading: o, isOverlay: c, fileInput: u } = h({ channel: t, closePopout: n });
+                { openFilePicker: l, loading: o, isOverlay: c, fileInput: u } = g({ channel: t, closePopout: n });
             return (0, i.jsxs)(i.Fragment, {
                 children: [
-                    (0, i.jsx)(l.m, {
+                    (0, i.jsx)(s.m, {
                         asContainer: !0,
                         ariaHidden: !c,
                         text: c ? f.intl.string(f.t.RMbedC) : f.intl.string(f.t.iMJO37),
@@ -68,7 +68,7 @@ n.d(
                             variant: "icon-only",
                             size: "sm",
                             "aria-label": f.intl.string(f.t.iMJO37),
-                            onClick: s,
+                            onClick: l,
                             disabled: o || c,
                         }),
                     }),
@@ -76,6 +76,6 @@ n.d(
                 ],
             });
         },
-        a: h,
+        a: g,
     },
 );

@@ -1,6 +1,6 @@
 var i = n(477900),
-    s = n(582128),
-    l = n(646514),
+    l = n(582128),
+    s = n(646514),
     r = n(331322),
     a = n(403581),
     o = n(534514),
@@ -9,24 +9,24 @@ var i = n(477900),
     d = n(43990),
     m = n(866665),
     f = n(408278),
-    g = n(789645),
-    h = n(240248),
+    h = n(789645),
+    g = n(240248),
     E = n(49999),
     I = n(997758),
     p = n(792996),
     A = n(857913),
-    x = n(298079);
-let y = (0, h.xI)(l.A.space.PX_128) - 1;
+    y = n(298079);
+let x = (0, g.xI)(s.A.space.PX_128) - 1;
 n.d(
     t,
     {},
     {
         A: function (e) {
             let { onViewEmojiPacks: t, onDismiss: n } = e,
-                h = s.useId();
+                g = l.useId();
             return (0, i.jsxs)(r.B, {
                 as: "section",
-                "aria-labelledby": h,
+                "aria-labelledby": g,
                 className: A.vK,
                 direction: "horizontal",
                 align: "center",
@@ -55,11 +55,11 @@ n.d(
                                         fullWidth: !1,
                                         children: [
                                             (0, i.jsx)(a.NitroWheelIcon, {
-                                                color: l.A.colors.ICON_DEFAULT,
+                                                color: s.A.colors.ICON_DEFAULT,
                                                 size: "xs",
                                             }),
                                             (0, i.jsx)(o.D, {
-                                                id: h,
+                                                id: g,
                                                 variant: "body-sm/semibold",
                                                 color: "text-default",
                                                 children: p.intl.string(I.default["0+5+Oy"]),
@@ -87,7 +87,7 @@ n.d(
                     }),
                     (0, i.jsx)("div", {
                         className: A.Sl,
-                        children: (0, i.jsx)("img", { alt: "", className: A.Qw, src: x.A }),
+                        children: (0, i.jsx)("img", { alt: "", className: A.Qw, src: y.A }),
                     }),
                     (0, i.jsx)("div", {
                         className: A.VN,
@@ -95,7 +95,7 @@ n.d(
                             text: p.intl.string(p.t.WAI6xu),
                             children: (0, i.jsx)(f.K, {
                                 "aria-label": p.intl.string(p.t.WAI6xu),
-                                icon: g.XSmallIcon,
+                                icon: h.XSmallIcon,
                                 size: "sm",
                                 variant: "icon-only",
                                 onClick: () => n(E.i.USER_DISMISS),
@@ -105,6 +105,6 @@ n.d(
                 ],
             });
         },
-        D: y,
+        D: x,
     },
 );

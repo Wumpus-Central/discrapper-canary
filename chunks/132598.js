@@ -193,8 +193,8 @@ var B = n(866665),
     X = n(61916),
     q = n(223863),
     J = n(994500),
-    $ = n(287809),
-    Z = n(427262),
+    Z = n(287809),
+    $ = n(427262),
     Q = n(487470);
 function ee(e) {
     let { withDivider: t = !1 } = e,
@@ -242,8 +242,8 @@ function ee(e) {
                                               "aria-label": P.intl.formatToPlainString(O.default.Hevebj, {
                                                   name:
                                                       e.type === c.rD.USER
-                                                          ? Z.Ay.getName(e.record)
-                                                          : (0, K.m1)(e.record, $.default, J.A),
+                                                          ? $.Ay.getName(e.record)
+                                                          : (0, K.m1)(e.record, Z.default, J.A),
                                               }),
                                               onClick: () =>
                                                   (async function (e) {

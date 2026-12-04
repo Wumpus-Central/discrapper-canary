@@ -1,6 +1,6 @@
 var i = n(477900),
-    s = n(192308),
-    l = n(129230),
+    l = n(192308),
+    s = n(129230),
     r = n(80569),
     a = n(143945),
     o = n(652215);
@@ -10,8 +10,8 @@ n.d(
     {
         f: async function (e) {
             let { analyticsLocation: t = null, ...c } = e;
-            (l.default.track(o.HAw.OPEN_MODAL, { type: "Emoji Studio", source: t }),
-                await (0, s.mM)(
+            (s.default.track(o.HAw.OPEN_MODAL, { type: "Emoji Studio", source: t }),
+                await (0, l.mM)(
                     async () => {
                         let { EmojiStudioModal: e } = await Promise.all([
                             n.e(19631),

@@ -32,7 +32,7 @@ n.d(
                 } = t,
                 _ = (0, u.M)(f) ? A.NJ8.DARK : A.NJ8.LIGHT,
                 y = (0, C.a5)(o.id, _),
-                g = T && null != o.config.cosponsorMetadata && null != y;
+                N = T && null != o.config.cosponsorMetadata && null != y;
             return (0, i.jsxs)("div", {
                 className: r()(x.Iu, e),
                 children: [
@@ -65,14 +65,14 @@ n.d(
                         children: (t) =>
                             (0, i.jsx)(a.animated.img, {
                                 ref: t,
-                                className: r()(x.lW, n, { [x.TO]: g }),
+                                className: r()(x.lW, n, { [x.TO]: N }),
                                 style: L,
                                 alt: o.config.messages.gameTitle,
                                 src: (0, d.tW)(o, d.fY.LOGO_TYPE, _).url,
                                 onLoad: S,
                             }),
                     }),
-                    g &&
+                    N &&
                         (0, i.jsxs)(i.Fragment, {
                             children: [
                                 (0, i.jsx)("div", {

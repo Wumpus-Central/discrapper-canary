@@ -1,6 +1,6 @@
 var i = n(582128),
-    s = n(832628),
-    l = n(378058),
+    l = n(832628),
+    s = n(378058),
     r = n(998304),
     a = n(515718),
     o = n(85883);
@@ -9,7 +9,7 @@ n.d(
     {},
     {
         A: function (e) {
-            let t = null != e && e.format_type !== s.TG.LOTTIE ? (0, l.zg)(e, { isPreview: !0, size: 32 }) : null,
+            let t = null != e && e.format_type !== l.TG.LOTTIE ? (0, s.zg)(e, { isPreview: !0, size: 32 }) : null,
                 n = i.useCallback(
                     async () =>
                         null == t

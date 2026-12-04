@@ -1,6 +1,6 @@
 var i = n(582128),
-    s = n(998304);
-let l = [],
+    l = n(998304);
+let s = [],
     r = new Map();
 n.d(
     t,
@@ -14,14 +14,14 @@ n.d(
                 let i = !0;
                 return (
                     !(async function () {
-                        let n = l;
+                        let n = s;
                         try {
                             let e;
                             n = (
-                                (e = (await t()).filter((e) => !(48 > Math.max(...(0, s.Xk)(e))))).length > 0 ? e : l
+                                (e = (await t()).filter((e) => !(48 > Math.max(...(0, l.Xk)(e))))).length > 0 ? e : s
                             ).slice(0, 3);
                         } catch {
-                            n = l;
+                            n = s;
                         }
                         (r.set(e, n), i && o({ key: e, colors: n }));
                     })(),
@@ -31,8 +31,8 @@ n.d(
                 );
             }, [e, n, t]),
             null == e)
-                ? l
-                : (n ?? a?.colors ?? l);
+                ? s
+                : (n ?? a?.colors ?? s);
         },
     },
 );

@@ -3,13 +3,13 @@ n.d(
     t,
     {},
     {
-        h: function (e, t, n, s) {
+        h: function (e, t, n, l) {
             i.h.dispatch({
                 type: "BURST_REACTION_PICKER_ANIMATION_ADD",
                 messageId: e,
                 emojiName: t,
                 emojiId: n,
-                startPosition: s,
+                startPosition: l,
             });
         },
         p: function (e, t, n) {

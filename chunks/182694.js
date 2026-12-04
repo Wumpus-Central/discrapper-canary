@@ -1,6 +1,6 @@
 var i = n(582128),
-    s = n(855986),
-    l = n(775602),
+    l = n(855986),
+    s = n(775602),
     r = n(524177);
 let a = "data-expression-section-index";
 function o(e) {
@@ -22,9 +22,9 @@ n.d(
     {
         Ay: function (e) {
             let { listRef: t, collapsedSections: n, setCollapsedSections: a } = e,
-                m = (0, s.bG)([l.Ay], () => l.Ay.useReducedMotion, []),
-                [f, g] = i.useState(() => new Map()),
-                h = i.useRef(new Map()),
+                m = (0, l.bG)([s.Ay], () => s.Ay.useReducedMotion, []),
+                [f, h] = i.useState(() => new Map()),
+                g = i.useRef(new Map()),
                 E = i.useRef(new Set()),
                 I = i.useRef(null),
                 p = i.useRef(new Map()),
@@ -32,22 +32,22 @@ n.d(
             i.useLayoutEffect(() => {
                 A.current = n;
             }, [n]);
-            let x = i.useCallback((e) => {
-                    (clearTimeout(h.current.get(e)),
-                        h.current.delete(e),
-                        g((t) => {
+            let y = i.useCallback((e) => {
+                    (clearTimeout(g.current.get(e)),
+                        g.current.delete(e),
+                        h((t) => {
                             if (!t.has(e)) return t;
                             let n = new Map(t);
                             return (n.delete(e), n);
                         }));
                 }, []),
-                y = i.useCallback((e, t, n, i) => {
-                    (clearTimeout(h.current.get(e)),
-                        g((n) => new Map(n).set(e, t)),
-                        h.current.set(
+                x = i.useCallback((e, t, n, i) => {
+                    (clearTimeout(g.current.get(e)),
+                        h((n) => new Map(n).set(e, t)),
+                        g.current.set(
                             e,
                             setTimeout(() => {
-                                (h.current.delete(e), i());
+                                (g.current.delete(e), i());
                             }, n),
                         ));
                 }, []),
@@ -69,16 +69,16 @@ n.d(
                     (e) => {
                         let n = t.current,
                             i = n?.getScrollerNode(),
-                            s = d(i, e);
+                            l = d(i, e);
                         if (
                             null == n ||
                             null == i ||
-                            null == s ||
-                            s.getBoundingClientRect().top >= i.getBoundingClientRect().top - 1
+                            null == l ||
+                            l.getBoundingClientRect().top >= i.getBoundingClientRect().top - 1
                         )
                             return;
-                        let l = n.getSectionDescriptors()[e]?.offset.top;
-                        null != l && n.scrollToSync(l);
+                        let s = n.getSectionDescriptors()[e]?.offset.top;
+                        null != s && n.scrollToSync(s);
                     },
                     [t],
                 );
@@ -88,14 +88,14 @@ n.d(
                 let n = t.current;
                 if (null == e || null == n) return;
                 let i = n.getScrollerNode(),
-                    s = null == e.nextSectionIndex ? null : d(i, e.nextSectionIndex),
-                    l =
-                        null != s && null != e.nextSectionTopBefore
-                            ? s.getBoundingClientRect().top - o(s) - e.nextSectionTopBefore
+                    l = null == e.nextSectionIndex ? null : d(i, e.nextSectionIndex),
+                    s =
+                        null != l && null != e.nextSectionTopBefore
+                            ? l.getBoundingClientRect().top - o(l) - e.nextSectionTopBefore
                             : n.getListDimensions().totalHeight - e.totalHeightBefore;
-                if (0 === l) return;
+                if (0 === s) return;
                 let r = i?.clientHeight ?? 1 / 0,
-                    a = Math.max(-r, Math.min(r, -l));
+                    a = Math.max(-r, Math.min(r, -s));
                 for (let t of u(i, e.sectionIndex)) {
                     let e = o(t);
                     (p.current.get(t)?.cancel(),
@@ -110,7 +110,7 @@ n.d(
                 }
             }, [n, t]),
                 i.useEffect(() => {
-                    let e = h.current,
+                    let e = g.current,
                         t = p.current,
                         n = E.current;
                     return () => {
@@ -122,29 +122,29 @@ n.d(
                 }, [a]));
             let N = i.useCallback(
                 (e, t) => {
-                    if ("closing" === f.get(e)) return (E.current.delete(e), y(e, "opening", 320, () => x(e)), !0);
+                    if ("closing" === f.get(e)) return (E.current.delete(e), x(e, "opening", 320, () => y(e)), !0);
                     let i = n.has(e),
-                        s = !m && t >= 0;
+                        l = !m && t >= 0;
                     if (i) {
                         let i = new Set(n);
-                        return (i.delete(e), s && (_(t), y(e, "opening", 320, () => x(e))), a(i), !0);
+                        return (i.delete(e), l && (_(t), x(e, "opening", 320, () => y(e))), a(i), !0);
                     }
-                    let l = () => {
+                    let s = () => {
                         t >= 0 && j(t);
                         let n = new Set(A.current);
                         (n.add(e), a(n));
                     };
                     return (
-                        s
+                        l
                             ? (E.current.add(e),
-                              y(e, "closing", 120, () => {
-                                  (E.current.delete(e), _(t), l(), x(e));
+                              x(e, "closing", 120, () => {
+                                  (E.current.delete(e), _(t), s(), y(e));
                               }))
-                            : l(),
+                            : s(),
                         !1
                     );
                 },
-                [n, f, m, _, j, y, x, a],
+                [n, f, m, _, j, x, y, a],
             );
             return {
                 toggleSection: N,

@@ -1,4 +1,4 @@
-n.d(t, { x: () => h, A: () => E });
+n.d(t, { x: () => g, A: () => E });
 var i,
     l = n(477900),
     s = n(582128),
@@ -34,11 +34,11 @@ let d = [
     };
 var f = n(60317);
 n(652215);
-var g = n(631612),
-    h = (((i = {})[(i.NORMAL = 20)] = "NORMAL"), (i[(i.LARGE = 32)] = "LARGE"), i);
+var h = n(631612),
+    g = (((i = {})[(i.NORMAL = 20)] = "NORMAL"), (i[(i.LARGE = 32)] = "LARGE"), i);
 function E(e) {
     let { className: t, effect: i, onComplete: r, onStart: u, emojiSize: d = 20 } = e,
-        h = s.useRef(null),
+        g = s.useRef(null),
         E = 7.5 * d,
         I = (E + d) / 2,
         p = `translateY(${I}px)`;
@@ -48,7 +48,7 @@ function E(e) {
             if (null != i)
                 return (
                     !(async function () {
-                        if (null != h.current) {
+                        if (null != g.current) {
                             let t = await (async function (e) {
                                     let { effect: t } = e,
                                         n = await m(t.channelId, t.messageId ?? "", t.emoji.name),
@@ -61,9 +61,9 @@ function E(e) {
                                     return ((i.assets[0].p = t.url), i);
                                 })({ effect: i }),
                                 { default: l } = await n.e(996382).then(n.t.bind(n, 883885, 23));
-                            null != h.current &&
+                            null != g.current &&
                                 ((e = l.loadAnimation({
-                                    container: h.current,
+                                    container: g.current,
                                     renderer: "svg",
                                     loop: !1,
                                     autoplay: !0,
@@ -92,11 +92,11 @@ function E(e) {
                 );
         }, [r, u, i, d]),
         (0, l.jsx)("div", {
-            className: g.Y,
+            className: h.Y,
             children: (0, l.jsx)("div", {
-                className: a()(g.Q, t),
+                className: a()(h.Q, t),
                 style: { transform: p, height: E, width: E },
-                ref: h,
+                ref: g,
             }),
         })
     );

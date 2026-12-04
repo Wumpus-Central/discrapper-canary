@@ -1,8 +1,8 @@
 var i,
-    s,
-    l =
+    l,
+    s =
         (((i = {})[(i.GRID_NAVIGATOR_EVENT = 0)] = "GRID_NAVIGATOR_EVENT"),
         (i[(i.MOUSE_EVENT = 1)] = "MOUSE_EVENT"),
         i),
-    r = (((s = {}).EMOJI = "emoji"), (s.STICKER = "sticker"), (s.PACK_ICON = "pack-icon"), s);
-n.d(t, {}, { g: r, t: l });
+    r = (((l = {}).EMOJI = "emoji"), (l.STICKER = "sticker"), (l.PACK_ICON = "pack-icon"), l);
+n.d(t, {}, { g: r, t: s });

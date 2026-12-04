@@ -1,7 +1,7 @@
 n(321073);
 var i = n(582128),
-    s = n(435558),
-    l = n.n(s),
+    l = n(435558),
+    s = n.n(l),
     r = n(741918),
     a = n(118057),
     o = n(788413),
@@ -14,18 +14,18 @@ function f(e) {
     let {
             columnCounts: t,
             gridNavigatorId: n,
-            itemGrid: s,
-            itemList: l,
+            itemGrid: l,
+            itemList: s,
             onGridNavigatorItemSelect: o,
             onGridNavigatorPositionChange: c,
         } = e,
         u = i.useRef(!1),
         d = i.useCallback(
             (e, t) => {
-                let n = s[t];
+                let n = l[t];
                 if (null != n) return n[e];
             },
-            [s],
+            [l],
         ),
         m = i.useCallback(
             (e) => {
@@ -33,10 +33,10 @@ function f(e) {
                 u.current = !0;
                 let i = d(t, n);
                 if (null == i) return;
-                let { visibleRowIndex: s, columnIndex: r } = i;
-                (c(r, s), null != l.current && l.current.scrollRowIntoView(n));
+                let { visibleRowIndex: l, columnIndex: r } = i;
+                (c(r, l), null != s.current && s.current.scrollRowIntoView(n));
             },
-            [d, l, c],
+            [d, s, c],
         ),
         f = i.useCallback(
             (e, t, n) => {
@@ -56,7 +56,7 @@ function f(e) {
             },
             [m],
         ),
-        g = i.useCallback(
+        h = i.useCallback(
             (e, t, n) => {
                 let i = d(e, t);
                 null != i && o(i, n);
@@ -64,7 +64,7 @@ function f(e) {
             [d, o],
         ),
         {
-            dispatch: h,
+            dispatch: g,
             getItemProps: E,
             getRowProps: I,
             getContainerProps: p,
@@ -72,11 +72,11 @@ function f(e) {
             navId: n,
             columnCounts: t,
             onDispatch: f,
-            onSelect: g,
+            onSelect: h,
             autoFocusElement: !1,
             useVirtualFocus: !0,
         }),
-        { gridContainerProps: A, handleGridContainerKeyDown: x } = i.useMemo(() => {
+        { gridContainerProps: A, handleGridContainerKeyDown: y } = i.useMemo(() => {
             let e = p();
             return { gridContainerProps: e, handleGridContainerKeyDown: e.onKeyDown };
         }, [p]);
@@ -88,11 +88,11 @@ function f(e) {
             return (window.addEventListener("mousemove", e), () => window.removeEventListener("mousemove", e));
         }, []),
         {
-            gridDispatch: h,
+            gridDispatch: g,
             getItemProps: E,
             getRowProps: I,
             gridContainerProps: A,
-            handleGridContainerKeyDown: x,
+            handleGridContainerKeyDown: y,
             isUsingKeyboardNavigation: u,
         }
     );
@@ -102,25 +102,25 @@ n.d(
     {},
     {
         FV: function (e) {
-            let { activeCategoryIndex: t, listRef: n, searchQuery: s } = e,
-                l = i.useRef(s),
+            let { activeCategoryIndex: t, listRef: n, searchQuery: l } = e,
+                s = i.useRef(l),
                 r = i.useRef(!0);
             (i.useLayoutEffect(() => {
-                ("" === s && "" !== l.current && n.current?.scrollToSectionTop(t), (l.current = s));
-            }, [s, t, n]),
+                ("" === l && "" !== s.current && n.current?.scrollToSectionTop(t), (s.current = l));
+            }, [l, t, n]),
                 i.useLayoutEffect(() => {
                     r.current && (n.current?.scrollToSectionTop(t), (r.current = !1));
                 }, [t, n]),
                 i.useEffect(() => {
-                    l.current = s;
-                }, [s]));
+                    s.current = l;
+                }, [l]));
         },
         Ff: f,
         Fk: (e) => {
             let {
                     activeCategoryIndex: t,
                     listRef: n,
-                    isScrolling: s,
+                    isScrolling: l,
                     searchQuery: r,
                     scrollOffset: a = 0,
                     onActiveCategoryIndexChange: o,
@@ -131,44 +131,44 @@ n.d(
             d.current = t;
             let m = i.useMemo(
                     () =>
-                        l().debounce(() => {
-                            s.current = !1;
+                        s().debounce(() => {
+                            l.current = !1;
                         }, 250),
-                    [s],
+                    [l],
                 ),
                 f = i.useMemo(
                     () =>
-                        l().debounce((e) => {
+                        s().debounce((e) => {
                             ("" !== r && c) ||
                                 (window.cancelAnimationFrame(u.current),
                                 (u.current = window.requestAnimationFrame(() => {
                                     let t = n.current?.getSectionDescriptors();
                                     if (null == t) return;
                                     let i = t.findIndex((n, i) => {
-                                            let s = t[i + 1],
-                                                l = e + a >= n.offset.top,
-                                                r = null != s && e + a < s.offset.top;
-                                            return (null != s && !l && !r) || (l && r) || (l && null == s);
+                                            let l = t[i + 1],
+                                                s = e + a >= n.offset.top,
+                                                r = null != l && e + a < l.offset.top;
+                                            return (null != l && !s && !r) || (s && r) || (s && null == l);
                                         }),
-                                        s = -1 === i ? 0 : i;
-                                    d.current !== s && o(s);
+                                        l = -1 === i ? 0 : i;
+                                    d.current !== l && o(l);
                                 })));
                         }, 0),
                     [r, n, a, o, c],
                 );
             return i.useCallback(
                 (e) => {
-                    ((s.current = !0), m(), f(e));
+                    ((l.current = !0), m(), f(e));
                 },
-                [s, m, f],
+                [l, m, f],
             );
         },
         JZ: function (e) {
             let {
                     columnCounts: t,
                     expressionsGrid: n,
-                    expressionsListRef: s,
-                    store: l,
+                    expressionsListRef: l,
+                    store: s,
                     gridNavigatorId: r,
                     onSelectItem: a,
                 } = e,
@@ -176,21 +176,21 @@ n.d(
                     gridDispatch: c,
                     getItemProps: u,
                     getRowProps: m,
-                    gridContainerProps: g,
-                    handleGridContainerKeyDown: h,
+                    gridContainerProps: h,
+                    handleGridContainerKeyDown: g,
                     isUsingKeyboardNavigation: E,
                 } = f({
                     columnCounts: t,
                     gridNavigatorId: r,
                     itemGrid: n,
-                    itemList: s,
+                    itemList: l,
                     onGridNavigatorItemSelect: a,
-                    onGridNavigatorPositionChange: l.setInspectedExpressionPosition,
+                    onGridNavigatorPositionChange: s.setInspectedExpressionPosition,
                 });
             return (
                 i.useEffect(
                     () =>
-                        l.subscribe(
+                        s.subscribe(
                             (e) => e.inspectedExpressionPosition,
                             (e) => {
                                 if (null == e) return;
@@ -198,13 +198,13 @@ n.d(
                                 i !== d.t.GRID_NAVIGATOR_EVENT && c({ type: o.n.SET_FOCUSED_POSITION, x: t, y: n });
                             },
                         ),
-                    [c, l],
+                    [c, s],
                 ),
                 {
                     getItemProps: u,
                     getRowProps: m,
-                    gridContainerProps: g,
-                    handleGridContainerKeyDown: h,
+                    gridContainerProps: h,
+                    handleGridContainerKeyDown: g,
                     isUsingKeyboardNavigation: E,
                 }
             );
@@ -213,7 +213,7 @@ n.d(
             let {
                     gridWrapperRef: t,
                     containerWidth: n,
-                    showingEmptyState: s,
+                    showingEmptyState: l,
                     listPaddingLeft: r = m,
                     listScrollbarWidth: a = 8,
                 } = e,
@@ -225,9 +225,9 @@ n.d(
             return (
                 i.useLayoutEffect(() => {
                     u();
-                }, [n, u, s]),
+                }, [n, u, l]),
                 i.useEffect(() => {
-                    let e = l().debounce(u, 250);
+                    let e = s().debounce(u, 250);
                     return (window.addEventListener("resize", e), () => window.removeEventListener("resize", e));
                 }, [u]),
                 o
@@ -237,32 +237,32 @@ n.d(
             let {
                 categories: t,
                 collapsedCategories: n,
-                gridWidth: s = 0,
-                listPaddingRight: l = 0,
+                gridWidth: l = 0,
+                listPaddingRight: s = 0,
                 itemNodeWidth: r,
                 itemNodeMargin: a = 0,
             } = e;
             return i.useMemo(() => {
-                let e = Math.max(1, Math.floor((s - l + a) / (r + a))),
-                    i = Math.floor(Math.max(a, (s - l - r * e) / (e - 1))),
+                let e = Math.max(1, Math.floor((l - s + a) / (r + a))),
+                    i = Math.floor(Math.max(a, (l - s - r * e) / (e - 1))),
                     o = [],
                     c = [],
                     u = [],
                     d = 0,
                     m = 0,
                     f = 0;
-                if (0 !== s)
+                if (0 !== l)
                     for (let i of t)
                         i.items.length > 0 &&
                             (function (t, n) {
                                 let i = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-                                    s = Math.ceil(t.length / e);
-                                c[m] = i ? 0 : s;
-                                for (let l = 0; l < s; l++) {
-                                    let s = l * e,
-                                        r = s + e,
+                                    l = Math.ceil(t.length / e);
+                                c[m] = i ? 0 : l;
+                                for (let s = 0; s < l; s++) {
+                                    let l = s * e,
+                                        r = l + e,
                                         a = t
-                                            .slice(s, r)
+                                            .slice(l, r)
                                             .map((e, t) => ({
                                                 item: e,
                                                 gridSectionIndex: m,
@@ -283,7 +283,7 @@ n.d(
                     gutterWidth: i,
                     maxColumns: e,
                 };
-            }, [t, n, s, a, r, l]);
+            }, [t, n, l, a, r, s]);
         },
     },
 );

@@ -1,7 +1,7 @@
 var i = n(477900);
 n(582128);
-var s = n(503698),
-    l = n.n(s),
+var l = n(503698),
+    s = n.n(l),
     r = n(206471),
     a = n(834730),
     o = n(194261),
@@ -10,7 +10,7 @@ var s = n(503698),
     d = n(69379);
 let m = "body-xs/medium",
     f = r.n.find((e) => e.name === m)?.size ?? 12,
-    g = Object.values(c.DN).sort((e, t) => c.iu[e] - c.iu[t]);
+    h = Object.values(c.DN).sort((e, t) => c.iu[e] - c.iu[t]);
 n.d(
     t,
     {},
@@ -19,17 +19,17 @@ n.d(
             let t,
                 n,
                 {
-                    className: s,
+                    className: l,
                     guild: r,
-                    isSelected: h = !0,
+                    isSelected: g = !0,
                     shouldAnimate: E = !0,
                     isLocked: I = !1,
                     size: p = 40,
                 } = e,
-                A = (0, u.Iv)(r, p, E && h),
-                x = (0, u.Rb)(r);
+                A = (0, u.Iv)(r, p, E && g),
+                y = (0, u.Rb)(r);
             return (0, i.jsxs)("div", {
-                className: l()(d.Vs, s),
+                className: s()(d.Vs, l),
                 children: [
                     (0, i.jsx)("div", {
                         className: d.Kk,
@@ -41,10 +41,10 @@ n.d(
                                       className: d.Hj,
                                       style: {
                                           "--custom-guild-acronym-scale":
-                                              ((t = g.filter((e) => c.iu[e] <= p).pop() ?? c.DN.SMOL),
-                                              Math.min(1, ((n = c.s[t])[x.length] ?? n[n.length - 1]) / f)),
+                                              ((t = h.filter((e) => c.iu[e] <= p).pop() ?? c.DN.SMOL),
+                                              Math.min(1, ((n = c.s[t])[y.length] ?? n[n.length - 1]) / f)),
                                       },
-                                      children: x,
+                                      children: y,
                                   })
                                 : (0, i.jsx)("img", { alt: r.name, src: A, className: d.Sl }),
                     }),

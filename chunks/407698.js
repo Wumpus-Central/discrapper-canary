@@ -1,6 +1,6 @@
 var i = n(477900),
-    s = n(582128),
-    l = n(866665),
+    l = n(582128),
+    s = n(866665),
     r = n(683063),
     a = n(426983),
     o = n(176128),
@@ -14,10 +14,10 @@ n.d(
     {
         Q: function (e) {
             let t,
-                { guild: n, children: f, subtitle: g } = e,
-                h = (0, c.A)(n),
-                E = s.useMemo(() => {
-                    if (h) {
+                { guild: n, children: f, subtitle: h } = e,
+                g = (0, c.A)(n),
+                E = l.useMemo(() => {
+                    if (g) {
                         let e = (0, o.Jp)(n);
                         return (0, a.K)(e) !== a._.NONE;
                     }
@@ -27,9 +27,9 @@ n.d(
                         n.features.has(m.GuildFeatures.VERIFIED) ||
                         n.features.has(m.GuildFeatures.PARTNERED)
                     );
-                }, [n, h]);
-            return E || null != g
-                ? (E && h
+                }, [n, g]);
+            return E || null != h
+                ? (E && g
                       ? (t = (0, i.jsx)(d.A, { disableBoostClick: !0, guild: n, size: 20 }))
                       : E && (t = (0, i.jsx)(u.A, { guild: n, size: 20 })),
                   (0, i.jsx)(r.u, {
@@ -37,11 +37,11 @@ n.d(
                       assetSize: 20,
                       position: "right",
                       align: "center",
-                      title: null != g ? n.name : void 0,
-                      body: g ?? n.name,
+                      title: null != h ? n.name : void 0,
+                      body: h ?? n.name,
                       children: f,
                   }))
-                : (0, i.jsx)(l.m, { position: "right", align: "center", text: n.name, children: f });
+                : (0, i.jsx)(s.m, { position: "right", align: "center", text: n.name, children: f });
         },
     },
 );

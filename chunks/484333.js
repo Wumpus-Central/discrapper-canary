@@ -1,7 +1,7 @@
 n(321073);
 var i,
-    s,
-    l = n(582128),
+    l,
+    s = n(582128),
     r = n(435558),
     a = n.n(r),
     o = n(115560),
@@ -10,14 +10,14 @@ var i,
     d = n(121681),
     m = n(770335),
     f = n(7584),
-    g = n(850992),
-    h = n(151271),
+    h = n(850992),
+    g = n(151271),
     E = n(526292),
     I = n(808728),
     p = n(71393),
     A = n(711014),
-    x = n(287809),
-    y = n(690521),
+    y = n(287809),
+    x = n(690521),
     _ = n(474090),
     j = n(822123),
     N = n(818645),
@@ -26,9 +26,9 @@ var i,
     b = n(307731),
     v = n(682901),
     O = n(792996),
-    T = (((i = {})[(i.EMOJI = 0)] = "EMOJI"), (i[(i.EXPAND_OR_COLLAPSE_EMOJIS = 1)] = "EXPAND_OR_COLLAPSE_EMOJIS"), i);
-let R = [b.Am.DISALLOW_EXTERNAL, b.Am.DISALLOW_CUSTOM];
-var L = (((s = {})[(s.PREMIUM = 0)] = "PREMIUM"), (s[(s.ROLE_SUBSCRIPTION = 1)] = "ROLE_SUBSCRIPTION"), s);
+    R = (((i = {})[(i.EMOJI = 0)] = "EMOJI"), (i[(i.EXPAND_OR_COLLAPSE_EMOJIS = 1)] = "EXPAND_OR_COLLAPSE_EMOJIS"), i);
+let T = [b.Am.DISALLOW_EXTERNAL, b.Am.DISALLOW_CUSTOM];
+var L = (((l = {})[(l.PREMIUM = 0)] = "PREMIUM"), (l[(l.ROLE_SUBSCRIPTION = 1)] = "ROLE_SUBSCRIPTION"), l);
 n.d(
     t,
     {},
@@ -38,48 +38,48 @@ n.d(
                     pickerIntention: t,
                     selectedChannel: n,
                     fallbackGuildId: i,
-                    onSelectEmoji: s,
+                    onSelectEmoji: l,
                     setUpsellConfigs: r,
                     emojiSelectAnalytics: a,
                     trackEmojiFavorited: o,
                 } = e,
                 f = (0, c.bG)([d.Ay], () => d.Ay.getDisambiguatedEmojiContext(n?.getGuildId() ?? i), [i, n]);
-            return l.useCallback(
+            return s.useCallback(
                 (e, i) => {
                     if (0 === e.type) {
-                        let { emoji: l } = e;
-                        if (null == l) return;
-                        let c = y.Ay.getEmojiUnavailableReason({ emoji: l, channel: n, intention: t });
+                        let { emoji: s } = e;
+                        if (null == s) return;
+                        let c = x.Ay.getEmojiUnavailableReason({ emoji: s, channel: n, intention: t });
                         if (i.toggleFavorite)
-                            return void (f.isFavoriteEmojiWithoutFetchingLatest(l) || null != c
-                                ? (0, u.Sw)(l)
-                                : (o?.(e), (0, u.V4)(l)));
+                            return void (f.isFavoriteEmojiWithoutFetchingLatest(s) || null != c
+                                ? (0, u.Sw)(s)
+                                : (o?.(e), (0, u.V4)(s)));
                         if (c !== b.Am.GUILD_SUBSCRIPTION_UNAVAILABLE) {
                             if (c === b.Am.PREMIUM_LOCKED) {
                                 (a?.(e, c), r({ type: 0, emojiDescriptor: e }));
                                 return;
                             }
-                            if (c === b.Am.ROLE_SUBSCRIPTION_LOCKED && l.type === m.i.GUILD) {
-                                (a?.(e, c), r({ type: 1, guildId: l.guildId, emojiId: l.id }));
+                            if (c === b.Am.ROLE_SUBSCRIPTION_LOCKED && s.type === m.i.GUILD) {
+                                (a?.(e, c), r({ type: 1, guildId: s.guildId, emojiId: s.id }));
                                 return;
                             }
                             c !== b.Am.ROLE_SUBSCRIPTION_UNAVAILABLE &&
-                                (a?.(e), s({ emoji: l, willClose: i.isFinalSelection, isBurst: i.isBurst }));
+                                (a?.(e), l({ emoji: s, willClose: i.isFinalSelection, isBurst: i.isBurst }));
                         }
                     }
                 },
-                [n, t, s, r, f, a, o],
+                [n, t, l, r, f, a, o],
             );
         },
         a2: L,
-        bm: T,
+        bm: R,
         cr: function (e) {
             let { emojiListRef: t } = e,
-                n = (0, h.RQ)((e) => e.searchQuery),
-                i = l.useCallback((e) => t.current?.scrollToSectionTop(e), [t]);
-            return l.useCallback(
+                n = (0, g.RQ)((e) => e.searchQuery),
+                i = s.useCallback((e) => t.current?.scrollToSectionTop(e), [t]);
+            return s.useCallback(
                 (e) => {
-                    "" !== n ? ((0, h.Ri)(""), g.Om.setActiveCategoryIndex(e)) : i(e);
+                    "" !== n ? ((0, g.Ri)(""), h.Om.setActiveCategoryIndex(e)) : i(e);
                 },
                 [i, n],
             );
@@ -89,55 +89,55 @@ n.d(
                     channel: t,
                     fallbackGuildId: n,
                     collapsedSections: i,
-                    pickerIntention: s,
+                    pickerIntention: l,
                     emojiSearchResults: r,
                     gridWidth: u,
                     emojiPaddingHorizontal: m,
-                    emojiSpriteSize: g,
-                    pinnedPacks: h,
-                    showOnlyUnicode: T,
+                    emojiSpriteSize: h,
+                    pinnedPacks: g,
+                    showOnlyUnicode: R,
                     sortSectionEmojis: L,
                 } = e,
-                P = (0, c.bG)([d.Ay], () => d.Ay.categories),
-                k = l.useMemo(() => (T ? f.Ay.getCategories() : P), [P, T]),
+                k = (0, c.bG)([d.Ay], () => d.Ay.categories),
+                P = s.useMemo(() => (R ? f.Ay.getCategories() : k), [k, R]),
                 M = (0, c.bG)([p.A], () => p.A.getGuild(t?.getGuildId()), [t]),
                 w = t?.getGuildId() ?? n,
                 D = (0, c.bG)([d.Ay], () => d.Ay.getDisambiguatedEmojiContext(w), [w]),
                 U = (0, j.XI)(w),
                 G = (0, j.Fj)(w),
                 F = (0, j.QZ)(w),
-                { topEmojis: K, newlyAddedEmojis: J } = (0, C.A)(w, s),
+                { topEmojis: K, newlyAddedEmojis: J } = (0, C.A)(w, l),
                 V = (0, c.yK)([A.Ay], () => A.Ay.getFlattenedGuildIds(), []),
                 H = (0, c.bG)([d.Ay], () => d.Ay.expandedSectionsByGuildIds),
-                B = (0, c.bG)([x.default], () => x.default.getCurrentUser()),
+                B = (0, c.bG)([y.default], () => y.default.getCurrentUser()),
                 z = (0, _.ki)(B),
                 W = (0, _.ki)(B, v.PremiumTypes.TIER_2),
                 $ = (0, E.k0)(),
-                Z = D.getGroupedCustomEmoji();
-            return l.useMemo(() => {
+                X = D.getGroupedCustomEmoji();
+            return s.useMemo(() => {
                 let e = [],
                     n = [],
-                    l = [],
+                    s = [],
                     c = [],
                     d = 0,
                     E = 0;
                 if (null != D && null != u) {
-                    let _ = Math.floor(u / (g + 2 * m)),
+                    let _ = Math.floor(u / (h + 2 * m)),
                         C = 3 * _;
                     function A(r, o) {
                         let u = L?.(r, o) ?? r,
                             m = new Map(),
                             f = i.has(o.sectionId),
-                            [h, I] = a().partition(u, (e) => {
-                                let n = y.Ay.isEmojiDisabled({ emoji: e, channel: t, intention: s });
+                            [g, I] = a().partition(u, (e) => {
+                                let n = x.Ay.isEmojiDisabled({ emoji: e, channel: t, intention: l });
                                 return (m.set(e, n), !n);
                             }),
-                            p = h.concat(I),
+                            p = g.concat(I),
                             A = o.guild,
-                            x = p.length > C && null != A && o.isNitroLocked,
-                            N = x && !H.has(A.id);
+                            y = p.length > C && null != A && o.isNitroLocked,
+                            N = y && !H.has(A.id);
                         N && p.splice(C - 1);
-                        let b = Math.ceil((x ? p.length + 1 : p.length) / _),
+                        let b = Math.ceil((y ? p.length + 1 : p.length) / _),
                             v = [];
                         for (let e = 0; e < b; e++) {
                             let t = e * _,
@@ -147,7 +147,7 @@ n.d(
                                     .map((e, t) => ({
                                         type: 0,
                                         emoji: e,
-                                        size: g,
+                                        size: h,
                                         isDisabled: m.get(e),
                                         rowIndex: E,
                                         columnIndex: t,
@@ -159,25 +159,25 @@ n.d(
                                                 : S.tm.NONE,
                                     }));
                             if ((v.push(i), !f)) {
-                                if (x && e === b - 1) {
+                                if (y && e === b - 1) {
                                     let t = v[e];
                                     t.push({
                                         type: 1,
                                         guildId: A.id,
                                         name: O.intl.string(O.t.NZI2Zk),
-                                        size: g,
+                                        size: h,
                                         rowIndex: e,
                                         columnIndex: t.length,
                                         visibleRowIndex: d,
                                         sectionCollapsedToThreeRows: N,
                                     });
                                 }
-                                (c.push(i.length), l.push(i), d++);
+                                (c.push(i.length), s.push(i), d++);
                             }
                             E++;
                         }
-                        let T = { ...o, count: u.length, previewEmojis: p.slice(0, 3) };
-                        (n.push(T), e.push(f ? 0 : b));
+                        let R = { ...o, count: u.length, previewEmojis: p.slice(0, 3) };
+                        (n.push(R), e.push(f ? 0 : b));
                     }
                     if (null != r)
                         (0 !== r.unlocked.length &&
@@ -196,10 +196,10 @@ n.d(
                                     isNitroLocked: !z,
                                 }));
                     else {
-                        let e = k.includes(S.R2.CUSTOM) ? S.R2.CUSTOM : f.Ay.getCategories()[0];
-                        for (let n of k) {
+                        let e = P.includes(S.R2.CUSTOM) ? S.R2.CUSTOM : f.Ay.getCategories()[0];
+                        for (let n of P) {
                             if (n === e)
-                                for (let e of h) {
+                                for (let e of g) {
                                     let t = a().compact(
                                         e.emojis.map((e) => {
                                             let { id: t } = e;
@@ -215,40 +215,40 @@ n.d(
                                     });
                                 }
                             if (n === S.R2.CUSTOM) {
-                                function x(e) {
-                                    let i = Z.get(e);
+                                function y(e) {
+                                    let i = X.get(e);
                                     if (null == i) return;
-                                    let l = i.filter(
+                                    let s = i.filter(
                                         (n) =>
-                                            !R.includes(
-                                                y.Ay.getEmojiUnavailableReason({
+                                            !T.includes(
+                                                x.Ay.getEmojiUnavailableReason({
                                                     emoji: n,
                                                     channel: t ?? I.A.getDefaultChannel(e),
-                                                    intention: s,
+                                                    intention: l,
                                                 }),
                                             ),
                                     );
-                                    if (0 === l.length) return;
+                                    if (0 === s.length) return;
                                     let r = p.A.getGuild(e),
                                         a =
                                             $ ||
                                             (!z &&
-                                                y.Ay.isEmojiCategoryNitroLocked({
-                                                    categoryEmojis: l,
+                                                x.Ay.isEmojiCategoryNitroLocked({
+                                                    categoryEmojis: s,
                                                     channel: t,
-                                                    intention: s,
+                                                    intention: l,
                                                 }));
-                                    A(l, {
+                                    A(s, {
                                         categoryId: n,
                                         guild: r,
                                         type: S.s.GUILD,
                                         sectionId: null != r ? r.id : (0, o.A)(),
-                                        count: l.length,
+                                        count: s.length,
                                         isNitroLocked: a,
                                     });
                                 }
-                                if ((null != M && x(M.id), (0, b.Re)(s)))
-                                    for (let e of V) (null == M || M.id !== e) && x(e);
+                                if ((null != M && y(M.id), (0, b.Re)(l)))
+                                    for (let e of V) (null == M || M.id !== e) && y(e);
                             } else if (n === S.R2.TOP_GUILD_EMOJI) {
                                 if (null != M) {
                                     let { allEmojis: e } = (0, N.W)({ topEmojis: K, newlyAddedEmojis: J });
@@ -263,8 +263,8 @@ n.d(
                                         });
                                 }
                             } else if (n === S.R2.RECENT) {
-                                let e = (s === b.EmojiIntention.REACTION ? F : G).filter(
-                                    (e) => !y.Ay.isEmojiFiltered({ emoji: e, channel: t, intention: s }),
+                                let e = (l === b.EmojiIntention.REACTION ? F : G).filter(
+                                    (e) => !x.Ay.isEmojiFiltered({ emoji: e, channel: t, intention: l }),
                                 );
                                 A(e, {
                                     categoryId: n,
@@ -274,7 +274,7 @@ n.d(
                                     isNitroLocked: !1,
                                 });
                             } else if (n === S.R2.FAVORITES) {
-                                let e = U.filter((e) => !y.Ay.isEmojiFiltered({ emoji: e, channel: t, intention: s }));
+                                let e = U.filter((e) => !x.Ay.isEmojiFiltered({ emoji: e, channel: t, intention: l }));
                                 0 !== e.length &&
                                     A(e, {
                                         categoryId: n,
@@ -297,8 +297,8 @@ n.d(
                         }
                     }
                 }
-                return { columnCounts: c, emojiGrid: l, rowCountBySection: e, sectionDescriptors: n };
-            }, [D, u, g, m, r, i, Z, H, t, s, K, J, z, W, k, M, V, h, F, G, U, $, L]);
+                return { columnCounts: c, emojiGrid: s, rowCountBySection: e, sectionDescriptors: n };
+            }, [D, u, h, m, r, i, X, H, t, l, K, J, z, W, P, M, V, g, F, G, U, $, L]);
         },
     },
 );

@@ -1,6 +1,6 @@
 var i = n(536637),
-    s = n.n(i),
-    l = n(855986),
+    l = n.n(i),
+    s = n(855986),
     r = n(73153),
     a = n(661191);
 let o = { lastSeenNewlyAddedEmojiIds: {} },
@@ -9,7 +9,7 @@ let o = { lastSeenNewlyAddedEmojiIds: {} },
 function d() {
     for (let e in u) c.lastSeenNewlyAddedEmojiIds[e] = u[e];
 }
-class m extends l.Ay.PersistedStore {
+class m extends s.Ay.PersistedStore {
     static displayName = "NewlyAddedEmojiStore";
     static persistKey = "NewlyAddedEmojiStore";
     static migrations = [
@@ -37,8 +37,8 @@ class m extends l.Ay.PersistedStore {
         let n = this.getLastSeenEmojiByGuild(e);
         if (null == n || a.default.compare(t, n.id) > 0) return !0;
         {
-            let e = s()(n.lastSeen);
-            return s()().isBefore(e.add(2, "weeks")) && !n.acknowledged;
+            let e = l()(n.lastSeen);
+            return l()().isBefore(e.add(2, "weeks")) && !n.acknowledged;
         }
     }
 }

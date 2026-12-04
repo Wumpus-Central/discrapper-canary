@@ -23,8 +23,8 @@ n.d(
                 S = (0, o.r)(i.A.colors.BACKGROUND_BASE_LOWEST, E.NJ8.DARK).hex(),
                 _ = (0, o.r)(i.A.colors.BACKGROUND_BRAND).hex(),
                 y = (0, u.cb)(O, 0.5),
-                g = (0, u.cb)(L, 0.5),
-                N = f === C.MA.XBOX_GAME_PASS,
+                N = (0, u.cb)(L, 0.5),
+                g = f === C.MA.XBOX_GAME_PASS,
                 m = (0, C.B9)(f);
             if (null == T) return null;
             let D = m
@@ -33,7 +33,7 @@ n.d(
             function R() {
                 null != T && ((0, d.gC)(T, f), e?.());
             }
-            return N
+            return g
                 ? (0, s.jsx)(r.D, {
                       onClick: R,
                       "aria-label": D,
@@ -54,7 +54,7 @@ n.d(
                           className: x.I,
                           style: {
                               "--custom-pill-gradient-start": y,
-                              "--custom-pill-gradient-end": g,
+                              "--custom-pill-gradient-end": N,
                               "--custom-pill-base-color": S,
                           },
                           children: [

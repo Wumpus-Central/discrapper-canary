@@ -1,6 +1,6 @@
 var i = n(855986),
-    s = n(287809),
-    l = n(166403),
+    l = n(287809),
+    s = n(166403),
     r = n(241572),
     a = n(682901);
 n.d(
@@ -8,12 +8,12 @@ n.d(
     {},
     {
         QQ: function () {
-            let e = (0, i.bG)([l.A], () => l.A.getPremiumTypeSubscription());
+            let e = (0, i.bG)([s.A], () => s.A.getPremiumTypeSubscription());
             return !!e?.hasActiveTrial;
         },
         Us: function () {
-            let e = (0, i.bG)([l.A], () => l.A.getPremiumTypeSubscription()),
-                t = (0, i.bG)([s.default], () => s.default.getCurrentUser());
+            let e = (0, i.bG)([s.A], () => s.A.getPremiumTypeSubscription()),
+                t = (0, i.bG)([l.default], () => l.default.getCurrentUser());
             return e?.hasActiveTrial ? t?.premiumType : null;
         },
         qD: function () {

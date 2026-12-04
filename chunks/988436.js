@@ -19,8 +19,8 @@ var s = n(477900),
     S = n(438457),
     _ = n(144779),
     y = n(413599),
-    g = n(178540),
-    N = n(506988),
+    N = n(178540),
+    g = n(506988),
     m = n(859799),
     D = n(760914),
     R = n(590202),
@@ -87,32 +87,32 @@ n.d(
     {
         default: function (t) {
             let { quest: e, transitionState: n, onClose: o, sourceQuestContent: I, refreshOnOpen: f = !1 } = t,
-                T = (0, g.O)((t) => t.getErrorHints(e.id)),
+                T = (0, N.O)((t) => t.getErrorHints(e.id)),
                 O = (0, i.useRef)(!1),
                 v = (0, m.UX)(),
                 w = (0, Q.vU)()?.getId(),
                 q = (0, l.bG)([L.Ay], () => L.Ay.useReducedMotion),
-                k = (0, U.Xf)({ useReducedMotion: q, className: M.Zf }),
-                W = T.filter((t) => ["xbox", "playstation"].includes(t.connected_account_type)),
+                W = (0, U.Xf)({ useReducedMotion: q, className: M.Zf }),
+                k = T.filter((t) => ["xbox", "playstation"].includes(t.connected_account_type)),
                 X = (0, h.YL)(e),
                 z = (0, l.bG)([y.A], () => y.A.getState().theme),
                 F = (0, c.M)(z) ? p.NJ.DARK : p.NJ.LIGHT,
-                { startConsoleQuest: B, startingConsoleQuest: V } = (0, m.Wj)({
+                { startConsoleQuest: B, startingConsoleQuest: K } = (0, m.Wj)({
                     questId: e.id,
                     beforeRequest: () => {
-                        (k.startAnimation(),
+                        (W.startAnimation(),
                             (0, S.r)({
                                 type: _.F.CLICK_INTERNAL,
                                 adCreativeType: a.p.QUEST,
                                 adCreativeId: e.id,
                                 questContentCTA: R.Cy.DEFIBRILLATOR,
-                                surfaceId: N.uF.CONNECTIONS_MODAL,
+                                surfaceId: g.uF.CONNECTIONS_MODAL,
                                 sourceQuestContent: I,
                                 impressionId: w,
                             }));
                     },
                     afterRequest: () => {
-                        k.stopAnimation();
+                        W.stopAnimation();
                     },
                 });
             return (
@@ -132,7 +132,7 @@ n.d(
                                 (0, P.b6)(
                                     { quest: e },
                                     {
-                                        content: N.uF.CONNECTIONS_MODAL,
+                                        content: g.uF.CONNECTIONS_MODAL,
                                         ctaContent: R.Cy.VIEW_CONSOLE_CONNECTIONS_LINK,
                                         impressionId: w,
                                         sourceQuestContent: I,
@@ -153,10 +153,10 @@ n.d(
                                         children: j.intl.string(j.t["+/hZM/"]),
                                     }),
                                     (0, s.jsxs)(E.D, {
-                                        className: r()(M.Tm, { [M.r9]: V }),
+                                        className: r()(M.Tm, { [M.r9]: K }),
                                         onClick: B,
                                         children: [
-                                            k.render(),
+                                            W.render(),
                                             (0, s.jsx)(d.E, {
                                                 variant: "body-sm/medium",
                                                 color: "currentColor",
@@ -177,7 +177,7 @@ n.d(
                                     (0, s.jsx)(b, {
                                         icon: (0, s.jsx)(x.GameControllerIcon, { size: "sm" }),
                                         text: j.intl.string(j.t.XF4wuA),
-                                        errors: X ? void 0 : W.map((t) => t.message),
+                                        errors: X ? void 0 : k.map((t) => t.message),
                                         gameTile: X
                                             ? (0, s.jsx)(C.m, {
                                                   "aria-label": e.config.messages.gameTitle,
@@ -217,7 +217,7 @@ n.d(
                     return (0, s.jsx)(v.R, {
                         overrideVisibility: !0,
                         questOrQuests: t.quest,
-                        questContent: N.uF.CONNECTIONS_MODAL,
+                        questContent: g.uF.CONNECTIONS_MODAL,
                         sourceQuestContent: t.sourceQuestContent,
                         children: () => (0, s.jsx)(e, { ...n, ...t }),
                     });

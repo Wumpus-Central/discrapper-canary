@@ -1,7 +1,7 @@
 n.d(t, {
     K8: () => J,
-    YX: () => $,
-    Gw: () => Z,
+    YX: () => Z,
+    Gw: () => $,
     Mr: () => Q,
     jz: () => X,
     mn: () => q,
@@ -347,7 +347,7 @@ function J(e) {
         markAsDismissed: n,
     });
 }
-function $(e) {
+function Z(e) {
     let { guildId: t, markAsDismissed: n, channelRowRef: l, ...s } = e,
         r = (0, j.A)(t);
     return (0, i.jsx)(ee, {
@@ -380,7 +380,7 @@ function $(e) {
         markAsDismissed: n,
     });
 }
-function Z(e) {
+function $(e) {
     let { guildId: t, powerup: n, channelRowRef: s, markAsDismissed: r, ...a } = e,
         { available: o } = (0, b.A)(t),
         d = n.cost - o,

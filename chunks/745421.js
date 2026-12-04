@@ -9,8 +9,8 @@ var i = n(477900),
     d = n(148355),
     m = n(71393),
     f = n(400041),
-    g = n(974504),
-    h = n(377912),
+    h = n(974504),
+    g = n(377912),
     E = n(753670),
     I = n(792996),
     p = n(492479);
@@ -36,12 +36,12 @@ let y = l.memo(function (e) {
     let { stickersGrid: t, channel: n, currentUser: l, className: o } = e,
         u = r.bM.useStore((e) => e.inspectedExpressionPosition),
         m = null == u.source ? null : (t[u.rowIndex]?.[u.columnIndex] ?? null),
-        { item: f, isClosing: I } = (0, h.A)(m),
+        { item: f, isClosing: I } = (0, g.A)(m),
         y = f?.type === c.op.STICKER ? f.sticker : null,
         x = (0, E.A)(y);
     if (null == f) return null;
     if (f.type === c.op.CREATE_STICKER)
-        return (0, i.jsx)(g.A, {
+        return (0, i.jsx)(h.A, {
             className: o,
             isClosing: I,
             graphicPrimary: (0, i.jsx)("div", {
@@ -53,7 +53,7 @@ let y = l.memo(function (e) {
     if (null == y) return null;
     let { graphic: _, title: j } = A(y),
         N = (0, a.W$)(y, l, n) !== a.Ux.SENDABLE;
-    return (0, i.jsx)(g.A, {
+    return (0, i.jsx)(h.A, {
         className: o,
         isClosing: I,
         graphicPrimary: (0, i.jsx)(d.A, { isInteracting: !0, size: 40, sticker: y, disableAnimation: !0 }),

@@ -1,6 +1,6 @@
 var i = n(582128),
-    s = n(855986),
-    l = n(617617),
+    l = n(855986),
+    s = n(617617),
     r = n(956396);
 let a = [];
 n.d(
@@ -8,8 +8,8 @@ n.d(
     {},
     {
         A: function (e) {
-            let t = (0, s.bG)([r.A], () => (e ? r.A.getPacks() : a), [e]),
-                n = (0, s.bG)([l.A], () => (e ? l.A.frecencyWithoutFetchingLatest.pinnedEmojiPacks?.packIds : void 0), [
+            let t = (0, l.bG)([r.A], () => (e ? r.A.getPacks() : a), [e]),
+                n = (0, l.bG)([s.A], () => (e ? s.A.frecencyWithoutFetchingLatest.pinnedEmojiPacks?.packIds : void 0), [
                     e,
                 ]);
             return i.useMemo(
