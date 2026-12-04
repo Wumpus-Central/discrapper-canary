@@ -1,11 +1,12 @@
 var d = t(477900),
-    s = t(582128),
-    c = t(477782),
-    l = t(827343),
-    n = t(74848),
-    u = t(106713),
+    n = t(582128),
+    l = t(477782),
+    s = t(827343),
+    c = t(723702),
+    u = t(74848),
+    r = t(106713),
     a = t(731854),
-    r = t(792996);
+    o = t(792996);
 t.d(
     i,
     {},
@@ -14,73 +15,89 @@ t.d(
             let {
                     deviceType: i,
                     analyticsLocations: t,
-                    asSubmenu: o = !1,
+                    asSubmenu: g = !1,
                     onDeviceSelect: b,
-                    selectedDeviceId: p,
-                    menuGroupOverrideProps: D,
-                    menuItemOverrideProps: h,
-                    computeMenuRadioItemOverrideProps: v,
+                    selectedDeviceId: f,
+                    menuGroupOverrideProps: v,
+                    menuItemOverrideProps: D,
+                    computeMenuRadioItemOverrideProps: h,
                 } = e,
-                { setDevice: f, getLabel: I } = {
+                { setDevice: p, getLabel: I } = {
                     [a.oh.AUDIO_INPUT]: {
-                        setDevice: l.default.setInputDevice,
-                        getLabel: () => r.intl.string(r.t.ElbIXN),
+                        setDevice: s.default.setInputDevice,
+                        getLabel: () => o.intl.string(o.t.ElbIXN),
                     },
                     [a.oh.AUDIO_OUTPUT]: {
-                        setDevice: l.default.setOutputDevice,
-                        getLabel: () => r.intl.string(r.t["6Ww0iH"]),
+                        setDevice: s.default.setOutputDevice,
+                        getLabel: () => o.intl.string(o.t["6Ww0iH"]),
                     },
                     [a.oh.VIDEO_INPUT]: {
-                        setDevice: l.default.setVideoDevice,
-                        getLabel: () => r.intl.string(r.t.F122Gz),
+                        setDevice: s.default.setVideoDevice,
+                        getLabel: () => o.intl.string(o.t.F122Gz),
                     },
                 }[i],
-                g = (0, n.tR)(i),
-                x = (0, n.x5)(i),
-                U = p ?? x.id,
-                $ = s.useMemo(
+                m = (0, u.tR)(i),
+                x = (0, u.x5)(i),
+                N = f ?? x.id,
+                T = n.useMemo(
                     () =>
-                        g.find((e) => {
+                        m.find((e) => {
                             let { id: i } = e;
-                            return i === U;
+                            return i === N;
                         }),
-                    [g, U],
+                    [m, N],
                 ),
-                { showDeviceFormFactorIndicators: k } = u.A.useConfig({ location: "useDeviceMenuItems" }),
-                O = g.map((e) => {
-                    let { prefix: s, subName: l } = (0, n.d)(e),
-                        u = {};
-                    if (k) {
-                        let i = (0, n.d4)(e);
-                        u = { leadingAccessory: { type: "icon", icon: i }, leftIcon: i };
+                { showDeviceFormFactorIndicators: U } = r.A.useConfig({ location: "useDeviceMenuItems" }),
+                O = m.map((e) => {
+                    let { prefix: n, subName: s } = (0, u.d)(e),
+                        c = {};
+                    if (U) {
+                        let i = (0, u.d4)(e);
+                        c = { leadingAccessory: { type: "icon", icon: i }, leftIcon: i };
                     }
                     return (0, d.jsx)(
-                        c.iD,
+                        l.iD,
                         {
                             id: `${i}-${e.id}`,
                             group: `${i}-devices`,
                             disabled: e.disabled,
-                            label: s,
-                            subtext: l,
-                            checked: e.id === U,
+                            label: n,
+                            subtext: s,
+                            checked: e.id === N,
                             action: () => {
-                                (b?.(e.id) ?? !0) && f(e.id, { analyticsLocations: t });
+                                (b?.(e.id) ?? !0) && p(e.id, { analyticsLocations: t });
                             },
-                            ...v?.(e.id),
-                            ...u,
+                            ...h?.(e.id),
+                            ...c,
                         },
                         `${i}-${e.id}`,
                     );
                 });
-            return o
-                ? (0, d.jsx)(c.Dr, {
+            return g
+                ? (0, d.jsx)(l.Dr, {
                       id: `${i}-devices`,
                       label: I(),
-                      subtext: (0, n.d)($ ?? x).prefix,
-                      ...h,
+                      subtext: (function (e, i) {
+                          if (!(0, c.uF)() || e.id !== a.dx || e.deviceType === a.oh.VIDEO_INPUT || e.disabled)
+                              return (0, u.d)(e).prefix;
+                          let t = e.windowsDeviceInterfaceFriendlyName?.trim(),
+                              d =
+                                  null != t && t.length > 0
+                                      ? t
+                                      : null != e.guid && e.guid.length > 0
+                                        ? i.find((i) => i.id !== a.dx && i.guid === e.guid)?.name
+                                        : void 0;
+                          return null == d || 0 === d.trim().length
+                              ? e.name
+                              : o.intl.formatToPlainString(o.t["JbLY/A"], {
+                                    defaultDeviceName: o.intl.string(o.t.n4dQ2c),
+                                    deviceName: d,
+                                });
+                      })(T ?? x, m),
+                      ...D,
                       children: O,
                   })
-                : (0, d.jsx)(c.rX, { label: I(), ...D, children: O });
+                : (0, d.jsx)(l.rX, { label: I(), ...v, children: O });
         },
     },
 );

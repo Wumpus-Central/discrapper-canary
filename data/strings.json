@@ -2245,6 +2245,7 @@
   "hLbG5N": "Request to Speak",
   "e4WMvx": "Raise Hand Disabled",
   "vUrsZ9": "Audience — {audienceSize}",
+  "JbLY/A": "{defaultDeviceName} ({deviceName})",
   "i6eV3z": "Bluetooth",
   "BtXSp9": "Bluetooth LE",
   "Ioz3gx": "Using the same Bluetooth device for both input and output can potentially degrade audio quality.",
