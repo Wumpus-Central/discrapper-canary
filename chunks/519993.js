@@ -6,10 +6,11 @@ e.exports = {
     pw: "ellipse_fEbTbe",
     yi: "ellipseIncentivizedAccountLinking_fEbTbe",
     my: "avatar_fEbTbe",
-    Vi: "orbAssetContainer_fEbTbe",
-    LG: "orbAssetBackdropVideo_fEbTbe",
+    j$: "headerIconsLarge_fEbTbe",
     J9: "skeletonPlaceholder_fEbTbe",
     Js: "skeletonGameIcon_fEbTbe",
+    Vi: "orbAssetContainer_fEbTbe",
+    LG: "orbAssetBackdropVideo_fEbTbe",
     zw: "skeletonAvatar_fEbTbe",
     uq: "skeletonEllipse_fEbTbe",
 };

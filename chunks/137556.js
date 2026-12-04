@@ -60,7 +60,7 @@ e.d(
                 graphic: {
                     type: "dynamic",
                     component: s.DynamicGraphicComponent.ACCOUNT_LINK_DISPLAY,
-                    props: { application: I, isLoading: O || null == I },
+                    props: { application: I, isLoading: O || null == I, size: "lg" },
                 },
                 title: _.intl.formatToPlainString(L.default.a1DdcF, { gameName: S.application.name, displayNoun: R }),
                 subtitle: _.intl.formatToPlainString(L.default["xd+PSv"], { displayNoun: R }),
