@@ -165,13 +165,13 @@ let N = new S(r.h, {
         for (let e of t) (!0 === n && E.add(e.id), f(a.Ay.createFromServer(e)));
     },
     APPLICATIONS_FETCH_FAIL: function (e) {
-        let { applicationIds: t } = e,
-            n = !1;
+        let { applicationIds: t, isTransient: n } = e,
+            i = !1;
         for (let e of t) {
             let t = _.get(e);
-            (_.set(e, !1), (n = !1 !== t));
+            (!0 === n ? _.delete(e) : _.set(e, !1), (i = i || t !== _.get(e)));
         }
-        return n;
+        return i;
     },
     APPLICATION_UPDATE: function (e) {
         let { application: t } = e;

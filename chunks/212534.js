@@ -40,6 +40,9 @@ class _ extends r.Ay.Store {
     }
 }
 let E = new _(a.h, {
+    LOGOUT: function () {
+        ((o = {}), (d = {}), (c = new Set()), (u = {}));
+    },
     APPLICATION_DIRECTORY_FETCH_APPLICATION: function (e) {
         let { applicationId: t } = e;
         d = { ...d, [t]: 0 };

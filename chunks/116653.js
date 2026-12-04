@@ -55,7 +55,7 @@ function p(e) {
 }
 function A(e) {
     let { applicationId: t, channel: n, variant: i, children: s } = e,
-        { data: r } = (0, u.YY)(t);
+        { data: r } = (0, u.YY)(t, { opportunistic: !0 });
     return null == r
         ? null
         : (0, l.jsx)(x, { contentClassification: r?.contentClassification, channel: n, variant: i, children: s(r) });
