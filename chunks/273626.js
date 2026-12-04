@@ -41,7 +41,7 @@ var O = n(651743),
     B = n(287809),
     V = n(646865),
     H = n(909206),
-    j = n(795816),
+    j = n(991898),
     W = n(817636);
 async function Y(e) {
     let t;
@@ -91,6 +91,7 @@ async function Y(e) {
                     customId: u,
                     inviterUserId: _,
                     onConfirmActivityLaunchChecksAlertOpen: E,
+                    launchApplication: t,
                 }))
             );
         })({ ...e, targetApplication: t }),

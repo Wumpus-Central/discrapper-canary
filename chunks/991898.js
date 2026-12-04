@@ -1,15 +1,15 @@
 n.d(t, {
-    CS: () => eu,
-    Ir: () => ef,
-    LK: () => eA,
-    Ue: () => eE,
-    _H: () => ec,
-    gk: () => eh,
-    i5: () => eI,
-    od: () => ep,
-    rW: () => eo,
-    su: () => ed,
-    tk: () => e_,
+    LK: () => eI,
+    rW: () => eu,
+    od: () => eT,
+    su: () => e_,
+    tk: () => ef,
+    Ue: () => eh,
+    _H: () => eE,
+    gk: () => em,
+    i5: () => eg,
+    CS: () => eA,
+    Ir: () => ep,
 });
 var i = n(613412),
     r = n(344351),
@@ -60,21 +60,24 @@ var i = n(613412),
     X = n(969151),
     q = n(817636),
     Q = n(782091),
-    J = n(108959),
-    Z = n(400115),
-    ee = n(90804),
-    et = n(946255),
-    en = n(10532),
-    ei = n(487887),
-    er = n(652215),
-    ea = n(705751),
-    es = n(49999),
-    el = n(792996);
-function eo(e) {
+    J = n(536467),
+    Z = n(392054),
+    ee = n(5867),
+    et = n(108959),
+    en = n(400115),
+    ei = n(90804),
+    er = n(946255),
+    ea = n(10532),
+    es = n(487887),
+    el = n(652215),
+    eo = n(705751),
+    ed = n(49999),
+    ec = n(792996);
+function eu(e) {
     let t = K.Ay.getSelfEmbeddedActivityForLocation(e);
-    null != t && ec({ location: t.location, applicationId: t.applicationId, showFeedback: !1 });
+    null != t && eE({ location: t.location, applicationId: t.applicationId, showFeedback: !1 });
 }
-async function ed(e) {
+async function e_(e) {
     let {
             channelId: t,
             applicationId: s,
@@ -89,40 +92,41 @@ async function ed(e) {
             referrerId: L,
             customId: M,
             inviterUserId: X,
-            renderInFramePool: es,
-            onConfirmActivityLaunchChecksAlertOpen: eo,
+            renderInFramePool: ed,
+            onConfirmActivityLaunchChecksAlertOpen: eu,
+            launchApplication: e_,
         } = e,
-        ed = k.A.getChannel(t),
-        ec = ed?.getGuildId() ?? void 0;
-    if (null == ec && !ed?.isPrivate()) return !1;
-    let eu = T.A.getApplication(s),
-        e_ = null != eu && (0, P.X)(eu),
-        eE = (0, U.m)();
+        eE = k.A.getChannel(t),
+        eA = eE?.getGuildId() ?? void 0;
+    if (null == eA && !eE?.isPrivate()) return !1;
+    let ef = T.A.getApplication(s),
+        eh = null != ef && (0, P.X)(ef),
+        eI = (0, U.m)();
     try {
-        if (w.A.getWindowOpen(er.MLl.ACTIVITY_POPOUT)) {
+        if (w.A.getWindowOpen(el.MLl.ACTIVITY_POPOUT)) {
             let { close: e } = n(574172);
-            e(er.MLl.ACTIVITY_POPOUT);
+            e(el.MLl.ACTIVITY_POPOUT);
         }
         if (
-            (!0 !== es && v.A.clearMainFrameSlot(),
-            e_ && (0, R.A)(t),
-            (0, en.y)({ applicationId: s, launch: { customId: M, referrerId: L } }))
+            (!0 !== ed && v.A.clearMainFrameSlot(),
+            eh && (0, R.A)(t),
+            (0, ea.y)({ applicationId: s, launch: { customId: M, referrerId: L } }))
         ) {
-            if (!e_) return !0;
+            if (!eh) return !0;
             return (
-                (0, Z.j)(s, {
+                (0, en.j)(s, {
                     isStart: l,
                     inviterUserId: X,
                     channelId: t ?? null,
-                    guildId: ec ?? null,
-                    locationKind: null != ec ? r.T.GUILD_CHANNEL : r.T.PRIVATE_CHANNEL,
+                    guildId: eA ?? null,
+                    locationKind: null != eA ? r.T.GUILD_CHANNEL : r.T.PRIVATE_CHANNEL,
                 }),
                 !0
             );
         }
         d.h.dispatch({
             type: "EMBEDDED_ACTIVITY_LAUNCH_START",
-            nonce: eE,
+            nonce: eI,
             applicationId: s,
             channelId: t ?? null,
             componentId: _,
@@ -130,7 +134,13 @@ async function ed(e) {
             source: C,
             commandOrigin: E,
             inviterUserId: X,
-            launchParams: { customId: M, referrerId: L, renderInFramePool: es },
+            launchParams: { customId: M, referrerId: L, renderInFramePool: ed },
+            focusedActivityLayout: (function (e) {
+                let { commandOrigin: t, embeddedActivityConfig: n } = e;
+                return t === Z.iw.APP_DMS_ENTRY_POINT_COMMAND_BUTTON || n?.default_focused_layout === J.V.NO_CHAT
+                    ? ee.E8.NO_CHAT
+                    : ee.E8.RESIZABLE;
+            })({ commandOrigin: E, embeddedActivityConfig: (e_ ?? ef)?.embeddedActivityConfig }),
         });
         let [e] = await Promise.all([(0, $.D2)(s, t ?? void 0), (0, y.Ay)(s)]);
         d.h.dispatch({
@@ -142,12 +152,12 @@ async function ed(e) {
         let P = V.default.getCurrentUser();
         if (
             (null != P &&
-                (0, et.A)({
-                    type: l ? er.UqL.LAUNCH : er.UqL.JOIN,
+                (0, er.A)({
+                    type: l ? el.UqL.LAUNCH : el.UqL.JOIN,
                     userId: P?.id,
-                    guildId: ec,
+                    guildId: eA,
                     channelId: t,
-                    channelType: ed?.type,
+                    channelType: eE?.type,
                     applicationId: s,
                     locationObject: u,
                     analyticsLocations: o ?? [],
@@ -157,16 +167,16 @@ async function ed(e) {
                 }),
             l)
         ) {
-            var eA, ef;
+            var ep, em;
             let e, n, i, r;
             if (
                 null == t ||
-                ((eA = s),
-                (ef = ed),
-                (e = ef?.type === er.rbe.GUILD_VOICE),
-                (n = T.A.getApplication(eA)),
+                ((ep = s),
+                (em = eE),
+                (e = em?.type === el.rbe.GUILD_VOICE),
+                (n = T.A.getApplication(ep)),
                 (i = (0, N.W)(n, a.U.MAIN)),
-                (r = (0, Y.AX)(ef)),
+                (r = (0, Y.AX)(em)),
                 (!e || !i) && !r)
             )
                 throw new b.A(b.A.Reasons.INVALID_CHANNEL);
@@ -190,7 +200,7 @@ async function ed(e) {
                     throw e;
                 }
                 let u = c.handler !== h.Ys.APP_HANDLER;
-                if (!(u || ea.TR.includes(t))) {
+                if (!(u || eo.TR.includes(t))) {
                     (null != i && (await (0, p.Zn)({ type: "channel", channelId: i })),
                         await (0, p.Zn)({ type: "user" }));
                     let e = k.A.getChannel(i),
@@ -240,7 +250,7 @@ async function ed(e) {
                                 },
                                 onFailure: (e, n, a, s) => {
                                     (o?.(),
-                                        j.default.track(er.HAw.ACTIVITY_INTERACTION_CALLBACK_ERROR, {
+                                        j.default.track(el.HAw.ACTIVITY_INTERACTION_CALLBACK_ERROR, {
                                             channel_id: i,
                                             guild_id: r,
                                             application_id: t,
@@ -264,21 +274,21 @@ async function ed(e) {
                 );
             })({
                 applicationId: s,
-                nonce: eE,
+                nonce: eI,
                 channelId: t,
-                guildId: ec,
+                guildId: eA,
                 commandOrigin: E,
                 sectionName: A,
                 source: C,
                 onExecutedCallback: O,
-                onConfirmActivityLaunchChecksAlertOpen: eo,
+                onConfirmActivityLaunchChecksAlertOpen: eu,
             });
             if ("failure" === l.result)
                 if (4 === l.reason)
                     return (
                         d.h.dispatch({
                             type: "EMBEDDED_ACTIVITY_LAUNCH_CANCEL",
-                            nonce: eE,
+                            nonce: eI,
                             applicationId: s,
                             channelId: t ?? null,
                         }),
@@ -313,15 +323,15 @@ async function ed(e) {
                             : _ === Q.xy.ACTIVITIES_FEATURE_NOT_ENABLED_FOR_OS
                               ? ((e = 6),
                                 c.A.show({
-                                    title: el.intl.string(el.t["IOy+I5"]),
-                                    body: el.intl.string(el.t.UXoQTp),
+                                    title: ec.intl.string(ec.t["IOy+I5"]),
+                                    body: ec.intl.string(ec.t.UXoQTp),
                                     hideActionSheet: !1,
                                 }))
                               : _ === Q.xy.CHANNEL_CONTENT_GATED &&
                                 ((e = 10),
                                 c.A.show({
-                                    title: el.intl.string(el.t["IOy+I5"]),
-                                    body: el.intl.string(el.t.pKLV22),
+                                    title: ec.intl.string(ec.t["IOy+I5"]),
+                                    body: ec.intl.string(ec.t.pKLV22),
                                     hideActionSheet: !1,
                                 })),
                         { result: "failure", reason: e }
@@ -343,10 +353,10 @@ async function ed(e) {
                 )
                     return { result: "failure", reason: 7 };
                 if (null != u) {
-                    let e = (0, J.A)(u.id),
-                        n = ei.lk.includes(u.type);
+                    let e = (0, et.A)(u.id),
+                        n = es.lk.includes(u.type);
                     if (e) {
-                        if (!(await (0, ee.A)({ channelId: u.id, bypassChangeModal: null != t })))
+                        if (!(await (0, ei.A)({ channelId: u.id, bypassChangeModal: null != t })))
                             return { result: "failure", reason: 8 };
                     } else if (!(0, Y.pE)(u) || !n) return { result: "failure", reason: 9 };
                 }
@@ -361,27 +371,27 @@ async function ed(e) {
                 };
                 return null != r
                     ? (await W.A.post({
-                          url: er.Rsh.ACTIVITY_CHANNEL_LAUNCH(r, n),
+                          url: el.Rsh.ACTIVITY_CHANNEL_LAUNCH(r, n),
                           body: { session_id: l, guild_id: s ?? void 0 },
                           ...A,
                       }),
                       { result: "success" })
                     : { result: "failure", reason: 0 };
-            })({ applicationId: s, channelId: t, isStart: l, guildId: ec });
+            })({ applicationId: s, channelId: t, isStart: l, guildId: eA });
             if ((O?.(), "failure" === e.result))
                 throw new b.A(b.A.Reasons.LEGACY_LAUNCH_CLIENT_VALIDATION_FAILED, e.reason);
         }
-        d.h.dispatch({ type: "EMBEDDED_ACTIVITY_LAUNCH_SUCCESS", nonce: eE, applicationId: s, channelId: t ?? null });
+        d.h.dispatch({ type: "EMBEDDED_ACTIVITY_LAUNCH_SUCCESS", nonce: eI, applicationId: s, channelId: t ?? null });
     } catch (n) {
-        if (e_) return !1;
-        let e = null != ec ? r.T.GUILD_CHANNEL : r.T.PRIVATE_CHANNEL;
+        if (eh) return !1;
+        let e = null != eA ? r.T.GUILD_CHANNEL : r.T.PRIVATE_CHANNEL;
         return (
             d.h.dispatch({
                 type: "EMBEDDED_ACTIVITY_LAUNCH_FAIL",
-                nonce: eE,
+                nonce: eI,
                 applicationId: s,
                 channelId: t ?? null,
-                guildId: ec ?? null,
+                guildId: eA ?? null,
                 isStart: l,
                 error: n instanceof b.A || n instanceof f.A || n instanceof D.A ? n : new f.A(n),
                 locationKind: e,
@@ -391,7 +401,7 @@ async function ed(e) {
     }
     return !0;
 }
-function ec(e) {
+function eE(e) {
     let { location: t, applicationId: n, showFeedback: i = !0 } = e,
         r = K.Ay.getSelfEmbeddedActivityForLocation(t);
     d.h.dispatch({
@@ -410,11 +420,11 @@ function ec(e) {
         e === (0, C.Qt)({ applicationId: n, instanceId: i?.compositeInstanceId }) && _.A.selectParticipant(a, null);
     }
 }
-async function eu(e, t, n) {
+async function eA(e, t, n) {
     try {
         d.h.dispatch({ type: "UPLOAD_ACTIVITY_IMAGE_ATTACHMENT_START" });
         let i = await l.Bo.post({
-            url: er.Rsh.APPLICATION_UPLOAD_ATTACHMENT(e),
+            url: el.Rsh.APPLICATION_UPLOAD_ATTACHMENT(e),
             query: null != t ? { channel_id: t } : void 0,
             attachments: [{ name: "file", file: n }],
             rejectWithError: !0,
@@ -427,12 +437,12 @@ async function eu(e, t, n) {
         return (d.h.dispatch({ type: "UPLOAD_ACTIVITY_IMAGE_ATTACHMENT_FAIL" }), new f.A(e));
     }
 }
-async function e_(e) {
+async function ef(e) {
     let { activityChannelId: t, invitedChannelId: n, applicationId: i, location: r, inviteAnalyticsMetadata: a } = e,
         l = await E.Ay.createInvite(t, { target_type: s.y.EMBEDDED_APPLICATION, target_application_id: i }, r);
     null != k.A.getChannel(n) && A.A.sendInvite(n, l.code, r, a);
 }
-async function eE(e) {
+async function eh(e) {
     let t,
         { channelId: n, applicationId: i, userId: r, location: a, inviteAnalyticsMetadata: l, prefixedContent: o } = e,
         d = await E.Ay.createInvite(n, { target_type: s.y.EMBEDDED_APPLICATION, target_application_id: i }, a),
@@ -441,25 +451,25 @@ async function eE(e) {
     if (null == _) throw Error("Private channel not found");
     (null != o && (t = M.Ay.parse(_, o).content), A.A.sendInvite(c, d.code, a, l, t));
 }
-function eA() {
-    let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : es.i.INDIRECT_ACTION;
+function eI() {
+    let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : ed.i.INDIRECT_ACTION;
     (0, L.$l)(o.M.ACTIVITIES_VOICE_LAUNCHER_BADGE, Math.floor(new Date().getTime() / 1e3), { dismissAction: e });
 }
-async function ef(e) {
-    let t = er.Rsh.ACTIVITY_TEST_MODE(e);
+async function ep(e) {
+    let t = el.Rsh.ACTIVITY_TEST_MODE(e);
     try {
         return (await l.Bo.get({ url: t, oldFormErrors: !0, rejectWithError: !0 }), !0);
     } catch (e) {
         return !1;
     }
 }
-function eh(e) {
+function em(e) {
     d.h.dispatch({ type: "EMBEDDED_ACTIVITY_SET_PANEL_MODE", activityPanelMode: e });
 }
-function eI(e) {
+function eg(e) {
     d.h.dispatch({ type: "EMBEDDED_ACTIVITY_SET_FOCUSED_LAYOUT", focusedActivityLayout: e });
 }
-async function ep(e, t) {
+async function eT(e, t) {
     d.h.dispatch({ type: "EMBEDDED_ACTIVITY_SET_PROXY_TICKET_REFRESHING", applicationId: e, refreshing: !0 });
     try {
         let n = await (0, $.D2)(e, t ?? void 0);

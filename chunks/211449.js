@@ -5,7 +5,7 @@ var i = n(587895),
     s = n(287809),
     l = n(811024),
     o = n(646865),
-    d = n(795816),
+    d = n(991898),
     c = n(933958),
     u = n(181855),
     _ = n(969151),
@@ -77,6 +77,7 @@ function p(e) {
                     inviterUserId: N,
                     customId: C,
                     referrerId: O,
+                    launchApplication: v,
                 })
             );
         })(e),
