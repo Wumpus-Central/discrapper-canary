@@ -3838,6 +3838,7 @@
   "O8k7O4": "Clear all",
   "xLNQnl": "Clear Attachments",
   "/Nz9rY": "Clear Build Override",
+  "fS+WZ0": "Clear {categoryName}",
   "T3uOb2": "Clear Incoming",
   "jaXsA3": "This will clear {incomingRequestCount, plural,one {# friend request}other {# friend requests} from the pending list. The {incomingRequestCount, plural,one {user}other {# users} will not be notified.",
   "Eq9seb": "Clear All",
