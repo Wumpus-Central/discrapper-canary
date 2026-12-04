@@ -138,7 +138,7 @@
     justify-content: center;
     overflow: hidden;
     text-align: center;
-    width: 148px
+    width: var(--custom-soundboard-button-width, 148px)
 }
 
 .soundButton_N99eHz.focused_N99eHz:not(.soundButtonInteractive_N99eHz.playing_N99eHz),
@@ -405,4 +405,4 @@
     position: absolute
 }
 
-/*# sourceMappingURL=967850.db9d9e9dc36297dc.css.map*/
+/*# sourceMappingURL=967850.e902f0b63d6dfa25.css.map*/

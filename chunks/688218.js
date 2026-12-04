@@ -476,7 +476,7 @@ function eD(e) {
                                   t.e(271494),
                                   t.e(325619),
                                   t.e(166116),
-                                  t.e(474750),
+                                  t.e(521332),
                                   t.e(424199),
                                   t.e(596104),
                                   t.e(342551),
@@ -938,8 +938,8 @@ var e0 = t(789645),
     e7 = t(21599),
     e8 = t(279208),
     e4 = t(312556),
-    e6 = t(489673),
-    e2 = t(958590),
+    e2 = t(489673),
+    e6 = t(958590),
     e5 = t(129230),
     e9 = t(957565),
     e3 = t(673707);
@@ -951,10 +951,10 @@ function nt(e) {
         a = (0, s.bG)([C.A], () => C.A.getGuild(l), [l]),
         { channel_id: d, id: o } = t ?? {},
         u = (0, s.bG)(
-            [e2.A],
+            [e6.A],
             () => {
                 let e = d ?? r;
-                return null == e ? null : e2.A.getInvite(e);
+                return null == e ? null : e6.A.getInvite(e);
             },
             [d, r],
         );
@@ -974,7 +974,7 @@ function nt(e) {
                 "aria-label": eu.intl.string(eu.t.cpT0Cq),
                 children: (0, i.jsx)(e0.XSmallIcon, { size: "md", color: "currentColor" }),
             }),
-            (0, i.jsx)(e6.A, {
+            (0, i.jsx)(e2.A, {
                 children: (0, i.jsx)("div", {
                     className: e3.zc,
                     children: (0, i.jsx)(e1.CalendarIcon, {

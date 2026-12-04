@@ -1,4 +1,4 @@
-n.d(t, { A: () => ix });
+n.d(t, { A: () => rC });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -15,31 +15,31 @@ var l = n(477900),
     g = n(805251),
     x = n(817281),
     S = n(820284),
-    E = n(761929),
-    y = n(149468),
+    y = n(761929),
+    E = n(149468),
     C = n(263775),
     A = n(577383),
     I = n(200589),
     b = n(490035),
-    v = n(156880),
-    N = n(20289),
+    N = n(156880),
+    v = n(20289),
     T = n(750506),
     k = n(267102),
     j = n(704591),
-    _ = n(675445),
+    _ = n(202902),
     R = n(256449),
-    w = n(898578),
-    O = n(649852),
-    P = n.n(O),
+    O = n(898578),
+    w = n(649852),
+    P = n.n(w),
     M = n(462180),
     L = n(319060),
     D = n(289873),
     U = n(212245),
     V = n(793574),
-    W = n(688810),
-    F = n(850992),
-    B = n(151271),
-    G = n(887695),
+    F = n(688810),
+    W = n(850992),
+    G = n(151271),
+    B = n(887695),
     K = n(253932),
     H = n(287809),
     z = n(129230),
@@ -47,8 +47,8 @@ var l = n(477900),
     Q = n(410558),
     $ = n(891090),
     Z = n(832628),
-    Y = n(788413),
-    X = n(60587);
+    X = n(788413),
+    Y = n(60587);
 function J(e) {
     let {
             columnCounts: t,
@@ -68,7 +68,7 @@ function J(e) {
         ),
         d = i.useCallback(
             (e, t) => {
-                a(e, t, X.t.GRID_NAVIGATOR_EVENT);
+                a(e, t, Y.t.GRID_NAVIGATOR_EVENT);
             },
             [a],
         ),
@@ -79,7 +79,7 @@ function J(e) {
             gridContainerProps: p,
             handleGridContainerKeyDown: g,
             isUsingKeyboardNavigation: x,
-        } = (0, G.Ff)({
+        } = (0, B.Ff)({
             columnCounts: t,
             gridNavigatorId: s,
             itemGrid: n,
@@ -95,7 +95,7 @@ function J(e) {
                     (e) => {
                         if (null == e) return;
                         let { columnIndex: t, rowIndex: n, source: l } = e;
-                        l !== X.t.GRID_NAVIGATOR_EVENT && h({ type: Y.n.SET_FOCUSED_POSITION, x: t, y: n });
+                        l !== Y.t.GRID_NAVIGATOR_EVENT && h({ type: X.n.SET_FOCUSED_POSITION, x: t, y: n });
                     },
                 ),
             [h, r],
@@ -128,11 +128,11 @@ let ep = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_CATEGORY_LIST_PADDING),
     eg = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_CATEGORY_ICON_SIZE),
     ex = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_CATEGORY_ICON_MARGIN),
     eS = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_CATEGORY_UNICODE_ICON_SIZE),
-    eE = (0, q.xI)(L.A.STICKERS_CONSTANTS_CATEGORY_SEPARATOR_SIZE),
-    ey = (0, q.xI)(L.A.STICKERS_CONSTANTS_CATEGORY_SEPARATOR_MARGIN_VERTICAL),
+    ey = (0, q.xI)(L.A.STICKERS_CONSTANTS_CATEGORY_SEPARATOR_SIZE),
+    eE = (0, q.xI)(L.A.STICKERS_CONSTANTS_CATEGORY_SEPARATOR_MARGIN_VERTICAL),
     eC = [ep, ep, ep, ep],
     eA = (eg + ex) * 2 + ep,
-    eI = eE + 2 * ey;
+    eI = ey + 2 * eE;
 function eb(e) {
     let { ariaLabel: t, children: n, className: r, isSelected: s, onClick: a } = e,
         o = i.useRef(null),
@@ -151,11 +151,11 @@ function eb(e) {
         ],
     });
 }
-let ev = (e) => {
+let eN = (e) => {
     let { stickersListRef: t, stickersCategories: n } = e,
         r = i.useRef(null),
         [a, o] = i.useState(!0),
-        u = F.bM.useStore((e) => e.activeCategoryIndex),
+        u = W.bM.useStore((e) => e.activeCategoryIndex),
         {
             firstStandardStickerCategoryIndex: c,
             firstStandardStickerCategoryOffsetTop: d,
@@ -188,7 +188,7 @@ let ev = (e) => {
                     setShouldRenderShortcut: o,
                 } = e,
                 u = (0, U.p)(),
-                c = (0, B.RQ)((e) => "" !== e.searchQuery),
+                c = (0, G.RQ)((e) => "" !== e.searchQuery),
                 d = i.useCallback(
                     (e, r, a) => {
                         let o,
@@ -250,8 +250,8 @@ let ev = (e) => {
                             g = !c && p,
                             x = n[r],
                             S = n[r + 1],
-                            E = null != S && x.type === Z.Z2.GUILD && S.type !== Z.Z2.GUILD,
-                            y = x.type === Z.Z2.PACK,
+                            y = null != S && x.type === Z.Z2.GUILD && S.type !== Z.Z2.GUILD,
+                            E = x.type === Z.Z2.PACK,
                             C = "",
                             A = null;
                         if (x.type === Z.Z2.GUILD || x.type === Z.Z2.EMPTY_GUILD_UPSELL) {
@@ -260,8 +260,8 @@ let ev = (e) => {
                                 ((o = e.id),
                                 (C = e.name),
                                 (A = (0, l.jsx)(er.A, { guild: e, isSelected: p, isLocked: !0 === x.isNitroLocked })));
-                        } else if (y) {
-                            let e = w.A.getStickerPack(x.id);
+                        } else if (E) {
+                            let e = O.A.getStickerPack(x.id);
                             null != e &&
                                 ((C = e.name),
                                 (A = (0, l.jsx)(ec.A, {
@@ -283,7 +283,7 @@ let ev = (e) => {
                                             "aria-posinset": r,
                                             children: (0, l.jsx)(eb, {
                                                 ariaLabel: C,
-                                                className: s()(ef._0, { [ef.ND]: y, [ef.Ms]: g && y }),
+                                                className: s()(ef._0, { [ef.ND]: E, [ef.Ms]: g && E }),
                                                 isSelected: g,
                                                 onClick: () => {
                                                     (x.type === Z.Z2.PACK &&
@@ -299,7 +299,7 @@ let ev = (e) => {
                                             }),
                                         }),
                                     }),
-                                    E ? (0, l.jsx)("hr", { className: ef.ny }, "separator") : null,
+                                    y ? (0, l.jsx)("hr", { className: ef.ny }, "separator") : null,
                                 ],
                             },
                             x.id,
@@ -322,7 +322,7 @@ let ev = (e) => {
                 onScroll: i.useCallback(
                     (e) => {
                         let t = r.current?.getListDimensions();
-                        null == t || o(e + t.height - eE < a);
+                        null == t || o(e + t.height - ey < a);
                     },
                     [a, r, o],
                 ),
@@ -344,7 +344,7 @@ let ev = (e) => {
         className: ef.jv,
         categoryListRef: r,
         expressionsListRef: t,
-        store: F.bM,
+        store: W.bM,
         listPadding: eC,
         onScroll: x,
         renderCategoryListItem: p,
@@ -361,14 +361,14 @@ let ev = (e) => {
             }),
     });
 };
-var eN = n(534514),
+var ev = n(534514),
     eT = n(834730),
     ek = n(43990),
     ej = n(403581),
     e_ = n(694080),
     eR = n(82498),
-    ew = n(823894),
-    eO = n(682901),
+    eO = n(823894),
+    ew = n(682901),
     eP = n(768857);
 function eM() {
     (z.default.track(ed.HAw.PREMIUM_PROMOTION_OPENED, { location_section: ed.JJy.EMPTY_STICKER_PICKER_UPSELL }),
@@ -377,21 +377,21 @@ function eM() {
 function eL(e) {
     let { className: t } = e;
     (0, R.XQ)();
-    let { analyticsLocations: n } = (0, W.Ay)(V.A.EMPTY_STATE),
-        r = (0, d.yK)([w.A], () => ew.vX.map((e) => w.A.getStickerById(e)));
+    let { analyticsLocations: n } = (0, F.Ay)(V.A.EMPTY_STATE),
+        r = (0, d.yK)([O.A], () => eO.vX.map((e) => O.A.getStickerById(e)));
     return (
         i.useEffect(() => {
             (z.default.track(ed.HAw.PREMIUM_UPSELL_VIEWED, {
-                type: eO.e.EMPTY_STICKER_PICKER_UPSELL,
+                type: ew.e.EMPTY_STICKER_PICKER_UPSELL,
                 source: { section: ed.JJy.EMPTY_STICKER_PICKER_UPSELL },
                 location_stack: n,
             }),
-                (0, e_.sq)(ed.U7l.PREMIUM_UPSELL_VIEWED, n, () => (0, eR.uq)(eO.e.EMPTY_STICKER_PICKER_UPSELL)));
+                (0, e_.sq)(ed.U7l.PREMIUM_UPSELL_VIEWED, n, () => (0, eR.uq)(ew.e.EMPTY_STICKER_PICKER_UPSELL)));
         }, [n]),
         (0, l.jsxs)("div", {
             className: s()(eP.p$, t),
             children: [
-                (0, l.jsx)(eN.D, {
+                (0, l.jsx)(ev.D, {
                     className: eP.wx,
                     variant: "heading-xl/semibold",
                     children: em.intl.string(em.t.HEm04J),
@@ -456,10 +456,10 @@ function eV(e, t, n) {
     );
 }
 n(30146);
-var eW = n(404778),
-    eF = n(537652),
-    eB = n(962125),
-    eG = n(286509),
+var eF = n(404778),
+    eW = n(537652),
+    eG = n(962125),
+    eB = n(286509),
     eK = n(414872),
     eH = n(463057),
     ez = n(631576),
@@ -467,22 +467,22 @@ var eW = n(404778),
     eQ = n(123292),
     e$ = n(631305),
     eZ = n(727419),
-    eY = n(931991),
-    eX = n(473145),
+    eX = n(931991),
+    eY = n(473145),
     eJ = n(598933),
     e0 = n(136123);
 let e1 = function (e) {
     let { className: t, guildId: n, channel: r, shouldTrackUpsellViewed: a, setTrackedUpsellViewed: o } = e,
         { location: u } = (0, U.p)(),
-        { analyticsLocations: c } = (0, W.Ay)(),
+        { analyticsLocations: c } = (0, F.Ay)(),
         h = (0, d.bG)([eo.A], () => eo.A.getGuild(n)),
-        { canManageAllExpressions: m } = (0, eY.nr)(h),
-        f = null != h && 0 === (0, eX.aG)(h.premiumTier) && !h.features.has(ed.GuildFeatures.MORE_STICKERS);
+        { canManageAllExpressions: m } = (0, eX.nr)(h),
+        f = null != h && 0 === (0, eY.aG)(h.premiumTier) && !h.features.has(ed.GuildFeatures.MORE_STICKERS);
     return (i.useEffect(() => {
         m &&
             f &&
             a &&
-            ((0, y.zV)(ed.HAw.PREMIUM_GUILD_UPSELL_VIEWED, {
+            ((0, E.zV)(ed.HAw.PREMIUM_GUILD_UPSELL_VIEWED, {
                 location: u,
                 guild_id: h?.id,
                 channel_id: r?.id,
@@ -502,7 +502,7 @@ let e1 = function (e) {
                           color: "interactive-text-default",
                           className: e0.rf,
                           variant: "body-sm/normal",
-                          children: em.intl.format(em.t.AXWla1, { count: (0, eX.aG)(ed.TVA.TIER_1) }),
+                          children: em.intl.format(em.t.AXWla1, { count: (0, eY.aG)(ed.TVA.TIER_1) }),
                       }),
                       (0, l.jsx)(eQ.Q, {
                           variant: "primary",
@@ -540,7 +540,7 @@ let e1 = function (e) {
                           variant: "primary",
                           text: em.intl.string(em.t.bwNjug),
                           onClick: function () {
-                              ((0, B.v8)(), eZ.A.open(n, ed.BEX.STICKERS, u));
+                              ((0, G.v8)(), eZ.A.open(n, ed.BEX.STICKERS, u));
                           },
                       }),
                   ],
@@ -549,8 +549,8 @@ let e1 = function (e) {
 };
 var e2 = n(240864),
     e5 = n(89366),
-    e3 = n(202639);
-function e6(e) {
+    e8 = n(202639);
+function e3(e) {
     let {
             canUseStickersEverywhere: t,
             listRef: n,
@@ -561,12 +561,12 @@ function e6(e) {
             className: c,
         } = e,
         { location: d } = (0, U.p)(),
-        { analyticsLocations: h } = (0, W.Ay)(V.A.STICKER_PICKER),
+        { analyticsLocations: h } = (0, F.Ay)(V.A.STICKER_PICKER),
         [m, f] = i.useState(!1),
         p = i.useMemo(() => s.map((e) => ({ isNitroLocked: !0 === e.isNitroLocked })), [s]),
         g = i.useCallback(
             (e) => {
-                e8({
+                e6({
                     listRef: n,
                     searchQuery: r,
                     nitroLockedSectionStates: p,
@@ -585,17 +585,17 @@ function e6(e) {
                 t ||
                 u.Fr ||
                 (z.default.track(ed.HAw.PREMIUM_UPSELL_VIEWED, {
-                    type: eO.e.STICKER_PICKER_FLOATING_UPSELL,
+                    type: ew.e.STICKER_PICKER_FLOATING_UPSELL,
                     location: d,
                     location_stack: h,
                 }),
-                (0, e_.sq)(ed.U7l.PREMIUM_UPSELL_VIEWED, h, () => (0, eR.uq)(eO.e.STICKER_PICKER_FLOATING_UPSELL)));
+                (0, e_.sq)(ed.U7l.PREMIUM_UPSELL_VIEWED, h, () => (0, eR.uq)(ew.e.STICKER_PICKER_FLOATING_UPSELL)));
         }, [d, h, t, x]),
         t || u.Fr)
     )
         return { onScroll: g, upsell: null };
     let S = em.intl.format(em.t.eontIh, {
-            nitroTierName: (0, eH.Dd)(eO.PremiumTypes.TIER_2),
+            nitroTierName: (0, eH.Dd)(ew.PremiumTypes.TIER_2),
             onClick: () => {
                 (z.default.track(ed.HAw.PREMIUM_PROMOTION_OPENED, {
                     location_section: ed.JJy.STICKER_PICKER_FLOATING_UPSELL,
@@ -603,19 +603,19 @@ function e6(e) {
                     (0, Q.U)(!0));
             },
         }),
-        E = (0, eH.LE)((0, e5.qD)(), eO.pe.TIER_2) ?? em.intl.string(em.t.BmJkbd);
+        y = (0, eH.LE)((0, e5.qD)(), ew.pe.TIER_2) ?? em.intl.string(em.t.BmJkbd);
     return {
         onScroll: g,
-        upsell: (0, l.jsx)(e3.d, {
+        upsell: (0, l.jsx)(e8.d, {
             className: c,
             showUpsell: x,
             text: S,
-            button: E,
+            button: y,
             buttonAnalyticsObject: { section: ed.JJy.STICKER_PICKER_FLOATING_UPSELL },
         }),
     };
 }
-let e8 = (0, a.throttle)(
+let e6 = (0, a.throttle)(
     function (e) {
         let {
                 listRef: t,
@@ -646,7 +646,7 @@ let te = (0, q.xI)(L.A.EXPRESSION_PICKER_CONSTANTS_EXPRESSION_PICKER_INSPECTOR_B
     tt = (0, q.xI)(L.A.EXPRESSION_PICKER_CONSTANTS_EXPRESSION_PICKER_INSPECTOR_BAR_GRAPHIC_SECONDARY_DIMENSIONS),
     tn = i.memo(function (e) {
         let { stickersGrid: t } = e,
-            n = F.bM.useStore((e) => e.inspectedExpressionPosition),
+            n = W.bM.useStore((e) => e.inspectedExpressionPosition),
             r = i.useMemo(() => {
                 let { rowIndex: e, columnIndex: l } = n,
                     i = t[e]?.[l];
@@ -669,7 +669,7 @@ let te = (0, q.xI)(L.A.EXPRESSION_PICKER_CONSTANTS_EXPRESSION_PICKER_INSPECTOR_B
                     null != i &&
                         ((t = em.intl.format(em.t.cZOkbs, { source: i.name })), (n = (0, l.jsx)(er.A, { guild: i })));
                 } else if ((0, eu.FD)(e)) {
-                    let i = w.A.getStickerPack(e.pack_id);
+                    let i = O.A.getStickerPack(e.pack_id);
                     null != i &&
                         ((t = em.intl.format(em.t.cZOkbs, { source: i.name })),
                         (n = (0, l.jsx)(ec.A, { size: tt, sticker: (0, eu.Id)(i), disableAnimation: !0 })));
@@ -721,14 +721,14 @@ let tc = i.memo(function (e) {
             onInspect: g,
             onSelect: x,
             rowIndex: S,
-            stickerClassName: E,
-            stickerDescriptors: y,
+            stickerClassName: y,
+            stickerDescriptors: E,
             stickerPadding: C,
             stickerSize: A,
             ownedStickerPacks: I,
             enlargeOnInteraction: b = !1,
-            channel: v,
-            currentUser: N,
+            channel: N,
+            currentUser: v,
             checkSendability: T = !0,
             isSectionNitroLocked: k = !1,
         } = e,
@@ -743,16 +743,16 @@ let tc = i.memo(function (e) {
             }),
             [t, c, _],
         ),
-        w = i.useMemo(() => ({ width: A, height: A, padding: C }), [C, A]),
-        [O, P] = (0, ts.A)(null, 300);
+        O = i.useMemo(() => ({ width: A, height: A, padding: C }), [C, A]),
+        [w, P] = (0, ts.A)(null, 300);
     return (0, l.jsx)("div", {
         className: tu.nM,
         style: R,
         ...u?.(S),
-        children: y.map((e) => {
+        children: E.map((e) => {
             let u = e.visibleRowIndex === d?.rowIndex && e.columnIndex === d?.columnIndex,
                 c = e.type === Z.op.STICKER && b && u,
-                y = (0, a.throttle)(() => {
+                E = (0, a.throttle)(() => {
                     h?.current === !0 || p?.current === !0 || u || g?.(e);
                 }, 250),
                 { ref: C, tabIndex: _, onFocus: R, ...M } = o?.(e.columnIndex, S) ?? {};
@@ -764,11 +764,11 @@ let tc = i.memo(function (e) {
                             ...M,
                             children: (0, l.jsxs)(f.D, {
                                 "aria-label": e.name,
-                                className: s()(tu.wP, E, { [tu.Kj]: u }),
+                                className: s()(tu.wP, y, { [tu.Kj]: u }),
                                 innerRef: C,
                                 tabIndex: _,
-                                onFocus: R ?? y,
-                                onMouseMove: y,
+                                onFocus: R ?? E,
+                                onMouseMove: E,
                                 onClick: function () {
                                     e.type === Z.op.CREATE_STICKER &&
                                         (z.default.track(ed.HAw.OPEN_MODAL, {
@@ -795,7 +795,7 @@ let tc = i.memo(function (e) {
                                             return (n) => (0, l.jsx)(t, { guildId: e.guild_id, ...n });
                                         }));
                                 },
-                                style: w,
+                                style: O,
                                 children: [
                                     !b && (0, l.jsx)("div", { className: tu.fw }),
                                     (0, l.jsx)("div", {
@@ -817,17 +817,17 @@ let tc = i.memo(function (e) {
                         e.guild_id,
                     );
                 case Z.op.STICKER: {
-                    let a = (T ? (0, eD.W$)(e.sticker, N, v) : eD.Ux.SENDABLE) !== eD.Ux.SENDABLE && !k,
+                    let a = (T ? (0, eD.W$)(e.sticker, v, N) : eD.Ux.SENDABLE) !== eD.Ux.SENDABLE && !k,
                         o = t && null != I && (0, eu.FD)(e.sticker) && !I.has(e.sticker.pack_id);
                     return (0, i.createElement)(
                         "div",
                         { ...M, key: e.sticker.id },
                         (0, l.jsxs)(f.D, {
-                            className: s()(tu.yI, E, { [tu.PV]: u, [tu.TV]: O === e.sticker.id }),
+                            className: s()(tu.yI, y, { [tu.PV]: u, [tu.TV]: w === e.sticker.id }),
                             innerRef: C,
                             tabIndex: _,
-                            onFocus: R ?? y,
-                            onMouseMove: y,
+                            onFocus: R ?? E,
+                            onMouseMove: E,
                             onClick: function (t) {
                                 if (h?.current === !0 || p?.current === !0) return;
                                 let n = t.altKey;
@@ -842,8 +842,8 @@ let tc = i.memo(function (e) {
                                     return (t) => (0, l.jsx)(e, { ...t });
                                 });
                             },
-                            style: w,
-                            "data-type": X.g.STICKER,
+                            style: O,
+                            "data-type": Y.g.STICKER,
                             "data-id": e.sticker.id,
                             "data-name": e.sticker.name,
                             "data-format-type": e.sticker.format_type,
@@ -896,20 +896,20 @@ let tm = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_BREAKPOINT_SMALL),
     tg = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_PADDING_TOP_SEARCH_RESULTS),
     tx = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_PADDING_RIGHT),
     tS = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_PADDING_BOTTOM),
-    tE = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_PADDING_LEFT),
-    ty = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_DIVIDER_HEIGHT),
+    ty = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_PADDING_LEFT),
+    tE = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_DIVIDER_HEIGHT),
     tC = (0, q.xI)(L.A.EXPRESSION_PICKER_CONSTANTS_EXPRESSION_PICKER_LIST_SECTION_HEADING_HEIGHT),
     tA = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_DIMENSIONS),
     tI = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_DIMENSIONS_SMALL),
     tb = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_MARGIN),
-    tv = tA + 2 + tb,
-    tN = tI + 2 + tb,
-    tT = [tp, tx, tS, tE],
-    tk = [tg, tx, tS, tE],
+    tN = tA + 2 + tb,
+    tv = tI + 2 + tb,
+    tT = [tp, tx, tS, ty],
+    tk = [tg, tx, tS, ty],
     tj = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_EMPTY_GUILD_UPSELL_HEIGHT),
     t_ = "sticker-search-nitro",
     tR = ["laugh", "wave", "yes", "dance", "sad", "no", "hi", "bye", "cry", "ok"];
-function tw(e) {
+function tO(e) {
     let { onSuggestionClick: t } = e;
     return (0, l.jsx)("div", {
         className: th.yB,
@@ -926,7 +926,7 @@ function tw(e) {
         ),
     });
 }
-function tO(e, t) {
+function tw(e, t) {
     return null != t && 0 !== t.sendableWithPremium.length && e === +(t.sendable.length > 0);
 }
 function tP(e, t) {
@@ -949,19 +949,19 @@ let tM = function (e) {
             channel: x,
             ref: S,
         } = e,
-        E = i.useRef(!1),
-        y = i.useRef(null),
-        [C, A] = F.bM.useStore((e) => [e.activeCategoryIndex, e.inspectedExpressionPosition], M.x),
-        { analyticsLocations: I } = (0, W.Ay)(V.A.STICKER_PICKER),
-        b = (0, B.RQ)((e) => e.searchQuery),
-        v = (0, d.bG)([w.A], () => w.A.getPremiumPacks()),
-        N = (0, d.bG)([H.default], () => H.default.getCurrentUser()),
-        T = eH.Ay.canUseCustomStickersEverywhere(N),
+        y = i.useRef(!1),
+        E = i.useRef(null),
+        [C, A] = W.bM.useStore((e) => [e.activeCategoryIndex, e.inspectedExpressionPosition], M.x),
+        { analyticsLocations: I } = (0, F.Ay)(V.A.STICKER_PICKER),
+        b = (0, G.RQ)((e) => e.searchQuery),
+        N = (0, d.bG)([O.A], () => O.A.getPremiumPacks()),
+        v = (0, d.bG)([H.default], () => H.default.getCurrentUser()),
+        T = eH.Ay.canUseCustomStickersEverywhere(v),
         [k, j] = i.useState(0),
         {
             renderRow: _,
             renderSection: R,
-            renderSectionFooter: O,
+            renderSectionFooter: w,
             sectionFooterHeight: P,
             renderSectionHeader: L,
             sectionHeaderHeight: D,
@@ -982,19 +982,19 @@ let tM = function (e) {
                     ownedStickerPacks: g,
                     channel: x,
                     currentUser: S,
-                    activeSectionIndex: E,
+                    activeSectionIndex: y,
                 } = e,
-                y = (0, U.p)(),
+                E = (0, U.p)(),
                 { handleStickerInspect: C, handleSelect: A } = (function (e) {
                     let { onSelectSticker: t, channel: n, currentUser: l } = e,
                         r = (0, U.p)(),
-                        s = (0, B.RQ)((e) => e.searchQuery);
+                        s = (0, G.RQ)((e) => e.searchQuery);
                     return {
                         handleStickerInspect: i.useCallback((e) => {
                             let { visibleRowIndex: t, columnIndex: n, gridSectionIndex: l } = e;
-                            (F.bM.setActiveCategoryIndex(l),
-                                F.bM.setInspectedExpressionPosition(n, t, X.t.MOUSE_EVENT),
-                                e.type === Z.op.STICKER && F.bM.setSearchPlaceholder(e.sticker.name));
+                            (W.bM.setActiveCategoryIndex(l),
+                                W.bM.setInspectedExpressionPosition(n, t, Y.t.MOUSE_EVENT),
+                                e.type === Z.op.STICKER && W.bM.setSearchPlaceholder(e.sticker.name));
                         }, []),
                         handleSelect: i.useCallback(
                             (e, i) => {
@@ -1019,14 +1019,14 @@ let tM = function (e) {
                     };
                 })({ onSelectSticker: r, channel: x, currentUser: S }),
                 [I, b] = i.useState(!1),
-                v = i.useCallback((e) => {
+                N = i.useCallback((e) => {
                     K.tP.updateSetting(Array.from(e));
                 }, []),
-                N = i.useCallback(
+                v = i.useCallback(
                     (e) => {
                         let t = m[e],
                             i = t?.[0]?.gridSectionIndex,
-                            r = null != i && (tO(i, p) || (null == p && f[i]?.isNitroLocked === !0));
+                            r = null != i && (tw(i, p) || (null == p && f[i]?.isNitroLocked === !0));
                         return null != t
                             ? (0, l.jsx)(
                                   tc,
@@ -1076,7 +1076,7 @@ let tM = function (e) {
                 j = i.useCallback(
                     (e, t) => {
                         let n = f[e],
-                            i = tO(e, p),
+                            i = tw(e, p),
                             r = i || (null == p && n?.isNitroLocked === !0),
                             a = i || (null == p && T(e));
                         return null == p || r
@@ -1097,14 +1097,14 @@ let tM = function (e) {
                             i = t.has(e);
                         (i ? l.delete(e) : l.add(e),
                             z.default.track(ed.HAw.EXPRESSION_PICKER_CATEGORY_COLLAPSE_TOGGLED, {
-                                location: y?.location,
+                                location: E?.location,
                                 tab: eh.kx.STICKER,
                                 collapsed: !i,
                                 sticker_pack_id: n ? e : null,
                             }),
-                            v(l));
+                            N(l));
                     },
-                    [y, t, v],
+                    [E, t, N],
                 ),
                 R = i.useCallback(
                     (e) => {
@@ -1112,10 +1112,10 @@ let tM = function (e) {
                         if (null != p) {
                             let { sendable: n, sendableWithPremium: i } = p;
                             if (0 === e && n.length > 0) return null;
-                            if (tO(e, p)) {
-                                let n = E === e;
+                            if (tw(e, p)) {
+                                let n = y === e;
                                 return (0, l.jsx)(
-                                    eG.A,
+                                    eB.A,
                                     {
                                         className: s()(th.jH, th.M0, { [th.RA]: !n, [th.sp]: n }),
                                         "aria-label": em.intl.string(em.t.pAF6xE),
@@ -1130,9 +1130,9 @@ let tM = function (e) {
                             let r = n.length > 0 && i.length > 0;
                             return (0, l.jsxs)(l.Fragment, {
                                 children: [
-                                    r ? (0, l.jsx)("div", { className: th.yF, children: (0, l.jsx)(eW.c, {}) }) : null,
+                                    r ? (0, l.jsx)("div", { className: th.yF, children: (0, l.jsx)(eF.c, {}) }) : null,
                                     (0, l.jsx)(
-                                        eG.A,
+                                        eB.A,
                                         {
                                             className: th.jH,
                                             "aria-label": em.intl.string(em.t.wbfJFh),
@@ -1144,11 +1144,11 @@ let tM = function (e) {
                             });
                         }
                         let i = f[e]?.isNitroLocked === !0,
-                            r = s()(th.jH, th.M0, { [th.RA]: i && E !== e, [th.sp]: i && E === e });
+                            r = s()(th.jH, th.M0, { [th.RA]: i && y !== e, [th.sp]: i && y === e });
                         switch (n.type) {
                             case Z.Z2.FAVORITE:
                                 return (0, l.jsx)(
-                                    eG.A,
+                                    eB.A,
                                     {
                                         className: r,
                                         "aria-label": em.intl.formatToPlainString(em.t["7lLCjZ"], {
@@ -1163,7 +1163,7 @@ let tM = function (e) {
                                 );
                             case Z.Z2.RECENT:
                                 return (0, l.jsx)(
-                                    eG.A,
+                                    eB.A,
                                     {
                                         className: r,
                                         "aria-label": em.intl.formatToPlainString(em.t["7lLCjZ"], {
@@ -1181,7 +1181,7 @@ let tM = function (e) {
                                 let e = eo.A.getGuild(n.id);
                                 if (null == e) return null;
                                 return (0, l.jsx)(
-                                    eG.A,
+                                    eB.A,
                                     {
                                         className: r,
                                         "aria-label": em.intl.formatToPlainString(em.t["7lLCjZ"], {
@@ -1196,10 +1196,10 @@ let tM = function (e) {
                                 );
                             }
                             case Z.Z2.PACK: {
-                                let e = w.A.getStickerPack(n.id);
+                                let e = O.A.getStickerPack(n.id);
                                 if (null == e) return null;
                                 return (0, l.jsx)(
-                                    eG.A,
+                                    eB.A,
                                     {
                                         className: r,
                                         "aria-label": em.intl.formatToPlainString(em.t["7lLCjZ"], {
@@ -1219,31 +1219,31 @@ let tM = function (e) {
                             }
                         }
                     },
-                    [E, t, p, f, _],
+                    [y, t, p, f, _],
                 ),
-                O = i.useCallback(
+                w = i.useCallback(
                     (e) => {
                         if (null != p) {
                             let { sendable: t, sendableWithPremium: n } = p;
                             return 0 === e && t.length > 0
                                 ? 0
-                                : tO(e, p)
+                                : tw(e, p)
                                   ? tC + 16
-                                  : tC + (t.length > 0 && n.length > 0 ? ty : 0);
+                                  : tC + (t.length > 0 && n.length > 0 ? tE : 0);
                         }
                         return tC + 16 * (f[e]?.isNitroLocked === !0);
                     },
                     [p, f],
                 );
             return {
-                renderRow: N,
+                renderRow: v,
                 renderSection: j,
                 renderSectionHeader: R,
-                sectionHeaderHeight: O,
+                sectionHeaderHeight: w,
                 renderSectionFooter: i.useCallback(
                     (e) => {
                         if (null != p)
-                            return tO(e, p)
+                            return tw(e, p)
                                 ? (0, l.jsx)("div", { className: th.pQ })
                                 : tP(e, p)
                                   ? (0, l.jsx)(eK.A, { className: th.$2 })
@@ -1276,7 +1276,7 @@ let tM = function (e) {
                 ),
                 sectionFooterHeight: i.useCallback(
                     (e) => {
-                        if (null != p) return tO(e, p) ? 33 : 41 * !!tP(e, p);
+                        if (null != p) return tw(e, p) ? 33 : 41 * !!tP(e, p);
                         let n = f[e],
                             l = t.has(n.id),
                             i = 0;
@@ -1294,7 +1294,7 @@ let tM = function (e) {
             gridWidth: n,
             stickersCategories: p,
             stickersGrid: g,
-            isScrolling: E,
+            isScrolling: y,
             isUsingKeyboardNavigation: c,
             onSelectSticker: h,
             getStickerItemProps: a,
@@ -1302,32 +1302,32 @@ let tM = function (e) {
             gutterWidth: u,
             inspectedStickerPosition: A,
             filteredStickers: r,
-            ownedStickerPacks: i.useMemo(() => new Set(v.map((e) => e.id)), [v]),
+            ownedStickerPacks: i.useMemo(() => new Set(N.map((e) => e.id)), [N]),
             channel: x,
-            currentUser: N,
+            currentUser: v,
             activeSectionIndex: k,
         }),
-        { onScroll: q, upsell: Q } = e6({
+        { onScroll: q, upsell: Q } = e3({
             canUseStickersEverywhere: T,
-            listRef: y,
+            listRef: E,
             searchQuery: b,
             categories: p,
             sectionHeaderHeight: D,
             sectionFooterHeight: P,
         });
     i.useEffect(() => {
-        q(y.current?.getScrollerNode()?.scrollTop ?? 0);
+        q(E.current?.getScrollerNode()?.scrollTop ?? 0);
     }, [q, f]);
-    let Y = (0, G.Fk)({
+    let X = (0, B.Fk)({
             activeCategoryIndex: C,
-            isScrolling: E,
-            listRef: y,
-            onActiveCategoryIndexChange: F.bM.setActiveCategoryIndex,
+            isScrolling: y,
+            listRef: E,
+            onActiveCategoryIndexChange: W.bM.setActiveCategoryIndex,
             scrollOffset: 20,
             searchQuery: b,
         }),
         J = i.useCallback((e) => {
-            let t = y.current?.getSectionDescriptors();
+            let t = E.current?.getSectionDescriptors();
             null == t ||
                 j(
                     Math.max(
@@ -1337,53 +1337,53 @@ let tM = function (e) {
                 );
         }, []);
     i.useLayoutEffect(() => {
-        J(y.current?.getScrollerNode()?.scrollTop ?? 0);
+        J(E.current?.getScrollerNode()?.scrollTop ?? 0);
     }, [J, r, f]);
     let en = i.useCallback(
         (e) => {
-            (Y(e), J(e), q(e));
+            (X(e), J(e), q(e));
         },
-        [Y, q, J],
+        [X, q, J],
     );
     return (
-        (0, G.FV)({ searchQuery: b, activeCategoryIndex: C, listRef: y }),
+        (0, B.FV)({ searchQuery: b, activeCategoryIndex: C, listRef: E }),
         i.useImperativeHandle(
             S,
             () => ({
                 scrollTo: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return y.current?.scrollTo(...t);
+                    return E.current?.scrollTo(...t);
                 },
                 scrollToSync: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return y.current?.scrollToSync(...t);
+                    return E.current?.scrollToSync(...t);
                 },
-                getRowDescriptors: () => y.current?.getRowDescriptors() ?? [],
-                getSectionDescriptors: () => y.current?.getSectionDescriptors() ?? [],
+                getRowDescriptors: () => E.current?.getRowDescriptors() ?? [],
+                getSectionDescriptors: () => E.current?.getSectionDescriptors() ?? [],
                 scrollToSectionTop: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return y.current?.scrollToSectionTop(...t);
+                    return E.current?.scrollToSectionTop(...t);
                 },
                 scrollRowIntoView: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return y.current?.scrollRowIntoView(...t);
+                    return E.current?.scrollRowIntoView(...t);
                 },
                 getScrollerNode: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return y.current?.getScrollerNode(...t);
+                    return E.current?.getScrollerNode(...t);
                 },
                 scrollIntoViewNode: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return y.current?.scrollIntoViewNode(...t);
+                    return E.current?.scrollIntoViewNode(...t);
                 },
                 getListDimensions: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return y.current?.getListDimensions(...t) ?? { height: -1, totalHeight: -1 };
+                    return E.current?.getListDimensions(...t) ?? { height: -1, totalHeight: -1 };
                 },
             }),
             [],
         ),
-        (0, l.jsx)(W.f5, {
+        (0, l.jsx)(F.f5, {
             value: I,
             children: (0, l.jsxs)("div", {
                 className: th.iE,
@@ -1392,26 +1392,26 @@ let tM = function (e) {
                         className: th.AD,
                         children: [
                             null != r && 0 === r.sendable.length && 0 === r.sendableWithPremium.length
-                                ? (0, l.jsx)(eF.A, {
+                                ? (0, l.jsx)(eW.A, {
                                       message: em.intl.string(em.t["zc+LQd"]),
                                       className: th.__invalid_noSearchResultsContainer,
-                                      suggestions: (0, l.jsx)(tw, { onSuggestionClick: (e) => (0, B.Ri)(e, !0) }),
+                                      suggestions: (0, l.jsx)(tO, { onSuggestionClick: (e) => (0, G.Ri)(e, !0) }),
                                   })
-                                : (0, l.jsx)(eB.A, {
+                                : (0, l.jsx)(eG.A, {
                                       role: "none presentation",
                                       listPadding: null != r ? tk : tT,
                                       onScroll: en,
                                       renderRow: _,
                                       renderSection: R,
                                       renderSectionHeader: L,
-                                      renderSectionFooter: O,
+                                      renderSectionFooter: w,
                                       rowCount: m,
                                       rowCountBySection: f,
-                                      rowHeight: n > tm ? tv : tN,
+                                      rowHeight: n > tm ? tN : tv,
                                       sectionHeaderHeight: D,
                                       sectionFooterHeight: P,
                                       stickyHeaders: !0,
-                                      ref: y,
+                                      ref: E,
                                   }),
                             Q,
                         ],
@@ -1429,18 +1429,18 @@ let tV = function (e) {
     let { onKeyDown: t, stickersListRef: n, channel: r, defaultSearchPlaceholder: s, activeDescendant: a, ref: o } = e,
         u = (0, R.ZO)(r),
         c = i.useRef(null),
-        { searchQuery: d, isSearchSuggestion: h } = (0, B.RQ)(
+        { searchQuery: d, isSearchSuggestion: h } = (0, G.RQ)(
             (e) => ({ searchQuery: e.searchQuery, isSearchSuggestion: e.isSearchSuggestion }),
             M.x,
         ),
-        m = F.bM.useStore((e) => e.searchPlaceholder),
-        [f, p] = F.bM.useStore((e) => [e.inspectedExpressionPosition, e.hasInteracted], M.x),
+        m = W.bM.useStore((e) => e.searchPlaceholder),
+        [f, p] = W.bM.useStore((e) => [e.inspectedExpressionPosition, e.hasInteracted], M.x),
         g = i.useCallback(
             (e) => {
-                (F.bM.setActiveCategoryIndex("" === e ? 0 : -1),
-                    F.bM.setInspectedExpressionPosition(0, 0),
-                    F.bM.setSearchPlaceholder(null),
-                    (0, B.Ri)(e),
+                (W.bM.setActiveCategoryIndex("" === e ? 0 : -1),
+                    W.bM.setInspectedExpressionPosition(0, 0),
+                    W.bM.setSearchPlaceholder(null),
+                    (0, G.Ri)(e),
                     n.current?.scrollTo(0));
             },
             [n],
@@ -1466,22 +1466,22 @@ let tV = function (e) {
                 onChange: g,
                 inputProps: {
                     "aria-haspopup": null != a ? "listbox" : "grid",
-                    "aria-controls": null != a ? (a.controlsId ?? void 0) : ew.lq,
+                    "aria-controls": null != a ? (a.controlsId ?? void 0) : eO.lq,
                     "aria-expanded": !0,
                     ...(null != a
                         ? { "aria-activedescendant": a.id ?? void 0 }
                         : p
-                          ? { "aria-activedescendant": (0, tL.Aq)(ew.lq, f.columnIndex, f.rowIndex) }
+                          ? { "aria-activedescendant": (0, tL.Aq)(eO.lq, f.columnIndex, f.rowIndex) }
                           : void 0),
                 },
             }),
         })
     );
 };
-var tW = n(633014),
-    tF = n(984539),
-    tB = n(970099);
-let tG = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_BREAKPOINT_SMALL),
+var tF = n(633014),
+    tW = n(984539),
+    tG = n(970099);
+let tB = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_BREAKPOINT_SMALL),
     tK = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_PADDING_LEFT),
     tH = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_PADDING_RIGHT),
     tz = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_MARGIN),
@@ -1489,61 +1489,61 @@ let tG = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_BREAKPOINT_SMALL),
     tQ = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_DIMENSIONS),
     t$ = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_DIMENSIONS_SMALL),
     tZ = tQ + 2,
-    tY = t$ + 2,
-    tX = P()($.Qz, 200),
+    tX = t$ + 2,
+    tY = P()($.Qz, 200),
     tJ = P()($.HA, 200);
 function t0(e) {
     let { containerWidth: t, channel: r, onSelectSticker: s, closePopout: a, ref: o } = e,
         { location: u } = (0, U.p)(),
-        { analyticsLocations: c } = (0, W.Ay)(V.A.STICKER_PICKER),
+        { analyticsLocations: c } = (0, F.Ay)(V.A.STICKER_PICKER),
         h = i.useRef(null),
         f = i.useRef(null),
         p = i.useRef(null),
         g = (0, Q.P)((e) => e.showPremiumUpsell),
-        [x, S] = (0, B.RQ)((e) => [e.searchQuery, e.isSearchSuggestion], M.x),
-        E = i.useRef("");
+        [x, S] = (0, G.RQ)((e) => [e.searchQuery, e.isSearchSuggestion], M.x),
+        y = i.useRef("");
     i.useImperativeHandle(o, () => ({ onPickerOpen: eo }));
-    let y = (0, R.pD)(r),
+    let E = (0, R.pD)(r),
         C = (0, d.bG)([H.default], () => H.default.getCurrentUser()),
-        A = eV(y, C, r),
+        A = eV(E, C, r),
         I = 0 === A.filter((e) => e.type !== Z.Z2.EMPTY_GUILD_UPSELL).length,
-        b = (0, G.oV)({
+        b = (0, B.oV)({
             gridWrapperRef: h,
             containerWidth: t,
             showingEmptyState: I,
             listPaddingLeft: tK,
             listScrollbarWidth: 8,
         }),
-        v = K.tP.useSetting(),
-        N = i.useMemo(() => new Set(v), [v]),
-        T = i.useMemo(() => (0, tW.y)(x, C, r), [x, C, r]),
+        N = K.tP.useSetting(),
+        v = i.useMemo(() => new Set(N), [N]),
+        T = i.useMemo(() => (0, tF.y)(x, C, r), [x, C, r]),
         k = (0, R.Gc)(),
         j = (0, R.UT)(),
-        _ = (0, d.cf)([w.A], () => w.A.getAllGuildStickers()),
-        { sendable: O = [], sendableWithPremium: P = [] } = T ?? {},
-        L = O.length + P.length,
+        _ = (0, d.cf)([O.A], () => O.A.getAllGuildStickers()),
+        { sendable: w = [], sendableWithPremium: P = [] } = T ?? {},
+        L = w.length + P.length,
         D = i.useCallback(
             (e) => {
                 ("" === x ? (0, $.ry)(e) : (0, $.nQ)(e, x, L), s(e.sticker, Z.D6.STICKER_PICKER));
             },
             [s, x, L],
         ),
-        q = null != b && b > tG,
+        q = null != b && b > tB,
         {
-            rowCount: Y,
-            rowCountBySection: X,
+            rowCount: X,
+            rowCountBySection: Y,
             stickersGrid: ee,
             gutterWidth: et,
             columnCounts: en,
         } = (0, R._c)({
             filteredStickers: T,
             stickersCategories: A,
-            collapsedStickersCategories: N,
-            collapsePremiumSearchSection: N.has(t_),
+            collapsedStickersCategories: v,
+            collapsePremiumSearchSection: v.has(t_),
             listWidth: b,
             listPaddingRight: tH,
             stickerNodeMargin: q ? tz : tq,
-            stickerNodeWidth: q ? tZ : tY,
+            stickerNodeWidth: q ? tZ : tX,
         }),
         {
             getItemProps: el,
@@ -1588,14 +1588,14 @@ function t0(e) {
                 },
                 [u, C, r, D],
             ),
-            store: F.bM,
-            setInspectedStickerPosition: F.bM.setInspectedExpressionPosition,
-            gridNavigatorId: ew.lq,
+            store: W.bM,
+            setInspectedStickerPosition: W.bM.setInspectedExpressionPosition,
+            gridNavigatorId: eO.lq,
         });
     function eo() {
         let e = r.getGuildId(),
             n = [];
-        null !== e && (n = w.A.getStickersByGuildId(e) ?? []);
+        null !== e && (n = O.A.getStickersByGuildId(e) ?? []);
         let l = 0;
         (null != _ &&
             [..._.values()].forEach((e) => {
@@ -1612,40 +1612,40 @@ function t0(e) {
     return (
         i.useEffect(
             () => () => {
-                (F.bM.resetStoreState(), (0, Q.U)(!1));
+                (W.bM.resetStoreState(), (0, Q.U)(!1));
             },
             [],
         ),
         i.useEffect(() => {
-            ("" === E.current && "" !== x && (0, $.Fg)(), (E.current = x));
+            ("" === y.current && "" !== x && (0, $.Fg)(), (y.current = x));
         }, [x]),
         i.useEffect(() => {
-            0 === L ? tX(x) : tJ(x, L, S);
+            0 === L ? tY(x) : tJ(x, L, S);
         }, [x, L, S]),
         i.useLayoutEffect(() => {
             p.current?.focus();
         }, []),
-        (0, l.jsxs)(W.f5, {
+        (0, l.jsxs)(F.f5, {
             value: c,
             children: [
                 (0, l.jsx)("div", {
-                    className: tB.wx,
+                    className: tG.wx,
                     children: (0, l.jsx)(tV, { ref: p, onKeyDown: es, stickersListRef: f, channel: r }),
                 }),
                 I
-                    ? (0, l.jsx)(eL, { className: tB.p$ })
+                    ? (0, l.jsx)(eL, { className: tG.p$ })
                     : (0, l.jsxs)(l.Fragment, {
                           children: [
                               (0, l.jsx)("div", {
                                   ref: h,
-                                  className: tB.AD,
-                                  id: ew.lq,
+                                  className: tG.AD,
+                                  id: eO.lq,
                                   ...er,
                                   children:
                                       null != b
                                           ? (0, l.jsx)(tM, {
                                                 ref: f,
-                                                collapsedStickersCategories: N,
+                                                collapsedStickersCategories: v,
                                                 filteredStickers: T,
                                                 getStickerItemProps: el,
                                                 getStickerRowProps: ei,
@@ -1653,18 +1653,18 @@ function t0(e) {
                                                 gutterWidth: et,
                                                 isUsingKeyboardNavigation: ea,
                                                 onSelectSticker: D,
-                                                rowCount: Y,
-                                                rowCountBySection: X,
+                                                rowCount: X,
+                                                rowCountBySection: Y,
                                                 stickersCategories: A,
                                                 stickersGrid: ee,
                                                 channel: r,
                                             })
                                           : null,
                               }),
-                              (0, l.jsx)(ev, { stickersListRef: f, stickersCategories: A }),
+                              (0, l.jsx)(eN, { stickersListRef: f, stickersCategories: A }),
                           ],
                       }),
-                g && (0, l.jsx)(tF.A, { onUpsellClicked: a }),
+                g && (0, l.jsx)(tW.A, { onUpsellClicked: a }),
             ],
         })
     );
@@ -1674,22 +1674,22 @@ let t1 = function (e) {
     return (
         (0, R.XQ)(),
         (0, l.jsx)("div", {
-            className: tB.iE,
-            id: ew.GX,
-            "aria-labelledby": ew.LD,
+            className: tG.iE,
+            id: eO.GX,
+            "aria-labelledby": eO.LD,
             role: "tabpanel",
-            children: n.isLoading ? (0, l.jsx)(D.y, { className: tB.Mz }) : (0, l.jsx)(t0, { ...n, ref: t }),
+            children: n.isLoading ? (0, l.jsx)(D.y, { className: tG.Mz }) : (0, l.jsx)(t0, { ...n, ref: t }),
         })
     );
 };
 var t2 = n(964404),
     t5 = n(712687),
-    t3 = n(188567),
-    t6 = n(49999),
-    t8 = n(732139),
+    t8 = n(188567),
+    t3 = n(49999),
+    t6 = n(732139),
     t7 = n(307731),
     t4 = n(818625);
-let t9 = 498 + t8.as.MEDIUM,
+let t9 = 498 + t6.as.MEDIUM,
     ne = i.memo(function (e) {
         let { isActive: t, className: n, viewType: i, autoFocus: r = !1, "aria-controls": a, ...o } = e;
         return (0, l.jsx)(f.D, {
@@ -1698,7 +1698,7 @@ let t9 = 498 + t8.as.MEDIUM,
             "aria-controls": t ? a : void 0,
             ...o,
             onClick: () => {
-                (y.Ay.trackWithMetadata(ed.HAw.EXPRESSION_PICKER_TAB_CLICKED, { tab: i, badged: !1 }), (0, B.U)(i));
+                (E.Ay.trackWithMetadata(ed.HAw.EXPRESSION_PICKER_TAB_CLICKED, { tab: i, badged: !1 }), (0, G.U)(i));
             },
             "aria-current": t ? "page" : void 0,
             className: s()(n, t4.oi, t4.pc, { [t4.Mv]: t }),
@@ -1711,17 +1711,17 @@ let t9 = 498 + t8.as.MEDIUM,
                 hideGifFavorites: r,
                 onSelectGIF: a,
                 onSelectEmoji: f,
-                onSelectSticker: O,
+                onSelectSticker: w,
                 onSelectSound: P,
                 channel: M,
                 type: L,
                 position: D,
                 align: U,
                 positionLayerClassName: V,
-                closeOnModalOuterClick: W = !1,
-                parentModalKey: F,
+                closeOnModalOuterClick: F = !1,
+                parentModalKey: W,
             } = e,
-            G = i.useRef(null),
+            B = i.useRef(null),
             K = i.useRef(!1),
             H = i.useRef(null),
             z = i.useRef(null),
@@ -1749,7 +1749,7 @@ let t9 = 498 + t8.as.MEDIUM,
                         },
                         [n, s],
                     ),
-                    f = (0, E.A)({
+                    f = (0, y.A)({
                         initialElementDimension: h,
                         maxDimension: s,
                         minDimension: 498,
@@ -1783,25 +1783,25 @@ let t9 = 498 + t8.as.MEDIUM,
                     }
                 );
             })({
-                positionContainerRef: G,
+                positionContainerRef: B,
                 drawerRef: z,
-                orientation: "left" === U ? E.R.HORIZONTAL_RIGHT : E.R.HORIZONTAL_LEFT,
+                orientation: "left" === U ? y.R.HORIZONTAL_RIGHT : y.R.HORIZONTAL_LEFT,
             }),
-            $ = (0, B.RQ)((e) => e.activeView),
+            $ = (0, G.RQ)((e) => e.activeView),
             Z = (0, R.ZO)(M),
-            { renderWindow: Y, windowDispatch: X } = i.useContext(k.Ay),
-            J = (0, d.bG)([w.A], () => !w.A.hasLoadedStickerPacks),
+            { renderWindow: X, windowDispatch: Y } = i.useContext(k.Ay),
+            J = (0, d.bG)([O.A], () => !O.A.hasLoadedStickerPacks),
             ee = (0, j.t)({ location: "expression_picker" }),
             et = (0, b.H)("expression_picker");
         i.useEffect(() => {
-            et && (0, v.Fp)();
+            et && (0, N.Fp)();
         }, [et]);
-        let en = (0, B.RQ)((e) => e.showEmojiPacks || null != e.showSelectedEmojiPackId),
+        let en = (0, G.RQ)((e) => e.showEmojiPacks || null != e.showSelectedEmojiPackId),
             el = (0, d.bG)([t5.A], () => t5.A.isOpen()),
-            ei = null != F,
-            er = (0, m.LA)(F ?? ""),
+            ei = null != W,
+            er = (0, m.LA)(W ?? ""),
             es = L.gifs?.allowSending && !u.Fr && null != a,
-            ea = L.stickers?.allowSending && null != O,
+            ea = L.stickers?.allowSending && null != w,
             eo = !L.expressionPicker?.onlyEmojis && (es || ea),
             eu = L.expressionPicker?.emojiIntention ?? t7.EmojiIntention.CHAT,
             ec = et && (0, I.z)(eu),
@@ -1809,7 +1809,7 @@ let t9 = 498 + t8.as.MEDIUM,
             ep = eo && !ef,
             eg = i.useCallback(
                 (e) => {
-                    if ((!ei && (0, m.ue)()) || (ei && !(er && W)) || el || e.defaultPrevented) return;
+                    if ((!ei && (0, m.ue)()) || (ei && !(er && F)) || el || e.defaultPrevented) return;
                     let { target: t } = e;
                     if ((0, c.vq)(t) && null != t.closest("." + eh.VQ)) return;
                     for (; (0, c.vq)(t);) {
@@ -1827,49 +1827,49 @@ let t9 = 498 + t8.as.MEDIUM,
                         null != z.current &&
                         e.target.contains(z.current) &&
                         e.preventDefault(),
-                        (0, B.v8)());
+                        (0, G.v8)());
                     let n = (0, c.BF)(e)?.activeElement;
-                    (null == n || "BODY" === n.tagName) && t3._.dispatchToLastSubscribed(ed.jej.TEXTAREA_FOCUS);
+                    (null == n || "BODY" === n.tagName) && t8._.dispatchToLastSubscribed(ed.jej.TEXTAREA_FOCUS);
                 },
-                [W, er, ei, el],
+                [F, er, ei, el],
             ),
             ex = i.useCallback(() => {
-                (0, B.v8)();
+                (0, G.v8)();
             }, []);
         (i.useLayoutEffect(() => {
             function e() {
-                $ === eh.kx.GIF && (0, B.v8)();
+                $ === eh.kx.GIF && (0, G.v8)();
             }
             return (
-                Y.addEventListener("mousedown", eg),
-                Y.addEventListener("contextmenu", eg),
-                X.subscribe(ed.jej.POPOUT_CLOSE, ex),
-                t3._.subscribe(ed.jej.CLOSE_GIF_PICKER, e),
+                X.addEventListener("mousedown", eg),
+                X.addEventListener("contextmenu", eg),
+                Y.subscribe(ed.jej.POPOUT_CLOSE, ex),
+                t8._.subscribe(ed.jej.CLOSE_GIF_PICKER, e),
                 () => {
-                    (Y.removeEventListener("mousedown", eg),
-                        Y.removeEventListener("contextmenu", eg),
-                        X.unsubscribe(ed.jej.POPOUT_CLOSE, ex),
-                        t3._.unsubscribe(ed.jej.CLOSE_GIF_PICKER, e));
+                    (X.removeEventListener("mousedown", eg),
+                        X.removeEventListener("contextmenu", eg),
+                        Y.unsubscribe(ed.jej.POPOUT_CLOSE, ex),
+                        t8._.unsubscribe(ed.jej.CLOSE_GIF_PICKER, e));
                 }
             );
-        }, [$, ex, eg, Y, X]),
-            (0, p.tj)(G, { returnRef: t }));
-        let [eS, eE] = (0, C.kn)(ee ? [h.M.SOUNDMOJI_BADGE] : []),
-            [ey, eC] = i.useState(!1);
+        }, [$, ex, eg, X, Y]),
+            (0, p.tj)(B, { returnRef: t }));
+        let [eS, ey] = (0, C.kn)(ee ? [h.M.SOUNDMOJI_BADGE] : []),
+            [eE, eC] = i.useState(!1);
         (i.useEffect(() => {
             $ === eh.kx.SOUNDBOARD && eC(!0);
         }, [$]),
             i.useEffect(
                 () => () => {
-                    ey && eE(t6.i.TAKE_ACTION);
+                    eE && ey(t3.i.TAKE_ACTION);
                 },
-                [ey, eE],
+                [eE, ey],
             ),
             i.useEffect(() => {
-                (0, B.Ri)("");
+                (0, G.Ri)("");
             }, []),
             i.useEffect(() => {
-                ((!ei && (0, m.ue)()) || (ei && !er)) && (0, B.v8)();
+                ((!ei && (0, m.ue)()) || (ei && !er)) && (0, G.v8)();
             }, [er, ei]),
             i.useEffect(() => {
                 null != z.current &&
@@ -1878,7 +1878,7 @@ let t9 = 498 + t8.as.MEDIUM,
                         ? H?.current?.onPickerOpen != null && (H?.current?.onPickerOpen(), (K.current = !0))
                         : $ === eh.kx.STICKER
                           ? H?.current?.onPickerOpen == null || J || (H?.current?.onPickerOpen(), (K.current = !0))
-                          : (y.Ay.trackWithMetadata(ed.HAw.EXPRESSION_PICKER_OPENED, {
+                          : (E.Ay.trackWithMetadata(ed.HAw.EXPRESSION_PICKER_OPENED, {
                                 width: z.current.offsetWidth,
                                 tab: $,
                                 badged: !1,
@@ -1888,11 +1888,11 @@ let t9 = 498 + t8.as.MEDIUM,
         let eA = i.useCallback((e, t) => P?.(e, "soundboard_picker", t), [P]),
             eI = L.soundmoji?.allowSending === !0 && null != P,
             eb = "left" === U ? "right" : "left",
-            ev = null != V ? V : "left" === U ? t4.sj : t4.Jg,
-            eN = es
+            eN = null != V ? V : "left" === U ? t4.sj : t4.Jg,
+            ev = es
                 ? (0, l.jsx)(ne, {
-                      id: t8.g9,
-                      "aria-controls": t8.ni,
+                      id: t6.g9,
+                      "aria-controls": t6.ni,
                       "aria-selected": $ === eh.kx.GIF,
                       isActive: $ === eh.kx.GIF,
                       viewType: eh.kx.GIF,
@@ -1901,8 +1901,8 @@ let t9 = 498 + t8.as.MEDIUM,
                 : null,
             eT = ea
                 ? (0, l.jsx)(ne, {
-                      id: ew.LD,
-                      "aria-controls": ew.GX,
+                      id: eO.LD,
+                      "aria-controls": eO.GX,
                       "aria-selected": $ === eh.kx.STICKER,
                       isActive: $ === eh.kx.STICKER,
                       autoFocus: !Z,
@@ -1911,8 +1911,8 @@ let t9 = 498 + t8.as.MEDIUM,
                   })
                 : null,
             ek = (0, l.jsx)(ne, {
-                id: t8.k1,
-                "aria-controls": t8.Do,
+                id: t6.k1,
+                "aria-controls": t6.Do,
                 "aria-selected": $ === eh.kx.EMOJI,
                 isActive: $ === eh.kx.EMOJI,
                 viewType: eh.kx.EMOJI,
@@ -1921,7 +1921,7 @@ let t9 = 498 + t8.as.MEDIUM,
         return (0, l.jsx)(S.A, {
             section: ed.JJy.EXPRESSION_PICKER,
             children: (0, l.jsx)(T.nE, {
-                className: s()(t4.T8, ev),
+                className: s()(t4.T8, eN),
                 targetRef: n,
                 position: D,
                 align: U,
@@ -1932,7 +1932,7 @@ let t9 = 498 + t8.as.MEDIUM,
                     let { isPositioned: t } = e;
                     return (0, l.jsx)("section", {
                         className: s()(t4.V6, { [t4.D0]: !eo }),
-                        ref: G,
+                        ref: B,
                         role: "dialog",
                         "aria-label": em.intl.string(em.t.Utlwvi),
                         children: t
@@ -1953,14 +1953,14 @@ let t9 = 498 + t8.as.MEDIUM,
                                                             role: "tablist",
                                                             "aria-label": em.intl.string(em.t["2j4Vgd"]),
                                                             children: [
-                                                                eN,
+                                                                ev,
                                                                 eT,
                                                                 ek,
                                                                 ee &&
                                                                     eI &&
                                                                     (0, l.jsx)(ne, {
-                                                                        id: t8.N6,
-                                                                        "aria-controls": t8.AA,
+                                                                        id: t6.N6,
+                                                                        "aria-controls": t6.AA,
                                                                         "aria-selected": $ === eh.kx.SOUNDBOARD,
                                                                         isActive: $ === eh.kx.SOUNDBOARD,
                                                                         viewType: eh.kx.SOUNDBOARD,
@@ -1985,7 +1985,7 @@ let t9 = 498 + t8.as.MEDIUM,
                                                         isLoading: J,
                                                         channel: M,
                                                         containerWidth: q,
-                                                        onSelectSticker: O,
+                                                        onSelectSticker: w,
                                                         closePopout: ex,
                                                         ref: (e) => {
                                                             H.current = e;
@@ -1993,7 +1993,7 @@ let t9 = 498 + t8.as.MEDIUM,
                                                     })
                                                   : null,
                                               $ === eh.kx.GIF && es
-                                                  ? (0, l.jsx)(N.A, {
+                                                  ? (0, l.jsx)(v.A, {
                                                         onSelectGIF: a,
                                                         hideFavorites: r,
                                                         persistSearch: !0,
@@ -2005,7 +2005,7 @@ let t9 = 498 + t8.as.MEDIUM,
                                                         persistSearch: !0,
                                                         channel: M,
                                                         containerWidth: q,
-                                                        emojiSize: null != q && q < t9 ? t8.as.MEDIUM : t8.as.LARGE,
+                                                        emojiSize: null != q && q < t9 ? t6.as.MEDIUM : t6.as.LARGE,
                                                         pickerIntention: eu,
                                                         showAddEmojiButton: null == M || null != M.guild_id,
                                                         closePopout: ex,
@@ -2014,7 +2014,7 @@ let t9 = 498 + t8.as.MEDIUM,
                                                             H.current = e;
                                                         },
                                                         isViewingEmojiPacks: ef,
-                                                        onViewEmojiPacksChange: ec ? B.ke : void 0,
+                                                        onViewEmojiPacksChange: ec ? G.ke : void 0,
                                                     })
                                                   : null,
                                               $ === eh.kx.SOUNDBOARD
@@ -2092,17 +2092,17 @@ function nS(e) {
                 if (null == l) return !0;
                 let i = n.getGuildEmoji(e).filter((t) => !t.managed && !(0, nm.Eg)(t, e)),
                     r = i.filter((e) => e.animated).length,
-                    s = (0, eX.sN)(l);
+                    s = (0, eY.sN)(l);
                 return i.length - r < s || r < s;
             })(n, eo.A, nh.Ay),
         ),
-        f = (0, d.bG)([eo.A, w.A], () => {
+        f = (0, d.bG)([eo.A, O.A], () => {
             var e, t;
             let l;
             return (
                 (e = eo.A),
-                (t = w.A),
-                null == (l = e.getGuild(n)) || t.getStickersByGuildId(n).length < (0, eX.aG)(l.premiumTier, l)
+                (t = O.A),
+                null == (l = e.getGuild(n)) || t.getStickersByGuildId(n).length < (0, eY.aG)(l.premiumTier, l)
             );
         }),
         p = em.intl.string(nx.default.PwbnCt);
@@ -2171,61 +2171,61 @@ function nS(e) {
         ],
     });
 }
-function nE(e) {
+function ny(e) {
     let { channel: t, canAddStickers: n, closePopout: i } = e,
         r = t.guild_id,
-        s = (0, d.bG)([eo.A, nf.A], () => n && null != r && (0, eY.ie)(eo.A.getGuild(r), nf.A).canCreateExpressions);
+        s = (0, d.bG)([eo.A, nf.A], () => n && null != r && (0, eX.ie)(eo.A.getGuild(r), nf.A).canCreateExpressions);
     return null != r && s
         ? (0, l.jsx)(nS, { channel: t, guildId: r, closePopout: i })
         : (0, l.jsx)(np.A, { channel: t, closePopout: i });
 }
-var ny = n(728655),
+var nE = n(728655),
     nC = n(888955),
     nA = n(580055),
     nI = n(646514),
     nb = n(477155),
-    nv = n(996566),
-    nN = n(202863),
+    nN = n(996566),
+    nv = n(202863),
     nT = n(884037),
     nk = n(821102),
     nj = n(716747),
     n_ = n(710790);
 n(321073);
 var nR = n(516521),
-    nw = n(555704),
-    nO = n(238399),
+    nO = n(555704),
+    nw = n(238399),
     nP = n(25277),
     nM = n(327143),
     nL = n(94127),
     nD = n(546117),
     nU = n(740527),
     nV = n(620632),
-    nW = n(773669);
-let nF = { status: "loading" },
-    nB = { status: "failed" },
-    nG = null,
+    nF = n(773669);
+let nW = { status: "loading" },
+    nG = { status: "failed" },
+    nB = null,
     nK = null;
 function nH(e) {
     return e.replace(/^https?:/, "");
 }
 function nz(e) {
-    return null == nG || nG.locale !== e || (null != nG.expiresAt && nG.expiresAt <= Date.now()) ? null : nG.state;
+    return null == nB || nB.locale !== e || (null != nB.expiresAt && nB.expiresAt <= Date.now()) ? null : nB.state;
 }
 var nq = n(358726);
 let nQ = (0, q.xI)(nI.A.space.PX_40),
     n$ = (0, q.xI)(nI.A.space.PX_16),
     nZ = (0, q.xI)(nI.A.space.PX_8),
-    nY = (0, q.xI)(nI.A.space.PX_8),
-    nX = (0, q.xI)(nI.A.space.PX_64),
-    nJ = nX + 2 * (nY + 1) + 2 * nZ,
+    nX = (0, q.xI)(nI.A.space.PX_8),
+    nY = (0, q.xI)(nI.A.space.PX_64),
+    nJ = nY + 2 * (nX + 1) + 2 * nZ,
     n0 = { top: 0, bottom: nJ, left: n$, right: n$ },
     n1 = { ...n0, bottom: nZ },
     n2 = ":skeleton:",
     n5 = "gif-favorites";
-function n3(e, t) {
+function n8(e, t) {
     return `${e.id}:${(0, nU.se)(t)}`;
 }
-function n6(e) {
+function n3(e) {
     let { children: t } = e,
         n = i.useRef(null),
         [r, a] = i.useState({ start: !1, end: !1 }),
@@ -2267,7 +2267,7 @@ function n6(e) {
         })
     );
 }
-let n8 = i.memo(function (e) {
+let n6 = i.memo(function (e) {
     let { category: t, isSelected: n, imagePool: r, videoPool: a, onSelect: o } = e,
         u = i.useCallback(() => o(t.name), [o, t.name]),
         c = i.useCallback(
@@ -2290,7 +2290,7 @@ let n8 = i.memo(function (e) {
             index: 0,
             format: t.format,
             src: t.src,
-            coords: { position: "absolute", top: 0, left: 0, width: 112, height: nX },
+            coords: { position: "absolute", top: 0, left: 0, width: 112, height: nY },
             onClick: u,
             renderExtras: c,
             focused: !1,
@@ -2318,9 +2318,9 @@ function n7(e) {
             categoryContent: p,
         } = e,
         g = i.useRef(null),
-        { imagePool: S, videoPool: E } = (0, nT.d5)(),
-        y = (function () {
-            let e = (0, d.bG)([nW.default], () => nW.default.locale),
+        { imagePool: S, videoPool: y } = (0, nT.d5)(),
+        E = (function () {
+            let e = (0, d.bG)([nF.default], () => nF.default.locale),
                 [t, n] = i.useState(() => new Map());
             return (
                 i.useEffect(() => {
@@ -2366,7 +2366,7 @@ function n7(e) {
                                                     { status: "loaded", items: i }
                                                 );
                                             } catch {
-                                                return nB;
+                                                return nG;
                                             }
                                         })(e),
                                     });
@@ -2374,7 +2374,7 @@ function n7(e) {
                                 try {
                                     let n = await t.promise;
                                     return (
-                                        (nG = {
+                                        (nB = {
                                             locale: e,
                                             state: n,
                                             expiresAt: "failed" === n.status ? Date.now() + 3e4 : null,
@@ -2392,7 +2392,7 @@ function n7(e) {
                         }
                     );
                 }, [e]),
-                nz(e) ?? t.get(e) ?? nF
+                nz(e) ?? t.get(e) ?? nW
             );
         })(),
         C = (0, d.bG)([nk.A], () => nk.A.getTrendingCategories());
@@ -2417,8 +2417,8 @@ function n7(e) {
                 0 !== u.length &&
                 ((a.current = !0), (0, ni.Qh)(ed.dD.FAVORITES), (0, ni.H9)(u, ed.dD.FAVORITES, { limit: null }));
         }, [u, t]));
-    let [b, v] = i.useState(null),
-        N = i.useMemo(() => {
+    let [b, N] = i.useState(null),
+        v = i.useMemo(() => {
             let e = [];
             return (
                 !o &&
@@ -2432,44 +2432,44 @@ function n7(e) {
                         items: u,
                         isLoading: !1,
                     }),
-                "failed" !== y.status &&
+                "failed" !== E.status &&
                     e.push({
                         id: "gif-trending",
                         isCollapsible: !1,
                         name: em.intl.string(em.t.H6zNFz),
-                        icon: (0, l.jsx)(nw.AnalyticsIcon, { size: "xs", color: "currentColor" }),
+                        icon: (0, l.jsx)(nO.AnalyticsIcon, { size: "xs", color: "currentColor" }),
                         resultType: ed.dD.TRENDING_GIFS,
-                        items: "loaded" === y.status ? y.items : [],
-                        isLoading: "loading" === y.status,
+                        items: "loaded" === E.status ? E.items : [],
+                        isLoading: "loading" === E.status,
                     }),
                 e
             );
-        }, [o, u, y]),
+        }, [o, u, E]),
         T = i.useCallback((e) => e.isCollapsible && A.includes(e.id), [A]),
-        k = i.useMemo(() => N.map((e) => (T(e) ? 0 : e.isLoading ? nU.WZ.length : e.items.length)), [N, T]),
+        k = i.useMemo(() => v.map((e) => (T(e) ? 0 : e.isLoading ? nU.WZ.length : e.items.length)), [v, T]),
         j = i.useMemo(() => C.filter((e) => e.type === ed.dD.TRENDING_CATEGORY), [C]),
         _ = j.length > 0,
         R = i.useCallback(
             (e, t) => {
-                let n = N[e];
+                let n = v[e];
                 if (null == n) return null;
                 if (n.isLoading) return `${n.id}${n2}${t}`;
                 let l = n.items[t];
-                return null == l ? null : n3(n, l);
+                return null == l ? null : n8(n, l);
             },
-            [N],
+            [v],
         ),
-        w = i.useCallback(
+        O = i.useCallback(
             (e, t, n) => {
-                let l = N[e];
+                let l = v[e];
                 if (null == l) return 0;
                 if (l.isLoading) return nU.WZ[t % nU.WZ.length];
                 let i = l.items[t];
                 return null == i || i.width <= 0 ? n : Math.round((n * i.height) / i.width);
             },
-            [N],
+            [v],
         ),
-        O = i.useCallback(
+        w = i.useCallback(
             (e, t, n, l) => {
                 (c(t, l),
                     (0, ni.g4)({
@@ -2485,10 +2485,10 @@ function n7(e) {
             },
             [c],
         ),
-        P = i.useMemo(() => new Map(N.map((e) => [e.id, (t, n, l) => O(e, t, n, l)])), [N, O]),
+        P = i.useMemo(() => new Map(v.map((e) => [e.id, (t, n, l) => w(e, t, n, l)])), [v, w]),
         M = i.useCallback(
             (e, t, n, i) => {
-                let r = N[e];
+                let r = v[e];
                 if (null == r) return null;
                 if (r.isLoading) return (0, l.jsx)(nU.ow, { style: n }, i);
                 let s = r.items[t];
@@ -2507,18 +2507,18 @@ function n7(e) {
                               renderExtras: nU.Sb,
                               focused: i === b,
                               imagePool: S,
-                              videoPool: E,
+                              videoPool: y,
                               "aria-label": (0, nT.$A)(s.src, t),
                           },
                           i,
                       );
             },
-            [N, P, b, S, E],
+            [v, P, b, S, y],
         ),
-        L = i.useMemo(() => new Map(N.map((e) => [e.id, () => I(e.id)])), [N, I]),
+        L = i.useMemo(() => new Map(v.map((e) => [e.id, () => I(e.id)])), [v, I]),
         D = i.useCallback(
             (e, t, n) => {
-                let i = N[e];
+                let i = v[e];
                 if (null == i) return null;
                 let r = T(i);
                 return (0, l.jsx)(
@@ -2536,41 +2536,41 @@ function n7(e) {
                     n,
                 );
             },
-            [N, T, L],
+            [v, T, L],
         ),
         U = i.useCallback(() => nQ, []),
         V = i.useCallback(() => g.current?.getItemGrid() ?? [], []),
-        W = i.useRef(null),
-        F = i.useCallback(() => {
+        F = i.useRef(null),
+        W = i.useCallback(() => {
             let e = g.current?.getCoordsMap() ?? {};
-            if (W.current?.source === e) return W.current.absolute;
+            if (F.current?.source === e) return F.current.absolute;
             let t = {};
             return (
-                N.forEach((n, l) => {
+                v.forEach((n, l) => {
                     let i = e[`__section__${l}`]?.top ?? 0;
                     for (let [l, r] of Object.entries(e))
                         null != r && l.startsWith(`${n.id}:`) && !l.includes(n2) && (t[l] = { ...r, top: r.top + i });
                 }),
-                (W.current = { source: e, absolute: t }),
+                (F.current = { source: e, absolute: t }),
                 t
             );
-        }, [N]),
-        B = i.useCallback(
-            (e) => {
-                let t = F()[e];
-                (null != t && g.current?.scrollIntoViewRect({ start: t.top - nQ - 10, end: t.top + t.height + 10 }),
-                    v(e));
-            },
-            [F],
-        ),
+        }, [v]),
         G = i.useCallback(
+            (e) => {
+                let t = W()[e];
+                (null != t && g.current?.scrollIntoViewRect({ start: t.top - nQ - 10, end: t.top + t.height + 10 }),
+                    N(e));
+            },
+            [W],
+        ),
+        B = i.useCallback(
             (e, t) => {
-                for (let n of N) {
-                    let l = n.items.findIndex((t) => n3(n, t) === e);
-                    if (-1 !== l) return void O(n, n.items[l], l, t);
+                for (let n of v) {
+                    let l = n.items.findIndex((t) => n8(n, t) === e);
+                    if (-1 !== l) return void w(n, n.items[l], l, t);
                 }
             },
-            [N, O],
+            [v, w],
         ),
         K = i.useCallback(
             (e) => {
@@ -2595,7 +2595,7 @@ function n7(e) {
                                       "aria-label": em.intl.string(em.t["13/7kX"]),
                                       onClick: f,
                                   }),
-                                  (0, l.jsx)(eN.D, {
+                                  (0, l.jsx)(ev.D, {
                                       variant: "heading-sm/semibold",
                                       color: "text-default",
                                       lineClamp: 1,
@@ -2608,14 +2608,14 @@ function n7(e) {
                   })
                 : (0, l.jsx)(nP.A, {
                       getItemGrid: V,
-                      getCoordsMap: F,
-                      onFocus: B,
-                      onSelect: G,
+                      getCoordsMap: W,
+                      onFocus: G,
+                      onSelect: B,
                       children: (0, l.jsx)(nM.A, {
                           desiredItemWidth: 200,
                           maxColumns: 8,
                           children: (e) =>
-                              (0, l.jsx)(nO.f, {
+                              (0, l.jsx)(nw.f, {
                                   ref: g,
                                   className: nq.p_,
                                   sections: k,
@@ -2623,7 +2623,7 @@ function n7(e) {
                                   itemGutter: nU.j$,
                                   padding: _ ? n0 : n1,
                                   getItemKey: R,
-                                  getItemHeight: w,
+                                  getItemHeight: O,
                                   getSectionHeight: U,
                                   renderSection: D,
                                   renderItem: M,
@@ -2635,11 +2635,11 @@ function n7(e) {
                 ? (0, l.jsx)("div", {
                       className: nq.Ec,
                       "data-gif-category-strip": !0,
-                      children: (0, l.jsx)(n6, {
+                      children: (0, l.jsx)(n3, {
                           children: j.map((e) =>
                               (0, l.jsx)(
-                                  n8,
-                                  { category: e, isSelected: e.name === h, imagePool: S, videoPool: E, onSelect: K },
+                                  n6,
+                                  { category: e, isSelected: e.name === h, imagePool: S, videoPool: y, onSelect: K },
                                   e.name,
                               ),
                           ),
@@ -2707,23 +2707,23 @@ class ls extends i.PureComponent {
     };
     backToFrontPage = (e) => {
         e.key !== n9.dh.ESCAPE ||
-            ((0, nN.q)("GIFPicker") && (e.defaultPrevented || (0, m.ue)() || t5.A.isOpen())) ||
+            ((0, nv.q)("GIFPicker") && (e.defaultPrevented || (0, m.ue)() || t5.A.isOpen())) ||
             ("front" !== this.state.view.kind && (e.stopPropagation(), e.preventDefault(), this.handleClearQuery()));
     };
     focusSearchBar() {
         this.props.searchBarRef.current?.focus();
     }
     handleChangeQuery = (e) => {
-        ((0, B.Ri)(e), this.search(e, ed.dD.SEARCH));
+        ((0, G.Ri)(e), this.search(e, ed.dD.SEARCH));
     };
     handleSearchBarKeyDown = (e) => {
         "search" === this.state.view.kind && this.props.searchResultsRef.current?.handleKeyDown(e);
     };
     handleSelectSuggestion = (e) => {
-        ((0, B.Ri)(""), ni.Se(), this.search(e, ed.dD.SEARCH_SUGGESTION, !0));
+        ((0, G.Ri)(""), ni.Se(), this.search(e, ed.dD.SEARCH_SUGGESTION, !0));
     };
     handleClearQuery = () => {
-        ((0, B.Ri)(""), ni.Se(), this.setState({ view: li }, () => this.focusSearchBar()));
+        ((0, G.Ri)(""), ni.Se(), this.setState({ view: li }, () => this.focusSearchBar()));
     };
     handleSelectCategory = (e) => {
         (ni.Se(),
@@ -2807,9 +2807,9 @@ class ls extends i.PureComponent {
     }
     render() {
         return (0, l.jsxs)("div", {
-            id: t8.ni,
+            id: t6.ni,
             role: "tabpanel",
-            "aria-labelledby": t8.g9,
+            "aria-labelledby": t6.g9,
             className: le.iE,
             onClick: ll,
             ref: this.props.forwardedRef,
@@ -2830,8 +2830,8 @@ function la(e) {
             resultItems: nk.A.getResultItems(),
             suggestions: nk.A.getSuggestions(),
         })),
-        c = (0, B.RQ)((e) => e.searchQuery),
-        h = (0, nv.IE)(),
+        c = (0, G.RQ)((e) => e.searchQuery),
+        h = (0, nN.IE)(),
         m = i.useRef(null);
     return (0, l.jsx)(ls, {
         ...n,
@@ -2846,38 +2846,804 @@ function la(e) {
         searchResultsRef: s,
     });
 }
-var lo = n(931959),
-    lu = n(126136),
-    lc = n(595631),
-    ld = n(773506),
-    lh = n(837381),
-    lm = n(775602),
-    lf = n(531685),
-    lp = n(400041),
-    lg = n(950979),
-    lx = n(672868);
-let lS = "sticker-picker-category-",
-    { itemIdForIndex: lE } = (0, es.J)(lS);
-function ly(e) {
+var lo = n(613412),
+    lu = n(983851),
+    lc = n(139286),
+    ld = n(101024),
+    lh = n(456086),
+    lm = n(942875),
+    lf = n(807348),
+    lp = n(147472),
+    lg = n(237248),
+    lx = n(105415),
+    lS = n(258204),
+    ly = n(148866),
+    lE = n(495867),
+    lC = n(977997),
+    lA = n(126136),
+    lI = n(837381),
+    lb = n(111159),
+    lN = n(369606),
+    lv = n(775602),
+    lT = n(521588),
+    lk = n(114028),
+    lj = n(587056),
+    l_ = n(531685),
+    lR = n(400041),
+    lO = n(950979),
+    lw = n(520117),
+    lP = n(314836),
+    lM = n(182694),
+    lL = n(565645),
+    lD = n(415078);
+function lU(e) {
+    return null != e.emojiId || null != e.emojiName;
+}
+let lV = i.memo(function (e) {
+    let { items: t } = e,
+        n = t.flatMap((e) => (e.type === lf.uq.SOUND ? [e.sound] : []));
+    if (0 === n.length) return null;
+    let i = n.filter(lU),
+        r = (i.length > 0 ? i : n).slice(0, 3);
+    return (0, l.jsx)(lD.A, {
+        items: r.map((e) =>
+            lU(e)
+                ? (0, l.jsx)(lL.A, { emojiId: e.emojiId, emojiName: e.emojiName }, e.soundId)
+                : (0, l.jsx)(lu.VoiceNormalIcon, { size: "xs", color: "currentColor" }, e.soundId),
+        ),
+        totalCount: n.length,
+        framed: !0,
+    });
+});
+var lF = n(130496);
+function lW(e) {
+    switch (e.type) {
+        case lf.Cx.FAVORITES:
+            return em.intl.string(em.t.k8fFjp);
+        case lf.Cx.FREQUENTLY_USED:
+            return em.intl.string(em.t["+cGVV6"]);
+        case lf.Cx.GUILD:
+            return e.guild.name;
+        case lf.Cx.TOP_SOUNDS:
+            return em.intl.formatToPlainString(em.t.GXs41w, { guildName: e.guild.name });
+        case lf.Cx.DEFAULTS:
+            return em.intl.string(em.t.Rtvk9X);
+        case lf.Cx.NITRO_PREMIUM:
+            return em.intl.string(lF.default.Nws1CD);
+        case lf.Cx.SEARCH:
+            return em.intl.string(nx.default.bGjkAy);
+    }
+}
+var lG = n(524177),
+    lB = n(663183);
+let lK = (0, q.xI)(nI.A.space.PX_8),
+    lH = (0, q.xI)(nI.A.space.PX_8),
+    lz = (0, q.xI)(nI.A.space.PX_8),
+    lq = (0, q.xI)(nI.A.space.PX_8),
+    lQ = (0, q.xI)(nI.A.space.PX_48),
+    l$ = (0, q.xI)(nI.A.space.PX_40),
+    lZ = (0, q.xI)(nI.A.space.PX_16),
+    lX = [0, lq, 72, lz];
+function lY(e) {
+    return `${e.key}`;
+}
+function lJ(e) {
+    let { onSeen: t } = e,
+        n = (0, lw.A)({ onVisible: t, minTimeVisibleMs: 500 });
+    return (0, l.jsx)("span", { ref: n, "aria-hidden": !0 });
+}
+let l0 = function (e) {
+        let {
+                categories: t,
+                collapsedCategories: n,
+                setCollapsedCategories: r,
+                expressionsGrid: a,
+                rowCount: o,
+                rowCountBySection: u,
+                getItemProps: c,
+                getRowProps: d,
+                isUsingKeyboardNavigation: h,
+                onSelectItem: m,
+                channel: f,
+                guildId: p,
+                hasNitro: x,
+                isInteractive: S,
+                analyticsLocations: y,
+                isSearching: E,
+                isNewSound: C,
+                guildIdsWithNewSounds: A,
+                markGuildSeen: I,
+                ref: b,
+            } = e,
+            N = i.useRef(!1),
+            v = i.useRef(null),
+            [T, k] = W.LW.useStore((e) => [e.activeCategoryIndex, e.inspectedExpressionPosition.rowIndex], M.x),
+            j = (0, G.RQ)((e) => e.searchQuery),
+            {
+                toggleSection: _,
+                isHeaderCollapsed: R,
+                getSectionClassName: O,
+            } = (0, lM.Ay)({ listRef: v, collapsedSections: n, setCollapsedSections: r }),
+            w = i.useCallback((e) => (0, lk.B)(e.categoryInfo, x, p), [x, p]),
+            P = i.useCallback(
+                (e) => {
+                    let n = t[e];
+                    if (null == n) return;
+                    let l = _(lY(n), e);
+                    z.default.track(ed.HAw.EXPRESSION_PICKER_CATEGORY_COLLAPSE_TOGGLED, {
+                        location: { page: ed.liQ.SOUNDBOARD_POPOUT },
+                        tab: eh.kx.SOUNDBOARD,
+                        guild_id: p ?? null,
+                        collapsed: !l,
+                        sticker_pack_id: null,
+                        num_expressions: n.items.length,
+                    });
+                },
+                [t, p, _],
+            ),
+            L = i.useCallback(
+                (e, n) => {
+                    let { sectionIndex: i } = n,
+                        r = a[e],
+                        s = t[i];
+                    if (null == r || null == s) return null;
+                    let o = d(e),
+                        u = w(s),
+                        p = k === e;
+                    return (0, l.jsx)(
+                        "ul",
+                        {
+                            ...o,
+                            className: lB.nM,
+                            children: r.map((t, n) =>
+                                (0, l.jsx)(
+                                    lP.A,
+                                    {
+                                        descriptor: t,
+                                        soundButtonProps: {
+                                            channel: f,
+                                            interactive: S,
+                                            forceSecondaryActions: !0,
+                                            analyticsLocations: (0, ly.M)(y, t.category),
+                                            lockStyle: "badge",
+                                        },
+                                        rowIndex: e,
+                                        columnIndex: n,
+                                        isUsingKeyboardNavigation: p && h.current,
+                                        getItemProps: (t) => c(e, t),
+                                        onSelectItem: m,
+                                        onItemMouseEnter: (t) =>
+                                            W.LW.setInspectedExpressionPosition(t, e, Y.t.MOUSE_EVENT),
+                                        isNitroLocked: u,
+                                        showLockForDisabledSound: !0,
+                                        inExpressionPicker: !0,
+                                        isNew: t.item.type === lf.uq.SOUND && C(t.item.sound),
+                                    },
+                                    t.item.type === lf.uq.SOUND
+                                        ? `sound-${t.item.sound.soundId}`
+                                        : `add-sound-${t.item.guild.id}`,
+                                ),
+                            ),
+                        },
+                        `row-${o["aria-rowindex"]}`,
+                    );
+                },
+                [a, t, d, c, w, k, f, S, y, h, m, C],
+            ),
+            D = i.useCallback(
+                (e) => {
+                    let n = t[e];
+                    if (null == n) return null;
+                    let { categoryInfo: i } = n,
+                        r = lY(n);
+                    if (i.type === lf.Cx.SEARCH) return (0, l.jsx)(nD.A, { className: lG.ln, children: lW(i) }, r);
+                    let s = R(r),
+                        a = i.type === lf.Cx.GUILD && A.has(i.guild.id) ? i.guild.id : null;
+                    return (0, l.jsx)(
+                        nD.A,
+                        {
+                            className: lG.ln,
+                            icon: (function (e) {
+                                switch (e.type) {
+                                    case lf.Cx.FAVORITES:
+                                        return (0, l.jsx)(ee.StarIcon, { size: "xs", color: "currentColor" });
+                                    case lf.Cx.FREQUENTLY_USED:
+                                        return (0, l.jsx)(et.ClockIcon, { size: "xs", color: "currentColor" });
+                                    case lf.Cx.GUILD:
+                                        return (0, l.jsx)(lR.A, {
+                                            guild: e.guild,
+                                            size: lZ,
+                                            shouldAnimate: !1,
+                                            className: lG.I4,
+                                        });
+                                    case lf.Cx.TOP_SOUNDS:
+                                        return (0, l.jsx)(lN.TrophyIcon, { size: "xs", color: "currentColor" });
+                                    case lf.Cx.DEFAULTS:
+                                        return (0, l.jsx)(lb.ClydeIcon, { size: "xs", color: "currentColor" });
+                                    case lf.Cx.NITRO_PREMIUM:
+                                        return (0, l.jsx)(ej.NitroWheelIcon, { size: "xs", color: "currentColor" });
+                                    case lf.Cx.SEARCH:
+                                        return null;
+                                }
+                            })(i),
+                            isCollapsed: s,
+                            collapsedPreview: (0, l.jsx)(lV, { items: n.items }),
+                            trailing:
+                                null != a
+                                    ? (0, l.jsxs)("span", {
+                                          className: lB.Ad,
+                                          children: [
+                                              (0, l.jsx)(g.E, { type: "new", variant: "primary" }),
+                                              s ? null : (0, l.jsx)(lJ, { onSeen: () => I(a) }),
+                                          ],
+                                      })
+                                    : void 0,
+                            onClick: () => P(e),
+                            children: lW(i),
+                        },
+                        r,
+                    );
+                },
+                [t, R, A, I, P],
+            ),
+            U = i.useCallback(
+                (e, n) => {
+                    let i = t[e];
+                    return (0, l.jsx)(
+                        "div",
+                        {
+                            role: "rowgroup",
+                            [lM.uQ]: e,
+                            className: s()(lG.uW, null == i ? void 0 : O(lY(i))),
+                            children: n,
+                        },
+                        e,
+                    );
+                },
+                [t, O],
+            ),
+            V = (0, B.Fk)({
+                activeCategoryIndex: T,
+                isScrolling: N,
+                listRef: v,
+                onActiveCategoryIndexChange: W.LW.setActiveCategoryIndex,
+                scrollOffset: 20,
+                searchQuery: j,
+            });
+        return ((0, B.FV)({ searchQuery: j, activeCategoryIndex: T, listRef: v }),
+        i.useImperativeHandle(
+            b,
+            () => ({
+                scrollTo: function () {
+                    for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+                    return v.current?.scrollTo(...t);
+                },
+                scrollToSync: function () {
+                    for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+                    return v.current?.scrollToSync(...t);
+                },
+                getRowDescriptors: () => v.current?.getRowDescriptors() ?? [],
+                getSectionDescriptors: () => v.current?.getSectionDescriptors() ?? [],
+                scrollToSectionTop: function () {
+                    for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+                    return v.current?.scrollToSectionTop(...t);
+                },
+                scrollRowIntoView: function () {
+                    for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+                    return v.current?.scrollRowIntoView(...t);
+                },
+                getScrollerNode: function () {
+                    for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+                    return v.current?.getScrollerNode(...t);
+                },
+                scrollIntoViewNode: function () {
+                    for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+                    return v.current?.scrollIntoViewNode(...t);
+                },
+                getListDimensions: function () {
+                    for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+                    return v.current?.getListDimensions(...t) ?? { height: -1, totalHeight: -1 };
+                },
+            }),
+            [],
+        ),
+        E && 0 === t.length)
+            ? (0, l.jsx)(eW.A, { message: em.intl.string(em.t.bgDdNK) })
+            : (0, l.jsx)(eG.A, {
+                  role: "none presentation",
+                  className: lB.p_,
+                  listPadding: lX,
+                  onScroll: V,
+                  renderRow: L,
+                  renderSection: U,
+                  renderSectionHeader: D,
+                  rowCount: o,
+                  rowCountBySection: u,
+                  rowHeight: lQ,
+                  sectionHeaderHeight: l$,
+                  stickyHeaders: !0,
+                  ref: v,
+              });
+    },
+    l1 = "soundboard-picker-category-",
+    { itemIdForIndex: l2 } = (0, es.J)(l1);
+function l5() {
+    return 0;
+}
+function l8() {
+    return l$;
+}
+function l3(e) {
+    return e?.type === lf.Cx.GUILD;
+}
+function l6(e, t) {
+    let n = e[t + 1];
+    return null != n && l3(e[t]?.categoryInfo) && !l3(n.categoryInfo);
+}
+function l7(e) {
+    let { categoryInfo: t } = e,
+        n = { size: "custom", color: "currentColor", className: lO.FB.categoryIcon, height: 20, width: 20 };
+    switch (t.type) {
+        case lf.Cx.FAVORITES:
+            return (0, l.jsx)(ee.StarIcon, { ...n });
+        case lf.Cx.FREQUENTLY_USED:
+            return (0, l.jsx)(et.ClockIcon, { ...n });
+        case lf.Cx.DEFAULTS:
+            return (0, l.jsx)(lb.ClydeIcon, { ...n });
+        case lf.Cx.NITRO_PREMIUM:
+            return (0, l.jsx)(ej.NitroWheelIcon, { ...n });
+        case lf.Cx.TOP_SOUNDS:
+            return (0, l.jsx)(lN.TrophyIcon, { ...n });
+        default:
+            return null;
+    }
+}
+function l4(e) {
+    let {
+            category: t,
+            categoryIndex: n,
+            categories: r,
+            isSelected: s,
+            shouldAnimate: a,
+            isNitroLocked: o,
+            hasNewSounds: u,
+            guildId: c,
+            onClick: d,
+        } = e,
+        h = (0, lI.rm)(l2(n)),
+        { categoryInfo: m } = t,
+        f = m.type === lf.Cx.GUILD ? m.guild : null;
+    return (0, l.jsxs)(i.Fragment, {
+        children: [
+            (0, l.jsx)(lO.tC, {
+                label: lW(m),
+                isSelected: s,
+                isGlyph: null == f,
+                listItemProps: h,
+                onClick: () => {
+                    (z.default.track(ed.HAw.EXPRESSION_PICKER_CATEGORY_SELECTED, {
+                        location: { page: ed.liQ.SOUNDBOARD_POPOUT },
+                        guild_id: c ?? null,
+                        num_expressions: t.items.length,
+                        tab: eh.kx.SOUNDBOARD,
+                        sticker_pack_id: null,
+                        pack_id: null,
+                    }),
+                        d());
+                },
+                children:
+                    null != f
+                        ? (0, l.jsxs)(l.Fragment, {
+                              children: [
+                                  (0, l.jsx)(lR.A, { guild: f, isSelected: s, shouldAnimate: a, isLocked: o }),
+                                  u ? (0, l.jsx)(lT.a, { bottom: -2, right: -2, showBlurpleTreatment: !0 }) : null,
+                              ],
+                          })
+                        : (0, l.jsx)(l7, { categoryInfo: m }),
+            }),
+            l6(r, n) ? (0, l.jsx)(lO.iQ, {}) : null,
+        ],
+    });
+}
+function l9(e) {
+    let {
+            className: t,
+            soundsListRef: n,
+            categories: r,
+            expressionsGrid: a,
+            guildId: o,
+            hasNitro: u,
+            guildIdsWithNewSounds: c,
+            isNewSound: h,
+        } = e,
+        m = i.useRef(null),
+        f = (0, d.bG)([lv.Ay], () => lv.Ay.useReducedMotion),
+        p = (0, d.bG)([l_.A], () => l_.A.isFocused()),
+        g = !f && p,
+        x = i.useCallback((e) => l6(r, e), [r]),
+        {
+            railClassName: S,
+            updateScrollState: y,
+            getScrollOffsetForIndex: E,
+        } = (0, lO.gc)({
+            categoryListRef: m,
+            categoryCount: r.length,
+            hasShortcut: !1,
+            getShortcutTop: l5,
+            hasSeparatorAt: x,
+        }),
+        C = i.useCallback((e) => c.has(e), [c]),
+        A = i.useCallback(
+            (e) =>
+                (0, lj.s)({
+                    categoryIndex: e,
+                    categories: r,
+                    soundsGrid: a,
+                    list: n.current,
+                    hasNewSounds: C,
+                    isNewSound: h,
+                    getSectionHeaderHeight: l8,
+                }),
+            [r, a, n, C, h],
+        ),
+        I = i.useCallback(
+            (e, t, n, i) => {
+                let s = r[t],
+                    { categoryInfo: a } = s;
+                return (0, l.jsx)(
+                    l4,
+                    {
+                        category: s,
+                        categoryIndex: t,
+                        categories: r,
+                        isSelected: i,
+                        shouldAnimate: g,
+                        isNitroLocked: (0, lk.B)(a, u, o),
+                        hasNewSounds: a.type === lf.Cx.GUILD && c.has(a.guild.id),
+                        guildId: o,
+                        onClick: n,
+                    },
+                    `${s.key}`,
+                );
+            },
+            [r, g, u, o, c],
+        ),
+        b = i.useCallback((e, t) => 52 + 25 * !!x(t), [x]);
+    return (0, l.jsx)(es.A, {
+        className: s()(t, S),
+        categoryListRef: m,
+        expressionsListRef: n,
+        store: W.LW,
+        listPadding: lO.yq,
+        onScroll: y,
+        renderCategoryListItem: I,
+        rowCount: r.length,
+        categories: r,
+        categoryHeight: b,
+        getScrollOffsetForIndex: E,
+        getScrollOffsetForCategory: A,
+        navId: "soundboard-picker-categories",
+        itemIdPrefix: l1,
+    });
+}
+var ie = n(191023),
+    it = n(695366),
+    il = n(28863),
+    ii = n(789645),
+    ir = n(826673),
+    is = n(209932),
+    ia = n(532624),
+    io = n(723702),
+    iu = n(350535),
+    ic = n(974504),
+    id = n(697803);
+function ih(e) {
+    let { sound: t, className: n } = e,
+        i = (0, d.bG)([is.A], () => is.A.isFavoriteSound(t.soundId), [t.soundId]),
+        r = (0, d.bG)([eo.A], () => eo.A.getGuild(t.guildId), [t.guildId]),
+        s = (0, d.bG)([lv.Ay], () => lv.Ay.useReducedMotion, []),
+        a = (0, d.bG)([l_.A], () => l_.A.isFocused()),
+        o = null != t.emojiId || null != t.emojiName;
+    return (0, l.jsx)(ic.A, {
+        className: n,
+        graphicPrimary: o
+            ? (0, l.jsx)(lL.A, { emojiId: t.emojiId, emojiName: t.emojiName, className: id.Zg })
+            : (0, l.jsx)(ie.ImageIcon, { size: "md", color: "currentColor", className: id.Zg }),
+        graphicSecondary: null != r ? (0, l.jsx)(lR.A, { guild: r, size: 32, shouldAnimate: !s && a }) : null,
+        titlePrimary: (0, lm._9)(t),
+        titleSecondary: r?.name,
+        isFavorite: i,
+    });
+}
+function im(e) {
+    let { className: t, onClose: r } = e,
+        a = (0, d.bG)([ia.Ay], () => ia.Ay.getKeybindForAction(ed.hCu.SOUNDBOARD_HOLD)),
+        [o, u] = i.useState(() => (0, ir.k8)(h.M.SOUNDBOARD_KEYBIND_TIP));
+    if (null == a || !(0, io.uF)() || o) return null;
+    let c = () => {
+        (r(),
+            (0, m.mM)(async () => {
+                let { default: e } = await Promise.all([n.e(161411), n.e(498640), n.e(454085), n.e(912618)]).then(
+                    n.bind(n, 29681),
+                );
+                return (t) => (0, l.jsx)(e, { ...t });
+            }));
+    };
+    return (0, l.jsxs)("div", {
+        className: s()(id.g, t),
+        children: [
+            (0, l.jsx)(it.CircleErrorIcon, {
+                size: "custom",
+                width: 20,
+                height: 20,
+                color: "currentColor",
+                className: id.QW,
+            }),
+            (0, l.jsx)(eT.E, {
+                variant: "body-sm/medium",
+                color: "text-default",
+                className: id.L5,
+                children: em.intl.format(em.t.udMTth, {
+                    keybind: (0, iu.dI)(a.shortcut, !0),
+                    openSettingsHook: (e, t) => (0, l.jsx)(il.Anchor, { onClick: c, children: e }, t),
+                }),
+            }),
+            (0, l.jsx)(f.D, {
+                className: id.b,
+                "aria-label": em.intl.string(em.t.cpT0Cq),
+                onClick: () => {
+                    ((0, ir.Dr)(h.M.SOUNDBOARD_KEYBIND_TIP), u(!0));
+                },
+                children: (0, l.jsx)(ii.XSmallIcon, { size: "xs", color: "currentColor" }),
+            }),
+        ],
+    });
+}
+function ip(e) {
+    let { className: t, hintClassName: n, expressionsGrid: i, onClose: r } = e,
+        s = W.LW.useStore((e) => e.inspectedExpressionPosition),
+        a = i[s.rowIndex]?.[s.columnIndex];
+    return null != s.source && a?.item.type === lf.uq.SOUND
+        ? (0, l.jsx)(ih, { sound: a.item.sound, className: t })
+        : (0, l.jsx)(im, { className: n, onClose: r });
+}
+var ig = n(980504),
+    ix = n(22736);
+let iS = "soundboard-picker-grid",
+    iy = `${lf.Cx.SEARCH}`;
+function iE(e, t) {
+    W.LW.setInspectedExpressionPosition(e, t, Y.t.GRID_NAVIGATOR_EVENT);
+}
+function iC(e) {
+    let { guildId: t, channel: n, containerWidth: r, onClose: s, onSelect: a, analyticsSource: o } = e,
+        u = i.useRef(null),
+        c = i.useRef(null),
+        h = i.useRef(null),
+        m = (0, G.RQ)((e) => e.searchQuery),
+        {
+            analyticsLocations: f,
+            currentUser: p,
+            handleSelectItem: g,
+        } = (0, ly.A)({
+            channel: n,
+            onClose: s,
+            onSelect: a,
+            shouldValidateSelectedSound: !0,
+            suppressPlaySound: !1,
+            shouldShowLockedSounds: !0,
+            shouldIncludeNitroPremiumSounds: !1,
+        }),
+        x = (0, eH.TW)(p, ew.PremiumTypes.TIER_2),
+        S = (0, d.bG)([lC.A], () => lC.A.getVoiceState(t, p?.id ?? "")),
+        y = S?.selfDeaf === !0 || S?.mute === !0 || S?.suppress === !0,
+        { categories: E, availableSounds: C, soundCounts: A } = (0, lx.Ay)(n),
+        { isNewSound: I, markGuildSeen: b } = (0, lS.A)(),
+        N = i.useMemo(() => {
+            let e = new Set();
+            for (let { categoryInfo: t, items: n } of E)
+                t.type === lf.Cx.GUILD && n.some((e) => e.type === lf.uq.SOUND && I(e.sound)) && e.add(t.guild.id);
+            return e;
+        }, [E, I]),
+        v = i.useMemo(() => (0, lp.D8)(m, C, p, n), [m, C, p, n]),
+        T = i.useMemo(() => v.filter((e) => !(0, lm.LS)(e)), [v]);
+    i.useEffect(() => {
+        (0, lp.by)(m, C, v, n, f);
+    }, [m, C, v, n, f]);
+    let k = (0, lx.Ip)(E, T, m),
+        j = i.useMemo(() => k.filter((e) => e.items.length > 0), [k]),
+        _ = "" !== m,
+        R = K.b0.useSetting(),
+        O = i.useMemo(() => new Set(R.filter((e) => e !== iy)), [R]),
+        w = i.useCallback(
+            (e) => {
+                let t = Array.from(e);
+                K.b0.updateSetting(R.includes(iy) ? [...t, iy] : t);
+            },
+            [R],
+        ),
+        P = (0, B.oV)({ gridWrapperRef: u, containerWidth: r, showingEmptyState: _, listPaddingLeft: lz + lH }),
+        {
+            expressionsGrid: M,
+            rowCount: L,
+            rowCountBySection: D,
+            columnCounts: U,
+            maxColumns: V,
+        } = (0, B.se)({
+            categories: j,
+            collapsedCategories: O,
+            gridWidth: P,
+            listPaddingRight: lq,
+            itemNodeWidth: 136,
+            itemNodeMargin: lK,
+        }),
+        {
+            gridDispatch: F,
+            getItemProps: H,
+            getRowProps: z,
+            gridContainerProps: q,
+            handleGridContainerKeyDown: Q,
+            isUsingKeyboardNavigation: $,
+        } = (0, B.Ff)({
+            columnCounts: U,
+            gridNavigatorId: iS,
+            itemGrid: M,
+            itemList: c,
+            onGridNavigatorItemSelect: g,
+            onGridNavigatorPositionChange: iE,
+        });
+    i.useEffect(
+        () =>
+            W.LW.subscribe(
+                (e) => e.inspectedExpressionPosition,
+                (e) => {
+                    null != e &&
+                        e.source !== Y.t.GRID_NAVIGATOR_EVENT &&
+                        F({ type: X.n.SET_FOCUSED_POSITION, x: e.columnIndex, y: e.rowIndex });
+                },
+            ),
+        [F],
+    );
+    let Z = (0, d.bG)([lE.A], () => lE.A.getMediaSessionId());
+    return (
+        (0, lc.A)({
+            type: lo.ImpressionTypes.POPOUT,
+            name: lo.ImpressionNames.SOUNDBOARD_POPOUT,
+            properties: {
+                source: o,
+                guild_id: t,
+                media_session_id: Z,
+                available_custom_sounds_count: A.unlockedCustomSoundCount,
+                unavailable_custom_sounds_count: A.lockedCustomSoundCount,
+                favorite_sounds_count: A.favoriteSoundCount,
+                type: ig.c4.FULL_PICKER,
+            },
+        }),
+        i.useEffect(() => W.LW.resetStoreState, []),
+        i.useLayoutEffect(() => {
+            h.current?.focus();
+        }, []),
+        (0, l.jsxs)("div", {
+            className: ix.iE,
+            id: t6.AA,
+            "aria-labelledby": t6.N6,
+            role: "tabpanel",
+            children: [
+                (0, l.jsxs)("div", {
+                    className: ix.wx,
+                    children: [
+                        (0, l.jsx)(ld.A, {
+                            ref: h,
+                            store: W.LW,
+                            hasSendableExpressions: !0,
+                            onKeyDown: Q,
+                            expressionsListRef: c,
+                            gridNavigatorId: iS,
+                            defaultSearchPlaceholder: em.intl.string(em.t.sKt3xS),
+                        }),
+                        (0, l.jsx)(lh.Gq, {
+                            renderPopout: () => (0, l.jsx)(lh.qn, {}),
+                            tooltipText: em.intl.string(em.t["19lt24"]),
+                            position: "top",
+                            clickableClassName: ix.bk,
+                            children: (0, l.jsx)(lu.VoiceNormalIcon, { size: "md", color: "currentColor" }),
+                        }),
+                    ],
+                }),
+                (0, l.jsx)("div", {
+                    ref: u,
+                    className: ix.AD,
+                    style: { "--custom-soundboard-columns": V },
+                    id: iS,
+                    onMouseLeave: () => (0, lA.Uf)(W.LW),
+                    onMouseMove: (e) => (0, lA.Hn)(W.LW, e),
+                    ...q,
+                    children: (0, l.jsx)(l0, {
+                        ref: c,
+                        categories: j,
+                        collapsedCategories: O,
+                        setCollapsedCategories: w,
+                        expressionsGrid: M,
+                        rowCount: L,
+                        rowCountBySection: D,
+                        getItemProps: H,
+                        getRowProps: z,
+                        isUsingKeyboardNavigation: $,
+                        onSelectItem: g,
+                        channel: n,
+                        guildId: t,
+                        hasNitro: x,
+                        isInteractive: !y,
+                        analyticsLocations: f,
+                        isSearching: _,
+                        isNewSound: I,
+                        guildIdsWithNewSounds: N,
+                        markGuildSeen: b,
+                    }),
+                }),
+                _
+                    ? null
+                    : (0, l.jsx)(l9, {
+                          className: ix.jv,
+                          soundsListRef: c,
+                          categories: j,
+                          expressionsGrid: M,
+                          guildId: t,
+                          hasNitro: x,
+                          guildIdsWithNewSounds: N,
+                          isNewSound: I,
+                      }),
+                (0, l.jsx)(ip, { className: ix.qV, hintClassName: ix.g, expressionsGrid: M, onClose: s }),
+            ],
+        })
+    );
+}
+let iA = function (e) {
+    let { fetching: t, maybeFetchData: n } = (0, lg.A)(),
+        { analyticsLocations: r } = (0, F.Ay)(V.A.SOUNDBOARD_POPOUT);
+    return (
+        i.useEffect(() => {
+            n();
+        }, [n]),
+        (0, l.jsx)(F.f5, {
+            value: r,
+            children: t
+                ? (0, l.jsx)("div", {
+                      className: ix.iE,
+                      id: t6.AA,
+                      "aria-labelledby": t6.N6,
+                      role: "tabpanel",
+                      children: (0, l.jsx)(D.y, { className: ix.Mz }),
+                  })
+                : (0, l.jsx)(iC, { ...e }),
+        })
+    );
+};
+var iI = n(931959),
+    ib = n(595631),
+    iN = n(773506),
+    iv = n(672868);
+let iT = "sticker-picker-category-",
+    { itemIdForIndex: ik } = (0, es.J)(iT);
+function ij(e) {
     return e?.type === Z.Z2.GUILD || e?.type === Z.Z2.EMPTY_GUILD_UPSELL;
 }
-function lC(e, t) {
+function i_(e, t) {
     let n = e[t + 1];
-    return null != n && ly(e[t]) && !ly(n);
+    return null != n && ij(e[t]) && !ij(n);
 }
-function lA(e) {
+function iR(e) {
     let { category: t, categoryIndex: n, categories: r, activeIndex: a, shouldAnimate: o, onClick: u } = e,
         c = (0, U.p)(),
-        d = (0, B.RQ)((e) => "" !== e.searchQuery),
-        h = (0, lh.rm)(lE(n)),
+        d = (0, G.RQ)((e) => "" !== e.searchQuery),
+        h = (0, lI.rm)(ik(n)),
         m = a === n,
         f = !d && m,
         p = t.type === Z.Z2.GUILD || t.type === Z.Z2.EMPTY_GUILD_UPSELL ? eo.A.getGuild(t.id) : null,
-        g = t.type === Z.Z2.PACK ? w.A.getStickerPack(t.id) : null,
+        g = t.type === Z.Z2.PACK ? O.A.getStickerPack(t.id) : null,
         x = t.type === Z.Z2.FAVORITE || t.type === Z.Z2.RECENT;
     return (0, l.jsxs)(i.Fragment, {
         children: [
-            (0, l.jsxs)(lg.tC, {
+            (0, l.jsxs)(lO.tC, {
                 label: (function (e) {
                     switch (e.type) {
                         case Z.Z2.FAVORITE:
@@ -2888,14 +3654,14 @@ function lA(e) {
                         case Z.Z2.EMPTY_GUILD_UPSELL:
                             return eo.A.getGuild(e.id)?.name ?? "";
                         case Z.Z2.PACK:
-                            return w.A.getStickerPack(e.id)?.name ?? "";
+                            return O.A.getStickerPack(e.id)?.name ?? "";
                         default:
                             return "";
                     }
                 })(t),
                 isSelected: f,
                 isGlyph: x,
-                className: s()({ [lx.U]: null != g }),
+                className: s()({ [iv.U]: null != g }),
                 listItemProps: h,
                 onClick: () => {
                     (t.type === Z.Z2.PACK &&
@@ -2911,7 +3677,7 @@ function lA(e) {
                         ? (0, l.jsx)(ee.StarIcon, {
                               size: "custom",
                               color: "currentColor",
-                              className: lg.FB.categoryIcon,
+                              className: lO.FB.categoryIcon,
                               height: 20,
                               width: 20,
                           })
@@ -2920,13 +3686,13 @@ function lA(e) {
                         ? (0, l.jsx)(et.ClockIcon, {
                               size: "custom",
                               color: "currentColor",
-                              className: lg.FB.categoryIcon,
+                              className: lO.FB.categoryIcon,
                               height: 20,
                               width: 20,
                           })
                         : null,
                     null != p
-                        ? (0, l.jsx)(lp.A, {
+                        ? (0, l.jsx)(lR.A, {
                               guild: p,
                               isSelected: m,
                               shouldAnimate: o,
@@ -2938,16 +3704,16 @@ function lA(e) {
                         : null,
                 ],
             }),
-            lC(r, n) ? (0, l.jsx)(lg.iQ, {}) : null,
+            i_(r, n) ? (0, l.jsx)(lO.iQ, {}) : null,
         ],
     });
 }
-let lI = (e) => {
+let iO = (e) => {
     let { className: t, stickersListRef: n, stickersCategories: r } = e,
         a = i.useRef(null),
-        o = F.bM.useStore((e) => e.activeCategoryIndex),
-        u = (0, d.bG)([lm.Ay], () => lm.Ay.useReducedMotion),
-        c = (0, d.bG)([lf.A], () => lf.A.isFocused()),
+        o = W.bM.useStore((e) => e.activeCategoryIndex),
+        u = (0, d.bG)([lv.Ay], () => lv.Ay.useReducedMotion),
+        c = (0, d.bG)([l_.A], () => l_.A.isFocused()),
         h = !u && c,
         {
             firstPackIndex: m,
@@ -2957,17 +3723,17 @@ let lI = (e) => {
             let e = r.findIndex((e) => e.type === Z.Z2.PACK),
                 t = -1 === e ? r.length : e,
                 n = 0;
-            for (let e = 0; e < t; e++) n += 52 + 25 * !!lC(r, e);
+            for (let e = 0; e < t; e++) n += 52 + 25 * !!i_(r, e);
             return { firstPackIndex: e, firstPackOffsetTop: n, nonPackCategoryCount: t };
         }, [r]),
         g = i.useCallback(() => f, [f]),
-        x = i.useCallback((e) => lC(r, e), [r]),
+        x = i.useCallback((e) => i_(r, e), [r]),
         {
             railClassName: S,
-            isShowingShortcut: E,
-            updateScrollState: y,
+            isShowingShortcut: y,
+            updateScrollState: E,
             getScrollOffsetForIndex: C,
-        } = (0, lg.gc)({
+        } = (0, lO.gc)({
             categoryListRef: a,
             categoryCount: r.length,
             hasShortcut: -1 !== m && p >= 7,
@@ -2977,7 +3743,7 @@ let lI = (e) => {
         A = i.useCallback(
             (e, t, n) =>
                 (0, l.jsx)(
-                    lA,
+                    iR,
                     { category: r[t], categoryIndex: t, categories: r, activeIndex: o, shouldAnimate: h, onClick: n },
                     r[t].id,
                 ),
@@ -2988,19 +3754,19 @@ let lI = (e) => {
         className: s()(t, S),
         categoryListRef: a,
         expressionsListRef: n,
-        store: F.bM,
-        listPadding: lg.yq,
-        onScroll: y,
+        store: W.bM,
+        listPadding: lO.yq,
+        onScroll: E,
         renderCategoryListItem: A,
         rowCount: r.length,
         categories: r,
         categoryHeight: I,
         getScrollOffsetForIndex: C,
         navId: "sticker-picker-categories",
-        itemIdPrefix: lS,
+        itemIdPrefix: iT,
         children: (e) =>
-            E
-                ? (0, l.jsx)(lg.V$, {
+            y
+                ? (0, l.jsx)(lO.V$, {
                       icon: el.StickerIcon,
                       label: em.intl.string(nx.default.eMPWlT),
                       onClick: () => {
@@ -3010,15 +3776,13 @@ let lI = (e) => {
                 : null,
     });
 };
-var lb = n(745421),
-    lv = n(415078),
-    lN = n(37925),
-    lT = n(182694),
-    lk = n(109365),
-    lj = n(814750),
-    l_ = n(510366),
-    lR = n(903326);
-let lw = i.memo(function (e) {
+var iw = n(745421),
+    iP = n(37925),
+    iM = n(109365),
+    iL = n(814750),
+    iD = n(510366),
+    iU = n(903326);
+let iV = i.memo(function (e) {
     let {
             isDisplayingIndividualStickers: t = !1,
             preferAnimation: r = !0,
@@ -3032,18 +3796,18 @@ let lw = i.memo(function (e) {
             onSelect: g,
             rowIndex: x,
             stickerClassName: S,
-            stickerDescriptors: E,
-            stickerPadding: y,
+            stickerDescriptors: y,
+            stickerPadding: E,
             stickerSize: C,
             ownedStickerPacks: A,
             enlargeOnInteraction: I = !1,
             channel: b,
-            currentUser: v,
-            checkSendability: N = !0,
+            currentUser: N,
+            checkSendability: v = !0,
             isSectionNitroLocked: T = !1,
         } = e,
         { location: k } = (0, U.p)(),
-        j = C + 2 * y,
+        j = C + 2 * E,
         _ = i.useMemo(
             () => ({
                 gridColumnGap: c,
@@ -3053,19 +3817,19 @@ let lw = i.memo(function (e) {
             }),
             [t, c, j],
         ),
-        R = i.useMemo(() => ({ width: C, height: C, padding: y }), [y, C]),
-        [w, O] = (0, ts.A)(null, 300);
+        R = i.useMemo(() => ({ width: C, height: C, padding: E }), [E, C]),
+        [O, w] = (0, ts.A)(null, 300);
     return (0, l.jsx)("div", {
-        className: lR.nM,
+        className: iU.nM,
         style: _,
         ...u?.(x),
-        children: E.map((e) => {
+        children: y.map((e) => {
             let u = e.visibleRowIndex === d?.rowIndex && e.columnIndex === d?.columnIndex,
                 c = e.type === Z.op.STICKER && I && u,
-                E = (0, a.throttle)(() => {
+                y = (0, a.throttle)(() => {
                     h?.current === !0 || m?.current === !0 || (u && d?.source != null) || p?.(e);
                 }, 250),
-                { ref: y, tabIndex: j, onFocus: _, ...P } = o?.(e.columnIndex, x) ?? {};
+                { ref: E, tabIndex: j, onFocus: _, ...P } = o?.(e.columnIndex, x) ?? {};
             switch (e.type) {
                 case Z.op.CREATE_STICKER:
                     return (0, l.jsx)(
@@ -3074,23 +3838,23 @@ let lw = i.memo(function (e) {
                             ...P,
                             children: (0, l.jsxs)(f.D, {
                                 "aria-label": e.name,
-                                className: s()(lR.wP, S, { [lR.Kj]: u }),
-                                innerRef: y,
+                                className: s()(iU.wP, S, { [iU.Kj]: u }),
+                                innerRef: E,
                                 tabIndex: j,
-                                onFocus: _ ?? E,
-                                onMouseMove: E,
+                                onFocus: _ ?? y,
+                                onMouseMove: y,
                                 onClick: function () {
                                     e.type === Z.op.CREATE_STICKER && ng(e.guild_id, k);
                                 },
                                 style: R,
                                 children: [
-                                    !I && (0, l.jsx)("div", { className: lR.fw }),
+                                    !I && (0, l.jsx)("div", { className: iU.fw }),
                                     (0, l.jsx)("div", {
-                                        className: lR.P0,
+                                        className: iU.P0,
                                         children: (0, l.jsx)(e7.PlusSmallIcon, {
                                             size: "md",
                                             color: "currentColor",
-                                            className: lR.Kk,
+                                            className: iU.Kk,
                                         }),
                                     }),
                                     (0, l.jsx)(eT.E, {
@@ -3104,21 +3868,21 @@ let lw = i.memo(function (e) {
                         e.guild_id,
                     );
                 case Z.op.STICKER: {
-                    let a = (N ? (0, eD.W$)(e.sticker, v, b) : eD.Ux.SENDABLE) !== eD.Ux.SENDABLE && !T,
+                    let a = (v ? (0, eD.W$)(e.sticker, N, b) : eD.Ux.SENDABLE) !== eD.Ux.SENDABLE && !T,
                         o = t && null != A && (0, eu.FD)(e.sticker) && !A.has(e.sticker.pack_id);
                     return (0, i.createElement)(
                         "div",
                         { ...P, key: e.sticker.id },
                         (0, l.jsxs)(f.D, {
-                            className: s()(lR.yI, l_._, S, { [lR.PV]: u, [lR.TV]: w === e.sticker.id, [lj.O]: a }),
-                            innerRef: y,
+                            className: s()(iU.yI, iD._, S, { [iU.PV]: u, [iU.TV]: O === e.sticker.id, [iL.O]: a }),
+                            innerRef: E,
                             tabIndex: j,
-                            onFocus: _ ?? E,
-                            onMouseMove: E,
+                            onFocus: _ ?? y,
+                            onMouseMove: y,
                             onClick: function (t) {
                                 if (h?.current === !0 || m?.current === !0) return;
                                 let n = t.altKey;
-                                (n && e.type === Z.op.STICKER && !(0, eu.o1)(e.sticker.id) && O(e.sticker.id),
+                                (n && e.type === Z.op.STICKER && !(0, eu.o1)(e.sticker.id) && w(e.sticker.id),
                                     g?.(e, n));
                             },
                             onContextMenu: function (e) {
@@ -3130,7 +3894,7 @@ let lw = i.memo(function (e) {
                                 });
                             },
                             style: R,
-                            "data-type": X.g.STICKER,
+                            "data-type": Y.g.STICKER,
                             "data-id": e.sticker.id,
                             "data-name": e.sticker.name,
                             "data-format-type": e.sticker.format_type,
@@ -3143,12 +3907,12 @@ let lw = i.memo(function (e) {
                                 (0, l.jsxs)("div", {
                                     "aria-hidden": !0,
                                     children: [
-                                        !I && (0, l.jsx)("div", { className: lR.fw }),
+                                        !I && (0, l.jsx)("div", { className: iU.fw }),
                                         (0, l.jsx)(ec.A, {
-                                            className: s()(lR.SI, {
-                                                [lR.ot]:
+                                            className: s()(iU.SI, {
+                                                [iU.ot]:
                                                     I && !u && null != d && -1 !== d.rowIndex && -1 !== d.columnIndex,
-                                                [lR.Q$]: c,
+                                                [iU.Q$]: c,
                                             }),
                                             disableAnimation: !u && !r,
                                             enlargeOnInteraction: I,
@@ -3160,7 +3924,7 @@ let lw = i.memo(function (e) {
                                         o ? (0, l.jsx)(to, { size: 20 }) : null,
                                     ],
                                 }),
-                                a ? (0, l.jsx)(lk.A, {}) : null,
+                                a ? (0, l.jsx)(iM.A, {}) : null,
                             ],
                         }),
                     );
@@ -3169,35 +3933,34 @@ let lw = i.memo(function (e) {
         }),
     });
 });
-var lO = n(524177),
-    lP = n(703305),
-    lM = n(217608);
-let lL = (0, q.xI)(nI.A.space.PX_16),
-    lD = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_BREAKPOINT_SMALL),
-    lU = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_BREAKPOINT_MEDIUM),
-    lV = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_PADDING_TOP),
-    lW = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_PADDING_TOP_SEARCH_RESULTS),
-    lF = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_PADDING_RIGHT),
-    lB = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_DIVIDER_HEIGHT),
-    lG = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_DIMENSIONS),
-    lK = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_DIMENSIONS_SMALL),
-    lH = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_MARGIN),
-    lz = lG + 2 + lH,
-    lq = lK + 2 + lH,
-    lQ = [lV, lF, 72, 0],
-    l$ = [lW, lF, 72, 0],
-    lZ = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_EMPTY_GUILD_UPSELL_HEIGHT),
-    lY = "sticker-search-nitro",
-    lX = ["laugh", "wave", "yes", "dance", "sad", "no", "hi", "bye", "cry", "ok"];
-function lJ(e) {
+var iF = n(703305),
+    iW = n(217608);
+let iG = (0, q.xI)(nI.A.space.PX_16),
+    iB = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_BREAKPOINT_SMALL),
+    iK = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_BREAKPOINT_MEDIUM),
+    iH = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_PADDING_TOP),
+    iz = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_PADDING_TOP_SEARCH_RESULTS),
+    iq = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_PADDING_RIGHT),
+    iQ = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_DIVIDER_HEIGHT),
+    i$ = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_DIMENSIONS),
+    iZ = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_DIMENSIONS_SMALL),
+    iX = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_MARGIN),
+    iY = i$ + 2 + iX,
+    iJ = iZ + 2 + iX,
+    i0 = [iH, iq, 72, 0],
+    i1 = [iz, iq, 72, 0],
+    i2 = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_EMPTY_GUILD_UPSELL_HEIGHT),
+    i5 = "sticker-search-nitro",
+    i8 = ["laugh", "wave", "yes", "dance", "sad", "no", "hi", "bye", "cry", "ok"];
+function i3(e) {
     let { onSuggestionClick: t } = e;
     return (0, l.jsx)("div", {
-        className: lM.yB,
-        children: lX.map((e) =>
+        className: iW.yB,
+        children: i8.map((e) =>
             (0, l.jsx)(
                 f.D,
                 {
-                    className: lM.x_,
+                    className: iW.x_,
                     onClick: () => t(e),
                     children: (0, l.jsx)(eT.E, { variant: "body-sm/normal", color: "text-default", children: e }),
                 },
@@ -3206,13 +3969,13 @@ function lJ(e) {
         ),
     });
 }
-function l0(e, t) {
+function i6(e, t) {
     return null != t && 0 !== t.sendableWithPremium.length && e === +(t.sendable.length > 0);
 }
-function l1(e, t) {
+function i7(e, t) {
     return null != t && 0 === e && t.sendable.length > 0 && t.sendableWithPremium.length > 0;
 }
-let l2 = function (e) {
+let i4 = function (e) {
     let {
             collapsedStickersCategories: t,
             gridWidth: n,
@@ -3229,20 +3992,20 @@ let l2 = function (e) {
             channel: x,
             ref: S,
         } = e,
-        E = i.useRef(!1),
-        y = i.useRef(null),
-        [C, A] = F.bM.useStore((e) => [e.activeCategoryIndex, e.inspectedExpressionPosition], M.x),
-        { analyticsLocations: I } = (0, W.Ay)(V.A.STICKER_PICKER),
-        b = (0, B.RQ)((e) => e.searchQuery),
-        v = (0, d.bG)([w.A], () => w.A.getPremiumPacks()),
-        N = (0, d.bG)([H.default], () => H.default.getCurrentUser()),
-        T = eH.Ay.canUseCustomStickersEverywhere(N),
+        y = i.useRef(!1),
+        E = i.useRef(null),
+        [C, A] = W.bM.useStore((e) => [e.activeCategoryIndex, e.inspectedExpressionPosition], M.x),
+        { analyticsLocations: I } = (0, F.Ay)(V.A.STICKER_PICKER),
+        b = (0, G.RQ)((e) => e.searchQuery),
+        N = (0, d.bG)([O.A], () => O.A.getPremiumPacks()),
+        v = (0, d.bG)([H.default], () => H.default.getCurrentUser()),
+        T = eH.Ay.canUseCustomStickersEverywhere(v),
         {
             renderRow: k,
             renderSection: j,
             renderSectionFooter: _,
             sectionFooterHeight: R,
-            renderSectionHeader: O,
+            renderSectionHeader: w,
             sectionHeaderHeight: P,
         } = (function (e) {
             let {
@@ -3261,19 +4024,19 @@ let l2 = function (e) {
                     ownedStickerPacks: g,
                     channel: x,
                     currentUser: S,
-                    listRef: E,
+                    listRef: y,
                 } = e,
-                y = (0, U.p)(),
+                E = (0, U.p)(),
                 { handleStickerInspect: C, handleSelect: A } = (function (e) {
                     let { onSelectSticker: t, channel: n, currentUser: l } = e,
                         r = (0, U.p)(),
-                        s = (0, B.RQ)((e) => e.searchQuery);
+                        s = (0, G.RQ)((e) => e.searchQuery);
                     return {
                         handleStickerInspect: i.useCallback((e) => {
                             let { visibleRowIndex: t, columnIndex: n, gridSectionIndex: l } = e;
-                            (F.bM.setActiveCategoryIndex(l),
-                                F.bM.setInspectedExpressionPosition(n, t, X.t.MOUSE_EVENT),
-                                e.type === Z.op.STICKER && F.bM.setSearchPlaceholder(e.sticker.name));
+                            (W.bM.setActiveCategoryIndex(l),
+                                W.bM.setInspectedExpressionPosition(n, t, Y.t.MOUSE_EVENT),
+                                e.type === Z.op.STICKER && W.bM.setSearchPlaceholder(e.sticker.name));
                         }, []),
                         handleSelect: i.useCallback(
                             (e, i) => {
@@ -3298,17 +4061,17 @@ let l2 = function (e) {
                     };
                 })({ onSelectSticker: r, channel: x, currentUser: S }),
                 [I, b] = i.useState(!1),
-                v = i.useCallback((e) => {
+                N = i.useCallback((e) => {
                     K.tP.updateSetting(Array.from(e));
                 }, []),
-                N = i.useCallback(
+                v = i.useCallback(
                     (e) => {
                         let t = m[e],
                             i = t?.[0]?.gridSectionIndex,
-                            r = null != i && (l0(i, p) || (null == p && f[i]?.isNitroLocked === !0));
+                            r = null != i && (i6(i, p) || (null == p && f[i]?.isNitroLocked === !0));
                         return null != t
                             ? (0, l.jsx)(
-                                  lw,
+                                  iV,
                                   {
                                       getStickerItemProps: a,
                                       getStickerRowProps: o,
@@ -3319,11 +4082,11 @@ let l2 = function (e) {
                                       onInspect: C,
                                       onSelect: A,
                                       rowIndex: e,
-                                      stickerClassName: lM.yI,
+                                      stickerClassName: iW.yI,
                                       stickerDescriptors: t,
-                                      stickerSize: n > lD ? lG : lK,
+                                      stickerSize: n > iB ? i$ : iZ,
                                       stickerPadding: 1,
-                                      preferAnimation: n <= lU,
+                                      preferAnimation: n <= iK,
                                       ownedStickerPacks: g,
                                       isDisplayingIndividualStickers: !0,
                                       channel: x,
@@ -3356,11 +4119,11 @@ let l2 = function (e) {
                     toggleSection: j,
                     isHeaderCollapsed: _,
                     getSectionClassName: R,
-                } = (0, lT.Ay)({ listRef: E, collapsedSections: t, setCollapsedSections: v }),
-                O = i.useCallback(
+                } = (0, lM.Ay)({ listRef: y, collapsedSections: t, setCollapsedSections: N }),
+                w = i.useCallback(
                     (e, t) => {
                         let n = f[e],
-                            i = l0(e, p),
+                            i = i6(e, p),
                             r = i || (null == p && n?.isNitroLocked === !0),
                             a = i || (null == p && T(e));
                         if (null != p && !r) return t;
@@ -3369,11 +4132,11 @@ let l2 = function (e) {
                             "div",
                             {
                                 role: "rowgroup",
-                                [lT.uQ]: e,
-                                className: s()(lO.uW, null == n || null != p ? void 0 : R(n.id), {
-                                    [lP.ES]: r,
-                                    [lP.yW]: o,
-                                    [lP.Mk]: a,
+                                [lM.uQ]: e,
+                                className: s()(lG.uW, null == n || null != p ? void 0 : R(n.id), {
+                                    [iF.ES]: r,
+                                    [iF.yW]: o,
+                                    [iF.Mk]: a,
                                 }),
                                 children: t,
                             },
@@ -3389,13 +4152,13 @@ let l2 = function (e) {
                             n = f.findIndex((t) => t.id === e),
                             l = j(e, n);
                         z.default.track(ed.HAw.EXPRESSION_PICKER_CATEGORY_COLLAPSE_TOGGLED, {
-                            location: y?.location,
+                            location: E?.location,
                             tab: eh.kx.STICKER,
                             collapsed: !l,
                             sticker_pack_id: t ? e : null,
                         });
                     },
-                    [y, f, j],
+                    [E, f, j],
                 ),
                 M = i.useCallback(
                     (e) => {
@@ -3403,15 +4166,15 @@ let l2 = function (e) {
                         if (null != p) {
                             let { sendable: n, sendableWithPremium: i } = p;
                             if (0 === e && n.length > 0) return null;
-                            if (l0(e, p))
+                            if (i6(e, p))
                                 return (0, l.jsx)(
                                     nD.A,
                                     {
-                                        className: s()(lO.ln, lP.bV),
+                                        className: s()(lG.ln, iF.bV),
                                         "aria-label": em.intl.string(em.t.pAF6xE),
                                         icon: (0, l.jsx)(ej.NitroWheelIcon, { size: "xs", color: "currentColor" }),
-                                        isCollapsed: t.has(lY),
-                                        onClick: () => P(lY, { isStickerPack: !1 }),
+                                        isCollapsed: t.has(i5),
+                                        onClick: () => P(i5, { isStickerPack: !1 }),
                                         children: em.intl.string(em.t.pAF6xE),
                                     },
                                     "stickers-available-with-nitro-header",
@@ -3419,11 +4182,11 @@ let l2 = function (e) {
                             let r = n.length > 0 && i.length > 0;
                             return (0, l.jsxs)(l.Fragment, {
                                 children: [
-                                    r ? (0, l.jsx)("div", { className: lM.yF, children: (0, l.jsx)(eW.c, {}) }) : null,
+                                    r ? (0, l.jsx)("div", { className: iW.yF, children: (0, l.jsx)(eF.c, {}) }) : null,
                                     (0, l.jsx)(
                                         nD.A,
                                         {
-                                            className: lO.ln,
+                                            className: lG.ln,
                                             "aria-label": em.intl.string(em.t.wbfJFh),
                                             children: em.intl.string(em.t["05Z/0l"]),
                                         },
@@ -3432,11 +4195,11 @@ let l2 = function (e) {
                                 ],
                             });
                         }
-                        let i = s()(lO.ln, lP.bV),
+                        let i = s()(lG.ln, iF.bV),
                             r = _(n.id),
                             a =
                                 r && n.stickers.length > 0
-                                    ? (0, l.jsx)(lv.A, {
+                                    ? (0, l.jsx)(lD.A, {
                                           items: n.stickers
                                               .slice(0, 3)
                                               .map((e) =>
@@ -3494,11 +4257,11 @@ let l2 = function (e) {
                                         "aria-label": em.intl.formatToPlainString(em.t["7lLCjZ"], {
                                             categoryName: e.name,
                                         }),
-                                        icon: (0, l.jsx)(lp.A, {
+                                        icon: (0, l.jsx)(lR.A, {
                                             guild: e,
-                                            size: lL,
+                                            size: iG,
                                             shouldAnimate: !1,
-                                            className: lO.I4,
+                                            className: lG.I4,
                                         }),
                                         isCollapsed: r,
                                         collapsedPreview: a,
@@ -3509,7 +4272,7 @@ let l2 = function (e) {
                                 );
                             }
                             case Z.Z2.PACK: {
-                                let e = w.A.getStickerPack(n.id);
+                                let e = O.A.getStickerPack(n.id);
                                 if (null == e) return null;
                                 return (0, l.jsx)(
                                     nD.A,
@@ -3541,26 +4304,26 @@ let l2 = function (e) {
                             let { sendable: t, sendableWithPremium: n } = p;
                             return 0 === e && t.length > 0
                                 ? 0
-                                : l0(e, p)
+                                : i6(e, p)
                                   ? 40
-                                  : 40 + (t.length > 0 && n.length > 0 ? lB : 0);
+                                  : 40 + (t.length > 0 && n.length > 0 ? iQ : 0);
                         }
                         return 40;
                     },
                     [p],
                 );
             return {
-                renderRow: N,
-                renderSection: O,
+                renderRow: v,
+                renderSection: w,
                 renderSectionHeader: M,
                 sectionHeaderHeight: L,
                 renderSectionFooter: i.useCallback(
                     (e) => {
                         if (null != p)
-                            return l0(e, p)
-                                ? (0, l.jsx)(lN.v, {}, "nitro-end-divider")
-                                : l1(e, p)
-                                  ? (0, l.jsx)(lN.p, {}, "nitro-start-divider")
+                            return i6(e, p)
+                                ? (0, l.jsx)(iP.v, {}, "nitro-end-divider")
+                                : i7(e, p)
+                                  ? (0, l.jsx)(iP.p, {}, "nitro-start-divider")
                                   : null;
                         let n = f[e],
                             i = t.has(n.id),
@@ -3570,7 +4333,7 @@ let l2 = function (e) {
                                     : (0, l.jsx)(
                                           e1,
                                           {
-                                              className: lM.Ij,
+                                              className: iW.Ij,
                                               guildId: n.id,
                                               channel: x,
                                               shouldTrackUpsellViewed: !I,
@@ -3581,8 +4344,8 @@ let l2 = function (e) {
                             s = null;
                         return (
                             k(e)
-                                ? (s = (0, l.jsx)(lN.p, {}, "nitro-start-divider"))
-                                : T(e) && (s = (0, l.jsx)(lN.v, {}, "nitro-end-divider")),
+                                ? (s = (0, l.jsx)(iP.p, {}, "nitro-start-divider"))
+                                : T(e) && (s = (0, l.jsx)(iP.v, {}, "nitro-end-divider")),
                             null == r && null == s ? null : (0, l.jsxs)(l.Fragment, { children: [r, s] })
                         );
                     },
@@ -3590,12 +4353,12 @@ let l2 = function (e) {
                 ),
                 sectionFooterHeight: i.useCallback(
                     (e) => {
-                        if (null != p) return l0(e, p) ? 33 : 41 * !!l1(e, p);
+                        if (null != p) return i6(e, p) ? 33 : 41 * !!i7(e, p);
                         let n = f[e],
                             l = t.has(n.id),
                             i = 0;
                         return (
-                            n.type !== Z.Z2.EMPTY_GUILD_UPSELL || l || (i += lZ),
+                            n.type !== Z.Z2.EMPTY_GUILD_UPSELL || l || (i += i2),
                             k(e) ? (i += 41) : T(e) && (i += 33),
                             i
                         );
@@ -3608,7 +4371,7 @@ let l2 = function (e) {
             gridWidth: n,
             stickersCategories: p,
             stickersGrid: g,
-            isScrolling: E,
+            isScrolling: y,
             isUsingKeyboardNavigation: c,
             onSelectSticker: h,
             getStickerItemProps: a,
@@ -3616,28 +4379,28 @@ let l2 = function (e) {
             gutterWidth: u,
             inspectedStickerPosition: A,
             filteredStickers: r,
-            ownedStickerPacks: i.useMemo(() => new Set(v.map((e) => e.id)), [v]),
+            ownedStickerPacks: i.useMemo(() => new Set(N.map((e) => e.id)), [N]),
             channel: x,
-            currentUser: N,
-            listRef: y,
+            currentUser: v,
+            listRef: E,
         }),
-        { onScroll: L, upsell: D } = e6({
+        { onScroll: L, upsell: D } = e3({
             canUseStickersEverywhere: T,
-            listRef: y,
+            listRef: E,
             searchQuery: b,
             categories: p,
             sectionHeaderHeight: P,
             sectionFooterHeight: R,
-            className: lP.Kv,
+            className: iF.Kv,
         });
     i.useEffect(() => {
-        L(y.current?.getScrollerNode()?.scrollTop ?? 0);
+        L(E.current?.getScrollerNode()?.scrollTop ?? 0);
     }, [L, f]);
-    let q = (0, G.Fk)({
+    let q = (0, B.Fk)({
             activeCategoryIndex: C,
-            isScrolling: E,
-            listRef: y,
-            onActiveCategoryIndexChange: F.bM.setActiveCategoryIndex,
+            isScrolling: y,
+            listRef: E,
+            onActiveCategoryIndexChange: W.bM.setActiveCategoryIndex,
             scrollOffset: 20,
             searchQuery: b,
         }),
@@ -3648,71 +4411,71 @@ let l2 = function (e) {
             [q, L],
         );
     return (
-        (0, G.FV)({ searchQuery: b, activeCategoryIndex: C, listRef: y }),
+        (0, B.FV)({ searchQuery: b, activeCategoryIndex: C, listRef: E }),
         i.useImperativeHandle(
             S,
             () => ({
                 scrollTo: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return y.current?.scrollTo(...t);
+                    return E.current?.scrollTo(...t);
                 },
                 scrollToSync: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return y.current?.scrollToSync(...t);
+                    return E.current?.scrollToSync(...t);
                 },
-                getRowDescriptors: () => y.current?.getRowDescriptors() ?? [],
-                getSectionDescriptors: () => y.current?.getSectionDescriptors() ?? [],
+                getRowDescriptors: () => E.current?.getRowDescriptors() ?? [],
+                getSectionDescriptors: () => E.current?.getSectionDescriptors() ?? [],
                 scrollToSectionTop: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return y.current?.scrollToSectionTop(...t);
+                    return E.current?.scrollToSectionTop(...t);
                 },
                 scrollRowIntoView: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return y.current?.scrollRowIntoView(...t);
+                    return E.current?.scrollRowIntoView(...t);
                 },
                 getScrollerNode: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return y.current?.getScrollerNode(...t);
+                    return E.current?.getScrollerNode(...t);
                 },
                 scrollIntoViewNode: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return y.current?.scrollIntoViewNode(...t);
+                    return E.current?.scrollIntoViewNode(...t);
                 },
                 getListDimensions: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return y.current?.getListDimensions(...t) ?? { height: -1, totalHeight: -1 };
+                    return E.current?.getListDimensions(...t) ?? { height: -1, totalHeight: -1 };
                 },
             }),
             [],
         ),
-        (0, l.jsx)(W.f5, {
+        (0, l.jsx)(F.f5, {
             value: I,
             children: (0, l.jsx)("div", {
-                className: lM.iE,
+                className: iW.iE,
                 children: (0, l.jsxs)("div", {
-                    className: lM.AD,
+                    className: iW.AD,
                     children: [
                         null != r && 0 === r.sendable.length && 0 === r.sendableWithPremium.length
-                            ? (0, l.jsx)(eF.A, {
+                            ? (0, l.jsx)(eW.A, {
                                   message: em.intl.string(em.t["zc+LQd"]),
-                                  className: lM.BZ,
-                                  suggestions: (0, l.jsx)(lJ, { onSuggestionClick: (e) => (0, B.Ri)(e, !0) }),
+                                  className: iW.BZ,
+                                  suggestions: (0, l.jsx)(i3, { onSuggestionClick: (e) => (0, G.Ri)(e, !0) }),
                               })
-                            : (0, l.jsx)(eB.A, {
+                            : (0, l.jsx)(eG.A, {
                                   role: "none presentation",
-                                  listPadding: null != r ? l$ : lQ,
+                                  listPadding: null != r ? i1 : i0,
                                   onScroll: Q,
                                   renderRow: k,
                                   renderSection: j,
-                                  renderSectionHeader: O,
+                                  renderSectionHeader: w,
                                   renderSectionFooter: _,
                                   rowCount: m,
                                   rowCountBySection: f,
-                                  rowHeight: n > lD ? lz : lq,
+                                  rowHeight: n > iB ? iY : iJ,
                                   sectionHeaderHeight: P,
                                   sectionFooterHeight: R,
                                   stickyHeaders: !0,
-                                  ref: y,
+                                  ref: E,
                               }),
                         D,
                     ],
@@ -3721,26 +4484,26 @@ let l2 = function (e) {
         })
     );
 };
-function l5(e) {
+function i9(e) {
     let { isShowingSearchResults: t, ...n } = e,
         i = (0, nj.vm)();
     return (0, l.jsx)(tV, { ...n, activeDescendant: t ? i : void 0 });
 }
-var l3 = n(627167);
-let l6 = { getId: (e) => e.id, getName: (e) => e.name, getUsageKey: (e) => e.id },
-    l8 = new Set([Z.Z2.GUILD, Z.Z2.PACK, Z.Z2.FAVORITE, Z.Z2.RECENT]);
-var l7 = n(671644);
-let l4 = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_BREAKPOINT_SMALL),
-    l9 = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_PADDING_RIGHT),
-    ie = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_MARGIN),
-    it = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_MARGIN_SMALL),
-    il = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_DIMENSIONS),
-    ii = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_DIMENSIONS_SMALL),
-    ir = il + 2,
-    is = ii + 2,
-    ia = P()($.Qz, 200),
-    io = P()($.HA, 200);
-function iu(e) {
+var re = n(627167);
+let rt = { getId: (e) => e.id, getName: (e) => e.name, getUsageKey: (e) => e.id },
+    rn = new Set([Z.Z2.GUILD, Z.Z2.PACK, Z.Z2.FAVORITE, Z.Z2.RECENT]);
+var rl = n(671644);
+let ri = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_BREAKPOINT_SMALL),
+    rr = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKERS_LIST_PADDING_RIGHT),
+    rs = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_MARGIN),
+    ra = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_MARGIN_SMALL),
+    ro = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_DIMENSIONS),
+    ru = (0, q.xI)(L.A.STICKERS_CONSTANTS_STICKER_PICKER_PREVIEW_DIMENSIONS_SMALL),
+    rc = ro + 2,
+    rd = ru + 2,
+    rh = P()($.Qz, 200),
+    rm = P()($.HA, 200);
+function rf(e) {
     let {
             containerWidth: t,
             channel: n,
@@ -3751,32 +4514,32 @@ function iu(e) {
             ref: u,
         } = e,
         { location: c } = (0, U.p)(),
-        { analyticsLocations: h } = (0, W.Ay)(V.A.STICKER_PICKER),
+        { analyticsLocations: h } = (0, F.Ay)(V.A.STICKER_PICKER),
         m = i.useRef(null),
         f = i.useRef(null),
         p = i.useRef(null),
         g = (0, Q.P)((e) => e.showPremiumUpsell),
-        [x, S] = (0, B.RQ)((e) => [e.searchQuery, e.isSearchSuggestion], M.x),
-        E = i.useRef(""),
-        y = (0, R.pD)(n),
+        [x, S] = (0, G.RQ)((e) => [e.searchQuery, e.isSearchSuggestion], M.x),
+        y = i.useRef(""),
+        E = (0, R.pD)(n),
         C = (0, d.bG)([H.default], () => H.default.getCurrentUser()),
-        A = eV(y, C, n),
+        A = eV(E, C, n),
         I = (0, d.bG)([t2.Ay], () => t2.Ay.emojiPickerSortOrder),
-        b = (0, d.bG)([lo.A], () => ((0, ld.P5)(I) ? lo.A.stickerFrecencyWithoutFetchingLatest.usageHistory : ld.Bi)),
-        v = i.useMemo(
+        b = (0, d.bG)([iI.A], () => ((0, iN.P5)(I) ? iI.A.stickerFrecencyWithoutFetchingLatest.usageHistory : iN.Bi)),
+        N = i.useMemo(
             () =>
-                I === l3.h.DEFAULT
+                I === re.h.DEFAULT
                     ? A
                     : A.map((e) => {
                           var t;
-                          return l8.has(e.type) ? { ...e, stickers: ((t = e.stickers), (0, ld.Ez)(t, I, b, l6)) } : e;
+                          return rn.has(e.type) ? { ...e, stickers: ((t = e.stickers), (0, iN.Ez)(t, I, b, rt)) } : e;
                       }),
             [A, I, b],
         ),
-        N = null != a,
-        T = N && "" !== x,
-        k = 0 === v.filter((e) => e.type !== Z.Z2.EMPTY_GUILD_UPSELL).length,
-        j = (0, G.oV)({
+        v = null != a,
+        T = v && "" !== x,
+        k = 0 === N.filter((e) => e.type !== Z.Z2.EMPTY_GUILD_UPSELL).length,
+        j = (0, B.oV)({
             gridWrapperRef: m,
             containerWidth: t,
             showingEmptyState: k || T,
@@ -3784,23 +4547,23 @@ function iu(e) {
             listScrollbarWidth: 8,
         }),
         _ = K.tP.useSetting(),
-        O = i.useMemo(() => new Set(_), [_]),
-        P = i.useMemo(() => (0, tW.y)(N ? "" : x, C, n), [N, x, C, n]),
+        w = i.useMemo(() => new Set(_), [_]),
+        P = i.useMemo(() => (0, tF.y)(v ? "" : x, C, n), [v, x, C, n]),
         L = i.useRef(null),
         D = i.useCallback(() => p.current?.focus(), []);
-    (0, lc.A)(T, D);
+    (0, ib.A)(T, D);
     let z = (0, R.Gc)(),
         q = (0, R.UT)(),
-        Y = (0, d.cf)([w.A], () => w.A.getAllGuildStickers()),
-        { sendable: X = [], sendableWithPremium: ee = [] } = P ?? {},
-        et = X.length + ee.length,
+        X = (0, d.cf)([O.A], () => O.A.getAllGuildStickers()),
+        { sendable: Y = [], sendableWithPremium: ee = [] } = P ?? {},
+        et = Y.length + ee.length,
         en = i.useCallback(
             (e) => {
                 ("" === x ? (0, $.ry)(e) : (0, $.nQ)(e, x, et), r(e.sticker, Z.D6.STICKER_PICKER));
             },
             [r, x, et],
         ),
-        el = null != j && j > l4,
+        el = null != j && j > ri,
         {
             rowCount: ei,
             rowCountBySection: er,
@@ -3809,13 +4572,13 @@ function iu(e) {
             columnCounts: eo,
         } = (0, R._c)({
             filteredStickers: P,
-            stickersCategories: v,
-            collapsedStickersCategories: O,
-            collapsePremiumSearchSection: O.has(lY),
+            stickersCategories: N,
+            collapsedStickersCategories: w,
+            collapsePremiumSearchSection: w.has(i5),
             listWidth: j,
-            listPaddingRight: l9,
-            stickerNodeMargin: el ? ie : it,
-            stickerNodeWidth: el ? ir : is,
+            listPaddingRight: rr,
+            stickerNodeMargin: el ? rs : ra,
+            stickerNodeWidth: el ? rc : rd,
         }),
         {
             getItemProps: eu,
@@ -3841,17 +4604,17 @@ function iu(e) {
                 },
                 [c, C, n, en],
             ),
-            store: F.bM,
-            setInspectedStickerPosition: F.bM.setInspectedExpressionPosition,
-            gridNavigatorId: ew.lq,
+            store: W.bM,
+            setInspectedStickerPosition: W.bM.setInspectedExpressionPosition,
+            gridNavigatorId: eO.lq,
         });
     function ef() {
         let e = n.getGuildId(),
             l = [];
-        null !== e && (l = w.A.getStickersByGuildId(e) ?? []);
+        null !== e && (l = O.A.getStickersByGuildId(e) ?? []);
         let i = 0;
-        (null != Y &&
-            [...Y.values()].forEach((e) => {
+        (null != X &&
+            [...X.values()].forEach((e) => {
                 i += e.length;
             }),
             (0, $.p4)({
@@ -3865,26 +4628,26 @@ function iu(e) {
     return (
         i.useEffect(
             () => () => {
-                (F.bM.resetStoreState(), (0, Q.U)(!1));
+                (W.bM.resetStoreState(), (0, Q.U)(!1));
             },
             [],
         ),
         i.useImperativeHandle(u, () => ({ onPickerOpen: ef })),
         i.useEffect(() => {
-            ("" === E.current && "" !== x && (0, $.Fg)(), (E.current = x));
+            ("" === y.current && "" !== x && (0, $.Fg)(), (y.current = x));
         }, [x]),
         i.useEffect(() => {
-            N || (0 === et ? ia(x) : io(x, et, S));
-        }, [N, x, et, S]),
+            v || (0 === et ? rh(x) : rm(x, et, S));
+        }, [v, x, et, S]),
         i.useLayoutEffect(() => {
             p.current?.focus();
         }, []),
-        (0, l.jsxs)(W.f5, {
+        (0, l.jsxs)(F.f5, {
             value: h,
             children: [
                 (0, l.jsx)("div", {
-                    className: l7.wx,
-                    children: (0, l.jsx)(l5, {
+                    className: rl.wx,
+                    children: (0, l.jsx)(i9, {
                         ref: p,
                         onKeyDown: (e) => {
                             T ? L.current?.handleKeyDown(e) : eh(e);
@@ -3906,21 +4669,21 @@ function iu(e) {
                           closePopout: s,
                       })
                     : k
-                      ? (0, l.jsx)(eL, { className: l7.p$ })
+                      ? (0, l.jsx)(eL, { className: rl.p$ })
                       : (0, l.jsxs)(l.Fragment, {
                             children: [
                                 (0, l.jsx)("div", {
                                     ref: m,
-                                    className: l7.AD,
-                                    id: ew.lq,
-                                    onMouseLeave: () => (0, lu.Uf)(F.bM),
-                                    onMouseMove: (e) => (0, lu.Hn)(F.bM, e),
+                                    className: rl.AD,
+                                    id: eO.lq,
+                                    onMouseLeave: () => (0, lA.Uf)(W.bM),
+                                    onMouseMove: (e) => (0, lA.Hn)(W.bM, e),
                                     ...ed,
                                     children:
                                         null != j
-                                            ? (0, l.jsx)(l2, {
+                                            ? (0, l.jsx)(i4, {
                                                   ref: f,
-                                                  collapsedStickersCategories: O,
+                                                  collapsedStickersCategories: w,
                                                   filteredStickers: P,
                                                   getStickerItemProps: eu,
                                                   getStickerRowProps: ec,
@@ -3930,40 +4693,40 @@ function iu(e) {
                                                   onSelectSticker: en,
                                                   rowCount: ei,
                                                   rowCountBySection: er,
-                                                  stickersCategories: v,
+                                                  stickersCategories: N,
                                                   stickersGrid: es,
                                                   channel: n,
                                               })
                                             : null,
                                 }),
-                                (0, l.jsx)(lI, { className: l7.jv, stickersListRef: f, stickersCategories: v }),
-                                (0, l.jsx)(lb.A, { className: l7.qV, stickersGrid: es, channel: n, currentUser: C }),
+                                (0, l.jsx)(iO, { className: rl.jv, stickersListRef: f, stickersCategories: N }),
+                                (0, l.jsx)(iw.A, { className: rl.qV, stickersGrid: es, channel: n, currentUser: C }),
                             ],
                         }),
-                g && !T && (0, l.jsx)(tF.A, { onUpsellClicked: s }),
+                g && !T && (0, l.jsx)(tW.A, { onUpsellClicked: s }),
             ],
         })
     );
 }
-let ic = function (e) {
+let rp = function (e) {
     let { ref: t, ...n } = e;
     return (
         (0, R.XQ)(),
         (0, l.jsx)("div", {
-            className: l7.iE,
-            id: ew.GX,
-            "aria-labelledby": ew.LD,
+            className: rl.iE,
+            id: eO.GX,
+            "aria-labelledby": eO.LD,
             role: "tabpanel",
-            children: n.isLoading ? (0, l.jsx)(D.y, { className: l7.Mz }) : (0, l.jsx)(iu, { ...n, ref: t }),
+            children: n.isLoading ? (0, l.jsx)(D.y, { className: rl.Mz }) : (0, l.jsx)(rf, { ...n, ref: t }),
         })
     );
 };
-function id(e) {
+function rg(e) {
     let t = e?.nextElementSibling;
     return (0, c.vq)(t, HTMLElement) ? t : null;
 }
-var ih = n(223705);
-let im = i.memo(function (e) {
+var rx = n(223705);
+let rS = i.memo(function (e) {
         let { isActive: t, viewType: n, autoFocus: i = !1, "aria-controls": r, children: a, ...o } = e;
         return (0, l.jsx)(f.D, {
             role: "tab",
@@ -3971,20 +4734,20 @@ let im = i.memo(function (e) {
             "aria-controls": t ? r : void 0,
             ...o,
             onClick: () => {
-                (y.Ay.trackWithMetadata(ed.HAw.EXPRESSION_PICKER_TAB_CLICKED, { tab: n, badged: !1 }), (0, B.U)(n));
+                (E.Ay.trackWithMetadata(ed.HAw.EXPRESSION_PICKER_TAB_CLICKED, { tab: n, badged: !1 }), (0, G.U)(n));
             },
             "aria-current": t ? "page" : void 0,
-            className: s()(ih.Mf, { [ih.yR]: t }),
+            className: s()(rx.Mf, { [rx.yR]: t }),
             children: (0, l.jsx)(eT.E, {
                 variant: t ? "body-md/semibold" : "body-md/medium",
                 color: "none",
-                className: ih.Gn,
+                className: rx.Gn,
                 children: a,
             }),
         });
     }),
-    ip = { onSelectEmoji: () => {}, stickers: null, gifs: null },
-    ig = i.memo(function (e) {
+    ry = { onSelectEmoji: () => {}, stickers: null, gifs: null },
+    rE = i.memo(function (e) {
         let t,
             n,
             r,
@@ -3992,26 +4755,26 @@ let im = i.memo(function (e) {
             f,
             {
                 returnRef: A,
-                positionTargetRef: N,
-                hideGifFavorites: O,
-                onSelectGIF: P,
-                onSelectEmoji: M,
-                onSelectSticker: L,
-                onSelectSound: D,
-                channel: U,
-                type: V,
-                position: W,
+                positionTargetRef: v,
+                hideGifFavorites: _,
+                onSelectGIF: w,
+                onSelectEmoji: P,
+                onSelectSticker: M,
+                onSelectSound: L,
+                channel: D,
+                type: U,
+                position: V,
                 align: F,
-                positionLayerClassName: G,
-                closeOnModalOuterClick: K = !1,
-                parentModalKey: H,
+                positionLayerClassName: W,
+                closeOnModalOuterClick: B = !1,
+                parentModalKey: K,
             } = e,
-            z = i.useRef(null),
-            q = i.useRef(!1),
+            H = i.useRef(null),
+            z = i.useRef(!1),
+            q = i.useRef(null),
             Q = i.useRef(null),
-            $ = i.useRef(null),
-            { renderWindow: Z, windowDispatch: Y } = i.useContext(k.Ay),
-            { height: X, handleResizeHandleMouseDown: J } = (function (e) {
+            { renderWindow: $, windowDispatch: Z } = i.useContext(k.Ay),
+            { height: X, handleResizeHandleMouseDown: Y } = (function (e) {
                 let { containerRef: t, positionTargetRef: n, renderWindow: l } = e,
                     r = (0, d.bG)([t2.Ay], () => t2.Ay.expressionPickerHeight) ?? 600,
                     [s, a] = i.useState(l.innerHeight - 16),
@@ -4037,13 +4800,13 @@ let im = i.memo(function (e) {
                         },
                         [h],
                     ),
-                    f = (0, E.A)({
+                    f = (0, y.A)({
                         initialElementDimension: r,
                         maxDimension: s,
                         minDimension: c,
                         resizableDomNodeRef: t,
                         onElementResizeEnd: m,
-                        orientation: E.R.VERTICAL_TOP,
+                        orientation: y.R.VERTICAL_TOP,
                     });
                 return {
                     height: h,
@@ -4054,37 +4817,37 @@ let im = i.memo(function (e) {
                         [u, f],
                     ),
                 };
-            })({ containerRef: z, positionTargetRef: N, renderWindow: Z }),
-            ee = (0, B.RQ)((e) => e.activeView),
-            et = (0, R.ZO)(U),
-            en = (0, d.bG)([w.A], () => !w.A.hasLoadedStickerPacks),
-            el = (0, j.t)({ location: "expression_picker" }),
-            ei = (0, b.H)("expression_picker");
+            })({ containerRef: H, positionTargetRef: v, renderWindow: $ }),
+            J = (0, G.RQ)((e) => e.activeView),
+            ee = (0, R.ZO)(D),
+            et = (0, d.bG)([O.A], () => !O.A.hasLoadedStickerPacks),
+            en = (0, j.t)({ location: "expression_picker" }),
+            el = (0, b.H)("expression_picker");
         i.useEffect(() => {
-            ei && (0, v.Fp)();
-        }, [ei]);
-        let er = (0, B.RQ)((e) => e.showEmojiPacks || null != e.showSelectedEmojiPackId),
-            es = (0, d.bG)([t5.A], () => t5.A.isOpen()),
-            ea = null != H,
-            eo = (0, m.LA)(H ?? ""),
-            eu = V.gifs?.allowSending && !u.Fr && null != P,
-            ec = V.stickers?.allowSending && null != L,
-            ef = !V.expressionPicker?.onlyEmojis && (eu || ec),
-            ep = V.expressionPicker?.emojiIntention ?? t7.EmojiIntention.CHAT,
-            eg = ei && (0, I.z)(ep),
-            ex = eg && er,
-            eS = (0, B.RQ)((e) => "" !== e.searchQuery),
-            eE = !0 === ef && eS && !ex && ee !== eh.kx.SOUNDBOARD,
+            el && (0, N.Fp)();
+        }, [el]);
+        let ei = (0, G.RQ)((e) => e.showEmojiPacks || null != e.showSelectedEmojiPackId),
+            er = (0, d.bG)([t5.A], () => t5.A.isOpen()),
+            es = null != K,
+            ea = (0, m.LA)(K ?? ""),
+            eo = U.gifs?.allowSending && !u.Fr && null != w,
+            eu = U.stickers?.allowSending && null != M,
+            ec = !U.expressionPicker?.onlyEmojis && (eo || eu),
+            ef = U.expressionPicker?.emojiIntention ?? t7.EmojiIntention.CHAT,
+            ep = el && (0, I.z)(ef),
+            eg = ep && ei,
+            ex = (0, G.RQ)((e) => "" !== e.searchQuery),
+            eS = !0 === ec && ex && !eg && J !== eh.kx.SOUNDBOARD,
             ey =
-                ((t = (0, d.bG)([lm.Ay], () => lm.Ay.useReducedMotion, [])),
+                ((t = (0, d.bG)([lv.Ay], () => lv.Ay.useReducedMotion, [])),
                 (n = i.useRef(null)),
                 (r = i.useRef(null)),
                 (a = i.useRef(null)),
                 (f = i.useCallback((e) => {
-                    ((n.current = e), (r.current = id(e)?.offsetTop ?? null));
+                    ((n.current = e), (r.current = rg(e)?.offsetTop ?? null));
                 }, [])),
                 i.useLayoutEffect(() => {
-                    let e = id(n.current),
+                    let e = rg(n.current),
                         l = e?.offsetTop ?? null,
                         i = r.current;
                     if (((r.current = l), null == e || null == l || null == i || t)) return;
@@ -4095,10 +4858,10 @@ let im = i.memo(function (e) {
                         (a.current = e.animate([{ transform: `translateY(${s + o}px)` }, { transform: "none" }], {
                             duration: 250,
                             easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-                            delay: 50 * !!eE,
+                            delay: 50 * !!eS,
                             fill: "backwards",
                         })));
-                }, [eE, t]),
+                }, [eS, t]),
                 i.useEffect(
                     () => () => {
                         a.current?.cancel();
@@ -4106,20 +4869,20 @@ let im = i.memo(function (e) {
                     [],
                 ),
                 f),
-            eC = null != U.guild_id && ep !== t7.EmojiIntention.NO_CUSTOM_EMOJI,
-            eA =
-                ee === eh.kx.EMOJI
-                    ? { type: "emoji", showSortOptions: (0, nA.M)(ep, U.guild_id) }
-                    : ee === eh.kx.STICKER && ec
+            eE = null != D.guild_id && ef !== t7.EmojiIntention.NO_CUSTOM_EMOJI,
+            eC =
+                J === eh.kx.EMOJI
+                    ? { type: "emoji", showSortOptions: (0, nA.M)(ef, D.guild_id) }
+                    : J === eh.kx.STICKER && eu
                       ? { type: "sticker" }
                       : null,
-            eI = i.useCallback(
+            eA = i.useCallback(
                 (e) => {
-                    if ((!ea && (0, m.ue)()) || (ea && !(eo && K)) || es || e.defaultPrevented) return;
+                    if ((!es && (0, m.ue)()) || (es && !(ea && B)) || er || e.defaultPrevented) return;
                     let { target: t } = e;
                     if (
                         ((0, c.vq)(t) && null != t.closest("." + eh.VQ)) ||
-                        ((0, c.vq)(t) && null != $.current && (0, nl.H)($.current, t))
+                        ((0, c.vq)(t) && null != Q.current && (0, nl.H)(Q.current, t))
                     )
                         return;
                     for (; (0, c.vq)(t);) {
@@ -4133,115 +4896,115 @@ let im = i.memo(function (e) {
                     }
                     ("mousedown" === e.type &&
                         (0, c.vq)(e.target) &&
-                        null != $.current &&
-                        e.target.contains($.current) &&
+                        null != Q.current &&
+                        e.target.contains(Q.current) &&
                         e.preventDefault(),
-                        (0, B.v8)());
+                        (0, G.v8)());
                     let n = (0, c.BF)(e)?.activeElement;
-                    (null == n || "BODY" === n.tagName) && t3._.dispatchToLastSubscribed(ed.jej.TEXTAREA_FOCUS);
+                    (null == n || "BODY" === n.tagName) && t8._.dispatchToLastSubscribed(ed.jej.TEXTAREA_FOCUS);
                 },
-                [K, eo, ea, es],
+                [B, ea, es, er],
             ),
-            eb = i.useCallback(() => {
-                (0, B.v8)();
+            eI = i.useCallback(() => {
+                (0, G.v8)();
             }, []),
-            ev = i.useMemo(() => (!0 === ec && null != L ? { onSelect: L } : null), [ec, L]),
-            eN = i.useMemo(() => (!0 === eu && null != P ? { onSelect: P } : null), [eu, P]),
-            eT = i.useMemo(() => (ef ? { onSelectEmoji: M, stickers: ev, gifs: eN } : void 0), [ef, M, ev, eN]),
-            ek = ef ? em.intl.string(nx.default["5x+7Jv"]) : void 0;
+            eb = i.useMemo(() => (!0 === eu && null != M ? { onSelect: M } : null), [eu, M]),
+            eN = i.useMemo(() => (!0 === eo && null != w ? { onSelect: w } : null), [eo, w]),
+            ev = i.useMemo(() => (ec ? { onSelectEmoji: P, stickers: eb, gifs: eN } : void 0), [ec, P, eb, eN]),
+            eT = ec ? em.intl.string(nx.default["5x+7Jv"]) : void 0;
         (i.useLayoutEffect(() => {
             function e() {
-                ee === eh.kx.GIF && (0, B.v8)();
+                J === eh.kx.GIF && (0, G.v8)();
             }
             return (
-                Z.addEventListener("mousedown", eI),
-                Z.addEventListener("contextmenu", eI),
-                Y.subscribe(ed.jej.POPOUT_CLOSE, eb),
-                t3._.subscribe(ed.jej.CLOSE_GIF_PICKER, e),
+                $.addEventListener("mousedown", eA),
+                $.addEventListener("contextmenu", eA),
+                Z.subscribe(ed.jej.POPOUT_CLOSE, eI),
+                t8._.subscribe(ed.jej.CLOSE_GIF_PICKER, e),
                 () => {
-                    (Z.removeEventListener("mousedown", eI),
-                        Z.removeEventListener("contextmenu", eI),
-                        Y.unsubscribe(ed.jej.POPOUT_CLOSE, eb),
-                        t3._.unsubscribe(ed.jej.CLOSE_GIF_PICKER, e));
+                    ($.removeEventListener("mousedown", eA),
+                        $.removeEventListener("contextmenu", eA),
+                        Z.unsubscribe(ed.jej.POPOUT_CLOSE, eI),
+                        t8._.unsubscribe(ed.jej.CLOSE_GIF_PICKER, e));
                 }
             );
-        }, [ee, eb, eI, Z, Y]),
-            (0, p.tj)(z, { returnRef: A }));
-        let [ej, e_] = (0, C.kn)(el ? [h.M.SOUNDMOJI_BADGE] : []),
-            [eR, eO] = i.useState(!1);
+        }, [J, eI, eA, $, Z]),
+            (0, p.tj)(H, { returnRef: A }));
+        let [ek, ej] = (0, C.kn)(en ? [h.M.SOUNDMOJI_BADGE] : []),
+            [e_, eR] = i.useState(!1);
         (i.useEffect(() => {
-            ee === eh.kx.SOUNDBOARD && eO(!0);
-        }, [ee]),
+            J === eh.kx.SOUNDBOARD && eR(!0);
+        }, [J]),
             i.useEffect(
                 () => () => {
-                    eR && e_(t6.i.TAKE_ACTION);
+                    e_ && ej(t3.i.TAKE_ACTION);
                 },
-                [eR, e_],
+                [e_, ej],
             ),
             i.useEffect(
                 () => (
-                    (0, B.Ri)(""),
+                    (0, G.Ri)(""),
                     () => {
-                        ((0, B.Ri)(""), ni.Se(), (0, n_.i)());
+                        ((0, G.Ri)(""), ni.Se(), (0, n_.i)());
                     }
                 ),
                 [],
             ),
             i.useEffect(() => {
-                ((!ea && (0, m.ue)()) || (ea && !eo)) && (0, B.v8)();
-            }, [eo, ea]),
+                ((!es && (0, m.ue)()) || (es && !ea)) && (0, G.v8)();
+            }, [ea, es]),
             i.useEffect(() => {
-                null != $.current &&
-                    !q.current &&
-                    (ee === eh.kx.EMOJI
-                        ? Q?.current?.onPickerOpen != null && (Q?.current?.onPickerOpen(), (q.current = !0))
-                        : ee === eh.kx.STICKER
-                          ? Q?.current?.onPickerOpen == null || en || (Q?.current?.onPickerOpen(), (q.current = !0))
-                          : (y.Ay.trackWithMetadata(ed.HAw.EXPRESSION_PICKER_OPENED, {
-                                width: $.current.offsetWidth,
-                                tab: ee,
+                null != Q.current &&
+                    !z.current &&
+                    (J === eh.kx.EMOJI
+                        ? q?.current?.onPickerOpen != null && (q?.current?.onPickerOpen(), (z.current = !0))
+                        : J === eh.kx.STICKER
+                          ? q?.current?.onPickerOpen == null || et || (q?.current?.onPickerOpen(), (z.current = !0))
+                          : (E.Ay.trackWithMetadata(ed.HAw.EXPRESSION_PICKER_OPENED, {
+                                width: Q.current.offsetWidth,
+                                tab: J,
                                 badged: !1,
                             }),
-                            (q.current = !0)));
+                            (z.current = !0)));
             }));
-        let eP = i.useCallback((e, t) => D?.(e, "soundboard_picker", t), [D]),
-            eM = V.soundmoji?.allowSending === !0 && null != D,
-            eL = null != G ? G : "left" === F ? ih.sj : ih.Jg,
-            eD = eu
-                ? (0, l.jsx)(im, {
-                      id: t8.g9,
-                      "aria-controls": t8.ni,
-                      "aria-selected": ee === eh.kx.GIF,
-                      isActive: ee === eh.kx.GIF,
+        let ew = i.useCallback((e, t) => L?.(e, "soundboard_picker", t), [L]),
+            eP = U.soundmoji?.allowSending === !0 && null != L,
+            eM = null != W ? W : "left" === F ? rx.sj : rx.Jg,
+            eL = eo
+                ? (0, l.jsx)(rS, {
+                      id: t6.g9,
+                      "aria-controls": t6.ni,
+                      "aria-selected": J === eh.kx.GIF,
+                      isActive: J === eh.kx.GIF,
                       viewType: eh.kx.GIF,
                       children: em.intl.string(em.t["6gUTsS"]),
                   })
                 : null,
-            eU = ec
-                ? (0, l.jsx)(im, {
-                      id: ew.LD,
-                      "aria-controls": ew.GX,
-                      "aria-selected": ee === eh.kx.STICKER,
-                      isActive: ee === eh.kx.STICKER,
-                      autoFocus: !et,
+            eD = eu
+                ? (0, l.jsx)(rS, {
+                      id: eO.LD,
+                      "aria-controls": eO.GX,
+                      "aria-selected": J === eh.kx.STICKER,
+                      isActive: J === eh.kx.STICKER,
+                      autoFocus: !ee,
                       viewType: eh.kx.STICKER,
                       children: em.intl.string(em.t.nf1s3u),
                   })
                 : null,
-            eV = (0, l.jsx)(im, {
-                id: t8.k1,
-                "aria-controls": t8.Do,
-                "aria-selected": ee === eh.kx.EMOJI,
-                isActive: ee === eh.kx.EMOJI,
+            eU = (0, l.jsx)(rS, {
+                id: t6.k1,
+                "aria-controls": t6.Do,
+                "aria-selected": J === eh.kx.EMOJI,
+                isActive: J === eh.kx.EMOJI,
                 viewType: eh.kx.EMOJI,
                 children: em.intl.string(em.t.Xu3wE3),
             });
         return (0, l.jsx)(S.A, {
             section: ed.JJy.EXPRESSION_PICKER,
             children: (0, l.jsx)(T.nE, {
-                className: s()(ih.T8, eL),
-                targetRef: N,
-                position: W,
+                className: s()(rx.T8, eM),
+                targetRef: v,
+                position: V,
                 align: F,
                 spacing: 8,
                 autoInvert: !0,
@@ -4249,50 +5012,50 @@ let im = i.memo(function (e) {
                 children: (e) => {
                     let { isPositioned: t } = e;
                     return (0, l.jsx)("section", {
-                        className: s()(ih.V6, { [ih.D0]: !ef, [ih.zw]: "left" === F }),
-                        ref: z,
+                        className: s()(rx.V6, { [rx.D0]: !ec, [rx.zw]: "left" === F }),
+                        ref: H,
                         style: { height: X },
                         role: "dialog",
                         "aria-label": em.intl.string(em.t.Utlwvi),
                         children: t
                             ? (0, l.jsx)("div", {
-                                  className: ih.jP,
+                                  className: rx.jP,
                                   style: { [F]: 0 },
-                                  ref: $,
+                                  ref: Q,
                                   children: (0, l.jsxs)("div", {
-                                      className: s()(ih.FG, { [ih.Tm]: eE }),
+                                      className: s()(rx.FG, { [rx.Tm]: eS }),
                                       children: [
                                           (0, l.jsx)("div", {
-                                              className: ih.iT,
-                                              onMouseDown: J,
-                                              children: (0, l.jsx)("div", { className: ih.Di, "aria-hidden": !0 }),
+                                              className: rx.iT,
+                                              onMouseDown: Y,
+                                              children: (0, l.jsx)("div", { className: rx.Di, "aria-hidden": !0 }),
                                           }),
-                                          ef
+                                          ec
                                               ? (0, l.jsxs)("nav", {
-                                                    className: ih.C$,
+                                                    className: rx.C$,
                                                     ref: ey,
                                                     children: [
                                                         (0, l.jsxs)("div", {
-                                                            className: ih.CT,
+                                                            className: rx.CT,
                                                             role: "tablist",
                                                             "aria-label": em.intl.string(em.t["2j4Vgd"]),
                                                             children: [
-                                                                eV,
                                                                 eU,
                                                                 eD,
-                                                                el &&
-                                                                    eM &&
-                                                                    (0, l.jsx)(im, {
-                                                                        id: t8.N6,
-                                                                        "aria-controls": t8.AA,
-                                                                        "aria-selected": ee === eh.kx.SOUNDBOARD,
-                                                                        isActive: ee === eh.kx.SOUNDBOARD,
+                                                                eL,
+                                                                en &&
+                                                                    eP &&
+                                                                    (0, l.jsx)(rS, {
+                                                                        id: t6.N6,
+                                                                        "aria-controls": t6.AA,
+                                                                        "aria-selected": J === eh.kx.SOUNDBOARD,
+                                                                        isActive: J === eh.kx.SOUNDBOARD,
                                                                         viewType: eh.kx.SOUNDBOARD,
                                                                         children: (0, l.jsxs)("div", {
-                                                                            className: ih.sd,
+                                                                            className: rx.sd,
                                                                             children: [
                                                                                 em.intl.string(nx.default.BYt55g),
-                                                                                null != ej &&
+                                                                                null != ek &&
                                                                                     (0, l.jsx)(g.E, {
                                                                                         type: "new",
                                                                                         variant: "primary",
@@ -4302,18 +5065,18 @@ let im = i.memo(function (e) {
                                                                     }),
                                                             ],
                                                         }),
-                                                        eC || null != eA
+                                                        eE || null != eC
                                                             ? (0, l.jsxs)("div", {
-                                                                  className: ih.hE,
+                                                                  className: rx.hE,
                                                                   children: [
-                                                                      null != eA
-                                                                          ? (0, l.jsx)(ny.A, { options: eA })
+                                                                      null != eC
+                                                                          ? (0, l.jsx)(nE.A, { options: eC })
                                                                           : null,
-                                                                      eC
-                                                                          ? (0, l.jsx)(nE, {
-                                                                                channel: U,
-                                                                                canAddStickers: !0 === ec,
-                                                                                closePopout: eb,
+                                                                      eE
+                                                                          ? (0, l.jsx)(ny, {
+                                                                                channel: D,
+                                                                                canAddStickers: !0 === eu,
+                                                                                closePopout: eI,
                                                                             })
                                                                           : null,
                                                                   ],
@@ -4322,65 +5085,58 @@ let im = i.memo(function (e) {
                                                     ],
                                                 })
                                               : null,
-                                          ee === eh.kx.STICKER && ec
-                                              ? (0, l.jsx)(ic, {
-                                                    isLoading: en,
-                                                    channel: U,
+                                          J === eh.kx.STICKER && eu
+                                              ? (0, l.jsx)(rp, {
+                                                    isLoading: et,
+                                                    channel: D,
                                                     containerWidth: 544,
-                                                    onSelectSticker: L,
-                                                    closePopout: eb,
-                                                    combinedSearch: eT,
-                                                    defaultSearchPlaceholder: ek,
+                                                    onSelectSticker: M,
+                                                    closePopout: eI,
+                                                    combinedSearch: ev,
+                                                    defaultSearchPlaceholder: eT,
                                                     ref: (e) => {
-                                                        Q.current = e;
+                                                        q.current = e;
                                                     },
                                                 })
                                               : null,
-                                          ee === eh.kx.GIF && eu
+                                          J === eh.kx.GIF && eo
                                               ? (0, l.jsx)(la, {
-                                                    onSelectGIF: P,
-                                                    hideFavorites: O,
-                                                    channel: U,
-                                                    combinedSearch: eT ?? ip,
-                                                    defaultSearchPlaceholder: ek ?? (0, nr.w)(),
-                                                    closePopout: eb,
+                                                    onSelectGIF: w,
+                                                    hideFavorites: _,
+                                                    channel: D,
+                                                    combinedSearch: ev ?? ry,
+                                                    defaultSearchPlaceholder: eT ?? (0, nr.w)(),
+                                                    closePopout: eI,
                                                 })
                                               : null,
-                                          ee === eh.kx.EMOJI || V.expressionPicker?.onlyEmojis === !0
+                                          J === eh.kx.EMOJI || U.expressionPicker?.onlyEmojis === !0
                                               ? (0, l.jsx)(nC.A, {
                                                     hasTabWrapper: !0,
                                                     persistSearch: !0,
-                                                    channel: U,
+                                                    channel: D,
                                                     containerWidth: 544,
-                                                    pickerIntention: ep,
-                                                    showAddEmojiButton: !ef && eC,
-                                                    showOptionsButton: !ef,
-                                                    closePopout: eb,
-                                                    onSelectEmoji: M,
+                                                    pickerIntention: ef,
+                                                    showAddEmojiButton: !ec && eE,
+                                                    showOptionsButton: !ec,
+                                                    closePopout: eI,
+                                                    onSelectEmoji: P,
                                                     ref: (e) => {
-                                                        Q.current = e;
+                                                        q.current = e;
                                                     },
-                                                    isViewingEmojiPacks: ex,
-                                                    onViewEmojiPacksChange: eg ? B.ke : void 0,
-                                                    combinedSearch: eT,
-                                                    defaultSearchPlaceholder: ek,
+                                                    isViewingEmojiPacks: eg,
+                                                    onViewEmojiPacksChange: ep ? G.ke : void 0,
+                                                    combinedSearch: ev,
+                                                    defaultSearchPlaceholder: eT,
                                                 })
                                               : null,
-                                          ee === eh.kx.SOUNDBOARD
-                                              ? (0, l.jsx)("div", {
-                                                    className: ih.z,
-                                                    children: (0, l.jsx)(_.A, {
-                                                        guildId: U.guild_id,
-                                                        channel: U,
-                                                        containerWidth: 544,
-                                                        onClose: eb,
-                                                        onSelect: eP,
-                                                        analyticsSource: "expression-picker",
-                                                        renderHeader: (e) =>
-                                                            (0, l.jsx)("div", { className: ih.BG, children: e }),
-                                                        inExpressionPicker: !0,
-                                                        shouldValidateSelectedSound: !0,
-                                                    }),
+                                          J === eh.kx.SOUNDBOARD
+                                              ? (0, l.jsx)(iA, {
+                                                    guildId: D.guild_id,
+                                                    channel: D,
+                                                    containerWidth: 544,
+                                                    onClose: eI,
+                                                    onSelect: ew,
+                                                    analyticsSource: "expression-picker",
                                                 })
                                               : null,
                                       ],
@@ -4392,6 +5148,6 @@ let im = i.memo(function (e) {
             }),
         });
     });
-function ix(e) {
-    return (0, nn.G)("expression_picker") ? (0, l.jsx)(ig, { ...e }) : (0, l.jsx)(nt, { ...e });
+function rC(e) {
+    return (0, nn.G)("expression_picker") ? (0, l.jsx)(rE, { ...e }) : (0, l.jsx)(nt, { ...e });
 }

@@ -17,6 +17,4 @@ e.exports = {
     yR: "tabActive_dyDYQj",
     Gn: "tabLabel_dyDYQj",
     sd: "soundmojiLabelContainer_dyDYQj",
-    z: "soundboardContainer_dyDYQj",
-    BG: "soundboardHeader_dyDYQj",
 };

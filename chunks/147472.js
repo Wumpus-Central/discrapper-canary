@@ -20,43 +20,48 @@ let E = s()(function (e, t) {
             location_stack: t,
         });
     }, 350);
+function f(e, t, n, i) {
+    let a = t.reduce((t, a) => {
+        var s;
+        let d, _, E, A, f, h;
+        return (
+            (t[a.soundId] =
+                ((s = e.toLocaleLowerCase()),
+                (d = 0),
+                (_ = (0, c._9)(a).toLocaleLowerCase()),
+                (E = null != a.emojiId ? l.Ay.getCustomEmojiById(a.emojiId) : null),
+                (f =
+                    null != (A = null != a.emojiName ? o.Ay.convertSurrogateToName(a.emojiName, !1) : null)
+                        ? o.Ay.getByName(A)
+                        : null),
+                (h = null != E ? [E.name] : (f?.names ?? [])),
+                s === _ && (d += 8),
+                h.includes(s) && (d += 7),
+                _.startsWith(s) && (d += 6),
+                h.some((e) => e.startsWith(s)) && (d += 5),
+                _.endsWith(s) && (d += 4),
+                h.some((e) => e.endsWith(s)) && (d += 3),
+                r()(s, _) && (d += 2),
+                h.some((e) => r()(s, e)) && (d += 1),
+                d > 0 && (0, u.Ir)(n, a, i) && (d += 100),
+                d)),
+            t
+        );
+    }, {});
+    return t.filter((e) => a[e.soundId] > 0).sort((e, t) => a[t.soundId] - a[e.soundId]);
+}
+function h(e, t, n, i, r) {
+    (t.length > 0 && E(r, i?.id), A(n, r, i?.id, e));
+}
 n.d(
     t,
     {},
     {
-        lG: function (e, t, n, i, a) {
-            let s,
-                d =
-                    ((s = t.reduce((t, a) => {
-                        var s;
-                        let d, _, E, A, f, h;
-                        return (
-                            (t[a.soundId] =
-                                ((s = e.toLocaleLowerCase()),
-                                (d = 0),
-                                (_ = (0, c._9)(a).toLocaleLowerCase()),
-                                (E = null != a.emojiId ? l.Ay.getCustomEmojiById(a.emojiId) : null),
-                                (f =
-                                    null !=
-                                    (A = null != a.emojiName ? o.Ay.convertSurrogateToName(a.emojiName, !1) : null)
-                                        ? o.Ay.getByName(A)
-                                        : null),
-                                (h = null != E ? [E.name] : (f?.names ?? [])),
-                                s === _ && (d += 8),
-                                h.includes(s) && (d += 7),
-                                _.startsWith(s) && (d += 6),
-                                h.some((e) => e.startsWith(s)) && (d += 5),
-                                _.endsWith(s) && (d += 4),
-                                h.some((e) => e.endsWith(s)) && (d += 3),
-                                r()(s, _) && (d += 2),
-                                h.some((e) => r()(s, e)) && (d += 1),
-                                d > 0 && (0, u.Ir)(n, a, i) && (d += 100),
-                                d)),
-                            t
-                        );
-                    }, {})),
-                    t.filter((e) => s[e.soundId] > 0).sort((e, t) => s[t.soundId] - s[e.soundId]));
-            return (t.length > 0 && E(a, i?.id), A(d, a, i?.id, e), d);
+        D8: f,
+        by: h,
+        lG: function (e, t, n, i, r) {
+            let a = f(e, t, n, i);
+            return (h(e, t, a, i, r), a);
         },
     },
 );
