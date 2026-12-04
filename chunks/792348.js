@@ -18,7 +18,7 @@ n.d(
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : (o.dG.getSetting()?.volume ?? 100),
                 p = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : x.a.DEFAULT,
                 { audioRef: j } = l.useContext(r.A),
-                [f, g] = l.useState(!1),
+                [g, f] = l.useState(!1),
                 v = (0, s.bG)([u.A], () => u.A.isPlayingSound(e.soundId), [e]);
             return {
                 playSoundboardSound: l.useCallback(
@@ -38,10 +38,10 @@ n.d(
                         (l.currentTime = 0),
                         (l.volume = (0, h.A)(e.volume, n)),
                         l.play(),
-                        g(!0),
-                        l.addEventListener("pause", () => g(!1), { once: !0 }));
+                        f(!0),
+                        l.addEventListener("pause", () => f(!1), { once: !0 }));
                 }, [e, n, j, p]),
-                isPreviewingSound: f,
+                isPreviewingSound: g,
             };
         },
     },

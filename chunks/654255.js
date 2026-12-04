@@ -13,8 +13,8 @@ var l = n(477900),
     x = n(936755),
     p = n(827669);
 let j = 0,
-    f = "data-mention-game-id",
-    g = new Set([
+    g = "data-mention-game-id",
+    f = new Set([
         "DIV",
         "P",
         "LI",
@@ -39,7 +39,7 @@ function v(e) {
 }
 function N(e) {
     let t = e.nodeType === Node.ELEMENT_NODE ? e : e.parentElement;
-    return t?.closest(`[${f}]`) ?? null;
+    return t?.closest(`[${g}]`) ?? null;
 }
 function I(e) {
     let t;
@@ -53,14 +53,14 @@ function I(e) {
     }
     if (t.collapsed || v(t.startContainer) || v(t.endContainer)) return;
     let l = t.cloneContents(),
-        s = null != l.querySelector(`[${f}]`),
+        s = null != l.querySelector(`[${g}]`),
         a = N(t.startContainer),
         i = N(t.endContainer),
         r = !s && null != a && a === i;
     if (s || r) {
         let t, n;
         if (r) {
-            let t = a.getAttribute(f);
+            let t = a.getAttribute(g);
             if (null == t || "" === t) return;
             (e.preventDefault(), e.clipboardData.setData("text/plain", (0, p.KW)(t)));
             return;
@@ -76,7 +76,7 @@ function I(e) {
                             if (n > 200) return "";
                             if (t.nodeType === Node.TEXT_NODE) return t.textContent ?? "";
                             if (t.nodeType !== Node.ELEMENT_NODE) return "";
-                            let l = t.getAttribute(f);
+                            let l = t.getAttribute(g);
                             if (null != l) return (0, p.KW)(l);
                             let s = t.tagName.toUpperCase();
                             if ("IMG" === s) {
@@ -88,15 +88,15 @@ function I(e) {
                             if ("BR" === s) return "\n";
                             let a = "";
                             for (let l = 0; l < t.childNodes.length; l++) a += e(t.childNodes[l], n + 1);
-                            return (g.has(s) && "" !== a && !a.endsWith("\n") && (a += "\n"), a);
+                            return (f.has(s) && "" !== a && !a.endsWith("\n") && (a += "\n"), a);
                         })(e.childNodes[n]);
                     return t.endsWith("\n") ? t.slice(0, -1) : t;
                 })(l),
             ),
             e.clipboardData.setData(
                 "text/html",
-                ((t = l.cloneNode(!0)).querySelectorAll(`[${f}]`).forEach((e) => {
-                    let t = e.getAttribute(f);
+                ((t = l.cloneNode(!0)).querySelectorAll(`[${g}]`).forEach((e) => {
+                    let t = e.getAttribute(g);
                     if (null == t || "" === t) return;
                     let n = e.ownerDocument ?? document;
                     e.parentNode?.replaceChild(n.createTextNode((0, p.KW)(t)), e);
@@ -109,8 +109,8 @@ function I(e) {
 var b = n(792996),
     E = n(379961);
 let A = function (e) {
-    let { gameId: t, authorId: p, onKeyDown: f } = e,
-        g = (0, o.I)(),
+    let { gameId: t, authorId: p, onKeyDown: g } = e,
+        f = (0, o.I)(),
         v = (0, c.K)(t),
         N = null != v,
         A = v?.gameName ?? b.intl.string(b.t["11pdXZ"]),
@@ -140,18 +140,18 @@ let A = function (e) {
                             n.e(518103),
                         ]).then(n.bind(n, 368970));
                         return (n) =>
-                            (0, l.jsx)(e, { composerChannelId: g, ...n, gameId: t, gameName: s.gameName, authorId: p });
+                            (0, l.jsx)(e, { composerChannelId: f, ...n, gameId: t, gameName: s.gameName, authorId: p });
                     });
             },
-            [t, p, g],
+            [t, p, f],
         ),
-        _ = s.useCallback(() => {
+        y = s.useCallback(() => {
             (0, a.mM)(async () => {
                 let { default: e } = await n.e(256466).then(n.bind(n, 188841));
                 return (t) => (0, l.jsx)(e, { ...t });
             });
         }, []),
-        y = s.useCallback(
+        _ = s.useCallback(
             (e) => {
                 (e.stopPropagation(), e.preventDefault(), N)
                     ? u.default.openGameProfileModal({
@@ -160,9 +160,9 @@ let A = function (e) {
                           source: d.GameProfileSources.GameMention,
                           sourceUserId: p,
                       })
-                    : _();
+                    : y();
             },
-            [t, N, _, p],
+            [t, N, y, p],
         ),
         S = N ? `@game ${A}` : void 0;
     return (0, l.jsx)(i.m, {
@@ -174,8 +174,8 @@ let A = function (e) {
         children: (0, l.jsxs)(h.A, {
             "data-mention-game-id": t,
             onContextMenu: T,
-            onClick: y,
-            onKeyDown: f,
+            onClick: _,
+            onKeyDown: g,
             children: [
                 (0, l.jsx)(x.A, {
                     children: (0, l.jsx)("span", {

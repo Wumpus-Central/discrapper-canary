@@ -11,8 +11,8 @@ var o = n(496431),
     m = n(287809),
     f = n(241572),
     g = n(469778),
-    E = n(682901);
-function h(e, t, s) {
+    h = n(682901);
+function E(e, t, s) {
     if ((0, a.ue)()) return;
     let { isDismissed: l } = (0, u.u$)(t, s);
     function r(e) {
@@ -39,8 +39,8 @@ n.d(
     {
         QM: function () {
             if (null == m.default.getCurrentUser()) return;
-            let e = f.A.getUserTrialOffer(E.Tt);
-            null != e && h("followup", r.M.ML_REVERSE_TRIAL_FOLLOWUP_UPSELL_MODAL, e.id);
+            let e = f.A.getUserTrialOffer(h.Tt);
+            null != e && E("followup", r.M.ML_REVERSE_TRIAL_FOLLOWUP_UPSELL_MODAL, e.id);
         },
         Zb: function (e) {
             let t = (0, o.A)(e.toDate(), 36e5);
@@ -52,7 +52,7 @@ n.d(
             let t = g.A.getFractionalPremium({ excludeReverseTrial: !1 }).find(
                 (e) => e.sourceType === s.G.REVERSE_TRIAL,
             );
-            null != t && h("initial", r.M.ML_REVERSE_TRIAL_UPSELL_MODAL, t.id);
+            null != t && E("initial", r.M.ML_REVERSE_TRIAL_UPSELL_MODAL, t.id);
         },
         ds: function () {
             return (0, l.bG)([m.default], () => {

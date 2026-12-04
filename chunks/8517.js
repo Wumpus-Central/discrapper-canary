@@ -10,13 +10,13 @@ var i = n(477900),
     m = n(484333),
     f = n(121681),
     g = n(770335),
-    E = n(956396),
-    h = n(598770),
+    h = n(956396),
+    E = n(598770),
     I = n(451731),
     p = n(850992),
     A = n(413599),
-    x = n(253932),
-    y = n(71393),
+    y = n(253932),
+    x = n(71393),
     _ = n(531685),
     j = n(486020),
     N = n(690521),
@@ -95,11 +95,11 @@ let M = s.memo(function (e) {
         default:
             t = null;
     }
-    let M = (0, l.bG)([y.A], () => (null !== t && t.type === g.i.GUILD ? y.A.getGuild(t.guildId) : null), [t]),
-        w = (0, l.bG)([E.A], () => (null !== t && t.type === g.i.PACK ? E.A.getPack(t.packId) : null), [t]),
+    let M = (0, l.bG)([x.A], () => (null !== t && t.type === g.i.GUILD ? x.A.getGuild(t.guildId) : null), [t]),
+        w = (0, l.bG)([h.A], () => (null !== t && t.type === g.i.PACK ? h.A.getPack(t.packId) : null), [t]),
         D = (0, l.bG)([_.A], () => _.A.isFocused()),
         U = (0, l.bG)([c.Ay], () => c.Ay.useReducedMotion, []),
-        G = x.Sf.useSetting(),
+        G = y.Sf.useSetting(),
         F = (0, u.O7)(a, L(t) ? t : null),
         K = (0, l.bG)([f.Ay], () => f.Ay.expandedSectionsByGuildIds),
         { newlyAddedEmojis: J } = (0, d.A)(a, o),
@@ -116,25 +116,25 @@ let M = s.memo(function (e) {
                         emoji: t,
                         subCategory: V,
                         position: R.columnIndex + 1,
-                        newlyAddedHighlight: V === v.tm.NEWLY_ADDED_EMOJI && h.A.isNewerThanLastSeen(a, t.id),
+                        newlyAddedHighlight: V === v.tm.NEWLY_ADDED_EMOJI && E.A.isNewerThanLastSeen(a, t.id),
                     }));
         };
     });
     let H = (0, b.A)(R?.type === m.bm.EMOJI ? R.emoji : null);
     if (null == t || null == T.source) return null;
     let B = k(t, { allowAnimatedEmoji: G, sectionsExpandedFromThreeRows: K, theme: A.A.theme }),
-        W = null != M ? (0, i.jsx)(C.A, { guild: M, size: 32, shouldAnimate: !U && D }) : null,
-        z =
+        z = null != M ? (0, i.jsx)(C.A, { guild: M, size: 32, shouldAnimate: !U && D }) : null,
+        W =
             "EXPAND_OR_COLLAPSE_EMOJI" === t.type
                 ? O.intl.string(K.has(t.guildId) ? O.t["/K2RDH"] : O.t.NZI2Zk)
                 : (0, N.N)(t),
-        Z = P({ inspectedEmoji: t, channel: j, guildId: a, intention: o, guild: M, pack: w });
+        $ = P({ inspectedEmoji: t, channel: j, guildId: a, intention: o, guild: M, pack: w });
     return (0, i.jsx)(S.A, {
         className: n,
         graphicPrimary: B,
-        graphicSecondary: W,
-        titlePrimary: z,
-        titleSecondary: Z,
+        graphicSecondary: z,
+        titlePrimary: W,
+        titleSecondary: $,
         isFavorite: F,
         isLocked: R?.type === m.bm.EMOJI && R.isDisabled,
         glowColors: H,

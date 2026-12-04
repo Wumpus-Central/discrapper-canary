@@ -1,4 +1,4 @@
-n.d(t, { A: () => E });
+n.d(t, { A: () => h });
 var i = n(477900);
 n(582128);
 var s = n(503698),
@@ -40,7 +40,7 @@ function g(e) {
         ],
     });
 }
-let E = function (e) {
+let h = function (e) {
     let {
         className: t,
         graphicPrimary: n,
@@ -48,7 +48,7 @@ let E = function (e) {
         titlePrimary: o,
         titleSecondary: c,
         isFavorite: u = !1,
-        emojiSubCategory: E = d.tm.NONE,
+        emojiSubCategory: h = d.tm.NONE,
     } = e;
     return (0, i.jsxs)("div", {
         className: l()(f.qV, t),
@@ -77,9 +77,9 @@ let E = function (e) {
                     null != c && (0, i.jsx)(r.E, { className: f.Fm, variant: "body-xs/normal", children: c }),
                 ],
             }),
-            E === d.tm.NONE
+            h === d.tm.NONE
                 ? null != s && (0, i.jsx)("div", { className: f.vK, "aria-hidden": !0, children: s })
-                : (0, i.jsx)(g, { emojiSubCategory: E }),
+                : (0, i.jsx)(g, { emojiSubCategory: h }),
         ],
     });
 };

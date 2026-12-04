@@ -19,14 +19,14 @@ n.d(
             let t,
                 {
                     onClose: n,
-                    onUpsellClicked: E,
-                    channel: h,
+                    onUpsellClicked: h,
+                    channel: E,
                     emojiDescriptor: I,
                     pickerIntention: p,
                     analyticsLocation: A,
                 } = e,
-                x = (0, r.RQ)((e) => e.searchQuery),
-                { analyticsLocations: y } = (0, l.Ay)(s.A.EMOJI_PICKER);
+                y = (0, r.RQ)((e) => e.searchQuery),
+                { analyticsLocations: x } = (0, l.Ay)(s.A.EMOJI_PICKER);
             t =
                 p === m.EmojiIntention.REACTION
                     ? f.e.EMOJI_PICKER_REACTION_EMOJI_CLICKED
@@ -39,21 +39,21 @@ n.d(
                           : f.e.EMOJI_PICKER_EMOJI_CLICKED;
             let _ = null != I ? I.emoji : void 0,
                 j = null != _ && _.animated,
-                N = null != _ && !o.Ay.isInternalEmojiForGuildId(_, h?.getGuildId()),
+                N = null != _ && !o.Ay.isInternalEmojiForGuildId(_, E?.getGuildId()),
                 C = null != _ ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
             return (0, i.jsx)(a.A, {
                 title: g.intl.string(g.t["0+11FF"]),
                 description: g.intl.string(g.t.dURIzS),
                 analyticsLocationSection: d.JJy.EMOJI_UPSELL_POPOUT,
                 onClose: n,
-                onUpsellClicked: E,
+                onUpsellClicked: h,
                 upsellViewedTrackingData: {
                     type: t,
                     is_external: N,
                     location: { ...A, object: C },
-                    location_stack: y,
+                    location_stack: x,
                     sku_id: (0, c.mH)(c.Ay.getSkuIdForPremiumType(f.PremiumTypes.TIER_2)),
-                    has_search_query: null != x && "" !== x,
+                    has_search_query: null != y && "" !== y,
                     is_animated: j,
                 },
                 isEmojiPickerOverlay: !0,

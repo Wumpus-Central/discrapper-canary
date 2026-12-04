@@ -11,13 +11,13 @@ var s = n(613412),
     m = n(736653),
     f = n(793574),
     g = n(688810),
-    E = n(139286),
-    h = n(976860),
+    h = n(139286),
+    E = n(976860),
     I = n(71393),
     p = n(384684),
     A = n(985242),
-    x = n(652215),
-    y = n(746080),
+    y = n(652215),
+    x = n(746080),
     _ = n(792996),
     j = n(196404);
 n.d(
@@ -29,7 +29,7 @@ n.d(
                 { onClose: N, guildId: C, emojiId: S } = e,
                 b = ((t = (0, m.Ay)()), (0, r.q)(t) ? n(454333) : n(674463)),
                 { analyticsLocations: v } = (0, g.Ay)(f.A.GUILD_ROLE_SUBSCRIPTION_EMOJI_PICKER_UPSELL);
-            (0, E.A)({
+            (0, h.A)({
                 type: s.ImpressionTypes.MODAL,
                 name: s.ImpressionNames.ROLE_SUBSCRIPTION_EMOJI_UPSELL,
                 properties: { location_stack: v, emoji_guild_id: C, emoji_id: S ?? null },
@@ -75,7 +75,7 @@ n.d(
                             (0, i.jsx)(A.A, {
                                 text: L,
                                 onClick: function () {
-                                    (0, h.pX)(x.BVt.CHANNEL(C, y.VV.ROLE_SUBSCRIPTIONS), { sourceLocationStack: v });
+                                    (0, E.pX)(y.BVt.CHANNEL(C, x.VV.ROLE_SUBSCRIPTIONS), { sourceLocationStack: v });
                                 },
                             }),
                         ],

@@ -13,8 +13,8 @@ var s = n(503698),
     x = n(446057),
     p = n(778492),
     j = n(922288),
-    f = n(986226),
-    g = n(56059),
+    g = n(986226),
+    f = n(56059),
     v = n(781481),
     N = n(760911),
     I = n(534890),
@@ -23,8 +23,8 @@ var s = n(503698),
     A = n(191023),
     C = n(87221),
     T = n(173936),
-    _ = n(323384),
-    y = n(367332),
+    y = n(323384),
+    _ = n(367332),
     S = n(91166),
     O = n(936755),
     R = n(792996),
@@ -134,7 +134,7 @@ n.d(
                     });
                     break;
                 case "announcement-spoiler":
-                    s = (0, l.jsx)(f.AnnouncementsSpoilerIcon, {
+                    s = (0, l.jsx)(g.AnnouncementsSpoilerIcon, {
                         size: "md",
                         color: "currentColor",
                         className: G.Kk,
@@ -142,7 +142,7 @@ n.d(
                     });
                     break;
                 case "forum":
-                    s = (0, l.jsx)(g.ForumIcon, {
+                    s = (0, l.jsx)(f.ForumIcon, {
                         size: "md",
                         color: "currentColor",
                         className: G.Kk,
@@ -232,7 +232,7 @@ n.d(
                     });
                     break;
                 case "app":
-                    s = (0, l.jsx)(_.AppsIcon, {
+                    s = (0, l.jsx)(y.AppsIcon, {
                         size: "md",
                         color: "currentColor",
                         className: G.Kk,
@@ -240,7 +240,7 @@ n.d(
                     });
                     break;
                 case "app-nsfw":
-                    s = (0, l.jsx)(y.AppsWarningIcon, {
+                    s = (0, l.jsx)(_.AppsWarningIcon, {
                         size: "md",
                         color: "currentColor",
                         className: G.Kk,

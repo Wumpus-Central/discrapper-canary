@@ -26,7 +26,7 @@ n.d(
                 [o, c] = s.useState(!1),
                 [u, d] = s.useState(!0),
                 [f, g] = s.useState(!0),
-                E = s.useCallback(
+                h = s.useCallback(
                     (e) => {
                         let n = t.current?.getListDimensions();
                         if (null == n) return;
@@ -38,16 +38,16 @@ n.d(
             s.useEffect(() => {
                 let e = t.current?.getScrollerNode();
                 if (null == e) return;
-                let n = () => E(e.scrollTop),
+                let n = () => h(e.scrollTop),
                     i = new ResizeObserver(n);
                 return (i.observe(e), n(), () => i.disconnect());
-            }, [t, n, E]);
-            let h = i && f,
-                I = s.useCallback((e, t) => (t ? 20 + 40 * !!h - 25 * !!a(e) : 24), [a, h]);
+            }, [t, n, h]);
+            let E = i && f,
+                I = s.useCallback((e, t) => (t ? 20 + 40 * !!E - 25 * !!a(e) : 24), [a, E]);
             return {
-                railClassName: r()(m.H$, { [m.GO]: o, [m.BN]: u, [m.z9]: h }),
-                isShowingShortcut: h,
-                updateScrollState: E,
+                railClassName: r()(m.H$, { [m.GO]: o, [m.BN]: u, [m.z9]: E }),
+                isShowingShortcut: E,
+                updateScrollState: h,
                 getScrollOffsetForIndex: I,
             };
         },
@@ -62,17 +62,17 @@ n.d(
                     className: c,
                     listItemProps: f,
                     onClick: g,
-                    children: E,
+                    children: h,
                 } = e,
-                h = s.useRef(null),
-                { isHoveringOrFocusing: I } = (0, u.A)(h);
+                E = s.useRef(null),
+                { isHoveringOrFocusing: I } = (0, u.A)(E);
             return (0, i.jsx)(a.m, {
                 text: t,
                 position: "right",
                 ariaHidden: !0,
                 children: (0, i.jsx)("div", {
                     children: (0, i.jsxs)(o.D, {
-                        innerRef: h,
+                        innerRef: E,
                         ...f,
                         "aria-label": t,
                         className: r()(m.Vs, { [m._V]: l, [m.z]: l && n }, c),
@@ -82,7 +82,7 @@ n.d(
                                 className: m.G3,
                                 children: (0, i.jsx)(d.A, { selected: n, hovered: I }),
                             }),
-                            E,
+                            h,
                         ],
                     }),
                 }),

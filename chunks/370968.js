@@ -17,14 +17,14 @@ n.d(
         A: function (e) {
             let { targetElementRef: t, shouldShow: n, onDismiss: u } = e,
                 g = m.intl.string(m.t.eikz43),
-                E = (0, a.V)(),
-                h = (0, r.O)(),
-                I = E?.subscriptionTrial,
-                p = null != I || null != h,
+                h = (0, a.V)(),
+                E = (0, r.O)(),
+                I = h?.subscriptionTrial,
+                p = null != I || null != E,
                 A = I?.skuId ?? d.pe.TIER_2,
-                x = p
-                    ? null != h
-                        ? m.intl.formatToPlainString(m.t.bkQ4bH, { percent: h.discount.amount })
+                y = p
+                    ? null != E
+                        ? m.intl.formatToPlainString(m.t.bkQ4bH, { percent: E.discount.amount })
                         : (0, c.FY)({ intervalType: I?.interval, intervalCount: I?.intervalCount })
                     : m.intl.string(m.t.sEAnVH);
             return (0, i.jsx)(o.A, {
@@ -45,7 +45,7 @@ n.d(
                         badge: p ? { type: "free_trial", variant: "expressive" } : void 0,
                         title: m.intl.string(m.t.N4SCJ0),
                         body: g,
-                        action: { text: x, variant: "expressive", icon: l.NitroWheelIcon, onClick: r },
+                        action: { text: y, variant: "expressive", icon: l.NitroWheelIcon, onClick: r },
                     });
                 },
             });

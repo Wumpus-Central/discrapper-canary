@@ -1,4 +1,4 @@
-n.d(t, { J: () => h, A: () => p });
+n.d(t, { J: () => E, A: () => p });
 var i = n(477900),
     s = n(582128),
     l = n(503698),
@@ -14,15 +14,15 @@ function g(e) {
     let t = document.activeElement?.getAttribute(d.eM);
     return null == t ? null : e((0, d.HP)(t));
 }
-function E(e, t, n) {
+function h(e, t, n) {
     let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 8,
         s = arguments.length > 4 ? arguments[4] : void 0,
         l = s ?? ++n.current;
     if (l !== n.current) return;
     let r = document.querySelector((0, d.Mz)((0, d.t$)(e, t)));
-    null != r ? r.focus() : i > 0 && requestAnimationFrame(() => E(e, t, n, i - 1, l));
+    null != r ? r.focus() : i > 0 && requestAnimationFrame(() => h(e, t, n, i - 1, l));
 }
-function h(e) {
+function E(e) {
     return {
         itemIdForIndex: (t) => `${e}${t}`,
         parseIndex: (t) => {
@@ -44,8 +44,8 @@ let p = function (e) {
             store: d,
             children: p,
             renderListHeader: A,
-            listHeaderHeight: x,
-            className: y,
+            listHeaderHeight: y,
+            className: x,
             listPadding: _,
             rowCount: j,
             getScrollOffsetForIndex: N,
@@ -60,7 +60,7 @@ let p = function (e) {
         } = e,
         P = d.useStore((e) => e.activeCategoryIndex),
         k = null != R && null != L,
-        { itemIdForIndex: M, parseIndex: w } = s.useMemo(() => h(L ?? "expression-category-"), [L]),
+        { itemIdForIndex: M, parseIndex: w } = s.useMemo(() => E(L ?? "expression-category-"), [L]),
         D = (function (e) {
             let {
                     navId: t,
@@ -73,7 +73,7 @@ let p = function (e) {
                     enabled: c = !0,
                 } = e,
                 d = (0, m.bG)([f.Ay], () => f.Ay.keyboardModeEnabled),
-                h = s.useRef(null),
+                E = s.useRef(null),
                 I = s.useRef(0),
                 p = c && d;
             s.useEffect(
@@ -89,25 +89,25 @@ let p = function (e) {
                     },
                     [n, o],
                 ),
-                x = s.useCallback(
+                y = s.useCallback(
                     (e, n) => {
                         let s = l(n);
                         if (null != s) {
-                            let e = g(l) ?? h.current;
-                            (A(s, null == e || s >= e), (h.current = s));
-                        } else h.current = null;
+                            let e = g(l) ?? E.current;
+                            (A(s, null == e || s >= e), (E.current = s));
+                        } else E.current = null;
                         let r = document.querySelector(e);
                         if (null != r) {
                             ((I.current += 1), r.focus());
                             return;
                         }
-                        null != s && E(t, i(s), I);
+                        null != s && h(t, i(s), I);
                     },
                     [i, t, l, A],
                 ),
-                y = s.useCallback(
+                x = s.useCallback(
                     (e, n) => {
-                        (A(e, n), (h.current = e), E(t, i(e), I));
+                        (A(e, n), (E.current = e), h(t, i(e), I));
                     },
                     [i, t, A],
                 ),
@@ -133,17 +133,17 @@ let p = function (e) {
                     [n],
                 ),
                 N = s.useCallback(() => {
-                    let e = g(l) ?? h.current;
-                    null == e || e >= r - 1 || y(e + 1, !0);
-                }, [y, l, r]),
+                    let e = g(l) ?? E.current;
+                    null == e || e >= r - 1 || x(e + 1, !0);
+                }, [x, l, r]),
                 C = s.useCallback(() => {
-                    let e = g(l) ?? h.current;
-                    null == e || e <= 0 || y(e - 1, !1);
-                }, [y, l]),
+                    let e = g(l) ?? E.current;
+                    null == e || e <= 0 || x(e - 1, !1);
+                }, [x, l]),
                 S = (0, u.Ay)({
                     id: t,
                     isEnabled: p,
-                    setFocus: x,
+                    setFocus: y,
                     scrollToStart: _,
                     scrollToEnd: j,
                     onNavigateNextAtEnd: N,
@@ -158,7 +158,7 @@ let p = function (e) {
                     let t = 0,
                         s = requestAnimationFrame(() => {
                             t = requestAnimationFrame(() => {
-                                ((h.current = a), b(i(a)));
+                                ((E.current = a), b(i(a)));
                             });
                         });
                     return () => {
@@ -208,7 +208,7 @@ let p = function (e) {
             onScroll: b,
             ref: t,
             renderListHeader: A,
-            listHeaderHeight: x,
+            listHeaderHeight: y,
             renderRow: G,
             rowCount: j,
             rowHeight: F,
@@ -218,7 +218,7 @@ let p = function (e) {
             role: k ? "none presentation" : void 0,
         }),
         J = (0, i.jsxs)("div", {
-            className: r()(I.i, y),
+            className: r()(I.i, x),
             children: [
                 k
                     ? (0, i.jsx)(a.PR, {

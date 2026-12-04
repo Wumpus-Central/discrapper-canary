@@ -12,8 +12,8 @@ var l,
     x = n(952270),
     p = n(939249),
     j = n(871309),
-    f = n(171576),
-    g = n(36149),
+    g = n(171576),
+    f = n(36149),
     v = n(390248),
     N = n(338717),
     I = n(403362),
@@ -29,7 +29,7 @@ function T(e) {
     let { className: t } = e;
     return (0, s.jsx)("div", { className: r()(E.pR, t), children: b.intl.string(b.t["F+x38C"]) });
 }
-function _(e) {
+function y(e) {
     let { className: t, isSingleMosaicItem: n, obscureOnly: l } = e;
     return (0, s.jsx)("div", {
         className: r()(E.W5, t),
@@ -49,7 +49,7 @@ function _(e) {
               }),
     });
 }
-function y(e) {
+function _(e) {
     let { reason: t = N.Oc.SPOILER, className: n, isSingleMosaicItem: l = !1 } = e;
     switch (t) {
         case N.Oc.SPOILER:
@@ -57,9 +57,9 @@ function y(e) {
         case N.Oc.EXPLICIT_CONTENT:
         case N.Oc.GORE_CONTENT:
         case N.Oc.SELF_HARM_CONTENT:
-            return (0, s.jsx)(_, { isSingleMosaicItem: l, className: n });
+            return (0, s.jsx)(y, { isSingleMosaicItem: l, className: n });
         case N.Oc.POTENTIAL_EXPLICIT_CONTENT:
-            return (0, s.jsx)(_, { isSingleMosaicItem: l, className: n, obscureOnly: !0 });
+            return (0, s.jsx)(y, { isSingleMosaicItem: l, className: n, obscureOnly: !0 });
         default:
             return (0, I.xb)(t);
     }
@@ -96,7 +96,7 @@ class R extends a.PureComponent {
             (0, v.Wi)({ obscure: this.state.visible }),
             this.props.shouldAgeVerify)
         )
-            return void j.A.showAgeVerificationGetStartedModal({ entryPoint: f.q1.OBSCURED_MEDIA });
+            return void j.A.showAgeVerificationGetStartedModal({ entryPoint: g.q1.OBSCURED_MEDIA });
         let { onToggleObscurity: t } = this.props;
         (null != t && t(e), this.setState((e) => ({ visible: !e.visible })));
     };
@@ -129,7 +129,7 @@ class R extends a.PureComponent {
                           role: h ? "presentation" : "button",
                           tabIndex: h ? -1 : 0,
                           children: [
-                              h ? null : (0, s.jsx)(y, { reason: i, isSingleMosaicItem: o }),
+                              h ? null : (0, s.jsx)(_, { reason: i, isSingleMosaicItem: o }),
                               (0, s.jsx)("div", { "aria-hidden": !h, inert: !h, className: E.Qu, children: e(!h) }),
                               u
                                   ? null
@@ -150,7 +150,7 @@ class R extends a.PureComponent {
                           role: h ? "presentation" : "button",
                           tabIndex: h ? -1 : 0,
                           children: [
-                              h || t ? null : (0, s.jsx)(y, { reason: i, isSingleMosaicItem: o }),
+                              h || t ? null : (0, s.jsx)(_, { reason: i, isSingleMosaicItem: o }),
                               (0, s.jsx)("div", { "aria-hidden": !h, inert: !h, className: E.Qu, children: e(!h) }),
                           ],
                       });
@@ -180,7 +180,7 @@ class R extends a.PureComponent {
                           role: d ? "presentation" : "button",
                           tabIndex: d ? -1 : 0,
                           children: [
-                              d ? null : (0, s.jsx)(y, { reason: i, isSingleMosaicItem: l }),
+                              d ? null : (0, s.jsx)(_, { reason: i, isSingleMosaicItem: l }),
                               (0, s.jsx)("div", { "aria-hidden": !d, inert: !d, className: E.Qu, children: e(!d) }),
                               o
                                   ? null
@@ -201,7 +201,7 @@ class R extends a.PureComponent {
                           role: d ? "presentation" : "button",
                           tabIndex: d ? -1 : 0,
                           children: [
-                              d ? null : (0, s.jsx)(y, { reason: i, className: E.E6 }),
+                              d ? null : (0, s.jsx)(_, { reason: i, className: E.E6 }),
                               (0, s.jsx)("div", { "aria-hidden": !d, inert: !d, children: e(!d) }),
                           ],
                       });
@@ -273,7 +273,7 @@ class R extends a.PureComponent {
 }
 function G(e) {
     let t = (0, v._R)() && null != e.reason && N.tY.has(e.reason),
-        n = (0, g.yM)();
+        n = (0, f.yM)();
     return (0, s.jsx)(R, { ...e, shouldAgeVerify: t, isVerifiedTeen: n });
 }
 ((G.Types = A), (G.Reasons = N.Oc), n.d(t, {}, { Ay: G, Bs: O }));

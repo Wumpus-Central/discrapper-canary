@@ -3,8 +3,8 @@
     VW: () => q,
     cv: () => $,
     AS: () => Q,
-    PW: () => Y,
-    Kh: () => X,
+    PW: () => X,
+    Kh: () => Y,
     ZF: () => J,
     Ot: () => ee,
     l5: () => Z,
@@ -28,7 +28,7 @@ var a = n(635377),
     g = n(927813);
 let x = /^[a-z0-9_+\-.#]+$/i,
     S = new d.A("MarkdownToSlate"),
-    E = {
+    y = {
         link: { type: "skip" },
         highlight: { type: "skip" },
         blockQuote: { type: "skip" },
@@ -72,27 +72,27 @@ let x = /^[a-z0-9_+\-.#]+$/i,
         inlineCode: { type: "inlineStyle", before: "`", after: "`" },
         subtext: { type: "inlineStyle", before: "-# ", after: "" },
     },
-    y = new Set(["start", "end"]),
+    E = new Set(["start", "end"]),
     C = new Map([
-        ["inlineCode", y],
-        ["spoiler", y],
-        ["s", y],
+        ["inlineCode", E],
+        ["spoiler", E],
+        ["s", E],
         ["subtext", new Set(["start"])],
-        ["u", y],
+        ["u", E],
     ]),
     A = new Set(["*", "_", "~", "|", "\\"]),
     I = {},
     b = {};
 for (let e in m.Ay.RULES) {
-    if (!(e in E))
+    if (!(e in y))
         throw Error(
             `Slate: Unknown markdown rule: ${e}.  If you have just added a new markdown rule then you probably need to add it to this file so that the rich chat box understands it.`,
         );
-    let t = E[e];
-    ("skip" !== t.type && (I[e] = v(m.Ay.RULES[e])),
-        "skip" !== t.type && "inlineObject" !== t.type && (b[e] = v("text" === e ? f.Ay : m.Ay.RULES[e])));
+    let t = y[e];
+    ("skip" !== t.type && (I[e] = N(m.Ay.RULES[e])),
+        "skip" !== t.type && "inlineObject" !== t.type && (b[e] = N("text" === e ? f.Ay : m.Ay.RULES[e])));
 }
-function v(e) {
+function N(e) {
     i()(null != e.parse, "Slate: rule must have a parse function");
     let t = e.parse;
     return {
@@ -103,7 +103,7 @@ function v(e) {
         },
     };
 }
-function N(e) {
+function v(e) {
     return { type: "autolink", content: e[1], originalMatch: e };
 }
 let T = {
@@ -114,10 +114,10 @@ let T = {
                     : { type: "link", content: e[1], originalMatch: e },
         },
         autolink: {
-            parse: (e) => (null == (0, h.W1)(e[1]) ? { type: "text", content: e[0], originalMatch: e } : N(e)),
+            parse: (e) => (null == (0, h.W1)(e[1]) ? { type: "text", content: e[0], originalMatch: e } : v(e)),
         },
-        mailto: { parse: N },
-        tel: { parse: N },
+        mailto: { parse: v },
+        tel: { parse: v },
         codeBlockSyntax: {
             order: u.defaultRules.inlineCode.order - 0.1,
             match: (e) => /^(```)([a-z0-9_+\-.#]+$)?/.exec(e),
@@ -134,10 +134,10 @@ let T = {
     j = (0, p.A)([I, T]),
     _ = (0, p.A)([b, T]),
     R = c.X(j),
-    w = c.X(_),
-    O = { max: 250, maxAge: +g.A.Millis.MINUTE, updateAgeOnGet: !0 },
-    P = new (o())(O),
-    M = new (o())(O);
+    O = c.X(_),
+    w = { max: 250, maxAge: +g.A.Millis.MINUTE, updateAgeOnGet: !0 },
+    P = new (o())(w),
+    M = new (o())(w);
 function L(e, t, n, l, r) {
     let { content: s, type: a } = n,
         o = null == n.originalMatch && "text" === a && "string" == typeof s;
@@ -149,14 +149,14 @@ function L(e, t, n, l, r) {
         case "paragraph":
         case "text":
         case "emoticon":
-            return W(e, t, s || "", l, r);
+            return F(e, t, s || "", l, r);
         case "emoji":
         case "customEmoji":
             if ((t.startsWith(u[0], l) || (l = H(e, t, l, t.length)), t.startsWith(u[0], l)))
-                return B({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: n });
+                return G({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: n });
             throw Error(`Slate: Unable to find emoji: ${u[0]} in ${t} at ${l}`);
         case "soundboard":
-            return B({
+            return G({
                 result: e,
                 sourceText: t,
                 text: u[0],
@@ -174,7 +174,7 @@ function L(e, t, n, l, r) {
             if (null != r)
                 return (
                     i()(r === u[0], "Slate: text mentions must exactly match the regex match"),
-                    B({
+                    G({
                         result: e,
                         sourceText: t,
                         text: r,
@@ -183,11 +183,11 @@ function L(e, t, n, l, r) {
                         data: { text: r },
                     })
                 );
-            return B({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: { id: s } });
+            return G({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: { id: s } });
         }
         case "staticRouteLink":
             let { id: c, itemId: d } = n;
-            return B({
+            return G({
                 result: e,
                 sourceText: t,
                 text: u[0],
@@ -196,7 +196,7 @@ function L(e, t, n, l, r) {
                 data: { id: c, itemId: d },
             });
         case "gameMention":
-            return B({
+            return G({
                 result: e,
                 sourceText: t,
                 text: u[0],
@@ -206,7 +206,7 @@ function L(e, t, n, l, r) {
             });
         case "timestamp":
         case "timestampMentionInput":
-            return B({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: n });
+            return G({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: n });
         case "em":
         case "autolink":
         case "mailto":
@@ -222,12 +222,12 @@ function L(e, t, n, l, r) {
         case "url":
         case "link":
         case "subtext": {
-            l = G(t, l);
+            l = B(t, l);
             let { before: n, after: i } = (function (e, t) {
                     if ("inlineCode" === e) return { before: t[1], after: t[1] };
                     if ("em" === e && t[0].startsWith("_")) return { before: "_", after: "_" };
                     if ("subtext" === e) return { before: k.exec(t.input)[1], after: "" };
-                    let n = E["link" === e ? "url" : e];
+                    let n = y["link" === e ? "url" : e];
                     if ("inlineStyle" === n.type) return n;
                     throw Error("Slate: rule must be an inlineStyle");
                 })(a, u),
@@ -246,12 +246,12 @@ function L(e, t, n, l, r) {
                     type: a,
                 });
             return (
-                (l = F({ result: e, sourceText: t, syntaxCharacters: n, pos: l, attributes: o })),
+                (l = W({ result: e, sourceText: t, syntaxCharacters: n, pos: l, attributes: o })),
                 r.push(a),
-                (l = W(e, t, s ?? "", l, r)),
+                (l = F(e, t, s ?? "", l, r)),
                 r.pop(),
-                (l = F({ result: e, sourceText: t, syntaxCharacters: i, pos: l, attributes: c })),
-                G(t, l)
+                (l = W({ result: e, sourceText: t, syntaxCharacters: i, pos: l, attributes: c })),
+                B(t, l)
             );
         }
         default:
@@ -291,18 +291,18 @@ function U(e, t) {
 function V(e) {
     return "text" === e.type && "string" == typeof e.content && "" === e.content.trim();
 }
-function W(e, t, n, l, i) {
+function F(e, t, n, l, i) {
     return (
         "string" == typeof n
-            ? (l = B({ result: e, sourceText: t, text: n, originalStart: l, attributes: i, data: null }))
+            ? (l = G({ result: e, sourceText: t, text: n, originalStart: l, attributes: i, data: null }))
             : (n instanceof Array || (n = [n]),
               n.forEach((n) => {
                   l = L(e, t, n, l, i);
               })),
-        G(t, l)
+        B(t, l)
     );
 }
-function F(e) {
+function W(e) {
     let { result: t, sourceText: n, syntaxCharacters: l, pos: i, attributes: r } = e;
     if (l.length > 0) {
         let e = n.indexOf(l, i);
@@ -312,9 +312,9 @@ function F(e) {
     }
     return i;
 }
-function B(e) {
+function G(e) {
     let { result: t, sourceText: n, text: l, originalStart: i, attributes: r, data: s } = e,
-        a = G(n, i);
+        a = B(n, i);
     for (; "\n" === l.charAt(0) || " " === l.charAt(0);) l = l.substring(1);
     let o = n.indexOf(l, a);
     if ((o !== a ? (a = i = H(t, n, a, o)) : "\\" === l && "\\" === n.charAt(o + 1) && (o++, (i = ++a)), o !== a))
@@ -323,7 +323,7 @@ function B(e) {
         c = n.substring(i, u);
     return (t.push({ text: c, attributes: r.slice(), start: i, data: s }), u);
 }
-function G(e, t) {
+function B(e, t) {
     for (; "\n" === e.charAt(t) || " " === e.charAt(t);) t++;
     return t;
 }
@@ -334,8 +334,8 @@ function K(e, t, n) {
 function H(e, t, n, l) {
     for (; n < l;)
         if (A.has(t[n]))
-            ((n = F({ result: e, sourceText: t, syntaxCharacters: t[n], pos: n, attributes: ["syntaxBefore"] })),
-                (n = G(t, n)));
+            ((n = W({ result: e, sourceText: t, syntaxCharacters: t[n], pos: n, attributes: ["syntaxBefore"] })),
+                (n = B(t, n)));
         else break;
     return n;
 }
@@ -352,7 +352,7 @@ if ((n(827669), n(654821), !r.KE._addedDiscordOverrides)) {
             for (let n of e(t, i)) yield n;
             return;
         }
-        n = X.isPoint(s)
+        n = Y.isPoint(s)
             ? o
                 ? { anchor: s, focus: q.start(t, []) }
                 : { anchor: s, focus: q.end(t, []) }
@@ -365,21 +365,21 @@ if ((n(827669), n(654821), !r.KE._addedDiscordOverrides)) {
             g = o ? p : f,
             x = o ? f : p,
             S = !1;
-        function* E(n) {
+        function* y(n) {
             let [s, h] = n,
                 f = h.length,
-                p = Y.isAncestor(h, c.path),
-                g = Y.isAncestor(h, d.path),
+                p = X.isAncestor(h, c.path),
+                g = X.isAncestor(h, d.path),
                 x = p ? c.path[f] : 0,
-                y = g ? d.path[f] : s.children.length - 1,
-                C = o ? y : x,
-                A = o ? x : y;
+                E = g ? d.path[f] : s.children.length - 1,
+                C = o ? E : x,
+                A = o ? x : E;
             for (let n = C; !S && (!o ? n <= A : n >= A); n += m) {
                 let m = s.children[n],
-                    f = Y.child(h, n);
+                    f = X.child(h, n);
                 if ($.isElement(m)) {
                     let e = o ? d.path : c.path;
-                    if (!(Y.equals(f, e) || Y.isAncestor(f, e))) {
+                    if (!(X.equals(f, e) || X.isAncestor(f, e))) {
                         let e = t.isVoid(m);
                         if ("line" === a && $.isElement(m) && !e) {
                             (null != l && (yield l, (l = void 0)), (S = !0));
@@ -387,14 +387,14 @@ if ((n(827669), n(654821), !r.KE._addedDiscordOverrides)) {
                         }
                         if (!u && e) continue;
                     }
-                    for (let e of E([m, f])) yield e;
+                    for (let e of y([m, f])) yield e;
                 } else if (Z.isText(m))
                     if ("line" === a) l = { path: f, offset: o ? 0 : m.text.length };
                     else if (0 === m.text.length) yield { path: f, offset: 0 };
                     else {
                         let n = r.KE.range(t, f);
-                        for (let l of (Y.equals(f, c.path) && (n.anchor = c),
-                        Y.equals(f, d.path) && (n.focus = d),
+                        for (let l of (X.equals(f, c.path) && (n.anchor = c),
+                        X.equals(f, d.path) && (n.focus = d),
                         e(t, { ...i, at: n })))
                             yield l;
                     }
@@ -402,7 +402,7 @@ if ((n(827669), n(654821), !r.KE._addedDiscordOverrides)) {
             "line" === a && $.isElement(s) && !t.isVoid(s) && (null != l && (yield l, (l = void 0)), (S = !0));
         }
         "line" === a && (yield o ? d : c);
-        for (let e = g; !S && (!o ? e <= x : e >= x); e += m) for (let t of E(h[e])) yield t;
+        for (let e = g; !S && (!o ? e <= x : e >= x); e += m) for (let t of y(h[e])) yield t;
     };
     let t = s.rL.findDocumentOrShadowRoot;
     ((s.rL.findDocumentOrShadowRoot = (e) => e.windowContext?.renderWindow.document ?? t(e)),
@@ -461,7 +461,7 @@ let q = {
                 let [n, l] = J.edges(e.selection),
                     i = q.after(e, n, { unit: "offset" }),
                     r = q.before(e, l, { unit: "offset" });
-                if (null == i || null == r || !X.equals(i, r)) return null;
+                if (null == i || null == r || !Y.equals(i, r)) return null;
                 t = i;
             } else t = e.selection.anchor;
             return null == t ? null : q.getParentVoid(e, t);
@@ -482,8 +482,8 @@ let q = {
                 i = q.nodes(e, { at: t, mode: "lowest", match: (e) => Z.isText(e) }),
                 r = "";
             for (let [e, t] of i) {
-                let i = Y.equals(t, n.path) ? n.offset : 0,
-                    s = Y.equals(t, l.path) ? l.offset : 0;
+                let i = X.equals(t, n.path) ? n.offset : 0,
+                    s = X.equals(t, l.path) ? l.offset : 0;
                 r += e.text.substring(i, s);
             }
             return r;
@@ -518,7 +518,7 @@ let q = {
         },
         getSelectionOverlap(e, t) {
             if (null == e.selection) return { anchor: null, focus: null };
-            if (Y.isPath(t)) {
+            if (X.isPath(t)) {
                 let n = q.range(e, t),
                     [l] = q.node(e, t);
                 if ($.isElement(l)) {
@@ -531,14 +531,14 @@ let q = {
                 i = null,
                 r = null;
             return (
-                X.equals(e.selection.anchor, n)
+                Y.equals(e.selection.anchor, n)
                     ? (i = "start")
-                    : X.equals(e.selection.anchor, l)
+                    : Y.equals(e.selection.anchor, l)
                       ? (i = "end")
                       : J.includes(t, e.selection.anchor) && (i = "inside"),
-                X.equals(e.selection.focus, n)
+                Y.equals(e.selection.focus, n)
                     ? (r = "start")
-                    : X.equals(e.selection.focus, l)
+                    : Y.equals(e.selection.focus, l)
                       ? (r = "end")
                       : J.includes(t, e.selection.focus) && (r = "inside"),
                 { anchor: i, focus: r }
@@ -607,7 +607,7 @@ let q = {
                                         a = {
                                             originalMatch: { index: 0, 0: "" },
                                             type: "paragraph",
-                                            content: (n ? w : R)(s, !0, {
+                                            content: (n ? O : R)(s, !0, {
                                                 returnMentionIds: !0,
                                                 disableAutoBlockNewlines: !0,
                                                 guildId: t,
@@ -654,33 +654,33 @@ let q = {
         },
     },
     Z = { ...r.EY },
-    Y = {
+    X = {
         ...r.wA,
-        isFirstEditorBlock: (e) => Y.equals(e, z.Xg),
-        isFirstEditorText: (e) => Y.equals(e, z.fP),
-        isFirstChild: (e, t) => Y.equals(t, Y.child(e, 0)),
+        isFirstEditorBlock: (e) => X.equals(e, z.Xg),
+        isFirstEditorText: (e) => X.equals(e, z.fP),
+        isFirstChild: (e, t) => X.equals(t, X.child(e, 0)),
         child: (e, t) => [...e, t],
     },
-    X = {
+    Y = {
         ...r.bR,
         start(e) {
             let [, t] = e;
-            return { path: Y.child(t, 0), offset: 0 };
+            return { path: X.child(t, 0), offset: 0 };
         },
         end(e) {
             let [t, n] = e,
                 l = t.children[t.children.length - 1];
-            return { path: Y.child(n, t.children.length - 1), offset: Z.isText(l) ? l.text.length : 0 };
+            return { path: X.child(n, t.children.length - 1), offset: Z.isText(l) ? l.text.length : 0 };
         },
         isAtStart(e, t) {
-            return X.equals(e, this.start(t));
+            return Y.equals(e, this.start(t));
         },
         isAtEnd(e, t) {
-            return X.equals(e, this.end(t));
+            return Y.equals(e, this.end(t));
         },
         clamp(e, t) {
             let [n, l] = J.edges(t);
-            return (X.isBefore(e, n) && (e = n), X.isAfter(e, l) && (e = l), e);
+            return (Y.isBefore(e, n) && (e = n), Y.isAfter(e, l) && (e = l), e);
         },
     },
     J = {
@@ -690,14 +690,14 @@ let q = {
             let [t, n] = e,
                 l = t.children[t.children.length - 1];
             return {
-                anchor: { path: Y.child(n, 0), offset: 0 },
-                focus: { path: Y.child(n, t.children.length - 1), offset: Z.isText(l) ? l.text.length : 0 },
+                anchor: { path: X.child(n, 0), offset: 0 },
+                focus: { path: X.child(n, t.children.length - 1), offset: Z.isText(l) ? l.text.length : 0 },
             };
         },
         clamp(e, t) {
             let [n, l] = J.edges(e),
                 [i, r] = J.edges(t);
-            return (X.isBefore(n, i) && (n = i), X.isAfter(l, r) && (l = r), J.isForward(e))
+            return (Y.isBefore(n, i) && (n = i), Y.isAfter(l, r) && (l = r), J.isForward(e))
                 ? { anchor: n, focus: l }
                 : { anchor: l, focus: n };
         },
@@ -745,7 +745,7 @@ let ei = {
         let i = q.start(e, l[1]),
             r = Array.from(q.positions(e, { at: { anchor: i, focus: t } })),
             s = el(e, t, r, !0);
-        if (n && X.equals(t, s) && !X.isAtEnd(t, l)) {
+        if (n && Y.equals(t, s) && !Y.isAtEnd(t, l)) {
             let n = q.after(e, t);
             if (null == n) return s;
             s = el(e, n, r, !0);
@@ -758,7 +758,7 @@ let ei = {
         let i = q.end(e, l[1]),
             r = Array.from(q.positions(e, { at: { anchor: t, focus: i } })),
             s = el(e, t, r, !1);
-        if (n && X.equals(t, s) && !X.isAtEnd(t, l)) {
+        if (n && Y.equals(t, s) && !Y.isAtEnd(t, l)) {
             let n = q.after(e, t);
             if (null == n) return s;
             s = el(e, n, r, !1);

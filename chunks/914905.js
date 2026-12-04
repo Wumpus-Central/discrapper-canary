@@ -15,23 +15,23 @@ var l = n(477900),
     g = n(478531),
     x = n(607470),
     S = n(274652),
-    E = n(256905),
-    y = n(302031),
+    y = n(256905),
+    E = n(302031),
     C = n(734057),
     A = n(515718),
     I = n(851023),
     b = n(198554),
-    v = n(792996),
-    N = n(636107),
+    N = n(792996),
+    v = n(636107),
     T = n(429955);
 let k = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "video/quicktime", "video/mp4"];
 function j(e) {
     let { alt: t, spoiler: n, renderContent: r, size: a } = e,
         [o, u] = i.useState(!1);
-    return (0, l.jsx)(y.Bs.Provider, {
+    return (0, l.jsx)(E.Bs.Provider, {
         value: !n,
-        children: (0, l.jsx)(y.Ay, {
-            type: y.Ay.Types.ATTACHMENT,
+        children: (0, l.jsx)(E.Ay, {
+            type: E.Ay.Types.ATTACHMENT,
             onReveal: () => u(!0),
             className: s()(T.spoilerContainer, {
                 [T.sizeXSmall]: a === b.L.XSMALL,
@@ -46,12 +46,12 @@ function j(e) {
                             className: T.tags,
                             children: [
                                 null != t && "" !== t
-                                    ? (0, l.jsx)("span", { className: T.altTag, children: v.intl.string(v.t.QEW81z) })
+                                    ? (0, l.jsx)("span", { className: T.altTag, children: N.intl.string(N.t.QEW81z) })
                                     : null,
                                 o && n
                                     ? (0, l.jsx)("span", {
                                           className: T.altTag,
-                                          children: v.intl.string(v.t["F+x38C"]),
+                                          children: N.intl.string(N.t["F+x38C"]),
                                       })
                                     : null,
                             ],
@@ -104,17 +104,17 @@ function _(e) {
         ),
         g = i.useCallback(() => {
             null != c &&
-                (0, E.R)({
+                (0, y.R)({
                     location: "ChannelAttachmentUpload",
                     items: [{ type: "IMAGE", url: c }],
                     shouldHideMediaOptions: !0,
                 });
         }, [c]),
-        x = t?.name != null ? t.name : v.intl.string(v.t.lduvqL),
+        x = t?.name != null ? t.name : N.intl.string(N.t.lduvqL),
         S =
             null != n && "" !== n
-                ? v.intl.formatToPlainString(v.t["8TRAzR"], { filename: x, alt: n })
-                : v.intl.formatToPlainString(v.t.lXoOEZ, { filename: x });
+                ? N.intl.formatToPlainString(N.t["8TRAzR"], { filename: x, alt: n })
+                : N.intl.formatToPlainString(N.t.lXoOEZ, { filename: x });
     return (0, l.jsx)("div", {
         onMouseEnter: u,
         className: s()(T.mediaContainer, { [T.imageSmall]: f }),
@@ -190,11 +190,11 @@ function R(e) {
         })
     );
 }
-function w(e) {
+function O(e) {
     let { upload: t, size: n = b.L.MEDIUM, onMouseEnter: r, clip: a, guildId: o } = e,
         [c, d] = i.useState(!1);
     return t.isPreparing
-        ? (0, l.jsx)(u.E, { variant: "body-sm/normal", children: v.intl.string(v.t.jfKTes) })
+        ? (0, l.jsx)(u.E, { variant: "body-sm/normal", children: N.intl.string(N.t.jfKTes) })
         : t.isImage && t.item.platform === S.x.WEB
           ? (0, l.jsx)(_, { file: t.item.file, alt: t.description, spoiler: t.spoiler, size: n, onMouseEnter: r })
           : !c && t.isVideo && t.item.platform === S.x.WEB
@@ -218,7 +218,7 @@ function w(e) {
                   children: (0, l.jsx)("div", {
                       className: T.tags,
                       children: t.spoiler
-                          ? (0, l.jsx)("span", { className: T.altTag, children: v.intl.string(v.t["F+x38C"]) })
+                          ? (0, l.jsx)("span", { className: T.altTag, children: N.intl.string(N.t["F+x38C"]) })
                           : null,
                   }),
               });
@@ -235,8 +235,8 @@ n.d(
                     keyboardModeEnabled: g,
                     label: x,
                     size: S = b.L.MEDIUM,
-                    canEdit: E = !0,
-                    hideFileName: y = !1,
+                    canEdit: y = !0,
+                    hideFileName: E = !1,
                     clip: A,
                 } = e,
                 k = null != A,
@@ -245,7 +245,7 @@ n.d(
             function R() {
                 p.A.remove(t, o.id, r);
             }
-            function O(e) {
+            function w(e) {
                 (e.stopPropagation(), k)
                     ? (0, c.mM)(async () => {
                           let { default: e } = await Promise.all([
@@ -309,10 +309,10 @@ n.d(
             return (0, l.jsxs)(b.A, {
                 actions: (0, l.jsxs)(i.Fragment, {
                     children: [
-                        E
+                        y
                             ? (0, l.jsx)(I.A, {
                                   className: s()({ [T.action]: j }),
-                                  tooltip: k ? v.intl.string(v.t.MYgdY2) : v.intl.string(v.t.cuurzA),
+                                  tooltip: k ? N.intl.string(N.t.MYgdY2) : N.intl.string(N.t.cuurzA),
                                   onClick: () => {
                                       p.A.update(t, o.id, r, { spoiler: !o.spoiler });
                                   },
@@ -329,11 +329,11 @@ n.d(
                                         }),
                               })
                             : null,
-                        E
+                        y
                             ? (0, l.jsx)(I.A, {
                                   className: s()({ [T.action]: j }),
-                                  tooltip: k ? v.intl.string(N.default.V8YlF7) : v.intl.string(v.t.Y8ujqr),
-                                  onClick: O,
+                                  tooltip: k ? N.intl.string(v.default.V8YlF7) : N.intl.string(N.t.Y8ujqr),
+                                  onClick: w,
                                   children: (0, l.jsx)(m.PencilIcon, {
                                       size: "xs",
                                       color: "currentColor",
@@ -343,7 +343,7 @@ n.d(
                             : null,
                         (0, l.jsx)(I.A, {
                             className: s()({ [T.action]: j }),
-                            tooltip: k ? v.intl.string(v.t.MskAXa) : v.intl.string(v.t.vN7REz),
+                            tooltip: k ? N.intl.string(N.t.MskAXa) : N.intl.string(N.t.vN7REz),
                             onClick: R,
                             dangerous: !0,
                             children: (0, l.jsx)(f.TrashIcon, {
@@ -357,13 +357,13 @@ n.d(
                 draftType: r,
                 id: o.id,
                 channelId: t,
-                handleEditModal: O,
+                handleEditModal: w,
                 keyboardModeEnabled: g,
                 size: S,
                 className: s()({ [T.attachmentItemSmall]: j }),
                 children: [
-                    (0, l.jsx)(w, { upload: o, size: S, clip: A, guildId: _ }),
-                    !y &&
+                    (0, l.jsx)(O, { upload: o, size: S, clip: A, guildId: _ }),
+                    !E &&
                         (0, l.jsx)("div", {
                             className: T.filenameContainer,
                             "aria-hidden": !0,
@@ -376,6 +376,6 @@ n.d(
                 ],
             });
         },
-        J: w,
+        J: O,
     },
 );

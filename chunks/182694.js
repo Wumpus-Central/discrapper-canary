@@ -24,30 +24,30 @@ n.d(
             let { listRef: t, collapsedSections: n, setCollapsedSections: a } = e,
                 m = (0, s.bG)([l.Ay], () => l.Ay.useReducedMotion, []),
                 [f, g] = i.useState(() => new Map()),
-                E = i.useRef(new Map()),
-                h = i.useRef(new Set()),
+                h = i.useRef(new Map()),
+                E = i.useRef(new Set()),
                 I = i.useRef(null),
                 p = i.useRef(new Map()),
                 A = i.useRef(n);
             i.useLayoutEffect(() => {
                 A.current = n;
             }, [n]);
-            let x = i.useCallback((e) => {
-                    (clearTimeout(E.current.get(e)),
-                        E.current.delete(e),
+            let y = i.useCallback((e) => {
+                    (clearTimeout(h.current.get(e)),
+                        h.current.delete(e),
                         g((t) => {
                             if (!t.has(e)) return t;
                             let n = new Map(t);
                             return (n.delete(e), n);
                         }));
                 }, []),
-                y = i.useCallback((e, t, n, i) => {
-                    (clearTimeout(E.current.get(e)),
+                x = i.useCallback((e, t, n, i) => {
+                    (clearTimeout(h.current.get(e)),
                         g((n) => new Map(n).set(e, t)),
-                        E.current.set(
+                        h.current.set(
                             e,
                             setTimeout(() => {
-                                (E.current.delete(e), i());
+                                (h.current.delete(e), i());
                             }, n),
                         ));
                 }, []),
@@ -110,9 +110,9 @@ n.d(
                 }
             }, [n, t]),
                 i.useEffect(() => {
-                    let e = E.current,
+                    let e = h.current,
                         t = p.current,
-                        n = h.current;
+                        n = E.current;
                     return () => {
                         (e.forEach((e) => clearTimeout(e)),
                             e.clear(),
@@ -122,12 +122,12 @@ n.d(
                 }, [a]));
             let N = i.useCallback(
                 (e, t) => {
-                    if ("closing" === f.get(e)) return (h.current.delete(e), y(e, "opening", 320, () => x(e)), !0);
+                    if ("closing" === f.get(e)) return (E.current.delete(e), x(e, "opening", 320, () => y(e)), !0);
                     let i = n.has(e),
                         s = !m && t >= 0;
                     if (i) {
                         let i = new Set(n);
-                        return (i.delete(e), s && (_(t), y(e, "opening", 320, () => x(e))), a(i), !0);
+                        return (i.delete(e), s && (_(t), x(e, "opening", 320, () => y(e))), a(i), !0);
                     }
                     let l = () => {
                         t >= 0 && j(t);
@@ -136,15 +136,15 @@ n.d(
                     };
                     return (
                         s
-                            ? (h.current.add(e),
-                              y(e, "closing", 120, () => {
-                                  (h.current.delete(e), _(t), l(), x(e));
+                            ? (E.current.add(e),
+                              x(e, "closing", 120, () => {
+                                  (E.current.delete(e), _(t), l(), y(e));
                               }))
                             : l(),
                         !1
                     );
                 },
-                [n, f, m, _, j, y, x, a],
+                [n, f, m, _, j, x, y, a],
             );
             return {
                 toggleSection: N,

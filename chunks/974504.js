@@ -10,12 +10,12 @@ var i = n(477900),
     m = n(732139),
     f = n(522174),
     g = n(792996),
-    E = n(259672);
-let h = ["--custom-inspector-glow-color-1", "--custom-inspector-glow-color-2", "--custom-inspector-glow-color-3"],
+    h = n(259672);
+let E = ["--custom-inspector-glow-color-1", "--custom-inspector-glow-color-2", "--custom-inspector-glow-color-3"],
     I = !1;
 function p() {
     if (!I && "u" > typeof CSS && null != CSS.registerProperty)
-        for (let e of ((I = !0), h))
+        for (let e of ((I = !0), E))
             try {
                 CSS.registerProperty({ name: e, syntax: "<color>", inherits: !1, initialValue: "transparent" });
             } catch {
@@ -26,11 +26,11 @@ function A(e) {
     let { emojiSubCategory: t } = e,
         n = t === m.tm.TOP_GUILD_EMOJI;
     return (0, i.jsxs)("div", {
-        className: r()(E.qS, n ? E.S7 : E.lD),
+        className: r()(h.qS, n ? h.S7 : h.lD),
         children: [
             n
-                ? (0, i.jsx)(u.FireIcon, { size: "custom", color: "currentColor", className: E.rF })
-                : (0, i.jsx)(d.SparklesIcon, { size: "custom", color: "currentColor", className: E.rF }),
+                ? (0, i.jsx)(u.FireIcon, { size: "custom", color: "currentColor", className: h.rF })
+                : (0, i.jsx)(d.SparklesIcon, { size: "custom", color: "currentColor", className: h.rF }),
             (0, i.jsx)(a.E, {
                 variant: "body-sm/semibold",
                 color: "none",
@@ -51,53 +51,53 @@ n.d(
                 titlePrimary: u,
                 titleSecondary: d,
                 isFavorite: I = !1,
-                isLocked: x = !1,
-                glowColors: y,
+                isLocked: y = !1,
+                glowColors: x,
                 emojiSubCategory: _ = m.tm.NONE,
             } = e;
             return (
                 s.useEffect(p, []),
                 (0, i.jsxs)("div", {
-                    className: r()(E.qV, t),
+                    className: r()(h.qV, t),
                     children: [
-                        null != y
+                        null != x
                             ? (0, i.jsx)("div", {
-                                  className: E.ys,
+                                  className: h.ys,
                                   "aria-hidden": !0,
                                   children: (0, i.jsx)("div", {
-                                      className: E.Js,
+                                      className: h.Js,
                                       style:
-                                          y.length > 0
+                                          x.length > 0
                                               ? (function (e) {
                                                     let [t, n = t, i = n] = e;
-                                                    return { [h[0]]: t, [h[1]]: n, [h[2]]: i };
-                                                })(y)
+                                                    return { [E[0]]: t, [E[1]]: n, [E[2]]: i };
+                                                })(x)
                                               : void 0,
                                   }),
                               })
                             : null,
-                        (0, i.jsx)("div", { className: E.FZ, "aria-hidden": !0, children: n }),
+                        (0, i.jsx)("div", { className: h.FZ, "aria-hidden": !0, children: n }),
                         (0, i.jsxs)("div", {
-                            className: E.tC,
+                            className: h.tC,
                             children: [
                                 (0, i.jsx)(a.E, {
-                                    className: E.jn,
+                                    className: h.jn,
                                     variant: "body-md/medium",
                                     color: "text-default",
                                     children: u,
                                 }),
                                 null != d &&
                                     (0, i.jsx)(a.E, {
-                                        className: E.Fm,
+                                        className: h.Fm,
                                         variant: "body-xs/medium",
                                         color: "text-muted",
                                         children: d,
                                     }),
                             ],
                         }),
-                        x
+                        y
                             ? (0, i.jsx)("div", {
-                                  className: E.Gy,
+                                  className: h.Gy,
                                   children: (0, i.jsx)(o.LockIcon, {
                                       size: "custom",
                                       color: "currentColor",
@@ -109,7 +109,7 @@ n.d(
                             : null,
                         I
                             ? (0, i.jsx)("div", {
-                                  className: E.Gy,
+                                  className: h.Gy,
                                   children: (0, i.jsx)(c.StarIcon, {
                                       size: "custom",
                                       color: "currentColor",
@@ -120,7 +120,7 @@ n.d(
                               })
                             : null,
                         _ === m.tm.NONE
-                            ? null != l && (0, i.jsx)("div", { className: E.vK, "aria-hidden": !0, children: l })
+                            ? null != l && (0, i.jsx)("div", { className: h.vK, "aria-hidden": !0, children: l })
                             : (0, i.jsx)(A, { emojiSubCategory: _ }, _),
                     ],
                 })

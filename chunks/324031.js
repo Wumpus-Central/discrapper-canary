@@ -304,7 +304,7 @@ let N = {
 a(347661);
 let M = v.sx.slice(0, 5),
     P = [8, 6, 5, 4, 3];
-function U(e) {
+function L(e) {
     let { memberIds: t, gameIds: a = M, entryCount: l = P.length, totalUsers: s = 42, totalGames: n = 89 } = e,
         r = (0 === t.length ? [] : P.slice(0, l)).map((e, l) => ({
             application_id: a[l % a.length],
@@ -318,7 +318,7 @@ function U(e) {
         total_games: 0 === r.length ? 0 : n,
     };
 }
-let L = w("popular-games", x.a.POPULAR_GAMES, 0, 0);
+let U = w("popular-games", x.a.POPULAR_GAMES, 0, 0);
 function O(e) {
     let { label: t, className: a, children: s } = e;
     return (0, l.jsxs)("div", {
@@ -362,13 +362,13 @@ let C = {
                     });
                 a =
                     "few" === n
-                        ? U({ memberIds: d, entryCount: 2, totalUsers: 6, totalGames: 2 })
+                        ? L({ memberIds: d, entryCount: 2, totalUsers: 6, totalGames: 2 })
                         : "empty" === n
-                          ? U({ memberIds: d, entryCount: 2, totalUsers: 2 })
-                          : U({ memberIds: d, entryCount: 5 });
+                          ? L({ memberIds: d, entryCount: 2, totalUsers: 2 })
+                          : L({ memberIds: d, entryCount: 5 });
                 let o = (0, l.jsx)(f.P, {
                     guildId: r,
-                    widget: L,
+                    widget: U,
                     guildSpaceMode: "view",
                     hydration:
                         "loading" === n

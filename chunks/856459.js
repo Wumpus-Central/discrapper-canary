@@ -10,23 +10,23 @@ var i = n(477900),
     m = n(866665),
     f = n(408278),
     g = n(789645),
-    E = n(240248),
-    h = n(49999),
+    h = n(240248),
+    E = n(49999),
     I = n(997758),
     p = n(792996),
     A = n(857913),
-    x = n(298079);
-let y = (0, E.xI)(l.A.space.PX_128) - 1;
+    y = n(298079);
+let x = (0, h.xI)(l.A.space.PX_128) - 1;
 n.d(
     t,
     {},
     {
         A: function (e) {
             let { onViewEmojiPacks: t, onDismiss: n } = e,
-                E = s.useId();
+                h = s.useId();
             return (0, i.jsxs)(r.B, {
                 as: "section",
-                "aria-labelledby": E,
+                "aria-labelledby": h,
                 className: A.vK,
                 direction: "horizontal",
                 align: "center",
@@ -59,7 +59,7 @@ n.d(
                                                 size: "xs",
                                             }),
                                             (0, i.jsx)(o.D, {
-                                                id: E,
+                                                id: h,
                                                 variant: "body-sm/semibold",
                                                 color: "text-default",
                                                 children: p.intl.string(I.default["0+5+Oy"]),
@@ -80,14 +80,14 @@ n.d(
                                 variant: "secondary",
                                 text: p.intl.string(I.default.Nj8Y3C),
                                 onClick: function () {
-                                    (n(h.i.TAKE_ACTION), t());
+                                    (n(E.i.TAKE_ACTION), t());
                                 },
                             }),
                         ],
                     }),
                     (0, i.jsx)("div", {
                         className: A.Sl,
-                        children: (0, i.jsx)("img", { alt: "", className: A.Qw, src: x.A }),
+                        children: (0, i.jsx)("img", { alt: "", className: A.Qw, src: y.A }),
                     }),
                     (0, i.jsx)("div", {
                         className: A.VN,
@@ -98,13 +98,13 @@ n.d(
                                 icon: g.XSmallIcon,
                                 size: "sm",
                                 variant: "icon-only",
-                                onClick: () => n(h.i.USER_DISMISS),
+                                onClick: () => n(E.i.USER_DISMISS),
                             }),
                         }),
                     }),
                 ],
             });
         },
-        D: y,
+        D: x,
     },
 );

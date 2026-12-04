@@ -29,14 +29,14 @@ let S = function (e) {
             children: s,
             actions: g,
             handleEditModal: S,
-            keyboardModeEnabled: E,
-            onKeyDown: y,
+            keyboardModeEnabled: y,
+            onKeyDown: E,
             draftType: C,
             size: A = 1,
             ref: I,
         } = e,
         b = r.useRef(null),
-        { onFocus: v, ...N } = (0, o.rm)(t),
+        { onFocus: N, ...v } = (0, o.rm)(t),
         { handleFocus: T, handleBlur: k } = (function (e) {
             let [t, n] = (0, r.useState)(!1);
             return {
@@ -55,12 +55,12 @@ let S = function (e) {
                 ),
                 isFocused: t,
             };
-        })(v),
+        })(N),
         j = 0 === A,
         _ = null != g;
     return (0, i.jsx)(u.vN, {
         children: (0, i.jsx)("li", {
-            ...N,
+            ...v,
             onFocus: T,
             onBlur: k,
             onClick: function (e) {
@@ -70,7 +70,7 @@ let S = function (e) {
                 }
             },
             onKeyDown: function (e) {
-                if (E) {
+                if (y) {
                     switch (e.which) {
                         case m.Ks6.D:
                             (e.preventDefault(), c.A.remove(n, t, C));
@@ -87,7 +87,7 @@ let S = function (e) {
                             if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
                             (e.preventDefault(), h._.dispatchToLastSubscribed(m.jej.FOCUS_MESSAGES, { atEnd: !0 }));
                     }
-                    y?.(e);
+                    E?.(e);
                 }
             },
             className: a()(p.Se, l),

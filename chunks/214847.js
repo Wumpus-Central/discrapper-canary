@@ -1,4 +1,4 @@
-e.r(
+_.r(
     (t.exports = {
         wordmark: "wordmark_53vI71",
         sm: "sm_53vI71",

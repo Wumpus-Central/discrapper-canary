@@ -21,13 +21,13 @@ n.d(
                 {
                     className: s,
                     guild: r,
-                    isSelected: E = !0,
-                    shouldAnimate: h = !0,
+                    isSelected: h = !0,
+                    shouldAnimate: E = !0,
                     isLocked: I = !1,
                     size: p = 40,
                 } = e,
-                A = (0, u.Iv)(r, p, h && E),
-                x = (0, u.Rb)(r);
+                A = (0, u.Iv)(r, p, E && h),
+                y = (0, u.Rb)(r);
             return (0, i.jsxs)("div", {
                 className: l()(d.Vs, s),
                 children: [
@@ -42,9 +42,9 @@ n.d(
                                       style: {
                                           "--custom-guild-acronym-scale":
                                               ((t = g.filter((e) => c.iu[e] <= p).pop() ?? c.DN.SMOL),
-                                              Math.min(1, ((n = c.s[t])[x.length] ?? n[n.length - 1]) / f)),
+                                              Math.min(1, ((n = c.s[t])[y.length] ?? n[n.length - 1]) / f)),
                                       },
-                                      children: x,
+                                      children: y,
                                   })
                                 : (0, i.jsx)("img", { alt: r.name, src: A, className: d.Sl }),
                     }),

@@ -11,8 +11,8 @@ var s = n(803805),
     m = n(415078),
     f = n(632941),
     g = n(801601);
-let E = (0, d.xI)(l.A.space.PX_8);
-function h(e) {
+let h = (0, d.xI)(l.A.space.PX_8);
+function E(e) {
     return e.id ?? e.url;
 }
 function I(e) {
@@ -28,7 +28,7 @@ n.d(
         JB: function (e) {
             let { items: t } = e;
             return (0, i.jsx)(m.A, {
-                items: t.slice(0, 3).map((e) => (0, i.jsx)(I, { item: e }, h(e))),
+                items: t.slice(0, 3).map((e) => (0, i.jsx)(I, { item: e }, E(e))),
                 totalCount: t.length,
                 framed: !0,
             });
@@ -46,11 +46,11 @@ n.d(
                 });
         },
         WZ: [133, 100, 56, 100, 120, 80, 100, 60, 133, 100, 90, 110],
-        j$: E,
+        j$: h,
         ow: function (e) {
             let { style: t } = e;
             return (0, i.jsx)("div", { className: f.T, style: t });
         },
-        se: h,
+        se: E,
     },
 );

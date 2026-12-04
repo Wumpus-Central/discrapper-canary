@@ -28,7 +28,7 @@ var m = n(503698),
     x = n(834730),
     p = n(779300),
     j = n(835792);
-function f(e) {
+function g(e) {
     let { variant: t, media: n, alt: l } = e;
     return null != n
         ? (0, s.jsx)(x.E, {
@@ -43,15 +43,15 @@ function f(e) {
           })
         : null;
 }
-var g = n(436385);
+var f = n(436385);
 function v(e) {
     let { width: t, variant: n, className: l } = e;
     return (0, s.jsx)(x.E, {
         variant: n ?? "body-md/normal",
         children: (0, s.jsx)("div", {
-            className: h()(g.z, l),
+            className: h()(f.z, l),
             style: null != t ? { "--skeleton-text-width": t } : void 0,
-            children: (0, s.jsx)("div", { className: g.v }),
+            children: (0, s.jsx)("div", { className: f.v }),
         }),
     });
 }
@@ -68,15 +68,15 @@ function I(e) {
             hideLabel: c = !1,
         } = e,
         { resolveFieldValue: u, numberFormat: m, renderText: j } = d(),
-        g = (0, p.Hx)(t, u, m, a, c);
-    if ("hidden" === g.status) return null;
-    if ("skeleton" === g.status) return (0, s.jsx)(v, { variant: n, className: i });
-    let I = null != g.icon ? (0, s.jsx)(f, { media: g.icon, variant: n }) : null;
+        f = (0, p.Hx)(t, u, m, a, c);
+    if ("hidden" === f.status) return null;
+    if ("skeleton" === f.status) return (0, s.jsx)(v, { variant: n, className: i });
+    let I = null != f.icon ? (0, s.jsx)(g, { media: f.icon, variant: n }) : null;
     return (0, s.jsxs)("div", {
         className: h()(N.k, i),
         children: [
             null != I && "left" === o ? I : null,
-            (0, s.jsx)(x.E, { variant: n, color: l, lineClamp: r, children: j?.(g.text) ?? g.text }),
+            (0, s.jsx)(x.E, { variant: n, color: l, lineClamp: r, children: j?.(f.text) ?? f.text }),
             null != I && "right" === o ? I : null,
         ],
     });
@@ -106,26 +106,26 @@ function C(e) {
     return (0, s.jsx)("div", { className: h()(A.z, t) });
 }
 var T = n(398251),
-    _ = n(836032);
-function y(e) {
+    y = n(836032);
+function _(e) {
     let { small: t = !1, image: n } = e;
     return (0, s.jsxs)("div", {
-        className: h()(_.kL, { [_.PG]: t }),
+        className: h()(y.kL, { [y.PG]: t }),
         children: [
             (0, s.jsxs)("div", {
-                className: _.Qs,
+                className: y.Qs,
                 children: [
-                    (0, s.jsx)("div", { className: _.wx }),
-                    (0, s.jsx)("div", { className: _.yF }),
+                    (0, s.jsx)("div", { className: y.wx }),
+                    (0, s.jsx)("div", { className: y.yF }),
                     (0, s.jsxs)("div", {
-                        className: _.M1,
+                        className: y.M1,
                         children: [
-                            (0, s.jsx)("div", { className: _.dJ }),
-                            (0, s.jsx)("div", { className: _.dJ }),
-                            (0, s.jsx)("div", { className: _.dJ }),
-                            (0, s.jsx)("div", { className: _.dJ }),
-                            (0, s.jsx)("div", { className: _.dJ }),
-                            (0, s.jsx)("div", { className: _.dJ }),
+                            (0, s.jsx)("div", { className: y.dJ }),
+                            (0, s.jsx)("div", { className: y.dJ }),
+                            (0, s.jsx)("div", { className: y.dJ }),
+                            (0, s.jsx)("div", { className: y.dJ }),
+                            (0, s.jsx)("div", { className: y.dJ }),
+                            (0, s.jsx)("div", { className: y.dJ }),
                         ],
                     }),
                 ],
@@ -139,7 +139,7 @@ function O(e) {
     let { small: t = !1 } = e,
         { surfaceConfig: n, resolveFieldValue: l } = d(),
         a = l(n.components.contained_image?.fields.image, [T.o.MEDIA]);
-    return (0, s.jsx)(y, {
+    return (0, s.jsx)(_, {
         small: t,
         image: (0, s.jsx)("div", {
             className: S.ZS,
@@ -164,7 +164,7 @@ var G = n(506619),
 function D(e) {
     let { surfaceConfig: t, resolveFieldValue: n } = d(),
         l = n(t.components.hero_image?.fields.image, [T.o.MEDIA]);
-    return (0, s.jsx)(y, {
+    return (0, s.jsx)(_, {
         ...e,
         image: (0, s.jsx)("div", {
             className: M.ZS,
@@ -386,7 +386,7 @@ function q(e) {
                                     children: r?.(o.value.text) ?? o.value.text,
                                 }),
                                 null != o.value.icon &&
-                                    (0, s.jsx)(f, { variant: "body-sm/medium", media: o.value.icon }),
+                                    (0, s.jsx)(g, { variant: "body-sm/medium", media: o.value.icon }),
                             ],
                         })
                       : (0, s.jsx)(v, { variant: "body-sm/medium", width: "8ch" }),

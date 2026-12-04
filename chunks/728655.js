@@ -11,13 +11,13 @@ var i = n(477900),
     m = n(175841),
     f = n(555704),
     g = n(406810),
-    E = n(48507),
-    h = n(165862),
+    h = n(48507),
+    E = n(165862),
     I = n(477782),
     p = n(554375),
     A = n(817281),
-    x = n(4703),
-    y = n(121681),
+    y = n(4703),
+    x = n(121681),
     _ = n(7584),
     j = n(964404),
     N = n(690521),
@@ -31,7 +31,7 @@ let O = u.A.convert.fromCodePoint("1f44b"),
         { order: C.h.NEWEST, label: S.default.L7XfA6, icon: m.SparklesIcon },
         { order: C.h.FREQUENT, label: S.default.rt73eS, icon: f.AnalyticsIcon },
         { order: C.h.RECENT, label: S.default["+ARzoH"], icon: g.ClockIcon },
-        { order: C.h.ALPHABETICAL, label: S.default.LzorWu, icon: E.LettersIcon },
+        { order: C.h.ALPHABETICAL, label: S.default.LzorWu, icon: h.LettersIcon },
     ];
 function R(e) {
     return N.Ay.getURL(O + e);
@@ -44,9 +44,9 @@ function P(e) {
     let { onClose: t, options: n } = e,
         s = "sticker" === n.type || n.showSortOptions,
         l = "emoji" === n.type,
-        r = (0, c.bG)([y.Ay], () => y.Ay.diversitySurrogate),
+        r = (0, c.bG)([x.Ay], () => x.Ay.diversitySurrogate),
         a = (0, c.bG)([j.Ay], () => j.Ay.emojiPickerSortOrder);
-    return (0, i.jsx)(h.W, {
+    return (0, i.jsx)(E.W, {
         navId: "expression-picker-options",
         onClose: t,
         onSelect: void 0,
@@ -89,7 +89,7 @@ function P(e) {
                                   {
                                       id: `skin-tone-${"" === e ? "default" : e}`,
                                       group: "emoji-skin-tone",
-                                      label: (0, x.r)(e),
+                                      label: (0, y.r)(e),
                                       leftIcon: (0, i.jsx)(L, { surrogate: e }),
                                       leadingAccessory: { type: "emoji", src: R(e) },
                                       checked: r === e,

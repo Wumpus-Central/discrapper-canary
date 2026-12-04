@@ -15,13 +15,13 @@ let m = s.memo(function (e) {
             onKeyDown: m,
             onFocus: f,
             autoFocus: g,
-            defaultSearchPlaceholder: E,
-            activeDescendant: h,
+            defaultSearchPlaceholder: h,
+            activeDescendant: E,
             ref: I,
         } = e,
         p = s.useRef(null),
         A = (0, c.RQ)((e) => e.searchQuery),
-        [x, y, _] = o.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], l.x),
+        [y, x, _] = o.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], l.x),
         j = s.useCallback(
             (e) => {
                 (o.Om.setActiveCategoryIndex("" === e ? 0 : -1),
@@ -41,7 +41,7 @@ let m = s.memo(function (e) {
             autoFocus: g,
             query: A,
             ref: p,
-            placeholder: y ?? E,
+            placeholder: x ?? h,
             onClear: N,
             onKeyDown: function (e) {
                 switch (e.key) {
@@ -58,14 +58,14 @@ let m = s.memo(function (e) {
             inputProps: {
                 role: "combobox",
                 "aria-label": d.intl.string(d.t.tCauZX),
-                "aria-haspopup": null != h ? "listbox" : "grid",
+                "aria-haspopup": null != E ? "listbox" : "grid",
                 "aria-autocomplete": "list",
-                "aria-controls": null != h ? (h.controlsId ?? void 0) : n,
+                "aria-controls": null != E ? (E.controlsId ?? void 0) : n,
                 "aria-expanded": !0,
-                ...(null != h
-                    ? { "aria-activedescendant": h.id ?? void 0 }
+                ...(null != E
+                    ? { "aria-activedescendant": E.id ?? void 0 }
                     : _
-                      ? { "aria-activedescendant": (0, r.Aq)(n, x.columnIndex, x.rowIndex) }
+                      ? { "aria-activedescendant": (0, r.Aq)(n, y.columnIndex, y.rowIndex) }
                       : void 0),
             },
         })

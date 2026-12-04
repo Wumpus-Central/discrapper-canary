@@ -12,8 +12,8 @@ var l = n(477900),
     x = n(43990),
     p = n(847374),
     j = n(866665),
-    f = n(778858),
-    g = n(565645),
+    g = n(778858),
+    f = n(565645),
     v = n(793574),
     N = n(688810),
     I = n(139286),
@@ -22,8 +22,8 @@ var l = n(477900),
     A = n(836039),
     C = n(490035),
     T = n(433716),
-    _ = n(695282),
-    y = n(624793),
+    y = n(695282),
+    _ = n(624793),
     S = n(731383),
     O = n(682163),
     R = n(714991),
@@ -59,10 +59,10 @@ let Q = (e) => {
         { id: o, icon: u, name: x } = n,
         p = z.Ay.getGuildIconURL({ id: o, icon: u, size: 32, canAnimate: !0 }),
         j = (s = s ?? !0) || n.isDiscoverable();
-    function f() {
+    function g() {
         n.isDiscoverable() ? (r(), (0, W.Z2)(o, {})) : s && (r(), (0, w.pX)(q.BVt.CHANNEL(o, L.Ay.getChannelId(o))));
     }
-    let g = n.isDiscoverable() && null != n.presenceCount;
+    let f = n.isDiscoverable() && null != n.presenceCount;
     return (0, l.jsxs)(b.A, {
         align: b.A.Align.CENTER,
         children: [
@@ -75,7 +75,7 @@ let Q = (e) => {
                     null != p && j
                         ? (0, l.jsxs)(m.D, {
                               "aria-label": x,
-                              onClick: f,
+                              onClick: g,
                               children: [(0, l.jsx)("img", { src: p, alt: "", className: Z.$f }), " :"],
                           })
                         : (0, l.jsx)(O.Ay, { size: O.Ay.Sizes.SMALL, className: Z.oi, guild: n }),
@@ -90,7 +90,7 @@ let Q = (e) => {
                             (0, l.jsx)(R.A, { guild: n, className: Z.n2 }),
                             j
                                 ? (0, l.jsx)(m.D, {
-                                      onClick: f,
+                                      onClick: g,
                                       className: Z.bM,
                                       children: (0, l.jsx)(h.D, {
                                           className: Z.J5,
@@ -106,7 +106,7 @@ let Q = (e) => {
                     }),
                     (0, l.jsx)(b.A, {
                         align: b.A.Align.CENTER,
-                        children: g
+                        children: f
                             ? ((t = !a && !s),
                               (0, l.jsxs)(l.Fragment, {
                                   children: [
@@ -119,7 +119,7 @@ let Q = (e) => {
                                       t
                                           ? (0, l.jsx)(m.D, {
                                                 className: Z.Ki,
-                                                onClick: f,
+                                                onClick: g,
                                                 children: (0, l.jsx)(d.E, {
                                                     variant: "body-xs/normal",
                                                     color: "text-link",
@@ -154,7 +154,7 @@ function ee(e) {
             expressionSourcePack: h,
             expressionSourceGuild: j,
             joinedEmojiSourceGuildRecord: E,
-            closePopout: _,
+            closePopout: y,
             onToggleShowMoreEmojis: O,
             guildEmoji: R,
             demoMode: w = !1,
@@ -210,7 +210,7 @@ function ee(e) {
             isDiscoverable: es,
             shouldHideRoleSubscriptionCTA: ec,
             onOpenPremiumSettings: () => {
-                (_(),
+                (y(),
                     V.default.track(q.HAw.PREMIUM_PROMOTION_OPENED, {
                         location_page: ea.page,
                         location_section: ea.section,
@@ -219,7 +219,7 @@ function ee(e) {
             },
         }),
         eh = el && er && !ec && ((ee && ei) || !ee),
-        ex = W && c === y.rV.PACK && null != h,
+        ex = W && c === _.rV.PACK && null != h,
         ep = em.emojiDescription,
         ej = (0, S.i)({
             emojiId: a.emojiId,
@@ -229,8 +229,8 @@ function ee(e) {
             nonce: L,
             demoMode: w,
         }),
-        ef = em.type === H.u.JOIN_GUILD,
-        eg = em.type === H.u.GET_PREMIUM,
+        eg = em.type === H.u.JOIN_GUILD,
+        ef = em.type === H.u.GET_PREMIUM,
         [ev, eN] = s.useState(!1),
         eI = es || (el && !en) || null != j;
     return (0, l.jsxs)(K.Uq, {
@@ -239,10 +239,10 @@ function ee(e) {
             (function () {
                 async function e() {
                     if (w || null == j || el) return;
-                    _();
+                    y();
                     let e = j.id;
                     try {
-                        (await f.A.joinGuild(e), f.A.transitionToGuildSync(e));
+                        (await g.A.joinGuild(e), g.A.transitionToGuildSync(e));
                     } catch {}
                 }
                 let t = !el && es;
@@ -251,7 +251,7 @@ function ee(e) {
                     children: [
                         (0, l.jsxs)(b.A, {
                             children: [
-                                (0, l.jsx)(g.A, {
+                                (0, l.jsx)(f.A, {
                                     className: Z.P$,
                                     emojiId: a.emojiId,
                                     emojiName: a.name,
@@ -279,7 +279,7 @@ function ee(e) {
                                 }),
                             ],
                         }),
-                        eg
+                        ef
                             ? (0, l.jsx)("div", {
                                   "data-button-hoisted-classname-wrapper": !0,
                                   className: Z.lI,
@@ -288,12 +288,12 @@ function ee(e) {
                                       size: "sm",
                                       fullWidth: !0,
                                       buttonTextOverride: em.text,
-                                      onSubscribeModalClose: (t) => (t ? e() : _()),
+                                      onSubscribeModalClose: (t) => (t ? e() : y()),
                                       postSuccessGuild: t ? (j ?? void 0) : void 0,
                                       premiumModalAnalyticsLocation: ea,
                                   }),
                               })
-                            : ef
+                            : eg
                               ? (0, l.jsx)("div", {
                                     "data-button-hoisted-classname-wrapper": !0,
                                     className: Z.lI,
@@ -312,9 +312,9 @@ function ee(e) {
                                 size: "sm",
                                 fullWidth: !0,
                                 onClick: function () {
-                                    (_(),
+                                    (y(),
                                         E?.id != null &&
-                                            f.A.transitionToGuildSync(
+                                            g.A.transitionToGuildSync(
                                                 E.id,
                                                 {
                                                     sourceLocationStack: [
@@ -333,7 +333,7 @@ function ee(e) {
                     pack: h,
                     isNitroTier2: F.Ay.isPremium(z, Y.PremiumTypes.TIER_2),
                     surface: "message_emoji_popout",
-                    onClose: _,
+                    onClose: y,
                 }),
             eI &&
                 ((n = null != j && !el && es && (j?.emojis?.length ?? 0) > 1),
@@ -347,10 +347,10 @@ function ee(e) {
                             children: el ? X.intl.string(X.t.ohTzZH) : X.intl.string(X.t["eLfh+a"]),
                         }),
                         (0, l.jsx)(Q, {
-                            expressionSourceGuild: j ?? y.GO.createFromGuildRecord(E),
+                            expressionSourceGuild: j ?? _.GO.createFromGuildRecord(E),
                             hasJoinedExpressionSourceGuild: el,
-                            isDisplayingJoinGuildButtonInPopout: ef,
-                            closePopout: _,
+                            isDisplayingJoinGuildButtonInPopout: eg,
+                            closePopout: y,
                         }),
                         n &&
                             (0, l.jsxs)(l.Fragment, {
@@ -389,9 +389,9 @@ function ee(e) {
                                             emojiId: a.emojiId,
                                             expressionSourceGuild: j,
                                             popoutData: em,
-                                            onClose: _,
+                                            onClose: y,
                                             hasJoinedEmojiSourceGuild: el,
-                                            isDisplayingButtonInTopSection: ef || eg,
+                                            isDisplayingButtonInTopSection: eg || ef,
                                         }),
                                 ],
                             }),
@@ -425,7 +425,7 @@ function et(e) {
                           {
                               text: e.require_colons ? `:${e.name}:` : e.name,
                               ...K.Uk,
-                              children: (0, l.jsx)(g.A, { className: Z.Th, emojiId: e.id, animated: e.animated }),
+                              children: (0, l.jsx)(f.A, { className: Z.Th, emojiId: e.id, animated: e.animated }),
                           },
                           e.id,
                       ),
@@ -489,7 +489,7 @@ n.d(
                     children: (0, l.jsxs)(b.A, {
                         className: Z.gH,
                         children: [
-                            (0, l.jsx)(g.A, {
+                            (0, l.jsx)(f.A, {
                                 emojiName: t.name,
                                 className: Z.P$,
                                 src: t.src,
@@ -528,7 +528,7 @@ n.d(
                     joinedEmojiSourceGuildRecord: d,
                     emoji: m,
                     isFetching: h,
-                } = (0, _.y)({ emojiId: t.emojiId, refreshPositionKey: s });
+                } = (0, y.y)({ emojiId: t.emojiId, refreshPositionKey: s });
             return h
                 ? (0, l.jsx)(K.Y0, {})
                 : (0, l.jsx)(u.l, {

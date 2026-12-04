@@ -10,8 +10,8 @@ var i = n(477900),
     m = n(71393),
     f = n(400041),
     g = n(974504),
-    E = n(753670),
-    h = n(792996),
+    h = n(753670),
+    E = n(792996),
     I = n(492479);
 function p(e) {
     if ((0, u.Xw)(e) || !(0, u.FD)(e)) {
@@ -19,7 +19,7 @@ function p(e) {
         return null == t
             ? { title: null, graphic: null }
             : {
-                  title: h.intl.format(h.t.cZOkbs, { source: t.name }),
+                  title: E.intl.format(E.t.cZOkbs, { source: t.name }),
                   graphic: (0, i.jsx)(f.A, { guild: t, size: 32, shouldAnimate: !1 }),
               };
     }
@@ -27,7 +27,7 @@ function p(e) {
     return null == t
         ? { title: null, graphic: null }
         : {
-              title: h.intl.format(h.t.cZOkbs, { source: t.name }),
+              title: E.intl.format(E.t.cZOkbs, { source: t.name }),
               graphic: (0, i.jsx)(d.A, { size: 32, sticker: (0, u.Id)(t), disableAnimation: !0 }),
           };
 }
@@ -36,7 +36,7 @@ let A = s.memo(function (e) {
         u = r.bM.useStore((e) => e.inspectedExpressionPosition),
         m = t[u.rowIndex]?.[u.columnIndex],
         f = m?.type === c.op.STICKER ? m.sticker : null,
-        h = (0, E.A)(null != u.source ? f : null);
+        E = (0, h.A)(null != u.source ? f : null);
     if (null == m || null == u.source) return null;
     if (m.type === c.op.CREATE_STICKER)
         return (0, i.jsx)(g.A, {
@@ -48,16 +48,16 @@ let A = s.memo(function (e) {
             titlePrimary: m.name,
         });
     if (null == f) return null;
-    let { graphic: A, title: x } = p(f),
-        y = (0, a.W$)(f, s, n) !== a.Ux.SENDABLE;
+    let { graphic: A, title: y } = p(f),
+        x = (0, a.W$)(f, s, n) !== a.Ux.SENDABLE;
     return (0, i.jsx)(g.A, {
         className: o,
         graphicPrimary: (0, i.jsx)(d.A, { isInteracting: !0, size: 40, sticker: f, disableAnimation: !0 }),
         graphicSecondary: A,
         titlePrimary: f.name,
-        titleSecondary: x,
-        isLocked: y,
-        glowColors: h,
+        titleSecondary: y,
+        isLocked: x,
+        glowColors: E,
     });
 });
 n.d(t, {}, { A: A, s: p });
