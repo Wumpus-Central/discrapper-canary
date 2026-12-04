@@ -44,27 +44,29 @@ function A(e) {
             return (0, l.jsx)(h.A, { onAgree: A, onDisagree: m, modalType: a, ...j });
     }
 }
+function p(e) {
+    let { className: n, children: t } = e,
+        a = i.useRef(null);
+    return (
+        i.useEffect(() => {
+            let { current: e } = a;
+            e?.scrollToBottom();
+        }, []),
+        (0, l.jsx)(r.Ch, {
+            ref: a,
+            className: m.X,
+            children: (0, l.jsx)("div", { className: s()(n, m.i), children: t }),
+        })
+    );
+}
 t.d(
     n,
     {},
     {
         A: function (e) {
-            let { guild: n, channelId: t, className: a } = e,
-                o = i.useRef(null);
-            return (
-                i.useEffect(() => {
-                    let { current: e } = o;
-                    e?.scrollToBottom();
-                }, []),
-                (0, l.jsx)(r.Ch, {
-                    ref: o,
-                    className: m.X,
-                    children: (0, l.jsx)("div", {
-                        className: s()(a, m.i),
-                        children: (0, l.jsx)(A, { guild: n, channelId: t }),
-                    }),
-                })
-            );
+            let { guild: n, channelId: t, className: i } = e;
+            return (0, l.jsx)(p, { className: i, children: (0, l.jsx)(A, { guild: n, channelId: t }) });
         },
+        k: p,
     },
 );

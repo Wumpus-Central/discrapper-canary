@@ -28,6 +28,7 @@ var i,
         (i.NSFW_EMBEDDED_ACTIVITY = "nsfw_embedded_activity"),
         (i.NSFW_APP_LISTING = "nsfw_app_listing"),
         (i.SPOILER_CHANNEL = "spoiler_channel"),
+        (i.GUILD_ADMIN_AGE_RESTRICTED = "guild_admin_age_restricted"),
         i),
     _ = n(652215),
     E =

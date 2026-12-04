@@ -70,6 +70,14 @@ n.d(
                 i = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
             return a.Ay.getGuildIconURL({ id: e.id, size: t, icon: e.icon, canAnimate: n, lossless: i });
         },
+        Ns: function (e) {
+            return (
+                null != e &&
+                e.nsfwLevel === o.ftr.AGE_RESTRICTED &&
+                e.ownerConfiguredContentLevel !== o.ftr.AGE_RESTRICTED &&
+                (0, r.v)("guild_record")
+            );
+        },
         Rb: function (e) {
             return (0, l.oN)(e.name);
         },

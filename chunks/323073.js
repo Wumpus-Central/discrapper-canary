@@ -3,165 +3,166 @@ var i = n(909504),
     a = n(171576),
     s = n(36149),
     l = n(112417),
-    o = n(207560),
-    d = n(288254),
-    c = n(260509),
-    u = n(734057),
-    _ = n(517019),
-    E = n(71393),
-    A = n(309010),
-    f = n(287809),
-    h = n(975571),
-    I = n(661191),
-    p = n(612200),
-    m = n(874850),
-    g = n(597306),
-    T = n(204925),
-    S = n(652215),
-    N = n(792996);
-let C = new Date("06/16/2020"),
-    O = [S.ftr.AGE_RESTRICTED, S.ftr.EXPLICIT],
-    R = new Set([T.w_.NSFW_SERVER, T.w_.NSFW_SERVER_INVITE, T.w_.NSFW_SERVER_INVITE_EMBED]);
-function L() {
-    let e = f.default.getCurrentUser();
+    o = n(926995),
+    d = n(207560),
+    c = n(288254),
+    u = n(260509),
+    _ = n(734057),
+    E = n(517019),
+    A = n(71393),
+    f = n(309010),
+    h = n(287809),
+    I = n(975571),
+    p = n(661191),
+    m = n(612200),
+    g = n(874850),
+    T = n(597306),
+    S = n(204925),
+    N = n(652215),
+    C = n(792996);
+let O = new Date("06/16/2020"),
+    R = [N.ftr.AGE_RESTRICTED, N.ftr.EXPLICIT],
+    L = new Set([S.w_.NSFW_SERVER, S.w_.NSFW_SERVER_INVITE, S.w_.NSFW_SERVER_INVITE_EMBED]);
+function y() {
+    let e = h.default.getCurrentUser();
     if (null == e) return !1;
-    let t = (0, g.r)();
+    let t = (0, T.r)();
     return !0 !== e.nsfwAllowed || t;
 }
-function y(e) {
-    if (!L() || null == e) return !1;
-    let t = E.A.getGuild(e);
-    return null != t && (0, c.wh)(t);
-}
 function b(e) {
-    return !!L() && null != e && P(u.A.getChannel(e));
+    if (!y() || null == e) return !1;
+    let t = A.A.getGuild(e);
+    return null != t && (0, u.wh)(t);
 }
 function D(e) {
-    return (0, g.r)() && b(e);
+    return !!y() && null != e && M(_.A.getChannel(e));
 }
-let v = new Set([T.w_.FAMILY_CENTER, T.w_.DEEP_LINK_PROMPT]);
-function P(e) {
+function v(e) {
+    return (0, T.r)() && D(e);
+}
+let P = new Set([S.w_.FAMILY_CENTER, S.w_.DEEP_LINK_PROMPT]);
+function M(e) {
     if (null == e) return !1;
-    let t = _.A.didAgree(e.guild_id),
-        n = f.default.getCurrentUser()?.nsfwAllowed === !1,
-        r = (0, o.d6)(i.t.AGE_GATED_SPACES),
+    let t = E.A.didAgree(e.guild_id),
+        n = h.default.getCurrentUser()?.nsfwAllowed === !1,
+        r = (0, d.d6)(i.t.AGE_GATED_SPACES),
         a = (0, s.u5)(),
         l = !(t && !n) || (a && r);
     if (e.isNSFW() && l) return !0;
-    let d = e.guild_id,
-        u = E.A.getGuild(d);
-    return null != u && (0, c.wh)(u) && l;
+    let o = e.guild_id,
+        c = A.A.getGuild(o);
+    return null != c && (0, u.wh)(c) && l;
 }
-function M(e) {
+function U(e) {
     let t = (0, s.n2)(),
-        n = (0, r.bG)([_.A], () => _.A.didAgree(e?.guild_id)),
-        a = (0, r.bG)([f.default], () => f.default.getCurrentUser()?.nsfwAllowed === !1),
-        l = (0, o.aX)(i.t.AGE_GATED_SPACES),
-        d = (0, r.bG)([E.A], () => E.A.getGuild(e?.guild_id)),
-        u = !(n && !a) || (l && t);
-    return null != e && ((!!e.isNSFW() && !!u) || (null != d && !!(0, c.wh)(d) && !!u));
+        n = (0, r.bG)([E.A], () => E.A.didAgree(e?.guild_id)),
+        a = (0, r.bG)([h.default], () => h.default.getCurrentUser()?.nsfwAllowed === !1),
+        l = (0, d.aX)(i.t.AGE_GATED_SPACES),
+        o = (0, r.bG)([A.A], () => A.A.getGuild(e?.guild_id)),
+        c = !(n && !a) || (l && t);
+    return null != e && ((!!e.isNSFW() && !!c) || (null != o && !!(0, u.wh)(o) && !!c));
 }
 n.d(
     t,
-    { $v: () => m.$v, Gc: () => m.Gc },
+    { $v: () => g.$v, Gc: () => g.Gc },
     {
-        Bc: R,
-        F2: D,
+        Bc: L,
+        F2: v,
         Gn: function (e) {
             let t = (0, s.b8)(),
-                n = (0, g.a)(),
-                a = e === T.w_.NSFW_SERVER || e === T.w_.NSFW_SERVER_INVITE || e === T.w_.NSFW_SERVER_INVITE_EMBED,
-                d = (0, r.bG)([f.default], () => f.default.getCurrentUser()?.nsfwAllowed === !1),
-                c = (0, o.aX)(i.t.AGE_GATED_SPACES) && a ? (0, l.Z)(!0, "") : null;
-            if (e === T.w_.JOIN_LARGE_GUILD_UNDERAGE || e === T.w_.ACCESS_LARGE_GUILD_UNDERAGE) {
-                let n = e === T.w_.JOIN_LARGE_GUILD_UNDERAGE ? N.t["u/xsK9"] : N.t.MjQbfi,
+                n = (0, T.a)(),
+                a = e === S.w_.NSFW_SERVER || e === S.w_.NSFW_SERVER_INVITE || e === S.w_.NSFW_SERVER_INVITE_EMBED,
+                o = (0, r.bG)([h.default], () => h.default.getCurrentUser()?.nsfwAllowed === !1),
+                c = (0, d.aX)(i.t.AGE_GATED_SPACES) && a ? (0, l.Z)(!0, "") : null;
+            if (e === S.w_.JOIN_LARGE_GUILD_UNDERAGE || e === S.w_.ACCESS_LARGE_GUILD_UNDERAGE) {
+                let n = e === S.w_.JOIN_LARGE_GUILD_UNDERAGE ? C.t["u/xsK9"] : C.t.MjQbfi,
                     i = {
-                        description: t ? N.intl.string(N.t.SAoMVJ) : N.intl.string(N.t.SxY4IW),
-                        agreement: t ? N.intl.string(N.t.Zt4Mf4) : N.intl.string(N.t.FDSSia),
+                        description: t ? C.intl.string(C.t.SAoMVJ) : C.intl.string(C.t.SxY4IW),
+                        agreement: t ? C.intl.string(C.t.Zt4Mf4) : C.intl.string(C.t.FDSSia),
                     };
                 return {
-                    verifyTitle: N.intl.string(n),
+                    verifyTitle: C.intl.string(n),
                     verifyGateDescription: i.description,
                     verifyAgreementButtonText: i.agreement,
                 };
             }
             return t
                 ? {
-                      verifyAgreementButtonText: N.intl.string(null != c ? N.t.FDSSia : N.t.Zt4Mf4),
+                      verifyAgreementButtonText: C.intl.string(null != c ? C.t.FDSSia : C.t.Zt4Mf4),
                       verifyGateDescription:
-                          c?.teen ?? (a ? N.intl.format(N.t["8tk6bB"], {}) : N.intl.format(N.t.XQZvwn, {})),
-                      verifyTitle: a ? N.intl.string(N.t.xi46lg) : N.intl.string(N.t.ZmwvDc),
-                      verifyDisagreementButtonText: N.intl.string(null != c ? N.t["/g10LC"] : N.t.f3Pet9),
+                          c?.teen ?? (a ? C.intl.format(C.t["8tk6bB"], {}) : C.intl.format(C.t.XQZvwn, {})),
+                      verifyTitle: a ? C.intl.string(C.t.xi46lg) : C.intl.string(C.t.ZmwvDc),
+                      verifyDisagreementButtonText: C.intl.string(null != c ? C.t["/g10LC"] : C.t.f3Pet9),
                       verifyEmphasiseDisagree: null != c,
                   }
-                : e === T.w_.LARGE_GUILD
+                : e === S.w_.LARGE_GUILD
                   ? {
-                        verifyTitle: N.intl.string(N.t["7ymzsL"]),
-                        verifyGateDescription: N.intl.string(N.t.SxY4IW),
-                        verifyAgreementButtonText: N.intl.string(N.t.FDSSia),
+                        verifyTitle: C.intl.string(C.t["7ymzsL"]),
+                        verifyGateDescription: C.intl.string(C.t.SxY4IW),
+                        verifyAgreementButtonText: C.intl.string(C.t.FDSSia),
                     }
-                  : d && a && !n
+                  : o && a && !n
                     ? {
-                          verifyTitle: N.intl.string(N.t["H0SG/g"]),
-                          verifyGateDescription: N.intl.format(N.t["6++3cX"], {
-                              helpURL: h.A.getArticleURL(S.MVz.AGE_GATE),
+                          verifyTitle: C.intl.string(C.t["H0SG/g"]),
+                          verifyGateDescription: C.intl.format(C.t["6++3cX"], {
+                              helpURL: I.A.getArticleURL(N.MVz.AGE_GATE),
                           }),
                           verifyAgreementButtonText: null,
                       }
                     : {
-                          verifyAgreementButtonText: N.intl.string(N.t.FDSSia),
+                          verifyAgreementButtonText: C.intl.string(C.t.FDSSia),
                           verifyGateDescription:
-                              c?.unverified ?? (a ? N.intl.string(N.t.V6Gmu9) : N.intl.string(N.t["5rygLk"])),
-                          verifyTitle: a ? N.intl.string(N.t.xi46lg) : N.intl.string(N.t.ZmwvDc),
-                          verifyDisagreementButtonText: N.intl.string(null != c ? N.t["/g10LC"] : N.t.f3Pet9),
+                              c?.unverified ?? (a ? C.intl.string(C.t.V6Gmu9) : C.intl.string(C.t["5rygLk"])),
+                          verifyTitle: a ? C.intl.string(C.t.xi46lg) : C.intl.string(C.t.ZmwvDc),
+                          verifyDisagreementButtonText: C.intl.string(null != c ? C.t["/g10LC"] : C.t.f3Pet9),
                       };
         },
         Jm: function (e) {
             if (null == e) return !1;
             let t = (0, s.u5)();
-            return (0, m.Gc)(e) && t;
+            return (0, g.Gc)(e) && t;
         },
         Tv: function (e) {
-            return !!D(e) && ((0, p.yO)(T.w_.NSFW_VOICE_CHANNEL, e), !0);
+            return !!v(e) && ((0, m.yO)(S.w_.NSFW_VOICE_CHANNEL, e), !0);
         },
-        UK: b,
+        UK: D,
         k$: function (e) {
             let t = (0, s.b8)(),
-                n = (0, c.wh)(e),
-                d = (0, r.bG)([f.default], () => f.default.getCurrentUser()?.nsfwAllowed === !1),
-                u = (0, g.a)(),
+                n = (0, u.wh)(e),
+                o = (0, r.bG)([h.default], () => h.default.getCurrentUser()?.nsfwAllowed === !1),
+                c = (0, T.a)(),
                 _ = (function (e) {
-                    if (!(0, o.aX)(i.t.AGE_GATED_SPACES)) return null;
-                    let t = (0, c.wh)(e),
+                    if (!(0, d.aX)(i.t.AGE_GATED_SPACES)) return null;
+                    let t = (0, u.wh)(e),
                         n = e?.name ?? "";
                     return t || "" !== n ? (0, l.Z)(t, n) : null;
                 })(e),
                 E = {
-                    adult: N.intl.string(n ? N.t.ZtuRts : N.t.E4Cd5I),
-                    teen: n ? N.intl.format(N.t["8tk6bB"], {}) : N.intl.format(N.t.XQZvwn, {}),
-                    unverified: n ? N.intl.string(N.t.V6Gmu9) : N.intl.string(N.t["5rygLk"]),
+                    adult: C.intl.string(n ? C.t.ZtuRts : C.t.E4Cd5I),
+                    teen: n ? C.intl.format(C.t["8tk6bB"], {}) : C.intl.format(C.t.XQZvwn, {}),
+                    unverified: n ? C.intl.string(C.t.V6Gmu9) : C.intl.string(C.t["5rygLk"]),
                 },
-                A = N.intl.string(n ? N.t.xi46lg : N.t.ZmwvDc);
-            return u
+                A = C.intl.string(n ? C.t.xi46lg : C.t.ZmwvDc);
+            return c
                 ? t
                     ? {
                           title: A,
                           description: _?.teen ?? E.teen,
-                          agreement: N.intl.string(null != _ ? N.t.FDSSia : N.t.Zt4Mf4),
+                          agreement: C.intl.string(null != _ ? C.t.FDSSia : C.t.Zt4Mf4),
                           modalType: a.A5.NSFW_CHANNEL_AGE_VERIFY,
                           emphasiseDisagree: null != _,
                       }
                     : {
                           title: A,
                           description: _?.unverified ?? E.unverified,
-                          agreement: N.intl.string(N.t.FDSSia),
+                          agreement: C.intl.string(C.t.FDSSia),
                           modalType: a.A5.NSFW_CHANNEL_AGE_VERIFY,
                       }
-                : d
+                : o
                   ? {
-                        title: N.intl.string(n ? N.t["H0SG/g"] : N.t.NEabBa),
-                        description: N.intl.format(n ? N.t["6++3cX"] : N.t["2kHZes"], {
-                            helpURL: h.A.getArticleURL(S.MVz.NSFW_AGE_GATING),
+                        title: C.intl.string(n ? C.t["H0SG/g"] : C.t.NEabBa),
+                        description: C.intl.format(n ? C.t["6++3cX"] : C.t["2kHZes"], {
+                            helpURL: I.A.getArticleURL(N.MVz.NSFW_AGE_GATING),
                         }),
                         agreement: null,
                         modalType: a.A5.NSFW_CHANNEL_UNDERAGE,
@@ -169,52 +170,55 @@ n.d(
                   : {
                         title: A,
                         description: _?.adult ?? E.adult,
-                        agreement: N.intl.string(N.t.wVq7uo),
+                        agreement: C.intl.string(C.t.wVq7uo),
                         modalType: a.A5.NSFW_CHANNEL_VERIFIED,
                     };
         },
-        k8: y,
+        k8: b,
         kK: function (e, t, n) {
             let i;
-            if (y(e)) {
-                let e = null != n && R.has(n) ? n : T.w_.NSFW_SERVER;
-                (0, p.yO)(e);
+            if (b(e)) {
+                let i = t ?? f.Ay.getCurrentlySelectedChannelId(),
+                    r = null != i ? _.A.getChannel(i) : null;
+                if (M(r) && (0, o.Tw)(A.A.getGuild(e), r)) return;
+                let a = null != n && L.has(n) ? n : S.w_.NSFW_SERVER;
+                (0, m.yO)(a);
                 return;
             }
-            if (null != (i = f.default.getCurrentUser()) && null == i.nsfwAllowed && b(t))
-                return void (0, p.yO)(n ?? T.w_.NSFW_CHANNEL);
+            if (null != (i = h.default.getCurrentUser()) && null == i.nsfwAllowed && D(t))
+                return void (0, m.yO)(n ?? S.w_.NSFW_CHANNEL);
         },
         ni: function (e) {
-            let t = M(e),
-                n = (0, d.IL)(e);
+            let t = U(e),
+                n = (0, c.IL)(e);
             return t || n;
         },
         p5: function () {
-            let e = (0, o.d6)(i.t.COMMANDS_TOGGLE),
+            let e = (0, d.d6)(i.t.COMMANDS_TOGGLE),
                 t = (0, s.u5)();
             return e && t;
         },
-        qR: P,
+        qR: M,
         sP: function () {
-            let e = (0, o.aX)(i.t.COMMANDS_TOGGLE),
+            let e = (0, d.aX)(i.t.COMMANDS_TOGGLE),
                 t = (0, s.n2)();
             return e && t;
         },
-        vL: M,
+        vL: U,
         xq: function () {
-            let e = f.default.getCurrentUser();
-            return null != e && I.default.extractTimestamp(e.id) > C.getTime() && null == e.nsfwAllowed;
+            let e = h.default.getCurrentUser();
+            return null != e && p.default.extractTimestamp(e.id) > O.getTime() && null == e.nsfwAllowed;
         },
         zS: function (e) {
-            return O.includes(e.nsfwLevel);
+            return R.includes(e.nsfwLevel);
         },
         zt: function (e) {
-            if (v.has(e)) return T.ln.DATE_OF_BIRTH;
-            if ((0, g.r)()) return T.ln.AGE_ASSURANCE;
-            let t = u.A.getChannel(A.Ay.getChannelId());
-            return f.default.getCurrentUser()?.nsfwAllowed === !1 && (P(t) || R.has(e))
-                ? T.ln.AGE_ASSURANCE
-                : T.ln.DATE_OF_BIRTH;
+            if (P.has(e)) return S.ln.DATE_OF_BIRTH;
+            if ((0, T.r)()) return S.ln.AGE_ASSURANCE;
+            let t = _.A.getChannel(f.Ay.getChannelId());
+            return h.default.getCurrentUser()?.nsfwAllowed === !1 && (M(t) || L.has(e))
+                ? S.ln.AGE_ASSURANCE
+                : S.ln.DATE_OF_BIRTH;
         },
     },
 );
