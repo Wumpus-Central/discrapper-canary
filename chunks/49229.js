@@ -19,20 +19,21 @@ var i,
     T = n(235627),
     S = n(835002),
     N = n(792996);
-function C(e) {
+let C = [T.w.SPAM, T.w.IGNORED];
+function O(e) {
     ((0, m.Z_)(), p.A.show(e));
 }
-var O =
+var R =
     (((i = {})[(i.SHOW_ALWAYS = 0)] = "SHOW_ALWAYS"),
     (i[(i.SHOW_ONLY_IF_ACTION_NEEDED = 1)] = "SHOW_ONLY_IF_ACTION_NEEDED"),
     i);
-function R(e, t, n) {
+function L(e, t, n) {
     let { status: i, body: r } = e,
         a = r && r.code;
     switch (i) {
         case 429:
             0 === t &&
-                C({
+                O({
                     title: N.intl.string(N.t["3D5eox"]),
                     body: N.intl.string(N.t.TuJriJ),
                     confirmText: N.intl.string(N.t.DppXIx),
@@ -40,7 +41,7 @@ function R(e, t, n) {
             break;
         case 403:
             if (a === g.t02.EMAIL_VERIFICATION_REQUIRED) {
-                C({
+                O({
                     title: N.intl.string(N.t.Gqf33E),
                     body: N.intl.string(N.t.GHOBdx),
                     confirmText: N.intl.string(N.t.HbTSE6),
@@ -56,17 +57,17 @@ function R(e, t, n) {
             else if (a === g.t02.RELATIONSHIP_INVALID_NO_CONFIRMATION) break;
             else if (0 === t) {
                 let e = null != n ? (0, h.vU)(a || 0, n) : N.intl.string(N.t.paDJBM);
-                C({ title: N.intl.string(N.t["6moJ8s"]), body: e, confirmText: N.intl.string(N.t.BddRzS) });
+                O({ title: N.intl.string(N.t["6moJ8s"]), body: e, confirmText: N.intl.string(N.t.BddRzS) });
             }
     }
     throw e;
 }
-function L(e) {
+function y(e) {
     e === g.eA$.PENDING_INCOMING
         ? d.Ay.fireSurveyAction(r.w.FRIEND_REQUEST_ACCEPTED)
         : e === g.eA$.NONE && d.Ay.fireSurveyAction(r.w.FRIEND_REQUEST_SENT);
 }
-let y = {
+let b = {
     async sendRequest(e) {
         let { discordTag: t, context: n, captchaPayload: i, note: r, errorUxConfig: s = 0 } = e,
             [l, o] = t.split("#"),
@@ -80,9 +81,9 @@ let y = {
                 oldFormErrors: !0,
                 rejectWithError: (0, a.fT)(),
             });
-            return (L(c), e);
+            return (y(c), e);
         } catch (e) {
-            R(e, s, t);
+            L(e, s, t);
         }
     },
     addRelationship(e, t) {
@@ -107,30 +108,30 @@ let y = {
             .then(() => {
                 (s === g.eA$.BLOCKED && E !== g.eA$.BLOCKED
                     ? d.Ay.fireSurveyAction(r.w.USER_BLOCKED)
-                    : (null == s || s === g.eA$.FRIEND) && L(E),
+                    : (null == s || s === g.eA$.FRIEND) && y(E),
                     t?.());
             })
-            .catch((e) => (R(e, u, I.Ay.getUserTag(_)), Promise.reject(e)));
+            .catch((e) => (L(e, u, I.Ay.getUserTag(_)), Promise.reject(e)));
     },
     acceptFriendRequest: (e) =>
-        y.addRelationship(e, function () {
+        b.addRelationship(e, function () {
             s.O.announce(N.intl.string(N.t["3goNa5"]));
         }),
     cancelFriendRequest: (e, t) =>
-        y.removeRelationship(e, t, function () {
+        b.removeRelationship(e, t, function () {
             s.O.announce(N.intl.string(N.t.pLUaxR));
         }),
     removeFriend(e, t) {
-        y.removeRelationship(e, t, function () {
+        b.removeRelationship(e, t, function () {
             s.O.announce(N.intl.string(N.t.vGSLa2));
         });
     },
     blockUser: (e, t, n) =>
-        y.addRelationship({ userId: e, context: t, type: g.eA$.BLOCKED }, function () {
+        b.addRelationship({ userId: e, context: t, type: g.eA$.BLOCKED }, function () {
             s.O.announce((0, _.$)(S.OB.BLOCK_SUCCESS, e, n));
         }),
     unblockUser: (e, t, n) =>
-        y.removeRelationship(e, t, function () {
+        b.removeRelationship(e, t, function () {
             s.O.announce((0, _.$)(S.OB.UNBLOCK_SUCCESS, e, n));
         }),
     removeRelationship: (e, t, n) =>
@@ -165,11 +166,11 @@ let y = {
         a.Bo.del({
             url: g.Rsh.USER_RELATIONSHIPS(),
             query: { relationship_type: g.eA$.PENDING_INCOMING },
-            body: { filters: [T.w.SPAM, T.w.IGNORED] },
+            body: { filters: C },
             rejectWithError: (0, a.fT)(),
         })
             .then(() => {
-                l.h.dispatch({ type: "RELATIONSHIP_PENDING_INCOMING_REMOVED" });
+                l.h.dispatch({ type: "RELATIONSHIP_PENDING_INCOMING_REMOVED", filters: C });
             })
             .catch(() => {
                 s.O.announce(N.intl.string(N.t.n6Jo3E));
@@ -195,4 +196,4 @@ let y = {
                 (u.A.showFailedToast(), s.O.announce(N.intl.string(N.t.n6Jo3E)));
             }),
 };
-n.d(t, {}, { A: y, g: O });
+n.d(t, {}, { A: b, g: R });
