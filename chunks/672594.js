@@ -21,8 +21,8 @@ let m = l.memo(function (e) {
         } = e,
         p = l.useRef(null),
         A = (0, c.RQ)((e) => e.searchQuery),
-        [y, x, _] = o.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], s.x),
-        j = l.useCallback(
+        [x, y, j] = o.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], s.x),
+        _ = l.useCallback(
             (e) => {
                 (o.Om.setActiveCategoryIndex("" === e ? 0 : -1),
                     o.Om.setInspectedExpressionPosition(0, 0),
@@ -33,15 +33,15 @@ let m = l.memo(function (e) {
             [t],
         ),
         N = l.useCallback(() => {
-            j("");
-        }, [j]);
+            _("");
+        }, [_]);
     return (
         l.useImperativeHandle(I, () => ({ focus: () => p.current?.focus() })),
         (0, i.jsx)(a.I, {
             autoFocus: h,
             query: A,
             ref: p,
-            placeholder: x ?? g,
+            placeholder: y ?? g,
             onClear: N,
             onKeyDown: function (e) {
                 switch (e.key) {
@@ -54,7 +54,7 @@ let m = l.memo(function (e) {
                 m(e);
             },
             onFocus: f,
-            onChange: j,
+            onChange: _,
             inputProps: {
                 role: "combobox",
                 "aria-label": d.intl.string(d.t.tCauZX),
@@ -64,8 +64,8 @@ let m = l.memo(function (e) {
                 "aria-expanded": !0,
                 ...(null != E
                     ? { "aria-activedescendant": E.id ?? void 0 }
-                    : _
-                      ? { "aria-activedescendant": (0, r.Aq)(n, y.columnIndex, y.rowIndex) }
+                    : j
+                      ? { "aria-activedescendant": (0, r.Aq)(n, x.columnIndex, x.rowIndex) }
                       : void 0),
             },
         })

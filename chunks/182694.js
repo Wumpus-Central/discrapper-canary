@@ -32,7 +32,7 @@ n.d(
             i.useLayoutEffect(() => {
                 A.current = n;
             }, [n]);
-            let y = i.useCallback((e) => {
+            let x = i.useCallback((e) => {
                     (clearTimeout(g.current.get(e)),
                         g.current.delete(e),
                         h((t) => {
@@ -41,7 +41,7 @@ n.d(
                             return (n.delete(e), n);
                         }));
                 }, []),
-                x = i.useCallback((e, t, n, i) => {
+                y = i.useCallback((e, t, n, i) => {
                     (clearTimeout(g.current.get(e)),
                         h((n) => new Map(n).set(e, t)),
                         g.current.set(
@@ -51,7 +51,7 @@ n.d(
                             }, n),
                         ));
                 }, []),
-                _ = i.useCallback(
+                j = i.useCallback(
                     (e) => {
                         let n = t.current;
                         if (null == n) return;
@@ -65,7 +65,7 @@ n.d(
                     },
                     [t],
                 ),
-                j = i.useCallback(
+                _ = i.useCallback(
                     (e) => {
                         let n = t.current,
                             i = n?.getScrollerNode(),
@@ -122,29 +122,29 @@ n.d(
                 }, [a]));
             let N = i.useCallback(
                 (e, t) => {
-                    if ("closing" === f.get(e)) return (E.current.delete(e), x(e, "opening", 320, () => y(e)), !0);
+                    if ("closing" === f.get(e)) return (E.current.delete(e), y(e, "opening", 320, () => x(e)), !0);
                     let i = n.has(e),
                         l = !m && t >= 0;
                     if (i) {
                         let i = new Set(n);
-                        return (i.delete(e), l && (_(t), x(e, "opening", 320, () => y(e))), a(i), !0);
+                        return (i.delete(e), l && (j(t), y(e, "opening", 320, () => x(e))), a(i), !0);
                     }
                     let s = () => {
-                        t >= 0 && j(t);
+                        t >= 0 && _(t);
                         let n = new Set(A.current);
                         (n.add(e), a(n));
                     };
                     return (
                         l
                             ? (E.current.add(e),
-                              x(e, "closing", 120, () => {
-                                  (E.current.delete(e), _(t), s(), y(e));
+                              y(e, "closing", 120, () => {
+                                  (E.current.delete(e), j(t), s(), x(e));
                               }))
                             : s(),
                         !1
                     );
                 },
-                [n, f, m, _, j, x, y, a],
+                [n, f, m, j, _, y, x, a],
             );
             return {
                 toggleSection: N,

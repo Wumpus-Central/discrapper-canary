@@ -18,13 +18,13 @@ function h(e) {
                 ? s.Ay.emojiReactionFrecencyWithoutFetchingLatest.frequently.slice()
                 : s.Ay.emojiFrecencyWithoutFetchingLatest.frequently.slice(),
         A = null != E ? s.Ay.getDisambiguatedEmojiContext(E.getGuildId()).favoriteEmojisWithoutFetchingLatest : [],
-        y =
+        x =
             t === m.EmojiIntention.REACTION
                 ? s.Ay.emojiReactionFrecencyWithoutFetchingLatest.numFrequentlyItems
                 : s.Ay.emojiFrecencyWithoutFetchingLatest.numFrequentlyItems,
-        x = p.slice(0, y),
-        _ = null != I ? s.Ay.getGuildEmoji(I) : [],
-        j = s.Ay.getDisambiguatedEmojiContext(E?.getGuildId()).getCustomEmoji(),
+        y = p.slice(0, x),
+        j = null != I ? s.Ay.getGuildEmoji(I) : [],
+        _ = s.Ay.getDisambiguatedEmojiContext(E?.getGuildId()).getCustomEmoji(),
         { topEmojis: N, newlyAddedEmojis: C } = (0, u.b)({ guildId: E?.getGuildId(), pickerIntention: t }),
         { visibleTopEmojis: S, visibleNewlyAddedEmojis: b } = (0, c.W)({
             topEmojis: N,
@@ -41,12 +41,12 @@ function h(e) {
             num_animated_expressions_favorites: A.filter((e) => e?.animated).length,
             num_custom_expressions_favorites: A.filter(o.Ay.isCustomEmoji).length,
             num_standard_expressions_favorites: A.filter((e) => null == e.id).length,
-            num_expressions_frecent: x.length,
-            num_animated_expressions_frecent: x.filter((e) => e?.animated).length,
-            num_custom_expressions_frecent: x.filter(o.Ay.isCustomEmoji).length,
-            num_standard_expressions_frecent: x.filter((e) => null == e.id).length,
-            num_current_guild_expressions: _.length,
-            num_custom_expressions_total: j.size,
+            num_expressions_frecent: y.length,
+            num_animated_expressions_frecent: y.filter((e) => e?.animated).length,
+            num_custom_expressions_frecent: y.filter(o.Ay.isCustomEmoji).length,
+            num_standard_expressions_frecent: y.filter((e) => null == e.id).length,
+            num_current_guild_expressions: j.length,
+            num_custom_expressions_total: _.size,
             num_expressions_top_server: S.length,
             num_animated_expressions_top_server: S.filter((e) => e.animated).length,
             num_expressions_newly_added: b.length,

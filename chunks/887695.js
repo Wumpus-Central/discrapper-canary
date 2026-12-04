@@ -76,7 +76,7 @@ function f(e) {
             autoFocusElement: !1,
             useVirtualFocus: !0,
         }),
-        { gridContainerProps: A, handleGridContainerKeyDown: y } = i.useMemo(() => {
+        { gridContainerProps: A, handleGridContainerKeyDown: x } = i.useMemo(() => {
             let e = p();
             return { gridContainerProps: e, handleGridContainerKeyDown: e.onKeyDown };
         }, [p]);
@@ -92,7 +92,7 @@ function f(e) {
             getItemProps: E,
             getRowProps: I,
             gridContainerProps: A,
-            handleGridContainerKeyDown: y,
+            handleGridContainerKeyDown: x,
             isUsingKeyboardNavigation: u,
         }
     );

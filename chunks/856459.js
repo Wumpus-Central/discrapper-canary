@@ -15,8 +15,8 @@ var i = n(477900),
     I = n(997758),
     p = n(792996),
     A = n(857913),
-    y = n(298079);
-let x = (0, g.xI)(s.A.space.PX_128) - 1;
+    x = n(298079);
+let y = (0, g.xI)(s.A.space.PX_128) - 1;
 n.d(
     t,
     {},
@@ -87,7 +87,7 @@ n.d(
                     }),
                     (0, i.jsx)("div", {
                         className: A.Sl,
-                        children: (0, i.jsx)("img", { alt: "", className: A.Qw, src: y.A }),
+                        children: (0, i.jsx)("img", { alt: "", className: A.Qw, src: x.A }),
                     }),
                     (0, i.jsx)("div", {
                         className: A.VN,
@@ -105,6 +105,6 @@ n.d(
                 ],
             });
         },
-        D: x,
+        D: y,
     },
 );

@@ -33,8 +33,8 @@ function y(e) {
 }
 let h = new Set(),
     v = { pending: null, replayId: 0 },
-    x = 0;
-function f(e) {
+    f = 0;
+function x(e) {
     return (
         h.add(e),
         () => {
@@ -46,7 +46,7 @@ function g(e) {
     for (let l of ((v = e), h)) l();
 }
 function V(e) {
-    p || g({ ...v, pending: { action: e, id: ++x } });
+    p || g({ ...v, pending: { action: e, id: ++f } });
 }
 a.d(
     l,
@@ -54,7 +54,7 @@ a.d(
     {
         Ay: u,
         HF: function () {
-            return t.useSyncExternalStore(f, () => v);
+            return t.useSyncExternalStore(x, () => v);
         },
         MF: function () {
             V("hide");

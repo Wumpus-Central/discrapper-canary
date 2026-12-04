@@ -16,10 +16,10 @@ var l = n(613412),
     I = n(71393),
     p = n(384684),
     A = n(985242),
-    y = n(652215),
-    x = n(746080),
-    _ = n(792996),
-    j = n(196404);
+    x = n(652215),
+    y = n(746080),
+    j = n(792996),
+    _ = n(196404);
 n.d(
     t,
     {},
@@ -36,46 +36,46 @@ n.d(
             });
             let O = (0, s.bG)([I.A], () => I.A.getGuild(C)),
                 R = (0, s.bG)([p.A], () => null != C && p.A.getUserSubscriptionRoles(C).size > 0),
-                T = R ? _.intl.string(_.t.GoLM9z) : _.intl.formatToPlainString(_.t["h0u/Hi"], { serverName: O?.name }),
-                L = R ? _.intl.string(_.t.PjZ7Db) : _.intl.string(_.t.p8FG1D);
+                T = R ? j.intl.string(j.t.GoLM9z) : j.intl.formatToPlainString(j.t["h0u/Hi"], { serverName: O?.name }),
+                L = R ? j.intl.string(j.t.PjZ7Db) : j.intl.string(j.t.p8FG1D);
             return (0, i.jsxs)("div", {
-                className: j.kL,
+                className: _.kL,
                 children: [
-                    (0, i.jsx)("div", { className: j.Tp }),
+                    (0, i.jsx)("div", { className: _.Tp }),
                     (0, i.jsxs)("div", {
-                        className: j.Qs,
+                        className: _.Qs,
                         children: [
                             (0, i.jsx)(a.D, {
-                                className: j.b,
-                                "aria-label": _.intl.string(_.t.cpT0Cq),
+                                className: _.b,
+                                "aria-label": j.intl.string(j.t.cpT0Cq),
                                 onClick: N,
                                 children: (0, i.jsx)(o.XSmallIcon, {
                                     size: "xs",
                                     color: "currentColor",
-                                    "aria-label": _.intl.string(_.t.cpT0Cq),
-                                    className: j.yP,
+                                    "aria-label": j.intl.string(j.t.cpT0Cq),
+                                    className: _.yP,
                                 }),
                             }),
-                            (0, i.jsx)("img", { alt: "", src: b, className: j.Tn }),
+                            (0, i.jsx)("img", { alt: "", src: b, className: _.Tn }),
                             (0, i.jsx)(c.h, { size: 22 }),
                             (0, i.jsx)(u.D, {
                                 color: "text-strong",
                                 variant: "heading-lg/semibold",
-                                className: j.wx,
-                                children: _.intl.string(_.t.cBjkcx),
+                                className: _.wx,
+                                children: j.intl.string(j.t.cBjkcx),
                             }),
                             (0, i.jsx)(c.h, { size: 4 }),
                             (0, i.jsx)(d.E, {
                                 color: "text-default",
                                 variant: "body-md/normal",
-                                className: j.h_,
+                                className: _.h_,
                                 children: T,
                             }),
                             (0, i.jsx)(c.h, { size: 24 }),
                             (0, i.jsx)(A.A, {
                                 text: L,
                                 onClick: function () {
-                                    (0, E.pX)(y.BVt.CHANNEL(C, x.VV.ROLE_SUBSCRIPTIONS), { sourceLocationStack: v });
+                                    (0, E.pX)(x.BVt.CHANNEL(C, y.VV.ROLE_SUBSCRIPTIONS), { sourceLocationStack: v });
                                 },
                             }),
                         ],

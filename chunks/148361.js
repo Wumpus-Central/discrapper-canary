@@ -25,8 +25,8 @@ n.d(
                     pickerIntention: p,
                     analyticsLocation: A,
                 } = e,
-                y = (0, r.RQ)((e) => e.searchQuery),
-                { analyticsLocations: x } = (0, s.Ay)(l.A.EMOJI_PICKER);
+                x = (0, r.RQ)((e) => e.searchQuery),
+                { analyticsLocations: y } = (0, s.Ay)(l.A.EMOJI_PICKER);
             t =
                 p === m.EmojiIntention.REACTION
                     ? f.e.EMOJI_PICKER_REACTION_EMOJI_CLICKED
@@ -37,10 +37,10 @@ n.d(
                         : I.subCategory === u.tm.NEWLY_ADDED_EMOJI
                           ? f.e.EMOJI_PICKER_NEWLY_ADDED_EMOJI_CLICKED
                           : f.e.EMOJI_PICKER_EMOJI_CLICKED;
-            let _ = null != I ? I.emoji : void 0,
-                j = null != _ && _.animated,
-                N = null != _ && !o.Ay.isInternalEmojiForGuildId(_, E?.getGuildId()),
-                C = null != _ ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
+            let j = null != I ? I.emoji : void 0,
+                _ = null != j && j.animated,
+                N = null != j && !o.Ay.isInternalEmojiForGuildId(j, E?.getGuildId()),
+                C = null != j ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
             return (0, i.jsx)(a.A, {
                 title: h.intl.string(h.t["0+11FF"]),
                 description: h.intl.string(h.t.dURIzS),
@@ -51,10 +51,10 @@ n.d(
                     type: t,
                     is_external: N,
                     location: { ...A, object: C },
-                    location_stack: x,
+                    location_stack: y,
                     sku_id: (0, c.mH)(c.Ay.getSkuIdForPremiumType(f.PremiumTypes.TIER_2)),
-                    has_search_query: null != y && "" !== y,
-                    is_animated: j,
+                    has_search_query: null != x && "" !== x,
+                    is_animated: _,
                 },
                 isEmojiPickerOverlay: !0,
             });

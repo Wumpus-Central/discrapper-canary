@@ -16,10 +16,10 @@ var i = n(477900),
     I = n(477782),
     p = n(554375),
     A = n(817281),
-    y = n(4703),
-    x = n(121681),
-    _ = n(7584),
-    j = n(964404),
+    x = n(4703),
+    y = n(121681),
+    j = n(7584),
+    _ = n(964404),
     N = n(690521),
     C = n(627167),
     S = n(522174),
@@ -44,8 +44,8 @@ function k(e) {
     let { onClose: t, options: n } = e,
         l = "sticker" === n.type || n.showSortOptions,
         s = "emoji" === n.type,
-        r = (0, c.bG)([x.Ay], () => x.Ay.diversitySurrogate),
-        a = (0, c.bG)([j.Ay], () => j.Ay.emojiPickerSortOrder);
+        r = (0, c.bG)([y.Ay], () => y.Ay.diversitySurrogate),
+        a = (0, c.bG)([_.Ay], () => _.Ay.emojiPickerSortOrder);
     return (0, i.jsx)(E.W, {
         navId: "expression-picker-options",
         onClose: t,
@@ -83,13 +83,13 @@ function k(e) {
                           label: b.intl.string(S.default.Qaxl2i),
                           icon: (0, i.jsx)(L, { surrogate: r }),
                           leadingAccessory: { type: "emoji", src: T(r) },
-                          children: ["", ..._.W$].map((e) =>
+                          children: ["", ...j.W$].map((e) =>
                               (0, i.jsx)(
                                   I.iD,
                                   {
                                       id: `skin-tone-${"" === e ? "default" : e}`,
                                       group: "emoji-skin-tone",
-                                      label: (0, y.r)(e),
+                                      label: (0, x.r)(e),
                                       leftIcon: (0, i.jsx)(L, { surrogate: e }),
                                       leadingAccessory: { type: "emoji", src: T(e) },
                                       checked: r === e,

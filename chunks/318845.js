@@ -44,10 +44,10 @@ let p = function (e) {
             store: d,
             children: p,
             renderListHeader: A,
-            listHeaderHeight: y,
-            className: x,
-            listPadding: _,
-            rowCount: j,
+            listHeaderHeight: x,
+            className: y,
+            listPadding: j,
+            rowCount: _,
             getScrollOffsetForIndex: N,
             getScrollOffsetForCategory: C,
             categoryHeight: S,
@@ -89,7 +89,7 @@ let p = function (e) {
                     },
                     [n, o],
                 ),
-                y = l.useCallback(
+                x = l.useCallback(
                     (e, n) => {
                         let l = s(n);
                         if (null != l) {
@@ -105,13 +105,13 @@ let p = function (e) {
                     },
                     [i, t, s, A],
                 ),
-                x = l.useCallback(
+                y = l.useCallback(
                     (e, n) => {
                         (A(e, n), (E.current = e), g(t, i(e), I));
                     },
                     [i, t, A],
                 ),
-                _ = l.useCallback(
+                j = l.useCallback(
                     () =>
                         new Promise((e) => {
                             (n.current?.scrollTo(0),
@@ -121,7 +121,7 @@ let p = function (e) {
                         }),
                     [n],
                 ),
-                j = l.useCallback(
+                _ = l.useCallback(
                     () =>
                         new Promise((e) => {
                             let t = n.current?.getListDimensions().totalHeight ?? Number.MAX_SAFE_INTEGER;
@@ -134,18 +134,18 @@ let p = function (e) {
                 ),
                 N = l.useCallback(() => {
                     let e = h(s) ?? E.current;
-                    null == e || e >= r - 1 || x(e + 1, !0);
-                }, [x, s, r]),
+                    null == e || e >= r - 1 || y(e + 1, !0);
+                }, [y, s, r]),
                 C = l.useCallback(() => {
                     let e = h(s) ?? E.current;
-                    null == e || e <= 0 || x(e - 1, !1);
-                }, [x, s]),
+                    null == e || e <= 0 || y(e - 1, !1);
+                }, [y, s]),
                 S = (0, u.Ay)({
                     id: t,
                     isEnabled: p,
-                    setFocus: y,
-                    scrollToStart: _,
-                    scrollToEnd: j,
+                    setFocus: x,
+                    scrollToStart: j,
+                    scrollToEnd: _,
                     onNavigateNextAtEnd: N,
                     onNavigatePreviousAtStart: C,
                 }),
@@ -172,7 +172,7 @@ let p = function (e) {
             categoryListRef: t,
             itemIdForIndex: M,
             parseIndex: w,
-            rowCount: j,
+            rowCount: _,
             activeIndex: k,
             getScrollOffsetForIndex: N,
             enabled: P,
@@ -204,13 +204,13 @@ let p = function (e) {
         G = l.useCallback((e) => v(s[e], e, () => U(e), k === e), [k, s, U, v]),
         F = l.useMemo(() => ("function" == typeof S ? (e) => S(s[e], e) : S), [s, S]),
         K = (0, i.jsx)(o.A, {
-            listPadding: _,
+            listPadding: j,
             onScroll: b,
             ref: t,
             renderListHeader: A,
-            listHeaderHeight: y,
+            listHeaderHeight: x,
             renderRow: G,
-            rowCount: j,
+            rowCount: _,
             rowHeight: F,
             hideScrollbar: !0,
             rowCountBySection: O,
@@ -218,7 +218,7 @@ let p = function (e) {
             role: P ? "none presentation" : void 0,
         }),
         J = (0, i.jsxs)("div", {
-            className: r()(I.i, x),
+            className: r()(I.i, y),
             children: [
                 P
                     ? (0, i.jsx)(a.PR, {

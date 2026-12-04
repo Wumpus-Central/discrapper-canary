@@ -28,19 +28,19 @@ n.d(
                     autoFocusElement: p = !0,
                     useVirtualFocus: A = !1,
                 } = e,
-                y = i.useCallback(
+                x = i.useCallback(
                     (e, t) => {
                         let n = (0, l.A)(e, t);
                         return (null != I && I(e, n, t), n);
                     },
                     [I],
                 ),
-                [x, _] = i.useReducer(y, { focusedX: u, focusedY: d, columnCounts: n }),
-                { columnCounts: j, focusedX: N, focusedY: C } = x,
-                [S] = i.useState(() => (0, r.nF)(_, 16));
+                [y, j] = i.useReducer(x, { focusedX: u, focusedY: d, columnCounts: n }),
+                { columnCounts: _, focusedX: N, focusedY: C } = y,
+                [S] = i.useState(() => (0, r.nF)(j, 16));
             return (
                 i.useEffect(() => {
-                    _({ type: l.n.UPDATE_COLUMN_COUNTS, columnCounts: n });
+                    j({ type: l.n.UPDATE_COLUMN_COUNTS, columnCounts: n });
                 }, [n]),
                 (function (e) {
                     let {
@@ -57,9 +57,9 @@ n.d(
                             autoFocusElement: p,
                             useVirtualFocus: A,
                         } = e,
-                        y = i.useRef(I),
-                        x = c(o(t, u, d)),
-                        [_, j] = i.useState(!1),
+                        x = i.useRef(I),
+                        y = c(o(t, u, d)),
+                        [j, _] = i.useState(!1),
                         [N, C] = i.useState(!1),
                         [S, b] = i.useState(!1),
                         [v] = i.useState(
@@ -67,14 +67,14 @@ n.d(
                                 new r.Lp((e) => {
                                     let [t, n] = e.split(",").map(Number);
                                     return () => {
-                                        (j(!0), g({ type: l.n.SET_FOCUSED_POSITION, x: t, y: n }));
+                                        (_(!0), g({ type: l.n.SET_FOCUSED_POSITION, x: t, y: n }));
                                     };
                                 }),
                         );
                     i.useEffect(() => () => v.clean(), [v]);
                     let O = i.useCallback(
                             (e) => {
-                                if (!y.current || !p) return !1;
+                                if (!x.current || !p) return !1;
                                 e.focus();
                             },
                             [p],
@@ -102,26 +102,26 @@ n.d(
                         ),
                         [L, k] = i.useState(!1);
                     i.useEffect(() => {
-                        if (!L || !_) return;
+                        if (!L || !j) return;
                         k(!1);
                         let e = c(o(t, u, d));
                         if (null != e) return void O(e);
-                        j(!1);
+                        _(!1);
                         let n = c(o(t));
                         null != n && O(n);
-                    }, [t, L, _, O, u, d]);
+                    }, [t, L, j, O, u, d]);
                     let P = i.useCallback((e) => {
-                        y.current && null == e && k(!0);
+                        x.current && null == e && k(!0);
                     }, []);
                     (i.useEffect(() => {
-                        _ && N && null != x && (O(x), C(!1));
-                    }, [N, x]),
+                        j && N && null != y && (O(y), C(!1));
+                    }, [N, y]),
                         i.useEffect(() => {
-                            _ && (S || R(u, d), b(!1));
+                            j && (S || R(u, d), b(!1));
                         }, [u, d]));
                     let M = i.useCallback(
                             (e) => {
-                                if (!y.current) return;
+                                if (!x.current) return;
                                 if (
                                     !A &&
                                     a.includes(e.key) &&
@@ -166,28 +166,28 @@ n.d(
                                             g({ type: t }));
                                         return;
                                     case s.X2.SELECT_FOCUSED_ITEM:
-                                        if ((p && x?.ownerDocument.activeElement !== x) || e.repeat) return;
+                                        if ((p && y?.ownerDocument.activeElement !== y) || e.repeat) return;
                                         (e.preventDefault(),
                                             e.stopPropagation(),
                                             g({ type: t }),
-                                            null != m ? m(u, d, e) : null != x && x.click());
+                                            null != m ? m(u, d, e) : null != y && y.click());
                                 }
                             },
-                            [T, g, p, x, m, u, d],
+                            [T, g, p, y, m, u, d],
                         ),
                         w = i.useCallback(
                             (e) =>
                                 e.currentTarget !== e.target
-                                    ? (_ || (j(!0), b(!0)), !1)
-                                    : _
+                                    ? (j || (_(!0), b(!0)), !1)
+                                    : j
                                       ? (T(!1), !1)
-                                      : void (E && null != x ? R(u, d) : T(!0)),
-                            [_, E, x, T, R, u, d],
+                                      : void (E && null != y ? R(u, d) : T(!0)),
+                            [j, E, y, T, R, u, d],
                         ),
                         D = i.useCallback((e) => {
                             if (e.target !== e.currentTarget) {
                                 if (e.currentTarget.contains(e.relatedTarget)) return !1;
-                                j(!1);
+                                _(!1);
                             }
                         }, []),
                         U = i.useMemo(() => Math.max(...n), [n]),
@@ -196,13 +196,13 @@ n.d(
                                 role: "grid",
                                 "aria-rowcount": n.length,
                                 "aria-colcount": U,
-                                tabIndex: _ && E ? -1 : 0,
+                                tabIndex: j && E ? -1 : 0,
                                 "data-ref-id": t,
                                 onKeyDown: M,
                                 onFocus: w,
                                 onBlur: D,
                             }),
-                            [n.length, U, _, E, t, M, w, D],
+                            [n.length, U, j, E, t, M, w, D],
                         ),
                         F = i.useCallback(
                             (e, n) => {
@@ -225,7 +225,7 @@ n.d(
                     );
                 })({
                     navId: t,
-                    columnCounts: j,
+                    columnCounts: _,
                     focusedX: N,
                     focusedY: C,
                     dispatch: S,
