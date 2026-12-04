@@ -216,19 +216,20 @@ n.d(
         kB: g,
         lx: _,
         mM: async function (e) {
-            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-                { contextKey: n = _(), ...i } = t,
-                a = null != t.modalKey ? t.modalKey : r()(),
-                s = !1,
-                l = setTimeout(() => {
-                    ((s = !0), f(c, { ...i, modalKey: a }, n));
-                }, 300),
-                o = await e();
-            return (
-                clearTimeout(l),
-                s ? g(a, n) && I(a, o, i.onCloseRequest, i.onCloseCallback, n) : f(o, { ...i, modalKey: a }, n),
-                a
-            );
+            let t,
+                n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+                { contextKey: i = _(), ...a } = n,
+                s = null != n.modalKey ? n.modalKey : r()(),
+                l = !1,
+                o = setTimeout(() => {
+                    ((l = !0), f(c, { ...a, modalKey: s }, i));
+                }, 300);
+            try {
+                t = await e();
+            } finally {
+                clearTimeout(o);
+            }
+            return (l ? g(s, i) && I(s, t, a.onCloseRequest, a.onCloseCallback, i) : f(t, { ...a, modalKey: s }, i), s);
         },
         mc: function (e) {
             return A.subscribe(e);
