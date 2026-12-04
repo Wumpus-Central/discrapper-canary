@@ -38,7 +38,7 @@ var a,
         a);
 function F(e) {
     let { userHasPremium: t, orbBalance: l, liveCampaignCards: a = [] } = e;
-    return a.length > 0 ? a[0] : t ? (null != l && l >= 1400 ? "shop_orbs" : null) : "nitro_upsell";
+    return a.length > 0 ? a[0] : t ? (null != l && l >= 2800 ? "shop_orbs" : null) : "nitro_upsell";
 }
 var P = l(339204),
     M = l(730916),

@@ -997,7 +997,7 @@ function eA() {
     return (0, a.jsx)("div", { style: { background: "rgba(255, 255, 255, 0.6)", height: 120 } });
 }
 var eV = l(674658),
-    eM = l(987421),
+    eM = l(505774),
     e_ = l(561769);
 let eP = function (e) {
     let { skuId: t, aspectRatio: l } = e,
