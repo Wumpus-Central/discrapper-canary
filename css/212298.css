@@ -26,37 +26,9 @@
     border-radius: var(--radius-sm)
 }
 
-.upsellContent_vJa-rc {
-    background: var(--user-profile-overlay-background);
-    border-radius: inherit;
-    position: relative
-}
-
-.upsellContent_vJa-rc:after,
-.upsellContent_vJa-rc:before {
-    border: 2px solid transparent;
-    border-radius: inherit;
-    box-sizing: border-box;
-    content: "";
-    height: 100%;
-    inset-inline-start: 0;
-    pointer-events: none;
-    position: absolute;
-    top: 0;
-    width: 100%
-}
-
-.upsellContent_vJa-rc:before {
-    border-color: var(--guild-boosting-purple)
-}
-
 .upsellCloseIconWrapper_vJa-rc {
     display: flex;
     justify-content: center
-}
-
-.upsellDefaultContent_vJa-rc {
-    padding: 12px
 }
 
 .upsellHeader_vJa-rc {
@@ -82,24 +54,6 @@
 
 .user-profile-modal-v2 .upsellButtonWrapper_vJa-rc {
     flex: unset
-}
-
-.upsellButtons_vJa-rc .matchManaColors_vJa-rc {
-    background: var(--control-secondary-background-default)
-}
-
-.upsellButtons_vJa-rc .matchManaColors_vJa-rc:hover {
-    background: var(--control-secondary-background-hover)
-}
-
-.upsellButtons_vJa-rc .matchManaColors_vJa-rc:active {
-    background: var(--control-secondary-background-active)
-}
-
-.upsellContent_vJa-rc:after {
-    border-color: var(--guild-boosting-blue);
-    -webkit-mask: linear-gradient(0deg, #000, transparent);
-    mask: linear-gradient(0deg, #000, transparent)
 }
 
 .upsellCloseIcon_vJa-rc {
@@ -150,4 +104,4 @@
     opacity: .3
 }
 
-/*# sourceMappingURL=212298.60270336de3b80d6.css.map*/
+/*# sourceMappingURL=212298.44a78233d80d9655.css.map*/

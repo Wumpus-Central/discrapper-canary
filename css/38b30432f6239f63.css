@@ -1,0 +1,101 @@
+.featureBorder_qIotUB {
+    border-radius: 8px
+}
+
+.premiumFeatureBorder_qIotUB {
+    background: linear-gradient(var(--background-base-low), var(--background-base-low)) padding-box, var(--custom-premium-colors-premium-gradient-tier-2-diagonal) border-box;
+    border: 2px solid transparent
+}
+
+.limitedFeatureBorder_qIotUB {
+    background: linear-gradient(var(--background-base-low), var(--background-base-low)) padding-box, linear-gradient(var(--blue-345), var(--blue-345), var(--premium-perk-light-blue)) border-box;
+    border: 1px solid transparent
+}
+
+.background_qIotUB {
+    padding: 24px
+}
+
+.premiumBackground_qIotUB {
+    background: linear-gradient(45deg, hsl(var(--premium-tier-2-purple-for-gradients-hsl)/.05) 0, hsl(var(--premium-tier-2-pink-for-gradients-hsl)/.05) 100%) border-box
+}
+
+.limitedBackground_qIotUB {
+    background: linear-gradient(78.43deg, hsl(var(--blue-345-hsl)/.1), hsl(var(--blue-345-hsl)/.1), hsl(var(--premium-perk-light-blue-hsl)/.1)) padding-box
+}
+
+.newUpsellFeatureBorder_qIotUB {
+    border: 2px solid var(--brand-500)
+}
+
+.newUpsellBackground_qIotUB {
+    background: hsl(var(--brand-500-hsl)/.08)
+}
+
+.title_wRbpaT {
+    align-items: center;
+    display: flex;
+    margin-bottom: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.viewFullProfileButton_wRbpaT {
+    margin-inline-start: auto
+}
+
+.disabled_wRbpaT {
+    opacity: .4;
+    pointer-events: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none
+}
+
+.customizationSection_wRbpaT {
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 24px;
+    padding-bottom: 24px
+}
+
+.customizationSection_wRbpaT.hideDivider_wRbpaT {
+    border-bottom: none;
+    padding-bottom: 0
+}
+
+.customizationSection_wRbpaT:last-child:not(.withDivider_wRbpaT) {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0
+}
+
+.customizationSection_wRbpaT.showBorder_wRbpaT {
+    padding-bottom: 12px
+}
+
+.customizationSectionBackground_wRbpaT {
+    padding: 16px
+}
+
+.sectionDescription_wRbpaT {
+    margin-bottom: 16px
+}
+
+.errorMessage_wRbpaT {
+    margin-top: 8px
+}
+
+.customizationSectionBorder_wRbpaT {
+    margin: -12px -12px 0
+}
+
+.section_dnhlNI {
+    margin-top: 16px
+}
+
+.guildSelectOptionIcon_dnhlNI {
+    border-radius: 4px
+}
+
+/*# sourceMappingURL=38b30432f6239f63.css.map*/

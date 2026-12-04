@@ -21,34 +21,6 @@
     width: 6px
 }
 
-.brandRefreshBanner_LCY8WT {
-    align-items: center;
-    border: 1px solid var(--border-subtle);
-    border-radius: 0 0 var(--radius-md) var(--radius-md);
-    border-top: none;
-    display: flex;
-    gap: var(--space-16);
-    justify-content: space-between;
-    padding: var(--space-sm) var(--space-md) var(--space-sm)
-}
-
-.gradient_LCY8WT {
-    background-color: var(--background-surface-high);
-    background-image: linear-gradient(90deg, var(--expressive-gradient-nitro-pink-start), var(--expressive-gradient-nitro-pink-end))
-}
-
-.gradient_LCY8WT a {
-    color: var(--text-link)
-}
-
-.gradient_LCY8WT.lightGradient_LCY8WT {
-    background-color: var(--background-base-lowest);
-    background-image: radial-gradient(ellipse 100% 100% at 45% 100%, color-mix(in srgb, var(--background-base-lowest) 80%, transparent), transparent), linear-gradient(90deg in srgb, color-mix(in srgb, var(--expressive-gradient-nitro-pink-start) 35%, transparent), color-mix(in srgb, var(--expressive-gradient-nitro-pink-end) 35%, transparent));
-    border-top: 1px solid var(--border-subtle)
-}
-
-.subscribeButton_LCY8WT {}
-
 .container_KljP7l {
     background: var(--background-surface-high);
     border: 1px solid var(--border-subtle);
@@ -103,17 +75,40 @@
 
 .upsellBanner_KljP7l {
     align-items: center;
-    background-color: var(--modal-background);
-    background-image: radial-gradient(410.96% 144.82% at 50% 144.82%, var(--modal-background) 60%, rgba(20, 20, 21, 0) 100%), linear-gradient(99deg, rgba(25, 23, 92, .65) 1.67%, rgba(140, 50, 151, .65) 87.95%, rgba(6, 6, 6, .65) 174.23%);
-    background-position: 50% -1px;
-    background-repeat: no-repeat;
-    background-size: 100% 494px;
+    background: var(--background-surface-high);
     border: 1px solid var(--border-subtle);
     border-radius: 0 0 var(--radius-md) var(--radius-md);
     border-top: none;
     display: flex;
+    gap: var(--space-16);
+    isolation: isolate;
     justify-content: space-between;
-    padding: var(--space-sm) var(--space-md) var(--space-sm)
+    padding: var(--space-sm) var(--space-md) var(--space-sm);
+    position: relative
 }
 
-/*# sourceMappingURL=384613.6a31a3ac91565293.css.map*/
+.gradient_KljP7l {
+    border-radius: inherit;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    z-index: -1
+}
+
+.upsellBanner_KljP7l a {
+    color: var(--text-link)
+}
+
+.light_KljP7l {
+    background: var(--background-base-lowest);
+    border-top: 1px solid var(--border-subtle)
+}
+
+.light_KljP7l .gradient_KljP7l {
+    opacity: .35
+}
+
+.subscribeButton_KljP7l {}
+
+/*# sourceMappingURL=51382.3674d1a2bbeffbf0.css.map*/

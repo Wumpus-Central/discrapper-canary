@@ -4247,10 +4247,7 @@ let ax = ["Revenue Storybook", "Revenue Playground"],
                                         t = u.useCallback(() => {
                                             null != e &&
                                                 (0, ev.mM)(async () => {
-                                                    let { default: e } = await Promise.all([
-                                                        l.e(488292),
-                                                        l.e(968622),
-                                                    ]).then(l.bind(l, 536015));
+                                                    let { default: e } = await l.e(488292).then(l.bind(l, 536015));
                                                     return (t) => (0, s.jsx)(e, { ...t });
                                                 });
                                         }, [e]);

@@ -1,26 +1,24 @@
-s.d(e, { default: () => p, K: () => l });
-var i = s(477900);
-s(582128);
-var n = s(192308),
-    r = s(38145),
-    c = s(291005),
-    a = s(87719),
-    o = s(831318),
-    d = s(792996);
-function l(t) {
-    let { onSubscribeFinish: e, stackingBehavior: r } = t;
-    (0, n.mM)(
+e.d(s, { default: () => l, K: () => o });
+var n = e(477900);
+e(582128);
+var i = e(192308),
+    c = e(38145),
+    a = e(87719),
+    r = e(831318),
+    d = e(792996);
+function o(t) {
+    let { onSubscribeFinish: s, stackingBehavior: c } = t;
+    (0, i.mM)(
         async () => {
-            let { default: t } = await Promise.resolve().then(s.bind(s, 536015));
-            return (s) => (0, i.jsx)(t, { onSubscribeFinish: e, ...s });
+            let { default: t } = await Promise.resolve().then(e.bind(e, 536015));
+            return (e) => (0, n.jsx)(t, { onSubscribeFinish: s, ...e });
         },
-        { stackingBehavior: r },
+        { stackingBehavior: c },
     );
 }
-function p(t) {
-    let { onClose: e, ...s } = t,
-        l = (0, c.O)("profile_try_it_out_view_perks");
-    return (0, i.jsx)(o.A, {
+function l(t) {
+    let { onClose: s, ...e } = t;
+    return (0, n.jsx)(r.A, {
         title: d.intl.string(d.t.reVc0M),
         subtitle: d.intl.string(d.t.KckEj7),
         graphic: {
@@ -28,10 +26,10 @@ function p(t) {
             type: "image",
         },
         onSecondaryClick: () => {
-            (l && ((0, n.s7)(), (0, r.M)()), (0, a.x)(e));
+            ((0, i.s7)(), (0, c.M)(), (0, a.x)(s));
         },
         secondaryCTA: d.intl.string(d.t.PcTCB7),
-        onClose: e,
-        ...s,
+        onClose: s,
+        ...e,
     });
 }
