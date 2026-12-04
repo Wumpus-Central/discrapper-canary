@@ -11,10 +11,11 @@ c.d(
                     isGameRelationship: t,
                     location: p,
                     onConfirm: u,
-                    onCancel: l,
-                    onFinally: s,
+                    onSuccess: l,
+                    onCancel: s,
+                    onFinally: d,
                 } = e,
-                d = i.useCallback(() => {
+                r = i.useCallback(() => {
                     n.A.cancelFriendRequest({ userId: a, applicationId: t ? c : null, location: p });
                 }, [c, t, p, a]);
             return {
@@ -24,11 +25,12 @@ c.d(
                         applicationId: t ? c : null,
                         location: p,
                         onConfirm: u,
-                        onCancel: l,
-                        onFinally: s,
+                        onSuccess: l,
+                        onCancel: s,
+                        onFinally: d,
                     });
-                }, [c, t, p, l, u, s, a]),
-                cancelFriendRequest: d,
+                }, [c, t, p, s, u, d, l, a]),
+                cancelFriendRequest: r,
             };
         },
     },

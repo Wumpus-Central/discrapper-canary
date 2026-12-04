@@ -229,7 +229,7 @@ function eN(e) {
             applicationId: t.applicationId,
             isGameRelationship: t.isGameRelationship,
             location: eg,
-            onConfirm: () =>
+            onSuccess: () =>
                 (0, $.P0)({
                     text: ef.intl.formatToPlainString(ef.t.cRwkp7, { name: er.Ay.getName(n) }),
                     variant: "success",
