@@ -1,4 +1,4 @@
-n.d(t, { A: () => y });
+n.d(t, { A: () => k });
 var r = n(477900),
     i = n(503698),
     a = n.n(i),
@@ -34,7 +34,7 @@ function b(e) {
                 className: a()(E.mA, { [E.zj]: (s || u) && !n, [E.Ge]: o }),
                 children: (0, r.jsx)(R, { product: t, isCardHovered: n }),
             }),
-            s && (0, r.jsx)(k, { hidden: n }),
+            s && (0, r.jsx)(y, { hidden: n }),
         ],
     });
 }
@@ -65,7 +65,7 @@ function R(e) {
             return null;
     }
 }
-function k(e) {
+function y(e) {
     let { hidden: t } = e;
     return (0, r.jsx)(o.CheckmarkLargeBoldIcon, {
         size: "custom",
@@ -75,7 +75,7 @@ function k(e) {
         className: a()(E.zo, { [E.R]: t }),
     });
 }
-let y = function (e) {
+let k = function (e) {
     let { skuId: t, isCardHovered: n, overrideVariantIndex: i } = e,
         a = (0, g.Vm)(t),
         l = (0, I.Q)(a);

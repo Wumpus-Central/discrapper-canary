@@ -24,16 +24,16 @@ function E(e) {
         E = (0, d.xM)(g),
         A = null != E,
         { isDisabled: b } = (0, I.I)(t.skuId),
-        { isPurchased: R, isPartiallyOwnedBundle: k } = (0, p.h)(t),
-        y = (0, d.G0)(t),
-        L = (0, d.tt)(t),
+        { isPurchased: R, isPartiallyOwnedBundle: y } = (0, p.h)(t),
+        k = (0, d.G0)(t),
+        O = (0, d.tt)(t),
         {
-            checkoutEligiblePrices: O,
+            checkoutEligiblePrices: L,
             checkoutEligibleFormerPrices: S,
             hasSufficientOrbs: T,
             shouldCheckoutWithOrbs: j,
         } = (0, x.F)({ product: t, hasShopDiscount: A, prioritizedCurrency: n }),
-        P = O[0]?.currency,
+        P = L[0]?.currency,
         N = a.useMemo(() => (0, d.fT)(t, A, P), [t, A, P]);
     if (b)
         return (0, i.jsx)(s.E, {
@@ -42,42 +42,42 @@ function E(e) {
             lineClamp: 1,
             children: C.intl.string(C.t.wu4gyV),
         });
-    if (k)
+    if (y)
         return (0, i.jsx)(s.E, {
             variant: c ?? "body-md/medium",
             color: "text-muted",
             lineClamp: 1,
             children: C.intl.string(C.t.BEjTij),
         });
-    if (R && !(y && !_))
+    if (R && !(k && !_))
         return (0, i.jsx)(s.E, {
             variant: c ?? "body-md/medium",
             color: "text-muted",
             lineClamp: 1,
             children: C.intl.string(C.t["6cfuDj"]),
         });
-    if (L)
+    if (O)
         return (0, i.jsx)(s.E, {
             variant: c ?? "body-md/semibold",
             color: "text-strong",
             lineClamp: 1,
             children: C.intl.string(C.t.nBtvYB),
         });
-    if (y)
+    if (k)
         return (0, i.jsx)(s.E, {
             variant: c ?? "body-md/semibold",
             color: "text-strong",
             lineClamp: 1,
             children: C.intl.string(C.t.rt69oo),
         });
-    if (0 === O.length) return null;
+    if (0 === L.length) return null;
     let V = S[0],
         M = null != V,
         D = M && "STACKED" === r,
         B = j && !T ? h.cR : void 0,
         w = (0, i.jsx)(v.x, {
-            priceAmount: O[0].amount,
-            priceCurrency: O[0].currency,
+            priceAmount: L[0].amount,
+            priceCurrency: L[0].currency,
             discount: M ? d.rr : N,
             discountIconConfig: A ? { displayMode: "default", source: E ?? d.D0.NITRO, size: f } : void 0,
             className: D ? h.wC : B,

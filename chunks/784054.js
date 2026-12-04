@@ -1,4 +1,4 @@
-n.d(t, { A: () => y });
+n.d(t, { A: () => k });
 var r = n(477900),
     i = n(582128),
     a = n(503698),
@@ -83,7 +83,7 @@ function A(e) {
                               ),
                               null != d &&
                                   h &&
-                                  (0, r.jsx)(k, {
+                                  (0, r.jsx)(y, {
                                       zIndex: v >= d.maxVariantsToShow - 1 ? C + 1 : 0,
                                       isSelected: v >= d.maxVariantsToShow - 1,
                                       onOverflowClick: d.onClick,
@@ -143,7 +143,7 @@ function R(e) {
         color: n ? o.A.colors.BLACK.css : o.A.colors.WHITE.css,
     });
 }
-function k(e) {
+function y(e) {
     let { zIndex: t, isSelected: n, onOverflowClick: a, storeListingId: u, onTrackClick: o, parentTabIndex: c } = e,
         { onFocus: I, ...f } = (0, s.rm)(`shop-variants-group-${u}-overflow`),
         m = i.useCallback(
@@ -162,7 +162,7 @@ function k(e) {
         children: (0, r.jsx)(p.PlusSmallIcon, { className: E.ab, color: "white" }),
     });
 }
-let y = function (e) {
+let k = function (e) {
     let {
             skuId: t,
             isCollapsed: n = !1,

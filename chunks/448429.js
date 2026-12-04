@@ -22,7 +22,7 @@ function R(e) {
     let { render: t } = e;
     return t((0, x.J)("collectibles_edit_modal_preview_details"));
 }
-function j(e) {
+function O(e) {
     let { purchase: t, isPremiumPurchase: n, locale: r } = e,
         i = null != t.expiresAt ? (0, h.Tf)(new Date(), t.expiresAt) : null;
     return (0, l.jsxs)(l.Fragment, {
@@ -73,22 +73,22 @@ n.d(
         A: function (e) {
             let { user: t, previewSkuId: n, nitroChurnCTA: r, nitroJoinCTA: h } = e,
                 x = (0, a.bG)([A.default], () => A.default.locale),
-                { product: v, purchase: y } = (0, p.A)(n),
-                O = E.Ay.canUseCollectibles(t),
-                T = (0, f.G0)(v),
-                N = (0, f.gA)(y),
-                k = !O && N,
-                C = null != y && !k,
-                I = (0, _.Sw)(y),
-                P = (0, _.VG)(v),
-                b = T || N,
-                D = v?.type ?? y?.type,
-                F = !C && (!b || D === s.R.AVATAR_DECORATION || D === s.R.PROFILE_EFFECT);
-            if (null == v && null == y) return null;
+                { product: j, purchase: y } = (0, p.A)(n),
+                T = E.Ay.canUseCollectibles(t),
+                v = (0, f.G0)(j),
+                C = (0, f.gA)(y),
+                N = !T && C,
+                P = null != y && !N,
+                k = (0, _.Sw)(y),
+                I = (0, _.VG)(j),
+                b = v || C,
+                D = j?.type ?? y?.type,
+                F = !P && (!b || D === s.R.AVATAR_DECORATION || D === s.R.PROFILE_EFFECT);
+            if (null == j && null == y) return null;
             function M(e) {
                 let t = e && b ? c.h : "div";
                 return (0, l.jsx)("div", {
-                    className: i()(L.kL, { [L.D7]: !C && !e, [L.$N]: e, [L.d7]: e && b }),
+                    className: i()(L.kL, { [L.D7]: !P && !e, [L.$N]: e, [L.d7]: e && b }),
                     children: (0, l.jsxs)(t, {
                         className: L.WH,
                         color: e && b ? "nitro-pink" : void 0,
@@ -99,11 +99,11 @@ n.d(
                                 className: e ? L.DD : void 0,
                                 children: [
                                     e && b && (0, l.jsx)(d.NitroWheelIcon, { size: "xs", color: "currentColor" }),
-                                    (0, o.isEmpty)(I) ? P : I,
+                                    (0, o.isEmpty)(k) ? I : k,
                                 ],
                             }),
-                            C
-                                ? (0, l.jsx)(j, { purchase: y, isPremiumPurchase: N, locale: x })
+                            P
+                                ? (0, l.jsx)(O, { purchase: y, isPremiumPurchase: C, locale: x })
                                 : (0, l.jsx)(m.E, {
                                       variant: e ? "footnote/normal" : "body-sm/medium",
                                       color: "text-default",
@@ -117,8 +117,8 @@ n.d(
                                                 } = e;
                                                 return t ? g.intl.string(g.t.hmyYK8) : n ? l : r;
                                             })({
-                                                canUsePremiumCollectibles: O,
-                                                hasLostAccess: k,
+                                                canUsePremiumCollectibles: T,
+                                                hasLostAccess: N,
                                                 nitroChurnCTA: r,
                                                 nitroJoinCTA: h,
                                             })
