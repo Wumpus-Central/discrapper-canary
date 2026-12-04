@@ -425,7 +425,6 @@
   "BILLING_POPUP_BRIDGE_CALLBACK": "/billing/popup-bridge/:param/callback",
   "BILLING_POPUP_BRIDGE_CALLBACK_REDIRECT_PREFIX": "/billing/popup-bridge/:param/callback/:param/:param",
   "BILLING_SUBSCRIPTIONS": "/users/@me/billing/subscriptions",
-  "BILLING_PERKS_RELEVANCE": "/users/@me/billing/perks-relevance",
   "BILLING_NITRO_AFFINITY": "/users/@me/billing/nitro-affinity",
   "BILLING_SUBSCRIPTIONS_PREVIEW": "/users/@me/billing/subscriptions/preview",
   "BILLING_APPLY_APPLE_RECEIPT": "/billing/apple/apply-receipt",
