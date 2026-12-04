@@ -24,7 +24,6 @@ let a = [
 function o(e) {
     return i.A.space.SPACE_XL.resolve({ density: e });
 }
-let u = 221552 == n.j ? 295 : null;
 n.d(
     t,
     {},
@@ -37,10 +36,6 @@ n.d(
         Rg: function (e, t, n) {
             return e.scrollLeft + (t.getBoundingClientRect().left - (n.getBoundingClientRect().left + 2));
         },
-        YF: "data-quest-tile-hovered",
         gi: r,
-        mU: function (e, t) {
-            return t < 2 ? t : Math.ceil(e / u) + 2 + 1;
-        },
     },
 );
