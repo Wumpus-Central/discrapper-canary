@@ -5,7 +5,8 @@ n.d(
     {},
     {
         A: function () {
-            return "teen" === (0, l.bG)([i.A], () => i.A.getAgeGroup());
+            let e = (0, l.bG)([i.A], () => i.A.getAgeGroup());
+            return "teen" === e || "unconfirmed" === e;
         },
     },
 );

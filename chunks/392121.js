@@ -433,6 +433,7 @@ let l = {
     918: { is_server_arbitrated: !0 },
     919: { is_server_arbitrated: !1 },
     920: { is_server_arbitrated: !1 },
+    921: { is_server_arbitrated: !1 },
 };
 function o(e) {
     return l[e]?.is_server_arbitrated === !0;
