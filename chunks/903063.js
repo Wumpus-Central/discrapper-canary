@@ -76,7 +76,7 @@ async function Y() {
     I.A.addBreadcrumb({ category: M, message: "Tracking Heartbeat", data: { initialized: d.createdAtTimestamp } });
     let _ = {
         client_heartbeat_initialization_timestamp: d.createdAtTimestamp,
-        client_heartbeat_version: 31,
+        client_heartbeat_version: 32,
         ...{
             ...((e = {}),
             null != (t = T.A.getMemoryUsageElectronRenderer()) && (e.client_heartbeat_renderer_memory = t),
@@ -126,7 +126,7 @@ function K() {
     let e = [];
     return (
         null != j && H && (V && e.push("foregrounded"), B === b.S7L.RTC_CONNECTED && e.push("rtc_connected")),
-        { active: e.length > 0, ver: 31, reasons: e }
+        { active: e.length > 0, ver: 32, reasons: e }
     );
 }
 function $() {
@@ -206,7 +206,7 @@ function ei() {
                     let e;
                     !(null != j && null != (e = y.default.getCurrentUser()) && (e.isStaff() || (0, L.r)(e.id, 0.02))) ||
                         u() - k <= D ||
-                        f.default.track(b.HAw.CLIENT_HEARTBEAT_SKIPPED, { client_heartbeat_version: 31 });
+                        f.default.track(b.HAw.CLIENT_HEARTBEAT_SKIPPED, { client_heartbeat_version: 32 });
                 }, D),
                 type: "interval",
             }),
