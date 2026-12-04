@@ -10,8 +10,8 @@ var t = e(477900),
     d = e(778712),
     m = e(834730),
     g = e(331322),
-    x = e(854378),
-    h = e(47167),
+    h = e(854378),
+    x = e(47167),
     j = e(573435),
     f = e(769015),
     p = e(714991),
@@ -44,8 +44,8 @@ function D(n) {
         justify: "space-between",
         align: "center",
         children: [
-            (0, t.jsx)(m.E, { variant: "body-sm/medium", color: "text-default", children: l }),
-            (0, t.jsx)(S.Ay, { value: e, onChange: i, title: "" }),
+            (0, t.jsx)(m.E, { variant: "body-sm/medium", color: "text-default", "aria-hidden": !0, children: l }),
+            (0, t.jsx)(S.Ay, { value: e, onChange: i, title: l, hideLabel: !0 }),
         ],
     });
 }
@@ -105,9 +105,9 @@ var F = e(897288),
 function K() {
     return (0, t.jsxs)(i.Fragment, {
         children: [
-            (0, t.jsx)(x.eu, { src: null, size: d._3.DEPRECATED_SIZE_100, className: G.my }),
-            (0, t.jsx)(x.tK, { children: C.intl.string(C.t["3rE1P8"]) }),
-            (0, t.jsx)(x.hE, { className: G.RG, children: C.intl.string(C.t.ZTNur7) }),
+            (0, t.jsx)(h.eu, { src: null, size: d._3.DEPRECATED_SIZE_100, className: G.my }),
+            (0, t.jsx)(h.tK, { children: C.intl.string(C.t["3rE1P8"]) }),
+            (0, t.jsx)(h.hE, { className: G.RG, children: C.intl.string(C.t.ZTNur7) }),
         ],
     });
 }
@@ -116,7 +116,7 @@ function O(n) {
     return null != i
         ? (0, t.jsx)(f.A, { className: G.Z2, game: i, size: G.q6 })
         : null != e
-          ? (0, t.jsx)(x.eu, {
+          ? (0, t.jsx)(h.eu, {
                 src: null != e ? e.getAvatarURL(void 0, 80) : null,
                 size: d._3.SIZE_80,
                 className: a ? void 0 : G.my,
@@ -127,13 +127,13 @@ function O(n) {
                   width: 64,
                   height: 64,
                   className: G.$f,
-                  children: (0, t.jsx)(x.$v, { guild: l, size: x.$v.Sizes.LARGER, animate: !0 }),
+                  children: (0, t.jsx)(h.$v, { guild: l, size: h.$v.Sizes.LARGER, animate: !0 }),
               })
             : null;
 }
 function Q(n) {
     let { showInviteSettings: l = !1, currentUser: e } = n;
-    return l && null != e ? (0, t.jsx)(M, {}) : (0, t.jsx)(x.xt, { user: e });
+    return l && null != e ? (0, t.jsx)(M, {}) : (0, t.jsx)(h.xt, { user: e });
 }
 let H = function (n) {
     let l,
@@ -151,7 +151,7 @@ let H = function (n) {
         } = n,
         { currentUser: S } = (0, c.cf)([R.default], () => ({ currentUser: R.default.getCurrentUser() })),
         y = null != a && null != a.channel ? (0, z.OY)(a.channel) : null,
-        b = (0, h.Ay)(y);
+        b = (0, x.Ay)(y);
     if (null == a) return null;
     let I = null != a.guild ? (U.fh(a.guild) ? a.guild : U.DY(a.guild)) : null,
         P = null != a.target_application ? new w.Ay(a.target_application) : null,
@@ -179,17 +179,17 @@ let H = function (n) {
                     null != k
                         ? C.intl.formatToPlainString(C.t.UW1Cav, { username: $.Ay.getFormattedName(k) })
                         : C.intl.string(C.t.ENSuN3))),
-            D && null == P && (l = (0, t.jsx)(x.$v, { className: G.Kk, guild: I, size: x.$v.Sizes.SMALL })),
+            D && null == P && (l = (0, t.jsx)(h.$v, { className: G.Kk, guild: I, size: h.$v.Sizes.SMALL })),
             (e = I.name),
             null != P &&
                 ((e = P.name),
                 (i = (0, t.jsxs)("div", {
                     children: [
-                        (0, t.jsx)(x.tK, { className: G.R9, children: C.intl.string(C.t["3gg9fF"]) }),
+                        (0, t.jsx)(h.tK, { className: G.R9, children: C.intl.string(C.t["3gg9fF"]) }),
                         (0, t.jsxs)("div", {
                             className: G.bo,
                             children: [
-                                (0, t.jsx)(x.$v, { guild: I, size: x.$v.Sizes.SMALL }),
+                                (0, t.jsx)(h.$v, { guild: I, size: h.$v.Sizes.SMALL }),
                                 (0, t.jsx)(m.E, {
                                     tag: "span",
                                     variant: "body-lg/normal",
@@ -207,7 +207,7 @@ let H = function (n) {
         null != b && "" !== b
             ? ((M = C.intl.formatToPlainString(C.t["5u47va"], { username: n })),
               (e = b),
-              null != y.icon && (l = (0, t.jsx)(x.F4, { channel: y, size: d._3.SIZE_32 })))
+              null != y.icon && (l = (0, t.jsx)(h.F4, { channel: y, size: d._3.SIZE_32 })))
             : ((M = C.intl.string(C.t.OsdY8B)), (e = n));
     } else if (null != k) {
         let n = $.Ay.getFormattedName(k, !0);
@@ -216,7 +216,7 @@ let H = function (n) {
             (i =
                 null != f
                     ? null
-                    : (0, t.jsx)(x.tK, {
+                    : (0, t.jsx)(h.tK, {
                           className: G.b$,
                           children: _
                               ? C.intl.format(C.t["6r4JiR"], { username: n })
@@ -234,14 +234,14 @@ let H = function (n) {
             null != f
                 ? (0, t.jsxs)(t.Fragment, {
                       children: [
-                          (0, t.jsx)(x.tK, { children: C.intl.string(C.t.mDFGFj) }),
-                          (0, t.jsx)(x.hE, { children: f }),
+                          (0, t.jsx)(h.tK, { children: C.intl.string(C.t.mDFGFj) }),
+                          (0, t.jsx)(h.hE, { children: f }),
                       ],
                   })
                 : (0, t.jsxs)(t.Fragment, {
                       children: [
-                          null != M ? (0, t.jsx)(x.tK, { children: M }) : null,
-                          (0, t.jsxs)(x.hE, {
+                          null != M ? (0, t.jsx)(h.tK, { children: M }) : null,
+                          (0, t.jsxs)(h.hE, {
                               className: G.DD,
                               children: [
                                   null != I
@@ -264,7 +264,7 @@ let H = function (n) {
                         children:
                             null != P || H || a?.guild?.id === B.TA
                                 ? null
-                                : (0, t.jsx)(x.R1, {
+                                : (0, t.jsx)(h.R1, {
                                       online: a.approximate_presence_count,
                                       total: a.approximate_member_count,
                                       flat: v,
