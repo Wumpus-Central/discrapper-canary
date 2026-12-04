@@ -69,7 +69,7 @@ var Y = n(46653),
     K = n(603131),
     W = n(587168),
     J = n(193738),
-    Z = n(666297);
+    Z = n(706482);
 function X(e) {
     let { user: t, guildId: n } = e;
     return t.isNonUserBot()

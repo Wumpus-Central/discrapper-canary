@@ -1,107 +1,94 @@
 var n = i(477900),
     a = i(582128),
-    l = i(284009),
-    r = i.n(l),
-    s = i(855986),
+    s = i(284009),
+    l = i.n(s),
+    r = i(855986),
     o = i(234103),
     c = i(289873),
     d = i(315629),
     u = i(20742),
-    A = i(534514),
-    R = i(834730),
-    m = i(696208),
-    x = i(793574),
-    h = i(688810),
-    g = i(129230),
-    E = i(975571),
-    S = i(427262),
-    p = i(326084),
-    N = i(851746),
-    _ = i(810852),
-    f = i(232198),
-    H = i(652215),
-    M = i(792996),
-    b = i(214634),
-    C = i(93712),
-    j = i(954457);
-function I(t) {
-    let { transitionState: e, onClose: i, recipient: l, onSendComplete: r, analyticsLocations: x, modalVariant: h } = t,
-        _ = (0, s.bG)([N.A], () => N.A.getReferralsRemaining()),
-        [I, T] = a.useState(!1),
-        [k, L] = a.useState(!1),
-        D = a.useRef(!1),
-        y = S.Ay.getName(l),
-        G =
-            h === f.H.HD_STREAMING
-                ? M.intl.formatToPlainString(M.t.rdh1ou, { recipientName: y })
-                : M.intl.formatToPlainString(M.t.LVlgM4, { recipientName: y }),
-        w =
-            h === f.H.HD_STREAMING
-                ? M.intl.string(M.t.NkgMIP)
-                : M.intl.format(M.t["2nw1yD"], { helpdeskArticle: E.A.getArticleURL(H.MVz.REFERRAL_PROGRAM) });
-    return null == _
+    m = i(534514),
+    x = i(834730),
+    h = i(696208),
+    g = i(793574),
+    A = i(688810),
+    R = i(129230),
+    p = i(427262),
+    b = i(326084),
+    f = i(851746),
+    C = i(810852),
+    S = i(652215),
+    j = i(792996),
+    E = i(214634),
+    N = i(93712);
+function _(t) {
+    let { transitionState: e, onClose: i, recipient: s, onSendComplete: l, analyticsLocations: g } = t,
+        A = (0, r.bG)([f.A], () => f.A.getReferralsRemaining()),
+        [C, _] = a.useState(!1),
+        [k, y] = a.useState(!1),
+        w = a.useRef(!1),
+        L = p.Ay.getName(s),
+        M = j.intl.formatToPlainString(j.t.rdh1ou, { recipientName: L }),
+        v = j.intl.string(j.t.NkgMIP);
+    return null == A
         ? (0, n.jsx)(o.d, {
               transitionState: e,
               onClose: i,
               paddingSize: "lg",
-              "aria-label": M.intl.string(M.t.c1wxcb),
-              children: (0, n.jsx)("div", { className: b.dc, children: (0, n.jsx)(c.y, {}) }),
+              "aria-label": j.intl.string(j.t.c1wxcb),
+              children: (0, n.jsx)("div", { className: E.dc, children: (0, n.jsx)(c.y, {}) }),
           })
         : (0, n.jsxs)(o.d, {
               transitionState: e,
               onClose: i,
               paddingSize: "lg",
-              "aria-label": G,
+              "aria-label": M,
               children: [
                   (0, n.jsxs)(d.h, {
                       color: "nitro-pink",
-                      className: b.wx,
+                      className: E.wx,
                       children: [
-                          (0, n.jsx)("div", { className: b.b2, children: (0, n.jsx)(u.s_, { shouldColorMix: !0 }) }),
-                          (0, n.jsx)("img", { className: b.c8, src: h === f.H.HD_STREAMING ? C.A : j.A, alt: "" }),
-                          (0, n.jsx)(A.D, {
+                          (0, n.jsx)("div", { className: E.b2, children: (0, n.jsx)(u.s_, { shouldColorMix: !0 }) }),
+                          (0, n.jsx)("img", { className: E.c8, src: N.A, alt: "" }),
+                          (0, n.jsx)(m.D, {
                               variant: "heading-xl/semibold",
                               color: "text-strong",
-                              className: b.DD,
-                              children: G,
+                              className: E.DD,
+                              children: M,
                           }),
-                          (0, n.jsx)(R.E, {
+                          (0, n.jsx)(x.E, {
                               variant: "body-md/normal",
                               color: "text-subtle",
-                              className: b.VA,
-                              children: w,
+                              className: E.VA,
+                              children: v,
                           }),
                       ],
                   }),
                   k
-                      ? (0, n.jsx)(R.E, {
+                      ? (0, n.jsx)(x.E, {
                             variant: "body-sm/normal",
                             color: "text-feedback-critical",
                             role: "alert",
-                            children: M.intl.format(M.t.RO3T4B, { userName: y }),
+                            children: j.intl.format(j.t.RO3T4B, { userName: L }),
                         })
                       : null,
-                  (0, n.jsx)(m.H, {
+                  (0, n.jsx)(h.H, {
                       actions: [
-                          { variant: "secondary", text: M.intl.string(M.t["ETE/oC"]), onClick: i, disabled: I },
+                          { variant: "secondary", text: j.intl.string(j.t["ETE/oC"]), onClick: i, disabled: C },
                           {
                               variant: "primary",
-                              text: h === f.H.HD_STREAMING ? M.intl.string(M.t.dzQxHq) : M.intl.string(M.t.ItpQxk),
+                              text: j.intl.string(j.t.dzQxHq),
                               onClick: async function () {
-                                  if (D.current || null == _ || _ <= 0) return;
-                                  ((D.current = !0),
-                                      T(!0),
-                                      L(!1),
-                                      g.default.track(H.HAw.REFERRAL_PROGRAM_SHARE_CTA_CLICKED, { location_stack: x }));
-                                  let t = (await (0, p.xm)([l.id])).get(l.id) ?? p.o.FAIL;
-                                  ((D.current = !1),
-                                      T(!1),
-                                      h === f.H.HD_STREAMING && t === p.o.FAIL
-                                          ? L(!0)
-                                          : r({ recipient: l, status: t }));
+                                  if (w.current || null == A || A <= 0) return;
+                                  ((w.current = !0),
+                                      _(!0),
+                                      y(!1),
+                                      R.default.track(S.HAw.REFERRAL_PROGRAM_SHARE_CTA_CLICKED, { location_stack: g }));
+                                  let t = (await (0, b.xm)([s.id])).get(s.id) ?? b.o.FAIL;
+                                  ((w.current = !1), _(!1), t === b.o.FAIL ? y(!0) : l({ recipient: s, status: t }));
                               },
-                              loading: I,
-                              disabled: I || 0 === _,
+                              loading: C,
+                              disabled: C || 0 === A,
                           },
                       ],
                       actionsFullWidth: !0,
@@ -114,38 +101,31 @@ i.d(
     {},
     {
         default: function (t) {
-            let {
-                    transitionState: e,
-                    onClose: i,
-                    recipient: l,
-                    sourceAnalyticsLocation: s,
-                    modalVariant: o = f.H.PROFILE,
-                } = t,
-                [c, d] = a.useState(1),
-                [u, A] = a.useState(null),
-                { analyticsLocations: R } = (0, h.Ay)([s, x.A.PREMIUM_MARKETING_REFERALL_PROGRAM_SHARE_MODAL]);
-            switch (c) {
+            let { transitionState: e, onClose: i, recipient: s, sourceAnalyticsLocation: r } = t,
+                [o, c] = a.useState(1),
+                [d, u] = a.useState(null),
+                { analyticsLocations: m } = (0, A.Ay)([r, g.A.PREMIUM_MARKETING_REFERALL_PROGRAM_SHARE_MODAL]);
+            switch (o) {
                 case 1:
-                    return (0, n.jsx)(I, {
+                    return (0, n.jsx)(_, {
                         transitionState: e,
                         onClose: i,
-                        recipient: l,
-                        analyticsLocations: R,
-                        modalVariant: o,
+                        recipient: s,
+                        analyticsLocations: m,
                         onSendComplete: (t) => {
-                            (A(t), d(2));
+                            (u(t), c(2));
                         },
                     });
                 case 2:
                     return (
-                        r()(null != u, "Trial creation result should be set before showing the confirmation step"),
-                        (0, n.jsx)(_.TrialsSharedConfirmationModal, {
+                        l()(null != d, "Trial creation result should be set before showing the confirmation step"),
+                        (0, n.jsx)(C.TrialsSharedConfirmationModal, {
                             transitionState: e,
-                            results: [u],
+                            results: [d],
                             onClose: i,
                             isReminderConfirmation: !1,
                             showRecipientList: !1,
-                            recipientName: o === f.H.HD_STREAMING ? S.Ay.getName(l) : void 0,
+                            recipientName: p.Ay.getName(s),
                         })
                     );
                 default:

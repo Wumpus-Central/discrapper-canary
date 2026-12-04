@@ -3604,18 +3604,6 @@
     }
   },
   {
-    "name": "2026-09-referral-profile-contextual-menu-upsell",
-    "kind": "user",
-    "defaultConfig": false,
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": true
-    }
-  },
-  {
     "kind": "installation",
     "name": "2026-09-registration-email-opt-in-copy",
     "defaultConfig": {
@@ -4280,22 +4268,6 @@
       },
       "2": {
         "enabled": true
-      }
-    }
-  },
-  {
-    "name": "2026-10-contextual-referrals-gdm-member-list",
-    "kind": "user",
-    "defaultConfig": {
-      "showEmbed": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "showEmbed": true
       }
     }
   },
