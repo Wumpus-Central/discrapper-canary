@@ -6304,6 +6304,28 @@
     }
   },
   {
+    "name": "2026-12-amp-up-your-profile-negative-test",
+    "kind": "user",
+    "defaultConfig": {
+      "showBanner": true,
+      "dismissOnNavigation": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "showBanner": false,
+        "dismissOnNavigation": false
+      },
+      "2": {
+        "showBanner": true,
+        "dismissOnNavigation": true
+      }
+    }
+  },
+  {
     "name": "2026-12-bear-claw",
     "kind": "user",
     "defaultConfig": {

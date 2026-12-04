@@ -29,7 +29,7 @@ function A(e, t, r) {
                 n.e(177102),
                 n.e(141049),
                 n.e(980925),
-                n.e(862490),
+                n.e(13974),
                 n.e(83835),
                 n.e(568071),
                 n.e(709657),
@@ -67,7 +67,7 @@ n.d(
                               u = a;
                               let s = l.Ay.getChannelId();
                               try {
-                                  let { default: e } = await n.e(862490).then(n.bind(n, 554913));
+                                  let { default: e } = await n.e(13974).then(n.bind(n, 76341));
                                   await e(t, i);
                               } catch {}
                               if (u === a) {
