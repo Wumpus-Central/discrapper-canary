@@ -1,3 +1,100 @@
+.container_d2GpC2 {
+    height: 100%
+}
+
+.categoryFade_d2GpC2,
+.categoryFadeBlurple_d2GpC2 {
+    border: 1px solid transparent;
+    border-radius: 4px;
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    bottom: 0;
+    transition: -webkit-backdrop-filter .15s ease-out;
+    transition: backdrop-filter .15s ease-out;
+    transition: backdrop-filter .15s ease-out, -webkit-backdrop-filter .15s ease-out;
+    z-index: 1
+}
+
+.categoryText_d2GpC2 {
+    align-items: center;
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    bottom: 0;
+    display: flex;
+    font-weight: var(--font-weight-semibold);
+    justify-content: center;
+    pointer-events: none;
+    z-index: 3
+}
+
+.categoryIcon_d2GpC2 {
+    height: 20px;
+    margin-inline-end: 4px;
+    width: 20px
+}
+
+.categoryName_d2GpC2 {
+    font-size: 16px;
+    font-weight: var(--font-weight-semibold);
+    line-height: 16px
+}
+
+.favoriteCategoryText_d2GpC2 {
+    padding-inline: var(--space-8)
+}
+
+.favoriteCategoryName_d2GpC2 {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.spinnerContainer_d2GpC2 {
+    height: 100%
+}
+
+.formatSelectors_d2GpC2,
+.spinnerContainer_d2GpC2 {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.formatSelectors_d2GpC2 {
+    flex-direction: row
+}
+
+.formatSelectors_d2GpC2 select {
+    display: block;
+    margin: 0 4px
+}
+
+.categoryFade_d2GpC2 {
+    background-color: var(--background-scrim)
+}
+
+.categoryFadeBlurple_d2GpC2 {
+    background-color: color-mix(in srgb, var(--background-brand), transparent 20%)
+}
+
+.categoryFade_d2GpC2:hover,
+.categoryFadeBlurple_d2GpC2:hover,
+[data-focused=true] .categoryFade_d2GpC2,
+[data-focused=true] .categoryFadeBlurple_d2GpC2 {
+    -webkit-backdrop-filter: brightness(60%) blur(4px);
+    backdrop-filter: brightness(60%) blur(4px);
+    border: 1px solid var(--border-strong);
+    border-radius: 5px
+}
+
+.categoryText_d2GpC2 {
+    color: var(--white);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, .6)
+}
+
 .results_H8nOze {
     height: 100%
 }
@@ -177,4 +274,4 @@
     outline: 2px solid Highlight
 }
 
-/*# sourceMappingURL=820026.f23d26e2879a8116.css.map*/
+/*# sourceMappingURL=901992.9255605456c80251.css.map*/

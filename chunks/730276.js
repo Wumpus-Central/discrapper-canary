@@ -804,7 +804,7 @@ function ni(e) {
             ),
     });
 }
-var ns = n(761304),
+var ns = n(340579),
     na = n(307731),
     nr = n(338373);
 let no = [tq.Ay.getByName("100"), tq.Ay.getByName("laughing"), tq.Ay.getByName("sparkling_heart")].filter(t8.Vq);

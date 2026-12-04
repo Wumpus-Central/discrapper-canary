@@ -11,27 +11,29 @@ function c(e, l) {
     let t = o.A.toURLSafe(e);
     return null != t && ((0, i.v4)(t) || (0, d.i)(t)) ? (0, s.T6)(e, t.pathname, l, !1) : e;
 }
+function m(e, l, t, r, i) {
+    let s = l ?? t;
+    if (null == s) return null;
+    let { url: o, proxyURL: d, width: u, height: h } = s,
+        m = null != d && "" !== d ? d : o;
+    return {
+        width: u,
+        height: h,
+        src: null != l ? c(m, l.srcIsAnimated) : m,
+        gifSrc: (0, a.mW)({ providerName: i, thumbnail: r }),
+        url: null != e && "" !== e ? e : null != d && "" !== d ? d : o,
+        format: null != t ? n.TL.VIDEO : n.TL.IMAGE,
+    };
+}
 t.d(
     l,
     {},
     {
-        b: (e, l, t, i, s) => () => {
-            let o = l ?? t;
-            if (null == o) return null;
-            let { url: d, proxyURL: m, width: p, height: g } = o,
-                x = null != m && "" !== m ? m : d,
-                y = null != l ? c(x, l.srcIsAnimated) : x,
-                f = (0, a.mW)({ providerName: s, thumbnail: i });
-            return (0, r.jsx)(u.A, {
-                width: p,
-                height: g,
-                src: y,
-                gifSrc: f,
-                url: null != e && "" !== e ? e : null != m && "" !== m ? m : d,
-                format: null != t ? n.TL.VIDEO : n.TL.IMAGE,
-                className: h.jj,
-            });
+        bu: (e, l, t, n, i) => () => {
+            let s = m(e, l, t, n, i);
+            return null == s ? null : (0, r.jsx)(u.A, { ...s, className: h.jj });
         },
-        q: c,
+        oi: m,
+        qw: c,
     },
 );

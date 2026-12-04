@@ -576,7 +576,7 @@ function em(e) {
                         renderAudioComponent: m.tEg,
                         renderPlaintextFilePreview: m.tEg,
                         renderGenericFileComponent: m.tEg,
-                        gifFavoriteButton: (0, D.b)(e.url, e),
+                        gifFavoriteButton: (0, D.bu)(e.url, e),
                         canRemoveItem: !1,
                         canEditItem: !1,
                         onRemoveItem: m.tEg,

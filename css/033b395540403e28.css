@@ -1,0 +1,74 @@
+.container_XMDdpn {
+    flex-direction: column;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-block: var(--space-6)
+}
+
+.container_XMDdpn,
+.row_XMDdpn {
+    display: flex;
+    gap: var(--space-8)
+}
+
+.row_XMDdpn {
+    align-items: center;
+    background: var(--background-mod-subtle);
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-md);
+    padding: var(--space-8) var(--space-12);
+    position: relative
+}
+
+.dragHandle_XMDdpn {
+    color: var(--interactive-text-default);
+    cursor: grab;
+    display: flex;
+    flex-shrink: 0
+}
+
+.dragHandle_XMDdpn:hover {
+    color: var(--interactive-text-hover)
+}
+
+.dragHandle_XMDdpn:active {
+    cursor: grabbing
+}
+
+.rowName_XMDdpn {
+    flex: 1;
+    min-width: 0
+}
+
+.rowActions_XMDdpn {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-8)
+}
+
+.empty_XMDdpn {
+    padding: var(--space-24);
+    text-align: center
+}
+
+.dropIndicatorAfter_XMDdpn:after,
+.dropIndicatorBefore_XMDdpn:before {
+    background-color: var(--icon-strong);
+    border-radius: var(--radius-xs);
+    content: "";
+    height: 2px;
+    inset-inline-start: 0;
+    position: absolute;
+    width: 100%;
+    z-index: 1
+}
+
+.dropIndicatorBefore_XMDdpn:before {
+    top: -5px
+}
+
+.dropIndicatorAfter_XMDdpn:after {
+    bottom: -5px
+}
+
+/*# sourceMappingURL=033b395540403e28.css.map*/

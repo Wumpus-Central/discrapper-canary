@@ -469,7 +469,7 @@ function eD(e) {
                                   t.e(547859),
                                   t.e(917587),
                                   t.e(166336),
-                                  t.e(820026),
+                                  t.e(901992),
                                   t.e(405714),
                                   t.e(613984),
                                   t.e(192985),
@@ -514,7 +514,7 @@ function eD(e) {
                                   t.e(203589),
                                   t.e(545587),
                                   t.e(376883),
-                                  t.e(368111),
+                                  t.e(310612),
                                   t.e(647211),
                                   t.e(887884),
                                   t.e(817852),
@@ -523,7 +523,7 @@ function eD(e) {
                                   t.e(509793),
                                   t.e(831145),
                                   t.e(187856),
-                                  t.e(887),
+                                  t.e(468076),
                                   t.e(220507),
                                   t.e(472627),
                                   t.e(837811),
@@ -940,8 +940,8 @@ var e0 = t(789645),
     e4 = t(312556),
     e2 = t(489673),
     e5 = t(958590),
-    e6 = t(129230),
-    e9 = t(957565),
+    e9 = t(129230),
+    e6 = t(957565),
     e3 = t(673707);
 let { INVITE_OPTIONS_7_DAYS: ne, INVITE_OPTIONS_UNLIMITED: nn } = I.Ay;
 function nt(e) {
@@ -1006,9 +1006,9 @@ function nt(e) {
                         autoFocus: !1,
                         onCopy: function (e) {
                             if (null == t || h) return;
-                            (0, e9.C)(e);
+                            (0, e6.C)(e);
                             let n = (0, M.dy)(t.entity_type);
-                            e6.default.track(eo.HAw.COPY_INSTANT_INVITE, {
+                            e9.default.track(eo.HAw.COPY_INSTANT_INVITE, {
                                 server: t.guild_id,
                                 channel: d,
                                 channel_type: n,
