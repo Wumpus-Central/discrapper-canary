@@ -913,10 +913,6 @@
     .container_eVi7eB {
         gap: var(--space-32)
     }
-
-    .stat_eVi7eB .number_eVi7eB {
-        height: 160px
-    }
 }
 
 .header_eVi7eB {
@@ -939,7 +935,16 @@
 
 .description_eVi7eB {
     flex: 1 1 280px;
-    max-width: 433px;
+    max-width: 433px
+}
+
+.centeredDescription_eVi7eB {
+    align-items: center;
+    display: flex;
+    min-height: 200px
+}
+
+.bottomDescription_eVi7eB {
     padding-bottom: var(--space-30)
 }
 
@@ -954,8 +959,7 @@
 }
 
 .globalHeader_eVi7eB .description_eVi7eB {
-    max-width: 461px;
-    padding-bottom: 0
+    max-width: 461px
 }
 
 .games_eVi7eB {
@@ -1415,4 +1419,4 @@
     z-index: 1
 }
 
-/*# sourceMappingURL=34494.ecf434bec5e7c67d.css.map*/
+/*# sourceMappingURL=34494.a2809123b3356122.css.map*/

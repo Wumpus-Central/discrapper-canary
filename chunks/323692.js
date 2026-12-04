@@ -4983,11 +4983,11 @@ function nt(e) {
                                 icon: aw.GameControllerIcon,
                                 children: tb.intl.string(tf.default.HM2fjf),
                             }),
-                            (0, i.jsx)(rQ, { value: a, className: i4.ai }),
+                            (0, i.jsx)(rQ, { value: a }),
                         ],
                     }),
                     (0, i.jsx)("div", {
-                        className: i4.h_,
+                        className: m()(i4.h_, null != r ? i4.xo : i4.gv),
                         children: (0, i.jsx)(rC, {
                             children:
                                 null != r
