@@ -16,53 +16,53 @@ n.d(
     {},
     {
         e: function (t) {
-            let { onClick: e, questId: n, orbMultiplierEligibility: I } = t,
-                f = (0, c.ZP)(n),
-                T = (0, o.r)(i.A.colors.EXPRESSIVE_GRADIENT_NITRO_PINK_START, E.NJ8.DARK).hex(),
-                O = (0, o.r)(i.A.colors.EXPRESSIVE_GRADIENT_TENURE_BADGE_DIAMOND_END, E.NJ8.DARK).hex(),
-                L = (0, o.r)(i.A.colors.BACKGROUND_BASE_LOWEST, E.NJ8.DARK).hex(),
-                S = (0, o.r)(i.A.colors.BACKGROUND_BRAND).hex(),
-                _ = (0, u.cb)(T, 0.5),
+            let { onClick: e, questId: n, questConfig: I, orbMultiplierEligibility: f } = t,
+                T = (0, c.ZP)(n, I),
+                O = (0, o.r)(i.A.colors.EXPRESSIVE_GRADIENT_NITRO_PINK_START, E.NJ8.DARK).hex(),
+                L = (0, o.r)(i.A.colors.EXPRESSIVE_GRADIENT_TENURE_BADGE_DIAMOND_END, E.NJ8.DARK).hex(),
+                S = (0, o.r)(i.A.colors.BACKGROUND_BASE_LOWEST, E.NJ8.DARK).hex(),
+                _ = (0, o.r)(i.A.colors.BACKGROUND_BRAND).hex(),
                 y = (0, u.cb)(O, 0.5),
-                g = I === C.MA.XBOX_GAME_PASS,
-                N = (0, C.B9)(I);
-            if (null == f) return null;
-            let m = N
-                ? A.intl.formatToPlainString(A.t.l2UfLG, { bonusOrbMultiplier: f })
-                : A.intl.formatToPlainString(A.t["G+mKoo"], { bonusOrbMultiplier: f });
-            function D() {
-                null != f && ((0, d.gC)(f, I), e?.());
+                g = (0, u.cb)(L, 0.5),
+                N = f === C.MA.XBOX_GAME_PASS,
+                m = (0, C.B9)(f);
+            if (null == T) return null;
+            let D = m
+                ? A.intl.formatToPlainString(A.t.l2UfLG, { bonusOrbMultiplier: T })
+                : A.intl.formatToPlainString(A.t["G+mKoo"], { bonusOrbMultiplier: T });
+            function R() {
+                null != T && ((0, d.gC)(T, f), e?.());
             }
-            return g
+            return N
                 ? (0, s.jsx)(r.D, {
-                      onClick: D,
-                      "aria-label": m,
+                      onClick: R,
+                      "aria-label": D,
                       children: (0, s.jsx)("div", {
                           className: x._,
-                          style: { "--custom-pill-crepe-bg": S },
+                          style: { "--custom-pill-crepe-bg": _ },
                           children: (0, s.jsx)(a.E, {
                               variant: "body-xs/semibold",
                               color: "text-overlay-light",
-                              children: m,
+                              children: D,
                           }),
                       }),
                   })
                 : (0, s.jsx)(r.D, {
-                      onClick: D,
-                      "aria-label": m,
+                      onClick: R,
+                      "aria-label": D,
                       children: (0, s.jsxs)("div", {
                           className: x.I,
                           style: {
-                              "--custom-pill-gradient-start": _,
-                              "--custom-pill-gradient-end": y,
-                              "--custom-pill-base-color": L,
+                              "--custom-pill-gradient-start": y,
+                              "--custom-pill-gradient-end": g,
+                              "--custom-pill-base-color": S,
                           },
                           children: [
                               (0, s.jsx)(l.NitroWheelIcon, { size: "xs", color: "white" }),
                               (0, s.jsx)(a.E, {
                                   variant: "body-xs/semibold",
                                   color: "text-overlay-light",
-                                  children: m,
+                                  children: D,
                               }),
                           ],
                       }),

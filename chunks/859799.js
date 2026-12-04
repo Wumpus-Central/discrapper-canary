@@ -465,14 +465,14 @@ function ev(e, t) {
         l = t !== Z.MA.INELIGIBLE;
     return !n && r && u && l;
 }
-function eb(e) {
+function eb(e, t) {
     return (0, p.bG)(
         [q.A],
         () => {
-            let t = q.A.getQuest(e);
-            return null == t ? null : (0, et.b)(t.config);
+            let n = t ?? q.A.getQuest(e)?.config;
+            return null != n ? (0, et.b)(n) : null;
         },
-        [e],
+        [e, t],
     );
 }
 function eR(e) {
