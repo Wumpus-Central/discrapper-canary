@@ -21,13 +21,13 @@
 
 .container_INOv01 {
     background: var(--background-mod-subtle);
-    border: 1px solid transparent;
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     overflow: hidden
 }
 
-.noCredit_INOv01 {
-    border: none
+.container_INOv01.noCredit_INOv01 {
+    border: 1px solid var(--border-subtle)
 }
 
 .row_INOv01 {
@@ -61,6 +61,11 @@
 .details_INOv01 {
     flex: 1;
     min-width: 0
+}
+
+.details_INOv01>*,
+.noCreditText_INOv01 {
+    max-width: 500px
 }
 
 .summary_INOv01 {
@@ -345,4 +350,4 @@
     }
 }
 
-/*# sourceMappingURL=20275e368c505869.css.map*/
+/*# sourceMappingURL=0a8736f6b29690d3.css.map*/

@@ -14057,7 +14057,7 @@ function fa() {
             align: lN.A.Align.CENTER,
             children: [
                 (0, T.jsx)(le.A, { game: null, size: le.M.SMALL, className: fs.pV }),
-                (0, T.jsx)("span", { className: fs.O, children: V.intl.string(V.t["jy/hyj"]) }),
+                (0, T.jsx)("span", { className: ig()(fs.O, e && h2.gN), children: V.intl.string(V.t["jy/hyj"]) }),
             ],
         }),
     });
