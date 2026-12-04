@@ -11,8 +11,8 @@ var i = n(73153),
     h = n(177303),
     f = n(980504),
     g = n(652215),
-    p = n(792996);
-let m = {
+    m = n(792996);
+let p = {
         width: f.ed.width,
         height: f.ed.height,
         resizable: !1,
@@ -27,9 +27,9 @@ let m = {
         titleBarStyle: null,
     },
     A = f.ed.padding,
-    y = m.width - A,
-    v = m.height - A;
-function E() {
+    y = p.width - A,
+    v = p.height - A;
+function x() {
     (0, o.close)(g.MLl.SOUNDBOARD);
 }
 n.d(
@@ -48,19 +48,19 @@ n.d(
                     (0, r.jsx)(s.A, {
                         windowKey: n,
                         withTitleBar: !1,
-                        title: p.intl.string(p.t["IiA///"]),
-                        onBlur: E,
+                        title: m.intl.string(m.t["IiA///"]),
+                        onBlur: x,
                         children: (0, r.jsx)(h.A, {
                             guildId: t,
                             channel: i,
                             width: y,
                             height: v,
                             keepOpen: e,
-                            onClose: E,
+                            onClose: x,
                             analyticsSource: "global",
                         }),
                     }),
-                { ...m, left: l - m.width / 2, top: d - m.height / 2 },
+                { ...p, left: l - p.width / 2, top: d - p.height / 2 },
             );
         },
         Lk: function (e) {
@@ -69,7 +69,7 @@ n.d(
                 n = d.default.disableClickableRegions;
             d.default.isLocked(e) || t || n || i.h.dispatch({ type: "OVERLAY_SET_INPUT_LOCKED", locked: !0, pid: e });
         },
-        cu: E,
+        cu: x,
         hK: function (e, t) {
             let n = l.A.isOverlayV3EnabledForPID(t),
                 r = d.default.disableClickableRegions;

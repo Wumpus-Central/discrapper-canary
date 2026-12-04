@@ -25,8 +25,8 @@ var i = n(435558),
     R = n(175306),
     L = n(77729),
     y = n(376463),
-    D = n(129230),
-    b = n(209489),
+    b = n(129230),
+    D = n(209489),
     v = n(890662),
     P = n(812729),
     M = n.n(P);
@@ -228,7 +228,7 @@ let W = new c.A("ConnectionStore"),
         token: e,
         userId: h.default.getId() ?? y.A.getTargetUserId(),
         properties: {
-            ...D.default.getSuperProperties(),
+            ...b.default.getSuperProperties(),
             client_app_state: t,
             is_fast_connect: !1,
             gateway_connect_reasons: j.L7(),
@@ -241,10 +241,10 @@ let W = new c.A("ConnectionStore"),
         L.A.powerMonitor.on("resume", () => {
             Y.expeditedHeartbeat(5e3, "power monitor resumed");
         }),
-    b.A.addOfflineCallback(() => {
+    D.A.addOfflineCallback(() => {
         Y.networkStateChange(15e3, "network detected offline.", !1);
     }),
-    b.A.addOnlineCallback(() => {
+    D.A.addOnlineCallback(() => {
         Y.networkStateChange(5e3, "network detected online.");
     }),
     Y.on("disconnect", (e) => {
@@ -301,8 +301,8 @@ var ed = n(159993),
     eR = n(766034),
     eL = n(958824),
     ey = n(531743),
-    eD = n(732040),
-    eb = n(937724);
+    eb = n(732040),
+    eD = n(937724);
 let ev = null,
     eP = {};
 function eM(e, t, n) {
@@ -746,10 +746,10 @@ function e1(e) {
                 n,
                 i =
                     ((t = eO.A.database()),
-                    (n = (0, eb.O)() ? eR.A.getCommittedVersions() : Promise.resolve({})),
+                    (n = (0, eD.O)() ? eR.A.getCommittedVersions() : Promise.resolve({})),
                     Promise.all([
                         n,
-                        (0, eb.O)() ? ey.A.getGuildIds() : Promise.resolve(new Set()),
+                        (0, eD.O)() ? ey.A.getGuildIds() : Promise.resolve(new Set()),
                         null != t ? eL.A.okAsync(t) : Promise.resolve(!1),
                     ]).then((e) => {
                         let [t, n, i] = e;
@@ -781,7 +781,7 @@ function e1(e) {
                                       let { users: i, private_channels: a, merged_members: s, guilds: l, ...o } = e;
                                       (null != eO.A.database() &&
                                           !1 === n.databaseOk &&
-                                          eD.A.replaceDisableAllDatabases("ReadyPayloadUtils: database was not ok"),
+                                          eb.A.replaceDisableAllDatabases("ReadyPayloadUtils: database was not ok"),
                                           (eP = r().keyBy(i, (e) => e.id)),
                                           a?.forEach((e) => {
                                               let t = e.recipient_ids;
@@ -2063,8 +2063,8 @@ Y.dispatcher.getDispatchHandler = function (e) {
     return eY[e];
 };
 let e5 = new c.A("ConnectionStore"),
-    e7 = 0,
-    e4 = null,
+    e4 = 0,
+    e7 = null,
     e8 = !0,
     e9 = null,
     te = null;
@@ -2100,7 +2100,7 @@ class ta extends a.Ay.Store {
         return Y.isSessionEstablished() || __OVERLAY__;
     }
     lastTimeConnectedChanged() {
-        return e7;
+        return e4;
     }
 }
 let ts = new ta(l.h, {
@@ -2129,7 +2129,7 @@ let ts = new ta(l.h, {
     },
     CONNECTION_OPEN: (e) => {
         !(async function (e) {
-            ((e7 = Date.now()), (e4 = e.sessionId), K.handleConnectionOpen());
+            ((e4 = Date.now()), (e7 = e.sessionId), K.handleConnectionOpen());
             let t = {},
                 n = s.w.get("discord_update_restart_timestamp"),
                 i = null != n && Date.now() - parseInt(n, 10) < 3e5;
@@ -2157,7 +2157,7 @@ let ts = new ta(l.h, {
         te = null;
     },
     CONNECTION_CLOSED: function () {
-        (e5.verbose("connection closed dispatched"), (e7 = Date.now()));
+        (e5.verbose("connection closed dispatched"), (e4 = Date.now()));
     },
     RTC_CONNECTION_STATE: function (e) {
         if ((e.context === e3.x.DEFAULT && e.state === V.S7L.RTC_CONNECTED && tt(), e.state !== V.S7L.DISCONNECTED))
@@ -2178,7 +2178,7 @@ let ts = new ta(l.h, {
         let { voiceStates: t } = e;
         return t.reduce((e, t) => {
             if (h.default.getId() !== t.userId) return e;
-            if (t.sessionId === e4) {
+            if (t.sessionId === e7) {
                 if (null != te)
                     return (e5.verbose("Ignoring voice state for own session due to VSU lock on channel:", te), e);
                 $.setState({ guildId: t.guildId, channelId: t.channelId });

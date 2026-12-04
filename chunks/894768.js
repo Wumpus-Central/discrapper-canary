@@ -25,8 +25,8 @@ var i = n(812729),
     R = n(652215);
 let L = !1,
     y = R.clD.ONLINE,
-    D = R.clD.UNKNOWN,
-    b = 0,
+    b = R.clD.UNKNOWN,
+    D = 0,
     v = [],
     P = [],
     M = !1,
@@ -75,13 +75,13 @@ function V(e) {
     }
 }
 function H() {
-    if (((b = T.A.getIdleSince() ?? 0), (M = T.A.isAFK()), U)) y = D;
+    if (((D = T.A.getIdleSince() ?? 0), (M = T.A.isAFK()), U)) y = b;
     else if (L) y = R.clD.INVISIBLE;
     else {
         let e = I.jP.getSetting();
         y = e !== R.clD.UNKNOWN ? e : R.clD.ONLINE;
     }
-    y === R.clD.ONLINE && b > 0 && (y = R.clD.IDLE);
+    y === R.clD.ONLINE && D > 0 && (y = R.clD.IDLE);
     let e = !1,
         t = U || y === R.clD.INVISIBLE ? [] : N.A.getActivities().filter(V);
     r()(v, t) || ((v = t), (P = F(t)), (e = !0));
@@ -97,7 +97,7 @@ function H() {
             )));
 }
 function j() {
-    ((U = !1), (D = R.clD.UNKNOWN), H(), C.A.setCurrentUserOnConnectionOpen(y, x));
+    ((U = !1), (b = R.clD.UNKNOWN), H(), C.A.setCurrentUserOnConnectionOpen(y, x));
 }
 class W extends o.Ay.Store {
     static displayName = "SelfPresenceStore";
@@ -105,7 +105,7 @@ class W extends o.Ay.Store {
         (this.waitFor(E.A, g.A, c.Ay, T.A, S.A, N.A, C.A, O.A, h.A, p.A), this.syncWith([N.A], H));
     }
     getLocalPresence() {
-        return { status: y, since: b, activities: P, afk: M };
+        return { status: y, since: D, activities: P, afk: M };
     }
     getStatus() {
         return y;
@@ -156,7 +156,7 @@ let Y = new W(d.h, {
     LIBRARY_FETCH_SUCCESS: H,
     LIBRARY_APPLICATION_FLAGS_UPDATE_SUCCESS: H,
     LOGOUT: function () {
-        ((U = !0), (D = y), H());
+        ((U = !0), (b = y), H());
     },
     FORCE_INVISIBLE: function (e) {
         return ((L = e.invisible), H());

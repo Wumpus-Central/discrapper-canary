@@ -29,8 +29,8 @@ var m = n(45645),
     R = n(398884),
     L = n(700241),
     y = n(890946),
-    D = n(976860),
-    b = n(46653),
+    b = n(976860),
+    D = n(46653),
     v = n(383394),
     P = n(808728),
     M = n(309010),
@@ -71,7 +71,7 @@ let Y = {
                     url: f.Rsh.GUILD_JOIN(e),
                     query: {
                         lurker: c,
-                        session_id: c ? b.default.getSessionId() : null,
+                        session_id: c ? D.default.getSessionId() : null,
                         recommendation_load_id: r,
                         location: c && null != l ? l : null,
                         from_directory: i === f.Q4z.DIRECTORY_ENTRY || null,
@@ -219,7 +219,7 @@ let Y = {
         }),
     async startBulkBan(e, t, n, i) {
         try {
-            if ((await this.banMultipleUsers(e, t, n, i), S.A.consumeCompletedBeforeStarted(e, b.default.getId())))
+            if ((await this.banMultipleUsers(e, t, n, i), S.A.consumeCompletedBeforeStarted(e, D.default.getId())))
                 return;
             s.h.dispatch({ type: "GUILD_BULK_BAN_STARTED", guildId: e });
         } catch (t) {
@@ -378,12 +378,12 @@ let Y = {
             }
             return null;
         })();
-        if (null != t) return void (t.opensChannel ? (0, D.pX)(t.path) : (0, D.pX)(t.path, { navigationReplace: !0 }));
-        if (null == e) return void (0, D.pX)(f.BVt.FRIENDS, { navigationReplace: !1, openChannel: !0 });
+        if (null != t) return void (t.opensChannel ? (0, b.pX)(t.path) : (0, b.pX)(t.path, { navigationReplace: !0 }));
+        if (null == e) return void (0, b.pX)(f.BVt.FRIENDS, { navigationReplace: !1, openChannel: !0 });
         let n = P.A.getDefaultChannel(e);
         null == n || (0, d.qR)(n) || (0, _.BV)(n)
-            ? (0, D.pX)(f.BVt.FRIENDS, { navigationReplace: !1, openChannel: !0 })
-            : (0, D.pX)(f.BVt.CHANNEL(e, n.id));
+            ? (0, b.pX)(f.BVt.FRIENDS, { navigationReplace: !1, openChannel: !0 })
+            : (0, b.pX)(f.BVt.CHANNEL(e, n.id));
     },
     spoilerAgree(e) {
         s.h.dispatch({ type: "CHANNEL_SPOILER_AGREE", channelId: e });
@@ -393,7 +393,7 @@ let Y = {
     },
     escapeToDefaultChannel(e) {
         let t = P.A.getDefaultChannel(e);
-        null != t ? (0, D.pX)(f.BVt.CHANNEL(e, t.id)) : (0, D.pX)(f.BVt.FRIENDS);
+        null != t ? (0, b.pX)(f.BVt.CHANNEL(e, t.id)) : (0, b.pX)(f.BVt.FRIENDS);
     },
     async fetchApplications(e, t) {
         let n = { url: f.Rsh.GUILD_APPLICATIONS(e), oldFormErrors: !0, rejectWithError: (0, a.fT)() };

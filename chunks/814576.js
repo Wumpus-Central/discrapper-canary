@@ -38,8 +38,8 @@ var l = n(477900),
     j = n(841907),
     R = n(650583),
     O = n(452027),
-    M = n(403581),
-    L = n(646514),
+    L = n(403581),
+    M = n(646514),
     k = n(682901),
     w = n(67640),
     D = n(792996),
@@ -224,9 +224,9 @@ function K(e) {
                                         (0, l.jsx)("div", {
                                             className: U.E6,
                                             "aria-hidden": "true",
-                                            children: (0, l.jsx)(M.NitroWheelIcon, {
+                                            children: (0, l.jsx)(L.NitroWheelIcon, {
                                                 size: "sm",
-                                                color: L.A.colors.ICON_STRONG,
+                                                color: M.A.colors.ICON_STRONG,
                                             }),
                                         }),
                                         (0, l.jsx)(V, {
@@ -297,8 +297,8 @@ function K(e) {
 var Z = n(503698),
     q = n.n(Z),
     z = n(778712),
-    $ = n(123292),
-    Q = n(103557),
+    Q = n(123292),
+    $ = n(103557),
     J = n(966327),
     X = n(7584),
     ee = n(427262),
@@ -345,12 +345,12 @@ function en(e) {
                                         ],
                                     }),
                                     r
-                                        ? (0, l.jsx)($.Q, {
+                                        ? (0, l.jsx)(Q.Q, {
                                               variant: "critical",
                                               text: D.intl.string(D.t.MhoLHy),
                                               onClick: () => s(void 0),
                                           })
-                                        : (0, l.jsx)($.Q, {
+                                        : (0, l.jsx)(Q.Q, {
                                               text: D.intl.string(D.t.RoS6FI),
                                               onClick: () => s(D.intl.string(D.t.ZkOo1U)),
                                           }),
@@ -363,7 +363,7 @@ function en(e) {
                                     inert: !r,
                                     children: (0, l.jsx)("div", {
                                         className: et.BK,
-                                        children: (0, l.jsx)(Q.f, {
+                                        children: (0, l.jsx)($.f, {
                                             label: D.intl.string(D.t.B3miE8),
                                             hideLabel: !0,
                                             value: a ?? "",
@@ -508,18 +508,18 @@ function eI(e) {
             customGiftMessage: N,
             setCustomGiftMessage: R,
             claimableRewards: O,
-            setSelectedGiftingPromotionRewards: M,
+            setSelectedGiftingPromotionRewards: L,
         } = (0, E.Pv)(),
-        L = (0, p.A)(),
+        M = (0, p.A)(),
         k = (0, h.t4)((e) => e.getIsRecurringGiftCheckout());
     (0, j.r)(k);
-    let w = (0, b.kz)(L, x && (0, g.Ik)(_), O);
+    let w = (0, b.kz)(M, x && (0, g.Ik)(_), O);
     a()(void 0 !== f, "should not be undefined");
     let [D, U] = (0, s.yK)([S.A], () => [null != f ? S.A.get(f.planId) : null, null != t ? S.A.get(t) : null]),
         G = I?.subscriptionTrial,
         F = I?.isReferralTrial === !0,
         B = (0, ei.Sq)() && !F,
-        H = U ?? L,
+        H = U ?? M,
         W = n ?? m;
     a()(null != W, "Price option has to be set");
     let V = P?.discount?.planIds,
@@ -537,19 +537,19 @@ function eI(e) {
         }
     }, [q, x, l, D, d, Z, v]),
         i.useEffect(() => {
-            w && null != O && O.length > 0 && M(O);
-        }, [O, M, w]));
-    let { ref: z, ...$ } = (0, o._u)(),
-        Q = H?.id != null ? (0, y.y8)(H.id, !1, x, W) : void 0,
+            w && null != O && O.length > 0 && L(O);
+        }, [O, L, w]));
+    let { ref: z, ...Q } = (0, o._u)(),
+        $ = H?.id != null ? (0, y.y8)(H.id, !1, x, W) : void 0,
         { ipCountryCode: J } = (0, el.A)(),
-        X = "HR" === J && null != Q && Q.currency === eC.Yr.EUR,
+        X = "HR" === J && null != $ && $.currency === eC.Yr.EUR,
         ee = (0, y.J$)(W.paymentSourceId),
         et = !x && (Y || (null != G && A && null != r)),
         { copy: en } = eg();
     return {
         skuId: c,
         selectedPlan: H,
-        selectedPlanPrice: Q,
+        selectedPlanPrice: $,
         premiumSubscriptionPlan: D,
         premiumSubscription: f,
         thePriceOptions: W,
@@ -559,7 +559,7 @@ function eI(e) {
         canContinue: q,
         isPrepaid: ee,
         radioGroupRef: z,
-        radioGroupProps: $,
+        radioGroupProps: Q,
         isGift: x,
         giftRecipient: _,
         customGiftMessage: N,
@@ -837,8 +837,8 @@ function eN(e) {
             giftRecipient: j,
             customGiftMessage: R,
             setCustomGiftMessage: O,
-            selectedGiftStyle: M,
-            isPlansEligibleForDiscount: L,
+            selectedGiftStyle: L,
+            isPlansEligibleForDiscount: M,
             discountedPlanRegularPrice: w,
             userTrialOffer: U,
             shouldShowTrialOrDiscountLayout: G,
@@ -851,7 +851,7 @@ function eN(e) {
             canContinue: Z,
             trialPeriodCopy: q,
         } = eI({ selectedPlanId: n, priceOptions: a, planOptions: s, subscriptionPeriodEnd: o, showTotal: u }),
-        { discountAmountOff: z, applicablePlan: $, discountOffer: Q } = (0, h.t4)((e) => e.premiumDiscountInfo),
+        { discountAmountOff: z, applicablePlan: Q, discountOffer: $ } = (0, h.t4)((e) => e.premiumDiscountInfo),
         J = (0, x.Cu)({ isGift: y, giftRecipient: j, planOptions: s }),
         X = T.A.useConfig({ location: "PremiumSwitchPlanSelectBody" }, { autoTrackExposure: J }),
         ee = J && X;
@@ -881,7 +881,7 @@ function eN(e) {
             thePriceOptions: v,
             shouldShowTrialOrDiscountLayout: G,
             isEligibleForTrial: b,
-            isPlansEligibleForDiscount: L,
+            isPlansEligibleForDiscount: M,
             isRecurringGiftEnabled: ee,
         });
     }
@@ -897,7 +897,7 @@ function eN(e) {
             giftRecipient: j,
             customGiftMessage: R,
             setCustomGiftMessage: O,
-            selectedGiftStyle: M,
+            selectedGiftStyle: L,
             isPrepaid: F,
             canContinue: Z,
             selectedPlan: C,
@@ -953,7 +953,7 @@ function eN(e) {
                                 (0, l.jsx)("hr", { className: ef.RA }),
                             ],
                         });
-                    if (i && null != z && null != w && null != $ && n === $) {
+                    if (i && null != z && null != w && null != Q && n === Q) {
                         let e = C?.interval === k.WT.YEAR,
                             t = (0, A.$g)(w.amount - z, w.currency),
                             n = (0, A.$g)(w.amount, w.currency);
@@ -964,12 +964,12 @@ function eN(e) {
                                     className: ef.Tz,
                                     children: e
                                         ? D.intl.format(D.t.ofweWu, {
-                                              numYears: Q?.discount.intervalCount ?? "",
+                                              numYears: $?.discount.intervalCount ?? "",
                                               discountedPrice: t,
                                               regularPrice: n,
                                           })
                                         : D.intl.format(D.t["nG7g/E"], {
-                                              numMonths: Q?.discount.intervalCount ?? "",
+                                              numMonths: $?.discount.intervalCount ?? "",
                                               discountedPrice: t,
                                               regularPrice: n,
                                           }),
@@ -978,7 +978,7 @@ function eN(e) {
                             ],
                         });
                     }
-                })(U, b, L),
+                })(U, b, M),
             ei(),
             eb({
                 selectedPlan: C,

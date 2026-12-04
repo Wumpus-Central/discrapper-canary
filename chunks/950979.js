@@ -25,29 +25,29 @@ n.d(
             let { categoryListRef: t, categoryCount: n, hasShortcut: i, getShortcutTop: l, hasSeparatorAt: a } = e,
                 [o, c] = s.useState(!1),
                 [u, d] = s.useState(!0),
-                [f, E] = s.useState(!0),
-                g = s.useCallback(
+                [f, g] = s.useState(!0),
+                E = s.useCallback(
                     (e) => {
                         let n = t.current?.getListDimensions();
                         if (null == n) return;
                         let i = e + n.height;
-                        (c(e > 0), d(i < n.totalHeight - 1), E(l() > i - 40));
+                        (c(e > 0), d(i < n.totalHeight - 1), g(l() > i - 40));
                     },
                     [t, l],
                 );
             s.useEffect(() => {
                 let e = t.current?.getScrollerNode();
                 if (null == e) return;
-                let n = () => g(e.scrollTop),
+                let n = () => E(e.scrollTop),
                     i = new ResizeObserver(n);
                 return (i.observe(e), n(), () => i.disconnect());
-            }, [t, n, g]);
+            }, [t, n, E]);
             let h = i && f,
                 I = s.useCallback((e, t) => (t ? 20 + 40 * !!h - 25 * !!a(e) : 24), [a, h]);
             return {
                 railClassName: r()(m.H$, { [m.GO]: o, [m.BN]: u, [m.z9]: h }),
                 isShowingShortcut: h,
-                updateScrollState: g,
+                updateScrollState: E,
                 getScrollOffsetForIndex: I,
             };
         },
@@ -61,8 +61,8 @@ n.d(
                     isGlyph: l = !1,
                     className: c,
                     listItemProps: f,
-                    onClick: E,
-                    children: g,
+                    onClick: g,
+                    children: E,
                 } = e,
                 h = s.useRef(null),
                 { isHoveringOrFocusing: I } = (0, u.A)(h);
@@ -76,13 +76,13 @@ n.d(
                         ...f,
                         "aria-label": t,
                         className: r()(m.Vs, { [m._V]: l, [m.z]: l && n }, c),
-                        onClick: E,
+                        onClick: g,
                         children: [
                             (0, i.jsx)("div", {
                                 className: m.G3,
                                 children: (0, i.jsx)(d.A, { selected: n, hovered: I }),
                             }),
-                            g,
+                            E,
                         ],
                     }),
                 }),

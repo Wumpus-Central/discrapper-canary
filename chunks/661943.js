@@ -1,82 +1,82 @@
-var n = i(391973),
-    d = i(934058),
-    h = i(83880),
-    l = i(531685),
-    a = i(5463),
-    r = i(365971),
-    u = i(897720),
-    o = i(667419),
-    s = i(545807),
-    c = i(856988),
-    p = i(644434),
-    f = i(652215);
-function g(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : h.A;
-    for (let i of t.getWidgetsByTypeAndLayout(f.uss.CONJURE, p.GJ))
-        if ((0, u.Du)(i) && i.meta.applicationId === e) return i;
+var i = n(391973),
+    r = n(934058),
+    l = n(83880),
+    s = n(531685),
+    a = n(5463),
+    o = n(365971),
+    d = n(897720),
+    u = n(667419),
+    c = n(545807),
+    h = n(856988),
+    m = n(644434),
+    g = n(652215);
+function p(e) {
+    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : l.A;
+    for (let n of t.getWidgetsByTypeAndLayout(g.uss.CONJURE, m.GJ))
+        if ((0, d.Du)(n) && n.meta.applicationId === e) return n;
 }
-function m(e, t) {
-    let i = g(e);
-    if (null != i) {
-        ((0, n.sx)([i.id], t), t || (0, n.uD)(i.id));
+function f(e, t) {
+    let n = p(e);
+    if (null != n) {
+        ((0, i.sx)([n.id], t), t || (0, i.uD)(n.id));
         return;
     }
     if (!t) return;
-    let h = d.A.getProject(e);
-    null != h && w(h, !0);
+    let l = r.A.getProject(e);
+    null != l && x(l, !0);
 }
-function w(e, t, i) {
-    let d = h.A.getWidgetDefaultSettings(f.uss.CONJURE);
-    if (null == d) return;
-    (0, o.j$)();
-    let u = l.A.windowSize((0, r.Q2)((0, s.b)())),
-        { create: g } = (0, c.c3)({
-            layoutId: p.GJ,
+function x(e, t, n) {
+    let r = l.A.getWidgetDefaultSettings(g.uss.CONJURE);
+    if (null == r) return;
+    (0, u.j$)();
+    let d = s.A.windowSize((0, o.Q2)((0, c.b)())),
+        { create: p } = (0, h.c3)({
+            layoutId: m.GJ,
             listed: [e],
             existing: [],
-            layoutSize: u,
-            defaultSettings: d,
+            layoutSize: d,
+            defaultSettings: r,
             removable: { owned: !1, server: !1 },
         });
-    (0, n.uF)(
-        g.map((e) => {
-            var n, d;
-            let { width: l, height: r } = e.size,
-                o =
-                    null != i &&
-                    "number" == typeof l &&
-                    "number" == typeof r &&
-                    i.top >= 0 &&
-                    i.left >= 0 &&
-                    i.top + r <= u.height &&
-                    i.left + l <= u.width &&
-                    ((n = i.top),
-                    (d = i.left),
-                    !h.A.getWidgetsForLayout(p.GJ).some((e) => {
+    (0, i.uF)(
+        p.map((e) => {
+            var i, r;
+            let { width: s, height: o } = e.size,
+                u =
+                    null != n &&
+                    "number" == typeof s &&
+                    "number" == typeof o &&
+                    n.top >= 0 &&
+                    n.left >= 0 &&
+                    n.top + o <= d.height &&
+                    n.left + s <= d.width &&
+                    ((i = n.top),
+                    (r = n.left),
+                    !l.A.getWidgetsForLayout(m.GJ).some((e) => {
                         if (e.hidden || "number" != typeof e.size.width || "number" != typeof e.size.height) return !1;
-                        let t = (0, a.NR)(e.anchor, e.size, u),
-                            i = u.width - t.right,
-                            h = u.height - t.bottom;
-                        return d < i && t.left < d + l && n < h && t.top < n + r;
+                        let t = (0, a.NR)(e.anchor, e.size, d),
+                            n = d.width - t.right,
+                            l = d.height - t.bottom;
+                        return r < n && t.left < r + s && i < l && t.top < i + o;
                     }))
-                        ? (0, a.NO)(i, u)
+                        ? (0, a.NO)(n, d)
                         : e.anchor;
-            return { ...e, anchor: o, hidden: t };
+            return { ...e, anchor: u, hidden: t };
         }),
     );
 }
-i.d(
+n.d(
     t,
     {},
     {
         $5: function (e) {
-            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : h.A;
-            return g(e, t)?.hidden === !0;
+            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : l.A;
+            return p(e, t)?.hidden === !0;
         },
         $x: function (e, t) {
-            let i = e.application_id;
-            null != g(i) ? m(i, !1) : w(e, !1, t);
+            let n = e.application_id;
+            null != p(n) ? f(n, !1) : x(e, !1, t);
         },
-        ht: m,
+        ht: f,
     },
 );

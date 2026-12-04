@@ -9,15 +9,15 @@ var i = n(477900),
     d = n(267102),
     m = n(652215),
     f = n(792996),
-    E = n(603109);
-function g(e) {
+    g = n(603109);
+function E(e) {
     let { channel: t, closePopout: n } = e,
         l = s.useRef(null),
         r = s.useRef(0),
         [a, f] = s.useState(!1),
-        [g, h] = s.useState(!1),
+        [E, h] = s.useState(!1),
         I = (0, d.Us)() === m.BRT.OVERLAY,
-        p = g || a,
+        p = E || a,
         A = s.useCallback(() => {
             (o.Ay.trackWithMetadata(m.HAw.EXPRESSION_PICKER_ADD_EMOJI_CLICKED, {
                 guild_id: t?.guild_id ?? null,
@@ -44,11 +44,11 @@ function g(e) {
             },
             [t, n],
         ),
-        _ = (0, i.jsx)("div", {
-            className: E.F,
+        y = (0, i.jsx)("div", {
+            className: g.F,
             children: (0, i.jsx)(u.Ay, { ref: l, onChange: x, setLoading: f, disabled: p }, r.current),
         });
-    return { openFilePicker: A, loading: p, isOverlay: I, fileInput: _ };
+    return { openFilePicker: A, loading: p, isOverlay: I, fileInput: y };
 }
 n.d(
     t,
@@ -56,7 +56,7 @@ n.d(
     {
         A: function (e) {
             let { channel: t, closePopout: n } = e,
-                { openFilePicker: s, loading: o, isOverlay: c, fileInput: u } = g({ channel: t, closePopout: n });
+                { openFilePicker: s, loading: o, isOverlay: c, fileInput: u } = E({ channel: t, closePopout: n });
             return (0, i.jsxs)(i.Fragment, {
                 children: [
                     (0, i.jsx)(l.m, {
@@ -76,6 +76,6 @@ n.d(
                 ],
             });
         },
-        a: g,
+        a: E,
     },
 );

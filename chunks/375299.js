@@ -29,8 +29,8 @@ var l = n(477900),
     j = n(107351),
     R = n(708791),
     O = n(120700),
-    M = n(991690),
-    L = n(855986),
+    L = n(991690),
+    M = n(855986),
     k = n(10716),
     w = n(878014),
     D = n(202475),
@@ -94,8 +94,8 @@ function z(e, t) {
     let { order: n } = e;
     return null == n || n.id !== t.id || n.revision <= t.revision || n.status === V.Re.SIGNING_IN_PROGRESS ? null : n;
 }
-let $ = [1e3, 2e3, 4e3, 8e3, 1e4];
-function Q(e) {
+let Q = [1e3, 2e3, 4e3, 8e3, 1e4];
+function $(e) {
     let {
         renderFooter: t,
         tenantProvidedReviewButtonProps: n,
@@ -120,8 +120,8 @@ function Q(e) {
                     setCheckoutReviewButtonLabel: e.setCheckoutReviewButtonLabel,
                 })),
                 { application: c } = (0, U.V)(),
-                d = (0, L.bG)([k.A], () => k.A.getFetchState()),
-                m = (0, w.W)(c, M.U.MAIN) && d === k.$.LOADING,
+                d = (0, M.bG)([k.A], () => k.A.getFetchState()),
+                m = (0, w.W)(c, L.U.MAIN) && d === k.$.LOADING,
                 p = l ?? !1,
                 h = r ?? !1,
                 C = (0, G.t4)((e) =>
@@ -157,8 +157,8 @@ function J(e) {
             onBack: t,
             baseAnalyticsData: n,
             trialId: r,
-            planGroup: M = [],
-            analyticsLocation: L,
+            planGroup: L = [],
+            analyticsLocation: M,
             metadata: k,
             backButtonEligible: w,
             disableSubmit: U,
@@ -232,8 +232,8 @@ function J(e) {
         {
             isGift: eR,
             selectedGiftStyle: eO,
-            customGiftMessage: eM,
-            emojiConfetti: eL,
+            customGiftMessage: eL,
+            emojiConfetti: eM,
             soundEffect: ek,
             giftRecipient: ew,
             selectedGiftingPromotionRewards: eD,
@@ -246,9 +246,9 @@ function J(e) {
         eG === N.tB.CUSTOM_MESSAGE_EMOJI_SOUNDBOARD &&
             (a()(null != ew, "Gift recipient must be set at purchase review step for these gift options."),
             (eF.recipient_id = ew.id),
-            (eF.custom_message = eM),
-            (eF.emoji_id = eL?.id),
-            (eF.emoji_name = eL?.id == null ? eL?.surrogates : void 0),
+            (eF.custom_message = eL),
+            (eF.emoji_id = eM?.id),
+            (eF.emoji_name = eM?.id == null ? eM?.surrogates : void 0),
             (eF.sound_id = ek?.soundId)));
     let eB = eN?.id,
         { analyticsLocations: eH } = (0, u.Ay)(),
@@ -256,13 +256,13 @@ function J(e) {
         { giftCardBalance: eV, giftCardCurrency: eY } = (0, d.h)(),
         { balance: eK } = (0, _.W0)(),
         [eZ, eq] = i.useState(!1),
-        [ez, e$] = i.useState(!1),
-        eQ = i.useRef(!0),
+        [ez, eQ] = i.useState(!1),
+        e$ = i.useRef(!0),
         eJ = i.useRef(!1),
         [eX] = i.useState(Z);
     i.useEffect(
         () => () => {
-            ((eQ.current = !1), eX.stop());
+            ((e$.current = !1), eX.stop());
         },
         [eX],
     );
@@ -329,7 +329,7 @@ function J(e) {
                 e.customerActionCancelled
                     ? ((0, c.fE)(), ei(A.h.WAITING), { shouldReturnEarly: !0 })
                     : e.redirectConfirmation || e.pendingCustomerAction
-                      ? (e$(null != e.redirectURL), { shouldReturnEarly: !0 })
+                      ? (eQ(null != e.redirectURL), { shouldReturnEarly: !0 })
                       : (ei(A.h.COMPLETED), { shouldReturnEarly: !1 }),
             [ei],
         ),
@@ -353,7 +353,7 @@ function J(e) {
             let r = (async function (e, t, n) {
                     let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : null;
                     for (let i = 0; ; i++) {
-                        let r = $[Math.min(i, $.length - 1)];
+                        let r = Q[Math.min(i, Q.length - 1)];
                         if (
                             (await new Promise((e) =>
                                 setTimeout(e, null != l ? Math.max(Math.min(r, l - Date.now()), 0) : r),
@@ -389,7 +389,7 @@ function J(e) {
                       return (await e.getState().fetchAndStoreNewerOrder(t.id), z(e.getState(), t));
                   })(e, t)
                 : a;
-        })(eT, e, (0, p.FU)(e), () => eQ.current && t());
+        })(eT, e, (0, p.FU)(e), () => e$.current && t());
     }
     async function tn(e) {
         try {
@@ -398,7 +398,7 @@ function J(e) {
                 (t.length > 0 &&
                     null != X &&
                     (0, o.mF)({ skuId: X, entitlements: t, libraryApplications: [], loadId: er.loadId }),
-                !eQ.current)
+                !e$.current)
             )
                 return;
             if (0 === t.length) throw new m.j2();
@@ -426,7 +426,7 @@ function J(e) {
                                   });
                               }));
                     })(eT),
-                    !eQ.current)
+                    !e$.current)
                 )
                     return;
                 await (async function () {
@@ -491,8 +491,8 @@ function J(e) {
                 giftInfoOptions: j,
                 invoicePreview: R,
                 renewalInvoicePreview: O,
-                giftSubscriptionPlanId: M,
-                quantity: L,
+                giftSubscriptionPlanId: L,
+                quantity: M,
                 applyWalletBalance: k,
             } = e;
             try {
@@ -509,7 +509,7 @@ function J(e) {
                             paymentSource: y,
                             loadId: N,
                             giftInfoOptions: j,
-                            quantity: L,
+                            quantity: M,
                             applyWalletBalance: k,
                             expectedPaymentLegs: D,
                         })));
@@ -517,7 +517,7 @@ function J(e) {
                     let t;
                     (a()(null != m, "Missing subscriptionPlan"), a()(null != R, "Missing invoicePreview"));
                     let n = { amount: R.total, currency: R.currency };
-                    if (null != M)
+                    if (null != L)
                         (a()(null != O, "Missing renewalInvoicePreview"),
                             (t = { amount: O.subtotal, currency: O.currency }));
                     else {
@@ -528,9 +528,9 @@ function J(e) {
                             ((n = (0, S.qn)(n)), (t = (0, S.UC)(n, e.toLowerCase(), C.paymentSourceId)));
                         }
                     }
-                    if (null != M)
+                    if (null != L)
                         e = await (0, f.B1)({
-                            planId: M,
+                            planId: L,
                             currency: C.currency ?? R.currency,
                             paymentSource: y,
                             loadId: N,
@@ -549,7 +549,7 @@ function J(e) {
                             isGift: !0,
                             loadId: N,
                             giftInfoOptions: j,
-                            quantity: L,
+                            quantity: M,
                             applyWalletBalance: k,
                             expectedPaymentLegs: D,
                         });
@@ -600,10 +600,10 @@ function J(e) {
             onPurchaseFinalize: e9,
             hasRedirectURL: ez,
             isGift: eR,
-            analyticsLocation: L,
+            analyticsLocation: M,
             analyticsLocations: eH,
             subscriptionPlan: eN,
-            planGroup: M,
+            planGroup: L,
             trialId: r,
             priceOptions: eo,
             paymentSource: t,
@@ -641,7 +641,7 @@ function J(e) {
                 : null;
     return eg
         ? null
-        : (0, l.jsx)(Q, {
+        : (0, l.jsx)($, {
               renderFooter: function (e) {
                   return (0, l.jsx)(H.lo, {
                       onBackClick: tr ? t : void 0,

@@ -35,7 +35,7 @@ function y(e, t) {
         n
     );
 }
-function D(e) {
+function b(e) {
     let { accessory: t, inputSize: n, disabled: r } = e;
     if ("string" == typeof t)
         return (0, i.jsx)(S.E, {
@@ -66,7 +66,7 @@ function D(e) {
         children: (0, i.jsx)(t, { size: "xs", color: o.A.colors.INPUT_ICON_DEFAULT }),
     });
 }
-function b(e) {
+function D(e) {
     let { onClick: t, disabled: n } = e,
         { i18n: r } = (0, g.G9)();
     return (0, i.jsx)(u.D, {
@@ -92,7 +92,7 @@ function v(e) {
 function P(e) {
     let { inputSize: t, isRevealed: n, disabled: r, onClick: a } = e,
         { i18n: s } = (0, g.G9)();
-    return (0, i.jsx)(D, {
+    return (0, i.jsx)(b, {
         accessory: {
             icon: n ? I.EyeSlashIcon : p.EyeIcon,
             "aria-label": n ? s.TEXT_INPUT_HIDE_PASSWORD : s.TEXT_INPUT_VIEW_PASSWORD,
@@ -188,7 +188,7 @@ n.d(
             J
                 ? (ee = (0, i.jsx)(P, { inputSize: C, isRevealed: X, disabled: t, onClick: () => q((e) => !e) }))
                 : et
-                  ? (ee = (0, i.jsx)(b, {
+                  ? (ee = (0, i.jsx)(D, {
                         onClick: function (e) {
                             (null != k.onClear ? k.onClear(e) : k.onChange?.("", d),
                                 requestAnimationFrame(() => {
@@ -197,12 +197,12 @@ n.d(
                         },
                         disabled: t,
                     }))
-                  : null != S && (ee = (0, i.jsx)(D, { accessory: S, inputSize: C }));
+                  : null != S && (ee = (0, i.jsx)(b, { accessory: S, inputSize: C }));
             let en = "object" == typeof T && "text" in T,
                 ei = null;
             en
                 ? (ei = (0, i.jsx)(v, { accessory: T, disabled: t }))
-                : null != T && (ei = (0, i.jsx)(D, { accessory: T, inputSize: C }));
+                : null != T && (ei = (0, i.jsx)(b, { accessory: T, inputSize: C }));
             let er = x ? (0, i.jsx)(O.n, { value: f, maxLength: A }) : null;
             return (0, i.jsx)(E.D, {
                 ...F,

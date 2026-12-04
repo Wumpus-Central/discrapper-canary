@@ -89,12 +89,12 @@ function R(e) {
 }
 let L = new Set([I.rbe.GUILD_STAGE_VOICE]),
     y = new Set([I.rbe.DM, I.rbe.GROUP_DM]);
-function D(e) {
+function b(e) {
     return y.has(e);
 }
-let b = new Set([I.rbe.GROUP_DM]);
+let D = new Set([I.rbe.GROUP_DM]);
 function v(e) {
-    return b.has(e);
+    return D.has(e);
 }
 let P = new Set([
         I.rbe.DM,
@@ -364,7 +364,7 @@ class ed extends es {
         return I.kvI.APPLICATION_MANAGEABLE.has(this.type) && null != this.application_id;
     }
     isPrivate() {
-        return D(this.type);
+        return b(this.type);
     }
     isGroupDM() {
         return this.type === I.rbe.GROUP_DM;
@@ -1025,7 +1025,7 @@ n.d(
         A_: g,
         B4: X,
         Do: L,
-        Gw: D,
+        Gw: b,
         IY: W,
         JT: V,
         LE: Y,

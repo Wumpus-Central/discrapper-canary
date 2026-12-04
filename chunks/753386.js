@@ -1,12 +1,12 @@
 var r = n(544180),
     u = n(153229),
-    i = n(122760),
-    l = n(405670),
+    l = n(122760),
+    i = n(405670),
     o = n(561844),
     a = n(500180),
     s = n(977416),
-    c = n(792620),
-    d = n(652215);
+    d = n(792620),
+    c = n(652215);
 function f(e, t) {
     (0, s.Ic)(e) || e.userStatus?.enrolledAt == null || e.userStatus?.completedAt != null || (0, u.uI)(e.id, t);
 }
@@ -22,7 +22,7 @@ n.d(
     { WM: () => a.WM },
     {
         J$: function (e) {
-            return !!(0, c.vv)(e) && (0, n(192308).kB)(E(e.id));
+            return !!(0, d.vv)(e) && (0, n(192308).kB)(E(e.id));
         },
         cZ: E,
         di: function (e) {
@@ -37,25 +37,25 @@ n.d(
         },
         vm: function (e) {
             let { questId: t, sourceQuestContent: n, videoSessionId: u } = e,
-                a = l.Ay.getState().getVideoProgress(t);
+                a = i.Ay.getState().getVideoProgress(t);
             if (null == a) return;
-            let s = i.A.getQuest(t);
+            let s = l.A.getQuest(t);
             null != s &&
                 s.userStatus?.enrolledAt != null &&
                 s.userStatus?.completedAt == null &&
                 f(s, a.maxTimestampSec);
-            let c = A(a.maxTimestampSec, a.duration);
+            let d = A(a.maxTimestampSec, a.duration);
             ((0, o.av)({
                 questId: t,
-                event: d.HAw.QUEST_VIDEO_PROGRESSED,
-                properties: { progress: c, video_timestamp_seconds: a.maxTimestampSec, video_session_id: u },
+                event: c.HAw.QUEST_VIDEO_PROGRESSED,
+                properties: { progress: d, video_timestamp_seconds: a.maxTimestampSec, video_session_id: u },
                 sourceQuestContent: n,
             }),
                 (0, o.av)({
                     questId: t,
-                    event: d.HAw.QUEST_VIDEO_MODAL_CLOSED,
+                    event: c.HAw.QUEST_VIDEO_MODAL_CLOSED,
                     properties: {
-                        video_progress: c,
+                        video_progress: d,
                         video_session_id: u,
                         network_connection_speed: r.A.getEffectiveConnectionSpeed(),
                     },

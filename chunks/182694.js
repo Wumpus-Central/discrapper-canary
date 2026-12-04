@@ -1,6 +1,6 @@
 var i = n(582128),
-    l = n(855986),
-    s = n(775602),
+    s = n(855986),
+    l = n(775602),
     r = n(524177);
 let a = "data-expression-section-index";
 function o(e) {
@@ -22,7 +22,7 @@ n.d(
     {
         Ay: function (e) {
             let { listRef: t, collapsedSections: n, setCollapsedSections: a } = e,
-                m = (0, l.bG)([s.Ay], () => s.Ay.useReducedMotion, []),
+                m = (0, s.bG)([l.Ay], () => l.Ay.useReducedMotion, []),
                 [f, g] = i.useState(() => new Map()),
                 E = i.useRef(new Map()),
                 h = i.useRef(new Set()),
@@ -69,16 +69,16 @@ n.d(
                     (e) => {
                         let n = t.current,
                             i = n?.getScrollerNode(),
-                            l = d(i, e);
+                            s = d(i, e);
                         if (
                             null == n ||
                             null == i ||
-                            null == l ||
-                            l.getBoundingClientRect().top >= i.getBoundingClientRect().top - 1
+                            null == s ||
+                            s.getBoundingClientRect().top >= i.getBoundingClientRect().top - 1
                         )
                             return;
-                        let s = n.getSectionDescriptors()[e]?.offset.top;
-                        null != s && n.scrollToSync(s);
+                        let l = n.getSectionDescriptors()[e]?.offset.top;
+                        null != l && n.scrollToSync(l);
                     },
                     [t],
                 );
@@ -88,14 +88,14 @@ n.d(
                 let n = t.current;
                 if (null == e || null == n) return;
                 let i = n.getScrollerNode(),
-                    l = null == e.nextSectionIndex ? null : d(i, e.nextSectionIndex),
-                    s =
-                        null != l && null != e.nextSectionTopBefore
-                            ? l.getBoundingClientRect().top - o(l) - e.nextSectionTopBefore
+                    s = null == e.nextSectionIndex ? null : d(i, e.nextSectionIndex),
+                    l =
+                        null != s && null != e.nextSectionTopBefore
+                            ? s.getBoundingClientRect().top - o(s) - e.nextSectionTopBefore
                             : n.getListDimensions().totalHeight - e.totalHeightBefore;
-                if (0 === s) return;
+                if (0 === l) return;
                 let r = i?.clientHeight ?? 1 / 0,
-                    a = Math.max(-r, Math.min(r, -s));
+                    a = Math.max(-r, Math.min(r, -l));
                 for (let t of u(i, e.sectionIndex)) {
                     let e = o(t);
                     (p.current.get(t)?.cancel(),
@@ -124,23 +124,23 @@ n.d(
                 (e, t) => {
                     if ("closing" === f.get(e)) return (h.current.delete(e), y(e, "opening", 320, () => x(e)), !0);
                     let i = n.has(e),
-                        l = !m && t >= 0;
+                        s = !m && t >= 0;
                     if (i) {
                         let i = new Set(n);
-                        return (i.delete(e), l && (_(t), y(e, "opening", 320, () => x(e))), a(i), !0);
+                        return (i.delete(e), s && (_(t), y(e, "opening", 320, () => x(e))), a(i), !0);
                     }
-                    let s = () => {
+                    let l = () => {
                         t >= 0 && j(t);
                         let n = new Set(A.current);
                         (n.add(e), a(n));
                     };
                     return (
-                        l
+                        s
                             ? (h.current.add(e),
                               y(e, "closing", 120, () => {
-                                  (h.current.delete(e), _(t), s(), x(e));
+                                  (h.current.delete(e), _(t), l(), x(e));
                               }))
-                            : s(),
+                            : l(),
                         !1
                     );
                 },

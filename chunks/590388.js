@@ -1,5 +1,5 @@
-var l = n(477900),
-    i = n(582128);
+var i = n(477900),
+    l = n(582128);
 if (221552 == n.j) var r = n(265872);
 if (221552 == n.j) var s = n(165862);
 if (221552 == n.j) var a = n(477782);
@@ -14,56 +14,56 @@ var _ = n(442433),
     h = n(981381),
     A = n(144977),
     C = n(628049),
-    I = n(53776),
-    p = n(792996),
-    E = n(784420);
-let m = { steps: { [C.HS.SERVER_SETTINGS]: { onBack: { type: "close" }, onNext: { type: "save" } } } };
+    E = n(53776),
+    m = n(792996),
+    I = n(784420);
+let v = { steps: { [C.HS.SERVER_SETTINGS]: { onBack: { type: "close" }, onNext: { type: "save" } } } };
 n.d(
     t,
     {},
     {
         A: function (e) {
             let { guildId: t, instance: n } = e,
-                C = i.useRef(null),
-                v = (0, h.A)(n.providerType, n.gameServerPanelUrl);
+                C = l.useRef(null),
+                p = (0, h.A)(n.providerType, n.gameServerPanelUrl);
             return (0, S.A)(t)
-                ? (0, l.jsx)(r.Y, {
+                ? (0, i.jsx)(r.Y, {
                       targetElementRef: C,
                       align: "top",
                       position: "right",
                       animationPosition: "bottom",
                       disablePointerEvents: !1,
                       renderPopout: (e) => {
-                          let { closePopout: i } = e;
-                          return (0, l.jsx)(s.W, {
+                          let { closePopout: l } = e;
+                          return (0, i.jsx)(s.W, {
                               "data-menu-migrated": !0,
                               navId: "game_server-popout-context-menu",
                               onClose: () => {
-                                  ((0, _.Z_)(), i());
+                                  ((0, _.Z_)(), l());
                               },
-                              "aria-label": p.intl.string(I.default["yb+ork"]),
+                              "aria-label": m.intl.string(E.default["yb+ork"]),
                               onSelect: void 0,
-                              children: (0, l.jsxs)(a.rX, {
+                              children: (0, i.jsxs)(a.rX, {
                                   children: [
-                                      null != v &&
-                                          (0, l.jsx)(a.Dr, {
+                                      null != p &&
+                                          (0, i.jsx)(a.Dr, {
                                               id: "get-support",
                                               icon: o.ChatIcon,
                                               leadingAccessory: { type: "icon", icon: o.ChatIcon },
-                                              label: p.intl.string(I.default.bBkeMs),
+                                              label: m.intl.string(E.default.bBkeMs),
                                               action: () => {
-                                                  (0, g.h)({ href: v });
+                                                  (0, g.h)({ href: p });
                                               },
                                           }),
-                                      (0, l.jsx)(a.Dr, {
+                                      (0, i.jsx)(a.Dr, {
                                           id: "settings",
                                           icon: u.SettingsIcon,
                                           leadingAccessory: { type: "icon", icon: u.SettingsIcon },
-                                          label: p.intl.string(I.default["feUiM/"]),
+                                          label: m.intl.string(E.default["feUiM/"]),
                                           action: () => {
                                               (0, A.A)({
                                                   guildId: t,
-                                                  stepConfig: m,
+                                                  stepConfig: v,
                                                   initialGameServerInstance: n,
                                                   analyticsLocation: f.A.GAME_SERVER_PAGE,
                                               });
@@ -74,12 +74,12 @@ n.d(
                           });
                       },
                       children: (e) =>
-                          (0, l.jsx)(d.D, {
-                              "aria-label": p.intl.string(p.t["UKOtz+"]),
-                              className: E.v,
+                          (0, i.jsx)(d.D, {
+                              "aria-label": m.intl.string(m.t["UKOtz+"]),
+                              className: I.v,
                               ...e,
                               innerRef: C,
-                              children: (0, l.jsx)(c.MoreHorizontalIcon, { color: "currentColor", size: "sm" }),
+                              children: (0, i.jsx)(c.MoreHorizontalIcon, { color: "currentColor", size: "sm" }),
                           }),
                   })
                 : null;

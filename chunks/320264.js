@@ -31,11 +31,11 @@ var i = n(477900),
     p = n(625903),
     m = n(659421),
     T = n(329308),
-    N = n(571694),
-    f = n(47167),
+    f = n(571694),
+    N = n(47167),
     I = n(713654),
     S = n(62986);
-let x = function (e) {
+let O = function (e) {
     let { value: t = 0, text: n, className: r, lowImportance: s, ...a } = e;
     return null != n
         ? (0, i.jsx)("div", { className: l()(S.i, r, s && S.H), ...a, children: n })
@@ -43,15 +43,15 @@ let x = function (e) {
           ? (0, i.jsx)("div", { className: l()(S.i, r, s && S.H), ...a, children: t })
           : null;
 };
-var O = n(769015),
+var x = n(769015),
     v = n(168017),
-    U = n(106191),
-    L = n(682163),
+    L = n(106191),
+    U = n(682163),
     R = n(376943),
-    b = n(636585),
-    j = n(71393),
-    D = n(994500),
-    y = n(287809),
+    D = n(636585),
+    b = n(71393),
+    y = n(994500),
+    j = n(287809),
     k = n(147036),
     M = n(427262),
     w = n(792996),
@@ -105,7 +105,7 @@ class G extends r.Component {
         let { guild: e } = this.props;
         return (0, i.jsx)("div", {
             className: P._C,
-            children: (0, i.jsx)(L.Ay, { tabIndex: -1, guild: e, size: L.Ay.Sizes.MINI, className: P.$f }),
+            children: (0, i.jsx)(U.Ay, { tabIndex: -1, guild: e, size: U.Ay.Sizes.MINI, className: P.$f }),
         });
     }
     renderName() {
@@ -163,12 +163,12 @@ class F extends r.Component {
             t,
             { mentions: n, category: r, channel: s, isMentionLowImportance: l } = this.props;
         return (
-            null != n && n > 0 && (e = (0, i.jsx)(x, { className: P.qS, value: n, lowImportance: l })),
-            null != r && (t = (0, i.jsx)("span", { className: P.N4, children: (0, f.m1)(r, y.default, D.A) })),
+            null != n && n > 0 && (e = (0, i.jsx)(O, { className: P.qS, value: n, lowImportance: l })),
+            null != r && (t = (0, i.jsx)("span", { className: P.N4, children: (0, N.m1)(r, j.default, y.A) })),
             (0, i.jsxs)("div", {
                 className: P.UU,
                 children: [
-                    (0, i.jsx)("span", { className: P.YW, children: (0, f.m1)(s, y.default, D.A) }),
+                    (0, i.jsx)("span", { className: P.YW, children: (0, N.m1)(s, j.default, y.A) }),
                     e,
                     this.renderVoiceStates(),
                     t,
@@ -180,7 +180,7 @@ class F extends r.Component {
         let { voiceStates: e, channel: t } = this.props;
         return null == e
             ? null
-            : (0, i.jsx)(b.A, {
+            : (0, i.jsx)(D.A, {
                   className: P.x7,
                   guildId: t.guild_id,
                   users: e.map((e) => {
@@ -200,8 +200,8 @@ class F extends r.Component {
     }
     getAccessibilityLabel() {
         let { channel: e } = this.props,
-            t = j.A.getGuild(this.props.channel.guild_id)?.name,
-            n = (0, f.m1)(e, y.default, D.A),
+            t = b.A.getGuild(this.props.channel.guild_id)?.name,
+            n = (0, N.m1)(e, j.default, y.A),
             i = (0, k.Jg)(e);
         return w.intl.formatToPlainString(w.t["Vw/da+"], { name: n, type: i, guild: t });
     }
@@ -225,17 +225,17 @@ class Y extends r.Component {
         let { channel: e, status: t } = this.props;
         return (0, i.jsx)("div", {
             className: P.IU,
-            children: (0, i.jsx)(o.eu, { src: (0, N.Y)(e), size: c._3.SIZE_20, "aria-hidden": !0, status: t }),
+            children: (0, i.jsx)(o.eu, { src: (0, f.Y)(e), size: c._3.SIZE_20, "aria-hidden": !0, status: t }),
         });
     }
     renderName() {
         let e,
             { mentions: t, channel: n } = this.props;
         return (
-            null != t && t > 0 && (e = (0, i.jsx)(x, { className: P.qS, value: t })),
+            null != t && t > 0 && (e = (0, i.jsx)(O, { className: P.qS, value: t })),
             (0, i.jsxs)("div", {
                 className: P.UU,
-                children: [(0, i.jsx)("span", { className: P.YW, children: (0, f.m1)(n, y.default, D.A) }), e],
+                children: [(0, i.jsx)("span", { className: P.YW, children: (0, N.m1)(n, j.default, y.A) }), e],
             })
         );
     }
@@ -248,7 +248,7 @@ class Y extends r.Component {
     }
     getAccessibilityLabel() {
         let { channel: e, mentions: t } = this.props,
-            n = (0, f.m1)(e, y.default, D.A);
+            n = (0, N.m1)(e, j.default, y.A);
         return null != t && t > 0
             ? w.intl.formatToPlainString(w.t.LYdVfN, { name: n, mentions: t })
             : w.intl.formatToPlainString(w.t.lLSbno, { name: n });
@@ -272,7 +272,7 @@ function H(e, t) {
     let n;
     return (
         ((n = t === e.tag || null == t || "" === t ? e.username : t) === e.username || n === e.id) &&
-            (n = D.A.getNickname(e.id) ?? M.Ay.getName(e)),
+            (n = y.A.getNickname(e.id) ?? M.Ay.getName(e)),
         n
     );
 }
@@ -298,7 +298,7 @@ class B extends r.Component {
             { user: t, mentions: n } = this.props,
             r = this.getDisplayNickname();
         return (
-            null != n && n > 0 && (e = (0, i.jsx)(x, { className: P.qS, value: n })),
+            null != n && n > 0 && (e = (0, i.jsx)(O, { className: P.qS, value: n })),
             (0, i.jsxs)("div", {
                 className: P.UU,
                 children: [
@@ -347,7 +347,7 @@ class K extends r.Component {
             children: [
                 (0, i.jsx)("div", {
                     className: P.zc,
-                    children: (0, i.jsx)(O.A, { tabIndex: -1, className: P.Gt, game: t, size: P.D0 }),
+                    children: (0, i.jsx)(x.A, { tabIndex: -1, className: P.Gt, game: t, size: P.D0 }),
                 }),
                 t.name,
                 (0, i.jsx)("div", { className: P.Lr, children: e }),
@@ -380,7 +380,7 @@ function z(e) {
             children: [
                 (0, i.jsx)("div", {
                     className: P.zc,
-                    children: (0, i.jsx)(U.A, { game: t, iconClassName: P.bN, withBackground: d }),
+                    children: (0, i.jsx)(L.A, { game: t, iconClassName: P.bN, withBackground: d }),
                 }),
                 (0, i.jsxs)("div", {
                     className: P.UU,

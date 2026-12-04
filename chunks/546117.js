@@ -15,8 +15,8 @@ let m = s.memo(function (e) {
         className: l,
         style: m,
         icon: f,
-        isCollapsed: E,
-        onClick: g,
+        isCollapsed: g,
+        onClick: E,
         "aria-label": h,
     } = e;
     return (0, i.jsxs)("div", {
@@ -24,12 +24,12 @@ let m = s.memo(function (e) {
         style: m,
         children: [
             (0, i.jsxs)(a.D, {
-                onClick: g,
+                onClick: E,
                 onKeyDown: (e) => {
                     e.key !== u.dh.ESCAPE && e.stopPropagation();
                 },
-                className: r()(d.wx, { [d.bG]: null != E }),
-                "aria-expanded": null != E ? !E : void 0,
+                className: r()(d.wx, { [d.bG]: null != g }),
+                "aria-expanded": null != g ? !g : void 0,
                 "aria-label": h,
                 children: [
                     null != f && (0, i.jsx)("div", { "aria-hidden": !0, className: d.nr, children: f }),
@@ -41,16 +41,16 @@ let m = s.memo(function (e) {
                         className: d.Gp,
                         children: t,
                     }),
-                    null != E
+                    null != g
                         ? (0, i.jsx)(c.ChevronSmallDownIcon, {
                               size: "custom",
                               color: "currentColor",
-                              className: r()(d.Cj, { [d.Tu]: E }),
+                              className: r()(d.Cj, { [d.Tu]: g }),
                               height: 16,
                               width: 16,
                           })
                         : null,
-                    !0 === E ? n : null,
+                    !0 === g ? n : null,
                 ],
             }),
             s,

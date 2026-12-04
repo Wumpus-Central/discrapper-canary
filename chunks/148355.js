@@ -9,15 +9,15 @@ var i = n(477900),
     d = n(831259),
     m = n(395899),
     f = n(834730),
-    E = n(866323),
-    g = n(717421),
+    g = n(866323),
+    E = n(717421),
     h = n(775602),
     I = n(776231),
     p = n(750506),
     A = n(218394),
     x = n(256449),
-    _ = n(832628),
-    y = n(378058),
+    y = n(832628),
+    _ = n(378058),
     j = n(792996),
     N = n(193833);
 function C(e) {
@@ -80,16 +80,16 @@ function R(e) {
             className: d,
             maskAsset: m,
             positionRef: f,
-            withLoadingIndicator: E,
-            onError: g,
+            withLoadingIndicator: g,
+            onError: E,
         } = e,
         h = s.useRef(null),
         p = s.useRef(null),
         [A, x] = s.useState(!0),
-        [_, C] = s.useState(!1),
+        [y, C] = s.useState(!1),
         S = s.useRef(!1);
     S.current = t && u;
-    let b = null == a ? (0, y.zg)(r) : a;
+    let b = null == a ? (0, _.zg)(r) : a;
     return (o()(null != b, `Unable to determine sticker asset URL. Sticker ID: ${r.id}`),
     s.useEffect(() => {
         if (null == h.current || null == b) return;
@@ -110,7 +110,7 @@ function R(e) {
                             t || x(!1);
                         },
                         onError: () => {
-                            t || (x(!1), C(!0), g?.());
+                            t || (x(!1), C(!0), E?.());
                         },
                     })),
                     S.current && p.current.setState(!0));
@@ -119,7 +119,7 @@ function R(e) {
                 (p.current?.drop(), (p.current = null), (t = !0));
             }
         );
-    }, [b, l, r.id, c, g]),
+    }, [b, l, r.id, c, E]),
     s.useEffect(() => {
         let e;
         (t || (e = 0), p.current?.setState(t && u, e));
@@ -129,14 +129,14 @@ function R(e) {
         : (0, i.jsx)("div", {
               role: "img",
               className: d,
-              "aria-label": _ ? j.intl.string(j.t.yEvsK9) : O(r),
+              "aria-label": y ? j.intl.string(j.t.yEvsK9) : O(r),
               ref: f,
               children: (0, i.jsx)(T, {
-                  hasError: _,
+                  hasError: y,
                   isLoading: A,
                   maskAsset: m,
                   size: l,
-                  withLoadingIndicator: E,
+                  withLoadingIndicator: g,
                   children: v((0, i.jsx)("canvas", { className: N.ex, ref: h }), r),
               }),
           });
@@ -153,12 +153,12 @@ let L = (e) => {
                 withLoadingIndicator: m,
                 fileUri: f,
             } = e,
-            [E, g] = s.useState(!1),
+            [g, E] = s.useState(!1),
             [h, I] = s.useState(!0),
             [p, A] = s.useState(!1),
             x = s.useRef(null),
-            _ = s.useRef(null),
-            j = f ?? (0, y.zg)(n, { isPreview: !t || !E || !l, size: a }),
+            y = s.useRef(null),
+            j = f ?? (0, _.zg)(n, { isPreview: !t || !g || !l, size: a }),
             S = s.useCallback(() => {
                 I(!1);
             }, []),
@@ -168,18 +168,18 @@ let L = (e) => {
         return (s.useEffect(() => {
             if (null != x.current) {
                 let { isVisible: e } = x.current;
-                g(e);
+                E(e);
             }
         }, []),
         s.useLayoutEffect(() => {
-            _.current?.complete === !0 && I(!1);
+            y.current?.complete === !0 && I(!1);
         }, []),
         null == j)
             ? null
             : (0, i.jsx)(d.L, {
                   innerRef: u,
                   ref: x,
-                  onChange: g,
+                  onChange: E,
                   threshold: 0.7,
                   children: (0, i.jsx)("div", {
                       className: r()(o, N.__invalid_pngImageWrapper),
@@ -199,7 +199,7 @@ let L = (e) => {
                                   onError: b,
                                   onLoad: S,
                                   onContextMenu: C,
-                                  ref: _,
+                                  ref: y,
                               }),
                               n,
                           ),
@@ -220,14 +220,14 @@ let L = (e) => {
             m = (0, u.bG)([h.Ay], () => h.Ay.useReducedMotion),
             I = s.useRef(null),
             A = { transform: `scale(${m ? 1 : 1 / n})`, opacity: 0 },
-            x = (0, E.p)(r, { ref: I, from: A, enter: { transform: "scale(1)", opacity: 1 }, leave: A, config: S }),
-            _ = s.useRef(null),
-            y = (0, g.z)(
-                { ref: _, transform: r || m ? "translateY(0)" : "translateY(-25px)", opacity: +!!r, config: b },
+            x = (0, g.p)(r, { ref: I, from: A, enter: { transform: "scale(1)", opacity: 1 }, leave: A, config: S }),
+            y = s.useRef(null),
+            _ = (0, E.z)(
+                { ref: y, transform: r || m ? "translateY(0)" : "translateY(-25px)", opacity: +!!r, config: b },
                 "animate-always",
             );
         return (
-            (0, c.useChain)(r ? [I, _] : [_, I], r ? [0, 0.0625] : [0, 0]),
+            (0, c.useChain)(r ? [I, y] : [y, I], r ? [0, 0.0625] : [0, 0]),
             x(
                 (e, s) =>
                     s &&
@@ -258,7 +258,7 @@ let L = (e) => {
                                     l &&
                                         (0, i.jsx)(c.animated.div, {
                                             className: N.av,
-                                            style: y,
+                                            style: _,
                                             children: (0, i.jsx)(f.E, {
                                                 variant: "body-sm/medium",
                                                 className: N.FZ,
@@ -284,19 +284,19 @@ function k(e) {
             className: d,
             withLoadingIndicator: m,
             assetData: f,
-            fileUri: E,
-            onError: g,
+            fileUri: g,
+            onError: E,
         } = e,
         h = (0, A.j)(),
         I = (0, x.Th)(t) && !n,
         p = s.useRef(null);
     if (null == u) return null;
-    let y = u.format_type === _.TG.LOTTIE ? R : L;
+    let _ = u.format_type === y.TG.LOTTIE ? R : L;
     return (0, i.jsxs)(
         s.Fragment,
         {
             children: [
-                (0, i.jsx)(y, {
+                (0, i.jsx)(_, {
                     shouldAnimate: I,
                     isFocused: h,
                     size: c,
@@ -306,8 +306,8 @@ function k(e) {
                     positionRef: p,
                     withLoadingIndicator: m,
                     assetData: f,
-                    fileUri: E,
-                    onError: g,
+                    fileUri: g,
+                    onError: E,
                 }),
                 l &&
                     (0, i.jsx)(P, {

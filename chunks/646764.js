@@ -41,9 +41,9 @@ r.d(
                     learnMoreStyle: Q = null,
                     learnMoreFontSize: W,
                     sourceQuestContent: V,
-                    lazyLoad: D = !1,
-                    fullWidth: k = !1,
-                    size: q = "default",
+                    lazyLoad: k = !1,
+                    fullWidth: q = !1,
+                    size: D = "default",
                     style: U,
                     location: Y,
                 } = e,
@@ -108,7 +108,7 @@ r.d(
                     (0, s.jsx)("img", {
                         ref: t,
                         alt: X,
-                        className: l()(S.eB, S.Qz, { [S.Gt]: b, [S.Ij]: b && k }),
+                        className: l()(S.eB, S.Qz, { [S.Gt]: b, [S.Ij]: b && q }),
                         src: F.url,
                         onLoad: e.onLoadComplete,
                     }),
@@ -119,7 +119,7 @@ r.d(
                     id: "QuestRewardTile_rewardTileNitro",
                     children: (e) => (0, s.jsx)(y.A, { ref: e, className: S.eB }),
                 });
-            else if (D)
+            else if (k)
                 t = (0, s.jsx)(v.N, {
                     showVideo: w,
                     imageAsset:
@@ -162,12 +162,12 @@ r.d(
             } else t = ee;
             return null == Q
                 ? (0, s.jsx)("div", {
-                      className: l()(S.al, r, { [S.Ij]: k, [S.as]: "large" === q }),
+                      className: l()(S.al, r, { [S.Ij]: q, [S.as]: "large" === D }),
                       style: U,
                       children: t,
                   })
                 : (0, s.jsxs)(c.D, {
-                      className: l()(S.a$, S.al, S.Yi, r, { [S.Ij]: k, [S.as]: "large" === q }),
+                      className: l()(S.a$, S.al, S.Yi, r, { [S.Ij]: q, [S.as]: "large" === D }),
                       onClick: Z,
                       style: U,
                       children: [

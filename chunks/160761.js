@@ -48,8 +48,8 @@ function T(e, t, n) {
         O = T.find((e) => (!g(e) || N.includes(e.content)) && (0, c.z)(e, S, C)) ?? null,
         { version: R, snowflakeId: L } = null != O ? (0, _.JK)(O) : m,
         y = T.some((e) => !(0, _.vv)(e)),
-        D = (0, r.bG)([o.A], () => (y ? o.A.getGuildId() : null)),
-        b = null != O && (0, _.vv)(O) ? O.scope.guildId : D,
+        b = (0, r.bG)([o.A], () => (y ? o.A.getGuildId() : null)),
+        D = null != O && (0, _.vv)(O) ? O.scope.guildId : b,
         v = O?.content ?? null,
         P = (function (e, t, n, o) {
             let { version: c, snowflakeId: _, deduplicateImpressions: f } = o,
@@ -95,12 +95,12 @@ function T(e, t, n) {
                 }, [e, n, S, T, c, _, f]),
                 h && null != e ? e : null
             );
-        })(v, b, t, { version: R, snowflakeId: L, deduplicateImpressions: n }),
+        })(v, D, t, { version: R, snowflakeId: L, deduplicateImpressions: n }),
         M = i.useCallback(
             (e, n) => {
-                null != O && (0, h.c)(O, { dismissAction: e, groupName: t, guildId: b, forceTrack: n });
+                null != O && (0, h.c)(O, { dismissAction: e, groupName: t, guildId: D, forceTrack: n });
             },
-            [v, t, b, R, L],
+            [v, t, D, R, L],
         );
     return { candidate: O, visibleContent: P, markAsDismissed: M };
 }

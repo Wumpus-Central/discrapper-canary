@@ -127,9 +127,9 @@ function y(e, t) {
     n(29274),
     n(525919),
     delete n.g.IntlMessageFormat);
-let D = "en-US";
-class b {
-    _context = { messages: {}, defaultMessages: {}, locale: D };
+let b = "en-US";
+class D {
+    _context = { messages: {}, defaultMessages: {}, locale: b };
     _parsedMessages = {};
     _getParsedMessages;
     constructor(e) {
@@ -139,7 +139,7 @@ class b {
         return this._parsedMessages;
     }
 }
-class v extends b {
+class v extends D {
     refresh(e) {
         ((this._context = e), this._refresh(e, this._parsedMessages));
     }
@@ -159,7 +159,7 @@ class v extends b {
         };
     })();
 }
-class P extends b {
+class P extends D {
     constructor(e) {
         (super(e), (this._parsedMessages = this._createProxy(this._context)));
     }
@@ -248,7 +248,7 @@ class M extends a.EventEmitter {
         return this._languages.find((e) => e.code === this._chosenLocale);
     }
     getDefaultLocale() {
-        let e = (0, o.c)() ?? D,
+        let e = (0, o.c)() ?? b,
             t = this._languages
                 .filter((e) => {
                     let { enabled: t } = e;
@@ -263,8 +263,8 @@ class M extends a.EventEmitter {
         return t.includes(n[0])
             ? n[0]
             : "zh" === n[0] && n.length > 1 && "Hant" === n[1]
-              ? (t.find((e) => "zh-TW" === e) ?? D)
-              : (t.find((e) => e.split("-")[0] === n[0]) ?? D);
+              ? (t.find((e) => "zh-TW" === e) ?? b)
+              : (t.find((e) => e.split("-")[0] === n[0]) ?? b);
     }
     _loadMessagesForLocale(e) {
         let t = this._fetchMessages(e);
@@ -273,7 +273,7 @@ class M extends a.EventEmitter {
             : (this._applyMessagesForLocale(t, e), Promise.resolve());
     }
     _applyMessagesForLocale(e, t) {
-        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : this._findMessages(D);
+        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : this._findMessages(b);
         this._requestedLocale === t &&
             (this._provider.refresh({ messages: e, defaultMessages: n, locale: t }), this.resolveLanguageLoaded());
     }
@@ -299,13 +299,13 @@ class M extends a.EventEmitter {
     }
     _fetchMessages(e) {
         let t =
-            e === D
+            e === b
                 ? () => {
-                      throw Error(`Error Loading ${D}`);
+                      throw Error(`Error Loading ${b}`);
                   }
                 : () =>
                       (console.warn("Unsupported Locale", e), -1 === e.indexOf("-"))
-                          ? this._fetchMessages(D)
+                          ? this._fetchMessages(b)
                           : this._fetchMessages(e.split("-")[0]);
         try {
             let n = this._getMessages(e);

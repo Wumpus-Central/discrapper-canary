@@ -32,8 +32,8 @@ class y extends R.A {
         return !1 !== L.Ay.AcquireGlobalLock(t) && (this.ownedLocks.add(e), !0);
     };
 }
-let D = new y();
-var b = n(977556),
+let b = new y();
+var D = n(977556),
     v = n(760751),
     P = n(189081),
     M = n(287809),
@@ -143,8 +143,8 @@ let K = new h.A("RunningGameStore"),
     eR = null,
     eL = null,
     ey = new Map(),
-    eD = new Map();
-function eb(e, t, n) {
+    eb = new Map();
+function eD(e, t, n) {
     let i = e[t];
     void 0 !== i && (delete e[t], (e[n] = i));
 }
@@ -155,7 +155,7 @@ function eP(e, t) {
     null != t.lastLaunched ? (e.lastLaunched = t.lastLaunched) : null != t.start && (e.lastLaunched = t.start);
 }
 function eM(e) {
-    let t = eD.get(e.name?.toLowerCase() ?? "");
+    let t = eb.get(e.name?.toLowerCase() ?? "");
     if (null != t) return t;
     let n = null != e.exeName && "" !== e.exeName ? e.exeName : (e.exePath.split("/").pop()?.split("\\").pop() ?? ""),
         i = ey.get(n.toLowerCase());
@@ -196,12 +196,12 @@ function ex() {
         _.h.dispatch({ type: "RUNNING_GAMES_CHANGE", games: ei, added: e, removed: t }));
 }
 function ek(e) {
-    if ((0, b.n1)(e)) return `${e.exePath}:${e.id}`;
+    if ((0, D.n1)(e)) return `${e.exePath}:${e.id}`;
     let t = null != e.name ? e.name : "";
     return `${e.exePath}:${t}`;
 }
 q.forEach((e) => {
-    (eD.set(e.name.toLowerCase(), e),
+    (eb.set(e.name.toLowerCase(), e),
         (e.executables ?? []).forEach((t) => {
             ey.set(t.name.toLowerCase(), e);
         }));
@@ -248,7 +248,7 @@ function eW(e) {
             overlayMethod: C.Ue.Disabled,
             reason: "Game is launcher",
         };
-    if ("pid" in s && !D.acquireLock(s.pid))
+    if ("pid" in s && !b.acquireLock(s.pid))
         return {
             source: C.yp.GLOBAL_OVERLAY_LOCK_FAILED,
             enabledOOP: !1,
@@ -623,7 +623,7 @@ class e3 extends c.Ay.Store {
                 .values(e.gameOverrides ?? {})
                 .forEach((e) => {
                     let t = ek(e);
-                    (0, b.n1)(e) || (eA.gameOverrides[t] = e);
+                    (0, D.n1)(e) || (eA.gameOverrides[t] = e);
                 }),
             (eA.enableOverlay = e.enableOverlay ?? {}),
             (eA.enableOverlayV3 = e.enableOverlayV3 ?? {}),
@@ -634,7 +634,7 @@ class e3 extends c.Ay.Store {
             for (let n of e.gamesSeen)
                 "number" == typeof n.id && ((n.nativeProcessObserverId = n.id), delete n.id, (t = !0));
         (this.waitFor(m.Bt, v.A, V.A, U.A, I.A, p.A, g.A, P.A, M.default),
-            (X = e.gamesSeen.filter((e) => !(0, b.n1)(e))),
+            (X = e.gamesSeen.filter((e) => !(0, D.n1)(e))),
             this.syncWith([p.A], e2),
             this.syncWith([m.Bt], e1),
             this.syncWith([P.A, v.A, U.A], a().throttle(eX, 1e3)),
@@ -856,9 +856,9 @@ let e6 = new e3(_.h, {
             let r = ek(n);
             (delete eA.gameOverrides[t],
                 (eA.gameOverrides[r] = n),
-                eb(eA.enableOverlay, t, r),
-                eb(eA.enableDetection, t, r),
-                eb(eE, t, r),
+                eD(eA.enableOverlay, t, r),
+                eD(eA.enableDetection, t, r),
+                eD(eE, t, r),
                 eA.gamesSeen.forEach((n) => {
                     ek(n) === t && (n.name = e.newName);
                 }));

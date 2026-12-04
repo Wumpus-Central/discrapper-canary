@@ -80,7 +80,7 @@ function y(e, t, n) {
               isVROnline: a,
           };
 }
-function D(e) {
+function b(e) {
     var t;
     let n = f.A.getChannel(e);
     return null == n
@@ -107,7 +107,7 @@ function D(e) {
                       .toString())
           : n.memberListId;
 }
-class b {
+class D {
     guildId;
     listId;
     ownerId;
@@ -195,7 +195,7 @@ let v = new (class {
         let n = this._guildLists[e];
         null == n && (n = this._guildLists[e] = {});
         let i = n[t];
-        return (null == i && ((i = new b(e, t)).setGroups([{ id: N.clD.UNKNOWN, count: 0 }]), (n[t] = i)), i);
+        return (null == i && ((i = new D(e, t)).setGroups([{ id: N.clD.UNKNOWN, count: 0 }]), (n[t] = i)), i);
     }
     forEach(e, t) {
         if (null == e)
@@ -238,11 +238,11 @@ class G extends d.Ay.Store {
             this.syncWith([E.A], U));
     }
     getProps(e, t) {
-        let n = v.get(e, D(t));
+        let n = v.get(e, b(t));
         return { listId: `${n.guildId}:${n.listId}`, groups: n.groups, rows: n.rows, version: n.version };
     }
     getRows(e, t) {
-        return v.get(e, D(t)).rows;
+        return v.get(e, b(t)).rows;
     }
 }
 let x = new G(c.h, {

@@ -14,8 +14,8 @@ let A = (0, s.aN)("poggermode_applause", l.A.getSoundpack()),
     E = !1,
     _ = !1,
     g = [],
-    m = null;
-function p() {
+    p = null;
+function m() {
     (A.stop(), (E = !1));
 }
 function T() {
@@ -23,14 +23,14 @@ function T() {
         t = u.A.comboSoundsEnabled;
     return !!e && !!t && null != c.Ay.getChannelId();
 }
-function N() {
+function f() {
     if (0 === g.length || !T() || _) return;
     _ = !0;
     let [e, t] = g[g.length - 1];
-    ((0, s.Ak)(e, t), (m = setTimeout(f, 1e3)));
+    ((0, s.Ak)(e, t), (p = setTimeout(N, 1e3)));
 }
-function f() {
-    (g.pop(), (_ = !1), N());
+function N() {
+    (g.pop(), (_ = !1), f());
 }
 class I extends r.A {
     _initialize() {
@@ -48,7 +48,7 @@ class I extends r.A {
             i.h.unsubscribe("TYPING_STOP_LOCAL", this.stopAudio),
             i.h.unsubscribe("CHANNEL_SELECT", this.stopAudio),
             i.h.unsubscribe("POGGERMODE_SETTINGS_UPDATE", this.stopAudio),
-            clearTimeout(m));
+            clearTimeout(p));
     }
     setVolume(e) {
         let { state: t } = e;
@@ -56,10 +56,10 @@ class I extends r.A {
     }
     handleTypingStop(e) {
         let { userId: t } = e;
-        a.default.getId() === t && p();
+        a.default.getId() === t && m();
     }
     stopAudio() {
-        p();
+        m();
     }
     startAudio() {
         if (!T()) return;
@@ -69,16 +69,16 @@ class I extends r.A {
             n = d.A.isTyping(e, t),
             i = h.Ay.getUserCombo(t, e),
             r = i?.multiplier ?? 1;
-        n && r >= 7 ? E || (A.loop(), (E = !0)) : p();
+        n && r >= 7 ? E || (A.loop(), (E = !0)) : m();
     }
     playAchievementUnlockSound() {
         T() &&
             (function (e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 1,
                     n = o.A.isConnected();
-                (g.push([e, t * (n ? 0.1 : 1)]), N());
+                (g.push([e, t * (n ? 0.1 : 1)]), f());
             })("poggermode_achievement_unlock");
     }
 }
-let x = new I();
-n.d(t, {}, { A: x });
+let S = new I();
+n.d(t, {}, { A: S });

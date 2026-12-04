@@ -1,4 +1,4 @@
-n.d(t, { A: () => g });
+n.d(t, { A: () => E });
 var i = n(477900);
 n(582128);
 var s = n(503698),
@@ -26,7 +26,7 @@ var u = n(771104),
     d = n(732139),
     m = n(792996),
     f = n(248736);
-function E(e) {
+function g(e) {
     let { emojiSubCategory: t } = e;
     return (0, i.jsxs)("div", {
         className: l()(f.KT, t === d.tm.TOP_GUILD_EMOJI ? f.S7 : f.lD),
@@ -40,7 +40,7 @@ function E(e) {
         ],
     });
 }
-let g = function (e) {
+let E = function (e) {
     let {
         className: t,
         graphicPrimary: n,
@@ -48,7 +48,7 @@ let g = function (e) {
         titlePrimary: o,
         titleSecondary: c,
         isFavorite: u = !1,
-        emojiSubCategory: g = d.tm.NONE,
+        emojiSubCategory: E = d.tm.NONE,
     } = e;
     return (0, i.jsxs)("div", {
         className: l()(f.qV, t),
@@ -77,9 +77,9 @@ let g = function (e) {
                     null != c && (0, i.jsx)(r.E, { className: f.Fm, variant: "body-xs/normal", children: c }),
                 ],
             }),
-            g === d.tm.NONE
+            E === d.tm.NONE
                 ? null != s && (0, i.jsx)("div", { className: f.vK, "aria-hidden": !0, children: s })
-                : (0, i.jsx)(E, { emojiSubCategory: g }),
+                : (0, i.jsx)(g, { emojiSubCategory: E }),
         ],
     });
 };

@@ -70,7 +70,7 @@ function y(e) {
     n.status !== A.clD.OFFLINE || (null != n.hiddenActivities && n.hiddenActivities.length > 0)
         ? ((I[e] = n.status),
           L(e, n.activities),
-          (g[e] = D(Object.values(t).flatMap((e) => e.hiddenActivities ?? []))),
+          (g[e] = b(Object.values(t).flatMap((e) => e.hiddenActivities ?? []))),
           null != n.clientStatus && (T[e] = n.clientStatus))
         : s().every(
                 h[e],
@@ -78,14 +78,14 @@ function y(e) {
             )
           ? delete h[e]
           : t.some((e) => null != e.hiddenActivities && e.hiddenActivities.length > 0) &&
-            (g[e] = D(Object.values(t).flatMap((e) => e.hiddenActivities ?? [])));
+            (g[e] = b(Object.values(t).flatMap((e) => e.hiddenActivities ?? [])));
 }
-function D(e) {
+function b(e) {
     return 0 === e.length
         ? e
         : [...new Map([...e].reverse().map((e) => [`${e.application_id}:${e.party?.id}`, e])).values()];
 }
-function b(e) {
+function D(e) {
     let t = h[e];
     if (null == t) return;
     let n = s().maxBy(Object.values(t), (e) => e.processedAtTimestamp);
@@ -115,7 +115,7 @@ function v(e) {
     if (d) c[t] = { status: i, clientStatus: a, activities: f, hiddenActivities: f, processedAtTimestamp: o };
     else {
         let e = s.length > 1 ? [...s].sort(O) : s,
-            n = D(l ?? []),
+            n = b(l ?? []),
             d = c[t];
         ((s = null != d && r()(d.activities, e) ? d.activities : e),
             (c[t] = { status: i, clientStatus: a, activities: s, hiddenActivities: n, processedAtTimestamp: o }));
@@ -142,7 +142,7 @@ function P(e) {
     if (o) d[t] = { status: i, clientStatus: r, activities: f, hiddenActivities: f, processedAtTimestamp: l };
     else {
         let e = a.length > 1 ? [...a].sort(O) : a,
-            n = D(s ?? []);
+            n = b(s ?? []);
         d[t] = { status: i, clientStatus: r, activities: e, hiddenActivities: n, processedAtTimestamp: l };
     }
 }
@@ -301,7 +301,7 @@ let G = new w(d.h, {
                     r.add(t.id));
             }),
             r.delete(i),
-            r.forEach(b));
+            r.forEach(D));
     },
     OVERLAY_INITIALIZE: function (e) {
         let { presences: t } = e;

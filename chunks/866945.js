@@ -16,17 +16,17 @@ n.d(
     {},
     {
         e: function (e) {
-            let { label: t, labelHook: n, count: s, dismissNotice: _, className: g, noticeType: m } = e,
-                p = null != _;
+            let { label: t, labelHook: n, count: s, dismissNotice: _, className: g, noticeType: p } = e,
+                m = null != _;
             r.useEffect(() => {
-                (0, h.N)(m, C.YX.VIEWED);
-            }, [m]);
+                (0, h.N)(p, C.YX.VIEWED);
+            }, [p]);
             let T = r.useCallback(() => {
-                    null != _ && (_(), (0, h.N)(m, C.YX.DISMISS));
-                }, [m, _]),
-                N = r.useCallback(() => {
-                    (n(), (0, h.N)(m, C.YX.LEARN_MORE));
-                }, [m, n]);
+                    null != _ && (_(), (0, h.N)(p, C.YX.DISMISS));
+                }, [p, _]),
+                f = r.useCallback(() => {
+                    (n(), (0, h.N)(p, C.YX.LEARN_MORE));
+                }, [p, n]);
             return (0, i.jsxs)("div", {
                 className: l()(E.I, g),
                 children: [
@@ -37,14 +37,14 @@ n.d(
                         children:
                             null != s
                                 ? A.intl.format(t, {
-                                      hook: (e, t) => (0, i.jsx)(c.Anchor, { onClick: N, children: e }, t),
+                                      hook: (e, t) => (0, i.jsx)(c.Anchor, { onClick: f, children: e }, t),
                                       count: s,
                                   })
                                 : A.intl.format(t, {
-                                      hook: (e, t) => (0, i.jsx)(c.Anchor, { onClick: N, children: e }, t),
+                                      hook: (e, t) => (0, i.jsx)(c.Anchor, { onClick: f, children: e }, t),
                                   }),
                     }),
-                    p && (0, i.jsx)(d.D, { className: E.b, onClick: T, children: (0, i.jsx)(u.XSmallIcon, {}) }),
+                    m && (0, i.jsx)(d.D, { className: E.b, onClick: T, children: (0, i.jsx)(u.XSmallIcon, {}) }),
                 ],
             });
         },

@@ -31,8 +31,8 @@ var x = n(613412),
     R = n(537652),
     w = n(212245),
     O = n(139286),
-    M = n(520117),
-    P = n(915089),
+    P = n(520117),
+    M = n(915089),
     L = n(724511),
     D = n(850992),
     U = n(887695),
@@ -285,13 +285,13 @@ function X(e) {
             renderHeader: w,
             renderUpsell: O,
         } = e,
-        M = i.useRef(null),
         P = i.useRef(null),
+        M = i.useRef(null),
         L = i.useRef(null),
         D = 0 === t.length,
         V = (0, d.RQ)((e) => e.searchQuery),
         W = s.useStore((e) => e.inspectedExpressionPosition),
-        F = (0, U.oV)({ gridWrapperRef: M, containerWidth: r, showingEmptyState: D }),
+        F = (0, U.oV)({ gridWrapperRef: P, containerWidth: r, showingEmptyState: D }),
         {
             expressionsGrid: B,
             rowCount: G,
@@ -314,7 +314,7 @@ function X(e) {
             isUsingKeyboardNavigation: ee,
         } = (0, U.JZ)({
             columnCounts: z,
-            expressionsListRef: P,
+            expressionsListRef: M,
             expressionsGrid: B,
             onSelectItem: a,
             store: s,
@@ -344,7 +344,7 @@ function X(e) {
         o(V);
     }, [o, V]),
         i.useEffect(() => {
-            s.setBottomPosition(M.current?.getBoundingClientRect().bottom ?? null);
+            s.setBottomPosition(P.current?.getBoundingClientRect().bottom ?? null);
         }),
         i.useEffect(() => s.resetStoreState, [s.resetStoreState]),
         i.useLayoutEffect(() => {
@@ -357,7 +357,7 @@ function X(e) {
                 store: s,
                 hasSendableExpressions: !0,
                 onKeyDown: J,
-                expressionsListRef: P,
+                expressionsListRef: M,
                 gridNavigatorId: _,
                 defaultSearchPlaceholder: h,
                 emptySearchPlaceholder: m,
@@ -372,10 +372,10 @@ function X(e) {
                 ? f(Y.p$)
                 : (0, l.jsxs)(l.Fragment, {
                       children: [
-                          C(P, B),
+                          C(M, B),
                           null != R && (0, l.jsx)("div", { className: Y.Eb, children: R }),
                           (0, l.jsx)("div", {
-                              ref: M,
+                              ref: P,
                               className: Y.AD,
                               id: _,
                               ...X,
@@ -383,7 +383,7 @@ function X(e) {
                                   null != F
                                       ? (0, l.jsx)(H, {
                                             categories: t,
-                                            ref: P,
+                                            ref: M,
                                             store: s,
                                             hasSearchResults: c,
                                             listPadding: j,
@@ -476,11 +476,11 @@ function eO(e) {
     let c = ew(u, s);
     c.length > 0 && t.push({ key: r, categoryInfo: { type: r }, items: c });
 }
-function eM(e, t) {
+function eP(e, t) {
     let n = t.get("0") ?? eg.pD;
     e.push({ key: eh.Cx.DEFAULTS, categoryInfo: { type: eh.Cx.DEFAULTS }, items: ew(n, e_.U9) });
 }
-function eP(e, t) {
+function eM(e, t) {
     return e.find((e) => {
         let { categoryInfo: n } = e;
         return n.type === t;
@@ -885,7 +885,7 @@ let tA = {
 };
 function tI(e) {
     let { onSeen: t } = e,
-        n = (0, M.A)({ onVisible: t, minTimeVisibleMs: 500 });
+        n = (0, P.A)({ onVisible: t, minTimeVisibleMs: 500 });
     return (0, l.jsx)("div", { ref: n, "aria-hidden": !0 });
 }
 function tb(e) {
@@ -1035,7 +1035,7 @@ function tT(e) {
             analyticsSource: k,
         } = e,
         { analyticsLocations: R } = (0, c.Ay)(),
-        { analyticsLocations: M } = (0, c.Ay)(u.A.PREMIUM_UPSELL),
+        { analyticsLocations: P } = (0, c.Ay)(u.A.PREMIUM_UPSELL),
         { location: L } = (0, w.p)(),
         U = i.useMemo(() => ({ ...L, section: ek.JJy.SOUNDBOARD_SOUND_PICKER }), [L]),
         [V, W] = i.useState(null),
@@ -1045,7 +1045,7 @@ function tT(e) {
         H = K?.selfDeaf || K?.mute || K?.suppress,
         z = (0, d.RQ)((e) => e.searchQuery),
         q = null != z && "" !== z,
-        Q = (0, P.GV)(),
+        Q = (0, M.GV)(),
         $ = !N && null == f,
         { placement: Z } = ef.useConfig({ location: eg.K1 }, { autoTrackExposure: $ }),
         Y =
@@ -1143,7 +1143,7 @@ function tT(e) {
                     i = 0,
                     r = [];
                 return l
-                    ? (eM(r, a),
+                    ? (eP(r, a),
                       {
                           categories: r,
                           availableSounds: a.get("0") ?? eg.pD,
@@ -1214,7 +1214,7 @@ function tT(e) {
                               filterOutEmptyCurrentGuild: t,
                               sortSoundsFn: d,
                           }),
-                      f || eM(r, a),
+                      f || eP(r, a),
                       !(function (e) {
                           let {
                               sections: t,
@@ -1235,7 +1235,7 @@ function tT(e) {
                                   });
                           }
                       })({ sections: r, guilds: m, currentGuildId: p?.id, allSounds: a, hasNitro: s, sortSoundsFn: d }),
-                      f && eM(r, a),
+                      f && eP(r, a),
                       r.forEach((t) => {
                           t.categoryInfo.type === eh.Cx.GUILD &&
                               (t.categoryInfo.isNitroLocked ? (i += t.items.length) : (e += t.items.length));
@@ -1264,8 +1264,8 @@ function tT(e) {
                                       items: ew(t),
                                   },
                                   i = n
-                                      ? (eP(e, eh.Cx.FREQUENTLY_USED) ?? eP(e, eh.Cx.FAVORITES))
-                                      : eP(e, eh.Cx.DEFAULTS);
+                                      ? (eM(e, eh.Cx.FREQUENTLY_USED) ?? eM(e, eh.Cx.FAVORITES))
+                                      : eM(e, eh.Cx.DEFAULTS);
                               if (null == i) return n ? [l, ...e] : e;
                               let r = e.indexOf(i) + 1;
                               return [...e.slice(0, r), l, ...e.slice(r)];
@@ -1532,11 +1532,11 @@ function tT(e) {
             ec.default.track(ek.HAw.PREMIUM_UPSELL_VIEWED, {
                 type: eR.e.SOUNDBOARD_PICKER_FLOATING_UPSELL,
                 location: U,
-                location_stack: M,
+                location_stack: P,
                 sku_id: F.Ay.getSkuIdForPremiumType(eR.PremiumTypes.TIER_2),
                 voice_guild_id: es.A.getGuildId() ?? null,
             });
-    }, [U, M, e1, eY]);
+    }, [U, P, e1, eY]);
     let tE = i.useCallback(
             () =>
                 e1
@@ -1588,7 +1588,7 @@ function tT(e) {
                               type: eR.e.SOUND_PICKER_SOUND_CLICKED,
                               is_external: !0,
                               location: { ...U, object: ek.ZSU.SOUNDBOARD_SOUND },
-                              location_stack: M,
+                              location_stack: P,
                               sku_id: F.Ay.getSkuIdForPremiumType(eR.PremiumTypes.TIER_2),
                               voice_guild_id: es.A.getGuildId(),
                           },

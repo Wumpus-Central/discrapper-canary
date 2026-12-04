@@ -23,9 +23,9 @@ var s = n(435558),
     R = n(927813),
     L = n(403362),
     y = n(107750),
-    D = n(272984),
-    b = n(652215);
-let v = A.A.get(b.fg2.SPOTIFY),
+    b = n(272984),
+    D = n(652215);
+let v = A.A.get(D.fg2.SPOTIFY),
     P = "hm://pusher/v1/connections/",
     M = 30 * R.A.Millis.SECOND,
     U = 30 * R.A.Millis.SECOND,
@@ -66,7 +66,7 @@ function J(e) {
     });
 }
 function Z(e) {
-    return T.A.findActivity(e, (e) => null != e.party && null != e.party.id && (0, D.pH)(e.party.id));
+    return T.A.findActivity(e, (e) => null != e.party && null != e.party.id && (0, b.pH)(e.party.id));
 }
 let ee = new Set([WebSocket.CONNECTING, WebSocket.OPEN]);
 class et {
@@ -178,22 +178,22 @@ function ea(e, t, n) {
     if (null == i) return !1;
     let { socket: a, device: s } = i,
         { sync_id: l, party: o, timestamps: d } = t;
-    if (null == l || null == o || null == o.id || !(0, D.pH)(o.id)) return !1;
+    if (null == l || null == o || null == o.id || !(0, b.pH)(o.id)) return !1;
     let c = null != d && null != d.start ? d.start : Date.now(),
         u = Math.max(0, Date.now() - c),
         _ = !1,
         E = z[a.accountId];
     null != E && !1 === E.repeat && (_ = null);
-    let A = (0, D.NJ)(t.metadata?.type ?? D.M0.TRACK);
+    let A = (0, b.NJ)(t.metadata?.type ?? b.M0.TRACK);
     if (null == A) return;
     ((0, y.ZH)(a.accountId, a.accessToken, l, A, { position: +u, deviceId: s.id, repeat: _ }),
         (r = { userId: e, partyId: o.id, trackId: l, startTime: c }));
     let f = "presence change";
-    (n && ((f = "started"), C.default.track(b.HAw.SPOTIFY_LISTEN_ALONG_STARTED, { party_id: o.id, other_user_id: e })),
+    (n && ((f = "started"), C.default.track(D.HAw.SPOTIFY_LISTEN_ALONG_STARTED, { party_id: o.id, other_user_id: e })),
         B.info(`Listen along ${f}: ${a.accountId} to ${e} playing ${l} on ${s.name}`));
 }
 function es() {
-    C.default.track(b.HAw.SPOTIFY_LISTEN_ALONG_ENDED, {
+    C.default.track(D.HAw.SPOTIFY_LISTEN_ALONG_ENDED, {
         party_id: null != r ? r.partyId : null,
         other_user_id: null != r ? r.userId : null,
     });
@@ -209,7 +209,7 @@ function el() {
     let e = Object.keys(K),
         t = m.A.getAccounts().filter((e) => {
             let { type: t } = e;
-            return t === b.fg2.SPOTIFY;
+            return t === D.fg2.SPOTIFY;
         });
     if (null == t) return !1;
     let n = t.map((e) => {
@@ -235,7 +235,7 @@ function eo() {
     let { socket: t } = e;
     ((X = !0),
         (0, y.v7)(t.accountId, t.accessToken),
-        C.default.track(b.HAw.SPOTIFY_AUTO_PAUSED),
+        C.default.track(D.HAw.SPOTIFY_AUTO_PAUSED),
         B.info("Playback auto paused"));
 }
 function ed(e) {
@@ -250,49 +250,49 @@ function ec(e, t, n) {
     let i,
         r,
         { device: a, progress_ms: s, is_playing: l, repeat_state: o, item: d, context: c } = n;
-    if (null != d && d.type === D.M0.TRACK) {
+    if (null != d && d.type === b.M0.TRACK) {
         let e = d.id;
         (null != d.linked_from && null != d.linked_from.id && (e = d.linked_from.id),
             (i = {
                 id: e,
                 name: d.name,
                 duration: d.duration_ms,
-                type: D.M0.TRACK,
+                type: b.M0.TRACK,
                 album: {
                     id: d.album?.id ?? "",
                     name: d.album?.name ?? "",
                     image: d.album?.images[0],
-                    type: d.album?.type ?? D.M0.ALBUM,
+                    type: d.album?.type ?? b.M0.ALBUM,
                 },
                 artists: Array.isArray(d.artists) ? d.artists.filter((e) => (0, L.Vq)(e.id) && (0, L.Vq)(e.name)) : [],
                 isLocal: d.is_local || !1,
             }));
     } else
         null != d &&
-            d.type === D.M0.EPISODE &&
+            d.type === b.M0.EPISODE &&
             (i = {
                 id: d.id,
                 name: d.name,
                 duration: d.duration_ms,
-                type: D.M0.EPISODE,
+                type: b.M0.EPISODE,
                 album: {
                     id: d.show?.id ?? "",
                     name: d.show?.name ?? "",
                     image: d.show?.images[0],
-                    type: d.album?.type ?? D.M0.SHOW,
+                    type: d.album?.type ?? b.M0.SHOW,
                 },
                 artists: [],
                 isLocal: !1,
             });
     if (
         (null != a && !0 !== a.is_active && (a = { ...a, is_active: !0 }),
-        null != c && [D.M0.PLAYLIST, D.M0.ALBUM].includes(c.type))
+        null != c && [b.M0.PLAYLIST, b.M0.ALBUM].includes(c.type))
     ) {
         let n = eE.getPlayerState(e);
         r =
             null != n && null != n.context && n.context.uri === c.uri
                 ? Promise.resolve(n.context)
-                : c.type === D.M0.ALBUM
+                : c.type === b.M0.ALBUM
                   ? Promise.resolve(c)
                   : y.tB
                         .get(e, t, { url: c.href })
@@ -306,7 +306,7 @@ function ec(e, t, n) {
                         });
     } else r = Promise.resolve(void 0);
     return r.then((t) => {
-        (null == t || t.type !== D.M0.PLAYLIST || t.public || (t = null),
+        (null == t || t.type !== b.M0.PLAYLIST || t.public || (t = null),
             _.h.dispatch({
                 type: "SPOTIFY_PLAYER_STATE",
                 accountId: e,
@@ -323,8 +323,8 @@ function ec(e, t, n) {
 function eu(e, t) {
     return y.tB
         .get(e, t, {
-            url: D.RQ.PLAYER,
-            query: { additional_types: `${D.M0.TRACK},${D.M0.EPISODE}` },
+            url: b.RQ.PLAYER,
+            query: { additional_types: `${b.M0.TRACK},${b.M0.EPISODE}` },
             onlyRetryOnAuthorizationErrors: !0,
         })
         .then((n) => {
@@ -376,7 +376,7 @@ class e_ extends d.Ay.Store {
     }
     canPlay(e) {
         let { sync_id: t, party: n } = e;
-        return null != Q() && null != t && null != n && null != n.id && (0, D.pH)(n.id);
+        return null != Q() && null != t && null != n && null != n.id && (0, b.pH)(n.id);
     }
     getSyncingWith() {
         return r;
@@ -411,11 +411,11 @@ class e_ extends d.Ay.Store {
                 return t.replace(/;/g, "");
             }).join("; "));
         let f = {},
-            h = null != s.image ? (0, O.Di)(b.fg2.SPOTIFY, s.image.url) : null;
+            h = null != s.image ? (0, O.Di)(D.fg2.SPOTIFY, s.image.url) : null;
         (null != s.image && null != h && (f.large_image = h),
             "single" !== s.type && (f.large_text = s.name),
             null != E && (t = E.uri),
-            (n = null != r && null != r.partyId ? r.partyId : `${D.HS}${p.default.getId()}`));
+            (n = null != r && null != r.partyId ? r.partyId : `${b.HS}${p.default.getId()}`));
         let I = l.length > 128 ? l.substring(0, 125) + "..." : l,
             m = {
                 context_uri: t,
@@ -435,7 +435,7 @@ class e_ extends d.Ay.Store {
                 timestamps: { start: _, end: _ + d },
                 party: { id: n },
             };
-        return (c || ((g.sync_id = o), (g.flags = b.jUm.PLAY | b.jUm.SYNC), (g.metadata = m)), g);
+        return (c || ((g.sync_id = o), (g.flags = D.jUm.PLAY | D.jUm.SYNC), (g.metadata = m)), g);
     }
 }
 let eE = new e_(_.h, {
@@ -470,7 +470,7 @@ let eE = new e_(_.h, {
                 (null == e ? ($[s].push(A), (I = !0)) : (0, c.A)(e, A) || (Object.assign(e, A), (I = !0)), er(s, A.id));
             } else (($[s] = [A]), (I = !0));
         o ? q?.start(U, eo) : ((u = null), q?.stop());
-        let g = m.A.getAccount(s, b.fg2.SPOTIFY);
+        let g = m.A.getAccount(s, D.fg2.SPOTIFY);
         if (null == g) return I;
         let T = z[s],
             S =
@@ -508,8 +508,8 @@ let eE = new e_(_.h, {
             return I;
         null != u &&
             (_.h.dispatch({ type: "SPOTIFY_NEW_TRACK", track: u, connectionId: s }),
-            C.default.track(b.HAw.ACTIVITY_UPDATED, {
-                party_platform: b.fg2.SPOTIFY,
+            C.default.track(D.HAw.ACTIVITY_UPDATED, {
+                party_platform: D.fg2.SPOTIFY,
                 track_id: u.id,
                 has_images: !0,
                 details: u.album.name,
@@ -534,11 +534,11 @@ let eE = new e_(_.h, {
             null != o &&
             null != d &&
             null != d.id &&
-            !!(0, D.pH)(d.id) &&
+            !!(0, b.pH)(d.id) &&
             (null != i && (t = i.context_uri),
             null != r && es(),
             null != i &&
-                void ((0, y.ZH)(s.accountId, s.accessToken, o, i.type ?? D.M0.TRACK, { contextUri: t, deviceId: l.id }),
+                void ((0, y.ZH)(s.accountId, s.accessToken, o, i.type ?? b.M0.TRACK, { contextUri: t, deviceId: l.id }),
                 B.info(`Play started: ${s.accountId} playing ${o} on ${l.name}`)))
         );
     },

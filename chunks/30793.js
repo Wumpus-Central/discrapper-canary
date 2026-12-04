@@ -37,7 +37,7 @@ function S(e) {
                 let n = A.get(t);
                 if (null == n || null == n.expiresAt) return;
                 let i = n.expiresAt.valueOf() - r()().valueOf();
-                if (i <= 0) (A.delete(t), delete E[t], D.emitChange());
+                if (i <= 0) (A.delete(t), delete E[t], b.emitChange());
                 else {
                     let n = E[t];
                     if (null == n) return;
@@ -121,7 +121,7 @@ class y extends a.Ay.Store {
         return h;
     }
 }
-let D = new y(l.h, {
+let b = new y(l.h, {
     CONNECTION_OPEN: function () {
         return (T.clear(), !1);
     },
@@ -227,4 +227,4 @@ let D = new y(l.h, {
         });
     },
 });
-n.d(t, {}, { A: D });
+n.d(t, {}, { A: b });

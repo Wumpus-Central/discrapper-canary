@@ -94,7 +94,7 @@ let N = (e, t) => e.number(t),
     R = (e, t) => e.color(t),
     L = (e, t) => e.enum(t),
     y = (e, t) => e.trigger(t);
-function D(e, t, n, i, a) {
+function b(e, t, n, i, a) {
     let s = r.useRef(a);
     r.useEffect(() => {
         s.current = a;
@@ -111,7 +111,7 @@ function D(e, t, n, i, a) {
         return (r(), i.on(r), () => i.off(r));
     }, [e, t, n, o]);
 }
-function b(e) {
+function D(e) {
     return e.value;
 }
 function v(e, t, n, i, a) {
@@ -119,21 +119,21 @@ function v(e, t, n, i, a) {
         let i = null == t || null == n ? null : N(t, e);
         null != i && null != n && ((i.value = n), a?.());
     }, [n, a, e, t]),
-        D(t, e, N, b, i));
+        b(t, e, N, D, i));
 }
 function P(e, t, n, i, a) {
     (r.useEffect(() => {
         let i = null == t || null == n ? null : C(t, e);
         null != i && null != n && ((i.value = n), a?.());
     }, [n, a, e, t]),
-        D(t, e, C, b, i));
+        b(t, e, C, D, i));
 }
 function M(e, t, n, i, a) {
     (r.useEffect(() => {
         let i = null == t || null == n ? null : O(t, e);
         null != i && null != n && ((i.value = n), a?.());
     }, [n, a, e, t]),
-        D(t, e, O, b, i));
+        b(t, e, O, D, i));
 }
 function U(e, t, n, i, a) {
     let { theme: d, saturation: c } = (0, l.G9)(),
@@ -252,14 +252,14 @@ function U(e, t, n, i, a) {
                     (i.argb(e >>> 24, (e >>> 16) & 255, (e >>> 8) & 255, 255 & e), h?.(t));
                 });
         }, [N, t, _, e, h]),
-        D(t, e, R, b, i));
+        b(t, e, R, D, i));
 }
 function w(e, t, n, i, a) {
     (r.useEffect(() => {
         let i = null == t || null == n ? null : L(t, e);
         null != i && null != n && ((i.value = n), a?.());
     }, [n, a, e, t]),
-        D(t, e, L, b, i));
+        b(t, e, L, D, i));
 }
 function G(e, t, n, i, a) {
     var s, l, o, d;

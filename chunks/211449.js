@@ -33,18 +33,18 @@ function p(e) {
                 R = r.A.getChannel(o),
                 L = R?.getGuildId(),
                 y = null == L || "" === L,
-                D = s.default.getCurrentUser();
-            if (null == D) return !1;
+                b = s.default.getCurrentUser();
+            if (null == b) return !1;
             if (null == R || (y && !R.isPrivate()) || null == o) return Promise.resolve(!1);
-            let b = c.Ay.getCurrentEmbeddedActivity();
+            let D = c.Ay.getCurrentEmbeddedActivity();
             if (
-                (b?.applicationId != null && (t = i.A.getApplication(b?.applicationId)),
+                (D?.applicationId != null && (t = i.A.getApplication(D?.applicationId)),
                 a.Ay.getVoiceChannelId() === o &&
-                    null != b &&
-                    b.applicationId === n &&
-                    (0, _.H)(b.location) === a.Ay.getVoiceChannelId())
+                    null != D &&
+                    D.applicationId === n &&
+                    (0, _.H)(D.location) === a.Ay.getVoiceChannelId())
             )
-                return ((0, h.A)(L, b.location), Promise.resolve(!0));
+                return ((0, h.A)(L, D.location), Promise.resolve(!0));
             let v = await (0, E.A)(n, o);
             if (
                 !(await (0, u.O)({
@@ -52,7 +52,7 @@ function p(e) {
                     application: v,
                     channel: R,
                     currentEmbeddedApplication: t,
-                    user: D,
+                    user: b,
                 }))
             )
                 return !1;
@@ -64,7 +64,7 @@ function p(e) {
                 } else if (!(0, l.pE)(R) || !n) return !1;
             } else if (null == R) return !1;
             return (
-                null != b && (0, d.rW)(b.location),
+                null != D && (0, d.rW)(D.location),
                 await (0, d.su)({
                     channelId: o,
                     applicationId: n,

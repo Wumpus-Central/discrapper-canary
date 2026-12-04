@@ -29,8 +29,8 @@ function O() {
 var R = n(604594),
     L = n(4043),
     y = n(287809),
-    D = n(652215);
-let b = 15 * h.A.Millis.MINUTE,
+    b = n(652215);
+let D = 15 * h.A.Millis.MINUTE,
     v = h.A.Millis.SECOND,
     P = "LAST_CLIENT_HEARTBEAT_SESSION",
     M = "user",
@@ -120,12 +120,12 @@ async function Y() {
             is_system_locked: E.A.getSystemLocked(),
         }),
     };
-    (f.default.track(D.HAw.CLIENT_HEARTBEAT, _), (k = u()), (0, o.p)());
+    (f.default.track(b.HAw.CLIENT_HEARTBEAT, _), (k = u()), (0, o.p)());
 }
 function K() {
     let e = [];
     return (
-        null != j && H && (V && e.push("foregrounded"), B === D.S7L.RTC_CONNECTED && e.push("rtc_connected")),
+        null != j && H && (V && e.push("foregrounded"), B === b.S7L.RTC_CONNECTED && e.push("rtc_connected")),
         { active: e.length > 0, ver: 31, reasons: e }
     );
 }
@@ -136,7 +136,7 @@ function z() {
     ($()
         ? (function () {
               if (null != w) return;
-              let e = 0 === k ? 0 : b - (u() - k);
+              let e = 0 === k ? 0 : D - (u() - k);
               (I.A.addBreadcrumb({
                   message: `Received Last Heartbeat Event Timestamp. Time Until Next Heartbeat: ${e / 1e3} seconds. Scheduling Heartbeat`,
               }),
@@ -148,7 +148,7 @@ function z() {
                                   type: "interval",
                                   id: setInterval(() => {
                                       Y();
-                                  }, b),
+                                  }, D),
                               }));
                       }, e),
                   }));
@@ -185,7 +185,7 @@ function ee() {
 }
 function et(e) {
     let { state: t } = e,
-        n = t === D.g6G.ACTIVE;
+        n = t === b.g6G.ACTIVE;
     V !== n && ((V = n), z());
 }
 function en() {
@@ -205,9 +205,9 @@ function ei() {
                 id: setInterval(() => {
                     let e;
                     !(null != j && null != (e = y.default.getCurrentUser()) && (e.isStaff() || (0, L.r)(e.id, 0.02))) ||
-                        u() - k <= b ||
-                        f.default.track(D.HAw.CLIENT_HEARTBEAT_SKIPPED, { client_heartbeat_version: 31 });
-                }, b),
+                        u() - k <= D ||
+                        f.default.track(b.HAw.CLIENT_HEARTBEAT_SKIPPED, { client_heartbeat_version: 31 });
+                }, D),
                 type: "interval",
             }),
         a.Ay.initialized.then(en));

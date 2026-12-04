@@ -128,8 +128,8 @@ let y = new L(
               },
           },
 );
-var D = n(812729),
-    b = n.n(D),
+var b = n(812729),
+    D = n.n(b),
     v = n(611599),
     P = n(293432),
     M = n(96175),
@@ -159,7 +159,7 @@ function V(e, t) {
                         n = F[e.name];
                     return (null != n && clearTimeout(n), (F[e.name] = i), t);
                 }));
-        (b()(e, x) || (0, f._r)(n, "capture_zones_set", { source: t, capture_zones: r, rawZones: e }),
+        (D()(e, x) || (0, f._r)(n, "capture_zones_set", { source: t, capture_zones: r, rawZones: e }),
             G.setCaptureZones(r));
     } catch (e) {
         w.error("Error setting capture zones:", e);

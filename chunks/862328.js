@@ -31,8 +31,8 @@ function u(e) {
         R = `${O}-upper_badge_masks`,
         L = `${O}-lower_badge_masks`,
         y = `${O}-blob_mask`,
-        D = `${O}-stroke_mask`,
-        b = `${O}-highlight_mask`,
+        b = `${O}-stroke_mask`,
+        D = `${O}-highlight_mask`,
         v = _?.width != null ? _.width : 16,
         P = _?.height != null ? _.height : 16,
         M = { width: u ? n : n + 8, height: u ? n : n + 8, x: u ? 0 : -4, y: u ? 0 : -4 },
@@ -89,7 +89,7 @@ function u(e) {
                         children: [
                             (0, i.jsxs)("defs", {
                                 children: [
-                                    E && (0, i.jsx)("path", { d: w, id: b }),
+                                    E && (0, i.jsx)("path", { d: w, id: D }),
                                     (0, i.jsx)("path", { d: w, id: y }),
                                     null != h
                                         ? (0, i.jsx)("rect", {
@@ -123,7 +123,7 @@ function u(e) {
                                 width: n,
                                 height: n,
                                 children: [
-                                    E && (0, i.jsx)("use", { href: `#${b}`, fill: "black" }),
+                                    E && (0, i.jsx)("use", { href: `#${D}`, fill: "black" }),
                                     g
                                         ? (0, i.jsx)("use", {
                                               href: `#${y}`,
@@ -137,7 +137,7 @@ function u(e) {
                             }),
                             N || C
                                 ? (0, i.jsxs)("mask", {
-                                      id: D,
+                                      id: b,
                                       children: [
                                           (0, i.jsx)("rect", {
                                               width: "150%",
@@ -156,7 +156,7 @@ function u(e) {
                                       children: [
                                           (0, i.jsx)("g", {
                                               className: c.ZD,
-                                              mask: `url(#${D})`,
+                                              mask: `url(#${b})`,
                                               children: (0, i.jsx)("use", { href: `#${y}` }),
                                           }),
                                           (0, i.jsxs)("g", {
@@ -175,7 +175,7 @@ function u(e) {
                                     stroke: l.A.unsafe_rawColors.BRAND_500.css,
                                     strokeWidth: 2,
                                     className: c.Zt,
-                                    mask: `url(#${D})`,
+                                    mask: `url(#${b})`,
                                 }),
                             (0, i.jsx)(
                                 "foreignObject",

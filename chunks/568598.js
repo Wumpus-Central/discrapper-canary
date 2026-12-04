@@ -25,8 +25,8 @@ var i,
     R = n(562153),
     L = n(90575),
     y = n(806931),
-    D = n(652215),
-    b = n(165610),
+    b = n(652215),
+    D = n(165610),
     v = n(731854);
 let P = "__EMBEDDED_ACTIVITIES__";
 function M(e) {
@@ -103,7 +103,7 @@ n.d(
                 let e = g.A.getChannel(this.channelId);
                 if (
                     null == e ||
-                    e.type === D.rbe.GUILD_TEXT ||
+                    e.type === b.rbe.GUILD_TEXT ||
                     ((this.call = m.A.getCall(this.channelId)),
                     e.isPrivate() && (null == this.call || this.call.unavailable))
                 )
@@ -218,11 +218,11 @@ n.d(
                         guildId: g.A.getChannel(this.channelId)?.getGuildId() ?? null,
                         sortKey: t.toString(),
                     })),
-                    n = (0, b.ny)(E.A.getMainFrame());
+                    n = (0, D.ny)(E.A.getMainFrame());
                 return (
                     null != n &&
                         (0, u.A)(n.applicationId) &&
-                        (0, b.VZ)(n) === this.channelId &&
+                        (0, D.VZ)(n) === this.channelId &&
                         !e.some((e) => e.applicationId === n.applicationId) &&
                         t.push({
                             type: y.lp.ACTIVITY,

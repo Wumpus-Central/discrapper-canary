@@ -10,19 +10,19 @@ var i = n(435558),
     d = n(121681),
     m = n(7584),
     f = n(956396),
-    E = n(635222),
-    g = n(225123),
+    g = n(635222),
+    E = n(225123),
     h = n(594061),
     I = n(919638),
     p = n(403362),
     A = n(157559),
     x = n(652215),
-    _ = n(355097),
-    y = n(792996);
+    y = n(355097),
+    _ = n(792996);
 function j(e) {
-    if (I.A.totalUnavailableGuilds > 0 || !g.A.isConnected()) return e;
+    if (I.A.totalUnavailableGuilds > 0 || !E.A.isConnected()) return e;
     let t = e.map((e) => d.Ay.getCustomEmojiById(e) ?? f.A.getEmoji(e) ?? m.Ay.getByName(e)).filter(p.Vq);
-    return [...(0, E.A)(t).keys()];
+    return [...(0, g.A)(t).keys()];
 }
 function N(e) {
     return null == e ? null : (e.id ?? m.Ay.convertSurrogateToBase(e.surrogates)?.name ?? e.name);
@@ -70,7 +70,7 @@ n.d(
                         if (((e.emojis = j(e.emojis)), !e.emojis.includes(t))) return !1;
                         e.emojis = e.emojis.filter((e) => t !== e);
                     },
-                    _.Sb.INFREQUENT_USER_ACTION,
+                    y.Sb.INFREQUENT_USER_ACTION,
                 );
         },
         Sx: function (e, t) {
@@ -88,7 +88,7 @@ n.d(
                         if (-1 === t || -1 === s || t === s) return !1;
                         (e.emojis.splice(t, 1), e.emojis.splice(s, 0, n));
                     },
-                    _.Sb.INFREQUENT_USER_ACTION,
+                    y.Sb.INFREQUENT_USER_ACTION,
                 );
         },
         V4: function (e) {
@@ -99,12 +99,12 @@ n.d(
                     (e) =>
                         ((e.emojis = j(e.emojis)), s().size(e.emojis) >= 250)
                             ? (A.A.show({
-                                  title: y.intl.string(y.t["+XYXtZ"]),
-                                  body: y.intl.formatToPlainString(y.t.JaIyFi, { count: 250 }),
+                                  title: _.intl.string(_.t["+XYXtZ"]),
+                                  body: _.intl.formatToPlainString(_.t.JaIyFi, { count: 250 }),
                               }),
                               !1)
                             : !e.emojis.includes(t) && void e.emojis.push(t),
-                    _.Sb.INFREQUENT_USER_ACTION,
+                    y.Sb.INFREQUENT_USER_ACTION,
                 );
         },
         ak: function (e, t, n) {
@@ -116,7 +116,7 @@ n.d(
                     oldFormErrors: !0,
                     rejectWithError: (0, l.fT)(),
                 }).then(() => {
-                    a.O.announce(y.intl.string(y.t.L3UUha));
+                    a.O.announce(_.intl.string(_.t.L3UUha));
                 })
             );
         },
@@ -126,7 +126,7 @@ n.d(
                 (t) => {
                     ((t.diversitySurrogate = r.hU.create()), (t.diversitySurrogate.value = e));
                 },
-                _.Sb.FREQUENT_USER_ACTION,
+                y.Sb.FREQUENT_USER_ACTION,
             );
         },
         dZ: function (e) {

@@ -102,8 +102,8 @@ n.d(
                     analyticsLocations: g,
                     ref: S,
                 } = e,
-                { name: L, emojiId: y, emojiName: D } = t,
-                b = (0, o.bG)([p.default], () => p.default.getCurrentUser()),
+                { name: L, emojiId: y, emojiName: b } = t,
+                D = (0, o.bG)([p.default], () => p.default.getCurrentUser()),
                 {
                     playSoundboardSound: v,
                     previewSound: P,
@@ -118,8 +118,8 @@ n.d(
                 w = `sound-${t.soundId}`,
                 G = (0, l.rm)(w),
                 x = r.useMemo(() => ({ ...G, id: w, role: "button" }), [G, w]),
-                k = null != y || null != D,
-                F = !(0, m.Ir)(b, t, n, !1),
+                k = null != y || null != b,
+                F = !(0, m.Ir)(D, t, n, !1),
                 [B, V] = r.useState(!1),
                 H = r.useCallback(
                     (e) => {
@@ -138,7 +138,7 @@ n.d(
                     delay: 500,
                     children: (0, i.jsxs)(A.s, {
                         buttonProps: x,
-                        "aria-label": C.intl.formatToPlainString(C.t.tuMUJ2, { emojiName: D, soundName: L }),
+                        "aria-label": C.intl.formatToPlainString(C.t.tuMUJ2, { emojiName: b, soundName: L }),
                         className: s()(O.aG, O.CS, { [O.he]: M, [O.wT]: c, [O.fx]: !c }, d),
                         onClick: H,
                         children: [
@@ -147,7 +147,7 @@ n.d(
                                 "aria-hidden": !0,
                                 ref: U,
                                 children: [
-                                    k && (0, i.jsx)(h.A, { emojiId: y, emojiName: D, className: O.Zg }),
+                                    k && (0, i.jsx)(h.A, { emojiId: y, emojiName: b, className: O.Zg }),
                                     (0, i.jsx)(f.E, {
                                         variant: "body-xs/medium",
                                         color: c ? "text-default" : "text-muted",

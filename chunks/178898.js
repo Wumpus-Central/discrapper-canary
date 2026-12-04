@@ -9,15 +9,15 @@ var i = n(477900),
     d = n(28863),
     m = n(939249),
     f = n(789645),
-    E = n(669815),
-    g = n(404374),
+    g = n(669815),
+    E = n(404374),
     h = n(780964),
     I = n(766075),
     p = n(166403),
     A = n(463057),
     x = n(822123),
-    _ = n(652215),
-    y = n(682901),
+    y = n(652215),
+    _ = n(682901),
     j = n(792996),
     N = n(506150);
 let C = "premiumRetentionEmojiPickerNotice",
@@ -35,20 +35,20 @@ n.d(
                 }));
             if (
                 (s.useEffect(() => {
-                    O || (0, E.hP)();
+                    O || (0, g.hP)();
                 }, [O]),
                 null == v || !(0, A.PK)(v.status) || l)
             )
                 return null;
-            let T = v.status === _.Dmq.PAST_DUE ? (0, A.ji)(v).expiresDate : r()(v.currentPeriodStart).add(30),
+            let T = v.status === y.Dmq.PAST_DUE ? (0, A.ji)(v).expiresDate : r()(v.currentPeriodStart).add(30),
                 R = `${v.id}:${T.toISOString()}`;
             if (S === R) return null;
             let L =
-                A.Ay.getPremiumType(v.planId) === y.PremiumTypes.TIER_0
-                    ? g.k0.PREMIUM_TIER_0
-                    : A.Ay.getPremiumType(v.planId) === y.PremiumTypes.TIER_1
-                      ? g.k0.PREMIUM_TIER_1
-                      : g.k0.PREMIUM_TIER_2;
+                A.Ay.getPremiumType(v.planId) === _.PremiumTypes.TIER_0
+                    ? E.k0.PREMIUM_TIER_0
+                    : A.Ay.getPremiumType(v.planId) === _.PremiumTypes.TIER_1
+                      ? E.k0.PREMIUM_TIER_1
+                      : E.k0.PREMIUM_TIER_2;
             return (0, i.jsxs)(c.E, {
                 variant: "body-xs/medium",
                 color: "text-default",

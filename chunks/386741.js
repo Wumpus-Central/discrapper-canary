@@ -124,7 +124,7 @@ function y(e) {
         f.Sb.INFREQUENT_USER_ACTION,
     );
 }
-class D extends o.A {
+class b extends o.A {
     actions = {
         POST_CONNECTION_OPEN: T,
         AUDIO_SET_LOCAL_VOLUME: O,
@@ -133,5 +133,5 @@ class D extends o.A {
         MEDIA_ENGINE_RESET_SETTINGS: y,
     };
 }
-let b = new D();
-n.d(t, {}, { A: b });
+let D = new b();
+n.d(t, {}, { A: D });

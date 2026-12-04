@@ -5,8 +5,8 @@ n.d(t, {
     o2: () => M,
     Oj: () => k,
     ZD: () => F,
-    ER: () => D,
-    de: () => b,
+    ER: () => b,
+    de: () => D,
     kZ: () => x,
 });
 var i,
@@ -75,10 +75,10 @@ var i,
     R = n(615550),
     L = n(652215),
     y = n(792996);
-function D(e) {
+function b(e) {
     return e.type === L.lAJ.AUTO_MODERATION_ACTION;
 }
-function b(e) {
+function D(e) {
     return e.embeds?.some((e) => {
         let { type: t } = e;
         return t === L.Auw.AUTO_MODERATION_NOTIFICATION;

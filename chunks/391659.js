@@ -1,4 +1,4 @@
-i.exports = {
+r.exports = {
     f8: "fractionalPremiumAccountCredit_ysRrD_",
     xF: "premiumSubscriptionAccountCredit_ysRrD_",
     Bh: "accountCreditRow_ysRrD_",

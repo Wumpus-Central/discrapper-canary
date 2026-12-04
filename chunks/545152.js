@@ -25,8 +25,8 @@ var i = n(284009),
     R = n(287809),
     L = n(453771),
     y = n(403362),
-    D = n(292348),
-    b = n(721768),
+    b = n(292348),
+    D = n(721768),
     v = n(360161),
     P = n(151596),
     M = n(842209),
@@ -75,7 +75,7 @@ function B(e) {
         null != r && r.length > 0
             ? (async function (e, t, n, i) {
                   let r = (0, m.C)((0, L.o2)(n)),
-                      a = (0, D.jS)({ location: "executeCommand.stageAttachments" });
+                      a = (0, b.jS)({ location: "executeCommand.stageAttachments" });
                   function s(e) {
                       (i?.(r, e),
                           I.C1(
@@ -369,7 +369,7 @@ n.d(
             };
             (null != a && (R.target_id = a),
                 null != i.autocomplete
-                    ? (0, b.WL)(t, i, R)
+                    ? (0, D.WL)(t, i, R)
                     : (o.A.clearAll(i.channel.id, C),
                       B({
                           applicationId: t.applicationId,

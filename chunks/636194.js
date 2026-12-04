@@ -51,7 +51,7 @@ function L(e) {
     for (let t of e) N.set(t.id, t);
 }
 let y = [];
-class D extends s.Ay.Store {
+class b extends s.Ay.Store {
     static displayName = "GuildRoleSubscriptionsStore";
     getSubscriptionGroupListingsForGuildFetchState(e) {
         return h[e] ?? 0;
@@ -99,7 +99,7 @@ class D extends s.Ay.Store {
         return N.get(e);
     }
 }
-let b = new D(o.h, {
+let D = new b(o.h, {
     CONNECTION_OPEN: function () {
         (A.clear(), f.clear(), (h = {}), I.clear(), (p = {}), (m = {}), (g = {}), (T = {}), S.clear(), N.clear());
     },
@@ -170,4 +170,4 @@ let b = new D(o.h, {
         T[t] = 0;
     },
 });
-n.d(t, {}, { A: b, e: c });
+n.d(t, {}, { A: D, e: c });

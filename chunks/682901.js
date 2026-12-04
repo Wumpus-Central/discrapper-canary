@@ -9,7 +9,7 @@ n.d(t, {
     TG: () => e1,
     pd: () => tr,
     i_: () => eO,
-    XE: () => e7,
+    XE: () => e4,
     ON: () => eF,
     Ff: () => q,
     NL: () => tA,
@@ -17,7 +17,7 @@ n.d(t, {
     xc: () => t_,
     V4: () => B,
     l1: () => tl,
-    np: () => D,
+    np: () => b,
     MM: () => V,
     vQ: () => to,
     JR: () => tt,
@@ -42,8 +42,8 @@ n.d(t, {
     zE: () => z,
     tv: () => U,
     MX: () => eu,
-    BR: () => eb,
-    CW: () => eD,
+    BR: () => eD,
+    CW: () => eb,
     UX: () => eP,
     RG: () => eM,
     J7: () => ed,
@@ -75,7 +75,7 @@ n.d(t, {
     TP: () => e0,
     o2: () => te,
     tU: () => e9,
-    Vk: () => b,
+    Vk: () => D,
     WN: () => k,
     pe: () => w,
     ci: () => M,
@@ -86,7 +86,7 @@ n.d(t, {
     lA: () => eH,
     OO: () => ej,
     Bu: () => ee,
-    uP: () => e4,
+    uP: () => e7,
     Kq: () => e8,
     WT: () => X,
     hd: () => J,
@@ -131,8 +131,8 @@ var i,
     L = n(652215);
 n(307731);
 var y = n(792996),
-    D = (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"), (i[(i.FRIEND_ANNIVERSARY = 1)] = "FRIEND_ANNIVERSARY"), i),
-    b = (((r = {})[(r.PREMIUM_TRIAL = 0)] = "PREMIUM_TRIAL"), (r[(r.PREMIUM_DISCOUNT = 1)] = "PREMIUM_DISCOUNT"), r),
+    b = (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"), (i[(i.FRIEND_ANNIVERSARY = 1)] = "FRIEND_ANNIVERSARY"), i),
+    D = (((r = {})[(r.PREMIUM_TRIAL = 0)] = "PREMIUM_TRIAL"), (r[(r.PREMIUM_DISCOUNT = 1)] = "PREMIUM_DISCOUNT"), r),
     v = (((a = {})[(a.TIER_1 = 1)] = "TIER_1"), (a[(a.TIER_2 = 2)] = "TIER_2"), (a[(a.TIER_0 = 3)] = "TIER_0"), a);
 let P = [
         { id: "non-nitro", value: null, label: "Non-Nitro" },
@@ -403,9 +403,9 @@ let Q = Object.freeze({ 3: y.t["t9uG/o"], 1: y.t.FSOz78, 2: y.t.lG6a5x }),
     eR = "1215346678383509504",
     eL = "1215366184820539392",
     ey = "1488790996522238054",
-    eD = "1223319122125783040",
-    eb = "1223380890109870080",
-    ev = [eD, eb],
+    eb = "1223319122125783040",
+    eD = "1223380890109870080",
+    ev = [eb, eD],
     eP = "1503844767820152833",
     eM = "1503844767820152834",
     eU = [eP, eM],
@@ -670,14 +670,14 @@ var e6 =
         (E.PRESET = "preset"),
         E),
     e5 = (((A = {}).FREE = "free"), (A.PREMIUM_STANDARD = "premium-standard"), A);
-let e7 = {
+let e4 = {
     "1024422698568122368": 16,
     "511651876987469824": 16,
     "511651885459963904": 16,
     "944037208325619722": 8,
     "642251038925127690": 5,
 };
-var e4 =
+var e7 =
     (((f = {}).HIGH_STREAMING_QUALITY = "high_streaming_quality"),
     (f.MID_STREAMING_QUALITY = "mid_streaming_quality"),
     f);

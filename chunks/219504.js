@@ -1,37 +1,37 @@
-var i = n(582128);
+var l = n(582128);
 n.d(
     t,
     {},
     {
         A: function (e, t) {
-            let [n, l] = i.useState(null),
-                s = i.useCallback((e) => {
-                    l(e);
+            let [n, i] = l.useState(null),
+                r = l.useCallback((e) => {
+                    i(e);
                 }, []),
-                a = i.useCallback(() => {
-                    l(null);
+                u = l.useCallback(() => {
+                    i(null);
                 }, []),
-                r = i.useCallback(
-                    (i) => {
-                        a();
-                        let l = e.find((e) => {
+                o = l.useCallback(
+                    (l) => {
+                        u();
+                        let i = e.find((e) => {
                                 let { id: t } = e;
                                 return n === t;
                             }),
-                            s = e.find((e) => {
+                            r = e.find((e) => {
                                 let { id: t } = e;
-                                return i === t;
+                                return l === t;
                             });
-                        if (null == l || null == s || l === s) return;
-                        let r = [...e],
-                            o = r.indexOf(l),
-                            c = r.indexOf(s),
-                            d = +(c - o > 0);
-                        (r.splice(o, 1), (c = r.indexOf(s)), r.splice(c + d, 0, l), t(r));
+                        if (null == i || null == r || i === r) return;
+                        let o = [...e],
+                            a = o.indexOf(i),
+                            c = o.indexOf(r),
+                            s = +(c - a > 0);
+                        (o.splice(a, 1), (c = o.indexOf(r)), o.splice(c + s, 0, i), t(o));
                     },
-                    [e, n, a, t],
+                    [e, n, u, t],
                 );
-            return { draggingId: n, handleDragStart: s, handleDragReset: a, handleDragComplete: r };
+            return { draggingId: n, handleDragStart: r, handleDragReset: u, handleDragComplete: o };
         },
     },
 );

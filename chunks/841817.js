@@ -41,8 +41,8 @@ var l = n(477900),
     R = n(713654),
     w = n(598104),
     O = n(145497),
-    M = n(71393),
-    P = n(994500),
+    P = n(71393),
+    M = n(994500),
     L = n(287809),
     D = n(427262),
     U = n(652215),
@@ -67,12 +67,12 @@ function G(e) {
             null == u || u !== n.getGuildId()
                 ? (function (e) {
                       let t = F(e),
-                          n = M.A.getGuild(e.getGuildId());
+                          n = P.A.getGuild(e.getGuildId());
                       if (null != n)
                           return {
                               icon: (0, l.jsx)(O.Ay, { guild: n, iconSize: 32, className: W.sm }),
                               primary: n.name,
-                              secondary: (0, _.m1)(t, L.default, P.A),
+                              secondary: (0, _.m1)(t, L.default, M.A),
                           };
                       let i = (e.recipients ?? []).map((e) => L.default.getUser(e)).filter(Boolean);
                       if (e.type === U.rbe.GROUP_DM)
@@ -83,7 +83,7 @@ function G(e) {
                                   className: W.sm,
                                   "aria-hidden": !0,
                               }),
-                              primary: (0, _.m1)(e, L.default, P.A),
+                              primary: (0, _.m1)(e, L.default, M.A),
                               secondary: i.map((e) => D.Ay.getUserTag(e)).join(", "),
                           };
                       let r = i[0];
@@ -97,7 +97,7 @@ function G(e) {
                                         "aria-hidden": !0,
                                     })
                                   : null,
-                          primary: D.Ay.getName(r) ?? (0, _.m1)(e, L.default, P.A),
+                          primary: D.Ay.getName(r) ?? (0, _.m1)(e, L.default, M.A),
                           secondary: null != r ? D.Ay.getUserTag(r) : void 0,
                       };
                   })(t)
@@ -117,12 +117,12 @@ function G(e) {
                 n = 1 === t.length ? L.default.getUser(t[0]) : null;
             if (e.type === U.rbe.DM)
                 return V.intl.format(V.t.UlsYSN, {
-                    recipientName: D.Ay.getName(n) ?? (0, _.m1)(e, L.default, P.A),
+                    recipientName: D.Ay.getName(n) ?? (0, _.m1)(e, L.default, M.A),
                     recipientHook: (e) => (0, l.jsx)("strong", { children: e }),
                 });
             let i = F(e),
-                r = M.A.getGuild(e.getGuildId()),
-                s = (0, _.m1)(i, L.default, P.A),
+                r = P.A.getGuild(e.getGuildId()),
+                s = (0, _.m1)(i, L.default, M.A),
                 a = null != r ? s : (D.Ay.getName(n) ?? s);
             return V.intl.format(V.t.hjBbhU, {
                 destinationName: a,

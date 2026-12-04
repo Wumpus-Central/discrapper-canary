@@ -35,11 +35,11 @@ var h = n(400492),
     R = n(562153),
     L = n(723702),
     y = n(253400),
-    D = n(652215);
-let b = L.isPlatformEmbedded && (0, L.uF)(),
-    v = b && 10 > parseFloat(o.A.os.release),
+    b = n(652215);
+let D = L.isPlatformEmbedded && (0, L.uF)(),
+    v = D && 10 > parseFloat(o.A.os.release),
     P = !0;
-if (b && !v) {
+if (D && !v) {
     let [e, , t] = o.A.os.release.split(".");
     P = parseInt(e) > 10 || parseInt(t) >= 15063;
 }
@@ -89,7 +89,7 @@ let V = r().throttle(B, 1e3, { leading: !0 });
 function H() {
     y.Ay.flashFrame(!1);
 }
-b && (window.addEventListener("focus", H), y.Ay.on("MAIN_WINDOW_FOCUS", H));
+D && (window.addEventListener("focus", H), y.Ay.on("MAIN_WINDOW_FOCUS", H));
 let j = window.Notification;
 if (v) {
     let e = {};
@@ -147,8 +147,8 @@ if (o.A?.features.supports("notifications")) {
                 let e = W[n];
                 if ((L.isPlatformEmbedded ? y.Ay.focus() : window.focus(), null != e)) {
                     (e.options?.omitClickTracking ||
-                        (C.default.track(D.HAw.NOTIFICATION_ACTION, { action: "CLICK", ...e.trackingProps }),
-                        C.default.track(D.HAw.NOTIFICATION_CLICKED, e.clickTrackingProps)),
+                        (C.default.track(b.HAw.NOTIFICATION_ACTION, { action: "CLICK", ...e.trackingProps }),
+                        C.default.track(b.HAw.NOTIFICATION_CLICKED, e.clickTrackingProps)),
                         e.options?.onClick?.(i));
                     return;
                 }
@@ -231,7 +231,7 @@ let z = {
                     !1 !== r.playSoundIfDisabled &&
                     ($(r.sound, r.volume ?? 1, r.soundpack),
                     (i.ping = !0),
-                    r.omitViewTracking || C.default.track(D.HAw.NOTIFICATION_ACTION, { action: "VIEW", ...i })));
+                    r.omitViewTracking || C.default.track(b.HAw.NOTIFICATION_ACTION, { action: "VIEW", ...i })));
             return;
         }
         (t.includes("\0") && (M.warn("Notification title contains null character, setting to empty string"), (t = "")),
@@ -242,8 +242,8 @@ let z = {
         function B(e, t) {
             (r.onShown?.(),
                 r.omitViewTracking ||
-                    (C.default.track(D.HAw.NOTIFICATION_ACTION, { action: "VIEW", ...t }),
-                    C.default.track(D.HAw.NOTIFICATION_VIEWED, p)),
+                    (C.default.track(b.HAw.NOTIFICATION_ACTION, { action: "VIEW", ...t }),
+                    C.default.track(b.HAw.NOTIFICATION_VIEWED, p)),
                 G && setTimeout(() => e.close(), 5e3));
         }
         (null == r.sound || k || ($(r.sound, r.volume ?? 1, r.soundpack), (i.ping = !0)),
@@ -278,7 +278,7 @@ let z = {
                             e(o.src);
                         }));
                 }))),
-            b && g.A.taskbarFlash && y.Ay.flashFrame(!0));
+            D && g.A.taskbarFlash && y.Ay.flashFrame(!0));
         let V = null;
         if (u) {
             let a = { title: t, body: n };
@@ -358,8 +358,8 @@ let z = {
         (l.onclick = (e) => {
             (L.isPlatformEmbedded ? y.Ay.focus() : (window.focus(), l.close()),
                 r.omitClickTracking ||
-                    (C.default.track(D.HAw.NOTIFICATION_ACTION, { action: "CLICK", ...i }),
-                    C.default.track(D.HAw.NOTIFICATION_CLICKED, p)),
+                    (C.default.track(b.HAw.NOTIFICATION_ACTION, { action: "CLICK", ...i }),
+                    C.default.track(b.HAw.NOTIFICATION_CLICKED, p)),
                 r.onClick?.(""));
         }),
         P)

@@ -1,8 +1,8 @@
 var i = n(477900);
 n(582128);
 var l = n(517352),
-    r = n(793574),
-    a = n(920050),
+    a = n(793574),
+    r = n(920050),
     o = n(757036),
     s = n(933730),
     d = n(60163),
@@ -25,8 +25,8 @@ n.d(
                 assetUrl: null != b ? b : void 0,
                 ctaType: f ? s.g.NAVIGATE_TO_PERK : s.g.OPEN_PAYMENT_MODAL,
                 ctaTextOverride: f ? m.intl.string(c.default.vlafDc) : void 0,
-                perkCardId: a.CODE_BLURPLE_CARD_ID,
-                analyticsLocation: r.A.CODE_BLURPLE_PREMIUM_TAB_POPOVER,
+                perkCardId: r.CODE_BLURPLE_CARD_ID,
+                analyticsLocation: a.A.CODE_BLURPLE_PREMIUM_TAB_POPOVER,
                 children: g,
             });
         },

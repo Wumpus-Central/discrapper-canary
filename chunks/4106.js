@@ -29,10 +29,10 @@ function L() {
 function y() {
     ((N = null), (S = {}), (m = 0), (g = 0), I?.abort(), (R = {}), _.C2.resetSession());
 }
-function D(e) {
+function b(e) {
     C !== e && (y(), (C = e), (O = null));
 }
-function b(e) {
+function D(e) {
     null != e && (null != O && O !== e && y(), (O = e));
 }
 function v() {
@@ -52,11 +52,11 @@ function v() {
     }),
     r.h.subscribe("CONNECTION_OPEN", (e) => {
         let { user: t, authSessionIdHash: n } = e;
-        (D(t.id), b(n));
+        (b(t.id), D(n));
     }),
     r.h.subscribe("AUTH_SESSION_CHANGE", (e) => {
         let { authSessionIdHash: t } = e;
-        b(t);
+        D(t);
     }),
     n.d(
         t,
@@ -92,8 +92,8 @@ function v() {
                     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                         { isInitialLoad: t, isReloading: n, forceRefresh: a } = e;
                     if (
-                        (D(d.default.getCurrentUser()?.id ?? null),
-                        b(o.default.getAuthSessionIdHash()),
+                        (b(d.default.getCurrentUser()?.id ?? null),
+                        D(o.default.getAuthSessionIdHash()),
                         e.isDiscoverPickerCommit &&
                             null != C &&
                             (I?.abort(),
@@ -132,8 +132,8 @@ function v() {
                                     O = R;
                                 _.C2.observeGate((0, s.SL)("fetchDehydrated"));
                                 let y = _.C2.capture(A ?? null, o.default.getAuthSessionIdHash() ?? null),
-                                    D = !1,
-                                    b = null,
+                                    b = !1,
+                                    D = null,
                                     v = null;
                                 function P() {
                                     return (
@@ -164,13 +164,13 @@ function v() {
                                                         type: "DISCOVER_REQUEST_STARTED",
                                                         identity: y,
                                                     }),
-                                                    (D = !0)),
+                                                    (b = !0)),
                                                 M() && (a || C === S))
                                             ) {
                                                 n && r.h.dispatch({ type: "ICYMI_SET_REFRESHING", refreshing: !0 });
                                                 try {
                                                     if (Date.now() < g)
-                                                        throw ((b = g), Error("Discover is rate limited"));
+                                                        throw ((D = g), Error("Discover is rate limited"));
                                                     let a = new URLSearchParams();
                                                     for (let t of e?.picks ?? l.A.getPicks()) a.append("game_ids", t);
                                                     E && a.append("refresh", "true");
@@ -221,7 +221,7 @@ function v() {
                                             }
                                         })();
                                     } catch (e) {
-                                        if (D && U()) {
+                                        if (b && U()) {
                                             if (
                                                 null != e &&
                                                 "object" == typeof e &&
@@ -233,13 +233,13 @@ function v() {
                                                         "number" == typeof t && Number.isFinite(t) && t >= 0
                                                             ? Math.max(1, t)
                                                             : 5;
-                                                b = g = Math.max(g, Date.now() + 1e3 * n);
+                                                D = g = Math.max(g, Date.now() + 1e3 * n);
                                             }
                                             try {
                                                 await r.h.dispatch({
                                                     type: "DISCOVER_REQUEST_FAILED",
                                                     identity: y,
-                                                    retryAfterAt: b,
+                                                    retryAfterAt: D,
                                                 });
                                             } catch (e) {
                                                 c.A.captureException(e);

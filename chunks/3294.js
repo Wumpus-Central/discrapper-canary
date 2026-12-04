@@ -1,4 +1,4 @@
-i.exports = {
+e.exports = {
     DD: "title_wRbpaT",
     r9: "disabled_wRbpaT",
     fz: "customizationSection_wRbpaT",

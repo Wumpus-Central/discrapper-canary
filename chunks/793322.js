@@ -24,8 +24,8 @@ var i = n(192308),
     R = n(254838),
     L = n(718446),
     y = n(95701),
-    D = n(734057),
-    b = n(189081),
+    b = n(734057),
+    D = n(189081),
     v = n(309010),
     P = n(967198),
     M = n(129230),
@@ -88,7 +88,7 @@ function j(e, t) {
         num_results_group_dms: w.A.getResultTotals(_.rD.GROUP_DM),
     };
     if (null != o) {
-        let e = D.A.getChannel(o);
+        let e = b.A.getChannel(o);
         h.current_channel_type = null != e ? e.type : null;
     }
     if (null != t) {
@@ -132,25 +132,25 @@ function $(e) {
             (0, T.u)(S.id, { navigationReplace: !0 });
             break;
         case _.rD.TEXT_CHANNEL:
-            null != (t = D.A.getChannel(S.id)) && O(t.id, { state: { analyticsSource: C }, navigationReplace: !0 });
+            null != (t = b.A.getChannel(S.id)) && O(t.id, { state: { analyticsSource: C }, navigationReplace: !0 });
             break;
         case _.rD.VOICE_CHANNEL:
-            if (null == (t = D.A.getChannel(S.id))) break;
+            if (null == (t = b.A.getChannel(S.id))) break;
             (i ? s.A.updateChatOpen(S.id, !0) : (c.default.selectVoiceChannel(S.id), (0, N.oZ)(S.id)),
                 O(t.id, { state: { analyticsSource: C }, navigationReplace: !0 }));
             break;
         case _.rD.USER: {
-            let e = D.A.getDMFromUserId(S.id);
+            let e = b.A.getDMFromUserId(S.id);
             if (null != e && (0, N.KV)(e, "quick_switcher")) break;
             (a.A.openPrivateChannel({ recipientIds: [S.id], location: "Quickswitcher" }),
-                l.A.channelListScrollTo(G.ME, D.A.getDMFromUserId(S.id)));
+                l.A.channelListScrollTo(G.ME, b.A.getDMFromUserId(S.id)));
             break;
         }
         case _.rD.GROUP_DM:
             (O(S.id, { navigationReplace: !0 }), l.A.channelListScrollTo(G.ME, S.id));
             break;
         case _.rD.APPLICATION:
-            let R = b.A.getActiveLibraryApplication(S.id);
+            let R = D.A.getActiveLibraryApplication(S.id);
             F(S.id, R, { analyticsParams: { source: G.ThZ.QUICK_SWITCHER, location: G.ThZ.QUICK_SWITCHER } });
             break;
         case _.rD.GAME_PROFILE:
@@ -218,7 +218,7 @@ n.d(
                 case _.rD.GROUP_DM:
                 case _.rD.DM: {
                     var o, d;
-                    let i = D.A.getChannel(e.record.id);
+                    let i = b.A.getChannel(e.record.id);
                     if (null == i) return void $(e);
                     ((o = i.id),
                         (d = i.getGuildId() ?? null),
@@ -273,7 +273,7 @@ n.d(
                 let n = P.A.getGuildId(),
                     i = v.Ay.getChannelId(n);
                 if (null != i) {
-                    let e = D.A.getChannel(i);
+                    let e = b.A.getChannel(i);
                     t = null != e ? e.type : null;
                 }
                 M.default.track(G.HAw.QUICKSWITCHER_OPENED, {

@@ -25,9 +25,9 @@ let g = new Set(),
     R = 10 * I.A.Millis.MINUTE,
     L = 6 * I.A.Millis.HOUR,
     y = 10 * I.A.Millis.MINUTE,
-    D = new s.Ep();
-function b(e) {
-    D.start(e + Math.random() * R, o.r);
+    b = new s.Ep();
+function D(e) {
+    b.start(e + Math.random() * R, o.r);
 }
 function v() {
     if (!(0, m.S)() || _.l_.getSetting()) return !1;
@@ -52,7 +52,7 @@ function P(e, t) {
     }
 }
 function M() {
-    D.stop();
+    b.stop();
 }
 class U extends a.Ay.Store {
     static displayName = "ApplicationBuildStore";
@@ -80,7 +80,7 @@ class U extends a.Ay.Store {
 }
 let w = new U(l.h, {
     CONNECTION_OPEN: function () {
-        return !_.l_.getSetting() && (b(L), v());
+        return !_.l_.getSetting() && (D(L), v());
     },
     GAMES_DATABASE_UPDATE: function () {
         if (!(0, m.S)()) return !1;
@@ -134,10 +134,10 @@ let w = new U(l.h, {
             }
             O[t] = i;
         }
-        b(L);
+        D(L);
     },
     APPLICATION_BRANCHES_FETCH_FAIL: function () {
-        b(y);
+        D(y);
     },
     CONNECTION_CLOSED: M,
     LOGOUT: M,

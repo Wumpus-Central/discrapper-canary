@@ -127,7 +127,7 @@ function O(e, t) {
         b.Kh.equals(l, { path: v.fP, offset: i.displayName.length + 1 }) &&
         I.b.insertText(e, " ");
 }
-function M(e, t, n) {
+function P(e, t, n) {
     let l = e.activeCommand?.options?.find((e) => e.name === n),
         i = e.initialValues[n];
     if (null == l || null == i) return null;
@@ -152,7 +152,7 @@ n.d(
                 isVoid: g,
                 onChange: S,
                 deleteBackward: E,
-                deleteForward: P,
+                deleteForward: M,
                 deleteFragment: L,
             } = e;
             ((e.insertData = (l) => {
@@ -191,7 +191,7 @@ n.d(
                     O(e, () => E(t));
                 }),
                 (e.deleteForward = (t) => {
-                    O(e, () => P(t));
+                    O(e, () => M(t));
                 }),
                 (e.deleteFragment = (t) => {
                     O(e, () => L(t));
@@ -278,7 +278,7 @@ n.d(
                                                         if (null != s)
                                                             for (let l of s) {
                                                                 e.add(l.name);
-                                                                let i = M(n, t, l.name) ?? l.text,
+                                                                let i = P(n, t, l.name) ?? l.text,
                                                                     r = {
                                                                         type: "applicationCommandOption",
                                                                         optionName: l.name,
@@ -294,7 +294,7 @@ n.d(
                                                                 let e, i;
                                                                 o.length > 0 && !T.has(l.type)
                                                                     ? ((e = o), (o = ""))
-                                                                    : (e = (i = M(n, t, l.name)) ?? "");
+                                                                    : (e = (i = P(n, t, l.name)) ?? "");
                                                                 let r = {
                                                                     type: "applicationCommandOption",
                                                                     optionName: l.name,

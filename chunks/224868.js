@@ -90,10 +90,10 @@ function S(e, t, n, m) {
                             return { type: "channelMention", channelId: t.id, children: [{ text: "" }] };
                         }
                 }
-            let D = l.A.getActiveJoinedThreadsForGuild(L);
-            for (let e of p.default.keys(D))
-                for (let t of p.default.keys(D[e])) {
-                    let { channel: n } = D[e][t];
+            let b = l.A.getActiveJoinedThreadsForGuild(L);
+            for (let e of p.default.keys(b))
+                for (let t of p.default.keys(b[e])) {
+                    let { channel: n } = b[e][t];
                     if ((0, i.m1)(n, f.default, A.A) === O)
                         return { type: "channelMention", channelId: n.id, children: [{ text: "" }] };
                 }

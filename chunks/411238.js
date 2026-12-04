@@ -125,8 +125,8 @@ var S = n(152007),
 }));
 var L = n(95701),
     y = n(734057),
-    D = n(71393),
-    b = n(495867),
+    b = n(71393),
+    D = n(495867),
     v = n(994500),
     P = n(894768),
     M = n(543465);
@@ -210,7 +210,7 @@ function $(e, t) {
         );
     }
     {
-        let t = !L.OU.has(l.type) || b.A.getChannelId() === l.id;
+        let t = !L.OU.has(l.type) || D.A.getChannelId() === l.id;
         if (M.Ay.allowAllMessages(l) && t) return !0;
         let n = M.Ay.isSuppressEveryoneEnabled(l.getGuildId()),
             i = M.Ay.isSuppressRolesEnabled(l.getGuildId());
@@ -309,7 +309,7 @@ function Z(e, t, n) {
             t.type === j.lAJ.THREAD_STARTER_MESSAGE && null != o
                 ? (l = Q(l, o, y.A.getChannel(o.parent_id)))
                 : (0, T.A)(t)
-                  ? null != D.A.getGuild(e.getGuildId()) && (l = Q(l, e, o))
+                  ? null != b.A.getGuild(e.getGuildId()) && (l = Q(l, e, o))
                   : (l = Q(l, e, o));
             break;
         case j.rbe.GROUP_DM:

@@ -139,7 +139,7 @@ function y(e) {
     let c = { size: (0, d.kr)(a * (0, d.mZ)()) };
     return ("webp" === o && r && V(i) && (c.animated = !0), (t += `?${s.As(c)}`));
 }
-function D(e) {
+function b(e) {
     let { avatarDecoration: t, size: i = 70, canAnimate: r = !1 } = e;
     if (null == t || (0, o.bS)(t)) return null;
     try {
@@ -161,7 +161,7 @@ function D(e) {
         u.toString()
     );
 }
-function b(e) {
+function D(e) {
     let t,
         { id: n, guildId: i, banner: r, canAnimate: a, size: l } = e;
     if (null == r || null == i) return;
@@ -356,9 +356,9 @@ n.d(
                     i = L(e, n);
                 return null != i ? j(i) : t.getAvatarSource(e.guildId, n);
             },
-            getGuildMemberBannerURL: b,
+            getGuildMemberBannerURL: D,
             getUserBannerURL: y,
-            getAvatarDecorationURL: D,
+            getAvatarDecorationURL: b,
             hasAnimatedGuildIcon: function (e) {
                 return V(e?.icon);
             },
@@ -430,14 +430,14 @@ n.d(
             },
         },
         Bo: F,
-        F_: D,
+        F_: b,
         QB: m,
         V0: W,
         VI: V,
         _O: S,
         aq: A,
         ku: O,
-        ns: b,
+        ns: D,
         o4: function (e) {
             return (
                 null != e &&

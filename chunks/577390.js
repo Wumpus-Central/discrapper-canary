@@ -6,9 +6,9 @@ n.d(
     {
         A: function (e) {
             let t = (0, r.A)(e),
-                [n, s] = i.useState(e),
-                [l, c] = i.useState(null != e && null == t);
-            return (n !== e && (s(e), c(null != e && null == t)), l);
+                [n, l] = i.useState(e),
+                [c, s] = i.useState(null != e && null == t);
+            return (n !== e && (l(e), s(null != e && null == t)), c);
         },
     },
 );

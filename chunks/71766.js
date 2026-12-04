@@ -28,13 +28,13 @@ var l = n(477900),
     j = n(67640),
     R = n(707328),
     O = n(885234);
-function M(e) {
+function L(e) {
     let { subscriptionPlan: t, storeListing: n } = e,
         i = (0, r.bG)([g.A], () => g.A.get(t.skuId), [t.skuId]),
         a = (0, y.ys)(t.id) ? (0, y.m6)(t.id) : void 0;
     return (0, y.z4)(t.id) ? (0, l.jsx)(d.a6, {}) : (0, l.jsx)(d.WH, { sku: i, premiumType: a, storeListing: n });
 }
-function L(e) {
+function M(e) {
     return e === o.u$.PREMIUM_GIFT;
 }
 n.d(
@@ -71,10 +71,10 @@ n.d(
                 })),
                 q = Z ?? d.id,
                 z = H && Y,
-                $ = i.useMemo(() => {
+                Q = i.useMemo(() => {
                     if (z && null != F) return () => F(P.pn.PLAN_SELECT);
                 }, [z, F]),
-                Q = (function (e) {
+                $ = (function (e) {
                     let {
                             invoiceSummaryType: t,
                             invoicePreview: n,
@@ -90,7 +90,7 @@ n.d(
                         return null != c
                             ? (0, C.Tp)(c, i)
                             : b.intl.formatToPlainString(R.default["8bPDtb"], { premiumGroupProductName: (0, T.DP)() });
-                    if (L(t)) {
+                    if (M(t)) {
                         let e = (0, v.iK)(i);
                         return (
                             o > 1 && (e = b.intl.format(N.default.kyGViz, { quantity: o, label: e })),
@@ -121,7 +121,7 @@ n.d(
                 J = (function (e) {
                     let { guildId: t, invoiceSummaryType: n, giftRecipient: l, isRecurringGiftCheckout: i } = e,
                         a = (0, r.bG)([E.A], () => (null != t ? E.A.getGuild(t) : null), [t]);
-                    return (L(n) || i) && null != l
+                    return (M(n) || i) && null != l
                         ? { type: "gift", user: l }
                         : null != a
                           ? { type: "guildSubscription", guild: a }
@@ -139,7 +139,7 @@ n.d(
                         ? i.interval === _.WT.YEAR
                             ? b.intl.string(j.default.rstMwN)
                             : b.intl.string(j.default.Vb8FaC)
-                        : L(t)
+                        : M(t)
                           ? null != l
                               ? ""
                               : b.intl.string(N.default["3wsYeI"])
@@ -200,7 +200,7 @@ n.d(
                                     invoicePlanId: c,
                                 } = e,
                                 { subscriptionPlanInvoiceItem: d } = (0, C.Sb)(l, c ?? n.id),
-                                m = L(t),
+                                m = M(t),
                                 p = t === o.u$.PREMIUM_WITH_TRIAL,
                                 E = (m ? d?.amount : d?.subscriptionPlanPrice) ?? 0,
                                 S = (0, A.$g)(E, l.currency),
@@ -255,20 +255,20 @@ n.d(
                 ),
                 eu = ((0, y.ys)(d.id) ? (0, y.m6)(d.id) : void 0) === _.PremiumTypes.TIER_2;
             return (0, l.jsx)(c.f7, {
-                label: Q,
+                label: $,
                 description: X,
                 price: er,
                 priceStrikethroughText: ea,
                 priceSubText: es,
                 priceSubTextHasStrikethrough: eo,
                 target: J,
-                graphic: (0, l.jsx)(M, { subscriptionPlan: d, storeListing: B }),
+                graphic: (0, l.jsx)(L, { subscriptionPlan: d, storeListing: B }),
                 omitDefaultIconBackground: eu,
                 header: ee,
                 headerIconSrc: et,
                 headerIconComponent: el,
                 bottomSubText: G,
-                onClick: $,
+                onClick: Q,
             });
         },
     },

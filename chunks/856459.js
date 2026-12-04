@@ -9,24 +9,24 @@ var i = n(477900),
     d = n(43990),
     m = n(866665),
     f = n(408278),
-    E = n(789645),
-    g = n(240248),
+    g = n(789645),
+    E = n(240248),
     h = n(49999),
     I = n(997758),
     p = n(792996),
     A = n(857913),
     x = n(298079);
-let _ = (0, g.xI)(l.A.space.PX_128) - 1;
+let y = (0, E.xI)(l.A.space.PX_128) - 1;
 n.d(
     t,
     {},
     {
         A: function (e) {
             let { onViewEmojiPacks: t, onDismiss: n } = e,
-                g = s.useId();
+                E = s.useId();
             return (0, i.jsxs)(r.B, {
                 as: "section",
-                "aria-labelledby": g,
+                "aria-labelledby": E,
                 className: A.vK,
                 direction: "horizontal",
                 align: "center",
@@ -59,7 +59,7 @@ n.d(
                                                 size: "xs",
                                             }),
                                             (0, i.jsx)(o.D, {
-                                                id: g,
+                                                id: E,
                                                 variant: "body-sm/semibold",
                                                 color: "text-default",
                                                 children: p.intl.string(I.default["0+5+Oy"]),
@@ -95,7 +95,7 @@ n.d(
                             text: p.intl.string(p.t.WAI6xu),
                             children: (0, i.jsx)(f.K, {
                                 "aria-label": p.intl.string(p.t.WAI6xu),
-                                icon: E.XSmallIcon,
+                                icon: g.XSmallIcon,
                                 size: "sm",
                                 variant: "icon-only",
                                 onClick: () => n(h.i.USER_DISMISS),
@@ -105,6 +105,6 @@ n.d(
                 ],
             });
         },
-        D: _,
+        D: y,
     },
 );

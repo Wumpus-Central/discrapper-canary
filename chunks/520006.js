@@ -80,8 +80,8 @@ n.d(
                     iconClassName: R,
                     look: L,
                     size: y,
-                    buttonText: D,
-                    color: b,
+                    buttonText: b,
+                    color: D,
                     ...v
                 } = e,
                 P = (0, A.Us)(),
@@ -103,8 +103,8 @@ n.d(
                       iconClassName: R,
                       look: L,
                       size: y,
-                      buttonText: D,
-                      color: b ?? void 0,
+                      buttonText: b,
+                      color: D ?? void 0,
                   })
                 : null != w && null != r && I.A.can(m.xBc.CREATE_INSTANT_INVITE, r)
                   ? (0, i.jsx)(p.A, {
@@ -129,8 +129,8 @@ n.d(
                         iconClassName: R,
                         look: L,
                         size: y,
-                        color: b,
-                        buttonText: D,
+                        color: D,
+                        buttonText: b,
                         ...v,
                     })
                   : null;

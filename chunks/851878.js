@@ -60,8 +60,8 @@ function L(e, t) {
         }));
 }
 var y = n(734057),
-    D = n(168543);
-let b = (0, S.mj)({
+    b = n(168543);
+let D = (0, S.mj)({
     name: "2026-11-profile-embed-rendering-mobile",
     kind: "user",
     defaultConfig: { enabled: !1 },
@@ -111,10 +111,10 @@ function w(e, t) {
                         if (
                             !(n
                                 ? (function (e) {
-                                      let { enabled: t } = b.getConfig({ location: e });
+                                      let { enabled: t } = D.getConfig({ location: e });
                                       return t;
                                   })(P)
-                                : (0, D.l)(P))
+                                : (0, b.l)(P))
                         )
                             return;
                         let i = null == t ? void 0 : (y.A.getChannel(t)?.guild_id ?? void 0);

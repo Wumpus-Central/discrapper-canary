@@ -26,8 +26,8 @@ var u = n(343328),
     R = n(326337),
     L = n(652215),
     y = n(746080),
-    D = n(792996);
-let b = 10 * C.A.Millis.SECOND,
+    b = n(792996);
+let D = 10 * C.A.Millis.SECOND,
     v = new _.A("MessageManager");
 function P(e) {
     let {
@@ -194,8 +194,8 @@ function Y(e) {
         let e = t.body.retry_after;
         null != e &&
             s.A.show({
-                title: D.intl.string(D.t.Whhv4w),
-                body: D.intl.formatToPlainString(D.t.qoxdQB, { retryAfterMinutes: Math.ceil(e / 60) }),
+                title: b.intl.string(b.t.Whhv4w),
+                body: b.intl.formatToPlainString(b.t.qoxdQB, { retryAfterMinutes: Math.ceil(e / 60) }),
             });
     }
 }
@@ -204,7 +204,7 @@ function $(e) {
     let { channelId: t, jump: n, isStale: i, isPreview: r = !1 } = e;
     if (r) return;
     let a = K[t] ?? 0;
-    if (Date.now() - a < b) return;
+    if (Date.now() - a < D) return;
     K[t] = Date.now();
     let s = S.Ay.getChannelId(),
         o = p.Ay.getCurrentSidebarChannelId(s),

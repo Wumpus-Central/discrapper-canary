@@ -141,7 +141,7 @@ class y extends s.Ay.Store {
         return (null != e && (t = m.getCachedMessageIdsForChannel(e)), t ?? I);
     }
 }
-let D = new y(l.h, {
+let b = new y(l.h, {
     CACHE_LOADED: function (e) {
         let { messages: t } = e;
         return T(Object.values(t), (e) => T(Object.values(e), (e) => g(e)));
@@ -215,4 +215,4 @@ let D = new y(l.h, {
     CONNECTION_OPEN: R,
     LOGOUT: R,
 });
-n.d(t, {}, { A: D, a: f });
+n.d(t, {}, { A: b, a: f });

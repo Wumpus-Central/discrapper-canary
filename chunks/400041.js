@@ -1,7 +1,7 @@
 var i = n(477900);
 n(582128);
-var l = n(503698),
-    s = n.n(l),
+var s = n(503698),
+    l = n.n(s),
     r = n(206471),
     a = n(834730),
     o = n(194261),
@@ -19,7 +19,7 @@ n.d(
             let t,
                 n,
                 {
-                    className: l,
+                    className: s,
                     guild: r,
                     isSelected: E = !0,
                     shouldAnimate: h = !0,
@@ -29,7 +29,7 @@ n.d(
                 A = (0, u.Iv)(r, p, h && E),
                 x = (0, u.Rb)(r);
             return (0, i.jsxs)("div", {
-                className: s()(d.Vs, l),
+                className: l()(d.Vs, s),
                 children: [
                     (0, i.jsx)("div", {
                         className: d.Kk,

@@ -1,15 +1,15 @@
-var l,
-    i,
+var i,
+    l,
     r = n(792996),
     s =
         588245 != n.j
-            ? (((l = {})[(l.NAME = 1)] = "NAME"),
-              (l[(l.PRICE_ASC = 2)] = "PRICE_ASC"),
-              (l[(l.PRICE_DESC = 3)] = "PRICE_DESC"),
-              (l[(l.NEWEST_ARRIVALS = 4)] = "NEWEST_ARRIVALS"),
-              l)
+            ? (((i = {})[(i.NAME = 1)] = "NAME"),
+              (i[(i.PRICE_ASC = 2)] = "PRICE_ASC"),
+              (i[(i.PRICE_DESC = 3)] = "PRICE_DESC"),
+              (i[(i.NEWEST_ARRIVALS = 4)] = "NEWEST_ARRIVALS"),
+              i)
             : null,
-    a = (((i = {})[(i.SUBS_FIRST = 1)] = "SUBS_FIRST"), (i[(i.PRODUCTS_FIRST = 2)] = "PRODUCTS_FIRST"), i);
+    a = (((l = {})[(l.SUBS_FIRST = 1)] = "SUBS_FIRST"), (l[(l.PRODUCTS_FIRST = 2)] = "PRODUCTS_FIRST"), l);
 n.d(
     t,
     {},

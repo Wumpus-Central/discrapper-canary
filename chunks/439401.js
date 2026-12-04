@@ -6,58 +6,58 @@ var n = r(477900),
     s = r(505930),
     u = r(866665),
     c = r(939249),
-    d = r(497685),
-    f = r(996566),
-    _ = r(594061),
-    E = r(188567),
-    I = r(652215),
-    h = r(650583),
-    S = r(792996),
-    g = r(47299);
-let m = i.memo(function (e) {
-    let { width: t, height: r, src: l, gifSrc: m, url: p, format: R, className: y } = e,
-        [F, G] = i.useState(!1),
+    f = r(497685),
+    d = r(996566),
+    g = r(594061),
+    I = r(188567),
+    _ = r(652215),
+    E = r(650583),
+    m = r(792996),
+    h = r(47299);
+let p = i.memo(function (e) {
+    let { width: t, height: r, src: l, gifSrc: p, url: S, format: y, className: R } = e,
+        [G, F] = i.useState(!1),
         [C, A] = i.useState(!1),
-        T = (0, f.km)((0, d.xo)(p), C),
-        w = T ? S.intl.string(S.t["5/NS74"]) : S.intl.string(S.t.nIH0v8),
-        N = T ? a.StarIcon : s.StarOutlineIcon;
-    function D(e) {
+        T = (0, d.km)((0, f.xo)(S), C),
+        w = T ? m.intl.string(m.t["5/NS74"]) : m.intl.string(m.t.nIH0v8),
+        v = T ? a.StarIcon : s.StarOutlineIcon;
+    function N(e) {
         (e.preventDefault(),
             e.stopPropagation(),
-            G(!0),
+            F(!0),
             T
-                ? (0, d.Tr)(p)
-                : ((0, d.wg)({ url: p, src: l, gifSrc: m, width: t, height: r, format: R }),
-                  E._.dispatch(I.jej.FAVORITE_GIF)));
+                ? (0, f.Tr)(S)
+                : ((0, f.wg)({ url: S, src: l, gifSrc: p, width: t, height: r, format: y }),
+                  I._.dispatch(_.jej.FAVORITE_GIF)));
     }
-    function v() {
-        ((0, _.cE)(), A(!0));
+    function U() {
+        ((0, g.cE)(), A(!0));
     }
     return (
         i.useEffect(() => {
-            if (!F) return;
+            if (!G) return;
             let e = setTimeout(() => {
-                G(!1);
+                F(!1);
             }, 500);
             return () => clearTimeout(e);
-        }, [F]),
+        }, [G]),
         (0, n.jsx)(u.m, {
             text: w,
             children: (0, n.jsx)(c.D, {
                 "aria-label": w,
                 ignoreKeyPress: !0,
-                className: o()(y, g.jj, { [g.wH]: T, [g.TV]: F }),
+                className: o()(R, h.jj, { [h.wH]: T, [h.TV]: G }),
                 onMouseDown: (e) => e.preventDefault(),
-                onMouseEnter: v,
-                onFocus: v,
-                onClick: D,
+                onMouseEnter: U,
+                onFocus: U,
+                onClick: N,
                 onKeyDown: function (e) {
-                    (e.key === h.dh.ENTER || e.key === h.dh.SPACE) && D(e);
+                    (e.key === E.dh.ENTER || e.key === E.dh.SPACE) && N(e);
                 },
                 onDoubleClick: (e) => e.preventDefault(),
-                children: (0, n.jsx)(N, {
+                children: (0, n.jsx)(v, {
                     color: "currentColor",
-                    className: g.Kk,
+                    className: h.Kk,
                     size: "custom",
                     width: 20,
                     height: 20,
@@ -66,4 +66,4 @@ let m = i.memo(function (e) {
         })
     );
 });
-r.d(t, {}, { A: m });
+r.d(t, {}, { A: p });

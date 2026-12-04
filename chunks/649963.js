@@ -103,9 +103,9 @@ n.d(
                     body: g.intl.string(g.t.psMorl),
                     confirmText: g.intl.string(g.t["NX+WJN"]),
                 });
-            let D = await O(i, L);
+            let b = await O(i, L);
             return (
-                N("MESSAGE_REACTION_ADD", t, n, i, { burst: L, colors: D }),
+                N("MESSAGE_REACTION_ADD", t, n, i, { burst: L, colors: b }),
                 await c.A.unarchiveThreadIfNecessary(t),
                 r.Bo.put({
                     url: C({ channelId: t, messageId: n, emoji: i, userId: "@me" }),

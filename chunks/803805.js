@@ -15,7 +15,7 @@ class c extends l.G {
             { no: 4, name: "sticker_frecency", kind: "message", T: () => T },
             { no: 5, name: "favorite_emojis", kind: "message", T: () => N },
             { no: 6, name: "emoji_frecency", kind: "message", T: () => L },
-            { no: 7, name: "application_command_frecency", kind: "message", T: () => D },
+            { no: 7, name: "application_command_frecency", kind: "message", T: () => b },
             { no: 8, name: "favorite_soundboard_sounds", kind: "message", T: () => M },
             { no: 9, name: "application_frecency", kind: "message", T: () => F },
             { no: 10, name: "heard_sound_frecency", kind: "message", T: () => w },
@@ -58,7 +58,7 @@ class c extends l.G {
                     a.emojiFrecency = L.internalBinaryRead(e, e.uint32(), n, a.emojiFrecency);
                     break;
                 case 7:
-                    a.applicationCommandFrecency = D.internalBinaryRead(e, e.uint32(), n, a.applicationCommandFrecency);
+                    a.applicationCommandFrecency = b.internalBinaryRead(e, e.uint32(), n, a.applicationCommandFrecency);
                     break;
                 case 8:
                     a.favoriteSoundboardSounds = M.internalBinaryRead(e, e.uint32(), n, a.favoriteSoundboardSounds);
@@ -102,7 +102,7 @@ class c extends l.G {
                 N.internalBinaryWrite(e.favoriteEmojis, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
             e.emojiFrecency && L.internalBinaryWrite(e.emojiFrecency, t.tag(6, r.O0.LengthDelimited).fork(), n).join(),
             e.applicationCommandFrecency &&
-                D.internalBinaryWrite(e.applicationCommandFrecency, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
+                b.internalBinaryWrite(e.applicationCommandFrecency, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
             e.favoriteSoundboardSounds &&
                 M.internalBinaryWrite(e.favoriteSoundboardSounds, t.tag(8, r.O0.LengthDelimited).fork(), n).join(),
             e.applicationFrecency &&
@@ -627,8 +627,8 @@ class y extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let D = new y();
-class b extends l.G {
+let b = new y();
+class D extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.FrecencyItem", [
             { no: 1, name: "total_uses", kind: "scalar", T: 13 },
@@ -687,7 +687,7 @@ class b extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let v = new b();
+let v = new D();
 class P extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.FavoriteSoundboardSounds", [
@@ -997,4 +997,4 @@ class B extends l.G {
     }
 }
 let V = new B();
-n.d(t, {}, { Do: T, F1: V, Q8: L, Qn: M, TL: d, Zc: D, aw: u, cC: F, gW: N, kc: x, tC: I, tQ: m, uz: E, zT: v });
+n.d(t, {}, { Do: T, F1: V, Q8: L, Qn: M, TL: d, Zc: b, aw: u, cC: F, gW: N, kc: x, tC: I, tQ: m, uz: E, zT: v });

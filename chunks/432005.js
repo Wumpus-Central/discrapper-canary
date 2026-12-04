@@ -66,12 +66,12 @@ function C(e) {
         O = e.gifting_prompt,
         R = null != e.interaction ? u.createFromServer(e.interaction) : null,
         y = e.type === g.lAJ.THREAD_STARTER_MESSAGE ? e.referenced_message?.author?.id : void 0,
-        D = e.content;
+        b = e.content;
     return (
         e.type === g.lAJ.PREMIUM_REFERRAL &&
-            ((t = p.default.isProbablyAValidSnowflake(e.content) ? e.content : void 0), (D = "")),
+            ((t = p.default.isProbablyAValidSnowflake(e.content) ? e.content : void 0), (b = "")),
         e.type === g.lAJ.PREMIUM_GROUP_INVITE &&
-            ((n = p.default.isProbablyAValidSnowflake(e.content) ? e.content : void 0), (D = "")),
+            ((n = p.default.isProbablyAValidSnowflake(e.content) ? e.content : void 0), (b = "")),
         new _.Ay({
             ...e,
             ...null,
@@ -94,12 +94,12 @@ function C(e) {
                 mentionRoles: o,
             }),
             giftCodes: (0, I.pF)(e) ? (0, I.e7)(e?.embeds[0].url) : (0, I.e7)(e.content),
-            content: D,
+            content: b,
             referralTrialOfferId: t,
             premiumGroupInviteId: n,
             call: L(e.call, a.timestamp),
             messageSnapshots: v(e),
-            reactions: b(i ?? e.reactions, e.poll),
+            reactions: D(i ?? e.reactions, e.poll),
             interaction: R,
             interactionData: r ?? e.interaction_data,
             interactionMetadata: e.interaction_metadata,
@@ -135,7 +135,7 @@ function R(e, t) {
         null != t.flags && t.flags !== n.flags && (n = n.set("flags", t.flags)),
         null != t.components && (n = n.set("components", (0, s.ZV)(t.components))),
         null != t.role_subscription_data && (n = n.set("roleSubscriptionData", t.role_subscription_data)),
-        null != t.reactions && (n = n.set("reactions", b(e.reactions ?? t.reactions))),
+        null != t.reactions && (n = n.set("reactions", D(e.reactions ?? t.reactions))),
         null != t.poll && (n = n.set("poll", l(t.poll))),
         null != t.mentions &&
             ((n = n.set(
@@ -162,11 +162,11 @@ function y(e) {
     let t = e.embeds.map((t) => (0, h.fK)(e.channel_id, e.id, t));
     return (0, h.nh)(t);
 }
-function D(e) {
+function b(e) {
     let t = e.count_details;
     return null == t || null != t.vote || (t.normal ?? 0) + (t.burst ?? 0) > 0;
 }
-function b(e, t) {
+function D(e, t) {
     if (null == e && t?.results == null) return [];
     let n = t?.results?.answer_counts.map((e) => ({
         count_details: { vote: e.count },
@@ -177,7 +177,7 @@ function b(e, t) {
         count: e.count,
         burst_count: 0,
     }));
-    return [...(e ?? []).filter(D), ...(n ?? [])].map((e) => {
+    return [...(e ?? []).filter(b), ...(n ?? [])].map((e) => {
         let t = { ...e };
         return (
             t?.count_details != null &&

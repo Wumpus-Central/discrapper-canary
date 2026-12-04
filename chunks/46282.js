@@ -2,18 +2,18 @@ var n = i(477900),
     l = i(582128),
     a = i(855986),
     r = i(858899),
-    o = i(192308),
-    s = i(258585),
+    s = i(192308),
+    o = i(258585),
     u = i(279250),
     c = i(880144),
     d = i(474834),
-    f = i(929921),
-    A = i(734057),
+    A = i(929921),
+    f = i(734057),
     p = i(71393),
     y = i(24898),
     m = i(576705),
-    g = i(309010),
-    I = i(287809),
+    I = i(309010),
+    g = i(287809),
     E = i(753070),
     _ = i(792996);
 async function S(t) {
@@ -23,28 +23,28 @@ async function S(t) {
         user: a,
         canGoLive: u,
         canStream: c,
-        analyticsLocations: A,
+        analyticsLocations: f,
         allowOneClickGoLive: p,
         onBeforeShowModal: y,
         onModalStreamStart: m,
-        onOneClickGoLive: g,
-        appContext: I,
+        onOneClickGoLive: I,
+        appContext: g,
         selectSource: S = !1,
     } = t;
     if (u && c) {
         if (p && null !== l) {
-            let t = f.A.getState().preset;
+            let t = A.A.getState().preset;
             if (t === E.jQ.PRESET_DOCUMENTS) {
-                let { allowAutoQuality: e } = (0, s.eO)({ location: "overlay _goLive" });
+                let { allowAutoQuality: e } = (0, o.eO)({ location: "overlay _goLive" });
                 t = e ? E.jQ.PRESET_AUTO : E.jQ.PRESET_VIDEO;
             }
-            let [i] = await (0, d.A)(e, { preset: t, analyticsLocations: A });
-            if (i) return void g?.();
+            let [i] = await (0, d.A)(e, { preset: t, analyticsLocations: f });
+            if (i) return void I?.();
         }
         if (null == a)
             return void (0, r.P0)({ text: _.intl.string(_.t.OKnWyb), variant: "critical", surface: "overlay" });
         (y?.(),
-            (0, o.mM)(
+            (0, s.mM)(
                 async () => {
                     let { default: t } = await Promise.all([
                         i.e(249169),
@@ -69,9 +69,9 @@ async function S(t) {
                         i.e(190088),
                     ]).then(i.bind(i, 235233));
                     return (i) =>
-                        (0, n.jsx)(t, { ...i, sourcePID: e, selectSource: S, onStreamStart: m, analyticsLocations: A });
+                        (0, n.jsx)(t, { ...i, sourcePID: e, selectSource: S, onStreamStart: m, analyticsLocations: f });
                 },
-                { contextKey: null != I ? (0, o.TI)(I) : void 0 },
+                { contextKey: null != g ? (0, s.TI)(g) : void 0 },
             ));
     }
 }
@@ -87,13 +87,13 @@ i.d(
                     onBeforeShowModal: l,
                     onModalStreamStart: a,
                     onOneClickGoLive: r,
-                    appContext: o,
-                    selectSource: s = !1,
+                    appContext: s,
+                    selectSource: o = !1,
                 } = t,
-                d = g.Ay.getVoiceChannelId(),
-                f = A.A.getChannel(d),
-                E = I.default.getCurrentUser(),
-                _ = null != f && (0, u.vz)(f, p.A, m.A),
+                d = I.Ay.getVoiceChannelId(),
+                A = f.A.getChannel(d),
+                E = g.default.getCurrentUser(),
+                _ = null != A && (0, u.vz)(A, p.A, m.A),
                 N = (0, c.A)(y.Ay);
             await S({
                 pid: e,
@@ -106,30 +106,30 @@ i.d(
                 onBeforeShowModal: l,
                 onModalStreamStart: a,
                 onOneClickGoLive: r,
-                appContext: o,
-                selectSource: s,
+                appContext: s,
+                selectSource: o,
             });
         },
         y: function (t) {
-            let { pid: e, allowOneClickGoLive: i = !1, onBeforeShowModal: n, onOneClickGoLive: r, appContext: o } = t,
-                s = (0, a.bG)([g.Ay], () => g.Ay.getVoiceChannelId()),
-                d = (0, a.bG)([A.A], () => A.A.getChannel(s), [s]),
-                f = (0, a.bG)([I.default], () => I.default.getCurrentUser()),
+            let { pid: e, allowOneClickGoLive: i = !1, onBeforeShowModal: n, onOneClickGoLive: r, appContext: s } = t,
+                o = (0, a.bG)([I.Ay], () => I.Ay.getVoiceChannelId()),
+                d = (0, a.bG)([f.A], () => f.A.getChannel(o), [o]),
+                A = (0, a.bG)([g.default], () => g.default.getCurrentUser()),
                 E = (0, a.bG)([y.Ay], () => (0, c.A)(y.Ay)),
                 _ = (0, a.bG)([p.A, m.A], () => null != d && (0, u.vz)(d, p.A, m.A));
             return l.useCallback(async () => {
                 await S({
                     pid: e,
-                    voiceChannelId: s,
-                    user: f,
+                    voiceChannelId: o,
+                    user: A,
                     canGoLive: E,
                     canStream: _,
                     allowOneClickGoLive: i,
                     onBeforeShowModal: n,
                     onOneClickGoLive: r,
-                    appContext: o,
+                    appContext: s,
                 });
-            }, [e, s, f, E, _, i, n, r, o]);
+            }, [e, o, A, E, _, i, n, r, s]);
         },
     },
 );

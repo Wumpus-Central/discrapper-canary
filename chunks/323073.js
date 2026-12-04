@@ -33,11 +33,11 @@ function y(e) {
     let t = E.A.getGuild(e);
     return null != t && (0, c.wh)(t);
 }
-function D(e) {
+function b(e) {
     return !!L() && null != e && P(u.A.getChannel(e));
 }
-function b(e) {
-    return (0, g.r)() && D(e);
+function D(e) {
+    return (0, g.r)() && b(e);
 }
 let v = new Set([T.w_.FAMILY_CENTER, T.w_.DEEP_LINK_PROMPT]);
 function P(e) {
@@ -66,7 +66,7 @@ n.d(
     { $v: () => m.$v, Gc: () => m.Gc },
     {
         Bc: R,
-        F2: b,
+        F2: D,
         Gn: function (e) {
             let t = (0, s.b8)(),
                 n = (0, g.a)(),
@@ -122,9 +122,9 @@ n.d(
             return (0, m.Gc)(e) && t;
         },
         Tv: function (e) {
-            return !!b(e) && ((0, p.yO)(T.w_.NSFW_VOICE_CHANNEL, e), !0);
+            return !!D(e) && ((0, p.yO)(T.w_.NSFW_VOICE_CHANNEL, e), !0);
         },
-        UK: D,
+        UK: b,
         k$: function (e) {
             let t = (0, s.b8)(),
                 n = (0, c.wh)(e),
@@ -181,7 +181,7 @@ n.d(
                 (0, p.yO)(e);
                 return;
             }
-            if (null != (i = f.default.getCurrentUser()) && null == i.nsfwAllowed && D(t))
+            if (null != (i = f.default.getCurrentUser()) && null == i.nsfwAllowed && b(t))
                 return void (0, p.yO)(n ?? T.w_.NSFW_CHANNEL);
         },
         ni: function (e) {

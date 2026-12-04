@@ -30,8 +30,8 @@ var l = n(477900),
     R = n(287809),
     w = n(31498),
     O = n(116903),
-    M = n(741918),
-    P = n(267102),
+    P = n(741918),
+    M = n(267102),
     L = n(652215),
     D = n(307731);
 let U = new Map([["thread", new Set(["name"])]]);
@@ -75,7 +75,7 @@ function F(e) {
                 ),
                 g = (function (e) {
                     let { navId: t, scrollerRef: n, state: l, onFocus: r } = e,
-                        { renderWindow: s } = i.useContext(P.Ay);
+                        { renderWindow: s } = i.useContext(M.Ay);
                     function a(e, t, i) {
                         if ((n.current?.scrollToTop(), e && null != l.query)) {
                             let e = l.query.typeInfo.focusMode,
@@ -96,7 +96,7 @@ function F(e) {
                     let u = (0, O.Ay)({
                             id: t,
                             isEnabled: l.isVisible,
-                            orientation: M.Gl.VERTICAL,
+                            orientation: P.Gl.VERTICAL,
                             useVirtualFocus: !0,
                             setFocus: function (e, t) {
                                 let l = s.document.querySelector(e);

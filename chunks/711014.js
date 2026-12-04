@@ -136,7 +136,7 @@ function y(e) {
             null != t && T.moveNextTo(t, s, !0);
         }));
 }
-function D(e) {
+function b(e) {
     let { targetId: t } = e,
         n = T.getNode(t);
     if (null == n || n.type !== d.PJ.FOLDER) return !1;
@@ -148,7 +148,7 @@ function D(e) {
             null != t && T.moveNextTo(t, n, !0);
         });
 }
-function b(e) {
+function D(e) {
     let { guildId: t, joinedAt: n, user: i } = e,
         r = g.default.getCurrentUser(),
         a = I.A.getGuild(t);
@@ -205,12 +205,12 @@ class F extends p.A {
             CACHE_LOADED: () => this.loadCache(),
             GUILD_CREATE: C,
             GUILD_DELETE: C,
-            GUILD_MEMBER_ADD: b,
+            GUILD_MEMBER_ADD: D,
             USER_SETTINGS_PROTO_UPDATE: O,
             GUILD_MOVE_BY_ID: R,
             GUILD_FOLDER_CREATE_LOCAL: L,
             GUILD_FOLDER_EDIT_LOCAL: y,
-            GUILD_FOLDER_DELETE_LOCAL: D,
+            GUILD_FOLDER_DELETE_LOCAL: b,
             TOGGLE_GUILD_FOLDER_EXPAND: v,
             SET_GUILD_FOLDER_EXPANDED: P,
             GUILD_FOLDER_COLLAPSE: M,

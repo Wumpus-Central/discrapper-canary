@@ -1,6 +1,6 @@
 n(321073);
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    l = n(582128),
     r = n(284009),
     s = n.n(r),
     a = n(164636),
@@ -15,12 +15,12 @@ var l = n(477900),
     h = n(808728),
     A = n(71393),
     C = n(129230),
-    I = n(486418),
-    p = n(920814),
-    E = n(284683),
-    m = n(634654),
-    v = n(652215);
-let w = 221552 == n.j ? i.createContext(void 0) : null;
+    E = n(486418),
+    m = n(920814),
+    I = n(284683),
+    v = n(634654),
+    p = n(652215);
+let w = 221552 == n.j ? l.createContext(void 0) : null;
 n.d(
     t,
     {},
@@ -29,64 +29,64 @@ n.d(
             let { children: t, initialTab: n, guildId: r } = e,
                 s = (0, a.bG)([A.A], () => A.A.getGuild(r)),
                 R = (0, a.bG)([S.A], () => S.A.isViewingServerShop(r)),
-                T = (0, I.P)(s),
+                T = (0, E.P)(s),
                 P = (0, c.w)(r),
-                y = s?.features.has(v.GuildFeatures.PRODUCTS_AVAILABLE_FOR_PURCHASE) === !0,
-                L = (0, f.Oh)(s?.id),
-                O = L && P,
-                b = (0, _.Tq)(r)?.server_shop_tab_order,
-                { categoryTabs: x, defaultInitialTab: D } = i.useMemo(() => {
+                L = s?.features.has(p.GuildFeatures.PRODUCTS_AVAILABLE_FOR_PURCHASE) === !0,
+                O = (0, f.Oh)(s?.id),
+                b = O && P,
+                x = (0, _.Tq)(r)?.server_shop_tab_order,
+                { categoryTabs: y, defaultInitialTab: D } = l.useMemo(() => {
                     let e = [],
-                        t = p.B.GUILD_SHOP_FULL_PREVIEW;
+                        t = m.B.GUILD_SHOP_FULL_PREVIEW;
                     return (
-                        R || (y && L)
-                            ? (e.push(b === E.HA.PRODUCTS_FIRST ? p.B.GUILD_PRODUCTS : p.B.GUILD_ROLE_SUBSCRIPTIONS),
-                              e.push(b === E.HA.PRODUCTS_FIRST ? p.B.GUILD_ROLE_SUBSCRIPTIONS : p.B.GUILD_PRODUCTS),
+                        R || (L && O)
+                            ? (e.push(x === I.HA.PRODUCTS_FIRST ? m.B.GUILD_PRODUCTS : m.B.GUILD_ROLE_SUBSCRIPTIONS),
+                              e.push(x === I.HA.PRODUCTS_FIRST ? m.B.GUILD_ROLE_SUBSCRIPTIONS : m.B.GUILD_PRODUCTS),
                               (t = e[0]))
-                            : y && !L
-                              ? (e.push(p.B.GUILD_PRODUCTS), (t = p.B.GUILD_PRODUCTS))
-                              : !y &&
-                                L &&
-                                (e.push(p.B.GUILD_ROLE_SUBSCRIPTIONS),
-                                (t = p.B.GUILD_ROLE_SUBSCRIPTIONS),
-                                T && e.push(p.B.GUILD_PRODUCTS_PREVIEW)),
+                            : L && !O
+                              ? (e.push(m.B.GUILD_PRODUCTS), (t = m.B.GUILD_PRODUCTS))
+                              : !L &&
+                                O &&
+                                (e.push(m.B.GUILD_ROLE_SUBSCRIPTIONS),
+                                (t = m.B.GUILD_ROLE_SUBSCRIPTIONS),
+                                T && e.push(m.B.GUILD_PRODUCTS_PREVIEW)),
                         { categoryTabs: e, defaultInitialTab: t }
                     );
-                }, [R, y, L, b, T]);
+                }, [R, L, O, x, T]);
             n = n ?? D;
-            let [U, N] = i.useState(n),
-                B = (T && !O) || U === p.B.GUILD_PRODUCTS_PREVIEW;
-            i.useEffect(() => {
+            let [U, N] = l.useState(n),
+                j = (T && !b) || U === m.B.GUILD_PRODUCTS_PREVIEW;
+            l.useEffect(() => {
                 N(n);
             }, [n]);
-            let M = i.useCallback(
+            let M = l.useCallback(
                     (e) => {
                         (0, d.Dr)(o.M.SERVER_SHOP_PHANTOM_PREVIEW);
                         let t = { ...(0, u.H$)(r) };
-                        (U === p.B.GUILD_PRODUCTS_PREVIEW
+                        (U === m.B.GUILD_PRODUCTS_PREVIEW
                             ? (e.stopPropagation(),
-                              N(p.B.GUILD_ROLE_SUBSCRIPTIONS),
-                              (t.action_taken = m.hN.DISMISS_TAB_PREVIEW))
-                            : ((0, g.bG)(v.BVt.CHANNEL(r, h.A.getDefaultChannel(r)?.id)),
-                              (t.action_taken = m.hN.DISMISS_FULL_PREVIEW)),
-                            C.default.track(v.HAw.GUILD_SHOP_PREVIEW_CLICK, t));
+                              N(m.B.GUILD_ROLE_SUBSCRIPTIONS),
+                              (t.action_taken = v.hN.DISMISS_TAB_PREVIEW))
+                            : ((0, g.bG)(p.BVt.CHANNEL(r, h.A.getDefaultChannel(r)?.id)),
+                              (t.action_taken = v.hN.DISMISS_FULL_PREVIEW)),
+                            C.default.track(p.HAw.GUILD_SHOP_PREVIEW_CLICK, t));
                     },
                     [r, U],
                 ),
-                j = i.useMemo(
+                B = l.useMemo(
                     () => ({
                         selectedTab: U,
                         setSelectedTab: N,
-                        categoryTabs: x,
-                        isPhantomPreview: B,
+                        categoryTabs: y,
+                        isPhantomPreview: j,
                         handlePreviewDismiss: M,
                     }),
-                    [U, x, B, M],
+                    [U, y, j, M],
                 );
-            return (0, l.jsx)(w.Provider, { value: j, children: t });
+            return (0, i.jsx)(w.Provider, { value: B, children: t });
         },
         k: function () {
-            let e = i.useContext(w);
+            let e = l.useContext(w);
             return (s()(null != e, "must use useGuildShopDisplayContext within a GuildShopDisplayContextProvider"), e);
         },
     },

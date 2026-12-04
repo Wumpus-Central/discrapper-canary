@@ -239,7 +239,7 @@ let T = window.DiscordNative,
     R = null,
     L = null,
     y = {},
-    D = {};
+    b = {};
 null != T &&
     ((O = T.app
         .getVersion()
@@ -247,7 +247,7 @@ null != T &&
         .map((e) => parseInt(e))),
     (L = T.app.getModuleVersions()),
     (R = T.app.getBuildNumber()));
-let b = new Set([
+let D = new Set([
         "discord_erlpack",
         "discord_game_utils",
         "discord_rpc",
@@ -323,13 +323,13 @@ function W(e) {
 }
 let Y = {
         requireModule(e) {
-            if (D.hasOwnProperty(e) && null != D[e]) return D[e];
+            if (b.hasOwnProperty(e) && null != b[e]) return b[e];
             let t = T.nativeModules.requireModule(e);
-            return ((D[e] = t), t);
+            return ((b[e] = t), t);
         },
         ensureModule: (e) =>
             I.isPlatformEmbedded
-                ? __OVERLAY__ && b.has(e)
+                ? __OVERLAY__ && D.has(e)
                     ? Promise.resolve()
                     : T.nativeModules.ensureModule(e)
                 : Promise.reject(Error("not embedded")),

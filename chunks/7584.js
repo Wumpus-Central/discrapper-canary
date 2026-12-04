@@ -130,8 +130,8 @@ function y(e) {
     let t = S(e)?.names[0];
     return null != t ? { type: "emoji", surrogate: e, emojiName: `:${t}:` } : { type: "text", text: e };
 }
-let D = String.fromCodePoint(917631),
-    b = String.fromCodePoint(127988),
+let b = String.fromCodePoint(917631),
+    D = String.fromCodePoint(127988),
     v = /^[\u{E0061}-\u{E007A}]$/u;
 function P(e, t) {
     if (!0 !== t && !L(e)) return [{ type: "text", text: e }];
@@ -141,12 +141,12 @@ function P(e, t) {
     for (let e = 0; e < r.length; e++) {
         let t = r[e];
         if (null != n && "" !== n)
-            if (t === D) ((t = n + t), (n = ""));
+            if (t === b) ((t = n + t), (n = ""));
             else if (v.test(t)) {
                 n += t;
                 continue;
             } else (i.push(y(n)), (n = ""));
-        else if (t === b) {
+        else if (t === D) {
             n = t;
             continue;
         }

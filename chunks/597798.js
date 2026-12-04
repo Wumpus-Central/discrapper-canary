@@ -25,8 +25,8 @@ var i = n(73153),
     R = n(446685),
     L = n(71393),
     y = n(834942),
-    D = n(576705),
-    b = n(977997),
+    b = n(576705),
+    D = n(977997),
     v = n(147036);
 let P = { fromGuildId: void 0, fromChannelId: void 0 };
 var M = n(652215);
@@ -76,11 +76,11 @@ let U = {
                       { lockVoiceStateForResume: s = !1, bypassIdleUpdate: l = !1 } =
                           arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : {},
                       o = c.A.getChannel(e),
-                      d = b.A.getCurrentClientVoiceChannelId(t ?? null) === e,
+                      d = D.A.getCurrentClientVoiceChannelId(t ?? null) === e,
                       P = null != o ? y.A.getCheck(o.guild_id) : null;
                   if (!(null != t && (0, f.V)(t)) && (null == P || P.canChat || (0, h.pC)(o))) {
                       if (null != o && !d) {
-                          let e = (0, v.Pd)(o, b.A, L.A);
+                          let e = (0, v.Pd)(o, D.A, L.A);
                           if (e && o.isGuildStageVoice() && (0, I.xn)(o.id))
                               return (0, E.mM)(async () => {
                                   let { default: e } = await Promise.all([
@@ -123,7 +123,7 @@ let U = {
                                   let { default: e } = await n.e(354207).then(n.bind(n, 361698));
                                   return (t) => e(t);
                               });
-                          if (!(0, A.A)(o, D.A)) return;
+                          if (!(0, A.A)(o, b.A)) return;
                       }
                       (r && (0, p.PX)(),
                           (function (e, t, n) {

@@ -59,8 +59,8 @@ class y {
         ((this.cachedVisible = null), (this.cachedHidden = null));
     }
 }
-let D = new Map(),
-    b = new Map(),
+let b = new Map(),
+    D = new Map(),
     v = new Map(),
     P = new Map();
 function M(e, t) {
@@ -116,7 +116,7 @@ function X(e) {
         G = y.some((e) => e === w),
         x = A.find((e) => e.userId === w)?.sessionId,
         k = A.some((e) => (0, p.S)(e)),
-        F = D.get(r),
+        F = b.get(r),
         B = U.get(M(S ?? null, r)),
         V = B?.launchParams,
         W = {
@@ -132,7 +132,7 @@ function X(e) {
             customId: F?.customId ?? V?.customId,
             proxyTicket: B?.proxyTicket,
         };
-    (G && null != F && D.set(F.applicationId, { ...F, ...W, proxyTicket: W.proxyTicket ?? F.proxyTicket }),
+    (G && null != F && b.set(F.applicationId, { ...F, ...W, proxyTicket: W.proxyTicket ?? F.proxyTicket }),
         null != F &&
         o.id === F.location.id &&
         r === F.applicationId &&
@@ -158,11 +158,11 @@ function X(e) {
                           } = e,
                           R = (0, I.Ay)(t),
                           L = d.default.getSessionId();
-                      if (null == R || null == L || D.get(t)?.location.id === s.id) return;
+                      if (null == R || null == L || b.get(t)?.location.id === s.id) return;
                       let y = (0, m.H)(s),
-                          b = c.A.getChannel(y),
-                          v = b?.getGuildId();
-                      if (null == _.default.getCurrentUser() || (null == v && !b?.isPrivate())) return;
+                          D = c.A.getChannel(y),
+                          v = D?.getGuildId();
+                      if (null == _.default.getCurrentUser() || (null == v && !D?.isPrivate())) return;
                       i = s;
                       let P = {
                           applicationId: t,
@@ -178,7 +178,7 @@ function X(e) {
                           proxyTicket: S,
                           renderInFramePool: O,
                       };
-                      (D.set(t, P),
+                      (b.set(t, P),
                           E._.dispatch(C.jej.OPEN_EMBEDDED_ACTIVITY, {
                               location: s,
                               applicationId: t,
@@ -217,7 +217,7 @@ function X(e) {
               J({ channelId: S ?? null, applicationId: r })),
         (t = y.length > 0 ? W : null),
         $(P, o.id).upsert(r, o.id, t),
-        null != (n = (0, m.H)(o)) && ($(v, n).upsert(r, o.id, t), $(b, K((0, m.D)(o))).upsert(r, o.id, t)));
+        null != (n = (0, m.H)(o)) && ($(v, n).upsert(r, o.id, t), $(D, K((0, m.D)(o))).upsert(r, o.id, t)));
 }
 function q(e) {
     e.activity_instances?.forEach((e) => {
@@ -225,7 +225,7 @@ function q(e) {
     });
 }
 function Q(e) {
-    (D.delete(e.applicationId), E._.dispatch(C.jej.RELEASE_ACTIVITY_WEB_VIEW));
+    (b.delete(e.applicationId), E._.dispatch(C.jej.RELEASE_ACTIVITY_WEB_VIEW));
 }
 function J(e) {
     let { applicationId: t, channelId: n } = e;
@@ -269,16 +269,16 @@ class Z extends r.Ay.PersistedStore {
         (e) => (delete e.surfacesToShowNewActivityIndicator, { ...e, dateRangesForSurfaces: {} }),
     ];
     getSelfEmbeddedActivityForChannel(e) {
-        return null == e ? null : (Array.from(D.values()).find((t) => (0, m.H)(t.location) === e) ?? null);
+        return null == e ? null : (Array.from(b.values()).find((t) => (0, m.H)(t.location) === e) ?? null);
     }
     getSelfEmbeddedActivityForLocation(e) {
-        return null == e ? null : (Array.from(D.values()).find((t) => t.location.id === e.id) ?? null);
+        return null == e ? null : (Array.from(b.values()).find((t) => t.location.id === e.id) ?? null);
     }
     getSelfEmbeddedActivities() {
-        return D;
+        return b;
     }
     getEmbeddedActivitiesForGuild(e) {
-        return b.get(e)?.getItems("visible") ?? R;
+        return D.get(e)?.getItems("visible") ?? R;
     }
     getEmbeddedActivitiesForChannel(e) {
         return v.get(e)?.getItems("visible") ?? R;
@@ -287,7 +287,7 @@ class Z extends r.Ay.PersistedStore {
         return P.get(e.id)?.getItems("visible") ?? R;
     }
     getEmbeddedActivitiesForGuildIncludingHidden(e) {
-        return b.get(e)?.getItems("all") ?? R;
+        return D.get(e)?.getItems("all") ?? R;
     }
     getEmbeddedActivitiesForChannelIncludingHidden(e) {
         return v.get(e)?.getItems("all") ?? R;
@@ -390,9 +390,9 @@ let ee = new Z(a.h, {
     },
     CONNECTION_OPEN_SUPPLEMENTAL: function (e) {
         let { guilds: t } = e;
-        (v.clear(), b.clear(), P.clear(), t.forEach((e) => q(e)));
+        (v.clear(), D.clear(), P.clear(), t.forEach((e) => q(e)));
         let n = d.default.getId();
-        for (let e of Array.from(D.values()))
+        for (let e of Array.from(b.values()))
             ee
                 .getEmbeddedActivitiesForLocationIncludingHidden(e.location)
                 .some((t) => t.applicationId === e.applicationId && t.launchId === e.launchId && t.userIds.has(n)) ||
@@ -408,7 +408,7 @@ let ee = new Z(a.h, {
             i = n?.getItems("all") ?? R;
         v.delete(t.id);
         let r = K(t.guild_id),
-            a = b.get(r);
+            a = D.get(r);
         (a?.removeWhere((e) => (0, m.H)(e.location) === t.id),
             i.forEach((e) => {
                 P.delete(e.location.id);
@@ -427,9 +427,9 @@ let ee = new Z(a.h, {
     },
     EMBEDDED_ACTIVITY_UPDATE_CONNECTED_PROXY_TICKET: function (e) {
         let { applicationId: t, proxyTicket: n } = e,
-            i = D.get(t);
+            i = b.get(t);
         if (null == i) return !1;
-        D.set(t, { ...i, proxyTicket: n });
+        b.set(t, { ...i, proxyTicket: n });
     },
     EMBEDDED_ACTIVITY_SET_PROXY_TICKET_REFRESHING: function (e) {
         let { applicationId: t, refreshing: n } = e;
@@ -449,8 +449,8 @@ let ee = new Z(a.h, {
     },
     EMBEDDED_ACTIVITY_CLOSE: function (e) {
         let { applicationId: t } = e,
-            n = D.get(t);
-        (D.delete(t), n?.location.id === i?.id && (i = void 0));
+            n = b.get(t);
+        (b.delete(t), n?.location.id === i?.id && (i = void 0));
     },
     EMBEDDED_ACTIVITY_UPDATE_POPOUT_WINDOW_LAYOUT: function (e) {
         let { layout: t } = e;
@@ -463,14 +463,14 @@ let ee = new Z(a.h, {
     LOCAL_ACTIVITY_UPDATE: function (e) {
         let { activity: t } = e;
         if (null == t) return !1;
-        let n = D.get(t.application_id ?? "");
+        let n = b.get(t.application_id ?? "");
         if (null == n) return !1;
-        D.set(n.applicationId, { ...n });
+        b.set(n.applicationId, { ...n });
     },
     EMBEDDED_ACTIVITY_SET_CONFIG: function (e) {
         let { applicationId: t, config: n } = e,
-            i = D.get(t);
-        null != i && D.set(i.applicationId, { ...i, config: n });
+            i = b.get(t);
+        null != i && b.set(i.applicationId, { ...i, config: n });
     },
     EMBEDDED_ACTIVITY_FETCH_SHELF: function (e) {
         let { guildId: t } = e,

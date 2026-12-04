@@ -2,8 +2,8 @@
     i2: () => g,
     fY: () => p,
     WV: () => P,
-    UX: () => b,
-    Yt: () => D,
+    UX: () => D,
+    Yt: () => b,
     vm: () => L,
     tW: () => N,
     lR: () => v,
@@ -224,11 +224,11 @@ function L(e) {
 function y(e) {
     return Math.min(Math.ceil(e), 4096);
 }
-function D(e, t) {
+function b(e, t) {
     let n = (0, o.A)();
     return n < 3 ? { width: e, height: t } : { width: e * n, height: t * n };
 }
-function b(e) {
+function D(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
     if (e.startsWith("blob:")) return e;
     let n = l.A.toURLSafe(e);
@@ -242,7 +242,7 @@ function b(e) {
 function v(e) {
     let { assetUrl: t, width: n, height: i } = e,
         r = (0, o.A)();
-    return b(t, { width: n * r, height: i * r, format: "webp" });
+    return D(t, { width: n * r, height: i * r, format: "webp" });
 }
 function P(e, t) {
     if (e.startsWith("blob:")) return e;

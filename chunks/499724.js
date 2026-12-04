@@ -64,7 +64,7 @@ let g = u.ej.create(),
 function y() {
     ((O = !1), (N = !0), (s = void 0), (C = !1));
 }
-function D() {
+function b() {
     return (
         null != i &&
         !N &&
@@ -76,7 +76,7 @@ function D() {
         r === m(i, E.A.settings)
     );
 }
-function b(e) {
+function D(e) {
     if (
         e.account_id !== f.default.getId() ||
         e.declarative_data_version < (g.versions?.dataVersion ?? 0) ||
@@ -177,10 +177,10 @@ class w extends c.Ay.PersistedStore {
         return null != this.applyingEdit;
     }
     get hasValidEffectiveSettings() {
-        return D();
+        return b();
     }
     get isEffectiveSettingsStale() {
-        return !D() || Date.now() - S > 3e5;
+        return !b() || Date.now() - S > 3e5;
     }
     get hasCompletedEffectiveSettingsFetch() {
         return O;
@@ -204,7 +204,7 @@ class w extends c.Ay.PersistedStore {
         return s === e;
     }
     getEffectiveSetting(e) {
-        if (D()) return Object.values(i.preferences).find((t) => t.setting_id === e);
+        if (b()) return Object.values(i.preferences).find((t) => t.setting_id === e);
     }
     getOptimisticSetting(e) {
         return d?.partialSettings.values[e] ?? o?.partialSettings.values[e];
@@ -219,7 +219,7 @@ class w extends c.Ay.PersistedStore {
         );
     }
     get effectiveDataVersion() {
-        return D() ? i?.declarative_data_version : void 0;
+        return b() ? i?.declarative_data_version : void 0;
     }
     get dataVersion() {
         return g.versions?.dataVersion ?? 0;
@@ -261,7 +261,7 @@ new w(_.h, {
             o = void 0;
             return;
         }
-        (null != t && (g = t), (o = void 0), null != r && null != a && a === l && b(r), i && P());
+        (null != t && (g = t), (o = void 0), null != r && null != a && a === l && D(r), i && P());
     },
     DECLARATIVE_NOTIFICATION_SETTINGS_EDIT: function (e) {
         let { edit: t, isApplying: n } = e;
@@ -308,7 +308,7 @@ new w(_.h, {
     EFFECTIVE_NOTIFICATION_SETTINGS_FETCH_SUCCESS: (e) => {
         let { requestId: t, snapshot: n } = e;
         if (t !== s) return !1;
-        ((O = !0), (C = !1), (s = void 0), b(n));
+        ((O = !0), (C = !1), (s = void 0), D(n));
     },
     EFFECTIVE_NOTIFICATION_SETTINGS_FETCH_FAILURE: (e) => {
         let { requestId: t } = e;

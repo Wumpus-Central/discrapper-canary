@@ -9,8 +9,8 @@ var i = n(477900),
     d = n(148355),
     m = n(71393),
     f = n(400041),
-    E = n(974504),
-    g = n(753670),
+    g = n(974504),
+    E = n(753670),
     h = n(792996),
     I = n(492479);
 function p(e) {
@@ -36,10 +36,10 @@ let A = s.memo(function (e) {
         u = r.bM.useStore((e) => e.inspectedExpressionPosition),
         m = t[u.rowIndex]?.[u.columnIndex],
         f = m?.type === c.op.STICKER ? m.sticker : null,
-        h = (0, g.A)(null != u.source ? f : null);
+        h = (0, E.A)(null != u.source ? f : null);
     if (null == m || null == u.source) return null;
     if (m.type === c.op.CREATE_STICKER)
-        return (0, i.jsx)(E.A, {
+        return (0, i.jsx)(g.A, {
             className: o,
             graphicPrimary: (0, i.jsx)("div", {
                 className: I.P,
@@ -49,14 +49,14 @@ let A = s.memo(function (e) {
         });
     if (null == f) return null;
     let { graphic: A, title: x } = p(f),
-        _ = (0, a.W$)(f, s, n) !== a.Ux.SENDABLE;
-    return (0, i.jsx)(E.A, {
+        y = (0, a.W$)(f, s, n) !== a.Ux.SENDABLE;
+    return (0, i.jsx)(g.A, {
         className: o,
         graphicPrimary: (0, i.jsx)(d.A, { isInteracting: !0, size: 40, sticker: f, disableAnimation: !0 }),
         graphicSecondary: A,
         titlePrimary: f.name,
         titleSecondary: x,
-        isLocked: _,
+        isLocked: y,
         glowColors: h,
     });
 });

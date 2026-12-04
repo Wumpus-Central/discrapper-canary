@@ -33,8 +33,8 @@ var _ = n(826745),
     R = n(442433),
     w = n(721768),
     O = n(555424),
-    M = n(723702),
-    P = n(677134),
+    P = n(723702),
+    M = n(677134),
     L = n(652215),
     D = n(650583);
 let U = /(\t|\s)/;
@@ -235,12 +235,12 @@ class V extends i.PureComponent {
         this.props.maybeShowAutocomplete();
     };
     handleContextMenu = (e) => {
-        M.isPlatformEmbedded &&
+        P.isPlatformEmbedded &&
             (0, R.L3)(
                 e,
                 async () => {
                     let { default: e } = await Promise.all([n.e(431917), n.e(342312)]).then(n.bind(n, 216603));
-                    return (t) => (0, l.jsx)(e, { ...t, text: (0, P.u)() });
+                    return (t) => (0, l.jsx)(e, { ...t, text: (0, M.u)() });
                 },
                 { align: "bottom", enableSpellCheck: !0 },
             );
@@ -451,7 +451,7 @@ function ew(e) {
     });
 }
 var eO = n(183531);
-function eM(e) {
+function eP(e) {
     let t,
         n,
         r,
@@ -476,8 +476,8 @@ function eM(e) {
             onFocus: _,
             onBlur: R,
             onKeyDown: w,
-            onKeyUp: M,
-            onTab: P,
+            onKeyUp: P,
+            onTab: M,
             onEnter: U,
             onSpace: V,
             onSubmit: H,
@@ -492,8 +492,8 @@ function eM(e) {
             allowNewLines: eb,
             "aria-owns": ek,
             "aria-expanded": ej,
-            "aria-haspopup": eM,
-            "aria-activedescendant": eP,
+            "aria-haspopup": eP,
+            "aria-activedescendant": eM,
             "aria-controls": eL,
             "aria-invalid": eD,
             "aria-describedby": eU,
@@ -863,8 +863,8 @@ function eM(e) {
             channel: g,
             disableEnterToSubmit: ep,
             onKeyDown: w,
-            onKeyUp: M,
-            onTab: P,
+            onKeyUp: P,
+            onTab: M,
             onEnter: U,
             onSpace: V,
             allowNewLines: eb,
@@ -1045,9 +1045,9 @@ function eM(e) {
                         renderExtraElement: e4,
                         renderExtraLeaf: e9,
                         "aria-owns": ek,
-                        "aria-haspopup": eM,
+                        "aria-haspopup": eP,
                         "aria-expanded": ej,
-                        "aria-activedescendant": eP,
+                        "aria-activedescendant": eM,
                         "aria-controls": eL,
                         "aria-labelledby": eV,
                         "aria-describedby": eU,
@@ -1060,7 +1060,7 @@ function eM(e) {
         ],
     });
 }
-var eP = n(495088);
+var eM = n(495088);
 new g.A("ChannelEditor.tsx");
 let eL = function () {
     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
@@ -1249,7 +1249,7 @@ class eD extends i.Component {
             { submitting: k, popup: j } = this.state,
             _ = {
                 channel: d,
-                className: s()(x, eP.Tg, { [eP.w5]: m, [eP.Rr]: n || k }),
+                className: s()(x, eM.Tg, { [eM.w5]: m, [eM.Rr]: n || k }),
                 id: S,
                 placeholder: this.getPlaceholder(),
                 required: y,
@@ -1272,10 +1272,10 @@ class eD extends i.Component {
                 onKeyDown: r,
                 onSubmit: o,
                 textAreaPaddingClassName: s()({
-                    [eP.H$]: h === A.oU.CREATE_FORUM_POST,
-                    [eP.g_]: h === A.oU.CUSTOM_GIFT,
-                    [eP.Yg]: h === A.oU.USER_PROFILE,
-                    [eP.$$]: h === A.oU.OVERLAY_INLINE_REPLY,
+                    [eM.H$]: h === A.oU.CREATE_FORUM_POST,
+                    [eM.g_]: h === A.oU.CUSTOM_GIFT,
+                    [eM.Yg]: h === A.oU.USER_PROFILE,
+                    [eM.$$]: h === A.oU.OVERLAY_INLINE_REPLY,
                 }),
                 spellcheckEnabled: f,
                 useNewSlashCommands: p,
@@ -1291,7 +1291,7 @@ class eD extends i.Component {
                 "aria-autocomplete": "list",
             },
             R = m
-                ? (0, l.jsx)(eM, {
+                ? (0, l.jsx)(eP, {
                       ref: this.ref,
                       ..._,
                       type: h,

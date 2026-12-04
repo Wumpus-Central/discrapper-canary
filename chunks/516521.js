@@ -29,32 +29,32 @@ function f(e, t, n) {
                 ref: L,
                 ...y
             } = a,
-            { scrollerRef: D, getScrollerState: b } = (0, d.A)(),
-            v = (0, c.A)(D, p);
+            { scrollerRef: b, getScrollerState: D } = (0, d.A)(),
+            v = (0, c.A)(b, p);
         r.useImperativeHandle(
             L,
-            () => ({ getScrollerNode: () => D.current, getScrollerState: b, ...(0, u.A)(D, b, v, p) }),
-            [D, b, p, v],
+            () => ({ getScrollerNode: () => b.current, getScrollerState: D, ...(0, u.A)(b, D, v, p) }),
+            [b, D, p, v],
         );
-        let P = (0, _.A)({ scrollbarGutter: S, orientation: p, className: h, scrollerRef: D }),
+        let P = (0, _.A)({ scrollbarGutter: S, orientation: p, className: h, scrollerRef: b }),
             M = !1 === S || "vertical" !== p ? void 0 : "stable" === S ? A.x2 : A.GV;
         return O
             ? (0, i.jsx)(l.B, {
                   gap: C,
-                  ref: D,
+                  ref: b,
                   className: s()(h, M, { [e]: !0, [t]: g, [n]: T }),
                   style: (0, E.Ay)(N, p, m),
                   dir: I,
                   ...y,
-                  children: (0, i.jsxs)(o.t, { disableFocusRingScope: R, containerRef: D, children: [f, P] }),
+                  children: (0, i.jsxs)(o.t, { disableFocusRingScope: R, containerRef: b, children: [f, P] }),
               })
             : (0, i.jsx)("div", {
-                  ref: D,
+                  ref: b,
                   className: s()(h, M, { [e]: !0, [t]: g, [n]: T }),
                   style: (0, E.Ay)(N, p, m),
                   dir: I,
                   ...y,
-                  children: (0, i.jsxs)(o.t, { disableFocusRingScope: R, containerRef: D, children: [f, P] }),
+                  children: (0, i.jsxs)(o.t, { disableFocusRingScope: R, containerRef: b, children: [f, P] }),
               });
     };
 }

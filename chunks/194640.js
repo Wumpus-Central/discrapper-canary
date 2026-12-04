@@ -30,7 +30,7 @@ var l = n(477900),
     R = n(682901),
     w = n(792996),
     O = n(38134);
-function M(e) {
+function P(e) {
     let { className: t, onLearnMore: n } = e,
         i = (0, j.A)({ location: "message_length_banner_cta", fallback: w.intl.string(w.t.pj0XBN) });
     return (0, l.jsx)("div", {
@@ -55,7 +55,7 @@ function M(e) {
         }),
     });
 }
-var P = n(845210);
+var M = n(845210);
 function L() {
     (0, E.mM)(async () => {
         let { default: e } = await Promise.all([n.e(235257), n.e(66920)]).then(n.bind(n, 220763));
@@ -79,23 +79,23 @@ function D(e) {
             (0, A.sq)(_.U7l.PREMIUM_UPSELL_VIEWED, h, () => (0, I.uq)("longer messages inline")));
     }, [a, h]),
     r && !n)
-        ? (0, l.jsx)(M, { className: t, onLearnMore: L })
+        ? (0, l.jsx)(P, { className: t, onLearnMore: L })
         : n
           ? (0, l.jsx)(y.D, {
-                className: P.e7,
+                className: M.e7,
                 onClick: () => L(),
                 children: (0, l.jsx)(u.m, {
                     text: w.intl.string(w.t["+eFIjX"]),
                     position: "top",
-                    children: (0, l.jsx)(c.NitroWheelIcon, { size: "md", color: "currentColor", className: P.M2 }),
+                    children: (0, l.jsx)(c.NitroWheelIcon, { size: "md", color: "currentColor", className: M.M2 }),
                 }),
             })
           : (0, l.jsxs)("div", {
-                className: s()(P.zr, t),
+                className: s()(M.zr, t),
                 children: [
-                    (0, l.jsx)(c.NitroWheelIcon, { size: "md", className: P.M2, color: C.k0.PREMIUM_TIER_2 }),
+                    (0, l.jsx)(c.NitroWheelIcon, { size: "md", className: M.M2, color: C.k0.PREMIUM_TIER_2 }),
                     (0, l.jsx)(d.E, {
-                        className: P.Qq,
+                        className: M.Qq,
                         variant: "body-sm/normal",
                         children: w.intl.format(w.t.BNAIBU, { onLearnMore: L }),
                     }),
@@ -126,7 +126,7 @@ function W(e) {
         { analyticsLocations: R } = (0, f.Ay)(m.A.CHARACTER_COUNT),
         { isVisible: O } = (0, U.A)({ type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r });
     if (!O) return null;
-    let M = k >= 0;
+    let P = k >= 0;
     return (0, l.jsx)(f.f5, {
         value: R,
         children: (0, l.jsxs)("div", {
@@ -135,7 +135,7 @@ function W(e) {
                 (0, l.jsxs)("div", {
                     className: V.SW,
                     children: [
-                        N && M
+                        N && P
                             ? (0, l.jsx)(u.m, {
                                   text: w.intl.formatToPlainString(w.t.vcvHa0, { maxLength: I }),
                                   position: "top",
@@ -155,7 +155,7 @@ function W(e) {
                                       variant: "body-sm/semibold",
                                       tabularNumbers: !0,
                                       "aria-hidden": !0,
-                                      color: M ? "text-default" : "text-feedback-critical",
+                                      color: P ? "text-default" : "text-feedback-critical",
                                       children: k,
                                   }),
                               }),

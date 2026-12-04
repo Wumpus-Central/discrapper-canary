@@ -1,4 +1,4 @@
-(n.d(t, { DH: () => eN, Ay: () => ew }), n(321073));
+(n.d(t, { DH: () => ew, Ay: () => eN }), n(321073));
 var i = n(477900),
     r = n(582128),
     l = n(503698),
@@ -20,29 +20,29 @@ var i = n(477900),
     I = n(734057),
     v = n(309010),
     j = n(485296),
-    C = n(287809),
-    y = n(977997),
+    y = n(287809),
+    C = n(977997),
     T = n(607567),
     b = n(373954),
     _ = n(403362),
-    N = n(996439),
-    w = n(9320),
+    w = n(996439),
+    N = n(9320),
     R = n(810412),
     O = n(412477),
     M = n(887287),
     D = n(243612),
-    k = n(156150),
-    z = n(778712),
+    z = n(156150),
+    k = n(778712),
     P = n(604121),
     V = n(97808),
     L = n(939249),
     G = n(265872),
     U = n(442433),
     F = n(391973),
-    H = n(401843),
-    Y = n(765671),
-    Z = n(964486),
-    W = n(775602),
+    Y = n(401843),
+    H = n(765671),
+    W = n(964486),
+    Z = n(775602),
     X = n(66004),
     B = n(556525),
     q = n(384077),
@@ -116,15 +116,15 @@ var el = n(534400),
 function ep(e) {
     switch (e) {
         case et.OSZ.LARGE:
-            return z._3.SIZE_32;
+            return k._3.SIZE_32;
         case et.OSZ.SMALL:
-            return z._3.SIZE_24;
+            return k._3.SIZE_24;
         default:
-            return z._3.SIZE_32;
+            return k._3.SIZE_32;
     }
 }
 function ef(e) {
-    return z.vC[e].size;
+    return k.vC[e].size;
 }
 function ex() {
     return n
@@ -148,7 +148,7 @@ function eS(e, t) {
         [l, s] = r.useState(!1),
         [a, o] = r.useState(!0);
     return (
-        (0, Z.Ay)(() => {
+        (0, W.Ay)(() => {
             n &&
                 !t &&
                 (o(!1),
@@ -156,7 +156,7 @@ function eS(e, t) {
                     s(!0);
                 }, 16));
         }),
-        (0, Z.Ay)(() => {
+        (0, W.Ay)(() => {
             let e = setTimeout(() => {
                 (i(!1),
                     setTimeout(() => {
@@ -184,11 +184,11 @@ let eI = r.memo(function (e) {
                 hideConnectedAnimation: m,
                 setHideConnectedAnimation: g,
             } = eS(n, l),
-            { ref: p, width: f } = (0, Y.Ay)(),
-            x = (0, a.bG)([W.Ay], () => W.Ay.useReducedMotion),
+            { ref: p, width: f } = (0, H.Ay)(),
+            x = (0, a.bG)([Z.Ay], () => Z.Ay.useReducedMotion),
             A = h ? "entering" : "exiting",
-            { width: E } = (0, k.useSpring)({ ...eA[A], width: c ? f : d }),
-            { opacity: S } = (0, k.useSpring)({
+            { width: E } = (0, z.useSpring)({ ...eA[A], width: c ? f : d }),
+            { opacity: S } = (0, z.useSpring)({
                 ...eE[A],
                 opacity: +!!c,
                 onRest: () => {
@@ -197,7 +197,7 @@ let eI = r.memo(function (e) {
             }),
             I = r.useMemo(() => (m || x ? "none" : "block"), [m, x]),
             v = !x && !(m && (0, q.lT)());
-        return (0, i.jsx)(k.animated.div, {
+        return (0, i.jsx)(z.animated.div, {
             className: s()(eg.rH, { [eg.pG]: u }),
             style: { width: E, opacity: S, display: I },
             children: (0, i.jsxs)("div", {
@@ -234,7 +234,7 @@ let eI = r.memo(function (e) {
         });
     }),
     ej = r.memo(V.eu),
-    eC = r.memo(function (e) {
+    ey = r.memo(function (e) {
         let {
                 channel: t,
                 flipped: n = !1,
@@ -249,30 +249,30 @@ let eI = r.memo(function (e) {
                 context: A,
                 guildId: I,
                 isSettingsPreview: v = !1,
-                voiceState: C,
+                voiceState: y,
                 showStreamPreview: T,
                 onShowStreamPreview: b,
                 onWatchStream: _,
-                connectedOn: w,
+                connectedOn: N,
                 ref: O,
             } = e,
             M = (0, a.bG)([S.default], () => S.default.getId() === d.id, [d.id]),
-            { ref: D, width: k } = (0, Y.Ay)(),
-            { showConnectedAnimation: P } = eS(w, v),
-            V = C?.sessionId,
+            { ref: D, width: z } = (0, H.Ay)(),
+            { showConnectedAnimation: P } = eS(N, v),
+            V = y?.sessionId,
             U = t.id,
             F = d.id,
-            [Z] = (0, a.bG)(
-                [y.A],
+            [W] = (0, a.bG)(
+                [C.A],
                 () => [
-                    y.A.getVoiceStateForChannel(U, F) ?? y.A.getVoiceStateForSession(F, V),
-                    y.A.getVoiceStateVersion(),
+                    C.A.getVoiceStateForChannel(U, F) ?? C.A.getVoiceStateForSession(F, V),
+                    C.A.getVoiceStateVersion(),
                 ],
                 [U, F, V],
-                N.D,
+                w.D,
             ),
-            W = (0, ea.oN)(),
-            X = v ? C : (0, ea.Nd)(Z ?? C, W),
+            Z = (0, ea.oN)(),
+            X = v ? y : (0, ea.Nd)(W ?? y, Z),
             [q, K, J] = (0, a.yK)(
                 [eu.Ay],
                 () =>
@@ -293,7 +293,7 @@ let eI = r.memo(function (e) {
                 },
                 [d.id],
             ),
-            $ = v && C?.discoverable,
+            $ = v && y?.discoverable,
             ee = (0, u.A)({ userId: d.id, context: A }) || $,
             en = (0, a.bG)([p.A], () => p.A.isUserPlayingSounds(d.id)),
             ei = ee || en,
@@ -308,7 +308,7 @@ let eI = r.memo(function (e) {
                         user: d,
                         channel: t,
                         onWatch: () => {
-                            null != es && ((0, H.A9)(es, { forceMultiple: !0, noFocus: !0 }), ec(), _(es ?? null));
+                            null != es && ((0, Y.A9)(es, { forceMultiple: !0, noFocus: !0 }), ec(), _(es ?? null));
                         },
                         onAction: () => _,
                         previewIsOpen: T,
@@ -328,8 +328,8 @@ let eI = r.memo(function (e) {
             }, [l, b, ed, d]),
             eA = l || v,
             eE = r.useMemo(() => ep(g), [g]),
-            eC = r.useMemo(() => ef(eE), [eE]),
-            ey = r.useMemo(() => d.getAvatarURL(I, eC), [d, I, eC]),
+            ey = r.useMemo(() => ef(eE), [eE]),
+            eC = r.useMemo(() => d.getAvatarURL(I, ey), [d, I, ey]),
             eT = (0, a.bG)([j.A], () => j.A.getVoiceVolume(F));
         return (m === et.f5z.ONLY_WHILE_SPEAKING && eA && !ee) || null == X
             ? null
@@ -398,16 +398,16 @@ let eI = r.memo(function (e) {
                         !M &&
                             (0, i.jsx)(eI, {
                                 nick: c,
-                                connectedOn: w,
+                                connectedOn: N,
                                 isSettingsPreview: v,
-                                voiceBackgroundWidth: k,
+                                voiceBackgroundWidth: z,
                                 rightAlign: !0,
                             }),
                         (0, i.jsx)(ej, {
                             className: s()(eg.my, { [eg.yS]: -1 / 0 === eT }),
                             size: eE,
-                            src: ey,
-                            voiceStatus: (0, z.n$)(ee, en),
+                            src: eC,
+                            voiceStatus: (0, k.n$)(ee, en),
                             voiceDb: eT,
                             speakingStylesConfig: {
                                 spreadDirection: B.O.INSET_ONLY,
@@ -416,7 +416,7 @@ let eI = r.memo(function (e) {
                             },
                             "aria-hidden": !0,
                         }),
-                        (0, i.jsx)(ev, { avatarSize: eC, userId: d.id, channelId: t.id, guildId: t.getGuildId() }),
+                        (0, i.jsx)(ev, { avatarSize: ey, userId: d.id, channelId: t.id, guildId: t.getGuildId() }),
                     ],
                 })
               : (0, i.jsxs)(L.D, {
@@ -430,8 +430,8 @@ let eI = r.memo(function (e) {
                         (0, i.jsx)(ej, {
                             className: s()(eg.my, { [eg.yS]: -1 / 0 === eT }),
                             size: eE,
-                            src: ey,
-                            voiceStatus: (0, z.n$)(ee, en),
+                            src: eC,
+                            voiceStatus: (0, k.n$)(ee, en),
                             voiceDb: eT,
                             speakingStylesConfig: {
                                 spreadDirection: B.O.INSET_ONLY,
@@ -441,7 +441,7 @@ let eI = r.memo(function (e) {
                             "aria-hidden": !0,
                         }),
                         !M &&
-                            (0, i.jsx)(eI, { nick: c, connectedOn: w, isSettingsPreview: v, voiceBackgroundWidth: k }),
+                            (0, i.jsx)(eI, { nick: c, connectedOn: N, isSettingsPreview: v, voiceBackgroundWidth: z }),
                         eA && (h === et.pwA.NEVER || (!ee && h === et.pwA.ONLY_WHILE_SPEAKING))
                             ? null
                             : (0, i.jsx)(G.Y, {
@@ -498,7 +498,7 @@ let eI = r.memo(function (e) {
                     ],
                 });
     }),
-    ey = r.memo(function (e) {
+    eC = r.memo(function (e) {
         let {
                 widgetId: t,
                 channel: l,
@@ -516,10 +516,10 @@ let eI = r.memo(function (e) {
             { user: f, member: x, voiceState: A, connectedOn: E } = s,
             [S, I] = r.useState(null),
             [v, j] = r.useState(null);
-        function C(e) {
+        function y(e) {
             I(e);
         }
-        function y(e, t) {
+        function C(e, t) {
             m ||
                 (0, U.L3)(e, async () => {
                     let { default: e } = await Promise.all([
@@ -600,7 +600,7 @@ let eI = r.memo(function (e) {
                 onRequestClose: () => j(null),
                 spacing: 24,
                 children: () =>
-                    (0, i.jsx)(eC, {
+                    (0, i.jsx)(ey, {
                         ref: p,
                         guildId: l?.guild_id,
                         user: f,
@@ -612,12 +612,12 @@ let eI = r.memo(function (e) {
                         displayUserMode: o,
                         size: c,
                         locked: b,
-                        onContextMenu: y,
-                        onClick: y,
+                        onContextMenu: C,
+                        onClick: C,
                         context: g,
                         channel: l,
                         showStreamPreview: f.id === S,
-                        onShowStreamPreview: C,
+                        onShowStreamPreview: y,
                         onWatchStream: T,
                         isSettingsPreview: m,
                     }),
@@ -628,18 +628,18 @@ let eI = r.memo(function (e) {
 n(392164);
 var eT = n(731854);
 function eb(e) {
-    let t = (e ?? 0) % w.A.DEFAULT_AVATARS.length;
-    return w.A.DEFAULT_AVATARS[t];
+    let t = (e ?? 0) % N.A.DEFAULT_AVATARS.length;
+    return N.A.DEFAULT_AVATARS[t];
 }
 function e_(e) {
     let { hiddenVoiceStates: t, voiceStateMap: n, size: r, locked: l, flipped: d } = e,
         u = ef(r),
         c = (0, a.yK)(
-            [C.default, I.A],
+            [y.default, I.A],
             () =>
                 t
                     .map((e) => {
-                        let t = C.default.getUser(e);
+                        let t = y.default.getUser(e);
                         if (null == t) return;
                         let i = I.A.getChannel(n.get(e)?.voiceState.channelId);
                         return t.getAvatarURL(i?.getGuildId(), u, !1);
@@ -666,7 +666,7 @@ function e_(e) {
         ],
     });
 }
-let eN = r.memo(function (e) {
+let ew = r.memo(function (e) {
     let {
             id: t,
             context: n = eT.x.DEFAULT,
@@ -693,8 +693,8 @@ let eN = r.memo(function (e) {
             [s],
         ),
         [v, j] = s,
-        C = j.length > 0 && null != n && null != l && (!c || h),
-        y = (0, a.yK)(
+        y = j.length > 0 && null != n && null != l && (!c || h),
+        C = (0, a.yK)(
             [E.A],
             () =>
                 Array.from(I)
@@ -704,19 +704,19 @@ let eN = r.memo(function (e) {
             [m, I],
         );
     r.useEffect(() => {
-        C &&
+        y &&
             (0, R.Y)(et.uss.VOICE_V3, {
                 locked: b.default.isInstanceLocked(),
                 shownUserIds: Array.from(I),
-                liveUserIds: y,
+                liveUserIds: C,
                 contentInventoryIds: [],
             });
-    }, [I, y, C]);
+    }, [I, C, y]);
     let T = -1 !== S ? j.slice(0, S) : j,
-        N = -1 !== S ? j.slice(S) : [],
-        w = v.get(N[0]),
+        w = -1 !== S ? j.slice(S) : [],
+        N = v.get(w[0]),
         M = u === et.f5z.ALWAYS && -1 !== S;
-    return C
+    return y
         ? (0, i.jsxs)("div", {
               className: eg.h8,
               children: [
@@ -725,7 +725,7 @@ let eN = r.memo(function (e) {
                       return null == r
                           ? null
                           : (0, i.jsx)(
-                                ey,
+                                eC,
                                 {
                                     sortedVoiceState: r,
                                     channel: l,
@@ -743,12 +743,12 @@ let eN = r.memo(function (e) {
                             );
                   }),
                   M &&
-                      1 === N.length &&
-                      null != w &&
+                      1 === w.length &&
+                      null != N &&
                       (0, i.jsx)(
-                          ey,
+                          eC,
                           {
-                              sortedVoiceState: w,
+                              sortedVoiceState: N,
                               channel: l,
                               widgetId: t,
                               flipped: !x,
@@ -760,18 +760,18 @@ let eN = r.memo(function (e) {
                               displayUserMode: u,
                               locked: c,
                           },
-                          N[0],
+                          w[0],
                       ),
                   M &&
-                      N.length > 1 &&
-                      (0, i.jsx)(e_, { hiddenVoiceStates: N, voiceStateMap: v, size: ep(A), locked: c, flipped: !x }),
+                      w.length > 1 &&
+                      (0, i.jsx)(e_, { hiddenVoiceStates: w, voiceStateMap: v, size: ep(A), locked: c, flipped: !x }),
               ],
           })
         : c || !g
           ? null
           : (0, i.jsx)(O.g, { emptyText: em.intl.string(em.t.hEh0l1), icon: d.VoiceNormalIcon });
 });
-function ew(e) {
+function eN(e) {
     let { isSettingsPreview: t } = e,
         n = (0, a.bG)([v.Ay, I.A], () => I.A.getChannel(v.Ay.getVoiceChannelId())),
         l = (0, m.Ay)(n),
@@ -788,7 +788,7 @@ function ew(e) {
                               : [T.Ay.getVoiceStatesForChannel(e), T.Ay.getVoiceStateVersion(e.getGuildId())];
                     },
                     [],
-                    N.D,
+                    w.D,
                 ),
                 l = (0, A.$n)(n?.id, i),
                 s = r.useMemo(() => new Map(l.map((e) => [e.user.id, e])), [l]),
@@ -796,7 +796,7 @@ function ew(e) {
             return [
                 s,
                 (0, a.yK)(
-                    [y.A, v.Ay, j.A, p.A],
+                    [C.A, v.Ay, j.A, p.A],
                     () => {
                         let n = Array.from(
                             new Set(
@@ -810,7 +810,7 @@ function ew(e) {
                         let i = new Map();
                         for (let t of n) {
                             let n = (0, u.R)({ userId: t, checkSoundSharing: !0, checkIsMuted: !0, context: e }, [
-                                    y.A,
+                                    C.A,
                                     v.Ay,
                                     j.A,
                                     p.A,
@@ -840,7 +840,7 @@ function ew(e) {
         o = (0, a.bG)([E.A], () => E.A.getStreamerActiveStreamMetadata()),
         d = (0, D.b4)(),
         h = (0, c.h)(d?.id),
-        C = (0, a.cf)([E.A, b.default, M.A], () => {
+        y = (0, a.cf)([E.A, b.default, M.A], () => {
             let e = E.A.getCurrentUserActiveStream();
             return {
                 displayUserMode: b.default.getDisplayUserMode(),
@@ -850,8 +850,8 @@ function ew(e) {
                 stream: e,
             };
         });
-    return (0, i.jsx)(eN, {
-        ...C,
+    return (0, i.jsx)(ew, {
+        ...y,
         application: h,
         ...e,
         overlayVoiceStates: s,
@@ -859,7 +859,7 @@ function ew(e) {
         guildId: n?.guild_id,
         title: l ?? "",
         streamMetadata: o,
-        streamApplication: C.streamApplication ?? { id: null, name: o?.sourceName },
+        streamApplication: y.streamApplication ?? { id: null, name: o?.sourceName },
         isSettingsPreview: t,
     });
 }

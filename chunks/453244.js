@@ -26,8 +26,8 @@ var o = n(503698),
     R = n(775121),
     L = n(775602),
     y = n(400492),
-    D = n(188567),
-    b = n(652215),
+    b = n(188567),
+    D = n(652215),
     v = n(946990);
 function P() {
     return (0, i.jsxs)(
@@ -131,7 +131,7 @@ class U extends r.PureComponent {
     state = { explosions: 0, visible: !1 };
     componentDidMount() {
         (this.setTimeout(() => {
-            (this.setState({ visible: !0 }), D._.dispatch(b.jej.SHAKE_APP, { duration: 2400 }));
+            (this.setState({ visible: !0 }), b._.dispatch(D.jej.SHAKE_APP, { duration: 2400 }));
         }, 1800),
             this.setTimeout(this.createExplosion, 1800));
     }
@@ -289,14 +289,14 @@ class j extends r.PureComponent {
     lastInputedKeys = [];
     componentDidMount() {
         ((this.lastInputedKeys = []),
-            D._.subscribe(b.jej.SCROLL_PAGE_UP, this.scrollPageUp),
-            D._.subscribe(b.jej.SCROLL_PAGE_DOWN, this.scrollPageDown),
+            b._.subscribe(D.jej.SCROLL_PAGE_UP, this.scrollPageUp),
+            b._.subscribe(D.jej.SCROLL_PAGE_DOWN, this.scrollPageDown),
             window.addEventListener("keydown", this.handleKeyDown, { capture: !0 }),
             window.addEventListener("keyup", this.handleKeyUp, { capture: !0 }));
     }
     componentWillUnmount() {
-        (D._.unsubscribe(b.jej.SCROLL_PAGE_UP, this.scrollPageUp),
-            D._.unsubscribe(b.jej.SCROLL_PAGE_DOWN, this.scrollPageDown),
+        (b._.unsubscribe(D.jej.SCROLL_PAGE_UP, this.scrollPageUp),
+            b._.unsubscribe(D.jej.SCROLL_PAGE_DOWN, this.scrollPageDown),
             window.removeEventListener("keydown", this.handleKeyDown, { capture: !0 }),
             window.removeEventListener("keyup", this.handleKeyUp, { capture: !0 }));
     }
@@ -340,11 +340,11 @@ class j extends r.PureComponent {
         if (
             (this.lastInputedKeys.push(e.keyCode),
             (this.lastInputedKeys = this.lastInputedKeys.slice(-5)),
-            this.lastInputedKeys[0] === b.Ks6.H &&
-                this.lastInputedKeys[1] === b.Ks6.H &&
-                this.lastInputedKeys[2] === b.Ks6.ARROW_RIGHT &&
-                this.lastInputedKeys[3] === b.Ks6.N &&
-                this.lastInputedKeys[4] === b.Ks6.K &&
+            this.lastInputedKeys[0] === D.Ks6.H &&
+                this.lastInputedKeys[1] === D.Ks6.H &&
+                this.lastInputedKeys[2] === D.Ks6.ARROW_RIGHT &&
+                this.lastInputedKeys[3] === D.Ks6.N &&
+                this.lastInputedKeys[4] === D.Ks6.K &&
                 this.props.activateRagingDemon(),
             this.props.keyboardModeEnabled)
         )

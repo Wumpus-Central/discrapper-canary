@@ -25,8 +25,8 @@ var r = n(503698),
     R = n(80051),
     L = n(970636),
     y = n(24898),
-    D = n(646865),
-    b = n(795816),
+    b = n(646865),
+    D = n(795816),
     v = n(104171),
     P = n(47294),
     M = n(735168),
@@ -175,7 +175,7 @@ n.d(
                                 basis: "50%",
                                 align: h.A.Align.CENTER,
                                 children: [
-                                    v || (0, D.f)()
+                                    v || (0, b.f)()
                                         ? null
                                         : (0, i.jsx)(O.A, {
                                               className: x.BD,
@@ -188,7 +188,7 @@ n.d(
                                                                   (0, M.A)({
                                                                       windowKey: U.MLl.CHANNEL_CALL_POPOUT,
                                                                       openWindow: () => p.d8(t),
-                                                                      refreshProxyTicket: () => (0, b.od)(n, t.id),
+                                                                      refreshProxyTicket: () => (0, D.od)(n, t.id),
                                                                   }),
                                                           }));
                                               },

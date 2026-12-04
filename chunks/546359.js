@@ -25,8 +25,8 @@ let T = { key: "active_now", type: m.ik.ACTIVE_NOW },
     R = !0,
     L = !1,
     y = new Map(),
-    D = new Map(),
-    b = [],
+    b = new Map(),
+    D = [],
     v = null;
 function P(e) {
     if (!_.A.isFriend(e)) return null;
@@ -107,7 +107,7 @@ function F(e) {
         rows: [],
         snapshot: null,
     };
-    return (D.set(t.key, t), I.Yr(b, t, g.Ut), (v = null), t);
+    return (b.set(t.key, t), I.Yr(D, t, g.Ut), (v = null), t);
 }
 function B(e, t) {
     let n = e.groupsByChannelId.get(t);
@@ -121,20 +121,20 @@ function B(e, t) {
 }
 function V(e) {
     let t = !1;
-    for (let n of b) {
+    for (let n of D) {
         let i = n.groupsByChannelId.get(e);
         null != i && ((i.snapshot = null), k(n), (t = !0));
     }
     return t;
 }
 function H() {
-    for (let e of (D.clear(), (b = []), (v = null), y.values())) {
+    for (let e of (b.clear(), (D = []), (v = null), y.values())) {
         let t = M(e, O),
-            n = D.get(t.key) ?? F(t),
+            n = b.get(t.key) ?? F(t),
             i = U(e);
         null != i ? B(n, i).rows.push(e) : n.rows.push(e);
     }
-    for (let e of b) {
+    for (let e of D) {
         let t = x(e);
         for (let n of (e.rows.sort(t), e.groups)) n.rows.sort(t);
     }
@@ -188,7 +188,7 @@ function Y() {
 }
 function K() {
     let e = L;
-    return ((L = !1), y.clear(), D.clear(), (b = []), (v = null), e);
+    return ((L = !1), y.clear(), b.clear(), (D = []), (v = null), e);
 }
 function $(e) {
     let t = y.get(e),
@@ -199,7 +199,7 @@ function $(e) {
             (function (e) {
                 let t,
                     n = M(e, O),
-                    i = D.get(n.key);
+                    i = b.get(n.key);
                 if (null == i) return;
                 let r = x(i),
                     a = U(e);
@@ -214,13 +214,13 @@ function $(e) {
                 (k(i),
                     0 === i.rows.length &&
                         0 === i.groups.length &&
-                        (D.delete(i.key), -1 !== (t = b.indexOf(i)) && b.splice(t, 1), (v = null)));
+                        (b.delete(i.key), -1 !== (t = D.indexOf(i)) && D.splice(t, 1), (v = null)));
             })(t),
         null != n
             ? (y.set(e, n),
               !(function (e) {
                   let t = M(e, O),
-                      n = D.get(t.key) ?? F(t),
+                      n = b.get(t.key) ?? F(t),
                       i = x(n),
                       r = U(e);
                   if (null != r) {
@@ -292,7 +292,7 @@ class ee extends r.Ay.PersistedStore {
         return R;
     }
     getSections() {
-        return (Y(), null == v && (v = 0 === b.length ? C : b.map(j)), v);
+        return (Y(), null == v && (v = 0 === D.length ? C : D.map(j)), v);
     }
     getRow(e) {
         return (Y(), y.get(e));
@@ -351,7 +351,7 @@ let et = new ee(s.h, {
                     (e =
                         (function (e) {
                             let t = !1;
-                            for (let n of b) {
+                            for (let n of D) {
                                 let i = !1;
                                 for (let t of n.groups)
                                     d.A.getChannel(t.channelId)?.getGuildId() === e && ((t.snapshot = null), (i = !0));

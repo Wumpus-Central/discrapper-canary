@@ -31,7 +31,7 @@ n.d(
                     floatingStyles: R,
                     getFloatingProps: L,
                     getReferenceProps: y,
-                    transitionStyles: D,
+                    transitionStyles: b,
                 } = (0, l.G)();
             return (0, i.jsxs)(a.iS, {
                 ...c,
@@ -61,7 +61,7 @@ n.d(
                         (0, i.jsx)("div", {
                             ref: O.setFloating,
                             className: o.S_,
-                            style: { ...R, ...D },
+                            style: { ...R, ...b },
                             ...L(),
                             children: (0, i.jsx)(a.X2, {
                                 renderListItem: (e) => (0, i.jsx)(s.c, { ...e }),

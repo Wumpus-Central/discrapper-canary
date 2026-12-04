@@ -25,8 +25,8 @@ var i,
     R = n(73153),
     L = n(157559),
     y = n(894539),
-    D = n(124838);
-let b = (0, n(400845).Ay)({
+    b = n(124838);
+let D = (0, n(400845).Ay)({
     kind: "user",
     name: "2026-05-ios-video-stabilization",
     defaultConfig: { mode: "off" },
@@ -626,7 +626,7 @@ function ey(e, t) {
         })(e.outputDevices[e.outputDeviceId]),
     };
 }
-class eD {
+class eb {
     timestampProducer;
     experiment = eR();
     current = ey(eL(), this.experiment.enabled);
@@ -810,7 +810,7 @@ class eD {
             n.overrideSource !== eT.u.NONE && ((this.lastOverrideSource = n.overrideSource), (this.anyOverride = !0)));
     }
 }
-var eb = n(967347),
+var eD = n(967347),
     ev =
         (((s = {}).Fma = "fma"),
         (s.Aes = "aes"),
@@ -931,8 +931,8 @@ let e5 = (0, B.mj)({
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var e7 = n(111162),
-    e4 = n(927813);
+var e4 = n(111162),
+    e7 = n(927813);
 function e8() {}
 var e9 =
     (((l = {})[(l.AUTHENTICATION_FAILED = 4004)] = "AUTHENTICATION_FAILED"),
@@ -947,9 +947,9 @@ var e9 =
     (l[(l.DAVE_DOWNGRADE_REFUSED = 4804)] = "DAVE_DOWNGRADE_REFUSED"),
     (l[(l.DAVE_INVALID_MESSAGE = 4805)] = "DAVE_INVALID_MESSAGE"),
     l);
-let te = 20 * e4.A.Millis.SECOND,
-    tt = +e4.A.Millis.MINUTE,
-    tn = 5 * e4.A.Millis.SECOND;
+let te = 20 * e7.A.Millis.SECOND,
+    tt = +e7.A.Millis.MINUTE,
+    tn = 5 * e7.A.Millis.SECOND;
 function ti(e) {
     return e.map((e) => ({
         name: e.name,
@@ -1122,7 +1122,7 @@ class tl extends N.A {
                 if (
                     (this.emit("receive-message", i, a),
                     r && (this.lastRecvSeqNum = r),
-                    e7.default.isLoggingGatewayEvents)
+                    e4.default.isLoggingGatewayEvents)
                 )
                     if (a instanceof Uint8Array) {
                         let e = [...a].map((e) => e.toString(16).padStart(2, "0")).join("");
@@ -1289,7 +1289,7 @@ class tl extends N.A {
             n = this.webSocket;
         if (null == n || n.readyState !== WebSocket.OPEN) return;
         let i = JSON.stringify({ op: e, d: t });
-        (e7.default.isLoggingGatewayEvents && this.logger.info(`<~ ${i}`), this.emit("send-message", e, t));
+        (e4.default.isLoggingGatewayEvents && this.logger.info(`<~ ${i}`), this.emit("send-message", e, t));
         try {
             n.send(i);
         } catch (e) {}
@@ -1602,8 +1602,8 @@ var to = n(4511),
     t_ = n(590087);
 let tE = { any: 100 },
     tA = { any: 0 },
-    tf = 30 * e4.A.Millis.SECOND,
-    th = 120 * e4.A.Millis.SECOND,
+    tf = 30 * e7.A.Millis.SECOND,
+    th = 120 * e7.A.Millis.SECOND,
     tI = -1 !== (0, tc.EL)();
 var tp = (((d = {}).UserSSRCUpdate = "user-ssrc-update"), (d.Update = "update"), d);
 function tm(e) {
@@ -1916,7 +1916,7 @@ function ty(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 0;
     return null != e ? Math.round(e) : t;
 }
-class tD {
+class tb {
     _networkStats;
     _lastSampleTimestamp;
     constructor() {
@@ -1962,7 +1962,7 @@ class tD {
             (this._lastSampleTimestamp = e));
     }
 }
-var tb = n(166929);
+var tD = n(166929);
 function tv(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 0;
     return null != e ? Math.round(e) : t;
@@ -1971,7 +1971,7 @@ var tP = (((c = {}).FpsUpdate = "fps-update"), c);
 class tM extends N.A {
     connection;
     timestampProducer;
-    networkQuality = new tD();
+    networkQuality = new tb();
     paused;
     pausedCount = 0;
     zeroReceivers;
@@ -2039,11 +2039,11 @@ class tM extends N.A {
         ((this.streamStart = this.timestampProducer.now()), this.connection.on(C.yq.Stats, this.sampleStats));
     }
     setOutboundSsrc(e) {
-        null == this.outboundStats[e] && (this.outboundStats[e] = new tb.ET(this.timestampProducer));
+        null == this.outboundStats[e] && (this.outboundStats[e] = new tD.ET(this.timestampProducer));
     }
     getOrCreateInboundStats(e) {
         return (
-            null == this.inboundStats[e] && (this.inboundStats[e] = new tb.dg(this.timestampProducer)),
+            null == this.inboundStats[e] && (this.inboundStats[e] = new tD.dg(this.timestampProducer)),
             this.inboundStats[e]
         );
     }
@@ -2080,11 +2080,11 @@ class tM extends N.A {
         this.callUserIdsCount = e;
     }
     setInboundUser(e, t) {
-        this.getOrCreateInboundStats(e).setVideoStopped(0 === t, tb.iF.SenderStopped);
+        this.getOrCreateInboundStats(e).setVideoStopped(0 === t, tD.iF.SenderStopped);
     }
     setUserVideoDisabled(e, t) {
         let n = this.getOrCreateInboundStats(e);
-        (n.setVideoStopped(t, tb.iF.ClientSideDisableVideo),
+        (n.setVideoStopped(t, tD.iF.ClientSideDisableVideo),
             !t &&
                 n.statsWindow.length > 0 &&
                 0 === n.statsWindow[0].packets &&
@@ -2160,12 +2160,12 @@ class tM extends N.A {
             }
             return {
                 codec_asymmetric_session: n,
-                codec_h264_encode_duration_sec: i.get(tb.Wn.H264) ?? 0,
-                codec_h265_encode_duration_sec: i.get(tb.Wn.H265) ?? 0,
-                codec_vp8_encode_duration_sec: i.get(tb.Wn.VP8) ?? 0,
-                codec_vp9_encode_duration_sec: i.get(tb.Wn.VP9) ?? 0,
-                codec_av1_encode_duration_sec: i.get(tb.Wn.AV1) ?? 0,
-                codec_unknown_encode_duration_sec: i.get(tb.Wn.UNKNOWN) ?? 0,
+                codec_h264_encode_duration_sec: i.get(tD.Wn.H264) ?? 0,
+                codec_h265_encode_duration_sec: i.get(tD.Wn.H265) ?? 0,
+                codec_vp8_encode_duration_sec: i.get(tD.Wn.VP8) ?? 0,
+                codec_vp9_encode_duration_sec: i.get(tD.Wn.VP9) ?? 0,
+                codec_av1_encode_duration_sec: i.get(tD.Wn.AV1) ?? 0,
+                codec_unknown_encode_duration_sec: i.get(tD.Wn.UNKNOWN) ?? 0,
             };
         }
         {
@@ -2174,12 +2174,12 @@ class tM extends N.A {
                 e.has(t) && (i = e.get(t)),
                 {
                     codec_asymmetric_session: n,
-                    codec_h264_decode_duration_sec: i.get(tb.Wn.H264) ?? 0,
-                    codec_h265_decode_duration_sec: i.get(tb.Wn.H265) ?? 0,
-                    codec_vp8_decode_duration_sec: i.get(tb.Wn.VP8) ?? 0,
-                    codec_vp9_decode_duration_sec: i.get(tb.Wn.VP9) ?? 0,
-                    codec_av1_decode_duration_sec: i.get(tb.Wn.AV1) ?? 0,
-                    codec_unknown_decode_duration_sec: i.get(tb.Wn.UNKNOWN) ?? 0,
+                    codec_h264_decode_duration_sec: i.get(tD.Wn.H264) ?? 0,
+                    codec_h265_decode_duration_sec: i.get(tD.Wn.H265) ?? 0,
+                    codec_vp8_decode_duration_sec: i.get(tD.Wn.VP8) ?? 0,
+                    codec_vp9_decode_duration_sec: i.get(tD.Wn.VP9) ?? 0,
+                    codec_av1_decode_duration_sec: i.get(tD.Wn.AV1) ?? 0,
+                    codec_unknown_decode_duration_sec: i.get(tD.Wn.UNKNOWN) ?? 0,
                 }
             );
         }
@@ -2236,20 +2236,20 @@ class tM extends N.A {
                     outbound_bandwidth_surplus_percentile50: c.count > 0 ? c.percentiles[50] : null,
                     outbound_bandwidth_surplus_percentile75: c.count > 0 ? c.percentiles[75] : null,
                     outbound_bandwidth_surplus_percentile99: c.count > 0 ? c.percentiles[99] : null,
-                    duration_encoder_nvidia_cuda: tv(t.encoderBuckets[tb.yo.NVIDIA_CUDA]),
-                    duration_encoder_nvidia_direct3d: tv(t.encoderBuckets[tb.yo.NVIDIA_DIRECT_3D]),
-                    duration_encoder_nvidia_vulkan: tv(t.encoderBuckets[tb.yo.NVIDIA_VULKAN]),
-                    duration_encoder_openh264: tv(t.encoderBuckets[tb.yo.OPENH264]),
-                    duration_encoder_videotoolbox: tv(t.encoderBuckets[tb.yo.VIDEOTOOLBOX]),
-                    duration_encoder_amd_direct3d: tv(t.encoderBuckets[tb.yo.AMD_DIRECT_3D]),
-                    duration_encoder_amd_vaapi: tv(t.encoderBuckets[tb.yo.AMD_VAAPI]),
-                    duration_encoder_intel: tv(t.encoderBuckets[tb.yo.INTEL]),
-                    duration_encoder_intel_direct3d: tv(t.encoderBuckets[tb.yo.INTEL_DIRECT_3D]),
-                    duration_encoder_intel_vaapi: tv(t.encoderBuckets[tb.yo.INTEL_VAAPI]),
-                    duration_encoder_vp8_libvpx: tv(t.encoderBuckets[tb.yo.VP8_LIBVPX]),
-                    duration_encoder_uncategorized: tv(t.encoderBuckets[tb.yo.UNCATEGORIZED]),
-                    duration_encoder_wmf_chrome: tv(t.encoderBuckets[tb.yo.WMF_CHROME]),
-                    duration_encoder_unknown: tv(t.encoderBuckets[tb.yo.UNKNOWN]),
+                    duration_encoder_nvidia_cuda: tv(t.encoderBuckets[tD.yo.NVIDIA_CUDA]),
+                    duration_encoder_nvidia_direct3d: tv(t.encoderBuckets[tD.yo.NVIDIA_DIRECT_3D]),
+                    duration_encoder_nvidia_vulkan: tv(t.encoderBuckets[tD.yo.NVIDIA_VULKAN]),
+                    duration_encoder_openh264: tv(t.encoderBuckets[tD.yo.OPENH264]),
+                    duration_encoder_videotoolbox: tv(t.encoderBuckets[tD.yo.VIDEOTOOLBOX]),
+                    duration_encoder_amd_direct3d: tv(t.encoderBuckets[tD.yo.AMD_DIRECT_3D]),
+                    duration_encoder_amd_vaapi: tv(t.encoderBuckets[tD.yo.AMD_VAAPI]),
+                    duration_encoder_intel: tv(t.encoderBuckets[tD.yo.INTEL]),
+                    duration_encoder_intel_direct3d: tv(t.encoderBuckets[tD.yo.INTEL_DIRECT_3D]),
+                    duration_encoder_intel_vaapi: tv(t.encoderBuckets[tD.yo.INTEL_VAAPI]),
+                    duration_encoder_vp8_libvpx: tv(t.encoderBuckets[tD.yo.VP8_LIBVPX]),
+                    duration_encoder_uncategorized: tv(t.encoderBuckets[tD.yo.UNCATEGORIZED]),
+                    duration_encoder_wmf_chrome: tv(t.encoderBuckets[tD.yo.WMF_CHROME]),
+                    duration_encoder_unknown: tv(t.encoderBuckets[tD.yo.UNKNOWN]),
                     quality: i,
                     average_encode_time_ms: t.averageEncodeTime,
                     average_encoder_vmaf_score: t.vmafScoreNum > 0 ? t.vmafScoreSum / t.vmafScoreNum : null,
@@ -2286,12 +2286,12 @@ class tM extends N.A {
                     video_entropy_percentile50: u.count > 0 ? u.percentiles[50] : null,
                     video_entropy_percentile75: u.count > 0 ? u.percentiles[75] : null,
                     video_entropy_percentile99: u.count > 0 ? u.percentiles[99] : null,
-                    duration_encoder_exynos: tv(t.encoderBuckets[tb.yo.EXYNOS]),
-                    duration_encoder_qualcomm: tv(t.encoderBuckets[tb.yo.QUALCOMM]),
-                    duration_encoder_mediatek: tv(t.encoderBuckets[tb.yo.MEDIATEK]),
-                    duration_encoder_wmf_sw: tv(t.encoderBuckets[tb.yo.WMF_SW]),
-                    duration_encoder_wmf_hw: tv(t.encoderBuckets[tb.yo.WMF_HW]),
-                    duration_encoder_wmf_direct3d: tv(t.encoderBuckets[tb.yo.WMF_DIRECT_3D]),
+                    duration_encoder_exynos: tv(t.encoderBuckets[tD.yo.EXYNOS]),
+                    duration_encoder_qualcomm: tv(t.encoderBuckets[tD.yo.QUALCOMM]),
+                    duration_encoder_mediatek: tv(t.encoderBuckets[tD.yo.MEDIATEK]),
+                    duration_encoder_wmf_sw: tv(t.encoderBuckets[tD.yo.WMF_SW]),
+                    duration_encoder_wmf_hw: tv(t.encoderBuckets[tD.yo.WMF_HW]),
+                    duration_encoder_wmf_direct3d: tv(t.encoderBuckets[tD.yo.WMF_DIRECT_3D]),
                 });
             }),
             e
@@ -2410,19 +2410,19 @@ class tM extends N.A {
                 average_local_want: d.mean,
                 duration_video_effect: tv(this.videoEffectDuration.totalDuration() / 1e3),
                 cryptor_max_attempts: e.cryptorMaxAttempts,
-                duration_decoder_ffmpeg: tv(e.decoderBuckets[tb.eq.FFMPEG]),
-                duration_decoder_dav1d: tv(e.decoderBuckets[tb.eq.DAV1D]),
-                duration_decoder_vp8_libvpx: tv(e.decoderBuckets[tb.eq.VP8_LIBVPX]),
-                duration_decoder_electron: tv(e.decoderBuckets[tb.eq.ELECTRON]),
-                duration_decoder_videotoolbox: tv(e.decoderBuckets[tb.eq.VIDEOTOOLBOX]),
-                duration_decoder_uncategorized: tv(e.decoderBuckets[tb.eq.UNCATEGORIZED]),
-                duration_decoder_unknown: tv(e.decoderBuckets[tb.eq.UNKNOWN]),
-                duration_decoder_exynos: tv(e.decoderBuckets[tb.eq.EXYNOS]),
-                duration_decoder_webrtc: tv(e.decoderBuckets[tb.eq.WEBRTC]),
-                duration_decoder_qualcomm: tv(e.decoderBuckets[tb.eq.QUALCOMM]),
-                duration_decoder_mediatek: tv(e.decoderBuckets[tb.eq.MEDIATEK]),
-                duration_decoder_d3d11videodecoder: tv(e.decoderBuckets[tb.eq.D3D11VIDEODECODER]),
-                duration_decoder_android: tv(e.decoderBuckets[tb.eq.ANDROID]),
+                duration_decoder_ffmpeg: tv(e.decoderBuckets[tD.eq.FFMPEG]),
+                duration_decoder_dav1d: tv(e.decoderBuckets[tD.eq.DAV1D]),
+                duration_decoder_vp8_libvpx: tv(e.decoderBuckets[tD.eq.VP8_LIBVPX]),
+                duration_decoder_electron: tv(e.decoderBuckets[tD.eq.ELECTRON]),
+                duration_decoder_videotoolbox: tv(e.decoderBuckets[tD.eq.VIDEOTOOLBOX]),
+                duration_decoder_uncategorized: tv(e.decoderBuckets[tD.eq.UNCATEGORIZED]),
+                duration_decoder_unknown: tv(e.decoderBuckets[tD.eq.UNKNOWN]),
+                duration_decoder_exynos: tv(e.decoderBuckets[tD.eq.EXYNOS]),
+                duration_decoder_webrtc: tv(e.decoderBuckets[tD.eq.WEBRTC]),
+                duration_decoder_qualcomm: tv(e.decoderBuckets[tD.eq.QUALCOMM]),
+                duration_decoder_mediatek: tv(e.decoderBuckets[tD.eq.MEDIATEK]),
+                duration_decoder_d3d11videodecoder: tv(e.decoderBuckets[tD.eq.D3D11VIDEODECODER]),
+                duration_decoder_android: tv(e.decoderBuckets[tD.eq.ANDROID]),
                 ...c,
             },
             {
@@ -2443,8 +2443,8 @@ class tM extends N.A {
                 nackCount: R,
                 pliCount: L,
                 qpSum: y,
-                pauseCount: D,
-                freezeCount: b,
+                pauseCount: b,
+                freezeCount: D,
                 totalPausesDuration: v,
                 totalFreezesDuration: P,
                 totalFramesDuration: M,
@@ -2465,15 +2465,15 @@ class tM extends N.A {
             } = e.aggregatedProperties,
             z = (k ?? 0) - (e.cryptorFailureBeforeSuccessCount ?? 0);
         return (
-            e instanceof tb.ET
-                ? ((u.sender_freeze_count = b),
+            e instanceof tD.ET
+                ? ((u.sender_freeze_count = D),
                   (u.sender_total_freezes_duration = P),
                   (u.sender_total_frames_duration = M),
                   (u.consecutive_static_color_frames_max = e.consecutiveStaticColorFramesMax))
-                : ((u.receiver_freeze_count = b),
+                : ((u.receiver_freeze_count = D),
                   (u.receiver_total_freezes_duration = P),
                   (u.receiver_total_frames_duration = M),
-                  (u.receiver_pause_count = D),
+                  (u.receiver_pause_count = b),
                   (u.receiver_total_pauses_duration = v),
                   (u.total_decode_time_ms = U),
                   (u.frames_dropped_network = A),
@@ -2548,7 +2548,7 @@ class tM extends N.A {
                         E = this.outboundStats[_];
                     (null == E &&
                         (console.warn(`Unknown outbound video stream with SSRC: ${_}`),
-                        (E = new tb.ET(this.timestampProducer)),
+                        (E = new tD.ET(this.timestampProducer)),
                         (this.outboundStats[_] = E)),
                         null == E.timeToFirstFrame &&
                             (r.framesEncoded > 0 || (r.frameRateInput ?? 0) > 0) &&
@@ -2566,8 +2566,8 @@ class tM extends N.A {
                             (d = (u ?? 0) > 0));
                     }
                     let f = this.videoStopped.value || !d;
-                    if ((f !== E.isVideoStopped && E.setVideoStopped(f, tb.iF.SenderStopped), !f)) {
-                        let n = tb.tH.parseOutboundStats(r, e);
+                    if ((f !== E.isVideoStopped && E.setVideoStopped(f, tD.iF.SenderStopped), !f)) {
+                        let n = tD.tH.parseOutboundStats(r, e);
                         (this.connection.context === C.x.STREAM &&
                             ((s = t.screenshare),
                             (l = n.framesCodec),
@@ -2602,7 +2602,7 @@ class tM extends N.A {
                                 r.minResolutionHeight > 0 &&
                                 (null == E.minHeight || r.minResolutionHeight < E.minHeight) &&
                                 (E.minHeight = r.minResolutionHeight),
-                            E.encoderCodec !== tb.Wn.UNKNOWN && a.add(E.encoderCodec));
+                            E.encoderCodec !== tD.Wn.UNKNOWN && a.add(E.encoderCodec));
                         let o = A?.maxBitrate;
                         (E.appendTargetRates(
                             A?.maxFrameRate,
@@ -2631,9 +2631,9 @@ class tM extends N.A {
                         let t = this.inboundStats[n];
                         null == t &&
                             (console.warn(`Unknown inbound video stream for user: ${n}`),
-                            (t = new tb.dg(this.timestampProducer)),
+                            (t = new tD.dg(this.timestampProducer)),
                             (this.inboundStats[n] = t));
-                        let a = tb.tH.parseInboundStats(r, e);
+                        let a = tD.tH.parseInboundStats(r, e);
                         (this.statCollectionPausedUsers.has(n) ||
                             (t.appendAndIncrementStats(a), t.appendTransportStats(i)),
                             null != r.minResolutionWidth &&
@@ -2645,7 +2645,7 @@ class tM extends N.A {
                                 (null == t.minHeight || r.minResolutionHeight < t.minHeight) &&
                                 (t.minHeight = r.minResolutionHeight),
                             a.packets > 0 && this.emit("fps-update", n, a.framesCodec, a.timestamp),
-                            t.decoderCodec !== tb.Wn.UNKNOWN && s.add(t.decoderCodec),
+                            t.decoderCodec !== tD.Wn.UNKNOWN && s.add(t.decoderCodec),
                             null == t.timeToFirstFrame &&
                                 r.framesDecoded > 0 &&
                                 (t.timeToFirstFrame = e - t.startTime));
@@ -3025,7 +3025,7 @@ class t3 extends N.A {
     constructor(e) {
         (super(),
             (this.connection = e),
-            (this.networkQuality = new tD()),
+            (this.networkQuality = new tb()),
             (this.systemResources = new tT.A()),
             (this.inboundStats = {}),
             (this.outboundStats = {
@@ -3544,8 +3544,8 @@ function t6(e, t) {
     return { accumulated: i > e ? n + e : n + (e - i), lastValue: e };
 }
 var t5 = n(753070),
-    t7 = n(396574),
-    t4 = n(792996);
+    t4 = n(396574),
+    t7 = n(792996);
 let t8 = /^https/.test("https:") ? "wss:" : "ws:",
     t9 = null;
 function ne() {
@@ -4185,7 +4185,7 @@ class ns extends N.A {
         }
         (this._recordingEnabled && t.push("connection_log"),
             em.Ay.supports(q.O5.FIXED_KEYFRAME_INTERVAL) && t.push("fixed_keyframe_interval"));
-        let { enabled: n, dontEmitVolumeOnlySpeakingEvents: i } = D.A.getConfig({ location: "_chooseExperiments" });
+        let { enabled: n, dontEmitVolumeOnlySpeakingEvents: i } = b.A.getConfig({ location: "_chooseExperiments" });
         if (
             (n && t.push("should_analyze_user_voice_volume"),
             i && t.push("dont_emit_volume_only_speaking_events"),
@@ -4213,7 +4213,7 @@ class ns extends N.A {
                 n && t.push("web_streaming_motion_content_hint"));
         }
         if ((0, eY.un)()) {
-            let { mode: e } = b.getConfig({ location: "_chooseExperiments" });
+            let { mode: e } = D.getConfig({ location: "_chooseExperiments" });
             "standard" === e
                 ? t.push("ios_video_stabilization_standard")
                 : "low_latency" === e && t.push("ios_video_stabilization_low_latency");
@@ -4747,7 +4747,7 @@ class ns extends N.A {
     }
     async _setAvx512EntropyHistogramIfSupported(e) {
         (await (t9 ??= (async function () {
-            let e = await (0, eb.w)();
+            let e = await (0, eD.w)();
             return e?.cpu_features?.includes(ev.Avx512icl) === !0;
         })())) &&
             this._connection === e &&
@@ -4796,7 +4796,7 @@ class ns extends N.A {
                 ...this.getExtraConnectionOptions(),
             });
         ((this._mediaEngineConnectDuration = (0, O.tB)() - c),
-            (0, eY.HZ)() && !t7.PF && e$.A.captureMessage("Browser does not support Unified Plan"),
+            (0, eY.HZ)() && !t4.PF && e$.A.captureMessage("Browser does not support Unified Plan"),
             u.setUseElectronVideo(l.supports(q.O5.ELECTRON_VIDEO)),
             this.context === q.x.STREAM &&
                 this.isStreamSender() &&
@@ -4895,7 +4895,7 @@ class ns extends N.A {
                     this._spatialAudioSessionStats?.stop(),
                     (this._spatialAudioSessionStats = null),
                     this.context === q.x.DEFAULT &&
-                        ((this._spatialAudioSessionStats = new eD()),
+                        ((this._spatialAudioSessionStats = new eb()),
                         this._spatialAudioSessionStats.setRemoteAudioSourceCount(this._getRemoteAudioSourceCount()),
                         this._spatialAudioSessionStats.start()),
                     (this.protocol = t),
@@ -5842,7 +5842,7 @@ class ns extends N.A {
                 eventLog: na(),
             }),
             e.includes("GetPersistedKeyPair")
-                ? L.A.show({ title: t4.intl.string(t4.t.fJUioH), body: t4.intl.string(t4.t.CQLWvo) })
+                ? L.A.show({ title: t7.intl.string(t7.t.fJUioH), body: t7.intl.string(t7.t.CQLWvo) })
                 : this._alertMLSFailureDebouced(e, t));
     }
     _trackMLSFailures(e) {

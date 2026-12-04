@@ -1,4 +1,4 @@
-e.exports = {
+n.exports = {
     hQ: "contentContainer_wqxR8-",
     tE: "rewardTileContainer_wqxR8-",
     dD: "copyContainer_wqxR8-",

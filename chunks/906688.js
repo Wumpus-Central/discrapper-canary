@@ -25,31 +25,31 @@ function E(e) {
         _ = (0, u.vM)(t);
     if (null == _) return null;
     let g = (0, l.Kj)(r),
-        { name: m, rarity: p } = _,
-        { color: T } = (0, u.ag)(p),
-        N = (0, s.M)(E) ? C : A,
-        f = (g.size - g.offset - 2 * g.stroke) * 0.8,
+        { name: p, rarity: m } = _,
+        { color: T } = (0, u.ag)(m),
+        f = (0, s.M)(E) ? C : A,
+        N = (g.size - g.offset - 2 * g.stroke) * 0.8,
         I = g.size - g.stroke,
-        x = { width: 0.4 * f, height: 0.4 * f },
-        S = { width: x.width + 1, height: x.height + 1, right: g.stroke + 1, bottom: g.stroke + 1, padding: 0 };
+        S = { width: 0.4 * N, height: 0.4 * N },
+        O = { width: S.width + 1, height: S.height + 1, right: g.stroke + 1, bottom: g.stroke + 1, padding: 0 };
     return (0, i.jsxs)("div", {
         className: h.kL,
         style: { width: I, height: I, padding: g.stroke },
-        "aria-label": `${m() ?? ""}`,
+        "aria-label": `${p() ?? ""}`,
         children: [
             (0, i.jsx)("div", {
                 className: h.r5,
-                children: (0, i.jsx)(a.TrophyIcon, { size: "custom", color: n ? T : N.trophy, width: f, height: f }),
+                children: (0, i.jsx)(a.TrophyIcon, { size: "custom", color: n ? T : f.trophy, width: N, height: N }),
             }),
             !n &&
                 (0, i.jsx)("div", {
                     className: h.dq,
-                    style: S,
-                    children: (0, i.jsx)(o.LockIcon, { size: "custom", color: N.locked, ...x }),
+                    style: O,
+                    children: (0, i.jsx)(o.LockIcon, { size: "custom", color: f.locked, ...S }),
                 }),
             n &&
-                p === u.md.LEGENDARY &&
-                (0, i.jsx)("div", { className: h.dq, style: S, children: (0, i.jsx)(d.A, { className: h.ox, ...x }) }),
+                m === u.md.LEGENDARY &&
+                (0, i.jsx)("div", { className: h.dq, style: O, children: (0, i.jsx)(d.A, { className: h.ox, ...S }) }),
         ],
     });
 }

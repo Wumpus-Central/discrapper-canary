@@ -701,13 +701,13 @@ class R {
         return new R(this.originalPrefix, this.table.tableId, this.table.database, !1);
     }
     get(e, t, n) {
-        return this.table.get([e, t, D(n)]);
+        return this.table.get([e, t, b(n)]);
     }
     getLatest(e, t, n) {
         return this.table.getMany([e, t], { ordering: o.Descending, limit: n });
     }
     getRange(e, t, n, i, r) {
-        return this.table.getRange([e, t, D(n)], [e, t, D(i)], r);
+        return this.table.getRange([e, t, b(n)], [e, t, b(i)], r);
     }
     getMostRecents(e) {
         return this.table.messages.getLatest(e);
@@ -731,7 +731,7 @@ class R {
         return this.table.delete([e, t]);
     }
     deleteMessage(e, t, n) {
-        return this.table.delete([e, t, D(n)]);
+        return this.table.delete([e, t, b(n)]);
     }
     transaction(e, t) {
         return this.table.transaction((t) => e(new L(t)), t);
@@ -773,7 +773,7 @@ class L {
         this.transaction.delete([e, t]);
     }
     deleteMessage(e, t, n) {
-        this.transaction.delete([e, t, D(n)]);
+        this.transaction.delete([e, t, b(n)]);
     }
     trimOrphans(e) {
         this.transaction.messages.trimOrphans(e);
@@ -789,9 +789,9 @@ class L {
     }
 }
 function y(e, t, n) {
-    let i = D(n.id);
+    let i = b(n.id);
     return { key: [e, t, i], data: n, generation: i };
 }
-function D(e) {
+function b(e) {
     return e.padStart(19, "0");
 }

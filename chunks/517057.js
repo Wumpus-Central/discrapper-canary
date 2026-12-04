@@ -129,7 +129,7 @@ let R = new o.OC(
                 f.fails >= 3
                     ? f.cancel()
                     : f.fail(() => {
-                          D([...m.getState().candidates.keys()], "retry", e.context.epoch);
+                          b([...m.getState().candidates.keys()], "retry", e.context.epoch);
                       });
             }
         })(n);
@@ -157,7 +157,7 @@ let R = new o.OC(
                 return f.pending && null == r ? t : ((i = null != r), O(t, r));
             });
         }),
-            i && b());
+            i && D());
     },
     { delay: 250, maxConcurrentInvocations: 1 },
 );
@@ -189,16 +189,16 @@ function L(e, t) {
 }
 function y(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
-    ("settled" === e.arbitration.type || ("request" === e.arbitration.type && t) ? b() : t && f.succeed(),
+    ("settled" === e.arbitration.type || ("request" === e.arbitration.type && t) ? D() : t && f.succeed(),
         "request" === e.arbitration.type &&
             (R.isPending() || R.isInvoking() || !(f.fails >= 3) || f.succeed(),
-            D(e.arbitration.candidates, "candidate")));
+            b(e.arbitration.candidates, "candidate")));
 }
-function D(e, t) {
+function b(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : h;
     n === h && (R.isPending() || (I = { epoch: n, source: t }), R.queue(e).catch(A.tEg));
 }
-function b() {
+function D() {
     ((h = {}), (I = null), f.succeed(), R.reset());
 }
 function v() {
@@ -234,7 +234,7 @@ function U(e, t) {
             }
         });
     }),
-        null != n ? y(n, i) : r && b());
+        null != n ? y(n, i) : r && D());
 }
 function w(e) {
     return m.getState().currentlyShown.has(e);
@@ -256,7 +256,7 @@ function F() {
             return ((e.postConnectionOpen = !0), e);
         });
     }),
-        b());
+        D());
 }
 function B() {
     (0, a.r)(() => {

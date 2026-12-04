@@ -17,8 +17,8 @@ n.d(t, {
     i6: () => v,
     mO: () => N,
     qG: () => T,
-    H5: () => b,
-    lk: () => D,
+    H5: () => D,
+    lk: () => b,
     gq: () => f,
     $W: () => _,
     yz: () => u,
@@ -84,8 +84,8 @@ let L = { label_type: o.Hr.NONE, release_phase: "", label_from: null, label_unti
         blocked_locales: [],
         supported_locales: [],
     },
-    D = [d.rbe.GUILD_TEXT, d.rbe.DM, d.rbe.GROUP_DM, d.rbe.GUILD_SPACE],
-    b = [...D, d.rbe.GUILD_VOICE],
+    b = [d.rbe.GUILD_TEXT, d.rbe.DM, d.rbe.GROUP_DM, d.rbe.GUILD_SPACE],
+    D = [...b, d.rbe.GUILD_VOICE],
     v = "https://support-dev.discord.com/hc/en-us/articles/21692628851351-Private-Activity-Safety";
 var P = (((a = {}).NORMAL = "normal"), (a.FULL_SCREEN = "full-screen"), a);
 let M = 216e5;

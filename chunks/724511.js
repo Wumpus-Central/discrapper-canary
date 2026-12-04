@@ -20,7 +20,7 @@ n.d(
                     shouldAnimate: m = !0,
                     isLocked: f = !1,
                 } = e,
-                E = (0, o.Iv)(n, 32, m && s);
+                g = (0, o.Iv)(n, 32, m && s);
             return (0, i.jsxs)("div", {
                 children: [
                     (0, i.jsx)(a.Ay, {
@@ -29,12 +29,12 @@ n.d(
                         width: u,
                         height: d,
                         children:
-                            null == E
+                            null == g
                                 ? (0, i.jsx)("div", {
                                       className: l()(c.$f, c.Gc),
                                       children: (0, i.jsx)("div", { className: c.Hj, children: (0, o.Rb)(n) }),
                                   })
-                                : (0, i.jsx)("img", { alt: n.name, src: E, className: c.$f }),
+                                : (0, i.jsx)("img", { alt: n.name, src: g, className: c.$f }),
                     }),
                     f
                         ? (0, i.jsx)("div", {

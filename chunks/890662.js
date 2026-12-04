@@ -25,8 +25,8 @@ var i,
     R = n(353835),
     L = n(927813),
     y = n(723702),
-    D = n(856383),
-    b = n(175306);
+    b = n(856383),
+    D = n(175306);
 (n(393431), n(532706), n(42231), n(232424), n(949626), n(767709), n(65162));
 var v = n(536194),
     P = n(253400);
@@ -1022,7 +1022,7 @@ let el = new (class {
                             return eo.unpack(t);
                         } catch (n) {
                             throw (
-                                D.A.captureException(n, { tags: { app_context: "WetfParser" } }),
+                                b.A.captureException(n, { tags: { app_context: "WetfParser" } }),
                                 new T.A("GatewayEncodingErlpackEncoding").error("Error unpacking (wetf)", {
                                     erlpackUnpackError: n,
                                     erlpackDataPreview: null != e ? Array.from(t.slice(0, 32)) : null,
@@ -1205,8 +1205,8 @@ class ey {
         };
     }
 }
-let eD = (1e3 / 60) * 3,
-    eb = (1e3 / 60) * 3,
+let eb = (1e3 / 60) * 3,
+    eD = (1e3 / 60) * 3,
     ev = 1e3 / 60 / 8,
     eP = (1e3 / 60) * 12;
 class eM {
@@ -1242,7 +1242,7 @@ let eU = new T.A("DispatcherWorkScheduler");
 class ew {
     _flushTimeoutHandler = null;
     _flushIdleHandler = null;
-    _nextDispatchTimeout = eD;
+    _nextDispatchTimeout = eb;
     _workCallbackFn = null;
     _consecutiveFlushesBeforeQueueEmpty = 0;
     _isBackgrounded = !1;
@@ -1282,7 +1282,7 @@ class ew {
             n = this._workCallbackFn(e),
             i = performance.now();
         (this.clearWorkTimeout(),
-            i - t > eb ? (this._nextDispatchTimeout = eP) : (this._nextDispatchTimeout = eD),
+            i - t > eD ? (this._nextDispatchTimeout = eP) : (this._nextDispatchTimeout = eb),
             n
                 ? (this._consecutiveFlushesBeforeQueueEmpty > 0 &&
                       this.telemetry.measure(
@@ -1314,7 +1314,7 @@ class ew {
         (null != this._flushTimeoutHandler &&
             (clearTimeout(this._flushTimeoutHandler), (this._flushTimeoutHandler = null)),
             this._clearIdleCallback(),
-            (this._nextDispatchTimeout = eD),
+            (this._nextDispatchTimeout = eb),
             (this._workCallbackFn = null));
     }
     requestWorkTimeout(e) {
@@ -1503,7 +1503,7 @@ class eK {
             r = this.dispatchMultiple(i, e);
         r && this.scheduler.telemetry.timeEnd(eS.TIME_TO_QUEUE_EMPTY);
         let a = performance.now() - t;
-        return (a > eb && !r && eB.log(`Dispatched ${i.length} messages in ${a}ms`), r);
+        return (a > eD && !r && eB.log(`Dispatched ${i.length} messages in ${a}ms`), r);
     };
     getDispatchTimings() {
         return eY;
@@ -1527,7 +1527,7 @@ class eK {
         this.scheduler.telemetry.measure(eN.COUNT_INITIAL_DISPATCHS_LENGTH, e.length);
         try {
             let r = [];
-            this.socket.connectionState === b.A.RESUMING && A.Ay.Emitter.pause(150);
+            this.socket.connectionState === D.A.RESUMING && A.Ay.Emitter.pause(150);
             let a = 0;
             if (
                 (A.Ay.Emitter.batched(() => {
@@ -1580,7 +1580,7 @@ class eK {
         var t, n;
         let { data: i, type: r, compressionAnalytics: a, preloadedData: s, receivedAt: l } = e,
             o = performance.now();
-        if (this.socket.connectionState === b.A.RESUMING) {
+        if (this.socket.connectionState === D.A.RESUMING) {
             let e = o - this.resumeAnalytics.lastUpdateTime;
             (0 === this.resumeAnalytics.numEvents
                 ? (this.resumeAnalytics.initialWaitTime = e)
@@ -1740,7 +1740,7 @@ class eK {
                   this.socket.handleResumeDispatched(),
                   (this.resumeAnalytics = eh()))
                 : this.getDispatchHandler(r)?.dispatch(i, r, s, l);
-        this.socket.connectionState === b.A.RESUMING && (this.resumeAnalytics.dispatchTime += performance.now() - o);
+        this.socket.connectionState === D.A.RESUMING && (this.resumeAnalytics.dispatchTime += performance.now() - o);
     }
     clear() {
         ((this.paused = !1), (this.queue.length = 0));
@@ -1891,7 +1891,7 @@ var eJ = n(33282),
 class e6 extends e3.G {
     constructor() {
         super("discord_protos.qos_token.v1.QosToken", [
-            { no: 1, name: "client_provided", kind: "message", T: () => e4 },
+            { no: 1, name: "client_provided", kind: "message", T: () => e7 },
             { no: 2, name: "derived", kind: "message", T: () => e9 },
         ]);
     }
@@ -1910,7 +1910,7 @@ class e6 extends e3.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.clientProvided = e4.internalBinaryRead(e, e.uint32(), n, r.clientProvided);
+                    r.clientProvided = e7.internalBinaryRead(e, e.uint32(), n, r.clientProvided);
                     break;
                 case 2:
                     r.derived = e9.internalBinaryRead(e, e.uint32(), n, r.derived);
@@ -1926,14 +1926,14 @@ class e6 extends e3.G {
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.clientProvided && e4.internalBinaryWrite(e.clientProvided, t.tag(1, e0.O0.LengthDelimited).fork(), n).join(),
+        (e.clientProvided && e7.internalBinaryWrite(e.clientProvided, t.tag(1, e0.O0.LengthDelimited).fork(), n).join(),
             e.derived && e9.internalBinaryWrite(e.derived, t.tag(2, e0.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? e0.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let e5 = new e6();
-class e7 extends e3.G {
+class e4 extends e3.G {
     constructor() {
         super("discord_protos.qos_token.v1.ClientProvidedQosData", [
             { no: 1, name: "is_active", kind: "scalar", T: 8 },
@@ -1969,7 +1969,7 @@ class e7 extends e3.G {
         return (!1 !== i && (!0 == i ? e0.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e4 = new e7();
+let e7 = new e4();
 class e8 extends e3.G {
     constructor() {
         super("discord_protos.qos_token.v1.DerivedQosData", [
@@ -2143,7 +2143,7 @@ class tA extends eQ {
         (super(),
             (this.dispatcher = new eK(this)),
             (this.gatewayBackoff = new u.A(1e3, 6e4)),
-            (this.connectionState_ = b.A.CLOSED),
+            (this.connectionState_ = D.A.CLOSED),
             (this.webSocket = null),
             (this.seq = 0),
             (this.sessionId = null),
@@ -2187,7 +2187,7 @@ class tA extends eQ {
             (this.heartbeatQOSState.upcomingState = e));
     }
     handleUpdateTimeSpentSessionId(e, t, n) {
-        this.connectionState_ === b.A.SESSION_ESTABLISHED &&
+        this.connectionState_ === D.A.SESSION_ESTABLISHED &&
             (this.send(eq.UPDATE_TIME_SPENT_SESSION_ID, {
                 initialization_timestamp: e,
                 session_id: t,
@@ -2200,7 +2200,7 @@ class tA extends eQ {
         let i, r;
         if (!this.willReconnect()) return void tr.verbose("Skipping _connect because willReconnect is false");
         if (eJ.j()) return void tr.info("Skipping _connect because socket is paused");
-        ((this.connectionState = b.A.CONNECTING), (this.nextReconnectIsImmediate = !1));
+        ((this.connectionState = D.A.CONNECTING), (this.nextReconnectIsImmediate = !1));
         let a = this.compressionHandler.getAlgorithm(),
             s = ta.getName(),
             l = this._getGatewayUrl(),
@@ -2397,7 +2397,7 @@ class tA extends eQ {
     _handleReconnect() {
         (tr.verbose("[RECONNECT] gateway requested I reconnect."),
             this._cleanup((e) => e.close(4e3)),
-            (this.connectionState = b.A.WILL_RECONNECT),
+            (this.connectionState = D.A.WILL_RECONNECT),
             this._connect());
     }
     _handleInvalidSession(e) {
@@ -2412,19 +2412,19 @@ class tA extends eQ {
             (c.A.setServerTrace(n),
                 tr.info(`[READY] took ${i}ms, as ${t}`),
                 tr.verbose(`${n}`),
-                (this.connectionState = b.A.SESSION_ESTABLISHED),
+                (this.connectionState = D.A.SESSION_ESTABLISHED),
                 this.gatewayBackoff.succeed(),
                 (this.iosGoingAwayEventCount = 0),
                 this.setResumeUrl(e.resume_gateway_url));
         } else
             "READY_SUPPLEMENTAL" === t
                 ? (tr.info(`[READY_SUPPLEMENTAL] took ${i}ms`),
-                  (this.connectionState = b.A.SESSION_ESTABLISHED),
+                  (this.connectionState = D.A.SESSION_ESTABLISHED),
                   this.gatewayBackoff.succeed(),
                   (this.iosGoingAwayEventCount = 0))
                 : "RESUMED" === t &&
                   (tr.verbose(ef(e)),
-                  (this.connectionState = b.A.SESSION_ESTABLISHED),
+                  (this.connectionState = D.A.SESSION_ESTABLISHED),
                   this.gatewayBackoff.succeed(),
                   (this.iosGoingAwayEventCount = 0));
         this.dispatcher.receiveDispatch(e, t, n);
@@ -2457,20 +2457,20 @@ class tA extends eQ {
                 tr.verbose("Expedited heartbeat succeeded")));
     }
     _handleHeartbeatTimeout() {
-        (this._cleanup((e) => e.close(4e3)), (this.connectionState = b.A.WILL_RECONNECT));
+        (this._cleanup((e) => e.close(4e3)), (this.connectionState = D.A.WILL_RECONNECT));
         let e = this.gatewayBackoff.fail(() => this._connect());
         tr.warn(`[ACK TIMEOUT] reconnecting in ${(e / 1e3).toFixed(2)} seconds.`);
     }
     _handleClose(e, t, n) {
         if (((e = e || !1), this._cleanup(), this.emit("close", { code: t, reason: n }), 4004 === t))
             return (
-                (this.connectionState = b.A.CLOSED),
+                (this.connectionState = D.A.CLOSED),
                 tr.warn("[WS CLOSED] because of authentication failure, marking as closed."),
                 this._reset(e, t, n)
             );
         if (
             (this._tryDetectInvalidIOSToken(t, n, e),
-            (this.connectionState = b.A.WILL_RECONNECT),
+            (this.connectionState = D.A.WILL_RECONNECT),
             this.receivedHelloThisAttempt || (this.failedConnectAttempts += 1),
             this.nextReconnectIsImmediate)
         )
@@ -2496,7 +2496,7 @@ class tA extends eQ {
                     (e) => {
                         let { status: t } = e;
                         (401 === t &&
-                            ((this.connectionState = b.A.CLOSED),
+                            ((this.connectionState = D.A.CLOSED),
                             tr.warn("[WS CLOSED] because of manual authentication failure, marking as closed."),
                             this._reset(n, 4004, "invalid token manually detected")),
                             O.default.track(eA.HAw.IOS_INVALID_TOKEN_WORKAROUND_TRIGGERED, { api_status_code: t }));
@@ -2554,7 +2554,7 @@ class tA extends eQ {
             (this.compressionHandler = F(ta)));
     }
     _doResume() {
-        ((this.connectionState = b.A.RESUMING),
+        ((this.connectionState = D.A.RESUMING),
             (this.dispatcher.resumeAnalytics = eh(Date.now() - this.connectionStartTime)),
             tr.info(`[RESUME] resuming session ${this.sessionId ?? ""}, seq: ${this.seq}`),
             this.send(eq.RESUME, { token: this.token, session_id: this.sessionId, seq: this.seq }, !1));
@@ -2563,7 +2563,7 @@ class tA extends eQ {
         ((this.seq = 0), (this.sessionId = null));
         let e = this.handleIdentify();
         if (null === e) return void this._handleClose(!0, 4004, "No connection info provided");
-        this.connectionState = b.A.IDENTIFYING;
+        this.connectionState = D.A.IDENTIFYING;
         let t = Date.now();
         this.identifyStartTime = t;
         let [n, i, r] = await Promise.all([
@@ -2574,7 +2574,7 @@ class tA extends eQ {
             a = (function (e, t) {
                 let n;
                 var i = tn.A.getForUser(e);
-                let r = e4.create({ isActive: t });
+                let r = e7.create({ isActive: t });
                 if (null != i)
                     try {
                         n = (0, tt.ii)(e9, i);
@@ -2595,7 +2595,7 @@ class tA extends eQ {
                       initial_guild_id: i.initial_guild_id,
                   }
                 : { guild_versions: {} };
-        if (this.connectionState !== b.A.IDENTIFYING || this.identifyStartTime !== t)
+        if (this.connectionState !== D.A.IDENTIFYING || this.identifyStartTime !== t)
             return void tr.warn("Skipping identify because connectionState or identifyStartTime has changed");
         let { token: l, properties: o = {}, presence: c } = e;
         ((this.token = l), tr.verbose("[IDENTIFY]"));
@@ -2621,7 +2621,7 @@ class tA extends eQ {
         if (null === e) return void this._handleClose(!0, 4004, "No connection info provided");
         let { token: t } = e;
         ((this.token = t),
-            (this.connectionState = b.A.IDENTIFYING),
+            (this.connectionState = D.A.IDENTIFYING),
             (this.identifyStartTime = Date.now()),
             (this.identifyCount += 1),
             tr.verbose("[IDENTIFY, fast-connect]"),
@@ -2658,25 +2658,25 @@ class tA extends eQ {
         return tr;
     }
     willReconnect() {
-        return this.connectionState === b.A.WILL_RECONNECT;
+        return this.connectionState === D.A.WILL_RECONNECT;
     }
     isClosed() {
-        return this.connectionState === b.A.CLOSED;
+        return this.connectionState === D.A.CLOSED;
     }
     isSessionEstablished() {
-        return this.connectionState === b.A.SESSION_ESTABLISHED || this.connectionState === b.A.RESUMING;
+        return this.connectionState === D.A.SESSION_ESTABLISHED || this.connectionState === D.A.RESUMING;
     }
     isConnected() {
         return (
-            this.connectionState === b.A.IDENTIFYING ||
-            this.connectionState === b.A.RESUMING ||
-            this.connectionState === b.A.SESSION_ESTABLISHED
+            this.connectionState === D.A.IDENTIFYING ||
+            this.connectionState === D.A.RESUMING ||
+            this.connectionState === D.A.SESSION_ESTABLISHED
         );
     }
     connect() {
         return this.isClosed()
             ? (tr.verbose(".connect() called, new state is WILL_RECONNECT"),
-              (this.connectionState = b.A.WILL_RECONNECT),
+              (this.connectionState = D.A.WILL_RECONNECT),
               (this.firstConnectAttemptStartTime = 0),
               this._connect(),
               !0)
@@ -2687,7 +2687,7 @@ class tA extends eQ {
         tr.error(`resetSocketAndClearCacheOnError during ${t}: ${n.message}`, n.stack);
         let r = (0, E.b)();
         (S.A.increment({ name: _.K.SOCKET_CRASHED, tags: [`action:${i ?? t}`, `modded_client:${r}`] }, !0),
-            !1 !== e.sentry && D.A.captureException(n, { tags: { socketCrashedAction: t } }),
+            !1 !== e.sentry && b.A.captureException(n, { tags: { socketCrashedAction: t } }),
             O.default.track(eA.HAw.GATEWAY_SOCKET_RESET, {
                 error_message: n.message,
                 error_stack: n.stack,
@@ -2697,7 +2697,7 @@ class tA extends eQ {
             this._cleanup((e) => e.close()),
             this._reset(!0, 1e3, "Resetting socket due to error."),
             this.dispatcher.clear(),
-            (this.connectionState = b.A.WILL_RECONNECT),
+            (this.connectionState = D.A.WILL_RECONNECT),
             this.dispatchExceptionBackoff.cancel(),
             0 === this.dispatchExceptionBackoff._fails
                 ? (tr.verbose("Triggering fast reconnect"),
@@ -2724,7 +2724,7 @@ class tA extends eQ {
         tr.info(`Closing connection, current state is ${this.connectionState}`);
         let t = e ? 4e3 : void 0;
         (this._cleanup((e) => e.close(t)),
-            (this.connectionState = b.A.CLOSED),
+            (this.connectionState = D.A.CLOSED),
             e ||
                 ((this.sessionId = null),
                 (this.token = null),
@@ -2768,7 +2768,7 @@ class tA extends eQ {
             (this.nextReconnectIsImmediate = !0),
             this.willReconnect()
                 ? this._connect()
-                : t && this.connectionState !== b.A.SESSION_ESTABLISHED && this._handleClose(!0, 0, e));
+                : t && this.connectionState !== D.A.SESSION_ESTABLISHED && this._handleClose(!0, 0, e));
     }
     send = (e, t, n) => {
         C.default.isLoggingGatewayEvents && tr.verboseDangerously("~>", e, eq[e], t);

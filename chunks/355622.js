@@ -324,7 +324,7 @@ let c = {
         layout: 1,
         expressionPicker: { onlyEmojis: !0 },
     },
-    M = {
+    P = {
         analyticsName: "guild_room",
         drafts: { type: s.C.ChannelMessage },
         emojis: { button: !0 },
@@ -366,7 +366,7 @@ n.d(
             FORWARD_MESSAGE_INPUT: R,
             SHARE_CUSTOM_CLIENT_THEME_INPUT: w,
             CONJURE_PATCH_NOTES: O,
-            GUILD_ROOM: M,
+            GUILD_ROOM: P,
         },
         wt: u,
     },

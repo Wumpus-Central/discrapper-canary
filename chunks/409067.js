@@ -144,7 +144,7 @@ n.d(
                                 i = p.get(t.key) ?? 0;
                             return n !== i ? i - n : e.key.localeCompare(t.key);
                         }),
-                    D = Array.from(m.entries())
+                    b = Array.from(m.entries())
                         .map((e) => {
                             let [t, n] = e,
                                 i = f.clippedWithFacet === t;
@@ -155,17 +155,17 @@ n.d(
                                 i = m.get(t.key) ?? 0;
                             return n !== i ? i - n : e.key.localeCompare(t.key);
                         }),
-                    b = !O && !R;
+                    D = !O && !R;
                 return {
                     allClips: s,
                     filteredClips: N,
                     gamesFacet: L,
                     participantsFacet: y,
-                    distributedClipInitiatorsFacet: D,
+                    distributedClipInitiatorsFacet: b,
                     mainLinkCounts: {
-                        allClips: b && f.activeMainLink === d.oH.ALL_CLIPS ? C : g.allClips,
-                        autoClips: b && f.activeMainLink === d.oH.AUTO_CLIPS ? C : g.autoClips,
-                        favorites: b && f.activeMainLink === d.oH.FAVORITES ? C : g.favorites,
+                        allClips: D && f.activeMainLink === d.oH.ALL_CLIPS ? C : g.allClips,
+                        autoClips: D && f.activeMainLink === d.oH.AUTO_CLIPS ? C : g.autoClips,
+                        favorites: D && f.activeMainLink === d.oH.FAVORITES ? C : g.favorites,
                     },
                     mainLinkNewCounts: S,
                 };

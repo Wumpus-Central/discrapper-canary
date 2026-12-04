@@ -42,8 +42,8 @@ let S = !1,
     R = T(),
     L = null,
     y = new Map(),
-    D = null,
-    b = [],
+    b = null,
+    D = [],
     v = (0, _.L_)((e, t, i, r) => {
         let { resolveCampaignComponents: a } = n(547515);
         return a(e.components, t, i, e.endDate, r);
@@ -51,19 +51,19 @@ let S = !1,
 function P() {
     let e = u.default.getCurrentUser(),
         t = [];
-    if (null != D && e?.isStaff() === !0) {
+    if (null != b && e?.isStaff() === !0) {
         let n = E.A.hasPremiumTypeOverride(e) ? E.A.getPremiumTypeOverride() : void 0;
-        t = v(D, e, o.default.locale, n);
+        t = v(b, e, o.default.locale, n);
     }
-    return !r().isEqual(t, b) && ((b = t), !0);
+    return !r().isEqual(t, D) && ((D = t), !0);
 }
 function M() {
-    return null != D && P();
+    return null != b && P();
 }
 let U = null;
 function w(e) {
-    return null != D && u.default.getCurrentUser()?.isStaff() === !0
-        ? b.filter((t) => t.properties.properties.oneofKind === e)
+    return null != b && u.default.getCurrentUser()?.isStaff() === !0
+        ? D.filter((t) => t.properties.properties.oneofKind === e)
         : U?.properties.properties.oneofKind === e
           ? [U]
           : null;
@@ -144,13 +144,13 @@ class V extends s.Ay.PersistedStore {
         return null != n ? n : (y.get(t) ?? []);
     }
     get campaignOverrideId() {
-        return u.default.getCurrentUser()?.isStaff() !== !0 ? null : (D?.promotionId ?? null);
+        return u.default.getCurrentUser()?.isStaff() !== !0 ? null : (b?.promotionId ?? null);
     }
     get campaignOverrideRows() {
-        return u.default.getCurrentUser()?.isStaff() !== !0 ? [] : (D?.components ?? []);
+        return u.default.getCurrentUser()?.isStaff() !== !0 ? [] : (b?.components ?? []);
     }
     get campaignOverrideComponents() {
-        return u.default.getCurrentUser()?.isStaff() !== !0 ? [] : b;
+        return u.default.getCurrentUser()?.isStaff() !== !0 ? [] : D;
     }
     getMarketingComponentBySurface(e) {
         return (0, f.Uy)(e) ? this.getMarketingComponentByKind(a.bt[e]) : null;
@@ -207,7 +207,7 @@ class V extends s.Ay.PersistedStore {
 }
 let H = new V(l.h, {
     CAMPAIGN_OVERRIDE_SET: function (e) {
-        return u.default.getCurrentUser()?.isStaff() === !0 && ((D = null == e.promotionId ? null : e), P(), !0);
+        return u.default.getCurrentUser()?.isStaff() === !0 && ((b = null == e.promotionId ? null : e), P(), !0);
     },
     ACTIVE_PROMOTIONS_FETCH_SUCCESS: function (e) {
         let { promotions: t, consumedInboundPromotionId: n } = e;
@@ -271,8 +271,8 @@ let H = new V(l.h, {
         x = [...x, t];
     },
     LOGOUT: function () {
-        ((D = null),
-            (b = []),
+        ((b = null),
+            (D = []),
             (g = m()),
             (S = !1),
             (N = !1),

@@ -15,20 +15,20 @@ n.d(
                 [n, c] = i.useState(null),
                 [h, f] = i.useState(null),
                 g = i.useRef(void 0),
-                p = i.useRef(new Set()),
-                [m, A] = i.useState(!1),
+                m = i.useRef(new Set()),
+                [p, A] = i.useState(!1),
                 y = (0, s.bG)([o.Ay], () => o.Ay.getCurrentlySelectedChannelId()),
                 v = i.useCallback((e) => {
-                    (p.current.delete(e), A(p.current.size > 0));
+                    (m.current.delete(e), A(m.current.size > 0));
                 }, []),
-                E = i.useCallback((e) => (p.current.add(e), A(!0), () => v(e)), [v]),
-                x = i.useCallback((e, t) => {
-                    for (let n of p.current) n(e, t);
+                x = i.useCallback((e) => (m.current.add(e), A(!0), () => v(e)), [v]),
+                w = i.useCallback((e, t) => {
+                    for (let n of m.current) n(e, t);
                 }, []);
             i.useEffect(() => {
                 h?.clearConfetti();
             }, [h, y]);
-            let w = i.useCallback((e) => {
+            let E = i.useCallback((e) => {
                     (window.clearTimeout(g.current),
                         (g.current = window.setTimeout(() => {
                             ((e.width = 0), (e.height = 0));
@@ -44,29 +44,29 @@ n.d(
                 }, []),
                 C = i.useCallback(
                     (e) => {
-                        w(e.canvas);
+                        E(e.canvas);
                     },
-                    [w],
+                    [E],
                 );
             return (
                 i.useEffect(() => {
                     let e = h?.getCanvas();
                     if (null == e) return;
-                    let t = new ResizeObserver(() => w(e));
+                    let t = new ResizeObserver(() => E(e));
                     return (
                         t.observe(e),
                         () => {
                             (t.disconnect(), window.clearTimeout(g.current));
                         }
                     );
-                }, [h, w]),
+                }, [h, E]),
                 (0, r.jsxs)(r.Fragment, {
                     children: [
                         (0, r.jsx)(a.k, {
                             confettiCanvas: h,
                             spriteCanvas: n,
                             baseConfig: u.Mw,
-                            addClickListener: E,
+                            addClickListener: x,
                             removeClickListener: v,
                             children: t,
                         }),
@@ -74,7 +74,7 @@ n.d(
                             ref: f,
                             className: d.J,
                             environment: u.XA,
-                            onClick: m ? x : void 0,
+                            onClick: p ? w : void 0,
                             onBeforeRender: b,
                             onAfterRender: C,
                         }),

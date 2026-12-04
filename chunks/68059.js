@@ -95,8 +95,8 @@ function w(e, t, n) {
     return (S.b.delete(e, { at: u, unit: t, reverse: n, select: !0 }), !0);
 }
 var O = n(694403),
-    M = n(323350),
-    P = n(235599),
+    P = n(323350),
+    M = n(235599),
     L = n(551483);
 function D(e) {
     let t = l.useContext(o.Ay),
@@ -184,7 +184,7 @@ function U(e) {
                     insertTextData: u,
                 } = e;
                 return (
-                    ((e = (0, P.o$)(e)).addMark = n),
+                    ((e = (0, M.o$)(e)).addMark = n),
                     (e.removeMark = l),
                     (e.setFragmentData = s),
                     (e.insertData = a),
@@ -226,7 +226,7 @@ function U(e) {
                 );
             })(m, !0 === u)).setFragmentData = (e) => {
             if (null != t.selection && !E.Kh.equals(t.selection.anchor, t.selection.focus)) {
-                let n = (0, M.WO)(E.VW.richValue(t), { mode: "plain", range: t.selection, preventEmojiSurrogates: !0 });
+                let n = (0, P.WO)(E.VW.richValue(t), { mode: "plain", range: t.selection, preventEmojiSurrogates: !0 });
                 e.setData("text/plain", n);
             }
         }),

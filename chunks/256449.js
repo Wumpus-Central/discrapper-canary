@@ -10,17 +10,17 @@ var i = n(582128),
     d = n(287809),
     m = n(473145),
     f = n(488926),
-    E = n(361670),
-    g = n(631576),
+    g = n(361670),
+    E = n(631576),
     h = n(931959),
     I = n(898578),
     p = n(832628),
     A = n(378058),
     x = n(652215),
-    _ = n(792996);
-function y() {
+    y = n(792996);
+function _() {
     i.useEffect(() => {
-        (0, g.YB)();
+        (0, E.YB)();
     }, []);
 }
 let j = [];
@@ -42,10 +42,10 @@ n.d(
     {
         Gc: C,
         Sr: function (e) {
-            y();
+            _();
             let t = (0, s.bG)([I.A], () => I.A.hasLoadedStickerPacks);
             i.useEffect(() => {
-                t && null == I.A.getStickerPack(e) && (0, g.zk)(e);
+                t && null == I.A.getStickerPack(e) && (0, E.zk)(e);
             }, [e, t]);
         },
         Th: function (e) {
@@ -62,7 +62,7 @@ n.d(
                     t);
             return (0, s.yK)([I.A], () => n.map((e) => I.A.getStickerById(e)).filter((e) => void 0 !== e), [n]);
         },
-        XQ: y,
+        XQ: _,
         ZO: function (e) {
             return !0;
         },
@@ -95,7 +95,7 @@ n.d(
                     if (t && !n && null == l && s && !e) {
                         r(!1);
                         try {
-                            await (0, g.AO)(i.id);
+                            await (0, E.AO)(i.id);
                         } catch {}
                         o(!0);
                     }
@@ -119,12 +119,12 @@ n.d(
             return i.useMemo(() => {
                 let e = Math.floor((r - s + a) / (u + a)),
                     i = Math.floor(Math.max(a, (r - s - u * e) / (e - 1))),
-                    E = [],
                     g = [],
+                    E = [],
                     h = [],
                     I = 0,
                     x = 0,
-                    y = 0;
+                    _ = 0;
                 if (0 !== r) {
                     function j(t, n) {
                         let i = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
@@ -136,7 +136,7 @@ n.d(
                             j = t.length;
                         null != s && a === s.id && r && t.length < (0, m.aG)(s.premiumTier) && j++;
                         let N = Math.ceil(j / e);
-                        g[x] = i ? 0 : N;
+                        E[x] = i ? 0 : N;
                         for (let l = 0; l < N; l++) {
                             let r = l * e,
                                 a = r + e,
@@ -149,7 +149,7 @@ n.d(
                                         gridSectionIndex: x,
                                         rowIndex: I,
                                         columnIndex: t,
-                                        visibleRowIndex: y,
+                                        visibleRowIndex: _,
                                         category: n,
                                     }));
                             (x > f &&
@@ -159,13 +159,13 @@ n.d(
                                 o.push({
                                     type: p.op.CREATE_STICKER,
                                     guild_id: s.id,
-                                    name: _.intl.string(_.t["UwF+Cw"]),
+                                    name: y.intl.string(y.t["UwF+Cw"]),
                                     gridSectionIndex: x,
                                     rowIndex: I,
                                     columnIndex: o.length,
-                                    visibleRowIndex: y,
+                                    visibleRowIndex: _,
                                 }),
-                                i || (y++, h.push(o), E.push(o.length)),
+                                i || (_++, h.push(o), g.push(o.length)),
                                 I++);
                         }
                         x++;
@@ -174,12 +174,12 @@ n.d(
                         for (let e of d)
                             e.stickers.length > 0
                                 ? (I++, j(e.stickers, e.type, t?.has(e.id) === !0))
-                                : e.type === p.Z2.EMPTY_GUILD_UPSELL && ((g[x] = 0), x++);
+                                : e.type === p.Z2.EMPTY_GUILD_UPSELL && ((E[x] = 0), x++);
                     else
                         (n.sendable.length > 0 && j(n.sendable, p.Z2.SEARCH_RESULTS),
                             n.sendableWithPremium.length > 0 && j(n.sendableWithPremium, p.Z2.SEARCH_RESULTS, f));
                 }
-                return { rowCount: I, rowCountBySection: g, stickersGrid: h, gutterWidth: i, columnCounts: E };
+                return { rowCount: I, rowCountBySection: E, stickersGrid: h, gutterWidth: i, columnCounts: g };
             }, [t, n, s, r, a, u, d, f]);
         },
         ln: N,
@@ -197,8 +197,8 @@ n.d(
                         }),
                         [],
                     ),
-                    g = (0, s.bG)([d.default], () => d.default.getCurrentUser()),
-                    y =
+                    E = (0, s.bG)([d.default], () => d.default.getCurrentUser()),
+                    _ =
                         ((t = (0, s.bG)([I.A], () => I.A.getAllGuildStickers())),
                         (n = (0, s.yK)(
                             [u.Ay, o.A],
@@ -248,25 +248,25 @@ n.d(
                 return i.useMemo(() => {
                     let t = c.map(A.T5);
                     return [
-                        { type: p.Z2.FAVORITE, id: p.Z2.FAVORITE, name: _.intl.string(_.t.y3LQCG), stickers: a },
+                        { type: p.Z2.FAVORITE, id: p.Z2.FAVORITE, name: y.intl.string(y.t.y3LQCG), stickers: a },
                         {
                             type: p.Z2.RECENT,
                             id: p.Z2.RECENT,
-                            name: _.intl.string(_.t["6hjpXW"]),
+                            name: y.intl.string(y.t["6hjpXW"]),
                             stickers:
                                 m?.filter((t) =>
                                     (0, A.Xw)(t)
                                         ? (I.A.getStickersByGuildId(t.guild_id)?.some((e) => e.id === t.id) ?? !1) &&
-                                          (0, E.W$)(t, g, e) !== E.Ux.NONSENDABLE
+                                          (0, g.W$)(t, E, e) !== g.Ux.NONSENDABLE
                                         : (0, A.FD)(t)
                                           ? c.some((e) => e.id === t.pack_id)
                                           : void 0,
                                 ) ?? [],
                         },
-                        ...y,
+                        ..._,
                         ...t,
                     ];
-                }, [c, a, m, y, g, e]);
+                }, [c, a, m, _, E, e]);
             })(e);
             return i.useMemo(
                 () => t.filter((e) => e.type === p.Z2.EMPTY_GUILD_UPSELL || e.stickers.length > 0, []),

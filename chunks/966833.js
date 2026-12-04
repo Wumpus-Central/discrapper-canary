@@ -6,11 +6,11 @@ var s,
     E = i(73153),
     a = i(519460),
     m = i(432005),
-    d = i(773669),
-    u = i(734057),
+    u = i(773669),
+    d = i(734057),
     A = i(696451),
-    I = i(71393),
-    c = i(596344),
+    c = i(71393),
+    I = i(596344),
     D = i(994500),
     o = i(287809),
     f =
@@ -36,7 +36,7 @@ function L() {
 class S extends r.Ay.Store {
     static displayName = "ChannelPinsStore";
     initialize() {
-        this.waitFor(u.A, A.Ay, I.A, d.default, c.A, D.A, o.default);
+        this.waitFor(d.A, A.Ay, c.A, u.default, I.A, D.A, o.default);
     }
     getPins(e) {
         return N[e];
@@ -52,7 +52,7 @@ let O = new S(E.h, {
             N[t].state = "LOADING";
             return;
         }
-        let s = u.A.getChannel(t)?.getGuildId() ?? void 0;
+        let s = d.A.getChannel(t)?.getGuildId() ?? void 0;
         N[t] = { id: t, items: [], state: "LOADING", guildId: s };
     },
     LOAD_PINNED_MESSAGES_SUCCESS: function (e) {

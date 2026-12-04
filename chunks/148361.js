@@ -10,7 +10,7 @@ var s = n(793574),
     d = n(652215),
     m = n(307731),
     f = n(682901),
-    E = n(792996);
+    g = n(792996);
 n.d(
     t,
     {},
@@ -19,14 +19,14 @@ n.d(
             let t,
                 {
                     onClose: n,
-                    onUpsellClicked: g,
+                    onUpsellClicked: E,
                     channel: h,
                     emojiDescriptor: I,
                     pickerIntention: p,
                     analyticsLocation: A,
                 } = e,
                 x = (0, r.RQ)((e) => e.searchQuery),
-                { analyticsLocations: _ } = (0, l.Ay)(s.A.EMOJI_PICKER);
+                { analyticsLocations: y } = (0, l.Ay)(s.A.EMOJI_PICKER);
             t =
                 p === m.EmojiIntention.REACTION
                     ? f.e.EMOJI_PICKER_REACTION_EMOJI_CLICKED
@@ -37,21 +37,21 @@ n.d(
                         : I.subCategory === u.tm.NEWLY_ADDED_EMOJI
                           ? f.e.EMOJI_PICKER_NEWLY_ADDED_EMOJI_CLICKED
                           : f.e.EMOJI_PICKER_EMOJI_CLICKED;
-            let y = null != I ? I.emoji : void 0,
-                j = null != y && y.animated,
-                N = null != y && !o.Ay.isInternalEmojiForGuildId(y, h?.getGuildId()),
-                C = null != y ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
+            let _ = null != I ? I.emoji : void 0,
+                j = null != _ && _.animated,
+                N = null != _ && !o.Ay.isInternalEmojiForGuildId(_, h?.getGuildId()),
+                C = null != _ ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
             return (0, i.jsx)(a.A, {
-                title: E.intl.string(E.t["0+11FF"]),
-                description: E.intl.string(E.t.dURIzS),
+                title: g.intl.string(g.t["0+11FF"]),
+                description: g.intl.string(g.t.dURIzS),
                 analyticsLocationSection: d.JJy.EMOJI_UPSELL_POPOUT,
                 onClose: n,
-                onUpsellClicked: g,
+                onUpsellClicked: E,
                 upsellViewedTrackingData: {
                     type: t,
                     is_external: N,
                     location: { ...A, object: C },
-                    location_stack: _,
+                    location_stack: y,
                     sku_id: (0, c.mH)(c.Ay.getSkuIdForPremiumType(f.PremiumTypes.TIER_2)),
                     has_search_query: null != x && "" !== x,
                     is_animated: j,

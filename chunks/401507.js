@@ -10,15 +10,15 @@ var i = n(477900),
     d = n(566345),
     m = n(805251),
     f = n(534514),
-    E = n(834730),
-    g = n(43990),
+    g = n(834730),
+    E = n(43990),
     h = n(398590),
     I = n(523527),
     p = n(976860),
     A = n(129230),
     x = n(676279),
-    _ = n(463057),
-    y = n(694080),
+    y = n(463057),
+    _ = n(694080),
     j = n(82498),
     N = n(77528),
     C = n(369805),
@@ -37,23 +37,23 @@ function L(e) {
             upsellViewedTrackingData: P,
             onClose: k,
             onDisplay: M,
-            onUpsellClicked: D,
-            isEmojiPickerOverlay: w = !1,
+            onUpsellClicked: w,
+            isEmojiPickerOverlay: D = !1,
             graphic: U,
             useNitroGradient: G = !1,
         } = e;
     s.useEffect(() => {
         (A.default.track(v.HAw.PREMIUM_UPSELL_VIEWED, P),
-            (0, y.sq)(v.U7l.PREMIUM_UPSELL_VIEWED, P.location_stack, () =>
+            (0, _.sq)(v.U7l.PREMIUM_UPSELL_VIEWED, P.location_stack, () =>
                 (0, j.uq)(P.type, P.has_premium_stream_fps, P.has_premium_stream_resolution),
             ),
             M?.());
     }, [M, P]);
     let F = (0, N.V)(),
-        K = s.useCallback(() => (0, _.LE)(F, b.pe.TIER_2) ?? O.intl.string(O.t.pj0XBN), [F]),
+        K = s.useCallback(() => (0, y.LE)(F, b.pe.TIER_2) ?? O.intl.string(O.t.pj0XBN), [F]),
         J = (0, C.A)(b.pe.TIER_2);
     return (
-        (t = w
+        (t = D
             ? (0, x.TM)()
                 ? "https://cdn.discordapp.com/assets/content/c0f100da7d39f5e84ae361150c05077f9ca94ea62d0f7dd086ba1aa8fe17ae68.mov"
                 : "https://cdn.discordapp.com/assets/content/75e94ffcd07b3b84cdd4305c93b43b3c94bf3ae56ace551f59b8dba7f3616c1c.webm"
@@ -64,7 +64,7 @@ function L(e) {
             children: [
                 (0, i.jsx)(o.p, { onClick: k, isVisible: !0 }),
                 (0, i.jsx)(c.h, {
-                    color: w || G ? "nitro-pink" : "green",
+                    color: D || G ? "nitro-pink" : "green",
                     className: T.kL,
                     children: (0, i.jsxs)(u.l, {
                         "aria-label": n,
@@ -90,7 +90,7 @@ function L(e) {
                                                 color: "text-strong",
                                                 children: n,
                                             }),
-                                            (0, i.jsx)(E.E, {
+                                            (0, i.jsx)(g.E, {
                                                 variant: "body-md/medium",
                                                 color: "text-subtle",
                                                 className: T.rf,
@@ -105,14 +105,14 @@ function L(e) {
                                 children: (0, i.jsxs)("div", {
                                     className: T.UD,
                                     children: [
-                                        (0, i.jsx)(g.$, {
+                                        (0, i.jsx)(E.$, {
                                             variant: "secondary",
                                             onClick: function () {
                                                 (A.default.track(v.HAw.PREMIUM_PROMOTION_OPENED, {
                                                     location_section: L,
                                                     location_object: v.ZSU.NAVIGATION_LINK,
                                                 }),
-                                                    D?.(),
+                                                    w?.(),
                                                     (0, I.A)(),
                                                     k(),
                                                     (0, h.jH)(),
@@ -125,7 +125,7 @@ function L(e) {
                                             premiumModalAnalyticsLocation: { section: L, object: v.ZSU.BUTTON_CTA },
                                             subscriptionTier: b.pe.TIER_2,
                                             onClick: () => {
-                                                (k(), D?.());
+                                                (k(), w?.());
                                             },
                                             defaultTextOverride: K(),
                                             fullWidth: !0,

@@ -24,7 +24,7 @@ let O = {},
     R = {},
     L = {},
     y = 0;
-function D(e) {
+function b(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
         n = O[e];
     if (null != n) return n;
@@ -33,7 +33,7 @@ function D(e) {
     let r = T.A.getGuild(e);
     return null == r ? p.x3 : (O[e] = p.cc({ user: i, context: r, checkElevated: t }));
 }
-function b(e) {
+function D(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
         n = S.default.getCurrentUser();
     if (null == n) return p.x3;
@@ -42,13 +42,13 @@ function b(e) {
     let a = i.getGuildId(),
         s = null != a && (d.A.isLurking(a) || g.Ay.getMember(a, n.id)?.isPending);
     return !i.isScheduledForDeletion() && !s && r().isEmpty(i.permissionOverwrites) && null != a
-        ? D(a)
+        ? b(a)
         : p.cc({ user: n, context: i, checkElevated: t });
 }
 function v(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
         n = R[e];
-    return null != n ? n : (R[e] = b(e, t));
+    return null != n ? n : (R[e] = D(e, t));
 }
 function P(e) {
     null != e && (L[e] = (L[e] ?? 0) + 1);
@@ -115,7 +115,7 @@ function H(e, t, n, i) {
             return null == r ? p.x3 : p.TJ(e, H(r, t, n, i), u.A.hasJoined(e.id), g.Ay.isCurrentUserGuest(e.guild_id));
         }
         r = v(e.id);
-    } else (0, I.fh)(e) && (r = D(e.id));
+    } else (0, I.fh)(e) && (r = b(e.id));
     return void 0 !== t || void 0 !== n || void 0 !== i
         ? p.cc({
               user: S.default.getCurrentUser(),
@@ -133,10 +133,10 @@ class j extends s.Ay.Store {
         this.waitFor(m.A, g.Ay, T.A, o.A, u.A, d.A, c.A, S.default);
     }
     getChannelPermissions(e) {
-        return E.Le.has(e.type) ? b(e.id) : v(e.id);
+        return E.Le.has(e.type) ? D(e.id) : v(e.id);
     }
     getGuildPermissions(e) {
-        return D(e.id);
+        return b(e.id);
     }
     getGuildPermissionProps(e) {
         let t = S.default.getCurrentUser();
@@ -160,10 +160,10 @@ class j extends s.Ay.Store {
         };
     }
     canAccessMemberSafetyPage(e) {
-        return a.X8(D(e.id), C.M);
+        return a.X8(b(e.id), C.M);
     }
     canAccessGuildSettings(e) {
-        return a.X8(D(e.id), p.yC);
+        return a.X8(b(e.id), p.yC);
     }
     canWithPartialContext(e, t) {
         return "channelId" in t && "string" == typeof t.channelId

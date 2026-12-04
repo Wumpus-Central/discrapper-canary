@@ -40,7 +40,7 @@ function R(e) {
             quantity: e.quantity,
         })),
         O = (0, r.bG)([h.A], () => h.A.isDisplayingWowMomentConfirmation),
-        { isPremium: M, isPremiumGroupPurchase: L, isEligibleForTrial: k, isEligibleForDiscount: w } = (0, m.i)(),
+        { isPremium: L, isPremiumGroupPurchase: M, isEligibleForTrial: k, isEligibleForDiscount: w } = (0, m.i)(),
         D = (0, u.S3)(),
         U = (0, o.s2)(),
         { isGift: G, selectedGiftStyle: F, giftRecipient: B } = (0, P.Pv)(),
@@ -52,7 +52,7 @@ function R(e) {
         Z = G && (0, y.Ik)(B) && U === v.pn.CONFIRM && null != F && !V && !Y,
         q = [v.pn.SKU_SELECT, v.pn.SELECT_FREE_SKU],
         z = null != U && !q.includes(U) && null != n,
-        $ = i.useCallback(() => t(!1), [t]);
+        Q = i.useCallback(() => t(!1), [t]);
     return i.useMemo(() => {
         if (null == U) return;
         let e = null;
@@ -82,7 +82,7 @@ function R(e) {
                                     className: N.qq,
                                 }),
                             }),
-                            (0, l.jsx)(a.s_, { onClick: $, className: N.b, "data-migration-pending": !0 }),
+                            (0, l.jsx)(a.s_, { onClick: Q, className: N.b, "data-migration-pending": !0 }),
                         ],
                     }))
                   : H
@@ -94,20 +94,20 @@ function R(e) {
                                     currentStep: U ?? void 0,
                                     purchaseState: S,
                                     premiumType: _.WN[n],
-                                    onClose: $,
+                                    onClose: Q,
                                     showTrialBadge: k,
                                     showDiscountBadge: w,
                                     isGift: G,
                                     giftRecipient: B,
                                     isEligibleForTrial: k,
-                                    enablePremiumBrandRefresh: M,
+                                    enablePremiumBrandRefresh: L,
                                     isDisplayingWowMomentConfirmation: O,
-                                    isPremiumGroupPurchase: L,
+                                    isPremiumGroupPurchase: M,
                                 })
                               : (0, l.jsx)(s.rQ, { title: T.intl.string(T.t.q9EGps) })),
             e
         );
-    }, [F, $, S, n, U, k, w, R, c, K, Z, H, z, G, B, M, O, L]);
+    }, [F, Q, S, n, U, k, w, R, c, K, Z, H, z, G, B, L, O, M]);
 }
 function O(e) {
     let { premiumDiscountPercent: t, isPremiumDiscountAppliedToCheckoutInvoice: n } = (0, d.t4)((e) => ({
@@ -132,7 +132,7 @@ function O(e) {
               : { headerBadgePreset: o };
     }, [e, l, r, a, s, t, n]);
 }
-function M() {
+function L() {
     let e = O();
     return (0, l.jsx)(c.f, { headerBadgeConfig: e });
 }
@@ -143,7 +143,7 @@ n.d(
         Fe: O,
         kc: function (e) {
             let { isGift: t } = (0, P.Pv)();
-            return e.step !== v.pn.PLAN_SELECT || t ? (0, l.jsx)(R, { ...e }) : (0, l.jsx)(M, {});
+            return e.step !== v.pn.PLAN_SELECT || t ? (0, l.jsx)(R, { ...e }) : (0, l.jsx)(L, {});
         },
     },
 );

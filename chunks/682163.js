@@ -1,4 +1,4 @@
-n.d(t, { s: () => R, iu: () => O, DN: () => C, Ay: () => b });
+n.d(t, { s: () => R, iu: () => O, DN: () => C, Ay: () => D });
 var i = n(477900),
     r = n(582128),
     a = n(503698),
@@ -184,7 +184,7 @@ let y = o.Ay.connectStores([g.A], (e) => {
         return (E()(t, e), t);
     })((e) => (0, i.jsx)(L, { ...e })),
 );
-class D extends r.PureComponent {
+class b extends r.PureComponent {
     static Sizes = C;
     static defaultProps = {
         size: C.LARGE,
@@ -200,4 +200,4 @@ class D extends r.PureComponent {
         return (0, i.jsx)(y, { ...this.props });
     }
 }
-let b = D;
+let D = b;

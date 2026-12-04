@@ -24,12 +24,12 @@ var i = n(435558),
 let R = null,
     L = null,
     y = new C.Ay();
-function D() {
+function b() {
     let e = g.Ay.getChannelId(),
         t = g.Ay.getVoiceChannelId();
     return ((R = e), (L = t), y.clear());
 }
-function b(e) {
+function D(e) {
     let {
         guild: { id: t },
     } = e;
@@ -115,7 +115,7 @@ let H = new V(s.h, {
     APPLICATIONS_FETCH_FAIL: F,
     APPLICATIONS_FETCH_SUCCESS: F,
     APPLICATIONS_FETCH: F,
-    BACKGROUND_SYNC: D,
+    BACKGROUND_SYNC: b,
     BULK_ACK: function (e) {
         let { channels: t } = e,
             n = !1;
@@ -131,7 +131,7 @@ let H = new V(s.h, {
         );
     },
     BULK_CLEAR_RECENTS: P,
-    CACHE_LOADED_LAZY: D,
+    CACHE_LOADED_LAZY: b,
     CATEGORY_COLLAPSE_ALL: P,
     CATEGORY_COLLAPSE: x,
     CATEGORY_EXPAND_ALL: P,
@@ -165,10 +165,10 @@ let H = new V(s.h, {
         );
     },
     CONNECTION_OPEN_SUPPLEMENTAL: F,
-    CONNECTION_OPEN: D,
-    CURRENT_USER_UPDATE: D,
-    DECAY_READ_STATES: D,
-    DEV_TOOLS_DESIGN_TOGGLE_SET: D,
+    CONNECTION_OPEN: b,
+    CURRENT_USER_UPDATE: b,
+    DECAY_READ_STATES: b,
+    DEV_TOOLS_DESIGN_TOGGLE_SET: b,
     DISABLE_AUTOMATIC_ACK: M,
     DISMISS_FAVORITE_SUGGESTION: function (e) {
         let { channelId: t } = e;
@@ -191,8 +191,8 @@ let H = new V(s.h, {
     GAMES_DATABASE_FETCH: F,
     GAMES_DATABASE_UPDATE: F,
     GUILD_APPLICATIONS_FETCH_SUCCESS: F,
-    GUILD_CREATE: b,
-    GUILD_DELETE: b,
+    GUILD_CREATE: D,
+    GUILD_DELETE: D,
     GUILD_MEMBER_UPDATE: function (e) {
         let { guildId: t, user: n } = e;
         return A.default.getId() === n.id && y.clearGuildId(t);
@@ -207,7 +207,7 @@ let H = new V(s.h, {
     GUILD_SCHEDULED_EVENT_DELETE: B,
     GUILD_SCHEDULED_EVENT_UPDATE: B,
     GUILD_TOGGLE_COLLAPSE_MUTED: P,
-    GUILD_UPDATE: b,
+    GUILD_UPDATE: D,
     IMPERSONATE_STOP: P,
     IMPERSONATE_UPDATE: P,
     LOAD_CHANNELS: function (e) {
@@ -224,14 +224,14 @@ let H = new V(s.h, {
     },
     MESSAGE_DELETE_BULK: M,
     MESSAGE_DELETE: M,
-    NOTIFICATION_SETTINGS_UPDATE: D,
-    OVERLAY_INITIALIZE: D,
+    NOTIFICATION_SETTINGS_UPDATE: b,
+    OVERLAY_INITIALIZE: b,
     PASSIVE_UPDATE_V2: function (e) {
         return y.clearGuildId(e.guildId);
     },
-    RECOMPUTE_READ_STATES: D,
+    RECOMPUTE_READ_STATES: b,
     RESORT_THREADS: M,
-    SET_RECENTLY_ACTIVE_COLLAPSED: D,
+    SET_RECENTLY_ACTIVE_COLLAPSED: b,
     THREAD_CREATE: U,
     THREAD_DELETE: function (e) {
         let { channel: t } = e;

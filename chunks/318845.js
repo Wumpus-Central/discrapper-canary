@@ -10,17 +10,17 @@ var i = n(477900),
     d = n(602034),
     m = n(855986),
     f = n(775602);
-function E(e) {
+function g(e) {
     let t = document.activeElement?.getAttribute(d.eM);
     return null == t ? null : e((0, d.HP)(t));
 }
-function g(e, t, n) {
+function E(e, t, n) {
     let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 8,
         s = arguments.length > 4 ? arguments[4] : void 0,
         l = s ?? ++n.current;
     if (l !== n.current) return;
     let r = document.querySelector((0, d.Mz)((0, d.t$)(e, t)));
-    null != r ? r.focus() : i > 0 && requestAnimationFrame(() => g(e, t, n, i - 1, l));
+    null != r ? r.focus() : i > 0 && requestAnimationFrame(() => E(e, t, n, i - 1, l));
 }
 function h(e) {
     return {
@@ -45,8 +45,8 @@ let p = function (e) {
             children: p,
             renderListHeader: A,
             listHeaderHeight: x,
-            className: _,
-            listPadding: y,
+            className: y,
+            listPadding: _,
             rowCount: j,
             getScrollOffsetForIndex: N,
             getScrollOffsetForCategory: C,
@@ -60,8 +60,8 @@ let p = function (e) {
         } = e,
         P = d.useStore((e) => e.activeCategoryIndex),
         k = null != R && null != L,
-        { itemIdForIndex: M, parseIndex: D } = s.useMemo(() => h(L ?? "expression-category-"), [L]),
-        w = (function (e) {
+        { itemIdForIndex: M, parseIndex: w } = s.useMemo(() => h(L ?? "expression-category-"), [L]),
+        D = (function (e) {
             let {
                     navId: t,
                     categoryListRef: n,
@@ -93,7 +93,7 @@ let p = function (e) {
                     (e, n) => {
                         let s = l(n);
                         if (null != s) {
-                            let e = E(l) ?? h.current;
+                            let e = g(l) ?? h.current;
                             (A(s, null == e || s >= e), (h.current = s));
                         } else h.current = null;
                         let r = document.querySelector(e);
@@ -101,17 +101,17 @@ let p = function (e) {
                             ((I.current += 1), r.focus());
                             return;
                         }
-                        null != s && g(t, i(s), I);
+                        null != s && E(t, i(s), I);
                     },
                     [i, t, l, A],
                 ),
-                _ = s.useCallback(
+                y = s.useCallback(
                     (e, n) => {
-                        (A(e, n), (h.current = e), g(t, i(e), I));
+                        (A(e, n), (h.current = e), E(t, i(e), I));
                     },
                     [i, t, A],
                 ),
-                y = s.useCallback(
+                _ = s.useCallback(
                     () =>
                         new Promise((e) => {
                             (n.current?.scrollTo(0),
@@ -133,18 +133,18 @@ let p = function (e) {
                     [n],
                 ),
                 N = s.useCallback(() => {
-                    let e = E(l) ?? h.current;
-                    null == e || e >= r - 1 || _(e + 1, !0);
-                }, [_, l, r]),
+                    let e = g(l) ?? h.current;
+                    null == e || e >= r - 1 || y(e + 1, !0);
+                }, [y, l, r]),
                 C = s.useCallback(() => {
-                    let e = E(l) ?? h.current;
-                    null == e || e <= 0 || _(e - 1, !1);
-                }, [_, l]),
+                    let e = g(l) ?? h.current;
+                    null == e || e <= 0 || y(e - 1, !1);
+                }, [y, l]),
                 S = (0, u.Ay)({
                     id: t,
                     isEnabled: p,
                     setFocus: x,
-                    scrollToStart: y,
+                    scrollToStart: _,
                     scrollToEnd: j,
                     onNavigateNextAtEnd: N,
                     onNavigatePreviousAtStart: C,
@@ -171,7 +171,7 @@ let p = function (e) {
             navId: R ?? "expression-picker-categories-disabled",
             categoryListRef: t,
             itemIdForIndex: M,
-            parseIndex: D,
+            parseIndex: w,
             rowCount: j,
             activeIndex: P,
             getScrollOffsetForIndex: N,
@@ -204,7 +204,7 @@ let p = function (e) {
         G = s.useCallback((e) => v(l[e], e, () => U(e), P === e), [P, l, U, v]),
         F = s.useMemo(() => ("function" == typeof S ? (e) => S(l[e], e) : S), [l, S]),
         K = (0, i.jsx)(o.A, {
-            listPadding: y,
+            listPadding: _,
             onScroll: b,
             ref: t,
             renderListHeader: A,
@@ -218,7 +218,7 @@ let p = function (e) {
             role: k ? "none presentation" : void 0,
         }),
         J = (0, i.jsxs)("div", {
-            className: r()(I.i, _),
+            className: r()(I.i, y),
             children: [
                 k
                     ? (0, i.jsx)(a.PR, {
@@ -231,5 +231,5 @@ let p = function (e) {
                 p?.(U),
             ],
         });
-    return k ? (0, i.jsx)(a.hD, { navigator: w, children: J }) : J;
+    return k ? (0, i.jsx)(a.hD, { navigator: D, children: J }) : J;
 };

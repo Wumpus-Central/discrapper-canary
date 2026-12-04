@@ -37,23 +37,23 @@ function L() {
 function y(e) {
     A.has(e) || (A.add(e), O());
 }
-function D(e) {
+function b(e) {
     A.delete(e) && O();
 }
-let b = new Map();
+let D = new Map();
 function v(e, t) {
     let n = d.get(e);
     if (n === t) return;
-    (null != n && b.get(n)?.delete(e), d.set(e, t));
-    let i = b.get(t);
-    (null != i ? i.add(e) : b.set(t, new Set([e])), C(n), C(t));
+    (null != n && D.get(n)?.delete(e), d.set(e, t));
+    let i = D.get(t);
+    (null != i ? i.add(e) : D.set(t, new Set([e])), C(n), C(t));
 }
 function P(e) {
     let t = d.get(e);
-    null != t && (d.delete(e), b.get(t)?.delete(e), C(t));
+    null != t && (d.delete(e), D.get(t)?.delete(e), C(t));
 }
 function M() {
-    ((g = E.size), (T = f.size), (m = Math.max((b.get(o.eA$.PENDING_INCOMING)?.size ?? 0) - g - T, 0)), I++);
+    ((g = E.size), (T = f.size), (m = Math.max((D.get(o.eA$.PENDING_INCOMING)?.size ?? 0) - g - T, 0)), I++);
 }
 class U extends i.Ay.Store {
     static displayName = "RelationshipStore";
@@ -104,10 +104,10 @@ class U extends i.Ay.Store {
         return T;
     }
     getOutgoingCount() {
-        return b.get(o.eA$.PENDING_OUTGOING)?.size ?? 0;
+        return D.get(o.eA$.PENDING_OUTGOING)?.size ?? 0;
     }
     getFriendCount() {
-        return b.get(o.eA$.FRIEND)?.size ?? 0;
+        return D.get(o.eA$.FRIEND)?.size ?? 0;
     }
     getRelationshipCount() {
         return d.size;
@@ -138,10 +138,10 @@ class U extends i.Ay.Store {
         return _[e];
     }
     getFriendIDs() {
-        return (null == S.friends && (S.friends = Array.from(b.get(o.eA$.FRIEND) ?? [])), S.friends);
+        return (null == S.friends && (S.friends = Array.from(D.get(o.eA$.FRIEND) ?? [])), S.friends);
     }
     getBlockedIDs() {
-        return (null == S.blocked && (S.blocked = Array.from(b.get(o.eA$.BLOCKED) ?? [])), S.blocked);
+        return (null == S.blocked && (S.blocked = Array.from(D.get(o.eA$.BLOCKED) ?? [])), S.blocked);
     }
     getIgnoredIDs() {
         return (null == S.ignored && (S.ignored = Array.from(A.values()).filter((e) => this.isIgnored(e))), S.ignored);
@@ -149,7 +149,7 @@ class U extends i.Ay.Store {
     getBlockedOrIgnoredIDs() {
         if (null == S.blockedOrIgnored) {
             let e = new Set(A),
-                t = b.get(o.eA$.BLOCKED);
+                t = D.get(o.eA$.BLOCKED);
             if (null != t) for (let n of t) e.add(n);
             S.blockedOrIgnored = e;
         }
@@ -165,7 +165,7 @@ class U extends i.Ay.Store {
 let w = new U(r.h, {
     CONNECTION_OPEN: function (e) {
         (d.clear(),
-            b.clear(),
+            D.clear(),
             (c = {}),
             (u = {}),
             (_ = {}),
@@ -188,7 +188,7 @@ let w = new U(r.h, {
             M());
     },
     OVERLAY_INITIALIZE: function (e) {
-        for (let [t, n] of (d.clear(), b.clear(), R(), e.relationships)) v(t, n);
+        for (let [t, n] of (d.clear(), D.clear(), R(), e.relationships)) v(t, n);
         (L(), M());
     },
     RELATIONSHIP_ADD: function (e) {
@@ -205,7 +205,7 @@ let w = new U(r.h, {
                   e.relationship.type === o.eA$.PENDING_INCOMING
                       ? f.add(e.relationship.id)
                       : e.relationship.type === o.eA$.FRIEND && f.delete(e.relationship.id))
-                : (D(e.relationship.id), f.delete(e.relationship.id)),
+                : (b(e.relationship.id), f.delete(e.relationship.id)),
             L(),
             M(),
             e.relationship.type === o.eA$.FRIEND &&
@@ -218,7 +218,7 @@ let w = new U(r.h, {
             null != u[e.relationship.id] && ((u = { ...u }), delete u[e.relationship.id]),
             null != _[e.relationship.id] && ((_ = { ..._ }), delete _[e.relationship.id]),
             null != h[e.relationship.id] && ((h = { ...h }), delete h[e.relationship.id]),
-            e.relationship.userIgnored || D(e.relationship.id),
+            e.relationship.userIgnored || b(e.relationship.id),
             f.delete(e.relationship.id),
             E.delete(e.relationship.id),
             L(),
@@ -233,7 +233,7 @@ let w = new U(r.h, {
             t.isSpamRequest ? E.add(t.id) : E.delete(t.id),
             null != p[t.id] && delete p[t.id],
             null == t.originApplicationId ? delete h[t.id] : (h[t.id] = t.originApplicationId),
-            t.userIgnored ? (y(t.id), t.type === o.eA$.PENDING_INCOMING && f.add(t.id)) : (D(t.id), f.delete(t.id)),
+            t.userIgnored ? (y(t.id), t.type === o.eA$.PENDING_INCOMING && f.add(t.id)) : (b(t.id), f.delete(t.id)),
             L(),
             M());
     },
@@ -247,7 +247,7 @@ let w = new U(r.h, {
     },
     RELATIONSHIP_UNIGNORE_USER_SUCCESS: function (e) {
         let { userId: t } = e;
-        (D(t), f.delete(t), L(), M());
+        (b(t), f.delete(t), L(), M());
     },
     UPDATE_STRANGER_STATUS: function (e) {
         p[e.userId] = { expiry: Date.now() + 3e5, isStranger: e.isStranger };

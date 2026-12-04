@@ -60,7 +60,7 @@ var I = n(732752),
     R = n(53677),
     L = n(574206),
     y = n(652215);
-function D(e) {
+function b(e) {
     let t = f.Ay.getActiveClipsSession()?.gameId ?? null,
         n = new L.k(e);
     return (
@@ -74,7 +74,7 @@ function D(e) {
         n
     );
 }
-async function b() {
+async function D() {
     let e = f.Ay.getActiveClipsSession();
     null != e &&
         (await N.h.dispatch({ type: "CLIPS_SESSION_STOP", gameId: e.gameId }),
@@ -302,7 +302,7 @@ class G extends l.A {
             await this.finalizeActiveSession(),
             (this.currentSessionGameKey = null),
             (this.pendingSessionGameKey = null),
-            await b(),
+            await D(),
             this.timeline.clear());
     }
     unscheduleClip() {
@@ -360,7 +360,7 @@ class G extends l.A {
         let e = c.Ay.getVisibleGame();
         if (null == e) return;
         this.currentSessionGameKey = (0, c.Es)(e);
-        let t = D(e.id ?? null);
+        let t = b(e.id ?? null);
         U.GU.info(
             `decider: handleVoiceChannelSelect \u{2014} new gaming session id: ${t.id}, for game: ${this.currentSessionGameKey}`,
         );
@@ -376,7 +376,7 @@ class G extends l.A {
         ) {
             if (null != t) {
                 this.currentSessionGameKey = t;
-                let n = D(e?.id ?? null);
+                let n = b(e?.id ?? null);
                 U.GU.info(`decider: handleRunningGamesChange \u{2014} starting session for ${t} (id=${n.id})`);
             } else U.GU.info(`decider: handleRunningGamesChange \u{2014} not starting session (newPrimaryKey=${t})`);
             return;
@@ -394,7 +394,7 @@ class G extends l.A {
                 this.sessionEndTimeout.stop(),
                 await this.finalizeActiveSession(),
                 (this.currentSessionGameKey = null),
-                await b(),
+                await D(),
                 (this.pendingSessionGameKey = null));
             return;
         }
@@ -410,7 +410,7 @@ class G extends l.A {
     }
     async rotateSession(e, t) {
         (await this.finalizeActiveSession(), (this.currentSessionGameKey = e));
-        let n = D(t);
+        let n = b(t);
         ((this.pendingSessionGameKey = null),
             U.GU.info(
                 `decider: sessionEndTimeout fired after debounce \u{2014} finalizing previous session, started new session (newPrimaryKey=${e}, id=${n.id})`,

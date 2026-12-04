@@ -60,13 +60,13 @@ function y(e) {
         t
     );
 }
-function D(e) {
+function b(e) {
     return JSON.parse(e).map((e) => {
         var t;
         return { name: "AV1X" === (t = e.codec) ? "AV1" : t, encode: e.encode, decode: e.decode };
     });
 }
-function b(e) {
+function D(e) {
     return (function (e) {
         if (null == e || "object" != typeof e) return { changes: {}, memberIds: null };
         if ("changes" in e && "memberIds" in e) {
@@ -418,7 +418,7 @@ class W extends N.A {
                             ...(n.videoSupported
                                 ? (function (e, t) {
                                       let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
-                                      return L(D(e), t, n);
+                                      return L(b(e), t, n);
                                   })(t, i).map((e, t) => {
                                       let n = 101 + 2 * t;
                                       return {
@@ -481,7 +481,7 @@ class W extends N.A {
                             this.logger.info(`Available engine codecs: ${JSON.stringify(i)}`));
                         let r = y(this.experimentFlags);
                         this.logger.info(`Experimental codecs: ${JSON.stringify(r)}`);
-                        let o = D(i),
+                        let o = b(i),
                             d = this.lastOverrideCodecDenylist.length > 0;
                         this.codecs = [
                             { type: "audio", name: O.UK.OPUS, priority: 1, payloadType: 120 },
@@ -1696,10 +1696,10 @@ class W extends N.A {
         this.conn.processMLSProposals?.(e, t);
     }
     prepareMLSCommitTransition(e, t, n) {
-        ((this.lastPreparedTransitionId = e), this.conn.prepareMLSCommitTransition?.(e, t, (e, t, i) => n(e, t, b(i))));
+        ((this.lastPreparedTransitionId = e), this.conn.prepareMLSCommitTransition?.(e, t, (e, t, i) => n(e, t, D(i))));
     }
     processMLSWelcome(e, t, n) {
-        ((this.lastPreparedTransitionId = e), this.conn.processMLSWelcome?.(e, t, (e, t, i) => n(e, t, b(i))));
+        ((this.lastPreparedTransitionId = e), this.conn.processMLSWelcome?.(e, t, (e, t, i) => n(e, t, D(i))));
     }
     presentDesktopSourcePicker(e) {
         this.conn.presentDesktopSourcePicker?.(e);

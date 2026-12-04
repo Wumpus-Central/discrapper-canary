@@ -14,14 +14,14 @@ let m = s.memo(function (e) {
             gridNavigatorId: n,
             onKeyDown: m,
             onFocus: f,
-            autoFocus: E,
-            defaultSearchPlaceholder: g,
+            autoFocus: g,
+            defaultSearchPlaceholder: E,
             activeDescendant: h,
             ref: I,
         } = e,
         p = s.useRef(null),
         A = (0, c.RQ)((e) => e.searchQuery),
-        [x, _, y] = o.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], l.x),
+        [x, y, _] = o.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], l.x),
         j = s.useCallback(
             (e) => {
                 (o.Om.setActiveCategoryIndex("" === e ? 0 : -1),
@@ -38,10 +38,10 @@ let m = s.memo(function (e) {
     return (
         s.useImperativeHandle(I, () => ({ focus: () => p.current?.focus() })),
         (0, i.jsx)(a.I, {
-            autoFocus: E,
+            autoFocus: g,
             query: A,
             ref: p,
-            placeholder: _ ?? g,
+            placeholder: y ?? E,
             onClear: N,
             onKeyDown: function (e) {
                 switch (e.key) {
@@ -64,7 +64,7 @@ let m = s.memo(function (e) {
                 "aria-expanded": !0,
                 ...(null != h
                     ? { "aria-activedescendant": h.id ?? void 0 }
-                    : y
+                    : _
                       ? { "aria-activedescendant": (0, r.Aq)(n, x.columnIndex, x.rowIndex) }
                       : void 0),
             },

@@ -1,22 +1,22 @@
 i.d(e, { A: () => o });
-var s = i(477900);
+var n = i(477900);
 i(582128);
-var n = i(834730),
+var s = i(834730),
     a = i(792996),
-    l = i(37905);
-function r(t) {
+    r = i(37905);
+function l(t) {
     let { rewardName: e } = t;
-    return (0, s.jsx)(n.E, {
+    return (0, n.jsx)(s.E, {
         variant: "body-xs/medium",
-        className: l.tI,
+        className: r.tI,
         children: a.intl.format(a.t.loyTil, {
-            rewardName: (t, i) => (0, s.jsx)(n.E, { variant: "body-xs/medium", className: l.Ht, children: e }, i),
-            verticalDivider: (t, e) => (0, s.jsx)("div", { className: l.yF }, e),
+            rewardName: (t, i) => (0, n.jsx)(s.E, { variant: "body-xs/medium", className: r.Ht, children: e }, i),
+            verticalDivider: (t, e) => (0, n.jsx)("div", { className: r.yF }, e),
         }),
     });
 }
 var c = i(682474);
 function o(t) {
     let { rewardName: e, children: i } = t;
-    return (0, s.jsxs)("div", { className: c.k, children: [(0, s.jsx)(r, { rewardName: e }), i] });
+    return (0, n.jsxs)("div", { className: c.k, children: [(0, n.jsx)(l, { rewardName: e }), i] });
 }

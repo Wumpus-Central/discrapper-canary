@@ -29,8 +29,8 @@ let d = new Map(),
     R = new Set(),
     L = new Map(),
     y = "unattempted",
-    D = "unattempted";
-function b(e) {
+    b = "unattempted";
+function D(e) {
     return l(e) || h.has(e.id);
 }
 class v extends i.Ay.Store {
@@ -41,10 +41,10 @@ class v extends i.Ay.Store {
         return Array.from(d.values()).filter(l);
     }
     getRailProjects() {
-        return Array.from(d.values()).filter(b);
+        return Array.from(d.values()).filter(D);
     }
     isRailProject(e) {
-        return b(e);
+        return D(e);
     }
     getUnloadedParticipatingProjectIds() {
         return Array.from(h).filter((e) => !d.has(e));
@@ -116,7 +116,7 @@ class v extends i.Ay.Store {
         return y;
     }
     getSharedWithMeProjectsFetchState() {
-        return D;
+        return b;
     }
     isConjureProjectApplication(e) {
         return null != e && null != this.findProjectByApplicationId(e);
@@ -158,14 +158,14 @@ let P = new v(r.h, {
             (O = null),
             (T = !1),
             (y = "unattempted"),
-            (D = "unattempted"),
+            (b = "unattempted"),
             (S = null),
             (N = !1),
             (C = null));
     },
     CONJURE_PROJECTS_FETCH_START: function (e) {
         let { guildId: t } = e;
-        null != t ? L.set(t, "loading") : ((y = "loading"), (D = "loading"), (p = !1), (O = { type: "loading" }));
+        null != t ? L.set(t, "loading") : ((y = "loading"), (b = "loading"), (p = !1), (O = { type: "loading" }));
     },
     CONJURE_PROJECTS_FETCH_SUCCESS: function (e) {
         let { projects: t, guildId: n } = e,
@@ -184,11 +184,11 @@ let P = new v(r.h, {
             (R.add(n), L.set(n, "success"));
             return;
         }
-        ((D = "success"), (T = !0), (y = "success"), (O = { type: "success", fetchedAt: Date.now() }));
+        ((b = "success"), (T = !0), (y = "success"), (O = { type: "success", fetchedAt: Date.now() }));
     },
     CONJURE_PROJECTS_FETCH_FAIL: function (e) {
         let { guildId: t } = e;
-        null != t ? L.set(t, "error") : ((y = "error"), (D = "error"), (O = { type: "error", fetchedAt: Date.now() }));
+        null != t ? L.set(t, "error") : ((y = "error"), (b = "error"), (O = { type: "error", fetchedAt: Date.now() }));
     },
     CONJURE_PARTICIPATING_PROJECTS_MARK: function (e) {
         let { projectIds: t } = e,

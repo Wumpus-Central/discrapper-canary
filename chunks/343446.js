@@ -113,8 +113,8 @@ let L = {
     },
 };
 var y = n(688151),
-    D = n(652215);
-let b = "scientist:triggered",
+    b = n(652215);
+let D = "scientist:triggered",
     v = "exerimentOverrides",
     P = "userExperimentOverrides",
     M = "guildExperimentOverrides",
@@ -141,7 +141,7 @@ function z(e) {
     }
 }
 function X(e) {
-    return ((e.flags ?? 0) & D.nhx.STAFF) === D.nhx.STAFF || null != e.personal_connection_id;
+    return ((e.flags ?? 0) & b.nhx.STAFF) === b.nhx.STAFF || null != e.personal_connection_id;
 }
 function q(e, t, n, i) {
     let r = `${t.type}|${e}`,
@@ -218,7 +218,7 @@ function Z(e) {
                 holdout_bucket: n.holdoutBucket,
             };
             null != a && (e.context_guild_id = a.guildId);
-            let _ = c ? D.HAw.EXPERIMENT_USER_TRIGGERED_FALLBACK : D.HAw.EXPERIMENT_USER_TRIGGERED;
+            let _ = c ? b.HAw.EXPERIMENT_USER_TRIGGERED_FALLBACK : b.HAw.EXPERIMENT_USER_TRIGGERED;
             if (d) {
                 let t = {
                     ...e,
@@ -227,12 +227,12 @@ function Z(e) {
                     current_fingerprint: u.default.getFingerprint(),
                     current_source: F.source,
                 };
-                E.default.track(D.HAw.EXPERIMENT_USER_TRIGGERED_IGNORED, t, { flush: !1, fingerprint: s });
+                E.default.track(b.HAw.EXPERIMENT_USER_TRIGGERED_IGNORED, t, { flush: !1, fingerprint: s });
             } else E.default.track(_, e, { flush: !0, fingerprint: s });
             break;
         }
         case y.Vh.GUILD: {
-            let e = c ? D.HAw.EXPERIMENT_GUILD_TRIGGERED_FALLBACK : D.HAw.EXPERIMENT_GUILD_TRIGGERED,
+            let e = c ? b.HAw.EXPERIMENT_GUILD_TRIGGERED_FALLBACK : b.HAw.EXPERIMENT_GUILD_TRIGGERED,
                 a = {
                     name: t,
                     revision: n.revision,
@@ -258,7 +258,7 @@ function Z(e) {
                     current_fingerprint: u.default.getFingerprint(),
                     current_source: F.source,
                 };
-                E.default.track(D.HAw.EXPERIMENT_GUILD_TRIGGERED_IGNORED, e, { flush: !1, fingerprint: s });
+                E.default.track(b.HAw.EXPERIMENT_GUILD_TRIGGERED_IGNORED, e, { flush: !1, fingerprint: s });
             } else E.default.track(e, a, { flush: !0, fingerprint: s });
         }
     }
@@ -290,7 +290,7 @@ function en(e) {
         "EXPERIMENTS_FETCH_SUCCESS" === e.type &&
             w &&
             "ready_payload" === F.source &&
-            E.default.track(D.HAw.EXPERIMENT_FETCH_IGNORED, {
+            E.default.track(b.HAw.EXPERIMENT_FETCH_IGNORED, {
                 fingerprint: e.fingerprint,
                 current_snapshot_source: F.source,
                 current_snapshot_session_id: F.sessionId,
@@ -412,7 +412,7 @@ function el() {
 }
 function eo(e) {
     let { isSwitchingAccount: t } = e;
-    (l.w.remove(b),
+    (l.w.remove(D),
         t || (l.w.remove(v), l.w.remove(P), l.w.remove(M), (j = {}), (W = {})),
         (B = {}),
         (F = { ...F, rawUserExperiments: [] }),
@@ -420,7 +420,7 @@ function eo(e) {
         (w = !1));
 }
 function ed() {
-    ((w = !1), (G = {}), (V = {}), l.w.remove(b));
+    ((w = !1), (G = {}), (V = {}), l.w.remove(D));
 }
 function ec() {
     let e = !1,
@@ -451,7 +451,7 @@ function eu() {
         l.w.set(P, j);
     } catch (e) {
         (U.error("Error saving user experiment overrides, unsaved data will be lost", e),
-            E.default.track(D.HAw.EXPERIMENT_SAVE_EXPOSURE_FAILED, {
+            E.default.track(b.HAw.EXPERIMENT_SAVE_EXPOSURE_FAILED, {
                 module: "discord_app",
                 call: "ExperimentStore.saveExperimentOverrides",
             }));
@@ -460,7 +460,7 @@ function eu() {
         l.w.set(M, W);
     } catch (e) {
         (U.error("Error saving guild experiment overrides, unsaved data will be lost", e),
-            E.default.track(D.HAw.EXPERIMENT_SAVE_EXPOSURE_FAILED, {
+            E.default.track(b.HAw.EXPERIMENT_SAVE_EXPOSURE_FAILED, {
                 module: "discord_app",
                 call: "ExperimentStore.saveExperimentOverrides",
             }));
@@ -468,10 +468,10 @@ function eu() {
 }
 function e_(e) {
     try {
-        l.w.set(b, { v: 1, e: e });
+        l.w.set(D, { v: 1, e: e });
     } catch (e) {
         (U.error("Error saving tracked exposure experiments, unsaved data will be lost", e),
-            E.default.track(D.HAw.EXPERIMENT_SAVE_EXPOSURE_FAILED, {
+            E.default.track(b.HAw.EXPERIMENT_SAVE_EXPOSURE_FAILED, {
                 module: "discord_app",
                 call: "ExperimentStore.saveTrackedExposureExperiments",
             }));
@@ -526,7 +526,7 @@ class eh extends _.A {
     trackExposure = Z;
     initialize() {
         G = (function () {
-            let e = l.w.get(b);
+            let e = l.w.get(D);
             if (null == e || 1 !== e.v) return {};
             let t = e.e,
                 n = Date.now(),

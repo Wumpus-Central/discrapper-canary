@@ -67,13 +67,13 @@ function c(e) {
             },
             [f],
         ),
-        D = i.useCallback(
+        b = i.useCallback(
             (e) => {
                 O.current && (h ?? L)(e);
             },
             [h],
         ),
-        b = i.useCallback(
+        D = i.useCallback(
             (e) => {
                 if (((S.current = e), null == e)) return void (0, a.T)(t, null, I);
                 let n = (0, s.Mz)(e),
@@ -120,7 +120,7 @@ function c(e) {
                     (M(!1),
                     requestAnimationFrame(() => {
                         let e = S.current;
-                        null !== e && null == R((0, s.Mz)(e)) && D((0, s.Mz)(t, s.KE));
+                        null !== e && null == R((0, s.Mz)(e)) && b((0, s.Mz)(t, s.KE));
                     }));
             }
             async function r() {
@@ -151,12 +151,12 @@ function c(e) {
                     }
                 }
                 let i = await l(e, d(t, C));
-                null !== i && b(i);
+                null !== i && D(i);
             }
             function a() {
                 N.current = !0;
             }
-        }, [c, t, I, y, h, D, b]));
+        }, [c, t, I, y, h, b, D]));
     let w = i.useMemo(
             () => ({
                 wrap: m,
@@ -171,13 +171,13 @@ function c(e) {
         G = i.useCallback(async () => {
             let e = await v.getNextFocusableElement(w),
                 t = e?.getAttribute(s.eM);
-            null != t ? b(t) : null == e && null != A && A();
-        }, [v, w, A, b]),
+            null != t ? D(t) : null == e && null != A && A();
+        }, [v, w, A, D]),
         x = i.useCallback(async () => {
             let e = await v.getPreviousFocusableElement(w),
                 t = e?.getAttribute(s.eM);
-            null != t ? b(t) : null == e && null != E && E();
-        }, [v, w, E, b]),
+            null != t ? D(t) : null == e && null != E && E();
+        }, [v, w, E, D]),
         k = i.useCallback(
             (e) => {
                 if (!O.current || (!p && !U.current)) return;
@@ -196,7 +196,7 @@ function c(e) {
                             u().then(() => {
                                 let e = d(t, C),
                                     n = e[0]?.getAttribute(s.eM);
-                                null != n && b(n);
+                                null != n && D(n);
                             }));
                         return;
                     case o.D$.END:
@@ -205,7 +205,7 @@ function c(e) {
                             _().then(() => {
                                 let e = d(t, C),
                                     n = e[e.length - 1]?.getAttribute(s.eM);
-                                null != n && b(n);
+                                null != n && D(n);
                             }));
                         return;
                     case o.D$.SPACE:
@@ -221,7 +221,7 @@ function c(e) {
                     }
                 }
             },
-            [G, x, t, g, _, u, b, p],
+            [G, x, t, g, _, u, D, p],
         ),
         F = i.useCallback(
             (e) => {
@@ -259,11 +259,11 @@ function c(e) {
                     );
                     for (let e of n) i.observe(e);
                 }));
-                null !== i && b(i);
+                null !== i && D(i);
             },
             async focusFirstVisibleItem() {
                 let e = await l(C.current ?? document.body, d(t, C));
-                null !== e && b(e);
+                null !== e && D(e);
             },
             focusPreviousItem: x,
             focusNextItem: G,
@@ -272,6 +272,6 @@ function c(e) {
                 return e ? (0, s.HP)(e) : null;
             },
         }),
-        [t, k, g, P, I, F, x, G, b],
+        [t, k, g, P, I, F, x, G, D],
     );
 }

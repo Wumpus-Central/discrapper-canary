@@ -1,7 +1,7 @@
 let i, r, a, s, l, o, d, c, u, _, E, A, f, h, I, p, m, g, T, S, N, C, O, R, L, y;
 n.d(t, { A: () => el });
-var D = n(435558),
-    b = n(412703),
+var b = n(435558),
+    D = n(412703),
     v = n(440703),
     P = n(855986),
     M = n(73153),
@@ -53,8 +53,8 @@ function $() {
 function z(e, t) {
     if (null != t.userStatus)
         for (let n of Object.values(t.userStatus?.progress ?? {}))
-            !(0, D.isNil)(n) &&
-                b.o.DESKTOP.has(n.eventName) &&
+            !(0, b.isNil)(n) &&
+                D.o.DESKTOP.has(n.eventName) &&
                 (n.heartbeat?.lastBeatAt != null ? p.add(e) : n.heartbeat?.lastBeatAt == null && p.delete(e));
 }
 function X(e, t) {

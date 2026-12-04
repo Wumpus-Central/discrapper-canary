@@ -35,9 +35,9 @@ var i = n(477900),
     P = n(834409),
     G = n(671576),
     W = n(137811),
-    D = n(939249),
-    B = n(442433),
-    U = n(950072),
+    B = n(939249),
+    U = n(442433),
+    D = n(950072),
     H = n(792996),
     V = n(3013);
 function z(e) {
@@ -48,7 +48,7 @@ function z(e) {
         c = l.useCallback(
             (e) => {
                 (e.stopPropagation(),
-                    (0, B.L3)(e, async () => {
+                    (0, U.L3)(e, async () => {
                         let { default: e } = await n.e(54526).then(n.bind(n, 551309));
                         return () => (0, i.jsx)(e, { roles: t });
                     }));
@@ -60,9 +60,9 @@ function z(e) {
         : (0, i.jsxs)("div", {
               className: V.yk,
               children: [
-                  null != a && (0, i.jsx)(U.A, { className: V.Bc, role: a, guildId: s }),
+                  null != a && (0, i.jsx)(D.A, { className: V.Bc, role: a, guildId: s }),
                   r > 0 &&
-                      (0, i.jsx)(D.D, {
+                      (0, i.jsx)(B.D, {
                           className: V.yt,
                           onClick: c,
                           children: (0, i.jsx)(p.m, {

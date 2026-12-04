@@ -73,12 +73,12 @@ class y extends R.Ay.PersistedStore {
         return { animationType: i };
     }
 }
-let D = new y(s.h, {
+let b = new y(s.h, {
     VOICE_CHANNEL_EFFECT_TOGGLE_ANIMATION_TYPE: function () {
         i = i === L.B.BASIC ? L.B.PREMIUM : L.B.BASIC;
     },
 });
-var b = n(716365);
+var D = n(716365);
 function v(e) {
     let t = new AbortController(),
         n = (0, E.throttle)((n) => {
@@ -170,8 +170,8 @@ async function z(e) {
             (0, x.qP)(s, a),
             (function (e, t, n) {
                 let { abortController: i, onRequestProgress: r } = v(e),
-                    a = D.getState().animationType ?? L.B.BASIC,
-                    s = { animation_type: a, animation_id: (0, b.oS)(a, b.m4) };
+                    a = b.getState().animationType ?? L.B.BASIC,
+                    s = { animation_type: a, animation_id: (0, D.oS)(a, D.m4) };
                 (A.Bo.post({
                     url: N.Rsh.CUSTOM_CALL_SOUNDS(e),
                     body: s,

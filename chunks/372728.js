@@ -1,7 +1,7 @@
 var i = n(477900),
     l = n(582128),
-    r = n(517352),
-    a = n(793574),
+    a = n(517352),
+    r = n(793574),
     o = n(688810),
     s = n(975571),
     d = n(713271),
@@ -15,7 +15,7 @@ var i = n(477900),
     p = n(30838),
     C = n(667510),
     P = n(792996),
-    E = n(635088);
+    T = n(635088);
 n.d(
     t,
     {},
@@ -23,17 +23,17 @@ n.d(
         A: function (e) {
             let { enabled: t } = g.A.useConfig({ location: e }),
                 { enabled: n } = m.A.useConfig({ location: e }),
-                { assetUrl: T } = (0, f.A)(r.oW.MARKETING_PAGE_REWARDS_BENTO_BOX),
-                { analyticsLocations: _ } = (0, o.Ay)(a.A.PREMIUM_MARKETING_BENTO_BOX);
+                { assetUrl: _ } = (0, f.A)(a.oW.MARKETING_PAGE_REWARDS_BENTO_BOX),
+                { analyticsLocations: E } = (0, o.Ay)(r.A.PREMIUM_MARKETING_BENTO_BOX);
             return (0, l.useMemo)(
                 () =>
-                    t && n && null != T
+                    t && n && null != _
                         ? {
                               name: d.N.CODE_BLURPLE,
-                              caption: (0, i.jsx)("img", { src: E.A, alt: "Call of Duty: MW4" }),
+                              caption: (0, i.jsx)("img", { src: T.A, alt: "Call of Duty: MW4" }),
                               title: P.intl.string(C.default.E1sPHw),
                               description: P.intl.string(C.default.py5vQi),
-                              previewImage: T,
+                              previewImage: _,
                               descriptionCta: P.intl.string(p.default.WMK6Pg),
                               actions: [
                                   {
@@ -46,14 +46,14 @@ n.d(
                                               subtitle: P.intl.format(A.default.ieA3V0, {
                                                   termsUrl: s.A.getArticleURL(b.MVz.CODE_BLURPLE_PROMOTION),
                                               }),
-                                              analyticsLocations: _,
+                                              analyticsLocations: E,
                                               isLocked: !0,
                                           }),
                                   },
                               ],
                           }
                         : null,
-                [t, n, T, _],
+                [t, n, _, E],
             );
         },
     },

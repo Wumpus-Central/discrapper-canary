@@ -84,12 +84,12 @@ n.d(
                 "userId" in t && null != t.userId && L.add(t.userId);
             });
             let y = C && t === I.nQ.CLIP ? I.nQ.VOICE_CLIP : t,
-                D = Date.now(),
-                b = a.A.ntpClock?.getSyncInfo(),
-                v = b?.synced === !0 ? D + b.offsetMs : void 0;
+                b = Date.now(),
+                D = a.A.ntpClock?.getSyncInfo(),
+                v = D?.synced === !0 ? b + D.offsetMs : void 0;
             return {
                 id: (0, i.A)(),
-                createdAt: D,
+                createdAt: b,
                 syncTimestamp: v,
                 version: 6,
                 applicationName: T ?? p.intl.string(p.t.qtSJxb),

@@ -1,15 +1,15 @@
 var i = n(477900);
 n(582128);
-var a = n(503698),
-    r = n.n(a),
+var r = n(503698),
+    a = n.n(r),
     t = n(834730),
     s = n(742158),
-    u = n(244367),
-    d = n(450232),
+    d = n(244367),
+    u = n(450232),
     c = n(468450),
     o = n(212168),
     p = n(3294);
-function g(e) {
+function m(e) {
     let { errors: l } = e;
     return (0, i.jsx)(i.Fragment, {
         children: l.map((e, l) =>
@@ -29,47 +29,47 @@ n.d(
             let {
                 title: l,
                 titleIcon: n,
-                titleBadge: a,
+                titleBadge: r,
                 titleId: t,
                 description: c,
-                children: h,
+                children: g,
                 className: f,
-                errors: x,
-                disabled: m = !1,
-                hideDivider: v = !1,
-                showBorder: A = !1,
-                borderType: b,
+                errors: h,
+                disabled: v = !1,
+                hideDivider: x = !1,
+                showBorder: b = !1,
+                borderType: A,
                 hasBackground: j = !1,
                 forcedDivider: N = !1,
                 showPremiumIcon: k = !1,
                 ref: y,
             } = e;
             return (0, i.jsx)("div", {
-                className: r()(p.fz, f, { [p.r9]: m, [p.Ai]: v, [p.Ac]: A, [p.Cx]: N }),
+                className: a()(p.fz, f, { [p.r9]: v, [p.Ai]: x, [p.Ac]: b, [p.Cx]: N }),
                 ref: y,
                 children: (0, i.jsxs)(o.A, {
                     className: p.D6,
                     backgroundClassName: p.fr,
-                    isShown: A,
-                    type: b,
+                    isShown: b,
+                    type: A,
                     hasBackground: j,
                     children: [
                         (0, i.jsxs)(s.z, {
                             className: p.DD,
                             id: t,
                             "data-migration-pending": !0,
-                            children: [l, k && (0, i.jsx)(d.A, { size: "xs", inline: !0 }), n, a],
+                            children: [l, k && (0, i.jsx)(u.A, { size: "xs", inline: !0 }), n, r],
                         }),
                         null != c
-                            ? (0, i.jsx)(u.a, {
-                                  type: u.a.Types.DESCRIPTION,
+                            ? (0, i.jsx)(d.a, {
+                                  type: d.a.Types.DESCRIPTION,
                                   className: p.yV,
                                   "data-migration-pending": !0,
                                   children: c,
                               })
                             : null,
-                        h,
-                        null != x && (0, i.jsx)(g, { errors: x }),
+                        g,
+                        null != h && (0, i.jsx)(m, { errors: h }),
                     ],
                 }),
             });

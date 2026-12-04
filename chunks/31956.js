@@ -1,14 +1,14 @@
 var i = n(582128),
     r = n(164636),
-    s = n(741534),
-    l = n(590180);
+    l = n(741534),
+    c = n(590180);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { skuId: t, openedAt: n, context: c, analyticsLocations: a } = e,
-                o = (0, r.bG)([l.A], () => l.A.getProductFetch(t)),
+            let { skuId: t, openedAt: n, context: s, analyticsLocations: a } = e,
+                o = (0, r.bG)([c.A], () => c.A.getProductFetch(t)),
                 u = (0, i.useRef)(void 0),
                 d = (0, i.useRef)(void 0),
                 _ = (0, i.useRef)(void 0),
@@ -22,7 +22,7 @@ n.d(
                     o?.state !== "success" ||
                         I.current ||
                         ((I.current = !0),
-                        (0, s.wd)({
+                        (0, l.wd)({
                             profileUi: "PROFILE_FRAME",
                             timeToInteractiveMs: u.current,
                             timeToLoadMs: e - n,
@@ -30,7 +30,7 @@ n.d(
                             viewStartedAt: n,
                             fetchStartedAt: o.startedAt,
                             analyticsLocations: a,
-                            ...c,
+                            ...s,
                         })));
             }, [t, n, o]);
         },

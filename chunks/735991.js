@@ -29,10 +29,10 @@ function L(e) {
 function y(e) {
     return e instanceof I.Ay ? e.conjureProjectId : e.conjure_project_id;
 }
-function D(e) {
+function b(e) {
     return L(e) && (0, f.W)(e, r.U.MAIN);
 }
-function b(e) {
+function D(e) {
     let t = v(e),
         n = t?.client_platform_config[(0, o.A)((0, m.R0)())],
         i = Date.now();
@@ -44,7 +44,7 @@ function b(e) {
         : l.Hr.NONE;
 }
 function v(e) {
-    return L(e) && D(e) ? (e instanceof I.Ay ? e.embeddedActivityConfig : e.embedded_activity_config) : null;
+    return L(e) && b(e) ? (e instanceof I.Ay ? e.embeddedActivityConfig : e.embedded_activity_config) : null;
 }
 function P(e) {
     return e instanceof I.Ay
@@ -76,7 +76,7 @@ n.d(
             };
         },
         Ii: function (e) {
-            switch (b(e)) {
+            switch (D(e)) {
                 case l.Hr.NEW:
                     return "New";
                 case l.Hr.UPDATED:
@@ -159,17 +159,17 @@ n.d(
                   }
                 : { iconURL: n ?? null, name: O.intl.string(O.t.UB2gG2), description: O.intl.string(O.t.X9fusn) };
         },
-        Z$: D,
+        Z$: b,
         Zd: y,
         b7: function (e) {
             return L(e) && (0, E.n)(e, S.gfo.PARTNER);
         },
-        fl: b,
+        fl: D,
         hX: function (e) {
             let t = [];
             for (let n of e) {
                 let e = n.application_directory_collection_items.filter(
-                    (e) => e.type === i.L.APPLICATION && D(e.application),
+                    (e) => e.type === i.L.APPLICATION && b(e.application),
                 );
                 0 !== e.length && t.push({ ...n, application_directory_collection_items: e });
             }

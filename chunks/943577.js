@@ -25,8 +25,8 @@ var i = n(435558),
     R = n(823441),
     L = n(47407),
     y = n(616356),
-    D = n(734057),
-    b = n(153488),
+    b = n(734057),
+    D = n(153488),
     v = n(629016),
     P = n(71393),
     M = n(576705),
@@ -48,7 +48,7 @@ let V = !1,
 function X() {
     let e = w.A.getFriendIDs();
     return new Set(
-        b.A.hasConsented(F.YAq.PERSONALIZATION)
+        D.A.hasConsented(F.YAq.PERSONALIZATION)
             ? [
                   ...S.A.getUserAffinities()
                       .filter((e) => e.communicationRank <= 15)
@@ -100,17 +100,17 @@ function ei(e, t, n) {
         h = !1,
         m = [],
         L = new Set(),
-        b = !1,
+        D = !1,
         w = [];
     for (let e of _) {
         let t = y.A.getAnyStreamForUser(e.id),
-            n = D.A.getChannel(t?.channelId);
+            n = b.A.getChannel(t?.channelId);
         if ((0, f.qR)(n)) continue;
         let i = q(e.id);
         if ((null != t && w.push({ stream: t, streamUser: e, activity: i }), null == i)) continue;
         let a = (0, g.A)(i);
         if (null == a) continue;
-        b = a === O.WY;
+        D = a === O.WY;
         let l = (function (e) {
             if ("string" != typeof e)
                 return (
@@ -128,7 +128,7 @@ function ei(e, t, n) {
         if ((0, u.A)(i) && !(0, c.A)(i, F.jUm.CONTEXTLESS)) {
             let t = (0, o.A)(),
                 n = x.A.getVoiceStateForUser(e.id)?.channelId,
-                r = D.A.getChannel(n);
+                r = b.A.getChannel(n);
             if (
                 (0, d.Ay)({
                     activity: i,
@@ -138,7 +138,7 @@ function ei(e, t, n) {
                     isContentGated: (0, f.qR)(r),
                     currentUser: s,
                     isActivitiesEnabledForCurrentPlatform: t,
-                    ChannelStore: D.A,
+                    ChannelStore: b.A,
                     VoiceStateStore: x.A,
                     PermissionStore: M.A,
                     GuildStore: P.A,
@@ -177,7 +177,7 @@ function ei(e, t, n) {
         j = new Set();
     for (let e of _) {
         let t = et(e.id),
-            n = D.A.getChannel(t),
+            n = b.A.getChannel(t),
             i = null != n ? n.getGuildId() : null,
             s = P.A.getGuild(i);
         if ((j.has(i) && H.has(t)) || null == n || null == s || n.id === s.afkChannelId)
@@ -209,7 +209,7 @@ function ei(e, t, n) {
     return {
         id: n,
         voiceChannels: V,
-        isSpotifyActivity: b,
+        isSpotifyActivity: D,
         priorityMembers: A.map((e) => ({ user: e, status: U.A.getStatus(e.id) })),
         partiedMembers: _,
         showPlayingMembers: h,
@@ -318,8 +318,8 @@ function el() {
 class eo extends s.Ay.Store {
     static displayName = "NowPlayingViewStore";
     initialize() {
-        (this.syncWith([G.default, I.A, U.A, v.A, x.A, y.A, w.A, b.A, S.A], el),
-            this.waitFor(I.A, y.A, D.A, b.A, v.A, m.A, P.A, M.A, U.A, w.A, S.A, G.default, x.A));
+        (this.syncWith([G.default, I.A, U.A, v.A, x.A, y.A, w.A, D.A, S.A], el),
+            this.waitFor(I.A, y.A, b.A, D.A, v.A, m.A, P.A, M.A, U.A, w.A, S.A, G.default, x.A));
     }
     get currentActivityParties() {
         return j;

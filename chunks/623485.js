@@ -434,8 +434,8 @@ class R {
 }
 var L = n(777636),
     y = n(719129),
-    D = n(775456);
-class b {
+    b = n(775456);
+class D {
     pid;
     connection;
     guildId;
@@ -502,7 +502,7 @@ class b {
             if (
                 !(
                     null != this.guildId &&
-                    D.A.getConfig({ guildId: this.guildId, location: "_handleGrab" }).allowWrestling
+                    b.A.getConfig({ guildId: this.guildId, location: "_handleGrab" }).allowWrestling
                 )
             )
                 return void this.connection.sendDrop(t);
@@ -718,7 +718,7 @@ let J = new Q(o.h, {
                               (x?.inputHost.shutdown(),
                               (F = null),
                               E.A.getRTCConnection(e)?.setVideoEncoderLatencyProfile(U.$o.ULTRA_LOW),
-                              (x = { streamKey: e, inputHost: new b(n, t, (0, c.Iy)(e).guildId ?? null, H, j) }),
+                              (x = { streamKey: e, inputHost: new D(n, t, (0, c.Iy)(e).guildId ?? null, H, j) }),
                               !0)
                           );
                       })(t)

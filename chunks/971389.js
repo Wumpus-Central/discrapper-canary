@@ -25,8 +25,8 @@ var i,
     R = n(101392),
     L = n(927813),
     y = n(661191),
-    D = n(292348),
-    b = n(268761),
+    b = n(292348),
+    D = n(268761),
     v = n(406704),
     P = n(474078),
     M = n(37411),
@@ -98,9 +98,9 @@ function H(e) {
                 let e = V(t, n);
                 O = "" !== e ? e : G.intl.string(G.t["7Xm5QI"]);
             }
-            let R = (0, b.Gl)(t),
+            let R = (0, D.Gl)(t),
                 L = N.A.getChannel(y.default.castMessageIdAsChannelId(n)),
-                D = await Y(t, [], void 0, () => {
+                b = await Y(t, [], void 0, () => {
                     let e = null != n ? U.Rsh.CHANNEL_MESSAGE_THREADS(t.id, n) : U.Rsh.CHANNEL_THREADS(t.id);
                     return s.Bo.post({
                         url: e,
@@ -117,12 +117,12 @@ function H(e) {
                         rejectWithError: (0, s.fT)(),
                     });
                 });
-            (D !== L &&
+            (b !== L &&
                 (c.A.clearDraft(t.id, C.C.ThreadSettings),
                 c.A.clearDraft(t.id, C.C.FirstThreadMessage),
-                o?.(D),
+                o?.(b),
                 (T || e.length > 0 || (null != r && r.length > 0) || (null != A && A.length > 0)) &&
-                    ((f = D),
+                    ((f = b),
                     (h = e),
                     (I = r),
                     (p = A),
@@ -167,7 +167,7 @@ function W(e) {
                 L = 0,
                 [y, v] = (0, T.Ay)(e);
             y && ((e = v), (L = (0, a.UI)(L, U.pr7.SUPPRESS_NOTIFICATIONS)));
-            let P = (0, b.Gl)(t, null),
+            let P = (0, D.Gl)(t, null),
                 M = U.Rsh.CHANNEL_THREADS(t.id) + "?use_nested_fields=true",
                 G = {
                     name: n,
@@ -195,7 +195,7 @@ function W(e) {
             )
                 try {
                     let e = await d(h);
-                    ((O = e.uploaderFile), (G.message.attachments = e.files.map((e, t) => (0, D.OW)(e, t))));
+                    ((O = e.uploaderFile), (G.message.attachments = e.files.map((e, t) => (0, b.OW)(e, t))));
                 } catch (r) {
                     let { file: e, code: n, reason: i } = r;
                     throw (

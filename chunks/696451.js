@@ -25,8 +25,8 @@ var i = n(435558),
 let R = new _.A("GuildMemberStore"),
     L = {},
     y = {},
-    D = {},
     b = {},
+    D = {},
     v = {},
     P = !1,
     M = 0,
@@ -109,7 +109,7 @@ function K(e) {
             displayNameStyles: p,
             gamingLeaderboardData: m,
         } = e,
-        { colorString: S, colorStrings: N, colorRoleId: C, iconRoleId: R, hoistRoleId: y, highestRoleId: b } = Y(l, o),
+        { colorString: S, colorStrings: N, colorRoleId: C, iconRoleId: R, hoistRoleId: y, highestRoleId: D } = Y(l, o),
         v = {
             userId: t,
             nick: n,
@@ -122,7 +122,7 @@ function K(e) {
             colorRoleId: C,
             iconRoleId: R,
             hoistRoleId: y,
-            highestRoleId: b,
+            highestRoleId: D,
             premiumSince: d,
             isPending: c,
             joinedAt: u,
@@ -142,15 +142,15 @@ function K(e) {
     if (t === T.default.getId())
         if (I.A.isViewingRoles(i) || I.A.isFullServerPreview(i)) {
             let e = I.A.getViewingRoles(i);
-            D[i] = { ...v, ...I.A.getMemberOptions(i), roles: null != e ? g.default.keys(e) : [] };
-        } else null != D[i] && delete D[i];
+            b[i] = { ...v, ...I.A.getMemberOptions(i), roles: null != e ? g.default.keys(e) : [] };
+        } else null != b[i] && delete b[i];
     return v;
 }
 function $(e) {
     for (let t of e)
         if (
             null != t.member &&
-            (null == b[t.id] ? (b[t.id] = t.member) : (b[t.id] = { ...t.member, roles: t.member.roles }),
+            (null == D[t.id] ? (D[t.id] = t.member) : (D[t.id] = { ...t.member, roles: t.member.roles }),
             null != L[t.id])
         ) {
             let e = L[t.id];
@@ -451,7 +451,7 @@ class eo extends s.Ay.Store {
     getMember(e, t) {
         let n = this.getTrueMember(e, t);
         return null != n && t === T.default.getId() && (I.A.isViewingRoles(e) || I.A.isFullServerPreview(e))
-            ? (D[e] ?? n)
+            ? (b[e] ?? n)
             : n;
     }
     getSelfMember(e) {
@@ -466,7 +466,7 @@ class eo extends s.Ay.Store {
         return ((y[e] = i), i);
     }
     getCachedSelfMember(e) {
-        return b[e] ?? null;
+        return D[e] ?? null;
     }
     getNick(e, t) {
         if (null == e || null == t) return null;
@@ -515,7 +515,7 @@ let ed = new eo(l.h, {
     },
     CACHE_LOADED: function (e) {
         let { guildMembers: t, guilds: n } = e;
-        ((P = !0), (L = { ...t }), (y = {}), (b = {}), $(n));
+        ((P = !0), (L = { ...t }), (y = {}), (D = {}), $(n));
     },
     CACHE_LOADED_LAZY: function (e) {
         let { guilds: t } = e;

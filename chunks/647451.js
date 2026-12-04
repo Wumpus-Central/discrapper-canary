@@ -1,4 +1,4 @@
-e.exports = {
+t.exports = {
     D6: "soundButtonSettingContainer_VACzzt",
     Zg: "emoji_VACzzt",
     Wo: "secondaryIcon_VACzzt",

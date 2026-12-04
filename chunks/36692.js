@@ -109,7 +109,7 @@ let P = () => {
         [S, T] = n.useState(null),
         [P, _] = n.useState(!1),
         [R, N] = n.useState(!1),
-        [O, D] = n.useState(!1);
+        [D, O] = n.useState(!1);
     ((0, n.useEffect)(() => {
         (0, u.zS)();
     }, []),
@@ -189,13 +189,13 @@ let P = () => {
                 l !== d.g.PREVIEW && null !== S && T(null));
         }, [l, b, g, x, S]));
     let L = n.useCallback(async () => {
-        (D(!0),
+        (O(!0),
             await (0, i.mM)(
                 async () => (t) =>
                     (0, a.jsx)(C, {
                         ...t,
                         onClose: () => {
-                            (t.onClose(), D(!1));
+                            (t.onClose(), O(!1));
                         },
                         premiumType: e,
                         churnDiscount: b,
@@ -235,8 +235,8 @@ let P = () => {
     }, [e, b, x, S, P, R, l, g]);
     return (
         (0, n.useEffect)(() => {
-            O && L();
-        }, [l, O, L]),
+            D && L();
+        }, [l, D, L]),
         (0, a.jsxs)(c.LB, {
             children: [
                 (0, a.jsx)(c.MG, {
@@ -317,7 +317,7 @@ let P = () => {
                 (0, a.jsx)(c.nB, {}),
                 (0, a.jsx)(s.$, {
                     onClick: () => {
-                        D(!0);
+                        O(!0);
                     },
                     variant: "primary",
                     size: "md",
