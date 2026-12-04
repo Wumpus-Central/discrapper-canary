@@ -29,12 +29,7 @@ function l(e, t) {
     return -1;
 }
 function o(e) {
-    return (
-        "side_reply" === e.kind ||
-        "publish_notice" === e.kind ||
-        "project_event" === e.kind ||
-        "context_boundary" === e.kind
-    );
+    return "side_reply" === e.kind || "publish_notice" === e.kind || "project_event" === e.kind;
 }
 function d(e) {
     return "user" === e.role && "" === e.content && (e.attachments?.length ?? 0) === 0;

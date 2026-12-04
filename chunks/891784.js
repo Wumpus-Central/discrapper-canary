@@ -38,15 +38,13 @@ function s(e) {
         let t = Date.parse(e.ts);
         Number.isFinite(t) && (s.settled_at = t);
     }
-    for (let t of (null != e.kind && (s.kind = e.kind),
+    for (let t of (null != e.kind && "context_boundary" !== e.kind && (s.kind = e.kind),
     "interrupted" === e.kind && ((s.interrupted = !0), (s.content = ""), (s.finished = !0)),
     null != e.proposal && (s.proposal = e.proposal),
     null != e.ideas && e.ideas.length > 0 && (s.ideas = e.ideas),
     null != e.publish_cta && (s.publishCta = e.publish_cta),
     null != e.publish_notice && (s.publishNotice = e.publish_notice),
     null != e.project_event && (s.projectEvent = e.project_event),
-    "context_boundary" === e.kind && (s.finished = !0),
-    null != e.context_switch && (s.contextSwitch = e.context_switch),
     null != e.clarification && e.clarification.questions.length > 0 && (s.clarification = e.clarification),
     null != e.restore_proposal && (s.restoreProposal = e.restore_proposal),
     null != e.publish_schedule_proposal && (s.publishScheduleProposal = e.publish_schedule_proposal),
@@ -77,28 +75,29 @@ n.d(
     {},
     {
         Bd: function (e) {
-            let t = e.map(s),
-                n = new Map(),
-                i = [];
-            for (let [s, o] of t.entries()) {
-                var a;
+            let t = e.filter((e) => "context_boundary" !== e.kind),
+                n = t.map(s),
+                i = new Map(),
+                a = [];
+            for (let [e, s] of n.entries()) {
+                var o;
                 let d =
-                    ((a = e[s]),
-                    "publish_notice" === a.kind
-                        ? null != a.ts
-                            ? o.created_at
+                    ((o = t[e]),
+                    "publish_notice" === o.kind
+                        ? null != o.ts
+                            ? s.created_at
                             : null
-                        : "user" === a.role
-                          ? (a.steered_at ?? null)
+                        : "user" === o.role
+                          ? (o.steered_at ?? null)
                           : null);
                 if (null != d) {
-                    i.push({ index: s, at: d });
+                    a.push({ index: e, at: d });
                     continue;
                 }
-                if (!o.id.startsWith(l)) continue;
-                let c = o.settled_at ?? -1 / 0,
-                    u = i.filter((e) => o.created_at < e.at && e.at < c);
-                i = [];
+                if (!s.id.startsWith(l)) continue;
+                let c = s.settled_at ?? -1 / 0,
+                    u = a.filter((e) => s.created_at < e.at && e.at < c);
+                a = [];
                 let _ = [...u].sort((e, t) => e.at - t.at),
                     E = _.map((e) => e.at),
                     A =
@@ -114,13 +113,13 @@ n.d(
                                       n[i].push(r);
                                   }
                                   return n;
-                              })(e[s].steps, E);
+                              })(t[e].steps, E);
                 if (null == A || A.slice(0, -1).every((e) => 0 === e.length)) continue;
-                let f = o.id.slice(l.length),
-                    h = o.created_at;
-                for (let [e, i] of _.entries()) {
-                    let a = `${o.id}:${e}`,
-                        s = {
+                let f = s.id.slice(l.length),
+                    h = s.created_at;
+                for (let [e, t] of _.entries()) {
+                    let a = `${s.id}:${e}`,
+                        l = {
                             id: a,
                             render_id: a,
                             role: "assistant",
@@ -129,27 +128,13 @@ n.d(
                             steps: (0, r.Zu)(A[e]),
                             created_at: h,
                             continued: !0,
-                            finished_at: i.at,
+                            finished_at: t.at,
                         };
-                    (n.set(u[e].index, A[e].length > 0 ? [s, t[i.index]] : [t[i.index]]), (h = i.at));
+                    (i.set(u[e].index, A[e].length > 0 ? [l, n[t.index]] : [n[t.index]]), (h = t.at));
                 }
-                t[s] = { ...o, turn_id: f, steps: (0, r.Zu)(A[_.length]), created_at: h };
+                n[e] = { ...s, turn_id: f, steps: (0, r.Zu)(A[_.length]), created_at: h };
             }
-            return 0 === n.size ? t : t.flatMap((e, t) => n.get(t) ?? [e]);
-        },
-        YF: function (e) {
-            let t = new Map();
-            for (let n of e) null != n.contextSwitch && t.set(n.contextSwitch.id, n.contextSwitch);
-            if (0 === t.size) return e;
-            let n = new Set();
-            return e.flatMap((e) => {
-                let i = e.contextSwitch?.id;
-                if (null == i) return [e];
-                if (n.has(i)) return [];
-                n.add(i);
-                let r = t.get(i);
-                return r?.status === "undone" ? [] : [r === e.contextSwitch ? e : { ...e, contextSwitch: r }];
-            });
+            return 0 === i.size ? n : n.flatMap((e, t) => i.get(t) ?? [e]);
         },
         iW: a,
     },

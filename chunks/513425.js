@@ -186,9 +186,7 @@ let v = new O(r.h, {
             c = (0, l.Bd)(d),
             u = null != i && !0 !== r ? c.findIndex((e) => null != e.id) : -1,
             E = -1 === u ? -1 : s.findIndex((e) => e.id === c[u].id);
-        (-1 !== E && R.set(t, a ?? null),
-            _.set(t, b((0, l.YF)(-1 === E ? c : [...s.slice(0, E), ...c.slice(u)]))),
-            N(t));
+        (-1 !== E && R.set(t, a ?? null), _.set(t, b(-1 === E ? c : [...s.slice(0, E), ...c.slice(u)])), N(t));
     },
     CONJURE_CHAT_HISTORY_PREPEND: function (e) {
         let { projectId: t, entries: n, cursor: i } = e;
@@ -197,7 +195,7 @@ let v = new O(r.h, {
             a = (0, l.Bd)(n),
             s = new Set(r.flatMap((e) => (null == e.id ? [] : [e.id]))),
             o = a.filter((e) => null == e.id || !s.has(e.id));
-        _.set(t, b((0, l.YF)([...o, ...r])));
+        _.set(t, b([...o, ...r]));
     },
     CONJURE_CHAT_MESSAGE_APPEND: function (e) {
         var t;
@@ -320,19 +318,6 @@ let v = new O(r.h, {
         if (null == i || i.some((e) => e.id === n.id)) return !1;
         let r = (0, l.iW)("assistant", "", { ts: n.ts, id: n.id });
         ((r.kind = "project_event"), (r.projectEvent = n), (r.finished = !0), _.set(t, [...i, r]));
-    },
-    CONJURE_CHAT_CONTEXT_SWITCH: function (e) {
-        let { projectId: t, contextSwitch: n } = e,
-            i = _.get(t);
-        if (null == i) return !1;
-        let r = i.findIndex((e) => e.contextSwitch?.id === n.id);
-        if ("undone" === n.status) return -1 !== r && void _.set(t, [...i.slice(0, r), ...i.slice(r + 1)]);
-        if (-1 !== r) return void _.set(t, (0, o._D)(i, r, { ...i[r], contextSwitch: n }));
-        if ("active" !== n.status && "reverted" !== n.status) return !1;
-        let a = (0, l.iW)("assistant", "", { ts: n.ts, id: n.id });
-        ((a.kind = "context_boundary"), (a.contextSwitch = n), (a.finished = !0));
-        let s = "reverted" === n.status ? -1 : i.findIndex((e) => "user" === e.role && e.id === n.message_id);
-        -1 === s ? _.set(t, [...i, a]) : _.set(t, [...i.slice(0, s), a, ...i.slice(s)]);
     },
     CONJURE_CHAT_STEP_APPEND: function (e) {
         let { projectId: t, step: n, turnId: i } = e,

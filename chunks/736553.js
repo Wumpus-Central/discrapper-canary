@@ -214,16 +214,6 @@
                         JSON.stringify({ type: "force_compaction", ...(e ? { settle_pending: !0 } : {}) }),
                     );
                 }
-                sendUndoContextSwitch(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "undo_context_switch", id: e }));
-                }
-                sendSmartContext(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "set_smart_context", enabled: e }));
-                }
                 sendDownstreamUpdates(e) {
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
                         throw Error("WebSocket not open");
