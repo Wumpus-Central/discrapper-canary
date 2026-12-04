@@ -6332,6 +6332,22 @@
     }
   },
   {
+    "kind": "guild",
+    "name": "2026-12-community-account-link-onboarding",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-12-gift-nitro-expiration-winback",
     "kind": "user",
     "defaultConfig": {
