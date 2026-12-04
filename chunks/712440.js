@@ -51,8 +51,12 @@ n.d(
                             d());
             },
             delete(e) {
-                i.Bo.del({ url: l.Rsh.OAUTH2_TOKEN(e), oldFormErrors: !0, rejectWithError: !0 }).then(() => {
-                    this.fetch();
+                let t = s.A.getNewestTokens().find((t) => {
+                    let { id: n } = t;
+                    return n === e;
+                });
+                return i.Bo.del({ url: l.Rsh.OAUTH2_TOKEN(e), oldFormErrors: !0, rejectWithError: !0 }).then(() => {
+                    null != t && a.h.dispatch({ type: "OAUTH2_TOKEN_DELETE", id: e, applicationId: t.application.id });
                 });
             },
         },
