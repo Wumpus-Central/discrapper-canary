@@ -1,4 +1,4 @@
-n.d(t, { Y: () => sP });
+n.d(t, { Y: () => sv });
 var l,
     i,
     r = n(477900),
@@ -6520,16 +6520,17 @@ let a0 = {
 };
 var a2 = n(587895),
     a1 = n(977445),
-    a3 = n(52635),
-    a4 = n(461200),
-    a7 = n(525877),
-    a6 = n(623373),
-    a5 = n(949192),
-    a8 = n(310829),
-    a9 = n(715054),
-    se = n(955945),
-    st = n(145659);
-function sn(e) {
+    a3 = n(740286),
+    a4 = n(52635),
+    a7 = n(461200),
+    a6 = n(525877),
+    a5 = n(623373),
+    a8 = n(949192),
+    a9 = n(310829),
+    se = n(715054),
+    st = n(955945),
+    sn = n(145659);
+function sl(e) {
     let { skuId: t, shouldCaptureExceptions: n } = e,
         { skuProductLine: l, skuApplicationId: i } = (function (e) {
             let { skuId: t, shouldCaptureExceptions: n } = e,
@@ -6537,12 +6538,12 @@ function sn(e) {
                 i = (0, D.bG)([rk.A], () => rk.A.get(t), [t]),
                 r = (0, aB.JL)({ sku: i }),
                 a = null != i ? i.productLine : null,
-                s = i?.applicationId ?? (0, a8.P)(t),
+                s = i?.applicationId ?? (0, a9.P)(t),
                 { product: o } = (0, lf.q)(t),
                 u = (0, c.useMemo)(() => {
                     if (null != r) return { orbPriceAmount: r.amount };
                     if (null != o) {
-                        let e = (0, a6.CW)({ product: o, hasShopDiscount: l });
+                        let e = (0, a5.CW)({ product: o, hasShopDiscount: l });
                         return { orbPriceAmount: null !== e ? e.amount : null };
                     }
                     return null;
@@ -6550,7 +6551,7 @@ function sn(e) {
             return (
                 n &&
                     u?.orbPriceAmount == null &&
-                    (0, a5.hD)("Orb price not found for product", {
+                    (0, a8.hD)("Orb price not found for product", {
                         tags: { sku_id: t },
                         fingerprint: ["orb-price-not-found-for-product"],
                     }),
@@ -6564,34 +6565,34 @@ function sn(e) {
         a = c.useMemo(() => ({ orbPriceAmount: r }), [r]);
     return { isLoading: null == a, orbProductContext: a, skuProductLine: l, skuApplicationId: i };
 }
-function sl() {
+function si() {
     let e = (0, nP.gN)(),
         { orbBalanceOnCheckout: t } = (0, S.t4)((e) => ({ orbBalanceOnCheckout: e.orbBalanceOnCheckout }));
     return { orbBalanceToDisplay: t ?? e };
 }
 n(322076);
-var si = n(318254),
-    sr = n(132198),
-    sa = n(120992),
-    ss = n(984184),
-    so = n(319820),
-    su = n(188275),
-    sc = n(831123);
-function sd(e) {
+var sr = n(318254),
+    sa = n(132198),
+    ss = n(120992),
+    so = n(984184),
+    su = n(319820),
+    sc = n(188275),
+    sd = n(831123);
+function sm(e) {
     let t,
         { sku: n, orbPriceAmount: l } = e,
-        { product: i, isSocialLayerGameItem: a } = (0, so.AO)({ sku: n }),
-        s = (0, ss.oO)(i);
-    a ? (s = H.intl.string(Z.default.qwSlCO)) : (0, a6.Ab)(i) && (s = H.intl.string(H.t["0TmQRG"]));
-    let o = (0, ss.dL)(n);
+        { product: i, isSocialLayerGameItem: a } = (0, su.AO)({ sku: n }),
+        s = (0, so.oO)(i);
+    a ? (s = H.intl.string(Z.default.qwSlCO)) : (0, a5.Ab)(i) && (s = H.intl.string(H.t["0TmQRG"]));
+    let o = (0, so.dL)(n);
     return (
         (t = (0, nJ.EZ)(n.id)
-            ? sr.m[n.id].render({ className: sc.$ })
-            : su.xO.has(n.id)
+            ? sa.m[n.id].render({ className: sd.$ })
+            : sc.xO.has(n.id)
               ? (0, r.jsx)("img", {
                     src: "https://cdn.discordapp.com/assets/content/07fc7c8c8a40a12e6c6ebe438da46b8fc7fadf4b26011e7caf83c3613fe13143.png",
                     alt: "",
-                    className: sc.$,
+                    className: sd.$,
                 })
               : (0, r.jsx)(tH.WH, { sku: n, product: i })),
         (0, r.jsx)(tH.f7, {
@@ -6599,48 +6600,48 @@ function sd(e) {
             description: s,
             graphic: t,
             price: null != l ? `${l}` : "",
-            PriceIcon: si.OrbsIcon,
+            PriceIcon: sr.OrbsIcon,
         })
     );
 }
-function sm(e) {
+function sp(e) {
     let { skuId: t } = e,
-        { orbProductContext: n } = sn({ skuId: t }),
+        { orbProductContext: n } = sl({ skuId: t }),
         l = null != n ? n.orbPriceAmount : null;
-    (0, sa.c)({ applicationId: (0, a8.P)(t), skuIDs: [t] });
+    (0, ss.c)({ applicationId: (0, a9.P)(t), skuIDs: [t] });
     let i = (0, n1.bG)([rk.A], () => rk.A.get(t), [t]);
     return null == i
         ? (0, r.jsx)(tu.y, { type: tu.y.Type.PULSING_ELLIPSIS })
-        : (0, r.jsx)(sd, { sku: i, orbPriceAmount: l });
-}
-function sp() {
-    let { orbBalanceToDisplay: e } = sl();
-    return (0, r.jsx)(G.vW, { label: H.intl.string(H.t.y0WGqP), value: null != e ? `${e}` : "", Icon: si.OrbsIcon });
+        : (0, r.jsx)(sm, { sku: i, orbPriceAmount: l });
 }
 function sh() {
-    return H.intl.string(H.t.wmcDyu);
+    let { orbBalanceToDisplay: e } = si();
+    return (0, r.jsx)(G.vW, { label: H.intl.string(H.t.y0WGqP), value: null != e ? `${e}` : "", Icon: sr.OrbsIcon });
 }
-function sC(e) {
-    let { skuId: t } = e,
-        { immediateDelivery: n } = (0, b.U)(),
-        { skuProductLine: l } = sn({ skuId: t }),
-        i = sh(),
-        a = (0, c.useMemo)(() => ({ type: G.I0.OrbsRedemption, purchaseButtonText: i }), [i]);
-    return l === eU.EZt.SOCIAL_LAYER_GAME_ITEM
-        ? (0, r.jsx)(a3.EB, { skuId: t, purchaseButtonText: i, checkoutLegalType: G.I0.OrbsGameShop })
-        : (0, r.jsx)(G._P, { variant: a, paymentSourceType: null, immediateDelivery: n });
+function sC() {
+    return H.intl.string(H.t.wmcDyu);
 }
 function sf(e) {
     let { skuId: t } = e,
+        { immediateDelivery: n } = (0, b.U)(),
+        { skuProductLine: l } = sl({ skuId: t }),
+        i = sC(),
+        a = (0, c.useMemo)(() => ({ type: G.I0.OrbsRedemption, purchaseButtonText: i }), [i]);
+    return l === eU.EZt.SOCIAL_LAYER_GAME_ITEM
+        ? (0, r.jsx)(a4.EB, { skuId: t, purchaseButtonText: i, checkoutLegalType: G.I0.OrbsGameShop })
+        : (0, r.jsx)(G._P, { variant: a, paymentSourceType: null, immediateDelivery: n });
+}
+function sE(e) {
+    let { skuId: t } = e,
         { upperInlineNoticeProps: n } = (function (e) {
             let { skuId: t } = e,
-                { skuApplicationId: n } = sn({ skuId: t }),
+                { skuApplicationId: n } = sl({ skuId: t }),
                 { orderSigningError: l, blockingOrderConstraintReasonCode: i } = (0, S.t4)((e) => ({
                     orderSigningError: e.orderSigningError,
                     blockingOrderConstraintReasonCode: e.getBlockingOrderConstraintReasonCode(),
                 })),
-                r = (0, c.useMemo)(() => (0, se.$9)(l, i), [l, i]),
-                a = (0, a4.A)(i, H.intl.string(H.t.fqJZ11)),
+                r = (0, c.useMemo)(() => (0, st.$9)(l, i), [l, i]),
+                a = (0, a7.A)(i, H.intl.string(H.t.fqJZ11)),
                 s = r ?? a,
                 o = (0, a1.uS)(n) ? H.intl.string(H.t.OvMyMd) : null;
             return {
@@ -6666,26 +6667,26 @@ function sf(e) {
         })({ skuId: t });
     return (0, r.jsx)(x.zJ, { upperInlineNoticeProps: n });
 }
-function sE(e) {
+function sS(e) {
     let { skuId: t } = e,
-        { skuApplicationId: n, skuProductLine: l } = sn({ skuId: t }),
+        { skuApplicationId: n, skuProductLine: l } = sl({ skuId: t }),
         i = (0, D.bG)([a2.A], () => (l === eU.EZt.SOCIAL_LAYER_GAME_ITEM ? a2.A.getApplication(n) : null), [n, l]),
-        a = (0, a7.o)({ application: i, productLine: l });
+        a = (0, a6.o)({ application: i, productLine: l });
     return (0, r.jsx)(x.Wl, { footerInlineNoticeProps: a });
 }
-function sS(e) {
+function sg(e) {
     let { skuId: t, handleStepChange: n, analyticsSourceLocation: l } = e,
         { primaryButtonProps: i } = (function (e) {
             let { handleStepChange: t, skuId: n, analyticsSourceLocation: l } = e,
-                { skuApplicationId: i } = sn({ skuId: n }),
+                { skuApplicationId: i } = sl({ skuId: n }),
                 a = (0, S.t4)((e) => {
                     let t = null != e.orderRecord ? e.orderRecord.getInvoicePreview() : null;
                     return null != t ? t.total : null;
                 }),
-                { orbBalanceToDisplay: s } = sl(),
+                { orbBalanceToDisplay: s } = si(),
                 { onClickCheckout: u, isRedeeming: d } = (function (e) {
                     let { handleStepChange: t, analyticsSourceLocation: n, skuId: l } = e,
-                        { orbProductContext: i, skuApplicationId: r, skuProductLine: a } = sn({ skuId: l }),
+                        { orbProductContext: i, skuApplicationId: r, skuProductLine: a } = sl({ skuId: l }),
                         { analyticsLocations: s } = (0, td.Ay)(),
                         {
                             setPurchaseState: u,
@@ -6726,7 +6727,7 @@ function sS(e) {
                                     redeemVirtualCurrency: o,
                                     isSubmitting: u,
                                     error: d,
-                                } = (0, a9.Q)({
+                                } = (0, se.Q)({
                                     skuId: t,
                                     loadId: n,
                                     useOrdersAPI: l,
@@ -6791,7 +6792,7 @@ function sS(e) {
                                             is_gift: !1,
                                             eligible_for_trial: !1,
                                             payment_modal_version: "v2",
-                                            checkout_design: st.r.UNIFIED,
+                                            checkout_design: sn.r.UNIFIED,
                                             checkout_flow: en.C.ORB_CHECKOUT,
                                         },
                                     }),
@@ -6884,11 +6885,11 @@ function sS(e) {
                                     : !l && (null == t || n > t)
                                       ? { disabled: !0, tooltipText: H.intl.string(H.t.keFvXM) }
                                       : null != i
-                                        ? { disabled: !0, tooltipText: (0, se.O5)(i) }
+                                        ? { disabled: !0, tooltipText: (0, a3.O5)(i) }
                                         : { disabled: !1, tooltipText: null },
                             [n, t, l, i],
                         );
-                    return { disabled: r, tooltipText: a, text: sh() };
+                    return { disabled: r, tooltipText: a, text: sC() };
                 })({
                     orbBalance: s,
                     orbPriceAmount: a,
@@ -6900,7 +6901,7 @@ function sS(e) {
                     () => ({ onClick: u, loading: d, text: h, disabled: m, tooltipText: p }),
                     [u, d, h, m, p],
                 ),
-                legalContent: (0, r.jsx)(sC, { skuId: n }),
+                legalContent: (0, r.jsx)(sf, { skuId: n }),
                 invoiceSummaryContent: null,
                 invoiceTotalDueLabel: null,
                 invoiceTotalDueValue: null,
@@ -6908,27 +6909,27 @@ function sS(e) {
         })({ handleStepChange: n, skuId: t, analyticsSourceLocation: l });
     return (0, r.jsx)(eo.lo, { primaryButtonProps: i });
 }
-let sg = (0, c.createContext)({ skuId: "" });
-function sI() {
-    return (0, c.useContext)(sg);
+let sI = (0, c.createContext)({ skuId: "" });
+function sy() {
+    return (0, c.useContext)(sI);
 }
-let sy = { payment_gateway: e0.kM.VIRTUAL_CURRENCY, currency: eU.Yri.DISCORD_ORB },
-    sA = {
+let sA = { payment_gateway: e0.kM.VIRTUAL_CURRENCY, currency: eU.Yri.DISCORD_ORB },
+    sP = {
         CHECKOUT_FLOW: s.C.ORB_CHECKOUT,
         CHECKOUT_STEPS: {
             [o.pn.REVIEW]: (e) => {
-                let { skuId: t } = sI(),
+                let { skuId: t } = sy(),
                     { handleStepChange: n, analyticsSourceLocation: l } = e,
                     i = (function (e) {
                         let { skuId: t } = e,
-                            { isLoading: n } = sn({ skuId: t, shouldCaptureExceptions: !0 });
+                            { isLoading: n } = sl({ skuId: t, shouldCaptureExceptions: !0 });
                         return {
                             isStepLoading: n,
-                            upperInlineNoticeContent: (0, r.jsx)(sf, { skuId: t }),
-                            purchaseItemContent: (0, r.jsx)(sm, { skuId: t }),
-                            paymentMethodContent: (0, r.jsx)(sp, {}),
-                            footerInlineNoticeContent: (0, r.jsx)(sE, { skuId: t }),
-                            legalContent: (0, r.jsx)(sC, { skuId: t }),
+                            upperInlineNoticeContent: (0, r.jsx)(sE, { skuId: t }),
+                            purchaseItemContent: (0, r.jsx)(sp, { skuId: t }),
+                            paymentMethodContent: (0, r.jsx)(sh, {}),
+                            footerInlineNoticeContent: (0, r.jsx)(sS, { skuId: t }),
+                            legalContent: (0, r.jsx)(sf, { skuId: t }),
                             invoiceSummaryContent: null,
                             invoiceTotalDueLabel: null,
                             invoiceTotalDueValue: null,
@@ -6938,7 +6939,7 @@ let sy = { payment_gateway: e0.kM.VIRTUAL_CURRENCY, currency: eU.Yri.DISCORD_ORB
                     children: [
                         (0, r.jsx)(eH.dZ, { children: (0, r.jsx)(x.T_, { ...i }) }),
                         (0, r.jsx)(eH.UX, {
-                            children: (0, r.jsx)(sS, { skuId: t, handleStepChange: n, analyticsSourceLocation: l }),
+                            children: (0, r.jsx)(sg, { skuId: t, handleStepChange: n, analyticsSourceLocation: l }),
                         }),
                     ],
                 });
@@ -6949,12 +6950,12 @@ let sy = { payment_gateway: e0.kM.VIRTUAL_CURRENCY, currency: eU.Yri.DISCORD_ORB
             CustomTenantProvider: (e) => {
                 let { skuId: t, children: n } = e,
                     l = (0, c.useMemo)(() => ({ skuId: t }), [t]);
-                return (0, r.jsx)(sg.Provider, { value: l, children: n });
+                return (0, r.jsx)(sI.Provider, { value: l, children: n });
             },
             TenantPaymentModalRenderer: (e) => {
                 let { originalPaymentModalProps: t, renderPaymentModal: n } = e,
-                    { skuId: l } = sI(),
-                    { orbProductContext: i, skuProductLine: r } = sn({ skuId: l }),
+                    { skuId: l } = sy(),
+                    { orbProductContext: i, skuProductLine: r } = sl({ skuId: l }),
                     a = (function (e) {
                         let { orbProductContext: t, skuProductLine: n, overrideAnalyticParams: l } = e;
                         return {
@@ -6970,18 +6971,18 @@ let sy = { payment_gateway: e0.kM.VIRTUAL_CURRENCY, currency: eU.Yri.DISCORD_ORB
                                 [t, n, l],
                             ),
                         };
-                    })({ orbProductContext: i, skuProductLine: r, overrideAnalyticParams: sy });
+                    })({ orbProductContext: i, skuProductLine: r, overrideAnalyticParams: sA });
                 return n({ ...t, ...a });
             },
-            overrideAnalyticParams: sy,
+            overrideAnalyticParams: sA,
         },
     },
-    sP = {
+    sv = {
         [s.C.ORB_CHECKOUT]: {
             flowType: s.C.ORB_CHECKOUT,
             implemented: !0,
             purchaseType: eU.VVm.ONE_TIME,
-            TENANT_CHECKOUT_FLOW_CONFIG: sA,
+            TENANT_CHECKOUT_FLOW_CONFIG: sP,
         },
         [s.C.COLLECTIBLES_CHECKOUT]: {
             flowType: s.C.COLLECTIBLES_CHECKOUT,

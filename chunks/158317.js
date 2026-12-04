@@ -2,92 +2,115 @@ var i = n(620632),
     r = n(136857),
     a = n(708146),
     s = n(626584),
-    l = n(392226),
-    o = n(679677),
-    d = n(652215),
-    c = n(792996),
-    u = n(60498);
-let _ = new s.A("OrderActionCreators"),
-    E = {
-        [o.j.SPENDING_LIMIT_REACHED]: r.tG.BILLING_SPENDING_LIMIT_REACHED,
-        [o.j.SPENDING_LIMIT_WILL_EXCEED]: r.tG.BILLING_SPENDING_LIMIT_WILL_EXCEED,
+    l = n(740286),
+    o = n(392226),
+    d = n(679677),
+    c = n(652215),
+    u = n(792996),
+    _ = n(60498);
+let E = new s.A("OrderActionCreators"),
+    A = {
+        [d.j.SPENDING_LIMIT_REACHED]: r.tG.BILLING_SPENDING_LIMIT_REACHED,
+        [d.j.SPENDING_LIMIT_WILL_EXCEED]: r.tG.BILLING_SPENDING_LIMIT_WILL_EXCEED,
     };
-class A extends r.Ay {
+class f extends r.Ay {
     order;
+    unsatisfiedConstraints;
+    purchaseRestriction;
     constructor(e) {
-        let t,
-            n,
-            i,
-            { message: r, code: a } =
-                ((t = (e.unsatisfied_constraints ?? []).some((e) => {
-                    let { reason_code: t } = e;
-                    return t === o.j.PURCHASE_RESTRICTED;
-                })
-                    ? (0, l.i)(e)
-                    : null),
-                (n = e.error),
-                (i =
-                    null != t && null != t.code
-                        ? t.code
-                        : (function (e) {
-                              for (let t of e.unsatisfied_constraints ?? []) {
-                                  let e = E[t.reason_code];
-                                  if (null != e) return e;
-                              }
-                              return null;
-                          })(e)),
-                null != t
-                    ? { message: t.message, code: i }
-                    : null != n && 4001 === n.code
-                      ? { message: n.message, code: i }
-                      : { message: "Order signing failed due to unsatisfied constraints", code: i });
-        (super(r, a), (this.order = e));
+        let t = e.unsatisfied_constraints ?? [],
+            n = t.some((e) => {
+                let { reason_code: t } = e;
+                return t === d.j.PURCHASE_RESTRICTED;
+            })
+                ? (0, o.i)(e)
+                : null;
+        (super(
+            "Order signing failed due to unsatisfied constraints",
+            (null != n && null != n.code ? n.code : null) ??
+                (function (e) {
+                    for (let t of e.unsatisfied_constraints ?? []) {
+                        let e = A[t.reason_code];
+                        if (null != e) return e;
+                    }
+                    return null;
+                })(e),
+        ),
+            (this.order = e),
+            (this.unsatisfiedConstraints = t),
+            (this.purchaseRestriction = n),
+            (this.message = this.getErrorMessage()));
+    }
+    getOrderConstraintErrorMessage() {
+        return null != this.order.error && 4001 === this.order.error.code ? this.order.error.message : null;
+    }
+    getErrorMessage() {
+        if (null != this.purchaseRestriction) return this.purchaseRestriction.message;
+        let e = this.getOrderConstraintErrorMessage();
+        return null != e ? e : u.intl.string(u.t["5mlOCW"]);
+    }
+    getOrbCheckoutErrorMessage(e) {
+        if (null != e) {
+            let t = this.unsatisfiedConstraints.find((t) => {
+                let { reason_code: n } = t;
+                return n === e;
+            });
+            return (null != t ? t.message : null) ?? (0, l.O5)(e);
+        }
+        let t = this.getOrderConstraintErrorMessage();
+        if (null != t) return t;
+        let n = this.unsatisfiedConstraints.find((e) => {
+                let { reason_code: t } = e;
+                return !(0, l.hR)(t);
+            }),
+            i = null != n ? n.reason_code : null;
+        if (null != i) return (0, l.O5)(i);
     }
 }
-class f extends A {
+class h extends f {
     constructor(e) {
         let t =
             e.unsatisfied_constraints?.some((e) => {
                 let { name: t } = e;
                 return "order_hydration_drift.storefront_promotions_unchanged" === t;
             }) === !0;
-        (super(e), (this.message = c.intl.string(t ? u.default.vfMgld : u.default["Wq++Jf"])));
+        (super(e), (this.message = u.intl.string(t ? _.default.vfMgld : _.default["Wq++Jf"])));
     }
 }
-class h extends r.Ay {
+class I extends r.Ay {
     name = "OrderProcessingPending";
     constructor() {
         super("Order signed but entitlements not yet visible after polling");
     }
 }
-class I extends Error {
+class p extends Error {
     name = "InvalidOrderResponse";
     constructor() {
         super("Invalid order response");
     }
 }
-function p(e) {
+function m(e) {
     return null != e && "object" == typeof e && "id" in e && "status" in e;
 }
-function m(e) {
-    return e instanceof i.oh && 409 === e.status && p(e.body) ? e.body : null;
+function g(e) {
+    return e instanceof i.oh && 409 === e.status && m(e.body) ? e.body : null;
 }
-async function g(e) {
+async function T(e) {
     try {
-        let t = await i.Bo.get({ url: d.Rsh.ORDER_ENTITLEMENTS(e), rejectWithError: !1 });
+        let t = await i.Bo.get({ url: c.Rsh.ORDER_ENTITLEMENTS(e), rejectWithError: !1 });
         return null != t.body ? t.body : [];
     } catch (e) {
         return [];
     }
 }
-let T = [250, 500, 1e3, 1500, 2500, 4250];
+let S = [250, 500, 1e3, 1500, 2500, 4250];
 n.d(
     t,
     {},
     {
-        Bs: m,
-        FY: A,
-        LG: I,
+        Bs: g,
+        FY: f,
+        LG: p,
         Ub: async function (e) {
             let t,
                 { orderId: n, expectedRevision: r, loadId: a, purchaseToken: s, gatewayCheckoutContext: l } = e,
@@ -97,38 +120,38 @@ n.d(
                 null != l && (o.gateway_checkout_context = l));
             try {
                 t = await i.Bo.post({
-                    url: d.Rsh.ORDER_SIGN(n),
+                    url: c.Rsh.ORDER_SIGN(n),
                     body: o,
                     context: null != a && "" !== a ? { load_id: a } : void 0,
                     rejectWithError: !0,
                 });
             } catch (t) {
-                let e = m(t);
-                if (null != e) throw new f(e);
+                let e = g(t);
+                if (null != e) throw new h(e);
                 throw (
-                    (null != t && "object" == typeof t && "status" in t && 400 === t.status && "body" in t && p(t.body)
-                        ? new A(t.body)
+                    (null != t && "object" == typeof t && "status" in t && 400 === t.status && "body" in t && m(t.body)
+                        ? new f(t.body)
                         : null) ?? t
                 );
             }
-            if (null == t.body) throw new I();
+            if (null == t.body) throw new p();
             return t.body;
         },
         Vw: async function (e) {
-            let t = await g(e);
-            for (let n of T) {
+            let t = await T(e);
+            for (let n of S) {
                 if (t.length > 0) break;
-                (await new Promise((e) => setTimeout(e, n)), (t = await g(e)));
+                (await new Promise((e) => setTimeout(e, n)), (t = await T(e)));
             }
             return t;
         },
-        j2: h,
+        j2: I,
         r$: async function (e) {
             try {
-                return (await i.Bo.get({ url: d.Rsh.ORDER_GET(e), rejectWithError: !0 })).body || null;
+                return (await i.Bo.get({ url: c.Rsh.ORDER_GET(e), rejectWithError: !0 })).body || null;
             } catch (t) {
                 return (
-                    _.error("failed to fetch order", { error: t, orderId: e }),
+                    E.error("failed to fetch order", { error: t, orderId: e }),
                     a.r.report({ site: "order_fetch", extra: { orderId: e } }, t),
                     null
                 );
