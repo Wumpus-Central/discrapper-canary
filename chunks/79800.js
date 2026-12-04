@@ -171,6 +171,7 @@ let S = i.memo(function (e) {
                 }),
                 u,
                 (0, t.jsx)(p.k, {
+                    "aria-label": v.intl.string(v.t["5J59hU"]),
                     value: S.input.slice(1),
                     onChange: H,
                     maxLength: 6,
