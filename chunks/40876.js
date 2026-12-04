@@ -306,7 +306,7 @@ let r = {
             "SEARCH_MESSAGES_SUCCESS",
             "MOD_VIEW_SEARCH_MESSAGES_SUCCESS",
         ],
-        inlineRequire: () => n(851878).A,
+        inlineRequire: () => n(144724).A,
     },
     MessageManager: {
         actions: [
