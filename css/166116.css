@@ -261,6 +261,10 @@
     width: var(--space-16)
 }
 
+.emojiSpriteImage_h_1c-z {
+    pointer-events: none
+}
+
 @keyframes ripple_mq6_DG {
     0% {
         opacity: 1;
@@ -542,4 +546,4 @@
     border: 1px solid var(--control-secondary-border-hover)
 }
 
-/*# sourceMappingURL=577008.66f1e85f37234905.css.map*/
+/*# sourceMappingURL=166116.fcec6f59c13cdcf5.css.map*/

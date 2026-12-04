@@ -710,6 +710,25 @@
     width: 12px
 }
 
+.skeletonCell_7XVFYs:has([data-expression-loading]) {
+    animation: expression-picker-skeleton-in_7XVFYs 1ms .15s both;
+    background-image: linear-gradient(var(--background-mod-subtle), var(--background-mod-subtle))
+}
+
+.skeletonCell_7XVFYs:has([data-expression-loading]) img {
+    background-image: none
+}
+
+.skeletonCell_7XVFYs:has([data-expression-loading]) [data-expression-loading]:not(img) {
+    opacity: 0
+}
+
+@keyframes expression-picker-skeleton-in_7XVFYs {
+    0% {
+        background-image: none
+    }
+}
+
 .root_QkVRhi {
     background-color: var(--custom-expression-picker-list-background);
     border-start-end-radius: var(--radius-md);
@@ -976,4 +995,4 @@
     top: 0
 }
 
-/*# sourceMappingURL=613984.3bc679eb303d0bfa.css.map*/
+/*# sourceMappingURL=163367.022fb409a6622c77.css.map*/
