@@ -2180,7 +2180,7 @@ function nE(e) {
         : (0, l.jsx)(np.A, { channel: t, closePopout: i });
 }
 var ny = n(728655),
-    nC = n(625e3),
+    nC = n(922618),
     nA = n(580055),
     nI = n(646514),
     nb = n(477155),

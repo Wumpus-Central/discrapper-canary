@@ -1,6 +1,9 @@
 e.exports = {
     ND: "emojiListRow_mq6_DG",
     bc: "newlyAddedHighlightContainer_mq6_DG",
+    D1: "emojiCellShifting_mq6_DG",
+    Z: "emojiCellWrapping_mq6_DG",
+    ub: "emojiCellWrappingBack_mq6_DG",
     Ng: "topEmojiSectionContainer_mq6_DG",
     V6: "topEmojiContainer_mq6_DG",
     $3: "noEmojis_mq6_DG",
@@ -16,7 +19,7 @@ e.exports = {
     X$: "emojiListRowMediumSize_mq6_DG",
     Bx: "emojiItemSelected_mq6_DG",
     XC: "emojiItemDragging_mq6_DG",
-    AC: "emojiItemDropTarget_mq6_DG",
+    O2: "emojiItemCarried_mq6_DG",
     TV: "showPulse_mq6_DG",
     lG: "emojiItemLarge_mq6_DG",
     Lh: "emojiItemMedium_mq6_DG",
