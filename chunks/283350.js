@@ -1,5 +1,5 @@
 let i;
-(n.d(t, { Ay: () => e6, Es: () => eG, hw: () => eH, Xr: () => ej, Zh: () => eD, xU: () => eK }), n(321073), n(667532));
+(n.d(t, { Ay: () => e3, Es: () => ew, hw: () => eV, Xr: () => eH, Zh: () => eb, xU: () => eY }), n(321073), n(667532));
 var r = n(435558),
     a = n.n(r),
     s = n(536637),
@@ -95,99 +95,93 @@ let V = [
 var H = n(636464),
     j = n(863160);
 let W = (0, p.mj)({
-        name: "2026-11-linux-steam-sku-detection",
-        kind: "user",
-        defaultConfig: { enabled: !1 },
-        variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
-    }),
-    Y = (0, p.mj)({
-        name: "2026-11-mac-steam-sku-detection",
-        kind: "user",
-        defaultConfig: { enabled: !1 },
-        variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
-    });
-var K = n(652215);
-let $ = new f.A("RunningGameStore"),
-    z = "RunningGameStore",
-    X = !__OVERLAY__ && ((0, k.xl)() || S.O),
+    name: "2026-11-linux-steam-sku-detection",
+    kind: "user",
+    defaultConfig: { enabled: !1 },
+    variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
+});
+var Y = n(652215);
+let K = new f.A("RunningGameStore"),
+    $ = "RunningGameStore",
+    z = !__OVERLAY__ && ((0, k.xl)() || S.O),
+    X = [],
     q = [],
-    Q = [],
-    J = !0,
-    Z = { "input-service": { state: "unknown" }, "tool-service": { state: "unknown" } },
-    ee = new Set(),
+    Q = !0,
+    J = { "input-service": { state: "unknown" }, "tool-service": { state: "unknown" } },
+    Z = new Set(),
+    ee = [],
     et = [],
     en = [],
-    ei = [],
-    er = null,
-    ea = [],
+    ei = null,
+    er = [],
+    ea = null,
     es = null,
-    el = null,
-    eo = new j.Ig(),
-    ed = new Map(),
-    ec = null,
-    eu = [],
+    el = new j.Ig(),
+    eo = new Map(),
+    ed = null,
+    ec = [],
+    eu = {},
     e_ = {},
-    eE = {},
-    eA = { gamesSeen: [], gameOverrides: {}, enableOverlay: {}, enableOverlayV3: {}, enableDetection: {} },
-    ef = function () {},
+    eE = { gamesSeen: [], gameOverrides: {}, enableOverlay: {}, enableOverlayV3: {}, enableDetection: {} },
+    eA = function () {},
+    ef = null,
     eh = null,
-    eI = null,
-    ep = 0,
+    eI = 0,
+    ep = null,
     em = null,
-    eg = null,
+    eg = {},
     eT = {},
-    eS = {},
+    eS = new Set(),
     eN = new Set(),
-    eC = new Set(),
+    eC = null,
     eO = null,
     eR = null,
-    eL = null,
-    ey = (0, H.jZ)(V);
-function eb(e, t, n) {
+    eL = (0, H.jZ)(V);
+function ey(e, t, n) {
     let i = e[t];
     void 0 !== i && (delete e[t], (e[n] = i));
 }
-function eD(e) {
+function eb(e) {
     return e;
 }
-function ev(e, t) {
+function eD(e, t) {
     null != t.lastLaunched ? (e.lastLaunched = t.lastLaunched) : null != t.start && (e.lastLaunched = t.start);
 }
-function eP(e) {
-    let t = (0, H.V_)(e, ey);
+function ev(e) {
+    let t = (0, H.V_)(e, eL);
     return t?.streamerTool === !0;
 }
+function eP() {
+    let e = es;
+    null != (es = en.find(ej) ?? null) && (es.start = null != e && e.pid === es.pid ? e.start : Date.now());
+}
 function eM() {
-    let e = el;
-    null != (el = ei.find(eW) ?? null) && (el.start = null != e && e.pid === el.pid ? e.start : Date.now());
+    let { games: e, changed: t } = el.resolve(en);
+    return (e !== en && ((en = e), eU()), t);
 }
 function eU() {
-    let { games: e, changed: t } = eo.resolve(ei);
-    return (e !== ei && ((ei = e), ew()), t);
-}
-function ew() {
-    if ((ei = eo.resolve(ei).games).length > 0) {
-        let e = es;
-        ((es = ei[0]), null != e && es.pid === e.pid ? (es.start = e.start) : (es.start = Date.now()));
-    } else es = null;
-    eM();
+    if ((en = el.resolve(en).games).length > 0) {
+        let e = ea;
+        ((ea = en[0]), null != e && ea.pid === e.pid ? (ea.start = e.start) : (ea.start = Date.now()));
+    } else ea = null;
+    eP();
     let e = [];
-    for (let t of ei) t.pid in eT || ((eT[t.pid] = t), e.push(t));
+    for (let t of en) t.pid in eg || ((eg[t.pid] = t), e.push(t));
     let t = [];
-    for (let e of Object.values(eT)) ei.some((t) => t.pid === e.pid) || (t.push(e), delete eT[e.pid], ed.delete(e.pid));
-    ($.info("Running Games Changed", { runningGames: ei, added: e, removed: t, previousGames: eT }),
-        _.h.dispatch({ type: "RUNNING_GAMES_CHANGE", games: ei, added: e, removed: t }));
+    for (let e of Object.values(eg)) en.some((t) => t.pid === e.pid) || (t.push(e), delete eg[e.pid], eo.delete(e.pid));
+    (K.info("Running Games Changed", { runningGames: en, added: e, removed: t, previousGames: eg }),
+        _.h.dispatch({ type: "RUNNING_GAMES_CHANGE", games: en, added: e, removed: t }));
 }
-function eG(e) {
+function ew(e) {
     if ((0, b.n1)(e)) return `${e.exePath}:${e.id}`;
     let t = null != e.name ? e.name : "";
     return `${e.exePath}:${t}`;
 }
-let ex = new Set(["1314395942253756416"]);
-function ek(e) {
-    return null != e && ex.has(e);
+let eG = new Set(["1314395942253756416"]);
+function ex(e) {
+    return null != e && eG.has(e);
 }
-function eF(e) {
+function ek(e) {
     var t;
     let n,
         i = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : m.A;
@@ -195,7 +189,7 @@ function eF(e) {
     let r = i.getGame(e);
     return null != r
         ? ((t = (0, F.T6)()),
-          (n = ek(r.id)),
+          (n = ex(r.id)),
           {
               compatibilityHook: r.overlayCompatibilityHook ?? E.gH.compatibilityHook,
               warn: r.overlayWarn ?? E.gH.warn,
@@ -206,13 +200,13 @@ function eF(e) {
           })
         : void 0;
 }
-let eB = new Set();
-function eV() {
-    let e = new Set(ei.map((e) => (0, j.Un)(e).id).filter((e) => null != e && null != m.A.getGame(e))),
-        t = e.size !== eB.size || [...e].some((e) => !eB.has(e));
-    return ((eB = e), t);
+let eF = new Set();
+function eB() {
+    let e = new Set(en.map((e) => (0, j.Un)(e).id).filter((e) => null != e && null != m.A.getGame(e))),
+        t = e.size !== eF.size || [...e].some((e) => !eF.has(e));
+    return ((eF = e), t);
 }
-function eH(e) {
+function eV(e) {
     var t;
     let n = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
         [i, r, a] = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [D.A, v.A, m.A],
@@ -246,11 +240,11 @@ function eH(e) {
             };
     }
     let o = (0, F.T6)() && !n,
-        d = ek("id" in (t = l ?? s) ? (t.id ?? null) : (D.A.findGame(t)?.id ?? null)),
+        d = ex("id" in (t = l ?? s) ? (t.id ?? null) : (D.A.findGame(t)?.id ?? null)),
         c = T.x.legacyEnabled,
         u = o && !d,
-        _ = eA.enableOverlay[eG(s)],
-        E = eA.enableOverlayV3[eG(s)];
+        _ = eE.enableOverlay[ew(s)],
+        E = eE.enableOverlayV3[ew(s)];
     if (null != _ || null != E) {
         let e = null != E ? E : u,
             t = e ? N.Ue.OutOfProcess : N.Ue.Hook;
@@ -262,7 +256,7 @@ function eH(e) {
             reason: "Enabled from persistent",
         };
     }
-    let A = eF(s.id, a);
+    let A = ek(s.id, a);
     if (null != A) {
         let e = A.enabledOOP,
             t = A.enabled,
@@ -283,17 +277,17 @@ function eH(e) {
         reason: "Default enablement",
     };
 }
-function ej(e) {
-    let t = eA.enableDetection[eG(e)] ?? (null != e.processGame ? eA.enableDetection[eG((0, j.Un)(e))] : void 0);
+function eH(e) {
+    let t = eE.enableDetection[ew(e)] ?? (null != e.processGame ? eE.enableDetection[ew((0, j.Un)(e))] : void 0);
     return null == t || t;
 }
-function eW(e) {
-    return !e.hidden && ej(e);
+function ej(e) {
+    return !e.hidden && eH(e);
 }
-function eY() {
-    u.w.set(z, eA);
+function eW() {
+    u.w.set($, eE);
 }
-function eK(e, t, n, i) {
+function eY(e, t, n, i) {
     let r = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : m.A,
         a = {
             ...e,
@@ -303,93 +297,93 @@ function eK(e, t, n, i) {
                     : " ",
             overlay: (function (e) {
                 let t = (0, j.Un)(e),
-                    n = eA.enableOverlay[eG(t)],
-                    i = eA.enableOverlayV3[eG(t)];
+                    n = eE.enableOverlay[ew(t)],
+                    i = eE.enableOverlayV3[ew(t)];
                 if (null != n || null != i) return n ?? i;
-                let r = eH(t);
+                let r = eV(t);
                 return r.enabledLegacy || r.enabledOOP;
             })(e),
             verified: n.isGameInDatabase(e),
-            detectable: ej(e),
+            detectable: eH(e),
         },
-        s = eF(e.id, r);
+        s = ek(e.id, r);
     return (null != s && (a.overlayWarn = s.warn), a);
 }
-function e$() {
+function eK() {
     let e = !1;
     return (
-        (et = a()
+        (ee = a()
             .values(v.A.libraryApplications)
             .reduce((t, n) => {
                 let i = D.A.getDetectableGame(n.id);
                 if (null == i) return t;
                 for (let r of M.A.getLaunchOptions(n.id, n.branchId)) {
                     let a = `${n.id}:${n.branchId}`;
-                    ee.has(a) || ((e = !0), ee.add(a));
+                    Z.has(a) || ((e = !0), Z.add(a));
                     let { fullExecutablePath: s } = r,
                         l = s.replace(/\\/g, "/").toLowerCase();
-                    ((e_[l] = i.id),
+                    ((eu[l] = i.id),
                         t.push({ id: i.id, name: i.name, exePath: l, cmdLine: "", lastFocused: 0, add: !0 }));
                 }
                 return t;
             }, [])),
-        e && ez(),
+        e && e$(),
         e
     );
 }
-function ez() {
+function e$() {
     if (!__OVERLAY__ && k.isPlatformEmbedded) {
-        let e = [...et, ...a().values(eA.gameOverrides)];
+        let e = [...ee, ...a().values(eE.gameOverrides)];
         R.Ay.setGameCandidateOverrides(e);
     }
 }
-function eX(e, t) {
-    let n = eA.gameOverrides[e];
-    null != n && ((eA.gameOverrides[t] = n), delete eA.gameOverrides[e]);
-    let i = eA.enableOverlay[e];
-    null != i && ((eA.enableOverlay[t] = i), delete eA.enableOverlay[e]);
-    let r = eA.enableOverlayV3[e];
-    null != r && ((eA.enableOverlayV3[t] = r), delete eA.enableOverlayV3[e]);
-    let a = eA.enableDetection[e];
-    null != a && ((eA.enableDetection[t] = a), delete eA.enableDetection[e]);
+function ez(e, t) {
+    let n = eE.gameOverrides[e];
+    null != n && ((eE.gameOverrides[t] = n), delete eE.gameOverrides[e]);
+    let i = eE.enableOverlay[e];
+    null != i && ((eE.enableOverlay[t] = i), delete eE.enableOverlay[e]);
+    let r = eE.enableOverlayV3[e];
+    null != r && ((eE.enableOverlayV3[t] = r), delete eE.enableOverlayV3[e]);
+    let a = eE.enableDetection[e];
+    null != a && ((eE.enableDetection[t] = a), delete eE.enableDetection[e]);
 }
-function eq(e) {
+function eX(e) {
     null != e &&
         0 !== e.length &&
         (e.forEach((e) => {
             if (
                 (!(function (e) {
                     if (null == e.processGame || !("pid" in e) || "number" != typeof e.pid) return;
-                    let t = ed.get(e.pid);
+                    let t = eo.get(e.pid);
                     null != t &&
-                        (ed.delete(e.pid),
-                        (eA.gamesSeen = eA.gamesSeen.filter((e) => null != e.processGame || eG(e) !== t)));
+                        (eo.delete(e.pid),
+                        (eE.gamesSeen = eE.gamesSeen.filter((e) => null != e.processGame || ew(e) !== t)));
                 })(e),
                 !(function (e) {
                     if (
                         e.distributor !== o.D.STEAM ||
-                        eA.gamesSeen.some((t) => t.name === e.name || (null != t.id && t.id === e.id))
+                        eE.gamesSeen.some((t) => t.name === e.name || (null != t.id && t.id === e.id))
                     )
                         return;
-                    let t = eA.gamesSeen.find(
+                    let t = eE.gamesSeen.find(
                         (t) =>
                             null == t.id && null == t.distributor && null == t.processGame && t.exePath === e.exePath,
                     );
-                    null != t && (eX(eG(t), eG(e)), (t.name = e.name), (t.id = e.id));
+                    null != t && (ez(ew(t), ew(e)), (t.name = e.name), (t.id = e.id));
                 })(e),
-                eA.gamesSeen.some((t) => {
+                eE.gamesSeen.some((t) => {
                     if (t.name === e.name || (null != t.id && t.id === e.id)) {
                         if (e.lastFocused) {
                             t.lastFocused = e.lastFocused;
-                            let n = null == e.processGame ? eA.gameOverrides[eG(e)] : null;
+                            let n = null == e.processGame ? eE.gameOverrides[ew(e)] : null;
                             null != n && (n.lastFocused = e.lastFocused);
                         }
                         return (
                             t.processGame !== e.processGame && (t.processGame = e.processGame),
                             t.distributor !== e.distributor && (t.distributor = e.distributor),
                             t.gameName !== e.gameName && (t.gameName = e.gameName),
-                            t.id === e.id && eG(t) !== eG(e) && (eX(eG(t), eG(e)), (t.exePath = e.exePath)),
-                            ev(t, e),
+                            t.id === e.id && ew(t) !== ew(e) && (ez(ew(t), ew(e)), (t.exePath = e.exePath)),
+                            eD(t, e),
                             !0
                         );
                     }
@@ -399,7 +393,7 @@ function eq(e) {
             else {
                 let t;
                 if (e.hidden) return;
-                (eA.gamesSeen.unshift(
+                (eE.gamesSeen.unshift(
                     ((t = { exePath: e.exePath, cmdLine: e.cmdLine, lastFocused: e.lastFocused }),
                     null != e.id && (t.id = e.id),
                     null != e.nativeProcessObserverId && (t.nativeProcessObserverId = e.nativeProcessObserverId),
@@ -409,32 +403,28 @@ function eq(e) {
                     null != e.distributor && (t.distributor = e.distributor),
                     null != e.gameName && (t.gameName = e.gameName),
                     null != e.processGame && (t.processGame = e.processGame),
-                    ev(t, e),
+                    eD(t, e),
                     t),
                 ),
-                    "number" == typeof e.pid && null == e.processGame && ed.set(e.pid, eG(e)));
+                    "number" == typeof e.pid && null == e.processGame && eo.set(e.pid, ew(e)));
             }
         }),
-        eA.gamesSeen.sort((e, t) => t.lastFocused - e.lastFocused),
-        eY(),
-        G.A.setRecentGames(eQ().map((e) => eK(e, e3, D.A, v.A))));
+        eE.gamesSeen.sort((e, t) => t.lastFocused - e.lastFocused),
+        eW(),
+        G.A.setRecentGames(eq().map((e) => eY(e, e2, D.A, v.A))));
+}
+function eq() {
+    let e = a().values(eE.gameOverrides);
+    return eE.gamesSeen.filter((e) => void 0 === eE.gameOverrides[ew(e)]).concat(e);
 }
 function eQ() {
-    let e = a().values(eA.gameOverrides);
-    return eA.gamesSeen.filter((e) => void 0 === eA.gameOverrides[eG(e)]).concat(e);
+    let e = !!(0, k.cX)() || ((0, k.j9)() ? W.getConfig({ location: "RunningGameStore" }).enabled : null);
+    null != e && e !== ef && ((ef = e), R.Ay.setProcessObserverSteamSkuDetection(e));
 }
 function eJ() {
-    let e = (0, k.cX)()
-        ? Y.getConfig({ location: "RunningGameStore" }).enabled
-        : (0, k.j9)()
-          ? W.getConfig({ location: "RunningGameStore" }).enabled
-          : null;
-    null != e && e !== eh && ((eh = e), R.Ay.setProcessObserverSteamSkuDetection(e));
+    return (null != ef && eQ(), !1);
 }
-function eZ() {
-    return (null != eh && eJ(), !1);
-}
-if (X) {
+if (z) {
     let e,
         t,
         n = function () {
@@ -443,60 +433,60 @@ if (X) {
                 games: D.A.games,
                 nonGames: B.A.nonGames,
                 observedApplications: V,
-                observedApplicationIndex: ey,
+                observedApplicationIndex: eL,
             });
-            (eJ(),
+            (eQ(),
                 R.Ay.setObservedGamesCallback(
                     e,
                     (e) => {
                         let n = e.length,
                             r = (0, H.u1)(e, {
                                 executablesWithLaunchers: t,
-                                observedApplicationIndex: ey,
+                                observedApplicationIndex: eL,
                                 isNonGame: (e) => null != B.A.getById(e),
                                 shouldBlock: (e) => D.A.shouldBlock(e),
                                 getBlockReason: (e) => D.A.getBlockReason(e),
-                                resolveWindowHandle: e0,
+                                resolveWindowHandle: eZ,
                             }),
                             a = r.observedApps,
                             s = r.launchers,
                             l = r.nonGames;
-                        ((eL = { timestamp: Date.now(), totalFromNative: n, entries: r.debugEntries }), (e = r.games));
-                        let o = a.filter(eP).length;
-                        for (let t of (o !== ep &&
-                            ((ep = o), _.h.dispatch({ type: "RUNNING_STREAMER_TOOLS_CHANGE", count: ep })),
-                        (ei = null != er ? [er, ...e] : e))) {
-                            let e = eA.gameOverrides[eG(t)];
-                            e?.add === !0 && t.hidden && ((eE[eG(t)] = !0), (t.hidden = !1));
+                        ((eR = { timestamp: Date.now(), totalFromNative: n, entries: r.debugEntries }), (e = r.games));
+                        let o = a.filter(ev).length;
+                        for (let t of (o !== eI &&
+                            ((eI = o), _.h.dispatch({ type: "RUNNING_STREAMER_TOOLS_CHANGE", count: eI })),
+                        (en = null != ei ? [ei, ...e] : e))) {
+                            let e = eE.gameOverrides[ew(t)];
+                            e?.add === !0 && t.hidden && ((e_[ew(t)] = !0), (t.hidden = !1));
                         }
-                        ((ea = l), (eu = a), (i = s), ew(), (ec = ea.length > 0 ? ea[0] : null));
+                        ((er = l), (ec = a), (i = s), eU(), (ed = er.length > 0 ? er[0] : null));
                         let d = [];
-                        for (let e of ea) e.pid in eS || ((eS[e.pid] = e), d.push(e));
+                        for (let e of er) e.pid in eT || ((eT[e.pid] = e), d.push(e));
                         let c = [];
-                        for (let e of Object.values(eS))
-                            ea.some((t) => t.pid === e.pid) || (c.push(e), delete eS[e.pid]);
-                        ($.info("Running Non-Games Changed", {
-                            runningNonGames: ea,
+                        for (let e of Object.values(eT))
+                            er.some((t) => t.pid === e.pid) || (c.push(e), delete eT[e.pid]);
+                        (K.info("Running Non-Games Changed", {
+                            runningNonGames: er,
                             added: d,
                             removed: c,
-                            previousNonGames: eS,
+                            previousNonGames: eT,
                         }),
-                            _.h.dispatch({ type: "RUNNING_NON_GAMES_CHANGE", nonGames: ea, added: d, removed: c }));
+                            _.h.dispatch({ type: "RUNNING_NON_GAMES_CHANGE", nonGames: er, added: d, removed: c }));
                     },
                     P.default.getCurrentUser()?.id,
                 ),
-                ez(),
+                e$(),
                 R.Ay.setGameDetectionErrorCallback((e, t, n, i, r) => {}));
         };
-    ef = function () {
+    eA = function () {
         return (
             !!D.A.hasAttemptedFetch &&
             !!B.A.hasAttemptedFetch &&
             (e !== D.A.games || t !== B.A.nonGames) &&
-            (null != eI && eI(),
-            (eI = (0, d.O)(
+            (null != eh && eh(),
+            (eh = (0, d.O)(
                 () => {
-                    ((eI = null), n(), (e = D.A.games), (t = B.A.nonGames), e3.emitChange());
+                    ((eh = null), n(), (e = D.A.games), (t = B.A.nonGames), e2.emitChange());
                 },
                 { timeout: 2e3 },
             )),
@@ -504,7 +494,7 @@ if (X) {
         );
     };
 }
-function e0(e, t) {
+function eZ(e, t) {
     if (void 0 === t) {
         let t = R.Ay.getDiscordUtils();
         if (null != t && null != t.getWindowHandleFromPid) {
@@ -515,71 +505,71 @@ function e0(e, t) {
     }
     return "0" === t ? null : t;
 }
-function e1() {
-    h.A.hasLoadedExperiments && q.length > 0 && (eq(q), (q = []));
+function e0() {
+    h.A.hasLoadedExperiments && X.length > 0 && (eX(X), (X = []));
 }
-class e2 extends c.Ay.Store {
+class e1 extends c.Ay.Store {
     static displayName = "RunningGameStore";
     initialize() {
-        let e = u.w.get(z) ?? {
+        let e = u.w.get($) ?? {
             gamesSeen: [],
             gameOverrides: {},
             enableOverlay: {},
             enableOverlayV3: {},
             enableDetection: {},
         };
-        eA.gameOverrides = {};
+        eE.gameOverrides = {};
         let t = !1;
         if (
             (a()
                 .values(e.gameOverrides ?? {})
                 .forEach((e) => {
-                    let t = eG(e);
-                    (0, b.n1)(e) || (eA.gameOverrides[t] = e);
+                    let t = ew(e);
+                    (0, b.n1)(e) || (eE.gameOverrides[t] = e);
                 }),
-            (eA.enableOverlay = e.enableOverlay ?? {}),
-            (eA.enableOverlayV3 = e.enableOverlayV3 ?? {}),
-            (eA.enableDetection = e.enableDetection ?? {}),
-            ez(),
+            (eE.enableOverlay = e.enableOverlay ?? {}),
+            (eE.enableOverlayV3 = e.enableOverlayV3 ?? {}),
+            (eE.enableDetection = e.enableDetection ?? {}),
+            e$(),
             Array.isArray(e.gamesSeen))
         )
             for (let n of e.gamesSeen)
                 "number" == typeof n.id && ((n.nativeProcessObserverId = n.id), delete n.id, (t = !0));
         (this.waitFor(p.Bt, D.A, B.A, M.A, h.A, I.A, m.A, v.A, P.default),
-            (q = e.gamesSeen.filter((e) => !(0, b.n1)(e))),
-            this.syncWith([I.A], e1),
-            this.syncWith([p.Bt], eZ),
-            this.syncWith([v.A, D.A, M.A], a().throttle(e$, 1e3)),
-            this.syncWith([m.A], eV),
-            t && eY());
+            (X = e.gamesSeen.filter((e) => !(0, b.n1)(e))),
+            this.syncWith([I.A], e0),
+            this.syncWith([p.Bt], eJ),
+            this.syncWith([v.A, D.A, M.A], a().throttle(eK, 1e3)),
+            this.syncWith([m.A], eB),
+            t && eW());
     }
     getVisibleGame() {
-        return el;
-    }
-    getCurrentGameForAnalytics() {
         return es;
     }
+    getCurrentGameForAnalytics() {
+        return ea;
+    }
     getCurrentNonGameForAnalytics() {
-        return ec;
+        return ed;
     }
     getVisibleRunningGames() {
-        return ei.filter(eW);
+        return en.filter(ej);
     }
     getRunningGames() {
-        return ei;
+        return en;
     }
     getDebugRunningGame() {
-        return er;
+        return ei;
     }
     getDetectionDebug() {
-        return eL;
+        return eR;
     }
     getRunningNonGames() {
-        return ea;
+        return er;
     }
     getRunningDiscordApplicationIds() {
         let e = [];
-        for (let t of ei) null != e_[t.exePath] && e.push(e_[t.exePath]);
+        for (let t of en) null != eu[t.exePath] && e.push(eu[t.exePath]);
         return e;
     }
     getRunningVerifiedApplicationIds() {
@@ -589,13 +579,13 @@ class e2 extends c.Ay.Store {
             .map((e) => e.id);
     }
     getGameForPID(e) {
-        return ei.find((t) => t.pid === e) ?? null;
+        return en.find((t) => t.pid === e) ?? null;
     }
     getSdkResolutionForPID(e) {
-        return eo.getResolution(e);
+        return el.getResolution(e);
     }
     getGameForName(e) {
-        return ei.find((t) => t.name?.toLowerCase() === e.toLowerCase()) ?? null;
+        return en.find((t) => t.name?.toLowerCase() === e.toLowerCase()) ?? null;
     }
     getGameOrTransformedSubgameForPID(e) {
         let t = this.getGameForPID(e);
@@ -613,131 +603,131 @@ class e2 extends c.Ay.Store {
         let t = this.getGameForPID(e),
             n = null != t ? (0, j.Un)(t) : null;
         if (null == n || n.isLauncher || null == n.id) return null;
-        let i = eF(n.id);
+        let i = ek(n.id);
         return null != i ? { ...i } : null;
     }
     shouldElevateProcessForPID(e) {
-        return null != em && em === e;
+        return null != ep && ep === e;
     }
     shouldContinueWithoutElevatedProcessForPID(e) {
-        return null != eg && eg === e;
+        return null != em && em === e;
     }
     canCollectExecutableFingerprintsForRunningGames() {
-        return X;
+        return z;
     }
     getCandidateGames() {
-        return en.filter((e) => e.hidden || null == e.id).filter((e) => void 0 === eA.gameOverrides[eG(e)]);
+        return et.filter((e) => e.hidden || null == e.id).filter((e) => void 0 === eE.gameOverrides[ew(e)]);
     }
     isGamesSeenLoaded() {
-        return 0 === q.length;
+        return 0 === X.length;
     }
     isGameSeen(e) {
-        return eQ().some((t) => t.id === e);
+        return eq().some((t) => t.id === e);
     }
     getGamesSeen(e) {
         let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
-            n = eQ();
+            n = eq();
         if (e) {
             let e = this.getVisibleGame();
             if (null != e) {
-                let t = eG(e);
-                n = n.filter((e) => eG(e) !== t);
+                let t = ew(e);
+                n = n.filter((e) => ew(e) !== t);
             }
         }
         return (t && n.sort((e, t) => t.lastFocused - e.lastFocused), n);
     }
     getSeenGameByName(e) {
-        return eA.gamesSeen.find((t) => null != t.name && t.name.toLowerCase() === e.toLowerCase());
+        return eE.gamesSeen.find((t) => null != t.name && t.name.toLowerCase() === e.toLowerCase());
     }
     isObservedAppRunning(e) {
-        return eu.some((t) => t.name === e);
+        return ec.some((t) => t.name === e);
     }
     getOverrides() {
-        return Object.values(eA.gameOverrides);
+        return Object.values(eE.gameOverrides);
     }
     getOverrideForGame(e) {
-        return null == e.processGame ? eA.gameOverrides[eG(e)] : void 0;
+        return null == e.processGame ? eE.gameOverrides[ew(e)] : void 0;
     }
     getOverlayEnabledForGame(e) {
         let t = (0, j.Un)(e);
         if (t.isLauncher || t.elevated || t.sandboxed)
-            return ($.verbose("getOverlayEnabledForGame: Overlay not supported.", t), !1);
-        let n = eH(t);
+            return (K.verbose("getOverlayEnabledForGame: Overlay not supported.", t), !1);
+        let n = eV(t);
         return n.enabledLegacy || n.enabledOOP;
     }
     getGameOverlayStatus(e) {
         let t = (0, j.Un)(e);
         if (t.isLauncher || t.elevated || t.sandboxed)
-            return ($.verbose("getGameOverlayStatus: Overlay not supported.", t), null);
-        let n = eH(t);
+            return (K.verbose("getGameOverlayStatus: Overlay not supported.", t), null);
+        let n = eV(t);
         return n.enabledLegacy || n.enabledOOP ? n : null;
     }
     getObservedAppNameForWindow(e) {
-        return eu.find((t) => (0, g.A)(e, t.windowHandle))?.name ?? null;
+        return ec.find((t) => (0, g.A)(e, t.windowHandle))?.name ?? null;
     }
     get canShowAdminWarning() {
-        return J && !this.isSystemServiceInitialized("input-service");
+        return Q && !this.isSystemServiceInitialized("input-service");
     }
     isDetectionEnabled(e) {
-        return ej(e);
+        return eH(e);
     }
     addExecutableTrackedByAnalytics(e) {
-        eC.add((0, A.v)(e) ?? e);
+        eN.add((0, A.v)(e) ?? e);
     }
     getSystemServiceStatus(e) {
-        return Z[e] ?? { state: "unknown" };
+        return J[e] ?? { state: "unknown" };
     }
     isSystemServiceInitialized(e) {
-        return Z[e]?.state === "running";
+        return J[e]?.state === "running";
     }
 }
-let e3 = new e2(_.h, {
+let e2 = new e1(_.h, {
         RUNNING_GAMES_CHANGE: function (e) {
-            eq(ei);
+            eX(en);
         },
         RUNNING_NON_GAMES_CHANGE: function () {},
         CANDIDATE_GAMES_CHANGE: function (e) {
-            en = e.games;
+            et = e.games;
         },
         PERMISSION_CLEAR_PTT_ADMIN_WARNING: function () {
-            J = !1;
+            Q = !1;
         },
         PERMISSION_REQUEST_ELEVATED_PROCESS: function (e) {
             let { pid: t } = e;
-            ((em = t), (eg = null));
+            ((ep = t), (em = null));
         },
         PERMISSION_CLEAR_ELEVATED_PROCESS: function () {
-            em = null;
+            ep = null;
         },
         PERMISSION_CONTINUE_NONELEVATED_PROCESS: function (e) {
             let { pid: t } = e;
-            ((eg = t), (em = null));
+            ((em = t), (ep = null));
         },
         RUNNING_GAME_ADD_OVERRIDE: function (e) {
             let t,
                 n = e.pid,
-                i = ei.find((e) => e.pid === n);
+                i = en.find((e) => e.pid === n);
             if (i?.processGame != null) return !1;
             if (null == i) {
-                let e = en.find((e) => e.pid === n);
+                let e = et.find((e) => e.pid === n);
                 if (null == e) return;
-                (((i = { ...e }).hidden = !1), ei.push(i), (eE[(t = eG(i))] = !0));
-            } else ((t = eG(i)), i.hidden && (eE[t] = !0), (i.hidden = !1));
+                (((i = { ...e }).hidden = !1), en.push(i), (e_[(t = ew(i))] = !0));
+            } else ((t = ew(i)), i.hidden && (e_[t] = !0), (i.hidden = !1));
             ((null == i.lastFocused || 0 === i.lastFocused) && (i.lastFocused = Math.floor(Date.now() / 1e3)),
-                (eA.gameOverrides[t] = { ...i, add: !0 }),
-                eq(ei),
-                ez(),
-                eY(),
-                ew());
+                (eE.gameOverrides[t] = { ...i, add: !0 }),
+                eX(en),
+                e$(),
+                eW(),
+                eU());
         },
         RUNNING_GAME_TOGGLE_OVERLAY: function (e) {
             let { game: t, newLegacyOverlayEnabledValue: n, newOverlayV3EnabledValue: i } = e,
                 r = (0, j.Un)(t),
-                a = n !== eA.enableOverlay[eG(r)],
-                s = i !== eA.enableOverlayV3[eG(r)];
-            (a && (eA.enableOverlay[eG(r)] = n),
-                s && null != i && (eA.enableOverlayV3[eG(r)] = i),
-                eY(),
+                a = n !== eE.enableOverlay[ew(r)],
+                s = i !== eE.enableOverlayV3[ew(r)];
+            (a && (eE.enableOverlay[ew(r)] = n),
+                s && null != i && (eE.enableOverlayV3[ew(r)] = i),
+                eW(),
                 !__OVERLAY__ &&
                     null != (null != r.id ? D.A.getDetectableGame(r.id) : null) &&
                     (a && (0, C.Q)(n, C.OverlayToggledClientSettingType.LEGACY_GAME, r.id ?? null),
@@ -745,16 +735,16 @@ let e3 = new e2(_.h, {
         },
         RUNNING_GAME_TOGGLE_DETECTION: function (e) {
             let { game: t } = e,
-                n = ej(t);
-            ((eA.enableDetection[eG(t)] = !n),
-                eY(),
-                eM(),
-                U.default.track(K.HAw.USER_SETTINGS_GAME_DETECTION_TOGGLE, { enabled: !n }));
+                n = eH(t);
+            ((eE.enableDetection[ew(t)] = !n),
+                eW(),
+                eP(),
+                U.default.track(Y.HAw.USER_SETTINGS_GAME_DETECTION_TOGGLE, { enabled: !n }));
         },
         RUNNING_GAME_EDIT_NAME: function (e) {
             if (null != e.game.processGame) return !1;
-            let t = eG(e.game),
-                n = eA.gameOverrides[t];
+            let t = ew(e.game),
+                n = eE.gameOverrides[t];
             if (null == n) {
                 var i;
                 (n = {
@@ -765,44 +755,44 @@ let e3 = new e2(_.h, {
                 }).add = !0;
             }
             n.name = e.newName;
-            let r = eG(n);
-            (delete eA.gameOverrides[t],
-                (eA.gameOverrides[r] = n),
-                eb(eA.enableOverlay, t, r),
-                eb(eA.enableDetection, t, r),
-                eb(eE, t, r),
-                eA.gamesSeen.forEach((n) => {
-                    eG(n) === t && (n.name = e.newName);
+            let r = ew(n);
+            (delete eE.gameOverrides[t],
+                (eE.gameOverrides[r] = n),
+                ey(eE.enableOverlay, t, r),
+                ey(eE.enableDetection, t, r),
+                ey(e_, t, r),
+                eE.gamesSeen.forEach((n) => {
+                    ew(n) === t && (n.name = e.newName);
                 }));
             let a = !1;
-            (ei.forEach((n) => {
-                eG(n) === t && ((n.name = e.newName), (a = !0));
+            (en.forEach((n) => {
+                ew(n) === t && ((n.name = e.newName), (a = !0));
             }),
-                ez(),
-                eY(),
-                a && ew());
+                e$(),
+                eW(),
+                a && eU());
         },
         RUNNING_GAME_DELETE_ENTRY: function (e) {
-            let t = eG(e.game);
-            (delete eA.gameOverrides[t],
-                delete eA.enableOverlay[t],
-                delete eA.enableDetection[t],
-                (eA.gamesSeen = eA.gamesSeen.filter((e) => eG(e) !== t)),
-                eE[t] &&
-                    (ei.forEach((e) => {
-                        t === eG(e) && (e.hidden = !0);
+            let t = ew(e.game);
+            (delete eE.gameOverrides[t],
+                delete eE.enableOverlay[t],
+                delete eE.enableDetection[t],
+                (eE.gamesSeen = eE.gamesSeen.filter((e) => ew(e) !== t)),
+                e_[t] &&
+                    (en.forEach((e) => {
+                        t === ew(e) && (e.hidden = !0);
                     }),
-                    delete eE[t]),
-                ei.some((e) => eG(e) === t) && ew(),
-                ez(),
-                eY());
+                    delete e_[t]),
+                en.some((e) => ew(e) === t) && eU(),
+                e$(),
+                eW());
         },
         GAMES_DATABASE_UPDATE: function () {
-            return (ef(), eU());
+            return (eA(), eM());
         },
-        GAMES_DATABASE_FETCH_FAIL: ef,
-        NON_GAMES_DATABASE_UPDATE: ef,
-        NON_GAMES_DATABASE_FETCH_FAIL: ef,
+        GAMES_DATABASE_FETCH_FAIL: eA,
+        NON_GAMES_DATABASE_UPDATE: eA,
+        NON_GAMES_DATABASE_FETCH_FAIL: eA,
         GAME_LAUNCH_SUCCESS: function (e) {
             if (__OVERLAY__ || !k.isPlatformEmbedded) return;
             let t = R.Ay.getDiscordUtils().notifyGameLaunched;
@@ -811,41 +801,41 @@ let e3 = new e2(_.h, {
             null != n && t(n.id, n.name, e.pids ?? []);
         },
         GAME_DETECTION_WATCH_CANDIDATE_GAMES_START: function () {
-            ez();
+            e$();
         },
         GAME_DETECTION_DEBUGGING_START: function (e) {
-            ((eO = e.level), (eR = e.intervalSeconds));
+            ((eC = e.level), (eO = e.intervalSeconds));
         },
         GAME_DETECTION_DEBUGGING_STOP: function () {
-            ((eO = null), (eR = null), eN.clear());
+            ((eC = null), (eO = null), eS.clear());
         },
         GAME_DETECTION_DEBUGGING_TICK: function (e) {
             let t = e.processes
                 .map((e) => ({ pid: e.pid, cleanedExePath: (0, A.v)(e.exePath) ?? e.exePath }))
                 .filter((e) => {
-                    if (eN.has(e.pid) || eC.has(e.cleanedExePath)) return !1;
-                    let t = Q.some((t) => e.cleanedExePath.includes(t));
-                    return (t && eN.add(e.pid), t);
+                    if (eS.has(e.pid) || eN.has(e.cleanedExePath)) return !1;
+                    let t = q.some((t) => e.cleanedExePath.includes(t));
+                    return (t && eS.add(e.pid), t);
                 })
                 .map((e) => e.cleanedExePath);
             t.length > 0 &&
-                U.default.track(K.HAw.GAME_DETECTION_DEBUGGING_KEYWORD_MATCH, {
-                    keywords: Q,
+                U.default.track(Y.HAw.GAME_DETECTION_DEBUGGING_KEYWORD_MATCH, {
+                    keywords: q,
                     paths: t,
-                    debugging_level: eO,
-                    interval_seconds: eR,
+                    debugging_level: eC,
+                    interval_seconds: eO,
                 });
         },
         SYSTEM_SERVICE_INITIALIZE: function (e) {
             let { status: t, modules: n } = e;
-            for (let e of n) Z[e] = t;
+            for (let e of n) J[e] = t;
         },
         RUNNING_GAME_SET_DEBUG_GAME: function (e) {
-            (null != er && (ei = ei.filter((e) => e !== er)), null != (er = e.game) && (ei = [er, ...ei]), ew());
+            (null != ei && (en = en.filter((e) => e !== ei)), null != (ei = e.game) && (en = [ei, ...en]), eU());
         },
         SOCIAL_SDK_GAMES_UPDATE: function (e) {
             let { canonicalGameIdByPid: t } = e;
-            return (eo.setCanonicalGameIds(t), eU());
+            return (el.setCanonicalGameIds(t), eM());
         },
     }),
-    e6 = e3;
+    e3 = e2;

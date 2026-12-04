@@ -22,7 +22,7 @@ var r = n(855986),
     u = n(996308),
     _ = n(626584),
     E = n(343446),
-    A = n(638142);
+    A = n(283350);
 let f = [],
     h = null;
 function I() {
@@ -754,7 +754,7 @@ let em = new ep(
                       let { port: t } = e;
                       W = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(8))));
                       let n = new URLSearchParams();
-                      (n.append("build_id", "a5d7b8a4964859c85945465fd0f916a66056cb0e"),
+                      (n.append("build_id", "3dd8a692ee738cafabc872481d5f2a9aca397deb"),
                           n.append("rpc", String(t)),
                           n.append("rpc_auth_token", W),
                           (i = `${location.protocol}//${location.host}/overlay?${n.toString()}`));

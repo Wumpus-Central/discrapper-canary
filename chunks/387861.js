@@ -408,7 +408,7 @@ let eP = (0, ev.mj)({
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var eM = n(638142),
+var eM = n(283350),
     eU = n(927813);
 let ew = eM.Ay.getRunningGames(),
     eG = [];
