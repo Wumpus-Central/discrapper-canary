@@ -1,4 +1,16 @@
-let i = [
+var i,
+    r =
+        (((i = {}).BOULDER = "Boulder"),
+        (i.CASCADE = "Cascade"),
+        (i.THUNDER = "Thunder"),
+        (i.SOUL = "Soul"),
+        (i.MARSH = "Marsh"),
+        (i.VOLCANO = "Volcano"),
+        (i.EARTH = "Earth"),
+        (i.ZEPHYR = "Zephyr"),
+        (i.RISING = "Rising"),
+        i);
+let a = [
         "363445589247131668",
         "700136079562375258",
         "1402418696126992445",
@@ -102,11 +114,12 @@ let i = [
         "1272842103910699040",
         "1276737795012165766",
     ],
-    r = new Map(i.map((e, t, n) => [e, n.length - t]));
+    s = new Map(a.map((e, t, n) => [e, n.length - t]));
 n.d(
     t,
     {},
     {
+        _R: r,
         aA: [
             { name: "Soul", color: "#ff1c90" },
             { name: "Volcano", color: "#e81d1e" },
@@ -118,7 +131,7 @@ n.d(
             { name: "Earth", color: "#406601" },
             { name: "Boulder", color: "#272727" },
         ],
-        jN: r,
-        sx: i,
+        jN: s,
+        sx: a,
     },
 );
