@@ -59,8 +59,8 @@ var D = n(406704),
     V = n(477782),
     z = n(177953),
     W = n(950305),
-    $ = n(165862),
-    q = n(308368),
+    q = n(165862),
+    $ = n(308368),
     Z = n(688810),
     J = n(211401),
     X = n(500049),
@@ -163,7 +163,7 @@ function eN(e) {
         s.useEffect(() => {
             es.default.track(e_.HAw.OPEN_POPOUT, { type: "Send Attachment", channel_id: t.id, guild_id: t.guild_id });
         }, [t.guild_id, t.id]),
-        (0, i.jsx)($.W, {
+        (0, i.jsx)(q.W, {
             "data-menu-migrated": !0,
             onSelect: d,
             navId: "channel-attach",
@@ -233,7 +233,7 @@ function eN(e) {
                                     var n;
                                     return (
                                         (n = e.activity),
-                                        void q.A.sendActivityInvite({
+                                        void $.A.sendActivityInvite({
                                             channelId: t.id,
                                             type: e_.xL.JOIN,
                                             activity: n,
@@ -256,7 +256,7 @@ function eN(e) {
                                     var n;
                                     return (
                                         (n = e.activity),
-                                        void q.A.sendActivityInvite({
+                                        void $.A.sendActivityInvite({
                                             channelId: t.id,
                                             type: e_.xL.LISTEN,
                                             activity: n,
@@ -279,7 +279,7 @@ function eN(e) {
                                     var n;
                                     return (
                                         (n = e.activity),
-                                        void q.A.sendActivityInvite({
+                                        void $.A.sendActivityInvite({
                                             channelId: t.id,
                                             type: e_.xL.WATCH,
                                             activity: n,
@@ -417,8 +417,8 @@ let eD = s.memo(function (e) {
         } = e,
         z = (0, L.n)("ChannelAttachButton"),
         W = (0, o.bG)([m.Ay], () => m.Ay.isAppsButtonEnabled),
-        $ = (0, I.Us)(),
-        q = s.useRef(null),
+        q = (0, I.Us)(),
+        $ = s.useRef(null),
         Z = s.useRef(null),
         J = (0, o.bG)([w.A], () => w.A.getActivities()),
         X = (0, C.E)(),
@@ -498,7 +498,7 @@ let eD = s.memo(function (e) {
     s.useEffect(() => {
         let e = (e) => {
             let { channelId: t } = e;
-            t === l.id && q.current?.activateUploadDialogue();
+            t === l.id && $.current?.activateUploadDialogue();
         };
         return (
             F._.subscribe(e_.jej.UPLOAD_FILE, e),
@@ -623,7 +623,7 @@ let eD = s.memo(function (e) {
             activities: Q,
             newClipsCount: Y?.length ?? 0,
             canPostPolls: ek,
-            appContext: $,
+            appContext: q,
             canSendScheduledMessages: eL,
             canSummarizeThreads: eP,
             isAppsButtonEnabled: !z || W,
@@ -656,7 +656,7 @@ let eD = s.memo(function (e) {
                         onClose: () => el(null),
                         options: eU,
                         channel: l,
-                        onFileUpload: () => q.current?.activateUploadDialogue(),
+                        onFileUpload: () => $.current?.activateUploadDialogue(),
                         draftType: a,
                         editorTextContent: y,
                         setValue: v,
@@ -672,7 +672,7 @@ let eD = s.memo(function (e) {
                     childClassName: eR.wh,
                     isActive: !1,
                     "aria-label": N.intl.string(N.t.d56gCa),
-                    onDoubleClick: ea ? () => q.current?.activateUploadDialogue() : void 0,
+                    onDoubleClick: ea ? () => $.current?.activateUploadDialogue() : void 0,
                     "aria-haspopup": "menu",
                     ...e,
                     children: eH,
@@ -683,7 +683,7 @@ let eD = s.memo(function (e) {
             (0, i.jsx)("div", {
                 className: eR.EJ,
                 children: (0, i.jsx)(h.A, {
-                    ref: q,
+                    ref: $,
                     onChange: function (e) {
                         var t, n;
                         ((t = e.currentTarget.files),

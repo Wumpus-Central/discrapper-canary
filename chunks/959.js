@@ -1,7 +1,7 @@
 var l = t(477900),
     r = t(855986),
-    a = t(95362),
-    i = t(86182),
+    i = t(95362),
+    a = t(86182),
     s = t(265872),
     o = t(442433),
     u = t(538451),
@@ -11,7 +11,7 @@ var l = t(477900),
     h = t(462117);
 function p(e) {
     let { participants: n, channel: r } = e;
-    return (0, l.jsx)(a.Ip, {
+    return (0, l.jsx)(i.Ip, {
         className: h.S,
         children: n.map((e) =>
             (0, l.jsx)(
@@ -62,27 +62,27 @@ t.d(
     {},
     {
         A: function (e) {
-            let { children: n, participants: t, channel: a, onPopoutClosed: o, targetElementRef: u } = e,
+            let { children: n, participants: t, channel: i, onPopoutClosed: o, targetElementRef: u } = e,
                 m = (0, r.bG)([d.A], () => d.A.theme),
                 h = 1 === t.length ? t[0] : null;
             return null != h
-                ? (0, l.jsx)(i.w, {
+                ? (0, l.jsx)(a.w, {
                       theme: m,
                       children: (0, l.jsx)(c.A, {
                           targetElementRef: u,
                           user: h,
-                          guildId: a?.guild_id,
-                          channelId: a?.id,
+                          guildId: i?.guild_id,
+                          channelId: i?.id,
                           onClosePopout: o,
                           children: n,
                       }),
                   })
-                : (0, l.jsx)(i.w, {
+                : (0, l.jsx)(a.w, {
                       theme: m,
                       children: (0, l.jsx)(s.Y, {
                           targetElementRef: u,
                           renderPopout: () => {
-                              if (null != t) return (0, l.jsx)(p, { participants: t, channel: a });
+                              if (null != t) return (0, l.jsx)(p, { participants: t, channel: i });
                               throw Error("One of participant or participants is required");
                           },
                           children: n,

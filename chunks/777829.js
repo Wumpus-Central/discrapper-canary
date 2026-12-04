@@ -1,7 +1,7 @@
 var r = n(582128),
     i = n(129230),
-    a = n(857512),
-    l = n(298072),
+    l = n(857512),
+    a = n(298072),
     s = n(993408),
     u = n(623373),
     o = n(331884),
@@ -12,15 +12,15 @@ n.d(
     {
         f: function (e) {
             let { product: t, analyticsLocations: n } = e,
-                { cardId: d, sessionId: I, tilePosition: p } = (0, a.uM)() ?? {},
-                f = (0, l.Q)(t),
+                { cardId: d, sessionId: I, tilePosition: p } = (0, l.uM)() ?? {},
+                f = (0, a.Q)(t),
                 m = (0, o.o)(),
                 v = (0, s.xM)(m);
             return r.useCallback(
                 (e, r) => {
-                    let a = (0, u.B1)(t) ? (t.variants[r ?? f]?.skuId ?? t.skuId) : t.skuId;
+                    let l = (0, u.B1)(t) ? (t.variants[r ?? f]?.skuId ?? t.skuId) : t.skuId;
                     i.default.track(c.HAw.SHOP_CARD_CLICKED, {
-                        sku_id: a,
+                        sku_id: l,
                         cta: e,
                         shop_session_id: I,
                         card_id: d,

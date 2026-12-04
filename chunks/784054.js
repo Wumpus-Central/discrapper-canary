@@ -1,8 +1,8 @@
-n.d(t, { A: () => k });
+n.d(t, { A: () => y });
 var r = n(477900),
     i = n(582128),
-    a = n(503698),
-    l = n.n(a),
+    l = n(503698),
+    a = n.n(l),
     s = n(837381),
     u = n(741918),
     o = n(646514),
@@ -18,12 +18,12 @@ var r = n(477900),
     C = n(561769),
     h = n(758836),
     _ = n(792996),
-    E = n(699704);
-function A(e) {
+    A = n(699704);
+function E(e) {
     let {
             product: t,
             onVariantEnter: n,
-            onVariantExit: a,
+            onVariantExit: l,
             isCollapsed: o,
             wrap: c,
             overflowProps: d,
@@ -49,8 +49,8 @@ function A(e) {
             },
             [t],
         ),
-        A = i.useId(),
-        R = (0, f.A)(`shop-variants-group-${t.storeListingId}-${A}`, u.Gl.HORIZONTAL);
+        E = i.useId(),
+        R = (0, f.A)(`shop-variants-group-${t.storeListingId}-${E}`, u.Gl.HORIZONTAL);
     return 0 === g.length
         ? null
         : (0, r.jsx)(s.hD, {
@@ -59,7 +59,7 @@ function A(e) {
                   children: (e) => {
                       let { ref: i, ...s } = e;
                       return (0, r.jsxs)("div", {
-                          className: l()({ [E.yZ]: o, [E.sz]: !o, [E.LV]: c }, E.lO),
+                          className: a()({ [A.yZ]: o, [A.sz]: !o, [A.LV]: c }, A.lO),
                           ref: i,
                           ...s,
                           tabIndex: -1 === p ? -1 : s.tabIndex,
@@ -72,7 +72,7 @@ function A(e) {
                                           variantIndex: t,
                                           isSelected: t === v,
                                           onVariantEnter: () => n(t),
-                                          onVariantExit: a,
+                                          onVariantExit: l,
                                           zIndex: C - Math.abs(v - t),
                                           onVariantClick: _,
                                           onTrackClick: I,
@@ -83,7 +83,7 @@ function A(e) {
                               ),
                               null != d &&
                                   h &&
-                                  (0, r.jsx)(y, {
+                                  (0, r.jsx)(k, {
                                       zIndex: v >= d.maxVariantsToShow - 1 ? C + 1 : 0,
                                       isSelected: v >= d.maxVariantsToShow - 1,
                                       onOverflowClick: d.onClick,
@@ -101,7 +101,7 @@ function b(e) {
     let {
             variant: t,
             variantIndex: n,
-            isSelected: a,
+            isSelected: l,
             onVariantClick: u,
             onVariantEnter: o,
             onVariantExit: I,
@@ -111,7 +111,7 @@ function b(e) {
         } = e,
         { onFocus: v, ...x } = (0, s.rm)(`shop-variants-group-${t.storeListingId}-${t.variantLabel}`),
         { isPurchased: C } = (0, g.h)(t),
-        A = i.useCallback(
+        E = i.useCallback(
             (e) => {
                 (f?.(h.sH.VARIANT_CLICK, n), u(e, n), v());
             },
@@ -124,10 +124,10 @@ function b(e) {
         ariaHidden: !0,
         children: (0, r.jsx)(d.D, {
             "aria-label": b,
-            onClick: A,
+            onClick: E,
             onMouseEnter: o,
             onMouseLeave: I,
-            className: l()(E.bP, { [E.wH]: a }),
+            className: a()(A.bP, { [A.wH]: l }),
             style: { backgroundColor: t.variantValue, zIndex: p },
             ...x,
             tabIndex: -1 === m ? -1 : x.tabIndex,
@@ -139,46 +139,46 @@ function R(e) {
     let { variant: t } = e,
         n = i.useMemo(() => (0, v.qt)(t.variantValue) && 0.3 > (0, v.OK)((0, v.LX)(t.variantValue)), [t.variantValue]);
     return (0, r.jsx)(I.CheckmarkSmallBoldIcon, {
-        className: E.U,
+        className: A.U,
         color: n ? o.A.colors.BLACK.css : o.A.colors.WHITE.css,
     });
 }
-function y(e) {
-    let { zIndex: t, isSelected: n, onOverflowClick: a, storeListingId: u, onTrackClick: o, parentTabIndex: c } = e,
+function k(e) {
+    let { zIndex: t, isSelected: n, onOverflowClick: l, storeListingId: u, onTrackClick: o, parentTabIndex: c } = e,
         { onFocus: I, ...f } = (0, s.rm)(`shop-variants-group-${u}-overflow`),
         m = i.useCallback(
             (e) => {
-                (e.stopPropagation(), o?.(h.sH.VARIANT_CLICK_MORE), a(e), I());
+                (e.stopPropagation(), o?.(h.sH.VARIANT_CLICK_MORE), l(e), I());
             },
-            [a, I, o],
+            [l, I, o],
         );
     return (0, r.jsx)(d.D, {
         "aria-label": _.intl.string(_.t["+0zcgs"]),
         onClick: m,
-        className: l()(E.bP, E.V3, { [E.wH]: n }),
+        className: a()(A.bP, A.V3, { [A.wH]: n }),
         style: { zIndex: t },
         ...f,
         tabIndex: -1 === c ? -1 : f.tabIndex,
-        children: (0, r.jsx)(p.PlusSmallIcon, { className: E.ab, color: "white" }),
+        children: (0, r.jsx)(p.PlusSmallIcon, { className: A.ab, color: "white" }),
     });
 }
-let k = function (e) {
+let y = function (e) {
     let {
             skuId: t,
             isCollapsed: n = !1,
             wrap: i = !1,
-            onVariantEnter: a,
-            onVariantExit: l,
+            onVariantEnter: l,
+            onVariantExit: a,
             overflowProps: s,
             onTrackClick: u,
             parentTabIndex: o,
         } = e,
         c = (0, C.Vm)(t);
     return null != c && (0, x.B1)(c)
-        ? (0, r.jsx)(A, {
+        ? (0, r.jsx)(E, {
               product: c,
-              onVariantEnter: a,
-              onVariantExit: l,
+              onVariantEnter: l,
+              onVariantExit: a,
               isCollapsed: n,
               wrap: i,
               overflowProps: s,

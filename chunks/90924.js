@@ -9,53 +9,53 @@ var i = n(567243),
     u = n(327891),
     d = n(95701),
     p = n(71393),
-    _ = n(24898),
-    m = n(596344),
+    m = n(24898),
+    _ = n(596344),
     h = n(290863),
     y = n(287809),
     f = n(977997),
     g = n(927813),
-    I = n(562153),
-    A = n(257120),
+    A = n(562153),
+    I = n(257120),
     v = n(998218),
     E = n(636401),
-    C = n(574165),
+    S = n(574165),
     w = n(448875),
-    S = n(639621),
+    C = n(639621),
     b = n(613057),
     O = n(652215);
 let T = v.A.toURLSafe(window.GLOBAL_ENV.API_ENDPOINT)?.host ?? "localhost",
-    N = (function () {
+    L = (function () {
         let e = T.split(":")[0];
         if (!e.includes(".")) return e;
         let t = e.split("."),
             n = t[t.length - 1];
         return /^\d+$/.test(n) ? e : t.slice(-2).join(".");
     })(),
-    L = RegExp(`^${A.A.escape("https://")}(?:[a-z]+\\.)?(${A.A.escape(N)}|discordapp.com|discord.com)$`),
+    N = RegExp(`^${I.A.escape("https://")}(?:[a-z]+\\.)?(${I.A.escape(L)}|discordapp.com|discord.com)$`),
     R = +g.A.Millis.MINUTE,
-    D = {};
-function k(e) {
+    k = {};
+function D(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [];
     return t.indexOf(e) > -1;
 }
 function M(e) {
     return "bigint" == typeof e ? e : e.toString();
 }
-function P(e, t, n) {
+function j(e, t, n) {
     let { mute: i, deaf: o, selfMute: r, selfDeaf: l, suppress: a, userId: s } = n,
         c = y.default.getUser(s);
     if (null == c) throw Error(`Invalid user id: ${s}`);
     return {
-        nick: I.Ay.getName(e, t, c),
-        mute: _.Ay.isLocalMute(c.id),
-        volume: _.Ay.getLocalVolume(c.id),
-        pan: _.Ay.getLocalPan(c.id),
+        nick: A.Ay.getName(e, t, c),
+        mute: m.Ay.isLocalMute(c.id),
+        volume: m.Ay.getLocalVolume(c.id),
+        pan: m.Ay.getLocalPan(c.id),
         voice_state: { mute: i, deaf: o, self_mute: r, self_deaf: l, suppress: a },
-        user: (0, S.A)(c),
+        user: (0, C.A)(c),
     };
 }
-function j(e) {
+function V(e) {
     return r.Bo.get({ url: O.Rsh.APPLICATION_RPC(e), oldFormErrors: !0, retries: 3, rejectWithError: !0 }).then(
         (e) => {
             let { body: t } = e;
@@ -71,7 +71,7 @@ n.d(
     {},
     {
         BB: function (e) {
-            let t = _.Ay.getSettings();
+            let t = m.Ay.getSettings();
             function n(e) {
                 return Object.values(e)
                     .sort((e, t) => e.index - t.index)
@@ -80,12 +80,12 @@ n.d(
             let i = e(t);
             return {
                 input: {
-                    available_devices: n(_.Ay.getInputDevices()),
+                    available_devices: n(m.Ay.getInputDevices()),
                     device_id: t.inputDeviceId,
                     volume: t.inputVolume,
                 },
                 output: {
-                    available_devices: n(_.Ay.getOutputDevices()),
+                    available_devices: n(m.Ay.getOutputDevices()),
                     device_id: t.outputDeviceId,
                     volume: t.outputVolume,
                 },
@@ -114,7 +114,7 @@ n.d(
             return e.id;
         },
         Gc: function (e, t) {
-            return { type: e, user: (0, S.A)(t), presence: { status: h.A.getStatus(t.id, null), activity: null } };
+            return { type: e, user: (0, C.A)(t), presence: { status: h.A.getStatus(t.id, null), activity: null } };
         },
         IR: function (e) {
             let t;
@@ -128,7 +128,7 @@ n.d(
             }
             return (
                 (window.location.hostname === t && "localhost" === t) ||
-                (null == e.match("staging") && !!(L.test(e) && L.test(n)))
+                (null == e.match("staging") && !!(N.test(e) && N.test(n)))
             );
         },
         LP: function (e, t) {
@@ -159,7 +159,7 @@ n.d(
                 guild_id: e.guildId,
                 nick: e.nick ?? null,
                 avatar: e.avatar ?? null,
-                avatar_decoration_data: (0, C.A)(e.avatarDecoration),
+                avatar_decoration_data: (0, S.A)(e.avatarDecoration),
                 banner: e.banner ?? null,
                 roles: e.roles,
                 joined_at: e.joinedAt ?? null,
@@ -189,15 +189,15 @@ n.d(
                     ![O.rbe.GUILD_CATEGORY, ...d.OU].includes(e.type) &&
                     i.push(
                         new Promise((t) => {
-                            (m.A.whenReady(e.id, () => t()), a.A.fetchMessages({ channelId: e.id, limit: 30 }));
+                            (_.A.whenReady(e.id, () => t()), a.A.fetchMessages({ channelId: e.id, limit: 30 }));
                         }),
                     ),
                 Promise.all(i).then(() => {
                     let n =
                             (!e.isNSFW() || y.default.getCurrentUser()?.nsfwAllowed === !0) && t
-                                ? m.A.getMessages(e.id).toArray().map(w.Z)
+                                ? _.A.getMessages(e.id).toArray().map(w.Z)
                                 : [],
-                        i = Object.values(f.A.getVoiceStatesForChannel(e.id)).map((t) => P(o, e.id, t));
+                        i = Object.values(f.A.getVoiceStatesForChannel(e.id)).map((t) => j(o, e.id, t));
                     return {
                         id: e.id,
                         name: e.name,
@@ -214,7 +214,7 @@ n.d(
             );
         },
         Ub: function (e, t) {
-            let n = _.Ay.getSettings(e),
+            let n = m.Ay.getSettings(e),
                 i = t(n);
             return {
                 input_mode: { type: n.mode, shortcut: i },
@@ -225,8 +225,8 @@ n.d(
             };
         },
         e2: async function (e, t, n) {
-            let i = D[e];
-            null == i && ((i = new l.A(t ? 2 : 60, R)), (D[e] = i));
+            let i = k[e];
+            null == i && ((i = new l.A(t ? 2 : 60, R)), (k[e] = i));
             try {
                 await i.process(n);
             } catch (e) {
@@ -241,7 +241,7 @@ n.d(
         px: function (e, t, n) {
             return e === O.xL.JOIN && null != t && null != t.id && null != n.join;
         },
-        qG: P,
+        qG: j,
         sq: function (e, t) {
             null == t && (e.authorization.scopes = new Set([b.hj]));
         },
@@ -251,24 +251,24 @@ n.d(
                 if (e.transport === b.z4.POST_MESSAGE) {
                     let e = v.A.toOriginSafe((0, s.Ay)(t)),
                         i = v.A.toOriginSafe(n);
-                    if (null == e || null == i || !k(i, [e]))
+                    if (null == e || null == i || !D(i, [e]))
                         throw new E.A({ closeCode: O.YI$.INVALID_ORIGIN }, "Invalid Origin");
                 } else {
-                    let e = await j(t);
-                    if (((i = u.Ay.createFromServer(e)), !k(n, e.rpc_origins)))
+                    let e = await V(t);
+                    if (((i = u.Ay.createFromServer(e)), !D(n, e.rpc_origins)))
                         throw new E.A({ closeCode: O.YI$.INVALID_ORIGIN }, "Invalid Origin");
                 }
             let o = e.transport === b.z4.POST_MESSAGE && !c.A.isHydrated(t);
-            (null == i || o) && (i = u.Ay.createFromServer(await j(t)));
-            let { id: r, name: l, icon: a, coverImage: d, flags: p, parentId: _, bot: m, embeddedSurfaces: h } = i;
+            (null == i || o) && (i = u.Ay.createFromServer(await V(t)));
+            let { id: r, name: l, icon: a, coverImage: d, flags: p, parentId: m, bot: _, embeddedSurfaces: h } = i;
             e.application = {
                 id: r,
-                parentId: _,
+                parentId: m,
                 name: l,
                 icon: a,
                 coverImage: d,
                 flags: p,
-                bot: m,
+                bot: _,
                 embeddedSurfaces: h,
             };
         },

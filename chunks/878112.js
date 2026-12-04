@@ -1,7 +1,7 @@
 var r = n(477900),
     i = n(582128),
-    a = n(575593),
-    l = n(43990),
+    l = n(575593),
+    a = n(43990),
     s = n(597770),
     u = n(866665),
     o = n(408278),
@@ -25,12 +25,12 @@ n.d(
                     product: t,
                     primary: n,
                     selectedVariantIndex: _,
-                    returnRef: E,
-                    onSuccess: A,
+                    returnRef: A,
+                    onSuccess: E,
                     tooltipDelay: b,
                     fullWidth: R = !1,
-                    fullWidthLabel: y,
-                    giftRecipient: k,
+                    fullWidthLabel: k,
+                    giftRecipient: y,
                     giftingOrigin: O = C.vQ.SHOP_PAGE,
                     onTrackClick: L,
                     tabIndex: S,
@@ -46,7 +46,7 @@ n.d(
                         sku_id: t.skuId,
                         page_section: P?.pageSection,
                         page_category: P?.pageCategory,
-                        tile_type: a.R[t.type],
+                        tile_type: l.R[t.type],
                         tile_position: String(P?.tilePosition),
                         cta_name: "gift button",
                         page_type: N ?? "home",
@@ -55,25 +55,25 @@ n.d(
                     (0, d.A)({
                         skuId: (0, v.Y)({ product: t, selectedVariantIndex: _ }),
                         isGift: !0,
-                        giftRecipient: k,
+                        giftRecipient: y,
                         giftingOrigin: O,
                         analyticsLocations: T,
                         discoverySessionId: P?.sessionId,
-                        returnRef: E,
+                        returnRef: A,
                         onClose:
-                            null != A
+                            null != E
                                 ? (e) => {
-                                      e && A();
+                                      e && E();
                                   }
                                 : void 0,
                     }));
             }
             if (R)
-                return (0, r.jsx)(l.$, {
+                return (0, r.jsx)(a.$, {
                     variant: n ? "primary" : "secondary",
                     icon: s.GiftIcon,
                     onClick: V,
-                    text: y ?? h.intl.string(h.t.gmnzqM),
+                    text: k ?? h.intl.string(h.t.gmnzqM),
                     fullWidth: !0,
                     tabIndex: S,
                 });

@@ -73,8 +73,8 @@ var S = n(51906),
     V = n(828162),
     z = n(378570),
     W = n(309010),
-    $ = n(287809),
-    q = n(188567),
+    q = n(287809),
+    $ = n(188567),
     Z = n(403362),
     J = n(723702),
     X = n(936649),
@@ -122,8 +122,8 @@ function ee(e) {
                     [t, e],
                 ),
                 T = (0, o.bG)(
-                    [$.default],
-                    () => $.default.getCurrentUser()?.desktop === !0 || $.default.getCurrentUser()?.mobile === !0,
+                    [q.default],
+                    () => q.default.getCurrentUser()?.desktop === !0 || q.default.getCurrentUser()?.mobile === !0,
                 ),
                 {
                     guildPopulated: ee,
@@ -221,7 +221,7 @@ function ee(e) {
                     }),
                         null != e &&
                             (W.Ay.getChannelId(t?.id) === e.id
-                                ? q._.dispatch(w.jej.TEXTAREA_FOCUS, { highlight: !0, channelId: e.id })
+                                ? $._.dispatch(w.jej.TEXTAREA_FOCUS, { highlight: !0, channelId: e.id })
                                 : (0, z.iN)(e.id)));
                 }, [t?.id, e])),
                 (f = i.useCallback(() => {

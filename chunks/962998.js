@@ -26,7 +26,7 @@ function E(e) {
 }
 let S = new Map();
 function y(e, t) {
-    (r.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: e, approvalUrl: null }), w(e, t));
+    (r.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: e, approvalUrl: null }), R(e, t));
     let n = S.get(e);
     null != n && (S.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
@@ -41,7 +41,7 @@ function N(e) {
     return null != e && b.has(e) ? e : null;
 }
 let C = new Map();
-function w(e, t) {
+function R(e, t) {
     let n = C.get(e);
     null != n && (C.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
@@ -313,14 +313,14 @@ n.d(
                         destinations: [{ id: "conjuring", label: "Conjuring" }],
                         selected_destination_id: "conjuring",
                     });
-                w(e, "Superseded by a newer publish request");
+                R(e, "Superseded by a newer publish request");
                 let s = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-                    o = setTimeout(() => w(e, "Could not load publish destinations. Try again."), 15e3);
+                    o = setTimeout(() => R(e, "Could not load publish destinations. Try again."), 15e3);
                 C.set(e, { resolve: t, reject: n, timeout: o, nonce: s });
                 try {
                     r.sendPublishOptions(s);
                 } catch {
-                    w(e, "Could not load publish destinations. Try again.");
+                    R(e, "Could not load publish destinations. Try again.");
                 }
             });
         },

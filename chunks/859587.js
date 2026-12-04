@@ -1,7 +1,7 @@
 var r = n(582128),
     i = n(66455),
-    a = n(688810),
-    l = n(129230),
+    l = n(688810),
+    a = n(129230),
     s = n(857512),
     u = n(298072),
     o = n(623373),
@@ -12,7 +12,7 @@ n.d(
     {
         x: function (e, t) {
             let n = (0, s.uM)(),
-                { analyticsLocations: d } = (0, a.Ay)(),
+                { analyticsLocations: d } = (0, l.Ay)(),
                 I = (0, u.Q)(t),
                 p = r.useRef(!1),
                 f = (0, i.A)(n),
@@ -29,7 +29,7 @@ n.d(
                     let e = f.current,
                         t = m.current,
                         n = (0, o.B1)(t);
-                    (l.default.track(c.HAw.SHOP_CARD_HOVERED, {
+                    (a.default.track(c.HAw.SHOP_CARD_HOVERED, {
                         shop_session_id: e?.sessionId,
                         sku_id: n ? (t.variants[v.current]?.skuId ?? t.skuId) : t.skuId,
                         position_in_section: e?.tilePosition,

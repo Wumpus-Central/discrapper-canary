@@ -1,7 +1,7 @@
 var l = t(477900),
     r = t(582128),
-    a = t(668639),
-    i = t(742158),
+    i = t(668639),
+    a = t(742158),
     s = t(718925);
 t.d(
     n,
@@ -22,10 +22,10 @@ t.d(
                     ref: f,
                     ...g
                 } = e,
+                v = r.useId(),
                 j = r.useId(),
-                C = r.useId(),
-                v = x ?? j,
-                I = null != p ? C : void 0,
+                C = x ?? v,
+                I = null != p ? j : void 0,
                 [N, A] = r.useState(void 0),
                 [y, E] = r.useState(void 0),
                 S = void 0 !== y;
@@ -33,9 +33,9 @@ t.d(
                 ref: f,
                 className: o ?? void 0,
                 style: m ?? void 0,
-                children: (0, l.jsx)(a.hN, {
+                children: (0, l.jsx)(i.hN, {
                     "data-migration-pending": !0,
-                    titleId: v,
+                    titleId: C,
                     errorId: I,
                     error: p ?? void 0,
                     isFocused: N,
@@ -46,14 +46,14 @@ t.d(
                         className: S ? s.G : void 0,
                         children: [
                             null != h || null != p
-                                ? (0, l.jsx)(i.z, {
+                                ? (0, l.jsx)(a.z, {
                                       "data-migration-pending": !0,
                                       tag: c,
                                       disabled: t,
                                       required: d,
                                       error: p,
                                       className: u,
-                                      id: v,
+                                      id: C,
                                       errorId: I,
                                       ...g,
                                       children: h,

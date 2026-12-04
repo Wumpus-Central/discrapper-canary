@@ -1,8 +1,8 @@
 var r = n(477900);
 n(582128);
 var i = n(503698),
-    a = n.n(i),
-    l = n(559106),
+    l = n.n(i),
+    a = n(559106),
     s = n(866665),
     u = n(805251),
     o = n(926321),
@@ -15,7 +15,7 @@ var i = n(503698),
     v = n(6919);
 let g = (e) => {
         let { ref: t, ...n } = e;
-        return (0, r.jsx)(l.vN, { children: (0, r.jsx)("div", { ref: t, ...n }) });
+        return (0, r.jsx)(a.vN, { children: (0, r.jsx)("div", { ref: t, ...n }) });
     },
     x = (e) => {
         let { className: t, tabIndex: n = 0 } = e,
@@ -23,7 +23,7 @@ let g = (e) => {
         return (0, r.jsx)(s.m, {
             text: m.intl.string(m.t.dCou7i),
             children: (0, r.jsx)(g, {
-                className: a()(t, v.$),
+                className: l()(t, v.$),
                 tabIndex: n,
                 role: "img",
                 "aria-label": i,
@@ -40,10 +40,10 @@ n.d(
             if (t.type === f.Le.DYNAMIC) return (0, r.jsx)(x, { className: n, tabIndex: i });
             if (t.type === f.Le.PROMOTION)
                 return (0, r.jsx)("div", {
-                    className: a()(n, v.$),
+                    className: l()(n, v.$),
                     children: (0, r.jsx)(p.A, { promotion: t.promotion }),
                 });
-            let l = (function (e) {
+            let a = (function (e) {
                 switch (e.type) {
                     case f.Le.BADGE_OVERRIDE:
                         return { type: { text: e.text } };
@@ -80,10 +80,10 @@ n.d(
                         return null;
                 }
             })(t);
-            if (null == l) return null;
-            let { type: s, icon: o } = l;
+            if (null == a) return null;
+            let { type: s, icon: o } = a;
             return (0, r.jsx)("div", {
-                className: a()(n, v.$),
+                className: l()(n, v.$),
                 children: (0, r.jsx)(u.E, { type: s, variant: "inverted", icon: o }),
             });
         },

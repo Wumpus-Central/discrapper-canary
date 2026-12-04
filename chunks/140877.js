@@ -1,7 +1,7 @@
 var r,
     i = n(477900),
-    a = n(582128),
-    l = n(164636),
+    l = n(582128),
+    a = n(164636),
     s = n(834730),
     u = n(287809),
     o = n(463057),
@@ -17,24 +17,24 @@ var r,
     C = n(792996),
     h = n(178287),
     _ = (((r = {}).INLINE = "INLINE"), (r.STACKED = "STACKED"), r);
-function E(e) {
+function A(e) {
     let { product: t, prioritizedCurrency: n, promoPriceLayout: r, textVariant: c, discountIconSize: f = "sm" } = e,
-        g = (0, l.bG)([u.default], () => u.default.getCurrentUser()),
+        g = (0, a.bG)([u.default], () => u.default.getCurrentUser()),
         _ = o.Ay.canUseCollectibles(g),
-        E = (0, d.xM)(g),
-        A = null != E,
+        A = (0, d.xM)(g),
+        E = null != A,
         { isDisabled: b } = (0, I.I)(t.skuId),
-        { isPurchased: R, isPartiallyOwnedBundle: y } = (0, p.h)(t),
-        k = (0, d.G0)(t),
+        { isPurchased: R, isPartiallyOwnedBundle: k } = (0, p.h)(t),
+        y = (0, d.G0)(t),
         O = (0, d.tt)(t),
         {
             checkoutEligiblePrices: L,
             checkoutEligibleFormerPrices: S,
             hasSufficientOrbs: T,
             shouldCheckoutWithOrbs: j,
-        } = (0, x.F)({ product: t, hasShopDiscount: A, prioritizedCurrency: n }),
+        } = (0, x.F)({ product: t, hasShopDiscount: E, prioritizedCurrency: n }),
         P = L[0]?.currency,
-        N = a.useMemo(() => (0, d.fT)(t, A, P), [t, A, P]);
+        N = l.useMemo(() => (0, d.fT)(t, E, P), [t, E, P]);
     if (b)
         return (0, i.jsx)(s.E, {
             variant: c ?? "body-md/medium",
@@ -42,14 +42,14 @@ function E(e) {
             lineClamp: 1,
             children: C.intl.string(C.t.wu4gyV),
         });
-    if (y)
+    if (k)
         return (0, i.jsx)(s.E, {
             variant: c ?? "body-md/medium",
             color: "text-muted",
             lineClamp: 1,
             children: C.intl.string(C.t.BEjTij),
         });
-    if (R && !(k && !_))
+    if (R && !(y && !_))
         return (0, i.jsx)(s.E, {
             variant: c ?? "body-md/medium",
             color: "text-muted",
@@ -63,7 +63,7 @@ function E(e) {
             lineClamp: 1,
             children: C.intl.string(C.t.nBtvYB),
         });
-    if (k)
+    if (y)
         return (0, i.jsx)(s.E, {
             variant: c ?? "body-md/semibold",
             color: "text-strong",
@@ -79,7 +79,7 @@ function E(e) {
             priceAmount: L[0].amount,
             priceCurrency: L[0].currency,
             discount: M ? d.rr : N,
-            discountIconConfig: A ? { displayMode: "default", source: E ?? d.D0.NITRO, size: f } : void 0,
+            discountIconConfig: E ? { displayMode: "default", source: A ?? d.D0.NITRO, size: f } : void 0,
             className: D ? h.wC : B,
             variant: c ?? "body-md/semibold",
         });
@@ -102,19 +102,19 @@ n.d(
                     skuId: t,
                     prioritizedCurrency: n,
                     promoPriceLayout: r = "INLINE",
-                    textVariant: a,
-                    discountIconSize: l,
+                    textVariant: l,
+                    discountIconSize: a,
                 } = e,
                 s = (0, g.Vm)(t),
                 u = (0, c.Q)(s);
             if (null == s) return null;
             let o = (0, f.rb)(s, u);
-            return (0, i.jsx)(E, {
+            return (0, i.jsx)(A, {
                 product: o,
                 prioritizedCurrency: n,
                 promoPriceLayout: r,
-                textVariant: a,
-                discountIconSize: l,
+                textVariant: l,
+                discountIconSize: a,
             });
         },
         e: _,

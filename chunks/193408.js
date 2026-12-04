@@ -605,9 +605,9 @@ function e5(e) {
         ],
     });
 }
-var e7 = n(633965),
-    e4 = n(857071),
-    e8 = n(851109),
+var e4 = n(633965),
+    e8 = n(857071),
+    e7 = n(851109),
     e9 = n(72314),
     te = n(543897),
     tt = n(696451),
@@ -1156,9 +1156,9 @@ var t0 = n(245604),
     t3 = n(398884),
     t6 = n(772366),
     t5 = n(728321),
-    t7 = n(260509),
-    t4 = n(531053),
-    t8 = n(819638),
+    t4 = n(260509),
+    t8 = n(531053),
+    t7 = n(819638),
     t9 = n(260727);
 let ne = { origin: { x: -16, y: 0 }, targetWidth: 48, targetHeight: 48, offset: { x: 0, y: 0 } };
 function nt(e) {
@@ -1176,8 +1176,8 @@ function ni(e) {
     let { disableTooltip: t, lastTargetNode: n } = e,
         a = (0, _.yK)([tn.A], () => tn.A.getGuildsArray()),
         s = (0, _.bG)([ek.default], () => ek.default.getCurrentUser()),
-        l = r.useMemo(() => a.some((e) => (0, t7.bM)(e, s)), [a, s]),
-        o = (0, y.re)((e) => (0, y.fD)(e, t8.fc)),
+        l = r.useMemo(() => a.some((e) => (0, t4.bM)(e, s)), [a, s]),
+        o = (0, y.re)((e) => (0, y.fD)(e, t7.fc)),
         { analyticsLocations: d } = (0, O.Ay)(),
         c = a.length >= 100 && !(0, t3.Om)(s);
     function u(e) {
@@ -1202,7 +1202,7 @@ function ni(e) {
                     ? (0, i.jsx)(G, { ...E, onClick: () => u(!1), tooltip: j.intl.string(j.t.l5WIbf) })
                     : (0, i.jsx)(nn, { ...E, onClick: u }),
                 null != n &&
-                    (0, i.jsx)(t4.Ay, { name: j.intl.string(j.t["45xjM5"]), targetNode: n, below: !0, noCombine: !0 }),
+                    (0, i.jsx)(t8.Ay, { name: j.intl.string(j.t["45xjM5"]), targetNode: n, below: !0, noCombine: !0 }),
             ],
         }),
     });
@@ -1508,8 +1508,8 @@ function n3(e) {
 }
 var n6 = n(36412),
     n5 = n(283001),
-    n7 = n(354583);
-let n4 = r.memo(function (e) {
+    n4 = n(354583);
+let n8 = r.memo(function (e) {
     let t,
         a,
         s,
@@ -1535,7 +1535,7 @@ let n4 = r.memo(function (e) {
             (o = !1),
             (d = !1),
             (c = (0, _.bG)([tC.A], () => tC.A.getChannelId())),
-            (E = null != (u = (0, n7.A)()?.guild_id) && a.includes(u)),
+            (E = null != (u = (0, n4.A)()?.guild_id) && a.includes(u)),
             (A = (0, _.bG)([eI.A], () => null != c && eI.A.hasVideo(c), [c])),
             (f = (0, _.bG)([eA.A], () => eA.A.getCurrentUserActiveStream())),
             s && ((l = !A), (o = A), (d = null != f && null != f.guildId && a.includes(f.guildId))),
@@ -1582,7 +1582,7 @@ let n4 = r.memo(function (e) {
         onContextMenu: M,
     });
 });
-var n8 = n(113494),
+var n7 = n(113494),
     n9 = n(947832),
     ie = n(821124),
     it = n(212455);
@@ -2812,7 +2812,7 @@ let iB = r.memo(function (e) {
                   onMouseDown: ee,
                   onContextMenu: en,
                   onKeyDown: ei,
-                  icon: (0, t7.Iv)(d, 2 * ec, W && u, !0),
+                  icon: (0, t4.Iv)(d, 2 * ec, W && u, !0),
                   selected: _ || W,
                   ...B,
                   "aria-setsize": y,
@@ -2839,7 +2839,7 @@ let iB = r.memo(function (e) {
                           onMouseDown: ee,
                           onContextMenu: en,
                           onKeyDown: ei,
-                          icon: (0, t7.Iv)(d, 2 * ec, W && u, !0),
+                          icon: (0, t4.Iv)(d, 2 * ec, W && u, !0),
                           selected: _ || W,
                           ...B,
                           "aria-setsize": y,
@@ -2849,7 +2849,7 @@ let iB = r.memo(function (e) {
                   }),
               }),
         eh = $ || Y ? eE : eA,
-        eI = (0, i.jsx)(t4.g4, { children: (0, i.jsx)(iU.A, {}) }),
+        eI = (0, i.jsx)(t8.g4, { children: (0, i.jsx)(iU.A, {}) }),
         ep = q
             ? (0, i.jsx)(Z.animated.div, {
                   ref: S
@@ -2887,7 +2887,7 @@ let iB = r.memo(function (e) {
         children: [
             (0, i.jsx)(P.A, { overlay: !0, hovered: !k && W, selected: !k && _, unread: !k && E }),
             (0, i.jsx)(iM, { guild: d, disabled: N, isDragging: k, children: k ? eI : ep }),
-            S ? (0, i.jsx)(t4.Ay, { name: d.name, targetNode: t, onDragOverChanged: er }) : null,
+            S ? (0, i.jsx)(t8.Ay, { name: d.name, targetNode: t, onDragOverChanged: er }) : null,
         ],
     });
 });
@@ -2923,7 +2923,7 @@ let iH = r.memo(function (e) {
                       : m
                         ? (0, i.jsx)("div", {
                               className: iV.j,
-                              children: (0, i.jsx)(n8.PauseIcon, {
+                              children: (0, i.jsx)(n7.PauseIcon, {
                                   size: "custom",
                                   color: "currentColor",
                                   className: iV.v,
@@ -3167,8 +3167,8 @@ let i5 = (0, ei.Fe)({
         webpackId: 489555,
         name: "NotificationsInboxButton",
     }),
-    i7 = (0, tr.uF)() ? 4 : 12 * !(0, tr.cX)();
-function i4(e, t, n) {
+    i4 = (0, tr.uF)() ? 4 : 12 * !(0, tr.cX)();
+function i8(e, t, n) {
     let i = e + t,
         r = 2 + t;
     return {
@@ -3176,11 +3176,11 @@ function i4(e, t, n) {
         iconTotalSize: i,
         badgeVisibleBuffer: i - 16,
         separatorSize: r,
-        heightBeforeGuilds: i7 + r + n * i,
+        heightBeforeGuilds: i4 + r + n * i,
         bottomInset: 16,
     };
 }
-function i8(e) {
+function i7(e) {
     return e.startsWith(eV.BVt.GUILD_DISCOVERY) || e.startsWith(eV.BVt.GLOBAL_DISCOVERY);
 }
 class i9 {
@@ -3199,7 +3199,7 @@ class i9 {
             (this.setIsScrolledToBottom = n),
             (this.onScroll = i),
             (this.sizes = r),
-            (0, e7.u9)(this.getVisibleGuildIds));
+            (0, e4.u9)(this.getVisibleGuildIds));
     }
     setResizeObserver = () => {
         let e = this.scrollerRef.current?.getScrollerNode();
@@ -3218,7 +3218,7 @@ class i9 {
         let n = this.scrollerRef.current;
         if (
             null == n ||
-            (null == e && i8(window.location.pathname)) ||
+            (null == e && i7(window.location.pathname)) ||
             e === eV.sFm.SERVER_DISCOVERY_BADGE ||
             e === eV.sFm.E3_SERVER_DISCOVERY_BADGE
         )
@@ -3301,12 +3301,12 @@ function re(e) {
         l = (0, i.jsx)(ea, { shown: a }),
         o = (0, _.yK)([tn.A, tt.Ay], () => tn.A.getGuildIds().filter((e) => tt.Ay.isCurrentUserGuest(e))),
         d = r.concat(o),
-        { entrypoint: c } = (0, e8.X8)({ location: "GuildsBar" });
+        { entrypoint: c } = (0, e7.X8)({ location: "GuildsBar" });
     return (0, i.jsxs)(i.Fragment, {
         children: [
             (0, i.jsx)(nV, {}),
             s ? null : l,
-            c === e8.RK.SERVER_RAIL_TOP && (0, i.jsx)(i5, {}),
+            c === e7.RK.SERVER_RAIL_TOP && (0, i.jsx)(i5, {}),
             s ? (0, i.jsx)(eX, {}) : null,
             s ? l : null,
             !t && (0, i.jsx)(tz, {}),
@@ -3353,7 +3353,7 @@ function rn(e) {
             let e = ti.Ay.getGuildsTree();
             return [e, e.version];
         }),
-        L = (0, _.bG)([e4.A], () => e4.A.lurkingGuildIds()),
+        L = (0, _.bG)([e8.A], () => e8.A.lurkingGuildIds()),
         y = r.useMemo(() => (E ? [] : L), [L, E]),
         b = (0, _.bG)([R.A], () => R.A.isFullscreenInContext()),
         { isSorting: D, startSorting: v, stopSorting: P } = (0, ta.A)(),
@@ -3377,10 +3377,10 @@ function rn(e) {
             }, [n, o]),
             n && (l || a)),
         { pathname: Z } = (0, d.zy)(),
-        { entrypoint: ee } = (0, e8.X8)({ location: "GuildsBar" }),
-        et = +!!K + +!!$ + +(ee === e8.RK.SERVER_RAIL_TOP),
+        { entrypoint: ee } = (0, e7.X8)({ location: "GuildsBar" }),
+        et = +!!K + +!!$ + +(ee === e7.RK.SERVER_RAIL_TOP),
         en = r.useMemo(() => {
-            let e = i4(W, Y, 0);
+            let e = i8(W, Y, 0);
             return new i9(
                 N,
                 H,
@@ -3392,7 +3392,7 @@ function rn(e) {
             );
         }, [W, Y, N]);
     (r.useLayoutEffect(() => {
-        en.setSizes(i4(W, Y, et));
+        en.setSizes(i8(W, Y, et));
     }, [en, W, Y, et]),
         r.useEffect(
             () => (
@@ -3410,7 +3410,7 @@ function rn(e) {
             return (eN.default.addChangeListener(e), () => eN.default.removeChangeListener(e));
         }, []));
     let { analyticsLocations: ei } = (0, O.Ay)(C.A.GUILDS_LIST),
-        er = i8(Z),
+        er = i7(Z),
         ea = r.useRef(null),
         {
             shouldShow: el,
@@ -3474,7 +3474,7 @@ function rn(e) {
                 switch (t.type) {
                     case ts.PJ.FOLDER:
                         return (0, i.jsx)(
-                            n4,
+                            n8,
                             {
                                 folderNode: t,
                                 treeVersion: N.version,
@@ -3511,7 +3511,7 @@ function rn(e) {
             [v, P, D, en.setNodeRef, N.version],
         ),
         e_ = (0, i.jsx)(nf, { ref: ea, selected: er, className: i6.ai, onClick: eo }),
-        eA = ee === e8.RK.SERVER_RAIL_BOTTOM;
+        eA = ee === e7.RK.SERVER_RAIL_BOTTOM;
     return (0, i.jsx)(O.f5, {
         value: ei,
         children: (0, i.jsx)(m.N, {

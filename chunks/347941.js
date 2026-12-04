@@ -33,8 +33,8 @@ t.d(
                 { labelId: w, helpId: C } = (0, d.x)(l),
                 E = `${l}-hosts`,
                 P = null != g && "" !== g,
-                T = null != p && p.length > 0,
-                I = [P ? C : null, T ? E : null].filter((e) => null != e).join(" ");
+                I = null != p && p.length > 0,
+                T = [P ? C : null, I ? E : null].filter((e) => null != e).join(" ");
             return (0, n.jsxs)("div", {
                 className: m.gd,
                 role: "group",
@@ -96,14 +96,14 @@ t.d(
                                   autoComplete: "off",
                                   autoFocus: x,
                                   required: j && !v,
-                                  "aria-describedby": "" === I ? void 0 : I,
+                                  "aria-describedby": "" === T ? void 0 : T,
                                   value: y,
                                   onChange: k,
                                   disabled: A,
                                   fullWidth: !0,
                               }),
                           }),
-                    T
+                    I
                         ? (0, n.jsxs)("div", {
                               className: m.S,
                               children: [

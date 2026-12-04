@@ -86,8 +86,8 @@ n.d(t, {
     lA: () => eH,
     OO: () => ej,
     Bu: () => ee,
-    uP: () => e7,
-    Kq: () => e8,
+    uP: () => e8,
+    Kq: () => e7,
     WT: () => X,
     hd: () => J,
     gD: () => F,
@@ -677,11 +677,11 @@ let e4 = {
     "944037208325619722": 8,
     "642251038925127690": 5,
 };
-var e7 =
+var e8 =
     (((f = {}).HIGH_STREAMING_QUALITY = "high_streaming_quality"),
     (f.MID_STREAMING_QUALITY = "mid_streaming_quality"),
     f);
-let e8 = Object.freeze({ high_streaming_quality: 2, mid_streaming_quality: 1 });
+let e7 = Object.freeze({ high_streaming_quality: 2, mid_streaming_quality: 1 });
 var e9 =
         (((h = {})[(h.UserSettings = 0)] = "UserSettings"),
         (h[(h.ApplicationStoreHome = 1)] = "ApplicationStoreHome"),
