@@ -1,117 +1,117 @@
 n.d(t, { A: () => V });
 var i = n(477900),
-    s = n(582128),
-    l = n(855986),
-    r = n(331322),
-    a = n(866665),
-    o = n(408278),
-    c = n(477155),
-    u = n(403581),
-    d = n(646514),
-    m = n(534514),
-    f = n(805251),
-    g = n(95362),
-    h = n(311364),
-    E = n(151271),
-    I = n(465794),
-    p = n(683973),
-    A = n(287809),
-    x = n(474090),
-    y = n(186280),
-    _ = n(156880),
-    j = n(956396),
-    N = n(503698),
-    C = n.n(N),
+    l = n(582128),
+    s = n(503698),
+    r = n.n(s),
+    a = n(855986),
+    o = n(331322),
+    c = n(866665),
+    u = n(408278),
+    d = n(477155),
+    m = n(403581),
+    f = n(646514),
+    g = n(534514),
+    h = n(805251),
+    E = n(95362),
+    I = n(311364),
+    p = n(151271),
+    A = n(465794),
+    y = n(683973),
+    x = n(287809),
+    _ = n(474090),
+    j = n(186280),
+    N = n(156880),
+    C = n(956396),
     S = n(118057),
     b = n(834730),
     v = n(847374),
     O = n(320448),
-    T = n(834040),
-    R = n(499373),
+    R = n(834040),
+    T = n(499373),
     L = n(559106),
-    P = n(442433),
-    k = n(565645),
+    k = n(442433),
+    P = n(565645),
     M = n(915089),
     w = n(60587),
     D = n(997758),
     U = n(792996),
     G = n(126904);
-let F = s.memo(function (e) {
+let F = l.memo(function (e) {
     let {
             pack: t,
-            isViewSetTarget: l,
-            sectionRef: c,
-            isPinned: u,
-            onAddPack: d,
+            isViewSetTarget: s,
+            sectionRef: a,
+            isPinned: d,
+            onAddPack: m,
             onRemovePack: f,
-            onSelectEmoji: g,
+            onSelectEmoji: h,
         } = e,
-        h = s.useId(),
-        E = s.useId(),
-        [I, p] = s.useState(l),
-        A = U.intl.string(I ? U.t.iTcuma : U.t.dcl9MQ),
-        x = U.intl.string(u ? D.default["2zxYCx"] : D.default.Tvdb5N),
-        y = s.useMemo(() => t.emojis.filter((e) => e.available), [t.emojis]),
-        _ = s.useMemo(() => [y.length], [y.length]),
-        j = (0, M.GV)(),
+        E = l.useId(),
+        I = l.useId(),
+        [p, A] = l.useState(s),
+        y = U.intl.string(p ? U.t.iTcuma : U.t.dcl9MQ),
+        x = U.intl.string(d ? D.default["2zxYCx"] : D.default.Tvdb5N),
+        _ = l.useMemo(() => t.emojis.filter((e) => e.available), [t.emojis]),
+        j = l.useMemo(() => [_.length], [_.length]),
+        N = (0, M.GV)(),
         {
-            getContainerProps: N,
+            getContainerProps: C,
             getItemProps: F,
             getRowProps: K,
         } = (0, S.A)({
-            navId: j,
-            columnCounts: _,
+            navId: N,
+            columnCounts: j,
             onSelect: (e, n, i) => {
-                let s = y[e];
-                null != s && t.available && g(s, e, { isFinalSelection: !i.shiftKey, toggleFavorite: i.altKey });
+                let l = _[e];
+                null != l && t.available && h(l, e, { isFinalSelection: !i.shiftKey, toggleFavorite: i.altKey });
             },
         }),
-        J = N();
+        J = C();
     return (0, i.jsxs)("section", {
-        "aria-labelledby": h,
+        "aria-labelledby": E,
         className: G.nM,
-        ref: c,
+        ref: a,
         children: [
-            (0, i.jsxs)(r.B, {
+            (0, i.jsxs)(o.B, {
                 align: "center",
                 direction: "horizontal",
                 gap: 4,
                 justify: "space-between",
                 children: [
-                    (0, i.jsxs)(r.B, {
+                    (0, i.jsxs)(o.B, {
                         align: "center",
                         className: G.DD,
                         direction: "horizontal",
                         gap: 4,
                         children: [
-                            (0, i.jsx)(m.D, { className: G.UU, id: h, variant: "body-sm/semibold", children: t.name }),
+                            (0, i.jsx)(g.D, { className: G.UU, id: E, variant: "body-sm/semibold", children: t.name }),
                             (0, i.jsx)(b.E, {
                                 color: "text-subtle",
                                 variant: "body-sm/medium",
-                                children: U.intl.format(D.default.UA8cNe, { count: y.length }),
+                                children: U.intl.format(D.default.UA8cNe, { count: _.length }),
                             }),
-                            (0, i.jsx)(a.m, {
-                                text: A,
-                                children: (0, i.jsx)(o.K, {
-                                    autoFocus: l,
-                                    "aria-controls": E,
-                                    "aria-describedby": h,
-                                    "aria-expanded": I,
-                                    "aria-label": A,
-                                    icon: I ? v.ChevronSmallDownIcon : O.ChevronSmallRightIcon,
-                                    onClick: () => p((e) => !e),
+                            (0, i.jsx)(c.m, {
+                                text: y,
+                                children: (0, i.jsx)(u.K, {
+                                    autoFocus: s,
+                                    "aria-controls": I,
+                                    "aria-describedby": E,
+                                    "aria-expanded": p,
+                                    "aria-label": y,
+                                    icon: p ? v.ChevronSmallDownIcon : O.ChevronSmallRightIcon,
+                                    onClick: () => A((e) => !e),
                                     size: "sm",
                                     variant: "icon-only",
                                 }),
                             }),
                         ],
                     }),
-                    (0, i.jsx)(a.m, {
+                    (0, i.jsx)(c.m, {
                         text: x,
-                        children: (0, i.jsx)(o.K, {
+                        children: (0, i.jsx)(u.K, {
                             "aria-label": x,
-                            icon: u ? T.MinusIcon : R.PlusMediumIcon,
-                            onClick: () => (u ? f(t) : d(t)),
+                            icon: d ? R.MinusIcon : T.PlusMediumIcon,
+                            onClick: () => (d ? f(t) : m(t)),
                             size: "sm",
                             variant: "secondary",
                         }),
@@ -119,18 +119,18 @@ let F = s.memo(function (e) {
                 ],
             }),
             (0, i.jsx)("div", {
-                id: E,
+                id: I,
                 ...J,
                 "aria-label": t.name,
-                className: C()(G.gm, { [G.jE]: I }),
-                tabIndex: t.available && y.length > 0 ? J.tabIndex : -1,
+                className: r()(G.gm, { [G.jE]: p }),
+                tabIndex: t.available && _.length > 0 ? J.tabIndex : -1,
                 children: (0, i.jsx)("div", {
                     className: G.nI,
                     ...K(0),
-                    children: y.map((e, s) => {
-                        let { ref: l, ...r } = F(s, 0);
+                    children: _.map((e, l) => {
+                        let { ref: s, ...r } = F(l, 0);
                         return (0, i.jsx)(
-                            a.m,
+                            c.m,
                             {
                                 text: `:${e.name}:`,
                                 ariaHidden: !0,
@@ -138,7 +138,7 @@ let F = s.memo(function (e) {
                                 children: (0, i.jsx)(L.vN, {
                                     children: (0, i.jsx)("button", {
                                         ...r,
-                                        ref: l,
+                                        ref: s,
                                         "aria-label": `:${e.name}:`,
                                         className: G.Z8,
                                         "data-type": w.g.EMOJI,
@@ -148,11 +148,11 @@ let F = s.memo(function (e) {
                                         disabled: !t.available,
                                         onClick: (t) => {
                                             (t.stopPropagation(),
-                                                g(e, s, { isFinalSelection: !t.shiftKey, toggleFavorite: t.altKey }));
+                                                h(e, l, { isFinalSelection: !t.shiftKey, toggleFavorite: t.altKey }));
                                         },
                                         onContextMenu: (e) => {
                                             let t = e.currentTarget;
-                                            (0, P.L3)(e, async () => {
+                                            (0, k.L3)(e, async () => {
                                                 let { default: e } = await Promise.all([n.e(904774), n.e(446132)]).then(
                                                     n.bind(n, 233503),
                                                 );
@@ -160,7 +160,7 @@ let F = s.memo(function (e) {
                                             });
                                         },
                                         type: "button",
-                                        children: (0, i.jsx)(k.A, {
+                                        children: (0, i.jsx)(P.A, {
                                             animated: e.animated,
                                             alt: "",
                                             className: G.Zg,
@@ -181,27 +181,27 @@ let F = s.memo(function (e) {
 var K = n(682901),
     J = n(429800);
 function V(e) {
-    let { onBack: t, onSelectEmoji: n } = e,
-        N = U.intl.string(D.default.Nwj3fK),
-        C = s.useRef(null),
-        S = (0, E.RQ)((e) => e.showSelectedEmojiPackId),
-        b = (0, l.bG)([j.A], () => j.A.getPacks()),
-        v = null != S && b.some((e) => e.id === S),
-        O = (0, l.bG)([A.default], () => A.default.getCurrentUser()),
-        T = (0, x.ki)(O, K.PremiumTypes.TIER_2);
-    (s.useLayoutEffect(() => {
-        v &&
-            (C.current?.scrollIntoView({ block: "start" }),
-            C.current?.querySelector("button[aria-expanded]")?.focus({ preventScroll: !0 }));
-    }, [v, S]),
-        (0, y.i3)(T),
-        (0, y.$W)("emoji_picker", T));
-    let R = (0, p.k)().pinnedEmojiPacks?.packIds,
-        L = s.useCallback((e) => {
-            (0, _.Ls)(e.id);
+    let { onBack: t, onSelectEmoji: n, listClassName: s } = e,
+        S = U.intl.string(D.default.Nwj3fK),
+        b = l.useRef(null),
+        v = (0, p.RQ)((e) => e.showSelectedEmojiPackId),
+        O = (0, a.bG)([C.A], () => C.A.getPacks()),
+        R = null != v && O.some((e) => e.id === v),
+        T = (0, a.bG)([x.default], () => x.default.getCurrentUser()),
+        L = (0, _.ki)(T, K.PremiumTypes.TIER_2);
+    (l.useLayoutEffect(() => {
+        R &&
+            (b.current?.scrollIntoView({ block: "start" }),
+            b.current?.querySelector("button[aria-expanded]")?.focus({ preventScroll: !0 }));
+    }, [R, v]),
+        (0, j.i3)(L),
+        (0, j.$W)("emoji_picker", L));
+    let k = (0, y.k)().pinnedEmojiPacks?.packIds,
+        P = l.useCallback((e) => {
+            (0, N.Ls)(e.id);
         }, []),
-        P = s.useCallback((e) => {
-            (0, _.M5)(e.id);
+        M = l.useCallback((e) => {
+            (0, N.M5)(e.id);
         }, []);
     return (0, i.jsxs)("div", {
         className: J.kL,
@@ -209,60 +209,60 @@ function V(e) {
             (0, i.jsx)("div", { "aria-hidden": !0, className: J.Tp }),
             (0, i.jsx)("div", {
                 className: J.wx,
-                children: (0, i.jsxs)(r.B, {
+                children: (0, i.jsxs)(o.B, {
                     align: "center",
                     direction: "horizontal",
                     gap: 8,
                     justify: "space-between",
                     wrap: !0,
                     children: [
-                        (0, i.jsxs)(r.B, {
+                        (0, i.jsxs)(o.B, {
                             align: "center",
                             direction: "horizontal",
                             gap: 10,
                             fullWidth: !1,
                             children: [
-                                (0, i.jsx)(a.m, {
+                                (0, i.jsx)(c.m, {
                                     position: "right",
-                                    text: N,
-                                    children: (0, i.jsx)(o.K, {
-                                        autoFocus: !v,
-                                        "aria-label": N,
-                                        icon: c.ArrowSmallLeftIcon,
+                                    text: S,
+                                    children: (0, i.jsx)(u.K, {
+                                        autoFocus: !R,
+                                        "aria-label": S,
+                                        icon: d.ArrowSmallLeftIcon,
                                         onClick: t,
                                         size: "sm",
                                         variant: "icon-only",
                                     }),
                                 }),
-                                (0, i.jsxs)(r.B, {
+                                (0, i.jsxs)(o.B, {
                                     align: "center",
                                     direction: "horizontal",
                                     gap: 4,
                                     fullWidth: !1,
                                     children: [
-                                        (0, i.jsx)(u.NitroWheelIcon, { color: d.A.colors.TEXT_DEFAULT, size: "xs" }),
-                                        (0, i.jsxs)(r.B, {
+                                        (0, i.jsx)(m.NitroWheelIcon, { color: f.A.colors.TEXT_DEFAULT, size: "xs" }),
+                                        (0, i.jsxs)(o.B, {
                                             align: "center",
                                             direction: "horizontal",
                                             gap: 8,
                                             fullWidth: !1,
                                             children: [
-                                                (0, i.jsx)(m.D, {
+                                                (0, i.jsx)(g.D, {
                                                     variant: "heading-sm/semibold",
                                                     children: U.intl.string(D.default["0+5+Oy"]),
                                                 }),
-                                                (0, i.jsx)(f.E, { type: "beta", variant: "primary" }),
+                                                (0, i.jsx)(h.E, { type: "beta", variant: "primary" }),
                                             ],
                                         }),
                                     ],
                                 }),
                             ],
                         }),
-                        T
+                        L
                             ? null
-                            : (0, i.jsx)(h.Y, {
-                                  newLocations: [y.Vg.emoji_picker.location],
-                                  children: (0, i.jsx)(I.A, {
+                            : (0, i.jsx)(I.Y, {
+                                  newLocations: [j.Vg.emoji_picker.location],
+                                  children: (0, i.jsx)(A.A, {
                                       buttonTextOverride: U.intl.string(U.t.hIVbiP),
                                       size: "sm",
                                       subscriptionTier: K.pe.TIER_2,
@@ -271,27 +271,27 @@ function V(e) {
                     ],
                 }),
             }),
-            (0, i.jsx)(g.d_, {
-                className: J.p_,
+            (0, i.jsx)(E.d_, {
+                className: r()(J.p_, s),
                 scrollbarGutter: !1,
-                children: b.map((e, t) =>
+                children: O.map((e, t) =>
                     (0, i.jsxs)(
-                        s.Fragment,
+                        l.Fragment,
                         {
                             children: [
                                 t > 0 ? (0, i.jsx)("hr", { className: J.yF }) : null,
                                 (0, i.jsx)(
                                     F,
                                     {
-                                        sectionRef: e.id === S ? C : void 0,
-                                        isViewSetTarget: e.id === S,
-                                        isPinned: R?.includes(e.id) === !0,
+                                        sectionRef: e.id === v ? b : void 0,
+                                        isViewSetTarget: e.id === v,
+                                        isPinned: k?.includes(e.id) === !0,
                                         pack: e,
-                                        onAddPack: L,
-                                        onRemovePack: P,
+                                        onAddPack: P,
+                                        onRemovePack: M,
                                         onSelectEmoji: n,
                                     },
-                                    `${e.id}:${e.id === S}`,
+                                    `${e.id}:${e.id === v}`,
                                 ),
                             ],
                         },

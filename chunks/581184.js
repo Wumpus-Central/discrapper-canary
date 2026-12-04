@@ -1,6 +1,6 @@
 e.exports = {
     zr: "root_QkVRhi",
-    oG: "rootWithInspector_QkVRhi",
+    qV: "inspector_QkVRhi",
     wV: "noResults_QkVRhi",
     XG: "scroller_QkVRhi",
     Qs: "content_QkVRhi",
@@ -17,5 +17,4 @@ e.exports = {
     R_: "nitroBleed_QkVRhi",
     Dq: "nitroSubsectionContent_QkVRhi",
     a3: "nitroHeader_QkVRhi",
-    qV: "inspector_QkVRhi",
 };

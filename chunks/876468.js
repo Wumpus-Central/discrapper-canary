@@ -12,4 +12,6 @@ e.exports = {
     JZ: "emojiPacksOverlay_vhuLMo",
     jv: "categoryList_vhuLMo",
     cB: "isBurstReactionPicker_vhuLMo",
+    GU: "reorderBlockedNotice_vhuLMo",
+    N: "emojiPacksList_vhuLMo",
 };

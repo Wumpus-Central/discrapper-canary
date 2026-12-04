@@ -1,6 +1,6 @@
 var i = n(477900),
-    s = n(582128),
-    l = n(307301),
+    l = n(582128),
+    s = n(307301),
     r = n(850992),
     a = n(361670),
     o = n(898578),
@@ -10,16 +10,17 @@ var i = n(477900),
     m = n(71393),
     f = n(400041),
     g = n(974504),
-    h = n(753670),
-    E = n(792996),
-    I = n(492479);
-function p(e) {
+    h = n(377912),
+    E = n(753670),
+    I = n(792996),
+    p = n(492479);
+function A(e) {
     if ((0, u.Xw)(e) || !(0, u.FD)(e)) {
         let t = m.A.getGuild(e.guild_id);
         return null == t
             ? { title: null, graphic: null }
             : {
-                  title: E.intl.format(E.t.cZOkbs, { source: t.name }),
+                  title: I.intl.format(I.t.cZOkbs, { source: t.name }),
                   graphic: (0, i.jsx)(f.A, { guild: t, size: 32, shouldAnimate: !1 }),
               };
     }
@@ -27,37 +28,40 @@ function p(e) {
     return null == t
         ? { title: null, graphic: null }
         : {
-              title: E.intl.format(E.t.cZOkbs, { source: t.name }),
+              title: I.intl.format(I.t.cZOkbs, { source: t.name }),
               graphic: (0, i.jsx)(d.A, { size: 32, sticker: (0, u.Id)(t), disableAnimation: !0 }),
           };
 }
-let A = s.memo(function (e) {
-    let { stickersGrid: t, channel: n, currentUser: s, className: o } = e,
+let y = l.memo(function (e) {
+    let { stickersGrid: t, channel: n, currentUser: l, className: o } = e,
         u = r.bM.useStore((e) => e.inspectedExpressionPosition),
-        m = t[u.rowIndex]?.[u.columnIndex],
-        f = m?.type === c.op.STICKER ? m.sticker : null,
-        E = (0, h.A)(null != u.source ? f : null);
-    if (null == m || null == u.source) return null;
-    if (m.type === c.op.CREATE_STICKER)
+        m = null == u.source ? null : (t[u.rowIndex]?.[u.columnIndex] ?? null),
+        { item: f, isClosing: I } = (0, h.A)(m),
+        y = f?.type === c.op.STICKER ? f.sticker : null,
+        x = (0, E.A)(y);
+    if (null == f) return null;
+    if (f.type === c.op.CREATE_STICKER)
         return (0, i.jsx)(g.A, {
             className: o,
+            isClosing: I,
             graphicPrimary: (0, i.jsx)("div", {
-                className: I.P,
-                children: (0, i.jsx)(l.PlusSmallIcon, { size: "md", color: "currentColor", className: I.K }),
+                className: p.P,
+                children: (0, i.jsx)(s.PlusSmallIcon, { size: "md", color: "currentColor", className: p.K }),
             }),
-            titlePrimary: m.name,
+            titlePrimary: f.name,
         });
-    if (null == f) return null;
-    let { graphic: A, title: x } = p(f),
-        y = (0, a.W$)(f, s, n) !== a.Ux.SENDABLE;
+    if (null == y) return null;
+    let { graphic: _, title: j } = A(y),
+        N = (0, a.W$)(y, l, n) !== a.Ux.SENDABLE;
     return (0, i.jsx)(g.A, {
         className: o,
-        graphicPrimary: (0, i.jsx)(d.A, { isInteracting: !0, size: 40, sticker: f, disableAnimation: !0 }),
-        graphicSecondary: A,
-        titlePrimary: f.name,
-        titleSecondary: x,
-        isLocked: y,
-        glowColors: E,
+        isClosing: I,
+        graphicPrimary: (0, i.jsx)(d.A, { isInteracting: !0, size: 40, sticker: y, disableAnimation: !0 }),
+        graphicSecondary: _,
+        titlePrimary: y.name,
+        titleSecondary: j,
+        isLocked: N,
+        glowColors: x,
     });
 });
-n.d(t, {}, { A: A, s: p });
+n.d(t, {}, { A: y, s: A });

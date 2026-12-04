@@ -1,7 +1,7 @@
 var i = n(477900),
-    s = n(582128),
-    l = n(503698),
-    r = n.n(l),
+    l = n(582128),
+    s = n(503698),
+    r = n.n(s),
     a = n(834730),
     o = n(194261),
     c = n(27232),
@@ -47,31 +47,33 @@ n.d(
             let {
                 className: t,
                 graphicPrimary: n,
-                graphicSecondary: l,
+                graphicSecondary: s,
                 titlePrimary: u,
                 titleSecondary: d,
                 isFavorite: I = !1,
-                isLocked: x = !1,
-                glowColors: y,
+                isLocked: y = !1,
+                glowColors: x,
                 emojiSubCategory: _ = m.tm.NONE,
+                isClosing: j = !1,
             } = e;
             return (
-                s.useEffect(p, []),
+                l.useEffect(p, []),
                 (0, i.jsxs)("div", {
-                    className: r()(h.qV, t),
+                    className: r()(h.qV, t, { [h.NO]: j }),
+                    "data-inspector-closing": !!j || void 0,
                     children: [
-                        null != y
+                        null != x
                             ? (0, i.jsx)("div", {
                                   className: h.ys,
                                   "aria-hidden": !0,
                                   children: (0, i.jsx)("div", {
                                       className: h.Js,
                                       style:
-                                          y.length > 0
+                                          x.length > 0
                                               ? (function (e) {
                                                     let [t, n = t, i = n] = e;
                                                     return { [E[0]]: t, [E[1]]: n, [E[2]]: i };
-                                                })(y)
+                                                })(x)
                                               : void 0,
                                   }),
                               })
@@ -95,7 +97,7 @@ n.d(
                                     }),
                             ],
                         }),
-                        x
+                        y
                             ? (0, i.jsx)("div", {
                                   className: h.Gy,
                                   children: (0, i.jsx)(o.LockIcon, {
@@ -120,7 +122,7 @@ n.d(
                               })
                             : null,
                         _ === m.tm.NONE
-                            ? null != l && (0, i.jsx)("div", { className: h.vK, "aria-hidden": !0, children: l })
+                            ? null != s && (0, i.jsx)("div", { className: h.vK, "aria-hidden": !0, children: s })
                             : (0, i.jsx)(A, { emojiSubCategory: _ }, _),
                     ],
                 })

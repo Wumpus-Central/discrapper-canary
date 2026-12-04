@@ -11,9 +11,9 @@ e.exports = {
     rI: "newlyAddedBadgeStar_mq6_DG",
     eE: "newlyAddedHighlight_mq6_DG",
     eM: "oneItem_mq6_DG",
+    _X: "emojiItem_mq6_DG",
     HO: "emojiListRowLargeSize_mq6_DG",
     X$: "emojiListRowMediumSize_mq6_DG",
-    _X: "emojiItem_mq6_DG",
     Bx: "emojiItemSelected_mq6_DG",
     XC: "emojiItemDragging_mq6_DG",
     AC: "emojiItemDropTarget_mq6_DG",
@@ -21,4 +21,5 @@ e.exports = {
     lG: "emojiItemLarge_mq6_DG",
     Lh: "emojiItemMedium_mq6_DG",
     Kk: "icon_mq6_DG",
+    lT: "emojiItemShaking_mq6_DG",
 };
