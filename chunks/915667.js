@@ -1,16 +1,17 @@
 var i = t(477900);
 t(582128);
 var s = t(192308),
-    d = t(568065);
+    l = t(688810),
+    u = t(568065);
 t.d(
     a,
     {},
     {
-        A: function (e, a) {
+        A: function (e, a, d) {
             (0, s.mM)(
                 async () => {
                     switch (a.type) {
-                        case d.o9.LEVEL: {
+                        case u.o9.LEVEL: {
                             let { default: s } = await Promise.all([
                                 t.e(771137),
                                 t.e(543039),
@@ -36,7 +37,7 @@ t.d(
                             ]).then(t.bind(t, 784140));
                             return (t) => (0, i.jsx)(s, { guildId: e, powerup: a, ...t });
                         }
-                        case d.o9.PERK: {
+                        case u.o9.PERK: {
                             let { default: s } = await Promise.all([
                                 t.e(861494),
                                 t.e(609796),
@@ -79,11 +80,20 @@ t.d(
                                 t.e(526185),
                                 t.e(114217),
                             ]).then(t.bind(t, 945942));
-                            return (t) => (0, i.jsx)(s, { guildId: e, powerup: a, ...t });
+                            return (t) =>
+                                (0, i.jsx)(l.f5, {
+                                    value: null != d ? [d] : [],
+                                    children: (0, i.jsx)(s, {
+                                        guildId: e,
+                                        powerup: a,
+                                        sourceAnalyticsLocation: d,
+                                        ...t,
+                                    }),
+                                });
                         }
                     }
                 },
-                { modalKey: d.Fq },
+                { modalKey: u.Fq },
             );
         },
     },

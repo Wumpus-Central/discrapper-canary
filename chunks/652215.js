@@ -5258,6 +5258,7 @@ var ih =
         (eP.FAVORITES_GUILD_UPSELL_MODAL_OPENED = "favorites_guild_upsell_modal_opened"),
         (eP.FAVORITES_GUILD_ADD_MODAL_OPENED = "favorites_guild_add_modal_opened"),
         (eP.FRIEND_REQUEST_NOTE_VIEWED = "friend_request_note_viewed"),
+        (eP.SERVER_TAG_CREATE_CLICKED = "server_tag_create_clicked"),
         (eP.CONJURE_TURN_RESULTED = "conjure_turn_resulted"),
         (eP.CONJURE_PUBLISH_ACTION_CLICKED = "conjure_publish_action_clicked"),
         (eP.CONJURE_ERRORED = "conjure_errored"),

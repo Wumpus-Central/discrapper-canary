@@ -14,5 +14,8 @@ n.d(
         A: function (e, t) {
             (e && s.some((e) => e(t))) || t();
         },
+        d: function (e) {
+            return e && (0, a.b)();
+        },
     },
 );

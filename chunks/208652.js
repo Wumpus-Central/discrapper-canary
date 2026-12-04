@@ -1,100 +1,109 @@
-s.d(i, { default: () => v });
-var n = s(477900);
-s(582128);
-var e = s(512750),
-    l = s(855986),
-    a = s(404938),
-    r = s(939249),
-    c = s(834730),
-    o = s(866665),
-    d = s(885574),
-    u = s(95362),
-    m = s(498642),
-    x = s(682163),
-    h = s(792996),
-    j = s(599127);
-function b(t) {
-    let { guild: i, onClick: s } = t,
-        e = (0, l.bG)([m.A], () => m.A.getMemberCount(i.id));
-    return (0, n.jsxs)(r.D, {
-        className: j._S,
-        onClick: s,
+e.d(s, { default: () => g });
+var i = e(477900);
+e(582128);
+var n = e(613412),
+    l = e(512750),
+    a = e(139286),
+    r = e(855986),
+    o = e(404938),
+    c = e(939249),
+    d = e(834730),
+    u = e(866665),
+    m = e(885574),
+    x = e(95362),
+    p = e(498642),
+    h = e(682163),
+    j = e(792996),
+    b = e(599127);
+function f(t) {
+    let { guild: s, onClick: e } = t,
+        n = (0, r.bG)([p.A], () => p.A.getMemberCount(s.id));
+    return (0, i.jsxs)(c.D, {
+        className: b._S,
+        onClick: e,
         children: [
-            (0, n.jsx)(x.Ay, { className: j.$f, guild: i, size: x.Ay.Sizes.MEDIUM, active: !0 }),
-            (0, n.jsxs)("div", {
-                className: j.OA,
+            (0, i.jsx)(h.Ay, { className: b.$f, guild: s, size: h.Ay.Sizes.MEDIUM, active: !0 }),
+            (0, i.jsxs)("div", {
+                className: b.OA,
                 children: [
-                    (0, n.jsx)(c.E, {
-                        className: j.J5,
+                    (0, i.jsx)(d.E, {
+                        className: b.J5,
                         variant: "body-md/medium",
                         color: "text-subtle",
-                        children: i.name,
+                        children: s.name,
                     }),
-                    null != e &&
-                        (0, n.jsx)(c.E, {
+                    null != n &&
+                        (0, i.jsx)(d.E, {
                             variant: "body-sm/normal",
                             color: "text-subtle",
-                            children: h.intl.formatToPlainString(h.t.zRl6XR, { count: e }),
+                            children: j.intl.formatToPlainString(j.t.zRl6XR, { count: n }),
                         }),
                 ],
             }),
         ],
     });
 }
-function p(t) {
+function A(t) {
     let {
-        title: i,
-        subtitle: s,
-        listLabel: e,
+        title: s,
+        subtitle: e,
+        listLabel: n,
         listLabelTooltip: l,
-        guilds: r,
-        onSelectGuild: m,
-        onClose: x,
-        transitionState: h,
-        returnRef: p,
+        guilds: a,
+        onSelectGuild: r,
+        onClose: c,
+        transitionState: p,
+        returnRef: h,
     } = t;
-    return (0, n.jsxs)(a.a, {
-        transitionState: h,
+    return (0, i.jsxs)(o.a, {
+        transitionState: p,
         onClose: async function () {
-            await x();
+            await c();
         },
-        title: i,
-        subtitle: s,
+        title: s,
+        subtitle: e,
         actions: [],
-        returnRef: p,
+        returnRef: h,
         children: [
-            null != e &&
-                (0, n.jsxs)("div", {
-                    className: j.RO,
+            null != n &&
+                (0, i.jsxs)("div", {
+                    className: b.RO,
                     children: [
-                        (0, n.jsx)(c.E, { variant: "body-sm/semibold", children: e }),
+                        (0, i.jsx)(d.E, { variant: "body-sm/semibold", children: n }),
                         null != l &&
-                            (0, n.jsx)(o.m, {
+                            (0, i.jsx)(u.m, {
                                 position: "top",
                                 text: l,
-                                children: (0, n.jsx)(d.CircleInformationIcon, { size: "xs", className: j.G }),
+                                children: (0, i.jsx)(m.CircleInformationIcon, { size: "xs", className: b.G }),
                             }),
                     ],
                 }),
-            (0, n.jsx)(u.Ip, {
-                className: j.OW,
-                children: r.map((t) => (0, n.jsx)(b, { guild: t, onClick: () => m(t) }, t.id)),
+            (0, i.jsx)(x.Ip, {
+                className: b.OW,
+                children: a.map((t) => (0, i.jsx)(f, { guild: t, onClick: () => r(t) }, t.id)),
             }),
         ],
     });
 }
-var f = s(828162);
-function v(t) {
-    let { guilds: i, analyticsLocation: s, onClose: l, transitionState: a, returnRef: r } = t;
-    return (0, n.jsx)(p, {
-        transitionState: a,
-        onClose: l,
-        returnRef: r,
-        title: h.intl.string(h.t.xO5QzM),
-        subtitle: h.intl.string(h.t["h+7Yx3"]),
-        guilds: i,
-        onSelectGuild: async (t) => {
-            (await l(), (0, f.A)(t.id, s, e.SL));
-        },
-    });
+var C = e(828162);
+function g(t) {
+    let { guilds: s, analyticsLocation: e, onClose: r, transitionState: o, returnRef: c } = t;
+    return (
+        (0, a.A)({
+            type: n.ImpressionTypes.MODAL,
+            name: n.ImpressionNames.GUILD_TAG_CREATE_GUILD_SELECT,
+            properties: { guild_count: s.length, location_stack: [e] },
+        }),
+        (0, i.jsx)(A, {
+            transitionState: o,
+            onClose: r,
+            returnRef: c,
+            title: j.intl.string(j.t.xO5QzM),
+            subtitle: j.intl.string(j.t["h+7Yx3"]),
+            guilds: s,
+            onSelectGuild: async (t) => {
+                (await r(), (0, C.A)(t.id, e, l.SL));
+            },
+        })
+    );
 }

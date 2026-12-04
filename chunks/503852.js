@@ -1,17 +1,17 @@
-var t,
-    u = i(582128),
-    e = i(129230),
-    k = i(652215),
-    a = (((t = {}).DETAIL = "Boost Perk Shop Details"), (t.DEACTIVATE = "Boost Perk Shop Disable"), t);
-i.d(
-    d,
+var d,
+    i = u(582128),
+    t = u(129230),
+    a = u(652215),
+    k = (((d = {}).DETAIL = "Boost Perk Shop Details"), (d.DEACTIVATE = "Boost Perk Shop Disable"), d);
+u.d(
+    e,
     {},
     {
-        Z: function (s, d, i) {
-            u.useEffect(() => {
-                e.default.track(k.HAw.OPEN_MODAL, { type: i, sku_id: d.skuId, guild_id: s });
-            }, [i, s, d.skuId]);
+        Z: function (s, e, u, d) {
+            i.useEffect(() => {
+                t.default.track(a.HAw.OPEN_MODAL, { type: u, sku_id: e.skuId, guild_id: s, source_page: d });
+            }, [u, s, e.skuId, d]);
         },
-        q: a,
+        q: k,
     },
 );

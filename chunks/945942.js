@@ -286,9 +286,9 @@ function so() {
 var sd = a(568065),
     st = a(911371);
 function sc(s) {
-    let { guildId: e, powerup: a, ...r } = s,
-        [y, C] = i.useState(void 0),
-        b = i.useMemo(() => {
+    let { guildId: e, powerup: a, sourceAnalyticsLocation: r, ...y } = s,
+        [C, b] = i.useState(void 0),
+        I = i.useMemo(() => {
             switch (a.skuId) {
                 case o.SL:
                     return (0, l.jsx)(L, { guildId: e });
@@ -300,22 +300,22 @@ function sc(s) {
                     return;
             }
         }, [a, e]);
-    (0, g.Z)(e, a, g.q.DETAIL);
-    let I = (0, N.A)(e),
-        f = sd.wr[a.skuId],
-        k = null != f ? sd.a8[f] : null,
-        A = (0, d.bG)([v.A], () => v.A.getStateForGuild(e)),
-        E = null != k ? A?.allPowerups[k] : null;
+    (0, g.Z)(e, a, g.q.DETAIL, r);
+    let f = (0, N.A)(e),
+        k = sd.wr[a.skuId],
+        A = null != k ? sd.a8[k] : null,
+        E = (0, d.bG)([v.A], () => v.A.getStateForGuild(e)),
+        _ = null != A ? E?.allPowerups[A] : null;
     return a.skuId === o.d0
         ? (0, l.jsx)(t.EO, {
               "data-migration-pending": !0,
               className: n()(st.yl, st._v),
               size: t.rI.DYNAMIC,
-              ...r,
+              ...y,
               parentComponent: "GuildPowerupPerkModal",
               children: (0, l.jsx)(t.$m, {
                   "data-migration-pending": !0,
-                  className: n()(st.aH, { [st.GR]: !I }),
+                  className: n()(st.aH, { [st.GR]: !f }),
                   scrollbarType: "none",
                   children: (0, l.jsxs)("div", {
                       className: st.lR,
@@ -323,7 +323,7 @@ function sc(s) {
                           (0, l.jsx)(t.s_, {
                               "data-migration-pending": !0,
                               className: n()(st.VN, st.$W),
-                              onClick: r.onClose,
+                              onClick: y.onClose,
                           }),
                           (0, l.jsx)(c.h, {
                               className: st.ZJ,
@@ -356,21 +356,21 @@ function sc(s) {
                                       ],
                                   }),
                                   (0, l.jsx)(h.E, { variant: "body-md/normal", children: a.description }),
-                                  null != y &&
+                                  null != C &&
                                       (0, l.jsx)(h.E, {
                                           color: "text-feedback-critical",
                                           variant: "body-sm/semibold",
-                                          children: y,
+                                          children: C,
                                       }),
                               ],
                           }),
-                          I &&
+                          f &&
                               (0, l.jsx)(sa, {
                                   className: st.oe,
                                   guildId: e,
                                   powerup: a,
-                                  onClose: r.onClose,
-                                  onError: C,
+                                  onClose: y.onClose,
+                                  onError: b,
                               }),
                       ],
                   }),
@@ -380,7 +380,7 @@ function sc(s) {
               "data-migration-pending": !0,
               className: st.yl,
               size: t.rI.DYNAMIC,
-              ...r,
+              ...y,
               parentComponent: "GuildPowerupPerkModal",
               children: [
                   (0, l.jsxs)(t.$m, {
@@ -422,38 +422,38 @@ function sc(s) {
                                                       }),
                                                   ],
                                               }),
-                                          null != E &&
+                                          null != _ &&
                                               (0, l.jsx)(h.E, {
                                                   className: st.h_,
                                                   variant: "body-sm/normal",
                                                   children: P.intl.formatToPlainString(B.default.NAFGkH, {
-                                                      level: E.title,
+                                                      level: _.title,
                                                   }),
                                               }),
                                           (0, l.jsx)(O, { powerup: a }),
-                                          null != y &&
+                                          null != C &&
                                               (0, l.jsx)(h.E, {
                                                   className: st.z3,
                                                   color: "text-feedback-critical",
                                                   variant: "body-sm/semibold",
-                                                  children: y,
+                                                  children: C,
                                               }),
-                                          I &&
+                                          f &&
                                               (0, l.jsx)(sa, {
                                                   className: st.qr,
                                                   guildId: e,
                                                   powerup: a,
-                                                  onClose: r.onClose,
-                                                  onError: C,
+                                                  onClose: y.onClose,
+                                                  onError: b,
                                               }),
                                       ],
                                   }),
                               ],
                           }),
-                          null != b && (0, l.jsx)("div", { className: st._9, children: b }),
+                          null != I && (0, l.jsx)("div", { className: st._9, children: I }),
                       ],
                   }),
-                  (0, l.jsx)(t.s_, { "data-migration-pending": !0, className: st.VN, onClick: r.onClose }),
+                  (0, l.jsx)(t.s_, { "data-migration-pending": !0, className: st.VN, onClick: y.onClose }),
               ],
           });
 }
