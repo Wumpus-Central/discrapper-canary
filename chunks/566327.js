@@ -370,6 +370,7 @@ var i = {
     "./ChatDotsIcon.web.tsx": ["679950", [976899]],
     "./SubscriptionIcon.web.tsx": ["153659", [96200]],
     "./PlayIcon.web.tsx": ["782134", []],
+    "./SoundboardNewIcon.web.tsx": ["73755", [679912]],
     "./ArrowLargeDownIcon.web.tsx": ["51620", [12613]],
     "./SaveIcon.web.tsx": ["424383", []],
     "./ChevronLargeRightIcon.web.tsx": ["881636", [390213]],
