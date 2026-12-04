@@ -10,7 +10,7 @@ function s() {
     return e;
 }
 let l = a({
-        theme: n(818348).NJ.LIGHT,
+        theme: n(812743).NJ.LIGHT,
         primaryColor: null,
         secondaryColor: null,
         gradient: null,
