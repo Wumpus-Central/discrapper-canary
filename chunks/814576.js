@@ -1,12 +1,12 @@
 n.d(t, {
-    $p: () => eN,
-    cD: () => eP,
-    LR: () => eb,
-    yq: () => eS,
-    U_: () => eE,
-    Ct: () => ex,
-    RO: () => eI,
-    O8: () => eg,
+    $p: () => ej,
+    cD: () => ev,
+    LR: () => eN,
+    yq: () => eg,
+    U_: () => eS,
+    Ct: () => e_,
+    RO: () => ey,
+    O8: () => eI,
 });
 var l = n(477900),
     i = n(582128),
@@ -33,32 +33,33 @@ var l = n(477900),
     x = n(371710),
     _ = n(163074),
     T = n(547902),
-    b = n(810498),
-    N = n(742655),
-    j = n(841907),
-    R = n(650583),
-    O = n(452027),
-    L = n(403581),
-    M = n(646514),
-    k = n(682901),
-    w = n(67640),
-    D = n(792996),
-    U = n(318824);
-let G = { presets: [1, 2, 3, 4], defaultCustomQuantity: 5 },
-    F = { presets: [1, 3, 5, 10], defaultCustomQuantity: 20 };
-function B(e) {
-    return e?.interval === k.WT.MONTH ? F : G;
-}
+    b = n(237096),
+    N = n(810498),
+    j = n(742655),
+    R = n(841907),
+    O = n(650583),
+    L = n(452027),
+    M = n(403581),
+    k = n(646514),
+    w = n(682901),
+    D = n(67640),
+    U = n(792996),
+    G = n(318824);
+let F = { presets: [1, 2, 3, 4], defaultCustomQuantity: 5 },
+    B = { presets: [1, 3, 5, 10], defaultCustomQuantity: 20 };
 function H(e) {
-    return null != e && e > 0 ? D.intl.formatToPlainString(w.default.rr3AQS, { percent: e }) : null;
+    return e?.interval === w.WT.MONTH ? B : F;
 }
 function W(e) {
-    return Number.isInteger(e) && e >= 1 && e <= 50;
+    return null != e && e > 0 ? U.intl.formatToPlainString(D.default.rr3AQS, { percent: e }) : null;
 }
 function V(e) {
+    return Number.isInteger(e) && e >= 1 && e <= 50;
+}
+function Y(e) {
     let { label: t, savingsLabel: n, selected: i, labelId: r, savingsId: a } = e;
     return (0, l.jsxs)("span", {
-        className: U.l_,
+        className: G.l_,
         children: [
             (0, l.jsx)(d.E, {
                 id: r,
@@ -79,11 +80,11 @@ function V(e) {
         ],
     });
 }
-function Y(e) {
+function K(e) {
     let { amount: t, currency: n, selected: i, announce: r, id: a } = e;
     return (0, l.jsx)("span", {
         id: a,
-        className: U.f$,
+        className: G.f$,
         "aria-live": r ? "polite" : void 0,
         children: (0, l.jsx)(d.E, {
             tag: "span",
@@ -94,7 +95,7 @@ function Y(e) {
         }),
     });
 }
-function K(e) {
+function Z(e) {
     let { selectedPlanId: t, planOptions: n, unitPrice: r } = e,
         a = (0, s.yK)([S.A], () => n.map((e) => S.A.get(e))),
         {
@@ -109,34 +110,34 @@ function K(e) {
             checkoutPriceOptions: e.checkoutPriceOptions,
         })),
         C = a
-            .filter((e) => null != e && (0, N.bM)(e.id))
+            .filter((e) => null != e && (0, j.bM)(e.id))
             .map((e) => ({
                 plan: e,
                 label:
-                    e.interval === k.WT.YEAR
-                        ? D.intl.formatToPlainString(D.t.IfYQVC, { years: e.intervalCount })
-                        : D.intl.formatToPlainString(D.t.erUSmA, { months: e.intervalCount }),
+                    e.interval === w.WT.YEAR
+                        ? U.intl.formatToPlainString(U.t.IfYQVC, { years: e.intervalCount })
+                        : U.intl.formatToPlainString(U.t.erUSmA, { months: e.intervalCount }),
                 savingsPercent: (0, y.L_)({ planId: e.id, isGift: !0, priceOptions: p, subscriptionPlan: e }),
             })),
-        { presets: f, defaultCustomQuantity: E } = B(
+        { presets: f, defaultCustomQuantity: E } = H(
             C.find((e) => {
                 let { plan: n } = e;
                 return n.id === t;
             })?.plan,
         ),
-        g = !f.includes(o) && W(o),
+        g = !f.includes(o) && V(o),
         I = g ? o : E,
         [A, P] = i.useState(() => (f.includes(o) ? "preset" : "custom")),
         [v, x] = i.useState(() => String(I)),
         [_, T] = i.useState(I),
-        [b, j] = i.useState(g),
+        [b, N] = i.useState(g),
         R = i.useId(),
-        G = i.useId(),
+        O = i.useId(),
         F = i.useId(),
-        K = i.useId();
+        B = i.useId();
     function Z(e) {
-        let { total: t, percentOff: n } = (0, N.YX)(r.amount, e);
-        return { total: t, savingsLabel: H(n) };
+        let { total: t, percentOff: n } = (0, j.YX)(r.amount, e);
+        return { total: t, savingsLabel: W(n) };
     }
     let q = Z(_);
     function z(e) {
@@ -146,23 +147,23 @@ function K(e) {
         gap: 24,
         padding: { bottom: 12 },
         children: [
-            (0, l.jsx)(O.D, {
-                label: D.intl.string(w.default.UWycjR),
+            (0, l.jsx)(L.D, {
+                label: U.intl.string(D.default.UWycjR),
                 role: "radiogroup",
                 children: (0, l.jsx)("div", {
-                    className: U.bH,
+                    className: G.bH,
                     children: C.map((e) => {
                         let { plan: n, label: i, savingsPercent: r } = e,
                             a = n.id === t,
-                            s = H(r);
+                            s = W(r);
                         return (0, l.jsxs)(
                             "label",
                             {
-                                className: U.Ap,
+                                className: G.Ap,
                                 "data-selected": a,
                                 children: [
                                     (0, l.jsx)("input", {
-                                        className: U.Ts,
+                                        className: G.Ts,
                                         type: "radio",
                                         name: R,
                                         value: n.id,
@@ -171,15 +172,15 @@ function K(e) {
                                             (function (e) {
                                                 if (e.id === t) return;
                                                 m(e.id, { shouldUpdateQuantity: !1 });
-                                                let n = B(e);
+                                                let n = H(e);
                                                 n.presets.includes(o)
                                                     ? (P("preset"),
                                                       (!b || n.presets.includes(_)) &&
-                                                          (z(n.defaultCustomQuantity), j(!1)))
-                                                    : "preset" === A && (P("custom"), z(o), j(!1));
+                                                          (z(n.defaultCustomQuantity), N(!1)))
+                                                    : "preset" === A && (P("custom"), z(o), N(!1));
                                             })(n),
                                     }),
-                                    (0, l.jsx)("span", { "aria-hidden": "true", className: U.FC }),
+                                    (0, l.jsx)("span", { "aria-hidden": "true", className: G.FC }),
                                     (0, l.jsx)(d.E, {
                                         tag: "span",
                                         variant: "body-sm/semibold",
@@ -191,7 +192,7 @@ function K(e) {
                                               tag: "span",
                                               variant: "body-xs/semibold",
                                               color: "text-feedback-positive",
-                                              className: U.eQ,
+                                              className: G.eQ,
                                               children: s,
                                           })
                                         : null,
@@ -202,11 +203,11 @@ function K(e) {
                     }),
                 }),
             }),
-            (0, l.jsx)(O.D, {
-                label: D.intl.string(w.default.H3pTAa),
+            (0, l.jsx)(L.D, {
+                label: U.intl.string(D.default.H3pTAa),
                 role: "group",
                 children: (0, l.jsxs)("div", {
-                    className: U._L,
+                    className: G._L,
                     children: [
                         f.map((e) => {
                             let t = "preset" === A && o === e,
@@ -216,71 +217,71 @@ function K(e) {
                                 {
                                     type: "button",
                                     "aria-pressed": t,
-                                    className: U.Jy,
+                                    className: G.Jy,
                                     onClick: () => {
                                         (P("preset"), c(e));
                                     },
                                     children: [
                                         (0, l.jsx)("div", {
-                                            className: U.E6,
+                                            className: G.E6,
                                             "aria-hidden": "true",
-                                            children: (0, l.jsx)(L.NitroWheelIcon, {
+                                            children: (0, l.jsx)(M.NitroWheelIcon, {
                                                 size: "sm",
-                                                color: M.A.colors.ICON_STRONG,
+                                                color: k.A.colors.ICON_STRONG,
                                             }),
                                         }),
-                                        (0, l.jsx)(V, {
-                                            label: D.intl.formatToPlainString(w.default["AxON/M"], { giftCount: e }),
+                                        (0, l.jsx)(Y, {
+                                            label: U.intl.formatToPlainString(D.default["AxON/M"], { giftCount: e }),
                                             savingsLabel: n.savingsLabel,
                                             selected: t,
                                         }),
-                                        (0, l.jsx)(Y, { amount: n.total, currency: r.currency, selected: t }),
+                                        (0, l.jsx)(K, { amount: n.total, currency: r.currency, selected: t }),
                                     ],
                                 },
                                 e,
                             );
                         }),
                         (0, l.jsxs)("label", {
-                            className: U.r8,
+                            className: G.r8,
                             "data-selected": "custom" === A,
                             onPointerUp: function () {
                                 "custom" !== A && (P("custom"), c(_));
                             },
                             children: [
                                 (0, l.jsx)("input", {
-                                    className: U.Wb,
+                                    className: G.Wb,
                                     type: "text",
                                     inputMode: "numeric",
                                     pattern: "[0-9]*",
                                     maxLength: String(50).length,
                                     value: v,
-                                    "aria-labelledby": G,
-                                    "aria-describedby": null != q.savingsLabel ? `${F} ${K}` : K,
+                                    "aria-labelledby": O,
+                                    "aria-describedby": null != q.savingsLabel ? `${F} ${B}` : B,
                                     onChange: function (e) {
                                         let t = e.currentTarget.value;
                                         if (!/^\d*$/.test(t)) return;
                                         if ("" !== t && Number(t) > 50) {
-                                            (P("custom"), j(!0), z(50), c(50));
+                                            (P("custom"), N(!0), z(50), c(50));
                                             return;
                                         }
                                         x(t);
                                         let n = Number(t);
-                                        W(n) && (P("custom"), j(!0), T(n), c(n));
+                                        V(n) && (P("custom"), N(!0), T(n), c(n));
                                     },
                                     onBlur: function () {
                                         let e = Number(v);
-                                        x(String(W(e) ? e : _));
+                                        x(String(V(e) ? e : _));
                                     },
                                 }),
-                                (0, l.jsx)(V, {
-                                    label: D.intl.string(w.default.jhNRIe),
+                                (0, l.jsx)(Y, {
+                                    label: U.intl.string(D.default.jhNRIe),
                                     savingsLabel: q.savingsLabel,
                                     selected: "custom" === A,
-                                    labelId: G,
+                                    labelId: O,
                                     savingsId: F,
                                 }),
-                                (0, l.jsx)(Y, {
-                                    id: K,
+                                (0, l.jsx)(K, {
+                                    id: B,
                                     amount: q.total,
                                     currency: r.currency,
                                     selected: "custom" === A,
@@ -294,16 +295,16 @@ function K(e) {
         ],
     });
 }
-var Z = n(503698),
-    q = n.n(Z),
-    z = n(778712),
-    Q = n(123292),
-    $ = n(103557),
-    J = n(966327),
-    X = n(7584),
-    ee = n(427262),
-    et = n(390755);
-function en(e) {
+var q = n(503698),
+    z = n.n(q),
+    Q = n(778712),
+    $ = n(123292),
+    J = n(103557),
+    X = n(966327),
+    ee = n(7584),
+    et = n(427262),
+    en = n(390755);
+function el(e) {
     let { className: t, giftRecipient: n, isMessageAttached: r, customGiftMessage: a, setCustomGiftMessage: s } = e,
         o = i.useRef(null);
     return (
@@ -318,56 +319,56 @@ function en(e) {
                     (0, l.jsx)(d.E, {
                         variant: "body-md/medium",
                         color: "text-default",
-                        children: D.intl.string(D.t.xFn72s),
+                        children: U.intl.string(U.t.xFn72s),
                     }),
                     (0, l.jsxs)("div", {
-                        className: et.Nr,
+                        className: en.Nr,
                         children: [
                             (0, l.jsxs)("div", {
-                                className: et.MT,
+                                className: en.MT,
                                 children: [
-                                    (0, l.jsx)(J.A, { user: n, size: z._3.SIZE_24 }),
+                                    (0, l.jsx)(X.A, { user: n, size: Q._3.SIZE_24 }),
                                     (0, l.jsxs)("div", {
-                                        className: et.rG,
+                                        className: en.rG,
                                         children: [
                                             (0, l.jsx)(d.E, {
                                                 variant: "body-md/medium",
                                                 color: "text-default",
                                                 lineClamp: 1,
-                                                children: ee.Ay.getName(n),
+                                                children: et.Ay.getName(n),
                                             }),
                                             (0, l.jsx)(d.E, {
                                                 variant: "body-md/medium",
                                                 color: "text-muted",
                                                 lineClamp: 1,
-                                                children: ee.Ay.getUserTag(n),
+                                                children: et.Ay.getUserTag(n),
                                             }),
                                         ],
                                     }),
                                     r
-                                        ? (0, l.jsx)(Q.Q, {
+                                        ? (0, l.jsx)($.Q, {
                                               variant: "critical",
-                                              text: D.intl.string(D.t.MhoLHy),
+                                              text: U.intl.string(U.t.MhoLHy),
                                               onClick: () => s(void 0),
                                           })
-                                        : (0, l.jsx)(Q.Q, {
-                                              text: D.intl.string(D.t.RoS6FI),
-                                              onClick: () => s(D.intl.string(D.t.ZkOo1U)),
+                                        : (0, l.jsx)($.Q, {
+                                              text: U.intl.string(U.t.RoS6FI),
+                                              onClick: () => s(U.intl.string(U.t.ZkOo1U)),
                                           }),
                                 ],
                             }),
                             (0, l.jsx)("div", {
-                                className: q()(et.ob, r && et.F8),
+                                className: z()(en.ob, r && en.F8),
                                 children: (0, l.jsx)("div", {
-                                    className: et.GM,
+                                    className: en.GM,
                                     inert: !r,
                                     children: (0, l.jsx)("div", {
-                                        className: et.BK,
-                                        children: (0, l.jsx)($.f, {
-                                            label: D.intl.string(D.t.B3miE8),
+                                        className: en.BK,
+                                        children: (0, l.jsx)(J.f, {
+                                            label: U.intl.string(U.t.B3miE8),
                                             hideLabel: !0,
                                             value: a ?? "",
-                                            onChange: (e) => s(X.Ay.translateInlineEmojiToSurrogates(e)),
+                                            onChange: (e) => s(ee.Ay.translateInlineEmojiToSurrogates(e)),
                                             maxLength: 190,
                                             showCharacterCount: !0,
                                             inputRef: o,
@@ -382,12 +383,12 @@ function en(e) {
         })
     );
 }
-var el = n(477421),
-    ei = n(35587),
-    er = n(511484),
-    ea = n(735164),
-    es = n(428212);
-function eo(e) {
+var ei = n(477421),
+    er = n(35587),
+    ea = n(511484),
+    es = n(735164),
+    eo = n(428212);
+function eu(e) {
     let {
             price: t,
             currency: n,
@@ -399,71 +400,71 @@ function eo(e) {
         o = (0, A.$g)(t, n),
         u = null;
     return (
-        i === k.WT.YEAR
-            ? (u = D.intl.format(D.t["3U719t"], { price: o }))
-            : i === k.WT.MONTH && 1 === a
-              ? (u = D.intl.format(D.t.NkR7BU, { price: o }))
-              : i === k.WT.MONTH && a > 1 && (u = D.intl.format(D.t.CNAGg4, { price: o, intervalCount: a })),
+        i === w.WT.YEAR
+            ? (u = U.intl.format(U.t["3U719t"], { price: o }))
+            : i === w.WT.MONTH && 1 === a
+              ? (u = U.intl.format(U.t.NkR7BU, { price: o }))
+              : i === w.WT.MONTH && a > 1 && (u = U.intl.format(U.t.CNAGg4, { price: o, intervalCount: a })),
         (0, l.jsx)("div", {
-            className: q()(es.S, r),
+            className: z()(eo.S, r),
             "data-testid": `PricePerInterval-${n}`,
             children: null == i || s ? (0, l.jsx)("strong", { children: o }) : u,
         })
     );
 }
-var eu = n(781949),
-    ec = n(968060),
-    ed = n(274076),
-    em = n(813267),
-    ep = n(948388),
-    eh = n(652215);
+var ec = n(781949),
+    ed = n(968060),
+    em = n(274076),
+    ep = n(813267),
+    eh = n(948388),
+    eC = n(652215);
 n(26279);
-var eC = n(818348),
-    ef = n(305828);
-function eE(e, t) {
-    let { isEligibleForBOGOPromotion: n } = t;
-    return null != e && !n;
-}
+var ef = n(818348),
+    eE = n(305828);
 function eS(e, t) {
-    let n = D.intl.string(D.t.BYa62u),
-        l = D.intl.string(D.t.CDa6Dq),
+    let { isEligibleForBOGOPromotion: n, hasGiftExpirationContext: l = !1 } = t;
+    return null != e && !n && !l;
+}
+function eg(e, t) {
+    let n = U.intl.string(U.t.BYa62u),
+        l = U.intl.string(U.t.CDa6Dq),
         i = (() => {
             switch (e.interval) {
-                case k.WT.YEAR:
+                case w.WT.YEAR:
                     return n;
-                case k.WT.MONTH:
+                case w.WT.MONTH:
                 default:
                     return l;
             }
         })(),
         r = e.skuId;
     switch (t) {
-        case k.pe.TIER_0:
+        case w.pe.TIER_0:
             switch (r) {
-                case k.pe.TIER_1:
-                    return D.intl.string(D.t.q6mxDS);
-                case k.pe.TIER_2:
-                    return D.intl.string(D.t.seZVS0);
+                case w.pe.TIER_1:
+                    return U.intl.string(U.t.q6mxDS);
+                case w.pe.TIER_2:
+                    return U.intl.string(U.t.seZVS0);
                 default:
                     return i;
             }
-        case k.pe.TIER_1:
+        case w.pe.TIER_1:
             switch (r) {
-                case k.pe.TIER_0:
-                    return D.intl.string(D.t["7+u2zg"]);
-                case k.pe.TIER_2:
-                    return D.intl.string(D.t.NG2qcc);
+                case w.pe.TIER_0:
+                    return U.intl.string(U.t["7+u2zg"]);
+                case w.pe.TIER_2:
+                    return U.intl.string(U.t.NG2qcc);
                 default:
                     return i;
             }
-        case k.pe.TIER_2:
+        case w.pe.TIER_2:
             switch (r) {
-                case k.pe.TIER_0:
-                case k.pe.TIER_1:
-                    return D.intl.string(D.t["eB0/w9"]);
-                case k.pe.TIER_2:
-                    return e.interval === k.WT.MONTH
-                        ? D.intl.formatToPlainString(D.t.RqUv86, { numFreeGuildSubscriptions: 2 })
+                case w.pe.TIER_0:
+                case w.pe.TIER_1:
+                    return U.intl.string(U.t["eB0/w9"]);
+                case w.pe.TIER_2:
+                    return e.interval === w.WT.MONTH
+                        ? U.intl.formatToPlainString(U.t.RqUv86, { numFreeGuildSubscriptions: 2 })
                         : i;
                 default:
                     return i;
@@ -472,21 +473,21 @@ function eS(e, t) {
             return i;
     }
 }
-function eg() {
+function eI() {
     let { userTrialOffer: e } = (0, C.i)(),
         t = e?.subscriptionTrial,
         { daysCount: n, copy: l } = i.useMemo(
             () =>
-                t?.interval === k.WT.DAY
+                t?.interval === w.WT.DAY
                     ? t?.intervalCount > 7
-                        ? { daysCount: 14, copy: D.intl.string(D.t.Z1V2cs) }
-                        : { daysCount: 7, copy: D.intl.string(D.t.MI1rHs) }
-                    : { daysCount: 30, copy: D.intl.string(D.t["+S5lrV"]) },
+                        ? { daysCount: 14, copy: U.intl.string(U.t.Z1V2cs) }
+                        : { daysCount: 7, copy: U.intl.string(U.t.MI1rHs) }
+                    : { daysCount: 30, copy: U.intl.string(U.t["+S5lrV"]) },
             [t],
         );
     return { daysCount: n, copy: l, userTrialOffer: e };
 }
-function eI(e) {
+function ey(e) {
     let { selectedPlanId: t, priceOptions: n, planOptions: l, subscriptionPeriodEnd: r, showTotal: u } = e,
         {
             selectedSkuId: c,
@@ -500,100 +501,103 @@ function eI(e) {
             activeSubscription: e.activeSubscription,
         })),
         { userTrialOffer: I, isEligibleForTrial: A, discountOffer: P } = (0, C.i)(),
-        v = (0, er.YJ)(P),
+        v = (0, ea.YJ)(P),
         {
             isGift: x,
             giftRecipient: _,
             selectedGiftStyle: T,
-            customGiftMessage: N,
-            setCustomGiftMessage: R,
-            claimableRewards: O,
-            setSelectedGiftingPromotionRewards: L,
+            customGiftMessage: j,
+            setCustomGiftMessage: O,
+            claimableRewards: L,
+            setSelectedGiftingPromotionRewards: M,
         } = (0, E.Pv)(),
-        M = (0, p.A)(),
-        k = (0, h.t4)((e) => e.getIsRecurringGiftCheckout());
-    (0, j.r)(k);
-    let w = (0, b.kz)(M, x && (0, g.Ik)(_), O);
+        k = (0, p.A)(),
+        w = (0, h.t4)((e) => e.getIsRecurringGiftCheckout());
+    (0, R.r)(w);
+    let D = (0, N.kz)(k, x && (0, g.Ik)(_), L);
     a()(void 0 !== f, "should not be undefined");
-    let [D, U] = (0, s.yK)([S.A], () => [null != f ? S.A.get(f.planId) : null, null != t ? S.A.get(t) : null]),
-        G = I?.subscriptionTrial,
-        F = I?.isReferralTrial === !0,
-        B = (0, ei.Sq)() && !F,
-        H = U ?? M,
-        W = n ?? m;
-    a()(null != W, "Price option has to be set");
-    let V = P?.discount?.planIds,
-        Y = null != P && l.some((e) => V?.includes(e)) && null != P.discount,
-        K = null != v && l.includes(v) ? (0, y.y8)(v, !1, x, W) : void 0,
-        Z = null != H ? H.id : void 0,
-        q = null != Z && l.includes(Z);
+    let U = (0, b.A)(x ? null : f),
+        [G, F] = (0, s.yK)([S.A], () => [null != f ? S.A.get(f.planId) : null, null != t ? S.A.get(t) : null]),
+        B = I?.subscriptionTrial,
+        H = I?.isReferralTrial === !0,
+        W = (0, er.Sq)() && !H,
+        V = F ?? k,
+        Y = n ?? m;
+    a()(null != Y, "Price option has to be set");
+    let K = P?.discount?.planIds,
+        Z = null != P && l.some((e) => K?.includes(e)) && null != P.discount,
+        q = null != v && l.includes(v) ? (0, y.y8)(v, !1, x, Y) : void 0,
+        z = null != V ? V.id : void 0,
+        Q = null != z && l.includes(z);
     (i.useEffect(() => {
-        if (q) return void d(Z, { shouldUpdateQuantity: !1 });
+        if (Q) return void d(z, { shouldUpdateQuantity: !1 });
         let e = !x && null != v && l.includes(v) ? v : null;
-        if (null == D || x) d(e ?? l[0]);
-        else if (null != D) {
-            let e = l.find((e) => e !== D.id);
+        if (null == G || x) d(e ?? l[0]);
+        else if (null != G) {
+            var t;
+            let e = ((t = G.id), (U ? l.find((e) => e === t) : void 0) ?? l.find((e) => e !== t));
             null != e && d(e);
         }
-    }, [q, x, l, D, d, Z, v]),
+    }, [Q, x, l, G, d, z, v, U]),
         i.useEffect(() => {
-            w && null != O && O.length > 0 && L(O);
-        }, [O, L, w]));
-    let { ref: z, ...Q } = (0, o._u)(),
-        $ = H?.id != null ? (0, y.y8)(H.id, !1, x, W) : void 0,
-        { ipCountryCode: J } = (0, el.A)(),
-        X = "HR" === J && null != $ && $.currency === eC.Yr.EUR,
-        ee = (0, y.J$)(W.paymentSourceId),
-        et = !x && (Y || (null != G && A && null != r)),
-        { copy: en } = eg();
+            D && null != L && L.length > 0 && M(L);
+        }, [L, M, D]));
+    let { ref: $, ...J } = (0, o._u)(),
+        X = V?.id != null ? (0, y.y8)(V.id, !1, x, Y) : void 0,
+        { ipCountryCode: ee } = (0, ei.A)(),
+        et = "HR" === ee && null != X && X.currency === ef.Yr.EUR,
+        en = (0, y.J$)(Y.paymentSourceId),
+        el = !x && (Z || (null != B && A && null != r)),
+        { copy: es } = eI();
     return {
         skuId: c,
-        selectedPlan: H,
-        selectedPlanPrice: $,
-        premiumSubscriptionPlan: D,
+        selectedPlan: V,
+        selectedPlanPrice: X,
+        premiumSubscriptionPlan: G,
         premiumSubscription: f,
-        thePriceOptions: W,
-        shouldShowTrialOrDiscountLayout: et,
-        shouldShowHRKEuroWarning: X,
-        shouldShowTotalInSubscriptionFlow: !A && !Y && q && u,
-        canContinue: q,
-        isPrepaid: ee,
-        radioGroupRef: z,
-        radioGroupProps: Q,
+        thePriceOptions: Y,
+        shouldShowTrialOrDiscountLayout: el,
+        shouldShowHRKEuroWarning: et,
+        shouldShowTotalInSubscriptionFlow: !A && !Z && Q && u,
+        canContinue: Q,
+        isPrepaid: en,
+        radioGroupRef: $,
+        radioGroupProps: J,
         isGift: x,
         giftRecipient: _,
-        customGiftMessage: N,
-        setCustomGiftMessage: R,
+        customGiftMessage: j,
+        setCustomGiftMessage: O,
         selectedGiftStyle: T,
-        isEligibleForBOGOPromotion: B,
+        isEligibleForBOGOPromotion: W,
+        hasGiftExpirationContext: U,
         isEligibleForTrial: A,
         userTrialOffer: I,
-        trialPeriodCopy: en,
-        isPlansEligibleForDiscount: Y,
-        discountedPlanRegularPrice: K,
+        trialPeriodCopy: es,
+        isPlansEligibleForDiscount: Z,
+        discountedPlanRegularPrice: q,
     };
 }
-function ey(e) {
+function eA(e) {
     let { isPrepaid: t, selectedPlan: n, selectedPlanPrice: i, intervalType: r, className: a } = e;
     return (0, l.jsxs)("div", {
         className: a,
         children: [
-            (0, l.jsx)("div", { className: ef.T }),
-            (0, l.jsx)(ea.Sd, {
-                label: D.intl.string(D.t.txajQG),
-                value: (0, l.jsx)(eo, {
+            (0, l.jsx)("div", { className: eE.T }),
+            (0, l.jsx)(es.Sd, {
+                label: U.intl.string(U.t.txajQG),
+                value: (0, l.jsx)(eu, {
                     price: i.amount,
                     currency: i.currency,
                     intervalType: r,
                     intervalCount: n.intervalCount,
                     isPrepaidPaymentSource: t,
                 }),
-                className: ef.M3,
+                className: eE.M3,
             }),
         ],
     });
 }
-function eA(e) {
+function eP(e) {
     let {
             giftRecipient: t,
             customGiftMessage: n,
@@ -618,7 +622,7 @@ function eA(e) {
                 (0, l.jsx)(c.D, {
                     variant: "heading-sm/semibold",
                     color: "text-strong",
-                    children: D.intl.string(D.t["3E5hXj"]),
+                    children: U.intl.string(U.t["3E5hXj"]),
                 }),
                 e,
             ],
@@ -628,15 +632,15 @@ function eA(e) {
         ? (0, l.jsxs)(l.Fragment, { children: [C, S] })
         : (0, g.Ik)(t)
           ? (0, l.jsxs)("div", {
-                className: ef.mh,
+                className: eE.mh,
                 children: [
-                    (0, l.jsx)("div", { className: ef.MU, children: null != r && (0, l.jsx)(ed.t, {}) }),
+                    (0, l.jsx)("div", { className: eE.MU, children: null != r && (0, l.jsx)(em.t, {}) }),
                     (0, l.jsxs)("div", {
-                        className: ef.Tc,
+                        className: eE.Tc,
                         children: [
                             p && null != t && null != i
-                                ? (0, l.jsx)(en, {
-                                      className: m ? ef.KW : ef.xp,
+                                ? (0, l.jsx)(el, {
+                                      className: m ? eE.KW : eE.xp,
                                       giftRecipient: t,
                                       isMessageAttached: I && null != n,
                                       customGiftMessage: n,
@@ -644,12 +648,12 @@ function eA(e) {
                                   })
                                 : (0, l.jsxs)(l.Fragment, {
                                       children: [
-                                          (0, l.jsx)(ep.Z, { className: m ? ef.KW : void 0, giftRecipient: t }),
+                                          (0, l.jsx)(eh.Z, { className: m ? eE.KW : void 0, giftRecipient: t }),
                                           (function () {
                                               if ((0, g.lo)(t) === g.tB.CUSTOM_MESSAGE_EMOJI_SOUNDBOARD && null != i)
-                                                  return (0, l.jsx)(ec.A, {
-                                                      className: ef.iX,
-                                                      innerClassName: ef.pt,
+                                                  return (0, l.jsx)(ed.A, {
+                                                      className: eE.iX,
+                                                      innerClassName: eE.pt,
                                                       onTextChange: (e) => i(e),
                                                       pendingText: n,
                                                       currentText: n,
@@ -664,29 +668,30 @@ function eA(e) {
                 ],
             })
           : (0, l.jsxs)("div", {
-                className: ef.Du,
+                className: eE.Du,
                 children: [
-                    (0, l.jsx)(ep.Z, { className: m ? ef.KW : void 0, giftRecipient: t }),
+                    (0, l.jsx)(eh.Z, { className: m ? eE.KW : void 0, giftRecipient: t }),
                     y(E),
                     s &&
                         f &&
                         null != o &&
                         null != d &&
-                        (0, l.jsx)(ey, { selectedPlan: o, selectedPlanPrice: d, intervalType: null, isPrepaid: a }),
+                        (0, l.jsx)(eA, { selectedPlan: o, selectedPlanPrice: d, intervalType: null, isPrepaid: a }),
                     S,
                 ],
             });
 }
-function eP(e, t) {
-    let n = null != e && e.planId === t,
-        l =
-            n ||
-            (t === k.gD.PREMIUM_MONTH_TIER_2 &&
+function ev(e, t) {
+    let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
+        l = !n && null != e && e.planId === t,
+        i =
+            l ||
+            (t === w.gD.PREMIUM_MONTH_TIER_2 &&
                 null != e &&
-                [k.gD.PREMIUM_YEAR_TIER_0, k.gD.PREMIUM_YEAR_TIER_1].includes(e.planId));
-    return { isCurrentPlan: n, disabled: l };
+                [w.gD.PREMIUM_YEAR_TIER_0, w.gD.PREMIUM_YEAR_TIER_1].includes(e.planId));
+    return { isCurrentPlan: l, disabled: i };
 }
-function ev(e) {
+function ex(e) {
     let {
             isPrepaid: t,
             planOptions: n,
@@ -702,18 +707,19 @@ function ev(e) {
         { currentPremiumSubscriptionForCheckout: p } = (0, h.t4)((e) => ({
             currentPremiumSubscriptionForCheckout: e.isGift ? null : e.activeSubscription,
         })),
-        { onKeyDown: C, ...f } = s,
-        E = i.useCallback(
+        C = (0, b.A)(p),
+        { onKeyDown: f, ...E } = s,
+        S = i.useCallback(
             (e) => {
                 var t;
-                if (!m) return void C(e);
+                if (!m) return void f(e);
                 let n =
-                        (t = e.key) === R.dh.ARROW_DOWN || t === R.dh.ARROW_RIGHT
+                        (t = e.key) === O.dh.ARROW_DOWN || t === O.dh.ARROW_RIGHT
                             ? 1
-                            : t === R.dh.ARROW_UP || t === R.dh.ARROW_LEFT
+                            : t === O.dh.ARROW_UP || t === O.dh.ARROW_LEFT
                               ? -1
                               : 0,
-                    l = e.key === R.dh.SPACE || e.key === R.dh.ENTER;
+                    l = e.key === O.dh.SPACE || e.key === O.dh.ENTER;
                 if (0 === n && (!l || e.repeat)) return;
                 let i = e.currentTarget,
                     r = e.target.closest('[role="radio"]'),
@@ -725,14 +731,14 @@ function ev(e) {
                     a[(s + n + a.length) % a.length].click(),
                     requestAnimationFrame(() => i.querySelector('[role="radio"][aria-checked="true"]')?.focus()));
             },
-            [m, C],
+            [m, f],
         ),
-        S = i.useMemo(
+        g = i.useMemo(
             () =>
                 n.map((n) => {
-                    let { isCurrentPlan: i, disabled: r } = eP(p, n);
+                    let { isCurrentPlan: i, disabled: r } = ev(p, n, C);
                     return (0, l.jsx)(
-                        em.Ay,
+                        ep.Ay,
                         {
                             planId: n,
                             selected: a?.id === n,
@@ -749,44 +755,44 @@ function ev(e) {
                         n,
                     );
                 }),
-            [e.disabled, n, a, p, t, u, o, c, d, m],
+            [e.disabled, n, a, p, C, t, u, o, c, d, m],
         );
     return (0, l.jsx)("div", {
         ref: r,
-        ...f,
-        "aria-label": m ? D.intl.string(D.t["3E5hXj"]) : void 0,
-        onKeyDown: E,
-        children: S,
+        ...E,
+        "aria-label": m ? U.intl.string(U.t["3E5hXj"]) : void 0,
+        onKeyDown: S,
+        children: g,
     });
 }
-function ex(e, t) {
+function e_(e, t) {
     let { subscriptionPeriodEnd: n, trialPeriodCopy: l } = t,
         i = e?.isReferralTrial === !0;
     return null == n
         ? null
         : i
-          ? D.intl.format(D.t.nG95hA, { endDate: n })
-          : D.intl.format(D.t.s4E7kb, { trialEnd: n, trialPeriod: l });
+          ? U.intl.format(U.t.nG95hA, { endDate: n })
+          : U.intl.format(U.t.s4E7kb, { trialEnd: n, trialPeriod: l });
 }
-function e_(e) {
+function eT(e) {
     let { shouldShowHRKEuroWarning: t, selectedPlanPrice: n } = e;
     return t && null != n
         ? (0, l.jsx)(m.A, {
-              message: D.intl.formatToPlainString(D.t["9hnZoK"], {
-                  kunaPriceWithCurrency: (0, A.$g)(7.5345 * n.amount, eC.Yr.HRK),
+              message: U.intl.formatToPlainString(U.t["9hnZoK"], {
+                  kunaPriceWithCurrency: (0, A.$g)(7.5345 * n.amount, ef.Yr.HRK),
               }),
           })
         : null;
 }
-function eT() {
+function eb() {
     let e = (0, v.p)("StatefulUnifiedCheckoutPremiumPlanSelect");
     return (0, l.jsx)(m.A, {
         message: e
-            ? D.intl.string(D.t.jHqrJW)
-            : D.intl.format(D.t.Om31w8, { documentationLink: I.A.getArticleURL(eh.MVz.LOCALIZED_PRICING) }),
+            ? U.intl.string(U.t.jHqrJW)
+            : U.intl.format(U.t.Om31w8, { documentationLink: I.A.getArticleURL(eC.MVz.LOCALIZED_PRICING) }),
     });
 }
-function eb(e) {
+function eN(e) {
     let {
         selectedPlan: t,
         selectedPlanPrice: n,
@@ -802,19 +808,19 @@ function eb(e) {
             o &&
                 null != t &&
                 null != n &&
-                (0, l.jsx)(ey, {
+                (0, l.jsx)(eA, {
                     className: u,
                     selectedPlan: t,
                     selectedPlanPrice: n,
                     intervalType: t.interval,
                     isPrepaid: i,
                 }),
-            e_({ shouldShowHRKEuroWarning: r, selectedPlanPrice: n }),
-            !a && s && (0, l.jsx)(eT, {}),
+            eT({ shouldShowHRKEuroWarning: r, selectedPlanPrice: n }),
+            !a && s && (0, l.jsx)(eb, {}),
         ],
     });
 }
-function eN(e) {
+function ej(e) {
     let {
             disabled: t,
             selectedPlanId: n,
@@ -831,30 +837,31 @@ function eN(e) {
             premiumSubscription: S,
             premiumSubscriptionPlan: g,
             isEligibleForBOGOPromotion: I,
-            isGift: y,
-            thePriceOptions: v,
-            isEligibleForTrial: b,
-            giftRecipient: j,
-            customGiftMessage: R,
-            setCustomGiftMessage: O,
-            selectedGiftStyle: L,
-            isPlansEligibleForDiscount: M,
-            discountedPlanRegularPrice: w,
-            userTrialOffer: U,
-            shouldShowTrialOrDiscountLayout: G,
-            isPrepaid: F,
-            radioGroupRef: B,
-            radioGroupProps: H,
-            selectedPlanPrice: W,
-            shouldShowHRKEuroWarning: V,
-            shouldShowTotalInSubscriptionFlow: Y,
-            canContinue: Z,
-            trialPeriodCopy: q,
-        } = eI({ selectedPlanId: n, priceOptions: a, planOptions: s, subscriptionPeriodEnd: o, showTotal: u }),
-        { discountAmountOff: z, applicablePlan: Q, discountOffer: $ } = (0, h.t4)((e) => e.premiumDiscountInfo),
-        J = (0, x.Cu)({ isGift: y, giftRecipient: j, planOptions: s }),
-        X = T.A.useConfig({ location: "PremiumSwitchPlanSelectBody" }, { autoTrackExposure: J }),
-        ee = J && X;
+            hasGiftExpirationContext: y,
+            isGift: v,
+            thePriceOptions: b,
+            isEligibleForTrial: N,
+            giftRecipient: R,
+            customGiftMessage: O,
+            setCustomGiftMessage: L,
+            selectedGiftStyle: M,
+            isPlansEligibleForDiscount: k,
+            discountedPlanRegularPrice: D,
+            userTrialOffer: G,
+            shouldShowTrialOrDiscountLayout: F,
+            isPrepaid: B,
+            radioGroupRef: H,
+            radioGroupProps: W,
+            selectedPlanPrice: V,
+            shouldShowHRKEuroWarning: Y,
+            shouldShowTotalInSubscriptionFlow: K,
+            canContinue: q,
+            trialPeriodCopy: z,
+        } = ey({ selectedPlanId: n, priceOptions: a, planOptions: s, subscriptionPeriodEnd: o, showTotal: u }),
+        { discountAmountOff: Q, applicablePlan: $, discountOffer: J } = (0, h.t4)((e) => e.premiumDiscountInfo),
+        X = (0, x.Cu)({ isGift: v, giftRecipient: R, planOptions: s }),
+        ee = T.A.useConfig({ location: "PremiumSwitchPlanSelectBody" }, { autoTrackExposure: X }),
+        et = X && ee;
     !(function (e) {
         let { hasClearedDefaultGiftMessage: t, setHasClearedDefaultGiftMessage: n } = (0, h.t4)((e) => ({
                 hasClearedDefaultGiftMessage: e.hasClearedDefaultGiftMessage,
@@ -864,130 +871,130 @@ function eN(e) {
         i.useEffect(() => {
             e && !t && (n(!0), l?.(void 0));
         }, [t, e, l, n]);
-    })(ee);
-    let et = (0, P.ds)(),
-        { enabled: en } = _.A.useConfig({ location: "PremiumSwitchPlanSelectBody" }),
-        el = (0, N.MW)({ isGift: y, giftRecipient: j, selectedPlanId: C?.id });
-    function ei() {
-        return (0, l.jsx)(ev, {
+    })(et);
+    let en = (0, P.ds)(),
+        { enabled: el } = _.A.useConfig({ location: "PremiumSwitchPlanSelectBody" }),
+        ei = (0, j.MW)({ isGift: v, giftRecipient: R, selectedPlanId: C?.id });
+    function er() {
+        return (0, l.jsx)(ex, {
             disabled: t,
             planOptions: s,
-            radioGroupRef: B,
-            radioGroupProps: H,
-            isGift: y,
-            isPrepaid: F,
+            radioGroupRef: H,
+            radioGroupProps: W,
+            isGift: v,
+            isPrepaid: B,
             premiumSubscription: S,
             selectedPlan: C,
-            thePriceOptions: v,
-            shouldShowTrialOrDiscountLayout: G,
-            isEligibleForTrial: b,
-            isPlansEligibleForDiscount: M,
-            isRecurringGiftEnabled: ee,
+            thePriceOptions: b,
+            shouldShowTrialOrDiscountLayout: F,
+            isEligibleForTrial: N,
+            isPlansEligibleForDiscount: k,
+            isRecurringGiftEnabled: et,
         });
     }
-    let { showFractionalPremiumBanner: er, fractionalPremiumInfo: ea } = (0, f._V)({
+    let { showFractionalPremiumBanner: ea, fractionalPremiumInfo: es } = (0, f._V)({
         premiumSubscription: S,
         selectedPlanId: n,
         planGroup: r,
-        isGift: y,
+        isGift: v,
         fractionalPremiumInfoArgs: { forceFetch: !1, excludeReverseTrial: !1, excludeReverseTrialFromCountdown: !0 },
     });
-    if (y)
-        return (0, l.jsx)(eA, {
-            giftRecipient: j,
-            customGiftMessage: R,
-            setCustomGiftMessage: O,
-            selectedGiftStyle: L,
-            isPrepaid: F,
-            canContinue: Z,
+    if (v)
+        return (0, l.jsx)(eP, {
+            giftRecipient: R,
+            customGiftMessage: O,
+            setCustomGiftMessage: L,
+            selectedGiftStyle: M,
+            isPrepaid: B,
+            canContinue: q,
             selectedPlan: C,
-            selectedPlanPrice: W,
+            selectedPlanPrice: V,
             useCompactGiftComponents: m,
-            isRecurringGiftEnabled: ee,
+            isRecurringGiftEnabled: et,
             quantityPresetsSelector:
-                el && en && null != C && null != W
-                    ? (0, l.jsx)(K, { selectedPlanId: C.id, planOptions: s, unitPrice: W })
+                ei && el && null != C && null != V
+                    ? (0, l.jsx)(Z, { selectedPlanId: C.id, planOptions: s, unitPrice: V })
                     : null,
             showTotal: u,
-            switchPlanSelectComponent: ei(),
-            warningComponent: e_({ shouldShowHRKEuroWarning: V, selectedPlanPrice: W }),
+            switchPlanSelectComponent: er(),
+            warningComponent: eT({ shouldShowHRKEuroWarning: Y, selectedPlanPrice: V }),
         });
-    let es = !(b && er && !et),
-        eo = eE(g, { isEligibleForBOGOPromotion: I });
+    let eo = !(N && ea && !en),
+        eu = eS(g, { isEligibleForBOGOPromotion: I, hasGiftExpirationContext: y });
     return (0, l.jsxs)("div", {
         children: [
-            er &&
-                !et &&
-                (0, l.jsx)(eu.vi, {
-                    fractionalPremiumInfo: ea,
+            ea &&
+                !en &&
+                (0, l.jsx)(ec.vi, {
+                    fractionalPremiumInfo: es,
                     enablePremiumBrandRefresh: !0,
-                    variant: b ? eu.uA.TRIAL : void 0,
-                    trialPeriod: b ? q : void 0,
-                    trialEnd: b ? o : void 0,
+                    variant: N ? ec.uA.TRIAL : void 0,
+                    trialPeriod: N ? z : void 0,
+                    trialEnd: N ? o : void 0,
                 }),
-            eo &&
-                !er &&
+            eu &&
+                !ea &&
                 (0, l.jsx)(d.E, {
                     variant: "body-md/medium",
                     color: "interactive-text-default",
-                    className: ef.G3,
-                    children: eS(g, p),
+                    className: eE.G3,
+                    children: eg(g, p),
                 }),
-            es &&
+            eo &&
                 (function (e, t, i) {
-                    if (!G)
+                    if (!F)
                         return (0, l.jsx)(c.D, {
                             variant: "heading-sm/semibold",
                             color: "text-strong",
-                            className: ef.VZ,
-                            children: D.intl.string(D.t.a19jpU),
+                            className: eE.VZ,
+                            children: U.intl.string(U.t.a19jpU),
                         });
                     if (t)
                         return (0, l.jsxs)("div", {
                             children: [
                                 (0, l.jsx)(d.E, {
                                     variant: "body-sm/normal",
-                                    className: ef.Tz,
-                                    children: ex(e, { subscriptionPeriodEnd: o, trialPeriodCopy: q }),
+                                    className: eE.Tz,
+                                    children: e_(e, { subscriptionPeriodEnd: o, trialPeriodCopy: z }),
                                 }),
-                                (0, l.jsx)("hr", { className: ef.RA }),
+                                (0, l.jsx)("hr", { className: eE.RA }),
                             ],
                         });
-                    if (i && null != z && null != w && null != Q && n === Q) {
-                        let e = C?.interval === k.WT.YEAR,
-                            t = (0, A.$g)(w.amount - z, w.currency),
-                            n = (0, A.$g)(w.amount, w.currency);
+                    if (i && null != Q && null != D && null != $ && n === $) {
+                        let e = C?.interval === w.WT.YEAR,
+                            t = (0, A.$g)(D.amount - Q, D.currency),
+                            n = (0, A.$g)(D.amount, D.currency);
                         return (0, l.jsxs)("div", {
                             children: [
                                 (0, l.jsx)(d.E, {
                                     variant: "body-sm/normal",
-                                    className: ef.Tz,
+                                    className: eE.Tz,
                                     children: e
-                                        ? D.intl.format(D.t.ofweWu, {
-                                              numYears: $?.discount.intervalCount ?? "",
+                                        ? U.intl.format(U.t.ofweWu, {
+                                              numYears: J?.discount.intervalCount ?? "",
                                               discountedPrice: t,
                                               regularPrice: n,
                                           })
-                                        : D.intl.format(D.t["nG7g/E"], {
-                                              numMonths: $?.discount.intervalCount ?? "",
+                                        : U.intl.format(U.t["nG7g/E"], {
+                                              numMonths: J?.discount.intervalCount ?? "",
                                               discountedPrice: t,
                                               regularPrice: n,
                                           }),
                                 }),
-                                (0, l.jsx)("hr", { className: ef.RA }),
+                                (0, l.jsx)("hr", { className: eE.RA }),
                             ],
                         });
                     }
-                })(U, b, M),
-            ei(),
-            eb({
+                })(G, N, k),
+            er(),
+            eN({
                 selectedPlan: C,
-                selectedPlanPrice: W,
-                isPrepaid: F,
-                shouldShowHRKEuroWarning: V,
-                shouldShowTrialOrDiscountLayout: G,
+                selectedPlanPrice: V,
+                isPrepaid: B,
+                shouldShowHRKEuroWarning: Y,
+                shouldShowTrialOrDiscountLayout: F,
                 showTotal: u,
-                shouldShowTotalInSubscriptionFlow: Y,
+                shouldShowTotalInSubscriptionFlow: K,
             }),
         ],
     });

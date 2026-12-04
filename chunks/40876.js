@@ -77,7 +77,7 @@ let r = {
     FrameTraceGrantManager: { actions: ["POST_CONNECTION_OPEN", "LOGOUT"], inlineRequire: () => n(397557).A },
     GiftExpirationManager: {
         actions: ["POST_CONNECTION_OPEN", "LOGOUT"],
-        inlineRequire: () => n(205095).A,
+        inlineRequire: () => n(379170).A,
         neverLoadBeforeConnectionOpen: !0,
         hasStoreChangeListeners: !0,
     },

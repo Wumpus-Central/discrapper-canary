@@ -2155,6 +2155,7 @@ var nF =
         (ea.EXTERNAL_INVITE_LINK_MODAL = "External Invite Link Modal"),
         (ea.STANDALONE_MANAGE_SUBSCRIPTIONS = "Standalone Manage Subscriptions"),
         (ea.UNCANCEL_WINBACK_MODAL = "Premium Uncancel Winback Modal"),
+        (ea.GIFT_NITRO_EXPIRATION_WINBACK_MODAL = "Gift Nitro Expiration Winback Modal"),
         (ea.HUB_PROGRESS = "Hub Progress"),
         (ea.CHANNEL_CALL = "Channel Call"),
         (ea.ROLE_SUBSCRIPTIONS_TAB = "Role Subscriptions Tab"),
