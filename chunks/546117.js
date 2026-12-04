@@ -1,38 +1,39 @@
 var i = n(477900),
-    s = n(582128),
-    l = n(503698),
-    r = n.n(l),
+    l = n(582128),
+    s = n(503698),
+    r = n.n(s),
     a = n(939249),
     o = n(834730),
     c = n(847374),
     u = n(650583),
     d = n(628095);
-let m = s.memo(function (e) {
+let m = l.memo(function (e) {
     let {
         children: t,
         collapsedPreview: n,
+        accessory: l,
         trailing: s,
-        className: l,
-        style: m,
-        icon: f,
+        className: m,
+        style: f,
+        icon: h,
         isCollapsed: g,
-        onClick: h,
-        "aria-label": E,
+        onClick: E,
+        "aria-label": I,
     } = e;
     return (0, i.jsxs)("div", {
-        className: r()(d.iE, l),
-        style: m,
+        className: r()(d.iE, m),
+        style: f,
         children: [
             (0, i.jsxs)(a.D, {
-                onClick: h,
+                onClick: E,
                 onKeyDown: (e) => {
                     e.key !== u.dh.ESCAPE && e.stopPropagation();
                 },
-                className: r()(d.wx, { [d.bG]: null != g }),
+                className: r()(d.wx, { [d.bG]: null != g || null != E }),
                 "aria-expanded": null != g ? !g : void 0,
-                "aria-label": E,
+                "aria-label": I,
                 children: [
-                    null != f && (0, i.jsx)("div", { "aria-hidden": !0, className: d.nr, children: f }),
+                    null != h && (0, i.jsx)("div", { "aria-hidden": !0, className: d.nr, children: h }),
                     (0, i.jsx)(o.E, {
                         tag: "span",
                         variant: "body-sm/semibold",
@@ -51,6 +52,7 @@ let m = s.memo(function (e) {
                           })
                         : null,
                     !0 === g ? n : null,
+                    l,
                 ],
             }),
             s,

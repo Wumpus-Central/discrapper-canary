@@ -634,12 +634,12 @@ var eZ = l(83827),
     e3 = l(396583),
     e9 = l(46653),
     e8 = l(994500);
-function e7(e, t) {
+function e5(e, t) {
     let l = t.user_id,
         n = (0, D.bG)([e9.default], () => e9.default.getId() === l, [l]);
     return er(e, l, { showYouSuffix: n });
 }
-function e5(e) {
+function e7(e) {
     return (0, D.bG)([e8.A], () => (e8.A.isBlocked(e) ? "blocked" : e8.A.isIgnored(e) ? "ignored" : null), [e]);
 }
 function te(e) {
@@ -681,7 +681,7 @@ function ti(e) {
             onClick: u,
             metricWidth: m,
         } = e,
-        x = e7(t, l),
+        x = e5(t, l),
         h = l.application_ids[0],
         f = null != h ? ef(a, h) : void 0,
         g = l.user_id,
@@ -720,7 +720,7 @@ function ti(e) {
 }
 function ts(e) {
     let { guildId: t, entry: l, identity: n, lastPlayedGame: s, onClick: a } = e,
-        r = e5(l.user_id),
+        r = e7(l.user_id),
         d = null != r,
         c = (0, i.jsxs)(i.Fragment, {
             children: [
@@ -1051,8 +1051,8 @@ function tN(e) {
             onClick: u,
         } = e,
         m = eg(r, l.application_ids),
-        x = e7(t, l),
-        h = e5(l.user_id),
+        x = e5(t, l),
+        h = e7(l.user_id),
         f = null != h,
         { primary: g, secondaryShort: p } = eH(l, a),
         v = 1 === n ? B._3.SIZE_72 : B._3.SIZE_40,
@@ -1776,8 +1776,8 @@ function t9(e) {
     });
 }
 var t8 = l(770178),
-    t7 = l(104171),
-    t5 = l(619019),
+    t5 = l(104171),
+    t7 = l(619019),
     le = l(165862),
     lt = l(477782),
     ll = l(950305),
@@ -2030,13 +2030,13 @@ function lj(e) {
             d.length > 0 &&
                 (0, i.jsx)("div", {
                     className: lh.WM,
-                    children: (0, i.jsx)(t7.Ay, {
+                    children: (0, i.jsx)(t5.Ay, {
                         users: d,
                         guildId: t,
-                        size: t7.DN.SIZE_24,
+                        size: t5.DN.SIZE_24,
                         max: d.length,
                         renderUser: function (e) {
-                            return e instanceof t5.A ? (0, i.jsx)(lp, { guildId: t, user: e }) : null;
+                            return e instanceof t7.A ? (0, i.jsx)(lp, { guildId: t, user: e }) : null;
                         },
                         count: n,
                         hideMoreUsers: o <= 0,
@@ -2392,7 +2392,7 @@ function lX(e) {
                                     l.e(254929),
                                     l.e(271494),
                                     l.e(192985),
-                                    l.e(208380),
+                                    l.e(935625),
                                     l.e(325619),
                                     l.e(556770),
                                     l.e(541292),
@@ -2778,15 +2778,15 @@ function l9(e) {
 function l8(e) {
     return e?.direction ?? l4;
 }
-function l7(e) {
+function l5(e) {
     if (null == e) return null;
     let t = Math.round(Math.abs(e));
     return 0 === t
         ? null
         : { direction: e > 0 ? "up" : "down", label: C.intl.formatToPlainString(J.default["h+LUpk"], { percent: t }) };
 }
-function l5(e) {
-    return l7(null != e.plays_trend_pct ? 100 * e.plays_trend_pct : null);
+function l7(e) {
+    return l5(null != e.plays_trend_pct ? 100 * e.plays_trend_pct : null);
 }
 var ne = l(633099);
 function nt(e) {
@@ -2824,10 +2824,10 @@ function nl(e) {
         "aria-label":
             ((t = n.unique_listeners),
             C.intl.formatToPlainString(J.default.AzIhRB, { count: t, trend: l4, countHook: l9 })),
-        children: (0, i.jsx)(t7.Ay, {
+        children: (0, i.jsx)(t5.Ay, {
             users: d,
             guildId: l,
-            size: t7.DN.SIZE_24,
+            size: t5.DN.SIZE_24,
             max: d.length,
             count: n.unique_listeners,
             hideMoreUsers: o <= 0,
@@ -2896,7 +2896,7 @@ function ni(e) {
 function ns(e) {
     var t;
     let { guildId: l, isCompact: n, canShowEmbed: s, song: a } = e,
-        r = l7(a.plays_change_percent);
+        r = l5(a.plays_change_percent);
     return (0, i.jsxs)("div", {
         className: j()(ne.yp, { [ne.Fl]: n }),
         children: [
@@ -2971,7 +2971,7 @@ function nu(e) {
             [c, u],
         );
     if (0 === a.ranked_artists.length) return null;
-    let x = l5(a);
+    let x = l7(a);
     return (0, i.jsxs)("div", {
         className: no.U,
         children: [
@@ -3718,7 +3718,7 @@ function nV(e) {
         );
     if (0 === r.ranked_songs.length) return null;
     let g = r.ranked_songs.find((e) => e.track_external_id === d) ?? null,
-        p = l5(r);
+        p = l7(r);
     return (0, i.jsxs)("div", {
         className: no.U,
         children: [
@@ -3794,8 +3794,8 @@ var n4 = l(890497),
     n3 = l(734057),
     n9 = l(317525),
     n8 = l(576705),
-    n7 = l(661191),
-    n5 = l(44167);
+    n5 = l(661191),
+    n7 = l(44167);
 l(321073);
 var ie = l(485845),
     it = l(136722),
@@ -4374,7 +4374,7 @@ let ib = {
         View: function (e) {
             let t,
                 l,
-                n = (0, n5.n)(),
+                n = (0, n7.n)(),
                 a = (0, D.bG)(
                     [n3.A, n8.A],
                     () => {
@@ -4474,8 +4474,8 @@ let ib = {
         Edit: function (e) {
             let { cancel: t } = e,
                 l = (0, D.bG)([tD.A], () => tD.A.getGuildId()),
-                n = n7.default.castGuildIdAsEveryoneGuildRoleId(l),
-                a = (0, n5.n)(),
+                n = n5.default.castGuildIdAsEveryoneGuildRoleId(l),
+                a = (0, n7.n)(),
                 r = (0, D.bG)([n3.A], () => (null != a ? n3.A.getChannel(a) : void 0), [a]),
                 d = (0, D.bG)([n8.A], () => null != r && n8.A.can(ty.xBc.MANAGE_ROLES, r), [r]),
                 o = (0, D.bG)([n9.A], () => (null == l ? ix : n9.A.getSortedRoles(l).filter((e) => e.id !== n)), [
