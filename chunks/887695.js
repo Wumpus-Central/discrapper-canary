@@ -64,8 +64,8 @@ function f(e) {
             [d, o],
         ),
         {
-            dispatch: E,
-            getItemProps: h,
+            dispatch: h,
+            getItemProps: E,
             getRowProps: I,
             getContainerProps: p,
         } = (0, a.A)({
@@ -76,7 +76,7 @@ function f(e) {
             autoFocusElement: !1,
             useVirtualFocus: !0,
         }),
-        { gridContainerProps: A, handleGridContainerKeyDown: x } = i.useMemo(() => {
+        { gridContainerProps: A, handleGridContainerKeyDown: y } = i.useMemo(() => {
             let e = p();
             return { gridContainerProps: e, handleGridContainerKeyDown: e.onKeyDown };
         }, [p]);
@@ -88,11 +88,11 @@ function f(e) {
             return (window.addEventListener("mousemove", e), () => window.removeEventListener("mousemove", e));
         }, []),
         {
-            gridDispatch: E,
-            getItemProps: h,
+            gridDispatch: h,
+            getItemProps: E,
             getRowProps: I,
             gridContainerProps: A,
-            handleGridContainerKeyDown: x,
+            handleGridContainerKeyDown: y,
             isUsingKeyboardNavigation: u,
         }
     );
@@ -177,8 +177,8 @@ n.d(
                     getItemProps: u,
                     getRowProps: m,
                     gridContainerProps: g,
-                    handleGridContainerKeyDown: E,
-                    isUsingKeyboardNavigation: h,
+                    handleGridContainerKeyDown: h,
+                    isUsingKeyboardNavigation: E,
                 } = f({
                     columnCounts: t,
                     gridNavigatorId: r,
@@ -204,8 +204,8 @@ n.d(
                     getItemProps: u,
                     getRowProps: m,
                     gridContainerProps: g,
-                    handleGridContainerKeyDown: E,
-                    isUsingKeyboardNavigation: h,
+                    handleGridContainerKeyDown: h,
+                    isUsingKeyboardNavigation: E,
                 }
             );
         },
@@ -275,7 +275,14 @@ n.d(
                                 }
                                 m++;
                             })(i.items, i.categoryInfo.type, n?.has(`${i.key}`) ?? !1);
-                return { expressionsGrid: u, rowCount: d, rowCountBySection: c, columnCounts: o, gutterWidth: i };
+                return {
+                    expressionsGrid: u,
+                    rowCount: d,
+                    rowCountBySection: c,
+                    columnCounts: o,
+                    gutterWidth: i,
+                    maxColumns: e,
+                };
             }, [t, n, s, a, r, l]);
         },
     },

@@ -25,36 +25,38 @@ n.d(
     {},
     {
         lG: function (e, t, n, i, a) {
-            let s = t.reduce((t, s) => {
-                    var d;
-                    let _, A, f, h, I, p;
-                    return (
-                        E(a, i?.id),
-                        (t[s.soundId] =
-                            ((d = e.toLocaleLowerCase()),
-                            (_ = 0),
-                            (A = (0, c._9)(s).toLocaleLowerCase()),
-                            (f = null != s.emojiId ? l.Ay.getCustomEmojiById(s.emojiId) : null),
-                            (I =
-                                null != (h = null != s.emojiName ? o.Ay.convertSurrogateToName(s.emojiName, !1) : null)
-                                    ? o.Ay.getByName(h)
-                                    : null),
-                            (p = null != f ? [f.name] : (I?.names ?? [])),
-                            d === A && (_ += 8),
-                            p.includes(d) && (_ += 7),
-                            A.startsWith(d) && (_ += 6),
-                            p.some((e) => e.startsWith(d)) && (_ += 5),
-                            A.endsWith(d) && (_ += 4),
-                            p.some((e) => e.endsWith(d)) && (_ += 3),
-                            r()(d, A) && (_ += 2),
-                            p.some((e) => r()(d, e)) && (_ += 1),
-                            _ > 0 && (0, u.Ir)(n, s, i) && (_ += 100),
-                            _)),
-                        t
-                    );
-                }, {}),
-                d = t.filter((e) => s[e.soundId] > 0).sort((e, t) => s[t.soundId] - s[e.soundId]);
-            return (A(d, a, i?.id, e), d);
+            let s,
+                d =
+                    ((s = t.reduce((t, a) => {
+                        var s;
+                        let d, _, E, A, f, h;
+                        return (
+                            (t[a.soundId] =
+                                ((s = e.toLocaleLowerCase()),
+                                (d = 0),
+                                (_ = (0, c._9)(a).toLocaleLowerCase()),
+                                (E = null != a.emojiId ? l.Ay.getCustomEmojiById(a.emojiId) : null),
+                                (f =
+                                    null !=
+                                    (A = null != a.emojiName ? o.Ay.convertSurrogateToName(a.emojiName, !1) : null)
+                                        ? o.Ay.getByName(A)
+                                        : null),
+                                (h = null != E ? [E.name] : (f?.names ?? [])),
+                                s === _ && (d += 8),
+                                h.includes(s) && (d += 7),
+                                _.startsWith(s) && (d += 6),
+                                h.some((e) => e.startsWith(s)) && (d += 5),
+                                _.endsWith(s) && (d += 4),
+                                h.some((e) => e.endsWith(s)) && (d += 3),
+                                r()(s, _) && (d += 2),
+                                h.some((e) => r()(s, e)) && (d += 1),
+                                d > 0 && (0, u.Ir)(n, a, i) && (d += 100),
+                                d)),
+                            t
+                        );
+                    }, {})),
+                    t.filter((e) => s[e.soundId] > 0).sort((e, t) => s[t.soundId] - s[e.soundId]));
+            return (t.length > 0 && E(a, i?.id), A(d, a, i?.id, e), d);
         },
     },
 );
