@@ -67,7 +67,7 @@ let d = new Set(["darwin", "linux", "win32", "ios", "android"]),
                 let e = [...this._metrics];
                 r.Bo.post({
                     url: o.Rsh.METRICS_V2,
-                    body: { metrics: e, client_info: { built_at: "1796416191876", build_number: "687253" } },
+                    body: { metrics: e, client_info: { built_at: "1796416246065", build_number: "687256" } },
                     retries: 1,
                     rejectWithError: !0,
                 }).catch((t) => {
