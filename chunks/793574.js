@@ -653,6 +653,7 @@ var i,
         (i.GUILD_ONBOARDING = "guild onboarding"),
         (i.USER_PROFILE_APPLICATION_WIDGET = "user profile application widget"),
         (i.SLAYER_STOREFRONT_PAYMENT_MODAL = "slayer storefront payment modal"),
+        (i.GAME_EXIT_PROMO_PANEL = "game exit promo panel"),
         (i.SLAYER_STOREFRONT_CARD_PURCHASE_BUTTON = "slayer storefront card purchase button"),
         (i.SLAYER_STOREFRONT_CARD_GIFT_BUTTON = "slayer storefront card gift button"),
         (i.SLAYER_STOREFRONT_PRODUCT_DETAILS_MODAL_PURCHASE_BUTTON =

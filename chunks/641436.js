@@ -4,50 +4,49 @@ var l = n(582128),
     u = n(597758),
     o = n(412260),
     a = n(316511);
+function c(e) {
+    l.useEffect(() => {
+        (0, u.BE)();
+    }, []);
+    let t = (0, r.bG)([o.A, i.A], () => {
+            let t = e();
+            if (null == t) return null;
+            let n = t.promotionId,
+                l = o.A.getMarketingPromotionForEligibility(n);
+            return (0, a.A)(l, i.A) ? t : null;
+        }),
+        n = (0, r.bG)([o.A], () => o.A.getMarketingPromotionForEligibility(t?.promotionId ?? "")),
+        c = n?.endDate,
+        s = l.useMemo(() => {
+            let e = { endDate: c, expired: !1 },
+                t = { endDate: c, expired: !0 };
+            return () => (null != c && c.getTime() <= Date.now() ? t : e);
+        }, [c]),
+        d = l.useCallback(
+            (e) => {
+                let t;
+                if (null == c) return () => {};
+                let n = c.getTime(),
+                    l = n - Date.now();
+                if (l <= 0 || l >= 864e5) return () => {};
+                let r = () => {
+                    let l = n - Date.now();
+                    l > 0 ? (t = setTimeout(r, l)) : e();
+                };
+                return ((t = setTimeout(r, l)), () => clearTimeout(t));
+            },
+            [c],
+        );
+    return l.useSyncExternalStore(d, s, s).expired ? null : t;
+}
 n.d(
     t,
     {},
     {
+        CR: c,
         Th: 864e5,
         uF: function (e) {
-            var t;
-            let n, c, s, d, f;
-            return (
-                (t = () => o.A.getMarketingComponentBySurface(e)),
-                l.useEffect(() => {
-                    (0, u.BE)();
-                }, []),
-                (n = (0, r.bG)([o.A, i.A], () => {
-                    let e = t();
-                    if (null == e) return null;
-                    let n = e.promotionId,
-                        l = o.A.getMarketingPromotionForEligibility(n);
-                    return (0, a.A)(l, i.A) ? e : null;
-                })),
-                (c = (0, r.bG)([o.A], () => o.A.getMarketingPromotionForEligibility(n?.promotionId ?? ""))),
-                (s = c?.endDate),
-                (d = l.useMemo(() => {
-                    let e = { endDate: s, expired: !1 },
-                        t = { endDate: s, expired: !0 };
-                    return () => (null != s && s.getTime() <= Date.now() ? t : e);
-                }, [s])),
-                (f = l.useCallback(
-                    (e) => {
-                        let t;
-                        if (null == s) return () => {};
-                        let n = s.getTime(),
-                            l = n - Date.now();
-                        if (l <= 0 || l >= 864e5) return () => {};
-                        let r = () => {
-                            let l = n - Date.now();
-                            l > 0 ? (t = setTimeout(r, l)) : e();
-                        };
-                        return ((t = setTimeout(r, l)), () => clearTimeout(t));
-                    },
-                    [s],
-                )),
-                l.useSyncExternalStore(f, d, d).expired ? null : n
-            );
+            return c(() => o.A.getMarketingComponentBySurface(e));
         },
     },
 );

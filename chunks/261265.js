@@ -1,44 +1,62 @@
-var i = n(439372),
-    r = n(826673),
-    a = n(68656),
-    s = n(638142),
-    l = n(11044),
-    o = n(153488),
-    d = n(832163),
-    c = n(716761),
-    u = n(301270),
-    _ = n(437614),
-    E = n(13981),
-    A = n(652215);
-class f extends i.A {
+var i = n(517352),
+    r = n(439372),
+    a = n(826673),
+    s = n(68656),
+    l = n(638142),
+    o = n(11044),
+    d = n(412260),
+    c = n(153488),
+    u = n(832163),
+    _ = n(716761),
+    E = n(301270),
+    A = n(566365),
+    f = n(437614),
+    h = n(13981),
+    I = n(652215);
+class p extends r.A {
+    exitSequence = 0;
     actions = {
-        LOGOUT: () => (0, E.ik)({ type: "logout" }),
+        LOGOUT: () => {
+            (this.exitSequence++, (0, A.xZ)(), (0, h.ik)({ type: "logout" }));
+        },
         RUNNING_GAMES_CHANGE: (e) => this.handleRunningGamesChange(e),
     };
-    handleRunningGamesChange = (e) => {
+    handleRunningGamesChange = async (e) => {
         let { added: t, removed: n } = e;
-        if ((t.length > 0 && (0, E.ik)({ type: "game_launched" }), null == E.M6.getState().campaignId))
-            for (let e of n) {
-                let t = d.A.getApplicationIdFromDetectableId(e.id) ?? e.id,
-                    n = (0, u.CG)(t);
-                if (null == n) continue;
-                let i = o.A.hasConsented(A.YAq.PERSONALIZATION)
-                    ? s.Ay.isDetectionEnabled(e)
-                        ? (0, r.k8)(n.dismissibleContent)
-                            ? _.Lp.ALREADY_DISMISSED
-                            : (0, a.P3)(n.dismissibleContent)
-                              ? _.Lp.NEW_USER
-                              : null
-                        : _.Lp.DETECTION_DISABLED
-                    : _.Lp.NO_PERSONALIZATION_CONSENT;
-                if (null != i) {
-                    (0, c.X)(A.HAw.SLAYER_STOREFRONT_GAME_EXIT_PROMO_SKIPPED, n, { type: i });
-                    continue;
-                }
-                ((0, l.N)(n.imageUrl), null != n.logoUrl && (0, l.N)(n.logoUrl), (0, E.sC)(n.id));
-                return;
+        if (0 === t.length && 0 === n.length) return;
+        let r = ++this.exitSequence;
+        (t.length > 0 && (0, h.ik)({ type: "game_launched" }), n.length > 0 && (0, A.ov)());
+        let { campaign: p, wasShown: m } = h.M6.getState();
+        if (null != p) {
+            if (null == p.marketingComponent || m || 0 === n.length) return;
+            (0, h.ik)({ type: "replaced" });
+        }
+        let g = d.A.getMarketingComponentsBySurfaceAcrossPromotions(i.oW.GAME_EXIT_PANEL).length > 0;
+        for (let e of n) {
+            let t = g ? await (0, A.jM)(e) : null;
+            if (r !== this.exitSequence || null != h.M6.getState().campaign) return;
+            let n = null != t ? (0, A.Mt)(t) : null,
+                i = null != n ? (0, A.Qj)(n) : (0, E.CG)(u.A.getApplicationIdFromDetectableId(e.id) ?? e.id);
+            if (null == i) continue;
+            let d = c.A.hasConsented(I.YAq.PERSONALIZATION)
+                ? l.Ay.isDetectionEnabled(e)
+                    ? null == i.marketingComponent && (0, a.k8)(i.dismissibleContent)
+                        ? f.Lp.ALREADY_DISMISSED
+                        : (0, s.P3)(i.dismissibleContent)
+                          ? f.Lp.NEW_USER
+                          : null
+                    : f.Lp.DETECTION_DISABLED
+                : f.Lp.NO_PERSONALIZATION_CONSENT;
+            if (null != d) {
+                (0, _.X)(I.HAw.SLAYER_STOREFRONT_GAME_EXIT_PROMO_SKIPPED, i, { type: d });
+                continue;
             }
+            ((0, o.N)(i.imageUrl),
+                null != i.logoUrl && (0, o.N)(i.logoUrl),
+                null != i.marketingComponent ? (0, h.SS)(i) : (0, h.sC)(i.id));
+            return;
+        }
     };
 }
-let h = new f();
-n.d(t, {}, { A: h });
+let m = new p();
+n.d(t, {}, { A: m });
