@@ -39,7 +39,7 @@ let T = a.memo(function (e) {
         tabIndex: -1,
         className: z.nM,
         children: [
-            (0, i.jsx)(v.A, { iconUrl: n.iconUrl, size: 40, fallback: "guild" }),
+            (0, i.jsx)(v.A, { iconUrl: n.iconUrl, size: 40, fallback: "guild", radius: "sm" }),
             (0, i.jsxs)(r.B, {
                 gap: 0,
                 className: z.qg,
