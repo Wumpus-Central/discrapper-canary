@@ -63,7 +63,8 @@ n.d(
     t,
     {},
     {
-        b: function (e) {
+        FM: ["server", "game", "connection"],
+        br: function (e) {
             try {
                 if (
                     !d(e) ||
@@ -127,6 +128,13 @@ n.d(
                 return A("invalid_card");
             }
         },
-        l: c,
+        lH: c,
+        oF: function (e) {
+            return (
+                ("server" === e.type && "server_row" === e.layout.type) ||
+                ("game" === e.type && "game_card" === e.layout.type) ||
+                ("connection" === e.type && "post" === e.layout.type)
+            );
+        },
     },
 );

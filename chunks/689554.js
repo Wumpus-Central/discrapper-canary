@@ -3,7 +3,7 @@ var i = n(129230),
     r = n(435713),
     a = n(596720),
     s = n(652215);
-function l(e) {
+function l(e, t) {
     switch (e.type) {
         case a.Mm.MESSAGE:
             if (e.data.channel_type === s.rbe.GUILD_ANNOUNCEMENT) return "announcement";
@@ -17,7 +17,7 @@ function l(e) {
         case a.Mm.RECOMMENDED_GUILDS:
             return "recommended_guilds";
         case a.Mm.DISCOVER_ITEM:
-            return "discover_item";
+            return t.slice(0, t.indexOf(":"));
     }
 }
 n.d(
@@ -31,11 +31,11 @@ n.d(
                 o = [];
             (e.unreadFeedItems.forEach((e) => {
                 let n = (0, r.v)(e);
-                null != n && (t.push(n), a.push(l(e)));
+                null != n && (t.push(n), a.push(l(e, n)));
             }),
                 e.readFeedItems.forEach((e) => {
                     let t = (0, r.v)(e);
-                    null != t && (n.push(t), o.push(l(e)));
+                    null != t && (n.push(t), o.push(l(e, t)));
                 }),
                 i.default.track(s.HAw.FEED_LOADED, {
                     ...e.newTrackingProps,

@@ -25,7 +25,7 @@ n.d(
     {
         VS: function (e) {
             let { enabled: t } = l.getConfig({ location: e }),
-                n = (0, a.HF)(e);
+                n = (0, a.Sv)();
             return t || n;
         },
         sE: function (e) {

@@ -12,7 +12,7 @@ n.d(
             let t = e.data?.item;
             if (null == t || "object" != typeof t || !("id" in t) || !("type" in t)) return null;
             let { id: n, type: a } = t;
-            return "string" == typeof n && "string" == typeof a && (0, i.l)(n, a) ? n : null;
+            return "string" == typeof n && "string" == typeof a && (0, i.lH)(n, a) ? n : null;
         },
     },
 );
