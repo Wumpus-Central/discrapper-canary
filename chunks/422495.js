@@ -1574,7 +1574,15 @@ let t7 = (e) => {
                   ],
               });
     },
-    t6 = ["ignore_users", "block_users", "leave_guild", "delete_message", "deauthorize_app", "share_with_parents"],
+    t6 = [
+        "ignore_users",
+        "block_users",
+        "leave_guild",
+        "leave_voice_call",
+        "delete_message",
+        "deauthorize_app",
+        "share_with_parents",
+    ],
     le = ["user_urf", "message_urf", "guild_urf", "media_takedown"];
 function lt(e, t) {
     let { elements: l } = e;
