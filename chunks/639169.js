@@ -174,6 +174,7 @@ let l = new Set([
         "i7",
         "irpf90",
         "json",
+        "jsonc",
         "java",
         "jsp",
         "javascript",
