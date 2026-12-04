@@ -1,6 +1,7 @@
 e.exports = {
     kL: "container_K7aN4Z",
     AA: "mobileContainer_K7aN4Z",
+    Kt: "editorScroller_K7aN4Z",
     sV: "editorBody_K7aN4Z",
     uW: "section_K7aN4Z",
     WA: "resetButton_K7aN4Z",

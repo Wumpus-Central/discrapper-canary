@@ -247,10 +247,15 @@
     width: 100%
 }
 
+.editorScroller_K7aN4Z {
+    scroll-padding-bottom: var(--space-4)
+}
+
 .editorBody_K7aN4Z {
     gap: 32px;
     margin-top: 16px;
-    padding-inline: var(--space-12) calc(var(--space-12) - 8px)
+    padding-inline: var(--space-12) calc(var(--space-12) - 8px);
+    padding-bottom: var(--space-4)
 }
 
 .editorBody_K7aN4Z,
@@ -867,4 +872,4 @@
     }
 }
 
-/*# sourceMappingURL=226867.e8e787df73a59037.css.map*/
+/*# sourceMappingURL=226867.d9daa7dd875e3be5.css.map*/

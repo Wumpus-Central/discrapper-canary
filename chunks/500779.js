@@ -41,10 +41,10 @@ var s,
     $ = n(253932),
     w = n(74396),
     W = n(385803),
-    X = n(818348),
-    F = (((s = {}).RESET_BUTTON = "reset_button"), (s.EDITOR_CLOSE = "editor_close"), s);
-function K(e) {
-    return (0, V.M)(e) ? X.NJ.DARK : X.NJ.LIGHT;
+    K = n(818348),
+    X = (((s = {}).RESET_BUTTON = "reset_button"), (s.EDITOR_CLOSE = "editor_close"), s);
+function F(e) {
+    return (0, V.M)(e) ? K.NJ.DARK : K.NJ.LIGHT;
 }
 function z(e) {
     let t = $.eh.getSetting(),
@@ -55,7 +55,7 @@ function z(e) {
     ((0, O.GQ)(e), n && (0, G.S8)());
 }
 function Q() {
-    let e = K(R.A.theme);
+    let e = F(R.A.theme);
     e !== R.A.theme && z(e);
 }
 function Y(e, t, n) {
@@ -590,21 +590,21 @@ function eN(e, t) {
 }
 function eb() {
     let e = (0, o.bG)([R.A], () => R.A.theme),
-        t = (0, eC.M)(e) ? X.NJ.ASH : X.NJ.LIGHT,
+        t = (0, eC.M)(e) ? K.NJ.ASH : K.NJ.LIGHT,
         n = [
             {
                 name: "",
-                value: X.NJ.ASH,
+                value: K.NJ.ASH,
                 icon: ep.ThemeDarkIcon,
-                className: eN(t, X.NJ.ASH),
+                className: eN(t, K.NJ.ASH),
                 tooltip: ed.intl.string(eu.default["Dk+OWY"]),
                 tooltipAriaLabel: ed.intl.string(eu.default["Dk+OWY"]),
             },
             {
                 name: "",
-                value: X.NJ.LIGHT,
+                value: K.NJ.LIGHT,
                 icon: eA.ThemeLightIcon,
-                className: eN(t, X.NJ.LIGHT),
+                className: eN(t, K.NJ.LIGHT),
                 tooltip: ed.intl.string(eu.default["5vlJkY"]),
                 tooltipAriaLabel: ed.intl.string(eu.default["5vlJkY"]),
             },
@@ -997,7 +997,7 @@ function ew(e) {
                         resetBaseTheme: i,
                     } = B(t, e);
                     (U.k.getState().setAll({ colors: n, gradientAngle: s, chassisMixAmount: l }),
-                        "reset_button" === t ? z(K(i ?? R.A.theme)) : (0, O.XG)());
+                        "reset_button" === t ? z(F(i ?? R.A.theme)) : (0, O.XG)());
                     let a = $.eh.getSetting().backgroundGradientPresetId;
                     null != a && (0, G.bc)(a);
                 },
@@ -1033,7 +1033,7 @@ function ew(e) {
     async function L() {
         ((h.current = !0),
             await (0, A.u_)({
-                theme: K(y),
+                theme: F(y),
                 customUserThemeSettings: { colors: x, gradientColorStops: [], gradientAngle: f, baseMix: g },
             }),
             (0, q.Yl)(x, g, f, y, I),
@@ -1045,12 +1045,12 @@ function ew(e) {
     let P = x.length > 0;
     i.useEffect(
         () => () => {
-            h.current || r(F.EDITOR_CLOSE);
+            h.current || r(X.EDITOR_CLOSE);
         },
         [r],
     );
     let J = (0, D.G)(),
-        V = K(y);
+        V = F(y);
     return (
         i.useEffect(() => {
             J ? (0, O.XG)() : y !== V && z(V);
@@ -1072,6 +1072,7 @@ function ew(e) {
             "data-app-right-panel": !a,
             children: [
                 (0, l.jsx)(p.Ip, {
+                    className: eI.Kt,
                     children: (0, l.jsxs)("div", {
                         className: eI.sV,
                         children: [
@@ -1129,7 +1130,7 @@ function ew(e) {
                                     (0, l.jsx)(d.$, {
                                         variant: "secondary",
                                         onClick: function () {
-                                            (r(F.RESET_BUTTON), (0, q.G_)());
+                                            (r(X.RESET_BUTTON), (0, q.G_)());
                                         },
                                         disabled: u,
                                         text: ed.intl.string(ed.t.yBZMsQ),
