@@ -1,7 +1,7 @@
 var p = e(951178),
     a = e(258576),
     i = e(792996);
-let r = {
+let d = {
         [p.q7.APP_CHANNEL]: "app",
         [p.q7.VOICE_CHANNEL]: "app",
         [p.q7.ACTIVITY]: "app",
@@ -11,31 +11,24 @@ let r = {
         [p.q7.APPLICATION_COMMANDS]: "bot",
         [p.q7.AUTOMOD]: "automod",
     },
-    l = ["app", "overlay", "profile_widget", "bot", "automod"],
-    n = 221552 == e.j ? ["app", "bot", "profile_widget", "overlay", "automod"] : null;
-function d(t, o) {
-    let e = new Set(t.map((t) => r[t]));
-    return o.filter((t) => e.has(t));
-}
-let u = {
-    app: a.default.BM4Ymz,
-    overlay: a.default["0mGHfU"],
-    profile_widget: a.default.Jipr29,
-    bot: a.default.EbvC13,
-    automod: a.default.tiMvei,
-};
+    l = ["app", "bot", "profile_widget", "overlay", "automod"],
+    r = {
+        app: a.default.BM4Ymz,
+        overlay: a.default["0mGHfU"],
+        profile_widget: a.default.Jipr29,
+        bot: a.default.EbvC13,
+        automod: a.default.tiMvei,
+    };
 e.d(
     o,
     {},
     {
         T8: function (t) {
-            return i.intl.string(u[t]);
-        },
-        Y$: function (t) {
-            return d(t, l);
+            return i.intl.string(r[t]);
         },
         bQ: function (t) {
-            return d(t, n)[0] ?? null;
+            let o;
+            return ((o = new Set(t.map((t) => d[t]))), l.filter((t) => o.has(t)))[0] ?? null;
         },
     },
 );
