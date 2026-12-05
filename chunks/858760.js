@@ -1,9 +1,13 @@
 var i = n(574381);
 let r = (0, n(945810).mj)({
-    name: "2026-07-desktop-channel-tabs",
+    name: "2026-12-desktop-channel-tabs",
     kind: "user",
     defaultConfig: { enabled: !1, newTabExperience: "popout" },
-    variations: { 1: { enabled: !0, newTabExperience: "popout" }, 2: { enabled: !0, newTabExperience: "friends" } },
+    variations: {
+        0: { enabled: !1, newTabExperience: "popout" },
+        1: { enabled: !0, newTabExperience: "popout" },
+        2: { enabled: !0, newTabExperience: "friends" },
+    },
 });
 n.d(
     t,
