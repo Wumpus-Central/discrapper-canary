@@ -2140,15 +2140,20 @@ let ts = new ta(l.h, {
                     n = null != e && Date.now() - parseInt(e, 10) < 6e4;
                 if (
                     (s.w.remove("discord_watchdog_restart_timestamp"),
-                    window?.performance?.getEntriesByType?.("navigation")?.[0]?.type === "reload" ||
+                    (!(
+                        window?.performance?.getEntriesByType?.("navigation")?.[0]?.type === "reload" ||
                         n ||
                         i ||
-                        (await e6?.processUtils?.getLastCrash?.())?.rendererCrashReason != null ||
-                        !e4)
-                ) {
+                        (await e6?.processUtils?.getLastCrash?.())?.rendererCrashReason != null
+                    ) &&
+                        e4) ||
+                        0)
+                )
+                    (g.A.setLastSessionVoiceChannelId(null != r ? r : null), o.default.selectVoiceChannel(null));
+                else {
                     let e = p.A.getChannel(r);
                     null != e && ((t = { guildId: e.getGuildId(), channelId: r }), (0, E.A)(r));
-                } else (g.A.setLastSessionVoiceChannelId(null != r ? r : null), o.default.selectVoiceChannel(null));
+                }
             }
             ($.update(t, !0), (e4 = !1), (te = null));
         })(e);

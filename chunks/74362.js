@@ -42,7 +42,7 @@ var c = n(626584),
     A = n(317525),
     f = n(71393),
     h = n(661191),
-    I = n(225123);
+    I = n(35425);
 let p = new c.A("EntityVersionsManager");
 class m extends l.A {
     actions = { GUILD_CREATE: S, DELETED_ENTITY_IDS: g };
