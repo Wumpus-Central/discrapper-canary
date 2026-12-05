@@ -398,6 +398,7 @@ function er(e) {
             ariaLabel: e4,
             tooltipLabel: e4,
             hideTooltip: eB,
+            className: !es && (eB || ew || eN) ? _.jN : void 0,
             shortcut: c.TJ.MUTE,
             buttonSize: O[w],
             clickableProps: {
