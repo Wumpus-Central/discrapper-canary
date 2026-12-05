@@ -334,6 +334,7 @@ async function A(e) {
                             n.e(490449),
                             n.e(878504),
                             n.e(104864),
+                            n.e(12592),
                             n.e(487458),
                             n.e(938177),
                             n.e(93012),
@@ -583,6 +584,7 @@ async function A(e) {
                             n.e(121435),
                             n.e(724303),
                             n.e(229787),
+                            n.e(141049),
                             n.e(495786),
                             n.e(332470),
                             n.e(422891),
@@ -641,6 +643,7 @@ async function A(e) {
                             n.e(360781),
                             n.e(8563),
                             n.e(509793),
+                            n.e(83835),
                             n.e(831145),
                             n.e(187856),
                             n.e(636373),
@@ -840,10 +843,12 @@ async function A(e) {
                             n.e(963333),
                             n.e(946430),
                             n.e(350949),
+                            n.e(308651),
                             n.e(655552),
                             n.e(91120),
                             n.e(662829),
                             n.e(582486),
+                            n.e(752516),
                             n.e(639163),
                             n.e(86467),
                             n.e(664430),
@@ -869,6 +874,7 @@ async function A(e) {
                             n.e(571294),
                             n.e(154791),
                             n.e(966048),
+                            n.e(706443),
                             n.e(443256),
                             n.e(247339),
                             n.e(849113),
@@ -881,21 +887,24 @@ async function A(e) {
                             n.e(621351),
                             n.e(825650),
                             n.e(781324),
+                            n.e(469709),
+                            n.e(886542),
                             n.e(561065),
                             n.e(421778),
-                            n.e(247290),
+                            n.e(980614),
                             n.e(659624),
                             n.e(318035),
                             n.e(963172),
                             n.e(787320),
                             n.e(634786),
+                            n.e(373267),
                             n.e(239367),
                             n.e(124981),
                             n.e(272887),
                             n.e(242670),
                             n.e(803410),
-                            n.e(218480),
                             n.e(608476),
+                            n.e(235683),
                             n.e(237946),
                             n.e(295841),
                             n.e(550260),
@@ -953,19 +962,20 @@ async function A(e) {
         throw (g?.(), e);
     }
 }
-function f() {
-    if (0 === E.size) return;
-    let e = d.default.getCurrentUser();
-    for (let t of E) {
-        let n =
-            null != e &&
+function f(e) {
+    let { onClosed: t } = e;
+    if (0 === E.size) return void t?.();
+    let n = d.default.getCurrentUser();
+    for (let e of E) {
+        let i =
+            null != n &&
             (function (e) {
                 let t = c.h.length,
                     n = e.indexOf(":", t);
                 return -1 !== n ? e.slice(t, n) : e.slice(t);
-            })(t) === String(e.id);
-        (0, u.A)(n, () => {
-            ((0, s.Oo)(t), E.delete(t));
+            })(e) === String(n.id);
+        (0, u.A)(i, () => {
+            ((0, s.Oo)(e), E.delete(e), 0 === E.size && t?.());
         });
     }
 }

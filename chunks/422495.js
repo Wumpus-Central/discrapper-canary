@@ -845,7 +845,7 @@ let e1 = (e) => {
 };
 var e3 = l(486020),
     e4 = l(695451);
-let e9 = (e) => {
+let e2 = (e) => {
     let { entry: t } = e,
         { id: l, icon: a, name: i } = t,
         s = e3.Ay.getGuildIconURL({ id: l, icon: a, size: 32 }) ?? void 0;
@@ -872,20 +872,20 @@ let e9 = (e) => {
         ],
     });
 };
-var e2 = l(120337);
+var e9 = l(120337);
 let e8 = (e) => {
     let { guild: t } = e;
     return (0, n.jsxs)("div", {
-        className: e2.kL,
+        className: e9.kL,
         children: [
-            (0, n.jsx)(p.D, { className: e2.wx, variant: "heading-xs/medium", children: E.intl.string(E.t["0ox7Hq"]) }),
+            (0, n.jsx)(p.D, { className: e9.wx, variant: "heading-xs/medium", children: E.intl.string(E.t["0ox7Hq"]) }),
             (0, n.jsx)("div", {
-                className: e2.bo,
+                className: e9.bo,
                 children: (0, n.jsxs)("div", {
-                    className: e2.OA,
+                    className: e9.OA,
                     children: [
                         (0, n.jsx)("div", {
-                            className: e2.$f,
+                            className: e9.$f,
                             children: (0, n.jsx)(eZ.Ay, { guild: t, size: eZ.Ay.Sizes.LARGE }),
                         }),
                         (0, n.jsx)("div", {
@@ -1521,7 +1521,7 @@ function t0(e) {
 var t1 = l(778712),
     t3 = l(730134),
     t4 = l(243899);
-let t9 = (e) => {
+let t2 = (e) => {
     let { user: t } = e;
     return (0, n.jsxs)("div", {
         className: t4.kL,
@@ -1554,7 +1554,7 @@ let t9 = (e) => {
         ],
     });
 };
-var t2 = l(766529),
+var t9 = l(206181),
     t8 = l(287809),
     t5 = l(818972);
 let t7 = (e) => {
@@ -1570,7 +1570,7 @@ let t7 = (e) => {
                           variant: "heading-xs/medium",
                           children: E.intl.string(E.t.SpsnDY),
                       }),
-                      (0, n.jsx)(t2.u, { widget: t, user: a, allowEditing: !1, disableInteraction: !0 }),
+                      (0, n.jsx)(t9.u, { widget: t, user: a, allowEditing: !1, disableInteraction: !0 }),
                   ],
               });
     },
@@ -1828,7 +1828,7 @@ let ln = (e) => {
                     null != lt(t, "message_preview") &&
                         ("message" === l.name || "first_dm" === l.name || "report_to_mod_message" === l.name) &&
                         (0, n.jsx)(tv, { message: l.record }),
-                    null != lt(t, "user_preview") && "user" === l.name ? (0, n.jsx)(t9, { user: l.record }) : null,
+                    null != lt(t, "user_preview") && "user" === l.name ? (0, n.jsx)(t2, { user: l.record }) : null,
                     null != lt(t, "widget_preview") && "widget" === l.name
                         ? (0, n.jsx)(t7, { widget: l.widget, userId: l.user_id })
                         : null,
@@ -1914,7 +1914,7 @@ let ln = (e) => {
                         (0, n.jsx)(e1, { entry: l.record }),
                     null != lt(t, "guild_discovery_preview") &&
                         "guild_discovery" === l.name &&
-                        (0, n.jsx)(e9, { entry: l.record }),
+                        (0, n.jsx)(e2, { entry: l.record }),
                     null != lt(t, "app_preview") && "application" === l.name && (0, n.jsx)(Q, { entry: l.record }),
                     null != T && (0, n.jsx)(tf, { element: T, onChange: es, state: Y }),
                     le.includes(l.name) && null != P && (0, n.jsx)(ek, { element: P, onChange: er, state: J }),

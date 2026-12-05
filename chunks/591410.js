@@ -147,8 +147,9 @@ let L = Object.assign(
                 index: F,
                 trailingContent: z,
                 interactiveLinks: B = !1,
+                className: H,
             } = e,
-            H = (function (e) {
+            K = (function (e) {
                 let { trackUserProfileAction: t } = (0, W.NJ)(),
                     { user: n, widget: r, cta: s } = e,
                     o = (0, d.bG)([w.default], () => w.default.getId()) === n.id,
@@ -219,10 +220,10 @@ let L = Object.assign(
                     headerTitle: M,
                 };
             })(e),
-            K = (0, C.A)(t.id, n.applicationId),
-            q = e.rendererProps ?? K,
-            Y = (0, T.A)(n.applicationId, H.isCurrentUser),
-            J = (function (e, t) {
+            q = (0, C.A)(t.id, n.applicationId),
+            Y = e.rendererProps ?? q,
+            J = (0, T.A)(n.applicationId, K.isCurrentUser),
+            V = (function (e, t) {
                 let { pending: n, refresh: l } = (0, N.A)(e);
                 return t
                     ? (0, i.jsx)(p.Dr, {
@@ -233,8 +234,8 @@ let L = Object.assign(
                           action: l,
                       })
                     : null;
-            })(n.applicationId, !0 === Y && !0 !== U),
-            V =
+            })(n.applicationId, !0 === J && !0 !== U),
+            X =
                 B ||
                 (function (e) {
                     let { disableInteraction: t } = e;
@@ -242,9 +243,9 @@ let L = Object.assign(
                 })(e)
                     ? v.hO
                     : void 0,
-            X = q.surfaceConfigs[o.m.WIDGET_TOP],
-            Z = q.surfaceConfigs[o.m.WIDGET_BOTTOM];
-        return null == X || null == Z
+            Z = Y.surfaceConfigs[o.m.WIDGET_TOP],
+            $ = Y.surfaceConfigs[o.m.WIDGET_BOTTOM];
+        return null == Z || null == $
             ? null
             : (0, i.jsxs)(S.A, {
                   userId: t.id,
@@ -253,40 +254,40 @@ let L = Object.assign(
                   disableInteraction: U,
                   index: F,
                   trailingContent: z,
-                  className: a()(O.Y5, { [O.aK]: x, [O.F9]: G }),
+                  className: a()(O.Y5, H, { [O.aK]: x, [O.F9]: G }),
                   headerClassName: O.JE,
                   additionalManageWidgetMenuItems: (0, i.jsxs)(i.Fragment, {
                       children: [
-                          null != H.game
+                          null != K.game
                               ? (0, i.jsx)(p.Dr, {
                                     id: "view-game-profile",
                                     label: k.intl.string(k.t.ajHoOr),
                                     leadingAccessory: { type: "icon", icon: j.GameControllerIcon },
-                                    action: H.openGameProfileModal,
+                                    action: K.openGameProfileModal,
                                 })
                               : null,
-                          J,
+                          V,
                       ],
                   }),
                   children: [
                       (0, i.jsx)(s.kH, {
-                          ...q,
+                          ...Y,
                           surface: o.m.WIDGET_TOP,
-                          surfaceConfig: X,
-                          header: H.headerTitle,
-                          renderText: V,
+                          surfaceConfig: Z,
+                          header: K.headerTitle,
+                          renderText: X,
                       }),
                       (0, i.jsx)(I.c, {}),
-                      (0, i.jsx)(s.kH, { ...q, surface: o.m.WIDGET_BOTTOM, surfaceConfig: Z, renderText: V }),
+                      (0, i.jsx)(s.kH, { ...Y, surface: o.m.WIDGET_BOTTOM, surfaceConfig: $, renderText: X }),
                       (0, i.jsx)(M, {
-                          isCurrentUser: H.isCurrentUser,
-                          isLoading: q.isLoading,
-                          hasData: q.hasIdentity,
-                          showConnectCta: !h && H.showConnectCta,
-                          showReconnectCta: !h && H.showReconnectCta,
-                          handleConnect: H.handleConnect,
+                          isCurrentUser: K.isCurrentUser,
+                          isLoading: Y.isLoading,
+                          hasData: Y.hasIdentity,
+                          showConnectCta: !h && K.showConnectCta,
+                          showReconnectCta: !h && K.showReconnectCta,
+                          handleConnect: K.handleConnect,
                           disableCTA: r,
-                          disableCTAActions: !h && (!0 === f || !1 !== Y),
+                          disableCTAActions: !h && (!0 === f || !1 !== J),
                           cta: m,
                       }),
                   ],
