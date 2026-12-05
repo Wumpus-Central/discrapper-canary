@@ -40,7 +40,6 @@ async function c(e) {
                         Promise.resolve().then(n.bind(n, 792996)),
                         n.e(343168).then(n.bind(n, 461571)),
                         Promise.resolve().then(n.bind(n, 730372)),
-                        n.e(222890).then(n.bind(n, 804913)),
                         n.e(443946).then(n.bind(n, 759537)),
                         n.e(327836).then(n.bind(n, 613783)),
                         n.e(511954).then(n.bind(n, 669609)),

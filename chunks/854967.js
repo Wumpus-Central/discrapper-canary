@@ -9019,7 +9019,7 @@ let oe = {
     "discord_app/modules/poggermode/images/enable_animation.lottiejson": () =>
         a.e(504660).then(a.t.bind(a, 662336, 19)),
     "discord_app/modules/premium/powerups/web/images/server_boost_highlight.json": () =>
-        a.e(90188).then(a.t.bind(a, 217762, 19)),
+        a.e(867807).then(a.t.bind(a, 217762, 19)),
     "discord_app/modules/quests/images/confetti.lottiejson": () => a.e(40119).then(a.t.bind(a, 718698, 19)),
     "discord_app/modules/quests/web/images/quest_bar_background.json": () => a.e(837316).then(a.t.bind(a, 599279, 19)),
     "discord_app/modules/quests/web/images/quest_bar_sparkle.json": () => a.e(897536).then(a.t.bind(a, 478979, 19)),
