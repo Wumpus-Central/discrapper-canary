@@ -2048,7 +2048,7 @@ function ix(e) {
                                                                   (0, i.jsx)(eW.FD, {
                                                                       action: "EDIT_PROFILE",
                                                                       variant: "primary",
-                                                                      size: "md",
+                                                                      size: "sm",
                                                                       fullWidth: !0,
                                                                       icon: eI.PencilIcon,
                                                                       text: ez.intl.string(ez.t.s5vZlQ),
@@ -3118,7 +3118,7 @@ function rt(e) {
         }, [a]),
         g = ed.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, re.A)("1796437488357", !0);
+        let e = (0, re.A)("1796437722498", !0);
         t =
             null != e
                 ? ez.intl.formatToPlainString(ez.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
