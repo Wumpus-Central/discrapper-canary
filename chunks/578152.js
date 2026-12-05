@@ -217,7 +217,7 @@ class R extends s.A {
                 rejectWithError: !0,
             }).then(
                 (e) => {
-                    if (null == e.body || "6cc4596fe56f41971cd78f1424ad2ef7169824ad" === e.body.hash)
+                    if (null == e.body || "6fc2991a20395b040670184f41ade49463b34bf5" === e.body.hash)
                         return this._handleUpdateNotAvailable();
                     if (e.body.required || (0, l.kK)()) return this._handleUpdateDownloaded(!1);
                     let t = "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL ? g : T;
