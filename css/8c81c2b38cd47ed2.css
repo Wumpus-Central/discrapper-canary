@@ -552,6 +552,8 @@
 }
 
 .popoutInner_gBge6h:has(.footer_gBge6h) {
+    border-end-end-radius: var(--radius-sm);
+    border-end-start-radius: var(--radius-sm);
     isolation: isolate
 }
 
@@ -719,4 +721,4 @@
     }
 }
 
-/*# sourceMappingURL=df0e000b955e52ef.css.map*/
+/*# sourceMappingURL=8c81c2b38cd47ed2.css.map*/
