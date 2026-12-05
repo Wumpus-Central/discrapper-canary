@@ -11,16 +11,16 @@ var i = n(477900),
     _ = n(192308),
     I = n(34188),
     E = n(534514),
-    N = n(993077),
-    f = n(315629),
+    f = n(993077),
+    N = n(315629),
     S = n(366010),
     m = n(688810),
     R = n(969935),
     A = n(915089),
     P = n(199773),
     T = n(517057),
-    h = n(826673),
-    v = n(543862),
+    v = n(826673),
+    h = n(543862),
     O = n(340344),
     M = n(465794),
     x = n(976860),
@@ -31,8 +31,8 @@ var i = n(477900),
 let j = (0, n(945810).mj)({
     name: "2026-12-amp-up-your-profile-negative-test",
     kind: "user",
-    defaultConfig: { showBanner: !0, dismissOnNavigation: !1 },
-    variations: { 1: { showBanner: !1, dismissOnNavigation: !1 }, 2: { showBanner: !0, dismissOnNavigation: !0 } },
+    defaultConfig: { dismissOnNavigation: !1 },
+    variations: { 2: { dismissOnNavigation: !0 } },
 });
 var k = n(873298),
     g = n(834730),
@@ -40,70 +40,70 @@ var k = n(873298),
     C = n(263775),
     y = n(840387),
     b = n(253932),
-    w = n(780964),
-    V = n(766075),
-    G = n(49999),
-    H = n(792996),
-    W = n(547522);
-function Y() {
+    V = n(780964),
+    G = n(766075),
+    H = n(49999),
+    W = n(792996),
+    Y = n(547522);
+function w() {
     let e = (0, y.Z)(),
         t = b.KP.useSetting();
     return r.useMemo(() => (e && t !== k.KP.FRIENDS_AND_ALL_GUILDS ? [a.M.PRIVATE_PROFILE_INLINE_NOTICE] : []), [e, t]);
 }
 function q(e) {
     let { className: t } = e,
-        n = Y(),
+        n = w(),
         [r, s] = (0, C.kn)(n),
         c = b.KP.useSetting();
     if (r !== a.M.PRIVATE_PROFILE_INLINE_NOTICE) return null;
     let d = (function (e) {
         switch (e) {
             case k.KP.FRIENDS_ONLY:
-                return H.t["0UBDvq"];
+                return W.t["0UBDvq"];
             case k.KP.FRIENDS_AND_SMALL_GUILDS:
-                return H.t["9AvQO/"];
+                return W.t["9AvQO/"];
             case k.KP.FRIENDS_AND_ALL_GUILDS:
             default:
-                return H.t.dqQ7AN;
+                return W.t.dqQ7AN;
         }
     })(c);
     return (0, i.jsxs)("div", {
-        className: l()(W.kL, t),
+        className: l()(Y.kL, t),
         children: [
             (0, i.jsx)(g.E, {
                 variant: "body-sm/normal",
-                className: W.Qq,
-                children: H.intl.format(d, {
+                className: Y.Qq,
+                children: W.intl.format(d, {
                     privacySettingsLink: (e, t) =>
                         (0, i.jsx)(
                             F.Anchor,
-                            { onClick: () => (0, V.openUserSettings)(w.X.PROFILE_PRIVACY_CATEGORY), children: e },
+                            { onClick: () => (0, G.openUserSettings)(V.X.PROFILE_PRIVACY_CATEGORY), children: e },
                             t,
                         ),
                 }),
             }),
             (0, i.jsx)(o.D, {
-                "aria-label": H.intl.string(H.t.WAI6xu),
-                onClick: () => s(G.i.USER_DISMISS),
-                className: W.b,
+                "aria-label": W.intl.string(W.t.WAI6xu),
+                onClick: () => s(H.i.USER_DISMISS),
+                className: Y.b,
                 children: (0, i.jsx)(u.XSmallIcon, { size: "sm", color: "currentColor" }),
             }),
         ],
     });
 }
 var z = n(939496),
-    B = n(993401),
-    K = n(518477),
-    Z = n(652215),
-    X = n(682901),
-    J = n(932454);
-function Q(e) {
+    K = n(993401),
+    Z = n(518477),
+    X = n(652215),
+    J = n(682901),
+    Q = n(932454);
+function B(e) {
     let { onClose: t } = e;
     return (0, i.jsx)(o.D, {
-        "aria-label": H.intl.string(H.t.WAI6xu),
+        "aria-label": W.intl.string(W.t.WAI6xu),
         onClick: t,
-        className: J.Sc,
-        children: (0, i.jsx)(u.XSmallIcon, { size: "xs", className: J.Nk, color: "currentColor" }),
+        className: Q.Sc,
+        children: (0, i.jsx)(u.XSmallIcon, { size: "xs", className: Q.Nk, color: "currentColor" }),
     });
 }
 function $(e) {
@@ -111,41 +111,41 @@ function $(e) {
         { analyticsLocations: r, newestAnalyticsLocation: s } = (0, m.Ay)(),
         { trackUserProfileAction: l } = (0, L.NJ)();
     return (0, i.jsxs)("div", {
-        className: J.JO,
+        className: Q.JO,
         children: [
             (0, i.jsx)("div", {
-                className: J.xB,
+                className: Q.xB,
                 children: t
-                    ? (0, i.jsx)(B.FD, {
-                          action: K.pt.VIEW_PREMIUM_PERKS,
+                    ? (0, i.jsx)(K.FD, {
+                          action: Z.pt.VIEW_PREMIUM_PERKS,
                           fullWidth: !0,
                           size: "sm",
                           variant: "secondary",
                           icon: d.NitroWheelIcon,
-                          text: H.intl.string(H.t["0Q61kF"]),
+                          text: W.intl.string(W.t["0Q61kF"]),
                           onClick: () => {
-                              ((0, _.s7)(), (0, x.pX)(Z.BVt.APPLICATION_STORE), (0, U.M)(), n?.());
+                              ((0, _.s7)(), (0, x.pX)(X.BVt.APPLICATION_STORE), (0, U.M)(), n?.());
                           },
                       })
                     : (0, i.jsx)(M.A, {
                           onClick: () => {
-                              (l({ action: K.pt.GET_PREMIUM }), n?.());
+                              (l({ action: Z.pt.GET_PREMIUM }), n?.());
                           },
-                          buttonTextOverride: H.intl.string(H.t.x6rkDp),
-                          subscriptionTier: X.pe.TIER_2,
-                          premiumModalAnalyticsLocation: { section: Z.JJy.USER_PROFILE },
+                          buttonTextOverride: W.intl.string(W.t.x6rkDp),
+                          subscriptionTier: J.pe.TIER_2,
+                          premiumModalAnalyticsLocation: { section: X.JJy.USER_PROFILE },
                           size: "sm",
                           variantOverride: "secondary",
                           fullWidth: !0,
                       }),
             }),
             (0, i.jsx)("div", {
-                className: J.xB,
-                children: (0, i.jsx)(B.FD, {
-                    action: K.pt.VISIT_SHOP,
+                className: Q.xB,
+                children: (0, i.jsx)(K.FD, {
+                    action: Z.pt.VISIT_SHOP,
                     fullWidth: !0,
                     icon: I.ShopIcon,
-                    text: H.intl.string(H.t.b2d0N0),
+                    text: W.intl.string(W.t.b2d0N0),
                     size: "sm",
                     variant: "secondary",
                     onClick: () => {
@@ -159,11 +159,11 @@ function $(e) {
 let ee = r.memo(function (e) {
     let { isPremiumUser: t, onInteraction: n, className: r } = e,
         s = (function () {
-            let e = Y(),
+            let e = w(),
                 [t] = (0, C.kn)(e);
             return t === a.M.PRIVATE_PROFILE_INLINE_NOTICE;
         })(),
-        l = (0, h.HX)(a.M.USER_PROFILE_PREMIUM_AND_SHOP_ENTRY_POINTS);
+        l = (0, v.HX)(a.M.USER_PROFILE_PREMIUM_AND_SHOP_ENTRY_POINTS);
     return s
         ? (0, i.jsx)(q, { className: r })
         : l
@@ -172,49 +172,49 @@ let ee = r.memo(function (e) {
 });
 function et(e) {
     let { isPremiumUser: t, onInteraction: n, className: s } = e,
-        { showBanner: l, dismissOnNavigation: o } = j.useConfig({ location: "UserProfileDismissibleUpsells" }),
-        u = (0, c.bG)([O.A, D.default], () => O.A.hasLoaded(D.default.getId())) && l,
-        d = (0, c.bG)([p.A], () => p.A.getGuildId()),
-        _ = r.useRef(!1),
-        I = r.useRef(!1);
-    function E(e) {
-        ((_.current = !0),
-            (0, h.Dr)(a.M.USER_PROFILE_PREMIUM_AND_SHOP_ENTRY_POINTS, {
+        { dismissOnNavigation: l } = j.useConfig({ location: "UserProfileDismissibleUpsells" }),
+        o = (0, c.bG)([O.A, D.default], () => O.A.hasLoaded(D.default.getId())),
+        u = (0, c.bG)([p.A], () => p.A.getGuildId()),
+        d = r.useRef(!1),
+        _ = r.useRef(!1);
+    function I(e) {
+        ((d.current = !0),
+            (0, v.Dr)(a.M.USER_PROFILE_PREMIUM_AND_SHOP_ENTRY_POINTS, {
                 dismissAction: e,
-                guildId: d,
+                guildId: u,
                 forceTrack: !0,
             }));
     }
-    let N = r.useEffectEvent(() => {
-        u &&
-            o &&
-            !_.current &&
+    let E = r.useEffectEvent(() => {
+        o &&
+            l &&
+            !d.current &&
             P.A.lastDismissed?.content !== a.M.USER_PROFILE_PREMIUM_AND_SHOP_ENTRY_POINTS &&
-            E(G.i.AUTO_DISMISS);
+            I(H.i.AUTO_DISMISS);
     });
     return (r.useEffect(
         () => (
-            (I.current = !0),
+            (_.current = !0),
             () => {
-                ((I.current = !1),
+                ((_.current = !1),
                     queueMicrotask(() => {
-                        I.current || N();
+                        _.current || E();
                     }));
             }
         ),
         [],
     ),
     r.useEffect(() => {
-        if (u)
+        if (o)
             return (
-                (0, v.Vh)(a.M.USER_PROFILE_PREMIUM_AND_SHOP_ENTRY_POINTS),
+                (0, h.Vh)(a.M.USER_PROFILE_PREMIUM_AND_SHOP_ENTRY_POINTS),
                 () => {
                     (0, T.pd)({ content: a.M.USER_PROFILE_PREMIUM_AND_SHOP_ENTRY_POINTS }, !1);
                 }
             );
-    }, [u]),
-    u)
-        ? (0, i.jsx)(en, { isPremiumUser: t, onInteraction: n, className: s, onDismiss: E })
+    }, [o]),
+    o)
+        ? (0, i.jsx)(en, { isPremiumUser: t, onInteraction: n, className: s, onDismiss: I })
         : null;
 }
 function en(e) {
@@ -224,24 +224,24 @@ function en(e) {
         o = (0, i.jsxs)(i.Fragment, {
             children: [
                 (0, i.jsxs)("div", {
-                    className: J.$P,
+                    className: Q.$P,
                     children: [
-                        (0, i.jsx)(E.D, { variant: "body-sm/normal", id: c, children: H.intl.string(H.t.EIYbj6) }),
-                        (0, i.jsx)("div", { children: (0, i.jsx)(Q, { onClose: () => s(G.i.USER_DISMISS) }) }),
+                        (0, i.jsx)(E.D, { variant: "body-sm/normal", id: c, children: W.intl.string(W.t.EIYbj6) }),
+                        (0, i.jsx)("div", { children: (0, i.jsx)(B, { onClose: () => s(H.i.USER_DISMISS) }) }),
                     ],
                 }),
                 (0, i.jsx)($, { isPremiumUser: t, onInteraction: n }),
             ],
         });
     return (0, i.jsx)("aside", {
-        className: l()(J.Zj, r),
+        className: l()(Q.Zj, r),
         "aria-labelledby": c,
-        children: (0, i.jsx)(N.Z, {
-            type: N.Z.Types.CUSTOM,
-            className: J.HZ,
+        children: (0, i.jsx)(f.Z, {
+            type: f.Z.Types.CUSTOM,
+            className: Q.HZ,
             children: t
-                ? (0, i.jsx)("div", { className: J.Zd, children: o })
-                : (0, i.jsx)(f.h, { color: "nitro-pink", className: l()(J.Zd, (0, S.q)(a) && J.s1), children: o }),
+                ? (0, i.jsx)("div", { className: Q.Zd, children: o })
+                : (0, i.jsx)(N.h, { color: "nitro-pink", className: l()(Q.Zd, (0, S.q)(a) && Q.s1), children: o }),
         }),
     });
 }
