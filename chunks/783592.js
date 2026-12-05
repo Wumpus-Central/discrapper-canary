@@ -1,51 +1,52 @@
 var i = n(350835),
     l = n(855986),
     a = n(73153),
-    r = n(294857),
-    o = n(812020),
-    u = n(290863),
-    s = n(287809);
-let d = !1,
-    c = {},
-    A = {};
-function f(t) {
+    r = n(189117),
+    o = n(294857),
+    u = n(812020),
+    s = n(290863),
+    d = n(287809);
+let c = !1,
+    A = {},
+    f = {};
+function _(t) {
     let e = !1;
     return (
         t.forEach((t) => {
-            e = !1 !== E(t) || e;
+            e = !1 !== N(t) || e;
         }),
         e
     );
 }
-function _(t) {
-    let e = A[t];
+function E(t) {
+    let e = f[t];
     if (null == e) return !1;
     let n = e.gameId;
     return (
-        null != c[n] && ((c = { ...c }), delete c[n][t], 0 === Object.values(c[n]).length && delete c[n]),
-        (A = { ...A }),
-        delete A[t],
+        null != A[n] && ((A = { ...A }), delete A[n][t], 0 === Object.values(A[n]).length && delete A[n]),
+        (f = { ...f }),
+        delete f[t],
         !0
     );
 }
-function E(t) {
+function N(t) {
     let { user: e, activities: n } = t;
     if (null == e) return !1;
-    let l = n.filter((t) => t.type !== i.$.CUSTOM_STATUS);
-    if (0 === l.length) return _(e.id);
+    let l = n.filter((t) => t.type !== i.$.CUSTOM_STATUS && !(0, r.$_)(t));
+    if (0 === l.length) return E(e.id);
     let a = !1;
     return (
         l.forEach((t) => {
             (function (t, e) {
-                let n = (0, r.A)(t);
-                if (null == n) return _(e.id);
-                let i = A[e.id];
-                null != i && i.gameId !== n && _(e.id);
+                let n = (0, o.A)(t);
+                if (null == n) return E(e.id);
+                let i = f[e.id];
+                null != i && i.gameId !== n && E(e.id);
                 let l = t.timestamps?.start ?? Date.now(),
                     a = { userId: e.id, activity: t, startedPlaying: l };
                 return (
-                    (c = { ...c, [n]: { ...c[n], [a.userId]: a } }),
-                    (A = { ...A, [a.userId]: { gameId: n, startedPlaying: a.startedPlaying } }),
+                    (A = { ...A, [n]: { ...A[n], [a.userId]: a } }),
+                    (f = { ...f, [a.userId]: { gameId: n, startedPlaying: a.startedPlaying } }),
                     !0
                 );
             })(t, e) && (a = !0);
@@ -53,70 +54,70 @@ function E(t) {
         a
     );
 }
-function N() {
+function T() {
     let t,
         e = !1;
     return (
-        o.A.shouldFetch() ||
-            d ||
-            ((c = {}),
-            (A = {}),
+        u.A.shouldFetch() ||
+            c ||
+            ((A = {}),
+            (f = {}),
             (t = !1),
-            u.A.getUserIds().forEach((e) => {
-                let n = s.default.getUser(e);
-                null != n && (t = E({ user: n, activities: u.A.getActivities(e) }) || t);
+            s.A.getUserIds().forEach((e) => {
+                let n = d.default.getUser(e);
+                null != n && (t = N({ user: n, activities: s.A.getActivities(e) }) || t);
             }),
             (e = t)),
-        (d = !o.A.shouldFetch()),
+        (c = !u.A.shouldFetch()),
         e
     );
 }
-class T extends l.Ay.Store {
+class I extends l.Ay.Store {
     static displayName = "NowPlayingStore";
     initialize() {
-        (this.waitFor(u.A, o.A, s.default), this.syncWith([o.A], N));
+        (this.waitFor(s.A, u.A, d.default), this.syncWith([u.A], T));
     }
     get games() {
-        return c;
-    }
-    get usersPlaying() {
         return A;
     }
+    get usersPlaying() {
+        return f;
+    }
     get gameIds() {
-        return Object.keys(c);
+        return Object.keys(A);
     }
     getNowPlaying(t) {
-        return c[t];
-    }
-    getUserGame(t) {
         return A[t];
     }
+    getUserGame(t) {
+        return f[t];
+    }
 }
-let I = new T(a.h, {
+let g = new I(a.h, {
     CONNECTION_OPEN: function () {
-        ((c = {}), (A = {}));
+        ((A = {}), (f = {}));
     },
     CONNECTION_OPEN_SUPPLEMENTAL: function (t) {
         let { guilds: e, presences: n } = t,
             i = !1;
         return (
             e.forEach((t) => {
-                f(t.presences) && (i = !0);
+                _(t.presences) && (i = !0);
             }),
-            f(n) && (i = !0),
+            _(n) && (i = !0),
             i
         );
     },
     LOGOUT: function () {
-        ((c = {}), (A = {}));
+        ((A = {}), (f = {}));
     },
     PRESENCE_UPDATES: function (t) {
         let { updates: e } = t;
-        return e.map((t) => E(t)).some((t) => t);
+        return e.map((t) => N(t)).some((t) => t);
     },
     PRESENCES_REPLACE: function (t) {
         let { presences: e } = t;
-        return f(e);
+        return _(e);
     },
 });
-n.d(e, {}, { A: I });
+n.d(e, {}, { A: g });

@@ -1,4 +1,4 @@
-(n.d(t, { A: () => Y }), n(321073));
+(n.d(t, { A: () => K }), n(321073));
 var i = n(812729),
     r = n.n(i),
     a = n(435558),
@@ -12,42 +12,43 @@ var i = n(812729),
     E = n(734057),
     A = n(969151),
     f = n(90644),
-    h = n(655116),
-    I = n(253932),
-    p = n(617617),
-    m = n(674378),
-    g = n(760751),
-    T = n(885576),
-    S = n(189081),
-    N = n(491009),
-    C = n(290863),
-    O = n(528767),
-    R = n(652215);
-let L = !1,
-    y = R.clD.ONLINE,
-    b = R.clD.UNKNOWN,
-    D = 0,
-    v = [],
+    h = n(189117),
+    I = n(655116),
+    p = n(253932),
+    m = n(617617),
+    g = n(674378),
+    T = n(760751),
+    S = n(885576),
+    N = n(189081),
+    C = n(491009),
+    O = n(290863),
+    R = n(528767),
+    L = n(652215);
+let y = !1,
+    b = L.clD.ONLINE,
+    D = L.clD.UNKNOWN,
+    v = 0,
     P = [],
-    M = !1,
-    U = !0,
-    w = Object.freeze([]),
+    M = [],
+    U = !1,
+    w = !0,
     G = Object.freeze([]),
-    x = [],
-    k = [];
-function F(e) {
+    x = Object.freeze([]),
+    k = [],
+    F = [];
+function B(e) {
     if (0 === e.length) return e;
     let t = [],
         n = [];
-    for (let i of e) i.type === l.$.PLAYING ? n.push(i) : t.push(i);
+    for (let i of e) i.type !== l.$.PLAYING || (0, h.$_)(i) ? t.push(i) : n.push(i);
     if (0 === n.length || 1 === n.length) return e;
-    let i = [...n].sort(C.m)[0];
-    return [...t, i].sort(C.m);
-}
-function B(e) {
-    return (0, m.kv)(e, S.A);
+    let i = [...n].sort(O.m)[0];
+    return [...t, i].sort(O.m);
 }
 function V(e) {
+    return (0, g.kv)(e, N.A);
+}
+function H(e) {
     if (
         (function (e) {
             if (e.platform !== u.y.EMBEDDED || null == e.application_id) return !1;
@@ -59,67 +60,67 @@ function V(e) {
         return !1;
     switch (e.type) {
         case l.$.LISTENING:
-            if ((0, f.A)(e)) return h.A.shouldShowActivity();
-            if (null != e.application_id) return B(e.application_id);
+            if ((0, f.A)(e)) return I.A.shouldShowActivity();
+            if (null != e.application_id) return V(e.application_id);
             return !1;
         case l.$.PLAYING:
             var t;
             let n;
             return null != e.application_id
-                ? B(e.application_id)
-                : ((t = e.name), 1 === (n = g.A.searchGamesByName(t)).length ? B(n[0]) : I.tz.getSetting());
+                ? V(e.application_id)
+                : ((t = e.name), 1 === (n = T.A.searchGamesByName(t)).length ? V(n[0]) : p.tz.getSetting());
         case l.$.STREAMING:
         case l.$.WATCHING:
         default:
-            return null == e.application_id || B(e.application_id);
+            return null == e.application_id || V(e.application_id);
     }
 }
-function H() {
-    if (((D = T.A.getIdleSince() ?? 0), (M = T.A.isAFK()), U)) y = b;
-    else if (L) y = R.clD.INVISIBLE;
+function j() {
+    if (((v = S.A.getIdleSince() ?? 0), (U = S.A.isAFK()), w)) b = D;
+    else if (y) b = L.clD.INVISIBLE;
     else {
-        let e = I.jP.getSetting();
-        y = e !== R.clD.UNKNOWN ? e : R.clD.ONLINE;
+        let e = p.jP.getSetting();
+        b = e !== L.clD.UNKNOWN ? e : L.clD.ONLINE;
     }
-    y === R.clD.ONLINE && D > 0 && (y = R.clD.IDLE);
+    b === L.clD.ONLINE && v > 0 && (b = L.clD.IDLE);
     let e = !1,
-        t = U || y === R.clD.INVISIBLE ? [] : N.A.getActivities().filter(V);
-    r()(v, t) || ((v = t), (P = F(t)), (e = !0));
-    let n = O.A.getRemoteActivities();
-    w !== n && ((w = n), (e = !0));
-    let i = O.A.getHiddenActivities();
-    (G !== i && (G = i),
+        t = w || b === L.clD.INVISIBLE ? [] : C.A.getActivities().filter(H);
+    r()(P, t) || ((P = t), (M = B(t)), (e = !0));
+    let n = R.A.getRemoteActivities();
+    G !== n && ((G = n), (e = !0));
+    let i = R.A.getHiddenActivities();
+    (x !== i && (x = i),
         e &&
-            (k = F(
-                (x = s()([...v, ...w.filter((e) => e.type !== l.$.CUSTOM_STATUS)].sort(C.m))
+            (F = B(
+                (k = s()([...P, ...G.filter((e) => e.type !== l.$.CUSTOM_STATUS)].sort(O.m))
                     .uniqBy((e) => `${e.type}:${e.application_id}:${e.name}`)
                     .value()),
             )));
 }
-function j() {
-    ((U = !1), (b = R.clD.UNKNOWN), H(), C.A.setCurrentUserOnConnectionOpen(y, x));
+function W() {
+    ((w = !1), (D = L.clD.UNKNOWN), j(), O.A.setCurrentUserOnConnectionOpen(b, k));
 }
-class W extends o.Ay.Store {
+class Y extends o.Ay.Store {
     static displayName = "SelfPresenceStore";
     initialize() {
-        (this.waitFor(E.A, g.A, c.Ay, T.A, S.A, N.A, C.A, O.A, h.A, p.A), this.syncWith([N.A], H));
+        (this.waitFor(E.A, T.A, c.Ay, S.A, N.A, C.A, O.A, R.A, I.A, m.A), this.syncWith([C.A], j));
     }
     getLocalPresence() {
-        return { status: y, since: D, activities: P, afk: M };
+        return { status: b, since: v, activities: M, afk: U };
     }
     getStatus() {
-        return y;
+        return b;
     }
     getActivities() {
         let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
-        return e ? k : P;
+        return e ? F : M;
     }
     getUnfilteredActivities() {
         let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
-        return e ? x : v;
+        return e ? k : P;
     }
     getHiddenActivities() {
-        return G;
+        return x;
     }
     getPrimaryActivity() {
         let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
@@ -134,38 +135,38 @@ class W extends o.Ay.Store {
         return this.getActivities(t).find(e);
     }
 }
-let Y = new W(d.h, {
-    START_SESSION: H,
+let K = new Y(d.h, {
+    START_SESSION: j,
     CONNECTION_OPEN: function () {
-        j();
+        W();
     },
-    CONNECTION_OPEN_SUPPLEMENTAL: j,
-    OVERLAY_INITIALIZE: j,
-    CONNECTION_CLOSED: H,
-    IDLE: H,
-    AFK: H,
-    RUNNING_GAMES_CHANGE: H,
-    STREAMING_UPDATE: H,
-    USER_SETTINGS_PROTO_UPDATE: H,
-    LOCAL_ACTIVITY_UPDATE: H,
-    SPOTIFY_PLAYER_STATE: H,
-    SPOTIFY_PLAYER_PLAY: H,
-    USER_CONNECTIONS_UPDATE: H,
-    SESSIONS_REPLACE: H,
-    RPC_APP_DISCONNECTED: H,
-    LIBRARY_FETCH_SUCCESS: H,
-    LIBRARY_APPLICATION_FLAGS_UPDATE_SUCCESS: H,
+    CONNECTION_OPEN_SUPPLEMENTAL: W,
+    OVERLAY_INITIALIZE: W,
+    CONNECTION_CLOSED: j,
+    IDLE: j,
+    AFK: j,
+    RUNNING_GAMES_CHANGE: j,
+    STREAMING_UPDATE: j,
+    USER_SETTINGS_PROTO_UPDATE: j,
+    LOCAL_ACTIVITY_UPDATE: j,
+    SPOTIFY_PLAYER_STATE: j,
+    SPOTIFY_PLAYER_PLAY: j,
+    USER_CONNECTIONS_UPDATE: j,
+    SESSIONS_REPLACE: j,
+    RPC_APP_DISCONNECTED: j,
+    LIBRARY_FETCH_SUCCESS: j,
+    LIBRARY_APPLICATION_FLAGS_UPDATE_SUCCESS: j,
     LOGOUT: function () {
-        ((U = !0), (b = y), H());
+        ((w = !0), (D = b), j());
     },
     FORCE_INVISIBLE: function (e) {
-        return ((L = e.invisible), H());
+        return ((y = e.invisible), j());
     },
     WINDOW_FOCUS: function () {
-        return ((L = !1), H());
+        return ((y = !1), j());
     },
     APP_STATE_UPDATE: function (e) {
-        if (e.state !== R.g6G.ACTIVE || !L) return !1;
-        ((L = !1), H());
+        if (e.state !== L.g6G.ACTIVE || !y) return !1;
+        ((y = !1), j());
     },
 });

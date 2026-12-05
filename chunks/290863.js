@@ -7,23 +7,25 @@ var i = n(812729),
     o = n(855986),
     d = n(73153),
     c = n(682261),
-    u = n(661191),
-    _ = n(46653),
-    E = n(287809),
-    A = n(652215);
-let f = Object.freeze([]),
-    h = {},
-    I = {},
+    u = n(499466),
+    _ = n(189117),
+    E = n(661191),
+    A = n(46653),
+    f = n(287809),
+    h = n(652215);
+let I = Object.freeze([]),
     p = {},
     m = {},
     g = {},
     T = {},
-    S = {};
-function N(e, t) {
-    let n = h[e];
+    S = {},
+    N = {},
+    C = {};
+function O(e, t) {
+    let n = p[e];
     return null != n ? n[t] : null;
 }
-function C(e) {
+function R(e) {
     switch (e.type) {
         case l.$.CUSTOM_STATUS:
             return 4;
@@ -32,34 +34,40 @@ function C(e) {
         case l.$.STREAMING:
             return 2;
         case l.$.PLAYING:
-            return 1;
+            return (0, _.$_)(e) ? 0.5 : 1;
         default:
             return 0;
     }
 }
-function O(e, t) {
+function L(e, t) {
     var n, i;
     return (
-        C(t) - C(e) ||
+        R(t) - R(e) ||
         ((n = t), +!!(0, c.A)(n) - ((i = e), +!!(0, c.A)(i))) ||
         (t.created_at ?? 0) - (e.created_at ?? 0)
     );
 }
-function R(e) {
+function y(e) {
     if (0 === e.length) return e;
     let t = [],
         n = [];
-    for (let i of e) i.type === l.$.PLAYING ? n.push(i) : t.push(i);
+    for (let i of e) i.type !== l.$.PLAYING || (0, _.$_)(i) ? t.push(i) : n.push(i);
     if (n.length <= 1) return e;
-    let i = [...n].sort(O)[0];
-    return [...t, i].sort(O);
+    let i = [...n].sort(L)[0];
+    return [...t, i].sort(L);
 }
-function L(e, t) {
-    ((p[e] = t), (m[e] = R(t)));
+let b = new WeakMap();
+function D(e) {
+    if (!e.some(_.$_) || (0, u.zN)("PresenceStore")) return e;
+    let t = b.get(e);
+    return (null == t && ((t = e.filter((e) => !(0, _.$_)(e))), b.set(e, t)), t);
 }
-function y(e) {
-    if ((delete I[e], delete p[e], delete m[e], delete g[e], delete T[e], null == h[e])) return;
-    let t = Object.values(h[e]),
+function v(e, t) {
+    ((g[e] = t), (T[e] = y(t)));
+}
+function P(e) {
+    if ((delete m[e], delete g[e], delete T[e], delete S[e], delete N[e], null == p[e])) return;
+    let t = Object.values(p[e]),
         n = t.reduce((e, t) => {
             let n = t.processedAtTimestamp,
                 i = e.processedAtTimestamp,
@@ -67,35 +75,35 @@ function y(e) {
                 a = null != e.activities ? e.activities.length : 0;
             return n > i || (n === i && r > a) ? t : e;
         }, t[0]);
-    n.status !== A.clD.OFFLINE || (null != n.hiddenActivities && n.hiddenActivities.length > 0)
-        ? ((I[e] = n.status),
-          L(e, n.activities),
-          (g[e] = b(Object.values(t).flatMap((e) => e.hiddenActivities ?? []))),
-          null != n.clientStatus && (T[e] = n.clientStatus))
+    n.status !== h.clD.OFFLINE || (null != n.hiddenActivities && n.hiddenActivities.length > 0)
+        ? ((m[e] = n.status),
+          v(e, n.activities),
+          (S[e] = M(Object.values(t).flatMap((e) => e.hiddenActivities ?? []))),
+          null != n.clientStatus && (N[e] = n.clientStatus))
         : s().every(
-                h[e],
-                (e) => e.status === A.clD.OFFLINE && (null == e.hiddenActivities || 0 === e.hiddenActivities.length),
+                p[e],
+                (e) => e.status === h.clD.OFFLINE && (null == e.hiddenActivities || 0 === e.hiddenActivities.length),
             )
-          ? delete h[e]
+          ? delete p[e]
           : t.some((e) => null != e.hiddenActivities && e.hiddenActivities.length > 0) &&
-            (g[e] = b(Object.values(t).flatMap((e) => e.hiddenActivities ?? [])));
+            (S[e] = M(Object.values(t).flatMap((e) => e.hiddenActivities ?? [])));
 }
-function b(e) {
+function M(e) {
     return 0 === e.length
         ? e
         : [...new Map([...e].reverse().map((e) => [`${e.application_id}:${e.party?.id}`, e])).values()];
 }
-function D(e) {
-    let t = h[e];
+function U(e) {
+    let t = p[e];
     if (null == t) return;
     let n = s().maxBy(Object.values(t), (e) => e.processedAtTimestamp);
-    (n.status !== A.clD.OFFLINE || (null != n.hiddenActivities && n.hiddenActivities.length > 0)) &&
-        ((I[e] = n.status),
-        L(e, n.activities),
-        (g[e] = n.hiddenActivities ?? []),
-        null != n.clientStatus && (T[e] = n.clientStatus));
+    (n.status !== h.clD.OFFLINE || (null != n.hiddenActivities && n.hiddenActivities.length > 0)) &&
+        ((m[e] = n.status),
+        v(e, n.activities),
+        (S[e] = n.hiddenActivities ?? []),
+        null != n.clientStatus && (N[e] = n.clientStatus));
 }
-function v(e) {
+function w(e) {
     let {
         guildId: t,
         userId: n,
@@ -105,24 +113,24 @@ function v(e) {
         hiddenActivities: l,
         processedAtTimestamp: o,
     } = e;
-    if (n === _.default.getId()) return !1;
-    let d = i === A.clD.OFFLINE && (null == l || 0 === l.length),
-        c = h[n];
+    if (n === A.default.getId()) return !1;
+    let d = i === h.clD.OFFLINE && (null == l || 0 === l.length),
+        c = p[n];
     if (null == c) {
         if (d) return !1;
-        c = h[n] = {};
+        c = p[n] = {};
     }
-    if (d) c[t] = { status: i, clientStatus: a, activities: f, hiddenActivities: f, processedAtTimestamp: o };
+    if (d) c[t] = { status: i, clientStatus: a, activities: I, hiddenActivities: I, processedAtTimestamp: o };
     else {
-        let e = s.length > 1 ? [...s].sort(O) : s,
-            n = b(l ?? []),
+        let e = s.length > 1 ? [...s].sort(L) : s,
+            n = M(l ?? []),
             d = c[t];
         ((s = null != d && r()(d.activities, e) ? d.activities : e),
             (c[t] = { status: i, clientStatus: a, activities: s, hiddenActivities: n, processedAtTimestamp: o }));
     }
-    return (delete S[n], y(n), !0);
+    return (delete C[n], P(n), !0);
 }
-function P(e) {
+function G(e) {
     let {
         guildId: t,
         userId: n,
@@ -132,60 +140,60 @@ function P(e) {
         hiddenActivities: s,
         processedAtTimestamp: l,
     } = e;
-    if (n === _.default.getId()) return;
-    let o = i === A.clD.OFFLINE && (null == s || 0 === s.length),
-        d = h[n];
+    if (n === A.default.getId()) return;
+    let o = i === h.clD.OFFLINE && (null == s || 0 === s.length),
+        d = p[n];
     if (null == d) {
         if (o) return;
-        d = h[n] = {};
+        d = p[n] = {};
     }
-    if (o) d[t] = { status: i, clientStatus: r, activities: f, hiddenActivities: f, processedAtTimestamp: l };
+    if (o) d[t] = { status: i, clientStatus: r, activities: I, hiddenActivities: I, processedAtTimestamp: l };
     else {
-        let e = a.length > 1 ? [...a].sort(O) : a,
-            n = b(s ?? []);
+        let e = a.length > 1 ? [...a].sort(L) : a,
+            n = M(s ?? []);
         d[t] = { status: i, clientStatus: r, activities: e, hiddenActivities: n, processedAtTimestamp: l };
     }
 }
-function M(e, t) {
-    if (t === _.default.getId()) return !1;
-    let n = h[t];
+function x(e, t) {
+    if (t === A.default.getId()) return !1;
+    let n = p[t];
     if (null == n || null == n[e]) return !1;
-    (delete n[e], 0 === Object.keys(n).length && delete h[t], y(t));
+    (delete n[e], 0 === Object.keys(n).length && delete p[t], P(t));
 }
-function U(e) {
-    for (let t of u.default.keys(h)) M(e, t);
+function k(e) {
+    for (let t of E.default.keys(p)) x(e, t);
 }
-class w extends o.Ay.Store {
+class F extends o.Ay.Store {
     static displayName = "PresenceStore";
     initialize() {
-        this.waitFor(_.default, E.default);
+        this.waitFor(A.default, f.default);
     }
     setCurrentUserOnConnectionOpen(e, t) {
-        ((I[_.default.getId()] = e), L(_.default.getId(), [...t].sort(O)));
+        ((m[A.default.getId()] = e), v(A.default.getId(), [...t].sort(L)));
     }
     getStatus(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null,
-            n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : A.clD.OFFLINE,
-            i = E.default.getUser(e);
-        if ((null != i && i.hasFlag(A.nhx.BOT_HTTP_INTERACTIONS) && (n = A.clD.UNKNOWN), null == t)) return I[e] ?? n;
-        let r = N(e, t);
+            n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : h.clD.OFFLINE,
+            i = f.default.getUser(e);
+        if ((null != i && i.hasFlag(h.nhx.BOT_HTTP_INTERACTIONS) && (n = h.clD.UNKNOWN), null == t)) return m[e] ?? n;
+        let r = O(e, t);
         return r?.status ?? n;
     }
     getActivities(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null;
-        if (null == t) return m[e] ?? f;
-        let n = N(e, t);
-        return null == n || null == n.activities ? f : R(n.activities);
+        if (null == t) return D(T[e] ?? I);
+        let n = O(e, t);
+        return null == n || null == n.activities ? I : D(y(n.activities));
     }
     getUnfilteredActivities(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null;
-        if (null == t) return p[e] ?? f;
-        let n = N(e, t);
-        return null == n || null == n.activities ? f : n.activities;
+        if (null == t) return g[e] ?? I;
+        let n = O(e, t);
+        return null == n || null == n.activities ? I : n.activities;
     }
     getHiddenActivities(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null;
-        return null == t ? (g[e] ?? f) : (N(e, t)?.hiddenActivities ?? f);
+        return null == t ? (S[e] ?? I) : (O(e, t)?.hiddenActivities ?? I);
     }
     getPrimaryActivity(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null;
@@ -193,8 +201,8 @@ class w extends o.Ay.Store {
     }
     getAllApplicationActivities(e) {
         let t = [];
-        for (let n of u.default.keys(m))
-            for (let i of m[n]) i.application_id === e && t.push({ userId: n, activity: i });
+        for (let n of E.default.keys(T))
+            for (let i of T[n]) i.application_id === e && t.push({ userId: n, activity: i });
         return t;
     }
     getApplicationActivity(e, t) {
@@ -209,53 +217,53 @@ class w extends o.Ay.Store {
         return (i && (r = r.concat(this.getHiddenActivities(e, n))), r.find(t));
     }
     getActivityMetadata(e) {
-        return S[e];
+        return C[e];
     }
     getUserIds() {
-        return u.default.keys(p);
+        return E.default.keys(g);
     }
     isMobileOnline(e) {
-        let t = T[e];
+        let t = N[e];
         return (
             null != t &&
-            t[A.xfJ.MOBILE] === A.clD.ONLINE &&
-            t[A.xfJ.DESKTOP] !== A.clD.ONLINE &&
-            t[A.xfJ.VR] !== A.clD.ONLINE
+            t[h.xfJ.MOBILE] === h.clD.ONLINE &&
+            t[h.xfJ.DESKTOP] !== h.clD.ONLINE &&
+            t[h.xfJ.VR] !== h.clD.ONLINE
         );
     }
     isVROnline(e) {
-        let t = T[e];
-        return null != t && t[A.xfJ.VR] === A.clD.ONLINE;
+        let t = N[e];
+        return null != t && t[h.xfJ.VR] === h.clD.ONLINE;
     }
     getClientStatus(e) {
-        return T[e];
+        return N[e];
     }
     getState() {
         return {
-            presencesForGuilds: h,
-            statuses: I,
-            activities: p,
-            filteredActivities: m,
-            hiddenActivities: g,
-            activityMetadata: S,
-            clientStatuses: T,
+            presencesForGuilds: p,
+            statuses: m,
+            activities: g,
+            filteredActivities: T,
+            hiddenActivities: S,
+            activityMetadata: C,
+            clientStatuses: N,
         };
     }
 }
-let G = new w(d.h, {
+let B = new F(d.h, {
     CONNECTION_OPEN: function () {
         return !0;
     },
     CONNECTION_OPEN_SUPPLEMENTAL: function (e) {
         let { guilds: t, presences: n } = e,
-            i = _.default.getId();
-        ((h = {}),
-            (S = {}),
-            (I = { [i]: I[i] }),
-            (p = { [i]: p[i] }),
+            i = A.default.getId();
+        ((p = {}),
+            (C = {}),
             (m = { [i]: m[i] }),
             (g = { [i]: g[i] }),
-            (T = { [i]: {} }));
+            (T = { [i]: T[i] }),
+            (S = { [i]: S[i] }),
+            (N = { [i]: {} }));
         let r = new Set();
         (t.forEach((e) => {
             e.presences.forEach((t) => {
@@ -267,7 +275,7 @@ let G = new w(d.h, {
                     hiddenActivities: l,
                     processedAtTimestamp: o,
                 } = t;
-                (P({
+                (G({
                     guildId: e.id,
                     userId: n.id,
                     status: i,
@@ -289,8 +297,8 @@ let G = new w(d.h, {
                     processedAtTimestamp: l,
                 } = e;
                 null != t &&
-                    (P({
-                        guildId: A.ME,
+                    (G({
+                        guildId: h.ME,
                         userId: t.id,
                         status: n,
                         clientStatus: i,
@@ -301,15 +309,15 @@ let G = new w(d.h, {
                     r.add(t.id));
             }),
             r.delete(i),
-            r.forEach(D));
+            r.forEach(U));
     },
     OVERLAY_INITIALIZE: function (e) {
         let { presences: t } = e;
-        ((h = t.presencesForGuilds),
-            (I = t.statuses),
-            (p = t.activities),
-            (g = t.hiddenActivities),
-            (S = t.activityMetadata));
+        ((p = t.presencesForGuilds),
+            (m = t.statuses),
+            (g = t.activities),
+            (S = t.hiddenActivities),
+            (C = t.activityMetadata));
     },
     GUILD_CREATE: function (e) {
         let { guild: t } = e;
@@ -322,7 +330,7 @@ let G = new w(d.h, {
                 hiddenActivities: s,
                 processedAtTimestamp: l,
             } = e;
-            v({
+            w({
                 guildId: t.id,
                 userId: n.id,
                 status: i,
@@ -335,11 +343,11 @@ let G = new w(d.h, {
     },
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
-        U(t.id);
+        k(t.id);
     },
     GUILD_MEMBER_REMOVE: function (e) {
         let { guildId: t, user: n } = e;
-        return M(t, n.id);
+        return x(t, n.id);
     },
     PRESENCE_UPDATES: function (e) {
         let { updates: t } = e;
@@ -354,8 +362,8 @@ let G = new w(d.h, {
                     hiddenActivities: s,
                     processedAtTimestamp: l,
                 } = e;
-                return v({
-                    guildId: t ?? A.ME,
+                return w({
+                    guildId: t ?? h.ME,
                     userId: n.id,
                     status: i,
                     clientStatus: r,
@@ -368,7 +376,7 @@ let G = new w(d.h, {
     },
     PRESENCES_REPLACE: function (e) {
         let { presences: t } = e;
-        (U(A.ME),
+        (k(h.ME),
             t.forEach((e) => {
                 let {
                     user: t,
@@ -379,8 +387,8 @@ let G = new w(d.h, {
                     processedAtTimestamp: s,
                 } = e;
                 null != t &&
-                    v({
-                        guildId: A.ME,
+                    w({
+                        guildId: h.ME,
                         userId: t.id,
                         status: n,
                         clientStatus: i,
@@ -392,13 +400,13 @@ let G = new w(d.h, {
     },
     ACTIVITY_METADATA_UPDATE: function (e) {
         let { userId: t, metadata: n } = e;
-        return ((S[t] = n), !1);
+        return ((C[t] = n), !1);
     },
     THREAD_MEMBER_LIST_UPDATE: function (e) {
         let { guildId: t, members: n } = e;
         n.forEach((e) => {
             null != e.presence &&
-                v({
+                w({
                     guildId: t,
                     userId: e.user_id,
                     status: e.presence.status,
@@ -413,7 +421,7 @@ let G = new w(d.h, {
         let { guildId: t, addedMembers: n } = e;
         n?.forEach((e) => {
             null != e.presence &&
-                v({
+                w({
                     guildId: t,
                     userId: e.userId,
                     status: e.presence.status,
@@ -425,9 +433,9 @@ let G = new w(d.h, {
         });
     },
     SELF_PRESENCE_STORE_UPDATE: function (e) {
-        let t = _.default.getId();
-        if (I[t] === e.status && p[t] === e.activities && g[t] === e.hiddenActivities) return !1;
-        ((I[t] = e.status), L(t, [...e.activities].sort(O)), (g[t] = [...e.hiddenActivities].sort(O)), delete S[t]);
+        let t = A.default.getId();
+        if (m[t] === e.status && g[t] === e.activities && S[t] === e.hiddenActivities) return !1;
+        ((m[t] = e.status), v(t, [...e.activities].sort(L)), (S[t] = [...e.hiddenActivities].sort(L)), delete C[t]);
     },
 });
-n.d(t, {}, { A: G, m: O });
+n.d(t, {}, { A: B, m: L });
