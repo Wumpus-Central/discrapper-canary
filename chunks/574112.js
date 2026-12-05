@@ -203,8 +203,7 @@ function U(e, t) {
             "custom" === n
                 ? (0, a.r)({
                       type: s.F.CLICK_INTERNAL,
-                      adCreativeType: u.p.QUEST,
-                      adCreativeId: e.id,
+                      ...(t.adCreative ?? { adCreativeType: u.p.QUEST, adCreativeId: e.id }),
                       questContentCTA: p.Cy.OPEN_CUSTOM_APP_STORE,
                       surfaceId: t.content,
                       sourceQuestContent: t.sourceQuestContent,
@@ -214,9 +213,7 @@ function U(e, t) {
                   })
                 : (0, a.r)({
                       type: s.F.CLICK_EXTERNAL_ADVERTISER_CTA,
-                      adCreativeType: u.p.QUEST,
-                      adCreativeId: e.id,
-                      quest: e,
+                      ...(t.adCreative ?? { adCreativeType: u.p.QUEST, adCreativeId: e.id, quest: e }),
                       questContentCTA: t.ctaContent,
                       surfaceId: t.content,
                       sourceQuestContent: t.sourceQuestContent,
