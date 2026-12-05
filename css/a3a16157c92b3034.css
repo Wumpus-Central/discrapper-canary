@@ -3,24 +3,21 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-low);
-    box-sizing: border-box;
-    display: flex;
-    flex-shrink: 0;
     height: 355px;
     overflow: clip;
-    width: 600px
+    width: 586px
 }
 
-.twoQuestCard_fGm_vh {
-    width: 586px
+.card_fGm_vh,
+.rewardPanel_fGm_vh {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0
 }
 
 .rewardPanel_fGm_vh {
     border-inline-end: 1px solid var(--border-subtle);
-    box-sizing: border-box;
-    display: flex;
     flex-direction: column;
-    flex-shrink: 0;
     padding: var(--space-16);
     position: relative;
     width: 237px
@@ -245,4 +242,4 @@
     transform: translateY(6px)
 }
 
-/*# sourceMappingURL=f6b43e07f4ef2314.css.map*/
+/*# sourceMappingURL=a3a16157c92b3034.css.map*/
