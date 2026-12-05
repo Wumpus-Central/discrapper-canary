@@ -711,7 +711,7 @@ if (null == e5 || "0.0.0" !== e5.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e8 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new eY.A().log(
-    `[BUILD INFO] Release Channel: ${e8}, Build Number: 687736, Version Hash: 0e2cfdf2553d25087b4cf611cce934e767d72386`,
+    `[BUILD INFO] Release Channel: ${e8}, Build Number: 687742, Version Hash: 84bea4217314ca2a7efe144466fe150de022fd1c`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eT.A.initBasic(),
@@ -783,7 +783,7 @@ let e8 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "687736";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "687742";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || eB.Ay.setCrashInformation(ew.du.BuildNumber, r);
         let s = eH?.processUtils?.getLastCrash;
@@ -17164,7 +17164,7 @@ let pm = "isHideDevBanner",
                     className: td()(pp.Wz, pp.mr),
                     children: [
                         (0, D.jsx)(pI, { className: pp.Kk }),
-                        tN.intl.format(tN.t.uyrfYF, { buildNumber: "687736" }),
+                        tN.intl.format(tN.t.uyrfYF, { buildNumber: "687742" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -47886,6 +47886,7 @@ let GR = (0, tW.Fe)({
             n.e(957506),
             n.e(332875),
             n.e(720064),
+            n.e(329004),
             n.e(538513),
             n.e(121570),
             n.e(906723),
@@ -47903,7 +47904,6 @@ let GR = (0, tW.Fe)({
             n.e(622324),
             n.e(359258),
             n.e(692513),
-            n.e(260218),
             n.e(357714),
             n.e(305557),
             n.e(321640),
@@ -47916,6 +47916,7 @@ let GR = (0, tW.Fe)({
             n.e(50097),
             n.e(144141),
             n.e(143549),
+            n.e(260218),
             n.e(362422),
             n.e(248791),
             n.e(334294),

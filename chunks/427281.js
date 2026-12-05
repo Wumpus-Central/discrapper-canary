@@ -1,4 +1,4 @@
-(t.d(i, { ModifyMosaicAttachmentModal: () => y, default: () => k }), t(323874), t(14289), t(35956), t(938796));
+(t(323874), t(14289), t(35956), t(938796));
 var n = t(477900),
     s = t(582128),
     a = t(503698),
@@ -14,8 +14,9 @@ var n = t(477900),
     g = t(644447),
     x = t(652215),
     h = t(381941),
-    j = t(650583),
-    v = t(792996),
+    j = t(650583);
+t(810343);
+var v = t(792996),
     b = t(946027);
 function I(e) {
     return (0, n.jsx)("img", { src: e.src ?? void 0, className: b.imageFilePreviewImg, "aria-hidden": !0, alt: "" });
@@ -107,36 +108,42 @@ function E(e) {
         }),
     });
 }
-function k(e) {
-    let { upload: i, transitionState: t, disableSpoiler: s, onClose: a, onSubmit: l } = e;
-    return (0, n.jsx)(E, {
-        preview: (0, n.jsx)(C, { upload: i }),
-        filename: i.filename,
-        description: i.description,
-        spoiler: i.spoiler,
-        isImage: i.isImage,
-        isVideo: i.isVideo,
-        disableSpoiler: s,
-        transitionState: t,
-        onClose: a,
-        onSubmit: l,
-    });
-}
-function y(e) {
-    let { item: i, transitionState: t, onClose: s, onSubmit: a } = e,
-        l = i.originalItem,
-        o = "IMAGE" === i.type,
-        c = o ? (0, n.jsx)(I, { src: (0, g.E)({ proxyURL: l.proxy_url, url: l.url }) }) : void 0;
-    return (0, n.jsx)(E, {
-        preview: c,
-        filename: (0, f.A)(l),
-        description: l.description,
-        spoiler: (0, r.Lt)(l.flags ?? 0, x.sbO.IS_SPOILER),
-        isImage: o,
-        isVideo: "VIDEO" === i.type,
-        disableFilename: !0,
-        transitionState: t,
-        onClose: s,
-        onSubmit: a,
-    });
-}
+t.d(
+    i,
+    {},
+    {
+        ModifyMosaicAttachmentModal: function (e) {
+            let { item: i, transitionState: t, onClose: s, onSubmit: a } = e,
+                l = i.originalItem,
+                o = "IMAGE" === i.type,
+                c = o ? (0, n.jsx)(I, { src: (0, g.E)({ proxyURL: l.proxy_url, url: l.url }) }) : void 0;
+            return (0, n.jsx)(E, {
+                preview: c,
+                filename: (0, f.A)(l),
+                description: l.description,
+                spoiler: (0, r.Lt)(l.flags ?? 0, x.sbO.IS_SPOILER),
+                isImage: o,
+                isVideo: "VIDEO" === i.type,
+                disableFilename: !0,
+                transitionState: t,
+                onClose: s,
+                onSubmit: a,
+            });
+        },
+        default: function (e) {
+            let { upload: i, transitionState: t, disableSpoiler: s, onClose: a, onSubmit: l } = e;
+            return (0, n.jsx)(E, {
+                preview: (0, n.jsx)(C, { upload: i }),
+                filename: i.filename,
+                description: i.description,
+                spoiler: i.spoiler,
+                isImage: i.isImage,
+                isVideo: i.isVideo,
+                disableSpoiler: s,
+                transitionState: t,
+                onClose: a,
+                onSubmit: l,
+            });
+        },
+    },
+);

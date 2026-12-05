@@ -8036,8 +8036,8 @@ class cG extends r.Component {
     handleEditAttachment = (e) => {
         let t = e.originalItem;
         (0, h.mM)(async () => {
-            let { ModifyMosaicAttachmentModal: i } = await Promise.all([n.e(865429), n.e(669865)]).then(
-                n.bind(n, 507536),
+            let { ModifyMosaicAttachmentModal: i } = await Promise.all([n.e(865429), n.e(570698)]).then(
+                n.bind(n, 427281),
             );
             return (n) =>
                 (0, s.jsx)(i, {
