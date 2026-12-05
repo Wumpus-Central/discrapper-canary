@@ -6345,6 +6345,27 @@
     }
   },
   {
+    "name": "2026-12-mega-lettuce",
+    "kind": "user",
+    "defaultConfig": null,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null,
+      "8": null,
+      "9": null,
+      "10": null
+    }
+  },
+  {
     "name": "2026-12-steam-streaming-audio-device-warning",
     "kind": "user",
     "defaultConfig": {
@@ -6363,17 +6384,13 @@
   {
     "name": "2026-12-super-lettuce",
     "kind": "user",
-    "defaultConfig": {
-      "tc": null
-    },
+    "defaultConfig": null,
     "variations": {
       "0": {
         "enabled": false,
         "variant": 0
       },
-      "1": {
-        "tc": "sl-v1"
-      }
+      "1": null
     }
   },
   {
