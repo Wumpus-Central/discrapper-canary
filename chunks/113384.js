@@ -22,9 +22,6 @@ class c extends i.Ay.PersistedStore {
     getPicks() {
         return [...a];
     }
-    hasSeenPicker() {
-        return s || a.length > 0;
-    }
     isPickerOpen() {
         return l;
     }
