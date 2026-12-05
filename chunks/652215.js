@@ -3954,6 +3954,7 @@ var ih =
         (eP.QUEST_HOME_SEARCH_CLOSED = "quest_home_search_closed"),
         (eP.QUEST_HOME_SEARCH_QUERY_SUBMITTED = "quest_home_search_query_submitted"),
         (eP.QUEST_HOME_HERO_MISSING_QUESTS = "quest_home_hero_missing_quests"),
+        (eP.QUEST_HOME_HERO_QUESTS_COUNT = "quest_home_hero_quests_count"),
         (eP.QUEST_VIDEO_APP_FOCUSED = "quest_video_app_focused"),
         (eP.QUEST_VIDEO_APP_UNFOCUSED = "quest_video_app_unfocused"),
         (eP.QUEST_VIDEO_BUFFERING_ENDED = "quest_video_buffering_ended"),
