@@ -408,7 +408,7 @@ let eP = (0, ev.mj)({
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var eM = n(283350),
+var eM = n(787763),
     eU = n(927813);
 let ew = eM.Ay.getRunningGames(),
     eG = [];
@@ -466,8 +466,8 @@ var e3 = n(976860),
     e6 = n(95701),
     e5 = n(46653),
     e8 = n(734057),
-    e4 = n(184989),
-    e7 = n(71393),
+    e7 = n(184989),
+    e4 = n(71393),
     e9 = n(576705),
     te = n(290863),
     tt = n(994500),
@@ -755,7 +755,7 @@ let t3 = a.memo(function (e) {
         a.useEffect(() => {
             O && (Z(!1), null != q.current && (clearTimeout(q.current), (q.current = null)));
         }, [O]));
-    let ee = null == D || null == p ? null : (0, r.jsx)(t4, { applicationId: D.id }),
+    let ee = null == D || null == p ? null : (0, r.jsx)(t7, { applicationId: D.id }),
         et = w
             ? (0, r.jsx)(t8, { gameName: z, runningGameId: _?.id, isGameServerHostingInShopEnabled: P, onClick: X })
             : null,
@@ -959,7 +959,7 @@ function t8(e) {
         },
     });
 }
-function t4(e) {
+function t7(e) {
     let { applicationId: t } = e,
         n = a.useRef(null);
     a.useEffect(() => {
@@ -982,7 +982,7 @@ function t4(e) {
         ref: n,
     });
 }
-var t7 = n(428689),
+var t4 = n(428689),
     t9 = n(409626),
     ne = n(692969),
     nt = n(202163),
@@ -1270,7 +1270,7 @@ function nk(e) {
         className: nG.f9,
         children: [
             (0, r.jsx)(eB.A, { className: nG.Gt, game: t ?? n, pid: i?.pid, ref: s }),
-            a ? (0, r.jsx)(t7.VideoIcon, { size: "md", color: "currentColor", className: nG.it }) : null,
+            a ? (0, r.jsx)(t4.VideoIcon, { size: "md", color: "currentColor", className: nG.it }) : null,
         ],
     });
 }
@@ -1793,7 +1793,7 @@ let n6 = (0, C.A)(function (e) {
         p = (0, E.bG)([tn.Ay, e8.A], () => e8.A.getChannel(tn.Ay.getVoiceChannelId())),
         m = (0, E.bG)([y.Ay], () => y.Ay.getConnectedActivityChannelId()),
         g = (0, E.bG)([e8.A], () => e8.A.getChannel(m)),
-        T = (0, E.bG)([e7.A], () => e7.A.getGuild(g?.guild_id)),
+        T = (0, E.bG)([e4.A], () => e4.A.getGuild(g?.guild_id)),
         [S, N] = (0, E.yK)([eJ.A], () => [eJ.A.getCurrentUserActiveStream(), eJ.A.getStreamerActiveStreamMetadata()]),
         C = (0, E.bG)([y.Ay], () => y.Ay.getCurrentEmbeddedActivity()),
         R = g?.type === F.rbe.GUILD_SPACE ? null : C,
@@ -1801,7 +1801,7 @@ let n6 = (0, C.A)(function (e) {
             let e = (0, tZ.ny)(ey.A.getMainFrame());
             return null != e && (0, em.A)(e) ? null : e;
         }),
-        v = (0, E.bG)([e7.A, e9.A], () => null == p || ej.vz(p, e7.A, e9.A, !1)),
+        v = (0, E.bG)([e4.A, e9.A], () => null == p || ej.vz(p, e4.A, e9.A, !1)),
         [P] = (0, ef.A)([
             (function () {
                 if (null != N && null != N.id) return N.id;
@@ -1855,7 +1855,7 @@ let n6 = (0, C.A)(function (e) {
             let e = c?.id ?? h?.id;
             return null != e ? nH[e] : void 0;
         }, [c?.id, h?.id]),
-        es = (0, E.bG)([e4.A], () => null != ea && e4.A.isMember(ea), [ea]),
+        es = (0, E.bG)([e7.A], () => null != ea && e7.A.isMember(ea), [ea]),
         eo = f && null != ea && !es && (null != c || I) ? ea : void 0,
         ec = !(0, E.bG)([D.Ay], () => D.Ay.supports(nW.O5.VIDEO)) && ((0, ts.uF)() || G),
         eu = null != c && (k || q || ec) && (!V || N?.pid != null),

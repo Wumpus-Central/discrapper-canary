@@ -9,7 +9,7 @@ var n = i(284009),
     c = i(587895),
     d = i(628983),
     A = i(419490),
-    f = i(283350),
+    f = i(787763),
     p = i(432005),
     y = i(411238),
     m = i(208284),
@@ -242,13 +242,13 @@ function t0(t) {
 }
 var t1 = i(119191),
     t8 = i(313855);
-function t2(t) {
+function t9(t) {
     t && (0, tw.Ak)(k.c, 0.4, void 0, void 0, { trackNotificationFailure: !0 });
 }
-let t9 = { noStyleAndInteraction: !0, formatInline: !0, hideSimpleEmbedContent: !1 };
+let t2 = { noStyleAndInteraction: !0, formatInline: !0, hideSimpleEmbedContent: !1 };
 function t3(t) {
     let { message: e } = t,
-        i = (0, tj.p3)(t9),
+        i = (0, tj.p3)(t2),
         n = (0, tM.I2)({ location: "textChatNotification" }).enabled,
         l = (0, tU.j)({ excluded: tU.Z }),
         a = (0, tV.N)(e.content, { enabled: n, syntax: l });
@@ -904,7 +904,7 @@ let ex = new eL(o.h, {
         let r = !N.A.isSoundDisabled(k.c),
             s = (function (t, e, i, n) {
                 let { hasChat: l } = (0, V.NI)("textChatNotification");
-                if (P.A.isNotificationDisabled(H.KS.TextChat)) return (t2(!0), null);
+                if (P.A.isNotificationDisabled(H.KS.TextChat)) return (t9(!0), null);
                 let { icon: a, title: r, body: s } = (0, y.TB)(t, e, i),
                     { trackView: o, trackClick: c } = (0, Y.Y9)(H.KS.TextChat, {
                         notif_type: H.KS.TextChat,
@@ -932,7 +932,7 @@ let ex = new eL(o.h, {
                               ? (0, z.jsx)(t0, { id: n, replyToMessageId: e.id, channel: t, onSend: () => c("send") })
                               : null,
                     onNotificationShow: () => {
-                        (t2(n), o());
+                        (t9(n), o());
                     },
                     onNotificationClick: (i, n) => {
                         let a = w.A.getTargetPID();
