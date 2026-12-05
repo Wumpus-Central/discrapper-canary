@@ -1,6 +1,6 @@
 var a = t(477900),
-    i = t(582128),
-    e = t(855986),
+    e = t(582128),
+    i = t(855986),
     r = t(404938),
     s = t(331322),
     d = t(834730),
@@ -8,64 +8,67 @@ var a = t(477900),
     c = t(885574),
     u = t(803306),
     m = t(627363),
-    g = t(682163),
-    x = t(71393),
-    h = t(287809),
-    p = t(562153),
-    j = t(427589),
-    f = t(792996),
-    y = t(258576),
-    b = t(598198);
+    g = t(499466),
+    x = t(682163),
+    h = t(71393),
+    p = t(287809),
+    j = t(562153),
+    f = t(427589),
+    y = t(792996),
+    v = t(258576),
+    C = t(598198);
 t.d(
     n,
     {},
     {
         default: function (l) {
-            let { project: n, onDecide: t, ...C } = l,
+            let { project: n, onDecide: t, ...b } = l,
                 E = n.application_id,
-                v = n.owner_user_id,
-                z = n.guild_id ?? null,
-                { data: A } = (0, m.YY)(E),
-                N = (0, e.bG)([x.A], () => (null != z ? x.A.getGuild(z) : null), [z]),
-                k = (0, e.bG)([h.default], () => h.default.getUser(v), [v]);
-            function B(l) {
-                (t(l), C.onClose());
+                z = n.owner_user_id,
+                A = n.guild_id ?? null,
+                { data: N } = (0, m.YY)(E),
+                k = (0, i.bG)([h.A], () => (null != A ? h.A.getGuild(A) : null), [A]),
+                B = (0, g.m0)({ guildId: A ?? void 0, location: "ConjureServerOverlayWidgetCard" }),
+                _ = (0, i.bG)([p.default], () => p.default.getUser(z), [z]);
+            function w(l) {
+                (t(l), b.onClose());
             }
-            i.useEffect(() => {
-                null == h.default.getUser(v) &&
+            e.useEffect(() => {
+                B &&
+                    null == p.default.getUser(z) &&
                     (async function (l) {
                         try {
                             await (0, u.wz)(l);
                         } catch {}
-                    })(v);
-            }, [v]);
-            let _ = A?.description?.trim();
+                    })(z);
+            }, [B, z]);
+            let G = N?.description?.trim();
             return (0, a.jsx)(r.a, {
-                ...C,
-                title: f.intl.string(y.default.aJxyk5),
+                ...b,
+                title: y.intl.string(v.default.aJxyk5),
                 actions: [
-                    { text: f.intl.string(f.t["ETE/oC"]), variant: "secondary", onClick: () => B(!1) },
-                    { text: f.intl.string(y.default.IHEjZ9), variant: "primary", onClick: () => B(!0) },
+                    { text: y.intl.string(y.t["ETE/oC"]), variant: "secondary", onClick: () => w(!1) },
+                    { text: y.intl.string(v.default.IHEjZ9), variant: "primary", onClick: () => w(!0) },
                 ],
                 children: (0, a.jsxs)(s.B, {
                     gap: 16,
                     children: [
-                        null != N
+                        null != k
                             ? (0, a.jsxs)(s.B, {
                                   direction: "horizontal",
                                   gap: 8,
                                   align: "center",
                                   children: [
-                                      (0, a.jsx)(g.Ay, {
-                                          guild: N,
-                                          size: g.Ay.Sizes.SMALLER,
-                                          className: b.bQ,
+                                      (0, a.jsx)(x.Ay, {
+                                          guild: k,
+                                          size: x.Ay.Sizes.SMALLER,
+                                          className: C.bQ,
                                           "aria-hidden": !0,
                                       }),
                                       (0, a.jsx)(d.E, {
                                           variant: "body-md/normal",
                                           color: "text-default",
-                                          children: f.intl.format(y.default.nfGy4j, { guildName: N.name }),
+                                          children: y.intl.format(v.default.nfGy4j, { guildName: k.name }),
                                       }),
                                   ],
                               })
@@ -73,14 +76,14 @@ t.d(
                         (0, a.jsxs)(s.B, {
                             gap: 12,
                             padding: 16,
-                            className: b.HL,
+                            className: C.HL,
                             children: [
                                 (0, a.jsxs)(s.B, {
                                     direction: "horizontal",
                                     gap: 12,
                                     align: "center",
                                     children: [
-                                        (0, a.jsx)(j.A, { project: n, size: 48, className: b.Z2 }),
+                                        (0, a.jsx)(f.A, { project: n, size: 48, className: C.Z2 }),
                                         (0, a.jsx)(o.D, {
                                             variant: "heading-md/semibold",
                                             color: "text-strong",
@@ -89,15 +92,15 @@ t.d(
                                         }),
                                     ],
                                 }),
-                                null != _ && "" !== _
+                                null != G && "" !== G
                                     ? (0, a.jsx)(d.E, {
                                           variant: "body-sm/normal",
                                           color: "text-default",
                                           lineClamp: 5,
-                                          children: _,
+                                          children: G,
                                       })
                                     : null,
-                                null != k
+                                null != _ && B
                                     ? (0, a.jsxs)(s.B, {
                                           direction: "horizontal",
                                           gap: 8,
@@ -106,18 +109,18 @@ t.d(
                                               (0, a.jsx)(d.E, {
                                                   variant: "body-sm/normal",
                                                   color: "text-muted",
-                                                  children: f.intl.string(y.default.m7TBWa),
+                                                  children: y.intl.string(v.default.m7TBWa),
                                               }),
                                               (0, a.jsx)("img", {
-                                                  src: k.getAvatarURL(z, 40),
+                                                  src: _.getAvatarURL(A, 40),
                                                   alt: "",
-                                                  className: b.my,
+                                                  className: C.my,
                                               }),
                                               (0, a.jsx)(d.E, {
                                                   variant: "body-sm/medium",
                                                   color: "text-strong",
                                                   lineClamp: 1,
-                                                  children: p.Ay.getName(z, null, k),
+                                                  children: j.Ay.getName(A, null, _),
                                               }),
                                           ],
                                       })
@@ -128,18 +131,18 @@ t.d(
                             direction: "horizontal",
                             gap: 8,
                             align: "start",
-                            className: b.lm,
+                            className: C.lm,
                             children: [
                                 (0, a.jsx)(c.CircleInformationIcon, {
                                     size: "xs",
                                     color: "currentColor",
-                                    className: b.EP,
+                                    className: C.EP,
                                     "aria-hidden": !0,
                                 }),
                                 (0, a.jsx)(d.E, {
                                     variant: "body-sm/normal",
                                     color: "text-muted",
-                                    children: f.intl.string(y.default["2tnen+"]),
+                                    children: y.intl.string(v.default["2tnen+"]),
                                 }),
                             ],
                         }),

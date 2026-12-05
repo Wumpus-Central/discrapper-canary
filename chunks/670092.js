@@ -1,7 +1,7 @@
-i.d(e, { A: () => G });
-var s = i(477900),
-    a = i(582128),
-    n = i(323889),
+i.d(t, { A: () => G });
+var a = i(477900),
+    n = i(582128),
+    s = i(323889),
     r = i(404938),
     l = i(815021),
     c = i(935462),
@@ -12,9 +12,9 @@ var s = i(477900),
     x = i(280905),
     f = i(321538),
     v = i(731355),
-    g = i(366010),
+    h = i(366010),
     C = i(534514),
-    h = i(825484),
+    g = i(825484),
     j = i(866665),
     N = i(408278),
     p = i(173936),
@@ -22,8 +22,8 @@ var s = i(477900),
     E = i(743368),
     A = i(736653),
     _ = i(760914),
-    T = i(590202),
-    k = i(971649),
+    k = i(590202),
+    T = i(971649),
     I = i(651892),
     L = i(574112),
     M = i(814793),
@@ -31,138 +31,146 @@ var s = i(477900),
     w = i(918338),
     O = i(201805),
     R = i(491145),
-    D = i(221596),
-    P = i(818348),
-    S = i(792996),
+    S = i(221596),
+    D = i(818348),
+    P = i(792996),
     W = i(446498);
-function H(t) {
-    let { quest: e, questSeriesHero: i, sourceQuestContent: r, onLoadComplete: l, preCtaClick: c } = t,
-        d = (0, A.Ay)(),
-        u = (0, g.M)(d) ? P.NJ.DARK : P.NJ.LIGHT,
-        x = (0, k.wW)(),
-        f = (0, k.go)(),
-        H = (0, M.E0)(e.config),
-        q = a.useMemo(() => {
-            let t = e.config.ctaConfig?.subtitle;
-            return null != t
-                ? t
-                : (0, M.pv)(e.config) !== v.Z.GAMEPLAY ||
-                    e.config.features.includes(D.Li.NON_GAMING_PLAY_QUEST) ||
-                    (0, M.ui)(e)
-                  ? S.intl.string(S.t.y8Xf3k)
-                  : S.intl.string(S.t["wirwN+"]);
-        }, [e]),
-        Q = (0, R.A)(e, { impressionId: f, sourceQuestContent: r }, c) ?? {
-            ctaText: (0, I.wr)(e),
+function H(e) {
+    let {
+            quest: t,
+            questSeriesHero: i,
+            sourceQuestContent: r,
+            onLoadComplete: l,
+            preCtaClick: c,
+            hideCopyShareLink: d = !1,
+        } = e,
+        u = (0, A.Ay)(),
+        x = (0, h.M)(u) ? D.NJ.DARK : D.NJ.LIGHT,
+        f = (0, T.wW)(),
+        H = (0, T.go)(),
+        q = (0, M.E0)(t.config),
+        Q = n.useMemo(() => {
+            let e = t.config.ctaConfig?.subtitle;
+            return null != e
+                ? e
+                : (0, M.pv)(t.config) !== v.Z.GAMEPLAY ||
+                    t.config.features.includes(S.Li.NON_GAMING_PLAY_QUEST) ||
+                    (0, M.ui)(t)
+                  ? P.intl.string(P.t.y8Xf3k)
+                  : P.intl.string(P.t["wirwN+"]);
+        }, [t]),
+        z = (0, R.A)(t, { impressionId: H, sourceQuestContent: r }, c) ?? {
+            ctaText: (0, I.wr)(t),
             ctaVariant: "primary",
             onClickCta: async function () {
                 (await c?.(),
-                    (0, L.pu)(e, {
+                    (0, L.pu)(t, {
                         content: m.uF.REWARD_MODAL,
-                        ctaContent: T.Cy.OPEN_GAME_LINK,
-                        impressionId: x(),
+                        ctaContent: k.Cy.OPEN_GAME_LINK,
+                        impressionId: f(),
                         sourceQuestContent: r,
                         adCreative:
                             null != i
-                                ? { adCreativeId: i.id, adCreativeType: n.p.QUEST_HOME_HERO, relatedQuestId: e.id }
+                                ? { adCreativeId: i.id, adCreativeType: s.p.QUEST_HOME_HERO, relatedQuestId: t.id }
                                 : void 0,
                     }));
             },
-            title: S.intl.format(S.t.EAYZAr, { questName: e.config.messages.questName }),
-            subtitle: q,
+            title: P.intl.format(P.t.EAYZAr, { questName: t.config.messages.questName }),
+            subtitle: Q,
             ctaIconPosition: "end",
         },
-        { isLoading: z } = (0, b.zT)();
-    a.useEffect(() => {
-        z || l();
-    }, [z, l]);
-    let G = (0, O.Lk)({
-        isShareable: H,
-        questId: e.id,
-        trackingCtx: a.useMemo(
-            () => ({ content: m.uF.REWARD_MODAL, ctaContent: T.Cy.REWARD_MODAL_COPY_LINK, sourceQuestContent: r }),
+        { isLoading: G } = (0, b.zT)();
+    n.useEffect(() => {
+        G || l();
+    }, [G, l]);
+    let Y = (0, O.Lk)({
+        isShareable: q,
+        questId: t.id,
+        trackingCtx: n.useMemo(
+            () => ({ content: m.uF.REWARD_MODAL, ctaContent: k.Cy.REWARD_MODAL_COPY_LINK, sourceQuestContent: r }),
             [r],
         ),
     });
-    return (0, s.jsxs)("div", {
+    return (0, a.jsxs)("div", {
         className: W.kL,
         children: [
-            (0, s.jsx)(b._M, {
+            (0, a.jsx)(b._M, {
                 id: "hero-display",
-                children: (t) =>
-                    (0, s.jsx)(w.A, {
-                        quest: e,
+                children: (e) =>
+                    (0, a.jsx)(w.A, {
+                        quest: t,
                         imageSize: (0, w.k)(),
                         variant: "modalPanel",
                         isInteracting: !0,
-                        assetRef: t,
+                        assetRef: e,
                     }),
             }),
-            (0, s.jsx)("div", {
+            (0, a.jsx)("div", {
                 className: W.Lt,
-                children: (0, s.jsx)(b._M, {
+                children: (0, a.jsx)(b._M, {
                     id: "partner-logotype",
-                    children: (t) =>
-                        (0, s.jsx)("img", {
-                            ref: t,
+                    children: (e) =>
+                        (0, a.jsx)("img", {
+                            ref: e,
                             className: W.a$,
-                            alt: S.intl.formatToPlainString(S.t.rtm15P, { name: e.config.messages.gameTitle }),
-                            src: (0, _.tW)(e, _.fY.LOGO_TYPE, u).url,
+                            alt: P.intl.formatToPlainString(P.t.rtm15P, { name: t.config.messages.gameTitle }),
+                            src: (0, _.tW)(t, _.fY.LOGO_TYPE, x).url,
                         }),
                 }),
             }),
-            (0, s.jsxs)("div", {
+            (0, a.jsxs)("div", {
                 className: W.Th,
                 children: [
-                    (0, s.jsxs)("div", {
+                    (0, a.jsxs)("div", {
                         className: W.Ly,
                         children: [
-                            (0, s.jsx)(C.D, {
+                            (0, a.jsx)(C.D, {
                                 variant: "heading-sm/semibold",
                                 color: "text-strong",
                                 className: W.fx,
-                                children: Q.title,
+                                children: z.title,
                             }),
-                            (0, s.jsx)(o.E, { variant: "body-sm/medium", color: "text-subtle", children: Q.subtitle }),
+                            (0, a.jsx)(o.E, { variant: "body-sm/medium", color: "text-subtle", children: z.subtitle }),
                         ],
                     }),
-                    (0, s.jsx)(b._M, {
+                    (0, a.jsx)(b._M, {
                         id: "partner-game-tile",
-                        children: (t) =>
-                            (0, s.jsx)("img", {
-                                ref: t,
+                        children: (e) =>
+                            (0, a.jsx)("img", {
+                                ref: e,
                                 className: W.rw,
-                                alt: S.intl.formatToPlainString(S.t.rtm15P, { name: e.config.messages.gameTitle }),
-                                src: (0, _.tW)(e, _.fY.GAME_TILE, u).url,
+                                alt: P.intl.formatToPlainString(P.t.rtm15P, { name: t.config.messages.gameTitle }),
+                                src: (0, _.tW)(t, _.fY.GAME_TILE, x).url,
                             }),
                     }),
                 ],
             }),
-            (0, s.jsx)("div", {
+            (0, a.jsx)("div", {
                 className: W.tu,
-                children: (0, s.jsxs)(h.e, {
+                children: (0, a.jsxs)(g.e, {
                     size: "sm",
                     direction: "horizontal",
                     fullWidth: !0,
                     fullWidthContainer: !0,
                     children: [
-                        H &&
-                            (0, s.jsx)(j.m, {
-                                text: S.intl.string(S.t.WmfZHZ),
-                                children: (0, s.jsx)(N.K, {
+                        q &&
+                            !d &&
+                            (0, a.jsx)(j.m, {
+                                text: P.intl.string(P.t.WmfZHZ),
+                                children: (0, a.jsx)(N.K, {
                                     icon: p.LinkIcon,
-                                    onClick: G,
-                                    "aria-label": S.intl.string(S.t.WmfZHZ),
+                                    onClick: Y,
+                                    "aria-label": P.intl.string(P.t.WmfZHZ),
                                     variant: "secondary",
                                 }),
                             }),
-                        (0, s.jsx)(y.$, {
-                            variant: Q.ctaVariant,
-                            text: Q.ctaText,
-                            onClick: Q.onClickCta,
+                        (0, a.jsx)(y.$, {
+                            variant: z.ctaVariant,
+                            text: z.ctaText,
+                            onClick: z.onClickCta,
                             fullWidth: !0,
                             icon: E.LinkExternalMediumIcon,
-                            iconPosition: Q.ctaIconPosition,
+                            iconPosition: z.ctaIconPosition,
                         }),
                     ],
                 }),
@@ -170,92 +178,93 @@ function H(t) {
         ],
     });
 }
-function q(t) {
-    let { quest: e, location: i } = t;
-    return (0, s.jsx)(b.y5, {
+function q(e) {
+    let { quest: t, location: i } = e;
+    return (0, a.jsx)(b.y5, {
         source: i,
-        adCreativeId: e.id,
-        adCreativeType: n.p.QUEST,
-        isPreview: e.preview,
-        children: (0, s.jsx)(H, { ...t }),
+        adCreativeId: t.id,
+        adCreativeType: s.p.QUEST,
+        isPreview: t.preview,
+        children: (0, a.jsx)(H, { ...e }),
     });
 }
 var Q = i(832312);
-function z(t) {
-    let { onClose: e, transitionState: i } = t;
-    return (0, s.jsx)(r.a, {
+function z(e) {
+    let { onClose: t, transitionState: i } = e;
+    return (0, a.jsx)(r.a, {
         size: "md",
-        title: S.intl.string(S.t.Hd3D8W),
-        actions: [{ variant: "primary", text: S.intl.string(S.t.cpT0Cq), onClick: e }],
-        onClose: e,
+        title: P.intl.string(P.t.Hd3D8W),
+        actions: [{ variant: "primary", text: P.intl.string(P.t.cpT0Cq), onClick: t }],
+        onClose: t,
         transitionState: i,
-        children: (0, s.jsx)(o.E, {
+        children: (0, a.jsx)(o.E, {
             variant: "body-md/medium",
             color: "text-subtle",
-            children: S.intl.string(S.t.Ij97SL),
+            children: P.intl.string(P.t.Ij97SL),
         }),
     });
 }
-function G(t) {
+function G(e) {
     let {
-            quest: e,
+            quest: t,
             sourceQuestContent: i,
             transitionState: r,
             onClose: o,
             rewardContent: v,
-            isRewardContentLoading: g,
+            isRewardContentLoading: h,
             rewardContentHasError: C,
-            location: h,
+            location: g,
             questSeriesHero: j,
-        } = t,
+        } = e,
         N = m.uF.REWARD_MODAL,
-        [p, y] = a.useState(!0),
-        E = e.config.features.some((t) => D.Tz.has(t)),
-        A = a.useCallback(async () => {
+        [p, y] = n.useState(!0),
+        E = t.config.features.some((e) => S.Tz.has(e)),
+        A = n.useCallback(async () => {
             if (E) {
                 (o(), (0, d.s7)());
                 return;
             }
-            (await (0, f.f7)(e.config.ctaConfig?.link)) && (o(), (0, d.s7)());
-        }, [e.config.ctaConfig?.link, o, E]);
-    if (C) return (0, s.jsx)(z, { onClose: o, transitionState: r });
-    let _ = g || p;
-    return (0, s.jsx)(x.R, {
-        ...(null != j ? { adContentId: j.id, adCreativeType: n.p.QUEST_HOME_HERO } : { questOrQuests: e }),
+            (await (0, f.f7)(t.config.ctaConfig?.link)) && (o(), (0, d.s7)());
+        }, [t.config.ctaConfig?.link, o, E]);
+    if (C) return (0, a.jsx)(z, { onClose: o, transitionState: r });
+    let _ = h || p;
+    return (0, a.jsx)(x.R, {
+        ...(null != j ? { adContentId: j.id, adCreativeType: s.p.QUEST_HOME_HERO } : { questOrQuests: t }),
         questContent: N,
         sourceQuestContent: i,
-        children: (t) =>
-            (0, s.jsxs)(c.EO, {
+        children: (e) =>
+            (0, a.jsxs)(c.EO, {
                 "data-migration-pending": !0,
                 transitionState: r,
                 size: c.rI.DYNAMIC,
                 className: Q.yl,
-                "aria-label": _ ? S.intl.string(S.t.ZTNur7) : void 0,
+                "aria-label": _ ? P.intl.string(P.t.ZTNur7) : void 0,
                 parentComponent: "QuestRewardModalBase",
                 children: [
-                    (0, s.jsx)("div", {
+                    (0, a.jsx)("div", {
                         className: Q.b,
-                        children: (0, s.jsx)(l.J, { size: "xs", variant: "overlay-secondary", onClick: o }),
+                        children: (0, a.jsx)(l.J, { size: "xs", variant: "overlay-secondary", onClick: o }),
                     }),
-                    _ ? (0, s.jsx)(u.y, { className: Q.u1, type: u.y.Type.WANDERING_CUBES }) : null,
-                    (0, s.jsx)("div", {
-                        ref: t,
+                    _ ? (0, a.jsx)(u.y, { className: Q.u1, type: u.y.Type.WANDERING_CUBES }) : null,
+                    (0, a.jsx)("div", {
+                        ref: e,
                         className: Q.BM,
                         style: { visibility: _ ? "hidden" : "visible" },
-                        children: (0, s.jsxs)("div", {
+                        children: (0, a.jsxs)("div", {
                             className: Q.jE,
                             "data-testid": "quest-reward-modal",
                             children: [
-                                (0, s.jsx)("div", { className: Q._H, children: v }),
-                                (0, s.jsx)("div", {
+                                (0, a.jsx)("div", { className: Q._H, children: v }),
+                                (0, a.jsx)("div", {
                                     className: Q.xK,
-                                    children: (0, s.jsx)(q, {
-                                        quest: e,
+                                    children: (0, a.jsx)(q, {
+                                        quest: t,
                                         questSeriesHero: j,
                                         sourceQuestContent: i,
                                         onLoadComplete: () => y(!1),
                                         preCtaClick: A,
-                                        location: h,
+                                        location: g,
+                                        hideCopyShareLink: null != j,
                                     }),
                                 }),
                             ],

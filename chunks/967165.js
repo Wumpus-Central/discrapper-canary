@@ -21,41 +21,43 @@ function I(e) {
     let {
             applicationId: n,
             guildId: t,
-            targetElementRef: o,
-            isHovered: l,
-            isPointerOver: a,
-            cardRef: s,
-            onCardEnter: d,
-            onCardLeave: u,
-            onClose: c,
-            position: m,
-            spacing: g,
+            canAccessConjure: o,
+            targetElementRef: l,
+            isHovered: a,
+            isPointerOver: s,
+            cardRef: d,
+            onCardEnter: u,
+            onCardLeave: c,
+            onClose: m,
+            position: g,
+            spacing: j,
         } = e,
-        j = (0, v.YY)(n).data,
-        p = j?.conjureProjectId != null ? j : null,
-        { creator: x, remixProject: h, editProject: C, isSettled: E } = (0, f.A)(p, t, a || l),
-        I = l && null != p;
+        p = (0, v.YY)(n).data,
+        x = p?.conjureProjectId != null ? p : null,
+        { creator: h, remixProject: C, editProject: E, isSettled: I } = (0, f.A)(x, t, o && (s || a)),
+        L = a && null != x;
     return (0, r.jsx)(i.Y, {
-        targetElementRef: o,
-        position: m,
+        targetElementRef: l,
+        position: g,
         animationPosition: "top",
-        spacing: g,
-        shouldShow: I,
-        onRequestClose: c,
+        spacing: j,
+        shouldShow: L,
+        onRequestClose: m,
         renderPopout: () =>
-            null != p
+            null != x
                 ? (0, r.jsx)(H, {
-                      application: p,
-                      creator: x,
-                      remixProject: h,
-                      editProject: C,
-                      showFooter: !(E && null == x),
-                      isLoading: !E,
+                      application: x,
+                      creator: h,
+                      remixProject: C,
+                      editProject: E,
+                      showFooter: o && !(I && null == h),
+                      showActions: o,
+                      isLoading: !I,
                       guildId: t,
-                      cardRef: s,
-                      onMouseEnter: d,
-                      onMouseLeave: u,
-                      onClose: c,
+                      cardRef: d,
+                      onMouseEnter: u,
+                      onMouseLeave: c,
+                      onClose: m,
                   })
                 : null,
         children: () => null,
@@ -71,35 +73,36 @@ function H(e) {
             remixProject: l,
             editProject: s,
             showFooter: i,
-            isLoading: v,
-            guildId: m,
-            linkRemix: g,
-            inModal: j = !1,
-            cardRef: f,
-            onMouseEnter: I,
-            onMouseLeave: H,
-            onClose: k,
+            showActions: v = !0,
+            isLoading: m,
+            guildId: g,
+            linkRemix: j,
+            inModal: f = !1,
+            cardRef: I,
+            onMouseEnter: H,
+            onMouseLeave: k,
+            onClose: b,
         } = e,
-        b = n.getIconURL(96),
+        A = n.getIconURL(96),
         [P, R] = o.useState(null),
-        A = n.getCoverImageURL(720),
-        N = A !== P ? A : null,
-        w = n.description?.trim();
+        N = n.getCoverImageURL(720),
+        w = N !== P ? N : null,
+        F = n.description?.trim();
     return (0, r.jsxs)("div", {
-        ref: f,
-        className: a()(E.Nr, { [E.nR]: j }),
-        onMouseEnter: I,
-        onMouseLeave: H,
+        ref: I,
+        className: a()(E.Nr, { [E.nR]: f }),
+        onMouseEnter: H,
+        onMouseLeave: k,
         onClick: L,
         onMouseDown: L,
         onContextMenu: L,
         children: [
-            null != N ? (0, r.jsx)("img", { alt: "", src: N, className: E.Iv, onError: () => R(N) }) : null,
+            null != w ? (0, r.jsx)("img", { alt: "", src: w, className: E.Iv, onError: () => R(w) }) : null,
             (0, r.jsxs)("div", {
-                className: a()(E.Qs, { [E.DU]: null != N }),
+                className: a()(E.Qs, { [E.DU]: null != w }),
                 children: [
-                    null != b
-                        ? (0, r.jsx)("img", { alt: "", src: b, className: a()(E.Kk, E.Dp) })
+                    null != A
+                        ? (0, r.jsx)("img", { alt: "", src: A, className: a()(E.Kk, E.Dp) })
                         : (0, r.jsx)(p.A, { applicationId: n.id, name: n.name, glyphSize: 20, className: E.Kk }),
                     (0, r.jsxs)(d.B, {
                         gap: 8,
@@ -113,29 +116,31 @@ function H(e) {
                                     children: n.name,
                                 }),
                             }),
-                            null != w && w.length > 0
+                            null != F && F.length > 0
                                 ? (0, r.jsx)(c.E, {
                                       className: E.h_,
                                       variant: "body-sm/normal",
                                       color: "text-subtle",
-                                      lineClamp: j ? void 0 : 3,
-                                      children: w,
+                                      lineClamp: f ? void 0 : 3,
+                                      children: F,
                                   })
                                 : null,
                         ],
                     }),
-                    (0, r.jsx)(h.A, {
-                        applicationId: n.id,
-                        remixProject: l,
-                        editProject: s,
-                        guildId: m,
-                        linkRemix: g,
-                        isLoading: v,
-                        onClose: k,
-                    }),
+                    v
+                        ? (0, r.jsx)(h.A, {
+                              applicationId: n.id,
+                              remixProject: l,
+                              editProject: s,
+                              guildId: g,
+                              linkRemix: j,
+                              isLoading: m,
+                              onClose: b,
+                          })
+                        : null,
                 ],
             }),
-            i ? (0, r.jsx)(C.A, { creator: t, guildId: m, onClose: k }) : null,
+            i ? (0, r.jsx)(C.A, { creator: t, guildId: g, onClose: b }) : null,
         ],
     });
 }
@@ -163,7 +168,7 @@ t.d(
             let b = o.useCallback(() => {
                     ((H.current = { targetHovered: !1, targetFocused: !1, cardHovered: !1 }), x(), c(!1), E(!1));
                 }, [x, c]),
-                P = o.useCallback(
+                A = o.useCallback(
                     (e, n) => {
                         let t = H.current;
                         ((t[e] = n),
@@ -190,35 +195,36 @@ t.d(
                         }
                     );
                 function n() {
-                    (h(!0), P("targetHovered", !0));
+                    (h(!0), A("targetHovered", !0));
                 }
                 function t(e) {
                     if ((0, s.vq)(e.relatedTarget, Node) && L.current?.contains(e.relatedTarget) === !0) {
                         H.current.targetHovered = !1;
                         return;
                     }
-                    P("targetHovered", !1);
+                    A("targetHovered", !1);
                 }
                 function r() {
-                    e?.matches(":focus-visible") === !0 && (h(!0), P("targetFocused", !0));
+                    e?.matches(":focus-visible") === !0 && (h(!0), A("targetFocused", !0));
                 }
                 function o() {
-                    P("targetFocused", !1);
+                    A("targetFocused", !1);
                 }
-            }, [a, i, l, P, b]);
-            let R = o.useCallback(() => P("cardHovered", !0), [P]),
-                A = o.useCallback(() => P("cardHovered", !1), [P]);
+            }, [a, i, l, A, b]);
+            let P = o.useCallback(() => A("cardHovered", !0), [A]),
+                R = o.useCallback(() => A("cardHovered", !1), [A]);
             return f
                 ? (0, r.jsx)(I, {
                       ...d,
                       applicationId: n,
                       guildId: t ?? null,
+                      canAccessConjure: k,
                       targetElementRef: l,
                       isHovered: u,
                       isPointerOver: C,
                       cardRef: L,
-                      onCardEnter: R,
-                      onCardLeave: A,
+                      onCardEnter: P,
+                      onCardLeave: R,
                       onClose: b,
                   })
                 : null;
