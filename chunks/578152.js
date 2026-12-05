@@ -21,6 +21,10 @@ let h = +u.A.Millis.HOUR,
     S = new o.A("AutoUpdateManager");
 class N extends s.A {
     _checkInterval = null;
+    _phoenixRetry = null;
+    _phoenixRetryDelay = u.A.Millis.SECOND;
+    _phoenixUpdating = !1;
+    _terminated = !1;
     _callbacks = [];
     updateAvailable = !1;
     nativeUpdateAvailable = !1;
@@ -33,16 +37,17 @@ class N extends s.A {
         AUTO_UPDATER_QUIT_AND_INSTALL: () => this.quitAndInstall(),
     };
     _initialize() {
-        _.isPlatformEmbedded &&
-            (E.Ay.on("CHECKING_FOR_UPDATES", this._handleCheckingForUpdates),
-            E.Ay.on("UPDATE_NOT_AVAILABLE", this._handleNativeUpdateNotAvailable),
-            E.Ay.on("UPDATE_AVAILABLE", () => this._handleUpdateAvailable(!0)),
-            E.Ay.on("UPDATE_ERROR", this._handleUpdateError),
-            E.Ay.on("UPDATE_DOWNLOADED", () => this._handleUpdateDownloaded(!0)),
-            E.Ay.on("UPDATE_MANUALLY", this._handleUpdateManually));
+        ((this._terminated = !1),
+            _.isPlatformEmbedded &&
+                (E.Ay.on("CHECKING_FOR_UPDATES", this._handleCheckingForUpdates),
+                E.Ay.on("UPDATE_NOT_AVAILABLE", this._handleNativeUpdateNotAvailable),
+                E.Ay.on("UPDATE_AVAILABLE", () => this._handleUpdateAvailable(!0)),
+                E.Ay.on("UPDATE_ERROR", this._handleUpdateError),
+                E.Ay.on("UPDATE_DOWNLOADED", () => this._handleUpdateDownloaded(!0)),
+                E.Ay.on("UPDATE_MANUALLY", this._handleUpdateManually)));
     }
     _terminate() {
-        clearInterval(this._checkInterval);
+        ((this._terminated = !0), clearTimeout(this._phoenixRetry), clearInterval(this._checkInterval));
     }
     async quitAndInstall() {
         if (this.updateAvailable) {
@@ -91,7 +96,11 @@ class N extends s.A {
         _.isPlatformEmbedded && E.Ay.hasUpdater && this.syncPhoenixIfActive(e);
     };
     async syncPhoenixIfActive(e) {
-        (await this.isPhoenixInstallActive()) && (await this.syncPhoenixAfter(e));
+        !this._terminated &&
+            _.isPlatformEmbedded &&
+            E.Ay.hasUpdater &&
+            (await this.isPhoenixInstallActive()) &&
+            (await this.syncPhoenixAfter(e));
     }
     async isPhoenixInstallActive() {
         if (!(await this.hostCanInstallPhoenix())) return !1;
@@ -110,14 +119,33 @@ class N extends s.A {
         return this.canInstallPhoenix;
     }
     async syncPhoenixAfter(e) {
-        await Promise.race([e, new Promise((e) => setTimeout(e, I))]);
+        if (
+            (await Promise.race([e, new Promise((e) => setTimeout(e, I))]),
+            this._terminated || this._phoenixUpdating || !this.isPhoenixWorkEnabled())
+        )
+            return;
+        (clearTimeout(this._phoenixRetry), (this._phoenixRetry = null), (this._phoenixUpdating = !0));
+        let t = !1;
         try {
-            let e = await E.Ay.updatePhoenix();
-            S.log("Phoenix update:", e ?? "unsupported");
-        } catch (e) {
-            S.warn("Phoenix update request failed", e);
+            try {
+                let e = await E.Ay.updatePhoenix();
+                (S.log("Phoenix update:", e ?? "unsupported"),
+                    (t = "preempted" === e) || (this._phoenixRetryDelay = u.A.Millis.SECOND));
+            } catch (e) {
+                S.warn("Phoenix update request failed", e);
+            }
+            await this.applyPhoenixRollout();
+        } finally {
+            ((this._phoenixUpdating = !1), t && this.schedulePhoenixRetry());
         }
-        await this.applyPhoenixRollout();
+    }
+    schedulePhoenixRetry() {
+        this._terminated ||
+            (clearTimeout(this._phoenixRetry),
+            (this._phoenixRetry = setTimeout(() => {
+                ((this._phoenixRetry = null), this.syncPhoenixIfActive(Promise.resolve(!1)));
+            }, this._phoenixRetryDelay)),
+            (this._phoenixRetryDelay = Math.min(2 * this._phoenixRetryDelay, 5 * u.A.Millis.MINUTE)));
     }
     async applyPhoenixRollout() {
         let e;
@@ -173,7 +201,7 @@ class N extends s.A {
                 rejectWithError: !0,
             }).then(
                 (e) => {
-                    if (null == e.body || "e4cd7c893d3aeacdfad6b51e7d8245dffe2ae170" === e.body.hash)
+                    if (null == e.body || "5a4feec86b3f4c215e06075eb1b20cde2146b99f" === e.body.hash)
                         return this._handleUpdateNotAvailable();
                     if (e.body.required || (0, l.kK)()) return this._handleUpdateDownloaded(!1);
                     let t = "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL ? p : m;
