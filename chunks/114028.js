@@ -14,16 +14,16 @@ var l = n(477900),
     g = n(866665),
     x = n(521588),
     S = n(713517),
-    E = n(724511),
-    y = n(850992),
+    y = n(724511),
+    E = n(850992),
     C = n(318845),
     A = n(407698),
     I = n(941971),
     b = n(287809),
-    N = n(129230),
-    v = n(463057),
-    T = n(807348),
-    k = n(587056),
+    v = n(129230),
+    N = n(463057),
+    k = n(807348),
+    T = n(587056),
     j = n(652215),
     _ = n(698279),
     R = n(682901),
@@ -76,11 +76,11 @@ function V(e) {
 }
 function F(e, t, n, i, r, s) {
     switch (e.categoryInfo.type) {
-        case T.Cx.FAVORITES:
+        case k.Cx.FAVORITES:
             return (0, l.jsx)(V, { icon: d.StarIcon, onClick: t, isSelected: n, listItemProps: i }, e.key);
-        case T.Cx.FREQUENTLY_USED:
+        case k.Cx.FREQUENTLY_USED:
             return (0, l.jsx)(V, { icon: h.ClockIcon, onClick: t, isSelected: n, listItemProps: i }, e.key);
-        case T.Cx.GUILD:
+        case k.Cx.GUILD:
             return (0, l.jsxs)(
                 U,
                 {
@@ -89,26 +89,26 @@ function F(e, t, n, i, r, s) {
                     listItemProps: i,
                     onClick: t,
                     children: [
-                        (0, l.jsx)(E.A, { guild: e.categoryInfo.guild, isSelected: n, isLocked: r }),
+                        (0, l.jsx)(y.A, { guild: e.categoryInfo.guild, isSelected: n, isLocked: r }),
                         s && (0, l.jsx)(x.a, { bottom: -2, right: -2, showBlurpleTreatment: !0 }),
                     ],
                 },
                 e.key,
             );
-        case T.Cx.DEFAULTS:
+        case k.Cx.DEFAULTS:
             return (0, l.jsx)(V, { icon: m.ClydeIcon, onClick: t, isSelected: n, listItemProps: i }, e.key);
-        case T.Cx.NITRO_PREMIUM:
+        case k.Cx.NITRO_PREMIUM:
             return (0, l.jsx)(V, { icon: f.NitroWheelIcon, onClick: t, isSelected: n, listItemProps: i }, e.key);
-        case T.Cx.TOP_SOUNDS:
+        case k.Cx.TOP_SOUNDS:
             return (0, l.jsx)(V, { icon: p.TrophyIcon, onClick: t, isSelected: n, listItemProps: i }, e.key);
         default:
             return null;
     }
 }
-function W(e) {
+function G(e) {
     let { category: t, categoryIndex: n, onClick: i, isSelected: r, isNitroLocked: s, newSoundCount: o } = e,
         u = (0, a.rm)(D(n));
-    return t.categoryInfo.type === T.Cx.GUILD
+    return t.categoryInfo.type === k.Cx.GUILD
         ? (0, l.jsx)(A.Q, {
               guild: t.categoryInfo.guild,
               subtitle: o > 0 ? O.intl.formatToPlainString(O.t.uXsbSw, { count: o }) : void 0,
@@ -117,17 +117,17 @@ function W(e) {
         : (0, l.jsx)(g.m, {
               text: (function (e) {
                   switch (e.categoryInfo.type) {
-                      case T.Cx.FAVORITES:
+                      case k.Cx.FAVORITES:
                           return O.intl.string(O.t.k8fFjp);
-                      case T.Cx.FREQUENTLY_USED:
+                      case k.Cx.FREQUENTLY_USED:
                           return O.intl.string(O.t["+cGVV6"]);
-                      case T.Cx.GUILD:
+                      case k.Cx.GUILD:
                           return e.categoryInfo.guild.name;
-                      case T.Cx.DEFAULTS:
+                      case k.Cx.DEFAULTS:
                           return O.intl.string(O.t.Rtvk9X);
-                      case T.Cx.NITRO_PREMIUM:
+                      case k.Cx.NITRO_PREMIUM:
                           return O.intl.string(w.default.Nws1CD);
-                      case T.Cx.TOP_SOUNDS:
+                      case k.Cx.TOP_SOUNDS:
                           return O.intl.formatToPlainString(O.t.GXs41w, { guildName: e.categoryInfo.guild.name });
                   }
               })(t),
@@ -136,10 +136,10 @@ function W(e) {
               children: F(t, i, r, u, s, !1),
           });
 }
-function G(e, t, n) {
-    return e.type === T.Cx.NITRO_PREMIUM
+function W(e, t, n) {
+    return e.type === k.Cx.NITRO_PREMIUM
         ? e.isNitroLocked
-        : (null == n && e.type === T.Cx.GUILD && !t) || (e.type === T.Cx.GUILD && e.guild.id !== n && !t);
+        : (null == n && e.type === k.Cx.GUILD && !t) || (e.type === k.Cx.GUILD && e.guild.id !== n && !t);
 }
 n.d(
     t,
@@ -160,10 +160,10 @@ n.d(
                 } = e,
                 p = i.useRef(null),
                 g = (0, o.bG)([b.default], () => b.default.getCurrentUser()),
-                x = (0, v.TW)(g, R.PremiumTypes.TIER_2),
+                x = (0, N.TW)(g, R.PremiumTypes.TIER_2),
                 S = i.useCallback(
                     (e) =>
-                        (0, k.s)({
+                        (0, T.s)({
                             categoryIndex: e,
                             categories: r,
                             soundsGrid: n,
@@ -174,14 +174,14 @@ n.d(
                         }),
                     [r, h, n, m, t, f],
                 ),
-                E = i.useCallback(
+                y = i.useCallback(
                     (e, t, n, i) => {
-                        let r = a && G(e.categoryInfo, x, c);
-                        return (0, l.jsx)(W, {
+                        let r = a && W(e.categoryInfo, x, c);
+                        return (0, l.jsx)(G, {
                             category: e,
                             categoryIndex: t,
                             onClick: function () {
-                                (N.default.track(j.HAw.EXPRESSION_PICKER_CATEGORY_SELECTED, {
+                                (v.default.track(j.HAw.EXPRESSION_PICKER_CATEGORY_SELECTED, {
                                     location: { page: j.liQ.SOUNDBOARD_POPOUT },
                                     guild_id: c ?? null,
                                     num_expressions: e.items.length,
@@ -194,7 +194,7 @@ n.d(
                             isSelected: i,
                             isNitroLocked: r,
                             newSoundCount:
-                                e.categoryInfo.type === T.Cx.GUILD ? (h?.get(e.categoryInfo.guild.id) ?? 0) : 0,
+                                e.categoryInfo.type === k.Cx.GUILD ? (h?.get(e.categoryInfo.guild.id) ?? 0) : 0,
                         });
                     },
                     [c, a, x, h],
@@ -203,10 +203,10 @@ n.d(
                 className: s()(d ? P.HZ : P.jv),
                 categoryListRef: p,
                 expressionsListRef: t,
-                store: y.LW,
+                store: E.LW,
                 categories: r,
                 listPadding: u,
-                renderCategoryListItem: E,
+                renderCategoryListItem: y,
                 getScrollOffsetForCategory: S,
                 rowCount: r.length,
                 categoryHeight: 40,
@@ -214,6 +214,6 @@ n.d(
                 itemIdPrefix: M,
             });
         },
-        B: G,
+        B: W,
     },
 );

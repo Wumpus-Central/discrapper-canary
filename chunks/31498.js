@@ -155,26 +155,26 @@ class p extends l.EventEmitter {
             g = d.commands !== h.Ze.DISABLED ? r(this.props.activeCommandOption, this.props.currentWord) : null;
         if (null == p && null != g) p = g;
         else if (null == p || (null != g && p.type !== g.type)) return void this.clearQuery();
-        let { type: x, typeInfo: S, query: E } = p,
-            y = i || (l && (this.state.query?.queryText !== E || this.state.query?.typeInfo !== S)),
+        let { type: x, typeInfo: S, query: y } = p,
+            E = i || (l && (this.state.query?.queryText !== y || this.state.query?.typeInfo !== S)),
             C = c.ML.getSetting();
         d.allowStickers = d.allowStickers ? C : d.allowStickers;
         let A = c.eK.getSetting();
         d.allowSoundmoji = d.allowSoundmoji ? A : d.allowSoundmoji;
-        let { results: I, metadata: b } = S.queryResults(this.props.channel, this.props.guild, E, d, y),
-            N = 0;
-        for (let e of Object.values(I)) Array.isArray(e) && (N += e.length);
-        l && E.length > 0 && E !== this.state.query?.queryText && (0, s.AR)(x, d);
-        let v = !0 === I.isLoading,
-            T = this.shouldShow(N, v, S),
-            k = this.state.selectedIndex;
-        (!T || v ? (k = null) : null != k && k >= N && (k = N - 1),
-            T && !this.state.isVisible && (0, s.uA)(x, this.props.channel, b),
+        let { results: I, metadata: b } = S.queryResults(this.props.channel, this.props.guild, y, d, E),
+            v = 0;
+        for (let e of Object.values(I)) Array.isArray(e) && (v += e.length);
+        l && y.length > 0 && y !== this.state.query?.queryText && (0, s.AR)(x, d);
+        let N = !0 === I.isLoading,
+            k = this.shouldShow(v, N, S),
+            T = this.state.selectedIndex;
+        (!k || N ? (T = null) : null != T && T >= v && (T = v - 1),
+            k && !this.state.isVisible && (0, s.uA)(x, this.props.channel, b),
             this.endGameSearchSessionIfLeaving(x),
             this.setState({
-                query: { type: x, typeInfo: S, queryText: E, results: I, resultCount: N, options: d, isLoading: v },
-                isVisible: T,
-                selectedIndex: k,
+                query: { type: x, typeInfo: S, queryText: y, results: I, resultCount: v, options: d, isLoading: N },
+                isVisible: k,
+                selectedIndex: T,
                 hadInitialResults: !0,
                 isInitialAfterError: !0 !== this.state.hadInitialResults && (e?.[0].error ?? !1),
             }));

@@ -15,16 +15,16 @@ var l = n(477900),
     g = n(522602),
     x = n(234320),
     S = n(198554),
-    E = n(834730),
-    y = n(939249),
+    y = n(834730),
+    E = n(939249),
     C = n(307955),
     A = n(424170),
     I = n(274652),
     b = n(31717),
-    N = n(914905),
-    v = n(650583),
-    T = n(792996),
-    k = n(40974);
+    v = n(914905),
+    N = n(650583),
+    k = n(792996),
+    T = n(40974);
 function j(e) {
     let { channelId: t, option: n, keyboardModeEnabled: r } = e,
         a = i.useRef(null),
@@ -75,15 +75,15 @@ function j(e) {
         );
     }, [c, R, O, P]),
     null != c)
-        ? (0, l.jsx)(N.A, {
+        ? (0, l.jsx)(v.A, {
               channelId: t,
               upload: c,
               keyboardModeEnabled: r,
               draftType: b.C.SlashCommand,
               label: (0, l.jsxs)(i.Fragment, {
                   children: [
-                      (0, l.jsxs)(E.E, { tag: "span", variant: "body-md/normal", children: [n.displayName, ": "] }),
-                      (0, l.jsx)(E.E, {
+                      (0, l.jsxs)(y.E, { tag: "span", variant: "body-md/normal", children: [n.displayName, ": "] }),
+                      (0, l.jsx)(y.E, {
                           tag: "span",
                           variant: "body-md/normal",
                           color: "text-brand",
@@ -98,25 +98,25 @@ function j(e) {
               channelId: t,
               keyboardModeEnabled: r,
               onKeyDown: function (e) {
-                  e.key === v.dh.ENTER && (e.preventDefault(), a.current?.activateUploadDialogue());
+                  e.key === N.dh.ENTER && (e.preventDefault(), a.current?.activateUploadDialogue());
               },
-              className: s()(k.xd, { [k.LB]: o }),
+              className: s()(T.xd, { [T.LB]: o }),
               draftType: b.C.SlashCommand,
               ref: m,
               children: [
-                  (0, l.jsx)("span", { className: s()(k.fS, { [k.Vg]: o }), children: n.displayName }),
-                  (0, l.jsx)(y.D, {
-                      className: k.uN,
+                  (0, l.jsx)("span", { className: s()(T.fS, { [T.Vg]: o }), children: n.displayName }),
+                  (0, l.jsx)(E.D, {
+                      className: T.uN,
                       onClick: () => a.current?.activateUploadDialogue(),
                       children: (0, l.jsxs)("div", {
-                          className: k.wi,
+                          className: T.wi,
                           children: [
-                              (0, l.jsx)("img", { src: "/assets/27c3681a77f271c6.svg", className: k.H9, alt: "" }),
-                              (0, l.jsx)(E.E, {
-                                  className: k.L,
+                              (0, l.jsx)("img", { src: "/assets/27c3681a77f271c6.svg", className: T.H9, alt: "" }),
+                              (0, l.jsx)(y.E, {
+                                  className: T.L,
                                   variant: "body-sm/normal",
                                   children:
-                                      null != x ? T.intl.format(T.t.JJzx48, { types: x }) : T.intl.string(T.t.IJyOUf),
+                                      null != x ? k.intl.format(k.t.JJzx48, { types: x }) : k.intl.string(k.t.IJyOUf),
                               }),
                               (0, l.jsx)(C.A, {
                                   ref: a,
@@ -128,7 +128,7 @@ function j(e) {
                                   filters: p.length > 0 ? [{ name: "", extensions: p }] : void 0,
                                   tabIndex: -1,
                                   "aria-hidden": !0,
-                                  className: k.Fg,
+                                  className: T.Fg,
                               }),
                           ],
                       }),
@@ -141,22 +141,22 @@ var _ = n(652215),
     O = n(969490);
 let w = [];
 function P(e) {
-    let { channelId: t, type: n, ignoreUploadId: r, smallAttachments: E = !1 } = e,
-        y = (0, u.bG)([m.Ay], () => m.Ay.keyboardModeEnabled),
+    let { channelId: t, type: n, ignoreUploadId: r, smallAttachments: y = !1 } = e,
+        E = (0, u.bG)([m.Ay], () => m.Ay.keyboardModeEnabled),
         C = (0, f.A)("attachments", o.Gl.HORIZONTAL),
         A = (0, u.bG)([g.A], () => g.A.getUploads(t, n.drafts.type)),
         {
             isApplicationCommand: I,
             commandOptions: b,
-            commandOptionStates: v,
+            commandOptionStates: N,
         } = (0, u.cf)([p.A], () => {
             let e = p.A.getActiveCommand(t);
             if (null == e) return { isApplicationCommand: !1, commandOptions: w, commandOptionStates: null };
             let n = p.A.getOptionStates(t);
             return { isApplicationCommand: !0, commandOptions: e.options, commandOptionStates: n };
         }),
-        T = i.useMemo(() => b?.filter((e) => e.type === h.n4.ATTACHMENT && v?.[e.name]?.hasValue) ?? [], [b, v]),
-        [k, P] = i.useState([]);
+        k = i.useMemo(() => b?.filter((e) => e.type === h.n4.ATTACHMENT && N?.[e.name]?.hasValue) ?? [], [b, N]),
+        [T, P] = i.useState([]);
     i.useEffect(() => {
         function e() {
             d.A.clearAll(t, n.drafts.type);
@@ -170,7 +170,7 @@ function P(e) {
         C.focusFirstVisibleItem();
     }, [C]);
     (0, x.Vo)({ event: _.jej.FOCUS_ATTACHMENT_AREA, handler: L });
-    let M = { isApplicationCommand: I, previousUploadOptions: k, uploadOptions: T },
+    let M = { isApplicationCommand: I, previousUploadOptions: T, uploadOptions: k },
         D = i.useRef(M);
     (i.useEffect(() => {
         D.current = M;
@@ -187,9 +187,9 @@ function P(e) {
                     }),
                     P(i));
             }
-        }, [t, T.length, n]));
+        }, [t, k.length, n]));
     let U = A.filter((e) => e.id !== r);
-    return (!I && 0 === U.length) || (I && 0 === T.length)
+    return (!I && 0 === U.length) || (I && 0 === k.length)
         ? null
         : (0, l.jsx)(a.hD, {
               navigator: C,
@@ -201,17 +201,17 @@ function P(e) {
                           ...r,
                           className: s()(R.I, O.KK),
                           children: I
-                              ? T.map((e) => (0, l.jsx)(j, { channelId: t, keyboardModeEnabled: y, option: e }, e.name))
+                              ? k.map((e) => (0, l.jsx)(j, { channelId: t, keyboardModeEnabled: E, option: e }, e.name))
                               : U.map((e) =>
                                     (0, l.jsx)(
-                                        N.A,
+                                        v.A,
                                         {
                                             channelId: t,
                                             draftType: n.drafts.type,
                                             upload: e,
-                                            keyboardModeEnabled: y,
+                                            keyboardModeEnabled: E,
                                             clip: e.clip,
-                                            size: E ? S.L.SMALL : S.L.MEDIUM,
+                                            size: y ? S.L.SMALL : S.L.MEDIUM,
                                         },
                                         e.id,
                                     ),

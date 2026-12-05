@@ -1,9 +1,9 @@
-var s = l(277057),
-    n = l.n(s),
-    i = l(537812),
-    r = l(882035),
-    o = l(121894),
-    a = l(698279);
+var l = s(277057),
+    n = s.n(l),
+    i = s(537812),
+    r = s(882035),
+    o = s(121894),
+    a = s(698279);
 let c = Object.freeze({
         activeView: null,
         lastActiveView: null,
@@ -25,23 +25,23 @@ let c = Object.freeze({
             partialize: (e) => ({ lastActiveView: e.lastActiveView }),
         }),
     );
-function d(e, t, l, s) {
+function d(e, t, s, l) {
     (0, o.r)(() =>
         h.setState({
             activeView: e,
             activeViewType: t,
-            activeChannelId: l,
-            showEmojiPacks: s?.showEmojiPacks ?? !1,
-            showSelectedEmojiPackId: s?.showSelectedEmojiPackId,
+            activeChannelId: s,
+            showEmojiPacks: l?.showEmojiPacks ?? !1,
+            showSelectedEmojiPackId: l?.showSelectedEmojiPackId,
             lastActiveView: h.getState().activeView,
         }),
     );
 }
 function u(e, t) {
-    let l = h.getState();
-    (void 0 !== e && e !== l.activeViewType) ||
-        (void 0 !== t && t !== l.activeChannelId) ||
-        (null !== l.activeView &&
+    let s = h.getState();
+    (void 0 !== e && e !== s.activeViewType) ||
+        (void 0 !== t && t !== s.activeChannelId) ||
+        (null !== s.activeView &&
             (0, o.r)(() =>
                 h.setState({
                     activeView: null,
@@ -49,11 +49,11 @@ function u(e, t) {
                     activeChannelId: null,
                     showEmojiPacks: !1,
                     showSelectedEmojiPackId: void 0,
-                    lastActiveView: l.activeView,
+                    lastActiveView: s.activeView,
                 }),
             ));
 }
-l.d(
+s.d(
     t,
     {},
     {
@@ -74,19 +74,19 @@ l.d(
         },
         bf: d,
         ed: function (e, t) {
-            let l = h.getState();
-            null == l.activeView
-                ? d(l.lastActiveView ?? a.kx.EMOJI, e, t)
-                : l.activeViewType !== e || l.activeChannelId !== t
-                  ? d(l.activeView, e, t)
+            let s = h.getState();
+            null == s.activeView
+                ? d(s.lastActiveView ?? a.kx.EMOJI, e, t)
+                : s.activeViewType !== e || s.activeChannelId !== t
+                  ? d(s.activeView, e, t)
                   : u();
         },
         ke: function (e) {
             (0, o.r)(() => h.setState({ showEmojiPacks: e, showSelectedEmojiPackId: void 0 }));
         },
-        r$: function (e, t, l) {
-            let s = h.getState();
-            s.activeView === e && s.activeViewType === t && s.activeChannelId === l ? u() : d(e, t, l);
+        r$: function (e, t, s) {
+            let l = h.getState();
+            l.activeView === e && l.activeViewType === t && l.activeChannelId === s ? u() : d(e, t, s);
         },
         v8: u,
     },

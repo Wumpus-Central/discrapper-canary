@@ -1,4 +1,5 @@
 e.exports = (function () {
+    "use strict";
     for (
         var e = function (e, t, n) {
                 return (void 0 === t && (t = 0), void 0 === n && (n = 1), e < t ? t : e > n ? n : e);

@@ -29,15 +29,15 @@ let S = function (e) {
             children: s,
             actions: g,
             handleEditModal: S,
-            keyboardModeEnabled: E,
-            onKeyDown: y,
+            keyboardModeEnabled: y,
+            onKeyDown: E,
             draftType: C,
             size: A = 1,
             ref: I,
         } = e,
         b = r.useRef(null),
-        { onFocus: N, ...v } = (0, o.rm)(t),
-        { handleFocus: T, handleBlur: k } = (function (e) {
+        { onFocus: v, ...N } = (0, o.rm)(t),
+        { handleFocus: k, handleBlur: T } = (function (e) {
             let [t, n] = (0, r.useState)(!1);
             return {
                 handleFocus: (0, r.useCallback)(
@@ -55,14 +55,14 @@ let S = function (e) {
                 ),
                 isFocused: t,
             };
-        })(N),
+        })(v),
         j = 0 === A,
         _ = null != g;
     return (0, i.jsx)(u.vN, {
         children: (0, i.jsx)("li", {
-            ...v,
-            onFocus: T,
-            onBlur: k,
+            ...N,
+            onFocus: k,
+            onBlur: T,
             onClick: function (e) {
                 if (0 === e.detail && null != b.current) {
                     let e = b.current.querySelector('[role="button"], button');
@@ -70,7 +70,7 @@ let S = function (e) {
                 }
             },
             onKeyDown: function (e) {
-                if (E) {
+                if (y) {
                     switch (e.which) {
                         case m.Ks6.D:
                             (e.preventDefault(), c.A.remove(n, t, C));
@@ -87,7 +87,7 @@ let S = function (e) {
                             if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
                             (e.preventDefault(), h._.dispatchToLastSubscribed(m.jej.FOCUS_MESSAGES, { atEnd: !0 }));
                     }
-                    y?.(e);
+                    E?.(e);
                 }
             },
             className: a()(p.Se, l),

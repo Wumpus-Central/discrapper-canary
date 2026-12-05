@@ -16,16 +16,16 @@ var f = n(613412),
     g = n(27232),
     x = n(406810),
     S = n(111159),
-    E = n(403581),
-    y = n(7689),
+    y = n(403581),
+    E = n(7689),
     C = n(369606),
     A = n(939249),
     I = n(534514),
     b = n(805251),
-    N = n(358618),
-    v = n(983851),
-    T = n(442433),
-    k = n(537652),
+    v = n(358618),
+    N = n(983851),
+    k = n(442433),
+    T = n(537652),
     j = n(139286),
     _ = n(520117),
     R = n(915089),
@@ -64,7 +64,7 @@ let F = (0, L.throttle)(
         300,
         { leading: !1, trailing: !0 },
     ),
-    W = function (e) {
+    G = function (e) {
         let {
                 categories: t,
                 store: n,
@@ -81,15 +81,15 @@ let F = (0, L.throttle)(
                 rowHeight: g,
                 sectionHeaderHeight: x,
                 sectionFooterHeight: S,
-                renderUpsell: E,
-                onScroll: y,
+                renderUpsell: y,
+                onScroll: E,
                 ref: C,
             } = e,
             A = i.useRef(!1),
             I = i.useRef(null),
             b = (0, d.RQ)((e) => e.searchQuery),
-            N = n.useStore((e) => e.activeCategoryIndex),
-            v = i.useMemo(
+            v = n.useStore((e) => e.activeCategoryIndex),
+            N = i.useMemo(
                 () =>
                     t.map((e) =>
                         (0, D.Em)(e.categoryInfo)
@@ -98,34 +98,34 @@ let F = (0, L.throttle)(
                     ),
                 [t],
             ),
-            T = (0, P.Fk)({
-                activeCategoryIndex: N,
+            k = (0, P.Fk)({
+                activeCategoryIndex: v,
                 isScrolling: A,
                 listRef: I,
                 onActiveCategoryIndexChange: n.setActiveCategoryIndex,
                 scrollOffset: 20,
                 searchQuery: b,
             }),
-            k = i.useCallback(
+            T = i.useCallback(
                 (e) => {
-                    (T(e),
+                    (k(e),
                         F({
                             listRef: I,
                             searchQuery: b,
-                            nitroLockedSectionStates: v,
+                            nitroLockedSectionStates: N,
                             scrollTop: e,
                             sectionHeaderHeight: x,
                             sectionFooterHeight: S,
                         }),
-                        y?.(e));
+                        E?.(e));
                 },
-                [T, b, v, x, S, y],
+                [k, b, N, x, S, E],
             );
         return (
             i.useEffect(() => {
-                null != I.current && k(I.current.getScrollerNode()?.scrollTop ?? 0);
-            }, [k, I]),
-            (0, P.FV)({ searchQuery: b, activeCategoryIndex: N, listRef: I }),
+                null != I.current && T(I.current.getScrollerNode()?.scrollTop ?? 0);
+            }, [T, I]),
+            (0, P.FV)({ searchQuery: b, activeCategoryIndex: v, listRef: I }),
             i.useImperativeHandle(
                 C,
                 () => ({
@@ -170,7 +170,7 @@ let F = (0, L.throttle)(
                         : (0, l.jsx)(M.A, {
                               role: "none presentation",
                               listPadding: s,
-                              onScroll: k,
+                              onScroll: T,
                               renderRow: a,
                               renderSection: o,
                               renderSectionHeader: u,
@@ -183,13 +183,13 @@ let F = (0, L.throttle)(
                               stickyHeaders: !0,
                               ref: I,
                           }),
-                    E?.(),
+                    y?.(),
                     h?.(),
                 ],
             })
         );
     };
-var G = n(101024),
+var W = n(101024),
     B = n(904289);
 function K(e) {
     let {
@@ -208,16 +208,16 @@ function K(e) {
             renderSection: g,
             renderSectionHeader: x,
             renderSectionFooter: S,
-            renderInspector: E,
-            renderEmptySearchState: y,
+            renderInspector: y,
+            renderEmptySearchState: E,
             renderCategoryList: C,
             renderHeaderAccessories: A,
             rowHeight: I,
             sectionHeaderHeight: b,
-            sectionFooterHeight: N,
-            itemNodeWidth: v,
-            listPaddingRight: T,
-            itemNodeMargin: k,
+            sectionFooterHeight: v,
+            itemNodeWidth: N,
+            listPaddingRight: k,
+            itemNodeMargin: T,
             listPadding: j,
             gridNavigatorId: _,
             gridNotice: R,
@@ -241,9 +241,9 @@ function K(e) {
             categories: t,
             collapsedCategories: n,
             gridWidth: K,
-            listPaddingRight: T,
-            itemNodeWidth: v,
-            itemNodeMargin: k,
+            listPaddingRight: k,
+            itemNodeWidth: N,
+            itemNodeMargin: T,
         }),
         {
             getItemProps: Z,
@@ -278,7 +278,7 @@ function K(e) {
         ),
         en = i.useCallback((e) => x?.(t[e], e), [t, x]),
         el = i.useCallback((e) => S?.(t[e], e), [t, S]),
-        ei = i.useCallback(() => E?.(H?.[F.rowIndex]?.[F.columnIndex]), [H, F.columnIndex, F.rowIndex, E]);
+        ei = i.useCallback(() => y?.(H?.[F.rowIndex]?.[F.columnIndex]), [H, F.columnIndex, F.rowIndex, y]);
     (i.useEffect(() => {
         o(V);
     }, [o, V]),
@@ -291,7 +291,7 @@ function K(e) {
         }, []));
     let er = (0, l.jsxs)(l.Fragment, {
         children: [
-            (0, l.jsx)(G.A, {
+            (0, l.jsx)(W.A, {
                 ref: D,
                 store: s,
                 hasSendableExpressions: !0,
@@ -320,7 +320,7 @@ function K(e) {
                               ...Y,
                               children:
                                   null != K
-                                      ? (0, l.jsx)(W, {
+                                      ? (0, l.jsx)(G, {
                                             categories: t,
                                             ref: M,
                                             store: s,
@@ -330,13 +330,13 @@ function K(e) {
                                             renderSection: g,
                                             renderSectionHeader: null != x ? en : void 0,
                                             renderSectionFooter: null != S ? el : void 0,
-                                            renderInspector: null != E ? ei : void 0,
-                                            renderEmptySearchState: y,
+                                            renderInspector: null != y ? ei : void 0,
+                                            renderEmptySearchState: E,
                                             rowCount: z,
                                             rowCountBySection: q,
                                             rowHeight: I,
                                             sectionHeaderHeight: b,
-                                            sectionFooterHeight: N,
+                                            sectionFooterHeight: v,
                                             renderUpsell: w,
                                             onScroll: u,
                                         })
@@ -385,16 +385,16 @@ var es = n(147472),
     eg = n(695366),
     ex = n(834730),
     eS = n(789645),
-    eE = n(565645),
-    ey = n(775602),
+    ey = n(565645),
+    eE = n(775602),
     eC = n(826673),
     eA = n(371680),
     eI = n(71393),
     eb = n(532624),
-    eN = n(531685),
-    ev = n(723702),
-    eT = n(350535),
-    ek = n(652215),
+    ev = n(531685),
+    eN = n(723702),
+    ek = n(350535),
+    eT = n(652215),
     ej = n(792996),
     e_ = n(115023);
 function eR(e) {
@@ -402,14 +402,14 @@ function eR(e) {
         r = (0, d.RQ)((e) => e.searchQuery),
         s = (0, ed.bG)([el.A], () => null != t && el.A.isFavoriteSound(t.soundId)),
         a = (0, ed.bG)([eI.A], () => eI.A.getGuild(t?.guildId)),
-        o = (0, ed.bG)([ey.Ay], () => ey.Ay.useReducedMotion, []),
-        u = (0, ed.bG)([eN.A], () => eN.A.isFocused()),
-        c = (0, ed.bG)([eb.Ay], () => eb.Ay.getKeybindForAction(ek.hCu.SOUNDBOARD_HOLD));
+        o = (0, ed.bG)([eE.Ay], () => eE.Ay.useReducedMotion, []),
+        u = (0, ed.bG)([ev.A], () => ev.A.isFocused()),
+        c = (0, ed.bG)([eb.Ay], () => eb.Ay.getKeybindForAction(eT.hCu.SOUNDBOARD_HOLD));
     if (null != t && r.length > 0)
         return (0, l.jsx)(eA.A, {
             graphicPrimary:
                 null != t.emojiId || null != t.emojiName
-                    ? (0, l.jsx)(eE.A, { emojiId: t.emojiId, emojiName: t.emojiName, className: e_.Zg })
+                    ? (0, l.jsx)(ey.A, { emojiId: t.emojiId, emojiName: t.emojiName, className: e_.Zg })
                     : (0, l.jsx)(em.ImageIcon, { size: "md", color: "currentColor", className: e_.Zg }),
             graphicSecondary: null != a ? (0, l.jsx)(O.A, { guild: a, shouldAnimate: !o && u }) : null,
             titlePrimary: (0, en._9)(t),
@@ -427,9 +427,9 @@ function eR(e) {
     }
     let m = (0, eC.k8)(eh.M.SOUNDBOARD_KEYBIND_TIP),
         f =
-            null != c && (0, ev.uF)() && !m
+            null != c && (0, eN.uF)() && !m
                 ? ej.intl.format(ej.t.udMTth, {
-                      keybind: (0, eT.dI)(c.shortcut, !0),
+                      keybind: (0, ek.dI)(c.shortcut, !0),
                       openSettingsHook: (e, t) => (0, l.jsx)(ep.Anchor, { onClick: h, children: e }, t),
                   })
                 : null;
@@ -516,7 +516,7 @@ function eV(e) {
                                                 className: eD.nr,
                                             });
                                         case ei.Cx.NITRO_PREMIUM:
-                                            return (0, l.jsx)(E.NitroWheelIcon, {
+                                            return (0, l.jsx)(y.NitroWheelIcon, {
                                                 size: "custom",
                                                 width: 14,
                                                 height: 14,
@@ -524,7 +524,7 @@ function eV(e) {
                                                 className: eD.nr,
                                             });
                                         case ei.Cx.SEARCH:
-                                            return (0, l.jsx)(y.MagnifyingGlassIcon, {
+                                            return (0, l.jsx)(E.MagnifyingGlassIcon, {
                                                 size: "md",
                                                 color: "currentColor",
                                                 className: eD.nr,
@@ -586,14 +586,14 @@ function eV(e) {
     });
 }
 function eF() {
-    return (0, l.jsx)(k.A, { message: ej.intl.string(ej.t.bgDdNK) });
-}
-function eW(e) {
-    let { className: t } = e,
-        n = (0, p.bG)([el.A], () => el.A.isSoundboardVolumeMuted()) ? N.VoiceXIcon : v.VoiceNormalIcon;
-    return (0, l.jsx)(n, { size: "md", color: "currentColor", className: t });
+    return (0, l.jsx)(T.A, { message: ej.intl.string(ej.t.bgDdNK) });
 }
 function eG(e) {
+    let { className: t } = e,
+        n = (0, p.bG)([el.A], () => el.A.isSoundboardVolumeMuted()) ? v.VoiceXIcon : N.VoiceNormalIcon;
+    return (0, l.jsx)(n, { size: "md", color: "currentColor", className: t });
+}
+function eW(e) {
     let t,
         r,
         {
@@ -604,19 +604,19 @@ function eG(e) {
             onSelect: g,
             shouldValidateSelectedSound: x = !1,
             suppressPlaySound: S = !1,
-            shouldShowLockedSounds: E = !0,
-            gridNotice: y,
+            shouldShowLockedSounds: y = !0,
+            gridNotice: E,
             soundButtonOverlay: C,
             listPadding: I,
             renderHeader: b,
-            defaultSoundsOnly: N = !1,
-            inExpressionPicker: k,
+            defaultSoundsOnly: v = !1,
+            inExpressionPicker: T,
             analyticsSource: _,
         } = e,
         { analyticsLocations: O } = (0, c.Ay)(u.A.PREMIUM_UPSELL),
         [P, L] = i.useState(null),
         M = (0, R.GV)(),
-        U = !N && null == g,
+        U = !v && null == g,
         { placement: V } = er.useConfig({ location: ea.K1 }, { autoTrackExposure: U }),
         F =
             ((t = (function (e) {
@@ -625,9 +625,9 @@ function eG(e) {
             })(ea.K1)),
             (r = (0, p.bG)([el.A], () => el.A.getPremiumSounds())),
             t ? r : ea.pD),
-        W = U && "off" !== V,
+        G = U && "off" !== V,
         {
-            analyticsLocations: G,
+            analyticsLocations: W,
             analyticsLocation: B,
             currentUser: Q,
             handleSelectItem: ee,
@@ -638,8 +638,8 @@ function eG(e) {
             onSelect: g,
             shouldValidateSelectedSound: x,
             suppressPlaySound: S,
-            shouldShowLockedSounds: E,
-            shouldIncludeNitroPremiumSounds: W,
+            shouldShowLockedSounds: y,
+            shouldIncludeNitroPremiumSounds: G,
         }),
         eh = (0, D.TW)(Q, eL.PremiumTypes.TIER_2),
         em = (0, p.bG)([J.A], () => J.A.getVoiceState(a, Q?.id ?? "")),
@@ -649,36 +649,36 @@ function eG(e) {
             categories: eg,
             availableSounds: ex,
             soundCounts: eS,
-        } = (0, eo.Ay)(o, { favoritableNitroPremiumSounds: W ? F : ea.pD }, N),
-        { sections: eE, searchableSounds: ey } = i.useMemo(
+        } = (0, eo.Ay)(o, { favoritableNitroPremiumSounds: G ? F : ea.pD }, v),
+        { sections: ey, searchableSounds: eE } = i.useMemo(
             () =>
-                W && 0 !== F.length
+                G && 0 !== F.length
                     ? { sections: (0, eo.Er)(eg, F, eh), searchableSounds: [...ex, ...F] }
                     : { sections: eg, searchableSounds: ex },
-            [eg, ex, F, W, eh],
+            [eg, ex, F, G, eh],
         ),
         { isNewSound: eC, markGuildSeen: eA } = (0, eu.A)(),
         eI = i.useMemo(() => {
             let e = new Map();
-            for (let { categoryInfo: t, items: n } of eE) {
+            for (let { categoryInfo: t, items: n } of ey) {
                 if (t.type !== ei.Cx.GUILD) continue;
                 let l = n.filter((e) => e.type === ei.uq.SOUND && eC(e.sound)).length;
                 l > 0 && e.set(t.guild.id, l);
             }
             return e;
-        }, [eE, eC]),
+        }, [ey, eC]),
         eb = eI.size > 0,
-        [eN, ev] = i.useState([]),
-        eT = i.useMemo(() => (W ? eN : eN.filter((e) => !(0, en.LS)(e))), [eN, W]),
-        e_ = (0, eo.Ip)(eE, eT, ep),
+        [ev, eN] = i.useState([]),
+        ek = i.useMemo(() => (G ? ev : ev.filter((e) => !(0, en.LS)(e))), [ev, G]),
+        e_ = (0, eo.Ip)(ey, ek, ep),
         eM = (0, d.RQ)((e) => e.isNitroLockedSectionVisible),
         eU = i.useMemo(() => e_.filter((e) => e.items.length > 0), [e_]),
-        eG = i.useMemo(
+        eW = i.useMemo(
             () => eU.findLastIndex((e) => !!(0, D.Em)(e.categoryInfo) && e.categoryInfo.isNitroLocked),
             [eU],
         ),
-        eB = !eh && E && -1 !== eG,
-        eK = !eh && E && -1 !== eG,
+        eB = !eh && y && -1 !== eW,
+        eK = !eh && y && -1 !== eW,
         eH = X.b0.useSetting(),
         ez = i.useMemo(() => new Set(eH), [eH]),
         eq = null == o,
@@ -692,7 +692,7 @@ function eG(e) {
         eZ = i.useCallback(
             (e, t, n, i, r) => {
                 let u = eU[n.sectionIndex],
-                    c = E && (0, ec.B)(u.categoryInfo, eh, a) && eB;
+                    c = y && (0, ec.B)(u.categoryInfo, eh, a) && eB;
                 return (0, l.jsx)(
                     "ul",
                     {
@@ -711,7 +711,7 @@ function eG(e) {
                                         channel: o,
                                         interactive: eq ? eQ : !ef,
                                         forceSecondaryActions: !0,
-                                        analyticsLocations: (0, ew.M)(G, e.category),
+                                        analyticsLocations: (0, ew.M)(W, e.category),
                                     },
                                     rowIndex: n.rowIndex,
                                     columnIndex: t,
@@ -722,8 +722,8 @@ function eG(e) {
                                     onItemMouseEnter: r,
                                     buttonOverlay: C,
                                     isNitroLocked: c,
-                                    showLockForDisabledSound: E,
-                                    inExpressionPicker: k,
+                                    showLockForDisabledSound: y,
+                                    inExpressionPicker: T,
                                     isNew: eb && e.item.type === ei.uq.SOUND && eC(e.item.sound),
                                 },
                                 s,
@@ -733,18 +733,18 @@ function eG(e) {
                     `row-${t["aria-rowindex"]}`,
                 );
             },
-            [eU, E, eh, a, S, ee, o, eq, eQ, ef, G, C, eB, k, eb, eC],
+            [eU, y, eh, a, S, ee, o, eq, eQ, ef, W, C, eB, T, eb, eC],
         ),
         eX = i.useCallback(
             (e, t) => {
-                if (e <= 0 || !E) return !1;
+                if (e <= 0 || !y) return !1;
                 let n = eU[e],
                     l = eU[e - 1],
                     i = (0, ec.B)(n.categoryInfo, eh, t),
                     r = (0, ec.B)(l.categoryInfo, eh, t);
                 return i && !r;
             },
-            [eU, E, eh],
+            [eU, y, eh],
         ),
         eY = i.useCallback(() => {
             null != el.A.getSoundById("3") && ed();
@@ -757,15 +757,15 @@ function eG(e) {
         e1 = i.useCallback(
             (e) => {
                 let t = e === eU.length - 1;
-                return eK && t ? 70 : eB && e === eG ? 20 : 0;
+                return eK && t ? 70 : eB && e === eW ? 20 : 0;
             },
-            [eU.length, eB, eK, eG],
+            [eU.length, eB, eK, eW],
         ),
         e2 = i.useCallback((e, t) => (0, l.jsx)("div", { children: t }, e), []),
         e5 = i.useCallback(
             (e, t) => {
                 let n = `${e.key}`,
-                    i = E && (0, ec.B)(e.categoryInfo, eh, a),
+                    i = y && (0, ec.B)(e.categoryInfo, eh, a),
                     r = eX(t, a),
                     s = ez.has(n),
                     { categoryInfo: o } = e,
@@ -775,8 +775,8 @@ function eG(e) {
                     {
                         categoryInfo: e.categoryInfo,
                         toggleCollapsed: function () {
-                            (et.default.track(ek.HAw.EXPRESSION_PICKER_CATEGORY_COLLAPSE_TOGGLED, {
-                                location: { page: ek.liQ.SOUNDBOARD_POPOUT },
+                            (et.default.track(eT.HAw.EXPRESSION_PICKER_CATEGORY_COLLAPSE_TOGGLED, {
+                                location: { page: eT.liQ.SOUNDBOARD_POPOUT },
                                 tab: eP.kx.SOUNDBOARD,
                                 guild_id: a ?? null,
                                 collapsed: !s,
@@ -794,39 +794,39 @@ function eG(e) {
                     `header-${n}`,
                 );
             },
-            [ez, e$, a, eX, E, eh, eB, eI, eb, eA],
+            [ez, e$, a, eX, y, eh, eB, eI, eb, eA],
         ),
         e8 = i.useCallback(
             (e, t) => {
                 let n = t === eU.length - 1,
-                    i = t === eG;
+                    i = t === eW;
                 return eK && n
                     ? (0, l.jsx)("div", { className: s()(eD.Lk, { [eD.Ns]: i }) })
-                    : eB && t === eG
+                    : eB && t === eW
                       ? (0, l.jsx)("div", { className: s()(eD.a3, { [eD.Ns]: i }) })
                       : null;
             },
-            [eG, eB, eK, eU.length],
+            [eW, eB, eK, eU.length],
         ),
-        e3 = i.useCallback((e) => ev((0, es.lG)(e, ey, Q, o, G)), [o, Q, ey, G]),
+        e3 = i.useCallback((e) => eN((0, es.lG)(e, eE, Q, o, W)), [o, Q, eE, W]),
         e6 = i.useCallback(
             (e) => {
-                (0, T.L3)(e, async () => {
+                (0, k.L3)(e, async () => {
                     let { default: e } = await n.e(702894).then(n.bind(n, 507773));
-                    return (t) => (0, l.jsx)(e, { sourceAnalyticsLocations: G, ...t });
+                    return (t) => (0, l.jsx)(e, { sourceAnalyticsLocations: W, ...t });
                 });
             },
-            [G],
+            [W],
         ),
         e4 = i.useCallback(
             () =>
-                k
+                T
                     ? (0, l.jsx)(z.Gq, {
                           renderPopout: () => (0, l.jsx)(z.qn, {}),
                           tooltipText: ej.intl.string(ej.t["19lt24"]),
                           position: "top",
                           clickableClassName: s()(eD.Jm, eD.Zz),
-                          children: (0, l.jsx)(v.VoiceNormalIcon, {
+                          children: (0, l.jsx)(N.VoiceNormalIcon, {
                               size: "md",
                               color: "currentColor",
                               className: eD.By,
@@ -837,25 +837,25 @@ function eG(e) {
                           className: eD.Jm,
                           onClick: e6,
                           "aria-label": ej.intl.string(ej.t.wQKOBb),
-                          children: (0, l.jsx)(eW, { className: eD.By }),
+                          children: (0, l.jsx)(eG, { className: eD.By }),
                       }),
-            [k, e6],
+            [T, e6],
         ),
         e7 = i.useCallback(
             (e, t) =>
                 (0, l.jsx)(ec.A, {
                     soundboardListRef: e,
                     soundsGrid: t,
-                    categories: eE,
+                    categories: ey,
                     shouldUpsellLockedCategories: eB,
                     listPadding: I,
                     guildId: a,
-                    inExpressionPicker: k,
+                    inExpressionPicker: T,
                     newSoundCountByGuildId: eb ? eI : void 0,
                     isNewSound: eC,
                     getSectionHeaderHeight: e0,
                 }),
-            [eE, I, eB, a, k, eb, eI, eC, e0],
+            [ey, I, eB, a, T, eb, eI, eC, e0],
         ),
         e9 = i.useCallback(() => {
             let e = (0, H.qD)();
@@ -864,7 +864,7 @@ function eG(e) {
     i.useEffect(() => {
         eK &&
             eM &&
-            et.default.track(ek.HAw.PREMIUM_UPSELL_VIEWED, {
+            et.default.track(eT.HAw.PREMIUM_UPSELL_VIEWED, {
                 type: eL.e.SOUNDBOARD_PICKER_FLOATING_UPSELL,
                 location: B,
                 location_stack: O,
@@ -879,7 +879,7 @@ function eG(e) {
                           showUpsell: eM,
                           text: eJ(),
                           button: e9(),
-                          buttonAnalyticsObject: { section: ek.JJy.SOUND_PICKER_FLOATING_UPSELL },
+                          buttonAnalyticsObject: { section: eT.JJy.SOUND_PICKER_FLOATING_UPSELL },
                           leadingAction: (0, l.jsx)($.l, {
                               size: "sm",
                               className: eD.ij,
@@ -916,13 +916,13 @@ function eG(e) {
             children: [
                 null != P
                     ? (0, l.jsx)(Z.A, {
-                          title: ej.intl.string(k ? ej.t.rZEEvU : ej.t.jGDYF0),
-                          description: ej.intl.string(k ? ej.t.ZPNG5A : ej.t["grL/hg"]),
-                          analyticsLocationSection: ek.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL,
+                          title: ej.intl.string(T ? ej.t.rZEEvU : ej.t.jGDYF0),
+                          description: ej.intl.string(T ? ej.t.ZPNG5A : ej.t["grL/hg"]),
+                          analyticsLocationSection: eT.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL,
                           upsellViewedTrackingData: {
                               type: eL.e.SOUND_PICKER_SOUND_CLICKED,
                               is_external: !0,
-                              location: { ...B, object: ek.ZSU.SOUNDBOARD_SOUND },
+                              location: { ...B, object: eT.ZSU.SOUNDBOARD_SOUND },
                               location_stack: O,
                               sku_id: D.Ay.getSkuIdForPremiumType(eL.PremiumTypes.TIER_2),
                               voice_guild_id: Y.A.getGuildId(),
@@ -938,7 +938,7 @@ function eG(e) {
                     store: w.LW,
                     onSelectItem: ee,
                     onSearchExpressions: e3,
-                    hasSearchResults: eT.length > 0,
+                    hasSearchResults: ek.length > 0,
                     defaultSearchPlaceholder: ej.intl.string(ej.t.sKt3xS),
                     renderRow: eZ,
                     renderSectionHeader: e5,
@@ -953,7 +953,7 @@ function eG(e) {
                     gridNavigatorId: M,
                     renderEmptySearchState: eF,
                     renderInspector: tt,
-                    gridNotice: y,
+                    gridNotice: E,
                     renderHeader: b,
                     renderUpsell: te,
                 }),
@@ -972,22 +972,22 @@ function eK(e) {
             analyticsSource: g,
             suppressPlaySound: x,
             shouldValidateSelectedSound: S,
-            shouldShowLockedSounds: E = !0,
-            gridNotice: y,
+            shouldShowLockedSounds: y = !0,
+            gridNotice: E,
             inExpressionPicker: C,
             soundButtonOverlay: A,
             listPadding: I,
             renderHeader: b,
-            defaultSoundsOnly: N,
-            showEchoes: v = !1,
+            defaultSoundsOnly: v,
+            showEchoes: N = !1,
         } = e,
-        { fetching: T, maybeFetchData: k } = (0, m.A)(),
+        { fetching: k, maybeFetchData: T } = (0, m.A)(),
         { analyticsLocations: j } = (0, c.Ay)(u.A.SOUNDBOARD_POPOUT),
         _ = C ? void 0 : { height: 520 };
     return (
         i.useEffect(() => {
-            k();
-        }, [k]),
+            T();
+        }, [T]),
         i.useEffect(() => {
             C || (0, d.Ri)("");
         }, [C]),
@@ -995,12 +995,12 @@ function eK(e) {
             value: j,
             children: (0, l.jsxs)(a.l, {
                 style: _,
-                className: s()(eB.Nz, { [eB.Bg]: T, [eB.yV]: C }),
+                className: s()(eB.Nz, { [eB.Bg]: k, [eB.yV]: C }),
                 children: [
-                    v && null != t && n?.id != null ? (0, l.jsx)(h.A, { guildId: t, channelId: n.id }) : null,
-                    T
+                    N && null != t && n?.id != null ? (0, l.jsx)(h.A, { guildId: t, channelId: n.id }) : null,
+                    k
                         ? (0, l.jsx)(o.y, {})
-                        : (0, l.jsx)(eG, {
+                        : (0, l.jsx)(eW, {
                               guildId: t,
                               channel: n,
                               onClose: f,
@@ -1008,12 +1008,12 @@ function eK(e) {
                               shouldValidateSelectedSound: S,
                               containerWidth: r,
                               suppressPlaySound: x,
-                              shouldShowLockedSounds: E,
-                              gridNotice: y,
+                              shouldShowLockedSounds: y,
+                              gridNotice: E,
                               soundButtonOverlay: A,
                               listPadding: I,
                               renderHeader: b,
-                              defaultSoundsOnly: N,
+                              defaultSoundsOnly: v,
                               inExpressionPicker: C,
                               analyticsSource: g,
                           }),

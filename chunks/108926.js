@@ -1,30 +1,30 @@
-(t.d(n, { A: () => q }), t(321073));
-var l = t(477900),
-    i = t(582128),
-    a = t(855986),
-    s = t(789645),
-    r = t(442433),
-    o = t(738876),
-    c = t(323073),
-    u = t(149468),
-    d = t(889812),
-    h = t(973854),
-    g = t(265872),
-    m = t(165862),
-    A = t(477782),
-    p = t(365199),
-    j = t(58736),
-    f = t(287074),
-    x = t(976860),
-    N = t(494208),
-    b = t(964167),
-    C = t(792996);
+(l.d(n, { A: () => q }), l(321073));
+var t = l(477900),
+    i = l(582128),
+    a = l(855986),
+    s = l(789645),
+    r = l(442433),
+    c = l(738876),
+    o = l(323073),
+    u = l(149468),
+    d = l(889812),
+    h = l(973854),
+    g = l(265872),
+    m = l(165862),
+    A = l(477782),
+    p = l(365199),
+    j = l(58736),
+    f = l(287074),
+    x = l(976860),
+    N = l(494208),
+    b = l(964167),
+    C = l(792996);
 function I() {
     let [e, n] = i.useState(!1),
-        t = i.useRef(null),
+        l = i.useRef(null),
         a = C.intl.string(C.t["UKOtz+"]);
-    return (0, l.jsx)(g.Y, {
-        targetElementRef: t,
+    return (0, t.jsx)(g.Y, {
+        targetElementRef: l,
         shouldShow: e,
         animation: g.Y.Animation.NONE,
         position: "bottom",
@@ -33,14 +33,14 @@ function I() {
         onRequestClose: () => n(!1),
         renderPopout: (e) => {
             let { closePopout: n } = e;
-            return (0, l.jsx)(m.W, {
+            return (0, t.jsx)(m.W, {
                 "data-menu-migrated": !0,
                 navId: "app-channel-chat-panel-overflow",
                 onClose: n,
                 onSelect: n,
                 "aria-label": C.intl.string(C.t.Xm41aV),
-                children: (0, l.jsx)(A.rX, {
-                    children: (0, l.jsx)(A.Dr, {
+                children: (0, t.jsx)(A.rX, {
+                    children: (0, t.jsx)(A.Dr, {
                         id: "app-channel-open-in-full-view",
                         label: C.intl.string(C.t.IxVmZi),
                         action: () => (0, x.pX)((0, b.gu)((0, x.JK)().location.pathname)),
@@ -50,9 +50,9 @@ function I() {
         },
         children: (e, i) => {
             let { isShown: s } = i;
-            return (0, l.jsx)(j.Ay.Icon, {
+            return (0, t.jsx)(j.Ay.Icon, {
                 ...e,
-                ref: t,
+                ref: l,
                 onClick: () => n((e) => !e),
                 tooltip: s ? null : a,
                 icon: p.MoreHorizontalIcon,
@@ -64,30 +64,30 @@ function I() {
 }
 function E(e) {
     let { channel: n } = e;
-    return (0, l.jsxs)(l.Fragment, {
-        children: [(0, l.jsx)(N.A, { channel: n }), (0, l.jsx)(f.A, { channel: n }), (0, l.jsx)(I, {})],
+    return (0, t.jsxs)(t.Fragment, {
+        children: [(0, t.jsx)(N.A, { channel: n }), (0, t.jsx)(f.A, { channel: n }), (0, t.jsx)(I, {})],
     });
 }
-var _ = t(355622),
-    y = t(225142),
-    T = t(701785),
-    S = t(885071),
-    v = t(187360),
-    k = t(353428),
-    R = t(857071),
-    G = t(138298),
-    L = t(288254),
-    P = t(873614),
-    O = t(522556),
-    w = t(734057),
-    D = t(31717),
-    B = t(71393),
-    H = t(596344),
-    F = t(188567),
-    U = t(47167),
-    V = t(5206),
-    Y = t(652215),
-    M = t(172039);
+var _ = l(355622),
+    y = l(225142),
+    T = l(701785),
+    S = l(885071),
+    v = l(187360),
+    k = l(353428),
+    R = l(857071),
+    G = l(138298),
+    L = l(288254),
+    P = l(873614),
+    O = l(522556),
+    w = l(734057),
+    D = l(31717),
+    B = l(71393),
+    H = l(596344),
+    F = l(188567),
+    U = l(47167),
+    V = l(5206),
+    Y = l(652215),
+    M = l(172039);
 function q(e) {
     let { channelId: n, baseChannelId: g, channelViewSource: m = "Split View", isResourceChannelView: A } = e,
         p = (0, a.bG)([w.A], () => w.A.getChannel(n)),
@@ -96,7 +96,7 @@ function q(e) {
         b = (0, a.bG)([R.A], () => f?.id != null && R.A.isLurking(f.id), [f]),
         I = (0, S.A)(n),
         q = (0, a.bG)([T.h], () => T.h.getResourceForChannel(f?.id, n)?.title),
-        X = (0, c.vL)(p),
+        X = (0, o.vL)(p),
         z = (0, L.Uf)(p),
         K = i.useRef(!1);
     if (
@@ -112,11 +112,11 @@ function q(e) {
         return null;
     let W = n === g,
         $ = [];
-    b || W || $.push((0, l.jsx)(v.A, { channel: p }, "notifications"));
+    b || W || $.push((0, t.jsx)(v.A, { channel: p }, "notifications"));
     let J = W && p.type === Y.rbe.GUILD_APP;
-    return (J && $.push((0, l.jsx)(E, { channel: p }, "app-channel")),
+    return (J && $.push((0, t.jsx)(E, { channel: p }, "app-channel")),
     $.push(
-        (0, l.jsx)(
+        (0, t.jsx)(
             j.Ay.Icon,
             {
                 icon: s.XSmallIcon,
@@ -129,13 +129,13 @@ function q(e) {
         ),
     ),
     X)
-        ? (0, l.jsx)(O.A, { guild: f, channelId: p.id })
+        ? (0, t.jsx)(O.A, { guild: f, channelId: p.id })
         : null != z
-          ? (0, l.jsx)(P.A, { guild: f, channelId: z })
-          : (0, l.jsxs)(l.Fragment, {
+          ? (0, t.jsx)(P.A, { guild: f, channelId: z })
+          : (0, t.jsxs)(t.Fragment, {
                 children: [
-                    (0, l.jsx)(o.A, { channel: p, draftType: D.C.ChannelMessage }),
-                    (0, l.jsx)(j.Ay, {
+                    (0, t.jsx)(c.A, { channel: p, draftType: D.C.ChannelMessage }),
+                    (0, t.jsx)(j.Ay, {
                         toolbar: $,
                         "aria-label": C.intl.string(C.t.BIYAqa),
                         children: (0, k.zF)({
@@ -148,23 +148,23 @@ function q(e) {
                                     null != f &&
                                     (0, r.L3)(e, async () => {
                                         let { default: e } = await Promise.all([
-                                            t.e(926132),
-                                            t.e(363709),
-                                            t.e(947502),
-                                            t.e(343266),
-                                            t.e(309004),
-                                            t.e(412255),
-                                            t.e(63340),
-                                            t.e(430997),
-                                            t.e(379995),
-                                            t.e(544058),
-                                            t.e(591377),
-                                            t.e(35723),
-                                            t.e(256372),
-                                            t.e(29542),
-                                            t.e(135610),
-                                        ]).then(t.bind(t, 834881));
-                                        return (n) => (0, l.jsx)(e, { ...n, channel: p, guild: f });
+                                            l.e(926132),
+                                            l.e(363709),
+                                            l.e(947502),
+                                            l.e(343266),
+                                            l.e(309004),
+                                            l.e(412255),
+                                            l.e(63340),
+                                            l.e(430997),
+                                            l.e(379995),
+                                            l.e(544058),
+                                            l.e(591377),
+                                            l.e(35723),
+                                            l.e(256372),
+                                            l.e(29542),
+                                            l.e(135610),
+                                        ]).then(l.bind(l, 834881));
+                                        return (n) => (0, t.jsx)(e, { ...n, channel: p, guild: f });
                                     });
                             },
                             handleClick: W
@@ -180,9 +180,9 @@ function q(e) {
                                   },
                         }),
                     }),
-                    (0, l.jsx)("div", {
+                    (0, t.jsx)("div", {
                         className: M.T,
-                        children: (0, l.jsx)(V.A, { channel: p, guild: f, chatInputType: _.oU.SIDEBAR }, n),
+                        children: (0, t.jsx)(V.A, { channel: p, guild: f, chatInputType: _.oU.SIDEBAR }, n),
                     }),
                 ],
             });

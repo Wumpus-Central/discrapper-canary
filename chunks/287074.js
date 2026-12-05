@@ -1,29 +1,29 @@
-var l = t(477900),
-    i = t(582128),
-    a = t(855986),
-    s = t(265872),
-    r = t(366605),
-    o = t(945830),
-    c = t(323073),
-    u = t(267102),
-    d = t(218461),
-    h = t(188567),
-    g = t(58736),
-    m = t(652215),
-    A = t(792996);
-t.d(
+var t = l(477900),
+    i = l(582128),
+    a = l(855986),
+    s = l(265872),
+    r = l(366605),
+    c = l(945830),
+    o = l(323073),
+    u = l(267102),
+    d = l(218461),
+    h = l(188567),
+    g = l(58736),
+    m = l(652215),
+    A = l(792996);
+l.d(
     n,
     {},
     {
         A: function (e) {
             let { channel: n } = e,
-                t = (0, c.ni)(n),
+                l = (0, o.ni)(n),
                 [p, j] = i.useState(!1),
                 f = (0, u.aL)(),
                 x = i.useRef(null),
                 N = i.useCallback(() => {
-                    t || j((e) => !e);
-                }, [t]),
+                    l || j((e) => !e);
+                }, [l]),
                 b = (0, a.bG)([d.Ay], () => d.Ay.hasUnreadPins(n.id), [n]),
                 C = i.useMemo(() => (b ? { type: "unread", position: "bottom" } : void 0), [b]);
             function I(e) {
@@ -39,7 +39,7 @@ t.d(
                     ),
                     [N],
                 ),
-                (0, l.jsx)(s.Y, {
+                (0, t.jsx)(s.Y, {
                     targetElementRef: x,
                     shouldShow: p,
                     animation: s.Y.Animation.NONE,
@@ -49,12 +49,12 @@ t.d(
                     ignoreModalClicks: !0,
                     onRequestClose: () => j(!1),
                     renderPopout: function (e) {
-                        return (0, l.jsx)(o.A, { ...e, onJump: I, channel: n });
+                        return (0, t.jsx)(c.A, { ...e, onJump: I, channel: n });
                     },
                     clickTrap: !0,
                     children: (e, n) => {
                         let { isShown: i } = n;
-                        return (0, l.jsx)(g.In, {
+                        return (0, t.jsx)(g.In, {
                             ...e,
                             ref: x,
                             onClick: N,
@@ -62,7 +62,7 @@ t.d(
                             icon: r.PinIcon,
                             iconSize: 20,
                             "aria-label": A.intl.string(A.t["mp1N/2"]),
-                            disabled: t,
+                            disabled: l,
                             badge: C,
                             selected: i,
                         });

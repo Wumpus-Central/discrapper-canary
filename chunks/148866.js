@@ -22,7 +22,7 @@ let S = {
     [h.Cx.FREQUENTLY_USED]: s.A.SOUNDBOARD_FREQUENTLY_USED_SECTION,
     [h.Cx.TOP_SOUNDS]: s.A.SOUNDBOARD_TOP_SOUNDS_SECTION,
 };
-function E(e, t) {
+function y(e, t) {
     return [...e, S[t]];
 }
 n.d(
@@ -35,51 +35,51 @@ n.d(
                     onClose: n,
                     onSelect: s,
                     shouldValidateSelectedSound: S,
-                    suppressPlaySound: y,
+                    suppressPlaySound: E,
                     shouldShowLockedSounds: C,
                     shouldIncludeNitroPremiumSounds: A,
                 } = e,
                 { analyticsLocations: I } = (0, a.Ay)(),
                 { location: b } = (0, r.p)(),
-                N = l.useMemo(() => ({ ...b, section: g.JJy.SOUNDBOARD_SOUND_PICKER }), [b]),
-                v = (0, i.bG)([u.default], () => u.default.getCurrentUser()),
-                T = (0, o.RQ)((e) => e.searchQuery),
-                k = null != T && "" !== T,
+                v = l.useMemo(() => ({ ...b, section: g.JJy.SOUNDBOARD_SOUND_PICKER }), [b]),
+                N = (0, i.bG)([u.default], () => u.default.getCurrentUser()),
+                k = (0, o.RQ)((e) => e.searchQuery),
+                T = null != k && "" !== k,
                 j = l.useCallback(() => {
                     (n(),
                         (0, f.p)(I, {
                             upsellType: x.e.SOUND_PICKER_SOUND_CLICKED,
-                            location: { ...N, object: g.ZSU.SOUNDBOARD_SOUND },
+                            location: { ...v, object: g.ZSU.SOUNDBOARD_SOUND },
                         }));
-                }, [n, I, N]),
+                }, [n, I, v]),
                 _ = l.useCallback(
                     (e, n, l, i) => {
                         if ((0, d.LS)(e) && !A) return;
-                        if ((0, m.do)(v, e)) return void j();
+                        if ((0, m.do)(N, e)) return void j();
                         if (null != s && !S) return s(e, l);
-                        let r = (0, m.Ir)(v, e, t, !1);
+                        let r = (0, m.Ir)(N, e, t, !1);
                         if (null != s && S && r) s(e, l);
-                        else if (!y && r && (0, m.Au)(t))
+                        else if (!E && r && (0, m.Au)(t))
                             ((0, m.Ak)(e, t?.id ?? "", n, i),
-                                k &&
+                                T &&
                                     c.default.track(g.HAw.SEARCH_RESULT_SELECTED, {
                                         search_type: g.I4_.SOUNDBOARD,
                                         channel_id: t?.id,
-                                        query: T,
+                                        query: k,
                                         location_stack: n,
                                     }));
                         else {
-                            if ((0, m.Ir)(v, e, t)) return;
+                            if ((0, m.Ir)(N, e, t)) return;
                             C && j();
                         }
                     },
-                    [y, v, t, C, k, T, s, S, A, j],
+                    [E, N, t, C, T, k, s, S, A, j],
                 ),
                 R = l.useCallback(
                     (e, t) => {
                         switch (e.item.type) {
                             case h.uq.SOUND:
-                                return _(e.item.sound, E(I, e.category), t?.shiftKey !== !0, e.item.index);
+                                return _(e.item.sound, y(I, e.category), t?.shiftKey !== !0, e.item.index);
                             case h.uq.ADD_SOUND:
                                 return (n(), (0, p.A)(e.item.guild.id));
                         }
@@ -88,12 +88,12 @@ n.d(
                 );
             return {
                 analyticsLocations: I,
-                analyticsLocation: N,
-                currentUser: v,
+                analyticsLocation: v,
+                currentUser: N,
                 handleSelectItem: R,
                 openPremiumUpsellForSound: j,
             };
         },
-        M: E,
+        M: y,
     },
 );

@@ -761,7 +761,7 @@ function e5(e) {
     let { goreContentGuilds: t, goreContentFriendDm: n, goreContentNonFriendDm: i } = e;
     return { goreContentGuilds: t ?? void 0, goreContentFriendDm: n ?? void 0, goreContentNonFriendDm: i ?? void 0 };
 }
-let e4 = (0, _.c$)("textAndImages", "goreContentSettings", e6, e5);
+let e8 = (0, _.c$)("textAndImages", "goreContentSettings", e6, e5);
 ((0, _.c$)(
     "appearance",
     "searchResultExactCountEnabled",
@@ -774,7 +774,7 @@ let e4 = (0, _.c$)("textAndImages", "goreContentSettings", e6, e5);
         (e) => e?.value ?? !1,
         (e) => l._t.create({ value: e }),
     ));
-let e8 = (0, _.c$)(
+let e4 = (0, _.c$)(
     "appearance",
     "timestampHourCycle",
     (e) => e ?? s.PZ.AUTO,
@@ -859,7 +859,7 @@ n.d(
         NF: e6,
         NO: P,
         NR: L,
-        PZ: e8,
+        PZ: e4,
         Pf: z,
         Pw: eK,
         Q$: eD,
@@ -924,7 +924,7 @@ n.d(
         pE: ez,
         pK: e7,
         pR: W,
-        qN: e4,
+        qN: e8,
         rs: eM,
         tP: G,
         tz: eN,

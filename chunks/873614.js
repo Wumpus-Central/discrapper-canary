@@ -1,24 +1,24 @@
-var l = t(477900),
-    i = t(582128),
-    a = t(503698),
-    s = t.n(a),
-    r = t(855986),
-    o = t(331322),
-    c = t(646514),
-    u = t(192308),
-    d = t(834730),
-    h = t(939249),
-    g = t(516521),
-    m = t(778858),
-    A = t(171576),
-    p = t(47167),
-    j = t(713654),
-    f = t(46054),
-    x = t(506164),
-    N = t(734057),
-    b = t(792996),
-    C = t(596490),
-    I = t(814316);
+var t = l(477900),
+    i = l(582128),
+    a = l(503698),
+    s = l.n(a),
+    r = l(855986),
+    c = l(331322),
+    o = l(646514),
+    u = l(192308),
+    d = l(834730),
+    h = l(939249),
+    g = l(516521),
+    m = l(778858),
+    A = l(171576),
+    p = l(47167),
+    j = l(713654),
+    f = l(46054),
+    x = l(506164),
+    N = l(734057),
+    b = l(792996),
+    C = l(596490),
+    I = l(814316);
 function E(e) {
     let { guild: n, channelId: a } = e,
         s = (0, r.bG)([N.A], () => N.A.getChannel(a)),
@@ -33,18 +33,18 @@ function E(e) {
         T = null != s ? (0, j.gU)(s) : null,
         S =
             null != s
-                ? (0, l.jsxs)(o.B, {
+                ? (0, t.jsxs)(c.B, {
                       direction: "horizontal",
                       align: "center",
                       gap: 4,
                       className: C.$,
                       children: [
                           null != T &&
-                              (0, l.jsx)("span", {
+                              (0, t.jsx)("span", {
                                   className: C.P0,
-                                  children: (0, l.jsx)(T, { size: "md", color: c.A.colors.TEXT_DEFAULT }),
+                                  children: (0, t.jsx)(T, { size: "md", color: o.A.colors.TEXT_DEFAULT }),
                               }),
-                          (0, l.jsx)("span", { className: C.HA, children: y }),
+                          (0, t.jsx)("span", { className: C.HA, children: y }),
                       ],
                   })
                 : b.intl.string(b.t["q38/ae"]),
@@ -55,15 +55,15 @@ function E(e) {
             null != s &&
                 null != n &&
                 (0, u.mM)(async () => {
-                    let { default: e } = await Promise.all([t.e(921903), t.e(608939)]).then(t.bind(t, 181094));
-                    return (t) => (0, l.jsx)(e, { ...t, channel: s, guild: n });
+                    let { default: e } = await Promise.all([l.e(921903), l.e(608939)]).then(l.bind(l, 181094));
+                    return (l) => (0, t.jsx)(e, { ...l, channel: s, guild: n });
                 });
         }, [s, n]),
         R =
             s?.topic != null && "" !== s.topic.trim()
-                ? (0, l.jsxs)(l.Fragment, {
+                ? (0, t.jsxs)(t.Fragment, {
                       children: [
-                          (0, l.jsx)(d.E, {
+                          (0, t.jsx)(d.E, {
                               ref: v,
                               variant: "body-md/medium",
                               color: "text-muted",
@@ -72,21 +72,21 @@ function E(e) {
                               children: f.A.parseTruncatedTopic(s.topic, !0, { channelId: a }),
                           }),
                           g &&
-                              (0, l.jsx)(h.D, {
+                              (0, t.jsx)(h.D, {
                                   className: C.zT,
                                   onClick: k,
-                                  children: (0, l.jsx)(d.E, {
+                                  children: (0, t.jsx)(d.E, {
                                       variant: "body-md/medium",
                                       color: "text-brand",
                                       className: C.ql,
                                       children: b.intl.string(b.t["/QvRak"]),
                                   }),
                               }),
-                          (0, l.jsx)("div", { className: C.yF }),
+                          (0, t.jsx)("div", { className: C.yF }),
                       ],
                   })
                 : null;
-    return (0, l.jsx)(x.A, {
+    return (0, t.jsx)(x.A, {
         onAgree: _,
         onDisagree: E,
         modalType: A.A5.SPOILER_CHANNEL,
@@ -99,24 +99,24 @@ function E(e) {
         channelId: a,
     });
 }
-t.d(
+l.d(
     n,
     {},
     {
         A: function (e) {
-            let { guild: n, channelId: t, className: a } = e,
+            let { guild: n, channelId: l, className: a } = e,
                 r = i.useRef(null);
             return (
                 i.useEffect(() => {
                     let { current: e } = r;
                     e?.scrollToBottom();
                 }, []),
-                (0, l.jsx)(g.Ch, {
+                (0, t.jsx)(g.Ch, {
                     ref: r,
                     className: I.X,
-                    children: (0, l.jsx)("div", {
+                    children: (0, t.jsx)("div", {
                         className: s()(a, I.i),
-                        children: (0, l.jsx)(E, { guild: n, channelId: t }, t),
+                        children: (0, t.jsx)(E, { guild: n, channelId: l }, l),
                     }),
                 })
             );

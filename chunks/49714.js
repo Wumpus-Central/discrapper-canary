@@ -15,34 +15,34 @@ var l = n(477900),
     g = n(676279),
     x = n(463057),
     S = n(652215),
-    E = n(682901),
-    y = n(792996);
+    y = n(682901),
+    E = n(792996);
 function C(e) {
     let {
             onClose: t,
             analyticsLocations: n,
             showBetaBadge: r = !1,
-            upsellType: C = E.e.SOUND_QUICK_ACCESS_PICKER_SOUND_CLICKED,
+            upsellType: C = y.e.SOUND_QUICK_ACCESS_PICKER_SOUND_CLICKED,
             location: A,
             ...I
         } = e,
         b = (0, g.TM)()
             ? "https://cdn.discordapp.com/assets/content/c23ef35b05707f9b0183b9f65d246337619cd7a5e27af5cb0a5a895915cfcfdc.mov"
             : "https://cdn.discordapp.com/assets/content/1817f476e92da9ec4b59da365313dca77246e4f07a24c7c64a78b06eea62211a.webm",
-        { analyticsLocations: N } = (0, o.Ay)(n, a.A.PREMIUM_UPSELL),
-        v = C === E.e.SOUND_PICKER_SOUND_CLICKED;
+        { analyticsLocations: v } = (0, o.Ay)(n, a.A.PREMIUM_UPSELL),
+        N = C === y.e.SOUND_PICKER_SOUND_CLICKED;
     (0, s.Ay)(() => {
         (p.default.track(S.HAw.PREMIUM_UPSELL_VIEWED, {
             type: C,
             is_external: !0,
             ...(null != A ? { location: A } : { location_section: S.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL }),
-            location_stack: N,
-            sku_id: x.Ay.getSkuIdForPremiumType(E.PremiumTypes.TIER_2),
+            location_stack: v,
+            sku_id: x.Ay.getSkuIdForPremiumType(y.PremiumTypes.TIER_2),
             voice_guild_id: f.A.getGuildId() ?? null,
         }),
-            (0, c.sq)(S.U7l.PREMIUM_UPSELL_VIEWED, N, () => (0, d.uq)(C)));
+            (0, c.sq)(S.U7l.PREMIUM_UPSELL_VIEWED, v, () => (0, d.uq)(C)));
     });
-    let T = (0, i.useCallback)(() => {
+    let k = (0, i.useCallback)(() => {
         (p.default.track(S.HAw.PREMIUM_PROMOTION_OPENED, {
             location_section: S.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL,
             location_object: S.ZSU.NAVIGATION_LINK,
@@ -52,18 +52,18 @@ function C(e) {
             (0, m.pX)(S.BVt.APPLICATION_STORE));
     }, [t]);
     return (0, l.jsx)(o.f5, {
-        value: v ? n : N,
+        value: N ? n : v,
         children: (0, l.jsx)(h.A, {
-            title: y.intl.string(y.t.jGDYF0),
-            subtitle: y.intl.string(y.t["grL/hg"]),
+            title: E.intl.string(E.t.jGDYF0),
+            subtitle: E.intl.string(E.t["grL/hg"]),
             graphic: { type: "video", src: b, loop: !0, loopAt: 5 },
             badgeType: r ? "beta" : null,
             badgeVariant: r ? "primary" : void 0,
-            premiumModalAnalyticsLocation: v
+            premiumModalAnalyticsLocation: N
                 ? { section: S.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL, object: S.ZSU.BUTTON_CTA }
                 : void 0,
-            secondaryCTA: y.intl.string(y.t.ZnqyZ2),
-            onSecondaryClick: T,
+            secondaryCTA: E.intl.string(E.t.ZnqyZ2),
+            onSecondaryClick: k,
             onClose: t,
             ...I,
         }),

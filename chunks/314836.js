@@ -1,4 +1,4 @@
-n.d(t, { A: () => y });
+n.d(t, { A: () => E });
 var l = n(582128),
     i = n(850992),
     r = n(807348),
@@ -15,7 +15,7 @@ var l = n(582128),
     g = n(792996),
     x = n(948611),
     S = n(308078);
-function E(e) {
+function y(e) {
     let { guild: t, focused: n, onSelectItem: l, ...i } = e,
         { canCreateExpressions: r } = (0, f.nr)(t);
     return (0, a.jsx)(c.m, {
@@ -40,7 +40,7 @@ function E(e) {
         }),
     });
 }
-function y(e) {
+function E(e) {
     let {
             descriptor: t,
             soundButtonProps: n,
@@ -57,9 +57,9 @@ function y(e) {
             inExpressionPicker: x,
             isNew: S,
         } = e,
-        y = i.LW.useStore((e) => e.inspectedExpressionPosition),
+        E = i.LW.useStore((e) => e.inspectedExpressionPosition),
         C = `${a}-${o}`,
-        A = u && y.rowIndex === a && y.columnIndex === o;
+        A = u && E.rowIndex === a && E.columnIndex === o;
     switch (t.item.type) {
         case r.uq.SOUND:
             return (0, l.createElement)(s.Ay, {
@@ -79,7 +79,7 @@ function y(e) {
                 isNew: S,
             });
         case r.uq.ADD_SOUND:
-            return (0, l.createElement)(E, {
+            return (0, l.createElement)(y, {
                 ...d(o),
                 key: C,
                 guild: t.item.guild,
