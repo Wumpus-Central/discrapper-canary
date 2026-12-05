@@ -23,47 +23,61 @@ let T = Promise.resolve(),
     C = 0,
     O = 0,
     R = 0,
-    L = new i.A(1e3, 6e4),
-    y = new Set(),
-    b = {},
-    D = null,
-    v = _.default.isAuthenticated() ? (_.default.getId() ?? null) : null,
-    P = null != v ? (_.default.getAuthSessionIdHash() ?? null) : null,
-    M = {};
-function U() {
-    for (let e of y) e();
-}
-function w() {
-    ((D = null), (b = {}), (C = 0), (O = 0), (R = 0), L.succeed(), S?.abort(), (M = {}), I.C2.resetSession());
-}
-function G(e) {
-    v !== e && (w(), (v = e), (P = null));
-}
-function x(e) {
-    null != e && (null != P && P !== e && w(), (P = e));
+    L = 0,
+    y = 0,
+    b = 0,
+    D = new i.A(1e3, 6e4),
+    v = new Set(),
+    P = {},
+    M = null,
+    U = _.default.isAuthenticated() ? (_.default.getId() ?? null) : null,
+    w = null != U ? (_.default.getAuthSessionIdHash() ?? null) : null,
+    G = {};
+function x() {
+    for (let e of v) e();
 }
 function k() {
-    (w(), (v = null), (P = null));
+    ((M = null),
+        (P = {}),
+        (C = 0),
+        (O = 0),
+        (R = 0),
+        (L = 0),
+        (y = 0),
+        (b = 0),
+        D.succeed(),
+        S?.abort(),
+        (G = {}),
+        I.C2.resetSession());
 }
-(s.h.subscribe("LOGOUT", k),
-    s.h.subscribe("LOGIN_SUCCESS", k),
+function F(e) {
+    U !== e && (k(), (U = e), (w = null));
+}
+function B(e) {
+    null != e && (null != w && w !== e && k(), (w = e));
+}
+function V() {
+    (k(), (U = null), (w = null));
+}
+(s.h.subscribe("LOGOUT", V),
+    s.h.subscribe("LOGIN_SUCCESS", V),
     s.h.subscribe("LOGIN_RESET", (e) => {
         let { isMultiAccount: t } = e;
-        t || k();
+        t || V();
     }),
-    s.h.subscribe("AGE_GATE_LOGOUT_UNDERAGE_NEW_USER", k),
-    s.h.subscribe("CLOSE_SUSPENDED_USER", k),
+    s.h.subscribe("AGE_GATE_LOGOUT_UNDERAGE_NEW_USER", V),
+    s.h.subscribe("CLOSE_SUSPENDED_USER", V),
     s.h.subscribe("CONNECTION_CLOSED", (e) => {
         let { code: t } = e;
-        4004 === t && k();
+        4004 === t && V();
     }),
     s.h.subscribe("CONNECTION_OPEN", (e) => {
         let { user: t, authSessionIdHash: n } = e;
-        (G(t.id), x(n));
+        (F(t.id), B(n));
     }),
     s.h.subscribe("AUTH_SESSION_CHANGE", (e) => {
         let { authSessionIdHash: t } = e;
-        x(t);
+        B(t);
     }),
     n.d(
         t,
@@ -89,24 +103,29 @@ function k() {
                     return !1;
                 },
                 subscribeDiscoverRequests: (e) => (
-                    y.add(e),
+                    v.add(e),
                     () => {
-                        y.delete(e);
+                        v.delete(e);
                     }
                 ),
                 hasDiscoverRequestInFlight: () => N > 0,
-                canAutoRetryDiscover: () => Date.now() >= R,
+                canAutoRetryDiscover: () => Date.now() >= b,
+                recordDiscoverJoin() {
+                    R++;
+                },
+                hasDiscoverJoinSinceLoad: () => R !== L,
+                shouldSkipDiscoverPullRefresh: () => O > 0 && R === L && Date.now() - O < 6e4,
                 async fetchDehydrated() {
                     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                         { isInitialLoad: t, isReloading: n, forceRefresh: i } = e;
                     if (
-                        (G(E.default.getCurrentUser()?.id ?? null),
-                        x(_.default.getAuthSessionIdHash()),
+                        (F(E.default.getCurrentUser()?.id ?? null),
+                        B(_.default.getAuthSessionIdHash()),
                         e.isDiscoverPickerCommit &&
-                            null != v &&
+                            null != U &&
                             (S?.abort(),
-                            (b = {}),
-                            (D = { picks: u.A.getPicks() }),
+                            (P = {}),
+                            (M = { picks: u.A.getPicks() }),
                             I.C2.observeGate((0, d.SL)("fetchDehydrated")),
                             I.C2.commitPicker(),
                             !(async function (e, t) {
@@ -120,7 +139,7 @@ function k() {
                                     A.A.captureException(e);
                                 }
                             })(
-                                I.C2.capture(v, _.default.getAuthSessionIdHash() ?? null),
+                                I.C2.capture(U, _.default.getAuthSessionIdHash() ?? null),
                                 e.clearDiscoverSnapshot ?? !1,
                             )),
                         (0, p.Lg)("fetchDehydrated"))
@@ -136,119 +155,120 @@ function k() {
                                         forceRefresh: p,
                                         isDiscoverPullRefresh: m,
                                     } = e,
-                                    y = E.default.getCurrentUser()?.id,
-                                    v = o ? D : null,
-                                    P = b,
-                                    w = M;
+                                    v = E.default.getCurrentUser()?.id,
+                                    U = o ? M : null,
+                                    w = P,
+                                    k = G;
                                 I.C2.observeGate((0, d.SL)("fetchDehydrated"));
-                                let G = I.C2.capture(y ?? null, _.default.getAuthSessionIdHash() ?? null),
-                                    x = !1,
-                                    k = null,
-                                    F = null,
-                                    B = null;
-                                function V() {
+                                let F = I.C2.capture(v ?? null, _.default.getAuthSessionIdHash() ?? null),
+                                    B = !1,
+                                    V = null,
+                                    H = null,
+                                    j = null;
+                                function W() {
                                     return (
-                                        w === M &&
-                                        null != y &&
+                                        k === G &&
+                                        null != v &&
                                         _.default.isAuthenticated() &&
-                                        _.default.getId() === y &&
-                                        E.default.getCurrentUser()?.id === y &&
-                                        (_.default.getAuthSessionIdHash() ?? null) === G.authSessionIdHash
+                                        _.default.getId() === v &&
+                                        E.default.getCurrentUser()?.id === v &&
+                                        (_.default.getAuthSessionIdHash() ?? null) === F.authSessionIdHash
                                     );
                                 }
-                                function H() {
-                                    return V() && I.C2.canRun(G, (0, d.SL)("fetchDehydrated"));
+                                function Y() {
+                                    return W() && I.C2.canRun(F, (0, d.SL)("fetchDehydrated"));
                                 }
-                                function j() {
-                                    return H() && P === b && I.C2.matches(G);
+                                function K() {
+                                    return Y() && w === P && I.C2.matches(F);
                                 }
-                                let W = T;
+                                let $ = T;
                                 N++;
-                                let Y = (async function () {
+                                let z = (async function () {
                                     try {
                                         await (async function () {
-                                            if ((await W, !H() || (!o && P !== b) || (m && u.A.isPickerOpen()))) return;
-                                            let e = v ?? D;
+                                            if ((await $, !Y() || (!o && w !== P) || (m && u.A.isPickerOpen()))) return;
+                                            let e = U ?? M,
+                                                r = R;
                                             if (
-                                                (j() &&
+                                                (K() &&
                                                     (await s.h.dispatch({
                                                         type: "DISCOVER_REQUEST_STARTED",
-                                                        identity: G,
+                                                        identity: F,
                                                     }),
-                                                    (x = !0)),
-                                                H() && (o || P === b))
+                                                    (B = !0)),
+                                                Y() && (o || w === P))
                                             ) {
                                                 i && s.h.dispatch({ type: "ICYMI_SET_REFRESHING", refreshing: !0 });
                                                 try {
-                                                    let r, l;
-                                                    if (Date.now() < O)
+                                                    let l, o;
+                                                    if (Date.now() < y)
                                                         throw (
-                                                            (k = O),
-                                                            (B = "rate_limited_local"),
+                                                            (V = y),
+                                                            (j = "rate_limited_local"),
                                                             (t = Error("Discover is rate limited"))
                                                         );
-                                                    let o = new URLSearchParams();
-                                                    for (let e of c.FM) o.append("supported_item_types", e);
-                                                    for (let t of e?.picks ?? u.A.getPicks()) o.append("game_ids", t);
-                                                    p && o.append("refresh", "true");
-                                                    let d = Date.now();
-                                                    ((C = d), (S = F = new AbortController()));
-                                                    let _ = F.signal,
-                                                        E = !1;
+                                                    let d = new URLSearchParams();
+                                                    for (let e of c.FM) d.append("supported_item_types", e);
+                                                    for (let t of e?.picks ?? u.A.getPicks()) d.append("game_ids", t);
+                                                    (p || (m && r !== L)) && d.append("refresh", "true");
+                                                    let _ = Date.now();
+                                                    ((C = _), (S = H = new AbortController()));
+                                                    let E = H.signal,
+                                                        A = !1;
                                                     try {
-                                                        r = await (0, h.D)(F, () =>
+                                                        l = await (0, h.D)(H, () =>
                                                             a.Bo.get({
                                                                 url: g.Rsh.GRAVITY_ITEMS_DEHYDRATED,
-                                                                query: o.toString(),
+                                                                query: d.toString(),
                                                                 rejectWithError: !1,
                                                                 failImmediatelyWhenRateLimited: !0,
                                                                 onRequestCreated: () => {
-                                                                    E = !0;
+                                                                    A = !0;
                                                                 },
-                                                                signal: _,
+                                                                signal: E,
                                                                 timeout: { deadline: 3e4 },
                                                             }),
                                                         );
                                                     } catch (e) {
                                                         throw (
                                                             (t = e),
-                                                            (B = (0, f.C)(e, E)),
-                                                            _.aborted && "deadline" !== B && (B = null),
+                                                            (j = (0, f.C)(e, A)),
+                                                            E.aborted && "deadline" !== j && (j = null),
                                                             e
                                                         );
                                                     }
-                                                    if (!j()) return;
+                                                    if (!K()) return;
                                                     try {
-                                                        l =
-                                                            ("broker_error" === r.body.error_code ||
-                                                                "broker_timeout" === r.body.error_code ||
-                                                                "persist_error" === r.body.error_code) &&
-                                                            0 === r.body.items.length;
+                                                        o =
+                                                            ("broker_error" === l.body.error_code ||
+                                                                "broker_timeout" === l.body.error_code ||
+                                                                "persist_error" === l.body.error_code) &&
+                                                            0 === l.body.items.length;
                                                     } catch (e) {
-                                                        throw ((t = e), (B = "parse"), e);
+                                                        throw ((t = e), (j = "parse"), e);
                                                     }
-                                                    if (l) throw ((B = "empty"), (t = Error("Discover feed failed")));
+                                                    if (o) throw ((j = "empty"), (t = Error("Discover feed failed")));
                                                     (await s.h.dispatch({
                                                         type: "LOAD_ICYMI_DEHYDRATED",
-                                                        items: r.body.items,
-                                                        loadId: r.body.load_id,
-                                                        startTime: d,
+                                                        items: l.body.items,
+                                                        loadId: l.body.load_id,
+                                                        startTime: _,
                                                         isReloading: i,
                                                         isInitialLoad: null != e || n,
-                                                        discoverRequest: G,
+                                                        discoverRequest: F,
                                                     }),
-                                                        j() && (L.succeed(), (R = 0)),
-                                                        j() &&
-                                                            (null == r.body.error_code ||
-                                                                "empty_feed" === r.body.error_code ||
-                                                                ("persist_error" === r.body.error_code &&
-                                                                    r.body.items.length > 0)) &&
-                                                            D === e &&
-                                                            (D = null));
+                                                        K() && (D.succeed(), (b = 0), (O = Date.now()), (L = r)),
+                                                        K() &&
+                                                            (null == l.body.error_code ||
+                                                                "empty_feed" === l.body.error_code ||
+                                                                ("persist_error" === l.body.error_code &&
+                                                                    l.body.items.length > 0)) &&
+                                                            M === e &&
+                                                            (M = null));
                                                 } finally {
-                                                    (S === F && (S = null),
+                                                    (S === H && (S = null),
                                                         i &&
-                                                            V() &&
+                                                            W() &&
                                                             s.h.dispatch({
                                                                 type: "ICYMI_SET_REFRESHING",
                                                                 refreshing: !1,
@@ -257,17 +277,17 @@ function k() {
                                             }
                                         })();
                                     } catch (e) {
-                                        if (x && j()) {
-                                            if (null != B && e === t)
+                                        if (B && K()) {
+                                            if (null != j && e === t)
                                                 try {
                                                     l.A.increment({
                                                         name: r.K.DISCOVER_FETCH_FAILED,
-                                                        tags: [`reason:${B}`],
+                                                        tags: [`reason:${j}`],
                                                     });
                                                 } catch {}
-                                            if (null == k) {
-                                                let e = L.fail();
-                                                R = Date.now() + e + (e === L.max ? Math.random() * e : 0);
+                                            if (null == V) {
+                                                let e = D.fail();
+                                                b = Date.now() + e + (e === D.max ? Math.random() * e : 0);
                                             }
                                             if (
                                                 null != e &&
@@ -280,23 +300,23 @@ function k() {
                                                         "number" == typeof t && Number.isFinite(t) && t >= 0
                                                             ? Math.max(1, t)
                                                             : 5;
-                                                k = O = Math.max(O, Date.now() + 1e3 * n);
+                                                V = y = Math.max(y, Date.now() + 1e3 * n);
                                             }
                                             try {
                                                 await s.h.dispatch({
                                                     type: "DISCOVER_REQUEST_FAILED",
-                                                    identity: G,
-                                                    retryAfterAt: k,
+                                                    identity: F,
+                                                    retryAfterAt: V,
                                                 });
                                             } catch (e) {
                                                 A.A.captureException(e);
                                             }
                                         }
                                     } finally {
-                                        (N--, U());
+                                        (N--, x());
                                     }
                                 })();
-                                return ((T = Y), U(), Y);
+                                return ((T = z), x(), z);
                             })(e);
                         }
                         if (!e.isDiscoverPickerCommit) {
