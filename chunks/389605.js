@@ -1,15 +1,16 @@
 n.d(t, { h: () => I, A: () => p });
 var i = n(284009),
     r = n.n(i),
-    a = n(315069);
-class s extends a.A {
+    a = n(315069),
+    s = n(682901);
+class l extends a.A {
     id;
     amount;
     expiresAt;
     userUsageLimit;
     userUsageLimitInterval;
     static createFromServer(e) {
-        return new s({
+        return new l({
             id: e.id,
             amount: e.amount,
             expiresAt: null != e.expires_at ? new Date(e.expires_at) : null,
@@ -25,10 +26,23 @@ class s extends a.A {
             (this.userUsageLimit = e.userUsageLimit ?? null),
             (this.userUsageLimitInterval = e.userUsageLimitInterval ?? null));
     }
+    getDurationMonths() {
+        return null == this.userUsageLimit || this.userUsageLimit <= 0
+            ? null
+            : this.userUsageLimitInterval === s.Ff.MONTH
+              ? this.userUsageLimit
+              : this.userUsageLimitInterval === s.Ff.YEAR
+                ? 12 * this.userUsageLimit
+                : null;
+    }
+    getMarketingInfo() {
+        let e = this.getDurationMonths();
+        return null == e ? null : { percentage: this.amount, duration: e, discountId: this.id };
+    }
 }
-var l = n(981088),
-    o = n(367888);
-class d extends a.A {
+var o = n(981088),
+    d = n(367888);
+class c extends a.A {
     userId;
     subscriptionId;
     oldCurrency;
@@ -39,7 +53,7 @@ class d extends a.A {
     expectedChargeTime;
     priceChangeId;
     static createFromServer(e) {
-        return new d({
+        return new c({
             userId: e.user_id,
             subscriptionId: e.subscription_id,
             oldCurrency: e.old_currency,
@@ -76,12 +90,11 @@ class d extends a.A {
         return this.expectedChargeTime > new Date().toISOString();
     }
 }
-var c = n(723702),
-    u = n(474090),
-    _ = n(570221),
-    E = n(652215),
-    A = n(601107),
-    f = n(682901);
+var u = n(723702),
+    _ = n(474090),
+    E = n(570221),
+    A = n(652215),
+    f = n(601107);
 function h(e) {
     return { id: e.id, planId: e.plan_id, quantity: e.quantity };
 }
@@ -145,13 +158,13 @@ class I extends a.A {
             pauseEndsAt: null != e.pause_ends_at ? new Date(e.pause_ends_at) : null,
             pauseReason: e.pause_reason,
             metadata: e.metadata,
-            activeDiscount: null != e.active_discount ? s.createFromServer(e.active_discount) : null,
+            activeDiscount: null != e.active_discount ? l.createFromServer(e.active_discount) : null,
             useStorekitResubscribe: e.use_storekit_resubscribe,
             price: e.price,
             userId: e.user_id,
-            ...(null != e.latest_invoice ? { latestInvoice: _.A.createInvoiceFromServer(e.latest_invoice) } : {}),
+            ...(null != e.latest_invoice ? { latestInvoice: E.A.createInvoiceFromServer(e.latest_invoice) } : {}),
             eligiblePaymentGateways: e.eligible_payment_gateways ?? null,
-            priceChange: null != e.price_change ? d.createFromServer(e.price_change) : null,
+            priceChange: null != e.price_change ? c.createFromServer(e.price_change) : null,
             giftSubscription:
                 null == (t = e.gift_subscription)
                     ? t
@@ -198,11 +211,11 @@ class I extends a.A {
         let t = this.renewalMutations,
             n = e.items[0].planId,
             i = null;
-        if (e.type === E.rzx.PREMIUM) {
-            let r = f.hd[e.items[0].planId],
+        if (e.type === A.rzx.PREMIUM) {
+            let r = s.hd[e.items[0].planId],
                 a = r.interval,
-                s = r.intervalCount;
-            ((n = (0, o.a9)(e.items, a, s)), null != t && (i = (0, o.a9)(t.items, a, s)));
+                l = r.intervalCount;
+            ((n = (0, d.a9)(e.items, a, l)), null != t && (i = (0, d.a9)(t.items, a, l)));
         } else null != t && t.items.length > 0 && (i = t.items[0].planId);
         ((this.planId = n),
             (this.additionalPlans = e.items.filter((e) => e.planId !== n)),
@@ -212,10 +225,10 @@ class I extends a.A {
         return this.items.find((t) => e.includes(t.planId))?.planId;
     }
     get isPremium() {
-        return this.type === E.rzx.PREMIUM;
+        return this.type === A.rzx.PREMIUM;
     }
     get isACOM() {
-        return this.paymentGateway === E.kM_.APPLE_ADVANCED_COMMERCE;
+        return this.paymentGateway === A.kM_.APPLE_ADVANCED_COMMERCE;
     }
     get planIdForCurrencies() {
         let e;
@@ -231,28 +244,28 @@ class I extends a.A {
         );
     }
     get planIdFromItems() {
-        return this.getCurrentSubscriptionPlanIdForGroup(Object.values(f.gD));
+        return this.getCurrentSubscriptionPlanIdForGroup(Object.values(s.gD));
     }
     get premiumPlanIdFromItems() {
-        return this.getCurrentSubscriptionPlanIdForGroup([...f.JM]);
+        return this.getCurrentSubscriptionPlanIdForGroup([...s.JM]);
     }
     get isPurchasedViaDesktop() {
         return null == this.paymentGateway;
     }
     get isPurchasedViaAppleGeneric() {
-        return this.paymentGateway === E.kM_.APPLE_PARTNER || this.isACOM;
+        return this.paymentGateway === A.kM_.APPLE_PARTNER || this.isACOM;
     }
     get isPurchasedViaApple() {
-        return this.paymentGateway === E.kM_.APPLE || this.isACOM;
+        return this.paymentGateway === A.kM_.APPLE || this.isACOM;
     }
     get isPurchasedViaGoogle() {
-        return this.paymentGateway === E.kM_.GOOGLE;
+        return this.paymentGateway === A.kM_.GOOGLE;
     }
     get isPurchasedExternally() {
         return this.isPurchasedViaApple || this.isPurchasedViaGoogle;
     }
     get isOnPlatformMatchingExternalPaymentGateway() {
-        return (this.isPurchasedViaApple && (0, c.un)()) || (this.isPurchasedViaGoogle && (0, l.xv)());
+        return (this.isPurchasedViaApple && (0, u.un)()) || (this.isPurchasedViaGoogle && (0, o.xv)());
     }
     get hasExternalPlanChange() {
         return (
@@ -262,44 +275,44 @@ class I extends a.A {
         );
     }
     get hasPremiumNitroMonthly() {
-        return null != this.items.find((e) => e.planId === f.gD.PREMIUM_MONTH_TIER_2);
+        return null != this.items.find((e) => e.planId === s.gD.PREMIUM_MONTH_TIER_2);
     }
     get isBoostOnly() {
-        return this.items.every((e) => [f.gD.PREMIUM_MONTH_GUILD, f.gD.PREMIUM_YEAR_GUILD].includes(e.planId));
+        return this.items.every((e) => [s.gD.PREMIUM_MONTH_GUILD, s.gD.PREMIUM_YEAR_GUILD].includes(e.planId));
     }
     get isPausedOrPausePending() {
-        return E.Uyk.ALL_PAUSE.has(this.status);
+        return A.Uyk.ALL_PAUSE.has(this.status);
     }
     get isPaused() {
-        return this.status === E.Dmq.PAUSED;
+        return this.status === A.Dmq.PAUSED;
     }
     get isPausedForFractionalPremium() {
-        return this.status === E.Dmq.PAUSED && this.pauseReason === A.qf.FRACTIONAL_PREMIUM;
+        return this.status === A.Dmq.PAUSED && this.pauseReason === f.qf.FRACTIONAL_PREMIUM;
     }
     get isPausedAllowsUpdatesButNotResume() {
-        return this.status === E.Dmq.PAUSED && A.FZ.CAN_MAKE_SUBSCRIPTION_UPDATES.has(this.pauseReason);
+        return this.status === A.Dmq.PAUSED && f.FZ.CAN_MAKE_SUBSCRIPTION_UPDATES.has(this.pauseReason);
     }
     get isPausedAllowsResumeButNotUpdates() {
         return (
-            this.status === E.Dmq.PAUSED &&
-            (null === this.pauseReason || !A.FZ.CAN_MAKE_SUBSCRIPTION_UPDATES.has(this.pauseReason))
+            this.status === A.Dmq.PAUSED &&
+            (null === this.pauseReason || !f.FZ.CAN_MAKE_SUBSCRIPTION_UPDATES.has(this.pauseReason))
         );
     }
     get isEnded() {
-        return this.status === E.Dmq.ENDED;
+        return this.status === A.Dmq.ENDED;
     }
     get endedAt() {
-        return this.status !== E.Dmq.ENDED
+        return this.status !== A.Dmq.ENDED
             ? null
             : this.metadata?.ended_at != null
               ? new Date(this.metadata.ended_at)
               : this.currentPeriodEnd;
     }
     get isActive() {
-        return this.status === E.Dmq.ACTIVE;
+        return this.status === A.Dmq.ACTIVE;
     }
     get statusAllowsPerks() {
-        return E.Uyk.ALLOW_PERKS.has(this.status);
+        return A.Uyk.ALLOW_PERKS.has(this.status);
     }
     get hasActiveTrial() {
         return null != this.trialId && null != this.trialEndsAt && new Date() < this.trialEndsAt;
@@ -314,17 +327,17 @@ class I extends a.A {
         return this.streakStartedAt ?? this.createdAt;
     }
     get hasAnyPremiumNitro() {
-        return this.items.some((e) => f.JM.has(e.planId));
+        return this.items.some((e) => s.JM.has(e.planId));
     }
     get hasAnyPremiumGroup() {
-        return this.items.some((e) => e.planId === f.gD.PREMIUM_GROUP_MONTH);
+        return this.items.some((e) => e.planId === s.gD.PREMIUM_GROUP_MONTH);
     }
     hasPremiumAtLeast(e) {
         return (
             !!this.isPremium &&
             this.items.some((t) => {
-                let n = f.hd[t.planId];
-                return (0, u.CC)(n.premiumType, e);
+                let n = s.hd[t.planId];
+                return (0, _.CC)(n.premiumType, e);
             })
         );
     }
