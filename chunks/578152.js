@@ -173,7 +173,7 @@ class N extends s.A {
                 rejectWithError: !0,
             }).then(
                 (e) => {
-                    if (null == e.body || "f28d3441ef0efcc3bb6916e9e9fe1c2542553fbf" === e.body.hash)
+                    if (null == e.body || "0d170e31a07bbc201da12ec80e85a18ac9422484" === e.body.hash)
                         return this._handleUpdateNotAvailable();
                     if (e.body.required || (0, l.kK)()) return this._handleUpdateDownloaded(!1);
                     let t = "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL ? p : m;

@@ -448,8 +448,8 @@ function e3(e) {
         eE = null != m,
         eI = (0, d.bG)([K.A], () => K.A.getQuery());
     (l.useEffect(() => {
-        eE && "" !== Z && eI !== Z && p.$P(Z, ey.dD.SEARCH);
-    }, [eE, Z, eI]),
+        eE && "" !== Z && eI !== Z && p.$P(Z, ey.dD.SEARCH, !1, void 0, b);
+    }, [eE, Z, eI, b]),
         l.useEffect(() => {
             eE && (0, ex.X)();
         }, [eE]));
@@ -598,6 +598,7 @@ function e3(e) {
                         totalResults: eR.length,
                         query: ep,
                         gifId: e.gif.id,
+                        location: b,
                     }),
                         m.onSelect(e.gif, { shiftKey: n }));
                     return;
@@ -622,7 +623,7 @@ function e3(e) {
                     },
                 });
             },
-            [ts, J, u, m, eR, ep, eo, a, Z, eh],
+            [ts, J, u, m, eR, ep, eo, a, Z, eh, b],
         ),
         ta = l.useCallback(
             (e, t) => {

@@ -1,4 +1,4 @@
-r.d(t, { A: () => Z });
+r.d(t, { A: () => er });
 var s = r(477900),
     n = r(582128),
     l = r(503698),
@@ -18,13 +18,41 @@ var s = r(477900),
     I = r(291147),
     R = r(336807),
     S = r(202863),
-    v = r(94127),
-    x = r(537652),
-    A = r(884037),
-    T = r(652215),
-    E = r(792996),
-    j = r(801601);
-function D(e) {
+    v = r(123292),
+    x = r(792996),
+    T = r(341333);
+function A() {
+    let e = n.useRef(null);
+    return (0, s.jsx)(v.Q, {
+        text: x.intl.string(x.t.qSVpwd),
+        textVariant: "body-sm/medium",
+        buttonRef: e,
+        onClick: () => {
+            (0, o.mM)(async () => {
+                let { default: t } = await Promise.all([
+                    r.e(863259),
+                    r.e(596104),
+                    r.e(615643),
+                    r.e(958428),
+                    r.e(679211),
+                    r.e(652212),
+                    r.e(687142),
+                    r.e(781998),
+                    r.e(272441),
+                ]).then(r.bind(r, 271072));
+                return (r) => (0, s.jsx)(t, { ...r, returnRef: e });
+            });
+        },
+    });
+}
+function E() {
+    return (0, S.j)("GIFPicker") ? (0, s.jsx)("div", { className: T.k, children: (0, s.jsx)(A, {}) }) : null;
+}
+var D = r(537652),
+    j = r(884037),
+    F = r(652215),
+    G = r(801601);
+function k(e) {
     let { onSelectCategory: t, ...r } = e,
         l = (0, C.Tk)(r.data),
         a = n.useMemo(
@@ -33,78 +61,78 @@ function D(e) {
                     ? {
                           tiles: l.tiles.map((e) => {
                               let { categoryId: t, name: r, src: s, format: n } = e;
-                              return { type: T.dD.FAVORITES, categoryId: t, name: r, src: s, format: n };
+                              return { type: F.dD.FAVORITES, categoryId: t, name: r, src: s, format: n };
                           }),
                           uncategorized: l.uncategorized,
                       }
                     : null,
             [l],
         );
-    return (0, s.jsx)(A.Ay, { ...r, categoryTiles: a, onSelectCategoryTile: t });
+    return (0, s.jsx)(j.Ay, { ...r, categoryTiles: a, onSelectCategoryTile: t });
 }
-function F(e) {
+function N(e) {
     let { categoryId: t, ...r } = e,
         l = (0, C.rM)(),
         a = n.useMemo(() => r.data.filter((e) => l[e.url]?.categoryIds.includes(t) === !0), [r.data, l, t]);
     return 0 === a.length
-        ? (0, s.jsx)(x.A, { message: E.intl.string(E.t.QivJT2), className: j.wV })
-        : (0, s.jsx)(A.Ay, { ...r, data: (0, I.T)(a, r.query) });
+        ? (0, s.jsx)(D.A, { message: x.intl.string(x.t.QivJT2), className: G.wV })
+        : (0, s.jsx)(j.Ay, { ...r, data: (0, I.T)(a, r.query) });
 }
-function G(e) {
+function P(e) {
     let { favorites: t, categoryId: r, onSelectCategory: l, ...a } = e;
     if ((0, S.j)("GIFPicker")) {
-        if (null != r) return (0, n.createElement)(F, { ...a, key: r, data: t, categoryId: r });
-        if ("" === a.query.trim()) return (0, s.jsx)(D, { ...a, data: t, onSelectCategory: l });
+        if (null != r) return (0, n.createElement)(N, { ...a, key: r, data: t, categoryId: r });
+        if ("" === a.query.trim()) return (0, s.jsx)(k, { ...a, data: t, onSelectCategory: l });
     }
-    return (0, s.jsx)(A.Ay, { ...a, data: (0, I.T)(t, a.query) });
+    return (0, s.jsx)(j.Ay, { ...a, data: (0, I.T)(t, a.query) });
 }
-var k = r(435558),
-    N = r.n(k),
-    P = r(803805),
-    w = r(27232),
-    _ = r(238399),
-    b = r(25277),
-    Q = r(583613),
-    M = r(327143),
-    q = r(876599),
-    O = (r(615300), r(646514)),
-    L = r(664668);
-(O.A.unsafe_rawColors.PREMIUM_TIER_1_PURPLE.css, O.A.unsafe_rawColors.PREMIUM_TIER_1_BLUE.css);
-function H(e) {
+var w = r(435558),
+    _ = r.n(w),
+    b = r(803805),
+    Q = r(27232),
+    M = r(238399),
+    q = r(25277),
+    O = r(583613),
+    L = r(327143),
+    H = r(876599),
+    B = (r(615300), r(646514)),
+    V = r(664668);
+(B.A.unsafe_rawColors.PREMIUM_TIER_1_PURPLE.css, B.A.unsafe_rawColors.PREMIUM_TIER_1_BLUE.css);
+function z(e) {
     let { columns: t } = e;
     return (0, s.jsx)("div", {
-        className: L.fi,
+        className: V.fi,
         style: { width: `${100 / t}%` },
-        children: [, , , ,].fill(null).map((e, t) => (0, s.jsx)("div", { className: L.c8 }, t)),
+        children: [, , , ,].fill(null).map((e, t) => (0, s.jsx)("div", { className: V.c8 }, t)),
     });
 }
 (n.PureComponent, n.Component);
-class B extends n.PureComponent {
+class K extends n.PureComponent {
     render() {
         let { columns: e, renderColumn: t } = this.props;
         return (0, s.jsx)("div", {
-            className: L.kL,
+            className: V.kL,
             children: Array(e)
                 .fill(null)
                 .map((r, s) => t(e, s)),
         });
     }
 }
-var V = r(682863);
-function z(e, t) {
-    return (0, s.jsx)(H, { columns: e }, t);
+var U = r(682863);
+function $(e, t) {
+    return (0, s.jsx)(z, { columns: e }, t);
 }
-class K extends n.PureComponent {
+class Y extends n.PureComponent {
     _masonryRef = n.createRef();
     state = {
         favoritesTile: (function (e) {
-            let t = N().sample(N().values(e));
+            let t = _().sample(_().values(e));
             return {
-                type: T.dD.FAVORITES,
-                name: E.intl.string(E.t.y3LQCG),
-                icon: w.StarIcon,
+                type: F.dD.FAVORITES,
+                name: x.intl.string(x.t.y3LQCG),
+                icon: Q.StarIcon,
                 src: null != t ? t.src : I.m,
-                format: t?.format ?? P.TL.IMAGE,
+                format: t?.format ?? b.TL.IMAGE,
             };
         })(this.props.favorites),
         selectedIndex: { column: 0, row: 0 },
@@ -130,7 +158,7 @@ class K extends n.PureComponent {
         let r = this.getData()[t];
         return null != r ? r.name : null;
     };
-    memoizedData = (0, Q.L_)(function (e, t) {
+    memoizedData = (0, O.L_)(function (e, t) {
         let r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
         return r ? [...t] : [e, ...t];
     });
@@ -144,16 +172,16 @@ class K extends n.PureComponent {
         let { onSelectItem: a, imagePool: i, videoPool: o } = this.props,
             { focusedId: u } = this.state;
         return (0, s.jsx)(
-            A.uG,
+            j.uG,
             {
                 format: l.format,
-                color: q.ze,
+                color: H.ze,
                 src: l.src,
                 item: l,
                 index: t,
                 coords: r,
                 onClick: () => a(l.type, l.name),
-                renderExtras: q.MG,
+                renderExtras: H.MG,
                 focused: l.name === u,
                 imagePool: i,
                 videoPool: o,
@@ -165,11 +193,11 @@ class K extends n.PureComponent {
     renderContent = (e, t, r) => {
         let { className: n, trendingCategories: l } = this.props;
         return 0 === l.length
-            ? (0, s.jsx)(B, { columns: e, width: t, renderColumn: z })
-            : (0, s.jsx)(_.f, {
+            ? (0, s.jsx)(K, { columns: e, width: t, renderColumn: $ })
+            : (0, s.jsx)(M.f, {
                   ref: this._masonryRef,
                   fade: !0,
-                  className: a()(V.kL, n),
+                  className: a()(U.kL, n),
                   itemGutter: 12,
                   getItemKey: this.getItemKey,
                   columns: e,
@@ -188,42 +216,42 @@ class K extends n.PureComponent {
         return null != e ? e.getCoordsMap() : {};
     };
     render() {
-        return (0, s.jsx)(b.A, {
+        return (0, s.jsx)(q.A, {
             getItemGrid: this.getItemGrid,
             getCoordsMap: this.getCoordsMap,
             onFocus: this.handleFocus,
             onSelect: this.handleSelect,
-            children: (0, s.jsx)(M.A, { desiredItemWidth: 200, maxColumns: 6, children: this.renderContent }),
+            children: (0, s.jsx)(L.A, { desiredItemWidth: 200, maxColumns: 6, children: this.renderContent }),
         });
     }
 }
-function U(e) {
+function W(e) {
     let t = (0, i.bG)([f.A], () => f.A.getTrendingCategories()),
         r = (0, C.rM)(),
-        n = (0, A.d5)();
-    return (0, s.jsx)(K, { ...e, ...n, trendingCategories: t, favorites: r });
+        n = (0, j.d5)();
+    return (0, s.jsx)(Y, { ...e, ...n, trendingCategories: t, favorites: r });
 }
-var $ = r(732139),
-    Y = r(650583),
-    W = r(986531);
-function X(e) {
+var X = r(732139),
+    J = r(650583),
+    Z = r(986531);
+function ee(e) {
     return e.stopPropagation();
 }
-class J extends n.PureComponent {
+class et extends n.PureComponent {
     state = { resultType: null, favoriteCategoryId: null };
     componentDidMount() {
         (p.V$(),
             document.addEventListener("keydown", this.backToFrontPage),
-            "" !== this.props.query && this.search(this.props.query, T.dD.SEARCH));
+            "" !== this.props.query && this.search(this.props.query, F.dD.SEARCH));
     }
     componentDidUpdate(e) {
         ("" === e.query &&
             "" !== this.props.query &&
             null == this.state.resultType &&
-            this.search(this.props.query, T.dD.SEARCH),
+            this.search(this.props.query, F.dD.SEARCH),
             "" !== e.query &&
                 "" === this.props.query &&
-                this.state.resultType === T.dD.SEARCH &&
+                this.state.resultType === F.dD.SEARCH &&
                 this.setState({ resultType: null }));
     }
     componentWillUnmount() {
@@ -233,11 +261,11 @@ class J extends n.PureComponent {
         (p.$P(e, t, r),
             "" === e
                 ? this.setState({ resultType: null })
-                : this.state.resultType !== T.dD.SEARCH && this.setState({ resultType: T.dD.SEARCH }));
+                : this.state.resultType !== F.dD.SEARCH && this.setState({ resultType: F.dD.SEARCH }));
     }
     backToFrontPage = (e) => {
         let { resultType: t } = this.state;
-        e.key !== Y.dh.ESCAPE ||
+        e.key !== J.dh.ESCAPE ||
             ((0, S.q)("GIFPicker") && (e.defaultPrevented || (0, o.ue)() || y.A.isOpen())) ||
             (null != t && (e.stopPropagation(), e.preventDefault(), this.handleBack()));
     };
@@ -263,10 +291,10 @@ class J extends n.PureComponent {
             }));
     };
     handleChangeQuery = (e) => {
-        ((0, m.Ri)(e), this.search(e, T.dD.SEARCH));
+        ((0, m.Ri)(e), this.search(e, F.dD.SEARCH));
     };
     handleSelectSuggestion = (e) => {
-        ((0, m.Ri)(""), p.Se(), this.search(e, T.dD.SEARCH_SUGGESTION, !0));
+        ((0, m.Ri)(""), p.Se(), this.search(e, F.dD.SEARCH_SUGGESTION, !0));
     };
     handleClearQuery = () => {
         let { current: e } = this.props.searchBarRef;
@@ -278,14 +306,14 @@ class J extends n.PureComponent {
     };
     handleSelectItem = (e, t) => {
         switch (e) {
-            case T.dD.TRENDING_CATEGORY:
-                p.$P(t, T.dD.TRENDING_CATEGORY, !0);
+            case F.dD.TRENDING_CATEGORY:
+                p.$P(t, F.dD.TRENDING_CATEGORY, !0);
                 break;
-            case T.dD.TRENDING_GIFS:
+            case F.dD.TRENDING_GIFS:
                 p.Z4();
         }
         this.setState({ resultType: e }, () => {
-            if (e === T.dD.TRENDING_CATEGORY) {
+            if (e === F.dD.TRENDING_CATEGORY) {
                 let { current: e } = this.props.searchBarRef;
                 null != e && e.focus();
             }
@@ -295,35 +323,35 @@ class J extends n.PureComponent {
         let { query: e, favorites: t, headingColor: r } = this.props,
             { resultType: n } = this.state;
         switch (n) {
-            case T.dD.FAVORITES:
+            case F.dD.FAVORITES:
                 return (0, s.jsxs)("div", {
-                    className: W.XK,
+                    className: Z.XK,
                     children: [
                         (0, s.jsx)(u.D, {
                             variant: "heading-sm/semibold",
                             color: r,
-                            className: W.wL,
+                            className: Z.wL,
                             lineClamp: 1,
-                            children: this.getOpenFavoriteCategory()?.name ?? E.intl.string(E.t.y3LQCG),
+                            children: this.getOpenFavoriteCategory()?.name ?? x.intl.string(x.t.y3LQCG),
                         }),
                         t.length > 0 &&
                             (0, s.jsx)(d.I, {
                                 query: e,
                                 onChange: m.Ri,
                                 onClear: () => (0, m.Ri)(""),
-                                placeholder: E.intl.string(E.t["+Kakw+"]),
-                                "aria-label": E.intl.string(E.t["+Kakw+"]),
+                                placeholder: x.intl.string(x.t["+Kakw+"]),
+                                "aria-label": x.intl.string(x.t["+Kakw+"]),
                                 ref: this.props.searchBarRef,
                                 autoFocus: !0,
                             }),
                     ],
                 });
-            case T.dD.TRENDING_GIFS:
+            case F.dD.TRENDING_GIFS:
                 return (0, s.jsx)(u.D, {
                     variant: "heading-sm/semibold",
                     color: r,
-                    className: W.wL,
-                    children: E.intl.string(E.t.H6zNFz),
+                    className: Z.wL,
+                    children: x.intl.string(x.t.H6zNFz),
                 });
             default: {
                 let t = (0, R.w)();
@@ -346,8 +374,8 @@ class J extends n.PureComponent {
             null != e &&
                 (t = (0, s.jsx)(h.D, {
                     onClick: this.handleBack,
-                    className: W.Gv,
-                    "aria-label": E.intl.string(E.t["13/7kX"]),
+                    className: Z.Gv,
+                    "aria-label": x.intl.string(x.t["13/7kX"]),
                     children: (0, s.jsx)(c.ArrowSmallLeftIcon, { size: "md", color: "currentColor" }),
                 })),
             (0, s.jsxs)(g.A, { align: g.A.Align.CENTER, children: [t, this.renderHeaderContent()] })
@@ -368,7 +396,7 @@ class J extends n.PureComponent {
             } = this.props,
             { resultType: h } = this.state;
         if (null == h)
-            return (0, s.jsx)(U, { className: e, hideFavoritesTile: d, onSelectItem: this.handleSelectItem });
+            return (0, s.jsx)(W, { className: e, hideFavoritesTile: d, onSelectItem: this.handleSelectItem });
         let c = {
             className: e,
             onSelectGIF: this.handleSelectGIF,
@@ -382,37 +410,37 @@ class J extends n.PureComponent {
             onSelectSuggestion: this.handleSelectSuggestion,
             selectedGIF: this.props.selectedGIF,
         };
-        return h === T.dD.FAVORITES && l.length > 0
-            ? (0, s.jsx)(G, {
+        return h === F.dD.FAVORITES && l.length > 0
+            ? (0, s.jsx)(P, {
                   ...c,
                   favorites: l,
                   categoryId: this.getOpenFavoriteCategory()?.id ?? null,
                   onSelectCategory: this.handleSelectFavoriteCategory,
               })
-            : (0, s.jsx)(A.Ay, { ...c, data: h === T.dD.FAVORITES ? (0, I.T)(l, n) : t });
+            : (0, s.jsx)(j.Ay, { ...c, data: h === F.dD.FAVORITES ? (0, I.T)(l, n) : t });
     }
     render() {
         let { className: e, forwardedRef: t } = this.props;
         return (0, s.jsxs)("div", {
-            id: $.ni,
+            id: X.ni,
             role: "tabpanel",
-            "aria-labelledby": $.g9,
-            className: a()(W.kL, e),
-            onClick: X,
+            "aria-labelledby": X.g9,
+            className: a()(Z.kL, e),
+            onClick: ee,
             ref: t,
             children: [
-                (0, s.jsx)("div", { className: a()(W.wx, this.props.headerClassName), children: this.renderHeader() }),
-                this.state.resultType === T.dD.FAVORITES && this.props.favorites.length > 0 && (0, s.jsx)(v.d, {}),
-                (0, s.jsx)("div", { className: W.Qs, children: this.renderContent() }),
+                (0, s.jsx)("div", { className: a()(Z.wx, this.props.headerClassName), children: this.renderHeader() }),
+                this.state.resultType === F.dD.FAVORITES && this.props.favorites.length > 0 && (0, s.jsx)(E, {}),
+                (0, s.jsx)("div", { className: Z.Qs, children: this.renderContent() }),
             ],
         });
     }
 }
-function Z(e) {
+function er(e) {
     let { ref: t, ...r } = e;
     n.useEffect(
         () => (
-            r.persistSearch || ((0, m.Ri)(r.initialQuery ?? ""), p.$P(r.initialQuery ?? "", T.dD.SEARCH)),
+            r.persistSearch || ((0, m.Ri)(r.initialQuery ?? ""), p.$P(r.initialQuery ?? "", F.dD.SEARCH)),
             () => {
                 r.persistSearch || (0, m.Ri)("");
             }
@@ -434,7 +462,7 @@ function Z(e) {
         h = (0, C.IE)(),
         c = (0, C.Kb)(),
         g = n.useRef(null);
-    return (0, s.jsx)(J, {
+    return (0, s.jsx)(et, {
         ...r,
         forwardedRef: t,
         query: null != l && "" !== l ? l : d,

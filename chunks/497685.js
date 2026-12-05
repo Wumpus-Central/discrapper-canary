@@ -19,36 +19,42 @@ var f = r(679164),
     S = r(355097),
     y = r(792996);
 let R = /-/g;
-function G(e) {
-    let t = null != e ? { [e]: 1 } : {};
+function G(e, t) {
+    let r = null != e ? { [e]: 1 } : {};
     u.Ay.trackWithMetadata(p.HAw.SEARCH_STARTED, {
         search_type: p.I4_.GIF,
         load_id: I.A.getAnalyticsID(),
-        num_modifiers: Object.keys(t).length,
-        modifiers: t,
+        num_modifiers: Object.keys(r).length,
+        modifiers: r,
+        ...(null == t ? {} : { location: t }),
         gif_provider: "klipy",
     });
 }
 function F(e, t) {
-    let { startTime: r, ...n } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-        i = { offset: 0, limit: null, totalResults: e.length },
-        l = (0, E.QL)(I.A.getAnalyticsID(), t, { ...i, ...n, results: e.length }),
-        o = null == r ? {} : { load_duration_ms: Date.now() - r };
-    u.Ay.trackWithMetadata(p.HAw.SEARCH_RESULT_VIEWED, { ...l, ...o, gif_provider: "klipy" });
+    let { startTime: r, location: n, ...i } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
+        l = { offset: 0, limit: null, totalResults: e.length },
+        o = (0, E.QL)(I.A.getAnalyticsID(), t, { ...l, ...i, results: e.length }),
+        a = null == r ? {} : { load_duration_ms: Date.now() - r };
+    u.Ay.trackWithMetadata(p.HAw.SEARCH_RESULT_VIEWED, {
+        ...o,
+        ...a,
+        ...(null == n ? {} : { location: n }),
+        gif_provider: "klipy",
+    });
 }
-function C(e, t, r) {
-    let n = Date.now();
-    (G(t),
+function C(e, t, r, n) {
+    let i = Date.now();
+    (G(t, n),
         o.Bo.get({
             url: p.Rsh.GIFS_SEARCH,
             query: { q: e, media_format: I.A.getSelectedFormat(), locale: d.default.locale, limit: r },
             oldFormErrors: !0,
             rejectWithError: !0,
         }).then(
-            (i) => {
-                let l = i.body;
-                (F(l, t, { startTime: n, limit: r }),
-                    s.h.dispatch({ type: "GIF_PICKER_QUERY_SUCCESS", query: e, items: l }));
+            (l) => {
+                let o = l.body;
+                (F(o, t, { startTime: i, limit: r, location: n }),
+                    s.h.dispatch({ type: "GIF_PICKER_QUERY_SUCCESS", query: e, items: o }));
             },
             () => s.h.dispatch({ type: "GIF_PICKER_QUERY_FAILURE", query: e }),
         ));
@@ -109,8 +115,9 @@ r.d(
     {
         $P: function (e, t) {
             let r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-                n = arguments.length > 3 ? arguments[3] : void 0;
-            "" === e ? T() : (s.h.dispatch({ type: "GIF_PICKER_QUERY", query: e }), r ? C(e, t, n) : A(e, t, n));
+                n = arguments.length > 3 ? arguments[3] : void 0,
+                i = arguments.length > 4 ? arguments[4] : void 0;
+            "" === e ? T() : (s.h.dispatch({ type: "GIF_PICKER_QUERY", query: e }), r ? C(e, t, n, i) : A(e, t, n, i));
         },
         H9: F,
         Qh: G,
@@ -163,10 +170,21 @@ r.d(
                 });
         },
         g4: function (e) {
-            let { type: t, index: r, offset: n, limit: i, results: l, totalResults: a, query: s, gifId: c } = e,
-                f = (0, E.QL)(I.A.getAnalyticsID(), t, { offset: n, limit: i, results: l, totalResults: a });
+            let {
+                    type: t,
+                    index: r,
+                    offset: n,
+                    limit: i,
+                    results: l,
+                    totalResults: a,
+                    query: s,
+                    gifId: c,
+                    location: f,
+                } = e,
+                d = (0, E.QL)(I.A.getAnalyticsID(), t, { offset: n, limit: i, results: l, totalResults: a });
             (u.Ay.trackWithMetadata(p.HAw.SEARCH_RESULT_SELECTED, {
-                ...f,
+                ...d,
+                ...(null == f ? {} : { location: f }),
                 index_num: r,
                 source_object: "GIF Picker",
                 query: s,

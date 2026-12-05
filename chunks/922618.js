@@ -256,7 +256,7 @@ let eT = (e) => {
                 ),
             [A, j, C, y, v, R, E],
         ),
-        L = 77 * (null != f),
+        L = 65 * (null != f),
         k = l.useMemo(() => {
             if (null != f)
                 return function () {
@@ -273,9 +273,9 @@ let eT = (e) => {
                     i = C[t - 1],
                     l = C[t + 1];
                 return n.type === eC.s.PACK
-                    ? 52 + 25 * (Number(null != i && i.type !== eC.s.PACK) + Number(l?.type !== eC.s.PACK))
+                    ? 52 + 13 * (Number(null != i && i.type !== eC.s.PACK) + Number(l?.type !== eC.s.PACK))
                     : n.type === eC.s.GUILD && null != l && l.type !== eC.s.GUILD
-                      ? 77
+                      ? 65
                       : 52;
             },
             [C],
@@ -297,7 +297,7 @@ let eT = (e) => {
                       : ((e += 1), (t += 1));
             });
             let l = C.some((e) => e.type === eC.s.PACK) ? (C[0]?.type === eC.s.PACK ? 1 : 2) : 0,
-                s = L + 52 * t + 25 + 25 * l;
+                s = L + 52 * t + 13 + 13 * l;
             return { nonUnicodeCategoryCount: t, firstUnicodeCategoryOffsetTop: s, rowCountBySection: [e, n, i] };
         }, [C, L]),
         U = l.useCallback(() => S.current?.getSectionDescriptors()[2]?.offset.top ?? w, [w]),

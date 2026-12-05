@@ -43,7 +43,7 @@ n.d(
                 return (i.observe(e), n(), () => i.disconnect());
             }, [t, n, g]);
             let E = i && f,
-                I = l.useCallback((e, t) => (t ? 20 + 40 * !!E - 25 * !!a(e) : 24), [a, E]);
+                I = l.useCallback((e, t) => (t ? 20 + 40 * !!E - 13 * !!a(e) : 24), [a, E]);
             return {
                 railClassName: r()(m.H$, { [m.GO]: o, [m.BN]: u, [m.z9]: E }),
                 isShowingShortcut: E,
