@@ -1,4 +1,4 @@
-e.d(l, { A: () => g });
+e.d(n, { A: () => g });
 var t = e(477900),
     i = e(582128),
     a = e(834730),
@@ -13,17 +13,17 @@ let u = (0, e(945810).mj)({
 var o = e(330936),
     c = e(792996);
 let d = s.A.Millis.MINUTE;
-function m(n) {
-    let { parts: l, location: e } = n,
+function m(l) {
+    let { parts: n, location: e } = l,
         { enabled: i } = u.useConfig({ location: e });
     return i
         ? (0, t.jsx)(a.E, {
               tag: "span",
               variant: "body-sm/normal",
               color: "text-muted",
-              children: (function (n) {
-                  let { unit: l, value: e } = n;
-                  switch (l) {
+              children: (function (l) {
+                  let { unit: n, value: e } = l;
+                  switch (n) {
                       case "days":
                           return c.intl.formatToPlainString(c.t.l7PkYW, { numDays: e });
                       case "hours":
@@ -31,20 +31,20 @@ function m(n) {
                       case "minutes":
                           return c.intl.formatToPlainString(c.t["5fXjSj"], { numMinutes: e });
                   }
-              })(l),
+              })(n),
           })
         : null;
 }
-function g(n) {
-    var l;
-    let { invite: e, location: a } = n,
+function g(l) {
+    var n;
+    let { invite: e, location: a } = l,
         [s, u] = i.useState(() => Date.now()),
-        c = ((l = o.TA), e?.guild != null && null == e.target_application && e.guild.id !== l)
-            ? (function (n, l) {
-                  if (null == n || "" === n) return null;
-                  let e = Date.parse(n);
+        c = ((n = o.TA), e?.guild != null && null == e.target_application && e.guild.id !== n)
+            ? (function (l, n) {
+                  if (null == l || "" === l) return null;
+                  let e = Date.parse(l);
                   if (Number.isNaN(e)) return null;
-                  let t = e - l;
+                  let t = e - n;
                   if (t <= 0 || t > 6048e5) return null;
                   let i = Math.floor(t / 6e4);
                   return i >= 1440

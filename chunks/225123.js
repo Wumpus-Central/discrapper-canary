@@ -2064,8 +2064,8 @@ Y.dispatcher.getDispatchHandler = function (e) {
 };
 let e5 = new c.A("ConnectionStore"),
     e8 = 0,
-    e4 = null,
-    e7 = !0,
+    e7 = null,
+    e4 = !0,
     e9 = null,
     te = null;
 function tt() {
@@ -2129,7 +2129,7 @@ let ts = new ta(l.h, {
     },
     CONNECTION_OPEN: (e) => {
         !(async function (e) {
-            ((e8 = Date.now()), (e4 = e.sessionId), K.handleConnectionOpen());
+            ((e8 = Date.now()), (e7 = e.sessionId), K.handleConnectionOpen());
             let t = {},
                 n = s.w.get("discord_update_restart_timestamp"),
                 i = null != n && Date.now() - parseInt(n, 10) < 3e5;
@@ -2144,13 +2144,13 @@ let ts = new ta(l.h, {
                         n ||
                         i ||
                         (await e6?.processUtils?.getLastCrash?.())?.rendererCrashReason != null ||
-                        !e7)
+                        !e4)
                 ) {
                     let e = p.A.getChannel(r);
                     null != e && ((t = { guildId: e.getGuildId(), channelId: r }), (0, E.A)(r));
                 } else (g.A.setLastSessionVoiceChannelId(null != r ? r : null), o.default.selectVoiceChannel(null));
             }
-            ($.update(t, !0), (e7 = !1), (te = null));
+            ($.update(t, !0), (e4 = !1), (te = null));
         })(e);
     },
     CONNECTION_RESUMED: function () {
@@ -2178,7 +2178,7 @@ let ts = new ta(l.h, {
         let { voiceStates: t } = e;
         return t.reduce((e, t) => {
             if (h.default.getId() !== t.userId) return e;
-            if (t.sessionId === e4) {
+            if (t.sessionId === e7) {
                 if (null != te)
                     return (e5.verbose("Ignoring voice state for own session due to VSU lock on channel:", te), e);
                 $.setState({ guildId: t.guildId, channelId: t.channelId });

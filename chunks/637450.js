@@ -240,7 +240,7 @@ class V extends b.G {
             { no: 14, name: "user_has_flag", kind: "message", oneof: "filter", T: () => e0 },
             { no: 15, name: "unit_id_in_range_by_hash", kind: "message", oneof: "filter", T: () => e2 },
             { no: 16, name: "client_release_channel", kind: "message", oneof: "filter", T: () => e6 },
-            { no: 17, name: "always", kind: "message", oneof: "filter", T: () => e7 },
+            { no: 17, name: "always", kind: "message", oneof: "filter", T: () => e4 },
             { no: 18, name: "client_system_locale", kind: "message", oneof: "filter", T: () => ee },
             { no: 19, name: "unit_id_in_experiment", kind: "message", oneof: "filter", T: () => te },
             { no: 20, name: "user_premium_type", kind: "message", oneof: "filter", T: () => tn },
@@ -358,7 +358,7 @@ class V extends b.G {
                 case 17:
                     r.filter = {
                         oneofKind: "always",
-                        always: e7.internalBinaryRead(e, e.uint32(), n, r.filter.always),
+                        always: e4.internalBinaryRead(e, e.uint32(), n, r.filter.always),
                     };
                     break;
                 case 18:
@@ -489,7 +489,7 @@ class V extends b.G {
             "clientReleaseChannel" === e.filter.oneofKind &&
                 e6.internalBinaryWrite(e.filter.clientReleaseChannel, t.tag(16, R.O0.LengthDelimited).fork(), n).join(),
             "always" === e.filter.oneofKind &&
-                e7.internalBinaryWrite(e.filter.always, t.tag(17, R.O0.LengthDelimited).fork(), n).join(),
+                e4.internalBinaryWrite(e.filter.always, t.tag(17, R.O0.LengthDelimited).fork(), n).join(),
             "clientSystemLocale" === e.filter.oneofKind &&
                 ee.internalBinaryWrite(e.filter.clientSystemLocale, t.tag(18, R.O0.LengthDelimited).fork(), n).join(),
             "unitIdInExperiment" === e.filter.oneofKind &&
@@ -2205,7 +2205,7 @@ class e5 extends b.G {
     }
 }
 let e8 = new e5();
-class e4 extends b.G {
+class e7 extends b.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Always", [{ no: 1, name: "value", kind: "scalar", T: 8 }], {
             "discord_protos.discord_experimentation.v1.filter_category": "FILTER_CATEGORY_UTILITY",
@@ -2241,7 +2241,7 @@ class e4 extends b.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e7 = new e4();
+let e4 = new e7();
 class e9 extends b.G {
     constructor() {
         super(
@@ -3858,7 +3858,7 @@ let t3 = new t2();
 class t6 extends b.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.LifecyclePlan.RampStep", [
-            { no: 1, name: "variation_buckets", kind: "message", repeat: 1, T: () => t4 },
+            { no: 1, name: "variation_buckets", kind: "message", repeat: 1, T: () => t7 },
             { no: 2, name: "hold_duration", kind: "message", T: () => M },
             { no: 3, name: "require_manual_approval", kind: "scalar", T: 8 },
             { no: 4, name: "started_at", kind: "message", T: () => tf.D },
@@ -3887,7 +3887,7 @@ class t6 extends b.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.variationBuckets.push(t4.internalBinaryRead(e, e.uint32(), n));
+                    r.variationBuckets.push(t7.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 2:
                     r.holdDuration = M.internalBinaryRead(e, e.uint32(), n, r.holdDuration);
@@ -3919,7 +3919,7 @@ class t6 extends b.G {
     }
     internalBinaryWrite(e, t, n) {
         for (let i = 0; i < e.variationBuckets.length; i++)
-            t4.internalBinaryWrite(e.variationBuckets[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
+            t7.internalBinaryWrite(e.variationBuckets[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
         (e.holdDuration && M.internalBinaryWrite(e.holdDuration, t.tag(2, R.O0.LengthDelimited).fork(), n).join(),
             !1 !== e.requireManualApproval && t.tag(3, R.O0.Varint).bool(e.requireManualApproval),
             e.startedAt && tf.D.internalBinaryWrite(e.startedAt, t.tag(4, R.O0.LengthDelimited).fork(), n).join(),
@@ -3977,4 +3977,4 @@ class t8 extends b.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let t4 = new t8();
+let t7 = new t8();

@@ -18,10 +18,10 @@ let f = (0, n(945810).mj)({
 });
 var m = n(937427),
     C = n(129230),
-    _ = n(120700),
-    y = n(652215),
+    y = n(120700),
+    _ = n(652215),
     E = n(818348);
-let g = new Set([_.C.COLLECTIBLES_CHECKOUT, _.C.SLAYER_STOREFRONT_CHECKOUT]);
+let g = new Set([y.C.COLLECTIBLES_CHECKOUT, y.C.SLAYER_STOREFRONT_CHECKOUT]);
 var S = n(169797),
     I = n(792996);
 let A = r.createContext({ order: null, isOrderCreationEnabled: !1 });
@@ -39,7 +39,7 @@ function v(e) {
             skuIDs: n,
             applicationId: i,
             paymentGateway: a,
-            checkoutFlow: _,
+            checkoutFlow: y,
             isGift: S,
             onOrderCreated: P,
             renderModalProps: v,
@@ -64,9 +64,9 @@ function v(e) {
                     onOrderCreated: c,
                 } = e,
                 o = f.useConfig({ location: "payment_modal" }).enabled,
-                _ = i === E.kM.VIRTUAL_CURRENCY,
+                y = i === E.kM.VIRTUAL_CURRENCY,
                 S = null != a && g.has(a),
-                I = (t = !!_ || (!!S && !0 !== s && o)),
+                I = (t = !!y || (!!S && !0 !== s && o)),
                 A = null != n ? n[0] : void 0,
                 [P, x] = (0, r.useState)(null),
                 [v, R] = (0, r.useState)(null),
@@ -91,7 +91,7 @@ function v(e) {
                                 { site: "order_create", extra: { skuId: t, paymentGateway: String(i), loadId: u } },
                                 n,
                             );
-                            (C.default.track(y.HAw.PAYMENT_FLOW_ERROR, {
+                            (C.default.track(_.HAw.PAYMENT_FLOW_ERROR, {
                                 load_id: u,
                                 sku_id: t,
                                 payment_gateway: i,
@@ -126,7 +126,7 @@ function v(e) {
             skuIDs: n,
             applicationId: i,
             paymentGateway: a,
-            checkoutFlow: _,
+            checkoutFlow: y,
             isGift: S,
             loadId: t,
             onOrderCreated: P,

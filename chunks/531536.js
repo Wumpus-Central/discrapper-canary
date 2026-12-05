@@ -33,8 +33,8 @@ n.d(
         v: function (e) {
             let { className: t, product: n, title: r, subtitle: f, badge: m } = e,
                 C = (0, s.bG)([d.default], () => d.default.getCurrentUser()),
-                _ = (0, c.tP)(n);
-            return null == _
+                y = (0, c.tP)(n);
+            return null == y
                 ? null
                 : (0, l.jsx)(h, {
                       className: t,
@@ -49,7 +49,7 @@ n.d(
                                   [p.l2]: n?.type === a.R.BUNDLE,
                               }),
                               children: (0, l.jsx)(o.pL, {
-                                  collectiblesItem: _,
+                                  collectiblesItem: y,
                                   user: C,
                                   nameplatePreviewStyle: p.M4,
                                   nameplatePreviewRescalerStyle: p.N1,

@@ -12,8 +12,8 @@ var l = n(477900),
     f = n(139136),
     m = n(665411),
     C = n(474012),
-    _ = n(929283),
-    y = n(842385),
+    y = n(929283),
+    _ = n(842385),
     E = n(761365),
     g = n(366523),
     S = n(403362),
@@ -34,12 +34,12 @@ function x(e) {
         let e = t.previewAssets?.fgStatic != null;
         return (0, l.jsx)("div", {
             className: e ? P.Nq : P.hT,
-            children: (0, l.jsx)(y.X, { product: t, isHighlighted: n, user: r }),
+            children: (0, l.jsx)(_.X, { product: t, isHighlighted: n, user: r }),
         });
     }
     switch (t.item.type) {
         case s.R.AVATAR_DECORATION:
-            return (0, l.jsx)(_.i, { user: r, guildId: i, avatarSize: A._3.SIZE_80, item: t.item, isHighlighted: n });
+            return (0, l.jsx)(y.i, { user: r, guildId: i, avatarSize: A._3.SIZE_80, item: t.item, isHighlighted: n });
         case s.R.PROFILE_EFFECT:
             return (0, l.jsx)("div", {
                 className: P.xC,
@@ -93,12 +93,12 @@ function T(e) {
         s = (0, u.bG)([h.Ay], () => h.Ay.useReducedMotion),
         { theme: f, saturation: m } = (0, o.wR)(),
         { highContrastModeEnabled: C } = r.useContext(d.C),
-        [_, y, E, g] = c.A.colors.TEXT_DEFAULT.resolve({ theme: f, saturation: m, highContrastModeEnabled: C }).rgba();
+        [y, _, E, g] = c.A.colors.TEXT_DEFAULT.resolve({ theme: f, saturation: m, highContrastModeEnabled: C }).rgba();
     return (0, l.jsx)("div", {
         className: P.yv,
         children: (0, l.jsx)(p.u, {
             className: a()(P.MO, n),
-            dataBinding: { reducedMotion: i || s, logoColor: { r: _, g: y, b: E, a: g } },
+            dataBinding: { reducedMotion: i || s, logoColor: { r: y, g: _, b: E, a: g } },
             eventTargetRef: t,
             fit: "contain",
         }),

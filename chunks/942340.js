@@ -23,12 +23,12 @@ function f() {
         f = s.hex(),
         m = e.tabBackgroundColor ?? a.hex(),
         C = e.tabSelectedBackgroundColor ?? null,
-        _ = e.compact ?? !1;
+        y = e.compact ?? !1;
     return {
         elementsAppearance: l.useMemo(
             () => ({
                 theme: u,
-                variables: { colorText: c, colorBackground: o, ...(_ ? h : {}) },
+                variables: { colorText: c, colorBackground: o, ...(y ? h : {}) },
                 rules: {
                     ".Label": { ...p, color: c, marginBottom: "8px" },
                     ".Input": { backgroundColor: d, borderColor: f, borderWidth: "1px", borderStyle: "solid" },
@@ -39,7 +39,7 @@ function f() {
                     ".AccordionItem": { backgroundColor: o, borderColor: f },
                 },
             }),
-            [u, c, o, d, f, m, C, _],
+            [u, c, o, d, f, m, C, y],
         ),
         elementsAppearanceOptions: {
             theme: u,
@@ -60,18 +60,18 @@ n.d(
                 [r, i] = l.useState(void 0),
                 [p, h] = l.useState(null),
                 [m, C] = l.useState(!0),
-                [_, y] = l.useState([]),
+                [y, _] = l.useState([]),
                 { createSetupIntentDeduped: E } = (0, o.x)(),
                 [g, S] = l.useState([]),
                 { customPaymentMethods: I, customPaymentMethodIdsToSourceTypes: A } = l.useMemo(
                     () => ({
-                        customPaymentMethods: (0, c.Dd)(_),
-                        customPaymentMethodIdsToSourceTypes: _.reduce(
+                        customPaymentMethods: (0, c.Dd)(y),
+                        customPaymentMethodIdsToSourceTypes: y.reduce(
                             (e, t) => ((e[t.custom_payment_method_id] = t.payment_source_type), e),
                             {},
                         ),
                     }),
-                    [_],
+                    [y],
                 ),
                 P = l.useCallback(async () => {
                     try {
@@ -82,7 +82,7 @@ n.d(
                             let e = Error("Setup intent response is missing custom_payment_methods");
                             throw ((e.name = "MalformedSetupIntentResponse"), e);
                         }
-                        (y(l),
+                        (_(l),
                             i(n),
                             S(
                                 null != r && Array.isArray(r)

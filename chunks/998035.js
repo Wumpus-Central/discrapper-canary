@@ -13,8 +13,8 @@ var l = n(477900),
     f = n(452027),
     m = n(778712),
     C = n(534514),
-    _ = n(289873),
-    y = n(890497),
+    y = n(289873),
+    _ = n(890497),
     E = n(398590),
     g = n(49229),
     S = n(966327),
@@ -67,7 +67,7 @@ function ei(e) {
             openGiftingBadgePostPurchaseModal: h,
             onClose: f,
         } = e,
-        [C, _] = r.useState([]),
+        [C, y] = r.useState([]),
         [I, A] = r.useState(!1),
         { isLoading: P, potentialRecipients: x } = (function () {
             r.useEffect(() => {
@@ -110,7 +110,7 @@ function ei(e) {
         ei = (0, Q.D)(d),
         [es, ...eu] = (0, c.yK)([z.A], () => d.map((e) => z.A.getProduct(e)).filter((e) => null != e));
     function ec(e) {
-        e.length <= i && _(e);
+        e.length <= i && y(e);
     }
     return (0, l.jsxs)(l.Fragment, {
         children: [
@@ -147,7 +147,7 @@ function ei(e) {
                                                   }),
                                               ],
                                           }),
-                                          (0, l.jsx)(y.Z, {
+                                          (0, l.jsx)(_.Z, {
                                               selectionMode: "multiple",
                                               label: en.intl.string(el.default.ZolTTE),
                                               hideLabel: !0,
@@ -160,7 +160,7 @@ function ei(e) {
                                           }),
                                       ],
                                   })
-                                : (0, l.jsx)(y.Z, {
+                                : (0, l.jsx)(_.Z, {
                                       selectionMode: "single",
                                       label: en.intl.string(en.t.MJw05f),
                                       placeholder: en.intl.string(en.t.J019jZ),
@@ -281,7 +281,7 @@ function eo(e) {
             checkoutSessionId: i,
             giftCodeDeliveryReady: s = !1,
             shouldUsePostPurchaseRecipientDelivery: u = !1,
-            application: y,
+            application: _,
             sku: g,
             subscriptionPlan: A,
             selectedGiftStyle: v,
@@ -367,10 +367,10 @@ function eo(e) {
         ? (0, l.jsxs)("div", {
               className: ec.EL,
               children: [
-                  null != y
-                      ? (0, l.jsx)(x.A, { game: y, className: ec.__invalid_icon, size: x.M.LARGE, skuId: J() })
+                  null != _
+                      ? (0, l.jsx)(x.A, { game: _, className: ec.__invalid_icon, size: x.M.LARGE, skuId: J() })
                       : null,
-                  (0, l.jsx)(_.y, { type: _.t.PULSING_ELLIPSIS }),
+                  (0, l.jsx)(y.y, { type: y.t.PULSING_ELLIPSIS }),
               ],
           })
         : u
@@ -390,9 +390,9 @@ function eo(e) {
                     (0, l.jsxs)("div", {
                         className: a()(ec.EL, { [ec.L1]: X }),
                         children: [
-                            null != y
+                            null != _
                                 ? (0, l.jsx)(x.A, {
-                                      game: y,
+                                      game: _,
                                       className: ec.__invalid_icon,
                                       size: x.M.LARGE,
                                       skuId: J(),
@@ -503,10 +503,10 @@ function ep(e) {
             userAffinities: b.A.getUserAffinitiesMap(),
             isLoading: b.A.isFetching(),
         })),
-        _ = Array.from(f.keys()).sort((e, t) => b.A.compare(e, t)),
+        y = Array.from(f.keys()).sort((e, t) => b.A.compare(e, t)),
         E = (0, c.bG)([k.A], () => k.A.getFriendIDs()),
-        I = u().difference(E, _),
-        A = [..._, ...I],
+        I = u().difference(E, y),
+        A = [...y, ...I],
         P = (0, c.bG)([j.default], () => j.default.filter((e) => A.includes(e.id) && !e.bot), [A]);
     if (null == P || 0 === P.length) return null;
     let x = u().sortBy(P, (e) => A.indexOf(e.id));
@@ -516,7 +516,7 @@ function ep(e) {
             (0, l.jsxs)("div", {
                 className: ec.AQ,
                 children: [
-                    (0, l.jsx)(y.Z, {
+                    (0, l.jsx)(_.Z, {
                         selectionMode: "single",
                         label: en.intl.string(en.t.MJw05f),
                         placeholder: en.intl.string(en.t.J019jZ),
