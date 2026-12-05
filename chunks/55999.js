@@ -73,38 +73,38 @@ let f = i.memo(function (e) {
 function h(e) {
     let { tags: t, onTagsChange: n, onOpen: c, onClose: u, variant: g = "default", ref: h } = e,
         I = "filled" === g,
-        p = (0, i.useRef)(null),
-        j = (0, i.useMemo)(() => (null != t ? t : []), [t]),
+        j = (0, i.useRef)(null),
+        p = (0, i.useMemo)(() => (null != t ? t : []), [t]),
         E = (0, i.useCallback)(
             function (e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
-                    l = !t && j.includes(e) ? "removed" : "added";
-                n((0, o.pK)(j, e), l);
+                    l = !t && p.includes(e) ? "removed" : "added";
+                n((0, o.pK)(p, e), l);
             },
-            [j, n],
+            [p, n],
         ),
         A = (0, i.useCallback)(
             (e) => {
-                n((0, o.LQ)(j, e), "removed");
+                n((0, o.LQ)(p, e), "removed");
             },
-            [j, n],
+            [p, n],
         );
     return (0, l.jsx)(a.Y, {
-        targetElementRef: p,
+        targetElementRef: j,
         position: "right",
         align: "top",
         onRequestOpen: c,
         onRequestClose: u,
         renderPopout: (e) => {
             let { closePopout: t } = e;
-            return (0, l.jsx)(f, { currentTags: j, onTagSelect: E, onNoneSelect: A, onClose: t });
+            return (0, l.jsx)(f, { currentTags: p, onTagSelect: E, onNoneSelect: A, onClose: t });
         },
         children: (e) =>
             (0, l.jsx)("div", {
                 ref: (e) => (
-                    null != e && ((p.current = e), (h.current = e)),
+                    null != e && ((j.current = e), (h.current = e)),
                     () => {
-                        ((p.current = null), (h.current = null));
+                        ((j.current = null), (h.current = null));
                     }
                 ),
                 children: (0, l.jsxs)(s.D, {

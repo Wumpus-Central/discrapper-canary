@@ -15,42 +15,42 @@ var r = n(534514),
     f = n(409626),
     h = n(692969),
     I = n(201438),
-    p = n(562153),
-    j = n(183555),
+    j = n(562153),
+    p = n(183555),
     E = n(735321),
     A = n(451395),
     C = n(823016),
-    v = n(10974),
-    b = n(492280),
+    b = n(10974),
+    v = n(492280),
     N = n(866665),
-    S = n(147925),
-    w = n(55999),
-    T = n(229087),
-    _ = n(394245),
-    R = n(229231),
+    w = n(147925),
+    S = n(55999),
+    _ = n(229087),
+    R = n(394245),
+    T = n(229231),
     y = n(792996),
-    L = n(149253);
-function k(e) {
+    k = n(149253);
+function L(e) {
     let { tags: t, allowEditing: n, widgetType: a, gameId: r, className: d, disableInteraction: o = !1 } = e,
         c = n && !o,
-        u = t?.filter((e) => null != (0, _.W)(e)) ?? [],
+        u = t?.filter((e) => null != (0, R.W)(e)) ?? [],
         g = u.length > 0,
-        m = c && (0, R.mS)(a) && u.length < 20,
-        { trackUserProfileAction: x, trackUserProfileEditAction: f } = (0, j.NJ)(),
+        m = c && (0, T.mS)(a) && u.length < 20,
+        { trackUserProfileAction: x, trackUserProfileEditAction: f } = (0, p.NJ)(),
         h = (0, i.useRef)(new Map()),
         I = (0, i.useRef)(null),
-        p = (0, i.useRef)(null),
+        j = (0, i.useRef)(null),
         [A, C] = (0, i.useState)(0),
-        [v, b] = (0, i.useState)(!1),
-        N = G(I, p, u, h, C),
-        S = (0, i.useCallback)(
+        [b, v] = (0, i.useState)(!1),
+        N = G(I, j, u, h, C),
+        w = (0, i.useCallback)(
             (e, t) => {
                 ((0, E.s1)(a, r, e),
                     f({ action: "added" === t ? "TAG_ADDED" : "TAG_REMOVED", widgetEdited: a, gameId: r }));
             },
             [a, r, f],
         ),
-        k = (0, i.useCallback)(() => {
+        L = (0, i.useCallback)(() => {
             f({ action: "PRESS_ADD_TAG", widgetEdited: a });
         }, [f, a]);
     if (
@@ -67,19 +67,19 @@ function k(e) {
         !g && !m)
     )
         return null;
-    let P = v ? u : u.slice(0, u.length - A);
+    let P = b ? u : u.slice(0, u.length - A);
     return (0, l.jsxs)("div", {
-        className: s()(L.I4, d),
+        className: s()(k.I4, d),
         children: [
             g &&
                 (0, l.jsxs)(l.Fragment, {
                     children: [
                         (0, l.jsx)("ul", {
-                            className: L.Tw,
+                            className: k.Tw,
                             "aria-label": y.intl.string(y.t.EfjTi4),
                             children: P.map((e) =>
                                 (0, l.jsx)(
-                                    T.A,
+                                    _.A,
                                     {
                                         tag: e,
                                         onRemove: c
@@ -99,19 +99,19 @@ function k(e) {
                         A > 0 &&
                             (0, l.jsx)(O, {
                                 buttonRef: I,
-                                isExpanded: v,
+                                isExpanded: b,
                                 numberOfOverflowingTags: A,
                                 onExpandTags: () => {
-                                    (b(!0), x({ action: "EXPAND_GAME_TAGS" }));
+                                    (v(!0), x({ action: "EXPAND_GAME_TAGS" }));
                                 },
                                 onCollapseTags: () => {
-                                    (b(!1), x({ action: "COLLAPSE_GAME_TAGS" }));
+                                    (v(!1), x({ action: "COLLAPSE_GAME_TAGS" }));
                                 },
                                 disableInteraction: o,
                             }),
                     ],
                 }),
-            m && (0, l.jsx)(w.A, { tags: t, onTagsChange: S, onOpen: k, ref: p }),
+            m && (0, l.jsx)(S.A, { tags: t, onTagsChange: w, onOpen: L, ref: j }),
         ],
     });
 }
@@ -120,7 +120,7 @@ function P(e) {
     return (0, l.jsx)(c.E, { variant: "footnote/medium", color: "none", children: `+${t}` });
 }
 function D() {
-    return (0, l.jsx)(S.A, { direction: S.A.Directions.LEFT, width: 12, height: 12, className: L.OW });
+    return (0, l.jsx)(w.A, { direction: w.A.Directions.LEFT, width: 12, height: 12, className: k.OW });
 }
 function O(e) {
     let {
@@ -135,7 +135,7 @@ function O(e) {
         u = t ? y.intl.string(y.t.z9VPrQ) : y.intl.formatToPlainString(y.t.F6iMs4, { count: n });
     return r
         ? (0, l.jsx)("div", {
-              className: s()(L.X1, L.r9),
+              className: s()(k.X1, k.r9),
               ref: o,
               children: (0, l.jsx)(P, { numberOfOverflowingTags: n }),
           })
@@ -146,7 +146,7 @@ function O(e) {
                   innerRef: o,
                   onClick: t ? a : i,
                   "aria-label": u,
-                  className: t ? L.cS : L.X1,
+                  className: t ? k.cS : k.X1,
                   children: t ? (0, l.jsx)(D, {}) : (0, l.jsx)(P, { numberOfOverflowingTags: n }),
               }),
           });
@@ -213,11 +213,11 @@ function K(e) {
         ? (0, l.jsx)(r.D, { ...a, children: i })
         : (0, l.jsx)(r.D, { ...a, children: (0, l.jsx)(d.D, { onClick: s, className: X.sd, children: i }) });
 }
-function V(e) {
-    let { user: t, guildId: n, channelId: i, id: a } = e;
-    return (0, l.jsx)(o.A, { id: a, children: y.intl.format(y.t.TM0XDY, { name: p.Ay.getName(n, i, t) }) });
-}
 function W(e) {
+    let { user: t, guildId: n, channelId: i, id: a } = e;
+    return (0, l.jsx)(o.A, { id: a, children: y.intl.format(y.t.TM0XDY, { name: j.Ay.getName(n, i, t) }) });
+}
+function V(e) {
     let { text: t, className: n } = e;
     return (0, l.jsx)(c.E, { variant: "body-sm/normal", color: "text-muted", className: n, children: t });
 }
@@ -231,15 +231,15 @@ function Y(e) {
               "aria-labelledby": s,
               children: [
                   (0, l.jsx)(u.QuoteIcon, { size: "xxs", color: g.A.colors.ICON_MUTED, className: X.Ls }),
-                  (0, l.jsx)(V, { user: n, guildId: i, channelId: a, id: s }),
-                  (0, l.jsx)(W, { text: t }),
+                  (0, l.jsx)(W, { user: n, guildId: i, channelId: a, id: s }),
+                  (0, l.jsx)(V, { text: t }),
               ],
           });
 }
 function B(e) {
     let { text: t, user: n, guildId: a, channelId: r, widgetType: d, gameId: o } = e,
         c = (0, x.GV)(),
-        { trackUserProfileEditAction: u } = (0, j.NJ)(),
+        { trackUserProfileEditAction: u } = (0, p.NJ)(),
         g = y.intl.string(y.t.xKSfBT),
         f = t ?? "",
         h = "" !== f.trim(),
@@ -251,20 +251,20 @@ function B(e) {
             },
             [d, o, f, u],
         ),
-        p = i.useCallback(() => {
+        j = i.useCallback(() => {
             u({ action: "PRESS_ADD_COMMENTARY", widgetEdited: d });
         }, [d, u]),
-        A = (0, l.jsx)("div", { children: (0, l.jsx)(W, { text: h ? f : g, className: s()(X.qC, !h && X.qf) }) });
+        A = (0, l.jsx)("div", { children: (0, l.jsx)(V, { text: h ? f : g, className: s()(X.qC, !h && X.qf) }) });
     return (0, l.jsxs)("div", {
         className: s()(F.kL, X.Im),
         role: "group",
         "aria-labelledby": c,
         children: [
-            (0, l.jsx)(V, { user: n, guildId: a, channelId: r, id: c }),
+            (0, l.jsx)(W, { user: n, guildId: a, channelId: r, id: c }),
             (0, l.jsx)(m.w, {
                 value: f,
                 onCommit: I,
-                onFocus: p,
+                onFocus: j,
                 autoComplete: "off",
                 defaultDirty: !0,
                 hideLabel: !0,
@@ -294,29 +294,29 @@ function z(e) {
             className: f,
         } = e,
         h = i.useRef(null),
-        { gameId: p, comment: j, tags: N } = d,
-        { coverImageUrl: S, iconImageUrl: w, gameName: T, isLoading: _ } = (0, I.A)(p),
+        { gameId: j, comment: p, tags: N } = d,
+        { coverImageUrl: w, iconImageUrl: S, gameName: _, isLoading: R } = (0, I.A)(j),
         y = { variant: "heading-xs/medium", color: "text-default" },
-        L = c && !u,
+        k = c && !u,
         P = 1 === (0, E.cv)(o),
-        D = L && (0, R.y9)(o),
-        O = L && !P,
+        D = k && (0, T.y9)(o),
+        O = k && !P,
         { registerDragHandleRef: G } = (0, C.r)();
-    if (_) return (0, l.jsx)(b.E, {});
+    if (R) return (0, l.jsx)(v.E, {});
     function F() {
-        return (0, l.jsx)(v.A, {
+        return (0, l.jsx)(b.A, {
             coverRef: x,
-            className: (null == S && null == w) || u ? void 0 : U.iL,
-            imageSrc: S,
-            iconSrc: w,
-            gameName: T,
-            gameId: p,
+            className: (null == w && null == S) || u ? void 0 : U.iL,
+            imageSrc: w,
+            iconSrc: S,
+            gameName: _,
+            gameId: j,
             userId: t.id,
             disableInteraction: u,
             hideTooltip: !0,
         });
     }
-    function V() {
+    function W() {
         return (0, l.jsxs)("div", {
             ref: h,
             className: s()(X.Nr, f),
@@ -331,22 +331,22 @@ function z(e) {
                     className: X.zH,
                     children: [
                         u
-                            ? (0, l.jsx)(r.D, { ...y, children: T })
-                            : (0, l.jsx)(K, { gameId: p, userId: t.id, gameName: T, ...y }),
+                            ? (0, l.jsx)(r.D, { ...y, children: _ })
+                            : (0, l.jsx)(K, { gameId: j, userId: t.id, gameName: _, ...y }),
                         D
-                            ? (0, l.jsx)(B, { text: j, user: t, guildId: n, channelId: a, widgetType: o, gameId: p })
-                            : (0, l.jsx)(Y, { text: j, user: t, guildId: n, channelId: a }),
-                        (0, l.jsx)(k, {
+                            ? (0, l.jsx)(B, { text: p, user: t, guildId: n, channelId: a, widgetType: o, gameId: j })
+                            : (0, l.jsx)(Y, { text: p, user: t, guildId: n, channelId: a }),
+                        (0, l.jsx)(L, {
                             tags: N,
                             allowEditing: c,
                             widgetType: o,
-                            gameId: p,
+                            gameId: j,
                             disableInteraction: u,
                             className: X._A,
                         }),
                     ],
                 }),
-                L && (0, l.jsx)(M.A, { game: d, widgetType: o, className: X.vS, onRemove: () => m?.(d.gameId) }),
+                k && (0, l.jsx)(M.A, { game: d, widgetType: o, className: X.vS, onRemove: () => m?.(d.gameId) }),
             ],
         });
     }
@@ -356,7 +356,7 @@ function z(e) {
               widgetType: o,
               game: d,
               getWidth: () => h.current?.offsetWidth,
-              children: V(),
+              children: W(),
           })
-        : V();
+        : W();
 }

@@ -21,9 +21,9 @@ t.d(
                 C = h?.conjureProjectId != null ? h : null,
                 { creator: E, isSettled: I } = (0, c.A)(C, t, !0),
                 L = (0, m.A)(n, p),
-                H = "ready" === L.type && L.canRemix ? L.project : null,
-                k = o.useMemo(() => ({ project: H, ticket: p }), [H, p]),
-                b = g.intl.string(g.t.cpT0Cq);
+                k = "ready" === L.type && L.canRemix ? L.project : null,
+                A = o.useMemo(() => ({ project: k, ticket: p }), [k, p]),
+                H = g.intl.string(g.t.cpT0Cq);
             return (0, r.jsx)(l.d, {
                 transitionState: x,
                 onClose: f,
@@ -35,12 +35,12 @@ t.d(
                         (0, r.jsx)("div", {
                             className: j.V,
                             children: (0, r.jsx)(a.m, {
-                                text: b,
+                                text: H,
                                 children: (0, r.jsx)(s.K, {
                                     icon: i.XLargeIcon,
                                     size: "sm",
                                     variant: "overlay-secondary",
-                                    "aria-label": b,
+                                    "aria-label": H,
                                     onClick: f,
                                 }),
                             }),
@@ -55,7 +55,7 @@ t.d(
                                       editProject: null,
                                       showFooter: !(I && null == E),
                                       guildId: t,
-                                      linkRemix: k,
+                                      linkRemix: A,
                                       inModal: !0,
                                       onClose: f,
                                   }),

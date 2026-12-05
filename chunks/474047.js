@@ -1,15 +1,15 @@
-var i = t(855986),
-    l = t(627363),
-    r = t(587895),
-    a = t(499466);
-t.d(
-    n,
+var i = n(855986),
+    l = n(627363),
+    r = n(587895),
+    a = n(499466);
+n.d(
+    t,
     {},
     {
-        A: function (e, n) {
-            let t = (0, a.TW)(n, { autoTrackExposure: e.bot }),
-                o = (0, i.bG)([r.A], () => (t && e.bot ? (r.A.getAppIdForBotUserId(e.id) ?? e.id) : null), [
-                    t,
+        A: function (e, t) {
+            let n = (0, a.TW)(t, { autoTrackExposure: e.bot }),
+                o = (0, i.bG)([r.A], () => (n && e.bot ? (r.A.getAppIdForBotUserId(e.id) ?? e.id) : null), [
+                    n,
                     e.bot,
                     e.id,
                 ]),

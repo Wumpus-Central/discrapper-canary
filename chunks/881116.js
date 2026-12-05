@@ -1,21 +1,21 @@
-t.d(n, { A: () => c });
-var i = t(477900),
-    l = t(97808),
-    r = t(778712),
-    a = t(834730),
-    o = t(427262),
-    d = t(258576),
-    u = t(792996);
-function c(e) {
-    let { creator: n, guildId: t, color: c = "none" } = e;
-    return (0, i.jsxs)(i.Fragment, {
+n.d(e, { A: () => o });
+var r = n(477900),
+    i = n(97808),
+    s = n(778712),
+    t = n(834730),
+    d = n(427262),
+    c = n(258576),
+    l = n(792996);
+function o(a) {
+    let { creator: e, guildId: n, color: o = "none" } = a;
+    return (0, r.jsxs)(r.Fragment, {
         children: [
-            (0, i.jsx)(l.eu, { src: n.getAvatarURL(t, 40), size: r._3.SIZE_20, "aria-hidden": !0 }),
-            (0, i.jsx)(a.E, {
+            (0, r.jsx)(i.eu, { src: e.getAvatarURL(n, 40), size: s._3.SIZE_20, "aria-hidden": !0 }),
+            (0, r.jsx)(t.E, {
                 variant: "body-sm/normal",
-                color: c,
+                color: o,
                 lineClamp: 1,
-                children: u.intl.format(d.default["6/x9LD"], { name: (0, o.mG)(n) }),
+                children: l.intl.format(c.default["6/x9LD"], { name: (0, d.mG)(e) }),
             }),
         ],
     });
