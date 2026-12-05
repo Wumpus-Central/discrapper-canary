@@ -1,28 +1,37 @@
+class i extends Error {
+    constructor() {
+        super("Discover request aborted");
+    }
+}
 n.d(
     t,
     {},
     {
         D: async function (e, t) {
             let n,
-                { signal: i } = e,
-                r = setTimeout(() => e.abort(), 3e4);
+                { signal: r } = e,
+                a = !1,
+                s = setTimeout(() => {
+                    ((a = !0), e.abort());
+                }, 3e4);
             try {
-                return await new Promise((e, r) => {
-                    ((n = () => r(Error("Discover request aborted"))),
-                    i.addEventListener("abort", n, { once: !0 }),
-                    i.aborted)
+                return await new Promise((e, s) => {
+                    ((n = () => s(a ? new i() : Error("Discover request aborted"))),
+                    r.addEventListener("abort", n, { once: !0 }),
+                    r.aborted)
                         ? n()
                         : (async function () {
                               try {
                                   e(await t());
                               } catch (e) {
-                                  r(e);
+                                  s(e);
                               }
                           })();
                 });
             } finally {
-                (clearTimeout(r), null != n && i.removeEventListener("abort", n));
+                (clearTimeout(s), null != n && r.removeEventListener("abort", n));
             }
         },
+        T: i,
     },
 );
