@@ -6,9 +6,9 @@ n.d(
     {},
     {
         A: function (e) {
-            let { enabled: t } = r.A.useConfig({ location: "useHasGiftExpirationContext" }, { autoTrackExposure: !1 }),
-                n = (0, l.bG)([i.A], () => null != i.A.getContext(e), [e]);
-            return t && n;
+            let t = (0, l.bG)([i.A], () => null != i.A.getContext(e), [e]),
+                { enabled: n } = r.A.useConfig({ location: "useHasGiftExpirationContext" }, { autoTrackExposure: t });
+            return n && t;
         },
     },
 );
