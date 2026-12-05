@@ -617,8 +617,11 @@ function ef(e) {
                 },
                 getIsSplitPaymentMode: (e) => {
                     let { giftCardsEnabled: t } = e,
-                        n = i();
-                    return t && null != n.getGiftCardWallet() && n.checkoutInvoicePreview?.applyWalletBalance != null;
+                        n = i(),
+                        r =
+                            n.checkoutInvoicePreview?.applyWalletBalance ??
+                            n.order?.billing_facet?.apply_wallet_balance;
+                    return t && null != n.getGiftCardWallet() && null != r;
                 },
                 getEffectivePaymentSourceId: (e) => {
                     let { isSplitPaymentMode: t } = e,
