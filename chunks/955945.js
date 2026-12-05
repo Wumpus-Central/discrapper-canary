@@ -15,7 +15,7 @@ n.d(
                 if (null != n) return n;
             }
             return e instanceof r.j2
-                ? s.intl.string(s.t["2BmwgV"])
+                ? s.intl.string(s.t["ZF+8W4"])
                 : e.code === i.tG.VIRTUAL_CURRENCY_INSUFFICIENT_BALANCE
                   ? s.intl.string(s.t.keFvXM)
                   : e.code === i.tG.ALREADY_PURCHASED

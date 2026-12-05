@@ -67,35 +67,40 @@ class f extends r.Ay {
         if (null != i) return (0, l.O5)(i);
     }
 }
-class h extends f {
+let h = new Set([
+    "order_hydration_drift.storefront_promotions_unchanged",
+    "order_hydration_drift.invoice_preview_unchanged",
+]);
+class I extends f {
     constructor(e) {
         let t =
             e.unsatisfied_constraints?.some((e) => {
                 let { name: t } = e;
-                return "order_hydration_drift.storefront_promotions_unchanged" === t;
+                return h.has(t);
             }) === !0;
         (super(e), (this.message = u.intl.string(t ? _.default.vfMgld : _.default["Wq++Jf"])));
     }
 }
-class I extends r.Ay {
+class p extends r.Ay {
     name = "OrderProcessingPending";
     constructor() {
-        super("Order signed but entitlements not yet visible after polling");
+        (super("Order signed but entitlements not yet visible after polling"),
+            (this.message = u.intl.string(u.t["ZF+8W4"])));
     }
 }
-class p extends Error {
+class m extends Error {
     name = "InvalidOrderResponse";
     constructor() {
         super("Invalid order response");
     }
 }
-function m(e) {
+function g(e) {
     return null != e && "object" == typeof e && "id" in e && "status" in e;
 }
-function g(e) {
-    return e instanceof i.oh && 409 === e.status && m(e.body) ? e.body : null;
+function T(e) {
+    return e instanceof i.oh && 409 === e.status && g(e.body) ? e.body : null;
 }
-async function T(e) {
+async function S(e) {
     try {
         let t = await i.Bo.get({ url: c.Rsh.ORDER_ENTITLEMENTS(e), rejectWithError: !1 });
         return null != t.body ? t.body : [];
@@ -103,14 +108,14 @@ async function T(e) {
         return [];
     }
 }
-let S = [250, 500, 1e3, 1500, 2500, 4250];
+let N = [250, 500, 1e3, 1500, 2500, 4250];
 n.d(
     t,
     {},
     {
-        Bs: g,
+        Bs: T,
         FY: f,
-        LG: p,
+        LG: m,
         Ub: async function (e) {
             let t,
                 { orderId: n, expectedRevision: r, loadId: a, purchaseToken: s, gatewayCheckoutContext: l } = e,
@@ -126,26 +131,26 @@ n.d(
                     rejectWithError: !0,
                 });
             } catch (t) {
-                let e = g(t);
-                if (null != e) throw new h(e);
+                let e = T(t);
+                if (null != e) throw new I(e);
                 throw (
-                    (null != t && "object" == typeof t && "status" in t && 400 === t.status && "body" in t && m(t.body)
+                    (null != t && "object" == typeof t && "status" in t && 400 === t.status && "body" in t && g(t.body)
                         ? new f(t.body)
                         : null) ?? t
                 );
             }
-            if (null == t.body) throw new p();
+            if (null == t.body) throw new m();
             return t.body;
         },
         Vw: async function (e) {
-            let t = await T(e);
-            for (let n of S) {
+            let t = await S(e);
+            for (let n of N) {
                 if (t.length > 0) break;
-                (await new Promise((e) => setTimeout(e, n)), (t = await T(e)));
+                (await new Promise((e) => setTimeout(e, n)), (t = await S(e)));
             }
             return t;
         },
-        j2: I,
+        j2: p,
         r$: async function (e) {
             try {
                 return (await i.Bo.get({ url: c.Rsh.ORDER_GET(e), rejectWithError: !0 })).body || null;
