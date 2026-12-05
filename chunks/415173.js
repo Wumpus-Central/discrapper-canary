@@ -1,4 +1,4 @@
-n.d(t, { A: () => rI });
+n.d(t, { A: () => rv });
 var i,
     r,
     l = n(477900),
@@ -3293,12 +3293,13 @@ let i3 = new i1(n0.h, {
         i0 = { ...i0, [t]: n };
     },
 });
-var i2 = n(743082),
-    i5 = n(395771),
-    i4 = n(207228),
-    i6 = n(760751),
-    i8 = n(365010);
-let i9 = {
+var i2 = n(260498),
+    i5 = n(743082),
+    i4 = n(395771),
+    i6 = n(207228),
+    i8 = n(760751),
+    i9 = n(365010);
+let i7 = {
         loading: [iw.default.Byq40w, iw.default["1G9dze"]],
         widget_error: [iw.default["r/q2ZV"], iw.default["+zyAZG"]],
         settings_failed: [iw.default["r/q2ZV"], iw.default.sruCpA],
@@ -3310,7 +3311,7 @@ let i9 = {
         game_not_targeted: [iw.default.HeyO5h, iw.default.SeFhTU],
         capture_failed: [iw.default.q1uPES, iw.default.lAZ5NF],
     },
-    i7 = {
+    re = {
         loading: iB.CircleInformationIcon,
         widget_error: iq.WarningIcon,
         settings_failed: iq.WarningIcon,
@@ -3322,10 +3323,10 @@ let i9 = {
         game_not_targeted: iB.CircleInformationIcon,
         capture_failed: iq.WarningIcon,
     };
-function re(e, t) {
+function rt(e, t) {
     return e.status === t.status && e.gameName === t.gameName && e.targetedGames === t.targetedGames;
 }
-function rt(e) {
+function rn(e) {
     let { applicationId: t } = e,
         n = (0, ib.A)(),
         {
@@ -3333,11 +3334,11 @@ function rt(e) {
             gameName: r,
             targetedGames: s,
         } = (0, P.bG)(
-            [iG.Ay, tJ.A, i3, p.A, iz.A, iJ.A, i5.A, iL.A, i6.A],
+            [iG.Ay, tJ.A, i3, p.A, iz.A, iJ.A, i4.A, iL.A, i8.A],
             () => {
                 let e = (0, iV.V)(iG.Ay, tJ.A),
                     n = iJ.A.getDecision(t, "screen_capture"),
-                    i = i5.A.getFailure(t),
+                    i = i4.A.getFailure(t),
                     r = (0, iP.s)(t, p.A, iL.A),
                     l = (function (e) {
                         let {
@@ -3370,8 +3371,8 @@ function rt(e) {
                         return n && "hide" !== a && null != o ? "capture_failed" : null;
                     })({
                         frameState: i3.getState(t),
-                        usesCapture: null != n || null != i || i5.A.hasRequested(t),
-                        captureSupported: (0, iQ.yG)("screen_capture") && (0, i4.y8)(),
+                        usesCapture: null != n || null != i || i4.A.hasRequested(t),
+                        captureSupported: (0, iQ.yG)("screen_capture") && (0, i6.y8)(),
                         permission: n,
                         targeting: r,
                         game: e,
@@ -3386,7 +3387,7 @@ function rt(e) {
                                   let r = i.length > 3 ? [...i.slice(0, 3), t(i.length - 3)] : i;
                                   return new Intl.ListFormat(n, { type: "conjunction" }).format(r);
                               })(
-                                  r.application_ids.map((e) => i6.A.getDetectableGame(e)?.name),
+                                  r.application_ids.map((e) => i8.A.getDetectableGame(e)?.name),
                                   (e) => ey.intl.formatToPlainString(iw.default["VFY/kC"], { count: e }),
                                   ey.intl.currentLocale,
                               )
@@ -3394,25 +3395,34 @@ function rt(e) {
                 return { status: l, gameName: e?.name ?? null, targetedGames: s };
             },
             [t],
-            re,
+            rt,
         ),
         a = (0, P.bG)([p.A], () => p.A.getProject(t)?.name, [t]),
-        o = (0, P.bG)([p.A], () => p.A.getProject(t)?.id, [t]);
+        o = (0, P.bG)([p.A], () => p.A.getProject(t)?.id, [t]),
+        d = (0, P.bG)(
+            [p.A, i2.Ay],
+            () => {
+                let e = p.A.getProject(t),
+                    n = null != e ? (i2.Ay.getProject(e.id) ?? e) : null;
+                return null != n && (0, i2.jf)(n);
+            },
+            [t],
+        );
     if (n || null == i) return null;
-    let [d, u] = i9[i],
-        c = {
+    let [u, c] = i7[i],
+        h = {
             appName: null != a && "" !== a ? a : ey.intl.string(iw.default.nXsF71),
             gameName: r ?? ey.intl.string(iw.default.RkGT9E),
         },
-        h = ey.intl.formatToPlainString(d, c),
-        m =
+        m = ey.intl.formatToPlainString(u, h),
+        g =
             "game_not_targeted" === i
                 ? null != s
-                    ? ey.intl.formatToPlainString(iw.default.SeFhTU, { games: s })
-                    : ey.intl.string(iw.default["8vxkbb"])
-                : ey.intl.formatToPlainString(u, c),
-        g = i7[i],
-        f =
+                    ? ey.intl.formatToPlainString(d ? iw.default.SeFhTU : iw.default["6C2bgU"], { games: s })
+                    : ey.intl.string(d ? iw.default["8vxkbb"] : iw.default.rd2xXE)
+                : ey.intl.formatToPlainString(c, h),
+        f = re[i],
+        x =
             "capture_permission_needed" === i || "capture_permission_denied" === i
                 ? {
                       text: ey.intl.string(iw.default.bGDxnW),
@@ -3420,7 +3430,7 @@ function rt(e) {
                       onClick: () => {
                           var e;
                           return (
-                              (e = c.appName),
+                              (e = h.appName),
                               void ("denied" === iJ.A.getDecision(t, "screen_capture") &&
                                   n0.h.dispatch({
                                       type: "CONJURE_DEVICE_PERMISSIONS_RESET",
@@ -3438,7 +3448,7 @@ function rt(e) {
                       },
                   }
                 : "settings_failed" === i && null != o
-                  ? { text: ey.intl.string(iw.default.o9LC3H), variant: "secondary", onClick: () => (0, i2.fD)(o) }
+                  ? { text: ey.intl.string(iw.default.o9LC3H), variant: "secondary", onClick: () => (0, i5.fD)(o) }
                   : "game_unrecognized" === i || "game_not_targeted" === i
                     ? {
                           text: ey.intl.string(iw.default.P9lk1I),
@@ -3457,30 +3467,30 @@ function rt(e) {
                       }
                     : null;
     return (0, l.jsxs)("div", {
-        className: y()(i8.M0, "game_not_targeted" === i || "loading" === i ? i8.pq : i8.$e),
+        className: y()(i9.M0, "game_not_targeted" === i || "loading" === i ? i9.pq : i9.$e),
         role: "status",
         "data-conjure-overlay-status": i,
         children: [
-            (0, l.jsx)(g, { size: "xxs", color: "currentColor", "aria-hidden": !0 }),
+            (0, l.jsx)(f, { size: "xxs", color: "currentColor", "aria-hidden": !0 }),
             (0, l.jsx)(en.m, {
-                text: m,
-                "aria-label": m,
+                text: g,
+                "aria-label": g,
                 asContainer: !0,
                 children: (0, l.jsx)("div", {
-                    className: i8.iU,
-                    children: (0, l.jsx)(N.E, { variant: "body-xs/medium", color: "none", lineClamp: 1, children: h }),
+                    className: i9.iU,
+                    children: (0, l.jsx)(N.E, { variant: "body-xs/medium", color: "none", lineClamp: 1, children: m }),
                 }),
             }),
-            null != f ? (0, l.jsx)(e5.$, { size: "sm", variant: f.variant, text: f.text, onClick: f.onClick }) : null,
+            null != x ? (0, l.jsx)(e5.$, { size: "sm", variant: x.variant, text: x.text, onClick: x.onClick }) : null,
         ],
     });
 }
-var rn = n(155037),
-    ri = n(197921);
-function rr(e) {
+var ri = n(155037),
+    rr = n(197921);
+function rl(e) {
     let { applicationId: t } = e,
         n = (0, iX.A)({ applicationId: t, surface: i_.ZN, hostWindowKey: e0.f });
-    v.useEffect(() => () => (0, rn.G)(t), [t]);
+    v.useEffect(() => () => (0, ri.G)(t), [t]);
     let i =
         n.state === iX.n.Launched && n.frame.data.proxyTicketRefreshing
             ? "loading"
@@ -3511,7 +3521,7 @@ function rr(e) {
     ) {
         case iX.n.Launched:
             if (n.frame.data.proxyTicketRefreshing) return (0, l.jsx)(iW.j, {});
-            return (0, l.jsx)(iZ.A, { frame: n.frame, application: n.application, className: ri.Gt });
+            return (0, l.jsx)(iZ.A, { frame: n.frame, application: n.application, className: rr.Gt });
         case iX.n.RenderingElsewhere:
             return (0, l.jsx)(iW.A, { description: ey.intl.string(ey.t["2KIDX+"]) });
         case iX.n.NoApplication:
@@ -3527,7 +3537,7 @@ function rr(e) {
             return null;
     }
 }
-let rl = v.memo(function (e) {
+let rs = v.memo(function (e) {
     let { applicationId: t, locked: n, dragging: i, dragStart: r } = e,
         s = v.useCallback(
             (e) => {
@@ -3536,59 +3546,59 @@ let rl = v.memo(function (e) {
             [n, r],
         );
     return (0, l.jsxs)("div", {
-        className: ri.kL,
+        className: rr.kL,
         children: [
             (0, l.jsx)("div", {
                 "aria-hidden": !0,
-                className: y()(ri.p$, { [ri.cB]: i, [ri.xt]: n }),
+                className: y()(rr.p$, { [rr.cB]: i, [rr.xt]: n }),
                 onMouseDown: s,
-                children: (0, l.jsx)("div", { className: ri.Ub }),
+                children: (0, l.jsx)("div", { className: rr.Ub }),
             }),
-            (0, l.jsx)(rt, { applicationId: t }),
+            (0, l.jsx)(rn, { applicationId: t }),
             (0, l.jsx)("div", {
-                className: y()(ri.ru, { [ri.po]: n || i }),
-                children: (0, l.jsx)(rr, { applicationId: t }),
+                className: y()(rr.ru, { [rr.po]: n || i }),
+                children: (0, l.jsx)(rl, { applicationId: t }),
             }),
         ],
     });
 });
-function rs(e) {
+function ra(e) {
     let { applicationId: t } = e,
         n = (0, P.bG)([p.A], () => p.A.getProject(t)?.name, [t]);
     return (0, l.jsx)(iI.Pl, { children: null != n && "" !== n ? n : ey.intl.string(iw.default.nXsF71) });
 }
-function ra(e, t) {
+function ro(e, t) {
     return null != e && Number.isFinite(e) ? e : t;
 }
-var ro = n(312130);
+var rd = n(312130);
 n(321073);
-var rd = n(232554),
-    ru = n(592598),
-    rc = n(376113),
-    rh = n(57019),
-    rm = n(348639),
-    rg = n(672396),
-    rp = n(942833);
-let rf = [];
-function rx(e) {
+var ru = n(232554),
+    rc = n(592598),
+    rh = n(376113),
+    rm = n(57019),
+    rg = n(348639),
+    rp = n(672396),
+    rf = n(942833);
+let rx = [];
+function rA(e) {
     return e.notification.id;
 }
-function rA(e, t, n, i) {
+function rE(e, t, n, i) {
     let { index: r, notification: s, locked: a, pinned: o } = t;
-    return (0, l.jsx)(rc.A, { index: r, notification: s, locked: a, pinned: o, transitionState: n, cleanUp: i }, e);
+    return (0, l.jsx)(rh.A, { index: r, notification: s, locked: a, pinned: o, transitionState: n, cleanUp: i }, e);
 }
-function rE(e) {
-    return (0, l.jsx)("div", { className: rp.k, children: e });
+function rS(e) {
+    return (0, l.jsx)("div", { className: rf.k, children: e });
 }
-let rS = v.memo(function (e) {
+let rI = v.memo(function (e) {
         let { locked: t, pinned: n, showEmpty: i = !0 } = e,
             r = (0, P.bG)(
-                [rm.default, ru.A],
+                [rg.default, rc.A],
                 () => {
-                    if (ru.A.isNotificationDisabled(rg.KS.TextChat)) return rf;
+                    if (rc.A.isNotificationDisabled(rp.KS.TextChat)) return rx;
                     let e = [],
                         i = 0;
-                    for (let r of rm.default.getNotifications()) {
+                    for (let r of rg.default.getNotifications()) {
                         if (i > 4) break;
                         (!t || r.status !== ej.yFH.TIMED_OUT) &&
                             (e.push({ index: i, locked: t, pinned: n, notification: r }), i++);
@@ -3598,13 +3608,13 @@ let rS = v.memo(function (e) {
                 [t, n],
                 tQ.oQ,
             ),
-            s = v.useState(() => new rh.Fn(t))[0];
+            s = v.useState(() => new rm.Fn(t))[0];
         return (v.useLayoutEffect(() => s.updateState(r, t)),
         v.useLayoutEffect(() => (s.initialize((0, eU.b)()), () => s.cleanUp()), [s]),
         0 !== r.length || t)
-            ? (0, l.jsx)(rh.Gt.Provider, {
+            ? (0, l.jsx)(rm.Gt.Provider, {
                   value: s,
-                  children: (0, l.jsx)(rd.F, { items: r, renderItem: rA, getItemKey: rx, wrapChildren: rE }),
+                  children: (0, l.jsx)(ru.F, { items: r, renderItem: rE, getItemKey: rA, wrapChildren: rS }),
               })
             : i
               ? t
@@ -3612,7 +3622,7 @@ let rS = v.memo(function (e) {
                   : (0, l.jsx)(K.g, { emptyText: ey.intl.string(ey.t.O1Nbjq), icon: u.BellIcon, absolute: !0 })
               : null;
     }),
-    rI = {
+    rv = {
         [ej.uss.VIDEO]: {
             label: () => ey.intl.string(ey.t.UPvOia),
             description: () => ey.intl.string(nU.default.gMKjra),
@@ -3796,7 +3806,7 @@ let rS = v.memo(function (e) {
             icon: u.BellIcon,
             renderWidget(e) {
                 let { locked: t, showEmpty: n, widget: i } = e;
-                return (0, l.jsx)(rS, { pinned: i.pinned, locked: t, showEmpty: n });
+                return (0, l.jsx)(rI, { pinned: i.pinned, locked: t, showEmpty: n });
             },
             renderTitle: () => (0, l.jsx)(iI.Pl, { children: ey.intl.string(ey.t.gnKWdS) }),
             renderButtons: (e) =>
@@ -3871,10 +3881,10 @@ let rS = v.memo(function (e) {
             renderWidget(e) {
                 let { widget: t, locked: n, dragging: i, dragStart: r } = e;
                 return (0, eG.Du)(t)
-                    ? (0, l.jsx)(rl, { applicationId: t.meta.applicationId, locked: n, dragging: i, dragStart: r })
+                    ? (0, l.jsx)(rs, { applicationId: t.meta.applicationId, locked: n, dragging: i, dragStart: r })
                     : null;
             },
-            renderTitle: (e) => ((0, eG.Du)(e) ? (0, l.jsx)(rs, { applicationId: e.meta.applicationId }) : null),
+            renderTitle: (e) => ((0, eG.Du)(e) ? (0, l.jsx)(ra, { applicationId: e.meta.applicationId }) : null),
             renderButtons: (e) =>
                 (0, eG.Du)(e)
                     ? (0, l.jsxs)(l.Fragment, {
@@ -3888,8 +3898,8 @@ let rS = v.memo(function (e) {
             resizeValidation: (e) => {
                 let { widget: t, computedSize: n, containerSpecs: i } = e,
                     r = X.A.getWidgetDefaultSettings(ej.uss.CONJURE)?.minSize,
-                    l = ra(t.minSize.width, r?.width ?? 0),
-                    s = ra(t.minSize.height, r?.height ?? 0),
+                    l = ro(t.minSize.width, r?.width ?? 0),
+                    s = ro(t.minSize.height, r?.height ?? 0),
                     a = Math.max(l, i.maxX - i.minX),
                     o = Math.max(s, i.maxY - i.minY);
                 return { width: Math.min(Math.max(n.width, l), a), height: Math.min(Math.max(n.height, s), o) };
@@ -3904,7 +3914,7 @@ let rS = v.memo(function (e) {
                     let { widget: t } = e;
                     if (!(0, eG.Du)(t)) return !1;
                     let n = p.A.getProject(t.meta.applicationId);
-                    return null != n && (0, ro.J)(n);
+                    return null != n && (0, rd.J)(n);
                 },
             },
         },
