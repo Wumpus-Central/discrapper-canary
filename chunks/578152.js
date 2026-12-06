@@ -7,25 +7,32 @@ var i = n(620632),
     o = n(626584),
     d = n(274303),
     c = n(93136),
-    u = n(468353),
-    _ = n(46653),
-    E = n(927813),
-    A = n(723702),
-    f = n(253400),
-    h = n(266665),
-    I = n(67762);
-let p = +E.A.Millis.HOUR,
-    m = 5 * E.A.Millis.MINUTE,
-    g = 7 * E.A.Millis.DAY,
-    T = +E.A.Millis.DAY,
-    S = r.w.get("lastNonRequiredUpdateShown", Date.now()),
-    N = ["win", "osx"],
-    C = new o.A("AutoUpdateManager"),
-    O = c.N.LEGACY;
-class R extends s.A {
+    u = n(490203),
+    _ = n(468353),
+    E = n(545007),
+    A = n(46653),
+    f = n(927813),
+    h = n(723702),
+    I = n(253400),
+    p = n(266665),
+    m = n(176435),
+    g = n(67762);
+let T = +f.A.Millis.HOUR,
+    S = 5 * f.A.Millis.MINUTE,
+    N = 7 * f.A.Millis.DAY,
+    C = +f.A.Millis.DAY,
+    O = r.w.get("lastNonRequiredUpdateShown", Date.now()),
+    R = ["win", "osx"],
+    L = new o.A("AutoUpdateManager"),
+    y = c.N.LEGACY,
+    b = "AutoUpdateManager";
+function D(e) {
+    return A.default.getId() === e;
+}
+class v extends s.A {
     _checkInterval = null;
     _phoenixRetry = null;
-    _phoenixRetryDelay = E.A.Millis.SECOND;
+    _phoenixRetryDelay = f.A.Millis.SECOND;
     _phoenixUpdating = !1;
     _terminated = !1;
     _callbacks = [];
@@ -35,19 +42,20 @@ class R extends s.A {
     nativeUpdateCountThreshold = 3;
     canInstallPhoenix = null;
     phoenixInstallExposureTracked = !1;
+    _pendingRollout = Promise.resolve();
     actions = {
         POST_CONNECTION_OPEN: () => this.handlePostConnectionOpen(),
         AUTO_UPDATER_QUIT_AND_INSTALL: () => this.quitAndInstall(),
     };
     _initialize() {
         ((this._terminated = !1),
-            A.isPlatformEmbedded &&
-                (f.Ay.on("CHECKING_FOR_UPDATES", this._handleCheckingForUpdates),
-                f.Ay.on("UPDATE_NOT_AVAILABLE", this._handleNativeUpdateNotAvailable),
-                f.Ay.on("UPDATE_AVAILABLE", () => this._handleUpdateAvailable(!0)),
-                f.Ay.on("UPDATE_ERROR", this._handleUpdateError),
-                f.Ay.on("UPDATE_DOWNLOADED", () => this._handleUpdateDownloaded(!0)),
-                f.Ay.on("UPDATE_MANUALLY", this._handleUpdateManually)));
+            h.isPlatformEmbedded &&
+                (I.Ay.on("CHECKING_FOR_UPDATES", this._handleCheckingForUpdates),
+                I.Ay.on("UPDATE_NOT_AVAILABLE", this._handleNativeUpdateNotAvailable),
+                I.Ay.on("UPDATE_AVAILABLE", () => this._handleUpdateAvailable(!0)),
+                I.Ay.on("UPDATE_ERROR", this._handleUpdateError),
+                I.Ay.on("UPDATE_DOWNLOADED", () => this._handleUpdateDownloaded(!0)),
+                I.Ay.on("UPDATE_MANUALLY", this._handleUpdateManually)));
     }
     _terminate() {
         ((this._terminated = !0), clearTimeout(this._phoenixRetry), clearInterval(this._checkInterval));
@@ -56,76 +64,74 @@ class R extends s.A {
         if (this.updateAvailable) {
             if (!this.nativeUpdateAvailable) return void location.reload(!0);
             if (
-                A.isPlatformEmbedded &&
-                f.Ay.hasUpdater &&
+                h.isPlatformEmbedded &&
+                I.Ay.hasUpdater &&
                 this.isPhoenixWorkEnabled() &&
                 (await this.isPhoenixRolloutForcingPhoenix())
             )
                 try {
-                    let e = await (0, I.$)();
+                    let e = await (0, g.$)();
                     if ("started" === e || "busy" === e) return;
                 } catch (e) {
-                    C.warn("Phoenix switch request failed", e);
+                    L.warn("Phoenix switch request failed", e);
                 }
             (r.w.set("discord_update_restart_timestamp", Date.now().toString()),
-                f.Ay.flushStorageData()
-                    .catch((e) => C.warn("Failed to flush storage before update restart", e))
+                I.Ay.flushStorageData()
+                    .catch((e) => L.warn("Failed to flush storage before update restart", e))
                     .finally(() => {
-                        f.Ay.send("QUIT_AND_INSTALL");
+                        I.Ay.send("QUIT_AND_INSTALL");
                     }));
         }
     }
     async isPhoenixRolloutForcingPhoenix() {
         try {
-            if ((await f.Ay.isPhoenixInstalled()) !== !0) return !1;
+            if ((await I.Ay.isPhoenixInstalled()) !== !0) return !1;
         } catch (e) {
-            return (C.warn("Phoenix install check failed", e), !1);
+            return (L.warn("Phoenix install check failed", e), !1);
         }
-        return (
-            u.Ay.getConfig({ location: "AutoUpdateManager" }, { autoTrackExposure: !1 }).forcedClient === c.N.PHOENIX
-        );
+        return (0, m.oD)(b) === c.N.PHOENIX;
     }
     isPhoenixWorkEnabled() {
-        return (0, h.I)({ location: "AutoUpdateManager" }, { autoTrackExposure: !1 });
+        return (0, p.I)({ location: "AutoUpdateManager" }, { autoTrackExposure: !1 });
     }
     isNewUpdater() {
-        return N.includes((0, A.cZ)() ?? "");
+        return R.includes((0, h.cZ)() ?? "");
     }
     handlePostConnectionOpen() {
         (this.runScheduledCheck(),
             clearInterval(this._checkInterval),
-            (this._checkInterval = setInterval(this.runScheduledCheck, p)));
+            (this._checkInterval = setInterval(this.runScheduledCheck, T)));
     }
     runScheduledCheck = () => {
         let e = this.checkForUpdates();
-        A.isPlatformEmbedded && f.Ay.hasUpdater && this.syncPhoenixIfActive(e);
+        h.isPlatformEmbedded && I.Ay.hasUpdater && this.syncPhoenixIfActive(e);
     };
     async syncPhoenixIfActive(e) {
         !this._terminated &&
-            A.isPlatformEmbedded &&
-            f.Ay.hasUpdater &&
+            h.isPlatformEmbedded &&
+            I.Ay.hasUpdater &&
             (await this.isPhoenixInstallActive()) &&
             (await this.syncPhoenixAfter(e));
     }
     async isPhoenixInstallActive() {
         if (!(await this.hostCanInstallPhoenix())) return !1;
-        let e = (0, h.I)({ location: "AutoUpdateManager" }, { autoTrackExposure: !this.phoenixInstallExposureTracked });
+        let e = (0, p.I)({ location: "AutoUpdateManager" }, { autoTrackExposure: !this.phoenixInstallExposureTracked });
         return ((this.phoenixInstallExposureTracked = !0), e);
     }
     async hostCanInstallPhoenix() {
         if (null == this.canInstallPhoenix) {
             try {
-                this.canInstallPhoenix = await f.Ay.canInstallPhoenix();
+                this.canInstallPhoenix = await I.Ay.canInstallPhoenix();
             } catch (e) {
-                return (C.warn("Phoenix install check failed", e), !1);
+                return (L.warn("Phoenix install check failed", e), !1);
             }
-            C.log("Phoenix can be installed:", this.canInstallPhoenix);
+            L.log("Phoenix can be installed:", this.canInstallPhoenix);
         }
         return this.canInstallPhoenix;
     }
     async syncPhoenixAfter(e) {
         if (
-            (await Promise.race([e, new Promise((e) => setTimeout(e, m))]),
+            (await Promise.race([e, new Promise((e) => setTimeout(e, S))]),
             this._terminated || this._phoenixUpdating || !this.isPhoenixWorkEnabled())
         )
             return;
@@ -133,11 +139,11 @@ class R extends s.A {
         let t = !1;
         try {
             try {
-                let e = await f.Ay.updatePhoenix();
-                (C.log("Phoenix update:", e ?? "unsupported"),
-                    (t = "preempted" === e) || (this._phoenixRetryDelay = E.A.Millis.SECOND));
+                let e = await I.Ay.updatePhoenix();
+                (L.log("Phoenix update:", e ?? "unsupported"),
+                    (t = "preempted" === e) || (this._phoenixRetryDelay = f.A.Millis.SECOND));
             } catch (e) {
-                C.warn("Phoenix update request failed", e);
+                L.warn("Phoenix update request failed", e);
             }
             await this.applyPhoenixRollout();
         } finally {
@@ -150,51 +156,79 @@ class R extends s.A {
             (this._phoenixRetry = setTimeout(() => {
                 ((this._phoenixRetry = null), this.syncPhoenixIfActive(Promise.resolve(!1)));
             }, this._phoenixRetryDelay)),
-            (this._phoenixRetryDelay = Math.min(2 * this._phoenixRetryDelay, 5 * E.A.Millis.MINUTE)));
+            (this._phoenixRetryDelay = Math.min(2 * this._phoenixRetryDelay, 5 * f.A.Millis.MINUTE)));
     }
-    async applyPhoenixRollout() {
-        let e;
+    applyPhoenixRollout() {
+        let e,
+            t = A.default.getId();
+        if (null == t || "" === t) return this._pendingRollout;
         try {
-            e = await f.Ay.isPhoenixInstalled();
+            e = { userId: t, ...(0, _.fJ)(t, b) };
         } catch (e) {
-            C.warn("Phoenix install check failed", e);
+            return (L.warn("Unable to read the Phoenix rollout", e), this._pendingRollout);
+        }
+        let n = this._pendingRollout;
+        return (
+            (this._pendingRollout = (async () => {
+                await n;
+                try {
+                    await this.applyInstallRollout(e);
+                } catch (e) {
+                    L.warn("Unable to apply the Phoenix rollout", e);
+                }
+            })()),
+            this._pendingRollout
+        );
+    }
+    async applyInstallRollout(e) {
+        let t,
+            { userId: n, forcedClient: i, v: r } = e;
+        if (!D(n)) return;
+        try {
+            t = await I.Ay.isPhoenixInstalled();
+        } catch (e) {
+            L.warn("Phoenix install check failed", e);
             return;
         }
-        if (!0 !== e) return;
+        if (!0 !== t || !D(n)) return;
         !(function () {
-            let e = _.default.getId();
+            let e = A.default.getId();
             if (null == e || "" === e) return;
-            let { forcedClient: t } = (0, u.fJ)(e, "AutoUpdateManager");
-            (t ?? c.N.LEGACY) === O &&
-                (u.Ay.getConfig({ location: "client_started" }),
+            let { forcedClient: t } = (0, _.fJ)(e, b);
+            (t ?? c.N.LEGACY) === y &&
+                (_.Ay.getConfig({ location: "client_started" }),
                 d.A.getUsers().every((t) => {
                     let { id: n } = t;
                     return n === e;
-                }) && u.Ay.getConfig({ location: "client_started_single_account" }));
+                }) && _.Ay.getConfig({ location: "client_started_single_account" }));
         })();
-        let { forcedClient: t } = u.Ay.getConfig({ location: "AutoUpdateManager" }, { autoTrackExposure: !1 });
-        t === c.N.PHOENIX
-            ? await this.selectLauncherDistribution("phoenix")
-            : t === c.N.LEGACY && (await this.selectLauncherDistribution("app"));
+        let a = (0, m.vl)(),
+            s = (0, u.EC)(a, r);
+        null != s && ((0, m.kh)(s), (a = s));
+        let l = (0, u.Ko)(a, n, i, E.E);
+        (l || a.ownerId === n) &&
+            (null == i || (await this.selectLauncherDistribution(i === c.N.PHOENIX ? "phoenix" : "app"))) &&
+            l &&
+            (0, m.kh)({ ownerId: n, client: i, version: a.version });
     }
     async selectLauncherDistribution(e) {
         try {
-            let t = await f.Ay.selectLauncherDistribution(e);
-            C.log(`Launcher selection (${e}):`, t ?? "unsupported");
+            let t = await I.Ay.selectLauncherDistribution(e);
+            return (L.log(`Launcher selection (${e}):`, t ?? "unsupported"), "selected" === t || "unchanged" === t);
         } catch (e) {
-            C.warn("Launcher selection request failed", e);
+            return (L.warn("Launcher selection request failed", e), !1);
         }
     }
     checkForUpdates = (() => {
         var e = this;
         return function () {
             let t = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
-            if (A.isPlatformEmbedded && !f.Ay.hasUpdater) return Promise.resolve(!1);
+            if (h.isPlatformEmbedded && !I.Ay.hasUpdater) return Promise.resolve(!1);
             let n = e.isNewUpdater() && e.nativeUpdatesDownloaded < e.nativeUpdateCountThreshold;
             return (
                 (t || !e.nativeUpdateAvailable || n) &&
-                    (A.isPlatformEmbedded
-                        ? f.Ay.send("CHECK_FOR_UPDATES", { allowMultipleUpdates: !1 })
+                    (h.isPlatformEmbedded
+                        ? I.Ay.send("CHECK_FOR_UPDATES", { allowMultipleUpdates: !1 })
                         : e._handleNativeUpdateNotAvailable()),
                 new Promise((t) => {
                     e.updateAvailable ? t(!0) : e._callbacks.push(t);
@@ -217,11 +251,11 @@ class R extends s.A {
                 rejectWithError: !0,
             }).then(
                 (e) => {
-                    if (null == e.body || "5112ee780e120ad835d7b13684959b912e73238c" === e.body.hash)
+                    if (null == e.body || "c0c9029c92cf1a7ed699f5dd50c9c0b037ce9ea2" === e.body.hash)
                         return this._handleUpdateNotAvailable();
                     if (e.body.required || (0, l.kK)()) return this._handleUpdateDownloaded(!1);
-                    let t = "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL ? g : T;
-                    if (Date.now() - S > t)
+                    let t = "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL ? N : C;
+                    if (Date.now() - O > t)
                         return (r.w.set("lastNonRequiredUpdateShown", Date.now()), this._handleUpdateDownloaded(!1));
                 },
                 () => this._handleUpdateError(),
@@ -246,5 +280,5 @@ class R extends s.A {
             this._emitCallbacks());
     };
 }
-let L = new R();
-n.d(t, {}, { A: L });
+let P = new v();
+n.d(t, {}, { A: P });
