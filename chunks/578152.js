@@ -194,13 +194,16 @@ class v extends s.A {
         !(function () {
             let e = A.default.getId();
             if (null == e || "" === e) return;
-            let { forcedClient: t } = (0, _.fJ)(e, b);
-            (t ?? c.N.LEGACY) === y &&
-                (_.Ay.getConfig({ location: "client_started" }),
-                d.A.getUsers().every((t) => {
+            let { forcedClient: t } = (0, _.fJ)(e, b),
+                n = d.A.getUsers().every((t) => {
                     let { id: n } = t;
                     return n === e;
-                }) && _.Ay.getConfig({ location: "client_started_single_account" }));
+                });
+            (_.Ay.getConfig({ location: "rollout_applied" }),
+                n && _.Ay.getConfig({ location: "rollout_applied_single_account" }),
+                (t ?? c.N.LEGACY) === y &&
+                    (_.Ay.getConfig({ location: "client_started" }),
+                    n && _.Ay.getConfig({ location: "client_started_single_account" })));
         })();
         let a = (0, m.vl)(),
             s = (0, u.EC)(a, r);
@@ -251,7 +254,7 @@ class v extends s.A {
                 rejectWithError: !0,
             }).then(
                 (e) => {
-                    if (null == e.body || "5c411f70c3f5b5fba7d58b5d7337261e4d5635a6" === e.body.hash)
+                    if (null == e.body || "32578a8c097a2242887531c071d2c507b61d02e5" === e.body.hash)
                         return this._handleUpdateNotAvailable();
                     if (e.body.required || (0, l.kK)()) return this._handleUpdateDownloaded(!1);
                     let t = "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL ? N : C;
