@@ -74,6 +74,7 @@
     overflow-y: auto;
     padding: var(--custom-conjure-home-prompt-input-padding-block) var(--space-16);
     resize: none;
+    scrollbar-gutter: stable;
     width: 100%
 }
 
@@ -157,4 +158,4 @@
     padding: 0 var(--space-12) var(--space-12)
 }
 
-/*# sourceMappingURL=e2dc432c04a51146.css.map*/
+/*# sourceMappingURL=f56ae84990ee17e0.css.map*/
