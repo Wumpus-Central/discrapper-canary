@@ -718,7 +718,7 @@ if (null == e4 || "0.0.0" !== e4.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 688147, Version Hash: 6051bc40ae604142315f4d81a152262da7f30863`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 688148, Version Hash: 568bbc4783ac9422b0da7355d130b678f1e6cbdf`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -790,7 +790,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "688147";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "688148";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -12564,7 +12564,7 @@ let EO =
                             n.e(553203),
                             n.e(218489),
                             n.e(946051),
-                            n.e(115368),
+                            n.e(790516),
                             n.e(753376),
                             n.e(343233),
                             n.e(248985),
@@ -12577,7 +12577,7 @@ let EO =
                             n.e(419690),
                             n.e(583827),
                             n.e(553683),
-                            n.e(495748),
+                            n.e(85053),
                             n.e(322274),
                             n.e(708364),
                             n.e(138733),
@@ -17171,7 +17171,7 @@ let pm = "isHideDevBanner",
                     className: t_()(pp.Wz, pp.mr),
                     children: [
                         (0, D.jsx)(pI, { className: pp.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "688147" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "688148" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -22360,7 +22360,7 @@ let Sl = (0, t$.Fe)({
                 n.e(610943),
                 n.e(303710),
                 n.e(409391),
-                n.e(115368),
+                n.e(790516),
                 n.e(759174),
                 n.e(181162),
                 n.e(37786),
@@ -23569,8 +23569,8 @@ let Sl = (0, t$.Fe)({
                 n.e(713567),
                 n.e(982730),
                 n.e(995602),
-                n.e(115368),
-                n.e(495748),
+                n.e(790516),
+                n.e(85053),
                 n.e(955861),
                 n.e(700811),
                 n.e(924530),
@@ -28810,7 +28810,7 @@ let N5 = (0, ri.Fe)({
                 n.e(553203),
                 n.e(218489),
                 n.e(946051),
-                n.e(115368),
+                n.e(790516),
                 n.e(753376),
                 n.e(343233),
                 n.e(248985),
@@ -28822,7 +28822,7 @@ let N5 = (0, ri.Fe)({
                 n.e(756684),
                 n.e(583827),
                 n.e(553683),
-                n.e(495748),
+                n.e(85053),
                 n.e(322274),
                 n.e(708364),
                 n.e(138733),
