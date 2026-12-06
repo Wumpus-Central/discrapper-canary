@@ -1,9 +1,9 @@
 var s = e(477900),
     u = e(582128),
-    o = e(503698),
-    r = e.n(o),
-    a = e(855986),
-    i = e(950305),
+    r = e(503698),
+    o = e.n(r),
+    i = e(855986),
+    a = e(950305),
     c = e(834730),
     t = e(260498),
     d = e(694185),
@@ -26,17 +26,17 @@ e.d(
     {},
     {
         A: function (l) {
-            let { projectId: n, size: e, onCover: o, className: c } = l,
-                m = (0, a.bG)([t.Ay], () => (null != n ? t.Ay.getProject(n) : void 0), [n]),
+            let { projectId: n, size: e, onCover: r, className: c } = l,
+                m = (0, i.bG)([t.Ay], () => (null != n ? t.Ay.getProject(n) : void 0), [n]),
                 f = m?.supported_surfaces,
                 g = u.useMemo(() => (0, d.bQ)(f ?? []), [f]),
                 k = m?.install_scope === "user";
             return null != g || k
                 ? (0, s.jsxs)("ul", {
-                      className: r()(b.tags, b[e], { [b.onCover]: o }, c),
+                      className: o()(b.tags, b[e], { [b.onCover]: r }, c),
                       children: [
                           null != g ? (0, s.jsx)(j, { icon: p.d[g], label: (0, d.T8)(g) }) : null,
-                          k ? (0, s.jsx)(j, { icon: i.UserIcon, label: x.intl.string(h.default.KxFFKT) }) : null,
+                          k ? (0, s.jsx)(j, { icon: a.UserIcon, label: x.intl.string(h.default.KxFFKT) }) : null,
                       ],
                   })
                 : null;

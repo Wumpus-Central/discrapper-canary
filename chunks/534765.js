@@ -45,8 +45,8 @@ var i = n(350835),
     q = n(894768),
     J = n(351906),
     j = n(870570),
-    X = n(287809),
-    $ = n(977997),
+    $ = n(287809),
+    X = n(977997),
     z = n(129230),
     Q = n(562153),
     Z = n(723702),
@@ -103,12 +103,12 @@ function tN(t) {
     });
 }
 function tT(t) {
-    return null != $.A.getVoiceStateForChannel(t);
+    return null != X.A.getVoiceStateForChannel(t);
 }
 class tI extends r.Ay.Store {
     static displayName = "NotificationStore";
     initialize() {
-        this.waitFor(N.A, F.A, P.A, b.A, S.A, W.A, H.A, Y.A, B.Ay, K.A, x.Ay, q.A, L.A, J.A, j.A, X.default, $.A);
+        this.waitFor(N.A, F.A, P.A, b.A, S.A, W.A, H.A, Y.A, B.Ay, K.A, x.Ay, q.A, L.A, J.A, j.A, $.default, X.A);
     }
 }
 new tI(
@@ -151,8 +151,8 @@ new tI(
                   let { channelId: i, message: a, optimistic: r } = t;
                   if (r) return !1;
                   let o = F.A.getChannel(i),
-                      d = X.default.getUser(a.author?.id),
-                      A = X.default.getCurrentUser();
+                      d = $.default.getUser(a.author?.id),
+                      A = $.default.getCurrentUser();
                   if (null == o || null == d || null == A) return !1;
                   let _ = W.A.getMessage(i, a.id) ?? (0, y.rh)(a),
                       E = B.Ay.getMentionCount(i);
@@ -253,7 +253,7 @@ new tI(
                   let { userId: e, activity: n } = t;
                   if (tE() || n.type !== i.$.PLAYING) return !1;
                   {
-                      let t = X.default.getUser(e);
+                      let t = $.default.getUser(e);
                       if (null == t) return !1;
                       let l = tt.Ay.getName(t),
                           a = n.name,
@@ -288,7 +288,7 @@ new tI(
               VOICE_STATE_UPDATES: function (t) {
                   let { voiceStates: e } = t;
                   if (tE()) return;
-                  let n = X.default.getCurrentUser();
+                  let n = $.default.getCurrentUser();
                   if (null == n) return;
                   let i = e.find((t) => t.userId === n.id);
                   if (null == i) return;
@@ -302,9 +302,9 @@ new tI(
                       null != d &&
                       te.Ay.showNotification(
                           (0, M.Iv)(u, 128),
-                          (0, I.m1)(s, X.default, K.A),
+                          (0, I.m1)(s, $.default, K.A),
                           tr.intl.formatToPlainString(tr.t.sqnsSP, {
-                              channelName: (0, I.m1)(s, X.default, K.A),
+                              channelName: (0, I.m1)(s, $.default, K.A),
                               channelTopic: d?.topic,
                           }),
                           { notif_type: "Stage Speak Invite" },
@@ -314,10 +314,10 @@ new tI(
               STAGE_INSTANCE_UPDATE: function (t) {
                   let { instance: e } = t;
                   if (tE() || !e.send_start_notification || tT(e.channel_id)) return !1;
-                  let n = X.default.getCurrentUser(),
+                  let n = $.default.getCurrentUser(),
                       i = b.A.getGuild(e.guild_id),
                       l = F.A.getChannel(e.channel_id),
-                      r = X.default.getUser(e.host_id);
+                      r = $.default.getUser(e.host_id);
                   if (
                       null == n ||
                       null == l ||
@@ -358,10 +358,10 @@ new tI(
                                 if (tE()) return;
                                 let e = t.channel_id;
                                 if (null == e || tT(e)) return;
-                                let n = X.default.getCurrentUser(),
+                                let n = $.default.getCurrentUser(),
                                     i = b.A.getGuild(t.guild_id),
                                     l = F.A.getChannel(t.channel_id),
-                                    r = X.default.getUser(t.host_id);
+                                    r = $.default.getUser(t.host_id);
                                 null != n &&
                                     null != l &&
                                     null != i &&
@@ -392,7 +392,7 @@ new tI(
                           : e.entity_type === ti.Ps.EXTERNAL &&
                             (function (t) {
                                 if (tE()) return;
-                                let e = X.default.getCurrentUser(),
+                                let e = $.default.getCurrentUser(),
                                     n = b.A.getGuild(t.guild_id);
                                 null == e ||
                                     null == n ||
@@ -421,11 +421,11 @@ new tI(
                   let r = b.A.getGuild(i.guild_id);
                   if (null == r) return !1;
                   let o = tr.intl.formatToPlainString(tr.t["2IGVl5"], {
-                          channelName: (0, I.m1)(i, X.default, K.A),
+                          channelName: (0, I.m1)(i, $.default, K.A),
                           guildName: r.name,
                       }),
                       u = tr.intl.formatToPlainString(tr.t.jPhTvT, {
-                          channelName: (0, I.m1)(e, X.default, K.A),
+                          channelName: (0, I.m1)(e, $.default, K.A),
                           userUsername: l?.nick ?? a?.username,
                       }),
                       s = a.getAvatarURL(void 0, 128);
@@ -470,7 +470,7 @@ new tI(
                   if (null == u) return !1;
                   let s = F.A.getChannel(u);
                   if (null == s) return !1;
-                  let d = X.default.getUser(o);
+                  let d = $.default.getUser(o);
                   if (!(0, m.nR)({ message: r, channel: s, reactor: d, includeSelectedChannel: !td })) return !1;
                   te.Ay.showNotification(
                       e,
