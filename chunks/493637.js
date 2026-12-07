@@ -4690,11 +4690,12 @@ let ox = (0, h.zD)(f.X.STREAMING_STREAM_DRAWING, {
         useTitle: () => V.intl.string(V.t.KDdjou),
         buildLayout: () => [oc, ox, oh],
     });
-var o_ = n(106713);
-let ob = (0, h.E2)(f.X.VOICE_MICROPHONE_INPUT_SELECT, {
+var o_ = n(265813),
+    ob = n(106713);
+let oy = (0, h.E2)(f.X.VOICE_MICROPHONE_INPUT_SELECT, {
         useSearchTerms: () => [],
         Component: function () {
-            let { showDeviceFormFactorIndicators: e } = o_.A.useConfig({ location: "MicrophoneInputSelect" });
+            let { showDeviceFormFactorIndicators: e } = ob.A.useConfig({ location: "MicrophoneInputSelect" });
             return (0, T.jsx)(rn.U, {
                 label: V.intl.string(V.t.UTM8VP),
                 deviceType: lB.oh.AUDIO_INPUT,
@@ -4703,10 +4704,10 @@ let ob = (0, h.E2)(f.X.VOICE_MICROPHONE_INPUT_SELECT, {
             });
         },
     }),
-    oy = (0, h.E2)(f.X.VOICE_SPEAKER_OUTPUT_SELECT, {
+    oN = (0, h.E2)(f.X.VOICE_SPEAKER_OUTPUT_SELECT, {
         useSearchTerms: () => [],
         Component: function () {
-            let { showDeviceFormFactorIndicators: e } = o_.A.useConfig({ location: "SpeakerOutputSelect" });
+            let { showDeviceFormFactorIndicators: e } = ob.A.useConfig({ location: "SpeakerOutputSelect" });
             return (0, T.jsx)(rn.U, {
                 label: V.intl.string(V.t.xuYQ0n),
                 deviceType: lB.oh.AUDIO_OUTPUT,
@@ -4715,8 +4716,8 @@ let ob = (0, h.E2)(f.X.VOICE_MICROPHONE_INPUT_SELECT, {
             });
         },
     }),
-    oN = (0, h.zC)(f.X.VOICE_INPUT_OUTPUT_DEVICE_SPLIT, { buildLayout: () => [ob, oy] }),
-    oC = (0, h.sN)(f.X.VOICE_INPUT_VOLUME_SETTING, {
+    oC = (0, h.zC)(f.X.VOICE_INPUT_OUTPUT_DEVICE_SPLIT, { buildLayout: () => [oy, oN] }),
+    ov = (0, h.sN)(f.X.VOICE_INPUT_VOLUME_SETTING, {
         useTitle: () => V.intl.string(V.t.Rtsr6w),
         minValue: 0,
         maxValue: 100,
@@ -4730,7 +4731,7 @@ let ob = (0, h.E2)(f.X.VOICE_MICROPHONE_INPUT_SELECT, {
             lf.default.setInputVolume(n, { analyticsLocations: t });
         },
     }),
-    ov = (0, h.sN)(f.X.VOICE_OUTPUT_VOLUME_SETTING, {
+    oj = (0, h.sN)(f.X.VOICE_OUTPUT_VOLUME_SETTING, {
         useTitle: () => V.intl.string(V.t.aUJ062),
         minValue: 0,
         maxValue: 200,
@@ -4747,21 +4748,21 @@ let ob = (0, h.E2)(f.X.VOICE_MICROPHONE_INPUT_SELECT, {
             lf.default.setOutputVolume(n, { analyticsLocations: t });
         },
     }),
-    oj = (0, h.zC)(f.X.VOICE_INPUT_OUTPUT_VOLUME_SPLIT, { buildLayout: () => [oC, ov] });
-var oO = n(164636),
-    oD = n(782600),
-    oP = n(804037);
-let oR = `${eN.A.getArticleURL(_.MVz.VOICE_VIDEO_TROUBLESHOOTING)}?utm_source=discord&utm_medium=blog&utm_campaign=2020-06_help-voice-video&utm_content=--t%3Apm`,
-    oL = (0, h.E2)(f.X.VOICE_MICROPHONE_TEST_SETTING, {
+    oO = (0, h.zC)(f.X.VOICE_INPUT_OUTPUT_VOLUME_SPLIT, { buildLayout: () => [ov, oj] });
+var oD = n(164636),
+    oP = n(782600),
+    oR = n(804037);
+let oL = `${eN.A.getArticleURL(_.MVz.VOICE_VIDEO_TROUBLESHOOTING)}?utm_source=discord&utm_medium=blog&utm_campaign=2020-06_help-voice-video&utm_content=--t%3Apm`,
+    oG = (0, h.E2)(f.X.VOICE_MICROPHONE_TEST_SETTING, {
         useSearchTerms: () => [V.intl.string(V.t.nuFtHH)],
         usePredicate: function () {
-            return (0, oO.bG)([lt.Ay], () => lt.Ay.supports(lB.O5.LOOPBACK));
+            return (0, oD.bG)([lt.Ay], () => lt.Ay.supports(lB.O5.LOOPBACK));
         },
         Component: function () {
-            return (0, oO.bG)([lt.Ay], () => lt.Ay.supports(lB.O5.LOOPBACK))
-                ? (0, T.jsx)(oD.A, {
+            return (0, oD.bG)([lt.Ay], () => lt.Ay.supports(lB.O5.LOOPBACK))
+                ? (0, T.jsx)(oP.A, {
                       size: "md",
-                      notchBackground: oD.V.GRAY,
+                      notchBackground: oP.V.GRAY,
                       captionVoice: V.intl.string(V.t.bp3JOV),
                       captionNoVoice: (0, T.jsxs)(T.Fragment, {
                           children: [
@@ -4772,13 +4773,13 @@ let oR = `${eN.A.getArticleURL(_.MVz.VOICE_VIDEO_TROUBLESHOOTING)}?utm_source=di
                               }),
                               V.intl.string(V.t["MA+OZh"]),
                               (0, T.jsx)(nd.Anchor, {
-                                  className: oP.X,
+                                  className: oR.X,
                                   href: eN.A.getArticleURL(_.MVz.NO_INPUT_DETECTED),
                                   children: V.intl.string(V.t.RYKKox),
                               }),
                           ],
                       }),
-                      helpText: V.intl.format(V.t["V+B3FH"], { guideURL: oR }),
+                      helpText: V.intl.format(V.t["V+B3FH"], { guideURL: oL }),
                       buttonTest: V.intl.string(V.t.gyljWE),
                       buttonStop: V.intl.string(V.t.I6OnJ3),
                       buttonVariant: "primary",
@@ -4786,8 +4787,7 @@ let oR = `${eN.A.getArticleURL(_.MVz.VOICE_VIDEO_TROUBLESHOOTING)}?utm_source=di
                   })
                 : null;
         },
-    }),
-    oG = e8.uF() ? ["BTHENUM", "BTHHFENUM"] : [];
+    });
 function oM(e) {
     let { inputAndOutputAreBluetooth: t, canPromptSystemServiceInstallForVoice: n } = e;
     return (0, T.jsxs)(Z.B, {
@@ -4814,9 +4814,9 @@ let oU = (0, h.zZ)(f.X.VOICE_CATEGORY, {
                 t = (0, ri.x5)(lB.oh.AUDIO_INPUT),
                 n = (0, ri.x5)(lB.oh.AUDIO_OUTPUT),
                 i = x.useMemo(() => {
-                    let e = oG.some((e) => t?.hardwareId?.startsWith(e)),
-                        i = oG.some((e) => n?.hardwareId?.startsWith(e));
-                    return e && i && t?.containerId != null && t.containerId === n?.containerId;
+                    let e = (0, o_.A)(t?.hardwareId),
+                        i = (0, o_.A)(n?.hardwareId);
+                    return e8.uF() && e && i && t?.containerId != null && t.containerId === n?.containerId;
                 }, [t, n]);
             return x.useMemo(
                 () =>
@@ -4833,7 +4833,7 @@ let oU = (0, h.zZ)(f.X.VOICE_CATEGORY, {
                 [e.canPrompt, i],
             );
         },
-        buildLayout: () => [oN, oj, oL],
+        buildLayout: () => [oC, oO, oG],
     }),
     oV = (0, h.t_)(f.X.VOICE_AND_VIDEO_PANEL, {
         useTitle: () => V.intl.string(V.t.B1fFpf),
@@ -22225,7 +22225,7 @@ function Nj(e) {
               : null;
 }
 function NO() {
-    return (0, oO.bG)([sp.default], () => {
+    return (0, oD.bG)([sp.default], () => {
         let e = sp.default.getCurrentUser();
         return null != e && e.mfaEnabled;
     });
@@ -22236,12 +22236,12 @@ var ND =
     (E.UNAVAILABLE_UNVERIFIED = "unavailable_unverified"),
     E);
 function NP() {
-    let e = (0, oO.bG)([sp.default], () => sp.default.getCurrentUser()?.verified);
+    let e = (0, oD.bG)([sp.default], () => sp.default.getCurrentUser()?.verified);
     return Nv.K7 ? (!1 === e ? "unavailable_unverified" : "available") : "unavailable_no_crypto";
 }
 function NR() {
     let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
-    return (0, oO.bG)([lO.A, _Z.A, sp.default], () =>
+    return (0, oD.bG)([lO.A, _Z.A, sp.default], () =>
         sp.default.getCurrentUser()?.hasAnyStaffLevel()
             ? e
                 ? V.intl.string(V.t.hxf9fX)
@@ -23742,7 +23742,7 @@ function jm() {
             explicitContentGuilds: l,
             explicitContentFriendDm: s,
             explicitContentNonFriendDm: r,
-        } = ((e = (0, oO.cf)([aQ.A], () => aQ.A.settings.textAndImages?.explicitContentSettings ?? (0, jo.C$)())),
+        } = ((e = (0, oD.cf)([aQ.A], () => aQ.A.settings.textAndImages?.explicitContentSettings ?? (0, jo.C$)())),
         {
             explicitContentGuilds: (0, jo.Ys)({ setting: e?.explicitContentGuilds }),
             explicitContentNonFriendDm: (0, jo.Ys)({ setting: e?.explicitContentNonFriendDm, isDm: !0 }),
@@ -23799,7 +23799,7 @@ function jg() {
             goreContentGuilds: l,
             goreContentFriendDm: s,
             goreContentNonFriendDm: r,
-        } = ((e = (0, oO.cf)([aQ.A], () => aQ.A.settings.textAndImages?.goreContentSettings ?? (0, v8.T4)())),
+        } = ((e = (0, oD.cf)([aQ.A], () => aQ.A.settings.textAndImages?.goreContentSettings ?? (0, v8.T4)())),
         {
             goreContentGuilds: (0, v8.gC)({ setting: e?.goreContentGuilds }),
             goreContentNonFriendDm: (0, v8.gC)({ setting: e?.goreContentNonFriendDm, isDm: !0 }),
