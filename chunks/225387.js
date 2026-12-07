@@ -67,8 +67,8 @@ let D = (0, A.UT)([R.A, L.A, O.A], {
 var F = t(957565),
     B = t(889558),
     z = t(489414),
-    H = t(684946);
-function G(e) {
+    G = t(684946);
+function H(e) {
     let { url: n, onSelect: t } = e;
     return F.p5 && null != n
         ? (0, i.jsx)(g.W, {
@@ -186,37 +186,37 @@ function V(e) {
             disabled: r || p === z.BB.DISABLED || g || E,
             onClick: n,
             onContextMenu: (e) => {
-                O && (0, N.jA)(e, (e) => (0, i.jsx)(G, { ...e, url: o }));
+                O && (0, N.jA)(e, (e) => (0, i.jsx)(H, { ...e, url: o }));
             },
             role: O ? "link" : "button",
             children: [
                 (0, i.jsxs)("div", {
-                    className: u()(H.Qs, { [H.R]: F, [H.M2]: A }),
+                    className: u()(G.Qs, { [G.R]: F, [G.M2]: A }),
                     "aria-hidden": F,
                     children: [
                         A
                             ? (0, i.jsx)("div", {
-                                  className: H.sV,
+                                  className: G.sV,
                                   children: (0, i.jsx)(C.ShopIcon, { size: "xs", color: "white" }),
                               })
                             : null,
                         L
                             ? (0, i.jsx)(y.A, {
-                                  className: u()({ [H.MR]: R }),
+                                  className: u()({ [G.MR]: R }),
                                   src: a.src,
                                   emojiId: a.id,
                                   emojiName: a.name,
                                   animated: a.animated,
                               })
                             : null,
-                        R ? (0, i.jsx)("div", { className: H.Pf, children: S }) : null,
+                        R ? (0, i.jsx)("div", { className: G.Pf, children: S }) : null,
                         O
-                            ? (0, i.jsx)(j.WindowLaunchIcon, { size: "xs", color: "currentColor", className: H.LE })
+                            ? (0, i.jsx)(j.WindowLaunchIcon, { size: "xs", color: "currentColor", className: G.LE })
                             : null,
                     ],
                 }),
                 F
-                    ? (0, i.jsx)("div", { className: H.Lq, children: (0, i.jsx)(I.n, { dotRadius: 3.5, themed: !0 }) })
+                    ? (0, i.jsx)("div", { className: G.Lq, children: (0, i.jsx)(I.n, { dotRadius: 3.5, themed: !0 }) })
                     : null,
             ],
         })
@@ -580,8 +580,8 @@ var eO = t(81369),
     eF = t(198554),
     eB = t(914905),
     ez = t(101555),
-    eH = t(424170),
-    eG = t(409481),
+    eG = t(424170),
+    eH = t(409481),
     eV = t(274652),
     eK = t(31717),
     eY = t(255438),
@@ -592,7 +592,7 @@ var eO = t(81369),
     eZ = t(283655);
 function eJ(e) {
     let { dropping: n, fileInputRef: t, minValues: l, maxValues: r, types: a, guildId: s } = e,
-        o = (0, eG.C)((0, eW.o2)(s)),
+        o = (0, eH.C)((0, eW.o2)(s)),
         c = (0, eY.Xq)(o / 1024, { useKibibytes: !0, useSpace: !0 });
     return (0, i.jsxs)("div", {
         className: eZ.pp,
@@ -689,7 +689,7 @@ function e1(e) {
             typesFormattedString: f,
             validateFilenames: g,
             showInvalidFileTypeAlert: v,
-        } = (0, eH.M1)(e.fileTypes),
+        } = (0, eG.M1)(e.fileTypes),
         {
             uploadIds: C,
             setUploadIds: j,
@@ -1251,7 +1251,7 @@ function nz(e) {
         srcIsAnimated: e.item.srcIsAnimated,
     });
 }
-function nH(e) {
+function nG(e) {
     let n = e.item.originalItem.media,
         t = nD.A.toURLSafe(n.proxyUrl);
     return null == t
@@ -1267,7 +1267,7 @@ function nH(e) {
               sourceMetadata: { message: e.message },
           }));
 }
-var nG = t(564107),
+var nH = t(564107),
     nV = t(349878),
     nK = t(644447);
 function nY(e) {
@@ -1279,7 +1279,7 @@ function nY(e) {
             gifAutoPlay: a,
             getGifFavButton: s,
             getOnMediaItemContextMenu: o,
-        } = (0, nG.X)();
+        } = (0, nH.X)();
     if (null == n || null == t) return null;
     let u = e.items.map((e) => (0, nL.FX)(e.media, n)).filter((e) => "INVALID" !== e.type),
         {
@@ -1313,7 +1313,7 @@ function nY(e) {
                 autoPlayGif: a,
                 getObscureReason: p,
                 renderImageComponent: nz,
-                renderVideoComponent: nH,
+                renderVideoComponent: nG,
                 renderVisualPlaceholderComponent: nB,
                 renderAudioComponent: w.tEg,
                 renderPlaintextFilePreview: w.tEg,
@@ -1383,25 +1383,41 @@ function n4(e) {
 var n3 = t(838541),
     n7 = t(292151);
 function n6(e) {
-    let { media: n, spoiler: t, description: l } = e,
-        r = (0, n_.wz)(n),
-        a = (0, nS.Lt)(n.flags, nT.e5.IS_ANIMATED),
-        { gifAutoPlay: o } = (0, nG.X)(),
-        [c, d] = s.useState(t),
-        [m, h] = s.useState(t);
-    function p(e) {
-        return "IMAGE" !== r
+    let { media: n, spoiler: t, description: l, size: r } = e,
+        a = (function (e, n) {
+            switch (e) {
+                case d.yR.LARGE:
+                    return 85;
+                case d.yR.MEDIUM_RESPONSIVE:
+                    return n ? 60 : 40;
+                case d.yR.MEDIUM:
+                    return 60;
+                case d.yR.SMALL:
+                    return 40;
+                case d.yR.LARGE_RESPONSIVE:
+                default:
+                    return n ? 85 : 60;
+            }
+        })(r, (0, p.QR)()),
+        o = u()(n7.Dg, { [n7.Y]: 60 === a, [n7.EX]: 40 === a }),
+        c = (0, n_.wz)(n),
+        m = (0, nS.Lt)(n.flags, nT.e5.IS_ANIMATED),
+        { gifAutoPlay: h } = (0, nH.X)(),
+        [x, f] = s.useState(t),
+        [g, v] = s.useState(t);
+    function C(e) {
+        return "IMAGE" !== c
             ? (0, i.jsx)(nU, {
-                  className: n7.Dg,
+                  className: o,
                   media: n,
-                  placeholderWidth: 85,
-                  placeholderHeight: 85,
-                  maxWidth: 85,
-                  maxHeight: 85,
+                  placeholderWidth: a,
+                  placeholderHeight: a,
+                  maxWidth: a,
+                  maxHeight: a,
                   hiddenSpoilers: e,
               })
             : (0, i.jsx)(nF.LL, {
-                  containerClassName: u()(n7.Dg, { [n7.rP]: e }),
+                  containerClassName: u()(o, { [n7.rP]: e }),
                   imageClassName: n7._8,
                   src: n.proxyUrl,
                   alt: l,
@@ -1411,27 +1427,27 @@ function n6(e) {
                   width: n.width ?? 0,
                   height: n.height ?? 0,
                   hiddenSpoilers: e,
-                  maxWidth: 170,
-                  maxHeight: 170,
-                  minWidth: 85,
-                  minHeight: 85,
-                  autoPlay: o && !e,
+                  maxWidth: 2 * a,
+                  maxHeight: 2 * a,
+                  minWidth: a,
+                  minHeight: a,
+                  autoPlay: h && !e,
                   mediaLayoutType: n3.d.MOSAIC,
                   reducedSizeAltTextButton: !0,
-                  srcIsAnimated: a,
+                  srcIsAnimated: m,
               });
     }
     return (
-        t !== c && (d(t), h(t)),
+        t !== x && (f(t), v(t)),
         t
             ? (0, i.jsx)(nA.Ay, {
                   type: nA.Ay.Types.ATTACHMENT,
                   reason: nN.Oc.SPOILER,
-                  obscured: m,
-                  onToggleObscurity: () => h((e) => !e),
-                  children: (e) => p(e),
+                  obscured: g,
+                  onToggleObscurity: () => v((e) => !e),
+                  children: (e) => C(e),
               })
-            : p(!1)
+            : C(!1)
     );
 }
 var n9 = t(868281);
@@ -1773,8 +1789,8 @@ function tB(e) {
     };
 }
 var tz = t(205327),
-    tH = t(261020),
-    tG = t(272984),
+    tG = t(261020),
+    tH = t(272984),
     tV = t(913659);
 let tK = s.createContext(void 0);
 function tY(e, n) {
@@ -1852,13 +1868,13 @@ function t$(e) {
                     { provider: r, image_url: a } = t.extra.media,
                     i = t.extra.artist.name,
                     s = {
-                        onClick: () => (0, tH.n)(tG.M0.ALBUM, t.extra.media.external_parent_id),
+                        onClick: () => (0, tG.n)(tH.M0.ALBUM, t.extra.media.external_parent_id),
                         ariaDescription: U.intl.formatToPlainString(U.t.xTsar2, {
                             itemName: t.extra.media.parent_title,
                         }),
                     },
                     o = {
-                        onClick: () => (0, tH.n)(tG.M0.ARTIST, t.extra.artist.external_id),
+                        onClick: () => (0, tG.n)(tH.M0.ARTIST, t.extra.artist.external_id),
                         ariaDescription: U.intl.formatToPlainString(U.t.xTsar2, { itemName: i }),
                     };
                 return (
@@ -1943,11 +1959,11 @@ function t0(e) {
                     { title: i, provider: s, image_url: o } = r,
                     u = a.name,
                     c = {
-                        onClick: () => (0, tH.n)(tG.M0.TRACK, r.external_id),
+                        onClick: () => (0, tG.n)(tH.M0.TRACK, r.external_id),
                         ariaDescription: U.intl.formatToPlainString(U.t.xTsar2, { itemName: i }),
                     },
                     d = {
-                        onClick: () => (0, tH.n)(tG.M0.ARTIST, a.external_id),
+                        onClick: () => (0, tG.n)(tH.M0.ARTIST, a.external_id),
                         ariaDescription: U.intl.formatToPlainString(U.t.xTsar2, { itemName: u }),
                     };
                 return (
@@ -2466,8 +2482,8 @@ function lz(e) {
               ],
           });
 }
-var lH = t(509434),
-    lG = t(408278),
+var lG = t(509434),
+    lH = t(408278),
     lV = t(365199),
     lK = t(690521),
     lY = t(475743);
@@ -2534,7 +2550,7 @@ function lW(e) {
                                             ? { type: "emoji", emojiId: n.id, animated: n.animated }
                                             : { type: "emoji", src: lK.Ay.getURL(n.name) }
                                         : void 0,
-                                trailingIndicator: l ? { type: "icon", icon: lH.LinkExternalSmallIcon } : void 0,
+                                trailingIndicator: l ? { type: "icon", icon: lG.LinkExternalSmallIcon } : void 0,
                                 action: () =>
                                     (function (e) {
                                         if (e.style === d.Ge.LINK) {
@@ -2565,7 +2581,7 @@ function lq(e) {
             return (0, i.jsx)(lW, { component: e, closePopout: t });
         },
         children: (e) =>
-            (0, i.jsx)(lG.K, {
+            (0, i.jsx)(lH.K, {
                 ...e,
                 buttonRef: n,
                 icon: lV.MoreHorizontalIcon,

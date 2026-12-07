@@ -103,6 +103,7 @@ function g(e) {
                         media: y(t.media),
                         description: t.description,
                         spoiler: t.spoiler ?? !1,
+                        size: t.size,
                     };
                 case i.I5.MEDIA_GALLERY:
                     return {

@@ -328,6 +328,7 @@ function v(e) {
                         media: (0, _.Uv)(t.media),
                         description: t.description,
                         spoiler: t.spoiler,
+                        size: t.size,
                     };
                 case a.I5.MEDIA_GALLERY:
                     return {
