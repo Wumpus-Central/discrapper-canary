@@ -1,44 +1,44 @@
-var i,
-    l = n(477900),
-    r = n(582128),
-    a = n(503698),
-    s = n.n(a),
-    o = n(778712),
-    u = n(235986),
-    d = n(141504),
-    c = (((i = c || {}).SINGLE_AVATAR = "1"), (i.MULTIPLE_AVATAR = "2"), i);
-let m = { [o._3.SIZE_32]: d.dT, [o._3.SIZE_40]: d.Jb };
-class f extends r.Component {
+var l,
+    n = s(477900),
+    i = s(582128),
+    a = s(503698),
+    c = s.n(a),
+    r = s(778712),
+    d = s(235986),
+    o = s(141504),
+    u = (((l = u || {}).SINGLE_AVATAR = "1"), (l.MULTIPLE_AVATAR = "2"), l);
+let h = { [r._3.SIZE_32]: o.dT, [r._3.SIZE_40]: o.Jb };
+class m extends i.Component {
     placeholderMaxWidth = `${Math.floor(40 * Math.random()) + 40}%`;
     static defaultProps = { type: "1" };
-    static Types = c;
+    static Types = u;
     render() {
-        let { type: e, avatarSize: t, className: n, childrenClassName: i, doNotAnimate: r } = this.props;
+        let { type: e, avatarSize: t, className: s, childrenClassName: l, doNotAnimate: i } = this.props;
         return "2" === e
-            ? (0, l.jsxs)("div", {
-                  className: s()(d.ce, d.jO, n),
+            ? (0, n.jsxs)("div", {
+                  className: c()(o.ce, o.jO, s),
                   children: [
-                      (0, l.jsxs)(u.A, {
+                      (0, n.jsxs)(d.A, {
                           children: [
-                              (0, l.jsx)("div", { className: s()(d.RH, m[t], d.hC) }),
-                              (0, l.jsx)("div", { className: s()(d.RH, m[t], d.hC) }),
-                              (0, l.jsx)("div", { className: s()(d.RH, m[t]) }),
+                              (0, n.jsx)("div", { className: c()(o.RH, h[t], o.hC) }),
+                              (0, n.jsx)("div", { className: c()(o.RH, h[t], o.hC) }),
+                              (0, n.jsx)("div", { className: c()(o.RH, h[t]) }),
                           ],
                       }),
-                      (0, l.jsx)(u.A, { grow: 1, className: d.eC, style: { maxWidth: this.placeholderMaxWidth } }),
+                      (0, n.jsx)(d.A, { grow: 1, className: o.eC, style: { maxWidth: this.placeholderMaxWidth } }),
                   ],
               })
-            : (0, l.jsxs)(u.A, {
-                  className: s()(d.qf, !r && d.lN, n),
+            : (0, n.jsxs)(d.A, {
+                  className: c()(o.qf, !i && o.lN, s),
                   children: [
-                      (0, l.jsx)("div", { className: s()(d.RH, m[t], i) }),
-                      (0, l.jsx)(u.A, {
+                      (0, n.jsx)("div", { className: c()(o.RH, h[t], l) }),
+                      (0, n.jsx)(d.A, {
                           grow: 1,
-                          className: s()(d.gM, i),
+                          className: c()(o.gM, l),
                           style: { maxWidth: this.placeholderMaxWidth },
                       }),
                   ],
               });
     }
 }
-n.d(t, {}, { A: f });
+s.d(t, {}, { A: m });

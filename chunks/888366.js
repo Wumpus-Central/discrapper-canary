@@ -1,8 +1,8 @@
 n.r(t);
 var i = n(477900);
 n(582128);
-var r = n(646514);
-if (221552 == n.j) var l = n(996682);
+var l = n(646514);
+if (221552 == n.j) var r = n(996682);
 if (221552 == n.j) var s = n(27989);
 n.d(
     t,
@@ -13,7 +13,7 @@ n.d(
                     size: t = "md",
                     width: n,
                     height: a,
-                    color: o = r.A.colors.INTERACTIVE_ICON_DEFAULT,
+                    color: o = l.A.colors.INTERACTIVE_ICON_DEFAULT,
                     colorClass: u = "",
                     ...d
                 } = e,
@@ -21,7 +21,7 @@ n.d(
                 h = c?.width ?? n,
                 f = c?.height ?? a;
             return (0, i.jsxs)("svg", {
-                ...(0, l.A)(d),
+                ...(0, r.A)(d),
                 xmlns: "http://www.w3.org/2000/svg",
                 width: h,
                 height: f,

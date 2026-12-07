@@ -1,6 +1,6 @@
 var i,
-    r,
-    l = n(477900),
+    l,
+    r = n(477900),
     s = n(582128),
     a = n(503698),
     o = n.n(a),
@@ -16,7 +16,7 @@ var i,
     m = n(792996),
     E = n(51377),
     S = (((i = {}).CENTER = "center"), (i.LEFT = "left"), i),
-    C = (((r = {}).TOP = "top"), (r.MIDDLE = "middle"), r);
+    C = (((l = {}).TOP = "top"), (l.MIDDLE = "middle"), l);
 class _ extends s.PureComponent {
     state = { confirmed: !1 };
     componentDidMount() {
@@ -36,37 +36,37 @@ class _ extends s.PureComponent {
                 textAlign: t,
                 isLongText: n,
                 title: i,
-                body: r,
+                body: l,
                 className: s,
                 onClickSkipAll: a,
             } = this.props,
             f = "left" === t || n,
             g = "center" === t || !f;
-        return (0, l.jsxs)(u.l, {
+        return (0, r.jsxs)(u.l, {
             className: o()(E.Sy, s),
             children: [
                 null != e &&
-                    (0, l.jsx)(A.A, {
+                    (0, r.jsx)(A.A, {
                         className: E.il,
                         justify: f ? A.A.Justify.START : A.A.Justify.CENTER,
                         children: e(),
                     }),
-                (0, l.jsx)(d.H, { className: o()({ [E.Av]: g, [E.gH]: f }), children: i }),
-                (0, l.jsx)("string" == typeof r ? "p" : "div", {
+                (0, r.jsx)(d.H, { className: o()({ [E.Av]: g, [E.gH]: f }), children: i }),
+                (0, r.jsx)("string" == typeof l ? "p" : "div", {
                     className: o()({ [E.IF]: g, [E.If]: f }),
-                    children: r,
+                    children: l,
                 }),
-                (0, l.jsxs)(c.e, {
+                (0, r.jsxs)(c.e, {
                     fullWidth: !0,
                     direction: "vertical",
                     children: [
-                        (0, l.jsx)(h.$, {
+                        (0, r.jsx)(h.$, {
                             fullWidth: !0,
                             variant: "primary",
                             onClick: this.handleDismiss,
                             text: m.intl.string(m.t["+IrDzN"]),
                         }),
-                        (0, l.jsx)(h.$, {
+                        (0, r.jsx)(h.$, {
                             fullWidth: !0,
                             variant: "secondary",
                             onClick: a,
@@ -90,20 +90,20 @@ class N extends s.PureComponent {
     };
     renderPopoutContent = (e) => {
         let { closePopout: t, position: n } = e,
-            { forceTheme: i, isLongText: r, arrowAlignment: s, renderMedia: a } = this.props,
+            { forceTheme: i, isLongText: l, arrowAlignment: s, renderMedia: a } = this.props,
             u = null != a;
-        return (0, l.jsx)(f.N, {
+        return (0, r.jsx)(f.N, {
             theme: i,
             children: (e) =>
-                (0, l.jsx)(_, {
+                (0, r.jsx)(_, {
                     ...this.props,
                     className: o()(
                         {
                             [E.sQ]: "bottom" === n,
-                            [E.eV]: !r && !u,
-                            [E.tJ]: !r && u,
-                            [E.II]: r && !u,
-                            [E.HU]: r && u,
+                            [E.eV]: !l && !u,
+                            [E.tJ]: !l && u,
+                            [E.II]: l && !u,
+                            [E.HU]: l && u,
                             [E.pG]: "right" === n,
                             [E.Mn]: "top" === n,
                             [E.kb]: "left" === n,
@@ -124,7 +124,7 @@ class N extends s.PureComponent {
                 textAlign: t,
                 onComplete: n,
                 onSkipAll: i,
-                isLongText: r,
+                isLongText: l,
                 title: s,
                 body: a,
                 children: o,
@@ -134,7 +134,7 @@ class N extends s.PureComponent {
                 ...h
             } = this.props,
             f = "top" === h.position || "bottom" === h.position ? "center" : "top";
-        return (0, l.jsx)(g.Y, {
+        return (0, r.jsx)(g.Y, {
             targetElementRef: c,
             ...h,
             align: f,

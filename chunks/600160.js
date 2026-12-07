@@ -1,8 +1,8 @@
 n.d(t, { Y: () => x, A: () => L });
 var i = n(477900),
-    r = n(582128),
-    l = n(503698),
-    s = n.n(l),
+    l = n(582128),
+    r = n(503698),
+    s = n.n(r),
     a = n(284009),
     o = n.n(a),
     u = n(621466),
@@ -18,15 +18,15 @@ function m(e) {
     let {
             tutorialId: t,
             targetElementRef: n,
-            position: l,
+            position: r,
             graphicSrc: s,
             title: a,
             body: o,
             onClose: u,
             onComplete: d,
         } = e,
-        c = r.useRef(!1);
-    r.useEffect(
+        c = l.useRef(!1);
+    l.useEffect(
         () => (
             A.default.track(p.HAw.SHOW_TUTORIAL, { tutorial: t }),
             () => {
@@ -35,13 +35,13 @@ function m(e) {
         ),
         [t],
     );
-    let h = r.useCallback(() => {
+    let h = l.useCallback(() => {
         ((c.current = !0), u(), d());
     }, [u, d]);
     return (0, i.jsx)(g.A, {
         targetElementRef: n,
         shouldShow: !0,
-        position: l,
+        position: r,
         graphic: { type: "image", src: s },
         title: a,
         body: o,
@@ -51,11 +51,11 @@ function m(e) {
 }
 function E(e) {
     let { children: t, ...n } = e,
-        [l, s] = r.useState(!1),
-        a = r.useCallback(() => s((e) => !e), []),
-        o = r.useCallback(() => s(!1), []);
+        [r, s] = l.useState(!1),
+        a = l.useCallback(() => s((e) => !e), []),
+        o = l.useCallback(() => s(!1), []);
     return (0, i.jsxs)(i.Fragment, {
-        children: [t({ onClick: a, "aria-expanded": l }, l), l && (0, i.jsx)(m, { ...n, onClose: o })],
+        children: [t({ onClick: a, "aria-expanded": r }, r), r && (0, i.jsx)(m, { ...n, onClose: o })],
     });
 }
 var S = n(787541),
@@ -116,9 +116,9 @@ let O = {
         });
     },
 };
-class x extends r.PureComponent {
+class x extends l.PureComponent {
     state = { offsetX: null, offsetY: null };
-    contentRef = r.createRef();
+    contentRef = l.createRef();
     componentDidMount() {
         this.updateCache();
     }
@@ -126,16 +126,16 @@ class x extends r.PureComponent {
         let {
             tutorialId: t,
             origin: { x: n, y: i },
-            targetWidth: r,
-            targetHeight: l,
+            targetWidth: l,
+            targetHeight: r,
             position: s,
             offset: a,
         } = e;
         (this.props.tutorialId !== t ||
             this.props.origin.x !== n ||
             this.props.origin.y !== i ||
-            this.props.targetWidth !== r ||
-            this.props.targetHeight !== l ||
+            this.props.targetWidth !== l ||
+            this.props.targetHeight !== r ||
             this.props.position !== s ||
             this.props.offset.x !== a.x ||
             this.props.offset.y !== a.y) &&
@@ -186,9 +186,9 @@ class x extends r.PureComponent {
         };
     }
     render() {
-        let { tutorialId: e, autoInvert: t, focused: n, origin: r } = this.props,
-            l = e in _ ? _[e] : null;
-        if (null == l) return null;
+        let { tutorialId: e, autoInvert: t, focused: n, origin: l } = this.props,
+            r = e in _ ? _[e] : null;
+        if (null == r) return null;
         let {
                 media: a,
                 textAlign: o,
@@ -197,15 +197,15 @@ class x extends r.PureComponent {
                 spacing: h,
                 arrowAlignment: f = C.oN.TOP,
                 popoutPosition: g,
-            } = l,
+            } = r,
             { offsetX: A, offsetY: p } = this.state,
-            m = { left: null != A ? r.x + A : void 0, top: null != p ? r.y + p : void 0 };
+            m = { left: null != A ? l.x + A : void 0, top: null != p ? l.y + p : void 0 };
         function E(e) {
             let t = n && !e;
             return { [R.bW]: t, [R.EO]: !t, [R.TX]: d };
         }
         let S = (e, t) => {
-                let r;
+                let l;
                 return (0, i.jsx)(c.D, {
                     ...e,
                     "aria-label": I.intl.string(I.t.IyCzIF),
@@ -215,13 +215,13 @@ class x extends r.PureComponent {
                     children: (0, i.jsxs)("div", {
                         className: s()(R.Mp, E(t)),
                         children: [
-                            ((r = n && !t),
+                            ((l = n && !t),
                             !0 !== d
                                 ? null
                                 : (0, i.jsxs)("div", {
                                       children: [
-                                          (0, i.jsx)("div", { className: s()(R.Mn, { [R.bW]: r, [R.EO]: !r }) }),
-                                          (0, i.jsx)("div", { className: s()(R.sQ, { [R.bW]: r, [R.EO]: !r }) }),
+                                          (0, i.jsx)("div", { className: s()(R.Mn, { [R.bW]: l, [R.EO]: !l }) }),
+                                          (0, i.jsx)("div", { className: s()(R.sQ, { [R.bW]: l, [R.EO]: !l }) }),
                                       ],
                                   })),
                             (0, i.jsx)("div", { className: s()(R.r6, E(t)) }),
@@ -267,21 +267,21 @@ let L =
                   indicators: e,
                   tutorialData: t,
                   windowFocused: n,
-                  shouldShowAny: r,
+                  shouldShowAny: l,
               } = (0, d.cf)([v.A, f.A, h.A], () => ({
                   indicators: v.A.getIndicators(),
                   tutorialData: v.A.getData(),
                   shouldShowAny: v.A.shouldShowAnyIndicators() && !h.A.hasLayers(),
                   windowFocused: f.A.isFocused(),
               }));
-              return r
+              return l
                   ? (0, i.jsx)(i.Fragment, {
                         children: Object.entries(e).map((e) => {
-                            let [r, l] = e,
-                                s = t[r];
+                            let [l, r] = e,
+                                s = t[l];
                             return (
-                                o()(null != s, `Missing tutorial definition for ${r}`),
-                                (0, i.jsx)(x, { tutorialId: r, tutorialDefinition: s, focused: n, ...l }, r)
+                                o()(null != s, `Missing tutorial definition for ${l}`),
+                                (0, i.jsx)(x, { tutorialId: l, tutorialDefinition: s, focused: n, ...r }, l)
                             );
                         }),
                     })

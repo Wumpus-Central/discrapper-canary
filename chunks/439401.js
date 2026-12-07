@@ -12,16 +12,16 @@ var n = r(477900),
     I = r(188567),
     _ = r(652215),
     E = r(650583),
-    m = r(792996),
-    h = r(47299);
+    h = r(792996),
+    m = r(47299);
 let p = i.memo(function (e) {
     let { width: t, height: r, src: l, gifSrc: p, url: S, format: y, className: R } = e,
         [G, F] = i.useState(!1),
-        [C, A] = i.useState(!1),
-        T = (0, d.km)((0, f.xo)(S), C),
-        w = T ? m.intl.string(m.t["5/NS74"]) : m.intl.string(m.t.nIH0v8),
+        [A, C] = i.useState(!1),
+        T = (0, d.km)((0, f.xo)(S), A),
+        w = T ? h.intl.string(h.t["5/NS74"]) : h.intl.string(h.t.nIH0v8),
         v = T ? a.StarIcon : s.StarOutlineIcon;
-    function N(e) {
+    function D(e) {
         (e.preventDefault(),
             e.stopPropagation(),
             F(!0),
@@ -30,8 +30,8 @@ let p = i.memo(function (e) {
                 : ((0, f.wg)({ url: S, src: l, gifSrc: p, width: t, height: r, format: y }),
                   I._.dispatch(_.jej.FAVORITE_GIF)));
     }
-    function U() {
-        ((0, g.cE)(), A(!0));
+    function N() {
+        ((0, g.cE)(), C(!0));
     }
     return (
         i.useEffect(() => {
@@ -46,18 +46,18 @@ let p = i.memo(function (e) {
             children: (0, n.jsx)(c.D, {
                 "aria-label": w,
                 ignoreKeyPress: !0,
-                className: o()(R, h.jj, { [h.wH]: T, [h.TV]: G }),
+                className: o()(R, m.jj, { [m.wH]: T, [m.TV]: G }),
                 onMouseDown: (e) => e.preventDefault(),
-                onMouseEnter: U,
-                onFocus: U,
-                onClick: N,
+                onMouseEnter: N,
+                onFocus: N,
+                onClick: D,
                 onKeyDown: function (e) {
-                    (e.key === E.dh.ENTER || e.key === E.dh.SPACE) && N(e);
+                    (e.key === E.dh.ENTER || e.key === E.dh.SPACE) && D(e);
                 },
                 onDoubleClick: (e) => e.preventDefault(),
                 children: (0, n.jsx)(v, {
                     color: "currentColor",
-                    className: h.Kk,
+                    className: m.Kk,
                     size: "custom",
                     width: 20,
                     height: 20,

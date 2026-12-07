@@ -1,7 +1,7 @@
 n.d(t, { A: () => L });
 var i = n(477900),
-    r = n(582128),
-    l = n(613412),
+    l = n(582128),
+    r = n(613412),
     s = n(855986),
     a = n(205693),
     o = n(165862),
@@ -22,10 +22,10 @@ var i = n(477900),
     N = n(782600);
 function T(e) {
     let { ref: t, ...n } = e,
-        { "aria-label": l, location: s, containerClassName: a, notchClassName: o } = n,
-        u = r.useRef(null);
+        { "aria-label": r, location: s, containerClassName: a, notchClassName: o } = n,
+        u = l.useRef(null);
     return (
-        r.useImperativeHandle(
+        l.useImperativeHandle(
             t,
             () => ({ focus: () => u.current?.focus(), blur: () => u.current?.blur(), activate: () => !1 }),
             [],
@@ -34,7 +34,7 @@ function T(e) {
             ref: u,
             tabIndex: -1,
             role: "img",
-            "aria-label": l,
+            "aria-label": r,
             children: (0, i.jsx)(N.A, {
                 notchBackground: N.V.BLACK,
                 location: s,
@@ -56,7 +56,7 @@ function L(e) {
     let {
             appContext: t,
             onInteraction: n,
-            onSelect: r,
+            onSelect: l,
             onClose: N,
             maybeRenderPTTCheckbox: L = !1,
             renderDeafenCheckbox: U = !1,
@@ -71,8 +71,8 @@ function L(e) {
         } = e,
         { analyticsLocations: H } = (0, h.Ay)();
     (0, f.A)({
-        type: l.ImpressionTypes.MENU,
-        name: l.ImpressionNames.AUDIO_DEVICE_MENU,
+        type: r.ImpressionTypes.MENU,
+        name: r.ImpressionNames.AUDIO_DEVICE_MENU,
         properties: { location_stack: H },
     });
     let B = (0, y.A)(t),
@@ -99,7 +99,7 @@ function L(e) {
         object: v.ZSU.CONTEXT_MENU,
         children: (0, i.jsxs)(o.W, {
             "data-menu-migrated": !0,
-            onSelect: r,
+            onSelect: l,
             onInteraction: n,
             onClose: N,
             navId: "audio-device-context",

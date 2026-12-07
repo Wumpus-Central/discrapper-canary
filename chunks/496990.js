@@ -1,7 +1,7 @@
 (n.d(t, { A: () => w }), n(938796));
 var i = n(665260),
-    r = n(855986),
-    l = n(73153),
+    l = n(855986),
+    r = n(73153),
     s = n(46653),
     a = n(734057),
     o = n(71393),
@@ -73,7 +73,7 @@ function x(e, t) {
         )
     );
 }
-class L extends r.Ay.PersistedStore {
+class L extends l.Ay.PersistedStore {
     static displayName = "UnreadSettingNoticeStore2";
     static persistKey = "UnreadSettingNoticeStore2";
     initialize(e) {
@@ -89,34 +89,34 @@ class L extends r.Ay.PersistedStore {
     }
     maybeAutoUpgradeChannel(e) {
         var t, n, i;
-        let r;
+        let l;
         if (!O(e)) return !1;
-        let l = a.A.getBasicChannel(e);
+        let r = a.A.getBasicChannel(e);
         return (
-            null != l &&
-            null != l.guild_id &&
+            null != r &&
+            null != r.guild_id &&
             !!(function (e) {
                 let t = o.A.getGuild(e.guild_id),
                     n = t?.joinedAt ?? new Date(),
                     i = Math.min(h.default.age(e.id), Date.now() - n.getTime()),
-                    r = _.channels[e.id];
-                if (null == r || r.lastActionTime < Date.now() - C) return !1;
+                    l = _.channels[e.id];
+                if (null == l || l.lastActionTime < Date.now() - C) return !1;
                 for (let e of E)
-                    if (i < e.timeSinceJoin && (r.numSends >= e.sends || r.viewDuration >= e.viewTime)) return !0;
+                    if (i < e.timeSinceJoin && (l.numSends >= e.sends || l.viewDuration >= e.viewTime)) return !0;
                 return !1;
-            })(l) &&
+            })(r) &&
             (delete _.channels[e],
             N.add(e),
-            (t = l.guild_id),
-            (n = l.id),
+            (t = r.guild_id),
+            (n = r.id),
             (i = p.e.ALL_MESSAGES),
-            (r = d.Ay.getChannelIdFlags(t, n)),
+            (l = d.Ay.getChannelIdFlags(t, n)),
             f.A.updateChannelOverrideSettings({
                 guildId: t,
                 channelId: n,
                 settings: {
                     flags: (0, A.mD)(
-                        r,
+                        l,
                         i === p.e.ALL_MESSAGES ? I.vv.UNREADS_ALL_MESSAGES : I.vv.UNREADS_ONLY_MENTIONS,
                     ),
                 },
@@ -126,7 +126,7 @@ class L extends r.Ay.PersistedStore {
         );
     }
 }
-let U = new L(l.h, {
+let U = new L(r.h, {
         CHANNEL_SELECT: function () {
             let e = M();
             return ((T = u.Ay.getChannelId()), (y = Date.now()), e);

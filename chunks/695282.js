@@ -1,70 +1,70 @@
 var i = n(582128),
-    l = n(164636),
-    r = n(71393),
-    a = n(121681),
-    s = n(770335),
-    o = n(624793),
+    r = n(164636),
+    l = n(71393),
+    o = n(121681),
+    a = n(770335),
+    s = n(624793),
     u = n(652215);
 n.d(
-    t,
+    e,
     {},
     {
-        y: function (e) {
-            let { emojiId: t, refreshPositionKey: n, skipKnownGuildEmojiFetch: d = !1 } = e,
-                { joinedEmojiSourceGuildRecord: c, emoji: m } = (0, l.cf)([a.Ay, r.A], () => {
-                    var e, n;
+        y: function (t) {
+            let { emojiId: e, refreshPositionKey: n, skipKnownGuildEmojiFetch: d = !1 } = t,
+                { joinedEmojiSourceGuildRecord: c, emoji: p } = (0, r.cf)([o.Ay, l.A], () => {
+                    var t, n;
                     let i;
                     return (
-                        (e = a.Ay),
-                        (n = r.A),
-                        (i = null != t ? e.getCustomEmojiById(t) : null),
-                        i?.type === s.i.GUILD
+                        (t = o.Ay),
+                        (n = l.A),
+                        (i = null != e ? t.getCustomEmojiById(e) : null),
+                        i?.type === a.i.GUILD
                             ? { emoji: i, joinedEmojiSourceGuildRecord: n.getGuild(i?.guildId) }
                             : { emoji: null, joinedEmojiSourceGuildRecord: null }
                     );
                 }),
-                f = null != c,
-                h = null != c && c.features.has(u.GuildFeatures.DISCOVERABLE),
-                p = null != t && !(d && null != m) && (!f || h),
-                [A, g] = i.useState(p),
-                [E, v] = i.useState(null),
-                j = null != c ? o.GO.createFromGuildRecord(c) : null,
-                [x, _] = i.useState(j),
-                [I, b] = i.useState(null),
-                [y, T] = i.useState(null),
-                S = i.useRef(n);
+                E = null != c,
+                A = null != c && c.features.has(u.GuildFeatures.DISCOVERABLE),
+                m = null != e && !(d && null != p) && (!E || A),
+                [f, I] = i.useState(m),
+                [_, P] = i.useState(null),
+                U = null != c ? s.GO.createFromGuildRecord(c) : null,
+                [T, g] = i.useState(U),
+                [j, L] = i.useState(null),
+                [S, y] = i.useState(null),
+                O = i.useRef(n);
             return (
                 i.useEffect(() => {
-                    S.current = n;
+                    O.current = n;
                 }),
                 i.useEffect(() => {
-                    (S.current?.(), p)
+                    (O.current?.(), m)
                         ? (async function () {
-                              let e = null != t ? await (0, o.g_)(t) : null;
-                              if (null != e)
-                                  switch ((v(e.type), e.type)) {
-                                      case o.rV.APPLICATION:
-                                          b(e.application);
+                              let t = null != e ? await (0, s.g_)(e) : null;
+                              if (null != t)
+                                  switch ((P(t.type), t.type)) {
+                                      case s.rV.APPLICATION:
+                                          L(t.application);
                                           break;
-                                      case o.rV.GUILD:
-                                          _(e.guild);
+                                      case s.rV.GUILD:
+                                          g(t.guild);
                                           break;
-                                      case o.rV.PACK:
-                                          T(e.pack);
+                                      case s.rV.PACK:
+                                          y(t.pack);
                                   }
-                              (g(!1), S.current?.());
+                              (I(!1), O.current?.());
                           })()
-                        : S.current?.();
-                }, [t, p]),
+                        : O.current?.();
+                }, [e, m]),
                 {
-                    expressionSourceGuild: x,
-                    expressionSourceApplication: I,
-                    expressionSourcePack: y,
-                    sourceType: E,
+                    expressionSourceGuild: T,
+                    expressionSourceApplication: j,
+                    expressionSourcePack: S,
+                    sourceType: _,
                     joinedEmojiSourceGuildRecord: c,
-                    hasJoinedEmojiSourceGuild: f,
-                    emoji: m,
-                    isFetching: A,
+                    hasJoinedEmojiSourceGuild: E,
+                    emoji: p,
+                    isFetching: f,
                 }
             );
         },

@@ -157,7 +157,7 @@ function Y(e) {
 }
 var k = n(3026),
     V = n(208971);
-function $(e) {
+function F(e) {
     let {
             customStatusActivity: t,
             textClassName: n,
@@ -190,9 +190,9 @@ function $(e) {
         })(),
     });
 }
-var F = n(835072),
-    H = n(935154),
-    B = n(652215),
+var $ = n(835072),
+    B = n(935154),
+    H = n(652215),
     J = n(802341),
     W = n(10862);
 function z(e) {
@@ -208,7 +208,7 @@ function z(e) {
             showPopout: d = !1,
             isStreaming: m = !1,
         } = e,
-        A = (0, H.S3)(B.clD.ONLINE),
+        A = (0, B.S3)(H.clD.ONLINE),
         p = (0, L.Ay)(t),
         h = t.isDM() || t.isGroupDM(),
         f = d && !o && t.isGuildVocal(),
@@ -300,15 +300,15 @@ function Q(e) {
         ),
         k = n?.find((e) => e.name === U?.name),
         V = t?.bot === !0,
-        H = (0, u.bG)([S.A], () => S.A.isBlockedOrIgnored(t?.id)),
-        B = L?.state != null,
+        B = (0, u.bG)([S.A], () => S.A.isBlockedOrIgnored(t?.id)),
+        H = L?.state != null,
         J = null != O,
         W = !R && !J && null != c,
         Q = w.length + (J || W ? 1 : 0),
         q = Q > 1,
         K = L?.state != null && "xs" === I,
         ee = b && !j && !V && null != t && w.length > 0 && null == O;
-    if (H) return null;
+    if (B) return null;
     function et(e) {
         return null == c
             ? null
@@ -339,7 +339,7 @@ function Q(e) {
             });
         let n = w?.[0];
         return null != n
-            ? (0, l.jsx)(F.A, {
+            ? (0, l.jsx)($.A, {
                   activity: n,
                   textVariant: `body-${I}/medium`,
                   textClassName: g,
@@ -356,7 +356,7 @@ function Q(e) {
         return (0, l.jsx)(Z, {
             textVariant: `body-${I}/medium`,
             className: g,
-            hasCustomStatusText: B,
+            hasCustomStatusText: H,
             totalActivityCount: Q,
         });
     }
@@ -387,7 +387,7 @@ function Q(e) {
                                       ),
                                   ),
                               w.forEach((n, i) => {
-                                  e.push((0, l.jsx)(F.A, { activity: n, ...t }, `activity-${i}`));
+                                  e.push((0, l.jsx)($.A, { activity: n, ...t }, `activity-${i}`));
                               }),
                               W && e.push((0, l.jsx)(z, { channel: c, ...t, showChannelName: !0 }, "voice")),
                               e),
@@ -440,7 +440,7 @@ function Q(e) {
                   null != L && Q > 0 && (0, l.jsx)(X, { textVariant: `body-${I}/normal`, className: g }),
                   null == L
                       ? null
-                      : (0, l.jsx)($, {
+                      : (0, l.jsx)(F, {
                             customStatusActivity: L,
                             textSize: I,
                             animateEmoji: N,

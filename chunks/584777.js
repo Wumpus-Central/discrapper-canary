@@ -1,7 +1,7 @@
 let i;
 n(321073);
-var r = n(855986),
-    l = n(73153),
+var l = n(855986),
+    r = n(73153),
     s = n(450827),
     a = n(343446),
     o = n(812020),
@@ -38,7 +38,7 @@ function L(e) {
 function U() {
     let e, t, n;
     if (!_) return !1;
-    let r = g.A.getChannel(R);
+    let l = g.A.getChannel(R);
     if (0 === N.trim().length)
         return (
             null != i && i.clearQuery(),
@@ -63,25 +63,25 @@ function U() {
                     e?.isGroupDM() && (n = n.filter((t) => !e.recipients.includes(t))),
                     n
                         .reduce((e, n) => {
-                            let r = S.default.getUser(n);
-                            if (null == r || r.isProvisional || (r.bot && !(r.isStaff() && t?.isStaff()))) return e;
-                            let l = { user: r, comparator: f.Ay.getName(r) };
-                            if (null != i && !E.A.isFriend(r.id)) {
-                                let n = b(r.id, i);
-                                if (0 === n.length && !(r.isStaff() && t?.isStaff())) return e;
-                                n.length > 0 && (l.mutualGuilds = n);
+                            let l = S.default.getUser(n);
+                            if (null == l || l.isProvisional || (l.bot && !(l.isStaff() && t?.isStaff()))) return e;
+                            let r = { user: l, comparator: f.Ay.getName(l) };
+                            if (null != i && !E.A.isFriend(l.id)) {
+                                let n = b(l.id, i);
+                                if (0 === n.length && !(l.isStaff() && t?.isStaff())) return e;
+                                n.length > 0 && (r.mutualGuilds = n);
                             }
-                            return (e.push(l), e);
+                            return (e.push(r), e);
                         }, [])
                         .sort(P)
                 );
-            })(r)),
+            })(l)),
             x(!1),
             !0
         );
-    let l = S.default.getCurrentUser();
-    (l?.isStaff(), c.A.requestMembers(null, N));
-    let s = null != r ? r.recipients : [];
+    let r = S.default.getCurrentUser();
+    (r?.isStaff(), c.A.requestMembers(null, N));
+    let s = null != l ? l.recipients : [];
     return (
         null != i &&
             i.setQuery({
@@ -100,10 +100,10 @@ function U() {
                     (n = {}),
                     e.forEach((e) => {
                         let i = p.A.getScoreWithoutFetchingLatest(e.id),
-                            r = e.getRecipientId(),
-                            l = 0.2 * !!E.A.isFriend(r),
-                            s = 0.1 * (null != g.A.getDMFromUserId(r));
-                        n[r] = 1 + i / t + l + s;
+                            l = e.getRecipientId(),
+                            r = 0.2 * !!E.A.isFriend(l),
+                            s = 0.1 * (null != g.A.getDMFromUserId(l));
+                        n[l] = 1 + i / t + r + s;
                     }),
                     n),
             }),
@@ -128,9 +128,9 @@ function P(e, t) {
 function b(e, t) {
     let n = u.$s.getSetting(),
         i = [];
-    for (let r of t) {
-        if (n.includes(r) || !I.Ay.isMember(r, e)) continue;
-        let t = m.A.getGuild(r);
+    for (let l of t) {
+        if (n.includes(l) || !I.Ay.isMember(l, e)) continue;
+        let t = m.A.getGuild(l);
         null != t && i.push(t);
     }
     return i;
@@ -140,20 +140,20 @@ function G(e) {
     if (!_ || "" === N) return;
     let n = S.default.getCurrentUser(),
         i = new Set(m.A.getGuildIds()),
-        r = [];
-    for (let { id: e, comparator: l } of t) {
+        l = [];
+    for (let { id: e, comparator: r } of t) {
         if (null != n && e === n.id) continue;
         let t = S.default.getUser(e);
         if (null == t || t.isProvisional || (t.bot && !(t.isStaff() && n?.isStaff()))) continue;
-        let s = { user: t, comparator: l };
+        let s = { user: t, comparator: r };
         if (null != i && !E.A.isFriend(t.id)) {
             let e = b(t.id, i);
             if (0 === e.length && !(t.isStaff() && n?.isStaff())) continue;
             e.length > 0 && (s.mutualGuilds = e);
         }
-        r.push(s);
+        l.push(s);
     }
-    ((y = r), W.emitChange());
+    ((y = l), W.emitChange());
 }
 function F() {
     return (null != i && (i.destroy(), (i = null)), s.A.getUserSearchContext(G, 1e3));
@@ -172,7 +172,7 @@ function V() {
 function H() {
     return !!_ && U();
 }
-class B extends r.Ay.Store {
+class B extends l.Ay.Store {
     static displayName = "PrivateChannelRecipientsInviteStore";
     initialize() {
         (this.waitFor(g.A, A.A, a.A, p.A, I.Ay, m.A, E.A, o.A, S.default),
@@ -196,7 +196,7 @@ class B extends r.Ay.Store {
         return { query: N, selectedRow: T, selectedUsers: D, results: y, hasFriends: v, isLoading: M };
     }
 }
-let W = new B(l.h, {
+let W = new B(r.h, {
     CONNECTION_OPEN: function () {
         O();
     },

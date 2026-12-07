@@ -1,7 +1,7 @@
-n.d(t, { o1: () => p, bV: () => f, FY: () => h, PA: () => A });
+n.d(t, { o1: () => p, bV: () => f, FY: () => h, PA: () => E });
 var r = n(855986),
-    l = n(780964),
-    i = n(766075),
+    i = n(780964),
+    l = n(766075),
     a = n(287809),
     s = n(166403),
     o = n(427262),
@@ -18,13 +18,13 @@ function f(e, t) {
     if (null == e || !e.hasAnyPremiumGroup) return null;
     let r = e.planIdFromItems;
     if (null == r) return null;
-    let l = I.A.get(r);
-    if (null == l) return null;
-    let i = (0, x.y8)(r),
-        a = (0, T.$g)(i.amount, i.currency);
+    let i = I.A.get(r);
+    if (null == i) return null;
+    let l = (0, x.y8)(r),
+        a = (0, T.$g)(l.amount, l.currency);
     if (!n) return a;
     {
-        let { interval: e, intervalCount: t } = l;
+        let { interval: e, intervalCount: t } = i;
         return (0, T.CE)(a, e, t);
     }
 }
@@ -54,7 +54,7 @@ function p(e) {
                     (n = g.intl.format(d.default.BHxlIR, {
                         premiumGroupProductName: I,
                         onClick: () => {
-                            (0, i.openUserSettings)(l.X.SUBSCRIPTIONS_PANEL);
+                            (0, l.openUserSettings)(i.X.SUBSCRIPTIONS_PANEL);
                         },
                     })));
                 break;
@@ -67,7 +67,7 @@ function p(e) {
     }
     {
         let e = (0, o.$3)(r),
-            l = g.intl.format(d.default["51Kv/4"], { senderName: e, premiumGroupProductName: I, helpCenterLink: m.TE });
+            i = g.intl.format(d.default["51Kv/4"], { senderName: e, premiumGroupProductName: I, helpCenterLink: m.TE });
         switch (u) {
             case m.xI.ACCEPTED:
                 ((t = g.intl.string(d.default.ssge1y)),
@@ -84,14 +84,14 @@ function p(e) {
                 ((t = g.intl.string(d.default.ssge1y)),
                     (n = g.intl.formatToPlainString(d.default.MkcdX8, { senderName: e, premiumGroupProductName: I })));
         }
-        return { message: l, header: t, body: n };
+        return { message: i, header: t, body: n };
     }
 }
 function h(e) {
     let { isGift: t } = e;
-    return A() && !t;
+    return E() && !t;
 }
-function A() {
+function E() {
     let e = (0, c.A)({ location: "PremiumGroupPurchase" }),
         t = (0, r.bG)([s.A], () => s.A.getPremiumSubscription()),
         n = (0, r.bG)([a.default], () => a.default.getCurrentUser());

@@ -1,5 +1,5 @@
 var i = n(582128),
-    r = n(156150);
+    l = n(156150);
 n.d(
     t,
     {},
@@ -10,7 +10,7 @@ n.d(
             });
             return (
                 (t.displayName = `AnimatedWithRef(${("displayName" in e ? e.displayName : void 0) ?? e.name})`),
-                (0, r.animated)(t)
+                (0, l.animated)(t)
             );
         },
     },

@@ -1,6 +1,6 @@
 let l = "discord7937464",
-    i = "www.xbox.com";
-n.d(
+    n = "www.xbox.com";
+s.d(
     t,
     {},
     {
@@ -8,10 +8,10 @@ n.d(
             let t = encodeURIComponent(e);
             return `msxbox://game/?productid=${t}&ocid=${l}`;
         },
-        bH: i,
+        bH: n,
         jA: function (e) {
             let t = encodeURIComponent(e);
-            return `https://${i}/games/store/title/${t}?ocid=${l}`;
+            return `https://${n}/games/store/title/${t}?ocid=${l}`;
         },
     },
 );

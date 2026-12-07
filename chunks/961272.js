@@ -101,11 +101,11 @@ let k = function (e) {
     });
 };
 var V = n(626584),
-    $ = n(55730),
-    F = n(652215);
-function H(e) {
+    F = n(55730),
+    $ = n(652215);
+function B(e) {
     let { activity: t, user: n, variant: i = "secondary", onAction: a, ...r } = e;
-    return (0, $.A)(t, F.jUm.INSTANCE)
+    return (0, F.A)(t, $.jUm.INSTANCE)
         ? (0, l.jsx)(_.$, {
               text: R.intl.string(R.t.vwl1PK),
               variant: i,
@@ -118,7 +118,7 @@ function H(e) {
           })
         : null;
 }
-var B = n(607781),
+var H = n(607781),
     J = n(866665),
     W = n(109487),
     z = n(353411);
@@ -153,7 +153,7 @@ function Z(e) {
 }
 function X(e) {
     let { activity: t, user: n, source: i, onAction: a } = e;
-    return null != t && (0, $.A)(t, F.jUm.PLAY) && (0, N.A)(t)
+    return null != t && (0, F.A)(t, $.jUm.PLAY) && (0, N.A)(t)
         ? (0, l.jsx)(Z, { fullWidth: !0, activity: t, user: n, source: i, onAction: a })
         : null;
 }
@@ -191,7 +191,7 @@ function ee(e) {
 }
 function et(e) {
     let { activity: t, user: n, guildId: i, channelId: a, source: r, onAction: s } = e;
-    return null != t && (0, $.A)(t, F.jUm.SYNC) && (0, N.A)(t)
+    return null != t && (0, F.A)(t, $.jUm.SYNC) && (0, N.A)(t)
         ? (0, l.jsx)(ee, {
               size: "sm",
               variant: "secondary",
@@ -233,8 +233,8 @@ function eA(e) {
             (i?.(),
             er.default.selectVoiceChannel(n.channelId),
             c || (0, es.Nl)(n, { forceMultiple: e }),
-            d.dispatch(F.jej.POPOUT_CLOSE),
-            ed._.dispatch(F.jej.MODAL_CLOSE),
+            d.dispatch($.jej.POPOUT_CLOSE),
+            ed._.dispatch($.jej.MODAL_CLOSE),
             ea.A.popAll());
     }
     if (null == n) return null;
@@ -294,8 +294,8 @@ let eh = (0, A.A)((e) => {
         w = D === j.O.STREAM_PREVIEW || null != r,
         Y = (0, N.A)(t),
         V = Y ? g.A.Direction.HORIZONTAL : g.A.Direction.VERTICAL,
-        $ = (0, u.bG)([T.A], () => (null != b ? T.A.getChannel(b) : null), [b]),
-        J = null != $ && (0, x.F9)(t),
+        F = (0, u.bG)([T.A], () => (null != b ? T.A.getChannel(b) : null), [b]),
+        J = null != F && (0, x.F9)(t),
         W = t?.application_id,
         z = (0, C.A)(W),
         { analyticsLocations: Z } = (0, f.Ay)(h.A.VOICE_CHANNEL_ACTIVITY_ACTIONS),
@@ -312,7 +312,7 @@ let eh = (0, A.A)((e) => {
                 if (
                     ((0, E.A)(t)
                         ? (e = (0, l.jsx)(O, {
-                              platform: p.A.get(F.fg2.XBOX),
+                              platform: p.A.get($.fg2.XBOX),
                               variant: R,
                               onAction: U,
                               icon: c.XboxNeutralIcon,
@@ -320,7 +320,7 @@ let eh = (0, A.A)((e) => {
                         : (t?.platform === o.y.PLAYSTATION_4 || t?.platform === o.y.PLAYSTATION_5) &&
                           (e = (0, l.jsx)(O, {
                               variant: R,
-                              platform: p.A.get(F.fg2.PLAYSTATION),
+                              platform: p.A.get($.fg2.PLAYSTATION),
                               onAction: U,
                               icon: d.PlaystationNeutralIcon,
                           })),
@@ -351,7 +351,7 @@ let eh = (0, A.A)((e) => {
                       children: [
                           (0, l.jsx)(eA, { isCurrentUser: L.id === i.id, applicationStream: r, onAction: U }),
                           z.length > 0
-                              ? (0, l.jsx)(B.A, {
+                              ? (0, l.jsx)(H.A, {
                                     distributorCTAConfigs: z,
                                     applicationId: W ?? "",
                                     analyticsLocations: Z,
@@ -362,7 +362,7 @@ let eh = (0, A.A)((e) => {
                   })
                 : (0, l.jsxs)(l.Fragment, {
                       children: [
-                          J && (0, l.jsx)(I.B, { userId: i.id, channel: $, onAction: U }),
+                          J && (0, l.jsx)(I.B, { userId: i.id, channel: F, onAction: U }),
                           (0, l.jsx)(en.A, { activity: t, variant: J ? "secondary" : R, onAction: U }),
                           (0, l.jsx)(G.A, {
                               activity: t,
@@ -371,10 +371,10 @@ let eh = (0, A.A)((e) => {
                               variant: J ? "secondary" : R,
                               onAction: U,
                           }),
-                          (0, l.jsx)(H, { activity: t, user: i, variant: J ? "secondary" : R, onAction: U }),
+                          (0, l.jsx)(B, { activity: t, user: i, variant: J ? "secondary" : R, onAction: U }),
                           (0, l.jsx)(M, { user: i, activity: t, variant: J ? "secondary" : R, onAction: U }),
                           z.length > 0
-                              ? (0, l.jsx)(B.A, {
+                              ? (0, l.jsx)(H.A, {
                                     distributorCTAConfigs: z,
                                     applicationId: W ?? "",
                                     analyticsLocations: Z,

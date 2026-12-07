@@ -1,7 +1,7 @@
 n(321073);
 var i,
-    r = n(855986),
-    l = n(713402),
+    l = n(855986),
+    r = n(713402),
     s = n(73153),
     a = n(174768),
     o = n(95701),
@@ -16,7 +16,7 @@ var i,
     I = n(502088),
     m = n(652215),
     E = (((i = {}).ACTIVE_NOW = "ACTIVE_NOW"), (i.DMS = "DMS"), (i.RECENT_TEXT = "RECENT_TEXT"), i);
-let S = new l.J(
+let S = new r.J(
         function (e) {
             let t = [];
             return (
@@ -51,14 +51,14 @@ function T(e) {
             )
                 return null;
         }
-        let r = I.A.hasActiveNowChannelId({ kind: I.u.Text, channelId: e }),
-            l = i && (a.A.getChannelHistory().includes(e) || p.A.getTextChannelHistory().includes(e)),
+        let l = I.A.hasActiveNowChannelId({ kind: I.u.Text, channelId: e }),
+            r = i && (a.A.getChannelHistory().includes(e) || p.A.getTextChannelHistory().includes(e)),
             s = d.Ay.hasUnread(e) || d.Ay.getMentionCount(e) > 0,
             h = null != t.lastMessageId ? f.default.extractTimestamp(t.lastMessageId) : 0,
             g = (() => {
                 var t;
                 if (n) return `DM\0${N(h)}\0${e}`;
-                if (r) {
+                if (l) {
                     let n;
                     return (
                         (t = I.A.getScoreForChannelId(e) ?? 0),
@@ -71,9 +71,9 @@ function T(e) {
         return {
             id: e,
             channelId: e,
-            isInActiveNow: r,
+            isInActiveNow: l,
             isInDmsList: n,
-            isInRecentTextList: l,
+            isInRecentTextList: r,
             hasUnread: s,
             lastActivityAtMs: h,
             sortKey: g,
@@ -103,7 +103,7 @@ function M(e) {
     let t = u.A.getDMFromUserId(e);
     return null != t && T(t);
 }
-class D extends r.Ay.Store {
+class D extends l.Ay.Store {
     static displayName = "FriendsWidgetMessagesStore";
     initialize() {
         (this.waitFor(u.A, I.A, a.A, d.Ay, c.A, h.A, p.A), v());
@@ -132,8 +132,8 @@ let O = new D(
                   C = t;
                   let i = !1;
                   (null != n && (i = T(n) || i), null != t && (i = T(t) || i));
-                  let r = y();
-                  return i || r;
+                  let l = y();
+                  return i || l;
               }),
               MESSAGE_CREATE: R(function (e) {
                   if (e.optimistic) return !1;

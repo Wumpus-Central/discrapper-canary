@@ -38,10 +38,10 @@ var l,
     Y = n(994500),
     k = n(287809),
     V = n(913659),
-    $ = n(486020),
-    F = n(821589),
-    H = n(682261),
-    B = n(672979),
+    F = n(486020),
+    $ = n(821589),
+    B = n(682261),
+    H = n(672979),
     J = n(90644),
     W = n(61330),
     z = n(960076),
@@ -108,7 +108,7 @@ class er extends a.PureComponent {
             : e;
     }
     getTypeClass(e, t) {
-        return (0, F.t)(ee, e, this.props.type, t);
+        return (0, $.t)(ee, e, this.props.type, t);
     }
     isStreamerOnTypeActivityFeed() {
         return (0, z.A)(this.activity) && "ActivityFeed" === this.props.type;
@@ -236,7 +236,7 @@ class er extends a.PureComponent {
                 width: q.iu.SMALL,
                 height: q.iu.SMALL,
                 children: (0, i.jsx)("img", {
-                    src: $.Ay.getGuildIconURL({ id: t.guildId, icon: a.small_image, size: q.iu.SMALL }) ?? void 0,
+                    src: F.Ay.getGuildIconURL({ id: t.guildId, icon: a.small_image, size: q.iu.SMALL }) ?? void 0,
                     className: ee.assetsLargeImageVoiceChannel,
                     alt: "",
                 }),
@@ -290,7 +290,7 @@ class er extends a.PureComponent {
     }
     renderGameImage(e) {
         let { user: t, type: n, application: l, activityGuild: a } = this.props;
-        return null != e.assets || (0, H.A)(e) || e.type !== d.$.PLAYING || "ActivityFeed" === n || t.bot
+        return null != e.assets || (0, B.A)(e) || e.type !== d.$.PLAYING || "ActivityFeed" === n || t.bot
             ? null
             : null == l && null != a
               ? (0, i.jsx)("div", { className: s()(ee.gameIcon, ee.screenshareIcon) })
@@ -301,7 +301,7 @@ class er extends a.PureComponent {
         if (l) return null;
         let { details: a, type: r } = e;
         if (r === d.$.CUSTOM_STATUS) return null;
-        let o = (0, B.A)(e),
+        let o = (0, H.A)(e),
             u = e.name,
             c = u;
         return (o && null != n
@@ -321,7 +321,7 @@ class er extends a.PureComponent {
             : (0, i.jsx)(x.E, {
                   title: u,
                   variant: "body-sm/semibold",
-                  className: s()((0, F.t)(ee, "name", t.bot ? "wrap" : "normal")),
+                  className: s()((0, $.t)(ee, "name", t.bot ? "wrap" : "normal")),
                   children: c,
               });
     }
@@ -331,7 +331,7 @@ class er extends a.PureComponent {
             a = n,
             r = n;
         if (e.type === d.$.CUSTOM_STATUS) a = l;
-        else if (!(0, B.A)(e))
+        else if (!(0, H.A)(e))
             if (((a = l), (r = l), (0, J.A)(e) && null != l)) {
                 let t = (t, n) =>
                     (0, i.jsx)(
@@ -385,11 +385,11 @@ class er extends a.PureComponent {
     }
     renderTimePlayed(e) {
         let { activityGuild: t } = this.props;
-        if (!(0, B.A)(e) || (0, J.A)(e)) return null;
+        if (!(0, H.A)(e) || (0, J.A)(e)) return null;
         let { timestamps: n } = e;
         return null == n
             ? null
-            : (0, H.A)(e)
+            : (0, B.A)(e)
               ? (0, i.jsx)(el, { timestamps: n })
               : (0, i.jsx)(U.Ay, {
                     start: n.start,
@@ -417,7 +417,7 @@ class er extends a.PureComponent {
             { state: l, party: a, assets: r } = e,
             s = l,
             o = l;
-        if (!(0, B.A)(e) && ((s = r?.large_text), (o = r?.large_text), (0, J.A)(e) && null != s)) {
+        if (!(0, H.A)(e) && ((s = r?.large_text), (o = r?.large_text), (0, J.A)(e) && null != s)) {
             let t = (t, n) =>
                 null != e.sync_id && null != o
                     ? (0, i.jsx)(
@@ -494,7 +494,7 @@ class er extends a.PureComponent {
                                 ? null
                                 : (0, i.jsxs)(j.A.Child, {
                                       className: s()(
-                                          (0, F.t)(
+                                          (0, $.t)(
                                               ee,
                                               "content",
                                               A ? "GameImage" : null != e ? "Images" : "NoImages",

@@ -1,8 +1,8 @@
-n.d(t, { oO: () => P, uK: () => E, kb: () => v });
+n.d(t, { oO: () => v, uK: () => A, kb: () => R });
 var r = n(477900);
 n(582128);
-var l = n(503698),
-    i = n.n(l),
+var i = n(503698),
+    l = n.n(i),
     a = n(646514),
     s = n(20742),
     o = n(462887),
@@ -17,12 +17,12 @@ var l = n(503698),
     f = n(652215),
     p = n(792996),
     h = n(764811);
-function A(e) {
+function E(e) {
     let { className: t } = e,
         n = (0, I.Ay)(),
-        l = (0, o.M)(n) ? "/assets/74570649d239edc8.svg" : "/assets/72378d7e29e72358.svg";
+        i = (0, o.M)(n) ? "/assets/74570649d239edc8.svg" : "/assets/72378d7e29e72358.svg";
     return (0, r.jsxs)("div", {
-        className: i()(h.kL, t),
+        className: l()(h.kL, t),
         children: [
             (0, r.jsx)(c.D, { className: h.wx, variant: "heading-xl/semibold", children: p.intl.string(p.t.vwMEHS) }),
             (0, r.jsxs)(u.E, {
@@ -38,23 +38,23 @@ function A(e) {
                     }),
                 ],
             }),
-            (0, r.jsx)("img", { src: l, className: h.j0, alt: "Blocked Payments" }),
+            (0, r.jsx)("img", { src: i, className: h.j0, alt: "Blocked Payments" }),
         ],
     });
 }
-function E() {
-    return (0, r.jsx)(A, { className: h.W0 });
+function A() {
+    return (0, r.jsx)(E, { className: h.W0 });
 }
-function P() {
+function v() {
     return (0, r.jsxs)(r.Fragment, {
-        children: [(0, r.jsx)(s.rQ, {}), (0, r.jsx)(m.c, { children: (0, r.jsx)(A, { className: h.yl }) })],
+        children: [(0, r.jsx)(s.rQ, {}), (0, r.jsx)(m.c, { children: (0, r.jsx)(E, { className: h.yl }) })],
     });
 }
-function v(e) {
+function R(e) {
     let { className: t } = e;
     return (0, T.Hp)()
         ? (0, r.jsxs)(d.Z, {
-              className: i()(h.ek, t),
+              className: l()(h.ek, t),
               type: d.Z.Types.CUSTOM,
               children: [
                   (0, r.jsx)(g.CircleErrorIcon, {

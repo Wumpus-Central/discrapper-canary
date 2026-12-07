@@ -33,8 +33,8 @@ let u = "webm",
     I = "",
     _ = [],
     E = [],
-    m = [],
-    h = [];
+    h = [],
+    m = [];
 function p(e) {
     return e.replace(/^https?:/, "");
 }
@@ -69,10 +69,10 @@ class y extends n.Ay.Store {
         return f;
     }
     getSuggestions() {
-        return m;
+        return h;
     }
     getTrendingSearchTerms() {
-        return h;
+        return m;
     }
 }
 let R = new y(l.h, {
@@ -80,7 +80,7 @@ let R = new y(l.h, {
         d = e.analyticsID;
     },
     GIF_PICKER_QUERY: function (e) {
-        "" === (g = e.query) && ((I = ""), (_ = []), (m = []));
+        "" === (g = e.query) && ((I = ""), (_ = []), (h = []));
     },
     GIF_PICKER_QUERY_SUCCESS: function (e) {
         if (null != e.query && g === I) return !1;
@@ -113,11 +113,11 @@ let R = new y(l.h, {
     },
     GIF_PICKER_SUGGESTIONS_SUCCESS: function (e) {
         let { items: t } = e;
-        m = t;
+        h = t;
     },
     GIF_PICKER_TRENDING_SEARCH_TERMS_SUCCESS: function (e) {
         let { items: t } = e;
-        h = t;
+        m = t;
     },
 });
 r.d(t, {}, { A: R });

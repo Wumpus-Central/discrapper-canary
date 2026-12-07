@@ -1,20 +1,20 @@
-var t = n(582128),
-    r = n(475743),
-    s = n(129230),
-    i = n(52643),
-    l = n(652215);
-n.d(
+var n = t(582128),
+    r = t(475743),
+    s = t(129230),
+    i = t(52643),
+    l = t(652215);
+t.d(
     e,
     {},
     {
         m: function (a, e) {
-            let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
-                [c, o] = t.useState(null != n ? i.N.PRE_CONNECT_WAITING : i.N.LANDING),
+            let t = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
+                [c, o] = n.useState(null != t ? i.N.PRE_CONNECT_WAITING : i.N.LANDING),
                 d = (0, r.Ay)(c),
-                [m, u] = t.useState(n),
-                [N, x] = t.useState(null),
-                [h, p] = t.useState(void 0),
-                j = t.useCallback(() => {
+                [m, u] = n.useState(t),
+                [N, x] = n.useState(null),
+                [h, p] = n.useState(void 0),
+                C = n.useCallback(() => {
                     switch (c) {
                         case i.N.LANDING:
                             o(i.N.PRE_CONNECT);
@@ -26,17 +26,17 @@ n.d(
                             o(i.N.PRE_CONNECT);
                     }
                 }, [c]),
-                C = t.useCallback((a) => {
+                j = n.useCallback((a) => {
                     (u(null), p(a), o(i.N.ERROR));
                 }, []),
-                g = t.useCallback((a) => {
+                g = n.useCallback((a) => {
                     (u(a), o(i.N.PRE_CONNECT_WAITING));
                 }, []),
-                b = t.useCallback((a) => {
+                b = n.useCallback((a) => {
                     (u(null), x(a), o(i.N.DISCORD_CONSENT));
                 }, []);
             return (
-                t.useEffect(() => {
+                n.useEffect(() => {
                     c !== d &&
                         s.default.track(l.HAw.ACCOUNT_LINK_STEP, {
                             location_stack: a,
@@ -47,8 +47,8 @@ n.d(
                 }, [c, d, a, e]),
                 {
                     slide: c,
-                    gotoNext: j,
-                    gotoError: C,
+                    gotoNext: C,
+                    gotoError: j,
                     handleWaitingForConnection: g,
                     handleAuthToken: b,
                     expectedCallbackState: m,

@@ -1,6 +1,6 @@
 var i = n(855986),
-    r = n(205693),
-    l = n(73153),
+    l = n(205693),
+    r = n(73153),
     s = n(194862),
     a = n(259464),
     o = n(288737),
@@ -17,9 +17,9 @@ let I = new s.A(),
     E = new Set();
 function S(e, t, n) {
     let i = new o.A({ userId: e.id, channelId: n }),
-        r = (0, g.RQ)(i, t ?? A.ME, e.id);
-    I.set(e.id, r);
-    let l = {
+        l = (0, g.RQ)(i, t ?? A.ME, e.id);
+    I.set(e.id, l);
+    let r = {
         type: p.lp.USER,
         user: e,
         id: e.id,
@@ -36,7 +36,7 @@ function S(e, t, n) {
         localVideoDisabled: !1,
         isPoppedOut: !1,
     };
-    m.set(e.id, l);
+    m.set(e.id, r);
 }
 function C(e) {
     let t = I.delete(e),
@@ -52,8 +52,8 @@ function _() {
     return (
         E.forEach((i) => {
             if (null != f.A.getVoiceStateForChannel(e, i)) return void E.delete(i);
-            let r = h.default.getUser(i);
-            null != r && ((n = !0), E.delete(i), S(r, t, e));
+            let l = h.default.getUser(i);
+            null != l && ((n = !0), E.delete(i), S(l, t, e));
         }),
         n
     );
@@ -79,14 +79,14 @@ class T extends i.Ay.Store {
         return m.values();
     }
 }
-let y = new T(l.h, {
+let y = new T(r.h, {
     CONNECTION_OPEN: function () {
         N();
     },
     VOICE_CHANNEL_SELECT: N,
     RTC_CONNECTION_STATE: function (e) {
         let { state: t, context: n } = e;
-        if (n !== r.x.DEFAULT || t !== A.S7L.DISCONNECTED) return !1;
+        if (n !== l.x.DEFAULT || t !== A.S7L.DISCONNECTED) return !1;
         N();
     },
     VOICE_STATE_UPDATES: function (e) {
@@ -95,25 +95,25 @@ let y = new T(l.h, {
         return (
             null != n &&
             t.reduce((e, t) => {
-                let { userId: i, channelId: r } = t;
-                return (r === n && !!C(i)) || e;
+                let { userId: i, channelId: l } = t;
+                return (l === n && !!C(i)) || e;
             }, !1)
         );
     },
     RTC_CONNECTION_CLIENT_CONNECT: function (e) {
-        let { userIds: t, guildId: n, channelId: i, context: l } = e;
+        let { userIds: t, guildId: n, channelId: i, context: r } = e;
         return (
-            l === r.x.DEFAULT &&
+            r === l.x.DEFAULT &&
             t.reduce((e, t) => {
                 if (null != f.A.getVoiceStateForChannel(i, t)) return e;
-                let r = h.default.getUser(t);
-                return null == r ? (E.add(t), e) : (S(r, n, i), !0);
+                let l = h.default.getUser(t);
+                return null == l ? (E.add(t), e) : (S(l, n, i), !0);
             }, !1)
         );
     },
     RTC_CONNECTION_CLIENT_DISCONNECT: function (e) {
         let { userId: t, context: n } = e;
-        return n === r.x.DEFAULT && C(t);
+        return n === l.x.DEFAULT && C(t);
     },
 });
 n.d(t, {}, { A: y });

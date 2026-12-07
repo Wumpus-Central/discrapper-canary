@@ -1,7 +1,7 @@
 n.d(t, { A: () => J });
 var i = n(477900),
-    r = n(582128),
-    l = n(855986),
+    l = n(582128),
+    r = n(855986),
     s = n(761508),
     a = n(915089),
     o = n(495867),
@@ -31,15 +31,15 @@ var i = n(477900),
     L = n(300303),
     U = n(479137);
 let w = function (e) {
-    let [t, n] = (0, r.useState)("idle");
-    (0, r.useEffect)(() => {
+    let [t, n] = (0, l.useState)("idle");
+    (0, l.useEffect)(() => {
         v.default.track(R.HAw.OPEN_POPOUT, { type: "RTC Connection" });
     }, []);
-    let l = (0, r.useCallback)(() => {
+    let r = (0, l.useCallback)(() => {
             let { closePopout: t } = e;
             (null != t && t(), C.ho());
         }, [e]),
-        s = (0, r.useCallback)(() => {
+        s = (0, l.useCallback)(() => {
             "idle" === t &&
                 (n("uploading"),
                 (0, _.a)(R.Umv.RTC),
@@ -56,10 +56,10 @@ let w = function (e) {
             null != e.outboundLossRate
                 ? x.intl.format(x.t["3pFz1P"], { badPing: 250, badLossRate: 10, url: a })
                 : x.intl.format(x.t.vggaMt, { badPing: 250, url: a }),
-        d = (0, r.useCallback)(() => {
-            let { hostname: t, averagePing: n, lastPing: l, outboundLossRate: s } = e,
+        d = (0, l.useCallback)(() => {
+            let { hostname: t, averagePing: n, lastPing: r, outboundLossRate: s } = e,
                 a = T.Q_.getSetting();
-            return (0, i.jsxs)(r.Fragment, {
+            return (0, i.jsxs)(l.Fragment, {
                 children: [
                     a &&
                         (0, i.jsxs)("div", {
@@ -87,12 +87,12 @@ let w = function (e) {
                                     className: L.VU,
                                     children: x.intl.format(x.t["X58/lN"], { averagePing: n.toFixed(0) }),
                                 }),
-                                null != l
+                                null != r
                                     ? (0, i.jsx)(f.E, {
                                           variant: "body-xs/normal",
                                           color: "text-default",
                                           className: L.VU,
-                                          children: x.intl.format(x.t["6iv2TF"], { lastPing: l.toFixed(0) }),
+                                          children: x.intl.format(x.t["6iv2TF"], { lastPing: r.toFixed(0) }),
                                       })
                                     : null,
                                 null != s
@@ -147,7 +147,7 @@ let w = function (e) {
                                         variant: "secondary",
                                         size: "sm",
                                         fullWidth: !0,
-                                        onClick: l,
+                                        onClick: r,
                                     }),
                                 (0, i.jsx)(g.$, {
                                     icon: "success" === t ? p.CircleCheckIcon : I.UploadIcon,
@@ -185,11 +185,11 @@ var P = n(534514),
     B = n(68375);
 function W(e) {
     let { channelId: t } = e,
-        n = (0, l.bG)([o.A], () => o.A.getSecureFramesState()?.epochAuthenticator),
+        n = (0, r.bG)([o.A], () => o.A.getSecureFramesState()?.epochAuthenticator),
         s = (0, k.z)({ fingerprintBase64: n, chunkSize: 5, desiredLength: 30 }),
-        [a, u] = r.useState(!1),
-        c = r.useMemo(() => s?.join(" "), [s]),
-        h = r.useCallback(() => {
+        [a, u] = l.useState(!1),
+        c = l.useMemo(() => s?.join(" "), [s]),
+        h = l.useCallback(() => {
             null != c &&
                 (0, F.C)(c, () => {
                     (u(!0), (0, d.k0)({ channelId: t }), setTimeout(() => u(!1), 2e3));
@@ -254,8 +254,8 @@ function W(e) {
 }
 var Y = n(203077);
 function z(e) {
-    let { lobbyId: t, connectionTypeText: n, closePopout: r } = e,
-        s = (0, l.cf)([u.A], () => ({
+    let { lobbyId: t, connectionTypeText: n, closePopout: l } = e,
+        s = (0, r.cf)([u.A], () => ({
             connectionState: u.A.getConnectionState(t),
             hostname: u.A.getHostname(t),
             averagePing: u.A.getAveragePing(t),
@@ -263,11 +263,11 @@ function z(e) {
             pings: u.A.getPings(),
             outboundLossRate: u.A.getOutboundLossRate(t),
         }));
-    return (0, i.jsx)(w, { ...s, closePopout: r, connectionTypeText: n });
+    return (0, i.jsx)(w, { ...s, closePopout: l, connectionTypeText: n });
 }
 function K(e) {
     let { closePopout: t, connectionTypeText: n } = e,
-        r = (0, l.cf)([o.A], () => ({
+        l = (0, r.cf)([o.A], () => ({
             connectionState: o.A.getState(),
             hostname: o.A.getHostname(),
             averagePing: o.A.getAveragePing(),
@@ -275,24 +275,24 @@ function K(e) {
             outboundLossRate: o.A.getOutboundLossRate(),
             pings: o.A.getPings(),
         }));
-    return (0, i.jsx)(w, { ...r, closePopout: t, connectionTypeText: n });
+    return (0, i.jsx)(w, { ...l, closePopout: t, connectionTypeText: n });
 }
 function $(e) {
-    let { channelId: t, isOverlay: n, lobbyId: r, closePopout: l } = e,
+    let { channelId: t, isOverlay: n, lobbyId: l, closePopout: r } = e,
         s = (0, h.k)({ channelId: t }) ? x.intl.string(x.t["3BogKe"]) : x.intl.string(x.t.ETIVvg);
     return n
-        ? (0, i.jsx)(z, { lobbyId: r, closePopout: l, connectionTypeText: s })
-        : (0, i.jsx)(K, { closePopout: l, connectionTypeText: s });
+        ? (0, i.jsx)(z, { lobbyId: l, closePopout: r, connectionTypeText: s })
+        : (0, i.jsx)(K, { closePopout: r, connectionTypeText: s });
 }
 function q(e) {
-    let [t, n] = r.useState(H.Rj.RTC_DEBUG_PANEL),
-        l = (0, a.GV)();
-    r.useEffect(() => {
+    let [t, n] = l.useState(H.Rj.RTC_DEBUG_PANEL),
+        r = (0, a.GV)();
+    l.useEffect(() => {
         (0, d.Hg)({ channelId: e.channelId, selectedTab: t });
     }, [e.channelId, t]);
     let o = (0, c.c)();
     return (
-        r.useEffect(() => {
+        l.useEffect(() => {
             o && n(H.Rj.RTC_DEBUG_PANEL);
         }, [o]),
         (0, i.jsxs)("div", {
@@ -324,13 +324,13 @@ function q(e) {
                     children: [
                         (0, i.jsx)(s.V.Panel, {
                             id: H.Rj.RTC_DEBUG_PANEL,
-                            "aria-labelledby": l,
+                            "aria-labelledby": r,
                             className: t !== H.Rj.RTC_DEBUG_PANEL ? Y._t : void 0,
                             children: (0, i.jsx)($, { ...e }),
                         }),
                         (0, i.jsx)(s.V.Panel, {
                             id: H.Rj.RTC_SECURE_FRAMES,
-                            "aria-labelledby": l,
+                            "aria-labelledby": r,
                             className: t !== H.Rj.RTC_SECURE_FRAMES ? Y._t : void 0,
                             children: (0, i.jsx)(W, { channelId: e.channelId }),
                         }),

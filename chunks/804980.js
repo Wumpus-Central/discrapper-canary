@@ -1,7 +1,7 @@
 var i = n(477900),
-    r = n(582128),
-    l = n(503698),
-    s = n.n(l),
+    l = n(582128),
+    r = n(503698),
+    s = n.n(r),
     a = n(855986),
     o = n(778712),
     u = n(866665),
@@ -41,17 +41,17 @@ var i = n(477900),
     B = n(782660);
 let W = ["embedded_background"];
 function Y(e) {
-    let { avatarSize: t, guildId: n, channelId: r, users: l } = e,
+    let { avatarSize: t, guildId: n, channelId: l, users: r } = e,
         s = t ?? o._3.SIZE_32,
         a = (0, o.FT)(s);
     return (0, i.jsx)(_.Ay, {
         size: a,
         guildId: n,
-        users: l,
+        users: r,
         max: 4,
         renderUser: function (e) {
             if (null == e || e === _.mt) return null;
-            let t = j.Ay.getName(n, r, e);
+            let t = j.Ay.getName(n, l, e);
             return (0, i.jsx)(
                 u.m,
                 { text: t, children: (0, i.jsx)("img", { src: e.getAvatarURL(n, a), alt: t, className: B.my }, e.id) },
@@ -61,7 +61,7 @@ function Y(e) {
     });
 }
 function z(e) {
-    let { participants: t, application: n, channel: l, width: u } = e,
+    let { participants: t, application: n, channel: r, width: u } = e,
         p = u > 400 ? 2 : +(u > 300),
         [m] = u > 400 ? [o._3.SIZE_56, 56] : u > 300 ? [o._3.SIZE_32, 32] : [o._3.SIZE_24, 24],
         E = (0, a.yK)([G.default, P.default], () =>
@@ -70,21 +70,21 @@ function z(e) {
                 .filter(F.Vq),
         ),
         S = (0, a.bG)([f.Ay], () =>
-            f.Ay.getEmbeddedActivitiesForChannelIncludingHidden(l.id).find((e) => e.applicationId === n.id),
+            f.Ay.getEmbeddedActivitiesForChannelIncludingHidden(r.id).find((e) => e.applicationId === n.id),
         ),
         { analyticsLocations: C } = (0, v.Ay)(),
         _ = (0, h.p)(),
-        N = j.Ay.getName(l.getGuildId(), l.id, E?.[0]),
-        T = (0, I.vG)({ userId: G.default.getCurrentUser()?.id, channelId: l.id, application: n }) === I.Gy.CAN_JOIN,
-        y = l.getGuildId() ?? void 0,
-        D = r.useId(),
+        N = j.Ay.getName(r.getGuildId(), r.id, E?.[0]),
+        T = (0, I.vG)({ userId: G.default.getCurrentUser()?.id, channelId: r.id, application: n }) === I.Gy.CAN_JOIN,
+        y = r.getGuildId() ?? void 0,
+        D = l.useId(),
         R = n.id,
-        O = r.useMemo(() => ({ channel: l, type: "channel" }), [l]),
+        O = l.useMemo(() => ({ channel: r, type: "channel" }), [r]),
         { submitting: x } = (0, M.A)({ applicationId: R, context: O, launchingComponentId: D });
     return (0, i.jsxs)("div", {
         className: B.Yi,
         children: [
-            (0, i.jsx)(Y, { avatarSize: m, guildId: y, channelId: l.id, users: E }),
+            (0, i.jsx)(Y, { avatarSize: m, guildId: y, channelId: r.id, users: E }),
             (0, i.jsx)(d.E, {
                 className: s()(B.m_, { [B.EX]: 0 === p, [B.Y]: 1 === p }),
                 variant: "body-sm/normal",
@@ -108,7 +108,7 @@ function z(e) {
                                   null != S &&
                                       (0, g.A)({
                                           applicationId: S.applicationId,
-                                          activityChannelId: l.id,
+                                          activityChannelId: r.id,
                                           locationObject: _.location,
                                           analyticsLocations: C,
                                           componentId: D,
@@ -128,7 +128,7 @@ n.d(
     {},
     {
         Ay: function (e) {
-            let { participant: t, width: n, selected: l, interactible: s, channel: o } = e,
+            let { participant: t, width: n, selected: r, interactible: s, channel: o } = e,
                 { analyticsLocations: u } = (0, v.Ay)(y.A.ACTIVITY_TILE),
                 { applicationId: d, frameId: c } = t,
                 h = (0, m.A)(),
@@ -141,17 +141,17 @@ n.d(
                 P = null != I ? g : A,
                 [G] = (0, D.A)([d]),
                 { url: F } = (0, E.A)({ applicationId: d, names: W, size: 1024 }),
-                j = !l && P,
+                j = !r && P,
                 H = !P,
                 Y = (0, a.bG)([b.A, w.A], () => (0, T.A)({ LayerStore: b.A, PopoutWindowStore: w.A }));
             return (
-                r.useEffect(() => {
+                l.useEffect(() => {
                     if (j && null == I && null != h && !Y) {
                         let e = (0, N.A)(h.location.id, h.applicationId);
                         (0, C.cK)(e);
                     }
                 }, [j, I, h, Y]),
-                r.useEffect(() => {
+                l.useEffect(() => {
                     j &&
                         null != I &&
                         _ !== V.y0.FOCUSED &&
@@ -171,7 +171,7 @@ n.d(
                                 ? (0, i.jsx)("img", { className: B.j0, alt: G.name, src: F })
                                 : null,
                             !M &&
-                                !l &&
+                                !r &&
                                 null != G &&
                                 (0, i.jsx)(z, { width: n, channel: o, participants: t.participants, application: G }),
                             s || H ? null : (0, i.jsx)("div", { className: B.OB }),

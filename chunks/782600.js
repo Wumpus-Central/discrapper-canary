@@ -1,7 +1,7 @@
 n.d(t, { V: () => N, A: () => b });
 var i,
-    r = n(477900),
-    l = n(582128),
+    l = n(477900),
+    r = n(582128),
     s = n(503698),
     a = n.n(s),
     o = n(435558),
@@ -20,26 +20,26 @@ var i,
 function C(e) {
     let { width: t = 80, height: n = 28, color: i = "currentColor", foreground: s, ...a } = e,
         o = `pill-frame-pattern-${n}`,
-        u = l.useMemo(() => {
+        u = r.useMemo(() => {
             let e;
             return (
                 (e = n - 8),
                 `m0 0h8v${n}h-8zm4 2c-1.1045695 0-2 .8954305-2 2v${e}c0 1.1045695.8954305 2 2 2s2-.8954305 2-2v-${e}c0-1.1045695-.8954305-2-2-2z`
             );
         }, [n]);
-    return (0, r.jsxs)("svg", {
+    return (0, l.jsxs)("svg", {
         ...(0, S.A)(a),
         width: t,
         height: n,
         viewBox: `0 0 ${t} ${n}`,
         children: [
-            (0, r.jsx)("pattern", {
+            (0, l.jsx)("pattern", {
                 id: o,
                 width: 8 / t,
                 height: "1",
-                children: (0, r.jsx)("path", { d: u, fillRule: "evenodd", fill: i, className: s }),
+                children: (0, l.jsx)("path", { d: u, fillRule: "evenodd", fill: i, className: s }),
             }),
-            (0, r.jsx)("rect", { fill: `url(#${o})`, height: "100%", width: "100%" }),
+            (0, l.jsx)("rect", { fill: `url(#${o})`, height: "100%", width: "100%" }),
         ],
     });
 }
@@ -63,26 +63,26 @@ function M(e) {
         } = e,
         h = y[i],
         { ref: f, width: g } = (0, m.Ay)(),
-        A = l.useMemo(() => (null != g ? v(g) : 0), [g]),
-        p = l.useMemo(() => {
+        A = r.useMemo(() => (null != g ? v(g) : 0), [g]),
+        p = r.useMemo(() => {
             let e = Math.abs(v((A * (100 - Math.max(0, Math.min(100, n)))) / 100) - A);
             return { transform: `translateX(${e}px)` };
         }, [n, A]),
-        I = l.useMemo(
+        I = r.useMemo(
             () => ({ width: `${A}px`, background: n <= 0 ? "none" : `linear-gradient(to right, ${s}, ${o})` }),
             [o, s, n, A],
         );
-    return (0, r.jsxs)("div", {
+    return (0, l.jsxs)("div", {
         className: _.iE,
         ref: f,
         style: { height: h },
         children: [
-            (0, r.jsxs)("div", {
+            (0, l.jsxs)("div", {
                 className: a()(_.kL, u),
                 style: I,
                 children: [
-                    (0, r.jsx)("div", { className: _.qB, style: p }),
-                    0 !== A && (0, r.jsx)(C, { width: A, height: h, className: a()(_.DR, T[t], d) }),
+                    (0, l.jsx)("div", { className: _.qB, style: p }),
+                    0 !== A && (0, l.jsx)(C, { width: A, height: h, className: a()(_.DR, T[t], d) }),
                 ],
             }),
             c,
@@ -96,7 +96,7 @@ var D = n(747016),
     L = n(652215),
     U = n(792996),
     w = n(193221);
-class P extends l.PureComponent {
+class P extends r.PureComponent {
     _initTimeout = new h.Ep();
     _silenceTimeout = new h.Ep();
     _messageTimeout = new h.Ep();
@@ -132,8 +132,8 @@ class P extends l.PureComponent {
                 inputDeviceName: t,
                 inputDeviceHardwareId: n,
                 inputVolume: i,
-                outputDeviceName: r,
-                outputDeviceHardwareId: l,
+                outputDeviceName: l,
+                outputDeviceHardwareId: r,
                 outputVolume: s,
                 inputMode: a,
                 vadAutoThreshold: o,
@@ -150,8 +150,8 @@ class P extends l.PureComponent {
                 input_device_name: t,
                 input_device_hardware_id: (0, D.A)(n),
                 input_device_volume: i,
-                output_device_name: r,
-                output_device_hardware_id: (0, D.A)(l),
+                output_device_name: l,
+                output_device_hardware_id: (0, D.A)(r),
                 output_device_volume: s,
                 input_mode: a,
                 input_sensitivity_is_automatic: o,
@@ -179,11 +179,11 @@ class P extends l.PureComponent {
             { isMicTesting: n, isDetectingInput: i } = this.state;
         return null == e && null == t
             ? null
-            : (0, r.jsx)("span", {
+            : (0, l.jsx)("span", {
                   "aria-live": "polite",
                   "aria-atomic": "true",
                   className: w.b_,
-                  children: (0, r.jsx)(f.E, {
+                  children: (0, l.jsx)(f.E, {
                       variant: "body-xs/normal",
                       color: "text-subtle",
                       className: w.Qe,
@@ -197,7 +197,7 @@ class P extends l.PureComponent {
                 title: t,
                 description: n,
                 notchBackground: i,
-                buttonTest: l = "",
+                buttonTest: r = "",
                 buttonStop: s = "",
                 buttonVariant: o = "secondary",
                 size: u = "sm",
@@ -211,24 +211,24 @@ class P extends l.PureComponent {
             { isMicTesting: S, volume: C, isDetectingInput: _ } = this.state,
             N = e && !S ? U.intl.string(U.t["9viE2A"]) : null;
         S && e && !d && this._micTestStop();
-        let T = s.length >= l.length ? s : l;
-        return (0, r.jsxs)("div", {
+        let T = s.length >= r.length ? s : r;
+        return (0, l.jsxs)("div", {
             className: a()(w.kL, m),
             children: [
-                (0, r.jsx)(g.D, {
+                (0, l.jsx)(g.D, {
                     label: t ?? void 0,
                     hideLabel: I,
                     description: I ? null : n,
-                    children: (0, r.jsxs)("div", {
+                    children: (0, l.jsxs)("div", {
                         className: a()(w.ak, { [w.mi]: I, [w.EX]: "sm" === u }),
                         children: [
                             !I &&
-                                (0, r.jsxs)(r.Fragment, {
+                                (0, l.jsxs)(l.Fragment, {
                                     children: [
-                                        (0, r.jsx)("div", {
+                                        (0, l.jsx)("div", {
                                             className: w.km,
                                             "aria-hidden": !0,
-                                            children: (0, r.jsx)(A.$, {
+                                            children: (0, l.jsx)(A.$, {
                                                 buttonRef: h,
                                                 size: u,
                                                 variant: o,
@@ -236,14 +236,14 @@ class P extends l.PureComponent {
                                                 tabIndex: -1,
                                             }),
                                         }),
-                                        (0, r.jsx)(p.m, {
+                                        (0, l.jsx)(p.m, {
                                             text: N,
-                                            children: (0, r.jsx)("div", {
+                                            children: (0, l.jsx)("div", {
                                                 style: null != c ? { minWidth: c } : { opacity: 0 },
-                                                children: (0, r.jsx)(A.$, {
+                                                children: (0, l.jsx)(A.$, {
                                                     size: u,
                                                     variant: o,
-                                                    text: S ? s : l,
+                                                    text: S ? s : r,
                                                     onClick: this.handleToggleMicTest,
                                                     fullWidth: !0,
                                                 }),
@@ -251,7 +251,7 @@ class P extends l.PureComponent {
                                         }),
                                     ],
                                 }),
-                            (0, r.jsx)(M, {
+                            (0, l.jsx)(M, {
                                 progress: S || I ? C + 100 : 0,
                                 notchBackground: i,
                                 notchClassName: this.props.notchClassName,
@@ -262,7 +262,7 @@ class P extends l.PureComponent {
                     }),
                 }),
                 null != E &&
-                    (0, r.jsx)(f.E, {
+                    (0, l.jsx)(f.E, {
                         variant: "body-sm/normal",
                         color: "text-subtle",
                         style: { visibility: S && !_ ? "hidden" : "visible" },
@@ -277,7 +277,7 @@ function b(e) {
             inputDevice: t,
             outputDevice: n,
             threshold: i,
-            autoThreshold: l,
+            autoThreshold: r,
             inputVolume: s,
             outputVolume: a,
             inputMode: o,
@@ -290,8 +290,8 @@ function b(e) {
                     return n === e;
                 }),
                 i = R.Ay.getOutputDeviceId(),
-                r = R.Ay.getOutputDevices(),
-                l = u().find(r, (e) => {
+                l = R.Ay.getOutputDevices(),
+                r = u().find(l, (e) => {
                     let { id: t } = e;
                     return t === i;
                 }),
@@ -300,7 +300,7 @@ function b(e) {
                 d = R.Ay.getOutputVolume();
             return {
                 inputDevice: n,
-                outputDevice: l,
+                outputDevice: r,
                 threshold: s,
                 autoThreshold: a,
                 inputVolume: o,
@@ -311,14 +311,14 @@ function b(e) {
         }),
         h = (0, d.bG)([O.A], () => O.A.isConnected()),
         { ref: f, width: g } = (0, m.Ay)();
-    return (0, r.jsx)(P, {
+    return (0, l.jsx)(P, {
         isVoiceConnected: h,
         inputVolume: s,
         outputVolume: a,
         inputMode: o,
         isDeafened: c,
         vadThreshold: i,
-        vadAutoThreshold: l,
+        vadAutoThreshold: r,
         inputDeviceName: t?.name ?? "",
         outputDeviceName: n?.name ?? "",
         inputDeviceHardwareId: t?.hardwareId ?? null,
