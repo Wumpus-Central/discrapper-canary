@@ -7,7 +7,6 @@ var i = n(664294),
     o = n(998218),
     d = n(94977),
     c = n(986238);
-n(652215);
 let u,
     _ = (0, l.m0)() ? u.Version.split(" - ")[0] : (0, l.un)() ? u.Version : void 0;
 function E(e) {
