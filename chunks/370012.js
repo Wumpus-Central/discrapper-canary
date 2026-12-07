@@ -13,7 +13,7 @@ var l = n(477900),
     g = n(310685),
     f = n(721326),
     h = n(317097),
-    A = n(22231),
+    A = n(193885),
     x = n(789645),
     v = n(265872),
     E = n(866665),
@@ -95,7 +95,10 @@ let $ = i.lazy(() => Promise.resolve().then(n.bind(n, 577383)));
 function B(e) {
     return (0, l.jsxs)("span", {
         className: W.N$,
-        children: [(0, l.jsx)(A.PencilIcon, { ...e }), (0, l.jsx)("span", { className: W.OE, "aria-hidden": !0 })],
+        children: [
+            (0, l.jsx)(A.PaintbrushThinIcon, { ...e }),
+            (0, l.jsx)("span", { className: W.OE, "aria-hidden": !0 }),
+        ],
     });
 }
 function K(e) {
@@ -103,7 +106,7 @@ function K(e) {
         className: W.u7,
         "aria-hidden": !0,
         children: [
-            (0, l.jsx)("span", { className: W.kI, children: (0, l.jsx)(A.PencilIcon, { ...e }) }),
+            (0, l.jsx)("span", { className: W.kI, children: (0, l.jsx)(A.PaintbrushThinIcon, { ...e }) }),
             (0, l.jsx)("span", { className: W.N_, children: (0, l.jsx)(x.XSmallIcon, { ...e }) }),
         ],
     });
@@ -320,7 +323,7 @@ function X(e) {
     (o && (em = G.intl.string(u ? P.default["98MNI1"] : P.default.vql1fM)),
         c && (em = G.intl.formatToPlainString(P.default.MNzZ94, { username: ei })));
     let ep = (0, r.bG)([_.Ay], () => _.Ay.useReducedMotion),
-        eg = G.intl.string(P.default.maGwHF),
+        eg = G.intl.string(P.default.MG75to),
         ef = G.intl.string(P.default["7haKYj"]),
         eh = G.intl.string(P.default["eVN92/"]),
         eA = i.useMemo(() => {
