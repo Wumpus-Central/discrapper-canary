@@ -718,7 +718,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 688532, Version Hash: 73b83065dac2e22e0c468c183f90e2736d405e77`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 688534, Version Hash: 2f3737661ed697072d36f3d8b8c8b7b39c76e9fa`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -790,7 +790,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "688532";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "688534";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -4390,7 +4390,7 @@ let su = (0, ri.Fe)({
                 n.e(389321),
                 n.e(809321),
                 n.e(716860),
-                n.e(888213),
+                n.e(28320),
                 n.e(150183),
                 n.e(272788),
                 n.e(91003),
@@ -4859,7 +4859,6 @@ let su = (0, ri.Fe)({
                 n.e(949013),
                 n.e(202669),
                 n.e(860003),
-                n.e(808979),
                 n.e(915092),
                 n.e(749736),
                 n.e(119454),
@@ -4875,6 +4874,7 @@ let su = (0, ri.Fe)({
                 n.e(988295),
                 n.e(40811),
                 n.e(414679),
+                n.e(808979),
                 n.e(961246),
                 n.e(795752),
                 n.e(510792),
@@ -17185,7 +17185,7 @@ let pm = "isHideDevBanner",
                     className: t_()(pp.Wz, pp.mr),
                     children: [
                         (0, b.jsx)(pI, { className: pp.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "688532" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "688534" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })
@@ -47571,7 +47571,7 @@ let GP = (0, t$.Fe)({
             n.e(389321),
             n.e(809321),
             n.e(716860),
-            n.e(888213),
+            n.e(28320),
             n.e(886807),
             n.e(150183),
             n.e(272788),
@@ -48382,7 +48382,6 @@ let GP = (0, t$.Fe)({
             n.e(86467),
             n.e(860003),
             n.e(517583),
-            n.e(808979),
             n.e(664430),
             n.e(655602),
             n.e(915092),
@@ -48412,6 +48411,7 @@ let GP = (0, t$.Fe)({
             n.e(988295),
             n.e(40811),
             n.e(414679),
+            n.e(808979),
             n.e(907803),
             n.e(961246),
             n.e(304866),
@@ -50534,10 +50534,10 @@ let ki = (0, ri.Fe)({
                 n.e(582486),
                 n.e(769369),
                 n.e(311471),
-                n.e(808979),
                 n.e(419580),
                 n.e(82721),
                 n.e(40811),
+                n.e(808979),
                 n.e(376146),
                 n.e(583827),
                 n.e(705871),

@@ -8055,9 +8055,11 @@ let mA = (0, h.zZ)(f.X.PURCHASED_GIFTS_CATEGORY, {
 function mh() {
     return V.intl.string(V.t.FWe6CP);
 }
-var mf = n(532446),
-    mp = n(499454);
+var mf = n(499454),
+    mp = n(201974);
 class mS extends x.Component {
+    inputId = (0, ue.A)();
+    descriptionId = (0, ue.A)();
     state = { codeInput: "", submitting: !1, hasError: !1, isPromoCode: !1 };
     get analyticsLocation() {
         let {
@@ -8100,7 +8102,7 @@ class mS extends x.Component {
                     object: _.ZSU.BUTTON_CTA,
                 },
             }),
-                (0, mp.h)({ processedCode: e }),
+                (0, mf.h)({ processedCode: e }),
                 this.setState({ codeInput: "" }));
         } catch (e) {
             this.setState({ hasError: !0 });
@@ -8115,36 +8117,66 @@ class mS extends x.Component {
             a = e ? V.intl.string(V.t.epHMtp) : void 0;
         return (0, T.jsx)(n6.n, {
             label: e ? void 0 : V.intl.string(V.t["il+VCo"]),
-            children: (0, T.jsx)("form", {
+            children: (0, T.jsxs)(Z.B, {
+                as: "form",
+                gap: 8,
                 onSubmit: this.handleSubmit,
-                children: (0, T.jsxs)(mf.M, {
-                    children: [
-                        (0, T.jsx)(lI.k, {
-                            label: r,
-                            description: a,
-                            type: t ? "password" : "text",
-                            value: n,
-                            onChange: this.handleChange,
-                            placeholder: "WUMP-AAAAA-BBBBB-CCCCC",
-                            error: !s && l ? V.intl.string(V.t.Y11a2u) : null,
-                            helperText: s
-                                ? V.intl.format(V.t.gPt3PE, {
-                                      promoLink: () => {
-                                          window.open(`https://discord.com/billing/promotions/${n}`);
-                                      },
+                children: [
+                    (0, T.jsxs)(Z.B, {
+                        gap: 4,
+                        children: [
+                            (0, T.jsx)(n5.E, {
+                                tag: "label",
+                                htmlFor: this.inputId,
+                                variant: "body-md/medium",
+                                color: "text-strong",
+                                children: r,
+                            }),
+                            null != a
+                                ? (0, T.jsx)(n5.E, {
+                                      id: this.descriptionId,
+                                      variant: "body-sm/normal",
+                                      color: "text-subtle",
+                                      children: a,
                                   })
                                 : null,
-                            fullWidth: !0,
-                        }),
-                        (0, T.jsx)(j.$, {
-                            variant: "primary",
-                            text: V.intl.string(V.t.KIpp7M),
-                            type: "submit",
-                            loading: i,
-                            disabled: e && 0 === n.length,
-                        }),
-                    ],
-                }),
+                        ],
+                    }),
+                    (0, T.jsxs)(Z.B, {
+                        direction: "horizontal",
+                        align: "start",
+                        gap: 8,
+                        children: [
+                            (0, T.jsx)("div", {
+                                className: mp.K,
+                                children: (0, T.jsx)(lI.k, {
+                                    id: this.inputId,
+                                    "aria-describedby": null != a ? this.descriptionId : void 0,
+                                    type: t ? "password" : "text",
+                                    value: n,
+                                    onChange: this.handleChange,
+                                    placeholder: "WUMP-AAAAA-BBBBB-CCCCC",
+                                    error: !s && l ? V.intl.string(V.t.Y11a2u) : null,
+                                    helperText: s
+                                        ? V.intl.format(V.t.gPt3PE, {
+                                              promoLink: () => {
+                                                  window.open(`https://discord.com/billing/promotions/${n}`);
+                                              },
+                                          })
+                                        : null,
+                                    fullWidth: !0,
+                                }),
+                            }),
+                            (0, T.jsx)(j.$, {
+                                variant: "primary",
+                                text: V.intl.string(V.t.KIpp7M),
+                                type: "submit",
+                                loading: i,
+                                disabled: e && 0 === n.length,
+                            }),
+                        ],
+                    }),
+                ],
             }),
         });
     }
