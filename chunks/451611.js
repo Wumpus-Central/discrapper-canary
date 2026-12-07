@@ -412,7 +412,7 @@ let ew = r.memo(function (e) {
         (0, l.jsxs)("div", {
             ref: e_,
             className: I()(eE.Mf, {
-                [eE.yR]: a && !s,
+                [eE.yR]: a,
                 [eE.MY]: C,
                 [eE.nE]: o,
                 [eE.y7]: t.pinned,
