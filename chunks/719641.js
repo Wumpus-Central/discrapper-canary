@@ -1,0 +1,81 @@
+n.d(t, { nK: () => g, VT: () => N, $J: () => C, T3: () => m, P$: () => T });
+var i = n(333007),
+    r = n(621466),
+    a = n(793322),
+    s = n(174768),
+    l = n(186111),
+    o = n(114129),
+    d = n(442325),
+    c = n(716099),
+    u = n(858760),
+    _ = n(487688),
+    E = n(765178),
+    A = n(47167),
+    f = n(734057),
+    h = n(994500),
+    I = n(287809),
+    p = n(792996);
+let m = {
+        binds: ["mod+t"],
+        comboKeysBindGlobal: !0,
+        action: () =>
+            (!s.A.isOpen() || !!s.A.isTabPicker()) &&
+            ((0, u.Z6)("OPEN_CHANNEL_TAB")
+                ? !(0, c.k)("keyboard_shortcut") && void 0
+                : (l.A.hasLayers() || (0, a.WU)(), !1)),
+    },
+    g = {
+        binds: ["mod+w"],
+        comboKeysBindGlobal: !0,
+        action() {
+            if (!(0, u.Z6)("CLOSE_CHANNEL_TAB") || (0, _.w)()) return;
+            let e = d.A.getActiveTab();
+            if (null != e && !(d.A.getTabs().length <= 1)) return ((0, o.f5)(e.id, "keyboard_shortcut"), !1);
+        },
+    },
+    T = {
+        binds: ["mod+shift+p"],
+        comboKeysBindGlobal: !0,
+        action() {
+            if (!(0, u.Z6)("TOGGLE_CHANNEL_TAB_PIN") || (0, _.w)()) return;
+            let e = d.A.getActiveTab();
+            if (null != e) return ((0, o.RL)(e.id, !e.pinned, "keyboard_shortcut"), !1);
+        },
+    };
+function S(e) {
+    if (!(0, u.Z6)("MOVE_CHANNEL_TAB") || (0, _.w)()) return;
+    let t = document.activeElement;
+    if (!(0, r.vq)(t, HTMLElement)) return;
+    let n = t.closest("[data-channel-tab-id]")?.dataset.channelTabId;
+    if (null != n)
+        return (
+            (0, i.flushSync)(() =>
+                (function (e, t) {
+                    let n,
+                        i = d.A.getTabs(),
+                        r = i.findIndex((t) => t.id === e);
+                    if (((n = i[r + t]), -1 === r || null == n || n.pinned !== i[r].pinned)) return !1;
+                    let a = r + t;
+                    return (
+                        (0, o.Aq)(e, a),
+                        E.O.announce(
+                            p.intl.formatToPlainString(p.t["7Hx0g8"], {
+                                tabName: (function (e) {
+                                    if ("route" === e.kind) return e.routeLabel;
+                                    let t = f.A.getChannel(e.channelId);
+                                    return null != t ? (0, A.m1)(t, I.default, h.A) : p.intl.string(p.t.zLZPmk);
+                                })(i[r]),
+                                position: a + 1,
+                                count: i.length,
+                            }),
+                        ),
+                        !0
+                    );
+                })(n, e),
+            ),
+            document.activeElement !== t && t.isConnected && t.focus(),
+            !1
+        );
+}
+let N = { binds: ["ctrl+shift+up"], comboKeysBindGlobal: !0, action: () => S(-1) },
+    C = { binds: ["ctrl+shift+down"], comboKeysBindGlobal: !0, action: () => S(1) };

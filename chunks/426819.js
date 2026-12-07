@@ -1,6 +1,6 @@
 n.d(t, { zR: () => em, Q_: () => ef, Ay: () => eT, Bx: () => eg, zF: () => eI, Gm: () => eh });
 var i,
-    r = n(300259),
+    r = n(719641),
     a = n(323073),
     s = n(288254),
     l = n(734057),
@@ -226,6 +226,8 @@ let em = {
     [N.IWg.OPEN_CHANNEL_TAB]: r.T3,
     [N.IWg.CLOSE_CHANNEL_TAB]: r.nK,
     [N.IWg.TOGGLE_CHANNEL_TAB_PIN]: r.P$,
+    [N.IWg.MOVE_CHANNEL_TAB_EARLIER]: r.VT,
+    [N.IWg.MOVE_CHANNEL_TAB_LATER]: r.$J,
     [N.IWg.SEARCH_EMOJIS]: K.L,
     [N.IWg.SEARCH_GIFS]: $.T,
     [N.IWg.SEARCH_STICKERS]: z.w,

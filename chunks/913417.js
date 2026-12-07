@@ -266,8 +266,8 @@ var e2 = n(858899);
 function e3(e, t) {
     (0, e2.P0)({ text: e, variant: "success" === t ? "success" : "critical" });
 }
-var e8 = n(718912);
-function e5(e, t, n) {
+var e5 = n(718912);
+function e8(e, t, n) {
     return {
         id: e,
         label: t,
@@ -281,22 +281,22 @@ function e5(e, t, n) {
     };
 }
 let e6 = [
-    e5("open", e8.default.yLZjcu),
+    e8("open", e5.default.yLZjcu),
     {
         id: "reset",
-        label: e8.default["2DL3aX"],
-        description: e8.default.X1JWCe,
+        label: e5.default["2DL3aX"],
+        description: e5.default.X1JWCe,
         action: async () => {
             (await (0, eZ.sm)())
                 ? e3(ez.intl.string(ez.t.i4jeWR), "success")
                 : e3(ez.intl.string(ez.t.fEptJP), "failure");
         },
     },
-    e5("open-fake-data", e8.default.kPBZ5M, e0.FAKE_DATA),
-    e5("open-global-stats", e8.default.UwiUbM, e0.GLOBAL_STATS),
-    e5("open-zero-stats", e8.default.BYW9oX, e0.ZERO_STATS),
+    e8("open-fake-data", e5.default.kPBZ5M, e0.FAKE_DATA),
+    e8("open-global-stats", e5.default.UwiUbM, e0.GLOBAL_STATS),
+    e8("open-zero-stats", e5.default.BYW9oX, e0.ZERO_STATS),
 ];
-e5("open-unavailable", e8.default["58TARv"], e0.UNAVAILABLE);
+e8("open-unavailable", e5.default["58TARv"], e0.UNAVAILABLE);
 let e7 = ["reset"];
 var e9 = n(547507),
     e4 = n(641214);
@@ -330,7 +330,7 @@ function tt(e) {
                       let { closePopout: n } = e;
                       return (0, i.jsx)(eY, {
                           navId: "checkpoint-qa-submenu",
-                          "aria-label": ez.intl.string(e8.default["9dS734"]),
+                          "aria-label": ez.intl.string(e5.default["9dS734"]),
                           className: e4.gn,
                           onClose: n,
                           children: l.map((e) =>
@@ -686,12 +686,12 @@ var tW = n(971217),
     t1 = n(462887),
     t2 = n(736653),
     t3 = n(439174),
-    t8 = n(270060),
-    t5 = n(105909),
+    t5 = n(270060),
+    t8 = n(105909),
     t6 = n(682901);
 function t7() {
-    let e = (0, t5.Xb)(),
-        t = (0, t8.h)();
+    let e = (0, t8.Xb)(),
+        t = (0, t5.h)();
     if (null == e || !t) return null;
     let n = new Date().getTime();
     for (let t = t6.sp.length - 1; t >= 0; t--) {
@@ -1053,8 +1053,8 @@ var nW = n(628284),
     n1 = n(43105),
     n2 = n(661439),
     n3 = n(385113),
-    n8 = n(352003),
-    n5 = n(429913),
+    n5 = n(352003),
+    n8 = n(429913),
     n6 = n(334074),
     n7 = n(633075),
     n9 = n(667049),
@@ -1069,14 +1069,14 @@ function ir(e) {
         o = (0, c.bG)([n4.default], () => n4.default.getId()),
         { eligibleApplications: u, markAsDismissed: m } = (function () {
             let e = (0, c.yK)([n3.A], () => n3.A.getFeaturedApplicationIds());
-            ((0, n8.A)(e),
+            ((0, n5.A)(e),
                 l.useEffect(() => {
                     (0, n2.X)();
                 }, []));
             let t = (0, c.bG)([n4.default], () => n4.default.getId()),
                 n = (0, n9.A)(t),
                 i = l.useMemo(() => n.filter((e) => e instanceof n7.R), [n]),
-                r = (0, n5.A)(e),
+                r = (0, n8.A)(e),
                 a = l.useMemo(() => r.filter(it.Vq), [r]),
                 s = (0, c.cf)([ie.A], () => {
                     let t = {};
@@ -2274,7 +2274,7 @@ var i$ = n(379848),
     i1 = n(873909),
     i2 = n(78294);
 let i3 = new iX.A("DisplayNameStylesFlywheelCoachmark");
-function i8(e) {
+function i5(e) {
     let { markAsDismissed: t, targetElementRef: n, children: r } = e,
         { analyticsLocations: a } = (0, P.Ay)(),
         s = (0, l.useRef)(null),
@@ -2319,7 +2319,7 @@ function i8(e) {
         ],
     });
 }
-var i5 = n(45780),
+var i8 = n(45780),
     i6 = n(696451),
     i7 = n(71393),
     i9 = n(685073),
@@ -2518,7 +2518,7 @@ function lh(e) {
         [r, a] = (function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 { shouldShow: n = !0 } = t,
-                i = (0, i5.G$)(d.V.ADOPT_CLAN_IDENTITY_NOTICE, e ?? ""),
+                i = (0, i8.G$)(d.V.ADOPT_CLAN_IDENTITY_NOTICE, e ?? ""),
                 l = (0, c.bG)(
                     [i7.A, eM.default, i6.Ay],
                     () => {
@@ -2576,7 +2576,7 @@ function lh(e) {
                                 let { visibleContent: n, markAsDismissed: l } = t;
                                 switch (n) {
                                     case d.M.DISPLAY_NAME_STYLES_FLYWHEEL_COACHMARK:
-                                        return (0, i.jsx)(i8, {
+                                        return (0, i.jsx)(i5, {
                                             markAsDismissed: l,
                                             targetElementRef: e.targetElementRef,
                                             children: e.children,
@@ -3042,8 +3042,8 @@ function l2(e) {
     });
 }
 var l3 = n(88001),
-    l8 = n(707328),
-    l5 = n(438705);
+    l5 = n(707328),
+    l8 = n(438705);
 function l6(e) {
     let { targetElementRef: t, shouldShow: n, onDismiss: r } = e,
         a = l.useCallback(() => {
@@ -3054,12 +3054,12 @@ function l6(e) {
         position: "top",
         caretConfig: { align: "start" },
         size: "md",
-        graphic: { type: "image", src: l5 },
+        graphic: { type: "image", src: l8 },
         shouldShow: n,
-        title: ez.intl.format(l8.default.bx8sR9, { premiumGroupProductName: (0, l3.DP)() }),
-        body: ez.intl.format(l8.default.Pw4OFZ, { premiumGroupProductName: (0, l3.DP)() }),
+        title: ez.intl.format(l5.default.bx8sR9, { premiumGroupProductName: (0, l3.DP)() }),
+        body: ez.intl.format(l5.default.Pw4OFZ, { premiumGroupProductName: (0, l3.DP)() }),
         onRequestClose: r,
-        actions: [{ text: ez.intl.string(l8.default.DD26QR), onClick: a }],
+        actions: [{ text: ez.intl.string(l5.default.DD26QR), onClick: a }],
     });
 }
 var l7 = n(873298),
@@ -3128,7 +3128,7 @@ function rt(e) {
         }, [a]),
         g = ed.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, re.A)("1796686008687", !0);
+        let e = (0, re.A)("1796686355516", !0);
         t =
             null != e
                 ? ez.intl.formatToPlainString(ez.t.wve4kg, { webBuildOverride: r.id, builtAt: e })

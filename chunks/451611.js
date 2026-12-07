@@ -9,7 +9,7 @@ var l = n(477900),
     c = n(174768),
     d = n(309010),
     f = n(253400),
-    h = n(300259),
+    h = n(719641),
     g = n(442325),
     m = n(716099),
     p = n(858760),
@@ -411,6 +411,7 @@ let ew = r.memo(function (e) {
             })),
         (0, l.jsxs)("div", {
             ref: e_,
+            "data-channel-tab-id": t.id,
             className: I()(eE.Mf, {
                 [eE.yR]: a,
                 [eE.MY]: C,
