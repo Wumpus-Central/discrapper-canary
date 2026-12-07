@@ -37,10 +37,10 @@ n.d(
                     c.A.hasJoined(t.id) || (await u.A.joinThread(t, "Join Voice")));
                 let L = s.default.getRemoteSessionId(),
                     y = A.A.getVoiceStateForSession(_.default.getId(), L),
-                    b = y?.channelId === t.id || E.Ay.getChannelId() === A.A.getCurrentClientVoiceChannelId(t.guild_id),
-                    D = d.A.getBlockedUsersForVoiceChannel(t.id),
+                    D = y?.channelId === t.id || E.Ay.getChannelId() === A.A.getCurrentClientVoiceChannelId(t.guild_id),
+                    b = d.A.getBlockedUsersForVoiceChannel(t.id),
                     v = d.A.getIgnoredUsersForVoiceChannel(t.id);
-                return ((0, o.oE)(new Set([...D, ...v])) && (C = !0), C || T || m || (!(D.size > 0) && !(v.size > 0)))
+                return ((0, o.oE)(new Set([...b, ...v])) && (C = !0), C || T || m || (!(b.size > 0) && !(v.size > 0)))
                     ? !N && !T && (0, h.H)(t)
                         ? new Promise((e) => {
                               (0, r.mM)(async () => {
@@ -65,7 +65,7 @@ n.d(
                           })
                         : (T || m || a.default.selectVoiceChannel(t.id),
                           !__OVERLAY__ &&
-                              (m || b || g || S) &&
+                              (m || D || g || S) &&
                               (function (e) {
                                   let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
                                       n = arguments.length > 2 ? arguments[2] : void 0,
@@ -99,7 +99,7 @@ n.d(
                                       let { onClose: a, transitionState: s } = n;
                                       return (0, i.jsx)(r, {
                                           channelId: t.id,
-                                          blockedUserIds: D,
+                                          blockedUserIds: b,
                                           ignoredUserIds: v,
                                           transitionState: s,
                                           onClose: a,
@@ -123,7 +123,7 @@ n.d(
                                       f.default.track(I.HAw.VOICE_CHANNEL_BLOCKED_USER_WARNING_ENGAGEMENT, {
                                           action: p.Qi.DISMISS,
                                           channel_id: t.id,
-                                          blocked_user_ids: Array.from(D),
+                                          blocked_user_ids: Array.from(b),
                                           ignored_user_ids: Array.from(v),
                                           warning_surface: p.gD.PRE_JOIN_MODAL,
                                       });

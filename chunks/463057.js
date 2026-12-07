@@ -11,11 +11,11 @@
     _J: () => eY,
     FY: () => ev,
     LE: () => eP,
-    tS: () => eD,
+    tS: () => eb,
     ji: () => eA,
     ff: () => eL,
     To: () => e6,
-    Rr: () => eb,
+    Rr: () => eD,
     JM: () => B,
     Ke: () => z,
     Mn: () => J,
@@ -102,8 +102,8 @@ let R = (0, n(945810).mj)({
 });
 var L = n(219882),
     y = n(652215),
-    b = n(682901),
-    D = n(580630),
+    D = n(682901),
+    b = n(580630),
     v = n(88001),
     P = n(818348),
     M = n(792996),
@@ -121,7 +121,7 @@ let G = {
     },
     k = new _.A("PremiumUtils.tsx");
 function F(e) {
-    return e.items.find((e) => b.JM.has(e.planId));
+    return e.items.find((e) => D.JM.has(e.planId));
 }
 function B(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
@@ -248,12 +248,12 @@ function K(e, t, n) {
         a,
         s = { currency: t, amount: 0, tax: 0, taxInclusive: !1 },
         l = (0, A._1)(e);
-    null != l && (r = b.hd[l.planId].premiumType);
-    let o = (0, i.CC)(r, b.PremiumTypes.TIER_0),
-        d = (0, i.CC)(r, b.PremiumTypes.TIER_2);
+    null != l && (r = D.hd[l.planId].premiumType);
+    let o = (0, i.CC)(r, D.PremiumTypes.TIER_0),
+        d = (0, i.CC)(r, D.PremiumTypes.TIER_2);
     for (let i of e) {
         let e;
-        ((a = b.pW.has(i.planId) ? d : !b.JM.has(i.planId) && o),
+        ((a = D.pW.has(i.planId) ? d : !D.JM.has(i.planId) && o),
             (e = void 0 === n ? B(i.planId, a, !1, t) : j(i.planId, a, !1, { paymentSourceId: n, currency: t })),
             (s.amount += e.amount * i.quantity));
     }
@@ -266,12 +266,12 @@ function $(e, t, n, i) {
 }
 function z(e) {
     switch (e) {
-        case b.Ff.MONTH:
+        case D.Ff.MONTH:
             return M.intl.string(M.t.FPybU7);
-        case b.Ff.YEAR:
+        case D.Ff.YEAR:
             return M.intl.string(M.t.tfqrhj);
-        case b.Ff.DAY:
-        case b.Ff.WEEK:
+        case D.Ff.DAY:
+        case D.Ff.WEEK:
         default:
             throw Error("Unexpected interval");
     }
@@ -279,20 +279,20 @@ function z(e) {
 function X(e, t, n) {
     let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 1,
         r = arguments.length > 4 && void 0 !== arguments[4] && arguments[4],
-        a = arguments.length > 5 && void 0 !== arguments[5] ? arguments[5] : b.PremiumTypes.TIER_2;
+        a = arguments.length > 5 && void 0 !== arguments[5] ? arguments[5] : D.PremiumTypes.TIER_2;
     if (t || n)
         switch (e) {
-            case b.WT.MONTH:
+            case D.WT.MONTH:
                 if (i > 1)
                     return r
                         ? M.intl.formatToPlainString(U.default.G1Q40N, { intervalCount: i })
                         : M.intl.formatToPlainString(M.t["0UlZnH"], { intervalCount: i });
-                let s = M.intl.formatToPlainString(a === b.PremiumTypes.TIER_0 ? M.t.NPKsLz : M.t.poEovT, {
+                let s = M.intl.formatToPlainString(a === D.PremiumTypes.TIER_0 ? M.t.NPKsLz : M.t.poEovT, {
                     timeInterval: M.intl.string(M.t.FPybU7),
                 });
                 return r ? s : M.intl.string(M.t.Mh9bTt);
-            case b.WT.YEAR:
-                let l = M.intl.formatToPlainString(a === b.PremiumTypes.TIER_0 ? M.t.NPKsLz : M.t.poEovT, {
+            case D.WT.YEAR:
+                let l = M.intl.formatToPlainString(a === D.PremiumTypes.TIER_0 ? M.t.NPKsLz : M.t.poEovT, {
                     timeInterval: M.intl.string(M.t.tfqrhj),
                 });
                 return r ? l : M.intl.string(M.t.DRgqMo);
@@ -300,10 +300,10 @@ function X(e, t, n) {
                 throw Error("Unexpected interval");
         }
     switch (e) {
-        case b.WT.MONTH:
+        case D.WT.MONTH:
             if (1 !== i) return M.intl.formatToPlainString(M.t["0UlZnH"], { intervalCount: i });
             return M.intl.string(M.t.DKzs96);
-        case b.WT.YEAR:
+        case D.WT.YEAR:
             return M.intl.string(M.t["/Q4HRN"]);
         default:
             throw Error("Unexpected interval");
@@ -311,16 +311,16 @@ function X(e, t, n) {
 }
 function q(e) {
     switch (e) {
-        case b.WT.MONTH:
+        case D.WT.MONTH:
             return M.intl.string(M.t.FPybU7);
-        case b.WT.YEAR:
+        case D.WT.YEAR:
             return M.intl.string(M.t.tfqrhj);
         default:
             throw Error("Unexpected interval");
     }
 }
 function Q(e) {
-    let t = b.hd[e];
+    let t = D.hd[e];
     if (null != t) return t.premiumType;
     let n = Error("Unsupported plan");
     throw ((0, S.pM)(n, { tags: { planId: e } }), n);
@@ -330,53 +330,53 @@ function J(e) {
         n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         i = arguments.length > 3 ? arguments[3] : void 0;
     switch (e) {
-        case b.gD.PREMIUM_MONTH_TIER_0:
+        case D.gD.PREMIUM_MONTH_TIER_0:
             return t
                 ? M.intl.format(M.t.TZXHNj, { duration: i })
                 : n
                   ? M.intl.string(M.t["81iAgs"])
                   : M.intl.string(M.t["0efVPy"]);
-        case b.gD.PREMIUM_YEAR_TIER_0:
+        case D.gD.PREMIUM_YEAR_TIER_0:
             return t
                 ? M.intl.format(M.t.eqRhC7, { duration: i })
                 : n
                   ? M.intl.string(M.t.UvzqY1)
                   : M.intl.string(M.t.eoVuBn);
-        case b.gD.PREMIUM_MONTH_TIER_1:
+        case D.gD.PREMIUM_MONTH_TIER_1:
             return n ? M.intl.string(M.t["g/dH5g"]) : M.intl.string(M.t["7O6qSq"]);
-        case b.gD.PREMIUM_YEAR_TIER_1:
+        case D.gD.PREMIUM_YEAR_TIER_1:
             return n ? M.intl.string(M.t.pdZJaq) : M.intl.string(M.t.Md5xbi);
-        case b.gD.PREMIUM_MONTH_TIER_2:
+        case D.gD.PREMIUM_MONTH_TIER_2:
             return t
                 ? M.intl.format(M.t.aI6QXz, { duration: i })
                 : n
                   ? M.intl.string(M.t.SmVbHc)
                   : M.intl.string(M.t.FKYNC6);
-        case b.gD.PREMIUM_GROUP_MONTH:
+        case D.gD.PREMIUM_GROUP_MONTH:
             return n
                 ? M.intl.string(M.t.SmVbHc)
                 : M.intl.formatToPlainString(w.default["8bPDtb"], { premiumGroupProductName: (0, v.DP)() });
-        case b.gD.PREMIUM_YEAR_TIER_2:
+        case D.gD.PREMIUM_YEAR_TIER_2:
             return t
                 ? M.intl.format(M.t["1wBcPi"], { duration: i })
                 : n
                   ? M.intl.string(M.t.JIq4O1)
                   : M.intl.string(M.t["cfu/5d"]);
-        case b.gD.PREMIUM_3_MONTH_TIER_2:
+        case D.gD.PREMIUM_3_MONTH_TIER_2:
             return M.intl.string(M.t.wCbINr);
-        case b.gD.PREMIUM_6_MONTH_TIER_2:
+        case D.gD.PREMIUM_6_MONTH_TIER_2:
             return M.intl.string(M.t["e3/ArU"]);
-        case b.gD.PREMIUM_MONTH_GUILD:
+        case D.gD.PREMIUM_MONTH_GUILD:
             return n ? M.intl.string(M.t["6ZR3By"]) : M.intl.string(M.t["h80cx/"]);
-        case b.gD.PREMIUM_YEAR_GUILD:
+        case D.gD.PREMIUM_YEAR_GUILD:
             return n ? M.intl.string(M.t.YDpAzZ) : M.intl.string(M.t.ZHkls0);
-        case b.gD.PREMIUM_3_MONTH_GUILD:
+        case D.gD.PREMIUM_3_MONTH_GUILD:
             return M.intl.string(M.t.EZHHB6);
-        case b.gD.PREMIUM_6_MONTH_GUILD:
+        case D.gD.PREMIUM_6_MONTH_GUILD:
             return M.intl.string(M.t.X2KDO2);
-        case b.gD.PREMIUM_MONTH_LEGACY:
+        case D.gD.PREMIUM_MONTH_LEGACY:
             return M.intl.string(M.t.PD6k79);
-        case b.gD.PREMIUM_YEAR_LEGACY:
+        case D.gD.PREMIUM_YEAR_LEGACY:
             return M.intl.string(M.t.LtJgTC);
     }
     let r = Error("Unsupported plan");
@@ -384,36 +384,36 @@ function J(e) {
 }
 function Z(e) {
     switch (e) {
-        case b.pe.TIER_0:
+        case D.pe.TIER_0:
             return M.intl.string(M.t["t9uG/o"]);
-        case b.pe.TIER_1:
+        case D.pe.TIER_1:
             return M.intl.string(M.t.FSOz78);
-        case b.pe.TIER_2:
+        case D.pe.TIER_2:
             return M.intl.string(M.t.lG6a5x);
     }
     let t = Error("Unsupported sku");
     throw ((0, S.pM)(t, { tags: { skuId: e } }), t);
 }
 function ee(e) {
-    let t = b.hd[e]?.premiumType,
-        n = null != t ? b.Mr[t] : null;
+    let t = D.hd[e]?.premiumType,
+        n = null != t ? D.Mr[t] : null;
     if (null != n) return M.intl.string(n);
     let i = Error("Unsupported plan");
     throw ((0, S.pM)(i, { tags: { planId: e } }), i);
 }
 function et(e, t) {
-    if (e === b.WT.MONTH) return t;
-    if (e === b.WT.YEAR) return 12 * t;
+    if (e === D.WT.MONTH) return t;
+    if (e === D.WT.YEAR) return 12 * t;
     throw Error(`${e} interval subscription period not implemented`);
 }
 function en(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
     switch (e) {
-        case b.PremiumTypes.TIER_0:
+        case D.PremiumTypes.TIER_0:
             return t ? "Basic" : M.intl.string(M.t["t9uG/o"]);
-        case b.PremiumTypes.TIER_1:
+        case D.PremiumTypes.TIER_1:
             return t ? "Classic" : M.intl.string(M.t.FSOz78);
-        case b.PremiumTypes.TIER_2:
+        case D.PremiumTypes.TIER_2:
             return M.intl.string(M.t.lG6a5x);
     }
 }
@@ -430,7 +430,7 @@ function ei(e) {
             hasFractionalPremiumWithSub: u,
             fractionalPremiumInfo: _,
         } = e,
-        E = b.hd[n],
+        E = D.hd[n],
         A = eW(B(E.id), E.interval),
         f = null != c && 0 === c.subtotal,
         h =
@@ -460,8 +460,8 @@ function ei(e) {
                 : M.intl.format(M.t.tTNE8M, { price: i, num: S })
             : M.intl.format(M.t["U+z/HJ"], { num: S });
     switch (n) {
-        case b.gD.PREMIUM_MONTH_TIER_0:
-        case b.gD.PREMIUM_YEAR_TIER_0:
+        case D.gD.PREMIUM_MONTH_TIER_0:
+        case D.gD.PREMIUM_YEAR_TIER_0:
             switch (g) {
                 case y.Dmq.CANCELED:
                     return p
@@ -495,8 +495,8 @@ function ei(e) {
                 default:
                     return C;
             }
-        case b.gD.PREMIUM_MONTH_TIER_1:
-        case b.gD.PREMIUM_YEAR_TIER_1:
+        case D.gD.PREMIUM_MONTH_TIER_1:
+        case D.gD.PREMIUM_YEAR_TIER_1:
             switch (g) {
                 case y.Dmq.CANCELED:
                     return p
@@ -513,9 +513,9 @@ function ei(e) {
                 case y.Dmq.UNPAID:
                     return M.intl.format(M.t.McIzwj, {});
                 case y.Dmq.PAUSE_PENDING:
-                    let D = null != t.pauseEndsAt ? o()(t.pauseEndsAt).diff(t.currentPeriodEnd, "days") : null;
-                    return null != D
-                        ? M.intl.format(M.t.WUfOD5, { pauseDate: t.currentPeriodEnd, pauseDuration: D })
+                    let b = null != t.pauseEndsAt ? o()(t.pauseEndsAt).diff(t.currentPeriodEnd, "days") : null;
+                    return null != b
+                        ? M.intl.format(M.t.WUfOD5, { pauseDate: t.currentPeriodEnd, pauseDuration: b })
                         : M.intl.format(M.t.VlWufv, { pauseDate: t.currentPeriodEnd });
                 case y.Dmq.PAUSED:
                     if (u) return O;
@@ -530,11 +530,11 @@ function ei(e) {
                 default:
                     return O;
             }
-        case b.gD.PREMIUM_MONTH_TIER_2:
-        case b.gD.PREMIUM_YEAR_TIER_2:
-        case b.gD.PREMIUM_3_MONTH_TIER_2:
-        case b.gD.PREMIUM_6_MONTH_TIER_2:
-        case b.gD.PREMIUM_GROUP_MONTH:
+        case D.gD.PREMIUM_MONTH_TIER_2:
+        case D.gD.PREMIUM_YEAR_TIER_2:
+        case D.gD.PREMIUM_3_MONTH_TIER_2:
+        case D.gD.PREMIUM_6_MONTH_TIER_2:
+        case D.gD.PREMIUM_GROUP_MONTH:
             switch (g) {
                 case y.Dmq.CANCELED:
                     return p
@@ -569,7 +569,7 @@ function ei(e) {
                     });
                 default:
                     return a
-                        ? n === b.gD.PREMIUM_YEAR_TIER_2
+                        ? n === D.gD.PREMIUM_YEAR_TIER_2
                             ? M.intl.format(M.t.z2oQtA, {
                                   percent: s?.percentage ?? 20,
                                   regularPrice: A,
@@ -621,7 +621,7 @@ function er(e) {
                     null == (r = t.findInvoiceItemByPlanId(i.id))
                         ? j(i.id, !1, !1, { paymentSourceId: n.paymentSourceId, currency: n.currency }).amount
                         : r.amount),
-                (0, D.CE)((0, D.$g)(a, t.currency), i.interval, i.intervalCount)),
+                (0, b.CE)((0, b.$g)(a, t.currency), i.interval, i.intervalCount)),
             includePremiumGuilds: u,
             hasDiscountApplied: _,
             activeDiscountInfo: E,
@@ -637,12 +637,12 @@ function ea(e) {
         i = (0, h.m1)(t) ? null : J(t),
         r = n?.find((e) => {
             let { planId: t } = e;
-            return b.pW.has(t);
+            return D.pW.has(t);
         }),
         a =
-            r?.planId === b.gD.PREMIUM_MONTH_GUILD
+            r?.planId === D.gD.PREMIUM_MONTH_GUILD
                 ? M.t.Pi5yMJ
-                : r?.planId === b.gD.PREMIUM_YEAR_GUILD
+                : r?.planId === D.gD.PREMIUM_YEAR_GUILD
                   ? M.t.H4KPuV
                   : null,
         s = null != a ? M.intl.formatToPlainString(a, { num: r?.quantity }) : void 0;
@@ -655,21 +655,21 @@ function ea(e) {
 function es(e) {
     let { skuId: t, isPremium: n, defaultPlanId: i, isThreeMonthGiftingEnabled: r = !1 } = e;
     if (null == t || !n) return [];
-    let a = void 0 !== i && t === b.hd[i].skuId ? i : void 0,
+    let a = void 0 !== i && t === D.hd[i].skuId ? i : void 0,
         s = [];
     switch (t) {
-        case b.pe.TIER_0:
-            s = [b.gD.PREMIUM_YEAR_TIER_0, b.gD.PREMIUM_MONTH_TIER_0];
+        case D.pe.TIER_0:
+            s = [D.gD.PREMIUM_YEAR_TIER_0, D.gD.PREMIUM_MONTH_TIER_0];
             break;
-        case b.pe.TIER_1:
-            s = [b.gD.PREMIUM_MONTH_TIER_1];
+        case D.pe.TIER_1:
+            s = [D.gD.PREMIUM_MONTH_TIER_1];
             break;
-        case b.pe.TIER_2:
+        case D.pe.TIER_2:
             s = r
-                ? [b.gD.PREMIUM_YEAR_TIER_2, b.gD.PREMIUM_3_MONTH_TIER_2, b.gD.PREMIUM_MONTH_TIER_2]
-                : [b.gD.PREMIUM_YEAR_TIER_2, b.gD.PREMIUM_MONTH_TIER_2];
+                ? [D.gD.PREMIUM_YEAR_TIER_2, D.gD.PREMIUM_3_MONTH_TIER_2, D.gD.PREMIUM_MONTH_TIER_2]
+                : [D.gD.PREMIUM_YEAR_TIER_2, D.gD.PREMIUM_MONTH_TIER_2];
             break;
-        case b.pe.GUILD:
+        case D.pe.GUILD:
             return [];
         default:
             throw Error(`Unexpected SKU: ${t}`);
@@ -681,7 +681,7 @@ function es(e) {
     return s;
 }
 function el(e) {
-    let t = b.hd[e];
+    let t = D.hd[e];
     if (null == t) {
         let t = Error("Unsupported plan");
         throw ((0, S.pM)(t, { tags: { planId: e } }), t);
@@ -689,7 +689,7 @@ function el(e) {
     return t.skuId;
 }
 function eo(e) {
-    let t = g.A.getPlanIdsForSkus([eK(b.pe.GUILD)]);
+    let t = g.A.getPlanIdsForSkus([eK(D.pe.GUILD)]);
     s()(null != t, "Missing guildSubscriptionPlanIds");
     let n = e.find((e) => {
         let { planId: n } = e;
@@ -698,31 +698,31 @@ function eo(e) {
     return null != n ? n.quantity : 0;
 }
 let ed = new Set([
-    b.gD.NONE_MONTH,
-    b.gD.NONE_3_MONTH,
-    b.gD.NONE_6_MONTH,
-    b.gD.NONE_YEAR,
-    b.gD.PREMIUM_MONTH_TIER_0,
-    b.gD.PREMIUM_MONTH_TIER_1,
-    b.gD.PREMIUM_MONTH_TIER_2,
-    b.gD.PREMIUM_YEAR_TIER_0,
-    b.gD.PREMIUM_YEAR_TIER_1,
-    b.gD.PREMIUM_YEAR_TIER_2,
-    b.gD.PREMIUM_3_MONTH_TIER_2,
-    b.gD.PREMIUM_6_MONTH_TIER_2,
-    b.gD.PREMIUM_GROUP_MONTH,
+    D.gD.NONE_MONTH,
+    D.gD.NONE_3_MONTH,
+    D.gD.NONE_6_MONTH,
+    D.gD.NONE_YEAR,
+    D.gD.PREMIUM_MONTH_TIER_0,
+    D.gD.PREMIUM_MONTH_TIER_1,
+    D.gD.PREMIUM_MONTH_TIER_2,
+    D.gD.PREMIUM_YEAR_TIER_0,
+    D.gD.PREMIUM_YEAR_TIER_1,
+    D.gD.PREMIUM_YEAR_TIER_2,
+    D.gD.PREMIUM_3_MONTH_TIER_2,
+    D.gD.PREMIUM_6_MONTH_TIER_2,
+    D.gD.PREMIUM_GROUP_MONTH,
 ]);
 function ec(e) {
     return ed.has(e);
 }
 function eu(e) {
-    return b.pW.has(e);
+    return D.pW.has(e);
 }
 function e_(e) {
     return ec(e) || eu(e);
 }
 function eE(e) {
-    return null != e && e === b.gD.PREMIUM_GROUP_MONTH;
+    return null != e && e === D.gD.PREMIUM_GROUP_MONTH;
 }
 function eA(e) {
     if (e.isPurchasedViaApple && e.metadata?.apple_grace_period_expires_date != null) {
@@ -771,7 +771,7 @@ function eh(e, t, n, i) {
 }
 function eI(e) {
     let t = eq(e.unactivatedUnits);
-    if (!(t > 0 && e.fractionalState === b.xc.NONE)) return "";
+    if (!(t > 0 && e.fractionalState === D.xc.NONE)) return "";
     let n = { days: M.t.fYmirx, hours: M.t["C3RO+g"], minutes: M.t.r77oHc },
         i = (0, c.Vb)((0, N.Tf)(0, t * C.A.Millis.HOUR));
     return (0, N.uN)(i, n);
@@ -816,7 +816,7 @@ function eS(e) {
     if (!n.isPurchasedExternally && null == (t = r)) {
         let e = null;
         if (null != a) {
-            let t = a.invoiceItems.find((e) => b.pW.has(e.subscriptionPlanId));
+            let t = a.invoiceItems.find((e) => D.pW.has(e.subscriptionPlanId));
             null != t && (e = t.amount);
         }
         if (null == e) {
@@ -827,10 +827,10 @@ function eS(e) {
                 I = !0;
             }
         }
-        t = null != e ? (0, D.$g)(e, n.currency) : void 0;
+        t = null != e ? (0, b.$g)(e, n.currency) : void 0;
     }
     let p = n.isPurchasedExternally || I,
-        m = null != t ? (0, D.CE)(t, _.interval, _.intervalCount) : "",
+        m = null != t ? (0, b.CE)(t, _.interval, _.intervalCount) : "",
         T = a?.taxInclusive ?? n.latestInvoice?.taxInclusive ?? !0;
     if (eT(n))
         return p
@@ -881,7 +881,7 @@ function eN(e, t, n) {
             i = B(e.id, !1, r, void 0, a);
         }
     else i = B(e.id, !1, r, void 0, a);
-    let s = (0, D.$g)(i.amount, i.currency);
+    let s = (0, b.$g)(i.amount, i.currency);
     return (e.currency !== P.Yr.USD && !0 === n && (s = s.concat("*")), s);
 }
 function eC(e) {
@@ -898,7 +898,7 @@ function eR(e, t, n, r) {
         let t = Error("Unsupported plan");
         throw ((0, S.pM)(t, { tags: { planId: e } }), t);
     }
-    let l = g.A.getForSkuAndInterval(eK(b.pe.GUILD), s.interval, s.intervalCount);
+    let l = g.A.getForSkuAndInterval(eK(D.pe.GUILD), s.interval, s.intervalCount);
     if (null == l) {
         let t = Error("Unsupported plan");
         throw ((0, S.pM)(t, { tags: { planId: e } }), t);
@@ -909,46 +909,46 @@ function eL(e, t, n) {
     let i = t.id;
     if (null != e)
         switch (i) {
-            case b.gD.PREMIUM_MONTH_TIER_0:
+            case D.gD.PREMIUM_MONTH_TIER_0:
                 return M.intl.string(M.t["0ggVqN"]);
-            case b.gD.PREMIUM_YEAR_TIER_0:
+            case D.gD.PREMIUM_YEAR_TIER_0:
                 return M.intl.string(M.t["jm+ZQw"]);
-            case b.gD.PREMIUM_MONTH_TIER_1:
+            case D.gD.PREMIUM_MONTH_TIER_1:
                 return M.intl.string(M.t.uph4Jx);
-            case b.gD.PREMIUM_YEAR_TIER_1:
+            case D.gD.PREMIUM_YEAR_TIER_1:
                 return M.intl.string(M.t["D/l7Yt"]);
-            case b.gD.PREMIUM_MONTH_TIER_2:
-            case b.gD.PREMIUM_GROUP_MONTH:
+            case D.gD.PREMIUM_MONTH_TIER_2:
+            case D.gD.PREMIUM_GROUP_MONTH:
                 return M.intl.string(M.t["5l1MuV"]);
-            case b.gD.PREMIUM_YEAR_TIER_2:
+            case D.gD.PREMIUM_YEAR_TIER_2:
                 return M.intl.string(M.t.G0mISV);
         }
     switch (i) {
-        case b.gD.PREMIUM_MONTH_TIER_0:
+        case D.gD.PREMIUM_MONTH_TIER_0:
             return n ? M.intl.string(M.t.cRCCJ3) : M.intl.string(M.t["/G3aKw"]);
-        case b.gD.PREMIUM_YEAR_TIER_0:
+        case D.gD.PREMIUM_YEAR_TIER_0:
             return n ? M.intl.string(M.t.cRCCJ3) : M.intl.string(M.t["2eQpsL"]);
-        case b.gD.PREMIUM_MONTH_TIER_1:
+        case D.gD.PREMIUM_MONTH_TIER_1:
             return n ? M.intl.string(M.t.cRCCJ3) : M.intl.string(M.t.gueLg5);
-        case b.gD.PREMIUM_YEAR_TIER_1:
+        case D.gD.PREMIUM_YEAR_TIER_1:
             return n ? M.intl.string(M.t.cRCCJ3) : M.intl.string(M.t["MhH/vW"]);
-        case b.gD.PREMIUM_MONTH_TIER_2:
+        case D.gD.PREMIUM_MONTH_TIER_2:
             return n ? M.intl.string(M.t.cRCCJ3) : M.intl.string(M.t.LQVQIq);
-        case b.gD.PREMIUM_GROUP_MONTH:
+        case D.gD.PREMIUM_GROUP_MONTH:
             return M.intl.formatToPlainString(w.default.LwdrNi, { premiumGroupProductName: (0, v.DP)() });
-        case b.gD.PREMIUM_YEAR_TIER_2:
+        case D.gD.PREMIUM_YEAR_TIER_2:
             return n ? M.intl.string(M.t.cRCCJ3) : M.intl.string(M.t["0nfg1x"]);
-        case b.gD.PREMIUM_3_MONTH_TIER_2:
-        case b.gD.PREMIUM_6_MONTH_TIER_2:
+        case D.gD.PREMIUM_3_MONTH_TIER_2:
+        case D.gD.PREMIUM_6_MONTH_TIER_2:
             return M.intl.formatToPlainString(M.t.BCD4fT, { intervalCount: t.intervalCount });
-        case b.gD.NONE_MONTH:
-        case b.gD.NONE_YEAR:
-        case b.gD.NONE_3_MONTH:
-        case b.gD.NONE_6_MONTH:
-        case b.gD.PREMIUM_MONTH_GUILD:
-        case b.gD.PREMIUM_YEAR_GUILD:
-        case b.gD.PREMIUM_3_MONTH_GUILD:
-        case b.gD.PREMIUM_6_MONTH_GUILD:
+        case D.gD.NONE_MONTH:
+        case D.gD.NONE_YEAR:
+        case D.gD.NONE_3_MONTH:
+        case D.gD.NONE_6_MONTH:
+        case D.gD.PREMIUM_MONTH_GUILD:
+        case D.gD.PREMIUM_YEAR_GUILD:
+        case D.gD.PREMIUM_3_MONTH_GUILD:
+        case D.gD.PREMIUM_6_MONTH_GUILD:
             return M.intl.string(M.t.eUEeCt);
     }
     let r = Error("User is purchasing an unsupported plan");
@@ -959,17 +959,17 @@ function ey(e) {
         n = g.A.get(t);
     return (s()(null != n, "Missing subscriptionPlan"), { intervalType: n.interval, intervalCount: n.intervalCount });
 }
-function eb() {
+function eD() {
     let e = P.Yr.USD;
     try {
-        e = B(b.gD.PREMIUM_MONTH_TIER_2, !1, !1, void 0, !1).currency;
+        e = B(D.gD.PREMIUM_MONTH_TIER_2, !1, !1, void 0, !1).currency;
     } catch {}
     return e;
 }
-function eD(e) {
-    let { intervalType: t = b.WT.MONTH, intervalCount: n = 1, capitalize: i = !1 } = e;
+function eb(e) {
+    let { intervalType: t = D.WT.MONTH, intervalCount: n = 1, capitalize: i = !1 } = e;
     switch (t) {
-        case b.WT.DAY:
+        case D.WT.DAY:
             if (n >= 7 && n % 7 == 0)
                 return i
                     ? M.intl.formatToPlainString(M.t.fRNBRX, { weeks: n / 7 })
@@ -977,11 +977,11 @@ function eD(e) {
             return i
                 ? M.intl.formatToPlainString(M.t["6Cdzoy"], { days: n })
                 : M.intl.formatToPlainString(M.t["kbBj/h"], { days: n });
-        case b.WT.MONTH:
+        case D.WT.MONTH:
             return i
                 ? M.intl.formatToPlainString(M.t.x5MgxS, { months: n })
                 : M.intl.formatToPlainString(M.t["4SEnCZ"], { months: n });
-        case b.WT.YEAR:
+        case D.WT.YEAR:
             return i
                 ? M.intl.formatToPlainString(M.t["h+63yl"], { years: n })
                 : M.intl.formatToPlainString(M.t["9DFiHk"], { years: n });
@@ -990,16 +990,16 @@ function eD(e) {
     }
 }
 function ev(e) {
-    let { intervalType: t = b.WT.MONTH, intervalCount: n = 1 } = e,
-        i = eb(),
-        r = (0, D.$g)(0, i, { maximumFractionDigits: 0, minimumFractionDigits: 0 });
+    let { intervalType: t = D.WT.MONTH, intervalCount: n = 1 } = e,
+        i = eD(),
+        r = (0, b.$g)(0, i, { maximumFractionDigits: 0, minimumFractionDigits: 0 });
     switch (t) {
-        case b.WT.DAY:
+        case D.WT.DAY:
             if (n >= 7 && n % 7 == 0) return M.intl.formatToPlainString(M.t.C6i5Jt, { weeks: n / 7, price: r });
             return M.intl.formatToPlainString(M.t.cR9ifw, { days: n, price: r });
-        case b.WT.MONTH:
+        case D.WT.MONTH:
             return M.intl.formatToPlainString(M.t["8FZfNo"], { months: n, price: r });
-        case b.WT.YEAR:
+        case D.WT.YEAR:
             return M.intl.formatToPlainString(M.t.xzAcST, { years: n, price: r });
         default:
             throw Error("Unsupported interval duration.");
@@ -1013,9 +1013,9 @@ function eP(e, t) {
     return null;
 }
 function eM(e) {
-    let { intervalType: t = b.WT.MONTH, intervalCount: n = 1, capitalize: i = !1 } = e;
+    let { intervalType: t = D.WT.MONTH, intervalCount: n = 1, capitalize: i = !1 } = e;
     switch (t) {
-        case b.WT.DAY:
+        case D.WT.DAY:
             if (n >= 7 && n % 7 == 0)
                 return i
                     ? M.intl.formatToPlainString(M.t.iVZYyl, { weeks: n / 7 })
@@ -1023,11 +1023,11 @@ function eM(e) {
             return i
                 ? M.intl.formatToPlainString(M.t.jzH70Z, { days: n })
                 : M.intl.formatToPlainString(M.t["k2UNz+"], { days: n });
-        case b.WT.MONTH:
+        case D.WT.MONTH:
             return i
                 ? M.intl.formatToPlainString(M.t.erUSmA, { months: n })
                 : M.intl.formatToPlainString(M.t.kridzK, { months: n });
-        case b.WT.YEAR:
+        case D.WT.YEAR:
             return i
                 ? M.intl.formatToPlainString(M.t.IfYQVC, { years: n })
                 : M.intl.formatToPlainString(M.t.PClsrw, { years: n });
@@ -1051,7 +1051,7 @@ function ew(e, t) {
 }
 function eG(e, t) {
     let n = [],
-        i = (e.renewalMutations?.items ?? e.items).find((e) => b.JM.has(e.planId));
+        i = (e.renewalMutations?.items ?? e.items).find((e) => D.JM.has(e.planId));
     return (
         null != i && n.push(i),
         n.push(...t),
@@ -1062,7 +1062,7 @@ function eG(e, t) {
     );
 }
 function ex(e) {
-    return e.filter((e) => !b.JM.has(e.planId));
+    return e.filter((e) => !D.JM.has(e.planId));
 }
 function ek(e, t, n, i) {
     if (!i.has(t))
@@ -1079,13 +1079,13 @@ function ek(e, t, n, i) {
     return a.filter((e) => 0 !== e.quantity);
 }
 function eF(e, t) {
-    return ek(e, t, 1, b.JM);
+    return ek(e, t, 1, D.JM);
 }
 function eB(e, t, n) {
-    return ek(e, n, t, b.pW);
+    return ek(e, n, t, D.pW);
 }
 function eV(e) {
-    let t = e.find((e) => !("id" in e)) ?? e.find((e) => b.JM.has(e.planId));
+    let t = e.find((e) => !("id" in e)) ?? e.find((e) => D.JM.has(e.planId));
     if (null != t) {
         let n = g.A.get(t.planId);
         (s()(null != n, "Missing plan"),
@@ -1101,21 +1101,21 @@ function eV(e) {
     return e;
 }
 function eH(e) {
-    return null == e ? null : e.items.find((e) => b.pW.has(e.planId));
+    return null == e ? null : e.items.find((e) => D.pW.has(e.planId));
 }
 function ej(e) {
     let t = null != e ? F(e) : null;
     return null != t ? el(t.planId) : null;
 }
 function eW(e, t) {
-    let n = (0, D.$g)(e.amount, e.currency),
+    let n = (0, b.$g)(e.amount, e.currency),
         i = q(t);
     return `${n}/${i}`;
 }
 function eY(e) {
     let t = "interval_count" in e ? e.interval_count : e.intervalCount,
         n = j(e.id);
-    return (0, D.CE)((0, D.$g)(n.amount, n.currency), e.interval, t);
+    return (0, b.CE)((0, b.$g)(n.amount, n.currency), e.interval, t);
 }
 function eK(e) {
     return e;
@@ -1125,13 +1125,13 @@ function e$(e) {
 }
 function ez(e) {
     var t;
-    let n = b.Eg;
+    let n = D.Eg;
     if (null != (t = e) && "trialId" in t)
         switch (e.trialId) {
-            case b.Tt:
-                return b.h7;
-            case b.yo:
-                return b.CA;
+            case D.Tt:
+                return D.h7;
+            case D.yo:
+                return D.CA;
         }
     else;
     return n;
@@ -1144,13 +1144,13 @@ function eq(e) {
 }
 function eQ(e) {
     return e.reduce((e, t) => {
-        let [n, i] = b.NL[t],
+        let [n, i] = D.NL[t],
             r = 1;
         switch (n) {
-            case b.T.HOUR:
+            case D.T.HOUR:
                 r = 1;
                 break;
-            case b.T.DAY:
+            case D.T.DAY:
                 r = 24;
         }
         return e + r * i;
@@ -1158,12 +1158,12 @@ function eQ(e) {
 }
 function eJ(e) {
     let { subscriptionPlan: t, isGift: n = !1, priceOptions: i = {} } = e,
-        r = b.En[t.skuId];
+        r = D.En[t.skuId];
     return null == r ? null : j(r, !1, n, i);
 }
 function eZ(e) {
     let { planId: t, isGift: n, priceOptions: i, subscriptionPlan: r } = e,
-        a = b.XE[t];
+        a = D.XE[t];
     if (null != r) {
         let e = e1(r, n, i);
         null != e && (a = e);
@@ -1172,10 +1172,10 @@ function eZ(e) {
 }
 function e0(e) {
     let { subscriptionPlan: t, isGift: n = !1, priceOptions: i = {} } = e;
-    if (t.interval === b.WT.DAY || (t.interval === b.WT.MONTH && 1 === t.intervalCount)) return null;
+    if (t.interval === D.WT.DAY || (t.interval === D.WT.MONTH && 1 === t.intervalCount)) return null;
     let r = eJ({ subscriptionPlan: t, isGift: n, priceOptions: i });
     if (null == r) return null;
-    let a = t.interval === b.WT.MONTH ? t.intervalCount : 12 * t.intervalCount;
+    let a = t.interval === D.WT.MONTH ? t.intervalCount : 12 * t.intervalCount;
     return r.amount * a;
 }
 function e1(e) {
@@ -1184,7 +1184,7 @@ function e1(e) {
         i = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
         r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
         { interval: a, intervalCount: s } = e;
-    if (a !== b.WT.MONTH && a !== b.WT.YEAR) return;
+    if (a !== D.WT.MONTH && a !== D.WT.YEAR) return;
     let l = et(a, s);
     if (!(l <= 1)) {
         try {
@@ -1208,7 +1208,7 @@ function e2(e) {
 function e3(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
         n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-    if (e.interval !== b.WT.YEAR) return null;
+    if (e.interval !== D.WT.YEAR) return null;
     let i = j(e.id, !1, t, n);
     return 0 === i.amount ? null : { amount: Math.round(i.amount / 12), currency: i.currency };
 }
@@ -1226,7 +1226,7 @@ let e5 = Object.freeze({
     getPrice: j,
     getDefaultPrice: B,
     getInterval: function (e) {
-        let t = b.hd[e];
+        let t = D.hd[e];
         if (null != t) return { intervalType: t.interval, intervalCount: t.intervalCount };
         let n = Error("Unsupported plan");
         throw ((0, S.pM)(n, { tags: { planId: e } }), n);
@@ -1238,39 +1238,39 @@ let e5 = Object.freeze({
     getDisplayName: J,
     getPremiumPlanOptions: es,
     formatInterval: function (e) {
-        if (e === b.WT.YEAR) return M.intl.string(M.t.tfqrhj);
-        if (e === b.WT.MONTH) return M.intl.string(M.t.FPybU7);
+        if (e === D.WT.YEAR) return M.intl.string(M.t.tfqrhj);
+        if (e === D.WT.MONTH) return M.intl.string(M.t.FPybU7);
         throw Error(`Invalid interval type: ${e}`);
     },
     getPlanDescription: ei,
     isPremiumSku: function (e) {
-        return e === b.pe.TIER_0 || e === b.pe.TIER_1 || e === b.pe.TIER_2;
+        return e === D.pe.TIER_0 || e === D.pe.TIER_1 || e === D.pe.TIER_2;
     },
     getIntervalMonths: et,
     getUserMaxFileSize: function (e) {
         if (null == e) return y.TbF;
         if (e.isStaff() && !O.A.hasPremiumTypeOverride(e)) return y.mu;
         if (null != e.premiumType && (0, i.ki)(e))
-            return e.premiumType === b.PremiumTypes.TIER_2
+            return e.premiumType === D.PremiumTypes.TIER_2
                 ? (0, L.ew)({ location: "getUserMaxFileSize" })
-                : e.premiumType === b.PremiumTypes.TIER_0 && R.getConfig({ location: "getUserMaxFileSize" }).enabled
-                  ? b.ks
-                  : b.f5[e.premiumType].fileSize;
+                : e.premiumType === D.PremiumTypes.TIER_0 && R.getConfig({ location: "getUserMaxFileSize" }).enabled
+                  ? D.ks
+                  : D.f5[e.premiumType].fileSize;
         return y.TbF;
     },
     getSkuIdForPlan: el,
     getSkuIdForPremiumType: function (e) {
         switch (e) {
-            case b.PremiumTypes.TIER_0:
-                return b.pe.TIER_0;
-            case b.PremiumTypes.TIER_1:
-                return b.pe.TIER_1;
-            case b.PremiumTypes.TIER_2:
-                return b.pe.TIER_2;
+            case D.PremiumTypes.TIER_0:
+                return D.pe.TIER_0;
+            case D.PremiumTypes.TIER_1:
+                return D.pe.TIER_1;
+            case D.PremiumTypes.TIER_2:
+                return D.pe.TIER_2;
         }
     },
     getNumIncludedPremiumGuildSubscriptionSlots: function (e) {
-        return 2 * (Q(e) === b.PremiumTypes.TIER_2);
+        return 2 * (Q(e) === D.PremiumTypes.TIER_2);
     },
     getBillingInformationString: function (e, t) {
         let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
@@ -1281,7 +1281,7 @@ let e5 = Object.freeze({
                     : {
                           isFractionalPremiumActive: !1,
                           fetched: !0,
-                          fractionalState: b.xc.NONE,
+                          fractionalState: D.xc.NONE,
                           startsAt: o()(0),
                           endsAt: o()(0),
                           currentEntitlementId: "",
@@ -1290,14 +1290,14 @@ let e5 = Object.freeze({
                       },
             a = null !== n && e.status === y.Dmq.PAST_DUE ? n : t,
             s = i
-                ? (0, D.$g)(
+                ? (0, b.$g)(
                       a.invoiceItems
-                          .filter((e) => b.VY.has(e.subscriptionPlanId))
+                          .filter((e) => D.VY.has(e.subscriptionPlanId))
                           .map((e) => e.amount)
                           .reduce((e, t) => t + e, 0),
                       a.currency,
                   )
-                : (0, D.$g)(a.total, a.currency);
+                : (0, b.$g)(a.total, a.currency);
         if (I.default.getCurrentUser()?.isOnReverseTrial()) {
             let t = null != r.currentEntitlementEndsAt ? r.currentEntitlementEndsAt.toDate() : e.currentPeriodEnd;
             return M.intl.format(M.t["7ZS2m1"], { trialEnd: t });
@@ -1306,7 +1306,7 @@ let e5 = Object.freeze({
         if (e.status === y.Dmq.PAUSE_PENDING)
             return M.intl.format(M.t.uBLUGU, { pauseDate: e.currentPeriodEnd, resumeDate: e.pauseEndsAt });
         if (e.status === y.Dmq.PAUSED)
-            return r.fractionalState !== b.xc.NONE
+            return r.fractionalState !== D.xc.NONE
                 ? M.intl.format(M.t.Q18lRK, { renewalDate: r.endsAt.toDate(), price: s })
                 : null == e.pauseEndsAt
                   ? i

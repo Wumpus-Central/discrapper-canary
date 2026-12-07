@@ -107,7 +107,7 @@ function y(e, t) {
             O(i, { method: t, isNewTab: !1, focused: !0 }),
             N(i, n)));
 }
-function b(e, t) {
+function D(e, t) {
     s.Ay.trackWithMetadata(g.HAw.CHANNEL_TAB_PIN_TOGGLED, { ...C(e), source: t, pinned: e.pinned });
 }
 n.d(
@@ -184,7 +184,7 @@ n.d(
             let i = p.A.getTabs().find((t) => t.id === e)?.pinned;
             r.h.dispatch({ type: "CHANNEL_TABS_SET_PINNED", tabId: e, pinned: t });
             let a = p.A.getTabs().find((t) => t.id === e);
-            null != a && i !== a.pinned && b(a, n);
+            null != a && i !== a.pinned && D(a, n);
         },
         TC: function (e) {
             let t = p.A.getTabs();
@@ -222,7 +222,7 @@ n.d(
                 a.some((e) => e.id === s.id) ||
                 O(s, { method: "page_navigation", isNewTab: !0, focused: !0 });
         },
-        bi: b,
+        bi: D,
         f5: function (e, t) {
             let n = p.A.getTabs().find((t) => t.id === e);
             if (null == n) return;

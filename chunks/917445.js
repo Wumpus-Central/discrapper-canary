@@ -52,10 +52,10 @@ function A(e, t) {
         L = null == h ? null == g : null == T,
         y = !L && (N || (null == C && u) || (null == O && A) || (null == R && _));
     if (!L && !y) return Promise.resolve();
-    let b = null != h ? T?.profileEffect : g?.profileEffect;
-    null != b && (0, s.RE)(b.skuId);
-    let D = null != h ? T?.profileFrame : g?.profileFrame;
-    (null != D && (0, s.RE)(D.skuId), null != t && (0, a.l0)(t));
+    let D = null != h ? T?.profileEffect : g?.profileEffect;
+    null != D && (0, s.RE)(D.skuId);
+    let b = null != h ? T?.profileFrame : g?.profileFrame;
+    (null != b && (0, s.RE)(b.skuId), null != t && (0, a.l0)(t));
     let v = {
             type: n,
             withMutualGuilds: u,

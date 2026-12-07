@@ -22,13 +22,13 @@ var i = n(477900),
     j = n(312130),
     y = n(661943),
     C = n(73153),
-    T = n(998979),
-    b = n(276983),
+    b = n(998979),
+    T = n(276983),
     _ = n(947980);
 function w(e) {
     let t = e.application_id;
     return (e.overlay_widget?.device_permissions ?? []).filter(
-        (e) => (0, b.de)(e) && "granted" !== T.A.getDecision(t, e),
+        (e) => (0, T.de)(e) && "granted" !== b.A.getDecision(t, e),
     );
 }
 async function N(e) {

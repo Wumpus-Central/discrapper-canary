@@ -24,8 +24,8 @@ let m = [],
     R = [],
     L = !1,
     y = [],
-    b = a().chain(m),
     D = a().chain(m),
+    b = a().chain(m),
     v = new Set(),
     P = new Set();
 function M(e) {
@@ -51,8 +51,8 @@ function w() {
         (C = s.n.MATCH_SOME),
         (O = 0),
         (y = []),
-        (b = a().chain(m)),
         (D = a().chain(m)),
+        (b = a().chain(m)),
         P.clear(),
         v.clear());
 }
@@ -75,8 +75,8 @@ function x(e) {
         0 !== v.size && ((y = y.filter((e) => !v.has(e))), v.clear()),
         0 !== P.size && ((y = Array.from(new Set([...y, ...P]))), P.clear()),
         (e?.refreshThreadIds || e?.sortThreadIds) &&
-            ((D = a().chain(y).sort(U(l.T.LATEST_ACTIVITY))), (b = a().chain(y).sort(U(l.T.CREATION_DATE)))));
-    let o = (N === l.T.LATEST_ACTIVITY ? D : b).value(),
+            ((b = a().chain(y).sort(U(l.T.LATEST_ACTIVITY))), (D = a().chain(y).sort(U(l.T.CREATION_DATE)))));
+    let o = (N === l.T.LATEST_ACTIVITY ? b : D).value(),
         d = (R =
             0 === S.size
                 ? o

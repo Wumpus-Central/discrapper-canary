@@ -24,7 +24,7 @@ var i,
     R = n(268814),
     L = (((i = {}).SMALL = "small"), (i.MEDIUM = "medium"), (i.LARGE = "large"), (i.DYNAMIC = "dynamic"), i);
 let y = Object.freeze({ small: R.EX, medium: R.Y, large: R.as, dynamic: null });
-var b = (((r = {}).DEFAULT = "default"), (r.SUBTLE = "subtle"), r);
+var D = (((r = {}).DEFAULT = "default"), (r.SUBTLE = "subtle"), r);
 n.d(
     t,
     {},
@@ -76,11 +76,11 @@ n.d(
                 { type: c.ImpressionTypes.PAGE, name: c.ImpressionNames.MODAL_ROOT_LEGACY, properties: { variant: S } },
                 { omitFromImpressionStack: !0 },
             );
-            let { reducedMotion: b } = s.useContext(E.C),
-                D = (0, A.z)(
+            let { reducedMotion: D } = s.useContext(E.C),
+                b = (0, A.z)(
                     {
                         opacity: +!!L,
-                        transform: L || b.enabled || "subtle" === m ? "scale(1)" : "scale(0.7)",
+                        transform: L || D.enabled || "subtle" === m ? "scale(1)" : "scale(0.7)",
                         config: { duration: 200, easing: u.A.Easing.out(u.A.Easing.quad), clamp: !0 },
                         onRest: I,
                     },
@@ -104,13 +104,13 @@ n.d(
                     children: (0, a.jsx)(d.animated.div, {
                         className: o()(l, R.zr, y[i], { [R.z]: _, [R.vl]: !h }),
                         ref: v,
-                        style: D,
+                        style: b,
                         children: (0, a.jsx)(f.xp, { containerRef: v, children: n }),
                     }),
                 }),
             });
         },
-        WM: b,
+        WM: D,
         jl: function (e) {
             return (0, a.jsx)(S.A, {
                 grow: 0,

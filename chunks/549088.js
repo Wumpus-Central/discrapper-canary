@@ -42,8 +42,8 @@ var E = n(815390),
     R = n(486020),
     L = n(188567),
     y = n(998218),
-    b = n(321987),
-    D = n(652215),
+    D = n(321987),
+    b = n(652215),
     v = n(792996),
     P = n(6612);
 function M(e) {
@@ -79,27 +79,27 @@ function w(e) {
             t?.id != null &&
                 ((0, T.u)(t?.id),
                 s?.(),
-                O.default.track(D.HAw.OAUTH2_AUTHORIZE_SUCCESS_GO_TO_GUILD_CLICKED, {
+                O.default.track(b.HAw.OAUTH2_AUTHORIZE_SUCCESS_GO_TO_GUILD_CLICKED, {
                     application_id: n?.id,
                     guild_id: t?.id,
                 }));
         }, [s, n?.id, t?.id]),
         o = m.h.getField("entrypoint"),
         c = r.useCallback(() => {
-            (s?.(), O.default.track(D.HAw.OAUTH2_AUTHORIZE_SUCCESS_CLOSE_CLICKED, { application_id: n?.id }));
+            (s?.(), O.default.track(b.HAw.OAUTH2_AUTHORIZE_SUCCESS_CLOSE_CLICKED, { application_id: n?.id }));
         }, [s, n?.id]),
-        u = window.location.pathname.startsWith(D.BVt.APPLICATION_DIRECTORY),
+        u = window.location.pathname.startsWith(b.BVt.APPLICATION_DIRECTORY),
         _ = r.useCallback(() => {
             n?.id != null &&
                 (s?.(),
                 null != o && (0, g.pX)(""),
                 setImmediate(() => {
-                    (L._.dispatchToLastSubscribed(D.jej.OPEN_APP_LAUNCHER, { applicationId: n.id }),
-                        O.default.track(D.HAw.OAUTH2_AUTHORIZE_SUCCESS_OPEN_APP_CLICKED, { application_id: n.id }));
+                    (L._.dispatchToLastSubscribed(b.jej.OPEN_APP_LAUNCHER, { applicationId: n.id }),
+                        O.default.track(b.HAw.OAUTH2_AUTHORIZE_SUCCESS_OPEN_APP_CLICKED, { application_id: n.id }));
                 }));
         }, [n?.id, s, o]),
         E = (0, d.bG)([C.Ay, S.A], () => S.A.getChannel(C.Ay.getChannelId())),
-        A = (0, d.bG)([N.A], () => N.A.can(D.xBc.SEND_MESSAGES, E)),
+        A = (0, d.bG)([N.A], () => N.A.can(b.xBc.SEND_MESSAGES, E)),
         f = null != t,
         h = null == t && A && (!u || null != o),
         I = [];
@@ -116,14 +116,14 @@ function w(e) {
                     onClick: l,
                 }),
             h && I.push({ variant: "primary", text: v.intl.string(v.t["0cCDKP"]), onClick: _ })),
-        (0, i.jsx)(b.f, { ...a, actions: I, children: (0, i.jsx)(G, { guild: t, application: n, ...a }) })
+        (0, i.jsx)(D.f, { ...a, actions: I, children: (0, i.jsx)(G, { guild: t, application: n, ...a }) })
     );
 }
 function G(e) {
     let { guild: t, application: n, ...a } = e,
         s = v.intl.string(v.t.se5gLj);
     r.useEffect(() => {
-        O.default.track(D.HAw.OAUTH2_AUTHORIZE_SUCCESS_VIEWED, { application_id: n?.id });
+        O.default.track(b.HAw.OAUTH2_AUTHORIZE_SUCCESS_VIEWED, { application_id: n?.id });
     }, [n?.id]);
     let l = r.useMemo(
             () =>
@@ -141,12 +141,12 @@ function x(e) {
     let { application: t, ...n } = e,
         { onClose: a } = n;
     r.useEffect(() => {
-        O.default.track(D.HAw.OAUTH2_AUTHORIZE_SUCCESS_VIEWED, { application_id: t.id });
+        O.default.track(b.HAw.OAUTH2_AUTHORIZE_SUCCESS_VIEWED, { application_id: t.id });
     }, [t.id]);
     let s = r.useCallback(() => {
-        (a?.(), O.default.track(D.HAw.OAUTH2_AUTHORIZE_SUCCESS_CLOSE_CLICKED, { application_id: t.id }));
+        (a?.(), O.default.track(b.HAw.OAUTH2_AUTHORIZE_SUCCESS_CLOSE_CLICKED, { application_id: t.id }));
     }, [a, t.id]);
-    return (0, i.jsx)(b.f, {
+    return (0, i.jsx)(D.f, {
         ...n,
         actions: [{ variant: "primary", text: v.intl.string(v.t["31Bci5"]), onClick: s }],
         children: (0, i.jsxs)("div", {
@@ -180,7 +180,7 @@ function x(e) {
     });
 }
 function k(e) {
-    return (0, i.jsx)(b.f, {
+    return (0, i.jsx)(D.f, {
         ...e,
         title: v.intl.string(v.t.j2d6Km),
         subtitle: v.intl.string(v.t["/B7kXy"]),
@@ -192,9 +192,9 @@ function F(e) {
 }
 function B() {
     let e = (0, o.zy)();
-    return (0, i.jsx)(b.$, {
+    return (0, i.jsx)(D.$, {
         removeChildWrapper: !0,
-        children: (0, i.jsx)(b.f, {
+        children: (0, i.jsx)(D.f, {
             transitionState: E.i.ENTERED,
             hideHeader: !0,
             children: (0, i.jsx)(G, {
@@ -210,14 +210,14 @@ function V(e) {
     r.useEffect(() => {
         if (null == t || "" === t.search) return;
         let e = null != document.referrer && "" !== document.referrer ? y.A.toURLSafe(document.referrer) : null;
-        (null == e || e.host !== window.location.host || e.pathname !== D.BVt.OAUTH2_AUTHORIZE) &&
-            (0, g.pX)(D.BVt.INDEX);
+        (null == e || e.host !== window.location.host || e.pathname !== b.BVt.OAUTH2_AUTHORIZE) &&
+            (0, g.pX)(b.BVt.INDEX);
     }, [t]);
     let n = null != t ? (0, l.qg)(t.search) : {},
         a = n.error_description ?? n.error ?? v.intl.string(v.t.mqn873);
-    return (0, i.jsx)(b.$, {
+    return (0, i.jsx)(D.$, {
         removeChildWrapper: !0,
-        children: (0, i.jsx)(b.f, {
+        children: (0, i.jsx)(D.f, {
             transitionState: E.i.ENTERED,
             hideHeader: !0,
             children: (0, i.jsx)(F, { message: a, showsCloseWindowText: !0 }),

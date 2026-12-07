@@ -121,7 +121,7 @@ class y extends s.Ay.Store {
         });
     }
 }
-let b = new y(o.h, {
+let D = new y(o.h, {
     LOGOUT: function () {
         f = !1;
     },
@@ -158,4 +158,4 @@ let b = new y(o.h, {
         I = {};
     },
 });
-n.d(t, {}, { A: b });
+n.d(t, {}, { A: D });

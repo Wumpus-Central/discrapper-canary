@@ -44,16 +44,16 @@ function y(e) {
     let t = O.get(e);
     null == t ? h(e) : (O.delete(e), L(t), null != t.mainFrameId && h(t.mainFrameId));
 }
-function b(e, t, n) {
+function D(e, t, n) {
     let i = n.performance.timeOrigin - performance.timeOrigin;
     ((t.overlayWindow = new WeakRef(n)),
         (t.overlayFrameId = n.requestAnimationFrame((t) => R(e, t + i))),
         (t.mainFrameId = null));
 }
-function D(e, t) {
+function b(e, t) {
     let n = C--,
         i = { callback: e, overlayWindow: null, overlayFrameId: null, mainFrameId: null };
-    return (b(n, i, t), O.set(n, i), n);
+    return (D(n, i, t), O.set(n, i), n);
 }
 function v(e) {
     if (!N) return f(e);
@@ -68,13 +68,13 @@ function M(e) {
     try {
         let t = P();
         if (null == t) return ((g = "OverlayNotAvailable"), v(e));
-        if (N && !l.A.isVisible()) return ((g = "MainWindowHidden"), D(e, t));
+        if (N && !l.A.isVisible()) return ((g = "MainWindowHidden"), b(e, t));
         if (!S) return ((g = "MainWindowFocused"), v(e));
         if (!m(!0)) return ((g = "NoOverlayRendering"), v(e));
         let n = null !== _.A.getFocusedRunningGame(),
             i = l.A.isFocused((0, o.Q2)(t));
         if ((l.A.isFocused() && A.error("Main window is reported as focused when it should not be!"), n || i))
-            return ((g = n ? "OverlayGameFocused" : "OverlayWindowFocused"), D(e, t));
+            return ((g = n ? "OverlayGameFocused" : "OverlayWindowFocused"), b(e, t));
     } catch (e) {
         (A.error("RAF redirect failed, falling back to original. Cause:", e),
             (0, d.pj)(e, u.default.getOverlayMethod(_.A.getTargetPID())));
@@ -99,7 +99,7 @@ function x() {
     let e = P();
     null != e &&
         O.forEach((t, n) => {
-            null != t.mainFrameId && (h(t.mainFrameId), b(n, t, e));
+            null != t.mainFrameId && (h(t.mainFrameId), D(n, t, e));
         });
 }
 function k(e) {

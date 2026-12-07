@@ -27,11 +27,11 @@ let I = [],
     R = [],
     L = new Set(),
     y = null,
-    b = [],
-    D = new a.A({ computeBonus: () => 100, lookupKey: (e) => e, afterCompute: () => {}, numFrequentlyItems: 10 });
+    D = [],
+    b = new a.A({ computeBonus: () => 100, lookupKey: (e) => e, afterCompute: () => {}, numFrequentlyItems: 10 });
 function v() {
-    let e = new Set(D.frequently);
-    for (let t of Object.keys(D.usageHistory)) e.has(t) || delete D.usageHistory[t];
+    let e = new Set(b.frequently);
+    for (let t of Object.keys(b.usageHistory)) e.has(t) || delete b.usageHistory[t];
 }
 function P(e) {
     var t;
@@ -39,7 +39,7 @@ function P(e) {
         ? (L.add(e.id), !1)
         : (L.delete(e.id),
           !("channel" !== e.kind || (0, f.jq)(e.channelId)) &&
-              ((t = e.channelId), D.track(t), v(), (R = R.filter((e) => e.channelId !== t)), !0));
+              ((t = e.channelId), b.track(t), v(), (R = R.filter((e) => e.channelId !== t)), !0));
 }
 function M(e) {
     return (t) => {
@@ -179,7 +179,7 @@ let J = {},
     Z = null;
 function ee() {
     let e = {};
-    for (let [t, { totalUses: n, recentUses: i }] of Object.entries(D.usageHistory))
+    for (let [t, { totalUses: n, recentUses: i }] of Object.entries(b.usageHistory))
         e[t] = { totalUses: n, recentUses: i };
     return { tabs: I, activeTabId: p, openedChannels: e };
 }
@@ -206,7 +206,7 @@ function et(e) {
         (m = null),
         (L = new Set()),
         (R = []),
-        D.overwriteHistory(
+        b.overwriteHistory(
             (function (e) {
                 let t = {};
                 if (null == e || "object" != typeof e) return t;
@@ -278,8 +278,8 @@ class ei extends i.Ay.PersistedStore {
         return R;
     }
     getFrequentlyOpenedChannelIds() {
-        let e = D.frequently;
-        return (e !== y && ((y = e), (b = e.filter((e) => (D.usageHistory[e]?.totalUses ?? 0) >= 2))), b);
+        let e = b.frequently;
+        return (e !== y && ((y = e), (D = e.filter((e) => (b.usageHistory[e]?.totalUses ?? 0) >= 2))), D);
     }
     getMaxTabs() {
         return h();

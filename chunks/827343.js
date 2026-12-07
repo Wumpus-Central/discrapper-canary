@@ -60,19 +60,19 @@ let y = r()((e, t, n) => {
             rtc_connection_id: h.A.getRTCConnectionId(),
         });
     }, 300),
-    b = {
+    D = {
         isNotSupported: () => !1,
         enable: (e) => Promise.resolve(!0),
         trackToggleSelfMute(e) {},
         trackToggleSelfDeaf(e) {},
     },
-    { enable: D, isNotSupported: v, trackToggleSelfMute: P, trackToggleSelfDeaf: M } = (b = n(401124));
+    { enable: b, isNotSupported: v, trackToggleSelfMute: P, trackToggleSelfDeaf: M } = (D = n(401124));
 n.d(
     t,
     {},
     {
         default: {
-            enable: D,
+            enable: b,
             toggleSelfMute() {
                 let {
                     context: e = N.x.DEFAULT,

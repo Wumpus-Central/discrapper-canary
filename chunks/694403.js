@@ -128,10 +128,10 @@ let R = {
             R = E.whitespaceSanitized,
             L = A.fullySanitized,
             y = h.fullySanitized,
-            b = L.trim();
-        if (0 === R.trim().length || 0 === b.length) return u();
-        let D = O(o().unescapeUrl(s));
-        if (null == D || (0, d.F9)(l)) return u();
+            D = L.trim();
+        if (0 === R.trim().length || 0 === D.length) return u();
+        let b = O(o().unescapeUrl(s));
+        if (null == b || (0, d.F9)(l)) return u();
         let v = { ...n, allowEscape: !1, parseInlineCodeChildContent: !0 },
             P = { foundNestedMaskedLink: !1 },
             M = { ...v, maskedLinkValidation: P },
@@ -192,7 +192,7 @@ let R = {
         let H = r().pick(t.rules, U),
             j = o().parserFor(H)(A.whitespaceSanitized, v),
             W = h.whitespaceSanitized,
-            { target: Y } = D;
+            { target: Y } = b;
         return { content: j, target: Y, title: W };
     },
 };

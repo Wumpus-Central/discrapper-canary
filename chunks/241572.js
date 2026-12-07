@@ -1,4 +1,4 @@
-(n.d(t, { A: () => b }), n(205816));
+(n.d(t, { A: () => D }), n(205816));
 var i = n(435558),
     r = n.n(i),
     a = n(855986),
@@ -278,7 +278,7 @@ class y extends a.Ay.PersistedStore {
         return Math.floor((performance.now() - m) / 1e3);
     }
 }
-let b = new y(s.h, {
+let D = new y(s.h, {
     BILLING_USER_OFFER_FETCH_START: function () {
         T.isFetching = !0;
     },

@@ -3,10 +3,10 @@
     UI: () => C,
     CD: () => S,
     wd: () => L,
-    am: () => D,
+    am: () => b,
     Wn: () => R,
     Tu: () => y,
-    vP: () => b,
+    vP: () => D,
     un: () => v,
     pT: () => P,
     nR: () => M,
@@ -227,7 +227,7 @@ function y(e) {
         voice_channel_id: A,
     });
 }
-function b(e) {
+function D(e) {
     let { guildId: t, channelId: n, analyticsLocations: i, badgeId: s, badgeAction: l, position: o, userId: d } = e,
         c = null != s && null != d ? a.Ay.getBadgeById(s, d)?.current_tier : void 0;
     E.default.track(m.HAw.USER_PROFILE_BADGE_ACTION, {
@@ -242,7 +242,7 @@ function b(e) {
         position: o,
     });
 }
-function D(e) {
+function b(e) {
     let { displayProfile: t, isProfileOpen: n } = e,
         r = t?.userId,
         a =

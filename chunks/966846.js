@@ -25,11 +25,11 @@ let p = [I.Hi.AUTHENTICATION_FAILED, I.Hi.NOT_ENTITLED],
     R = new Map(),
     L = !1,
     y = null;
-function b() {
+function D() {
     let e = { queue: g, paused: S, userActions: Array.from(R) };
     s.w.set(m, e);
 }
-function D() {
+function b() {
     let e = g[0];
     if (null != e) {
         let { comboId: t, action: n } = e,
@@ -56,16 +56,16 @@ function P(e, t, n, i) {
         s = T.indexOf(r);
     -1 !== s && T.splice(s, 1);
     let l = v(e, t);
-    (0 !== l && (n ? -1 === l && (g.push(a), D()) : (l > 0 && g.splice(l, 1), g.unshift(a), D())),
+    (0 !== l && (n ? -1 === l && (g.push(a), b()) : (l > 0 && g.splice(l, 1), g.unshift(a), b())),
         !n && S && E.A.resume(),
-        b());
+        D());
 }
 function M(e, t) {
     let n = (0, _.gW)(e, t),
         i = T.indexOf(n);
     -1 !== i && T.splice(i, 1);
     let r = v(e, t);
-    (-1 !== r && (g.splice(r, 1), b()), D());
+    (-1 !== r && (g.splice(r, 1), D()), b());
 }
 function U(e, t) {
     let n = (0, _.gW)(e, t),
@@ -137,7 +137,7 @@ let k = new x(l.h, {
         let { applicationId: t, branchId: n } = e,
             i = v(t, n);
         if (i < 1) return !1;
-        (g.splice(0, 0, g.splice(i, 1)[0]), D(), S && E.A.resume(), b());
+        (g.splice(0, 0, g.splice(i, 1)[0]), b(), S && E.A.resume(), D());
     },
     DISPATCH_APPLICATION_REMOVE_FINISHED: function (e) {
         let { applicationId: t, branchId: n } = e;
@@ -145,7 +145,7 @@ let k = new x(l.h, {
     },
     DISPATCH_APPLICATION_STATE_UPDATE: function (e) {
         let { state: t } = e;
-        !O && ((O = !0), D(), S || E.A.resume());
+        !O && ((O = !0), b(), S || E.A.resume());
         let n = S;
         ((S = t.paused), (N = t.currentTask), (C = t.nextTask));
         let i = !1;
@@ -177,8 +177,8 @@ let k = new x(l.h, {
             }
             return !0;
         })),
-            D(),
-            (i || n !== S) && b());
+            b(),
+            (i || n !== S) && D());
     },
     DISPATCH_APPLICATION_ERROR: function (e) {
         let { error: t } = e,

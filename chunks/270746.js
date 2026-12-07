@@ -25,8 +25,8 @@ var i,
     R = n(450232),
     L = n(973654),
     y = n(413599),
-    b = n(964404),
-    D = n(253932),
+    D = n(964404),
+    b = n(253932),
     v = n(830543),
     P = n(129230),
     M = n(975571),
@@ -87,7 +87,7 @@ function Z() {
 function ee(e) {
     let t,
         { isDisabled: n, onSelect: i, size: s, ariaDescribedBy: o, hidePromotionBorder: c = !1 } = e,
-        u = D.eh.useSetting().customUserThemeSettings,
+        u = b.eh.useSetting().customUserThemeSettings,
         { shouldShowNewBadge: _, markNewBadgeAsDismissed: E } =
             ((t = (0, W.HX)(F.M.CUSTOM_THEME_ENTRYPOINT_NEW_BADGE)),
             a.useEffect(() => {
@@ -271,10 +271,10 @@ function ef(e) {
         [S, C] = a.useState(!1),
         [O, R] = a.useState(-1),
         y = (0, d.bG)([I.Ay], () => I.Ay.useReducedMotion),
-        b = "SETTINGS" === l,
-        D = (0, T.GV)(),
-        P = b && _ ? D : void 0,
-        M = b ? D : void 0;
+        D = "SETTINGS" === l,
+        b = (0, T.GV)(),
+        P = D && _ ? b : void 0,
+        M = D ? b : void 0;
     function G(e, t) {
         var n;
         if (
@@ -285,7 +285,7 @@ function ef(e) {
                 : _
                   ? (0, L.GQ)(e.theme)
                   : (0, h.u_)({ backgroundGradientPresetId: e.id, theme: e.theme }, o),
-            b && (0, x.cO)(),
+            D && (0, x.cO)(),
             null != t)
         ) {
             if ((S && C(!1), t <= O || 0 === t)) return void R(0);
@@ -298,7 +298,7 @@ function ef(e) {
         }, [O, l, f]),
         (0, r.jsxs)(r.Fragment, {
             children: [
-                b && (0, r.jsx)(A.A, { id: D, children: Q.intl.string(Q.t.JIZSqz) }),
+                D && (0, r.jsx)(A.A, { id: b, children: Q.intl.string(Q.t.JIZSqz) }),
                 (0, r.jsx)(ee, {
                     hidePromotionBorder: s,
                     size: i,
@@ -363,10 +363,10 @@ function eh(e) {
     let { size: t, systemSelectorFirst: n, hideSystemSelector: i = !1 } = e,
         { type: s, delay: l } = a.useContext(ec),
         { analyticsLocations: o } = (0, m.Ay)(p.A.CLIENT_THEMES_THEME_SELECTOR),
-        [c, u, _] = (0, d.yK)([y.A, b.Ay, w.A], () => [
+        [c, u, _] = (0, d.yK)([y.A, D.Ay, w.A], () => [
             y.A.theme,
-            null == w.A.gradientPreset && null == D.eh.getSetting().customUserThemeSettings,
-            b.Ay.useSystemTheme === er.Q_.ON,
+            null == w.A.gradientPreset && null == b.eh.getSetting().customUserThemeSettings,
+            D.Ay.useSystemTheme === er.Q_.ON,
         ]);
     function E(e) {
         ((0, U.Py)(),

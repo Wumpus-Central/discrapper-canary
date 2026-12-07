@@ -25,8 +25,8 @@ var i = n(582128),
     R = n(26909),
     L = n(577700),
     y = n(210978),
-    b = n(392054),
-    D = n(168186),
+    D = n(392054),
+    b = n(168186),
     v = n(240591),
     P = n(46477),
     M = n(73510),
@@ -109,7 +109,7 @@ function q(e) {
         } else null != e.bot && (s[e.bot.id] = e.id);
         let t = {
             descriptor: {
-                ...(0, D.bq)(
+                ...(0, b.bq)(
                     {
                         description: (o = e).description,
                         icon: o.icon,
@@ -129,7 +129,7 @@ function q(e) {
         a[e.id] = t;
     }
     for (let e of ("guild" === n.type && l.size > 0 && u.A.requestMembersById(n.guildId, [...l]),
-    (0, D.Lz)(
+    (0, b.Lz)(
         i.application_commands.map((e) => {
             var t, n;
             let i;
@@ -340,7 +340,7 @@ let Z = new J(c.h, {
                             let s = i.sections[a];
                             (l()(null != s, "Bot has no matching index section"),
                                 l()(null != s.descriptor.application, "Bot's index section has no application info"));
-                            let o = (0, D.bq)({ ...s.descriptor.application, bot: t }, !1, n);
+                            let o = (0, b.bq)({ ...s.descriptor.application, bot: t }, !1, n);
                             ((s.descriptor = { ...s.descriptor, ...o }), (r = !0));
                         }),
                         r
@@ -476,30 +476,30 @@ function er(e) {
             installOnDemand: f,
         },
         L = n.result?.sections ?? {},
-        b = i.result?.sections ?? {},
-        D = new Set();
+        D = i.result?.sections ?? {},
+        b = new Set();
     if (o) {
         if (t.hasBaseAccessPermissions)
             for (let e in L) {
                 let t = L[e];
-                (null == d || t.descriptor.id === d) && D.add(e);
+                (null == d || t.descriptor.id === d) && b.add(e);
             }
-        for (let e in b) {
-            let t = b[e];
-            (null == d || t.descriptor.id === d) && D.add(e);
+        for (let e in D) {
+            let t = D[e];
+            (null == d || t.descriptor.id === d) && b.add(e);
         }
     }
     let v = new Map();
     for (let [e, t] of r)
         if (null == d || e === d) {
             let e = t.result?.sections;
-            if (null != e) for (let t of Object.keys(e)) (D.add(t), v.set(t, e[t]));
+            if (null != e) for (let t of Object.keys(e)) (b.add(t), v.set(t, e[t]));
         }
-    for (let e of Array.from(D)) {
+    for (let e of Array.from(b)) {
         let t,
             n,
             i = L[e],
-            r = b[e],
+            r = D[e],
             a = v.get(e),
             s = null != i,
             o = null != r;
@@ -692,9 +692,9 @@ function ed(e) {
 }
 function ec(e, t) {
     let n = [];
-    if ((null != e.user && n.push({ type: b.RA.USER, id: t, permission: e.user }), null != e.channels))
-        for (let [t, i] of Object.entries(e.channels)) n.push({ type: b.RA.CHANNEL, id: t, permission: i });
-    if (null != e.roles) for (let [t, i] of Object.entries(e.roles)) n.push({ type: b.RA.ROLE, id: t, permission: i });
+    if ((null != e.user && n.push({ type: D.RA.USER, id: t, permission: e.user }), null != e.channels))
+        for (let [t, i] of Object.entries(e.channels)) n.push({ type: D.RA.CHANNEL, id: t, permission: i });
+    if (null != e.roles) for (let [t, i] of Object.entries(e.roles)) n.push({ type: D.RA.ROLE, id: t, permission: i });
     return n;
 }
 function eu(e, t) {

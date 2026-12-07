@@ -303,9 +303,9 @@ let y = (e, t) => {
                 : (!L.Ay.isChannelMuted(e, t) || O.Ay.getMentionCount(t) > 0) && (0, S.Y)(n))
         );
     },
-    b = (e, t) =>
+    D = (e, t) =>
         t === I.P.GUILD_EVENT ? !L.Ay.isMuteScheduledEventsEnabled(e) && O.Ay.hasUnread(e, t) : O.Ay.hasUnread(e, t);
-function D(e) {
+function b(e) {
     return (0, T.ai)(e) ? g.A.favoriteGuildMuted : L.Ay.isMuted(e);
 }
 let v = (e, t) => {
@@ -324,8 +324,8 @@ let v = (e, t) => {
             return (
                 m(1, {
                     channelPredicate: y,
-                    guildPredicate: (t) => t === e || !D(t),
-                    guildFeaturePredicate: b,
+                    guildPredicate: (t) => t === e || !b(t),
+                    guildFeaturePredicate: D,
                     ensureChatIsVisible: v,
                     withVoiceChannels: !0,
                 }),
@@ -341,8 +341,8 @@ let v = (e, t) => {
             return (
                 m(-1, {
                     channelPredicate: y,
-                    guildPredicate: (t) => t === e || !D(t),
-                    guildFeaturePredicate: b,
+                    guildPredicate: (t) => t === e || !b(t),
+                    guildFeaturePredicate: D,
                     ensureChatIsVisible: v,
                     withVoiceChannels: !0,
                 }),

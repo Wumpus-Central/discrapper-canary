@@ -117,7 +117,7 @@ class y extends a.Ay.Store {
         return h;
     }
 }
-let b = new y(s.h, {
+let D = new y(s.h, {
     CONNECTION_OPEN: function (e) {
         ((I = {}), f.clear(), e.guilds.forEach(g));
     },
@@ -245,4 +245,4 @@ let b = new y(s.h, {
         });
     },
 });
-n.d(t, {}, { A: b });
+n.d(t, {}, { A: D });

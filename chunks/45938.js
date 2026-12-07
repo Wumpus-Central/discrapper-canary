@@ -42,11 +42,11 @@ function L(e, t) {
 function y(e) {
     return e.replace(/[^A-Za-z0-9]/g, "");
 }
-function b(e, t, n, i, r) {
+function D(e, t, n, i, r) {
     let a = p.intl.format(p.t["5zyz9y"], { onGoToLibrary: r });
-    return null != (n || i ? void 0 : e) ? a : null == t ? null : D(t, c.default.getCurrentUser());
+    return null != (n || i ? void 0 : e) ? a : null == t ? null : b(t, c.default.getCurrentUser());
 }
-function D(e, t) {
+function b(e, t) {
     switch (e.code) {
         case h.t02.INVALID_GIFT_SELF_REDEMPTION:
         case h.t02.INVALID_GIFT_SUBSCRIPTION_SELF_REDEMPTION:
@@ -186,7 +186,7 @@ n.d(
             for (; null != (t = S.exec(e)) && n.size < 3;) n.add(y(t[t.length - 1]));
             return Array.from(n);
         },
-        eN: D,
+        eN: b,
         e_: function (e) {
             let {
                 step: t,
@@ -200,7 +200,7 @@ n.d(
             } = e;
             switch (t) {
                 case h.frR.ERROR:
-                    return b(i, a, s, l, o);
+                    return D(i, a, s, l, o);
                 case h.frR.SUCCESS:
                     if (null != d)
                         return (0, r.YW)(d)
@@ -247,7 +247,7 @@ n.d(
             return e?.type === h.lAJ.CUSTOM_GIFT && e?.embeds?.length === 1 && e?.embeds[0].type === h.Auw.GIFT;
         },
         tB: R,
-        u1: b,
+        u1: D,
         v3: function (e, t, n) {
             let { error: i, accepted: r, accepting: a, opened: s, isCustomGift: l } = n;
             return null == i && (r || a || null == e)

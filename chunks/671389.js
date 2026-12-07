@@ -53,7 +53,7 @@ function y(e) {
         return null != m && t
             ? (null == g &&
                   (g = setTimeout(() => {
-                      ((g = null), R() && D.emitChange());
+                      ((g = null), R() && b.emitChange());
                   }, 3e4)),
               !1)
             : R();
@@ -75,12 +75,12 @@ function y(e) {
           !(function e() {
               (O(),
                   (T = setTimeout(() => {
-                      ((T = null), null != m && ((m = { ...m, details: C(m.details) }), e(), D.emitChange()));
+                      ((T = null), null != m && ((m = { ...m, details: C(m.details) }), e(), b.emitChange()));
                   }, 3e5)));
           })(),
           !0);
 }
-class b extends r.Ay.Store {
+class D extends r.Ay.Store {
     static displayName = "ConjureRichPresenceStore";
     initialize() {
         (this.waitFor(s.default, c.A, E.A, A.Ay, l.A, o.Ay, d.A),
@@ -90,7 +90,7 @@ class b extends r.Ay.Store {
         return m;
     }
 }
-let D = new b(a.h, {
+let b = new D(a.h, {
     CONNECTION_OPEN: () => y({ withGracePeriod: !1 }),
     POST_CONNECTION_OPEN: () => (
         !(async function () {
@@ -138,4 +138,4 @@ let D = new b(a.h, {
     ),
     LOGOUT: () => ((S = !1), R()),
 });
-n.d(t, {}, { Ay: D });
+n.d(t, {}, { Ay: b });

@@ -31,11 +31,11 @@ function L() {
 function y(e) {
     (p.delete(e), (m = m.filter((t) => t !== e)), (g = g.filter((t) => t !== e)));
 }
-function b(e) {
-    let { messages: t } = e;
-    t.forEach((e) => D(e));
-}
 function D(e) {
+    let { messages: t } = e;
+    t.forEach((e) => b(e));
+}
+function b(e) {
     let t = e.type === i.l.PREMIUM_REFERRAL ? e.content : null;
     if (null == t) return !1;
     !A.has(t) && !E.has(t) && (E.add(t), (0, l.kZ)(t).catch(o.FXj));
@@ -175,12 +175,12 @@ let P = new v(a.h, {
             n = t.id;
         return (!!p.has(n) || !!m.includes(n) || !!g.includes(n)) && (y(n), !0);
     },
-    LOAD_MESSAGES_SUCCESS: b,
+    LOAD_MESSAGES_SUCCESS: D,
     MESSAGE_CREATE: function (e) {
         let { message: t } = e;
-        D(t);
+        b(t);
     },
-    LOAD_MESSAGES_AROUND_SUCCESS: b,
+    LOAD_MESSAGES_AROUND_SUCCESS: D,
     LOGOUT: function () {
         ((d = null),
             (c = new Set()),

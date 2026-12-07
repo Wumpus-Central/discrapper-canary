@@ -1,7 +1,7 @@
 n.d(t, {
     nL: () => M,
-    $x: () => D,
-    uz: () => b,
+    $x: () => b,
+    uz: () => D,
     TT: () => N,
     GG: () => C,
     rK: () => v,
@@ -400,14 +400,14 @@ async function y(e) {
     let t = await O;
     null != t && t.setLearnedWords(e);
 }
-async function b() {
+async function D() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 5,
         t = await O;
     if (null == t) return { misspelledWord: "", corrections: [] };
     let { misspelledWord: n, corrections: i } = t.getCachedMisspelling();
     return { misspelledWord: n, corrections: i.slice(0, e) };
 }
-function D() {
+function b() {
     R?.clearCachedMisspelling();
 }
 async function v(e, t) {

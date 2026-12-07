@@ -25,8 +25,8 @@ let c = null,
     R = null,
     L = null,
     y = null,
-    b = null,
-    D = {},
+    D = null,
+    b = {},
     v = {},
     P = null,
     M = {};
@@ -73,8 +73,8 @@ function x() {
         (R = null),
         (L = null),
         (y = null),
-        (b = null),
-        (D = {}),
+        (D = null),
+        (b = {}),
         (v = {}));
 }
 function k() {
@@ -114,7 +114,7 @@ function V(e) {
     );
 }
 function H(e) {
-    D = e.reduce((e, t) => {
+    b = e.reduce((e, t) => {
         if (null != t.invoice_items && t.invoice_items.length > 0) {
             let n = t.invoice_items[0],
                 i = n.sku_id,
@@ -168,7 +168,7 @@ function $(e) {
         (R = A),
         (L = f),
         (y = h ?? null),
-        (b = I ?? null),
+        (D = I ?? null),
         (P = i ?? null),
         (g = !1),
         (T = !1),
@@ -215,7 +215,7 @@ function q(e) {
         (R = _),
         (L = E),
         (y = h ?? null),
-        (b = I ?? null));
+        (D = I ?? null));
 }
 function Q(e) {
     let { familyCenterTeenActivity: t } = e,
@@ -410,10 +410,10 @@ class es extends r.A {
         return y;
     }
     getMonthlyPurchases() {
-        return b;
+        return D;
     }
     getPurchaseInfo(e) {
-        return D[e];
+        return b[e];
     }
     getGiftInfo(e) {
         return v[e];

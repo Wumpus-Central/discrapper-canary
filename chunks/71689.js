@@ -1,5 +1,5 @@
 let i;
-n.d(t, { JA: () => T, Ay: () => w, XA: () => D, jd: () => b });
+n.d(t, { JA: () => T, Ay: () => w, XA: () => b, jd: () => D });
 var r,
     a = n(582128),
     s = n(855986),
@@ -35,7 +35,7 @@ function y() {
     let e = L() && (C > 0 || (S && 0 === N));
     e !== O && ((O = e), _.Ay.getMediaEngine()?.setNativeDesktopVideoSourcePickerActive?.(O));
 }
-function b() {
+function D() {
     return (0, a.useEffect)(
         () => (
             N++,
@@ -47,7 +47,7 @@ function b() {
         [],
     );
 }
-function D() {
+function b() {
     return (0, a.useEffect)(
         () => (
             C++,

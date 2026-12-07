@@ -41,8 +41,8 @@ var i = n(435558),
     R = n(5180),
     L = n(635233),
     y = n(928424),
-    b = n(858899),
-    D = n(27232),
+    D = n(858899),
+    b = n(27232),
     v = n(792996),
     P = n(349828),
     M = n(652215),
@@ -181,7 +181,7 @@ async function K(e, t, n) {
             o && a && !i && ((e.guildVisible = l._t.create({ value: !0 })), (0, L.uS)("auto", !0));
         },
     }),
-        !i && r.some((e) => S.A.isFavorite(e)) && (0, b.P0)({ text: v.intl.string(v.t["4tSWQg"]), icon: D.StarIcon }));
+        !i && r.some((e) => S.A.isFavorite(e)) && (0, D.P0)({ text: v.intl.string(v.t["4tSWQg"]), icon: b.StarIcon }));
 }
 async function $(e) {
     let { channelIds: t, parentId: n, source: i } = e;

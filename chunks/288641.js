@@ -39,8 +39,8 @@ let y = new s.J(
             return `${t}\0${i}\0${r}\0${a}\0${e.channelId}`;
         },
     ),
-    b = null,
     D = null,
+    b = null,
     v = !1,
     P = null,
     M = 30 * I.A.Millis.MINUTE;
@@ -63,17 +63,17 @@ function w(e, t, n, i, r) {
     };
 }
 function G() {
-    (y.clear(), (b = null), (D = null), (v = !1), (P = null));
+    (y.clear(), (D = null), (b = null), (v = !1), (P = null));
 }
 function x() {
     let e = Date.now();
     (G(),
-        (D = e),
+        (b = e),
         (P = _.A.getChannelId() ?? null),
         (function (e) {
             let t = A.Ay.getChannelId();
             if (null != t && null != c.A.getChannel(t)) {
-                if (((b = t), !y.has(t))) {
+                if (((D = t), !y.has(t))) {
                     let n = U(t),
                         i = c.A.getChannel(t)?.lastMessageId ?? void 0,
                         r = w(t, g.B9.MANUAL, e, n, i);
@@ -109,14 +109,14 @@ function F(e) {
 }
 function B() {
     let e = k();
-    return null != e && !v && null == b && ((b = e), !0);
+    return null != e && !v && null == D && ((D = e), !0);
 }
 function V() {
     let e,
         t = (function () {
-            if (null == b) return !1;
+            if (null == D) return !1;
             let e = k();
-            return e !== b && P === b && e !== b && ((b = F(P)), !0);
+            return e !== D && P === D && e !== D && ((D = F(P)), !0);
         })(),
         n = null == (e = k()) ? ((P = null), !!v && ((v = !1), !0)) : P !== e && ((P = e), !!v && ((v = !1), !0)),
         i = B();
@@ -145,7 +145,7 @@ class W extends a.Ay.Store {
         return [null != e ? y.values(e) : y.values(), y.version];
     }
     getSelectedChannelId() {
-        return b;
+        return D;
     }
     getVoiceChatMinimized() {
         return v;
@@ -160,7 +160,7 @@ let K = new W(
         ? {}
         : {
               OVERLAY_MOUNTED: Y(function (e) {
-                  return null == D && (x(), !0);
+                  return null == b && (x(), !0);
               }),
               OVERLAY_V3_NATIVE_DESTROY_HOST_WINDOW: Y(function () {
                   return (G(), !0);
@@ -183,14 +183,14 @@ let K = new W(
                   let { channelId: t, source: n } = e;
                   return (function (e, t) {
                       if (null == e) return !1;
-                      (null == D && (D = Date.now()), b !== e && (b = e));
+                      (null == b && (b = Date.now()), D !== e && (D = e));
                       let n = k();
-                      if ((null != n && e === n && v && (v = !1), null != b && !y.has(b))) {
+                      if ((null != n && e === n && v && (v = !1), null != D && !y.has(D))) {
                           let e = Date.now(),
-                              n = U(b),
-                              i = c.A.getChannel(b)?.lastMessageId ?? void 0,
-                              r = w(b, t, e, n, i);
-                          y.set(b, r);
+                              n = U(D),
+                              i = c.A.getChannel(D)?.lastMessageId ?? void 0,
+                              r = w(D, t, e, n, i);
+                          y.set(D, r);
                       }
                       return !0;
                   })(t ?? null, n);
@@ -210,14 +210,14 @@ let K = new W(
                           lastMessageId: e.lastMessageId,
                       }),
                       n = !1;
-                  return (null == b && ((b = e.channelId), (n = !0)), t || n);
+                  return (null == D && ((D = e.channelId), (n = !0)), t || n);
               }),
               OVERLAY_TEXT_CHAT_REMOVE_CHANNEL: Y(function (e) {
                   let t = y.delete(e.channelId),
                       n = !1;
-                  if (b === e.channelId) {
+                  if (D === e.channelId) {
                       let e = k();
-                      ((b = F(e) ?? (v || null == e ? null : e)), (n = !0));
+                      ((D = F(e) ?? (v || null == e ? null : e)), (n = !0));
                   }
                   return t || n;
               }),
@@ -225,14 +225,14 @@ let K = new W(
                   let e = y.size() > 0;
                   y.clear();
                   let t = k();
-                  return ((b = v || null == t ? null : t), e);
+                  return ((D = v || null == t ? null : t), e);
               }),
               OVERLAY_TEXT_CHAT_SET_VOICE_CHAT_MINIMIZED: Y(function (e) {
                   let { minimized: t } = e;
                   if (v === t) return !1;
                   if (((v = t), !t)) return (B(), !0);
                   let n = k();
-                  return (null != n && b === n && (b = F(n)), !0);
+                  return (null != n && D === n && (D = F(n)), !0);
               }),
           },
 );

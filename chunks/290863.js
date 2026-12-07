@@ -56,11 +56,11 @@ function y(e) {
     let i = [...n].sort(L)[0];
     return [...t, i].sort(L);
 }
-let b = new WeakMap();
-function D(e) {
+let D = new WeakMap();
+function b(e) {
     if (!e.some(_.$_) || (0, u.zN)("PresenceStore")) return e;
-    let t = b.get(e);
-    return (null == t && ((t = e.filter((e) => !(0, _.$_)(e))), b.set(e, t)), t);
+    let t = D.get(e);
+    return (null == t && ((t = e.filter((e) => !(0, _.$_)(e))), D.set(e, t)), t);
 }
 function v(e, t) {
     ((g[e] = t), (T[e] = y(t)));
@@ -181,9 +181,9 @@ class F extends o.Ay.Store {
     }
     getActivities(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null;
-        if (null == t) return D(T[e] ?? I);
+        if (null == t) return b(T[e] ?? I);
         let n = O(e, t);
-        return null == n || null == n.activities ? I : D(y(n.activities));
+        return null == n || null == n.activities ? I : b(y(n.activities));
     }
     getUnfilteredActivities(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null;

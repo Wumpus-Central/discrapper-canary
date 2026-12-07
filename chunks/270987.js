@@ -478,7 +478,7 @@ class L extends l.G {
     }
 }
 let y = new L();
-class b extends l.G {
+class D extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.OutboundPromotionPopover", [
             { no: 1, name: "asset", kind: "message", T: () => d.i },
@@ -514,7 +514,7 @@ class b extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let D = new b();
+let b = new D();
 class v extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.MarketingPageBentoBox", [
@@ -2001,8 +2001,8 @@ class eR extends l.G {
 }
 let eL = new eR();
 var ey = n(297204),
-    eb = n(670474);
-class eD extends l.G {
+    eD = n(670474);
+class eb extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.PremiumTab", [
             { no: 1, name: "badge_label", kind: "scalar", T: 9 },
@@ -2089,7 +2089,7 @@ class eD extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ev = new eD();
+let ev = new eb();
 var eP = n(232582);
 class eM extends l.G {
     constructor() {
@@ -2097,7 +2097,7 @@ class eM extends l.G {
             { no: 1, name: "placeholder", kind: "scalar", oneof: "properties", T: 9 },
             { no: 2, name: "announcement_modal_variant_1", kind: "message", oneof: "properties", T: () => eP.ih },
             { no: 4, name: "premium_tab", kind: "message", oneof: "properties", T: () => ev },
-            { no: 5, name: "marketing_page_banner", kind: "message", oneof: "properties", T: () => eb.C },
+            { no: 5, name: "marketing_page_banner", kind: "message", oneof: "properties", T: () => eD.C },
             { no: 6, name: "payment_modal_banner", kind: "message", oneof: "properties", T: () => ey.Y },
             { no: 7, name: "mobile_bottom_sheet", kind: "message", oneof: "properties", T: () => eL },
             { no: 8, name: "gift_icon", kind: "message", oneof: "properties", T: () => eC },
@@ -2121,7 +2121,7 @@ class eM extends l.G {
             { no: 27, name: "shop_tab_tooltip", kind: "message", oneof: "properties", T: () => G },
             { no: 28, name: "premium_home_rewards_perk_card", kind: "message", oneof: "properties", T: () => U },
             { no: 29, name: "marketing_page_rewards_bento_box", kind: "message", oneof: "properties", T: () => P },
-            { no: 30, name: "outbound_promotion_popover", kind: "message", oneof: "properties", T: () => D },
+            { no: 30, name: "outbound_promotion_popover", kind: "message", oneof: "properties", T: () => b },
             { no: 31, name: "outbound_promotion_claim_modal_card", kind: "message", oneof: "properties", T: () => y },
             { no: 32, name: "shop_coachmark", kind: "message", oneof: "properties", T: () => R.I },
             { no: 33, name: "nitro_perk_card", kind: "message", oneof: "properties", T: () => O.p },
@@ -2172,7 +2172,7 @@ class eM extends l.G {
                 case 5:
                     a.properties = {
                         oneofKind: "marketingPageBanner",
-                        marketingPageBanner: eb.C.internalBinaryRead(
+                        marketingPageBanner: eD.C.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -2376,7 +2376,7 @@ class eM extends l.G {
                 case 30:
                     a.properties = {
                         oneofKind: "outboundPromotionPopover",
-                        outboundPromotionPopover: D.internalBinaryRead(
+                        outboundPromotionPopover: b.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -2497,7 +2497,7 @@ class eM extends l.G {
             "premiumTab" === e.properties.oneofKind &&
                 ev.internalBinaryWrite(e.properties.premiumTab, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             "marketingPageBanner" === e.properties.oneofKind &&
-                eb.C.internalBinaryWrite(
+                eD.C.internalBinaryWrite(
                     e.properties.marketingPageBanner,
                     t.tag(5, r.O0.LengthDelimited).fork(),
                     n,
@@ -2611,11 +2611,13 @@ class eM extends l.G {
                     n,
                 ).join(),
             "outboundPromotionPopover" === e.properties.oneofKind &&
-                D.internalBinaryWrite(
-                    e.properties.outboundPromotionPopover,
-                    t.tag(30, r.O0.LengthDelimited).fork(),
-                    n,
-                ).join(),
+                b
+                    .internalBinaryWrite(
+                        e.properties.outboundPromotionPopover,
+                        t.tag(30, r.O0.LengthDelimited).fork(),
+                        n,
+                    )
+                    .join(),
             "outboundPromotionClaimModalCard" === e.properties.oneofKind &&
                 y
                     .internalBinaryWrite(

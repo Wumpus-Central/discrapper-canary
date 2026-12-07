@@ -25,8 +25,8 @@ let T = Promise.resolve(),
     R = 0,
     L = 0,
     y = 0,
-    b = 0,
-    D = new i.A(1e3, 6e4),
+    D = 0,
+    b = new i.A(1e3, 6e4),
     v = new Set(),
     P = {},
     M = null,
@@ -44,8 +44,8 @@ function k() {
         (R = 0),
         (L = 0),
         (y = 0),
-        (b = 0),
-        D.succeed(),
+        (D = 0),
+        b.succeed(),
         S?.abort(),
         (G = {}),
         I.C2.resetSession());
@@ -109,7 +109,7 @@ function V() {
                     }
                 ),
                 hasDiscoverRequestInFlight: () => N > 0,
-                canAutoRetryDiscover: () => Date.now() >= b,
+                canAutoRetryDiscover: () => Date.now() >= D,
                 recordDiscoverJoin() {
                     R++;
                 },
@@ -257,7 +257,7 @@ function V() {
                                                         isInitialLoad: null != e || n,
                                                         discoverRequest: F,
                                                     }),
-                                                        K() && (D.succeed(), (b = 0), (O = Date.now()), (L = r)),
+                                                        K() && (b.succeed(), (D = 0), (O = Date.now()), (L = r)),
                                                         K() &&
                                                             (null == l.body.error_code ||
                                                                 "empty_feed" === l.body.error_code ||
@@ -286,8 +286,8 @@ function V() {
                                                     });
                                                 } catch {}
                                             if (null == V) {
-                                                let e = D.fail();
-                                                b = Date.now() + e + (e === D.max ? Math.random() * e : 0);
+                                                let e = b.fail();
+                                                D = Date.now() + e + (e === b.max ? Math.random() * e : 0);
                                             }
                                             if (
                                                 null != e &&

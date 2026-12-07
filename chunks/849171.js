@@ -25,8 +25,8 @@ let N = "recentMentionFilterSettings",
     R = {},
     L = !1,
     y = !0,
-    b = s.w.get(N, { guildFilter: E.KE7.ALL_SERVERS, everyoneFilter: !0, roleFilter: !0 }),
-    D = !1,
+    D = s.w.get(N, { guildFilter: E.KE7.ALL_SERVERS, everyoneFilter: !0, roleFilter: !0 }),
+    b = !1,
     v = 0,
     P = !1;
 function M(e) {
@@ -77,7 +77,7 @@ function G(e) {
     if (
         null == i ||
         i.type === E.rbe.DM ||
-        (b.guildFilter === E.KE7.THIS_SERVER && i.getGuildId() !== g.A.getGuildId())
+        (D.guildFilter === E.KE7.THIS_SERVER && i.getGuildId() !== g.A.getGuildId())
     )
         return null;
     let r = f.default.getId();
@@ -87,8 +87,8 @@ function G(e) {
     )
         return null;
     e = U(e);
-    let a = !b.everyoneFilter,
-        s = !b.roleFilter;
+    let a = !D.everyoneFilter,
+        s = !D.roleFilter;
     return (0, u.Ay)({ message: e, userId: r, suppressEveryone: a, suppressRoles: s })
         ? (P &&
               p.Ay.ackMessageId(i.id) !== e.id &&
@@ -121,11 +121,11 @@ function k(e) {
     return x(t);
 }
 function F(e) {
-    let t = { ...b };
+    let t = { ...D };
     function n(e, n) {
-        return t[e] !== b[e] && b[e] === n;
+        return t[e] !== D[e] && D[e] === n;
     }
-    ((b = r().defaults(r().pick(e, ["guildFilter", "roleFilter", "everyoneFilter"]), b)), s.w.set(N, b));
+    ((D = r().defaults(r().pick(e, ["guildFilter", "roleFilter", "everyoneFilter"]), D)), s.w.set(N, D));
     let i = n("guildFilter", E.KE7.THIS_SERVER) || n("everyoneFilter", !1) || n("roleFilter", !1);
     R = {};
     let a = [];
@@ -138,10 +138,10 @@ function F(e) {
         (C = a).forEach((e) => {
             (null == O[e.getChannelId()] && (O[e.getChannelId()] = 0), O[e.getChannelId()]++);
         }),
-        0 === C.length && (D = !1));
+        0 === C.length && (b = !1));
 }
 function B() {
-    ((C = []), (R = {}), (D = !1), (P = !1), (O = {}));
+    ((C = []), (R = {}), (b = !1), (P = !1), (O = {}));
 }
 function V() {
     (M({ deletedMessages: r().filter(C, (e) => m.A.isBlockedOrIgnoredForMessage(e)) }),
@@ -158,16 +158,16 @@ class j extends a.Ay.Store {
         this.waitFor(f.default, h.A, I.A, p.Ay, m.A, g.A, T.Ay, S.default);
     }
     get hasLoadedEver() {
-        return D;
+        return b;
     }
     get lastLoaded() {
         return v;
     }
     getMentions() {
-        return D || C.length > 0 ? C : null;
+        return b || C.length > 0 ? C : null;
     }
     getSettingsFilteredMentions() {
-        return D || C.length > 0 ? C.filter(w) : null;
+        return b || C.length > 0 ? C.filter(w) : null;
     }
     hasMention(e) {
         return R[e];
@@ -179,13 +179,13 @@ class j extends a.Ay.Store {
         return y;
     }
     get guildFilter() {
-        return b.guildFilter;
+        return D.guildFilter;
     }
     get everyoneFilter() {
-        return b.everyoneFilter;
+        return D.everyoneFilter;
     }
     get roleFilter() {
-        return b.roleFilter;
+        return D.roleFilter;
     }
     get mentionsAreStale() {
         return P;
@@ -200,7 +200,7 @@ class j extends a.Ay.Store {
 let W = new j(o.h, {
     LOAD_RECENT_MENTIONS: function (e) {
         let { guildId: t } = e;
-        ((L = !0), null == t && b.guildFilter === E.KE7.THIS_SERVER && F({ guildFilter: E.KE7.ALL_SERVERS }));
+        ((L = !0), null == t && D.guildFilter === E.KE7.THIS_SERVER && F({ guildFilter: E.KE7.ALL_SERVERS }));
     },
     LOAD_RECENT_MENTIONS_SUCCESS: function (e) {
         let { hasMoreAfter: t, messages: n, isAfter: i } = e,
@@ -213,7 +213,7 @@ let W = new j(o.h, {
             (L = !1),
             (y = t),
             (v = (0, l.tB)()),
-            (D = !0));
+            (b = !0));
     },
     LOAD_RECENT_MENTIONS_FAILURE: function () {
         L = !1;
@@ -229,8 +229,8 @@ let W = new j(o.h, {
         C.length > (C = C.slice(0, t)).length && (y = !0);
     },
     CHANNEL_SELECT: function () {
-        if (b.guildFilter !== E.KE7.THIS_SERVER) return !1;
-        D = !1;
+        if (D.guildFilter !== E.KE7.THIS_SERVER) return !1;
+        b = !1;
     },
     CONNECTION_OPEN: B,
     GUILD_DELETE: function (e) {

@@ -491,7 +491,7 @@ async function y() {
         return (E.A.captureException(e), null);
     }
 }
-function b(e) {
+function D(e) {
     let { channelId: t, guildId: n, messageId: i } = e;
     if (!p.default.isAnyOverlayRendering() || null == o.A.getChannel(t) || d.A.isReady(t)) return;
     let r = O.get(t);
@@ -501,7 +501,7 @@ function b(e) {
     }, 1e3);
     O.set(t, s);
 }
-async function D(e) {
+async function b(e) {
     let t = await y();
     if (!(null == t || g.A.isInputLocked(m.A.getTargetPID())))
         for (let n of t.getNotificationsForChannel(e, T.zb.TEXT)) i.A.updateNotificationStatus(n.id, N.yFH.DISMISSED);
@@ -514,7 +514,7 @@ function v() {
         let t = o.A.getChannel(e);
         null != t &&
             (0, l.pQ)(t.type) &&
-            ((R = e), b({ channelId: e, guildId: t?.getGuildId?.() ?? t?.guild_id ?? null, messageId: null }));
+            ((R = e), D({ channelId: e, guildId: t?.getGuildId?.() ?? t?.guild_id ?? null, messageId: null }));
     })();
 }
 function P(e) {
@@ -523,7 +523,7 @@ function P(e) {
     let i = o.A.getChannel(t);
     if (null == i) return;
     let r = _.default.getCurrentUser()?.id;
-    if ((null != r && n.author?.id === r && D(t), A.A.isChannelTracked(t))) return;
+    if ((null != r && n.author?.id === r && b(t), A.A.isChannelTracked(t))) return;
     if (i.isPrivate()) {
         if (u.Ay.isChannelMuted(null, t)) return;
     } else if (u.Ay.isChannelMuted(i.getGuildId(), t) || !(0, s.lx)(n, t, !0)) return;
@@ -538,11 +538,11 @@ function P(e) {
 function M(e) {
     let { channelId: t, lastMessageId: n } = e,
         i = o.A.getChannel(t);
-    b({ channelId: t, guildId: i?.getGuildId?.() ?? i?.guild_id ?? null, messageId: n ?? null });
+    D({ channelId: t, guildId: i?.getGuildId?.() ?? i?.guild_id ?? null, messageId: n ?? null });
 }
 function U(e) {
     let { channelId: t, guildId: n, messageId: i, source: r } = e;
-    (r !== f.B9.AUTOMATIC_CHANNEL_SELECT && ((L = !0), D(t)), b({ channelId: t, guildId: n, messageId: i }));
+    (r !== f.B9.AUTOMATIC_CHANNEL_SELECT && ((L = !0), b(t)), D({ channelId: t, guildId: n, messageId: i }));
 }
 function w(e) {
     let { channelId: t } = e,
@@ -552,7 +552,7 @@ function w(e) {
             let e = A.A.getSelectedChannelId();
             if ((null == e && (L = !1), null == e || e === t)) return;
             let n = o.A.getChannel(e);
-            b({ channelId: e, guildId: n?.getGuildId?.() ?? n?.guild_id ?? null, messageId: null });
+            D({ channelId: e, guildId: n?.getGuildId?.() ?? n?.guild_id ?? null, messageId: null });
         }, 0));
 }
 function G() {
@@ -565,7 +565,7 @@ function x(e) {
     let n = A.A.getSelectedChannelId();
     if (null == n) return;
     let i = o.A.getChannel(n);
-    b({ channelId: n, guildId: i?.getGuildId?.() ?? i?.guild_id ?? null, messageId: null });
+    D({ channelId: n, guildId: i?.getGuildId?.() ?? i?.guild_id ?? null, messageId: null });
 }
 function k(e) {
     let t = o.A.getChannel(e);
@@ -594,7 +594,7 @@ async function B(e) {
     if (null != n && t.hasNotificationForChannel(n)) return;
     let r = null,
         a = t.getMostRecentNotificationChannelId();
-    (null != a ? (r = a) : L || (r = c.Ay.getChannelId() ?? null), null != r && (k(r), D(r)));
+    (null != a ? (r = a) : L || (r = c.Ay.getChannelId() ?? null), null != r && (k(r), b(r)));
 }
 class V extends r.A {
     actions = {

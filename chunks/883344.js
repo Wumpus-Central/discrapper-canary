@@ -25,8 +25,8 @@ var i = n(681154),
     R = n(983253),
     L = n(435713),
     y = n(116127),
-    b = n(596720),
-    D = n(449e3),
+    D = n(596720),
+    b = n(449e3),
     v = n(859524),
     P = n(522606),
     M = n(3030),
@@ -101,7 +101,7 @@ function eC(e, t) {
 function eO(e) {
     if (!y.A.filterStaffContent()) return !0;
     if ((0, v.xj)(e)) {
-        if (e.data.guild_id === b.VL) return !0;
+        if (e.data.guild_id === D.VL) return !0;
         let t = I.A.getGuild(e.data.guild_id);
         if (null == t || t.features.has(G.GuildFeatures.INTERNAL_EMPLOYEE_ONLY)) return !1;
     }
@@ -118,16 +118,16 @@ function eR(e, t, n, i) {
 }
 function eL() {
     if (
-        ((ea = ea.filter((e) => e.type !== b.Mm.RECOMMENDED_GUILDS)),
-        (es = es.filter((e) => e.type !== b.Mm.RECOMMENDED_GUILDS)),
+        ((ea = ea.filter((e) => e.type !== D.Mm.RECOMMENDED_GUILDS)),
+        (es = es.filter((e) => e.type !== D.Mm.RECOMMENDED_GUILDS)),
         0 === eo.length)
     )
         return;
     let e = "recommendedGuilds",
         t = I.A.getGuildsArray().filter((e) => e.features.has(G.GuildFeatures.COMMUNITY)).length >= 5,
-        n = D.A.getReadTimestamp(e);
+        n = b.A.getReadTimestamp(e);
     if (t && null != n && Date.now() - ed > k && Date.now() - n < B) return;
-    let i = { id: e, type: b.Mm.RECOMMENDED_GUILDS, score: 50 };
+    let i = { id: e, type: D.Mm.RECOMMENDED_GUILDS, score: 50 };
     if (((z[i.id] = i), ($[i.id] = i), 0 === ea.length)) es = [i, ...es];
     else if ((!t && ea.length < 5) || (t && ea.length < 10)) ea = [...ea, i];
     else if (t) {
@@ -151,15 +151,15 @@ function ey() {
         } else ((W = [ei, ...W]), e.add(ei.id));
     W.forEach((e) => {
         (($[e.id] = e),
-            e.type === b.Mm.CUSTOM_STATUS &&
+            e.type === D.Mm.CUSTOM_STATUS &&
                 (T.A.isBlockedOrIgnored(e.data.user_id) ? (X[e.id] = !0) : (z[e.id] = (0, v.YM)(e))));
     });
 }
-function eb(e) {
+function eD(e) {
     let t, n, r, a, d;
     if ((W.length > 0 && ((V = W), (W = []), (Y = [])), J++, null != e)) ((ea = e.newUnread), (es = e.newRead));
     else {
-        let [e, t] = eD(V);
+        let [e, t] = eb(V);
         ((ea = e), (es = t));
     }
     ((function () {
@@ -177,10 +177,10 @@ function eb(e) {
                     }
                     if (
                         ((0, u.W$)(n, 2 * C.A.Seconds.DAY) || (0, u.Fd)(n)) &&
-                        (null == z[n.id] && (z[n.id] = { id: n.id, type: b.Mm.GUILD_EVENT, score: 10, event_id: n.id }),
+                        (null == z[n.id] && (z[n.id] = { id: n.id, type: D.Mm.GUILD_EVENT, score: 10, event_id: n.id }),
                         t.push({
                             id: n.id,
-                            type: b.Mm.GUILD_EVENT,
+                            type: D.Mm.GUILD_EVENT,
                             score: 10,
                             data: { guild_id: n.guild_id, event_id: n.id, channel_id: n.channel_id ?? void 0 },
                         }),
@@ -197,10 +197,10 @@ function eb(e) {
         let n = [],
             i = [];
         (t.forEach((e) => {
-            (($[e.id] = e), null != D.A.getReadTimestamp(e.id) ? i.push(e) : n.push(e));
+            (($[e.id] = e), null != b.A.getReadTimestamp(e.id) ? i.push(e) : n.push(e));
         }),
-            (ea = eR(ea, n, b.Mm.GUILD_EVENT, 7)),
-            (es = eR(es, i, b.Mm.GUILD_EVENT, 7)));
+            (ea = eR(ea, n, D.Mm.GUILD_EVENT, 7)),
+            (es = eR(es, i, D.Mm.GUILD_EVENT, 7)));
     })(),
         (t = new Set()),
         (n = {}),
@@ -225,17 +225,17 @@ function eb(e) {
                 n[e.content.author_id].add(e.content.extra.application_id);
             }
             null == z[e.content.id] &&
-                (z[e.content.id] = { id: e.content.id, type: b.Mm.ACTIVITY, score: 15, activity: e.content });
+                (z[e.content.id] = { id: e.content.id, type: D.Mm.ACTIVITY, score: 15, activity: e.content });
             let s = {
                 id: e.content.id,
-                type: b.Mm.ACTIVITY,
+                type: D.Mm.ACTIVITY,
                 score: 15,
                 data: { user_id: e.content.author_id, content_id: e.content.id },
             };
-            (t.add(e.content.id), ($[s.id] = s), null != D.A.getReadTimestamp(s.id) ? a.push(s) : r.push(s));
+            (t.add(e.content.id), ($[s.id] = s), null != b.A.getReadTimestamp(s.id) ? a.push(s) : r.push(s));
         }),
-        (ea = eR(ea, r, b.Mm.ACTIVITY, 5)),
-        (es = eR(es, a, b.Mm.ACTIVITY, 5)),
+        (ea = eR(ea, r, D.Mm.ACTIVITY, 5)),
+        (es = eR(es, a, D.Mm.ACTIVITY, 5)),
         eL(),
         null != K.load_id &&
             H !== K.load_id &&
@@ -253,17 +253,17 @@ function eb(e) {
         (0, v.kx)([...ea, ...es], 0, 15, z),
         (eu = !1));
 }
-function eD(e) {
+function eb(e) {
     let t = [],
         n = [],
         i = [];
     return (
         e.forEach((e) => {
-            let r = null != D.A.getReadTimestamp(e.id);
-            (e.type === b.Mm.MESSAGE &&
+            let r = null != b.A.getReadTimestamp(e.id);
+            (e.type === D.Mm.MESSAGE &&
                 e.data.message_context?.external_content_application_id == null &&
                 (r = r || !(0, M.$)(e.data.channel_id, e.data.message_id)),
-                r ? t.push(e) : e.type === b.Mm.MESSAGE && e.data.has_mention ? i.push(e) : n.push(e));
+                r ? t.push(e) : e.type === D.Mm.MESSAGE && e.data.has_mention ? i.push(e) : n.push(e));
         }),
         [[...i, ...n], t.sort((e, t) => (0, v.tI)(e.id, t.id))]
     );
@@ -272,9 +272,9 @@ function ev(e, t) {
     let n = [],
         i = new Set(V.map((e) => e.id));
     for (let r of e)
-        !(r.type === b.Mm.RECOMMENDED_GUILDS || i.has(r.id)) &&
-            null == D.A.getReadTimestamp(r.id) &&
-            (r.type !== b.Mm.MESSAGE || ((0, M.$)(r.data.channel_id, r.data.message_id) && r.data.channel_id !== t)) &&
+        !(r.type === D.Mm.RECOMMENDED_GUILDS || i.has(r.id)) &&
+            null == b.A.getReadTimestamp(r.id) &&
+            (r.type !== D.Mm.MESSAGE || ((0, M.$)(r.data.channel_id, r.data.message_id) && r.data.channel_id !== t)) &&
             n.push(r);
     return n;
 }
@@ -293,7 +293,7 @@ function ew(e, t) {
 function eG(e) {
     let { type: t, messageId: n, userId: i, emoji: r, reactionType: a } = e,
         s = z[n];
-    if (null == s || s.type !== b.Mm.MESSAGE) return !1;
+    if (null == s || s.type !== D.Mm.MESSAGE) return !1;
     let l = A.default.getId() === i;
     "MESSAGE_REACTION_ADD" === t
         ? (s.message = s.message.addReaction(r, l, { colors: e.colors, reactionType: a }))
@@ -304,10 +304,10 @@ function ex(e) {
         n = [],
         i = [];
     ea.forEach((e, r) => {
-        (r > el || !et) && e.type === b.Mm.MESSAGE && e.data.channel_id === t ? n.push(e) : i.push(e);
+        (r > el || !et) && e.type === D.Mm.MESSAGE && e.data.channel_id === t ? n.push(e) : i.push(e);
     });
     let r = ee,
-        [a, s] = eD(W);
+        [a, s] = eb(W);
     if (((Y = ev(a, t)), (ee = et ? r && Y.length >= 3 : r && eC(i, W)), 0 === n.length && r === ee)) return !1;
     0 !== n.length && ((ea = i), (es = [...es, ...n]));
 }
@@ -315,7 +315,7 @@ class ek extends r.Ay.PersistedStore {
     static displayName = "ICYMIStore";
     static persistKey = "ICYMIStore";
     initialize(e) {
-        (this.waitFor(c.A, A.default, f.A, s.A, d.A, h.A, u.Ay, I.A, y.A, D.A, p.A, m.A, g.Ay, T.A, S.Ay, N.default),
+        (this.waitFor(c.A, A.default, f.A, s.A, d.A, h.A, u.Ay, I.A, y.A, b.A, p.A, m.A, g.Ay, T.A, S.Ay, N.default),
             this.syncWith([c.A, A.default, N.default], eS),
             null != e &&
                 ((V = e.dehydratedItems ?? []).forEach((e) => {
@@ -348,7 +348,7 @@ class ek extends r.Ay.PersistedStore {
     }
     getMessage(e) {
         let t = z[e];
-        return null == t || t.type !== b.Mm.MESSAGE ? null : t.message;
+        return null == t || t.type !== D.Mm.MESSAGE ? null : t.message;
     }
     getHydratedItems() {
         return z;
@@ -424,7 +424,7 @@ class ek extends r.Ay.PersistedStore {
     }
     getIndexInHydratedFeed(e) {
         return "recommended_guilds" === e || "recommendedGuilds" === e
-            ? [...ea, ...es].findIndex((e) => e.type === b.Mm.RECOMMENDED_GUILDS)
+            ? [...ea, ...es].findIndex((e) => e.type === D.Mm.RECOMMENDED_GUILDS)
             : [...ea, ...es].filter((e) => null != z[e.id]).findIndex((t) => t.id === e);
     }
     getState() {
@@ -516,11 +516,11 @@ let eF = new ek(a.h, {
     },
     LOAD_ICYMI_FROM_NOTIFICATION: function (e) {
         let { messageItem: t, customStatusItem: n } = e;
-        if (null != n) return ((ei = n), null != H && ((W = W.length > 0 ? W : [...V]), ey(), eb()), !0);
+        if (null != n) return ((ei = n), null != H && ((W = W.length > 0 ? W : [...V]), ey(), eD()), !0);
         if (null != t) {
             let e = {
                 id: t.message.id,
-                type: b.Mm.MESSAGE,
+                type: D.Mm.MESSAGE,
                 score: 50,
                 data: {
                     channel_id: t.channel_id,
@@ -534,9 +534,9 @@ let eF = new ek(a.h, {
                 (z[t.message.id] = { ...e, message: (0, _.rh)(t.message) }),
                 null == H && null == K)
             ) {
-                let [t, n] = eD((V = [e, ...V]));
+                let [t, n] = eb((V = [e, ...V]));
                 ((ea = t), (es = n));
-            } else ((W = [e, ...W]), eb());
+            } else ((W = [e, ...W]), eD());
             return !0;
         }
         return !1;
@@ -548,20 +548,20 @@ let eF = new ek(a.h, {
             { items: r, loadId: a, startTime: s, isInitialLoad: l, isReloading: o, discoverRequest: d } = e;
         if (null != d && !eN(d)) return !1;
         let c =
-            ((t = new Set(b.H8)),
+            ((t = new Set(D.H8)),
             (n = new Map()),
             (i = (0, E.SL)(F) ? (0, U.I)(r, (e, t) => n.set(e, t)) : []),
             {
                 items: r
                     .filter((e) => t.has(e.type))
                     .filter((e) => {
-                        if (e.type !== b.Mm.DISCOVER_ITEM) return !0;
+                        if (e.type !== D.Mm.DISCOVER_ITEM) return !0;
                         let t = n.get(e);
                         return null != t && ((z[e.id] = t), !0);
                     })
                     .filter(eO)
                     .map((e) => {
-                        if (e.type === b.Mm.MESSAGE && null != e.data.message_context) {
+                        if (e.type === D.Mm.MESSAGE && null != e.data.message_context) {
                             let t = {};
                             (null != e.data.message_context.reply_message_id &&
                                 0 !== parseInt(e.data.message_context.reply_message_id) &&
@@ -606,9 +606,9 @@ let eF = new ek(a.h, {
                     return null == t ? [] : [t];
                 }),
             }));
-        let [u, _] = eD(W);
+        let [u, _] = eb(W);
         if (((Y = ev(u)), !et || 0 === J || l))
-            ((J = 0), !eE && eC(u, W) ? ((ee = !0), (Z = !0)) : (ee = !1), eb({ newUnread: u, newRead: _ }));
+            ((J = 0), !eE && eC(u, W) ? ((ee = !0), (Z = !0)) : (ee = !1), eD({ newUnread: u, newRead: _ }));
         else {
             J > 0 && (ei = null);
             let e = Y.length > 3;
@@ -644,7 +644,7 @@ let eF = new ek(a.h, {
             null == n &&
                 (n = {
                     id: e.message_id,
-                    type: b.Mm.MESSAGE,
+                    type: D.Mm.MESSAGE,
                     score: -1,
                     data: {
                         guild_id: t.guild_id,
@@ -701,7 +701,7 @@ let eF = new ek(a.h, {
     },
     RELOAD_ICYMI: function () {
         if (0 === W.length) return !1;
-        (eb(), (ee = !1));
+        (eD(), (ee = !1));
     },
     ICYMI_TAB_OPENED: function () {
         ((et = !0), (j = Date.now()), Z && ((Z = !1), (ee = !1)), er < 5 && er++);
@@ -713,7 +713,7 @@ let eF = new ek(a.h, {
     MESSAGE_REACTION_ADD_MANY: function (e) {
         let { messageId: t, reactions: n } = e,
             i = z[t];
-        if (null == i || i.type !== b.Mm.MESSAGE) return !1;
+        if (null == i || i.type !== D.Mm.MESSAGE) return !1;
         let r = A.default.getId();
         i.message = i.message.addReactionBatch(n, r);
     },
@@ -721,13 +721,13 @@ let eF = new ek(a.h, {
     MESSAGE_REACTION_REMOVE_ALL: function (e) {
         let { messageId: t } = e,
             n = z[t];
-        if (null == n || n.type !== b.Mm.MESSAGE) return !1;
+        if (null == n || n.type !== D.Mm.MESSAGE) return !1;
         n.message = n.message.set("reactions", []);
     },
     MESSAGE_REACTION_REMOVE_EMOJI: function (e) {
         let { messageId: t, emoji: n } = e,
             i = z[t];
-        if (null == i || i.type !== b.Mm.MESSAGE) return !1;
+        if (null == i || i.type !== D.Mm.MESSAGE) return !1;
         i.message = i.message.removeReactionsForEmoji(n);
     },
     CHANNEL_ACK: ex,

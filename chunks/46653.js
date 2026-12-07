@@ -27,8 +27,8 @@ var m = n(252919),
     R = n(855554);
 let L = new A.A("AuthenticationStore"),
     y = "fingerprint",
-    b = "installation_id_v3",
-    D = "user_id_cache",
+    D = "installation_id_v3",
+    b = "user_id_cache",
     v = null,
     P = null,
     M = null,
@@ -57,10 +57,10 @@ function Z(e) {
     L.verbose(e, { tokenManagerHasToken: t, storageHasToken: n });
 }
 function ee() {
-    let e = o.w.get(b);
+    let e = o.w.get(D);
     if (null != e && e.length > 0) return e;
     let t = o.w.get("analytics_installation");
-    return null != t && t.length > 0 ? (o.w.set(b, t), t) : null;
+    return null != t && t.length > 0 ? (o.w.set(D, t), t) : null;
 }
 function et() {
     let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
@@ -131,7 +131,7 @@ function el() {
 function eo(e) {
     let { installation: t } = e;
     if (null != x && x.length > 0) return !1;
-    ((x = t), p() && o.w.set(b, t));
+    ((x = t), p() && o.w.set(D, t));
 }
 function ed() {
     ((B = !0),
@@ -167,7 +167,7 @@ function ec(e) {
         C.A.clearAll(),
         E.IU(),
         S.A.clearUser(),
-        o.w.remove(D),
+        o.w.remove(b),
         (v = null),
         (P = null),
         (F = e?.isSwitchingAccount ? h.aUe.LOGGING_IN : h.aUe.NONE),
@@ -181,7 +181,7 @@ function ec(e) {
 class eu extends l.Ay.Store {
     static displayName = "AuthenticationStore";
     initialize() {
-        if (((v = o.w.get(D)), (x = ee()), null == a.getToken())) {
+        if (((v = o.w.get(b)), (x = ee()), null == a.getToken())) {
             let t = null == x || 0 === x.length,
                 i = et();
             if (t) {
@@ -281,7 +281,7 @@ let e_ = new eu(
                 ea(r),
                 (v = t.id),
                 void 0 !== a && (V = a.authenticator_types),
-                o.w.set(D, t.id),
+                o.w.set(b, t.id),
                 l?.installation != null && eo({ type: "INSTALLATION_ID", installation: l.installation }));
         },
         OVERLAY_INITIALIZE: function (e) {
@@ -293,7 +293,7 @@ let e_ = new eu(
                 null != i && ea(i),
                 ei(),
                 (v = t.id),
-                o.w.set(D, t.id));
+                o.w.set(b, t.id));
         },
         CONNECTION_CLOSED: function (e) {
             let { code: t } = e;
@@ -301,7 +301,7 @@ let e_ = new eu(
             let i = n(192308).kB;
             if (4004 === t) {
                 if (B || i(O.jc) || i(O.Uy)) return void ed();
-                (g.default.track(h.HAw.APP_USER_DEAUTHENTICATED, { user_id: o.w.get(D) }),
+                (g.default.track(h.HAw.APP_USER_DEAUTHENTICATED, { user_id: o.w.get(b) }),
                     ec(),
                     setImmediate(() => (0, I.pX)(h.BVt.DEFAULT_LOGGED_OUT)));
             }
@@ -397,7 +397,7 @@ let e_ = new eu(
         },
         CURRENT_USER_UPDATE: function (e) {
             let { user: t } = e;
-            ((v = t.id), void 0 !== t.authenticator_types && (V = t.authenticator_types), o.w.set(D, t.id));
+            ((v = t.id), void 0 !== t.authenticator_types && (V = t.authenticator_types), o.w.set(b, t.id));
         },
         AGE_GATE_LOGOUT_UNDERAGE_NEW_USER: ed,
         CLOSE_SUSPENDED_USER: function () {

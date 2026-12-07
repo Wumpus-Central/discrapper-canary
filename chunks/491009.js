@@ -40,8 +40,8 @@ var O = n(155718),
     R = n(977556),
     L = n(655116),
     y = n(253932),
-    b = n(617617),
-    D = n(616356),
+    D = n(617617),
+    b = n(616356),
     v = n(734057),
     P = n(760751),
     M = n(794383),
@@ -67,10 +67,10 @@ function V() {
         let [, n] = t;
         null != n.application_id && (a.add(n.name), e.push(n));
     });
-    let l = null != D.A.getCurrentUserActiveStream(),
+    let l = null != b.A.getCurrentUserActiveStream(),
         d = h.Ay.getVisibleGame();
     if (l) {
-        let e = D.A.getStreamerActiveStreamMetadata(),
+        let e = b.A.getStreamerActiveStreamMetadata(),
             t = h.Ay.getVisibleRunningGames(),
             n = null,
             i = e?.pid ?? e?.gamePid;
@@ -130,7 +130,7 @@ function H(e) {
 class j extends c.Ay.Store {
     static displayName = "LocalActivityStore";
     initialize() {
-        (this.waitFor(A.A, D.A, v.A, _.Ay, M.A, C, P.A, h.Ay, U.Ay, w.A, I.A, L.A, b.A), this.syncWith([C], () => V()));
+        (this.waitFor(A.A, b.A, v.A, _.Ay, M.A, C, P.A, h.Ay, U.Ay, w.A, I.A, L.A, D.A), this.syncWith([C], () => V()));
     }
     getActivities() {
         return x;

@@ -1,7 +1,7 @@
 (n.r(t),
     n.d(t, {
         attachFrameHostWindow: () => P,
-        attachFrameIframe: () => D,
+        attachFrameIframe: () => b,
         clearMainFrameSlot: () => g,
         demoteMainFrame: () => T,
         detachFrameHostWindow: () => M,
@@ -10,7 +10,7 @@
         promoteFrame: () => S,
         refreshProxyTicket: () => U,
         resetFrameGuestClaims: () => R,
-        resetFrameLayoutModes: () => b,
+        resetFrameLayoutModes: () => D,
         setFramePictureInPictureInteractive: () => O,
         setFrameRunsInBackground: () => C,
         setFrameUserMuted: () => L,
@@ -116,7 +116,7 @@ function g() {
     null != e && (e.intent === h.sV.MAIN ? (0, _.r)(e.id) : T(e.id));
 }
 function T(e) {
-    u.A.getMainFrame()?.id === e && (b(e), i.h.dispatch({ type: "FRAME_CLEAR_MAIN_SLOT", frameId: e }));
+    u.A.getMainFrame()?.id === e && (D(e), i.h.dispatch({ type: "FRAME_CLEAR_MAIN_SLOT", frameId: e }));
 }
 function S(e) {
     null != u.A.getFrame(e) &&
@@ -144,10 +144,10 @@ function L(e, t) {
 function y(e, t) {
     i.h.dispatch({ type: "FRAME_SET_PANEL_MODE", frameId: e, activityPanelMode: t });
 }
-function b(e) {
+function D(e) {
     (N({ frameId: e, layoutMode: h.y0.FOCUSED }), y(e, I.Gd.PANEL));
 }
-function D(e, t) {
+function b(e, t) {
     i.h.dispatch({ type: "FRAME_IFRAME_MOUNT", frameId: e, iframeId: t });
 }
 function v(e, t) {

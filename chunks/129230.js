@@ -2,9 +2,9 @@
     lG: () => O,
     Ig: () => m,
     addExtraAnalyticsDecorator: () => C,
-    Qe: () => D,
+    Qe: () => b,
     default: () => w,
-    kk: () => b,
+    kk: () => D,
     gL: () => U,
     Jt: () => P,
     OY: () => S,
@@ -163,7 +163,7 @@ function L(e) {
     u.includes(e) || A.A.addBreadcrumb({ category: "analytics", message: e });
 }
 let y = (0, a.trackMaker)({ addBreadcrumb: L, analyticEventConfigs: O, dispatcher: o.h, TRACK_ACTION_NAME: "TRACK" });
-function b(e) {
+function D(e) {
     let t = e ?? {};
     if (null != t.location) {
         let { location: e, ...n } = t;
@@ -214,7 +214,7 @@ function b(e) {
         t
     );
 }
-function D(e, t) {
+function b(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
     (_.default.isLoggingAnalyticsEvents && console.info("AnalyticsUtils.track(...):", e, t),
         n ? c.z8("Analytics", e, t) : c.z8("Analytics", e));
@@ -224,8 +224,8 @@ function P(e) {
     return e === I.S7.GAME || e === I.S7.DEPRECATED_GAME;
 }
 function M(e, t) {
-    let n = b({ location: (0, d.g$)(), ...t });
-    ((0, d.eE)(e, { type: "action", ...t }), D(e, n), v(e, n));
+    let n = D({ location: (0, d.g$)(), ...t });
+    ((0, d.eE)(e, { type: "action", ...t }), b(e, n), v(e, n));
 }
 function U() {
     return (0, r.A)();
@@ -236,12 +236,12 @@ let w = {
     setSystemAccessibilityFeatures: function (e) {
         R = e;
     },
-    expandEventProperties: b,
+    expandEventProperties: D,
     track: function (e, t) {
         let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
             i = String(e);
         if (null != n.throttlePercent && Math.random() > n.throttlePercent) return Promise.resolve();
-        let r = b(t);
-        return (D(i, r, n.logEventProperties), y(e, r, { flush: n.flush, fingerprint: n.fingerprint }));
+        let r = D(t);
+        return (b(i, r, n.logEventProperties), y(e, r, { flush: n.flush, fingerprint: n.fingerprint }));
     },
 };

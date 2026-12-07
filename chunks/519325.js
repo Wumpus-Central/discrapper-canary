@@ -61,11 +61,11 @@ let C = null,
     R = new Map(),
     L = null,
     y = 0;
-function b() {
+function D() {
     return window.DiscordNative?.frameDebugger ?? null;
 }
-async function D(e, t) {
-    let n = b(),
+async function b(e, t) {
+    let n = D(),
         i = (function (e) {
             try {
                 return new URL(e.src, window.location.href).origin;
@@ -132,7 +132,7 @@ function v(e, t) {
     return { status: "completed", response: { ok: e.ok, results: [e], ...("" === t ? {} : { build: t }) } };
 }
 function P(e) {
-    let t = b(),
+    let t = D(),
         n = R.get(e);
     (null != n && ((n.cancelled = !0), R.delete(e)),
         O?.projectId === e && (O.cancelled = !0),
@@ -514,7 +514,7 @@ let $ = {
                         async () => {
                             let r = await (async function (e, t, n) {
                                 let i,
-                                    r = b(),
+                                    r = D(),
                                     a = (function (e) {
                                         if (!0 === e.passive || !0 === e.snapshot || 1 !== e.steps.length) return null;
                                         let t = e.steps[0],
@@ -527,7 +527,7 @@ let $ = {
                                             : n;
                                     })(n);
                                 if (null == r || null == a) return null;
-                                let s = await D(e, t);
+                                let s = await b(e, t);
                                 if (null == s) return null;
                                 if ("cancelled" === s)
                                     return v(
@@ -627,11 +627,11 @@ let $ = {
     beginPreviewOperation: function (e) {
         (K.begin(e),
             (function (e) {
-                if (null == b() || R.has(e)) return;
+                if (null == D() || R.has(e)) return;
                 let t = { cancelled: !1 };
                 (R.set(e, t),
                     (0, T.o$)(e, 6e3)
-                        .then((n) => (null == n || t.cancelled ? null : D(e, n)))
+                        .then((n) => (null == n || t.cancelled ? null : b(e, n)))
                         .catch(() => {})
                         .finally(() => {
                             R.get(e) === t && R.delete(e);

@@ -346,8 +346,8 @@ class L {
 function y(e) {
     return Math.round(10 * e) / 10;
 }
-var b = n(430593),
-    D = n(400421);
+var D = n(430593),
+    b = n(400421);
 let v = [];
 var P = n(652215);
 let M = new Map(),
@@ -427,9 +427,9 @@ function G(e, t, n, i) {
         applicationId: n,
         surface: i,
         trigger: e,
-        detailCollected: (0, D.K4)() || null != b.A.getGrant(),
+        detailCollected: (0, b.K4)() || null != D.A.getGrant(),
         requestFrameReport: F,
-        traceGrant: null != b.A.getGrant(),
+        traceGrant: null != D.A.getGrant(),
         resources: (function (e) {
             let t = [],
                 n = g((0, l.SR)(e));

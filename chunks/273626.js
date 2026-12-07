@@ -27,8 +27,8 @@ var O = n(651743),
     R = n(311043),
     L = n(773669),
     y = n(134861),
-    b = n(189081),
-    D = n(659096),
+    D = n(189081),
+    b = n(659096),
     v = n(129230),
     P = n(292702),
     M = n(723702),
@@ -225,14 +225,14 @@ function eE(e) {
     if (y.A.isConnected(t)) return Promise.resolve();
     let r = null;
     if (null == n) {
-        let e = b.A.getActiveLibraryApplication(t);
+        let e = D.A.getActiveLibraryApplication(t);
         n = null != e ? e.branchId : t;
     }
-    if (D.A.isLaunchable(t, n)) {
-        let e = D.A.getState(t, n),
-            s = b.A.getActiveLaunchOptionId(t, n);
+    if (b.A.isLaunchable(t, n)) {
+        let e = b.A.getState(t, n),
+            s = D.A.getActiveLaunchOptionId(t, n);
         if (null == e) throw Error("Missing dispatch game when launching");
-        let o = b.A.getLibraryApplication(t, n);
+        let o = D.A.getLibraryApplication(t, n);
         if (null == o) throw Error("Missing library application when launching");
         r = l.Bo.post({
             url: g.Rsh.OAUTH2_AUTHORIZE,
@@ -292,7 +292,7 @@ let ef = {
         let i = (0, h.Zh)(e),
             r = I.A.findGame(i);
         if (null != r) {
-            let e = b.A.getActiveLibraryApplication(r.id);
+            let e = D.A.getActiveLibraryApplication(r.id);
             if (null != e) {
                 let i = e.getFlags(),
                     r = s.Lt(i, g.hM6.OVERLAY_DISABLED);
@@ -538,9 +538,9 @@ let ef = {
         let { applicationId: n } = e;
         return (
             !!(0, w.A)({
-                LibraryApplicationStore: b.A,
+                LibraryApplicationStore: D.A,
                 LaunchableGameStore: O.A,
-                DispatchApplicationStore: D.A,
+                DispatchApplicationStore: b.A,
                 ConnectedAppsStore: y.A,
                 applicationId: n,
             }) && (await eE({ applicationId: n }), !0)

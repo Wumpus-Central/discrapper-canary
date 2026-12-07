@@ -64,10 +64,10 @@ function y(e) {
             });
         }));
 }
-function b(e, t) {
+function D(e, t) {
     return Math.floor(Math.max(e - 1, 0) / t);
 }
-async function D(e) {
+async function b(e) {
     var t;
     let n,
         i,
@@ -90,9 +90,9 @@ async function D(e) {
                         (r = t.pageSize * t.currentPage),
                         (a = t.pageSize * (t.currentPage + 1)),
                         {
-                            previousPageChunkNumber: b(i, n),
-                            currentPageChunkNumber: b(r, n),
-                            nextPageChunkNumber: b(a, n),
+                            previousPageChunkNumber: D(i, n),
+                            currentPageChunkNumber: D(r, n),
+                            nextPageChunkNumber: D(a, n),
                         }),
                         { previousPagination: d } = R(T(e)),
                         c = t.currentPage,
@@ -176,7 +176,7 @@ async function D(e) {
             null == S ? t : { ...t, ...S }),
         y = s.selectedSort ?? f.mF.ORDER_BY_GUILD_JOINED_AT_DESC;
     if (((n = R(o)), r()(n.query, N) && (0, a.isEqual)(c, d.cursor))) return;
-    let D =
+    let b =
         ((i = O(o)),
         i?.requestState === 2 && i.abortController?.abort(),
         C(o, {
@@ -189,7 +189,7 @@ async function D(e) {
             sort: y,
         }));
     try {
-        if ((g.info("Making member search request", { query: D.query, guildId: e }), null == D.query))
+        if ((g.info("Making member search request", { query: b.query, guildId: e }), null == b.query))
             throw Error("Query is null");
         await (async function (e, t, n) {
             let i = await (0, I.y)(e, t, n);
@@ -202,7 +202,7 @@ async function D(e) {
                 page_result_count: r.page_result_count,
                 total_result_count: r.total_result_count,
             });
-        })(e, D.query, { signal: D.abortController?.signal ?? void 0 });
+        })(e, b.query, { signal: b.abortController?.signal ?? void 0 });
     } catch (e) {
         if (-1 === e.code) return;
         null != O(o) && C(o, { requestState: 0, abortController: null, lastUpdated: Date.now() });
@@ -234,7 +234,7 @@ class M extends d.A {
     };
     handleInitialize(e) {
         let { guildId: t } = e;
-        return (y(t), D(t));
+        return (y(t), b(t));
     }
     handleGuildDelete(e) {
         let { guild: t } = e;
@@ -242,11 +242,11 @@ class M extends d.A {
     }
     handleSearchStateUpdate(e) {
         let { guildId: t } = e;
-        return D(t);
+        return b(t);
     }
     handlePaginationUpdate(e) {
         let { guildId: t } = e;
-        return D(t);
+        return b(t);
     }
     handleGuildMemberSearchSuccess(e) {
         let { guildId: t } = e;
@@ -258,7 +258,7 @@ class M extends d.A {
     }
     handleNewMemberTimestampRefresh(e) {
         let { guildId: t } = e;
-        return D(t);
+        return b(t);
     }
 }
 let U = new M();

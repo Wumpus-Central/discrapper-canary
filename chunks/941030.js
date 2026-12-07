@@ -39,8 +39,8 @@ function C(e) {
             groups: C = S,
             defaultSelectedItems: L,
             selectedItems: y,
-            onSelectionChange: b,
-            activeDescendantIndex: D,
+            onSelectionChange: D,
+            activeDescendantIndex: b,
             shouldFocusWrap: v = !1,
             renderListItem: P,
             renderEmptyState: M,
@@ -59,7 +59,7 @@ function C(e) {
         K = Y ? y : j,
         $ = (0, l.Ay)({
             id: B,
-            defaultFocused: null != D ? I(B, D) : void 0,
+            defaultFocused: null != b ? I(B, b) : void 0,
             async scrollToEnd() {},
             async scrollToStart() {},
             isEnabled: !u,
@@ -74,7 +74,7 @@ function C(e) {
     }, [C, H]),
         r.useEffect(() => {
             let e = requestAnimationFrame(() => {
-                if (null != D && D < X.current.length) {
+                if (null != b && b < X.current.length) {
                     let [e, t] = (function (e, t) {
                         let n = 0;
                         for (let i = 0; i < e.length; i++) {
@@ -83,12 +83,12 @@ function C(e) {
                             n += r;
                         }
                         return [0, t];
-                    })(z.current, D);
+                    })(z.current, b);
                     V.current?.scrollToIndex({ section: e, row: t });
                 }
             });
             return () => cancelAnimationFrame(e);
-        }, [B, D, H.length]));
+        }, [B, b, H.length]));
     let { activeIndex: q, handleKeyDown: Q } = R(k, H);
     r.useEffect(() => {
         if (null != q && k && -1 !== a) {
@@ -124,9 +124,9 @@ function C(e) {
                             : t.push(e)
                         : (t = [e]),
                     t);
-                (Y || W(n), b?.(n));
+                (Y || W(n), D?.(n));
             },
-            [c, K, b, Y, _],
+            [c, K, D, Y, _],
         ),
         ee = r.useCallback((e, t) => {
             let { label: n, description: r } = e,
@@ -214,7 +214,7 @@ function C(e) {
                         selectionMode: _,
                         selected: l,
                         disabled: u || n.disabled,
-                        focused: t === D,
+                        focused: t === b,
                         onClick: () => {
                             u || n.disabled || Z(n);
                         },

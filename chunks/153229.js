@@ -10,8 +10,8 @@
     N1: () => ea,
     yO: () => eN,
     xB: () => eR,
-    Yf: () => eb,
-    IV: () => eD,
+    Yf: () => eD,
+    IV: () => eb,
     dQ: () => eL,
     jh: () => ec,
     r8: () => eS,
@@ -61,8 +61,8 @@ var i,
     R = n(711014),
     L = n(129230),
     y = n(927813),
-    b = n(856383),
-    D = n(499785),
+    D = n(856383),
+    b = n(499785),
     v = n(789999),
     P = n(322683),
     M = n(652215);
@@ -244,7 +244,7 @@ function V(e) {
                           if (!(0, B.s2)(t)) return;
                           return { rewardQuest: (0, B.rO)(t) };
                       } catch (e) {
-                          b.A.captureException(e, { tags: { app_context: "quests" } });
+                          D.A.captureException(e, { tags: { app_context: "quests" } });
                           return;
                       }
                   })(i.quest_series)
@@ -340,7 +340,7 @@ async function ea() {
             _ = s.map((e) => e.id),
             E = c.filter((e) => !_.includes(e)),
             A = e.filter((e) => !_.includes(e));
-        b.A.addBreadcrumb({
+        D.A.addBreadcrumb({
             category: "quests.fetch",
             message: "fetchCurrentQuests completed",
             data: {
@@ -376,7 +376,7 @@ async function es(e) {
         executableFingerprint: l,
     } = e;
     try {
-        let e = await D.A.post({
+        let e = await b.A.post({
             url: M.Rsh.QUESTS_HEARTBEAT(t),
             body: { stream_key: n, application_id: i, terminal: a, executable_path: s, executable_fingerprint: l },
             trackedActionData: {
@@ -579,18 +579,18 @@ async function eS(e, t) {
                     context: { connection_type: O.A.getType() },
                 })
             ).body,
-            b = !1;
+            D = !1;
         e === j.p9.MOBILE_HOME_DOCK_AREA
-            ? (b = z.getConfig({ location: "QuestActionCreators.fetchQuestToDeliver" }).enabled)
+            ? (D = z.getConfig({ location: "QuestActionCreators.fetchQuestToDeliver" }).enabled)
             : e === j.p9.DESKTOP_ACCOUNT_PANEL_AREA &&
-              (b = Y.w.getConfig({ location: "QuestActionCreators.fetchQuestToDeliver" }).enabled);
-        let D = y.creative?.creative_type !== a.p.BOUNTY || b ? y.creative : null,
+              (D = Y.w.getConfig({ location: "QuestActionCreators.fetchQuestToDeliver" }).enabled);
+        let b = y.creative?.creative_type !== a.p.BOUNTY || D ? y.creative : null,
             v = null,
             P = null;
-        if (null != D)
-            switch (D.creative_type) {
+        if (null != b)
+            switch (b.creative_type) {
                 case a.p.QUEST: {
-                    let e = D.creative_content,
+                    let e = b.creative_content,
                         t = e.id,
                         i = y.user_status,
                         r = null != i && i.quest_id !== t;
@@ -611,10 +611,10 @@ async function eS(e, t) {
                 }
                 case a.p.BOUNTY:
                 case a.p.PLAYABLE:
-                    v = (0, E.Y)(D);
+                    v = (0, E.Y)(b);
                     break;
                 case a.p.NO_FILL:
-                    P = D.creative_content?.ad_content_id ?? null;
+                    P = b.creative_content?.ad_content_id ?? null;
             }
         else {
             let e = y.quest;
@@ -625,7 +625,7 @@ async function eS(e, t) {
             questWithUserStatus: d,
             quest: s,
             creative: v,
-            isNoFill: D?.creative_type === a.p.NO_FILL,
+            isNoFill: b?.creative_type === a.p.NO_FILL,
             noFillAdContentId: P,
             adDecisionData: {
                 ad_id: y.ad_identifiers?.ad_id,
@@ -714,7 +714,7 @@ async function eN(e, t, n) {
     }
 }
 async function eC(e, t) {
-    await D.A.post({
+    await b.A.post({
         url: M.Rsh.QUESTS_VIDEO_PROGRESS(e),
         body: { timestamp: t },
         trackedActionData: {
@@ -752,7 +752,7 @@ async function eL(e) {
     }
 }
 let ey = 5 * y.A.Millis.MINUTE;
-async function eb() {
+async function eD() {
     let e = j.p9.QUEST_HOME_BANNER_DESKTOP;
     if (c.A.isFetchingAdToDeliverByPlacement(e) || !c.A.canRefreshAd(e)) return;
     let { enabled: t } = X.Y.getConfig({ location: J.rE.QUEST_HOME_HERO }, { autoTrackExposure: !1 });
@@ -805,7 +805,7 @@ async function eb() {
         throw (o.h.dispatch({ type: "QUESTS_FETCH_QUEST_HOME_HERO_FAILURE", error: new d.A(t), placement: e }), t);
     }
 }
-async function eD(e) {
+async function eb(e) {
     let t = j.p9.QUEST_HOME_BANNER_DESKTOP,
         n = Date.now();
     o.h.dispatch({ type: "QUESTS_FETCH_QUEST_HOME_HERO_BEGIN", placement: t });

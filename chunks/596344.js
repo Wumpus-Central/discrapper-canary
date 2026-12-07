@@ -29,8 +29,8 @@ var g = n(815807),
     R = n(808728),
     L = n(696451),
     y = n(71393),
-    b = n(576705),
-    D = n(994500),
+    D = n(576705),
+    b = n(994500),
     v = n(309010),
     P = n(967198),
     M = n(287809),
@@ -92,7 +92,7 @@ function j(e) {
             if (n.cached) return;
             let i = C.A.getBasicChannel(n.channelId);
             i?.guild_id === e &&
-                (b.A.canBasicChannel(U.hVb.VIEW_CHANNEL, i) || (c.A.commit(n.mutate({ cached: !0 })), (t = !0)));
+                (D.A.canBasicChannel(U.hVb.VIEW_CHANNEL, i) || (c.A.commit(n.mutate({ cached: !0 })), (t = !0)));
         }),
         t
     );
@@ -114,10 +114,10 @@ function K() {
                 t.reset(
                     t.map(
                         (t) => (
-                            t.blocked !== D.A.isBlockedForMessage(t) &&
-                                ((e = !0), (t = t.set("blocked", D.A.isBlockedForMessage(t)))),
-                            t.ignored !== D.A.isIgnoredForMessage(t) &&
-                                ((e = !0), (t = t.set("ignored", D.A.isIgnoredForMessage(t)))),
+                            t.blocked !== b.A.isBlockedForMessage(t) &&
+                                ((e = !0), (t = t.set("blocked", b.A.isBlockedForMessage(t)))),
+                            t.ignored !== b.A.isIgnoredForMessage(t) &&
+                                ((e = !0), (t = t.set("ignored", b.A.isIgnoredForMessage(t)))),
                             t
                         ),
                     ),
@@ -160,14 +160,14 @@ function z(e) {
 class X extends l.Ay.Store {
     static displayName = "MessageStore";
     initialize() {
-        (this.waitFor(N.default, C.A, O.A, I.A, R.A, L.Ay, y.A, h.A, T.default, b.A, D.A, v.Ay, P.A, M.default),
+        (this.waitFor(N.default, C.A, O.A, I.A, R.A, L.Ay, y.A, h.A, T.default, D.A, b.A, v.Ay, P.A, M.default),
             this.syncWith([h.A], () => {}));
     }
     getMessages(e) {
         if (h.A.hasViewingRoles()) {
             let t = C.A.getChannel(e),
                 n = t?.getGuildId();
-            if (h.A.isViewingRoles(n) && !b.A.can(U.xBc.VIEW_CHANNEL, t)) return new c.A(e);
+            if (h.A.isViewingRoles(n) && !D.A.can(U.xBc.VIEW_CHANNEL, t)) return new c.A(e);
         }
         return c.A.getOrCreate(e);
     }

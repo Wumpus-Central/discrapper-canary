@@ -36,8 +36,8 @@ var T = n(612200),
     R = n(507263),
     L = n(202384),
     y = n(51758),
-    b = n(473529),
-    D = n(707592),
+    D = n(473529),
+    b = n(707592),
     v = n(698441),
     P = n(610101),
     M = n(224536),
@@ -114,7 +114,7 @@ function e_(e, t) {
                           null != t &&
                               (0, R.B)(() => {
                                   let e = { guildScheduledEventId: t.id };
-                                  (null != n && (e.welcomeModalChannelId = n), (0, D.Ul)(t, e));
+                                  (null != n && (e.welcomeModalChannelId = n), (0, b.Ul)(t, e));
                               });
                       })(t)
                     : !(function (e) {
@@ -139,7 +139,7 @@ function e_(e, t) {
                                       let e = H.A.getChannel(i);
                                       if (null != e && z.A.can((0, B.TA)(e.type), e)) return i;
                                   }
-                                  if (n?.targetType == null && !(0, B.QE)(t.type) && (0, b.K)(e))
+                                  if (n?.targetType == null && !(0, B.QE)(t.type) && (0, D.K)(e))
                                       return es.VV.GUILD_HOME;
                                   let r = H.A.getChannel(t.id),
                                       a = (0, B.TA)(t.type);

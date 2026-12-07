@@ -125,8 +125,8 @@ let T = (e) => {
         A && R(!0);
     }, [A]);
     let { mediaUrls: L, isSuccess: y } = m(!f && a && O),
-        b = (0, r.useRef)(null),
-        [D, v] = (0, r.useState)(!1),
+        D = (0, r.useRef)(null),
+        [b, v] = (0, r.useState)(!1),
         [P, M] = (0, r.useState)(!1),
         [U, w] = (0, r.useState)("none"),
         [G, x] = (0, r.useState)(!1);
@@ -211,8 +211,8 @@ let T = (e) => {
                       className: g.Sh,
                       children: (0, i.jsx)(o.e, {
                           fit: "layout",
-                          ref: b,
-                          dataBinding: { ExitTrigger: D, EntryTrigger: P },
+                          ref: D,
+                          dataBinding: { ExitTrigger: b, EntryTrigger: P },
                           listenOnDocumentBody: !0,
                       }),
                   }),
@@ -222,7 +222,7 @@ let T = (e) => {
         : "static" === U
           ? (0, i.jsxs)(i.Fragment, {
                 children: [
-                    !D &&
+                    !b &&
                         (0, i.jsxs)(i.Fragment, {
                             children: [
                                 (0, i.jsx)("img", {

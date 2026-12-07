@@ -33,8 +33,8 @@ n.d(
                     shinyButtonClassName: R,
                     showGradient: L = !1,
                     confirmationFooter: y,
-                    color: b,
-                    iconColor: D = "currentColor",
+                    color: D,
+                    iconColor: b = "currentColor",
                     ...v
                 } = e,
                 P = (0, l.bG)([_.A], () => _.A.isFocused()),
@@ -43,7 +43,7 @@ n.d(
                     buttonTextOverride: p?.textOverride,
                     defaultTextOverride: p?.subscribeText,
                 }),
-                U = b ?? (t === f.pe.TIER_1 ? o.$n.Colors.PRIMARY : o.$n.Colors.GREEN),
+                U = D ?? (t === f.pe.TIER_1 ? o.$n.Colors.PRIMARY : o.$n.Colors.GREEN),
                 w = (0, i.jsxs)(d.wL, {
                     "data-migration-pending": !0,
                     disabled: M.disabled,
@@ -61,7 +61,7 @@ n.d(
                     pauseAnimation: !P || C,
                     ...v,
                     children: [
-                        N && (0, i.jsx)(c.NitroWheelIcon, { size: "md", color: D, className: s()(h.PC, m) }),
+                        N && (0, i.jsx)(c.NitroWheelIcon, { size: "md", color: b, className: s()(h.PC, m) }),
                         (0, i.jsx)("span", { className: s()(h._d, p?.textClassName), children: M.buttonText }),
                     ],
                 });

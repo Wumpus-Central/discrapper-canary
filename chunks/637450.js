@@ -1,4 +1,4 @@
-(n.d(t, { Um: () => tm, FZ: () => tD }), n(321073));
+(n.d(t, { Um: () => tm, FZ: () => tb }), n(321073));
 var i,
     r,
     a,
@@ -25,10 +25,10 @@ var i,
     R = n(852015),
     L = n(144367),
     y = n(428420),
-    b = n(505816),
-    D = n(467276),
+    D = n(505816),
+    b = n(467276),
     v = n(82180);
-class P extends b.G {
+class P extends D.G {
     constructor() {
         super("google.protobuf.Duration", [
             { no: 1, name: "seconds", kind: "scalar", T: 3 },
@@ -50,7 +50,7 @@ class P extends b.G {
     }
     internalJsonRead(e, t, n) {
         if ("string" != typeof e)
-            throw Error("Unable to parse Duration from JSON " + (0, D.V)(e) + ". Expected string.");
+            throw Error("Unable to parse Duration from JSON " + (0, b.V)(e) + ". Expected string.");
         let i = e.match(/^(-?[0-9]+)(?:\.([0-9]+))?s/);
         if (null === i) throw Error("Unable to parse Duration from JSON string. Invalid format.");
         n || (n = this.create());
@@ -114,7 +114,7 @@ var U = n(406935),
         (r[(r.HOLDOUT = 1)] = "HOLDOUT"),
         (r[(r.ROLLOUT = 2)] = "ROLLOUT"),
         r);
-class x extends b.G {
+class x extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Rule", [
             { no: 1, name: "type", kind: "enum", T: () => ["discord_protos.discord_experimentation.v1.Rule.Type", w] },
@@ -185,7 +185,7 @@ class x extends b.G {
     }
 }
 let k = new x();
-class F extends b.G {
+class F extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Override", [
             { no: 1, name: "variation_id", kind: "scalar", T: 5 },
@@ -222,7 +222,7 @@ class F extends b.G {
     }
 }
 let B = new F();
-class V extends b.G {
+class V extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Filter", [
             { no: 2, name: "client_version", kind: "message", oneof: "filter", T: () => eU },
@@ -530,7 +530,7 @@ class V extends b.G {
     }
 }
 let H = new V();
-class j extends b.G {
+class j extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.StaffUsers",
@@ -579,7 +579,7 @@ class j extends b.G {
     }
 }
 let W = new j();
-class Y extends b.G {
+class Y extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserInGuild",
@@ -625,7 +625,7 @@ class Y extends b.G {
     }
 }
 let K = new Y();
-class $ extends b.G {
+class $ extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserIds",
@@ -671,7 +671,7 @@ class $ extends b.G {
     }
 }
 let z = new $();
-class X extends b.G {
+class X extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserLocale",
@@ -710,7 +710,7 @@ class X extends b.G {
     }
 }
 let q = new X();
-class Q extends b.G {
+class Q extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.ClientLocale",
@@ -749,7 +749,7 @@ class Q extends b.G {
     }
 }
 let J = new Q();
-class Z extends b.G {
+class Z extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.ClientSystemLocale",
@@ -788,7 +788,7 @@ class Z extends b.G {
     }
 }
 let ee = new Z();
-class et extends b.G {
+class et extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.ClientLocation",
@@ -828,7 +828,7 @@ class et extends b.G {
     }
 }
 let en = new et();
-class ei extends b.G {
+class ei extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.ClientLocation.Place", [
             { no: 1, name: "city", kind: "scalar", T: 9 },
@@ -878,7 +878,7 @@ class ei extends b.G {
     }
 }
 let er = new ei();
-class ea extends b.G {
+class ea extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.ClientLocation.ISORegion", [
             { no: 1, name: "iso_country", kind: "scalar", T: 9 },
@@ -923,7 +923,7 @@ class ea extends b.G {
     }
 }
 let es = new ea();
-class el extends b.G {
+class el extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.ClientLocation.Location", [
             { no: 1, name: "iso_region", kind: "message", oneof: "location", T: () => es },
@@ -981,7 +981,7 @@ class el extends b.G {
     }
 }
 let eo = new el();
-class ed extends b.G {
+class ed extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserLocation",
@@ -1031,7 +1031,7 @@ class ed extends b.G {
     }
 }
 let ec = new ed();
-class eu extends b.G {
+class eu extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserStoreCountry",
@@ -1070,7 +1070,7 @@ class eu extends b.G {
     }
 }
 let e_ = new eu();
-class eE extends b.G {
+class eE extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.ClientIP",
@@ -1109,7 +1109,7 @@ class eE extends b.G {
     }
 }
 let eA = new eE();
-class ef extends b.G {
+class ef extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserIP",
@@ -1158,7 +1158,7 @@ class ef extends b.G {
     }
 }
 let eh = new ef();
-class eI extends b.G {
+class eI extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.ClientOperatingSystem",
@@ -1235,7 +1235,7 @@ class eI extends b.G {
     }
 }
 let ep = new eI();
-class em extends b.G {
+class em extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.SDKVersion", [
             { no: 1, name: "ranges", kind: "message", repeat: 1, T: () => ey },
@@ -1291,7 +1291,7 @@ class em extends b.G {
     }
 }
 let eg = new em();
-class eT extends b.G {
+class eT extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.OSVersion", [
             { no: 1, name: "ranges", kind: "message", repeat: 1, T: () => eC },
@@ -1329,7 +1329,7 @@ class eT extends b.G {
     }
 }
 let eS = new eT();
-class eN extends b.G {
+class eN extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.OSVersionRange", [
             { no: 1, name: "lower_bound", kind: "message", T: () => eR },
@@ -1374,7 +1374,7 @@ class eN extends b.G {
     }
 }
 let eC = new eN();
-class eO extends b.G {
+class eO extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.OSVersionRangeBound", [
             { no: 1, name: "version", kind: "scalar", T: 9 },
@@ -1419,11 +1419,11 @@ class eO extends b.G {
     }
 }
 let eR = new eO();
-class eL extends b.G {
+class eL extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.SDKVersionRange", [
-            { no: 1, name: "lower_bound", kind: "message", T: () => eD },
-            { no: 2, name: "upper_bound", kind: "message", T: () => eD },
+            { no: 1, name: "lower_bound", kind: "message", T: () => eb },
+            { no: 2, name: "upper_bound", kind: "message", T: () => eb },
         ]);
     }
     create(e) {
@@ -1441,10 +1441,10 @@ class eL extends b.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.lowerBound = eD.internalBinaryRead(e, e.uint32(), n, r.lowerBound);
+                    r.lowerBound = eb.internalBinaryRead(e, e.uint32(), n, r.lowerBound);
                     break;
                 case 2:
-                    r.upperBound = eD.internalBinaryRead(e, e.uint32(), n, r.upperBound);
+                    r.upperBound = eb.internalBinaryRead(e, e.uint32(), n, r.upperBound);
                     break;
                 default:
                     let a = n.readUnknownField;
@@ -1457,14 +1457,14 @@ class eL extends b.G {
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.lowerBound && eD.internalBinaryWrite(e.lowerBound, t.tag(1, R.O0.LengthDelimited).fork(), n).join(),
-            e.upperBound && eD.internalBinaryWrite(e.upperBound, t.tag(2, R.O0.LengthDelimited).fork(), n).join());
+        (e.lowerBound && eb.internalBinaryWrite(e.lowerBound, t.tag(1, R.O0.LengthDelimited).fork(), n).join(),
+            e.upperBound && eb.internalBinaryWrite(e.upperBound, t.tag(2, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let ey = new eL();
-class eb extends b.G {
+class eD extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.SDKVersionRangeBound", [
             { no: 1, name: "version", kind: "message", T: () => eP },
@@ -1508,8 +1508,8 @@ class eb extends b.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eD = new eb();
-class ev extends b.G {
+let eb = new eD();
+class ev extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.SDKVersionSpecifier", [
             { no: 1, name: "version", kind: "scalar", T: 5 },
@@ -1546,7 +1546,7 @@ class ev extends b.G {
     }
 }
 let eP = new ev();
-class eM extends b.G {
+class eM extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.ClientPlatform",
@@ -1617,7 +1617,7 @@ class eM extends b.G {
     }
 }
 let eU = new eM();
-class ew extends b.G {
+class ew extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.PlatformVersion", [
             { no: 1, name: "ranges", kind: "message", repeat: 1, T: () => ek },
@@ -1663,7 +1663,7 @@ class ew extends b.G {
     }
 }
 let eG = new ew();
-class ex extends b.G {
+class ex extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.PlatformVersionRange", [
             { no: 1, name: "lower_bound", kind: "message", T: () => eB },
@@ -1708,7 +1708,7 @@ class ex extends b.G {
     }
 }
 let ek = new ex();
-class eF extends b.G {
+class eF extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.PlatformVersionRangeBound", [
             { no: 1, name: "version", kind: "message", T: () => eH },
@@ -1753,7 +1753,7 @@ class eF extends b.G {
     }
 }
 let eB = new eF();
-class eV extends b.G {
+class eV extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.PlatformVersionSpecifier", [
             { no: 1, name: "major", kind: "scalar", T: 13 },
@@ -1803,7 +1803,7 @@ class eV extends b.G {
     }
 }
 let eH = new eV();
-class ej extends b.G {
+class ej extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.ClientRequiredChanges", [
             { no: 1, name: "commit_hashes", kind: "scalar", repeat: 2, T: 9 },
@@ -1854,7 +1854,7 @@ class ej extends b.G {
     }
 }
 let eW = new ej();
-class eY extends b.G {
+class eY extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserIsBot",
@@ -1893,7 +1893,7 @@ class eY extends b.G {
     }
 }
 let eK = new eY();
-class e$ extends b.G {
+class e$ extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserAgeRange",
@@ -1942,7 +1942,7 @@ class e$ extends b.G {
     }
 }
 let ez = new e$();
-class eX extends b.G {
+class eX extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Fixed64Value", [
             { no: 1, name: "value", kind: "scalar", T: 6 },
@@ -1979,7 +1979,7 @@ class eX extends b.G {
     }
 }
 let eq = new eX();
-class eQ extends b.G {
+class eQ extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserIDRange",
@@ -2028,7 +2028,7 @@ class eQ extends b.G {
     }
 }
 let eJ = new eQ();
-class eZ extends b.G {
+class eZ extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserHasFlag",
@@ -2067,7 +2067,7 @@ class eZ extends b.G {
     }
 }
 let e0 = new eZ();
-class e1 extends b.G {
+class e1 extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UnitIdInRangeByHash",
@@ -2121,7 +2121,7 @@ class e1 extends b.G {
     }
 }
 let e2 = new e1();
-class e3 extends b.G {
+class e3 extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.ClientReleaseChannel",
@@ -2160,7 +2160,7 @@ class e3 extends b.G {
     }
 }
 let e6 = new e3();
-class e5 extends b.G {
+class e5 extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.ClientDesignId",
@@ -2205,7 +2205,7 @@ class e5 extends b.G {
     }
 }
 let e8 = new e5();
-class e7 extends b.G {
+class e7 extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Always", [{ no: 1, name: "value", kind: "scalar", T: 8 }], {
             "discord_protos.discord_experimentation.v1.filter_category": "FILTER_CATEGORY_UTILITY",
@@ -2242,7 +2242,7 @@ class e7 extends b.G {
     }
 }
 let e4 = new e7();
-class e9 extends b.G {
+class e9 extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UnitIdInExperiment",
@@ -2299,7 +2299,7 @@ class e9 extends b.G {
     }
 }
 let te = new e9();
-class tt extends b.G {
+class tt extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserPremiumType",
@@ -2345,7 +2345,7 @@ class tt extends b.G {
     }
 }
 let tn = new tt();
-class ti extends b.G {
+class ti extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UnitIdMatchesFilterSnapshot",
@@ -2402,7 +2402,7 @@ class ti extends b.G {
     }
 }
 let tr = new ti();
-class ta extends b.G {
+class ta extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.GuildIds",
@@ -2451,7 +2451,7 @@ class ta extends b.G {
     }
 }
 let ts = new ta();
-class tl extends b.G {
+class tl extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.GuildMemberCountRange",
@@ -2503,7 +2503,7 @@ class tl extends b.G {
     }
 }
 let to = new tl();
-class td extends b.G {
+class td extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.GuildIdRange",
@@ -2555,7 +2555,7 @@ class td extends b.G {
     }
 }
 let tc = new td();
-class tu extends b.G {
+class tu extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.GuildHasFeature",
@@ -2597,7 +2597,7 @@ class tu extends b.G {
     }
 }
 let t_ = new tu();
-class tE extends b.G {
+class tE extends D.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.InstallationIds",
@@ -2722,8 +2722,8 @@ var tf = n(335871),
         (I[(I.H1 = 1)] = "H1"),
         (I[(I.H2 = 2)] = "H2"),
         I),
-    tb = (((p = {})[(p.OFF = 0)] = "OFF"), (p[(p.MONTHLY = 1)] = "MONTHLY"), p),
-    tD =
+    tD = (((p = {})[(p.OFF = 0)] = "OFF"), (p[(p.MONTHLY = 1)] = "MONTHLY"), p),
+    tb =
         (((m = {})[(m.UNSPECIFIED = 0)] = "UNSPECIFIED"),
         (m[(m.CONTROL = 1)] = "CONTROL"),
         (m[(m.TREATMENT = 2)] = "TREATMENT"),
@@ -2773,7 +2773,7 @@ var tf = n(335871),
         (O[(O.AA_MODE = 7)] = "AA_MODE"),
         (O[(O.PAUSED = 8)] = "PAUSED"),
         O);
-class tx extends b.G {
+class tx extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Experiment", [
             { no: 1, name: "id", kind: "scalar", T: 6 },
@@ -3210,7 +3210,7 @@ class tx extends b.G {
     }
 }
 new tx();
-class tk extends b.G {
+class tk extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Experiment.NumberLineSettings", [
             {
@@ -3265,7 +3265,7 @@ class tk extends b.G {
     }
 }
 let tF = new tk();
-class tB extends b.G {
+class tB extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Experiment.ChangeSource", [
             {
@@ -3348,7 +3348,7 @@ class tB extends b.G {
     }
 }
 let tV = new tB();
-class tH extends b.G {
+class tH extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.HoldoutScope", [
             {
@@ -3368,7 +3368,7 @@ class tH extends b.G {
                 no: 4,
                 name: "readout_frequency",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.HoldoutScope.ReadoutFrequency", tb],
+                T: () => ["discord_protos.discord_experimentation.v1.HoldoutScope.ReadoutFrequency", tD],
             },
         ]);
     }
@@ -3418,7 +3418,7 @@ class tH extends b.G {
     }
 }
 let tj = new tH();
-class tW extends b.G {
+class tW extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Variation", [
             { no: 1, name: "id", kind: "scalar", T: 5 },
@@ -3429,7 +3429,7 @@ class tW extends b.G {
                 no: 5,
                 name: "type",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.Variation.Type", tD],
+                T: () => ["discord_protos.discord_experimentation.v1.Variation.Type", tb],
             },
             { no: 6, name: "configuration", kind: "message", T: () => U.hU },
             { no: 7, name: "owning_experiment_id", kind: "scalar", T: 6 },
@@ -3508,7 +3508,7 @@ class tW extends b.G {
     }
 }
 let tY = new tW();
-class tK extends b.G {
+class tK extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Bucket", [
             { no: 1, name: "start", kind: "scalar", T: 5 },
@@ -3583,7 +3583,7 @@ class tK extends b.G {
     }
 }
 let t$ = new tK();
-class tz extends b.G {
+class tz extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Bucket.AllocationAssignmentMode", []);
     }
@@ -3604,7 +3604,7 @@ class tz extends b.G {
     }
 }
 new tz();
-class tX extends b.G {
+class tX extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Bucket.AllocationExposureMode", []);
     }
@@ -3625,7 +3625,7 @@ class tX extends b.G {
     }
 }
 new tX();
-class tq extends b.G {
+class tq extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.DebugConfig", [
             { no: 1, name: "enable_decision_logging", kind: "scalar", T: 8 },
@@ -3697,7 +3697,7 @@ class tq extends b.G {
     }
 }
 let tQ = new tq();
-class tJ extends b.G {
+class tJ extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.LifecyclePlan", [
             { no: 1, name: "measurement_plan", kind: "message", T: () => t1 },
@@ -3743,7 +3743,7 @@ class tJ extends b.G {
     }
 }
 let tZ = new tJ();
-class t0 extends b.G {
+class t0 extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.LifecyclePlan.MeasurementPlan", [
             {
@@ -3799,7 +3799,7 @@ class t0 extends b.G {
     }
 }
 let t1 = new t0();
-class t2 extends b.G {
+class t2 extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.LifecyclePlan.RolloutPlan", [
             {
@@ -3855,7 +3855,7 @@ class t2 extends b.G {
     }
 }
 let t3 = new t2();
-class t6 extends b.G {
+class t6 extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.LifecyclePlan.RampStep", [
             { no: 1, name: "variation_buckets", kind: "message", repeat: 1, T: () => t7 },
@@ -3932,7 +3932,7 @@ class t6 extends b.G {
     }
 }
 let t5 = new t6();
-class t8 extends b.G {
+class t8 extends D.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.LifecyclePlan.VariationBuckets", [
             { no: 1, name: "variation_id", kind: "scalar", T: 5 },

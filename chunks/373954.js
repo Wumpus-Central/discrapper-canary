@@ -99,8 +99,8 @@ var S = n(761821),
     R = n(808728),
     L = n(83880),
     y = n(967198),
-    b = n(531685),
-    D = n(672396);
+    D = n(531685),
+    b = n(672396);
 let v = Object.freeze({
         selectedGuildId: null,
         selectedChannelId: null,
@@ -112,7 +112,7 @@ let v = Object.freeze({
         disableExternalLinkAlert: !1,
         disablePinTutorial: !1,
         disableClickableRegions: !1,
-        textWidgetOpacity: D.Li.LOWER,
+        textWidgetOpacity: b.Li.LOWER,
         showGameInviteNotification: !0,
         customInviteMessage: void 0,
     }),
@@ -467,7 +467,7 @@ class X extends i.Ay.PersistedStore {
     ];
     initialize(e) {
         if (
-            (this.waitFor(C.default, O.A, R.A, L.A, y.A, b.A),
+            (this.waitFor(C.default, O.A, R.A, L.A, y.A, D.A),
             this.syncWith([C.default], () => {
                 let e = C.default.getId();
                 H = null != e ? V(e) : { ...v };
@@ -702,7 +702,7 @@ let q = new X(a.h, {
     },
     WINDOW_RESIZED: function () {
         if (__OVERLAY__) {
-            let e = b.A.windowSize();
+            let e = D.A.windowSize();
             (0, u.db)(e) || (B = !1);
         }
     },

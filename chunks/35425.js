@@ -25,8 +25,8 @@ var i = n(435558),
     R = n(175306),
     L = n(77729),
     y = n(376463),
-    b = n(129230),
-    D = n(209489),
+    D = n(129230),
+    b = n(209489),
     v = n(890662),
     P = n(812729),
     M = n.n(P);
@@ -228,7 +228,7 @@ let W = new c.A("ConnectionStore"),
         token: e,
         userId: h.default.getId() ?? y.A.getTargetUserId(),
         properties: {
-            ...b.default.getSuperProperties(),
+            ...D.default.getSuperProperties(),
             client_app_state: t,
             is_fast_connect: !1,
             gateway_connect_reasons: j.L7(),
@@ -241,10 +241,10 @@ let W = new c.A("ConnectionStore"),
         L.A.powerMonitor.on("resume", () => {
             Y.expeditedHeartbeat(5e3, "power monitor resumed");
         }),
-    D.A.addOfflineCallback(() => {
+    b.A.addOfflineCallback(() => {
         Y.networkStateChange(15e3, "network detected offline.", !1);
     }),
-    D.A.addOnlineCallback(() => {
+    b.A.addOnlineCallback(() => {
         Y.networkStateChange(5e3, "network detected online.");
     }),
     Y.on("disconnect", (e) => {
@@ -301,8 +301,8 @@ var ed = n(159993),
     eR = n(766034),
     eL = n(958824),
     ey = n(531743),
-    eb = n(732040),
-    eD = n(937724);
+    eD = n(732040),
+    eb = n(937724);
 let ev = null,
     eP = {};
 function eM(e, t, n) {
@@ -746,10 +746,10 @@ function e1(e) {
                 n,
                 i =
                     ((t = eO.A.database()),
-                    (n = (0, eD.O)() ? eR.A.getCommittedVersions() : Promise.resolve({})),
+                    (n = (0, eb.O)() ? eR.A.getCommittedVersions() : Promise.resolve({})),
                     Promise.all([
                         n,
-                        (0, eD.O)() ? ey.A.getGuildIds() : Promise.resolve(new Set()),
+                        (0, eb.O)() ? ey.A.getGuildIds() : Promise.resolve(new Set()),
                         null != t ? eL.A.okAsync(t) : Promise.resolve(!1),
                     ]).then((e) => {
                         let [t, n, i] = e;
@@ -781,7 +781,7 @@ function e1(e) {
                                       let { users: i, private_channels: a, merged_members: s, guilds: l, ...o } = e;
                                       (null != eO.A.database() &&
                                           !1 === n.databaseOk &&
-                                          eb.A.replaceDisableAllDatabases("ReadyPayloadUtils: database was not ok"),
+                                          eD.A.replaceDisableAllDatabases("ReadyPayloadUtils: database was not ok"),
                                           (eP = r().keyBy(i, (e) => e.id)),
                                           a?.forEach((e) => {
                                               let t = e.recipient_ids;

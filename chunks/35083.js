@@ -193,8 +193,8 @@ async function R(e, t, n) {
 }
 var L = n(568004),
     y = n(227841),
-    b = n(659096),
-    D = n(966846),
+    D = n(659096),
+    b = n(966846),
     v = n(293066),
     P = n(775228);
 function M(e, t, a, s, l) {
@@ -243,7 +243,7 @@ function G(e, t, n) {
     if (null != r) return i.qv(r, t, n);
 }
 function x(e, t) {
-    let n = (0, y.F)(e, b.A, D.A),
+    let n = (0, y.F)(e, D.A, b.A),
         { analyticsParams: i } = t;
     switch (n) {
         case g.Hf6.PLAY:

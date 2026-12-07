@@ -1,5 +1,5 @@
 n.d(t, {
-    K7: () => b,
+    K7: () => D,
     mk: () => O,
     Fe: () => R,
     i$: () => C,
@@ -540,7 +540,7 @@ function L(e) {
 function y(e) {
     return r().isMoment(e) ? e.toDate() : e;
 }
-function b(e) {
+function D(e) {
     let t,
         n = r().localeData(),
         i = new Date(),
@@ -555,7 +555,7 @@ function b(e) {
 }),
     s.h.subscribe("USER_SETTINGS_PROTO_UPDATE", I),
     s.h.subscribe("CONNECTION_OPEN", I));
-let D = [
+let b = [
     { key: "days", millisecondsInUnit: 864e5 },
     { key: "hours", millisecondsInUnit: 36e5 },
     { key: "minutes", millisecondsInUnit: 6e4 },
@@ -567,7 +567,7 @@ function v(e, t) {
     if (e > t || (n && Number(e) + 1200 > Number(t))) return i;
     let r = Number(t) - Number(e);
     return (
-        D.forEach((e) => {
+        b.forEach((e) => {
             let { key: t, millisecondsInUnit: n } = e;
             ((i[t] = Math.floor(r / n)), (r -= i[t] * n));
         }),

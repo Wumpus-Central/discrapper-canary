@@ -67,7 +67,7 @@ function y(e) {
         ? d.Ay.fireSurveyAction(r.w.FRIEND_REQUEST_ACCEPTED)
         : e === g.eA$.NONE && d.Ay.fireSurveyAction(r.w.FRIEND_REQUEST_SENT);
 }
-let b = {
+let D = {
     async sendRequest(e) {
         let { discordTag: t, context: n, captchaPayload: i, note: r, errorUxConfig: s = 0 } = e,
             [l, o] = t.split("#"),
@@ -114,24 +114,24 @@ let b = {
             .catch((e) => (L(e, u, I.Ay.getUserTag(_)), Promise.reject(e)));
     },
     acceptFriendRequest: (e) =>
-        b.addRelationship(e, function () {
+        D.addRelationship(e, function () {
             s.O.announce(N.intl.string(N.t["3goNa5"]));
         }),
     cancelFriendRequest: (e, t) =>
-        b.removeRelationship(e, t, function () {
+        D.removeRelationship(e, t, function () {
             s.O.announce(N.intl.string(N.t.pLUaxR));
         }),
     removeFriend(e, t) {
-        b.removeRelationship(e, t, function () {
+        D.removeRelationship(e, t, function () {
             s.O.announce(N.intl.string(N.t.vGSLa2));
         });
     },
     blockUser: (e, t, n) =>
-        b.addRelationship({ userId: e, context: t, type: g.eA$.BLOCKED }, function () {
+        D.addRelationship({ userId: e, context: t, type: g.eA$.BLOCKED }, function () {
             s.O.announce((0, _.$)(S.OB.BLOCK_SUCCESS, e, n));
         }),
     unblockUser: (e, t, n) =>
-        b.removeRelationship(e, t, function () {
+        D.removeRelationship(e, t, function () {
             s.O.announce((0, _.$)(S.OB.UNBLOCK_SUCCESS, e, n));
         }),
     removeRelationship: (e, t, n) =>
@@ -196,4 +196,4 @@ let b = {
                 (u.A.showFailedToast(), s.O.announce(N.intl.string(N.t.n6Jo3E)));
             }),
 };
-n.d(t, {}, { A: b, g: R });
+n.d(t, {}, { A: D, g: R });

@@ -29,7 +29,7 @@ function y(e, t) {
     let n = I.A.getChannel(t);
     return (r()(null != n, "Cannot join a null voice channel"), !g.A.isInChannel(t) && (0, T.Pd)(n, g.A, p.A));
 }
-function b(e, t) {
+function D(e, t) {
     if (null != o.default.getRemoteSessionId()) return;
     let { guildId: n, channelId: i } = e;
     if (null != n && y(n, i)) return;
@@ -44,7 +44,7 @@ function b(e, t) {
         null != n && (0, u.c6)(!0, n, i),
         (t?.forceFocus !== !0 && (a || t?.noFocus)) || O.A.selectParticipant(e.channelId, r));
 }
-function D(e) {
+function b(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
         n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2];
     (n && v(e, t),
@@ -58,14 +58,14 @@ n.d(
     t,
     {},
     {
-        A9: b,
+        A9: D,
         Ho: function (e, t) {
             l.h.dispatch({ type: "STREAM_UPDATE_SELF_HIDDEN", channelId: e, selfStreamHidden: t });
         },
         Nl: function (e, t) {
             let { guildId: n, channelId: i } = e;
             if (null != n && y(n, i)) return;
-            b(e, t);
+            D(e, t);
             let r = _.A.getWindowOpen(R.MLl.CHANNEL_CALL_POPOUT),
                 a = m.Ay.getVoiceChannelId();
             (r && a === i) || (0, c.A)(e);
@@ -132,8 +132,8 @@ n.d(
         nO: function () {
             let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0],
                 t = f.A.getCurrentUserActiveStream();
-            null != t && D((0, d._z)(t), e);
+            null != t && b((0, d._z)(t), e);
         },
-        vN: D,
+        vN: b,
     },
 );

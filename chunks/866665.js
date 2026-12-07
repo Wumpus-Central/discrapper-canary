@@ -33,8 +33,8 @@ n.d(
                 } = e,
                 { targetElement: L, setTargetElementRef: y } = (0, u.q)(S, T),
                 {
-                    tooltipId: b,
-                    isVisible: D,
+                    tooltipId: D,
+                    isVisible: b,
                     targetElementRef: v,
                     trigger: P,
                 } = (0, _.D)({
@@ -64,26 +64,26 @@ n.d(
                     [n, A, f],
                 ),
                 G = null != w && ("string" != typeof w || "" !== w),
-                x = D || M;
+                x = b || M;
             r.useEffect(() => {
-                D && G ? U(!0) : G || U(!1);
-            }, [D, G]);
+                b && G ? U(!0) : G || U(!1);
+            }, [b, G]);
             let k = r.useCallback(() => {
                     U(!1);
                 }, []),
-                F = (0, c.j)({ shouldShow: D, onExitComplete: k });
-            if (!G && (D || !M)) return t;
+                F = (0, c.j)({ shouldShow: b, onExitComplete: k });
+            if (!G && (b || !M)) return t;
             if (null == t || (!h && !r.isValidElement(t))) return null;
             let B = C ?? (0, d.Xj)(n),
                 V = F((e, t) =>
                     t
                         ? (0, i.jsx)(o.R, {
-                              isVisible: D,
+                              isVisible: b,
                               isRendered: x,
                               targetElementRef: v,
                               targetElement: L,
                               anchorRef: S,
-                              id: b,
+                              id: D,
                               content: w,
                               position: p,
                               align: m,
@@ -95,7 +95,7 @@ n.d(
                         : null,
                 );
             return (0, i.jsxs)(i.Fragment, {
-                children: [P, O || null == w || "" === w ? null : (0, i.jsx)(a.A, { id: b, children: w }), V],
+                children: [P, O || null == w || "" === w ? null : (0, i.jsx)(a.A, { id: D, children: w }), V],
             });
         },
     },

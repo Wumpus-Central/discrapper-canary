@@ -22,8 +22,8 @@ let A = 10 * u.A.Millis.SECOND,
     R = m,
     L = !1,
     y = {},
-    b = 0;
-function D(e) {
+    D = 0;
+function b(e) {
     R = new Map([...(O = e).values()].map((e) => [e.storeListingId, e]));
     let t = new Map((0, _.P_)(O, !0).map((e) => [e.skuId, e]));
     (g.forEach((e) => {
@@ -43,7 +43,7 @@ function v() {
         (i = void 0),
         (a = void 0),
         (y = {}),
-        (b = 0));
+        (D = 0));
 }
 class P extends o.Ay.Store {
     static displayName = "CollectiblesCategoryStore";
@@ -81,7 +81,7 @@ class P extends o.Ay.Store {
         return S;
     }
     get skipNumCategories() {
-        return b;
+        return D;
     }
     getCategory(e) {
         return null != e ? O.get(e) : void 0;
@@ -122,7 +122,7 @@ let M = new P(d.h, {
             (O.forEach((t, i) => {
                 !e.has(i) && (null == t.unpublishedAt || t.unpublishedAt > n) && e.set(i, t);
             }),
-                D(e));
+                b(e));
         }
         ((r = Date.now()), (L = !1), (i = void 0), (a = void 0));
     },
@@ -164,10 +164,10 @@ let M = new P(d.h, {
     COLLECTIBLES_SHOP_HOME_FETCH_SUCCESS: function (e) {
         if (0 === e.shopHome.categories.length) return;
         let t = new Map(e.shopHome.categories.map((e) => [e.skuId, e]));
-        D(new Map([...O, ...t]));
+        b(new Map([...O, ...t]));
     },
     COLLECTIBLES_SKIP_NUM_CATEGORIES: function (e) {
-        b = e.skipNumCategories;
+        D = e.skipNumCategories;
     },
     LOGOUT: v,
 });

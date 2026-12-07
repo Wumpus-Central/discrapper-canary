@@ -417,19 +417,19 @@ var O = n(73153),
     L = n(46653),
     y = n(129230);
 n(321073);
-var b = n(319771);
-let D = { writer: !0, reads: !1, exposures: !1, suppressions: !1 },
+var D = n(319771);
+let b = { writer: !0, reads: !1, exposures: !1, suppressions: !1 },
     v = {
         kind: "installation",
         name: "2026-11-apex-launch-latch",
-        defaultConfig: D,
+        defaultConfig: b,
         variations: {
-            0: D,
-            1: { ...D, writer: !1 },
-            2: { ...D, reads: !0 },
-            3: { ...D, reads: !0, exposures: !0 },
-            4: { ...D, reads: !0, exposures: !0, suppressions: !0 },
-            5: { ...D, suppressions: !0 },
+            0: b,
+            1: { ...b, writer: !1 },
+            2: { ...b, reads: !0 },
+            3: { ...b, reads: !0, exposures: !0 },
+            4: { ...b, reads: !0, exposures: !0, suppressions: !0 },
+            5: { ...b, suppressions: !0 },
         },
     },
     P = "apexLaunchLatch",
@@ -578,7 +578,7 @@ class F {
         n,
         i = () =>
             (function (e) {
-                let t = (0, b.c)("installation", { location: "apex_launch_latch_flags" });
+                let t = (0, D.c)("installation", { location: "apex_launch_latch_flags" });
                 if ("" === t) return v.defaultConfig;
                 let n = e.getAssignment("installation", t, v.name),
                     i = null == n ? void 0 : v.variations[n.variantId];
@@ -588,7 +588,7 @@ class F {
         ((this.host = e), (this.track = t), (this.getLaunchLatchFlags = i), (this.latch = new k(n)));
     }
     updateUnits() {
-        let e = (0, b.c)("installation", { location: "apex_launch_latch" });
+        let e = (0, D.c)("installation", { location: "apex_launch_latch" });
         this.setUnits(L.default.isAuthenticated() ? L.default.getId() : null, "" === e ? null : e);
     }
     setUnits(e, t) {
@@ -802,10 +802,10 @@ let V = new (class extends C {
             this.updateLaunchLatchUnits());
     }
     trackCommonTriggerPointExposures(e) {
-        super.trackCommonTriggerPointExposures(e, L.default.getId(), (0, b.o)());
+        super.trackCommonTriggerPointExposures(e, L.default.getId(), (0, D.o)());
     }
     getInstallationUnitIdForSuppression() {
-        return (0, b.o)();
+        return (0, D.o)();
     }
     maybeEmitDebugExperimentEvent() {
         let e = L.default.getId(),

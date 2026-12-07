@@ -105,8 +105,8 @@ var C = n(11376),
     R = n(734057),
     L = n(71393),
     y = n(855986),
-    b = n(506774),
-    D = n(998218),
+    D = n(506774),
+    b = n(998218),
     v = n(155078),
     P = n(272984);
 let M = "MaskedLinkStore",
@@ -123,7 +123,7 @@ function x(e) {
         case location.hostname:
             return !0;
         default:
-            return P.UN.includes(t) || D.A.isDiscordHostname(t) || U.has(t);
+            return P.UN.includes(t) || b.A.isDiscordHostname(t) || U.has(t);
     }
 }
 function k(e) {
@@ -133,7 +133,7 @@ function k(e) {
 class F extends y.Ay.Store {
     static displayName = "MaskedLinkStore";
     initialize() {
-        let e = b.w.get(M) ?? {};
+        let e = D.w.get(M) ?? {};
         if (Array.isArray(e)) ((U = new Set(null != e ? Array.from(e) : null)), (w = new Set()));
         else {
             let { trustedDomains: t, trustedProtocols: n } = e;
@@ -151,12 +151,12 @@ let B = new F(s.h, {
     MASKED_LINK_ADD_TRUSTED_DOMAIN: function (e) {
         let { url: t } = e;
         if (x(t)) return !1;
-        (U.add((0, v.E)(t)), b.w.set(M, { trustedDomains: U, trustedProtocols: w }));
+        (U.add((0, v.E)(t)), D.w.set(M, { trustedDomains: U, trustedProtocols: w }));
     },
     MASKED_LINK_ADD_TRUSTED_PROTOCOL: function (e) {
         let { url: t } = e;
         if (k(t)) return !1;
-        (w.add((0, v.J)(t)), b.w.set(M, { trustedDomains: U, trustedProtocols: w }));
+        (w.add((0, v.J)(t)), D.w.set(M, { trustedDomains: U, trustedProtocols: w }));
     },
 });
 var V = n(596344),
@@ -170,8 +170,8 @@ function Y(e, t) {
 function K(e, t) {
     let i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [],
         s = arguments.length > 3 ? arguments[3] : void 0,
-        { trusted: c, onClick: u, onConfirm: E, onCancel: g, shouldConfirm: T, messageId: y, channelId: b } = e,
-        D = g ?? (() => {}),
+        { trusted: c, onClick: u, onConfirm: E, onCancel: g, shouldConfirm: T, messageId: y, channelId: D } = e,
+        b = g ?? (() => {}),
         P = r().sanitizeUrl(e.href);
     if (null == P) {
         (null != t && t.preventDefault(),
@@ -181,7 +181,7 @@ function K(e, t) {
                 isDismissable: !0,
                 contextKey: s,
             }),
-            D());
+            b());
         return;
     }
     let M = P;
@@ -193,11 +193,11 @@ function K(e, t) {
     let U = null,
         w = !1,
         G = y,
-        x = b,
+        x = D,
         k = null;
-    if (null != y && null != b) {
-        let e = V.A.getMessage(b, y),
-            t = R.A.getBasicChannel(b);
+    if (null != y && null != D) {
+        let e = V.A.getMessage(D, y),
+            t = R.A.getBasicChannel(D);
         U = t?.guild_id ?? null;
         let n = L.A.getGuild(U),
             i =
@@ -214,27 +214,27 @@ function K(e, t) {
             a = e?.hasFlag(f.pr7.EPHEMERAL) === !0;
         w = null != e && !a && (i || r);
     }
-    if (null != b) {
-        let e = R.A.getChannel(b),
+    if (null != D) {
+        let e = R.A.getChannel(D),
             t = L.A.getGuild(e?.getGuildId());
         (null != e &&
             null != t &&
             t.features.has(f.GuildFeatures.DISCOVERABLE) &&
             A.default.track(f.HAw.URL_CLICKED, { url_domain: (0, v.E)(M), guild_id: t.id, channel_id: e.id }),
-            (0, I.A)(b) && A.default.track(f.HAw.CHANGE_LOG_CTA_CLICKED, { cta_type: "inline_link", target: M }));
+            (0, I.A)(D) && A.default.track(f.HAw.CHANGE_LOG_CTA_CLICKED, { cta_type: "inline_link", target: M }));
     }
     if ((p.A.trackLinkClicked(M), null != u)) {
         if (u(t)) return;
     } else {
         let { default: e } = n(697794),
-            r = e(M, { skipExtensionCheck: void 0, analyticsLocations: i, messageId: y, channelId: b });
+            r = e(M, { skipExtensionCheck: void 0, analyticsLocations: i, messageId: y, channelId: D });
         if (null != r && r(t)) return;
     }
     function F() {
         (w &&
             p.A.trackAnnouncementMessageLinkClicked({
                 messageId: G,
-                channelId: b,
+                channelId: D,
                 guildId: U,
                 sourceChannelId: x,
                 sourceGuildId: k,
@@ -244,11 +244,11 @@ function K(e, t) {
             : (0, d.A)(M);
     }
     if (null !== h.isBlockedDomain(M)) {
-        (t?.preventDefault(), _.show(M), D());
+        (t?.preventDefault(), _.show(M), b());
         return;
     }
     if (null != (0, O.m)(M)) {
-        (t?.preventDefault(), C.A.show(M), D());
+        (t?.preventDefault(), C.A.show(M), b());
         return;
     }
     let H = ("function" == typeof c ? c() : c) || N.has(M),
@@ -260,16 +260,16 @@ function K(e, t) {
             : w &&
               p.A.trackAnnouncementMessageLinkClicked({
                   messageId: G,
-                  channelId: b,
+                  channelId: D,
                   guildId: U,
                   sourceChannelId: x,
                   sourceGuildId: k,
               }));
     if ((null != t && t.preventDefault(), Y))
-        S.show({ url: M, trustUrl: o, onConfirm: F, onCancel: D, isProtocol: !0, contextKey: s });
+        S.show({ url: M, trustUrl: o, onConfirm: F, onCancel: b, isProtocol: !0, contextKey: s });
     else {
         let e = (0, m.W1)(M),
             t = null != e ? e.displayTarget : M;
-        S.show({ url: t, trustUrl: l, onConfirm: F, onCancel: D, isProtocol: !1, contextKey: s });
+        S.show({ url: t, trustUrl: l, onConfirm: F, onCancel: b, isProtocol: !1, contextKey: s });
     }
 }

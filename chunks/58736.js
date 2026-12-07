@@ -42,8 +42,8 @@ function N(e) {
             "aria-label": R,
             "aria-hidden": L,
             "aria-checked": y,
-            "aria-expanded": b,
-            "aria-haspopup": D,
+            "aria-expanded": D,
+            "aria-haspopup": b,
             "data-jump-section": v,
             ref: P,
         } = e,
@@ -91,8 +91,8 @@ function N(e) {
                           "aria-hidden": L,
                           "aria-disabled": l,
                           "aria-checked": y,
-                          "aria-haspopup": D,
-                          "aria-expanded": b,
+                          "aria-haspopup": b,
+                          "aria-expanded": D,
                           tabIndex: l || null == h ? -1 : 0,
                           "data-jump-section": v,
                           children: [(0, i.jsx)(C, { iconSize: f, badge: o, children: U(void 0) }), r],
@@ -153,9 +153,9 @@ function R(e) {
         } = e,
         L = r.useRef(null),
         y = r.useContext(p.A),
-        b = (0, T.Us)();
-    (0, f.g)(h.a[b], L, R && !C && !N);
-    let D = (0, i.jsxs)(i.Fragment, {
+        D = (0, T.Us)();
+    (0, f.g)(h.a[D], L, R && !C && !N);
+    let b = (0, i.jsxs)(i.Fragment, {
         children: [
             (0, i.jsxs)("div", {
                 className: S.cM,
@@ -177,7 +177,7 @@ function R(e) {
         "aria-labelledby": A,
         role: m,
         ref: L,
-        children: O ? D : (0, i.jsx)(I.xp, { containerRef: L, children: D }),
+        children: O ? b : (0, i.jsx)(I.xp, { containerRef: L, children: b }),
     });
 }
 ((R.Icon = N),

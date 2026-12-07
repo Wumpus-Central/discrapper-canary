@@ -24,7 +24,7 @@ var i,
     R = (((i = {}).DEFAULT = "default"), (i.STREAM = "stream"), i),
     L = (((r = {}).AUDIO_INPUT = "audioinput"), (r.AUDIO_OUTPUT = "audiooutput"), (r.VIDEO_INPUT = "videoinput"), r),
     y = (((a = {}).PUSH_TO_TALK = "PUSH_TO_TALK"), (a.VOICE_ACTIVITY = "VOICE_ACTIVITY"), a),
-    b =
+    D =
         (((s = {}).DISCONNECTED = "DISCONNECTED"),
         (s.CONNECTING = "CONNECTING"),
         (s.CONNECTED = "CONNECTED"),
@@ -32,7 +32,7 @@ var i,
         (s.ICE_CHECKING = "ICE_CHECKING"),
         (s.DTLS_CONNECTING = "DTLS_CONNECTING"),
         s),
-    D =
+    b =
         (((l = {})[(l.TRANSPORT = 1)] = "TRANSPORT"),
         (l[(l.OUTBOUND = 2)] = "OUTBOUND"),
         (l[(l.INBOUND = 4)] = "INBOUND"),
@@ -205,7 +205,7 @@ n.d(
     { fS: () => O.fS },
     {
         $C: Y,
-        $I: b,
+        $I: D,
         $o: H,
         Al: v,
         CO: j,
@@ -248,6 +248,6 @@ n.d(
         us: 1e7,
         vt: /^Default/,
         x: R,
-        yt: D,
+        yt: b,
     },
 );

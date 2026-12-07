@@ -236,7 +236,7 @@ function y(e, t) {
         g.Sb.INFREQUENT_USER_ACTION,
     );
 }
-async function b(e, t) {
+async function D(e, t) {
     return await C.updateAsync(
         "userContent",
         (n) => {
@@ -249,7 +249,7 @@ n.d(
     t,
     { Sb: () => g.Sb },
     {
-        $w: b,
+        $w: D,
         D1: async function () {
             let { getDismissedRecurringDismissibleContentState: e } = await Promise.resolve().then(n.bind(n, 543862));
             return C.updateAsync(
@@ -280,7 +280,7 @@ n.d(
         TG: L,
         XW: y,
         _N: function (e) {
-            return b(e, {
+            return D(e, {
                 lastDismissedVersion: 0,
                 lastDismissedAtMs: "0",
                 lastDismissedObjectId: "0",

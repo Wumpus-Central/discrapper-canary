@@ -120,8 +120,8 @@ function L(e) {
             style: R,
             eventTargetRef: L,
             artboard: y,
-            withReducedMotion: b = "halt",
-            ref: D,
+            withReducedMotion: D = "halt",
+            ref: b,
             artboardProperties: v,
             artboardViewModelInstances: P,
             defaultViewModelInstance: M,
@@ -171,7 +171,7 @@ function L(e) {
             { ...(m ? { shouldUseIntersectionObserver: !1 } : {}) },
         );
     a.useImperativeHandle(
-        D,
+        b,
         () => ({
             play: () => {
                 ((et.current = !1), en?.play());
@@ -256,7 +256,7 @@ function L(e) {
                     }));
             }, [t, n]));
     (a.useEffect(() => {
-        if (null != en && "short-loop" === b && H.reducedMotion.enabled) {
+        if (null != en && "short-loop" === D && H.reducedMotion.enabled) {
             function e() {
                 null != en &&
                     en.isPlaying &&
@@ -276,7 +276,7 @@ function L(e) {
                 }
             );
         }
-    }, [en, b, H.reducedMotion.enabled]),
+    }, [en, D, H.reducedMotion.enabled]),
         a.useLayoutEffect(() => {
             if (null != en) {
                 "layout" === C && en.resizeDrawingSurfaceToCanvas();
@@ -319,7 +319,7 @@ function L(e) {
                 "number" == typeof t.data &&
                 ((ed.current = t.data),
                 t.data > 0 &&
-                    ("halt" === b && H.reducedMotion.enabled && en.isPlaying && en.pause(),
+                    ("halt" === D && H.reducedMotion.enabled && en.isPlaying && en.pause(),
                     en.off(l.EventType.Advance, e)));
         };
         return (
@@ -329,7 +329,7 @@ function L(e) {
                 en.off(l.EventType.Advance, e);
             }
         );
-    }, [en, H.reducedMotion.enabled, b, S]),
+    }, [en, H.reducedMotion.enabled, D, S]),
         a.useEffect(() => {
             K();
         }, [K, y, C, O, v]));
@@ -396,7 +396,7 @@ function L(e) {
             isUserIdle: Y,
             lastFrameRef: ed,
             isPausedByCallerRef: et,
-            canPlayBriefly: !H.reducedMotion.enabled || "play" === b,
+            canPlayBriefly: !H.reducedMotion.enabled || "play" === D,
         }),
         eu =
             ((i = en),

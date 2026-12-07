@@ -41,8 +41,8 @@ let T = +f.A.Millis.MINUTE,
     R = 0,
     L = 0,
     y = [],
-    b = [],
     D = [],
+    b = [],
     v = !1;
 function P(e) {
     return e.type === g.WTw.INSTALLING || e.type === g.WTw.UPDATING || e.type === g.WTw.REPAIRING
@@ -60,7 +60,7 @@ function U(e) {
         : null;
 }
 let w = r().throttle(function (e) {
-        b = (b = [{ bytes: e, timestamp: Date.now() }, ...b]).slice(0, 200);
+        D = (D = [{ bytes: e, timestamp: Date.now() }, ...D]).slice(0, 200);
     }, 200),
     G = r().throttle(function (e) {
         let t = Date.now(),
@@ -71,7 +71,7 @@ let w = r().throttle(function (e) {
         });
     }, 200),
     x = r().throttle(function (e) {
-        D = (D = [{ bytes: e, timestamp: Date.now() }, ...D]).slice(0, 200);
+        b = (b = [{ bytes: e, timestamp: Date.now() }, ...b]).slice(0, 200);
     }, 200);
 function k(e, t, n) {
     let i = n(S[t]),
@@ -122,10 +122,10 @@ class F extends a.Ay.Store {
         return y;
     }
     getHistoricalTotalBytesDownloaded() {
-        return b;
+        return D;
     }
     getHistoricalTotalBytesWritten() {
-        return D;
+        return b;
     }
     whenInitialized(e) {
         this.addConditionalChangeListener(() => {

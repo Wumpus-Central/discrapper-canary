@@ -1,4 +1,4 @@
-n.d(t, { A: () => b });
+n.d(t, { A: () => D });
 var i = n(477900);
 n(582128);
 var r = n(192308),
@@ -84,7 +84,7 @@ class L extends p.A {
     }, 200);
 }
 var y = n(652215);
-let b = new (class extends L {
+let D = new (class extends L {
     actions = {
         VOICE_CHANNEL_SHOW_FEEDBACK: (e) => this.handleVoiceChannelFeedback(e),
         STREAM_CLOSE: (e) => this.handleStreamClose(e),

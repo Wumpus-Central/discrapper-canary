@@ -25,8 +25,8 @@ var i = n(435558),
     R = n(240248),
     L = n(465365),
     y = n(704726),
-    b = n(652215),
-    D = n(792996);
+    D = n(652215),
+    b = n(792996);
 function v(e) {
     let t = u.A.getChannel(e);
     return t?.getGuildId();
@@ -105,7 +105,7 @@ function k(e, t, n, i, r) {
         originalLink: r,
         inContent: null == a || s ? null : [P(a)],
         content: [
-            M({ name: D.intl.string(D.t.zLZPmk).toLowerCase(), type: b.rbe.UNKNOWN, iconType: "text" }, "italics"),
+            M({ name: b.intl.string(b.t.zLZPmk).toLowerCase(), type: D.rbe.UNKNOWN, iconType: "text" }, "italics"),
         ],
     };
 }
@@ -115,8 +115,8 @@ function F(e, t, n, i) {
         return (
             (n = {
                 type: "channel",
-                content: [x(e.roleSubscriptionGated ? e.name : D.intl.string(D.t["/YzI63"]))],
-                channelType: e.roleSubscriptionGated ? e.type : b.rbe.UNKNOWN,
+                content: [x(e.roleSubscriptionGated ? e.name : b.intl.string(b.t["/YzI63"]))],
+                channelType: e.roleSubscriptionGated ? e.type : D.rbe.UNKNOWN,
                 iconType: "locked",
             }),
             { type: "channelMention", guildId: e.guildId, channelId: e.id, messageId: t, inContent: null, content: [n] }
@@ -126,8 +126,8 @@ function F(e, t, n, i) {
     let r = { type: "channelMention", channelId: e.id, guildId: e.guildId, messageId: t, originalLink: i },
         a = E.A.getGuild(e.guildId);
     if (null == a)
-        if (e.isDm) return { ...r, guildId: b.ME, inContent: [M(e)], content: [U(!1)] };
-        else return null != i ? G(i) : x(`#${D.intl.string(D.t.J90oLW)}`);
+        if (e.isDm) return { ...r, guildId: D.ME, inContent: [M(e)], content: [U(!1)] };
+        else return null != i ? G(i) : x(`#${b.intl.string(b.t.J90oLW)}`);
     let s = e.guildId === n;
     return {
         ...r,
@@ -427,7 +427,7 @@ let eo = {
                               ? E.A.getGuild(el(n.channelId))
                               : null,
                     s = null != a ? _.A.getRole(a.id, r) : null;
-                if (null == s) return { type: "text", content: `@${D.intl.string(D.t["YV4F/n"])}` };
+                if (null == s) return { type: "text", content: `@${b.intl.string(b.t["YV4F/n"])}` };
                 let l = (0, d.aF)(a?.id, s) && !(0, o.Qv)(s);
                 return {
                     type: "mention",
@@ -471,8 +471,8 @@ let eo = {
                               ((i = l.id),
                               (n = l.toString()),
                               null != o && (n = f.Ay.getNickname(o.getGuildId(), t.channelId, l) ?? h.Ay.getName(l)));
-                          let d = null != a && b.Ut1.test(a.trim()),
-                              c = d && t.unknownUserMentionPlaceholder ? `@${D.intl.string(D.t.sKdZ6U)}` : r;
+                          let d = null != a && D.Ut1.test(a.trim()),
+                              c = d && t.unknownUserMentionPlaceholder ? `@${b.intl.string(b.t.sKdZ6U)}` : r;
                           return {
                               type: "mention",
                               userId: i,
@@ -575,13 +575,13 @@ let eo = {
         spoiler: {
             order: y.Ay.order,
             requiredFirstCharacters: ["|"],
-            match: (e) => b.VFs.exec(e),
+            match: (e) => D.VFs.exec(e),
             parse: (e, t, n) => ({ content: t(e[1], n), channelId: n.channelId }),
         },
         staticRouteLink: {
             order: y.Ay.order,
             requiredFirstCharacters: ["<"],
-            match: (e) => b.P0V.exec(e),
+            match: (e) => D.P0V.exec(e),
             parse(e, t, n) {
                 let [, i, r] = e,
                     a = n.guildId ?? el(n.channelId) ?? void 0,

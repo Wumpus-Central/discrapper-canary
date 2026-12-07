@@ -129,11 +129,11 @@ let N = ["bytes"],
         "u" < typeof FinalizationRegistry
             ? { register: () => {}, unregister: () => {} }
             : new FinalizationRegistry((e) => i.__wbg_fluxapi_free(e >>> 0, 1)),
-    b =
+    D =
         "u" < typeof FinalizationRegistry
             ? { register: () => {}, unregister: () => {} }
             : new FinalizationRegistry((e) => i.__wbg_intounderlyingbytesource_free(e >>> 0, 1)),
-    D =
+    b =
         "u" < typeof FinalizationRegistry
             ? { register: () => {}, unregister: () => {} }
             : new FinalizationRegistry((e) => i.__wbg_intounderlyingsink_free(e >>> 0, 1)),
@@ -435,7 +435,7 @@ n.d(
         ZJ: class {
             __destroy_into_raw() {
                 let e = this.__wbg_ptr;
-                return ((this.__wbg_ptr = 0), b.unregister(this), e);
+                return ((this.__wbg_ptr = 0), D.unregister(this), e);
             }
             free() {
                 let e = this.__destroy_into_raw();
@@ -743,7 +743,7 @@ ${t.stack}`
         v2: class {
             __destroy_into_raw() {
                 let e = this.__wbg_ptr;
-                return ((this.__wbg_ptr = 0), D.unregister(this), e);
+                return ((this.__wbg_ptr = 0), b.unregister(this), e);
             }
             free() {
                 let e = this.__destroy_into_raw();

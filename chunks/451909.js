@@ -25,8 +25,8 @@ var i = n(435558),
     R = n(351906),
     L = n(287809),
     y = n(53799),
-    b = n(690521),
-    D = n(403362),
+    D = n(690521),
+    b = n(403362),
     v = n(562153),
     P = n(427262),
     M = n(652215);
@@ -383,7 +383,7 @@ function J(e, t) {
                                   : { id: e.channel.id, text: (0, o.m1)(e.channel, L.default, O.A) },
                           ),
                       )
-                      .filter(D.Vq)
+                      .filter(b.Vq)
                       .value()
                 : [],
         E =
@@ -438,7 +438,7 @@ n.d(
                 return (
                     (n = l.content),
                     (i = (t, n) => {
-                        b.Ay.isEmojiPremiumLocked({ emoji: t, channel: e, intention: U.EmojiIntention.CHAT })
+                        D.Ay.isEmojiPremiumLocked({ emoji: t, channel: e, intention: U.EmojiIntention.CHAT })
                             ? l.invalidEmojis.push(t)
                             : n || l.validNonShortcutEmojis.push(t);
                     }),

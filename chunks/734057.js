@@ -25,8 +25,8 @@ let C = new A.A("ChannelStore"),
     R = {},
     L = {},
     y = {},
-    b = null,
-    D = {},
+    D = null,
+    b = {},
     v = {},
     P = {},
     M = 0,
@@ -105,7 +105,7 @@ function j(e, t, n) {
     C.verbose(`hydration complete (guild: ${e}, channels: ${s.length}, guilds_loaded: ${V})`);
 }
 function W(e, t, n) {
-    if (!Object.hasOwn(R, e) && !Object.hasOwn(y, e) && !Object.hasOwn(D, e) && !Object.hasOwn(w, e) && 1 === t) {
+    if (!Object.hasOwn(R, e) && !Object.hasOwn(y, e) && !Object.hasOwn(b, e) && !Object.hasOwn(w, e) && 1 === t) {
         let i = u.A.getBasicChannel(e);
         i?.guild_id != null && j(i.guild_id, t, n);
     }
@@ -118,10 +118,10 @@ function Y(e) {
     null != v[e] && delete v[e];
 }
 function K(e) {
-    return (W(e, 0, "getBasicChannel"), R[e] ?? y[e] ?? D[e] ?? w[e] ?? u.A.getBasicChannel(e));
+    return (W(e, 0, "getBasicChannel"), R[e] ?? y[e] ?? b[e] ?? w[e] ?? u.A.getBasicChannel(e));
 }
 function $(e) {
-    return (W(e, 1, "getChannel"), R[e] ?? y[e] ?? D[e] ?? w[e] ?? F[e]);
+    return (W(e, 1, "getChannel"), R[e] ?? y[e] ?? b[e] ?? w[e] ?? F[e]);
 }
 function z(e) {
     if (e.isPrivate()) {
@@ -138,7 +138,7 @@ function X(e) {
 }
 function q(e) {
     let t = R[e.parent_id];
-    ((D[e.id] = e.merge({ nsfw: t?.nsfw === !0, parentChannelThreadType: t?.type })),
+    ((b[e.id] = e.merge({ nsfw: t?.nsfw === !0, parentChannelThreadType: t?.type })),
         e.isScheduledForDeletion() && l.h.dispatch({ type: "THREAD_DELETE", channel: e }));
 }
 function Q(e) {
@@ -182,7 +182,7 @@ function et(e) {
     let t = e.guild_id;
     (e.id in y && delete y[e.id],
         e.id in R && delete R[e.id],
-        e.id in D && delete D[e.id],
+        e.id in b && delete b[e.id],
         null != t &&
             (null != L[t] && e.id in L[t] && delete L[t][e.id], null != v[t] && e.id in v[t] && delete v[t][e.id]),
         null == e.guild_id || h.Le.has(e.type)
@@ -191,7 +191,7 @@ function et(e) {
 }
 function en(e) {
     let { channel: t } = e,
-        n = R[t.id] ?? y[t.id] ?? D[t.id];
+        n = R[t.id] ?? y[t.id] ?? b[t.id];
     if (null == n) return !1;
     (et(n),
         (function (e) {
@@ -202,7 +202,7 @@ function en(e) {
 }
 function ei(e) {
     let { messages: t } = e;
-    for (let e of t) null != e.thread && !(e.thread.id in D) && h.A_.has(e.thread.type) && q((0, h.UE)(e.thread));
+    for (let e of t) null != e.thread && !(e.thread.id in b) && h.A_.has(e.thread.type) && q((0, h.UE)(e.thread));
 }
 function er(e) {
     let { data: t } = e;
@@ -223,7 +223,7 @@ function er(e) {
     });
 }
 function ea(e) {
-    null != e && !(e.id in D) && h.A_.has(e.type) && q((0, h.UE)(e));
+    null != e && !(e.id in b) && h.A_.has(e.type) && q((0, h.UE)(e));
 }
 function es() {
     for (let e in ((w = {}), f.A.getFavoriteChannels())) {
@@ -295,16 +295,16 @@ class el extends s.Ay.Store {
     }
     getAllThreadsForParent(e) {
         return r()
-            .values(D)
+            .values(b)
             .filter((t) => t.parent_id === e);
     }
     getAllThreadsForGuild(e) {
         return r()
-            .values(D)
+            .values(b)
             .filter((t) => t.guild_id === e);
     }
     getInitialOverlayState() {
-        return { ...R, ...y, ...D };
+        return { ...R, ...y, ...b };
     }
     getDebugInfo() {
         return {
@@ -376,11 +376,11 @@ let ed = new el(l.h, {
             return e.nsfw !== t?.nsfw || e.type !== t?.type;
         });
         for (let t of e.channels) z(t);
-        t && Object.values(D).forEach((e) => z(e));
+        t && Object.values(b).forEach((e) => z(e));
     },
     CONNECTION_OPEN_SUPPLEMENTAL: function (e) {
         let { lazyPrivateChannels: t } = e;
-        (null != b && ((y = {}), b.forEach(X)), t.forEach(X));
+        (null != D && ((y = {}), D.forEach(X)), t.forEach(X));
     },
     CONNECTION_OPEN: function (e) {
         let t = L;
@@ -388,12 +388,12 @@ let ed = new el(l.h, {
         (R = {}),
         (L = {}),
         (v = {}),
-        (D = {}),
+        (b = {}),
         (U = {}),
         (F = {}),
         (x = {}),
         (k = Date.now()),
-        (b = e.initialPrivateChannels),
+        (D = e.initialPrivateChannels),
         e.initialPrivateChannels.forEach(X),
         e.guilds))
             ("partial" === n.dataMode &&
@@ -443,7 +443,7 @@ let ed = new el(l.h, {
             (v = {}),
             (y = {}),
             (F = {}),
-            (D = {}),
+            (b = {}),
             (G = new Set()),
             (x = {}),
             (k = Date.now()));

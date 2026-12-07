@@ -19,8 +19,8 @@ var c = n(855986),
     R = n(495867),
     L = n(309010),
     y = n(977997),
-    b = n(652215),
-    D = n(55010);
+    D = n(652215),
+    b = n(55010);
 let v = null,
     P = {},
     M = 10 * g.A.Millis.SECOND;
@@ -42,12 +42,12 @@ function x(e) {
     let t,
         { streamKey: n, region: r, viewerIds: s, paused: o } = e;
     (null == (t = l.get(n)) || Date.now() - t < M || l.delete(n),
-        i.set(n, { ...(0, A.Iy)(n), state: o ? b.XYD.PAUSED : b.XYD.ACTIVE }),
+        i.set(n, { ...(0, A.Iy)(n), state: o ? D.XYD.PAUSED : D.XYD.ACTIVE }),
         (a[n] = { streamKey: n, region: r, viewerIds: s }));
 }
 function k(e, t) {
     let n = S.A.getBasicChannel(t);
-    return e === D.U4.CALL || (null != n && O.A.canBasicChannel(b.hVb.VIEW_CHANNEL, n));
+    return e === b.U4.CALL || (null != n && O.A.canBasicChannel(D.hVb.VIEW_CHANNEL, n));
 }
 function F(e) {
     if (k(e.streamType, e.channelId)) return !0;
@@ -162,7 +162,7 @@ let V = new B(u.h, {
         let a = !1;
         for (let e in s) {
             let t = i.get(e);
-            null != t && (i.set(e, { ...t, state: b.XYD.FAILED, endReason: n, errorCode: r }), (a = !0));
+            null != t && (i.set(e, { ...t, state: D.XYD.FAILED, endReason: n, errorCode: r }), (a = !0));
         }
         return a;
     },
@@ -210,7 +210,7 @@ let V = new B(u.h, {
                     null ==
                         r[
                             (n = {
-                                streamType: null != a ? D.U4.GUILD : D.U4.CALL,
+                                streamType: null != a ? b.U4.GUILD : b.U4.CALL,
                                 ownerId: i,
                                 guildId: a,
                                 channelId: s,
@@ -241,7 +241,7 @@ let V = new B(u.h, {
         let { streamKey: t } = e,
             n = (0, A.Iy)(t);
         (i.delete(t),
-            i.set(t, { ...n, state: b.XYD.CONNECTING }),
+            i.set(t, { ...n, state: D.XYD.CONNECTING }),
             n.ownerId === T.default.getId() && (P[n.channelId] = !1));
     },
     STREAM_START: function (e) {
@@ -272,7 +272,7 @@ let V = new B(u.h, {
                     : null) ?? null;
         ((s[f] = { id: h?.id, pid: a, gamePid: h?.pid, sourceName: l, previewDisabled: _, sourceIcon: u, sourceId: c }),
             i.delete(f),
-            i.set(f, { streamType: t, guildId: n, channelId: r, ownerId: T.default.getId(), state: b.XYD.CONNECTING }));
+            i.set(f, { streamType: t, guildId: n, channelId: r, ownerId: T.default.getId(), state: D.XYD.CONNECTING }));
     },
     STREAM_STOP: function (e) {
         let { streamKey: t } = e;
@@ -284,20 +284,20 @@ let V = new B(u.h, {
         let { streamKey: t } = e,
             n = i.get(t);
         if (null == n) return !1;
-        i.set(t, { ...n, state: b.XYD.FAILED });
+        i.set(t, { ...n, state: D.XYD.FAILED });
     },
     STREAM_DELETE: function (e) {
         let t,
             { streamKey: r, unavailable: s, reason: o } = e;
         delete a[r];
         let d = !1;
-        o === b.H2B.STREAM_FULL && ((t = !l.has(r)), l.set(r, Date.now()), (d = t));
+        o === D.H2B.STREAM_FULL && ((t = !l.has(r)), l.set(r, Date.now()), (d = t));
         let c = i.get(r);
         if (null == c) return d;
-        let u = b.XYD.ENDED;
-        if (s) u = b.XYD.RECONNECTING;
-        else if (o === b.H2B.UNAUTHORIZED) u = b.XYD.FAILED;
-        else if (o === b.H2B.SAFETY_GUILD_RATE_LIMITED) {
+        let u = D.XYD.ENDED;
+        if (s) u = D.XYD.RECONNECTING;
+        else if (o === D.H2B.UNAUTHORIZED) u = D.XYD.FAILED;
+        else if (o === D.H2B.SAFETY_GUILD_RATE_LIMITED) {
             let { guildId: e } = (0, A.Iy)(r);
             (n
                 .e(452729)
@@ -306,9 +306,9 @@ let V = new B(u.h, {
                     let { default: n } = t;
                     n(e);
                 }),
-                (u = b.XYD.ENDED));
-        } else c.state === b.XYD.FAILED && o === b.H2B.USER_REQUESTED && (u = b.XYD.FAILED);
-        (i.set(r, { ...c, state: u }), u === b.XYD.ENDED && v !== r && w(r));
+                (u = D.XYD.ENDED));
+        } else c.state === D.XYD.FAILED && o === D.H2B.USER_REQUESTED && (u = D.XYD.FAILED);
+        (i.set(r, { ...c, state: u }), u === D.XYD.ENDED && v !== r && w(r));
     },
     STREAM_CLOSE: function (e) {
         let { streamKey: t } = e;
@@ -333,15 +333,15 @@ let V = new B(u.h, {
         let { streamKey: t, state: n } = e;
         if (null == t) return !1;
         let r = i.get(t);
-        if (null == r || r.state === b.XYD.ENDED || (r.state === b.XYD.FAILED && r.ownerId === T.default.getId()))
+        if (null == r || r.state === D.XYD.ENDED || (r.state === D.XYD.FAILED && r.ownerId === T.default.getId()))
             return !1;
         let a = r.state;
         switch (n) {
-            case b.S7L.DISCONNECTED:
-                a = b.XYD.RECONNECTING;
+            case D.S7L.DISCONNECTED:
+                a = D.XYD.RECONNECTING;
                 break;
-            case b.S7L.RTC_CONNECTED:
-                a = b.XYD.ACTIVE;
+            case D.S7L.RTC_CONNECTED:
+                a = D.XYD.ACTIVE;
         }
         if (a === r.state) return !1;
         i.set(t, { ...r, state: a });
@@ -350,7 +350,7 @@ let V = new B(u.h, {
         let { id: t, channelId: n } = e;
         ((v = t),
             Array.from(i.values()).forEach((e) => {
-                (0, A._z)(e) !== v && e.state === b.XYD.ENDED && w((0, A._z)(e));
+                (0, A._z)(e) !== v && e.state === D.XYD.ENDED && w((0, A._z)(e));
             }),
             null == t || ((0, A.wL)(t) && t.includes(T.default.getId()) && (P[n] = !1)));
     },

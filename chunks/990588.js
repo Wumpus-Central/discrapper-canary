@@ -104,13 +104,13 @@ function y(e, t) {
         Object.defineProperty(r, "keyCode", { value: t.keyCode }),
         i.dispatchEvent(r));
 }
-let b = function (e) {
+let D = function (e) {
         function t() {
             ((O = null), e());
         }
         return (I.Ay.addChangeListener(t), () => I.Ay.removeChangeListener(t));
     },
-    D = function (e, t) {
+    b = function (e, t) {
         let n = (0, h.fl)(e),
             i = L.get(e),
             r = !1;
@@ -232,7 +232,7 @@ function K(e) {
                             if (t.type === i._i.STATE_UPDATED) (0, l.WR)(e.iframeId, t.state);
                             else if (t.type === i._i.DISCONNECTED)
                                 ((e.connected = !1), Y(e), v(e.iframeId), (0, l.QQ)(e.iframeId));
-                            else if (t.type === i._i.KEYBIND_CAPTURED) D(e.iframeId, t.keybind);
+                            else if (t.type === i._i.KEYBIND_CAPTURED) b(e.iframeId, t.keybind);
                             else if (t.type === i._i.LAUNCH_TIMINGS_RESPONSE) {
                                 let n = e.launchTimingsRequests.get(t.nonce);
                                 (e.launchTimingsRequests.delete(t.nonce),
@@ -293,7 +293,7 @@ class q extends r.A {
     stores = new Map().set(a.A, X);
     _unsubscribeKeybinds = null;
     _initialize() {
-        (s._.subscribe(g.jej.IFRAME_UNMOUNT, $), (this._unsubscribeKeybinds = b(z)));
+        (s._.subscribe(g.jej.IFRAME_UNMOUNT, $), (this._unsubscribeKeybinds = D(z)));
     }
     _terminate() {
         for (let e of (s._.unsubscribe(g.jej.IFRAME_UNMOUNT, $),

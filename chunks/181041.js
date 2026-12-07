@@ -13,7 +13,7 @@ var i = n(635377),
     f = n(624044),
     h = n(161204),
     I = n(575279);
-let p = new (r())({ max: 10, dispose: b }),
+let p = new (r())({ max: 10, dispose: D }),
     m = new Map();
 function g(e, t) {
     let n = m.get(e);
@@ -81,13 +81,13 @@ function y(e, t) {
         r = null != i ? C(n, i) : null;
     return ((0, f.rO)(r, t), n.messageMetadataByMessageId.delete(t));
 }
-function b(e) {
+function D(e) {
     return m.delete(e);
 }
-function D(e) {
+function b(e) {
     let t = p.has(e);
     p.del(e);
-    let n = b(e);
+    let n = D(e);
     return t || n;
 }
 class v extends a.Ay.Store {
@@ -258,13 +258,13 @@ let P = new v(s.h, {
     },
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e;
-        return D(t.id);
+        return b(t.id);
     },
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
         if ("unavailable" in t && !0 === t.unavailable) return !1;
         let n = !1;
-        for (let e of p.keys()) p.peek(e)?.guildId === t.id && D(e) && (n = !0);
+        for (let e of p.keys()) p.peek(e)?.guildId === t.id && b(e) && (n = !0);
         return n;
     },
     LOAD_MESSAGES_SUCCESS: function (e) {

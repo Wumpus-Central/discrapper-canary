@@ -121,8 +121,8 @@ var O = n(799704),
     R = n(734057),
     L = n(919638),
     y = n(696451),
-    b = n(71393),
-    D = n(495867),
+    D = n(71393),
+    b = n(495867),
     v = n(994500),
     P = n(309010),
     M = n(967198);
@@ -232,14 +232,14 @@ let U = new (class {
         !g(e) || t.has(e) || (t.add(e), this._enqueue(e, n));
     }
 })((e) => {
-    for (let t in e) null != b.A.getGuild(t) || L.A.isUnavailable(t) || delete e[t];
+    for (let t in e) null != D.A.getGuild(t) || L.A.isUnavailable(t) || delete e[t];
     l.h.dispatch({ type: "GUILD_SUBSCRIPTIONS_FLUSH", subscriptions: e });
 });
 function w(e, t) {
     let n = {};
     (U.forEach((r) => {
         r !== M.A.getGuildId() &&
-            r !== D.A.getGuildId() &&
+            r !== b.A.getGuildId() &&
             r !== R.A.getChannel(P.Ay.getChannelId())?.getGuildId() &&
             (null == i || i.guildId !== r) &&
             (U.clearWithoutFlushing(r, e), t && (n[r] = U.get(r)));
@@ -271,7 +271,7 @@ function k(e) {
         r = new Set(S.A.lurkingGuildIds()),
         s = S.A.mostRecentLurkedGuildId();
     (U.forEach((e) => {
-        null == b.A.getGuild(e) ? U.clearWithoutFlushing(e, !0) : (r.has(e) && e !== s) || (i[e] = U.get(e));
+        null == D.A.getGuild(e) ? U.clearWithoutFlushing(e, !0) : (r.has(e) && e !== s) || (i[e] = U.get(e));
     }),
         a().isEmpty(i) || l.h.dispatch({ type: "GUILD_SUBSCRIPTIONS_FLUSH", subscriptions: i }));
 }
@@ -298,7 +298,7 @@ function V() {
 class H extends s.Ay.Store {
     static displayName = "GuildSubscriptionsStore";
     initialize() {
-        (this.waitFor(C.default, O.Ay, R.A, T.A, L.A, y.Ay, b.A, S.A, D.A, v.A, P.Ay, M.A, N.A),
+        (this.waitFor(C.default, O.Ay, R.A, T.A, L.A, y.Ay, D.A, S.A, b.A, v.A, P.Ay, M.A, N.A),
             this.syncWith([N.A], V),
             this.syncWith([O.Ay], B));
     }

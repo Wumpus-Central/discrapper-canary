@@ -35,8 +35,8 @@ var g = n(284009),
     R = n(299855),
     L = n.n(R),
     y = n(855986),
-    b = n(205693),
-    D = n(506774),
+    D = n(205693),
+    b = n(506774),
     v = n(451988),
     P = n(73153),
     M = n(77729),
@@ -130,7 +130,7 @@ class es {
     inputDetected = void 0;
     lastUpdateTime = performance.now();
     constructor(e, t) {
-        ((this.mediaEngine = e), (this.mediaEngineStore = t), this.mediaEngine.on(b.bg.Silence, this.handleSilence));
+        ((this.mediaEngine = e), (this.mediaEngineStore = t), this.mediaEngine.on(D.bg.Silence, this.handleSilence));
     }
     reset() {
         (this.stateChangeTimeout.stop(),
@@ -264,8 +264,8 @@ var eS = n(747016),
     eR = n(886705),
     eL = n(129230),
     ey = n(652215);
-let eb = new ei.Vy("AudioEffects");
-var eD = n(967347),
+let eD = new ei.Vy("AudioEffects");
+var eb = n(967347),
     ev = n(617617),
     eP = n(125325),
     eM = n(353835),
@@ -386,7 +386,7 @@ let e8 = {
         },
     },
     e7 = { modeOptions: { vadUseKrisp: !1 }, noiseCancellation: !1, noiseSuppression: !0 },
-    e4 = (0, b.hB)((0, b.WI)());
+    e4 = (0, D.hB)((0, D.WI)());
 function e9(e) {
     return eA.k.getConfig({ location: e }).videoEnabled;
 }
@@ -420,8 +420,8 @@ let te = {},
     tR = !1,
     tL = !1,
     ty = !1,
-    tb = !1,
     tD = !1,
+    tb = !1,
     tv = [],
     tP = !1,
     tM = null,
@@ -637,7 +637,7 @@ function ne(e, t) {
         eL.default.track(ey.HAw.VOICE_PROCESSING, { noise_canceller_error: e }),
         t9.has(e))
     ) {
-        tD = !0;
+        tb = !0;
         return;
     }
     e === e$.CO.KRISP_VAD_CPU_OVERUSE
@@ -740,7 +740,7 @@ function nu(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : e$.x.DEFAULT,
         n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
         i = t2(t);
-    return (Object.assign(i, e), !__OVERLAY__ && n && D.w.set(eq, te), i);
+    return (Object.assign(i, e), !__OVERLAY__ && n && b.w.set(eq, te), i);
 }
 function n_() {
     let e = t3();
@@ -863,7 +863,7 @@ async function nT(e) {
                         i
                     );
                 } catch (e) {
-                    (eb.error("Failed to probe audio effects for device", e),
+                    (eD.error("Failed to probe audio effects for device", e),
                         eL.default.track(ey.HAw.AUDIO_EFFECTS_PROBE_COMPLETED, { succeeded: !1 }));
                 }
             })(t.guid, e, e4);
@@ -953,7 +953,7 @@ function ny() {
     for (let [e, n] of Object.entries(t)) n === ey.bb8.AUTO_PROBING && delete t[e];
     nu({ videoToggleStateMap: t }, e, !1);
 }
-function nb(e) {
+function nD(e) {
     let t = t3(),
         n = e4.getAudioSubsystem(),
         r = e4.getAudioLayer(),
@@ -974,7 +974,7 @@ function nb(e) {
         effective_noise_cancellation: l,
     });
 }
-function nD() {
+function nb() {
     let e = t3(),
         t = tj.size > 0,
         n = e.inputDeviceId,
@@ -992,7 +992,7 @@ function nD() {
         na());
 }
 function nv() {
-    return (tb || !1) && !tD;
+    return (tD || !1) && !tb;
 }
 function nP(e) {
     e === e$.rB.AUTOMATIC
@@ -1014,9 +1014,9 @@ class nw extends y.Ay.Store {
             t_.start(e1, () => {
                 (eX.error("Device enumeration timed out"), eL.default.track(ey.HAw.DEVICE_ENUMERATION_TIMEOUT, {}));
             }),
-            e4.on(b.bg.Connection, (e) => {
+            e4.on(D.bg.Connection, (e) => {
                 let t;
-                (nD(), t6(e), t8(e), ns(e));
+                (nb(), t6(e), t8(e), ns(e));
                 let n = t3();
                 (e.setAttenuation(n.attenuation, n.attenuateWhileSpeakingSelf, n.attenuateWhileSpeakingOthers),
                     e.setQoS(n.qos),
@@ -1122,12 +1122,12 @@ class nw extends y.Ay.Store {
                     e.setLocalPan(t, i.left, i.right);
                 }
                 for (let t of Object.keys(n.disabledLocalVideos)) e.setLocalVideoDisabled(t, n.disabledLocalVideos[t]);
-                (e.on(b.yq.Speaking, (t, n, i, r) => {
+                (e.on(D.yq.Speaking, (t, n, i, r) => {
                     P.h.dispatch({ type: "SPEAKING", context: e.context, userId: t, speakingFlags: n, voiceDb: r });
                 }),
                     e.context === e$.x.DEFAULT &&
                         ((tT = !1),
-                        e.on(b.yq.SpeakingWhileMuted, () => {
+                        e.on(D.yq.SpeakingWhileMuted, () => {
                             let e = !tT;
                             ((tT = !0),
                                 e && i.emitChange(),
@@ -1135,7 +1135,7 @@ class nw extends y.Ay.Store {
                                     ((tT = !1), i.emitChange());
                                 }));
                         })),
-                    e.on(b.yq.DesktopSourceEnd, (t, n) => {
+                    e.on(D.yq.DesktopSourceEnd, (t, n) => {
                         P.h.dispatch({
                             type: "MEDIA_ENGINE_SET_GO_LIVE_SOURCE",
                             settings: { context: e.context },
@@ -1143,10 +1143,10 @@ class nw extends y.Ay.Store {
                             errorCode: n,
                         });
                     }),
-                    e.on(b.yq.InteractionRequired, (e) => {
+                    e.on(D.yq.InteractionRequired, (e) => {
                         P.h.dispatch({ type: "MEDIA_ENGINE_INTERACTION_REQUIRED", required: e });
                     }),
-                    e.on(b.yq.VideoHookInitialize, (e, t, n, i, r, s) => {
+                    e.on(D.yq.VideoHookInitialize, (e, t, n, i, r, s) => {
                         a?.desktopSource != null &&
                             eL.default.track(ey.HAw.VIDEOHOOK_INITIALIZED, {
                                 backend: e,
@@ -1158,12 +1158,12 @@ class nw extends y.Ay.Store {
                                 ...(0, W.A)(a?.desktopSource),
                             });
                     }),
-                    e.on(b.yq.NoiseCancellationError, ne),
-                    e.on(b.yq.VoiceActivityDetectorError, ne),
-                    e.on(b.yq.SdpError, (e, t, n, i) => {
+                    e.on(D.yq.NoiseCancellationError, ne),
+                    e.on(D.yq.VoiceActivityDetectorError, ne),
+                    e.on(D.yq.SdpError, (e, t, n, i) => {
                         eL.default.track(ey.HAw.SDP_ERROR, { operation: e, error: t, type: n, sdp: i });
                     }),
-                    e.on(b.yq.VideoState, (t) => {
+                    e.on(D.yq.VideoState, (t) => {
                         P.h.dispatch({ type: "MEDIA_ENGINE_VIDEO_STATE_CHANGED", videoState: t, context: e.context });
                     }),
                     e.setBitRate(ek.A.bitrate),
@@ -1172,23 +1172,23 @@ class nw extends y.Ay.Store {
                         e4.supports(e$.O5.ASYNC_VIDEO_INPUT_DEVICE_INIT) &&
                         e4.setAsyncVideoInputDeviceInit(!0));
             }),
-            e4.on(b.bg.DeviceChange, (e, t, n) => {
+            e4.on(D.bg.DeviceChange, (e, t, n) => {
                 (t_.stop(),
                     P.h.dispatch({ type: "MEDIA_ENGINE_DEVICES", inputDevices: e, outputDevices: t, videoDevices: n }));
             }),
-            e4.on(b.bg.VolumeChange, (e, t) => {
+            e4.on(D.bg.VolumeChange, (e, t) => {
                 P.h.dispatch({ type: "AUDIO_VOLUME_CHANGE", inputVolume: e, outputVolume: t });
             }),
-            e4.on(b.bg.DesktopSourceEnd, (e, t) => {
+            e4.on(D.bg.DesktopSourceEnd, (e, t) => {
                 P.h.dispatch({ type: "MEDIA_ENGINE_SET_GO_LIVE_SOURCE", settings: null, endReason: e, errorCode: t });
             }),
-            e4.on(b.bg.AudioPermission, (e) => {
+            e4.on(D.bg.AudioPermission, (e) => {
                 ((tB = !0), P.h.dispatch({ type: "MEDIA_ENGINE_PERMISSION", kind: "audio", granted: e }));
             }),
-            e4.on(b.bg.VideoPermission, (e) => {
+            e4.on(D.bg.VideoPermission, (e) => {
                 P.h.dispatch({ type: "MEDIA_ENGINE_PERMISSION", kind: "video", granted: e });
             }),
-            e4.on(b.bg.WatchdogTimeout, async () => {
+            e4.on(D.bg.WatchdogTimeout, async () => {
                 let e;
                 if ("canary" === window.GLOBAL_ENV.RELEASE_CHANNEL)
                     try {
@@ -1210,10 +1210,10 @@ class nw extends y.Ay.Store {
                 t &&
                     (eX.info("Relaunching app due to voice watchdog timeout"),
                     await M.A.processUtils.setCrashReason("voice-watchdog-timeout"),
-                    D.w.set("discord_watchdog_restart_timestamp", Date.now().toString()),
+                    b.w.set("discord_watchdog_restart_timestamp", Date.now().toString()),
                     M.A.app.relaunch());
             }),
-            e4.on(b.bg.VideoInputInitialized, (e) => {
+            e4.on(D.bg.VideoInputInitialized, (e) => {
                 eL.default.track(ey.HAw.VIDEO_INPUT_INITIALIZED, {
                     device_name: e.description.name,
                     time_to_first_frame_ms: e.initializationTimerExpired
@@ -1225,7 +1225,7 @@ class nw extends y.Ay.Store {
                     rtc_connection_id: eV.A.getRTCConnectionId(),
                 });
             }),
-            e4.on(b.bg.AudioInputInitialized, (e) => {
+            e4.on(D.bg.AudioInputInitialized, (e) => {
                 eL.default.track(ey.HAw.AUDIO_INPUT_INITIALIZED, {
                     device_name: e.description.name,
                     device_hardware_id: (0, eS.A)(
@@ -1237,10 +1237,10 @@ class nw extends y.Ay.Store {
                     rtc_connection_id: eV.A.getRTCConnectionId(),
                 });
             }),
-            e4.on(b.bg.ClipsRecordingRestartNeeded, () => {
+            e4.on(D.bg.ClipsRecordingRestartNeeded, () => {
                 P.h.dispatch({ type: "CLIPS_RESTART" });
             }),
-            e4.on(b.bg.ClipsInitFailure, (e, t) => {
+            e4.on(D.bg.ClipsInitFailure, (e, t) => {
                 let n = ta < 3;
                 ((ta += 1),
                     P.h.dispatch({ type: "CLIPS_INIT_FAILURE", errMsg: e, applicationName: t }),
@@ -1250,32 +1250,32 @@ class nw extends y.Ay.Store {
                               `Clips init failure budget exhausted (${ta} consecutive unhealthy attempts); skipping auto-restart. A settings flip / game change / app restart will retry.`,
                           ));
             }),
-            e4.on(b.bg.ClipsRecordingHealthy, () => {
+            e4.on(D.bg.ClipsRecordingHealthy, () => {
                 0 !== ta && (eX.info(`Clips bridge reported healthy; resetting restart budget (was ${ta}).`), (ta = 0));
             }),
-            e4.on(b.bg.ClipsRecordingReadyChanged, (e) => {
+            e4.on(D.bg.ClipsRecordingReadyChanged, (e) => {
                 ts !== e && (eX.info(`Clips recorder ready changed: ${e}`), (ts = e));
             }),
-            e4.on(b.bg.ClipsBridgeIdleShutdown, () => {
+            e4.on(D.bg.ClipsBridgeIdleShutdown, () => {
                 eX.info("Clips bridge idle shutdown");
             }),
-            e4.on(b.bg.ClipsRecordingEnded, (e, t) => {
+            e4.on(D.bg.ClipsRecordingEnded, (e, t) => {
                 s?.desktopSource?.id === e &&
                     (null != t && a?.desktopSource?.soundshareId !== t && U.c1(t), (s = null));
             }),
-            e4.on(b.bg.NativeScreenSharePickerUpdate, (e, t) => {
+            e4.on(D.bg.NativeScreenSharePickerUpdate, (e, t) => {
                 P.h.dispatch({ type: "NATIVE_SCREEN_SHARE_PICKER_UPDATE", existing: e, content: t });
             }),
-            e4.on(b.bg.NativeScreenSharePickerCancel, (e) => {
+            e4.on(D.bg.NativeScreenSharePickerCancel, (e) => {
                 P.h.dispatch({ type: "NATIVE_SCREEN_SHARE_PICKER_CANCEL", existing: e });
             }),
-            e4.on(b.bg.NativeScreenSharePickerError, (e) => {
+            e4.on(D.bg.NativeScreenSharePickerError, (e) => {
                 P.h.dispatch({ type: "NATIVE_SCREEN_SHARE_PICKER_ERROR", error: e });
             }),
-            e4.on(b.bg.AudioDeviceModuleError, (e, t, n) => {
+            e4.on(D.bg.AudioDeviceModuleError, (e, t, n) => {
                 eL.default.track(ey.HAw.AUDIO_DEVICE_MODULE_ERROR, { audio_device_module: e, code: t, device_name: n });
             }),
-            e4.on(b.bg.VideoCodecError, (e) => {
+            e4.on(D.bg.VideoCodecError, (e) => {
                 let t = "encode" === e.mode ? F.iy.VIDEO_ENCODE_ERROR : F.iy.VIDEO_DECODE_ERROR,
                     n = { videoCodec: e.codecStandard, errorMessage: e.message };
                 (0, F.QW)(
@@ -1284,7 +1284,7 @@ class nw extends y.Ay.Store {
                         : { type: t, ...n, videoDecoder: e.implName },
                 );
             }),
-            e4.on(b.bg.ConnectionStats, (e) => {
+            e4.on(D.bg.ConnectionStats, (e) => {
                 P.h.dispatch({
                     type: "MEDIA_ENGINE_CONNECTION_STATS",
                     connectionStats: e.map((e) => {
@@ -1298,9 +1298,9 @@ class nw extends y.Ay.Store {
                     }),
                 });
             }),
-            e4.on(b.bg.VoiceProcessingError, ne),
-            e4.on(b.bg.VideoFilterError, nt),
-            e4.on(b.bg.VoiceQueueMetrics, (e) => {
+            e4.on(D.bg.VoiceProcessingError, ne),
+            e4.on(D.bg.VideoFilterError, nt),
+            e4.on(D.bg.VoiceQueueMetrics, (e) => {
                 let t = nG(e);
                 null !== t && eL.default.track(ey.HAw.VOICE_QUEUE_METRICS, t);
             }),
@@ -1314,21 +1314,21 @@ class nw extends y.Ay.Store {
                     ((tJ = !0), (tQ = e4.supports(e$.O5.GAMESCOPE_CAPTURE)));
             })(),
             l.reset(),
-            (0, eD.w)().then((e) => {
+            (0, eb.w)().then((e) => {
                 if (null != e) {
                     ((tY = e.gpu_brand), (tK = e.has_intel_hybrid_igpu), (t$ = e.gpu_count));
                     let t = e.gpus ?? [];
                     tz = t.length > 0 && t.every((e) => "10de" === e.vendor_id);
                 }
             }),
-            e4.on(b.bg.DeviceHardwareMutedChange, (e, t) => {
+            e4.on(D.bg.DeviceHardwareMutedChange, (e, t) => {
                 P.h.dispatch({ type: "AUDIO_INPUT_DEVICE_HARDWARE_MUTED_CHANGED", deviceGuid: e, hardwareMuted: t });
             }),
-            e4.on(b.bg.SystemMicrophoneModeChange, (e) => {
+            e4.on(D.bg.SystemMicrophoneModeChange, (e) => {
                 ((A = e), e4.eachConnection(ns), i.emitChange());
             }),
-            null != (e = D.w.get("audio")) && (D.w.set(eq, { [e$.x.DEFAULT]: e }), D.w.remove("audio")),
-            (te = D.w.get(eq) ?? {}),
+            null != (e = b.w.get("audio")) && (b.w.set(eq, { [e$.x.DEFAULT]: e }), b.w.remove("audio")),
+            (te = b.w.get(eq) ?? {}),
             N().each(te, (e) => {
                 (N().defaultsDeep(e, e5()),
                     null != e.modeOptions &&
@@ -1351,13 +1351,13 @@ class nw extends y.Ay.Store {
                           ((e.ncUseKrispSettingVersion = 1), (e.noiseSuppression = !1), (e.noiseCancellation = !0)));
             }),
             n_(),
-            ((0, p.uF)() || (0, p.j9)() || (0, p.cX)()) && !__OVERLAY__ && !ty && !tb
+            ((0, p.uF)() || (0, p.j9)() || (0, p.cX)()) && !__OVERLAY__ && !ty && !tD
                 ? ((ty = !0),
                   (async function () {
                       try {
                           await m.Ay.ensureModule("discord_krisp");
                           let e = m.Ay.requireModule("discord_krisp");
-                          ((tb = !0),
+                          ((tD = !0),
                               (u = e.getSdkVersion?.()),
                               (_ = e.getSuppressionLevel?.() ?? 100),
                               e.getNcModels?.().then((e) => {
@@ -1381,7 +1381,7 @@ class nw extends y.Ay.Store {
                       }
                   })())
                 : (0, p.HZ)() && e4.supports(e$.O5.NOISE_CANCELLATION)
-                  ? ((tb = !0), i.emitChange())
+                  ? ((tD = !0), i.emitChange())
                   : (0, p.HZ)() && nu({ noiseCancellation: !1 }),
             (0, p.j9)() &&
                 (async function () {
@@ -1764,8 +1764,8 @@ class nw extends y.Ay.Store {
             inputDevices: td,
             outputDevices: tc,
             appSupported: tW,
-            krispModuleLoaded: tb,
-            krispFatalError: tD,
+            krispModuleLoaded: tD,
+            krispFatalError: tb,
             krispVersion: u,
             krispSuppressionLevel: _,
             goLiveSource: a,
@@ -2151,12 +2151,12 @@ let nx = (i = new nw(P.h, {
             (t6(e), ns(e));
         }),
             e4.setAudioInputBypassSystemProcessing(n.bypassSystemInputProcessing),
-            nD());
+            nb());
     },
     AUDIO_SET_ECHO_CANCELLATION: function (e) {
         let t = nu({ echoCancellation: e.enabled }),
             n = eF.A.hasEchoCancellation(t.inputDeviceId) || t.echoCancellation;
-        (e4.eachConnection((e) => e.setEchoCancellation(n)), nD(), nb(e.location));
+        (e4.eachConnection((e) => e.setEchoCancellation(n)), nb(), nD(e.location));
     },
     AUDIO_SET_SIDECHAIN_COMPRESSION: function (e) {
         let t;
@@ -2168,23 +2168,23 @@ let nx = (i = new nw(P.h, {
     },
     AUDIO_SET_LOOPBACK: function (e) {
         let { enabled: t, loopbackReason: n } = e;
-        return (t ? tj.add(n) : tj.delete(n), nD());
+        return (t ? tj.add(n) : tj.delete(n), nb());
     },
     AUDIO_SET_NOISE_SUPPRESSION: function (e) {
         let t = nu({ noiseSuppression: e.enabled }),
             n = eF.A.hasNoiseSuppression(t.inputDeviceId) || t.noiseSuppression;
-        (e4.eachConnection((e) => e.setNoiseSuppression(n)), nD(), nb(e.location));
+        (e4.eachConnection((e) => e.setNoiseSuppression(n)), nb(), nD(e.location));
     },
     AUDIO_SET_AUTOMATIC_GAIN_CONTROL: function (e) {
         let t = nu({ automaticGainControl: e.enabled });
-        (e4.eachConnection((e) => ni(e, t.automaticGainControl)), nD(), nb(e.location));
+        (e4.eachConnection((e) => ni(e, t.automaticGainControl)), nb(), nD(e.location));
     },
     AUDIO_SET_NOISE_CANCELLATION: function (e) {
         let t = nu({ noiseCancellation: e.enabled });
-        (e4.eachConnection((e) => nr(e, t.noiseCancellation)), nD(), nb(e.location));
+        (e4.eachConnection((e) => nr(e, t.noiseCancellation)), nb(), nD(e.location));
     },
     AUDIO_SET_KRISP_MODEL_OVERRIDE: function (e) {
-        (eO.A.setKrispModelOverride(e.model), (E = e.model), nD());
+        (eO.A.setKrispModelOverride(e.model), (E = e.model), nb());
     },
     AUDIO_SET_DISPLAY_SILENCE_WARNING: function (e) {
         nu({ silenceWarning: e.enabled });
@@ -2263,7 +2263,7 @@ let nx = (i = new nw(P.h, {
         nu({ inputVolume: t5(t), outputVolume: n });
     },
     AUDIO_RESET: function () {
-        (D.w.remove(eq), location.reload());
+        (b.w.remove(eq), location.reload());
     },
     AUDIO_INPUT_DETECTED: function (e) {
         let { inputDetected: t } = e;
@@ -2291,7 +2291,7 @@ let nx = (i = new nw(P.h, {
     },
     AUDIO_SET_BYPASS_SYSTEM_INPUT_PROCESSING: function (e) {
         let t = e.bypassEnabled;
-        (nu({ bypassSystemInputProcessing: t }), e4.setAudioInputBypassSystemProcessing(t), na(), nb(e.location));
+        (nu({ bypassSystemInputProcessing: t }), e4.setAudioInputBypassSystemProcessing(t), na(), nD(e.location));
     },
     MEDIA_ENGINE_SET_AUDIO_ENABLED: function (e) {
         ((tn = e.enabled), e.unmute && nu({ mute: !1, deaf: !1 }), e4.eachConnection(t8));
@@ -2364,8 +2364,8 @@ let nx = (i = new nw(P.h, {
             (td = t.inputDevices),
             (tc = t.outputDevices),
             (tW = t.appSupported),
-            (tb = t.krispModuleLoaded),
-            (tD = t.krispFatalError),
+            (tD = t.krispModuleLoaded),
+            (tb = t.krispFatalError),
             (u = t.krispVersion),
             (tr = t.goLiveContext));
     },
@@ -2421,7 +2421,7 @@ let nx = (i = new nw(P.h, {
             let i = e5();
             return ((e[n] = N().merge(i, t[n])), e);
         }, {})),
-            D.w.set(eq, te),
+            b.w.set(eq, te),
             n_());
     },
     CHANNEL_DELETE: function () {
@@ -2432,7 +2432,7 @@ let nx = (i = new nw(P.h, {
         if (e.code === e$.CO.KRISP_CPU_OVERUSE) {
             ((t0.noiseCancellation = !1), (t0.noiseSuppression = !0));
             let e = t3();
-            return (e4.eachConnection((t) => nr(t, e.noiseCancellation)), nD(), nb(), !0);
+            return (e4.eachConnection((t) => nr(t, e.noiseCancellation)), nb(), nD(), !0);
         }
         return !1;
     },

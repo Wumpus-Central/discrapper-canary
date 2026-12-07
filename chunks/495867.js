@@ -100,8 +100,8 @@ let g = new f.A("RTCConnectionStore"),
     R = !1,
     L = !1,
     y = null,
-    b = !1,
-    D = null,
+    D = !1,
+    b = null,
     v = !1,
     P = null,
     M = null;
@@ -289,7 +289,7 @@ class B extends a.Ay.Store {
         return O?.getUserVoiceSettingsStats(e);
     }
     didReconnectTimeOut() {
-        return b;
+        return D;
     }
     getWasEverMultiParticipant() {
         return R;
@@ -314,7 +314,7 @@ class B extends a.Ay.Store {
         return t?.get(e);
     }
     getLastNonZeroRemoteVideoSinkWantsTime() {
-        return D;
+        return b;
     }
     getWasMoved() {
         return v;
@@ -357,7 +357,7 @@ let V = new B(
                       })
                   )
                       return !1;
-                  D = performance.now();
+                  b = performance.now();
               },
               VIDEO_SIZE_UPDATE: function (e) {
                   let { streamId: t, dimensions: n, zoom: r } = e;
@@ -366,7 +366,7 @@ let V = new B(
               VOICE_STATE_UPDATES: function (e) {
                   let { voiceStates: t, receivedAt: n } = e;
                   return (
-                      (b = !1),
+                      (D = !1),
                       t.reduce((e, t) => {
                           if (
                               (O?.updateVoiceStates(t.userId, t.channelId),
@@ -398,7 +398,7 @@ let V = new B(
                                     w());
                           else {
                               if (t.sessionId !== r || null == t.channelId) return e;
-                              if (!a && null != y && (0, s.tB)() - y >= 3e5) return ((b = !0), e);
+                              if (!a && null != y && (0, s.tB)() - y >= 3e5) return ((D = !0), e);
                               ((S = null),
                                   (C = null),
                                   (i = U(t.guildId, t.channelId, n)),

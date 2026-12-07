@@ -22,10 +22,10 @@ var i = n(991690),
     N = n(917550),
     C = n(792996);
 async function O(e) {
-    let { application: t, userId: n, activity: O, sessionId: R, channelId: L, messageId: y, intent: b = N.W.PLAY } = e,
-        D = t.id;
-    null != R && r.h.dispatch({ type: "ACTIVITY_JOIN_LOADING", applicationId: D });
-    let v = O ?? (null != R ? { application_id: D, session_id: R } : null),
+    let { application: t, userId: n, activity: O, sessionId: R, channelId: L, messageId: y, intent: D = N.W.PLAY } = e,
+        b = t.id;
+    null != R && r.h.dispatch({ type: "ACTIVITY_JOIN_LOADING", applicationId: b });
+    let v = O ?? (null != R ? { application_id: b, session_id: R } : null),
         P =
             null != v
                 ? await (async function (e, t) {
@@ -37,9 +37,9 @@ async function O(e) {
                       }
                   })(v, n)
                 : void 0,
-        M = (0, g.It)(_.A.getApplication(D)),
+        M = (0, g.It)(_.A.getApplication(b)),
         U = !M.has(i.U.MAIN) && M.has(i.U.APP_CHANNEL),
-        w = null != P ? await (0, m.A)(D, { preferredChannelId: P, fallback: U }) : null,
+        w = null != P ? await (0, m.A)(b, { preferredChannelId: P, fallback: U }) : null,
         G =
             null == w
                 ? await (async function (e, t, n) {
@@ -48,14 +48,14 @@ async function O(e) {
                       if (null == r) return null;
                       let a = f.A.getChannel(r) ?? (await s.A.openChannel(r));
                       return a?.type === S.rbe.GUILD_VOICE && a.application_id === e ? a.id : null;
-                  })(D, n, v?.session_id ?? R)
+                  })(b, n, v?.session_id ?? R)
                 : null;
     function x() {
-        return (r.h.dispatch({ type: "ACTIVITY_JOIN_FAILED", applicationId: D }), !1);
+        return (r.h.dispatch({ type: "ACTIVITY_JOIN_FAILED", applicationId: b }), !1);
     }
     if (null == w && null == G && !M.has(i.U.MAIN)) {
         if (!U) return ((0, u.A)(C.intl.string(C.t["7XR9+7"])), x());
-        null == P && (w = await (0, m.A)(D));
+        null == P && (w = await (0, m.A)(b));
     }
     if (null != G) {
         if (!(await (0, c.A)({ channelId: G }))) return x();
@@ -64,21 +64,21 @@ async function O(e) {
     let k = null;
     if (null != R)
         try {
-            ({ secret: k } = await a.A.getJoinSecret(n, R, D, null != y ? L : (G ?? w?.channelId ?? L), y));
+            ({ secret: k } = await a.A.getJoinSecret(n, R, b, null != y ? L : (G ?? w?.channelId ?? L), y));
         } catch (t) {
-            let e = await (0, d.f)(new o.A(t), D);
+            let e = await (0, d.f)(new o.A(t), b);
             return ((0, u.A)(e.errorCode === S.t02.UNKNOWN_SESSION ? C.intl.string(C.t["7XR9+7"]) : e.message), x());
         }
     let { frameId: F, launched: B } =
         null != G
-            ? { frameId: (0, T.VA)(D, (0, A.e)(G)), launched: Promise.resolve() }
+            ? { frameId: (0, T.VA)(b, (0, A.e)(G)), launched: Promise.resolve() }
             : (0, p.A)({
-                  applicationId: D,
+                  applicationId: b,
                   channel: w,
                   invite: null != L && null != y ? { channelId: L, messageId: y } : void 0,
               });
     if (null == k) return !0;
-    r.h.dispatch({ type: "ACTIVITY_JOIN_NAVIGATION_COMPLETE", applicationId: D });
+    r.h.dispatch({ type: "ACTIVITY_JOIN_NAVIGATION_COMPLETE", applicationId: b });
     try {
         (await B, await I.A.waitFrameSubscribed(F, S.ZE4.ACTIVITY_JOIN));
     } catch {
@@ -87,11 +87,11 @@ async function O(e) {
     return (
         r.h.dispatch({
             type: "ACTIVITY_JOIN",
-            applicationId: D,
+            applicationId: b,
             parentApplicationId: null,
             frameId: F,
             secret: k,
-            intent: b,
+            intent: D,
             embedded: !0,
         }),
         !0

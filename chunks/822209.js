@@ -25,8 +25,8 @@ var i = n(73153),
     R = n(353835),
     L = n(321034),
     y = n(652215),
-    b = n(731854);
-function D(e) {
+    D = n(731854);
+function b(e) {
     let t = h.A.getConnectionStats(e);
     return null == t ? null : (t.stats.rtp.outbound.find((e) => "video" === e.type) ?? null);
 }
@@ -38,7 +38,7 @@ function v(e, t) {
     return null == i ? null : (i.find((e) => "video" === e.type) ?? null);
 }
 function P(e, t, n) {
-    return e ? D(t) : v(t, n);
+    return e ? b(t) : v(t, n);
 }
 var M = n(161518),
     U = n(927813),
@@ -421,7 +421,7 @@ class ee extends r.A {
                     { resolution: J, fps: Z } = m.A.getState(),
                     { gameName: ee, gameId: et, exe: en, distributor: ei } = (0, A.wH)(Q),
                     er = r.isErrorOutbound,
-                    ea = c ?? b.x.DEFAULT,
+                    ea = c ?? D.x.DEFAULT,
                     es = null != z ? z.ownerId : K,
                     el = null != X ? X?.getVoiceParticipantType() : er ? "sender" : "receiver",
                     eo = q?.getMediaEngineConnectionId() ?? null;
@@ -463,7 +463,7 @@ class ee extends r.A {
                                 num_bytes: n?.num_bytes ?? 0,
                                 num_packets_lost: P(er, eo, es)?.packetsLost ?? 0,
                                 video_codec: x ?? (0, _.aV)(P(er, eo, es)?.codec.name) ?? null,
-                                video_encoder: k ?? (0, _.kZ)(D(eo)?.encoderImplementationName) ?? null,
+                                video_encoder: k ?? (0, _.kZ)(b(eo)?.encoderImplementationName) ?? null,
                                 video_decoder: F ?? (0, _.s7)(v(eo, es)?.decoderImplementationName) ?? null,
                                 audio_capture_sample_rate_mismatch_percent: B ?? null,
                                 audio_capture_processing_sample_rate:
@@ -475,11 +475,11 @@ class ee extends r.A {
                                 voice_processing_setup_count: $?.setupCount ?? null,
                                 incoming_video_stopped_for_occlusion: !E.X.isIncomingVideoEnabled(),
                                 bitrate: P(er, eo, es)?.bitrate ?? null,
-                                target_bitrate: er ? (D(eo)?.bitrateTarget ?? null) : null,
+                                target_bitrate: er ? (b(eo)?.bitrateTarget ?? null) : null,
                                 fps:
-                                    (er ? (D(ea)?.frameRateEncode ?? null) : (v(ea, es)?.frameRateDecode ?? null)) ??
+                                    (er ? (b(ea)?.frameRateEncode ?? null) : (v(ea, es)?.frameRateDecode ?? null)) ??
                                     null,
-                                target_fps: ea === b.x.STREAM && er ? Z : null,
+                                target_fps: ea === D.x.STREAM && er ? Z : null,
                                 sender_user_id: z?.ownerId ?? null,
                                 stream_region: X?.getRegion() ?? null,
                                 stream_source_type: er ? (X?.analyticsContext?.streamSourceType ?? null) : null,

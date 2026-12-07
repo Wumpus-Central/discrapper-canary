@@ -25,8 +25,8 @@ var i = n(477900),
     R = n(939249),
     L = n(140735),
     y = n(862328),
-    b = n(812993),
-    D = n(947832),
+    D = n(812993),
+    b = n(947832),
     v = n(682163),
     P = n(71393),
     M = n(771640),
@@ -104,7 +104,7 @@ function k(e) {
         !n &&
             l > 0 &&
             (G = d
-                ? (0, i.jsx)(D.A, { count: l })
+                ? (0, i.jsx)(b.A, { count: l })
                 : (0, M.wN)(
                       l,
                       o ? _.A.colors.BACKGROUND_MOD_STRONG.css : _.A.colors.BACKGROUND_FEEDBACK_NOTIFICATION.css,
@@ -137,7 +137,7 @@ function k(e) {
                                 ? (0, i.jsx)("div", { "data-testid": "guild-folder-media-badge", children: P })
                                 : null,
                         lowerBadge: G,
-                        lowerBadgeSize: { width: (0, b.o6)(l) },
+                        lowerBadgeSize: { width: (0, D.o6)(l) },
                         children: (0, i.jsx)("div", {
                             className: w.vA,
                             children:
@@ -175,8 +175,8 @@ let Y = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                 conjureOnlyMentions: R = !1,
                 unread: L = !1,
                 defaultFolderName: y,
-                draggable: b = !1,
-                sorting: D = !1,
+                draggable: D = !1,
+                sorting: b = !1,
                 onDragStart: v,
                 onDragEnd: P,
                 onExpandCollapse: M,
@@ -194,8 +194,8 @@ let Y = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
             ea = et || ei,
             es = (0, I.qK)("FolderItem");
         r.useEffect(() => {
-            D && en(!1);
-        }, [D]);
+            b && en(!1);
+        }, [b]);
         let [{ dragging: el }, eo] = (0, l.i)({
                 type: g.PJ.FOLDER,
                 item: () => (v?.(), { type: g.PJ.FOLDER, nodeId: E.id }),
@@ -239,11 +239,11 @@ let Y = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                     }),
                     (0, i.jsx)(H.A, {
                         text: eu,
-                        disabled: D,
+                        disabled: b,
                         selected: m,
                         disableWrapper: !0,
                         children: (0, i.jsx)("div", {
-                            ref: b
+                            ref: D
                                 ? (e) => {
                                       eo(e);
                                   }
@@ -255,7 +255,7 @@ let Y = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                                 : (0, i.jsx)(k, {
                                       folderNode: E,
                                       expanded: S,
-                                      sorting: D,
+                                      sorting: b,
                                       mediaState: N,
                                       mentionCount: C,
                                       isMentionLowImportance: O,
@@ -273,7 +273,7 @@ let Y = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                                   }),
                         }),
                     }),
-                    b ? (0, i.jsx)(F.Ay, { name: eu, targetNode: E, onDragOverChanged: ed }) : null,
+                    D ? (0, i.jsx)(F.Ay, { name: eu, targetNode: E, onDragOverChanged: ed }) : null,
                 ],
             }),
             ep = (0, j.rk)(E.color),
@@ -306,7 +306,7 @@ let Y = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                         )
                     );
                 }),
-                b && S ? (0, i.jsx)(F.qv, { name: eu, targetNode: E }) : null,
+                D && S ? (0, i.jsx)(F.qv, { name: eu, targetNode: E }) : null,
             ],
         });
     });

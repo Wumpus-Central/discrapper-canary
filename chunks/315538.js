@@ -36,23 +36,23 @@ var S = n(135598),
     L = n(282108);
 n(961440);
 var y = n(652215),
-    b = n(355097);
-let D = {};
+    D = n(355097);
+let b = {};
 function v(e) {
     return `${e.channel_id}:${e.id}`;
 }
 function P() {
-    (Object.values(D).forEach((e) => {
+    (Object.values(b).forEach((e) => {
         let { timeout: t } = e;
         clearTimeout(t);
     }),
-        (D = {}));
+        (b = {}));
 }
 function M(e, t) {
     if (null == e.id || null == e.channel_id) return !1;
     let n = v(e);
-    if (null != D[n]) {
-        let { timeout: i, setAt: r } = D[n];
+    if (null != b[n]) {
+        let { timeout: i, setAt: r } = b[n];
         return (
             (function (e, t, n) {
                 if (t === C.VL.UPDATE) {
@@ -72,7 +72,7 @@ function M(e, t) {
                 (0, C.rA)(n, t);
             })(e, t, r),
             clearTimeout(i),
-            delete D[n],
+            delete b[n],
             !0
         );
     }
@@ -88,7 +88,7 @@ function U(e, t) {
     }
 }
 function w(e) {
-    return null == D[v(e)];
+    return null == b[v(e)];
 }
 function G(e, t) {
     let { forceBatchScan: n = !1, jitter: i = !1 } = t ?? {},
@@ -97,9 +97,9 @@ function G(e, t) {
             : e.filter((e) => (0, L.s9)(e)).filter(w);
     r.forEach((e) => {
         let t = v(e);
-        null == D[t] &&
+        null == b[t] &&
             (u.A.increment({ name: l.K.EXPLICIT_MEDIA_SCAN_CLIENT_TIMEOUT_CREATE }),
-            (D[t] = {
+            (b[t] = {
                 setAt: Date.now(),
                 timeout: setTimeout(() => {
                     !(function (e) {
@@ -123,7 +123,7 @@ function G(e, t) {
     i
         ? setTimeout(() => {
               U(
-                  r.filter((e) => null != D[v(e)]),
+                  r.filter((e) => null != b[v(e)]),
                   a,
               );
           }, 800 * Math.random())
@@ -327,7 +327,7 @@ function $(e) {
 }
 function z(e) {
     let { settings: t, local: n } = e;
-    if (!n || t.type !== b.oD.PRELOADED_USER_SETTINGS) return !1;
+    if (!n || t.type !== D.oD.PRELOADED_USER_SETTINGS) return !1;
     let i = I.Ay.getChannelId();
     return null != i && q(i);
 }

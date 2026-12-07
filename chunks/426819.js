@@ -28,8 +28,8 @@ var g = n(265422),
     R = n(272613),
     L = n(398884),
     y = n(819638),
-    b = n(723702),
-    D = n(186111),
+    D = n(723702),
+    b = n(186111),
     v = n(495867),
     P = n(64460),
     M = n(92960),
@@ -41,7 +41,7 @@ var g = n(265422),
     F = n(675704),
     B = n(74477),
     V = n(198620);
-let H = (0, b.cX)() || (0, b.Sn)();
+let H = (0, D.cX)() || (0, D.Sn)();
 function j() {
     return (0, V.t)() && B.A.getConfig({ location: B.R }).enabled;
 }
@@ -143,13 +143,13 @@ let em = {
     [N.IWg.TOGGLE_CHANNEL_PINS]: {
         binds: ["mod+p"],
         comboKeysBindGlobal: !0,
-        action: () => !(D.A.hasLayers() || (0, C.ue)()) && (S._.dispatch(N.jej.TOGGLE_CHANNEL_PINS), !1),
+        action: () => !(b.A.hasLayers() || (0, C.ue)()) && (S._.dispatch(N.jej.TOGGLE_CHANNEL_PINS), !1),
     },
     [N.IWg.TOGGLE_INBOX]: {
         binds: ["mod+i"],
         comboKeysBindGlobal: !0,
         action: () =>
-            !(D.A.getLayers().length > 0 || (0, C.ue)()) &&
+            !(b.A.getLayers().length > 0 || (0, C.ue)()) &&
             (!(function () {
                 let { notificationCenterVariant: e } = (0, en.GE)({ location: "TOGGLE_INBOX" });
                 if ("sidebar" !== e) return;
@@ -254,7 +254,7 @@ let em = {
         binds: H ? ["ctrl+shift+d"] : ["alt+r"],
         comboKeysBindGlobal: !0,
         action(e) {
-            if (!(e.repeat || D.A.hasLayers() || (0, C.ue)()) && S._.hasSubscribers(N.jej.RECORD_VOICE_MESSAGE))
+            if (!(e.repeat || b.A.hasLayers() || (0, C.ue)()) && S._.hasSubscribers(N.jej.RECORD_VOICE_MESSAGE))
                 return (S._.dispatchToLastSubscribed(N.jej.RECORD_VOICE_MESSAGE), !1);
         },
     },
@@ -265,7 +265,7 @@ let em = {
         binds: ["mod+f", "mod+shift+f"],
         comboKeysBindGlobal: !0,
         action(e, t) {
-            if (D.A.hasLayers() || (0, C.ue)()) return;
+            if (b.A.hasLayers() || (0, C.ue)()) return;
             let n = !t.includes("shift");
             return (S._.dispatch(N.jej.FOCUS_SEARCH, { prefillCurrentChannel: n }), !1);
         },
@@ -298,7 +298,7 @@ let em = {
         binds: ["mod+alt+i"],
         comboKeysBindGlobal: !0,
         action(e) {
-            if ((0, b.HZ)() && "discord.com" === location.host) return (e.preventDefault(), e.stopPropagation(), !1);
+            if ((0, D.HZ)() && "discord.com" === location.host) return (e.preventDefault(), e.stopPropagation(), !1);
         },
     },
     [N.IWg.OPEN_CONTEXT_MENU]: {

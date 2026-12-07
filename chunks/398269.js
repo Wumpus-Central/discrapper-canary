@@ -25,8 +25,8 @@ var i = n(284009),
     R = n(851109),
     L = n(989342),
     y = n(435558),
-    b = n.n(y),
-    D = n(849077);
+    D = n.n(y),
+    b = n(849077);
 let v = class {
     _messages = [];
     _isSorted = !0;
@@ -34,7 +34,7 @@ let v = class {
     updateChannelIds(e) {
         ((this._channelIds = new Set(e)),
             (this._messages = this._messages.filter(
-                (e) => e.kind !== D.yL.ALL_MESSAGES_CHANNEL || this._channelIds.has(e.channelId),
+                (e) => e.kind !== b.yL.ALL_MESSAGES_CHANNEL || this._channelIds.has(e.channelId),
             )));
     }
     addMessage(e) {
@@ -45,12 +45,12 @@ let v = class {
         ((this._messages = [
             ...this._messages,
             ...n
-                .filter((e) => e.author.id !== i && O.default.age(e.id) < D.V$)
+                .filter((e) => e.author.id !== i && O.default.age(e.id) < b.V$)
                 .map((e) => ({
                     id: e.id,
                     channelId: e.channel_id,
                     guildId: t?.guild_id,
-                    kind: e.mentioned ? D.yL.MENTION : D.yL.ALL_MESSAGES_CHANNEL,
+                    kind: e.mentioned ? b.yL.MENTION : b.yL.ALL_MESSAGES_CHANNEL,
                     message: e,
                 })),
         ]),
@@ -71,14 +71,14 @@ let v = class {
     }
     sortMessages() {
         this._isSorted ||
-            ((this._messages = b().sortedUniqBy(
+            ((this._messages = D().sortedUniqBy(
                 this._messages.toSorted((e, t) => {
                     let n = O.default.compare(e.id, t.id);
                     return 0 !== n
                         ? n
-                        : e.kind === D.yL.MENTION && t.kind !== D.yL.MENTION
+                        : e.kind === b.yL.MENTION && t.kind !== b.yL.MENTION
                           ? -1
-                          : +(e.kind !== D.yL.MENTION && t.kind === D.yL.MENTION);
+                          : +(e.kind !== b.yL.MENTION && t.kind === b.yL.MENTION);
                 }),
                 "id",
             )),
@@ -89,9 +89,9 @@ let v = class {
         if (this._messages.length <= e) return;
         let t = {};
         for (let e of this._messages)
-            O.default.age(e.id) > D.V$ ||
+            O.default.age(e.id) > b.V$ ||
                 (null == t[e.channelId] && (t[e.channelId] = { mentions: [], messages: [] }),
-                e.kind === D.yL.MENTION ? t[e.channelId].mentions.push(e) : t[e.channelId].messages.push(e));
+                e.kind === b.yL.MENTION ? t[e.channelId].mentions.push(e) : t[e.channelId].messages.push(e));
         let n = [];
         (Object.values(t).forEach((e) => {
             let t = [...e.mentions, ...e.messages].sort((e, t) => O.default.compare(e.id, t.id)).slice(-50),
@@ -135,7 +135,7 @@ function X() {
     }
     for (let e of G.toSorted((e, t) => O.default.compare(m.Ay.lastMessageId(t), m.Ay.lastMessageId(e)))) {
         let t = w[e];
-        if (t.loadState === D.Ve.UNLOADED && null != t.mostRecentMessageId) {
+        if (t.loadState === b.Ve.UNLOADED && null != t.mostRecentMessageId) {
             j = t.mostRecentMessageId;
             return;
         }
@@ -205,7 +205,7 @@ function q() {
             })
             .reduce(
                 (e, t) => (
-                    m.Ay.lastMessageTimestamp(t) > Date.now() - D.V$
+                    m.Ay.lastMessageTimestamp(t) > Date.now() - b.V$
                         ? e.notifyingChannelIds.push(t)
                         : e.staleChannelIds.push(t),
                     e
@@ -219,10 +219,10 @@ function q() {
     if (0 !== G.length && 0 === n.length && 0 === i.length) return !1;
     for (let e of i) delete w[e];
     for (let e of n)
-        if (((w[e] = { loadState: D.Ve.UNLOADED, mostRecentMessageId: m.Ay.lastMessageId(e) }), p.A.isReady(e))) {
+        if (((w[e] = { loadState: b.Ve.UNLOADED, mostRecentMessageId: m.Ay.lastMessageId(e) }), p.A.isReady(e))) {
             let t = z(e);
             null != t &&
-                ((w[e].loadState = D.Ve.LOADED), (w[e].mostRecentMessageId = t.last()?.id ?? w[e].mostRecentMessageId));
+                ((w[e].loadState = b.Ve.LOADED), (w[e].mostRecentMessageId = t.last()?.id ?? w[e].mostRecentMessageId));
         }
     (k.updateChannelIds(G), X());
 }
@@ -245,7 +245,7 @@ function J() {
         return !1;
     for (let e of (Q(), q(), G ?? [])) {
         let t = z(e);
-        null != t && ((w[e].loadState = D.Ve.LOADED), (w[e].mostRecentMessageId = t.last()?.id ?? null));
+        null != t && ((w[e].loadState = b.Ve.LOADED), (w[e].mostRecentMessageId = t.last()?.id ?? null));
     }
     X();
     let e = d.Ay.getSettingsFilteredMentions() ?? [];
@@ -254,7 +254,7 @@ function J() {
             id: e.id,
             channelId: e.channel_id,
             guildId: h.A.getBasicChannel(e.channel_id)?.guild_id,
-            kind: D.yL.MENTION,
+            kind: b.yL.MENTION,
             message: e,
         })),
     );
@@ -269,14 +269,14 @@ function Z() {
                 i = new Set(),
                 r = [];
             for (let e of k.getMessages())
-                e.kind === D.yL.MENTION && (i.add(e.id), n.has(e.id) && !t.has(e.id) && r.push(e.id));
+                e.kind === b.yL.MENTION && (i.add(e.id), n.has(e.id) && !t.has(e.id) && r.push(e.id));
             let a = e
                     .filter((e) => !i.has(e.id))
                     .map((e) => ({
                         id: e.id,
                         channelId: e.channel_id,
                         guildId: h.A.getBasicChannel(e.channel_id)?.guild_id,
-                        kind: D.yL.MENTION,
+                        kind: b.yL.MENTION,
                         message: e,
                     })),
                 s = k.deleteMessages(r);
@@ -360,7 +360,7 @@ let ei = new en(s.h, {
                 id: e.id,
                 channelId: e.channel_id,
                 guildId: h.A.getBasicChannel(e.channel_id)?.guild_id,
-                kind: D.yL.MENTION,
+                kind: b.yL.MENTION,
                 message: e,
             })),
         );
@@ -371,7 +371,7 @@ let ei = new en(s.h, {
         let n = z(t);
         if (null == n) return !1;
         let i = n.length >= 50 || (n.hasFetched && !n.hasMoreBefore);
-        w[t].loadState !== D.Ve.LOADED && (w[t].loadState = i ? D.Ve.LOADED : D.Ve.LOADED_UNREAD);
+        w[t].loadState !== b.Ve.LOADED && (w[t].loadState = i ? b.Ve.LOADED : b.Ve.LOADED_UNREAD);
     },
     MESSAGE_CREATE: function (e) {
         let { channelId: t, message: n } = e;
@@ -393,7 +393,7 @@ let ei = new en(s.h, {
             id: n.id,
             channelId: n.channel_id,
             guildId: h.A.getBasicChannel(n.channel_id)?.guild_id,
-            kind: a ? D.yL.MENTION : D.yL.ALL_MESSAGES_CHANNEL,
+            kind: a ? b.yL.MENTION : b.yL.ALL_MESSAGES_CHANNEL,
             message: r,
         });
     },

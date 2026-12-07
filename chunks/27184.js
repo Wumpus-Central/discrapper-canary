@@ -123,7 +123,7 @@ function y(e, t, n) {
               timeoutMs: 1500,
           });
 }
-async function b(e, t, n) {
+async function D(e, t, n) {
     let i = performance.now(),
         r = i,
         a = {};
@@ -192,12 +192,12 @@ async function b(e, t, n) {
         return l("threw", { err: e });
     }
 }
-let D = 0;
+let b = 0;
 async function v(e) {
     if (null == T()) return g("frame surface capture unavailable");
     let t = (0, c.B0)(e);
     if (null == t) return g("frame identity unknown");
-    let n = `capture-prepare-sketch-${++D}`;
+    let n = `capture-prepare-sketch-${++b}`;
     try {
         let i = await O(e, n, void 0);
         if ("ready" !== i.phase) return g("frame refused", { code: i.code, error: i.error });
@@ -353,11 +353,11 @@ async function U(e, t) {
 async function w(e, t) {
     let n = (0, c.B0)(e);
     if ((null == n && g("frame identity unknown"), null != T() && null != n)) {
-        let i = await b(e, t, (e) => y(n, e, t.spec));
+        let i = await D(e, t, (e) => y(n, e, t.spec));
         if (null != i) return i;
     }
     if ((0, a.t8)(e)) {
-        let n = await b(e, t, (n) =>
+        let n = await D(e, t, (n) =>
             (async function (e, t, n) {
                 let i = n?.format ?? "webp",
                     r = n?.quality ?? 92,

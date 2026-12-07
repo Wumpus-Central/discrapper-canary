@@ -51,8 +51,8 @@ let R = a.iu(0),
         C.xBc.CREATE_EVENTS,
         C.xBc.USE_EXTERNAL_APPS,
     ),
-    b = a.kg(C.xBc.VIEW_CHANNEL, C.xBc.READ_MESSAGE_HISTORY),
-    D = a.kg(
+    D = a.kg(C.xBc.VIEW_CHANNEL, C.xBc.READ_MESSAGE_HISTORY),
+    b = a.kg(
         C.xBc.VIEW_CHANNEL,
         C.xBc.SEND_MESSAGES,
         C.xBc.CONNECT,
@@ -122,7 +122,7 @@ function x(e) {
         roles: s,
         checkElevated: l = !0,
         excludeGuildPermissions: o = !1,
-        lurkerPermissionsMask: d = b,
+        lurkerPermissionsMask: d = D,
     } = e;
     if (o) return G(i.id, n, R, r);
     let c = (s = null != s ? { ...m.A.getUnsafeMutableRoles(i.id), ...s } : m.A.getUnsafeMutableRoles(i.id))[
@@ -137,7 +137,7 @@ function x(e) {
     return (
         (_ = a.zy(_, C.xBc.ADMINISTRATOR) ? L : G(i.id, n, _, r)),
         (u.A.isLurking(i.id) || n?.isPending) && (_ = a.pb(_, d)),
-        p.Ay.isCurrentUserGuest(i.id) && (_ = a.pb(_, D)),
+        p.Ay.isCurrentUserGuest(i.id) && (_ = a.pb(_, b)),
         w(_, i, t, l)
     );
 }
@@ -146,7 +146,7 @@ function k(e) {
         { user: n, context: i, overwrites: r, roles: a, checkElevated: s = !0, excludeGuildPermissions: l = !1 } = e;
     if (null == n) return R;
     let o = "string" == typeof n ? n : n.id,
-        d = b;
+        d = D;
     if (i instanceof E.YB) {
         if (i.isScheduledForDeletion()) return R;
         if (E.Le.has(i.type)) {
@@ -258,7 +258,7 @@ n.d(
                     checkElevated: l = !0,
                     excludeGuildPermissions: o,
                 } = t,
-                d = b;
+                d = D;
             if (r instanceof E.YB) {
                 if (r.isScheduledForDeletion()) return R;
                 if (E.Le.has(r.type)) {

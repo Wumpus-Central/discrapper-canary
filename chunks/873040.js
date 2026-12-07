@@ -25,8 +25,8 @@ var r = n(503698),
     R = n(218461),
     L = n(994500),
     y = n(287809),
-    b = n(607567),
-    D = n(147036),
+    D = n(607567),
+    b = n(147036),
     v = n(427262),
     P = n(320264),
     M = n(652215),
@@ -128,7 +128,7 @@ function F(e) {
                     : { unread: !1, mentions: 0, isMentionLowImportance: !1 },
             [t, n],
         ),
-        _ = (0, s.bG)([b.Ay], () => (null != r ? b.Ay.getVoiceStates(t.guild_id)[t.id] : void 0), [t, r]),
+        _ = (0, s.bG)([D.Ay], () => (null != r ? D.Ay.getVoiceStates(t.guild_id)[t.id] : void 0), [t, r]),
         E = (0, f.gU)(t),
         h = (0, A.m1)(t, y.default, L.A),
         I = null != o ? (0, A.m1)(o, y.default, L.A) : null;
@@ -152,7 +152,7 @@ function F(e) {
                       max: r,
                   })
                 : void 0,
-        ariaLabel: U.intl.formatToPlainString(U.t["Vw/da+"], { name: h, type: (0, D.Jg)(t), guild: l?.name }),
+        ariaLabel: U.intl.formatToPlainString(U.t["Vw/da+"], { name: h, type: (0, b.Jg)(t), guild: l?.name }),
     });
 }
 function B(e) {

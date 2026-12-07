@@ -128,8 +128,8 @@ let y = new L(
               },
           },
 );
-var b = n(812729),
-    D = n.n(b),
+var D = n(812729),
+    b = n.n(D),
     v = n(611599),
     P = n(293432),
     M = n(96175),
@@ -152,7 +152,7 @@ function W(e, t) {
     let i = G?.getLastAssociatedPID() ?? -1;
     try {
         let n = e.map(j);
-        (D()(e, x) || (0, f._r)(i, "capture_zones_set", { source: t, capture_zones: n, rawZones: e }),
+        (b()(e, x) || (0, f._r)(i, "capture_zones_set", { source: t, capture_zones: n, rawZones: e }),
             G.setCaptureZones(n));
     } catch (e) {
         w.error("Error setting capture zones:", e);

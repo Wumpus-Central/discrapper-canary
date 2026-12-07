@@ -1,5 +1,5 @@
 n.d(t, {
-    BK: () => b,
+    BK: () => D,
     BO: () => O,
     K3: () => T,
     NQ: () => S,
@@ -124,7 +124,7 @@ function y(e, t) {
     let n = a.A.getApplication(e);
     null != n && _.A.createShortcuts(o.uB.getSetting(), o.Pf.getSetting(), n.name, n.id, t.installPath);
 }
-function b(e, t) {
+function D(e, t) {
     let r = a.A.getApplication(e);
     (i.Bo.post({ url: f.Rsh.LIBRARY_APPLICATION_INSTALLED(e, e), oldFormErrors: !0, rejectWithError: !0 }),
         null != r &&

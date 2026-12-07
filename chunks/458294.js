@@ -27,8 +27,8 @@ var O = n(746080),
     R = n(790782);
 let L = "null",
     y = {},
-    b = new Set(),
-    D = 0;
+    D = new Set(),
+    b = 0;
 function v(e) {
     let t = y[e ?? L];
     return {
@@ -47,7 +47,7 @@ function P(e) {
 }
 function M(e) {
     let t = P(e);
-    (t.sentinel++, D++);
+    (t.sentinel++, b++);
 }
 function U(e, t, n) {
     return null != e.guild_id && n && !((0, E.fT)(e.type) || N.Ay.isChannelRecordOrParentOptedIn(e)) && 0 === t;
@@ -103,7 +103,7 @@ function V(e, t, n) {
         (t.unread !== n.unread ||
             t.lowImportanceMentionCount !== n.lowImportanceMentionCount ||
             t.highImportanceMentionCount !== n.highImportanceMentionCount) &&
-            ((y[e ?? L] = t), null != e && (t.unread ? b.add(e) : b.delete(e)), D++, M(e ?? L), B(t, n), !0)
+            ((y[e ?? L] = t), null != e && (t.unread ? D.add(e) : D.delete(e)), b++, M(e ?? L), B(t, n), !0)
     );
 }
 function H(e, t) {
@@ -127,7 +127,7 @@ function H(e, t) {
     ) {
         let e = I.A.getChannel(i.unreadChannelId);
         if (!(null != e && !t.includes(e.id) && T.Ay.hasUnread(e.id) && w(e))) return W(n);
-        (null != n && b.add(n), (r.unreadByType[R.P.CHANNEL] = !0));
+        (null != n && D.add(n), (r.unreadByType[R.P.CHANNEL] = !0));
     }
     return V(n, r, i);
 }
@@ -206,12 +206,12 @@ function W(e, t) {
         (i.unread !== o.unread ||
             i.highImportanceMentionCount !== o.highImportanceMentionCount ||
             i.lowImportanceMentionCount !== o.lowImportanceMentionCount) &&
-        ((y[n ?? L] = i), null != n && (i.unread ? b.add(n) : b.delete(n)), D++, M(n ?? L), B(i, o), !0)
+        ((y[n ?? L] = i), null != n && (i.unread ? D.add(n) : D.delete(n)), b++, M(n ?? L), B(i, o), !0)
     );
 }
 function Y(e) {
     let { guilds: t } = e;
-    ((y = {}), (D = 0), (b = new Set()), W(null));
+    ((y = {}), (b = 0), (D = new Set()), W(null));
     let { length: n } = t;
     for (let e = 0; e < n; e++) {
         let n = t[e];
@@ -220,7 +220,7 @@ function Y(e) {
 }
 function K(e) {
     let { guilds: t, readState: n } = e;
-    ((y = {}), (D = 0), (b = new Set()), (i = C.default.getCurrentUser()?.nsfwAllowed));
+    ((y = {}), (b = 0), (D = new Set()), (i = C.default.getCurrentUser()?.nsfwAllowed));
     let r = n.entries.length < 500,
         a = new Set();
     for (let e of (r &&
@@ -236,7 +236,7 @@ function K(e) {
         W(e.id, r ? a.has(e.id) : void 0);
 }
 function $() {
-    for (let e of ((y = {}), (b = new Set()), W(null), Object.values(p.A.getGuildIds()))) W(e);
+    for (let e of ((y = {}), (D = new Set()), W(null), Object.values(p.A.getGuildIds()))) W(e);
 }
 function z(e) {
     let { guild: t } = e;
@@ -244,7 +244,7 @@ function z(e) {
 }
 function X(e) {
     let { guild: t } = e;
-    return null != y[t.id] && (delete y[t.id], b.delete(t.id), D++, !0);
+    return null != y[t.id] && (delete y[t.id], D.delete(t.id), b++, !0);
 }
 function q(e) {
     let {
@@ -449,19 +449,19 @@ class eT extends m.A {
     }
     loadCache() {
         let e = this.readSnapshot(eT.LATEST_SNAPSHOT_VERSION);
-        null != e && ((y = e.guilds), (b = new Set(e.unreadGuilds)));
+        null != e && ((y = e.guilds), (D = new Set(e.unreadGuilds)));
     }
     takeSnapshot() {
-        return { version: eT.LATEST_SNAPSHOT_VERSION, data: { guilds: y, unreadGuilds: Array.from(b) } };
+        return { version: eT.LATEST_SNAPSHOT_VERSION, data: { guilds: y, unreadGuilds: Array.from(D) } };
     }
     hasAnyUnread() {
-        return b.size > 0;
+        return D.size > 0;
     }
     getStoreChangeSentinel() {
-        return D;
+        return b;
     }
     getMutableUnreadGuilds() {
-        return b;
+        return D;
     }
     getMutableGuildStates() {
         return y;
@@ -471,7 +471,7 @@ class eT extends m.A {
         return w(e, t, !0);
     }
     hasUnread(e) {
-        return b.has(e);
+        return D.has(e);
     }
     getMentionCount(e) {
         let t = P(e);

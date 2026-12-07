@@ -70,8 +70,8 @@ let L = {
         FRACTIONAL_PREMIUM_1_DAY: h.j.PREMIUM_TIER_2_1_DAY,
     },
     y = new Set(Object.values(L)),
-    b = [E.q.AVATAR_DECORATION, E.q.NAMEPLATE, E.q.PROFILE_EFFECT, E.q.PROFILE_FRAME, E.q.BUNDLE],
-    D = [
+    D = [E.q.AVATAR_DECORATION, E.q.NAMEPLATE, E.q.PROFILE_EFFECT, E.q.PROFILE_FRAME, E.q.BUNDLE],
+    b = [
         { sortType: f.$.RELEVANCE, sortDirection: A.A.DESC },
         { sortType: f.$.RECENCY, sortDirection: A.A.DESC },
         { sortType: f.$.PRICE, sortDirection: A.A.ASC },
@@ -123,10 +123,10 @@ n.d(
         Nl: "1569803532339519578",
         P1: "category",
         Pf: p,
-        QB: D,
+        QB: b,
         Vf: T,
         Xi: g,
-        _6: b,
+        _6: D,
         ck: [
             "1212569433839636530",
             "1144308439720394944",

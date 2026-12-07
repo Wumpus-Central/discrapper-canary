@@ -23,25 +23,25 @@ var a = n(855986),
     R = n(185928);
 let L = !0,
     y = !1,
-    b = !1;
-function D(e) {
+    D = !1;
+function b(e) {
     return !(0, c.oB)(e.id) || null == g.default.getCurrentUser() || !(0, d.$X)(O.vB.CLIENT_THEME);
 }
 function v(e) {
     if (null == e) return;
     let t = C.ag[e];
-    return null != t && D(t) ? t : void 0;
+    return null != t && b(t) ? t : void 0;
 }
 function P() {
     let e = f.eh.getSetting().backgroundGradientPresetId;
     return (0, c.oB)(e) ? v(e) : void 0;
 }
 function M() {
-    (L && (i = P()), (b = !1), (y = !1));
+    (L && (i = P()), (D = !1), (y = !1));
 }
 function U() {
     let e = !1;
-    if (null == i || b || D(i)) {
+    if (null == i || D || b(i)) {
         if (null == i) {
             let t = P();
             null != t && ((i = t), (e = !0));
@@ -49,7 +49,7 @@ function U() {
     } else ((i = void 0), (e = !0));
     let t = !T.Ay.canUseClientThemes(g.default.getCurrentUser());
     if (t === L) return e;
-    ((L = t), (b = !1));
+    ((L = t), (D = !1));
 }
 function w() {
     let e = f.eh.getSetting().backgroundGradientPresetId;
@@ -76,7 +76,7 @@ function k() {
     }
     let t = C.ag[e];
     if (null != t) {
-        if (!D(t)) {
+        if (!b(t)) {
             i = void 0;
             return;
         }
@@ -88,7 +88,7 @@ class F extends a.Ay.PersistedStore {
     static persistKey = "ClientThemesBackgroundStore";
     migrations = [(e) => ({ gradientPresetId: e?.gradientPreset?.id })];
     initialize(e) {
-        ((b = !1),
+        ((D = !1),
             null != e && ((i = v(e.gradientPresetId)), (L = !0 !== e.canUseClientThemes)),
             this.waitFor(m.A, u.A, E.A, A.Ay, h.A, g.default),
             this.syncWith([g.default], U),
@@ -96,7 +96,7 @@ class F extends a.Ay.PersistedStore {
     }
     getState() {
         return L
-            ? !b && null != i && (0, c.oB)(i.id)
+            ? !D && null != i && (0, c.oB)(i.id)
                 ? { gradientPresetId: i.id }
                 : {}
             : { gradientPresetId: i?.id, canUseClientThemes: !0 };
@@ -104,9 +104,9 @@ class F extends a.Ay.PersistedStore {
     get gradientPreset() {
         if ((0, I.v)()) {
             let e = v(E.A.getSyncedClientTheme(E.A.systemTheme)?.backgroundGradientPresetId);
-            return L ? (b ? i : null != e && (0, c.oB)(e.id) ? e : void 0) : e;
+            return L ? (D ? i : null != e && (0, c.oB)(e.id) ? e : void 0) : e;
         }
-        return null != i && (b || D(i)) ? i : void 0;
+        return null != i && (D || b(i)) ? i : void 0;
     }
     getLinearGradient() {
         return null == this.gradientPreset ? null : (0, N.FK)(this.gradientPreset);
@@ -119,7 +119,7 @@ class F extends a.Ay.PersistedStore {
         return L;
     }
     get isUpsellGradientPreview() {
-        return b;
+        return D;
     }
     get isCoachmark() {
         return y;
@@ -131,7 +131,7 @@ class F extends a.Ay.PersistedStore {
 let B = new F(l.h, {
     UPDATE_BACKGROUND_GRADIENT_PRESET: function (e) {
         let { presetId: t } = e;
-        if (((b = L && null != t && (!(0, c.oB)(t) || !!(0, d.$X)(O.vB.CLIENT_THEME))), null == t)) {
+        if (((D = L && null != t && (!(0, c.oB)(t) || !!(0, d.$X)(O.vB.CLIENT_THEME))), null == t)) {
             i = void 0;
             return;
         }
@@ -146,7 +146,7 @@ let B = new F(l.h, {
         r = t;
     },
     RESET_PREVIEW_CLIENT_THEME: function (e) {
-        ((i = L ? P() : void 0), (b = !1));
+        ((i = L ? P() : void 0), (D = !1));
     },
     CLIENT_THEMES_EDITOR_CLOSE: M,
     CHANNEL_SELECT: function (e) {

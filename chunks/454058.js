@@ -91,7 +91,7 @@ class y extends i.Ay.Store {
         );
     }
 }
-let b = new y(r.h, {
+let D = new y(r.h, {
     BULK_CLEAR_RECENTS: function (e) {
         let { guildId: t, channelIds: n } = e;
         if (null == g[t]) return !1;
@@ -150,4 +150,4 @@ let b = new y(r.h, {
         t.isVocal() || ((g[t.guild_id] = g[t.guild_id] ?? new Set()), g[t.guild_id].add(t.id));
     },
 });
-n.d(t, {}, { A: b });
+n.d(t, {}, { A: D });

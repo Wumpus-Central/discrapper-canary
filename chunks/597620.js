@@ -173,8 +173,8 @@ class T extends a.A {
             CHANNEL_DELETE: R,
             CHANNEL_UPDATES: O,
             CONNECTION_OPEN_SUPPLEMENTAL: N,
-            GUILD_DELETE: b,
-            LOGIN_SUCCESS: D,
+            GUILD_DELETE: D,
+            LOGIN_SUCCESS: b,
             THREAD_DELETE: y,
             THREAD_UPDATE: L,
         });
@@ -308,10 +308,10 @@ function L(e) {
 function y(e) {
     T.deleteChannel(e.channel.id);
 }
-function b(e) {
+function D(e) {
     return !e.guild.unavailable && (T.deleteGuild(e.guild.id), !0);
 }
-function D(e) {
+function b(e) {
     (p.clear(), m.clear(), (g = !1));
 }
 function v(e) {

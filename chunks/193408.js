@@ -25,8 +25,8 @@ var i = n(477900),
     R = n(628983),
     L = n(43105),
     y = n(192308),
-    b = n(366056),
-    D = n(862328),
+    D = n(366056),
+    b = n(862328),
     v = n(939249),
     P = n(941971),
     M = n(900848),
@@ -61,7 +61,7 @@ let G = function (e) {
             (0, i.jsx)(U.A, {
                 text: _,
                 selected: u,
-                children: (0, i.jsx)(D.Q, {
+                children: (0, i.jsx)(b.Q, {
                     selected: !0,
                     upperBadge: E,
                     lowerBadge: A,
@@ -136,7 +136,7 @@ function K() {
     });
 }
 function $() {
-    return (0, i.jsx)(b.ExperimentalCheckpointIcon, { size: "md", color: "white" });
+    return (0, i.jsx)(D.ExperimentalCheckpointIcon, { size: "md", color: "white" });
 }
 var z = n(499466),
     X = n(972013),
@@ -254,8 +254,8 @@ var el = n(67811),
     eR = n(543465),
     eL = n(428784),
     ey = n(451394),
-    eb = n(597601),
-    eD = n(834730),
+    eD = n(597601),
+    eb = n(834730),
     ev = n(983851),
     eP = n(183623),
     eM = n(323384),
@@ -350,8 +350,8 @@ function eW() {
                           (0, i.jsxs)("div", {
                               className: eH.GZ,
                               children: [
-                                  (0, i.jsx)(eb.HeadphonesIcon, { size: "xs", color: "currentColor" }),
-                                  (0, i.jsx)(eD.E, {
+                                  (0, i.jsx)(eD.HeadphonesIcon, { size: "xs", color: "currentColor" }),
+                                  (0, i.jsx)(eb.E, {
                                       className: eH._I,
                                       color: "text-default",
                                       variant: "body-xs/medium",
@@ -383,7 +383,7 @@ function eK(e) {
     let { "aria-label": t = !1, children: n } = e,
         a = r.useMemo(
             () =>
-                (0, i.jsx)(eD.E, {
+                (0, i.jsx)(eb.E, {
                     variant: "body-md/semibold",
                     color: "text-default",
                     className: eH.A_,
@@ -479,15 +479,15 @@ function eX() {
             (f = !1),
             t ? ((u = !s), (E = s), (A = n), (f = o)) : ((A = a), (f = d)),
             (0, e_.oi)({ audio: u, video: E, screenshare: A, liveStage: !1, isCurrentUserConnected: t, activity: f })),
-        b = R > 0 ? (0, e_.wN)(R) : null;
+        D = R > 0 ? (0, e_.wN)(R) : null;
     return (0, i.jsxs)(M.c, {
         children: [
             (0, i.jsx)(P.A, { overlay: !0, selected: O, hovered: I, unread: L && !g }),
             (0, i.jsx)(eK, {
-                children: (0, i.jsx)(D.Q, {
+                children: (0, i.jsx)(b.Q, {
                     selected: !0,
                     upperBadge: y,
-                    lowerBadge: b,
+                    lowerBadge: D,
                     children: (0, i.jsx)("div", {
                         children: (0, i.jsx)(el.j, {
                             ...h,
@@ -685,8 +685,8 @@ var tN = n(628274),
     tR = n(812993),
     tL = n(442433),
     ty = n(620982),
-    tb = n(571694),
-    tD = n(47167),
+    tD = n(571694),
+    tb = n(47167),
     tv = n(598104),
     tP = n(976860),
     tM = n(114129),
@@ -734,7 +734,7 @@ function tV(e) {
 function tH(e) {
     let { muteConfig: t, className: n } = e;
     return t?.end_time == null
-        ? (0, i.jsx)(eD.E, {
+        ? (0, i.jsx)(eb.E, {
               variant: "body-xs/normal",
               color: "text-muted",
               className: n,
@@ -828,7 +828,7 @@ function tj(e) {
 }
 function tW(e) {
     let { channel: t } = e,
-        n = (0, tD.Ay)(t);
+        n = (0, tb.Ay)(t);
     return (0, i.jsxs)(i.Fragment, {
         children: [
             (0, i.jsx)("div", {
@@ -841,11 +841,11 @@ function tW(e) {
 }
 function tY(e) {
     let { channel: t, children: n } = e,
-        a = (0, tD.Ay)(t),
+        a = (0, tb.Ay)(t),
         { shouldRenderRichContent: s, handleTooltipShow: l, handleTooltipHide: o } = tB("DirectMessageTooltip"),
         d = r.useMemo(
             () =>
-                (0, i.jsx)(eD.E, {
+                (0, i.jsx)(eb.E, {
                     variant: "body-md/semibold",
                     color: "text-default",
                     className: eH.A_,
@@ -902,7 +902,7 @@ class tK extends r.PureComponent {
     getChannelIcon() {
         let { channel: e } = this.props,
             t = e.type === eV.rbe.DM ? ek.default.getUser(e.getRecipientId()) : null;
-        return null != t ? t.getAvatarURL(void 0, 48, !1) : (0, tb.Y)(e);
+        return null != t ? t.getAvatarURL(void 0, 48, !1) : (0, tD.Y)(e);
     }
     handleSelectChannel = () => {
         let { channel: e } = this.props;
@@ -1046,7 +1046,7 @@ class tK extends r.PureComponent {
                     (0, i.jsx)(P.A, { overlay: !0, hovered: !A && E, selected: !A && n, unread: !A && u }),
                     (0, i.jsx)(tY, {
                         channel: e,
-                        children: (0, i.jsx)(D.Q, {
+                        children: (0, i.jsx)(b.Q, {
                             rounded: !0,
                             selected: !1,
                             lowerBadge: r > 0 ? (0, e_.wN)(r, void 0, !0) : null,
@@ -1063,7 +1063,7 @@ class tK extends r.PureComponent {
 function t$(e) {
     let { ref: t, ...n } = e,
         r = n.channel.id,
-        a = (0, tD.Ay)(n.channel),
+        a = (0, tb.Ay)(n.channel),
         s = (0, c.Vd)(r, 2),
         l = (0, _.bG)([tC.A], () => tC.A.getChannelId(), []),
         o = (0, _.bG)([R.A], () => R.A.getMode(r), [r]),
@@ -1206,7 +1206,7 @@ function ns(e) {
     return (0, i.jsx)(M.c, {
         children: (0, i.jsx)(U.A, {
             text: e.name,
-            children: (0, i.jsx)(D.Q, {
+            children: (0, i.jsx)(b.Q, {
                 className: na.o,
                 selected: t,
                 lowerBadge: (0, i.jsx)(tR.fk, { icon: (0, nn.k)(ni.A), disableColor: !0, className: na._ }),
@@ -1308,8 +1308,8 @@ var nC = n(531260),
     nR = n(912309),
     nL = n(400492),
     ny = n(241572),
-    nb = n(619921),
-    nD = n(659096),
+    nD = n(619921),
+    nb = n(659096),
     nv = n(966846),
     nP = n(674378),
     nM = n(394953),
@@ -1334,7 +1334,7 @@ function nk(e) {
     let T = null;
     !t && l && (T = (0, i.jsx)(nf.A, { className: nG.Cp, determineOwnVisibility: !1 }));
     let S = t || o || p,
-        N = (0, i.jsx)(D.Q, {
+        N = (0, i.jsx)(b.Q, {
             selected: !0,
             lowerBadge: a > 0 ? (0, e_.wN)(a) : null,
             upperBadge: T,
@@ -1399,8 +1399,8 @@ function nF() {
                 a = t.startsWith(eV.BVt.CONJURE);
             return null == e && !(n || i || r || a);
         })(),
-        t = (0, _.bG)([nv.A, nD.A], () => {
-            let e = (0, nf.v)(nv.A.activeItems, nD.A),
+        t = (0, _.bG)([nv.A, nb.A], () => {
+            let e = (0, nf.v)(nv.A.activeItems, nb.A),
                 { total: t, progress: n } = nP.zY(e),
                 i = nP.uA(n, t);
             return i > 0 && i < 100;
@@ -1417,7 +1417,7 @@ function nF() {
         u = (0, nO.W)(),
         E = n + o + u,
         A = E === o && o > 0 && n + u === 0,
-        f = nb.A.getHomeLink();
+        f = nD.A.getHomeLink();
     return (
         A && (f = eV.BVt.APPLICATION_STORE),
         (0, i.jsx)(nk, {
@@ -1535,14 +1535,14 @@ let n5 = r.memo(function (e) {
         {
             mentionCount: L,
             isMentionLowImportance: y,
-            unread: b,
+            unread: D,
         } = (0, _.cf)([eN.default], () => ({
             mentionCount: S.map((e) => eN.default.getMentionCount(e)).reduce((e, t) => e + t, 0),
             isMentionLowImportance: S.every((e) => eN.default.getIsMentionLowImportance(e)),
             unread: S.some((e) => eN.default.hasUnread(e)),
         })),
-        D = n1(n0(S)).unreadCount,
-        v = L + D,
+        b = n1(n0(S)).unreadCount,
+        v = L + b,
         P = r.useCallback(() => {
             nz.A.toggleGuildFolderExpand(p);
         }, [p]),
@@ -1551,10 +1551,10 @@ let n5 = r.memo(function (e) {
                 (0, tL.L3)(e, async () => {
                     let { default: e } = await Promise.all([n.e(114748), n.e(459612)]).then(n.bind(n, 865815));
                     return (t) =>
-                        (0, i.jsx)(e, { ...t, folderId: p, folderName: m, folderColor: g, unread: b || v > 0 });
+                        (0, i.jsx)(e, { ...t, folderId: p, folderName: m, folderColor: g, unread: D || v > 0 });
                 });
             },
-            [p, m, g, b, v],
+            [p, m, g, D, v],
         );
     return (0, i.jsx)(n3.A, {
         ...I,
@@ -1562,9 +1562,9 @@ let n5 = r.memo(function (e) {
         expanded: C,
         selected: null != N && S.includes(N),
         mentionCount: v,
-        isMentionLowImportance: y && 0 === D,
-        conjureOnlyMentions: 0 === L && D > 0,
-        unread: b,
+        isMentionLowImportance: y && 0 === b,
+        conjureOnlyMentions: 0 === L && b > 0,
+        unread: D,
         mediaState: R,
         defaultFolderName: O,
         onExpandCollapse: P,
@@ -1672,7 +1672,7 @@ function iR(e, t, n) {
 function iL(e) {
     let { muteConfig: t, className: n } = e;
     return t?.end_time == null
-        ? (0, i.jsx)(eD.E, {
+        ? (0, i.jsx)(eb.E, {
               variant: "body-xs/normal",
               color: "text-muted",
               className: n,
@@ -1705,8 +1705,8 @@ function iy(e) {
         L = R.id,
         {
             voiceUsersToShow: y,
-            stageSpeakers: b,
-            numStageListeners: D,
+            stageSpeakers: D,
+            numStageListeners: b,
             streamUsersToShow: v,
             embeddedActivitiesUsers: P,
         } = ((t = R.id),
@@ -1805,22 +1805,22 @@ function iy(e) {
         }),
         M = iR(ev.VoiceNormalIcon, y, L),
         U =
-            0 === b.length
+            0 === D.length
                 ? null
                 : (0, i.jsxs)("div", {
                       className: eH.nM,
                       children: [
                           (0, i.jsx)(ey.StageIcon, { size: "lg", color: "currentColor", className: eH.RI }),
-                          (0, i.jsx)(ew.Ay, { guildId: L, users: b, max: 3 }),
+                          (0, i.jsx)(ew.Ay, { guildId: L, users: D, max: 3 }),
                           (0, i.jsxs)("div", {
                               className: eH.GZ,
                               children: [
-                                  (0, i.jsx)(eb.HeadphonesIcon, { size: "xs", color: "currentColor" }),
-                                  (0, i.jsx)(eD.E, {
+                                  (0, i.jsx)(eD.HeadphonesIcon, { size: "xs", color: "currentColor" }),
+                                  (0, i.jsx)(eb.E, {
                                       className: eH._I,
                                       color: "text-default",
                                       variant: "body-xs/normal",
-                                      children: D,
+                                      children: b,
                                   }),
                               ],
                           }),
@@ -1843,9 +1843,9 @@ function iy(e) {
         ],
     });
 }
-function ib(e) {
+function iD(e) {
     let { guildJoinRequestStatus: t } = e;
-    return (0, i.jsx)(eD.E, {
+    return (0, i.jsx)(eb.E, {
         className: eH.BT,
         color: "text-default",
         variant: "body-xs/normal",
@@ -1863,11 +1863,11 @@ function ib(e) {
         })(t),
     });
 }
-function iD(e) {
+function ib(e) {
     let { guild: t } = e,
         n = (0, ip.A)(t),
         r = ie(t),
-        a = null != r ? (0, i.jsx)(ib, { guildJoinRequestStatus: r }) : null,
+        a = null != r ? (0, i.jsx)(iD, { guildJoinRequestStatus: r }) : null,
         l = (0, i.jsx)(iy, { guild: t }),
         o = (0, _.bG)([iS.A], () => iS.A.isViewingRoles(t.id)),
         d = (0, it.Ig)(t);
@@ -1883,7 +1883,7 @@ function iD(e) {
                 ],
             }),
             d
-                ? (0, i.jsx)(eD.E, {
+                ? (0, i.jsx)(eb.E, {
                       className: eH.Ef,
                       color: "text-default",
                       variant: "body-sm/medium",
@@ -1891,7 +1891,7 @@ function iD(e) {
                   })
                 : null,
             o
-                ? (0, i.jsx)(eD.E, {
+                ? (0, i.jsx)(eb.E, {
                       className: eH.BT,
                       color: "text-default",
                       variant: "body-xs/normal",
@@ -1908,11 +1908,11 @@ function iv(e) {
             () =>
                 n
                     ? null
-                    : (0, i.jsx)(eD.E, {
+                    : (0, i.jsx)(eb.E, {
                           variant: "body-md/semibold",
                           color: "text-default",
                           className: eH.A_,
-                          children: s ? (0, i.jsx)(iD, { guild: t }) : t.name,
+                          children: s ? (0, i.jsx)(ib, { guild: t }) : t.name,
                       }),
             [n, t, s],
         );
@@ -2670,7 +2670,7 @@ let ik = r.memo(function (e) {
             height: R,
             conjureWorking: L = !1,
             "aria-setsize": y,
-            "aria-posinset": b,
+            "aria-posinset": D,
         } = e,
         { id: v, parentId: U } = t,
         w = e.upperBadge ?? (0, e_.hP)({ unavailable: I, conjureWorking: L, mediaState: h }),
@@ -2805,10 +2805,10 @@ let ik = r.memo(function (e) {
                   selected: _ || W,
                   ...B,
                   "aria-setsize": y,
-                  "aria-posinset": b,
+                  "aria-posinset": D,
                   "aria-selected": _,
               })
-            : (0, i.jsx)(D.Q, {
+            : (0, i.jsx)(b.Q, {
                   selected: _,
                   children: (0, i.jsx)("div", {
                       ref: S
@@ -2832,7 +2832,7 @@ let ik = r.memo(function (e) {
                           selected: _ || W,
                           ...B,
                           "aria-setsize": y,
-                          "aria-posinset": b,
+                          "aria-posinset": D,
                           "aria-selected": _,
                       }),
                   }),
@@ -2850,7 +2850,7 @@ let ik = r.memo(function (e) {
                   style: { scale: null == R ? 1 : R },
                   "data-drop-hovering": $,
                   className: s()(iw.rN, { [iw.p9]: N, [iw.oR]: $, [iw.wH]: $ || _ }),
-                  children: (0, i.jsx)(D.Q, {
+                  children: (0, i.jsx)(b.Q, {
                       selected: !0,
                       upperBadge: w,
                       lowerBadge: G,
@@ -2862,7 +2862,7 @@ let ik = r.memo(function (e) {
                   style: { scale: null == R ? 1 : R },
                   className: s()(iw.rN, { [iw.p9]: N, [iw.oR]: $, [iw.wH]: $ || _ }),
                   "data-drop-hovering": $,
-                  children: (0, i.jsx)(D.Q, {
+                  children: (0, i.jsx)(b.Q, {
                       selected: _,
                       maskShape: $ || Y,
                       upperBadge: w,
@@ -3012,7 +3012,7 @@ function iZ(e) {
                                                     variant: "heading-sm/medium",
                                                     children: j.intl.string(j.t["0YV0YE"]),
                                                 }),
-                                                (0, i.jsx)(eD.E, {
+                                                (0, i.jsx)(eb.E, {
                                                     variant: "body-xs/normal",
                                                     color: "text-muted",
                                                     children: j.intl.string(j.t["0UQVDL"]),
@@ -3344,8 +3344,8 @@ function re(e) {
         }),
         L = (0, _.bG)([e7.A], () => e7.A.lurkingGuildIds()),
         y = r.useMemo(() => (E ? [] : L), [L, E]),
-        b = (0, _.bG)([R.A], () => R.A.isFullscreenInContext()),
-        { isSorting: D, startSorting: v, stopSorting: P } = (0, ta.A)(),
+        D = (0, _.bG)([R.A], () => R.A.isFullscreenInContext()),
+        { isSorting: b, startSorting: v, stopSorting: P } = (0, ta.A)(),
         M = r.useRef(!1),
         [U] = r.useState(() => new A.Ep()),
         w = r.useRef(null),
@@ -3469,7 +3469,7 @@ function re(e) {
                                 treeVersion: N.version,
                                 setNodeRef: en.setNodeRef,
                                 draggable: !0,
-                                sorting: D,
+                                sorting: b,
                                 onDragStart: v,
                                 onDragEnd: P,
                                 renderChildNode: e,
@@ -3485,7 +3485,7 @@ function re(e) {
                                 guildNode: t,
                                 setRef: en.setNodeRef,
                                 draggable: !0,
-                                sorting: D,
+                                sorting: b,
                                 onDragStart: v,
                                 onDragEnd: P,
                                 "aria-setsize": r,
@@ -3497,7 +3497,7 @@ function re(e) {
                         return null;
                 }
             },
-            [v, P, D, en.setNodeRef, N.version],
+            [v, P, b, en.setNodeRef, N.version],
         ),
         e_ = (0, i.jsx)(nE, { ref: ea, selected: er, className: i2.ai, onClick: eo }),
         eA = ee === e4.RK.SERVER_RAIL_BOTTOM;
@@ -3507,7 +3507,7 @@ function re(e) {
             theme: T,
             children: (e) =>
                 (0, i.jsxs)("nav", {
-                    className: s()(i2.iE, h, e, { [i2.R]: b }),
+                    className: s()(i2.iE, h, e, { [i2.R]: D }),
                     "aria-label": j.intl.string(j.t.PjnF2t),
                     children: [
                         (0, i.jsx)(tS, {
@@ -3553,7 +3553,7 @@ function re(e) {
                                     }),
                             ],
                         }),
-                        el && !b
+                        el && !D
                             ? (0, i.jsx)(e5, {
                                   discoverButtonRef: ea,
                                   scrollerRef: en.scrollerRef,

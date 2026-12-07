@@ -160,10 +160,10 @@ function C(e) {
             bufferFramecountRef: E,
             frameCheckerEffect: S,
         } = j(n, l),
-        [C, T, b] = v(t),
+        [C, b, T] = v(t),
         [_, w] = I(C, S),
         N = performance.now() - s.current < 5e3,
-        R = T(c, E.current);
+        R = b(c, E.current);
     (0, m.Ay)(
         () => (
             _(),
@@ -173,8 +173,8 @@ function C(e) {
         ),
     );
     let O = r.useCallback(() => {
-        (g(), b(), _());
-    }, [g, b, _]);
+        (g(), T(), _());
+    }, [g, T, _]);
     return (0, i.jsxs)("div", {
         className: p.st,
         children: [
@@ -293,7 +293,7 @@ function C(e) {
         ],
     });
 }
-function T(e) {
+function b(e) {
     let { socket: t, isAverageFrameTime: n, onToggleAverageFrameTime: l } = e,
         [s, a] = r.useState(t.dispatcher.getIsRequestIdleCallbackEnabled()),
         o = r.useRef(null);
@@ -330,7 +330,7 @@ function T(e) {
         })
     );
 }
-function b(e) {
+function T(e) {
     let { socket: t } = e,
         n = t.dispatcher.getDispatchTimings(),
         [l, a] = r.useState(!1);
@@ -497,8 +497,8 @@ n.d(
                         className: p.nd,
                         children: [
                             (0, i.jsx)(C, { socket: e, isAverageFrameTime: t }),
-                            (0, i.jsx)(T, { socket: e, isAverageFrameTime: t, onToggleAverageFrameTime: n }),
-                            (0, i.jsx)(b, { socket: e }),
+                            (0, i.jsx)(b, { socket: e, isAverageFrameTime: t, onToggleAverageFrameTime: n }),
+                            (0, i.jsx)(T, { socket: e }),
                             (0, i.jsx)(_, { socket: e }),
                         ],
                     }),

@@ -132,8 +132,8 @@ var R = n(71393),
     L = n(723702);
 n(652215).GuildFeatures.ROLE_SUBSCRIPTIONS_AVAILABLE_FOR_PURCHASE;
 var y = n(773669),
-    b = n(617617),
-    D = n(696451),
+    D = n(617617),
+    b = n(696451),
     v = n(184989),
     P = n(317525),
     M = n(711014),
@@ -181,7 +181,7 @@ class J {
     }
     isUsable(e) {
         if (0 === e.roles.length) return !0;
-        let t = D.Ay.getMember(this.id, this._userId);
+        let t = b.Ay.getMember(this.id, this._userId);
         return null != t && !!(t.roles.some((t) => e.roles.includes(t)) || (0, C.kT)(e));
     }
     emojiIds() {
@@ -418,7 +418,7 @@ class e_ {
     rebuildFavoriteEmojisWithoutFetchingLatest() {
         if (null != this.favorites && null != this.favoriteNamesAndIds)
             return { favorites: this.favorites, favoriteNamesAndIds: this.favoriteNamesAndIds };
-        let e = (b.A.frecencyWithoutFetchingLatest.favoriteEmojis?.emojis ?? [])
+        let e = (D.A.frecencyWithoutFetchingLatest.favoriteEmojis?.emojis ?? [])
                 .map((e) => this.getById(e) ?? H.Ay.getByName(e))
                 .filter(x.Vq),
             t = (0, Y.A)(e);
@@ -510,10 +510,10 @@ function em(e) {
     ea[e] = new J(e, n.id, t, i);
 }
 function eg() {
-    let e = b.A.settings,
+    let e = D.A.settings,
         t = e.textAndImages?.diversitySurrogate?.value;
     (null != t && H.Ay.setDefaultDiversitySurrogate(t), e_.reset());
-    let n = b.A.frecencyWithoutFetchingLatest,
+    let n = D.A.frecencyWithoutFetchingLatest,
         i = n.emojiFrecency?.emojis ?? {},
         r = n.emojiReactionFrecency?.emojis ?? {};
     (eA.overwriteHistory(
@@ -524,7 +524,7 @@ function eg() {
             o().mapValues(r, (e) => ({ ...e, recentUses: e.recentUses.map(Number).filter((e) => e > 0) })),
             q.emojiReactionPendingUsages,
         ));
-    if (o().isEmpty(i) && o().isEmpty(q.pendingUsages) && b.A.hasLoaded(z.oD.FRECENCY_AND_FAVORITES_SETTINGS))
+    if (o().isEmpty(i) && o().isEmpty(q.pendingUsages) && D.A.hasLoaded(z.oD.FRECENCY_AND_FAVORITES_SETTINGS))
         for (let e of [
             "thumbsup",
             "eyes",
@@ -541,7 +541,7 @@ function eg() {
     if (
         o().isEmpty(r) &&
         o().isEmpty(q.emojiReactionPendingUsages) &&
-        b.A.hasLoaded(z.oD.FRECENCY_AND_FAVORITES_SETTINGS)
+        D.A.hasLoaded(z.oD.FRECENCY_AND_FAVORITES_SETTINGS)
     )
         for (let e of [
             "100",
@@ -582,14 +582,14 @@ class eN extends _.Ay.PersistedStore {
     static displayName = "EmojiStore";
     static persistKey = "EmojiStoreV2";
     initialize(e) {
-        (this.waitFor(j.A, S.A, D.Ay, v.A, P.A, R.A, y.default, V.A, M.Ay, O.A, W.A, b.A, U.default),
+        (this.waitFor(j.A, S.A, b.Ay, v.A, P.A, R.A, y.default, V.A, M.Ay, O.A, W.A, D.A, U.default),
             null != e &&
                 (null != e.pendingUsages && (q.pendingUsages = e.pendingUsages),
                 null != e.emojiReactionPendingUsages && (q.emojiReactionPendingUsages = e.emojiReactionPendingUsages),
                 null != e.expandedSectionsByGuildIds &&
                     (q.expandedSectionsByGuildIds = new Set(e.expandedSectionsByGuildIds))),
             (Q = j.A.getIndexablePackEmojis()),
-            this.syncWith([b.A], eg),
+            this.syncWith([D.A], eg),
             this.syncWith([j.A], eE));
     }
     getState() {

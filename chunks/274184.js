@@ -35,10 +35,10 @@ let L = new Set(Object.values(R));
 function y() {
     return null == m.lastFetched || Date.now() - m.lastFetched >= C;
 }
-function b() {
+function D() {
     !S && (y() || null != m.surveyOverride) && ((S = !0), (0, c.B)(m.surveyOverride, !0));
 }
-function D(e) {
+function b(e) {
     return (function (e) {
         let { guild_requirements: t = [], guild_size: n = [null, null], guild_permissions: i = [] } = e;
         if (0 === t.length) return !0;
@@ -92,13 +92,13 @@ function v(e) {
         null == m.hiddenSurveys && (m.hiddenSurveys = {}));
     let r = null != n,
         s = r && null == m.hiddenSurveys[n.key],
-        l = r && D(n);
+        l = r && b(n);
     (null == (t = o.w.get(I.gT8)) || a()().diff(t, "day"), (T = s && l && 1 ? n : null));
 }
 function P() {
     let e;
-    if (null != T && (D(T) || ((T = null), 0))) return !1;
-    null != (e = Object.values((g = g ?? {}))[0]) && D(e)
+    if (null != T && (b(T) || ((T = null), 0))) return !1;
+    null != (e = Object.values((g = g ?? {}))[0]) && b(e)
         ? v({ type: "SURVEY_FETCHED", survey: e })
         : null == T || (T = null);
 }
@@ -143,8 +143,8 @@ class M extends l.Ay.PersistedStore {
     }
 }
 let U = new M(d.h, {
-    CONNECTION_OPEN: b,
-    CONNECTION_RESUMED: b,
+    CONNECTION_OPEN: D,
+    CONNECTION_RESUMED: D,
     SURVEY_FETCHED: v,
     SURVEY_HIDE: function (e) {
         let { key: t } = e;

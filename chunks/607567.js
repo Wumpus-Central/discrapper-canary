@@ -130,10 +130,10 @@ class y {
         }
     }
 }
-function b() {
+function D() {
     return r().reduce(T, (e, t) => t.updateUsers() || e, !1);
 }
-function D() {
+function b() {
     let e = null != S;
     return ((S = null), e);
 }
@@ -155,8 +155,8 @@ class M extends a.Ay.Store {
     initialize() {
         (P(),
             this.waitFor(_.default, E.A, d.A, A.Ay, f.default, h.A),
-            this.syncWith([f.default], b),
-            this.syncWith([d.A], D),
+            this.syncWith([f.default], D),
+            this.syncWith([d.A], b),
             this.syncWith([E.A], v));
     }
     getVoiceStates(e) {

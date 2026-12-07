@@ -240,12 +240,12 @@ function L(e) {
         : (0, i.jsx)(R, { question: t, questionId: n, value: r, onValueChange: a });
 }
 var y = n(103557),
-    b = n(424349);
-function D(e) {
+    D = n(424349);
+function b(e) {
     let { question: t, questionId: n, value: r, onValueChange: a } = e,
         s = t.Selector !== N.BO.SINGLE_LINE;
     return (0, i.jsx)("div", {
-        className: b.k,
+        className: D.k,
         children: s
             ? (0, i.jsx)(y.f, { value: r, onChange: (e) => a(n, e), placeholder: "Enter your response...", rows: 4 })
             : (0, i.jsx)(g.k, { value: r, onChange: (e) => a(n, e), placeholder: "Enter your response..." }),
@@ -258,7 +258,7 @@ function M(e) {
         s = (function () {
             switch (t.QuestionType) {
                 case N.SQ.TEXT_ENTRY:
-                    return (0, i.jsx)(D, { question: t, questionId: n, value: r[n] ?? "", onValueChange: a });
+                    return (0, i.jsx)(b, { question: t, questionId: n, value: r[n] ?? "", onValueChange: a });
                 case N.SQ.MULTIPLE_CHOICE:
                     return (0, i.jsx)(L, { question: t, questionId: n, value: r[n] ?? "", onValueChange: a });
                 case N.SQ.DESCRIPTIVE_BLOCK:
@@ -385,7 +385,7 @@ function G(e) {
                       })(n, { blockId: g, pageIndex: S, responses: p }),
             [n, g, S, p],
         ),
-        b = r.useCallback(() => {
+        D = r.useCallback(() => {
             if (null == n || null == g) return;
             let e = (function (e, t) {
                 let { blockId: n, pageIndex: i, responses: r } = t,
@@ -478,9 +478,9 @@ function G(e) {
             (I(t, y), e.isComplete && d.Ay.submitSurveyResponse(t, p), T(e.blockId), N(e.pageIndex), O(e.isComplete));
         }, [n, g, S, p, t, y, I]);
     r.useEffect(() => {
-        0 === y.length && b();
-    }, [y, b]);
-    let D = r.useMemo(() => {
+        0 === y.length && D();
+    }, [y, D]);
+    let b = r.useMemo(() => {
         if (C) return !1;
         for (let e of y) {
             let t = n.Questions[e];
@@ -508,7 +508,7 @@ function G(e) {
               onClose: L,
               title: U.intl.string(U.t.OSqLUF),
               size: "md",
-              actions: [{ variant: "primary", text: U.intl.string(U.t.PDTjLN), onClick: b, disabled: !D }],
+              actions: [{ variant: "primary", text: U.intl.string(U.t.PDTjLN), onClick: D, disabled: !b }],
               children: (0, i.jsx)("div", {
                   style: { width: "100%" },
                   children:

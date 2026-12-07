@@ -47,8 +47,8 @@ let N = /^\/([a-zA-Z0-9-]+)$/,
     R = RegExp("^/events/(\\d+)(?:/)(\\d+)?((?:/)(\\d+))?"),
     L = /^\/(application-directory|discovery\/applications)\/([0-9-]+)\/?((about|images|privacy)\/?)?$/,
     y = /^\/(application-directory|discovery\/applications)\/([0-9-]+)\/store\/?([0-9-]+)?\/?$/,
-    b = /^\/activities\/([0-9-]+)\/?$/,
-    D = /^\/channels\/([0-9]+)\/shop\/([0-9]+)$/,
+    D = /^\/activities\/([0-9-]+)\/?$/,
+    b = /^\/channels\/([0-9]+)\/shop\/([0-9]+)$/,
     v =
         /^(?:\/game-shop\/([0-9]+)(?:\/([0-9]+)(?:\/[^/]+)?)?|\/channels\/([0-9]+)\/game-shop(?:\/([0-9]+)(?:\/([0-9]+)(?:\/[^/]+)?)?)?)\/?$/,
     P = /^\/channels\/([0-9]+)\/shop$/,
@@ -199,12 +199,12 @@ function ei(e) {
                     r(A.I.APP_DIRECTORY_STOREFRONT_SKU, n);
                 } else r(A.I.APP_DIRECTORY_STOREFRONT, e);
             }
-            let M = h?.match(b);
+            let M = h?.match(D);
             if (null != M) {
                 let e = M[1];
                 r(A.I.ACTIVITY_BOOKMARK, e);
             }
-            let V = h?.match(D);
+            let V = h?.match(b);
             null != V && r(A.I.GUILD_PRODUCT, `${V[1]}-${V[2]}`);
             let H = h?.match(P);
             null != H && r(A.I.SERVER_SHOP, H[1]);

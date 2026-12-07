@@ -197,7 +197,7 @@ n.d(
                 R = C("channel_flags") ?? 0,
                 L = (N.channel_flags ?? 0) ^ R,
                 y = 0 === (0, r.iE)(L, E.vv.FAVORITED, E.vv.OPT_IN_ENABLED),
-                b = o.A.getLastMessage(i)?.type ?? null;
+                D = o.A.getLastMessage(i)?.type ?? null;
             a.Ay.trackWithMetadata(c.HAw.NOTIFICATION_SETTINGS_UPDATED, {
                 ...N,
                 ...s.A.getStats(n),
@@ -213,7 +213,7 @@ n.d(
                 channel_is_overridden_old: C("channel_is_overridden"),
                 channel_message_notification_settings_old: C("channel_message_notification_settings"),
                 is_opt_in_only_change: y,
-                last_message_type: b,
+                last_message_type: D,
                 application_id: d,
             });
         },

@@ -83,7 +83,7 @@ function y(e) {
     if (null == i) {
         if (void 0 !== (t = (i = new h.A(R(e))).premiumType) && r) {
             let e = (0, f.I9)(i);
-            ((i.premiumType = b(e, i.premiumType)), (i.perks = D(e, i.perks)));
+            ((i.premiumType = D(e, i.premiumType)), (i.perks = b(e, i.perks)));
         }
     } else if (n) {
         var a;
@@ -94,9 +94,9 @@ function y(e) {
             r &&
             (0, f._D)(l) &&
             ((a = l),
-            (s = b((n = (0, f._D)(a)), a.premium_type ?? a.premiumType)),
+            (s = D((n = (0, f._D)(a)), a.premium_type ?? a.premiumType)),
             void 0 !== a.premiumType ? (a.premiumType = s) : void 0 !== a.premium_type && (a.premium_type = s),
-            (a.perks = D(n, a.perks)),
+            (a.perks = b(n, a.perks)),
             (l = a)),
             (l = (function (e, t) {
                 switch (!0) {
@@ -117,13 +117,13 @@ function y(e) {
     let s = T[e.id] !== i;
     return ((T[e.id] = i), s && S++, s);
 }
-function b(e, t) {
+function D(e, t) {
     if (!e) return t;
     let n = E.A.getPremiumTypeOverride(),
         i = E.A.getPremiumTypeActual();
     return void 0 === n ? i : n;
 }
-function D(e, t) {
+function b(e, t) {
     return e ? (null === E.A.getPremiumTypeOverride() ? null : E.A.getPerksActual()) : t;
 }
 function v(e, t) {
@@ -218,7 +218,7 @@ function B(e) {
 }
 function V(e) {
     let { user: t } = e;
-    return y({ id: t.id, premiumType: b((0, f.I9)(t), t.premiumType) }, !0);
+    return y({ id: t.id, premiumType: D((0, f.I9)(t), t.premiumType) }, !0);
 }
 function H(e) {
     let { messages: t } = e;
@@ -477,11 +477,11 @@ function ey(e) {
         { users: i } = n;
     return [...t, ...i].reduce((e, t) => y(t) || e, !1);
 }
-function eb(e) {
+function eD(e) {
     let { users: t } = e;
     return t.reduce((e, t) => y(t) || e, !1);
 }
-function eD(e) {
+function eb(e) {
     let { users: t } = e;
     return t.reduce((e, t) => y(t) || e, !1);
 }
@@ -600,10 +600,10 @@ class eB extends m.A {
             PASSIVE_UPDATE_V2: eA,
             LOCAL_MESSAGES_LOADED: ef,
             FAMILY_CENTER_INITIAL_LOAD: ey,
-            FAMILY_CENTER_LINKED_USERS_FETCH_SUCCESS: eb,
+            FAMILY_CENTER_LINKED_USERS_FETCH_SUCCESS: eD,
             FAMILY_CENTER_TEEN_ACTIVITY_FETCH_SUCCESS: ev,
             FAMILY_CENTER_TEEN_ACTIVITY_MORE_FETCH_SUCCESS: eP,
-            FAMILY_CENTER_REQUEST_LINK_SUCCESS: eD,
+            FAMILY_CENTER_REQUEST_LINK_SUCCESS: eb,
             MEMBER_SAFETY_GUILD_MEMBER_SEARCH_SUCCESS: eM,
             LOAD_ICYMI_HYDRATED: eU,
             EMBEDDED_ACTIVITY_UPDATE_V2: ew,

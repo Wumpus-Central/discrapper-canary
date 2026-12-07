@@ -25,7 +25,7 @@ var i = n(582128),
     R = n(682901),
     L = n(792996);
 let y = /-/g;
-function b(e) {
+function D(e) {
     switch (e) {
         case C.EmojiIntention.REACTION:
             return N.I4_.EMOJI_REACTION;
@@ -35,7 +35,7 @@ function b(e) {
             return N.I4_.EMOJI;
     }
 }
-function D(e) {
+function b(e) {
     return null != e && "" !== e ? { load_id: e } : {};
 }
 function v(e) {
@@ -119,9 +119,9 @@ function M(e) {
             },
             EG: function (e, t) {
                 l.Ay.trackWithMetadata(N.HAw.SEARCH_STARTED, {
-                    search_type: b(t),
+                    search_type: D(t),
                     location: e,
-                    ...D(u.Om.getAnalyticsId()),
+                    ...b(u.Om.getAnalyticsId()),
                 });
             },
             Fj: v,
@@ -171,7 +171,7 @@ function M(e) {
                 let { intention: t, location: n } = e,
                     i = (0, a.A)().replace(y, "");
                 (u.Om.setAnalyticsId(i),
-                    l.Ay.trackWithMetadata(N.HAw.SEARCH_OPENED, { search_type: b(t), load_id: i, location: n }));
+                    l.Ay.trackWithMetadata(N.HAw.SEARCH_OPENED, { search_type: D(t), load_id: i, location: n }));
             },
             Wf: function (e) {
                 let {
@@ -185,7 +185,7 @@ function M(e) {
                         messageId: d,
                     } = e,
                     c = t.uniqueName ?? t.name,
-                    _ = b(s);
+                    _ = D(s);
                 l.Ay.trackWithMetadata(N.HAw.SEARCH_RESULT_SELECTED, {
                     search_type: _,
                     location: a,
@@ -197,7 +197,7 @@ function M(e) {
                     is_locked: r,
                     query: i,
                     index_num: o,
-                    ...D(n?.loadId ?? u.Om.getAnalyticsId()),
+                    ...b(n?.loadId ?? u.Om.getAnalyticsId()),
                     total_results: n?.results?.length,
                     emoji_suggestion_ids: n?.results
                         ?.map((e) => {
@@ -211,12 +211,12 @@ function M(e) {
             Wi: function (e) {
                 let { totalResults: t, numEmojiLocked: n, location: i, searchQuery: r, intention: a, loadId: s } = e;
                 l.Ay.trackWithMetadata(N.HAw.SEARCH_RESULT_VIEWED, {
-                    search_type: b(a),
+                    search_type: D(a),
                     total_results: t,
                     num_results_locked: n,
                     query: r,
                     location: i,
-                    ...D(s),
+                    ...b(s),
                 });
             },
             XI: M,
@@ -271,10 +271,10 @@ function M(e) {
             bo: function (e) {
                 let { location: t, searchQuery: n, intention: i, loadId: r } = e;
                 l.Ay.trackWithMetadata(N.HAw.SEARCH_RESULT_EMPTY, {
-                    search_type: b(i),
+                    search_type: D(i),
                     query: n,
                     location: t,
-                    ...D(r),
+                    ...b(r),
                 });
             },
             sL: function (e, t, n, r) {
@@ -317,8 +317,8 @@ function M(e) {
                     O = (0, s.bG)([o.Ay], () => o.Ay.getDisambiguatedEmojiContext(n), [n]),
                     R = (0, s.bG)([E.A], () => E.A.getGuild(n)?.name),
                     y = (0, s.bG)([f.default], () => f.default.getCurrentUser()),
-                    b = (0, m.ki)(y),
-                    D = i.useMemo(() => {
+                    D = (0, m.ki)(y),
+                    b = i.useMemo(() => {
                         let i = O.getGroupedCustomEmoji(),
                             a = A.Ay.getFlattenedGuildIds(),
                             s = [];
@@ -351,7 +351,7 @@ function M(e) {
                                         (f = {
                                             type: S.s.GUILD,
                                             guild: e,
-                                            isNitroLocked: !b && _ && u === a.length,
+                                            isNitroLocked: !D && _ && u === a.length,
                                             emojis: a,
                                             emojisDisabled: l,
                                             emojisHidden: A,
@@ -406,7 +406,7 @@ function M(e) {
                                 return t;
                             }, [])
                         );
-                    }, [O, t, n, e, b, N, R, u, d, _, l, r]),
+                    }, [O, t, n, e, D, N, R, u, d, _, l, r]),
                     U = i.useMemo(() => {
                         if (e !== C.EmojiIntention.CHAT || null == a) return null;
                         let { unlocked: t, locked: n } = a;
@@ -422,7 +422,7 @@ function M(e) {
                             emojisDisabled: i,
                         };
                     }, [e, a]);
-                return null != U ? [U, ...D] : D;
+                return null != U ? [U, ...b] : b;
             },
             wT: function (e, t) {
                 return e === C.EmojiIntention.REACTION

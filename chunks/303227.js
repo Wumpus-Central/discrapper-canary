@@ -1,9 +1,9 @@
 n.d(t, {
     Ys: () => T,
     zK: () => y,
-    yF: () => b,
+    yF: () => D,
     HW: () => L,
-    z5: () => D,
+    z5: () => b,
     tB: () => U,
     x2: () => p,
     WQ: () => m,
@@ -136,13 +136,13 @@ async function y(e, t, n, i) {
         throw (s.h.dispatch({ type: "GUILD_ROOM_NOTE_CREATE_FAILURE", roomId: t, localId: r }), e);
     }
 }
-async function b(e, t, n) {
+async function D(e, t, n) {
     (await (async function (e, t, n, i) {
         return await a.Bo.del({ url: h.Rsh.GUILD_ROOM_OBJECT_DELETE(e, t, n), body: i, rejectWithError: !0 });
     })(e, t, n, { object_type: E.N.NOTE }),
         t !== e && (0, c.Ql)({ interactionType: "note_deleted", guildId: e, channelId: t }));
 }
-async function D(e, t) {
+async function b(e, t) {
     try {
         let n = await a.Bo.get({ url: h.Rsh.GUILD_ROOM(e, t), rejectWithError: !0 }),
             i = (0, A.S)(n.body);

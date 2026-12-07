@@ -74,7 +74,7 @@ function L(e) {
             },
             [e],
         ),
-        i = D(e);
+        i = b(e);
     return R(e, t && n, i);
 }
 function y(e) {
@@ -83,14 +83,14 @@ function y(e) {
         i = v(e);
     return R(e, t && n, i);
 }
-function b(e) {
+function D(e) {
     let t = L(e);
     return (
         null != e &&
         (!e.isThread() || e.isActiveThread() || (e.isArchivedThread() && e.threadMetadata?.locked !== !0 && t))
     );
 }
-function D(e) {
+function b(e) {
     return (0, s.bG)([h.A], () => v(e, [h.A]));
 }
 function v(e) {
@@ -100,7 +100,7 @@ function v(e) {
 }
 function P(e) {
     let t = (0, s.bG)([h.A], () => h.A.can(m.xBc.CONNECT, e)),
-        n = b(e);
+        n = D(e);
     return t && n;
 }
 n.d(
@@ -119,8 +119,8 @@ n.d(
             return C(h.A.can(n, e), e, t);
         },
         Et: y,
-        H_: D,
-        Id: b,
+        H_: b,
+        Id: D,
         NI: function (e) {
             let t = (0, s.bG)([f.A], () => f.A.getChannel(e?.parent_id)),
                 n = (0, s.bG)([h.A], () => null != t && h.A.can(m.xBc.MANAGE_THREADS, t), [t]),
@@ -183,7 +183,7 @@ n.d(
             });
         },
         s5: function (e) {
-            let t = D(e);
+            let t = b(e);
             return e.isLockedThread() && !t;
         },
         vy: function (e, t) {

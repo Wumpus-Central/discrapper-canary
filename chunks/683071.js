@@ -39,8 +39,8 @@ n.d(
     {
         w: function (e) {
             let { type: t, title: n, message: a, messageList: p, onDismiss: O, action: R, role: L, hidden: y } = e,
-                { i18n: b } = (0, I.G9)(),
-                D = r.useId(),
+                { i18n: D } = (0, I.G9)(),
+                b = r.useId(),
                 v = r.useId(),
                 P = (function (e) {
                     let t = { size: "xs", "aria-hidden": !0 };
@@ -66,7 +66,7 @@ n.d(
                         case "success":
                             return t.FEEDBACK_POSITIVE_ICON_A11Y_LABEL;
                     }
-                })(t, b),
+                })(t, D),
                 U = [M, (0, o.O)(n), (0, o.O)(a), ...(p ?? []).map(o.O)].filter(Boolean).join(", ");
             return (
                 r.useEffect(() => {
@@ -93,7 +93,7 @@ n.d(
                                             (0, i.jsxs)("div", {
                                                 className: g.copyContainer,
                                                 children: [
-                                                    (0, i.jsxs)(_.A, { id: D, children: [M, ":"] }),
+                                                    (0, i.jsxs)(_.A, { id: b, children: [M, ":"] }),
                                                     null == n
                                                         ? null
                                                         : (0, i.jsx)(m.E, {
@@ -129,8 +129,8 @@ n.d(
                                       color: "none",
                                       className: g.iconContainer,
                                       children: (0, i.jsx)(u.J, {
-                                          "aria-label": b.DISMISS_BUTTON_LABEL,
-                                          "aria-describedby": `${D} ${v}`,
+                                          "aria-label": D.DISMISS_BUTTON_LABEL,
+                                          "aria-describedby": `${b} ${v}`,
                                           size: "sm",
                                           onClick: O,
                                       }),

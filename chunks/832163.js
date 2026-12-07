@@ -29,17 +29,17 @@ function y(e) {
         applicationId: "guild" === e.type ? S[e.guildId] : e.applicationId,
     };
 }
-function b(e, t, n) {
+function D(e, t, n) {
     (null != e && (d[e] = { ...d[e], ...n }), null != t && (c[t] = { ...c[t], ...n }), (d = { ...d }), (c = { ...c }));
 }
-function D() {
+function b() {
     if (i === s.default.locale) return !1;
     ((i = s.default.locale), (o = {}), (d = {}), (c = {}), (u = {}), (_ = {}), (E = {}), (A = {}), (f = {}));
 }
 class v extends r.Ay.Store {
     static displayName = "SocialLayerStorefrontStore";
     initialize() {
-        (this.waitFor(l.default, s.default), this.syncWith([s.default], D), (i = s.default.locale));
+        (this.waitFor(l.default, s.default), this.syncWith([s.default], b), (i = s.default.locale));
     }
     getStorefrontData(e) {
         return d[e];
@@ -174,7 +174,7 @@ let P = new v(a.h, {
     SOCIAL_LAYER_STOREFRONT_LOAD: function (e) {
         let { guildOrApplicationId: t } = e,
             { guildId: n, applicationId: i } = y(t);
-        b(n, i, { state: "loading" });
+        D(n, i, { state: "loading" });
     },
     SOCIAL_LAYER_STOREFRONT_LOAD_SUCCESS: function (e) {
         let { guildOrApplicationId: t, storefront: n } = e,
@@ -184,7 +184,7 @@ let P = new v(a.h, {
                 null != i &&
                 null == N[n.applicationId] &&
                 ((N[n.applicationId] = i), (N = { ...N })),
-            b(i, n.applicationId, { state: "fetched", fetchedAt: Date.now(), storefront: n }),
+            D(i, n.applicationId, { state: "fetched", fetchedAt: Date.now(), storefront: n }),
             null != n.assets && (A = { ...A, ...n.assets }));
     },
     SOCIAL_LAYER_STOREFRONT_PARTIAL_LOAD_SUCCESS: function (e) {
@@ -201,9 +201,9 @@ let P = new v(a.h, {
             a = null != i ? d[i] : null != r ? c[r] : void 0;
         if (null == a) return !1;
         if (n)
-            if ("loading" === a.state && null != a.storefront) b(i, r, { state: "fetched" });
+            if ("loading" === a.state && null != a.storefront) D(i, r, { state: "fetched" });
             else (null != i && delete d[i], null != r && delete c[r], (d = { ...d }), (c = { ...c }));
-        else b(i, r, { state: "error", fetchedAt: Date.now(), storefront: void 0 });
+        else D(i, r, { state: "error", fetchedAt: Date.now(), storefront: void 0 });
     },
     SET_SOCIAL_LAYER_STOREFRONT_STATE: function (e) {
         let { applicationId: t, pageIndex: n, skuId: i } = e;

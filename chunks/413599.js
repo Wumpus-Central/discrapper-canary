@@ -41,9 +41,9 @@ function y(e) {
         return R(i) ? i : t;
     });
 }
-let b = { ...O },
-    D = (0, o.A)(),
-    v = b[D],
+let D = { ...O },
+    b = (0, o.A)(),
+    v = D[b],
     P = null,
     M = {},
     U = !1;
@@ -71,7 +71,7 @@ function w() {
                           : null != a
                             ? (0, u.GX)(a, r?.clientThemeSettings?.customUserThemeSettings)
                             : (0, u.GX)(i[s?.theme ?? d.Sx.UNSET], s?.clientThemeSettings?.customUserThemeSettings);
-                  })(D, b, U),
+                  })(b, D, U),
               )
             : L(P);
     return e !== v && (g((v = e)), !0);
@@ -94,24 +94,24 @@ class G extends a.Ay.PersistedStore {
     initialize(e) {
         (e?.theme != null &&
             ((N = 1),
-            null != e.preferences && (b = y(e.preferences)),
-            g((v = L(e.theme, b[h.Fc.DARK]))),
+            null != e.preferences && (D = y(e.preferences)),
+            g((v = L(e.theme, D[h.Fc.DARK]))),
             null != e.syncedClientThemes && (M = e.syncedClientThemes),
             null != e.syncedThemesEnabled && (U = e.syncedThemesEnabled),
-            (0, s.M)(v) && (b = { ...b, [h.Fc.DARK]: v })),
+            (0, s.M)(v) && (D = { ...D, [h.Fc.DARK]: v })),
             this.waitFor(E.Ay, _.A, A.A));
     }
     getState() {
-        return { theme: this.theme, preferences: b, syncedClientThemes: M, syncedThemesEnabled: U, status: N };
+        return { theme: this.theme, preferences: D, syncedClientThemes: M, syncedThemesEnabled: U, status: N };
     }
     get theme() {
         return v;
     }
     get systemTheme() {
-        return D;
+        return b;
     }
     themePreferenceForSystemTheme(e) {
-        return b[e];
+        return D[e];
     }
     getSyncedClientTheme(e) {
         return M[e];
@@ -124,7 +124,7 @@ let x = new G(l.h, {
     CACHE_LOADED: w,
     CONNECTION_OPEN: function () {
         return (
-            0 === N && ((b = { ...b, [h.Fc.DARK]: f.NJ8.DARK }), (N = 1)),
+            0 === N && ((D = { ...D, [h.Fc.DARK]: f.NJ8.DARK }), (N = 1)),
             E.Ay.darkSidebar &&
                 (A.A.settings.appearance?.darkSidebar ||
                     T.wc.updateAsync(
@@ -152,10 +152,10 @@ let x = new G(l.h, {
     RESET_PREVIEW_CLIENT_THEME: w,
     SYSTEM_THEME_CHANGE: function (e) {
         let { systemTheme: t } = e;
-        return ((D = t), w());
+        return ((b = t), w());
     },
     UPDATE_THEME_PREFERENCES: function (e) {
-        return ((b = y({ ...b, ...e.preferences })), w());
+        return ((D = y({ ...D, ...e.preferences })), w());
     },
     UPDATE_SYNCED_CLIENT_THEME: function (e) {
         return ((M = { ...M, [e.systemTheme]: e.clientTheme }), !0);

@@ -19,8 +19,8 @@ var c = n(435558),
     R = n(576705),
     L = n(967198),
     y = n(652215),
-    b = n(746080);
-let D = "SelectedChannelStore",
+    D = n(746080);
+let b = "SelectedChannelStore",
     v = {},
     P = {},
     M = {},
@@ -30,7 +30,7 @@ function w(e) {
 }
 function G() {
     __OVERLAY__ ||
-        A.w.set(D, {
+        A.w.set(b, {
             selectedChannelId: a,
             selectedVoiceChannelId: l,
             lastChannelFollowingDestination: s,
@@ -72,7 +72,7 @@ function B() {
         t = C.A.getGuildsArray();
     return (
         u().each(v, (t, n) => {
-            (null != t && (S.A.hasChannel(t) || t === a || U.has(t) || (0, b.mP)(t))) ||
+            (null != t && (S.A.hasChannel(t) || t === a || U.has(t) || (0, D.mP)(t))) ||
                 (delete v[n], delete P[n], (e = !0));
         }),
         u().each(M, (t, n) => {
@@ -130,7 +130,7 @@ class $ extends E.Ay.Store {
     static displayName = "SelectedChannelStore";
     initialize() {
         if (!__OVERLAY__) {
-            let e = A.w.get(D) ?? {
+            let e = A.w.get(b) ?? {
                 selectedChannelId: a,
                 selectedVoiceChannelId: l,
                 lastChannelFollowingDestination: s,
@@ -283,6 +283,6 @@ let z = new $(f.h, {
         return null != l && null != d && ((o = Date.now()), G(), !1);
     },
     LOGOUT: function () {
-        ((v = {}), (a = null), (r = void 0), (M = {}), (s = {}), (l = null), A.w.remove(D));
+        ((v = {}), (a = null), (r = void 0), (M = {}), (s = {}), (l = null), A.w.remove(b));
     },
 });

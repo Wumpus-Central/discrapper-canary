@@ -52,14 +52,14 @@ function p(e, t, n, i) {
     function y(e) {
         return N?.eventScoreMultiplier?.(e) ?? 1;
     }
-    function b(e) {
+    function D(e) {
         return N?.canAnchorReaction(e) ?? !1;
     }
     for (let i of e) {
         let e;
         r()(null != i.decision, "candidate clip missing .decision");
         let s = i.decision.timestamp - i.length;
-        function D(e, n) {
+        function b(e, n) {
             let a = d?.[i.filepath],
                 l = {};
             if (null != a) {
@@ -129,10 +129,10 @@ function p(e, t, n, i) {
             };
         }
         let { startMs: l, endMs: o } = I(i),
-            { userIds: c, pLaughter: f, pShouting: S, rms: N, gridStartMs: O, chunkCount: R } = D(l, o),
+            { userIds: c, pLaughter: f, pShouting: S, rms: N, gridStartMs: O, chunkCount: R } = b(l, o),
             v = c.indexOf(n),
             P = (0, a.p)(C, l, o),
-            M = P.filter(b);
+            M = P.filter(D);
         null != O &&
             R > 0 &&
             M.length > 0 &&
@@ -175,19 +175,19 @@ function p(e, t, n, i) {
                     { laughter: C, shouting: O } = (0, u.Lj)(d, c, a, t),
                     { coOccurrenceScore: R, coContribPerChunk: L } = (0, u.k0)(C, O, t),
                     y = p,
-                    b = N;
+                    D = N;
                 if (t.normalizeComponents) {
-                    ((y = (p - t.sMainMedian) / t.sMainIqr), (b = (N - t.sReactionMedian) / t.sReactionIqr));
+                    ((y = (p - t.sMainMedian) / t.sMainIqr), (D = (N - t.sReactionMedian) / t.sReactionIqr));
                     let e = Math.max(1, o - 1);
                     n = (R - t.sCoMedianPerPair * e) / (t.sCoIqrPerPair * e);
                 } else n = Math.log1p(R);
-                let D = o <= 1,
-                    v = D ? t.soloReactionWeight : t.reactionWeight,
-                    P = D ? t.soloCoOccurrenceWeight : t.coOccurrenceWeight;
+                let b = o <= 1,
+                    v = b ? t.soloReactionWeight : t.reactionWeight,
+                    P = b ? t.soloCoOccurrenceWeight : t.coOccurrenceWeight;
                 return {
-                    audioScore: t.mainWeight * y + v * b + P * n,
+                    audioScore: t.mainWeight * y + v * D + P * n,
                     components: t.normalizeComponents
-                        ? { mainEventScore: y, reactionScore: b, coOccurrenceScore: n }
+                        ? { mainEventScore: y, reactionScore: D, coOccurrenceScore: n }
                         : { mainEventScore: p, reactionScore: N, coOccurrenceScore: R },
                     debug: {
                         pGatedLaughter: E,
@@ -211,7 +211,7 @@ function p(e, t, n, i) {
                 return i;
             })(P, L, y),
             G = (0.5 + (0, _.ry)(U.audioScore)) * (1 + Math.tanh(w / h.gameSquashScale)) - 0.5,
-            x = D(s, i.decision.timestamp),
+            x = b(s, i.decision.timestamp),
             k = x.gridStartMs,
             F =
                 null != k

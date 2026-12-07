@@ -69,12 +69,12 @@ function y(e) {
     let t = new Date(e);
     return Number.isNaN(t.getTime()) ? null : t;
 }
-function b(e, t, n, i) {
+function D(e, t, n, i) {
     let { tab: r, applicationId: s, skuId: l } = (0, a.qg)(t);
     return e.indexOf(m.BVt.COLLECTIBLES_SHOP) >= 0 && r === g.G2.GAME_SHOPS && s === n && (null == i || l === i);
 }
-function D(e, t) {
-    return null == e || b(location.pathname, location.search, t.applicationId)
+function b(e, t) {
+    return null == e || D(location.pathname, location.search, t.applicationId)
         ? `${location.protocol}${window.GLOBAL_ENV.WEBAPP_ENDPOINT}${m.BVt.COLLECTIBLES_SHOP_GAME_SHOP(t.applicationId, void 0, t.id, t.slug)}`
         : `${location.protocol}${window.GLOBAL_ENV.WEBAPP_ENDPOINT}${m.BVt.GAME_SHOP(e, t.id, t.slug)}`;
 }
@@ -119,9 +119,9 @@ n.d(
                 ?.backgroundImageAssetId;
             return null != t ? (0, A.YE)(e.applicationId, t, 1024, T) : null;
         },
-        OY: D,
+        OY: b,
         Q6: function (e, t) {
-            return `${D(e, t)}
+            return `${b(e, t)}
 
 `;
         },
@@ -180,7 +180,7 @@ n.d(
         },
         pV: T,
         rG: function (e, t, n, i) {
-            return b(e, t, n) || (null != i && e.indexOf((0, p.Ny)(i)) >= 0);
+            return D(e, t, n) || (null != i && e.indexOf((0, p.Ny)(i)) >= 0);
         },
         sq: function (e) {
             return {
@@ -212,7 +212,7 @@ n.d(
         },
         uV: function (e) {
             let { pathname: t, search: n, pageIndex: i = 0, applicationId: r, guildId: a, skuId: s } = e;
-            return b(t, n, r, s) || (null != a && t.includes(m.BVt.CHANNELS_GAME_SHOP(a, i, s)));
+            return D(t, n, r, s) || (null != a && t.includes(m.BVt.CHANNELS_GAME_SHOP(a, i, s)));
         },
         wH: function (e, t, n) {
             return 0 === e.length

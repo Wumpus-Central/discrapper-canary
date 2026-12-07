@@ -38,7 +38,7 @@ function y() {
         (p = f.XlH.CLOSED),
         I.clear());
 }
-class b extends l.Ay.Store {
+class D extends l.Ay.Store {
     static displayName = "ChannelSettingsPermissionsStore";
     initialize() {
         this.waitFor(E.A, A.A, u.A);
@@ -80,7 +80,7 @@ class b extends l.Ay.Store {
         return R;
     }
 }
-let D = new b(d.h, {
+let b = new D(d.h, {
     CHANNEL_SETTINGS_SET_SECTION: function (e) {
         let { section: t } = e;
         if (null != S || t !== f.p_A.PERMISSIONS) return !1;
@@ -164,4 +164,4 @@ let D = new b(d.h, {
         return (i = _.r(S, N, (0, c.GY)(S))) !== e;
     },
 });
-n.d(t, {}, { A: D });
+n.d(t, {}, { A: b });

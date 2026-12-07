@@ -34,17 +34,17 @@ function L() {
 function y(e) {
     r.h.dispatch({ type: "GAME_MODE_DISCORD_HOVER_CHANGE", hovered: e });
 }
-function b() {
+function D() {
     (T.stop(), y(!0));
 }
-function D() {
+function b() {
     T.start(2e3, () => y(!1));
 }
 function v() {
     ((R = !1),
         T.stop(),
-        document.documentElement.removeEventListener("mouseenter", b),
-        document.documentElement.removeEventListener("mouseleave", D));
+        document.documentElement.removeEventListener("mouseenter", D),
+        document.documentElement.removeEventListener("mouseleave", b));
 }
 function P(e) {
     N !== e && ((N = e), l.A?.window?.setFrameRate?.(null, e));
@@ -58,8 +58,8 @@ function U() {
     ((e = E.A.enabled && E.A.hasRunningGame) !== R &&
         (e
             ? ((R = !0),
-              document.documentElement.addEventListener("mouseenter", b),
-              document.documentElement.addEventListener("mouseleave", D),
+              document.documentElement.addEventListener("mouseenter", D),
+              document.documentElement.addEventListener("mouseleave", b),
               y(document.documentElement.matches(":hover")))
             : (v(), y(!1))),
         P((0, A.A)()),

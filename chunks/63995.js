@@ -33,7 +33,7 @@ function y(e) {
         return t;
     });
 }
-function b(e) {
+function D(e) {
     R.has(e) ||
         (R.add(e),
         s()(E.A.getMutableGuildChannelsForGuild(e))
@@ -42,11 +42,11 @@ function b(e) {
                 P(e) && O.set(e.id, e);
             }));
 }
-function D(e) {
+function b(e) {
     let t = L[e];
     if (null != t) return t;
     let n = E.A.getChannel(e);
-    return null != n && n.isGuildStageVoice() && (b(n.guild_id), P(n)) ? v(e) : null;
+    return null != n && n.isGuildStageVoice() && (D(n.guild_id), P(n)) ? v(e) : null;
 }
 function v(e) {
     let t = L[e];
@@ -111,28 +111,28 @@ class j extends l.Ay.Store {
         this.waitFor(_.default, p.default, E.A, I.A, m.A, f.A, g.Ay, A.A, S.Ay, h.A, N.A, u.A);
     }
     getParticipantsVersion(e) {
-        return null == e ? -1 : (D(e)?.version ?? -1);
+        return null == e ? -1 : (b(e)?.version ?? -1);
     }
     getMutableParticipants(e, t) {
-        return null == e ? H : (D(e)?.toArray(t) ?? H);
+        return null == e ? H : (b(e)?.toArray(t) ?? H);
     }
     getMutableRequestToSpeakParticipants(e) {
-        return D(e)?.getRequestToSpeakParticipants() ?? H;
+        return b(e)?.getRequestToSpeakParticipants() ?? H;
     }
     getRequestToSpeakParticipantsVersion(e) {
-        return D(e)?.requestToSpeakVersion ?? -1;
+        return b(e)?.requestToSpeakVersion ?? -1;
     }
     getParticipantCount(e, t) {
-        return D(e)?.size(t) ?? 0;
+        return b(e)?.size(t) ?? 0;
     }
     getChannels(e) {
-        return (b(e ?? C), O.values(e ?? C));
+        return (D(e ?? C), O.values(e ?? C));
     }
     getChannelsVersion() {
         return O.version;
     }
     getParticipant(e, t) {
-        return D(e)?.getParticipant(t) ?? null;
+        return b(e)?.getParticipant(t) ?? null;
     }
 }
 let W = new j(d.h, {

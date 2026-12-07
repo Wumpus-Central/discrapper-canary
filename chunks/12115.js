@@ -30,8 +30,8 @@ var f = n(838111),
     R = n(427262),
     L = n(392054),
     y = n(73510),
-    b = n(652215),
-    D = n(46013),
+    D = n(652215),
+    b = n(46013),
     v = n(200700),
     P = n(381941),
     M = n(792996);
@@ -179,7 +179,7 @@ let G = {
             ],
             predicate: (e) => {
                 let { channel: t } = e;
-                return null != t && !t.isPrivate() && T.on.getSetting() && N.A.can(b.xBc.SEND_TTS_MESSAGES, t);
+                return null != t && !t.isPrivate() && T.on.getSetting() && N.A.can(D.xBc.SEND_TTS_MESSAGES, t);
             },
             execute: (e) => ({ content: w(e, "message") ?? "", tts: !0 }),
         },
@@ -244,7 +244,7 @@ let G = {
             ],
             execute: (e) => {
                 let t = w(e, "message") ?? "";
-                return { content: (0, b.ZGg)(t).trim() };
+                return { content: (0, D.ZGg)(t).trim() };
             },
         },
         {
@@ -279,14 +279,14 @@ let G = {
                 return (
                     null != t &&
                     !t.isPrivate() &&
-                    (N.A.can(b.xBc.CHANGE_NICKNAME, t) || N.A.can(b.xBc.MANAGE_NICKNAMES, t))
+                    (N.A.can(D.xBc.CHANGE_NICKNAME, t) || N.A.can(D.xBc.MANAGE_NICKNAMES, t))
                 );
             },
             execute: (e, t) => {
                 let { guild: n, channel: i } = t;
                 if (null == n || null == i) return;
                 let r = w(e, "new_nick") ?? "";
-                o.A.changeNickname(n.id, i.id, b.ME, r || "");
+                o.A.changeNickname(n.id, i.id, D.ME, r || "");
             },
         },
         {
@@ -385,13 +385,13 @@ let G = {
             ],
             predicate: (e) => {
                 let { guild: t } = e;
-                return N.A.can(b.xBc.KICK_MEMBERS, t);
+                return N.A.can(D.xBc.KICK_MEMBERS, t);
             },
             execute: (e, t) => {
                 let { guild: n, channel: i } = t;
                 if (null == n || null == i) return;
                 let r = w(e, "user") ?? "";
-                N.A.canManageUser(b.xBc.KICK_MEMBERS, r, n)
+                N.A.canManageUser(D.xBc.KICK_MEMBERS, r, n)
                     ? (async function () {
                           if (null == n || null == i) return;
                           let t = C.default.getUser(r);
@@ -495,13 +495,13 @@ let G = {
             ],
             predicate: (e) => {
                 let { guild: t } = e;
-                return N.A.can(b.xBc.BAN_MEMBERS, t);
+                return N.A.can(D.xBc.BAN_MEMBERS, t);
             },
             execute: (e, t) => {
                 let { guild: n, channel: i } = t;
                 if (null == n || null == i) return;
                 let r = w(e, "user") ?? "";
-                N.A.canManageUser(b.xBc.BAN_MEMBERS, r, n)
+                N.A.canManageUser(D.xBc.BAN_MEMBERS, r, n)
                     ? (async function () {
                           if (null == n || null == i) return;
                           if ("" === r) throw Error();
@@ -575,7 +575,7 @@ let G = {
             ],
             predicate: (e) => {
                 let { guild: t } = e;
-                return N.A.can(b.xBc.MODERATE_MEMBERS, t);
+                return N.A.can(D.xBc.MODERATE_MEMBERS, t);
             },
             execute: (e, t) => {
                 let { guild: n, channel: i } = t;
@@ -699,7 +699,7 @@ let G = {
                     get displayDescription() {
                         return M.intl.string(M.t.pV214H);
                     },
-                    choices: D.s.map((e) => ({ name: `D${e}`, displayName: `D${e}`, value: e })),
+                    choices: b.s.map((e) => ({ name: `D${e}`, displayName: `D${e}`, value: e })),
                 },
             ],
             execute: (e, t) => {

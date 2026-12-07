@@ -1,7 +1,7 @@
 n.d(t, {
     E2: () => I,
     Vj: () => R,
-    QS: () => b,
+    QS: () => D,
     zG: () => P,
     yF: () => x,
     ab: () => N,
@@ -16,7 +16,7 @@ n.d(t, {
     vB: () => g,
     hF: () => O,
     hw: () => v,
-    JZ: () => D,
+    JZ: () => b,
     nm: () => W,
     xd: () => K,
     CZ: () => U,
@@ -138,10 +138,10 @@ function L(e) {
 function y(e) {
     return f(r.bb.ANIMATED_AVATAR, e);
 }
-function b(e) {
+function D(e) {
     return f(r.bb.INSTALL_PREMIUM_APPLICATIONS, e);
 }
-function D(e) {
+function b(e) {
     return f(r.bb.INCREASED_MESSAGE_LENGTH, e);
 }
 function v(e) {

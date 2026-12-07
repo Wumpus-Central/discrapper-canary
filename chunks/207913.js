@@ -24,14 +24,14 @@ let d = {},
     R = "",
     L = "",
     y = "",
-    b = 0,
-    D = null,
+    D = 0,
+    b = null,
     v = !1,
     P = o.qN.NONE,
     M = null;
 function U(e) {
     let {} = e;
-    ((y = ""), (D = null), (v = !1));
+    ((y = ""), (b = null), (v = !1));
 }
 let w = {
     [o.aC.PENDING]: o.qN.LOADING,
@@ -51,7 +51,7 @@ function G() {
         (g = !1),
         (T = !1),
         (P = o.qN.NONE),
-        (b = 0),
+        (D = 0),
         (M = null));
 }
 class x extends a.Ay.Store {
@@ -120,7 +120,7 @@ class x extends a.Ay.Store {
         return y;
     }
     getAgeVerificationError() {
-        return D;
+        return b;
     }
     getIsLoadingAgeVerification() {
         return v;
@@ -132,7 +132,7 @@ class x extends a.Ay.Store {
         return M;
     }
     getAgeCheckAttempts() {
-        return b;
+        return D;
     }
 }
 let k = new x(s.h, {
@@ -210,15 +210,15 @@ let k = new x(s.h, {
     },
     SAFETY_HUB_REQUEST_AUTOMATED_UNDERAGE_APPEAL_START: function (e) {
         let {} = e;
-        ((y = ""), (D = null), (v = !0));
+        ((y = ""), (b = null), (v = !0));
     },
     SAFETY_HUB_REQUEST_AUTOMATED_UNDERAGE_APPEAL_SUCCESS: function (e) {
         let { verificationWebviewUrl: t } = e;
-        ((y = t), (D = null), (v = !1));
+        ((y = t), (b = null), (v = !1));
     },
     SAFETY_HUB_REQUEST_AUTOMATED_UNDERAGE_APPEAL_FAILURE: function (e) {
         let { error: t } = e;
-        ((y = ""), (D = t), (v = !1));
+        ((y = ""), (b = t), (v = !1));
     },
     SAFETY_HUB_AUTOMATED_UNDERAGE_APPEAL_MODAL_OPEN: U,
     SAFETY_HUB_AUTOMATED_UNDERAGE_APPEAL_MODAL_CLOSE: U,
@@ -236,11 +236,11 @@ let k = new x(s.h, {
     },
     SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_START: function (e) {
         let {} = e;
-        ((P = o.qN.LOADING), (M = null), (b += 1));
+        ((P = o.qN.LOADING), (M = null), (D += 1));
     },
     SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_SUCCESS: function (e) {
         let { success: t } = e;
-        ((P = t ? o.qN.SUCCESS : b < 5 ? o.qN.LOADING : o.qN.FAILURE), (M = null));
+        ((P = t ? o.qN.SUCCESS : D < 5 ? o.qN.LOADING : o.qN.FAILURE), (M = null));
     },
     SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_SUCCESS_V2: function (e) {
         let { status: t } = e;
@@ -252,7 +252,7 @@ let k = new x(s.h, {
     },
     SAFETY_HUB_RESET_AGE_CHECK_STATUS: function (e) {
         let {} = e;
-        ((P = o.qN.NONE), (b = 0), (M = null));
+        ((P = o.qN.NONE), (D = 0), (M = null));
     },
     LOGOUT: G,
     LOGIN_SUSPENDED_USER: G,

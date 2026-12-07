@@ -5,12 +5,12 @@ n.d(t, {
     $s: () => V,
     mq: () => x,
     mH: () => k,
-    f: () => b,
+    f: () => D,
     b: () => U,
     wo: () => w,
     sn: () => M,
     cg: () => F,
-    _Z: () => D,
+    _Z: () => b,
     tU: () => R,
     K9: () => N,
     HG: () => L,
@@ -91,10 +91,10 @@ function L(e) {
 function y(e) {
     return e.rewardsConfig.rewards.some((e) => e.type === d.l.REWARD_CODE);
 }
-function b(e) {
+function D(e) {
     return e.rewardsConfig.rewards.find((e) => e.type === d.l.IN_GAME) ?? null;
 }
-function D(e) {
+function b(e) {
     let t = e.rewardsConfig.rewards.find((e) => e.type === d.l.VIRTUAL_CURRENCY);
     return t?.orbQuantity;
 }
@@ -134,7 +134,7 @@ function G(e, t, n) {
     }
     if (C(e)) {
         let n;
-        return ((n = w(e, t) ?? D(e) ?? 0), f.intl.formatToPlainString(f.t["nLXlh+"], { orbAmount: n }));
+        return ((n = w(e, t) ?? b(e) ?? 0), f.intl.formatToPlainString(f.t["nLXlh+"], { orbAmount: n }));
     }
     let i = (0, h.xv)(e);
     return n ? i.messages.nameWithArticle : i.messages.name;

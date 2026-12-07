@@ -24,8 +24,8 @@ var i = n(477900),
     R = n(309010),
     L = n(287809),
     y = n(991898),
-    b = n(933958),
-    D = n(851907),
+    D = n(933958),
+    b = n(851907),
     v = n(838274),
     P = n(536246),
     M = n(108959),
@@ -43,10 +43,10 @@ var i = n(477900),
 function Y(e) {
     let { channel: t, isLoading: n } = e,
         [a, E] = r.useState(!1),
-        A = (0, l.bG)([b.Ay], () => b.Ay.getCurrentEmbeddedActivity()),
+        A = (0, l.bG)([D.Ay], () => D.Ay.getCurrentEmbeddedActivity()),
         v = A?.applicationId,
-        Y = (0, l.bG)([b.Ay], () => null != v && b.Ay.isProxyTicketRefreshing(v), [v]),
-        K = (0, l.bG)([b.Ay], () => b.Ay.getActivityPanelMode()),
+        Y = (0, l.bG)([D.Ay], () => null != v && D.Ay.isProxyTicketRefreshing(v), [v]),
+        K = (0, l.bG)([D.Ay], () => D.Ay.getActivityPanelMode()),
         $ = (0, f.h)(v),
         z = A?.launchId,
         X = (0, l.bG)([R.Ay], () => R.Ay.getChannelId() === t?.id),
@@ -54,7 +54,7 @@ function Y(e) {
             let e = O.A.pipWindow;
             return { dockedRect: null != e ? O.A.getDockedRect(e.id) : null, isHidden: O.A.isEmbeddedActivityHidden() };
         }),
-        J = (0, D.xi)({ channelId: t?.id }),
+        J = (0, b.xi)({ channelId: t?.id }),
         {
             activityParticipant: Z,
             selectedParticipant: ee,
@@ -218,7 +218,7 @@ n.d(
     {
         A: (e) => {
             let { channel: t, ...n } = e,
-                r = b.Ay.getCurrentEmbeddedActivity();
+                r = D.Ay.getCurrentEmbeddedActivity();
             (0, v.A)({ connectedEmbeddedActivity: r });
             let { analyticsLocations: a } = (0, A.Ay)(E.A.ACTIVITY_PIP);
             return (0, i.jsx)(A.f5, { value: a, children: (0, i.jsx)(Y, { channel: t, isLoading: null == r, ...n }) });

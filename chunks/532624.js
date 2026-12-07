@@ -56,7 +56,7 @@ function y(e, t, n, i) {
         },
     });
 }
-function b() {
+function D() {
     var e;
     let t,
         n,
@@ -87,7 +87,7 @@ function b() {
         R(a, !1)
     );
 }
-let D = {},
+let b = {},
     v = {},
     P = 0,
     M = !0,
@@ -96,7 +96,7 @@ let D = {},
     G = [T.hCu.PUSH_TO_TALK, T.hCu.TOGGLE_OVERLAY_INPUT_LOCK, T.hCu.OVERLAY_ACTIVATE_REGION_TEXT_WIDGET],
     x = [];
 function k(e) {
-    return e === b().id ? b() : v[e];
+    return e === D().id ? D() : v[e];
 }
 function F(e, t, n) {
     (f.default.track(T.HAw.KEYBOARD_SHORTCUT_USED, {
@@ -111,7 +111,7 @@ function B() {
 }
 function V() {
     if (B()) return;
-    let e = b();
+    let e = D();
     null == s().find(v, (t) => e.action === t.action && t.enabled && t.shortcut.length > 0) &&
         M &&
         !w &&
@@ -119,7 +119,7 @@ function V() {
 }
 function H() {
     if (B()) return;
-    let e = b();
+    let e = D();
     w && (j(e.id), (w = !1));
 }
 function j(e) {
@@ -128,14 +128,14 @@ function j(e) {
             n = null != t ? U[t.action] : null;
         (null != t && n?.isPressed === !0 && N.nextTick(() => F(!1, n, t)), I.Ay.inputEventUnregister(parseInt(e, 10)));
     } else {
-        let t = D[e];
+        let t = b[e];
         if (null != t) {
             let n = v[e];
             if (null != n) {
                 let e = U[n.action];
                 e?.isPressed === !0 && N.nextTick(() => F(!1, e, n));
             }
-            (t.reset(), (D[e] = null));
+            (t.reset(), (b[e] = null));
         }
     }
 }
@@ -172,7 +172,7 @@ function Y(e) {
             let r = (0, E.I)(document);
             (i.keyup && r.bindGlobal((0, m.dI)(t), () => n(!1), "keyup"),
                 i.keydown && r.bindGlobal((0, m.dI)(t), () => n(!0), "keydown"),
-                (D[e] = r));
+                (b[e] = r));
         }
     })(
         r,
@@ -432,7 +432,7 @@ class ee extends l.Ay.DeviceSettingsStore {
     }
     getOverlayKeybind() {
         let e = this.getKeybindForAction(T.hCu.TOGGLE_OVERLAY_INPUT_LOCK, !0);
-        return null != e ? e : b();
+        return null != e ? e : D();
     }
     getOverlayChatKeybind() {
         return this.getKeybindForAction(T.hCu.OVERLAY_ACTIVATE_REGION_TEXT_WIDGET, !0);
@@ -487,7 +487,7 @@ let et = new ee(o.h, {
     KEYBINDS_REGISTER_GLOBAL_KEYBIND_ACTIONS: function (e) {
         let { keybinds: t } = e;
         ((U = t),
-            (D = {}),
+            (b = {}),
             (P = 0),
             Object.values(v).filter((e) => G.includes(e.action) && e.managed).length !== G.length && Z(),
             s().forEach(v, (e) => {
@@ -509,4 +509,4 @@ let et = new ee(o.h, {
         for (let n of e) t[String(n.eventId)] = n;
         ((Q = t), et.emitChange());
     }),
-    n.d(t, {}, { Ay: et, DV: L, aS: b }));
+    n.d(t, {}, { Ay: et, DV: L, aS: D }));

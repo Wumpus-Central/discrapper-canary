@@ -24,8 +24,8 @@ var i = n(477900),
     R = n(525505),
     L = n(652896),
     y = n(880144),
-    b = n(638480),
-    D = n(338771),
+    D = n(638480),
+    b = n(338771),
     v = n(697682),
     P = n(574172),
     M = n(976860),
@@ -88,7 +88,7 @@ class ec extends r.PureComponent {
         let { participantOnScreen: e, currentUserId: t } = this.props;
         if (!(0, el.Ay)(e)) return null;
         let n = this.activeStreamForSelectedParticipant;
-        return null == n ? null : (0, b.A)(n, e.user, e.user.id === t, this.streamerPaused);
+        return null == n ? null : (0, D.A)(n, e.user, e.user.id === t, this.streamerPaused);
     }
     componentDidMount() {
         let { channel: e } = this.props;
@@ -119,7 +119,7 @@ class ec extends r.PureComponent {
         let { participantOnScreen: e } = this.props;
         (s()((0, el.Ay)(e), "cannot stop stream for non streamer"),
             (0, N.XJ)(I.A.VIDEO_PIP, N.OP.STREAM, !1),
-            (0, D.A)(e.stream));
+            (0, b.A)(e.stream));
     };
     handleOpenPopout = () => {
         let { channel: e } = this.props;

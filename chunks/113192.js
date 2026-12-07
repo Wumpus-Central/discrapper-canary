@@ -27,8 +27,8 @@ n.d(
             let { frame: t, idle: N, onMouseDown: C, onMouseMove: O, onMouseLeave: R } = e,
                 L = (0, o.h)(t.applicationId),
                 y = (0, p.A)(t),
-                b = (0, u.Us)() === g.BRT.POPOUT,
-                { parentAnalyticsLocation: D } = (0, l.Ay)();
+                D = (0, u.Us)() === g.BRT.POPOUT,
+                { parentAnalyticsLocation: b } = (0, l.Ay)();
             function v() {
                 (y.isShownInCall &&
                     null != y.channelId &&
@@ -195,13 +195,13 @@ n.d(
                             justify: c.A.Justify.END,
                             align: c.A.Align.CENTER,
                             children: [
-                                b || (0, r.f)()
+                                D || (0, r.f)()
                                     ? null
                                     : (0, i.jsx)(A.A, {
                                           className: T.BD,
                                           popoutOpen: !1,
                                           onOpenPopout: function () {
-                                              ((0, d.XJ)(D, d.OP.POPOUT, !0),
+                                              ((0, d.XJ)(b, d.OP.POPOUT, !0),
                                                   (0, s.A)({ onConfirm: () => (0, I.A)(t.id) }));
                                           },
                                           onClosePopout: g.FXj,

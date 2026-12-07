@@ -244,8 +244,8 @@ let S = window.DiscordNative,
     R = null,
     L = null,
     y = null,
-    b = {},
-    D = {};
+    D = {},
+    b = {};
 null != S &&
     ((R = S.app
         .getVersion()
@@ -303,9 +303,9 @@ function W(e) {
 }
 let Y = {
         requireModule(e) {
-            if (D.hasOwnProperty(e) && null != D[e]) return D[e];
+            if (b.hasOwnProperty(e) && null != b[e]) return b[e];
             let t = S.nativeModules.requireModule(e);
-            return ((D[e] = t), t);
+            return ((b[e] = t), t);
         },
         ensureModule: (e) =>
             p.isPlatformEmbedded
@@ -371,10 +371,10 @@ let Y = {
         },
         setObservedGamesCallback(e, t, n) {
             try {
-                b = {};
+                D = {};
                 let i = this.getDiscordUtils(),
                     { entries: r, idToApplicationId: a } = (0, h.uc)(e);
-                ((b = a),
+                ((D = a),
                     null != n && null != i.setProcessObserverUserId && i.setProcessObserverUserId(n),
                     i.setObservedGamesCallback2(r, function (e) {
                         return t(e.map((e) => (0, h.jt)(e, a)));
@@ -405,7 +405,7 @@ let Y = {
         },
         setCandidateGamesCallback(e) {
             this.getDiscordUtils().setCandidateGamesCallback((t) => {
-                e(t.map((e) => (0, h.jt)(e, b)));
+                e(t.map((e) => (0, h.jt)(e, D)));
             });
         },
         clearCandidateGamesCallback() {

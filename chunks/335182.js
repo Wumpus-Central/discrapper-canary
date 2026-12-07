@@ -88,12 +88,12 @@ var L = n(435558);
 function y(e) {
     return 1e3 * Math.floor(e / 1e3);
 }
-function b(e) {
+function D(e) {
     let t = (0, g.lQ)(e.clip);
     return { startMs: t + e.videoStartMs, endMs: t + e.videoEndMs };
 }
-function D(e) {
-    let { startMs: t, endMs: n } = b(e);
+function b(e) {
+    let { startMs: t, endMs: n } = D(e);
     return { srcStartMs: t, srcEndMs: n, label: e.label };
 }
 function v(e, t) {
@@ -688,7 +688,7 @@ function W(e) {
                                       let r = [...e],
                                           a = e
                                               .map((e, t) => {
-                                                  let { startMs: n, endMs: r } = b(e);
+                                                  let { startMs: n, endMs: r } = D(e);
                                                   return { id: t, score: i(n, r) };
                                               })
                                               .sort((e, t) => t.score - e.score),
@@ -710,7 +710,7 @@ function W(e) {
                               return {
                                   durationMs: (0, g.s_)(m, i.blendMs),
                                   resolved: m,
-                                  skipped: [...E, ...p, ...T.map(D)],
+                                  skipped: [...E, ...p, ...T.map(b)],
                                   requestedSectionCount: _.length,
                                   trimmedSectionCount: T.length,
                               };

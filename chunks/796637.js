@@ -26,8 +26,8 @@ var i = n(582128),
     L = n(774452);
 n(349828);
 var y = n(281405),
-    b = n(818348);
-let D = [l.Ay, C.A, o.A, p.A, d.Ay, u.A, _.A, f.A, h.A, m.A, g.Ay, T.Ay, S.Ay];
+    D = n(818348);
+let b = [l.Ay, C.A, o.A, p.A, d.Ay, u.A, _.A, f.A, h.A, m.A, g.Ay, T.Ay, S.Ay];
 function v(e) {
     let { limit: t, includeLoading: n } = e,
         i = C.A.getFavoriteChannels(),
@@ -69,11 +69,11 @@ function P(e) {
         let a = t.parentId;
         (a in p || (p[a] = []), p[a].push(r));
     }
-    function D(e, t) {
+    function b(e, t) {
         let { isCollapsed: i, isMuted: s } = t;
         return a()(e)
             .map((e) => {
-                if (!e.isPrivate() && !m.A.can(b.xB.VIEW_CHANNEL, e)) return null;
+                if (!e.isPrivate() && !m.A.can(D.xB.VIEW_CHANNEL, e)) return null;
                 let l = null != o && (o.id === e.id || d === e.id),
                     E = null != o && o.isThread() && o.parent_id === e.id,
                     f =
@@ -116,7 +116,7 @@ function P(e) {
             getShownChannelAndThreadIds: () => E.map((e) => e.id),
             isEmpty: () => 0 === E.length,
             get channelList() {
-                return (null == v && (v = D(E, this)), v);
+                return (null == v && (v = b(E, this)), v);
             },
         },
         M = (0, R.m_)(n)
@@ -140,7 +140,7 @@ function P(e) {
                     getShownChannelAndThreadIds: () => r.map((e) => e.id),
                     isEmpty: () => 0 === r.length,
                     get channelList() {
-                        return (null == l && (l = D(r, this)), l);
+                        return (null == l && (l = b(r, this)), l);
                     },
                 };
             })
@@ -226,9 +226,9 @@ n.d(
                 t();
                 let i = a().throttle(t, 100);
                 return (
-                    D.forEach((e) => e.addChangeListener(i)),
+                    b.forEach((e) => e.addChangeListener(i)),
                     () => {
-                        (i.cancel(), D.forEach((e) => e.removeChangeListener(i)));
+                        (i.cancel(), b.forEach((e) => e.removeChangeListener(i)));
                     }
                 );
             }, [e]),

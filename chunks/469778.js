@@ -40,7 +40,7 @@ function L(e) {
 function y(e) {
     return O(e.entitlement);
 }
-class b extends o.il {
+class D extends o.il {
     static displayName = "EntitlementStore";
     initialize() {
         this.syncWith([u.A], () => !0);
@@ -136,7 +136,7 @@ class b extends o.il {
         );
     }
 }
-let D = new b(d.h, {
+let b = new D(d.h, {
     ENTITLEMENT_FETCH_APPLICATION_START: function (e) {
         let { applicationId: t } = e;
         S.add(t);
@@ -184,4 +184,4 @@ let D = new b(d.h, {
         ((g = !1), (m = !1), (T = !1));
     },
 });
-n.d(t, {}, { A: D });
+n.d(t, {}, { A: b });
