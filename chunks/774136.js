@@ -994,7 +994,7 @@ function H(e) {
                         if (null == i) return;
                         let r = i.normalize(e.clientX, e.clientY);
                         if (null == r || null == K.current) return;
-                        if (e.altKey) {
+                        if (e.altKey || "ping" === er) {
                             ((J.current = { pointerId: e.pointerId }),
                                 e.currentTarget.setPointerCapture(e.pointerId),
                                 (function (e, i, r) {
