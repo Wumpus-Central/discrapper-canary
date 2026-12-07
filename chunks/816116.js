@@ -1,6 +1,6 @@
 let r, i;
 n.d(t, {
-    Ts: () => m,
+    Ts: () => O,
     tJ: () =>
         function* e(t) {
             for (let n of t)
@@ -28,7 +28,7 @@ n.d(t, {
     qg: () => A,
     IS: () => M,
 });
-var o = n(378448);
+var o = n(528122);
 function a() {
     return {
         __proto__: null,
@@ -39,7 +39,7 @@ function a() {
             },
             __wbg_String_8564e559799eccda: function (e, t) {
                 let n = b(String(f[t]), r.__wbindgen_export, r.__wbindgen_export2),
-                    i = y;
+                    i = I;
                 (c().setInt32(e + 4, i, !0), c().setInt32(e + 0, n, !0));
             },
             __wbg___wbindgen_is_string_90b56bc79aad6f6c: function (e) {
@@ -109,13 +109,13 @@ f.push(void 0, null, !0, !1);
 let d = f.length;
 function b(e, t, n) {
     if (void 0 === n) {
-        let n = I.encode(e),
+        let n = y.encode(e),
             r = t(n.length, 1) >>> 0;
         return (
             l()
                 .subarray(r, r + n.length)
                 .set(n),
-            (y = n.length),
+            (I = n.length),
             r
         );
     }
@@ -131,9 +131,9 @@ function b(e, t, n) {
     if (a !== r) {
         (0 !== a && (e = e.slice(a)), (i = n(i, r, (r = a + 3 * e.length), 1) >>> 0));
         let t = l().subarray(i + a, i + r);
-        ((a += I.encodeInto(e, t).written), (i = n(i, r, a, 1) >>> 0));
+        ((a += y.encodeInto(e, t).written), (i = n(i, r, a, 1) >>> 0));
     }
-    return ((y = a), i);
+    return ((I = a), i);
 }
 function w(e) {
     let t = f[e];
@@ -148,23 +148,23 @@ function p(e, t) {
         g.decode(l().subarray(e, e + t))
     );
 }
-let I = new TextEncoder();
-"encodeInto" in I ||
-    (I.encodeInto = function (e, t) {
-        let n = I.encode(e);
+let y = new TextEncoder();
+"encodeInto" in y ||
+    (y.encodeInto = function (e, t) {
+        let n = y.encode(e);
         return (t.set(n), { read: e.length, written: n.length });
     });
-let y = 0;
+let I = 0;
 function h(e, t) {
     return ((r = e.exports), (s = null), (u = null), r);
 }
-n(593034);
+n(462045);
 let N = !1,
-    O = null;
-function m() {
+    m = null;
+function O() {
     return N
         ? Promise.resolve()
-        : (O ??= (async function () {
+        : (m ??= (async function () {
               return (async function (e) {
                   if (void 0 !== r) return r;
                   (void 0 !== e &&
@@ -173,7 +173,7 @@ function m() {
                           : console.warn(
                                 "using deprecated parameters for the initialization function; pass a single object instead",
                             )),
-                      void 0 === e && (e = new URL(n(775702), n.b)));
+                      void 0 === e && (e = new URL(n(47355), n.b)));
                   let t = a();
                   ("string" == typeof e ||
                       ("function" == typeof Request && e instanceof Request) ||
@@ -224,7 +224,7 @@ function m() {
                   N = !0;
               },
               (e) => {
-                  throw ((O = null), e);
+                  throw ((m = null), e);
               },
           ));
 }
@@ -254,7 +254,7 @@ function A(e, t) {
             try {
                 let _ = r.__wbindgen_add_to_stack_pointer(-16),
                     s = b(e, r.__wbindgen_export, r.__wbindgen_export2),
-                    u = y;
+                    u = I;
                 r.parse(
                     _,
                     s,
@@ -281,7 +281,7 @@ function M(e, t) {
             try {
                 let _ = r.__wbindgen_add_to_stack_pointer(-16),
                     s = b(e, r.__wbindgen_export, r.__wbindgen_export2),
-                    u = y;
+                    u = I;
                 r.parseLossless(
                     _,
                     s,
