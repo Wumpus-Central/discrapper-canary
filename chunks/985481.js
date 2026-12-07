@@ -22,18 +22,18 @@ _.d(
         },
         LJ: function (e) {
             let t,
-                _ = (0, i.bG)([s.A], () => s.A.getClassification(e)),
-                a = (0, i.bG)([s.A], () => s.A.getClassificationRequestState(e)),
+                _ = (0, i.bG)([s.A], () => (null != e ? s.A.getClassification(e) : null)),
+                a = (0, i.bG)([s.A], () => (null != e ? s.A.getClassificationRequestState(e) : void 0)),
                 o = (0, i.bG)([s.A], () => s.A.getIsDsaEligible()),
                 c = (0, i.bG)([s.A], () => s.A.getIsAppealEligible());
             return (
                 (t = (0, A._g)(_)
-                    ? _.guild_metadata?.member_type === r.Z9.OWNER
+                    ? _?.guild_metadata?.member_type === r.Z9.OWNER
                         ? l.w$.GUILD_OWNER
                         : l.w$.GUILD_MEMBER
                     : l.w$.USER),
                 E.useEffect(() => {
-                    void 0 === _ && null == a && n.hH(e);
+                    null != e && void 0 === _ && null == a && n.hH(e);
                 }, [e, _, a]),
                 {
                     classification: _,

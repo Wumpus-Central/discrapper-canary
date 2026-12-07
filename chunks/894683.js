@@ -128,16 +128,15 @@ function k(i) {
 }
 var S = n(28863),
     L = n(308645),
-    T = n(652215),
-    P = n(949902);
-function f(i) {
+    T = n(949902);
+function P(i) {
     let { className: e, isDsaEligible: n, onClose: s, onNext: r, onBack: o } = i,
         d = (0, m.bG)([E.A], () => E.A.getAppealClassificationId()),
-        { classification: p } = (0, c.LJ)(d ?? ""),
+        { classification: p } = (0, c.LJ)(d),
         C = (0, _.eu)(p?.description),
         b = (0, m.bG)([E.A], () => E.A.getIsSubmitting()),
         k = (0, m.bG)([E.A], () => E.A.getAppealSignal()),
-        T = (0, m.bG)([E.A], () => E.A.getFreeTextAppealReason()),
+        P = (0, m.bG)([E.A], () => E.A.getFreeTextAppealReason()),
         [f, y] = a.useState(!1),
         [G, D] = a.useState(""),
         U = a.useCallback((i) => {
@@ -146,11 +145,11 @@ function f(i) {
         M = a.useCallback(async () => {
             if (null !== d)
                 try {
-                    (D(""), await L.Gf(d, k, T), r?.());
+                    (D(""), await L.Gf(d, k, P), r?.());
                 } catch (i) {
                     D((0, _.Tk)(i.body?.code));
                 }
-        }, [d, k, T, r]);
+        }, [d, k, P, r]);
     return (0, t.jsxs)(t.Fragment, {
         children: [
             (0, t.jsxs)(l.rQ, {
@@ -179,14 +178,14 @@ function f(i) {
                 scrollbarGutter: !1,
                 children: [
                     (0, t.jsx)("ul", {
-                        className: P.qI,
-                        children: [(0, _.l0)(k), T]
+                        className: T.qI,
+                        children: [(0, _.l0)(k), P]
                             .filter((i) => i.length > 0)
                             .map((i, e) =>
                                 (0, t.jsx)(
                                     "li",
                                     {
-                                        className: P.Aw,
+                                        className: T.Aw,
                                         children: (0, t.jsx)(g.E, {
                                             tag: "span",
                                             variant: "body-md/normal",
@@ -199,19 +198,19 @@ function f(i) {
                     }),
                     n &&
                         (0, t.jsx)("div", {
-                            className: P.DE,
+                            className: T.DE,
                             children: (0, t.jsx)(S.Anchor, {
                                 onClick: () => y((i) => !i),
                                 children: (0, t.jsx)(x.D, {
                                     variant: "heading-sm/medium",
                                     color: "text-link",
-                                    children: T.length > 0 ? I.intl.string(I.t.tnE3bZ) : I.intl.string(I.t.uoQFIp),
+                                    children: P.length > 0 ? I.intl.string(I.t.tnE3bZ) : I.intl.string(I.t.uoQFIp),
                                 }),
                             }),
                         }),
                     f &&
                         n &&
-                        (0, t.jsx)("div", { className: P.Kf, children: (0, t.jsx)(N.f, { value: T, onChange: U }) }),
+                        (0, t.jsx)("div", { className: T.Kf, children: (0, t.jsx)(N.f, { value: P, onChange: U }) }),
                     (0, t.jsx)("div", {
                         className: v.kU,
                         children: (0, t.jsx)(g.E, { variant: "body-md/semibold", children: C }),
@@ -219,7 +218,7 @@ function f(i) {
                     (0, t.jsx)(g.E, {
                         variant: "body-xs/medium",
                         color: "text-default",
-                        className: P.PJ,
+                        className: T.PJ,
                         children: I.intl.string(I.t["d6qgY/"]),
                     }),
                 ],
@@ -230,13 +229,13 @@ function f(i) {
                 children: [
                     "" !== G &&
                         (0, t.jsx)(g.E, {
-                            className: P.kc,
+                            className: T.kc,
                             variant: "body-lg/normal",
                             color: "text-feedback-critical",
                             children: G,
                         }),
                     (0, t.jsx)("div", {
-                        className: P.UD,
+                        className: T.UD,
                         children: (0, t.jsxs)(u.e, {
                             direction: "horizontal-reverse",
                             children: [
@@ -260,18 +259,19 @@ function f(i) {
         ],
     });
 }
-var y = n(26095),
-    G = n(331322),
-    D = n(129230),
-    U = n(335891);
+var f = n(26095),
+    y = n(331322),
+    G = n(129230),
+    D = n(335891),
+    U = n(652215);
 function M() {
     let i = (0, m.bG)([E.A], () => E.A.getAppealClassificationId()),
-        e = (0, c.LJ)(i ?? ""),
-        n = (0, U.K)(),
+        e = (0, c.LJ)(i),
+        n = (0, D.K)(),
         t = (0, m.bG)([E.A], () => E.A.getIsDsaEligible());
     return a.useCallback(
         (a) => {
-            D.default.track(T.HAw.SAFETY_HUB_ACTION, {
+            G.default.track(U.HAw.SAFETY_HUB_ACTION, {
                 action: a,
                 account_standing: n.state,
                 classification_ids: null != i ? [Number(i)] : null,
@@ -333,7 +333,7 @@ function H(i) {
                         className: R.f9,
                         children: I.intl.string(I.t["9BRc1N"]),
                     }),
-                    (0, t.jsxs)(G.B, {
+                    (0, t.jsxs)(y.B, {
                         direction: "vertical",
                         gap: 8,
                         children: [
@@ -415,7 +415,7 @@ function $(i) {
                         className: v.kU,
                         children: (0, t.jsx)(g.E, { variant: "body-md/semibold", children: j }),
                     }),
-                    (0, t.jsxs)(G.B, {
+                    (0, t.jsxs)(y.B, {
                         direction: "vertical",
                         gap: 8,
                         children: [
@@ -460,7 +460,7 @@ var Q = n(543870);
 function w(i) {
     let { classificationId: e, transitionState: n, initialSlide: o = C.yN.SPEED_BUMP, onClose: d } = i,
         [m, x] = a.useState(o),
-        { classification: g, isDsaEligible: p } = (0, c.LJ)(e ?? ""),
+        { classification: g, isDsaEligible: p } = (0, c.LJ)(e),
         N = g?.is_coppa || !1,
         u = g?.is_developer_classification || !1,
         h = g?.appeal_ingestion_type;
@@ -468,7 +468,7 @@ function w(i) {
         x(o);
     }, [x, o]);
     let j = a.useCallback(() => {
-            (y.A.close(), d());
+            (f.A.close(), d());
         }, [d]),
         A = a.useCallback(() => {
             let i = C.A8[m]?.next;
@@ -514,7 +514,7 @@ function w(i) {
                         id: C.yN.CONFIRM_SUBMISSION,
                         impressionName: s.ImpressionNames.APPEAL_INGESTION_CONFIRM_SUBMISSION,
                         impressionProperties: C.nY,
-                        children: (0, t.jsx)(f, { isDsaEligible: p, onClose: j, onNext: A, onBack: E }),
+                        children: (0, t.jsx)(P, { isDsaEligible: p, onClose: j, onNext: A, onBack: E }),
                     }),
                     (0, t.jsx)(r.q, {
                         id: C.yN.REQUEST_SENT,
