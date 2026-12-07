@@ -33,8 +33,8 @@ n.d(
                     mountPoints: C,
                 } = s.useContext(u),
                 v = s.useRef(null),
-                N = s.useRef(null),
-                A = s.useRef(void 0);
+                A = s.useRef(null),
+                N = s.useRef(void 0);
             (s.useEffect(() => {
                 m();
             }, [m]),
@@ -50,7 +50,7 @@ n.d(
             let y = s.useCallback(
                 (e) => {
                     let { height: t } = e;
-                    A.current !== t && (m(), (A.current = t));
+                    N.current !== t && (m(), (N.current = t));
                 },
                 [m],
             );
@@ -70,7 +70,7 @@ n.d(
                                                 position: "absolute",
                                                 opacity: (0, o.a)(h.to({ range: [0, 1], output: [1, 0] })),
                                             },
-                                            children: t(N),
+                                            children: t(A),
                                         }),
                                         j,
                                     ),
@@ -81,13 +81,13 @@ n.d(
                                                 position: "absolute",
                                                 opacity: (0, o.a)(h.to({ range: [0, 1], output: [0, 1] })),
                                             },
-                                            children: t(N),
+                                            children: t(A),
                                         }),
                                         j,
                                     ),
                             ],
                         }))
-                      : "collapsed" === c && (g = (0, r.createPortal)(t(N), j)),
+                      : "collapsed" === c && (g = (0, r.createPortal)(t(A), j)),
                 (0, l.jsxs)("div", {
                     style: { opacity: +((null == g && "collapsed" === c) || null == j) },
                     ref: p,

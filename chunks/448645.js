@@ -4,7 +4,7 @@
     XN: () => e6,
     mH: () => e$,
     qn: () => eV,
-    Ay: () => e4,
+    Ay: () => e8,
     pb: () => W,
     _e: () => eh,
     re: () => eM,
@@ -1214,7 +1214,7 @@ function e6(e) {
 function e5(e) {
     return null == e ? 0 : Math.max((0, N.m_)(new Date(), new Date(e)), 0);
 }
-let e4 = Object.freeze({
+let e8 = Object.freeze({
     isNewUser: function (e) {
         return null != e && Date.now() - e.createdAt.getTime() < 2592e6;
     },

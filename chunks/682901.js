@@ -9,7 +9,7 @@ n.d(t, {
     TG: () => e1,
     pd: () => tr,
     i_: () => eO,
-    XE: () => e4,
+    XE: () => e8,
     ON: () => eF,
     Ff: () => q,
     NL: () => tA,
@@ -86,7 +86,7 @@ n.d(t, {
     lA: () => eH,
     OO: () => ej,
     Bu: () => ee,
-    uP: () => e8,
+    uP: () => e4,
     Kq: () => e7,
     WT: () => X,
     hd: () => J,
@@ -670,14 +670,14 @@ var e6 =
         (E.PRESET = "preset"),
         E),
     e5 = (((A = {}).FREE = "free"), (A.PREMIUM_STANDARD = "premium-standard"), A);
-let e4 = {
+let e8 = {
     "1024422698568122368": 16,
     "511651876987469824": 16,
     "511651885459963904": 16,
     "944037208325619722": 8,
     "642251038925127690": 5,
 };
-var e8 =
+var e4 =
     (((f = {}).HIGH_STREAMING_QUALITY = "high_streaming_quality"),
     (f.MID_STREAMING_QUALITY = "mid_streaming_quality"),
     f);

@@ -562,7 +562,7 @@ function eH(e) {
 }
 function ej() {
     let e = eP,
-        t = e4();
+        t = e8();
     if (null == e || eU === e || null != ev || null != c || t?.setOnTop == null || (null != g && eC(g))) return;
     let n = l.get(e),
         i = n?.inputTarget,
@@ -598,7 +598,7 @@ function eW() {
             ew++,
             ek.clear(),
             t &&
-                e4()
+                e8()
                     ?.setOnTop?.(n, !1)
                     .catch((e) => s.warn(`frame view ${n} could not go back under`, e)),
             e)
@@ -636,7 +636,7 @@ function eK() {
     e$(
         null == ev &&
             (function () {
-                let e = e4();
+                let e = e8();
                 if (null == e) return !1;
                 let t = !1;
                 for (let [n, i] of l) {
@@ -689,7 +689,7 @@ function eq() {
 }
 function eQ() {
     c = null;
-    let e = e4();
+    let e = e8();
     if (null == e) return !1;
     let t = [],
         n = !1;
@@ -929,10 +929,10 @@ let e0 = ["left", "middle", "right"],
     e3 = null,
     e6 = new Map(),
     e5 = 1;
-function e4() {
+function e8() {
     return window.DiscordNative?.frameView ?? null;
 }
-function e8(e, t) {
+function e4(e, t) {
     let n = Math.max(e.x, t.left),
         i = Math.max(e.y, t.top);
     return {
@@ -950,10 +950,10 @@ function e7(e) {
         { devicePixelRatio: i } = window;
     if (!e.checkVisibility({ opacityProperty: !0, visibilityProperty: !0 }))
         return { frame: n, clip: null, devicePixelRatio: i };
-    let r = e8(n, { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight });
+    let r = e4(n, { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight });
     for (let t = e.parentElement; null != t && r.width > 0; t = t.parentElement) {
         let { overflowX: e, overflowY: n } = getComputedStyle(t);
-        ("visible" !== e || "visible" !== n) && (r = e8(r, t.getBoundingClientRect()));
+        ("visible" !== e || "visible" !== n) && (r = e4(r, t.getBoundingClientRect()));
     }
     return {
         frame: n,
@@ -994,7 +994,7 @@ n.d(
     {},
     {
         FO: function (e) {
-            let t = e4(),
+            let t = e8(),
                 n = tn(e);
             return null != n && t?.openDevTools != null && (ti ??= t.canOpenDevTools?.() === !0)
                 ? async () => {
@@ -1024,11 +1024,11 @@ n.d(
             return null;
         },
         H9: function () {
-            return null != e4();
+            return null != e8();
         },
         KQ: $,
         oe: function (e, t) {
-            let n = e4(),
+            let n = e8(),
                 i = tn(e);
             return null == n || null == i ? null : n.capture(i, t);
         },
@@ -1040,7 +1040,7 @@ n.d(
             return null != tn(e);
         },
         xW: function (e, t, n, r, d) {
-            let c = e4();
+            let c = e8();
             if (null == c || e.ownerDocument !== document) return null;
             (null == k &&
                 ((F = V()),

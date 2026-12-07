@@ -15,8 +15,8 @@ var l = n(477900),
     h = n(971649),
     C = n(574112),
     v = n(557637),
-    N = n(398025),
-    A = n(321538),
+    A = n(398025),
+    N = n(321538),
     y = n(139210),
     j = n(568329),
     g = n(165862),
@@ -78,7 +78,7 @@ function U(e) {
                             id: "display-disclosure",
                             label: M.intl.string(M.t.GcsZKJ),
                             action: function () {
-                                (0, A.Zc)(r, {
+                                (0, N.Zc)(r, {
                                     content: m.uF.QUEST_BAR_V2,
                                     ctaContent: f.Cy.CONTEXT_MENU_OPEN_DISCLOSURE,
                                     impressionId: a(),
@@ -140,8 +140,8 @@ function w(e) {
 var O = n(241762);
 n(272111);
 var F = n(652215),
-    k = n(886030);
-function L() {
+    L = n(886030);
+function k() {
     let e = (0, Q.o5)(),
         t = (0, Q.Q8)(e),
         n = (0, h.wW)(),
@@ -156,7 +156,7 @@ function L() {
         } = (0, O.H)(),
         { productIcon: I } = e,
         P = s.useCallback(() => {
-            (0, A.Zc)(t, {
+            (0, N.Zc)(t, {
                 content: m.uF.QUEST_BAR_V2,
                 ctaContent: f.Cy.OPEN_DISCLOSURE,
                 sourceQuestContent: m.uF.QUEST_BAR_V2,
@@ -174,11 +174,11 @@ function L() {
             );
         }, [e.cta, e.id, n]);
     return (0, l.jsxs)(y.A, {
-        className: k.bU,
+        className: L.bU,
         children: [
-            (0, l.jsx)(y.h, { className: k.Tu }),
+            (0, l.jsx)(y.h, { className: L.Tu }),
             (0, l.jsxs)(i.animated.div, {
-                className: k.W2,
+                className: L.W2,
                 style: {
                     marginInlineStart: r.to({ range: [0, 1], output: [4, 0] }).to((e) => `${e}px`),
                     transform: r.to({ range: [0, 1], output: [b / 2 - 24 - 6, 0] }).to((e) => `translateY(${e}px)`),
@@ -187,9 +187,9 @@ function L() {
                     null != I &&
                         (0, l.jsx)(u.D, {
                             onClick: B,
-                            className: a()(k.iY, k.vk, { [k.wm]: T && _ }),
+                            className: a()(L.iY, L.vk, { [L.wm]: T && _ }),
                             children: (0, l.jsx)(i.animated.div, {
-                                className: k.U$,
+                                className: L.U$,
                                 style: {
                                     transform: r.to({ range: [0, 1], output: [1, 0.75] }).to((e) => `scale(${e})`),
                                 },
@@ -202,13 +202,13 @@ function L() {
                                             alt: e.advertiserName,
                                             width: 32,
                                             height: 32,
-                                            className: k.Q1,
+                                            className: L.Q1,
                                         }),
                                 }),
                             }),
                         }),
                     (0, l.jsxs)("div", {
-                        className: k.cA,
+                        className: L.cA,
                         children: [
                             (0, l.jsx)(c.N, {
                                 theme: F.NJ8.DARK,
@@ -216,21 +216,21 @@ function L() {
                                 children: (t) =>
                                     (0, l.jsx)(i.animated.div, {
                                         "aria-hidden": !0,
-                                        className: a()(t, k.it),
-                                        style: { opacity: (0, N.a)(r.to({ range: [0, 1], output: [1, 0] })) },
+                                        className: a()(t, L.it),
+                                        style: { opacity: (0, A.a)(r.to({ range: [0, 1], output: [1, 0] })) },
                                         children: (0, l.jsx)(d.E, {
                                             variant: "body-sm/medium",
                                             color: "text-strong",
                                             lineClamp: 2,
-                                            className: k.Pq,
+                                            className: L.Pq,
                                             children: e.productName,
                                         }),
                                     }),
                             }),
                             (0, l.jsx)(y.h, {
-                                className: k.OO,
+                                className: L.OO,
                                 children: (0, l.jsx)(u.D, {
-                                    className: a()(k.y8, k.RK),
+                                    className: a()(L.y8, L.RK),
                                     onClick: P,
                                     children: (0, l.jsx)(d.E, {
                                         color: "text-overlay-light",
@@ -245,7 +245,7 @@ function L() {
                 ],
             }),
             (0, l.jsx)(y.h, {
-                className: k.jd,
+                className: L.jd,
                 children: (0, l.jsx)(w, {
                     onOpen: g,
                     onClose: R,
@@ -253,12 +253,12 @@ function L() {
                     children: (e) =>
                         (0, l.jsx)(u.D, {
                             ...e,
-                            className: a()(k.oz, k.rb),
+                            className: a()(L.oz, L.rb),
                             "aria-label": M.intl.string(M.t.DEoVWZ),
                             children: (0, l.jsx)(p.MoreHorizontalIcon, {
                                 size: "md",
                                 color: "currentColor",
-                                className: a()(k.Bx, k.ON),
+                                className: a()(L.Bx, L.ON),
                             }),
                         }),
                 }),
@@ -271,10 +271,10 @@ var D = n(984827),
     W = n(534514),
     Y = n(43990),
     q = n(775602),
-    X = n(486470),
-    H = n(500180),
-    K = n(792620),
-    G = n(192308),
+    G = n(486470),
+    X = n(500180),
+    H = n(792620),
+    K = n(192308),
     $ = n(415441),
     z = n(419403);
 function Z(e) {
@@ -301,8 +301,8 @@ let es =
 function ea() {
     let e = (0, Q.o5)(),
         { imagePreview: t, productName: r, videoDurationSeconds: u } = e,
-        p = (0, X.IW)(e, D.x.LANDSCAPE),
-        { isExpanded: C, isExpansionAnimationComplete: A, collapsedHeight: y } = (0, O.H)(),
+        p = (0, G.IW)(e, D.x.LANDSCAPE),
+        { isExpanded: C, isExpansionAnimationComplete: N, collapsedHeight: y } = (0, O.H)(),
         { expansionSpring: g } = s.useContext(j.PW),
         R = (0, h.wW)(),
         E = (0, V.bG)([q.Ay], () => q.Ay.useReducedMotion),
@@ -311,7 +311,7 @@ function ea() {
         B = !E || T,
         S = s.useMemo(() => {
             let e = u ?? 0;
-            return e <= 0 ? M.intl.string(M.t.kfks9Y) : (0, H.AF)((0, K.X3)({ progressSeconds: 0, targetSeconds: e }));
+            return e <= 0 ? M.intl.string(M.t.kfks9Y) : (0, X.AF)((0, H.X3)({ progressSeconds: 0, targetSeconds: e }));
         }, [u]),
         U = s.useCallback(() => {
             ((0, b.r)({
@@ -326,7 +326,7 @@ function ea() {
                 (function (e) {
                     let { bounty: t, sourceQuestContent: s } = e,
                         r = performance.now();
-                    (0, G.mM)(
+                    (0, K.mM)(
                         async () => {
                             let { default: e } = await Promise.all([
                                 n.e(974119),
@@ -345,9 +345,9 @@ function ea() {
                     );
                 })({ bounty: e, sourceQuestContent: m.uF.QUEST_BAR_V2 }));
         }, [e, R]),
-        w = C && A,
-        k = !C || A,
-        L = w || E ? (0, x.UX)(es, { format: "webp" }) : es;
+        w = C && N,
+        L = !C || N,
+        k = w || E ? (0, x.UX)(es, { format: "webp" }) : es;
     return (0, l.jsxs)("div", {
         className: en.rf,
         onMouseEnter: () => {
@@ -362,7 +362,7 @@ function ea() {
                 children: [
                     (0, l.jsxs)(i.animated.div, {
                         className: en.Tj,
-                        style: { opacity: (0, N.a)(g.to({ range: [0, 1], output: [0, 1] })) },
+                        style: { opacity: (0, A.a)(g.to({ range: [0, 1], output: [0, 1] })) },
                         children: [
                             null != t &&
                                 (0, l.jsx)(v._M, {
@@ -385,18 +385,18 @@ function ea() {
                     }),
                     (0, l.jsx)(i.animated.div, {
                         className: en.PY,
-                        style: { top: y, opacity: (0, N.a)(g.to({ range: [0, 1], output: [1, 0] })) },
+                        style: { top: y, opacity: (0, A.a)(g.to({ range: [0, 1], output: [1, 0] })) },
                         children: (0, l.jsx)(Z, { isAnimated: !w }),
                     }),
                     (0, l.jsx)(i.animated.div, {
                         className: en.ch,
-                        style: { opacity: (0, N.a)(g.to({ range: [0, 1], output: [1, 0] })) },
-                        children: (0, l.jsx)("img", { src: L, alt: "", className: en.QF }),
+                        style: { opacity: (0, A.a)(g.to({ range: [0, 1], output: [1, 0] })) },
+                        children: (0, l.jsx)("img", { src: k, alt: "", className: en.QF }),
                     }),
                 ],
             }),
             (0, l.jsx)("div", { className: en.tV }),
-            (C || !A) && (0, l.jsx)(Z, { className: en.dq, isAnimated: !0 }),
+            (C || !N) && (0, l.jsx)(Z, { className: en.dq, isAnimated: !0 }),
             (0, l.jsx)(J.T, {
                 children: (0, l.jsx)(c.N, {
                     theme: F.NJ8.DARK,
@@ -442,7 +442,7 @@ function ea() {
                                     ],
                                 }),
                                 (0, l.jsx)("div", {
-                                    className: a()({ [en._o]: !k }),
+                                    className: a()({ [en._o]: !L }),
                                     children: (0, l.jsx)(Y.$, {
                                         variant: "primary",
                                         size: "md",
@@ -460,5 +460,5 @@ function ea() {
 }
 var ei = n(742860);
 function eo() {
-    return (0, l.jsx)(ei.A, { layoutVariant: "inset", header: (0, l.jsx)(L, {}), children: (0, l.jsx)(ea, {}) });
+    return (0, l.jsx)(ei.A, { layoutVariant: "inset", header: (0, l.jsx)(k, {}), children: (0, l.jsx)(ea, {}) });
 }
