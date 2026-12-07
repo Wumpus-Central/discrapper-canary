@@ -3157,6 +3157,7 @@ class io {
     prevScrollTop = null;
     anchorTimeout = null;
     initialScrollTop = null;
+    restoreSavedScroll = !1;
     acking = !1;
     scrollCounter = 0;
     offsetHeightCache = 0;
@@ -3174,6 +3175,8 @@ class io {
             let t = lZ.A.isAtBottom(e.channel.id);
             ((this.pinned = t ?? !0),
                 (this.initialScrollTop = t ? null : (lZ.A.getChannelDimensions(e.channel.id)?.scrollTop ?? null)));
+            let n = (0, e3.JK)().location.state;
+            this.restoreSavedScroll = n?.restoreSavedScroll === !0;
         }
     }
     isReady() {
@@ -3603,6 +3606,7 @@ class io {
         null != t
             ? this.scrollToMessage({ jumpTargetId: t, animate: !1, onJumpComplete: this.props.messages.onJumpComplete })
             : this.props.hasUnreads &&
+                !(this.restoreSavedScroll && null != e) &&
                 this.props.channel.type !== el.rbe.GUILD_VOICE &&
                 this.props.channel.type !== el.rbe.GUILD_STAGE_VOICE
               ? this.scrollToNewMessages()
