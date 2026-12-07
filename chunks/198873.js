@@ -201,15 +201,16 @@ var ey = n(232554),
     eE = n(881957),
     eb = n(5463),
     eC = n(129537),
-    eN = n(127242),
-    eO = n(968898),
-    e_ = n(481484),
-    eD = n(545807),
-    eI = n(652215),
-    eS = n(313855),
-    ej = n(645280);
-let ek = [],
-    eT = i.memo(function (e) {
+    eN = n(302614),
+    eO = n(127242),
+    e_ = n(968898),
+    eD = n(481484),
+    eI = n(545807),
+    eS = n(652215),
+    ej = n(313855),
+    ek = n(645280);
+let eT = [],
+    eP = i.memo(function (e) {
         let {
                 widget: t,
                 renderWidget: n,
@@ -218,29 +219,30 @@ let ek = [],
                 resizeValidation: u,
                 containerRenderGate: d,
                 inGameVisibility: c,
-                className: f,
-                dragContainerClassName: m,
+                supportsInteractionWhenLocked: f,
+                className: m,
+                dragContainerClassName: p,
             } = e,
-            p = (0, l.bG)([h.A], () => h.A.getWidgetConfig(t.type), [t.type]),
-            v = (0, eO.RE)(t.id, 7e3),
-            w = (0, e_.A)(),
-            [b, C] = i.useState(() => d?.stores ?? ek);
+            v = (0, l.bG)([h.A], () => h.A.getWidgetConfig(t.type), [t.type]),
+            w = (0, e_.RE)(t.id, 7e3),
+            b = (0, eD.A)(),
+            [C, N] = i.useState(() => d?.stores ?? eT);
         (0, o.Ay)(() => {
-            C(d?.stores ?? ek);
+            N(d?.stores ?? eT);
         });
-        let N = (0, l.bG)(b, () => d?.shouldRender({ widget: t, locked: w }) ?? !0, [d, w, t]),
-            [O] = i.useState(() => c?.stores ?? ek),
-            _ = (0, l.bG)(O, () => c?.isShownInGame(t) ?? t.pinned, [c, t]),
-            D = (0, eD.A)(),
-            I = (0, l.bG)([g.A], () => g.A.windowSize((0, A.Q2)(D))),
-            S = i.useCallback((e, t, n, r, i) => {
-                let l = g.A.windowSize((0, A.Q2)((0, eD.b)())),
+        let O = (0, l.bG)(C, () => d?.shouldRender({ widget: t, locked: b }) ?? !0, [d, b, t]),
+            [_] = i.useState(() => c?.stores ?? eT),
+            D = (0, l.bG)(_, () => c?.isShownInGame(t) ?? t.pinned, [c, t]),
+            I = (0, eI.A)(),
+            S = (0, l.bG)([g.A], () => g.A.windowSize((0, A.Q2)(I))),
+            j = i.useCallback((e, t, n, r, i) => {
+                let l = g.A.windowSize((0, A.Q2)((0, eI.b)())),
                     s = (0, eb.NO)(n, l),
                     o = (0, eb.R9)(r, l);
                 ((0, ew.uD)(t), (0, ew.Ju)({ widgetId: t, anchor: s, size: o }));
                 let a = e === eC.P.MOVE,
                     u = (0, eb.Ly)(n, l.width, l.height, i.width, i.height);
-                (0, x.g)(eI.HAw.OVERLAY_LAYOUT_UPDATED, {
+                (0, x.g)(eS.HAw.OVERLAY_LAYOUT_UPDATED, {
                     was_resized: !a,
                     was_dragged: a,
                     widget_type: h.A.getWidgetType(t),
@@ -252,110 +254,120 @@ let ek = [],
                     widget_top: u.top,
                 });
             }, []),
-            j = i.useCallback((e) => {
+            k = i.useCallback((e) => {
                 (0, ew.uD)(e);
             }, []),
-            { id: k, zIndex: T, size: P, anchor: R, minSize: L } = t,
-            M = i.useMemo(() => (0, eb.fd)(P, I), [P, I]),
-            G = (0, eb.Nv)(R, I),
-            { resizeX: U, resizeY: K, dragAnywhere: B, constrainAutoSizeToExplicitResizeEvents: W } = p ?? {},
-            F = !w,
-            H = _ || !w,
-            V = i.useMemo(() => ({ minX: 0, minY: 0, maxX: I.width, maxY: I.height }), [I]),
-            Y = i.useCallback(
-                (e) => n({ ...e, widget: t, dragging: null != e.dragOperation, className: f }),
-                [t, n, f],
-            ),
-            z = null != p && p.layoutPolicy !== eE.X.DEBUG,
+            { id: T, zIndex: P, size: R, anchor: L, minSize: M } = t,
+            G = i.useMemo(() => (0, eb.fd)(R, S), [R, S]),
+            U = (0, eb.Nv)(L, S),
+            { resizeX: K, resizeY: B, dragAnywhere: W, constrainAutoSizeToExplicitResizeEvents: F } = v ?? {},
+            H = !b,
+            V = D || !b,
+            Y = !0 === f && b && D && t.interactiveWhenLocked,
+            z = i.useMemo(() => ({ minX: 0, minY: 0, maxX: S.width, maxY: S.height }), [S]),
             J = i.useCallback(
+                (e) => {
+                    let i = n({
+                        ...e,
+                        widget: t,
+                        interactiveWhenLocked: Y,
+                        dragging: null != e.dragOperation,
+                        className: m,
+                    });
+                    return !0 !== f ? i : (0, r.jsx)(eN.A, { observe: Y, expireAfterMs: 0, children: i });
+                },
+                [t, n, m, Y, f],
+            ),
+            $ = null != v && v.layoutPolicy !== eE.X.DEBUG,
+            X = i.useCallback(
                 (e) =>
-                    null != s || null != a || z
+                    null != s || null != a || $
                         ? (0, r.jsxs)("div", {
-                              className: E()(ej.vJ, v && ej.vw),
+                              className: E()(ek.vJ, w && ek.vw),
                               children: [
                                   s?.(t),
                                   a?.(t, e),
-                                  z
-                                      ? (0, r.jsx)(eO.hM, {
-                                            label: em.intl.string(eS.default.uF5NtC),
+                                  $
+                                      ? (0, r.jsx)(e_.hM, {
+                                            label: em.intl.string(ej.default.uF5NtC),
                                             onClick: () => (0, ew.sx)([t.id], !0),
                                         })
                                       : null,
                               ],
                           })
                         : null,
-                [t, s, v, a, z],
+                [t, s, w, a, $],
             ),
-            $ = (0, l.bG)([eN.A], () => eN.A.hasRenderDebugMode(y.x7.WidgetAreas)),
-            X = i.useMemo(() => {
+            Q = (0, l.bG)([eO.A], () => eO.A.hasRenderDebugMode(y.x7.WidgetAreas)),
+            q = i.useMemo(() => {
                 if (null != u) return (e) => u({ ...e, widget: t });
             }, [u, t]);
-        return N
+        return O
             ? (0, r.jsx)(eC.A, {
-                  className: E()({ [ej.Yz]: $, [ej.xu]: $ && !_, [ej.E]: $ && _ }, m),
-                  id: k,
-                  size: M,
-                  anchor: G,
-                  container: V,
-                  minSize: L ?? { width: 0, height: 0 },
-                  hidden: !H,
-                  locked: w,
-                  resizeX: U ?? !1,
-                  resizeY: K ?? !1,
-                  style: { zIndex: T },
-                  dragAnywhere: B ?? !1,
-                  constrainAutoSizeToExplicitResizeEvents: W ?? !1,
-                  active: F,
-                  onUpdate: S,
-                  onClick: j,
-                  targetWindow: D,
-                  forceShowExtras: v,
-                  renderExtras: J,
-                  resizeValidation: X,
-                  children: Y,
+                  className: E()({ [ek.Yz]: Q, [ek.xu]: Q && !D, [ek.E]: Q && D }, p),
+                  id: T,
+                  size: G,
+                  anchor: U,
+                  container: z,
+                  minSize: M ?? { width: 0, height: 0 },
+                  hidden: !V,
+                  locked: b,
+                  resizeX: K ?? !1,
+                  resizeY: B ?? !1,
+                  style: { zIndex: P },
+                  dragAnywhere: W ?? !1,
+                  constrainAutoSizeToExplicitResizeEvents: F ?? !1,
+                  active: H,
+                  onUpdate: j,
+                  onClick: k,
+                  targetWindow: I,
+                  forceShowExtras: w,
+                  renderExtras: X,
+                  resizeValidation: q,
+                  children: J,
               })
             : null;
     });
-var eP = n(415173),
-    eR = n(644434);
-function eL(e) {
+var eR = n(415173),
+    eL = n(644434);
+function eM(e) {
     return e.widget.id;
 }
-function eM(e, t, n, i) {
-    return n === ey.wL.YEETED ? null : (0, r.jsx)(eT, { ...t, transitionState: n, cleanUp: i }, e);
+function eG(e, t, n, i) {
+    return n === ey.wL.YEETED ? null : (0, r.jsx)(eP, { ...t, transitionState: n, cleanUp: i }, e);
 }
-let eG = [];
-function eU() {
+let eU = [];
+function eK() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : h.A,
         t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : ev.A,
-        n = e.getLayout(eR.GJ);
-    if (null == n) return eG;
+        n = e.getLayout(eL.GJ);
+    if (null == n) return eU;
     let r = [];
     for (let i of n.widgets) {
         let n = e.getWidget(i);
         if (null == n || n.hidden) continue;
-        let l = eP.A[n.type];
+        let l = eR.A[n.type];
         null != l &&
             (null == l.predicate || l.predicate()) &&
             (t.isOverlayWidgetDisabled(n.type) || r.push({ widget: n, ...l }));
     }
     return r;
 }
-let eK = i.memo(function (e) {
+let eB = i.memo(function (e) {
     let { className: t } = e,
-        n = (0, eD.A)(),
+        n = (0, eI.A)(),
         s = (0, l.bG)([g.A], () => g.A.windowSize((0, A.Q2)(n))),
-        o = (0, l.bG)([h.A, ev.A], () => eU(h.A, ev.A), [], ex.VC),
+        o = (0, l.bG)([h.A, ev.A], () => eK(h.A, ev.A), [], ex.VC),
         a = i.useCallback((e) => (0, r.jsx)("div", { className: t, style: s, children: e }), [t, s]);
-    return (0, r.jsx)(ey.F, { items: o, renderItem: eM, getItemKey: eL, wrapChildren: a });
+    return (0, r.jsx)(ey.F, { items: o, renderItem: eG, getItemKey: eM, wrapChildren: a });
 });
-var eB = n(222506);
-let eW = new Set(["shift", "ctrl", "control", "alt", "meta", "os"]);
-function eF(e) {
+var eW = n(222506);
+let eF = new Set(["shift", "ctrl", "control", "alt", "meta", "os"]);
+function eH(e) {
     let { keyCode: t, shiftKey: n, metaKey: r, altKey: i, ctrlKey: l } = e;
     return { keyCode: t, shiftKey: n, metaKey: r, altKey: i, ctrlKey: l };
 }
-function eH(e, t) {
+function eV(e, t) {
     return (
         e.keyCode === t.keyCode &&
         e.shiftKey === t.shiftKey &&
@@ -364,8 +376,7 @@ function eH(e, t) {
         e.ctrlKey === t.ctrlKey
     );
 }
-var eV = n(302614),
-    eY = n(592598),
+var eY = n(592598),
     ez = n(237984),
     eJ = n(394072),
     e$ = n(667419),
@@ -381,7 +392,7 @@ let e2 = i.memo(function () {
         i = (0, l.bG)([X.A], () => X.A.getChannel(n), [n]),
         s = i?.getGuildId();
     return e && null != i
-        ? (0, r.jsx)(eV.A, {
+        ? (0, r.jsx)(eN.A, {
               className: e1.k,
               children: (0, r.jsx)(eq.A, {
                   width: e0.ed.width,
@@ -409,17 +420,17 @@ var e3 = n(934058),
     tt = n(155037),
     tn = n(331322),
     tr = n(255324);
-let ti = Array.from(new Set(Object.values(eP.A).flatMap((e) => e?.containerRenderGate?.stores ?? []))),
+let ti = Array.from(new Set(Object.values(eR.A).flatMap((e) => e?.containerRenderGate?.stores ?? []))),
     tl = [h.A, ev.A, ...ti];
 function ts(e) {
     let { onBrowse: t } = e;
     return (0, l.bG)(tl, () =>
-        eU(h.A, ev.A).every((e) => {
+        eK(h.A, ev.A).every((e) => {
             let { widget: t, containerRenderGate: n } = e;
             return n?.shouldRender({ widget: t, locked: !1 }) === !1;
         }),
     )
-        ? (0, r.jsx)(eV.A, {
+        ? (0, r.jsx)(eN.A, {
               className: tr.p$,
               children: (0, r.jsxs)(tn.B, {
                   align: "center",
@@ -434,19 +445,19 @@ function ts(e) {
                               (0, r.jsx)(ea.D, {
                                   variant: "heading-lg/semibold",
                                   color: "text-strong",
-                                  children: em.intl.string(eS.default.Fgbxdv),
+                                  children: em.intl.string(ej.default.Fgbxdv),
                               }),
                               (0, r.jsx)(ei.E, {
                                   variant: "body-md/normal",
                                   color: "text-muted",
-                                  children: em.intl.string(eS.default.Flw3aW),
+                                  children: em.intl.string(ej.default.Flw3aW),
                               }),
                           ],
                       }),
                       (0, r.jsx)(O.$, {
                           variant: "overlay-primary",
                           icon: _.WidgetsIcon,
-                          text: em.intl.string(eS.default["Qk/rJB"]),
+                          text: em.intl.string(ej.default["Qk/rJB"]),
                           onClick: t,
                       }),
                   ],
@@ -475,9 +486,9 @@ function tf(e) {
         e,
         async () => {
             let { default: e } = await n.e(386437).then(n.bind(n, 171300));
-            return (t) => (0, r.jsx)(e, { ...t, layoutId: eR.GJ, version: 4 });
+            return (t) => (0, r.jsx)(e, { ...t, layoutId: eL.GJ, version: 4 });
         },
-        { context: eI.BRT.OVERLAY },
+        { context: eS.BRT.OVERLAY },
     );
 }
 let tg = i.memo(function (e) {
@@ -488,12 +499,12 @@ let tg = i.memo(function (e) {
             className: E()(tu.LK, { [tu.Zo]: !i, [tu.vZ]: i }),
             onMouseDown: (e) => {
                 let { currentTarget: t, target: r, button: i } = e;
-                i === eI.hE4.PRIMARY && t === r && n();
+                i === eS.hE4.PRIMARY && t === r && n();
             },
             onContextMenu: tf,
             children: i
                 ? null
-                : (0, r.jsxs)(eV.A, {
+                : (0, r.jsxs)(eN.A, {
                       className: tu.BE,
                       children: [
                           (0, r.jsxs)(N.e, {
@@ -503,7 +514,7 @@ let tg = i.memo(function (e) {
                                       "data-testid": "overlay-widgets-browse-button",
                                       variant: l ? "overlay-primary" : "overlay-secondary",
                                       icon: _.WidgetsIcon,
-                                      text: em.intl.string(eS.default["Qk/rJB"]),
+                                      text: em.intl.string(ej.default["Qk/rJB"]),
                                       "aria-expanded": l,
                                       onClick: s,
                                   }),
@@ -511,7 +522,7 @@ let tg = i.memo(function (e) {
                                       "data-testid": "overlay-widgets-hide-all-button",
                                       variant: "overlay-secondary",
                                       icon: D.EyeSlashIcon,
-                                      text: em.intl.string(eS.default.MpBSOt),
+                                      text: em.intl.string(ej.default.MpBSOt),
                                       onClick: e$.ff,
                                   }),
                                   (0, r.jsx)(O.$, {
@@ -525,7 +536,7 @@ let tg = i.memo(function (e) {
                           }),
                           (0, r.jsx)(es, {
                               "data-testid": "overlay-report-button",
-                              onClick: () => (0, ez.b)(R.A.OVERLAY, eI.BRT.OVERLAY),
+                              onClick: () => (0, ez.b)(R.A.OVERLAY, eS.BRT.OVERLAY),
                               IconComponent: S.FlagIcon,
                           }),
                           (0, r.jsx)(es, {
@@ -541,7 +552,7 @@ let tg = i.memo(function (e) {
     tm = i.memo(function (e) {
         let { locked: t, focused: n } = e;
         return t && n
-            ? (0, r.jsx)(eV.A, {
+            ? (0, r.jsx)(eN.A, {
                   className: tu.BE,
                   children: (0, r.jsx)(es, {
                       "data-testid": "overlay-unlock-button",
@@ -555,12 +566,12 @@ function tp() {
     s.A.setInputLocked(!0, W.A.getTargetPID());
 }
 function tA(e) {
-    let t = eB.A.isInputLocked(W.A.getTargetPID());
+    let t = eW.A.isInputLocked(W.A.getTargetPID());
     ("alt" !== e.key.toLowerCase() ||
         t ||
         ("keyup" === e.type.toLowerCase()
-            ? ee._.dispatch(eI.jej.OVERLAY_V3_SHOW_WIDGETS, { show: !0 })
-            : "keydown" === e.type.toLowerCase() && ee._.dispatch(eI.jej.OVERLAY_V3_SHOW_WIDGETS, { show: !1 })),
+            ? ee._.dispatch(eS.jej.OVERLAY_V3_SHOW_WIDGETS, { show: !0 })
+            : "keydown" === e.type.toLowerCase() && ee._.dispatch(eS.jej.OVERLAY_V3_SHOW_WIDGETS, { show: !1 })),
         (function (e, t) {
             if (t || "keydown" !== e.type.toLowerCase()) return;
             let n = e.key.toLowerCase();
@@ -587,14 +598,14 @@ function tA(e) {
             (e.preventDefault(), e.stopPropagation(), s.A.setInputLocked(!t, W.A.getTargetPID())));
 }
 let ty = i.memo(function () {
-        return (0, l.bG)([eN.A], () => eN.A.hasRenderDebugMode(y.x7.WindowContainer))
+        return (0, l.bG)([eO.A], () => eO.A.hasRenderDebugMode(y.x7.WindowContainer))
             ? (0, r.jsx)("div", { className: tu.N1 })
             : null;
     }),
     tv = i.memo(function () {
-        let e = (0, eD.A)(),
+        let e = (0, eI.A)(),
             t = (0, l.bG)([W.A], () => W.A.getTargetPID()),
-            n = (0, l.bG)([eB.A], () => eB.A.isInputLocked(t), [t]),
+            n = (0, l.bG)([eW.A], () => eW.A.isInputLocked(t), [t]),
             s = (0, l.bG)([W.A], () => W.A.isFocused(t), [t]),
             o = (0, l.bG)(
                 [q.Ay],
@@ -602,7 +613,7 @@ let ty = i.memo(function () {
                 [],
             );
         i.useEffect(() => {
-            if ((ee._.dispatch(eI.jej.OVERLAY_V3_SHOW_WIDGETS, { show: !0 }), n))
+            if ((ee._.dispatch(eS.jej.OVERLAY_V3_SHOW_WIDGETS, { show: !0 }), n))
                 return (
                     (0, b.K3)("popout"),
                     e.addEventListener("contextmenu", th, !1),
@@ -620,7 +631,7 @@ let ty = i.memo(function () {
         return (0, r.jsxs)(r.Fragment, {
             children: [
                 (0, r.jsx)(tg, { locked: n, keybind: o, onClick: tp, widgetsPanelOpen: a, onToggleWidgetsPanel: d }),
-                (0, r.jsx)(eK, { className: E()({ [tu.ZK]: n, [tu.al]: !n }) }),
+                (0, r.jsx)(eB, { className: E()({ [tu.ZK]: n, [tu.al]: !n }) }),
                 n || a ? null : (0, r.jsx)(ts, { onBrowse: c }),
                 !n && a ? (0, r.jsx)(to.Ay, { onClose: h }) : null,
                 (td || (0, eJ.SE)()) && (0, r.jsx)(tm, { locked: n, focused: s }),
@@ -653,7 +664,7 @@ function tx() {
         S,
         j,
         k,
-        P = (0, eD.A)(),
+        P = (0, eI.A)(),
         M = (0, l.bG)([Z.default], () => Z.default.incompatibleApp),
         U = (0, l.bG)(
             [g.A],
@@ -666,7 +677,7 @@ function tx() {
         ),
         { analyticsLocations: K } = (0, L.Ay)(R.A.OVERLAY);
     return (
-        (n = (0, eD.A)()),
+        (n = (0, eI.A)()),
         (a = (0, l.bG)([W.A], () => W.A.getTargetPID(), [])),
         (u = (0, l.bG)(
             [q.Ay],
@@ -676,7 +687,7 @@ function tx() {
             },
             [],
         )),
-        (d = (0, l.bG)([eB.A], () => eB.A.isInputLocked(a), [a])),
+        (d = (0, l.bG)([eW.A], () => eW.A.isInputLocked(a), [a])),
         (c = (0, l.bG)(
             [g.A],
             () => {
@@ -686,7 +697,7 @@ function tx() {
             [n],
         )),
         (m = i.useRef([])),
-        (p = i.useMemo(() => (0, et.pi)(u).map((e) => eF(e)), [u])),
+        (p = i.useMemo(() => (0, et.pi)(u).map((e) => eH(e)), [u])),
         (y = i.useMemo(() => u.length > 0, [u])),
         (v = !d && y && c),
         i.useEffect(() => {
@@ -698,24 +709,24 @@ function tx() {
                 return;
             }
             function e(e) {
-                let t = eF(e),
+                let t = eH(e),
                     n = m.current,
-                    r = n.some((e) => eH(e, t)),
+                    r = n.some((e) => eV(e, t)),
                     i = (function (e) {
                         let t = e.key.toLowerCase();
-                        for (let e of eW) if (t.includes(e)) return !0;
+                        for (let e of eF) if (t.includes(e)) return !0;
                         return !1;
                     })(e);
                 (r || i || n.push(t),
                     0 !== p.length &&
                         n.length === p.length &&
-                        p.every((e) => n.some((t) => eH(e, t))) &&
+                        p.every((e) => n.some((t) => eV(e, t))) &&
                         (e.preventDefault(), e.stopPropagation()));
             }
             function t(e) {
-                let t = eF(e),
+                let t = eH(e),
                     n = m.current,
-                    r = n.findIndex((e) => eH(e, t));
+                    r = n.findIndex((e) => eV(e, t));
                 r > -1 && n.splice(r, 1);
             }
             return (
@@ -729,7 +740,7 @@ function tx() {
         (0, o.Ay)(() => {
             (0, en.E)();
         }),
-        (x = (0, eD.A)()),
+        (x = (0, eI.A)()),
         (e = () => {
             (s.A.overlayReady(W.A.getTargetPID()),
                 x.addEventListener("keydown", tA, !0),
@@ -792,25 +803,25 @@ function tx() {
         (O = (0, l.bG)([e3.A], () => e3.A.getProjects())),
         (_ = i.useMemo(() => (b ? O : O.filter(e8.j)), [b, O])),
         (D = b && C),
-        (I = (0, l.bG)([h.A], () => null != h.A.getLayout(eR.GJ))),
+        (I = (0, l.bG)([h.A], () => null != h.A.getLayout(eL.GJ))),
         (S = i.useMemo(() => _.filter((e) => !(0, e8.j)(e)), [_])),
         i.useEffect(() => {
             for (let e of S) (0, e6.fD)(e.id);
         }, [S]),
-        (j = (0, e_.A)()),
+        (j = (0, eD.A)()),
         i.useEffect(() => {
             j || (0, e6.mw)(S.map((e) => e.id));
         }, [j, S]),
-        (k = (0, l.yK)([h.A], () => h.A.getWidgetsByTypeAndLayout(eI.uss.CONJURE, eR.GJ))),
+        (k = (0, l.yK)([h.A], () => h.A.getWidgetsByTypeAndLayout(eS.uss.CONJURE, eL.GJ))),
         i.useEffect(() => {
             if ((!D && !N) || !I) return;
-            let e = h.A.getWidgetDefaultSettings(eI.uss.CONJURE);
+            let e = h.A.getWidgetDefaultSettings(eS.uss.CONJURE);
             if (null == e) return;
             let t = (0, te.c3)({
-                layoutId: eR.GJ,
+                layoutId: eL.GJ,
                 listed: _,
                 existing: k,
-                layoutSize: g.A.windowSize((0, A.Q2)((0, eD.b)())),
+                layoutSize: g.A.windowSize((0, A.Q2)((0, eI.b)())),
                 defaultSettings: e,
                 removable: { owned: D, server: N },
             });
@@ -820,7 +831,7 @@ function tx() {
                 for (let { widgetId: e, minSize: n } of t.minSizeUpdates) (0, ew.Ju)({ widgetId: e, minSize: n });
                 if ((t.create.length > 0 && (0, ew.uF)(t.create), t.deleteWidgetIds.length > 0)) {
                     let e = new Set();
-                    for (let t of h.A.getWidgetsByTypeAndLayout(eI.uss.CONJURE, eR.GJ))
+                    for (let t of h.A.getWidgetsByTypeAndLayout(eS.uss.CONJURE, eL.GJ))
                         (0, e7.Du)(t) && e.add(t.meta.applicationId);
                     (0, tt.A)(e);
                 }
@@ -838,7 +849,7 @@ function tx() {
                           (0, r.jsx)(tv, {}),
                           (0, r.jsx)(e2, {}),
                           (0, r.jsx)(er.A, {}),
-                          (0, r.jsx)(T.N, { appContext: eI.BRT.OVERLAY }),
+                          (0, r.jsx)(T.N, { appContext: eS.BRT.OVERLAY }),
                           (0, r.jsx)(ty, {}),
                       ],
                   }),
@@ -927,9 +938,9 @@ let tR = i.memo(function (e) {
                 b = i.useCallback(() => {
                     let e = W.A.getTargetPID(),
                         n = null != f.Ay.getVoiceChannelId();
-                    ((0, x.g)(eI.HAw.OVERLAY_INITIALIZED, {
+                    ((0, x.g)(eS.HAw.OVERLAY_INITIALIZED, {
                         voice_widget_connected: n,
-                        text_widget_connected: W.A.isPinned(eI.uss.TEXT),
+                        text_widget_connected: W.A.isPinned(eS.uss.TEXT),
                         overlay_render_method: y.Ue[B.default.getOverlayMethod(e)],
                         unpinned_widget_types: h.A.getAllUnpinnedPinnedWidgets(t),
                     }),
@@ -1046,9 +1057,9 @@ let tR = i.memo(function (e) {
                 }, [v, u, c, r, n]),
                 v
             );
-        })(u, eR.GJ),
+        })(u, eL.GJ),
         E = (0, l.bG)([W.A], () => W.A.getFocusedPID()),
-        b = (0, l.bG)([eB.A], () => eB.A.isInputLocked(E), [E]),
+        b = (0, l.bG)([eW.A], () => eW.A.isInputLocked(E), [E]),
         C = (0, l.bG)([B.default, W.A], () =>
             (0, tN.S)(W.A.getNativeLimitedInteraction(), B.default.getOverlayMethod(W.A.getTargetPID())),
         );
@@ -1056,8 +1067,8 @@ let tR = i.memo(function (e) {
         ? (0, r.jsx)(v.p, {
               disabled: C,
               children: (0, r.jsxs)(c.A, {
-                  themeOverride: eI.NJ8.ONYX,
-                  appContext: eI.BRT.OVERLAY,
+                  themeOverride: eS.NJ8.ONYX,
+                  appContext: eS.BRT.OVERLAY,
                   withTitleBar: n,
                   windowKey: u,
                   title: "Discord Overlay",

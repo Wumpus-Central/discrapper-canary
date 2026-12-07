@@ -16,13 +16,14 @@ var i = n(477900),
     v = n(545807),
     E = n(392164),
     I = n(85290);
-function y(e, t) {
+function y(e, t, n) {
     return {
         name: e,
         left: Math.ceil(t.left),
         top: Math.ceil(t.top),
         right: Math.ceil(t.right),
         bottom: Math.ceil(t.bottom),
+        expireAfterMs: n,
     };
 }
 let C = r.createContext(
@@ -35,7 +36,7 @@ let C = r.createContext(
         constructor(e) {
             this.window = e;
         }
-        observe(e) {
+        observe(e, t) {
             if (
                 (null == this.resizeObserver &&
                     (this.resizeObserver = new this.window.ResizeObserver(this.handleResize)),
@@ -45,10 +46,10 @@ let C = r.createContext(
                 let e = m.A.getWindow(E.f);
                 null != e && this.mutationObserver.observe(e?.document.body, { subtree: !0, attributes: !0 });
             }
-            let t = this.zones.get(e);
-            null != t && this.resizeObserver.unobserve(t.element);
-            let n = e.getBoundingClientRect();
-            (this.zones.set(e, { element: e, zone: y(t?.zone.name ?? (0, u.A)(), n) }),
+            let n = this.zones.get(e);
+            null != n && this.resizeObserver.unobserve(n.element);
+            let i = e.getBoundingClientRect();
+            (this.zones.set(e, { element: e, zone: y(n?.zone.name ?? (0, u.A)(), i, t) }),
                 this.elements.add(e),
                 this.resizeObserver.observe(e),
                 this.updateZones());
@@ -68,7 +69,7 @@ let C = r.createContext(
                 let e = !1;
                 for (let [t, n] of this.zones) {
                     let i = t.getBoundingClientRect(),
-                        r = y(n.zone.name, i);
+                        r = y(n.zone.name, i, n.zone.expireAfterMs);
                     (0, d.A)(r, n.zone) || ((e = !0), (n = { element: n.element, zone: r }), this.zones.set(t, n));
                 }
                 e && this.updateZones();
@@ -89,6 +90,7 @@ let C = r.createContext(
                             top: n.top / e.innerHeight,
                             right: n.right / e.innerWidth,
                             bottom: n.bottom / e.innerHeight,
+                            expireAfterMs: n.expireAfterMs,
                         };
                     }),
                 );
@@ -108,31 +110,31 @@ n.d(
     {},
     {
         A: function (e) {
-            let { observe: t = !0, className: n, style: l, children: a } = e,
-                o = r.useContext(C),
-                u = (0, c.bG)([A.A], () => A.A.hasRenderDebugMode(g.x7.ClickZones)),
-                d = (0, c.bG)([f.default], () => f.default.disableClickableRegions),
-                [{ refHandler: h, setObserve: m }] = r.useState(() => {
+            let { observe: t = !0, expireAfterMs: n, className: l, style: a, children: o } = e,
+                u = r.useContext(C),
+                d = (0, c.bG)([A.A], () => A.A.hasRenderDebugMode(g.x7.ClickZones)),
+                h = (0, c.bG)([f.default], () => f.default.disableClickableRegions),
+                [{ refHandler: m, setObserve: p }] = r.useState(() => {
                     let e = null;
                     return {
-                        setObserve(t) {
-                            null != e && (t ? o.observe(e) : o.unobserve(e));
+                        setObserve(t, n) {
+                            null != e && (t ? u.observe(e, n) : u.unobserve(e));
                         },
                         refHandler(t) {
-                            (null != e && o.unobserve(e), (e = t));
+                            (null != e && u.unobserve(e), (e = t));
                         },
                     };
                 });
             return (
                 r.useLayoutEffect(() => {
-                    d ? m(!1) : m(t);
-                }, [t, m, d]),
+                    p(t && !h, n);
+                }, [t, n, p, h]),
                 (0, i.jsx)("div", {
-                    ref: h,
-                    style: l,
-                    className: s()(n, I.v, u && I.p),
+                    ref: m,
+                    style: a,
+                    className: s()(l, I.v, d && I.p),
                     "data-click-zone": !0,
-                    children: a,
+                    children: o,
                 })
             );
         },

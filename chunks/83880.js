@@ -24,6 +24,7 @@ class E extends u.A {
     minSize;
     pinned;
     hidden;
+    interactiveWhenLocked;
     showExtrasHintTimestamp;
     zIndex;
     opacity;
@@ -45,6 +46,7 @@ class E extends u.A {
             (this.minSize = { width: void 0, height: void 0, ...e.minSize }),
             (this.pinned = !!e.pinned),
             (this.hidden = !!e.hidden),
+            (this.interactiveWhenLocked = !!e.interactiveWhenLocked),
             (this.zIndex = e.zIndex || 0),
             (this.opacity = e.opacity ?? 1),
             (this.meta = { ...e.meta }),
@@ -523,6 +525,13 @@ let N = new S(c.h, {
             null != t && t.hidden !== n && ((r = { ...r, [e]: t.set("hidden", n) }), (i = !0));
         }
         return i;
+    },
+    LAYOUT_SET_WIDGET_INTERACTIVE_WHEN_LOCKED: function (e) {
+        let { widgetId: t, interactiveWhenLocked: n } = e,
+            i = r[t];
+        return (
+            null != i && i.interactiveWhenLocked !== n && ((r = { ...r, [t]: i.set("interactiveWhenLocked", n) }), !0)
+        );
     },
     LAYOUT_UPDATE_WIDGET: function (e) {
         let { widgetId: t, anchor: n, size: i, opacity: a, minSize: s, defaultSize: l } = e;

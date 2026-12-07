@@ -28,6 +28,9 @@ n.d(
             let r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : s.Gu;
             i.h.dispatch({ type: "LAYOUT_CREATE", layoutId: e, widgets: t, version: n, defaultResolution: r });
         },
+        Xg: function (e, t) {
+            i.h.dispatch({ type: "LAYOUT_SET_WIDGET_INTERACTIVE_WHEN_LOCKED", widgetId: e, interactiveWhenLocked: t });
+        },
         cC: function (e, t) {
             i.h.dispatch({ type: "LAYOUT_SET_WIDGET_META", widgetId: e, meta: t });
         },
