@@ -2337,16 +2337,19 @@ function lM(e) {
                             children: [
                                 (0, i.jsxs)(lL.B, {
                                     gap: 0,
+                                    className: lP.GA,
                                     children: [
                                         (0, i.jsx)(eb.E, {
                                             color: "text-default",
                                             variant: "body-sm/medium",
+                                            lineClamp: 1,
                                             children: t.label,
                                         }),
                                         null != t.description &&
                                             (0, i.jsx)(eb.E, {
                                                 color: "text-muted",
                                                 variant: "body-xs/normal",
+                                                lineClamp: 2,
                                                 children: t.description,
                                             }),
                                     ],
