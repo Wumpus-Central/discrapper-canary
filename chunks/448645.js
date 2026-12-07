@@ -1,20 +1,20 @@
 (n.d(t, {
-    VA: () => e0,
-    z_: () => e2,
-    XN: () => e3,
-    mH: () => eK,
+    VA: () => e1,
+    z_: () => e3,
+    XN: () => e6,
+    mH: () => e$,
     qn: () => eV,
-    Ay: () => e5,
+    Ay: () => e8,
     pb: () => W,
     _e: () => eh,
     re: () => eM,
-    _J: () => eY,
+    _J: () => eK,
     FY: () => ev,
     LE: () => eP,
     tS: () => eb,
     ji: () => eA,
     ff: () => eL,
-    To: () => e6,
+    To: () => e5,
     Rr: () => eD,
     JM: () => B,
     Ke: () => z,
@@ -23,7 +23,7 @@
     OU: () => ea,
     tW: () => eU,
     sS: () => eN,
-    iv: () => eQ,
+    iv: () => eJ,
     Ge: () => ey,
     D8: () => X,
     FJ: () => q,
@@ -35,16 +35,16 @@
     ee: () => ex,
     EJ: () => f.EJ,
     bx: () => eo,
-    e1: () => ez,
+    e1: () => eX,
     nB: () => er,
     Uf: () => eS,
     EL: () => F,
     Tm: () => es,
-    aZ: () => ej,
+    aZ: () => eW,
     m6: () => Q,
     Dd: () => en,
     y8: () => j,
-    L_: () => eZ,
+    L_: () => e0,
     $Q: () => Y,
     U8: () => $,
     Q8: () => em,
@@ -52,11 +52,12 @@
     kX: () => eI,
     Of: () => ew,
     ki: () => eC,
-    Em: () => e$,
+    $Y: () => ej,
+    Em: () => ez,
     TW: () => i.ki,
     CC: () => i.CC,
     xq: () => ec,
-    Rb: () => eX,
+    Rb: () => eq,
     YE: () => i.YE,
     Zb: () => eE,
     $k: () => eT,
@@ -418,7 +419,7 @@ function ei(e) {
             planId: n,
             price: i,
             includePremiumGuilds: r,
-            hasDiscountApplied: a,
+            showsActiveDiscount: a,
             activeDiscountInfo: s,
             renewalInvoiceWithoutEntitlementsPreview: l,
             renewalInvoiceWithEntitlementsPreview: c,
@@ -426,7 +427,7 @@ function ei(e) {
             fractionalPremiumInfo: _,
         } = e,
         E = D.hd[n],
-        A = eW(B(E.id), E.interval),
+        A = eY(B(E.id), E.interval),
         f = null != c && 0 === c.subtotal,
         h =
             eC(t) ||
@@ -597,7 +598,7 @@ function er(e) {
             subscription: d,
             planId: c,
             includePremiumGuilds: u = !1,
-            hasDiscountApplied: _ = !1,
+            showsActiveDiscount: _ = !1,
             activeDiscountInfo: E,
             hasFractionalPremiumWithSub: A = !1,
             fractionalPremiumInfo: f,
@@ -618,7 +619,7 @@ function er(e) {
                         : r.amount),
                 (0, b.CE)((0, b.$g)(a, t.currency), i.interval, i.intervalCount)),
             includePremiumGuilds: u,
-            hasDiscountApplied: _,
+            showsActiveDiscount: _,
             activeDiscountInfo: E,
             renewalInvoiceWithoutEntitlementsPreview: l,
             renewalInvoiceWithEntitlementsPreview: o,
@@ -684,7 +685,7 @@ function el(e) {
     return t.skuId;
 }
 function eo(e) {
-    let t = g.A.getPlanIdsForSkus([eK(D.pe.GUILD)]);
+    let t = g.A.getPlanIdsForSkus([e$(D.pe.GUILD)]);
     s()(null != t, "Missing guildSubscriptionPlanIds");
     let n = e.find((e) => {
         let { planId: n } = e;
@@ -754,7 +755,7 @@ function ef(e, t) {
 function eh(e, t, n, i) {
     let r = o()(i ? void 0 : e);
     if (t.length > 0) {
-        let e = eq(t);
+        let e = eQ(t);
         r = r.add(e, "hours");
     }
     if (!i && void 0 !== n) {
@@ -765,7 +766,7 @@ function eh(e, t, n, i) {
     return r.toDate();
 }
 function eI(e) {
-    let t = eq(e.unactivatedUnits);
+    let t = eQ(e.unactivatedUnits);
     if (!(t > 0 && e.fractionalState === D.xc.NONE)) return "";
     let n = { days: M.t.fYmirx, hours: M.t["C3RO+g"], minutes: M.t.r77oHc },
         i = (0, c.Vb)((0, N.Tf)(0, t * C.A.Millis.HOUR));
@@ -893,7 +894,7 @@ function eR(e, t, n, r) {
         let t = Error("Unsupported plan");
         throw ((0, S.pM)(t, { tags: { planId: e } }), t);
     }
-    let l = g.A.getForSkuAndInterval(eK(D.pe.GUILD), s.interval, s.intervalCount);
+    let l = g.A.getForSkuAndInterval(e$(D.pe.GUILD), s.interval, s.intervalCount);
     if (null == l) {
         let t = Error("Unsupported plan");
         throw ((0, S.pM)(t, { tags: { planId: e } }), t);
@@ -1099,26 +1100,29 @@ function eH(e) {
     return null == e ? null : e.items.find((e) => D.pW.has(e.planId));
 }
 function ej(e) {
+    return null != e && null == F(e) && null != eH(e);
+}
+function eW(e) {
     let t = null != e ? F(e) : null;
     return null != t ? el(t.planId) : null;
 }
-function eW(e, t) {
+function eY(e, t) {
     let n = (0, b.$g)(e.amount, e.currency),
         i = q(t);
     return `${n}/${i}`;
 }
-function eY(e) {
+function eK(e) {
     let t = "interval_count" in e ? e.interval_count : e.intervalCount,
         n = j(e.id);
     return (0, b.CE)((0, b.$g)(n.amount, n.currency), e.interval, t);
 }
-function eK(e) {
+function e$(e) {
     return e;
 }
-function e$(e) {
+function ez(e) {
     return "isNitroLocked" in e;
 }
-function ez(e) {
+function eX(e) {
     var t;
     let n = D.Eg;
     if (null != (t = e) && "trialId" in t)
@@ -1131,13 +1135,13 @@ function ez(e) {
     else;
     return n;
 }
-function eX(e) {
+function eq(e) {
     return null != e && !e.isProvisional && !e.bot;
 }
-function eq(e) {
-    return eQ(e.map((e) => e.skuId));
-}
 function eQ(e) {
+    return eJ(e.map((e) => e.skuId));
+}
+function eJ(e) {
     return e.reduce((e, t) => {
         let [n, i] = D.NL[t],
             r = 1;
@@ -1151,29 +1155,29 @@ function eQ(e) {
         return e + r * i;
     }, 0);
 }
-function eJ(e) {
+function eZ(e) {
     let { subscriptionPlan: t, isGift: n = !1, priceOptions: i = {} } = e,
         r = D.En[t.skuId];
     return null == r ? null : j(r, !1, n, i);
 }
-function eZ(e) {
+function e0(e) {
     let { planId: t, isGift: n, priceOptions: i, subscriptionPlan: r } = e,
         a = D.XE[t];
     if (null != r) {
-        let e = e1(r, n, i);
+        let e = e2(r, n, i);
         null != e && (a = e);
     }
     return a;
 }
-function e0(e) {
+function e1(e) {
     let { subscriptionPlan: t, isGift: n = !1, priceOptions: i = {} } = e;
     if (t.interval === D.WT.DAY || (t.interval === D.WT.MONTH && 1 === t.intervalCount)) return null;
-    let r = eJ({ subscriptionPlan: t, isGift: n, priceOptions: i });
+    let r = eZ({ subscriptionPlan: t, isGift: n, priceOptions: i });
     if (null == r) return null;
     let a = t.interval === D.WT.MONTH ? t.intervalCount : 12 * t.intervalCount;
     return r.amount * a;
 }
-function e1(e) {
+function e2(e) {
     let t,
         n,
         i = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
@@ -1183,7 +1187,7 @@ function e1(e) {
     let l = et(a, s);
     if (!(l <= 1)) {
         try {
-            if (((t = eJ({ subscriptionPlan: e, isGift: i, priceOptions: r })), null == t)) return;
+            if (((t = eZ({ subscriptionPlan: e, isGift: i, priceOptions: r })), null == t)) return;
             n = j(e.id, !1, i, r);
         } catch {
             return;
@@ -1191,33 +1195,33 @@ function e1(e) {
         if (0 !== t.amount) return Math.floor(100 * (1 - n.amount / (t.amount * l)));
     }
 }
-function e2(e) {
+function e3(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
         n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-        i = e0({ subscriptionPlan: e, isGift: t, priceOptions: n });
+        i = e1({ subscriptionPlan: e, isGift: t, priceOptions: n });
     if (null == i || i <= 0) return null;
     let r = j(e.id, !1, t, n),
         a = i - r.amount;
     return a <= 0 ? null : { amount: a, currency: r.currency };
 }
-function e3(e) {
+function e6(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
         n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
     if (e.interval !== D.WT.YEAR) return null;
     let i = j(e.id, !1, t, n);
     return 0 === i.amount ? null : { amount: Math.round(i.amount / 12), currency: i.currency };
 }
-function e6(e) {
+function e5(e) {
     return null == e ? 0 : Math.max((0, N.m_)(new Date(), new Date(e)), 0);
 }
-let e5 = Object.freeze({
+let e8 = Object.freeze({
     isNewUser: function (e) {
         return null != e && Date.now() - e.createdAt.getTime() < 2592e6;
     },
     isPremiumAtLeast: i.CC,
     isPremium: i.ki,
     isPremiumExactly: i.YE,
-    isPremiumEligible: eX,
+    isPremiumEligible: eq,
     getPrice: j,
     getDefaultPrice: B,
     getInterval: function (e) {
@@ -1423,22 +1427,20 @@ let e5 = Object.freeze({
     getIntervalForInvoice: ey,
     getPremiumPlanItem: F,
     getGuildBoostPlanItem: eH,
-    isBoostOnlySubscription: function (e) {
-        return null != e && null == F(e) && null != eH(e);
-    },
-    getPremiumSkuIdForSubscription: ej,
+    isBoostOnlySubscription: ej,
+    getPremiumSkuIdForSubscription: eW,
     getPremiumTypeFromSubscription: function (e) {
         if (null != e) {
             let t = F(e);
             if (null != t) return Q(t.planId);
         }
     },
-    getUnactivatedFractionalPremiumHours: eq,
-    castPremiumSubscriptionAsSkuId: eK,
-    calculateDiscountPercentageForPlan: e1,
-    calculateYearlyPlanDollarSavingsAmount: e2,
-    calculateYearlyPlanMonthlyRateAmount: e3,
-    getDaysSincePremium: e6,
+    getUnactivatedFractionalPremiumHours: eQ,
+    castPremiumSubscriptionAsSkuId: e$,
+    calculateDiscountPercentageForPlan: e2,
+    calculateYearlyPlanDollarSavingsAmount: e3,
+    calculateYearlyPlanMonthlyRateAmount: e6,
+    getDaysSincePremium: e5,
     getDaysRemainingUntilSubscriptionCurrentPeriodEnds: function (e) {
         return Math.max(1, Math.ceil((0, N.c_)(new Date(e.currentPeriodEnd), new Date())));
     },
@@ -1469,6 +1471,6 @@ let e5 = Object.freeze({
     canUseMonthlyOrbs: f.nm,
     canUseShopDiscounts: f._A,
     canUseMoreQuestOrbs: f.xd,
-    formatPriceString: eW,
+    formatPriceString: eY,
     StreamQuality: f.E2,
 });

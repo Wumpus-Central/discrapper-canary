@@ -5938,6 +5938,22 @@
     }
   },
   {
+    "kind": "user",
+    "name": "2026-11-redeemed-discount-from-api",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-11-return-full-quest-status-in-decision",
     "kind": "user",
     "defaultConfig": {

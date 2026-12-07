@@ -1,4 +1,4 @@
-n.d(t, { r6: () => eo, MR: () => ei, oK: () => es, Rf: () => er });
+n.d(t, { r6: () => eu, MR: () => er, oK: () => eo, Rf: () => ea });
 var l,
     i = n(477900),
     r = n(582128),
@@ -19,8 +19,8 @@ var l,
     I = n(517352),
     y = n(805251),
     A = n(406810),
-    P = n(418200),
-    v = n(421108),
+    v = n(418200),
+    P = n(421108),
     x = n(240248),
     _ = n(807098),
     T = n(412260),
@@ -29,7 +29,7 @@ var l,
     j = n(792996),
     R = n(951321);
 function O() {
-    let { claimableRewards: e } = (0, P.Pv)(),
+    let { claimableRewards: e } = (0, v.Pv)(),
         { enabled: t } = b.J.useConfig({ location: "PremiumBrandRefreshGiftPromotionElement" }),
         n = (0, o.bG)(
             [T.A],
@@ -37,10 +37,10 @@ function O() {
         ),
         l = (0, _.T)(n?.avatarAsset),
         r = (0, o.bG)([T.A], () => T.A.getGiftPromotion()),
-        a = (0, v.dA)(r?.endDate, t);
+        a = (0, P.dA)(r?.endDate, t);
     return null == n || null == e || 0 === e.length
         ? null
-        : (0, i.jsx)(L, {
+        : (0, i.jsx)(M, {
               rewardImageUrl: l,
               countdownText: a,
               header: (0, x.uJ)(n.header) ? j.intl.string(j.t.OEtqpm) : n.header,
@@ -49,7 +49,7 @@ function O() {
                   : n.desktopBody,
           });
 }
-function L(e) {
+function M(e) {
     let { rewardImageUrl: t, countdownText: n, header: l, body: r } = e;
     return (0, i.jsx)("div", {
         className: R.KE,
@@ -66,32 +66,33 @@ function L(e) {
         }),
     });
 }
-var M = n(423814),
-    k = n(77528),
-    w = n(35587),
-    D = n(511484),
-    U = n(774774),
-    G = n(289873),
-    F = n(626584),
-    B = n(97352),
-    H = n(682901),
-    W = n(707328),
-    V = n(12260),
-    Y = n(658859);
-let K = new F.A("PremiumGroupPrice.tsx"),
-    Z = (0, i.jsx)(G.y, { type: G.y.Type.PULSING_ELLIPSIS, className: Y.xB }),
-    q = function (e) {
+var L = n(887257),
+    k = n(423814),
+    w = n(77528),
+    D = n(35587),
+    U = n(511484),
+    G = n(774774),
+    F = n(289873),
+    B = n(626584),
+    H = n(97352),
+    W = n(682901),
+    V = n(707328),
+    Y = n(12260),
+    K = n(658859);
+let Z = new B.A("PremiumGroupPrice.tsx"),
+    q = (0, i.jsx)(F.y, { type: F.y.Type.PULSING_ELLIPSIS, className: K.xB }),
+    z = function (e) {
         let t,
             { isGift: n = !1, priceOptions: l } = e,
-            r = (0, o.bG)([B.A], () => B.A.get(H.gD.PREMIUM_GROUP_MONTH)),
+            r = (0, o.bG)([H.A], () => H.A.get(W.gD.PREMIUM_GROUP_MONTH)),
             a = (0, c.q)((0, h.Ay)());
-        if (null == r) return Z;
+        if (null == r) return q;
         try {
             t = (0, E.sS)(r, l, !1, n, !1);
         } catch {
-            return (K.warn(`No price available for plan ${r.id} in currency ${l?.currency ?? "unknown"}`), Z);
+            return (Z.warn(`No price available for plan ${r.id} in currency ${l?.currency ?? "unknown"}`), q);
         }
-        let s = H.WT.MONTH;
+        let s = W.WT.MONTH;
         return (0, i.jsxs)(i.Fragment, {
             children: [
                 (0, i.jsxs)("div", {
@@ -113,36 +114,36 @@ let K = new F.A("PremiumGroupPrice.tsx"),
                 (0, i.jsx)(d.D, {
                     variant: "heading-sm/semibold",
                     color: "text-muted",
-                    children: j.intl.string(W.default["R+dzZw"]),
+                    children: j.intl.string(V.default["R+dzZw"]),
                 }),
-                (0, i.jsx)("hr", { className: V.y }),
+                (0, i.jsx)("hr", { className: Y.y }),
             ],
         });
     };
-var z = n(795269),
+var $ = n(795269),
     Q = n(926239),
-    $ = n(824069),
-    J = n(222719),
-    X = n(174788),
-    ee = n(232266),
-    et = n(243002),
-    en = n(241988);
-function el(e) {
+    J = n(824069),
+    X = n(222719),
+    ee = n(174788),
+    et = n(232266),
+    en = n(243002),
+    el = n(241988);
+function ei(e) {
     let { children: t, footer: n } = e;
     return null == n
-        ? (0, i.jsx)(u.B, { direction: "vertical", gap: 0, className: X.tierCardStack, children: t })
+        ? (0, i.jsx)(u.B, { direction: "vertical", gap: 0, className: ee.tierCardStack, children: t })
         : (0, i.jsxs)(u.B, {
               direction: "vertical",
               justify: "space-between",
               gap: 0,
-              className: X.tierCardStack,
+              className: ee.tierCardStack,
               children: [
-                  (0, i.jsx)(u.B, { direction: "vertical", gap: 0, className: X.tierCardStackContent, children: t }),
-                  (0, i.jsx)("div", { className: X.footer, children: n }),
+                  (0, i.jsx)(u.B, { direction: "vertical", gap: 0, className: ee.tierCardStackContent, children: t }),
+                  (0, i.jsx)("div", { className: ee.footer, children: n }),
               ],
           });
 }
-function ei(e) {
+function er(e) {
     let {
             ctaButton: t,
             showYearlyPrice: n,
@@ -154,54 +155,54 @@ function ei(e) {
         } = e,
         p = (0, o.bG)([f.A], () => f.A.getPremiumTypeSubscription()),
         E = (0, o.bG)([C.default], () => C.default.getCurrentUser()),
-        S = (0, k.V)(),
+        S = (0, w.V)(),
         g = S?.subscriptionTrial?.skuId,
         I = p?.hasActiveTrial ? E?.premiumType : null,
-        y = (0, U.Lj)(I, g),
+        y = (0, G.Lj)(I, g),
         A = null != y,
-        P = (0, c.q)((0, h.Ay)()),
-        v = m ? j.intl.string(j.t.tUbSDK) : j.intl.string(j.t["t9uG/o"]),
-        x = (0, i.jsxs)(el, {
+        v = (0, c.q)((0, h.Ay)()),
+        P = m ? j.intl.string(j.t.tUbSDK) : j.intl.string(j.t["t9uG/o"]),
+        x = (0, i.jsxs)(ei, {
             footer: t,
             children: [
-                A && (0, i.jsx)(z.R, { text: y, className: X.pill }),
+                A && (0, i.jsx)($.R, { text: y, className: ee.pill }),
                 (0, i.jsx)(d.D, {
                     variant: "nitro-md",
-                    color: P ? "text-strong" : "text-overlay-light",
-                    className: X.cardTitle,
-                    children: v,
+                    color: v ? "text-strong" : "text-overlay-light",
+                    className: ee.cardTitle,
+                    children: P,
                 }),
-                (0, i.jsx)(J.A, {
+                (0, i.jsx)(X.A, {
                     isGift: r,
-                    premiumTier: H.PremiumTypes.TIER_0,
-                    offerType: H.Vk.PREMIUM_TRIAL,
-                    offerTierMatchesCard: g === H.pe.TIER_0,
+                    premiumTier: W.PremiumTypes.TIER_0,
+                    offerType: W.Vk.PREMIUM_TRIAL,
+                    offerTierMatchesCard: g === W.pe.TIER_0,
                     showYearlyPrice: n,
                     priceOptions: a,
                     enablePremiumBrandRefresh: !0,
                     headingVariant: "body-md/medium",
                     headingColor: "text-strong",
-                    headerClassName: X.priceHeader,
+                    headerClassName: ee.priceHeader,
                 }),
-                (0, i.jsx)("hr", { className: X.divider }),
+                (0, i.jsx)("hr", { className: ee.divider }),
                 (0, i.jsx)(Q.nH, { enablePremiumBrandRefresh: !0, isApplicationHome: u }),
             ],
         }),
-        _ = s()(X.card, X.tier0, l, { [X.pillMargin]: !u && A });
+        _ = s()(ee.card, ee.tier0, l, { [ee.pillMargin]: !u && A });
     return (0, i.jsx)("div", { className: _, children: x });
 }
-var er =
+var ea =
     (((l = {}).IN_CARD = "inCard"),
     (l.OUTER_CORNER = "outerCorner"),
     (l.INSIDE_CORNER = "insideCorner"),
     (l.GIFT_SELECTION_MODAL = "giftSelectionModal"),
     l);
-function ea(e) {
+function es(e) {
     let { discountOffer: t, priceOptions: n, isGift: l, narrowLayout: a = !1 } = e,
-        s = (0, D.N1)(H.gD.PREMIUM_YEAR_TIER_2),
+        s = (0, U.N1)(W.gD.PREMIUM_YEAR_TIER_2),
         o = r.useMemo(() => {
             try {
-                let e = (0, E.y8)(H.gD.PREMIUM_YEAR_TIER_2, !1, l, n);
+                let e = (0, E.y8)(W.gD.PREMIUM_YEAR_TIER_2, !1, l, n);
                 return (0, S.$g)(e.amount, e.currency);
             } catch {
                 return null;
@@ -210,10 +211,10 @@ function ea(e) {
     return null == s || null == o
         ? null
         : (0, i.jsxs)("div", {
-              className: X.annualDiscountBanner,
+              className: ee.annualDiscountBanner,
               children: [
                   (0, i.jsxs)("div", {
-                      className: X.annualDiscountBannerText,
+                      className: ee.annualDiscountBannerText,
                       children: [
                           (0, i.jsx)(m.E, {
                               variant: a ? "body-sm/semibold" : "body-md/semibold",
@@ -226,11 +227,11 @@ function ea(e) {
                           }),
                       ],
                   }),
-                  (0, i.jsx)(z.R, { text: j.intl.formatToPlainString(j.t.v5WSns, { percent: t.discount.amount }) }),
+                  (0, i.jsx)($.R, { text: j.intl.formatToPlainString(j.t.v5WSns, { percent: t.discount.amount }) }),
               ],
           });
 }
-function es(e) {
+function eo(e) {
     let {
             ctaButton: t,
             showYearlyPrice: n,
@@ -244,79 +245,84 @@ function es(e) {
             isApplicationHome: I = !1,
             showWumpus: y = !0,
             showPill: A = !0,
-            narrowLayout: P = !1,
+            narrowLayout: v = !1,
         } = e,
-        v = (0, o.bG)([f.A], () => f.A.getPremiumTypeSubscription()),
+        P = (0, o.bG)([f.A], () => f.A.getPremiumTypeSubscription()),
         x = (0, o.bG)([C.default], () => C.default.getCurrentUser()),
-        _ = (0, k.V)(),
+        _ = (0, w.V)(),
         T = _?.subscriptionTrial?.skuId,
-        b = v?.hasActiveTrial ? x?.premiumType : null,
-        N = v?.planIdFromItems === H.gD.PREMIUM_YEAR_TIER_2,
-        R = (0, M.O)(),
-        L = (0, g.k5)(),
-        G = null != T || null != b ? H.Vk.PREMIUM_TRIAL : null != R || L ? H.Vk.PREMIUM_DISCOUNT : null,
-        F = (0, c.q)((0, h.Ay)()),
-        B = !a && null != R && (0, D.hm)(R),
-        W = !a && L && N && G === H.Vk.PREMIUM_DISCOUNT,
-        V = (0, U.rm)(L, b, a ? null : R, _, T),
-        Y = (0, w.Sq)() && !a && null == G,
-        K = null != t || E ? (0, i.jsxs)(i.Fragment, { children: [t, E && (0, i.jsx)(O, {})] }) : null,
-        Z = u && !a,
-        q = (0, i.jsxs)(el, {
-            footer: K,
+        b = P?.hasActiveTrial ? x?.premiumType : null,
+        N = P?.planIdFromItems === W.gD.PREMIUM_YEAR_TIER_2,
+        R = (0, k.O)(),
+        M = (0, g.k5)(),
+        { showsActiveDiscount: F } = (0, L.k)(),
+        B = null != T || null != b ? W.Vk.PREMIUM_TRIAL : null != R || M ? W.Vk.PREMIUM_DISCOUNT : null,
+        H = (0, c.q)((0, h.Ay)()),
+        V = !a && null != R && (0, U.hm)(R),
+        Y = !a && F && N && B === W.Vk.PREMIUM_DISCOUNT,
+        K = (0, G.rm)(M, b, a ? null : R, _, T),
+        Z = (0, D.Sq)() && !a && null == B,
+        q = null != t || E ? (0, i.jsxs)(i.Fragment, { children: [t, E && (0, i.jsx)(O, {})] }) : null,
+        z = u && !a,
+        er = (0, i.jsxs)(ei, {
+            footer: q,
             children: [
                 y &&
-                    !W &&
+                    !Y &&
                     (0, i.jsx)(function () {
                         return (0, i.jsxs)(i.Fragment, {
                             children: [
-                                !B &&
+                                !V &&
                                     (0, i.jsxs)(i.Fragment, {
                                         children: [
-                                            (0, i.jsx)("img", { src: et, alt: "", className: s()(X.bigCloud, X[S]) }),
-                                            (0, i.jsx)("img", { src: ee, alt: "", className: s()(X.smallCloud, X[S]) }),
+                                            (0, i.jsx)("img", { src: en, alt: "", className: s()(ee.bigCloud, ee[S]) }),
+                                            (0, i.jsx)("img", {
+                                                src: et,
+                                                alt: "",
+                                                className: s()(ee.smallCloud, ee[S]),
+                                            }),
                                         ],
                                     }),
-                                (!B || null != t) &&
+                                (!V || null != t) &&
                                     (0, i.jsx)("img", {
-                                        src: en,
+                                        src: el,
                                         alt: "",
-                                        className: s()(X.wumpus, X[S], { [X.withAnnualDiscountBanner]: B }),
+                                        className: s()(ee.wumpus, ee[S], { [ee.withAnnualDiscountBanner]: V }),
                                     }),
                             ],
                         });
                     }, {}),
                 A &&
-                    !B &&
-                    (0, i.jsx)(z.R, {
+                    !V &&
+                    (0, i.jsx)($.R, {
                         text:
-                            V ??
-                            (Y
+                            K ??
+                            (Z
                                 ? j.intl.formatToPlainString(j.t["4SEnCZ"], { months: 1 })
                                 : j.intl.string(j.t["6bEcYr"])),
-                        className: X.pill,
+                        className: ee.pill,
                     }),
                 (0, i.jsx)(d.D, {
                     variant: "nitro-md",
-                    color: F ? "text-strong" : "text-overlay-light",
-                    className: X.cardTitle,
+                    color: H ? "text-strong" : "text-overlay-light",
+                    className: ee.cardTitle,
                     children: j.intl.string(j.t.lG6a5x),
                 }),
-                (0, i.jsx)(J.A, {
+                (0, i.jsx)(X.A, {
                     isGift: a,
-                    premiumTier: H.PremiumTypes.TIER_2,
-                    offerType: G,
-                    offerTierMatchesCard: T === H.pe.TIER_2 || (0, D.U9)(R, H.pe.TIER_2),
-                    showYearlyPrice: n && !B,
+                    premiumTier: W.PremiumTypes.TIER_2,
+                    offerType: B,
+                    offerTierMatchesCard: T === W.pe.TIER_2 || (0, U.U9)(R, W.pe.TIER_2),
+                    showYearlyPrice: n && !V,
                     priceOptions: m,
                     enablePremiumBrandRefresh: !0,
                     headingVariant: "body-md/medium",
                     headingColor: "text-strong",
-                    headerClassName: X.priceHeader,
+                    headerClassName: ee.priceHeader,
                 }),
-                B
-                    ? (0, i.jsx)(ea, { discountOffer: R, priceOptions: m, isGift: a, narrowLayout: P })
-                    : (0, i.jsx)("hr", { className: X.divider }),
+                V
+                    ? (0, i.jsx)(es, { discountOffer: R, priceOptions: m, isGift: a, narrowLayout: v })
+                    : (0, i.jsx)("hr", { className: ee.divider }),
                 (0, i.jsx)(Q.ZP, {
                     featureSet: l,
                     isModal: u,
@@ -324,35 +330,35 @@ function es(e) {
                     enablePremiumBrandRefresh: !0,
                     isApplicationHome: I,
                     firstFeatureItemClassName:
-                        B || ("inCard" !== S && "giftSelectionModal" !== S) ? void 0 : X.firstFeatureItemContainer,
+                        V || ("inCard" !== S && "giftSelectionModal" !== S) ? void 0 : ee.firstFeatureItemContainer,
                 }),
-                Z && (0, i.jsx)($.K, {}),
+                z && (0, i.jsx)(J.K, {}),
             ],
         }),
-        ei = s()(X.card, r, { [X.withGiftBanner]: E });
-    return (0, i.jsx)(p.h, { color: "nitro-pink", className: ei, children: q });
+        ea = s()(ee.card, r, { [ee.withGiftBanner]: E });
+    return (0, i.jsx)(p.h, { color: "nitro-pink", className: ea, children: er });
 }
-function eo(e) {
+function eu(e) {
     let { className: t, ctaButton: n, isApplicationHome: l, priceOptions: r } = e,
         a = (0, c.q)((0, h.Ay)()),
-        o = (0, i.jsxs)(el, {
+        o = (0, i.jsxs)(ei, {
             footer: n,
             children: [
                 (0, i.jsxs)("div", {
-                    className: X.cardHeader,
+                    className: ee.cardHeader,
                     children: [
                         (0, i.jsx)(d.D, {
                             variant: "nitro-md",
                             color: a ? "text-strong" : "text-overlay-light",
-                            className: X.cardTitle,
-                            children: j.intl.string(W.default.eSKiXk),
+                            className: ee.cardTitle,
+                            children: j.intl.string(V.default.eSKiXk),
                         }),
-                        (0, i.jsx)(z.R, { text: j.intl.string(j.t.oW0eUd), className: X.betaPill }),
+                        (0, i.jsx)($.R, { text: j.intl.string(j.t.oW0eUd), className: ee.betaPill }),
                     ],
                 }),
-                (0, i.jsx)(q, { priceOptions: r }),
+                (0, i.jsx)(z, { priceOptions: r }),
                 (0, i.jsx)(Q.Lg, { isApplicationHome: l }),
             ],
         });
-    return (0, i.jsx)("div", { className: s()(X.card, X.borderGradient, t), children: o });
+    return (0, i.jsx)("div", { className: s()(ee.card, ee.borderGradient, t), children: o });
 }
