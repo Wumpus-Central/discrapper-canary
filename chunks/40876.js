@@ -694,6 +694,7 @@ let r = {
         neverLoadBeforeConnectionOpen: !0,
     },
     ClipDecisionEngineManager: {
+        hasStoreChangeListeners: !0,
         actions: [
             "CLIPS_SIGNAL_CREATED",
             "CLIPS_ML_DETECTION",
