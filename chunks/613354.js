@@ -22772,7 +22772,7 @@ var Ch = n(738188),
     Cp = n(987197),
     CS = n(822585),
     CT = n(840387),
-    Cx = n(23922),
+    Cx = n(17924),
     CI = n(564382);
 let C_ = (0, h.E2)(f.X.FAMILY_CENTER_SETTING, {
         Component: Cx.p,
