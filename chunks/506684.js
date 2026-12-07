@@ -25,8 +25,8 @@ var i = n(858899),
     R = n(495867),
     L = n(753181),
     y = n(287809),
-    b = n(129230);
-let D = (0, n(945810).mj)({
+    D = n(129230);
+let b = (0, n(945810).mj)({
     kind: "user",
     name: "2026-10-clips-default-on-geo",
     defaultConfig: { allowDefaultOn: !1 },
@@ -111,7 +111,7 @@ class W extends T.A {
     }
     handleClipsInitFailure(e) {
         let { applicationName: t, errMsg: n } = e;
-        b.default.track(B.HAw.CLIPS_INIT_FAILURE, { application_name: t, error_message: n, clip_runtime: "v3" });
+        D.default.track(B.HAw.CLIPS_INIT_FAILURE, { application_name: t, error_message: n, clip_runtime: "v3" });
     }
     maybeShowClipsWarning(e) {
         let t = R.A.getChannelId();
@@ -153,7 +153,7 @@ class W extends T.A {
         let l = N.Q$.getSetting(),
             o = C.A.settings.clips?.allowVoiceRecording == null && !t.allowVoiceRecording;
         (o && this.updateAllowVoiceRecordingDefault(!1),
-            b.default.track(B.HAw.CLIPS_DEFAULT_SETTINGS_APPLIED, {
+            D.default.track(B.HAw.CLIPS_DEFAULT_SETTINGS_APPLIED, {
                 hardware_classification: e,
                 was_hardware_classified: s,
                 nsfw_allowed: t.nsfwAllowed,
@@ -182,7 +182,7 @@ class W extends T.A {
         if (!(0, m.qj)(t) || !p.A.getConfig({ location: "getClipsDefaultSettingsDecision" }).enabled) return null;
         let n = t?.nsfwAllowed ?? null,
             i = !0 === n && e === P.k9.MEETS_AUTO_ENABLE,
-            r = !0 === n ? D.getConfig({ location: "getClipsDefaultSettingsDecision" }).allowDefaultOn : null;
+            r = !0 === n ? b.getConfig({ location: "getClipsDefaultSettingsDecision" }).allowDefaultOn : null;
         return {
             clipsEnabled: i,
             enableAutoclipping: i && !0 === r,
@@ -264,7 +264,7 @@ class W extends T.A {
             i = v.Ay.getHardwareClassification();
         (e === P.k9.UNKNOWN && null != i && i !== P.k9.UNKNOWN) ||
             ((e !== i || 3 !== v.Ay.getHardwareClassificationVersion()) &&
-                (b.default.track(B.HAw.CLIPS_HARDWARE_CLASSIFICATION, {
+                (D.default.track(B.HAw.CLIPS_HARDWARE_CLASSIFICATION, {
                     classification: e,
                     version: 3,
                     gpu_models: t,
@@ -299,7 +299,7 @@ var Y = n(341923),
     K = n(775363),
     $ = n(489496),
     z = n(424739);
-n(325392);
+n(684486);
 var X = n(160759),
     q = n(564973),
     Q = n(409067),

@@ -45,8 +45,8 @@ var g = n(80703),
 let R = "x-science-test",
     L = new C.Vy("AnalyticsTrackingStore"),
     y = [0, 100, 1e3],
-    b = 1500,
-    D = 0,
+    D = 1500,
+    b = 0,
     v = 0,
     P = 0,
     M = 0,
@@ -96,7 +96,7 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
         }
         function f(e) {
             let { shouldFlushOnNextTick: t = !1 } = e;
-            null == X && A() && (X = t ? setTimeout(h, 0) : c(h, { timeout: b }));
+            null == X && A() && (X = t ? setTimeout(h, 0) : c(h, { timeout: D }));
         }
         function h() {
             if (((X = null), !A())) return Promise.resolve();
@@ -156,7 +156,7 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
                     rpc_success_count: P,
                     rpc_failure_count: M,
                     first_seen_event_sequence_number: U,
-                    last_seen_event_sequence_number: D,
+                    last_seen_event_sequence_number: b,
                     telemetry_period_start_timestamp: w,
                     telemetry_period_end_timestamp: Date.now(),
                     event_queue_rejection_count: v,
@@ -178,13 +178,13 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
                 (k = 0),
                 (F = 0),
                 (w = Date.now()),
-                (U = D),
+                (U = b),
                 I([e], O.mX.CLIENT_TELEMETRY).catch((e) => {
                     L.trace(`client telemetry flush failed (status ${e?.status ?? "unknown"})`);
                 })
             );
         }
-        ((b = o ?? 1500),
+        ((D = o ?? 1500),
             !q &&
                 "u" > typeof document &&
                 ((q = !0),
@@ -260,7 +260,7 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
                                 properties: {
                                     client_track_timestamp: Date.now(),
                                     client_heartbeat_session_id: s,
-                                    event_sequence_number: ++D,
+                                    event_sequence_number: ++b,
                                     ...n,
                                 },
                                 resolve: o,
@@ -539,7 +539,7 @@ eT(
     (o = window.GLOBAL_ENV.RELEASE_CHANNEL) &&
         (null == l.release_channel || "" === l.release_channel) &&
         (l.release_channel = o.split("-")[0]),
-    isNaN((d = parseInt("688345", 10))) || (l.client_build_number = d),
+    isNaN((d = parseInt("688349", 10))) || (l.client_build_number = d),
     null == (c = eE?.app.getBuildNumber()) || isNaN(c) || (l.native_build_number = c),
     (l.client_event_source = (function () {
         try {
