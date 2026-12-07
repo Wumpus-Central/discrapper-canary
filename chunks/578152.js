@@ -25,8 +25,8 @@ let T = +f.A.Millis.HOUR,
     R = ["win", "osx"],
     L = new o.A("AutoUpdateManager"),
     y = c.N.LEGACY,
-    D = "AutoUpdateManager";
-function b(e) {
+    b = "AutoUpdateManager";
+function D(e) {
     return A.default.getId() === e;
 }
 class v extends s.A {
@@ -89,7 +89,7 @@ class v extends s.A {
         } catch (e) {
             return (L.warn("Phoenix install check failed", e), !1);
         }
-        return (0, m.oD)(D) === c.N.PHOENIX;
+        return (0, m.oD)(b) === c.N.PHOENIX;
     }
     isPhoenixWorkEnabled() {
         return (0, p.I)({ location: "AutoUpdateManager" }, { autoTrackExposure: !1 });
@@ -163,7 +163,7 @@ class v extends s.A {
             t = A.default.getId();
         if (null == t || "" === t) return this._pendingRollout;
         try {
-            e = { userId: t, ...(0, _.fJ)(t, D) };
+            e = { userId: t, ...(0, _.fJ)(t, b) };
         } catch (e) {
             return (L.warn("Unable to read the Phoenix rollout", e), this._pendingRollout);
         }
@@ -183,18 +183,18 @@ class v extends s.A {
     async applyInstallRollout(e) {
         let t,
             { userId: n, forcedClient: i, v: r } = e;
-        if (!b(n)) return;
+        if (!D(n)) return;
         try {
             t = await I.Ay.isPhoenixInstalled();
         } catch (e) {
             L.warn("Phoenix install check failed", e);
             return;
         }
-        if (!0 !== t || !b(n)) return;
+        if (!0 !== t || !D(n)) return;
         !(function () {
             let e = A.default.getId();
             if (null == e || "" === e) return;
-            let { forcedClient: t } = (0, _.fJ)(e, D),
+            let { forcedClient: t } = (0, _.fJ)(e, b),
                 n = d.A.getUsers().every((t) => {
                     let { id: n } = t;
                     return n === e;
@@ -254,7 +254,7 @@ class v extends s.A {
                 rejectWithError: !0,
             }).then(
                 (e) => {
-                    if (null == e.body || "0261d92852035647a8cce987bf56d717c4d77ea4" === e.body.hash)
+                    if (null == e.body || "d419d58b0778f31c0e7a3789b9ff699f4627d2fb" === e.body.hash)
                         return this._handleUpdateNotAvailable();
                     if (e.body.required || (0, l.kK)()) return this._handleUpdateDownloaded(!1);
                     let t = "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL ? N : C;
