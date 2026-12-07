@@ -1,121 +1,131 @@
-var t = n(477900),
-    r = n(582128),
-    s = n(935462),
-    i = n(834730),
-    l = n(534514),
-    c = n(43990),
-    o = n(811893),
-    d = n(73153),
-    m = n(235986),
-    u = n(626584),
-    N = n(936525),
-    x = n(277657),
-    h = n(792996),
-    p = n(844768);
-let j = new u.A("TwoWayLink");
-n.d(
+var n = t(477900),
+    r = t(582128),
+    s = t(935462),
+    i = t(834730),
+    l = t(534514),
+    c = t(43990),
+    o = t(811893),
+    d = t(73153),
+    m = t(235986),
+    u = t(626584),
+    N = t(129230),
+    x = t(936525),
+    h = t(277657),
+    p = t(52643),
+    C = t(652215),
+    j = t(792996),
+    g = t(844768);
+let b = new u.A("TwoWayLink");
+t.d(
     e,
     {},
     {
         b: function (a) {
             let {
                     platformType: e,
-                    isWaitingForConnection: n,
+                    isWaitingForConnection: t,
                     onWaitingForConnection: u,
-                    expectedCallbackState: C,
-                    onAuthToken: g,
-                    onError: b,
-                    onClose: v,
-                    img: E,
+                    expectedCallbackState: E,
+                    onAuthToken: v,
+                    onError: _,
+                    onClose: A,
+                    img: f,
                     title: k,
-                    body: f,
-                    redirectDestination: A,
+                    body: w,
+                    redirectDestination: I,
                 } = a,
-                w = r.useCallback(async () => {
+                T = r.useCallback(async () => {
                     let a;
                     try {
-                        a = await (0, x.V)(e);
+                        a = await (0, h.V)(e);
                     } catch (a) {
-                        (j.error("Error opening provider authorize page", a), b());
+                        (b.error("Error opening provider authorize page", a),
+                            N.default.track(C.HAw.ACCOUNT_LINK_FAILED, {
+                                current_step: t ? p.N.PRE_CONNECT_WAITING : p.N.PRE_CONNECT,
+                                platform_type: e,
+                                status_code: a.status?.toString(),
+                                error_code: a.body?.code,
+                            }),
+                            _());
                         return;
                     }
                     u?.(a);
-                }, [e, b, u]),
-                _ = r.useCallback(
+                }, [e, t, _, u]),
+                y = r.useCallback(
                     (a) => {
-                        let { callbackCode: n, callbackState: t } = a;
-                        t !== C
-                            ? j.warn(`${e} link: received mismatching callback state!`)
-                            : g({ callbackCode: n, callbackState: t });
+                        let { callbackCode: t, callbackState: n } = a;
+                        n !== E
+                            ? b.warn(`${e} link: received mismatching callback state!`)
+                            : v({ callbackCode: t, callbackState: n });
                     },
-                    [e, C, g],
+                    [e, E, v],
                 );
             return (
                 r.useEffect(
                     () => (
-                        d.h.subscribe("USER_CONNECTIONS_LINK_CALLBACK", _),
+                        d.h.subscribe("USER_CONNECTIONS_LINK_CALLBACK", y),
                         () => {
-                            d.h.unsubscribe("USER_CONNECTIONS_LINK_CALLBACK", _);
+                            d.h.unsubscribe("USER_CONNECTIONS_LINK_CALLBACK", y);
                         }
                     ),
-                    [_],
+                    [y],
                 ),
-                (0, t.jsxs)(N.A, {
+                (0, n.jsxs)(x.A, {
                     children: [
-                        (0, t.jsxs)(s.rQ, {
+                        (0, n.jsxs)(s.rQ, {
                             "data-migration-pending": !0,
                             direction: m.A.Direction.VERTICAL,
-                            className: p.wx,
+                            className: g.wx,
                             separator: !1,
                             children: [
-                                (0, t.jsx)(i.E, {
-                                    className: p.u1,
+                                (0, n.jsx)(i.E, {
+                                    className: g.u1,
                                     variant: "body-xs/semibold",
                                     color: "text-default",
-                                    children: h.intl.format(h.t.fHz6eR, { number: 1, total: 2 }),
+                                    children: j.intl.format(j.t.fHz6eR, { number: 1, total: 2 }),
                                 }),
-                                (0, t.jsxs)("div", { className: p.bm, children: [E, " "] }),
-                                (0, t.jsx)(l.D, { className: p.DD, variant: "heading-xl/semibold", children: k }),
-                                null != v &&
-                                    (0, t.jsx)(s.s_, { "data-migration-pending": !0, className: p.b, onClick: v }),
+                                (0, n.jsxs)("div", { className: g.bm, children: [f, " "] }),
+                                (0, n.jsx)(l.D, { className: g.DD, variant: "heading-xl/semibold", children: k }),
+                                null != A &&
+                                    (0, n.jsx)(s.s_, { "data-migration-pending": !0, className: g.b, onClick: A }),
                             ],
                         }),
-                        (0, t.jsxs)(s.$m, {
+                        (0, n.jsxs)(s.$m, {
                             "data-migration-pending": !0,
-                            className: p.rf,
+                            className: g.rf,
                             scrollbarGutter: !1,
                             children: [
-                                (0, t.jsx)(i.E, {
+                                (0, n.jsx)(i.E, {
                                     tag: "p",
                                     variant: "body-md/normal",
                                     color: "text-default",
-                                    children: f,
+                                    children: w,
                                 }),
-                                !n &&
-                                    null != A &&
-                                    (0, t.jsx)(i.E, {
+                                !t &&
+                                    null != I &&
+                                    (0, n.jsx)(i.E, {
                                         tag: "p",
                                         variant: "body-sm/normal",
                                         color: "text-default",
-                                        children: h.intl.format(h.t.XhlYYn, { redirectUrl: A }),
+                                        children: j.intl.format(j.t.XhlYYn, { redirectUrl: I }),
                                     }),
                             ],
                         }),
-                        (0, t.jsx)(s.jl, {
+                        (0, n.jsx)(s.jl, {
                             "data-migration-pending": !0,
-                            className: p.qr,
-                            children: (0, t.jsx)(c.$, {
-                                variant: n ? "secondary" : "primary",
-                                text: h.intl.format(n ? h.t["8Laby+"] : h.t["6623tt"], {
+                            className: g.qr,
+                            children: (0, n.jsx)(c.$, {
+                                variant: t ? "secondary" : "primary",
+                                text: j.intl.format(t ? j.t["8Laby+"] : j.t["6623tt"], {
                                     popoutWindowIcon: {},
                                     popoutWindowIconHook: () =>
-                                        (0, t.jsx)(o.WindowLaunchIcon, {
+                                        (0, n.jsx)(o.WindowLaunchIcon, {
                                             color: "currentColor",
-                                            className: p.LE,
+                                            className: g.LE,
                                             size: "xs",
                                         }),
                                 }),
-                                onClick: w,
+                                onClick: T,
                                 fullWidth: !0,
                             }),
                         }),

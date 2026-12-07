@@ -1,101 +1,113 @@
-var t = n(477900),
-    r = n(582128),
-    s = n(284009),
-    i = n.n(s),
-    l = n(935462),
-    c = n(834730),
-    o = n(43990),
-    d = n(77468),
-    m = n(235986),
-    u = n(626584),
-    N = n(610056),
-    x = n(936525),
-    h = n(792996),
-    p = n(844768);
-let j = new u.A("TwoWayLinkDiscordConsentWeb");
-n.d(
+var n = t(477900),
+    r = t(582128),
+    s = t(284009),
+    i = t.n(s),
+    l = t(935462),
+    c = t(834730),
+    o = t(43990),
+    d = t(77468),
+    m = t(235986),
+    u = t(626584),
+    N = t(610056),
+    x = t(129230),
+    h = t(936525),
+    p = t(52643),
+    C = t(652215),
+    j = t(792996),
+    g = t(844768);
+let b = new u.A("TwoWayLinkDiscordConsentWeb");
+t.d(
     e,
     {},
     {
         W: function (a) {
             let {
                     platformType: e,
-                    clientId: n,
+                    clientId: t,
                     scopes: s,
                     authToken: u,
-                    onContinue: C,
-                    onError: g,
-                    onClose: b,
-                    redirectUri: v,
+                    onContinue: E,
+                    onError: v,
+                    onClose: _,
+                    redirectUri: A,
                 } = a,
-                [E, k] = r.useState(!1),
-                f = r.useCallback(
+                [f, k] = r.useState(!1),
+                w = r.useCallback(
                     async (a) => {
-                        let n,
-                            t,
-                            { location: r } = a,
-                            { callbackCode: s, callbackState: i } = u;
+                        let t,
+                            n,
+                            r,
+                            { location: s } = a,
+                            { callbackCode: i, callbackState: l } = u;
                         try {
-                            n = await d.A.completeTwoWayLink(e, r, s, i);
+                            t = await d.A.completeTwoWayLink(e, s, i, l);
                         } catch (a) {
-                            (j.error(`${e} link error:`, a), (t = a.body?.code));
+                            (b.error(`${e} link error:`, a), (n = a.body?.code), (r = a.status));
                         }
-                        null != n ? C() : g(t);
+                        null != t
+                            ? E()
+                            : (x.default.track(C.HAw.ACCOUNT_LINK_FAILED, {
+                                  current_step: p.N.DISCORD_CONSENT,
+                                  platform_type: e,
+                                  status_code: r?.toString(),
+                                  error_code: n,
+                              }),
+                              v(n));
                     },
-                    [e, u, C, g],
+                    [e, u, E, v],
                 ),
                 {
-                    header: A,
-                    body: w,
-                    appDetails: _,
-                    sendAuthorize: y,
+                    header: I,
+                    body: T,
+                    appDetails: y,
+                    sendAuthorize: D,
                 } = (0, N.A)({
-                    clientId: n,
+                    clientId: t,
                     scopes: s,
                     responseType: "code",
-                    callback: f,
+                    callback: w,
                     isTrustedName: !0,
                     isEmbeddedFlow: !0,
-                    redirectUri: v,
+                    redirectUri: A,
                     isTwoWayLinkDiscordConsent: !0,
                 }),
-                D = r.useCallback(() => {
-                    (i()(null != y, "sendAuthorize not available"), k(!0), y(!0));
-                }, [y]);
-            return (0, t.jsxs)(x.A, {
+                L = r.useCallback(() => {
+                    (i()(null != D, "sendAuthorize not available"), k(!0), D(!0));
+                }, [D]);
+            return (0, n.jsxs)(h.A, {
                 children: [
-                    (0, t.jsxs)(l.rQ, {
+                    (0, n.jsxs)(l.rQ, {
                         "data-migration-pending": !0,
                         direction: m.A.Direction.VERTICAL,
-                        className: p.wx,
+                        className: g.wx,
                         separator: !1,
                         children: [
-                            (0, t.jsx)(c.E, {
-                                className: p.u1,
+                            (0, n.jsx)(c.E, {
+                                className: g.u1,
                                 variant: "body-xs/semibold",
                                 color: "text-default",
-                                children: h.intl.format(h.t.fHz6eR, { number: 2, total: 2 }),
+                                children: j.intl.format(j.t.fHz6eR, { number: 2, total: 2 }),
                             }),
-                            null != b && (0, t.jsx)(l.s_, { "data-migration-pending": !0, className: p.b, onClick: b }),
+                            null != _ && (0, n.jsx)(l.s_, { "data-migration-pending": !0, className: g.b, onClick: _ }),
                         ],
                     }),
-                    (0, t.jsxs)(l.$m, {
+                    (0, n.jsxs)(l.$m, {
                         "data-migration-pending": !0,
-                        className: p.mB,
+                        className: g.mB,
                         scrollbarGutter: !1,
-                        children: [(0, t.jsx)("div", { className: p.a8, children: A }), w, _],
+                        children: [(0, n.jsx)("div", { className: g.a8, children: I }), T, y],
                     }),
-                    (0, t.jsx)(l.jl, {
+                    (0, n.jsx)(l.jl, {
                         "data-migration-pending": !0,
-                        className: p.qr,
-                        children: (0, t.jsx)("div", {
+                        className: g.qr,
+                        children: (0, n.jsx)("div", {
                             "data-button-hoisted-classname-wrapper": !0,
-                            className: p.wC,
-                            children: (0, t.jsx)(o.$, {
+                            className: g.wC,
+                            children: (0, n.jsx)(o.$, {
                                 variant: "primary",
-                                text: h.intl.string(h.t.ZN4hkc),
-                                loading: E,
-                                onClick: D,
+                                text: j.intl.string(j.t.ZN4hkc),
+                                loading: f,
+                                onClick: L,
                             }),
                         }),
                     }),
