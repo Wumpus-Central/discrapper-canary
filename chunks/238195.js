@@ -718,7 +718,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 688877, Version Hash: 937527903fbca1053c5d4c0eae45d2270a0db99f`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 688879, Version Hash: fee7cbaa88d86253eafb14b6901b0d83baf2a826`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -790,7 +790,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "688877";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "688879";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -17185,7 +17185,7 @@ let pm = "isHideDevBanner",
                     className: t_()(pp.Wz, pp.mr),
                     children: [
                         (0, b.jsx)(pI, { className: pp.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "688877" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "688879" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })
@@ -41369,7 +41369,7 @@ let vw = [82, 73, 70, 70],
                                   async () => {
                                       let { default: e } = await Promise.all([
                                           n.e(796662),
-                                          n.e(34494),
+                                          n.e(25343),
                                           n.e(225307),
                                           n.e(683426),
                                           n.e(524434),
@@ -47054,7 +47054,7 @@ let Gw = (0, t$.Fe)({
             n.e(306695),
             n.e(616090),
             n.e(796662),
-            n.e(34494),
+            n.e(25343),
             n.e(477235),
             n.e(553829),
             n.e(684439),
@@ -48397,7 +48397,7 @@ let Gw = (0, t$.Fe)({
             n.e(967874),
             n.e(512162),
             n.e(866008),
-            n.e(256983),
+            n.e(339325),
             n.e(830750),
             n.e(582486),
             n.e(482511),

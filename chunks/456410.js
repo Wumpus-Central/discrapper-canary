@@ -10,8 +10,4 @@ t.exports = {
     Nr: "card_xvJRtY",
     KD: "checked_xvJRtY",
     o1: "actions_xvJRtY",
-    XI: "action_xvJRtY",
-    Pf: "label_xvJRtY",
-    FS: "saveSpinner_xvJRtY",
-    qF: "saveSpinnerItem_xvJRtY",
 };

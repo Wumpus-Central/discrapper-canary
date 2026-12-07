@@ -21,7 +21,7 @@ function g(e) {
                     async () => {
                         let { default: e } = await Promise.all([
                             n.e(796662),
-                            n.e(34494),
+                            n.e(25343),
                             n.e(933947),
                             n.e(769281),
                             n.e(241697),
