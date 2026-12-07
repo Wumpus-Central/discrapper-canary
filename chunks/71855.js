@@ -4,45 +4,43 @@ var i = n(477900),
     s = n.n(a),
     l = n(939249),
     o = n(770178),
-    d = n(793322),
-    c = n(174768),
-    u = n(908031),
-    _ = n(155545),
-    E = n(561155),
-    A = n(723702),
-    f = n(253400),
-    h = n(792996),
-    I = n(22405);
-function p(e) {
-    return f.Ay.maximize(e);
+    d = n(908031),
+    c = n(155545),
+    u = n(561155),
+    _ = n(723702),
+    E = n(253400),
+    A = n(792996),
+    f = n(22405);
+function h(e) {
+    return E.Ay.maximize(e);
 }
-function m(e) {
+function I(e) {
     e.stopPropagation();
 }
-function g(e) {
+function p(e) {
     let { windowKey: t, showDivider: n } = e,
         r = (0, i.jsx)(l.D, {
-            className: s()(I.R6, I.d1),
-            onClick: () => f.Ay.close(t),
-            "aria-label": h.intl.string(h.t.ZdNUj2),
+            className: s()(f.R6, f.d1),
+            onClick: () => E.Ay.close(t),
+            "aria-label": A.intl.string(A.t.ZdNUj2),
             tabIndex: -1,
-            children: (0, i.jsx)(u.A, {}),
+            children: (0, i.jsx)(d.A, {}),
         }),
         a = (0, i.jsx)(l.D, {
-            className: s()(I.R6, I.T0),
-            onClick: () => p(t),
-            "aria-label": h.intl.string(h.t.G1u0hK),
+            className: s()(f.R6, f.T0),
+            onClick: () => h(t),
+            "aria-label": A.intl.string(A.t.G1u0hK),
             tabIndex: -1,
-            children: (0, i.jsx)(_.A, {}),
+            children: (0, i.jsx)(c.A, {}),
         }),
         o = (0, i.jsx)(l.D, {
-            className: s()(I.R6, I.T0),
-            onClick: () => f.Ay.minimize(t),
-            "aria-label": h.intl.string(h.t.CxOC4U),
+            className: s()(f.R6, f.T0),
+            onClick: () => E.Ay.minimize(t),
+            "aria-label": A.intl.string(A.t.CxOC4U),
             tabIndex: -1,
-            children: (0, i.jsx)(E.A, {}),
+            children: (0, i.jsx)(u.A, {}),
         });
-    return (0, i.jsxs)("div", { className: s()(I.kU, { [I.Fx]: n }), children: [o, a, r] });
+    return (0, i.jsxs)("div", { className: s()(f.kU, { [f.Fx]: n }), children: [o, a, r] });
 }
 n.d(
     t,
@@ -54,10 +52,10 @@ n.d(
         },
         cq: function (e) {
             let { leading: t, title: n, trailing: a, windowKey: l, className: d, growLeading: c } = e,
-                u = (0, A.uo)(),
-                _ = r.useCallback(() => p(l), [l]),
-                E = u === A.fg.WINDOWS || u === A.fg.LINUX,
-                h = r.useMemo(() => u === A.fg.OSX && "rtl" === f.Ay.getSystemUIDirection(), [u]),
+                u = (0, _.uo)(),
+                A = r.useCallback(() => h(l), [l]),
+                m = u === _.fg.WINDOWS || u === _.fg.LINUX,
+                g = r.useMemo(() => u === _.fg.OSX && "rtl" === E.Ay.getSystemUIDirection(), [u]),
                 T = r.useRef(null),
                 S = r.useRef(null),
                 N = r.useRef(0),
@@ -83,17 +81,17 @@ n.d(
                 }, [c, C]),
                 (0, i.jsxs)("div", {
                     ref: T,
-                    className: s()(I.M0, { [I.CP]: h, [I.L_]: (0, A.xl)() }, d),
-                    onDoubleClick: _,
+                    className: s()(f.M0, { [f.CP]: g, [f.L_]: (0, _.xl)() }, d),
+                    onDoubleClick: A,
                     "data-window-chrome": "true",
                     children: [
-                        (0, i.jsx)("div", { className: I.DD, children: n }),
-                        (0, i.jsx)("div", { className: s()(I.R4, { [I.MY]: c }), onDoubleClick: m, children: t }),
+                        (0, i.jsx)("div", { className: f.DD, children: n }),
+                        (0, i.jsx)("div", { className: s()(f.R4, { [f.MY]: c }), onDoubleClick: I, children: t }),
                         (0, i.jsxs)("div", {
                             ref: S,
-                            className: I.ZY,
-                            onDoubleClick: m,
-                            children: [a, E && (0, i.jsx)(g, { windowKey: l, showDivider: null != a })],
+                            className: f.ZY,
+                            onDoubleClick: I,
+                            children: [a, m && (0, i.jsx)(p, { windowKey: l, showDivider: null != a })],
                         }),
                     ],
                 })
@@ -104,25 +102,14 @@ n.d(
             return t ? "refresh-title-bar-small" : n ? "refresh-title-bar-large" : void 0;
         },
         v5: function (e) {
-            let { fixed: t = !1, show: n, windowKey: a, isLayerOpen: l } = e,
-                o = (0, A.uo)(),
-                u = r.useCallback(() => {
-                    c.A.isOpen() && (0, d.jD)();
-                }, []),
-                _ = r.useCallback(() => {
-                    let e = c.A.getLastShowTimestamp();
-                    (null != e && Date.now() - e < 1e3) || p(a);
-                }, [a]),
-                E = o === A.fg.WINDOWS;
-            if (o === A.fg.WEB) return null;
-            let f = E || o === A.fg.LINUX;
+            let { fixed: t = !1, show: n, windowKey: r } = e,
+                a = (0, _.uo)(),
+                l = a === _.fg.WINDOWS;
+            if (a === _.fg.WEB) return null;
+            let o = l || a === _.fg.LINUX;
             return (0, i.jsx)("div", {
-                className: s()(I.M0, I.bN, { [I.Zu]: t, [I.WU]: n, [I.dS]: l }),
-                onClick: u,
-                onDoubleClick: _,
-                children:
-                    f &&
-                    (0, i.jsx)("div", { className: I.ZY, onDoubleClick: m, children: (0, i.jsx)(g, { windowKey: a }) }),
+                className: s()(f.M0, f.bN, { [f.Zu]: t, [f.WU]: n }),
+                children: o && (0, i.jsx)("div", { className: f.ZY, children: (0, i.jsx)(p, { windowKey: r }) }),
             });
         },
     },

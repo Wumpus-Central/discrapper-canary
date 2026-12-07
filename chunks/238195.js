@@ -718,7 +718,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 688922, Version Hash: c0ae4f59c08e2884a4cd2a2ab9e94fb9b9db6c8a`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 688927, Version Hash: c3fbc17c6f5cae5d788eb02e2879758245dcf8f5`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -790,7 +790,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "688922";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "688927";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -17185,7 +17185,7 @@ let pm = "isHideDevBanner",
                     className: t_()(pp.Wz, pp.mr),
                     children: [
                         (0, b.jsx)(pI, { className: pp.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "688922" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "688927" }),
                         (0, b.jsx)(r, {}),
                     ],
                 })
@@ -48573,7 +48573,7 @@ let Gw = (0, t$.Fe)({
             n.e(980614),
             n.e(195316),
             n.e(220803),
-            n.e(649545),
+            n.e(349072),
             n.e(195782),
             n.e(435432),
             n.e(659624),
@@ -50117,7 +50117,7 @@ let x2 = (0, ri.Fe)({
         let e = (0, ef.bG)([g1.A], () => g1.A.hasLayers()),
             t = (0, tz.re)(tz.ue),
             n = (0, ef.bG)([ea.default], () => ea.default.isAuthenticated());
-        return (0, b.jsx)(sc.v5, { fixed: !0, show: e || t || !n, isLayerOpen: e });
+        return (0, b.jsx)(sc.v5, { fixed: !0, show: e || t || !n });
     }),
     x6 = function (e) {
         var t;
@@ -50590,7 +50590,7 @@ let ks = (0, ri.Fe)({
                 n.e(989545),
                 n.e(935412),
                 n.e(299086),
-                n.e(649545),
+                n.e(349072),
                 n.e(104736),
                 n.e(615569),
                 n.e(82384),

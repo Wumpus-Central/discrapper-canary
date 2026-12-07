@@ -54,12 +54,11 @@ let w = 0,
     H = [],
     j = [],
     W = !1,
-    Y = null,
-    K = null;
-function $() {
+    Y = null;
+function K() {
     ((x = S.A.getGuildCount() >= 3 || a().size(p.A.getMutablePrivateChannels()) >= 20), (H = []));
 }
-function z(e) {
+function $(e) {
     let t = (0, c.A)(e);
     if (null == t) return null;
     if (M(k)) {
@@ -67,26 +66,25 @@ function z(e) {
     } else if (null != k && k !== t.type) return null;
     return t;
 }
-function X(e) {
+function z(e) {
     let { query: t, queryMode: n } = e;
     (W = "QUICKSWITCHER_SHOW" === e.type && !0 === e.isTabPicker) && (F = []);
     let r = t.trim(),
         a = R.A.getGuildId() ?? void 0,
         s = new Set([`user:${h.default.getId()}`]);
     (null != a && s.add(`guild:${a}`),
-        (K = Date.now()),
         (i =
             i ??
-            new d.Ay(Q, U(), null != n ? 100 : 5, { frecencyBoosters: !0, blacklist: s, allowSnowflake: !0 }, 100)),
+            new d.Ay(q, U(), null != n ? 100 : 5, { frecencyBoosters: !0, blacklist: s, allowSnowflake: !0 }, 100)),
         (B = null),
         (V = r.length),
         (k = n),
         i.search(r));
 }
-function q(e) {
+function X(e) {
     ((j = j.filter((t) => t !== e)).unshift(e), j.length > 8 && (j.length = 8));
 }
-function Q(e, t) {
+function q(e, t) {
     if (
         !(function (e, t) {
             if (e.length !== t.length) return !1;
@@ -145,7 +143,7 @@ function Q(e, t) {
                               o = I.Ay.getCurrentSidebarChannelId(l);
                           for (let e = 0; e < j.length; e += 1) {
                               if (j[e] === l || j[e] === o) continue;
-                              let t = z(j[e]);
+                              let t = $(j[e]);
                               null != t &&
                                   ((t.type !== d.rD.TEXT_CHANNEL && t.type !== d.rD.VOICE_CHANNEL) ||
                                       N.A.can(b.xBc.VIEW_CHANNEL, t.record)) &&
@@ -157,7 +155,7 @@ function Q(e, t) {
                               m.A.getRecentlyEditedDrafts(m.C.ChannelMessage).forEach((n) => {
                                   let { channelId: i } = n;
                                   if (e(i)) return;
-                                  let r = z(i);
+                                  let r = $(i);
                                   if (null != r) {
                                       if (
                                           (r.type === d.rD.TEXT_CHANNEL || r.type === d.rD.VOICE_CHANNEL) &&
@@ -176,7 +174,7 @@ function Q(e, t) {
                           for (let e = u.length - 1; e >= 0; e--) {
                               let t = u[e];
                               if (null == t) continue;
-                              let n = z(t);
+                              let n = $(t);
                               null != n && E.push({ channelId: t, result: n });
                           }
                           if (E.length > 0)
@@ -197,11 +195,11 @@ function Q(e, t) {
                                           ) && (0, _.Y)(t)
                                       );
                                   })
-                                  .map((e) => z(e))
+                                  .map((e) => $(e))
                                   .filter(D.Vq);
                               (Object.values(A.A.getActiveJoinedUnreadThreadsForGuild(n)).forEach((t) => {
                                   for (let n in t) {
-                                      let t = z(n);
+                                      let t = $(n);
                                       null == t || a.has(t.record.id) || e.push(t);
                                   }
                               }),
@@ -260,17 +258,17 @@ function Q(e, t) {
             let e = F[w];
             null != e && e.type === d.rD.HEADER && (w = (0, d.Vv)(d.vB.DOWN, w, F));
         }
-        et.emitChange();
+        ee.emitChange();
     }
 }
-function J() {
+function Q() {
     ((W = !1), (B = null), (V = 0), (H = []), null != i && (i.destroy(), (i = null)));
 }
-function Z() {
+function J() {
     if (null == i) return !1;
     i.refreshGameProfiles();
 }
-class ee extends s.Ay.PersistedStore {
+class Z extends s.Ay.PersistedStore {
     static displayName = "QuickSwitcherStore";
     static persistKey = "QuickSwitcherStore";
     initialize(e) {
@@ -308,9 +306,6 @@ class ee extends s.Ay.PersistedStore {
     getChannelHistory() {
         return j;
     }
-    getLastShowTimestamp() {
-        return K;
-    }
     getProps() {
         return {
             theme: f.A.theme,
@@ -323,14 +318,14 @@ class ee extends s.Ay.PersistedStore {
         };
     }
 }
-let et = new ee(o.h, {
-    CONNECTION_OPEN: $,
-    CONNECTION_OPEN_SUPPLEMENTAL: $,
-    QUICKSWITCHER_SHOW: X,
-    SHOW_ACTION_SHEET_QUICK_SWITCHER: X,
-    QUICKSWITCHER_HIDE: J,
-    OVERLAY_SET_INPUT_LOCKED: J,
-    HIDE_ACTION_SHEET_QUICK_SWITCHER: J,
+let ee = new Z(o.h, {
+    CONNECTION_OPEN: K,
+    CONNECTION_OPEN_SUPPLEMENTAL: K,
+    QUICKSWITCHER_SHOW: z,
+    SHOW_ACTION_SHEET_QUICK_SWITCHER: z,
+    QUICKSWITCHER_HIDE: Q,
+    OVERLAY_SET_INPUT_LOCKED: Q,
+    HIDE_ACTION_SHEET_QUICK_SWITCHER: Q,
     QUICKSWITCHER_SEARCH: function (e) {
         let { query: t, queryMode: n } = e,
             r = t.trim();
@@ -360,7 +355,7 @@ let et = new ee(o.h, {
     CHANNEL_SELECT: function (e) {
         let { guildId: t, channelId: n } = e;
         if (((Y = null), null == n)) return !1;
-        q(n);
+        X(n);
         let i = I.Ay.getSidebarState(n);
         if (
             i?.type !== E.PE.VIEW_CHANNEL ||
@@ -370,7 +365,7 @@ let et = new ee(o.h, {
         )
             return;
         let r = j;
-        q(i.channelId);
+        X(i.channelId);
         let a = { parentId: n, channelId: i.channelId, historyBeforeRestore: r };
         ((Y = a),
             queueMicrotask(() => {
@@ -381,14 +376,14 @@ let et = new ee(o.h, {
         let t = Y;
         if (((Y = null), e.sidebarType !== E.PE.VIEW_CHANNEL)) return !1;
         (null != t && t.parentId === e.baseChannelId && t.channelId !== e.channelId && (j = t.historyBeforeRestore),
-            q(e.channelId));
+            X(e.channelId));
     },
     CHANNEL_RTC_UPDATE_CHAT_OPEN: function (e) {
         let { channelId: t, chatOpen: n } = e;
         if (!n || j[0] === t) return !1;
-        q(t);
+        X(t);
     },
-    GAME_AUTOCOMPLETE_FETCH_SUCCESS: Z,
-    GAME_AUTOCOMPLETE_FETCH_FAILURE: Z,
+    GAME_AUTOCOMPLETE_FETCH_SUCCESS: J,
+    GAME_AUTOCOMPLETE_FETCH_FAILURE: J,
 });
-n.d(t, {}, { A: et });
+n.d(t, {}, { A: ee });

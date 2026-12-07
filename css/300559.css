@@ -176,7 +176,12 @@
 .systemBar_3zSH5d {
     display: none;
     justify-content: flex-end;
+    pointer-events: none;
     z-index: 999999
+}
+
+.systemBar_3zSH5d .winButtons_3zSH5d {
+    pointer-events: auto
 }
 
 .show_3zSH5d {
@@ -187,14 +192,6 @@
     position: fixed;
     top: 0;
     inset-inline: 0 var(--devtools-sidebar-width)
-}
-
-.disablePointerEvents_3zSH5d {
-    pointer-events: none
-}
-
-.disablePointerEvents_3zSH5d .winButtons_3zSH5d {
-    pointer-events: auto
 }
 
 .title_3zSH5d {
@@ -299,4 +296,4 @@
     width: 100%
 }
 
-/*# sourceMappingURL=300559.ef0d43942f39665c.css.map*/
+/*# sourceMappingURL=300559.c6f184e5095ded13.css.map*/
