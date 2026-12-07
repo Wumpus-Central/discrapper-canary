@@ -170,6 +170,7 @@
 }
 
 .card_hoUSYf[data-disabled] {
+    border-color: transparent;
     cursor: not-allowed
 }
 
@@ -182,4 +183,4 @@
     text-align: center
 }
 
-/*# sourceMappingURL=7b8774cdba711940.css.map*/
+/*# sourceMappingURL=45666a50fc2a93b7.css.map*/

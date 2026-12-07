@@ -316,7 +316,7 @@ let K = r.memo(function (e) {
                 ref: o,
                 className: V.Nr,
                 children: [
-                    (0, n.jsx)(X.A, { iconUrl: t.iconUrl, size: 48, fallback: "character" }),
+                    (0, n.jsx)(X.A, { iconUrl: t.iconUrl, size: 48, fallback: "character", dimmed: c }),
                     (0, n.jsxs)(s.B, {
                         gap: 4,
                         className: V.WD,
