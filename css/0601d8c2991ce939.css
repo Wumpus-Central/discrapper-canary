@@ -78,6 +78,60 @@
     overflow: visible
 }
 
+.holdToPreview_uKEKOI {
+    cursor: pointer
+}
+
+.previewing_uKEKOI {
+    align-items: center;
+    display: flex;
+    height: calc(var(--custom-avatar-size)*1.2)
+}
+
+.bump_uKEKOI {
+    --custom-preview-bump-duration: 280ms;
+    --custom-preview-bump-scale: 1.12;
+    --custom-preview-bump-tilt: 3deg;
+    --custom-preview-bump-hop: var(--space-4);
+    max-width: 100%;
+    min-width: 0;
+    transform-origin: 30% 60%
+}
+
+.full-motion .bump_uKEKOI {
+    animation: displayNameBump_uKEKOI var(--custom-preview-bump-duration) ease-out
+}
+
+.bumpTiltLeft_uKEKOI {
+    --custom-preview-bump-direction: -1
+}
+
+.bumpTiltRight_uKEKOI {
+    --custom-preview-bump-direction: 1
+}
+
+@keyframes displayNameBump_uKEKOI {
+    0% {
+        transform: translateY(0) scale(1) rotate(0deg)
+    }
+
+    35% {
+        transform: translateY(calc(var(--custom-preview-bump-hop)*-1)) scale(var(--custom-preview-bump-scale)) rotate(calc(var(--custom-preview-bump-direction)*var(--custom-preview-bump-tilt)))
+    }
+
+    65% {
+        transform: translateY(0) scale(.97) rotate(calc(var(--custom-preview-bump-direction)*var(--custom-preview-bump-tilt)*-.5))
+    }
+
+    85% {
+        transform: translateY(0) scale(1.01) rotate(calc(var(--custom-preview-bump-direction)*var(--custom-preview-bump-tilt)*.15))
+    }
+
+    to {
+        transform: translateY(0) scale(1) rotate(0deg)
+    }
+}
+
 .defaultFont_uKEKOI {
     font-weight: var(--font-weight-semibold)
 }
@@ -94,4 +148,4 @@
     }
 }
 
-/*# sourceMappingURL=50e3118e4aedb176.css.map*/
+/*# sourceMappingURL=0601d8c2991ce939.css.map*/
