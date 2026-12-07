@@ -15,7 +15,7 @@ var s = n(477900),
     I = n(753386),
     f = n(947079),
     T = n(321538),
-    O = n(221596),
+    O = n(577090),
     L = n(792996);
 function S(t, e) {
     return d.o.VIDEO.has(t) ? E.Cy.WATCH_VIDEO : (0, x.vA)(e) ? E.Cy.START_QUEST : E.Cy.ACCEPT_QUEST;

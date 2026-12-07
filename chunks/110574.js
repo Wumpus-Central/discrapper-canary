@@ -37,10 +37,10 @@ var l = n(477900),
     Y = n(859799),
     k = n(854627),
     V = n(240248),
-    $ = n(427262),
-    F = n(652215),
-    H = n(31408),
-    B = n(792996),
+    F = n(427262),
+    $ = n(652215),
+    B = n(31408),
+    H = n(792996),
     J = n(590218);
 let W = (0, C.Fe)({
     createPromise: () =>
@@ -69,7 +69,7 @@ let W = (0, C.Fe)({
             n.e(454625),
             n.e(294067),
             n.e(159127),
-            n.e(165362),
+            n.e(26617),
             n.e(209729),
             n.e(324761),
             n.e(603808),
@@ -89,12 +89,12 @@ let z = i.memo(function (e) {
         let { isOwner: t, lostPermissionTooltipText: n, ownerTooltipText: i } = e;
         return null != t && t && null == n
             ? (0, l.jsx)(c.m, {
-                  __unsupportedReactNodeAsText: i ?? B.intl.string(B.t.pclUFJ),
+                  __unsupportedReactNodeAsText: i ?? H.intl.string(H.t.pclUFJ),
                   children: (0, l.jsx)(d.CrownIcon, {
                       size: "md",
                       color: "currentColor",
                       className: J.Dd,
-                      "aria-label": i ?? B.intl.string(B.t.pclUFJ),
+                      "aria-label": i ?? H.intl.string(H.t.pclUFJ),
                   }),
               })
             : null;
@@ -104,7 +104,7 @@ let z = i.memo(function (e) {
         return null == t
             ? null
             : (0, l.jsx)(c.m, {
-                  text: B.intl.formatToPlainString(B.t.IWkAq7, { date: t }),
+                  text: H.intl.formatToPlainString(H.t.IWkAq7, { date: t }),
                   asContainer: !0,
                   children: (0, l.jsx)(m.D, {
                       onClick: n,
@@ -199,9 +199,9 @@ let z = i.memo(function (e) {
                 typingRef: A,
                 currentUser: p,
             } = e,
-            h = a === F.clD.OFFLINE,
+            h = a === $.clD.OFFLINE,
             x = n ? f.Js : f.eu,
-            v = (0, I.A)(i) ? F.clD.STREAMING : a;
+            v = (0, I.A)(i) ? $.clD.STREAMING : a;
         return (
             (v = h ? void 0 : v),
             (0, l.jsxs)(l.Fragment, {
@@ -222,7 +222,7 @@ let z = i.memo(function (e) {
                     (0, l.jsx)(L.A, {
                         confettiSpawnRef: A,
                         shouldFire: c && null != p && t.id !== p.id,
-                        confettiLocation: H.k.MEMBER_USER,
+                        confettiLocation: B.k.MEMBER_USER,
                     }),
                 ],
             })
@@ -298,8 +298,8 @@ let z = i.memo(function (e) {
                 hideSubtext: U = !1,
                 hideTooltip: L = !1,
                 onMouseDown: V,
-                onKeyDown: H,
-                onClick: B,
+                onKeyDown: B,
+                onClick: H,
                 onContextMenu: z,
                 onClickPremiumGuildIcon: Z,
                 "aria-controls": X,
@@ -312,7 +312,7 @@ let z = i.memo(function (e) {
                 ref: es,
             } = e,
             eo = h?.id,
-            eu = $.Ay.useName(h),
+            eu = F.Ay.useName(h),
             ec = i.useRef(null),
             ed = es ?? ec,
             [em, eA] = i.useState(!1),
@@ -380,10 +380,10 @@ let z = i.memo(function (e) {
                       (0, l.jsx)(j.A, {
                           ref: ed,
                           selected: t,
-                          className: r()(J.Dc, R, { [J.WK]: S === F.clD.OFFLINE && !t, [J.PJ]: eO }),
+                          className: r()(J.Dc, R, { [J.WK]: S === $.clD.OFFLINE && !t, [J.PJ]: eO }),
                           innerClassName: J.Hz,
-                          onClick: B,
-                          onKeyDown: H,
+                          onClick: H,
+                          onKeyDown: B,
                           onMouseDown: V,
                           onContextMenu: z,
                           onMouseEnter: eD,

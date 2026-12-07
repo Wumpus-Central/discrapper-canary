@@ -50,7 +50,7 @@ var g = s(323889),
     F = s(453384),
     Q = s(646764),
     k = s(321538),
-    G = s(221596),
+    G = s(577090),
     D = s(621485);
 function z(e) {
     let { quest: t, questDescription: s, completedRatio: a, minimizeFrame: l, onClose: r } = e,
@@ -123,7 +123,7 @@ function z(e) {
     });
 }
 var M = s(612378),
-    w = s(280905),
+    w = s(227168),
     H = s(49999),
     P = s(165610),
     L = s(391803);

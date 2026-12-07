@@ -6,7 +6,7 @@ var e = i(855986),
     a = i(496431),
     o = i(122760),
     d = i(506988),
-    u = i(280905),
+    u = i(227168),
     c = i(792996);
 function p(t) {
     let { transitionState: n, onClose: i, questEnrollmentBlockedUntil: e } = t,

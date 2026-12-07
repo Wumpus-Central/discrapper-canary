@@ -384,7 +384,7 @@ var P = a(405670),
     L = a(267548),
     U = a(668824),
     j = a(506988),
-    I = a(280905),
+    I = a(227168),
     D = a(795068),
     O = a(652215);
 function M(e) {
@@ -505,7 +505,7 @@ let W = {
     targetTimeSec: { label: "Target Time (sec)", type: "number", defaultValue: 15 },
     videoUrl: { label: "Video URL", type: "text", defaultValue: r.kz },
 };
-var Q = a(221596);
+var Q = a(577090);
 let q =
         'Quest completion is server-driven. In the playground, crossing the reward indicator won\'t flip to the completed state \u2014 toggle "Quest Completed" to preview that UI.',
     $ = {

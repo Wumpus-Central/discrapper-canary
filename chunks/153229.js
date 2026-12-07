@@ -37,8 +37,9 @@
     n(35956));
 var i,
     r = n(613412),
-    a = n(323889),
-    s = n(517846),
+    a = n(323889);
+n(257280);
+var s = n(517846),
     l = n(620632),
     o = n(73153),
     d = n(181658),
@@ -276,9 +277,8 @@ let $ = "illustration3",
 var X = n(221640),
     q = n(881609),
     Q = n(710969),
-    J = n(221596);
-n(23766);
-var Z = n(792996);
+    J = n(577090),
+    Z = n(792996);
 n(887947);
 let ee = new p.A("QuestActionCreators"),
     et = new Set([j.uF.QUEST_BAR, j.uF.QUEST_BAR_V2, j.uF.QUEST_BAR_MOBILE]);

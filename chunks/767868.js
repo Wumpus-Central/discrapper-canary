@@ -22,7 +22,7 @@ var s = n(477900),
     O = n(914313),
     g = n(590202),
     T = n(651892),
-    h = n(280905),
+    h = n(227168),
     k = n(862649);
 function L(e) {
     let { color: t } = e;
@@ -37,7 +37,7 @@ function L(e) {
     });
 }
 var R = n(781121),
-    b = n(221596),
+    b = n(577090),
     V = n(792996);
 function U(e) {
     let { videoRef: t, onTrackQuestContentClick: n, orientation: i } = e,
@@ -676,7 +676,7 @@ function ec(e) {
             handleSeek: e0,
         } = (0, o.Yr)({ getCurrentVideoTime: eZ, onAnalytics: eB, emitIntervalMs: o.KI, minSegmentDurationMs: o._4 }),
         e1 = (0, r.useRef)(null),
-        e2 = r.useCallback(
+        e7 = r.useCallback(
             (e, t) => {
                 switch ((e$(e, t), e)) {
                     case l.Q6.PLAYING:
@@ -710,7 +710,7 @@ function ec(e) {
             },
             [e$, eN, eM, eG],
         ),
-        e7 = r.useCallback(() => {
+        e2 = r.useCallback(() => {
             ex(eA);
         }, [ex, eA]),
         e8 = r.useCallback(
@@ -798,8 +798,8 @@ function ec(e) {
         initialTimeSec: ef,
         maxSeekableTimeSec: eO,
         captionTrackUrl: tn?.url,
-        onPlayerStateChange: e2,
-        onLoadStart: e7,
+        onPlayerStateChange: e7,
+        onLoadStart: e2,
         onLoadEnd: e8,
         onFirstFrame: e9,
         onBufferingStart: eF,
