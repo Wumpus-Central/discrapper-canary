@@ -143,7 +143,7 @@ let y = new L(E.h, {
     },
     QUESTS_CLEAR_EXPIRED_QUEST_TO_DELIVER: function (e) {
         let { placement: t, responseTtlSeconds: n, fetchedAt: i, refetchOnFocus: r } = e;
-        (a = new Map(a)).set(t, r ? [] : [{ creative: null, fetchedAt: i, ttlMillis: (0, h.Ce)(n) }]);
+        (a = new Map(a)).set(t, r ? I : [{ creative: null, fetchedAt: i, ttlMillis: (0, h.Ce)(n) }]);
     },
     QUESTS_FETCH_QUEST_HOME_HERO_BEGIN: function (e) {
         let { placement: t } = e;
