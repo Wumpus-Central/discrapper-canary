@@ -1,4 +1,4 @@
-n.d(t, { A: () => J });
+n.d(t, { A: () => Z });
 var i = n(515029),
     r = n.n(i),
     a = n(226782),
@@ -15,52 +15,53 @@ var i = n(515029),
     h = n(596344),
     I = n(309010),
     p = n(967198),
-    m = n(661191);
-function g(e) {
+    m = n(661191),
+    g = n(802958);
+function T(e) {
     return (
         (null != e.attachments && e.attachments.length > 0) ||
         (null != e.embeds && e.embeds.length > 0) ||
         (null != e.components && e.components.length > 0)
     );
 }
-function T(e) {
+function S(e) {
     if (null == e) return !1;
     let t = "messageSnapshots" in e ? e.messageSnapshots : e.message_snapshots;
-    return g(e) || (null != t && t?.some((e) => g(e.message)));
+    return T(e) || (null != t && t?.some((e) => T(e.message)));
 }
-var S = n(135598),
-    N = n(930125),
-    C = n(390248),
-    O = n(457699),
-    R = n(811602),
-    L = n(282108);
+var N = n(135598),
+    C = n(930125),
+    O = n(390248),
+    R = n(457699),
+    L = n(811602),
+    y = n(282108);
 n(961440);
-var y = n(652215),
-    D = n(355097);
-let b = {};
-function v(e) {
+var D = n(652215),
+    b = n(355097);
+let v = {};
+function P(e) {
     return `${e.channel_id}:${e.id}`;
 }
-function P() {
-    (Object.values(b).forEach((e) => {
+function M() {
+    (Object.values(v).forEach((e) => {
         let { timeout: t } = e;
         clearTimeout(t);
     }),
-        (b = {}));
+        (v = {}));
 }
-function M(e, t) {
+function U(e, t) {
     if (null == e.id || null == e.channel_id) return !1;
-    let n = v(e);
-    if (null != b[n]) {
-        let { timeout: i, setAt: r } = b[n];
+    let n = P(e);
+    if (null != v[n]) {
+        let { timeout: i, setAt: r } = v[n];
         return (
             (function (e, t, n) {
-                if (t === C.VL.UPDATE) {
+                if (t === O.VL.UPDATE) {
                     let t = e.attachments ?? [],
                         n = e.embeds ?? [],
-                        i = t.filter((e) => (0, L.gh)(R.kn.EXPLICIT, { type: N.D.Attachment, media: e })),
-                        r = n.filter((e) => (0, L.gh)(R.kn.EXPLICIT, { type: N.D.Embed, media: e }));
-                    (0, C.Kl)({
+                        i = t.filter((e) => (0, y.gh)(L.kn.EXPLICIT, { type: C.D.Attachment, media: e })),
+                        r = n.filter((e) => (0, y.gh)(L.kn.EXPLICIT, { type: C.D.Embed, media: e }));
+                    (0, O.Kl)({
                         messageId: e.id,
                         channelId: e.channel_id,
                         numOfAttachments: t.length,
@@ -69,45 +70,45 @@ function M(e, t) {
                         numOfExplicitEmbeds: r.length,
                     });
                 }
-                (0, C.rA)(n, t);
+                (0, O.rA)(n, t);
             })(e, t, r),
             clearTimeout(i),
-            delete b[n],
+            delete v[n],
             !0
         );
     }
     return !1;
 }
-function U(e, t) {
+function w(e, t) {
     if (0 !== e.length) {
-        if (t) return void (0, S.jd)(e);
-        (0, S.j1)(
+        if (t) return void (0, N.jd)(e);
+        (0, N.j1)(
             e[0].channel_id,
             e.map((e) => e.id),
         );
     }
 }
-function w(e) {
-    return null == b[v(e)];
+function G(e) {
+    return null == v[P(e)];
 }
-function G(e, t) {
+function x(e, t) {
     let { forceBatchScan: n = !1, jitter: i = !1 } = t ?? {},
         r = t?.isMessageUpdate
-            ? e.filter((e) => (0, L.s9)(e) && (0, L.mS)(e)).filter(w)
-            : e.filter((e) => (0, L.s9)(e)).filter(w);
+            ? e.filter((e) => (0, y.s9)(e) && (0, y.mS)(e)).filter(G)
+            : e.filter((e) => (0, y.s9)(e)).filter(G);
     r.forEach((e) => {
-        let t = v(e);
-        null == b[t] &&
+        let t = P(e);
+        null == v[t] &&
             (u.A.increment({ name: l.K.EXPLICIT_MEDIA_SCAN_CLIENT_TIMEOUT_CREATE }),
-            (b[t] = {
+            (v[t] = {
                 setAt: Date.now(),
                 timeout: setTimeout(() => {
                     !(function (e) {
-                        if (M(e, C.VL.TIMEOUT)) {
+                        if (U(e, O.VL.TIMEOUT)) {
                             let t = h.A.getMessage(e.channel_id, e.id);
                             if (null != t) {
-                                let { attachmentIds: n, embedIds: i } = (0, L.M)(t);
-                                (0, C.gm)({ channelId: e.channel_id, messageId: e.id, attachmentIds: n, embedIds: i });
+                                let { attachmentIds: n, embedIds: i } = (0, y.M)(t);
+                                (0, O.gm)({ channelId: e.channel_id, messageId: e.id, attachmentIds: n, embedIds: i });
                             }
                             o.h.dispatch({
                                 type: "MESSAGE_EXPLICIT_CONTENT_SCAN_TIMEOUT",
@@ -122,14 +123,14 @@ function G(e, t) {
     let a = n || new Set(r.map((e) => e.channel_id)).size > 1;
     i
         ? setTimeout(() => {
-              U(
-                  r.filter((e) => null != b[v(e)]),
+              w(
+                  r.filter((e) => null != v[P(e)]),
                   a,
               );
           }, 800 * Math.random())
-        : U(r, a);
+        : w(r, a);
 }
-function x(e) {
+function k(e) {
     let t = {},
         n = {};
     return (
@@ -155,7 +156,7 @@ function x(e) {
                     }));
             let i = e.attachments?.length ?? 0,
                 r = e.embeds?.length ?? 0,
-                { attachmentIds: a, embedIds: s } = (0, L.M)(e),
+                { attachmentIds: a, embedIds: s } = (0, y.M)(e),
                 l = t[e.channel_id];
             ((l.numOfAttachments += i),
                 (l.numOfEmbeds += r),
@@ -165,24 +166,24 @@ function x(e) {
             ((o.numOfAttachments += i),
                 (o.numOfEmbeds += r),
                 (o.numOfExplicitAttachments =
-                    e.attachments?.filter((e) => (0, L.gh)(R.kn.EXPLICIT, { type: N.D.Attachment, media: e })).length ??
+                    e.attachments?.filter((e) => (0, y.gh)(L.kn.EXPLICIT, { type: C.D.Attachment, media: e })).length ??
                     0),
                 (o.numOfExplicitEmbeds =
-                    e.embeds?.filter((e) => (0, L.gh)(R.kn.EXPLICIT, { type: N.D.Embed, media: e })).length ?? 0),
+                    e.embeds?.filter((e) => (0, y.gh)(L.kn.EXPLICIT, { type: C.D.Embed, media: e })).length ?? 0),
                 (o.numOfGoreAttachments =
-                    e.attachments?.filter((e) => (0, L.gh)(R.kn.GORE, { type: N.D.Attachment, media: e })).length ?? 0),
+                    e.attachments?.filter((e) => (0, y.gh)(L.kn.GORE, { type: C.D.Attachment, media: e })).length ?? 0),
                 (o.numOfGoreEmbeds =
-                    e.embeds?.filter((e) => (0, L.gh)(R.kn.GORE, { type: N.D.Embed, media: e })).length ?? 0),
+                    e.embeds?.filter((e) => (0, y.gh)(L.kn.GORE, { type: C.D.Embed, media: e })).length ?? 0),
                 (o.numOfSelfHarmAttachments =
-                    e.attachments?.filter((e) => (0, L.gh)(R.kn.SELF_HARM, { type: N.D.Attachment, media: e }))
+                    e.attachments?.filter((e) => (0, y.gh)(L.kn.SELF_HARM, { type: C.D.Attachment, media: e }))
                         .length ?? 0),
                 (o.numOfSelfHarmEmbeds =
-                    e.embeds?.filter((e) => (0, L.gh)(R.kn.SELF_HARM, { type: N.D.Embed, media: e })).length ?? 0));
+                    e.embeds?.filter((e) => (0, y.gh)(L.kn.SELF_HARM, { type: C.D.Embed, media: e })).length ?? 0));
         }),
         { channelLookup: t, messageLookup: n }
     );
 }
-function k(e, t) {
+function F(e, t) {
     let n,
         i,
         r,
@@ -193,8 +194,8 @@ function k(e, t) {
             attributesByChannelId: d,
             attributesByMessageId: c,
         } = ((n = e.filter((e) => {
-            let t = T(e),
-                n = 0 !== (0, L.Fg)(e);
+            let t = S(e),
+                n = 0 !== (0, y.Fg)(e);
             return t && n;
         })),
         (i = e
@@ -203,24 +204,24 @@ function k(e, t) {
                     null != e &&
                     "referenced_message" in e &&
                     null != e.referenced_message &&
-                    T(e.referenced_message) &&
-                    0 !== (0, L.Fg)(e.referenced_message)
+                    S(e.referenced_message) &&
+                    0 !== (0, y.Fg)(e.referenced_message)
                 )
                     return e.referenced_message;
             })
             .filter(function (e) {
                 return null != e;
             })).length > 0 && (n = [...n, ...i]),
-        (a = (r = s()(n, (e, t) => e.id === t.id && e.channel_id === t.channel_id)).filter((e) => (0, L.mS)(e))),
+        (a = (r = s()(n, (e, t) => e.id === t.id && e.channel_id === t.channel_id)).filter((e) => (0, y.mS)(e))),
         {
             messagesPendingScan: a,
-            attributesByMessageId: (l = x(r)).messageLookup,
+            attributesByMessageId: (l = k(r)).messageLookup,
             attributesByChannelId: l.channelLookup,
         });
     return (
         m.default.entries(d).forEach((e) => {
             let [t, n] = e;
-            (0, C.zt)({
+            (0, O.zt)({
                 channelId: t,
                 numOfAttachments: n.numOfAttachments,
                 numOfAttachmentsPendingScan: n.numOfAttachmentsPendingScan,
@@ -230,7 +231,7 @@ function k(e, t) {
         }),
         m.default.entries(c).forEach((e) => {
             let [t, n] = e;
-            (0, C.bz)({
+            (0, O.bz)({
                 messageId: t,
                 channelId: n.channelId,
                 numOfAttachments: n.numOfAttachments,
@@ -243,99 +244,107 @@ function k(e, t) {
                 numOfSelfHarmEmbeds: n.numOfSelfHarmEmbeds,
             });
         }),
-        o.length > 0 && (G(o, t), !0)
+        o.length > 0 && (x(o, t), !0)
     );
 }
-function F(e) {
+function B(e) {
     let { message: t } = e;
     if (
         null == t.channel_id ||
         null == t.id ||
-        (0, L.nx)(t).authorId === E.default.getId() ||
-        (null == t.embeds && null == t.attachments && !(0, C.aY)(t)) ||
-        (t.embeds?.length === 0 && t.attachments?.length === 0 && !(0, C.aY)(t))
+        (0, y.nx)(t).authorId === E.default.getId() ||
+        (null == t.embeds && null == t.attachments && !(0, O.aY)(t)) ||
+        (t.embeds?.length === 0 && t.attachments?.length === 0 && !(0, O.aY)(t))
     )
         return !1;
-    if (!(0, L.mS)(t)) {
+    if (!(0, y.mS)(t)) {
         let e =
             h.A.getMessage(t.channel_id, t.id) ??
-            O.A.getMessage(t.id, t.channel_id) ??
+            R.A.getMessage(t.id, t.channel_id) ??
             _.A.getMessage(t.channel_id, t.id)?.message;
-        null == e || (0, L.mS)((0, c.IU)(e, t)) || M(e, C.VL.UPDATE);
+        null == e || (0, y.mS)((0, c.IU)(e, t)) || U(e, O.VL.UPDATE);
     }
     let n = I.Ay.getChannelId(),
         i = A.Ay.getCurrentSidebarChannelId(n);
     if (t.channel_id !== n && t.channel_id !== i) return !1;
     let r = h.A.getMessage(t.channel_id, t.id);
-    return null != r && k([r], { isMessageUpdate: !0 });
+    return null != r && F([r], { isMessageUpdate: !0 });
 }
-function B(e) {
+function V(e) {
     let { channelId: t, message: n, optimistic: i, isPushNotification: r } = e;
-    if (i || r || null == t || (0, L.nx)(n).authorId === E.default.getId()) return !1;
+    if (i || r || null == t || (0, y.nx)(n).authorId === E.default.getId()) return !1;
     let a = I.Ay.getChannelId(),
         s = A.Ay.getCurrentSidebarChannelId(a),
         l = t === a || t === s,
         o = f.A.getChannel(t);
-    if (!l) return !1;
-    let d = o?.isPrivate() ?? !0,
-        c = o?.memberCount == null || o?.memberCount > 100;
-    return k([n], { jitter: d && c });
+    return (
+        !!l &&
+        F([n], {
+            jitter: (function (e) {
+                if (null == e) return !0;
+                if (null == e.getGuildId()) return !1;
+                if (!e.isThread()) return !0;
+                let t = g.A.getMemberCount(e.id) ?? e.memberCount;
+                return null == t || t >= 50;
+            })(o),
+        })
+    );
 }
-function V(e) {
+function H(e) {
     let { channelId: t, messages: n } = e;
     if (null == t || null == n) return !1;
     let i = I.Ay.getChannelId(),
         r = A.Ay.getCurrentSidebarChannelId(i);
-    return (t === i || t === r) && k(n);
+    return (t === i || t === r) && F(n);
 }
-function H(e) {
+function j(e) {
     let { data: t } = e,
         n = !1;
     return (
         t.forEach((e) => {
             let { messages: t } = e,
                 i = r()(t);
-            n = k(s()(i, (e, t) => e.id === t.id && e.channel_id === t.channel_id)) || n;
+            n = F(s()(i, (e, t) => e.id === t.id && e.channel_id === t.channel_id)) || n;
         }),
         n
     );
 }
-function j(e) {
+function W(e) {
     let { pins: t } = e;
-    return k(
+    return F(
         t.map((e) => {
             let { message: t } = e;
             return t;
         }),
     );
 }
-function W(e) {
-    let { guildId: t, threads: n } = e;
-    return null != n && p.A.getGuildId() === t && k(m.default.keys(n).map((e) => n[e].first_message));
-}
 function Y(e) {
-    let { guildId: t, firstMessages: n } = e;
-    return null != n && p.A.getGuildId() === t && k(n, { forceBatchScan: !0 });
+    let { guildId: t, threads: n } = e;
+    return null != n && p.A.getGuildId() === t && F(m.default.keys(n).map((e) => n[e].first_message));
 }
 function K(e) {
-    let { channelId: t } = e;
-    return null != t && q(t);
+    let { guildId: t, firstMessages: n } = e;
+    return null != n && p.A.getGuildId() === t && F(n, { forceBatchScan: !0 });
 }
 function $(e) {
     let { channelId: t } = e;
-    return null != t && t === I.Ay.getChannelId() && q(t);
+    return null != t && Q(t);
 }
 function z(e) {
-    let { settings: t, local: n } = e;
-    if (!n || t.type !== D.oD.PRELOADED_USER_SETTINGS) return !1;
-    let i = I.Ay.getChannelId();
-    return null != i && q(i);
+    let { channelId: t } = e;
+    return null != t && t === I.Ay.getChannelId() && Q(t);
 }
 function X(e) {
-    let { channelId: t, chatOpen: n } = e;
-    return !!n && q(t);
+    let { settings: t, local: n } = e;
+    if (!n || t.type !== b.oD.PRELOADED_USER_SETTINGS) return !1;
+    let i = I.Ay.getChannelId();
+    return null != i && Q(i);
 }
 function q(e) {
+    let { channelId: t, chatOpen: n } = e;
+    return !!n && Q(t);
+}
+function Q(e) {
     let t = h.A.getMessages(e);
     return (
         0 !== t.length &&
@@ -349,16 +358,16 @@ function q(e) {
                     messagesPendingScan: l,
                     attributesByChannelId: o,
                     attributesByMessageId: d,
-                } = ((t = e.filter((e) => T(e) && 0 !== (0, L.Fg)(e))),
+                } = ((t = e.filter((e) => S(e) && 0 !== (0, y.Fg)(e))),
                 (n = e
                     .map((e) => {
-                        if (y.sl8.has(e.type) && null != e.messageReference) {
+                        if (D.sl8.has(e.type) && null != e.messageReference) {
                             let t = _.A.getMessageByReference(e.messageReference);
                             if (
                                 t.state === _.a.LOADED &&
                                 null != t.message &&
-                                T(t.message) &&
-                                0 !== (0, L.Fg)(t.message)
+                                S(t.message) &&
+                                0 !== (0, y.Fg)(t.message)
                             )
                                 return t.message;
                         }
@@ -367,17 +376,17 @@ function q(e) {
                         return null != e;
                     })).length > 0 && (t = [...t, ...n]),
                 (r = (i = s()(t, (e, t) => e.id === t.id && e.channel_id === t.channel_id)).filter((e) =>
-                    (0, L.mS)(e),
+                    (0, y.mS)(e),
                 )),
                 {
                     messagesPendingScan: r,
-                    attributesByChannelId: (a = x(i)).channelLookup,
+                    attributesByChannelId: (a = k(i)).channelLookup,
                     attributesByMessageId: a.messageLookup,
                 });
             return (
                 m.default.entries(o).forEach((e) => {
                     let [t, n] = e;
-                    (0, C.zt)({
+                    (0, O.zt)({
                         channelId: t,
                         numOfAttachments: n.numOfAttachments,
                         numOfAttachmentsPendingScan: n.numOfAttachmentsPendingScan,
@@ -387,7 +396,7 @@ function q(e) {
                 }),
                 m.default.entries(d).forEach((e) => {
                     let [t, n] = e;
-                    (0, C.bz)({
+                    (0, O.bz)({
                         messageId: t,
                         channelId: n.channelId,
                         numOfAttachments: n.numOfAttachments,
@@ -400,27 +409,27 @@ function q(e) {
                         numOfSelfHarmEmbeds: n.numOfSelfHarmEmbeds,
                     });
                 }),
-                l.length > 0 && (G(l), !0)
+                l.length > 0 && (x(l), !0)
             );
         })(t)
     );
 }
-class Q extends d.A {
+class J extends d.A {
     actions = {
-        LOAD_MESSAGES_SUCCESS: V,
-        LOAD_FORUM_POSTS: W,
-        LOAD_THREADS_SUCCESS: Y,
-        LOAD_ARCHIVED_THREADS_SUCCESS: Y,
-        SIDEBAR_VIEW_CHANNEL: K,
-        MESSAGE_CREATE: B,
-        MESSAGE_UPDATE: F,
-        LOGOUT: P,
-        SEARCH_MESSAGES_SUCCESS: H,
-        MOD_VIEW_SEARCH_MESSAGES_SUCCESS: H,
-        CHANNEL_SELECT: $,
-        LOAD_PINNED_MESSAGES_SUCCESS: j,
-        USER_SETTINGS_PROTO_UPDATE: z,
-        CHANNEL_RTC_UPDATE_CHAT_OPEN: X,
+        LOAD_MESSAGES_SUCCESS: H,
+        LOAD_FORUM_POSTS: Y,
+        LOAD_THREADS_SUCCESS: K,
+        LOAD_ARCHIVED_THREADS_SUCCESS: K,
+        SIDEBAR_VIEW_CHANNEL: $,
+        MESSAGE_CREATE: V,
+        MESSAGE_UPDATE: B,
+        LOGOUT: M,
+        SEARCH_MESSAGES_SUCCESS: j,
+        MOD_VIEW_SEARCH_MESSAGES_SUCCESS: j,
+        CHANNEL_SELECT: z,
+        LOAD_PINNED_MESSAGES_SUCCESS: W,
+        USER_SETTINGS_PROTO_UPDATE: X,
+        CHANNEL_RTC_UPDATE_CHAT_OPEN: q,
     };
 }
-let J = new Q();
+let Z = new J();
