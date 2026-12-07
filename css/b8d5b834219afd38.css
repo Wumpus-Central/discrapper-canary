@@ -48,7 +48,8 @@
 }
 
 .iconButton_JG2DGL {
-    margin-inline-start: auto
+    inset-inline-end: 16px;
+    position: absolute
 }
 
 .iconButton_JG2DGL .icon_JG2DGL {
@@ -77,4 +78,4 @@
     border-color: ButtonText
 }
 
-/*# sourceMappingURL=93c9e7dcb439c428.css.map*/
+/*# sourceMappingURL=b8d5b834219afd38.css.map*/

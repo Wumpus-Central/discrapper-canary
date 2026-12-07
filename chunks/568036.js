@@ -1,8 +1,8 @@
 n.d(t, { default: () => O });
 var a = n(477900),
-    r = n(582128),
-    i = n(435558),
-    l = n.n(i),
+    i = n(582128),
+    l = n(435558),
+    r = n.n(l),
     s = n(855986),
     d = n(935462),
     c = n(192308),
@@ -11,29 +11,29 @@ var a = n(477900),
     m = n(43990),
     g = n(939249),
     h = n(789645),
-    f = n(334738),
-    x = n(964486),
-    E = n(915089),
-    A = n(949744),
+    x = n(334738),
+    E = n(964486),
+    A = n(915089),
+    f = n(949744),
     p = n(71393),
     j = n(218461),
-    b = n(129230),
-    v = n(403362);
+    v = n(129230),
+    b = n(403362);
 n(422653);
 var N = n(661191),
     C = n(285059),
     k = n(770666),
     G = n(508654),
-    y = n(327241),
-    D = n(834730),
+    D = n(327241),
+    y = n(834730),
     I = n(727419),
     _ = n(576705),
     M = n(652215),
-    L = n(792996),
-    S = n(426781);
-function w(e) {
+    S = n(792996),
+    w = n(426781);
+function L(e) {
     let { guildId: t, onClose: n } = e,
-        r = (0, s.bG)(
+        i = (0, s.bG)(
             [p.A, _.A],
             () => {
                 let e = p.A.getGuild(t);
@@ -42,26 +42,26 @@ function w(e) {
             [t],
         );
     return (0, a.jsxs)("div", {
-        className: S.kL,
+        className: w.kL,
         children: [
             (0, a.jsx)(u.D, {
                 color: "text-strong",
                 variant: "heading-xl/semibold",
-                className: S.DD,
-                children: L.intl.string(L.t["WgZ+3D"]),
+                className: w.DD,
+                children: S.intl.string(S.t["WgZ+3D"]),
             }),
-            (0, a.jsx)(D.E, {
+            (0, a.jsx)(y.E, {
                 color: "text-default",
                 variant: "body-sm/normal",
-                className: S.VA,
-                children: L.intl.string(L.t["v/S/PG"]),
+                className: w.VA,
+                children: S.intl.string(S.t["v/S/PG"]),
             }),
-            r &&
-                (0, a.jsx)(D.E, {
+            i &&
+                (0, a.jsx)(y.E, {
                     color: "text-default",
                     variant: "body-sm/normal",
-                    className: S.Ec,
-                    children: L.intl.format(L.t["K+DH2o"], {
+                    className: w.Ec,
+                    children: S.intl.format(S.t["K+DH2o"], {
                         onClick: () => {
                             (I.A.open(t, M.BEX.ROLES), n());
                         },
@@ -75,36 +75,32 @@ var P = n(823508),
     V = n(790782),
     q = n(968588);
 function O(e) {
-    let { transitionState: t, onClose: i, guildId: D } = e,
-        I = (0, E.GV)(),
-        _ = r.useRef(null),
-        S = (0, s.bG)([p.A], () => p.A.getGuild(D)),
-        O = (0, k.A)(S?.id),
-        U = (0, G.Ay)(D),
-        z = r.useRef(j.Ay.ackMessageId(D, V.P.GUILD_EVENT)),
-        B = (0, P.A)();
+    let { transitionState: t, onClose: l, guildId: y } = e,
+        I = (0, A.GV)(),
+        _ = (0, s.bG)([p.A], () => p.A.getGuild(y)),
+        w = (0, k.A)(_?.id),
+        O = (0, G.Ay)(y),
+        U = i.useRef(j.Ay.ackMessageId(y, V.P.GUILD_EVENT)),
+        z = (0, P.A)();
     return (
-        r.useEffect(() => {
-            (U.forEach((e) => C.A.getGuildEventUserCounts(D, e.id, [])), C.A.getGuildEventsForCurrentUser(D));
-        }, [U, D]),
-        r.useLayoutEffect(() => {
-            null != _.current && ((_.current.tabIndex = -1), _.current.focus());
-        }, []),
-        (0, x.Ay)(() => {
-            b.default.track(M.HAw.OPEN_MODAL, { type: T.BV, guild_id: D, guild_events_count: U.length });
+        i.useEffect(() => {
+            (O.forEach((e) => C.A.getGuildEventUserCounts(y, e.id, [])), C.A.getGuildEventsForCurrentUser(y));
+        }, [O, y]),
+        (0, E.Ay)(() => {
+            v.default.track(M.HAw.OPEN_MODAL, { type: T.BV, guild_id: y, guild_events_count: O.length });
         }),
-        r.useEffect(() => {
-            l()(U)
+        i.useEffect(() => {
+            r()(O)
                 .map((e) => e.creator_id)
-                .filter(v.Vq)
+                .filter(b.Vq)
                 .uniq()
                 .forEach((e) => {
-                    A.A.requestMember(D, e);
+                    f.A.requestMember(y, e);
                 });
-        }, [D, U]),
-        r.useEffect(() => {
-            null != D && (0, f.hK)(D, V.P.GUILD_EVENT);
-        }, [D]),
+        }, [y, O]),
+        i.useEffect(() => {
+            null != y && (0, x.hK)(y, V.P.GUILD_EVENT);
+        }, [y]),
         (0, a.jsxs)(d.EO, {
             size: d.rI.MEDIUM,
             transitionState: t,
@@ -118,18 +114,17 @@ function O(e) {
                     children: [
                         (0, a.jsx)(o.CalendarIcon, { size: "md", color: "currentColor", className: q.Kk }),
                         (0, a.jsx)(u.D, {
-                            ref: _,
                             id: I,
                             variant: "heading-sm/semibold",
                             children:
-                                U.length > 0
-                                    ? L.intl.formatToPlainString(L.t.IBdqSu, { number: U.length })
-                                    : L.intl.string(L.t.tlopTM),
+                                O.length > 0
+                                    ? S.intl.formatToPlainString(S.t.IBdqSu, { number: O.length })
+                                    : S.intl.string(S.t.tlopTM),
                         }),
-                        O &&
+                        w &&
                             (0, a.jsxs)(a.Fragment, {
                                 children: [
-                                    (0, a.jsx)("div", { className: q.yF, "aria-hidden": !0, children: "|" }),
+                                    (0, a.jsx)("div", { className: q.yF, children: "|" }),
                                     (0, a.jsx)(m.$, {
                                         variant: "primary",
                                         size: "sm",
@@ -177,17 +172,17 @@ function O(e) {
                                                     n.e(664743),
                                                     n.e(426226),
                                                 ]).then(n.bind(n, 688218));
-                                                return (t) => (0, a.jsx)(e, { ...t, guildId: D });
-                                            }, B);
+                                                return (t) => (0, a.jsx)(e, { ...t, guildId: y });
+                                            }, z);
                                         },
-                                        text: L.intl.string(L.t["60lJ0C"]),
+                                        text: S.intl.string(S.t["60lJ0C"]),
                                     }),
                                 ],
                             }),
                         (0, a.jsx)(g.D, {
-                            onClick: i,
+                            onClick: l,
                             className: q.gb,
-                            "aria-label": L.intl.string(L.t.cpT0Cq),
+                            "aria-label": S.intl.string(S.t.cpT0Cq),
                             children: (0, a.jsx)(h.XSmallIcon, { size: "md", color: "currentColor", className: q.Kk }),
                         }),
                     ],
@@ -196,19 +191,19 @@ function O(e) {
                     className: q.Qs,
                     "data-migration-pending": !0,
                     children:
-                        U.length > 0
-                            ? U.map((e) =>
+                        O.length > 0
+                            ? O.map((e) =>
                                   (0, a.jsx)(
-                                      y.A,
+                                      D.A,
                                       {
                                           guildEvent: e,
-                                          onActionTaken: i,
-                                          isNew: null != z.current && N.default.compare(e.id, z.current) > 0,
+                                          onActionTaken: l,
+                                          isNew: null != U.current && N.default.compare(e.id, U.current) > 0,
                                       },
                                       e.id,
                                   ),
                               )
-                            : (0, a.jsx)(w, { guildId: D, onClose: i }),
+                            : (0, a.jsx)(L, { guildId: y, onClose: l }),
                 }),
             ],
         })
