@@ -2469,7 +2469,7 @@ function lw(e) {
               useReducedMotion: r,
           });
 }
-var lU = t(753190),
+var lU = t(142920),
     lG = t(765178),
     lF = t(231483),
     lH = t(544231),
@@ -2945,7 +2945,7 @@ function sN(e) {
     }, [n.guild_id, n.id, n.type]);
     let o = i && a.every((e) => e.user.isStaff()),
         d = (0, p.Rv)(),
-        c = (0, ss.A)({ useNitroCapExperiment: !0 }),
+        c = (0, ss.A)(),
         h = (0, sr.qH)(),
         m = n.isMultiUserDM() && "entitled" === h && c > 10;
     return (0, l.jsx)(P.f5, {

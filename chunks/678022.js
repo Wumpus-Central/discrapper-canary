@@ -15,15 +15,16 @@ n.d(t, {
     PL: () => j,
     vB: () => N,
     hF: () => y,
+    _M: () => $,
     hw: () => U,
     JZ: () => M,
-    nm: () => $,
-    xd: () => X,
+    nm: () => z,
+    xd: () => q,
     CZ: () => x,
     jE: () => k,
     tn: () => G,
     Sw: () => V,
-    _A: () => z,
+    _A: () => X,
     MK: () => C,
     Sn: () => K,
     EJ: () => T,
@@ -200,11 +201,14 @@ function K(e) {
     return h(r.bb.PREMIUM_TENURE_BADGE, e);
 }
 function $(e) {
-    return (0, c.Nh)(e?.perks, r.bb.MONTHLY_ORBS);
+    return (0, c.Nh)(e?.perks, r.bb.INCREASED_GROUP_DM_SIZE_LIMIT);
 }
 function z(e) {
-    return (0, c.Nh)(e?.perks, r.bb.SHOP_DISCOUNTS) || Y(e);
+    return (0, c.Nh)(e?.perks, r.bb.MONTHLY_ORBS);
 }
 function X(e) {
+    return (0, c.Nh)(e?.perks, r.bb.SHOP_DISCOUNTS) || Y(e);
+}
+function q(e) {
     return (0, c.Nh)(e?.perks, r.bb.MORE_QUEST_ORBS) || V(e);
 }
