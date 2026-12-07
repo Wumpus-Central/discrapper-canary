@@ -15,7 +15,8 @@
 
 .productTile_IxwVgM .revealedProductCard_IxwVgM {
     --custom-revealed-card-glow: rgba(24, 62, 168, .6);
-    background: radial-gradient(202% 80% at 50% 50%, transparent, var(--custom-revealed-card-glow)), var(--background-base-low)
+    background: radial-gradient(202% 80% at 50% 50%, transparent, var(--custom-revealed-card-glow)), var(--background-base-low);
+    isolation: isolate
 }
 
 @container (max-width: 480px) {
@@ -403,4 +404,4 @@
     }
 }
 
-/*# sourceMappingURL=303fbb071321f364.css.map*/
+/*# sourceMappingURL=d598f2f4fbd96347.css.map*/
