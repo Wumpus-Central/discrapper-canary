@@ -78,7 +78,7 @@ t.d(
                 target: e.name,
                 targetLive: e.live,
                 targetHasPreview: e.hasPreview,
-                callerHasPreview: !1 !== l.has_preview,
+                callerHasPreview: l.has_preview,
                 callerLiveOnVibeyard: !0 === l.live_on_vibeyard,
             };
         },

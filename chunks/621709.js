@@ -2,10 +2,10 @@ e.d(n, { R: () => b, A: () => d });
 var t = e(582128),
     a = e(855986),
     u = e(233470),
-    r = e(260498),
-    s = e(951178);
+    r = e(260498);
 e(938796);
-var i = e(685033),
+var s = e(951178),
+    i = e(685033),
     c = e(258576),
     o = e(792996);
 function b() {
@@ -58,7 +58,7 @@ function d(l) {
         isOwner: y,
         options: p,
         mode: k ?? (null != n ? ((0, s.XE)(n) ? "public" : null == e ? null : e ? "link" : "collaborators") : null),
-        canChange: null != n && y && (0, s.IU)(n) && (null != e || c),
+        canChange: null != n && y && (null != e || c),
         changing: null != k,
         loadFailed: c,
         saveFailed: h,

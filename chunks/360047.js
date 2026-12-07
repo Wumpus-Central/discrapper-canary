@@ -13,7 +13,7 @@ t.d(
                 i = t.find((e) => e.project_id === l);
             return {
                 live: !0 === n,
-                hasPreview: !1 !== r,
+                hasPreview: r,
                 build: i?.build ?? (!0 === n ? "published" : "auto"),
                 purpose: i?.purpose ?? null,
                 flow: i?.flow ?? null,

@@ -30,7 +30,7 @@ function A() {
         onClick: () => {
             (0, o.mM)(async () => {
                 let { default: t } = await Promise.all([
-                    r.e(863259),
+                    r.e(14865),
                     r.e(596104),
                     r.e(615643),
                     r.e(958428),

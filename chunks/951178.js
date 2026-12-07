@@ -18,18 +18,8 @@ n.d(
             let t = e.supported_surfaces ?? [];
             return t.includes(i.APP_CHANNEL) || ("guild" === e.install_scope && 0 === t.length);
         },
-        IU: function (e) {
-            return null != e.flags;
-        },
-        Jr: function (e) {
-            return null != e.guild_ids
-                ? e.guild_ids
-                : "guild" === e.install_scope && null != e.guild_id
-                  ? [e.guild_id]
-                  : [];
-        },
-        RX: function (e) {
-            return null != e.collaborator_role_ids;
+        O8: function (e) {
+            return !0 === e.has_full_access;
         },
         XE: function (e) {
             return ((e.flags ?? 0) & r.PUBLIC) != 0;

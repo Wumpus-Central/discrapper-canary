@@ -1,7 +1,7 @@
 var a = e(477900),
-    r = e(582128),
-    i = e(503698),
-    l = e.n(i),
+    i = e(582128),
+    r = e(503698),
+    l = e.n(r),
     o = e(314116),
     c = e(404938),
     s = e(192308),
@@ -11,8 +11,8 @@ var a = e(477900),
     g = e(408278),
     x = e(872351),
     f = e(708988),
-    b = e(22231),
-    y = e(241326),
+    y = e(22231),
+    b = e(241326),
     p = e(599119),
     h = e(219504),
     v = e(848197);
@@ -38,8 +38,8 @@ function T(n) {
     let {
             category: t,
             index: e,
-            count: r,
-            onMove: i,
+            count: i,
+            onMove: r,
             onDelete: o,
             onDragStart: c,
             onDragComplete: s,
@@ -86,7 +86,7 @@ function T(n) {
                             "data-category-move": "up",
                             "aria-label": C.intl.formatToPlainString(C.t.AHecub, { name: t.name }),
                             disabled: 0 === e,
-                            onClick: () => i(e, e - 1),
+                            onClick: () => r(e, e - 1),
                         }),
                     }),
                     (0, a.jsx)(u.m, {
@@ -97,8 +97,8 @@ function T(n) {
                             variant: "secondary",
                             "data-category-move": "down",
                             "aria-label": C.intl.formatToPlainString(C.t["60NhCK"], { name: t.name }),
-                            disabled: e === r - 1,
-                            onClick: () => i(e, e + 1),
+                            disabled: e === i - 1,
+                            onClick: () => r(e, e + 1),
                         }),
                     }),
                     (0, a.jsx)(u.m, {
@@ -106,7 +106,7 @@ function T(n) {
                         ariaHidden: !0,
                         children: (0, a.jsx)(g.K, {
                             "data-category-edit": !0,
-                            icon: b.PencilIcon,
+                            icon: y.PencilIcon,
                             onClick: () => k(t),
                             "aria-label": C.intl.formatToPlainString(C.t.QGSgD0, { name: t.name }),
                             size: "sm",
@@ -117,7 +117,7 @@ function T(n) {
                         text: C.intl.string(C.t.oyYWHE),
                         ariaHidden: !0,
                         children: (0, a.jsx)(g.K, {
-                            icon: y.TrashIcon,
+                            icon: b.TrashIcon,
                             onClick: (n) => o(t, e, n.currentTarget),
                             "aria-label": C.intl.formatToPlainString(C.t["6kD6N8"], { name: t.name }),
                             size: "sm",
@@ -129,110 +129,99 @@ function T(n) {
         ],
     });
 }
-function q() {
-    return (0, j.Kb)().length >= 100;
-}
-function w(n) {
-    let { className: t } = n,
-        e = (0, j.Kb)(),
-        { handleDragStart: i, handleDragReset: c, handleDragComplete: s } = (0, h.A)(e, A),
-        d = r.useRef(null),
-        u = r.useRef(null);
-    function g(n, t) {
-        u.current = { id: e[n].id, index: t, direction: t < n ? "up" : "down" };
-        let a = [...e],
-            [r] = a.splice(n, 1);
-        (a.splice(t, 0, r), A(a));
-    }
-    function x(n, t, e) {
-        let a = { current: e };
-        (0, o.A)({
-            title: C.intl.formatToPlainString(C.t.JXHHkx, { name: n.name }),
-            subtitle: C.intl.string(C.t.DIu9Pl),
-            cancelText: C.intl.string(C.t["ETE/oC"]),
-            confirmText: C.intl.string(C.t.oyYWHE),
-            variant: "critical",
-            returnRef: a,
-            onConfirm: () => {
-                let e = d.current?.querySelectorAll("[data-dnd-name]"),
-                    r = e?.[t + 1] ?? e?.[t - 1];
-                ((a.current = r?.querySelector("[data-category-edit]") ?? d.current), (0, v.gx)(n.id));
-            },
-            onCloseCallback: () => requestAnimationFrame(() => a.current?.focus()),
-        });
-    }
-    r.useEffect(() => {
-        let n = u.current;
-        null != n &&
-            e[n.index]?.id === n.id &&
-            requestAnimationFrame(() => {
-                let t = d.current?.querySelectorAll("[data-dnd-name]")[n.index],
-                    e = t?.querySelector(`[data-category-move="${n.direction}"]`),
-                    a = t?.querySelector("[data-category-move]:not(:disabled)");
-                ((e?.disabled === !0 ? a : e)?.focus(), (u.current = null));
-            });
-    }, [e]);
-    let f = q();
-    return (0, a.jsxs)("div", {
-        className: l()(S.kL, t),
-        ref: d,
-        tabIndex: -1,
-        "aria-label": C.intl.string(C.t.qSVpwd),
-        children: [
-            0 === e.length
-                ? (0, a.jsx)(m.E, {
-                      variant: "body-md/normal",
-                      color: "text-muted",
-                      className: S.Ie,
-                      children: C.intl.string(C.t["6m4oj/"]),
-                  })
-                : e.map((n, t) =>
-                      (0, a.jsx)(
-                          T,
-                          {
-                              category: n,
-                              index: t,
-                              count: e.length,
-                              onMove: g,
-                              onDelete: x,
-                              onDragStart: i,
-                              onDragComplete: s,
-                              onDragReset: c,
-                          },
-                          n.id,
-                      ),
-                  ),
-            f
-                ? (0, a.jsx)(m.E, {
-                      variant: "body-sm/normal",
-                      color: "text-muted",
-                      children: C.intl.format(C.t.n01jzv, { count: 100 }),
-                  })
-                : null,
-        ],
-    });
-}
 e.d(
     t,
     {},
     {
-        HL: w,
-        Xq: k,
         default: function (n) {
             let { transitionState: t, onClose: e, returnRef: r } = n,
-                i = q();
+                l = (0, j.Kb)(),
+                { handleDragStart: s, handleDragReset: d, handleDragComplete: u } = (0, h.A)(l, A),
+                g = i.useRef(null),
+                x = i.useRef(null);
+            function f(n, t) {
+                x.current = { id: l[n].id, index: t, direction: t < n ? "up" : "down" };
+                let e = [...l],
+                    [a] = e.splice(n, 1);
+                (e.splice(t, 0, a), A(e));
+            }
+            function y(n, t, e) {
+                let a = { current: e };
+                (0, o.A)({
+                    title: C.intl.formatToPlainString(C.t.JXHHkx, { name: n.name }),
+                    subtitle: C.intl.string(C.t.DIu9Pl),
+                    cancelText: C.intl.string(C.t["ETE/oC"]),
+                    confirmText: C.intl.string(C.t.oyYWHE),
+                    variant: "critical",
+                    returnRef: a,
+                    onConfirm: () => {
+                        let e = g.current?.querySelectorAll("[data-dnd-name]"),
+                            i = e?.[t + 1] ?? e?.[t - 1];
+                        ((a.current = i?.querySelector("[data-category-edit]") ?? g.current), (0, v.gx)(n.id));
+                    },
+                    onCloseCallback: () => requestAnimationFrame(() => a.current?.focus()),
+                });
+            }
+            i.useEffect(() => {
+                let n = x.current;
+                null != n &&
+                    l[n.index]?.id === n.id &&
+                    requestAnimationFrame(() => {
+                        let t = g.current?.querySelectorAll("[data-dnd-name]")[n.index],
+                            e = t?.querySelector(`[data-category-move="${n.direction}"]`),
+                            a = t?.querySelector("[data-category-move]:not(:disabled)");
+                        ((e?.disabled === !0 ? a : e)?.focus(), (x.current = null));
+                    });
+            }, [l]);
+            let b = l.length >= 100;
             return (0, a.jsx)(c.a, {
                 returnRef: r,
                 transitionState: t,
                 title: C.intl.string(C.t.qSVpwd),
                 onClose: e,
-                input: (0, a.jsx)(w, {}),
+                input: (0, a.jsxs)("div", {
+                    className: S.kL,
+                    ref: g,
+                    tabIndex: -1,
+                    "aria-label": C.intl.string(C.t.qSVpwd),
+                    children: [
+                        0 === l.length
+                            ? (0, a.jsx)(m.E, {
+                                  variant: "body-md/normal",
+                                  color: "text-muted",
+                                  className: S.Ie,
+                                  children: C.intl.string(C.t["6m4oj/"]),
+                              })
+                            : l.map((n, t) =>
+                                  (0, a.jsx)(
+                                      T,
+                                      {
+                                          category: n,
+                                          index: t,
+                                          count: l.length,
+                                          onMove: f,
+                                          onDelete: y,
+                                          onDragStart: s,
+                                          onDragComplete: u,
+                                          onDragReset: d,
+                                      },
+                                      n.id,
+                                  ),
+                              ),
+                        b
+                            ? (0, a.jsx)(m.E, {
+                                  variant: "body-sm/normal",
+                                  color: "text-muted",
+                                  children: C.intl.format(C.t.n01jzv, { count: 100 }),
+                              })
+                            : null,
+                    ],
+                }),
                 actions: [
                     { variant: "secondary", text: C.intl.string(C.t.cpT0Cq), onClick: e },
-                    { variant: "primary", text: C.intl.string(C.t.fLgtLA), onClick: () => k(), disabled: i },
+                    { variant: "primary", text: C.intl.string(C.t.fLgtLA), onClick: () => k(), disabled: b },
                 ],
             });
         },
-        di: q,
     },
 );

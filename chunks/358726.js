@@ -12,7 +12,6 @@ e.exports = {
     Yp: "categoryStripHasMoreAfter_pqm5Ls",
     tS: "categoryStripHasMoreBefore_pqm5Ls",
     z9: "categoryTile_pqm5Ls",
-    $3: "favoriteCategoryTile_pqm5Ls",
     Jm: "categoryLabel_pqm5Ls",
     Q3: "categoryTileSelected_pqm5Ls",
 };

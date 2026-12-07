@@ -226,21 +226,11 @@ n.d(
                     });
             },
             publish_status(e, t) {
-                var n;
-                let { projectId: s } = t;
+                let { projectId: n } = t;
                 r.h.dispatch({
                     type: "CONJURE_PROJECT_PUBLISH_STATUS_UPDATE",
-                    projectId: s,
-                    publishState:
-                        "string" == typeof (n = e).publish_state && "" !== n.publish_state
-                            ? n.publish_state
-                            : !0 !== n.published
-                              ? !0 === n.has_unpublished_changes
-                                  ? "not_live"
-                                  : "nothing_built"
-                              : !0 === n.has_unpublished_changes
-                                ? "live_outdated"
-                                : "live_current",
+                    projectId: n,
+                    publishState: e.publish_state,
                     surface: N(e.surface),
                     previewAppChannels: Array.isArray(e.preview_app_channels)
                         ? e.preview_app_channels.filter((e) => "string" == typeof e)

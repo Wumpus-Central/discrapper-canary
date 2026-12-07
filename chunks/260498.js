@@ -7,7 +7,7 @@ function l(e) {
     return e.owner_user_id === a.default.getCurrentUser()?.id;
 }
 function o(e) {
-    return (0, s.pL)(e) && null != e.guild_id && null != e.guild_ids;
+    return (0, s.pL)(e) && null != e.guild_id && (0, s.O8)(e);
 }
 let d = new Map(),
     c = new Map(),
@@ -164,14 +164,13 @@ let v = new b(r.h, {
     },
     CONJURE_PROJECTS_FETCH_SUCCESS: function (e) {
         let { projects: t, guildId: n } = e,
-            i = t.filter((e) => !0 !== e.view_only),
-            r = new Set(i.map((e) => e.id));
+            i = new Set(t.map((e) => e.id));
         for (let [e, t] of d)
-            !(r.has(e) || f.has(e)) && (l(t) || (null != n && t.guild_id === n)) && (d.delete(e), I.delete(e));
-        for (let e of i) (d.set(e.id, e), f.delete(e.id));
+            !(i.has(e) || f.has(e)) && (l(t) || (null != n && t.guild_id === n)) && (d.delete(e), I.delete(e));
+        for (let e of t) (d.set(e.id, e), f.delete(e.id));
         for (let e of ((function (e) {
             for (let t of e) !0 === t.running ? I.add(t.id) : I.delete(t.id);
-        })(i),
+        })(t),
         c.keys()))
             d.has(e) || c.delete(e);
         for (let [e, t] of u) d.has(t) || u.delete(e);

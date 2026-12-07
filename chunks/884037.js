@@ -23,8 +23,8 @@ class c {
     }
 }
 var h = s(803805),
-    d = s(646514),
-    u = s(319060),
+    u = s(646514),
+    d = s(319060),
     m = s(965609),
     p = s(939249),
     g = s(834730),
@@ -32,8 +32,8 @@ var h = s(803805),
     v = s(43990),
     R = s(27232),
     I = s(95362),
-    w = s(238399),
-    x = s(442433),
+    x = s(238399),
+    w = s(442433),
     E = s(497685),
     _ = s(25277),
     y = s(537652),
@@ -51,8 +51,8 @@ var h = s(803805),
     V = s(652215),
     b = s(792996),
     D = s(801601);
-let G = [d.A.unsafe_rawColors.PREMIUM_TIER_1_PURPLE.css, d.A.unsafe_rawColors.PREMIUM_TIER_1_BLUE.css, "#929AFA"],
-    L = (0, P.xI)(u.A.EXPRESSION_PICKER_CONSTANTS_EXPRESSION_PICKER_LIST_SECTION_HEADING_HEIGHT),
+let G = [u.A.unsafe_rawColors.PREMIUM_TIER_1_PURPLE.css, u.A.unsafe_rawColors.PREMIUM_TIER_1_BLUE.css, "#929AFA"],
+    L = (0, P.xI)(d.A.EXPRESSION_PICKER_CONSTANTS_EXPRESSION_PICKER_LIST_SECTION_HEADING_HEIGHT),
     W = Array.from({ length: 16 }).map((e, t) => ({ id: `${t}`, height: Math.floor(100 * Math.random()) + 120 }));
 function H(e) {
     return e.id ?? e.src;
@@ -205,8 +205,8 @@ class Y extends n.PureComponent {
                 id: a,
                 role: c,
                 "aria-selected": h,
-                "aria-pressed": d,
-                "aria-label": u,
+                "aria-pressed": u,
+                "aria-label": d,
             } = this.props,
             { color: m, loaded: g } = this.state;
         return (0, l.jsxs)(p.D, {
@@ -214,8 +214,8 @@ class Y extends n.PureComponent {
             role: c,
             tabIndex: o,
             "aria-selected": h,
-            "aria-pressed": d,
-            "aria-label": u,
+            "aria-pressed": u,
+            "aria-label": d,
             innerRef: (e) => {
                 this.ref = e;
             },
@@ -305,27 +305,29 @@ class ee extends n.PureComponent {
         this.selectItem(e, t, s);
     };
     handleContextMenu = (e, t) => {
-        (N.p5 || (0, T.q)("GIFPickerContextMenu")) &&
-            (0, x.L3)(e, async () => {
-                let { default: e } = await Promise.all([
-                    s.e(476662),
-                    s.e(447505),
-                    s.e(188259),
-                    s.e(253044),
-                    s.e(311913),
-                    s.e(799075),
-                    s.e(474172),
-                    s.e(363269),
-                    s.e(55348),
-                    s.e(489218),
-                    s.e(967288),
-                    s.e(912875),
-                    s.e(687142),
-                    s.e(973819),
-                    s.e(22282),
-                ]).then(s.bind(s, 400017));
-                return (s) => (0, l.jsx)(e, { ...s, gif: t });
-            });
+        null != this.props.onContextMenu
+            ? this.props.onContextMenu(e, t)
+            : (N.p5 || (0, T.q)("GIFPickerContextMenu")) &&
+              (0, w.L3)(e, async () => {
+                  let { default: e } = await Promise.all([
+                      s.e(476662),
+                      s.e(447505),
+                      s.e(188259),
+                      s.e(253044),
+                      s.e(311913),
+                      s.e(799075),
+                      s.e(474172),
+                      s.e(363269),
+                      s.e(55348),
+                      s.e(489218),
+                      s.e(967288),
+                      s.e(912875),
+                      s.e(687142),
+                      s.e(973819),
+                      s.e(22282),
+                  ]).then(s.bind(s, 400017));
+                  return (s) => (0, l.jsx)(e, { ...s, gif: t });
+              });
     };
     handleScroll = () => {
         let { resultQuery: e } = this.props,
@@ -490,8 +492,8 @@ class ee extends n.PureComponent {
                 query: a,
                 resultType: c,
                 suggestions: h,
-                padding: d,
-                itemGutter: u = 12,
+                padding: u,
+                itemGutter: d = 12,
             } = this.props,
             m = h.length > 0,
             p = this.getResults().map((e) => {
@@ -500,14 +502,14 @@ class ee extends n.PureComponent {
             });
         return 0 === i.length && (o !== a || c === V.dD.TRENDING_GIFS)
             ? (0, l.jsx)(
-                  w.f,
+                  x.f,
                   {
                       fade: !0,
                       className: r()(D.Xv, n),
                       sections: [W.length],
                       columns: e,
-                      itemGutter: u,
-                      padding: d,
+                      itemGutter: d,
+                      padding: u,
                       getItemKey: J,
                       getItemHeight: $,
                       renderItem: Z,
@@ -516,12 +518,12 @@ class ee extends n.PureComponent {
                   o,
               )
             : (0, l.jsx)(
-                  w.f,
+                  x.f,
                   {
                       ref: this._masonryRef,
                       fade: !0,
-                      itemGutter: u,
-                      padding: d,
+                      itemGutter: d,
+                      padding: u,
                       className: r()(D.Xv, n),
                       columns: e,
                       sections: m ? [...p, 0] : p,

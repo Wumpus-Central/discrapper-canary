@@ -12,7 +12,7 @@ n.d(
                     projectId: n,
                     enabled: e.enabled,
                     error: e.error ?? null,
-                    phase: e.phase ?? null,
+                    phase: e.phase,
                     step: e.step ?? null,
                     background: !0 === e.background,
                 });

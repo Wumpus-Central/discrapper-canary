@@ -324,11 +324,7 @@ async function eE(e, t) {
     return (
         null != n && n !== r && O(n),
         null != r &&
-            (null != t.name ||
-                null != t.icon ||
-                null != t.description ||
-                "cover_image" in t ||
-                null != t.uses_preview_app) &&
+            (null != t.name || null != t.icon || null != t.description || "cover_image" in t) &&
             eu(r).catch(() => {}),
         i
     );

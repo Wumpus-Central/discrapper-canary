@@ -1,94 +1,88 @@
 a(321073);
 var t = a(582128),
     l = a(664619),
-    i = a(951178),
-    r = a(733791),
-    s = a(258576),
-    o = a(792996);
+    i = a(733791),
+    r = a(258576),
+    s = a(792996);
 a.d(
     n,
     {},
     {
         Ay: function (e) {
             let [n, a] = t.useState(!0),
-                [i, d] = t.useState(!1),
-                [c, u] = t.useState(!1),
+                [c, o] = t.useState(!1),
+                [d, u] = t.useState(!1),
                 [p, m] = t.useState(null),
                 [h, g] = t.useState(null),
                 {
                     projectId: x,
-                    guildId: b,
-                    appName: v,
-                    guildName: f,
-                    channelNames: j,
-                    keptChannelNames: k,
-                    previewApp: N,
+                    guildId: v,
+                    appName: b,
+                    guildName: j,
+                    channelNames: k,
+                    keptChannelNames: N,
+                    previewApp: f,
                     botStays: y,
-                    inOtherServers: C,
-                    endsCollaboration: I,
                 } = h ?? e,
-                S = i && N?.canRemove === !0,
-                A = t.useMemo(() => {
+                C = c && f?.canRemove === !0,
+                I = t.useMemo(() => {
                     let e = [];
                     return (
-                        j.length > 0 &&
+                        k.length > 0 &&
                             e.push({
                                 item: {
                                     key: "channels",
                                     kind: "channel",
-                                    label: new Intl.ListFormat(o.intl.currentLocale, { type: "conjunction" }).format(
-                                        j.map((e) => `#${e}`),
+                                    label: new Intl.ListFormat(s.intl.currentLocale, { type: "conjunction" }).format(
+                                        k.map((e) => `#${e}`),
                                     ),
                                 },
                                 checked: n,
                                 onChange: a,
                                 disabled: !1,
                             }),
-                        null != N &&
+                        null != f &&
                             e.push({
-                                item: { key: "preview-app", kind: "app", label: N.name },
-                                checked: S,
-                                onChange: d,
-                                disabled: !N.canRemove,
+                                item: { key: "preview-app", kind: "app", label: f.name },
+                                checked: C,
+                                onChange: o,
+                                disabled: !f.canRemove,
                             }),
                         e
                     );
-                }, [S, j, n, N]),
-                w = t.useCallback(async () => {
+                }, [C, k, n, f]),
+                A = t.useCallback(async () => {
                     (u(!0), m(null), g(e));
                     let a = !1;
                     try {
                         a = (
                             await (0, l.YI)(x, {
-                                guildId: b,
-                                deleteChannels: j.length > 0 && n,
-                                alsoRemovePreviewBot: S,
+                                guildId: v,
+                                deleteChannels: k.length > 0 && n,
+                                alsoRemovePreviewBot: C,
                             })
                         ).ok;
                     } catch {
                         a = !1;
                     }
                     return (u(!1), a)
-                        ? o.intl.formatToPlainString(s.default.SNFGxP, { app: v, server: f })
-                        : (m(o.intl.string(s.default.PJ2Fkn)), g(null), null);
-                }, [S, v, j.length, n, b, f, x, e]),
-                P = t.useMemo(() => {
-                    let e = (0, r.Mi)({ keptChannelNames: k });
+                        ? s.intl.formatToPlainString(r.default.SNFGxP, { app: b, server: j })
+                        : (m(s.intl.string(r.default.PJ2Fkn)), g(null), null);
+                }, [C, b, k.length, n, v, j, x, e]),
+                S = t.useMemo(() => {
+                    let e = (0, i.Mi)({ keptChannelNames: N });
                     return [
-                        ...(I ? [o.intl.formatToPlainString(s.default["9b3KdT"], { server: f })] : []),
-                        ...(y
-                            ? [o.intl.formatToPlainString(C ? s.default.oQ3WRg : s.default["0a7JdI"], { server: f })]
-                            : []),
+                        ...(y ? [s.intl.formatToPlainString(r.default["0a7JdI"], { server: j })] : []),
                         ...(null != e ? [e] : []),
                     ];
-                }, [y, I, f, C, k]);
+                }, [y, j, N]);
             return {
-                optionalItems: A,
-                body: o.intl.formatToPlainString(s.default["8OKM1N"], { server: f }),
-                notes: P,
-                pending: c,
+                optionalItems: I,
+                body: s.intl.formatToPlainString(r.default["8OKM1N"], { server: j }),
+                notes: S,
+                pending: d,
                 error: p,
-                submit: w,
+                submit: A,
             };
         },
         It: function (e) {
@@ -101,12 +95,9 @@ a.d(
                 keptChannelNames: e.keptChannelNames,
                 previewApp: e.previewApp,
                 botStays: !1,
-                inOtherServers: !1,
-                endsCollaboration: !1,
             };
         },
         hJ: function (e, n) {
-            let a = (0, i.Jr)(e).some((e) => e !== n.guildId);
             return {
                 projectId: e.id,
                 guildId: n.guildId,
@@ -117,8 +108,6 @@ a.d(
                 previewApp:
                     null == n.previewAppName ? null : { name: n.previewAppName, canRemove: n.canRemovePreviewBot },
                 botStays: !n.canRemoveBot,
-                inOtherServers: a,
-                endsCollaboration: n.guildId === e.guild_id && a && (0, i.pL)(e),
             };
         },
     },

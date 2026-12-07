@@ -142,7 +142,7 @@ r.d(
                     let { position: t } = e;
                     return (0, n.jsx)(R, {
                         settings: h,
-                        tiers: r ?? null,
+                        tiers: r,
                         choices: l,
                         disabled: i,
                         onChange: x,

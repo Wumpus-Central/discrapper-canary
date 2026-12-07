@@ -19,9 +19,8 @@ n.d(
                 r.h.dispatch({
                     type: "CONJURE_MODEL_SETTINGS_SET",
                     projectId: n,
-                    settings: e.settings,
-                    tierSettings: e.tier_settings ?? null,
-                    tiers: e.tiers ?? null,
+                    tierSettings: e.tier_settings,
+                    tiers: e.tiers,
                     choices: e.choices,
                 });
             },

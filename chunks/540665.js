@@ -730,7 +730,7 @@ let eN = new eb(i.h, {
     CONJURE_PROJECTS_FETCH_SUCCESS: function (e) {
         let { projects: t } = e,
             n = l.default.getCurrentUser()?.id,
-            r = new Set(t.filter((e) => !0 !== e.view_only).map((e) => e.id)),
+            r = new Set(t.map((e) => e.id)),
             s = !1;
         for (let [e, t] of Array.from(B.entries())) {
             let i = O.Ay.getProject(e);

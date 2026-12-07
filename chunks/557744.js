@@ -8,8 +8,8 @@ class o extends r.Ay.Store {
 }
 let l = new o(s.h, {
     CONJURE_MODEL_SETTINGS_SET: function (e) {
-        let { projectId: t, settings: n, tierSettings: r, tiers: s, choices: o } = e;
-        i.set(t, { settings: n, tierSettings: r, tiers: s, choices: o });
+        let { projectId: t, tierSettings: n, tiers: r, choices: s } = e;
+        i.set(t, { tierSettings: n, tiers: r, choices: s });
     },
 });
 n.d(t, {}, { A: l });

@@ -4559,7 +4559,7 @@ function il(e, t, n) {
                                                               default:
                                                                   return l.join(", ");
                                                           }
-                                                      })(t.def, (0, r2.De)(l, t.def), n),
+                                                      })(t.def, (0, r2.MQ)(l, t.def), n),
                                         }),
                                     },
                                 ]
@@ -8906,7 +8906,7 @@ ${e}`),
                                           }),
                                       }),
                                   })
-                                : S?.tierSettings != null && null != I
+                                : null != S && null != I
                                   ? (0, i.jsx)(uU.A, {
                                         settings: S.tierSettings,
                                         tiers: S.tiers,

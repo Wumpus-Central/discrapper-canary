@@ -71,31 +71,4 @@
     bottom: -5px
 }
 
-.takeover_q9EqIO {
-    display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    min-height: 0
-}
-
-.header_q9EqIO {}
-
-.title_q9EqIO {
-    flex: 1 1 auto;
-    min-width: 0
-}
-
-.panel_q9EqIO {}
-
-.scroller_q9EqIO {
-    flex: 1 1 auto;
-    min-height: 0
-}
-
-.list_q9EqIO.list_q9EqIO {
-    max-height: none;
-    overflow: visible;
-    padding: var(--space-16)
-}
-
-/*# sourceMappingURL=b208b46308e51be1.css.map*/
+/*# sourceMappingURL=033b395540403e28.css.map*/

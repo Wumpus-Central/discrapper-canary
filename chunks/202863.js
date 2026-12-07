@@ -8,8 +8,8 @@ n.d(
     t,
     {},
     {
-        j: function (e, t) {
-            return i.useConfig({ location: e }, t).enabled;
+        j: function (e) {
+            return i.useConfig({ location: e }).enabled;
         },
         q: function (e) {
             return i.getConfig({ location: e }).enabled;

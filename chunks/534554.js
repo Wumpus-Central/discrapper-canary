@@ -4,7 +4,7 @@ var l = n(56681),
     a = n(792996);
 let s = { simple: i.default.Mqb8mc, balanced: i.default.zCZfA6, complex: i.default["8l2atm"] };
 function o(e, t, n) {
-    return e.models?.[n] ?? t?.[n]?.model ?? null;
+    return e.models?.[n] ?? t[n].model ?? null;
 }
 function u(e) {
     return "complex" !== e;

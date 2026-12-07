@@ -45,7 +45,7 @@ t.d(
         h_: u,
         oV: function (e) {
             let l = a.intl.string(n.default.xjblZt);
-            if ("error" === e.phase || (null == e.phase && null != e.error))
+            if ("error" === e.phase)
                 return a.intl.formatToPlainString(e.enabled ? n.default["9YJAIN"] : n.default.JUqlqE, {
                     error: e.error ?? "",
                 });

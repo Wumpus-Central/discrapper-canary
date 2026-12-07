@@ -39,7 +39,7 @@ function g(e) {
             (0, l.jsx)(i.l, {
                 label: m.intl.string(p.default.fpdVCO),
                 options: h,
-                value: t.thinking ?? n?.[t.tier]?.thinking ?? "",
+                value: t.thinking ?? n[t.tier].thinking ?? "",
                 onSelectionChange: (e) => x({ ...t, thinking: e }),
                 selectionMode: "single",
                 disabled: o,
