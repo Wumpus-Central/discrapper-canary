@@ -2256,7 +2256,7 @@ let nS = o()(_.bo, 200),
                                 ? (0, i.jsx)("div", {
                                       className: eJ.JZ,
                                       ref: eU,
-                                      children: (0, i.jsx)(w.A, { onBack: eW, onSelectEmoji: tV, listClassName: eJ.N }),
+                                      children: (0, i.jsx)(w.A, { onSelectEmoji: tV, listClassName: eJ.N }),
                                   })
                                 : null,
                         ],

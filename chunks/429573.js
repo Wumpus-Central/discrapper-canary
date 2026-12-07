@@ -184,27 +184,31 @@ function V(e) {
     let { onBack: t, onSelectEmoji: n, listClassName: s } = e,
         S = U.intl.string(D.default.Nwj3fK),
         b = l.useRef(null),
-        v = (0, p.RQ)((e) => e.showSelectedEmojiPackId),
-        O = (0, a.bG)([C.A], () => C.A.getPacks()),
-        R = null != v && O.some((e) => e.id === v),
-        T = (0, a.bG)([y.default], () => y.default.getCurrentUser()),
-        L = (0, j.ki)(T, K.PremiumTypes.TIER_2);
+        v = l.useRef(null),
+        O = (0, p.RQ)((e) => e.showSelectedEmojiPackId),
+        R = (0, a.bG)([C.A], () => C.A.getPacks()),
+        T = null != O && R.some((e) => e.id === O),
+        L = (0, a.bG)([y.default], () => y.default.getCurrentUser()),
+        k = (0, j.ki)(L, K.PremiumTypes.TIER_2),
+        P = null != t;
     (l.useLayoutEffect(() => {
-        R &&
-            (b.current?.scrollIntoView({ block: "start" }),
-            b.current?.querySelector("button[aria-expanded]")?.focus({ preventScroll: !0 }));
-    }, [R, v]),
-        (0, _.i3)(L),
-        (0, _.$W)("emoji_picker", L));
-    let k = (0, x.k)().pinnedEmojiPacks?.packIds,
-        P = l.useCallback((e) => {
+        T
+            ? (v.current?.scrollIntoView({ block: "start" }),
+              v.current?.querySelector("button[aria-expanded]")?.focus({ preventScroll: !0 }))
+            : P || b.current?.querySelector("button[aria-expanded]")?.focus({ preventScroll: !0 });
+    }, [T, O, P]),
+        (0, _.i3)(k),
+        (0, _.$W)("emoji_picker", k));
+    let M = (0, x.k)().pinnedEmojiPacks?.packIds,
+        w = l.useCallback((e) => {
             (0, N.Ls)(e.id);
         }, []),
-        M = l.useCallback((e) => {
+        G = l.useCallback((e) => {
             (0, N.M5)(e.id);
         }, []);
     return (0, i.jsxs)("div", {
         className: J.kL,
+        ref: b,
         children: [
             (0, i.jsx)("div", { "aria-hidden": !0, className: J.Tp }),
             (0, i.jsx)("div", {
@@ -222,18 +226,20 @@ function V(e) {
                             gap: 10,
                             fullWidth: !1,
                             children: [
-                                (0, i.jsx)(c.m, {
-                                    position: "right",
-                                    text: S,
-                                    children: (0, i.jsx)(u.K, {
-                                        autoFocus: !R,
-                                        "aria-label": S,
-                                        icon: d.ArrowSmallLeftIcon,
-                                        onClick: t,
-                                        size: "sm",
-                                        variant: "icon-only",
-                                    }),
-                                }),
+                                null != t
+                                    ? (0, i.jsx)(c.m, {
+                                          position: "right",
+                                          text: S,
+                                          children: (0, i.jsx)(u.K, {
+                                              autoFocus: !T,
+                                              "aria-label": S,
+                                              icon: d.ArrowSmallLeftIcon,
+                                              onClick: t,
+                                              size: "sm",
+                                              variant: "icon-only",
+                                          }),
+                                      })
+                                    : null,
                                 (0, i.jsxs)(o.B, {
                                     align: "center",
                                     direction: "horizontal",
@@ -258,7 +264,7 @@ function V(e) {
                                 }),
                             ],
                         }),
-                        L
+                        k
                             ? null
                             : (0, i.jsx)(I.Y, {
                                   newLocations: [_.Vg.emoji_picker.location],
@@ -274,7 +280,7 @@ function V(e) {
             (0, i.jsx)(E.d_, {
                 className: r()(J.p_, s),
                 scrollbarGutter: !1,
-                children: O.map((e, t) =>
+                children: R.map((e, t) =>
                     (0, i.jsxs)(
                         l.Fragment,
                         {
@@ -283,15 +289,15 @@ function V(e) {
                                 (0, i.jsx)(
                                     F,
                                     {
-                                        sectionRef: e.id === v ? b : void 0,
-                                        isViewSetTarget: e.id === v,
-                                        isPinned: k?.includes(e.id) === !0,
+                                        sectionRef: e.id === O ? v : void 0,
+                                        isViewSetTarget: e.id === O,
+                                        isPinned: M?.includes(e.id) === !0,
                                         pack: e,
-                                        onAddPack: P,
-                                        onRemovePack: M,
+                                        onAddPack: w,
+                                        onRemovePack: G,
                                         onSelectEmoji: n,
                                     },
-                                    `${e.id}:${e.id === v}`,
+                                    `${e.id}:${e.id === O}`,
                                 ),
                             ],
                         },
