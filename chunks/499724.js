@@ -1,14 +1,15 @@
-let i, r, a, s, l, o, d;
-var c = n(855986),
-    u = n(894139),
-    _ = n(73153),
-    E = n(617617),
-    A = n(761821),
-    f = n(46653),
-    h = n(62838);
-let I = h.z.object({
-        value: h.z.boolean(),
-        source: h.z.enum([
+let i, r, a, s, l, o, d, c;
+var u = n(855986),
+    _ = n(894139),
+    E = n(73153),
+    A = n(617617),
+    f = n(761821),
+    h = n(46653),
+    I = n(62838),
+    p = n(873298);
+let m = I.z.object({
+        value: I.z.boolean(),
+        source: I.z.enum([
             "legacy_proto",
             "legacy_default",
             "declarative",
@@ -16,95 +17,134 @@ let I = h.z.object({
             "declarative_retired",
             "declarative_predecessor",
         ]),
-        explicit: h.z.boolean(),
-        inherited: h.z.boolean(),
-        setting_id: h.z.number().int().positive(),
-        source_setting_id: h.z.number().int().positive().nullable(),
-        legacy_path: h.z.string().regex(/^[a-z][a-z_]*\.[a-z][a-z_]*$/),
+        explicit: I.z.boolean(),
+        inherited: I.z.boolean(),
+        setting_id: I.z.number().int().positive(),
+        source_setting_id: I.z.number().int().positive().nullable(),
+        legacy_path: I.z.string().regex(/^[a-z][a-z_]*\.[a-z][a-z_]*$/),
     }),
-    p = h.z.object({
-        contract_version: h.z.literal(1),
-        account_id: h.z.string(),
-        arm: h.z.literal("treatment"),
-        legacy_data_version: h.z.number().int().nonnegative(),
-        declarative_data_version: h.z.number().int().nonnegative(),
-        preferences: h.z
+    g = I.z.object({
+        contract_version: I.z.literal(1),
+        account_id: I.z.string(),
+        arm: I.z.literal("treatment"),
+        legacy_data_version: I.z.number().int().nonnegative(),
+        declarative_data_version: I.z.number().int().nonnegative(),
+        preferences: I.z
             .object({
-                go_live: I,
-                voice_channel_activity: I,
-                friends_gaming: I,
-                custom_status_update: I,
-                friend_online: I,
-                profile_updates: I,
-                server_trending: I,
-                reactions: I.extend({ value: h.z.number().int().min(0).max(2) }).optional(),
-                summary_reminder: I,
-                upcoming_server_event: I,
+                go_live: m,
+                voice_channel_activity: m,
+                friends_gaming: m,
+                custom_status_update: m,
+                friend_online: m,
+                profile_updates: m,
+                server_trending: m,
+                reactions: m.extend({ value: I.z.number().int().min(0).max(2) }).optional(),
+                summary_reminder: m,
+                upcoming_server_event: m,
             })
             .strip(),
     });
-function m(e, t) {
+function T(e, t, n) {
     return JSON.stringify(
-        Object.values(e.preferences).map((e) => {
-            let { legacy_path: n } = e,
-                [i, r] = n.split("."),
-                a = r.replace(/_([a-z])/g, (e, t) => t.toUpperCase());
-            return t[i.replace(/_([a-z])/g, (e, t) => t.toUpperCase())]?.[a];
+        Object.entries(e.preferences).map((e) => {
+            let [i, { legacy_path: r, setting_id: a }] = e,
+                s = n?.[a];
+            if (null != s)
+                return "custom_status_update" === i
+                    ? s.toggle
+                        ? p.DQ.STATUS_PUSH_ENABLED
+                        : p.DQ.STATUS_PUSH_DISABLED
+                    : "reactions" === i
+                      ? [p.Tz.NOTIFICATIONS_DISABLED, p.Tz.ONLY_DMS, p.Tz.NOTIFICATIONS_ENABLED][s.radio]
+                      : { value: s.toggle };
+            let [l, o] = r.split("."),
+                d = o.replace(/_([a-z])/g, (e, t) => t.toUpperCase());
+            return t[l.replace(/_([a-z])/g, (e, t) => t.toUpperCase())]?.[d];
         }),
     );
 }
-let g = u.ej.create(),
-    T = !1,
-    S = 0,
-    N = !1,
+var S = n(355097);
+let N = _.ej.create(),
     C = !1,
-    O = !1,
-    R = 0,
-    L = !1;
-function y() {
-    ((O = !1), (N = !0), (s = void 0), (C = !1));
-}
-function D() {
-    return (
-        null != i &&
-        !N &&
-        null != l &&
-        a === l &&
-        i.arm === (L ? "treatment" : "control") &&
-        i.account_id === f.default.getId() &&
-        (null != o || i.declarative_data_version >= (g.versions?.dataVersion ?? 0)) &&
-        r === m(i, E.A.settings)
-    );
-}
-function b(e) {
-    if (
-        e.account_id !== f.default.getId() ||
-        e.declarative_data_version < (g.versions?.dataVersion ?? 0) ||
-        (i?.account_id === e.account_id && e.declarative_data_version < i.declarative_data_version) ||
-        e.legacy_data_version < (E.A.settings.versions?.dataVersion ?? 0)
-    )
-        return !1;
-    ((i = e), (S = Date.now()), (r = m(e, E.A.settings)), (a = l), (N = !1), (s = void 0), (C = !1));
-}
+    O = 0,
+    R = !1,
+    L = !1,
+    y = !1,
+    D = 0,
+    b = !1;
 function v() {
-    d?.timeout != null && (clearTimeout(d.timeout), (d.timeout = void 0));
+    ((y = !1), (R = !0), (s = void 0), (L = !1));
 }
 function P() {
-    (v(), (d = void 0));
+    return (
+        null != i &&
+        !R &&
+        null != l &&
+        a === l &&
+        i.arm === (b ? "treatment" : "control") &&
+        i.account_id === h.default.getId() &&
+        (null != d || i.declarative_data_version >= (N.versions?.dataVersion ?? 0))
+    );
 }
 function M(e) {
-    let t = g.versions?.dataVersion ?? 0;
+    return (
+        null != d &&
+        null != o &&
+        o.snapshot === i &&
+        o.dataVersion === A.A.settings.versions?.dataVersion &&
+        o.fingerprint === e
+    );
+}
+function U() {
+    if (!P()) return !1;
+    let e = T(i, A.A.settings);
+    return r === e || M(e);
+}
+function w(e) {
+    if (
+        e.account_id !== h.default.getId() ||
+        e.declarative_data_version < (N.versions?.dataVersion ?? 0) ||
+        (i?.account_id === e.account_id && e.declarative_data_version < i.declarative_data_version) ||
+        e.legacy_data_version < (A.A.settings.versions?.dataVersion ?? 0)
+    )
+        return !1;
+    ((i = e),
+        (O = Date.now()),
+        (r = T(e, A.A.settings)),
+        (a = l),
+        (R = !1),
+        (s = void 0),
+        (L = !1),
+        (o = null != d ? F(d) : void 0));
+}
+function G() {
+    c?.timeout != null && (clearTimeout(c.timeout), (c.timeout = void 0));
+}
+function x() {
+    (G(), (c = void 0));
+}
+function k(e) {
+    let t = N.versions?.dataVersion ?? 0;
     return "proto" === e.versionSource
         ? t
-        : null != i && i.account_id === f.default.getId()
+        : null != i && i.account_id === h.default.getId()
           ? Math.max(t, i.declarative_data_version)
           : void 0;
 }
-function U(e, t) {
-    let n = u.ej.clone(e.partialSettings);
-    return (u.ej.mergePartial(n, t.partialSettings), n);
+function F(e) {
+    return null != i && U()
+        ? {
+              snapshot: i,
+              dataVersion: Math.max(i.legacy_data_version, A.A.settings.versions?.dataVersion ?? 0) + 1,
+              fingerprint: T(i, A.A.settings, e.partialSettings.values),
+          }
+        : void 0;
 }
-class w extends c.Ay.PersistedStore {
+function B(e, t) {
+    let n = _.ej.clone(e.partialSettings);
+    return (_.ej.mergePartial(n, t.partialSettings), n);
+}
+class V extends u.Ay.PersistedStore {
     static displayName = "NotifSettingsProtoStore";
     static persistKey = "NotifSettingsProtoStore-Cache";
     static migrations = [
@@ -121,26 +161,26 @@ class w extends c.Ay.PersistedStore {
                   },
     ];
     initialize(e) {
-        (this.waitFor(f.default, E.A),
+        (this.waitFor(h.default, A.A),
             (function (e) {
                 var t;
                 let n;
                 if (null == e) return;
                 ((t = e.effectiveSettings),
-                    (i = (n = p.safeParse(t)).success && Object.keys(n.data.preferences).length > 0 ? n.data : void 0),
-                    (S = e.effectiveFetchedAt ?? 0),
+                    (i = (n = g.safeParse(t)).success && Object.keys(n.data.preferences).length > 0 ? n.data : void 0),
+                    (O = e.effectiveFetchedAt ?? 0),
                     (r = e.effectiveSourceFingerprint),
-                    (N =
+                    (R =
                         null ==
                         (a =
                             "string" == typeof e.effectiveSettingsAssignment
                                 ? e.effectiveSettingsAssignment
                                 : void 0)));
-                let s = (0, A.ii)(u.ej, e.proto ?? null);
-                null != s && (g = s);
-                let l = (0, A.ii)(u.ej, e.protoToSave ?? null);
+                let s = (0, f.ii)(_.ej, e.proto ?? null);
+                null != s && (N = s);
+                let l = (0, f.ii)(_.ej, e.protoToSave ?? null);
                 null != l &&
-                    (d = {
+                    (c = {
                         partialSettings: l,
                         offlineEditDataVersion: e.offlineEditDataVersion ?? 0,
                         versionSource: "effective" === e.offlineEditVersionSource ? "effective" : "proto",
@@ -149,53 +189,53 @@ class w extends c.Ay.PersistedStore {
     }
     getState() {
         let e = {
-                proto: (0, A.ob)(u.ej, g),
+                proto: (0, f.ob)(_.ej, N),
                 effectiveSettings: i,
-                effectiveFetchedAt: S,
+                effectiveFetchedAt: O,
                 effectiveSourceFingerprint: r,
-                effectiveSettingsAssignment: N ? void 0 : a,
+                effectiveSettingsAssignment: R ? void 0 : a,
             },
-            t = o ?? d;
+            t = d ?? c;
         if (null != t) {
-            let n = null != o && null != d ? U(o, d) : t.partialSettings;
-            ((e.protoToSave = (0, A.ob)(u.ej, n)),
+            let n = null != d && null != c ? B(d, c) : t.partialSettings;
+            ((e.protoToSave = (0, f.ob)(_.ej, n)),
                 (e.offlineEditDataVersion = t.offlineEditDataVersion),
                 (e.offlineEditVersionSource = t.versionSource));
         }
         return e;
     }
     get hasLoaded() {
-        return T;
+        return C;
     }
     get pendingEdit() {
-        return d;
+        return c;
     }
     get applyingEdit() {
-        return o;
+        return d;
     }
     get isApplyingEdit() {
         return null != this.applyingEdit;
     }
     get hasValidEffectiveSettings() {
-        return D();
+        return U();
     }
     get isEffectiveSettingsStale() {
-        return !D() || Date.now() - S > 3e5;
+        return !U() || Date.now() - O > 3e5;
     }
     get hasCompletedEffectiveSettingsFetch() {
-        return O;
+        return y;
     }
     get isEffectiveSettingsLoading() {
-        return C;
+        return L;
     }
     get isEffectiveSettingsScreenOpen() {
-        return R > 0;
+        return D > 0;
     }
     get effectiveSettingsScreenCount() {
-        return R;
+        return D;
     }
     get isEffectiveTreatment() {
-        return L;
+        return b;
     }
     get effectiveAssignment() {
         return l;
@@ -204,49 +244,49 @@ class w extends c.Ay.PersistedStore {
         return s === e;
     }
     getEffectiveSetting(e) {
-        if (D()) return Object.values(i.preferences).find((t) => t.setting_id === e);
+        if (U()) return Object.values(i.preferences).find((t) => t.setting_id === e);
     }
     getOptimisticSetting(e) {
-        return d?.partialSettings.values[e] ?? o?.partialSettings.values[e];
+        return c?.partialSettings.values[e] ?? d?.partialSettings.values[e];
     }
     getOrCreatePendingEdit(e) {
         return (
-            d ?? {
-                partialSettings: u.ej.create(),
-                offlineEditDataVersion: e ?? g.versions?.dataVersion ?? 0,
+            c ?? {
+                partialSettings: _.ej.create(),
+                offlineEditDataVersion: e ?? N.versions?.dataVersion ?? 0,
                 versionSource: null != e ? "effective" : "proto",
             }
         );
     }
     get effectiveDataVersion() {
-        return D() ? i?.declarative_data_version : void 0;
+        return U() ? i?.declarative_data_version : void 0;
     }
     get dataVersion() {
-        return g.versions?.dataVersion ?? 0;
+        return N.versions?.dataVersion ?? 0;
     }
     getSetting(e) {
-        return d?.partialSettings?.values[e] ?? o?.partialSettings?.values[e] ?? g.values[e];
+        return c?.partialSettings?.values[e] ?? d?.partialSettings?.values[e] ?? N.values[e];
     }
 }
-new w(_.h, {
+new V(E.h, {
     CONNECTION_OPEN: function (e) {
         let { notificationSettings: t } = e;
         ((s = void 0),
-            (C = !1),
-            null != t.declarativeSettings && (g = t.declarativeSettings),
-            null != d && d.offlineEditDataVersion !== M(d) && P(),
-            null != o && o.offlineEditDataVersion !== M(o) && (o = void 0),
-            (T = !0));
+            (L = !1),
+            null != t.declarativeSettings && (N = t.declarativeSettings),
+            null != c && c.offlineEditDataVersion !== k(c) && x(),
+            null != d && d.offlineEditDataVersion !== k(d) && (d = void 0),
+            (C = !0));
     },
     CONNECTION_CLOSED: function () {
-        if (d?.timeout == null) return !1;
-        v();
+        if (c?.timeout == null) return !1;
+        G();
     },
     NOTIFICATION_SETTINGS_UPDATE: function (e) {
         let { settings: t } = e,
             n = t.declarativeSettings;
         if (null == n) return !1;
-        g = n;
+        N = n;
     },
     DECLARATIVE_NOTIFICATION_SETTINGS_UPDATE: function (e) {
         let {
@@ -256,76 +296,89 @@ new w(_.h, {
             effectiveSettings: r,
             effectiveSettingsAssignment: a,
         } = e;
-        if ((null == t && null == n) || n !== o) return !1;
-        if (null != r && r.declarative_data_version < (g.versions?.dataVersion ?? 0)) {
-            o = void 0;
+        if ((null == t && null == n) || n !== d) return !1;
+        if (null != r && r.declarative_data_version < (N.versions?.dataVersion ?? 0)) {
+            d = void 0;
             return;
         }
-        (null != t && (g = t), (o = void 0), null != r && null != a && a === l && b(r), i && P());
+        (null != t && (N = t), (d = void 0), null != r && null != a && a === l && w(r), i && x());
     },
     DECLARATIVE_NOTIFICATION_SETTINGS_EDIT: function (e) {
         let { edit: t, isApplying: n } = e;
         if (!0 === n)
-            if (null != o) return !1;
-            else ((o = t), (d = void 0));
-        else d = t;
+            if (null != d) return !1;
+            else ((o = F(t)), (d = t), (c = void 0));
+        else c = t;
     },
     DECLARATIVE_NOTIFICATION_SETTINGS_EDIT_SKIPPED: function (e) {
         let { edit: t } = e;
-        if (t !== o) return !1;
-        o = void 0;
+        if (t !== d) return !1;
+        d = void 0;
     },
     DECLARATIVE_NOTIFICATION_SETTINGS_EDIT_APPLY_FAILED: function (e) {
         let { edit: t, shouldAbandonEdit: n } = e;
-        if (t !== o) return !1;
-        (n ? P() : (d = null == d ? t : { ...d, partialSettings: U(t, d) }), (o = void 0));
+        if (t !== d) return !1;
+        (n ? x() : (c = null == c ? t : { ...c, partialSettings: B(t, c) }), (d = void 0));
     },
     LOGOUT: function () {
-        ((g = u.ej.create()),
-            P(),
-            (o = void 0),
-            (T = !1),
+        ((N = _.ej.create()),
+            x(),
+            (d = void 0),
+            (C = !1),
             (i = void 0),
-            (S = 0),
+            (O = 0),
             (r = void 0),
             (a = void 0),
-            (N = !1),
+            (R = !1),
             (s = void 0),
-            (C = !1),
-            (O = !1),
-            (R = 0),
             (L = !1),
-            (l = void 0));
+            (y = !1),
+            (D = 0),
+            (b = !1),
+            (l = void 0),
+            (o = void 0));
     },
-    USER_SETTINGS_PROTO_UPDATE: () => {
-        if (null == i || r === m(i, E.A.settings)) return !1;
-        y();
+    USER_SETTINGS_PROTO_UPDATE: (e) => {
+        let { settings: t, partial: n, local: a } = e;
+        if (null == i) return !1;
+        let s = T(i, A.A.settings);
+        if (r === s) return !1;
+        if (!n && !a && t.type === S.oD.PRELOADED_USER_SETTINGS && P()) {
+            let e = A.A.settings.versions?.dataVersion;
+            if (null != e && e <= i.legacy_data_version) {
+                ((r = s),
+                    o?.snapshot === i && null != d && (o.fingerprint = T(i, A.A.settings, d.partialSettings.values)));
+                return;
+            }
+            if (M(s)) return !1;
+        }
+        v();
     },
     EFFECTIVE_NOTIFICATION_SETTINGS_FETCH_START: (e) => {
         let { requestId: t } = e;
-        ((s = t), (C = !0));
+        ((s = t), (L = !0));
     },
     EFFECTIVE_NOTIFICATION_SETTINGS_FETCH_SUCCESS: (e) => {
         let { requestId: t, snapshot: n } = e;
         if (t !== s) return !1;
-        ((O = !0), (C = !1), (s = void 0), b(n));
+        ((y = !0), (L = !1), (s = void 0), w(n));
     },
     EFFECTIVE_NOTIFICATION_SETTINGS_FETCH_FAILURE: (e) => {
         let { requestId: t } = e;
         if (t !== s) return !1;
-        ((s = void 0), (C = !1), (O = !0));
+        ((s = void 0), (L = !1), (y = !0));
     },
     EFFECTIVE_NOTIFICATION_SETTINGS_SCREEN_OPEN: () => {
-        R++;
+        D++;
     },
     EFFECTIVE_NOTIFICATION_SETTINGS_SCREEN_CLOSE: () => {
-        R = Math.max(0, R - 1);
+        D = Math.max(0, D - 1);
     },
     EFFECTIVE_NOTIFICATION_SETTINGS_ARM_CHANGE: (e) => {
         let { enabled: t, assignment: n } = e,
             r = null != l && l !== n,
             s = null == n || a !== n,
             o = i?.arm !== (t ? "treatment" : "control");
-        ((L = t), (l = n), (r || s || o) && y());
+        ((b = t), (l = n), (r || s || o) && v());
     },
 });
