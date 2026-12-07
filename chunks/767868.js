@@ -7,7 +7,7 @@ var s = n(477900),
     o = n(91982),
     a = n(544180),
     d = n(723702),
-    c = n(153229),
+    c = n(449010),
     _ = n(506988),
     E = n(405670),
     v = n(760914),
@@ -719,20 +719,20 @@ function ec(e) {
             },
             [eX, ew],
         ),
-        e9 = r.useCallback(
+        e4 = r.useCallback(
             (e) => {
                 let t = e - h;
                 (eJ(t), eQ(t));
             },
             [eJ, eQ, h],
         ),
-        e5 = r.useCallback(
+        e9 = r.useCallback(
             (e) => {
                 (N(e), eH(e));
             },
             [N, eH],
         ),
-        e4 = r.useCallback(
+        e5 = r.useCallback(
             (e) => {
                 (em(e), ej(e));
             },
@@ -801,14 +801,14 @@ function ec(e) {
         onPlayerStateChange: e7,
         onLoadStart: e2,
         onLoadEnd: e8,
-        onFirstFrame: e9,
+        onFirstFrame: e4,
         onBufferingStart: eF,
         onBufferingEnd: ey,
         onFocusChange: eP,
-        onFullscreenChange: e5,
+        onFullscreenChange: e9,
         initialVolume: ep,
         initialMuted: eS,
-        onVolumeChange: e4,
+        onVolumeChange: e5,
         onMutedChange: function (e) {
             eI(e);
         },

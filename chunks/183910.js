@@ -269,10 +269,10 @@ var eX = s(749401),
     eZ = s.n(eJ),
     e0 = s(998304),
     e1 = s(515718);
-let e2 = new (eZ())({ max: 50 });
-var e4 = s(49491),
-    e5 = s(454908),
-    e6 = s(646514),
+let e4 = new (eZ())({ max: 50 });
+var e2 = s(49491),
+    e6 = s(454908),
+    e5 = s(646514),
     e8 = s(169099),
     e7 = s(650809),
     e3 = s(48507),
@@ -1068,7 +1068,7 @@ function tK(e) {
                                     children: [
                                         (0, r.jsx)(tC.CircleCheckIcon, {
                                             size: "xs",
-                                            color: e6.A.colors.ICON_MUTED.css,
+                                            color: e5.A.colors.ICON_MUTED.css,
                                             className: tq.K3,
                                         }),
                                         (0, r.jsx)(J.E, {
@@ -1088,11 +1088,11 @@ function tK(e) {
                                         (0, tL.pv)(s.config) === tf.Z.VIDEO
                                             ? (0, r.jsx)(tS.CirclePlayIcon, {
                                                   size: "xs",
-                                                  color: e6.A.colors.ICON_MUTED.css,
+                                                  color: e5.A.colors.ICON_MUTED.css,
                                               })
                                             : (0, r.jsx)(tp.GameControllerIcon, {
                                                   size: "xs",
-                                                  color: e6.A.colors.ICON_MUTED.css,
+                                                  color: e5.A.colors.ICON_MUTED.css,
                                               }),
                                         (0, r.jsx)(J.E, {
                                             variant: "body-sm/normal",
@@ -1242,7 +1242,7 @@ function tZ(e) {
                                                         children: [
                                                             (0, r.jsx)(s, {
                                                                 size: "refresh_sm",
-                                                                color: e6.A.colors.ICON_DEFAULT.css,
+                                                                color: e5.A.colors.ICON_DEFAULT.css,
                                                             }),
                                                             (0, r.jsx)(J.E, {
                                                                 variant: "body-sm/medium",
@@ -1275,10 +1275,10 @@ function tZ(e) {
 }
 let t0 = [0, 0.01];
 var t1 = s(418842),
-    t2 = s(129230),
-    t4 = s(403362),
-    t5 = s(856383);
-let t6 = (0, eS.mj)({
+    t4 = s(129230),
+    t2 = s(403362),
+    t6 = s(856383);
+let t5 = (0, eS.mj)({
     name: "2026-06-hero-shelf-ad-tile",
     kind: "user",
     defaultConfig: { enabled: !1 },
@@ -1302,7 +1302,7 @@ var t3 = s(531525),
 function se(e) {
     let { hero: t, shelfQuests: s, isBannerLoading: n, onQuestCtaClick: l } = e,
         a = (0, t1.C)(),
-        { enabled: c } = t6.useConfig({ location: tw.rE.QUEST_HOME_DESKTOP }),
+        { enabled: c } = t5.useConfig({ location: tw.rE.QUEST_HOME_DESKTOP }),
         u = (0, D.kV)(t),
         d = G(),
         h = c && !u,
@@ -1341,25 +1341,25 @@ function se(e) {
                 h
                     ? (s
                           .map((e) => (0, t8.xc)(e) ?? (0, t8._3)(e)?.at(0) ?? null)
-                          .filter(t4.Vq)
+                          .filter(t2.Vq)
                           .at(0) ?? null)
                     : null,
             [s, h],
         ),
-        { isLoading: x, data: f, error: _ } = (0, e5.I)(g),
-        j = (0, e4.A)(f),
+        { isLoading: x, data: f, error: _ } = (0, e6.I)(g),
+        j = (0, e2.A)(f),
         C = h && null != f && !j;
     i.useEffect(() => {
         h &&
             null != g &&
             null != _ &&
-            (t2.default.track(eG.HAw.AD_ASSET_LOADING_FAILURE, {
+            (t4.default.track(eG.HAw.AD_ASSET_LOADING_FAILURE, {
                 source: tw.rE.QUEST_HOME_HERO_SHELF_DESKTOP,
                 ad_creative_id: t.id,
                 ad_creative_type: m.p.QUEST_HOME_HERO,
                 application_ids: [g],
             }),
-            t5.A.captureException(_, { tags: { source: tw.rE.QUEST_HOME_HERO_SHELF_DESKTOP } }));
+            t6.A.captureException(_, { tags: { source: tw.rE.QUEST_HOME_HERO_SHELF_DESKTOP } }));
     }, [h, _, t.id, g]);
     let S = i.useMemo(
             () => (C ? (null != t.shelfImage ? t.shelfImage : (f?.getCoverURL(512) ?? null)) : null),
@@ -1375,7 +1375,7 @@ function se(e) {
                         (null != e
                             ? (async function (e) {
                                   let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 2,
-                                      s = e2.get(`${e}-${t}`);
+                                      s = e4.get(`${e}-${t}`);
                                   if (null != s) return s;
                                   let n = (
                                       await new Promise((s, n) => {
@@ -1400,7 +1400,7 @@ function se(e) {
                                       let [t, s, n] = e;
                                       return (0, e0.Ob)(t, s, n);
                                   });
-                                  return (e2.set(`${e}-${t}`, n), n);
+                                  return (e4.set(`${e}-${t}`, n), n);
                               })(e, t)
                             : Promise.resolve(void 0)
                         )
@@ -1595,7 +1595,7 @@ var sp = s(265872),
     sN = s(165862),
     sO = s(477782),
     sT = s(365199),
-    sb = s(153229);
+    sb = s(449010);
 function sH(e) {
     return (0, h.bG)([tb.default], () => tb.default.getCurrentUser()?.isStaff() === !0)
         ? (0, r.jsx)(sA, { ...e })
@@ -1752,7 +1752,7 @@ let sy = i.memo(function (e) {
                                     className: sR.Nd,
                                     children: (0, r.jsx)(sf.CheckmarkLargeBoldIcon, {
                                         size: "xs",
-                                        color: e6.A.colors.STATUS_POSITIVE,
+                                        color: e5.A.colors.STATUS_POSITIVE,
                                     }),
                                 }),
                         ],
@@ -1867,7 +1867,7 @@ function sL(e) {
                                             null != d &&
                                                 (0, r.jsx)(sx.OrbsIcon, {
                                                     size: "xs",
-                                                    color: e6.A.colors.TEXT_STRONG,
+                                                    color: e5.A.colors.TEXT_STRONG,
                                                     "aria-hidden": !0,
                                                 }),
                                             (0, r.jsx)(J.E, {
@@ -2157,7 +2157,7 @@ function sz(e) {
                                                 className: sW.in,
                                                 children: (0, r.jsx)(sf.CheckmarkLargeBoldIcon, {
                                                     size: "md",
-                                                    color: e6.A.colors.STATUS_POSITIVE,
+                                                    color: e5.A.colors.STATUS_POSITIVE,
                                                 }),
                                             }),
                                     ],
@@ -2180,7 +2180,7 @@ function sz(e) {
                         fullWidth: !1,
                         children: [
                             (0, ty.ks)(t.config) &&
-                                (0, r.jsx)(sx.OrbsIcon, { size: "xs", color: e6.A.colors.TEXT_STRONG.css }),
+                                (0, r.jsx)(sx.OrbsIcon, { size: "xs", color: e5.A.colors.TEXT_STRONG.css }),
                             (0, r.jsx)(J.E, {
                                 variant: "body-md/semibold",
                                 color: "text-strong",
@@ -2221,7 +2221,7 @@ function sz(e) {
                                                     (0, r.jsx)(tT.A, {
                                                         width: 3,
                                                         height: 3,
-                                                        color: e6.A.colors.TEXT_MUTED.css,
+                                                        color: e5.A.colors.TEXT_MUTED.css,
                                                     }),
                                                     (0, r.jsx)("div", {
                                                         className: sW.HL,
@@ -2358,7 +2358,7 @@ function s1(e) {
         }, [t, s, l, a]);
     return (0, r.jsx)(sL, { hero: t, series: s, onTaskClick: o, onClaimClick: c });
 }
-function s2(e) {
+function s4(e) {
     let { isHighlighted: t, isDimmed: s, highlightAnimationProgress: n, highlightCount: l, ref: a, children: c } = e,
         u = i.useMemo(() => t7(t, s, n), [t, s, n]);
     return (0, r.jsxs)($.animated.div, {
@@ -2377,7 +2377,7 @@ function s2(e) {
         ],
     });
 }
-function s4(e) {
+function s2(e) {
     let { hero: t, series: s, isBannerLoading: n } = e,
         l = (0, t1.C)(),
         a = (0, sl.Ay)(),
@@ -2477,7 +2477,7 @@ function s4(e) {
                                   questContentPosition: 0,
                                   sourceQuestContent: ee.uF.QUEST_HOME_HERO_SHELF,
                                   children: (e) =>
-                                      (0, r.jsx)(s2, {
+                                      (0, r.jsx)(s4, {
                                           isHighlighted: E === sJ,
                                           isDimmed: null != E && E !== sJ,
                                           highlightAnimationProgress: _,
@@ -2500,7 +2500,7 @@ function s4(e) {
                                           questContentPosition: s + 1,
                                           sourceQuestContent: ee.uF.QUEST_HOME_HERO_SHELF,
                                           children: (n) =>
-                                              (0, r.jsx)(s2, {
+                                              (0, r.jsx)(s4, {
                                                   isHighlighted: E === e.id,
                                                   isDimmed: null != E && E !== e.id,
                                                   highlightAnimationProgress: _,
@@ -2525,12 +2525,12 @@ function s4(e) {
               ],
           });
 }
-var s5 = s(74498);
-function s6(e) {
+var s6 = s(74498);
+function s5(e) {
     let { showHexagonCampaignOverlay: t = !1 } = e;
     return (0, r.jsx)("div", {
-        className: o()(s5.Np, { [s5.Zv]: t }),
-        children: t && (0, r.jsx)("div", { className: s5.hl }),
+        className: o()(s6.Np, { [s6.Zv]: t }),
+        children: t && (0, r.jsx)("div", { className: s6.hl }),
     });
 }
 function s8(e) {
@@ -2547,13 +2547,13 @@ function s8(e) {
                 assetRef: n,
                 imageAsset: {
                     alt: "",
-                    className: s5.LY,
+                    className: s6.LY,
                     asset: { url: l, mimetype: (0, eU.vm)(l), isAnimated: !1 },
                     assetId: l,
                 },
                 videoAsset: {
                     alt: "",
-                    className: s5.LY,
+                    className: s6.LY,
                     asset: { url: s, mimetype: (0, eU.vm)(s), isAnimated: !0 },
                     assetId: s,
                 },
@@ -2564,31 +2564,31 @@ function s7(e) {
     let { heroImage: t, heroVideo: s, showHexagonCampaignOverlay: n } = e;
     return null == s
         ? (0, r.jsxs)("div", {
-              className: s5.Tv,
+              className: s6.Tv,
               children: [
-                  (0, r.jsx)(s6, { showHexagonCampaignOverlay: n }),
+                  (0, r.jsx)(s5, { showHexagonCampaignOverlay: n }),
                   (0, r.jsx)("div", {
-                      className: s5.LO,
+                      className: s6.LO,
                       children: (0, r.jsx)(eb._M, {
                           id: "QuestHomeHeroBackground_heroImage",
-                          children: (e) => (0, r.jsx)("img", { ref: e, className: s5.LY, src: t, alt: "" }),
+                          children: (e) => (0, r.jsx)("img", { ref: e, className: s6.LY, src: t, alt: "" }),
                       }),
                   }),
                   (0, r.jsx)("div", {
-                      className: o()(s5.LO, s5.jx, s5.hw),
-                      children: (0, r.jsx)("img", { className: s5.LY, src: t, alt: "" }),
+                      className: o()(s6.LO, s6.jx, s6.hw),
+                      children: (0, r.jsx)("img", { className: s6.LY, src: t, alt: "" }),
                   }),
                   (0, r.jsx)("div", {
-                      className: o()(s5.LO, s5.jx, s5.Co),
-                      children: (0, r.jsx)("img", { className: s5.LY, src: t, alt: "" }),
+                      className: o()(s6.LO, s6.jx, s6.Co),
+                      children: (0, r.jsx)("img", { className: s6.LY, src: t, alt: "" }),
                   }),
               ],
           })
         : (0, r.jsxs)("div", {
-              className: s5.Tv,
+              className: s6.Tv,
               children: [
-                  (0, r.jsx)(s6, { showHexagonCampaignOverlay: n }),
-                  (0, r.jsx)("div", { className: s5.LO, children: (0, r.jsx)(s8, { heroImage: t, heroVideo: s }) }),
+                  (0, r.jsx)(s5, { showHexagonCampaignOverlay: n }),
+                  (0, r.jsx)("div", { className: s6.LO, children: (0, r.jsx)(s8, { heroImage: t, heroVideo: s }) }),
               ],
           });
 }
@@ -2673,7 +2673,7 @@ function nt(e) {
                 sourceQuestContent: ee.uF.QUEST_HOME_HERO,
                 children: (e, l) =>
                     (0, r.jsxs)("div", {
-                        className: s5.vN,
+                        className: s6.vN,
                         children: [
                             (0, r.jsx)(s3, { hero: t, hasFetchedQuests: a, hasNoAccessibleQuests: 0 === g.length }),
                             (0, r.jsx)(ne, { hero: t, hasFetchedQuests: a }),
@@ -2682,7 +2682,7 @@ function nt(e) {
                                     e.current = n ? null : t;
                                 },
                                 adContentId: t.id,
-                                className: o()({ [s5.lX]: n, [s5.UI]: null != d }),
+                                className: o()({ [s6.lX]: n, [s6.UI]: null != d }),
                                 topContent: (0, r.jsxs)(v.B, {
                                     direction: "horizontal",
                                     justify: "space-between",
@@ -2696,13 +2696,13 @@ function nt(e) {
                                                         ref: e,
                                                         src: t.sponsorImage,
                                                         alt: "",
-                                                        className: s5.wm,
+                                                        className: s6.wm,
                                                     }),
                                             }),
                                         (0, r.jsx)(J.E, {
                                             color: "text-strong",
                                             variant: "body-sm/normal",
-                                            className: s5.yu,
+                                            className: s6.yu,
                                             children: ea.intl.string(ea.t.OJjFi5),
                                         }),
                                     ],
@@ -2713,7 +2713,7 @@ function nt(e) {
                                     j &&
                                     (0, r.jsx)(eA.D, {
                                         tag: "div",
-                                        className: s5.fj,
+                                        className: s6.fj,
                                         "aria-label": t.cta.buttonLabel,
                                         onClick: () => {
                                             (0, ek._Q)(
@@ -2780,7 +2780,7 @@ function nt(e) {
                     }),
             }),
             null != d
-                ? (0, r.jsx)(s4, { hero: t, series: d, isBannerLoading: n })
+                ? (0, r.jsx)(s2, { hero: t, series: d, isBannerLoading: n })
                 : u && (0, r.jsx)(se, { hero: t, isBannerLoading: n, shelfQuests: c, onQuestCtaClick: s }),
         ],
     });
@@ -2816,9 +2816,9 @@ let nx = function () {
     i.useEffect(() => {
         null == s.current && (s.current = t);
     }, [t]);
-    let n = (0, nu.r)(e6.A.colors.BACKGROUND_BASE_LOW, eG.NJ8.LIGHT),
-        l = (0, nu.r)(e6.A.colors.BACKGROUND_BASE_LOW, eG.NJ8.DARK),
-        a = (0, nu.r)(e6.A.colors.BACKGROUND_BASE_LOW, eG.NJ8.ONYX),
+    let n = (0, nu.r)(e5.A.colors.BACKGROUND_BASE_LOW, eG.NJ8.LIGHT),
+        l = (0, nu.r)(e5.A.colors.BACKGROUND_BASE_LOW, eG.NJ8.DARK),
+        a = (0, nu.r)(e5.A.colors.BACKGROUND_BASE_LOW, eG.NJ8.ONYX),
         o = i.useMemo(
             () => [
                 { theme: eG.NJ8.LIGHT, label: ea.t.K2sFfo, color: n.hex() },
@@ -3417,7 +3417,7 @@ function n1(e) {
     let { children: t, id: s } = e;
     return (0, r.jsx)(J.E, { className: n0.g, color: "text-subtle", id: s, variant: "body-sm/semibold", children: t });
 }
-let n2 = function (e) {
+let n4 = function (e) {
     let { children: t, renderPopout: s } = e,
         n = (0, nZ.GV)(),
         l = i.useRef(null);
@@ -3430,8 +3430,8 @@ let n2 = function (e) {
         children: (e) => t(e, l),
     });
 };
-var n4 = s(368884);
-let n5 = function (e) {
+var n2 = s(368884);
+let n6 = function (e) {
     let { onChange: t, selectedFilters: s } = e,
         n = (0, eT.Nb)(),
         l = i.useCallback(
@@ -3441,7 +3441,7 @@ let n5 = function (e) {
             },
             [s, t],
         );
-    return (0, r.jsx)(n2, {
+    return (0, r.jsx)(n4, {
         renderPopout: (e, a) => {
             let { closePopout: o } = e;
             return (0, r.jsxs)("div", {
@@ -3454,7 +3454,7 @@ let n5 = function (e) {
                             i.Fragment,
                             {
                                 children: [
-                                    t > 0 && (0, r.jsx)("hr", { className: n4.B }),
+                                    t > 0 && (0, r.jsx)("hr", { className: n2.B }),
                                     (0, r.jsx)(n1, { id: c, children: e.heading }),
                                     (0, r.jsx)(nY.$, {
                                         "aria-labelledby": c,
@@ -3467,9 +3467,9 @@ let n5 = function (e) {
                             t,
                         );
                     }),
-                    (0, r.jsx)("hr", { className: n4.B }),
+                    (0, r.jsx)("hr", { className: n2.B }),
                     (0, r.jsx)("div", {
-                        className: n4.W,
+                        className: n2.W,
                         children: (0, r.jsx)(f.$, {
                             fullWidth: !0,
                             onClick: () => {
@@ -3495,7 +3495,7 @@ let n5 = function (e) {
             }),
     });
 };
-var n6 = s(771871),
+var n5 = s(771871),
     n8 = s(715482);
 let n7 = function (e) {
     let { onChange: t, optionClassName: s, selectedSortMethod: n } = e,
@@ -3508,13 +3508,13 @@ let n7 = function (e) {
         a = (0, h.bG)([S.Ay], () => S.Ay.keyboardModeEnabled),
         o = (0, eT.XD)(),
         c = i.useMemo(() => o.map((e) => ({ name: e.label, value: e.value, radioBarClassName: s })), [o, s]);
-    return (0, r.jsx)(n2, {
+    return (0, r.jsx)(n4, {
         renderPopout: (e, t) => {
             let { closePopout: s } = e;
             return (0, r.jsxs)(r.Fragment, {
                 children: [
                     (0, r.jsx)(n1, { id: t, children: ea.intl.string(ea.t.tZXJIS) }),
-                    (0, r.jsx)(n6.z, {
+                    (0, r.jsx)(n5.z, {
                         "aria-labelledby": t,
                         options: c,
                         onChange: (e) => {
@@ -3546,7 +3546,7 @@ function le() {
         showToast: i.useCallback((t) => {
             e.current !== t &&
                 ((0, n9.P0)({ text: ea.intl.string(ea.t["5ABf1w"]), variant: "critical" }),
-                t2.default.track(eG.HAw.QUEST_HOME_MOBILE_DEEP_LINK_MISSING_QUEST, { quest_id: t }),
+                t4.default.track(eG.HAw.QUEST_HOME_MOBILE_DEEP_LINK_MISSING_QUEST, { quest_id: t }),
                 (e.current = t));
         }, []),
     };
@@ -3717,7 +3717,7 @@ function ld(e) {
                     let t = e
                         .split(",")
                         .map((e) => (0, tw.WQ)(e))
-                        .filter(t4.Vq);
+                        .filter(t2.Vq);
                     return t.length > 0 ? t : null;
                 })(m.get(lu)) ?? lo,
             [m],
@@ -3798,7 +3798,7 @@ function ld(e) {
                             className: la.Nf,
                             children: [
                                 (0, r.jsx)(n7, { onChange: x, optionClassName: la.Uq, selectedSortMethod: E }),
-                                (0, r.jsx)(n5, { onChange: f, selectedFilters: g }),
+                                (0, r.jsx)(n6, { onChange: f, selectedFilters: g }),
                             ],
                         }),
                     ],
@@ -3884,13 +3884,13 @@ let lp = (0, i.memo)(function (e) {
         y = s ? f + 8 : 0,
         { content_position: L, row_index: M, ...U } = (0, et.fF)(ee.uF.TROPHY_CASE_CARD);
     function F() {
-        (n(!0), t2.default.track(eG.HAw.QUEST_HOVER, { quest_id: t.id, ...U }));
+        (n(!0), t4.default.track(eG.HAw.QUEST_HOVER, { quest_id: t.id, ...U }));
     }
     function k() {
         n(!1);
     }
     function D(e) {
-        (u(!0), t2.default.track(eG.HAw.QUEST_ASSET_LOADING_FAILURE, { source: e, asset_id: e, quest_id: t.id }));
+        (u(!0), t4.default.track(eG.HAw.QUEST_ASSET_LOADING_FAILURE, { source: e, asset_id: e, quest_id: t.id }));
     }
     return null == C || c
         ? null
@@ -4438,7 +4438,7 @@ function l1(e) {
         { showDefaultBanner: n } = eN.C.useConfig({ location: tw.rE.QUEST_HOME_DEFAULT_BANNER });
     return n ? (0, r.jsx)("div", { className: o()(l0.iS, { [l0.R]: s }), children: t }) : null;
 }
-function l2(e) {
+function l4(e) {
     let { children: t, onQuestCtaClick: s, questHomeHero: n, isLoadingQuestHomeHero: l, hasSearchResults: i } = e,
         { hasError: a, isLoading: c } = (0, eb.zT)(),
         u = null != n && !a,
@@ -4451,29 +4451,29 @@ function l2(e) {
         ],
     });
 }
-var l4 = s(613956),
-    l5 = s(604880),
-    l6 = s(318808);
+var l2 = s(613956),
+    l6 = s(604880),
+    l5 = s(318808);
 function l8(e) {
     let { adCreativeIds: t } = e,
         s = i.useCallback(() => (0, su.zg)(t), [t]);
     return (0, r.jsxs)("div", {
-        className: l4.MY,
+        className: l2.MY,
         children: [
-            (0, r.jsx)("img", { className: l4.Bg, src: l6.Ay, alt: "" }),
-            (0, r.jsx)("div", { className: l4.r$, children: (0, r.jsx)("img", { src: l5, alt: "" }) }),
+            (0, r.jsx)("img", { className: l2.Bg, src: l5.Ay, alt: "" }),
+            (0, r.jsx)("div", { className: l2.r$, children: (0, r.jsx)("img", { src: l6, alt: "" }) }),
             (0, r.jsxs)("div", {
-                className: l4.Nr,
+                className: l2.Nr,
                 children: [
                     (0, r.jsx)(eB.D, {
                         variant: "heading-lg/semibold",
                         color: "text-default",
-                        className: l4.ky,
+                        className: l2.ky,
                         children: ea.intl.string(ea.t.GXmn57),
                     }),
                     (0, r.jsx)(J.E, {
                         variant: "body-md/normal",
-                        className: l4.G3,
+                        className: l2.G3,
                         children: ea.intl.string(ea.t.bWuKqh),
                     }),
                     (0, r.jsx)(f.$, {
@@ -4576,7 +4576,7 @@ let ra = {
                 e.messages.questName.toLowerCase(),
                 e.messages.gameTitle.toLowerCase(),
                 e.messages.gamePublisher.toLowerCase(),
-            ].filter(t4.Vq);
+            ].filter(t2.Vq);
         },
         sortType: rl.r.JARO_WINKLER,
         throttleMs: 200,
@@ -4616,7 +4616,7 @@ let ra = {
                                       let { id: t } = e;
                                       return t;
                                   })
-                                  .filter(t4.Vq)
+                                  .filter(t2.Vq)
                             : null,
                     ),
                     a)
@@ -4745,7 +4745,7 @@ function rv(e) {
     return (0, r.jsxs)("div", {
         className: o()(l0.Tv, { [l0.lJ]: s }),
         children: [
-            (0, r.jsx)(s6, {}),
+            (0, r.jsx)(s5, {}),
             (0, r.jsx)("div", { className: o()(l0.nz, { [l0.ZZ]: s }) }),
             (0, r.jsx)(r_, {
                 onLoadComplete: t,
@@ -4832,7 +4832,7 @@ let rC = function (e) {
                                   }
                                 : null,
                             t && l ? { id: eT.NC.PREVIEW_TOOL, label: ea.intl.string(ea.t.BDUDau) } : null,
-                        ].filter(t4.Vq),
+                        ].filter(t2.Vq),
                     [t, l, r],
                 ),
                 selectedTab: s,
@@ -4974,7 +4974,7 @@ let rC = function (e) {
                                                 hasSearchResults: ee,
                                                 children: (0, r.jsx)(rj, { onAssetLoad: D }),
                                             })
-                                          : (0, r.jsx)(l2, {
+                                          : (0, r.jsx)(l4, {
                                                 onQuestCtaClick: V,
                                                 hasSearchResults: ee,
                                                 questHomeHero: z,

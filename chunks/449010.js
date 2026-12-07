@@ -1,36 +1,36 @@
 (n.d(t, {
-    WM: () => el,
-    UA: () => eP,
-    Yb: () => eE,
-    lk: () => e_,
-    Zb: () => eM,
-    g5: () => eu,
-    Oy: () => eo,
-    HA: () => em,
-    N1: () => ea,
-    yO: () => eN,
-    xB: () => eR,
-    Yf: () => eD,
-    IV: () => eb,
-    dQ: () => eL,
-    jh: () => ec,
-    r8: () => eS,
-    qY: () => eO,
-    CV: () => ei,
-    vD: () => en,
-    zh: () => eU,
-    qV: () => ew,
-    sB: () => eG,
-    L4: () => eI,
-    QG: () => eT,
-    Gt: () => eh,
-    UZ: () => eA,
-    s6: () => ef,
-    Ov: () => er,
-    lx: () => ep,
-    R2: () => es,
-    Gn: () => eg,
-    uI: () => eC,
+    WM: () => er,
+    UA: () => eD,
+    Yb: () => ec,
+    lk: () => ed,
+    Zb: () => eb,
+    g5: () => eo,
+    Oy: () => ea,
+    HA: () => eh,
+    N1: () => en,
+    yO: () => eg,
+    xB: () => eN,
+    Yf: () => eR,
+    IV: () => eL,
+    dQ: () => eC,
+    jh: () => el,
+    r8: () => em,
+    qY: () => eS,
+    CV: () => ee,
+    vD: () => Z,
+    zh: () => ev,
+    qV: () => eP,
+    sB: () => eM,
+    L4: () => eA,
+    QG: () => ep,
+    Gt: () => eE,
+    UZ: () => eu,
+    s6: () => e_,
+    Ov: () => et,
+    lx: () => ef,
+    R2: () => ei,
+    Gn: () => eI,
+    uI: () => eT,
 }),
     n(323874),
     n(14289),
@@ -258,31 +258,15 @@ var H = n(122760),
     j = n(506988),
     W = n(405670),
     Y = n(479442),
-    K = n(945810);
-let $ = "illustration3",
-    z = (0, K.mj)({
-        name: "2026-08-bounties-mobile-quest-bar",
-        kind: "user",
-        defaultConfig: { enabled: !1, illustration: $, ctrVariant: 0, hapticFeedbackOnRewardEarnedEnabled: !1 },
-        variations: {
-            1: { enabled: !0, illustration: "illustration1", ctrVariant: 0, hapticFeedbackOnRewardEarnedEnabled: !1 },
-            2: { enabled: !0, illustration: "illustration2", ctrVariant: 0, hapticFeedbackOnRewardEarnedEnabled: !1 },
-            3: { enabled: !0, illustration: "illustration3", ctrVariant: 0, hapticFeedbackOnRewardEarnedEnabled: !1 },
-            4: { enabled: !0, illustration: $, ctrVariant: 2, hapticFeedbackOnRewardEarnedEnabled: !1 },
-            5: { enabled: !0, illustration: $, ctrVariant: 3, hapticFeedbackOnRewardEarnedEnabled: !1 },
-            6: { enabled: !0, illustration: $, ctrVariant: 1, hapticFeedbackOnRewardEarnedEnabled: !1 },
-            7: { enabled: !0, illustration: $, ctrVariant: 0, hapticFeedbackOnRewardEarnedEnabled: !0 },
-        },
-    });
-var X = n(221640),
-    q = n(881609),
-    Q = n(710969),
-    J = n(577090),
-    Z = n(792996);
+    K = n(221640),
+    $ = n(881609),
+    z = n(710969),
+    X = n(577090),
+    q = n(792996);
 n(887947);
-let ee = new p.A("QuestActionCreators"),
-    et = new Set([j.uF.QUEST_BAR, j.uF.QUEST_BAR_V2, j.uF.QUEST_BAR_MOBILE]);
-async function en(e) {
+let Q = new p.A("QuestActionCreators"),
+    J = new Set([j.uF.QUEST_BAR, j.uF.QUEST_BAR_V2, j.uF.QUEST_BAR_MOBILE]);
+async function Z(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
     try {
         let n = (
@@ -304,26 +288,26 @@ async function en(e) {
                 errorHints: [
                     {
                         type: j.xv.RATE_LIMITED,
-                        message: Z.intl.string(Z.t.Whhv4w),
+                        message: q.intl.string(q.t.Whhv4w),
                         connected_account_id: "",
                         connected_account_type: "",
                     },
                 ],
             };
-        let t = e.getAnyErrorMessage() ?? Z.intl.string(Z.t.xSCvBf);
+        let t = e.getAnyErrorMessage() ?? q.intl.string(q.t.xSCvBf);
         return {
             errorHints: [{ type: j.xv.GENERIC, message: t, connected_account_id: "", connected_account_type: "" }],
         };
     }
     return { errorHints: [] };
 }
-async function ei(e) {
+async function ee(e) {
     await l.Bo.post({ url: M.Rsh.QUEST_ON_CONSOLE_STOP(e), rejectWithError: !1 });
 }
-async function er() {
+async function et() {
     await l.Bo.del({ url: M.Rsh.QUESTS_RESET_RECENT_QUEST_COMPLETIONS, rejectWithError: !1 });
 }
-async function ea() {
+async function en() {
     if (H.A.isFetchingCurrentQuests) return;
     let e = [...H.A.quests.keys()];
     o.h.dispatch({ type: "QUESTS_FETCH_CURRENT_QUESTS_BEGIN" });
@@ -366,7 +350,7 @@ async function ea() {
         o.h.dispatch({ type: "QUESTS_FETCH_CURRENT_QUESTS_FAILURE", error: new d.A(e) });
     }
 }
-async function es(e) {
+async function ei(e) {
     let {
         questId: t,
         streamKey: n,
@@ -402,12 +386,12 @@ async function es(e) {
         o.h.dispatch({ type: "QUESTS_SEND_HEARTBEAT_FAILURE", error: new d.A(e), questId: t, streamKey: n });
     }
 }
-var el =
+var er =
     (((i = {}).SUCCESS = "success"),
     (i.UNKNOWN_ERROR = "unknown_error"),
     (i.PREVIOUS_IN_FLIGHT_REQUEST = "previous_in_flight_request"),
     i);
-async function eo(e, t) {
+async function ea(e, t) {
     if (null != t.questContentCTA) {
         let n = t.questContentCTA;
         (0, u.r)({
@@ -421,16 +405,16 @@ async function eo(e, t) {
             questContentRowIndex: t.questContentRowIndex,
         });
     }
-    if ((e === J.Fw && (0, N.u)(), H.A.isEnrolling(e))) return { type: "previous_in_flight_request" };
+    if ((e === X.Fw && (0, N.u)(), H.A.isEnrolling(e))) return { type: "previous_in_flight_request" };
     o.h.dispatch({ type: "QUESTS_ENROLL_BEGIN", questId: e });
     try {
-        let n = (0, Q.L4)(t.questContent),
-            i = (0, Q.Gp)(t.questContent, e),
+        let n = (0, z.L4)(t.questContent),
+            i = (0, z.Gp)(t.questContent, e),
             r = await l.Bo.post({
                 url: M.Rsh.QUESTS_ENROLL(e),
                 body: {
                     location: t.questContent,
-                    ...(0, Q.Kc)(e, t.questContent),
+                    ...(0, z.Kc)(e, t.questContent),
                     metadata_sealed: null != n ? n : null,
                     traffic_metadata_sealed: null != i ? i : null,
                 },
@@ -445,8 +429,8 @@ async function eo(e, t) {
         return (o.h.dispatch({ type: "QUESTS_ENROLL_FAILURE", questId: e }), { type: "unknown_error" });
     }
 }
-let ed = new Map();
-async function ec(e) {
+let es = new Map();
+async function el(e) {
     if (!H.A.isFetchingRewardCode(e)) {
         o.h.dispatch({ type: "QUESTS_FETCH_REWARD_CODE_BEGIN", questId: e });
         try {
@@ -457,42 +441,42 @@ async function ec(e) {
         }
     }
 }
-async function eu(e, t) {
+async function eo(e, t) {
     let n,
         i = H.A.isDismissingContent(e),
-        r = (0, Q.vy)(t);
+        r = (0, z.vy)(t);
     if (i || !r) return;
     o.h.dispatch({ type: "QUESTS_DISMISS_CONTENT_BEGIN", questId: e, content: t });
     let c = !1;
     try {
-        let i = (0, Q.Gp)(t, e),
-            r = (0, Q.Kc)(e, t),
+        let i = (0, z.Gp)(t, e),
+            r = (0, z.Kc)(e, t),
             a = { ...r },
             d = { ...a, traffic_metadata_sealed: null != i ? i : null };
         n = { decisionData: a, metadataSealed: null, trafficMetadataSealed: d.traffic_metadata_sealed };
         try {
-            r !== J.K3 && (n.metadataSealed = (0, Q.L4)(t, e) ?? null);
+            r !== X.K3 && (n.metadataSealed = (0, z.L4)(t, e) ?? null);
         } catch {}
         let u = await l.Bo.post({ url: M.Rsh.QUESTS_DISMISS_CONTENT(e, t), body: d, rejectWithError: !1 });
         ((c = !0),
             o.h.dispatch({ type: "QUESTS_DISMISS_CONTENT_SUCCESS", dismissedQuestUserStatus: (0, B.tp)(u.body) }),
-            et.has(t) && (0, T.hs)(s.w.QUEST_DISMISSED, { quest_id: e }));
+            J.has(t) && (0, T.hs)(s.w.QUEST_DISMISSED, { quest_id: e }));
     } catch (r) {
         let i = new d.A(r);
         if ((o.h.dispatch({ type: "QUESTS_DISMISS_CONTENT_FAILURE", error: i, questId: e }), !c && null != n))
             try {
-                (0, q.j)(e, a.p.QUEST, t, n)(i);
+                (0, $.j)(e, a.p.QUEST, t, n)(i);
             } catch {
                 try {
-                    ee.error("Failed to dismiss ad content", i, { quest_id: e, content_id: t });
+                    Q.error("Failed to dismiss ad content", i, { quest_id: e, content_id: t });
                 } catch {}
             }
     }
 }
-function e_(e) {
+function ed(e) {
     o.h.dispatch({ type: "QUESTS_DISMISS_PROGRESS_TRACKING_FAILURE_NOTICE", streamKey: e });
 }
-async function eE(e) {
+async function ec(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 1;
     try {
         let n = await l.Bo.post({ url: M.Rsh.QUESTS_PREVIEW_COMPLETE(e), body: { percent: t }, rejectWithError: !1 });
@@ -501,7 +485,7 @@ async function eE(e) {
         o.h.dispatch({ type: "QUESTS_PREVIEW_UPDATE_FAILURE", error: new d.A(t), questId: e });
     }
 }
-async function eA(e) {
+async function eu(e) {
     try {
         let t = await l.Bo.del({ url: M.Rsh.QUESTS_PREVIEW_STATUS(e), body: {}, rejectWithError: !1 });
         o.h.dispatch({ type: "QUESTS_PREVIEW_UPDATE_SUCCESS", previewQuestUserStatus: (0, B.tp)(t.body) });
@@ -509,14 +493,14 @@ async function eA(e) {
         o.h.dispatch({ type: "QUESTS_PREVIEW_UPDATE_FAILURE", error: new d.A(t), questId: e });
     }
 }
-async function ef(e) {
+async function e_(e) {
     await l.Bo.del({
         url: M.Rsh.QUESTS_PREVIEW_STATUS(e),
         query: { ad_creative_type: a.p.QUEST_HOME_HERO },
         rejectWithError: !1,
     });
 }
-async function eh(e) {
+async function eE(e) {
     try {
         o.h.dispatch({ type: "QUESTS_DOCK_RESET_SOFT_DISMISSAL" });
         let t = await l.Bo.del({ url: M.Rsh.QUESTS_PREVIEW_DISMISSIBILITY(e), body: {}, rejectWithError: !1 });
@@ -525,13 +509,13 @@ async function eh(e) {
         o.h.dispatch({ type: "QUESTS_PREVIEW_UPDATE_FAILURE", error: new d.A(t), questId: e });
     }
 }
-function eI(e, t) {
+function eA(e, t) {
     o.h.dispatch({ type: "QUESTS_PREVIEW_OVERRIDE", placement: e, questId: t });
 }
-function ep(e, t) {
+function ef(e, t) {
     o.h.dispatch({ type: "QUESTS_SELECT_TASK_PLATFORM", questId: e, platform: t });
 }
-async function em() {
+async function eh() {
     if (!H.A.isFetchingClaimedQuests) {
         o.h.dispatch({ type: "QUESTS_FETCH_CLAIMED_QUESTS_BEGIN" });
         try {
@@ -544,13 +528,13 @@ async function em() {
         }
     }
 }
-function eg(e, t, n) {
+function eI(e, t, n) {
     o.h.dispatch({ type: "QUESTS_UPDATE_OPTIMISTIC_PROGRESS", questId: e, taskEventName: t, progress: n });
 }
-function eT(e) {
+function ep(e) {
     o.h.dispatch({ type: "QUESTS_RESET_OPTIMISTIC_PROGRESS", questId: e });
 }
-async function eS(e, t) {
+async function em(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         i = Date.now(),
         r = k.recordQuestRequestAttempt("/quests/decision", t, e);
@@ -579,12 +563,11 @@ async function eS(e, t) {
                     context: { connection_type: O.A.getType() },
                 })
             ).body,
-            D = !1;
-        e === j.p9.MOBILE_HOME_DOCK_AREA
-            ? (D = z.getConfig({ location: "QuestActionCreators.fetchQuestToDeliver" }).enabled)
-            : e === j.p9.DESKTOP_ACCOUNT_PANEL_AREA &&
-              (D = Y.w.getConfig({ location: "QuestActionCreators.fetchQuestToDeliver" }).enabled);
-        let b = y.creative?.creative_type !== a.p.BOUNTY || D ? y.creative : null,
+            D =
+                e === j.p9.MOBILE_HOME_DOCK_AREA ||
+                (e === j.p9.DESKTOP_ACCOUNT_PANEL_AREA &&
+                    Y.w.getConfig({ location: "QuestActionCreators.fetchQuestToDeliver" }).enabled),
+            b = y.creative?.creative_type !== a.p.BOUNTY || D ? y.creative : null,
             v = null,
             P = null;
         if (null != b)
@@ -606,7 +589,7 @@ async function eS(e, t) {
                               })).config
                             : (0, B.Yn)(e)),
                         (v = { type: a.p.QUEST, questId: s.id }),
-                        n && (void 0 === i || r) && (await ea()));
+                        n && (void 0 === i || r) && (await en()));
                     break;
                 }
                 case a.p.BOUNTY:
@@ -618,7 +601,7 @@ async function eS(e, t) {
             }
         else {
             let e = y.quest;
-            null != e && ((s = (0, B.Yn)(e)), (v = { type: a.p.QUEST, questId: s.id }), n && (await ea()));
+            null != e && ((s = (0, B.Yn)(e)), (v = { type: a.p.QUEST, questId: s.id }), n && (await en()));
         }
         (o.h.dispatch({
             type: "QUESTS_FETCH_QUEST_TO_DELIVER_SUCCESS",
@@ -673,12 +656,12 @@ async function eS(e, t) {
             o.h.dispatch({ type: "QUESTS_FETCH_QUEST_TO_DELIVER_FAILURE", error: new d.A(n), placement: e }));
     }
 }
-async function eN(e, t, n) {
+async function eg(e, t, n) {
     if (H.A.isFetchingEarnedQuestToDeliverByPlacement(t)) return;
     let i = H.A.earnedQuestForPlacement.get(t)?.earnedDecisionByQuestId,
         r = e.filter((e) => {
             let t = i?.get(e);
-            return !(0, Q.Oh)(t);
+            return !(0, z.Oh)(t);
         });
     if (0 === r.length) return;
     let a = Date.now(),
@@ -713,7 +696,7 @@ async function eN(e, t, n) {
             o.h.dispatch({ type: "QUESTS_FETCH_EARNED_QUEST_TO_DELIVER_FAILURE", error: new d.A(e), content: t }));
     }
 }
-async function eC(e, t) {
+async function eT(e, t) {
     await b.A.post({
         url: M.Rsh.QUESTS_VIDEO_PROGRESS(e),
         body: { timestamp: t },
@@ -724,7 +707,7 @@ async function eC(e, t) {
         rejectWithError: !1,
     });
 }
-async function eO(e) {
+async function eS(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
         n = (0, F.tW)(e, F.fY.VIDEO_PLAYER_TRANSCRIPT, void 0, t);
     if (null == n) return void W.Ay.getState().setTranscriptAsset({ questId: e.id, fetchStatus: W.Lx.FAILURE });
@@ -736,11 +719,11 @@ async function eO(e) {
         W.Ay.getState().setTranscriptAsset({ questId: e.id, fetchStatus: W.Lx.FAILURE });
     }
 }
-async function eR(e) {
+async function eN(e) {
     let t = await l.Bo.get({ url: M.Rsh.QUEST(e), rejectWithError: !1 });
     return (0, B.Yn)(t.body);
 }
-async function eL(e) {
+async function eC(e) {
     if (!H.A.isFetchingQuestPreview(e)) {
         o.h.dispatch({ type: "QUESTS_FETCH_PREVIEW_BEGIN", questId: e });
         try {
@@ -751,16 +734,16 @@ async function eL(e) {
         }
     }
 }
-let ey = 5 * y.A.Millis.MINUTE;
-async function eD() {
+let eO = 5 * y.A.Millis.MINUTE;
+async function eR() {
     let e = j.p9.QUEST_HOME_BANNER_DESKTOP;
     if (c.A.isFetchingAdToDeliverByPlacement(e) || !c.A.canRefreshAd(e)) return;
-    let { enabled: t } = X.Y.getConfig({ location: J.rE.QUEST_HOME_HERO }, { autoTrackExposure: !1 });
+    let { enabled: t } = K.Y.getConfig({ location: X.rE.QUEST_HOME_HERO }, { autoTrackExposure: !1 });
     if (t) {
         if ("focused" !== I.A.getState() || (0, A.sv)(c.A.getAdDecisionsForPlacement(e)[0])) return;
     } else {
         let e = c.A.getLastFetchedQuestHomeHero();
-        if (null != e && Date.now() - e <= ey) return;
+        if (null != e && Date.now() - e <= eO) return;
     }
     let n = Date.now();
     o.h.dispatch({ type: "QUESTS_FETCH_QUEST_HOME_HERO_BEGIN", placement: e });
@@ -805,7 +788,7 @@ async function eD() {
         throw (o.h.dispatch({ type: "QUESTS_FETCH_QUEST_HOME_HERO_FAILURE", error: new d.A(t), placement: e }), t);
     }
 }
-async function eb(e) {
+async function eL(e) {
     let t = j.p9.QUEST_HOME_BANNER_DESKTOP,
         n = Date.now();
     o.h.dispatch({ type: "QUESTS_FETCH_QUEST_HOME_HERO_BEGIN", placement: t });
@@ -843,24 +826,24 @@ async function eb(e) {
         throw (o.h.dispatch({ type: "QUESTS_FETCH_QUEST_HOME_HERO_FAILURE", error: new d.A(e), placement: t }), e);
     }
 }
-let ev = new Map();
-async function eP(e, t, n, i) {
+let ey = new Map();
+async function eD(e, t, n, i) {
     if (null == i) {
-        let i = ed.get(e);
+        let i = es.get(e);
         if (null != i) return i;
         let r = (async function (e, t, n) {
             try {
                 return await (async function (e, t, n) {
                     o.h.dispatch({ type: "QUESTS_CLAIM_REWARD_BEGIN", questId: e });
                     try {
-                        let i = (0, Q.L4)(n),
-                            r = (0, Q.Gp)(n, e),
+                        let i = (0, z.L4)(n),
+                            r = (0, z.Gp)(n, e),
                             a = await l.Bo.post({
                                 url: M.Rsh.QUESTS_CLAIM_REWARD(e),
                                 body: {
                                     platform: t,
                                     location: n,
-                                    ...(0, Q.Kc)(e, n),
+                                    ...(0, z.Kc)(e, n),
                                     metadata_sealed: null != i ? i : null,
                                     traffic_metadata_sealed: null != r ? r : null,
                                 },
@@ -878,13 +861,13 @@ async function eP(e, t, n, i) {
                     }
                 })(e, t, n);
             } finally {
-                ed.delete(e);
+                es.delete(e);
             }
         })(e, t, n);
-        return (ed.set(e, r), r);
+        return (es.set(e, r), r);
     }
     let r = await (function (e, t) {
-        let n = ev.get(e.id);
+        let n = ey.get(e.id);
         if (null != n) return n;
         let i = (async function (e, t) {
             try {
@@ -893,8 +876,8 @@ async function eP(e, t, n, i) {
                     try {
                         let n = await (0, h.Ht)(),
                             i = (0, f.sN)(),
-                            r = (0, Q.L4)(t, e),
-                            s = (0, Q.Gp)(t, void 0, e),
+                            r = (0, z.L4)(t, e),
+                            s = (0, z.Gp)(t, void 0, e),
                             d = await l.Bo.post({
                                 url: M.Rsh.QUESTS_CREATIVES_CLAIM_REWARD(e),
                                 body: {
@@ -927,23 +910,23 @@ async function eP(e, t, n, i) {
                     }
                 })(e, t);
             } finally {
-                ev.delete(e);
+                ey.delete(e);
             }
         })(e.id, t);
-        return (ev.set(e.id, i), i);
+        return (ey.set(e.id, i), i);
     })(i, j.uF.QUEST_HOME_HERO);
     if (r.errors.length > 0) throw Error("Failed to claim quest series reward");
     return r;
 }
-function eM(e) {
+function eb(e) {
     o.h.dispatch({ type: "UNENROLLED_ACTIVITY_QUEST_DISMISS", questId: e });
 }
-function eU(e, t) {
+function ev(e, t) {
     o.h.dispatch({ type: "AD_CONTENT_MARK_SEEN", adCreativeType: e, contentIds: t });
 }
-function ew(e, t) {
+function eP(e, t) {
     o.h.dispatch({ type: "AD_CONTENT_MARK_UNSEEN", adCreativeType: e, contentIds: t });
 }
-function eG(e) {
+function eM(e) {
     o.h.dispatch({ type: "QUESTS_MARK_DISCOVERED", questId: e });
 }

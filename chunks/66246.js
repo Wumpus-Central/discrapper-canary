@@ -998,7 +998,7 @@ var e$ = n(889137),
     eY = n(408278),
     eK = n(921853),
     eX = n(409626),
-    eZ = n(153229),
+    eZ = n(449010),
     eJ = n(405670),
     e0 = n(112142),
     e1 = n(646917),
@@ -1008,8 +1008,8 @@ var e$ = n(889137),
     e8 = n(976019),
     e5 = n(442734),
     e9 = n(114046),
-    e3 = n(695366),
-    e4 = n(438457),
+    e4 = n(695366),
+    e3 = n(438457),
     te = n(144779),
     tt = n(417869),
     tn = n(178540),
@@ -1023,7 +1023,7 @@ function tl(e) {
     return (0, s.jsx)(ev.D, {
         className: to.Z0,
         onClick: () => {
-            ((0, e4.r)({
+            ((0, e3.r)({
                 type: te.F.CLICK_INTERNAL,
                 adCreativeType: i.p.QUEST,
                 adCreativeId: n.id,
@@ -1066,7 +1066,7 @@ function tx(e) {
         { startingConsoleQuest: x, startConsoleQuest: C } = (0, c.Wj)({
             questId: t.id,
             beforeRequest: () => {
-                ((0, e4.r)({
+                ((0, e3.r)({
                     type: te.F.CLICK_INTERNAL,
                     adCreativeType: i.p.QUEST,
                     adCreativeId: t.id,
@@ -1140,7 +1140,7 @@ function tx(e) {
             (0, s.jsxs)("div", {
                 className: tc.oK,
                 children: [
-                    (0, s.jsx)(e3.CircleErrorIcon, {
+                    (0, s.jsx)(e4.CircleErrorIcon, {
                         size: "custom",
                         color: "currentColor",
                         className: 0 === d.length ? tc.pH : tc.JA,
@@ -1225,7 +1225,7 @@ function tE(e) {
             (0, s.jsxs)("div", {
                 className: tm.wx,
                 children: [
-                    (0, s.jsx)(e3.CircleErrorIcon, {
+                    (0, s.jsx)(e4.CircleErrorIcon, {
                         size: "custom",
                         color: "currentColor",
                         className: tm.Kk,
