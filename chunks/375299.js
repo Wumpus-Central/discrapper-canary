@@ -14,7 +14,7 @@ var l = n(477900),
     C = n(418200),
     f = n(158032),
     E = n(389605),
-    S = n(463057),
+    S = n(448645),
     g = n(652215),
     I = n(682901),
     y = n(166532),
@@ -316,7 +316,7 @@ function J(e) {
             },
             [ef, eS],
         ),
-        { signOrder: e6, reportError: e5 } = (0, h.f)({
+        { signOrder: e6, reportError: e8 } = (0, h.f)({
             order: ef,
             errorSource: "checkout_sign_order",
             onSignFailure: e7,
@@ -324,7 +324,7 @@ function J(e) {
                 (e3(e), eA(e));
             },
         }),
-        e8 = i.useCallback(
+        e5 = i.useCallback(
             (e) =>
                 e.customerActionCancelled
                     ? ((0, c.fE)(), ei(A.h.WAITING), { shouldReturnEarly: !0 })
@@ -404,7 +404,7 @@ function J(e) {
             if (0 === t.length) throw new m.j2();
             (ei(A.h.COMPLETED), te(null, t));
         } catch (t) {
-            e5(t, { orderId: e.id, loadId: er.loadId });
+            e8(t, { orderId: e.id, loadId: er.loadId });
         }
     }
     async function tl(e) {
@@ -596,7 +596,7 @@ function J(e) {
         })({
             onPurchaseAttempt: e1,
             onPurchaseError: e3,
-            onPurchaseComplete: e8,
+            onPurchaseComplete: e5,
             onPurchaseFinalize: e9,
             hasRedirectURL: ez,
             isGift: eR,

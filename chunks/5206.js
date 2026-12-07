@@ -33,8 +33,8 @@ var l = n(477900),
     L = n(392054),
     P = n(168186),
     O = n(545152),
-    G = n(972995),
-    U = n(355622),
+    U = n(972995),
+    G = n(355622),
     w = n(408018);
 (n(321073), n(323874), n(14289), n(35956));
 var F = n(156150),
@@ -95,7 +95,7 @@ var eo = n(598071),
     eR = n(68059),
     eD = n(551483);
 let ek = {
-    ...U.oU.GENERIC_RICH_TEXTAREA,
+    ...G.oU.GENERIC_RICH_TEXTAREA,
     markdown: { disableBlockQuotes: !0, disableCodeBlocks: !0, disableInlineCode: !0 },
 };
 function eL(e) {
@@ -185,8 +185,8 @@ function eL(e) {
 }
 var eP = n(822555),
     eO = n(12764),
-    eG = n(255397),
-    eU = n(851023),
+    eU = n(255397),
+    eG = n(851023),
     ew = n(102077),
     eF = n(652215);
 n(827669);
@@ -230,7 +230,7 @@ let eq = i.memo(function (e) {
             placeholder: L,
             "aria-describedby": P,
             "aria-labelledby": O,
-            setEditorRef: G,
+            setEditorRef: U,
             autoCompletePosition: w,
             disableThemedBackground: H = !1,
             emojiPickerCloseOnModalOuterClick: B,
@@ -246,14 +246,14 @@ let eq = i.memo(function (e) {
         eu = J?.createThread ?? !0;
     o()(null != E, "chat input type must be set");
     let { analyticsLocations: eh } = (0, ei.Ay)(el.A.CHANNEL_TEXT_AREA),
-        em = (0, eG.L0)(s),
+        em = (0, eU.L0)(s),
         eS = i.useRef(null),
         eb = i.useRef(null),
-        ej = (0, eG.Wh)(em, eb),
+        ej = (0, eU.Wh)(em, eb),
         ev = i.useRef(null),
         eT = i.useRef(null),
         eN = i.useRef(X);
-    G?.(eb.current);
+    U?.(eb.current);
     let { activeCommand: eM } = (0, h.cf)([k.A], () => ({
             activeCommand: E.commands?.enabled ? k.A.getActiveCommand(C.id) : null,
             activeCommandSection: E.commands?.enabled ? k.A.getActiveCommandSection(C.id) : null,
@@ -262,9 +262,9 @@ let eq = i.memo(function (e) {
             isLurking: eR,
             isPendingMember: eD,
             disabled: ek,
-            canAttachFiles: eU,
+            canAttachFiles: eG,
             canEveryoneSendMessages: eF,
-        } = (0, eG.Sk)(C, E, eM, A),
+        } = (0, eU.Sk)(C, E, eM, A),
         eB = !eC.D_.useSetting() && !(0, ey.Ct)() && null != window.ResizeObserver,
         eq = !eB || !E.commands?.enabled || !x || "/" !== c,
         eY = (0, eA.A)(),
@@ -282,8 +282,8 @@ let eq = i.memo(function (e) {
         }, []),
         e3 = i.useCallback(() => eb.current?.focus(), []),
         e4 = (0, ef.n)(C);
-    (0, eG.N_)(E, ek, C.id);
-    let { eventEmitter: e5, handleEditorSelectionChanged: e7 } = (0, eG.ml)(eb, c, d),
+    (0, eU.N_)(E, ek, C.id);
+    let { eventEmitter: e5, handleEditorSelectionChanged: e7 } = (0, eU.ml)(eb, c, d),
         e6 = i.useCallback(
             (e) => {
                 function t(e) {
@@ -365,10 +365,10 @@ let eq = i.memo(function (e) {
             },
             [T, X, Y, C.id, eu, ec, e4],
         ),
-        { submit: e8, handleSubmit: e9 } = (0, eG.Zx)(e6, E, eb, eT, C.id),
-        { autocompleteRef: te, handleMaybeShowAutocomplete: tt, handleHideAutocomplete: tn } = (0, eG.v7)(),
+        { submit: e8, handleSubmit: e9 } = (0, eU.Zx)(e6, E, eb, eT, C.id),
+        { autocompleteRef: te, handleMaybeShowAutocomplete: tt, handleHideAutocomplete: tn } = (0, eU.v7)(),
         tl = i.useCallback(() => eT?.current?.hide(), []),
-        { editorHeight: ti, handleResize: ts } = (0, eG.ck)(y),
+        { editorHeight: ti, handleResize: ts } = (0, eU.ck)(y),
         {
             handleTab: ta,
             handleEnter: tr,
@@ -388,11 +388,11 @@ let eq = i.memo(function (e) {
                 [eq],
             ),
         }),
-        { expressionPickerView: td, shouldHideExpressionPicker: tu, handleOuterClick: th } = (0, eG.MD)(E, eb, C.id),
-        { handleAutocompleteVisibilityChange: tm } = (0, eG.uW)(E, C.id),
-        tg = (0, eG.NO)(eb),
-        tp = (0, eG.Vu)(e8, E, eb),
-        tA = (0, eG.C)({ editorRef: eb, disabled: ek, textValue: c, channelId: C.id, chatInputType: E, submit: e6 });
+        { expressionPickerView: td, shouldHideExpressionPicker: tu, handleOuterClick: th } = (0, eU.MD)(E, eb, C.id),
+        { handleAutocompleteVisibilityChange: tm } = (0, eU.uW)(E, C.id),
+        tg = (0, eU.NO)(eb),
+        tp = (0, eU.Vu)(e8, E, eb),
+        tA = (0, eU.C)({ editorRef: eb, disabled: ek, textValue: c, channelId: C.id, chatInputType: E, submit: e6 });
     (0, e_.R)(e5, C.guild_id, C.id);
     let [tf, tC] = i.useState(!1),
         tE = i.useCallback(() => {
@@ -501,8 +501,8 @@ let eq = i.memo(function (e) {
                                                         accessibilityLabel: f,
                                                         isPreviewing: (eR || eD) && eF,
                                                         channel: C,
-                                                        type: U.oU.CREATE_ANNOUNCEMENT_POST,
-                                                        canPasteFiles: eU,
+                                                        type: G.oU.CREATE_ANNOUNCEMENT_POST,
+                                                        canPasteFiles: eG,
                                                         uploadPromptCharacterCount: 4e3,
                                                         maxCharacterCount: D ?? eY,
                                                         allowNewLines: !0,
@@ -535,7 +535,7 @@ let eq = i.memo(function (e) {
                                         children: (0, l.jsx)(ew.A, {
                                             channelId: C.id,
                                             type: E,
-                                            canAttachFiles: eU,
+                                            canAttachFiles: eG,
                                             ignoreUploadId: Y,
                                             smallAttachments: !0,
                                         }),
@@ -552,7 +552,7 @@ let eq = i.memo(function (e) {
                                     children: [
                                         (0, l.jsx)(eJ, { channel: C }),
                                         (0, l.jsx)(eO.A, {
-                                            type: U.oU.CREATE_ANNOUNCEMENT_POST,
+                                            type: G.oU.CREATE_ANNOUNCEMENT_POST,
                                             disabled: ek,
                                             channel: C,
                                             handleSubmit: e9,
@@ -727,7 +727,7 @@ function eZ(e) {
                   r
                       ? (0, l.jsx)(ec.Ay, {
                             className: eV.jM,
-                            children: (0, l.jsx)(eU.A, {
+                            children: (0, l.jsx)(eG.A, {
                                 tooltip: eK.intl.string(eK.t.VjC21x),
                                 onClick: n,
                                 dangerous: !0,
@@ -821,7 +821,7 @@ let e0 = i.memo(function (e) {
         children: (0, l.jsx)("div", { className: eQ.K, children: r }),
     });
 });
-var e1 = n(316576),
+var e1 = n(520337),
     e2 = n(35277);
 let e3 = (0, n(945810).mj)({
     kind: "user",
@@ -1049,8 +1049,8 @@ var tR = n(982024),
     tL = n(959698),
     tP = n(521427),
     tO = n(751258),
-    tG = n(451909),
-    tU = n(926262),
+    tU = n(451909),
+    tG = n(926262),
     tw = n(730276),
     tF = n(537174),
     tH = n(973196),
@@ -1294,8 +1294,8 @@ var nN = n(152465),
     nL = n(190857),
     nP = n(378570),
     nO = n(138298),
-    nG = n(260771);
-function nU(e) {
+    nU = n(260771);
+function nG(e) {
     let { channel: t } = e,
         n = (0, nk.k)(),
         s = (0, h.bG)([ng.default], () => ng.default.getUser(t.getRecipientId())),
@@ -1319,16 +1319,16 @@ function nU(e) {
         } = (0, nL.t)({ user: s, onAcceptSuccess: o, onRejectSuccess: r, onError: a }),
         f = u || m || g || p || A;
     return (0, l.jsxs)("div", {
-        className: nG.kL,
+        className: nU.kL,
         children: [
             (0, l.jsx)(W.E, {
-                className: nG.VA,
+                className: nU.VA,
                 variant: "body-md/medium",
                 color: "text-muted",
                 children: eK.intl.string(eK.t.YQ0uUE),
             }),
             (0, l.jsxs)("div", {
-                className: nG.o1,
+                className: nU.o1,
                 children: [
                     (0, l.jsx)(z.$, {
                         variant: "secondary",
@@ -1489,7 +1489,7 @@ class nq extends i.PureComponent {
             chatInputType: i,
             channel: { id: s },
         } = this.props;
-        if (i === U.oU.NORMAL && s !== nm.Ay.getChannelId()) return;
+        if (i === G.oU.NORMAL && s !== nm.Ay.getChannelId()) return;
         C.A.changeDraft(s, t, eE.C.ChannelMessage);
         let a = "" !== t && n !== this.state.richValue,
             r = a && !nV.test(t) && !t.startsWith("/") && (!this.isFirstChange || t !== this.state.textValue);
@@ -1523,7 +1523,7 @@ class nq extends i.PureComponent {
                 );
             let e = k.A.getCommandOrigin(h.id);
             if (null == e || e === L.iw.CHAT) {
-                let { isAuthorized: e } = await (0, G.q)({
+                let { isAuthorized: e } = await (0, U.q)({
                     applicationId: i.applicationId,
                     channel: h,
                     commandIntegrationTypes: i.integration_types,
@@ -1532,7 +1532,7 @@ class nq extends i.PureComponent {
             } else if (e === L.iw.APPLICATION_LAUNCHER || e === L.iw.IMAGE_RECS_MENU || e === L.iw.IMAGE_RECS_SUBMENU) {
                 let { location: t, sectionName: n } = (0, nb.bV)(i) ?? {},
                     l = e === L.iw.APPLICATION_LAUNCHER ? T.A.lastShownEntrypoint() : N.s4.TEXT,
-                    { isAuthorized: s } = await (0, G.q)({
+                    { isAuthorized: s } = await (0, U.q)({
                         applicationId: i.applicationId,
                         channel: h,
                         commandIntegrationTypes: i.integration_types,
@@ -1564,7 +1564,7 @@ class nq extends i.PureComponent {
                 else return { shouldClear: !1, shouldRefocus: !1 };
             let f = (0, tO.S)(t, { channel: h, isEdit: !1 });
             null != f && (null != f.content && (t = f.content), null != f.tts && (p = f.tts));
-            let x = tG.Ay.parse(h, t);
+            let x = tU.Ay.parse(h, t);
             ((x.tts = x.tts || p), null != o && ((x.content = ""), (x.components = o)));
             let S = {
                 ...E.A.getSendMessageOptions({
@@ -1707,7 +1707,7 @@ class nq extends i.PureComponent {
                           placeholder: d,
                           accessibilityLabel: u,
                           pendingReply: r,
-                          type: U.oU.CREATE_ANNOUNCEMENT_POST,
+                          type: G.oU.CREATE_ANNOUNCEMENT_POST,
                           onChange: this.handleTextareaChange,
                           onSubmit: this.handleSendMessage,
                           onResize: s,
@@ -1720,7 +1720,7 @@ class nq extends i.PureComponent {
                           highlighted: a,
                           setEditorRef: (e) => (this.editorRef = e),
                       })
-                    : (0, l.jsx)(eG.Ay, {
+                    : (0, l.jsx)(eU.Ay, {
                           ref: this.props.refInstance,
                           textValue: this.state.textValue,
                           richValue: this.state.richValue,
@@ -1755,7 +1755,7 @@ class nq extends i.PureComponent {
                 let { closePopout: t } = e;
                 return (
                     o()(null != C, "ChannelTextAreaForm > Popout > renderPopout: contentWarningProps cannot be null"),
-                    (0, l.jsx)(tU.A, { onClose: t, ...C })
+                    (0, l.jsx)(tG.A, { onClose: t, ...C })
                 );
             },
             children: () =>
@@ -1815,11 +1815,11 @@ class n$ extends i.PureComponent {
         if (t)
             switch (e.key) {
                 case nH.dh.ARROW_LEFT:
-                    n === U.oU.SIDEBAR &&
+                    n === G.oU.SIDEBAR &&
                         nC._.dispatch(eF.jej.FOCUS_CHANNEL_TEXT_AREA, { channelId: nm.Ay.getChannelId() });
                     return;
                 case nH.dh.ARROW_RIGHT:
-                    n === U.oU.NORMAL &&
+                    n === G.oU.NORMAL &&
                         nC._.dispatch(eF.jej.FOCUS_CHANNEL_TEXT_AREA, {
                             channelId: nc.Ay.getCurrentSidebarChannelId(l.id),
                         });
@@ -1831,7 +1831,7 @@ class n$ extends i.PureComponent {
     };
     openEmojiPacks = (e) => {
         let { channel: t, chatInputType: n, announcementComposerEnabled: l } = this.props,
-            i = t.type === eF.rbe.GUILD_ANNOUNCEMENT && l ? U.oU.CREATE_ANNOUNCEMENT_POST : n;
+            i = t.type === eF.rbe.GUILD_ANNOUNCEMENT && l ? G.oU.CREATE_ANNOUNCEMENT_POST : n;
         (0, e5.bf)(nw.kx.EMOJI, i, t.id, { showSelectedEmojiPackId: e });
     };
     handleOpenAppLauncher = (e) => {
@@ -1852,7 +1852,7 @@ class n$ extends i.PureComponent {
         return t.isMediaThread()
             ? (0, l.jsx)(tM, {})
             : this.props.restrictedPreview && t.type === eF.rbe.DM
-              ? (0, l.jsx)(nU, { channel: t })
+              ? (0, l.jsx)(nG, { channel: t })
               : t.type === eF.rbe.DM && n
                 ? (0, l.jsx)(ne, {})
                 : t.isModeratorReportChannel() && t.isArchivedThread()
@@ -1889,7 +1889,7 @@ class n$ extends i.PureComponent {
                 announcementComposerEnabled: _,
             } = this.props,
             { textAreaFocused: j, textAreaHighlighted: v } = this.state,
-            T = o === U.oU.SIDEBAR;
+            T = o === G.oU.SIDEBAR;
         e =
             T && t.type === eF.rbe.GUILD_VOICE
                 ? eK.t.pnnyFZ
@@ -1979,7 +1979,7 @@ class n$ extends i.PureComponent {
                                                                 filterAfterTimestamp: m,
                                                                 showingQuarantineBanner: h,
                                                                 typingGradient: S,
-                                                                hideSummaries: o === U.oU.OVERLAY,
+                                                                hideSummaries: o === G.oU.OVERLAY,
                                                             }),
                                                         }),
                                                         E

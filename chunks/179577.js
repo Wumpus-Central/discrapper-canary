@@ -57,7 +57,7 @@ var _ = i(611924),
     en = i(766075),
     ea = i(786300),
     el = i(975571),
-    er = i(463057),
+    er = i(448645),
     ec = i(89366),
     eo = i(881489),
     ed = i(620295),
@@ -336,8 +336,8 @@ function e3(e) {
     });
 }
 var e6 = i(303682),
-    e7 = i(758836),
-    e8 = i(558992);
+    e8 = i(758836),
+    e7 = i(558992);
 function e5(e) {
     let { className: t } = e,
         {
@@ -354,29 +354,29 @@ function e5(e) {
             shouldShowSpendOrbsCta: g,
         } = (0, eY.k)({ location: "PremiumNitroHomeReferralBannerTreatment" });
     return (0, o.jsxs)("div", {
-        className: m()(e8.kL, t),
+        className: m()(e7.kL, t),
         children: [
             (0, o.jsx)("div", {
-                className: e8.G3,
+                className: e7.G3,
                 children: (0, o.jsx)(eX.fx, {
                     nReferralsSent: s,
                     imageSize: 55,
-                    backgroundClassName: e8.HP,
-                    ringClassName: e8.pZ,
+                    backgroundClassName: e7.HP,
+                    ringClassName: e7.pZ,
                     referralRewardType: u,
                     useAltReferralCardArt: d && x,
                 }),
             }),
             (0, o.jsxs)("div", {
-                className: m()(e8.IH, d && e8.zD),
+                className: m()(e7.IH, d && e7.zD),
                 children: [
                     d &&
                         (0, o.jsx)("div", {
-                            className: e8.aZ,
+                            className: e7.aZ,
                             children: (0, o.jsx)(ef.E, { type: "beta", variant: "expressive" }),
                         }),
                     (0, o.jsxs)("div", {
-                        className: e8.n4,
+                        className: e7.n4,
                         children: [
                             (0, o.jsx)(Z.E, { variant: "body-md/semibold", color: "text-strong", children: l }),
                             (0, o.jsx)(Z.E, {
@@ -388,13 +388,13 @@ function e5(e) {
                     }),
                     d
                         ? (0, o.jsxs)("div", {
-                              className: e8.Wp,
+                              className: e7.Wp,
                               children: [
                                   (0, o.jsx)(eX.ZP, { referralSentUsers: i }),
                                   (0, o.jsx)(e1, { nRewardsGranted: c.numRewardGranted, referralRewardType: u }),
                               ],
                           })
-                        : (0, o.jsx)(eX.ZP, { referralSentUsers: i, className: e8.t7 }),
+                        : (0, o.jsx)(eX.ZP, { referralSentUsers: i, className: e7.t7 }),
                 ],
             }),
             (0, o.jsx)(Q.$, {
@@ -404,7 +404,7 @@ function e5(e) {
                 onClick: () =>
                     g
                         ? (0, eK.Cz)({
-                              tab: e7.G2.ORBS,
+                              tab: e8.G2.ORBS,
                               analyticsLocations: [],
                               analyticsSource: A.A.PREMIUM_MARKETING_REFERALL_PROGRAM_PROGRESS_BAR,
                           })
@@ -1428,32 +1428,32 @@ var t1 = i(820284),
     t2 = i(742589),
     t3 = i(392943),
     t6 = i(521440),
-    t7 = i(603202),
-    t8 = i(673992);
+    t8 = i(603202),
+    t7 = i(673992);
 let t5 = function () {
     return (0, o.jsx)(t1.A, {
         section: eN.JJy.NAVIGATION,
         children: (0, o.jsx)(t2.A, {
-            className: m()(t7.TQ, t8.C$),
+            className: m()(t8.TQ, t7.C$),
             transparent: !0,
             role: "navigation",
             children: (0, o.jsxs)("div", {
-                className: t7.Wc,
+                className: t8.Wc,
                 children: [
                     (0, o.jsxs)("div", {
-                        className: t8.wk,
+                        className: t7.wk,
                         children: [
-                            (0, o.jsx)(J.NitroWheelIcon, { colorClass: t8.tr }),
+                            (0, o.jsx)(J.NitroWheelIcon, { colorClass: t7.tr }),
                             (0, o.jsx)("span", {
                                 role: "img",
                                 "aria-label": ey.intl.string(ey.t.Ipxkog),
-                                className: t8.Ss,
+                                className: t7.Ss,
                                 children: (0, o.jsx)(t3.A, { color: "currentColor" }),
                             }),
                         ],
                     }),
                     (0, o.jsxs)("div", {
-                        className: t7.MQ,
+                        className: t8.MQ,
                         children: [
                             (0, o.jsx)(t6.l, { size: "sm", location: A.A.PREMIUM_WISHLIST_NITRO_MEMBER_HUB }),
                             (0, o.jsx)(eI.A, { size: "sm", variant: "overlay-secondary" }),
@@ -2133,7 +2133,7 @@ function i6(e) {
         role: n ?? "img",
     });
 }
-function i7(e) {
+function i8(e) {
     let { alt: t, ariaLabel: i, ariaHidden: s, role: n, width: a, height: l, className: r, style: c } = e,
         u = d.useMemo(
             () => (0, iK.H)({ width: a, height: l, intrinsicWidth: 288, intrinsicHeight: 162, style: c }),
@@ -2149,12 +2149,12 @@ function i7(e) {
         role: n ?? "img",
     });
 }
-var i8 = i(996682);
+var i7 = i(996682);
 function i5(e) {
     let { color: t = eJ.A.colors.ICON_STRONG, "aria-label": i, "aria-hidden": s, role: n, width: a, height: l } = e,
         r = d.useMemo(() => (0, iK.H)({ width: a, height: l, intrinsicWidth: 100, intrinsicHeight: 80 }), [a, l]);
     return (0, o.jsxs)("svg", {
-        ...(0, i8.A)({ "aria-label": i, "aria-hidden": s, role: n }),
+        ...(0, i7.A)({ "aria-label": i, "aria-hidden": s, role: n }),
         style: r,
         viewBox: "0 0 100 80",
         fill: t.css,
@@ -2312,7 +2312,7 @@ function sI(e) {
                               primaryAssetClassName: m()(sT.lH, sT.yK),
                               footerContent: (0, o.jsx)(sb, {}),
                               ctaText: ey.intl.string(sA.default.BxjHiu),
-                              onCtaClick: () => (0, S.pX)(eN.BVt.COLLECTIBLES_SHOP_WITH_TAB(e7.G2.ORBS)),
+                              onCtaClick: () => (0, S.pX)(eN.BVt.COLLECTIBLES_SHOP_WITH_TAB(e8.G2.ORBS)),
                           },
                 [x, h],
             )),
@@ -2419,7 +2419,7 @@ let s2 =
         "https://cdn.discordapp.com/assets/content/7bb191dd09571f8910a367c7cf35b500ea7b64dde29309c7c74831cc16b1dc1d.png",
     s6 =
         "https://cdn.discordapp.com/assets/content/c0c412ad58e2520901e2cb967308eb432d0b349b3b5f54b14f141e12b80f7d42.svg";
-function s7() {
+function s8() {
     let e,
         t,
         i,
@@ -2637,7 +2637,7 @@ function s7() {
         );
     }, [y, S, P, M, O, U, _, R, v]);
 }
-let s8 = "/assets/1eb1b74667b4c0f0.svg",
+let s7 = "/assets/1eb1b74667b4c0f0.svg",
     s5 = "/assets/983b60e4fcaf973b.svg";
 var s9 =
     (((r = {}).BEST_OF_NITRO = "bestof"),
@@ -2679,7 +2679,7 @@ function ni(e) {
                 }, [s]),
                 u = (0, ss.A)({ analyticsLocations: s }),
                 m = (0, ss.A)({ analyticsLocations: s, shouldOpenDisplayNameStyles: !0 }),
-                x = s7({ shouldCountOrbsCardState: !1 }),
+                x = s8({ shouldCountOrbsCardState: !1 }),
                 g = (0, d.useMemo)(() => x.map((e) => e?.id), [x]),
                 { nitroOrbsRewardsCard: h, questOrbMultiplierCard: p } = sI(sx.FAVORITES),
                 f = (0, d.useMemo)(
@@ -2794,14 +2794,14 @@ function ni(e) {
                             id: ia.VIDEO_BACKGROUNDS_CARD_ID,
                             title: ey.intl.string(ey.t.ssVDYQ),
                             description: ey.intl.string(ey.t.aUSRMa),
-                            primaryAsset: (0, st.M)(e) ? s8 : s5,
+                            primaryAsset: (0, st.M)(e) ? s7 : s5,
                             categories: ["upgrades"],
                         },
                         {
                             id: ia.EARLY_ACCESS_CARD_ID,
                             title: ey.intl.string(ey.t["g/KRY6"]),
                             description: ey.intl.string(ey.t.JzAmJc),
-                            primaryAsset: (0, o.jsx)(i7, { alt: "", ariaHidden: !0 }),
+                            primaryAsset: (0, o.jsx)(i8, { alt: "", ariaHidden: !0 }),
                             categories: ["vip"],
                         },
                         {
@@ -2893,7 +2893,7 @@ let nl = function (e) {
 };
 function nr(e) {
     let { glowingPerkId: t = null } = e,
-        i = s7();
+        i = s8();
     return (0, o.jsx)(tH, {
         sectionClassName: tG.uW,
         heading: (0, o.jsx)(eW.D, { variant: "nitro-sm", className: tG.R_, children: ey.intl.string(ey.t.Aw5DRm) }),
@@ -3763,17 +3763,17 @@ let n3 = function (e) {
         n = (0, g.bG)([D.default], () => D.default.getCurrentUser()),
         a = Object.values(t).sort((e, t) => e.order - t.order);
     return (0, o.jsx)(t2.A, {
-        className: t7.TQ,
+        className: t8.TQ,
         transparent: !0,
         children: (0, o.jsxs)("div", {
-            className: t7.Wc,
+            className: t8.Wc,
             children: [
                 (0, o.jsxs)("div", {
-                    className: t7.wG,
+                    className: t8.wG,
                     children: [
-                        (0, o.jsx)(J.NitroWheelIcon, { className: t7.nE, colorClass: t7.oG }),
+                        (0, o.jsx)(J.NitroWheelIcon, { className: t8.nE, colorClass: t8.oG }),
                         (0, o.jsx)("div", {
-                            className: t7.zc,
+                            className: t8.zc,
                             role: "tablist",
                             "aria-label": ey.intl.string(ey.t.O9MiXY),
                             children: a.map((e) => {
@@ -3784,7 +3784,7 @@ let n3 = function (e) {
                                     {
                                         role: "tab",
                                         "aria-selected": t,
-                                        className: t7.S0,
+                                        className: t8.S0,
                                         onClick: e.scrollToSection,
                                         children: [
                                             (0, o.jsx)(Z.E, {
@@ -3792,7 +3792,7 @@ let n3 = function (e) {
                                                 color: "text-strong",
                                                 children: n,
                                             }),
-                                            t && (0, o.jsx)("div", { className: t7.W0 }),
+                                            t && (0, o.jsx)("div", { className: t8.W0 }),
                                         ],
                                     },
                                     n,
@@ -3802,7 +3802,7 @@ let n3 = function (e) {
                     ],
                 }),
                 (0, o.jsxs)("div", {
-                    className: t7.MQ,
+                    className: t8.MQ,
                     children: [
                         null != n && (0, o.jsx)(t6.l, { size: "sm", location: A.A.PREMIUM_WISHLIST_MARKETING_PAGE }),
                         (0, o.jsx)(eI.A, { size: "sm", variant: "overlay-secondary" }),
@@ -3813,8 +3813,8 @@ let n3 = function (e) {
     });
 };
 var n6 = i(713271),
-    n7 = i(704333),
-    n8 = i(414499),
+    n8 = i(704333),
+    n7 = i(414499),
     n5 = i(597770),
     n9 = i(500060),
     n4 = i(866665),
@@ -3824,8 +3824,8 @@ var n6 = i(713271),
 function as() {
     let { sectionRef: e, handleVisibilityChange: t } = (0, ae.A)({ boxType: ir.$, thirdPartyPartner: "xbox" }),
         i = [
-            { icon: n7.ServerGridIcon, text: ey.intl.string(id.default.MUypiB) },
-            { icon: n8.CloudIcon, text: ey.intl.string(id.default.ec5Rdd) },
+            { icon: n8.ServerGridIcon, text: ey.intl.string(id.default.MUypiB) },
+            { icon: n7.CloudIcon, text: ey.intl.string(id.default.ec5Rdd) },
             { icon: n5.GiftIcon, text: ey.intl.string(id.default["9t2CzW"]), tooltip: id.default.AyECej },
             { icon: n9.ScreenStreamIcon, text: ey.intl.string(id.default.R7YJAY) },
         ];
@@ -4618,7 +4618,7 @@ let aJ = function (e) {
                 videoBackground: {
                     title: ey.intl.string(ey.t.NaGpTf),
                     description: ey.intl.string(ey.t["A8O/Qw"]),
-                    imageSource: aY(i, s8, s5),
+                    imageSource: aY(i, s7, s5),
                     imageClassName: t.videoBackgroundImage,
                 },
             };
@@ -4807,8 +4807,8 @@ let a6 = function (e) {
         ],
     });
 };
-var a7 = i(194509),
-    a8 = i(317587);
+var a8 = i(194509),
+    a7 = i(317587);
 let a5 = function (e) {
     let { isVisible: t, subscriptionTier: i, isApplicationHome: s, isEligibleForBogoPromotion: n } = e,
         a = (0, tt.z)({
@@ -4820,21 +4820,21 @@ let a5 = function (e) {
         r = (0, si.Ay)(),
         c = (0, nK.M)(r);
     return (0, o.jsx)(te.animated.div, {
-        className: m()(a8.iE, { [a8.H8]: s, [a8.q4]: !t }),
+        className: m()(a7.iE, { [a7.H8]: s, [a7.q4]: !t }),
         style: a,
         children: (0, o.jsxs)("div", {
-            className: s ? a8.zW : a8.iJ,
+            className: s ? a7.zW : a7.iJ,
             children: [
                 (0, o.jsx)(aw.A, {
                     color: c ? aO.XD.BRAND_INVERTED : void 0,
-                    className: m()(a8.x6, { [a8.Ph]: c }),
+                    className: m()(a7.x6, { [a7.Ph]: c }),
                     subscriptionTier: i,
                     premiumModalAnalyticsLocation: l,
                     isPersistentCTA: !0,
                     hasActivePromotion: n,
-                    shinyButtonClassName: c ? void 0 : a8.PJ,
+                    shinyButtonClassName: c ? void 0 : a7.PJ,
                 }),
-                (0, o.jsx)(a7.A, { className: a8.x6, premiumModalAnalyticsLocation: l }),
+                (0, o.jsx)(a8.A, { className: a7.x6, premiumModalAnalyticsLocation: l }),
             ],
         }),
     });
@@ -4863,7 +4863,7 @@ function a4(e) {
                   className: m()(a9.x6, a9.Ph, n, { [a9.Sq]: t && a, [a9.MF]: a && !l }),
                   subscriptionTier: i,
               }),
-        d = t && a ? null : (0, o.jsx)(a7.A, { className: m()(a9.x6, n), color: a ? void 0 : aO.XD.WHITE });
+        d = t && a ? null : (0, o.jsx)(a8.A, { className: m()(a9.x6, n), color: a ? void 0 : aO.XD.WHITE });
     return (0, o.jsxs)("div", { className: m()(a9.UD, s), children: [c, " ", d] });
 }
 function le() {
@@ -4920,7 +4920,7 @@ let li = function (e) {
                         r
                             ? (0, o.jsx)("div", {
                                   className: a9.UD,
-                                  children: (0, o.jsx)(a7.A, { className: m()(a9.x6, i), color: aO.XD.WHITE }),
+                                  children: (0, o.jsx)(a8.A, { className: m()(a9.x6, i), color: aO.XD.WHITE }),
                               })
                             : (0, o.jsx)(a4, {
                                   subscriptionTier: s,

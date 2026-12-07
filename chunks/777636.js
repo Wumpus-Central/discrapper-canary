@@ -841,7 +841,7 @@ var eU = n(446685),
     ej = n(353835),
     eW = n(209489),
     eY = n(723702),
-    eK = n(463057),
+    eK = n(448645),
     e$ = n(856383),
     ez = n(998218),
     eX = n(77729),
@@ -932,8 +932,8 @@ let e5 = (0, B.mj)({
     variations: { 1: { enabled: !0 } },
 });
 var e8 = n(111162),
-    e7 = n(927813);
-function e4() {}
+    e4 = n(927813);
+function e7() {}
 var e9 =
     (((l = {})[(l.AUTHENTICATION_FAILED = 4004)] = "AUTHENTICATION_FAILED"),
     (l[(l.INVALID_SESSION = 4006)] = "INVALID_SESSION"),
@@ -947,9 +947,9 @@ var e9 =
     (l[(l.DAVE_DOWNGRADE_REFUSED = 4804)] = "DAVE_DOWNGRADE_REFUSED"),
     (l[(l.DAVE_INVALID_MESSAGE = 4805)] = "DAVE_INVALID_MESSAGE"),
     l);
-let te = 20 * e7.A.Millis.SECOND,
-    tt = +e7.A.Millis.MINUTE,
-    tn = 5 * e7.A.Millis.SECOND;
+let te = 20 * e4.A.Millis.SECOND,
+    tt = +e4.A.Millis.MINUTE,
+    tn = 5 * e4.A.Millis.SECOND;
 function ti(e) {
     return e.map((e) => ({
         name: e.name,
@@ -1389,7 +1389,7 @@ class tl extends N.A {
         (this.stopHeartbeater(), this.clearHelloTimeout());
         let t = this.webSocket;
         ((this.webSocket = null),
-            null != t && ((t.onopen = e4), (t.onmessage = e4), (t.onerror = e4), (t.onclose = e4), e?.(t)),
+            null != t && ((t.onopen = e7), (t.onmessage = e7), (t.onerror = e7), (t.onclose = e7), e?.(t)),
             this.backoff.cancel());
     }
     cleanupState() {
@@ -1602,8 +1602,8 @@ var to = n(4511),
     t_ = n(590087);
 let tE = { any: 100 },
     tA = { any: 0 },
-    tf = 30 * e7.A.Millis.SECOND,
-    th = 120 * e7.A.Millis.SECOND,
+    tf = 30 * e4.A.Millis.SECOND,
+    th = 120 * e4.A.Millis.SECOND,
     tI = -1 !== (0, tc.EL)();
 var tp = (((d = {}).UserSSRCUpdate = "user-ssrc-update"), (d.Update = "update"), d);
 function tm(e) {
@@ -3545,8 +3545,8 @@ function t6(e, t) {
 }
 var t5 = n(753070),
     t8 = n(396574),
-    t7 = n(792996);
-let t4 = /^https/.test("https:") ? "wss:" : "ws:",
+    t4 = n(792996);
+let t7 = /^https/.test("https:") ? "wss:" : "ws:",
     t9 = null;
 function ne() {
     return new T.A(1e3, 1e4);
@@ -3843,10 +3843,10 @@ class ns extends N.A {
     set endpoint(e) {
         if ((this.recordEvent({ c: 6, e: null != e }), null == e)) ((this._endpoint = null), (this.hostname = null));
         else {
-            e = `${t4}//${e}`;
+            e = `${t7}//${e}`;
             let { hostname: t, port: n } = ez.A.toURLSafe(e) ?? {},
                 i = null != n ? parseInt(n) : 0 / 0;
-            (null != t && (80 === i || 443 === i) && (e = `${t4}//${t}`),
+            (null != t && (80 === i || 443 === i) && (e = `${t7}//${t}`),
                 (this._endpoint = e + "/"),
                 (this.hostname = t));
         }
@@ -5842,7 +5842,7 @@ class ns extends N.A {
                 eventLog: na(),
             }),
             e.includes("GetPersistedKeyPair")
-                ? L.A.show({ title: t7.intl.string(t7.t.fJUioH), body: t7.intl.string(t7.t.CQLWvo) })
+                ? L.A.show({ title: t4.intl.string(t4.t.fJUioH), body: t4.intl.string(t4.t.CQLWvo) })
                 : this._alertMLSFailureDebouced(e, t));
     }
     _trackMLSFailures(e) {

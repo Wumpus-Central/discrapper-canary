@@ -57,7 +57,7 @@ var C = n(660505),
     O = n(232423),
     L = n(216641),
     M = n(563020),
-    k = n(463057),
+    k = n(448645),
     w = n(580630);
 n(321073);
 var D = n(855986),
@@ -735,8 +735,8 @@ function e4(e) {
 }
 var e7 = n(683071),
     e6 = n(87719),
-    e5 = n(503698),
-    e8 = n.n(e5),
+    e8 = n(503698),
+    e5 = n.n(e8),
     e9 = n(118751),
     te = n(646514),
     tt = n(408278),
@@ -763,7 +763,7 @@ var e7 = n(683071),
     tA = n(361567);
 function tP() {
     return (0, r.jsxs)("div", {
-        className: e8()(tA.dt, tA.dE),
+        className: e5()(tA.dt, tA.dE),
         children: [
             (0, r.jsx)("img", {
                 src: "https://cdn.discordapp.com/assets/content/0253ce7b3c383fba5cadfd162724ef1769e45a69203a87698bf89d6b87a53acd.svg",
@@ -1366,7 +1366,7 @@ function t1(e) {
                             (0, r.jsx)(g.E, { variant: "body-md/medium", className: t$.ny, children: a }),
                         ],
                     }),
-                    (0, r.jsx)("div", { className: e8()(t$.El, { [e2.S]: t }), children: s }),
+                    (0, r.jsx)("div", { className: e5()(t$.El, { [e2.S]: t }), children: s }),
                 ],
             }),
             (0, r.jsxs)("div", { className: t$.pw, children: [h, p] }),
@@ -1378,7 +1378,7 @@ function t1(e) {
                         className: t$.O3,
                         children: H.intl.string(H.t.RtA7nR),
                     }),
-                    (0, r.jsx)("div", { className: e8()(t$.BU, { [e2.S]: t }), children: o }),
+                    (0, r.jsx)("div", { className: e5()(t$.BU, { [e2.S]: t }), children: o }),
                 ],
             }),
             C.map((e, t) => (0, r.jsx)(c.Fragment, { children: e }, t)),
@@ -1622,7 +1622,7 @@ function t4(e) {
 }
 let t7 = ew.gD.NONE_MONTH,
     t6 = [ew.pe.GUILD];
-function t5(e) {
+function t8(e) {
     let { handleClose: t, handleStepChange: n } = e,
         {
             guildId: l,
@@ -1750,7 +1750,7 @@ function t5(e) {
         })
     );
 }
-var t8 = n(935462),
+var t5 = n(935462),
     t9 = n(460905),
     ne = n(183623),
     nt = n(95635),
@@ -1768,7 +1768,7 @@ function nu(e) {
         children: [
             (0, r.jsx)("div", {
                 className: no.f8,
-                children: (0, r.jsx)(t, { color: i ?? "currentColor", className: e8()(no.kf, n) }),
+                children: (0, r.jsx)(t, { color: i ?? "currentColor", className: e5()(no.kf, n) }),
             }),
             (0, r.jsx)(g.E, { variant: "body-md/medium", color: "interactive-text-active", children: l }),
         ],
@@ -1994,11 +1994,11 @@ function nI(e) {
     }
     return (0, r.jsxs)(r.Fragment, {
         children: [
-            (0, r.jsx)(t8.s_, { "data-migration-pending": !0, onClick: n, className: nS.b }),
+            (0, r.jsx)(t5.s_, { "data-migration-pending": !0, onClick: n, className: nS.b }),
             (0, r.jsxs)(eg.c, {
                 children: [
                     P && (0, r.jsx)(ns.Vq, { className: nS.Fg }),
-                    (0, r.jsx)("div", { className: e8()(nS.Tn, { [nS.NH]: P }) }),
+                    (0, r.jsx)("div", { className: e5()(nS.Tn, { [nS.NH]: P }) }),
                     (0, r.jsx)(g.E, {
                         variant: "body-md/medium",
                         color: "interactive-text-default",
@@ -2114,7 +2114,7 @@ function n_() {
     );
 }
 let nT = [
-        { key: o.pn.PLAN_SELECT, renderStep: (e) => (0, r.jsx)(t5, { ...e }), options: { renderHeader: !0 } },
+        { key: o.pn.PLAN_SELECT, renderStep: (e) => (0, r.jsx)(t8, { ...e }), options: { renderHeader: !0 } },
         {
             key: o.pn.PREMIUM_UPSELL,
             renderStep: (e) => (0, r.jsx)(ny, { ...e }),
@@ -2452,15 +2452,15 @@ var nw = n(939249),
 function nB(e) {
     let { className: t, onClose: n } = e;
     return (0, r.jsx)(nw.D, {
-        className: e8()(nG.cG, t),
+        className: e5()(nG.cG, t),
         onClick: n,
         children: (0, r.jsx)(nD.XSmallIcon, { size: "xs", color: "currentColor", className: nG.yP }),
     });
 }
 function nH(e) {
     let { guildProductListing: t, onClose: n, className: l } = e;
-    return (0, r.jsxs)(t8.rQ, {
-        className: e8()(nG.wx, nF.G, l),
+    return (0, r.jsxs)(t5.rQ, {
+        className: e5()(nG.wx, nF.G, l),
         separator: !1,
         "data-migration-pending": !0,
         children: [
@@ -2509,7 +2509,7 @@ function n2(e) {
     return (0, r.jsxs)(r.Fragment, {
         children: [
             (0, r.jsx)(nq.Fk, { ref: n, className: nX.Lb, environment: t.current }),
-            (0, r.jsx)(nQ.K, { options: l, className: e8()(nX.Oh, { [nX.R]: !i }) }),
+            (0, r.jsx)(nQ.K, { options: l, className: e5()(nX.Oh, { [nX.R]: !i }) }),
         ],
     });
 }
@@ -2518,8 +2518,8 @@ var n1 = n(164636),
     n4 = n(31823),
     n7 = n(427675),
     n6 = n(590180),
-    n5 = n(959281),
-    n8 = n(524246),
+    n8 = n(959281),
+    n5 = n(524246),
     n9 = n(14368),
     le = n(61750),
     lt = n(998035),
@@ -2598,7 +2598,7 @@ function li(e) {
             orbsBack: e.checkoutInvoicePreview?.orbsReward ?? null,
         })),
         C = (0, n1.bG)([n6.A], () => n6.A.getProduct(p)),
-        { confettiColors: f } = (0, n5.A)(C?.styles);
+        { confettiColors: f } = (0, n8.A)(C?.styles);
     return (
         c.useEffect(() => {
             t &&
@@ -2623,7 +2623,7 @@ function li(e) {
                       }),
                       !e.hideConfetti &&
                           !d &&
-                          (0, r.jsx)(n8.A, {
+                          (0, r.jsx)(n5.A, {
                               confettiTarget: m.current,
                               confettiCanvas: e.confettiCanvas,
                               sprites: (0, n9.r)(C?.categorySkuId),
@@ -2678,7 +2678,7 @@ function lv(e) {
         className: i,
         children: [
             (0, r.jsx)("div", {
-                className: e8()(lP.QU, a),
+                className: e5()(lP.QU, a),
                 children: (0, r.jsx)(lc.D, {
                     label: H.intl.string(H.t.PpoJzt),
                     children:
@@ -2728,7 +2728,7 @@ function lv(e) {
                 }),
             }),
             (0, r.jsxs)("div", {
-                className: e8()(lP.i1, null != u ? lP.cN : lP.no),
+                className: e5()(lP.i1, null != u ? lP.cN : lP.no),
                 children: [
                     (0, r.jsxs)("div", {
                         className: lP.Ug,
@@ -2850,7 +2850,7 @@ function lk(e) {
             c.useMemo(() => lL().sortBy(a, (e) => -(t.get(e.id)?.communicationProbability ?? 0)), [a, t])),
         );
     return (0, r.jsx)("div", {
-        className: e8()(i, lR.N),
+        className: e5()(i, lR.N),
         children: (0, r.jsx)(lx.Z, {
             selectionMode: "single",
             label: H.intl.string(H.t.xFn72s),
@@ -3202,8 +3202,8 @@ var l$ = n(809029),
     l4 = n(810498),
     l7 = n(742655),
     l6 = n(709870),
-    l5 = n(37126),
-    l8 = n(412260),
+    l8 = n(37126),
+    l5 = n(412260),
     l9 = n(607399),
     ie = n(18172);
 function it(e, t) {
@@ -3297,9 +3297,9 @@ function iu(e) {
         { enabled: V } = l3.A.useConfig({ location: "PremiumPaymentConfirmStep" }),
         Y = V && (0, l7.MW)({ isGift: R, giftRecipient: O, selectedPlanId: N?.id }),
         { purchases: K } = (0, l0.Wg)(!1),
-        Z = (0, D.bG)([l8.A], () => l8.A.getGiftPromotion()?.id),
-        q = (0, D.bG)([l8.A], () => {
-            let e = l8.A.getMarketingComponentBySurface(tx.oW.GIFT_REMINDER_NAGBAR);
+        Z = (0, D.bG)([l5.A], () => l5.A.getGiftPromotion()?.id),
+        q = (0, D.bG)([l5.A], () => {
+            let e = l5.A.getMarketingComponentBySurface(tx.oW.GIFT_REMINDER_NAGBAR);
             return e?.surface ?? null;
         }),
         z = (0, L.g)(p, A),
@@ -3365,7 +3365,7 @@ function iu(e) {
             else
                 null != Q && Q > 0
                     ? (0, l6.$)({ orbsAmount: Q, openGiftingBadgePostPurchaseModal: R && B ? F : void 0 })
-                    : it(R, I) && (el?.id === l5.Ym || el?.name?.includes(l5.YX)) && (0, l5.tu)();
+                    : it(R, I) && (el?.id === l8.Ym || el?.name?.includes(l8.YX)) && (0, l8.tu)();
         }
         return (
             ii._.subscribe(eU.jej.WOW_MOMENT_CONFIRMATION_MODAL_CLOSED, e),
@@ -3513,10 +3513,10 @@ function ik(e) {
                   null == l || null == s || a || u || s(l);
               },
               focusProps: { within: !0, offset: -2 },
-              className: e8()(iL._x, { [iL.Vp]: !a, [iL.mr]: f, [iL.md]: o }),
+              className: e5()(iL._x, { [iL.Vp]: !a, [iL.mr]: f, [iL.md]: o }),
               children: [
                   (0, r.jsx)("div", {
-                      className: e8()(iL.VH, {
+                      className: e5()(iL.VH, {
                           [iL._Q]: n === lu.R.AVATAR_DECORATION,
                           [iL.M4]: n === lu.R.NAMEPLATE,
                           [iL.xC]: n === lu.R.PROFILE_EFFECT,
@@ -3526,7 +3526,7 @@ function ik(e) {
                           null != t
                               ? (0, r.jsxs)(r.Fragment, {
                                     children: [
-                                        (0, r.jsx)("div", { className: e8()(iL.i1, { [iL.r9]: a || u }), children: t }),
+                                        (0, r.jsx)("div", { className: e5()(iL.i1, { [iL.r9]: a || u }), children: t }),
                                         a &&
                                             (0, r.jsx)(i_.CheckmarkLargeBoldIcon, {
                                                 size: "custom",
@@ -3634,7 +3634,7 @@ function iF(e) {
             claimableRewards: u,
         } = (0, nK.Pv)(),
         d = (0, D.bG)([F.default], () => F.default.getCurrentUser()),
-        m = (0, D.yK)([l8.A], () => l8.A.getGiftPromotionRewardSkuIds()),
+        m = (0, D.yK)([l5.A], () => l5.A.getGiftPromotionRewardSkuIds()),
         p = (function (e, t) {
             if (null != e && 0 !== e.length) return null != t && e.includes(t) ? t : e[0];
         })(u, a[0]),
@@ -3701,7 +3701,7 @@ function iB(e) {
             claimableRewards: d,
         } = (0, nK.Pv)(),
         m = (0, D.bG)([F.default], () => F.default.getCurrentUser()),
-        p = (0, D.yK)([l8.A], () => l8.A.getGiftPromotionRewardSkuIds()),
+        p = (0, D.yK)([l5.A], () => l5.A.getGiftPromotionRewardSkuIds()),
         h = Math.min(l, d?.length ?? 0);
     c.useEffect(() => {
         null == d || (h > 0 && h === d.length ? s(d) : u.length > h && s([]));
@@ -3774,8 +3774,8 @@ var iW = n(428644),
 function i$(e) {
     let { className: t } = e,
         { enabled: n } = iZ.J.useConfig({ location: "PremiumGiftPromotionPlanSelectBanner" }),
-        l = (0, D.bG)([l8.A], () => {
-            let e = l8.A.getMarketingComponentBySurface(tx.oW.GIFT_CUSTOMIZATION_BANNER);
+        l = (0, D.bG)([l5.A], () => {
+            let e = l5.A.getMarketingComponentBySurface(tx.oW.GIFT_CUSTOMIZATION_BANNER);
             return null == e ? null : e.surface;
         }),
         { claimableRewards: i } = (0, nK.Pv)(),
@@ -3785,7 +3785,7 @@ function i$(e) {
         ),
         s = (0, tN.T)(l?.asset),
         o = (0, tN.T)(l?.backgroundAsset),
-        u = (0, D.bG)([l8.A], () => l8.A.getGiftPromotion()),
+        u = (0, D.bG)([l5.A], () => l5.A.getGiftPromotion()),
         c = (0, iK.dA)(u?.endDate, n),
         d = (0, l4.gc)(o);
     return (null != d && ((d.backgroundSize = "cover, auto"), (d.backgroundPosition = "right center, 0% 0%")),
@@ -3807,7 +3807,7 @@ function i$(e) {
 function iJ(e) {
     let { className: t, graphic: n, header: l, body: i, countdown: a } = e;
     return (0, r.jsxs)("div", {
-        className: e8()(iQ.KE, t),
+        className: e5()(iQ.KE, t),
         children: [
             (0, r.jsxs)("div", {
                 className: iQ.SV,
@@ -4388,7 +4388,7 @@ let i7 = function (e) {
     return null == n
         ? null
         : (0, r.jsxs)("div", {
-              className: e8()(i4.$6, t),
+              className: e5()(i4.$6, t),
               children: [
                   (0, r.jsx)("div", {
                       className: i4.H,
@@ -4404,8 +4404,8 @@ let i7 = function (e) {
           });
 };
 var i6 = n(814576),
-    i5 = n(770020),
-    i8 = n(69494),
+    i8 = n(770020),
+    i5 = n(69494),
     i9 = n(597770),
     re = n(235986),
     rt = n(164503),
@@ -4424,10 +4424,10 @@ class ra extends c.PureComponent {
     render() {
         let { icon: e, color: t, children: n, iconSize: l, className: i, iconClassName: a } = this.props;
         return (0, r.jsxs)(re.A, {
-            className: e8()(rt.N4, ri[t], i),
+            className: e5()(rt.N4, ri[t], i),
             align: re.A.Align.CENTER,
             children: [
-                (0, r.jsx)(e, { className: e8()(rt.Kk, rr[l], a), color: "currentColor" }),
+                (0, r.jsx)(e, { className: e5()(rt.Kk, rr[l], a), color: "currentColor" }),
                 (0, r.jsx)("div", { children: n }),
             ],
         });
@@ -4476,7 +4476,7 @@ function rd(e) {
         { isGift: v, giftRecipient: _, giftMessage: T, claimableRewards: b } = (0, nK.Pv)(),
         N = (0, iS.p)("PremiumPaymentPlanSelectStep"),
         j = (0, l4.Mq)(A),
-        O = (0, n1.bG)([l8.A], () => null != l8.A.getMarketingComponentBySurface(tx.oW.GIFT_CUSTOMIZATION_BANNER)),
+        O = (0, n1.bG)([l5.A], () => null != l5.A.getMarketingComponentBySurface(tx.oW.GIFT_CUSTOMIZATION_BANNER)),
         L = v && j && null != b && b.length > 0 && O,
         { nextTier: M, giftsToNextTier: k } = (0, D.cf)([la.Ay], () => ({
             nextTier: la.Ay.getNextTier(lr.$.GIFTING),
@@ -4487,13 +4487,13 @@ function rd(e) {
     L
         ? (U = N
               ? (0, r.jsx)("div", {
-                    className: e8()(rc.RC, rc.oq, rc.lz),
+                    className: e5()(rc.RC, rc.oq, rc.lz),
                     children: (0, r.jsx)(i$, { className: rc.j2 }),
                 })
               : (0, r.jsx)(i$, {}))
         : w &&
           (U = (0, r.jsx)("div", {
-              className: e8()(rc.RC, rc.lz),
+              className: e5()(rc.RC, rc.lz),
               children: (0, r.jsx)(lF.A, {
                   giftsToNextTier: k,
                   nextTierName: M.name ?? "",
@@ -4559,11 +4559,11 @@ function rd(e) {
     (eV()(null != P, "Step should be set"), eV()(a.length > 0, "Premium plan options should be set"));
     let ec = v
         ? (0, r.jsx)(i6.$p, { ...eu })
-        : (0, r.jsx)(i5.X, { ...eu, isInPlanSelectStep: !0, showPlanStatusSubText: !0 });
+        : (0, r.jsx)(i8.X, { ...eu, isInPlanSelectStep: !0, showPlanStatusSubText: !0 });
     return (0, r.jsxs)(r.Fragment, {
         children: [
             (0, r.jsx)(ro, { giftMessage: T }),
-            !(v && (0, ir.Ik)(_)) && (0, r.jsx)(i8.A, { isEligibleForTrial: h }),
+            !(v && (0, ir.Ik)(_)) && (0, r.jsx)(i5.A, { isEligibleForTrial: h }),
             (0, r.jsxs)(eH.dZ, {
                 children: [
                     !N && eo,
@@ -4573,7 +4573,7 @@ function rd(e) {
                         ee &&
                         (0, r.jsxs)(r.Fragment, {
                             children: [
-                                (0, r.jsx)("hr", { className: e8()(rc.IM, rc.Go) }),
+                                (0, r.jsx)("hr", { className: e5()(rc.IM, rc.Go) }),
                                 (0, r.jsx)(g.E, {
                                     variant: "body-xs/normal",
                                     children: H.intl.format(H.t.BHtnqA, {
@@ -4903,7 +4903,7 @@ function rj(e) {
     return t === o.pn.CONFIRM || t === o.pn.BENEFITS
         ? (0, r.jsx)("div", {})
         : (0, r.jsxs)("div", {
-              className: e8()(rb.N1, nF.G),
+              className: e5()(rb.N1, nF.G),
               children: [
                   !l &&
                       (0, r.jsx)("div", {
@@ -5454,8 +5454,8 @@ let r4 = {
 };
 var r7 = n(683166),
     r6 = n(869038),
-    r5 = n(852218),
-    r8 = n(7133),
+    r8 = n(852218),
+    r5 = n(7133),
     r9 = n(83617);
 let [ae, at] = (0, d.A)();
 function an(e) {
@@ -5474,8 +5474,8 @@ function an(e) {
         m ||
             (0, ir.GM)(t, { withSubscriptionPlan: !0 })
                 .then((e) => {
-                    let t = r8.A.createFromServer(e);
-                    (C(t), p(!0), I(t.promotion?.promotionType === r5.pt.THIRD_PARTY_DIRECT_FULFILLMENT));
+                    let t = r5.A.createFromServer(e);
+                    (C(t), p(!0), I(t.promotion?.promotionType === r8.pt.THIRD_PARTY_DIRECT_FULFILLMENT));
                 })
                 .catch((e) => {
                     (E(e), p(!0));
@@ -5603,7 +5603,7 @@ var al = n(830215),
 function as(e) {
     let { user: t, code: n, className: l } = e;
     return (0, r.jsx)(g.E, {
-        className: e8()(l, ar.iZ),
+        className: e5()(l, ar.iZ),
         variant: "body-md/normal",
         children: H.intl.format(H.t["TcA3+W"], {
             avatarHook: function (e, n) {
@@ -6524,8 +6524,8 @@ var a2 = n(587895),
     a4 = n(52635),
     a7 = n(461200),
     a6 = n(525877),
-    a5 = n(623373),
-    a8 = n(949192),
+    a8 = n(623373),
+    a5 = n(949192),
     a9 = n(310829),
     se = n(715054),
     st = n(955945),
@@ -6543,7 +6543,7 @@ function sl(e) {
                 u = (0, c.useMemo)(() => {
                     if (null != r) return { orbPriceAmount: r.amount };
                     if (null != o) {
-                        let e = (0, a5.CW)({ product: o, hasShopDiscount: l });
+                        let e = (0, a8.CW)({ product: o, hasShopDiscount: l });
                         return { orbPriceAmount: null !== e ? e.amount : null };
                     }
                     return null;
@@ -6551,7 +6551,7 @@ function sl(e) {
             return (
                 n &&
                     u?.orbPriceAmount == null &&
-                    (0, a8.hD)("Orb price not found for product", {
+                    (0, a5.hD)("Orb price not found for product", {
                         tags: { sku_id: t },
                         fingerprint: ["orb-price-not-found-for-product"],
                     }),
@@ -6583,7 +6583,7 @@ function sm(e) {
         { sku: n, orbPriceAmount: l } = e,
         { product: i, isSocialLayerGameItem: a } = (0, su.AO)({ sku: n }),
         s = (0, so.oO)(i);
-    a ? (s = H.intl.string(Z.default.qwSlCO)) : (0, a5.Ab)(i) && (s = H.intl.string(H.t["0TmQRG"]));
+    a ? (s = H.intl.string(Z.default.qwSlCO)) : (0, a8.Ab)(i) && (s = H.intl.string(H.t["0TmQRG"]));
     let o = (0, so.dL)(n);
     return (
         (t = (0, nJ.EZ)(n.id)

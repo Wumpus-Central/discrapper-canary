@@ -485,13 +485,13 @@ var e$ = n(148960),
     e2 = n(240864),
     e3 = n(526292),
     e5 = n(89366),
-    e8 = n(694080),
-    e4 = n(82498),
+    e4 = n(694080),
+    e8 = n(82498),
     e6 = n(202639),
     e9 = n(414872),
     e7 = n(521440),
     te = n(690521),
-    tt = n(463057),
+    tt = n(448645),
     tn = n(240248),
     ti = n(814174),
     tl = n(546117),
@@ -660,8 +660,8 @@ function t5(e, t) {
     let n = t[tQ.getState().drag?.toIndex ?? -1];
     null != n && (0, f.Sx)(e.emoji, n);
 }
-var t8 = n(814750),
-    t4 = n(510366),
+var t4 = n(814750),
+    t8 = n(510366),
     t6 = n(310774);
 function t9(e) {
     let {
@@ -692,14 +692,14 @@ function t9(e) {
     return (0, i.jsx)(tu.vN, {
         children: (0, i.jsxs)("button", {
             ...x,
-            className: r()(t6._X, t4._, {
+            className: r()(t6._X, t8._, {
                 [t6.lG]: l,
                 [t6.Lh]: s,
                 [t6.Bx]: a,
                 [t6.XC]: f,
                 [t6.O2]: h,
                 [t6.lT]: m,
-                [t8.O]: C,
+                [t4.O]: C,
                 [t6.TV]: c,
             }),
             "data-dnd-name": d ? j : void 0,
@@ -1675,7 +1675,7 @@ let ng = e1.D + (0, tn.xI)(eZ.A.space.PX_10),
                     location: en,
                     location_stack: ei,
                 }),
-                (0, e8.sq)(eN.U7l.PREMIUM_UPSELL_VIEWED, ei, () => (0, e4.uq)(no.e.EMOJI_PICKER_FLOATING_UPSELL)));
+                (0, e4.sq)(eN.U7l.PREMIUM_UPSELL_VIEWED, ei, () => (0, e8.uq)(no.e.EMOJI_PICKER_FLOATING_UPSELL)));
         }, [en, ei, es]),
             l.useEffect(() => {
                 "" !== w && er(!1);
@@ -1864,9 +1864,9 @@ let nS = o()(_.bo, 200),
             e1 = Q ?? e0,
             e2 = e1?.getGuildId() ?? ea ?? null,
             [e3, e5] = l.useState(!1),
-            e8 = l.useRef(null),
-            e4 = Z.default.getCurrentUser(),
-            e6 = (0, q.ki)(e4),
+            e4 = l.useRef(null),
+            e8 = Z.default.getCurrentUser(),
+            e6 = (0, q.ki)(e8),
             e9 = e3 && e6,
             e7 = e9 && null != ed ? ed : null,
             { location: te } = (0, g.p)(),
@@ -2186,7 +2186,7 @@ let nS = o()(_.bo, 200),
                 onBurstReactionToggle: function () {
                     (e5(!e3), eR.current?.focus());
                 },
-                burstToggleRef: e8,
+                burstToggleRef: e4,
                 showAddEmojiButton: em,
                 showOptionsButton: ef,
                 showSortOptions: to,
@@ -2273,7 +2273,7 @@ let nS = o()(_.bo, 200),
                           }),
                     eM ? null : a,
                     o === eK.EmojiIntention.REACTION
-                        ? (0, i.jsx)(S.A, { targetElementRef: e8, shouldShow: e3 && !e6, onDismiss: () => e5(!1) })
+                        ? (0, i.jsx)(S.A, { targetElementRef: e4, shouldShow: e3 && !e6, onDismiss: () => e5(!1) })
                         : null,
                 ],
             }),

@@ -14,11 +14,11 @@ var i = n(477900),
     _ = n(834730),
     g = n(43990),
     p = n(465794),
-    m = n(326616),
-    T = n(780964),
+    T = n(326616),
+    m = n(780964),
     f = n(766075),
     N = n(287809),
-    I = n(463057),
+    I = n(448645),
     S = n(652215),
     O = n(49999),
     x = n(682901),
@@ -28,7 +28,7 @@ let U = (0, i.jsx)(o.h, { color: "nitro-pink", offsetBottom: -1.25, className: L
 function R(e) {
     let { markAsDismissed: t } = e,
         { theme: n } = (0, c.wR)(),
-        r = (0, m.A)({ location: "custom_call_sound_cta", fallback: v.intl.string(v.t.pj0XBN) });
+        r = (0, T.A)({ location: "custom_call_sound_cta", fallback: v.intl.string(v.t.pj0XBN) });
     return (0, i.jsx)(p.A, {
         size: "sm",
         variantOverride: (0, d.q)(n) ? "primary" : "overlay-primary",
@@ -49,7 +49,7 @@ let D = r.memo(function (e) {
                 : null == t
                   ? v.intl.string(v.t.f2qjw5)
                   : v.intl.string(v.t.SblICW),
-        m = I.Ay.canUseCustomCallSounds(o);
+        T = I.Ay.canUseCustomCallSounds(o);
     return (0, i.jsxs)("div", {
         className: l()(L.Sp, { [L.BB]: (0, d.q)(s), [L.Zt]: null != r }),
         children: [
@@ -83,11 +83,11 @@ let D = r.memo(function (e) {
             (0, i.jsx)(_.E, { variant: "body-sm/normal", color: "none", className: L.h_, children: p }),
             (0, i.jsx)("div", {
                 className: L.lO,
-                children: m
+                children: T
                     ? (0, i.jsx)(g.$, {
                           size: "sm",
                           onClick: function () {
-                              ((0, f.openUserSettings)(T.X.SOUNDBOARD_CATEGORY), n?.(), r?.(O.i.PRIMARY));
+                              ((0, f.openUserSettings)(m.X.SOUNDBOARD_CATEGORY), n?.(), r?.(O.i.PRIMARY));
                           },
                           text: v.intl.string(v.t.RzWDqY),
                       })

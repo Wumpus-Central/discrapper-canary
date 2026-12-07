@@ -676,8 +676,8 @@ var eW = n(164636),
     e3 = n(322387),
     e2 = n(912309),
     e6 = n(129230),
-    e7 = n(198476);
-function e8(e) {
+    e8 = n(198476);
+function e5(e) {
     let { closePopout: t } = e,
         n = (0, e2.kX)();
     return (0, a.jsx)(p.m, {
@@ -685,7 +685,7 @@ function e8(e) {
         text: er.intl.string(er.t["lMR96+"]),
         children: (0, a.jsxs)(w.D, {
             "aria-label": `${er.intl.string(er.t["lMR96+"])}, ${n}`,
-            className: e7.b,
+            className: e8.b,
             onClick: () => {
                 (e6.default.track(ek.HAw.NOTIFICATION_CENTER_ACTION, {
                     action_type: e3.e1.FRIEND_REQUESTS_BUTTON_CLICK,
@@ -695,12 +695,12 @@ function e8(e) {
             },
             children: [
                 (0, a.jsx)(e0.FriendsIcon, { size: "xs", color: "currentColor" }),
-                n > 0 && (0, a.jsx)(B.hV, { count: n, color: E.A.colors.BACKGROUND_MOD_STRONG.css, className: e7.D }),
+                n > 0 && (0, a.jsx)(B.hV, { count: n, color: E.A.colors.BACKGROUND_MOD_STRONG.css, className: e8.D }),
             ],
         }),
     });
 }
-var e5 = n(165862),
+var e7 = n(165862),
     e4 = n(477782),
     e9 = n(265872),
     te = n(783977),
@@ -718,7 +718,7 @@ function tl(e) {
             let { everyoneFilter: e, roleFilter: t, guildFilter: n } = ts.Ay;
             return { everyoneFilter: e, roleFilter: t, guildFilter: n };
         });
-    return (0, a.jsxs)(e5.W, {
+    return (0, a.jsxs)(e7.W, {
         "data-menu-migrated-auto": !0,
         navId: "mentions-filter",
         "aria-label": er.intl.string(er.t.pEasFX),
@@ -1070,9 +1070,9 @@ var tq = n(536637),
     t3 = n(202501),
     t2 = n(33358),
     t6 = n(384231),
-    t7 = n(207133),
-    t8 = n(704413),
-    t5 = n(9842),
+    t8 = n(207133),
+    t5 = n(704413),
+    t7 = n(9842),
     t4 = n(994500),
     t9 = n(320889),
     ne = n(143413),
@@ -1108,9 +1108,9 @@ let ny = i.memo(function e(t) {
             hasThread: u,
         } = t,
         h = ek.sl8.has(l.type) ? l.messageReference : void 0,
-        g = (0, j.bG)([t5.A], () => t5.A.getMessageByReference(h)),
+        g = (0, j.bG)([t7.A], () => t7.A.getMessageByReference(h)),
         x = (0, j.bG)([et.A], () =>
-            l.type === ek.lAJ.THREAD_STARTER_MESSAGE && g.state === t5.a.LOADED
+            l.type === ek.lAJ.THREAD_STARTER_MESSAGE && g.state === t7.a.LOADED
                 ? et.A.getChannel(g.message.channel_id)
                 : null,
         ),
@@ -1119,7 +1119,7 @@ let ny = i.memo(function e(t) {
         p = ej.rs.useSetting(),
         y = ej.kt.useSetting(),
         I = (0, t6.S)((l.editedTimestamp ?? l.timestamp).valueOf()),
-        N = (0, t7.A)(s?.id),
+        N = (0, t8.A)(s?.id),
         { disableReactionCreates: v } = (0, nn.A)(s),
         { setPopout: C } = (0, nr.A)(l.id, nf.Fd),
         E = (0, ni.VL)(l, s, C, N),
@@ -1139,12 +1139,12 @@ let ny = i.memo(function e(t) {
             [et.A],
             () => l.hasFlag(ek.pr7.HAS_THREAD) && et.A.getChannel(tJ.default.castMessageIdAsChannelId(l.id)),
         ),
-        L = l.type === ek.lAJ.THREAD_STARTER_MESSAGE && g.state === t5.a.LOADED && null != x,
+        L = l.type === ek.lAJ.THREAD_STARTER_MESSAGE && g.state === t7.a.LOADED && null != x,
         T = !L && void 0 === n,
         D = (0, nc.A)({ message: l, channel: s, announcementEnabled: T }),
         k = (0, t2.P)(l),
         O = (0, t9._f)(l.id, l.channel_id),
-        G = (0, t8.A)(l),
+        G = (0, t5.A)(l),
         F = (0, nl.fF)(l);
     return L
         ? (0, a.jsx)(e, { ...t, message: g.message, channel: x, hasThread: !1 })
@@ -1722,9 +1722,9 @@ function n3(e) {
 }
 var n2 = n(81466),
     n6 = n(508654),
-    n7 = n(327241);
-let n8 = { top: 8, bottom: 8, left: -4, right: -4 };
-function n5(e) {
+    n8 = n(327241);
+let n5 = { top: 8, bottom: 8, left: -4, right: -4 };
+function n7(e) {
     let {
             guild: t,
             name: n,
@@ -1740,7 +1740,7 @@ function n5(e) {
     return (0, a.jsx)("div", {
         className: ed.N1,
         children: (0, a.jsx)(K.vN, {
-            offset: n8,
+            offset: n5,
             children: (0, a.jsxs)("div", {
                 className: m()(ed.ZO, { [ed.yZ]: r }),
                 ...u,
@@ -1847,7 +1847,7 @@ function n9(e) {
     return (0, a.jsx)("div", {
         className: eB.aP,
         children: (0, a.jsx)(o.F, {
-            component: (0, a.jsxs)(n5, {
+            component: (0, a.jsxs)(n7, {
                 guild: u,
                 name: er.intl.string(er.t.tlopTM),
                 Icon: n2.CalendarIcon,
@@ -1877,7 +1877,7 @@ function n9(e) {
                 collapsed: t.collapsed,
                 children: (0, a.jsx)("div", {
                     className: n4.k,
-                    children: m.map((e) => (0, a.jsx)(n7.A, { className: n4.f, guildEvent: e, truncate: !0 }, e.id)),
+                    children: m.map((e) => (0, a.jsx)(n8.A, { className: n4.f, guildEvent: e, truncate: !0 }, e.id)),
                 }),
             }),
         }),
@@ -2292,7 +2292,7 @@ function so(e) {
                         onClick: (e) => e.stopPropagation(),
                         focusProps: { enabled: !1 },
                         "aria-label": er.intl.string(er.t["8k+6QY"]),
-                        children: [(0, a.jsx)(su, { tab: t }), (0, a.jsx)(e8, { closePopout: s })],
+                        children: [(0, a.jsx)(su, { tab: t }), (0, a.jsx)(e5, { closePopout: s })],
                     }),
                 ],
             }),
@@ -2631,7 +2631,7 @@ function sU(e) {
     });
 }
 var sH = n(970244),
-    sz = n(463057);
+    sz = n(448645);
 n(938796);
 var sB = n(408018),
     sX = n(451909),

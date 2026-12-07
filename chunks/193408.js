@@ -606,8 +606,8 @@ function e5(e) {
     });
 }
 var e8 = n(633965),
-    e7 = n(857071),
-    e4 = n(851109),
+    e4 = n(857071),
+    e7 = n(851109),
     e9 = n(72314),
     te = n(543897),
     tt = n(696451),
@@ -1148,8 +1148,8 @@ var tJ = n(245604),
     t6 = n(260509),
     t5 = n(531053),
     t8 = n(819638),
-    t7 = n(260727);
-let t4 = { origin: { x: -16, y: 0 }, targetWidth: 48, targetHeight: 48, offset: { x: 0, y: 0 } };
+    t4 = n(260727);
+let t7 = { origin: { x: -16, y: 0 }, targetWidth: 48, targetHeight: 48, offset: { x: 0, y: 0 } };
 function t9(e) {
     (0, tL.L3)(e, async () => {
         let { default: e } = await n.e(117288).then(n.bind(n, 4571));
@@ -1180,10 +1180,10 @@ function nt(e) {
     }
     let E = { showPill: !1, id: "create-join-button", selected: o, onContextMenu: t9, icon: tJ.CirclePlusIcon };
     return (0, i.jsx)("div", {
-        className: t7.Uq,
+        className: t4.Uq,
         children: (0, i.jsxs)(t3.A, {
             tutorialId: l ? "create-more-servers" : "create-first-server",
-            inlineSpecs: t4,
+            inlineSpecs: t7,
             position: "right",
             disabled: t,
             children: [
@@ -1286,7 +1286,7 @@ var nA = n(506774),
     nf = n(509963),
     nh = n(111159),
     nI = n(793943),
-    np = n(463057),
+    np = n(448645),
     nm = n(350972),
     ng = n(677056),
     nT = n(526162),
@@ -1572,8 +1572,8 @@ let n5 = r.memo(function (e) {
     });
 });
 var n8 = n(113494),
-    n7 = n(947832),
-    n4 = n(821124),
+    n4 = n(947832),
+    n7 = n(821124),
     n9 = n(212455);
 function ie(e) {
     let t = e?.features.has(eV.GuildFeatures.MEMBER_VERIFICATION_MANUAL_APPROVAL),
@@ -1585,7 +1585,7 @@ function ie(e) {
                     n = ek.default.getCurrentUser();
                 if (null == n || null == t || t.userId !== n.id) return;
                 let i = tt.Ay.getMember(e.id, t.userId);
-                if (!(null != i && !i.isPending) || (0, n4.Oe)(t)) return t.applicationStatus;
+                if (!(null != i && !i.isPending) || (0, n7.Oe)(t)) return t.applicationStatus;
             },
             [e],
         );
@@ -2908,7 +2908,7 @@ let iB = r.memo(function (e) {
                 null != n
                     ? n
                     : p
-                      ? (0, i.jsx)(n7.A, { count: I })
+                      ? (0, i.jsx)(n4.A, { count: I })
                       : m
                         ? (0, i.jsx)("div", {
                               className: iF.j,
@@ -3172,7 +3172,7 @@ function i5(e, t, n) {
 function i8(e) {
     return e.startsWith(eV.BVt.GUILD_DISCOVERY) || e.startsWith(eV.BVt.GLOBAL_DISCOVERY);
 }
-class i7 {
+class i4 {
     guildsTree;
     setScrolling;
     setIsScrolledToBottom;
@@ -3284,18 +3284,18 @@ class i7 {
         this.nodeRefs[e] = t;
     };
 }
-function i4(e) {
+function i7(e) {
     let { hideDms: t, scrollToTop: n, lurkingGuildIds: r, conjureRailShown: a } = e,
         s = (0, es.A)(),
         l = (0, i.jsx)(ea, { shown: a }),
         o = (0, _.yK)([tn.A, tt.Ay], () => tn.A.getGuildIds().filter((e) => tt.Ay.isCurrentUserGuest(e))),
         d = r.concat(o),
-        { entrypoint: c } = (0, e4.X8)({ location: "GuildsBar" });
+        { entrypoint: c } = (0, e7.X8)({ location: "GuildsBar" });
     return (0, i.jsxs)(i.Fragment, {
         children: [
             (0, i.jsx)(nF, {}),
             s ? null : l,
-            c === e4.RK.SERVER_RAIL_TOP && (0, i.jsx)(i3, {}),
+            c === e7.RK.SERVER_RAIL_TOP && (0, i.jsx)(i3, {}),
             s ? (0, i.jsx)(eX, {}) : null,
             s ? l : null,
             !t && (0, i.jsx)(tz, {}),
@@ -3342,7 +3342,7 @@ function re(e) {
             let e = ti.Ay.getGuildsTree();
             return [e, e.version];
         }),
-        L = (0, _.bG)([e7.A], () => e7.A.lurkingGuildIds()),
+        L = (0, _.bG)([e4.A], () => e4.A.lurkingGuildIds()),
         y = r.useMemo(() => (E ? [] : L), [L, E]),
         D = (0, _.bG)([R.A], () => R.A.isFullscreenInContext()),
         { isSorting: b, startSorting: v, stopSorting: P } = (0, ta.A)(),
@@ -3366,11 +3366,11 @@ function re(e) {
             }, [n, o]),
             n && (l || a)),
         { pathname: Z } = (0, d.zy)(),
-        { entrypoint: ee } = (0, e4.X8)({ location: "GuildsBar" }),
-        et = +!!K + +!!$ + +(ee === e4.RK.SERVER_RAIL_TOP),
+        { entrypoint: ee } = (0, e7.X8)({ location: "GuildsBar" }),
+        et = +!!K + +!!$ + +(ee === e7.RK.SERVER_RAIL_TOP),
         en = r.useMemo(() => {
             let e = i5(W, Y, 0);
-            return new i7(
+            return new i4(
                 N,
                 H,
                 eV.tEg,
@@ -3500,7 +3500,7 @@ function re(e) {
             [v, P, b, en.setNodeRef, N.version],
         ),
         e_ = (0, i.jsx)(nE, { ref: ea, selected: er, className: i2.ai, onClick: eo }),
-        eA = ee === e4.RK.SERVER_RAIL_BOTTOM;
+        eA = ee === e7.RK.SERVER_RAIL_BOTTOM;
     return (0, i.jsx)(O.f5, {
         value: ei,
         children: (0, i.jsx)(m.N, {
@@ -3533,7 +3533,7 @@ function re(e) {
                                     ref: en.scrollerRef,
                                     onScroll: en.handleScroll,
                                     children: [
-                                        (0, i.jsx)(i4, { scrollToTop: ec, lurkingGuildIds: y, conjureRailShown: $ }),
+                                        (0, i.jsx)(i7, { scrollToTop: ec, lurkingGuildIds: y, conjureRailShown: $ }),
                                         (0, i.jsx)(nV, {}),
                                         (0, i.jsx)(i9, {
                                             guildDiscoveryButton: e_,
