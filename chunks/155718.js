@@ -99,6 +99,7 @@ var i,
         (h[(h.COLLAPSIBLE = 24)] = "COLLAPSIBLE"),
         (h[(h.OVERFLOW_MENU = 25)] = "OVERFLOW_MENU"),
         (h[(h.MENU_ACTION_ITEM = 26)] = "MENU_ACTION_ITEM"),
+        (h[(h.COLOR_PICKER = 28)] = "COLOR_PICKER"),
         h),
     k =
         (((I = {})[(I.PRIMARY = 1)] = "PRIMARY"),

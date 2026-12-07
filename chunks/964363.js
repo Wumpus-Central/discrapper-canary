@@ -65,6 +65,7 @@ async function m(e) {
                     case o.I5.RADIO_GROUP:
                     case o.I5.CHECKBOX_GROUP:
                     case o.I5.CHECKBOX:
+                    case o.I5.COLOR_PICKER:
                         return null;
                     case o.I5.STRING_SELECT:
                         return e;

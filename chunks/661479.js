@@ -2721,7 +2721,7 @@ let l2 = new Set([
     l0.ContentInventoryEntryType.LISTENED_SESSION,
     l0.ContentInventoryEntryType.LAUNCHED_ACTIVITY,
 ]);
-var l3 = n(403221),
+var l3 = n(225387),
     l5 = n(857071),
     l6 = n(46054),
     l9 = n(731068),
@@ -8048,7 +8048,7 @@ class cw extends r.Component {
     handleEditAttachment = (e) => {
         let t = e.originalItem;
         (0, h.mM)(async () => {
-            let { ModifyMosaicAttachmentModal: i } = await Promise.all([n.e(865429), n.e(570698)]).then(
+            let { ModifyMosaicAttachmentModal: i } = await Promise.all([n.e(269374), n.e(570698)]).then(
                 n.bind(n, 427281),
             );
             return (n) =>

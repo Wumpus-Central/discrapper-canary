@@ -124,6 +124,7 @@ function L(e) {
         case a.I5.CHECKBOX_GROUP:
         case a.I5.CHECKBOX:
         case a.I5.MENU_ACTION_ITEM:
+        case a.I5.COLOR_PICKER:
             return !0;
         case a.I5.ACTION_ROW:
         case a.I5.SECTION:
@@ -199,6 +200,7 @@ function v(e) {
                         case a.I5.COLLAPSIBLE:
                         case a.I5.OVERFLOW_MENU:
                         case a.I5.MENU_ACTION_ITEM:
+                        case a.I5.COLOR_PICKER:
                             return !0;
                         default:
                             return !1;
@@ -483,6 +485,14 @@ function v(e) {
                         description: t.description,
                         url: t.url,
                         emoji: null != t.emoji ? m(t.emoji, !1) : void 0,
+                    };
+                case a.I5.COLOR_PICKER:
+                    return {
+                        type: t.type,
+                        id: t.id,
+                        customId: t.custom_id,
+                        required: t.required ?? !1,
+                        default: t.default ?? void 0,
                     };
                 default:
                     return (p.warn("transformComponent: Unknown component type", t.type), null);

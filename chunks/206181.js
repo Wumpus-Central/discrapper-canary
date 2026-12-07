@@ -619,10 +619,10 @@ function eZ(e) {
 }
 var e0 = n(558285),
     e1 = n(608857),
-    e8 = n(419490),
-    e2 = n(409067),
+    e2 = n(419490),
+    e8 = n(409067),
     e9 = n(716112);
-function e6(e) {
+function e5(e) {
     let { onClick: t } = e,
         n = A.intl.string(A.t.rI0i0a);
     return (0, l.jsx)(k.m, {
@@ -638,7 +638,7 @@ function e6(e) {
         }),
     });
 }
-function e5() {
+function e6() {
     return (0, l.jsx)("div", {
         className: e9.p$,
         children: (0, l.jsx)(D.E, {
@@ -662,13 +662,13 @@ function e7(e) {
         w = s.useRef(void 0),
         S = (0, e1.A)(d),
         _ =
-            ((t = (0, i.yK)([e8.Ay], () => Object.values(e8.Ay.getClips()))),
-            (a = (0, i.bG)([e8.Ay], () => e8.Ay.getSettings().showPovClipsInGallery)),
+            ((t = (0, i.yK)([e2.Ay], () => Object.values(e2.Ay.getClips()))),
+            (a = (0, i.bG)([e2.Ay], () => e2.Ay.getSettings().showPovClipsInGallery)),
             s.useMemo(() => {
                 let e = new Set();
                 for (let t of d.clips) null != t.localClipId && e.add(t.localClipId);
                 return t
-                    .filter((t) => !(e.has(t.id) || !eZ(t) || (!a && (0, e2.kD)(t))))
+                    .filter((t) => !(e.has(t.id) || !eZ(t) || (!a && (0, e8.kD)(t))))
                     .sort((e, t) => {
                         let n = !0 === e.isFavorite;
                         return n !== (!0 === t.isFavorite) ? (n ? -1 : 1) : t.createdAt - e.createdAt;
@@ -819,7 +819,7 @@ function e7(e) {
                         let { default: e } = await Promise.all([
                             n.e(277162),
                             n.e(685432),
-                            n.e(609796),
+                            n.e(224529),
                             n.e(19385),
                             n.e(718955),
                             n.e(685611),
@@ -835,6 +835,9 @@ function e7(e) {
                             n.e(225084),
                             n.e(970846),
                             n.e(795807),
+                            n.e(838090),
+                            n.e(203930),
+                            n.e(599201),
                             n.e(317225),
                             n.e(146733),
                             n.e(124060),
@@ -847,10 +850,7 @@ function e7(e) {
                             n.e(480436),
                             n.e(875842),
                             n.e(858337),
-                            n.e(838090),
                             n.e(97210),
-                            n.e(203930),
-                            n.e(599201),
                             n.e(820683),
                             n.e(901922),
                             n.e(583518),
@@ -903,7 +903,7 @@ function e7(e) {
         disableInteraction: u,
         headerTitle: (0, H.L)(d),
         headerSubtitle: z && !ed ? A.intl.format(A.t.pb2Was, { numClips: 4 }) : void 0,
-        headerActionButtons: ec && ed ? [(0, l.jsx)(e6, { onClick: eL }, "clips-gallery-add-clip")] : void 0,
+        headerActionButtons: ec && ed ? [(0, l.jsx)(e5, { onClick: eL }, "clips-gallery-add-clip")] : void 0,
         trailingContent:
             eI &&
             (0, l.jsx)("div", {
@@ -993,7 +993,7 @@ function e7(e) {
                               }),
                       ],
                   })
-                : (0, l.jsx)(e5, {}),
+                : (0, l.jsx)(e6, {}),
     });
 }
 var e3 = n(896170),

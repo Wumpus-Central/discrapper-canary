@@ -1,0 +1,42 @@
+.emptyPreview_-9W-th:after {
+    border: 2px dotted var(--border-normal);
+    border-radius: var(--radius-round);
+    content: "";
+    inset: calc(var(--space-8)*-1);
+    position: absolute
+}
+
+.enable-forced-colors .emptyPreview_-9W-th:after {
+    border-color: GrayText
+}
+
+.fadeInAvatarImg_-9W-th {
+    animation: fadeIn_-9W-th .5s
+}
+
+@keyframes fadeIn_-9W-th {
+    0% {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+.samplePlaceholder_N7MIYY {
+    animation: fadeIn_N7MIYY .15s ease-out;
+    filter: grayscale(100%)
+}
+
+@keyframes fadeIn_N7MIYY {
+    0% {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+/*# sourceMappingURL=8219d5d3bccc8339.css.map*/

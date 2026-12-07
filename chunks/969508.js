@@ -8,19 +8,19 @@ var l = n(582128),
     c = n(73153),
     s = n(608299),
     d = n(155718),
-    p = n(444927),
-    I = n(163126),
+    I = n(444927),
+    p = n(163126),
     E = n(358579),
     m = n(956518),
     C = n(706727),
     A = n(46653),
     T = n(734057),
-    S = n(31717),
-    _ = n(696451),
-    g = n(967198),
+    _ = n(31717),
+    g = n(696451),
+    S = n(967198),
     f = n(522602),
-    h = n(486020),
-    y = n(927813),
+    y = n(486020),
+    h = n(927813),
     O = n(661191),
     L = n(292348),
     N = n(911408),
@@ -28,12 +28,12 @@ var l = n(582128),
     R = n(750128),
     U = n(935548),
     b = n(652215),
-    G = n(792996);
-function P(t) {
+    P = n(792996);
+function D(t) {
     return l.useMemo(() => {
-        let e = g.A.getGuildId(),
-            n = null != e && null != t.bot ? _.Ay.getMember(e, t.bot.id) : void 0,
-            l = h.Ay.getApplicationIconURL({
+        let e = S.A.getGuildId(),
+            n = null != e && null != t.bot ? g.Ay.getMember(e, t.bot.id) : void 0,
+            l = y.Ay.getApplicationIconURL({
                 id: t.id,
                 icon: t.icon,
                 botIconFirst: !0,
@@ -47,8 +47,8 @@ function P(t) {
         };
     }, [t.id, t.icon, t.name, t.bot]);
 }
-function D(t, e) {
-    return f.A.getUploads(t, S.C.InteractionModal).filter((t) => (0, v.j2)(t.id)?.containerId === e);
+function G(t, e) {
+    return f.A.getUploads(t, _.C.InteractionModal).filter((t) => (0, v.j2)(t.id)?.containerId === e);
 }
 n.d(
     e,
@@ -64,7 +64,7 @@ n.d(
         },
         aV: function (t) {
             let { application: e, customId: n } = t,
-                { applicationIconURL: l, applicationName: i, applicationBaseUrl: u } = P(e),
+                { applicationIconURL: l, applicationName: i, applicationBaseUrl: u } = D(e),
                 o = T.A.getChannel(t.channelId);
             a()(null != o, "channel should not be null");
             let r = { instance_id: `${t.channelId}:${e.id}:${n}`, custom_id: n, channel_id: t.channelId };
@@ -83,12 +83,12 @@ n.d(
         },
         uD: function (t, e) {
             let { application: n, customId: i, components: m } = t,
-                _ = (0, I.A)(),
-                [g, f] = l.useState(null),
-                [h, N] = l.useState(null),
+                g = (0, p.A)(),
+                [S, f] = l.useState(null),
+                [y, N] = l.useState(null),
                 [v, M] = l.useState({}),
-                B = (0, o.bG)([R.A], () => R.A.getModalState(h), [h]),
-                w = (0, p.A)(() => new Set()),
+                B = (0, o.bG)([R.A], () => R.A.getModalState(y), [y]),
+                w = (0, I.A)(() => new Set()),
                 x = l.useCallback(async () => {
                     let e;
                     if (
@@ -106,7 +106,7 @@ n.d(
                                 let l = t.channelId,
                                     i = T.A.getChannel(l);
                                 a()(null != i, "expected channel");
-                                let o = D(l, t.customId),
+                                let o = G(l, t.customId),
                                     c = o.length > 0 ? (0, E.A)(o) : void 0;
                                 ((0, C.tU)(n, {
                                     data: { interactionType: u.G.MODAL_SUBMIT, applicationId: t.application.id },
@@ -114,7 +114,7 @@ n.d(
                                 }),
                                     await c);
                                 let s = o.map((t, e) => (0, L.OW)(t, e)),
-                                    p = (function t(e, n, l) {
+                                    I = (function t(e, n, l) {
                                         return n.map((n) => {
                                             switch (n.type) {
                                                 case d.I5.ACTION_ROW:
@@ -188,6 +188,14 @@ n.d(
                                                         value: t?.type === n.type && t.value,
                                                     };
                                                 }
+                                                case d.I5.COLOR_PICKER: {
+                                                    let t = U.A.getInteractionComponentState(e, n.id);
+                                                    return {
+                                                        type: n.type,
+                                                        custom_id: n.customId,
+                                                        value: t?.type === n.type ? t.value : null,
+                                                    };
+                                                }
                                                 default:
                                                     a()(!1, "unreachable");
                                             }
@@ -206,7 +214,7 @@ n.d(
                                                 data: {
                                                     id: t.id,
                                                     custom_id: t.customId,
-                                                    components: p,
+                                                    components: I,
                                                     attachments: s.length > 0 ? s : void 0,
                                                 },
                                                 session_id: A.default.getSessionId(),
@@ -216,31 +224,31 @@ n.d(
                                             rejectWithError: !1,
                                         }).catch((t) => {
                                             429 === t.status
-                                                ? setTimeout(l, t.body.retry_after * y.A.Millis.SECOND)
+                                                ? setTimeout(l, t.body.retry_after * h.A.Millis.SECOND)
                                                 : (0, C.C1)(n);
                                         });
                                 })();
-                            })(t, _, e));
+                            })(t, g, e));
                     }
-                }, [_, t, w]);
+                }, [g, t, w]);
             l.useEffect(() => {
                 (B === R.Z.SUCCEEDED &&
                     (c.h.dispatch({ type: "CLEAR_INTERACTION_MODAL_STATE", customId: i }),
                     s.A.removeFiles(
                         t.channelId,
-                        D(t.channelId, i).map((t) => t.id),
-                        S.C.InteractionModal,
+                        G(t.channelId, i).map((t) => t.id),
+                        _.C.InteractionModal,
                     ),
                     e()),
-                    B === R.Z.ERRORED && f(G.intl.string(G.t.uJgdEu)));
-            }, [h, B, e, i, t.channelId]);
-            let { applicationIconURL: k, applicationName: H } = P(n);
+                    B === R.Z.ERRORED && f(P.intl.string(P.t.uJgdEu)));
+            }, [y, B, e, i, t.channelId]);
+            let { applicationIconURL: k, applicationName: K } = D(n);
             return {
                 components: m,
                 applicationIconURL: k,
-                applicationName: H,
+                applicationName: K,
                 submissionState: B,
-                error: g,
+                error: S,
                 validators: w,
                 validationErrors: v,
                 setValidationErrors: M,

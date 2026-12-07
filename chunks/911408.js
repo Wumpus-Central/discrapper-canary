@@ -1,4 +1,4 @@
-(n.d(e, { f5: () => w, bO: () => X, At: () => x, jc: () => H, k8: () => b, iP: () => k }), n(938796));
+(n.d(e, { f5: () => w, bO: () => H, At: () => x, jc: () => K, k8: () => b, iP: () => k }), n(938796));
 var l = n(477900),
     i = n(582128),
     a = n(127258),
@@ -8,19 +8,19 @@ var l = n(477900),
     c = n(964486),
     s = n(870136),
     d = n(436283),
-    p = n(337591),
-    I = n(964363),
+    I = n(337591),
+    p = n(964363),
     E = n(857071),
     m = n(406704),
     C = n(734057),
     A = n(696451),
     T = n(834942),
-    S = n(287809),
-    _ = n(489414),
-    g = n(257249),
+    _ = n(287809),
+    g = n(489414),
+    S = n(257249),
     f = n(935548),
-    h = n(284009),
-    y = n.n(h),
+    y = n(284009),
+    h = n.n(y),
     O = n(792996);
 function L(t) {
     switch (t.type) {
@@ -39,20 +39,21 @@ function L(t) {
         case r.I5.RADIO_GROUP:
         case r.I5.CHECKBOX_GROUP:
         case r.I5.CHECKBOX:
+        case r.I5.COLOR_PICKER:
         default:
             return !1;
     }
 }
 function N(t, e) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-        l = _.BB.NORMAL;
+        l = g.BB.NORMAL;
     return (
         null != t &&
-            t.state !== p.m.FAILED &&
+            t.state !== I.m.FAILED &&
             (t.data.interactionType === a.G.MESSAGE_COMPONENT && t.data.componentId === e.id
-                ? (l = _.BB.LOADING)
-                : L(e) && (l = _.BB.DISABLED)),
-        n && L(e) && (l = _.BB.DISABLED),
+                ? (l = g.BB.LOADING)
+                : L(e) && (l = g.BB.DISABLED)),
+        n && L(e) && (l = g.BB.DISABLED),
         l
     );
 }
@@ -60,8 +61,8 @@ function v(t) {
     let e = C.A.getChannel(t),
         n = (0, u.bG)([T.A], () => e?.guild_id == null || T.A.canChatInGuild(e.guild_id), [e]),
         l = (0, u.bG)([E.A], () => e?.guild_id != null && E.A.isLurking(e.guild_id), [e]),
-        i = (0, u.bG)([A.Ay, S.default], () => {
-            let t = S.default.getCurrentUser();
+        i = (0, u.bG)([A.Ay, _.default], () => {
+            let t = _.default.getCurrentUser();
             return (e?.guild_id != null && null != t ? A.Ay.getMember(e?.guild_id, t.id)?.isPending : null) ?? !1;
         }),
         [, a] = (0, s.c)(e?.guild_id),
@@ -75,7 +76,7 @@ function R(t, e) {
     return i.useCallback((t) => N(n, t, l), [n, l]);
 }
 function U() {
-    return _.BB.NORMAL;
+    return g.BB.NORMAL;
 }
 function b() {
     let { message: t } = i.useContext(B);
@@ -84,7 +85,7 @@ function b() {
             if (null == t || null == e.customId) return;
             let l = C.A.getChannel(t.channel_id);
             null != l &&
-                (0, I.Gv)({
+                (0, p.Gv)({
                     componentType: e.type,
                     messageId: t.id,
                     messageFlags: t.flags,
@@ -99,12 +100,12 @@ function b() {
         [t],
     );
 }
-function G(t, e) {
+function P(t, e) {
     let n = i.useContext(B),
         l = i.useCallback(
             (e) => {
                 let l = (function (t, e, n) {
-                    switch ((null != e && y()(e.type === t.type, "component type matches state"), t.type)) {
+                    switch ((null != e && h()(e.type === t.type, "component type matches state"), t.type)) {
                         case r.I5.BUTTON:
                         case r.I5.MENU_ACTION_ITEM:
                             return null;
@@ -122,7 +123,7 @@ function G(t, e) {
                                               ? e.values.length
                                               : e.selectedOptions.length;
                                 return 0 === u
-                                    ? (0, g.Lr)({ minValues: l, required: a }, n)
+                                    ? (0, S.Lr)({ minValues: l, required: a }, n)
                                         ? null
                                         : O.intl.string(O.t.eJEUvD)
                                     : u < l
@@ -177,8 +178,13 @@ function G(t, e) {
                             })(t, e);
                         case r.I5.CHECKBOX:
                             return null;
+                        case r.I5.COLOR_PICKER:
+                            return (function (t, e) {
+                                let { required: n } = t;
+                                return n && e?.value == null ? O.intl.string(O.t.eJEUvD) : null;
+                            })(t, e);
                         default:
-                            y()(!1, "missing validator for this component");
+                            h()(!1, "missing validator for this component");
                     }
                 })(t, e, null != n.modal ? "modal" : "message");
                 return (n.setValidationErrors?.((e) => ({ ...e, [t.id]: l })), null == l);
@@ -200,24 +206,24 @@ function G(t, e) {
         { error: n.validationErrors?.[t.id] ?? null, validate: l }
     );
 }
-function P(t, e, n, l) {
+function D(t, e, n, l) {
     let a = (0, u.bG)([f.A], () => f.A.getInteractionComponentState(t.id, n.id)),
         o = (0, u.bG)([d.Ay], () => d.Ay.getInteraction(t), [t]),
         r = v(t.channel_id) || e,
         c = b(),
-        { error: s, validate: p } = G(n, a);
+        { error: s, validate: I } = P(n, a);
     return {
         state: a,
-        executeStateUpdate: i.useCallback((t) => !!p(t) && (c(n, t), !0), [n, c, p]),
+        executeStateUpdate: i.useCallback((t) => !!I(t) && (c(n, t), !0), [n, c, I]),
         isDisabled: r && L(n),
         visualState: N(o, n, r),
         error: s,
     };
 }
-function D(t, e, n) {
+function G(t, e, n) {
     let l = (0, u.bG)([f.A], () => f.A.getInteractionComponentState(t.customId, e.id)),
         [a] = i.useState(n),
-        { error: r, validate: s } = G(e, l),
+        { error: r, validate: s } = P(e, l),
         d = i.useCallback(
             (n) =>
                 null == n ||
@@ -234,7 +240,7 @@ function D(t, e, n) {
         (0, c.Ay)(() => {
             null == l && d(n);
         }),
-        { state: l ?? a ?? null, executeStateUpdate: d, isDisabled: !1, visualState: _.BB.NORMAL, error: r }
+        { state: l ?? a ?? null, executeStateUpdate: d, isDisabled: !1, visualState: g.BB.NORMAL, error: r }
     );
 }
 function M(t) {
@@ -257,17 +263,17 @@ function w(t) {
         d = i.useMemo(() => {
             if (null != n)
                 return {
-                    useComponentState: P.bind(null, n, s),
+                    useComponentState: D.bind(null, n, s),
                     useGetActionComponentState: R.bind(null, n, s),
                     channelId: n.channel_id,
                     containerId: n.id,
                     message: n,
                     validators: o,
-                    getParents: (t) => (0, g.wT)(n.components, t),
+                    getParents: (t) => (0, S.wT)(n.components, t),
                 };
             if (null != a)
                 return {
-                    useComponentState: D.bind(null, a),
+                    useComponentState: G.bind(null, a),
                     useGetActionComponentState: () => U,
                     channelId: a.channelId,
                     containerId: a.customId,
@@ -275,7 +281,7 @@ function w(t) {
                     validators: o,
                     validationErrors: r,
                     setValidationErrors: c,
-                    getParents: (t) => (0, g.wT)(a.components, t),
+                    getParents: (t) => (0, S.wT)(a.components, t),
                 };
             if (null != u)
                 return {
@@ -300,10 +306,10 @@ function x(t, e) {
 function k() {
     return i.useContext(B).useGetActionComponentState();
 }
-function H() {
+function K() {
     return i.useContext(B);
 }
-function X(t) {
+function H(t) {
     let e = i.useContext(B);
     return e.validationErrors?.[t.id] ?? null;
 }
