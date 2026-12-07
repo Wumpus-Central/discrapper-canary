@@ -451,7 +451,7 @@ function e3(e) {
         eE && "" !== Z && eI !== Z && p.$P(Z, ey.dD.SEARCH, !1, void 0, b);
     }, [eE, Z, eI, b]),
         l.useEffect(() => {
-            eE && (0, ex.X)();
+            eE && (0, ex.X)({ trackOpened: !1 });
         }, [eE]));
     let ep = (0, d.bG)([K.A], () => K.A.getResultQuery()),
         eb = (0, d.bG)([K.A], () => K.A.getResultItems()),

@@ -13,8 +13,8 @@ var f = r(679164),
     I = r(821102),
     _ = r(129230),
     E = r(11187),
-    m = r(998218),
-    h = r(157559),
+    h = r(998218),
+    m = r(157559),
     p = r(652215),
     S = r(355097),
     y = r(792996);
@@ -42,7 +42,7 @@ function F(e, t) {
         gif_provider: "klipy",
     });
 }
-function C(e, t, r, n) {
+function A(e, t, r, n) {
     let i = Date.now();
     (G(t, n),
         o.Bo.get({
@@ -59,16 +59,20 @@ function C(e, t, r, n) {
             () => s.h.dispatch({ type: "GIF_PICKER_QUERY_FAILURE", query: e }),
         ));
 }
-let A = i().debounce(C, 250);
+let C = i().debounce(A, 250);
 function T() {
     s.h.dispatch({ type: "GIF_PICKER_QUERY", query: "" });
 }
-function w(e) {
-    let t = m.A.toURLSafe(e);
-    return null == t ? e : f.i(t) ? f.w6(t).toString() : e;
+function w() {
+    let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : I.A.getAnalyticsID();
+    u.Ay.trackWithMetadata(p.HAw.SEARCH_OPENED, { search_type: p.I4_.GIF, load_id: e });
 }
 function v(e) {
-    let t = m.A.toURLSafe(e.src);
+    let t = h.A.toURLSafe(e);
+    return null == t ? e : f.i(t) ? f.w6(t).toString() : e;
+}
+function D(e) {
+    let t = h.A.toURLSafe(e.src);
     return null != t && (f.BX(t) || f.i(t));
 }
 let N = /\.(webp|avif|gif)(\?|$)/i;
@@ -77,13 +81,13 @@ function U(e, t, r) {
     let l = i().max(Object.values(e.gifs).map((e) => e.order)) ?? 0,
         o =
             (/\.(mp4|webm)(\?|$)/i.test(t.src) && null != t.gifSrc && "" !== t.gifSrc && t.gifSrc !== t.src) ||
-            (v(t) && null != t.gifSrc)
+            (D(t) && null != t.gifSrc)
                 ? t.gifSrc
                 : t.src,
         s = (n =
-            v(t) && N.test(o)
+            D(t) && N.test(o)
                 ? (function (e) {
-                      let t = m.A.toURLSafe(e);
+                      let t = h.A.toURLSafe(e);
                       if (null == t) return e;
                       let r = t.pathname.toLowerCase(),
                           n = r.endsWith(".webp"),
@@ -99,13 +103,13 @@ function U(e, t, r) {
             ? `https:${n}`
             : n,
         u = N.test(s) ? a.TL.IMAGE : t.format,
-        f = w(t.url);
+        f = v(t.url);
     if (
         ((e.gifs[f] = { ...t, src: s, format: u, order: l + 1, categoryIds: e.gifs[f]?.categoryIds ?? [] }),
         null != r && (0, c.Uh)(e, f, r, !0),
         a.uz.toBinary(e).length > 762880)
     )
-        return (h.A.show({ title: y.intl.string(y.t["+XYXtZ"]), body: y.intl.string(y.t.YSDH9n) }), !1);
+        return (m.A.show({ title: y.intl.string(y.t["+XYXtZ"]), body: y.intl.string(y.t.YSDH9n) }), !1);
     let d = i().size(e.gifs);
     return (d > 2 && (e.hideTooltip = !0), _.default.track(p.HAw.GIF_FAVORITED, { total_num_favorited: d }), !0);
 }
@@ -117,7 +121,7 @@ r.d(
             let r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
                 n = arguments.length > 3 ? arguments[3] : void 0,
                 i = arguments.length > 4 ? arguments[4] : void 0;
-            "" === e ? T() : (s.h.dispatch({ type: "GIF_PICKER_QUERY", query: e }), r ? C(e, t, n, i) : A(e, t, n, i));
+            "" === e ? T() : (s.h.dispatch({ type: "GIF_PICKER_QUERY", query: e }), r ? A(e, t, n, i) : C(e, t, n, i));
         },
         H9: F,
         Qh: G,
@@ -126,16 +130,16 @@ r.d(
             g.bW.updateAsync(
                 "favoriteGifs",
                 (t) => {
-                    (e in t.gifs ? delete t.gifs[e] : delete t.gifs[w(e)],
+                    (e in t.gifs ? delete t.gifs[e] : delete t.gifs[v(e)],
                         _.default.track(p.HAw.GIF_UNFAVORITED, { total_num_favorited: i().size(t.gifs) }));
                 },
                 S.Sb.INFREQUENT_USER_ACTION,
             );
         },
         V$: function () {
-            let e = (0, l.A)().replace(R, "");
-            (u.Ay.trackWithMetadata(p.HAw.SEARCH_OPENED, { search_type: p.I4_.GIF, load_id: e }),
-                s.h.dispatch({ type: "GIF_PICKER_INITIALIZE", analyticsID: e }));
+            let { trackOpened: e = !0 } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+                t = (0, l.A)().replace(R, "");
+            (e && w(t), s.h.dispatch({ type: "GIF_PICKER_INITIALIZE", analyticsID: t }));
         },
         Z4: function (e) {
             let t = Date.now();
@@ -213,10 +217,11 @@ r.d(
                 });
             });
         },
+        pY: w,
         wg: function (e, t) {
             g.bW.updateAsync("favoriteGifs", (r) => U(r, e, t), S.Sb.INFREQUENT_USER_ACTION);
         },
-        xo: w,
+        xo: v,
         y7: U,
     },
 );

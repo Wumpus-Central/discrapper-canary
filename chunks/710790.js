@@ -4,8 +4,9 @@ n.d(
     t,
     {},
     {
-        X: function () {
-            l || ((l = !0), i.V$());
+        X: function (e) {
+            let { trackOpened: t } = e;
+            (l || ((l = !0), i.V$({ trackOpened: !1 })), t && i.pY());
         },
         i: function () {
             l = !1;

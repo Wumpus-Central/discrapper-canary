@@ -2689,7 +2689,7 @@ let ln = { kind: "front" },
 class li extends i.PureComponent {
     state = { view: ln };
     componentDidMount() {
-        ((0, nj.X)(),
+        ((0, nj.X)({ trackOpened: !0 }),
             document.addEventListener("keydown", this.backToFrontPage),
             "" !== this.props.query &&
                 (nT.A.getResultQuery() === this.props.query
