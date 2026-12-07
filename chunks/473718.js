@@ -13,5 +13,4 @@ t.exports = {
     yA: "rtcConnectionQualityBad_4LJE6I",
     pe: "rtcConnectionStatusWrapper_4LJE6I",
     Bs: "statusLine_4LJE6I",
-    F5: "enlargedStatusLine_4LJE6I",
 };

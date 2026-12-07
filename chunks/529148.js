@@ -1,4 +1,4 @@
-(n.d(t, { e: () => W }), n(321073));
+(n.d(t, { e: () => j }), n(321073));
 var i,
     r = n(477900),
     a = n(582128),
@@ -70,18 +70,17 @@ var S = n(869146),
     y = n(418842),
     D = n(607399),
     b = n(112834),
-    v = n(657043),
-    P = n(723702);
-let M = (0, g.mj)({
+    v = n(723702);
+let P = (0, g.mj)({
     kind: "user",
     name: "2026-10-mana-badge-refresh",
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var U = n(354328),
-    w = n(964404),
-    G = n(611635);
-function x(e) {
+var M = n(354328),
+    U = n(964404),
+    w = n(611635);
+function G(e) {
     let t,
         {
             rootClassName: i,
@@ -106,15 +105,15 @@ function x(e) {
         } = e,
         L = window.CSS.supports("selector(::-webkit-scrollbar)"),
         y = (0, o.bG)([A.Ay], () => A.Ay.zoom),
-        x = O ? "" : `--custom-zoom: ${y};`,
-        k = (0, U.A)("highlight_mana_buttons"),
-        F = (0, U.A)("highlight_mana_components"),
-        B = (0, U.A)("highlight_mana_text"),
-        V = (0, U.A)("highlight_void_toggleables"),
-        H = (0, U.A)("highlight_void_buttons"),
-        j = (0, U.A)("highlight_mana_text_overrides");
+        G = O ? "" : `--custom-zoom: ${y};`,
+        x = (0, M.A)("highlight_mana_buttons"),
+        k = (0, M.A)("highlight_mana_components"),
+        F = (0, M.A)("highlight_mana_text"),
+        B = (0, M.A)("highlight_void_toggleables"),
+        V = (0, M.A)("highlight_void_buttons"),
+        H = (0, M.A)("highlight_mana_text_overrides");
     (a.useEffect(() => {
-        if (!B) return;
+        if (!F) return;
         let e = () => {},
             t = !1;
         return (
@@ -127,9 +126,9 @@ function x(e) {
                 ((t = !0), e());
             }
         );
-    }, [B]),
+    }, [F]),
         a.useEffect(() => {
-            if (!j) return;
+            if (!H) return;
             let e = () => {},
                 t = !1;
             return (
@@ -142,20 +141,19 @@ function x(e) {
                     ((t = !0), e());
                 }
             );
-        }, [j]));
-    let W = (0, o.bG)([w.Ay], () => w.Ay.hdrDynamicRange),
-        Y = (0, v.BX)("RootElementContextProvider"),
-        K = M.useConfig({ location: "RootElementContextProvider" }).enabled,
-        $ = `font-size: ${_}%; --saturation-factor: ${I}; dynamic-range-limit: ${W}; ${x}`,
-        z = l()(
+        }, [H]));
+    let j = (0, o.bG)([U.Ay], () => U.Ay.hdrDynamicRange),
+        W = P.useConfig({ location: "RootElementContextProvider" }).enabled,
+        Y = `font-size: ${_}%; --saturation-factor: ${I}; dynamic-range-limit: ${j}; ${G}`,
+        K = l()(
             ((t = ""),
-            (0, P.uF)()
+            (0, v.uF)()
                 ? (t = "platform-win")
-                : (0, P.cX)()
+                : (0, v.cX)()
                   ? (t = "platform-osx")
-                  : (0, P.j9)()
+                  : (0, v.j9)()
                     ? (t = "platform-linux")
-                    : (0, P.HZ)() && (t = "platform-web"),
+                    : (0, v.HZ)() && (t = "platform-web"),
             __OVERLAY__ ? `${t} platform-overlay` : t),
             (0, b.m)(d),
             `density-${c}`,
@@ -177,28 +175,27 @@ function x(e) {
                 "visual-refresh": !0,
                 "hardware-acceleration-disabled": !N,
                 "visual-refresh-chat-input": !1,
-                "highlight-mana-buttons": k,
-                "highlight-mana-components": F,
-                "highlight-mana-text": B,
-                "highlight-mana-text-overrides": j,
-                "highlight-void-toggleables": V,
-                "highlight-void-buttons": H,
+                "highlight-mana-buttons": x,
+                "highlight-mana-components": k,
+                "highlight-mana-text": F,
+                "highlight-mana-text-overrides": H,
+                "highlight-void-toggleables": B,
+                "highlight-void-buttons": V,
                 "high-contrast-mode": C,
-                "enlarge-target-size": Y,
-                "mana-badge-refresh": K,
+                "mana-badge-refresh": W,
             },
             i,
         ),
-        X = a.useMemo(() => ({ lang: s, style: $, className: z, focused: u }), [s, $, z, u]);
-    return (0, r.jsx)(G.q.Provider, { value: X, children: R });
+        $ = a.useMemo(() => ({ lang: s, style: Y, className: K, focused: u }), [s, Y, K, u]);
+    return (0, r.jsx)(w.q.Provider, { value: $, children: R });
 }
-var k = n(989324),
-    F = n(116833),
-    B = n(449275),
-    V = n(750506),
-    H = n(730372),
-    j = n(792996);
-function W(e) {
+var x = n(989324),
+    k = n(116833),
+    F = n(449275),
+    B = n(750506),
+    V = n(730372),
+    H = n(792996);
+function j(e) {
     let { windowKey: t, themeOverride: n, children: i } = e,
         s = null != t,
         [u] = a.useState(() => L.Ay.getEnableHardwareAcceleration()),
@@ -212,7 +209,7 @@ function W(e) {
             fontScaleClass: M,
             keyboardModeEnabled: U,
             saturation: w,
-            desaturateUserColors: G,
+            desaturateUserColors: j,
             useForcedColors: W,
             systemForcedColors: Y,
             useReducedMotion: K,
@@ -293,10 +290,10 @@ function W(e) {
                     e && d((e) => e + 1);
                 }
                 !(async function () {
-                    (await (0, k.waitForAllDefaultIntlMessagesLoaded)(), t());
+                    (await (0, x.waitForAllDefaultIntlMessagesLoaded)(), t());
                 })();
-                let n = j.intl.onLocaleChange(t),
-                    i = (0, B.I)(t);
+                let n = H.intl.onLocaleChange(t),
+                    i = (0, F.I)(t);
                 return () => {
                     ((e = !1), n(), i());
                 };
@@ -304,87 +301,87 @@ function W(e) {
             a.useMemo(
                 () => ({
                     i18n: {
-                        CANCEL: j.intl.string(j.t["ETE/oC"]),
-                        BACK: j.intl.string(j.t["13/7kX"]),
-                        NEXT: j.intl.string(j.t.PDTjLN),
-                        SUBMIT: j.intl.string(j.t.geKm7t),
-                        SPINNER_LOADING_LABEL: j.intl.string(j.t.ZTNur7),
-                        BUTTON_LOADING_STARTED_LABEL: j.intl.string(j.t.pfChQr),
-                        BUTTON_LOADING_FINISHED_LABEL: j.intl.string(j.t.SVParY),
-                        CLOSE_BUTTON_LABEL: j.intl.string(j.t.cpT0Cq),
-                        DISMISS_BUTTON_LABEL: j.intl.string(j.t.WAI6xu),
-                        PLAY_BUTTON_LABEL: j.intl.string(j.t.RscU7I),
-                        PAUSE_BUTTON_LABEL: j.intl.string(j.t.ZcgDJX),
-                        NEW: j.intl.string(j.t.y2b7CA),
-                        BETA: j.intl.string(j.t.oW0eUd),
-                        EARLY_ACCESS: j.intl.string(j.t.EYxi0o),
-                        BILLING_TRIAL_FREE_TRIAL_TEXT: j.intl.string(j.t.IBYG5U),
-                        MODAL_DONT_SHOW_AGAIN: j.intl.string(H.default.m3Vfcs),
-                        SEARCH: j.intl.string(j.t["5h0QOP"]),
-                        AUTOCOMPLETE_NO_RESULTS_HEADER: j.intl.string(j.t["4o4z3e"]),
-                        AUTOCOMPLETE_NO_RESULTS_BODY: j.intl.string(j.t.QwSXv8),
-                        LISTBOX_EMPTY_STATE: j.intl.string(H.default.db85vU),
+                        CANCEL: H.intl.string(H.t["ETE/oC"]),
+                        BACK: H.intl.string(H.t["13/7kX"]),
+                        NEXT: H.intl.string(H.t.PDTjLN),
+                        SUBMIT: H.intl.string(H.t.geKm7t),
+                        SPINNER_LOADING_LABEL: H.intl.string(H.t.ZTNur7),
+                        BUTTON_LOADING_STARTED_LABEL: H.intl.string(H.t.pfChQr),
+                        BUTTON_LOADING_FINISHED_LABEL: H.intl.string(H.t.SVParY),
+                        CLOSE_BUTTON_LABEL: H.intl.string(H.t.cpT0Cq),
+                        DISMISS_BUTTON_LABEL: H.intl.string(H.t.WAI6xu),
+                        PLAY_BUTTON_LABEL: H.intl.string(H.t.RscU7I),
+                        PAUSE_BUTTON_LABEL: H.intl.string(H.t.ZcgDJX),
+                        NEW: H.intl.string(H.t.y2b7CA),
+                        BETA: H.intl.string(H.t.oW0eUd),
+                        EARLY_ACCESS: H.intl.string(H.t.EYxi0o),
+                        BILLING_TRIAL_FREE_TRIAL_TEXT: H.intl.string(H.t.IBYG5U),
+                        MODAL_DONT_SHOW_AGAIN: H.intl.string(V.default.m3Vfcs),
+                        SEARCH: H.intl.string(H.t["5h0QOP"]),
+                        AUTOCOMPLETE_NO_RESULTS_HEADER: H.intl.string(H.t["4o4z3e"]),
+                        AUTOCOMPLETE_NO_RESULTS_BODY: H.intl.string(H.t.QwSXv8),
+                        LISTBOX_EMPTY_STATE: H.intl.string(V.default.db85vU),
                         LISTBOX_EMPTY_STATE_WITH_QUERY: (e) =>
-                            j.intl.formatToPlainString(H.default.bPKiId, { query: e }),
-                        KEY_CTRL_A11Y_LABEL: j.intl.string(j.t.jm6v8i),
-                        KEY_CMD_A11Y_LABEL: j.intl.string(j.t.pYkiQq),
-                        KEY_ALT_A11Y_LABEL: j.intl.string(j.t.R2n7d3),
-                        KEY_OPTION_A11Y_LABEL: j.intl.string(j.t.FMYSJY),
-                        KEY_SHIFT: j.intl.string(j.t["L+jWo5"]),
-                        KEY_SHIFT_A11Y_LABEL: j.intl.string(j.t["q+/2+S"]),
-                        KEY_UP_A11Y_LABEL: j.intl.string(j.t.HxzHDb),
-                        KEY_DOWN_A11Y_LABEL: j.intl.string(j.t["a+iRlH"]),
-                        KEY_LEFT_A11Y_LABEL: j.intl.string(j.t.xFjIVC),
-                        KEY_RIGHT_A11Y_LABEL: j.intl.string(j.t["BT3jf/"]),
-                        KEY_PAGEUP: j.intl.string(j.t.VdCWGI),
-                        KEY_PAGEDOWN: j.intl.string(j.t.gpSh3U),
-                        KEY_ANY: j.intl.string(j.t.CkGpcV),
-                        KEY_ENTER: j.intl.string(j.t.SUweGy),
-                        KEY_ENTER_A11Y_LABEL: j.intl.string(j.t.yLNala),
-                        KEY_RETURN_A11Y_LABEL: j.intl.string(j.t.V7nPj0),
-                        KEY_ESCAPE: j.intl.string(j.t.cQmsQF),
-                        KEY_ESCAPE_A11Y_LABEL: j.intl.string(j.t["2qsw5/"]),
-                        KEY_BACKSPACE: j.intl.string(j.t["L+36+h"]),
-                        KEY_BACKSPACE_A11Y_LABEL: j.intl.string(j.t["9c/Ikv"]),
-                        KEY_DELETE_A11Y_LABEL: j.intl.string(j.t.BTFDmq),
-                        DATE_INPUT_OPEN_CALENDAR_LABEL: j.intl.string(H.default.I8kUqR),
-                        CALENDAR_PREVIOUS_MONTH_LABEL: j.intl.string(H.default.raS6yf),
-                        CALENDAR_NEXT_MONTH_LABEL: j.intl.string(H.default["/cp93l"]),
-                        INLINE_NOTICE_GENERIC_ERROR: j.intl.string(j.t["rTU7/z"]),
-                        FEEDBACK_CRITICAL_ICON_A11Y_LABEL: j.intl.string(H.default.uKMqrF),
-                        FEEDBACK_WARNING_ICON_A11Y_LABEL: j.intl.string(H.default["7vL/d/"]),
-                        FEEDBACK_INFO_ICON_A11Y_LABEL: j.intl.string(H.default.BReS7U),
-                        FEEDBACK_POSITIVE_ICON_A11Y_LABEL: j.intl.string(H.default["1MXXPf"]),
+                            H.intl.formatToPlainString(V.default.bPKiId, { query: e }),
+                        KEY_CTRL_A11Y_LABEL: H.intl.string(H.t.jm6v8i),
+                        KEY_CMD_A11Y_LABEL: H.intl.string(H.t.pYkiQq),
+                        KEY_ALT_A11Y_LABEL: H.intl.string(H.t.R2n7d3),
+                        KEY_OPTION_A11Y_LABEL: H.intl.string(H.t.FMYSJY),
+                        KEY_SHIFT: H.intl.string(H.t["L+jWo5"]),
+                        KEY_SHIFT_A11Y_LABEL: H.intl.string(H.t["q+/2+S"]),
+                        KEY_UP_A11Y_LABEL: H.intl.string(H.t.HxzHDb),
+                        KEY_DOWN_A11Y_LABEL: H.intl.string(H.t["a+iRlH"]),
+                        KEY_LEFT_A11Y_LABEL: H.intl.string(H.t.xFjIVC),
+                        KEY_RIGHT_A11Y_LABEL: H.intl.string(H.t["BT3jf/"]),
+                        KEY_PAGEUP: H.intl.string(H.t.VdCWGI),
+                        KEY_PAGEDOWN: H.intl.string(H.t.gpSh3U),
+                        KEY_ANY: H.intl.string(H.t.CkGpcV),
+                        KEY_ENTER: H.intl.string(H.t.SUweGy),
+                        KEY_ENTER_A11Y_LABEL: H.intl.string(H.t.yLNala),
+                        KEY_RETURN_A11Y_LABEL: H.intl.string(H.t.V7nPj0),
+                        KEY_ESCAPE: H.intl.string(H.t.cQmsQF),
+                        KEY_ESCAPE_A11Y_LABEL: H.intl.string(H.t["2qsw5/"]),
+                        KEY_BACKSPACE: H.intl.string(H.t["L+36+h"]),
+                        KEY_BACKSPACE_A11Y_LABEL: H.intl.string(H.t["9c/Ikv"]),
+                        KEY_DELETE_A11Y_LABEL: H.intl.string(H.t.BTFDmq),
+                        DATE_INPUT_OPEN_CALENDAR_LABEL: H.intl.string(V.default.I8kUqR),
+                        CALENDAR_PREVIOUS_MONTH_LABEL: H.intl.string(V.default.raS6yf),
+                        CALENDAR_NEXT_MONTH_LABEL: H.intl.string(V.default["/cp93l"]),
+                        INLINE_NOTICE_GENERIC_ERROR: H.intl.string(H.t["rTU7/z"]),
+                        FEEDBACK_CRITICAL_ICON_A11Y_LABEL: H.intl.string(V.default.uKMqrF),
+                        FEEDBACK_WARNING_ICON_A11Y_LABEL: H.intl.string(V.default["7vL/d/"]),
+                        FEEDBACK_INFO_ICON_A11Y_LABEL: H.intl.string(V.default.BReS7U),
+                        FEEDBACK_POSITIVE_ICON_A11Y_LABEL: H.intl.string(V.default["1MXXPf"]),
                         STEP_INDICATOR: (e, t) =>
-                            j.intl.formatToPlainString(H.default["v2YSk/"], { stepNumber: e, stepCount: t }),
-                        SELECT_PLACEHOLDER: j.intl.string(H.default["A+pfVR"]),
-                        CLEAR_SELECTION: j.intl.string(H.default.JA5C7L),
-                        SELECTED_TAGS_HEADING: j.intl.string(H.default.VMNfsY),
-                        PRESS_DELETE_TO_REMOVE_TAG: j.intl.string(H.default["/Y7vRd"]),
-                        PERCENT_COMPLETE: (e) => j.intl.formatToPlainString(H.default["2L/ygS"], { percent: e }),
-                        TEXT_INPUT_CLEAR: j.intl.string(j.t.VkKicb),
-                        TEXT_INPUT_VIEW_PASSWORD: j.intl.string(j.t.nFzpM5),
-                        TEXT_INPUT_HIDE_PASSWORD: j.intl.string(j.t.Nusip4),
-                        TEXT_INPUT_PASSWORD_VISIBLE: j.intl.string(j.t.agstwg),
-                        TEXT_INPUT_PASSWORD_HIDDEN: j.intl.string(j.t.SHvAer),
-                        CHARACTER_COUNT_LIMIT_REACHED: j.intl.string(j.t.c2Jqed),
+                            H.intl.formatToPlainString(V.default["v2YSk/"], { stepNumber: e, stepCount: t }),
+                        SELECT_PLACEHOLDER: H.intl.string(V.default["A+pfVR"]),
+                        CLEAR_SELECTION: H.intl.string(V.default.JA5C7L),
+                        SELECTED_TAGS_HEADING: H.intl.string(V.default.VMNfsY),
+                        PRESS_DELETE_TO_REMOVE_TAG: H.intl.string(V.default["/Y7vRd"]),
+                        PERCENT_COMPLETE: (e) => H.intl.formatToPlainString(V.default["2L/ygS"], { percent: e }),
+                        TEXT_INPUT_CLEAR: H.intl.string(H.t.VkKicb),
+                        TEXT_INPUT_VIEW_PASSWORD: H.intl.string(H.t.nFzpM5),
+                        TEXT_INPUT_HIDE_PASSWORD: H.intl.string(H.t.Nusip4),
+                        TEXT_INPUT_PASSWORD_VISIBLE: H.intl.string(H.t.agstwg),
+                        TEXT_INPUT_PASSWORD_HIDDEN: H.intl.string(H.t.SHvAer),
+                        CHARACTER_COUNT_LIMIT_REACHED: H.intl.string(H.t.c2Jqed),
                         CHARACTER_COUNT_A11Y_LABEL: (e) =>
-                            j.intl.formatToPlainString(j.t.fR1cof, { remainingCharacters: e }),
-                        MINIMUM_LENGTH_ERROR: (e) => j.intl.formatToPlainString(j.t["62rk1K"], { minLength: e }),
-                        MAXIMUM_LENGTH_ERROR: (e) => j.intl.formatToPlainString(j.t.ICT5S6, { maxLength: e }),
-                        MINIMUM_VALUE_ERROR: (e) => j.intl.formatToPlainString(j.t.ykmNSo, { min: e }),
-                        MAXIMUM_VALUE_ERROR: (e) => j.intl.formatToPlainString(j.t.KiDDCk, { max: e }),
+                            H.intl.formatToPlainString(H.t.fR1cof, { remainingCharacters: e }),
+                        MINIMUM_LENGTH_ERROR: (e) => H.intl.formatToPlainString(H.t["62rk1K"], { minLength: e }),
+                        MAXIMUM_LENGTH_ERROR: (e) => H.intl.formatToPlainString(H.t.ICT5S6, { maxLength: e }),
+                        MINIMUM_VALUE_ERROR: (e) => H.intl.formatToPlainString(H.t.ykmNSo, { min: e }),
+                        MAXIMUM_VALUE_ERROR: (e) => H.intl.formatToPlainString(H.t.KiDDCk, { max: e }),
                         GLOBAL_BANNER_COUNTDOWN_TIME_LEFT: (e) =>
-                            j.intl.formatToPlainString(H.default.ody6zm, { time: e }),
+                            H.intl.formatToPlainString(V.default.ody6zm, { time: e }),
                     },
                     locale: l,
                     theme: t,
                     saturation: n,
-                    defaultLayerContext: V.uY,
+                    defaultLayerContext: B.uY,
                     experiments: { enabledExperiments: i },
                     isWindowFocused: () => r,
                     isMainWindowVisible: () => s,
-                    dynamicGraphicComponents: F.Q,
+                    dynamicGraphicComponents: k.Q,
                 }),
                 [t, n, i, r, s, l, o],
             )
@@ -413,7 +410,7 @@ function W(e) {
             flags: q,
             saturation: w,
             density: Q,
-            children: (0, r.jsx)(x, {
+            children: (0, r.jsx)(G, {
                 lang: _,
                 theme: g,
                 density: Q,
@@ -423,7 +420,7 @@ function W(e) {
                 keyboardModeEnabled: U,
                 mouseMode: X,
                 saturation: w,
-                desaturateUserColors: G,
+                desaturateUserColors: j,
                 useForcedColors: W,
                 systemForcedColors: Y,
                 useReducedMotion: K,

@@ -51,27 +51,17 @@
 
 .iconItem_Wx6SnQ {
     display: none;
-    margin-inline-start: 4px
+    padding: var(--space-4)
 }
 
 .iconItem_Wx6SnQ.alwaysShown_Wx6SnQ {
     display: block
 }
 
-.enlarge-target-size .iconItem_Wx6SnQ {
-    margin-inline-start: 0;
-    padding: var(--space-4)
-}
-
 .containerDefault_Wx6SnQ.selected_Wx6SnQ .iconNoChannelInfo_Wx6SnQ,
 .iconVisibility_Wx6SnQ:focus .iconItem_Wx6SnQ,
 .iconVisibility_Wx6SnQ:focus-within .iconItem_Wx6SnQ {
     display: block
-}
-
-.iconGroupEnlarged_Wx6SnQ {
-    margin-bottom: calc(var(--space-xxs)*-1);
-    margin-top: calc(var(--space-xxs)*-1)
 }
 
 .containerDefault_Wx6SnQ.selected_Wx6SnQ .iconWithChannelInfo_Wx6SnQ {
@@ -109,10 +99,7 @@
 
 .channelInfo_Wx6SnQ {
     display: block;
-    margin-inline-start: 12px
-}
-
-.enlarge-target-size .channelInfo_Wx6SnQ {
+    margin-inline-start: 12px;
     padding-inline-end: var(--space-4)
 }
 
@@ -356,10 +343,7 @@
     align-items: center;
     display: flex;
     flex: 0 0 auto;
-    justify-content: center
-}
-
-.enlarge-target-size .children_TNyK-N {
+    justify-content: center;
     margin-bottom: calc(var(--space-xxs)*-1);
     margin-top: calc(var(--space-xxs)*-1);
     margin-inline-end: calc(var(--space-4)*-1)
@@ -558,4 +542,4 @@
     opacity: 1
 }
 
-/*# sourceMappingURL=f4b2f93f8f92b799.css.map*/
+/*# sourceMappingURL=9e09193efff1ac51.css.map*/

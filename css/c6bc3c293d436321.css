@@ -404,13 +404,8 @@
 }
 
 .addButton_yOdhm_ {
-    display: none;
-    height: 16px;
-    width: 16px
-}
-
-.enlarge-target-size .addButton_yOdhm_ {
     box-sizing: border-box;
+    display: none;
     height: 24px;
     padding: var(--space-4);
     width: 24px
@@ -477,12 +472,11 @@
     top: unset
 }
 
-.wrapper_yOdhm_ {}
-
-.enlarge-target-size .wrapper_yOdhm_ {
+.wrapper_yOdhm_ {
     padding-inline: var(--space-md) calc(var(--space-md) - var(--space-xs) - var(--space-4))
 }
 
+.wrapper_yOdhm_,
 .wrapperStatic_yOdhm_ {}
 
 .clickable_yOdhm_ {
@@ -711,4 +705,4 @@
     background-color: var(--app-frame-border)
 }
 
-/*# sourceMappingURL=3a64350e12df9dc6.css.map*/
+/*# sourceMappingURL=c6bc3c293d436321.css.map*/
