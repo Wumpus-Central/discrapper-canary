@@ -5,6 +5,10 @@
     transition: opacity .2s ease-in-out
 }
 
+.pageContent_r_cyVx :is(h1, h2, h3, h4, h5, h6):focus {
+    outline: none
+}
+
 .upsellOnTop_r_cyVx {
     opacity: .4;
     pointer-events: none;
@@ -48,83 +52,6 @@
     background-color: var(--text-brand)
 }
 
-.container_Relppt {
-    border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-border), var(--shadow-high);
-    padding: 16px
-}
-
-.close_Relppt {
-    color: var(--interactive-text-default);
-    cursor: pointer;
-    inset-inline-end: 16px;
-    position: absolute;
-    top: 16px
-}
-
-.close_Relppt:hover {
-    color: var(--interactive-text-active)
-}
-
-.stepHeader_Relppt {
-    font-size: 14px;
-    font-weight: var(--font-weight-medium);
-    margin-bottom: 8px;
-    text-transform: none
-}
-
-.header_Relppt {
-    margin-bottom: 16px
-}
-
-.items_Relppt {
-    flex-direction: column;
-    margin-bottom: 16px;
-    margin-top: 8px
-}
-
-.item_Relppt,
-.items_Relppt {
-    display: flex;
-    gap: 8px
-}
-
-.item_Relppt {
-    align-items: center;
-    background-color: var(--background-base-lower);
-    border-radius: var(--radius-sm);
-    padding: 8px
-}
-
-.iconContainer_Relppt {
-    align-items: center;
-    background-color: var(--background-base-lowest);
-    border-radius: 48px;
-    display: flex;
-    flex-shrink: 0;
-    height: 40px;
-    justify-content: center;
-    width: 40px
-}
-
-.channelIcon_Relppt {
-    color: var(--interactive-text-default)
-}
-
-.onboardingStepText_Relppt {
-    display: flex;
-    flex-direction: column;
-    gap: 2px
-}
-
-.inlineText_Relppt {
-    display: inline
-}
-
-.button_Relppt {
-    margin-top: 16px
-}
-
 .container_Mzv_GO {
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow-border), var(--shadow-high);
@@ -145,6 +72,10 @@
     inset-inline-start: 0;
     position: absolute;
     width: 400px
+}
+
+.educationUpsell_Mzv_GO :is(h1, h2, h3, h4, h5, h6):focus {
+    outline: none
 }
 
 .educationUpsellArrow_Mzv_GO {
@@ -507,4 +438,4 @@ input::-webkit-outer-spin-button {
     box-shadow: var(--elevation-low)
 }
 
-/*# sourceMappingURL=06b5e7bfb12aa894.css.map*/
+/*# sourceMappingURL=b5ea190acc13cab1.css.map*/

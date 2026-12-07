@@ -9206,13 +9206,13 @@ let ol = {
                     a.e(22865),
                     a.e(185661),
                     a.e(57358),
-                    a.e(722765),
+                    a.e(542071),
                     a.e(156912),
                     a.e(754596),
                     a.e(191601),
                     a.e(232e3),
                     a.e(21486),
-                    a.e(304419),
+                    a.e(269473),
                     a.e(45268),
                     a.e(291532),
                     a.e(3069),
@@ -9346,7 +9346,7 @@ let ol = {
                     a.e(694529),
                     a.e(303807),
                     a.e(995210),
-                    a.e(899032),
+                    a.e(719873),
                     a.e(317699),
                     a.e(204309),
                     a.e(772238),
@@ -9413,7 +9413,7 @@ let ol = {
             return () => (0, r.jsx)(e, { entry: i, requestId: "mock-request-123" });
         },
         AddQuestionsContextMenu: async () => {
-            let { AddQuestionsContextMenu: e } = await Promise.all([a.e(242517), a.e(722765), a.e(11810)]).then(
+            let { AddQuestionsContextMenu: e } = await Promise.all([a.e(242517), a.e(542071), a.e(11810)]).then(
                     a.bind(a, 892921),
                 ),
                 t = Object.values(nS.A.getGuilds())[0];

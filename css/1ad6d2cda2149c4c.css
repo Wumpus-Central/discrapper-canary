@@ -362,4 +362,81 @@
     background-color: var(--card-background-default)
 }
 
-/*# sourceMappingURL=0c452eeb62e65ae2.css.map*/
+.container_Relppt {
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-border), var(--shadow-high);
+    padding: 16px
+}
+
+.close_Relppt {
+    color: var(--interactive-text-default);
+    cursor: pointer;
+    inset-inline-end: 16px;
+    position: absolute;
+    top: 16px
+}
+
+.close_Relppt:hover {
+    color: var(--interactive-text-active)
+}
+
+.stepHeader_Relppt {
+    font-size: 14px;
+    font-weight: var(--font-weight-medium);
+    margin-bottom: 8px;
+    text-transform: none
+}
+
+.header_Relppt {
+    margin-bottom: 16px
+}
+
+.items_Relppt {
+    flex-direction: column;
+    margin-bottom: 16px;
+    margin-top: 8px
+}
+
+.item_Relppt,
+.items_Relppt {
+    display: flex;
+    gap: 8px
+}
+
+.item_Relppt {
+    align-items: center;
+    background-color: var(--background-base-lower);
+    border-radius: var(--radius-sm);
+    padding: 8px
+}
+
+.iconContainer_Relppt {
+    align-items: center;
+    background-color: var(--background-base-lowest);
+    border-radius: 48px;
+    display: flex;
+    flex-shrink: 0;
+    height: 40px;
+    justify-content: center;
+    width: 40px
+}
+
+.channelIcon_Relppt {
+    color: var(--interactive-text-default)
+}
+
+.onboardingStepText_Relppt {
+    display: flex;
+    flex-direction: column;
+    gap: 2px
+}
+
+.inlineText_Relppt {
+    display: inline
+}
+
+.button_Relppt {
+    margin-top: 16px
+}
+
+/*# sourceMappingURL=1ad6d2cda2149c4c.css.map*/
