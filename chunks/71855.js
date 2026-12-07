@@ -60,14 +60,27 @@ n.d(
                 h = r.useMemo(() => u === A.fg.OSX && "rtl" === f.Ay.getSystemUIDirection(), [u]),
                 T = r.useRef(null),
                 S = r.useRef(null),
-                N = r.useCallback((e) => {
-                    T.current?.style.setProperty(
-                        "--custom-title-bar-trailing-width",
-                        `${e.borderBoxSize[0].inlineSize}px`,
-                    );
-                }, []);
+                N = r.useRef(0),
+                C = r.useCallback((e) => {
+                    ((N.current = e), T.current?.style.setProperty("--custom-title-bar-trailing-width", `${e}px`));
+                }, []),
+                O = r.useCallback(
+                    (e) => {
+                        let t = e.borderBoxSize[0].inlineSize;
+                        t > N.current && C(t);
+                    },
+                    [C],
+                );
             return (
-                (0, o.g)(S, N, [], { enabled: c, fireOnMount: !0 }),
+                (0, o.g)(S, O, [], { enabled: c, fireOnMount: !0 }),
+                r.useEffect(() => {
+                    if (!c) return;
+                    let e = () => {
+                        let e = S.current;
+                        null != e && C(e.getBoundingClientRect().width);
+                    };
+                    return (window.addEventListener("resize", e), () => window.removeEventListener("resize", e));
+                }, [c, C]),
                 (0, i.jsxs)("div", {
                     ref: T,
                     className: s()(I.M0, { [I.CP]: h, [I.L_]: (0, A.xl)() }, d),
