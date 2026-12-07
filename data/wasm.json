@@ -171,22 +171,19 @@
     ]
   },
   "wasm": {
-    "asset": "30bf78c2649be5fb.wasm",
-    "toolchain": [
-      "walrus 0.27.2",
-      "wasm-bindgen 0.2.129 (165586f85)"
-    ],
+    "asset": "77d5b4e9a629191d.wasm",
+    "toolchain": [],
     "exports": [
-      "parse",
-      "parseLossless"
+      "tree_sitter_lean",
+      "tree_sitter_lean_external_scanner_create",
+      "tree_sitter_lean_external_scanner_deserialize",
+      "tree_sitter_lean_external_scanner_destroy",
+      "tree_sitter_lean_external_scanner_scan",
+      "tree_sitter_lean_external_scanner_serialize"
     ],
     "models": [],
     "events": [],
-    "fields": [
-      "before_block",
-      "cannot_be_a_base",
-      "run_ends"
-    ],
+    "fields": [],
     "logs": []
   }
 }
