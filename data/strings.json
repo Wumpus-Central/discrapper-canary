@@ -2362,6 +2362,7 @@
   "hBB85/": "You can change this later.",
   "bU7R0/": "Please login and resend the link.",
   "nFzpM5": "View Password",
+  "VRczbQ": "{count, plural,=0 {No mention suggestions}one {# mention suggestion available}other {# mention suggestions available}",
   "uEky42": "Get {count, number} more matching emoji with Nitro",
   "xPaO3o": "Lift off with Discord Nitro to use animated and custom emoji on any server. [Learn more](Learn more)",
   "4i2v6v": "Lift off with Discord Nitro to use animated and custom emoji on any server.",
