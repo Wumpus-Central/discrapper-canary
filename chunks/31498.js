@@ -162,19 +162,19 @@ class p extends l.EventEmitter {
         let A = c.eK.getSetting();
         d.allowSoundmoji = d.allowSoundmoji ? A : d.allowSoundmoji;
         let { results: I, metadata: b } = S.queryResults(this.props.channel, this.props.guild, y, d, E),
-            v = 0;
-        for (let e of Object.values(I)) Array.isArray(e) && (v += e.length);
+            N = 0;
+        for (let e of Object.values(I)) Array.isArray(e) && (N += e.length);
         l && y.length > 0 && y !== this.state.query?.queryText && (0, s.AR)(x, d);
-        let N = !0 === I.isLoading,
-            k = this.shouldShow(v, N, S),
-            T = this.state.selectedIndex;
-        (!k || N ? (T = null) : null != T && T >= v && (T = v - 1),
-            k && !this.state.isVisible && (0, s.uA)(x, this.props.channel, b),
+        let v = !0 === I.isLoading,
+            T = this.shouldShow(N, v, S),
+            k = this.state.selectedIndex;
+        (!T || v ? (k = null) : null != k && k >= N && (k = N - 1),
+            T && !this.state.isVisible && (0, s.uA)(x, this.props.channel, b),
             this.endGameSearchSessionIfLeaving(x),
             this.setState({
-                query: { type: x, typeInfo: S, queryText: y, results: I, resultCount: v, options: d, isLoading: N },
-                isVisible: k,
-                selectedIndex: T,
+                query: { type: x, typeInfo: S, queryText: y, results: I, resultCount: N, options: d, isLoading: v },
+                isVisible: T,
+                selectedIndex: k,
                 hadInitialResults: !0,
                 isInitialAfterError: !0 !== this.state.hadInitialResults && (e?.[0].error ?? !1),
             }));

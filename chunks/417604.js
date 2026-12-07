@@ -171,8 +171,8 @@ function E(e) {
             hasAddedPaymentSourceThisSession: I,
             applyWalletBalance: y,
             previewApplyWalletBalance: A,
-            setApplyWalletBalance: P,
-            setCheckoutCurrency: v,
+            setApplyWalletBalance: v,
+            setCheckoutCurrency: P,
             checkoutPaymentSources: x,
             dropdownPaymentSources: _,
             storeGiftCardWallet: T,
@@ -193,13 +193,13 @@ function E(e) {
         N = E ? T : null,
         j = b ? null : N,
         [R, O] = l.useState(null),
-        L = null != N && i === N.id,
-        M = l.useMemo(
+        M = null != N && i === N.id,
+        L = l.useMemo(
             () =>
                 null != R ? R : d({ giftCardWallet: null, dropdownPaymentSources: _, subscriptionPaymentSourceId: f }),
             [_, f, R],
         ),
-        k = l.useMemo(() => (L ? M : (i ?? null)), [M, L, i]),
+        k = l.useMemo(() => (M ? L : (i ?? null)), [L, M, i]),
         w = l.useMemo(
             () => ({
                 checkoutPaymentSources: x,
@@ -237,23 +237,23 @@ function E(e) {
         ),
         { giftCardCurrency: U } = (0, u.h)(),
         G = l.useCallback(() => {
-            null != U && v(U);
-        }, [U, v]),
+            null != U && P(U);
+        }, [U, P]),
         F = l.useCallback(
             (e) => {
                 if (e && null != N) {
                     (i !== N.id && O(i ?? null), G(), a(N.id));
                     return;
                 }
-                a(M);
+                a(L);
             },
-            [a, N, i, M, G],
+            [a, N, i, L, G],
         ),
         B = l.useCallback(
             (e) => {
-                (e && G(), P(e));
+                (e && G(), v(e));
             },
-            [P, G],
+            [v, G],
         ),
         {
             walletCoversSubtotal: H,
@@ -265,20 +265,20 @@ function E(e) {
         Z = null != K && K > 0,
         q = null != K && K <= 0,
         z = (y ?? A) === !0,
-        Q = null != f && null != N && f === N.id,
-        $ = (0, r.t4)((e) => e.getWalletSettlesCheckoutAlone({ isSplitPaymentMode: b, walletCoversTotal: W }));
+        $ = null != f && null != N && f === N.id,
+        Q = (0, r.t4)((e) => e.getWalletSettlesCheckoutAlone({ isSplitPaymentMode: b, walletCoversTotal: W }));
     (l.useEffect(() => {
         if (b && null != N) {
-            if ($) {
+            if (Q) {
                 null == i && a(N.id);
                 return;
             }
-            L && a(M);
+            M && a(L);
         }
-    }, [b, N, $, L, i, M, a]),
+    }, [b, N, Q, M, i, L, a]),
         l.useEffect(() => {
-            !Q && V && !H && L && a(M);
-        }, [Q, V, H, L, a, M]));
+            !$ && V && !H && M && a(L);
+        }, [$, V, H, M, a, L]));
     let J = l.useMemo(
         () =>
             null == N
@@ -294,21 +294,21 @@ function E(e) {
                     }
                   : {
                         giftCardWallet: N,
-                        checked: L,
+                        checked: M,
                         onChange: F,
                         loading: Y,
                         disabled: !Y && !H,
                         disabledTooltip: Y || H ? void 0 : p.intl.string(h.default.ccWIdu),
                     },
-        [N, b, z, B, L, F, H, Y, q, Z],
+        [N, b, z, B, M, F, H, Y, q, Z],
     );
     return {
         giftCardsEnabled: E,
         dropdownPaymentSources: _,
         dropdownPaymentSourceId: k,
         giftCardWallet: N,
-        isGiftCardCreditsChecked: L,
-        isSubscriptionPaidByWallet: Q,
+        isGiftCardCreditsChecked: M,
+        isSubscriptionPaidByWallet: $,
         handleGiftCardCreditsToggle: F,
         handleDropdownPaymentSourceChange: D,
         giftCardCheckboxProps: J,

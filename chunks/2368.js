@@ -63,9 +63,9 @@ function E(e, t, n, l) {
                             m.lastIndex = p.index + 1;
                             continue;
                         }
-                        if (v(c, { path: x, offset: p.index }, r)) continue;
+                        if (N(c, { path: x, offset: p.index }, r)) continue;
                         let i = (0, a.p)(p[0], n, l);
-                        null != i && N(e, l, t[0], i)
+                        null != i && v(e, l, t[0], i)
                             ? S.push({ index: p.index, length: p[0].length, node: i })
                             : (m.lastIndex = p.index + 1);
                     }
@@ -117,7 +117,7 @@ function C(e, t, n, l) {
         } else if (h.cv.isElement(o) && e.isVoid(o)) {
             let i = h.PW.child(r, t),
                 u = { path: h.PW.child(i, 0), offset: 0 };
-            (n || (null != l && v(a, u, l))) &&
+            (n || (null != l && N(a, u, l))) &&
                 (d.b.voidToText(e, (0, c.IQ)(o, { mode: "plain", preventEmojiSurrogates: !0 }), i), (s = !0));
         }
     }
@@ -203,7 +203,7 @@ function A(e, t, n, l) {
             default:
                 continue;
         }
-        if (!N(e, n, t[0], h)) continue;
+        if (!v(e, n, t[0], h)) continue;
         let p = (0, u.Q)(e, i, l.serializedChildren, m.start),
             g = (0, u.Q)(e, i, l.serializedChildren, m.start + m.text.length);
         (d.b.textToVoid(e, h, { anchor: p, focus: g }), (r = !0));
@@ -220,7 +220,7 @@ function b(e, t) {
     for (let [e, t] of l) (n.set(I(t), i), (i += h.l5.isText(e) ? e.text.length : 1));
     return n;
 }
-function v(e, t, n) {
+function N(e, t, n) {
     if (null == e) return !1;
     let l = e.get(I(t.path));
     if (null != l) l += t.offset;
@@ -237,7 +237,7 @@ function v(e, t, n) {
     }
     return !1;
 }
-function N(e, t, n, l) {
+function v(e, t, n, l) {
     if (e.chatInputType.markdown?.disableMentions === !0 && p.has(l.type)) return !1;
     if ("applicationCommandOption" !== n.type) return !0;
     switch (n.optionType) {

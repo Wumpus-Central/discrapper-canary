@@ -1,8 +1,8 @@
 var l = n(477900),
     i = n(582128),
     r = n(503698),
-    s = n.n(r),
-    a = n(435558),
+    a = n.n(r),
+    s = n(435558),
     o = n(451988),
     u = n(939249),
     c = n(866665),
@@ -11,8 +11,8 @@ var l = n(477900),
     p = n(893007),
     g = n(218429),
     f = n(964486),
-    A = n(461782),
-    h = n(24898),
+    h = n(461782),
+    A = n(24898),
     x = n(40056),
     v = n(792996),
     E = n(950183),
@@ -25,7 +25,7 @@ function I(e) {
 }
 let S = i.memo(function (e) {
     let { mirror: t = !1, streamId: n, paused: r } = e,
-        { onActive: S, onPreventIdle: b, onAllowIdle: y } = i.useContext(A.k3),
+        { onActive: S, onPreventIdle: b, onAllowIdle: y } = i.useContext(h.k3),
         {
             enabled: _,
             zoomLevel: N,
@@ -86,7 +86,7 @@ let S = i.memo(function (e) {
             },
             [U],
         ),
-        J = h.Ay.getVideoComponent(),
+        J = A.Ay.getVideoComponent(),
         ee = i.useMemo(() => {
             let e = null != G.current ? G.current.clientWidth : 1,
                 t = null != G.current ? G.current.clientHeight : 1,
@@ -95,8 +95,8 @@ let S = i.memo(function (e) {
                 i = 0.5 - V.x / (e * N),
                 r = 0.5 - V.y / (t * N);
             return {
-                "--custom-zoom-indicator-left": `${100 * (0, a.clamp)(i - n / 2, 0, 1 - n)}%`,
-                "--custom-zoom-indicator-top": `${100 * (0, a.clamp)(r - l / 2, 0, 1 - l)}%`,
+                "--custom-zoom-indicator-left": `${100 * (0, s.clamp)(i - n / 2, 0, 1 - n)}%`,
+                "--custom-zoom-indicator-top": `${100 * (0, s.clamp)(r - l / 2, 0, 1 - l)}%`,
                 "--custom-zoom-indicator-width": `${100 * n}%`,
                 "--custom-zoom-indicator-height": `${100 * l}%`,
                 "--custom-zoom-indicator-transition":
@@ -135,7 +135,7 @@ let S = i.memo(function (e) {
     }),
     _ && null != n)
         ? (0, l.jsxs)("div", {
-              className: s()(C.ne, { [C.Ge]: O || $ }),
+              className: a()(C.ne, { [C.Ge]: O || $ }),
               onMouseEnter: B,
               onMouseLeave: K,
               onClick: j,
@@ -157,7 +157,7 @@ let S = i.memo(function (e) {
                               onMouseUp: q,
                               children: [
                                   (0, l.jsx)(J, {
-                                      className: s()(C.BZ, { [E.mirror]: t }),
+                                      className: a()(C.BZ, { [E.mirror]: t }),
                                       streamId: n,
                                       paused: r,
                                       reportContainerResized: !1,

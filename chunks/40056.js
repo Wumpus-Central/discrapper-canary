@@ -1,8 +1,8 @@
 var l = n(477900),
     i = n(582128),
     r = n(435558),
-    s = n(451988),
-    a = n(964486),
+    a = n(451988),
+    s = n(964486),
     o = n(652896),
     u = n(834757),
     c = n(290863),
@@ -46,18 +46,18 @@ let p = { x: 0, y: 0 },
             share_application_id: i,
         });
     }, 2e3),
-    A = i.memo(function (e) {
+    h = i.memo(function (e) {
         let { streamKey: t, minZoom: n = 1, maxZoom: o = 5, children: u } = e,
             [c, d] = i.useState(n),
-            [m, A] = i.useState(!1),
-            [h, x] = i.useState(!1),
+            [m, h] = i.useState(!1),
+            [A, x] = i.useState(!1),
             [v, E] = i.useState(!1),
             [C, j] = i.useState(!1),
             [I, S] = i.useState(16 / 9),
             [b, y] = i.useState({ x: 0, y: 0 }),
             _ = i.useRef(null),
             N = i.useRef(null);
-        (0, a.l0)(() => {
+        (0, s.l0)(() => {
             N.current?.stop();
         });
         let w = i.useCallback(
@@ -66,24 +66,24 @@ let p = { x: 0, y: 0 },
                     let n = t ?? c,
                         l = _.current.clientWidth,
                         i = _.current.clientHeight,
-                        s = (l * (n - 1)) / 2,
-                        a = (i * (n - 1)) / 2;
-                    return { x: (0, r.clamp)(e.x, -s, s), y: (0, r.clamp)(e.y, -a, a) };
+                        a = (l * (n - 1)) / 2,
+                        s = (i * (n - 1)) / 2;
+                    return { x: (0, r.clamp)(e.x, -a, a), y: (0, r.clamp)(e.y, -s, s) };
                 },
                 [c],
             ),
             R = i.useCallback(
                 (e, l, i) => {
-                    let a = (0, r.clamp)(e, n, o);
-                    if (null == l || a === c) return;
-                    A(!0);
-                    let u = a / c;
-                    (y((e) => w({ x: (e.x - l.x) * u + l.x, y: (e.y - l.y) * u + l.y }, a)),
-                        d(a),
-                        f(a, i, t),
-                        null == N.current && (N.current = new s.Ep()),
+                    let s = (0, r.clamp)(e, n, o);
+                    if (null == l || s === c) return;
+                    h(!0);
+                    let u = s / c;
+                    (y((e) => w({ x: (e.x - l.x) * u + l.x, y: (e.y - l.y) * u + l.y }, s)),
+                        d(s),
+                        f(s, i, t),
+                        null == N.current && (N.current = new a.Ep()),
                         N.current.start(2e3, () => {
-                            A(!1);
+                            h(!1);
                         }));
                 },
                 [w, o, n, t, c],
@@ -96,8 +96,8 @@ let p = { x: 0, y: 0 },
                     maxZoom: o,
                     setZoomLevel: d,
                     isZooming: m,
-                    setIsZooming: A,
-                    isDragging: h,
+                    setIsZooming: h,
+                    isDragging: A,
                     setIsDragging: x,
                     isWheeling: v,
                     setIsWheeling: E,
@@ -111,7 +111,7 @@ let p = { x: 0, y: 0 },
                     wrapperRef: _,
                     clampPanOffset: w,
                 }),
-                [w, R, h, C, v, m, o, n, b, I, c],
+                [w, R, A, C, v, m, o, n, b, I, c],
             );
         return (0, l.jsx)(g.Provider, { value: k, children: u });
     });
@@ -120,7 +120,7 @@ n.d(
     {},
     {
         Ay: function (e) {
-            return e.enableZoom ? (0, l.jsx)(A, { ...e }) : e.children;
+            return e.enableZoom ? (0, l.jsx)(h, { ...e }) : e.children;
         },
         e9: g,
         qd: p,

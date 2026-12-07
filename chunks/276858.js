@@ -18,15 +18,15 @@ var l = n(477900),
     I = n(676230),
     y = n(818348),
     A = n(400400);
-let P = [g.pn.PAYMENT_ELEMENT],
-    v = [
+let v = [g.pn.PAYMENT_ELEMENT],
+    P = [
         g.pn.PAYPAL_INFORMATION,
         g.pn.VENMO_INFORMATION,
         g.pn.CASH_APP_INFORMATION,
         g.pn.EPS_INFORMATION,
         g.pn.PRZELEWY24_INFORMATION,
     ],
-    x = new Set([g.pn.PAYMENT_ELEMENT, ...v]);
+    x = new Set([g.pn.PAYMENT_ELEMENT, ...P]);
 function _(e) {
     let {
             step: t,
@@ -52,9 +52,9 @@ function _(e) {
             excludeBodySpacing: T,
         } = i.useMemo(
             () => ({
-                shouldShowPaymentElement: P.includes(t),
+                shouldShowPaymentElement: v.includes(t),
                 shouldShowAddressElement: t === g.pn.ADDRESS,
-                excludeBodySpacing: v.includes(t),
+                excludeBodySpacing: P.includes(t),
             }),
             [t],
         ),
@@ -109,7 +109,7 @@ n.d(
     t,
     {},
     {
-        Ky: v,
+        Ky: P,
         _i: function (e) {
             let { onSetupError: t, ...n } = e,
                 { layout: i, compact: a } = (0, c.EH)(),
@@ -147,16 +147,16 @@ n.d(
                 c = i.useRef(null),
                 d = i.useRef(null),
                 [f, I] = i.useState(!1),
-                [A, P] = i.useState(!1),
-                v = o === g.pn.CREDIT_CARD_INFORMATION || o === g.pn.PAYMENT_ELEMENT,
-                [_, T] = i.useState(v ? y.he.CARD : null),
+                [A, v] = i.useState(!1),
+                P = o === g.pn.CREDIT_CARD_INFORMATION || o === g.pn.PAYMENT_ELEMENT,
+                [_, T] = i.useState(P ? y.he.CARD : null),
                 [N, j] = i.useState(!1),
                 [R, O] = i.useState(void 0),
-                L = (function (e) {
+                M = (function (e) {
                     let { step: t, paymentElementSelectedType: n } = e;
                     return x.has(t) || (t === g.pn.ADDRESS && null != n);
                 })({ step: t, paymentElementSelectedType: _ }),
-                M = i.useCallback(() => {
+                L = i.useCallback(() => {
                     O(Date.now().toString());
                 }, []);
             i.useEffect(() => {
@@ -170,7 +170,7 @@ n.d(
                             (s && null != l && l.log("PaymentElements onChange event:", e), I(e.complete), T(t));
                         },
                         onReady: () => {
-                            P(!0);
+                            v(!0);
                         },
                         wallets: w,
                     }),
@@ -269,7 +269,7 @@ n.d(
                 T(null);
             }, []);
             return {
-                shouldRenderPaymentElement: L,
+                shouldRenderPaymentElement: M,
                 stripePaymentElementProps: D,
                 stripeAddressElementProps: U,
                 stripeElementsRef: c,
@@ -281,7 +281,7 @@ n.d(
                 returnToPaymentElementStep: F,
                 onBackFromPaymentElement: B,
                 addressElementKey: R,
-                remountAddressElement: M,
+                remountAddressElement: L,
                 clearAddressElement: G,
             };
         },

@@ -926,13 +926,13 @@ class e3 {
 (n(393431), n(532706), n(42231), n(232424), n(949626), n(767709), n(65162), n(938796), n(508300));
 var e6 = n(284009),
     e5 = n.n(e6);
-let e8 = (0, B.mj)({
+let e4 = (0, B.mj)({
     name: "2026-04-voice-gateway-protocol-version",
     kind: "user",
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var e4 = n(111162),
+var e8 = n(111162),
     e7 = n(927813);
 function e9() {}
 var te =
@@ -1101,7 +1101,7 @@ class to extends N.A {
             }, tt)));
         let e = (function (e) {
                 let { location: t, supportsSfuUpdate: n } = e;
-                return n && e8.getConfig({ location: t }).enabled ? 10 : 9;
+                return n && e4.getConfig({ location: t }).enabled ? 10 : 9;
             })({ location: "RTCControlSocket", supportsSfuUpdate: eg.Ay.supports(q.O5.UDP_ENDPOINT_UPDATE) }),
             t = (this.webSocket = new WebSocket(`${this.url}?v=${e}`));
         ((t.binaryType = "arraybuffer"),
@@ -1123,7 +1123,7 @@ class to extends N.A {
                 if (
                     (this.emit("receive-message", i, a),
                     r && (this.lastRecvSeqNum = r),
-                    e4.default.isLoggingGatewayEvents)
+                    e8.default.isLoggingGatewayEvents)
                 )
                     if (a instanceof Uint8Array) {
                         let e = [...a].map((e) => e.toString(16).padStart(2, "0")).join("");
@@ -1290,7 +1290,7 @@ class to extends N.A {
             n = this.webSocket;
         if (null == n || n.readyState !== WebSocket.OPEN) return;
         let i = JSON.stringify({ op: e, d: t });
-        (e4.default.isLoggingGatewayEvents && this.logger.info(`<~ ${i}`), this.emit("send-message", e, t));
+        (e8.default.isLoggingGatewayEvents && this.logger.info(`<~ ${i}`), this.emit("send-message", e, t));
         try {
             n.send(i);
         } catch (e) {}
@@ -3544,8 +3544,8 @@ function t5(e, t) {
     let { accumulated: n, lastValue: i } = t ?? { accumulated: 0, lastValue: 0 };
     return { accumulated: i > e ? n + e : n + (e - i), lastValue: e };
 }
-var t8 = n(753070),
-    t4 = n(396574),
+var t4 = n(753070),
+    t8 = n(396574),
     t7 = n(792996);
 let t9 = /^https/.test("https:") ? "wss:" : "ws:",
     ne = null;
@@ -4797,7 +4797,7 @@ class nl extends N.A {
                 ...this.getExtraConnectionOptions(),
             });
         ((this._mediaEngineConnectDuration = (0, O.tB)() - c),
-            (0, eK.HZ)() && !t4.PF && ez.A.captureMessage("Browser does not support Unified Plan"),
+            (0, eK.HZ)() && !t8.PF && ez.A.captureMessage("Browser does not support Unified Plan"),
             u.setUseElectronVideo(l.supports(q.O5.ELECTRON_VIDEO)),
             this.context === q.x.STREAM &&
                 this.isStreamSender() &&
@@ -4810,7 +4810,7 @@ class nl extends N.A {
                 let { height: t, framerate: n, videoCodec: i } = e,
                     r = t > 0 && t <= 720,
                     a = n <= 30;
-                if (t === t8.on.RESOLUTION_1080 && n === t8.kn.FPS_30) {
+                if (t === t4.on.RESOLUTION_1080 && n === t4.kn.FPS_30) {
                     let e = (0, F.A)("RTCConnection", eV.default.getCurrentUser(), this.guildId);
                     if (e?.maxBitrate != null) return e.maxBitrate;
                 }
@@ -4825,7 +4825,7 @@ class nl extends N.A {
             this.context === q.x.STREAM && "streamer" === this.getVoiceParticipantType())
         ) {
             let e = (0, F.A)("RTCConnection", eV.default.getCurrentUser(), this.guildId);
-            u.setFakeGoLiveEncodePixelCount(e?.maxResolution === t8.on.RESOLUTION_1080 ? 921600 : null);
+            u.setFakeGoLiveEncodePixelCount(e?.maxResolution === t4.on.RESOLUTION_1080 ? 921600 : null);
         }
         if (eg.Ay.supports(q.O5.IMAGE_QUALITY_MEASUREMENT)) {
             let { enabled: e } = ee.getConfig({ location: "RTCConnection" }),

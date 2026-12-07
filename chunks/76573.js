@@ -3438,7 +3438,7 @@ class e5 extends O.G {
     constructor() {
         super("discord_protos.users.v1.PerkConfig", [
             { no: 1, name: "source", kind: "enum", repeat: 1, T: () => ["discord_protos.users.v1.PerkSource", er] },
-            { no: 2, name: "increased_file_upload_size", kind: "message", oneof: "kind", T: () => e4 },
+            { no: 2, name: "increased_file_upload_size", kind: "message", oneof: "kind", T: () => e7 },
             { no: 3, name: "increased_guild_limit", kind: "message", oneof: "kind", T: () => te },
             { no: 4, name: "display_name_styles", kind: "message", oneof: "kind", T: () => tn },
             { no: 5, name: "client_themes", kind: "message", oneof: "kind", T: () => tr },
@@ -3467,7 +3467,7 @@ class e5 extends O.G {
                 case 2:
                     r.kind = {
                         oneofKind: "increasedFileUploadSize",
-                        increasedFileUploadSize: e4.internalBinaryRead(
+                        increasedFileUploadSize: e7.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -3516,7 +3516,7 @@ class e5 extends O.G {
             t.join();
         }
         ("increasedFileUploadSize" === e.kind.oneofKind &&
-            e4.internalBinaryWrite(e.kind.increasedFileUploadSize, t.tag(2, S.O0.LengthDelimited).fork(), n).join(),
+            e7.internalBinaryWrite(e.kind.increasedFileUploadSize, t.tag(2, S.O0.LengthDelimited).fork(), n).join(),
             "increasedGuildLimit" === e.kind.oneofKind &&
                 te.internalBinaryWrite(e.kind.increasedGuildLimit, t.tag(3, S.O0.LengthDelimited).fork(), n).join(),
             "displayNameStyles" === e.kind.oneofKind &&
@@ -3529,8 +3529,8 @@ class e5 extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e8 = new e5();
-class e7 extends O.G {
+let e4 = new e5();
+class e8 extends O.G {
     constructor() {
         super("discord_protos.users.v1.PerkConfigIncreasedFileUploadSize", [
             { no: 1, name: "max_size", kind: "scalar", T: 4 },
@@ -3566,7 +3566,7 @@ class e7 extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e4 = new e7();
+let e7 = new e8();
 class e9 extends O.G {
     constructor() {
         super("discord_protos.users.v1.PerkConfigIncreasedGuildLimit", [
@@ -3752,7 +3752,7 @@ class tl extends O.G {
     constructor() {
         super("discord_protos.users.v1.Perks", [
             { no: 1, name: "active_perks_bitmask", kind: "scalar", repeat: 1, T: 4 },
-            { no: 2, name: "config_by_perk", kind: "map", K: 13, V: { kind: "message", T: () => e8 } },
+            { no: 2, name: "config_by_perk", kind: "map", K: 13, V: { kind: "message", T: () => e4 } },
             { no: 3, name: "rules_version", kind: "scalar", T: 13 },
             { no: 4, name: "updated_at", kind: "message", T: () => L.D },
         ]);
@@ -3807,7 +3807,7 @@ class tl extends O.G {
                     a = t.uint32();
                     break;
                 case 2:
-                    s = e8.internalBinaryRead(t, t.uint32(), n);
+                    s = e4.internalBinaryRead(t, t.uint32(), n);
                     break;
                 default:
                     throw new globalThis.Error(
@@ -3815,7 +3815,7 @@ class tl extends O.G {
                     );
             }
         }
-        e[a ?? 0] = s ?? e8.create();
+        e[a ?? 0] = s ?? e4.create();
     }
     internalBinaryWrite(e, t, n) {
         if (e.activePerksBitmask.length) {
@@ -3826,7 +3826,7 @@ class tl extends O.G {
         for (let i of Object.keys(e.configByPerk))
             (t.tag(2, S.O0.LengthDelimited).fork().tag(1, S.O0.Varint).uint32(parseInt(i)),
                 t.tag(2, S.O0.LengthDelimited).fork(),
-                e8.internalBinaryWrite(e.configByPerk[i], t, n),
+                e4.internalBinaryWrite(e.configByPerk[i], t, n),
                 t.join().join());
         (0 !== e.rulesVersion && t.tag(3, S.O0.Varint).uint32(e.rulesVersion),
             e.updatedAt && L.D.internalBinaryWrite(e.updatedAt, t.tag(4, S.O0.LengthDelimited).fork(), n).join());

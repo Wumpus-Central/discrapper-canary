@@ -26,12 +26,12 @@ function b(e) {
         : (0, l.jsxs)("div", {
               className: I.Uo,
               children: [
-                  (0, l.jsx)(v, {
+                  (0, l.jsx)(N, {
                       slateEditor: t,
                       markdownSyntax: "bold",
                       children: (0, l.jsx)(u.BoldIcon, { size: "md", color: "currentColor", className: s()(I.Kk, i) }),
                   }),
-                  (0, l.jsx)(v, {
+                  (0, l.jsx)(N, {
                       slateEditor: t,
                       markdownSyntax: "italics",
                       children: (0, l.jsx)(c.ItalicIcon, {
@@ -40,7 +40,7 @@ function b(e) {
                           className: s()(I.Kk, i),
                       }),
                   }),
-                  (0, l.jsx)(v, {
+                  (0, l.jsx)(N, {
                       slateEditor: t,
                       markdownSyntax: "underline",
                       children: (0, l.jsx)(d.UnderlineIcon, {
@@ -49,7 +49,7 @@ function b(e) {
                           className: s()(I.Kk, i),
                       }),
                   }),
-                  (0, l.jsx)(v, {
+                  (0, l.jsx)(N, {
                       slateEditor: t,
                       markdownSyntax: "strikethrough",
                       children: (0, l.jsx)(h.StrikethroughIcon, {
@@ -60,7 +60,7 @@ function b(e) {
                   }),
                   (0, l.jsx)("div", { className: s()(I.yF, r) }),
                   !n?.disableBlockQuotes &&
-                      (0, l.jsx)(N, {
+                      (0, l.jsx)(v, {
                           slateEditor: t,
                           blockType: "blockQuote",
                           children: (0, l.jsx)(m.QuoteIcon, {
@@ -70,7 +70,7 @@ function b(e) {
                           }),
                       }),
                   !n?.disableInlineCode &&
-                      (0, l.jsx)(v, {
+                      (0, l.jsx)(N, {
                           slateEditor: t,
                           markdownSyntax: "inlineCode",
                           children: (0, l.jsx)(f.AngleBracketsIcon, {
@@ -81,7 +81,7 @@ function b(e) {
                               className: s()(I.Kk, i),
                           }),
                       }),
-                  (0, l.jsx)(v, {
+                  (0, l.jsx)(N, {
                       slateEditor: t,
                       markdownSyntax: "spoiler",
                       children: (0, l.jsx)(p.EyeIcon, { size: "md", color: "currentColor", className: s()(I.Kk, i) }),
@@ -89,7 +89,7 @@ function b(e) {
               ],
           });
 }
-function v(e) {
+function N(e) {
     let { slateEditor: t, markdownSyntax: n, children: i } = e,
         r = !1;
     if (t?.selection != null) {
@@ -123,7 +123,7 @@ function v(e) {
         }),
     });
 }
-function N(e) {
+function v(e) {
     let { blockType: t, slateEditor: n, children: i } = e,
         r = null != n ? C.VW.getCurrentBlock(n) : null,
         s = null != r && C.AS.isType(r[0], t);
@@ -221,33 +221,33 @@ n.d(
                         y: Math.max(n.current?.getBoundingClientRect()?.y ?? 0, Math.min(u.y, s.y)),
                     };
                 }, [n, c, t]),
-                [A, v] = i.useState(0),
-                [N, k] = i.useState(0);
+                [A, N] = i.useState(0),
+                [v, T] = i.useState(0);
             if (
                 (i.useLayoutEffect(() => {
                     if (null == y || null == E || null == u.current) return;
                     let e = u.current.getBoundingClientRect();
-                    (k(e.width / 2), v(e.height + 12));
+                    (T(e.width / 2), N(e.height + 12));
                 }, [y, E]),
                 null == y || null == E)
             )
                 return null;
-            let T = t();
-            return null == T
+            let k = t();
+            return null == k
                 ? null
                 : (0, l.jsx)(x.Ay, {
                       children: (0, l.jsx)("div", {
                           id: "slate-toolbar",
                           ref: u,
                           className: I.KE,
-                          style: { top: E - A, left: y - N },
+                          style: { top: E - A, left: y - v },
                           onMouseDown: (e) => {
                               (e.preventDefault(), e.stopPropagation());
                           },
                           onMouseUp: (e) => {
                               e.stopPropagation();
                           },
-                          children: (0, l.jsx)(b, { slateEditor: T, options: r }),
+                          children: (0, l.jsx)(b, { slateEditor: k, options: r }),
                       }),
                   });
         },

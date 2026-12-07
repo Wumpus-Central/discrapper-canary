@@ -14,7 +14,7 @@ t.d(
     {
         A: function (e) {
             let { fieldId: l, label: t, help: d, labelsInput: c = !0, optional: f = !1, status: m } = e,
-                { labelId: h, markId: g, helpId: p } = o(l);
+                { labelId: h, markId: p, helpId: g } = o(l);
             return (0, n.jsxs)("div", {
                 className: u.R_,
                 children: [
@@ -32,7 +32,7 @@ t.d(
                             f
                                 ? (0, n.jsx)(a.E, {
                                       tag: "span",
-                                      id: g,
+                                      id: p,
                                       variant: "body-xs/normal",
                                       color: "text-muted",
                                       children: s.intl.string(i.default["3q5CYS"]),
@@ -43,7 +43,7 @@ t.d(
                     }),
                     null != d && "" !== d
                         ? (0, n.jsx)("div", {
-                              id: p,
+                              id: g,
                               children: (0, n.jsx)(r.A, {
                                   text: d,
                                   variant: "body-sm/normal",

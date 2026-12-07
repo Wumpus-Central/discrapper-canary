@@ -32,7 +32,7 @@ function A(e) {
         ],
     });
 }
-function P(e) {
+function v(e) {
     let { closePopout: t, onSelectEmoji: n } = e;
     return (0, h.G)("gift_emoji")
         ? (0, l.jsx)(C.A, {
@@ -81,7 +81,7 @@ n.d(
                 onRequestClose: () => u(!1),
                 renderPopout: (e) => {
                     let { closePopout: t } = e;
-                    return (0, l.jsx)(P, { closePopout: t, onSelectEmoji: C });
+                    return (0, l.jsx)(v, { closePopout: t, onSelectEmoji: C });
                 },
                 children: () =>
                     (0, l.jsx)(d.D, {

@@ -30,10 +30,10 @@ n.d(
                     disableThemedBackground: g = !1,
                 } = e,
                 [I, y] = i.useState(r ?? m),
-                [A, P] = i.useState((0, c.x7)(I)),
-                v = i.useRef(!1);
+                [A, v] = i.useState((0, c.x7)(I)),
+                P = i.useRef(!1);
             function x(e, t, l) {
-                t !== I && (y(t), P(l), n(t));
+                t !== I && (y(t), v(l), n(t));
             }
             function _() {
                 return new Promise((e) => {
@@ -42,12 +42,12 @@ n.d(
             }
             return (
                 i.useEffect(() => {
-                    v.current = !0;
+                    P.current = !0;
                 }, []),
                 i.useEffect(() => {
                     if (void 0 === r) {
                         let e = (0, c.x7)(m);
-                        (y(m), P(e));
+                        (y(m), v(e));
                     }
                 }, [r, m]),
                 (0, l.jsx)("div", {
@@ -69,12 +69,12 @@ n.d(
                                         richValue: A,
                                         type: u.oU.CUSTOM_GIFT,
                                         onBlur: () => {
-                                            v.current = !1;
+                                            P.current = !1;
                                         },
                                         onFocus: () => {
-                                            v.current = !0;
+                                            P.current = !0;
                                         },
-                                        focused: v.current,
+                                        focused: P.current,
                                         onSubmit: _,
                                         disableThemedBackground: g,
                                     }),

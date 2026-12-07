@@ -1,4 +1,4 @@
-n.d(t, { A: () => G });
+n.d(t, { A: () => W });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -21,10 +21,10 @@ var l = n(477900),
     A = n(105330),
     I = n(265431),
     b = n(151596),
-    v = n(861382),
-    N = n(355622),
-    k = n(339200),
-    T = n(696451),
+    N = n(861382),
+    v = n(355622),
+    T = n(339200),
+    k = n(696451),
     j = n(576705),
     _ = n(351906),
     R = n(287809),
@@ -37,34 +37,34 @@ var l = n(477900),
 let U = new Map([["thread", new Set(["name"])]]);
 var V = n(5867),
     F = n(940169);
-function G(e) {
+function W(e) {
     var t;
     let n,
-        { ref: r, ...G } = e,
-        { channel: W, type: B, editorHeight: K, onVisibilityChange: H, editorScrollerRef: z, barsHeight: q } = G,
+        { ref: r, ...W } = e,
+        { channel: G, type: B, editorHeight: K, onVisibilityChange: H, editorScrollerRef: z, barsHeight: q } = W,
         Q = (0, g.GV)(),
-        $ = (0, o.bG)([E.A], () => E.A.getGuild(W.guild_id) ?? null, [W.guild_id]),
+        $ = (0, o.bG)([E.A], () => E.A.getGuild(G.guild_id) ?? null, [G.guild_id]),
         Z = i.useRef(null),
         [X, Y, J] = (function (e, t, n) {
             let { channel: l, type: r } = e,
                 [s, a] = i.useState(() => (0, O.Ur)()),
                 u = (0, I.A)(),
-                c = (0, o.bG)([T.Ay, R.default], () => {
+                c = (0, o.bG)([k.Ay, R.default], () => {
                     let e = R.default.getCurrentUser();
-                    return (null != l.guild_id && null != e ? T.Ay.getMember(l.guild_id, e.id)?.isPending : null) ?? !1;
+                    return (null != l.guild_id && null != e ? k.Ay.getMember(l.guild_id, e.id)?.isPending : null) ?? !1;
                 }),
                 { canMentionEveryone: d, hidePersonalInformation: h } = (0, o.cf)(
                     [j.A, _.A],
                     () => ({
                         canMentionEveryone:
-                            l.isPrivate() || c || r === N.oU.RULES_INPUT || j.A.can(M.xBc.MENTION_EVERYONE, l),
+                            l.isPrivate() || c || r === v.oU.RULES_INPUT || j.A.can(M.xBc.MENTION_EVERYONE, l),
                         hidePersonalInformation: _.A.hidePersonalInformation,
                     }),
                     [l, r, c],
                 ),
-                { activeCommand: m, activeCommandOption: f } = (0, o.cf)([v.A], () => ({
-                    activeCommand: v.A.getActiveCommand(l.id),
-                    activeCommandOption: v.A.getActiveOption(l.id),
+                { activeCommand: m, activeCommandOption: f } = (0, o.cf)([N.A], () => ({
+                    activeCommand: N.A.getActiveCommand(l.id),
+                    activeCommandOption: N.A.getActiveOption(l.id),
                 })),
                 p = i.useMemo(
                     () =>
@@ -121,7 +121,7 @@ function G(e) {
                 x = e.editorRef.current?.getCurrentWord(),
                 S = e.editorRef.current?.getSlateEditor(),
                 y = null;
-            null != S && (y = k.VW.getSelectedParentOfType(S, O.mk)?.[0] ?? null);
+            null != S && (y = T.VW.getSelectedParentOfType(S, O.mk)?.[0] ?? null);
             let E = {
                     ...e,
                     navigator: g,
@@ -131,9 +131,9 @@ function G(e) {
                     canMentionUsers: r.users?.allowMentioning ?? !1,
                     canMentionEveryone: d,
                     hidePersonalInformation: h,
-                    hideMentionDescription: r === N.oU.RULES_INPUT,
+                    hideMentionDescription: r === v.oU.RULES_INPUT,
                     emojiIntention:
-                        r === N.oU.RULES_INPUT
+                        r === v.oU.RULES_INPUT
                             ? D.EmojiIntention.COMMUNITY_CONTENT
                             : p
                               ? D.EmojiIntention.NO_CUSTOM_EMOJI
@@ -178,7 +178,7 @@ function G(e) {
                 }, [A, s.query?.typeInfo]),
                 [s, A, g]
             );
-        })({ ...G, guild: $ }, r, Z),
+        })({ ...W, guild: $ }, r, Z),
         ee = B.autocomplete?.forceChatLayer ? y.Ay : S.Ay,
         et = i.useMemo(() => {
             if (!X.isVisible || X.query?.type !== C.DB.MENTIONS) return null;
@@ -190,7 +190,7 @@ function G(e) {
                 }) ?? []
             );
         }, [X.isVisible, X.query]);
-    ((t = W.guild_id),
+    ((t = G.guild_id),
         (n = (0, x.A)(t)),
         i.useEffect(() => {
             null == et ? n.cancel() : n(et);
@@ -201,11 +201,11 @@ function G(e) {
         ei = (0, o.bG)(
             [h.Ay],
             () => {
-                let e = h.Ay.getSelfEmbeddedActivityForChannel(W.id),
+                let e = h.Ay.getSelfEmbeddedActivityForChannel(G.id),
                     t = h.Ay.getActivityPanelMode();
-                return (0, d.AX)(W) && null != e && (0, m.H)(e.location) === W.id && t === V.Gd.PANEL;
+                return (0, d.AX)(G) && null != e && (0, m.H)(e.location) === G.id && t === V.Gd.PANEL;
             },
-            [W],
+            [G],
         ),
         er = i.useMemo(
             () =>
@@ -225,7 +225,7 @@ function G(e) {
         X.query.typeInfo.renderResults({
             results: X.query.results,
             selectedIndex: X.selectedIndex,
-            channel: W,
+            channel: G,
             guild: $,
             query: X.query.queryText,
             options: X.query.options,
@@ -233,7 +233,7 @@ function G(e) {
             onClick: (e) => Y.onResultClick(e),
         }) ?? null;
     if (null == es) return null;
-    let ea = { [F.pK]: null == el, [F.YB]: null != el, [F.sQ]: null == el && "bottom" === G.position, [F.mO]: ei },
+    let ea = { [F.pK]: null == el, [F.YB]: null != el, [F.sQ]: null == el && "bottom" === W.position, [F.mO]: ei },
         eo = 490;
     null != el && (eo = B.autocomplete?.small ? 200 : X.query?.type === C.DB.EMOJIS_AND_STICKERS ? 490 : 245);
     let eu = Math.max(K, z?.current?.clientHeight ?? 0),
@@ -270,10 +270,10 @@ function G(e) {
     return null != el
         ? (0, l.jsx)(ee, {
               children: (0, l.jsx)(c.Q, {
-                  targetRef: G.targetRef,
+                  targetRef: W.targetRef,
                   overrideTargetRect: el,
                   positionKey: er,
-                  position: G.position ?? "top",
+                  position: W.position ?? "top",
                   align: "left",
                   spacing: 8,
                   autoInvert: !0,

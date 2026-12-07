@@ -19,8 +19,8 @@ var i = n(503698),
     I = n(417360),
     y = n(759625),
     A = n(2242),
-    P = n(792996),
-    v = n(631907),
+    v = n(792996),
+    P = n(631907),
     x = n(200791);
 n.d(
     t,
@@ -33,19 +33,19 @@ n.d(
                 u = n.role_benefits.benefits.filter(E.B1).slice(0, null === o.length ? 4 : 3),
                 p = (0, I.A)(u).slice(0, null === o.length ? 4 : 3);
             return (0, l.jsxs)("div", {
-                className: v.RP,
+                className: P.RP,
                 children: [
                     (0, l.jsx)(d.D, {
-                        className: v.RS,
+                        className: P.RS,
                         variant: "heading-xl/semibold",
                         color: "text-default",
-                        children: P.intl.format(P.t["1HIsTk"], { serverName: r?.name }),
+                        children: v.intl.format(v.t["1HIsTk"], { serverName: r?.name }),
                     }),
                     (0, l.jsx)(c.E, {
-                        className: v.sT,
+                        className: P.sT,
                         variant: "body-md/normal",
                         color: "text-default",
-                        children: P.intl.format(P.t.oi3gip, { tier: n.name }),
+                        children: v.intl.format(v.t.oi3gip, { tier: n.name }),
                     }),
                     p.length > 0 &&
                         (0, l.jsxs)(l.Fragment, {
@@ -53,11 +53,11 @@ n.d(
                                 (0, l.jsx)(c.E, {
                                     variant: "body-xs/normal",
                                     color: "text-default",
-                                    className: v.n2,
-                                    children: P.intl.string(P.t.w0CQ01),
+                                    className: P.n2,
+                                    children: v.intl.string(v.t.w0CQ01),
                                 }),
                                 (0, l.jsx)("div", {
-                                    className: v.M3,
+                                    className: P.M3,
                                     children: p.map((e) =>
                                         (0, l.jsx)(y.A, { benefit: e, guildId: i, onClick: () => t(!0) }, (0, E.nh)(e)),
                                     ),
@@ -72,30 +72,30 @@ n.d(
                                 (0, l.jsx)(c.E, {
                                     variant: "body-xs/medium",
                                     color: "text-default",
-                                    className: v.n2,
-                                    children: P.intl.string(P.t["6Y1FLi"]),
+                                    className: P.n2,
+                                    children: v.intl.string(v.t["6Y1FLi"]),
                                 }),
                                 (0, l.jsxs)("div", {
-                                    className: v.DI,
+                                    className: P.DI,
                                     children: [
                                         (0, l.jsx)(m.A, {
                                             emojiId: e.id,
                                             emojiName: e.name,
                                             animated: e.animated ?? !1,
-                                            className: v.mp,
+                                            className: P.mp,
                                         }),
                                         (0, l.jsxs)("div", {
                                             children: [
                                                 (0, l.jsx)(c.E, {
                                                     variant: "body-md/medium",
                                                     color: "text-strong",
-                                                    className: v.cC,
-                                                    children: P.intl.string(P.t.PrKk4n),
+                                                    className: P.cC,
+                                                    children: v.intl.string(v.t.PrKk4n),
                                                 }),
                                                 (0, l.jsx)(c.E, {
                                                     color: "interactive-text-default",
                                                     variant: "body-sm/normal",
-                                                    children: P.intl.format(P.t["2ICUkG"], { count: o.length }),
+                                                    children: v.intl.format(v.t["2ICUkG"], { count: o.length }),
                                                 }),
                                             ],
                                         }),
@@ -106,10 +106,10 @@ n.d(
                     })(),
                     (0, l.jsx)("div", {
                         "data-button-hoisted-classname-wrapper": !0,
-                        className: v.EJ,
+                        className: P.EJ,
                         children: (0, l.jsx)(s.$, {
                             variant: "primary",
-                            text: P.intl.string(P.t["Ph+ecI"]),
+                            text: v.intl.string(v.t["Ph+ecI"]),
                             onClick: () => t(!0),
                         }),
                     }),
@@ -129,26 +129,26 @@ n.d(
                     return null == e && i !== h.pn.CONFIRM
                         ? null
                         : null == e
-                          ? (0, l.jsx)("div", { className: v.gI })
-                          : (0, l.jsx)("img", { src: e, alt: "", className: v.F0 });
+                          ? (0, l.jsx)("div", { className: P.gI })
+                          : (0, l.jsx)("img", { src: e, alt: "", className: P.F0 });
                 })();
             return (0, l.jsxs)("div", {
-                className: r()(v.N1, { [x.G]: null != d, [v.TP]: c || null == d }),
+                className: r()(P.N1, { [x.G]: null != d, [P.TP]: c || null == d }),
                 children: [
                     d,
                     (function () {
                         if (i !== h.pn.CONFIRM) return null;
                         let e = null == n.image_asset ? void 0 : (0, f.YE)(n.application_id, n.image_asset, 80);
                         return (0, l.jsx)("div", {
-                            className: v.z9,
-                            children: (0, l.jsx)("img", { src: e, alt: "", className: v.ah }),
+                            className: P.z9,
+                            children: (0, l.jsx)("img", { src: e, alt: "", className: P.ah }),
                         });
                     })(),
                     (0, l.jsx)(o.D, {
-                        className: v.G3,
+                        className: P.G3,
                         onClick: () => t(!1),
-                        "aria-label": P.intl.string(P.t.cpT0Cq),
-                        children: (0, l.jsx)(u.XSmallIcon, { size: "md", color: "currentColor", className: v.ut }),
+                        "aria-label": v.intl.string(v.t.cpT0Cq),
+                        children: (0, l.jsx)(u.XSmallIcon, { size: "md", color: "currentColor", className: P.ut }),
                     }),
                 ],
             });

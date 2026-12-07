@@ -25,8 +25,8 @@ function E(e) {
         _ = (0, u.vM)(t);
     if (null == _) return null;
     let g = (0, l.Kj)(r),
-        { name: p, rarity: m } = _,
-        { color: T } = (0, u.ag)(m),
+        { name: p, rarity: T } = _,
+        { color: m } = (0, u.ag)(T),
         f = (0, s.M)(E) ? C : A,
         N = (g.size - g.offset - 2 * g.stroke) * 0.8,
         I = g.size - g.stroke,
@@ -39,7 +39,7 @@ function E(e) {
         children: [
             (0, i.jsx)("div", {
                 className: h.r5,
-                children: (0, i.jsx)(a.TrophyIcon, { size: "custom", color: n ? T : f.trophy, width: N, height: N }),
+                children: (0, i.jsx)(a.TrophyIcon, { size: "custom", color: n ? m : f.trophy, width: N, height: N }),
             }),
             !n &&
                 (0, i.jsx)("div", {
@@ -48,7 +48,7 @@ function E(e) {
                     children: (0, i.jsx)(o.LockIcon, { size: "custom", color: f.locked, ...S }),
                 }),
             n &&
-                m === u.md.LEGENDARY &&
+                T === u.md.LEGENDARY &&
                 (0, i.jsx)("div", { className: h.dq, style: O, children: (0, i.jsx)(d.A, { className: h.ox, ...S }) }),
         ],
     });

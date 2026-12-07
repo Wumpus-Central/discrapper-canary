@@ -5,12 +5,12 @@ function c() {
     return (arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : n.A.getNativeStorefrontCountry(), {});
 }
 function o() {
-    let { payment_gateway: t, country_code: e } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : c();
-    return null != t ? `${t}:${e ?? ""}` : "";
+    let { payment_gateway: e, country_code: t } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : c();
+    return null != e ? `${e}:${t ?? ""}` : "";
 }
 (r(652215),
     r.d(
-        e,
+        t,
         {},
         {
             Kd: o,

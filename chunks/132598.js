@@ -112,8 +112,8 @@ let S = l.memo(function () {
 var _ = n(35425),
     b = n(309010),
     j = n(181079),
-    v = n(794412),
-    G = n(834730),
+    G = n(794412),
+    v = n(834730),
     y = n(276293),
     R = n(646514),
     M = n(983851),
@@ -128,7 +128,7 @@ function V() {
     let e = l.useCallback(() => {
         (0, D.A)({ source: "favorites_empty_sidebar" });
     }, []);
-    return (0, i.jsx)(G.E, {
+    return (0, i.jsx)(v.E, {
         variant: "body-sm/medium",
         color: "text-muted",
         children: P.intl.format(O.default.LyZZLX, { onClick: e }),
@@ -249,7 +249,7 @@ function ee(e) {
                                                   (async function (e) {
                                                       let t = await (0, q.pk)(e);
                                                       null != t &&
-                                                          (await (0, v.nR)({
+                                                          (await (0, G.nR)({
                                                               channelIds: [t],
                                                               categoryName: P.intl.string(P.t.OGiMXJ),
                                                               source: "suggestions",
@@ -285,7 +285,7 @@ function en(e) {
                 n &&
                 (async function () {
                     try {
-                        await (0, v.Nz)();
+                        await (0, G.Nz)();
                     } catch {
                         return;
                     }

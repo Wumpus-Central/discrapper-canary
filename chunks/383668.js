@@ -21,8 +21,8 @@ let c = /(`[^`]*`|\[[^\]]*\]\((?:[^()]|\([^()]*\))*\)|<[^>\s]+>)/g,
     f = /\bhttps?:\/\/[^\s<]+/gi,
     m = /[.,!?;:"'\]]$/,
     h = /^(?:[^()\s\\]|\([^()\s\\]*\))+$/,
-    g = /^https?:\/\/(?:www\.)?([^/?#:]+)/i;
-function p(e, l) {
+    p = /^https?:\/\/(?:www\.)?([^/?#:]+)/i;
+function g(e, l) {
     return e.split(l).length - 1;
 }
 function v(e) {
@@ -41,11 +41,11 @@ function v(e) {
                               : e.replace(f, (e) => {
                                     let l = (function (e) {
                                             let l = e;
-                                            for (; m.test(l) || (l.endsWith(")") && p(l, ")") > p(l, "("));)
+                                            for (; m.test(l) || (l.endsWith(")") && g(l, ")") > g(l, "("));)
                                                 l = l.slice(0, -1);
                                             return l;
                                         })(e),
-                                        t = g.exec(l)?.[1];
+                                        t = p.exec(l)?.[1];
                                     return null != t && h.test(l) ? `[${t}](${l})${e.slice(l.length)}` : e;
                                 }),
                       )

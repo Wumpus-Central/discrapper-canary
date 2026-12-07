@@ -29,7 +29,7 @@ n.d(
                 })),
                 y = g || I ? r.pn.REVIEW : r.pn.ADD_PAYMENT_STEPS,
                 A = i.useCallback(() => t(y), [t, y]),
-                P = i.useMemo(
+                v = i.useMemo(
                     () =>
                         n === s.X.CUSTOM_STEP_BODY
                             ? p()
@@ -41,11 +41,11 @@ n.d(
                               }),
                     [n, p, h, C, f],
                 ),
-                v = i.useMemo(() => ({ ...E, onClick: A, text: d.intl.string(d.t.XiOHRX) }), [E, A]);
+                P = i.useMemo(() => ({ ...E, onClick: A, text: d.intl.string(d.t.XiOHRX) }), [E, A]);
             return (0, l.jsxs)(l.Fragment, {
                 children: [
-                    (0, l.jsx)(a.dZ, { children: P }),
-                    (0, l.jsx)(a.UX, { children: (0, l.jsx)(o.cy, { onBackClick: S, primaryCTAButtonProps: v }) }),
+                    (0, l.jsx)(a.dZ, { children: v }),
+                    (0, l.jsx)(a.UX, { children: (0, l.jsx)(o.cy, { onBackClick: S, primaryCTAButtonProps: P }) }),
                 ],
             });
         },

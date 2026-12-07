@@ -1,4 +1,4 @@
-n.exports = {
+t.exports = {
     wx: "header_nlOah7",
     $J: "linkButton_nlOah7",
     xU: "linkTextContainer_nlOah7",

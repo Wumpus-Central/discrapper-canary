@@ -1,4 +1,4 @@
-n.d(t, { PL: () => J, kO: () => Q, r3: () => $ });
+n.d(t, { PL: () => J, kO: () => $, r3: () => Q });
 var l = n(477900),
     i = n(582128),
     r = n(166532),
@@ -72,8 +72,8 @@ function y() {
     });
 }
 var A = n(164636),
-    P = n(339048),
-    v = n(428644),
+    v = n(339048),
+    P = n(428644),
     x = n(86379),
     _ = n(500597),
     T = n(590180),
@@ -82,7 +82,7 @@ var A = n(164636),
     j = n(430993),
     R = n(969951),
     O = n(599062);
-function L() {
+function M() {
     let { refreshCategories: e } = (0, R.A)();
     return (0, l.jsxs)(l.Fragment, {
         children: [
@@ -91,7 +91,7 @@ function L() {
         ],
     });
 }
-var M = n(534479),
+var L = n(534479),
     k = n(121005),
     w = n(800471),
     D = n(169801),
@@ -137,11 +137,11 @@ function q(e) {
               : t(r.pn.REVIEW);
     }, [C, d, t, s, h, m, n, a, u]),
     C)
-        ? (0, l.jsx)(M.A, {})
+        ? (0, l.jsx)(L.A, {})
         : d
           ? (0, l.jsx)(_.oO, {})
           : null != S
-            ? (0, l.jsx)(L, {})
+            ? (0, l.jsx)(M, {})
             : null;
 }
 function z(e) {
@@ -176,7 +176,7 @@ function z(e) {
         T = (0, D.A)({ isGift: y, skuId: s }),
         N = !S || !g || I || !a,
         j = (0, A.bG)([U.A], () => U.A.applicationIdsFetched.has(Z.tv));
-    (0, v.A)(
+    (0, P.A)(
         "Payment Modal",
         N,
         5,
@@ -190,7 +190,7 @@ function z(e) {
     );
     let R = (0, Y.t4)((e) => e.getIsInOneStepSubscriptionCheckout({ isTrial: T }));
     return (i.useEffect(() => {
-        (j || (0, P.LM)(Z.tv),
+        (j || (0, v.LM)(Z.tv),
             N ||
                 E ||
                 (null == p || d
@@ -208,13 +208,13 @@ function z(e) {
                     : t(r.pn.ADD_PAYMENT_STEPS, { emitPaymentFlowLoadedEvent: !0, trackedFromStep: p })));
     }, [d, p, h, u, E, j, C, N, t, f, s, o, T, c, y, R, n]),
     N)
-        ? (0, l.jsx)(M.A, {})
+        ? (0, l.jsx)(L.A, {})
         : E
           ? (0, l.jsx)(_.oO, {})
           : null;
 }
-let Q = { key: null, renderStep: (e) => (0, l.jsx)(q, { ...e }), options: { modalSizeGetter: () => "md" } },
-    $ = { key: null, renderStep: (e) => (0, l.jsx)(z, { ...e }) },
+let $ = { key: null, renderStep: (e) => (0, l.jsx)(q, { ...e }), options: { modalSizeGetter: () => "md" } },
+    Q = { key: null, renderStep: (e) => (0, l.jsx)(z, { ...e }) },
     J = [
         { key: r.pn.AWAITING_PURCHASE_TOKEN_AUTH, renderStep: () => (0, l.jsx)(y, {}) },
         { key: r.pn.AWAITING_AUTHENTICATION, renderStep: () => (0, l.jsx)(c, {}), options: { renderHeader: !0 } },

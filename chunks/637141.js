@@ -18,8 +18,8 @@ var l = n(477900),
     I = n(818348),
     y = n(792996),
     A = n(60498),
-    P = n(227906),
-    v = n(632815);
+    v = n(227906),
+    P = n(632815);
 let x = "***@***.***",
     _ = new C.YS({ id: m.a, brand: h.Ay.Types.UNKNOWN, type: g.hes.CARD });
 function T(e, t, n) {
@@ -63,8 +63,8 @@ function T(e, t, n) {
             brand: h.Ay.Types.GIFT_CARD,
             label:
                 null != n
-                    ? y.intl.formatToPlainString(P.default["Jz6+Oj"], { amount: n })
-                    : y.intl.string(P.default["/FQWfA"]),
+                    ? y.intl.formatToPlainString(v.default["Jz6+Oj"], { amount: n })
+                    : y.intl.string(v.default["/FQWfA"]),
         };
     else if (e instanceof C.IE) return { brand: h.Ay.Types.PIX, label: y.intl.string(y.t.JG3WQU) };
     else if (e instanceof C.WV) return { brand: h.Ay.Types.PIX, label: y.intl.string(y.t.JkKNss) };
@@ -86,14 +86,14 @@ n.d(
                     hidePersonalInformation: u,
                     onChange: h,
                     onPaymentSourceAdd: S,
-                    isTrial: P = !1,
+                    isTrial: v = !1,
                     disabled: x = !1,
                     dropdownLoading: N,
                     paymentGatewayRestrictions: j,
                     newPaymentMethodOptionLabel: R,
                     defaultPaymentSourceId: O,
-                    tooltipText: L,
-                    resolvePaymentSourceOptions: M,
+                    tooltipText: M,
+                    resolvePaymentSourceOptions: L,
                     addPaymentSourceVariant: k,
                     addPaymentSourceText: w,
                 } = e,
@@ -132,7 +132,7 @@ n.d(
                         ),
                         g = 0 === n.length,
                         I = null != l ? [l] : [],
-                        P = [...I, ...n, ...(h ? [_] : [])].map((e, t) => {
+                        v = [...I, ...n, ...(h ? [_] : [])].map((e, t) => {
                             if (e instanceof p.A) {
                                 let t,
                                     { brand: n, label: l } = T(e.source, a, S);
@@ -156,7 +156,7 @@ n.d(
                             }
                             return { key: t, value: e.value, label: e.label };
                         }),
-                        v = i.useMemo(() => {
+                        P = i.useMemo(() => {
                             let e = t;
                             if (null == e && null != u && u.length > 0) {
                                 let t = n.filter((e) => u.includes(e.paymentGateway));
@@ -176,9 +176,9 @@ n.d(
                             }
                         },
                         prependOptions: I,
-                        paymentSourceOptions: P,
-                        paymentSource: i.useMemo(() => n.find((e) => e.id === v), [n, v]),
-                        selectedPaymentSourceId: v,
+                        paymentSourceOptions: v,
+                        paymentSource: i.useMemo(() => n.find((e) => e.id === P), [n, P]),
+                        selectedPaymentSourceId: P,
                     };
                 })({
                     selectedPaymentSourceId: t,
@@ -211,18 +211,18 @@ n.d(
                         }
                     }
                     return null;
-                })({ isTrial: P, selectedPaymentSource: G, paymentSources: n, defaultPaymentSourceId: O }),
+                })({ isTrial: v, selectedPaymentSource: G, paymentSources: n, defaultPaymentSourceId: O }),
                 W = i.useMemo(() => {
                     let e = F.map((e) => {
                         let { label: t, brand: n, ...l } = e;
                         return { id: null != l.key ? `${l.key}` : l.value, label: t ?? "", icon: n ?? void 0, ...l };
                     });
-                    return null != M ? M(e) : e;
-                }, [F, M]),
+                    return null != L ? L(e) : e;
+                }, [F, L]),
                 V = i.useMemo(() => (null != S ? S : () => {}), [S]);
             if (N)
                 return (0, l.jsx)("div", {
-                    className: v.h,
+                    className: P.h,
                     children: (0, l.jsx)(s.y, { type: s.y.Type.PULSING_ELLIPSIS }),
                 });
             if (D) return (0, l.jsx)(b, { onClick: S, disabled: x, variant: k, text: w });
@@ -235,7 +235,7 @@ n.d(
                 newPaymentMethodOptionLabel: R,
                 noticeMessage: H,
             });
-            return null != L ? (0, l.jsx)(o.m, { asContainer: !0, text: L, children: Y }) : Y;
+            return null != M ? (0, l.jsx)(o.m, { asContainer: !0, text: M, children: Y }) : Y;
         },
         Sm: T,
     },

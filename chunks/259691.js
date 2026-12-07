@@ -10,8 +10,8 @@ var n = t(477900),
     f = t(161431),
     m = t(407653),
     h = t(800284),
-    g = t(258576),
-    p = t(792996),
+    p = t(258576),
+    g = t(792996),
     v = t(587041);
 t.d(
     l,
@@ -21,7 +21,7 @@ t.d(
             let { attachmentId: l } = e,
                 t = a.useContext(c.Fu),
                 r = (0, f.Od)(t, l),
-                x = r?.name ?? p.intl.string(g.default.ff9Q4C),
+                x = r?.name ?? g.intl.string(p.default.ff9Q4C),
                 b = (0, n.jsxs)(n.Fragment, {
                     children: [(0, n.jsx)(m.A, { projectId: t, file: r, className: v.xn }), x],
                 });
@@ -43,7 +43,7 @@ t.d(
                               location: "ConjureChat",
                           });
                       },
-                      "aria-label": p.intl.formatToPlainString(g.default.GtNukg, { name: r.name }),
+                      "aria-label": g.intl.formatToPlainString(p.default.GtNukg, { name: r.name }),
                       children: b,
                   })
                 : (0, n.jsx)("span", { className: v.Pq, children: b });

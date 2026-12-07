@@ -62,8 +62,8 @@ n.d(
                 [m, C] = l.useState(!0),
                 [y, _] = l.useState([]),
                 { createSetupIntentDeduped: E } = (0, o.x)(),
-                [g, S] = l.useState([]),
-                { customPaymentMethods: I, customPaymentMethodIdsToSourceTypes: A } = l.useMemo(
+                [g, I] = l.useState([]),
+                { customPaymentMethods: S, customPaymentMethodIdsToSourceTypes: A } = l.useMemo(
                     () => ({
                         customPaymentMethods: (0, c.Dd)(y),
                         customPaymentMethodIdsToSourceTypes: y.reduce(
@@ -84,7 +84,7 @@ n.d(
                         }
                         (_(l),
                             i(n),
-                            S(
+                            I(
                                 null != r && Array.isArray(r)
                                     ? r
                                     : ((e = ["pix", "card"]),
@@ -110,14 +110,14 @@ n.d(
                                   clientSecret: r,
                                   appearance: x,
                                   locale: R,
-                                  customPaymentMethods: I,
+                                  customPaymentMethods: S,
                                   paymentMethodCreation: "manual",
                               },
-                    [x, R, r, I, m],
+                    [x, R, r, S, m],
                 ),
                 M = {
                     setupError: p,
-                    customPaymentMethods: I,
+                    customPaymentMethods: S,
                     customPaymentMethodIdsToSourceTypes: A,
                     paymentMethodOrder: g,
                     elementsAppearanceOptions: v,

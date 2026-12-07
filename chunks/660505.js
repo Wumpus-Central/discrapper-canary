@@ -19,15 +19,15 @@ var l = n(477900),
     I = n(580133),
     y = n(125423),
     A = n(60498),
-    P = n(792996),
-    v = n(663466);
+    v = n(792996),
+    P = n(663466);
 function x() {
     let e = (0, y.t4)((e) => (0, f.qn)(e.order));
     return null == e || null == e.redirect_url
         ? null
         : (0, l.jsx)(m.E, {
               variant: "body-md/normal",
-              children: P.intl.format(A.default.fJnl1h, {
+              children: v.intl.format(A.default.fJnl1h, {
                   reopenHook: (t, n) => (0, l.jsx)(p.Anchor, { onClick: () => (0, f.DL)(e), children: t }, n),
               }),
           });
@@ -43,13 +43,13 @@ function _() {
         r = i.useCallback((e, t) => (0, l.jsx)(p.Anchor, { onClick: n, children: e }, t), [n]);
     return null == e
         ? null
-        : (0, l.jsx)(m.E, { variant: "body-md/normal", children: P.intl.format(A.default.Ap5au4, { reopenHook: r }) });
+        : (0, l.jsx)(m.E, { variant: "body-md/normal", children: v.intl.format(A.default.Ap5au4, { reopenHook: r }) });
 }
 function T() {
     let { error: e, errorMessage: t } = (0, S.j)({});
     return null != e
         ? (0, l.jsx)("div", {
-              className: v.l,
+              className: P.l,
               children: (0, l.jsx)(h.w, { type: "critical", message: t, role: "alert" }),
           })
         : (0, l.jsxs)(l.Fragment, { children: [(0, l.jsx)(C.N, {}), (0, l.jsx)(x, {}), (0, l.jsx)(_, {})] });
@@ -58,7 +58,7 @@ function b() {
     return (0, l.jsxs)(l.Fragment, {
         children: [
             (0, l.jsx)(g.UY, { children: (0, l.jsx)(I.f, {}) }),
-            (0, l.jsx)("div", { className: v.k, role: "status", children: (0, l.jsx)(T, {}) }),
+            (0, l.jsx)("div", { className: P.k, role: "status", children: (0, l.jsx)(T, {}) }),
         ],
     });
 }
@@ -88,11 +88,11 @@ function R(e) {
         I = (0, j.s2)();
     a()(null != I, "Step should be set");
     let A = i.useRef(null),
-        { paymentSources: P } = (0, N.j)(),
-        v = (0, c.W)(P, f),
+        { paymentSources: v } = (0, N.j)(),
+        P = (0, c.W)(v, f),
         x = (0, s.iB)({ paymentSourceId: f, location: "CheckoutBaseReviewStep" }),
         _ = (0, y.t4)((e) =>
-            e.getIsReviewSubmitDisabled({ paymentSource: v, isWalletPurchaseDisabled: x, isTrial: r }),
+            e.getIsReviewSubmitDisabled({ paymentSource: P, isWalletPurchaseDisabled: x, isTrial: r }),
         );
     i.useEffect(() => {
         null != E && null != A.current && A.current.scrollIntoView({ behavior: "smooth" });
@@ -102,7 +102,7 @@ function R(e) {
             (S(void 0), null != T && T());
         }, [S, T]),
         O = i.useMemo(() => t(), [t]),
-        L = (0, l.jsx)(d.U, {
+        M = (0, l.jsx)(d.U, {
             ...n,
             onBack: R,
             onPaymentSourceAdd: C,
@@ -113,6 +113,6 @@ function R(e) {
             postPurchaseStep: o.pn.CONFIRM,
         });
     return (0, l.jsxs)(l.Fragment, {
-        children: [(0, l.jsx)(u.dZ, { children: g ? (0, l.jsx)(b, {}) : O }), (0, l.jsx)(u.UX, { children: L })],
+        children: [(0, l.jsx)(u.dZ, { children: g ? (0, l.jsx)(b, {}) : O }), (0, l.jsx)(u.UX, { children: M })],
     });
 }

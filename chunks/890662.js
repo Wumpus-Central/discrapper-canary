@@ -1891,7 +1891,7 @@ var eJ = n(33282),
 class e6 extends e3.G {
     constructor() {
         super("discord_protos.qos_token.v1.QosToken", [
-            { no: 1, name: "client_provided", kind: "message", T: () => e7 },
+            { no: 1, name: "client_provided", kind: "message", T: () => e8 },
             { no: 2, name: "derived", kind: "message", T: () => e9 },
         ]);
     }
@@ -1910,7 +1910,7 @@ class e6 extends e3.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.clientProvided = e7.internalBinaryRead(e, e.uint32(), n, r.clientProvided);
+                    r.clientProvided = e8.internalBinaryRead(e, e.uint32(), n, r.clientProvided);
                     break;
                 case 2:
                     r.derived = e9.internalBinaryRead(e, e.uint32(), n, r.derived);
@@ -1926,14 +1926,14 @@ class e6 extends e3.G {
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.clientProvided && e7.internalBinaryWrite(e.clientProvided, t.tag(1, e0.O0.LengthDelimited).fork(), n).join(),
+        (e.clientProvided && e8.internalBinaryWrite(e.clientProvided, t.tag(1, e0.O0.LengthDelimited).fork(), n).join(),
             e.derived && e9.internalBinaryWrite(e.derived, t.tag(2, e0.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? e0.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let e5 = new e6();
-class e8 extends e3.G {
+class e4 extends e3.G {
     constructor() {
         super("discord_protos.qos_token.v1.ClientProvidedQosData", [
             { no: 1, name: "is_active", kind: "scalar", T: 8 },
@@ -1969,8 +1969,8 @@ class e8 extends e3.G {
         return (!1 !== i && (!0 == i ? e0.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e7 = new e8();
-class e4 extends e3.G {
+let e8 = new e4();
+class e7 extends e3.G {
     constructor() {
         super("discord_protos.qos_token.v1.DerivedQosData", [
             { no: 1, name: "claims", kind: "scalar", T: 12 },
@@ -2019,7 +2019,7 @@ class e4 extends e3.G {
         return (!1 !== i && (!0 == i ? e0.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e9 = new e4();
+let e9 = new e7();
 class te extends e3.G {
     constructor() {
         super("discord_protos.qos_token.v1.Claims", [
@@ -2574,7 +2574,7 @@ class tA extends eQ {
             a = (function (e, t) {
                 let n;
                 var i = tn.A.getForUser(e);
-                let r = e7.create({ isActive: t });
+                let r = e8.create({ isActive: t });
                 if (null != i)
                     try {
                         n = (0, tt.ii)(e9, i);

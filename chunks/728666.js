@@ -1,4 +1,4 @@
-n.d(t, { o1: () => p, bV: () => f, FY: () => h, PA: () => E });
+n.d(t, { o1: () => p, bV: () => f, FY: () => h, PA: () => A });
 var r = n(855986),
     l = n(780964),
     i = n(766075),
@@ -89,9 +89,9 @@ function p(e) {
 }
 function h(e) {
     let { isGift: t } = e;
-    return E() && !t;
+    return A() && !t;
 }
-function E() {
+function A() {
     let e = (0, c.A)({ location: "PremiumGroupPurchase" }),
         t = (0, r.bG)([s.A], () => s.A.getPremiumSubscription()),
         n = (0, r.bG)([a.default], () => a.default.getCurrentUser());

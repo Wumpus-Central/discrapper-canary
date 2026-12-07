@@ -20,7 +20,7 @@ var l = n(477900),
     A = n(652215),
     I = n(809067),
     b = n(165648);
-class v extends i.PureComponent {
+class N extends i.PureComponent {
     containerRef = i.createRef();
     state;
     constructor(e) {
@@ -330,4 +330,4 @@ class v extends i.PureComponent {
         });
     }
 }
-n.d(t, {}, { A: v });
+n.d(t, {}, { A: N });

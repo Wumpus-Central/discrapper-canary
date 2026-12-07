@@ -36,8 +36,8 @@ let S = function (e) {
             ref: I,
         } = e,
         b = r.useRef(null),
-        { onFocus: v, ...N } = (0, o.rm)(t),
-        { handleFocus: k, handleBlur: T } = (function (e) {
+        { onFocus: N, ...v } = (0, o.rm)(t),
+        { handleFocus: T, handleBlur: k } = (function (e) {
             let [t, n] = (0, r.useState)(!1);
             return {
                 handleFocus: (0, r.useCallback)(
@@ -55,14 +55,14 @@ let S = function (e) {
                 ),
                 isFocused: t,
             };
-        })(v),
+        })(N),
         j = 0 === A,
         _ = null != g;
     return (0, i.jsx)(u.vN, {
         children: (0, i.jsx)("li", {
-            ...N,
-            onFocus: k,
-            onBlur: T,
+            ...v,
+            onFocus: T,
+            onBlur: k,
             onClick: function (e) {
                 if (0 === e.detail && null != b.current) {
                     let e = b.current.querySelector('[role="button"], button');

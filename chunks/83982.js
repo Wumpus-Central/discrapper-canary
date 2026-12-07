@@ -1,8 +1,8 @@
 var l = n(477900),
     i = n(582128),
     r = n(503698),
-    s = n.n(r),
-    a = n(855986),
+    a = n.n(r),
+    s = n(855986),
     o = n(778712),
     u = n(866665),
     c = n(653766),
@@ -11,8 +11,8 @@ var l = n(477900),
     p = n(367513),
     g = n(684339),
     f = n(628983),
-    A = n(520698),
-    h = n(164617),
+    h = n(520698),
+    A = n(164617),
     x = n(958713),
     v = n(525505),
     E = n(550946),
@@ -57,13 +57,13 @@ n.d(
                     paused: U = !1,
                 } = e,
                 z = w.Ay.getVideoComponent(),
-                W = (0, a.bG)([N.default], () => N.default.getId()),
+                W = (0, s.bG)([N.default], () => N.default.getId()),
                 { user: $, streamId: B, speaking: K } = t,
                 Y = $.id === W,
                 X = (0, T.Ay)(t),
-                Z = (0, a.bG)([R.A], () => R.A.isFocused()),
-                Q = (0, a.bG)([I.A], () => I.A.getWindowFocused(M.MLl.CHANNEL_CALL_POPOUT)),
-                q = (0, a.bG)([w.Ay], () => null != $.id && w.Ay.isLocalVideoDisabled($.id, (0, A.A)(t.type)), [
+                Z = (0, s.bG)([R.A], () => R.A.isFocused()),
+                Q = (0, s.bG)([I.A], () => I.A.getWindowFocused(M.MLl.CHANNEL_CALL_POPOUT)),
+                q = (0, s.bG)([w.Ay], () => null != $.id && w.Ay.isLocalVideoDisabled($.id, (0, h.A)(t.type)), [
                     $.id,
                     t.type,
                 ]),
@@ -77,9 +77,9 @@ n.d(
                     size: en,
                     animateOnHover: !et,
                 }),
-                er = (0, a.bG)([f.A], () => f.A.getSelectedParticipant(n.id)),
-                es = (0, v.A)(O.x.DEFAULT, t.user.id),
-                ea = (0, x.A)(t.user.id),
+                er = (0, s.bG)([f.A], () => f.A.getSelectedParticipant(n.id)),
+                ea = (0, v.A)(O.x.DEFAULT, t.user.id),
+                es = (0, x.A)(t.user.id),
                 eo = (0, S.e)(n, "UserTile"),
                 eu = { channel: n, selectedParticipant: er, user: $, isStageUnifiedCall: eo },
                 ec = i.useRef(eu);
@@ -91,13 +91,13 @@ n.d(
                 !l && e.isGuildStageVoice() && !X && t?.id === n.id && p.A.selectParticipant(e.id, null);
             }, [X]),
             r && !q && !L && X && !u && null != z && w.Ay.supports(O.O5.VIDEO))
-                ? null != es && null == ea
-                    ? (0, l.jsx)(D.A, { avError: es, userId: t.id, width: o, selected: u })
+                ? null != ea && null == es
+                    ? (0, l.jsx)(D.A, { avError: ea, userId: t.id, width: o, selected: u })
                     : (0, l.jsx)(
                           j.A,
                           {
                               onResize: m,
-                              wrapperClassName: c !== h.N.CALL_TILE ? G.tN : void 0,
+                              wrapperClassName: c !== A.N.CALL_TILE ? G.tN : void 0,
                               className: G.Qs,
                               mirror: Y,
                               streamId: B,
@@ -110,7 +110,7 @@ n.d(
                           B,
                       )
                 : (0, l.jsx)("div", {
-                      className: s()(G.Qs, { [G.Kx]: y || _ }),
+                      className: a()(G.Qs, { [G.Kx]: y || _ }),
                       children: (0, l.jsx)(C.A, {
                           "aria-label": ee,
                           avatarDecoration: ei,
@@ -128,14 +128,14 @@ n.d(
             let { channelId: t, participant: n } = e,
                 i = (0, _.uy)(t, n.id),
                 r = (0, _.b0)(n.id),
-                o = (0, a.bG)([N.default], () => N.default.getId()),
-                p = (0, a.bG)([y.A], () => y.A.videoBackgroundUnavailable);
+                o = (0, s.bG)([N.default], () => N.default.getId()),
+                p = (0, s.bG)([y.A], () => y.A.videoBackgroundUnavailable);
             return r
                 ? (0, l.jsx)(u.m, {
                       text: P.intl.string(P.t["6mh541"]),
                       position: "bottom",
                       children: (0, l.jsx)("div", {
-                          className: s()(G.h5, G.bG),
+                          className: a()(G.h5, G.bG),
                           children: (0, l.jsx)(c.ConnectionUnknownIcon, { color: d.A.colors.ICON_FEEDBACK_WARNING }),
                       }),
                   })

@@ -16,7 +16,7 @@ t.d(
             let t = (0, r.bG)([o.A], () => o.A.hidePersonalInformation),
                 m = (0, c.B5)(e),
                 h = (0, r.cf)([u.A], () => Object.fromEntries(m.map((e) => [e.id, u.A.getStatus(e.id)])), [m]),
-                g = a.useMemo(
+                p = a.useMemo(
                     () =>
                         m.map((l) => ({
                             id: l.id,
@@ -32,10 +32,10 @@ t.d(
                         })),
                     [e, t, h, m],
                 ),
-                p = (0, c.S6)(e, l);
+                g = (0, c.S6)(e, l);
             return {
-                options: g,
-                onQueryChange: a.useCallback((e) => p(e.currentTarget.value), [p]),
+                options: p,
+                onQueryChange: a.useCallback((e) => g(e.currentTarget.value), [g]),
                 matchSorterOptions: f,
             };
         },

@@ -168,8 +168,8 @@ let g = [
     ),
     y = Object.freeze(I.reduce((e, t) => ({ ...e, [t.label.toLowerCase()]: t.value }), {})),
     A = (0, h.Ld)(),
-    P = (0, h.Ld)(),
     v = (0, h.Ld)(),
+    P = (0, h.Ld)(),
     x = (0, h.Ld)(),
     _ = (0, h.Ld)(),
     T = (0, h.Ld)(),
@@ -189,7 +189,7 @@ var N =
     j = (((i = j || {}).EDIT = "edit"), (i.CREATE = "create"), i);
 let R = { US: c, CA: s },
     O = { US: d, CA: o },
-    L = (e, t) => ({
+    M = (e, t) => ({
         name: "name",
         id: A,
         title: () => E.intl.string(E.t.vyuULb),
@@ -208,13 +208,13 @@ let R = { US: c, CA: s },
                 : S.bt,
         renderInput: (e) => (0, r.jsx)(m.k, { ...e }),
     }),
-    M = (e, t) => {
+    L = (e, t) => {
         let n = t?.allowedBillingAddressCountries,
             l = null != n && n.length > 0 ? I.filter((e) => n.includes(e.value)) : I,
             i = t?.countryHelperText;
         return {
             name: "country",
-            id: P,
+            id: v,
             title: () => E.intl.string(E.t.eDdrAD),
             helperText: null != i && "" !== i ? () => i : void 0,
             autoComplete: "country",
@@ -252,7 +252,7 @@ let R = { US: c, CA: s },
     },
     k = (e, t) => ({
         name: "line1",
-        id: v,
+        id: P,
         title: () => E.intl.string(E.t.x0beVT),
         autoComplete: "address-line1",
         placeholder: () => E.intl.string(E.t["ynII/6"]),
@@ -421,16 +421,16 @@ let R = { US: c, CA: s },
         };
     },
     F = {
-        modalUS: [[M], [k], [w], [D], [G, U]],
-        modalInternational: [[M], [k], [w], [D], [G], [U]],
-        modalUSWithName: [[M], [L], [k], [w], [D], [G, U]],
-        modalInternationalWithName: [[M], [L], [k], [w], [D], [G], [U]],
-        settingsUS: [[L], [k, w], [D, G, U], [M]],
-        settingsUSMobile: [[L], [k], [w], [D], [G], [U], [M]],
-        settingsInternational: [[L], [k, w], [D], [G, U], [M]],
-        settingsInternationalMobile: [[L], [k], [w], [D], [G], [U], [M]],
-        settingsInternationalWithoutName: [[k, w], [D], [G, U], [M]],
-        settingsInternationalWithoutNameMobile: [[k], [w], [D], [G], [U], [M]],
+        modalUS: [[L], [k], [w], [D], [G, U]],
+        modalInternational: [[L], [k], [w], [D], [G], [U]],
+        modalUSWithName: [[L], [M], [k], [w], [D], [G, U]],
+        modalInternationalWithName: [[L], [M], [k], [w], [D], [G], [U]],
+        settingsUS: [[M], [k, w], [D, G, U], [L]],
+        settingsUSMobile: [[M], [k], [w], [D], [G], [U], [L]],
+        settingsInternational: [[M], [k, w], [D], [G, U], [L]],
+        settingsInternationalMobile: [[M], [k], [w], [D], [G], [U], [L]],
+        settingsInternationalWithoutName: [[k, w], [D], [G, U], [L]],
+        settingsInternationalWithoutNameMobile: [[k], [w], [D], [G], [U], [L]],
     };
 class B extends a.PureComponent {
     static Layouts = N;

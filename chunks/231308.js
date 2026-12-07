@@ -17,8 +17,8 @@ var l,
     _ = n(97352),
     E = n(67480),
     g = n(975571),
-    S = n(448645),
-    I = n(615396),
+    I = n(448645),
+    S = n(615396),
     A = n(573359),
     P = n(462887),
     x = n(659746);
@@ -185,9 +185,9 @@ function G(e) {
         })),
         { theme: Z } = (0, o.wR)(),
         W = (0, u.bG)([E.A], () => (null != m ? E.A.get(m.id) : null)),
-        Y = (0, I.b2)(R),
-        q = G === w.uH.META_QUEST_WEB_REDIRECT_CHECKOUT;
-    function z(e) {
+        Y = (0, S.b2)(R),
+        z = G === w.uH.META_QUEST_WEB_REDIRECT_CHECKOUT;
+    function q(e) {
         return B
             ? H.intl.formatToPlainString(U.default.pDiwHe, { premiumGroupProductName: (0, N.DP)(), totalSeats: 5 })
             : e.skuId === k.pe.TIER_0
@@ -271,7 +271,7 @@ function G(e) {
                         variant: "body-md/medium",
                         color: "interactive-text-default",
                         className: F.Qq,
-                        children: z(e),
+                        children: q(e),
                     }),
                     (0, r.jsx)(c.E, {
                         variant: "body-md/medium",
@@ -288,7 +288,7 @@ function G(e) {
                 variant: "body-md/medium",
                 color: "interactive-text-default",
                 className: F.Qq,
-                children: z(e),
+                children: q(e),
             })));
     }
     let [Q, V] = i.useState(!1),
@@ -316,14 +316,14 @@ function G(e) {
                     : H.intl.string(H.t.TkTvBz)),
         M)
     )
-        return (0, r.jsx)(L.A, { type: $(), text: t, buttonText: n, hideClose: y || q, onClose: X, buttonLoading: Q });
-    let J = (0, S.z4)(l);
+        return (0, r.jsx)(L.A, { type: $(), text: t, buttonText: n, hideClose: y || z, onClose: X, buttonLoading: Q });
+    let J = (0, I.z4)(l);
     return (0, r.jsxs)("div", {
         className: F.EL,
         children: [
             !J && (0, r.jsx)(b, { type: $(), theme: Z }),
             t,
-            y || q
+            y || z
                 ? null
                 : (0, r.jsx)("div", {
                       "data-button-hoisted-classname-wrapper": !0,
@@ -348,18 +348,18 @@ function K(e) {
         {
             quantity: E,
             checkoutSessionId: g,
-            isRecurringGiftCheckout: S,
+            isRecurringGiftCheckout: I,
         } = (0, f.t4)((e) => ({
             quantity: e.quantity,
             checkoutSessionId: e.contextMetadata.loadId,
             isRecurringGiftCheckout: e.getIsRecurringGiftCheckout(),
         })),
-        I = (0, u.bG)([y.A], () => y.A.isGiftCodeDeliveryReady(g), [g]);
+        S = (0, u.bG)([y.A], () => y.A.isGiftCodeDeliveryReady(g), [g]);
     return (0, r.jsx)(m.A, {
-        giftCode: S ? null : h,
+        giftCode: I ? null : h,
         giftCount: E,
         checkoutSessionId: g,
-        giftCodeDeliveryReady: I,
+        giftCodeDeliveryReady: S,
         shouldUsePostPurchaseRecipientDelivery: l,
         subscriptionPlan: p,
         onClose: n,

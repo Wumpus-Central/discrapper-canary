@@ -41,39 +41,39 @@ n.d(
                 } = e,
                 { analyticsLocations: I } = (0, a.Ay)(),
                 { location: b } = (0, r.p)(),
-                v = l.useMemo(() => ({ ...b, section: g.JJy.SOUNDBOARD_SOUND_PICKER }), [b]),
-                N = (0, i.bG)([u.default], () => u.default.getCurrentUser()),
-                k = (0, o.RQ)((e) => e.searchQuery),
-                T = null != k && "" !== k,
+                N = l.useMemo(() => ({ ...b, section: g.JJy.SOUNDBOARD_SOUND_PICKER }), [b]),
+                v = (0, i.bG)([u.default], () => u.default.getCurrentUser()),
+                T = (0, o.RQ)((e) => e.searchQuery),
+                k = null != T && "" !== T,
                 j = l.useCallback(() => {
                     (n(),
                         (0, f.p)(I, {
                             upsellType: x.e.SOUND_PICKER_SOUND_CLICKED,
-                            location: { ...v, object: g.ZSU.SOUNDBOARD_SOUND },
+                            location: { ...N, object: g.ZSU.SOUNDBOARD_SOUND },
                         }));
-                }, [n, I, v]),
+                }, [n, I, N]),
                 _ = l.useCallback(
                     (e, n, l, i) => {
                         if ((0, d.LS)(e) && !A) return;
-                        if ((0, m.do)(N, e)) return void j();
+                        if ((0, m.do)(v, e)) return void j();
                         if (null != s && !S) return s(e, l);
-                        let r = (0, m.Ir)(N, e, t, !1);
+                        let r = (0, m.Ir)(v, e, t, !1);
                         if (null != s && S && r) s(e, l);
                         else if (!E && r && (0, m.Au)(t))
                             ((0, m.Ak)(e, t?.id ?? "", n, i),
-                                T &&
+                                k &&
                                     c.default.track(g.HAw.SEARCH_RESULT_SELECTED, {
                                         search_type: g.I4_.SOUNDBOARD,
                                         channel_id: t?.id,
-                                        query: k,
+                                        query: T,
                                         location_stack: n,
                                     }));
                         else {
-                            if ((0, m.Ir)(N, e, t)) return;
+                            if ((0, m.Ir)(v, e, t)) return;
                             C && j();
                         }
                     },
-                    [E, N, t, C, T, k, s, S, A, j],
+                    [E, v, t, C, k, T, s, S, A, j],
                 ),
                 R = l.useCallback(
                     (e, t) => {
@@ -88,8 +88,8 @@ n.d(
                 );
             return {
                 analyticsLocations: I,
-                analyticsLocation: v,
-                currentUser: N,
+                analyticsLocation: N,
+                currentUser: v,
                 handleSelectItem: R,
                 openPremiumUpsellForSound: j,
             };

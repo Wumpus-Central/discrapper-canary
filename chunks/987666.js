@@ -32,26 +32,26 @@ n.d(
             if (d.type === a.u$.LOADING) return null;
             let { invoicePreview: y } = d,
                 A = ("renewalInvoicePreview" in d ? d.renewalInvoicePreview : null) ?? y,
-                P = (0, r.de)({
+                v = (0, r.de)({
                     overrideRenewalDate: m,
                     currentInvoice: h ? y : void 0,
                     renewalInvoice: A,
                     isSubscriptionUpdate: null != c,
                     fractionalPremiumInfo: p,
                 }),
-                { renewalPrice: v, multiPeriodDiscountAttributes: x } = (0, i.QM)(A, t, {
+                { renewalPrice: P, multiPeriodDiscountAttributes: x } = (0, i.QM)(A, t, {
                     discountOffer: f,
                     subscriptionTrial: E,
                 }),
                 _ = {
                     purchaseButtonText: g,
                     totalDue: h ? y.total : 0,
-                    renewalPrice: v,
+                    renewalPrice: P,
                     multiPeriodDiscountAttributes: x,
                     currency: y.currency,
                     interval: t.interval,
                     intervalCount: t.intervalCount,
-                    startDate: P,
+                    startDate: v,
                 };
             return (0, l.jsx)(o._P, {
                 variant: { type: C, ..._ },

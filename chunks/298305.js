@@ -20,13 +20,13 @@ function T(e) {
     if (p || null == f) return (0, r.jsx)(i.y, { type: i.t.PULSING_ELLIPSIS });
     let h = f.items[0];
     if (null == h || !(0, m.T)(h)) return null;
-    let E = (0, c.A)({ legacyAssetId: h.asset, skuId: h.skuId, size: n, canAnimate: !T });
+    let A = (0, c.A)({ legacyAssetId: h.asset, skuId: h.skuId, size: n, canAnimate: !T });
     return (0, r.jsx)(a.Js, {
         "aria-label": x?.username,
         size: n,
         className: I,
         src: g ?? x?.getAvatarURL(void 0, (0, s.FT)(n), !T),
-        avatarDecoration: E,
+        avatarDecoration: A,
     });
 }
 n.d(

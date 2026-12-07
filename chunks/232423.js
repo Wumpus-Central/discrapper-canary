@@ -136,8 +136,8 @@ n.d(
                 v = (0, s.Q8)(t, e, { isSubscriptionUpdate: i }),
                 { intervalType: b, intervalCount: h } = (0, u.Ge)(t),
                 y = t.currency,
-                T = [],
-                I = v.some((e) => (0, u.xq)(e.subscriptionPlanId));
+                j = [],
+                T = v.some((e) => (0, u.xq)(e.subscriptionPlanId));
             for (let e of v) {
                 let { subscriptionPlanId: t } = e,
                     { lineItem: r } = (function (e, t, n) {
@@ -156,7 +156,7 @@ n.d(
                                 originalAmount: h,
                             } = (0, s.Ae)(e, { subscriptionTrial: t, currency: f }),
                             y = v ? d.intl.format(d.t.UDop9c, {}) : void 0,
-                            T =
+                            j =
                                 i || null == b
                                     ? null
                                     : {
@@ -166,34 +166,34 @@ n.d(
                                           color: "text-feedback-positive",
                                           valueColor: "text-feedback-positive",
                                       },
-                            { amount: I, matchedDiscountInfo: j } = x(e, p),
-                            E = null != j && j.intervalCount > 1,
+                            { amount: T, matchedDiscountInfo: I } = x(e, p),
+                            E = null != I && I.intervalCount > 1,
                             A =
                                 i && E
                                     ? {
                                           subText: d.intl.format(m.default.Chj1Ke, {
-                                              discountEndDate: j.discountEndDate,
+                                              discountEndDate: I.discountEndDate,
                                           }),
                                           subTextColor: "text-feedback-positive",
                                       }
                                     : null;
                         return {
-                            matchedDiscountInfo: j,
-                            lineItem: { id: e.id, label: g, amount: I, tooltip: y, ...A, ...T },
+                            matchedDiscountInfo: I,
+                            lineItem: { id: e.id, label: g, amount: T, tooltip: y, ...A, ...j },
                         };
                     })(e, n, {
-                        invoiceIncludesPremiumBasePlan: I,
+                        invoiceIncludesPremiumBasePlan: T,
                         isPremiumPlanInvoiceItem: p(t),
                         intervalType: b,
                         intervalCount: h,
                         discountOffer: l,
                         currency: y,
                     });
-                T.push(r);
+                j.push(r);
             }
-            let j = g(n),
+            let I = g(n),
                 E = (0, s.de)({
-                    overrideRenewalDate: r ?? j.multiPeriodTrialRenewalDate ?? void 0,
+                    overrideRenewalDate: r ?? I.multiPeriodTrialRenewalDate ?? void 0,
                     currentInvoice: e,
                     renewalInvoice: t,
                     isSubscriptionUpdate: i,
@@ -201,7 +201,7 @@ n.d(
                 });
             return {
                 renewalDate: E,
-                lineItems: T,
+                lineItems: j,
                 intervalType: b,
                 intervalCount: h,
                 currency: y,

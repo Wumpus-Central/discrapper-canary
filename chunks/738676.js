@@ -1,4 +1,4 @@
-n.d(t, { kc: () => _, vy: () => m, iX: () => R });
+n.d(t, { kc: () => m, vy: () => _, iX: () => R });
 var l = n(477900),
     r = n(582128),
     i = n(265872),
@@ -26,12 +26,12 @@ function g(e) {
         { enabled: n } = c.useConfig({ location: "FullProfileShopThisLook" });
     return (0, l.jsx)(E.Provider, { value: n, children: t });
 }
-function m(e) {
+function _(e) {
     let { user: t, guildId: n, children: r } = e,
         { visible: i } = (0, d.aC)(t, n, null);
     return i ? (0, l.jsx)(g, { children: r }) : r;
 }
-function _(e) {
+function m(e) {
     let { user: t, guildId: n } = e,
         a = R(),
         { visible: c, contents: f, hasRenderableContent: E } = (0, d.aC)(t, n, "full_profile_button"),

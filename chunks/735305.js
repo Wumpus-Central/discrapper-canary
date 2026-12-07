@@ -29,8 +29,8 @@ n.d(
                 } = e,
                 { paymentSources: A } = (0, a.j)(),
                 {
-                    selectedSkuId: P,
-                    setPurchaseState: v,
+                    selectedSkuId: v,
+                    setPurchaseState: P,
                     contextMetadata: x,
                     paymentSourceId: _,
                     setPaymentSourceId: T,
@@ -49,7 +49,7 @@ n.d(
                 })),
                 { purchaseErrorBlockRef: R } = (0, u.Gm)(),
                 { paymentAuthenticationState: O } = (0, s.o)(),
-                { isPremiumGroupPurchase: L, isEligibleForTrial: M } = (0, d.i)(),
+                { isPremiumGroupPurchase: M, isEligibleForTrial: L } = (0, d.i)(),
                 { step: k } = (0, o.Ay)(),
                 { isGift: w } = (0, h.Pv)(),
                 D = {
@@ -80,10 +80,10 @@ n.d(
                 appendSteps: [C.pn.REVIEW, C.pn.CONFIRM],
                 useCheckoutStep: !0,
                 analyticsData: t,
-                onReturn: L ? void 0 : U,
+                onReturn: M ? void 0 : U,
                 onComplete: (e) => {
                     C.l_.has(e)
-                        ? (v(f.h.COMPLETED), l(C.pn.CONFIRM, { trackedFromStep: e }))
+                        ? (P(f.h.COMPLETED), l(C.pn.CONFIRM, { trackedFromStep: e }))
                         : l(C.pn.REVIEW, { trackedFromStep: e });
                 },
                 onStepChange: (e) => {
@@ -97,9 +97,9 @@ n.d(
                         flow_duration_ms: i - x.startTime,
                     });
                 },
-                isEligibleForTrial: M,
+                isEligibleForTrial: L,
                 allowDesktopRedirectPurchase:
-                    (0, p.xl)() && null != P && [g.pe.TIER_0, g.pe.TIER_2].includes(P) && !w && null == j,
+                    (0, p.xl)() && null != v && [g.pe.TIER_0, g.pe.TIER_2].includes(v) && !w && null == j,
                 continueSessionToInitialStep: y,
             });
         },

@@ -13,27 +13,27 @@ var l = n(477900),
     E = n(708645),
     R = n(554146),
     g = n(263775),
-    m = n(855986),
-    _ = n(43105),
-    I = n(844222),
-    h = n(403581),
-    A = n(626584),
+    _ = n(855986),
+    m = n(43105),
+    h = n(844222),
+    A = n(403581),
+    I = n(626584),
     x = n(531685),
     b = n(49999),
     O = n(873909),
     N = n(792996),
     v = n(78294);
-let j = new A.A("TryDisplayNameStyleMarketingPopover");
+let j = new I.A("TryDisplayNameStyleMarketingPopover");
 function S(e) {
     let { markAsDismissed: t, targetElementRef: n, onDismissibleContentClick: i } = e,
         o = r.useRef(null),
-        s = (0, m.bG)([x.A], () => x.A.isFocused()),
-        { reducedMotion: a } = r.useContext(I.C);
+        s = (0, _.bG)([x.A], () => x.A.isFocused()),
+        { reducedMotion: a } = r.useContext(h.C);
     return (
         r.useEffect(() => {
             null != o.current && (!a.enabled && s ? o.current.play().catch(j.error) : o.current.pause());
         }, [s, a.enabled]),
-        (0, l.jsx)(_.A, {
+        (0, l.jsx)(m.A, {
             graphic: { type: "video", ref: o, src: v.A, aspectRatio: "21/9", loop: !0 },
             gradientColor: "nitro-pink",
             title: N.intl.string(O.default.t8z5gn),
@@ -46,18 +46,18 @@ function S(e) {
             targetElementRef: n,
             onRequestClose: () => t(b.i.USER_DISMISS),
             actions: [
-                { text: N.intl.string(O.default["D7+kY/"]), variant: "primary", icon: h.NitroWheelIcon, onClick: i },
+                { text: N.intl.string(O.default["D7+kY/"]), variant: "primary", icon: A.NitroWheelIcon, onClick: i },
             ],
         })
     );
 }
 var C = n(414636),
     P = n(503898),
-    k = n(239211),
-    T = n(284009),
-    M = n.n(T),
-    y = n(342053),
-    D = n(527212),
+    T = n(239211),
+    k = n(284009),
+    M = n.n(k),
+    D = n(342053),
+    y = n(527212),
     L = n(640794),
     U = n(253932),
     F = n(957565),
@@ -90,10 +90,10 @@ function et(e) {
             viewProfileItem: E,
             appContext: R,
             popoutTargetRef: g,
-            shouldShow: _,
-            onRequestOpen: I,
-            onRequestClose: h,
-            children: A,
+            shouldShow: m,
+            onRequestOpen: h,
+            onRequestClose: A,
+            children: I,
         } = e,
         { themeType: x } = (0, X.E)(),
         { trackUserProfileAction: b } = (0, Y.NJ)(),
@@ -110,8 +110,8 @@ function et(e) {
             guildId: n,
             onAction: () => b({ action: "PRESS_INVITE_TO_SERVER", analyticsLocations: O }),
         }),
-        T = (0, P.A)({ user: t, location: "user_profile_overflow_menu", source: Z.VK.USER_PROFILE }),
-        $ = (0, k.A)({
+        k = (0, P.A)({ user: t, location: "user_profile_overflow_menu", source: Z.VK.USER_PROFILE }),
+        $ = (0, T.A)({
             user: t,
             guildId: n,
             location: v,
@@ -132,7 +132,7 @@ function et(e) {
         ee = (function (e) {
             let { user: t, guildId: n, color: r, onAction: i, location: o = u.A.CONTEXT_MENU, appContext: s } = e,
                 c = Q.useExperiment({ location: o }, { autoTrackExposure: !0 }).enabled,
-                d = (0, m.bG)([q.default], () => q.default.getId() === t.id);
+                d = (0, _.bG)([q.default], () => q.default.getId() === t.id);
             return !c || d || t.isNonUserBot()
                 ? null
                 : (0, l.jsx)(a.Dr, {
@@ -151,8 +151,8 @@ function et(e) {
         }),
         et = (function (e) {
             let { user: t, guildId: n, color: r, onAction: i, appContext: o } = e,
-                s = (0, m.bG)([W.Ay], () => W.Ay.get("iar_testing")),
-                u = (0, m.bG)([B.default], () => B.default.getCurrentUser());
+                s = (0, _.bG)([W.Ay], () => W.Ay.get("iar_testing")),
+                u = (0, _.bG)([B.default], () => B.default.getCurrentUser());
             return null != u && (t.id === u.id || t.isNonUserBot() || !u.isStaff() || !s)
                 ? null
                 : (0, l.jsx)(a.Dr, {
@@ -171,9 +171,9 @@ function et(e) {
         }),
         en = (function (e) {
             let { user: t, guildId: n, onSuccess: i } = e,
-                o = (0, D.Ay)(t.id, n ?? void 0),
+                o = (0, y.Ay)(t.id, n ?? void 0),
                 s = U.Q_.useSetting(),
-                u = (0, y.g)("useCopyUserInfoItem"),
+                u = (0, D.g)("useCopyUserInfoItem"),
                 c = r.useMemo(() => (null == o ? null : o.getBannerURL({ canAnimate: !0, size: 1024 })), [o]),
                 d = r.useCallback(() => {
                     ((0, F.C)(t.id), i?.(w.pt.COPY_USER_ID));
@@ -220,7 +220,7 @@ function et(e) {
         er = (0, p.Ay)(t, n, x),
         ei = (0, C.p7)(t, n),
         eo = [
-            [E, (0, z.A)({ user: t, location: "UserProfileOverflowMenuButton" }), ei, el ? null : er, S, T],
+            [E, (0, z.A)({ user: t, location: "UserProfileOverflowMenuButton" }), ei, el ? null : er, S, k],
             [J, $, ee, et],
             [en],
         ];
@@ -230,9 +230,9 @@ function et(e) {
               value: O,
               children: (0, l.jsx)(o.Y, {
                   targetElementRef: g,
-                  shouldShow: _,
-                  onRequestOpen: I,
-                  onRequestClose: h,
+                  shouldShow: m,
+                  onRequestOpen: h,
+                  onRequestClose: A,
                   renderPopout: (e) => {
                       let { closePopout: t } = e;
                       return (0, l.jsx)(s.W, {
@@ -244,7 +244,7 @@ function et(e) {
                           children: eo.map((e, t) => (0, l.jsx)(a.rX, { children: e.map((e) => e) }, t)),
                       });
                   },
-                  children: (e) => A({ ...e, ...j }),
+                  children: (e) => I({ ...e, ...j }),
               }),
           });
 }

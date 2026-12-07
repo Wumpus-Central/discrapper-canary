@@ -1,4 +1,4 @@
-t.d(l, { A: () => p });
+t.d(l, { A: () => g });
 var n = t(477900),
     a = t(582128),
     r = t(323384),
@@ -33,7 +33,7 @@ function m(e) {
     });
 }
 var h = t(900276);
-function g(e) {
+function p(e) {
     let { name: l, project: t } = e;
     return (0, n.jsxs)("div", {
         className: h.yA,
@@ -48,7 +48,7 @@ function g(e) {
         ],
     });
 }
-function p(e) {
+function g(e) {
     let { caller: l, target: t, callerProject: r, targetProject: i, flow: s } = e,
         [u, d] = a.useState(0);
     return (0, n.jsxs)("div", {
@@ -57,9 +57,9 @@ function p(e) {
         "aria-label": (0, o.XK)({ caller: l, target: t }, s),
         onMouseEnter: () => d((e) => e + 1),
         children: [
-            (0, n.jsx)(g, { name: l, project: r }),
+            (0, n.jsx)(p, { name: l, project: r }),
             (0, n.jsx)(m, { flow: s, play: u }),
-            (0, n.jsx)(g, { name: t, project: i }),
+            (0, n.jsx)(p, { name: t, project: i }),
         ],
     });
 }

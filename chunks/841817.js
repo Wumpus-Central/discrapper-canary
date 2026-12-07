@@ -32,10 +32,10 @@ var l = n(477900),
     A = n(404938),
     I = n(778712),
     b = n(97808),
-    v = n(825484),
-    N = n(43990),
-    k = n(559106),
-    T = n(939249),
+    N = n(825484),
+    v = n(43990),
+    T = n(559106),
+    k = n(939249),
     j = n(834730),
     _ = n(47167),
     R = n(713654),
@@ -48,10 +48,10 @@ var l = n(477900),
     U = n(652215),
     V = n(792996),
     F = n(510723);
-function G(e) {
+function W(e) {
     return e.isForumPost() ? (x.A.getChannel(e.parent_id) ?? e) : e;
 }
-function W(e, t) {
+function G(e, t) {
     let n = (0, R.gU)(e);
     return null == n
         ? null
@@ -61,12 +61,12 @@ function W(e, t) {
 }
 function B(e) {
     let { channel: t, targetChannel: n, transitionState: i, onClose: r, onReturn: s, onDiscard: a } = e,
-        o = G(t),
+        o = W(t),
         u = t.getGuildId(),
         c =
             null == u || u !== n.getGuildId()
                 ? (function (e) {
-                      let t = G(e),
+                      let t = W(e),
                           n = P.A.getGuild(e.getGuildId());
                       if (null != n)
                           return {
@@ -120,7 +120,7 @@ function B(e) {
                     recipientName: D.Ay.getName(n) ?? (0, _.m1)(e, M.default, L.A),
                     recipientHook: (e) => (0, l.jsx)("strong", { children: e }),
                 });
-            let i = G(e),
+            let i = W(e),
                 r = P.A.getGuild(e.getGuildId()),
                 s = (0, _.m1)(i, M.default, L.A),
                 a = null != r ? s : (D.Ay.getName(n) ?? s);
@@ -129,7 +129,7 @@ function B(e) {
                 destinationHook: (e) =>
                     (0, l.jsxs)("span", {
                         className: F.Fx,
-                        children: [null != r ? W(i, "xxs") : null, (0, l.jsx)("strong", { children: e })],
+                        children: [null != r ? G(i, "xxs") : null, (0, l.jsx)("strong", { children: e })],
                     }),
             });
         })(t),
@@ -137,20 +137,20 @@ function B(e) {
         onClose: r,
         role: "alertdialog",
         actions: [],
-        actionBarInput: (0, l.jsxs)(v.e, {
+        actionBarInput: (0, l.jsxs)(N.e, {
             className: F.o1,
             direction: "vertical",
             fullWidth: !0,
             children: [
-                (0, l.jsx)(N.$, { autoFocus: !0, text: V.intl.string(V.t.h7tN5I), variant: "secondary", onClick: d }),
-                (0, l.jsx)(N.$, { text: V.intl.string(V.t.IQrVoF), variant: "critical-primary", onClick: h }),
+                (0, l.jsx)(v.$, { autoFocus: !0, text: V.intl.string(V.t.h7tN5I), variant: "secondary", onClick: d }),
+                (0, l.jsx)(v.$, { text: V.intl.string(V.t.IQrVoF), variant: "critical-primary", onClick: h }),
             ],
         }),
         children:
             null != c
-                ? (0, l.jsx)(k.vN, {
+                ? (0, l.jsx)(T.vN, {
                       offset: { right: 4, bottom: 4 },
-                      children: (0, l.jsxs)(T.D, {
+                      children: (0, l.jsxs)(k.D, {
                           className: F.j_,
                           onClick: d,
                           "aria-label": V.intl.string(V.t.h7tN5I),
@@ -170,7 +170,7 @@ function B(e) {
                                           ? (0, l.jsxs)("div", {
                                                 className: F.lj,
                                                 children: [
-                                                    null != t.getGuildId() ? W(o, 12) : null,
+                                                    null != t.getGuildId() ? G(o, 12) : null,
                                                     (0, l.jsx)(j.E, {
                                                         className: F.ed,
                                                         variant: "body-xs/medium",

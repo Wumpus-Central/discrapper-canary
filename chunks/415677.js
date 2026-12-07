@@ -1,4 +1,4 @@
-n.d(t, { U: () => m, _: () => p });
+n.d(t, { U: () => T, _: () => p });
 var i = n(477900),
     r = n(582128),
     s = n(858899),
@@ -79,12 +79,12 @@ function _(e) {
             clearTimeout(e);
         };
     }, []);
-    let m = null != g && n,
-        T = m ? d.D : "div";
-    return (0, i.jsxs)(T, {
-        className: c()(A.kL, m && A.b),
+    let T = null != g && n,
+        m = T ? d.D : "div";
+    return (0, i.jsxs)(m, {
+        className: c()(A.kL, T && A.b),
         onClick: function () {
-            m && g();
+            T && g();
         },
         children: [
             (0, i.jsx)("div", {
@@ -110,7 +110,7 @@ var g = n(792996);
 function p(e) {
     l.h.dispatch({ type: "POGGERMODE_ACHIEVEMENT_UNLOCK", achievementId: e });
 }
-function m(e, t) {
+function T(e, t) {
     let n = (0, a.vM)(e);
     null != n &&
         (0, s.P0)({

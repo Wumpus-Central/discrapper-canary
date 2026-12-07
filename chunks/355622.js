@@ -229,13 +229,13 @@ let c = {
         disableAutoFocus: !0,
         showCharacterCount: !0,
     },
-    v = {
+    N = {
         analyticsName: "generic_rich_textarea",
         drafts: { type: s.C.ChannelMessage },
         permissions: { requireSendMessages: !1 },
         submit: { disableEnterToSubmit: !0 },
     },
-    N = {
+    v = {
         analyticsName: "custom_gift_type",
         drafts: { type: s.C.ChannelMessage },
         emojis: {},
@@ -245,7 +245,7 @@ let c = {
         disableAutoFocus: !0,
         showCharacterCount: !0,
     },
-    k = {
+    T = {
         analyticsName: "rules_input",
         drafts: { type: s.C.ChannelMessage },
         permissions: { requireSendMessages: !1 },
@@ -254,7 +254,7 @@ let c = {
         disableAutoFocus: !0,
         hideAccessoryBar: !0,
     },
-    T = {
+    k = {
         analyticsName: "forum_channel_guidelines",
         drafts: { type: s.C.ChannelMessage },
         permissions: { requireSendMessages: !1 },
@@ -353,14 +353,14 @@ n.d(
             USER_PROFILE: C,
             USER_PROFILE_REPLY: I,
             PROFILE_BIO_INPUT: b,
-            GENERIC_RICH_TEXTAREA: v,
-            CUSTOM_GIFT: N,
-            RULES_INPUT: k,
+            GENERIC_RICH_TEXTAREA: N,
+            CUSTOM_GIFT: v,
+            RULES_INPUT: T,
             CREATE_FORUM_POST: y,
             CREATE_GAME_INVITE_POST_DESCRIPTION: S,
             CREATE_ANNOUNCEMENT_POST: x,
             CREATE_POLL: E,
-            FORUM_CHANNEL_GUIDELINES: T,
+            FORUM_CHANNEL_GUIDELINES: k,
             CHANNEL_TOPIC: j,
             ATOMIC_REACTOR_REPLY_INPUT: _,
             FORWARD_MESSAGE_INPUT: R,

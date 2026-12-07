@@ -21,10 +21,10 @@ var l = n(477900),
     A = n(78390),
     I = n(678473),
     b = n(654255),
-    v = n(332173),
-    N = n(37632),
-    k = n(665303),
-    T = n(650620),
+    N = n(332173),
+    v = n(37632),
+    T = n(665303),
+    k = n(650620),
     j = n(31797),
     _ = n(593284),
     R = n(967144);
@@ -38,8 +38,8 @@ var O = n(342296),
     U = n(147036),
     V = n(562153),
     F = n(427262),
-    G = n(650583),
-    W = n(792996),
+    W = n(650583),
+    G = n(792996),
     B = n(307126);
 function K(e) {
     let { emoji: t } = e;
@@ -61,14 +61,14 @@ function H(e) {
 }
 function z(e) {
     let { text: t } = e;
-    return (0, l.jsx)(v.A, { children: t });
+    return (0, l.jsx)(N.A, { children: t });
 }
 function q(e) {
-    (e.key === G.dh.ENTER || e.key === G.dh.SPACE) && e.stopPropagation();
+    (e.key === W.dh.ENTER || e.key === W.dh.SPACE) && e.stopPropagation();
 }
 function Q(e) {
     let { id: t, name: n, targetRef: i, popoutProps: r, onContextMenu: s } = e;
-    return (0, l.jsx)(v.A, {
+    return (0, l.jsx)(N.A, {
         ref: i,
         ...r,
         onContextMenu: s,
@@ -120,18 +120,18 @@ function $(e) {
 function Z(e) {
     let { id: t, guildId: n, channelId: r } = e,
         s = (0, o.bG)([P.A], () => (null != n ? P.A.getRole(n, t) : void 0)),
-        a = (0, T.A)(n, t),
+        a = (0, k.A)(n, t),
         u = (0, o.bG)([p.Ay], () => p.Ay.roleStyle),
         c = (0, R.X_)(n, s, s?.colorStrings),
         m = i.useRef(null);
-    if (null == s) return (0, l.jsxs)("span", { children: ["@", W.intl.string(W.t["YV4F/n"])] });
+    if (null == s) return (0, l.jsxs)("span", { children: ["@", G.intl.string(G.t["YV4F/n"])] });
     let f = null != s.color && 0 !== s.color,
         g = "dot" === u,
         x = "username" === u && f;
     function S(e) {
         return null == s
             ? null
-            : (0, l.jsxs)(v.A, {
+            : (0, l.jsxs)(N.A, {
                   ref: m,
                   color: x ? s.color : null,
                   roleColors: x ? c : null,
@@ -159,27 +159,27 @@ function Z(e) {
 function X(e) {
     let { id: t } = e,
         n = (0, o.bG)([w.A], () => w.A.getChannel(t)),
-        i = (0, k.A)({ channelId: t }),
-        r = W.intl.string(W.t.zLZPmk).toLowerCase(),
+        i = (0, T.A)({ channelId: t }),
+        r = G.intl.string(G.t.zLZPmk).toLowerCase(),
         s = "text",
         a = !0;
     return (null != n &&
-        ((r = (0, E.nc)(n) ? (0, g.m1)(n, D.default, L.A) : W.intl.string(W.t["/YzI63"])),
+        ((r = (0, E.nc)(n) ? (0, g.m1)(n, D.default, L.A) : G.intl.string(G.t["/YzI63"])),
         (s = (0, E.nc)(n) ? ((0, U.QG)(n) ?? "text") : "locked"),
         (a = (0, C.Y)(n.type))),
     a)
-        ? (0, l.jsx)(v.A, { iconType: s, onContextMenu: null == n ? void 0 : i, children: r })
+        ? (0, l.jsx)(N.A, { iconType: s, onContextMenu: null == n ? void 0 : i, children: r })
         : (0, l.jsx)("span", { children: "#" + r });
 }
 function Y(e) {
     let { id: t, itemId: n, guildId: i } = e,
         r = (0, A.Q)(t),
         s = (0, o.bG)([P.A], () => (0, A.f)(P.A, t, n, i), [t, n, i]);
-    return (0, l.jsxs)(v.A, { iconType: t, children: [r, null != s && (0, l.jsx)(N.A, {}), s] });
+    return (0, l.jsxs)(N.A, { iconType: t, children: [r, null != s && (0, l.jsx)(v.A, {}), s] });
 }
 function J(e) {
     let { text: t, id: n } = e;
-    return (0, l.jsxs)(v.A, { children: [t, "(", n, ")"] });
+    return (0, l.jsxs)(N.A, { children: [t, "(", n, ")"] });
 }
 function ee(e) {
     let { timestamp: t } = e;

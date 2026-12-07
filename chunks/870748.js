@@ -21,18 +21,18 @@ var l = n(485845),
     A = n(323350),
     I = n(35277),
     b = n(339200),
-    v = n(551483);
+    N = n(551483);
 (n(652215), n(827669));
-let N = new Set(["applicationCommandOption"]),
-    k = new Set([r.n4.ATTACHMENT]),
-    T = new Set(["line", "applicationCommand"]);
+let v = new Set(["applicationCommandOption"]),
+    T = new Set([r.n4.ATTACHMENT]),
+    k = new Set(["line", "applicationCommand"]);
 function j(e, t, n, l) {
     let [i] = b.VW.blocks(e)[0],
         r = (l ? (0, A.IQ)(i, { mode: "plain" }).trimEnd() : "")
             .split("\n")
             .map((e) => ({ type: "line", children: [{ text: e }] })),
         a = [r.length - 1];
-    for (let [, t] of (I.b.insertNodes(e, r, { at: v.Xg }), b.VW.blocks(e).reverse()))
+    for (let [, t] of (I.b.insertNodes(e, r, { at: N.Xg }), b.VW.blocks(e).reverse()))
         b.PW.isAfter(t, a) && I.b.removeNodes(e, { at: t, voids: !0 });
     null != n && s.Gf({ channelId: t, command: null, section: null });
 }
@@ -41,7 +41,7 @@ function _(e, t) {
         null == t.options ||
         1 !== t.options.length ||
         !0 === t.options[0].required ||
-        k.has(t.options[0].type) ||
+        T.has(t.options[0].type) ||
         E.O7(e).length > 0 ||
         null == E.n$(e)
     )
@@ -49,8 +49,8 @@ function _(e, t) {
     let n = b.VW.getFirstText(e);
     if (null == n) return !1;
     let l = t.options[0],
-        i = { path: v.fP, offset: t.displayName.length + 2 },
-        r = { path: v.fP, offset: n.text.length };
+        i = { path: N.fP, offset: t.displayName.length + 2 },
+        r = { path: N.fP, offset: n.text.length };
     return (
         !(!n.text.startsWith(`/${t.displayName} `.toLocaleLowerCase()) || b.Kh.equals(i, r)) &&
         (I.b.textToInline(
@@ -124,7 +124,7 @@ function w(e, t) {
     if (null == l || n === E.O7(e)[0]) return;
     let { command: i, commandText: r } = O(e);
     !(null == i || null == r || r.endsWith(" ")) &&
-        b.Kh.equals(l, { path: v.fP, offset: i.displayName.length + 1 }) &&
+        b.Kh.equals(l, { path: N.fP, offset: i.displayName.length + 1 }) &&
         I.b.insertText(e, " ");
 }
 function P(e, t, n) {
@@ -185,8 +185,8 @@ n.d(
                 }
                 return n(l);
             }),
-                (e.isInline = (e) => !!N.has(e.type) || h(e)),
-                (e.isVoid = (e) => !!("applicationCommandOption" === e.type && k.has(e.optionType)) || g(e)),
+                (e.isInline = (e) => !!v.has(e.type) || h(e)),
+                (e.isVoid = (e) => !!("applicationCommandOption" === e.type && T.has(e.optionType)) || g(e)),
                 (e.deleteBackward = (t) => {
                     w(e, () => y(t));
                 }),
@@ -200,7 +200,7 @@ n.d(
                 U = null,
                 V = null,
                 F = null,
-                G = null;
+                W = null;
             return (
                 (e.onChange = () => {
                     if (null != t) {
@@ -210,8 +210,8 @@ n.d(
                             b.VW.richValue(e) !== D ||
                             !b.Ot.equals(e.selection, U) ||
                             n.activeCommand !== V ||
-                            null == G ||
-                            a.some((e, t) => G[t] !== e)
+                            null == W ||
+                            a.some((e, t) => W[t] !== e)
                         ) {
                             let u = C.o.withMergedEntry(e, () =>
                                 (function (e) {
@@ -292,7 +292,7 @@ n.d(
                                                         for (let l of r.options)
                                                             if (!e.has(l.name) && (l.required || null != i[l.name])) {
                                                                 let e, i;
-                                                                o.length > 0 && !k.has(l.type)
+                                                                o.length > 0 && !T.has(l.type)
                                                                     ? ((e = o), (o = ""))
                                                                     : (e = (i = P(n, t, l.name)) ?? "");
                                                                 let r = {
@@ -324,9 +324,9 @@ n.d(
                                                         },
                                                     };
                                                     b.VW.withoutNormalizing(e, () => {
-                                                        for (let [, t] of (I.b.insertNodes(e, [p], { at: v.Xg }),
+                                                        for (let [, t] of (I.b.insertNodes(e, [p], { at: N.Xg }),
                                                         b.VW.blocks(e).reverse()))
-                                                            b.PW.isAfter(t, v.Xg) &&
+                                                            b.PW.isAfter(t, N.Xg) &&
                                                                 I.b.removeNodes(e, { at: t, voids: !0 });
                                                     });
                                                     let g = null;
@@ -361,7 +361,7 @@ n.d(
                                             return (s.Gf({ channelId: a.id, command: null, section: null }), null);
                                         let e = b.VW.richValue(t)[0],
                                             l = e.children[0];
-                                        if (T.has(e.type) && b.l5.isText(l)) {
+                                        if (k.has(e.type) && b.l5.isText(l)) {
                                             let e = (function (e, t) {
                                                 if (!e.startsWith("/")) return null;
                                                 let n = (0, m.p)(t, e, x.A.getDraftCommand(t.id, x.C.ChannelMessage));
@@ -421,8 +421,8 @@ n.d(
                                                     let l = t.text.trim();
                                                     t.text !== l &&
                                                         I.b.textToText(e, l, {
-                                                            anchor: { path: v.fP, offset: 0 },
-                                                            focus: { path: v.fP, offset: t.text.length },
+                                                            anchor: { path: N.fP, offset: 0 },
+                                                            focus: { path: N.fP, offset: t.text.length },
                                                         });
                                                 }),
                                                 !0)
@@ -462,7 +462,7 @@ n.d(
                                 let t = C.o.currentEntry(e);
                                 (null != t && (t.commandId = u.commandId), (F = u.optionValues));
                             } else F = null;
-                            ((D = b.VW.richValue(e)), (U = e.selection), (V = n.activeCommand), (G = a));
+                            ((D = b.VW.richValue(e)), (U = e.selection), (V = n.activeCommand), (W = a));
                         }
                     }
                     S();

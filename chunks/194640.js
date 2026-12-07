@@ -21,10 +21,10 @@ var l = n(477900),
     A = n(694080),
     I = n(82498),
     b = n(734057),
-    v = n(309010),
-    N = n(129230),
-    k = n(331322),
-    T = n(465794),
+    N = n(309010),
+    v = n(129230),
+    T = n(331322),
+    k = n(465794),
     j = n(326616),
     _ = n(652215),
     R = n(682901),
@@ -35,7 +35,7 @@ function P(e) {
         i = (0, j.A)({ location: "message_length_banner_cta", fallback: O.intl.string(O.t.pj0XBN) });
     return (0, l.jsx)("div", {
         className: s()(w.v, t),
-        children: (0, l.jsxs)(k.B, {
+        children: (0, l.jsxs)(T.B, {
             direction: "horizontal",
             align: "center",
             gap: 16,
@@ -45,7 +45,7 @@ function P(e) {
                     className: w.Q,
                     children: O.intl.format(O.t.dDIU0a, { onLearnMore: n }),
                 }),
-                (0, l.jsx)(T.A, {
+                (0, l.jsx)(k.A, {
                     size: "sm",
                     subscriptionTier: R.pe.TIER_2,
                     premiumModalAnalyticsLocation: { section: _.JJy.CHANNEL_TEXT_AREA },
@@ -65,13 +65,13 @@ function M() {
 function D(e) {
     let { className: t, iconOnly: n } = e,
         r = g.at.useConfig({ location: "message_length_composer_banner" }, { autoTrackExposure: !n }),
-        a = (0, o.bG)([v.Ay, b.A], () => {
-            let e = b.A.getChannel(v.Ay.getChannelId());
+        a = (0, o.bG)([N.Ay, b.A], () => {
+            let e = b.A.getChannel(N.Ay.getChannelId());
             return e?.isPrivate() ? _.liQ.DM_CHANNEL : _.liQ.GUILD_CHANNEL;
         }),
         { analyticsLocations: h } = (0, f.Ay)(m.A.PREMIUM_UPSELL);
     return (i.useEffect(() => {
-        (N.default.track(_.HAw.PREMIUM_UPSELL_VIEWED, {
+        (v.default.track(_.HAw.PREMIUM_UPSELL_VIEWED, {
             type: "longer messages inline",
             location: { location_page: a, location_section: _.JJy.CHANNEL_TEXT_AREA },
             location_stack: h,
@@ -111,31 +111,31 @@ function F(e) {
         A = (0, p.A)(),
         I = i ?? A,
         b = r ?? i ?? A / 10,
-        v = n.length,
-        N = null != t.upsellLongMessages && (v ?? 0) > 2e3 && C,
-        k = null != t.upsellLongMessages && !C,
-        T = I - v,
-        j = T > b;
-    (0, a.$)({ currentLength: v, maxLength: I, message: O.intl.string(O.t.c2Jqed) });
+        N = n.length,
+        v = null != t.upsellLongMessages && (N ?? 0) > 2e3 && C,
+        T = null != t.upsellLongMessages && !C,
+        k = I - N,
+        j = k > b;
+    (0, a.$)({ currentLength: N, maxLength: I, message: O.intl.string(O.t.c2Jqed) });
     let _ =
-            0 === T
+            0 === k
                 ? O.intl.string(O.t.tU6YQ7)
-                : T > 0
-                  ? O.intl.formatToPlainString(O.t.qH8uFW, { count: T })
+                : k > 0
+                  ? O.intl.formatToPlainString(O.t.qH8uFW, { count: k })
                   : O.intl.string(O.t.YSRIqa),
         { analyticsLocations: R } = (0, f.Ay)(m.A.CHARACTER_COUNT),
         { isVisible: w } = (0, U.A)({ type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r });
     if (!w) return null;
-    let P = T >= 0;
+    let P = k >= 0;
     return (0, l.jsx)(f.f5, {
         value: R,
         children: (0, l.jsxs)("div", {
-            className: s()(y, V.Dq, { [V.N4]: E && k && !j && !t.upsellLongMessages?.iconOnly }),
+            className: s()(y, V.Dq, { [V.N4]: E && T && !j && !t.upsellLongMessages?.iconOnly }),
             children: [
                 (0, l.jsxs)("div", {
                     className: V.SW,
                     children: [
-                        N && P
+                        v && P
                             ? (0, l.jsx)(u.m, {
                                   text: O.intl.formatToPlainString(O.t.vcvHa0, { maxLength: I }),
                                   position: "top",
@@ -156,14 +156,14 @@ function F(e) {
                                       tabularNumbers: !0,
                                       "aria-hidden": !0,
                                       color: P ? "text-default" : "text-feedback-critical",
-                                      children: T,
+                                      children: k,
                                   }),
                               }),
                     ],
                 }),
-                (0, l.jsx)(h.A, { "aria-live": "polite", children: O.intl.format(O.t.qH8uFW, { count: T }) }),
-                k && !j
-                    ? (0, l.jsx)(D, { className: V.UX, iconOnly: t.upsellLongMessages?.iconOnly || !1, remaining: T })
+                (0, l.jsx)(h.A, { "aria-live": "polite", children: O.intl.format(O.t.qH8uFW, { count: k }) }),
+                T && !j
+                    ? (0, l.jsx)(D, { className: V.UX, iconOnly: t.upsellLongMessages?.iconOnly || !1, remaining: k })
                     : null,
             ],
         }),

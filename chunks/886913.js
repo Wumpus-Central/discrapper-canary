@@ -1,31 +1,31 @@
-var l = n(582128),
-    r = n(855986),
-    i = n(540737),
-    o = n(527212),
-    s = n(287809),
-    a = n(259464),
-    u = n(449582);
-function c(e, t) {
-    let n = (0, r.bG)([s.default], () => s.default.getUser(e), [e]),
-        i = (0, o.Ay)(e, t),
-        c = (0, a.Z)(n, t),
-        d = (0, u.r)({ user: n, guildId: t }),
-        f = c?.skuId,
-        p = d?.skuId,
-        E = i?.profileEffect?.skuId,
-        R = i?.profileFrame?.skuId;
-    return l.useMemo(() => [f, p, E, R].filter((e) => null != e), [f, p, E, R]);
+var l = r(582128),
+    n = r(855986),
+    c = r(540737),
+    o = r(527212),
+    i = r(287809),
+    u = r(259464),
+    s = r(449582);
+function _(e, t) {
+    let r = (0, n.bG)([i.default], () => i.default.getUser(e), [e]),
+        c = (0, o.Ay)(e, t),
+        _ = (0, u.Z)(r, t),
+        a = (0, s.r)({ user: r, guildId: t }),
+        d = _?.skuId,
+        T = a?.skuId,
+        O = c?.profileEffect?.skuId,
+        E = c?.profileFrame?.skuId;
+    return l.useMemo(() => [d, T, O, E].filter((e) => null != e), [d, T, O, E]);
 }
-n.d(
+r.d(
     t,
     {},
     {
-        A: function (e, t, n) {
-            let r = c(e, t);
+        A: function (e, t, r) {
+            let n = _(e, t);
             l.useEffect(() => {
-                n && 0 !== r.length && (0, i.tu)({ skuIds: r });
-            }, [n, r]);
+                r && 0 !== n.length && (0, c.tu)({ skuIds: n });
+            }, [r, n]);
         },
-        g: c,
+        g: _,
     },
 );

@@ -1,18 +1,18 @@
-e.d(l, { A: () => f });
-var n = e(582128),
-    i = e(260498),
-    a = e(733791),
-    r = e(314116),
-    u = e(858899),
-    c = e(233470),
-    s = e(258576),
-    o = e(792996),
-    d = e(167483);
+n.d(l, { A: () => f });
+var e = n(582128),
+    i = n(260498),
+    a = n(733791),
+    r = n(314116),
+    u = n(858899),
+    c = n(233470),
+    s = n(258576),
+    o = n(792996),
+    d = n(167483);
 function f(t, l) {
-    let e = (0, a.Bs)(t);
-    return n.useCallback(() => {
-        let n = i.Ay.getProject(t);
-        if (null != n && null != e) (0, d.A)({ project: n, target: e, action: "delete" });
+    let n = (0, a.Bs)(t);
+    return e.useCallback(() => {
+        let e = i.Ay.getProject(t);
+        if (null != e && null != n) (0, d.A)({ project: e, target: n, action: "delete" });
         else
             (0, r.A)({
                 title: o.intl.formatToPlainString(s.default.CJBhb2, { name: l }),
@@ -23,5 +23,5 @@ function f(t, l) {
                     (0, c.K)(t, () => (0, u.P0)({ text: o.intl.string(s.default["0XDHob"]), variant: "critical" }));
                 },
             });
-    }, [t, l, e]);
+    }, [t, l, n]);
 }

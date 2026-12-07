@@ -497,8 +497,8 @@ function e3(e) {
         eq = l.useCallback(() => eG(eP), [eG]),
         e3 = eD.includes(eL),
         e5 = eD.includes(ek),
-        e8 = eD.includes(eP),
-        e4 = l.useMemo(() => [f, ...ew.filter((e) => e !== f)], [f]),
+        e4 = eD.includes(eP),
+        e8 = l.useMemo(() => [f, ...ew.filter((e) => e !== f)], [f]),
         {
             items: e6,
             groups: e9,
@@ -510,7 +510,7 @@ function e3(e) {
             function i(n) {
                 0 !== n.length && (t.push({ start: e.length, count: n.length }), e.push(...n));
             }
-            for (let t of e4)
+            for (let t of e8)
                 switch (t) {
                     case "emoji":
                         if (e3) break;
@@ -523,11 +523,11 @@ function e3(e) {
                             i(ef.map((e) => ({ type: "sticker", sticker: e, isLocked: !0 }))));
                         break;
                     case "gif":
-                        if (((n = e.length), e8)) break;
+                        if (((n = e.length), e4)) break;
                         i(eR.map((e) => ({ type: "gif", gif: e })));
                 }
             return { items: e, groups: t, gifGroupStart: n };
-        }, [e4, er, ea, em, ef, eR, e3, e5, e8]),
+        }, [e8, er, ea, em, ef, eR, e3, e5, e4]),
         te = l.useMemo(() => {
             let e = new Map();
             return (e6.forEach((t, n) => e.set(eB(t), n)), e);
@@ -715,7 +715,7 @@ function e3(e) {
             th && !e3 && ea.length > 0 && "emoji-locked",
             tg && !e5 && em.length > 0 && "stickers",
             tg && !e5 && ef.length > 0 && "stickers-locked",
-            tE && !e8 && "gifs",
+            tE && !e4 && "gifs",
         ]
             .filter((e) => !1 !== e)
             .map(eU)
@@ -787,7 +787,7 @@ function e3(e) {
                   : n.ids.filter((e) => t.includes(e));
         })(
             tp ? tA : null,
-            l.useMemo(() => e4.filter((e) => ("emoji" === e ? th : "sticker" === e ? tg : tE)), [e4, th, tg, tE]),
+            l.useMemo(() => e8.filter((e) => ("emoji" === e ? th : "sticker" === e ? tg : tE)), [e8, th, tg, tE]),
         ),
         tb = {
             emoji: th
@@ -926,12 +926,12 @@ function e3(e) {
                           (0, i.jsx)(H.A, {
                               className: r()(eO.wx, eS.ln),
                               icon: tC.gif.icon,
-                              isCollapsed: e8,
+                              isCollapsed: e4,
                               onClick: eq,
                               collapsedPreview: tN,
                               children: tC.gif.label,
                           }),
-                          e8
+                          e4
                               ? null
                               : (0, i.jsx)(eQ, {
                                     gifs: eR,
@@ -962,7 +962,7 @@ function e3(e) {
                       ref: ty,
                       children: (0, i.jsx)("div", {
                           className: eO.Qs,
-                          children: e4.map((e) => (0, i.jsx)(l.Fragment, { children: tb[e] }, e)),
+                          children: e8.map((e) => (0, i.jsx)(l.Fragment, { children: tb[e] }, e)),
                       }),
                   })
                 : null,

@@ -17,13 +17,13 @@ s.d(
                     colorClass: c = "",
                     ...h
                 } = e,
-                d = (0, r.J)(t),
-                u = d?.width ?? s,
-                m = d?.height ?? o;
+                u = (0, r.J)(t),
+                d = u?.width ?? s,
+                m = u?.height ?? o;
             return (0, l.jsx)("svg", {
                 ...(0, i.A)(h),
                 xmlns: "http://www.w3.org/2000/svg",
-                width: u,
+                width: d,
                 height: m,
                 fill: "none",
                 viewBox: "0 0 24 24",

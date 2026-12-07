@@ -19,8 +19,8 @@ t.d(
                     fieldId: l,
                     name: t,
                     label: h,
-                    help: g,
-                    hosts: p,
+                    help: p,
+                    hosts: g,
                     stored: v,
                     replacing: x,
                     onReplace: b,
@@ -32,9 +32,9 @@ t.d(
                 S = v && !x && "" === y,
                 { labelId: w, helpId: C } = (0, d.x)(l),
                 E = `${l}-hosts`,
-                P = null != g && "" !== g,
-                I = null != p && p.length > 0,
-                T = [P ? C : null, I ? E : null].filter((e) => null != e).join(" ");
+                P = null != p && "" !== p,
+                T = null != g && g.length > 0,
+                N = [P ? C : null, T ? E : null].filter((e) => null != e).join(" ");
             return (0, n.jsxs)("div", {
                 className: m.gd,
                 role: "group",
@@ -43,7 +43,7 @@ t.d(
                     (0, n.jsx)(d.A, {
                         fieldId: l,
                         label: h,
-                        help: g,
+                        help: p,
                         labelsInput: !S,
                         status: v
                             ? (0, n.jsxs)("span", {
@@ -96,14 +96,14 @@ t.d(
                                   autoComplete: "off",
                                   autoFocus: x,
                                   required: j && !v,
-                                  "aria-describedby": "" === T ? void 0 : T,
+                                  "aria-describedby": "" === N ? void 0 : N,
                                   value: y,
                                   onChange: k,
                                   disabled: A,
                                   fullWidth: !0,
                               }),
                           }),
-                    I
+                    T
                         ? (0, n.jsxs)("div", {
                               className: m.S,
                               children: [
@@ -117,7 +117,7 @@ t.d(
                                       color: "text-muted",
                                       id: E,
                                       selectable: !0,
-                                      children: f.intl.formatToPlainString(c.default.Ww9HFO, { hosts: p.join(", ") }),
+                                      children: f.intl.formatToPlainString(c.default.Ww9HFO, { hosts: g.join(", ") }),
                                   }),
                               ],
                           })

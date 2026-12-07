@@ -1,7 +1,7 @@
 var n,
-    r = l(477900);
+    a = l(477900);
 l(582128);
-var a = l(834730),
+var r = l(834730),
     s = l(150934),
     i = l(118982),
     o = l(403362),
@@ -15,14 +15,14 @@ var a = l(834730),
     f = l(484742);
 function v(e) {
     let { value: t, onChange: l, disabled: n } = e;
-    return (0, r.jsxs)(r.Fragment, {
+    return (0, a.jsxs)(a.Fragment, {
         children: [
-            (0, r.jsx)(a.E, {
+            (0, a.jsx)(r.E, {
                 variant: "body-xs/normal",
                 color: "text-muted",
                 children: p.intl.string(h.default["5dmUS+"]),
             }),
-            (0, r.jsx)(s.S, { disabled: n, label: p.intl.string(h.default.XBtSMa), checked: t, onChange: l }),
+            (0, a.jsx)(s.S, { disabled: n, label: p.intl.string(h.default.XBtSMa), checked: t, onChange: l }),
         ],
     });
 }
@@ -32,14 +32,14 @@ function b(e) {
             purchaseButtonText: t,
             totalDue: l,
             renewalPrice: n,
-            currency: r,
-            interval: a,
+            currency: a,
+            interval: r,
             intervalCount: s,
             startDate: i,
             multiPeriodDiscountAttributes: o,
         } = e,
-        x = (0, u.$g)(l, r),
-        h = (0, u.$g)(n, r),
+        x = (0, u.$g)(l, a),
+        h = (0, u.$g)(n, a),
         f = m.X7G.PAID_TERMS,
         v = m.qF7.CONTACT_US,
         b = c.A.getArticleURL(m.MVz.BILLING);
@@ -47,7 +47,7 @@ function b(e) {
         purchaseButtonText: t,
         totalDue: x,
         renewalPrice: h,
-        interval: p.intl.formatToPlainString(j[a], { intervalCount: s }),
+        interval: p.intl.formatToPlainString(j[r], { intervalCount: s }),
         startDate: i,
         multiPeriodDiscountAttributes: (function (e) {
             let { currency: t, multiPeriodDiscountAttributes: l } = e;
@@ -58,7 +58,7 @@ function b(e) {
                     priceWithoutDiscount: (0, u.$g)(l.priceWithoutDiscount, t),
                     trialDuration: (0, d.re)({ intervalType: l.intervalType, intervalCount: l.intervalCount }),
                 };
-        })({ multiPeriodDiscountAttributes: o, currency: r }),
+        })({ multiPeriodDiscountAttributes: o, currency: a }),
         paidServicesTermsUrl: f,
         contactUsUrl: v,
         subscriptionsFaqUrl: b,
@@ -83,59 +83,59 @@ l.d(
     {
         I: g,
         _: function (e) {
-            return (0, r.jsxs)("div", {
+            return (0, a.jsxs)("div", {
                 className: f.k,
                 children: [
-                    null != e.immediateDelivery && (0, r.jsx)(v, { ...e.immediateDelivery }),
-                    (0, r.jsx)(a.E, {
+                    null != e.immediateDelivery && (0, a.jsx)(v, { ...e.immediateDelivery }),
+                    (0, a.jsx)(r.E, {
                         variant: "body-xs/normal",
                         color: "text-muted",
                         children: (function (e) {
                             let { variant: t, isExpressCheckout: l } = e,
                                 n = m.X7G.PAID_TERMS,
-                                r = m.X7G.PAID_TERMS_VIRTUAL_GOODS;
+                                a = m.X7G.PAID_TERMS_VIRTUAL_GOODS;
                             switch (t.type) {
                                 case 0:
                                 case 1:
-                                    let a = b(t);
-                                    if (null != a.multiPeriodDiscountAttributes) {
+                                    let r = b(t);
+                                    if (null != r.multiPeriodDiscountAttributes) {
                                         let {
                                                 discountEndDate: e,
                                                 discountedRenewalPrice: t,
                                                 priceWithoutDiscount: n,
-                                                trialDuration: r,
-                                            } = a.multiPeriodDiscountAttributes,
+                                                trialDuration: a,
+                                            } = r.multiPeriodDiscountAttributes,
                                             s = {
-                                                totalDue: a.totalDue,
+                                                totalDue: r.totalDue,
                                                 trialOrDiscountPrice: t,
-                                                trialDuration: r,
+                                                trialDuration: a,
                                                 trialOrDiscountEndDate: e,
                                                 fullRenewalPrice: n,
-                                                interval: a.interval,
-                                                subscriptionsFaqUrl: a.subscriptionsFaqUrl,
-                                                paidServicesTermsUrl: a.paidServicesTermsUrl,
-                                                contactUsUrl: a.contactUsUrl,
+                                                interval: r.interval,
+                                                subscriptionsFaqUrl: r.subscriptionsFaqUrl,
+                                                paidServicesTermsUrl: r.paidServicesTermsUrl,
+                                                contactUsUrl: r.contactUsUrl,
                                             };
                                         return p.intl.format(l ? h.default.R85gcN : h.default["A+qfZ+"], {
                                             ...s,
-                                            purchaseButtonText: a.purchaseButtonText,
+                                            purchaseButtonText: r.purchaseButtonText,
                                         });
                                     }
-                                    if (1 === t.type) return p.intl.format(h.default["2pNIbI"], a);
-                                    return p.intl.format(l ? h.default.FqlTCu : h.default.OH1Evm, a);
+                                    if (1 === t.type) return p.intl.format(h.default["2pNIbI"], r);
+                                    return p.intl.format(l ? h.default.FqlTCu : h.default.OH1Evm, r);
                                 case 2:
                                     return p.intl.format(h.default.bbgJdE, b(t));
                                 case 4:
                                     return p.intl.format(h.default.IP93kX, {
                                         ...t,
                                         paidServicesTermsUrl: n,
-                                        virtualGoodsTermsUrl: r,
+                                        virtualGoodsTermsUrl: a,
                                     });
                                 case 5:
                                     return p.intl.format(l ? h.default["ztU/1y"] : h.default.ITY3j6, {
                                         ...t,
                                         paidServicesTermsUrl: n,
-                                        virtualGoodsTermsUrl: r,
+                                        virtualGoodsTermsUrl: a,
                                     });
                                 case 3:
                                     return p.intl.format(h.default.EOOWpo, { ...t, paidServicesTermsUrl: n });
@@ -147,7 +147,7 @@ l.d(
                                     return p.intl.format(l ? h.default["4EZ0L7"] : h.default.BkYev7, {
                                         ...t,
                                         paidServicesTermsUrl: n,
-                                        virtualGoodsTermsUrl: r,
+                                        virtualGoodsTermsUrl: a,
                                     });
                                 case 9:
                                 case 10:
@@ -174,13 +174,13 @@ l.d(
                         })({ variant: e.variant, isExpressCheckout: e.isExpressCheckout ?? !1 }),
                     }),
                     e.paymentSourceType === m.hes.PAYSAFE_CARD &&
-                        (0, r.jsx)(a.E, {
+                        (0, a.jsx)(r.E, {
                             variant: "body-xs/normal",
                             color: "text-muted",
                             children: p.intl.string(p.t.kj9VLI),
                         }),
                     e.paymentSourceType === m.hes.SOFORT &&
-                        (0, r.jsx)(a.E, {
+                        (0, a.jsx)(r.E, {
                             variant: "body-xs/normal",
                             color: "text-muted",
                             children: p.intl.string(p.t["UYy1/h"]),

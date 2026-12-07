@@ -25,7 +25,7 @@ let c = Object.freeze({
             partialize: (e) => ({ lastActiveView: e.lastActiveView }),
         }),
     );
-function d(e, t, s, l) {
+function u(e, t, s, l) {
     (0, o.r)(() =>
         h.setState({
             activeView: e,
@@ -37,7 +37,7 @@ function d(e, t, s, l) {
         }),
     );
 }
-function u(e, t) {
+function d(e, t) {
     let s = h.getState();
     (void 0 !== e && e !== s.activeViewType) ||
         (void 0 !== t && t !== s.activeChannelId) ||
@@ -72,22 +72,22 @@ s.d(
                 }),
             );
         },
-        bf: d,
+        bf: u,
         ed: function (e, t) {
             let s = h.getState();
             null == s.activeView
-                ? d(s.lastActiveView ?? a.kx.EMOJI, e, t)
+                ? u(s.lastActiveView ?? a.kx.EMOJI, e, t)
                 : s.activeViewType !== e || s.activeChannelId !== t
-                  ? d(s.activeView, e, t)
-                  : u();
+                  ? u(s.activeView, e, t)
+                  : d();
         },
         ke: function (e) {
             (0, o.r)(() => h.setState({ showEmojiPacks: e, showSelectedEmojiPackId: void 0 }));
         },
         r$: function (e, t, s) {
             let l = h.getState();
-            l.activeView === e && l.activeViewType === t && l.activeChannelId === s ? u() : d(e, t, s);
+            l.activeView === e && l.activeViewType === t && l.activeChannelId === s ? d() : u(e, t, s);
         },
-        v8: u,
+        v8: d,
     },
 );

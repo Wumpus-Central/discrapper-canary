@@ -1,7 +1,7 @@
 l(321073);
 var n = l(477900),
-    r = l(582128),
-    a = l(646514),
+    a = l(582128),
+    r = l(646514),
     s = l(355522),
     i = l(37766),
     o = l(637956),
@@ -27,13 +27,13 @@ l.d(
                     value: t,
                     options: l,
                     onChange: E,
-                    onNew: N,
-                    noticeMessage: y,
+                    onNew: y,
+                    noticeMessage: N,
                     newPaymentMethodOptionLabel: T,
                     disabled: I = !1,
                     error: C,
                 } = e,
-                A = r.useMemo(() => {
+                A = a.useMemo(() => {
                     let e = l.map((e) => {
                         let t =
                                 null != e.icon
@@ -54,7 +54,7 @@ l.d(
                                           asContainer: !0,
                                           children: (0, n.jsx)(u.CircleInformationIcon, {
                                               size: "xs",
-                                              color: a.A.colors.TEXT_MUTED,
+                                              color: r.A.colors.TEXT_MUTED,
                                           }),
                                       })
                                     : void 0;
@@ -79,11 +79,11 @@ l.d(
                         e
                     );
                 }, [l, T]),
-                _ = r.useCallback(
+                _ = a.useCallback(
                     (e) => {
-                        e === g ? N() : null != e && E(e);
+                        e === g ? y() : null != e && E(e);
                     },
-                    [N, E],
+                    [y, E],
                 ),
                 D = (0, n.jsxs)(n.Fragment, {
                     children: [
@@ -100,18 +100,18 @@ l.d(
                             fullWidth: !0,
                             variant: "unsupported_payment_modal_card",
                         }),
-                        null != y
+                        null != N
                             ? (0, n.jsxs)("div", {
                                   className: b.T4,
                                   children: [
                                       (0, n.jsx)(u.CircleInformationIcon, {
                                           size: "xs",
-                                          color: a.A.colors.TEXT_FEEDBACK_INFO,
+                                          color: r.A.colors.TEXT_FEEDBACK_INFO,
                                       }),
                                       (0, n.jsx)(x.E, {
                                           variant: "body-xs/normal",
                                           color: "text-feedback-info",
-                                          children: "string" == typeof y ? p.A.parse(y, !1, { allowLinks: !0 }) : y,
+                                          children: "string" == typeof N ? p.A.parse(N, !1, { allowLinks: !0 }) : N,
                                       }),
                                   ],
                               })
@@ -121,7 +121,7 @@ l.d(
             return 0 !== l.length || I
                 ? D
                 : (0, n.jsx)(h.D, {
-                      onClick: N,
+                      onClick: y,
                       "aria-label": j.intl.string(v.default.rNF29q),
                       className: b.OV,
                       children: D,

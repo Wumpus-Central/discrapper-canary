@@ -6,8 +6,8 @@ var l = s(477900),
     a = s(555704),
     c = s(652215),
     h = s(682863);
-let d = o.A.unsafe_rawColors.PRIMARY_800.css;
-function u(e) {
+let u = o.A.unsafe_rawColors.PRIMARY_800.css;
+function d(e) {
     let { name: t, type: s, truncateName: i } = e;
     return (0, l.jsxs)(n.Fragment, {
         children: [
@@ -29,11 +29,11 @@ s.d(
     {},
     {
         K$: function (e) {
-            return (0, l.jsx)(u, { ...e, truncateName: !0 });
+            return (0, l.jsx)(d, { ...e, truncateName: !0 });
         },
         MG: function (e) {
-            return (0, l.jsx)(u, { ...e, truncateName: !1 });
+            return (0, l.jsx)(d, { ...e, truncateName: !1 });
         },
-        ze: d,
+        ze: u,
     },
 );

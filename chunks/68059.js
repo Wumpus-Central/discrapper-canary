@@ -21,18 +21,18 @@ let C = new Set(["line", "blockQuote"]);
 var A = n(155718);
 let I = ["applicationCommand"],
     b = ["gameMentionInput", "timestampMentionInput"];
-function v(e) {
+function N(e) {
     let t = y.VW.getCurrentBlock(e),
         n = y.VW.getCurrentInline(e);
     return null != t && !I.includes(t[0].type) && !b.includes(n?.[0]?.type);
 }
-function N(e) {
+function v(e) {
     return null != e && "applicationCommandOption" === e.type && e.optionType === A.n4.STRING;
 }
-function k(e) {
-    return N(y.VW.getCurrentInline(e)?.[0]);
+function T(e) {
+    return v(y.VW.getCurrentInline(e)?.[0]);
 }
-function T(e, t, n) {
+function k(e, t, n) {
     let l,
         i,
         r,
@@ -615,27 +615,27 @@ function U(e) {
                     (m = (function (e) {
                         let { deleteBackward: t, deleteForward: n, insertBreak: l, insertText: i } = e;
                         return (
-                            (e.rendersTrailingNewline = N),
+                            (e.rendersTrailingNewline = v),
                             (e.insertBreak = () => {
-                                k(e) ? i("\n") : v(e) && l();
+                                T(e) ? i("\n") : N(e) && l();
                             }),
                             (e.insertSoftBreak = () => {
                                 e.insertBreak();
                             }),
                             (e.deleteBackward = (n) => {
                                 let l = y.ZF.toPoint(e.selection);
-                                "line" === n && null != l && k(e) ? T(e, l, !0) : t(n);
+                                "line" === n && null != l && T(e) ? k(e, l, !0) : t(n);
                             }),
                             (e.deleteForward = (t) => {
                                 let l = y.ZF.toPoint(e.selection);
-                                "line" === t && null != l && k(e) ? T(e, l, !1) : n(t);
+                                "line" === t && null != l && T(e) ? k(e, l, !1) : n(t);
                             }),
                             (e.insertText = (t) => {
                                 if (0 > t.indexOf("\r") && 0 > t.indexOf("\n")) return void i(t);
                                 let n = t.split(/\r\n|\r|\n/);
-                                k(e)
+                                T(e)
                                     ? i(n.join("\n"))
-                                    : v(e)
+                                    : N(e)
                                       ? g.o.withSingleEntry(e, () => {
                                             let t = !1;
                                             for (let l of n) (t && S.b.splitNodes(e, { always: !0 }), i(l), (t = !0));

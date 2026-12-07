@@ -1,8 +1,8 @@
 var l = n(477900),
     i = n(582128),
     r = n(156150),
-    s = n(855986),
-    a = n(866323),
+    a = n(855986),
+    s = n(866323),
     o = n(565645),
     u = n(775602),
     c = n(927813),
@@ -11,7 +11,7 @@ var l = n(477900),
 let p = 6 * c.A.Millis.SECOND,
     g = 2 * c.A.Millis.SECOND,
     f = 2 * c.A.Millis.SECOND;
-function A(e) {
+function h(e) {
     return `scale(${1 - -(e / 120)}) rotate(${e}deg)`;
 }
 n.d(
@@ -20,11 +20,11 @@ n.d(
     {
         A: function (e) {
             let { userId: t, voiceChannelEffect: n, onComplete: c } = e,
-                { emoji: h, sentAt: x } = n,
-                v = (0, s.bG)([u.Ay], () => u.Ay.useReducedMotion),
+                { emoji: A, sentAt: x } = n,
+                v = (0, a.bG)([u.Ay], () => u.Ay.useReducedMotion),
                 [E, C] = i.useState(!0),
                 j = !v,
-                I = (0, a.p)(E, {
+                I = (0, s.p)(E, {
                     from: { rotate: -120 },
                     enter: { rotate: 0 },
                     leave: { rotate: -120 },
@@ -58,12 +58,12 @@ n.d(
                           t &&
                           (0, l.jsx)(r.animated.div, {
                               className: m._,
-                              style: { transform: n.to(A) },
+                              style: { transform: n.to(h) },
                               children: (0, l.jsx)(o.A, {
                                   className: m.F,
-                                  emojiId: h.id,
-                                  emojiName: h.name,
-                                  animated: h.animated ?? !1,
+                                  emojiId: A.id,
+                                  emojiName: A.name,
+                                  animated: A.animated ?? !1,
                               }),
                           })
                       );

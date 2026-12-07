@@ -89,10 +89,10 @@ for (let e in m.Ay.RULES) {
             `Slate: Unknown markdown rule: ${e}.  If you have just added a new markdown rule then you probably need to add it to this file so that the rich chat box understands it.`,
         );
     let t = y[e];
-    ("skip" !== t.type && (I[e] = v(m.Ay.RULES[e])),
-        "skip" !== t.type && "inlineObject" !== t.type && (b[e] = v("text" === e ? f.Ay : m.Ay.RULES[e])));
+    ("skip" !== t.type && (I[e] = N(m.Ay.RULES[e])),
+        "skip" !== t.type && "inlineObject" !== t.type && (b[e] = N("text" === e ? f.Ay : m.Ay.RULES[e])));
 }
-function v(e) {
+function N(e) {
     i()(null != e.parse, "Slate: rule must have a parse function");
     let t = e.parse;
     return {
@@ -103,10 +103,10 @@ function v(e) {
         },
     };
 }
-function N(e) {
+function v(e) {
     return { type: "autolink", content: e[1], originalMatch: e };
 }
-let k = {
+let T = {
         url: {
             parse: (e) =>
                 null == (0, h.W1)(e[1])
@@ -114,10 +114,10 @@ let k = {
                     : { type: "link", content: e[1], originalMatch: e },
         },
         autolink: {
-            parse: (e) => (null == (0, h.W1)(e[1]) ? { type: "text", content: e[0], originalMatch: e } : N(e)),
+            parse: (e) => (null == (0, h.W1)(e[1]) ? { type: "text", content: e[0], originalMatch: e } : v(e)),
         },
-        mailto: { parse: N },
-        tel: { parse: N },
+        mailto: { parse: v },
+        tel: { parse: v },
         codeBlockSyntax: {
             order: u.defaultRules.inlineCode.order - 0.1,
             match: (e) => /^(```)([a-z0-9_+\-.#]+$)?/.exec(e),
@@ -130,9 +130,9 @@ let k = {
                     : { type: "codeBlockSyntax", content: e[0], originalMatch: e },
         },
     },
-    T = /(-# +)/,
-    j = (0, p.A)([I, k]),
-    _ = (0, p.A)([b, k]),
+    k = /(-# +)/,
+    j = (0, p.A)([I, T]),
+    _ = (0, p.A)([b, T]),
     R = c.X(j),
     O = c.X(_),
     w = { max: 250, maxAge: +g.A.Millis.MINUTE, updateAgeOnGet: !0 },
@@ -153,10 +153,10 @@ function M(e, t, n, l, r) {
         case "emoji":
         case "customEmoji":
             if ((t.startsWith(u[0], l) || (l = H(e, t, l, t.length)), t.startsWith(u[0], l)))
-                return W({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: n });
+                return G({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: n });
             throw Error(`Slate: Unable to find emoji: ${u[0]} in ${t} at ${l}`);
         case "soundboard":
-            return W({
+            return G({
                 result: e,
                 sourceText: t,
                 text: u[0],
@@ -174,7 +174,7 @@ function M(e, t, n, l, r) {
             if (null != r)
                 return (
                     i()(r === u[0], "Slate: text mentions must exactly match the regex match"),
-                    W({
+                    G({
                         result: e,
                         sourceText: t,
                         text: r,
@@ -183,11 +183,11 @@ function M(e, t, n, l, r) {
                         data: { text: r },
                     })
                 );
-            return W({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: { id: s } });
+            return G({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: { id: s } });
         }
         case "staticRouteLink":
             let { id: c, itemId: d } = n;
-            return W({
+            return G({
                 result: e,
                 sourceText: t,
                 text: u[0],
@@ -196,7 +196,7 @@ function M(e, t, n, l, r) {
                 data: { id: c, itemId: d },
             });
         case "gameMention":
-            return W({
+            return G({
                 result: e,
                 sourceText: t,
                 text: u[0],
@@ -206,7 +206,7 @@ function M(e, t, n, l, r) {
             });
         case "timestamp":
         case "timestampMentionInput":
-            return W({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: n });
+            return G({ result: e, sourceText: t, text: u[0], originalStart: l, attributes: [a], data: n });
         case "em":
         case "autolink":
         case "mailto":
@@ -226,7 +226,7 @@ function M(e, t, n, l, r) {
             let { before: n, after: i } = (function (e, t) {
                     if ("inlineCode" === e) return { before: t[1], after: t[1] };
                     if ("em" === e && t[0].startsWith("_")) return { before: "_", after: "_" };
-                    if ("subtext" === e) return { before: T.exec(t.input)[1], after: "" };
+                    if ("subtext" === e) return { before: k.exec(t.input)[1], after: "" };
                     let n = y["link" === e ? "url" : e];
                     if ("inlineStyle" === n.type) return n;
                     throw Error("Slate: rule must be an inlineStyle");
@@ -246,11 +246,11 @@ function M(e, t, n, l, r) {
                     type: a,
                 });
             return (
-                (l = G({ result: e, sourceText: t, syntaxCharacters: n, pos: l, attributes: o })),
+                (l = W({ result: e, sourceText: t, syntaxCharacters: n, pos: l, attributes: o })),
                 r.push(a),
                 (l = F(e, t, s ?? "", l, r)),
                 r.pop(),
-                (l = G({ result: e, sourceText: t, syntaxCharacters: i, pos: l, attributes: c })),
+                (l = W({ result: e, sourceText: t, syntaxCharacters: i, pos: l, attributes: c })),
                 B(t, l)
             );
         }
@@ -294,7 +294,7 @@ function V(e) {
 function F(e, t, n, l, i) {
     return (
         "string" == typeof n
-            ? (l = W({ result: e, sourceText: t, text: n, originalStart: l, attributes: i, data: null }))
+            ? (l = G({ result: e, sourceText: t, text: n, originalStart: l, attributes: i, data: null }))
             : (n instanceof Array || (n = [n]),
               n.forEach((n) => {
                   l = M(e, t, n, l, i);
@@ -302,7 +302,7 @@ function F(e, t, n, l, i) {
         B(t, l)
     );
 }
-function G(e) {
+function W(e) {
     let { result: t, sourceText: n, syntaxCharacters: l, pos: i, attributes: r } = e;
     if (l.length > 0) {
         let e = n.indexOf(l, i);
@@ -312,7 +312,7 @@ function G(e) {
     }
     return i;
 }
-function W(e) {
+function G(e) {
     let { result: t, sourceText: n, text: l, originalStart: i, attributes: r, data: s } = e,
         a = B(n, i);
     for (; "\n" === l.charAt(0) || " " === l.charAt(0);) l = l.substring(1);
@@ -334,7 +334,7 @@ function K(e, t, n) {
 function H(e, t, n, l) {
     for (; n < l;)
         if (A.has(t[n]))
-            ((n = G({ result: e, sourceText: t, syntaxCharacters: t[n], pos: n, attributes: ["syntaxBefore"] })),
+            ((n = W({ result: e, sourceText: t, syntaxCharacters: t[n], pos: n, attributes: ["syntaxBefore"] })),
                 (n = B(t, n)));
         else break;
     return n;

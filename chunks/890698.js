@@ -1,4 +1,4 @@
-l.d(n, { wy: () => L, MF: () => j, $w: () => U, pL: () => N, PM: () => R, XY: () => T });
+l.d(n, { wy: () => j, MF: () => G, $w: () => U, pL: () => N, PM: () => R, XY: () => T });
 var e = l(582128),
     u = l(855986),
     i = l(73153),
@@ -71,8 +71,8 @@ let P = new _(i.h, {
     CONJURE_PUBLISH_EVAL_PROJECT_GONE: m,
 });
 var I = l(991238),
-    E = l(722268),
-    w = l(258576),
+    w = l(722268),
+    E = l(258576),
     v = l(792996);
 function C(t) {
     return g.n_.some((n) => null != t.getGuild(n));
@@ -96,14 +96,14 @@ function N(t) {
     return M(t, 0).active;
 }
 function T(t, n, l, u) {
-    let i = (0, E.yE)(t, n),
+    let i = (0, w.yE)(t, n),
         { active: a, soaked: r } = M(t, i?.openedAt ?? 0),
         s = null != a && i?.shownEvalId === a.publishTurnId,
         o = null != i && r && (s || (!l && !u)) ? a : null,
         d = o?.publishTurnId;
     return (
         e.useEffect(() => {
-            null != t && null != d && (0, E.qr)(t, d);
+            null != t && null != d && (0, w.qr)(t, d);
         }, [t, d]),
         o
     );
@@ -133,12 +133,12 @@ function U(t) {
     });
 }
 let D = 221552 == l.j ? { quality: null, metExpectations: null, speed: null } : null,
-    G = { quality: w.default["N94/JU"], metExpectations: w.default["7mnit0"], speed: w.default["J/xftE"] };
-function L(t) {
-    return v.intl.string(G[t]);
+    L = { quality: E.default["N94/JU"], metExpectations: E.default["7mnit0"], speed: E.default["J/xftE"] };
+function j(t) {
+    return v.intl.string(L[t]);
 }
-function j(t, n) {
-    return v.intl.formatToPlainString(w.default.fML8aJ, { score: n, dimension: L(t) });
+function G(t, n) {
+    return v.intl.formatToPlainString(E.default.fML8aJ, { score: n, dimension: j(t) });
 }
 function R(t) {
     let [n, l] = e.useState(D),
@@ -196,7 +196,7 @@ function R(t) {
         setFeedback: a,
         canSubmit: null != p && !r,
         submitting: r,
-        error: d ? v.intl.string(w.default.Nu6mEB) : null,
+        error: d ? v.intl.string(E.default.Nu6mEB) : null,
         submit: h,
         dismiss: A,
     };

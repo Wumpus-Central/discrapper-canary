@@ -18,8 +18,8 @@ let a = "",
     I = null,
     y = null,
     A = null,
-    P = null;
-function v() {
+    v = null;
+function P() {
     ((a = ""),
         (s = null),
         (o = ""),
@@ -37,7 +37,7 @@ function v() {
         (I = null),
         (y = null),
         (A = null),
-        (P = null));
+        (v = null));
 }
 function x() {
     I = null;
@@ -71,10 +71,10 @@ class b extends l.Ay.Store {
         return c;
     }
     get redirectedPaymentSourceId() {
-        return P;
+        return v;
     }
     clearRedirectedPaymentSourceId() {
-        P = null;
+        v = null;
     }
     getCreditCardInfo() {
         return { name: m };
@@ -145,13 +145,13 @@ let N = new b(i.h, {
     NEW_PAYMENT_SOURCE_CLEAR_ERROR: x,
     BILLING_PAYMENT_SOURCE_CREATE_FAIL: _,
     STRIPE_TOKEN_FAILURE: _,
-    BILLING_PAYMENT_SOURCE_CREATE_SUCCESS: v,
-    LOGOUT: v,
+    BILLING_PAYMENT_SOURCE_CREATE_SUCCESS: P,
+    LOGOUT: P,
     BILLING_POPUP_BRIDGE_CALLBACK: function (e) {
         let { query: t } = e;
         t?.payment_id != null
             ? ((A = !0), (y = t.payment_id))
-            : t?.payment_source_id != null && ((A = !0), (P = t.payment_source_id));
+            : t?.payment_source_id != null && ((A = !0), (v = t.payment_source_id));
     },
     RESET_PAYMENT_ID: function () {
         ((A = !1), (y = null));

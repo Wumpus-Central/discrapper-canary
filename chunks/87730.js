@@ -26,39 +26,39 @@ n.d(
             let {
                     giftCardWallet: t,
                     checked: n,
-                    onChange: T,
-                    disabled: I = !1,
-                    loading: j = !1,
+                    onChange: j,
+                    disabled: T = !1,
+                    loading: I = !1,
                     disabledTooltip: E,
                     locked: A = !1,
                     showDisabledInfoIcon: P = !0,
                 } = e,
-                L = (0, a.bG)([f.A], () => f.A.getBalance(t.id), [t.id]),
+                N = (0, a.bG)([f.A], () => f.A.getBalance(t.id), [t.id]),
                 C = (0, a.bG)([f.A], () => f.A.getIsFetching(t.id), [t.id]),
-                N = (0, a.bG)([f.A], () => f.A.hasSettled(t.id), [t.id]),
+                L = (0, a.bG)([f.A], () => f.A.hasSettled(t.id), [t.id]),
                 S = (0, g.t4)((e) => e.getWalletLegBalance()),
                 D = (0, g.t4)((e) => e.invoicePreviewRefetchKey);
             i.useEffect(() => {
                 (0, p.YP)(t.id);
             }, [t.id, D]);
-            let k = N && null == L && !C,
+            let k = L && null == N && !C,
                 w = i.useMemo(() => {
-                    if (null == L) return null;
-                    let e = (0, v.$g)(S ?? L.amount, L.currency);
+                    if (null == N) return null;
+                    let e = (0, v.$g)(S ?? N.amount, N.currency);
                     return b.intl.format(x.default["9Nb9Bz"], { amount: e });
-                }, [L, S]);
+                }, [N, S]);
             i.useEffect(() => {
-                !A && k && n && T(!1);
-            }, [A, k, n, T]);
-            let R = I || j || C || (!A && k),
+                !A && k && n && j(!1);
+            }, [A, k, n, j]);
+            let R = T || I || C || (!A && k),
                 M = R || A,
                 _ = i.useCallback(() => {
-                    M || T(!n);
-                }, [T, n, M]);
+                    M || j(!n);
+                }, [j, n, M]);
             if (k && !A) return null;
             let O = R && null != E && P,
                 G = M && null != E,
-                W = j
+                W = I
                     ? (0, r.jsx)("div", {
                           className: h.tv,
                           children: (0, r.jsx)(s.y, { type: s.y.Type.SPINNING_CIRCLE_SIMPLE, className: h.u1 }),
@@ -85,8 +85,8 @@ n.d(
                     ? (0, r.jsxs)("div", {
                           className: h.kL,
                           role: "checkbox",
-                          "aria-checked": !j && n,
-                          "aria-busy": j || void 0,
+                          "aria-checked": !I && n,
+                          "aria-busy": I || void 0,
                           "aria-disabled": R || void 0,
                           children: [
                               (0, r.jsx)("div", { children: W }),

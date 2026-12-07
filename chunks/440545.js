@@ -2,8 +2,8 @@ n.d(t, { D: () => eo, A: () => eu });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
-    s = n.n(r),
-    a = n(855986),
+    a = n.n(r),
+    s = n(855986),
     o = n(43990),
     u = n(866665),
     c = n(408278),
@@ -12,8 +12,8 @@ var l = n(477900),
     p = n(401843),
     g = n(964486),
     f = n(684339),
-    A = n(164617),
-    h = n(402216),
+    h = n(164617),
+    A = n(402216),
     x = n(626584),
     v = n(525505),
     E = n(753727),
@@ -42,10 +42,10 @@ function U(e) {
     let { stream: t, isSmall: n, selected: i, isSelfStream: r } = e;
     return (0, l.jsxs)(l.Fragment, {
         children: [
-            (0, l.jsx)(I.A, { className: s()(H.HL, H.gH), stream: t, noText: !0 }),
+            (0, l.jsx)(I.A, { className: a()(H.HL, H.gH), stream: t, noText: !0 }),
             !i &&
                 (0, l.jsxs)("div", {
-                    className: s()(H.Qs, H.JK, { [H.EX]: n }),
+                    className: a()(H.Qs, H.JK, { [H.EX]: n }),
                     children: [
                         (0, l.jsx)(G.E, {
                             className: H.gS,
@@ -83,7 +83,7 @@ function Q(e) {
 }
 let q = i.memo(function (e) {
     let { ...t } = e,
-        { streamId: n, onResize: r, wrapperClassName: a } = t,
+        { streamId: n, onResize: r, wrapperClassName: s } = t,
         { onActive: o } = i.useContext(Y.k3),
         {
             enabled: u,
@@ -92,8 +92,8 @@ let q = i.memo(function (e) {
             setIsDragging: m,
             panOffset: p,
             setPanOffset: f,
-            zoomLevel: A,
-            isWheeling: h,
+            zoomLevel: h,
+            isWheeling: A,
             setIsWheeling: x,
             isSlidering: v,
             setVideoAspectRatio: E,
@@ -112,7 +112,7 @@ let q = i.memo(function (e) {
         G = i.useRef(0),
         V = i.useRef(new B.Ep()),
         F = i.useRef(null),
-        H = A > c,
+        H = h > c,
         U = i.useCallback(
             (e) => {
                 (e.width > 0 && e.height > 0 && E(e.width / e.height), r?.(e));
@@ -175,7 +175,7 @@ let q = i.memo(function (e) {
                     P.current.start(
                         40,
                         () => {
-                            (j(A * 1.1 ** (0, $.clamp)(G.current / 100, -1, 1), q(e), "wheel"), (G.current = 0));
+                            (j(h * 1.1 ** (0, $.clamp)(G.current / 100, -1, 1), q(e), "wheel"), (G.current = 0));
                         },
                         !1,
                     ),
@@ -184,7 +184,7 @@ let q = i.memo(function (e) {
                         x(!1);
                     }));
             },
-            [u, j, A, q, o, x],
+            [u, j, h, q, o, x],
         );
     ((0, K.i4)(
         C,
@@ -201,39 +201,39 @@ let q = i.memo(function (e) {
                 (1 > Math.abs(t - i) && 1 > Math.abs(n - r)) ||
                     (M(!0),
                     f((e) => {
-                        let l = (i * (A - 1)) / 2,
-                            s = (r * (A - 1)) / 2,
-                            a = (t * (A - 1)) / 2,
-                            o = (n * (A - 1)) / 2;
-                        return I({ x: (0 !== l ? e.x / l : 0) * a, y: (0 !== s ? e.y / s : 0) * o });
+                        let l = (i * (h - 1)) / 2,
+                            a = (r * (h - 1)) / 2,
+                            s = (t * (h - 1)) / 2,
+                            o = (n * (h - 1)) / 2;
+                        return I({ x: (0 !== l ? e.x / l : 0) * s, y: (0 !== a ? e.y / a : 0) * o });
                     }),
                     (F.current = { width: t, height: n }),
                     V.current.start(100, () => {
                         M(!1);
                     }));
             },
-            [I, H, A, f],
+            [I, H, h, f],
         ),
-        [H, A],
+        [H, h],
     ),
         (0, g.l0)(() => {
             (O.current.stop(), P.current.stop(), V.current.stop());
         }),
         i.useEffect(() => {
-            null != n && (0, X.c)(n, void 0, u && H ? A : 1);
-        }, [u, H, n, A]));
+            null != n && (0, X.c)(n, void 0, u && H ? h : 1);
+        }, [u, H, n, h]));
     let er = i.useMemo(() => {
         let e = I(p);
         return {
-            "--custom-zoom-scale": A,
+            "--custom-zoom-scale": h,
             "--custom-pan-x": `${e.x}px`,
             "--custom-pan-y": `${e.y}px`,
-            "--custom-zoom-transition": d || L || h || v ? "none" : "transform 0.15s ease-out",
+            "--custom-zoom-transition": d || L || A || v ? "none" : "transform 0.15s ease-out",
         };
-    }, [I, d, L, h, v, p, A]);
+    }, [I, d, L, A, v, p, h]);
     return (0, l.jsx)("div", {
         ref: C,
-        className: s()(Z.iE, a, { [Z.rc]: u && H, [Z.d$]: d }),
+        className: a()(Z.iE, s, { [Z.rc]: u && H, [Z.d$]: d }),
         onMouseDown: J,
         onMouseMove: ee,
         onMouseUp: et,
@@ -243,7 +243,7 @@ let q = i.memo(function (e) {
         children:
             null != n &&
             (0, l.jsx)("div", {
-                className: s()(Z.j, Z.L2),
+                className: a()(Z.j, Z.L2),
                 style: er,
                 children: (0, l.jsx)(z.A, { ...t, onResize: U, wrapperClassName: void 0 }),
             }),
@@ -252,27 +252,27 @@ let q = i.memo(function (e) {
 var J = n(774136),
     ee = n(466754);
 function et(e) {
-    let { streamDrawingStreamKey: t, onResize: n, fit: r, ...s } = e,
-        o = (0, a.bG)([ee.A], () => null != t && ee.A.isStreamDrawingAllowed(t), [t]),
+    let { streamDrawingStreamKey: t, onResize: n, fit: r, ...a } = e,
+        o = (0, s.bG)([ee.A], () => null != t && ee.A.isStreamDrawingAllowed(t), [t]),
         { zoomLevel: u, minZoom: c } = i.useContext(W.e9),
         [d, m] = i.useState(null),
         p = i.useRef(null),
         g = i.useCallback((e) => {
             p.current = e;
         }, []),
-        A = i.useCallback(
+        h = i.useCallback(
             (e) => {
                 (m((t) => (t?.width === e.width && t?.height === e.height ? t : e)), n?.(e));
             },
             [n],
         ),
-        h = r;
+        A = r;
     return (
-        r === z.$.COVER_LANDSCAPE && ((h = z.$.COVER), null != d && d.width < d.height && (h = z.$.CONTAIN)),
+        r === z.$.COVER_LANDSCAPE && ((A = z.$.COVER), null != d && d.width < d.height && (A = z.$.CONTAIN)),
         (0, l.jsx)(q, {
-            ...s,
-            fit: h,
-            onResize: A,
+            ...a,
+            fit: A,
+            onResize: h,
             onVideoElement: g,
             children:
                 o && null != t && u <= c
@@ -281,8 +281,8 @@ function et(e) {
                           {
                               streamKey: t,
                               dimensions: d,
-                              visible: !(s.videoSpinnerContext === f.u.SELF_STREAM && s.paused),
-                              fit: h,
+                              visible: !(a.videoSpinnerContext === f.u.SELF_STREAM && a.paused),
+                              fit: A,
                               videoRef: p,
                           },
                           t,
@@ -295,19 +295,19 @@ var en = n(275731),
     el = n(345812),
     ei = n(652215),
     er = n(806931),
-    es = n(731854);
-let ea = new x.A("StreamTile");
+    ea = n(731854);
+let es = new x.A("StreamTile");
 function eo(e) {
-    let { participant: t, selected: n, focused: i, idle: r, width: s, premiumIndicator: o } = e,
-        u = (0, a.bG)([w.A], () => w.A.getActiveStreamForUser(t.user.id, t.stream.guildId)),
-        c = (0, el.VE)(s);
+    let { participant: t, selected: n, focused: i, idle: r, width: a, premiumIndicator: o } = e,
+        u = (0, s.bG)([w.A], () => w.A.getActiveStreamForUser(t.user.id, t.stream.guildId)),
+        c = (0, el.VE)(a);
     return (0, l.jsxs)(l.Fragment, {
         children: [
             n || i ? null : (0, l.jsx)(en.A, { participant: t }),
             i || null == u || u.state === ei.XYD.ENDED || u.state === ei.XYD.FAILED
                 ? null
                 : (0, l.jsx)(S.A, {
-                      size: h.Ay.Sizes.SMALL,
+                      size: A.Ay.Sizes.SMALL,
                       className: H.Ok,
                       participant: t,
                       showQuality: !c && !r,
@@ -322,7 +322,7 @@ function eu(e) {
             participant: t,
             selected: n,
             onVideoResize: r,
-            fit: h,
+            fit: A,
             popoutType: x,
             width: S,
             wrapperClassName: G,
@@ -331,16 +331,16 @@ function eu(e) {
         z = (0, y.TC)(t.stream.channelId, "StreamTile"),
         W = (0, b.BC)(t.id),
         $ = T.Ay.getVideoComponent(),
-        B = (0, a.bG)([R.default], () => R.default.getId()),
+        B = (0, s.bG)([R.default], () => R.default.getId()),
         K = (0, E.A)(),
         { stream: Y, user: X, streamId: Z } = t,
-        Q = (0, a.bG)([k.A], () => k.A.getChannel(Y.channelId)),
-        q = (0, a.bG)([w.A], () => w.A.getActiveStreamForUser(X.id, Y.guildId), [X.id, Y.guildId]),
-        J = (0, a.bG)([w.A], () => w.A.getAllActiveStreams().length > 0),
-        ee = (0, a.bG)([D.A], () => D.A.isFocused()),
-        en = (0, a.bG)([_.Ay], () => _.Ay.pauseSelfStreamPreviewWhenUnfocused),
+        Q = (0, s.bG)([k.A], () => k.A.getChannel(Y.channelId)),
+        q = (0, s.bG)([w.A], () => w.A.getActiveStreamForUser(X.id, Y.guildId), [X.id, Y.guildId]),
+        J = (0, s.bG)([w.A], () => w.A.getAllActiveStreams().length > 0),
+        ee = (0, s.bG)([D.A], () => D.A.isFocused()),
+        en = (0, s.bG)([_.Ay], () => _.Ay.pauseSelfStreamPreviewWhenUnfocused),
         el = q?.ownerId === B,
-        eo = el && en && !ee && x === A.N.NO_POPOUT,
+        eo = el && en && !ee && x === h.N.NO_POPOUT,
         eu = null != q ? (0, j.A)(q, X, X.id === B, eo) : null,
         ec = S < 195;
     (0, g.Ay)(() => {
@@ -350,11 +350,11 @@ function eu(e) {
             !w.A.isStreamMarkedFull((0, C._z)(Y)) &&
             ((0, p.A9)(Y), m.A.updateStageStreamSize(Y.channelId, !1));
     });
-    let ed = (0, v.u)(es.x.STREAM, t.user.id);
+    let ed = (0, v.u)(ea.x.STREAM, t.user.id);
     if (
         (i.useEffect(() => {
-            ea.info(
-                `Stream Tile State - activeStream: ${null != q} | selected: ${n} | Video: ${null != $} | MediaEngine: ${T.Ay.supports(es.O5.VIDEO)}`,
+            es.info(
+                `Stream Tile State - activeStream: ${null != q} | selected: ${n} | Video: ${null != $} | MediaEngine: ${T.Ay.supports(ea.O5.VIDEO)}`,
             );
         }, [$, q, n]),
         K)
@@ -364,18 +364,18 @@ function eu(e) {
     if (null != ed || q?.state === ei.XYD.FAILED)
         return (0, l.jsx)(O.A, { avError: ed?.type, avErrorContext: ed, selected: n, stream: t.stream, width: S });
     if (t.type === er.lp.HIDDEN_STREAM) return (0, l.jsx)(P.A, { selected: n, participant: t, width: S });
-    if (null != q && !n && null != $ && T.Ay.supports(es.O5.VIDEO))
+    if (null != q && !n && null != $ && T.Ay.supports(ea.O5.VIDEO))
         return (0, l.jsxs)(l.Fragment, {
             children: [
                 (0, l.jsx)(
                     et,
                     {
                         onResize: r,
-                        wrapperClassName: s()(x !== A.N.CALL_TILE ? H.tN : void 0, G),
+                        wrapperClassName: a()(x !== h.N.CALL_TILE ? H.tN : void 0, G),
                         className: H.Qs,
                         streamId: Z,
                         videoComponent: $,
-                        fit: h,
+                        fit: A,
                         paused: V || q?.state === ei.XYD.PAUSED || eo,
                         videoSpinnerContext: el ? f.u.SELF_STREAM : f.u.REMOTE_STREAM,
                         userId: X.id,
@@ -389,12 +389,12 @@ function eu(e) {
         });
     else
         return (0, l.jsxs)("div", {
-            className: s()(H.Qs, H.Rh, { [H.EX]: ec }),
+            className: a()(H.Qs, H.Rh, { [H.EX]: ec }),
             children: [
                 (0, l.jsx)(I.A, {
                     noImage: !0,
                     noText: !0,
-                    className: s()(H.HL, { [H.gH]: null == q }),
+                    className: a()(H.HL, { [H.gH]: null == q }),
                     stream: t.stream,
                 }),
                 n
@@ -411,7 +411,7 @@ function eu(e) {
                               }),
                               J
                                   ? (0, l.jsx)("div", {
-                                        className: s()(H.lO, H.EU),
+                                        className: a()(H.lO, H.EU),
                                         children: (0, l.jsx)(u.m, {
                                             text: F.intl.string(F.t.wCrzut),
                                             children: (0, l.jsx)(c.K, {

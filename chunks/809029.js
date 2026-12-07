@@ -24,8 +24,8 @@ n.d(
                     isPremium: I,
                     isGift: y,
                     checkoutPriceOptions: A,
-                    isInOneStepSubscriptionCheckout: P,
-                    shouldDisallowPlanSelection: v,
+                    isInOneStepSubscriptionCheckout: v,
+                    shouldDisallowPlanSelection: P,
                     verifiedTrialId: x,
                     effectivePlanGroup: _,
                     isRecurringGiftCheckout: T,
@@ -50,12 +50,12 @@ n.d(
                     premiumTenantParams: e.getTenantParams(d.C.PREMIUM_CHECKOUT) ?? {},
                     shouldShowFreeSkuSelectStep: e.getShouldShowSelectFreeSkuStep(),
                 })),
-                { subscriptionTier: L } = b,
-                M = (0, p.A)(),
+                { subscriptionTier: M } = b,
+                L = (0, p.A)(),
                 k = e.handlePaymentSourceAdd,
                 w = null != N,
-                D = null == R && null == L,
-                U = i.useMemo(() => !v && (P ? D && I : I), [P, D, I, v]),
+                D = null == R && null == M,
+                U = i.useMemo(() => !P && (v ? D && I : I), [v, D, I, P]),
                 G = e.handleStepChange,
                 F = (0, u.J$)(A.paymentSourceId),
                 B = (0, C.R)({ hasOpenInvoice: w ?? !1 }),
@@ -110,13 +110,13 @@ n.d(
                         })({
                             isGift: y,
                             isRecurringGiftCheckout: T,
-                            selectedPlan: M,
+                            selectedPlan: L,
                             premiumSubscription: g,
                             planGroup: _,
                             isPrepaidPaymentSource: F,
                             isInPastDueCheckout: B,
                         }),
-                    [y, T, M, g, F, B, _],
+                    [y, T, L, g, F, B, _],
                 ),
                 Z = i.useMemo(
                     () =>
@@ -135,14 +135,14 @@ n.d(
                 ),
                 q = i.useCallback(
                     () =>
-                        P
+                        v
                             ? void G(a.pn.SKU_SELECT)
                             : n
                               ? void G(a.pn.ADD_PAYMENT_STEPS)
                               : O
                                 ? void G(a.pn.SELECT_FREE_SKU)
                                 : G(a.pn.PLAN_SELECT),
-                    [G, P, O, n],
+                    [G, v, O, n],
                 ),
                 z = i.useMemo(
                     () => ({

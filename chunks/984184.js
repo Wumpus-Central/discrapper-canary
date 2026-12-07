@@ -19,8 +19,8 @@ var l = n(477900),
     I = n(525877),
     y = n(486020),
     A = n(580630),
-    P = n(403581),
-    v = n(278416),
+    v = n(403581),
+    P = n(278416),
     x = n(993408),
     _ = n(1076),
     T = n(288106),
@@ -29,8 +29,8 @@ var l = n(477900),
     j = n(65238),
     R = n(436912),
     O = n(306396),
-    L = n(664749),
-    M = n(518865),
+    M = n(664749),
+    L = n(518865),
     k = n(536572),
     w = n(652215),
     D = n(792996),
@@ -46,8 +46,8 @@ var l = n(477900),
     Z = n(287809),
     q = n(448645),
     z = n(60498),
-    Q = n(246317);
-function $(e) {
+    $ = n(246317);
+function Q(e) {
     let { requiredCheckoutFlow: t, invoicePreview: n, product: l } = e;
     return (
         !(function (e) {
@@ -62,11 +62,11 @@ function $(e) {
                 c = (0, j.d3)(u)?.collectionId,
                 d = (0, s.bG)([R.A], () => (null != c ? R.A.getSequencedOffersForCollection(c) : null));
             (0, i.useEffect)(() => {
-                let e = (0, L.AD)(u, t);
+                let e = (0, M.AD)(u, t);
                 switch (e?.type) {
                     case b.hE.COLLECT_AND_CLAIM: {
                         if (null == n) break;
-                        let t = (0, L.L0)(n, u),
+                        let t = (0, M.L0)(n, u),
                             i = t?.progress;
                         if (null == i) break;
                         let s = Math.min(i.current + (0, O.oO)(n, e.collectionId), i.target);
@@ -85,7 +85,7 @@ function $(e) {
                     }
                     case b.hE.TARGETED_OFFER: {
                         let { reward: t } = e;
-                        (l(t.collected?.overrideTitle), r(void 0), a((0, M.lG)(t.flavor)), o(!1));
+                        (l(t.collected?.overrideTitle), r(void 0), a((0, L.lG)(t.flavor)), o(!1));
                         return;
                     }
                     case b.hE.COLLECTION_SALE: {
@@ -187,9 +187,9 @@ function em(e) {
                           i = (0, x.WD)(e, { hasShopDiscount: n, discount: (0, x.fT)(e, n) });
                       if (null != i && !i.showDefaultPriceOnly && i.showDiscountPrice) {
                           if (l === x.D0.NITRO)
-                              return { PriceIcon: P.NitroWheelIcon, priceTooltip: D.intl.string(z.default.YUNJJa) };
+                              return { PriceIcon: v.NitroWheelIcon, priceTooltip: D.intl.string(z.default.YUNJJa) };
                           if (l === x.D0.THIRDPARTY)
-                              return { PriceIcon: v.TagIcon, priceTooltip: D.intl.string(Q.default.DePOcS) };
+                              return { PriceIcon: P.TagIcon, priceTooltip: D.intl.string($.default.DePOcS) };
                       }
                       return {};
                   })(n)
@@ -286,7 +286,7 @@ function eE(e) {
                 }
             );
         })(),
-        P = i.useMemo(
+        v = i.useMemo(
             () =>
                 (function (e, t) {
                     let { skuId: n, paymentSourceType: i, isGift: r } = t;
@@ -356,7 +356,7 @@ function eE(e) {
         }, [n, f, g, c, R]),
         Z = i.useMemo(() => (null != r ? (0, A.$g)(r.getAmountDue(), r.currency) : void 0), [r]),
         q = (0, S.g)(N ?? null),
-        Q = i.useMemo(
+        $ = i.useMemo(
             () =>
                 (function (e, t) {
                     let { invoicePreview: n, isGift: i, promotion: r, productLine: a } = t;
@@ -371,7 +371,7 @@ function eE(e) {
                         })(r, n?.orbsReward ?? null, K.default.locale);
                         if (null != e) return (0, l.jsx)(Y.Q, { ...e });
                         let t = (function (e, t, n) {
-                            let l = (0, L.AD)(e, n);
+                            let l = (0, M.AD)(e, n);
                             switch (l?.type) {
                                 case b.hE.TARGETED_OFFER:
                                     var i;
@@ -385,7 +385,7 @@ function eE(e) {
                                             : {
                                                   Icon: (0, V.s)(r?.icon),
                                                   text: (0, G.U)(a),
-                                                  gradientColor: (0, M.aJ)(i.flavor),
+                                                  gradientColor: (0, L.aJ)(i.flavor),
                                               }
                                     );
                                 case b.hE.COLLECTION_SALE:
@@ -402,7 +402,7 @@ function eE(e) {
                                               return null == n
                                                   ? null
                                                   : {
-                                                        Icon: v.TagIcon,
+                                                        Icon: P.TagIcon,
                                                         text: D.intl.formatToPlainString(D.t["/nFLZv"], {
                                                             current: t.current,
                                                             target: t.target,
@@ -433,18 +433,18 @@ function eE(e) {
                 })(n, { invoicePreview: r, isGift: s, promotion: q, productLine: f.productLine }),
             [n, r, s, q, f.productLine],
         ),
-        X = i.useMemo(() => (null != Q ? { headerBadgeText: D.intl.string(z.default.Fjpyfj) } : {}), [Q]);
+        X = i.useMemo(() => (null != $ ? { headerBadgeText: D.intl.string(z.default.Fjpyfj) } : {}), [$]);
     return (0, l.jsxs)(l.Fragment, {
         children: [
             n === d.C.COLLECTIBLES_CHECKOUT &&
-                (0, l.jsx)($, { requiredCheckoutFlow: d.C.COLLECTIBLES_CHECKOUT, invoicePreview: r, product: N }),
+                (0, l.jsx)(Q, { requiredCheckoutFlow: d.C.COLLECTIBLES_CHECKOUT, invoicePreview: r, product: N }),
             (0, l.jsx)(h.T_, {
                 headerBadgeConfig: X,
                 purchaseItemContent: k,
                 invoiceSummaryContent: O,
                 paymentMethodContent: _,
-                legalContent: P,
-                promotionalNoticeContent: Q,
+                legalContent: v,
+                promotionalNoticeContent: $,
                 upperInlineNoticeContent: (0, l.jsx)(ef, { application: g }),
                 footerInlineNoticeContent: (0, l.jsx)(eh, { productLine: f.productLine, application: g, isGift: s }),
                 invoiceTotalDueLabel: D.intl.string(z.default.Zxav97),

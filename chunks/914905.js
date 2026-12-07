@@ -21,10 +21,10 @@ var l = n(477900),
     A = n(515718),
     I = n(851023),
     b = n(198554),
-    v = n(792996),
-    N = n(636107),
-    k = n(429955);
-let T = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "video/quicktime", "video/mp4"];
+    N = n(792996),
+    v = n(636107),
+    T = n(429955);
+let k = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "video/quicktime", "video/mp4"];
 function j(e) {
     let { alt: t, spoiler: n, renderContent: r, size: a } = e,
         [o, u] = i.useState(!1);
@@ -33,25 +33,25 @@ function j(e) {
         children: (0, l.jsx)(E.Ay, {
             type: E.Ay.Types.ATTACHMENT,
             onReveal: () => u(!0),
-            className: s()(k.spoilerContainer, {
-                [k.sizeXSmall]: a === b.L.XSMALL,
-                [k.sizeXXSmall]: a === b.L.XXSMALL,
+            className: s()(T.spoilerContainer, {
+                [T.sizeXSmall]: a === b.L.XSMALL,
+                [T.sizeXXSmall]: a === b.L.XXSMALL,
             }),
             children: (e) =>
                 (0, l.jsxs)("div", {
-                    className: k.spoilerWrapper,
+                    className: T.spoilerWrapper,
                     children: [
                         r(e),
                         (0, l.jsxs)("div", {
-                            className: k.tags,
+                            className: T.tags,
                             children: [
                                 null != t && "" !== t
-                                    ? (0, l.jsx)("span", { className: k.altTag, children: v.intl.string(v.t.QEW81z) })
+                                    ? (0, l.jsx)("span", { className: T.altTag, children: N.intl.string(N.t.QEW81z) })
                                     : null,
                                 o && n
                                     ? (0, l.jsx)("span", {
-                                          className: k.altTag,
-                                          children: v.intl.string(v.t["F+x38C"]),
+                                          className: T.altTag,
+                                          children: N.intl.string(N.t["F+x38C"]),
                                       })
                                     : null,
                             ],
@@ -67,7 +67,7 @@ function _(e) {
         [h, m] = i.useState({ width: 0, height: 0 }),
         f = a === b.L.SMALL;
     i.useEffect(() => {
-        if (null == t || !1 === T.includes(t.type)) return;
+        if (null == t || !1 === k.includes(t.type)) return;
         let e = URL.createObjectURL(t);
         d(e);
         let n = new Image();
@@ -89,11 +89,11 @@ function _(e) {
                     ? (0, l.jsx)(l.Fragment, {})
                     : (0, l.jsx)("img", {
                           src: c,
-                          className: s()(k.media, {
-                              [k.spoiler]: e,
-                              [k.imageSmall]: f,
-                              [k.sizeXSmall]: a === b.L.XSMALL,
-                              [k.sizeXXSmall]: a === b.L.XXSMALL,
+                          className: s()(T.media, {
+                              [T.spoiler]: e,
+                              [T.imageSmall]: f,
+                              [T.sizeXSmall]: a === b.L.XSMALL,
+                              [T.sizeXXSmall]: a === b.L.XXSMALL,
                           }),
                           "aria-hidden": !0,
                           alt: n ?? "",
@@ -110,17 +110,17 @@ function _(e) {
                     shouldHideMediaOptions: !0,
                 });
         }, [c]),
-        x = t?.name != null ? t.name : v.intl.string(v.t.lduvqL),
+        x = t?.name != null ? t.name : N.intl.string(N.t.lduvqL),
         S =
             null != n && "" !== n
-                ? v.intl.formatToPlainString(v.t["8TRAzR"], { filename: x, alt: n })
-                : v.intl.formatToPlainString(v.t.lXoOEZ, { filename: x });
+                ? N.intl.formatToPlainString(N.t["8TRAzR"], { filename: x, alt: n })
+                : N.intl.formatToPlainString(N.t.lXoOEZ, { filename: x });
     return (0, l.jsx)("div", {
         onMouseEnter: u,
-        className: s()(k.mediaContainer, { [k.imageSmall]: f }),
+        className: s()(T.mediaContainer, { [T.imageSmall]: f }),
         children: (0, l.jsx)(o.D, {
             onClick: g,
-            className: k.clickableMedia,
+            className: T.clickableMedia,
             "aria-label": S,
             tabIndex: -1,
             children: (0, l.jsx)(j, { size: a, alt: n, spoiler: r, renderContent: p }),
@@ -153,7 +153,7 @@ function R(e) {
         }, [t]),
         (0, l.jsxs)("div", {
             onMouseEnter: o,
-            className: k.mediaContainer,
+            className: T.mediaContainer,
             children: [
                 (0, l.jsx)(j, {
                     size: a,
@@ -163,10 +163,10 @@ function R(e) {
                         (0, l.jsx)(x.A, {
                             ref: f,
                             src: h,
-                            className: s()(k.media, {
-                                [k.spoiler]: e,
-                                [k.sizeXSmall]: a === b.L.XSMALL,
-                                [k.sizeXXSmall]: a === b.L.XXSMALL,
+                            className: s()(T.media, {
+                                [T.spoiler]: e,
+                                [T.sizeXSmall]: a === b.L.XSMALL,
+                                [T.sizeXXSmall]: a === b.L.XXSMALL,
                             }),
                             onError: u,
                             preload: "metadata",
@@ -175,10 +175,10 @@ function R(e) {
                 }),
                 null != c &&
                     (0, l.jsx)("div", {
-                        className: k.clipOverlayHeader,
+                        className: T.clipOverlayHeader,
                         inert: !0,
                         children: (0, l.jsx)(g.A, {
-                            className: k.clipOverlayHeaderContent,
+                            className: T.clipOverlayHeaderContent,
                             title: c.name,
                             createdAt: c.createdAt,
                             participantIds: c.users,
@@ -194,7 +194,7 @@ function O(e) {
     let { upload: t, size: n = b.L.MEDIUM, onMouseEnter: r, clip: a, guildId: o } = e,
         [c, d] = i.useState(!1);
     return t.isPreparing
-        ? (0, l.jsx)(u.E, { variant: "body-sm/normal", children: v.intl.string(v.t.jfKTes) })
+        ? (0, l.jsx)(u.E, { variant: "body-sm/normal", children: N.intl.string(N.t.jfKTes) })
         : t.isImage && t.item.platform === S.x.WEB
           ? (0, l.jsx)(_, { file: t.item.file, alt: t.description, spoiler: t.spoiler, size: n, onMouseEnter: r })
           : !c && t.isVideo && t.item.platform === S.x.WEB
@@ -210,15 +210,15 @@ function O(e) {
               })
             : (0, l.jsx)("div", {
                   onMouseEnter: r,
-                  className: s()(k.icon, k[t.classification ?? ""], {
-                      [k.imageSmall]: n === b.L.SMALL,
-                      [k.sizeXSmall]: n === b.L.XSMALL,
-                      [k.sizeXXSmall]: n === b.L.XXSMALL,
+                  className: s()(T.icon, T[t.classification ?? ""], {
+                      [T.imageSmall]: n === b.L.SMALL,
+                      [T.sizeXSmall]: n === b.L.XSMALL,
+                      [T.sizeXXSmall]: n === b.L.XXSMALL,
                   }),
                   children: (0, l.jsx)("div", {
-                      className: k.tags,
+                      className: T.tags,
                       children: t.spoiler
-                          ? (0, l.jsx)("span", { className: k.altTag, children: v.intl.string(v.t["F+x38C"]) })
+                          ? (0, l.jsx)("span", { className: T.altTag, children: N.intl.string(N.t["F+x38C"]) })
                           : null,
                   }),
               });
@@ -239,14 +239,14 @@ n.d(
                     hideFileName: E = !1,
                     clip: A,
                 } = e,
-                T = null != A,
+                k = null != A,
                 j = S === b.L.SMALL,
                 _ = (0, a.bG)([C.A], () => C.A.getChannel(t)?.guild_id);
             function R() {
                 p.A.remove(t, o.id, r);
             }
             function w(e) {
-                (e.stopPropagation(), T)
+                (e.stopPropagation(), k)
                     ? (0, c.mM)(async () => {
                           let { default: e } = await Promise.all([
                               n.e(277162),
@@ -312,8 +312,8 @@ n.d(
                     children: [
                         y
                             ? (0, l.jsx)(I.A, {
-                                  className: s()({ [k.action]: j }),
-                                  tooltip: T ? v.intl.string(v.t.MYgdY2) : v.intl.string(v.t.cuurzA),
+                                  className: s()({ [T.action]: j }),
+                                  tooltip: k ? N.intl.string(N.t.MYgdY2) : N.intl.string(N.t.cuurzA),
                                   onClick: () => {
                                       p.A.update(t, o.id, r, { spoiler: !o.spoiler });
                                   },
@@ -321,36 +321,36 @@ n.d(
                                       ? (0, l.jsx)(d.EyeSlashIcon, {
                                             size: "md",
                                             color: "currentColor",
-                                            className: s()({ [k.actionBarIcon]: j }),
+                                            className: s()({ [T.actionBarIcon]: j }),
                                         })
                                       : (0, l.jsx)(h.EyeIcon, {
                                             size: "xs",
                                             color: "currentColor",
-                                            className: s()({ [k.actionBarIcon]: j }),
+                                            className: s()({ [T.actionBarIcon]: j }),
                                         }),
                               })
                             : null,
                         y
                             ? (0, l.jsx)(I.A, {
-                                  className: s()({ [k.action]: j }),
-                                  tooltip: T ? v.intl.string(N.default.V8YlF7) : v.intl.string(v.t.Y8ujqr),
+                                  className: s()({ [T.action]: j }),
+                                  tooltip: k ? N.intl.string(v.default.V8YlF7) : N.intl.string(N.t.Y8ujqr),
                                   onClick: w,
                                   children: (0, l.jsx)(m.PencilIcon, {
                                       size: "xs",
                                       color: "currentColor",
-                                      className: s()({ [k.actionBarIcon]: j }),
+                                      className: s()({ [T.actionBarIcon]: j }),
                                   }),
                               })
                             : null,
                         (0, l.jsx)(I.A, {
-                            className: s()({ [k.action]: j }),
-                            tooltip: T ? v.intl.string(v.t.MskAXa) : v.intl.string(v.t.vN7REz),
+                            className: s()({ [T.action]: j }),
+                            tooltip: k ? N.intl.string(N.t.MskAXa) : N.intl.string(N.t.vN7REz),
                             onClick: R,
                             dangerous: !0,
                             children: (0, l.jsx)(f.TrashIcon, {
                                 size: "md",
                                 color: "currentColor",
-                                className: s()({ [k.actionBarIcon]: j }),
+                                className: s()({ [T.actionBarIcon]: j }),
                             }),
                         }),
                     ],
@@ -361,17 +361,17 @@ n.d(
                 handleEditModal: w,
                 keyboardModeEnabled: g,
                 size: S,
-                className: s()({ [k.attachmentItemSmall]: j }),
+                className: s()({ [T.attachmentItemSmall]: j }),
                 children: [
                     (0, l.jsx)(O, { upload: o, size: S, clip: A, guildId: _ }),
                     !E &&
                         (0, l.jsx)("div", {
-                            className: k.filenameContainer,
+                            className: T.filenameContainer,
                             "aria-hidden": !0,
                             children: (0, l.jsx)(u.E, {
-                                className: k.filename,
+                                className: T.filename,
                                 variant: "body-sm/normal",
-                                children: null != x ? x : T ? A.name : o.filename,
+                                children: null != x ? x : k ? A.name : o.filename,
                             }),
                         }),
                 ],
