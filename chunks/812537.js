@@ -1,4 +1,4 @@
-i.d(t, { A: () => W });
+i.d(t, { A: () => K });
 var s = i(477900),
     n = i(582128),
     a = i(503698),
@@ -16,27 +16,29 @@ var s = i(477900),
     f = i(688810),
     N = i(448645),
     A = i(580630),
-    j = i(423814),
-    b = i(77528),
-    E = i(511484),
-    T = i(795269);
+    j = i(515981),
+    b = i(423814),
+    E = i(77528),
+    T = i(511484),
+    I = i(795269);
 i(321073);
-var I = i(325499),
-    C = i(914313),
-    R = i(773669),
-    v = i(975571),
-    _ = i(398523),
-    y = i(881373),
-    S = i(682901),
-    P = i(652215),
-    D = i(221596),
-    M = i(107540),
-    O = i(792996),
-    U = i(873909),
-    k = i(336506),
-    L = i(55647),
-    G = i(202600);
-function w(e) {
+var C = i(325499),
+    R = i(914313),
+    v = i(773669),
+    _ = i(975571),
+    y = i(398523),
+    S = i(881373),
+    P = i(483566),
+    D = i(682901),
+    M = i(652215),
+    O = i(221596),
+    U = i(107540),
+    k = i(792996),
+    L = i(873909),
+    G = i(336506),
+    w = i(55647),
+    B = i(202600);
+function H(e) {
     let { includes: t } = e;
     return t
         ? (0, s.jsxs)(s.Fragment, {
@@ -46,51 +48,54 @@ function w(e) {
                       color: r.A.colors.TEXT_STRONG,
                       "aria-hidden": !0,
                   }),
-                  (0, s.jsx)(o.A, { children: O.intl.string(O.t["tq+6t/"]) }),
+                  (0, s.jsx)(o.A, { children: k.intl.string(k.t["tq+6t/"]) }),
               ],
           })
         : (0, s.jsxs)(s.Fragment, {
               children: [
                   (0, s.jsx)(d.XSmallBoldIcon, { size: "xs", color: r.A.colors.TEXT_STRONG, "aria-hidden": !0 }),
-                  (0, s.jsx)(o.A, { children: O.intl.string(O.t.l4qZrp) }),
+                  (0, s.jsx)(o.A, { children: k.intl.string(k.t.l4qZrp) }),
               ],
           });
 }
-function B(e) {
+function F(e) {
     let { label: t, tier0ColumnData: i, tier2ColumnData: n } = e;
     return (0, s.jsxs)("tr", {
-        className: l()(L.nM, L.WQ),
+        className: l()(w.nM, w.WQ),
         children: [
             (0, s.jsx)("th", {
                 scope: "row",
-                className: L.nx,
+                className: w.nx,
                 children: (0, s.jsx)(u.E, { variant: "body-md/medium", children: t }),
             }),
             (0, s.jsx)("td", {
-                className: L.Hn,
+                className: w.Hn,
                 children:
                     null != i.text
-                        ? (0, s.jsx)(u.E, { variant: "body-md/medium", children: i.text })
-                        : (0, s.jsx)(w, { includes: !!i.includes }),
+                        ? (0, s.jsx)(j.I, {
+                              showBadge: !0 === i.showBetaBadge,
+                              children: (0, s.jsx)(u.E, { variant: "body-md/medium", children: i.text }),
+                          })
+                        : (0, s.jsx)(H, { includes: !!i.includes }),
             }),
             (0, s.jsx)("td", {
-                className: L.Hn,
+                className: w.Hn,
                 children:
                     null != n.text
                         ? (0, s.jsx)(u.E, { variant: "body-md/medium", children: n.text })
-                        : (0, s.jsx)(w, { includes: !!n.includes }),
+                        : (0, s.jsx)(H, { includes: !!n.includes }),
             }),
         ],
     });
 }
-function H(e) {
+function V(e) {
     let { title: t, subtitle: i, rows: n } = e;
     return (0, s.jsxs)("tbody", {
         children: [
             (0, s.jsx)("tr", {
-                className: l()(L.nM, L.Gf),
+                className: l()(w.nM, w.Gf),
                 children: (0, s.jsxs)("td", {
-                    className: L.nx,
+                    className: w.nx,
                     colSpan: 3,
                     children: [
                         (0, s.jsx)(m.D, { variant: "heading-lg/semibold", children: t }),
@@ -98,20 +103,20 @@ function H(e) {
                     ],
                 }),
             }),
-            n.map((e) => (0, s.jsx)(B, { ...e }, e.id)),
+            n.map((e) => (0, s.jsx)(F, { ...e }, e.id)),
         ],
     });
 }
-function F(e) {
+function W(e) {
     let { premiumType: t, priceString: i } = e,
-        n = t === S.PremiumTypes.TIER_0 ? O.intl.string(O.t.tUbSDK) : O.intl.string(O.t.Ipxkog);
+        n = t === D.PremiumTypes.TIER_0 ? k.intl.string(k.t.tUbSDK) : k.intl.string(k.t.Ipxkog);
     return (0, s.jsxs)("div", {
-        className: L.nn,
+        className: w.nn,
         children: [
             (0, s.jsxs)("div", {
-                className: L.KS,
+                className: w.KS,
                 children: [
-                    (0, s.jsx)(x.NitroWheelIcon, { size: "refresh_sm", colorClass: L.oG }),
+                    (0, s.jsx)(x.NitroWheelIcon, { size: "refresh_sm", colorClass: w.oG }),
                     (0, s.jsx)(m.D, { variant: "heading-xs/semibold", children: n }),
                 ],
             }),
@@ -119,7 +124,7 @@ function F(e) {
         ],
     });
 }
-function V(e) {
+function z(e) {
     let {
             tier0Price: t,
             tier2Price: i,
@@ -129,161 +134,162 @@ function V(e) {
         } = e,
         r = n ? a : (0, A.$g)(i.amount, i.currency);
     function c(e) {
-        return l ? `${e}/${(0, N.FJ)(S.WT.MONTH)}` : e;
+        return l ? `${e}/${(0, N.FJ)(D.WT.MONTH)}` : e;
     }
     return (0, s.jsx)("thead", {
         children: (0, s.jsxs)("tr", {
-            className: L.U1,
+            className: w.U1,
             children: [
                 (0, s.jsx)("th", {
                     scope: "col",
-                    className: L.Cr,
-                    children: (0, s.jsx)(m.D, { variant: "heading-xl/semibold", children: O.intl.string(O.t.ED4UVD) }),
+                    className: w.Cr,
+                    children: (0, s.jsx)(m.D, { variant: "heading-xl/semibold", children: k.intl.string(k.t.ED4UVD) }),
                 }),
                 (0, s.jsx)("th", {
                     scope: "col",
-                    className: L.Hn,
-                    children: (0, s.jsx)(F, {
-                        premiumType: S.PremiumTypes.TIER_0,
+                    className: w.Hn,
+                    children: (0, s.jsx)(W, {
+                        premiumType: D.PremiumTypes.TIER_0,
                         priceString: c((0, A.$g)(t.amount, t.currency)),
                     }),
                 }),
                 (0, s.jsx)("th", {
                     scope: "col",
-                    className: L.Hn,
-                    children: (0, s.jsx)(F, { premiumType: S.PremiumTypes.TIER_2, priceString: n ? r : c(r) }),
+                    className: w.Hn,
+                    children: (0, s.jsx)(W, { premiumType: D.PremiumTypes.TIER_2, priceString: n ? r : c(r) }),
                 }),
             ],
         }),
     });
 }
-let W = function (e) {
+let K = function (e) {
     let t,
         {
             className: i,
             headingOverride: a,
             hidePill: r = !1,
-            selectedPlanTier: c = S.PremiumTypes.TIER_2,
+            selectedPlanTier: c = D.PremiumTypes.TIER_2,
             variant: o = "default",
         } = e,
         d = "settings" === o,
         u = (0, h.Ay)(),
         x = d && (0, g.q)(u),
-        { analyticsLocations: w } = (0, f.Ay)(p.A.PREMIUM_MARKETING_PLAN_COMPARISON),
-        B = (0, b.V)(),
-        F = B?.subscriptionTrial?.skuId,
-        W = (0, j.O)(),
-        z = (0, E.YJ)(W),
-        K = null != W && (0, E.U9)(W, S.pe.TIER_2) && z === S.gD.PREMIUM_MONTH_TIER_2,
-        Y = (0, E.N1)(z),
-        X = null != Y ? `${Y}/${(0, N.FJ)(S.WT.MONTH)}` : "",
-        q = (0, N.JM)(S.gD.PREMIUM_MONTH_TIER_0),
-        Z = (0, N.JM)(S.gD.PREMIUM_MONTH_TIER_2),
-        J = (function () {
-            let e = (0, I.b)("premium_marketing_comparison"),
-                t = [
+        { analyticsLocations: j } = (0, f.Ay)(p.A.PREMIUM_MARKETING_PLAN_COMPARISON),
+        H = (0, E.V)(),
+        F = H?.subscriptionTrial?.skuId,
+        W = (0, b.O)(),
+        K = (0, T.YJ)(W),
+        Y = null != W && (0, T.U9)(W, D.pe.TIER_2) && K === D.gD.PREMIUM_MONTH_TIER_2,
+        X = (0, T.N1)(K),
+        Z = null != X ? `${X}/${(0, N.FJ)(D.WT.MONTH)}` : "",
+        q = (0, N.JM)(D.gD.PREMIUM_MONTH_TIER_0),
+        J = (0, N.JM)(D.gD.PREMIUM_MONTH_TIER_2),
+        Q = (function () {
+            let e = (0, C.b)("premium_marketing_comparison"),
+                t = (0, P.Z)("useGetPlanComparisonTableRowsApplicationHome", { showEclairUploadLimit: !0 }),
+                i = [
                     {
                         id: 10,
-                        label: O.intl.string(O.t["svn/YX"]),
+                        label: k.intl.string(k.t["svn/YX"]),
                         tier0ColumnData: { includes: !0 },
                         tier2ColumnData: { includes: !0 },
                     },
                     {
                         id: 7,
-                        label: O.intl.string(O.t.ID5B6Z),
+                        label: k.intl.string(k.t.ID5B6Z),
                         tier0ColumnData: { includes: !1 },
                         tier2ColumnData: { includes: !0 },
                     },
                     {
                         id: 13,
-                        label: O.intl.string(O.t["PBUrx/"]),
+                        label: k.intl.string(k.t["PBUrx/"]),
                         tier0ColumnData: { includes: !1 },
                         tier2ColumnData: { includes: !0 },
                     },
                     {
                         id: 22,
-                        label: O.intl.string(U.default["86GtGH"]),
+                        label: k.intl.string(L.default["86GtGH"]),
                         tier0ColumnData: { includes: !1 },
                         tier2ColumnData: { includes: !0 },
                     },
                 ],
-                i = null,
-                s = [],
-                { shouldShowBonusOrbsUX: n, multiplier: a } = (0, C.lk)(D.rE.NITRO_HOME_MARKETING),
-                { enabled: l } = _.A.useConfig({ location: "useGetV2PlanComparisonTableRowsApplicationHome" }),
-                { functionalityEnabled: r } = (0, y.YS)({ location: "useGetV2PlanComparisonTableRowsApplicationHome" });
+                s = null,
+                n = [],
+                { shouldShowBonusOrbsUX: a, multiplier: l } = (0, R.lk)(O.rE.NITRO_HOME_MARKETING),
+                { enabled: r } = y.A.useConfig({ location: "useGetV2PlanComparisonTableRowsApplicationHome" }),
+                { functionalityEnabled: c } = (0, S.YS)({ location: "useGetV2PlanComparisonTableRowsApplicationHome" });
             return (
                 e &&
-                    ((i = {
+                    ((s = {
                         id: 23,
-                        title: O.intl.string(O.t.NG1e6l),
-                        subtitle: O.intl.format(k.default.uJcbMv, {
-                            termsLink: v.A.getArticleURL(P.MVz.NITRO_2_POINT_0),
+                        title: k.intl.string(k.t.NG1e6l),
+                        subtitle: k.intl.format(G.default.uJcbMv, {
+                            termsLink: _.A.getArticleURL(M.MVz.NITRO_2_POINT_0),
                         }),
                         rows: [
                             {
                                 id: 24,
-                                label: O.intl.string(k.default.OpOEmk),
+                                label: k.intl.string(G.default.OpOEmk),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                         ],
                     }),
-                    l &&
-                        i.rows.push({
-                            id: 25,
-                            label: O.intl.string(k.default.Q0A42h),
-                            tier0ColumnData: { includes: !1 },
-                            tier2ColumnData: { includes: !0 },
-                        }),
                     r &&
-                        i.rows.push({
-                            id: 26,
-                            label: O.intl.string(M.default["gc2sa/"]),
+                        s.rows.push({
+                            id: 25,
+                            label: k.intl.string(G.default.Q0A42h),
                             tier0ColumnData: { includes: !1 },
                             tier2ColumnData: { includes: !0 },
                         }),
-                    n &&
-                        s.push({
+                    c &&
+                        s.rows.push({
+                            id: 26,
+                            label: k.intl.string(U.default["gc2sa/"]),
+                            tier0ColumnData: { includes: !1 },
+                            tier2ColumnData: { includes: !0 },
+                        }),
+                    a &&
+                        n.push({
                             id: 27,
-                            label: O.intl.formatToPlainString(O.t.Uhemob, { bonusOrbMultiplier: a }),
+                            label: k.intl.formatToPlainString(k.t.Uhemob, { bonusOrbMultiplier: l }),
                             tier0ColumnData: { includes: !1 },
                             tier2ColumnData: { includes: !0 },
                         })),
                 [
-                    ...(null != i ? [i] : []),
-                    { id: 17, title: O.intl.string(O.t.Ij3Zmv), rows: t },
+                    ...(null != s ? [s] : []),
+                    { id: 17, title: k.intl.string(k.t.Ij3Zmv), rows: i },
                     {
                         id: 18,
-                        title: O.intl.string(O.t.Wme3nX),
+                        title: k.intl.string(k.t.Wme3nX),
                         rows: [
                             {
                                 id: 0,
-                                label: O.intl.string(O.t.LrUABv),
+                                label: k.intl.string(k.t.LrUABv),
                                 tier0ColumnData: { includes: !0 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 1,
-                                label: O.intl.string(O.t.DmfiwT),
+                                label: k.intl.string(k.t.DmfiwT),
                                 tier0ColumnData: { includes: !0 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 2,
-                                label: O.intl.string(O.t.Uukj4o),
+                                label: k.intl.string(k.t.Uukj4o),
                                 tier0ColumnData: { includes: !0 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 12,
-                                label: O.intl.string(O.t.NIKDqG),
+                                label: k.intl.string(k.t.NIKDqG),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 9,
-                                label: O.intl.string(O.t["5OAKhw"]),
+                                label: k.intl.string(k.t["5OAKhw"]),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
@@ -291,75 +297,78 @@ let W = function (e) {
                     },
                     {
                         id: 19,
-                        title: O.intl.string(O.t["6b3ydG"]),
+                        title: k.intl.string(k.t["6b3ydG"]),
                         rows: [
                             {
                                 id: 4,
-                                label: O.intl.string(O.t["ufhQC+"]),
-                                tier0ColumnData: { text: (0, N.EJ)(S.PremiumTypes.TIER_0) },
-                                tier2ColumnData: { text: (0, N.EJ)(S.PremiumTypes.TIER_2) },
+                                label: k.intl.string(k.t["ufhQC+"]),
+                                tier0ColumnData: {
+                                    text: (0, N.EJ)(D.PremiumTypes.TIER_0, { isEclairUploadLimitRaised: t }),
+                                    showBetaBadge: t,
+                                },
+                                tier2ColumnData: { text: (0, N.EJ)(D.PremiumTypes.TIER_2) },
                             },
                             {
                                 id: 11,
-                                label: O.intl.string(O.t.qQxxVc),
+                                label: k.intl.string(k.t.qQxxVc),
                                 tier0ColumnData: { includes: !0 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 3,
-                                label: O.intl.string(O.t["9kRJS8"]),
+                                label: k.intl.string(k.t["9kRJS8"]),
                                 tier0ColumnData: { includes: !0 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 21,
-                                label: O.intl.string(O.t["5BJqNF"]),
+                                label: k.intl.string(k.t["5BJqNF"]),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 5,
-                                label: O.intl.string(O.t.VwxlMw),
+                                label: k.intl.string(k.t.VwxlMw),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 6,
-                                label: O.intl.formatToPlainString(O.t.nyhDpw, {
+                                label: k.intl.formatToPlainString(k.t.nyhDpw, {
                                     numBoosts: 2,
-                                    percentageOff: (0, A.l9)(R.default.locale, 0.3),
+                                    percentageOff: (0, A.l9)(v.default.locale, 0.3),
                                 }),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 16,
-                                label: O.intl.string(O.t["93xPy3"]),
+                                label: k.intl.string(k.t["93xPy3"]),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 8,
-                                label: O.intl.string(O.t.IzrZHz),
+                                label: k.intl.string(k.t.IzrZHz),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 20,
-                                label: O.intl.string(O.t.Rj1Qys),
+                                label: k.intl.string(k.t.Rj1Qys),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
-                            ...s,
+                            ...n,
                             {
                                 id: 15,
-                                label: O.intl.formatToPlainString(O.t["8crdzJ"], { maxChars: 4e3 }),
+                                label: k.intl.formatToPlainString(k.t["8crdzJ"], { maxChars: 4e3 }),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 14,
-                                label: O.intl.string(O.t["il8+nC"]),
+                                label: k.intl.string(k.t["il8+nC"]),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
@@ -370,45 +379,45 @@ let W = function (e) {
         })();
     if (r) t = null;
     else {
-        let e = null != B ? O.intl.string(O.t.IBYG5U) : O.intl.string(O.t.TR2B4T);
-        t = (0, s.jsx)(T.R, { disableGradient: x, className: l()(L.Io, { [L.SP]: !x, [L.u8]: x }), text: e });
+        let e = null != H ? k.intl.string(k.t.IBYG5U) : k.intl.string(k.t.TR2B4T);
+        t = (0, s.jsx)(I.R, { disableGradient: x, className: l()(w.Io, { [w.SP]: !x, [w.u8]: x }), text: e });
     }
-    let Q = F === S.pe.TIER_0 || c === S.PremiumTypes.TIER_0;
+    let $ = F === D.pe.TIER_0 || c === D.PremiumTypes.TIER_0;
     return (0, s.jsx)(f.f5, {
-        value: w,
+        value: j,
         children: (0, s.jsxs)("div", {
-            className: l()(L.zr, i, { [L.W0]: d }),
+            className: l()(w.zr, i, { [w.W0]: d }),
             children: [
                 (0, s.jsx)(m.D, {
-                    className: L.Qw,
+                    className: w.Qw,
                     variant: d ? "heading-lg/semibold" : "nitro-md",
                     color: "text-strong",
-                    children: a ?? O.intl.string(O.t.DbPgAd),
+                    children: a ?? k.intl.string(k.t.DbPgAd),
                 }),
                 (0, s.jsxs)("div", {
-                    className: L.wY,
+                    className: w.wY,
                     children: [
                         (0, s.jsxs)("div", {
-                            className: l()(L.fO, { [L.Vd]: Q, [L.hA]: !Q }),
+                            className: l()(w.fO, { [w.Vd]: $, [w.hA]: !$ }),
                             children: [
-                                !Q && t,
-                                (0, s.jsx)("div", { className: L.xQ }),
+                                !$ && t,
+                                (0, s.jsx)("div", { className: w.xQ }),
                                 (0, s.jsx)("div", {
-                                    className: L.wN,
+                                    className: w.wN,
                                     children: x
                                         ? (0, s.jsxs)(s.Fragment, {
                                               children: [
-                                                  (0, s.jsx)("div", { className: L._5 }),
-                                                  (0, s.jsx)("div", { className: L.Db }),
+                                                  (0, s.jsx)("div", { className: w._5 }),
+                                                  (0, s.jsx)("div", { className: w.Db }),
                                               ],
                                           })
                                         : (0, s.jsxs)(s.Fragment, {
                                               children: [
-                                                  (0, s.jsx)("img", { src: G, alt: "", className: L.kQ }),
+                                                  (0, s.jsx)("img", { src: B, alt: "", className: w.kQ }),
                                                   (0, s.jsx)("img", {
                                                       src: "/assets/6162a665edda48d4.svg",
                                                       alt: "",
-                                                      className: L.kQ,
+                                                      className: w.kQ,
                                                   }),
                                               ],
                                           }),
@@ -416,16 +425,16 @@ let W = function (e) {
                             ],
                         }),
                         (0, s.jsxs)("table", {
-                            className: L.tp,
+                            className: w.tp,
                             children: [
-                                (0, s.jsx)(V, {
+                                (0, s.jsx)(z, {
                                     tier0Price: q,
-                                    tier2Price: Z,
-                                    shouldUseDiscountPrice: K,
-                                    tier2DiscountedPriceString: X,
+                                    tier2Price: J,
+                                    shouldUseDiscountPrice: Y,
+                                    tier2DiscountedPriceString: Z,
                                     showMonthlyInterval: d,
                                 }),
-                                J.map((e) => (0, n.createElement)(H, { ...e, key: e.id })),
+                                Q.map((e) => (0, n.createElement)(V, { ...e, key: e.id })),
                             ],
                         }),
                     ],

@@ -185,7 +185,7 @@ function er(e) {
                     headerClassName: ee.priceHeader,
                 }),
                 (0, i.jsx)("hr", { className: ee.divider }),
-                (0, i.jsx)(Q.nH, { enablePremiumBrandRefresh: !0, isApplicationHome: u }),
+                (0, i.jsx)(Q.nH, { enablePremiumBrandRefresh: !0, isApplicationHome: u, showEclairUploadLimit: !r }),
             ],
         }),
         _ = s()(ee.card, ee.tier0, l, { [ee.pillMargin]: !u && A });

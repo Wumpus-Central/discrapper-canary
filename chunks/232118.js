@@ -1,72 +1,77 @@
-var _ = i(477900);
+var l = i(477900);
 i(582128);
-var l = i(964486),
-    n = i(793574),
-    o = i(688810),
-    a = i(523527),
+var _ = i(964486),
+    o = i(793574),
+    a = i(688810),
+    n = i(523527),
     u = i(976860),
-    A = i(495867),
-    c = i(129230),
-    r = i(676279),
-    E = i(255438),
-    s = i(448645),
-    L = i(694080),
-    P = i(82498),
-    d = i(219882),
-    I = i(831318),
-    O = i(682901),
-    T = i(652215),
-    p = i(76378),
-    U = i(792996),
-    D = i(206433),
-    S = i(323454);
+    r = i(495867),
+    A = i(129230),
+    c = i(676279),
+    s = i(255438),
+    E = i(448645),
+    P = i(694080),
+    L = i(82498),
+    d = i(92684),
+    p = i(219882),
+    T = i(831318),
+    I = i(682901),
+    O = i(652215),
+    U = i(76378),
+    D = i(792996),
+    S = i(206433),
+    M = i(323454);
 function f(t) {
-    return (0, E.Xq)(t / 1024, { useKibibytes: !0, useSpace: !1 });
+    return (0, s.Xq)(t / 1024, { useKibibytes: !0, useSpace: !1 });
 }
 i.d(
     e,
     {},
     {
         default: function (t) {
-            let { onClose: e, viewerPremiumType: i, ...E } = t,
-                { analyticsLocations: M } = (0, o.Ay)(n.A.NITRO_UPLOAD_BADGE, n.A.PREMIUM_UPSELL_MODAL);
-            (0, l.Ay)(() => {
-                (c.default.track(T.HAw.PREMIUM_UPSELL_VIEWED, {
-                    type: O.e.NITRO_UPLOAD_BADGE_UPSELL,
-                    location_section: T.JJy.NITRO_UPLOAD_BADGE_UPSELL_MODAL,
-                    location_stack: M,
-                    sku_id: (0, s.mH)(O.pe.TIER_2),
-                    voice_guild_id: A.A.getGuildId() ?? null,
+            let { onClose: e, viewerPremiumType: i, ...s } = t,
+                { analyticsLocations: R } = (0, a.Ay)(o.A.NITRO_UPLOAD_BADGE, o.A.PREMIUM_UPSELL_MODAL);
+            (0, _.Ay)(() => {
+                (A.default.track(O.HAw.PREMIUM_UPSELL_VIEWED, {
+                    type: I.e.NITRO_UPLOAD_BADGE_UPSELL,
+                    location_section: O.JJy.NITRO_UPLOAD_BADGE_UPSELL_MODAL,
+                    location_stack: R,
+                    sku_id: (0, E.mH)(I.pe.TIER_2),
+                    voice_guild_id: r.A.getGuildId() ?? null,
                 }),
-                    (0, L.sq)(T.U7l.PREMIUM_UPSELL_VIEWED, M, () => (0, P.uq)(O.e.NITRO_UPLOAD_BADGE_UPSELL)));
+                    (0, P.sq)(O.U7l.PREMIUM_UPSELL_VIEWED, R, () => (0, L.uq)(I.e.NITRO_UPLOAD_BADGE_UPSELL)));
             });
-            let R = f((0, d.ew)({ autoTrackExposure: !1 })),
-                N =
-                    null != i && i !== O.PremiumTypes.TIER_2
-                        ? U.intl.formatToPlainString(p.default.TaT999, {
-                              currentMaxSize: f(O.f5[i].fileSize),
-                              maxSize: R,
+            let N = f((0, p.ew)({ autoTrackExposure: !1 })),
+                k =
+                    null != i && i !== I.PremiumTypes.TIER_2
+                        ? D.intl.formatToPlainString(U.default.TaT999, {
+                              currentMaxSize: f(
+                                  i === I.PremiumTypes.TIER_0 && (0, d.g)("NitroUploadBadgeUpsellModal")
+                                      ? I.ks
+                                      : I.f5[i].fileSize,
+                              ),
+                              maxSize: N,
                           })
-                        : U.intl.formatToPlainString(p.default["2op/Su"], { maxSize: R }),
-                k = (0, r.TM)() ? D.A : S.A;
-            return (0, _.jsx)(o.f5, {
-                value: M,
-                children: (0, _.jsx)(I.A, {
-                    title: U.intl.string(p.default["5x18pr"]),
-                    subtitle: N,
-                    graphic: { type: "video", src: k, loop: !0, loopAt: 2.1 },
-                    secondaryCTA: U.intl.string(U.t.PcTCB7),
+                        : D.intl.formatToPlainString(U.default["2op/Su"], { maxSize: N }),
+                y = (0, c.TM)() ? S.A : M.A;
+            return (0, l.jsx)(a.f5, {
+                value: R,
+                children: (0, l.jsx)(T.A, {
+                    title: D.intl.string(U.default["5x18pr"]),
+                    subtitle: k,
+                    graphic: { type: "video", src: y, loop: !0, loopAt: 2.1 },
+                    secondaryCTA: D.intl.string(D.t.PcTCB7),
                     onSecondaryClick: function () {
-                        ((0, a.A)(),
+                        ((0, n.A)(),
                             e(),
-                            c.default.track(T.HAw.PREMIUM_PROMOTION_OPENED, {
-                                location_section: T.JJy.NITRO_UPLOAD_BADGE_UPSELL_MODAL,
-                                location_object: T.ZSU.NAVIGATION_LINK,
+                            A.default.track(O.HAw.PREMIUM_PROMOTION_OPENED, {
+                                location_section: O.JJy.NITRO_UPLOAD_BADGE_UPSELL_MODAL,
+                                location_object: O.ZSU.NAVIGATION_LINK,
                             }),
-                            (0, u.pX)(T.BVt.APPLICATION_STORE));
+                            (0, u.pX)(O.BVt.APPLICATION_STORE));
                     },
                     onClose: e,
-                    ...E,
+                    ...s,
                 }),
             });
         },

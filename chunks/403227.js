@@ -1,4 +1,4 @@
-(i.d(t, { A: () => et }), i(321073));
+(i.d(t, { A: () => es }), i(321073));
 var s = i(477900),
     n = i(582128),
     a = i(503698),
@@ -94,11 +94,13 @@ var k = i(194509),
     F = i(789645),
     V = i(773669),
     W = i(580630),
-    z = i(682901);
+    z = i(515981),
+    K = i(483566),
+    Y = i(682901);
 i(652215);
-var K = i(873909),
-    Y = i(45526);
-function X(e) {
+var X = i(873909),
+    Z = i(45526);
+function q(e) {
     let { text: t, badge: i, variant: n } = e;
     return (0, s.jsxs)(I.E, {
         color: "text-default",
@@ -106,11 +108,11 @@ function X(e) {
         children: [t, " ", i],
     });
 }
-function q(e) {
+function J(e) {
     let { text: t, variant: i } = e;
     return (0, s.jsx)(I.E, { color: "text-strong", variant: null != i ? i : "body-md/semibold", children: t });
 }
-function Z(e) {
+function Q(e) {
     let { includes: t } = e;
     return t
         ? (0, s.jsxs)(s.Fragment, {
@@ -118,7 +120,7 @@ function Z(e) {
                   (0, s.jsx)(B.CheckmarkLargeIcon, {
                       size: "md",
                       color: "currentColor",
-                      className: Y.$8,
+                      className: Z.$8,
                       "aria-hidden": !0,
                   }),
                   (0, s.jsx)(H.A, { children: D.intl.string(D.t["tq+6t/"]) }),
@@ -126,31 +128,31 @@ function Z(e) {
           })
         : (0, s.jsxs)(s.Fragment, {
               children: [
-                  (0, s.jsx)(F.XSmallIcon, { size: "md", color: "currentColor", className: Y.ut, "aria-hidden": !0 }),
+                  (0, s.jsx)(F.XSmallIcon, { size: "md", color: "currentColor", className: Z.ut, "aria-hidden": !0 }),
                   (0, s.jsx)(H.A, { children: D.intl.string(D.t.l4qZrp) }),
               ],
           });
 }
-function J() {
+function $() {
     return (0, s.jsx)("div", {
-        className: Y.Wm,
+        className: Z.Wm,
         children: (0, s.jsx)(d.D, {
-            className: Y.uC,
+            className: Z.uC,
             variant: "body-xs/semibold",
             children: D.intl.string(D.t["o/oRJB"]),
         }),
     });
 }
-function Q(e) {
+function ee(e) {
     let t,
         { premiumType: i, isPremiumGroup: n } = e,
         a = (0, u.Ay)();
     if (n)
-        if (i === z.PremiumTypes.TIER_0)
-            return (0, s.jsx)(d.D, { variant: "nitro-md", className: Y.dW, children: D.intl.string(D.t.tUbSDK) });
-        else return (0, s.jsx)(d.D, { variant: "nitro-md", className: Y.dW, children: D.intl.string(D.t.Ipxkog) });
+        if (i === Y.PremiumTypes.TIER_0)
+            return (0, s.jsx)(d.D, { variant: "nitro-md", className: Z.dW, children: D.intl.string(D.t.tUbSDK) });
+        else return (0, s.jsx)(d.D, { variant: "nitro-md", className: Z.dW, children: D.intl.string(D.t.Ipxkog) });
     t =
-        i === z.PremiumTypes.TIER_0
+        i === Y.PremiumTypes.TIER_0
             ? (0, c.M)(a)
                 ? "/assets/8b472f9ec50bc47c.png"
                 : "/assets/24c4ba2719f9bbc8.png"
@@ -158,20 +160,20 @@ function Q(e) {
               ? "/assets/3638711ae67443ff.png"
               : "/assets/a6bb84f7256073af.png";
     let l = (0, N.Dd)(i);
-    return (0, s.jsx)("img", { src: t, className: Y.wm, alt: l });
+    return (0, s.jsx)("img", { src: t, className: Z.wm, alt: l });
 }
-function $(e) {
+function et(e) {
     let { label: t, column1: i, column2: n } = e;
     return (0, s.jsxs)("tr", {
-        className: l()(Y.U1, Y.YI, Y.Y9),
+        className: l()(Z.U1, Z.YI, Z.Y9),
         children: [
-            (0, s.jsx)("th", { scope: "col", className: Y.Cr, children: t }),
-            (0, s.jsx)("th", { scope: "col", className: Y.e4, children: i }),
-            (0, s.jsx)("th", { scope: "col", className: l()(Y.e4, Y.Y9), children: n }),
+            (0, s.jsx)("th", { scope: "col", className: Z.Cr, children: t }),
+            (0, s.jsx)("th", { scope: "col", className: Z.e4, children: i }),
+            (0, s.jsx)("th", { scope: "col", className: l()(Z.e4, Z.Y9), children: n }),
         ],
     });
 }
-function ee(e) {
+function ei(e) {
     let {
         label: t,
         column1: i,
@@ -183,159 +185,166 @@ function ee(e) {
         shortRow: d = !1,
     } = e;
     return (0, s.jsxs)("tr", {
-        className: l()(Y.nM, { [Y.EE]: o, [Y.Y9]: r, [Y.kS]: c, [Y.YI]: a, [Y.vs]: d }),
+        className: l()(Z.nM, { [Z.EE]: o, [Z.Y9]: r, [Z.kS]: c, [Z.YI]: a, [Z.vs]: d }),
         children: [
-            (0, s.jsx)("th", { scope: "row", className: Y.nx, children: t }),
-            (0, s.jsx)("td", { className: l()(Y.Hn, { [Y.SD]: o }), children: i }),
-            (0, s.jsx)("td", { className: l()(Y.Hn, { [Y.Y9]: r, [Y.kS]: c, [Y.SD]: o }), children: n }),
+            (0, s.jsx)("th", { scope: "row", className: Z.nx, children: t }),
+            (0, s.jsx)("td", { className: l()(Z.Hn, { [Z.SD]: o }), children: i }),
+            (0, s.jsx)("td", { className: l()(Z.Hn, { [Z.Y9]: r, [Z.kS]: c, [Z.SD]: o }), children: n }),
         ],
     });
 }
-let et = function (e) {
+let es = function (e) {
     var t;
     let i,
         a,
         E,
+        T,
         {
-            className: T,
-            hideCTAs: I = !1,
-            headingOverride: C,
-            hidePill: R = !1,
-            selectedPlanColumnClassName: v,
-            selectedPlanTier: _ = z.PremiumTypes.TIER_2,
+            className: I,
+            hideCTAs: C = !1,
+            headingOverride: R,
+            hidePill: v = !1,
+            selectedPlanColumnClassName: _,
+            selectedPlanTier: y = Y.PremiumTypes.TIER_2,
         } = e,
-        { analyticsLocations: y } = (0, x.Ay)(m.A.PREMIUM_MARKETING_PLAN_COMPARISON),
-        S = (0, r.bG)([f.A], () => f.A.hasFetchedSubscriptions()),
-        P = (0, h.Y)(z.T7),
-        M = (0, u.Ay)(),
-        O = (0, c.q)(M),
-        B = (0, r.bG)([p.default], () => p.default.getCurrentUser()),
-        H = null != B && B.isPremiumWithPremiumGroup(),
-        F = (0, N.YE)(B, z.PremiumTypes.TIER_2),
-        et = (0, b.V)(),
-        ei = et?.subscriptionTrial?.skuId,
-        es = (0, A.Us)(),
-        en = (0, j.O)(),
-        ea = (0, G.YJ)(en),
-        el = null != en && (0, G.U9)(en, z.pe.TIER_2) && ea === z.gD.PREMIUM_MONTH_TIER_2,
-        er = (0, G.N1)(ea),
-        ec = null != er ? `${er}/${(0, N.FJ)(z.WT.MONTH)}` : "",
-        eo = (0, N.JM)(z.gD.PREMIUM_MONTH_TIER_0),
-        ed = (0, N.JM)(z.gD.PREMIUM_MONTH_TIER_2),
-        eu =
+        { analyticsLocations: S } = (0, x.Ay)(m.A.PREMIUM_MARKETING_PLAN_COMPARISON),
+        P = (0, r.bG)([f.A], () => f.A.hasFetchedSubscriptions()),
+        M = (0, h.Y)(Y.T7),
+        O = (0, u.Ay)(),
+        B = (0, c.q)(O),
+        H = (0, r.bG)([p.default], () => p.default.getCurrentUser()),
+        F = null != H && H.isPremiumWithPremiumGroup(),
+        es = (0, N.YE)(H, Y.PremiumTypes.TIER_2),
+        en = (0, b.V)(),
+        ea = en?.subscriptionTrial?.skuId,
+        el = (0, A.Us)(),
+        er = (0, j.O)(),
+        ec = (0, G.YJ)(er),
+        eo = null != er && (0, G.U9)(er, Y.pe.TIER_2) && ec === Y.gD.PREMIUM_MONTH_TIER_2,
+        ed = (0, G.N1)(ec),
+        eu = null != ed ? `${ed}/${(0, N.FJ)(Y.WT.MONTH)}` : "",
+        em = (0, N.JM)(Y.gD.PREMIUM_MONTH_TIER_0),
+        ex = (0, N.JM)(Y.gD.PREMIUM_MONTH_TIER_2),
+        eg =
             ((t = (0, g.A)().fractionalState),
-            (i = {
+            (i = (0, K.Z)("useGetPlanComparisonTableRows", { showEclairUploadLimit: !0 })),
+            (a = {
                 0: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t["09yRK3"]) }),
-                    column1: (0, s.jsx)(q, { text: N.Ay.formatPriceString(eo, z.WT.MONTH) }),
-                    column2: (0, s.jsx)(q, { text: el ? ec : N.Ay.formatPriceString(ed, z.WT.MONTH) }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t["09yRK3"]) }),
+                    column1: (0, s.jsx)(J, { text: N.Ay.formatPriceString(em, Y.WT.MONTH) }),
+                    column2: (0, s.jsx)(J, { text: eo ? eu : N.Ay.formatPriceString(ex, Y.WT.MONTH) }),
                     withBottomBorder: !0,
                 },
                 1: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t.vaDeDV) }),
-                    column1: (0, s.jsx)(Z, { includes: !0 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t.vaDeDV) }),
+                    column1: (0, s.jsx)(Q, { includes: !0 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                 },
                 2: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t.DmfiwT) }),
-                    column1: (0, s.jsx)(Z, { includes: !0 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t.DmfiwT) }),
+                    column1: (0, s.jsx)(Q, { includes: !0 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                 },
                 3: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t.OuItFi) }),
-                    column1: (0, s.jsx)(Z, { includes: !0 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t.OuItFi) }),
+                    column1: (0, s.jsx)(Q, { includes: !0 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                 },
                 4: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t["9kRJS8"]) }),
-                    column1: (0, s.jsx)(Z, { includes: !0 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t["9kRJS8"]) }),
+                    column1: (0, s.jsx)(Q, { includes: !0 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                 },
                 5: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t["ufhQC+"]) }),
-                    column1: (0, s.jsx)(q, { text: (0, N.EJ)(z.PremiumTypes.TIER_0) }),
-                    column2: (0, s.jsx)(q, { text: (0, N.EJ)(z.PremiumTypes.TIER_2) }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t["ufhQC+"]) }),
+                    column1: (0, s.jsx)(z.I, {
+                        showBadge: i,
+                        children: (0, s.jsx)(J, {
+                            text: (0, N.EJ)(Y.PremiumTypes.TIER_0, { isEclairUploadLimitRaised: i }),
+                        }),
+                    }),
+                    column2: (0, s.jsx)(J, { text: (0, N.EJ)(Y.PremiumTypes.TIER_2) }),
                 },
                 6: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t.VwxlMw) }),
-                    column1: (0, s.jsx)(Z, { includes: !1 }),
-                    column2: (0, s.jsx)(q, { text: D.intl.string(D.t.XdN6KU) }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t.VwxlMw) }),
+                    column1: (0, s.jsx)(Q, { includes: !1 }),
+                    column2: (0, s.jsx)(J, { text: D.intl.string(D.t.XdN6KU) }),
                 },
                 7: {
-                    label: (0, s.jsx)(X, {
+                    label: (0, s.jsx)(q, {
                         text: D.intl.formatToPlainString(D.t.nyhDpw, {
                             numBoosts: 2,
                             percentageOff: (0, W.l9)(V.default.locale, 0.3),
                         }),
                     }),
-                    column1: (0, s.jsx)(Z, { includes: !1 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    column1: (0, s.jsx)(Q, { includes: !1 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                 },
                 8: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t.tFbcuM) }),
-                    column1: (0, s.jsx)(Z, { includes: !1 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t.tFbcuM) }),
+                    column1: (0, s.jsx)(Q, { includes: !1 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                 },
                 9: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(K.default["86GtGH"]) }),
-                    column1: (0, s.jsx)(Z, { includes: !1 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(X.default["86GtGH"]) }),
+                    column1: (0, s.jsx)(Q, { includes: !1 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                 },
                 10: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t["aR/zTk"]) }),
-                    column1: (0, s.jsx)(Z, { includes: !1 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t["aR/zTk"]) }),
+                    column1: (0, s.jsx)(Q, { includes: !1 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                 },
                 11: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t.IzrZHz) }),
-                    column1: (0, s.jsx)(Z, { includes: !1 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t.IzrZHz) }),
+                    column1: (0, s.jsx)(Q, { includes: !1 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                 },
                 12: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t["HwNg/Z"]) }),
-                    column1: (0, s.jsx)(Z, { includes: !1 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t["HwNg/Z"]) }),
+                    column1: (0, s.jsx)(Q, { includes: !1 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                 },
                 13: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t["y+HHL9"]) }),
-                    column1: (0, s.jsx)(Z, { includes: !0 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t["y+HHL9"]) }),
+                    column1: (0, s.jsx)(Q, { includes: !0 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                 },
                 14: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t.qQxxVc) }),
-                    column1: (0, s.jsx)(Z, { includes: !0 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t.qQxxVc) }),
+                    column1: (0, s.jsx)(Q, { includes: !0 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                 },
                 15: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t.xi0NBE) }),
-                    column1: (0, s.jsx)(Z, { includes: !1 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t.xi0NBE) }),
+                    column1: (0, s.jsx)(Q, { includes: !1 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                     withBottomBorder: !0,
                 },
                 16: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t.MfsUHm) }),
-                    column1: (0, s.jsx)(Z, { includes: !1 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t.MfsUHm) }),
+                    column1: (0, s.jsx)(Q, { includes: !1 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                 },
                 22: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t["A+0H1f"]) }),
-                    column1: (0, s.jsx)(Z, { includes: !1 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t["A+0H1f"]) }),
+                    column1: (0, s.jsx)(Q, { includes: !1 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                 },
                 17: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t["il8+nC"]) }),
-                    column1: (0, s.jsx)(Z, { includes: !1 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t["il8+nC"]) }),
+                    column1: (0, s.jsx)(Q, { includes: !1 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                 },
                 18: {
-                    label: (0, s.jsx)(X, { text: D.intl.formatToPlainString(D.t["8crdzJ"], { maxChars: 4e3 }) }),
-                    column1: (0, s.jsx)(Z, { includes: !1 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.formatToPlainString(D.t["8crdzJ"], { maxChars: 4e3 }) }),
+                    column1: (0, s.jsx)(Q, { includes: !1 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                     withBottomBorder: !0,
                 },
                 19: {
                     label: (0, s.jsx)(d.D, {
-                        className: Y.__invalid_textColor,
+                        className: Z.__invalid_textColor,
                         variant: "display-sm",
                         children: "Make Discord Yours",
                     }),
@@ -345,7 +354,7 @@ let et = function (e) {
                 },
                 20: {
                     label: (0, s.jsx)(d.D, {
-                        className: Y.__invalid_textColor,
+                        className: Z.__invalid_textColor,
                         variant: "display-sm",
                         children: "Enjoy an Upgraded Discord",
                     }),
@@ -355,7 +364,7 @@ let et = function (e) {
                 },
                 21: {
                     label: (0, s.jsx)(d.D, {
-                        className: Y.__invalid_textColor,
+                        className: Z.__invalid_textColor,
                         variant: "display-sm",
                         children: "Show Up the Way You Want",
                     }),
@@ -364,54 +373,54 @@ let et = function (e) {
                     withBottomBorder: !1,
                 },
                 23: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t["93xPy3"]) }),
-                    column1: (0, s.jsx)(Z, { includes: !1 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t["93xPy3"]) }),
+                    column1: (0, s.jsx)(Q, { includes: !1 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                     withBottomBorder: !0,
                 },
                 24: {
-                    label: (0, s.jsx)(X, { text: D.intl.string(D.t["5BJqNF"]) }),
-                    column1: (0, s.jsx)(Z, { includes: !1 }),
-                    column2: (0, s.jsx)(Z, { includes: !0 }),
+                    label: (0, s.jsx)(q, { text: D.intl.string(D.t["5BJqNF"]) }),
+                    column1: (0, s.jsx)(Q, { includes: !1 }),
+                    column2: (0, s.jsx)(Q, { includes: !0 }),
                     withBottomBorder: !1,
                 },
             }),
-            (a = t === z.xc.FP_ONLY),
+            (E = t === Y.xc.FP_ONLY),
             [
-                i[0],
-                i[1],
-                i[2],
-                i[3],
-                i[4],
-                i[5],
-                i[6],
-                ...(a ? [] : [i[7]]),
-                i[8],
-                i[9],
-                i[10],
-                i[11],
-                i[12],
-                ...(a ? [] : [i[13]]),
-                i[14],
-                i[15],
-                i[16],
-                i[17],
-                i[18],
-                i[23],
-                i[24],
+                a[0],
+                a[1],
+                a[2],
+                a[3],
+                a[4],
+                a[5],
+                a[6],
+                ...(E ? [] : [a[7]]),
+                a[8],
+                a[9],
+                a[10],
+                a[11],
+                a[12],
+                ...(E ? [] : [a[13]]),
+                a[14],
+                a[15],
+                a[16],
+                a[17],
+                a[18],
+                a[23],
+                a[24],
             ]);
-    if (!S || !P) return null;
-    let em = {
+    if (!P || !M) return null;
+    let eh = {
         label: (0, s.jsx)(d.D, {
-            className: Y.__invalid_textColor,
+            className: Z.__invalid_textColor,
             variant: "heading-lg/semibold",
             children: D.intl.string(D.t.ED4UVD),
         }),
-        column1: (0, s.jsx)(Q, { premiumType: z.PremiumTypes.TIER_0, isPremiumGroup: H }),
-        column2: (0, s.jsx)(Q, { premiumType: z.PremiumTypes.TIER_2, isPremiumGroup: H }),
+        column1: (0, s.jsx)(ee, { premiumType: Y.PremiumTypes.TIER_0, isPremiumGroup: F }),
+        column2: (0, s.jsx)(ee, { premiumType: Y.PremiumTypes.TIER_2, isPremiumGroup: F }),
     };
-    (I
-        ? eu.push({
+    (C
+        ? eg.push({
               label: null,
               column1: null,
               column2: null,
@@ -420,85 +429,85 @@ let et = function (e) {
               buttonsRow: !1,
               shortRow: !0,
           })
-        : eu.push({
+        : eg.push({
               label: null,
               column1: (0, s.jsxs)(s.Fragment, {
                   children: [
-                      ei === z.pe.TIER_2
+                      ea === Y.pe.TIER_2
                           ? (0, s.jsx)(L.A, {
-                                className: Y.x6,
-                                subscriptionTier: z.pe.TIER_0,
+                                className: Z.x6,
+                                subscriptionTier: Y.pe.TIER_0,
                                 showIcon: !1,
                                 look: o.pR.OUTLINED,
-                                color: O ? o.XD.BRAND : o.XD.WHITE,
+                                color: B ? o.XD.BRAND : o.XD.WHITE,
                             })
-                          : (0, s.jsx)(L.A, { className: Y.x6, subscriptionTier: z.pe.TIER_0, showIcon: !1 }),
-                      es === z.PremiumTypes.TIER_2 || null != ei
+                          : (0, s.jsx)(L.A, { className: Z.x6, subscriptionTier: Y.pe.TIER_0, showIcon: !1 }),
+                      el === Y.PremiumTypes.TIER_2 || null != ea
                           ? null
-                          : (0, s.jsx)(k.A, { className: Y.x6, subscriptionTier: z.pe.TIER_0 }),
+                          : (0, s.jsx)(k.A, { className: Z.x6, subscriptionTier: Y.pe.TIER_0 }),
                   ],
               }),
               column2: (0, s.jsxs)(s.Fragment, {
                   children: [
-                      ei === z.pe.TIER_0
+                      ea === Y.pe.TIER_0
                           ? (0, s.jsx)(L.A, {
-                                className: Y.x6,
-                                subscriptionTier: z.pe.TIER_2,
+                                className: Z.x6,
+                                subscriptionTier: Y.pe.TIER_2,
                                 showIcon: !1,
                                 look: o.pR.OUTLINED,
-                                color: O ? o.XD.BRAND : o.XD.WHITE,
+                                color: B ? o.XD.BRAND : o.XD.WHITE,
                             })
-                          : (0, s.jsx)(L.A, { className: Y.x6, subscriptionTier: z.pe.TIER_2, showIcon: !1 }),
-                      es === z.PremiumTypes.TIER_0 || null != ei
+                          : (0, s.jsx)(L.A, { className: Z.x6, subscriptionTier: Y.pe.TIER_2, showIcon: !1 }),
+                      el === Y.PremiumTypes.TIER_0 || null != ea
                           ? null
-                          : (0, s.jsx)(k.A, { className: Y.x6, subscriptionTier: z.pe.TIER_2 }),
+                          : (0, s.jsx)(k.A, { className: Z.x6, subscriptionTier: Y.pe.TIER_2 }),
                   ],
               }),
               withBottomBorder: !1,
               withBottomBorderRadius: !0,
-              buttonsRow: null == ei,
+              buttonsRow: null == ea,
           }),
-        (E = R
+        (T = v
             ? null
-            : null != ei || null != es
+            : null != ea || null != el
               ? (0, s.jsx)(w.HU, {
-                    text: null != ei ? D.intl.string(D.t.IBYG5U) : D.intl.string(D.t.ce1v3V),
-                    className: Y.ls,
+                    text: null != ea ? D.intl.string(D.t.IBYG5U) : D.intl.string(D.t.ce1v3V),
+                    className: Z.ls,
                     colorOptions:
-                        ei === z.pe.TIER_0
-                            ? O
+                        ea === Y.pe.TIER_0
+                            ? B
                                 ? w.at.PREMIUM_TIER_0_GRADIENT_FILL
                                 : w.at.PREMIUM_TIER_0_WHITE_FILL
-                            : O
-                              ? F
+                            : B
+                              ? es
                                   ? w.at.PREMIUM_TIER_2_OLD_GRADIENT_FILL
                                   : w.at.PREMIUM_TIER_2_NEW_GRADIENT_FILL
                               : w.at.PREMIUM_TIER_2_WHITE_FILL,
                 })
-              : (0, s.jsx)(J, {})));
-    let ex = ei === z.pe.TIER_0 || es === z.PremiumTypes.TIER_0 || _ === z.PremiumTypes.TIER_0;
+              : (0, s.jsx)($, {})));
+    let ep = ea === Y.pe.TIER_0 || el === Y.PremiumTypes.TIER_0 || y === Y.PremiumTypes.TIER_0;
     return (0, s.jsx)(x.f5, {
-        value: y,
+        value: S,
         children: (0, s.jsxs)("div", {
-            className: l()(Y.zr, T),
+            className: l()(Z.zr, I),
             "data-testid": "v2-marketing-page-comparison-table",
             children: [
                 (0, s.jsx)(d.D, {
-                    className: l()(Y.Qw, Y.__invalid_textColor),
+                    className: l()(Z.Qw, Z.__invalid_textColor),
                     variant: "heading-xxl/semibold",
-                    children: C ?? D.intl.string(D.t.FIbMh9),
+                    children: R ?? D.intl.string(D.t.FIbMh9),
                 }),
-                H && (0, s.jsx)(U, { premiumGroupRole: B.premiumGroupRole, className: Y.vg }),
+                F && (0, s.jsx)(U, { premiumGroupRole: H.premiumGroupRole, className: Z.vg }),
                 (0, s.jsxs)("div", {
-                    className: Y.wY,
+                    className: Z.wY,
                     children: [
-                        (0, s.jsx)("div", { className: l()(v, { [Y.A9]: ex, [Y.ce]: !ex && !H }), children: !ex && E }),
+                        (0, s.jsx)("div", { className: l()(_, { [Z.A9]: ep, [Z.ce]: !ep && !F }), children: !ep && T }),
                         (0, s.jsxs)("table", {
-                            className: Y.tp,
+                            className: Z.tp,
                             children: [
-                                (0, s.jsx)("thead", { children: (0, s.jsx)($, { ...em }) }),
+                                (0, s.jsx)("thead", { children: (0, s.jsx)(et, { ...eh }) }),
                                 (0, s.jsx)("tbody", {
-                                    children: eu.map((e, t) => (0, n.createElement)(ee, { ...e, key: t })),
+                                    children: eg.map((e, t) => (0, n.createElement)(ei, { ...e, key: t })),
                                 }),
                             ],
                         }),

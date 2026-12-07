@@ -1,46 +1,48 @@
 n.d(t, {
-    E2: () => I,
-    Vj: () => R,
-    QS: () => D,
-    zG: () => P,
-    yF: () => x,
-    ab: () => N,
-    iU: () => y,
-    wK: () => m,
-    QB: () => C,
-    Zg: () => G,
-    Pi: () => H,
-    Qb: () => V,
-    tx: () => S,
-    PL: () => B,
-    vB: () => g,
-    hF: () => O,
-    hw: () => v,
-    JZ: () => b,
-    nm: () => W,
-    xd: () => K,
-    CZ: () => U,
-    jE: () => w,
-    tn: () => M,
-    Sw: () => k,
-    _A: () => Y,
-    MK: () => T,
-    Sn: () => j,
-    EJ: () => p,
-    Hd: () => L,
-    F6: () => F,
+    E2: () => m,
+    Vj: () => D,
+    QS: () => P,
+    zG: () => w,
+    yF: () => B,
+    ab: () => R,
+    iU: () => v,
+    wK: () => S,
+    QB: () => L,
+    Zg: () => F,
+    Pi: () => Y,
+    Qb: () => W,
+    tx: () => O,
+    PL: () => j,
+    vB: () => N,
+    hF: () => y,
+    hw: () => U,
+    JZ: () => M,
+    nm: () => $,
+    xd: () => X,
+    CZ: () => x,
+    jE: () => k,
+    tn: () => G,
+    Sw: () => V,
+    _A: () => z,
+    MK: () => C,
+    Sn: () => K,
+    EJ: () => T,
+    Hd: () => b,
+    F6: () => H,
+    wU: () => g,
 });
 var i,
     r = n(76573),
-    a = n(255438),
-    s = n(474090),
-    l = n(626584),
-    o = n(683760),
-    d = n(948325),
-    c = n(682901);
-let u = new l.A("ProductCatalog.tsx"),
-    _ = {
-        [c.PremiumTypes.TIER_0]: new Set([
+    a = n(287809),
+    s = n(255438),
+    l = n(474090),
+    o = n(626584),
+    d = n(683760),
+    c = n(948325),
+    u = n(682901);
+let _ = new o.A("ProductCatalog.tsx"),
+    E = {
+        [u.PremiumTypes.TIER_0]: new Set([
             r.bb.ANIMATED_EMOJIS,
             r.bb.EMOJIS_EVERYWHERE,
             r.bb.STICKERS_EVERYWHERE,
@@ -50,7 +52,7 @@ let u = new l.A("ProductCatalog.tsx"),
             r.bb.INCREASED_FILE_UPLOAD_SIZE,
             r.bb.APP_ICONS,
         ]),
-        [c.PremiumTypes.TIER_1]: new Set([
+        [u.PremiumTypes.TIER_1]: new Set([
             r.bb.ANIMATED_EMOJIS,
             r.bb.EMOJIS_EVERYWHERE,
             r.bb.ANIMATED_AVATAR,
@@ -62,7 +64,7 @@ let u = new l.A("ProductCatalog.tsx"),
             r.bb.INCREASED_FILE_UPLOAD_SIZE,
             r.bb.APP_ICONS,
         ]),
-        [c.PremiumTypes.TIER_2]: new Set([
+        [u.PremiumTypes.TIER_2]: new Set([
             r.bb.ANIMATED_EMOJIS,
             r.bb.EMOJIS_EVERYWHERE,
             r.bb.STICKERS_EVERYWHERE,
@@ -89,110 +91,120 @@ let u = new l.A("ProductCatalog.tsx"),
             r.bb.PREMIUM_TENURE_BADGE,
         ]),
     },
-    E = new Set([r.bb.BOOST_DISCOUNT, r.bb.FREE_BOOSTS, r.bb.PREMIUM_TENURE_BADGE]);
-function A(e, t) {
-    if (t?.premiumType == null) return !1;
-    let n = _[t.premiumType];
-    return null == n ? (u.warn(`Cannot find the perks for the user's premium type ${t.premiumType}`), !1) : n.has(e);
-}
+    A = new Set([r.bb.BOOST_DISCOUNT, r.bb.FREE_BOOSTS, r.bb.PREMIUM_TENURE_BADGE]);
 function f(e, t) {
+    if (t?.premiumType == null) return !1;
+    let n = E[t.premiumType];
+    return null == n ? (_.warn(`Cannot find the perks for the user's premium type ${t.premiumType}`), !1) : n.has(e);
+}
+function h(e, t) {
     return (
-        !(null != t && t.isPremiumWithFractionalPremiumOnly() && E.has(e)) &&
-        (o.A.hasPremiumTypeOverride(t) ? A(e, t) : t?.perks != null ? (0, d.jv)(t.perks, e) : A(e, t))
+        !(null != t && t.isPremiumWithFractionalPremiumOnly() && A.has(e)) &&
+        (d.A.hasPremiumTypeOverride(t) ? f(e, t) : t?.perks != null ? (0, c.jv)(t.perks, e) : f(e, t))
     );
 }
-var h = n(219882),
-    I = (((i = {}).MID = "mid"), (i.HIGH = "high"), i);
-function p(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : { useSpace: !0 },
-        n = e === c.PremiumTypes.TIER_2 ? (0, h.ew)({ location: "getMaxFileSizeForPremiumType" }) : c.f5[e].fileSize;
-    return (0, a.Xq)(n / 1024, { useKibibytes: !0, useSpace: t.useSpace });
-}
-function m(e) {
-    return f(r.bb.ANIMATED_EMOJIS, e);
-}
+var I = n(92684),
+    p = n(219882),
+    m = (((i = {}).MID = "mid"), (i.HIGH = "high"), i);
 function g(e) {
-    return f(r.bb.EMOJIS_EVERYWHERE, e);
+    return a.default.getCurrentUser()?.premiumType !== u.PremiumTypes.TIER_2 && (0, I.g)(e);
 }
 function T(e) {
-    return f(r.bb.SOUNDBOARD_EVERYWHERE, e);
+    let { useSpace: t = !0, isEclairUploadLimitRaised: n = !1 } =
+            arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+        i =
+            e === u.PremiumTypes.TIER_2
+                ? (0, p.ew)({ location: "getMaxFileSizeForPremiumType" })
+                : e === u.PremiumTypes.TIER_0 && n
+                  ? u.ks
+                  : u.f5[e].fileSize;
+    return (0, s.Xq)(i / 1024, { useKibibytes: !0, useSpace: t });
 }
 function S(e) {
-    return f(r.bb.CUSTOM_CALL_SOUNDS, e);
+    return h(r.bb.ANIMATED_EMOJIS, e);
 }
 function N(e) {
-    return f(r.bb.INCREASED_FILE_UPLOAD_SIZE, e);
+    return h(r.bb.EMOJIS_EVERYWHERE, e);
 }
 function C(e) {
-    return f(r.bb.PROFILE_BADGES, e);
+    return h(r.bb.SOUNDBOARD_EVERYWHERE, e);
 }
 function O(e) {
-    return f(r.bb.INCREASED_VIDEO_UPLOAD_QUALITY, e);
+    return h(r.bb.CUSTOM_CALL_SOUNDS, e);
 }
 function R(e) {
-    return f(r.bb.CUSTOM_DISCRIMINATOR, e);
+    return h(r.bb.INCREASED_FILE_UPLOAD_SIZE, e);
 }
 function L(e) {
-    return f(r.bb.BOOST_DISCOUNT, e);
+    return h(r.bb.PROFILE_BADGES, e);
 }
 function y(e) {
-    return f(r.bb.ANIMATED_AVATAR, e);
+    return h(r.bb.INCREASED_VIDEO_UPLOAD_QUALITY, e);
 }
 function D(e) {
-    return f(r.bb.INSTALL_PREMIUM_APPLICATIONS, e);
+    return h(r.bb.CUSTOM_DISCRIMINATOR, e);
 }
 function b(e) {
-    return f(r.bb.INCREASED_MESSAGE_LENGTH, e);
+    return h(r.bb.BOOST_DISCOUNT, e);
 }
 function v(e) {
-    return f(r.bb.INCREASED_GUILD_LIMIT, e);
+    return h(r.bb.ANIMATED_AVATAR, e);
 }
 function P(e) {
-    return (0, s.YE)(e, c.PremiumTypes.TIER_2);
+    return h(r.bb.INSTALL_PREMIUM_APPLICATIONS, e);
 }
 function M(e) {
-    return f(r.bb.PROFILE_PREMIUM_FEATURES, e);
+    return h(r.bb.INCREASED_MESSAGE_LENGTH, e);
 }
 function U(e) {
-    return f(r.bb.APP_ICONS, e);
+    return h(r.bb.INCREASED_GUILD_LIMIT, e);
 }
 function w(e) {
-    return f(r.bb.PREMIUM_GUILD_MEMBER_PROFILE, e);
+    return (0, l.YE)(e, u.PremiumTypes.TIER_2);
 }
 function G(e) {
-    return f(r.bb.CLIENT_THEMES, e);
+    return h(r.bb.PROFILE_PREMIUM_FEATURES, e);
 }
-function x(e, t) {
-    return "high" === e
-        ? ((0, s.CC)(t?.premiumType, c.PremiumTypes.TIER_2) || t?.hasFreePremium() === !0) &&
-              f(r.bb.STREAM_HIGH_QUALITY, t)
-        : ((0, s.CC)(t?.premiumType, c.PremiumTypes.TIER_1) || t?.hasFreePremium() === !0) &&
-              f(r.bb.STREAM_MID_QUALITY, t);
+function x(e) {
+    return h(r.bb.APP_ICONS, e);
 }
 function k(e) {
-    return null != e && !e.isFractionalPremiumWithNoStandardSub() && (0, s.YE)(e, c.PremiumTypes.TIER_2);
+    return h(r.bb.PREMIUM_GUILD_MEMBER_PROFILE, e);
 }
 function F(e) {
-    return f(r.bb.FREE_BOOSTS, e);
+    return h(r.bb.CLIENT_THEMES, e);
 }
-function B(e) {
-    return f(r.bb.STICKERS_EVERYWHERE, e);
+function B(e, t) {
+    return "high" === e
+        ? ((0, l.CC)(t?.premiumType, u.PremiumTypes.TIER_2) || t?.hasFreePremium() === !0) &&
+              h(r.bb.STREAM_HIGH_QUALITY, t)
+        : ((0, l.CC)(t?.premiumType, u.PremiumTypes.TIER_1) || t?.hasFreePremium() === !0) &&
+              h(r.bb.STREAM_MID_QUALITY, t);
 }
 function V(e) {
-    return f(r.bb.VIDEO_FILTER_ASSETS, e);
+    return null != e && !e.isFractionalPremiumWithNoStandardSub() && (0, l.YE)(e, u.PremiumTypes.TIER_2);
 }
 function H(e) {
-    return f(r.bb.PREMIUM_COLLECTIBLES, e);
+    return h(r.bb.FREE_BOOSTS, e);
 }
 function j(e) {
-    return f(r.bb.PREMIUM_TENURE_BADGE, e);
+    return h(r.bb.STICKERS_EVERYWHERE, e);
 }
 function W(e) {
-    return (0, d.Nh)(e?.perks, r.bb.MONTHLY_ORBS);
+    return h(r.bb.VIDEO_FILTER_ASSETS, e);
 }
 function Y(e) {
-    return (0, d.Nh)(e?.perks, r.bb.SHOP_DISCOUNTS) || H(e);
+    return h(r.bb.PREMIUM_COLLECTIBLES, e);
 }
 function K(e) {
-    return (0, d.Nh)(e?.perks, r.bb.MORE_QUEST_ORBS) || k(e);
+    return h(r.bb.PREMIUM_TENURE_BADGE, e);
+}
+function $(e) {
+    return (0, c.Nh)(e?.perks, r.bb.MONTHLY_ORBS);
+}
+function z(e) {
+    return (0, c.Nh)(e?.perks, r.bb.SHOP_DISCOUNTS) || Y(e);
+}
+function X(e) {
+    return (0, c.Nh)(e?.perks, r.bb.MORE_QUEST_ORBS) || V(e);
 }
