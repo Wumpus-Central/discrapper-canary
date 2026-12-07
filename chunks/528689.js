@@ -43,7 +43,7 @@ var f = t(834730),
     h = t(374193),
     p = t(176524);
 t(321073);
-var v = t(517057);
+var v = t(971932);
 function y(e) {
     let { persistentBadge: n, dismissibleBadges: t } = e;
     return (function (e) {
@@ -1093,12 +1093,12 @@ function e8(e) {
         ],
     });
 }
-var e4 = t(187707);
+var e9 = t(187707);
 let e3 = l.memo(function (e) {
     let { node: n, renderSetting: t } = e;
-    return (0, r.jsx)("div", { className: e4.l, children: n.layout.map(t) });
+    return (0, r.jsx)("div", { className: e9.l, children: n.layout.map(t) });
 });
-function e9(e) {
+function e4(e) {
     var n;
     let { node: t } = e;
     switch (
@@ -1154,8 +1154,8 @@ function e9(e) {
 function e2(e) {
     let { node: n } = e;
     return n.type === i.Z6.PANEL
-        ? (0, r.jsx)(e9, { node: n })
-        : (0, r.jsx)(d, { node: n, children: (0, r.jsx)(e9, { node: n }) });
+        ? (0, r.jsx)(e4, { node: n })
+        : (0, r.jsx)(d, { node: n, children: (0, r.jsx)(e4, { node: n }) });
 }
 function ne(e) {
     return (0, r.jsx)(e2, { node: e }, e.key);

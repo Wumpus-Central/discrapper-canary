@@ -6295,6 +6295,22 @@
     }
   },
   {
+    "name": "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-12-desktop-channel-tabs",
     "kind": "user",
     "defaultConfig": {
