@@ -13,18 +13,18 @@ var n = r(477900),
     S = r(315693),
     G = r(287809),
     h = r(129230),
-    E = r(786300),
-    P = r(45938),
+    P = r(786300),
+    E = r(45938),
     R = r(652215),
     p = r(682901),
     I = r(792996);
 let M = p.o2.STANDARD_BOX,
     k,
-    [w, C, v] = (0, E.A)();
+    [w, C, v] = (0, P.A)();
 function _(e) {
     let {
             isGift: t = !1,
-            giftRecipient: E,
+            giftRecipient: P,
             giftMessage: p,
             giftStyle: C,
             giftingOrigin: v,
@@ -34,16 +34,16 @@ function _(e) {
         {
             selectedSkuId: A,
             isRecurringGiftCheckout: y,
-            setClaimableGiftingPromotionRewards: b,
+            setClaimableGiftingPromotionRewards: B,
         } = (0, s.t4)((e) => ({
             selectedSkuId: e.selectedSkuId,
             isRecurringGiftCheckout: e.getIsRecurringGiftCheckout(),
             setClaimableGiftingPromotionRewards: e.setClaimableGiftingPromotionRewards,
         })),
-        [B, O] = u.useState(E),
+        [b, O] = u.useState(P),
         [N, T] = u.useState(),
         [D, L] = u.useState(!1),
-        U = (0, P.Ik)(B),
+        U = (0, E.Ik)(b),
         q = k;
     U && (q = null != C ? C : M);
     let [F, X] = u.useState(q),
@@ -51,14 +51,18 @@ function _(e) {
         x = (0, c.JW)(),
         $ = null != x && x.length > 0;
     u.useEffect(() => {
-        null != x && b(x);
-    }, [x, b]);
+        null != x && B(x);
+    }, [x, B]);
     let [H, J] = u.useState(
-            t && (0, P.lo)(B) === P.tB.CUSTOM_MESSAGE_EMOJI_SOUNDBOARD && null == p ? I.intl.string(I.t.ZkOo1U) : p,
+            t && (0, E.lo)(b) === E.tB.CUSTOM_MESSAGE_EMOJI_SOUNDBOARD && null == p ? I.intl.string(I.t.ZkOo1U) : p,
         ),
         [V, W] = u.useState(void 0),
         [z, K] = u.useState(void 0),
-        { openGiftingBadgePostPurchaseModal: Q, canShowGiftingBadgePostPurchase: Y } = (function () {
+        {
+            openGiftingBadgePostPurchaseModal: Q,
+            canShowGiftingBadgePostPurchase: Y,
+            prePurchaseGiftingBadgeProgress: ee,
+        } = (function () {
             let e = (0, d.bG)([f.Ay], () => f.Ay.getBadgeById(l.$.GIFTING)?.tiers),
                 { purchaseState: t, quantity: i } = (0, s.t4)((e) => ({
                     purchaseState: e.purchaseState,
@@ -86,48 +90,49 @@ function _(e) {
                         }
                     }, [e, i]),
                     canShowGiftingBadgePostPurchase: null != a.current && null != e && null != (0, S.aZ)(e, a.current),
+                    prePurchaseGiftingBadgeProgress: null != e && e.length > 0 ? a.current : null,
                 }
             );
         })();
     u.useEffect(() => {
         t && (0, i.o0)(l.$.GIFTING);
     }, [t]);
-    let ee = (0, P.Vt)(A, t && !y),
-        [et, er] = u.useState(!1),
-        [en, eu] = u.useState(!1),
-        [el, ei] = u.useState(),
-        es = u.useCallback(
+    let et = (0, E.Vt)(A, t && !y),
+        [er, en] = u.useState(!1),
+        [eu, el] = u.useState(!1),
+        [ei, es] = u.useState(),
+        ea = u.useCallback(
             (e) => {
                 let { onSubscriptionConfirmation: t } = e;
                 return (
-                    eu(!0),
-                    (0, a.UN)(B, ee)
+                    el(!0),
+                    (0, a.UN)(b, et)
                         .then(() => {
-                            (eu(!1), t?.(), er(!0));
+                            (el(!1), t?.(), en(!0));
                         })
                         .catch((e) => {
-                            (eu(!1), ei(e), er(!0));
+                            (el(!1), es(e), en(!0));
                         })
                 );
             },
-            [B, ee, eu, er, ei],
+            [b, et, el, en, es],
         ),
-        ea = u.useRef(new Set());
+        ec = u.useRef(new Set());
     u.useEffect(() => {
         if (!$) return;
-        let e = Z.filter((e) => !ea.current.has(e));
+        let e = Z.filter((e) => !ec.current.has(e));
         if (0 === e.length) return;
         let t = G.default.getCurrentUser();
         for (let r of e)
             (h.default.track(R.HAw.GIFT_PROMOTION_REWARD_SELECTED, { user_id: t?.id, reward_sku_id: r }),
-                ea.current.add(r));
+                ec.current.add(r));
     }, [Z, $]);
-    let ec = u.useMemo(
+    let ed = u.useMemo(
         () => ({
             isGift: t,
-            giftCode: ee,
+            giftCode: et,
             giftMessage: p,
-            giftRecipient: B,
+            giftRecipient: b,
             setGiftRecipient: O,
             giftRecipientError: N,
             setGiftRecipientError: T,
@@ -141,10 +146,10 @@ function _(e) {
             setCustomGiftMessage: J,
             selectedGiftStyle: F,
             setSelectedGiftStyle: X,
-            sendGiftMessage: es,
-            hasSentMessage: y || et,
-            isSendingMessage: en,
-            giftMessageError: el,
+            sendGiftMessage: ea,
+            hasSentMessage: y || er,
+            isSendingMessage: eu,
+            giftMessageError: ei,
             giftingOrigin: v,
             claimableRewards: x,
             selectedGiftingPromotionRewards: Z,
@@ -152,10 +157,11 @@ function _(e) {
             additionalUserIds: m,
             openGiftingBadgePostPurchaseModal: Q,
             canShowGiftingBadgePostPurchase: Y,
+            prePurchaseGiftingBadgeProgress: ee,
         }),
-        [t, ee, p, B, N, D, V, z, H, F, es, y, et, en, el, v, x, Z, m, Q, Y],
+        [t, et, p, b, N, D, V, z, H, F, ea, y, er, eu, ei, v, x, Z, m, Q, Y, ee],
     );
-    return (0, n.jsx)(w.Provider, { value: ec, children: _ });
+    return (0, n.jsx)(w.Provider, { value: ed, children: _ });
 }
 let m = {
     isGift: !1,

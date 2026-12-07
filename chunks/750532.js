@@ -12,111 +12,123 @@ var l = n(477900),
     h = n(573359),
     C = n(163074),
     f = n(742655),
-    E = n(892349),
-    S = n(35587),
-    g = n(635676),
-    I = n(683166),
-    y = n(45938),
-    A = n(448645),
+    E = n(372089),
+    S = n(892349),
+    g = n(35587),
+    I = n(635676),
+    y = n(683166),
+    A = n(45938),
+    v = n(448645),
     P = n(418200),
-    v = n(166532),
-    x = n(652215),
-    _ = n(682901),
-    T = n(792996),
-    b = n(67640),
-    N = n(116956),
-    j = n(711729);
-function R(e) {
+    x = n(166532),
+    _ = n(652215),
+    T = n(682901),
+    b = n(792996),
+    N = n(277466),
+    j = n(67640),
+    R = n(116956),
+    O = n(711729);
+function M(e) {
     let { onClose: t } = e,
         {
             selectedSkuId: n,
             selectedPlanId: c,
-            purchaseState: S,
-            quantity: R,
+            purchaseState: g,
+            quantity: M,
         } = (0, d.t4)((e) => ({
             selectedSkuId: e.selectedSkuId,
             selectedPlanId: e.selectedPlanId,
             purchaseState: e.purchaseState,
             quantity: e.quantity,
         })),
-        O = (0, r.bG)([h.A], () => h.A.isDisplayingWowMomentConfirmation),
-        { isPremium: L, isPremiumGroupPurchase: M, isEligibleForTrial: k, isEligibleForDiscount: w } = (0, m.i)(),
-        D = (0, u.S3)(),
-        U = (0, o.s2)(),
-        { isGift: G, selectedGiftStyle: F, giftRecipient: B } = (0, P.Pv)(),
-        H = (0, E.p)("PremiumUnifiedCheckoutCustomHeader"),
-        { enabled: W } = C.A.useConfig({ location: "PremiumUnifiedCheckoutCustomHeader" }),
-        V = D?.productLine === x.EZt.COLLECTIBLES,
-        Y = D?.productLine === x.EZt.SOCIAL_LAYER_GAME_ITEM,
-        K = U === v.pn.CONFIRM && W && (0, f.MW)({ isGift: G, giftRecipient: B, selectedPlanId: c }),
-        Z = G && (0, y.Ik)(B) && U === v.pn.CONFIRM && null != F && !V && !Y,
-        q = [v.pn.SKU_SELECT, v.pn.SELECT_FREE_SKU],
-        z = null != U && !q.includes(U) && null != n,
-        Q = i.useCallback(() => t(!1), [t]);
+        L = (0, r.bG)([h.A], () => h.A.isDisplayingWowMomentConfirmation),
+        { isPremium: k, isPremiumGroupPurchase: w, isEligibleForTrial: D, isEligibleForDiscount: U } = (0, m.i)(),
+        G = (0, u.S3)(),
+        F = (0, o.s2)(),
+        { isGift: B, selectedGiftStyle: H, giftRecipient: W } = (0, P.Pv)(),
+        V = (0, S.p)("PremiumUnifiedCheckoutCustomHeader"),
+        { enabled: Y } = C.A.useConfig({ location: "PremiumUnifiedCheckoutCustomHeader" }),
+        K = G?.productLine === _.EZt.COLLECTIBLES,
+        Z = G?.productLine === _.EZt.SOCIAL_LAYER_GAME_ITEM,
+        q = F === x.pn.CONFIRM && Y && (0, f.MW)({ isGift: B, giftRecipient: W, selectedPlanId: c }),
+        z = (0, E.J)({ location: "PremiumUnifiedCheckoutCustomHeader", trackExposure: !1 }),
+        $ = F === x.pn.CONFIRM && z,
+        Q = B && (0, A.Ik)(W) && F === x.pn.CONFIRM && null != H && !K && !Z,
+        J = [x.pn.SKU_SELECT, x.pn.SELECT_FREE_SKU],
+        X = null != F && !J.includes(F) && null != n,
+        ee = i.useCallback(() => t(!1), [t]);
     return i.useMemo(() => {
-        if (null == U) return;
+        if (null == F) return;
         let e = null;
         return (
-            K
+            q
                 ? (e = (0, l.jsx)(s.rQ, {
                       alignCenter: !0,
                       gradientColor: "nitro-pink",
-                      graphic: { type: "image", src: j.A, aspectRatio: "16/9" },
-                      title: T.intl.formatToPlainString(b.default["7Zw7AB"], { giftCount: R }),
+                      graphic: { type: "image", src: O.A, aspectRatio: "16/9" },
+                      title: b.intl.formatToPlainString(j.default["7Zw7AB"], { giftCount: M }),
                       titleTextVariant: "heading-xl/semibold",
-                      subtitle: T.intl.format(b.default.geFoof, {
-                          giftCount: R,
-                          skuName: null != c ? (0, A.RH)(c) : "",
+                      subtitle: b.intl.format(j.default.geFoof, {
+                          giftCount: M,
+                          skuName: null != c ? (0, v.RH)(c) : "",
                       }),
                   }))
-                : Z
-                  ? (e = (0, l.jsxs)("div", {
-                        className: N.kL,
-                        children: [
-                            (0, l.jsx)("div", {
-                                "aria-hidden": !0,
-                                style: { display: "contents" },
-                                children: (0, l.jsx)(g.A, {
-                                    defaultAnimationState: p.oA.LOOP,
-                                    giftStyle: F,
-                                    className: N.qq,
-                                }),
-                            }),
-                            (0, l.jsx)(a.s_, { onClick: Q, className: N.b, "data-migration-pending": !0 }),
-                        ],
+                : $
+                  ? (e = (0, l.jsx)(s.rQ, {
+                        alignCenter: !0,
+                        gradientColor: "blue",
+                        graphic: { type: "image", src: O.A, aspectRatio: "16/9" },
+                        title: b.intl.formatToPlainString(N.default.qDxWRO, { count: M }),
+                        titleTextVariant: "heading-xl/semibold",
                     }))
-                  : H
-                    ? (e = (0, l.jsx)(s.rQ, { gradientColor: "nitro-pink", title: T.intl.string(T.t["7YWj6+"]) }))
-                    : z &&
-                      (e =
-                          n in _.WN
-                              ? (0, l.jsx)(I.A, {
-                                    currentStep: U ?? void 0,
-                                    purchaseState: S,
-                                    premiumType: _.WN[n],
-                                    onClose: Q,
-                                    showTrialBadge: k,
-                                    showDiscountBadge: w,
-                                    isGift: G,
-                                    giftRecipient: B,
-                                    isEligibleForTrial: k,
-                                    enablePremiumBrandRefresh: L,
-                                    isDisplayingWowMomentConfirmation: O,
-                                    isPremiumGroupPurchase: M,
-                                })
-                              : (0, l.jsx)(s.rQ, { title: T.intl.string(T.t.q9EGps) })),
+                  : Q
+                    ? (e = (0, l.jsxs)("div", {
+                          className: R.kL,
+                          children: [
+                              (0, l.jsx)("div", {
+                                  "aria-hidden": !0,
+                                  style: { display: "contents" },
+                                  children: (0, l.jsx)(I.A, {
+                                      defaultAnimationState: p.oA.LOOP,
+                                      giftStyle: H,
+                                      className: R.qq,
+                                  }),
+                              }),
+                              (0, l.jsx)(a.s_, { onClick: ee, className: R.b, "data-migration-pending": !0 }),
+                          ],
+                      }))
+                    : V
+                      ? (e = (0, l.jsx)(s.rQ, { gradientColor: "nitro-pink", title: b.intl.string(b.t["7YWj6+"]) }))
+                      : X &&
+                        (e =
+                            n in T.WN
+                                ? (0, l.jsx)(y.A, {
+                                      currentStep: F ?? void 0,
+                                      purchaseState: g,
+                                      premiumType: T.WN[n],
+                                      onClose: ee,
+                                      showTrialBadge: D,
+                                      showDiscountBadge: U,
+                                      isGift: B,
+                                      giftRecipient: W,
+                                      isEligibleForTrial: D,
+                                      enablePremiumBrandRefresh: k,
+                                      isDisplayingWowMomentConfirmation: L,
+                                      isPremiumGroupPurchase: w,
+                                  })
+                                : (0, l.jsx)(s.rQ, { title: b.intl.string(b.t.q9EGps) })),
             e
         );
-    }, [F, Q, S, n, U, k, w, R, c, K, Z, H, z, G, B, L, O, M]);
+    }, [H, ee, g, n, F, D, U, M, c, q, $, Q, V, X, B, W, k, L, w]);
 }
-function O(e) {
+function L(e) {
     let { premiumDiscountPercent: t, isPremiumDiscountAppliedToCheckoutInvoice: n } = (0, d.t4)((e) => ({
             premiumDiscountPercent: e.get("premiumDiscountPercent"),
             isPremiumDiscountAppliedToCheckoutInvoice: e.get("isPremiumDiscountAppliedToCheckoutInvoice"),
             selectedPlanId: e.selectedPlanId,
         })),
         { isPremiumGroupPurchase: l, isEligibleForTrial: r, isEligibleForDiscount: a } = (0, m.i)(),
-        s = (0, S.Sq)();
+        s = (0, g.Sq)();
     return i.useMemo(() => {
         let i, o;
         return (l
@@ -124,7 +136,7 @@ function O(e) {
             : r
               ? (o = "trial")
               : (a || s) &&
-                (n && null != t && (i = T.intl.formatToPlainString(T.t.iiLbvu, { percent: t })), (o = "promo")),
+                (n && null != t && (i = b.intl.formatToPlainString(b.t.iiLbvu, { percent: t })), (o = "promo")),
         null != e)
             ? e
             : null != i
@@ -132,18 +144,18 @@ function O(e) {
               : { headerBadgePreset: o };
     }, [e, l, r, a, s, t, n]);
 }
-function L() {
-    let e = O();
+function k() {
+    let e = L();
     return (0, l.jsx)(c.f, { headerBadgeConfig: e });
 }
 n.d(
     t,
     {},
     {
-        Fe: O,
+        Fe: L,
         kc: function (e) {
             let { isGift: t } = (0, P.Pv)();
-            return e.step !== v.pn.PLAN_SELECT || t ? (0, l.jsx)(R, { ...e }) : (0, l.jsx)(L, {});
+            return e.step !== x.pn.PLAN_SELECT || t ? (0, l.jsx)(M, { ...e }) : (0, l.jsx)(k, {});
         },
     },
 );

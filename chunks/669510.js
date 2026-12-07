@@ -1,10 +1,10 @@
 var n = l(477900),
-    r = l(582128),
-    a = l(503698),
-    s = l.n(a),
+    a = l(582128),
+    r = l(503698),
+    s = l.n(r),
     i = l(834730),
     o = l(580630),
-    c = l(200179),
+    c = l(381247),
     d = l(564082);
 l.d(
     t,
@@ -14,7 +14,7 @@ l.d(
             let {
                     label: t,
                     totalLineItemLabel: l,
-                    totalLineItemLabelSubText: a,
+                    totalLineItemLabelSubText: r,
                     totalLineItemValueSubText: u,
                     showTotalWhenCollapsed: m = !1,
                     lineItems: x,
@@ -23,8 +23,8 @@ l.d(
                     currency: f,
                     defaultExpanded: v = !1,
                 } = e,
-                [j, b] = r.useState(v),
-                g = r.useMemo(() => {
+                [j, b] = a.useState(v),
+                g = a.useMemo(() => {
                     let e = x.reduce((e, t) => e + t.amount, 0),
                         t = (0, o.$g)(e, f);
                     return (0, o.CE)(t, h, p);
@@ -39,15 +39,15 @@ l.d(
                         : null,
                     children: [
                         x.map((e) => {
-                            let { formatWithoutRate: t, amount: l, ...r } = e,
-                                a = (0, o.$g)(l, f),
-                                s = t ? a : (0, o.CE)(a, h, p);
-                            return (0, n.jsx)(c.i, { value: s, ...r }, r.id);
+                            let { formatWithoutRate: t, amount: l, ...a } = e,
+                                r = (0, o.$g)(l, f),
+                                s = t ? r : (0, o.CE)(r, h, p);
+                            return (0, n.jsx)(c.i, { value: s, ...a }, a.id);
                         }),
                         (0, n.jsx)("div", { className: d.m }),
                         (0, n.jsx)(c.i, {
                             label: l ?? t,
-                            labelSubText: a,
+                            labelSubText: r,
                             value: g,
                             subText: u,
                             color: "text-strong",
