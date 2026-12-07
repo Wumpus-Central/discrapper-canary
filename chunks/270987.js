@@ -1739,6 +1739,7 @@ class ef extends l.G {
             { no: 4, name: "asset", kind: "message", T: () => d.i },
             { no: 5, name: "header_localized", kind: "message", T: () => o.X },
             { no: 6, name: "body_localized", kind: "message", T: () => o.X },
+            { no: 7, name: "help_article", kind: "message", T: () => _.O },
         ]);
     }
     create(e) {
@@ -1773,6 +1774,9 @@ class ef extends l.G {
                 case 6:
                     a.bodyLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
                     break;
+                case 7:
+                    a.helpArticle = _.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
+                    break;
                 default:
                     let s = n.readUnknownField;
                     if ("throw" === s)
@@ -1791,7 +1795,8 @@ class ef extends l.G {
             e.headerLocalized &&
                 o.X.internalBinaryWrite(e.headerLocalized, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
             e.bodyLocalized &&
-                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(6, r.O0.LengthDelimited).fork(), n).join());
+                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(6, r.O0.LengthDelimited).fork(), n).join(),
+            e.helpArticle && _.O.internalBinaryWrite(e.helpArticle, t.tag(7, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -1802,6 +1807,7 @@ class eI extends l.G {
         super("discord_protos.premium_marketing.v1.GiftReminderNagbar", [
             { no: 1, name: "body", kind: "scalar", T: 9 },
             { no: 2, name: "body_localized", kind: "message", T: () => o.X },
+            { no: 3, name: "help_article", kind: "message", T: () => _.O },
         ]);
     }
     create(e) {
@@ -1824,6 +1830,9 @@ class eI extends l.G {
                 case 2:
                     a.bodyLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
                     break;
+                case 3:
+                    a.helpArticle = _.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
+                    break;
                 default:
                     let s = n.readUnknownField;
                     if ("throw" === s)
@@ -1837,7 +1846,8 @@ class eI extends l.G {
     internalBinaryWrite(e, t, n) {
         ("" !== e.body && t.tag(1, r.O0.LengthDelimited).string(e.body),
             e.bodyLocalized &&
-                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(2, r.O0.LengthDelimited).fork(), n).join());
+                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
+            e.helpArticle && _.O.internalBinaryWrite(e.helpArticle, t.tag(3, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
