@@ -20,28 +20,36 @@ n.d(
             var i, n, o, w, S;
             let f,
                 k,
-                { applicationId: U, skuId: O, initialPlanId: _, analyticsLocations: g, analyticsLocationObject: A } = t,
-                R = r.A.get(O);
-            if (null == R) {
+                {
+                    applicationId: U,
+                    skuId: O,
+                    initialPlanId: _,
+                    analyticsLocations: g,
+                    analyticsLocationObject: A,
+                    beforeOpen: R,
+                } = t,
+                T = r.A.get(O);
+            if (null == T) {
                 let t = (await (0, u.JI)(U)).find((t) => t.sku.id === O);
                 (e()(null != t, "Could not find store listing for sku"),
                     t.sku.type === h.Puh.SUBSCRIPTION_GROUP && (await (0, P.vz)(U, t.id)));
             }
-            ((R = R ?? r.A.get(O)),
-                e()(null != R && R.applicationId === U, "SKU must belong to application"),
-                R.type !== h.Puh.SUBSCRIPTION || (0, s.B)([R.id]) || (await (0, a.ur)(R.id)));
-            let T =
+            ((T = T ?? r.A.get(O)),
+                e()(null != T && T.applicationId === U, "SKU must belong to application"),
+                T.type !== h.Puh.SUBSCRIPTION || (0, s.B)([T.id]) || (await (0, a.ur)(T.id)),
+                R?.());
+            let m =
                 null == (k = null != (f = (0, p.LU)({ applicationId: U })) ? c.A.getWindow(f) : void 0) || k.closed
                     ? l.SY
                     : "popout";
-            if (R.type !== h.Puh.SUBSCRIPTION)
+            if (T.type !== h.Puh.SUBSCRIPTION)
                 return new Promise((t, i) => {
                     (0, I.q)({
                         applicationId: U,
                         skuId: O,
                         analyticsLocationObject: A,
                         analyticsLocations: g,
-                        contextKey: T,
+                        contextKey: m,
                         onComplete: function (i) {
                             t(i?.entitlements ?? []);
                         },

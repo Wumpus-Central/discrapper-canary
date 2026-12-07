@@ -29,9 +29,10 @@ async function f(e) {
             customStatusPrompt: N = null,
             onModalOpen: C,
             onModalClose: O,
+            shouldOpen: R,
         } = e,
-        R = Date.now(),
-        L = u.default.getUser(t);
+        L = Date.now(),
+        y = u.default.getUser(t);
     if (
         (!(async function (e) {
             try {
@@ -44,7 +45,7 @@ async function f(e) {
                 A.log(`Failed to fetch content inventory outbox for ${e}:`, t);
             }
         })(t),
-        null == L)
+        null == y)
     )
         try {
             await (0, a.eO)(t, {
@@ -64,33 +65,35 @@ async function f(e) {
             }
         }
     else
-        (0, _.A)(L.id, L.getAvatarURL(void 0, E), {
+        (0, _.A)(y.id, y.getAvatarURL(void 0, E), {
             type: "modal",
             guildId: n ?? void 0,
-            withMutualFriendsCount: !L.bot,
+            withMutualFriendsCount: !y.bot,
             withMutualFriends: !1,
             withMutualGuilds: !0,
             joinRequestId: I,
         }).catch((e) => {
             A.log(`Failed to fetch profile for ${t}:`, e);
         });
-    r.h.dispatch({
-        type: "USER_PROFILE_MODAL_OPEN",
-        userId: t,
-        guildId: n ?? void 0,
-        originGuildId: i ?? void 0,
-        channelId: s ?? void 0,
-        messageId: c ?? void 0,
-        roleId: f ?? void 0,
-        sessionId: h ?? void 0,
-        openedAt: R,
-        customStatusPrompt: N,
-        tabSection: p,
-        scrollTarget: m,
-        hideRestrictedProfile: g,
-        sourceAnalyticsLocations: T,
-        appContext: S,
-        onModalOpen: C,
-        onModalClose: O,
-    });
+    null == R || R()
+        ? r.h.dispatch({
+              type: "USER_PROFILE_MODAL_OPEN",
+              userId: t,
+              guildId: n ?? void 0,
+              originGuildId: i ?? void 0,
+              channelId: s ?? void 0,
+              messageId: c ?? void 0,
+              roleId: f ?? void 0,
+              sessionId: h ?? void 0,
+              openedAt: L,
+              customStatusPrompt: N,
+              tabSection: p,
+              scrollTarget: m,
+              hideRestrictedProfile: g,
+              sourceAnalyticsLocations: T,
+              appContext: S,
+              onModalOpen: C,
+              onModalClose: O,
+          })
+        : O?.();
 }
