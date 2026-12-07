@@ -254,7 +254,7 @@ class v extends s.A {
                 rejectWithError: !0,
             }).then(
                 (e) => {
-                    if (null == e.body || "b9c3b788d6e58f04076ca0db7c7a977e4fbd1215" === e.body.hash)
+                    if (null == e.body || "c9cea248e665130b4ce4ca1a9b96007bc72a3801" === e.body.hash)
                         return this._handleUpdateNotAvailable();
                     if (e.body.required || (0, l.kK)()) return this._handleUpdateDownloaded(!1);
                     let t = "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL ? N : C;
