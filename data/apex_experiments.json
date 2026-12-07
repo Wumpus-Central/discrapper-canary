@@ -6189,6 +6189,22 @@
     }
   },
   {
+    "kind": "user",
+    "name": "2026-12-age-verification-rate-limit-ux",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-12-amp-up-your-profile-negative-test",
     "kind": "user",
     "defaultConfig": {

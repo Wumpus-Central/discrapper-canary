@@ -37,6 +37,7 @@ n.d(
                                                   url: c.Rsh.AGE_VERIFICATION_SUSPENDED_MANUAL_REVIEW,
                                                   body: { token: e },
                                                   rejectWithError: !0,
+                                                  failImmediatelyWhenRateLimited: !0,
                                               })
                                           ).body;
                                       })()
@@ -45,6 +46,7 @@ n.d(
                                               await i.Bo.post({
                                                   url: c.Rsh.AGE_VERIFICATION_MANUAL_REVIEW,
                                                   rejectWithError: !0,
+                                                  failImmediatelyWhenRateLimited: !0,
                                               })
                                           ).body;
                                       })())),

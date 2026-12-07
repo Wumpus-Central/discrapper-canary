@@ -30,8 +30,8 @@ n.d(
             showSuccessToast(e) {
                 (0, i.P0)({ text: (0, r.$)(e), variant: "success" });
             },
-            showFailedToast(e) {
-                (0, i.P0)({ text: (0, r.$)(e ?? a.OB.GENERIC_ERROR), variant: "critical" });
+            showFailedToast(e, t) {
+                (0, i.P0)({ text: t ?? (0, r.$)(e ?? a.OB.GENERIC_ERROR), variant: "critical" });
             },
         },
     },
