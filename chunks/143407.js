@@ -10,16 +10,16 @@ if (221552 == i.j) var o = i(534514);
 if (221552 == i.j) var m = i(834730);
 if (221552 == i.j) var x = i(939249);
 if (221552 == i.j) var f = i(933832);
-if (221552 == i.j) var j = i(624479);
-if (221552 == i.j) var g = i(289873);
+if (221552 == i.j) var g = i(624479);
+if (221552 == i.j) var j = i(289873);
 if (221552 == i.j) var v = i(866665);
 if (221552 == i.j) var E = i(290136);
 var I = i(793574),
     h = i(263775),
     C = i(454908),
-    N = i(363487),
-    M = i(403362),
-    S = i(889558),
+    S = i(363487),
+    N = i(403362),
+    M = i(889558),
     T = i(940456),
     A = i(907878),
     p = i(614393),
@@ -27,15 +27,15 @@ var I = i(793574),
     y = i(590388),
     k = i(685743),
     b = i(349085),
-    _ = i(968459),
-    O = i(981381),
-    P = i(581453),
-    G = i(342942),
-    D = i(49999),
+    P = i(968459),
+    _ = i(981381),
+    O = i(581453),
+    D = i(342942),
+    G = i(49999),
     L = i(53776),
     U = i(792996),
     F = i(377325);
-function V(e) {
+function w(e) {
     let { guildId: n, instance: i } = e,
         [s, a] = l.useState(!1),
         r = l.useCallback(() => {
@@ -52,7 +52,7 @@ function V(e) {
         onClick: r,
     });
 }
-function w(e) {
+function V(e) {
     return (0, t.jsx)(c.$, {
         fullWidth: !0,
         text: U.intl.string(L.default.tkbVdf),
@@ -94,13 +94,13 @@ function $(e) {
 }
 function z(e) {
     let { instance: n } = e,
-        i = (0, O.A)(n.providerType, n.gameServerPanelUrl);
+        i = (0, _.A)(n.providerType, n.gameServerPanelUrl);
     return (0, t.jsx)(c.$, {
         fullWidth: !0,
         text: U.intl.string(L.default.bBkeMs),
         variant: "secondary",
         onClick: () => {
-            null != i && (0, S.h)({ href: i });
+            null != i && (0, M.h)({ href: i });
         },
     });
 }
@@ -110,35 +110,35 @@ i.d(
     {
         Ay: function (e) {
             let { guildId: n, instance: i } = e,
-                s = (0, _.A)(i),
+                s = (0, P.A)(i),
                 [c, u] = (0, h.kn)([d.M.GAME_SERVER_HOSTING_PORTKEY_TOS]),
                 T = c !== d.M.GAME_SERVER_HOSTING_PORTKEY_TOS,
                 { data: W } = (0, C.I)(i.gameId),
-                B = (0, O.A)(i.providerType, i.gameServerPanelUrl),
+                B = (0, _.A)(i.providerType, i.gameServerPanelUrl),
                 Y = l.useCallback(() => {
                     ((0, A.Ai)(n, i.gameId, W?.name ?? "", i.id),
                         T || null == i.providerType
-                            ? (0, P.A)(n, i)
-                            : (0, G.A)({
+                            ? (0, O.A)(n, i)
+                            : (0, D.A)({
                                   provider: i.providerType,
                                   onAccept: () => {
-                                      (u(D.i.TAKE_ACTION), (0, P.A)(n, i));
+                                      (u(G.i.TAKE_ACTION), (0, O.A)(n, i));
                                   },
                               }));
                 }, [i, T, u, n, W?.name]),
                 { handleCopyServerIp: q, animateCopyIcon: H } = (0, k.A)(n, i.id, I.A.GAME_SERVER_GAME, s ?? ""),
                 X = (0, b.A)(i.gameId, "cover"),
-                Q = (0, N.A)(n),
+                Q = (0, S.A)(n),
                 J = l.useCallback(() => {
-                    ((0, A.f7)(n, i.id), (0, S.h)({ href: i.gameServerPanelUrl ?? "" }));
+                    ((0, A.f7)(n, i.id), (0, M.h)({ href: i.gameServerPanelUrl ?? "" }));
                 }, [i.gameServerPanelUrl, n, i.id]),
                 ee = l.useMemo(() => {
                     switch (i.status) {
                         case r.M.SLEEPING:
                             return (0, t.jsxs)(t.Fragment, {
                                 children: [
-                                    (0, t.jsx)(V, { guildId: n, instance: i }),
-                                    Q && (0, t.jsx)(w, { onClick: J, disabled: null == i.gameServerPanelUrl }),
+                                    (0, t.jsx)(w, { guildId: n, instance: i }),
+                                    Q && (0, t.jsx)(V, { onClick: J, disabled: null == i.gameServerPanelUrl }),
                                 ],
                             });
                         case r.M.OFFLINE:
@@ -147,15 +147,16 @@ i.d(
                             return (0, t.jsxs)(t.Fragment, {
                                 children: [
                                     (0, t.jsx)(K, { onClick: Y }),
-                                    Q && (0, t.jsx)(w, { onClick: J, disabled: null == i.gameServerPanelUrl }),
+                                    Q && (0, t.jsx)(V, { onClick: J, disabled: null == i.gameServerPanelUrl }),
                                 ],
                             });
                         case r.M.STARTUP_FAILED:
                         case r.M.MISSING_STOCK:
                             return Q ? (0, t.jsx)(Z, { onClick: J }) : (0, t.jsx)(K, { onClick: Y, disabled: !0 });
+                        case r.M.SUSPENDED:
                         case r.M.DELETED:
                             return Q
-                                ? (0, t.jsx)(w, { onClick: J, disabled: null == i.gameServerPanelUrl })
+                                ? (0, t.jsx)(V, { onClick: J, disabled: null == i.gameServerPanelUrl })
                                 : (0, t.jsx)(K, { onClick: Y, disabled: !0 });
                         case r.M.PROVIDER_ERRORED:
                             return (0, t.jsxs)(t.Fragment, {
@@ -172,7 +173,7 @@ i.d(
                 }, [i, Y, Q, J, n, B]),
                 en = l.useMemo(() => {
                     if (null == i.gameConfig) return null;
-                    let e = [i.gameConfig.type, i.gameConfig.version].filter(M.Vq).join(" ");
+                    let e = [i.gameConfig.type, i.gameConfig.version].filter(N.Vq).join(" ");
                     return "" === e ? null : e;
                 }, [i.gameConfig]),
                 ei = l.useMemo(() => {
@@ -207,7 +208,7 @@ i.d(
                                             (0, t.jsx)(m.E, {
                                                 variant: "body-sm/medium",
                                                 color: "text-muted",
-                                                children: [W?.name, en].filter(M.Vq).join(" \u2022 "),
+                                                children: [W?.name, en].filter(N.Vq).join(" \u2022 "),
                                             }),
                                         ],
                                     }),
@@ -262,7 +263,7 @@ i.d(
                                                                                 ? (0, t.jsx)(f.CheckmarkLargeIcon, {
                                                                                       size: "sm",
                                                                                   })
-                                                                                : (0, t.jsx)(j.CopyIcon, {
+                                                                                : (0, t.jsx)(g.CopyIcon, {
                                                                                       size: "sm",
                                                                                   }),
                                                                         }),
@@ -272,10 +273,10 @@ i.d(
                                                                 (0, t.jsx)(x.D, {
                                                                     tag: "a",
                                                                     onClick: () => {
-                                                                        (0, G.A)({
+                                                                        (0, D.A)({
                                                                             provider: i.providerType,
                                                                             onAccept: () => {
-                                                                                (u(D.i.TAKE_ACTION), q());
+                                                                                (u(G.i.TAKE_ACTION), q());
                                                                             },
                                                                         });
                                                                     },
@@ -296,8 +297,8 @@ i.d(
                                                     className: F.statusContainer,
                                                     children: [
                                                         i.status === r.M.STARTING
-                                                            ? (0, t.jsx)(g.y, {
-                                                                  type: g.t.SPINNING_CIRCLE_SIMPLE,
+                                                            ? (0, t.jsx)(j.y, {
+                                                                  type: j.t.SPINNING_CIRCLE_SIMPLE,
                                                                   className: F.statusLoading,
                                                               })
                                                             : (0, t.jsx)("span", {
@@ -324,6 +325,8 @@ i.d(
                                                                         return U.intl.string(L.default["+a5G2l"]);
                                                                     case r.M.SLEEPING:
                                                                         return U.intl.string(L.default.y0z8ZO);
+                                                                    case r.M.SUSPENDED:
+                                                                        return U.intl.string(L.default.G2SwcG);
                                                                     case r.M.PROVIDER_ERRORED:
                                                                         return U.intl.string(L.default["6g/oji"]);
                                                                     default:

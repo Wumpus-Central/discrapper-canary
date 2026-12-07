@@ -564,6 +564,8 @@ let e1 = i.memo(function (e) {
                     return Y.intl.string(K.default["Ys/RrB"]);
                 case eb.M.SLEEPING:
                     return Y.intl.string(K.default.y0z8ZO);
+                case eb.M.SUSPENDED:
+                    return Y.intl.string(K.default.G2SwcG);
                 case eb.M.STARTUP_FAILED:
                     return Y.intl.string(K.default["7C9Z3s"]);
                 case eb.M.MISSING_STOCK:
@@ -649,6 +651,7 @@ let e1 = i.memo(function (e) {
                             (0, a.jsx)(e0, {}),
                         ],
                     });
+                case eb.M.SUSPENDED:
                 case eb.M.DELETED:
                     return P;
                 default:
