@@ -124,6 +124,10 @@
     color: var(--interactive-text-active)
 }
 
+.subnav_8qMUr2 .item_8qMUr2>:not(:first-child) {
+    flex-shrink: 0
+}
+
 .track_8qMUr2 {
     background: var(--background-mod-subtle);
     border-radius: 1px;
@@ -179,6 +183,10 @@
 
 .item_xyJHva.destructive_xyJHva:hover {
     background-color: var(--background-feedback-mod-critical)
+}
+
+.item_xyJHva>:not(:first-child) {
+    flex-shrink: 0
 }
 
 .icon_xyJHva {
@@ -310,4 +318,4 @@
     height: 100%
 }
 
-/*# sourceMappingURL=55487d7f3604b694.css.map*/
+/*# sourceMappingURL=3077640dac6432cf.css.map*/
