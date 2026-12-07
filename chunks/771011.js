@@ -1,4 +1,4 @@
-(n.d(t, { A: () => Z }), n(938796));
+(n.d(t, { A: () => en }), n(938796));
 var i,
     r,
     a = n(665260),
@@ -138,7 +138,27 @@ class g extends A.A {
     }
 }
 (n(393431), n(532706), n(42231), n(232424), n(949626), n(767709), n(65162));
-let T = {
+var T = n(129230),
+    S = n(652215);
+function N(e, t, n) {
+    let i = (0, c.Iy)(e),
+        r = E.A.getRTCConnection(e);
+    return {
+        participant_type: t,
+        host_user_id: i.ownerId,
+        guest_user_id: "guest" === t ? u.default.getId() : null,
+        guild_id: i.guildId ?? null,
+        channel_id: i.channelId,
+        ptc_session_id: null == n ? null : String(n),
+        media_session_id: r?.getMediaSessionId() ?? null,
+        rtc_connection_id: r?.getRTCConnectionId() ?? null,
+    };
+}
+function C(e, t) {
+    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
+    T.default.track(S.HAw.PASS_THE_CONTROLLER_ACTION, { ...e, action: t, ...n });
+}
+let O = {
         Escape: 27,
         Digit0: 48,
         Digit1: 49,
@@ -215,15 +235,15 @@ let T = {
         ArrowLeft: 37,
         ArrowRight: 39,
     },
-    S = [12, 13, 14, 15, 8, 9, null, null, 5, 4, 6, 7, 0, 1, 2, 3],
-    N = 1e3 / 120;
-function C(e) {
+    R = [12, 13, 14, 15, 8, 9, null, null, 5, 4, 6, 7, 0, 1, 2, 3],
+    L = 1e3 / 120;
+function y(e) {
     return Math.max(-32768, Math.min(32767, Math.round((e ?? 0) * 32767)));
 }
-function O(e) {
+function D(e) {
     return Math.max(0, Math.min(255, Math.round((e?.value ?? 0) * 255)));
 }
-class R {
+class b {
     connection;
     keyHandler;
     mouseHandler;
@@ -240,6 +260,10 @@ class R {
     hostAsBigInt;
     sessionId = crypto.getRandomValues(new Uint32Array(1))[0];
     logger;
+    analytics;
+    holdStarted = null;
+    endReason = "guest_drop";
+    resolved = !1;
     isMouseCaptured = !1;
     isGamepadCaptured = !1;
     isShutdown = !1;
@@ -252,7 +276,9 @@ class R {
     lastLeftTrigger = 0;
     lastRightTrigger = 0;
     constructor(e, t, n) {
-        ((this.connection = e),
+        ((this.analytics = N(n, "guest", this.sessionId)),
+            C(this.analytics, "grab_requested"),
+            (this.connection = e),
             (this._host = t),
             (this._streamKey = n),
             (this.hostAsBigInt = BigInt(t)),
@@ -261,7 +287,7 @@ class R {
             (this.connectHandler = this._handleConnect.bind(this)),
             (this.grabAllowHandler = this._handleGrabAllow.bind(this)),
             (this.releaseHandler = this._handleRelease.bind(this)),
-            (this.disconnectHandler = this._dropController.bind(this)),
+            (this.disconnectHandler = () => this._dropController(this.endReason)),
             (this.pointerLockChangeHandler = this._handlePointerLockChange.bind(this)),
             (this.gamepadConnectedHandler = this._handleGamepadConnected.bind(this)),
             (this.gamepadDisconnectedHandler = this._handleGamepadDisconnected.bind(this)),
@@ -273,6 +299,9 @@ class R {
             e.on(p.Disconnect, this.disconnectHandler),
             e.isConnected && this._handleConnect());
     }
+    markConnectionLost() {
+        this.endReason = "connection_lost";
+    }
     get host() {
         return this._host;
     }
@@ -281,7 +310,13 @@ class R {
     }
     _handleGrabAllow(e) {
         e === this.sessionId &&
-            (document.addEventListener("keydown", this.keyHandler, !0),
+            (this.resolved ||
+                this.isShutdown ||
+                ((this.resolved = !0),
+                (this.holdStarted = performance.now()),
+                C(this.analytics, "grab_resolved", { outcome: "accepted" }),
+                C(this.analytics, "control_started")),
+            document.addEventListener("keydown", this.keyHandler, !0),
             document.addEventListener("keyup", this.keyHandler, !0),
             this._captureMouse(),
             this._captureGamepad());
@@ -289,9 +324,9 @@ class R {
     _handleKeyEvent(e) {
         (e.preventDefault(), e.stopImmediatePropagation(), this.isMouseCaptured && "Escape" === e.code)
             ? this._dropController()
-            : null == T[e.code]
+            : null == O[e.code]
               ? this.logger.log(`Unhandled key code ${e.code}`)
-              : this.connection.sendKey(this.sessionId, T[e.code], "keydown" === e.type);
+              : this.connection.sendKey(this.sessionId, O[e.code], "keydown" === e.type);
     }
     _handleMouseEvent(e) {
         (e.preventDefault(),
@@ -303,13 +338,19 @@ class R {
                   : this.connection.sendMouseButton(this.sessionId, e.button, "mousedown" === e.type));
     }
     _handlePointerLockChange() {
-        null == document.pointerLockElement && this._dropController();
+        null == document.pointerLockElement &&
+            ((this.endReason = "pointer_lock_lost"), this._dropController(this.endReason));
     }
     async _captureMouse() {
         try {
             await document.body.requestPointerLock({ unadjustedMovement: !0 });
         } catch (e) {
-            await document.body.requestPointerLock();
+            (T.default.track(S.HAw.PASS_THE_CONTROLLER_ERROR, {
+                ...this.analytics,
+                stage: "input_capture",
+                reason: "pointer_lock_retry",
+            }),
+                await document.body.requestPointerLock());
         }
         this.isShutdown
             ? document.exitPointerLock()
@@ -321,10 +362,11 @@ class R {
               (this.isMouseCaptured = !0));
     }
     _dropController() {
-        this.isMouseCaptured && this._releaseController();
+        let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "escape";
+        this.isMouseCaptured && ((this.endReason = e), this._releaseController());
     }
     _handleRelease(e) {
-        e === this.sessionId && this._releaseController();
+        e === this.sessionId && ((this.endReason = "remote_drop_unknown"), this._releaseController());
     }
     _releaseController() {
         o.h.dispatch({
@@ -370,13 +412,13 @@ class R {
         (this.logger.log(`Forwarding gamepad ${e.id}`),
             (this.gamepadIndex = e.index),
             (this.lastGamepadTimestamp = -1),
-            (this.lastButtons = S.map(() => !1)),
+            (this.lastButtons = R.map(() => !1)),
             (this.lastLeftStick = [0, 0]),
             (this.lastRightStick = [0, 0]),
             (this.lastLeftTrigger = 0),
             (this.lastRightTrigger = 0),
             this.connection.sendControllerPlug(this.sessionId, !0),
-            (this.gamepadPollInterval = setInterval(this.gamepadPollHandler, N)),
+            (this.gamepadPollInterval = setInterval(this.gamepadPollHandler, L)),
             this._pollGamepad());
     }
     _unplugGamepad() {
@@ -390,24 +432,24 @@ class R {
         let e = navigator.getGamepads()[this.gamepadIndex];
         if (null == e || e.timestamp === this.lastGamepadTimestamp) return;
         ((this.lastGamepadTimestamp = e.timestamp),
-            S.forEach((t, n) => {
+            R.forEach((t, n) => {
                 if (null == t) return;
                 let i = e.buttons[n]?.pressed ?? !1;
                 i !== this.lastButtons[n] &&
                     ((this.lastButtons[n] = i), this.connection.sendControllerButton(this.sessionId, t, i));
             }));
-        let t = O(e.buttons[6]);
+        let t = D(e.buttons[6]);
         t !== this.lastLeftTrigger &&
             ((this.lastLeftTrigger = t), this.connection.sendControllerTrigger(this.sessionId, !0, t));
-        let n = O(e.buttons[7]);
+        let n = D(e.buttons[7]);
         n !== this.lastRightTrigger &&
             ((this.lastRightTrigger = n), this.connection.sendControllerTrigger(this.sessionId, !1, n));
-        let i = C(e.axes[0]),
-            r = C(-(e.axes[1] ?? 0));
+        let i = y(e.axes[0]),
+            r = y(-(e.axes[1] ?? 0));
         (i !== this.lastLeftStick[0] || r !== this.lastLeftStick[1]) &&
             ((this.lastLeftStick = [i, r]), this.connection.sendControllerStick(this.sessionId, !0, i, r));
-        let a = C(e.axes[2]),
-            s = C(-(e.axes[3] ?? 0));
+        let a = y(e.axes[2]),
+            s = y(-(e.axes[3] ?? 0));
         (a !== this.lastRightStick[0] || s !== this.lastRightStick[1]) &&
             ((this.lastRightStick = [a, s]), this.connection.sendControllerStick(this.sessionId, !1, a, s));
     }
@@ -419,6 +461,24 @@ class R {
             (this.isGamepadCaptured = !1));
     }
     shutdown() {
+        if (!this.isShutdown) {
+            let e = this.endReason;
+            if (null == this.holdStarted) {
+                let t =
+                    "remote_drop_unknown" === e
+                        ? "rejected_unknown"
+                        : "connection_lost" === e
+                          ? "disconnected"
+                          : "cancelled";
+                C(this.analytics, "grab_resolved", { outcome: t });
+            } else
+                (C(this.analytics, "control_released", { reason: e }),
+                    T.default.track(S.HAw.PASS_THE_CONTROLLER_CONTROL_ENDED, {
+                        ...this.analytics,
+                        duration_ms: Math.round(performance.now() - this.holdStarted),
+                        end_reason: e,
+                    }));
+        }
         ((this.isShutdown = !0),
             this._releaseGamepad(),
             this.logger.log(`Sending drop to ${this._host}`),
@@ -432,11 +492,19 @@ class R {
             this.connection.off(p.Disconnect, this.disconnectHandler));
     }
 }
-var L = n(777636),
-    y = n(719129),
-    D = n(775456);
-class b {
+var v = n(777636),
+    P = n(719129),
+    M = n(775456);
+class U {
     pid;
+    analytics;
+    started = performance.now();
+    holdStarted = null;
+    requests = 0;
+    accepted = 0;
+    heldMs = 0;
+    ended = !1;
+    endReason = "host_disabled";
     connection;
     guildId;
     onGrab;
@@ -456,9 +524,10 @@ class b {
     holderSessionId = null;
     holderUserId = null;
     constructor(e, t, n, i, r) {
-        ((this.pid = t),
+        ((this.analytics = N(n, "host")),
+            (this.pid = t),
             (this.connection = e),
-            (this.guildId = n),
+            (this.guildId = this.analytics.guild_id),
             (this.onGrab = i),
             (this.onDrop = r),
             (this.hook = null),
@@ -484,46 +553,74 @@ class b {
             e.on(p.ControllerTrigger, this.gamepadTriggerHandler),
             e.on(p.Grab, this.grabHandler),
             e.on(p.Drop, this.dropHandler),
-            e.setHosting(!0));
+            e.setHosting(!0),
+            C(this.analytics, "host_enabled"));
     }
     async _connectHook(e) {
-        this.hook = await (0, y.Vz)(e, this._handleHookConnect.bind(this), () => {});
+        this.hook = await (0, P.Vz)(e, this._handleHookConnect.bind(this), () => {});
     }
     _handleHookConnect() {
         null != this.hook && this.hook.sendCommand(JSON.stringify({ message: "inject_input", inject: !0 }));
     }
     _handleGrab(e, t) {
+        let n = { ...this.analytics, guest_user_id: (0, v.C)(e.toString()), ptc_session_id: String(t) };
         if (
-            (null != this.holderSessionId &&
+            (this.requests++,
+            C(n, "grab_requested"),
+            null != this.holderSessionId &&
                 e === this.holderUserId &&
-                (this.connection.sendDrop(this.holderSessionId), (this.holderSessionId = null)),
+                (this.endControl("same_guest_regrab"),
+                this.connection.sendDrop(this.holderSessionId),
+                (this.holderSessionId = null)),
             null != this.holderSessionId)
-        ) {
+        )
             if (
-                !(
-                    null != this.guildId &&
-                    D.A.getConfig({ guildId: this.guildId, location: "_handleGrab" }).allowWrestling
-                )
+                null != this.guildId &&
+                M.A.getConfig({ guildId: this.guildId, location: "_handleGrab" }).allowWrestling
             )
-                return void this.connection.sendDrop(t);
-            (this._handleGamepadPlug(this.holderSessionId, !1), this.connection.sendDrop(this.holderSessionId));
-        }
-        ((this.holderSessionId = t),
+                (this.endControl("wrestling_replaced"),
+                    this._handleGamepadPlug(this.holderSessionId, !1),
+                    this.connection.sendDrop(this.holderSessionId));
+            else {
+                (C(n, "grab_resolved", { outcome: "rejected_busy" }), this.connection.sendDrop(t));
+                return;
+            }
+        (this.accepted++,
+            (this.holdStarted = performance.now()),
+            C(n, "grab_resolved", { outcome: "accepted" }),
+            C(n, "control_started"),
+            (this.holderSessionId = t),
             (this.holderUserId = e),
             this.connection.sendGrabAllow(t),
-            this.onGrab((0, L.C)(e.toString())));
+            this.onGrab((0, v.C)(e.toString())));
+    }
+    endControl(e) {
+        if (null == this.holdStarted) return;
+        let t = Math.round(performance.now() - this.holdStarted),
+            n = {
+                ...this.analytics,
+                ptc_session_id: String(this.holderSessionId),
+                guest_user_id: (0, v.C)(this.holderUserId.toString()),
+            };
+        (C(n, "control_released", { reason: e }),
+            T.default.track(S.HAw.PASS_THE_CONTROLLER_CONTROL_ENDED, { ...n, duration_ms: t, end_reason: e }),
+            (this.heldMs += t),
+            (this.holdStarted = null));
     }
     _handleDrop(e) {
         (this.logger.log(`Received drop for session ${e}`),
             e === this.holderSessionId &&
-                (this._handleGamepadPlug(this.holderSessionId, !1),
+                (this.endControl("guest_drop"),
+                this._handleGamepadPlug(this.holderSessionId, !1),
                 (this.holderSessionId = null),
                 (this.holderUserId = null),
                 this.onDrop()));
     }
     takeBackController() {
+        let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "host_take_back";
         null != this.holderSessionId &&
-            (this.connection.sendDrop(this.holderSessionId),
+            (this.endControl(e),
+            this.connection.sendDrop(this.holderSessionId),
             this._handleGamepadPlug(this.holderSessionId, !1),
             (this.holderSessionId = null),
             (this.holderUserId = null),
@@ -569,8 +666,24 @@ class b {
             e === this.holderSessionId &&
             this.hook.sendCommand(JSON.stringify({ message: "inject_gamepad_trigger", index: 0, val: n, isLeft: t }));
     }
+    markConnectionLost() {
+        this.endReason = "connection_lost";
+    }
     shutdown() {
-        (null != this.holderSessionId && this.connection.sendDrop(this.holderSessionId),
+        let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : this.endReason;
+        (this.ended ||
+            (this.endControl(e),
+            C(this.analytics, "host_disabled", { reason: e }),
+            T.default.track(S.HAw.PASS_THE_CONTROLLER_HOST_SESSION_ENDED, {
+                ...this.analytics,
+                duration_ms: Math.round(performance.now() - this.started),
+                end_reason: e,
+                request_count: this.requests,
+                accepted_count: this.accepted,
+                guest_held_ms: this.heldMs,
+            }),
+            (this.ended = !0)),
+            null != this.holderSessionId && this.connection.sendDrop(this.holderSessionId),
             this.connection.setHosting(!1),
             this.connection.off(p.Key, this.keyHandler),
             this.connection.off(p.MouseButton, this.mouseButtonHandler),
@@ -588,182 +701,186 @@ class b {
                 (this.hook = null)));
     }
 }
-var v = n(565886),
-    P = n(652215),
-    M = n(55010),
-    U = n(731854);
-let w = null,
-    G = null,
-    x = null,
-    k = null,
+var w = n(565886),
+    G = n(55010),
+    x = n(731854);
+let k = null,
     F = null,
-    B = new Set();
-function V(e, t, n) {
-    return (0, c._z)({ streamType: null != t ? M.U4.GUILD : M.U4.CALL, guildId: t, channelId: n, ownerId: e });
+    B = null,
+    V = null,
+    H = null,
+    j = new Set();
+function W(e, t, n) {
+    return (0, c._z)({ streamType: null != t ? G.U4.GUILD : G.U4.CALL, guildId: t, channelId: n, ownerId: e });
 }
-function H(e) {
-    e !== F && ((F = e), J.emitChange());
+function Y(e) {
+    e !== H && ((H = e), et.emitChange());
 }
-function j() {
-    null != F && ((F = null), J.emitChange());
+function K() {
+    null != H && ((H = null), et.emitChange());
 }
-function W() {
-    if (null != w) return w;
+function $() {
+    if (null != k) return k;
     let e = _.A.getRTCConnection();
     if (null == e) return null;
     let t = new g(e, u.default.getId());
     return (
-        (G = () => {
-            w === t &&
-                (null != x &&
+        (F = () => {
+            k === t &&
+                (null != B &&
+                    (B.inputHost.markConnectionLost(),
                     o.h.dispatch({
                         type: "PASS_THE_CONTROLLER_UPDATE",
-                        streamKey: x.streamKey,
+                        streamKey: B.streamKey,
                         isHost: !0,
                         host: u.default.getId(),
                         active: !1,
-                    }),
-                null != k &&
+                    })),
+                null != V &&
+                    (V.inputGuest.markConnectionLost(),
                     o.h.dispatch({
                         type: "PASS_THE_CONTROLLER_UPDATE",
-                        streamKey: k.streamKey,
+                        streamKey: V.streamKey,
                         isHost: !1,
-                        host: k.inputGuest.host,
+                        host: V.inputGuest.host,
                         active: !1,
-                    }));
+                    })));
         }),
-        t.on(p.Disconnect, G),
+        t.on(p.Disconnect, F),
         t.connect(),
-        (w = t)
+        (k = t)
     );
 }
-function Y() {
-    null != w && null == x && null == k && (null != G && w.off(p.Disconnect, G), w.close(), (G = null), (w = null));
+function z() {
+    null != k && null == B && null == V && (null != F && k.off(p.Disconnect, F), k.close(), (F = null), (k = null));
 }
-function K(e) {
+function X(e) {
     return (
-        x?.streamKey === e &&
-        (x.inputHost.shutdown(),
-        (x = null),
-        (F = null),
-        Y(),
-        E.A.getRTCConnection(e)?.setVideoEncoderLatencyProfile(U.$o.DEFAULT),
+        B?.streamKey === e &&
+        (B.inputHost.shutdown(),
+        (B = null),
+        (H = null),
+        z(),
+        E.A.getRTCConnection(e)?.setVideoEncoderLatencyProfile(x.$o.DEFAULT),
         !0)
     );
 }
-function $() {
-    null != k &&
-        (E.A.getRTCConnection(k.streamKey)?.setAvSyncEnabled(k.inputGuest.host, !0),
-        k.inputGuest.shutdown(),
-        (k = null));
+function q() {
+    null != V &&
+        (E.A.getRTCConnection(V.streamKey)?.setAvSyncEnabled(V.inputGuest.host, !0),
+        V.inputGuest.shutdown(),
+        (V = null));
 }
-function z(e) {
-    return k?.streamKey === e && ($(), Y(), !0);
+function Q(e) {
+    return V?.streamKey === e && (q(), z(), !0);
 }
-function X(e) {
-    let t = K(e),
-        n = z(e);
+function J(e) {
+    let t = X(e),
+        n = Q(e);
     return t || n;
 }
-function q(e) {
-    let t = B.delete(e),
-        n = z(e);
+function Z(e) {
+    let t = j.delete(e),
+        n = Q(e);
     return t || n;
 }
-class Q extends s.Ay.Store {
+class ee extends s.Ay.Store {
     initialize() {
         this.waitFor(u.default, _.A, d.Ay, E.A);
     }
     static displayName = "PassTheControllerStore";
     isSelfPassingController(e) {
-        return x?.streamKey === e;
+        return B?.streamKey === e;
     }
     isStreamPassingController(e) {
-        return B.has(e);
+        return j.has(e);
     }
     isSelfHoldingController(e) {
-        return k?.streamKey === e;
+        return V?.streamKey === e;
     }
     getInputGuest(e) {
-        return k?.streamKey === e ? k.inputGuest : null;
+        return V?.streamKey === e ? V.inputGuest : null;
     }
     getControllerHolderId(e) {
-        return x?.streamKey === e ? F : null;
+        return B?.streamKey === e ? H : null;
     }
     getGuestStreamKey() {
-        return k?.streamKey ?? null;
+        return V?.streamKey ?? null;
     }
     getGuestHostId(e) {
-        return k?.streamKey === e ? k.inputGuest.host : null;
+        return V?.streamKey === e ? V.inputGuest.host : null;
     }
     getHostStreamKeys() {
-        return B;
+        return j;
     }
 }
-let J = new Q(o.h, {
+let et = new ee(o.h, {
         CONNECTION_OPEN: function () {
-            (B.clear(), (F = null));
+            (j.clear(), (H = null));
         },
         PASS_THE_CONTROLLER_UPDATE: function (e) {
             let { streamKey: t, isHost: n, host: i, active: r } = e;
             return n
                 ? r
                     ? (function (e) {
-                          if (x?.streamKey === e) return !1;
+                          if (B?.streamKey === e) return !1;
                           let t = E.A.getStreamPid(e);
-                          if (null == t || (0, v.X)(e)) return !1;
-                          let n = W();
+                          if (null == t || (0, w.X)(e)) return !1;
+                          let n = $();
                           return (
                               null != n &&
-                              (x?.inputHost.shutdown(),
-                              (F = null),
-                              E.A.getRTCConnection(e)?.setVideoEncoderLatencyProfile(U.$o.ULTRA_LOW),
-                              (x = { streamKey: e, inputHost: new b(n, t, (0, c.Iy)(e).guildId ?? null, H, j) }),
+                              (B?.inputHost.shutdown("replaced_host_stream"),
+                              (H = null),
+                              E.A.getRTCConnection(e)?.setVideoEncoderLatencyProfile(x.$o.ULTRA_LOW),
+                              (B = { streamKey: e, inputHost: new U(n, t, e, Y, K) }),
                               !0)
                           );
                       })(t)
-                    : K(t)
+                    : X(t)
                 : r
                   ? (function (e, t) {
-                        if (k?.streamKey === e) return !1;
-                        let n = W();
+                        if (V?.streamKey === e) return !1;
+                        let n = $();
                         return (
                             null != n &&
-                            ($(),
+                            (q(),
                             E.A.getRTCConnection(e)?.setAvSyncEnabled(t, !1),
-                            (k = { streamKey: e, inputGuest: new R(n, t, e) }),
+                            (V = { streamKey: e, inputGuest: new b(n, t, e) }),
                             !0)
                         );
                     })(t, i)
-                  : z(t);
+                  : Q(t);
         },
         PASS_THE_CONTROLLER_TAKE_BACK: function (e) {
-            if (x?.streamKey !== e.streamKey || null == F) return !1;
-            x.inputHost.takeBackController();
+            if (B?.streamKey !== e.streamKey || null == H) return !1;
+            B.inputHost.takeBackController();
         },
         STREAM_DELETE: function (e) {
-            return k?.streamKey === e.streamKey && e.reason === P.H2B.USER_REQUESTED ? q(e.streamKey) : X(e.streamKey);
+            return V?.streamKey === e.streamKey && e.reason === S.H2B.USER_REQUESTED ? Z(e.streamKey) : J(e.streamKey);
         },
         STREAM_START: function (e) {
             let { streamType: t, guildId: n, channelId: i } = e,
                 r = (0, c._z)({ streamType: t, guildId: n, channelId: i, ownerId: u.default.getId() });
-            return x?.streamKey === r && E.A.getStreamPid(r) !== x.inputHost.pid && K(r);
+            return B?.streamKey === r && E.A.getStreamPid(r) !== B.inputHost.pid && X(r);
         },
         STREAM_STOP: function (e) {
-            return X(e.streamKey);
+            return J(e.streamKey);
         },
         RTC_CONNECTION_FLAGS: function (e) {
             let { flags: t, userId: n, guildId: i, channelId: r } = e,
-                s = V(n, i, r);
-            (0, a.Lt)(t, P.Ajs.PASS_THE_CONTROLLER_HOST) ? B.add(s) : q(s);
+                s = W(n, i, r);
+            (0, a.Lt)(t, S.Ajs.PASS_THE_CONTROLLER_HOST) ? j.add(s) : Z(s);
         },
         RTC_CONNECTION_CLIENT_DISCONNECT: function (e) {
             let { userId: t, guildId: n, channelId: i, context: r } = e;
-            return r === l.x.DEFAULT && (null != x && t === F && x.inputHost.takeBackController(), q(V(t, n, i)));
+            return (
+                r === l.x.DEFAULT &&
+                (null != B && t === H && B.inputHost.takeBackController("guest_disconnected"), Z(W(t, n, i)))
+            );
         },
         RTC_CONNECTION_STATE: function (e) {
-            if (e.context !== l.x.DEFAULT || e.state !== P.S7L.DISCONNECTED || 0 === B.size) return !1;
-            B.clear();
+            if (e.context !== l.x.DEFAULT || e.state !== S.S7L.DISCONNECTED || 0 === j.size) return !1;
+            j.clear();
         },
     }),
-    Z = J;
+    en = et;
