@@ -3,27 +3,28 @@ var l = n(582128),
     r = n(212245),
     s = n(793574),
     a = n(688810),
-    o = n(151271),
-    u = n(287809),
-    c = n(129230),
-    d = n(942875),
-    h = n(807348),
-    m = n(458976),
-    f = n(368309),
-    p = n(797179),
-    g = n(652215),
-    x = n(682901);
-let S = {
-    [h.Cx.SEARCH]: s.A.SOUNDBOARD_SEARCH_RESULTS_SECTION,
-    [h.Cx.DEFAULTS]: s.A.SOUNDBOARD_DEFAULT_SOUNDS_SECTION,
-    [h.Cx.NITRO_PREMIUM]: s.A.SOUNDBOARD_NITRO_SOUNDS_SECTION,
-    [h.Cx.GUILD]: s.A.SOUNDBOARD_GUILD_SOUNDS_SECTION,
-    [h.Cx.FAVORITES]: s.A.SOUNDBOARD_FAVORITES_SECTION,
-    [h.Cx.FREQUENTLY_USED]: s.A.SOUNDBOARD_FREQUENTLY_USED_SECTION,
-    [h.Cx.TOP_SOUNDS]: s.A.SOUNDBOARD_TOP_SOUNDS_SECTION,
+    o = n(607180),
+    u = n(151271),
+    c = n(287809),
+    d = n(129230),
+    h = n(942875),
+    m = n(807348),
+    f = n(458976),
+    p = n(368309),
+    g = n(797179),
+    x = n(652215),
+    S = n(682901);
+let y = {
+    [m.Cx.SEARCH]: s.A.SOUNDBOARD_SEARCH_RESULTS_SECTION,
+    [m.Cx.DEFAULTS]: s.A.SOUNDBOARD_DEFAULT_SOUNDS_SECTION,
+    [m.Cx.NITRO_PREMIUM]: s.A.SOUNDBOARD_NITRO_SOUNDS_SECTION,
+    [m.Cx.GUILD]: s.A.SOUNDBOARD_GUILD_SOUNDS_SECTION,
+    [m.Cx.FAVORITES]: s.A.SOUNDBOARD_FAVORITES_SECTION,
+    [m.Cx.FREQUENTLY_USED]: s.A.SOUNDBOARD_FREQUENTLY_USED_SECTION,
+    [m.Cx.TOP_SOUNDS]: s.A.SOUNDBOARD_TOP_SOUNDS_SECTION,
 };
 function E(e, t) {
-    return [...e, S[t]];
+    return [...e, y[t]];
 }
 n.d(
     t,
@@ -34,64 +35,65 @@ n.d(
                     channel: t,
                     onClose: n,
                     onSelect: s,
-                    shouldValidateSelectedSound: S,
-                    suppressPlaySound: y,
-                    shouldShowLockedSounds: C,
-                    shouldIncludeNitroPremiumSounds: A,
+                    shouldValidateSelectedSound: y,
+                    suppressPlaySound: C,
+                    shouldShowLockedSounds: A,
+                    shouldIncludeNitroPremiumSounds: I,
                 } = e,
-                { analyticsLocations: I } = (0, a.Ay)(),
-                { location: b } = (0, r.p)(),
-                N = l.useMemo(() => ({ ...b, section: g.JJy.SOUNDBOARD_SOUND_PICKER }), [b]),
-                v = (0, i.bG)([u.default], () => u.default.getCurrentUser()),
-                T = (0, o.RQ)((e) => e.searchQuery),
-                k = null != T && "" !== T,
-                j = l.useCallback(() => {
+                { analyticsLocations: b } = (0, a.Ay)(),
+                { location: N } = (0, r.p)(),
+                v = l.useMemo(() => ({ ...N, section: x.JJy.SOUNDBOARD_SOUND_PICKER }), [N]),
+                T = (0, i.bG)([c.default], () => c.default.getCurrentUser()),
+                k = (0, u.RQ)((e) => e.searchQuery),
+                j = null != k && "" !== k,
+                _ = l.useCallback(() => {
                     (n(),
-                        (0, f.p)(I, {
-                            upsellType: x.e.SOUND_PICKER_SOUND_CLICKED,
-                            location: { ...N, object: g.ZSU.SOUNDBOARD_SOUND },
+                        (0, p.p)(b, {
+                            upsellType: S.e.SOUND_PICKER_SOUND_CLICKED,
+                            location: { ...v, object: x.ZSU.SOUNDBOARD_SOUND },
                         }));
-                }, [n, I, N]),
-                _ = l.useCallback(
+                }, [n, b, v]),
+                R = l.useCallback(
                     (e, n, l, i) => {
-                        if ((0, d.LS)(e) && !A) return;
-                        if ((0, m.do)(v, e)) return void j();
-                        if (null != s && !S) return s(e, l);
-                        let r = (0, m.Ir)(v, e, t, !1);
-                        if (null != s && S && r) s(e, l);
-                        else if (!y && r && (0, m.Au)(t))
-                            ((0, m.Ak)(e, t?.id ?? "", n, i),
-                                k &&
-                                    c.default.track(g.HAw.SEARCH_RESULT_SELECTED, {
-                                        search_type: g.I4_.SOUNDBOARD,
+                        if ((0, h.LS)(e) && !I) return;
+                        if ((0, f.do)(T, e)) return void _();
+                        if (null != s && !y) return s(e, l);
+                        let r = (0, f.Ir)(T, e, t, !1);
+                        if (null != s && y && r) s(e, l);
+                        else if (!C && r && (0, f.Au)(t))
+                            ((0, f.Ak)(e, t?.id ?? "", n, i),
+                                j &&
+                                    d.default.track(x.HAw.SEARCH_RESULT_SELECTED, {
+                                        ...(0, o.v9)(),
+                                        search_type: x.I4_.SOUNDBOARD,
                                         channel_id: t?.id,
-                                        query: T,
+                                        query: k,
                                         location_stack: n,
                                     }));
                         else {
-                            if ((0, m.Ir)(v, e, t)) return;
-                            C && j();
+                            if ((0, f.Ir)(T, e, t)) return;
+                            A && _();
                         }
                     },
-                    [y, v, t, C, k, T, s, S, A, j],
+                    [C, T, t, A, j, k, s, y, I, _],
                 ),
-                R = l.useCallback(
+                w = l.useCallback(
                     (e, t) => {
                         switch (e.item.type) {
-                            case h.uq.SOUND:
-                                return _(e.item.sound, E(I, e.category), t?.shiftKey !== !0, e.item.index);
-                            case h.uq.ADD_SOUND:
-                                return (n(), (0, p.A)(e.item.guild.id));
+                            case m.uq.SOUND:
+                                return R(e.item.sound, E(b, e.category), t?.shiftKey !== !0, e.item.index);
+                            case m.uq.ADD_SOUND:
+                                return (n(), (0, g.A)(e.item.guild.id));
                         }
                     },
-                    [I, _, n],
+                    [b, R, n],
                 );
             return {
-                analyticsLocations: I,
-                analyticsLocation: N,
-                currentUser: v,
-                handleSelectItem: R,
-                openPremiumUpsellForSound: j,
+                analyticsLocations: b,
+                analyticsLocation: v,
+                currentUser: T,
+                handleSelectItem: w,
+                openPremiumUpsellForSound: _,
             };
         },
         M: E,

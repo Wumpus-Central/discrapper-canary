@@ -1,73 +1,90 @@
-n.d(t, { A: () => w });
+n.d(t, { A: () => F });
 var i = n(477900),
     l = n(582128),
     s = n(265872),
     r = n(783977),
-    a = n(58736),
-    o = n(855986),
-    c = n(393001),
-    u = n(916099),
-    d = n(175841),
-    m = n(555704),
-    f = n(406810),
-    h = n(48507),
-    g = n(165862),
-    E = n(477782),
-    p = n(140735),
-    I = n(554375),
-    A = n(817281),
-    y = n(4703),
-    x = n(121681),
-    j = n(7584),
-    N = n(964404),
-    C = n(690521),
-    S = n(627167),
-    _ = n(522174),
-    v = n(792996),
-    b = n(549312);
-let R = c.A.convert.fromCodePoint("1f44b"),
-    O = [
-        { order: S.h.DEFAULT, label: v.t.bBvAEH, icon: u.ListBulletsIcon },
-        { order: S.h.NEWEST, label: _.default.L7XfA6, icon: d.SparklesIcon },
-        { order: S.h.FREQUENT, label: _.default.rt73eS, icon: m.AnalyticsIcon },
-        { order: S.h.RECENT, label: _.default["+ARzoH"], icon: f.ClockIcon },
-        { order: S.h.ALPHABETICAL, label: _.default.LzorWu, icon: h.LettersIcon },
+    o = n(212245),
+    a = n(149468),
+    c = n(58736),
+    u = n(964404),
+    d = n(855986),
+    m = n(393001),
+    f = n(916099),
+    h = n(175841),
+    g = n(555704),
+    E = n(406810),
+    p = n(48507),
+    I = n(165862),
+    A = n(477782),
+    x = n(140735),
+    y = n(554375),
+    _ = n(817281),
+    j = n(4703),
+    N = n(121681),
+    C = n(7584),
+    S = n(690521),
+    v = n(627167),
+    b = n(652215),
+    R = n(698279),
+    O = n(522174),
+    T = n(792996),
+    k = n(549312);
+let L = m.A.convert.fromCodePoint("1f44b"),
+    P = [
+        { order: v.h.DEFAULT, label: T.t.bBvAEH, icon: f.ListBulletsIcon },
+        { order: v.h.NEWEST, label: O.default.L7XfA6, icon: h.SparklesIcon },
+        { order: v.h.FREQUENT, label: O.default.rt73eS, icon: g.AnalyticsIcon },
+        { order: v.h.RECENT, label: O.default["+ARzoH"], icon: E.ClockIcon },
+        { order: v.h.ALPHABETICAL, label: O.default.LzorWu, icon: p.LettersIcon },
     ];
-function T(e) {
-    return C.Ay.getURL(R + e);
+function w(e) {
+    return S.Ay.getURL(L + e);
 }
-function k(e) {
+function M(e) {
     let { surrogate: t } = e;
-    return (0, i.jsx)("img", { "aria-hidden": !0, alt: "", className: b.N, src: T(t) });
+    return (0, i.jsx)("img", { "aria-hidden": !0, alt: "", className: k.N, src: w(t) });
 }
-function L(e) {
+function D(e) {
+    return "sticker" === e.type ? R.kx.STICKER : R.kx.EMOJI;
+}
+function U(e) {
     let { onClose: t, options: n } = e,
         l = "sticker" === n.type || n.showSortOptions,
         s = "emoji" === n.type,
-        r = (0, o.bG)([x.Ay], () => x.Ay.diversitySurrogate),
-        a = (0, o.bG)([N.Ay], () => N.Ay.emojiPickerSortOrder);
-    return (0, i.jsxs)(g.W, {
+        r = (0, d.bG)([N.Ay], () => N.Ay.diversitySurrogate),
+        { location: c } = (0, o.p)(),
+        m = D(n),
+        f = (0, d.bG)([u.Ay], () => u.Ay.emojiPickerSortOrder);
+    return (0, i.jsxs)(I.W, {
         navId: "expression-picker-options",
         onClose: t,
         onSelect: void 0,
-        "aria-label": v.intl.string(v.t["+1H47t"]),
+        "aria-label": T.intl.string(T.t["+1H47t"]),
         children: [
             l
-                ? (0, i.jsx)(E.rX, {
-                      label: v.intl.string(v.t.LxVjvJ),
-                      children: O.map((e) => {
+                ? (0, i.jsx)(A.rX, {
+                      label: T.intl.string(T.t.LxVjvJ),
+                      children: P.map((e) => {
                           let { order: n, label: l, icon: s } = e;
                           return (0, i.jsx)(
-                              E.iD,
+                              A.iD,
                               {
                                   id: `sort-by-${n}`,
                                   group: "expression-sort-order",
-                                  label: v.intl.string(l),
+                                  label: T.intl.string(l),
                                   leftIcon: s,
                                   leadingAccessory: { type: "icon", icon: s },
-                                  checked: a === n,
+                                  checked: f === n,
                                   action: () => {
-                                      (t(), A.Ay.updatedUnsyncedSettings({ emojiPickerSortOrder: n }));
+                                      (t(),
+                                          n !== f &&
+                                              a.Ay.trackWithMetadata(b.HAw.EXPRESSION_PICKER_SORT_ORDER_CHANGED, {
+                                                  location: c,
+                                                  from_sort_order: f,
+                                                  to_sort_order: n,
+                                                  tab: m,
+                                              }),
+                                          _.Ay.updatedUnsyncedSettings({ emojiPickerSortOrder: n }));
                                   },
                               },
                               n,
@@ -76,26 +93,26 @@ function L(e) {
                   })
                 : null,
             s
-                ? (0, i.jsx)(E.rX, {
-                      children: (0, i.jsx)(E.Dr, {
+                ? (0, i.jsx)(A.rX, {
+                      children: (0, i.jsx)(A.Dr, {
                           id: "skin-tone",
-                          void_label: (0, i.jsx)(p.A, {
-                              children: v.intl.formatToPlainString(v.t["2SfnMp"], { skinTone: (0, y.r)(r) }),
+                          void_label: (0, i.jsx)(x.A, {
+                              children: T.intl.formatToPlainString(T.t["2SfnMp"], { skinTone: (0, j.r)(r) }),
                           }),
-                          icon: (0, i.jsx)(k, { surrogate: r }),
-                          leadingAccessory: { type: "emoji", src: T(r) },
-                          children: ["", ...j.W$].map((e) =>
+                          icon: (0, i.jsx)(M, { surrogate: r }),
+                          leadingAccessory: { type: "emoji", src: w(r) },
+                          children: ["", ...C.W$].map((e) =>
                               (0, i.jsx)(
-                                  E.iD,
+                                  A.iD,
                                   {
                                       id: `skin-tone-${"" === e ? "default" : e}`,
                                       group: "emoji-skin-tone",
-                                      void_label: (0, i.jsx)(p.A, { children: (0, y.r)(e) }),
-                                      leftIcon: (0, i.jsx)(k, { surrogate: e }),
-                                      leadingAccessory: { type: "emoji", src: T(e) },
+                                      void_label: (0, i.jsx)(x.A, { children: (0, j.r)(e) }),
+                                      leftIcon: (0, i.jsx)(M, { surrogate: e }),
+                                      leadingAccessory: { type: "emoji", src: w(e) },
                                       checked: r === e,
                                       action: () => {
-                                          (t(), (0, I.dK)(e));
+                                          (t(), (0, y.dK)(e, "picker_options_menu"));
                                       },
                                   },
                                   e,
@@ -107,30 +124,40 @@ function L(e) {
         ],
     });
 }
-var P = n(54939);
-function w(e) {
+var G = n(54939);
+function F(e) {
     let { options: t } = e,
-        n = l.useRef(null);
+        n = l.useRef(null),
+        { location: d } = (0, o.p)(),
+        m = D(t),
+        f = l.useCallback(() => {
+            a.Ay.trackWithMetadata(b.HAw.EXPRESSION_PICKER_OPTIONS_MENU_OPENED, {
+                location: d,
+                tab: m,
+                sort_order: u.Ay.emojiPickerSortOrder,
+            });
+        }, [d, m]);
     return (0, i.jsx)(s.Y, {
         targetElementRef: n,
         position: "bottom",
         align: "right",
+        onRequestOpen: f,
         renderPopout: (e) => {
             let { closePopout: n } = e;
-            return (0, i.jsx)(L, { onClose: n, options: t });
+            return (0, i.jsx)(U, { onClose: n, options: t });
         },
         children: (e, t) => {
             let { isShown: l } = t;
             return (0, i.jsx)("div", {
                 ref: n,
-                children: (0, i.jsx)(a.Ay.Icon, {
+                children: (0, i.jsx)(c.Ay.Icon, {
                     icon: r.FiltersHorizontalIcon,
                     onClick: e.onClick,
-                    tooltip: v.intl.string(v.t["+1H47t"]),
+                    tooltip: T.intl.string(T.t["+1H47t"]),
                     tooltipPosition: "top",
                     tooltipDisabled: l,
                     selected: l,
-                    className: l ? P.w : void 0,
+                    className: l ? G.w : void 0,
                     "aria-haspopup": "menu",
                     "aria-expanded": e["aria-expanded"],
                 }),

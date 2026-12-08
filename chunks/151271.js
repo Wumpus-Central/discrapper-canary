@@ -1,10 +1,11 @@
-var l = s(277057),
-    n = s.n(l),
-    i = s(537812),
-    r = s(882035),
-    o = s(121894),
-    a = s(698279);
-let c = Object.freeze({
+var s = l(277057),
+    n = l.n(s),
+    i = l(537812),
+    r = l(882035),
+    o = l(121894),
+    a = l(607180),
+    c = l(698279);
+let h = Object.freeze({
         activeView: null,
         lastActiveView: null,
         activeViewType: null,
@@ -19,31 +20,32 @@ let c = Object.freeze({
         isNitroLockedSectionVisible: !1,
         areOnlyNitroLockedSectionsVisible: !1,
     }),
-    h = (0, r.h)()(
-        (0, i.Zr)((e, t) => c, {
+    d = (0, r.h)()(
+        (0, i.Zr)((e, t) => h, {
             name: "expression-picker-last-active-view",
             partialize: (e) => ({ lastActiveView: e.lastActiveView }),
         }),
     );
-function u(e, t, s, l) {
+function u(e, t, l, s) {
     (0, o.r)(() =>
-        h.setState({
+        d.setState({
             activeView: e,
             activeViewType: t,
-            activeChannelId: s,
-            showEmojiPacks: l?.showEmojiPacks ?? !1,
-            showSelectedEmojiPackId: l?.showSelectedEmojiPackId,
-            lastActiveView: h.getState().activeView,
+            activeChannelId: l,
+            showEmojiPacks: s?.showEmojiPacks ?? !1,
+            showSelectedEmojiPackId: s?.showSelectedEmojiPackId,
+            lastActiveView: d.getState().activeView,
         }),
     );
 }
-function d(e, t) {
-    let s = h.getState();
+function m(e, t, l) {
+    let s = d.getState();
     (void 0 !== e && e !== s.activeViewType) ||
         (void 0 !== t && t !== s.activeChannelId) ||
         (null !== s.activeView &&
+            (null != l && (0, a.zl)(l),
             (0, o.r)(() =>
-                h.setState({
+                d.setState({
                     activeView: null,
                     activeViewType: null,
                     activeChannelId: null,
@@ -51,22 +53,22 @@ function d(e, t) {
                     showSelectedEmojiPackId: void 0,
                     lastActiveView: s.activeView,
                 }),
-            ));
+            )));
 }
-s.d(
+l.d(
     t,
     {},
     {
-        RQ: h,
+        RQ: d,
         Ri: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
-            (0, o.r)(() => h.setState({ searchQuery: e, isSearchSuggestion: t }));
+            (0, o.r)(() => d.setState({ searchQuery: e, isSearchSuggestion: t }));
         },
         U: function (e) {
             (0, o.r)(() =>
-                h.setState({
+                d.setState({
                     activeView: e,
-                    lastActiveView: h.getState().activeView,
+                    lastActiveView: d.getState().activeView,
                     showEmojiPacks: !1,
                     showSelectedEmojiPackId: void 0,
                 }),
@@ -74,20 +76,22 @@ s.d(
         },
         bf: u,
         ed: function (e, t) {
-            let s = h.getState();
-            null == s.activeView
-                ? u(s.lastActiveView ?? a.kx.EMOJI, e, t)
-                : s.activeViewType !== e || s.activeChannelId !== t
-                  ? u(s.activeView, e, t)
-                  : d();
+            let l = d.getState();
+            null == l.activeView
+                ? u(l.lastActiveView ?? c.kx.EMOJI, e, t)
+                : l.activeViewType !== e || l.activeChannelId !== t
+                  ? u(l.activeView, e, t)
+                  : m();
         },
         ke: function (e) {
-            (0, o.r)(() => h.setState({ showEmojiPacks: e, showSelectedEmojiPackId: void 0 }));
+            (0, o.r)(() => d.setState({ showEmojiPacks: e, showSelectedEmojiPackId: void 0 }));
         },
-        r$: function (e, t, s) {
-            let l = h.getState();
-            l.activeView === e && l.activeViewType === t && l.activeChannelId === s ? d() : u(e, t, s);
+        r$: function (e, t, l) {
+            let s = d.getState();
+            s.activeView === e && s.activeViewType === t && s.activeChannelId === l
+                ? m(void 0, void 0, "toggle")
+                : u(e, t, l);
         },
-        v8: d,
+        v8: m,
     },
 );
