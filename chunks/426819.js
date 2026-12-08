@@ -26,8 +26,8 @@ var T = n(265422),
     C = n(652215),
     O = n(192308),
     R = n(630685),
-    y = n(272613),
-    L = n(398884),
+    L = n(272613),
+    y = n(398884),
     b = n(819638),
     D = n(723702),
     v = n(186111),
@@ -232,6 +232,7 @@ let eg = {
     [C.IWg.TOGGLE_CHANNEL_TAB_PIN]: r.P$,
     [C.IWg.MOVE_CHANNEL_TAB_EARLIER]: r.VT,
     [C.IWg.MOVE_CHANNEL_TAB_LATER]: r.$J,
+    [C.IWg.JUMP_TO_CHANNEL_TAB]: r.hH,
     [C.IWg.SEARCH_EMOJIS]: $.L,
     [C.IWg.SEARCH_GIFS]: z.T,
     [C.IWg.SEARCH_STICKERS]: X.w,
@@ -241,10 +242,10 @@ let eg = {
         binds: ["mod+shift+n"],
         comboKeysBindGlobal: !0,
         action() {
-            if ((0, O.kB)(b.fc)) y.A.updateCreateGuildModal({ slide: b.oS.JOIN_GUILD, location: "Keyboard Shortcut" });
+            if ((0, O.kB)(b.fc)) L.A.updateCreateGuildModal({ slide: b.oS.JOIN_GUILD, location: "Keyboard Shortcut" });
             else {
-                let e = !(0, L.Sn)() && (0, R.i)("guild_list_add_server");
-                y.A.openCreateGuildModal({ location: "Keyboard Shortcut", joinFirst: e });
+                let e = !(0, y.Sn)() && (0, R.i)("guild_list_add_server");
+                L.A.openCreateGuildModal({ location: "Keyboard Shortcut", joinFirst: e });
             }
         },
     },
@@ -423,7 +424,12 @@ function eT() {
                 { description: m.intl.string(m.t.Zv4BCi), binds: em(C.IWg.CLOSE_CHANNEL_TAB), group: "TABS" },
                 { description: m.intl.string(m.t.S59LxB), binds: em(C.IWg.TOGGLE_CHANNEL_TAB_PIN), group: "TABS" },
                 { description: m.intl.string(m.t.vyFDEI), binds: ["ctrl+shift+tab", "ctrl+tab"], group: "TABS" },
-                { description: m.intl.string(m.t.K8p7An), binds: ["mod+1", "mod+9"], group: "TABS", groupEnd: !0 },
+                {
+                    description: m.intl.string(m.t.K8p7An),
+                    binds: [r.hH.binds["0"], r.hH.binds["8"]],
+                    group: "TABS",
+                    groupEnd: !0,
+                },
             ),
         e
     );

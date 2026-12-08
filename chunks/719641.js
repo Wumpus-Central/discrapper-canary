@@ -1,4 +1,14 @@
-n.d(t, { nK: () => N, VT: () => R, $J: () => y, T3: () => m, P$: () => C, Vt: () => T, xU: () => S, Dc: () => g });
+n.d(t, {
+    nK: () => N,
+    hH: () => y,
+    VT: () => R,
+    $J: () => L,
+    T3: () => m,
+    P$: () => C,
+    Vt: () => T,
+    xU: () => S,
+    Dc: () => g,
+});
 var i = n(333007),
     r = n(621466),
     a = n(793322),
@@ -87,4 +97,15 @@ function O(e) {
         );
 }
 let R = { binds: ["ctrl+shift+up"], comboKeysBindGlobal: !0, action: () => O(-1) },
-    y = { binds: ["ctrl+shift+down"], comboKeysBindGlobal: !0, action: () => O(1) };
+    L = { binds: ["ctrl+shift+down"], comboKeysBindGlobal: !0, action: () => O(1) },
+    y = {
+        binds: ["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((e) => `ctrl+shift+${e}`),
+        comboKeysBindGlobal: !0,
+        action(e, t) {
+            if (!(0, u.Z6)("JUMP_TO_CHANNEL_TAB") || (0, _.w)()) return;
+            let n = d.A.getTabs(),
+                i = parseInt(t.slice(-1), 10),
+                r = 9 === i ? n[n.length - 1] : n[i - 1];
+            if (null != r) return ((0, o.ZD)(r.id, "keyboard_number"), !1);
+        },
+    };
