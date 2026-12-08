@@ -3,5 +3,6 @@ e.exports = {
     wx: "header_oXfFoy",
     Qs: "content_oXfFoy",
     ON: "searchBar_oXfFoy",
+    eF: "contentSearch_oXfFoy",
     Xv: "results_oXfFoy",
 };

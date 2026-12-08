@@ -17,4 +17,13 @@ e.exports = {
     R_: "nitroBleed_QkVRhi",
     Dq: "nitroSubsectionContent_QkVRhi",
     a3: "nitroHeader_QkVRhi",
+    eK: "nitroGlowUnder_QkVRhi",
+    b6: "skeletonHeader_QkVRhi",
+    D2: "skeletonBlock_QkVRhi",
+    VR: "skeletonIcon_QkVRhi",
+    Wj: "skeletonLabelEmoji_QkVRhi",
+    Tk: "skeletonLabelSticker_QkVRhi",
+    I_: "skeletonLabelGIF_QkVRhi",
+    gj: "skeletonEmojiCell_QkVRhi",
+    d8: "skeletonStickerCell_QkVRhi",
 };

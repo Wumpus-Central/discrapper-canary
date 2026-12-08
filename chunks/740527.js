@@ -25,11 +25,12 @@ n.d(
     {},
     {
         JB: function (e) {
-            let { items: t } = e;
+            let { items: t, className: n } = e;
             return (0, i.jsx)(d.A, {
                 items: t.slice(0, 3).map((e) => (0, i.jsx)(E, { item: e }, g(e))),
                 totalCount: t.length,
                 framed: !0,
+                className: n,
             });
         },
         Sb: function (e) {

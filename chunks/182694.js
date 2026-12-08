@@ -2,18 +2,22 @@ var i = n(582128),
     l = n(855986),
     s = n(775602),
     r = n(524177);
-let a = "data-expression-section-index";
-function o(e) {
+let a = "data-expression-section-index",
+    o = "data-expression-section-footer",
+    c = "--custom-expression-picker-section-slide-gap",
+    u = !1,
+    d = "cubic-bezier(0.22, 1, 0.36, 1)";
+function m(e) {
     let { transform: t } = getComputedStyle(e);
     return "none" === t ? 0 : new DOMMatrixReadOnly(t).m42;
 }
-function c(e) {
+function f(e) {
     return Number(e.getAttribute(a));
 }
-function u(e, t) {
-    return Array.from(e?.querySelectorAll(`[${a}]`) ?? []).filter((e) => c(e) > t);
+function h(e, t) {
+    return Array.from(e?.querySelectorAll(`[${a}]`) ?? []).filter((e) => f(e) > t);
 }
-function d(e, t) {
+function g(e, t) {
     return e?.querySelector(`[${a}="${t}"]`) ?? null;
 }
 n.d(
@@ -22,54 +26,56 @@ n.d(
     {
         Ay: function (e) {
             let { listRef: t, collapsedSections: n, setCollapsedSections: a } = e,
-                m = (0, l.bG)([s.Ay], () => s.Ay.useReducedMotion, []),
-                [f, h] = i.useState(() => new Map()),
-                g = i.useRef(new Map()),
-                E = i.useRef(new Set()),
-                I = i.useRef(null),
-                p = i.useRef(new Map()),
-                A = i.useRef(n);
+                E = (0, l.bG)([s.Ay], () => s.Ay.useReducedMotion, []),
+                [p, I] = i.useState(() => new Map()),
+                A = i.useRef(new Map()),
+                y = i.useRef(new Set()),
+                x = i.useRef(null),
+                j = i.useRef(new Map()),
+                N = i.useRef(null),
+                C = i.useRef(n);
             i.useLayoutEffect(() => {
-                A.current = n;
+                C.current = n;
             }, [n]);
-            let x = i.useCallback((e) => {
-                    (clearTimeout(g.current.get(e)),
-                        g.current.delete(e),
-                        h((t) => {
+            let S = i.useCallback((e) => {
+                    (clearTimeout(A.current.get(e)),
+                        A.current.delete(e),
+                        I((t) => {
                             if (!t.has(e)) return t;
                             let n = new Map(t);
                             return (n.delete(e), n);
                         }));
                 }, []),
-                y = i.useCallback((e, t, n, i) => {
-                    (clearTimeout(g.current.get(e)),
-                        h((n) => new Map(n).set(e, t)),
-                        g.current.set(
+                _ = i.useCallback((e, t, n, i) => {
+                    (clearTimeout(A.current.get(e)),
+                        I((n) => new Map(n).set(e, t)),
+                        A.current.set(
                             e,
                             setTimeout(() => {
-                                (g.current.delete(e), i());
+                                (A.current.delete(e), i());
                             }, n),
                         ));
                 }, []),
-                j = i.useCallback(
-                    (e) => {
-                        let n = t.current;
-                        if (null == n) return;
-                        let i = u(n.getScrollerNode(), e)[0];
-                        I.current = {
+                v = i.useCallback(
+                    (e, n) => {
+                        let i = t.current;
+                        if (null == i) return;
+                        let l = h(i.getScrollerNode(), e)[0];
+                        x.current = {
                             sectionIndex: e,
-                            nextSectionIndex: null == i ? null : c(i),
-                            nextSectionTopBefore: null == i ? null : i.getBoundingClientRect().top - o(i),
-                            totalHeightBefore: n.getListDimensions().totalHeight,
+                            nextSectionIndex: null == l ? null : f(l),
+                            nextSectionTopBefore: null == l ? null : l.getBoundingClientRect().top - m(l),
+                            totalHeightBefore: i.getListDimensions().totalHeight,
+                            isClosing: n,
                         };
                     },
                     [t],
                 ),
-                _ = i.useCallback(
+                b = i.useCallback(
                     (e) => {
                         let n = t.current,
                             i = n?.getScrollerNode(),
-                            l = d(i, e);
+                            l = g(i, e);
                         if (
                             null == n ||
                             null == i ||
@@ -83,75 +89,103 @@ n.d(
                     [t],
                 );
             (i.useLayoutEffect(() => {
-                let e = I.current;
-                I.current = null;
-                let n = t.current;
-                if (null == e || null == n) return;
-                let i = n.getScrollerNode(),
-                    l = null == e.nextSectionIndex ? null : d(i, e.nextSectionIndex),
-                    s =
-                        null != l && null != e.nextSectionTopBefore
-                            ? l.getBoundingClientRect().top - o(l) - e.nextSectionTopBefore
-                            : n.getListDimensions().totalHeight - e.totalHeightBefore;
-                if (0 === s) return;
-                let r = i?.clientHeight ?? 1 / 0,
-                    a = Math.max(-r, Math.min(r, -s));
-                for (let t of u(i, e.sectionIndex)) {
-                    let e = o(t);
-                    (p.current.get(t)?.cancel(),
-                        p.current.set(
-                            t,
-                            t.animate([{ transform: `translateY(${a + e}px)` }, { transform: "none" }], {
-                                duration: 250,
-                                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                var e, n;
+                let i = x.current;
+                x.current = null;
+                let l = t.current;
+                if (null == i || null == l) return;
+                let s = l.getScrollerNode(),
+                    r = null == i.nextSectionIndex ? null : g(s, i.nextSectionIndex),
+                    a =
+                        null != r && null != i.nextSectionTopBefore
+                            ? r.getBoundingClientRect().top - m(r) - i.nextSectionTopBefore
+                            : l.getListDimensions().totalHeight - i.totalHeightBefore;
+                if (0 === a) return;
+                let f = s?.clientHeight ?? 1 / 0,
+                    E = Math.max(-f, Math.min(f, -a)),
+                    { duration: p, easing: I } =
+                        ((e = Math.abs(E)),
+                        i.isClosing
+                            ? {
+                                  duration: Math.min(150 + 0.25 * Math.max(e - 100, 0), 160),
+                                  easing: e > 300 ? "cubic-bezier(0.3, 0.7, 0.4, 1)" : d,
+                              }
+                            : { duration: 250, easing: d }),
+                    A = g(s, i.sectionIndex);
+                if (null != A) {
+                    let e = null != r ? m(r) : 0;
+                    if (!u && "u" > typeof CSS && null != CSS.registerProperty) {
+                        u = !0;
+                        try {
+                            CSS.registerProperty({ name: c, syntax: "<length>", inherits: !0, initialValue: "0px" });
+                        } catch {}
+                    }
+                    (N.current?.cancel(),
+                        (N.current = A.animate([{ [c]: `${E + e}px` }, { [c]: "0px" }], {
+                            duration: p,
+                            easing: I,
+                            fill: "backwards",
+                        })));
+                }
+                for (let e of ((n = i.sectionIndex),
+                [...(g(s, n)?.querySelectorAll(`:scope > [${o}]`) ?? []), ...h(s, n)])) {
+                    let t = m(e);
+                    (j.current.get(e)?.cancel(),
+                        j.current.set(
+                            e,
+                            e.animate([{ transform: `translateY(${E + t}px)` }, { transform: "none" }], {
+                                duration: p,
+                                easing: I,
                                 fill: "backwards",
                             }),
                         ));
                 }
             }, [n, t]),
                 i.useEffect(() => {
-                    let e = g.current,
-                        t = p.current,
-                        n = E.current;
+                    let e = A.current,
+                        t = j.current,
+                        n = y.current;
                     return () => {
                         (e.forEach((e) => clearTimeout(e)),
                             e.clear(),
                             t.forEach((e) => e.cancel()),
-                            n.size > 0 && (a(new Set([...A.current, ...n])), n.clear()));
+                            N.current?.cancel(),
+                            n.size > 0 && (a(new Set([...C.current, ...n])), n.clear()));
                     };
                 }, [a]));
-            let N = i.useCallback(
-                (e, t) => {
-                    if ("closing" === f.get(e)) return (E.current.delete(e), y(e, "opening", 320, () => x(e)), !0);
-                    let i = n.has(e),
-                        l = !m && t >= 0;
-                    if (i) {
-                        let i = new Set(n);
-                        return (i.delete(e), l && (j(t), y(e, "opening", 320, () => x(e))), a(i), !0);
-                    }
-                    let s = () => {
-                        t >= 0 && _(t);
-                        let n = new Set(A.current);
-                        (n.add(e), a(n));
-                    };
-                    return (
-                        l
-                            ? (E.current.add(e),
-                              y(e, "closing", 120, () => {
-                                  (E.current.delete(e), j(t), s(), x(e));
-                              }))
-                            : s(),
-                        !1
-                    );
-                },
-                [n, f, m, j, _, y, x, a],
-            );
+            let R = i.useCallback(
+                    (e, t) => {
+                        if ("closing" === p.get(e)) return (y.current.delete(e), _(e, "opening", 370, () => S(e)), !0);
+                        let i = n.has(e),
+                            l = !E && t >= 0;
+                        if (i) {
+                            let i = new Set(n);
+                            return (i.delete(e), l && (v(t, !1), _(e, "opening", 370, () => S(e))), a(i), !0);
+                        }
+                        let s = () => {
+                            t >= 0 && b(t);
+                            let n = new Set(C.current);
+                            (n.add(e), a(n));
+                        };
+                        return (
+                            l
+                                ? (y.current.add(e),
+                                  _(e, "closing", 100, () => {
+                                      (y.current.delete(e), v(t, !0), s(), _(e, "closed", 190, () => S(e)));
+                                  }))
+                                : s(),
+                            !1
+                        );
+                    },
+                    [n, p, E, v, b, _, S, a],
+                ),
+                O = i.useCallback((e) => n.has(e) || "closing" === p.get(e), [n, p]);
             return {
-                toggleSection: N,
-                isHeaderCollapsed: i.useCallback((e) => n.has(e) || "closing" === f.get(e), [n, f]),
+                toggleSection: R,
+                isHeaderCollapsed: O,
                 getSectionClassName: i.useCallback(
                     (e) => {
-                        switch (f.get(e)) {
+                        switch (p.get(e)) {
                             case "opening":
                                 return r._G;
                             case "closing":
@@ -160,11 +194,21 @@ n.d(
                                 return;
                         }
                     },
-                    [f],
+                    [p],
+                ),
+                getPreview: i.useCallback(
+                    (e) => {
+                        let t = p.get(e);
+                        return {
+                            isVisible: n.has(e) || "closing" === t || "opening" === t,
+                            className: "opening" === t ? r.R0 : "closing" === t || "closed" === t ? r.JQ : void 0,
+                        };
+                    },
+                    [n, p],
                 ),
             };
         },
         uQ: a,
-        zZ: "data-expression-section-footer",
+        zZ: o,
     },
 );
