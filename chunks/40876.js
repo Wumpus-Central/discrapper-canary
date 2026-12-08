@@ -1046,6 +1046,23 @@ let r = {
         ],
         inlineRequire: () => n(650408).A,
     },
+    ConversationCacheManager: {
+        actions: [
+            "CHANNEL_CONVERSATIONS_FETCH_SUCCESS",
+            "CONVERSATION_PREVIEW_OPEN",
+            "CONVERSATION_FETCH_SUCCESS",
+            "CONVERSATION_FETCH_FAILURE",
+            "CONVERSATION_MESSAGES_FETCH_SUCCESS",
+            "SET_SELECTED_CONVERSATION",
+            "CLEAR_CONVERSATION_SELECTION",
+            "CHANNEL_SELECT",
+            "CHANNEL_DELETE",
+            "GUILD_DELETE",
+            "LOGOUT",
+        ],
+        inlineRequire: () => n(728664).A,
+        neverLoadBeforeConnectionOpen: !1,
+    },
     ConversationsFetchManager: {
         actions: [
             "CHANNEL_SELECT",
