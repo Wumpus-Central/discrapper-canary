@@ -24,7 +24,7 @@ let s = {
     ],
     DEFAULT_GROUP_DM_AVATARS: [
         "/assets/b8c21efe7946ee22.png",
-        "/assets/392f18c1d7fa4cf1.png",
+        "/assets/d2381e46ddd9af79.png",
         "/assets/f06f874912a9a404.png",
         "/assets/84ada88a442f014d.png",
         "/assets/adc958faf2495e83.png",
@@ -32,7 +32,7 @@ let s = {
         "/assets/2ccd0ae2e8934844.png",
         "/assets/95fad9fee060f9ae.png",
     ],
-    BOT_AVATARS: { clyde: r, nitro: "/assets/831e5ece1b294fcd.png", nitro_wumpus: "/assets/555828d61ea1c25c.png" },
+    BOT_AVATARS: { clyde: r, nitro: "/assets/831e5ece1b294fcd.png", nitro_wumpus: "/assets/94aee1879acdfd6e.png" },
     DEFAULT_CHANNEL_ICON: "/assets/cb0fe4edfe3f7558.svg",
     canUseWebp: function () {
         return i.cy();

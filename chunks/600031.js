@@ -1,1 +1,1 @@
-e.exports = "/assets/52678a4859916b72.png";
+e.exports = "/assets/2d64ffe4bd90d392.png";
