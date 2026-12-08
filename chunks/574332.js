@@ -393,16 +393,17 @@ let eh = {
             let e = (0, U.y$)(o);
             ((s = e.guildScheduledEventId), (r = e.targetChannelId), (a = e.targetMessageId));
         }
-        let g = ((t = s), { ...c, invite_guild_scheduled_event_id: t }),
-            S = Q.default.getCurrentUser();
-        return S?.hasFlag(er.nhx.QUARANTINED)
+        let { invite_instance_id: g, ...S } = c,
+            C = ((t = s), { ...S, invite_guild_scheduled_event_id: t }),
+            O = Q.default.getCurrentUser();
+        return O?.hasFlag(er.nhx.QUARANTINED)
             ? ((0, G.default)(), new Promise((e, t) => t(Error())))
             : (h.h.dispatch({ type: "INVITE_ACCEPT", code: o }),
               E.Bo.post({
                   url: er.Rsh.INVITE(A),
-                  context: g,
+                  context: C,
                   oldFormErrors: !0,
-                  body: { session_id: f, invite_instance_id: c.invite_instance_id, received_installation_id: I },
+                  body: { session_id: f, invite_instance_id: g, received_installation_id: I },
                   rejectWithError: (0, E.fT)(),
               }).then(
                   async (e) => {
