@@ -30,7 +30,10 @@ function S(e, t) {
 }
 function N(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-    "route" === e.kind ? (0, o.pX)(e.routePath, t.transitionExtras) : S(e.channelId, e.guildId, t);
+    if ("route" === e.kind) {
+        let { isTabSwitch: n = !1, transitionExtras: i } = t;
+        (0, o.pX)(e.routePath, n ? { ...i, state: { ...i?.state, restoreSavedScroll: !0 } } : i);
+    } else S(e.channelId, e.guildId, t);
 }
 function C(e) {
     let t = p.A.getTabs();
@@ -107,7 +110,7 @@ function y(e, t) {
             O(i, { method: t, isNewTab: !1, focused: !0 }),
             N(i, n)));
 }
-function D(e, t) {
+function b(e, t) {
     s.Ay.trackWithMetadata(g.HAw.CHANNEL_TAB_PIN_TOGGLED, { ...C(e), source: t, pinned: e.pinned });
 }
 n.d(
@@ -184,7 +187,7 @@ n.d(
             let i = p.A.getTabs().find((t) => t.id === e)?.pinned;
             r.h.dispatch({ type: "CHANNEL_TABS_SET_PINNED", tabId: e, pinned: t });
             let a = p.A.getTabs().find((t) => t.id === e);
-            null != a && i !== a.pinned && D(a, n);
+            null != a && i !== a.pinned && b(a, n);
         },
         TC: function (e) {
             let t = p.A.getTabs();
@@ -203,7 +206,7 @@ n.d(
             let i = n.index + e;
             if (i < 0 || i >= n.entries.length) return "noop";
             let a = n.entries[i];
-            if ("route" === a.kind) t = () => (0, o.pX)(a.routePath);
+            if ("route" === a.kind) t = () => N(a, T);
             else if (null != c.A.getChannel(a.channelId)) t = () => S(a.channelId, a.guildId, T);
             else {
                 if (null == a.guildId) return "noop";
@@ -222,7 +225,7 @@ n.d(
                 a.some((e) => e.id === s.id) ||
                 O(s, { method: "page_navigation", isNewTab: !0, focused: !0 });
         },
-        bi: D,
+        bi: b,
         f5: function (e, t) {
             let n = p.A.getTabs().find((t) => t.id === e);
             if (null == n) return;
@@ -252,6 +255,9 @@ n.d(
             null != R({ type: "CHANNEL_TABS_OPEN", location: (0, I.C2)() }, e) &&
                 (0, o.JK)().location.pathname !== g.BVt.FRIENDS &&
                 (0, o.pX)(g.BVt.FRIENDS);
+        },
+        lm: function (e, t) {
+            r.h.dispatch({ type: "CHANNEL_TABS_SAVE_SCROLL_POSITION", key: e, scrollTop: t });
         },
         oZ: function (e) {
             (0, m.Z6)("showCallViewOnJoin") && c.A.getChannel(e)?.isGuildVocal() === !0 && a.A.updateChatOpen(e, !1);
