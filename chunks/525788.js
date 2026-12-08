@@ -22,15 +22,15 @@ var i = n(477900),
     C = n(287809),
     O = n(403362),
     R = n(562153),
-    y = n(806931),
-    L = n(652215),
+    L = n(806931),
+    y = n(652215),
     b = n(792996),
     D = n(552244);
 function v(e, t) {
     switch (e) {
-        case y.lp.ACTIVITY:
+        case L.lp.ACTIVITY:
             return b.intl.formatToPlainString(b.t.TCM94S, { numUsers: t });
-        case y.lp.STREAM:
+        case L.lp.STREAM:
             return b.intl.formatToPlainString(b.t.BR7Tno, { numViewers: t });
         default:
             throw Error("Unknown participant type.");
@@ -118,11 +118,11 @@ n.d(
                 w = (0, d.yK)(
                     [N.A, C.default],
                     () => {
-                        if (l.type === y.lp.STREAM) {
+                        if (l.type === L.lp.STREAM) {
                             let e = N.A.getViewerIds(l.id);
                             return e.length > 0 ? e.map((e) => C.default.getUser(e)).filter(O.Vq) : U;
                         }
-                        return l.type === y.lp.ACTIVITY && l.participants.length > 0
+                        return l.type === L.lp.ACTIVITY && l.participants.length > 0
                             ? Array.from(l.participants)
                                   .map((e) => C.default.getUser(e.userId))
                                   .filter(O.Vq)
@@ -146,7 +146,7 @@ n.d(
                                 e,
                                 async () => {
                                     let { default: e } = await Promise.all([
-                                        n.e(228550),
+                                        n.e(107316),
                                         n.e(790484),
                                         n.e(463317),
                                         n.e(723625),
@@ -215,7 +215,7 @@ n.d(
                         "overflow",
                     )),
                 (0, i.jsx)(g.A, {
-                    section: L.JJy.STREAM_VIEWER_POPOUT,
+                    section: y.JJy.STREAM_VIEWER_POPOUT,
                     children: (0, i.jsx)("div", {
                         onMouseEnter: G,
                         onMouseLeave: x,

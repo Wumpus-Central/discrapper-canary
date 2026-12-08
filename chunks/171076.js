@@ -24,8 +24,8 @@ function C(e) {
 }
 let O = new Map(),
     R = null,
-    y = !1;
-async function L() {
+    L = !1;
+async function y() {
     try {
         return (
             await Promise.all([
@@ -52,7 +52,7 @@ async function L() {
                 n.e(428643),
                 n.e(251400),
                 n.e(630290),
-                n.e(228550),
+                n.e(107316),
                 n.e(60002),
                 n.e(189423),
                 n.e(415695),
@@ -90,7 +90,7 @@ async function L() {
                 n.e(307318),
                 n.e(40791),
                 n.e(358404),
-                n.e(996907),
+                n.e(315249),
                 n.e(428197),
                 n.e(643363),
                 n.e(499273),
@@ -503,7 +503,7 @@ function b(e) {
     O.set(t, s);
 }
 async function D(e) {
-    let t = await L();
+    let t = await y();
     if (!(null == t || g.A.isInputLocked(m.A.getTargetPID())))
         for (let n of t.getNotificationsForChannel(e, T.zb.TEXT)) i.A.updateNotificationStatus(n.id, N.yFH.DISMISSED);
 }
@@ -543,7 +543,7 @@ function M(e) {
 }
 function U(e) {
     let { channelId: t, guildId: n, messageId: i, source: r } = e;
-    (r !== f.B9.AUTOMATIC_CHANNEL_SELECT && ((y = !0), D(t)), b({ channelId: t, guildId: n, messageId: i }));
+    (r !== f.B9.AUTOMATIC_CHANNEL_SELECT && ((L = !0), D(t)), b({ channelId: t, guildId: n, messageId: i }));
 }
 function w(e) {
     let { channelId: t } = e,
@@ -551,14 +551,14 @@ function w(e) {
     (null != n && (clearTimeout(n), O.delete(t)),
         setTimeout(() => {
             let e = A.A.getSelectedChannelId();
-            if ((null == e && (y = !1), null == e || e === t)) return;
+            if ((null == e && (L = !1), null == e || e === t)) return;
             let n = o.A.getChannel(e);
             b({ channelId: e, guildId: n?.getGuildId?.() ?? n?.guild_id ?? null, messageId: null });
         }, 0));
 }
 function G() {
     for (let [e, t] of O) (clearTimeout(t), O.delete(e));
-    y = !1;
+    L = !1;
 }
 function x(e) {
     let { minimized: t } = e;
@@ -589,13 +589,13 @@ async function B(e) {
         null != e && i.A.ackTextChatChannel(e);
         return;
     }
-    let t = await L();
+    let t = await y();
     if (null == t || !p.default.isAnyOverlayRendering()) return;
     let n = A.A.getSelectedChannelId();
     if (null != n && t.hasNotificationForChannel(n)) return;
     let r = null,
         a = t.getMostRecentNotificationChannelId();
-    (null != a ? (r = a) : y || (r = c.Ay.getChannelId() ?? null), null != r && (k(r), D(r)));
+    (null != a ? (r = a) : L || (r = c.Ay.getChannelId() ?? null), null != r && (k(r), D(r)));
 }
 class V extends r.A {
     actions = {

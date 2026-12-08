@@ -1,72 +1,3 @@
-.organizationIcon_wogUjp {
-    border-radius: var(--space-4);
-    height: var(--space-48);
-    width: var(--space-48)
-}
-
-.organization_VYUDYN {
-    align-items: center;
-    background-color: var(--background-mod-subtle);
-    border-radius: var(--radius-lg);
-    display: flex;
-    gap: var(--space-16);
-    padding: var(--space-12)
-}
-
-.organizationDetails_VYUDYN {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    min-width: 0
-}
-
-.organizationMetadata_VYUDYN {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4) var(--space-12)
-}
-
-.organizationMetadataItem_VYUDYN {
-    align-items: center;
-    display: flex;
-    gap: var(--space-4)
-}
-
-.channelLinks_L-VP-S {
-    background-color: var(--background-mod-muted);
-    border-radius: var(--radius-sm);
-    list-style: none;
-    margin: 0;
-    padding: var(--space-16)
-}
-
-.channelLinkItem_L-VP-S,
-.channelLinks_L-VP-S {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-12)
-}
-
-.channelLink_L-VP-S {
-    overflow-wrap: anywhere
-}
-
-.channelName_L-VP-S {
-    align-items: center;
-    display: inline-flex;
-    gap: var(--space-4);
-    vertical-align: bottom
-}
-
-.roles_L5SISO {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-8);
-    list-style: none;
-    margin: 0;
-    padding: 0
-}
-
 .review_L6Iqjn {
     gap: var(--space-24)
 }
@@ -144,4 +75,4 @@
     align-items: center
 }
 
-/*# sourceMappingURL=bd935cad36fefbfe.css.map*/
+/*# sourceMappingURL=ba21e68b22329d73.css.map*/

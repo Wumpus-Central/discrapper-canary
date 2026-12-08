@@ -1,0 +1,321 @@
+.roles_L5SISO {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    list-style: none;
+    margin: 0;
+    padding: 0
+}
+
+.trigger_yG16Pr {
+    align-items: center;
+    display: inline-flex
+}
+
+.management_Yz876C {
+    gap: var(--space-24);
+    margin-top: var(--space-24)
+}
+
+.management_Yz876C,
+.section_Yz876C {
+    display: flex;
+    flex-direction: column
+}
+
+.section_Yz876C,
+.sectionHeader_Yz876C {
+    gap: var(--space-16)
+}
+
+.sectionHeader_Yz876C {
+    align-items: center;
+    display: flex
+}
+
+.sectionHeaderClickable_Yz876C {
+    cursor: pointer
+}
+
+.sectionHeaderText_Yz876C {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0
+}
+
+.header_fVyTY7 {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8);
+    margin-bottom: var(--space-4)
+}
+
+.loader_fVyTY7,
+.unlinkedContent_fVyTY7 {
+    margin-top: var(--space-48)
+}
+
+.gameOrganizationLinkableGames_fVyTY7 {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    margin-top: var(--space-12)
+}
+
+.gameOrganizationLinkableGame_fVyTY7 {
+    align-items: center;
+    background-color: var(--background-mod-muted);
+    border-radius: var(--radius-lg);
+    display: flex;
+    gap: var(--space-16);
+    padding: var(--space-12)
+}
+
+.gameOrganizationGameName_fVyTY7 {
+    flex: 1
+}
+
+.benefitCards_fVyTY7 {
+    list-style: none;
+    margin: var(--space-12) 0 0
+}
+
+.benefitCard_fVyTY7 {
+    background-color: var(--background-mod-muted);
+    border-radius: var(--radius-md);
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 1 209px;
+    flex-direction: column;
+    gap: var(--space-16);
+    min-height: 220px;
+    overflow: hidden;
+    padding: var(--space-16)
+}
+
+.benefitCard_fVyTY7,
+.benefitIllustration_fVyTY7 {
+    max-width: 100%
+}
+
+.benefitText_fVyTY7 {
+    overflow-wrap: anywhere
+}
+
+.streamerModeEnabled_yz0Tww {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center
+}
+
+.userSettingsStreamerModeEnabled_yz0Tww {
+    height: 100%
+}
+
+.streamerModeEnabledBtn_yz0Tww {
+    margin-top: var(--space-24)
+}
+
+.container_J9WkLo {
+    align-items: center;
+    background: linear-gradient(90deg, var(--expressive-gradient-blue-end) 0, var(--expressive-gradient-blue-start) 100%), var(--background-surface-high);
+    border-radius: var(--radius-lg);
+    box-sizing: border-box;
+    container-type: inline-size;
+    display: flex;
+    gap: var(--space-16);
+    justify-content: space-between;
+    min-height: 180px;
+    overflow: clip;
+    padding: var(--space-16) var(--space-16) var(--space-16) calc(var(--space-24) + 4px)
+}
+
+.compact_J9WkLo {
+    padding: var(--space-24)
+}
+
+.content_J9WkLo {
+    max-width: 400px;
+    min-width: 0
+}
+
+.graphic_J9WkLo {
+    flex-shrink: 0;
+    height: 162px;
+    -o-object-fit: contain;
+    object-fit: contain;
+    width: 216px
+}
+
+.animatedGraphic_J9WkLo {
+    flex-shrink: 0;
+    width: 282px
+}
+
+@container (max-width: 560px) {
+
+    .animatedGraphic_J9WkLo,
+    .graphic_J9WkLo {
+        display: none
+    }
+}
+
+.container_W9asu2 {
+    margin-top: 8px
+}
+
+.betaTag_VtZJ9m {
+    display: inline-block;
+    margin-inline-start: 4px;
+    margin-bottom: -2px
+}
+
+.headerContainer_VtZJ9m {
+    margin-bottom: 24px
+}
+
+.descriptionContainer_VtZJ9m {
+    gap: 0
+}
+
+.descriptionContainer_VtZJ9m,
+.settingsRowHeader_VtZJ9m {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    flex-direction: row
+}
+
+.settingsRowHeader_VtZJ9m {
+    gap: 4px
+}
+
+.divider_VtZJ9m {
+    margin: 24px 0
+}
+
+.switchItem_VtZJ9m {
+    margin: 0
+}
+
+.switchItemTextContent_VtZJ9m {
+    display: flex;
+    flex-direction: column;
+    gap: 4px
+}
+
+.setupContainer_VtZJ9m {
+    gap: 12px
+}
+
+.setupContainer_VtZJ9m,
+.setupGroup_VtZJ9m {
+    display: flex;
+    flex-direction: column
+}
+
+.setupGroup_VtZJ9m {
+    gap: 8px
+}
+
+.settingsRowSubsection_VtZJ9m {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    gap: 8px;
+    padding: 8px 12px
+}
+
+.settingsRowSubsectionItem_VtZJ9m {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    gap: 4px;
+    overflow: hidden;
+    white-space: nowrap
+}
+
+.channelContainer_VtZJ9m {
+    align-items: center;
+    gap: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+    white-space: nowrap
+}
+
+.channelIcon_VtZJ9m {
+    margin-inline-end: -3px;
+    margin-bottom: -2px
+}
+
+.setupAutomodButton_VtZJ9m {
+    align-items: center;
+    display: flex;
+    flex-direction: row
+}
+
+.setupAutomodIcon_VtZJ9m {
+    margin-inline-start: 4px
+}
+
+.verificationRoleCard_gtRsYC {
+    background-color: var(--card-background-default);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    margin-top: var(--space-24)
+}
+
+.verificationRoleHeader_gtRsYC {
+    justify-content: space-between;
+    padding: var(--space-16)
+}
+
+.verificationRoleContent_gtRsYC,
+.verificationRoleHeader_gtRsYC {
+    align-items: center;
+    display: flex;
+    flex-direction: row
+}
+
+.verificationRoleContent_gtRsYC {
+    gap: var(--space-16)
+}
+
+.verificationRoleTitleRow_gtRsYC {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-8)
+}
+
+.verificationRoleDivider_gtRsYC {
+    background-color: var(--border-subtle);
+    height: 1px;
+    margin: 0 var(--space-16)
+}
+
+.verificationRoleDetails_gtRsYC {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--space-12) var(--space-16)
+}
+
+.verificationRoleAssigned_gtRsYC {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-12)
+}
+
+.verificationRoleStats_gtRsYC {
+    flex-shrink: 0
+}
+
+/*# sourceMappingURL=5f3ca7d283874a2c.css.map*/

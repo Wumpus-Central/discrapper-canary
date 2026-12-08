@@ -25,15 +25,15 @@ n.d(
     {
         v: function (e) {
             let { frame: t, idle: N, onMouseDown: C, onMouseMove: O, onMouseLeave: R } = e,
-                y = (0, o.h)(t.applicationId),
-                L = (0, p.A)(t),
+                L = (0, o.h)(t.applicationId),
+                y = (0, p.A)(t),
                 b = (0, u.Us)() === g.BRT.POPOUT,
                 { parentAnalyticsLocation: D } = (0, l.Ay)();
             function v() {
-                (L.isShownInCall &&
-                    null != L.channelId &&
-                    null != L.participantId &&
-                    (0, a.A)(L.channelId, L.participantId),
+                (y.isShownInCall &&
+                    null != y.channelId &&
+                    null != y.participantId &&
+                    (0, a.A)(y.channelId, y.participantId),
                     f.A.updateFrameLayoutMode({ frameId: t.id, layoutMode: m.y0.FOCUSED }));
             }
             return (0, i.jsxs)("div", {
@@ -46,7 +46,7 @@ n.d(
                         className: S.K1,
                         children: (0, i.jsx)(E.X, {
                             idle: N,
-                            title: y?.name ?? "",
+                            title: L?.name ?? "",
                             onJumpToChannel: async function () {
                                 if (t.intent !== m.sV.INLINE) return void v();
                                 let { returnToConjureFrameSurface: e } = await Promise.all([
@@ -71,7 +71,7 @@ n.d(
                                     n.e(428643),
                                     n.e(251400),
                                     n.e(630290),
-                                    n.e(228550),
+                                    n.e(107316),
                                     n.e(60002),
                                     n.e(189423),
                                     n.e(715867),
@@ -96,7 +96,7 @@ n.d(
                                     n.e(307318),
                                     n.e(40791),
                                     n.e(358404),
-                                    n.e(996907),
+                                    n.e(315249),
                                     n.e(428197),
                                     n.e(303932),
                                     n.e(759699),
