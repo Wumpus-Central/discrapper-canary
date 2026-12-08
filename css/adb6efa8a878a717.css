@@ -69,17 +69,6 @@
     gap: var(--space-8)
 }
 
-.filterSortOption_4L5sf6 {
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    margin-bottom: 0;
-    padding: var(--space-8) !important
-}
-
-.filterSortOption_4L5sf6:hover {
-    background-color: var(--background-mod-subtle)
-}
-
 .container_AR-I8- {
     align-items: center;
     background-image: linear-gradient(0deg, #15193c, #000 33%);
@@ -561,4 +550,4 @@
     display: none
 }
 
-/*# sourceMappingURL=840cd1942da29409.css.map*/
+/*# sourceMappingURL=adb6efa8a878a717.css.map*/
