@@ -53,6 +53,20 @@
     scroll-behavior: auto
 }
 
+.fadeLeft_mmRDkt,
+.fadeRight_mmRDkt {
+    -webkit-mask-image: linear-gradient(to right, transparent, var(--background-base-low) var(--custom-carousel-fade-left, 0), var(--background-base-low) calc(100% - var(--custom-carousel-fade-right, 0px)), transparent);
+    mask-image: linear-gradient(to right, transparent, var(--background-base-low) var(--custom-carousel-fade-left, 0), var(--background-base-low) calc(100% - var(--custom-carousel-fade-right, 0px)), transparent)
+}
+
+.fadeLeft_mmRDkt {
+    --custom-carousel-fade-left: var(--space-40)
+}
+
+.fadeRight_mmRDkt {
+    --custom-carousel-fade-right: var(--space-40)
+}
+
 .dragging_mmRDkt {
     cursor: grabbing;
     scroll-behavior: auto;
@@ -183,4 +197,4 @@
     text-align: center
 }
 
-/*# sourceMappingURL=45666a50fc2a93b7.css.map*/
+/*# sourceMappingURL=4406ce55e98e0fcb.css.map*/
