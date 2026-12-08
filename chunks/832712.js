@@ -25,7 +25,15 @@ n.d(
             updateGuildNotificationSettings(e, t, n, i) {
                 let r = (0, d.CP)(e);
                 (l.A.saveUserGuildSettings(e, t),
-                    s.h.dispatch({ type: "USER_GUILD_SETTINGS_GUILD_UPDATE", guildId: e, settings: t }),
+                    s.h.dispatch({
+                        type: "USER_GUILD_SETTINGS_GUILD_UPDATE",
+                        guildId: e,
+                        settings: null != t.muted && void 0 === t.mute_config ? { ...t, mute_config: null } : t,
+                    }));
+                let c = o.Ay.isMuted(e);
+                ("boolean" == typeof t.muted &&
+                    c !== r.guild_is_muted &&
+                    a.O.announce(A.intl.string(c ? A.t["0Q67BD"] : A.t.Vtxuz2), "polite"),
                     (0, d.Sq)(e, t, r, n, i));
             },
             updateGuildAndChannelNotificationSettings(e, t, n, i) {
