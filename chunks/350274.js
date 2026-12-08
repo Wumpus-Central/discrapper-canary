@@ -13,7 +13,7 @@ var o = a(477900),
     p = a(646514);
 (a(134528), a(947204));
 var m = a(941861);
-function y(e) {
+function h(e) {
     var l;
     let a,
         t,
@@ -41,7 +41,7 @@ function y(e) {
         { style: b, predicted: { ratio: c, width: u ?? ("number" == typeof i ? i * c : void 0) }, measured: d }
     );
 }
-function h(e, l, a) {
+function y(e, l, a) {
     let t = l.width / l.height / e;
     return ("crop" === a ? t < 1 : t >= 1) ? 1 : t;
 }
@@ -168,14 +168,14 @@ function I(e) {
                 c,
                 b,
                 { asset: p, fit: m, anchor: g, padColor: V, pixelRatio: j } = e,
-                { style: C, predicted: S, measured: w } = y(e),
+                { style: C, predicted: S, measured: w } = h(e),
                 k = w?.ratio ?? S.ratio,
                 I = w?.width ?? S.width,
                 T =
                     null == k
                         ? void 0
                         : ((l = (function (e, l, a, t) {
-                              let o = h(e, l, a),
+                              let o = y(e, l, a),
                                   n = (o * e * l.height) / l.width,
                                   { x: i, y: s } = v[t],
                                   r = (1 - o) * i,
@@ -226,12 +226,12 @@ function I(e) {
                 },
                 mediaRect: T?.mediaRect,
                 padRects: "pad" === m && "transparent" !== V && null != T ? T.padRects : [],
-                mediaPixelWidth: null == I || null == k ? void 0 : I * h(k, p, m),
+                mediaPixelWidth: null == I || null == k ? void 0 : I * y(k, p, m),
             };
         })({ ...ea, anchor: D, padColor: E }),
         eo = (function (e) {
             let { asset: l, fit: a, pixelRatio: t, canMeasure: o = !0, usePlainPoster: n = !1 } = e,
-                { predicted: i, measured: s } = y(e),
+                { predicted: i, measured: s } = h(e),
                 r = { url: l.posterUrl, isProxy: !1 };
             if (n) return r;
             if (null == s && o) return { url: void 0, isProxy: !1 };
@@ -245,7 +245,7 @@ function I(e) {
                 if (t < 1 || t > 4096) return;
                 let o = new URLSearchParams({ width: String(a), height: String(t) });
                 return `${e.posterUrl}${e.posterUrl.includes("?") ? "&" : "?"}${o}`;
-            })(l, u * h(d, l, a) * t);
+            })(l, u * y(d, l, a) * t);
             return null == c ? r : { url: c, isProxy: !0 };
         })({ ...ea, canMeasure: "u" > typeof ResizeObserver, usePlainPoster: Y === p });
     ((l = q),
@@ -384,7 +384,19 @@ let T = {
         },
     ],
     hevcUrl:
-        "https://cdn.discordapp.com/assets/content/a001ecb0f314f7463daa5fbfcbc03f1d25710de4470817ca596f354be206a2f1.mp4",
+        "https://cdn.discordapp.com/assets/content/cf410807522024ddb1d0d5724ed37879d38da8949f2ecd9a227f9d968176afc4.mp4",
+    maskedVideoSizes: [
+        {
+            url: "https://cdn.discordapp.com/assets/content/cf9bc99c2a5be91d0726dbea78714252e0ffbe147048cce238cd7472962a7fab.mp4",
+            width: 480,
+            height: 480,
+        },
+        {
+            url: "https://cdn.discordapp.com/assets/content/a6b515aa644d1c1dadd825e4946c13b5ee5e9203e907b0090b74e80692fe58b1.mp4",
+            width: 720,
+            height: 720,
+        },
+    ],
 };
 function A(e) {
     return (0, o.jsx)(I, { ...e, asset: T });
@@ -396,7 +408,7 @@ let D = "token",
     L = Object.values(t);
 function N(e) {
     let { Animation: l, ...a } = e,
-        { fit: t, autoPlay: i, loop: m, paused: y, pauseWhenOffscreen: h } = a,
+        { fit: t, autoPlay: i, loop: m, paused: h, pauseWhenOffscreen: y } = a,
         { asset: v } = l,
         f = a.anchor === E ? void 0 : a.anchor,
         x = (function (e) {
@@ -487,8 +499,8 @@ function N(e) {
                             padColor: x,
                             autoPlay: i,
                             loop: m,
-                            paused: y,
-                            pauseWhenOffscreen: h,
+                            paused: h,
+                            pauseWhenOffscreen: y,
                             className: a.showBoxEdge ? M.H : void 0,
                             "aria-label": `${v.name} animation`,
                         },
@@ -783,9 +795,9 @@ function em(e) {
         })),
             "right" === e && (m = eu.A.Direction.HORIZONTAL_REVERSE));
     } else null != i && (a = i);
-    let y = !0;
+    let h = !0;
     return (
-        t === ed.Z.Types.PRIMARY && (y = !1),
+        t === ed.Z.Types.PRIMARY && (h = !1),
         (0, o.jsx)(ed.Z, {
             className: s()(ep.RJ, r),
             type: t,
@@ -800,13 +812,13 @@ function em(e) {
                             null != u && "" !== u
                                 ? (0, o.jsx)(eb.z, {
                                       "data-migration-pending": !0,
-                                      className: s()(ep.$G, { [ep.vV]: y }),
+                                      className: s()(ep.$G, { [ep.vV]: h }),
                                       children: u,
                                   })
                                 : null,
                             (0, o.jsx)(ec.a, {
                                 "data-migration-pending": !0,
-                                className: s()(ep.Vz, { [ep.vV]: y }),
+                                className: s()(ep.Vz, { [ep.vV]: h }),
                                 children: c,
                             }),
                             a,
@@ -818,7 +830,7 @@ function em(e) {
     );
 }
 em.Types = ed.Z.Types;
-let ey = {
+let eh = {
     title: "Form Components",
     stories: [
         {
@@ -895,7 +907,7 @@ let ey = {
         },
     ],
 };
-var eh = a(22231),
+var ey = a(22231),
     ev = a(366605),
     ef = a(624479),
     ex = a(625903),
@@ -924,8 +936,8 @@ let ek = {
                         showShortcuts: c,
                         showSubtext: p,
                         showDisabledItems: m,
-                        showColoredItems: y,
-                        showLoading: h,
+                        showColoredItems: h,
+                        showLoading: y,
                         showTrailingIndicator: v,
                         dangerItemColor: f,
                     } = e,
@@ -954,8 +966,8 @@ let ek = {
                                         (0, o.jsx)(eS.Dr, {
                                             id: "edit",
                                             label: "Edit Message",
-                                            icon: u ? eh.PencilIcon : void 0,
-                                            leadingAccessory: u ? { type: "icon", icon: eh.PencilIcon } : void 0,
+                                            icon: u ? ey.PencilIcon : void 0,
+                                            leadingAccessory: u ? { type: "icon", icon: ey.PencilIcon } : void 0,
                                             shortcut: c ? "\u2318E" : void 0,
                                             action: () => {},
                                         }),
@@ -966,7 +978,7 @@ let ek = {
                                             leadingAccessory: u ? { type: "icon", icon: ev.PinIcon } : void 0,
                                             subtext: p ? "Pin this message to the channel" : void 0,
                                             badge: "beta",
-                                            loading: h,
+                                            loading: y,
                                             action: () => {},
                                         }),
                                         (0, o.jsx)(eS.Dr, {
@@ -986,7 +998,7 @@ let ek = {
                                                 disabled: !0,
                                                 action: () => {},
                                             }),
-                                        y &&
+                                        h &&
                                             (0, o.jsxs)(o.Fragment, {
                                                 children: [
                                                     (0, o.jsx)(eS.bX, {}),
@@ -1551,7 +1563,7 @@ let eU = [
                     ...u
                 } = e,
                 [b, p] = n.useState("blue"),
-                [m, y] = n.useState(["blue"]);
+                [m, h] = n.useState(["blue"]);
             return (0, o.jsxs)(c.B, {
                 gap: 24,
                 children: [
@@ -1571,7 +1583,7 @@ let eU = [
                         ...u,
                         multi: !0,
                         value: m,
-                        onChange: y,
+                        onChange: h,
                         options: eU,
                         placeholder: l,
                         isDisabled: a,
@@ -1757,7 +1769,7 @@ let eK = [
                     },
                 ],
             },
-            ey,
+            eh,
             ek,
             { title: "Stacked Avatars", stories: [eO] },
             { title: "Stacked Guild Icons", stories: [e$] },
@@ -2137,7 +2149,7 @@ function lm() {
         ],
     });
 }
-function ly() {
+function lh() {
     let [e, l] = n.useState("mentions");
     return (0, o.jsx)(c.B, {
         gap: 16,
@@ -2154,7 +2166,7 @@ function ly() {
         }),
     });
 }
-function lh() {
+function ly() {
     let [e, l] = n.useState(!0),
         [a, t] = n.useState(!1);
     return (0, o.jsxs)(c.B, {
@@ -2178,8 +2190,8 @@ function lh() {
 }
 let lv = [
         { id: "account", label: "Account", icon: la.ClydeIcon, panel: () => (0, o.jsx)(lm, {}) },
-        { id: "notifications", label: "Notifications", count: 10, panel: () => (0, o.jsx)(ly, {}) },
-        { id: "privacy", label: "Privacy", panel: () => (0, o.jsx)(lh, {}) },
+        { id: "notifications", label: "Notifications", count: 10, panel: () => (0, o.jsx)(lh, {}) },
+        { id: "privacy", label: "Privacy", panel: () => (0, o.jsx)(ly, {}) },
     ],
     lf = {
         title: "Tabs",
@@ -2353,7 +2365,7 @@ let lA = {
                     m = n.useCallback(() => {
                         u(!1);
                     }, []),
-                    y = n.useCallback(() => {
+                    h = n.useCallback(() => {
                         u((e) => !e);
                     }, []);
                 return (0, o.jsxs)(c.B, {
@@ -2396,7 +2408,7 @@ let lA = {
                                     variant: "primary",
                                     size: "sm",
                                     text: "Toggle",
-                                    onClick: y,
+                                    onClick: h,
                                     disabled: t,
                                 }),
                             ],
@@ -2440,7 +2452,7 @@ let lD = {
                         withMixedDisabledOptions: u,
                     } = e,
                     [p, m] = n.useState(["option1"]),
-                    y = n.useMemo(
+                    h = n.useMemo(
                         () =>
                             [
                                 {
@@ -2481,23 +2493,23 @@ let lD = {
                             ].slice(0, Math.max(1, Math.min(5, a))),
                         [a, i, s, r, u],
                     ),
-                    h = n.useCallback((e) => {
+                    y = n.useCallback((e) => {
                         m(e);
                     }, []),
                     v = n.useCallback(() => {
-                        m(y.map((e) => e.value));
-                    }, [y]),
+                        m(h.map((e) => e.value));
+                    }, [h]),
                     f = n.useCallback(() => {
                         m([]);
                     }, []),
                     x = n.useCallback(() => {
-                        y.length > 0 && m([y[0].value]);
-                    }, [y]);
+                        h.length > 0 && m([h[0].value]);
+                    }, [h]);
                 return (0, o.jsxs)(c.B, {
                     direction: "vertical",
                     gap: "md",
                     children: [
-                        (0, o.jsx)(lM.$, { selectedValues: p, label: t, onChange: h, options: y, disabled: l }),
+                        (0, o.jsx)(lM.$, { selectedValues: p, label: t, onChange: y, options: h, disabled: l }),
                         (0, o.jsxs)(d.E, {
                             variant: "body-sm/normal",
                             children: ["Current selection: ", p.length > 0 ? p.join(", ") : "None"],
@@ -2511,14 +2523,14 @@ let lD = {
                                     size: "sm",
                                     text: "Select All",
                                     onClick: v,
-                                    disabled: l || 0 === y.length,
+                                    disabled: l || 0 === h.length,
                                 }),
                                 (0, o.jsx)(b.$, {
                                     variant: "secondary",
                                     size: "sm",
                                     text: "Select First",
                                     onClick: x,
-                                    disabled: l || 0 === y.length,
+                                    disabled: l || 0 === h.length,
                                 }),
                                 (0, o.jsx)(b.$, {
                                     variant: "primary",
@@ -2690,10 +2702,10 @@ let lH = {
                     m = n.useCallback(() => {
                         u(null);
                     }, []),
-                    y = n.useCallback(() => {
+                    h = n.useCallback(() => {
                         u((0, lx.Ec)((0, lx.Xj)()));
                     }, []),
-                    h = n.useCallback(() => {
+                    y = n.useCallback(() => {
                         u((0, lg._U)("2024-12-25"));
                     }, []);
                 return lw("CalendarStory")
@@ -2728,14 +2740,14 @@ let lH = {
                                           variant: "secondary",
                                           size: "sm",
                                           text: "Set Today",
-                                          onClick: y,
+                                          onClick: h,
                                           disabled: i,
                                       }),
                                       (0, o.jsx)(b.$, {
                                           variant: "secondary",
                                           size: "sm",
                                           text: "Set Dec 25",
-                                          onClick: h,
+                                          onClick: y,
                                           disabled: i,
                                       }),
                                   ],
@@ -2789,13 +2801,13 @@ function l7(e) {
             className: b,
             "aria-label": p,
         } = e,
-        { i18n: m, locale: y } = (0, l2.G9)(),
-        h = l?.start ?? null,
-        [v, f] = n.useState(h);
+        { i18n: m, locale: h } = (0, l2.G9)(),
+        y = l?.start ?? null,
+        [v, f] = n.useState(y);
     return (
         n.useEffect(() => {
-            f(h);
-        }, [h]),
+            f(y);
+        }, [y]),
         (0, o.jsx)(l4._e, {
             value: l,
             focusedValue: v,
@@ -2830,7 +2842,7 @@ function l7(e) {
                                         let t = e.state.visibleRange.start
                                             .add({ months: a })
                                             .toDate(e.state.timeZone)
-                                            .toLocaleDateString(y, {
+                                            .toLocaleDateString(h, {
                                                 month: "long",
                                                 year: "numeric",
                                                 timeZone: e.state.timeZone,
@@ -2879,8 +2891,8 @@ function ae(e) {
         } = e,
         { i18n: p } = (0, l2.G9)(),
         { fieldProps: m } = (0, lJ.n)(b),
-        { disabled: y, errorMessage: h, required: v = !1 } = m,
-        f = { hasError: null != h && "" !== h },
+        { disabled: h, errorMessage: y, required: v = !1 } = m,
+        f = { hasError: null != y && "" !== y },
         {
             refs: x,
             floatingStyles: g,
@@ -2917,7 +2929,7 @@ function ae(e) {
                     "aria-errormessage": e.errorMessageId,
                     value: l,
                     onChange: T,
-                    isDisabled: y,
+                    isDisabled: h,
                     isRequired: v,
                     minValue: t,
                     maxValue: n,
@@ -2975,7 +2987,7 @@ function ae(e) {
                                             onChange: T,
                                             minValue: t,
                                             maxValue: n,
-                                            isDisabled: y,
+                                            isDisabled: h,
                                             visibleMonths: 2,
                                         }),
                                     }),
@@ -3004,13 +3016,13 @@ let al = {
                     m = n.useCallback(() => {
                         u(null);
                     }, []),
-                    y = n.useCallback(() => {
+                    h = n.useCallback(() => {
                         let e = (0, lx.Ec)((0, lx.Xj)());
                         u({ start: e, end: e.add({ days: 7 }) });
                     }, []),
-                    h = (0, lx.Ec)((0, lx.Xj)()),
-                    v = r ? h.subtract({ weeks: 1 }) : void 0,
-                    f = r ? h.add({ weeks: 2 }) : void 0;
+                    y = (0, lx.Ec)((0, lx.Xj)()),
+                    v = r ? y.subtract({ weeks: 1 }) : void 0,
+                    f = r ? y.add({ weeks: 2 }) : void 0;
                 return lw("DateRangePickerStory")
                     ? (0, o.jsxs)(c.B, {
                           direction: "vertical",
@@ -3048,7 +3060,7 @@ let al = {
                                           variant: "secondary",
                                           size: "sm",
                                           text: "This Week",
-                                          onClick: y,
+                                          onClick: h,
                                           disabled: i,
                                       }),
                                   ],
@@ -3304,15 +3316,15 @@ let ac = {
 var ab = a(520923),
     ap = a(318254),
     am = a(780338),
-    ay = a(340975);
-function ah(e) {
+    ah = a(340975);
+function ay(e) {
     return "status" === e.variant;
 }
 function av(e) {
     return "promotion" === e.variant;
 }
 function af(e) {
-    return ah(e) && "connected" === e.type;
+    return ay(e) && "connected" === e.type;
 }
 function ax(e) {
     return "" !== e.primaryAction;
@@ -3325,8 +3337,8 @@ function aV(e) {
 }
 function aj(e) {
     let { config: l } = e,
-        a = null != (0, ay.XP)(),
-        t = (0, ay.dR)();
+        a = null != (0, ah.XP)(),
+        t = (0, ah.dR)();
     return (0, o.jsxs)(c.B, {
         gap: 4,
         children: [
@@ -3346,9 +3358,9 @@ function aj(e) {
                         text: a ? "Update in app" : "Enable in app",
                         variant: "primary",
                         size: "sm",
-                        onClick: () => (0, ay.nh)(l),
+                        onClick: () => (0, ah.nh)(l),
                     }),
-                    a ? (0, o.jsx)(b.$, { text: "Disable", variant: "secondary", size: "sm", onClick: ay.aL }) : null,
+                    a ? (0, o.jsx)(b.$, { text: "Disable", variant: "secondary", size: "sm", onClick: ah.aL }) : null,
                 ],
             }),
             (0, o.jsxs)(c.B, {
@@ -3366,7 +3378,7 @@ function aj(e) {
                         variant: "secondary",
                         size: "sm",
                         disabled: t,
-                        onClick: () => (0, ay.nb)(l),
+                        onClick: () => (0, ah.nb)(l),
                     }),
                     a
                         ? (0, o.jsx)(b.$, {
@@ -3374,7 +3386,7 @@ function aj(e) {
                               variant: "secondary",
                               size: "sm",
                               disabled: t,
-                              onClick: ay.MF,
+                              onClick: ah.MF,
                           })
                         : null,
                 ],
@@ -3544,7 +3556,7 @@ let aT = [
             hint: "Only critical banners can turn this off.",
             type: "boolean",
             defaultValue: !0,
-            isVisible: (e) => ah(e) && "critical" === e.type,
+            isVisible: (e) => ay(e) && "critical" === e.type,
         },
         primaryAction: { label: "Primary button", hint: "Leave empty for no buttons.", type: "text", defaultValue: "" },
         primaryActionIcon: { label: "Primary button icon", type: "boolean", defaultValue: !1, isVisible: ax },
@@ -3880,7 +3892,7 @@ let aY = [
                 component: function (e) {
                     let { error: l, layout: a, maxRows: t, multiline: i, showAccessory: s, size: r, ...u } = e,
                         [p, m] = n.useState("Name"),
-                        [y, h] = n.useState(null),
+                        [h, y] = n.useState(null),
                         [v, f] = n.useState(0),
                         x = (0, o.jsx)(aW.w, {
                             ...u,
@@ -3889,7 +3901,7 @@ let aY = [
                             maxRows: i ? t : void 0,
                             multiline: i,
                             onChange: m,
-                            onCommit: h,
+                            onCommit: y,
                             size: "content" === r ? void 0 : r,
                             trailing: s
                                 ? {
@@ -3952,7 +3964,7 @@ let aY = [
                             (0, o.jsx)(d.E, {
                                 variant: "body-sm/normal",
                                 role: "status",
-                                children: null == y ? "No commits" : `Last committed value: ${JSON.stringify(y)}`,
+                                children: null == h ? "No commits" : `Last committed value: ${JSON.stringify(h)}`,
                             }),
                             s
                                 ? (0, o.jsxs)(d.E, { variant: "body-sm/normal", children: ["Accessory clicks: ", v] })
@@ -4045,7 +4057,7 @@ let aY = [
                             successMessage: p,
                             showCharacterCount: m,
                         } = e,
-                        y = {
+                        h = {
                             label: l,
                             hideLabel: a,
                             description: t,
@@ -4065,21 +4077,21 @@ let aY = [
                             (0, o.jsxs)(aa.n, {
                                 label: "Text Input",
                                 children: [
-                                    (0, o.jsx)(eX.k, { ...y }),
-                                    (0, o.jsx)(eX.k, { ...y, clearable: !0 }),
+                                    (0, o.jsx)(eX.k, { ...h }),
+                                    (0, o.jsx)(eX.k, { ...h, clearable: !0 }),
                                     (0, o.jsx)(eX.k, {
-                                        ...y,
+                                        ...h,
                                         leading: { icon: aF.AtIcon, onClick: G.tE, "aria-label": "At" },
                                     }),
-                                    (0, o.jsx)(eX.k, { ...y, leading: aF.AtIcon }),
-                                    (0, o.jsx)(eX.k, { ...y, leading: "https://discord.gg/" }),
+                                    (0, o.jsx)(eX.k, { ...h, leading: aF.AtIcon }),
+                                    (0, o.jsx)(eX.k, { ...h, leading: "https://discord.gg/" }),
                                     (0, o.jsx)(eX.k, {
-                                        ...y,
+                                        ...h,
                                         trailing: { icon: aF.AtIcon, onClick: G.tE, "aria-label": "At" },
                                     }),
-                                    (0, o.jsx)(eX.k, { ...y, trailing: aF.AtIcon }),
+                                    (0, o.jsx)(eX.k, { ...h, trailing: aF.AtIcon }),
                                     (0, o.jsx)(eX.k, {
-                                        ...y,
+                                        ...h,
                                         leading: { type: "tags", label: "Tags", items: aY.slice(0, 3) },
                                     }),
                                 ],
@@ -4099,7 +4111,7 @@ let aY = [
                                 ],
                             }),
                             (0, o.jsx)(a_.c, {}),
-                            (0, o.jsx)(aa.n, { label: "Text Area", children: (0, o.jsx)(aU.f, { ...y }) }),
+                            (0, o.jsx)(aa.n, { label: "Text Area", children: (0, o.jsx)(aU.f, { ...h }) }),
                         ],
                     });
                 },
@@ -4180,7 +4192,7 @@ function to(e) {
         } = e,
         [c, b] = n.useState("intro"),
         [p, m] = n.useState(!1),
-        [y, h] = n.useState(!1),
+        [h, y] = n.useState(!1),
         [v, f] = n.useState(!1),
         [x, g] = n.useState(null),
         V = n.useCallback(async () => {
@@ -4250,9 +4262,9 @@ function to(e) {
                     subtitle: "Enter your passcode to complete the radness verification process.",
                     notice: x ?? void 0,
                 },
-                body: (0, o.jsx)(tt, { setIsPasscodeValid: h }),
+                body: (0, o.jsx)(tt, { setIsPasscodeValid: y }),
                 nextButtonProps: { text: "Verify passcode" },
-                nextEnabled: y,
+                nextEnabled: h,
             },
         ],
         S = C.slice(1).map((e) => e.stepKey);
@@ -4874,8 +4886,8 @@ var ti = a(249686),
     tb = a(31188),
     tp = a(916845),
     tm = a(627330),
-    ty = a(489387);
-function th(e) {
+    th = a(489387);
+function ty(e) {
     let {
             steps: l,
             caretConfig: a = { align: "center" },
@@ -4887,17 +4899,17 @@ function th(e) {
             position: p,
             ...m
         } = e,
-        [y, h] = n.useState(0);
+        [h, y] = n.useState(0);
     (n.useEffect(() => {
-        c && h(0);
+        c && y(0);
     }, [c]),
         n.useEffect(() => {
-            i?.(y);
-        }, [y, i]));
-    let v = l[y],
-        f = y + 1 === l.length,
+            i?.(h);
+        }, [h, i]));
+    let v = l[h],
+        f = h + 1 === l.length,
         x = n.useCallback(() => {
-            (v?.onCta?.(), f ? r?.() : h((e) => e + 1));
+            (v?.onCta?.(), f ? r?.() : y((e) => e + 1));
         }, [v, f, r]),
         g = n.useCallback(() => {
             r?.();
@@ -4933,7 +4945,7 @@ function th(e) {
                 (0, o.jsx)(tp.q, { onClick: V, variant: null != v.gradientColor ? "color-mix" : void 0 }),
                 null != v.graphic &&
                     (0, o.jsx)("div", {
-                        className: s()(ty.graphic, { [ty[`graphic--${t}`]]: null != t }),
+                        className: s()(th.graphic, { [th[`graphic--${t}`]]: null != t }),
                         children: (0, o.jsx)(tu.v, {
                             ...v.graphic,
                             aspectRatio: v.graphic.aspectRatio ?? ("sm" === t ? "2/1" : "16/9"),
@@ -4941,15 +4953,15 @@ function th(e) {
                     }),
                 (0, o.jsx)(tm.D, { title: v.title, body: v.body, badge: v.badge, textLink: v.textLink }),
                 (0, o.jsx)("div", {
-                    className: ty.actionBar,
+                    className: th.actionBar,
                     children: (0, o.jsxs)("div", {
-                        className: ty.multistepActionLayout,
+                        className: th.multistepActionLayout,
                         children: [
                             (0, o.jsx)(d.E, {
                                 variant: "body-xs/normal",
-                                className: ty.multistepIndicator,
+                                className: th.multistepIndicator,
                                 children: a$.intl.formatToPlainString(a$.t.rO31eY, {
-                                    count: y + 1,
+                                    count: h + 1,
                                     totalSteps: l.length,
                                 }),
                             }),
@@ -4983,7 +4995,7 @@ let tf = {
                         ...c
                     } = e,
                     [p, m] = n.useState(!1),
-                    y = n.useRef(null);
+                    h = n.useRef(null);
                 return (0, o.jsxs)("div", {
                     style: { display: "flex", justifyContent: "center", alignItems: "center", minHeight: "400px" },
                     children: [
@@ -4995,7 +5007,7 @@ let tf = {
                                 size: d,
                                 align: r,
                                 alignmentStrategy: s,
-                                targetElementRef: y,
+                                targetElementRef: h,
                                 shouldShow: p,
                                 onRequestClose: () => m(!1),
                                 graphic: l
@@ -5018,7 +5030,7 @@ let tf = {
                         (0, o.jsx)(b.$, {
                             variant: "primary",
                             text: "Toggle Popover",
-                            buttonRef: y,
+                            buttonRef: h,
                             onClick: () => m(!p),
                         }),
                     ],
@@ -5194,7 +5206,7 @@ let tf = {
                 return (0, o.jsxs)("div", {
                     children: [
                         (0, o.jsx)(
-                            th,
+                            ty,
                             {
                                 ...a,
                                 targetElementRef: s,
@@ -5283,7 +5295,7 @@ let tg = {
                             withMixedDisabledOptions: u,
                         } = e,
                         [p, m] = n.useState("option1"),
-                        y = n.useMemo(
+                        h = n.useMemo(
                             () =>
                                 [
                                     {
@@ -5324,15 +5336,15 @@ let tg = {
                                 ].slice(0, Math.max(1, Math.min(5, a))),
                             [a, i, s, r, u],
                         ),
-                        h = n.useCallback((e) => {
+                        y = n.useCallback((e) => {
                             m(e);
                         }, []),
                         v = n.useCallback(() => {
-                            y.length > 0 && m(y[0].value);
-                        }, [y]),
+                            h.length > 0 && m(h[0].value);
+                        }, [h]),
                         f = n.useCallback(() => {
-                            y.length > 0 && m(y[y.length - 1].value);
-                        }, [y]),
+                            h.length > 0 && m(h[h.length - 1].value);
+                        }, [h]),
                         x = n.useCallback(() => {
                             m(void 0);
                         }, []);
@@ -5340,7 +5352,7 @@ let tg = {
                         direction: "vertical",
                         gap: "md",
                         children: [
-                            (0, o.jsx)(lb.z, { value: p, label: t, onChange: h, options: y, disabled: l }),
+                            (0, o.jsx)(lb.z, { value: p, label: t, onChange: y, options: h, disabled: l }),
                             (0, o.jsxs)(d.E, {
                                 variant: "body-sm/normal",
                                 children: ["Current selection: ", "string" == typeof p && "" !== p ? p : "None"],
@@ -5354,14 +5366,14 @@ let tg = {
                                         size: "sm",
                                         text: "Select First",
                                         onClick: v,
-                                        disabled: l || 0 === y.length,
+                                        disabled: l || 0 === h.length,
                                     }),
                                     (0, o.jsx)(b.$, {
                                         variant: "secondary",
                                         size: "sm",
                                         text: "Select Last",
                                         onClick: f,
-                                        disabled: l || 0 === y.length,
+                                        disabled: l || 0 === h.length,
                                     }),
                                     (0, o.jsx)(b.$, {
                                         variant: "primary",
@@ -5430,7 +5442,7 @@ let tg = {
                                 "This component is experimental and only available behind the 2025-10-mana-date-inputs experiment. Do not use this in production yet.",
                             role: "none",
                         });
-                    function y(e) {
+                    function h(e) {
                         return null == e ? "None" : (0, lV.default)(e.toDate((0, lx.Xj)()), "MMMM d, yyyy");
                     }
                     return (0, o.jsxs)(c.B, {
@@ -5450,7 +5462,7 @@ let tg = {
                                 variant: "body-sm/normal",
                                 children: [
                                     "Selected range: ",
-                                    null != i ? `${y(i.start)} \u{2013} ${y(i.end)}` : "None",
+                                    null != i ? `${h(i.start)} \u{2013} ${h(i.end)}` : "None",
                                 ],
                             }),
                             (0, o.jsxs)(c.B, {
@@ -5677,7 +5689,7 @@ let tM = [
                             placeholder: p,
                             ...m
                         } = e,
-                        { required: y, disabled: h } = m,
+                        { required: h, disabled: y } = m,
                         v = tR(c, m.asyncOptions, b),
                         [f, x] = n.useState(null);
                     return (0, o.jsxs)(tT.iS, {
@@ -5691,8 +5703,8 @@ let tM = [
                                 label: a,
                                 hideLabel: t,
                                 placeholder: p,
-                                required: y,
-                                disabled: h,
+                                required: h,
+                                disabled: y,
                                 description: i,
                                 helperText: s,
                                 errorMessage: r,
@@ -5966,7 +5978,7 @@ let tF = [
                         m = n.useCallback(() => {
                             u(r);
                         }, [r]),
-                        y = (0, o.jsx)(tG.C, {
+                        h = (0, o.jsx)(tG.C, {
                             label: "Character attributes",
                             disabled: l,
                             layout: t,
@@ -5974,13 +5986,13 @@ let tF = [
                             items: d,
                             onRemove: a ? p : void 0,
                         }),
-                        h = a && (0, o.jsx)(b.$, { disabled: d.length === r.length, text: "Reset", onClick: m });
+                        y = a && (0, o.jsx)(b.$, { disabled: d.length === r.length, text: "Reset", onClick: m });
                     return "inline" === t
                         ? (0, o.jsxs)(c.B, {
                               gap: 24,
-                              children: [(0, o.jsx)("div", { style: { display: "flex", gap: 4 }, children: y }), h],
+                              children: [(0, o.jsx)("div", { style: { display: "flex", gap: 4 }, children: h }), y],
                           })
-                        : (0, o.jsxs)(c.B, { gap: 24, children: [y, h] });
+                        : (0, o.jsxs)(c.B, { gap: 24, children: [h, y] });
                 },
                 controls: {
                     disabled: { label: "Disabled", type: "boolean", defaultValue: !1 },
@@ -6243,8 +6255,8 @@ let t6 = {
                         customOffset: c,
                         delay: p,
                         spacing: m,
-                        forceOpen: y,
-                        ...h
+                        forceOpen: h,
+                        ...y
                     } = e,
                     v = n.useMemo(() => {
                         if ("center" !== u && null != u)
@@ -6262,8 +6274,8 @@ let t6 = {
                     caretConfig: v,
                     asset: f,
                     assetSize: i,
-                    forceOpen: y,
-                    ...h,
+                    forceOpen: h,
+                    ...y,
                     children: (0, o.jsx)(b.$, { variant: "primary", text: "Hover me (rich)" }),
                 });
             },
@@ -6461,8 +6473,8 @@ let oe = {
                                         ctaLoading: u,
                                         role: p,
                                     } = e,
-                                    [m, y] = n.useState(!1),
-                                    h = t
+                                    [m, h] = n.useState(!1),
+                                    y = t
                                         ? a$.intl.format(a$.t.MOIaNd, {
                                               keyboardNavArticle: "https://support.discord.com",
                                           })
@@ -6474,15 +6486,15 @@ let oe = {
                                               text: "Reset dismissed notice",
                                               variant: "secondary",
                                               size: "sm",
-                                              onClick: () => y(!1),
+                                              onClick: () => h(!1),
                                           }),
                                       })
                                     : (0, o.jsx)(lC.w, {
                                           type: l,
                                           hidden: i,
-                                          message: h,
+                                          message: y,
                                           title: "" === s ? void 0 : s,
-                                          onDismiss: r ? () => y(!0) : void 0,
+                                          onDismiss: r ? () => h(!0) : void 0,
                                           action: "" === d ? void 0 : { text: d, onClick: () => {}, loading: u },
                                           role: p,
                                       });
@@ -6503,7 +6515,7 @@ let oe = {
                                     [s, r] = n.useState(0),
                                     u = n.useRef(null),
                                     p = !t && (0, lL.S0)(a),
-                                    m = (0, z.bG)([O.default], () => (0, ay.iM)(O.default.getCurrentUser()));
+                                    m = (0, z.bG)([O.default], () => (0, ah.iM)(O.default.getCurrentUser()));
                                 return (0, o.jsxs)(c.B, {
                                     gap: 16,
                                     children: [
