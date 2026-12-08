@@ -455,7 +455,7 @@ function ey(e) {
     function S() {
         (v.default.track(eg.HAw.PREMIUM_GROUP_SUBSCRIPTION_CARD_INVITE_CLICKED, { subscription_id: t.id }),
             (0, w.mM)(async () => {
-                let { default: e } = await Promise.all([n.e(768071), n.e(634508), n.e(490010), n.e(967884)]).then(
+                let { default: e } = await Promise.all([n.e(614866), n.e(634508), n.e(490010), n.e(967884)]).then(
                     n.bind(n, 307399),
                 );
                 return (n) => (0, i.jsx)(e, { ...n, subscription: t });
