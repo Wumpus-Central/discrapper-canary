@@ -629,14 +629,14 @@ var eZ = l(83827),
     e0 = l(687966),
     e1 = l(683063),
     e2 = l(573435),
-    e4 = l(409626),
-    e9 = l(692969),
+    e9 = l(409626),
+    e3 = l(692969),
     e6 = l(396583),
-    e3 = l(46653),
+    e4 = l(46653),
     e8 = l(994500);
 function e7(e, t) {
     let l = t.user_id,
-        n = (0, D.bG)([e3.default], () => e3.default.getId() === l, [l]);
+        n = (0, D.bG)([e4.default], () => e4.default.getId() === l, [l]);
     return er(e, l, { showYouSuffix: n });
 }
 function e5(e) {
@@ -872,10 +872,10 @@ function to(e) {
 }
 function tc(e) {
     let { game: t, notched: l, onOpenActivity: n, onTrackClick: s } = e,
-        a = (0, e9.A)({
+        a = (0, e3.A)({
             location: "GameIconButton",
             applicationId: t.id,
-            source: e4.GameProfileSources.GuildSpaceLeaderboard,
+            source: e9.GameProfileSources.GuildSpaceLeaderboard,
         });
     return (0, i.jsx)(U.D, {
         className: tn.rO,
@@ -1741,7 +1741,7 @@ function t1(e, t, l) {
     return ("jpg" === i && (o.quality = "lossless"), "webp" === i && n && (o.animated = !0), (d += `?${tX.As(o)}`));
 }
 var t2 = l(868602);
-function t4(e) {
+function t9(e) {
     let { alt: t, ariaLabel: l, ariaHidden: n, role: r, width: d, height: o, className: c, style: u } = e,
         m = s.useMemo(
             () => (0, a.H)({ width: d, height: o, intrinsicWidth: 288, intrinsicHeight: 192, style: u }),
@@ -1757,9 +1757,9 @@ function t4(e) {
         role: r ?? "img",
     });
 }
-var t9 = l(22231),
+var t3 = l(22231),
     t6 = l(445187);
-function t3(e) {
+function t4(e) {
     let { alt: t, ariaLabel: l, ariaHidden: n, role: r, width: d, height: o, className: c, style: u } = e,
         m = s.useMemo(
             () => (0, a.H)({ width: d, height: o, intrinsicWidth: 288, intrinsicHeight: 192, style: u }),
@@ -1874,10 +1874,10 @@ function lo(e) {
 function lc(e) {
     let { guildId: t, entry: l, games: n, onClick: s } = e,
         { name: a, coverUrl: r, coverFallbackIconUrl: d, isLoading: o } = ef(n, l.application_id),
-        c = (0, e9.A)({
+        c = (0, e3.A)({
             location: "PopularGamesGameCard",
             applicationId: l.application_id,
-            source: e4.GameProfileSources.GuildSpacePopularGames,
+            source: e9.GameProfileSources.GuildSpacePopularGames,
             trackEntryPointImpression: !0,
         }),
         u = null != c;
@@ -1936,7 +1936,7 @@ function lf(e) {
     let { guildId: t, requirement: l, onClick: n } = e;
     return (0, i.jsx)(w, {
         className: lh.p$,
-        illustration: t3,
+        illustration: t4,
         title: C.intl.string(J.default.ULK65a),
         body: C.intl.format(null != l ? J.default.JDAHQV : J.default.LeSGal, { memberCount: 3 }),
         action:
@@ -2477,9 +2477,10 @@ function lX(e) {
                                     l.e(342551),
                                     l.e(43515),
                                     l.e(125729),
+                                    l.e(927719),
                                     l.e(888326),
                                     l.e(695765),
-                                    l.e(174624),
+                                    l.e(361079),
                                     l.e(188941),
                                     l.e(264236),
                                     l.e(481647),
@@ -2770,14 +2771,14 @@ function l0(e) {
 }
 var l1 = l(872351),
     l2 = l(708988),
-    l4 = l(628137);
-let l9 = "none",
+    l9 = l(628137);
+let l3 = "none",
     l6 = (e, t) => (0, i.jsx)(_.E, { tag: "span", variant: "body-xs/medium", color: "text-strong", children: e }, t);
-function l3(e) {
+function l4(e) {
     return e;
 }
 function l8(e) {
-    return e?.direction ?? l9;
+    return e?.direction ?? l3;
 }
 function l7(e) {
     if (null == e) return null;
@@ -2824,7 +2825,7 @@ function nl(e) {
         role: "group",
         "aria-label":
             ((t = n.unique_listeners),
-            C.intl.formatToPlainString(J.default.AzIhRB, { count: t, trend: l9, countHook: l3 })),
+            C.intl.formatToPlainString(J.default.AzIhRB, { count: t, trend: l3, countHook: l4 })),
         children: (0, i.jsx)(t7.Ay, {
             users: d,
             guildId: l,
@@ -2851,7 +2852,7 @@ function nn(e) {
     return (0, i.jsxs)("div", {
         className: ne.aF,
         children: [
-            (0, i.jsx)(l4.A, {
+            (0, i.jsx)(l9.A, {
                 resourceType: lJ.M0.TRACK,
                 resourceId: t,
                 onLoad: () => n(!0),
@@ -3788,12 +3789,12 @@ function n0(e) {
 }
 var n1 = l(77915),
     n2 = l(756936);
-function n4(e) {
+function n9(e) {
     return e.default_title ?? C.intl.string(J.default["5xxUI2"]);
 }
-var n9 = l(890497),
+var n3 = l(890497),
     n6 = l(734057),
-    n3 = l(317525),
+    n4 = l(317525),
     n8 = l(576705),
     n7 = l(661191),
     n5 = l(44167);
@@ -3829,7 +3830,7 @@ let ib = {
                 c = void 0 !== o ? o : null != d ? t1(n, t.id, d) : null;
             return (null == r || 0 === r.length) && null == c
                 ? (0, i.jsx)(w, {
-                      illustration: t4,
+                      illustration: t9,
                       title: C.intl.string(J.default.rl3fNQ),
                       body: C.intl.string(J.default["a/oDbC"]),
                       action:
@@ -3837,7 +3838,7 @@ let ib = {
                               ? (0, i.jsx)(H.$, {
                                     variant: "secondary",
                                     size: "sm",
-                                    icon: t9.PencilIcon,
+                                    icon: t3.PencilIcon,
                                     text: C.intl.string(C.t.bt75uw),
                                     disabled: a,
                                     onClick: s,
@@ -4168,7 +4169,7 @@ let ib = {
                     "edit" === r && null == n
                         ? (0, i.jsx)(M, {
                               minHeight: 273,
-                              graphic: (0, i.jsx)(t3, { alt: "", ariaHidden: !0, width: 200 }),
+                              graphic: (0, i.jsx)(t4, { alt: "", ariaHidden: !0, width: 200 }),
                               title: C.intl.string(J.default.v59XPT),
                               subtitle: C.intl.string(J.default.Bayri1),
                           })
@@ -4272,7 +4273,7 @@ let ib = {
                     "view" === u && v && !p
                         ? (0, i.jsx)(nj, {
                               guildId: d,
-                              widgetName: n4(o),
+                              widgetName: n9(o),
                               isCompact: x,
                               isSpotifyConnected: j,
                               onClick: () => C("contribution_upsell"),
@@ -4340,7 +4341,7 @@ let ib = {
         },
         Title: function (e) {
             let { widget: t, hydration: l, guildSpaceMode: n } = e,
-                s = n4(t),
+                s = n9(t),
                 a = l?.status === "success" && lE(l.data);
             return "edit" === n || a ? (0, i.jsx)(g.q, { size: "md", children: s }) : (0, i.jsx)(n0, { title: s });
         },
@@ -4479,7 +4480,7 @@ let ib = {
                 a = (0, n5.n)(),
                 r = (0, D.bG)([n6.A], () => (null != a ? n6.A.getChannel(a) : void 0), [a]),
                 d = (0, D.bG)([n8.A], () => null != r && n8.A.can(ty.xBc.MANAGE_ROLES, r), [r]),
-                o = (0, D.bG)([n3.A], () => (null == l ? ix : n3.A.getSortedRoles(l).filter((e) => e.id !== n)), [
+                o = (0, D.bG)([n4.A], () => (null == l ? ix : n4.A.getSortedRoles(l).filter((e) => e.id !== n)), [
                     l,
                     n,
                 ]),
@@ -4507,7 +4508,7 @@ let ib = {
                 : (0, i.jsxs)(N.B, {
                       gap: 16,
                       children: [
-                          (0, i.jsx)(n9.Z, {
+                          (0, i.jsx)(n3.Z, {
                               selectionMode: "multiple",
                               label: C.intl.string(J.default.XXLbfv),
                               description: C.intl.string(J.default.XrpYIG),
