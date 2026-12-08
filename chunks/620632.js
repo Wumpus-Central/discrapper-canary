@@ -119,13 +119,14 @@ function I(e, t) {
     }
 }
 function p(e, t, n, i, s, l) {
+    let o = arguments.length > 6 && void 0 !== arguments[6] && arguments[6];
     if (t.signal?.aborted) {
         let e = Object.assign(Error("Request aborted", { cause: l }), { code: "ABORTED" });
-        (T(t), i(e), null != s && s({ ok: !1, hasErr: !0, err: e }));
+        (o ? g(t.url) : T(t), i(e), null != s && s({ ok: !1, hasErr: !0, err: e }));
         return;
     }
-    let o = r()[e](t.url);
-    if ((null != t.onRequestCreated && t.onRequestCreated(o), null != t.query)) {
+    let c = r()[e](t.url);
+    if ((null != t.onRequestCreated && t.onRequestCreated(c), null != t.query)) {
         let e = t.query;
         if ("object" == typeof e) {
             let t = { ...e };
@@ -134,18 +135,18 @@ function p(e, t, n, i, s, l) {
             }),
                 (e = t));
         }
-        o.query(e);
+        c.query(e);
     }
     if (
-        (t.body && o.send(t.body),
-        null != t.headers && o.set(t.headers),
-        !0 === t.withCredentials && o.withCredentials(),
-        null != t.reason && o.set("X-Audit-Log-Reason", encodeURIComponent(t.reason)),
+        (t.body && c.send(t.body),
+        null != t.headers && c.set(t.headers),
+        !0 === t.withCredentials && c.withCredentials(),
+        null != t.reason && c.set("X-Audit-Log-Reason", encodeURIComponent(t.reason)),
         t.attachments?.forEach((e) => {
-            o.attach(e.name, e.file, e.filename);
+            c.attach(e.name, e.file, e.filename);
         }),
         t.fields?.forEach((e) => {
-            o.field(e.name, e.value);
+            c.field(e.name, e.value);
         }),
         null != t.context)
     ) {
@@ -156,25 +157,25 @@ function p(e, t, n, i, s, l) {
                 return null;
             }
         })(t.context);
-        null != e && o.set("X-Context-Properties", e);
+        null != e && c.set("X-Context-Properties", e);
     }
-    (null != t.retried && 0 !== t.retried && o.set("X-Failed-Requests", `${t.retried}`),
-        null != t.timeout && 0 !== t.timeout && o.timeout(t.timeout),
-        t.binary && o.responseType("blob"),
+    (null != t.retried && 0 !== t.retried && c.set("X-Failed-Requests", `${t.retried}`),
+        null != t.timeout && 0 !== t.timeout && c.timeout(t.timeout),
+        t.binary && c.responseType("blob"),
         null != t.onRequestProgress &&
-            o.on("progress", (e) => {
+            c.on("progress", (e) => {
                 t.onRequestProgress?.(e);
             }));
-    let c = () => {
+    let _ = () => {
             ((t.backoff = null != t.backoff ? t.backoff : new a.A()),
                 (t.retried = (null != t.retried ? t.retried : 0) + 1),
                 t.backoff.fail(() => P(t.url).then(() => p(e, t, n, i, s, l))));
         },
-        _ = b?.prepareRequest?.(o);
-    (o.ok((e) => null != e.status),
-        o.then(
+        A = b?.prepareRequest?.(c);
+    (c.ok((e) => null != e.status),
+        c.then(
             (r) => {
-                if (null != t.retries && t.retries-- > 0 && E.has(r.status)) return c();
+                if (null != t.retries && t.retries-- > 0 && E.has(r.status)) return _();
                 let a = {
                     ok: r.ok,
                     headers: r.headers,
@@ -185,14 +186,14 @@ function p(e, t, n, i, s, l) {
                 };
                 T(t, a);
                 let o = !1,
-                    u = (r, a) => {
+                    c = (r, a) => {
                         let d = { ...t, headers: { ...t.headers, ...r }, interceptResponse: a };
                         ((o = !0), p(e, d, n, i, s, l));
                     },
-                    A = (e) => {
+                    u = (e) => {
                         o || (i(e), s?.({ ok: !1, hasErr: !0, err: e }));
                     };
-                if (t?.interceptResponse?.(r, u, A) !== !0 && b?.interceptResponse?.(r, u, A, _) !== !0) {
+                if (t?.interceptResponse?.(r, c, u) !== !0 && b?.interceptResponse?.(r, c, u, A) !== !0) {
                     if (r.ok) n(a);
                     else {
                         if (t.oldFormErrors && a?.body?.code === 50035) {
@@ -217,14 +218,14 @@ function p(e, t, n, i, s, l) {
             },
             (e) => {
                 null != t.retries && t.retries-- > 0 && "ABORTED" !== e.code
-                    ? c()
+                    ? _()
                     : (T(t),
                       null != l && null == e.cause && (e.cause = l),
                       i(e),
                       null != s && s({ ok: !1, hasErr: !0, err: e }));
             },
         ),
-        t.signal?.aborted ? o.abort() : t.signal?.addEventListener("abort", () => o.abort(), { once: !0 }));
+        t.signal?.aborted ? c.abort() : t.signal?.addEventListener("abort", () => c.abort(), { once: !0 }));
 }
 let m = new Map();
 function g(e) {
@@ -281,7 +282,7 @@ function S(e, t, n) {
             );
         }
         null != s
-            ? (_.verbose("makeRequest: queueing request for ", t.url), s.queue.push(p.bind(null, e, t, r, a, n, i)))
+            ? (_.verbose("makeRequest: queueing request for ", t.url), s.queue.push(p.bind(null, e, t, r, a, n, i, !0)))
             : p(e, t, r, a, n, i);
     });
 }
