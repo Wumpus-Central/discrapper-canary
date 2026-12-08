@@ -763,7 +763,7 @@ let em = new ep(
                       let { port: t } = e;
                       W = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(8))));
                       let n = new URLSearchParams();
-                      (n.append("build_id", "504c2ed9e62554efe7a03ceddd974d5b572af63e"),
+                      (n.append("build_id", "cd44bc69c5d6e7e2db9cc690704c43dac540452e"),
                           n.append("rpc", String(t)),
                           n.append("rpc_auth_token", W),
                           (i = `${location.protocol}//${location.host}/overlay?${n.toString()}`));
