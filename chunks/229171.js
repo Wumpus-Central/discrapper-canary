@@ -1,8 +1,4 @@
 e.exports = {
-    zH: "details_g-OkTl",
-    ZZ: "field_g-OkTl",
-    Lv: "intro_g-OkTl",
-    Ug: "readOnlyIcon_g-OkTl",
     uW: "section_g-OkTl",
     Ge: "rows_g-OkTl",
     nM: "row_g-OkTl",

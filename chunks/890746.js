@@ -1,4 +1,4 @@
-l.d(e, { A: () => W });
+l.d(e, { A: () => X });
 var n = l(477900),
     a = l(582128),
     i = l(333007),
@@ -10,8 +10,8 @@ var n = l(477900),
     d = l(858899),
     x = l(866665),
     g = l(95477),
-    h = l(173936),
-    m = l(957565),
+    m = l(173936),
+    h = l(957565),
     b = l(792996);
 let f = [1800, 3600, 21600, 43200, 86400, 604800];
 function j(t) {
@@ -22,8 +22,8 @@ function j(t) {
           : b.intl.formatToPlainString(b.t["k2UNz+"], { days: t / 86400 });
 }
 var p = l(855986),
-    k = l(73153),
-    y = l(233470);
+    y = l(73153),
+    k = l(233470);
 let C = { maxAgeByProjectId: {} },
     v = C;
 class S extends p.Ay.PersistedStore {
@@ -40,7 +40,7 @@ class S extends p.Ay.PersistedStore {
         return null != e && f.includes(e) ? e : 604800;
     }
 }
-let E = new S(k.h, {
+let E = new S(y.h, {
     CONJURE_SHARE_LINK_MAX_AGE_SET: function (t) {
         let { projectId: e, maxAge: l } = t;
         return v.maxAgeByProjectId[e] !== l && ((v = { maxAgeByProjectId: { ...v.maxAgeByProjectId, [e]: l } }), !0);
@@ -71,25 +71,25 @@ var w = l(620632),
 function N(t) {
     let { shareLink: e, isOwner: l, onSaved: i } = t,
         { maxAge: r, setMaxAge: o, pending: c, disabled: x, resetLinks: g } = e,
-        [h, m] = a.useState(r),
+        [m, h] = a.useState(r),
         p = a.useMemo(() => f.map((t) => ({ id: String(t), label: j(t), value: t })), []),
-        k = a.useCallback(async () => {
+        y = a.useCallback(async () => {
             (await g())
                 ? (0, d.P0)({ text: b.intl.string(L.default.w9w1Zh), variant: "success" })
                 : (0, d.P0)({ text: b.intl.string(L.default["5lL390"]), variant: "critical" });
         }, [g]),
-        y = a.useCallback(() => {
+        k = a.useCallback(() => {
             (0, P.A)({
                 title: b.intl.string(L.default.LQawVH),
                 subtitle: b.intl.string(L.default.xBBqXx),
                 confirmText: b.intl.string(L.default.oq0hBy),
                 variant: "critical",
-                onConfirm: k,
+                onConfirm: y,
             });
-        }, [k]),
+        }, [y]),
         C = a.useCallback(() => {
-            (h !== r && o(h), i());
-        }, [h, r, o, i]);
+            (m !== r && o(m), i());
+        }, [m, r, o, i]);
     return (0, n.jsxs)(s.B, {
         gap: 12,
         children: [
@@ -97,8 +97,8 @@ function N(t) {
                 selectionMode: "single",
                 label: b.intl.string(L.default.eMlOXz),
                 options: p,
-                value: h,
-                onSelectionChange: (t) => m(t),
+                value: m,
+                onSelectionChange: (t) => h(t),
                 disabled: x || c,
                 fullWidth: !0,
                 autoFocus: !0,
@@ -113,7 +113,7 @@ function N(t) {
                               size: "sm",
                               text: b.intl.string(L.default.oq0hBy),
                               disabled: x || c,
-                              onClick: y,
+                              onClick: k,
                           })
                         : null,
                     (0, n.jsx)(u.$, {
@@ -128,31 +128,38 @@ function N(t) {
         ],
     });
 }
-var R = l(265872),
-    I = l(165862),
-    z = l(477782),
-    O = l(559106),
-    M = l(847374),
-    T = l(883282);
-function $(t) {
-    let { sharing: e } = t,
-        { isOwner: l, options: i, mode: r, canChange: c, changing: u, changeMode: d } = e,
-        [x, g] = a.useState(!1),
-        h = a.useCallback(() => g(!1), []),
-        m = a.useCallback(() => g((t) => !t), []),
-        f = a.useRef(null),
-        j = a.useId(),
-        p = b.intl.string(L.default.jDBYrs),
-        k = i.find((t) => t.value === r),
-        y = !c || u;
+var R = l(503698),
+    I = l.n(R),
+    z = l(265872),
+    M = l(165862),
+    O = l(477782),
+    T = l(559106),
+    $ = l(847374),
+    W = l(883282);
+function F(t) {
+    let { sharing: e, compact: l = !1 } = t,
+        { isOwner: i, options: r, mode: c, canChange: u, changing: d, changeMode: x } = e,
+        [g, m] = a.useState(!1),
+        h = a.useCallback(() => m(!1), []),
+        f = a.useCallback(() => m((t) => !t), []),
+        j = a.useRef(null),
+        p = a.useId(),
+        y = b.intl.string(L.default.jDBYrs),
+        k = r.find((t) => t.value === c),
+        C = !u || d;
     return (0, n.jsxs)("div", {
-        className: T.n,
+        className: W.nM,
         children: [
             (0, n.jsxs)(s.B, {
                 gap: 4,
                 children: [
-                    (0, n.jsx)(o.E, { id: j, variant: "body-md/medium", color: "text-strong", children: p }),
-                    l
+                    (0, n.jsx)(o.E, {
+                        id: p,
+                        variant: l ? "body-sm/medium" : "body-md/medium",
+                        color: l ? "text-subtle" : "text-strong",
+                        children: y,
+                    }),
+                    i
                         ? null
                         : (0, n.jsx)(o.E, {
                               variant: "body-sm/normal",
@@ -161,30 +168,30 @@ function $(t) {
                           }),
                 ],
             }),
-            (0, n.jsx)(R.Y, {
-                targetElementRef: f,
-                shouldShow: x && !y,
+            (0, n.jsx)(z.Y, {
+                targetElementRef: j,
+                shouldShow: g && !C,
                 onRequestClose: h,
                 position: "bottom",
                 align: "right",
-                animation: R.Y.Animation.NONE,
+                animation: z.Y.Animation.NONE,
                 renderPopout: (t) => {
                     let { closePopout: e } = t;
-                    return (0, n.jsx)(I.W, {
+                    return (0, n.jsx)(M.W, {
                         navId: "conjure-sharing-mode",
-                        "aria-label": p,
+                        "aria-label": y,
                         onClose: e,
                         onSelect: e,
-                        children: i.map((t) =>
+                        children: r.map((t) =>
                             (0, n.jsx)(
-                                z.iD,
+                                O.iD,
                                 {
                                     id: `conjure-sharing-mode-${t.value}`,
                                     group: "conjure-sharing-mode",
                                     label: t.label,
-                                    checked: t.value === r,
+                                    checked: t.value === c,
                                     action: () => {
-                                        (h(), t.value !== r && d(t.value));
+                                        (h(), t.value !== c && x(t.value));
                                     },
                                 },
                                 t.value,
@@ -193,27 +200,27 @@ function $(t) {
                     });
                 },
                 children: (t, e) => {
-                    let { onClick: l, ...a } = t,
-                        { isShown: i } = e;
-                    return (0, n.jsx)(O.vN, {
+                    let { onClick: a, ...i } = t,
+                        { isShown: r } = e;
+                    return (0, n.jsx)(T.vN, {
                         children: (0, n.jsxs)("button", {
-                            ...a,
-                            ref: f,
+                            ...i,
+                            ref: j,
                             type: "button",
-                            className: T.h,
-                            "aria-labelledby": j,
+                            className: I()(W.hZ, { [W.sJ]: l }),
+                            "aria-labelledby": p,
                             "aria-haspopup": "menu",
-                            "aria-expanded": i,
-                            disabled: y,
-                            onClick: m,
+                            "aria-expanded": r,
+                            disabled: C,
+                            onClick: f,
                             children: [
                                 (0, n.jsx)(o.E, {
                                     tag: "span",
-                                    variant: "body-md/medium",
+                                    variant: l ? "body-sm/medium" : "body-md/medium",
                                     color: "none",
                                     children: k?.label,
                                 }),
-                                (0, n.jsx)(M.ChevronSmallDownIcon, { size: "sm", color: "currentColor" }),
+                                (0, n.jsx)($.ChevronSmallDownIcon, { size: "sm", color: "currentColor" }),
                             ],
                         }),
                     });
@@ -222,26 +229,27 @@ function $(t) {
         ],
     });
 }
-function W(t) {
-    let { project: e, sharing: l } = t,
-        { isOwner: d, mode: x, changing: g, loadFailed: h } = l,
-        m = (function (t, e) {
+var K = l(952411);
+function X(t) {
+    let { project: e, sharing: l, inPopout: d = !1 } = t,
+        { isOwner: x, mode: g, changing: m, loadFailed: h } = l,
+        f = (function (t, e) {
             let { mode: l, isOwner: n, canChange: i, changing: r, changeMode: s } = e,
                 { id: o, application_id: c, name: u } = t,
                 d = (0, p.bG)([E], () => E.getMaxAge(o)),
                 [x, g] = a.useState(null),
-                [h, m] = a.useState(!1),
+                [m, h] = a.useState(!1),
                 [b, f] = a.useState(!1),
                 j = "link" === l,
                 [C, v] = a.useState(j);
-            j !== C && (v(j), g(null), f(!1), j || m(!1));
+            j !== C && (v(j), g(null), f(!1), j || h(!1));
             let S = a.useRef(0);
             a.useLayoutEffect(() => {
                 j || (S.current += 1);
             }, [j]);
             let P = a.useCallback(
                     (t) => {
-                        (k.h.dispatch({ type: "CONJURE_SHARE_LINK_MAX_AGE_SET", projectId: o, maxAge: t }),
+                        (y.h.dispatch({ type: "CONJURE_SHARE_LINK_MAX_AGE_SET", projectId: o, maxAge: t }),
                             g(null),
                             f(!1));
                     },
@@ -249,7 +257,7 @@ function W(t) {
                 ),
                 _ = A(c, u),
                 L = a.useCallback(async () => {
-                    (m(!0), f(!1));
+                    (h(!0), f(!1));
                     let t = null;
                     if ("collaborators" !== l || (await s("link"))) {
                         let e = S.current;
@@ -269,18 +277,18 @@ function W(t) {
                             f(!0);
                         }
                     }
-                    return (m(!1), t);
+                    return (h(!1), t);
                 }, [l, s, o, c, u, d]),
                 N = a.useCallback(async () => {
-                    m(!0);
+                    h(!0);
                     let t = S.current,
                         e = !0;
                     try {
-                        (await (0, y.CW)(o, { reset_share_links: !0 }), g(null), f(!1));
+                        (await (0, k.CW)(o, { reset_share_links: !0 }), g(null), f(!1));
                     } catch {
                         e = !1;
                     }
-                    return (S.current === t && m(!1), e);
+                    return (S.current === t && h(!1), e);
                 }, [o]),
                 R = j ? x : null;
             return {
@@ -288,26 +296,26 @@ function W(t) {
                 readyLink: "public" === l ? _ : R,
                 maxAge: d,
                 setMaxAge: P,
-                pending: h,
+                pending: m,
                 mintFailed: b,
                 ownerOnly: "collaborators" === l && !n,
-                disabled: null == l || (r && !h) || ("collaborators" === l && !i),
+                disabled: null == l || (r && !m) || ("collaborators" === l && !i),
                 prepareLink: L,
                 resetLinks: N,
             };
         })(e, l),
-        [f, C] = a.useState(!1),
-        v = a.useRef(null);
-    f && "link" !== x && C(!1);
-    let S = a.useCallback(() => {
-            ((0, i.flushSync)(() => C(!1)), v.current?.focus());
+        [C, v] = a.useState(!1),
+        S = a.useRef(null);
+    C && "link" !== g && v(!1);
+    let P = a.useCallback(() => {
+            ((0, i.flushSync)(() => v(!1)), S.current?.focus());
         }, []),
-        P = null;
+        _ = null;
     return (
-        "link" === x &&
-            (P = f
+        "link" === g &&
+            (_ = C
                 ? (0, n.jsxs)(n.Fragment, {
-                      children: [(0, n.jsx)(r.c, {}), (0, n.jsx)(N, { shareLink: m, isOwner: d, onSaved: S })],
+                      children: [(0, n.jsx)(r.c, {}), (0, n.jsx)(N, { shareLink: f, isOwner: x, onSaved: P })],
                   })
                 : (0, n.jsxs)(s.B, {
                       direction: "horizontal",
@@ -316,25 +324,25 @@ function W(t) {
                       wrap: !0,
                       children: [
                           (0, n.jsx)(o.E, {
-                              variant: "body-xs/normal",
-                              color: "text-muted",
-                              children: b.intl.formatToPlainString(L.default.BrzFak, { duration: j(m.maxAge) }),
+                              variant: d ? "body-sm/normal" : "body-xs/normal",
+                              color: d ? "text-subtle" : "text-muted",
+                              children: b.intl.formatToPlainString(L.default.BrzFak, { duration: j(f.maxAge) }),
                           }),
                           (0, n.jsx)(c.Q, {
-                              buttonRef: v,
-                              textVariant: "body-xs/medium",
+                              buttonRef: S,
+                              textVariant: d ? "body-sm/medium" : "body-xs/medium",
                               text: b.intl.string(b.t["VNe8P/"]),
-                              onClick: () => C(!0),
+                              onClick: () => v(!0),
                           }),
                       ],
                   })),
         (0, n.jsxs)(s.B, {
             gap: 16,
             children: [
-                (0, n.jsxs)(s.B, { gap: f ? 16 : 8, children: [(0, n.jsx)(K, { shareLink: m }), P] }),
-                (0, n.jsx)(r.c, {}),
-                (0, n.jsx)($, { sharing: l }),
-                h && !g && "public" !== x
+                (0, n.jsxs)(s.B, { gap: C ? 16 : 8, children: [(0, n.jsx)(q, { shareLink: f }), _] }),
+                d ? (0, n.jsx)("div", { className: K.F, children: (0, n.jsx)(r.c, {}) }) : (0, n.jsx)(r.c, {}),
+                (0, n.jsx)(F, { sharing: l, compact: d }),
+                h && !m && "public" !== g
                     ? (0, n.jsxs)(s.B, {
                           direction: "horizontal",
                           gap: 8,
@@ -365,19 +373,19 @@ function W(t) {
         })
     );
 }
-function K(t) {
+function q(t) {
     let { shareLink: e } = t,
         { link: l, readyLink: i, pending: r, mintFailed: c, ownerOnly: u, disabled: f, prepareLink: j } = e,
         p = a.useCallback(async () => {
             let t = i ?? (await j());
             null != t &&
-                (0, m.C)(
+                (0, h.C)(
                     t,
                     () => (0, d.P0)({ text: b.intl.string(b.t["L/PwZf"]), variant: "success" }),
                     () => (0, d.P0)({ text: b.intl.string(L.default["8m6QAX"]), variant: "critical" }),
                 );
         }, [i, j]),
-        k = b.intl.string(b.t.WqhZss);
+        y = b.intl.string(b.t.WqhZss);
     return (0, n.jsxs)(s.B, {
         gap: 8,
         children: [
@@ -393,9 +401,9 @@ function K(t) {
                     disabled: f || r,
                     onClick: p,
                     trailing: {
-                        icon: h.LinkIcon,
-                        "aria-label": k,
-                        tooltip: f ? void 0 : k,
+                        icon: m.LinkIcon,
+                        "aria-label": y,
+                        tooltip: f ? void 0 : y,
                         loading: r,
                         disabled: f,
                         onClick: p,

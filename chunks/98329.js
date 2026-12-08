@@ -1,0 +1,16 @@
+e.exports = {
+    SW: "popout_d7pfz2",
+    Qs: "content_d7pfz2",
+    wx: "header_d7pfz2",
+    TN: "groups_d7pfz2",
+    Os: "group_d7pfz2",
+    Ge: "rows_d7pfz2",
+    nM: "row_d7pfz2",
+    aL: "rowIcon_d7pfz2",
+    xZ: "rowLabel_d7pfz2",
+    qn: "rowDetail_d7pfz2",
+    fE: "movedChannelLabel_d7pfz2",
+    yb: "movedChannelDetail_d7pfz2",
+    qr: "footer_d7pfz2",
+    Ub: "pending_d7pfz2",
+};

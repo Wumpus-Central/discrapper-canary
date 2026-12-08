@@ -170,29 +170,6 @@
     flex-shrink: 0
 }
 
-.details_g-OkTl {
-    gap: var(--space-24)
-}
-
-.details_g-OkTl,
-.field_g-OkTl,
-.intro_g-OkTl {
-    display: flex;
-    flex-direction: column;
-    min-width: 0
-}
-
-.field_g-OkTl,
-.intro_g-OkTl {
-    gap: var(--space-8)
-}
-
-.readOnlyIcon_g-OkTl {
-    border-radius: var(--radius-sm);
-    height: var(--space-48);
-    width: var(--space-48)
-}
-
 .section_g-OkTl {
     display: flex;
     flex-direction: column;
@@ -482,4 +459,4 @@
     }
 }
 
-/*# sourceMappingURL=c53956b5cef9713e.css.map*/
+/*# sourceMappingURL=5ca708f63f220490.css.map*/

@@ -173,13 +173,23 @@
     padding: var(--space-4) 0
 }
 
+.triggerCompact_6FCE-u {
+    color: var(--text-default)
+}
+
 .trigger_6FCE-u:disabled {
     color: var(--text-muted);
     cursor: default
 }
 
+.fullWidthDivider_mOPq7A {
+    margin-inline: calc(var(--space-16)*-1)
+}
+
 .panel_gt-3li {
+    background: var(--background-base-low);
+    border: 1px solid var(--border-subtle);
     width: 400px
 }
 
-/*# sourceMappingURL=7e7ac5a4aeda1a16.css.map*/
+/*# sourceMappingURL=9450defe5bafa93f.css.map*/
