@@ -1,12 +1,13 @@
 (n.d(t, {
     st: () => V,
-    F9: () => ed,
+    F9: () => ec,
     Ay: () => ei,
-    br: () => eo,
+    br: () => ed,
     rL: () => en,
+    Db: () => el,
     $9: () => es,
     ts: () => ea,
-    l7: () => el,
+    l7: () => eo,
     tl: () => ee,
 }),
     n(321073),
@@ -100,7 +101,7 @@ function ee(e) {
     return Z(W, e) ?? Z(Y, e) ?? Z(K, e) ?? Z($, e) ?? Z(z, e);
 }
 function et(e) {
-    let t = el(e);
+    let t = eo(e);
     if (null == t || null == t.pathname)
         return {
             url: null,
@@ -115,7 +116,7 @@ function et(e) {
 }
 function en(e) {
     if (e.includes("\\")) {
-        let t = el(e);
+        let t = eo(e);
         if (null == t) return !1;
         if (J(H, t)) return !0;
         if ([W, Y, K, $, z].some((e) => J(e, t))) return t.pathname?.toUpperCase().includes(A.I.INVITE) ?? !1;
@@ -270,15 +271,20 @@ function es(e) {
     return n?.[1] ?? null;
 }
 function el(e) {
+    let t = et(e),
+        n = t?.primaryHostRemainingPath?.match(w);
+    return n?.[1] ?? null;
+}
+function eo(e) {
     try {
         return (0, r.qg)(e);
     } catch (e) {
         return null;
     }
 }
-function eo(e) {
+function ed(e) {
     return ei(e)[0];
 }
-function ed(e) {
+function ec(e) {
     return null != e && ei((0, d.El)(e)).length > 0;
 }
