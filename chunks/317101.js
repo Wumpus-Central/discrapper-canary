@@ -4275,7 +4275,7 @@ async function rG(e, t) {
         let a = l4.WQ(l4.iu(i?.approved_bot_permissions ?? "0"), l4.iu(i?.pending_bot_permissions ?? "0")),
             s = n.reduce((e, t) => {
                 let n = rO(t);
-                return null == n || l4.X8(lA.Lti, n) || l4.X8(a, n) ? e : l4.WQ(e, n);
+                return null == n || l4.aI(n, lA.xBc.ADMINISTRATOR) || l4.X8(a, n) ? e : l4.WQ(e, n);
             }, l4.BY);
         return l4.aI(s, l4.BY) ? null : (0, re.sD)(l, r, s.toString());
     })(e, t);
