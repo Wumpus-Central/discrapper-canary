@@ -128,7 +128,7 @@ function v(t, e, n) {
             variant: d ? "secondary" : "primary",
             text: d ? s.intl.string(r.default.kAfbEN) : (u?.label ?? s.intl.string(r.default["120EFN"])),
             indicator: "publishing" === o ? "publishing" : "action_needed" === o ? "unpublished" : null,
-            hint: "auto_synced" === o ? s.intl.string(r.default.W4LzCY) : null,
+            hint: u?.failure ?? ("auto_synced" === o ? s.intl.string(r.default.W4LzCY) : null),
             pendingChanges: null != u && (u.isUpdate || u.status?.publishState === "not_live"),
         }
     );

@@ -53,16 +53,18 @@ l.d(
             );
         },
         wJ: function (t, e) {
-            let l = [...a(e), { key: "test_app", text: r.intl.string(u.default.jKXaUH) }];
+            let l = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
+                i = [...a(e)];
             return (
+                l && i.push({ key: "test_app", text: r.intl.string(u.default.jKXaUH) }),
                 t.supported_surfaces?.includes(n.q7.PROFILE_WIDGET) === !0 &&
-                    l.push({ key: "profile_widget", text: r.intl.string(u.default.HHZxrL) }),
+                    i.push({ key: "profile_widget", text: r.intl.string(u.default.HHZxrL) }),
                 t.supported_surfaces?.includes(n.q7.OVERLAY) === !0 &&
-                    l.push({ key: "overlay", text: r.intl.string(u.default.rVTFDs) }),
-                (0, n.pL)(t) && l.push({ key: "collaboration", text: r.intl.string(u.default["+a1lOS"]) }),
-                l.push({ key: "only_you", text: r.intl.string(u.default.TrTx1Z) }),
-                l.push({ key: "location", text: r.intl.string(u.default["GC/COK"]) }),
-                l
+                    i.push({ key: "overlay", text: r.intl.string(u.default.rVTFDs) }),
+                (0, n.pL)(t) && i.push({ key: "collaboration", text: r.intl.string(u.default["+a1lOS"]) }),
+                i.push({ key: "only_you", text: r.intl.string(u.default.TrTx1Z) }),
+                i.push({ key: "location", text: r.intl.string(u.default["GC/COK"]) }),
+                i
             );
         },
     },

@@ -464,11 +464,9 @@
     min-width: 0;
     overflow-anchor: none;
     overflow-x: hidden;
+    padding-block-end: calc(var(--custom-conjure-docked-card-inset, 0px) + var(--space-12));
     padding-inline: 0;
-    width: 100%;
-    --custom-conjure-log-underhang: 24px;
-    margin-block-end: calc(var(--custom-conjure-log-underhang)*-1);
-    padding-block-end: max(var(--custom-conjure-log-underhang), calc(var(--custom-conjure-docked-card-inset, 0px) + var(--space-16)))
+    width: 100%
 }
 
 .clarificationSlot_ElNoP4 {
@@ -1071,4 +1069,4 @@
     flex: none
 }
 
-/*# sourceMappingURL=81442ec97d8e8112.css.map*/
+/*# sourceMappingURL=3ad72f67c6bfaa5a.css.map*/
