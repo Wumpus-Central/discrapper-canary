@@ -1,7 +1,0 @@
-let a = (0, n(945810).mj)({
-    name: "2026-09-game-search-row",
-    kind: "user",
-    defaultConfig: { extraChromeEnabled: !1 },
-    variations: { 0: { extraChromeEnabled: !1 }, 1: { extraChromeEnabled: !0 } },
-});
-n.d(r, {}, { A: a });

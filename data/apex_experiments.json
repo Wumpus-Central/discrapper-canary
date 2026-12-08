@@ -3126,22 +3126,6 @@
     }
   },
   {
-    "name": "2026-09-game-search-row",
-    "kind": "user",
-    "defaultConfig": {
-      "extraChromeEnabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "extraChromeEnabled": true
-      }
-    }
-  },
-  {
     "kind": "guild",
     "name": "2026-09-guild-spaces",
     "defaultConfig": {

@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => bD, SB: () => bL }), n(321073));
+(n.d(t, { Ay: () => bL, SB: () => bG }), n(321073));
 var i,
     l,
     s,
@@ -27581,17 +27581,16 @@ function IG(e) {
         error: s,
     });
 }
-var IL = n(168017),
-    ID = n(778747),
-    IO = n(106191),
-    IM = n(404277),
-    Ik = n(939200),
-    IP = n(109112),
-    IU = n(201438),
-    Iw = n(612704);
-function IF(e) {
+var IL = n(778747),
+    ID = n(106191),
+    IO = n(404277),
+    IM = n(939200),
+    Ik = n(109112),
+    IP = n(201438),
+    IU = n(612704);
+function Iw(e) {
     let { gameId: t, selected: n, onClick: i, disabled: l } = e,
-        { coverImageUrl: s, gameName: r, isLoading: a } = (0, IU.A)(t, void 0, 256),
+        { coverImageUrl: s, gameName: r, isLoading: a } = (0, IP.A)(t, void 0, 256),
         o = R.useCallback(() => {
             i?.(t);
         }, [t, i]),
@@ -27601,51 +27600,51 @@ function IF(e) {
                     ? null
                     : null == s
                       ? (0, A.jsx)("div", {
-                            className: Iw.gP,
-                            children: (0, A.jsx)(IP.UnknownGameIcon, { size: "lg" }),
+                            className: IU.gP,
+                            children: (0, A.jsx)(Ik.UnknownGameIcon, { size: "lg" }),
                         })
-                      : (0, A.jsx)("img", { className: Iw.Su, alt: r, src: s }),
+                      : (0, A.jsx)("img", { className: IU.Su, alt: r, src: s }),
             [s, a, r],
         );
     return (0, A.jsxs)("div", {
-        className: ei()(Iw.id, { [Iw.rX]: !n, [Iw.r9]: l }),
+        className: ei()(IU.id, { [IU.rX]: !n, [IU.r9]: l }),
         children: [
             (0, A.jsxs)(eX.D, {
                 "aria-disabled": l,
                 tabIndex: l ? -1 : 0,
                 onClick: l ? void 0 : o,
-                className: ei()(Iw.a8, { [Iw.AL]: a, [Iw.r9]: l }),
-                children: [n && (0, A.jsx)("div", { className: Iw.jK, children: (0, A.jsx)(nr.P, { checked: n }) }), d],
+                className: ei()(IU.a8, { [IU.AL]: a, [IU.r9]: l }),
+                children: [n && (0, A.jsx)("div", { className: IU.jK, children: (0, A.jsx)(nr.P, { checked: n }) }), d],
             }),
-            (0, A.jsx)(L.E, { className: Iw.mO, variant: "body-xs/medium", color: "text-strong", children: r }),
+            (0, A.jsx)(L.E, { className: IU.mO, variant: "body-xs/medium", color: "text-strong", children: r }),
         ],
     });
 }
-var IB = n(196765),
-    IH = n(121894);
-let IV = new Map(),
-    Iz = (0, IB.v)((e, t) => ({
+var IF = n(196765),
+    IB = n(121894);
+let IH = new Map(),
+    IV = (0, IF.v)((e, t) => ({
         topGames: new Map(),
         tryFetchTopGames: async (n) => {
             let i = t().topGames,
-                l = IV.get(n);
+                l = IH.get(n);
             if (null != l && Date.now() - l < 36e5) return i.get(n) ?? {};
             let s = await (0, N9.U7)(n),
                 r = new Map(i);
             return (
                 r.set(n, s),
-                (0, IH.r)(() => {
+                (0, IB.r)(() => {
                     e({ topGames: r });
                 }),
-                IV.set(n, Date.now()),
+                IH.set(n, Date.now()),
                 s
             );
         },
     }));
-var IY = n(724686);
-function IW(e) {
+var Iz = n(724686);
+function IY(e) {
     let { guildId: t, selectedGameIds: n, onUpdateGames: i, disabled: l } = e,
-        { topGames: s, tryFetchTopGames: r } = Iz(),
+        { topGames: s, tryFetchTopGames: r } = IV(),
         a = s.get(t),
         [o, d] = R.useState(!1);
     R.useEffect(() => {
@@ -27675,9 +27674,9 @@ function IW(e) {
           ? null
           : (0, A.jsxs)(A.Fragment, {
                 children: [
-                    (0, A.jsx)("div", { className: IY.me }),
+                    (0, A.jsx)("div", { className: Iz.me }),
                     (0, A.jsxs)("div", {
-                        className: IY.rS,
+                        className: Iz.rS,
                         children: [
                             (0, A.jsx)(L.E, {
                                 variant: "body-xs/semibold",
@@ -27685,9 +27684,9 @@ function IW(e) {
                                 children: q.intl.string(q.t.bFGpua),
                             }),
                             (0, A.jsx)("div", {
-                                className: IY.CW,
+                                className: Iz.CW,
                                 children: c.map((e) =>
-                                    (0, A.jsx)(IF, { gameId: e, selected: !1, onClick: u, disabled: l }, e),
+                                    (0, A.jsx)(Iw, { gameId: e, selected: !1, onClick: u, disabled: l }, e),
                                 ),
                             }),
                         ],
@@ -27695,8 +27694,8 @@ function IW(e) {
                 ],
             });
 }
-var IX = n(808315);
-function IK(e) {
+var IW = n(808315);
+function IX(e) {
     let { gameApplicationIds: t, handleChange: n, disabled: i } = e,
         [l, s] = R.useState(""),
         {
@@ -27705,61 +27704,58 @@ function IK(e) {
             customMatchSorter: o,
             metadataByGameId: d,
             onSelect: c,
-        } = (0, Ik.R)({ surface: ID.K.GUILD_PROFILE_GAMES, query: l, selectedGameIds: t }),
-        { extraChromeEnabled: u } = IL.A.useConfig({ location: "guild_profile_games_search" }),
-        m = R.useMemo(
+        } = (0, IM.R)({ surface: IL.K.GUILD_PROFILE_GAMES, query: l, selectedGameIds: t }),
+        u = R.useMemo(
             () =>
                 r.map((e) => ({
                     ...e,
-                    leading: u
-                        ? (0, A.jsx)(IO.A, {
-                              game: { id: e.value, icon: d.get(e.value)?.icon },
-                              iconClassName: IX.Gt,
-                              withBackground: !0,
-                          })
-                        : void 0,
-                    trailing: u ? (0, A.jsx)(IM.A, { platforms: d.get(e.value)?.platformAvailability }) : void 0,
+                    leading: (0, A.jsx)(ID.A, {
+                        game: { id: e.value, icon: d.get(e.value)?.icon },
+                        iconClassName: IW.Gt,
+                        withBackground: !0,
+                    }),
+                    trailing: (0, A.jsx)(IO.A, { platforms: d.get(e.value)?.platformAvailability }),
                 })),
-            [r, u, d],
+            [r, d],
         ),
-        g = R.useCallback(
+        m = R.useCallback(
             (e) => {
                 for (let n of e) t.includes(n) || c(n);
                 n(e);
             },
             [t, n, c],
         ),
-        h = R.useCallback((e) => s(e.target.value), []);
+        g = R.useCallback((e) => s(e.target.value), []);
     return (0, A.jsx)("div", {
-        className: IX.Ar,
+        className: IW.Ar,
         children: (0, A.jsx)(e6.Z, {
             selectionMode: "multiple",
             hideTags: !0,
-            options: m,
+            options: u,
             value: t,
             placeholder: q.intl.string(q.t.JTLolO),
-            onSelectionChange: g,
-            onQueryChange: h,
+            onSelectionChange: m,
+            onQueryChange: g,
             disabled: 20 === t.length || i,
             matchSorterOptions: a,
             customMatchSorter: o,
         }),
     });
 }
-function Iq(e) {
+function IK(e) {
     let { gameIds: t, onRemoveGame: n, disabled: i } = e;
     return 0 === t.length
         ? null
         : (0, A.jsx)("div", {
-              className: IX.Rh,
-              children: t.map((e) => (0, A.jsx)(IF, { gameId: e, selected: !0, onClick: n, disabled: i }, e)),
+              className: IW.Rh,
+              children: t.map((e) => (0, A.jsx)(Iw, { gameId: e, selected: !0, onClick: n, disabled: i }, e)),
           });
 }
-let IJ = [];
-function IZ(e) {
+let Iq = [];
+function IJ(e) {
     let { profile: t, canManageGuild: n } = e,
         i = t.id,
-        l = t?.gameApplicationIds ?? IJ,
+        l = t?.gameApplicationIds ?? Iq,
         s = R.useCallback(
             (e) => {
                 ef.A.updateGuildProfile(i, { gameApplicationIds: e });
@@ -27779,14 +27775,14 @@ function IZ(e) {
         label: q.intl.string(q.t.BR68vK),
         description: q.intl.string(q.t.MobxiB),
         children: [
-            (0, A.jsx)(IK, { gameApplicationIds: l, handleChange: s, disabled: !n }),
-            (0, A.jsx)(Iq, { gameIds: o, onRemoveGame: r, disabled: !n }),
-            (0, A.jsx)(IW, { guildId: i, selectedGameIds: l, onUpdateGames: s, disabled: !n }),
+            (0, A.jsx)(IX, { gameApplicationIds: l, handleChange: s, disabled: !n }),
+            (0, A.jsx)(IK, { gameIds: o, onRemoveGame: r, disabled: !n }),
+            (0, A.jsx)(IY, { guildId: i, selectedGameIds: l, onUpdateGames: s, disabled: !n }),
         ],
     });
 }
-var IQ = n(408510);
-function I$(e) {
+var IZ = n(408510);
+function IQ(e) {
     let { profile: t, handleIconChange: i, canManageGuild: l } = e,
         [s, r] = R.useState(null),
         a = R.useCallback(() => {
@@ -27827,12 +27823,12 @@ function I$(e) {
         d = q.intl.string(q.t.r3JdsT),
         c = null == s ? d : q.intl.formatToPlainString(q.t["bg+LTO"], { filename: s });
     return (0, A.jsxs)("div", {
-        className: IQ.Uo,
+        className: IZ.Uo,
         children: [
             (0, A.jsx)(sK.vN, {
                 within: !0,
                 children: (0, A.jsxs)("div", {
-                    className: IQ.UD,
+                    className: IZ.UD,
                     children: [
                         (0, A.jsx)(D.$, { tabIndex: -1, size: "sm", variant: "primary", disabled: !l, text: d }),
                         (0, A.jsx)(ju.Ay, { tabIndex: 0, onChange: o, disabled: !l, "aria-label": c }),
@@ -27851,20 +27847,20 @@ function I$(e) {
         ],
     });
 }
-function I0(e) {
+function I$(e) {
     let { profile: t, canManageGuild: n, onIconChange: i } = e,
         l = (0, G.bG)([H.A], () => H.A.getError("icon"));
     return (0, A.jsx)("section", {
-        className: IQ.kL,
+        className: IZ.kL,
         children: (0, A.jsx)(li.D, {
             label: q.intl.string(q.t.FkQnxJ),
             description: q.intl.string(q.t.KjkA0W),
             errorMessage: l,
-            children: (0, A.jsx)(I$, { profile: t, canManageGuild: n, handleIconChange: i }),
+            children: (0, A.jsx)(IQ, { profile: t, canManageGuild: n, handleIconChange: i }),
         }),
     });
 }
-function I1(e) {
+function I0(e) {
     let { profile: t, canManageGuild: n } = e,
         i = t.id,
         l = (0, G.bG)([H.A], () => H.A.getError("name")),
@@ -27884,14 +27880,14 @@ function I1(e) {
         error: l,
     });
 }
-var I2 = n(814025);
-function I3(e) {
+var I1 = n(814025);
+function I2(e) {
     let { forceFetchGuildProfile: t } = e;
     return (0, A.jsxs)("main", {
-        className: I2.k,
+        className: I1.k,
         children: [
             (0, A.jsxs)("div", {
-                className: I2.G,
+                className: I1.G,
                 children: [
                     (0, A.jsx)(O.D, { variant: "heading-xl/semibold", children: q.intl.string(q.t["/n9BoR"]) }),
                     (0, A.jsx)(L.E, { variant: "body-md/normal", children: q.intl.string(q.t.DwKFKd) }),
@@ -27901,9 +27897,9 @@ function I3(e) {
         ],
     });
 }
-var I5 = n(891149);
-let I6 = { label: "" };
-function I4(e) {
+var I3 = n(891149);
+let I5 = { label: "" };
+function I6(e) {
     let { emoji: t, disabled: n, ariaLabel: i, handleSelectEmoji: l } = e,
         s = R.useRef(null),
         r = R.useMemo(
@@ -27943,7 +27939,7 @@ function I4(e) {
               },
           });
 }
-function I9(e) {
+function I4(e) {
     let { guildId: t, trait: n, index: i, onTraitUpdate: l, disabled: s } = e,
         r = R.useCallback(() => {
             l(t, i, { emoji: void 0, label: "" });
@@ -27967,7 +27963,7 @@ function I9(e) {
         m = q.intl.formatToPlainString(q.t["7WLVEB"], { index: u }),
         g = q.intl.formatToPlainString(q.t["29e6xo"], { index: u });
     return (0, A.jsx)("div", {
-        className: I5.II,
+        className: I3.II,
         children: (0, A.jsx)(id.k, {
             "aria-label": m,
             disabled: s,
@@ -27976,15 +27972,15 @@ function I9(e) {
             maxLength: 24,
             leading: {
                 type: "emoji",
-                button: (0, A.jsx)(I4, { emoji: d, disabled: s, ariaLabel: g, handleSelectEmoji: a }),
+                button: (0, A.jsx)(I6, { emoji: d, disabled: s, ariaLabel: g, handleSelectEmoji: a }),
             },
             clearable: { show: c },
             onClear: r,
         }),
     });
 }
-let I7 = [0, 1, 2, 3, 4];
-function I8(e) {
+let I9 = [0, 1, 2, 3, 4];
+function I7(e) {
     let { profile: t, canManageGuild: n } = e,
         i = R.useMemo(() => t.traits, [t]),
         l = R.useCallback(
@@ -27998,42 +27994,42 @@ function I8(e) {
         label: q.intl.string(q.t.S6JNrh),
         description: q.intl.string(q.t.l7Ig5Z),
         children: (0, A.jsx)("div", {
-            className: I5.Vg,
-            children: I7.map((e) =>
+            className: I3.Vg,
+            children: I9.map((e) =>
                 (0, A.jsx)(
-                    I9,
-                    { guildId: t.id, trait: i[e] ?? I6, index: e, onTraitUpdate: l, disabled: !n },
+                    I4,
+                    { guildId: t.id, trait: i[e] ?? I5, index: e, onTraitUpdate: l, disabled: !n },
                     `trait-${e}`,
                 ),
             ),
         }),
     });
 }
-var be = n(348943),
-    bt = n(576055),
-    bn = n(298529);
-function bi(e) {
+var I8 = n(348943),
+    be = n(576055),
+    bt = n(298529);
+function bn(e) {
     let { profile: t, canManageGuild: n } = e,
         i = t.id,
         l = NR.i.VISIBLE.has(t.visibility),
-        s = (0, G.bG)([NL.A], () => NL.A.getProfile(i)?.visibility === be.n.PUBLIC_WITH_RECRUITMENT, [i]),
+        s = (0, G.bG)([NL.A], () => NL.A.getProfile(i)?.visibility === I8.n.PUBLIC_WITH_RECRUITMENT, [i]),
         r = R.useRef(null);
     jj(r, ep.nd0.PROFILE_VISIBILITY);
     let a = R.useCallback(() => {
             l
-                ? ef.A.updateGuildProfile(i, { visibility: be.n.RESTRICTED })
-                : ef.A.updateGuildProfile(i, { visibility: s ? be.n.PUBLIC_WITH_RECRUITMENT : be.n.PUBLIC });
+                ? ef.A.updateGuildProfile(i, { visibility: I8.n.RESTRICTED })
+                : ef.A.updateGuildProfile(i, { visibility: s ? I8.n.PUBLIC_WITH_RECRUITMENT : I8.n.PUBLIC });
         }, [i, s, l]),
         o = R.useCallback(() => {
             ef.A.setSection(ep.BEX.ACCESS, ep.nd0.ACCESS_DISCOVERABLE);
         }, []),
         d = t.features?.includes(ep.GuildFeatures.DISCOVERABLE);
     return (0, A.jsxs)("div", {
-        className: bn.Im,
+        className: bt.Im,
         ref: r,
         children: [
             (0, A.jsxs)("div", {
-                className: bn.fi,
+                className: bt.fi,
                 children: [
                     (0, A.jsx)(ea.d, {
                         label: q.intl.string(q.t.fjHWen),
@@ -28053,15 +28049,15 @@ function bi(e) {
                 ],
             }),
             (0, A.jsx)("div", {
-                className: ei()(bn.fi, { [bn.Rl]: l }),
+                className: ei()(bt.fi, { [bt.Rl]: l }),
                 "aria-hidden": l,
-                children: (0, A.jsx)(bt.A, { guildId: i, name: null }),
+                children: (0, A.jsx)(be.A, { guildId: i, name: null }),
             }),
         ],
     });
 }
-var bl = n(285446);
-let bs = function () {
+var bi = n(285446);
+let bl = function () {
     let { analyticsLocations: e } = (0, oo.Ay)(oe.A.GUILD_SETTINGS_PROFILE_PAGE),
         t = (0, G.bG)([H.A], () => H.A.getGuild(), []),
         n = t?.id,
@@ -28088,18 +28084,18 @@ let bs = function () {
         i(!0);
     }, [i]);
     return l === NL.X.FETCHED && null == s
-        ? (0, A.jsx)(I3, { forceFetchGuildProfile: d })
+        ? (0, A.jsx)(I2, { forceFetchGuildProfile: d })
         : l === NL.X.NOT_FETCHED || l === NL.X.FETCHING
-          ? (0, A.jsx)("main", { className: bl.u1, children: (0, A.jsx)(k.y, {}) })
+          ? (0, A.jsx)("main", { className: bi.u1, children: (0, A.jsx)(k.y, {}) })
           : null == t || null == s
             ? null
             : (0, A.jsx)(oo.f5, {
                   value: e,
                   children: (0, A.jsxs)("main", {
-                      className: bl.Qs,
+                      className: bi.Qs,
                       children: [
                           (0, A.jsxs)("div", {
-                              className: bl.Cd,
+                              className: bi.Cd,
                               children: [
                                   (0, A.jsxs)("div", {
                                       children: [
@@ -28111,32 +28107,32 @@ let bs = function () {
                                           (0, A.jsx)(L.E, {
                                               variant: "body-sm/medium",
                                               color: "text-default",
-                                              className: bl.h_,
+                                              className: bi.h_,
                                               children: q.intl.string(q.t["5PGZWS"]),
                                           }),
                                       ],
                                   }),
-                                  (0, A.jsx)(I1, { profile: s, canManageGuild: r }),
-                                  (0, A.jsx)("div", { className: bl.yF }),
-                                  (0, A.jsx)(I0, { profile: s, canManageGuild: r, onIconChange: a }),
-                                  (0, A.jsx)("div", { className: bl.yF }),
+                                  (0, A.jsx)(I0, { profile: s, canManageGuild: r }),
+                                  (0, A.jsx)("div", { className: bi.yF }),
+                                  (0, A.jsx)(I$, { profile: s, canManageGuild: r, onIconChange: a }),
+                                  (0, A.jsx)("div", { className: bi.yF }),
                                   (0, A.jsx)(IR, { profile: s, onCustomBannerChange: o, canManageGuild: r }),
-                                  (0, A.jsx)("div", { className: bl.yF }),
-                                  (0, A.jsx)(I8, { profile: s, canManageGuild: r }),
-                                  (0, A.jsx)("div", { className: bl.yF }),
+                                  (0, A.jsx)("div", { className: bi.yF }),
+                                  (0, A.jsx)(I7, { profile: s, canManageGuild: r }),
+                                  (0, A.jsx)("div", { className: bi.yF }),
                                   (0, A.jsx)(IG, { profile: s, canManageGuild: r }),
-                                  (0, A.jsx)("div", { className: bl.yF }),
-                                  (0, A.jsx)(IZ, { profile: s, canManageGuild: r }),
-                                  (0, A.jsx)("div", { className: bl.yF }),
-                                  (0, A.jsx)(bi, { profile: s, canManageGuild: r }),
+                                  (0, A.jsx)("div", { className: bi.yF }),
+                                  (0, A.jsx)(IJ, { profile: s, canManageGuild: r }),
+                                  (0, A.jsx)("div", { className: bi.yF }),
+                                  (0, A.jsx)(bn, { profile: s, canManageGuild: r }),
                               ],
                           }),
                           (0, A.jsx)("div", {
-                              className: bl.DK,
+                              className: bi.DK,
                               children: (0, A.jsx)(sX.Ip, {
-                                  className: bl.ti,
+                                  className: bi.ti,
                                   children: (0, A.jsx)(Ay.Ay, {
-                                      className: bl.q5,
+                                      className: bi.q5,
                                       profile: s,
                                       disableCTA: !0,
                                       onIconChange: r ? a : void 0,
@@ -28148,7 +28144,7 @@ let bs = function () {
                   }),
               });
 };
-function br() {
+function bs() {
     let e = (0, G.bG)([H.A], () => H.A.getGuild()),
         t = e?.id,
         n = (0, G.bG)([H.A], () => H.A.getProfileError()),
@@ -28174,61 +28170,61 @@ function br() {
         }, [t]);
     return (0, A.jsx)(tR.A, { submitting: l, errorMessage: s, onSave: r, onReset: a });
 }
-var ba = n(880709),
-    bo = n(278416),
-    bd = n(460905),
-    bc = n(797285),
-    bu = n(7807),
-    bm = n(56059),
-    bg = n(715641),
-    bh = n(283973),
-    bx = n(686042),
-    bE = n(323384),
-    bj = n(141628),
-    bf = n(643278),
-    bN = n(428678),
-    bp = n(713608),
-    bA = n(664121),
-    bI = n(714800),
-    bb = n(246913),
-    bS = n(77584),
-    bC = n(153659),
-    b_ = n(34188),
-    bv = n(704333);
-let bT = {
+var br = n(880709),
+    ba = n(278416),
+    bo = n(460905),
+    bd = n(797285),
+    bc = n(7807),
+    bu = n(56059),
+    bm = n(715641),
+    bg = n(283973),
+    bh = n(686042),
+    bx = n(323384),
+    bE = n(141628),
+    bj = n(643278),
+    bf = n(428678),
+    bN = n(713608),
+    bp = n(664121),
+    bA = n(714800),
+    bI = n(246913),
+    bb = n(77584),
+    bS = n(153659),
+    bC = n(34188),
+    b_ = n(704333);
+let bv = {
         [ep.BEX.PROFILE]: lL.UserIcon,
-        [ep.BEX.TAG]: bo.TagIcon,
+        [ep.BEX.TAG]: ba.TagIcon,
         [ep.BEX.GUILD_THEME]: jz.PaintPaletteIcon,
         [ep.BEX.ENGAGEMENT]: g2.FriendsIcon,
         [ep.BEX.BOOST_PERKS]: g_.BoostGemIcon,
-        [ep.BEX.EMOJI]: bd.ReactionIcon,
-        [ep.BEX.STICKERS]: bc.StickerIcon,
-        [ep.BEX.SOUNDBOARD]: bu.SoundboardIcon,
-        [ep.BEX.OFFICIAL_MESSAGES]: bm.ForumIcon,
+        [ep.BEX.EMOJI]: bo.ReactionIcon,
+        [ep.BEX.STICKERS]: bd.StickerIcon,
+        [ep.BEX.SOUNDBOARD]: bc.SoundboardIcon,
+        [ep.BEX.OFFICIAL_MESSAGES]: bu.ForumIcon,
         [ep.BEX.MEMBERS]: ct.GroupIcon,
-        [ep.BEX.ROLES]: bg.BadgeIcon,
-        [ep.BEX.INVITES]: bh.UserPlusIcon,
+        [ep.BEX.ROLES]: bm.BadgeIcon,
+        [ep.BEX.INVITES]: bg.UserPlusIcon,
         [ep.BEX.ACCESS]: mn.EnvelopeIcon,
-        [ep.BEX.INTEGRATIONS]: bx.PuzzlePieceIcon,
-        [ep.BEX.APP_DIRECTORY]: bE.AppsIcon,
-        [ep.BEX.LINKED_GAME_ORGANIZATION]: bj.ExperimentalGameControllerLinkIcon,
+        [ep.BEX.INTEGRATIONS]: bh.PuzzlePieceIcon,
+        [ep.BEX.APP_DIRECTORY]: bx.AppsIcon,
+        [ep.BEX.LINKED_GAME_ORGANIZATION]: bE.ExperimentalGameControllerLinkIcon,
         [ep.BEX.SAFETY]: rR.ShieldUserIcon,
         [ep.BEX.MODERATION]: rR.ShieldUserIcon,
-        [ep.BEX.AUDIT_LOG]: bf.ClipboardListIcon,
-        [ep.BEX.BANS]: bN.DenyIcon,
-        [ep.BEX.GUILD_AUTOMOD]: bp.ModerationIcon,
-        [ep.BEX.COMMUNITY]: bA.ServerIcon,
-        [ep.BEX.ONBOARDING]: bI.ListNumberedIcon,
+        [ep.BEX.AUDIT_LOG]: bj.ClipboardListIcon,
+        [ep.BEX.BANS]: bf.DenyIcon,
+        [ep.BEX.GUILD_AUTOMOD]: bN.ModerationIcon,
+        [ep.BEX.COMMUNITY]: bp.ServerIcon,
+        [ep.BEX.ONBOARDING]: bA.ListNumberedIcon,
         [ep.BEX.ANALYTICS]: cZ.AnalyticsIcon,
-        [ep.BEX.COMMUNITY_WELCOME]: bb.NewUserSimpleIcon,
-        [ep.BEX.DISCOVERY_LANDING_PAGE]: bS.GridHorizontalIcon,
-        [ep.BEX.ROLE_SUBSCRIPTIONS]: bC.SubscriptionIcon,
-        [ep.BEX.GUILD_PRODUCTS]: b_.ShopIcon,
-        [ep.BEX.ROLE_SUBSCRIPTIONS_STORE_PAGE]: bv.ServerGridIcon,
-        [ep.BEX.GUILD_TEMPLATES]: bv.ServerGridIcon,
+        [ep.BEX.COMMUNITY_WELCOME]: bI.NewUserSimpleIcon,
+        [ep.BEX.DISCOVERY_LANDING_PAGE]: bb.GridHorizontalIcon,
+        [ep.BEX.ROLE_SUBSCRIPTIONS]: bS.SubscriptionIcon,
+        [ep.BEX.GUILD_PRODUCTS]: bC.ShopIcon,
+        [ep.BEX.ROLE_SUBSCRIPTIONS_STORE_PAGE]: b_.ServerGridIcon,
+        [ep.BEX.GUILD_TEMPLATES]: b_.ServerGridIcon,
         [ep.BEX.DELETE]: rw.TrashIcon,
     },
-    { getSectionDefinition: by } = {
+    { getSectionDefinition: bT } = {
         getSectionDefinition: function (e, t) {
             let i = (0, iG.$)(t.guild.id),
                 l =
@@ -28237,11 +28233,11 @@ let bT = {
                 s =
                     i && l
                         ? {
-                              label: (0, A.jsx)("div", { className: ba.vf, children: q.intl.string(q.t.Tn7Koo) }),
+                              label: (0, A.jsx)("div", { className: br.vf, children: q.intl.string(q.t.Tn7Koo) }),
                               ariaLabel: q.intl.string(q.t.Tn7Koo),
                           }
                         : {
-                              label: (0, A.jsx)("div", { className: ba.vf, children: q.intl.string(q.t["KzCF/6"]) }),
+                              label: (0, A.jsx)("div", { className: br.vf, children: q.intl.string(q.t["KzCF/6"]) }),
                               ariaLabel: q.intl.string(q.t["KzCF/6"]),
                           },
                 r = t.guild.features.has(ep.GuildFeatures.COMMUNITY),
@@ -28253,9 +28249,9 @@ let bT = {
                         impressionName: I.ImpressionNames.GUILD_SETTINGS_PROFILE,
                         label: q.intl.string(q.t.txdaxf),
                         ariaLabel: q.intl.string(q.t.txdaxf),
-                        element: bs,
+                        element: bl,
                         type: v.Py.SCROLLABLE_CUSTOM,
-                        notice: { stores: [H.A], element: br },
+                        notice: { stores: [H.A], element: bs },
                     };
                 case ep.BEX.TAG:
                     return {
@@ -28432,7 +28428,7 @@ let bT = {
                 case ep.BEX.GUILD_AUTOMOD:
                     return {
                         section: ep.BEX.GUILD_AUTOMOD,
-                        label: (0, A.jsx)("div", { className: ba.o2, children: q.intl.string(q.t.uRelgx) }),
+                        label: (0, A.jsx)("div", { className: br.o2, children: q.intl.string(q.t.uRelgx) }),
                         ariaLabel: q.intl.string(q.t.uRelgx),
                         element: iT,
                         newIndicatorDismissibleContentTypes: null,
@@ -28524,7 +28520,7 @@ let bT = {
                             (e
                                 ? q.intl.string(q.t.kGlQGF)
                                 : (0, A.jsxs)("div", {
-                                      className: ba.o2,
+                                      className: br.o2,
                                       children: [q.intl.string(q.t.kGlQGF), " ", (0, A.jsx)(y.A, {})],
                                   })),
                         ariaLabel: i ?? q.intl.string(q.t.kGlQGF),
@@ -28668,9 +28664,9 @@ let bT = {
             }
         },
     },
-    bR = "HEADER",
-    bG = "DIVIDER";
-function bL(e) {
+    by = "HEADER",
+    bR = "DIVIDER";
+function bG(e) {
     let {
             guild: t,
             canManageGuild: n,
@@ -28694,61 +28690,61 @@ function bL(e) {
             }),
         g = { ...e, monetizationPredicate: m },
         h = [];
-    (h.push({ section: bR, label: "" !== t.name ? t.name : q.intl.string(q.t["154/bL"]) }),
-        h.push(by(ep.BEX.PROFILE, g)),
-        h.push(by(ep.BEX.TAG, g)),
-        h.push(by(ep.BEX.GUILD_THEME, g)),
-        h.push(by(ep.BEX.ENGAGEMENT, g)),
-        h.push(by(ep.BEX.BOOST_PERKS, g)));
+    (h.push({ section: by, label: "" !== t.name ? t.name : q.intl.string(q.t["154/bL"]) }),
+        h.push(bT(ep.BEX.PROFILE, g)),
+        h.push(bT(ep.BEX.TAG, g)),
+        h.push(bT(ep.BEX.GUILD_THEME, g)),
+        h.push(bT(ep.BEX.ENGAGEMENT, g)),
+        h.push(bT(ep.BEX.BOOST_PERKS, g)));
     let A = n && (0, N.GP)(t, "generateSections");
     ((c || A) &&
-        (h.push({ section: bG }),
-        h.push({ section: bR, label: q.intl.string(q.t.m6lkGy) }),
-        h.push(by(ep.BEX.EMOJI, g)),
-        h.push(by(ep.BEX.STICKERS, g)),
-        h.push(by(ep.BEX.SOUNDBOARD, g)),
-        h.push(by(ep.BEX.OFFICIAL_MESSAGES, g))),
+        (h.push({ section: bR }),
+        h.push({ section: by, label: q.intl.string(q.t.m6lkGy) }),
+        h.push(bT(ep.BEX.EMOJI, g)),
+        h.push(bT(ep.BEX.STICKERS, g)),
+        h.push(bT(ep.BEX.SOUNDBOARD, g)),
+        h.push(bT(ep.BEX.OFFICIAL_MESSAGES, g))),
         (n || l || r || d) &&
-            (h.push({ section: bG }),
-            h.push({ section: bR, label: q.intl.string(q.t.bMAKMK) }),
-            h.push(by(ep.BEX.MEMBERS, g)),
-            h.push(by(ep.BEX.ROLES, g)),
-            h.push(by(ep.BEX.INVITES, g)),
-            h.push(by(ep.BEX.ACCESS, g))),
-        h.push({ section: bG }),
-        h.push({ section: bR, label: q.intl.string(q.t.wF3KJy) }),
-        h.push(by(ep.BEX.INTEGRATIONS, g)),
-        h.push(by(ep.BEX.APP_DIRECTORY, g)),
-        u && h.push(by(ep.BEX.LINKED_GAME_ORGANIZATION, g)));
+            (h.push({ section: bR }),
+            h.push({ section: by, label: q.intl.string(q.t.bMAKMK) }),
+            h.push(bT(ep.BEX.MEMBERS, g)),
+            h.push(bT(ep.BEX.ROLES, g)),
+            h.push(bT(ep.BEX.INVITES, g)),
+            h.push(bT(ep.BEX.ACCESS, g))),
+        h.push({ section: bR }),
+        h.push({ section: by, label: q.intl.string(q.t.wF3KJy) }),
+        h.push(bT(ep.BEX.INTEGRATIONS, g)),
+        h.push(bT(ep.BEX.APP_DIRECTORY, g)),
+        u && h.push(bT(ep.BEX.LINKED_GAME_ORGANIZATION, g)));
     let I = !t.features.has(ep.GuildFeatures.COMMUNITY) && ((0, j.hX)(t.id) || (0, j.i_)(t.id));
     (n || i || s || I) &&
-        (h.push({ section: bG }),
-        h.push({ section: bR, label: q.intl.string(q.t["5tbTdV"]) }),
-        h.push(by(ep.BEX.SAFETY, g)),
-        h.push(by(ep.BEX.MODERATION, g)),
-        h.push(by(ep.BEX.AUDIT_LOG, g)),
-        h.push(by(ep.BEX.BANS, g)),
-        h.push(by(ep.BEX.GUILD_AUTOMOD, g)));
+        (h.push({ section: bR }),
+        h.push({ section: by, label: q.intl.string(q.t["5tbTdV"]) }),
+        h.push(bT(ep.BEX.SAFETY, g)),
+        h.push(bT(ep.BEX.MODERATION, g)),
+        h.push(bT(ep.BEX.AUDIT_LOG, g)),
+        h.push(bT(ep.BEX.BANS, g)),
+        h.push(bT(ep.BEX.GUILD_AUTOMOD, g)));
     let b = t.features.has(ep.GuildFeatures.COMMUNITY) && a,
         S = m();
     return (
         (n || b || S) &&
-            (h.push({ section: bG }),
-            h.push(by(ep.BEX.COMMUNITY, g)),
-            h.push(by(ep.BEX.ONBOARDING, g)),
-            h.push(by(ep.BEX.ANALYTICS, g)),
-            h.push(by(ep.BEX.COMMUNITY_WELCOME, g)),
-            h.push(by(ep.BEX.DISCOVERY_LANDING_PAGE, g)),
-            h.push(by(ep.BEX.ROLE_SUBSCRIPTIONS, g)),
-            h.push(by(ep.BEX.GUILD_PRODUCTS, g)),
-            h.push(by(ep.BEX.ROLE_SUBSCRIPTIONS_STORE_PAGE, g))),
-        h.push({ section: bG }),
-        h.push(by(ep.BEX.GUILD_TEMPLATES, g)),
-        h.push(by(ep.BEX.DELETE, g)),
+            (h.push({ section: bR }),
+            h.push(bT(ep.BEX.COMMUNITY, g)),
+            h.push(bT(ep.BEX.ONBOARDING, g)),
+            h.push(bT(ep.BEX.ANALYTICS, g)),
+            h.push(bT(ep.BEX.COMMUNITY_WELCOME, g)),
+            h.push(bT(ep.BEX.DISCOVERY_LANDING_PAGE, g)),
+            h.push(bT(ep.BEX.ROLE_SUBSCRIPTIONS, g)),
+            h.push(bT(ep.BEX.GUILD_PRODUCTS, g)),
+            h.push(bT(ep.BEX.ROLE_SUBSCRIPTIONS_STORE_PAGE, g))),
+        h.push({ section: bR }),
+        h.push(bT(ep.BEX.GUILD_TEMPLATES, g)),
+        h.push(bT(ep.BEX.DELETE, g)),
         h.filter(p.Vq).map((e) => {
-            let t = bT[e.section];
+            let t = bv[e.section];
             return null != t && null == e.leadingIcon ? { ...e, leadingIcon: t } : e;
         })
     );
 }
-let bD = { generateSections: bL };
+let bL = { generateSections: bG };

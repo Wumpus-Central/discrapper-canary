@@ -1421,10 +1421,7 @@ class es extends r.PureComponent {
                         onFocus: this.focusNode,
                         game: n.record,
                         inlineLabel: W.intl.string(W.t["9CHfCO"]),
-                        children: (0, i.jsx)(L.A, {
-                            platforms: n.record.platformAvailability,
-                            location: "quickswitcher",
-                        }),
+                        children: (0, i.jsx)(L.A, { platforms: n.record.platformAvailability }),
                     },
                     `${n.type}-${n.record.id}`,
                 );

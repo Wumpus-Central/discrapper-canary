@@ -1,4 +1,4 @@
-n.d(t, { Ay: () => eL, aI: () => eh, Sz: () => em });
+n.d(t, { Ay: () => eO, aI: () => ed, Sz: () => eh });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -235,40 +235,39 @@ let X = function (e) {
         ],
     });
 };
-var Y = n(168017),
-    J = n(106191),
-    ee = n(719067),
-    et = n(678473),
-    en = n(967144),
-    el = n(565645),
-    ei = n(71393);
-function er(e) {
+var Y = n(106191),
+    J = n(719067),
+    ee = n(678473),
+    et = n(967144),
+    en = n(565645),
+    el = n(71393);
+function ei(e) {
     let { sound: t } = e,
-        n = (0, E.bG)([ei.A], () => ("0" === t.guildId ? P.intl.string(P.t.Rtvk9X) : ei.A.getGuild(t.guildId)?.name));
+        n = (0, E.bG)([el.A], () => ("0" === t.guildId ? P.intl.string(P.t.Rtvk9X) : el.A.getGuild(t.guildId)?.name));
     return (0, l.jsxs)(b, {
         children: [
             (null != t.emojiId || null != t.emojiName) &&
-                (0, l.jsx)(v, { children: (0, l.jsx)(el.A, { emojiId: t.emojiId, emojiName: t.emojiName }) }),
+                (0, l.jsx)(v, { children: (0, l.jsx)(en.A, { emojiId: t.emojiId, emojiName: t.emojiName }) }),
             (0, l.jsx)(N, { children: (0, l.jsx)(T, { children: t.name }) }),
             null != n && (0, l.jsx)(j, { children: n }),
         ],
     });
 }
 n(980504);
-var es = n(898578),
-    ea = n(378058),
-    eo = n(253932),
-    eu = n(994500),
-    ec = n(287809),
-    ed = n(427262);
-function eh(e) {
+var er = n(898578),
+    es = n(378058),
+    ea = n(253932),
+    eo = n(994500),
+    eu = n(287809),
+    ec = n(427262);
+function ed(e) {
     return null != e ? `autocomplete-${e}` : null;
 }
-function em(e) {
+function eh(e) {
     return `autocomplete-${e}-title`;
 }
-let ef = i.createContext(null);
-class ep extends i.PureComponent {
+let em = i.createContext(null);
+class ef extends i.PureComponent {
     selectable = !0;
     layoutClass = I.rT;
     constructor(e) {
@@ -289,7 +288,7 @@ class ep extends i.PureComponent {
             ? (0, l.jsx)(c.D, {
                   ...e,
                   className: s()(I.vk, n, t),
-                  id: eh(i) ?? void 0,
+                  id: ed(i) ?? void 0,
                   onClick: this.handleClick,
                   onMouseMove: () => {
                       (this.setState({ hovered: !0 }), this.handleMouseEnter());
@@ -301,7 +300,7 @@ class ep extends i.PureComponent {
               })
             : (0, l.jsx)("div", {
                   className: s()(I.vk, n, t),
-                  id: eh(i) ?? void 0,
+                  id: ed(i) ?? void 0,
                   role: "none",
                   children: (0, l.jsx)("div", { className: I.E3, children: this.renderContent() }),
               });
@@ -321,7 +320,7 @@ class ep extends i.PureComponent {
         null != t && "number" == typeof n && t(n, e);
     };
 }
-class eg extends ep {
+class ep extends ef {
     renderContent() {
         let { text: e, description: t, badge: n, icon: i } = this.props,
             r = (0, l.jsx)(T, { children: e });
@@ -334,7 +333,7 @@ class eg extends ep {
         });
     }
 }
-function ex(e) {
+function eg(e) {
     let t = i.useMemo(() => o().random(60, 120), []);
     return (0, l.jsx)("div", {
         className: I.E3,
@@ -346,20 +345,20 @@ function ex(e) {
         }),
     });
 }
-function eS(e) {
+function ex(e) {
     let { title: t, className: n, children: r } = e,
-        a = i.useContext(ef);
+        a = i.useContext(em);
     return (0, l.jsx)("div", {
         className: I.E3,
         children: (0, l.jsxs)(d.D, {
-            id: em(a.id),
+            id: eh(a.id),
             className: s()(I.eu, n),
             variant: "body-xs/semibold",
             children: [t, r],
         }),
     });
 }
-class ey extends ep {
+class eS extends ef {
     layoutClass = I.fF;
     selectable = !1;
     renderContent() {
@@ -367,10 +366,10 @@ class ey extends ep {
         return (0, l.jsx)("div", { className: s()(e, I.yF) });
     }
 }
-class eE extends ep {
+class ey extends ef {
     renderContent() {
         let { user: e, nick: t, status: n, hidePersonalInformation: i, guildId: r } = this.props,
-            s = null == r ? eu.A.getNickname(e.id) : null;
+            s = null == r ? eo.A.getNickname(e.id) : null;
         return (0, l.jsxs)(b, {
             children: [
                 (0, l.jsx)(v, {
@@ -381,10 +380,10 @@ class eE extends ep {
                         status: n,
                     }),
                 }),
-                (0, l.jsx)(N, { children: (0, l.jsx)(T, { children: t ?? s ?? ed.Ay.getName(e) }) }),
+                (0, l.jsx)(N, { children: (0, l.jsx)(T, { children: t ?? s ?? ec.Ay.getName(e) }) }),
                 (0, l.jsxs)(j, {
                     children: [
-                        ed.Ay.getUserTag(e, { mode: "username", identifiable: i ? "never" : "always" }),
+                        ec.Ay.getUserTag(e, { mode: "username", identifiable: i ? "never" : "always" }),
                         i || e.hasUniqueUsername()
                             ? null
                             : (0, l.jsxs)("span", { className: I.T, children: ["#", e.discriminator] }),
@@ -394,13 +393,13 @@ class eE extends ep {
         });
     }
 }
-class eC extends ep {
+class eE extends ef {
     renderContent() {
         let { role: e, hideDescription: t, guildId: n } = this.props,
             { colorString: i, colorStrings: r } = e,
             a = "dot" === S.Ay.roleStyle,
             o = "username" === S.Ay.roleStyle && (null != i || null != r),
-            u = (0, en.hH)(n, e, r),
+            u = (0, et.hH)(n, e, r),
             c = null != u && o,
             { gradientStyle: d, gradientClassname: h } = (0, f.Wq)({
                 colorStrings: r,
@@ -429,33 +428,33 @@ class eC extends ep {
         });
     }
 }
-class eA extends ep {
+class eC extends ef {
     renderContent() {
         let { timestamp: e, description: t } = this.props;
         return (0, l.jsxs)(b, {
             children: [
                 (0, l.jsx)(N, {
-                    children: (0, l.jsx)(T, { children: (0, l.jsx)(et.A, { node: e, showTooltip: !1 }) }),
+                    children: (0, l.jsx)(T, { children: (0, l.jsx)(ee.A, { node: e, showTooltip: !1 }) }),
                 }),
                 null != t ? (0, l.jsx)(j, { children: t }) : null,
             ],
         });
     }
 }
-class eI extends ep {
+class eA extends ef {
     renderContent() {
         let { channel: e, category: t } = this.props,
             n = e.type === Q.rbe.GUILD_CATEGORY ? g.FolderIcon : (0, W.gU)(e);
         return (0, l.jsxs)(b, {
             children: [
                 null != n && (0, l.jsx)(v, { children: (0, l.jsx)(n, { className: I.Kk }) }),
-                (0, l.jsx)(N, { children: (0, l.jsx)(T, { children: (0, F.m1)(e, ec.default, eu.A) }) }),
+                (0, l.jsx)(N, { children: (0, l.jsx)(T, { children: (0, F.m1)(e, eu.default, eo.A) }) }),
                 null != t ? (0, l.jsx)(j, { children: t.name }) : null,
             ],
         });
     }
 }
-class eb extends ep {
+class eI extends ef {
     renderContent() {
         let { command: e } = this.props;
         return (0, l.jsxs)(b, {
@@ -474,7 +473,7 @@ class eb extends ep {
         });
     }
 }
-class eN extends ep {
+class eb extends ef {
     isSelectable() {
         return this.props.command.inputType !== y.y$.PLACEHOLDER;
     }
@@ -494,11 +493,11 @@ class eN extends ep {
               });
     }
 }
-class ev extends ep {
+class eN extends ef {
     layoutClass = s()(I.rT, I.Mf);
     renderContent() {
         let { emoji: e, sentinel: t, guild: n } = this.props,
-            i = eo.Sf.getSetting(),
+            i = ea.Sf.getSetting(),
             r =
                 null != e.id || "" !== e.url
                     ? (0, l.jsx)("img", {
@@ -520,16 +519,16 @@ class ev extends ep {
         });
     }
 }
-class eT extends ep {
+class ev extends ef {
     layoutClass = s()(I.rT, I.Mf);
     renderContent() {
         let e,
             { queryMatch: t, renderSticker: n, selected: i, sticker: r } = this.props,
             { hovered: s } = this.state;
         return (
-            (0, ea.FD)(r)
-                ? (e = es.A.getStickerPack(r.pack_id)?.name)
-                : (0, ea.Xw)(r) && (e = ei.A.getGuild(r.guild_id)?.name),
+            (0, es.FD)(r)
+                ? (e = er.A.getStickerPack(r.pack_id)?.name)
+                : (0, es.Xw)(r) && (e = el.A.getGuild(r.guild_id)?.name),
             (0, l.jsxs)(b, {
                 children: [
                     (0, l.jsx)(v, { children: n(r, s || !0 === i) }),
@@ -545,68 +544,62 @@ class eT extends ep {
         );
     }
 }
-class ek extends ep {
+class eT extends ef {
     layoutClass = I.ju;
     renderContent() {
         let { width: e, height: t, src: n } = this.props;
         return (0, l.jsx)("img", { alt: "", src: n, width: e, height: t });
     }
 }
-class ej extends ep {
+class ek extends ef {
     renderContent() {
         return (0, l.jsx)(X, { emojis: this.props.emojis });
     }
 }
-class e_ extends ep {
+class ej extends ef {
     renderContent() {
-        return (0, l.jsx)(er, { ...this.props });
+        return (0, l.jsx)(ei, { ...this.props });
     }
 }
-function eR(e) {
-    let { game: t } = e,
-        { extraChromeEnabled: n } = Y.A.useConfig({ location: "game_mention_autocomplete" });
-    return (0, l.jsx)(J.A, { game: t, iconClassName: I.Kk, withBackground: n });
-}
-class ew extends ep {
+class e_ extends ef {
     renderContent() {
         return (0, l.jsxs)(b, {
             children: [
-                (0, l.jsx)(v, { children: (0, l.jsx)(eR, { game: this.props.game }) }),
-                (0, l.jsx)(N, { children: (0, l.jsx)(T, { children: this.props.game.name }) }),
-                (0, l.jsx)(ee.A, {
-                    platforms: this.props.game.platformAvailability,
-                    location: "game_mention_autocomplete",
+                (0, l.jsx)(v, {
+                    children: (0, l.jsx)(Y.A, { game: this.props.game, iconClassName: I.Kk, withBackground: !0 }),
                 }),
+                (0, l.jsx)(N, { children: (0, l.jsx)(T, { children: this.props.game.name }) }),
+                (0, l.jsx)(J.A, { platforms: this.props.game.platformAvailability }),
             ],
         });
     }
 }
-function eO(e) {
+function eR(e) {
     let { id: t, children: n } = e,
         r = i.useMemo(() => ({ id: t }), [t]);
-    return (0, l.jsx)(ef.Provider, { value: r, children: n });
+    return (0, l.jsx)(em.Provider, { value: r, children: n });
 }
-class eP extends i.PureComponent {
-    static Generic = eg;
-    static Loading = ex;
-    static Title = eS;
-    static Divider = ey;
-    static User = eE;
-    static Role = eC;
-    static Channel = eI;
-    static Command = eb;
-    static NewCommand = eN;
-    static Emoji = ev;
-    static GIFIntegration = ek;
-    static Sticker = eT;
-    static EmojiUpsell = ej;
-    static Soundmoji = e_;
-    static Game = ew;
-    static Timestamp = eA;
+class ew extends i.PureComponent {
+    static Generic = ep;
+    static Loading = eg;
+    static Title = ex;
+    static Divider = eS;
+    static User = ey;
+    static Role = eE;
+    static Channel = eA;
+    static Command = eI;
+    static NewCommand = eb;
+    static Emoji = eN;
+    static GIFIntegration = eT;
+    static Sticker = ev;
+    static EmojiUpsell = ek;
+    static Soundmoji = ej;
+    static Game = e_;
+    static Timestamp = eC;
     render() {
         let { children: e, className: t, innerClassName: n, id: r, ...a } = this.props;
         return i.Children.count(e) > 0
-            ? (0, l.jsx)(eO, {
+            ? (0, l.jsx)(eR, {
                   id: r ?? "",
                   children: (0, l.jsx)("div", {
                       className: s()(I.nx, t),
@@ -616,4 +609,4 @@ class eP extends i.PureComponent {
             : null;
     }
 }
-let eL = eP;
+let eO = ew;

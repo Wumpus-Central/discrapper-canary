@@ -1,36 +1,35 @@
 a(321073);
 var n = a(477900),
-    i = a(582128),
-    l = a(613412),
+    l = a(582128),
+    i = a(613412),
     s = a(651188),
     r = a(855986),
     o = a(404938),
     u = a(890497),
     d = a(834730),
-    c = a(771871),
-    m = a(103557),
+    m = a(771871),
+    c = a(103557),
     g = a(587895),
     p = a(429913),
     h = a(787763),
     b = a(769015),
     v = a(409626),
-    _ = a(168017),
     x = a(778747),
-    f = a(518805),
-    A = a(454908),
-    C = a(106191),
-    j = a(404277),
-    k = a(379078),
-    y = a(704554),
-    E = a(129230),
-    w = a(21241),
-    I = a(652215),
-    N = a(792996),
-    S = a(614958);
-let G = i.memo(function (e) {
+    _ = a(518805),
+    f = a(454908),
+    A = a(106191),
+    C = a(404277),
+    j = a(379078),
+    k = a(704554),
+    y = a(129230),
+    E = a(21241),
+    w = a(652215),
+    I = a(792996),
+    N = a(614958);
+let S = l.memo(function (e) {
         let { game: t } = e,
             a = (0, r.bG)([g.A], () => g.A.getApplicationByName(t.name) ?? g.A.getApplication(t.id), [t.id, t.name]),
-            i = (0, r.bG)(
+            l = (0, r.bG)(
                 [h.Ay],
                 () => {
                     let e = h.Ay.getVisibleGame(),
@@ -39,23 +38,23 @@ let G = i.memo(function (e) {
                 },
                 [t],
             ),
-            [l] = (0, p.A)([
+            [i] = (0, p.A)([
                 (function () {
                     if (null != t.id) return t.id;
                     if (null != t.name) {
                         let e = g.A.getApplicationByName(t.name);
                         if (null != e) return e.id;
                     }
-                    if (null != i) return i.id;
+                    if (null != l) return l.id;
                 })(),
             ]),
-            s = l ?? a,
-            { data: o } = (0, A.I)(null == s ? t.id : void 0);
-        return (0, n.jsx)(b.A, { pid: i?.pid, game: s ?? o, size: b.M.XSMALL, className: S.Gt });
+            s = i ?? a,
+            { data: o } = (0, f.I)(null == s ? t.id : void 0);
+        return (0, n.jsx)(b.A, { pid: l?.pid, game: s ?? o, size: b.M.XSMALL, className: N.Gt });
     }),
-    M = {
-        searchType: k.n.FUZZY,
-        sortType: k.r.JARO_WINKLER,
+    G = {
+        searchType: j.n.FUZZY,
+        sortType: j.r.JARO_WINKLER,
         searchStringGenerator: (e) => {
             let { game: t, label: a } = e,
                 n = [t.name, a, t.id.toString()];
@@ -64,54 +63,54 @@ let G = i.memo(function (e) {
         throttleMs: 100,
         maxSearchResults: 20,
     },
-    T = [],
-    D = i.memo(function (e) {
-        let { games: t, selectedGame: a, onGameSelected: l, onGameSearchQueryChange: s, placeholder: r } = e,
-            [o, d] = i.useState(""),
-            c = i.useCallback(
+    M = [],
+    T = l.memo(function (e) {
+        let { games: t, selectedGame: a, onGameSelected: i, onGameSearchQueryChange: s, placeholder: r } = e,
+            [o, d] = l.useState(""),
+            m = l.useCallback(
                 (e) => {
                     (d(e), s?.(e));
                 },
                 [s],
             ),
-            m = i.useMemo(() => {
+            c = l.useMemo(() => {
                 let e = [];
-                for (let i of (null != a &&
-                    e.push({ id: a.id, value: a.id, label: a.name, game: a, leading: (0, n.jsx)(G, { game: a }) }),
+                for (let l of (null != a &&
+                    e.push({ id: a.id, value: a.id, label: a.name, game: a, leading: (0, n.jsx)(S, { game: a }) }),
                 t))
-                    (null == a || (a.id !== i.id && a.name.toLowerCase() !== i.name.toLowerCase())) &&
-                        e.push({ id: i.id, value: i.id, label: i.name, game: i, leading: (0, n.jsx)(G, { game: i }) });
+                    (null == a || (a.id !== l.id && a.name.toLowerCase() !== l.name.toLowerCase())) &&
+                        e.push({ id: l.id, value: l.id, label: l.name, game: l, leading: (0, n.jsx)(S, { game: l }) });
                 return e;
             }, [t, a]),
-            g = i.useMemo(() => m.reduce((e, t) => (null != e[t.value] || (e[t.value] = t), e), {}), [m]),
-            [p, h] = i.useState(m),
-            b = i.useCallback((e) => {
+            g = l.useMemo(() => c.reduce((e, t) => (null != e[t.value] || (e[t.value] = t), e), {}), [c]),
+            [p, h] = l.useState(c),
+            b = l.useCallback((e) => {
                 h(e);
             }, []),
-            v = i.useCallback(
+            v = l.useCallback(
                 (e) => {
                     let t = g[e];
                     if (null == t) return;
                     let a = t.game;
-                    (l(a ?? null), c(a?.name ?? ""));
+                    (i(a ?? null), m(a?.name ?? ""));
                 },
-                [g, l, c],
+                [g, i, m],
             ),
-            _ = i.useCallback(
+            x = l.useCallback(
                 (e) => {
                     let t = e.target.value;
-                    (c(t), null != a && t !== a.name && l(null));
+                    (m(t), null != a && t !== a.name && i(null));
                 },
-                [a, l, c],
+                [a, i, m],
             );
         return (
-            (0, y.RT)(o, m, b, M),
+            (0, k.RT)(o, c, b, G),
             (0, n.jsx)(u.Z, {
                 options: p,
                 selectionMode: "single",
                 value: a?.id ?? void 0,
                 onSelectionChange: v,
-                onQueryChange: _,
+                onQueryChange: x,
                 placeholder: r,
                 clearable: !0,
                 maxOptionsVisible: 5,
@@ -123,49 +122,48 @@ a.d(
     {},
     {
         default: function (e) {
-            let { onClose: t, transitionState: a, onSubmitted: p, detected: h, defaultStep: k = "issue_selection" } = e,
-                [y, G] = i.useState(k),
-                [M, D] = i.useState(null),
-                [L, O] = i.useState(""),
-                [R, Z] = i.useState(null),
-                [K, F] = i.useState(""),
-                Q = i.useMemo(() => (0, v.u9)(), []),
-                { results: B, onSelect: J } = (0, f.J)(L, { surface: x.K.DETECTION_REPORT, filterGroup: s.m.DEFAULT }),
-                P = B ?? T,
-                { extraChromeEnabled: V } = _.A.useConfig({ location: "game_detection_report" }),
-                Y = i.useMemo(
+            let { onClose: t, transitionState: a, onSubmitted: p, detected: h, defaultStep: j = "issue_selection" } = e,
+                [k, S] = l.useState(j),
+                [G, T] = l.useState(null),
+                [D, L] = l.useState(""),
+                [O, R] = l.useState(null),
+                [Z, K] = l.useState(""),
+                F = l.useMemo(() => (0, v.u9)(), []),
+                { results: Q, onSelect: B } = (0, _.J)(D, { surface: x.K.DETECTION_REPORT, filterGroup: s.m.DEFAULT }),
+                J = Q ?? M,
+                P = l.useMemo(
                     () =>
-                        P.map((e) => ({
+                        J.map((e) => ({
                             id: e.id,
                             value: e.id,
                             label: e.name,
-                            leading: (0, n.jsx)(C.A, { game: e, iconClassName: S.Gt, withBackground: V }),
-                            trailing: V ? (0, n.jsx)(j.A, { platforms: e.platformAvailability }) : void 0,
+                            leading: (0, n.jsx)(A.A, { game: e, iconClassName: N.Gt, withBackground: !0 }),
+                            trailing: (0, n.jsx)(C.A, { platforms: e.platformAvailability }),
                         })),
-                    [P, V],
+                    [J],
                 ),
-                z = i.useCallback(
+                V = l.useCallback(
                     (e) => {
-                        let t = P.find((t) => {
+                        let t = J.find((t) => {
                             let { id: a } = t;
                             return a === e;
                         });
-                        (null != t && J(t.id), Z(t ?? null), O(t?.name ?? ""));
+                        (null != t && B(t.id), R(t ?? null), L(t?.name ?? ""));
                     },
-                    [P, J],
+                    [J, B],
                 ),
-                U = i.useCallback(
+                Y = l.useCallback(
                     (e) => {
                         let t = e.target.value;
-                        (O(t), null != R && t !== R.name && Z(null));
+                        (L(t), null != O && t !== O.name && R(null));
                     },
-                    [R],
+                    [O],
                 ),
-                X = i.useCallback((e) => e, []),
-                q = (function (e) {
+                z = l.useCallback((e) => e, []),
+                U = (function (e) {
                     let t = e?.applicationId,
                         a = (0, r.bG)([g.A], () => g.A.getApplication(t), [t]),
-                        { data: n } = (0, A.I)(e?.gameId);
+                        { data: n } = (0, f.I)(e?.gameId);
                     return null == e
                         ? null
                         : {
@@ -174,44 +172,44 @@ a.d(
                               analyticsId: e.applicationId ?? e.gameId ?? "",
                           };
                 })(h),
-                H = null != q;
-            function W() {
+                X = null != U;
+            function q() {
                 ((0, v.K6)({
-                    viewId: Q,
-                    applicationId: q?.analyticsId ?? "",
-                    suggestedGameName: "" !== L.trim() ? L.trim() : void 0,
-                    suggestedGameApplicationId: R?.id ?? null,
-                    feedback: "" !== K.trim() ? K.trim() : void 0,
+                    viewId: F,
+                    applicationId: U?.analyticsId ?? "",
+                    suggestedGameName: "" !== D.trim() ? D.trim() : void 0,
+                    suggestedGameApplicationId: O?.id ?? null,
+                    feedback: "" !== Z.trim() ? Z.trim() : void 0,
                     submitted: !0,
                 }),
-                    p?.(R ?? null),
+                    p?.(O ?? null),
                     t());
             }
-            let $ = (function () {
-                switch (y) {
+            let H = (function () {
+                switch (k) {
                     case "issue_selection":
-                        return { title: N.intl.string(N.t["6tnjbD"]), actions: [] };
+                        return { title: I.intl.string(I.t["6tnjbD"]), actions: [] };
                     case "game_search":
                         return {
-                            title: H ? N.intl.string(N.t.TZgkxY) : N.intl.string(N.t["+ie+wX"]),
+                            title: X ? I.intl.string(I.t.TZgkxY) : I.intl.string(I.t["+ie+wX"]),
                             actions: [
                                 {
-                                    text: N.intl.string(N.t.geKm7t),
-                                    onClick: W,
+                                    text: I.intl.string(I.t.geKm7t),
+                                    onClick: q,
                                     variant: "primary",
-                                    disabled: "" === L.trim(),
+                                    disabled: "" === D.trim(),
                                 },
                             ],
                         };
                     case "other_feedback":
                         return {
-                            title: N.intl.string(N.t.tdDpJj),
+                            title: I.intl.string(I.t.tdDpJj),
                             actions: [
                                 {
-                                    text: N.intl.string(N.t.geKm7t),
-                                    onClick: W,
+                                    text: I.intl.string(I.t.geKm7t),
+                                    onClick: q,
                                     variant: "primary",
-                                    disabled: "" === K.trim(),
+                                    disabled: "" === Z.trim(),
                                 },
                             ],
                         };
@@ -220,48 +218,48 @@ a.d(
                 }
             })();
             return (0, n.jsx)(o.a, {
-                ...$,
+                ...H,
                 transitionState: a,
                 onClose: t,
-                trackingProps: { impression: { impressionName: l.ImpressionNames.GAME_DETECTION_REPORT_MODAL } },
+                trackingProps: { impression: { impressionName: i.ImpressionNames.GAME_DETECTION_REPORT_MODAL } },
                 children: (function () {
-                    switch (y) {
+                    switch (k) {
                         case "issue_selection":
                             return (0, n.jsxs)("div", {
-                                className: S.Qs,
+                                className: N.Qs,
                                 children: [
                                     (0, n.jsx)(d.E, {
                                         variant: "body-sm/normal",
                                         color: "text-muted",
-                                        children: N.intl.string(N.t.IQHicr),
+                                        children: I.intl.string(I.t.IQHicr),
                                     }),
                                     (0, n.jsx)("div", {
-                                        className: S.R$,
-                                        children: (0, n.jsx)(c.z, {
-                                            value: M ?? void 0,
+                                        className: N.R$,
+                                        children: (0, n.jsx)(m.z, {
+                                            value: G ?? void 0,
                                             onChange: (e) => {
-                                                (D(e),
-                                                    E.default.track(I.HAw.GAME_DETECTION_FEEDBACK_MODAL, {
+                                                (T(e),
+                                                    y.default.track(w.HAw.GAME_DETECTION_FEEDBACK_MODAL, {
                                                         selected_option: e,
-                                                        application_id: q?.analyticsId ?? null,
+                                                        application_id: U?.analyticsId ?? null,
                                                     }),
                                                     setTimeout(() => {
                                                         "game_not_detected" === e || "wrong_game_shown" === e
-                                                            ? G("game_search")
-                                                            : G("other_feedback");
+                                                            ? S("game_search")
+                                                            : S("other_feedback");
                                                     }, 100));
                                             },
-                                            options: H
+                                            options: X
                                                 ? [
-                                                      { name: N.intl.string(N.t.TZgkxY), value: "wrong_game_shown" },
-                                                      { name: N.intl.string(N.t.tdDpJj), value: "other_feedback" },
+                                                      { name: I.intl.string(I.t.TZgkxY), value: "wrong_game_shown" },
+                                                      { name: I.intl.string(I.t.tdDpJj), value: "other_feedback" },
                                                   ]
                                                 : [
                                                       {
-                                                          name: N.intl.string(N.t["+ie+wX"]),
+                                                          name: I.intl.string(I.t["+ie+wX"]),
                                                           value: "game_not_detected",
                                                       },
-                                                      { name: N.intl.string(N.t.tdDpJj), value: "other_feedback" },
+                                                      { name: I.intl.string(I.t.tdDpJj), value: "other_feedback" },
                                                   ],
                                         }),
                                     }),
@@ -269,61 +267,61 @@ a.d(
                             });
                         case "game_search":
                             return (0, n.jsxs)("div", {
-                                className: S.Qs,
+                                className: N.Qs,
                                 children: [
                                     (0, n.jsx)(d.E, {
                                         variant: "body-sm/normal",
                                         color: "text-muted",
-                                        children: H ? N.intl.string(N.t["79o/iq"]) : N.intl.string(N.t["r/2pZy"]),
+                                        children: X ? I.intl.string(I.t["79o/iq"]) : I.intl.string(I.t["r/2pZy"]),
                                     }),
-                                    H &&
+                                    X &&
                                         (0, n.jsxs)(n.Fragment, {
                                             children: [
                                                 (0, n.jsxs)("div", {
-                                                    className: S.Gr,
+                                                    className: N.Gr,
                                                     children: [
                                                         (0, n.jsx)(b.A, {
-                                                            game: q?.icon,
+                                                            game: U?.icon,
                                                             size: b.M.MEDIUM_LARGE,
-                                                            className: S.q_,
-                                                            withBackground: V,
+                                                            className: N.q_,
+                                                            withBackground: !0,
                                                         }),
                                                         (0, n.jsx)(d.E, {
                                                             variant: "body-md/semibold",
                                                             color: "text-strong",
-                                                            children: q?.name,
+                                                            children: U?.name,
                                                         }),
                                                     ],
                                                 }),
-                                                (0, n.jsx)(w.A, {}),
+                                                (0, n.jsx)(E.A, {}),
                                             ],
                                         }),
                                     (0, n.jsx)(u.Z, {
-                                        options: Y,
+                                        options: P,
                                         selectionMode: "single",
-                                        value: R?.id,
-                                        onSelectionChange: z,
-                                        onQueryChange: U,
-                                        customMatchSorter: X,
+                                        value: O?.id,
+                                        onSelectionChange: V,
+                                        onQueryChange: Y,
+                                        customMatchSorter: z,
                                         clearable: !0,
                                         maxOptionsVisible: 5,
-                                        placeholder: H ? N.intl.string(N.t["/SGi7v"]) : N.intl.string(N.t.ss9Zwa),
+                                        placeholder: X ? I.intl.string(I.t["/SGi7v"]) : I.intl.string(I.t.ss9Zwa),
                                     }),
                                 ],
                             });
                         case "other_feedback":
                             return (0, n.jsxs)("div", {
-                                className: S.Qs,
+                                className: N.Qs,
                                 children: [
                                     (0, n.jsx)(d.E, {
                                         variant: "body-sm/normal",
                                         color: "text-muted",
-                                        children: N.intl.string(N.t.IblYEw),
+                                        children: I.intl.string(I.t.IblYEw),
                                     }),
-                                    (0, n.jsx)(m.f, {
-                                        value: K,
-                                        onChange: F,
-                                        placeholder: N.intl.string(N.t.aiPKV4),
+                                    (0, n.jsx)(c.f, {
+                                        value: Z,
+                                        onChange: K,
+                                        placeholder: I.intl.string(I.t.aiPKV4),
                                         maxLength: 300,
                                         rows: 4,
                                     }),
@@ -335,6 +333,6 @@ a.d(
                 })(),
             });
         },
-        i: D,
+        i: T,
     },
 );
