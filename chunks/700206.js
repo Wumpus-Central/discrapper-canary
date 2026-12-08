@@ -1,49 +1,56 @@
 var l = i(582128),
     n = i(855986),
     s = i(73825),
-    r = i(97352),
-    a = i(166403),
+    a = i(97352),
+    r = i(166403),
     o = i(636194),
-    c = i(624456),
-    d = i(652215);
+    c = i(624456);
+let u = new WeakMap();
 i.d(
     e,
     {},
     {
         A: function (t) {
-            let e = (0, n.bG)([a.A], () => a.A.getSubscriptions()),
-                i = l.useMemo(() => {
-                    if (null == e) return {};
-                    let t = {};
-                    for (let i of Object.values(e)) i.type === d.rzx.GUILD && (t[(0, c.M)(i)] = i);
-                    return t;
-                }, [e]),
-                { activeSubscription: u, activeSubscriptionListing: m } = (0, n.cf)([o.A], () => {
+            let e = (0, n.bG)([r.A], () => r.A.getSubscriptions()),
+                [i, d] = l.useState(() => Date.now()),
+                { roleSubscriptionsByPlanIds: m, nextPeriodEnd: h } = l.useMemo(() => {
+                    let t;
+                    if (null == e) return { roleSubscriptionsByPlanIds: {}, nextPeriodEnd: null };
+                    let l = Math.max(i, (null == (t = u.get(e)) && ((t = Date.now()), u.set(e, t)), t)),
+                        n = Object.values(e);
+                    return { roleSubscriptionsByPlanIds: (0, c.oi)(n, l), nextPeriodEnd: (0, c.dZ)(n, l) };
+                }, [e, i]);
+            l.useEffect(() => {
+                if (null == h) return;
+                let t = setTimeout(() => d(Date.now()), Math.min(Math.max(h - Date.now(), 0), 0x7fffffff));
+                return () => clearTimeout(t);
+            }, [h, i]);
+            let { activeSubscription: x, activeSubscriptionListing: g } = (0, n.cf)([o.A], () => {
                     let e,
-                        l = null,
-                        n = null != t ? o.A.getSubscriptionGroupListing(t) : null;
-                    for (let t of n?.subscription_listings_ids ?? []) {
-                        let n = o.A.getSubscriptionListing(t),
-                            s = n?.subscription_plans[0].id;
-                        if (null == s) continue;
-                        let r = i[s];
-                        if (null != r) {
-                            ((l = r), (e = n));
+                        i = null,
+                        l = null != t ? o.A.getSubscriptionGroupListing(t) : null;
+                    for (let t of l?.subscription_listings_ids ?? []) {
+                        let l = o.A.getSubscriptionListing(t),
+                            n = l?.subscription_plans[0].id;
+                        if (null == n) continue;
+                        let s = m[n];
+                        if (null != s) {
+                            ((i = s), (e = l));
                             break;
                         }
                     }
-                    return { activeSubscription: l, activeSubscriptionListing: e };
+                    return { activeSubscription: i, activeSubscriptionListing: e };
                 }),
-                h = m?.subscription_plans[0],
-                x = h?.id,
-                g = h?.sku_id,
-                f = (0, n.bG)([r.A], () => (null != x ? r.A.get(x) : null)),
-                v = m?.soft_deleted;
+                f = g?.subscription_plans[0],
+                v = f?.id,
+                j = f?.sku_id,
+                _ = (0, n.bG)([a.A], () => (null != v ? a.A.get(v) : null)),
+                p = g?.soft_deleted;
             return (
                 l.useEffect(() => {
-                    null != f || null == g || r.A.isFetchingForSKU(g) || (0, s.ur)(g, void 0, void 0, v);
-                }, [f, g, v]),
-                { activeSubscription: u, activeSubscriptionListing: m, activeSubscriptionPlanFromStore: f }
+                    null != _ || null == j || a.A.isFetchingForSKU(j) || (0, s.ur)(j, void 0, void 0, p);
+                }, [_, j, p]),
+                { activeSubscription: x, activeSubscriptionListing: g, activeSubscriptionPlanFromStore: _ }
             );
         },
     },

@@ -10998,7 +10998,7 @@ let EN = function (e) {
             handleToggleExpanded: r,
             subscriptionInfo: a,
         } = (function (e) {
-            let t = (0, EA.M)(e),
+            let t = (0, EA.M7)(e),
                 n = (0, I.bG)([Eg.A], () => Eg.A.getSubscriptionListingForPlan(t)),
                 i = (0, I.bG)([Eg.A], () =>
                     null != n ? Eg.A.getSubscriptionGroupListingForSubscriptionListing(n.id) : null,
