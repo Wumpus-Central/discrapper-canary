@@ -1,35 +1,43 @@
 var a = n(582128),
-    r = n(158390),
+    r = n(273431),
     i = n(856383),
     l = n(602345);
 let s = !1,
-    o = 0,
-    u = null,
-    d = new Set(),
-    c = new r.A(2e3, 3e4);
+    o = null,
+    u = new Set();
+async function d(e) {
+    try {
+        await e;
+    } catch {}
+}
+function c() {
+    let e = (async function () {
+        try {
+            await (0, l.P)();
+        } catch (t) {
+            let e = t instanceof l.X ? t : new l.X(t);
+            throw (i.A.captureException(e), e);
+        }
+        ((s = !0), u.forEach((e) => e()));
+    })();
+    return (d(e), (o = e), e);
+}
 function f() {
+    let e, t;
     return (
-        u ??
-        (function e() {
-            let t = (async function (t) {
-                try {
-                    await (0, l.P)();
-                } catch (a) {
-                    let n = a instanceof l.X ? a : new l.X(a);
-                    throw (i.A.captureException(n), n.retryable && t <= 3 && c.fail(e), n);
-                }
-                (c.succeed(), (s = !0), d.forEach((e) => e()));
-            })((o += 1));
-            return (
-                !(async function (e) {
-                    try {
-                        await e;
-                    } catch {}
-                })(t),
-                (u = t),
-                t
-            );
-        })()
+        o ??
+        ((e = c()),
+        (t = 0),
+        d(
+            (0, r.A)(() => (1 == ++t ? e : c()), {
+                maxAttempts: 4,
+                isRetryable: (e) => e instanceof l.X && e.retryable,
+                min: 2e3,
+                max: 3e4,
+                onUserChange: "ignore",
+            }),
+        ),
+        e)
     );
 }
 function b() {
@@ -37,9 +45,9 @@ function b() {
 }
 function g(e) {
     return (
-        d.add(e),
+        u.add(e),
         () => {
-            d.delete(e);
+            u.delete(e);
         }
     );
 }

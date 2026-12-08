@@ -1,58 +1,59 @@
 let r;
-var s = t(81143);
-let n = new Map(),
-    a = new Map(),
-    o = new Set(),
-    i = Promise.resolve(),
-    c = 0;
-function p(e) {
-    let l = n.get(e);
-    if (null != l) return l;
+var s = l(81143),
+    n = l(225004);
+let a = new Map(),
+    o = new Map(),
+    i = new Set(),
+    c = Promise.resolve(),
+    p = 0;
+function h(e) {
+    let t = a.get(e);
+    if (null != t) return t;
     if (!(e in s.pb)) {
-        let l = Promise.resolve(null);
-        return (n.set(e, l), l);
+        let t = Promise.resolve(null);
+        return (a.set(e, t), t);
     }
-    let t = c;
+    let l = p;
     return (
-        (i = (l = i
+        (c = (t = c
             .then(async () => {
-                let l = await (null == r &&
+                let t = await (null == r &&
                     (r = Promise.resolve()
-                        .then(() => (0, s.A)())
+                        .then(() => (0, n.o)(() => (0, s.A)()))
                         .catch(() => null)
                         .then((e) => (null == e && (r = void 0), e))),
                 r);
-                return null == l ? null : l.loadGrammar(s.pb[e]);
+                return null == t ? null : (0, n.o)(() => t.loadGrammar(s.pb[e]));
             })
-            .then((l) => {
-                if (t !== c) return null;
-                if (null == l) return (n.delete(e), a.delete(e), null);
-                for (let t of (a.set(e, l), o)) t(e);
-                return l;
+            .then((t) => {
+                if (l !== p) return null;
+                if (null == t) return (a.delete(e), o.delete(e), null);
+                for (let l of (o.set(e, t), i)) l(e);
+                return t;
             })
-            .catch(() => (t !== c || (n.delete(e), a.delete(e)), null))).then(
+            .catch(() => (l !== p || (a.delete(e), o.delete(e)), null))).then(
             () => {},
             () => {},
         )),
-        n.set(e, l),
-        l
+        a.set(e, t),
+        t
     );
 }
-t.d(
-    l,
+l.d(
+    t,
     {},
     {
         W6: function () {
-            (c++, (r = void 0), n.clear(), a.clear());
+            (p++, (r = void 0), a.clear(), o.clear());
         },
         gf: function (e) {
-            return (o.add(e), () => o.delete(e));
+            return (i.add(e), () => i.delete(e));
         },
         k3: function (e) {
-            return p(e);
+            return h(e);
         },
         vo: function (e) {
-            return a.has(e) ? (a.get(e) ?? null) : (p(e), null);
+            return o.has(e) ? (o.get(e) ?? null) : (h(e), null);
         },
     },
 );

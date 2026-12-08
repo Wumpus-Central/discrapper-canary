@@ -451,9 +451,9 @@ var eF = n(581007),
     e6 = n(828162),
     e9 = n(517352),
     e2 = n(641436),
-    e4 = n(912510),
-    e5 = n(247806);
-function e7(e) {
+    e5 = n(912510),
+    e7 = n(247806);
+function e4(e) {
     let { indicator: t } = e;
     if (null == t) return null;
     switch (t.type) {
@@ -530,16 +530,16 @@ let e8 = { animation: { BEG: 0, END: 75 }, LOOP: { BEG: 76, END: 376 } },
             children: [
                 (0, r.jsx)(ed.G, {
                     ref: A,
-                    className: e5.kL,
+                    className: e7.kL,
                     id: `skill-trees-${t}`,
                     renderIcon: (e) => (0, r.jsx)(eZ.BoostGemIcon, { size: "md", className: e, color: "currentColor" }),
                     background:
                         N &&
                         (0, r.jsx)("div", {
-                            className: e5.Fi,
+                            className: e7.Fi,
                             children: (0, r.jsx)(e$.t, {
                                 nextScene: null == I ? "animation" : "LOOP",
-                                className: e5.UU,
+                                className: e7.UU,
                                 sceneSegments: e8,
                                 importData: () => n.e(867807).then(n.t.bind(n, 217762, 19)),
                                 onScenePlay: b,
@@ -547,15 +547,15 @@ let e8 = { animation: { BEG: 0, END: 75 }, LOOP: { BEG: 76, END: 376 } },
                             }),
                         }),
                     text: (0, r.jsx)("span", {
-                        className: eM()({ [e5.A7]: l?.showUnread === !0 }),
-                        children: eg.intl.string(e4.default.yv3DJJ),
+                        className: eM()({ [e7.A7]: l?.showUnread === !0 }),
+                        children: eg.intl.string(e5.default.yv3DJJ),
                     }),
                     selected: i,
                     onClick: u,
                     showUnread: l?.showUnread === !0,
                     trailing: d
                         ? (0, r.jsx)(er.E, { type: "new", variant: "primary" })
-                        : (0, r.jsx)(e7, { indicator: l?.indicator }),
+                        : (0, r.jsx)(e4, { indicator: l?.indicator }),
                 }),
                 x(),
             ],
@@ -637,7 +637,7 @@ let tA = (e) => {
                                 (0, r.jsx)(ti.E, {
                                     className: tg.Qq,
                                     variant: "body-xs/semibold",
-                                    children: eg.intl.string(e4.default.NI6Ihe),
+                                    children: eg.intl.string(e5.default.NI6Ihe),
                                 }),
                                 i >= n &&
                                     (0, r.jsx)(ti.E, {
@@ -654,8 +654,8 @@ let tA = (e) => {
                                     className: eM()(tg.Qq, tg.ue),
                                     variant: "body-xs/semibold",
                                     children: o
-                                        ? eg.intl.formatToPlainString(e4.default["Ehpq+7"], { appliedBoostCount: t })
-                                        : eg.intl.formatToPlainString(e4.default["/rbPDs"], {
+                                        ? eg.intl.formatToPlainString(e5.default["Ehpq+7"], { appliedBoostCount: t })
+                                        : eg.intl.formatToPlainString(e5.default["/rbPDs"], {
                                               appliedBoostCount: t,
                                               maxBoostCount: n,
                                           }),
@@ -760,9 +760,9 @@ var tG = n(787541),
     t6 = n(559106),
     t9 = n(847374),
     t2 = n(285796),
-    t4 = n(983851),
-    t5 = n(914430),
-    t7 = n(47167),
+    t5 = n(983851),
+    t7 = n(914430),
+    t4 = n(47167),
     t8 = n(485947),
     ne = n(970853),
     nt = n(93055),
@@ -803,10 +803,10 @@ let no = F(
                 A = (0, h.bG)([V.Ay], () => V.Ay.isChannelMuted(i.getGuildId(), i.id)),
                 f = (0, h.bG)([L.A], () => L.A.isCollapsed(i.id)),
                 p = (0, h.bG)([P.A], () => P.A.can(H.xBc.MANAGE_CHANNELS, i)),
-                C = (0, t7.Ay)(i);
+                C = (0, t4.Ay)(i);
             t = null != u ? (d > u ? ns.mU : ns.TR) : ns.fx;
             let E = a.useCallback(() => {
-                    f ? (0, t5.fh)(i.id) : (0, t5.Gv)(i.id);
+                    f ? (0, t7.fh)(i.id) : (0, t7.Gv)(i.id);
                 }, [i.id, f]),
                 x = a.useCallback(
                     (e) => {
@@ -1003,7 +1003,7 @@ let no = F(
                 variant: "secondary",
                 fullWidth: !0,
                 onClick: i,
-                icon: t4.VoiceNormalIcon,
+                icon: t5.VoiceNormalIcon,
                 text: n ? eg.intl.string(eg.t["/eB9Bg"]) : eg.intl.string(eg.t.Q2gPWl),
             }),
         });
@@ -1028,7 +1028,7 @@ let no = F(
     }),
     nh = a.memo(function (e) {
         let { channel: t } = e,
-            n = (0, t7.Ay)(t);
+            n = (0, t4.Ay)(t);
         return (0, r.jsx)("li", {
             className: ns.fx,
             children: (0, r.jsx)("div", {
@@ -1232,7 +1232,7 @@ function nW(e) {
                     onClick: s,
                     tabIndex: n,
                     "aria-label": eg.intl.string(eg.t["96ANUN"]),
-                    children: (0, r.jsx)(t4.VoiceNormalIcon, { size: "xs", color: "currentColor", className: ef.gE }),
+                    children: (0, r.jsx)(t5.VoiceNormalIcon, { size: "xs", color: "currentColor", className: ef.gE }),
                 }),
             }),
             (0, r.jsx)(ei.m, {
@@ -1251,7 +1251,7 @@ function nW(e) {
 }
 var nz = n(753502),
     nK = n(152007),
-    nY = n(218461);
+    nY = n(217366);
 function nX(e) {
     return null != e && e > 0;
 }
@@ -1310,7 +1310,7 @@ function n3(e) {
 var n6 = n(588224),
     n9 = n(672812),
     n2 = n(447199);
-function n4(e) {
+function n5(e) {
     let { thread: t, countInVoice: n, hasVideo: i, mentionCount: l, isMentionLowImportance: s } = e,
         a = n > 0 && t.userLimit > 0,
         o = nX(l);
@@ -1324,7 +1324,7 @@ function n4(e) {
           })
         : null;
 }
-function n5(e) {
+function n7(e) {
     let { style: t, withGuildIcon: n, inverted: i } = e,
         l = { className: eM()(n2.GI, { [n2.a7]: n }, { [n2.BJ]: i }), style: t },
         { density: s } = (0, E.wR)();
@@ -1388,11 +1388,11 @@ function n5(e) {
             });
     }
 }
-let n7 = a.memo(function (e) {
+let n4 = a.memo(function (e) {
     let { thread: t, isSelectedChannel: i, isSelectedVoice: l, isLast: s, withGuildIcon: o } = e,
         d = (0, h.bG)([tx.Ay], () => tx.Ay.getVoiceStatesForChannel(t), [t]),
         u = (0, h.bG)([nH.A], () => nH.A.hasVideo(t.id)),
-        m = (0, t7.Ay)(t),
+        m = (0, t4.Ay)(t),
         {
             unread: g,
             mentionCount: A,
@@ -1460,10 +1460,10 @@ let n7 = a.memo(function (e) {
         role: S,
         className: eM()(ef.fx, { [ef.wH]: i }),
         children: [
-            (0, r.jsx)(n5, { withGuildIcon: o }),
+            (0, r.jsx)(n7, { withGuildIcon: o }),
             s
                 ? null
-                : (0, r.jsx)(n5, {
+                : (0, r.jsx)(n7, {
                       withGuildIcon: o,
                       inverted: !0,
                       style: { transform: "rotateX(180deg) translateY(-9px)" },
@@ -1507,7 +1507,7 @@ let n7 = a.memo(function (e) {
                                         onClick: nq.dG,
                                         onKeyDown: nq.dG,
                                         children: [
-                                            (0, r.jsx)(n4, {
+                                            (0, r.jsx)(n5, {
                                                 thread: t,
                                                 countInVoice: I,
                                                 hasVideo: u,
@@ -1661,8 +1661,8 @@ let ir = a.memo(function (e) {
         role: m,
         className: eM()(ef.fx, ie.nM, { [ef.wH]: s }),
         children: [
-            (0, r.jsx)(n5, {}),
-            l ? null : (0, r.jsx)(n5, { inverted: !0, style: ii }),
+            (0, r.jsx)(n7, {}),
+            l ? null : (0, r.jsx)(n7, { inverted: !0, style: ii }),
             h ? (0, r.jsx)("div", { className: eM()(n9.gy, n9.WS, ie.gy) }) : null,
             (0, r.jsx)(t6.vN, {
                 focusTarget: A,
@@ -1949,7 +1949,7 @@ let iy = F(function (e) {
         }),
         f = (0, h.bG)([U.A], () => U.A.getChannel(A?.parent_id)),
         p = i === A?.id,
-        C = (0, t7.Ay)(A),
+        C = (0, t4.Ay)(A),
         E = (0, h.bG)([P.A], () =>
             null != f ? P.A.can(H.xBc.MANAGE_CHANNELS, f) : null != t && P.A.can(H.xBc.MANAGE_CHANNELS, t),
         ),
@@ -2327,7 +2327,7 @@ let i9 = a.memo(function (e) {
           });
 });
 var i2 = n(581925);
-function i4(e) {
+function i5(e) {
     let { guild: t, selected: n } = e;
     return (0, r.jsx)(ed.G, {
         id: `official-messages-page-${t.id}`,
@@ -2339,12 +2339,12 @@ function i4(e) {
         },
     });
 }
-var i5 = n(514179);
-function i7(e) {
+var i7 = n(514179);
+function i4(e) {
     let { guild: t, selected: i } = e;
     return (0, r.jsx)(ed.G, {
         id: `subscriptions-${t.id}`,
-        renderIcon: (e) => (0, r.jsx)(i5.A, { className: e }),
+        renderIcon: (e) => (0, r.jsx)(i7.A, { className: e }),
         text: eg.intl.string(eg.t["KzCF/6"]),
         selected: i,
         onClick: function () {
@@ -2439,7 +2439,7 @@ function ld(e) {
 }
 let lc = a.memo(function (e) {
     let { channel: t, selectedChannel: n, selectedVoiceChannelId: i, sortedThreadIds: l, withGuildIcon: s } = e,
-        a = (0, t7.Ay)(t),
+        a = (0, t4.Ay)(t),
         { density: o } = (0, E.wR)(),
         d = (0, h.yK)([U.A], () => l.map((e) => U.A.getChannel(e)).filter(tN.Vq), [l]),
         c = (0, h.bG)([tx.Ay], () => {
@@ -2460,7 +2460,7 @@ let lc = a.memo(function (e) {
                 }),
                 d.map((e, t) =>
                     (0, r.jsx)(
-                        n7,
+                        n4,
                         {
                             thread: e,
                             isSelectedChannel: n?.id === e.id,
@@ -2900,7 +2900,7 @@ let l0 = F(
                     E = this.getTooltipText(),
                     x = (0, r.jsxs)("li", {
                         className: eM()(this.getModeClass(), { [ef.r9]: this.isDisabled() }),
-                        "data-dnd-name": (0, t7.m1)(e, lb.default, lw.A),
+                        "data-dnd-name": (0, t4.m1)(e, lb.default, lw.A),
                         children: [
                             (0, r.jsx)(lu.Y, {
                                 targetElementRef: this.channelItemRef,
@@ -3080,7 +3080,7 @@ let l6 = F(
                     } = this.props,
                     a = (0, r.jsx)("li", {
                         className: eM()(this.getClassName(), { [ef.r9]: this.isDisabled() }),
-                        "data-dnd-name": (0, t7.m1)(e, lb.default, lw.A),
+                        "data-dnd-name": (0, t4.m1)(e, lb.default, lw.A),
                         children: (0, r.jsxs)(nq.Ay, {
                             className: ef.Ki,
                             channel: e,
@@ -3111,9 +3111,9 @@ let l6 = F(
         return (0, r.jsx)(l6, { ...l, ...e });
     });
 var l2 = n(811024),
-    l4 = n(323073),
-    l5 = n(911040);
-function l7(e) {
+    l5 = n(323073),
+    l7 = n(911040);
+function l4(e) {
     if (null == e) return null;
     switch (e.type) {
         case "embedded-activities":
@@ -3431,7 +3431,7 @@ var sT = n(713654),
 function sU(e) {
     let { channel: t } = e,
         n = (0, h.bG)([O.A], () => O.A.getGuild(t.guild_id)),
-        i = (0, t7.Ay)(t),
+        i = (0, t4.Ay)(t),
         l = (0, sT.gU)(t, n);
     return null == l
         ? null
@@ -3713,7 +3713,7 @@ let sP = F(
                 } = this.props,
                 { shouldShowThreadsPopout: _, shouldShowActivities: b } = this.state,
                 j = E && null != p && p.length > 0,
-                G = l7(A),
+                G = l4(A),
                 v = x ? { source: lR.A.CHANNEL_LIST_SUGGESTED_SECTION } : void 0,
                 y = (0, lg.Ay)({
                     channel: e,
@@ -3724,7 +3724,7 @@ let sP = F(
                 }),
                 R = (0, r.jsxs)("li", {
                     className: eM()(this.getClassName(), { [ef.r9]: this.isDisabled(), [ef.wH]: n }),
-                    "data-dnd-name": (0, t7.m1)(e, lb.default, lw.A),
+                    "data-dnd-name": (0, t4.m1)(e, lb.default, lw.A),
                     onMouseEnter: a || j ? this.handleMouseEnter : void 0,
                     onMouseLeave: a || j ? this.handleMouseLeave : void 0,
                     children: [
@@ -3820,7 +3820,7 @@ function sw(e) {
         g = (0, h.bG)([iq.A], () => iq.A.shouldIndicateNewChannel(n.id, t.id)),
         { needSubscriptionToAccess: A, isSubscriptionGated: f } = (0, nP.A)(t.id),
         p = (0, h.bG)([V.Ay], () => V.Ay.isFavorite(n.id, t.id)),
-        C = (0, l4.ni)(t),
+        C = (0, l5.ni)(t),
         E = (0, l2.Gp)(t.id),
         x = l$({
             channel: t,
@@ -3835,7 +3835,7 @@ function sw(e) {
         }),
         N = (0, lV.Ay)(t),
         I = (0, h.bG)([sr.A, ss.Ay], () => sr.A.getChannelId() !== t.id && ss.Ay.isCurrentUserGuest(t.getGuildId())),
-        { frameId: S, runningLabel: _ } = (0, l5.A)(t);
+        { frameId: S, runningLabel: _ } = (0, l7.A)(t);
     return I
         ? null
         : (0, r.jsx)(sP, {
@@ -4077,8 +4077,8 @@ let s9 = new s6(tr.h, {
     USER_GUILD_SETTINGS_GUILD_AND_CHANNELS_UPDATE: s3,
 });
 var s2 = n(350536);
-let s4 = { friction: 30, tension: 300 };
-function s5(e) {
+let s5 = { friction: 30, tension: 300 };
+function s7(e) {
     let { guildChannels: t, jumpToVoiceChannels: n } = e,
         i = t.getCategoryFromSection(t.voiceChannelsSectionNumber),
         l = (0, h.bG)([tx.Ay], () => tx.Ay.getVoiceStates(t.id), [t.id]),
@@ -4094,7 +4094,7 @@ function s5(e) {
         className: eM()(s2.M0, s2.OF),
         onClick: s,
         children: [
-            (0, r.jsx)(t4.VoiceNormalIcon, {
+            (0, r.jsx)(t5.VoiceNormalIcon, {
                 size: "custom",
                 className: s2.Gs,
                 width: 14,
@@ -4117,7 +4117,7 @@ function s5(e) {
         ],
     });
 }
-function s7(e) {
+function s4(e) {
     let { position: t, guildChannels: n, guildChannelsVersion: i, jumpToVoiceChannels: l, jumpToChannel: s } = e,
         { bottomBar: o, topBar: d } = (0, h.cf)([s9], () => s9.getUnreadStateForGuildId(n.id)),
         c = (0, h.bG)([sk.A], () => sk.A.isFocused()),
@@ -4126,7 +4126,7 @@ function s7(e) {
         f = (0, tn.z)(
             {
                 to: { transform: A ? ("bottom" === t ? "translateY(180%)" : "translateY(-180%)") : "translateY(0%)" },
-                config: s4,
+                config: s5,
             },
             c ? "respect-motion-settings" : "animate-never",
         ),
@@ -4186,7 +4186,7 @@ function s7(e) {
                             }),
                         });
                     case sB.VOICE_CHANNELS:
-                        return (0, r.jsx)(s5, { jumpToVoiceChannels: l, guildChannels: n, guildChannelsVersion: i });
+                        return (0, r.jsx)(s7, { jumpToVoiceChannels: l, guildChannels: n, guildChannelsVersion: i });
                     default:
                         return;
                 }
@@ -4561,7 +4561,7 @@ let rD = F(
             renderSubtitle(e) {
                 let { disableTooltips: t } = e,
                     { channel: n, connected: i } = this.props,
-                    l = l7(this.props.subtitle)?.subtitle,
+                    l = l4(this.props.subtitle)?.subtitle,
                     { hovered: s } = this.state;
                 return (0, r.jsx)(rU, {
                     onClick: this.handleVoiceStatusClick,
@@ -4657,7 +4657,7 @@ let rD = F(
                     v = (0, r.jsxs)("li", {
                         ref: this.ref,
                         className: eM()(this.getModeClass(), { [ef.r9]: this.isDisabled(), [ef.fy]: I }),
-                        "data-dnd-name": (0, t7.m1)(e, lb.default, lw.A),
+                        "data-dnd-name": (0, t4.m1)(e, lb.default, lw.A),
                         children: [
                             I &&
                                 (0, r.jsxs)(r.Fragment, {
@@ -4802,7 +4802,7 @@ function rO(e) {
             },
             [o, n.guild_id],
         ),
-        p = (0, t7.Ay)(n),
+        p = (0, t4.Ay)(n),
         C = (0, tJ.Qs)(n.id),
         E = (0, h.bG)([rc.A], () => rc.A.getStartTime(n), [n]),
         { isSubscriptionGated: x, needSubscriptionToAccess: N } = (0, nP.A)(n.id),
@@ -5229,7 +5229,7 @@ class rV extends a.PureComponent {
                     );
                 case tQ.n.GUILD_ROLE_SUBSCRIPTIONS:
                     return (0, r.jsx)(
-                        i7,
+                        i4,
                         { guild: i, selected: s === eu.VV.ROLE_SUBSCRIPTIONS },
                         tQ.n.GUILD_ROLE_SUBSCRIPTIONS,
                     );
@@ -5280,7 +5280,7 @@ class rV extends a.PureComponent {
                     );
                 case tQ.n.GUILD_OFFICIAL_MESSAGES:
                     return (0, r.jsx)(
-                        i4,
+                        i5,
                         { guild: i, selected: s === eu.VV.GUILD_OFFICIAL_MESSAGES },
                         tQ.n.GUILD_OFFICIAL_MESSAGES,
                     );
@@ -5546,7 +5546,7 @@ class rV extends a.PureComponent {
                               children: [
                                   (0, r.jsx)("div", {
                                       className: nf.Eo,
-                                      children: (0, r.jsx)(s7, {
+                                      children: (0, r.jsx)(s4, {
                                           position: "top",
                                           guildChannels: e,
                                           guildChannelsVersion: t,
@@ -5555,7 +5555,7 @@ class rV extends a.PureComponent {
                                       }),
                                   }),
                                   this.renderList(),
-                                  (0, r.jsx)(s7, {
+                                  (0, r.jsx)(s4, {
                                       position: "bottom",
                                       guildChannels: e,
                                       guildChannelsVersion: t,

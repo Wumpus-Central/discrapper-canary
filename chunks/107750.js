@@ -1,58 +1,72 @@
 n(142703);
-var i = n(620632),
-    r = n(451988),
-    a = n(73153),
-    s = n(927813),
-    l = n(292702),
-    o = n(723702),
-    d = n(210528),
-    c = n(272984),
-    u = n(652215);
-function _(e, t, n, i) {
-    let a = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : 1;
+var i = n(232922),
+    r = n(620632),
+    a = n(451988),
+    s = n(73153),
+    l = n(927813),
+    o = n(292702),
+    d = n(723702),
+    c = n(210528),
+    u = n(272984),
+    _ = n(652215);
+function E(e, t, n, i) {
+    let r = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : 1;
     return e((i = { ...i, headers: { authorization: `Bearer ${n}` } }))
         .then((e) => (202 === e.status ? Promise.reject(e) : e))
         .catch((n) => {
             let s = !0 !== i.onlyRetryOnAuthorizationErrors && 202 === n.status;
-            return (401 === n.status || s) && a > 0
-                ? (202 === n.status ? (0, r.BK)(5e3) : Promise.resolve())
-                      .then(() => A(t))
+            return (401 === n.status || s) && r > 0
+                ? (202 === n.status ? (0, a.BK)(5e3) : Promise.resolve())
+                      .then(() => f(t))
                       .then((n) => {
                           let {
-                              body: { access_token: r },
+                              body: { access_token: a },
                           } = n;
-                          return _(e, t, r, i, a - 1);
+                          return E(e, t, a, i, r - 1);
                       })
                       .then((e) => new Promise((t) => setImmediate(() => t(e))))
                 : Promise.reject(n);
         });
 }
-let E = { get: _.bind(null, i.Bo.get), put: _.bind(null, i.Bo.put) };
-function A(e) {
-    return i.Bo.get({ url: u.Rsh.CONNECTION_ACCESS_TOKEN(u.fg2.SPOTIFY, e), oldFormErrors: !0, rejectWithError: !1 })
-        .catch((t) => {
-            if (t.body?.code === u.t02.CONNECTION_REVOKED)
-                a.h.dispatch({ type: "SPOTIFY_ACCOUNT_ACCESS_TOKEN_REVOKE", accountId: e });
-            else if (429 === t.status) {
-                let n = t.headers["retry-after"] * s.A.Millis.SECOND,
-                    i = isNaN(n) || 0 === n ? 5e3 : n;
-                return (0, r.BK)(i).then(() => A(e));
-            }
-            return Promise.reject(t);
-        })
-        .then((t) => {
-            let { access_token: n } = t.body;
-            return (a.h.dispatch({ type: "SPOTIFY_ACCOUNT_ACCESS_TOKEN", accountId: e, accessToken: n }), t);
-        });
+let A = { get: E.bind(null, r.Bo.get), put: E.bind(null, r.Bo.put) };
+async function f(e) {
+    let t = await (0, i.A)(
+            async () => {
+                try {
+                    return await r.Bo.get({
+                        url: _.Rsh.CONNECTION_ACCESS_TOKEN(_.fg2.SPOTIFY, e),
+                        oldFormErrors: !0,
+                        rejectWithError: !1,
+                    });
+                } catch (t) {
+                    throw (
+                        t.body?.code === _.t02.CONNECTION_REVOKED &&
+                            s.h.dispatch({ type: "SPOTIFY_ACCOUNT_ACCESS_TOKEN_REVOKE", accountId: e }),
+                        t
+                    );
+                }
+            },
+            {
+                maxAttempts: 1 / 0,
+                isRetryable: (e) => e.body?.code !== _.t02.CONNECTION_REVOKED && 429 === e.status,
+                delayMs: () => 0,
+                retryAfterMs: (e) => {
+                    let t;
+                    return isNaN((t = Number(e.headers["retry-after"]) * l.A.Millis.SECOND)) || 0 === t ? 5e3 : t;
+                },
+            },
+        ),
+        { access_token: n } = t.body;
+    return (s.h.dispatch({ type: "SPOTIFY_ACCOUNT_ACCESS_TOKEN", accountId: e, accessToken: n }), t);
 }
 n.d(
     t,
     {},
     {
         E$: function (e, t) {
-            return E.get(e, t, { url: c.RQ.PROFILE }).then(
+            return A.get(e, t, { url: u.RQ.PROFILE }).then(
                 (t) => (
-                    a.h.dispatch({
+                    s.h.dispatch({
                         type: "SPOTIFY_PROFILE_UPDATE",
                         accountId: e,
                         isPremium: "premium" === t.body.product,
@@ -62,58 +76,59 @@ n.d(
             );
         },
         VR: function (e, t) {
-            a.h.dispatch({ type: "SPOTIFY_SET_ACTIVE_DEVICE", accountId: e, deviceId: t });
+            s.h.dispatch({ type: "SPOTIFY_SET_ACTIVE_DEVICE", accountId: e, deviceId: t });
         },
         ZH: function (e, t, n, i) {
             let r = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : {},
-                s = c.RQ.PLAYER_OPEN(i, n, !1),
-                { deviceId: l, position: o, contextUri: d, repeat: u } = r;
-            return E.put(e, t, {
-                url: c.RQ.PLAYER_PLAY,
+                a = u.RQ.PLAYER_OPEN(i, n, !1),
+                { deviceId: l, position: o, contextUri: d, repeat: c } = r;
+            return A.put(e, t, {
+                url: u.RQ.PLAYER_PLAY,
                 query: { device_id: l },
                 body: {
                     context_uri: null != d ? d : void 0,
-                    uris: null == d ? [s] : void 0,
-                    offset: null != d ? { uri: s } : void 0,
+                    uris: null == d ? [a] : void 0,
+                    offset: null != d ? { uri: a } : void 0,
                     position_ms: null != o ? o : 0,
                 },
             })
                 .then((n) =>
-                    null == u
+                    null == c
                         ? n
-                        : E.put(e, t, {
-                              url: c.RQ.PLAYER_REPEAT,
-                              query: { device_id: l, state: u ? "context" : "off" },
+                        : A.put(e, t, {
+                              url: u.RQ.PLAYER_REPEAT,
+                              query: { device_id: l, state: c ? "context" : "off" },
                           }),
                 )
-                .then((e) => (a.h.dispatch({ type: "SPOTIFY_PLAYER_PLAY", id: n, position: null != o ? o : 0 }), e));
+                .then((e) => (s.h.dispatch({ type: "SPOTIFY_PLAYER_PLAY", id: n, position: null != o ? o : 0 }), e));
         },
         f0: function () {
-            !d.A.isProtocolRegistered() &&
-                (0, o.xl)() &&
-                l.A.isProtocolRegistered(c.gY).then((e) => {
-                    a.h.dispatch({ type: "SPOTIFY_SET_PROTOCOL_REGISTERED", isRegistered: e });
+            !c.A.isProtocolRegistered() &&
+                (0, d.xl)() &&
+                o.A.isProtocolRegistered(u.gY).then((e) => {
+                    s.h.dispatch({ type: "SPOTIFY_SET_PROTOCOL_REGISTERED", isRegistered: e });
                 });
         },
-        iD: A,
+        iD: f,
         oG: function (e, t) {
-            return E.get(e, t, { url: c.RQ.PLAYER_DEVICES }).then(
+            return A.get(e, t, { url: u.RQ.PLAYER_DEVICES }).then(
                 (t) => (
-                    t.body && a.h.dispatch({ type: "SPOTIFY_SET_DEVICES", accountId: e, devices: t.body.devices }),
+                    t.body && s.h.dispatch({ type: "SPOTIFY_SET_DEVICES", accountId: e, devices: t.body.devices }),
                     t
                 ),
             );
         },
-        tB: E,
-        tO: function e(t, n, i) {
-            let a = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 2;
-            return E.put(t, n, { url: c.RQ.NOTIFICATIONS_PLAYER, query: { connection_id: i } }).catch((s) =>
-                a <= 0 ? Promise.reject(s) : (0, r.BK)(5e3).then(() => e(t, n, i, a - 1)),
-            );
+        tB: A,
+        tO: function (e, t, n) {
+            let r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 2;
+            return (0, i.A)(() => A.put(e, t, { url: u.RQ.NOTIFICATIONS_PLAYER, query: { connection_id: n } }), {
+                maxAttempts: Math.max(r, 0) + 1,
+                delayMs: () => 5e3,
+            });
         },
         v7: function (e, t) {
-            return E.put(e, t, { url: c.RQ.PLAYER_PAUSE }).then(
-                (e) => (a.h.dispatch({ type: "SPOTIFY_PLAYER_PAUSE" }), e),
+            return A.put(e, t, { url: u.RQ.PLAYER_PAUSE }).then(
+                (e) => (s.h.dispatch({ type: "SPOTIFY_PLAYER_PAUSE" }), e),
             );
         },
     },

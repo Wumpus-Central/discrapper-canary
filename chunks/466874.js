@@ -1,5 +1,5 @@
 let r, a, l;
-(e.d(n, { loadGrammarInventory: () => y, loadHighlighter: () => d }), e(205816));
+(e.d(n, { loadGrammarInventory: () => p, loadHighlighter: () => b }), e(205816));
 var i = e(237996),
     s = e.n(i);
 (e(393431), e(532706), e(42231), e(232424), e(949626), e(767709), e(65162), e(321073));
@@ -111,7 +111,8 @@ function g(t) {
     if (5 === t) throw Error("syntax-highlighting: too many grammars");
     if (0 !== t) throw Error(`syntax-highlighting: unknown status ${t}`);
 }
-let f = {
+var f = e(225004);
+let m = {
     comment: "c",
     string: "s",
     "string.escape": "se",
@@ -133,32 +134,36 @@ let f = {
     builtin: "fb",
     error: "er",
 };
-async function m(t) {
-    let n = await fetch(t);
-    if (!n.ok) throw Error(`Syntax highlighting asset request failed: ${n.status}`);
-    return n.arrayBuffer();
+function y(t) {
+    return (0, f.o)(() =>
+        (async function (t) {
+            let n = await fetch(t);
+            if (!n.ok) throw Error(`Syntax highlighting asset request failed: ${n.status}`);
+            return n.arrayBuffer();
+        })(t),
+    );
 }
-async function y() {
+async function p() {
     let { grammarUrls: t } = await e.e(898970).then(e.bind(e, 265953));
     return new Set(Object.keys(t));
 }
-let p = 0;
-function w(t, n, e) {
+let w = 0;
+function d(t, n, e) {
     t instanceof WebAssembly.RuntimeError && l === n && ((l = void 0), e());
 }
-async function d(t, n) {
+async function b(t, n) {
     let r = (function () {
             if (null == l) {
-                let t = ++p;
+                let t = ++w;
                 l = (async () => {
                     try {
                         return await (async function () {
                             let { runtimeUrl: t, grammarUrls: n } = await e.e(898970).then(e.bind(e, 265953)),
-                                r = await c.load(await m(t));
+                                r = await c.load(await y(t));
                             return (r.setLoadable(Object.keys(n)), { runtime: r, grammarUrls: n });
                         })();
                     } catch (n) {
-                        throw (t === p && (l = void 0), n);
+                        throw (t === w && (l = void 0), n);
                     }
                 })();
             }
@@ -166,11 +171,11 @@ async function d(t, n) {
         })(),
         { runtime: a, grammarUrls: i } = await r;
     if (!Object.hasOwn(i, t)) return null;
-    let o = await m(i[t]);
+    let o = await y(i[t]);
     try {
         a.loadGrammar(o);
     } catch (t) {
-        throw (w(t, r, n), t);
+        throw (d(t, r, n), t);
     }
     function h(e) {
         return (l) => {
@@ -178,7 +183,7 @@ async function d(t, n) {
             try {
                 i = a.highlight(t, l);
             } catch (t) {
-                throw (w(t, r, n), t);
+                throw (d(t, r, n), t);
             }
             return "ok" === i.status ? e(l, i.spans, i.missing) : null;
         };
@@ -197,7 +202,7 @@ async function d(t, n) {
             })(t, n)
                 .map((t) => {
                     let { text: n, className: e } = t,
-                        r = null == e ? null : f[e];
+                        r = null == e ? null : m[e];
                     return null == r
                         ? s()(n)
                         : n
@@ -211,7 +216,7 @@ async function d(t, n) {
         highlightToSpans: h((t, n, e) => ({
             spans: n.flatMap((t) => {
                 let { start: n, end: e, className: r } = t,
-                    a = f[r];
+                    a = m[r];
                 return null == a ? [] : [{ start: n, end: e, tag: a }];
             }),
             missingInjections: e,

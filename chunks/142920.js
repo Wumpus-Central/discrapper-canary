@@ -387,7 +387,7 @@ var eM = n(279208),
     eP = n(958590),
     eb = n(584777),
     eG = n(495867),
-    eF = n(218461),
+    eF = n(217366),
     ej = n(994500),
     ek = n(351906),
     eV = n(957565),
@@ -522,8 +522,8 @@ function e5(e) {
     });
 }
 var e7 = n(650583),
-    e8 = n(872330);
-let e3 = (0, z.Ld)(),
+    e3 = n(872330);
+let e8 = (0, z.Ld)(),
     e6 = "PrivateChannelRecipientsInvite",
     e4 = { ADD_FRIENDS_TO_DM: "Add Friends to DM", NEW_GROUP_DM: "New Group DM", MEMBER_LIST: "Member List" };
 function te(e) {
@@ -556,17 +556,17 @@ function tl(e) {
             ((0, eR.uh)(eo.ME, t.id), n());
         },
         children: (0, i.jsxs)("div", {
-            className: e8.us,
+            className: e3.us,
             children: [
                 (0, i.jsx)(g.eu, { src: (0, W.Y)(t), size: A._3.SIZE_24, "aria-label": l }),
                 (0, i.jsx)(p.E, {
                     variant: "body-sm/medium",
                     color: "text-strong",
                     tag: "span",
-                    className: e8.J2,
+                    className: e3.J2,
                     children: l,
                 }),
-                (0, i.jsx)("span", { className: e8.Pd, children: a()(eY.default.extractTimestamp(r)).fromNow() }),
+                (0, i.jsx)("span", { className: e3.Pd, children: a()(eY.default.extractTimestamp(r)).fromNow() }),
             ],
         }),
     });
@@ -587,7 +587,7 @@ function tr(e) {
                 },
             },
         ],
-        input: (0, i.jsx)(p.E, { variant: "body-md/normal", className: e8.Jv, children: en.intl.string(en.t.cjE7wH) }),
+        input: (0, i.jsx)(p.E, { variant: "body-md/normal", className: e3.Jv, children: en.intl.string(en.t.cjE7wH) }),
         ...l,
         children: r
             .filter(eW.Vq)
@@ -835,7 +835,7 @@ class ta extends l.PureComponent {
             }
         }
         return (0, i.jsxs)("div", {
-            className: e8.ON,
+            className: e3.ON,
             children: [
                 (0, i.jsx)(m.k, {
                     inputRef: this.searchBarRef,
@@ -856,7 +856,7 @@ class ta extends l.PureComponent {
                     role: "combobox",
                     "aria-autocomplete": "list",
                     "aria-haspopup": "listbox",
-                    "aria-controls": e3,
+                    "aria-controls": e8,
                     "aria-expanded": o,
                     "aria-activedescendant": o ? `user-row-${s}` : void 0,
                 }),
@@ -869,7 +869,7 @@ class ta extends l.PureComponent {
         let { isInNitroCapTreatment: e, nitroAudience: t } = this.props;
         return e && (0, ee.yh)(t)
             ? (0, i.jsx)("div", {
-                  className: e8.qu,
+                  className: e3.qu,
                   children: (0, i.jsx)(em, {
                       ref: this.nitroUpsellBannerRef,
                       location: e6,
@@ -893,12 +893,12 @@ class ta extends l.PureComponent {
     }
     renderMobileCloseButton = () =>
         (0, i.jsx)("div", {
-            className: e8.Lh,
+            className: e3.Lh,
             ref: this._mobileCloseRef,
             children: (0, i.jsx)(E.xp, {
                 containerRef: this._mobileCloseRef,
                 children: (0, i.jsx)("div", {
-                    children: (0, i.jsx)(F.A, { className: e8.RR, closeAction: this.props.onClose, keybind: "ESC" }),
+                    children: (0, i.jsx)(F.A, { className: e3.RR, closeAction: this.props.onClose, keybind: "ESC" }),
                 }),
             }),
         });
@@ -923,8 +923,8 @@ class ta extends l.PureComponent {
               : {
                     ref: this.scrollerRef,
                     sections: [t.length],
-                    className: e8.XG,
-                    innerClassName: e8.bv,
+                    className: e3.XG,
+                    innerClassName: e3.bv,
                     renderRow: this.renderFlatRow,
                     rowHeight: this.getFlatRowHeight,
                     renderSection: this.renderEmptySection,
@@ -935,7 +935,7 @@ class ta extends l.PureComponent {
                     fade: !0,
                     role: void 0,
                     innerRole: "group",
-                    innerId: e3,
+                    innerId: e8,
                 };
     }
     getEmptyStateListProps() {
@@ -948,7 +948,7 @@ class ta extends l.PureComponent {
             renderRow: () => {
                 let t = null != e && e.isMultiUserDM();
                 return (0, i.jsxs)("div", {
-                    className: e8.wV,
+                    className: e3.wV,
                     children: [
                         (0, i.jsx)(p.E, {
                             variant: "body-md/normal",
@@ -974,16 +974,16 @@ class ta extends l.PureComponent {
         return {
             ref: this.scrollerRef,
             sections: e.map((e) => e.results.length + +!!e.showSpinner),
-            className: e8.XG,
-            innerClassName: e8.bv,
+            className: e3.XG,
+            innerClassName: e3.bv,
             renderRow: (l) => {
                 let { section: s, row: a } = l,
                     o = e[s];
                 if (null == o || t.has(o.type)) return null;
                 if (a >= o.results.length)
                     return (0, i.jsx)("div", {
-                        className: e8.Q_,
-                        children: (0, i.jsx)(S.y, { type: S.t.SPINNING_CIRCLE, className: e8.u1 }),
+                        className: e3.Q_,
+                        children: (0, i.jsx)(S.y, { type: S.t.SPINNING_CIRCLE, className: e3.u1 }),
                     });
                 let u = o.results[a];
                 if (null == u) return null;
@@ -1002,7 +1002,7 @@ class ta extends l.PureComponent {
                     a = "friends" === r.type ? en.intl.string(en.t.TdEu5X) : en.intl.string(en.t.y29JXs),
                     o = s ? C.ChevronSmallRightIcon : _.ChevronSmallDownIcon;
                 return (0, i.jsxs)(f.D, {
-                    className: e8.bV,
+                    className: e3.bV,
                     onClick: () => this.handleSectionToggle(r.type),
                     "aria-expanded": !s,
                     "aria-label": a,
@@ -1019,7 +1019,7 @@ class ta extends l.PureComponent {
             fade: !0,
             role: void 0,
             innerRole: "group",
-            innerId: e3,
+            innerId: e8,
         };
     }
     handleSectionToggle = (e) => {
@@ -1464,10 +1464,10 @@ function to(e) {
         { analyticsLocations: o } = (0, B.Ay)(V.A.NEW_GROUP_DM_INVITE_MODAL),
         u = (0, Y.Jo)(Array.from(t), eT.default, ej.A);
     return (0, i.jsxs)("div", {
-        className: e8.zj,
+        className: e3.zj,
         children: [
             (0, i.jsx)(X.X, {
-                className: e8.r9,
+                className: e3.r9,
                 channel: null,
                 previewIcon: l,
                 onIconChange: r,
@@ -1477,7 +1477,7 @@ function to(e) {
                 allowRemovingIcon: !1,
             }),
             (0, i.jsx)(p.E, {
-                className: e8.hL,
+                className: e3.hL,
                 variant: "body-sm/medium",
                 color: "text-muted",
                 children: en.intl.string(en.t.YynaLK),

@@ -64,7 +64,7 @@ var l = n(477900),
     ed = n(470710),
     ef = n(734057),
     eh = n(71393),
-    eg = n(218461),
+    eg = n(217366),
     em = n(994500),
     ep = n(741961),
     eb = n(543465),
@@ -837,10 +837,10 @@ function e2(e, t) {
         (e.style.flexBasis = `${t}px`),
         (e.style.maxWidth = `${t}px`));
 }
-function e8(e) {
+function e9(e) {
     ((e.style.flexGrow = ""), (e.style.flexShrink = ""), (e.style.flexBasis = ""), (e.style.maxWidth = ""));
 }
-function e9(e) {
+function e8(e) {
     ((e.style.position = ""),
         (e.style.boxSizing = ""),
         (e.style.left = ""),
@@ -976,7 +976,7 @@ function tn() {
                         for (let { node: e, to: n } of (t[0].node.getBoundingClientRect(), t)) {
                             ((e.style.transition = "flex-basis 150ms ease-out, max-width 150ms ease-out"), e2(e, n));
                             let t = setTimeout(() => {
-                                (R.current.delete(e), (e.style.transition = ""), e8(e));
+                                (R.current.delete(e), (e.style.transition = ""), e9(e));
                             }, 150);
                             R.current.set(e, t);
                         }
@@ -993,7 +993,7 @@ function tn() {
                         ((E.current = !1), k.current?.abort(), (k.current = null), v());
                         let t = new Map();
                         (i.current.forEach((e) => t.set(e, e.getBoundingClientRect().width)),
-                            i.current.forEach(e8),
+                            i.current.forEach(e9),
                             e && M(t));
                     },
                     [v, M],
@@ -1179,8 +1179,8 @@ function tn() {
                                           : o.length,
                                 I = () => (0, ex.Aq)(e, b);
                             (t ? (0, e7.flushSync)(I) : I(),
-                                i.current.forEach(e9),
-                                null != a.current && e9(a.current),
+                                i.current.forEach(e8),
+                                null != a.current && e8(a.current),
                                 (s.current = null),
                                 (c.current = []));
                             let y = new Map();
