@@ -3,75 +3,77 @@ var t = e(477900),
     l = e(613412),
     o = e(855986),
     r = e(617020),
-    s = e(116833),
-    p = e(141628),
+    p = e(116833),
+    s = e(141628),
     u = e(660298),
     c = e(587895),
-    d = e(591022),
+    d = e(112614),
+    A = e(591022),
     f = e(377840),
-    A = e(674725),
-    k = e(575359),
-    m = e(122393),
-    C = e(222951),
-    g = e(673383),
-    L = e(291848),
-    _ = e(792996);
+    k = e(674725),
+    m = e(575359),
+    C = e(122393),
+    g = e(222951),
+    L = e(673383),
+    _ = e(291848),
+    N = e(792996);
 e.d(
     i,
     {},
     {
         default: function (n) {
-            let { code: i, analyticsLocations: e, transitionState: h, onClose: N } = n,
-                S = (0, A.A)(i),
-                y = S?.application.id,
-                I = (0, o.bG)([c.A], () => c.A.getApplication(y)),
-                b = (0, d.O)(y),
-                { startAuthorization: D, canStartAuthorization: v } = (0, u.RD)(I);
+            let { code: i, analyticsLocations: e, transitionState: S, onClose: h } = n,
+                y = (0, k.A)(i),
+                I = (0, d.A)(y?.application.id),
+                b = y?.application.id,
+                D = (0, o.bG)([c.A], () => c.A.getApplication(b)),
+                v = (0, A.O)(b),
+                { startAuthorization: x, canStartAuthorization: E } = (0, u.RD)(D);
             (a.useEffect(() => {
                 (0, f.A)(i);
             }, [i]),
                 a.useEffect(() => {
-                    "linked" === b && (N(), (0, C.A)(i));
-                }, [b, i, N]));
-            let x = "error" === b || (("needs_link" === b || "link_unavailable" === b) && !v),
-                E = null;
+                    "linked" === v && (h(), (0, g.A)(i));
+                }, [v, i, h]));
+            let O = "error" === v || (("needs_link" === v || "link_unavailable" === v) && !E),
+                R = null;
             if (
-                (x
-                    ? (E = g.HU.LINK_UNAVAILABLE)
-                    : ("needs_link" === b || "link_unavailable" === b) && (E = g.HU.LINK_ACCOUNT),
-                (0, k.A)({ invite: S, step: E, type: l.ImpressionTypes.MODAL, accountLinkRequired: !0 }),
-                null == S)
+                (O
+                    ? (R = L.HU.LINK_UNAVAILABLE)
+                    : ("needs_link" === v || "link_unavailable" === v) && (R = L.HU.LINK_ACCOUNT),
+                (0, m.A)({ invite: y, step: R, type: l.ImpressionTypes.MODAL, accountLinkRequired: !0 }),
+                null == y)
             )
                 return null;
-            if (x)
-                return (0, t.jsx)(m.default, {
+            if (O)
+                return (0, t.jsx)(C.default, {
                     code: i,
-                    reason: g.ru.ERROR,
+                    reason: L.ru.ERROR,
                     impressionStep: null,
-                    transitionState: h,
-                    onClose: N,
+                    transitionState: S,
+                    onClose: h,
                 });
-            let O = "loading" === b || "linked" === b,
-                R = S.displayNoun ?? "other";
+            let T = "loading" === v || "linked" === v,
+                U = I.displayNoun;
             return (0, t.jsx)(r.k, {
-                transitionState: h,
-                onClose: N,
+                transitionState: S,
+                onClose: h,
                 gradientColor: "purple",
                 graphic: {
                     type: "dynamic",
-                    component: s.DynamicGraphicComponent.ACCOUNT_LINK_DISPLAY,
-                    props: { application: I, isLoading: O || null == I, size: "lg" },
+                    component: p.DynamicGraphicComponent.ACCOUNT_LINK_DISPLAY,
+                    props: { application: D, isLoading: T || null == D, size: "lg" },
                 },
-                title: _.intl.formatToPlainString(L.default.a1DdcF, { gameName: S.application.name, displayNoun: R }),
-                subtitle: _.intl.formatToPlainString(L.default["xd+PSv"], { displayNoun: R }),
+                title: N.intl.formatToPlainString(_.default.a1DdcF, { gameName: y.application.name, displayNoun: U }),
+                subtitle: N.intl.formatToPlainString(_.default["xd+PSv"], { displayNoun: U }),
                 actions: [
                     {
-                        text: _.intl.string(L.default.qD9GKX),
+                        text: N.intl.string(_.default.qD9GKX),
                         variant: "primary",
-                        icon: p.ExperimentalGameControllerLinkIcon,
-                        loading: O,
+                        icon: s.ExperimentalGameControllerLinkIcon,
+                        loading: T,
                         onClick: function () {
-                            (N(), D({ analyticsLocations: e, onSuccess: () => (0, C.A)(i) }));
+                            (h(), x({ analyticsLocations: e, onSuccess: () => (0, g.A)(i) }));
                         },
                     },
                 ],

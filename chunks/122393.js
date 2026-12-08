@@ -1,49 +1,51 @@
 var n = l(477900);
 l(582128);
-var e = l(613412),
-    a = l(855986),
+var a = l(613412),
+    e = l(855986),
     u = l(404938),
-    r = l(345942),
-    s = l(71393),
-    d = l(674725),
-    o = l(575359),
-    p = l(673383),
-    c = l(291848),
-    f = l(792996);
+    r = l(112614),
+    s = l(345942),
+    d = l(71393),
+    o = l(674725),
+    p = l(575359),
+    c = l(673383),
+    f = l(291848),
+    A = l(792996);
 l.d(
     i,
     {},
     {
         default: function (t) {
-            let i,
-                l,
-                { code: C, reason: g, impressionStep: k, transitionState: A, onClose: h } = t,
-                m = (0, d.A)(C),
-                y = m?.guildId,
-                b = (0, a.bG)([s.A], () => null != y && null != s.A.getGuild(y));
-            if (((0, o.A)({ invite: m, step: k, type: e.ImpressionTypes.MODAL }), null == m)) return null;
-            let { title: S, subtitle: T } =
-                ((i = m.displayNoun ?? "other"),
-                (l = g === p.ru.NO_CHARACTERS ? c.default.lXyJMS : c.default["IIR/NZ"]),
+            var i;
+            let l,
+                { code: C, reason: g, impressionStep: k, transitionState: m, onClose: y } = t,
+                b = (0, o.A)(C),
+                h = (0, r.A)(b?.application.id),
+                v = b?.guildId,
+                S = (0, e.bG)([d.A], () => null != v && null != d.A.getGuild(v));
+            if (((0, p.A)({ invite: b, step: k, type: a.ImpressionTypes.MODAL }), null == b)) return null;
+            let { title: T, subtitle: I } =
+                ((i = h.displayNoun),
+                (l = g === c.ru.NO_CHARACTERS ? f.default.lXyJMS : f.default["IIR/NZ"]),
                 {
-                    title: f.intl.formatToPlainString(c.default.DinVUQ, { displayNoun: i }),
-                    subtitle: f.intl.formatToPlainString(l, { displayNoun: i, guildName: m.linkedGuild.name }),
+                    title: A.intl.formatToPlainString(f.default.DinVUQ, { displayNoun: i }),
+                    subtitle: A.intl.formatToPlainString(l, { displayNoun: i, guildName: b.linkedGuild.name }),
                 });
             return (0, n.jsx)(u.a, {
-                transitionState: A,
-                onClose: h,
-                title: S,
-                subtitle: T,
+                transitionState: m,
+                onClose: y,
+                title: T,
+                subtitle: I,
                 actions: [
-                    b
+                    S
                         ? {
-                              text: f.intl.string(c.default.H1wMHV),
+                              text: A.intl.string(f.default.H1wMHV),
                               variant: "primary",
                               onClick: function () {
-                                  null != y && (h(), (0, r.u)(y));
+                                  null != v && (y(), (0, s.u)(v));
                               },
                           }
-                        : { text: f.intl.string(f.t.cpT0Cq), variant: "secondary", onClick: h },
+                        : { text: A.intl.string(A.t.cpT0Cq), variant: "secondary", onClick: y },
                 ],
             });
         },

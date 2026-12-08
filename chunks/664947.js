@@ -3,17 +3,18 @@ var i = n(613412),
     a = n(933681),
     s = n(73153),
     l = n(181658),
-    o = n(499785),
-    d = n(85506),
-    c = n(580583),
-    u = n(673383),
-    _ = n(652215);
-let E = {
+    o = n(993304),
+    d = n(499785),
+    c = n(85506),
+    u = n(580583),
+    _ = n(673383),
+    E = n(652215);
+let A = {
     async resolveGameOrganizationInvite(e) {
-        if (s.h.isDispatching()) return (await Promise.resolve(), E.resolveGameOrganizationInvite(e));
+        if (s.h.isDispatching()) return (await Promise.resolve(), A.resolveGameOrganizationInvite(e));
         s.h.dispatch({ type: "GAME_ORGANIZATION_INVITE_RESOLVE", code: e });
         try {
-            let { body: t } = await r.Bo.get({ url: _.Rsh.GAME_ORGANIZATION_INVITE(e), rejectWithError: !0 });
+            let { body: t } = await r.Bo.get({ url: E.Rsh.GAME_ORGANIZATION_INVITE(e), rejectWithError: !0 });
             s.h.dispatch({ type: "GAME_ORGANIZATION_INVITE_RESOLVE_SUCCESS", code: e, invite: t });
         } catch (n) {
             let t = new l.A(n);
@@ -29,14 +30,14 @@ let E = {
     },
     async fetchInvitableGameOrganizations(e) {
         let { body: t } = await r.Bo.get({
-            url: _.Rsh.GAME_ORGANIZATIONS_INVITABLE,
+            url: E.Rsh.GAME_ORGANIZATIONS_INVITABLE,
             query: { guild_ids: e },
             rejectWithError: !0,
         });
         s.h.dispatch({ type: "INVITABLE_GAME_ORGANIZATIONS_FETCH_SUCCESS", guildIds: e, gameOrganizations: t });
     },
     async fetchCharacterEligibility(e) {
-        let { body: t } = await r.Bo.get({ url: _.Rsh.GAME_ORGANIZATION_INVITE_CHARACTERS(e), rejectWithError: !0 });
+        let { body: t } = await r.Bo.get({ url: E.Rsh.GAME_ORGANIZATION_INVITE_CHARACTERS(e), rejectWithError: !0 });
         s.h.dispatch({
             type: "GAME_ORGANIZATION_CHARACTER_ELIGIBILITY_FETCH_SUCCESS",
             code: e,
@@ -45,8 +46,8 @@ let E = {
     },
     async acceptGameOrganizationInvite(e, t) {
         try {
-            let { body: n } = await o.A.post({
-                url: _.Rsh.GAME_ORGANIZATION_INVITE_JOIN(e),
+            let { body: n } = await d.A.post({
+                url: E.Rsh.GAME_ORGANIZATION_INVITE_JOIN(e),
                 body: { character_id: t },
                 rejectWithError: !0,
                 trackedActionData: {
@@ -54,19 +55,20 @@ let E = {
                     properties: (t) => {
                         let n, i, r, s, l;
                         return (
-                            (n = c.A.getInvite(e)),
-                            (i = n?.state === u.Zb.RESOLVED ? n : null),
+                            (n = u.A.getInvite(e)),
+                            (i = n?.state === _.Zb.RESOLVED ? n : null),
                             (r = t.ok ? t.body : null),
                             (s = r?.game_organization_join_failure_reason),
                             (l = r?.guild_join_status),
                             (0, a.e0)({
                                 invite_code: e,
                                 inviter_id: i?.inviterId,
-                                character_mode: null != i ? u.Wy[i.characterMode] : void 0,
-                                eligible_characters: d.A.getCharacters(e)?.filter((e) => e.eligible).length,
-                                join_status: null != r ? u.Ti[r.game_organization_join_status] : void 0,
-                                join_failure_reason: null != s ? u.z1[s] : void 0,
-                                guild_join_status: null != l ? u.gc[l] : void 0,
+                                character_mode:
+                                    null != i ? _.Wy[o.A.getConfig(i.application.id).characterMode] : void 0,
+                                eligible_characters: c.A.getCharacters(e)?.filter((e) => e.eligible).length,
+                                join_status: null != r ? _.Ti[r.game_organization_join_status] : void 0,
+                                join_failure_reason: null != s ? _.z1[s] : void 0,
+                                guild_join_status: null != l ? _.gc[l] : void 0,
                                 application_id: i?.application.id,
                                 game_organization_id: i?.organization.id,
                                 linked_guild_id: i?.guildId,
@@ -76,7 +78,7 @@ let E = {
                 },
             });
             return (
-                n.game_organization_join_status === u.Ti.JOINED &&
+                n.game_organization_join_status === _.Ti.JOINED &&
                     s.h.dispatch({ type: "GAME_ORGANIZATION_INVITE_ACCEPT_SUCCESS", code: e }),
                 n
             );
@@ -85,4 +87,4 @@ let E = {
         }
     },
 };
-n.d(t, {}, { A: E });
+n.d(t, {}, { A: A });

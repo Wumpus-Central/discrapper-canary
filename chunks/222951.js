@@ -1,43 +1,44 @@
-n.d(t, { A: () => u });
+n.d(t, { A: () => m });
 var i = n(477900),
     l = n(192308),
-    s = n(309010),
-    r = n(85506),
-    a = n(580583),
-    o = n(674008),
-    d = n(73153),
-    c = n(673383);
-async function u(e) {
+    s = n(993304),
+    r = n(309010),
+    a = n(85506),
+    o = n(580583),
+    d = n(674008),
+    c = n(73153),
+    u = n(673383);
+async function m(e) {
     let t = await (async function (e) {
-        let t = a.A.getInvite(e);
-        if (t?.state !== c.Zb.RESOLVED || a.A.isJoinFlowPending(e)) return "noop";
-        if (t.characterMode !== c.Wy.MULTI) return "eligible";
-        let n = s.Ay.getChannelId();
+        let t = o.A.getInvite(e);
+        if (t?.state !== u.Zb.RESOLVED || o.A.isJoinFlowPending(e)) return "noop";
+        if (s.A.getConfig(t.application.id).characterMode !== u.Wy.MULTI) return "eligible";
+        let n = r.Ay.getChannelId();
         if (
             (await (async function (e, t) {
-                d.h.dispatch({ type: "GAME_ORGANIZATION_JOIN_FLOW_PENDING", code: e, pending: !0 });
+                c.h.dispatch({ type: "GAME_ORGANIZATION_JOIN_FLOW_PENDING", code: e, pending: !0 });
                 try {
                     return await t();
                 } finally {
-                    d.h.dispatch({ type: "GAME_ORGANIZATION_JOIN_FLOW_PENDING", code: e, pending: !1 });
+                    c.h.dispatch({ type: "GAME_ORGANIZATION_JOIN_FLOW_PENDING", code: e, pending: !1 });
                 }
-            })(e, () => o.P.fetchMany([e])),
-            s.Ay.getChannelId() !== n)
+            })(e, () => d.P.fetchMany([e])),
+            r.Ay.getChannelId() !== n)
         )
             return "noop";
-        let i = r.A.getCharacters(e);
-        return null == i ? c.ru.ERROR : 0 === i.length ? c.ru.NO_CHARACTERS : "eligible";
+        let i = a.A.getCharacters(e);
+        return null == i ? u.ru.ERROR : 0 === i.length ? u.ru.NO_CHARACTERS : "eligible";
     })(e);
     if ("noop" !== t) {
         if ("eligible" !== t) {
             let s;
-            return void ((s = t === c.ru.NO_CHARACTERS ? c.HU.NO_CHARACTERS_AVAILABLE : c.HU.ERROR),
+            return void ((s = t === u.ru.NO_CHARACTERS ? u.HU.NO_CHARACTERS_AVAILABLE : u.HU.ERROR),
             (0, l.mM)(
                 async () => {
                     let { default: l } = await Promise.all([n.e(721080), n.e(358082)]).then(n.bind(n, 122393));
                     return (n) => (0, i.jsx)(l, { code: e, reason: t, impressionStep: s, ...n });
                 },
-                { modalKey: c.s5 },
+                { modalKey: u.s5 },
             ));
         }
         (0, l.mM)(
@@ -53,7 +54,7 @@ async function u(e) {
                 ]).then(n.bind(n, 743088));
                 return (n) => (0, i.jsx)(t, { code: e, ...n });
             },
-            { modalKey: c.Q_ },
+            { modalKey: u.Q_ },
         );
     }
 }

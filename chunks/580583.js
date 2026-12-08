@@ -31,7 +31,7 @@ let u = new c(r.h, {
         (o = new Map(o)).set(
             t,
             (function (e) {
-                let { game_organization: t, application: n, application_config: i, guild: r } = e;
+                let { game_organization: t, application: n, guild: i } = e;
                 return {
                     code: e.code,
                     state: l.Zb.RESOLVED,
@@ -40,9 +40,7 @@ let u = new c(r.h, {
                     guildId: e.guild.id,
                     organization: (0, a.p)(t),
                     application: (0, s.Xw)(n),
-                    displayNoun: i?.display_noun ?? null,
-                    characterMode: i?.character_mode ?? l.Wy.SINGLE,
-                    linkedGuild: (0, s.y1)(r),
+                    linkedGuild: (0, s.y1)(i),
                 };
             })(n),
         );

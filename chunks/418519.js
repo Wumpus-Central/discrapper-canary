@@ -9,50 +9,50 @@ var n = i(477900),
     u = i(683438),
     c = i(711950),
     m = i(139286),
-    g = i(988912),
-    p = i(826603),
-    f = i(71393),
-    h = i(681579),
-    A = i(535820),
-    y = i(994500),
-    x = i(287809),
-    I = i(735547),
-    b = i(242225);
-function v(e) {
-    return e.type === I.OK.FRIEND || e.type === I.OK.DM;
+    g = i(826603),
+    f = i(551401),
+    A = i(71393),
+    p = i(681579),
+    h = i(535820),
+    x = i(994500),
+    I = i(287809),
+    b = i(735547),
+    v = i(242225);
+function y(e) {
+    return e.type === b.OK.FRIEND || e.type === b.OK.DM;
 }
 function S(e, t, i) {
     return e
-        .filter(v)
+        .filter(y)
         .map((e) => e.item)
-        .filter((e) => (0, b.A)(e, t, i));
+        .filter((e) => (0, v.A)(e, t, i));
 }
-var N = i(235876),
-    j = i(145890),
-    k = i(841459),
-    C = i(213374),
-    T = i(331322),
-    E = i(534514),
+var j = i(235876),
+    k = i(145890),
+    C = i(841459),
+    T = i(213374),
+    E = i(331322),
+    N = i(534514),
     O = i(291848),
     _ = i(792996),
-    G = i(839568);
-function R(e) {
+    R = i(839568);
+function w(e) {
     let { displayNoun: t } = e;
-    return (0, n.jsxs)(T.B, {
+    return (0, n.jsxs)(E.B, {
         gap: 8,
         align: "center",
-        className: G.HY,
+        className: R.HY,
         children: [
-            (0, n.jsx)(E.D, { variant: "heading-lg/semibold", children: _.intl.string(O.default["3qrm/9"]) }),
+            (0, n.jsx)(N.D, { variant: "heading-lg/semibold", children: _.intl.string(O.default["3qrm/9"]) }),
             (0, n.jsx)(d.E, {
                 variant: "body-md/medium",
                 color: "text-muted",
-                children: _.intl.formatToPlainString(O.default["NyR+6P"], { displayNoun: t ?? "other" }),
+                children: _.intl.formatToPlainString(O.default["NyR+6P"], { displayNoun: t }),
             }),
         ],
     });
 }
-var w = i(778712),
+var G = i(778712),
     P = i(652215),
     D = i(966327),
     B = i(855755),
@@ -74,18 +74,18 @@ let K = l.memo(function (e) {
         ref: u,
         role: "listitem",
         tabIndex: -1,
-        className: G.nM,
+        className: R.nM,
         children: [
             (0, n.jsx)(D.A, {
                 user: t,
-                size: w._3.SIZE_32,
+                size: G._3.SIZE_32,
                 status: c !== P.clD.OFFLINE ? c : void 0,
                 isMobile: m,
                 "aria-hidden": !0,
             }),
-            (0, n.jsxs)(T.B, {
+            (0, n.jsxs)(E.B, {
                 gap: 0,
-                className: G.qg,
+                className: R.qg,
                 children: [
                     (0, n.jsx)(d.E, {
                         id: s,
@@ -109,36 +109,36 @@ let K = l.memo(function (e) {
 function U(e) {
     let t,
         i,
-        I,
         b,
-        { guildId: v, source: T, ...E } = e,
+        v,
+        { guildId: y, source: E, ...N } = e,
         {
-            users: w,
+            users: G,
             isLoading: D,
             hasNoFriends: B,
             search: M,
         } = (function () {
-            let e = (0, r.yK)([A.A, y.A, x.default], () =>
-                    S(A.A.getInviteSuggestionRows(), x.default.getCurrentUser()?.id, y.A),
+            let e = (0, r.yK)([h.A, x.A, I.default], () =>
+                    S(h.A.getInviteSuggestionRows(), I.default.getCurrentUser()?.id, x.A),
                 ),
                 [t, i] = l.useState(!0),
                 [n, a] = l.useState(!1),
                 s = l.useRef(""),
                 o = l.useCallback((e) => {
-                    ((s.current = e), (0, h.B)(e));
+                    ((s.current = e), (0, p.B)(e));
                 }, []);
             return (
                 l.useEffect(() => {
                     !(async function () {
                         try {
-                            (await (0, h.t)({ omitUserIds: new Set() }),
-                                a(0 === S(A.A.getInviteSuggestionRows(), x.default.getCurrentUser()?.id, y.A).length));
+                            (await (0, p.t)({ omitUserIds: new Set() }),
+                                a(0 === S(h.A.getInviteSuggestionRows(), I.default.getCurrentUser()?.id, x.A).length));
                         } catch {
                             return;
                         } finally {
                             i(!1);
                         }
-                        "" !== s.current && (0, h.B)(s.current);
+                        "" !== s.current && (0, p.B)(s.current);
                     })();
                 }, []),
                 { users: e, isLoading: t, hasNoFriends: n, search: o }
@@ -146,30 +146,30 @@ function U(e) {
         })(),
         { getSendState: z, handleInvite: F } =
             ((i =
-                null != (t = (0, r.bG)([f.A], () => f.A.getGuild(v)?.linkedGameOrganization ?? null))
-                    ? (0, j.A)(t)
+                null != (t = (0, r.bG)([A.A], () => A.A.getGuild(y)?.linkedGameOrganization ?? null))
+                    ? (0, k.A)(t)
                     : null),
-            (I = (0, N.i)((e) => (null != i ? e[i] : void 0))),
+            (b = (0, j.i)((e) => (null != i ? e[i] : void 0))),
             {
-                getSendState: l.useCallback((e) => I?.[e] ?? null, [I]),
+                getSendState: l.useCallback((e) => b?.[e] ?? null, [b]),
                 handleInvite: l.useCallback(
                     (e) => {
-                        null != t && (0, k.A)((0, j.A)(t), t, e, C.A, { source: T, linkedGuildId: v });
+                        null != t && (0, C.A)((0, k.A)(t), t, e, T.A, { source: E, linkedGuildId: y });
                     },
-                    [t, T, v],
+                    [t, E, y],
                 ),
             }),
-        { data: H, isLoading: U } = (0, p.c)(v),
-        L = (0, r.bG)([g.A], () => g.A.getDisplayNounByGuildId(v), [v]),
-        q = (0, r.bG)([f.A], () => f.A.getGuild(v)?.linkedGameOrganization ?? null);
+        { data: H, isLoading: U } = (0, g.c)(y),
+        L = (0, f.A)(y),
+        q = (0, r.bG)([A.A], () => A.A.getGuild(y)?.linkedGameOrganization ?? null);
     (0, m.A)({
         name: a.ImpressionNames.GAME_ORGANIZATION_INVITE_ACTION_SHEET,
         type: a.ImpressionTypes.MODAL,
         properties: {
-            source: T,
+            source: E,
             application_id: q?.applicationId,
             game_organization_id: q?.gameOrganizationId,
-            linked_guild_id: v,
+            linked_guild_id: y,
         },
     });
     let [Q, V] = l.useState(""),
@@ -183,14 +183,14 @@ function U(e) {
         X = l.useCallback(
             (e) => {
                 let { row: t } = e,
-                    i = w[t];
+                    i = G[t];
                 return (0, n.jsx)(K, { user: i, sendState: z(i.id), onInvite: F }, i.id);
             },
-            [w, z, F],
+            [G, z, F],
         ),
         Y = D || (null == H && U);
-    b =
-        Y || 0 === w.length
+    v =
+        Y || 0 === G.length
             ? {
                   sections: [1],
                   sectionHeight: 0,
@@ -201,7 +201,7 @@ function U(e) {
                           "div",
                           {
                               role: "listitem",
-                              className: G.h5,
+                              className: R.h5,
                               children: Y
                                   ? (0, n.jsx)(o.y, {})
                                   : (0, n.jsx)(d.E, {
@@ -213,20 +213,20 @@ function U(e) {
                           "status",
                       ),
               }
-            : { sections: [w.length], sectionHeight: 0, rowHeight: 48, innerRole: "list", renderRow: X };
+            : { sections: [G.length], sectionHeight: 0, rowHeight: 48, innerRole: "list", renderRow: X };
     let J = H?.name,
         $ =
             null != J
                 ? _.intl.formatToPlainString(O.default.UoO0dk, { orgName: J })
-                : _.intl.formatToPlainString(O.default.cRK6SQ, { displayNoun: L ?? "other" }),
-        ee = _.intl.formatToPlainString(O.default.EnTIIr, { displayNoun: L ?? "other" }),
+                : _.intl.formatToPlainString(O.default.cRK6SQ, { displayNoun: L }),
+        ee = _.intl.formatToPlainString(O.default.EnTIIr, { displayNoun: L }),
         et =
             null != J
-                ? _.intl.formatToPlainString(O.default.VGOQ4v, { orgName: J, displayNoun: L ?? "other" })
-                : _.intl.formatToPlainString(O.default.BBk7Qw, { displayNoun: L ?? "other" });
+                ? _.intl.formatToPlainString(O.default.VGOQ4v, { orgName: J, displayNoun: L })
+                : _.intl.formatToPlainString(O.default.BBk7Qw, { displayNoun: L });
     return !Y && B
         ? (0, n.jsx)(s.a, {
-              ...E,
+              ...N,
               title: ee,
               subtitle: et,
               actions: [
@@ -234,14 +234,14 @@ function U(e) {
                       variant: "primary",
                       text: _.intl.string(O.default.kdLF2T),
                       onClick: () => {
-                          (c.A.transitionToSection(P.m3P.ADD_FRIEND, { explicit: !0 }), E.onClose());
+                          (c.A.transitionToSection(P.m3P.ADD_FRIEND, { explicit: !0 }), N.onClose());
                       },
                   },
               ],
-              children: (0, n.jsx)(R, { displayNoun: L }),
+              children: (0, n.jsx)(w, { displayNoun: L }),
           })
         : (0, n.jsx)(s.a, {
-              ...E,
+              ...N,
               title: ee,
               subtitle: Y ? void 0 : et,
               input: Y
@@ -255,7 +255,7 @@ function U(e) {
                         "aria-label": $,
                         autoFocus: !0,
                     }),
-              listProps: b,
+              listProps: v,
               actionBarInput: Y
                   ? void 0
                   : (0, n.jsx)(d.E, {
