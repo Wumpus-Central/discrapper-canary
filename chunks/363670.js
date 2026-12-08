@@ -1,29 +1,32 @@
 var n = t(477900),
     l = t(582128),
-    r = t(855986),
-    s = t(287809),
-    a = t(325158),
-    c = t(574520),
-    d = t(263577),
-    o = t(506326),
+    r = t(647092),
+    s = t(855986),
+    a = t(287809),
+    c = t(325158),
+    d = t(574520),
+    o = t(263577),
+    u = t(506326),
     x = t(868065),
     m = t(804779);
-let u = [o.R_];
-function j(e) {
-    let i = (0, r.bG)([c.A], () => c.A.getMatchingActivity(e)),
-        t = (0, r.bG)([s.default], () => s.default.getUser(e.author_id));
-    if (null == i || null == t) return {};
-    let n = e.extra.entries[0],
-        l = i.state ?? n.media.artists[0]?.name ?? n.media.title,
-        a = i.details ?? n.media.title;
-    return { activity: i, artist: l, currentEntry: n, title: a, user: t };
+let j = [u.R_];
+function _(e) {
+    let i = (0, s.bG)([d.A], () => d.A.getMatchingActivity(e)),
+        t = (0, s.bG)([a.default], () => a.default.getUser(e.author_id)),
+        n = e.extra.entries[0];
+    if (null == i || null == t || null == n) return {};
+    let { media: l } = n,
+        c = l.media_type === r.M.PODCAST,
+        o = c ? l.parent_title : (i.state ?? l.artists?.[0]?.name ?? l.title),
+        u = c ? l.title : (i.details ?? l.title);
+    return { activity: i, artist: o, currentEntry: n, isPodcast: c, title: u, user: t };
 }
-let _ =
+let p =
     221552 == t.j
         ? l.memo(function (e) {
               let { entry: i, channel: t, selected: l, hovered: r } = e,
-                  { activity: s, artist: c } = j(i),
-                  { largeImage: _ } = (0, a.nO)({
+                  { activity: s, artist: a } = _(i),
+                  { largeImage: d } = (0, c.nO)({
                       entry: i,
                       trackingSource: "memberlist_listened_session_content_row",
                   });
@@ -35,16 +38,16 @@ let _ =
                             (0, n.jsxs)(x.UA, {
                                 children: [
                                     (0, n.jsx)(x.Hp, { entry: i, channelId: t.id, guildId: t.guild_id }),
-                                    (0, n.jsx)(x.ZB, { children: c.replace(/; /g, ", ") }),
-                                    (0, n.jsx)(o.mG, {
-                                        location: o.N5.CARD,
-                                        children: u.map((e, t) => (0, n.jsx)(e, { entry: i, hovered: r }, t)),
+                                    (0, n.jsx)(x.ZB, { children: a.replace(/; /g, ", ") }),
+                                    (0, n.jsx)(u.mG, {
+                                        location: u.N5.CARD,
+                                        children: j.map((e, t) => (0, n.jsx)(e, { entry: i, hovered: r }, t)),
                                     }),
                                 ],
                             }),
-                            (0, n.jsx)(d.V, { src: _?.src, size: 48, className: m.xn }),
+                            (0, n.jsx)(o.V, { src: d?.src, size: 48, className: m.xn }),
                         ],
                     });
           })
         : null;
-t.d(i, {}, { Ay: _, hh: u, u7: j });
+t.d(i, {}, { Ay: p, hh: j, u7: _ });

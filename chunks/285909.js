@@ -1,4 +1,4 @@
-e.d(n, { A: () => B });
+e.d(n, { A: () => H });
 var l = e(477900),
     i = e(582128),
     a = e(866665),
@@ -31,14 +31,15 @@ var l = e(477900),
     L = e(620678),
     b = e(540999),
     U = e(939075),
-    M = e(20805),
-    G = e(655116),
-    D = e(287809),
-    V = e(272984),
-    Y = e(695311),
-    w = e(518477),
-    k = e(996988);
-function W(t) {
+    M = e(647092),
+    G = e(20805),
+    D = e(655116),
+    V = e(287809),
+    Y = e(272984),
+    w = e(695311),
+    k = e(518477),
+    W = e(996988);
+function z(t) {
     let {
             children: n,
             user: e,
@@ -46,36 +47,36 @@ function W(t) {
             entry: r,
             display: s,
             onSelect: o,
-            onClose: W,
-            appContext: z,
-            targetElementRef: B,
+            onClose: z,
+            appContext: B,
+            targetElementRef: H,
         } = t,
-        [H, $] = i.useState(!1),
-        { analyticsLocations: F } = (0, x.Ay)(A.A.USER_PROFILE_ACTIVITY_CONTEXT_MENU),
-        X = (0, f.A)({ display: s, user: e, activity: a, entry: r, analyticsLocations: F }),
-        Q = (0, g.NR)(),
-        J = i.useRef(null),
-        Z = Q?.interactionPopoutTargetRef ?? J,
-        q = (function (t) {
+        [$, F] = i.useState(!1),
+        { analyticsLocations: X } = (0, x.Ay)(A.A.USER_PROFILE_ACTIVITY_CONTEXT_MENU),
+        Q = (0, f.A)({ display: s, user: e, activity: a, entry: r, analyticsLocations: X }),
+        J = (0, g.NR)(),
+        Z = i.useRef(null),
+        q = J?.interactionPopoutTargetRef ?? Z,
+        K = (function (t) {
             let { onAction: n } = t,
                 { themeType: e } = (0, _.E)(),
                 i = (0, p.A)({
                     userId: t.user.id,
-                    tabSection: w.RP.ACTIVITY,
+                    tabSection: k.RP.ACTIVITY,
                     label: j.intl.string(j.t.pD1L1u),
                     onAction: () => n?.({ action: "PRESS_VIEW_ALL_ACTIVITY_MENU_ITEM" }),
                 });
             return [
-                e === k.d.POPOUT ? i : null,
+                e === W.d.POPOUT ? i : null,
                 (function (t) {
                     let { user: n, entry: e, display: i, onAction: a, onClose: r } = t,
-                        s = (0, I.bG)([D.default], () => D.default.getCurrentUser()?.id === n.id),
-                        o = (0, I.bG)([G.A], () => G.A.hasConnectedAccount());
+                        s = (0, I.bG)([V.default], () => V.default.getCurrentUser()?.id === n.id),
+                        o = (0, I.bG)([D.A], () => D.A.hasConnectedAccount());
                     if ("recent" !== i || !(0, C.F3)(e)) return null;
                     if (!o)
                         return (0, l.jsx)(d.Dr, {
                             id: "connect-spotify",
-                            label: j.intl.formatToPlainString(j.t.XWSHTb, { platform: V.HD }),
+                            label: j.intl.formatToPlainString(j.t.XWSHTb, { platform: Y.HD }),
                             action: () => {
                                 (a?.({ action: "PRESS_CONNECT_SPOTIFY_MENU_ITEM" }),
                                     (0, v.openUserSettings)(h.X.CONNECTIONS_CATEGORY),
@@ -83,24 +84,23 @@ function W(t) {
                             },
                         });
                     if (s) return null;
-                    let c = (0, M.Tq)(e) ? e.extra.entries[0]?.media : e.extra.media;
-                    return null == c
-                        ? null
-                        : (0, l.jsx)(d.Dr, {
-                              id: "play-on-spotify",
-                              label: j.intl.string(j.t.rRffNz),
-                              action: () => {
-                                  (a?.({ action: "PRESS_PLAY_ON_SPOTIFY_MENU_ITEM" }),
-                                      (0, N.n)(V.M0.TRACK, c.external_id));
-                              },
-                          });
+                    let c = (0, G.Tq)(e) ? e.extra.entries[0]?.media : e.extra.media;
+                    if (null == c) return null;
+                    let u = c.media_type === M.M.PODCAST ? Y.M0.EPISODE : Y.M0.TRACK;
+                    return (0, l.jsx)(d.Dr, {
+                        id: "play-on-spotify",
+                        label: j.intl.string(j.t.rRffNz),
+                        action: () => {
+                            (a?.({ action: "PRESS_PLAY_ON_SPOTIFY_MENU_ITEM" }), (0, N.n)(u, c.external_id));
+                        },
+                    });
                 })(t),
                 (0, P.Ay)(t),
                 (0, P.gA)(t),
                 (function (t) {
                     let { display: n, entry: e, onAction: i, onClose: a } = t,
-                        r = (0, M.yl)(e),
-                        s = (0, Y.A)({ applicationId: r ? e.extra.application_id : void 0, onClose: a });
+                        r = (0, G.yl)(e),
+                        s = (0, w.A)({ applicationId: r ? e.extra.application_id : void 0, onClose: a });
                     return "recent" === n && r
                         ? (0, l.jsx)(d.Dr, {
                               id: "view-activity",
@@ -154,16 +154,16 @@ function W(t) {
                           });
                 })(t),
             ].filter((t) => null != t);
-        })({ entry: r, activity: a, user: e, display: s, onClose: W, onAction: X, isMenuOpen: H, appContext: z });
-    return 0 === q.length || e.bot
+        })({ entry: r, activity: a, user: e, display: s, onClose: z, onAction: Q, isMenuOpen: $, appContext: B });
+    return 0 === K.length || e.bot
         ? null
         : (0, l.jsx)(c.Y, {
-              targetElementRef: B ?? Z,
+              targetElementRef: H ?? q,
               align: "top",
               position: "right",
               disablePointerEvents: !1,
               onRequestOpen: () => {
-                  (X({ action: "OPEN_MENU" }), $(!0));
+                  (Q({ action: "OPEN_MENU" }), F(!0));
               },
               renderPopout: (t) => {
                   let { closePopout: n } = t;
@@ -173,21 +173,21 @@ function W(t) {
                           "data-menu-migrated-auto": !0,
                           navId: m.n,
                           onClose: () => {
-                              (n(), $(!1));
+                              (n(), F(!1));
                           },
                           "aria-label": j.intl.string(j.t.PlAQz1),
                           onSelect: o,
-                          children: (0, l.jsx)(d.rX, { children: q }),
+                          children: (0, l.jsx)(d.rX, { children: K }),
                       }),
                   });
               },
               children: n,
           });
 }
-var z = e(260155);
-function B(t) {
+var B = e(260155);
+function H(t) {
     let n = i.useRef(null);
-    return (0, l.jsx)(W, {
+    return (0, l.jsx)(z, {
         ...t,
         targetElementRef: n,
         children: (t) =>
@@ -205,7 +205,7 @@ function B(t) {
                     onContextMenu: (n) => {
                         (n.preventDefault(), t.onClick(n));
                     },
-                    className: z.He,
+                    className: B.He,
                     children: (0, l.jsx)(s.MoreHorizontalIcon, {
                         color: o.A.colors.INTERACTIVE_TEXT_DEFAULT,
                         size: "xs",
