@@ -5577,19 +5577,11 @@
   {
     "name": "2026-11-phoenix-rollout",
     "kind": "user",
-    "defaultConfig": {
-      "forcedClient": null
-    },
+    "defaultConfig": null,
     "variations": {
       "0": {
         "enabled": false,
         "variant": 0
-      },
-      "1": {
-        "forcedClient": null
-      },
-      "2": {
-        "forcedClient": null
       }
     }
   },
@@ -6325,6 +6317,17 @@
       "8": null,
       "9": null,
       "10": null
+    }
+  },
+  {
+    "name": "2026-12-phoenix-rollout-desktop",
+    "kind": "user",
+    "defaultConfig": null,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      }
     }
   },
   {

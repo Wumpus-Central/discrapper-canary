@@ -7,8 +7,8 @@ var i = n(620632),
     o = n(626584),
     d = n(274303),
     c = n(93136),
-    u = n(490203),
-    _ = n(468353),
+    u = n(17683),
+    _ = n(490203),
     E = n(545007),
     A = n(46653),
     f = n(927813),
@@ -163,7 +163,7 @@ class v extends s.A {
             t = A.default.getId();
         if (null == t || "" === t) return this._pendingRollout;
         try {
-            e = { userId: t, ...(0, _.fJ)(t, D) };
+            e = { userId: t, ...(0, u.$)(t, D) };
         } catch (e) {
             return (L.warn("Unable to read the Phoenix rollout", e), this._pendingRollout);
         }
@@ -194,21 +194,21 @@ class v extends s.A {
         !(function () {
             let e = A.default.getId();
             if (null == e || "" === e) return;
-            let { forcedClient: t } = (0, _.fJ)(e, D),
+            let { forcedClient: t } = (0, u.$)(e, D),
                 n = d.A.getUsers().every((t) => {
                     let { id: n } = t;
                     return n === e;
                 });
-            (_.Ay.getConfig({ location: "rollout_applied" }),
-                n && _.Ay.getConfig({ location: "rollout_applied_single_account" }),
+            (u.A.getConfig({ location: "rollout_applied" }),
+                n && u.A.getConfig({ location: "rollout_applied_single_account" }),
                 (t ?? c.N.LEGACY) === y &&
-                    (_.Ay.getConfig({ location: "client_started" }),
-                    n && _.Ay.getConfig({ location: "client_started_single_account" })));
+                    (u.A.getConfig({ location: "client_started" }),
+                    n && u.A.getConfig({ location: "client_started_single_account" })));
         })();
         let a = (0, m.vl)(),
-            s = (0, u.EC)(a, r);
+            s = (0, _.EC)(a, r);
         null != s && ((0, m.kh)(s), (a = s));
-        let l = (0, u.Ko)(a, n, i, E.E);
+        let l = (0, _.Ko)(a, n, i, E.E);
         (l || a.ownerId === n) &&
             (null == i || (await this.selectLauncherDistribution(i === c.N.PHOENIX ? "phoenix" : "app"))) &&
             l &&
@@ -254,7 +254,7 @@ class v extends s.A {
                 rejectWithError: !0,
             }).then(
                 (e) => {
-                    if (null == e.body || "42af6489faf7ddb99940979823ad044e3e726ca3" === e.body.hash)
+                    if (null == e.body || "8745efb9d0adc71ce52c2c8cdf350010d302d59e" === e.body.hash)
                         return this._handleUpdateNotAvailable();
                     if (e.body.required || (0, l.kK)()) return this._handleUpdateDownloaded(!1);
                     let t = "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL ? N : C;
