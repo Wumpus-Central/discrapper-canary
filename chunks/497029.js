@@ -182,13 +182,13 @@ ${s}`;
                             let { totalTime: t, deltaTime: n, log: i } = e;
                             return `${p().padStart(t, f)} ${p().padStart(n, h)} ${i}`;
                         }).join("")),
-                    L = `Trace #${I + 1} started ${(0, g.aK)(m)}
+                    y = `Trace #${I + 1} started ${(0, g.aK)(m)}
 ${R}`;
                 return (
                     null != C &&
-                        (L += `
+                        (y += `
  Server trace for trace #${I + 1}${C}`),
-                    L
+                    y
                 );
             })
             .join("\n\n");
@@ -212,7 +212,7 @@ ${R}`;
     })()}
 
     Metadata:
-    ${JSON.stringify({ logsUploaded: new Date().toISOString(), releaseChannel: window.GLOBAL_ENV.RELEASE_CHANNEL, buildNumber: "690091", versionHash: "d5337b7dc77b08c8760e156d70434773b399fa49" }, void 0, 2)}
+    ${JSON.stringify({ logsUploaded: new Date().toISOString(), releaseChannel: window.GLOBAL_ENV.RELEASE_CHANNEL, buildNumber: "690101", versionHash: "937cb922376beab1436611f9bbd843054b2c9729" }, void 0, 2)}
 
     ChannelStore:
     ${JSON.stringify(f.A.getDebugInfo(), void 0, 2)}
