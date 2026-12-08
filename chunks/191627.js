@@ -172,6 +172,7 @@ var b =
     (u[(u.INELIGIBLE_FOR_FAMILY_CENTER = 1)] = "INELIGIBLE_FOR_FAMILY_CENTER"),
     (u[(u.PENDING_REQUEST_EXISTS = 2)] = "PENDING_REQUEST_EXISTS"),
     (u[(u.MAX_CONNECTIONS_REACHED = 3)] = "MAX_CONNECTIONS_REACHED"),
+    (u[(u.ALREADY_CONNECTED = 4)] = "ALREADY_CONNECTED"),
     u);
 n.d(
     t,
@@ -193,6 +194,11 @@ n.d(
                         ? f.intl.formatToPlainString(A.default.xNEkdx, { email: t })
                         : f.intl.string(A.default.Xyjnwn);
                 },
+                icon: 0,
+            },
+            4: {
+                header: () => f.intl.string(A.default.kRqAlZ),
+                description: () => f.intl.string(A.default.xnLm1j),
                 icon: 0,
             },
             3: {
@@ -225,7 +231,7 @@ n.d(
         NV: S,
         QM: g,
         Uy: "RESTRICTED_HOURS_LAYER",
-        bo: { 29e4: 1, 290002: 3, 290005: 2 },
+        bo: { 29e4: 1, 290002: 3, 290003: 4, 290005: 2 },
         dI: () => ({
             seconds: f.intl.string(A.default.Bqsamd),
             minutes: A.default.kX3wJg,
