@@ -1,8 +1,8 @@
-s.d(e, { default: () => Z });
+s.d(e, { default: () => q });
 var l = s(477900),
     a = s(582128),
-    i = s(855986),
-    n = s(935462),
+    n = s(855986),
+    i = s(935462),
     r = s(43990),
     h = s(534514),
     o = s(356645),
@@ -23,7 +23,7 @@ var l = s(477900),
     b = s(927578),
     x = s(792996),
     T = s(468251);
-class L extends a.Component {
+class j extends a.Component {
     state = {
         hasAcceptedEULA: !this.props.forceShow && this.props.hasPreviouslyAcceptedEULA,
         hasAcceptedWithdrawalWaiver: !1,
@@ -44,8 +44,8 @@ class L extends a.Component {
                 eulaId: t,
                 applicationName: e,
                 hasPreviouslyAcceptedEULA: a,
-                forceShow: i,
-                disabled: n,
+                forceShow: n,
+                disabled: i,
                 className: r,
                 finePrint: o,
                 showPricingLink: c,
@@ -57,7 +57,7 @@ class L extends a.Component {
             } = this.props,
             { hasAcceptedEULA: v, hasAcceptedWithdrawalWaiver: E } = this.state;
         return (P()(!u || null != m, "subscriptionPlan cannot be null if shouldShowTrialOrDiscountLayout is true"),
-        i || (null != t && !a) || d)
+        n || (null != t && !a) || d)
             ? (0, l.jsxs)("div", {
                   className: r,
                   children: [
@@ -67,11 +67,11 @@ class L extends a.Component {
                               className: T.Hc,
                               children: x.intl.string(x.t.Ogvn5o),
                           }),
-                      null != t && (i || !a)
+                      null != t && (n || !a)
                           ? (0, l.jsx)(C.S, {
                                 checked: v,
                                 onChange: (t) => this.setState({ hasAcceptedEULA: t }),
-                                disabled: n,
+                                disabled: i,
                                 label: x.intl.format(x.t.IodJKT, {
                                     applicationName: e,
                                     onClick: (e) => {
@@ -109,7 +109,7 @@ class L extends a.Component {
                                     (0, l.jsx)(C.S, {
                                         checked: E,
                                         onChange: (t) => this.setState({ hasAcceptedWithdrawalWaiver: t }),
-                                        disabled: n,
+                                        disabled: i,
                                         label: x.intl.string(x.t["DFCVN+"]),
                                     }),
                                     (0, l.jsx)("div", { className: T.aO, children: x.intl.string(x.t.jhu6zm) }),
@@ -126,13 +126,13 @@ class L extends a.Component {
                                   }),
                               ],
                           }),
-                      (0, l.jsx)(j, { isTrial: u, subscriptionPlan: m, isDiscount: A }),
+                      (0, l.jsx)(y, { isTrial: u, subscriptionPlan: m, isDiscount: A }),
                   ],
               })
             : null;
     }
 }
-function j(t) {
+function y(t) {
     let { isTrial: e, subscriptionPlan: s, isDiscount: a } = t;
     return (0, l.jsxs)(l.Fragment, {
         children: [
@@ -145,7 +145,7 @@ function j(t) {
                         buttonText: (0, b.ff)(null, s),
                         interval: b.Ay.formatInterval(s?.interval),
                         cancelSubscriptionArticle: S.A.getArticleURL(p.MVz.PREMIUM_DETAILS_CANCEL_SUB),
-                        paidServiceTermsArticle: S.A.getArticleURL(p.MVz.PAID_TERMS),
+                        paidServiceTermsArticle: p.X7G.PAID_TERMS,
                     }),
                 }),
             a &&
@@ -157,16 +157,16 @@ function j(t) {
                         buttonText: (0, b.ff)(null, s),
                         interval: b.Ay.formatInterval(s?.interval),
                         cancelSubscriptionArticle: S.A.getArticleURL(p.MVz.PREMIUM_DETAILS_CANCEL_SUB),
-                        paidServiceTermsArticle: S.A.getArticleURL(p.MVz.PAID_TERMS),
+                        paidServiceTermsArticle: p.X7G.PAID_TERMS,
                     }),
                 }),
         ],
     });
 }
-let y = i.Ay.connectStores([E.A], (t) => {
+let L = n.Ay.connectStores([E.A], (t) => {
     let { eulaId: e } = t;
     return { hasPreviouslyAcceptedEULA: null != e && E.A.hasAcceptedEULA(e) };
-})(L);
+})(j);
 var _ = s(587895),
     N = s(235986),
     D = s(769015),
@@ -294,12 +294,12 @@ class F extends a.PureComponent {
         });
     }
 }
-let W = i.Ay.connectStores([U.A], () => ({
+let W = n.Ay.connectStores([U.A], () => ({
     installationPaths: U.A.installationPaths,
     installationPathsMetadata: U.A.installationPathsMetadata,
 }))(F);
 var K = s(566989);
-class V extends a.Component {
+class Z extends a.Component {
     state = {
         selectedInstallationPath: this.props.defaultInstallationPath,
         hasError: !1,
@@ -389,16 +389,16 @@ class V extends a.Component {
     }
     render() {
         let { application: t, buildSizeKB: e, transitionState: s } = this.props,
-            { selectedInstallationPath: a, isInstalling: i } = this.state,
+            { selectedInstallationPath: a, isInstalling: n } = this.state,
             r = null != t && t.getSplashURL(440);
-        return (0, l.jsxs)(n.EO, {
+        return (0, l.jsxs)(i.EO, {
             transitionState: s,
-            size: n.rI.SMALL,
+            size: i.rI.SMALL,
             "aria-label": x.intl.string(x.t.PphjtJ),
             parentComponent: "ApplicationInstallationModal",
             children: [
                 null != r ? (0, l.jsx)("div", { className: K.Yi, style: { backgroundImage: `url(${r})` } }) : null,
-                (0, l.jsxs)(n.rQ, {
+                (0, l.jsxs)(i.rQ, {
                     justify: N.A.Justify.BETWEEN,
                     children: [
                         (0, l.jsx)(N.A.Child, {
@@ -408,10 +408,10 @@ class V extends a.Component {
                                 children: x.intl.string(x.t.PphjtJ),
                             }),
                         }),
-                        (0, l.jsx)(N.A.Child, { grow: 0, children: (0, l.jsx)(n.s_, { onClick: this.close }) }),
+                        (0, l.jsx)(N.A.Child, { grow: 0, children: (0, l.jsx)(i.s_, { onClick: this.close }) }),
                     ],
                 }),
-                (0, l.jsxs)(n.$m, {
+                (0, l.jsxs)(i.$m, {
                     children: [
                         (0, l.jsxs)(N.A, {
                             align: N.A.Align.CENTER,
@@ -434,21 +434,21 @@ class V extends a.Component {
                             requiredDiskKB: e,
                             onChange: this.handleChangePath,
                         }),
-                        (0, l.jsx)(y, {
+                        (0, l.jsx)(L, {
                             eulaId: t?.eulaId,
                             applicationName: t?.name,
-                            disabled: i,
+                            disabled: n,
                             onChange: this.handlePurchaseTermsChange,
                             className: K.a_,
                         }),
                     ],
                 }),
-                (0, l.jsx)(n.jl, { children: this.renderButton() }),
+                (0, l.jsx)(i.jl, { children: this.renderButton() }),
             ],
         });
     }
 }
-let Z = i.Ay.connectStores([u.A, U.A, E.A, _.A], (t) => {
+let q = n.Ay.connectStores([u.A, U.A, E.A, _.A], (t) => {
     let { applicationId: e, branchId: s } = t,
         l = u.A.getTargetBuildId(e, s);
     return {
@@ -459,4 +459,4 @@ let Z = i.Ay.connectStores([u.A, U.A, E.A, _.A], (t) => {
         buildSizeKB: null != l ? u.A.getBuildSize(l) : null,
         hasPreviouslyAcceptedStoreTerms: E.A.hasAcceptedStoreTerms,
     };
-})(V);
+})(Z);
