@@ -22,7 +22,7 @@ function f(t, e) {
     return `${location.protocol}//${location.host}${E.BVt.COLLECTIBLES_SHOP}${i ? `?tab=${e}` : ""}#itemSkuId=${t}`;
 }
 var w = i(623373),
-    _ = i(14702),
+    _ = i(195684),
     O = i(381941),
     P = i(792996),
     j = i(242232);

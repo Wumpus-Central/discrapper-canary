@@ -441,7 +441,7 @@ var i = {
     "./CrownIcon.web.tsx": ["329177", []],
     "./MicrophoneDenyIcon.web.tsx": ["666654", []],
     "./PaymentTypeAmericanExpressIcon.web.tsx": ["55252", [348213]],
-    "./ShopSparkleIcon.web.tsx": ["503002", [225575]],
+    "./ShopSparkleIcon.web.tsx": ["503002", []],
     "./GameControllerIcon.web.tsx": ["687966", []],
     "./ImageSparkleIcon.web.tsx": ["251391", [667092]],
     "./EmoIcon.web.tsx": ["225497", [201730]],

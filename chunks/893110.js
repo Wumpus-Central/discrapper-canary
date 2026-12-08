@@ -51,11 +51,11 @@ function T(t) {
                 (0, k.L3)(t, async () => {
                     let { default: t } = await Promise.all([
                         n.e(693165),
-                        n.e(993103),
                         n.e(482861),
-                        n.e(252229),
                         n.e(60086),
                         n.e(856753),
+                        n.e(993103),
+                        n.e(252229),
                         n.e(256373),
                         n.e(543267),
                         n.e(599990),

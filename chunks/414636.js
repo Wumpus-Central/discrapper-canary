@@ -1,56 +1,56 @@
-t.d(n, { gE: () => U, p7: () => O, n8: () => I });
-var l = t(477900),
-    r = t(582128),
-    i = t(855986),
-    a = t(477782),
-    s = t(403581),
-    d = t(793574),
-    c = t(688810),
-    u = t(917445),
-    o = t(287809),
-    y = t(245175),
-    m = t(708645),
-    E = t(609425),
-    f = t(834730),
-    h = t(646514),
-    x = t(913563),
-    p = t(898985),
-    g = t(16371),
-    v = t(873909),
-    _ = t(792996),
-    j = t(547961);
-function N(e) {
-    let { displayNameStyles: n } = e,
-        { name: t } = (0, p._)(n.effectId),
-        r = _.intl.string((0, x.A)(n.fontId));
+n.d(t, { gE: () => w, p7: () => F, n8: () => I });
+var l = n(477900),
+    r = n(582128),
+    a = n(855986),
+    i = n(477782),
+    s = n(403581),
+    d = n(793574),
+    u = n(688810),
+    o = n(917445),
+    c = n(287809),
+    y = n(245175),
+    m = n(708645),
+    f = n(609425),
+    E = n(834730),
+    h = n(646514),
+    x = n(913563),
+    p = n(898985),
+    v = n(16371),
+    _ = n(873909),
+    g = n(792996),
+    N = n(770342);
+function j(e) {
+    let { displayNameStyles: t } = e,
+        { name: n } = (0, p._)(t.effectId),
+        r = g.intl.string((0, x.A)(t.fontId));
     return (0, l.jsxs)("div", {
-        className: j.nM,
+        className: N.nM,
         children: [
             (0, l.jsx)("div", {
-                className: j.Vs,
+                className: N.Vs,
                 "aria-hidden": !0,
-                children: (0, l.jsx)(f.E, {
+                children: (0, l.jsx)(E.E, {
                     variant: "body-lg/semibold",
                     color: "none",
-                    children: (0, l.jsx)(g.A, { userName: "Gg", displayNameStyles: n }),
+                    children: (0, l.jsx)(v.A, { userName: "Gg", displayNameStyles: t }),
                 }),
             }),
             (0, l.jsxs)("div", {
-                className: j.Qq,
+                className: N.Qq,
                 children: [
-                    (0, l.jsx)(f.E, {
+                    (0, l.jsx)(E.E, {
                         variant: "body-sm/semibold",
                         color: "text-default",
-                        children: _.intl.format(v.default.DC7gJB, { fontName: r, effectName: t }),
+                        children: g.intl.format(_.default.DC7gJB, { fontName: r, effectName: n }),
                     }),
                     (0, l.jsxs)("div", {
-                        className: j.VA,
+                        className: N.VA,
                         children: [
                             (0, l.jsx)(s.NitroWheelIcon, { size: "xs", color: h.A.colors.TEXT_SUBTLE }),
-                            (0, l.jsx)(f.E, {
+                            (0, l.jsx)(E.E, {
                                 variant: "body-xs/normal",
                                 color: "text-subtle",
-                                children: _.intl.string(v.default.M4qsJL),
+                                children: g.intl.string(_.default.M4qsJL),
                             }),
                         ],
                     }),
@@ -59,77 +59,77 @@ function N(e) {
         ],
     });
 }
-var b = t(805251),
-    A = t(32014);
-function M() {
+var A = n(805251),
+    O = n(32014);
+function L() {
     return (0, l.jsxs)("div", {
-        className: A.w,
+        className: O.w,
         children: [
-            (0, l.jsx)(f.E, {
+            (0, l.jsx)(E.E, {
                 variant: "body-sm/medium",
                 color: "text-muted",
-                children: _.intl.string(v.default.NJLgMs),
+                children: g.intl.string(_.default.NJLgMs),
             }),
-            (0, l.jsx)(b.E, { type: "beta", variant: "primary" }),
+            (0, l.jsx)(A.E, { type: "beta", variant: "primary" }),
         ],
     });
 }
-var F = t(259065);
-function L(e, n, t) {
+var M = n(259065);
+function b(e, t, n) {
     let l = (0, m.uh)(),
-        a = (0, E.A)({ userId: e.id, guildId: n }),
-        { analyticsLocations: s } = (0, c.Ay)(t),
-        d = (0, i.bG)([o.default], () => o.default.getCurrentUser()?.id),
-        f = !(0, y.rA)(l, y.yw.OFF) && null != a;
+        i = (0, f.A)({ userId: e.id, guildId: t }),
+        { analyticsLocations: s } = (0, u.Ay)(n),
+        d = (0, a.bG)([c.default], () => c.default.getCurrentUser()?.id),
+        E = !(0, y.rA)(l, y.yw.OFF) && null != i;
     r.useEffect(() => {
-        f && null != d && (0, u.A)(d, void 0, { waitForRefetch: !1 }).catch(() => {});
-    }, [f, d]);
+        E && null != d && (0, o.A)(d, void 0, { waitForRefetch: !1 }).catch(() => {});
+    }, [E, d]);
     let h = r.useCallback(() => {
-        null != a && (0, F.L)({ analyticsLocations: s, tryOnDisplayNameStyles: a, tryOnStyleOwner: e });
-    }, [s, a, e]);
-    return { placement: l, tryOnDisplayNameStyles: a, openTryOnEditor: h };
+        null != i && (0, M.L)({ analyticsLocations: s, tryOnDisplayNameStyles: i, tryOnStyleOwner: e });
+    }, [s, i, e]);
+    return { placement: l, tryOnDisplayNameStyles: i, openTryOnEditor: h };
 }
-function O(e, n) {
-    let { placement: t, tryOnDisplayNameStyles: r, openTryOnEditor: i } = L(e, n, d.A.USER_PROFILE_OVERFLOW_MENU);
-    return (0, y.rA)(t, y.yw.TOP_LEVEL_MENU_ITEM) && null != r
-        ? (0, l.jsx)(a.Dr, {
+function F(e, t) {
+    let { placement: n, tryOnDisplayNameStyles: r, openTryOnEditor: a } = b(e, t, d.A.USER_PROFILE_OVERFLOW_MENU);
+    return (0, y.rA)(n, y.yw.TOP_LEVEL_MENU_ITEM) && null != r
+        ? (0, l.jsx)(i.Dr, {
               id: "try-display-name-style",
-              label: _.intl.string(v.default.NJLgMs),
+              label: g.intl.string(_.default.NJLgMs),
               badge: { type: "beta", variant: "primary" },
               leadingAccessory: { type: "icon", icon: s.NitroWheelIcon },
-              action: i,
+              action: a,
           })
         : null;
 }
-function U(e, n) {
-    let { placement: t, tryOnDisplayNameStyles: r, openTryOnEditor: i } = L(e, n, []);
-    return (0, y.rA)(t, y.yw.TOP_LEVEL_MENU_ITEM) && null != r
-        ? (0, l.jsx)(a.Dr, {
+function w(e, t) {
+    let { placement: n, tryOnDisplayNameStyles: r, openTryOnEditor: a } = b(e, t, []);
+    return (0, y.rA)(n, y.yw.TOP_LEVEL_MENU_ITEM) && null != r
+        ? (0, l.jsx)(i.Dr, {
               id: "try-display-name-style",
-              label: _.intl.string(v.default.NJLgMs),
+              label: g.intl.string(_.default.NJLgMs),
               leadingAccessory: { type: "icon", icon: s.NitroWheelIcon },
-              action: i,
+              action: a,
           })
         : null;
 }
-function I(e, n) {
-    let t = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
+function I(e, t) {
+    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
         r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : d.A.USER_PROFILE_OVERFLOW_MENU,
-        { placement: i, tryOnDisplayNameStyles: s, openTryOnEditor: c } = L(e, n, r);
-    return (0, y.rA)(i, y.yw.SUBMENU) && null != s
+        { placement: a, tryOnDisplayNameStyles: s, openTryOnEditor: u } = b(e, t, r);
+    return (0, y.rA)(a, y.yw.SUBMENU) && null != s
         ? (0, l.jsxs)(l.Fragment, {
               children: [
-                  (0, l.jsx)(a.Dr, {
+                  (0, l.jsx)(i.Dr, {
                       id: "try-display-name-style-header",
                       navigable: !1,
-                      render: () => (0, l.jsxs)(l.Fragment, { children: [t, (0, l.jsx)(M, {})] }),
+                      render: () => (0, l.jsxs)(l.Fragment, { children: [n, (0, l.jsx)(L, {})] }),
                   }),
-                  (0, l.jsx)(a.Dr, {
+                  (0, l.jsx)(i.Dr, {
                       id: "try-display-name-style-row",
                       navigable: !0,
                       keepItemStyles: !0,
-                      render: () => (0, l.jsx)(N, { displayNameStyles: s }),
-                      action: c,
+                      render: () => (0, l.jsx)(j, { displayNameStyles: s }),
+                      action: u,
                   }),
               ],
           })

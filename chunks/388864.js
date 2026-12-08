@@ -347,12 +347,12 @@ function e6(e) {
     return t < 1
         ? null
         : i === e2.xb.ORBS
-          ? (0, o.jsx)(e8, { nRewardsGranted: t, className: s })
+          ? (0, o.jsx)(e5, { nRewardsGranted: t, className: s })
           : i === e2.xb.DISCOUNT
-            ? (0, o.jsx)(e5, { nRewardsGranted: t, className: s })
+            ? (0, o.jsx)(e8, { nRewardsGranted: t, className: s })
             : null;
 }
-function e8(e) {
+function e5(e) {
     let { nRewardsGranted: t, className: i } = e,
         s = 5e3 * t,
         [n, a] = d.useState(0);
@@ -393,7 +393,7 @@ function e8(e) {
         })
     );
 }
-function e5(e) {
+function e8(e) {
     let { nRewardsGranted: t, className: i } = e;
     return (0, o.jsxs)(Z.B, {
         direction: "horizontal",
@@ -1077,17 +1077,13 @@ function tR(e) {
                                                     i.e(489361),
                                                     i.e(227853),
                                                     i.e(470126),
-                                                    i.e(149697),
-                                                    i.e(128804),
-                                                    i.e(60882),
-                                                    i.e(71151),
                                                     i.e(286615),
                                                     i.e(735042),
                                                     i.e(311541),
                                                     i.e(795854),
                                                     i.e(870088),
                                                     i.e(300641),
-                                                    i.e(747802),
+                                                    i.e(5053),
                                                     i.e(966366),
                                                     i.e(795345),
                                                     i.e(153302),
@@ -1100,13 +1096,9 @@ function tR(e) {
                                                     i.e(70379),
                                                     i.e(417333),
                                                     i.e(127962),
-                                                    i.e(517888),
                                                     i.e(11301),
                                                     i.e(959880),
-                                                    i.e(951635),
-                                                    i.e(22921),
                                                     i.e(813451),
-                                                    i.e(667483),
                                                     i.e(364827),
                                                     i.e(486137),
                                                     i.e(80421),
@@ -1117,14 +1109,8 @@ function tR(e) {
                                                     i.e(678157),
                                                     i.e(990067),
                                                     i.e(544571),
-                                                    i.e(40291),
-                                                    i.e(523276),
-                                                    i.e(812042),
-                                                    i.e(729963),
-                                                    i.e(830938),
                                                     i.e(538513),
                                                     i.e(325047),
-                                                    i.e(50097),
                                                     i.e(168482),
                                                     i.e(594161),
                                                     i.e(435432),
@@ -1502,15 +1488,15 @@ function t3() {
           });
 }
 var t6 = i(820284),
-    t8 = i(742589),
-    t5 = i(392943),
+    t5 = i(742589),
+    t8 = i(392943),
     t7 = i(521440),
     t9 = i(603202),
     t4 = i(673992);
 let ie = function () {
     return (0, o.jsx)(t6.A, {
         section: eN.JJy.NAVIGATION,
-        children: (0, o.jsx)(t8.A, {
+        children: (0, o.jsx)(t5.A, {
             className: m()(t9.TQ, t4.C$),
             transparent: !0,
             role: "navigation",
@@ -1525,7 +1511,7 @@ let ie = function () {
                                 role: "img",
                                 "aria-label": ey.intl.string(ey.t.Ipxkog),
                                 className: t4.Ss,
-                                children: (0, o.jsx)(t5.A, { color: "currentColor" }),
+                                children: (0, o.jsx)(t8.A, { color: "currentColor" }),
                             }),
                         ],
                     }),
@@ -2036,17 +2022,13 @@ let iK = function (e) {
                                 i.e(489361),
                                 i.e(227853),
                                 i.e(470126),
-                                i.e(149697),
-                                i.e(128804),
-                                i.e(60882),
-                                i.e(71151),
                                 i.e(286615),
                                 i.e(735042),
                                 i.e(311541),
                                 i.e(795854),
                                 i.e(870088),
                                 i.e(300641),
-                                i.e(747802),
+                                i.e(5053),
                                 i.e(966366),
                                 i.e(795345),
                                 i.e(153302),
@@ -2059,13 +2041,9 @@ let iK = function (e) {
                                 i.e(70379),
                                 i.e(417333),
                                 i.e(127962),
-                                i.e(517888),
                                 i.e(11301),
                                 i.e(959880),
-                                i.e(951635),
-                                i.e(22921),
                                 i.e(813451),
-                                i.e(667483),
                                 i.e(364827),
                                 i.e(486137),
                                 i.e(80421),
@@ -2076,14 +2054,8 @@ let iK = function (e) {
                                 i.e(678157),
                                 i.e(990067),
                                 i.e(544571),
-                                i.e(40291),
-                                i.e(523276),
-                                i.e(812042),
-                                i.e(729963),
-                                i.e(830938),
                                 i.e(538513),
                                 i.e(325047),
-                                i.e(50097),
                                 i.e(168482),
                                 i.e(594161),
                                 i.e(435432),
@@ -2177,7 +2149,7 @@ function i3(e) {
     });
 }
 var i6 = i(78211);
-function i8(e) {
+function i5(e) {
     let { alt: t, ariaLabel: i, ariaHidden: s, role: n, width: a, height: l, className: r, style: c } = e,
         u = d.useMemo(
             () => (0, iZ.H)({ width: a, height: l, intrinsicWidth: 288, intrinsicHeight: 162, style: c }),
@@ -2193,7 +2165,7 @@ function i8(e) {
         role: n ?? "img",
     });
 }
-var i5 = i(95278);
+var i8 = i(95278);
 function i7(e) {
     let { alt: t, ariaLabel: i, ariaHidden: s, role: n, width: a, height: l, className: r, style: c } = e,
         u = d.useMemo(
@@ -2490,9 +2462,9 @@ var s$ = i(655752),
     s2 = i(30084),
     s3 = i(814014),
     s6 = i(714206);
-let s8 =
+let s5 =
         "https://cdn.discordapp.com/assets/content/cd580e29aa6ad4aa731dba64c23331d6bc556ad2e236ec1b5781206f6e71cb50.svg",
-    s5 =
+    s8 =
         "https://cdn.discordapp.com/assets/content/7bb191dd09571f8910a367c7cf35b500ea7b64dde29309c7c74831cc16b1dc1d.png",
     s7 =
         "https://cdn.discordapp.com/assets/content/c0c412ad58e2520901e2cb967308eb432d0b349b3b5f54b14f141e12b80f7d42.svg";
@@ -2673,7 +2645,7 @@ function s9() {
                     description: ey.intl.string(ey.t["di/pXR"]),
                     onCtaClick: R,
                     ctaText: ey.intl.string(ey.t.jVcuVY),
-                    primaryAsset: s8,
+                    primaryAsset: s5,
                 },
                 {
                     id: ic.CLIENT_THEMES_CARD_ID,
@@ -2697,7 +2669,7 @@ function s9() {
                     id: ic.CUSTOM_APP_ICONS_CARD_ID,
                     title: ey.intl.string(ey.t["GU+wqh"]),
                     description: ey.intl.string(ey.t["1uPk1Z"]),
-                    primaryAsset: s5,
+                    primaryAsset: s8,
                     ctaText: ey.intl.string(ey.t.y9TxXV),
                     onCtaClick: _,
                 },
@@ -2821,7 +2793,7 @@ function na(e) {
                             description: ey.intl.string(ey.t["1uPk1Z"]),
                             ctaText: ey.intl.string(ey.t.jVcuVY),
                             onCtaClick: l,
-                            primaryAsset: s5,
+                            primaryAsset: s8,
                             categories: ["appearance"],
                         },
                         {
@@ -2840,14 +2812,14 @@ function na(e) {
                             description: ey.intl.string(ey.t["di/pXR"]),
                             onCtaClick: m,
                             ctaText: ey.intl.string(ey.t.jVcuVY),
-                            primaryAsset: s8,
+                            primaryAsset: s5,
                             categories: ["appearance"],
                         },
                         {
                             id: ic.CUSTOM_SOUNDS_CARD_ID,
                             title: ey.intl.string(ey.t["Cu/oFd"]),
                             description: ey.intl.string(ey.t.czj2aa),
-                            primaryAsset: (0, o.jsx)(i8, { alt: "", ariaHidden: !0 }),
+                            primaryAsset: (0, o.jsx)(i5, { alt: "", ariaHidden: !0 }),
                             categories: ["upgrades"],
                         },
                         {
@@ -2856,7 +2828,7 @@ function na(e) {
                             description: ey.intl.string(ey.t.HGCLZX),
                             primaryAsset: (0, o.jsx)("div", {
                                 className: sv.Uc,
-                                children: (0, o.jsx)(i5.n, { alt: "", ariaHidden: !0 }),
+                                children: (0, o.jsx)(i8.n, { alt: "", ariaHidden: !0 }),
                             }),
                             categories: ["upgrades"],
                         },
@@ -3828,8 +3800,8 @@ function n6(e) {
     });
 }
 n6.displayName = "PremiumMarketingFooter";
-var n8 = i(939249);
-let n5 = function (e) {
+var n5 = i(939249);
+let n8 = function (e) {
     let { navBarSections: t, activeSectionId: i } = e,
         s = {
             [nQ.HOME]: ey.intl.string(ey.t.uGRXjS),
@@ -3840,7 +3812,7 @@ let n5 = function (e) {
         },
         n = (0, g.bG)([D.default], () => D.default.getCurrentUser()),
         a = Object.values(t).sort((e, t) => e.order - t.order);
-    return (0, o.jsx)(t8.A, {
+    return (0, o.jsx)(t5.A, {
         className: t9.TQ,
         transparent: !0,
         children: (0, o.jsxs)("div", {
@@ -3858,7 +3830,7 @@ let n5 = function (e) {
                                 let t = i === e.id,
                                     n = s[e.id];
                                 return (0, o.jsxs)(
-                                    n8.D,
+                                    n5.D,
                                     {
                                         role: "tab",
                                         "aria-selected": t,
@@ -4431,7 +4403,7 @@ let aL = () => {
             "data-cy": "tier-0-marketing-page",
             children: [
                 (0, o.jsx)(nJ, { className: aU.yH }),
-                (0, o.jsx)(n5, { navBarSections: M, activeSectionId: L }),
+                (0, o.jsx)(n8, { navBarSections: M, activeSectionId: L }),
                 (0, o.jsxs)("div", {
                     className: aU.Qr,
                     children: [
@@ -4515,7 +4487,7 @@ function aq(e, t, i) {
 var aJ = i(872461);
 function aQ(e) {
     let { isShowingAll: t, onClick: i } = e;
-    return (0, o.jsxs)(n8.D, {
+    return (0, o.jsxs)(n5.D, {
         onClick: i,
         className: aJ.customButton,
         children: [
@@ -4804,7 +4776,7 @@ let a2 = d.memo(function (e) {
 });
 var a3 = i(695366),
     a6 = i(370049);
-let a8 = function (e) {
+let a5 = function (e) {
     let t,
         i,
         { premiumSubscription: s, className: n, textColor: a } = e,
@@ -4849,7 +4821,7 @@ let a8 = function (e) {
         })
     );
 };
-var a5 = i(978836);
+var a8 = i(978836);
 let a7 = function (e) {
     let { lifted: t = !1 } = e;
     return (0, o.jsxs)("svg", {
@@ -4859,7 +4831,7 @@ let a7 = function (e) {
         fill: "none",
         xmlns: "http://www.w3.org/2000/svg",
         preserveAspectRatio: "none",
-        className: m()(a5.zr, { [a5.N]: t }),
+        className: m()(a8.zr, { [a8.N]: t }),
         children: [
             (0, o.jsx)("path", {
                 d: "M1175.02 650.847C567.943 650.847 449.538 793 0 793V0H2338V529.841C1912.54 529.841 1705.84 650.847 1175.02 650.847Z",
@@ -4874,11 +4846,11 @@ let a7 = function (e) {
                     y2: "975.136",
                     gradientUnits: "userSpaceOnUse",
                     children: [
-                        (0, o.jsx)("stop", { className: a5.eq }),
-                        (0, o.jsx)("stop", { offset: "0.339235", className: a5.l_ }),
-                        (0, o.jsx)("stop", { offset: "0.492065", className: a5.sM }),
-                        (0, o.jsx)("stop", { offset: "0.823236", className: a5.zi }),
-                        (0, o.jsx)("stop", { offset: "0.899558", className: a5.s1 }),
+                        (0, o.jsx)("stop", { className: a8.eq }),
+                        (0, o.jsx)("stop", { offset: "0.339235", className: a8.l_ }),
+                        (0, o.jsx)("stop", { offset: "0.492065", className: a8.sM }),
+                        (0, o.jsx)("stop", { offset: "0.823236", className: a8.zi }),
+                        (0, o.jsx)("stop", { offset: "0.899558", className: a8.s1 }),
                     ],
                 }),
             }),
@@ -5104,7 +5076,7 @@ let ld = () => {
             className: m()(lc.kL, { [lc.N4]: e }),
             "data-cy": "tier-0-marketing-page",
             children: [
-                (0, o.jsx)(a8, {
+                (0, o.jsx)(a5, {
                     premiumSubscription: b,
                     textColor: e ? "text-default" : void 0,
                     className: m()(lc.R3, { [lc.aZ]: y }),

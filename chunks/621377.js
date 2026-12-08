@@ -584,8 +584,7 @@ function eQ(e) {
                                                         n.e(807003),
                                                         n.e(46083),
                                                         n.e(889957),
-                                                        n.e(747802),
-                                                        n.e(716541),
+                                                        n.e(5053),
                                                         n.e(906470),
                                                         n.e(736663),
                                                         n.e(730931),
@@ -600,7 +599,7 @@ function eQ(e) {
                                                         n.e(82937),
                                                         n.e(987221),
                                                         n.e(253781),
-                                                        n.e(675327),
+                                                        n.e(670439),
                                                         n.e(82171),
                                                         n.e(157064),
                                                         n.e(560570),
@@ -656,23 +655,20 @@ function eQ(e) {
                                                         n.e(127962),
                                                         n.e(749004),
                                                         n.e(863232),
-                                                        n.e(517888),
                                                         n.e(332447),
                                                         n.e(11301),
                                                         n.e(959880),
-                                                        n.e(951635),
-                                                        n.e(22921),
                                                         n.e(77333),
                                                         n.e(910471),
                                                         n.e(813451),
                                                         n.e(430858),
-                                                        n.e(667483),
                                                         n.e(364827),
                                                         n.e(942374),
                                                         n.e(827789),
                                                         n.e(960235),
                                                         n.e(486137),
                                                         n.e(646284),
+                                                        n.e(733115),
                                                         n.e(365625),
                                                         n.e(80421),
                                                         n.e(206027),
@@ -681,13 +677,12 @@ function eQ(e) {
                                                         n.e(633983),
                                                         n.e(198329),
                                                         n.e(678157),
+                                                        n.e(755936),
                                                         n.e(990067),
                                                         n.e(385154),
                                                         n.e(130795),
                                                         n.e(313537),
                                                         n.e(544571),
-                                                        n.e(40291),
-                                                        n.e(733115),
                                                         n.e(406222),
                                                         n.e(761597),
                                                         n.e(373122),
@@ -695,7 +690,6 @@ function eQ(e) {
                                                         n.e(221856),
                                                         n.e(686367),
                                                         n.e(971508),
-                                                        n.e(755936),
                                                         n.e(147662),
                                                         n.e(316344),
                                                         n.e(920913),
@@ -711,7 +705,6 @@ function eQ(e) {
                                                         n.e(958038),
                                                         n.e(719466),
                                                         n.e(298397),
-                                                        n.e(267149),
                                                         n.e(830228),
                                                         n.e(27355),
                                                         n.e(953665),
@@ -730,22 +723,18 @@ function eQ(e) {
                                                         n.e(826240),
                                                         n.e(455924),
                                                         n.e(294067),
-                                                        n.e(523276),
                                                         n.e(77473),
                                                         n.e(679211),
                                                         n.e(159127),
                                                         n.e(837687),
                                                         n.e(28561),
                                                         n.e(324622),
-                                                        n.e(812042),
                                                         n.e(547801),
                                                         n.e(795093),
                                                         n.e(963584),
                                                         n.e(446800),
-                                                        n.e(729963),
                                                         n.e(896137),
                                                         n.e(186212),
-                                                        n.e(830938),
                                                         n.e(356821),
                                                         n.e(993610),
                                                         n.e(332875),
@@ -765,7 +754,6 @@ function eQ(e) {
                                                         n.e(363618),
                                                         n.e(644816),
                                                         n.e(928662),
-                                                        n.e(50097),
                                                         n.e(143549),
                                                         n.e(334294),
                                                         n.e(427625),
@@ -776,21 +764,24 @@ function eQ(e) {
                                                         n.e(784813),
                                                         n.e(831445),
                                                         n.e(630582),
+                                                        n.e(22921),
+                                                        n.e(523276),
                                                         n.e(235996),
                                                         n.e(677101),
+                                                        n.e(479710),
                                                         n.e(628752),
-                                                        n.e(51708),
-                                                        n.e(975556),
+                                                        n.e(299660),
                                                         n.e(33420),
+                                                        n.e(948720),
                                                         n.e(439480),
                                                         n.e(94575),
                                                         n.e(521574),
+                                                        n.e(951635),
                                                         n.e(209729),
                                                         n.e(945699),
-                                                        n.e(800311),
+                                                        n.e(416519),
                                                         n.e(374990),
                                                         n.e(474907),
-                                                        n.e(778209),
                                                         n.e(24922),
                                                         n.e(678050),
                                                         n.e(294607),
@@ -977,10 +968,10 @@ function e1(e) {
 }
 var e2 = n(34188),
     e8 = n(700623),
-    e7 = n(177953),
-    e3 = n(825484),
-    e4 = n(683071),
-    e9 = n(900797),
+    e4 = n(177953),
+    e9 = n(825484),
+    e3 = n(683071),
+    e7 = n(900797),
     e6 = n(847374),
     e5 = n(10716),
     te = n(164636),
@@ -1316,7 +1307,7 @@ function tb(e) {
         className: tI.I8,
         "aria-label": n > 0 ? et.intl.formatToPlainString(et.t["p/YmkR"], { count: n }) : et.intl.string(et.t.s1vQIL),
         children: [
-            (0, r.jsx)(e7.GroupIcon, { size: "xs", color: e_.A.colors.INTERACTIVE_TEXT_DEFAULT }),
+            (0, r.jsx)(e4.GroupIcon, { size: "xs", color: e_.A.colors.INTERACTIVE_TEXT_DEFAULT }),
             (0, r.jsx)(b.E, {
                 variant: "body-sm/semibold",
                 color: "interactive-text-default",
@@ -1352,7 +1343,7 @@ function tT(e) {
     }, [n, a, d, u]),
     (0, I.$B)(n) && (0, I.Z$)(n))
         ? null != a && null != d
-            ? (0, r.jsxs)(e3.e, {
+            ? (0, r.jsxs)(e9.e, {
                   fullWidth: !0,
                   children: [
                       (0, r.jsx)(tg, { context: t, application: n, sectionName: l, primaryEntryPointCommand: a }),
@@ -1362,7 +1353,7 @@ function tT(e) {
             : s && !i && (0, I.Z$)(n)
               ? (0, r.jsx)("div", {
                     className: tI.ai,
-                    children: (0, r.jsx)(e4.w, {
+                    children: (0, r.jsx)(e3.w, {
                         type: "warning",
                         message: et.intl.format(et.t["s/3hjE"], {}),
                         role: "none",
@@ -1428,7 +1419,7 @@ function tL(e) {
                               children: h ? et.intl.string(et.t.u4YJ8g) : et.intl.string(et.t["N/tajD"]),
                           }),
                           h
-                              ? (0, r.jsx)(e9.ChevronSmallUpIcon, { size: "sm", color: e_.A.colors.TEXT_BRAND })
+                              ? (0, r.jsx)(e7.ChevronSmallUpIcon, { size: "sm", color: e_.A.colors.TEXT_BRAND })
                               : (0, r.jsx)(e6.ChevronSmallDownIcon, { size: "sm", color: e_.A.colors.TEXT_BRAND }),
                       ],
                   })
@@ -1536,13 +1527,13 @@ var tY = n(175070),
     t1 = n(168186),
     t2 = n(594061),
     t8 = n(661191),
-    t7 = n(630248),
-    t3 = n(355097);
-function t4(e, t) {
+    t4 = n(630248),
+    t9 = n(355097);
+function t3(e, t) {
     o.useEffect(() => {
-        t2.bW.loadIfUncached(t3.oD.FRECENCY_AND_FAVORITES_SETTINGS);
+        t2.bW.loadIfUncached(t9.oD.FRECENCY_AND_FAVORITES_SETTINGS);
     }, []);
-    let n = (0, A.bG)([t7.A], () => t7.A.getApplicationFrecencyWithoutLoadingLatest()),
+    let n = (0, A.bG)([t4.A], () => t4.A.getApplicationFrecencyWithoutLoadingLatest()),
         l = o.useMemo(
             () =>
                 null == t || 0 === t.length
@@ -1584,7 +1575,7 @@ function t4(e, t) {
         return [...r, ...o];
     }, [s, l, n, t]);
 }
-var t9 = n(785728),
+var t7 = n(785728),
     t6 = n(712440),
     t5 = n(733110),
     ne = n(73153);
@@ -2224,10 +2215,10 @@ function n1(e) {
     }));
 var n2 = n(984516),
     n8 = n(935573),
-    n7 = n(651753),
-    n3 = n(485845),
-    n4 = n(994369),
-    n9 = n(240591),
+    n4 = n(651753),
+    n9 = n(485845),
+    n3 = n(994369),
+    n7 = n(240591),
     n6 = n(46477);
 function n5(e, t) {
     var n, l;
@@ -2280,8 +2271,8 @@ function n5(e, t) {
     ).slice(0, i);
 }
 function le(e, t) {
-    let n = t7.A.getScoreWithoutLoadingLatest(e.id);
-    return t7.A.getScoreWithoutLoadingLatest(t.id) - n;
+    let n = t4.A.getScoreWithoutLoadingLatest(e.id);
+    return t4.A.getScoreWithoutLoadingLatest(t.id) - n;
 }
 function lt(e, t) {
     let n = (0, I.lq)(e),
@@ -2485,7 +2476,7 @@ function lf(e) {
                             includeNonEmbeddedApps: a,
                         } = e,
                         r = "channel" === t.type ? t.channel : void 0,
-                        c = (0, n9.MW)(r, [M.kc.CHAT]).hasBaseAccessPermissions,
+                        c = (0, n7.MW)(r, [M.kc.CHAT]).hasBaseAccessPermissions,
                         d = (0, g.SD)(t, c, i),
                         u = (0, g.A4)(c, i),
                         m = o.useCallback(
@@ -2530,7 +2521,7 @@ function lf(e) {
                     return n5(c, {
                         limit: l,
                         filterPredicates: [
-                            ((m = (0, n9.Bh)("channel" === t.type ? t.channel : void 0, [M.kc.CHAT])),
+                            ((m = (0, n7.Bh)("channel" === t.type ? t.channel : void 0, [M.kc.CHAT])),
                             (p = {}),
                             (e) => {
                                 let { context: n, userId: l, roleIds: i, isImpersonating: s } = m;
@@ -2667,7 +2658,7 @@ function lf(e) {
                     return n5(u, {
                         limit: i,
                         filterPredicates: [
-                            ((d = (0, n9.Bh)("channel" === t.type ? t.channel : void 0, [
+                            ((d = (0, n7.Bh)("channel" === t.type ? t.channel : void 0, [
                                 M.kc.CHAT,
                                 M.kc.PRIMARY_ENTRY_POINT,
                             ])),
@@ -2738,30 +2729,30 @@ function lf(e) {
                 u = o.useRef(c);
             u.current = c;
             let { fetchState: m, totalPages: p } = (0, A.cf)(
-                    [n7.A],
+                    [n4.A],
                     () => ({
-                        fetchState: n7.A.getFetchState({
+                        fetchState: n4.A.getFetchState({
                             query: n,
                             guildId: r,
                             page: c,
-                            integrationType: n3.b.USER_INSTALL,
+                            integrationType: n9.b.USER_INSTALL,
                             minUserInstallCommandCount: 1,
                             excludeAppsWithCustomInstallUrl: !0,
                             excludeNonEmbeddedApps: a,
                             excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                            source: n4.V.APP_LAUNCHER,
+                            source: n3.V.APP_LAUNCHER,
                         }),
                         totalPages:
-                            n7.A.getSearchResults({
+                            n4.A.getSearchResults({
                                 query: n,
                                 guildId: r,
                                 page: c,
-                                integrationType: n3.b.USER_INSTALL,
+                                integrationType: n9.b.USER_INSTALL,
                                 minUserInstallCommandCount: 1,
                                 excludeAppsWithCustomInstallUrl: !0,
                                 excludeNonEmbeddedApps: a,
                                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                                source: n4.V.APP_LAUNCHER,
+                                source: n3.V.APP_LAUNCHER,
                             })?.totalPages ?? 0,
                     }),
                     [n, r, c, a],
@@ -2769,25 +2760,25 @@ function lf(e) {
                 h = o.useMemo(
                     () =>
                         Array.from(
-                            { length: m === n7.e.FETCHED || m === n7.e.ERROR ? c : c - 1 },
+                            { length: m === n4.e.FETCHED || m === n4.e.ERROR ? c : c - 1 },
                             (e, t) =>
-                                n7.A.getSearchResults({
+                                n4.A.getSearchResults({
                                     query: n,
                                     guildId: r,
                                     page: t + 1,
-                                    integrationType: n3.b.USER_INSTALL,
+                                    integrationType: n9.b.USER_INSTALL,
                                     minUserInstallCommandCount: 1,
                                     excludeAppsWithCustomInstallUrl: !0,
                                     excludeNonEmbeddedApps: a,
                                     excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                                    source: n4.V.APP_LAUNCHER,
+                                    source: n3.V.APP_LAUNCHER,
                                 })?.results ?? [],
                         ),
                     [m, r, n, c, a],
                 ),
                 f = o.useCallback(() => {
                     let e = h.length;
-                    m === n7.e.FETCHED &&
+                    m === n4.e.FETCHED &&
                         e === u.current &&
                         e > 0 &&
                         e < p &&
@@ -2803,12 +2794,12 @@ function lf(e) {
                             guildId: l,
                             options: {
                                 page: n,
-                                integrationType: n3.b.USER_INSTALL,
+                                integrationType: n9.b.USER_INSTALL,
                                 minUserInstallCommandCount: 1,
                                 excludeAppsWithCustomInstallUrl: !0,
                                 excludeNonEmbeddedApps: a,
                                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                                source: n4.V.APP_LAUNCHER,
+                                source: n3.V.APP_LAUNCHER,
                             },
                         });
                     },
@@ -2825,9 +2816,9 @@ function lf(e) {
             );
         })({ query: n, context: t, fetches: !0, pageLimit: 5, entrypoint: l });
     o.useEffect(() => {
-        i && h === n7.e.FETCHED && x();
+        i && h === n4.e.FETCHED && x();
     }, [x, h, i]);
-    let N = null == h || h === n7.e.FETCHING,
+    let N = null == h || h === n4.e.FETCHING,
         E = o.useMemo(() => {
             let e = p.map((e) => ({ application: e, installOnDemand: !0 })),
                 t = new Set(
@@ -3223,11 +3214,11 @@ function lL(e) {
                             let e = [];
                             return (c && e.push(ni.gq), e);
                         }, [c]),
-                        u = t4(r, a),
+                        u = t3(r, a),
                         m = (0, A.bG)([eB.default], () => eB.default.getCurrentUser()?.nsfwAllowed);
                     return o.useMemo(() => {
                         function e(e) {
-                            return !(!1 === m && (0, t9.A)(e.id));
+                            return !(!1 === m && (0, t7.A)(e.id));
                         }
                         return l
                             ? u
@@ -3402,7 +3393,7 @@ function lO(e) {
                         }, new Set()),
                     [s],
                 ),
-                c = t4(
+                c = t3(
                     o.useMemo(
                         () =>
                             Object.values(l.result?.sections ?? {})
@@ -3424,7 +3415,7 @@ function lO(e) {
                                     return t;
                                 }),
                             )
-                            .filter((e) => !(!1 === i && (0, t9.A)(e.id)))
+                            .filter((e) => !(!1 === i && (0, t7.A)(e.id)))
                             .map((e) => ({ application: e })),
                     [i, c],
                 ),

@@ -1,3 +1,28 @@
+.counter_CC244E {
+    background-color: var(--background-surface-highest);
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-md);
+    box-shadow: none;
+    flex-direction: column;
+    padding: 10px 20px 12px
+}
+
+.counter_CC244E,
+.textRow_CC244E {
+    align-items: center;
+    display: flex
+}
+
+.info_CC244E {
+    color: var(--text-default);
+    margin-inline-start: 4px
+}
+
+.counterText_CC244E,
+.tooltip_CC244E {
+    text-align: center
+}
+
 .purchasePlaceholder_W0dbC4 {
     align-items: center;
     background: var(--background-mod-normal, hsla(240, 4%, 61%, .16));
@@ -401,4 +426,4 @@
     display: none
 }
 
-/*# sourceMappingURL=af110b96f933b58b.css.map*/
+/*# sourceMappingURL=e1441d5ad63ed926.css.map*/
