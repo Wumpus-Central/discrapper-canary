@@ -785,8 +785,8 @@ var e$ = n(452027),
     e2 = n(622629),
     e5 = n(111159),
     e4 = n(241541),
-    e7 = n(854378),
-    e9 = n(589935),
+    e9 = n(854378),
+    e7 = n(589935),
     e8 = n(309010);
 function te(e) {
     let t,
@@ -903,9 +903,9 @@ function te(e) {
                       }),
                       null != _ &&
                           (0, a.jsx)(eM, {
-                              icon: (0, a.jsx)(e7.$v, {
+                              icon: (0, a.jsx)(e9.$v, {
                                   guild: d,
-                                  size: e7.$v.Sizes.SMOL,
+                                  size: e9.$v.Sizes.SMOL,
                                   animate: !1,
                                   className: y.$f,
                               }),
@@ -931,7 +931,7 @@ function te(e) {
                               description: (0, a.jsx)(eE.E, {
                                   variant: "body-sm/medium",
                                   color: "text-default",
-                                  children: (0, a.jsx)(e9.Ay, {
+                                  children: (0, a.jsx)(e7.Ay, {
                                       userId: _.userId,
                                       guildId: _.guildId,
                                       showJoinMethodContextAsFooter: !0,
@@ -2103,8 +2103,8 @@ function t5(e) {
     });
 }
 var t4 = n(97808),
-    t7 = n(778712),
-    t9 = n(789645),
+    t9 = n(778712),
+    t7 = n(789645),
     t8 = n(192308),
     ne = n(905499),
     nt = n(215026),
@@ -2143,7 +2143,7 @@ function nN(e) {
                         children: (0, a.jsx)(t4.eu, {
                             src: t.getAvatarURL(n, 48),
                             "aria-label": t.username,
-                            size: t7._3.SIZE_48,
+                            size: t9._3.SIZE_48,
                             status: i,
                         }),
                     }),
@@ -2187,7 +2187,7 @@ function nN(e) {
                 children: (0, a.jsx)(x.D, {
                     className: nT.d4,
                     onClick: l,
-                    children: (0, a.jsx)(t9.XSmallIcon, { size: "md", color: "currentColor" }),
+                    children: (0, a.jsx)(t7.XSmallIcon, { size: "md", color: "currentColor" }),
                 }),
             }),
         ],
@@ -2256,6 +2256,7 @@ function nO(e) {
                                 n.e(807476),
                                 n.e(967874),
                                 n.e(479971),
+                                n.e(899202),
                                 n.e(376675),
                                 n.e(140243),
                             ]).then(n.bind(n, 547166));

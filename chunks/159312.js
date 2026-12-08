@@ -1,43 +1,32 @@
-var n = i(477900);
+var t = i(477900);
 i(582128);
 var e = i(331322),
-    r = i(534514),
-    s = i(834730),
-    t = i(580342),
-    d = i(621709),
-    c = i(890746),
-    o = i(258576),
-    p = i(792996),
-    h = i(566600);
+    n = i(580342),
+    r = i(628886),
+    s = i(621709),
+    d = i(890746),
+    p = i(258576),
+    c = i(792996),
+    u = i(566600);
 i.d(
     l,
     {},
     {
         default: function (a) {
             let { projectId: l } = a,
-                i = (0, d.A)(l);
-            (0, t.A)(l);
-            let { project: u } = i,
-                x = p.intl.formatToPlainString(o.default.pgxjO4, { app: u?.name ?? "" });
-            return (0, n.jsx)("div", {
-                className: h.n,
+                i = (0, s.A)(l);
+            (0, n.A)(l);
+            let { project: o } = i,
+                h = c.intl.formatToPlainString(p.default.pgxjO4, { app: o?.name ?? "" });
+            return (0, t.jsx)("div", {
+                className: u.n,
                 role: "dialog",
-                "aria-label": x,
-                children: (0, n.jsxs)(e.B, {
+                "aria-label": h,
+                children: (0, t.jsxs)(e.B, {
                     gap: 16,
                     children: [
-                        (0, n.jsxs)(e.B, {
-                            gap: 4,
-                            children: [
-                                (0, n.jsx)(r.D, { variant: "heading-md/semibold", children: x }),
-                                (0, n.jsx)(s.E, {
-                                    variant: "body-sm/normal",
-                                    color: "text-subtle",
-                                    children: p.intl.string(o.default.mbybxl),
-                                }),
-                            ],
-                        }),
-                        null == u ? null : (0, n.jsx)(c.A, { project: u, sharing: i }),
+                        (0, t.jsx)(r.A, { title: h, description: c.intl.string(p.default.mbybxl) }),
+                        null == o ? null : (0, t.jsx)(d.A, { project: o, sharing: i }),
                     ],
                 }),
             });

@@ -1,35 +1,36 @@
-var l = e(582128),
-    i = e(233470),
-    u = e(535466);
-e.d(
-    n,
+var e = i(582128),
+    l = i(233470),
+    u = i(535466);
+i.d(
+    t,
     {},
     {
-        A: function (t) {
-            let n = (0, u.Ay)(t);
-            l.useEffect(() => {
-                (0, i._b)(t).catch(() => {});
-            }, [t]);
-            let [e, r] = l.useState(null),
-                [a, s] = l.useState(null),
-                c = a ?? n.description,
-                d = c.trim(),
-                o = d !== n.description.trim() ? d : null,
-                f = l.useMemo(
-                    () => ({ ...(null != e ? { icon: e } : {}), ...(null != o ? { description: o } : {}) }),
-                    [e, o],
+        A: function (n) {
+            let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
+                i = (0, u.Ay)(n);
+            e.useEffect(() => {
+                t && (0, l._b)(n).catch(() => {});
+            }, [n, t]);
+            let [c, r] = e.useState(null),
+                [a, o] = e.useState(null),
+                p = a ?? i.description,
+                s = p.trim(),
+                d = s !== i.description.trim() ? s : null,
+                g = e.useMemo(
+                    () => ({ ...(null != c ? { icon: c } : {}), ...(null != d ? { description: d } : {}) }),
+                    [c, d],
                 ),
-                p = l.useCallback(() => {
-                    (r(null), s(null));
+                h = e.useCallback(() => {
+                    (r(null), o(null));
                 }, []);
             return {
-                iconURL: e ?? n.iconURL,
+                iconURL: c ?? i.iconURL,
                 setIcon: r,
-                description: c,
-                setDescription: s,
-                changes: f,
-                changed: null != e || null != o,
-                commit: p,
+                description: p,
+                setDescription: o,
+                changes: g,
+                changed: null != c || null != d,
+                commit: h,
             };
         },
     },

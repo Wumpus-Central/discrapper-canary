@@ -8,15 +8,16 @@ var l = e(620632),
     s = e(513845),
     c = e(233470),
     p = e(260498),
-    d = e(385081),
-    E = e(722701),
-    R = e(814662),
-    h = e(652215);
-async function A(n, t) {
+    d = e(694233),
+    E = e(385081),
+    R = e(722701),
+    h = e(814662),
+    A = e(652215);
+async function I(n, t) {
     let { guildId: e, alsoRemovePreviewBot: i, deleteChannels: _ } = t;
     try {
         return await l.Bo.post({
-            url: h.Rsh.CONJURE_PROJECT_UNPUBLISH(n),
+            url: A.Rsh.CONJURE_PROJECT_UNPUBLISH(n),
             body: { guild_id: e, also_remove_preview_bot: i, delete_channels: _ },
             rejectWithError: !1,
         });
@@ -24,18 +25,18 @@ async function A(n, t) {
         (0, c.GO)(n);
     }
 }
-function I(n, t) {
-    return (0, R.Qq)(p.Ay.getIntegrationStatus(n)) ? { integrationInstalled: !0, botPermissionsChanged: !1 } : t;
+function w(n, t) {
+    return (0, h.Qq)(p.Ay.getIntegrationStatus(n)) ? { integrationInstalled: !0, botPermissionsChanged: !1 } : t;
 }
-async function w(n, t, e) {
+async function f(n, t, e) {
     (i.h.dispatch({ type: "APPLICATION_COMMAND_INDEX_APPLICATION_STALE", applicationId: n }),
         await Promise.all([(0, c.$N)(n), (0, u.un)(n, { force: !0 }).catch(() => {})]),
-        null !== e && f(n, t, e));
+        null !== e && v(n, t, e));
 }
-function f(n, t, e) {
-    t ? v(e) && (0, r.k)(n) : (0, s.R2)(n);
+function v(n, t, e) {
+    t ? P(e) && (0, r.k)(n) : (0, s.R2)(n);
 }
-function v(n) {
+function P(n) {
     return n?.integrationInstalled === !0 && !n.botPermissionsChanged;
 }
 e.d(
@@ -43,24 +44,24 @@ e.d(
     {},
     {
         Is: function (n, t, e) {
-            (0, d.Hy)(n, {
+            (0, E.Hy)(n, {
                 location: "publish",
-                code: d.xf.PUBLISH_FAILED,
+                code: E.xf.PUBLISH_FAILED,
                 message: `publish${e ? "-preview" : ""} failed`,
                 details: t,
                 isPreview: e,
             });
         },
-        YI: A,
+        YI: I,
         _b: function (n) {
-            return w(n, !0, null);
+            return f(n, !0, null);
         },
         qt: async function (n) {
             let t = n.id,
                 e = "guild" === n.install_scope ? { alsoRemovePreviewBot: !1 } : {},
-                l = await A(t, e).catch(() => null);
+                l = await I(t, e).catch(() => null);
             if (l?.ok !== !0) return !1;
-            let u = E.A.getPublishStatus(t);
+            let u = R.A.getPublishStatus(t);
             null != u &&
                 i.h.dispatch({
                     type: "CONJURE_PROJECT_PUBLISH_STATUS_UPDATE",
@@ -88,17 +89,21 @@ e.d(
                 _ = null == i ? null : e ? i.preview_application_id : i.application_id,
                 u = !e || o.A.getAllFrames().some((n) => n.applicationId === _),
                 a = u && (!e || null != l),
-                r = I(n, l),
-                s = null != _ ? w(_, e, a ? r : null) : null,
-                { bot_permissions_changed: d, integration_installed: E, project: R } = (await (0, c.U1)(n)).body,
-                h = e ? R.preview_application_id : R.application_id;
-            if (null != h) {
-                let t = I(n, { integrationInstalled: E, botPermissionsChanged: d });
-                if (h !== _ || null == s) await w(h, e, u ? t : null);
+                r = w(n, l),
+                s = null != _ ? f(_, e, a ? r : null) : null,
+                {
+                    bot_permissions_changed: E,
+                    integration_installed: R,
+                    project: h,
+                } = (await (0, d.i)(n, () => (0, c.U1)(n))).body,
+                A = e ? h.preview_application_id : h.application_id;
+            if (null != A) {
+                let t = w(n, { integrationInstalled: R, botPermissionsChanged: E });
+                if (A !== _ || null == s) await f(A, e, u ? t : null);
                 else {
                     await s;
-                    let n = e && !v(r) && v(t);
-                    u && (!a || n) && f(h, e, t);
+                    let n = e && !P(r) && P(t);
+                    u && (!a || n) && v(A, e, t);
                 }
             }
         },
