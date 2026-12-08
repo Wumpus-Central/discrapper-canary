@@ -3,14 +3,14 @@ n(938796);
 var l = n(855986),
     u = n(73153),
     d = n(574332),
-    o = n(21599),
-    r = n(346542),
-    c = n(976860),
-    s = n(95701),
+    r = n(21599),
+    o = n(346542),
+    s = n(976860),
+    c = n(95701),
     a = n(46653),
     A = n(734057),
-    f = n(696451),
-    v = n(71393),
+    v = n(696451),
+    f = n(71393),
     _ = n(299091),
     g = n(576705),
     I = n(994500),
@@ -22,8 +22,8 @@ var l = n(855986),
 let C = m.BRT.APP,
     w = !1,
     O = !1,
-    T = null,
     R = null,
+    T = null,
     y = null;
 function L() {
     w = !0;
@@ -31,7 +31,7 @@ function L() {
 class V extends l.Ay.Store {
     static displayName = "InviteModalStore";
     initialize() {
-        this.waitFor(a.default, A.A, f.Ay, v.A, _.A, g.A, I.A, h.default);
+        this.waitFor(a.default, A.A, v.Ay, f.A, _.A, g.A, I.A, h.default);
     }
     isOpen() {
         let e = __OVERLAY__ ? m.BRT.OVERLAY : m.BRT.APP;
@@ -40,13 +40,14 @@ class V extends l.Ay.Store {
     getProps() {
         return {
             invite: y?.invite ?? null,
+            transientResolveFailure: y?.transientResolveFailure ?? !1,
             error: null != i && "" !== i ? i : null,
             submitting: O,
-            invite_instance_id: T,
+            invite_instance_id: R,
         };
     }
     getInviteKey() {
-        return R;
+        return T;
     }
 }
 let k = new V(u.h, {
@@ -61,15 +62,15 @@ let k = new V(u.h, {
         if (t.state !== m.elq.EXPIRED && t.state !== m.elq.BANNED && t.state !== m.elq.ERROR) {
             let { channel: n, guild: i } = t;
             if (null == n) return !1;
-            if ((0, s.MK)(n.type)) {
-                if (null != A.A.getChannel(n.id)) return ((0, c.uh)(m.ME, n.id), E.Ay.focus(), !1);
+            if ((0, c.MK)(n.type)) {
+                if (null != A.A.getChannel(n.id)) return ((0, s.uh)(m.ME, n.id), E.Ay.focus(), !1);
             } else {
                 if (null == i) return !1;
-                if (null != v.A.getGuild(i.id) && !(0, r.G4)(t)) {
+                if (null != f.A.getGuild(i.id) && !(0, o.G4)(t)) {
                     let n = !1;
                     if (null != t.roles && t.roles.length > 0) {
                         let e = a.default.getId(),
-                            l = f.Ay.getMember(i.id, e),
+                            l = v.Ay.getMember(i.id, e),
                             u = new Set(l?.roles ?? []);
                         n = t.roles.some((e) => !u.has(e.id));
                     }
@@ -81,13 +82,13 @@ let k = new V(u.h, {
                                 let l = A.A.getChannel(n);
                                 return (
                                     !!g.A.can(m.xBc.VIEW_CHANNEL, l) &&
-                                    ((0, c.pX)(m.BVt.CHANNEL(t, n, i ?? void 0)), E.Ay.focus(), !0)
+                                    ((0, s.pX)(m.BVt.CHANNEL(t, n, i ?? void 0)), E.Ay.focus(), !0)
                                 );
                             })(e, i.id)
                         )
                             return !1;
                         let n = (function (e) {
-                            if ((0, r.d4)(e)) return N.VV.ROLE_SUBSCRIPTIONS;
+                            if ((0, o.d4)(e)) return N.VV.ROLE_SUBSCRIPTIONS;
                             let { channel: t } = e;
                             if (null != t) {
                                 let e = A.A.getChannel(t.id);
@@ -95,7 +96,7 @@ let k = new V(u.h, {
                             }
                             return null;
                         })(t);
-                        return ((0, c.uh)(i.id, n), E.Ay.focus(), !1);
+                        return ((0, s.uh)(i.id, n), E.Ay.focus(), !1);
                     }
                 }
             }
@@ -106,8 +107,8 @@ let k = new V(u.h, {
             (C = e.context),
             (i = null),
             (O = !1),
-            (T = e.invite_instance_id ?? null),
-            (R = e.code),
+            (R = e.invite_instance_id ?? null),
+            (T = e.code),
             (y = {
                 invite: (function (e) {
                     let {
@@ -117,45 +118,46 @@ let k = new V(u.h, {
                             state: l,
                             target_type: u,
                             target_user: d,
-                            target_application: o,
-                            type: r,
-                            channel: c,
-                            guild: s,
+                            target_application: r,
+                            type: o,
+                            channel: s,
+                            guild: c,
                             is_nickname_changeable: a,
                             flags: A,
-                            expires_at: f,
+                            expires_at: v,
                         } = e,
-                        v = {
+                        f = {
                             code: i,
                             state: l,
                             approximate_member_count: t,
                             approximate_presence_count: n,
                             target_type: u,
                             target_user: d,
-                            target_application: o,
-                            type: r,
+                            target_application: r,
+                            type: o,
                             is_nickname_changeable: a,
                             flags: A,
-                            expires_at: f,
+                            expires_at: v,
                         };
                     return (
-                        null != c && (v.channel = { ...c }),
-                        null != s && (v.guild = (0, S.DY)(s)),
-                        null != e.inviter && (v.inviter = { ...e.inviter }),
-                        null != e.roles && (v.roles = e.roles),
-                        v
+                        null != s && (f.channel = { ...s }),
+                        null != c && (f.guild = (0, S.DY)(c)),
+                        null != e.inviter && (f.inviter = { ...e.inviter }),
+                        null != e.roles && (f.roles = e.roles),
+                        f
                     );
                 })(t),
+                transientResolveFailure: _.A.isTransientResolveFailure(e.code),
                 resolve: e.resolve,
             }),
             null != e.received_installation_id)
         ) {
-            let t = (0, o.m0)(e.code);
+            let t = (0, r.m0)(e.code);
             d.Ay.setReceivedInstallationIdForInviteCode(t, e.received_installation_id);
         }
     },
     INVITE_MODAL_CLOSE: function () {
-        ((i = null), (O = !1), (T = null), (R = null), null != y && (y.resolve?.(), (y = null)));
+        ((i = null), (O = !1), (R = null), (T = null), null != y && (y.resolve?.(), (y = null)));
     },
     INVITE_ACCEPT: function () {
         O = !0;

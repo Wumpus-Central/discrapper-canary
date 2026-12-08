@@ -8,7 +8,7 @@ var i = n(439372),
 function c(e) {
     if (e.message_reference?.type !== d.SH7.FORWARD) return;
     let t = e.message_reference.guild_id;
-    null == t || (null == o.A.getGuild(t) && null == s.A.getGuildOrStatus(t) && (0, r.f)(() => (0, a.y)(t)));
+    null == t || (null == o.A.getGuild(t) && null == s.A.getGuildOrStatus(t) && (0, r.fZ)(() => (0, a.y)(t)));
 }
 class u extends i.A {
     constructor() {

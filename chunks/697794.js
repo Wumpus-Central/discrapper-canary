@@ -62,9 +62,9 @@ function K(e) {
                 let n = e.code,
                     i = (0, S._U)(n, t),
                     r = w.A.getInvite(n);
-                if (null == r || r.state === j.elq.ERROR) {
+                if (null == r || r.state === j.elq.ERROR || r.state === j.elq.RESOLVING) {
                     let { invite: e } = await o.Ay.resolveInvite(n, "Markdown Link", { inviteInstanceId: i });
-                    r = e ?? void 0;
+                    r = e ?? w.A.getInvite(n);
                 }
                 if (null == r) return;
                 if (r.state === j.elq.EXPIRED || r.state === j.elq.BANNED || r.state === j.elq.ERROR)

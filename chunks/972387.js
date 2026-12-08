@@ -71,7 +71,7 @@ i.d(
                         this.close(e.code);
                     },
                     (e) => {
-                        l.h.dispatch({ type: "INVITE_MODAL_ERROR", message: (0, o.s)(e.code) });
+                        l.h.dispatch({ type: "INVITE_MODAL_ERROR", message: (0, o.sp)(e.code) });
                     },
                 );
             },

@@ -1,53 +1,61 @@
-var r = n(287809),
-    e = n(975571),
-    s = n(448645),
-    l = n(652215),
-    I = n(792996);
+var i = n(287809),
+    r = n(975571),
+    a = n(448645),
+    s = n(652215),
+    l = n(792996);
 n.d(
-    i,
+    t,
     {},
     {
-        g: function (t) {
-            switch (t) {
-                case l.t02.TOO_MANY_USER_GUILDS:
-                    let i = r.default.getCurrentUser(),
-                        n = s.Ay.canUseIncreasedGuildCap(i) || i?.isStaff();
+        MU: function (e) {
+            return null == e || 0 === e || 429 === e || e >= 500;
+        },
+        Vh: function (e) {
+            return e
+                ? { title: l.intl.string(l.t.mDFGFj), description: l.intl.string(l.t.fEptJP) }
+                : { title: l.intl.string(l.t.u9zxnX), description: l.intl.string(l.t.FWkU6P) };
+        },
+        g3: function (e) {
+            switch (e) {
+                case s.t02.TOO_MANY_USER_GUILDS:
+                    let t = i.default.getCurrentUser(),
+                        n = a.Ay.canUseIncreasedGuildCap(t) || t?.isStaff();
                     return {
-                        title: I.intl.formatToPlainString(I.t["ttJ/hj"], { quantity: n ? 200 : 100 }),
-                        description: I.intl.string(I.t.iLyuDO),
+                        title: l.intl.formatToPlainString(l.t["ttJ/hj"], { quantity: n ? 200 : 100 }),
+                        description: l.intl.string(l.t.iLyuDO),
                     };
-                case l.t02.GUILD_AT_CAPACITY:
-                    return { title: I.intl.string(I.t.ZZlox4), description: I.intl.string(I.t.ZUEGFn) };
-                case l.t02.GUILD_JOIN_INVITE_LIMITED_ACCESS:
-                    return { title: I.intl.string(I.t.kJwpBW), description: I.intl.string(I.t.ZUEGFn) };
-                case l.t02.USER_GUILD_JOIN_LARGE_GUILD_UNDERAGE_DISALLOWED:
-                    return { title: I.intl.string(I.t["u/xsK9"]), description: I.intl.string(I.t.SxY4IW) };
-                case l.t02.UNDER_MINIMUM_AGE:
-                    return { title: I.intl.string(I.t["2yTd7D"]), description: I.intl.string(I.t.vRw5lm) };
-                case l.t02.AGE_GROUP_UNVERIFIED:
-                    return { title: I.intl.string(I.t.TCXgZL), description: I.intl.string(I.t["8Ow7Xi"]) };
+                case s.t02.GUILD_AT_CAPACITY:
+                    return { title: l.intl.string(l.t.ZZlox4), description: l.intl.string(l.t.ZUEGFn) };
+                case s.t02.GUILD_JOIN_INVITE_LIMITED_ACCESS:
+                    return { title: l.intl.string(l.t.kJwpBW), description: l.intl.string(l.t.ZUEGFn) };
+                case s.t02.USER_GUILD_JOIN_LARGE_GUILD_UNDERAGE_DISALLOWED:
+                    return { title: l.intl.string(l.t["u/xsK9"]), description: l.intl.string(l.t.SxY4IW) };
+                case s.t02.UNDER_MINIMUM_AGE:
+                    return { title: l.intl.string(l.t["2yTd7D"]), description: l.intl.string(l.t.vRw5lm) };
+                case s.t02.AGE_GROUP_UNVERIFIED:
+                    return { title: l.intl.string(l.t.TCXgZL), description: l.intl.string(l.t["8Ow7Xi"]) };
                 default:
                     return null;
             }
         },
-        s: function (t) {
-            switch (t) {
-                case l.t02.TOO_MANY_USER_GUILDS:
-                    return I.intl.string(I.t.iLyuDO);
-                case l.t02.GUILD_AT_CAPACITY:
-                    return I.intl.string(I.t.M6unNJ);
-                case l.t02.INVALID_COUNTRY_CODE:
-                    return I.intl.string(I.t.sRJGR1);
-                case l.t02.INVALID_CANNOT_FRIEND_SELF:
-                    return I.intl.string(I.t["mY2R+F"]);
-                case l.t02.INVITES_DISABLED:
-                    return I.intl.format(I.t.RXSeLl, { articleLink: e.A.getArticleURL(l.MVz.INVITE_DISABLED) });
-                case l.t02.UNDER_MINIMUM_AGE:
-                    return I.intl.string(I.t.vRw5lm);
-                case l.t02.AGE_GROUP_UNVERIFIED:
-                    return I.intl.string(I.t["8Ow7Xi"]);
+        sp: function (e) {
+            switch (e) {
+                case s.t02.TOO_MANY_USER_GUILDS:
+                    return l.intl.string(l.t.iLyuDO);
+                case s.t02.GUILD_AT_CAPACITY:
+                    return l.intl.string(l.t.M6unNJ);
+                case s.t02.INVALID_COUNTRY_CODE:
+                    return l.intl.string(l.t.sRJGR1);
+                case s.t02.INVALID_CANNOT_FRIEND_SELF:
+                    return l.intl.string(l.t["mY2R+F"]);
+                case s.t02.INVITES_DISABLED:
+                    return l.intl.format(l.t.RXSeLl, { articleLink: r.A.getArticleURL(s.MVz.INVITE_DISABLED) });
+                case s.t02.UNDER_MINIMUM_AGE:
+                    return l.intl.string(l.t.vRw5lm);
+                case s.t02.AGE_GROUP_UNVERIFIED:
+                    return l.intl.string(l.t["8Ow7Xi"]);
                 default:
-                    return I.intl.string(I.t.dDZRdy);
+                    return l.intl.string(l.t.dDZRdy);
             }
         },
     },

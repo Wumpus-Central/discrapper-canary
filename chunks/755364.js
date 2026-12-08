@@ -130,6 +130,8 @@ class p {
 class m {
     channelId;
     ready = !1;
+    cacheLoadSequenceId = 0;
+    membershipVersion = {};
     cached = !1;
     jumpType = a.vx.ANIMATED;
     jumpTargetId = null;
@@ -186,6 +188,8 @@ class m {
         let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
             n = new m(this.channelId);
         return (
+            (n.cacheLoadSequenceId = this.cacheLoadSequenceId),
+            (n.membershipVersion = this.membershipVersion),
             (n._array = t ? [...this._array] : this._array),
             (n._map = t ? { ...this._map } : this._map),
             (n._after = t ? this._after.clone() : this._after),
@@ -377,12 +381,16 @@ class m {
                   ? this.mutate((n) => n._after.replace(e, t), !0)
                   : this
             : this.mutate((i) => {
-                  (delete i._map[e], (i._map[t.id] = t), (i._array[i._array.indexOf(n)] = t));
+                  (e !== t.id && (i.membershipVersion = {}),
+                      delete i._map[e],
+                      (i._map[t.id] = t),
+                      (i._array[i._array.indexOf(n)] = t));
               }, !0);
     }
     remove(e) {
         return this.mutate((t) => {
-            (delete t._map[e],
+            (null != t._map[e] && (t.membershipVersion = {}),
+                delete t._map[e],
                 (t._array = t._array.filter((t) => t.id !== e)),
                 t._before.remove(e),
                 t._after.remove(e));
@@ -391,9 +399,10 @@ class m {
     removeMany(e) {
         return e.some((e) => this.has(e))
             ? this.mutate((t) => {
-                  (r().each(e, (e) => {
-                      delete t._map[e];
-                  }),
+                  (e.some((e) => null != t._map[e]) && (t.membershipVersion = {}),
+                      r().each(e, (e) => {
+                          delete t._map[e];
+                      }),
                       (t._array = t._array.filter((t) => -1 === e.indexOf(t.id))),
                       t._before.removeMany(e),
                       t._after.removeMany(e));
@@ -415,6 +424,7 @@ class m {
             return ((this._map[e.id] = e), null == t || ((this._array[this._array.indexOf(t)] = e), !1));
         })),
             n && (t ? this._before : this._after).clear(),
+            e.length > 0 && (this.membershipVersion = {}),
             (this._array = t ? [...e, ...this._array] : [...this._array, ...e]));
     }
     insertInOrder(e) {
@@ -430,12 +440,13 @@ class m {
             ((t._map[e.id] = e),
                 null != n
                     ? (t._array[t._array.indexOf(n)] = e)
-                    : (function (e, t) {
+                    : ((t.membershipVersion = {}),
+                      (function (e, t) {
                           if (h(t)) return e.push(t);
                           let n = e.length;
                           for (; n > 0 && (h(e[n - 1]) || d.default.compare(e[n - 1].id, t.id) > 0);) n--;
                           e.splice(n, 0, t);
-                      })(t._array, e));
+                      })(t._array, e)));
         }, !0);
     }
     mergeDelta() {
@@ -443,7 +454,7 @@ class m {
             t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [],
             n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [];
         return this.mutate((i) => {
-            (i._before.clear(), i._after.clear());
+            (i._before.clear(), i._after.clear(), (i.membershipVersion = {}));
             let r = new Set(n);
             (e.forEach((e) => r.add(e.id)),
                 t.forEach((e) => r.add(e.id)),
@@ -457,11 +468,16 @@ class m {
         });
     }
     _clearMessages() {
-        ((this._array = []), (this._map = {}));
+        ((this.membershipVersion = {}), (this._array = []), (this._map = {}));
     }
     reset(e) {
         return this.mutate((t) => {
-            ((t._array = e), (t._map = {}), e.forEach((e) => (t._map[e.id] = e)), t._before.clear(), t._after.clear());
+            ((t.membershipVersion = {}),
+                (t._array = e),
+                (t._map = {}),
+                e.forEach((e) => (t._map[e.id] = e)),
+                t._before.clear(),
+                t._after.clear());
         });
     }
     truncateTop(e) {
@@ -471,7 +487,8 @@ class m {
             ? this
             : this.mutate((e) => {
                   for (let t = 0; t < n; t++) delete e._map[e._array[t].id];
-                  (e._before.cache(e._array.slice(0, n), !e.hasMoreBefore),
+                  ((e.membershipVersion = {}),
+                      e._before.cache(e._array.slice(0, n), !e.hasMoreBefore),
                       (e._array = e._array.slice(n)),
                       (e.hasMoreBefore = !0));
               }, t);
@@ -482,7 +499,8 @@ class m {
             ? this
             : this.mutate((t) => {
                   for (let n = e; n < this._array.length; n++) delete t._map[t._array[n].id];
-                  (t._after.cache(t._array.slice(e, this._array.length), !t.hasMoreAfter),
+                  ((t.membershipVersion = {}),
+                      t._after.cache(t._array.slice(e, this._array.length), !t.hasMoreAfter),
                       (t._array = t._array.slice(0, e)),
                       (t.hasMoreAfter = !0));
               }, t);
@@ -534,6 +552,7 @@ class m {
     }
     loadFromCache(e, t) {
         return this.mutate((n) => {
+            n.cacheLoadSequenceId++;
             let i = e ? n._before : n._after;
             n._merge(i.extract(t), e);
             let r = i.length > 0 || !i.wasAtEdge;

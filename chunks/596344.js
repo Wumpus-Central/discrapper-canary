@@ -48,7 +48,7 @@ function F(e, t) {
     return 0 === r.length
         ? t
         : t.mutate((e) => {
-              (e._merge(r), e._array.sort((e, t) => S.default.compare(e.id, t.id)));
+              (e.cacheLoadSequenceId++, e._merge(r), e._array.sort((e, t) => S.default.compare(e.id, t.id)));
           }, !0);
 }
 function B() {

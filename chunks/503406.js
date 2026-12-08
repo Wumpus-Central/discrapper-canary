@@ -29,7 +29,7 @@ function C(e) {
             return;
         (T.set(t, i), d.h.dispatch({ type: "APPLICATION_DIRECTORY_FETCH_APPLICATION", applicationId: t }));
         let a = S;
-        (0, c.f)(async () => {
+        (0, c.fZ)(async () => {
             if (a === S)
                 try {
                     let e = await o.Bo.get({

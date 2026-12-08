@@ -120,7 +120,7 @@ function F(e) {
             "string" == typeof e
                 ? I(e)
                 : e instanceof v.Wl || e instanceof v.LG
-                  ? I((0, R.s)(e.code))
+                  ? I((0, R.sp)(e.code))
                   : I(P.intl.string(P.t.dDZRdy));
         } finally {
             ((u.current = !1), c(!1));

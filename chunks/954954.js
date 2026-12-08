@@ -1,4 +1,4 @@
-(n.d(t, { A: () => v }), n(574332));
+n.d(t, { A: () => x });
 var i = n(439372),
     r = n(372058),
     a = n(377840),
@@ -6,164 +6,311 @@ var i = n(439372),
 (n(627363), n(587895), n(503406));
 var l = n(292572),
     o = n(122906),
-    d = n(128391),
-    c = n(73153),
-    u = n(167189),
-    _ = n(254160),
-    E = n(67480),
-    A = n(733391),
-    f = n(945810);
-((0, f.mj)({
+    d = n(916988),
+    c = n(128391),
+    u = n(73153),
+    _ = n(167189),
+    E = n(254160),
+    A = n(67480),
+    f = n(733391),
+    h = n(945810);
+((0, h.mj)({
     name: "2026-08-social-layer-storefront-mobile-embed",
     kind: "user",
     defaultConfig: { enabled: !1 },
     variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
 }),
-    (0, f.mj)({
+    (0, h.mj)({
         name: "2026-10-social-layer-storefront-mobile-multi-sku-embed",
         kind: "user",
         defaultConfig: { enabled: !1 },
         variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
     }));
-var h = n(637893),
-    I = n(137277),
-    p = n(227327);
-let m = new Set();
-function g(e, t) {
-    m.has(e) ||
-        (m.add(e),
-        (0, _.f)(async () => {
+var I = n(637893),
+    p = n(137277),
+    m = n(227327);
+let g = new Set();
+function T(e, t) {
+    g.has(e) ||
+        (g.add(e),
+        (0, E.fZ)(async () => {
             try {
                 await t();
             } finally {
-                m.delete(e);
+                g.delete(e);
             }
         }));
 }
-var T = n(734057),
-    S = n(168543);
-let N = (0, f.mj)({
+var S = n(734057),
+    N = n(168543);
+let C = (0, h.mj)({
     name: "2026-11-profile-embed-rendering-mobile",
     kind: "user",
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var C = n(917445);
-let O = "MessageCodedLinkManager";
-n(299091);
-var R = n(780788),
-    L = n(818348);
-function y(e, t) {
-    let n = (0, R.Ay)(e);
+var O = n(917445);
+let R = "MessageCodedLinkManager";
+var L = n(799704),
+    y = n(596344),
+    b = n(309010),
+    D = n(780788),
+    v = n(818348);
+let P = new Set();
+function M(e, t) {
+    let n = (0, D.Ay)(e);
     null != n &&
         0 !== n.length &&
         n.forEach((e) => {
             let { type: n, code: i } = e;
             switch (n) {
-                case u.I.INVITE:
+                case _.I.INVITE:
                     break;
-                case u.I.TEMPLATE:
-                    (0, _.f)(async () => {
+                case _.I.TEMPLATE:
+                    (0, E.fZ)(async () => {
                         null == o.A.getGuildTemplate(i) && (await l.A.resolveGuildTemplate(i));
                     });
                     break;
-                case u.I.BUILD_OVERRIDE:
-                case u.I.MANUAL_BUILD_OVERRIDE:
-                case u.I.EVENT:
-                case u.I.CHANNEL_LINK:
-                case u.I.ACTIVITY_BOOKMARK:
-                case u.I.EMBEDDED_ACTIVITY_INVITE:
-                case u.I.GUILD_PRODUCT:
-                case u.I.SERVER_SHOP:
-                case u.I.QUESTS_EMBED:
-                case u.I.APP_DIRECTORY_STOREFRONT:
-                case u.I.APP_DIRECTORY_STOREFRONT_SKU:
-                case u.I.APP_OAUTH2_LINK:
-                case u.I.COLLECTIBLES_SHOP:
-                case u.I.EXPERIMENT:
-                case u.I.GAME_PROFILE:
-                case u.I.GAME_SERVER_SHARE:
-                case u.I.CONJURE_PROJECT:
-                case u.I.USER_WISHLIST:
+                case _.I.BUILD_OVERRIDE:
+                case _.I.MANUAL_BUILD_OVERRIDE:
+                case _.I.EVENT:
+                case _.I.CHANNEL_LINK:
+                case _.I.ACTIVITY_BOOKMARK:
+                case _.I.EMBEDDED_ACTIVITY_INVITE:
+                case _.I.GUILD_PRODUCT:
+                case _.I.SERVER_SHOP:
+                case _.I.QUESTS_EMBED:
+                case _.I.APP_DIRECTORY_STOREFRONT:
+                case _.I.APP_DIRECTORY_STOREFRONT_SKU:
+                case _.I.APP_OAUTH2_LINK:
+                case _.I.COLLECTIBLES_SHOP:
+                case _.I.EXPERIMENT:
+                case _.I.GAME_PROFILE:
+                case _.I.GAME_SERVER_SHARE:
+                case _.I.CONJURE_PROJECT:
+                case _.I.USER_WISHLIST:
                     break;
-                case u.I.USER_PROFILE:
+                case _.I.USER_PROFILE:
                     !(function (e, t) {
                         let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
                         if (
                             !(n
                                 ? (function (e) {
-                                      let { enabled: t } = N.getConfig({ location: e });
+                                      let { enabled: t } = C.getConfig({ location: e });
                                       return t;
-                                  })(O)
-                                : (0, S.l)(O))
+                                  })(R)
+                                : (0, N.l)(R))
                         )
                             return;
-                        let i = null == t ? void 0 : (T.A.getChannel(t)?.guild_id ?? void 0);
-                        (0, _.f)(async () => {
+                        let i = null == t ? void 0 : (S.A.getChannel(t)?.guild_id ?? void 0);
+                        (0, E.fZ)(async () => {
                             try {
-                                await (0, C.A)(e, void 0, { guildId: i, withMutualGuilds: !0, withMutualFriends: !0 });
+                                await (0, O.A)(e, void 0, { guildId: i, withMutualGuilds: !0, withMutualFriends: !0 });
                             } catch {}
                         });
                     })(i, t);
                     break;
-                case u.I.GAME_ORGANIZATION_INVITE:
+                case _.I.GAME_ORGANIZATION_INVITE:
                     (0, r.bz)("MessageCodedLinkManager") &&
-                        (0, _.f)(async () => {
-                            (await s.i.fetchMany([i]), (0, a.A)(i).catch(L.tE));
+                        (0, E.fZ)(async () => {
+                            (await s.i.fetchMany([i]), (0, a.A)(i).catch(v.tE));
                         });
                     break;
-                case u.I.SOCIAL_LAYER_STOREFRONT:
-                case u.I.SOCIAL_LAYER_STOREFRONT_APP:
+                case _.I.SOCIAL_LAYER_STOREFRONT:
+                case _.I.SOCIAL_LAYER_STOREFRONT_APP:
                     !(function (e, t) {
-                        let n = (0, p.rg)(t);
+                        let n = (0, m.rg)(t);
                         if (null == n) return;
                         let i =
-                            e === u.I.SOCIAL_LAYER_STOREFRONT_APP
+                            e === _.I.SOCIAL_LAYER_STOREFRONT_APP
                                 ? { type: "application", applicationId: n.scopeId }
                                 : { type: "guild", guildId: n.scopeId };
                         if (n.skuIds.length > 1) {
-                            if (!(0, h.x)("resolveStorefrontCodedLink")) return;
-                            g(`${e}:${n.scopeId}`, async () => {
+                            if (!(0, I.x)("resolveStorefrontCodedLink")) return;
+                            T(`${e}:${n.scopeId}`, async () => {
                                 "application" === i.type
-                                    ? await (0, A.ap)(i.applicationId, { eager: !1 })
-                                    : await (0, A.Rw)(i.guildId, { eager: !1 });
+                                    ? await (0, f.ap)(i.applicationId, { eager: !1 })
+                                    : await (0, f.Rw)(i.guildId, { eager: !1 });
                             });
                             return;
                         }
                         let [r] = n.skuIds;
-                        null != E.A.get(r) ||
-                            E.A.isFetching(r) ||
-                            E.A.didFetchingSkuFail(r) ||
-                            (c.h.dispatch({
+                        null != A.A.get(r) ||
+                            A.A.isFetching(r) ||
+                            A.A.didFetchingSkuFail(r) ||
+                            (u.h.dispatch({
                                 type: "STORE_LISTINGS_FETCH_START",
                                 skuId: r,
-                                withGoogleSkuIds: (0, I.A)().withGoogleSkuIds,
+                                withGoogleSkuIds: (0, p.A)().withGoogleSkuIds,
                             }),
-                            g((0, p.m5)([r], n.scopeId), async () => {
-                                let e = (0, I.A)();
+                            T((0, m.m5)([r], n.scopeId), async () => {
+                                let e = (0, p.A)();
                                 "application" === i.type
-                                    ? await (0, A.Pp)(i.applicationId, r, e)
-                                    : await (0, A.qf)(i.guildId, r, e);
+                                    ? await (0, f.Pp)(i.applicationId, r, e)
+                                    : await (0, f.qf)(i.guildId, r, e);
                             }));
                     })(n, i);
                     break;
-                case u.I.APP_DIRECTORY_PROFILE:
+                case _.I.APP_DIRECTORY_PROFILE:
                     break;
                 default:
                     throw Error(`Unknown coded link type: ${n}`);
             }
         });
 }
-function b(e) {
-    (y(e.content ?? null, e.channel_id),
+function U(e) {
+    (M(e.content ?? null, e.channel_id),
         e.message_snapshots?.forEach((t) => {
             let { message: n } = t;
-            return y(n.content, e.channel_id);
+            return M(n.content, e.channel_id);
         }));
 }
-class D extends i.A {
+function w(e, t) {
+    return (n) => {
+        ("function" == typeof e ? e(n) : e?.callback(n), t(n));
+    };
+}
+class G extends i.A {
+    inviteSubscriptions = new Map();
+    channelInvites = new Map();
+    channelMemberships = new Map();
+    channelCacheLoads = new Map();
+    messageInvites = new WeakMap();
+    getMessageInvites(e) {
+        let t,
+            { codedLinks: n, messageSnapshots: i } = e;
+        if (0 === n.length && 0 === i.length) return P;
+        let r = this.messageInvites.get(e);
+        if (null != r) return r;
+        function a(e) {
+            for (let n of e) n.type === _.I.INVITE && (t ??= new Set()).add(n.code);
+        }
+        for (let e of (a(n), i)) a(e.message.codedLinks);
+        let s = t ?? P;
+        return (this.messageInvites.set(e, s), s);
+    }
+    setMessageInvites(e, t, n) {
+        let i = this.channelInvites.get(e);
+        if (null == i) return;
+        let r = i.get(t) ?? P;
+        if (r !== n) {
+            for (let e of r)
+                if (!n.has(e)) {
+                    let t = this.inviteSubscriptions.get(e);
+                    (t.count--, 0 === t.count && (t.unsubscribe(), this.inviteSubscriptions.delete(e)));
+                }
+            for (let e of n)
+                if (!r.has(e)) {
+                    let t = this.inviteSubscriptions.get(e);
+                    null != t ? t.count++ : this.inviteSubscriptions.set(e, { count: 1, unsubscribe: (0, d.WL)(e) });
+                }
+            0 === n.size ? i.delete(t) : i.set(t, n);
+        }
+    }
+    updateMessageInvites = (e) => {
+        let { channel_id: t, id: n } = e;
+        if (null == t || null == n || !this.channelInvites.has(t)) return;
+        let i = y.A.getMessages(t).get(n);
+        this.setMessageInvites(t, n, null == i ? P : this.getMessageInvites(i));
+    };
+    rebuildChannelInvites(e) {
+        if (!this.channelInvites.has(e)) return;
+        let t = y.A.getMessages(e);
+        (this.channelCacheLoads.set(e, t.cacheLoadSequenceId),
+            this.channelMemberships.set(e, t.membershipVersion),
+            this.pruneChannelInvites(e),
+            t.forEach((t) => this.setMessageInvites(e, t.id, this.getMessageInvites(t))));
+    }
+    pruneChannelInvites(e) {
+        let t = this.channelInvites.get(e);
+        if (null == t || 0 === t.size) return;
+        let n = y.A.getMessages(e);
+        for (let i of t.keys()) n.has(i, !1) || this.setMessageInvites(e, i, P);
+    }
+    refreshInviteSubscriptions = () => {
+        let e = b.Ay.getChannelId(),
+            t = null == e ? null : L.Ay.getCurrentSidebarChannelId(e),
+            n = new Set([e, t]);
+        for (let [e, t] of this.channelInvites)
+            if (!n.has(e)) {
+                for (let n of t.keys()) this.setMessageInvites(e, n, P);
+                (this.channelInvites.delete(e), this.channelCacheLoads.delete(e), this.channelMemberships.delete(e));
+            }
+        for (let e of n)
+            null != e &&
+                (this.channelInvites.has(e)
+                    ? this.channelCacheLoads.get(e) !== y.A.getMessages(e).cacheLoadSequenceId
+                        ? this.rebuildChannelInvites(e)
+                        : this.channelMemberships.get(e) !== y.A.getMessages(e).membershipVersion &&
+                          (this.channelMemberships.set(e, y.A.getMessages(e).membershipVersion),
+                          this.pruneChannelInvites(e))
+                    : (this.channelInvites.set(e, new Map()), this.rebuildChannelInvites(e)));
+    };
     constructor() {
-        (super(), (0, d.A)(this, b));
+        (super(), (0, c.A)(this, U));
+    }
+    setupInviteSubscriptions() {
+        ((this.actions.MESSAGE_CREATE = {
+            autoSubscribe: !1,
+            callback: w(this.actions.MESSAGE_CREATE, (e) => {
+                let { message: t } = e;
+                return this.updateMessageInvites(t);
+            }),
+        }),
+            (this.actions.MESSAGE_UPDATE = w(this.actions.MESSAGE_UPDATE, (e) => {
+                let { message: t } = e;
+                return this.updateMessageInvites(t);
+            })),
+            (this.actions.LOAD_MESSAGES_SUCCESS = w(this.actions.LOAD_MESSAGES_SUCCESS, (e) => {
+                let { messages: t } = e;
+                return t.forEach(this.updateMessageInvites);
+            })),
+            (this.actions.LOAD_MESSAGES_AROUND_SUCCESS = w(this.actions.LOAD_MESSAGES_AROUND_SUCCESS, (e) => {
+                let { messages: t } = e;
+                return t.forEach(this.updateMessageInvites);
+            })),
+            (this.actions.LOCAL_MESSAGES_LOADED = {
+                autoSubscribe: !1,
+                callback: (e) => {
+                    let { messages: t } = e;
+                    return t.forEach(this.updateMessageInvites);
+                },
+            }),
+            (this.actions.CACHE_LOADED = {
+                autoSubscribe: !1,
+                callback: () => {
+                    for (let e of this.channelInvites.keys()) this.rebuildChannelInvites(e);
+                },
+            }),
+            (this.actions.LOAD_MESSAGES_SUCCESS_CACHED = {
+                autoSubscribe: !1,
+                callback: (e) => {
+                    let { channelId: t } = e;
+                    return this.rebuildChannelInvites(t);
+                },
+            }),
+            (this.actions.BACKGROUND_SYNC_CHANNEL_MESSAGES = {
+                autoSubscribe: !1,
+                callback: (e) => {
+                    let { changesByChannelId: t } = e;
+                    for (let e of this.channelInvites.keys()) {
+                        let n = t[e];
+                        (n?.new_messages?.forEach(this.updateMessageInvites),
+                            n?.modified_messages?.forEach(this.updateMessageInvites));
+                    }
+                },
+            }),
+            this.stores.set(y.A, this.refreshInviteSubscriptions),
+            this.stores.set(b.Ay, this.refreshInviteSubscriptions),
+            this.stores.set(L.Ay, this.refreshInviteSubscriptions));
+    }
+    _terminate() {
+        for (let { unsubscribe: e } of this.inviteSubscriptions.values()) e();
+        (this.inviteSubscriptions.clear(),
+            this.channelInvites.clear(),
+            this.channelCacheLoads.clear(),
+            this.channelMemberships.clear(),
+            (this.messageInvites = new WeakMap()));
     }
 }
-let v = new D();
+let x = new G();

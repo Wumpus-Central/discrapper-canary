@@ -257,18 +257,20 @@ function ef(e, t, n) {
 }
 let eh = {
     resolveInvite: function e(t, n, i) {
-        return h.h.isDispatching()
-            ? Promise.resolve().then(() => e(t, n, i))
-            : (h.h.dispatch({ type: "INVITE_RESOLVE", code: t }),
-              (0, w.A)(t, n, i).then((e) => {
-                  let { invite: t, code: n, banned: i } = e;
-                  return (
-                      null != t
-                          ? h.h.dispatch({ type: "INVITE_RESOLVE_SUCCESS", invite: t, code: n })
-                          : h.h.dispatch({ type: "INVITE_RESOLVE_FAILURE", code: n, banned: i }),
-                      { invite: t, code: n }
-                  );
-              }));
+        if (h.h.isDispatching()) return Promise.resolve().then(() => e(t, n, i));
+        h.h.dispatch({ type: "INVITE_RESOLVE", code: t });
+        let r = $.A.getInvite(t);
+        return (0, w.A)(t, n, i).then((e) => {
+            let { invite: t, code: n, banned: i, transient: a, status: s, rateLimitedLocally: l, cancelled: o } = e;
+            return (
+                o
+                    ? $.A.getInvite(n) === r && h.h.dispatch({ type: "INVITE_RESOLVE_FAILURE", code: n, cancelled: !0 })
+                    : null != t
+                      ? h.h.dispatch({ type: "INVITE_RESOLVE_SUCCESS", invite: t, code: n })
+                      : h.h.dispatch({ type: "INVITE_RESOLVE_FAILURE", code: n, banned: i, transient: a }),
+                { invite: t, code: n, status: s, rateLimitedLocally: l, cancelled: o }
+            );
+        });
     },
     getInviteContext: (e, t) => ({
         location: e,
