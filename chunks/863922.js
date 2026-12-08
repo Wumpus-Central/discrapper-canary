@@ -1,8 +1,8 @@
 var l = n(582128),
     s = n(435558),
     a = n.n(s),
-    r = n(164636),
-    i = n(620632),
+    i = n(164636),
+    r = n(620632),
     o = n(73153),
     c = n(627784),
     u = n(432371),
@@ -12,13 +12,13 @@ var l = n(582128),
     p = n(391820),
     f = n(652215);
 let g = 30 * h.A.Millis.SECOND;
-async function C(e) {
+async function A(e) {
     let t, n;
     if (!p.A.shouldFetch(e)) return;
     let l = Date.now();
     o.h.dispatch({ type: "REQUEST_CHANNEL_SUMMARIES", channelId: e, requestedAt: l });
     try {
-        n = await i.Bo.get({ url: f.BVt.CHANNEL_SUMMARIES(e), rejectWithError: !1 });
+        n = await r.Bo.get({ url: f.BVt.CHANNEL_SUMMARIES(e), rejectWithError: !1 });
     } catch (e) {
         t = new c.LG(e);
     }
@@ -33,7 +33,7 @@ async function C(e) {
             receivedAt: Date.now(),
         }));
 }
-function A(e, t) {
+function C(e, t) {
     o.h.dispatch({ type: "SET_HIGHLIGHTED_SUMMARY", channelId: e, summaryId: t ?? null });
 }
 function x(e, t) {
@@ -45,7 +45,7 @@ function x(e, t) {
             let s = Date.now();
             o.h.dispatch({ type: "REQUEST_CHANNEL_SUMMARY", channelId: e, summaryId: t, requestedAt: s });
             try {
-                let n = await i.Bo.get({ url: f.BVt.CHANNEL_SUMMARY(e, t), rejectWithError: !1 });
+                let n = await r.Bo.get({ url: f.BVt.CHANNEL_SUMMARY(e, t), rejectWithError: !1 });
                 l = n?.body;
             } catch (e) {
                 n = new c.LG(e);
@@ -61,8 +61,13 @@ function x(e, t) {
         })(e, t),
         o.h.dispatch({ type: "SET_SELECTED_SUMMARY", channelId: e, summaryId: t ?? null }));
 }
-function E(e, t) {
-    o.h.dispatch({ type: "UPDATE_VISIBLE_MESSAGES", topVisibleMessage: e ?? null, bottomVisibleMessage: t ?? null });
+function E(e, t, n) {
+    o.h.dispatch({
+        type: "UPDATE_VISIBLE_MESSAGES",
+        channelId: e,
+        topVisibleMessage: t ?? null,
+        bottomVisibleMessage: n ?? null,
+    });
 }
 function j(e, t) {
     o.h.dispatch({ type: "SET_SUMMARY_FEEDBACK", summary: e, rating: t });
@@ -94,23 +99,23 @@ async function _(e) {
         return Promise.resolve(null);
     o.h.dispatch({ type: "REQUEST_CHANNEL_SUMMARIES_BULK", channelIds: e, requestedAt: a });
     try {
-        n = await i.Bo.post({ url: f.BVt.USER_SUMMARIES, body: { channel_ids: e }, rejectWithError: !1 });
+        n = await r.Bo.post({ url: f.BVt.USER_SUMMARIES, body: { channel_ids: e }, rejectWithError: !1 });
     } catch (e) {
         t = new c.LG(e);
     }
-    let r = n?.body.summaries;
+    let i = n?.body.summaries;
     o.h.dispatch({
         type: "RECEIVE_CHANNEL_SUMMARIES_BULK",
         requestedAt: a,
         receivedAt: Date.now(),
-        summaries: r,
+        summaries: i,
         requestArgs: { channelIds: e },
         error: t,
     });
 }
 async function N(e) {
     try {
-        (await i.Bo.del({ url: f.BVt.CHANNEL_SUMMARY(e.channelId, e.id), rejectWithError: !1 }),
+        (await r.Bo.del({ url: f.BVt.CHANNEL_SUMMARY(e.channelId, e.id), rejectWithError: !1 }),
             o.h.dispatch({ type: "DELETE_SUMMARY", summary: e }));
     } catch (e) {
         throw new c.LG(e);
@@ -122,15 +127,15 @@ let v =
                   setSummaryFeedback: j,
                   updateVisibleMessages: E,
                   setSelectedSummary: x,
-                  setHighlightedSummary: A,
-                  fetchSummaries: C,
+                  setHighlightedSummary: C,
+                  fetchSummaries: A,
                   fetchSummariesBulk: _,
                   useChannelSummaries: function (e) {
                       let { channelIds: t = [] } = e;
                       return (
                           !(function () {
                               let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : [],
-                                  t = (0, r.bG)([d.A], () => d.A.isConnected()),
+                                  t = (0, i.bG)([d.A], () => d.A.isConnected()),
                                   n = l.useMemo(() => e.join(","), [e]);
                               l.useEffect(() => {
                                   t &&
@@ -142,7 +147,7 @@ let v =
                                                   let n = Date.now();
                                                   o.h.dispatch({ type: "REQUEST_CHANNEL_AFFINITIES", requestedAt: n });
                                                   try {
-                                                      t = await i.Bo.get({
+                                                      t = await r.Bo.get({
                                                           url: "/users/@me/affinities/channels",
                                                           rejectWithError: !1,
                                                       });
@@ -163,7 +168,7 @@ let v =
                                       })();
                               }, [n, t]);
                           })(t),
-                          (0, r.yK)([p.A], () => p.A.topSummaries(), [])
+                          (0, i.yK)([p.A], () => p.A.topSummaries(), [])
                       );
                   },
                   deleteSummary: N,
@@ -174,9 +179,9 @@ n.d(
     t,
     {},
     {
-        $T: C,
+        $T: A,
         Ay: I,
-        C6: A,
+        C6: C,
         C7: j,
         O$: N,
         Oz: function () {

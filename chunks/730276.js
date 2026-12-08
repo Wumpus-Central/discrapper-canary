@@ -3432,7 +3432,7 @@ class io {
     setAutomaticAnchor(e) {
         ((this.automaticAnchor = e),
             this._automaticAnchorCallbacks?.forEach((e) => e(this.automaticAnchor, this._bottomAnchor)),
-            this.updateVisibleMessagesDebounced(e?.id, this._bottomAnchor?.id));
+            this.updateVisibleMessagesDebounced(this.props.channel.id, e?.id, this._bottomAnchor?.id));
     }
     getScrollerState() {
         return this.ref.current?.getScrollerState() ?? ir;
@@ -3757,6 +3757,7 @@ class io {
     cleanup() {
         ((this.acking = !1),
             this.updateStoreDimensionsDebounced.cancel(),
+            this.updateVisibleMessagesDebounced.cancel(),
             this._automaticAnchorCallbacks.forEach((e) => this.removeAutomaticAnchorCallback(e)),
             (0, l9.Z5)(this.props.channel.id, this.props.windowId));
     }
