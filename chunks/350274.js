@@ -120,33 +120,45 @@ function I(e) {
         [X, Z] = n.useState(null),
         [Y, K] = n.useState(null),
         Q = n.useMemo(() => {
-            var e,
-                l = p,
-                a = (e = navigator.userAgent).includes("Firefox/")
+            var e;
+            return (function (e, l) {
+                let { maskedVideo: a = !1 } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
+                if (e.hasAlpha)
+                    switch (l) {
+                        case "chromium":
+                        case "firefox":
+                            return S(e, ["webm"]) ?? j;
+                        case "safari":
+                        case "ios":
+                            return S(e, ["hevc"]) ?? w(e) ?? j;
+                        case "android":
+                            var t;
+                            return (
+                                (a
+                                    ? ((t = e),
+                                      (t.maskedVideoSizes?.length ?? 0) > 0 ? { renderer: "masked-video" } : null)
+                                    : null) ??
+                                w(e) ??
+                                j
+                            );
+                    }
+                switch (l) {
+                    case "ios":
+                        return S(e, ["mp4"]) ?? j;
+                    case "chromium":
+                    case "firefox":
+                    case "safari":
+                    case "android":
+                        return S(e, ["webm", "mp4"]) ?? j;
+                }
+            })(
+                p,
+                (e = navigator.userAgent).includes("Firefox/")
                     ? "firefox"
                     : e.includes("AppleWebKit/") && !/Chrom(?:e|ium)\//.test(e)
                       ? "safari"
-                      : "chromium";
-            if (l.hasAlpha)
-                switch (a) {
-                    case "chromium":
-                    case "firefox":
-                        return S(l, ["webm"]) ?? j;
-                    case "safari":
-                    case "ios":
-                        return S(l, ["hevc"]) ?? w(l) ?? j;
-                    case "android":
-                        return w(l) ?? j;
-                }
-            switch (a) {
-                case "ios":
-                    return S(l, ["mp4"]) ?? j;
-                case "chromium":
-                case "firefox":
-                case "safari":
-                case "android":
-                    return S(l, ["webm", "mp4"]) ?? j;
-            }
+                      : "chromium",
+            );
         }, [p]),
         J = L && !R && W,
         [ee, el] = n.useState(void 0),
