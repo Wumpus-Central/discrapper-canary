@@ -161,7 +161,7 @@ let $ = (e) => {
         [u, c] = r.useState(null),
         d = u === t,
         m = r.useCallback(() => c(t), [t]);
-    r.useLayoutEffect(() => {
+    r.useEffect(() => {
         if (!d) return;
         let e = document.createElement("canvas");
         ((e.width = 32), (e.height = 16));
@@ -172,7 +172,7 @@ let $ = (e) => {
                 performance.now() >= t ||
                 (null != r &&
                     (function (e, t) {
-                        if (0 === e.width || 0 === e.height) return !1;
+                        if (0 === e.width || 0 === e.height || 0 === e.clientWidth || 0 === e.clientHeight) return !1;
                         let n = t.getContext("2d", { willReadFrequently: !0 });
                         if (null == n) return !1;
                         (n.clearRect(0, 0, t.width, t.height), n.drawImage(e, 0, 0, t.width, t.height));
@@ -182,13 +182,13 @@ let $ = (e) => {
                     })(r, e))
                     ? i()
                     : (n = requestAnimationFrame(l));
-            },
-            r = setTimeout(() => {
-                n = requestAnimationFrame(l);
-            }, 100);
-        return () => {
-            (clearTimeout(r), null != n && cancelAnimationFrame(n));
-        };
+            };
+        return (
+            (n = requestAnimationFrame(l)),
+            () => {
+                null != n && cancelAnimationFrame(n);
+            }
+        );
     }, [d, i]);
     let [g, h] = r.useState(G);
     r.useEffect(() => {

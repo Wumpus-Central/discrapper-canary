@@ -1,7 +1,7 @@
 Object.defineProperty(t, "__esModule", { value: !0 });
 var n,
     i = r(582128),
-    a = r(519385),
+    a = r(630942),
     o = i && "object" == typeof i && "default" in i ? i : { default: i };
 function s(e) {
     var t = e || l(),
@@ -280,7 +280,7 @@ function C(e, t) {
                             (f.artboardWidth = (null == n ? void 0 : n.width) / e),
                             (f.artboardHeight = (null == n ? void 0 : n.height) / e));
                     }
-                    (f.startRendering(), f.resizeToCanvas());
+                    (f.resizeToCanvas(), f._explicitlyStoppedRendering || f.startRendering());
                 }
             },
             [f, v],

@@ -2,8 +2,8 @@ n.d(t, { w: () => R });
 var i,
     r = n(477900),
     a = n(582128),
-    s = n(32677),
-    l = n(971940),
+    s = n(194626),
+    l = n(735420),
     o = n(941861),
     d = n(844222),
     c = n(116711),
@@ -101,9 +101,9 @@ function R(e) {
         })(t && null == e.assetLoader ? e.buffer : null);
     return n.status === m.Loading
         ? (0, r.jsx)(O, { className: e.className, style: e.style })
-        : (0, r.jsx)(L, { ...e, isRiveWebPerfEnabled: t, sharedRiveFile: n.riveFile ?? void 0 });
+        : (0, r.jsx)(y, { ...e, isRiveWebPerfEnabled: t, sharedRiveFile: n.riveFile ?? void 0 });
 }
-function L(e) {
+function y(e) {
     var t, n, i, s;
     let u,
         _,
@@ -118,8 +118,8 @@ function L(e) {
             fit: C,
             alignment: O,
             style: R,
-            eventTargetRef: L,
-            artboard: y,
+            eventTargetRef: y,
+            artboard: L,
             withReducedMotion: b = "halt",
             ref: D,
             artboardProperties: v,
@@ -140,21 +140,21 @@ function L(e) {
         [Y, K] = (0, o.Xb)(3e4),
         [$, z] = a.useState(void 0),
         X = a.useMemo(() => {
-            if (m && null != V) return V[y ?? ""];
-        }, [m, V, y]),
+            if (m && null != V) return V[L ?? ""];
+        }, [m, V, L]),
         q = null != X,
         [Q] = a.useState(M),
-        J = (P?.[y ?? ""] ?? []).length > 0,
+        J = (P?.[L ?? ""] ?? []).length > 0,
         Z = null != U || null != Q || J,
         ee = a.useRef(null),
         et = a.useRef(!1),
         { rive: en, RiveComponent: ei } = (0, l.useRive)(
             {
-                eventTarget: L?.current,
+                eventTarget: y?.current,
                 ...(null != g ? { riveFile: g } : { buffer: T }),
                 autoplay: S,
                 stateMachines: null != B ? [B] : q ? X : $,
-                artboard: y,
+                artboard: L,
                 autoBind: !!q || !!Z || void 0,
                 enableAutoSleep: m,
                 useOffscreenRenderer: !0,
@@ -277,36 +277,15 @@ function L(e) {
             );
         }
     }, [en, b, H.reducedMotion.enabled]),
-        a.useLayoutEffect(() => {
-            if (null != en) {
-                "layout" === C && en.resizeDrawingSurfaceToCanvas();
-                let e = setTimeout(() => {
-                    null != en.canvas &&
-                        (en.resizeDrawingSurfaceToCanvas(),
-                        en.isPlaying || (en.startRendering(), requestAnimationFrame(() => en.stopRendering())));
-                }, 100);
-                return () => clearTimeout(e);
-            }
-        }, [en, C]),
-        a.useEffect(() => {
-            if (null == en || !H.reducedMotion.enabled) return;
-            let e = (0, I.b)(en);
-            if (null == e) return;
-            let t = new (e.ownerDocument.defaultView ?? window).ResizeObserver(() => {
-                (en.resizeDrawingSurfaceToCanvas(),
-                    en.isPlaying || (en.startRendering(), requestAnimationFrame(() => en.stopRendering())));
-            });
-            return (t.observe(e), () => t.disconnect());
-        }, [en, H.reducedMotion.enabled]),
         a.useEffect(() => {
             q ||
                 (null != en &&
                     null == $ &&
                     null == B &&
                     (z(en.stateMachineNames),
-                    en.reset({ stateMachines: en.stateMachineNames, autoplay: S, artboard: y, autoBind: !0 }),
+                    en.reset({ stateMachines: en.stateMachineNames, autoplay: S, artboard: L, autoBind: !0 }),
                     en.setupRiveListeners()));
-        }, [en, S, $, y, B, q]));
+        }, [en, S, $, L, B, q]));
     let eo = a.useRef(S);
     a.useEffect(() => {
         (S && !eo.current && (et.current = !1), (eo.current = S));
@@ -332,7 +311,7 @@ function L(e) {
     }, [en, H.reducedMotion.enabled, b, S]),
         a.useEffect(() => {
             K();
-        }, [K, y, C, O, v]));
+        }, [K, L, C, O, v]));
     let { playBriefly: ec } = (function (e) {
             let {
                     rive: t,
