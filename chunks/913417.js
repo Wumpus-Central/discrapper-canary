@@ -298,10 +298,10 @@ let e8 = [
 ];
 e6("open-unavailable", e5.default["58TARv"], e0.UNAVAILABLE);
 let e7 = ["reset"];
-var e4 = n(547507),
-    e9 = n(641214);
+var e9 = n(547507),
+    e4 = n(641214);
 function te() {
-    return (0, i.jsx)(eG.y, { type: eG.t.SPINNING_CIRCLE_SIMPLE, className: e9.u1, itemClassName: e9.$N });
+    return (0, i.jsx)(eG.y, { type: eG.t.SPINNING_CIRCLE_SIMPLE, className: e4.u1, itemClassName: e4.$N });
 }
 function tt(e) {
     let { onClose: t } = e,
@@ -319,8 +319,8 @@ function tt(e) {
         r = (0, c.bG)([e$.A], () => e$.A.isFetching);
     return (0, i.jsx)(eq, {
         icon: r ? te : eF.ExperimentalCheckpointIcon,
-        label: ez.intl.string(e4.default["8hclXY"]),
-        sublabel: (0, i.jsx)("span", { className: e9.$B, children: ez.intl.string(e4.default.BFc4lY) }),
+        label: ez.intl.string(e9.default["8hclXY"]),
+        sublabel: (0, i.jsx)("span", { className: e4.$B, children: ez.intl.string(e9.default.BFc4lY) }),
         onClick: async function () {
             (await (0, eX.D)("user_profile_account_popout"), t());
         },
@@ -331,7 +331,7 @@ function tt(e) {
                       return (0, i.jsx)(eY, {
                           navId: "checkpoint-qa-submenu",
                           "aria-label": ez.intl.string(e5.default["9dS734"]),
-                          className: e9.gn,
+                          className: e4.gn,
                           onClose: n,
                           children: l.map((e) =>
                               (0, i.jsx)(
@@ -703,7 +703,7 @@ function t7() {
     }
     return null;
 }
-let t4 = {
+let t9 = {
         [t8.Ac.PREMIUM_TENURE_1_MONTH]: { dark: " #D76C1F, #F79C53", light: " #8E2A0B, #D4681C" },
         [t8.Ac.PREMIUM_TENURE_3_MONTH]: { dark: " #8F9E9E, #C0CBD1", light: " #53555F, #697979" },
         [t8.Ac.PREMIUM_TENURE_6_MONTH]: { dark: " #ED8200, #FFCE46", light: " #744400, #CC7000" },
@@ -713,7 +713,7 @@ let t4 = {
         [t8.Ac.PREMIUM_TENURE_60_MONTH]: { dark: " #E83068, #FF8F70", light: " #881141, #DD1852" },
         [t8.Ac.PREMIUM_TENURE_72_MONTH]: { dark: " #829AE8, #DDB4FF, #A2D6FF", light: " #6881D4, #956CB8, #5491A0" },
     },
-    t9 = {
+    t4 = {
         [t8.Ac.PREMIUM_TENURE_1_MONTH]: {
             dark: "https://cdn.discordapp.com/assets/content/76b6239d8631db63ae8ddfae2959791fe02bcc550c376cb35d77ef9df1a62ee5.webm",
             light: "https://cdn.discordapp.com/assets/content/f09f5aa678c2d463109f0ca84a572646c1b6b21974865e84ac92f3c3a3f50b87.webm",
@@ -756,8 +756,8 @@ function nn() {
             let e = t7(),
                 t = (0, t1.M)((0, t2.Ay)());
             if (null == e) return null;
-            let n = t4[e],
-                i = t9[e],
+            let n = t9[e],
+                i = t4[e],
                 l = {
                     currentBadge: (0, t3.e0)(e),
                     currentBadgeTextGradient: t ? n?.dark : n?.light,
@@ -766,7 +766,7 @@ function nn() {
                 r = t8.sp.indexOf(e);
             if (r > 0) {
                 let e = t8.sp[r - 1],
-                    n = t4[e];
+                    n = t9[e];
                 ((l.prevBadge = (0, t3.e0)(e)), (l.prevBadgeTextGradient = t ? n?.dark : n?.light));
             }
             return l;
@@ -1057,8 +1057,8 @@ var nY = n(628284),
     n6 = n(661439),
     n8 = n(385113),
     n7 = n(352003),
-    n4 = n(429913),
-    n9 = n(334074),
+    n9 = n(429913),
+    n4 = n(334074),
     ie = n(633075),
     it = n(667049),
     ii = n(46653),
@@ -1079,7 +1079,7 @@ function io(e) {
             let t = (0, c.bG)([ii.default], () => ii.default.getId()),
                 n = (0, it.A)(t),
                 i = l.useMemo(() => n.filter((e) => e instanceof ie.R), [n]),
-                r = (0, n4.A)(e),
+                r = (0, n9.A)(e),
                 a = l.useMemo(() => r.filter(ir.Vq), [r]),
                 s = (0, c.cf)([il.A], () => {
                     let t = {};
@@ -1097,10 +1097,10 @@ function io(e) {
                         return null != n && e - n < 7776e6;
                     });
                 }, [a, i, s]),
-                { eligibleToShow: u, markAsDismissed: m } = (0, n9.hj)({
+                { eligibleToShow: u, markAsDismissed: m } = (0, n4.hj)({
                     applications: o,
                     dismissibleContent: d.M.APP_WIDGET_V2_PROFILE_UPSELL_COACHMARK,
-                    cooldownConfig: n9.SH,
+                    cooldownConfig: n4.SH,
                 });
             return {
                 eligibleApplications: l.useMemo(() => o.filter((e) => u.includes(e.id)), [o, u]),
@@ -2193,12 +2193,12 @@ function i$(e) {
         alignmentStrategy: "edge",
         align: "left",
         caretConfig: { align: "start" },
-        title: ez.intl.string(e4.default.gY1STb),
-        body: ez.intl.string(e4.default["Vlu+rH"]),
+        title: ez.intl.string(e9.default.gY1STb),
+        body: ez.intl.string(e9.default["Vlu+rH"]),
         onRequestClose: () => n(ia.i.USER_DISMISS),
         actions: [
             {
-                text: ez.intl.string(e4.default.e3fPDg),
+                text: ez.intl.string(e9.default.e3fPDg),
                 onClick: async () => {
                     (await (0, eX.D)("relaunch_coachmark")) && n(ia.i.TAKE_ACTION);
                 },
@@ -2291,8 +2291,8 @@ function i7(e) {
         ],
     });
 }
-var i4 = n(45780),
-    i9 = n(696451),
+var i9 = n(45780),
+    i4 = n(696451),
     le = n(71393),
     lt = n(685073),
     ln = n(73153);
@@ -2490,9 +2490,9 @@ function lx(e) {
         [r, a] = (function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 { shouldShow: n = !0 } = t,
-                i = (0, i4.G$)(d.V.ADOPT_CLAN_IDENTITY_NOTICE, e ?? ""),
+                i = (0, i9.G$)(d.V.ADOPT_CLAN_IDENTITY_NOTICE, e ?? ""),
                 l = (0, c.bG)(
-                    [le.A, eM.default, i9.Ay],
+                    [le.A, eM.default, i4.Ay],
                     () => {
                         if (null === e) return !1;
                         let t = le.A.getGuild(e);
@@ -2503,7 +2503,7 @@ function lx(e) {
                             (n.primaryGuild?.identityGuildId === t.id && n.primaryGuild?.tag === t.profile.tag)
                         )
                             return !1;
-                        let i = i9.Ay.getMember(e, n.id);
+                        let i = i4.Ay.getMember(e, n.id);
                         return null != i && !i.isPending;
                     },
                     [e],
@@ -3015,8 +3015,8 @@ function l6(e) {
 }
 var l8 = n(88001),
     l7 = n(707328),
-    l4 = n(438705);
-function l9(e) {
+    l9 = n(438705);
+function l4(e) {
     let { targetElementRef: t, shouldShow: n, onDismiss: r } = e,
         a = l.useCallback(() => {
             (r(), (0, tl.openUserSettings)(ti.X.SUBSCRIPTIONS_PANEL));
@@ -3026,7 +3026,7 @@ function l9(e) {
         position: "top",
         caretConfig: { align: "start" },
         size: "md",
-        graphic: { type: "image", src: l4 },
+        graphic: { type: "image", src: l9 },
         shouldShow: n,
         title: ez.intl.format(l7.default.bx8sR9, { premiumGroupProductName: (0, l8.DP)() }),
         body: ez.intl.format(l7.default.Pw4OFZ, { premiumGroupProductName: (0, l8.DP)() }),
@@ -3100,7 +3100,7 @@ function rl(e) {
         }, [a]),
         g = ed.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, ri.A)("1796770814421", !0);
+        let e = (0, ri.A)("1796771604382", !0);
         t =
             null != e
                 ? ez.intl.formatToPlainString(ez.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
@@ -3123,7 +3123,7 @@ function rl(e) {
                     ...x.events,
                     plated: null != c,
                 }),
-                (0, i.jsx)(l9, { targetElementRef: m, shouldShow: f, onDismiss: () => p(!1) }),
+                (0, i.jsx)(l4, { targetElementRef: m, shouldShow: f, onDismiss: () => p(!1) }),
                 (0, i.jsx)(lY, { targetElementRef: m }),
                 (0, i.jsx)(iJ.Ay, {
                     contentTypes: o,
