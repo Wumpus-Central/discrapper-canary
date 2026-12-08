@@ -595,7 +595,7 @@ let eK = {
                     ),
                     () => (
                         eV.log(`Failed to fetch messages for ${n}`),
-                        o.h.dispatch({ type: "LOAD_MESSAGES_FAILURE", channelId: n }),
+                        o.h.dispatch({ type: "LOAD_MESSAGES_FAILURE", channelId: n, jump: l }),
                         !1
                     ),
                 )
