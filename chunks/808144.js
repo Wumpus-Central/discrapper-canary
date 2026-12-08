@@ -29,7 +29,7 @@ var l = n(477900),
     C = n(826603),
     L = n(551401),
     T = n(899360),
-    _ = n(989683),
+    _ = n(149164),
     w = n(673383),
     M = n(291848),
     H = n(792996),
@@ -53,8 +53,8 @@ let K = (0, n(945810).mj)({
 });
 var z = n(664967),
     q = n(121210),
-    Z = n(531335),
-    $ = n(957316),
+    $ = n(531335),
+    Z = n(957316),
     ee = n(974103),
     ei = n(233824),
     en = n(359047),
@@ -106,9 +106,9 @@ let eD = t.memo(function (e) {
         eL = (0, s.bG)([eI.Ay], () => eI.Ay.isCurrentUserGuest(eD.id)),
         eT = (0, en.A)(eD.id, !0),
         e_ = (0, G.Ay)(eD),
-        ew = (0, Z.A)({ source: ex.PE1.GUILD_HEADER, guild: eD }),
+        ew = (0, $.A)({ source: ex.PE1.GUILD_HEADER, guild: eD }),
         eM = (function (e) {
-            let i = (0, _.Ay)(e, "guild_header_popout"),
+            let i = (0, _.e$)(e, "guild_header_popout"),
                 { data: t } = (0, C.c)(i ? e.id : null),
                 a = (0, L.A)(e.id);
             if (!i) return null;
@@ -231,7 +231,7 @@ let eD = t.memo(function (e) {
         }, [eD.id, eV]),
         ez = (0, Q.A)(eD, { showIcons: !0 }),
         eq = (0, ea.Rg)(eD) && (0, ea.q0)(eD),
-        eZ = t.useCallback(() => {
+        e$ = t.useCallback(() => {
             (0, u.mM)(async () => {
                 let { default: e } = await n.e(553485).then(n.bind(n, 20508));
                 return (i) => (0, l.jsx)(e, { ...i, guild: eD });
@@ -326,7 +326,7 @@ let eD = t.memo(function (e) {
                                         icon: y.DoorExitIcon,
                                         leadingAccessory: { type: "icon", icon: y.DoorExitIcon },
                                         color: "danger",
-                                        action: eZ,
+                                        action: e$,
                                     }),
                                 ],
                             }),
@@ -582,7 +582,7 @@ let eD = t.memo(function (e) {
                                           icon: p.ShieldIcon,
                                           leadingAccessory: { type: "icon", icon: p.ShieldIcon },
                                           color: "danger",
-                                          action: () => (0, $.M)(eD.id),
+                                          action: () => (0, Z.M)(eD.id),
                                       })
                                     : null,
                                 eR,
@@ -594,7 +594,7 @@ let eD = t.memo(function (e) {
                                           icon: y.DoorExitIcon,
                                           leadingAccessory: { type: "icon", icon: y.DoorExitIcon },
                                           color: "danger",
-                                          action: eZ,
+                                          action: e$,
                                       }),
                             ],
                         }),
