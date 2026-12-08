@@ -1,3 +1,4 @@
+(n(323874), n(14289), n(35956));
 var i,
     r = n(73153),
     a = n(367513),
@@ -213,7 +214,21 @@ n.d(
                 let { guildId: e, channelId: n } = a;
                 t = () => (0, o.pX)(g.BVt.CHANNEL(e, n));
             }
-            return (r.h.dispatch({ type: -1 === e ? "CHANNEL_TABS_BACK" : "CHANNEL_TABS_FORWARD" }), t(), "navigated");
+            return (
+                (function (e, t) {
+                    if (!("navigation" in window)) return !1;
+                    let n = window.navigation,
+                        i = n.currentEntry?.index,
+                        r = null != i ? n.entries()[i + e]?.url : null;
+                    if (null == r) return !1;
+                    let { pathname: a, search: s, hash: l } = new URL(r),
+                        o = (0, I.dR)(`${a}${s}${l}`);
+                    return null != o && (0, I.Pp)(o, t);
+                })(e, a) && (t = -1 === e ? o.aX : o.sY),
+                r.h.dispatch({ type: -1 === e ? "CHANNEL_TABS_BACK" : "CHANNEL_TABS_FORWARD" }),
+                t(),
+                "navigated"
+            );
         },
         _U: function (e, t, n) {
             let i = p.A.getActiveTabId(),

@@ -11,6 +11,7 @@ n.d(
                 ((0, i.P0)({
                     text: a.intl.formatToPlainString(a.t["I8l3Z+"], { count: r.A.getMaxTabs() }),
                     variant: "critical",
+                    toastKey: "channel-tabs-max-tabs-reached",
                 }),
                 !1)
             );
