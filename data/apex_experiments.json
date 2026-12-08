@@ -5424,7 +5424,7 @@
     "name": "2026-11-nitro-default-sounds",
     "kind": "user",
     "defaultConfig": {
-      "placement": "off"
+      "placement": null
     },
     "variations": {
       "0": {
@@ -5432,13 +5432,13 @@
         "variant": 0
       },
       "1": {
-        "placement": "action_bar"
+        "placement": null
       },
       "2": {
-        "placement": "picker_carousel"
+        "placement": null
       },
       "3": {
-        "placement": "quick_access_takeover"
+        "placement": null
       }
     }
   },
