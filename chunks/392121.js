@@ -127,6 +127,7 @@ let r = (0, n(945810).mj)({
         i.M.ORB_WALLET_NITRO_UPSELL_CTA_CARD_MOBILE,
         i.M.ORB_WALLET_ORBS_ARCADE_CTA_CARD_MOBILE,
         i.M.BUILD_A_BEAR_RELAUNCH_COACHMARK,
+        i.M.DEFAULT_NITRO_SOUNDS_CAROUSEL_PREVIEW,
     ]);
 function s(e) {
     return (
