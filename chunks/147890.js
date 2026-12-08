@@ -1,42 +1,42 @@
-var s = e(477900),
-    u = e(582128),
-    r = e(503698),
-    o = e.n(r),
-    i = e(855986),
-    a = e(950305),
-    c = e(834730),
-    t = e(260498),
-    d = e(694185),
-    p = e(967828),
-    h = e(258576),
-    x = e(792996),
-    b = e(98478);
-function j(l) {
-    let { icon: n, label: e } = l;
-    return (0, s.jsxs)("li", {
+var n = l(477900),
+    r = l(582128),
+    u = l(503698),
+    a = l.n(u),
+    c = l(855986),
+    o = l(950305),
+    i = l(834730),
+    t = l(260498),
+    d = l(694185),
+    p = l(967828),
+    x = l(258576),
+    h = l(792996),
+    b = l(98478);
+function j(s) {
+    let { icon: e, label: l } = s;
+    return (0, n.jsxs)("li", {
         className: b.tag,
         children: [
-            (0, s.jsx)(n, { size: "xxs", color: "currentColor", "aria-hidden": !0 }),
-            (0, s.jsx)(c.E, { className: b.label, variant: "body-xs/medium", color: "none", children: e }),
+            (0, n.jsx)(e, { size: "xxs", color: "currentColor", "aria-hidden": !0 }),
+            (0, n.jsx)(i.E, { className: b.label, variant: "body-xs/medium", color: "none", children: l }),
         ],
     });
 }
-e.d(
-    n,
+l.d(
+    e,
     {},
     {
-        A: function (l) {
-            let { projectId: n, size: e, onCover: r, className: c } = l,
-                m = (0, i.bG)([t.Ay], () => (null != n ? t.Ay.getProject(n) : void 0), [n]),
-                f = m?.supported_surfaces,
-                g = u.useMemo(() => (0, d.bQ)(f ?? []), [f]),
-                k = m?.install_scope === "user";
-            return null != g || k
-                ? (0, s.jsxs)("ul", {
-                      className: o()(b.tags, b[e], { [b.onCover]: r }, c),
+        A: function (s) {
+            let { projectId: e, size: l, onCover: u, preview: i = !1, className: _ } = s,
+                f = (0, c.bG)([t.Ay], () => (null != e ? t.Ay.getProject(e) : void 0), [e]),
+                m = i ? (f?.preview_supported_surfaces ?? f?.supported_surfaces) : f?.supported_surfaces,
+                v = r.useMemo(() => (0, d.bQ)(m ?? []), [m]),
+                g = f?.install_scope === "user";
+            return null != v || g
+                ? (0, n.jsxs)("ul", {
+                      className: a()(b.tags, b[l], { [b.onCover]: u }, _),
                       children: [
-                          null != g ? (0, s.jsx)(j, { icon: p.d[g], label: (0, d.T8)(g) }) : null,
-                          k ? (0, s.jsx)(j, { icon: a.UserIcon, label: x.intl.string(h.default.KxFFKT) }) : null,
+                          null != v ? (0, n.jsx)(j, { icon: p.d[v], label: (0, d.T8)(v) }) : null,
+                          g ? (0, n.jsx)(j, { icon: o.UserIcon, label: h.intl.string(x.default.KxFFKT) }) : null,
                       ],
                   })
                 : null;

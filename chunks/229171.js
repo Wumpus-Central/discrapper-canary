@@ -1,14 +1,8 @@
-k.exports = {
+e.exports = {
     zH: "details_g-OkTl",
     ZZ: "field_g-OkTl",
     Lv: "intro_g-OkTl",
-    My: "iconPicker_g-OkTl",
-    gb: "iconButton_g-OkTl",
-    YX: "uploadTile_g-OkTl",
-    Dp: "iconImage_g-OkTl",
     Ug: "readOnlyIcon_g-OkTl",
-    E7: "iconOverlay_g-OkTl",
-    Fg: "fileInput_g-OkTl",
     uW: "section_g-OkTl",
     Ge: "rows_g-OkTl",
     nM: "row_g-OkTl",

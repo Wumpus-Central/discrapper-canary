@@ -1,36 +1,43 @@
-var e = i(582128),
-    l = i(233470),
-    u = i(535466);
-i.d(
-    t,
+var l = t(582128),
+    i = t(233470),
+    u = t(535466);
+t.d(
+    n,
     {},
     {
-        A: function (n) {
-            let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
-                i = (0, u.Ay)(n);
-            e.useEffect(() => {
-                t && (0, l._b)(n).catch(() => {});
-            }, [n, t]);
-            let [c, r] = e.useState(null),
-                [a, o] = e.useState(null),
-                p = a ?? i.description,
-                s = p.trim(),
-                d = s !== i.description.trim() ? s : null,
-                g = e.useMemo(
-                    () => ({ ...(null != c ? { icon: c } : {}), ...(null != d ? { description: d } : {}) }),
-                    [c, d],
+        A: function (e) {
+            let n = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
+                t = (0, u.Ay)(e);
+            l.useEffect(() => {
+                n && (0, i._b)(e).catch(() => {});
+            }, [e, n]);
+            let [r, c] = l.useState(null),
+                [a, o] = l.useState(null),
+                [p, g] = l.useState(null),
+                s = p ?? t.description,
+                d = s.trim(),
+                m = d !== t.description.trim() ? d : null,
+                v = l.useMemo(
+                    () => ({
+                        ...(null != r ? { icon: r } : {}),
+                        ...(null != m ? { description: m } : {}),
+                        ...(null != a ? { cover_image: a } : {}),
+                    }),
+                    [r, m, a],
                 ),
-                h = e.useCallback(() => {
-                    (r(null), o(null));
+                f = l.useCallback(() => {
+                    (c(null), o(null), g(null));
                 }, []);
             return {
-                iconURL: c ?? i.iconURL,
-                setIcon: r,
-                description: p,
-                setDescription: o,
-                changes: g,
-                changed: null != c || null != d,
-                commit: h,
+                iconURL: r ?? t.iconURL,
+                setIcon: c,
+                description: s,
+                setDescription: g,
+                coverURL: a ?? t.coverURL,
+                setCover: o,
+                changes: v,
+                changed: null != r || null != m || null != a,
+                commit: f,
             };
         },
     },

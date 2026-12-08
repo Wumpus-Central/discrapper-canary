@@ -1,59 +1,70 @@
-var n = l(477900);
-l(582128);
-var i = l(939249),
-    r = l(97808),
-    a = l(778712),
-    s = l(834730),
-    c = l(100663),
-    o = l(427262),
-    d = l(652215),
-    u = l(258576),
-    p = l(792996),
-    x = l(41799);
-l.d(
-    t,
+var s = e(477900);
+e(582128);
+var a = e(503698),
+    r = e.n(a),
+    i = e(97808),
+    o = e(778712),
+    c = e(834730),
+    t = e(939249),
+    u = e(100663),
+    d = e(427262),
+    m = e(652215),
+    x = e(258576),
+    h = e(792996),
+    v = e(41799);
+e.d(
+    n,
     {},
     {
-        A: function (e) {
-            let { creator: t, guildId: l, onClose: j } = e;
-            return (0, n.jsx)("div", {
-                className: x.qr,
-                children:
-                    null != t
-                        ? (0, n.jsxs)(i.D, {
-                              className: x.xL,
-                              onClick: function () {
-                                  null != t &&
-                                      (j(),
-                                      (0, c.openUserProfileModal)({
-                                          userId: t.id,
-                                          guildId: l ?? void 0,
-                                          appContext: d.BRT.APP,
-                                      }));
-                              },
+        A: function (l) {
+            let { creator: n, guildId: e, onClose: a } = l,
+                p =
+                    null != n
+                        ? (0, s.jsxs)(s.Fragment, {
                               children: [
-                                  (0, n.jsx)(r.eu, {
-                                      src: t.getAvatarURL(l, 48),
-                                      size: a._3.SIZE_24,
+                                  (0, s.jsx)(i.eu, {
+                                      src: n.getAvatarURL(e, 48),
+                                      size: o._3.SIZE_24,
                                       "aria-hidden": !0,
                                   }),
-                                  (0, n.jsx)(s.E, {
+                                  (0, s.jsx)(c.E, {
                                       variant: "body-sm/normal",
                                       color: "text-subtle",
                                       lineClamp: 1,
-                                      children: p.intl.format(u.default.ThorDA, {
-                                          name: (0, n.jsx)(s.E, {
+                                      children: h.intl.format(x.default.ThorDA, {
+                                          name: (0, s.jsx)(c.E, {
                                               tag: "span",
-                                              className: x.Sq,
+                                              className: v.Sq,
                                               variant: "body-sm/normal",
                                               color: "text-strong",
-                                              children: (0, o.mG)(t),
+                                              children: (0, d.mG)(n),
                                           }),
                                       }),
                                   }),
                               ],
                           })
-                        : null,
+                        : null;
+            return (0, s.jsx)("div", {
+                className: v.qr,
+                children:
+                    null != p && null != a
+                        ? (0, s.jsx)(t.D, {
+                              className: r()(v.wc, v.xL),
+                              onClick: function () {
+                                  null != n &&
+                                      null != a &&
+                                      (a(),
+                                      (0, u.openUserProfileModal)({
+                                          userId: n.id,
+                                          guildId: e ?? void 0,
+                                          appContext: m.BRT.APP,
+                                      }));
+                              },
+                              children: p,
+                          })
+                        : null != p
+                          ? (0, s.jsx)("div", { className: v.wc, children: p })
+                          : null,
             });
         },
     },
