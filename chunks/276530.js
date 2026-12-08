@@ -11,8 +11,8 @@ var l = n(477900),
     h = n(324593),
     g = n(855986),
     m = n(521489),
-    f = n(568602),
-    x = n(775602),
+    x = n(568602),
+    f = n(775602),
     v = n(531685),
     A = n(203982),
     y = n(140735),
@@ -189,7 +189,7 @@ var es = n(284009),
     eh = n(253932),
     eg = n(480423);
 let em = "refresh_sm";
-function ef(e) {
+function ex(e) {
     let { category: t, onClick: n, active: i, dismissibleBadge: s } = e,
         { useTitle: o, useSubnavLabel: c, key: u, usePersistentBadge: d } = t,
         h = d?.(),
@@ -205,9 +205,9 @@ function ef(e) {
             [i, s, h],
         ),
         m = o?.(),
-        f = c?.() ?? m;
+        x = c?.() ?? m;
     return (
-        ea()(null != f, "[SettingsSubnavigationCategory] Category must have a title"),
+        ea()(null != x, "[SettingsSubnavigationCategory] Category must have a title"),
         (0, l.jsx)(q.tG, {
             id: u,
             children: (e) =>
@@ -221,7 +221,7 @@ function ef(e) {
                             ...e,
                             role: "link",
                             "aria-current": i ? "location" : void 0,
-                            children: [(0, l.jsx)(a.E, { variant: "body-md/normal", color: "none", children: f }), g],
+                            children: [(0, l.jsx)(a.E, { variant: "body-md/normal", color: "none", children: x }), g],
                         },
                         u,
                     ),
@@ -229,7 +229,7 @@ function ef(e) {
         })
     );
 }
-function ex(e) {
+function ef(e) {
     let t,
         n,
         i,
@@ -240,10 +240,10 @@ function ex(e) {
     r.useLayoutEffect(() => {
         a && m(!0);
     }, [a]);
-    let f = r.useMemo(() => c.findIndex((e) => e.key === h), [c, h]);
+    let x = r.useMemo(() => c.findIndex((e) => e.key === h), [c, h]);
     r.useEffect(() => {
         if (!a) {
-            let e = x.current;
+            let e = f.current;
             null != e &&
                 ((e.style.height = `${e.scrollHeight}px`),
                 window.getComputedStyle(e).height,
@@ -253,7 +253,7 @@ function ex(e) {
                 }));
         }
     }, [a]);
-    let x = r.useRef(null),
+    let f = r.useRef(null),
         [v, A] = r.useState(a ? "auto" : "0");
     return (
         (t = r.useRef(null)),
@@ -324,17 +324,17 @@ function ex(e) {
         (0, l.jsx)("div", {
             className: eg.lK,
             style: { height: v, opacity: +!!a },
-            ref: x,
+            ref: f,
             children:
                 g &&
                 (0, l.jsx)(ev, {
-                    index: f,
+                    index: x,
                     activeKey: h,
                     categories: c,
                     visibleContent: u,
                     dismissibleBadges: d,
                     onMount: function () {
-                        let e = x.current;
+                        let e = f.current;
                         null != e &&
                             ((e.style.height = `${e.scrollHeight}px`),
                             Promise.all(e.getAnimations().map((e) => e.finished))
@@ -372,10 +372,10 @@ function ev(e) {
                         let [d, h] = [n.current.getBoundingClientRect(), i.current.getBoundingClientRect()],
                             g = d.width / 2,
                             m = (h.y - d.y) / g,
-                            f = h.height / g;
-                        (s.current || r || x.Ay.useReducedMotion || -1 === o.current
-                            ? (c.y.set(m), c.height.set(f))
-                            : u({ y: m, height: f }),
+                            x = h.height / g;
+                        (s.current || r || f.Ay.useReducedMotion || -1 === o.current
+                            ? (c.y.set(m), c.height.set(x))
+                            : u({ y: m, height: x }),
                             (s.current = !1),
                             (a.current = t),
                             (o.current = e));
@@ -421,7 +421,7 @@ function ev(e) {
             i.map((e) => {
                 let t = et(e.key, s, a);
                 return (0, l.jsx)(
-                    ef,
+                    ex,
                     {
                         onClick: () => {
                             var t;
@@ -445,9 +445,9 @@ function ey(e) {
             StronglyDiscouragedCustomComponent: h,
             usePersistentBadge: g,
             useTitle: m,
-            variant: f = "default",
+            variant: x = "default",
         } = i,
-        x = m?.(),
+        f = m?.(),
         v = (function (e) {
             switch (e) {
                 case "default":
@@ -455,7 +455,7 @@ function ey(e) {
                 case "destructive":
                     return "text-feedback-critical";
             }
-        })(f),
+        })(x),
         A = (function (e) {
             switch (e) {
                 case "default":
@@ -463,7 +463,7 @@ function ey(e) {
                 case "destructive":
                     return en.A.colors.ICON_FEEDBACK_CRITICAL;
             }
-        })(f),
+        })(x),
         y = g?.(n),
         p = r.useMemo(
             () =>
@@ -484,7 +484,7 @@ function ey(e) {
                 ...c,
                 role: "link",
                 "aria-current": n ? "page" : void 0,
-                className: E()(eA.AS, { [eA.vu]: n, [eA.RD]: "destructive" === f }),
+                className: E()(eA.AS, { [eA.vu]: n, [eA.RD]: "destructive" === x }),
                 onClick: t,
                 children: [
                     null != h
@@ -493,7 +493,7 @@ function ey(e) {
                               className: eA.Ly,
                               children: [
                                   (0, l.jsx)(d, { color: A, size: em, className: eA.Kk }),
-                                  (0, l.jsx)(a.E, { variant: "body-md/medium", color: v, children: x }),
+                                  (0, l.jsx)(a.E, { variant: "body-md/medium", color: v, children: f }),
                               ],
                           }),
                     p,
@@ -527,10 +527,10 @@ function ep(e) {
                   }
                 : t.onClick,
         m = null != o,
-        f = r.useMemo(
+        x = r.useMemo(
             () =>
                 null != h && m
-                    ? (0, l.jsx)(ex, {
+                    ? (0, l.jsx)(ef, {
                           active: d,
                           isTopLevelPanelVisible: u,
                           visibleCategories: h,
@@ -540,7 +540,7 @@ function ep(e) {
                     : null,
             [h, m, d, u, n, i],
         ),
-        x = r.useMemo(() => et(t.key, n, i), [t.key, n, i]);
+        f = r.useMemo(() => et(t.key, n, i), [t.key, n, i]);
     return s
         ? (0, l.jsx)(ey, {
               panelKey: a?.key,
@@ -548,8 +548,8 @@ function ep(e) {
               active: d,
               "aria-expanded": null != h ? d : void 0,
               node: t,
-              dismissibleBadge: x,
-              children: f,
+              dismissibleBadge: f,
+              children: x,
           })
         : (0, l.jsx)(q.tG, {
               id: a?.key ?? t.key,
@@ -559,9 +559,9 @@ function ep(e) {
                       onClick: g,
                       active: d,
                       node: t,
-                      dismissibleBadge: x,
+                      dismissibleBadge: f,
                       listItemProps: e,
-                      children: f,
+                      children: x,
                   }),
           });
 }
@@ -617,7 +617,7 @@ function eS(e) {
     r.useEffect(() => {
         J.A.registerBadges(g, m);
     }, [g, m]);
-    let [f, x] = r.useMemo(() => {
+    let [x, f] = r.useMemo(() => {
             let e = [],
                 t = [];
             return (
@@ -666,7 +666,7 @@ function eS(e) {
                                             }),
                                         }),
                                     (0, l.jsx)("div", {
-                                        children: f.map((e) =>
+                                        children: x.map((e) =>
                                             (0, l.jsx)(
                                                 eN,
                                                 { section: e, visibleContent: m, dismissibleBadges: g },
@@ -675,7 +675,7 @@ function eS(e) {
                                         ),
                                     }),
                                     null != o && (0, l.jsx)(o, {}),
-                                    null != a && 0 === x.length && (0, l.jsx)(a, {}),
+                                    null != a && 0 === f.length && (0, l.jsx)(a, {}),
                                 ],
                             }),
                             (0, l.jsx)("nav", {
@@ -698,7 +698,7 @@ function eS(e) {
                                                         className: ej.jV,
                                                         ...n,
                                                         ref: t,
-                                                        children: x.map((e) =>
+                                                        children: f.map((e) =>
                                                             (0, l.jsx)(
                                                                 eE,
                                                                 { section: e, visibleContent: m, dismissibleBadges: g },
@@ -777,24 +777,24 @@ function e_(e) {
             clearSearchQuery: h,
         } = e,
         g = M.A.useField("currentPanelKey"),
-        { node: m, visibleDirectory: f, accessibleDirectory: x } = (0, eC.Ay)(t, d ?? ""),
-        v = null != n && f.entry(n)?.parentPanelKey != null ? n : i,
+        { node: m, visibleDirectory: x, accessibleDirectory: f } = (0, eC.Ay)(t, d ?? ""),
+        v = null != n && x.entry(n)?.parentPanelKey != null ? n : i,
         A = r.useMemo(() => {
-            let e = x.entry(g ?? v)?.parentPanelKey;
-            if (null != e) return x.getPanelOrThrow(e);
-        }, [g, x, v]),
+            let e = f.entry(g ?? v)?.parentPanelKey;
+            if (null != e) return f.getPanelOrThrow(e);
+        }, [g, f, v]),
         { navigateWithValidation: N } = (0, eb.L_)(),
         E = r.useMemo(() => () => N(s), [N, s]);
     r.useEffect(() => {
         D.A.init({
-            accessibleDirectory: x,
+            accessibleDirectory: f,
             onViewChange: c,
             navigateWithValidation: (e, t) => {
-                (null == f.entry(e) && h?.(), N(t));
+                (null == x.entry(e) && h?.(), N(t));
             },
             closeWithValidation: E,
         });
-    }, [x, N, c, h, f, E]);
+    }, [f, N, c, h, x, E]);
     let [b, C] = r.useState(!0);
     (0, S.Ay)(
         () => (
@@ -805,8 +805,8 @@ function e_(e) {
             }
         ),
     );
-    let I = r.useMemo(() => ({ visibleDirectory: f, accessibleDirectory: x }), [f, x]),
-        _ = null != g ? f.get(g) : void 0,
+    let I = r.useMemo(() => ({ visibleDirectory: x, accessibleDirectory: f }), [x, f]),
+        _ = null != g ? x.get(g) : void 0,
         k = b ? void 0 : (_ ?? A),
         P = k?.useTitle() ?? F.intl.string(F.t["3D5yo/"]);
     return (0, l.jsx)(Q.x.Provider, {
@@ -852,7 +852,7 @@ function eT(e) {
         [y, p] = r.useState(!1),
         [j, S] = r.useState(1.4),
         N = r.useRef(null),
-        E = (0, g.bG)([x.Ay], () => x.Ay.useReducedMotion),
+        E = (0, g.bG)([f.Ay], () => f.Ay.useReducedMotion),
         b = (0, g.bG)([v.A], () => v.A.isFocused());
     return (
         r.useEffect(() => {
@@ -869,7 +869,7 @@ function eT(e) {
                 }
             );
         }, [E, b]),
-        (0, l.jsx)(f.b, {
+        (0, l.jsx)(x.b, {
             isShaking: y,
             intensity: j,
             children: (0, l.jsx)(m.N, {
@@ -914,13 +914,13 @@ var ew = n(46653),
 function eJ() {
     let e = (0, eY.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "689899",
-        r = "d64ec032f6933cd9d32f7631f42c56fc6ab0e5a9".substring(0, 7),
+        n = "689902",
+        r = "954976617e463b961288383940b2a7bab381d7bd".substring(0, 7),
         i = eU.A?.app.getVersion(),
         s = eU.A?.app.getBuildNumber(),
         o = eU.A?.app.getAppArch(),
         c = eq.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eZ.A)("1796758606196", !1) : null,
+        u = null != c ? (0, eZ.A)("1796758690219", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eX()?.os?.toString();
