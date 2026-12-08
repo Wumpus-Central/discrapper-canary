@@ -14,7 +14,7 @@ var o = t(288104),
     m = t(446600),
     g = t(418208);
 t(806931);
-var x = t(792996);
+var C = t(792996);
 t.d(
     n,
     {},
@@ -29,14 +29,14 @@ t.d(
                 ? null != s
                     ? (0, i.jsx)(r.Dr, {
                           id: "edit-stage",
-                          label: x.intl.string(x.t["I+9bLx"]),
+                          label: C.intl.string(C.t["I+9bLx"]),
                           action: function () {
                               null != n && (0, A.tQ)(n, o);
                           },
                       })
                     : (0, i.jsx)(r.Dr, {
                           id: "start-stage",
-                          label: x.intl.string(x.t.OYbHfv),
+                          label: C.intl.string(C.t.OYbHfv),
                           action: function () {
                               null != n && (0, A.tQ)(n, o);
                           },

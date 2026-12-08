@@ -1,1 +1,1 @@
-t.exports = { x: "subscribeButton_amvfrG" };
+e.exports = { x: "subscribeButton_amvfrG" };

@@ -14,11 +14,11 @@ t.d(
     {
         A: function (e) {
             let { markAsDismissed: n, targetElementRef: t, premiumSoundCount: h, isSuppressed: m, onTryItOut: g } = e,
-                { preventIdle: x, allowIdle: C } = (0, a.o)("popup"),
+                { preventIdle: C, allowIdle: x } = (0, a.o)("popup"),
                 f = !m;
             l.useEffect(() => {
-                if (f) return (x(), () => C());
-            }, [f, x, C]);
+                if (f) return (C(), () => x());
+            }, [f, C, x]);
             let p = (0, r.TM)() ? d.A : A.A;
             return (0, i.jsx)(s.A, {
                 targetElementRef: t,

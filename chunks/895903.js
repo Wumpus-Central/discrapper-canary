@@ -11,8 +11,8 @@ var i = t(477900),
     h = t(47868),
     m = t(986738),
     g = t(394412),
-    x = t(859894),
-    C = t(931991),
+    C = t(859894),
+    x = t(931991),
     f = t(426660),
     p = t(576705),
     E = t(233993),
@@ -20,7 +20,7 @@ var i = t(477900),
     j = t(505543),
     v = t(792996),
     N = t(269341);
-function T(e) {
+function _(e) {
     let { onClick: n, className: t } = e,
         l = c.MicrophoneIcon;
     return (0, i.jsx)(h.A, {
@@ -33,7 +33,7 @@ function T(e) {
         className: t,
     });
 }
-function _(e) {
+function T(e) {
     let { channel: n } = e,
         { participants: t, usersInSummary: l } = (0, I.A)(n.id);
     return (0, i.jsxs)("div", {
@@ -67,7 +67,7 @@ t.d(
             let { channel: n, onContinueClick: t } = e,
                 s = (0, r.bG)([p.A], () => p.A.can(E.QY, n), [n]),
                 o = n.guild_id,
-                { canCreateGuildEvent: c } = (0, C.nr)(n),
+                { canCreateGuildEvent: c } = (0, x.nr)(n),
                 A = (0, j.A)(n.id),
                 h = l.useRef(null);
             return (0, i.jsxs)("div", {
@@ -95,10 +95,10 @@ t.d(
                                 ],
                             }),
                             A ? null : (0, i.jsx)(g.A, { channelId: n.id, showDismiss: !1 }),
-                            s ? (0, i.jsx)(x.A, { className: N.fN, channel: n }) : null,
+                            s ? (0, i.jsx)(C.A, { className: N.fN, channel: n }) : null,
                             c ? (0, i.jsx)(m.A, { className: N.fN, guildId: o }) : null,
-                            s ? (0, i.jsx)(T, { className: a()({ [N.fN]: !0 }), onClick: t }) : null,
-                            (0, i.jsx)(_, { channel: n }),
+                            s ? (0, i.jsx)(_, { className: a()({ [N.fN]: !0 }), onClick: t }) : null,
+                            (0, i.jsx)(T, { channel: n }),
                         ],
                     }),
                 ],

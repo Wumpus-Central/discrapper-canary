@@ -15,7 +15,7 @@ t.d(
         A: function (e) {
             let { targetElementRef: n, openSoundboardPicker: t, shouldShowSoundboardPicker: h } = e,
                 [m, g] = (0, o.kn)([s.M.SOUNDBOARD_DESKTOP_NUX]),
-                x = l.useMemo(
+                C = l.useMemo(
                     () => [
                         {
                             icon: r.SoundboardIcon,
@@ -40,7 +40,7 @@ t.d(
                           body: d.intl.string(d.t.lyhz2x),
                           position: "top",
                           gradientColor: "pink",
-                          actions: x,
+                          actions: C,
                           onRequestClose: () => g(u.i.DISMISS),
                       }),
                   });

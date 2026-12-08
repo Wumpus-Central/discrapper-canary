@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     Dt: "guildSelector_sPmmqh",
     ax: "nitroWheel_sPmmqh",
     lm: "notice_sPmmqh",

@@ -1,6 +1,6 @@
-var l = t(582128),
-    i = t(855986),
-    r = t(696451),
+var i = t(582128),
+    r = t(855986),
+    l = t(696451),
     a = t(317525),
     u = t(71393),
     o = t(576705),
@@ -12,19 +12,19 @@ t.d(
     {
         A: function (e) {
             let n = (0, A.E9)(e),
-                t = (0, i.yK)(
-                    [u.A, r.Ay, a.A, o.A],
+                t = (0, r.yK)(
+                    [u.A, l.Ay, a.A, o.A],
                     () =>
                         n
                             ? u.A.getGuildsArray()
-                                  .filter((e) => (0, s.Dr)(e, o.A, r.Ay, a.A))
+                                  .filter((e) => (0, s.Dr)(e, o.A, l.Ay, a.A))
                                   .map((e) => e.id)
                                   .sort()
                             : [],
                     [n],
                 ),
                 d = t.join(",");
-            return l.useMemo(() => t, [d]);
+            return i.useMemo(() => t, [d]);
         },
     },
 );

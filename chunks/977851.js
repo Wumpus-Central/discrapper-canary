@@ -12,8 +12,8 @@ var i = t(477900),
     h = t(217366),
     m = t(309010),
     g = t(741961),
-    x = t(234320),
-    C = t(20465),
+    C = t(234320),
+    x = t(20465),
     f = t(108460),
     p = t(693409),
     E = t(652215),
@@ -49,8 +49,8 @@ t.d(
                     toggleRequestToSpeakSidebar: f,
                     ...N
                 } = e,
-                { parentAnalyticsLocation: T } = (0, u.Ay)(),
-                { disabled: _ } = N,
+                { parentAnalyticsLocation: _ } = (0, u.Ay)(),
+                { disabled: T } = N,
                 S = l.useRef(null),
                 b = (0, o.bG)([d.A], () => d.A.getChatOpen(t), [t]),
                 {
@@ -65,7 +65,7 @@ t.d(
                             a(n > 0);
                             let e = setTimeout(() => {
                                 a(!1);
-                            }, C.R);
+                            }, x.R);
                             return () => {
                                 (clearTimeout(e), a(!1));
                             };
@@ -74,8 +74,8 @@ t.d(
                     );
                 })(t),
                 D = l.useCallback(() => {
-                    ((0, A.XJ)(T, A.OP.CHAT, !b), h?.(), !b && g && f?.(), c.A.updateChatOpen(t, !b));
-                }, [t, b, h, g, f, T]),
+                    ((0, A.XJ)(_, A.OP.CHAT, !b), h?.(), !b && g && f?.(), c.A.updateChatOpen(t, !b));
+                }, [t, b, h, g, f, _]),
                 M = l.useCallback(
                     (e) => {
                         let { className: n } = e;
@@ -86,12 +86,12 @@ t.d(
                 P = l.useCallback(() => {
                     S.current?.focus();
                 }, []);
-            (0, x.Vo)({ event: E.jej.FOCUS_CHAT_BUTTON, handler: _ ? null : P });
+            (0, C.Vo)({ event: E.jej.FOCUS_CHAT_BUTTON, handler: T ? null : P });
             let [L, G] = l.useState(!1),
                 k = l.useCallback(() => {
                     m && G(!0);
                 }, [m]);
-            ((0, x.Vo)({ event: E.jej.SHOW_TEXT_IN_VOICE_POPOUT_COMING_SOON_TIP, handler: k }),
+            ((0, C.Vo)({ event: E.jej.SHOW_TEXT_IN_VOICE_POPOUT_COMING_SOON_TIP, handler: k }),
                 l.useEffect(() => {
                     let e;
                     return (
@@ -105,7 +105,7 @@ t.d(
                     );
                 }, [L]));
             let U = [
-                (n = m && _ ? I.intl.string(I.t.DPgc5h) : b ? I.intl.string(I.t.nthdxB) : I.intl.string(I.t["5KxXrK"])),
+                (n = m && T ? I.intl.string(I.t.DPgc5h) : b ? I.intl.string(I.t.nthdxB) : I.intl.string(I.t["5KxXrK"])),
             ];
             return (
                 R > 0 && U.push(I.intl.formatToPlainString(I.t["3l1GOx"], { mentionCount: R })),

@@ -1,60 +1,60 @@
-l.d(t, { A: () => x });
-var n = l(477900);
-l(582128);
-var i = l(825484),
-    r = l(43990),
-    a = l(459931),
-    s = l(32639),
-    c = l(95264),
-    o = l(192308),
-    d = l(533835),
-    u = l(258576),
-    p = l(792996);
-function x(e) {
+i.d(t, { A: () => j });
+var n = i(477900);
+i(582128);
+var l = i(825484),
+    r = i(43990),
+    c = i(459931),
+    a = i(32639),
+    s = i(95264),
+    d = i(192308),
+    o = i(533835),
+    u = i(258576),
+    p = i(792996);
+function j(e) {
     let t,
         {
-            applicationId: x,
-            remixProject: j,
-            editProject: m,
+            applicationId: j,
+            remixProject: k,
+            editProject: x,
             guildId: h,
             linkRemix: v,
-            isLoading: f = !1,
-            onClose: k,
+            isLoading: y = !1,
+            onClose: f,
         } = e,
         {
-            ownerProject: y,
-            copyProject: A,
-            copyTicket: b,
-        } = ((t = (0, d.A)(j)),
+            ownerProject: b,
+            copyProject: m,
+            copyTicket: w,
+        } = ((t = (0, o.A)(k)),
         null != v
             ? { ownerProject: null, copyProject: v.project, copyTicket: v.ticket ?? void 0 }
-            : { ownerProject: m, copyProject: t ? j : null, copyTicket: void 0 });
-    return f || null == y
-        ? (0, n.jsxs)(i.e, {
+            : { ownerProject: x, copyProject: t ? k : null, copyTicket: void 0 });
+    return y || null == b
+        ? (0, n.jsxs)(l.e, {
               size: "md",
               fullWidth: !0,
               children: [
-                  f || null != A
+                  y || null != m
                       ? (0, n.jsx)(r.$, {
                             variant: "primary",
                             text: p.intl.string(u.default.XWgAfc),
-                            disabled: f,
+                            disabled: y,
                             onClick: () => {
-                                null != A && (k(), (0, c.A)(A, h, b));
+                                null != m && (f(), (0, s.A)(m, h, w));
                             },
                         })
                       : null,
                   (0, n.jsx)(r.$, {
                       variant: "secondary",
                       text: p.intl.string(u.default.ORN9V2),
-                      disabled: f,
+                      disabled: y,
                       onClick: () => {
-                          (k(), (0, a.A)(h));
+                          (f(), (0, c.A)(h));
                       },
                   }),
               ],
           })
-        : (0, n.jsxs)(i.e, {
+        : (0, n.jsxs)(l.e, {
               size: "md",
               fullWidth: !0,
               children: [
@@ -62,7 +62,7 @@ function x(e) {
                       variant: "primary",
                       text: p.intl.string(p.t.bt75uw),
                       onClick: () => {
-                          (k(), (0, s.A)(y, x));
+                          (f(), (0, a.A)(b, j));
                       },
                   }),
                   (0, n.jsx)(r.$, {
@@ -70,39 +70,39 @@ function x(e) {
                       text: p.intl.string(p.t.RDE0Sc),
                       onClick: () => {
                           var e;
-                          (k(),
-                              (e = y.id),
-                              (0, o.mM)(async () => {
+                          (f(),
+                              (e = b.id),
+                              (0, d.mM)(async () => {
                                   let { default: t } = await Promise.all([
-                                      l.e(398384),
-                                      l.e(589302),
-                                      l.e(545666),
-                                      l.e(476662),
-                                      l.e(447505),
-                                      l.e(188259),
-                                      l.e(253044),
-                                      l.e(311913),
-                                      l.e(799075),
-                                      l.e(322479),
-                                      l.e(474172),
-                                      l.e(363269),
-                                      l.e(508702),
-                                      l.e(188941),
-                                      l.e(44561),
-                                      l.e(490028),
-                                      l.e(990189),
-                                      l.e(314243),
-                                      l.e(463095),
-                                      l.e(55348),
-                                      l.e(489218),
-                                      l.e(967288),
-                                      l.e(912875),
-                                      l.e(155326),
-                                      l.e(167867),
-                                      l.e(921799),
-                                      l.e(594617),
-                                  ]).then(l.bind(l, 351392));
-                                  return (l) => (0, n.jsx)(t, { ...l, projectId: e });
+                                      i.e(398384),
+                                      i.e(589302),
+                                      i.e(545666),
+                                      i.e(476662),
+                                      i.e(447505),
+                                      i.e(188259),
+                                      i.e(253044),
+                                      i.e(311913),
+                                      i.e(799075),
+                                      i.e(322479),
+                                      i.e(474172),
+                                      i.e(363269),
+                                      i.e(508702),
+                                      i.e(188941),
+                                      i.e(44561),
+                                      i.e(490028),
+                                      i.e(990189),
+                                      i.e(314243),
+                                      i.e(463095),
+                                      i.e(55348),
+                                      i.e(489218),
+                                      i.e(967288),
+                                      i.e(912875),
+                                      i.e(155326),
+                                      i.e(167867),
+                                      i.e(921799),
+                                      i.e(594617),
+                                  ]).then(i.bind(i, 351392));
+                                  return (i) => (0, n.jsx)(t, { ...i, projectId: e });
                               }));
                       },
                   }),

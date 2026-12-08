@@ -19,8 +19,8 @@ t.d(
                     centerButton: h,
                     onMouseEnter: m,
                     onMouseLeave: g,
-                    renderNUXHighlight: x,
-                    buttonRef: C,
+                    renderNUXHighlight: C,
+                    buttonRef: x,
                     ...f
                 } = e,
                 p = h ? r.l : r.A;
@@ -38,13 +38,13 @@ t.d(
             return (
                 l.useEffect(() => () => j(), [u, j]),
                 (0, i.jsx)(p, {
-                    buttonRef: C,
+                    buttonRef: x,
                     isTrayButton: !0,
                     label: t,
                     disabled: !c,
                     iconComponent: v,
                     isActive: u,
-                    color: (x ? (n = "premiumGradient") : u && (n = "green"), n),
+                    color: (C ? (n = "premiumGradient") : u && (n = "green"), n),
                     onMouseEnter: (e) => {
                         (m?.(e), I.onMouseEnter());
                     },

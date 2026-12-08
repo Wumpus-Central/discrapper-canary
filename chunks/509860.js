@@ -15,12 +15,12 @@ var i = n(855986),
 let j = new Set(),
     f = h.Hy.LANDING,
     N = null;
-function A(e) {
+function p(e) {
     let { subsection: t } = e;
     if (a.A.getGuildId() === N) return !1;
     ((f = t === E.nd0.SERVER_GUIDE ? h.Hy.HOME_SETTINGS : h.Hy.LANDING), (N = a.A.getGuildId()));
 }
-class p extends i.Ay.Store {
+class A extends i.Ay.Store {
     static displayName = "GuildSettingsOnboardingStore";
     initialize() {
         (this.waitFor(s.A, c.A, g.A, m.A, u.A, o.A, a.A), this.syncWith([s.A, c.A, g.A, m.A, u.A, o.A], () => !0));
@@ -66,9 +66,9 @@ class p extends i.Ay.Store {
         return null == N || (!this.hasErrors() && (!(0, x.o)(N) || !this.hasChanges()));
     }
 }
-let I = new p(l.h, {
-    GUILD_SETTINGS_INIT: A,
-    GUILD_SETTINGS_SET_SECTION: A,
+let I = new A(l.h, {
+    GUILD_SETTINGS_INIT: p,
+    GUILD_SETTINGS_SET_SECTION: p,
     GUILD_SETTINGS_ONBOARDING_STEP: function (e) {
         let { step: t } = e;
         f = t;

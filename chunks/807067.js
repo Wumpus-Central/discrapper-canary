@@ -12,8 +12,8 @@ var i = t(477900),
     h = t(140735),
     m = t(323384),
     g = t(834730),
-    x = t(320448),
-    C = t(793574),
+    C = t(320448),
+    x = t(793574),
     f = t(688810),
     p = t(735991),
     E = t(786115),
@@ -21,8 +21,8 @@ var i = t(477900),
     j = t(392054),
     v = t(503406),
     N = t(111042),
-    T = t(684249),
-    _ = t(267102),
+    _ = t(684249),
+    T = t(267102),
     S = t(246356),
     b = t(111162),
     y = t(129230),
@@ -52,7 +52,7 @@ function U(e) {
             let e = h?.application_directory_collection_items[0];
             return null == e ? null : e.type === o.L.APPLICATION_BANNER ? e : null;
         }, [h?.application_directory_collection_items]),
-        { trackItemImpressionRef: x } = (0, E.A)({
+        { trackItemImpressionRef: C } = (0, E.A)({
             applicationId: g?.application.id ?? "",
             applicationFlags: g?.application.flags,
             sectionName: "app_launcher_in_voice_banner",
@@ -64,16 +64,16 @@ function U(e) {
         ? null
         : (null != g.id &&
               null != g.image_hash &&
-              (t = (0, T.DH)({ itemId: g.id, hash: g.image_hash, containerWidth: 584 })),
+              (t = (0, _.DH)({ itemId: g.id, hash: g.image_hash, containerWidth: 584 })),
           (0, i.jsxs)(u.D, {
               className: L.V8,
-              innerRef: x,
+              innerRef: C,
               onClick: () => {
                   (d(),
                       (0, I.A)({
                           context: { type: "channel", channel: s },
                           openInPopout: r,
-                          analyticsLocation: C.A.APP_LAUNCHER_IN_VOICE_BANNER,
+                          analyticsLocation: x.A.APP_LAUNCHER_IN_VOICE_BANNER,
                           initialState: { applicationId: g.application.id },
                       }));
               },
@@ -106,9 +106,9 @@ t.d(
                 l.useEffect(() => {
                     s || a();
                 }, [a, s]));
-            let T = (0, _.Us)(),
-                { analyticsLocations: b, newestAnalyticsLocation: G } = (0, f.Ay)(C.A.ACTIVITIES_MINI_SHELF),
-                V = T === M.BRT.POPOUT,
+            let _ = (0, T.Us)(),
+                { analyticsLocations: b, newestAnalyticsLocation: G } = (0, f.Ay)(x.A.ACTIVITIES_MINI_SHELF),
+                V = _ === M.BRT.POPOUT,
                 B = ((n = t.getGuildId()), (0, R.A)({ guildId: n }).slice(0, 5));
             l.useEffect(() => {
                 let e = setTimeout(() => O.LK(), 1e3);
@@ -177,7 +177,7 @@ t.d(
                                                         variant: "body-sm/medium",
                                                         children: P.intl.string(P.t["K8+z4S"]),
                                                     }),
-                                                    (0, i.jsx)(x.ChevronSmallRightIcon, {
+                                                    (0, i.jsx)(C.ChevronSmallRightIcon, {
                                                         size: "custom",
                                                         width: 12,
                                                         height: 12,

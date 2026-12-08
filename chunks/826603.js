@@ -1,21 +1,21 @@
-var n = i(855986),
-    r = i(71393),
-    l = i(927813),
-    a = i(669610),
-    o = i(988912),
-    d = i(652215);
-let u = 5 * l.A.Seconds.MINUTE,
-    c = 15 * l.A.Seconds.SECOND,
-    A = (0, n.UT)(o.A, {
+var n = e(855986),
+    a = e(71393),
+    r = e(927813),
+    o = e(669610),
+    l = e(988912),
+    d = e(652215);
+let A = 5 * r.A.Seconds.MINUTE,
+    u = 15 * r.A.Seconds.SECOND,
+    _ = (0, n.UT)(l.A, {
         getQueryId: d.fic.GAME_ORGANIZATION,
-        get: (t) => o.A.getGameOrganizationByGuildId(t),
+        get: (t) => l.A.getGameOrganizationByGuildId(t),
         load: (t) => {
-            let e = r.A.getGuild(t);
-            return null == e || null == e.linkedGameOrganization ? Promise.resolve(void 0) : (0, a.Gt)(t);
+            let i = a.A.getGuild(t);
+            return null == i || null == i.linkedGameOrganization ? Promise.resolve(void 0) : (0, o.Gt)(t);
         },
-        getIsLoading: (t) => o.A.isLoadingForGuild(t),
-        getError: (t) => o.A.getErrorForGuild(t),
-        staleAfter: u,
-        failureStaleAfter: c,
+        getIsLoading: (t) => l.A.isLoadingForGuild(t),
+        getError: (t) => l.A.getErrorForGuild(t),
+        staleAfter: A,
+        failureStaleAfter: u,
     });
-i.d(e, {}, { c: A });
+e.d(i, {}, { c: _ });

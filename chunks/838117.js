@@ -1,21 +1,21 @@
-var l = e(855986),
-    i = e(782068);
-function u(t) {
-    return (0, l.bG)([i.A], () => (null == t ? null : i.A.getCopy(t)), [t]);
+var u = e(855986),
+    r = e(782068);
+function l(t) {
+    return (0, u.bG)([r.A], () => (null == t ? null : r.A.getCopy(t)), [t]);
 }
 e.d(
     n,
     {},
     {
         AJ: function (t) {
-            return null != u(t);
+            return null != l(t);
         },
-        Ay: u,
+        Ay: l,
         GB: function (t) {
-            return (0, l.bG)([i.A], () => i.A.getDownstreamUpdates(t), [t]);
+            return (0, u.bG)([r.A], () => r.A.getDownstreamUpdates(t), [t]);
         },
         cg: function (t) {
-            return (0, l.bG)([i.A], () => i.A.getLastSync(t), [t]);
+            return (0, u.bG)([r.A], () => r.A.getLastSync(t), [t]);
         },
     },
 );

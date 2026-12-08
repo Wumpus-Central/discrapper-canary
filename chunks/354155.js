@@ -1,63 +1,63 @@
-var r = t(477900),
-    o = t(582128),
-    l = t(234103),
-    a = t(866665),
-    s = t(408278),
-    i = t(972213),
-    d = t(95362),
-    u = t(627363),
-    c = t(416733),
-    v = t(967165),
-    m = t(18112),
-    g = t(792996),
-    j = t(708225);
-t.d(
-    n,
+var r = n(477900),
+    o = n(582128),
+    a = n(234103),
+    l = n(866665),
+    i = n(408278),
+    s = n(972213),
+    d = n(95362),
+    c = n(627363),
+    u = n(416733),
+    v = n(967165),
+    m = n(18112),
+    g = n(792996),
+    p = n(708225);
+n.d(
+    t,
     {},
     {
         default: function (e) {
-            let { applicationId: n, guildId: t, ticket: p, transitionState: x, onClose: f } = e,
-                h = (0, u.YY)(n).data,
-                C = h?.conjureProjectId != null ? h : null,
-                { creator: E, isSettled: I } = (0, c.A)(C, t, !0),
-                L = (0, m.A)(n, p),
-                k = "ready" === L.type && L.canRemix ? L.project : null,
-                A = o.useMemo(() => ({ project: k, ticket: p }), [k, p]),
-                H = g.intl.string(g.t.cpT0Cq);
-            return (0, r.jsx)(l.d, {
-                transitionState: x,
-                onClose: f,
+            let { applicationId: t, guildId: n, ticket: j, transitionState: f, onClose: x } = e,
+                C = (0, c.YY)(t).data,
+                h = C?.conjureProjectId != null ? C : null,
+                { creator: L, isSettled: E } = (0, u.A)(h, n, !0),
+                I = (0, m.A)(t, j),
+                H = "ready" === I.type && I.canRemix ? I.project : null,
+                k = o.useMemo(() => ({ project: H, ticket: j }), [H, j]),
+                R = g.intl.string(g.t.cpT0Cq);
+            return (0, r.jsx)(a.d, {
+                transitionState: f,
+                onClose: x,
                 size: "sm",
-                "aria-label": C?.name ?? g.intl.string(g.t.ZTNur7),
+                "aria-label": h?.name ?? g.intl.string(g.t.ZTNur7),
                 children: (0, r.jsxs)("div", {
-                    className: j.G,
+                    className: p.G,
                     children: [
                         (0, r.jsx)("div", {
-                            className: j.V,
-                            children: (0, r.jsx)(a.m, {
-                                text: H,
-                                children: (0, r.jsx)(s.K, {
-                                    icon: i.XLargeIcon,
+                            className: p.V,
+                            children: (0, r.jsx)(l.m, {
+                                text: R,
+                                children: (0, r.jsx)(i.K, {
+                                    icon: s.XLargeIcon,
                                     size: "sm",
                                     variant: "overlay-secondary",
-                                    "aria-label": H,
-                                    onClick: f,
+                                    "aria-label": R,
+                                    onClick: x,
                                 }),
                             }),
                         }),
-                        null != C
+                        null != h
                             ? (0, r.jsx)(d.Ip, {
                                   orientation: "auto",
                                   children: (0, r.jsx)(v.s, {
-                                      application: C,
-                                      creator: E,
+                                      application: h,
+                                      creator: L,
                                       remixProject: null,
                                       editProject: null,
-                                      showFooter: !(I && null == E),
-                                      guildId: t,
-                                      linkRemix: A,
+                                      showFooter: !(E && null == L),
+                                      guildId: n,
+                                      linkRemix: k,
                                       inModal: !0,
-                                      onClose: f,
+                                      onClose: x,
                                   }),
                               })
                             : null,

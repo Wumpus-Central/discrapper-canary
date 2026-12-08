@@ -11,8 +11,8 @@ var i = t(477900),
     h = t(408278),
     m = t(117723),
     g = t(939249),
-    x = t(778712),
-    C = t(463930),
+    C = t(778712),
+    x = t(463930),
     f = t(834730),
     p = t(143129),
     E = t(475825),
@@ -20,8 +20,8 @@ var i = t(477900),
     j = t(730134),
     v = t(964486),
     N = t(80682),
-    T = t(58736),
-    _ = t(967144),
+    _ = t(58736),
+    T = t(967144),
     S = t(342296),
     b = t(696451),
     y = t(576705),
@@ -38,17 +38,17 @@ var i = t(477900),
     B = t(888299);
 let w = l.memo(function (e) {
     let { toggleRequestToSpeakSidebar: n, chatOpen: t } = e,
-        l = (0, i.jsx)(T.Ay.Icon, { icon: u.XSmallIcon, tooltip: V.intl.string(V.t.cpT0Cq), onClick: n });
-    return (0, i.jsxs)(T.Ay, {
+        l = (0, i.jsx)(_.Ay.Icon, { icon: u.XSmallIcon, tooltip: V.intl.string(V.t.cpT0Cq), onClick: n });
+    return (0, i.jsxs)(_.Ay, {
         toolbar: l,
         className: a()(B.N1, { [B.X_]: t }),
         children: [
-            (0, i.jsx)(T.Ay.Icon, {
+            (0, i.jsx)(_.Ay.Icon, {
                 icon: d.HandRequestSpeakIcon,
                 disabled: !0,
                 "aria-label": V.intl.string(V.t.TYZgzW),
             }),
-            (0, i.jsx)(T.Ay.Title, { children: V.intl.string(V.t.TYZgzW) }),
+            (0, i.jsx)(_.Ay.Title, { children: V.intl.string(V.t.TYZgzW) }),
         ],
     });
 });
@@ -87,7 +87,7 @@ function H(e) {
         ],
     });
 }
-let Y = l.memo(function (e) {
+let K = l.memo(function (e) {
         let { channel: n, participant: s } = e,
             a = l.useRef(null),
             r = n.getGuildId();
@@ -97,7 +97,7 @@ let Y = l.memo(function (e) {
                 status: O.A.getStatus(s.user.id, r),
             })),
             A = (0, c.bG)([b.Ay], () => b.Ay.getMember(r, s.user.id)),
-            h = (0, _.gn)(n.guild_id, A?.userId, A?.colorStrings ?? null),
+            h = (0, T.gn)(n.guild_id, A?.userId, A?.colorStrings ?? null),
             m = l.useMemo(() => ({ [r]: [s.user.id] }), [r, s.user.id]);
         (0, N.Eq)(m, "RequestToSpeakSidebar");
         let p = s.rtsState === P.zF.REQUESTED_TO_SPEAK_AND_AWAITING_USER_ACK;
@@ -153,7 +153,7 @@ let Y = l.memo(function (e) {
                             ...e,
                             children: [
                                 (0, i.jsx)(j.A, {
-                                    size: x._3.SIZE_40,
+                                    size: C._3.SIZE_40,
                                     className: B.RB,
                                     user: s.user,
                                     isMobile: u,
@@ -162,7 +162,7 @@ let Y = l.memo(function (e) {
                                 (0, i.jsxs)("div", {
                                     className: B.kH,
                                     children: [
-                                        (0, i.jsx)(C.g, {
+                                        (0, i.jsx)(x.g, {
                                             name: s.userNick,
                                             colorString: A?.colorString ?? null,
                                             colorStrings: h,
@@ -182,12 +182,12 @@ let Y = l.memo(function (e) {
             ],
         });
     }),
-    K = l.memo(function (e) {
+    Y = l.memo(function (e) {
         let { channel: n, useVerboseLabel: t = !1 } = e,
             [l, s] = (0, L.X)(n.id);
         return (0, i.jsx)(p.d, { label: V.intl.string(t ? U.default.HUcd3y : V.t.GYCh0W), checked: l, onChange: s });
     }),
-    z = l.memo(function () {
+    F = l.memo(function () {
         return (0, i.jsxs)("div", {
             className: B.y7,
             children: [
@@ -244,13 +244,13 @@ t.d(
                                 case 0:
                                     return (0, i.jsx)(
                                         "div",
-                                        { className: B.L$, children: (0, i.jsx)(K, { channel: n }) },
+                                        { className: B.L$, children: (0, i.jsx)(Y, { channel: n }) },
                                         "rts-toggle",
                                     );
                                 case 1: {
-                                    if (0 === s.length) return (0, i.jsx)(z, {}, "participants-empty");
+                                    if (0 === s.length) return (0, i.jsx)(F, {}, "participants-empty");
                                     let e = s[l];
-                                    return (0, i.jsx)(Y, { channel: n, participant: e }, e.id);
+                                    return (0, i.jsx)(K, { channel: n, participant: e }, e.id);
                                 }
                             }
                             return null;
@@ -277,7 +277,7 @@ t.d(
                 ],
             });
         },
-        d1: K,
+        d1: Y,
         s6: H,
     },
 );

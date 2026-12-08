@@ -53,11 +53,11 @@ t.d(
                             [t, i]
                         );
                     }, [u, n, A, h, e])),
-                [g, x] = m,
-                [C, f] = (0, a.J)(m, t, [n[d.ip.AUDIENCE]]);
+                [g, C] = m,
+                [x, f] = (0, a.J)(m, t, [n[d.ip.AUDIENCE]]);
             return [
-                [g[3 * !!h], g[1], C[2]],
-                [x[3 * !!h], x[1], f[2]],
+                [g[3 * !!h], g[1], x[2]],
+                [C[3 * !!h], C[1], f[2]],
             ];
         },
         Uo: A,

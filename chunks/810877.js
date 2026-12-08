@@ -29,8 +29,8 @@ n.d(
                     guildId: j,
                     uploadId: f,
                     roles: N,
-                    image: A,
-                    hideErrorModal: p,
+                    image: p,
+                    hideErrorModal: A,
                     analyticsLocation: I,
                 } = e,
                 b = a.A.fromBlob(o.f.EMOJI, n),
@@ -38,10 +38,10 @@ n.d(
             if (u.Ay.isFileTooBig(n)) {
                 if ("image/gif" === n.type || "image/webp" === n.type || "image/avif" === n.type)
                     return E(n.name, n.size, j, f);
-                else if (null != A) {
+                else if (null != p) {
                     var C, _;
                     let e;
-                    t = (0, i.h_)(A, 128, 128);
+                    t = (0, i.h_)(p, 128, 128);
                     try {
                         e = u.Ay.isDataTooBig(t);
                     } catch (e) {
@@ -98,7 +98,7 @@ n.d(
                                 : (null != i.image || i.code === g.t02.INVALID_FILE_ASSET_SIZE_RESIZE_ANIMATED) &&
                                   (n = d.o.RESIZE_ANIMATED)),
                     429 === l && ((e = h.intl.string(h.t.Whhv4w)), (n = d.o.RATE_LIMIT)),
-                    null == e || p || s.A.show({ title: h.intl.string(h.t.iufib1), body: e }),
+                    null == e || A || s.A.show({ title: h.intl.string(h.t.iufib1), body: e }),
                     n
                 );
             }

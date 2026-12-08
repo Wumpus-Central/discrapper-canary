@@ -31,8 +31,8 @@ var a = n(192308),
     j = n(260509),
     f = n(71393),
     N = n(287809),
-    A = n(493540),
-    p = n(469993),
+    p = n(493540),
+    A = n(469993),
     I = n(792996);
 function b(e) {
     let t,
@@ -105,7 +105,7 @@ function v(e) {
             let t = (0, x.bG)([f.A], () => f.A.getGuild(e)),
                 [n, i] = l.useState(),
                 [s, r] = l.useState(!1),
-                a = (0, p.ME)(t);
+                a = (0, A.ME)(t);
             return {
                 canSubmitAcceptance: (0, x.bG)(
                     [N.default],
@@ -121,7 +121,7 @@ function v(e) {
                     if (null != e && a) {
                         (r(!0), i(void 0));
                         try {
-                            await A.Bo(e);
+                            await p.Bo(e);
                         } catch (e) {
                             i(new E.A(e));
                         } finally {

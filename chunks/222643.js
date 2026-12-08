@@ -20,7 +20,7 @@ t.d(
                     skipForceHide: m = !1,
                 } = e,
                 g = l.useContext(c.vG),
-                [x, C] = l.useState(""),
+                [C, x] = l.useState(""),
                 [f, p] = l.useState(!1),
                 E = (0, s.bG)([o.Ay], () => o.Ay.callHeaderHeight),
                 I = l.useRef(null),
@@ -31,7 +31,7 @@ t.d(
             }),
                 l.useEffect(() => {
                     m ||
-                        (C(String(j.current)),
+                        (x(String(j.current)),
                         p(void 0 !== E && E < (I.current?.clientHeight ?? 300) + 24),
                         (j.current += 1));
                 }, [E, I, m]));
@@ -44,7 +44,7 @@ t.d(
                           position: "top",
                           align: "center",
                           spacing: 0,
-                          positionKey: x,
+                          positionKey: C,
                           nudgeAlignIntoViewport: h,
                           children: () =>
                               (0, i.jsx)("div", {

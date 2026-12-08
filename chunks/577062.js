@@ -19,21 +19,21 @@ t.d(
                     centerButton: h = !1,
                     awaitingRemote: m,
                     onMouseEnter: g,
-                    onMouseLeave: x,
-                    onClick: C,
+                    onMouseLeave: C,
+                    onClick: x,
                     ...f
                 } = e,
                 { parentAnalyticsLocation: p } = (0, r.Ay)(),
                 E = n || t || A,
                 I = h ? u.l : u.A,
                 j = (0, o.A)(n, t, A, m),
-                { events: v, play: N, Component: T } = (0, s.L)(E ? "unmute" : "mute"),
-                _ = t || A ? a.MicrophoneDenyIcon : T;
+                { events: v, play: N, Component: _ } = (0, s.L)(E ? "unmute" : "mute"),
+                T = t || A ? a.MicrophoneDenyIcon : _;
             return (
                 l.useEffect(() => () => N(), [N, E]),
                 (0, i.jsx)(I, {
                     ...f,
-                    iconComponent: _,
+                    iconComponent: T,
                     isTrayButton: !0,
                     caretColor: E ? "red" : "primaryDark",
                     caretAriaLabel: d.intl.string(d.t["+ybWO4"]),
@@ -43,10 +43,10 @@ t.d(
                         (g?.(e), v.onMouseEnter());
                     },
                     onMouseLeave: (e) => {
-                        (x?.(e), v.onMouseLeave());
+                        (C?.(e), v.onMouseLeave());
                     },
                     onClick: (e) => {
-                        (C?.(e), (0, c.XJ)(p, c.OP.MIC, n));
+                        (x?.(e), (0, c.XJ)(p, c.OP.MIC, n));
                     },
                 })
             );

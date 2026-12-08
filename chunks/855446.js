@@ -11,8 +11,8 @@ var i,
     h = t(821609),
     m = t(932413),
     g = t(849269),
-    x = t(881343),
-    C = t(697675),
+    C = t(881343),
+    x = t(697675),
     f = t(652215),
     p = t(792996),
     E = t(441386);
@@ -25,8 +25,8 @@ var v =
 function N(e) {
     let { context: n, activityItem: t, onClick: i, aspectRatio: a = 0, animatedDivClass: v, commandOrigin: N } = e,
         {
-            onActivityItemSelected: T,
-            imageBackground: _,
+            onActivityItemSelected: _,
+            imageBackground: T,
             activityAction: S,
             labelType: b,
         } = (0, g.Ay)({
@@ -49,7 +49,7 @@ function N(e) {
             () =>
                 (0, l.jsx)("div", {
                     className: E.Gz,
-                    children: (0, l.jsx)("div", { className: E.fC, children: (0, l.jsx)(C.A, { labelType: b }) }),
+                    children: (0, l.jsx)("div", { className: E.fC, children: (0, l.jsx)(x.A, { labelType: b }) }),
                 }),
             [b],
         ),
@@ -85,7 +85,7 @@ function N(e) {
             }
         }, [S]);
     return (0, l.jsx)(d.D, {
-        onClick: T,
+        onClick: _,
         onFocus: R,
         onBlur: D,
         onMouseEnter: R,
@@ -109,8 +109,8 @@ function N(e) {
                                     className: r()(e, E.LM, v, { [E.$g]: 0 === a, [E.J3]: 1 === a }),
                                     style: { transform: n.to([0, 1], [1, 1.05]).to((e) => `scale(${e})`) },
                                     children: [
-                                        (0, l.jsx)(x.A, {
-                                            imageBackground: _,
+                                        (0, l.jsx)(C.A, {
+                                            imageBackground: T,
                                             applicationName: t.application.name,
                                             imageClassName: E.jj,
                                             imageNotFoundClassName: E.v_,

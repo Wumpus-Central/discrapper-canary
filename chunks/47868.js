@@ -20,8 +20,8 @@ t.d(
                     icon: s,
                     title: m,
                     description: g,
-                    userCount: x,
-                    onClick: C,
+                    userCount: C,
+                    onClick: x,
                     highlight: f,
                     onDismiss: p,
                 } = e,
@@ -33,7 +33,7 @@ t.d(
                 );
             return (0, i.jsxs)(o.D, {
                 className: a()(h.kL, n, null != f && { [h.U6]: f }),
-                onClick: C,
+                onClick: x,
                 children: [
                     (0, i.jsx)("div", { className: a()(h.Kk, t), children: s }),
                     (0, i.jsxs)("div", {
@@ -46,7 +46,7 @@ t.d(
                                 className: h.mG,
                                 children: g,
                             }),
-                            null != x && x > 0
+                            null != C && C > 0
                                 ? (0, i.jsxs)(i.Fragment, {
                                       children: [
                                           (0, i.jsx)(u.E, {
@@ -59,7 +59,7 @@ t.d(
                                               variant: "body-xs/normal",
                                               color: "text-strong",
                                               className: h.mG,
-                                              children: A.intl.format(A.t.NywdIj, { count: x }),
+                                              children: A.intl.format(A.t.NywdIj, { count: C }),
                                           }),
                                       ],
                                   })

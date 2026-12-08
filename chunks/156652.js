@@ -20,7 +20,7 @@ function m(e) {
         } = e,
         h = s.useRef(null),
         { width: m, ref: g } = (0, c.Ay)(),
-        x = (0, u.bf)(m);
+        C = (0, u.bf)(m);
     return (0, l.jsx)(o.xp, {
         containerRef: h,
         children: (0, l.jsxs)("div", {
@@ -32,7 +32,7 @@ function m(e) {
                 (0, l.jsx)("div", { className: A.K1, children: t?.() }),
                 d?.(),
                 (0, l.jsx)(u.Ay.Provider, {
-                    value: x,
+                    value: C,
                     children: (0, l.jsxs)("div", {
                         className: A.q6,
                         ref: g,
@@ -63,7 +63,7 @@ t.d(
                 renderVoiceChannelEffects: u,
                 style: h,
                 hideControls: g = !1,
-                ...x
+                ...C
             } = e;
             return (0, l.jsxs)("div", {
                 className: r()(A.zr, { [A.N7]: a }),
@@ -73,7 +73,7 @@ t.d(
                 onMouseLeave: s,
                 onDoubleClick: t,
                 children: [
-                    !g && (0, l.jsx)(m, { ...x }),
+                    !g && (0, l.jsx)(m, { ...C }),
                     o,
                     null != n ? (0, l.jsx)(d.A, { size: "large", ...n }) : null,
                     c?.(),

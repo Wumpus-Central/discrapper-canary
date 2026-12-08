@@ -21,8 +21,8 @@ t.d(
                     channel: l,
                     exitFullScreen: m,
                     appContext: g,
-                    analyticsLocation: x,
-                    className: C,
+                    analyticsLocation: C,
+                    className: x,
                     size: f = "sm",
                 } = e,
                 p = l?.getGuildId(),
@@ -34,7 +34,7 @@ t.d(
             return (
                 null != n ? (v = h.intl.string(h.t["6VQaqd"])) : null != t && (v = h.intl.string(h.t["OzOM/q"])),
                 (0, i.jsx)("div", {
-                    className: C,
+                    className: x,
                     children: (0, i.jsx)(r.$, {
                         size: f,
                         variant: "secondary",
@@ -49,7 +49,7 @@ t.d(
                                     applicationId: t,
                                     appContext: g,
                                     exitFullScreen: m,
-                                    analyticsLocation: x,
+                                    analyticsLocation: C,
                                     guildScheduledEvent: j,
                                     source: A.PE1.STAGE_CHANNEL,
                                 }));

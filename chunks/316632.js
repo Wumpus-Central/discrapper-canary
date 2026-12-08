@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     Sp: "upsellBanner_KxXBlr",
     D7: "gradient_KxXBlr",
     BB: "light_KxXBlr",

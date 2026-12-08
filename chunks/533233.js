@@ -18,9 +18,9 @@ t.d(
                 h = (0, u.qT)(e.id),
                 m = (0, i.bG)([s.A], () => s.A.getGuild(e.guild_id), [e.guild_id]),
                 g = (0, i.bG)([a.A], () => a.A.can(c.QY, e), [e]),
-                x = m?.maxStageVideoChannelUsers ?? 0,
-                C = null != m && m.features.has(d.GuildFeatures.COMMUNITY);
-            return h && !n && g && !(!C && x > 300) && t + A >= x;
+                C = m?.maxStageVideoChannelUsers ?? 0,
+                x = null != m && m.features.has(d.GuildFeatures.COMMUNITY);
+            return h && !n && g && !(!x && C > 300) && t + A >= C;
         },
     },
 );

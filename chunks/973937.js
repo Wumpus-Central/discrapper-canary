@@ -16,7 +16,7 @@ t.d(
         A: function (e, n) {
             let t = (0, s.bG)([d.A], () => d.A.getSelectedParticipant(e), [e]),
                 { enabled: m } = (0, u.mf)({ guildId: n, location: "useGridViewItem" }),
-                { isGuildRoomVisible: g, isVideoOverlayVisible: x } = (0, s.cf)(
+                { isGuildRoomVisible: g, isVideoOverlayVisible: C } = (0, s.cf)(
                     [c.A],
                     () => ({
                         isGuildRoomVisible: c.A.isVisible(e),
@@ -24,15 +24,15 @@ t.d(
                     }),
                     [e],
                 ),
-                C = m && g,
-                f = C ? x : null == t,
+                x = m && g,
+                f = x ? C : null == t,
                 p = l.useCallback(() => {
-                    C
-                        ? (0, o.UV)(!x, e)
+                    x
+                        ? (0, o.UV)(!C, e)
                         : null != t
                           ? r.A.selectParticipant(e, null)
                           : r.A.selectParticipant(e, A.jd.AUTO);
-                }, [C, x, t, e]);
+                }, [x, C, t, e]);
             return (0, i.jsx)(a.sL, {
                 id: "call-grid-view",
                 label: h.intl.string(h.t["3jrUBj"]),

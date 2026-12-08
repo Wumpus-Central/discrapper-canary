@@ -11,8 +11,8 @@ var i = t(477900),
     h = t(807067),
     m = t(521588),
     g = t(688810),
-    x = t(975412),
-    C = t(384059),
+    C = t(975412),
+    x = t(384059),
     f = t(379848),
     p = t(267102),
     E = t(421773),
@@ -20,13 +20,13 @@ var i = t(477900),
     j = t(376086),
     v = t(652215),
     N = t(49999),
-    T = t(792996);
+    _ = t(792996);
 t.d(
     n,
     {},
     {
         K: function (e) {
-            let { channel: n, idle: t, whichPopoutIsOpen: _, setWhichPopoutIsOpen: S } = e,
+            let { channel: n, idle: t, whichPopoutIsOpen: T, setWhichPopoutIsOpen: S } = e,
                 b = (0, s.bG)([u.Ay], () => u.Ay.isLaunchingActivity()),
                 y = (0, A.et)(n.id),
                 O = (0, A.dL)(y),
@@ -46,29 +46,29 @@ t.d(
                 ),
                 B = (0, p.Us)() === v.BRT.POPOUT,
                 { parentAnalyticsLocation: w, newestAnalyticsLocation: H } = (0, g.Ay)(),
-                Y = l.useCallback(() => {
-                    ((0, C.XJ)(w, C.OP.ACTIVITY),
-                        (0, x.A)({
+                K = l.useCallback(() => {
+                    ((0, x.XJ)(w, x.OP.ACTIVITY),
+                        (0, C.A)({
                             context: null != n ? { type: "channel", channel: n } : { type: "contextless" },
                             openInPopout: B,
                             analyticsLocation: H,
                         }));
                 }, [n, B, H, w]),
-                K = R ? [] : [a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP],
-                z = l.useRef(!1),
-                F = l.useRef(null);
+                Y = R ? [] : [a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP],
+                F = l.useRef(!1),
+                z = l.useRef(null);
             return (0, i.jsx)(f.Ay, {
-                contentTypes: K,
+                contentTypes: Y,
                 children: (e) => {
                     let { visibleContent: l, markAsDismissed: s } = e,
                         c = l === a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP && !t && !D;
                     return (
-                        z.current && !c && s(N.i.AUTO_DISMISS),
-                        z.current !== c && (z.current = c),
+                        F.current && !c && s(N.i.AUTO_DISMISS),
+                        F.current !== c && (F.current = c),
                         (0, i.jsx)(r.Y, {
-                            targetElementRef: F,
+                            targetElementRef: z,
                             fixed: !0,
-                            shouldShow: D && (_ === j.P.ACTIVITY || null == _),
+                            shouldShow: D && (T === j.P.ACTIVITY || null == T),
                             animation: r.Y.Animation.FADE,
                             animationPosition: "top",
                             position: "top",
@@ -102,18 +102,18 @@ t.d(
                                         return (0, i.jsxs)(i.Fragment, {
                                             children: [
                                                 (0, i.jsx)(o.m, {
-                                                    text: T.intl.string(T.t.P8vmUv),
+                                                    text: _.intl.string(_.t.P8vmUv),
                                                     forceOpen: !0,
                                                     shouldShow: c,
                                                     children: (0, i.jsx)("div", {
-                                                        ref: F,
+                                                        ref: z,
                                                         children: (0, i.jsx)(I.A, {
                                                             disabled: R,
                                                             "aria-label": O,
                                                             label: U ? void 0 : O,
                                                             isActivityActive: k,
                                                             onClick: () => {
-                                                                (Y(),
+                                                                (K(),
                                                                     l ===
                                                                         a.M
                                                                             .VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP &&
