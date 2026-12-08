@@ -343,6 +343,19 @@
     background-color: ButtonFace
 }
 
+.hostedFloating_FJ99sr {
+    height: 100%;
+    max-height: 100%;
+    max-width: 100%;
+    min-height: 0;
+    min-width: 0;
+    width: 100%
+}
+
+.hostedVideo_FJ99sr {
+    overflow: clip
+}
+
 .cover_ifLhOx {
     align-items: center;
     display: flex;
@@ -462,4 +475,4 @@
     opacity: 1
 }
 
-/*# sourceMappingURL=375724.c3be17a6e5ee3d3b.css.map*/
+/*# sourceMappingURL=375724.e5c7c71376c323c7.css.map*/

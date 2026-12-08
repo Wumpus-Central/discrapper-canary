@@ -95,4 +95,6 @@ e.exports = {
     m5: "endScreenCtaTitle_hFq1lM",
     s$: "endScreenCtaSubtitle_hFq1lM",
     uU: "endScreenCtaBtn_hFq1lM",
+    YN: "hostedFloating_hFq1lM",
+    D$: "hostedVideo_hFq1lM",
 };

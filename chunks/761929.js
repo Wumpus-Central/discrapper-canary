@@ -7,7 +7,7 @@ var l,
         (l[(l.HORIZONTAL_LEFT = 2)] = "HORIZONTAL_LEFT"),
         (l[(l.HORIZONTAL_RIGHT = 3)] = "HORIZONTAL_RIGHT"),
         l);
-function u(e) {
+function o(e) {
     return +(2 === e || 3 === e);
 }
 n.d(
@@ -20,7 +20,7 @@ n.d(
                     resizableDomNodeRef: n,
                     maxDimension: l,
                     minDimension: a,
-                    onElementResize: o,
+                    onElementResize: u,
                     onElementResizeStart: s,
                     onElementResizeEnd: c,
                     throttleDuration: f = 300,
@@ -37,7 +37,7 @@ n.d(
                 r.useLayoutEffect(() => {
                     if (!g || null == n.current) return;
                     function e(e) {
-                        let t = 1 === u(p) ? e.screenX : e.screenY,
+                        let t = 1 === o(p) ? e.screenX : e.screenY,
                             n = 0 === p || 2 === p,
                             l = (t - v.current) * (n ? -1 : 1);
                         return w.current + l;
@@ -45,39 +45,45 @@ n.d(
                     function t(e) {
                         return h(e, a ?? 0, l ?? e);
                     }
-                    let r = null != o ? (0, i.throttle)(o, f) : null,
-                        x = 1 === u(p) ? "width" : "height",
+                    let r = null != u ? (0, i.throttle)(u, f) : null,
+                        x = 1 === o(p) ? "width" : "height",
                         L =
                             m ??
                             ((e) => {
                                 null != n.current && (n.current.style[x] = `${e}px`);
-                            });
-                    function T(l) {
+                            }),
+                        T = null;
+                    function C(l) {
                         if (null == n.current) return null;
+                        T = l;
                         let i = e(l),
                             a = t(i);
                         (L(a), E.current || ((E.current = !0), s?.(a)), r?.(a, i));
                     }
-                    function C(n) {
+                    function N(n) {
                         y(!1);
-                        let l = e(n),
+                        let l = "pointercancel" === n.type ? (null != T ? e(T) : w.current) : e(n),
                             r = t(l);
-                        (L(r), o?.(r, l), c?.(r), (E.current = !1));
+                        (L(r), u?.(r, l), c?.(r), (E.current = !1));
                     }
-                    let N = d ? "pointerup" : "mouseup",
-                        R = d ? "pointermove" : "mousemove",
-                        A = n.current.ownerDocument;
+                    let R = d ? "pointerup" : "mouseup",
+                        A = d ? "pointermove" : "mousemove",
+                        S = n.current.ownerDocument;
                     return (
-                        A.addEventListener(N, C),
-                        A.addEventListener(R, T),
+                        S.addEventListener(R, N),
+                        S.addEventListener(A, C),
+                        d && S.addEventListener("pointercancel", N),
                         () => {
-                            (A.removeEventListener(N, C), A.removeEventListener(R, T), r?.cancel());
+                            (S.removeEventListener(R, N),
+                                S.removeEventListener(A, C),
+                                d && S.removeEventListener("pointercancel", N),
+                                r?.cancel());
                         }
                     );
-                }, [g, o, a, l, p, n, f, c, d, h, s, m]),
+                }, [g, u, a, l, p, n, f, c, d, h, s, m]),
                 r.useCallback(
                     (e) => {
-                        let t = 1 === u(p);
+                        let t = 1 === o(p);
                         (null != n.current && (w.current = t ? n.current.offsetWidth : n.current.offsetHeight),
                             (v.current = t ? e.screenX : e.screenY),
                             y(!0));

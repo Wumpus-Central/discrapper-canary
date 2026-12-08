@@ -43,4 +43,5 @@ e.exports = {
     gT: "spoilerAttachment_XyW1ZT hiddenAttachment_XyW1ZT",
     We: "hiddenExplicitAttachment_XyW1ZT hiddenAttachment_XyW1ZT",
     Jl: "contentPlaceholder_XyW1ZT",
+    yx: "mediaPipFloating_XyW1ZT",
 };

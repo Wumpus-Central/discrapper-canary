@@ -33,6 +33,16 @@ n.d(
     t,
     {},
     {
+        UE: function () {
+            let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : document;
+            return (
+                e.fullscreenElement ??
+                e.webkitFullscreenElement ??
+                e.mozFullScreenElement ??
+                e.msFullscreenElement ??
+                null
+            );
+        },
         Ub: r,
         Wb: s,
         _U: a,

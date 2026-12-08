@@ -191,8 +191,8 @@ async function R(e, t, n) {
         f.A.launchGame({ applicationId: i.id, branchId: t?.branchId })
     );
 }
-var L = n(568004),
-    y = n(227841),
+var y = n(568004),
+    L = n(227841),
     b = n(659096),
     D = n(966846),
     v = n(293066),
@@ -207,11 +207,11 @@ function M(e, t, a, s, l) {
                   n.e(545666),
                   n.e(329477),
                   n.e(508702),
-                  n.e(990189),
                   n.e(44561),
                   n.e(253729),
                   n.e(490028),
                   n.e(234236),
+                  n.e(990189),
                   n.e(76705),
                   n.e(652753),
                   n.e(55938),
@@ -230,20 +230,20 @@ function M(e, t, a, s, l) {
 function U(e, t, n) {
     let i = h.A.getApplication(e);
     if (null == i) return;
-    let r = L.A.getTargetBuildId(i.id, t),
-        a = L.A.getTargetManifests(i.id, t);
+    let r = y.A.getTargetBuildId(i.id, t),
+        a = y.A.getTargetManifests(i.id, t);
     null != r && null != a && null != M && M(i, t, r, a, n);
 }
 function w(e, t) {
     let n = h.A.getApplication(e);
-    if (null != n) return i.K3(n, t, L.A.getTargetBuildId(n.id, t), L.A.getTargetManifests(n.id, t));
+    if (null != n) return i.K3(n, t, y.A.getTargetBuildId(n.id, t), y.A.getTargetManifests(n.id, t));
 }
 function G(e, t, n) {
     let r = h.A.getApplication(e);
     if (null != r) return i.qv(r, t, n);
 }
 function x(e, t) {
-    let n = (0, y.F)(e, b.A, D.A),
+    let n = (0, L.F)(e, b.A, D.A),
         { analyticsParams: i } = t;
     switch (n) {
         case g.Hf6.PLAY:

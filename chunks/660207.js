@@ -1,7 +1,8 @@
 r.r(t);
-var u = r(477900),
-    n = r(582128),
-    s = r(76788);
+var n = r(477900),
+    u = r(582128),
+    s = r(892414),
+    a = r(76788);
 r.d(
     t,
     {},
@@ -11,85 +12,97 @@ r.d(
                     className: t,
                     src: r,
                     playing: d,
-                    preload: a = "",
-                    onEnded: l,
-                    onLoadedMetadata: f,
-                    onError: i,
+                    preload: l = "",
+                    onEnded: f,
+                    onLoadedMetadata: i,
+                    onError: o,
                     muted: c,
-                    volume: o,
-                    playbackRate: v,
+                    volume: v,
+                    playbackRate: p,
                     ref: E,
                 } = e,
-                p = n.useRef(null),
-                [m] = n.useState(() => {
-                    let e = new s.A.OGVPlayer();
-                    return ((e.preload = a), (e.controls = !1), e);
+                m = u.useContext(s.zR),
+                L = u.useRef(null),
+                [h] = u.useState(() => {
+                    let e = new a.A.OGVPlayer();
+                    return ((e.preload = l), (e.controls = !1), e);
                 });
             return (
-                n.useImperativeHandle(E, () => m, [m]),
-                n.useEffect(() => {
-                    let e = p.current;
-                    if (null != m && null != e)
+                u.useEffect(() => {
+                    if (null == m) return;
+                    let e = () => m.playback(h, !0),
+                        t = () => m.playback(h, !1);
+                    for (let r of (h.addEventListener("playing", e), ["pause", "ended", "error"]))
+                        h.addEventListener(r, t);
+                    return () => {
+                        for (let r of (h.removeEventListener("playing", e), ["pause", "ended", "error"]))
+                            h.removeEventListener(r, t);
+                    };
+                }, [m, h]),
+                u.useImperativeHandle(E, () => h, [h]),
+                u.useEffect(() => {
+                    let e = L.current;
+                    if (null != h && null != e)
                         return (
-                            e.appendChild(m),
+                            e.appendChild(h),
                             () => {
-                                e.removeChild(m);
+                                e.removeChild(h);
                             }
                         );
-                }, [m]),
-                n.useEffect(() => {
-                    m.src = r;
-                }, [m, r]),
-                n.useEffect(() => {
-                    m.preload = a;
-                }, [m, a]),
-                n.useEffect(() => {
+                }, [h]),
+                u.useEffect(() => {
+                    h.src = r;
+                }, [h, r]),
+                u.useEffect(() => {
+                    h.preload = l;
+                }, [h, l]),
+                u.useEffect(() => {
                     void 0 !== d &&
                         (d
                             ? setTimeout(() => {
-                                  m.play();
+                                  h.play();
                               }, 0)
                             : setTimeout(() => {
-                                  m.pause();
+                                  h.pause();
                               }, 0));
-                }, [r, m, d]),
-                n.useEffect(() => {
-                    void 0 !== c && (m.muted = c);
-                }, [m, c]),
-                n.useEffect(() => {
-                    void 0 !== o && (m.volume = o);
-                }, [m, o]),
-                n.useEffect(() => {
-                    null != v && (m.playbackRate = v);
-                }, [m, v]),
-                n.useEffect(() => {
-                    if (null != l)
-                        return (
-                            m.addEventListener("ended", l),
-                            () => {
-                                m.removeEventListener("ended", l);
-                            }
-                        );
-                }, [m, l]),
-                n.useEffect(() => {
+                }, [r, h, d]),
+                u.useEffect(() => {
+                    void 0 !== c && (h.muted = c);
+                }, [h, c]),
+                u.useEffect(() => {
+                    void 0 !== v && (h.volume = v);
+                }, [h, v]),
+                u.useEffect(() => {
+                    null != p && (h.playbackRate = p);
+                }, [h, p]),
+                u.useEffect(() => {
                     if (null != f)
                         return (
-                            m.addEventListener("loadedmetadata", f),
+                            h.addEventListener("ended", f),
                             () => {
-                                m.removeEventListener("loadedmetadata", f);
+                                h.removeEventListener("ended", f);
                             }
                         );
-                }, [m, f]),
-                n.useEffect(() => {
+                }, [h, f]),
+                u.useEffect(() => {
                     if (null != i)
                         return (
-                            m.addEventListener("error", i),
+                            h.addEventListener("loadedmetadata", i),
                             () => {
-                                m.removeEventListener("error", i);
+                                h.removeEventListener("loadedmetadata", i);
                             }
                         );
-                }, [m, i]),
-                (0, u.jsx)("div", { ref: p, className: t })
+                }, [h, i]),
+                u.useEffect(() => {
+                    if (null != o)
+                        return (
+                            h.addEventListener("error", o),
+                            () => {
+                                h.removeEventListener("error", o);
+                            }
+                        );
+                }, [h, o]),
+                (0, n.jsx)("div", { ref: L, className: t })
             );
         },
     },

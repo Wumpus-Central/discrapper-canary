@@ -1,5 +1,5 @@
 (n.d(t, {
-    OAuth2AuthorizeModal: () => e4,
+    OAuth2AuthorizeModal: () => e7,
     k: () => e5,
     getOAuth2AuthorizeProps: () => tr,
     openOAuth2Modal: () => ti,
@@ -34,8 +34,8 @@ var i = n(477900),
     C = n(708988),
     O = n(192308),
     R = n(73153),
-    L = n(830215),
-    y = n(803306),
+    y = n(830215),
+    L = n(803306),
     b = n(736653),
     D = n(573648),
     v = n(149468),
@@ -186,7 +186,7 @@ var eT = n(214947),
     eC = n(625903),
     eO = n(975571),
     eR = n(441945);
-function eL(e) {
+function ey(e) {
     let t,
         { application: n, accountScopes: r } = e,
         a = [],
@@ -240,12 +240,12 @@ function eL(e) {
                   null != t ? (0, i.jsx)(T.D, { variant: "heading-xs/medium", className: eR.a9, children: t }) : null,
                   a.map((e, t) => {
                       let { icon: n, text: r } = e;
-                      return (0, i.jsx)(ey, { icon: n, text: r }, t);
+                      return (0, i.jsx)(eL, { icon: n, text: r }, t);
                   }),
               ],
           });
 }
-function ey(e) {
+function eL(e) {
     let { icon: t, text: n } = e;
     return (0, i.jsxs)("div", {
         className: eR.f_,
@@ -634,7 +634,7 @@ let e6 = (0, F.Fe)({
             n.e(880150),
             n.e(490743),
             n.e(428643),
-            n.e(398384),
+            n.e(251400),
             n.e(630290),
             n.e(228550),
             n.e(60002),
@@ -687,7 +687,6 @@ let e6 = (0, F.Fe)({
             n.e(508702),
             n.e(188941),
             n.e(397270),
-            n.e(990189),
             n.e(300699),
             n.e(543039),
             n.e(44561),
@@ -701,6 +700,7 @@ let e6 = (0, F.Fe)({
             n.e(776195),
             n.e(620506),
             n.e(827708),
+            n.e(990189),
             n.e(221825),
             n.e(143613),
             n.e(266900),
@@ -892,7 +892,7 @@ function e5() {
     }
     return (0, i.jsx)(eZ.$, {
         removeChildWrapper: !0,
-        children: (0, i.jsx)(e4, {
+        children: (0, i.jsx)(e7, {
             transitionState: I.i.ENTERED,
             ...t,
             showLogout: !0,
@@ -901,7 +901,7 @@ function e5() {
         }),
     });
 }
-function e4(e) {
+function e7(e) {
     let {
             label: t,
             title: n,
@@ -943,7 +943,7 @@ function e4(e) {
         children: (0, i.jsx)(W.A, { className: e3.dx, obscured: !0 === A, children: f }),
     });
 }
-function e7(e) {
+function e4(e) {
     let { clientId: t, platformType: n, platformName: a } = e,
         s = (0, f.bG)([U.A], () => U.A.getApplication(t), [t]),
         l = (0, f.bG)([$.default, X.default], () => (null != $.default.getId() ? X.default.getCurrentUser() : null)),
@@ -1088,13 +1088,13 @@ function te(e) {
         ef = (0, l.zy)(),
         eh = (0, f.bG)([V.A], () => V.A.hasLoadedExperiments);
     r.useEffect(() => {
-        $.default.isAuthenticated() && !eh && L.A.getExperiments();
+        $.default.isAuthenticated() && !eh && y.A.getExperiments();
     }, [eh]);
     let [eI, ep] = r.useState(null),
         [eg, eT] = r.useState(null),
         [eS, eN] = r.useState(null),
         [eC, eO] = r.useState(!1),
-        [eR, ey] = r.useState(!1),
+        [eR, eL] = r.useState(!1),
         eb = eI?.guilds,
         [eD, ev] = r.useState(U ?? null),
         [eP, eM] = r.useState(x ?? null),
@@ -1123,13 +1123,13 @@ function te(e) {
         }, [eq?.scopes, b, e$]),
         e2 = r.useMemo(() => (e$ ? E.iu(eq?.permissions ?? 0) : P) ?? Q.x3, [eq?.permissions, P, e$]),
         e5 = r.useRef(!1),
-        [e4, te] = r.useState(ed ?? []),
+        [e7, te] = r.useState(ed ?? []),
         [tt, tn] = r.useState(null != ed && ed.length > 0);
     ((0, d.Ay)(() => {
         let e = $.default.getAnalyticsToken();
         null != e
             ? R.h.dispatch({ type: "SET_ANALYTICS_TOKEN", analyticsToken: e, userId: $.default.getId() })
-            : (0, y.rQ)({ withAnalyticsToken: !0 }).catch(et.tEg);
+            : (0, L.rQ)({ withAnalyticsToken: !0 }).catch(et.tEg);
     }),
         r.useEffect(() => {
             if (!e5.current && null == ed) {
@@ -1176,7 +1176,7 @@ function te(e) {
                         guildId: eY === u.b.GUILD_INSTALL && null != eD ? eD : void 0,
                         channelId: eY === u.b.GUILD_INSTALL && null != eP ? eP : void 0,
                     });
-                    if ((e && (await (0, w.Yx)(A, e4)), null != q))
+                    if ((e && (await (0, w.Yx)(A, e7)), null != q))
                         (q({ application: eI?.application, location: n.location, guild: eW, scopes: eQ, canceled: t }),
                             eo?.());
                     else if (null != n.location) {
@@ -1194,7 +1194,7 @@ function te(e) {
                         eO(!1));
                 }
             },
-            [ee, q, eI?.application, eW, eo, A, eQ, h, I, p, m, T, S, e2, ew, eD, eY, eE, eP, e4],
+            [ee, q, eI?.application, eW, eo, A, eQ, h, I, p, m, T, S, e2, ew, eD, eY, eE, eP, e7],
         ),
         ta = r.useRef(!1),
         ts = r.useCallback(async () => {
@@ -1292,7 +1292,7 @@ function te(e) {
                     : ts();
         }, [tt, ts, eQ, e2, eY, eI, eS]));
     let td = r.useCallback((e) => {
-            e && ey(!0);
+            e && eL(!0);
         }, []),
         tc = (0, o.K)(td);
     if (eS instanceof Error)
@@ -1326,7 +1326,7 @@ function te(e) {
         case null:
             return { label: en.intl.string(en.t.ZTNur7), body: (0, i.jsx)(e9, {}) };
         case "CONNECT_ACCOUNT":
-            ((t = (0, i.jsx)(e7, { clientId: A, platformType: eE, platformName: tu })),
+            ((t = (0, i.jsx)(e4, { clientId: A, platformType: eE, platformName: tu })),
                 (tA = !1),
                 (tf = !1),
                 (th = !1),
@@ -1364,7 +1364,7 @@ function te(e) {
                             connectedAccount: ex,
                             applicationName: eI.application.name,
                         }),
-                    (0, i.jsx)(eL, { application: eI.application, accountScopes: eZ }),
+                    (0, i.jsx)(ey, { application: eI.application, accountScopes: eZ }),
                     (0, i.jsx)(eU, {
                         application: eI.application,
                         accountScopes: eZ,
@@ -1420,7 +1420,7 @@ function te(e) {
                 (0, i.jsx)(em, {
                     application: eI.application,
                     scopes: eQ,
-                    disclosures: e4,
+                    disclosures: e7,
                     redirectUri: eI.redirect_uri ?? null,
                     approximateGuildCount: void 0 !== e ? e : null,
                     isEmbeddedFlow: W,
@@ -1500,7 +1500,7 @@ function tn(e, t) {
     (0, H._9)() ? B.A.openCreateGuildModal({ onSuccess: (n) => ti({ ...e, guildId: n }, t) }) : ti(e, t);
 }
 function ti(e, t) {
-    (0, O.qf)((t) => (0, i.jsx)(e4, { ...t, ...e, callback: tt.bind(null, e) }), { onCloseCallback: t });
+    (0, O.qf)((t) => (0, i.jsx)(e7, { ...t, ...e, callback: tt.bind(null, e) }), { onCloseCallback: t });
 }
 function tr(e) {
     let { hostname: t = "", host: n, pathname: i, search: r } = J.A.toURLSafe(e) ?? {};

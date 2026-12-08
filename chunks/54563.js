@@ -1,4 +1,4 @@
-n.d(t, { A: () => ey });
+n.d(t, { A: () => eT });
 var i = n(477900),
     l = n(582128),
     r = n(503698),
@@ -8,38 +8,39 @@ var i = n(477900),
     u = n(855986),
     c = n(821609),
     d = n(633861),
-    m = n(413599),
-    f = n(683574);
+    m = n(892414),
+    f = n(413599),
+    p = n(683574);
 n(938796);
-var p = n(156150),
-    h = n(665260),
-    g = n(683063),
-    A = n(265872),
+var h = n(156150),
+    g = n(665260),
+    A = n(683063),
+    x = n(265872),
     E = n(460905),
     v = n(110384),
-    x = n(939249),
-    C = n(834730),
-    _ = n(138399),
-    b = n(565645),
-    y = n(822123),
-    T = n(298737),
-    S = n(73153),
-    I = n(95701),
-    j = n(596344),
-    N = n(652215);
-let R = (0, u.UT)(j.A, {
+    C = n(939249),
+    _ = n(834730),
+    b = n(138399),
+    y = n(565645),
+    T = n(822123),
+    S = n(298737),
+    I = n(73153),
+    j = n(95701),
+    N = n(596344),
+    R = n(652215);
+let O = (0, u.UT)(N.A, {
     getQueryId: (e, t, n, i, l) => (null != n && null != t && null != i && l ? e.id : null),
-    get: (e) => (j.A.isReady(e.id) ? j.A.getMessages(e.id) : null),
+    get: (e) => (N.A.isReady(e.id) ? N.A.getMessages(e.id) : null),
     load: async (e, t, n, i) => {
         if (null == n || null == t) return;
         let l = e.id;
-        (await _.A.fetchMessages({ channelId: l, limit: 100 }),
-            await S.h.dispatch({
+        (await b.A.fetchMessages({ channelId: l, limit: 100 }),
+            await I.h.dispatch({
                 type: "THREAD_CREATE",
-                channel: new I.Lt({
+                channel: new j.Lt({
                     id: l,
                     parent_id: t,
-                    type: N.rbe.MEDIA_THREAD,
+                    type: R.rbe.MEDIA_THREAD,
                     name: e.title ?? "",
                     guild_id: n ?? "null",
                     ownerId: i,
@@ -48,31 +49,31 @@ let R = (0, u.UT)(j.A, {
                 messageId: e.id,
             }));
     },
-    getIsLoading: (e) => j.A.isLoadingMessages(e.id),
+    getIsLoading: (e) => N.A.isLoadingMessages(e.id),
 });
-var O = n(451909),
-    M = n(118517),
-    P = n(747926),
-    k = n(46653),
-    L = n(734057),
-    D = n(188567),
-    w = n(475815);
-let U = (0, n(945810).mj)({
+var M = n(451909),
+    P = n(118517),
+    k = n(747926),
+    L = n(46653),
+    D = n(734057),
+    w = n(188567),
+    U = n(475815);
+let G = (0, n(945810).mj)({
     kind: "user",
     name: "2026-05-clips-media-comments",
     defaultConfig: { enableMediaComments: !1 },
     variations: { 1: { enableMediaComments: !0 } },
 });
-var G = n(307731),
-    F = n(381941),
-    B = n(636107),
-    V = n(792996),
-    H = n(455871);
-function W(e, t) {
+var F = n(307731),
+    B = n(381941),
+    V = n(636107),
+    H = n(792996),
+    W = n(455871);
+function z(e, t) {
     let n = t?.current?.currentTime;
     return null == n ? { attachment_id: e, timestamp: 0 } : { attachment_id: e, timestamp: Math.floor(1e3 * n) };
 }
-function z(e) {
+function K(e) {
     let {
             controlBarAnimationSpring: t,
             attachment: n,
@@ -83,21 +84,21 @@ function z(e) {
             containerWidth: d,
         } = e,
         m = n.id,
-        S = (0, y.QZ)(o),
+        f = (0, T.QZ)(o),
         I = null != d && d < 460,
-        z = S.slice(0, I ? 2 : 3),
-        Y = (0, u.bG)([j.A], () => j.A.getMessage(r, s), [r, s]),
-        q = (0, u.bG)([L.A], () => L.A.getChannel(r), [r]),
-        Q = (0, u.bG)([L.A], () => L.A.getChannel(m), [m]),
-        { enableMediaComments: $ } = U.useConfig({ location: "ClipEmbedMediaMentionBar" }),
-        { activeLayer: X, videoRef: Z } = (0, f.X$)(),
-        J = (0, h.Lt)(n.flags ?? 0, N.sbO.HAS_TIMELINE_COMMENTS),
-        { data: ee } = R(n, r, o, Y?.author.id, $ && J),
+        j = f.slice(0, I ? 2 : 3),
+        K = (0, u.bG)([N.A], () => N.A.getMessage(r, s), [r, s]),
+        q = (0, u.bG)([D.A], () => D.A.getChannel(r), [r]),
+        Q = (0, u.bG)([D.A], () => D.A.getChannel(m), [m]),
+        { enableMediaComments: $ } = G.useConfig({ location: "ClipEmbedMediaMentionBar" }),
+        { activeLayer: X, videoRef: Z } = (0, p.X$)(),
+        J = (0, g.Lt)(n.flags ?? 0, R.sbO.HAS_TIMELINE_COMMENTS),
+        { data: ee } = O(n, r, o, K?.author.id, $ && J),
         et = l.useRef(null);
     function en(e, t) {
         (e?.stopPropagation(),
             (function (e) {
-                if (null == q || null == Y || null == s || null == Z?.current?.currentTime) return;
+                if (null == q || null == K || null == s || null == Z?.current?.currentTime) return;
                 let t =
                         null != e.id
                             ? !0 === e.animated
@@ -106,43 +107,43 @@ function z(e) {
                             : "surrogates" in e && null != e.surrogates
                               ? e.surrogates
                               : e.name,
-                    n = Y.author.id === k.default.getId();
-                _.A.sendMessage(q.id, O.Ay.parse(q, t), !1, {
-                    location: F.Hx.MEDIA_MENTION,
+                    n = K.author.id === L.default.getId();
+                b.A.sendMessage(q.id, M.Ay.parse(q, t), !1, {
+                    location: B.Hx.MEDIA_MENTION,
                     doNotScroll: !0,
                     messageReference: { channel_id: q.id, guild_id: q.getGuildId() ?? void 0, message_id: s },
                     allowedMentions: { replied_user: !n },
-                    mediaMention: W(m, Z),
+                    mediaMention: z(m, Z),
                 });
             })(t));
     }
     let ei = ee?.length ?? 0;
     if (!$ || null == q || null == s) return null;
-    let el = V.intl.formatToPlainString(B.default.OYDyt2, { count: ei });
-    return (0, i.jsxs)(p.animated.div, {
-        className: a()(H.M0, { [H.pd]: c }),
+    let el = H.intl.formatToPlainString(V.default.OYDyt2, { count: ei });
+    return (0, i.jsxs)(h.animated.div, {
+        className: a()(W.M0, { [W.pd]: c }),
         inert: c,
         style: {
-            opacity: (0, p.to)(t.to({ range: [0, 1], output: [0, 1] }), (e) => (c ? 0 : `${e}`)),
-            transform: (0, p.to)(
+            opacity: (0, h.to)(t.to({ range: [0, 1], output: [0, 1] }), (e) => (c ? 0 : `${e}`)),
+            transform: (0, h.to)(
                 [t.to({ range: [0, 1], output: [50, 0] })],
                 (e) => `translateY(${e}px) translateX(-50%)`,
             ),
         },
         children: [
             (0, i.jsx)("div", {
-                className: H.gm,
-                children: z.map((e) =>
+                className: W.gm,
+                children: j.map((e) =>
                     (0, i.jsx)(
-                        g.u,
+                        A.u,
                         {
-                            title: V.intl.formatToPlainString(B.default["CZCvn+"], { emoji: e.name }),
-                            body: V.intl.string(B.default.wQFVGI),
+                            title: H.intl.formatToPlainString(V.default["CZCvn+"], { emoji: e.name }),
+                            body: H.intl.string(V.default.wQFVGI),
                             children: (0, i.jsx)("button", {
                                 type: "button",
-                                className: H.x6,
+                                className: W.x6,
                                 onClick: (t) => en(t, e),
-                                children: (0, i.jsx)(b.A, {
+                                children: (0, i.jsx)(y.A, {
                                     emojiId: e.id,
                                     emojiName: null != e.id ? e.name : e.surrogates,
                                     shouldAnimate: !1,
@@ -155,18 +156,18 @@ function z(e) {
                     ),
                 ),
             }),
-            (0, i.jsx)(K, {}),
-            (0, i.jsx)(A.Y, {
+            (0, i.jsx)(Y, {}),
+            (0, i.jsx)(x.Y, {
                 layerContext: X,
                 targetElementRef: et,
                 renderPopout: (e) => {
                     let { closePopout: t } = e;
-                    return (0, i.jsx)(T.A, {
+                    return (0, i.jsx)(S.A, {
                         location: "clip_media_mention",
                         channel: q,
                         closePopout: t,
                         messageId: s,
-                        pickerIntention: G.EmojiIntention.CHAT,
+                        pickerIntention: F.EmojiIntention.CHAT,
                         onSelectEmoji: (e) => {
                             let { emoji: n } = e;
                             null != n && (en(void 0, n), t());
@@ -177,37 +178,37 @@ function z(e) {
                 align: "center",
                 clickTrap: !0,
                 children: (e) =>
-                    (0, i.jsx)(g.u, {
-                        title: V.intl.string(B.default["ZEs/pI"]),
-                        body: V.intl.string(B.default.K8Khlc),
+                    (0, i.jsx)(A.u, {
+                        title: H.intl.string(V.default["ZEs/pI"]),
+                        body: H.intl.string(V.default.K8Khlc),
                         targetElementRef: et,
                         children: (0, i.jsx)("button", {
                             ...e,
                             ref: et,
                             type: "button",
-                            className: H.x6,
+                            className: W.x6,
                             children: (0, i.jsx)(E.ReactionIcon, { size: "sm" }),
                         }),
                     }),
             }),
-            (0, i.jsx)(g.u, {
-                title: V.intl.string(B.default.y2TE38),
-                body: V.intl.string(B.default.c3OIMS),
+            (0, i.jsx)(A.u, {
+                title: H.intl.string(V.default.y2TE38),
+                body: H.intl.string(V.default.c3OIMS),
                 children: (0, i.jsx)("button", {
                     type: "button",
-                    className: H.x6,
+                    className: W.x6,
                     onClick: function (e) {
-                        if ((e.stopPropagation(), null == q || null == Y || null == Z?.current?.currentTime)) return;
-                        w._U(Z.current) && w.sP(Z.current);
-                        let t = Y.author.id === k.default.getId();
-                        ((0, M.Yf)({
+                        if ((e.stopPropagation(), null == q || null == K || null == Z?.current?.currentTime)) return;
+                        U._U(Z.current) && U.sP(Z.current);
+                        let t = K.author.id === L.default.getId();
+                        ((0, P.Yf)({
                             channel: q,
-                            message: Y,
+                            message: K,
                             shouldMention: !e.shiftKey && !t,
                             showMentionToggle: !q.isPrivate() && !t,
-                            mediaMention: W(m, Z),
+                            mediaMention: z(m, Z),
                         }),
-                            D._.dispatch(N.jej.FOCUS_CHANNEL_TEXT_AREA, { channelId: q.id }));
+                            w._.dispatch(R.jej.FOCUS_CHANNEL_TEXT_AREA, { channelId: q.id }));
                     },
                     children: (0, i.jsx)(v.ArrowAngleLeftUpIcon, { size: "sm" }),
                 }),
@@ -216,15 +217,15 @@ function z(e) {
                 !I &&
                 (0, i.jsxs)(i.Fragment, {
                     children: [
-                        (0, i.jsx)(K, {}),
-                        (0, i.jsx)(x.D, {
-                            className: H.jC,
+                        (0, i.jsx)(Y, {}),
+                        (0, i.jsx)(C.D, {
+                            className: W.jC,
                             tag: "span",
                             onClick: function (e) {
-                                (e.stopPropagation(), null != Q && (w._U(Z.current) && w.sP(Z.current), (0, P.JA)(Q)));
+                                (e.stopPropagation(), null != Q && (U._U(Z.current) && U.sP(Z.current), (0, k.JA)(Q)));
                             },
                             "aria-label": el,
-                            children: (0, i.jsx)(C.E, {
+                            children: (0, i.jsx)(_.E, {
                                 variant: "body-sm/semibold",
                                 color: "text-link",
                                 lineClamp: 1,
@@ -236,23 +237,23 @@ function z(e) {
         ],
     });
 }
-function K() {
-    return (0, i.jsx)("div", { className: H.yF });
+function Y() {
+    return (0, i.jsx)("div", { className: W.yF });
 }
-var Y = n(555115),
-    q = n(717421),
-    Q = n(534890),
-    $ = n(646514),
-    X = n(97808),
-    Z = n(778712),
-    J = n(7584);
-let ee = /^<(a)?:(\w+):(\d+)>$/;
-var et = n(538355),
-    en = n(466491);
-function ei(e) {
+var q = n(555115),
+    Q = n(717421),
+    $ = n(534890),
+    X = n(646514),
+    Z = n(97808),
+    J = n(778712),
+    ee = n(7584);
+let et = /^<(a)?:(\w+):(\d+)>$/;
+var en = n(538355),
+    ei = n(466491);
+function el(e) {
     return { opacity: e ? 1 : 0.4, width: `${e ? 20 : 12}px`, height: `${e ? 20 : 12}px` };
 }
-function el(e) {
+function er(e) {
     let {
             controlBarAnimationSpring: t,
             attachment: n,
@@ -262,34 +263,34 @@ function el(e) {
             messageId: o,
             hidden: c = !1,
         } = e,
-        { enableMediaComments: d } = U.useConfig({ location: "ClipEmbedMediaMentionTimeline" }),
-        m = (0, h.Lt)(n.flags ?? 0, N.sbO.HAS_TIMELINE_COMMENTS),
-        { isActive: g, isControlBarExpanded: A } = (0, f.X$)(),
-        E = (0, u.bG)([j.A], () => j.A.getMessage(s, o), [s, o]),
-        { data: v } = R(n, s, a, E?.author.id, d && m && g);
+        { enableMediaComments: d } = G.useConfig({ location: "ClipEmbedMediaMentionTimeline" }),
+        m = (0, g.Lt)(n.flags ?? 0, R.sbO.HAS_TIMELINE_COMMENTS),
+        { isActive: f, isControlBarExpanded: A } = (0, p.X$)(),
+        x = (0, u.bG)([N.A], () => N.A.getMessage(s, o), [s, o]),
+        { data: E } = O(n, s, a, x?.author.id, d && m && f);
     return (l.useEffect(() => {
-        g && R.refetch(n, s, a, E?.author.id, d && m && g);
-    }, [g, n, s, a, E?.author.id, d, m]),
-    !d || null == v || r <= 0)
+        f && O.refetch(n, s, a, x?.author.id, d && m && f);
+    }, [f, n, s, a, x?.author.id, d, m]),
+    !d || null == E || r <= 0)
         ? null
         : (0, i.jsxs)(i.Fragment, {
               children: [
-                  !c && (!g || !A) && (0, i.jsx)("div", { className: en.s_ }),
-                  (0, i.jsx)(p.animated.div, {
+                  !c && (!f || !A) && (0, i.jsx)("div", { className: ei.s_ }),
+                  (0, i.jsx)(h.animated.div, {
                       "data-testid": "clip-media-mention-timeline",
-                      className: en.IO,
+                      className: ei.IO,
                       style: {
-                          transform: g
-                              ? (0, p.to)([t.to({ range: [0, 1], output: [60, 0] })], (e) => `translateY(${e}px)`)
+                          transform: f
+                              ? (0, h.to)([t.to({ range: [0, 1], output: [60, 0] })], (e) => `translateY(${e}px)`)
                               : "translateY(60px)",
                       },
-                      children: v.map((e) => (0, i.jsx)(ea, { hidden: c, message: e, durationSeconds: r }, e.id)),
+                      children: E.map((e) => (0, i.jsx)(es, { hidden: c, message: e, durationSeconds: r }, e.id)),
                   }),
               ],
           });
 }
-let er = { formatInline: !0 };
-function ea(e) {
+let ea = { formatInline: !0 };
+function es(e) {
     let { message: t, durationSeconds: n, hidden: r } = e,
         a = `${Math.min(100, ((t.mediaMention?.timestamp ?? 0) / 1e3 / n) * 100)}%`,
         s = l.useMemo(
@@ -297,21 +298,21 @@ function ea(e) {
                 (function (e) {
                     let t = e.trim();
                     if (0 === t.length) return null;
-                    let n = t.match(ee);
+                    let n = t.match(et);
                     return null != n
                         ? { animated: "a" === n[1], emojiName: n[2], emojiId: n[3] }
-                        : "" !== J.Ay.convertSurrogateToName(t, !1)
+                        : "" !== ee.Ay.convertSurrogateToName(t, !1)
                           ? { surrogate: t, emojiName: t }
                           : null;
                 })(t?.content ?? ""),
             [t?.content],
         ),
-        { content: o } = (0, et.A)(t, er),
+        { content: o } = (0, en.A)(t, ea),
         u = "" !== t.content ? o : null,
-        { videoRef: c, isActive: d, isControlBarExpanded: m } = (0, f.X$)(),
-        [h, A] = l.useState(!1),
-        [E, v] = l.useState(!1),
-        [C, y] = l.useState(!1);
+        { videoRef: c, isActive: d, isControlBarExpanded: m } = (0, p.X$)(),
+        [f, g] = l.useState(!1),
+        [x, E] = l.useState(!1),
+        [v, _] = l.useState(!1);
     l.useEffect(() => {
         let e = c.current;
         if (null != e) return (e.addEventListener("timeupdate", n), () => e.removeEventListener("timeupdate", n));
@@ -319,19 +320,19 @@ function ea(e) {
             if (null == e) return;
             let n = e.currentTime,
                 i = t?.mediaMention?.timestamp;
-            null != i && A(1e3 >= Math.abs(1e3 * n - i));
+            null != i && g(1e3 >= Math.abs(1e3 * n - i));
         }
     }, [t?.mediaMention?.timestamp, c]);
-    let T = h || !d || E,
-        [S, I] = (0, q.z)(() => ({ ...ei(T), config: { ...Y.n } }));
+    let T = f || !d || x,
+        [S, I] = (0, Q.z)(() => ({ ...el(T), config: { ...q.n } }));
     if (
         (l.useEffect(() => {
             let e = !1;
             return (
                 !(async function () {
-                    y(!0);
-                    let t = await I(ei(T));
-                    !e && t.finished && y(!1);
+                    _(!0);
+                    let t = await I(el(T));
+                    !e && t.finished && _(!1);
                 })(),
                 () => {
                     e = !0;
@@ -341,34 +342,34 @@ function ea(e) {
         null == t)
     )
         return null;
-    let j = (0, i.jsx)(x.D, {
-        className: en.xL,
+    let j = (0, i.jsx)(C.D, {
+        className: ei.xL,
         style: { left: a, display: r ? "none" : "block" },
         inert: r,
-        onMouseEnter: () => v(!0),
-        onMouseLeave: () => v(!1),
+        onMouseEnter: () => E(!0),
+        onMouseLeave: () => E(!1),
         onClick: function (e) {
             e.stopPropagation();
             let n = t.messageReference?.channel_id,
                 i = t.messageReference?.message_id;
-            null != n && null != i && _.A.jumpToMessage({ channelId: n, messageId: i, flash: !0 });
+            null != n && null != i && b.A.jumpToMessage({ channelId: n, messageId: i, flash: !0 });
         },
-        children: (0, i.jsx)(p.animated.div, {
-            className: en.BC,
+        children: (0, i.jsx)(h.animated.div, {
+            className: ei.BC,
             style: S,
             children:
                 null != s
-                    ? (0, i.jsx)(b.A, {
+                    ? (0, i.jsx)(y.A, {
                           emojiId: s.emojiId,
                           emojiName: s.emojiName,
-                          shouldAnimate: h,
+                          shouldAnimate: f,
                           animated: s.animated,
                           surrogate: s.surrogate,
-                          className: en.Zg,
+                          className: ei.Zg,
                       })
-                    : (0, i.jsx)(Q.ChatIcon, {
-                          colorClass: en.Or,
-                          color: $.A.colors.ICON_OVERLAY_LIGHT,
+                    : (0, i.jsx)($.ChatIcon, {
+                          colorClass: ei.Or,
+                          color: X.A.colors.ICON_OVERLAY_LIGHT,
                           size: "custom",
                           width: "100%",
                           height: "100%",
@@ -377,12 +378,12 @@ function ea(e) {
     });
     return null == u
         ? j
-        : (0, i.jsx)(g.u, {
+        : (0, i.jsx)(A.u, {
               positionKey: `${m}`,
-              forceOpen: h && null == s && !C,
-              asset: (0, i.jsx)(X.eu, {
+              forceOpen: f && null == s && !v,
+              asset: (0, i.jsx)(Z.eu, {
                   src: t.author.getAvatarURL(void 0, 16),
-                  size: Z._3.SIZE_16,
+                  size: J._3.SIZE_16,
                   "aria-hidden": !0,
               }),
               assetSize: 16,
@@ -391,45 +392,45 @@ function ea(e) {
               children: j,
           });
 }
-var es = n(478531),
-    eo = n(194498),
-    eu = n(376595),
-    ec = n(773503);
-let ed = [];
-function em(e) {
+var eo = n(478531),
+    eu = n(194498),
+    ec = n(376595),
+    ed = n(773503);
+let em = [];
+function ef(e) {
     let { timeline: t, userIds: n, guildId: r, channelId: a } = e,
-        s = l.useMemo(() => eu.H.fromAttachmentTimeline(t), [t]),
+        s = l.useMemo(() => ec.H.fromAttachmentTimeline(t), [t]),
         [o, u] = l.useState({ speakingUserIds: [], activeSoundboards: [] }),
-        { videoRef: c } = (0, f.X$)();
+        { videoRef: c } = (0, p.X$)();
     return (
-        (0, eo.A)(() => {
+        (0, eu.A)(() => {
             let e = c.current;
             if (null == e) return;
             let t = 1e3 * e.currentTime;
             u(s.getEventsAtTimestamp(t));
         }),
-        (0, i.jsx)(ec.A, {
+        (0, i.jsx)(ed.A, {
             speakingUserIds: o.speakingUserIds,
-            activeSoundboards: ed,
+            activeSoundboards: em,
             userIds: n,
             guildId: r,
             channelId: a,
         })
     );
 }
-var ef = n(419490),
-    ep = n(458977),
-    eh = n(42502),
-    eg = n(110742),
-    eA = n(352527),
+var ep = n(419490),
+    eh = n(458977),
+    eg = n(42502),
+    eA = n(110742),
+    ex = n(352527),
     eE = n(996682),
     ev = n(27989);
-function ex(e) {
+function eC(e) {
     let {
             size: t = "md",
             width: n,
             height: l,
-            color: r = $.A.colors.INTERACTIVE_ICON_DEFAULT,
+            color: r = X.A.colors.INTERACTIVE_ICON_DEFAULT,
             colorClass: a = "",
             ...s
         } = e,
@@ -469,44 +470,44 @@ function ex(e) {
         ],
     });
 }
-var eC = n(879241);
-function e_(e) {
+var e_ = n(879241);
+function eb(e) {
     let { attachment: t, channelId: n, messageId: r, isControlBarExpanded: s, isPlayerActive: o } = e,
-        { enableDistributedClips: c } = ep.A.useConfig({ location: "DistributedClipShareCTA" }),
+        { enableDistributedClips: c } = eh.A.useConfig({ location: "DistributedClipShareCTA" }),
         d = (0, u.bG)(
-            [ef.Ay, k.default],
+            [ep.Ay, L.default],
             () =>
                 (function (e, t) {
                     let n,
-                        i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : ef.Ay,
+                        i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : ep.Ay,
                         l = i.getClips(),
                         r = e.clip_remote_id,
                         a = null != r ? i.getClipByRemoteId(r) : void 0;
                     if (null != a) return a;
-                    let s = (0, eg.Vi)(e);
+                    let s = (0, eA.Vi)(e);
                     if (null == s || null == t || !e.clip_participants?.some((e) => e.id === t)) return;
                     let o = 0;
                     for (let e of Object.values(l)) {
-                        let t = (0, eg.Gn)(e);
+                        let t = (0, eA.Gn)(e);
                         if (null == t) continue;
-                        let i = (0, eg.hL)(s, t);
+                        let i = (0, eA.hL)(s, t);
                         null != i && i > o && ((o = i), (n = e));
                     }
                     return n;
-                })(t, k.default.getId(), ef.Ay),
+                })(t, L.default.getId(), ep.Ay),
             [t],
         ),
-        { onShareClick: m } = (0, eA.A)(n),
-        f = (0, u.bG)([k.default, j.A], () => {
-            let e = j.A.getMessage(n, r);
+        { onShareClick: m } = (0, ex.A)(n),
+        f = (0, u.bG)([L.default, N.A], () => {
+            let e = N.A.getMessage(n, r);
             return (
                 null != e &&
-                e.author?.id !== k.default.getId() &&
+                e.author?.id !== L.default.getId() &&
                 (null == e.messageReference ||
-                    j.A.getMessage(n, e.messageReference.message_id)?.author?.id !== k.default.getId())
+                    N.A.getMessage(n, e.messageReference.message_id)?.author?.id !== L.default.getId())
             );
         }),
-        p = (0, u.bG)([ef.Ay], () => ef.Ay.hasRepliedWithClip(r), [r]),
+        p = (0, u.bG)([ep.Ay], () => ep.Ay.hasRepliedWithClip(r), [r]),
         h = l.useCallback(
             (e) => {
                 null != d &&
@@ -514,114 +515,117 @@ function e_(e) {
                     m({
                         clips: [d],
                         messageReference: { channel_id: n, message_id: r },
-                        povTargetInformation: (0, eh.A)(t),
+                        povTargetInformation: (0, eg.A)(t),
                     }));
             },
             [m, d, n, r, t],
         );
     return c && null != d && !p && f
         ? (0, i.jsxs)("button", {
-              className: a()(eC.eZ, { [eC.vu]: s, [eC.jn]: !o }),
+              className: a()(e_.eZ, { [e_.vu]: s, [e_.jn]: !o }),
               onClick: h,
               children: [
-                  (0, i.jsx)(ex, { size: "refresh_sm", color: $.A.colors.WHITE }),
-                  (0, i.jsx)(C.E, {
+                  (0, i.jsx)(eC, { size: "refresh_sm", color: X.A.colors.WHITE }),
+                  (0, i.jsx)(_.E, {
                       variant: "body-xs/semibold",
                       color: "text-overlay-light",
-                      children: V.intl.string(B.default.YKst58),
+                      children: H.intl.string(V.default.YKst58),
                   }),
               ],
           })
         : null;
 }
-var eb = n(862649);
-function ey(e) {
+var ey = n(862649);
+function eT(e) {
     let {
             playerState: t,
             controlBarAnimationSpring: n,
-            isControlBarExpanded: l,
-            isActive: r,
-            isVolumeExpanded: p,
-            attachment: h,
-            guildId: g,
-            isFullScreen: A,
-            showParticipants: E,
-            showTextContent: v,
-            channelId: x,
-            messageId: C,
-            showSpeakingIndicators: _,
-            clipUserIds: b,
-            durationSeconds: y,
-            showTimelineComments: T,
-            setIsGridView: S,
-            isGridView: I,
+            isControlBarExpanded: r,
+            isActive: h,
+            isVolumeExpanded: g,
+            attachment: A,
+            guildId: x,
+            isFullScreen: E,
+            showParticipants: v,
+            showTextContent: C,
+            channelId: _,
+            messageId: b,
+            showSpeakingIndicators: y,
+            clipUserIds: T,
+            durationSeconds: S,
+            showTimelineComments: I,
+            setIsGridView: j,
+            isGridView: N,
         } = e,
-        j = (0, u.bG)([m.A], () => m.A.theme),
-        { activeLayer: N } = (0, f.X$)(),
-        { ref: R, width: O } = (0, s.Ay)();
+        R = l.useContext(m.wH),
+        O = (0, u.bG)([f.A], () => f.A.theme),
+        { activeLayer: M } = (0, p.X$)(),
+        { ref: P, width: k } = (0, s.Ay)();
     return (0, i.jsx)(c.N, {
         theme: o.NJ.ONYX,
         children: (e) =>
             (0, i.jsxs)("div", {
-                ref: R,
-                className: a()(eb.MU, e),
+                ref: P,
+                className: a()(ey.MU, e),
                 children: [
-                    (0, i.jsx)(es.A, {
-                        createdAt: null != h.clip_created_at ? Date.parse(h.clip_created_at) : void 0,
-                        participantIds: E ? b : [],
-                        applicationId: h.application?.id,
-                        title: h.title,
-                        guildId: g,
+                    (0, i.jsx)(eo.A, {
+                        createdAt: null != A.clip_created_at ? Date.parse(A.clip_created_at) : void 0,
+                        participantIds: v ? T : [],
+                        applicationId: A.application?.id,
+                        title: A.title,
+                        guildId: x,
                         playerState: t,
-                        isControlBarExpanded: l,
-                        isFullScreen: A,
-                        activeLayer: N,
-                        showTextContent: v,
-                        isGridView: I,
-                        setIsGridView: S,
+                        isControlBarExpanded: r,
+                        isFullScreen: E,
+                        activeLayer: M,
+                        showTextContent: C,
+                        isGridView: N,
+                        setIsGridView: j,
                     }),
-                    !I &&
-                        null != C &&
-                        null != x &&
-                        (0, i.jsx)(e_, {
-                            isControlBarExpanded: l,
-                            isPlayerActive: r,
-                            attachment: h,
-                            messageId: C,
-                            channelId: x,
+                    !R &&
+                        !N &&
+                        null != b &&
+                        null != _ &&
+                        (0, i.jsx)(eb, {
+                            isControlBarExpanded: r,
+                            isPlayerActive: h,
+                            attachment: A,
+                            messageId: b,
+                            channelId: _,
                         }),
-                    !I &&
-                        _ &&
-                        null != h.clip_events_timeline &&
+                    !N &&
+                        y &&
+                        null != A.clip_events_timeline &&
+                        null != _ &&
+                        (0, i.jsx)(ef, { guildId: x, timeline: A.clip_events_timeline, userIds: T, channelId: _ }),
+                    !R &&
+                        h &&
                         null != x &&
-                        (0, i.jsx)(em, { guildId: g, timeline: h.clip_events_timeline, userIds: b, channelId: x }),
-                    r &&
-                        null != g &&
-                        null != x &&
-                        null != C &&
+                        null != _ &&
+                        null != b &&
                         (0, i.jsx)(d.N.Provider, {
-                            value: j,
-                            children: (0, i.jsx)(z, {
+                            value: O,
+                            children: (0, i.jsx)(K, {
                                 controlBarAnimationSpring: n,
-                                attachment: h,
-                                channelId: x,
-                                messageId: C,
-                                guildId: g,
-                                containerWidth: O,
-                                hidden: !l || p,
+                                attachment: A,
+                                channelId: _,
+                                messageId: b,
+                                guildId: x,
+                                containerWidth: k,
+                                hidden: !r || g,
                             }),
                         }),
-                    null != g &&
-                        null != x &&
-                        null != C &&
-                        (0, i.jsx)(el, {
+                    null != x &&
+                        null != _ &&
+                        null != b &&
+                        (0, i.jsx)(er, {
                             controlBarAnimationSpring: n,
-                            attachment: h,
-                            channelId: x,
-                            messageId: C,
-                            guildId: g,
-                            durationSeconds: h.duration_secs ?? y,
-                            hidden: !T,
+                            attachment: A,
+                            channelId: _,
+                            messageId: b,
+                            guildId: x,
+                            durationSeconds: A.duration_secs ?? S,
+                            hidden: !I,
                         }),
                 ],
             }),

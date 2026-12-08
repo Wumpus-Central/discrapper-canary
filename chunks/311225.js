@@ -18,7 +18,7 @@ r.exports = {
     xe: "metadataContent_FJ99sr",
     kH: "metadataDownload_FJ99sr",
     XR: "metadataIcon_FJ99sr",
-    fL: "metadataSize_FJ99sr " + e(736541)["body-xs/medium"],
+    fL: "metadataSize_FJ99sr " + a(736541)["body-xs/medium"],
     s4: "playCenter_FJ99sr",
     kO: "playPausePop_FJ99sr",
     PK: "playPausePopIcon_FJ99sr",
@@ -29,4 +29,6 @@ r.exports = {
     y: "playbackSpeedMenu_FJ99sr",
     EX: "playbackSpeedLabelCustom_FJ99sr",
     eM: "overlayContentHidden_FJ99sr",
+    YN: "hostedFloating_FJ99sr",
+    D$: "hostedVideo_FJ99sr",
 };

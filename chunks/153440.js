@@ -1,4 +1,4 @@
-(s.d(t, { rB: () => en, Ay: () => ed }), s(321073));
+(s.d(t, { rB: () => el, Ay: () => ec }), s(321073));
 var a = s(477900),
     i = s(582128),
     n = s(503698),
@@ -31,31 +31,32 @@ function T(e) {
         }),
     });
 }
-var b = s(927813),
-    A = s(824744),
-    k = s(475815),
-    _ = s(953584),
-    x = s(122641),
-    M = s(584307);
-let { LayerContainer: w, LayerProvider: P, layerContext: D } = (0, s(365912).Ay)("MediaPlayer");
-var R = s(453903),
-    E = s(44808),
-    I = s(165862),
+var A = s(927813),
+    b = s(824744),
+    x = s(475815),
+    k = s(953584),
+    _ = s(892414),
+    M = s(122641),
+    P = s(584307);
+let { LayerContainer: w, LayerProvider: D, layerContext: R } = (0, s(365912).Ay)("MediaPlayer");
+var E = s(453903),
+    I = s(44808),
+    N = s(165862),
     V = s(477782),
-    N = s(834730);
-let j = (0, s(945810).mj)({
+    j = s(834730);
+let O = (0, s(945810).mj)({
         name: "2026-10-video-player-playback-speed",
         kind: "user",
         defaultConfig: { enabled: !1 },
         variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
     }),
-    O = [0.5, 0.75, 1, 1.2, 1.5, 2, 3];
+    U = [0.5, 0.75, 1, 1.2, 1.5, 2, 3];
 var L = s(650583),
-    U = s(792996),
-    F = s(230972),
-    W = s(311225);
+    F = s(792996),
+    W = s(230972),
+    H = s(311225);
 let B = new Set([L.dh.SPACE, L.dh.ARROW_LEFT, L.dh.ARROW_RIGHT]);
-function H(e) {
+function z(e) {
     let {
             playbackRate: t,
             onPlaybackRateChange: s,
@@ -64,15 +65,15 @@ function H(e) {
             className: o,
             disabled: u = !1,
         } = e,
-        h = j.useConfig({ location: "MessageMediaPlayer" }).enabled,
+        h = O.useConfig({ location: "MessageMediaPlayer" }).enabled,
         c = i.useRef(null),
-        m = U.intl.string(F.default.ZwPhbB),
+        m = F.intl.string(W.default.ZwPhbB),
         p = 1 !== t,
         f = i.useCallback((e) => {
             (B.has(e.key) || /^\d$/.test(e.key)) && e.stopPropagation();
         }, []);
     return h
-        ? (0, a.jsx)(R.$, {
+        ? (0, a.jsx)(E.$, {
               targetElementRef: c,
               layerContext: r,
               position: "top",
@@ -87,20 +88,20 @@ function H(e) {
               },
               renderPopout: (e) => {
                   let { closePopout: i, position: n } = e;
-                  return (0, a.jsx)(E.m, {
+                  return (0, a.jsx)(I.m, {
                       position: n,
-                      type: E.m.Types.TRANSLATE,
+                      type: I.m.Types.TRANSLATE,
                       children: (0, a.jsx)("div", {
-                          className: W.qp,
+                          className: H.qp,
                           onKeyDown: f,
-                          children: (0, a.jsx)(I.W, {
+                          children: (0, a.jsx)(N.W, {
                               navId: "media-player-playback-speed",
-                              className: W.y,
+                              className: H.y,
                               "aria-label": m,
                               onClose: i,
                               onSelect: i,
                               children: (0, a.jsx)(V.rX, {
-                                  children: O.map((e) =>
+                                  children: U.map((e) =>
                                       (0, a.jsx)(
                                           V.iD,
                                           {
@@ -127,15 +128,15 @@ function H(e) {
                           (e.onKeyDown(t), t.key === L.dh.SPACE && t.stopPropagation());
                       },
                       innerRef: c,
-                      className: l()(W.Nn, o),
+                      className: l()(H.Nn, o),
                       tabIndex: u ? -1 : 0,
                       "aria-label": m,
                       "aria-haspopup": "menu",
-                      children: (0, a.jsx)(N.E, {
+                      children: (0, a.jsx)(j.E, {
                           "aria-hidden": !0,
                           variant: "body-sm/semibold",
                           color: "none",
-                          className: l()(W.Lu, { [W.EX]: p }),
+                          className: l()(H.Lu, { [H.EX]: p }),
                           tabularNumbers: !0,
                           children: `${t}x`,
                       }),
@@ -143,64 +144,64 @@ function H(e) {
           })
         : null;
 }
-var z = s(287221),
-    q = s(692051),
-    K = s(317714);
-function Y(e) {
+var q = s(287221),
+    K = s(692051),
+    Y = s(317714);
+function X(e) {
     let { onPlay: t, className: s, inactive: n } = e,
         r = i.useRef(null),
         o = (0, a.jsx)("div", {
-            className: K.P0,
+            className: Y.P0,
             ref: r,
-            children: (0, a.jsx)(m.PlayIcon, { size: "xs", color: "currentColor", className: K.Kk }),
+            children: (0, a.jsx)(m.PlayIcon, { size: "xs", color: "currentColor", className: Y.Kk }),
         });
-    return (0, a.jsx)(q.Y.Consumer, {
+    return (0, a.jsx)(K.Y.Consumer, {
         children: (e) =>
             n || null == t
-                ? (0, a.jsx)("div", { className: K.Iv, children: o })
+                ? (0, a.jsx)("div", { className: Y.Iv, children: o })
                 : (0, a.jsx)(d.D, {
-                      className: l()(s, K.Iv, { [K.vu]: !e.disableInteractions }),
+                      className: l()(s, Y.Iv, { [Y.vu]: !e.disableInteractions }),
                       onClick: t,
                       tabIndex: 0,
-                      "aria-label": U.intl.string(U.t.RscU7I),
+                      "aria-label": F.intl.string(F.t.RscU7I),
                       focusProps: { ringTarget: r },
                       children: o,
                   }),
     });
 }
-var X = s(875149),
-    $ = s(338659),
-    Z = s(410694),
-    G = s(20504),
-    J = s(652215),
-    Q = s(838541),
-    ee = s(938442);
-let et = "-:--",
-    es = { friction: 14, tension: 200 },
-    ea = { VIDEO: "VIDEO", AUDIO: "AUDIO" },
-    ei = { width: "100%", height: "100%", backgroundColor: "black" };
-function en(e) {
+var $ = s(875149),
+    Z = s(338659),
+    G = s(410694),
+    J = s(20504),
+    Q = s(652215),
+    ee = s(838541),
+    et = s(938442);
+let es = "-:--",
+    ea = { friction: 14, tension: 200 },
+    ei = { VIDEO: "VIDEO", AUDIO: "AUDIO" },
+    en = { width: "100%", height: "100%", backgroundColor: "black" };
+function el(e) {
     let t = 0 | e,
         s = t % 60;
     return `${(t - s) / 60}:${String(s).padStart(2, "0")}`;
 }
-function el(e) {
+function er(e) {
     let { current: t, duration: s } = e,
-        i = null != t ? en(t) : et,
-        n = null != s ? en(s) : et;
+        i = null != t ? el(t) : es,
+        n = null != s ? el(s) : es;
     return (
         (i = i.padStart(n.length, "0")),
         (0, a.jsxs)("div", {
-            className: W.d$,
+            className: H.d$,
             children: [
-                (0, a.jsx)("span", { className: W.Ue, children: i }),
-                (0, a.jsx)("span", { className: W.zO, children: "/" }),
-                (0, a.jsx)("span", { className: W.Ue, children: n }),
+                (0, a.jsx)("span", { className: H.Ue, children: i }),
+                (0, a.jsx)("span", { className: H.zO, children: "/" }),
+                (0, a.jsx)("span", { className: H.Ue, children: n }),
             ],
         })
     );
 }
-class er extends i.Component {
+class eo extends i.Component {
     static defaultProps = { disabled: !1 };
     state = { translateY: new u.A.Value(0) };
     volumeButton;
@@ -221,7 +222,7 @@ class er extends i.Component {
     }
     animateControls(e, t) {
         let { translateY: s } = this.state;
-        t ? u.A.spring(s, { toValue: e, ...es }).start() : s.setValue(e);
+        t ? u.A.spring(s, { toValue: e, ...ea }).start() : s.setValue(e);
     }
     setDurationRef = (e) => {
         this.durationBar = e;
@@ -237,29 +238,29 @@ class er extends i.Component {
         let { playing: e, currentTime: t, duration: s, onPause: i, onPlay: n, disabled: l } = this.props;
         return e
             ? (0, a.jsx)(d.D, {
-                  className: W.CY,
-                  focusProps: { offset: 4 * (this.props.type === ea.VIDEO) },
+                  className: H.CY,
+                  focusProps: { offset: 4 * (this.props.type === ei.VIDEO) },
                   onClick: i,
                   tabIndex: l ? -1 : 0,
-                  "aria-label": U.intl.string(U.t.ZcgDJX),
-                  children: (0, a.jsx)(c.PauseIcon, { size: "xs", color: "currentColor", className: W.pd }, "pause"),
+                  "aria-label": F.intl.string(F.t.ZcgDJX),
+                  children: (0, a.jsx)(c.PauseIcon, { size: "xs", color: "currentColor", className: H.pd }, "pause"),
               })
             : null != t && t === s
               ? (0, a.jsx)(d.D, {
-                    className: W.CY,
-                    focusProps: { offset: 4 * (this.props.type === ea.VIDEO) },
+                    className: H.CY,
+                    focusProps: { offset: 4 * (this.props.type === ei.VIDEO) },
                     onClick: n,
                     tabIndex: l ? -1 : 0,
-                    "aria-label": U.intl.string(U.t.hsvh0i),
-                    children: (0, a.jsx)(T, { className: W.pd }, "replay"),
+                    "aria-label": F.intl.string(F.t.hsvh0i),
+                    children: (0, a.jsx)(T, { className: H.pd }, "replay"),
                 })
               : (0, a.jsx)(d.D, {
-                    className: W.CY,
-                    focusProps: { offset: 4 * (this.props.type === ea.VIDEO) },
+                    className: H.CY,
+                    focusProps: { offset: 4 * (this.props.type === ei.VIDEO) },
                     onClick: n,
                     tabIndex: l ? -1 : 0,
-                    "aria-label": U.intl.string(U.t.RscU7I),
-                    children: (0, a.jsx)(m.PlayIcon, { size: "xs", color: "currentColor", className: W.pd }, "play"),
+                    "aria-label": F.intl.string(F.t.RscU7I),
+                    children: (0, a.jsx)(m.PlayIcon, { size: "xs", color: "currentColor", className: H.pd }, "play"),
                 });
     }
     render() {
@@ -280,39 +281,39 @@ class er extends i.Component {
             type: f,
         } = this.props;
         return (0, a.jsxs)(u.A.div, {
-            className: f === ea.VIDEO ? W._v : W.dH,
+            className: f === ei.VIDEO ? H._v : H.dH,
             onClick: (e) => e.stopPropagation(),
             onDoubleClick: (e) => e.stopPropagation(),
             style: this.getAnimatedStyle(),
             children: [
                 this.renderPlayIcon(),
-                "string" == typeof m || m > 250 ? (0, a.jsx)(el, { current: s, duration: i }) : null,
-                (0, a.jsx)(x.A, {
+                "string" == typeof m || m > 250 ? (0, a.jsx)(er, { current: s, duration: i }) : null,
+                (0, a.jsx)(M.A, {
                     buffers: e,
                     value: i ?? 0,
                     onDrag: l,
                     onDragEnd: r,
                     onDragStart: o,
-                    type: x.A.Types.DURATION,
+                    type: M.A.Types.DURATION,
                     ref: this.setDurationRef,
                 }),
                 (0, a.jsx)("div", {
-                    className: ee.Uu,
-                    children: (0, a.jsx)(G.A, {
-                        focusProps: { offset: 4 * (f === ea.VIDEO) },
+                    className: et.Uu,
+                    children: (0, a.jsx)(J.A, {
+                        focusProps: { offset: 4 * (f === ei.VIDEO) },
                         ref: this.setVolumeButtonRef,
                         muted: n,
                         value: p,
                         minValue: 0,
                         maxValue: 1,
                         currentWindow: window,
-                        onValueChange: (e) => l(e, x.A.Types.VOLUME),
+                        onValueChange: (e) => l(e, M.A.Types.VOLUME),
                         onToggleMute: h,
                         onVolumeShow: d,
                         onVolumeHide: c,
-                        iconClassName: W.pd,
+                        iconClassName: H.pd,
                         iconColor: "currentColor",
-                        sliderWrapperClassName: W.L9,
+                        sliderWrapperClassName: H.L9,
                     }),
                 }),
                 t,
@@ -320,25 +321,25 @@ class er extends i.Component {
         });
     }
 }
-function eo(e) {
+function eu(e) {
     let { fileName: t, fileSize: s, src: i, disabled: n, mimeType: l, hideDownloadButton: r } = e;
     return (0, a.jsxs)("div", {
-        className: W.WU,
+        className: H.WU,
         children: [
             (0, a.jsxs)("div", {
-                className: W.xe,
+                className: H.xe,
                 children: [
                     n
                         ? t
-                        : (0, a.jsx)(y.A, { href: i, className: W.kH, iconClassName: W.XR, mimeType: l, fileName: t }),
-                    (0, a.jsx)("div", { className: W.fL, children: s }),
+                        : (0, a.jsx)(y.A, { href: i, className: H.kH, iconClassName: H.XR, mimeType: l, fileName: t }),
+                    (0, a.jsx)("div", { className: H.fL, children: s }),
                 ],
             }),
-            !r && (0, a.jsx)(y.A, { href: i, className: W.kH, iconClassName: W.XR, mimeType: l }),
+            !r && (0, a.jsx)(y.A, { href: i, className: H.kH, iconClassName: H.XR, mimeType: l }),
         ],
     });
 }
-class eu extends i.Component {
+class eh extends i.Component {
     state = { play: !1, scale: new u.A.Value(0), opacity: new u.A.Value(0) };
     pop() {
         let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
@@ -353,7 +354,7 @@ class eu extends i.Component {
                     u.A.timing(e, { toValue: 1, duration: 200 }),
                     u.A.timing(e, { toValue: 0, duration: 200 }),
                 ]),
-                u.A.spring(t, { toValue: 1.5, ...es, friction: 80 }),
+                u.A.spring(t, { toValue: 1.5, ...ea, friction: 80 }),
             ]).start());
     };
     getAnimatedStyle() {
@@ -367,14 +368,15 @@ class eu extends i.Component {
         let { play: e } = this.state,
             t = e ? m.PlayIcon : c.PauseIcon;
         return (0, a.jsx)(u.A.div, {
-            className: W.kO,
+            className: H.kO,
             style: this.getAnimatedStyle(),
-            children: (0, a.jsx)(t, { className: W.PK }),
+            children: (0, a.jsx)(t, { className: H.PK }),
         });
     }
 }
-class eh extends i.PureComponent {
-    static Types = ea;
+class ed extends i.PureComponent {
+    static contextType = _.zR;
+    static Types = ei;
     static defaultProps = {
         width: 400,
         height: 300,
@@ -390,7 +392,7 @@ class eh extends i.PureComponent {
     _unmounted = !1;
     _lastMove = 0;
     _analytics;
-    _playbackStart = new z.A();
+    _playbackStart = new q.A();
     _disarmLatestPlay = () => {};
     _statsCollector = null;
     _hasStatsListener = !1;
@@ -401,12 +403,14 @@ class eh extends i.PureComponent {
     };
     playPausePopRef = i.createRef();
     containerRef = i.createRef();
+    releaseHostedRoot;
+    releaseHostedController;
     static getDerivedStateFromProps(e, t) {
         return !e.playable && t.playing ? { playing: !1, hideControls: !1 } : null;
     }
     constructor(e) {
         (super(e),
-            (this._analytics = new M.A({ src: e.src, mimeType: e.mimeType?.join("/"), fileSize: e.fileSizeBytes })));
+            (this._analytics = new P.A({ src: e.src, mimeType: e.mimeType?.join("/"), fileSize: e.fileSizeBytes })));
         let { autoPlay: t, autoMute: s, volume: a, playable: i } = this.props,
             n = "function" == typeof a ? a() : a,
             l = "function" == typeof s ? s() : s;
@@ -423,8 +427,8 @@ class eh extends i.PureComponent {
             volume: n,
             playing: t,
             preload: "none",
-            width: eh.minWidth,
-            height: eh.minHeight,
+            width: ed.minWidth,
+            height: ed.minHeight,
             hovering: !1,
             showStats: !1,
             videoStats: null,
@@ -433,18 +437,28 @@ class eh extends i.PureComponent {
         };
     }
     componentDidMount() {
+        (null != this.containerRef.current &&
+            (this.releaseHostedRoot = this.context?.registerRoot(this.containerRef.current)),
+            (this.releaseHostedController = this.context?.register({
+                pause: () => {
+                    (this.mediaRef.current?.pause(), this.setPlay(!1));
+                },
+                isSeeking: () => this.state.dragging === M.A.Types.DURATION,
+                reportsPlayback: !1,
+                onFullscreenExit: this.handleFullScreenExit,
+            })));
         let { playing: e, muted: t, volume: s } = this.state,
             { type: a, src: i } = this.props;
         if (
-            a === ea.VIDEO &&
-            (_.Ay.addChangeListener(this.handleStatsStoreChange),
+            a === ei.VIDEO &&
+            (k.Ay.addChangeListener(this.handleStatsStoreChange),
             (this._hasStatsListener = !0),
-            _.Ay.isVideoStatsEnabled(i) && !this.state.showStats)
+            k.Ay.isVideoStatsEnabled(i) && !this.state.showStats)
         )
             try {
                 this.toggleStats();
             } catch (e) {
-                _.Ay.setVideoStats(i, !1);
+                k.Ay.setVideoStats(i, !1);
             }
         let { current: n } = this.mediaRef;
         null != n && (t && (n.muted = t), e && (this.play(!0), this.handleUIUpdate()), (n.volume = s));
@@ -454,10 +468,10 @@ class eh extends i.PureComponent {
             props: { onPause: s, onVolumeChange: a, onMute: i, src: n, type: l },
             state: { playing: r, fullscreen: o, muted: u, dragging: h, volume: d, showStats: c, playbackRate: m },
         } = this;
-        if (n !== e.src && l === ea.VIDEO) {
+        if (n !== e.src && l === ei.VIDEO) {
             (null != this._statsCollector && this._statsCollector.resetCodecInfo(this.props.fileSizeBytes),
-                _.Ay.clearVideoStats(e.src));
-            let t = _.Ay.isVideoStatsEnabled(n);
+                k.Ay.clearVideoStats(e.src));
+            let t = k.Ay.isVideoStatsEnabled(n);
             c !== t && (t ? this.toggleStats() : c && this.toggleStats());
         }
         (n !== e.src && this._playbackStart.disarm(), n !== e.src && 1 !== m && this.setState({ playbackRate: 1 }));
@@ -469,18 +483,19 @@ class eh extends i.PureComponent {
             : !r && t.playing && (this._playbackStart.disarm(), p.pause(), f?.pop(r), s?.()),
             r &&
                 null == this._analytics.metadata.hasValidFrame &&
-                this._analytics.checkVideoDecodability(this.mediaRef.current, this.props.type === ea.VIDEO));
-        let g = (0, k.qf)(p.parentNode, p);
+                this._analytics.checkVideoDecodability(this.mediaRef.current, this.props.type === ei.VIDEO));
+        let g = (0, x.qf)(p.parentNode, p);
         (o && !t.fullscreen && null != g
-            ? ((0, k.tl)(g), g.addEventListener(k.Wb, this.handleFullScreenExit))
+            ? ((0, x.tl)(g), g.addEventListener(x.Wb, this.handleFullScreenExit))
             : !o &&
               t.fullscreen &&
               null != g &&
-              (g.removeEventListener(k.Wb, this.handleFullScreenExit), (0, k.sP)(g, g.ownerDocument)),
-            h === x.A.Types.DURATION && t.dragging !== x.A.Types.DURATION && r
+              (g.removeEventListener(x.Wb, this.handleFullScreenExit),
+              g.contains((0, x.UE)(p.ownerDocument)) && (0, x.sP)(g, p.ownerDocument)),
+            h === M.A.Types.DURATION && t.dragging !== M.A.Types.DURATION && r
                 ? p.pause()
-                : h !== x.A.Types.DURATION &&
-                  t.dragging === x.A.Types.DURATION &&
+                : h !== M.A.Types.DURATION &&
+                  t.dragging === M.A.Types.DURATION &&
                   r &&
                   this.playMedia(p, this._disarmLatestPlay),
             u !== t.muted && ((p.muted = u), i?.(u)),
@@ -488,16 +503,20 @@ class eh extends i.PureComponent {
             m !== t.playbackRate && (p.playbackRate = m));
     }
     componentWillUnmount() {
-        ((this._unmounted = !0),
+        (this.releaseHostedRoot?.(),
+            this.releaseHostedController?.(),
+            (this._unmounted = !0),
             null != this._statsCollector && (this._statsCollector.destroy(), (this._statsCollector = null)),
             this._hasStatsListener &&
-                (_.Ay.removeChangeListener(this.handleStatsStoreChange),
+                (k.Ay.removeChangeListener(this.handleStatsStoreChange),
                 (this._hasStatsListener = !1),
-                this.props.type === ea.VIDEO && _.Ay.clearVideoStats(this.props.src)));
+                this.props.type === ei.VIDEO && k.Ay.clearVideoStats(this.props.src)));
         let { current: e } = this.mediaRef;
         if (null == e) return;
-        let t = (0, k.qf)(e.parentNode, e);
-        null != t && (t.removeEventListener(k.Wb, this.handleFullScreenExit), (0, k.sP)(t));
+        let t = (0, x.qf)(e.parentNode, e);
+        null != t &&
+            (t.removeEventListener(x.Wb, this.handleFullScreenExit),
+            t.contains((0, x.UE)(e.ownerDocument)) && (0, x.sP)(t, e.ownerDocument));
     }
     play() {
         let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
@@ -517,30 +536,30 @@ class eh extends i.PureComponent {
             (this.setState({ volume: n, muted: l }),
                 (this._disarmLatestPlay = this._playbackStart.arm(e, i.currentTime)),
                 this.playMedia(i, this._disarmLatestPlay),
-                t?.(e, i.currentTime * b.A.Millis.SECOND, i.duration * b.A.Millis.SECOND));
+                t?.(e, i.currentTime * A.A.Millis.SECOND, i.duration * A.A.Millis.SECOND));
         }
     }
     async playMedia(e, t) {
         try {
             await e.play();
         } catch {
-            if (this.state.dragging === x.A.Types.DURATION) return;
+            if (this.state.dragging === M.A.Types.DURATION) return;
             t();
         }
     }
     getWidth() {
         let { width: e } = this.props;
-        return "100%" === e ? e : Math.max(e, eh.minWidth);
+        return "100%" === e ? e : Math.max(e, ed.minWidth);
     }
     getHeight() {
         let { height: e } = this.props;
-        return "100%" === e ? e : Math.max(e, eh.minHeight);
+        return "100%" === e ? e : Math.max(e, ed.minHeight);
     }
     handleFullScreenExit = () => {
         let { current: e } = this.mediaRef;
         if (null == e) return;
-        let t = (0, k.qf)(e.parentNode, e);
-        (null != t && (0, k._U)(t, t?.ownerDocument)) || this.setState({ fullscreen: !1 });
+        let t = (0, x.qf)(e.parentNode, e);
+        (null != t && (0, x._U)(t, t?.ownerDocument)) || this.setState({ fullscreen: !1 });
     };
     toggleFullscreen = () => {
         if (null != this.props.onFullscreenChange) return void this.props.onFullscreenChange(!this.state.fullscreen);
@@ -590,9 +609,9 @@ class eh extends i.PureComponent {
     };
     handleDrag = (e, t) => {
         let { current: s } = this.mediaRef;
-        if (t === x.A.Types.DURATION) null != s && isFinite(s.duration) && this.setTime(s.duration * e, !1);
-        else if (t === x.A.Types.VOLUME) {
-            let t = (0, A.w)(e, 1);
+        if (t === M.A.Types.DURATION) null != s && isFinite(s.duration) && this.setTime(s.duration * e, !1);
+        else if (t === M.A.Types.VOLUME) {
+            let t = (0, b.w)(e, 1);
             0 === t
                 ? this.setState({ muted: !0, volume: t })
                 : this.state.muted && t > 0
@@ -736,80 +755,86 @@ class eh extends i.PureComponent {
             (null != this._statsCollector && this._statsCollector.stopTracking(),
                 (this._isUpdatingStats = !0),
                 this.setState({ showStats: !1 }, () => {
-                    ((this._isUpdatingStats = !1), this._unmounted || _.Ay.setVideoStats(this.props.src, !1));
+                    ((this._isUpdatingStats = !1), this._unmounted || k.Ay.setVideoStats(this.props.src, !1));
                 }));
         else if (null != t && (0, h.vq)(t, HTMLVideoElement))
             try {
-                (null == this._statsCollector && (this._statsCollector = new $.s(t, this.props.fileSizeBytes)),
+                (null == this._statsCollector && (this._statsCollector = new Z.s(t, this.props.fileSizeBytes)),
                     this._statsCollector.startTracking(this.handleStatsUpdate),
                     (this._isUpdatingStats = !0),
                     this.setState({ showStats: !0, videoStats: this._statsCollector.getStats() }, () => {
-                        ((this._isUpdatingStats = !1), this._unmounted || _.Ay.setVideoStats(this.props.src, !0));
+                        ((this._isUpdatingStats = !1), this._unmounted || k.Ay.setVideoStats(this.props.src, !0));
                     }));
             } catch (e) {
                 (null != this._statsCollector && (this._statsCollector.destroy(), (this._statsCollector = null)),
                     (this._isUpdatingStats = !1),
-                    this._unmounted || _.Ay.setVideoStats(this.props.src, !1));
+                    this._unmounted || k.Ay.setVideoStats(this.props.src, !1));
             }
-        else _.Ay.setVideoStats(s, !1);
+        else k.Ay.setVideoStats(s, !1);
     };
     handleStatsUpdate = (e) => {
         this.setState({ videoStats: e });
     };
     handleStatsStoreChange = () => {
         let { src: e, type: t } = this.props;
-        t !== ea.VIDEO ||
+        t !== ei.VIDEO ||
             this._isUpdatingStats ||
-            (_.Ay.isVideoStatsEnabled(e) !== this.state.showStats && this.toggleStats());
+            (k.Ay.isVideoStatsEnabled(e) !== this.state.showStats && this.toggleStats());
     };
     renderVideo() {
-        let { alt: e, src: t, poster: s, forceExternal: i, responsive: n, mediaLayoutType: l } = this.props,
-            { playing: r, fullscreen: o } = this.state,
-            u = this.getWidth(),
-            h = this.getHeight();
-        return i
+        let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
+            { alt: t, src: s, poster: i, forceExternal: n, responsive: l, mediaLayoutType: r } = this.props,
+            { playing: o, fullscreen: u } = this.state,
+            h = this.getWidth(),
+            d = this.getHeight();
+        return n
             ? (0, a.jsx)(g.A, {
-                  alt: e,
-                  className: W.Ki,
+                  alt: t,
+                  className: H.Ki,
                   controls: !1,
-                  height: h,
-                  poster: s,
-                  width: u,
-                  responsive: n && !o,
-                  mediaLayoutType: l,
+                  height: d,
+                  poster: i,
+                  width: h,
+                  responsive: l && !u,
+                  mediaLayoutType: r,
                   playsInline: !0,
-                  autoPlay: r,
+                  autoPlay: o,
               })
             : (0, a.jsx)(g.A, {
-                  alt: e,
-                  className: W.Ki,
+                  alt: t,
+                  className: H.Ki,
                   controls: !1,
                   playsInline: !0,
-                  autoPlay: r,
-                  height: h,
-                  responsive: n && !o,
-                  mediaLayoutType: o ? Q.d.STATIC : l,
+                  autoPlay: o,
+                  height: d,
+                  responsive: l && !u,
+                  mediaLayoutType: u ? ee.d.STATIC : e ? ee.d.MOSAIC : r,
                   onClick: this.handleVideoClick,
                   onEnded: this.handleEnded,
                   onError: this.handleError,
                   onWaiting: this._analytics.onWaiting,
                   onSeeking: this.handleSeeking,
                   onSeeked: this._analytics.onSeeked,
-                  onPause: this._analytics.onPause,
+                  onPause: (e) => {
+                      (this._analytics.onPause(e), this.handleNativePause());
+                  },
                   onPlaying: this._analytics.onPlaying,
                   onTimeUpdate: this.handleTimeUpdate,
                   onLoadedMetadata: this.handleLoaded,
                   onProgress: this.handleBuffer,
-                  poster: s,
+                  poster: i,
                   preload: this.state.preload,
                   ref: this.handleVideoRef,
-                  width: u,
-                  src: t,
+                  width: h,
+                  src: s,
               });
     }
+    handleNativePause = () => {
+        null != this.context && this.state.dragging !== M.A.Types.DURATION && this.setPlay(!1);
+    };
     renderAudio() {
         return (0, a.jsx)("audio", {
-            className: W.z7,
+            className: H.z7,
             controls: !1,
             onClick: this.handleVideoClick,
             onEnded: this.handleEnded,
@@ -817,6 +842,7 @@ class eh extends i.PureComponent {
             onProgress: this.handleBuffer,
             preload: this.state.preload,
             ref: this.mediaRef,
+            onPause: this.handleNativePause,
             children: (0, a.jsx)("source", { src: this.props.src }),
         });
     }
@@ -847,15 +873,15 @@ class eh extends i.PureComponent {
                 },
             } = this,
             T = this.getWidth(),
-            b = g ? window.screen.width : T,
-            _ = !0 === this.props.showPlaybackSpeedControl && t === ea.VIDEO && ("string" == typeof b || b > 200);
-        return c || s || t === ea.AUDIO
-            ? (0, a.jsxs)(er, {
+            A = g ? window.screen.width : T,
+            k = !0 === this.props.showPlaybackSpeedControl && t === ei.VIDEO && ("string" == typeof A || A > 200);
+        return c || s || t === ei.AUDIO
+            ? (0, a.jsxs)(eo, {
                   buffers: u,
                   currentTime: h,
                   duration: d,
-                  volume: (0, A.M)(y, 1),
-                  hide: t === ea.VIDEO && m,
+                  volume: (0, b.M)(y, 1),
+                  hide: t === ei.VIDEO && m,
                   muted: p,
                   autoPlay: s,
                   onDrag: this.handleDrag,
@@ -872,81 +898,94 @@ class eh extends i.PureComponent {
                   dragging: v,
                   type: t,
                   ref: this.controlsRef,
-                  width: b,
+                  width: A,
                   disabled: !i,
                   children: [
-                      _
-                          ? (0, a.jsx)(H, {
+                      k
+                          ? (0, a.jsx)(z, {
                                 playbackRate: C,
                                 onPlaybackRateChange: this.handlePlaybackRateChange,
                                 onMenuOpenChange: this.handlePlaybackSpeedMenuOpenChange,
-                                layerContext: g ? D : void 0,
-                                className: W.CY,
+                                layerContext: g ? R : void 0,
+                                className: H.CY,
                                 disabled: !i,
                             })
                           : null,
-                      t === ea.VIDEO && !1 !== this.props.allowFullScreen
+                      t === ei.VIDEO && !1 !== this.props.allowFullScreen
                           ? (0, a.jsx)(S.A, {
                                 focusProps: { offset: 4 },
-                                "aria-label": U.intl.string(U.t["2nM3Pk"]),
-                                className: W.CY,
-                                iconClassName: W.pd,
+                                "aria-label": F.intl.string(F.t["2nM3Pk"]),
+                                className: H.CY,
+                                iconClassName: H.pd,
                                 guestWindow: window,
                                 onClick: this.toggleFullscreen,
-                                node: (0, k.qf)(e?.parentNode, e),
+                                node: (0, x.qf)(e?.parentNode, e),
                             })
                           : null,
                   ],
               })
-            : (0, a.jsx)(Y, { onPlay: this.handleVideoClick, inactive: !i });
+            : (0, a.jsx)(X, { onPlay: this.handleVideoClick, inactive: !i });
     }
     renderMetadata() {
         let { fileName: e, fileSize: t, src: s, type: i, playable: n, mimeType: l } = this.props;
         return null == e || null == t
             ? null
-            : i === ea.AUDIO
-              ? (0, a.jsx)(eo, { fileName: e, fileSize: t, src: s, disabled: !n, mimeType: l, hideDownloadButton: !0 })
+            : i === ei.AUDIO
+              ? (0, a.jsx)(eu, { fileName: e, fileSize: t, src: s, disabled: !n, mimeType: l, hideDownloadButton: !0 })
               : null;
     }
     renderPlayPausePop() {
-        return (0, a.jsx)(eu, { ref: this.playPausePopRef });
+        return (0, a.jsx)(eh, { ref: this.playPausePopRef });
     }
-    getMediaStyle() {
-        let { responsive: e, type: t, height: s } = this.props,
-            { fullscreen: a } = this.state,
-            i = this.getWidth();
-        return a ? ei : t === ea.AUDIO ? { width: void 0, height: "auto" } : e ? void 0 : { width: i, height: s };
+    getMediaStyle(e) {
+        let { responsive: t, type: s, height: a } = this.props,
+            { fullscreen: i } = this.state,
+            n = this.getWidth();
+        return i
+            ? en
+            : e
+              ? { width: "100%", height: "100%" }
+              : s === ei.AUDIO
+                ? { width: void 0, height: "auto" }
+                : t
+                  ? void 0
+                  : { width: n, height: a };
     }
     render() {
+        return (0, a.jsx)(_.wH.Consumer, {
+            children: (e) => (0, a.jsx)(_.oH.Consumer, { children: (t) => this.renderPlayer(e, t) }),
+        });
+    }
+    renderPlayer(e, t) {
         let {
-                height: e,
-                type: t,
-                src: s,
-                forceExternal: i,
-                className: n,
-                renderLinkComponent: r,
-                responsive: o,
-                mediaLayoutType: u,
-                renderOverlayContent: h,
+                height: s,
+                type: i,
+                src: n,
+                forceExternal: r,
+                className: o,
+                renderLinkComponent: u,
+                responsive: h,
+                mediaLayoutType: d,
+                renderOverlayContent: c,
             } = this.props,
-            { fullscreen: d, hideControls: c, playing: m } = this.state,
-            g = W.ub;
-        if ((t === ea.AUDIO ? (g = W._X) : c ? (g = W.CX) : m && (g = W.sw), i && t === ea.VIDEO)) {
-            let t = this.getWidth();
+            { fullscreen: m, hideControls: g, playing: y } = this.state,
+            v = H.ub;
+        if ((i === ei.AUDIO ? (v = H._X) : g ? (v = H.CX) : y && (v = H.sw), r && i === ei.VIDEO)) {
+            let e = this.getWidth();
             return (0, a.jsxs)("div", {
-                className: l()(g, { [W.mE]: u === Q.d.MOSAIC }),
-                style: o ? void 0 : { width: t, height: e },
+                className: l()(v, { [H.mE]: d === ee.d.MOSAIC }),
+                style: h ? void 0 : { width: e, height: s },
                 onKeyDown: this.handleKeyDown,
                 tabIndex: 0,
                 children: [
                     this.renderMetadata(),
                     this.renderVideo(),
                     (0, a.jsx)("div", {
-                        className: W.s4,
-                        children: (0, a.jsx)(X.A, {
-                            className: W.__invalid_playButton,
-                            externalURL: s,
-                            renderLinkComponent: r,
+                        className: H.s4,
+                        children: (0, a.jsx)($.A, {
+                            className: H.__invalid_playButton,
+                            externalURL: n,
+                            renderLinkComponent: u,
                         }),
                     }),
                 ],
@@ -954,35 +993,39 @@ class eh extends i.PureComponent {
         }
         return (0, a.jsx)("div", {
             ref: this.containerRef,
-            className: l()(g, W.mr, n, { [W.mE]: u === Q.d.MOSAIC }),
-            "data-fullscreen": d,
+            className: l()(v, H.mr, o, {
+                [H.YN]: t,
+                [H.D$]: null != this.context && i === ei.VIDEO,
+                [H.mE]: d === ee.d.MOSAIC,
+            }),
+            "data-fullscreen": m,
             onMouseEnter: this.handleMouseEnter,
             onMouseLeave: this.handleMouseLeave,
-            onMouseMove: m ? this.handleMouseMove : void 0,
+            onMouseMove: y ? this.handleMouseMove : void 0,
             onKeyDown: this.handleKeyDown,
             tabIndex: 0,
-            style: this.getMediaStyle(),
+            style: this.getMediaStyle(t),
             children: (0, a.jsxs)(p.xp, {
                 containerRef: this.containerRef,
                 children: [
                     this.renderMetadata(),
-                    t === ea.AUDIO ? this.renderAudio() : this.renderVideo(),
+                    i === ei.AUDIO ? this.renderAudio() : this.renderVideo(t),
                     (0, a.jsx)(f.N, {
-                        theme: J.NJ8.ONYX,
+                        theme: Q.NJ8.ONYX,
                         children: (e) =>
                             (0, a.jsx)("div", {
                                 className: e,
-                                children: (0, a.jsxs)(P, { children: [this.renderControls(), (0, a.jsx)(w, {})] }),
+                                children: (0, a.jsxs)(D, { children: [this.renderControls(), (0, a.jsx)(w, {})] }),
                             }),
                     }),
-                    t === ea.VIDEO ? this.renderPlayPausePop() : null,
-                    null != h ? (0, a.jsx)("div", { className: l()({ [W.eM]: m || d }), children: h() }) : null,
-                    t === ea.VIDEO && this.state.showStats && null != this.state.videoStats
-                        ? (0, a.jsx)(Z.VideoStatsOverlay, { stats: this.state.videoStats, onClose: this.toggleStats })
+                    i === ei.VIDEO ? this.renderPlayPausePop() : null,
+                    e || null == c ? null : (0, a.jsx)("div", { className: l()({ [H.eM]: y || m }), children: c() }),
+                    !e && i === ei.VIDEO && this.state.showStats && null != this.state.videoStats
+                        ? (0, a.jsx)(G.VideoStatsOverlay, { stats: this.state.videoStats, onClose: this.toggleStats })
                         : null,
                 ],
             }),
         });
     }
 }
-let ed = eh;
+let ec = ed;

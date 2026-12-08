@@ -2,6 +2,7 @@ e.exports = {
     _I: "pictureInPicture_69M0s9",
     cB: "dragging_69M0s9",
     GE: "pictureInPictureWindow_69M0s9",
+    w4: "resizing_69M0s9",
     Vq: "borderRadius_69M0s9",
     R: "hidden_69M0s9",
     Di: "resizeHandle_69M0s9",

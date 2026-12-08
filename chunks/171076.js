@@ -24,8 +24,8 @@ function C(e) {
 }
 let O = new Map(),
     R = null,
-    L = !1;
-async function y() {
+    y = !1;
+async function L() {
     try {
         return (
             await Promise.all([
@@ -50,7 +50,7 @@ async function y() {
                 n.e(490743),
                 n.e(44141),
                 n.e(428643),
-                n.e(398384),
+                n.e(251400),
                 n.e(630290),
                 n.e(228550),
                 n.e(60002),
@@ -207,7 +207,6 @@ async function y() {
                 n.e(257709),
                 n.e(508702),
                 n.e(188941),
-                n.e(990189),
                 n.e(264236),
                 n.e(300699),
                 n.e(543039),
@@ -222,6 +221,7 @@ async function y() {
                 n.e(776195),
                 n.e(620506),
                 n.e(827708),
+                n.e(990189),
                 n.e(221825),
                 n.e(143613),
                 n.e(266900),
@@ -330,6 +330,7 @@ async function y() {
                 n.e(489949),
                 n.e(121435),
                 n.e(332470),
+                n.e(170653),
                 n.e(422891),
                 n.e(949954),
                 n.e(177104),
@@ -353,7 +354,6 @@ async function y() {
                 n.e(146566),
                 n.e(32661),
                 n.e(53374),
-                n.e(170653),
                 n.e(696123),
                 n.e(834386),
                 n.e(56021),
@@ -403,6 +403,7 @@ async function y() {
                 n.e(565617),
                 n.e(662355),
                 n.e(488934),
+                n.e(280371),
                 n.e(41991),
                 n.e(872648),
                 n.e(409843),
@@ -502,7 +503,7 @@ function b(e) {
     O.set(t, s);
 }
 async function D(e) {
-    let t = await y();
+    let t = await L();
     if (!(null == t || g.A.isInputLocked(m.A.getTargetPID())))
         for (let n of t.getNotificationsForChannel(e, T.zb.TEXT)) i.A.updateNotificationStatus(n.id, N.yFH.DISMISSED);
 }
@@ -542,7 +543,7 @@ function M(e) {
 }
 function U(e) {
     let { channelId: t, guildId: n, messageId: i, source: r } = e;
-    (r !== f.B9.AUTOMATIC_CHANNEL_SELECT && ((L = !0), D(t)), b({ channelId: t, guildId: n, messageId: i }));
+    (r !== f.B9.AUTOMATIC_CHANNEL_SELECT && ((y = !0), D(t)), b({ channelId: t, guildId: n, messageId: i }));
 }
 function w(e) {
     let { channelId: t } = e,
@@ -550,14 +551,14 @@ function w(e) {
     (null != n && (clearTimeout(n), O.delete(t)),
         setTimeout(() => {
             let e = A.A.getSelectedChannelId();
-            if ((null == e && (L = !1), null == e || e === t)) return;
+            if ((null == e && (y = !1), null == e || e === t)) return;
             let n = o.A.getChannel(e);
             b({ channelId: e, guildId: n?.getGuildId?.() ?? n?.guild_id ?? null, messageId: null });
         }, 0));
 }
 function G() {
     for (let [e, t] of O) (clearTimeout(t), O.delete(e));
-    L = !1;
+    y = !1;
 }
 function x(e) {
     let { minimized: t } = e;
@@ -588,13 +589,13 @@ async function B(e) {
         null != e && i.A.ackTextChatChannel(e);
         return;
     }
-    let t = await y();
+    let t = await L();
     if (null == t || !p.default.isAnyOverlayRendering()) return;
     let n = A.A.getSelectedChannelId();
     if (null != n && t.hasNotificationForChannel(n)) return;
     let r = null,
         a = t.getMostRecentNotificationChannelId();
-    (null != a ? (r = a) : L || (r = c.Ay.getChannelId() ?? null), null != r && (k(r), D(r)));
+    (null != a ? (r = a) : y || (r = c.Ay.getChannelId() ?? null), null != r && (k(r), D(r)));
 }
 class V extends r.A {
     actions = {

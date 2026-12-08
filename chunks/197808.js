@@ -14,23 +14,24 @@ var i = n(477900),
     h = n(91242),
     I = n(326843),
     p = n(210954),
-    m = n(457864),
-    g = n(699426),
-    T = n(853757),
-    S = n(869146),
-    N = n(964404),
-    C = n(806911),
-    O = n(734057),
-    R = n(334463),
+    m = n(915075),
+    g = n(457864),
+    T = n(699426),
+    S = n(853757),
+    N = n(869146),
+    C = n(964404),
+    O = n(806911),
+    R = n(734057),
+    y = n(334463),
     L = n(309010),
-    y = n(531685),
-    b = n(403362),
-    D = n(652215),
-    v = n(5867),
-    P = n(806931),
-    M = n(165610),
-    U = n(155819);
-let w = (0, a.Fe)({
+    b = n(531685),
+    D = n(403362),
+    v = n(652215),
+    P = n(5867),
+    M = n(806931),
+    U = n(165610),
+    w = n(155819);
+let G = (0, a.Fe)({
         createPromise: () =>
             Promise.all([
                 n.e(86729),
@@ -52,7 +53,7 @@ let w = (0, a.Fe)({
                 n.e(490743),
                 n.e(44141),
                 n.e(428643),
-                n.e(398384),
+                n.e(251400),
                 n.e(630290),
                 n.e(228550),
                 n.e(60002),
@@ -164,7 +165,7 @@ let w = (0, a.Fe)({
                 n.e(698547),
                 n.e(638114),
                 n.e(299086),
-                n.e(349072),
+                n.e(744341),
                 n.e(615569),
                 n.e(964602),
                 n.e(127079),
@@ -178,10 +179,10 @@ let w = (0, a.Fe)({
         webpackId: 677793,
         name: "ConjureAppPictureInPictures",
     }),
-    G = { [D.o1q.VIDEO]: C.A, [D.o1q.ACTIVITY]: E.A, [D.o1q.FRAME]: p.A },
-    x = { minWidth: P.mn[P.R8.VIDEO], maxWidth: P.cF[P.R8.VIDEO] },
-    k = [];
-class F extends r.PureComponent {
+    x = { [v.o1q.VIDEO]: O.A, [v.o1q.ACTIVITY]: E.A, [v.o1q.FRAME]: p.A },
+    k = { minWidth: M.mn[M.R8.VIDEO], maxWidth: M.cF[M.R8.VIDEO] },
+    F = [];
+class B extends r.PureComponent {
     state = { selectedPIPWindowHeight: 0 };
     render() {
         let {
@@ -204,11 +205,11 @@ class F extends r.PureComponent {
             { selectedPIPWindowHeight: h } = this.state,
             I = document.body.style.getPropertyValue("--custom-guild-sidebar-width"),
             p = "" !== I ? parseInt(I, 10) : 240,
-            T = c.width - p - (E ? A : 0);
-        return (0, i.jsxs)(g.ic, {
+            S = c.width - p - (E ? A : 0);
+        return (0, i.jsxs)(T.ic, {
             children: [
-                (0, i.jsx)(m.Ay, {
-                    pictureInPictureComponents: G,
+                (0, i.jsx)(g.Ay, {
+                    pictureInPictureComponents: x,
                     selectedPIPWindow: e,
                     pipWindows: t,
                     pipWidth: n,
@@ -220,11 +221,11 @@ class F extends r.PureComponent {
                     onWindowHeightChange: this.handleWindowHeightChange,
                     appContext: l,
                     roundCorners: o,
-                    resizeConfig: x,
+                    resizeConfig: k,
                     getDockedRectPositionY: d,
                 }),
                 f
-                    ? (0, i.jsx)(w, {
+                    ? (0, i.jsx)(G, {
                           maxX: r,
                           maxY: a,
                           appContext: l,
@@ -232,7 +233,8 @@ class F extends r.PureComponent {
                               null != e && !0 !== e.hidden && null == s ? { position: e.position, height: h } : null,
                       })
                     : null,
-                (0, i.jsx)(g.Md, { className: !u && null != _ && E && T < 550 ? U.ah : void 0 }),
+                u ? null : (0, i.jsx)(m.A, {}),
+                (0, i.jsx)(T.Md, { className: !u && null != _ && E && S < 550 ? w.ah : void 0 }),
             ],
         });
     }
@@ -240,62 +242,62 @@ class F extends r.PureComponent {
         o.tw(e, t);
     };
     handleWindowResize = (e) => {
-        o.EB(e, P.R8.VIDEO);
+        o.EB(e, M.R8.VIDEO);
     };
     handleWindowHeightChange = (e) => {
         this.setState({ selectedPIPWindowHeight: e });
     };
 }
-let B = l.Ay.connectStores([S.A, d.Ay, y.A, O.A, L.Ay, R.A, A.A, N.Ay, h.A], (e) => {
+let V = l.Ay.connectStores([N.A, d.Ay, b.A, R.A, L.Ay, y.A, A.A, C.Ay, h.A], (e) => {
     let t,
         { popoutWindowKey: n, popoutWindowHasTitleBar: i = !1, showConjureAppPictureInPictures: r = !1 } = e,
-        a = S.A.getWindowOpen(D.MLl.CHANNEL_CALL_POPOUT),
-        l = S.A.getWindowOpen(D.MLl.ACTIVITY_POPOUT),
+        a = N.A.getWindowOpen(v.MLl.CHANNEL_CALL_POPOUT),
+        l = N.A.getWindowOpen(v.MLl.ACTIVITY_POPOUT),
         o = d.Ay.getCurrentEmbeddedActivity(),
         E = (0, u.H)(o?.location),
-        p = null != o && !(0, _.A)(E, O.A, L.Ay),
+        p = null != o && !(0, _.A)(E, R.A, L.Ay),
         m = d.Ay.getActivityPanelMode(),
-        g = p && m === v.Gd.PANEL,
-        C = null != o && null != E && A.A.getSelectedParticipant(E)?.type === P.lp.ACTIVITY,
-        U = (0, M.ny)(h.A.getMainFrame()),
-        w = U?.data.layoutMode === M.y0.FOCUSED,
+        g = p && m === P.Gd.PANEL,
+        T = null != o && null != E && A.A.getSelectedParticipant(E)?.type === M.lp.ACTIVITY,
+        O = (0, U.ny)(h.A.getMainFrame()),
+        w = O?.data.layoutMode === U.y0.FOCUSED,
         G = null != n,
-        x = G ? S.A.getWindow(n) : null,
-        F = !!G && S.A.isWindowFullScreen(n),
-        B = y.A.windowSize();
+        x = G ? N.A.getWindow(n) : null,
+        k = !!G && N.A.isWindowFullScreen(n),
+        B = b.A.windowSize();
     G && (B = null == x ? B : { width: x.innerWidth, height: x.innerHeight });
-    let V = G ? D.BRT.POPOUT : D.BRT.APP;
+    let V = G ? v.BRT.POPOUT : v.BRT.APP;
     t =
-        (null != o && l) || (G && p) || (G && null != U)
+        (null != o && l) || (G && p) || (G && null != O)
             ? null
-            : G || !a || p || null != U
+            : G || !a || p || null != O
               ? null != o && g
-                  ? (R.A.pipActivityWindow ?? R.A.pipVideoWindow)
-                  : null != U && w
-                    ? (R.A.pipFrameWindow ?? R.A.pipVideoWindow ?? R.A.pipActivityWindow)
-                    : (R.A.pipVideoWindow ?? R.A.pipActivityWindow ?? R.A.pipFrameWindow)
+                  ? (y.A.pipActivityWindow ?? y.A.pipVideoWindow)
+                  : null != O && w
+                    ? (y.A.pipFrameWindow ?? y.A.pipVideoWindow ?? y.A.pipActivityWindow)
+                    : (y.A.pipVideoWindow ?? y.A.pipActivityWindow ?? y.A.pipFrameWindow)
               : null;
-    let H = Array.from(R.A.pipWindows.values()),
-        j = R.A.pipWidth(P.R8.VIDEO),
-        W = H.find((e) => e.component === D.o1q.VIDEO),
-        Y = H.find((e) => e.component === D.o1q.ACTIVITY),
-        K = [W, Y, H.find((e) => e.component === D.o1q.FRAME)].filter(b.Vq),
-        $ = N.Ay.callChatSidebarWidth,
+    let H = Array.from(y.A.pipWindows.values()),
+        j = y.A.pipWidth(M.R8.VIDEO),
+        W = H.find((e) => e.component === v.o1q.VIDEO),
+        Y = H.find((e) => e.component === v.o1q.ACTIVITY),
+        K = [W, Y, H.find((e) => e.component === v.o1q.FRAME)].filter(D.Vq),
+        $ = C.Ay.callChatSidebarWidth,
         z = L.Ay.getVoiceChannelId(),
         X = L.Ay.getChannelId() === z,
         q = null != z && A.A.getChatOpen(z),
-        Q = g || C,
+        Q = g || T,
         J = Q && null != o && (0, c.q)(o.applicationId),
         Z = !Q && null != t && X;
     return {
         selectedPIPWindow: t,
-        pipWindows: 0 === K.length ? k : K,
+        pipWindows: 0 === K.length ? F : K,
         pipWidth: j,
         maxX: B.width - (Z && q ? $ : 0),
         maxY: B.height,
-        dockedRect: R.A.getDockedRect(t?.id ?? ""),
+        dockedRect: y.A.getDockedRect(t?.id ?? ""),
         getDockedRectPositionY: function (e) {
-            return G && (0, T.q)({ withTitleBar: i, isFullScreen: F }) ? e - (0, f.LI)({ isPopoutWindow: G }) : e;
+            return G && (0, S.q)({ withTitleBar: i, isFullScreen: k }) ? e - (0, f.LI)({ isPopoutWindow: G }) : e;
         },
         appContext: V,
         roundCorners: !J,
@@ -305,7 +307,7 @@ let B = l.Ay.connectStores([S.A, d.Ay, y.A, O.A, L.Ay, R.A, A.A, N.Ay, h.A], (e)
         chatOpen: q,
         callChatSidebarWidth: $,
         showConjureAppPictureInPictures:
-            r && h.A.getAllFrames().some((e) => e.surface.type === s.U.APP_CHANNEL && (0, I.A)(e, N.Ay)),
+            r && h.A.getAllFrames().some((e) => e.surface.type === s.U.APP_CHANNEL && (0, I.A)(e, C.Ay)),
     };
-})(F);
-n.d(t, {}, { A: B });
+})(B);
+n.d(t, {}, { A: V });

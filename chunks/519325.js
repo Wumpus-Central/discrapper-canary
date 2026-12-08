@@ -59,8 +59,8 @@ var S = n(539197),
 let C = null,
     O = null,
     R = new Map(),
-    L = null,
-    y = 0;
+    y = null,
+    L = 0;
 function b() {
     return window.DiscordNative?.frameDebugger ?? null;
 }
@@ -92,8 +92,8 @@ async function D(e, t) {
             return null;
         }
         if (
-            (L !== n &&
-                ((L = n),
+            (y !== n &&
+                ((y = n),
                 n.onDetached((e) => {
                     C?.id === e && ((0, S.nI)(C.projectId), (C = null));
                 }),
@@ -108,7 +108,7 @@ async function D(e, t) {
             (C = s),
             (s.earlierEvents = await (async function (e) {
                 let t = await Promise.race([
-                    (0, N.J)(e, `native-cdp-${Date.now()}-${++y}`, {
+                    (0, N.J)(e, `native-cdp-${Date.now()}-${++L}`, {
                         steps: [{ action: "cdp", calls: [{ method: "Runtime.releaseObjectGroup", params: {} }] }],
                         passive: !0,
                     }),
@@ -313,7 +313,7 @@ let $ = {
                 n.e(490743),
                 n.e(44141),
                 n.e(428643),
-                n.e(398384),
+                n.e(251400),
                 n.e(630290),
                 n.e(228550),
                 n.e(60002),
@@ -348,7 +348,6 @@ let $ = {
                 n.e(777489),
                 n.e(508702),
                 n.e(188941),
-                n.e(990189),
                 n.e(543039),
                 n.e(44561),
                 n.e(253729),
@@ -357,6 +356,7 @@ let $ = {
                 n.e(879315),
                 n.e(776195),
                 n.e(827708),
+                n.e(990189),
                 n.e(266900),
                 n.e(948804),
                 n.e(314243),
@@ -406,9 +406,9 @@ let $ = {
                 n.e(455924),
                 n.e(509856),
                 n.e(294067),
-                n.e(679211),
                 n.e(250478),
                 n.e(159127),
+                n.e(679211),
                 n.e(28561),
                 n.e(324622),
                 n.e(795093),

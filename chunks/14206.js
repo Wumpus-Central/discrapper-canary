@@ -7,7 +7,7 @@ n.d(
             cs: () => n.e(53688).then(n.t.bind(n, 208107, 19)),
             da: () => n.e(746097).then(n.t.bind(n, 623176, 19)),
             de: () => n.e(259901).then(n.t.bind(n, 552460, 19)),
-            el: () => n.e(309247).then(n.t.bind(n, 446146, 19)),
+            el: () => n.e(309247).then(n.t.bind(n, 223765, 19)),
             "en-US": () => n.e(975628).then(n.t.bind(n, 792391, 19)),
             "es-ES": () => n.e(233069).then(n.t.bind(n, 87868, 19)),
             "es-419": () => n.e(997617).then(n.t.bind(n, 87816, 19)),

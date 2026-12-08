@@ -16,6 +16,10 @@
     z-index: 1000
 }
 
+.pictureInPictureWindow_69M0s9.resizing_69M0s9 [data-media-pip-window] {
+    pointer-events: none
+}
+
 .borderRadius_69M0s9 {
     border-radius: 8px
 }
@@ -26,8 +30,11 @@
 
 .resizeHandle_69M0s9 {
     height: 20px;
+    pointer-events: auto;
     position: absolute;
-    width: 20px
+    touch-action: none;
+    width: 20px;
+    z-index: 4
 }
 
 .resizeHandleTopRight_69M0s9 {
@@ -58,4 +65,4 @@
     z-index: 90 !important
 }
 
-/*# sourceMappingURL=69112.fa4e5348c09ccf76.css.map*/
+/*# sourceMappingURL=69112.105234c196349c80.css.map*/

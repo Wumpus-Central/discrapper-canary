@@ -5383,6 +5383,22 @@
     }
   },
   {
+    "kind": "user",
+    "name": "2026-11-media-picture-in-picture",
+    "defaultConfig": {
+      "available": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "available": true
+      }
+    }
+  },
+  {
     "name": "2026-11-nitro-default-sounds",
     "kind": "user",
     "defaultConfig": {

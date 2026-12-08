@@ -1,28 +1,39 @@
-n.d(t, { X8: () => I, S8: () => S, Ay: () => N });
+n.d(t, { X8: () => p, S8: () => N, Ay: () => C });
 var i = n(477900),
     r = n(582128),
     a = n(503698),
     s = n.n(a),
     l = n(435558),
     o = n(761929),
-    d = n(333007),
-    c = n(615300),
-    u = n(621466),
-    _ = n(652215);
-class E extends r.PureComponent {
+    d = n(775602),
+    c = n(333007),
+    u = n(615300),
+    _ = n(621466),
+    E = n(652215);
+class A extends r.PureComponent {
     _ref = r.createRef();
     _height = 0;
     _width = 0;
     _dragStart = { x: 0, y: 0 };
+    _lastPointer = { x: 0, y: 0 };
     _offsetX = 0;
     _offsetY = 0;
     _removeListeners = () => {};
-    static defaultProps = { maxX: 0, maxY: 0, minY: 0, initialX: 0, initialY: 0, disabled: !1, dragAnywhere: !1 };
+    static defaultProps = {
+        maxX: 0,
+        maxY: 0,
+        minY: 0,
+        minX: 0,
+        initialX: 0,
+        initialY: 0,
+        disabled: !1,
+        dragAnywhere: !1,
+    };
     constructor(e) {
         super(e);
-        let t = new c.A.Value(e.initialX),
-            n = new c.A.Value(e.initialY);
-        this.state = { dragging: !1, position: new c.A.ValueXY({ x: t, y: n }) };
+        let t = new u.A.Value(e.initialX),
+            n = new u.A.Value(e.initialY);
+        this.state = { dragging: !1, position: new u.A.ValueXY({ x: t, y: n }) };
     }
     componentDidMount() {
         let { initialX: e, initialY: t } = this.props;
@@ -37,7 +48,7 @@ class E extends r.PureComponent {
             r = !(arguments.length > 4) || void 0 === arguments[4] || arguments[4];
         r && this.grabDimensions();
         let a = this.translate(e, t);
-        c.A.spring(this.state.position, { toValue: { x: a.x, y: a.y }, ...n }).start(i);
+        u.A.spring(this.state.position, { toValue: { x: a.x, y: a.y }, ...n }).start(i);
     }
     setPosition(e, t) {
         let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2];
@@ -45,19 +56,23 @@ class E extends r.PureComponent {
         let i = this.translate(e, t);
         this.state.position.setValue({ x: i.x, y: i.y });
     }
+    getNode() {
+        let e = this._ref.current;
+        return e?.componentRef ?? e?.refs?.node ?? null;
+    }
     grabDimensions() {
-        let e = this._ref.current.refs.node;
-        (0, u.vq)(e) && ((this._height = e.clientHeight), (this._width = e.clientWidth));
+        let e = this.getNode();
+        (0, _.vq)(e) && ((this._height = e.clientHeight), (this._width = e.clientWidth));
     }
     getTranslation() {
         let { position: e } = this.state;
         return { x: e.x._value, y: e.y._value };
     }
     translate(e, t) {
-        let { maxX: n, maxY: i, minY: r } = this.props;
+        let { maxX: n, maxY: i, minX: r, minY: a } = this.props;
         return (
-            e < 0 ? (e = 0) : e > n - this._width && (e = n - this._width),
-            t < r ? (t = r) : t > i - this._height && (t = i - this._height),
+            e < r ? (e = r) : e > n - this._width && (e = n - this._width),
+            t < a ? (t = a) : t > i - this._height && (t = i - this._height),
             { x: e, y: t }
         );
     }
@@ -66,16 +81,16 @@ class E extends r.PureComponent {
             { className: n, children: r } = this.props,
             a = [0, 1],
             s = ["0px", "1px"],
-            l = c.A.accelerate({
+            l = u.A.accelerate({
                 pointerEvents: e ? "none" : "auto",
-                cursor: e ? "grabbing" : "grab",
+                cursor: e ? "grabbing" : null != this.props.selector ? "auto" : "grab",
                 transform: [
                     { translateX: t.x.interpolate({ inputRange: a, outputRange: s }) },
                     { translateY: t.y.interpolate({ inputRange: a, outputRange: s }) },
                 ],
                 ...this.props.style,
             });
-        return (0, i.jsx)(c.A.div, {
+        return (0, i.jsx)(u.A.div, {
             ref: this._ref,
             className: n,
             onMouseDown: this.handleMouseDown,
@@ -88,29 +103,43 @@ class E extends r.PureComponent {
         e.preventDefault();
     };
     handleMouseDown = (e) => {
-        let { dragAnywhere: t, disabled: n, selector: i } = this.props;
-        if (n) return;
-        let { position: r } = this.state,
-            a = e.target;
-        if (e.button === _.hE4.PRIMARY && (t || (null != i && a.matches(i)))) {
-            (this.grabDimensions(),
-                (this._dragStart = { x: e.clientX, y: e.clientY }),
-                (this._offsetX = e.clientX - r.x._value),
-                (this._offsetY = e.clientY - r.y._value));
-            let t = e.nativeEvent.view;
-            (this._removeListeners(),
-                t.addEventListener("mousemove", this.handleMouseMove),
-                t.addEventListener("mouseup", this.handleMouseUp),
-                (this._removeListeners = () => {
-                    (t.removeEventListener("mousemove", this.handleMouseMove),
-                        t.removeEventListener("mouseup", this.handleMouseUp));
-                }));
-        }
+        this.props.usePointerEvents || this.beginDrag(e.nativeEvent, e.target);
     };
+    beginDrag = (() => {
+        var e = this;
+        return function (t) {
+            let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : t.target,
+                { dragAnywhere: i, disabled: r, selector: a } = e.props;
+            if (r) return;
+            let { position: s } = e.state;
+            if ((0, _.vq)(n, Element) && t.button === E.hE4.PRIMARY && (i || (null != a && null != n.closest(a)))) {
+                (e.grabDimensions(),
+                    (e._dragStart = { x: t.clientX, y: t.clientY }),
+                    (e._lastPointer = e._dragStart),
+                    (e._offsetX = t.clientX - s.x._value),
+                    (e._offsetY = t.clientY - s.y._value));
+                let n = t.view;
+                if (null == n) return;
+                e._removeListeners();
+                let i = !0 === e.props.usePointerEvents,
+                    r = i ? "pointermove" : "mousemove",
+                    a = i ? "pointerup" : "mouseup";
+                (n.addEventListener(r, e.handleMouseMove, i),
+                    n.addEventListener(a, e.handleMouseUp, i),
+                    i && n.addEventListener("pointercancel", e.handleMouseUp, !0),
+                    (e._removeListeners = () => {
+                        (n.removeEventListener(r, e.handleMouseMove, i),
+                            n.removeEventListener(a, e.handleMouseUp, i),
+                            i && n.removeEventListener("pointercancel", e.handleMouseUp, !0));
+                    }));
+            }
+        };
+    })();
     handleMouseMove = (e) => {
         e.preventDefault();
         let { onDragStart: t, onDrag: n, disabled: i } = this.props;
         if (i) return;
+        this._lastPointer = { x: e.clientX, y: e.clientY };
         let { dragging: r, dragging: a } = this.state,
             s = r;
         (!r &&
@@ -128,61 +157,70 @@ class E extends r.PureComponent {
                     null,
                     !1,
                 ),
-                (0, d.flushSync)(() => {
+                (0, c.flushSync)(() => {
                     (this.setState({ dragging: s }), a || t?.(e.clientX, e.clientY), n?.(e.clientX, e.clientY));
                 })));
     };
     handleMouseUp = (e) => {
         (this._removeListeners(),
             this.state.dragging &&
-                (0, d.flushSync)(() => {
+                (0, c.flushSync)(() => {
                     this.setState({ dragging: !1 });
-                    let { onDragEnd: t } = this.props;
-                    t?.(e.clientX, e.clientY);
+                    let { onDragEnd: t } = this.props,
+                        n = "pointercancel" === e.type ? this._lastPointer : { x: e.clientX, y: e.clientY };
+                    t?.(n.x, n.y);
                 }));
     };
 }
-var A = n(699426),
-    f = n(806931),
-    h = n(155819);
-let I = { top: 80, bottom: 132, left: 80, right: 80 },
-    p = { [_.CUs.TOP_RIGHT]: h.En, [_.CUs.TOP_LEFT]: h.rG, [_.CUs.BOTTOM_LEFT]: h.j$, [_.CUs.BOTTOM_RIGHT]: h.Ue },
-    m = {
-        [_.CUs.TOP_RIGHT]: o.R.HORIZONTAL_LEFT,
-        [_.CUs.TOP_LEFT]: o.R.HORIZONTAL_RIGHT,
-        [_.CUs.BOTTOM_LEFT]: o.R.HORIZONTAL_RIGHT,
-        [_.CUs.BOTTOM_RIGHT]: o.R.HORIZONTAL_LEFT,
+var f = n(699426),
+    h = n(806931),
+    I = n(155819);
+let p = { top: 80, bottom: 132, left: 80, right: 80 },
+    m = { [E.CUs.TOP_RIGHT]: I.En, [E.CUs.TOP_LEFT]: I.rG, [E.CUs.BOTTOM_LEFT]: I.j$, [E.CUs.BOTTOM_RIGHT]: I.Ue },
+    g = {
+        [E.CUs.TOP_RIGHT]: o.R.HORIZONTAL_LEFT,
+        [E.CUs.TOP_LEFT]: o.R.HORIZONTAL_RIGHT,
+        [E.CUs.BOTTOM_LEFT]: o.R.HORIZONTAL_RIGHT,
+        [E.CUs.BOTTOM_RIGHT]: o.R.HORIZONTAL_LEFT,
     };
-function g(e, t) {
+function T(e, t) {
     let n = 40 * Math.round(e / 40);
     return (0, l.clamp)(n, t.minWidth, t.maxWidth);
 }
-function T(e) {
-    let { resizableNode: t, onResize: n, onResizeEnd: a, resizeConfig: l, position: d } = e,
-        c = (0, o.A)({
-            minDimension: l.minWidth,
-            maxDimension: l.maxWidth + 20,
+function S(e) {
+    let { resizableNode: t, onResizeStart: n, onResize: a, onResizeEnd: l, resizeConfig: d, position: c } = e,
+        u = (0, o.A)({
+            minDimension: d.minWidth,
+            maxDimension: d.maxWidth + 20 * (!1 !== d.allowOvershoot),
             resizableDomNodeRef: t,
-            onElementResize: n,
-            onElementResizeEnd: a,
-            orientation: m[d],
+            onElementResize: a,
+            onElementResizeEnd: l,
+            orientation: g[c],
             usePointerEvents: !0,
         }),
-        u = r.useCallback(
+        _ = r.useCallback(
             (e) => {
-                (e.stopPropagation(), c(e));
+                0 === e.button &&
+                    (e.preventDefault(),
+                    e.stopPropagation(),
+                    e.currentTarget.setPointerCapture?.(e.pointerId),
+                    n(),
+                    u(e));
             },
-            [c],
+            [u, n],
         );
-    return (0, i.jsx)("div", { onMouseDown: u, className: s()(h.Di, p[d]) });
+    return (0, i.jsx)("div", { onPointerDown: _, className: s()(I.Di, m[c]) });
 }
-class S extends r.PureComponent {
+class N extends r.PureComponent {
     static defaultProps = { hidden: !1, roundCorners: !0 };
     state = { isResizing: !1 };
     _draggable;
     _innerDivRef = r.createRef();
     _resizeObserver;
     _width = null;
+    _isDragging = !1;
+    _isSnapping = !1;
+    _snapGeneration = 0;
     _boundWidth = 0;
     _boundHeight = 0;
     _velocityX = 0;
@@ -194,7 +232,13 @@ class S extends r.PureComponent {
         this.setPosition(this.props.position);
     }
     componentDidUpdate(e) {
-        if (null != this.props.width && null != this.props.resizeConfig && e.width !== this.props.width) {
+        if (
+            (null == this.props.controlsInset ||
+                e.position === this.props.position ||
+                this._isSnapping ||
+                this.animateToPosition(this.props.position),
+            null != this.props.width && null != this.props.resizeConfig && e.width !== this.props.width)
+        ) {
             let t = this._width ?? e.width ?? this.props.width;
             ((this._width = this.props.width),
                 null != this._innerDivRef.current &&
@@ -212,7 +256,7 @@ class S extends r.PureComponent {
             (this.ensureIsInPosition(), this.ensureWidth());
     }
     componentWillUnmount() {
-        this._resizeObserver?.disconnect();
+        (this._snapGeneration++, this._resizeObserver?.disconnect());
     }
     getPosition(e) {
         let t = this._innerDivRef.current;
@@ -232,15 +276,15 @@ class S extends r.PureComponent {
             } = this.props,
             c = Math.round(n),
             u = Math.round(l - r - this._boundHeight),
-            E = Math.round(i),
+            _ = Math.round(i),
             A = Math.round(s - a - this._boundWidth);
         if (null != o) return { y: d?.(o.y) ?? o.y ?? 0, x: o?.x ?? 0 };
         switch (e) {
-            case _.CUs.TOP_LEFT:
-                return { y: c, x: E };
-            case _.CUs.BOTTOM_LEFT:
-                return { y: u, x: E };
-            case _.CUs.TOP_RIGHT:
+            case E.CUs.TOP_LEFT:
+                return { y: c, x: _ };
+            case E.CUs.BOTTOM_LEFT:
+                return { y: u, x: _ };
+            case E.CUs.TOP_RIGHT:
                 return { y: c, x: A };
             default:
                 return { y: u, x: A };
@@ -252,7 +296,16 @@ class S extends r.PureComponent {
     }
     animateToPosition(e, t) {
         let { x: n, y: i } = this.getPosition(e);
-        this._draggable?.animateToPosition(n, i, {}, t);
+        if (null != this.props.controlsInset && d.Ay.useReducedMotion) {
+            (this._draggable?.setPosition(n, i), t?.());
+            return;
+        }
+        this._draggable?.animateToPosition(
+            n,
+            i,
+            null != this.props.controlsInset ? { tension: 170, friction: 26 } : {},
+            t,
+        );
     }
     getSettledRect(e) {
         let t = this._innerDivRef.current?.getBoundingClientRect();
@@ -269,7 +322,7 @@ class S extends r.PureComponent {
     ensureWidth = () => {
         let { onResize: e, edgeOffsetLeft: t, edgeOffsetRight: n, maxX: i, resizeConfig: r } = this.props;
         if (null == r) return;
-        let a = g(i - (t + n), r);
+        let a = T(i - (t + n), r);
         this.getWidth() > a && ((this._width = a), e?.(a));
     };
     calculateDecayingPosition(e, t, n, i) {
@@ -278,8 +331,8 @@ class S extends r.PureComponent {
     getXOffset() {
         let { position: e, edgeOffsetLeft: t, edgeOffsetRight: n } = this.props;
         switch (e) {
-            case _.CUs.TOP_LEFT:
-            case _.CUs.BOTTOM_LEFT:
+            case E.CUs.TOP_LEFT:
+            case E.CUs.BOTTOM_LEFT:
                 return -t;
             default:
                 return n;
@@ -288,19 +341,21 @@ class S extends r.PureComponent {
     getYOffset() {
         let { position: e, edgeOffsetTop: t, edgeOffsetBottom: n } = this.props;
         switch (e) {
-            case _.CUs.TOP_LEFT:
-            case _.CUs.TOP_RIGHT:
+            case E.CUs.TOP_LEFT:
+            case E.CUs.TOP_RIGHT:
                 return -t;
             default:
                 return n;
         }
     }
     getWidth() {
-        let { width: e } = this.props;
-        return this._width ?? e ?? f.fG[f.R8.VIDEO];
+        let { width: e } = this.props,
+            t = this._width ?? e ?? h.fG[h.R8.VIDEO],
+            { resizeConfig: n, aspectRatio: i, fixedHeight: r } = this.props;
+        return null != n && (null != i || null != r) ? (0, l.clamp)(t, n.minWidth, n.maxWidth) : t;
     }
     get inPopout() {
-        return this.props.appContext === _.BRT.POPOUT;
+        return this.props.appContext === E.BRT.POPOUT;
     }
     handleSetInnerDivRef = (e) => {
         this._innerDivRef.current = e;
@@ -310,7 +365,7 @@ class S extends r.PureComponent {
             ((this._resizeObserver = new t.ResizeObserver(this.handleInnerResize)), this._resizeObserver?.observe(e));
     };
     handleInnerResize = () => {
-        this.ensureIsInPosition();
+        (null != this.props.controlsInset && (this._isDragging || this._isSnapping)) || this.ensureIsInPosition();
         let { id: e, onHeightChange: t } = this.props;
         null != t &&
             null != this._innerDivRef.current &&
@@ -319,17 +374,31 @@ class S extends r.PureComponent {
     handleSetDraggableRef = (e) => {
         this._draggable = e;
     };
+    handleResizeStart = () => this.setState({ isResizing: !0 });
     handleResize = (e) => {
         ((this._width = e), this.state.isResizing || this.setState({ isResizing: !0 }));
     };
     handleResizeEnd = (e) => {
         let { onResize: t, resizeConfig: n } = this.props;
         if (null == n) return;
-        let i = g(e, n);
-        ((this._width = i), t?.(i), this.setState({ isResizing: !1 }), this.ensureWidth());
+        let i = T(e, n);
+        ((this._width = i),
+            t?.(i),
+            this.setState({ isResizing: !1 }),
+            this.ensureWidth(),
+            this.props.onResizeEnd?.(this.getWidth()));
     };
+    startHandleDrag(e) {
+        this.state.isResizing ||
+            (this._isSnapping &&
+                (this._snapGeneration++, (this._isSnapping = !1), this.props.onDragSettle?.(this.props.id, null)),
+            this._draggable?.beginDrag(e));
+    }
     handleDragStart = (e, t) => {
-        ((this._velocityX = 0),
+        ((this._isDragging = !0),
+            (this._isSnapping = !1),
+            this._snapGeneration++,
+            (this._velocityX = 0),
             (this._velocityY = 0),
             (this._lastMoveX = e),
             (this._lastMoveY = t),
@@ -356,27 +425,26 @@ class S extends r.PureComponent {
             a.y > r / 2 && (s = !1),
             (n =
                 s && l
-                    ? _.CUs.TOP_LEFT
+                    ? E.CUs.TOP_LEFT
                     : s && !l
-                      ? _.CUs.TOP_RIGHT
+                      ? E.CUs.TOP_RIGHT
                       : !s && l
-                        ? _.CUs.BOTTOM_LEFT
-                        : _.CUs.BOTTOM_RIGHT));
+                        ? E.CUs.BOTTOM_LEFT
+                        : E.CUs.BOTTOM_RIGHT));
         let o = this.getSettledRect(n);
-        if (
-            (this.animateToPosition(n, () => {
-                (this.ensureIsInPosition(),
-                    this.props.onDragSettle?.(
-                        this.props.id,
-                        this._innerDivRef.current?.getBoundingClientRect() ?? null,
-                    ));
-            }),
-            n !== this.props.position)
-        ) {
+        ((this._isDragging = !1), (this._isSnapping = !0));
+        let d = ++this._snapGeneration;
+        if ((this.props.onDragEnd?.(e, t), n !== this.props.position)) {
             let { id: e, onMove: t } = this.props;
             t?.(e, n);
         }
-        (this.props.onDragEnd?.(e, t), this.props.onDragRelease?.(this.props.id, { x: e, y: t }, o));
+        (this.animateToPosition(n, () => {
+            d === this._snapGeneration &&
+                ((this._isSnapping = !1),
+                this.setPosition(n),
+                this.props.onDragSettle?.(this.props.id, this._innerDivRef.current?.getBoundingClientRect() ?? null));
+        }),
+            this.props.onDragRelease?.(this.props.id, { x: e, y: t }, o));
     };
     render() {
         let {
@@ -387,36 +455,62 @@ class S extends r.PureComponent {
                 hidden: a,
                 roundCorners: l,
                 className: o,
-                position: d,
-                resizeConfig: c,
+                position: c,
+                resizeConfig: u,
             } = this.props,
-            u = this.getWidth(),
-            _ = {};
+            _ = this.getWidth(),
+            E = {};
         return (
             null != r
-                ? (_ = { transform: `translate3d(${r.x}, ${r.y}, 0)`, width: r.width, height: r.height })
-                : null != c &&
-                  (_ = { width: u, transition: this.state.isResizing ? "none" : "width 0.2s ease-in-out" }),
-            (0, i.jsxs)(E, {
-                dragAnywhere: !0,
+                ? (E = { transform: `translate3d(${r.x}, ${r.y}, 0)`, width: r.width, height: r.height })
+                : null != u &&
+                  (E = {
+                      width: _,
+                      transition:
+                          this.state.isResizing || (null != this.props.controlsInset && d.Ay.useReducedMotion)
+                              ? "none"
+                              : "width 0.2s ease-in-out",
+                  }),
+            (null != this.props.aspectRatio || null != this.props.fixedHeight) &&
+                (E = {
+                    ...E,
+                    position: "relative",
+                    aspectRatio: this.props.aspectRatio,
+                    height: this.props.fixedHeight,
+                    maxWidth: u?.maxWidth,
+                }),
+            null != this.props.controlsInset &&
+                (E = {
+                    ...E,
+                    height: void 0,
+                    aspectRatio: void 0,
+                    "--custom-media-aspect-ratio": this.props.aspectRatio ?? "auto",
+                    "--custom-media-height": null != this.props.fixedHeight ? `${this.props.fixedHeight}px` : "auto",
+                }),
+            (0, i.jsxs)(A, {
+                dragAnywhere: null == this.props.dragHandleSelector,
+                selector: this.props.dragHandleSelector,
+                usePointerEvents: null != this.props.dragHandleSelector,
                 ref: this.handleSetDraggableRef,
-                className: s()(h.GE, o, { [h.R]: a, [h.Vq]: l }),
-                maxX: e,
-                maxY: t,
-                minY: n ?? 0,
+                className: s()(I.GE, o, { [I.R]: a, [I.w4]: this.state.isResizing, [I.Vq]: l }),
+                maxX: e - (this.props.controlsInset ?? 0),
+                maxY: t - (this.props.controlsInset ?? 0),
+                minX: this.props.controlsInset ?? 0,
+                minY: Math.max(n ?? 0, this.props.controlsInset ?? 0),
                 disabled: null != r,
                 onDragStart: this.handleDragStart,
                 onDrag: this.handleDrag,
                 onDragEnd: this.handleDragEnd,
                 children: [
-                    (0, i.jsx)("div", { ref: this.handleSetInnerDivRef, style: _, children: this.props.children }),
-                    null != c
-                        ? (0, i.jsx)(T, {
+                    (0, i.jsx)("div", { ref: this.handleSetInnerDivRef, style: E, children: this.props.children }),
+                    null != u
+                        ? (0, i.jsx)(S, {
+                              onResizeStart: this.handleResizeStart,
                               onResize: this.handleResize,
                               onResizeEnd: this.handleResizeEnd,
                               resizableNode: this._innerDivRef,
-                              resizeConfig: c,
-                              position: d,
+                              resizeConfig: u,
+                              position: c,
                           })
                         : null,
                 ],
@@ -424,7 +518,7 @@ class S extends r.PureComponent {
         );
     }
 }
-let N = r.memo(function (e) {
+let C = r.memo(function (e) {
     let {
             selectedPIPWindow: t,
             pipWindows: n,
@@ -434,13 +528,13 @@ let N = r.memo(function (e) {
             onWindowMove: d,
             onWindowResize: c,
             onWindowHeightChange: u,
-            dockedRect: E,
-            pictureInPictureComponents: f,
-            appContext: p,
+            dockedRect: _,
+            pictureInPictureComponents: A,
+            appContext: h,
             roundCorners: m,
             resizeConfig: g,
             className: T,
-            getDockedRectPositionY: N,
+            getDockedRectPositionY: S,
         } = e,
         [C, O] = r.useState(!1),
         R = r.useMemo(
@@ -448,17 +542,17 @@ let N = r.memo(function (e) {
                 null == t
                     ? null
                     : n.map((e) => {
-                          if (e.id !== t.id && e.component !== _.o1q.ACTIVITY && e.component !== _.o1q.FRAME)
+                          if (e.id !== t.id && e.component !== E.o1q.ACTIVITY && e.component !== E.o1q.FRAME)
                               return null;
-                          let n = "string" == typeof e.component ? f[e.component] : e.component;
+                          let n = "string" == typeof e.component ? A[e.component] : e.component;
                           return (0, i.jsx)(n, { width: a, ...e.props }, e.id);
                       }),
-            [n, t, a, f],
+            [n, t, a, A],
         ),
-        L = r.useCallback(() => {
+        y = r.useCallback(() => {
             O(!0);
         }, []),
-        y = r.useCallback(() => {
+        L = r.useCallback(() => {
             O(!1);
         }, []),
         b = r.useCallback(
@@ -467,32 +561,32 @@ let N = r.memo(function (e) {
             },
             [u],
         ),
-        D = r.useMemo(() => n.some((e) => e.component === _.o1q.ACTIVITY), [n]),
-        v = r.useMemo(() => n.some((e) => e.component === _.o1q.FRAME), [n]);
+        D = r.useMemo(() => n.some((e) => e.component === E.o1q.ACTIVITY), [n]),
+        v = r.useMemo(() => n.some((e) => e.component === E.o1q.FRAME), [n]);
     return null == t
-        ? (0, i.jsx)(A.Ay, { children: (0, i.jsx)("div", { className: h._I }) })
-        : (0, i.jsx)(A.Ay, {
+        ? (0, i.jsx)(f.Ay, { children: (0, i.jsx)("div", { className: I._I }) })
+        : (0, i.jsx)(f.Ay, {
               children: (0, i.jsx)("div", {
-                  className: s()(h._I, { [h.cB]: C }, T),
-                  children: (0, i.jsx)(S, {
-                      appContext: p,
+                  className: s()(I._I, { [I.cB]: C }, T),
+                  children: (0, i.jsx)(N, {
+                      appContext: h,
                       position: t.position,
                       id: t.id,
                       hidden: t.hidden,
                       onMove: d,
                       onResize: c,
                       onHeightChange: b,
-                      onDragStart: L,
-                      onDragEnd: y,
+                      onDragStart: y,
+                      onDragEnd: L,
                       maxX: l,
                       maxY: o,
                       width: a,
-                      dockedRect: E,
-                      getDockedRectPositionY: N,
-                      edgeOffsetTop: I.top,
-                      edgeOffsetBottom: I.bottom,
-                      edgeOffsetLeft: I.left,
-                      edgeOffsetRight: I.right,
+                      dockedRect: _,
+                      getDockedRectPositionY: S,
+                      edgeOffsetTop: p.top,
+                      edgeOffsetBottom: p.bottom,
+                      edgeOffsetLeft: p.left,
+                      edgeOffsetRight: p.right,
                       roundCorners: m,
                       resizeConfig: D || v ? void 0 : g,
                       children: R,
