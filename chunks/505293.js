@@ -26,8 +26,8 @@ var r = n(192308),
 let R = (0, o.debounce)(u.a8, 1e3),
     L = {},
     y = {},
-    D = 3 * S.A.Millis.MINUTE,
-    b = 5 * S.A.Millis.SECOND,
+    b = 3 * S.A.Millis.MINUTE,
+    D = 5 * S.A.Millis.SECOND,
     v = 12 * S.A.Millis.SECOND,
     P = null,
     M = new Set();
@@ -60,7 +60,7 @@ function F(e, t) {
     if (g.A.getAllActiveStreamKeys().includes(e)) return;
     let n = y[e] ?? new d.Ep();
     ((y[e] = n),
-        n.start(t ? v : b, () => {
+        n.start(t ? v : D, () => {
             c.h.dispatch({ type: "STREAM_TIMED_OUT", streamKey: e });
         }));
 }
@@ -139,7 +139,7 @@ class B extends _.A {
                     if (!r && e.state !== O.XYD.ENDED) {
                         let t = (0, N._z)(e),
                             n = L[t] ?? new d.Ep();
-                        (n.start(D, () => (0, u.Xi)(t, !1)), (L[t] = n));
+                        (n.start(b, () => (0, u.Xi)(t, !1)), (L[t] = n));
                     }
                     if (r && e.state === O.XYD.ENDED) {
                         w((0, N._z)(e));

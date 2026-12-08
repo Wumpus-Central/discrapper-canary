@@ -28,7 +28,7 @@ function R() {
         A.A.forEachGuild((e) => {
             y(e);
         }),
-        D());
+        b());
 }
 function L(e) {
     for (let t in (delete p[e], delete S[e], delete m[e], delete g[e], delete T[e], y(e), g[e])) v(e, t);
@@ -52,10 +52,10 @@ function y(e) {
             }
         }
 }
-function D() {
+function b() {
     for (let e in ((N = {}), g)) for (let t in g[e]) v(e, t);
 }
-function b(e) {
+function D(e) {
     let t = d.A.getBasicChannel(e);
     null != t && o.wE.has(t.type) && v(t.guild_id, t.id);
 }
@@ -157,12 +157,12 @@ function G() {
                 let i = g[e][t][n];
                 u.Ay.isForumPostUnread(n) && V(T, i, i, !1);
             }
-    D();
+    b();
 }
 function x() {
     let e = C;
     if ((C = _.Ay.getChannelId()) === e) return !1;
-    (b(e), b(C));
+    (D(e), D(C));
 }
 function k(e) {
     let t = u.Ay.getMentionCount(e.id) > 0,

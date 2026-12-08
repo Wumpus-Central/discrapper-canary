@@ -154,16 +154,16 @@ function y(e, t) {
             }
         });
 }
-function D(e) {
+function b(e) {
     (y(e.content ?? null, e.channel_id),
         e.message_snapshots?.forEach((t) => {
             let { message: n } = t;
             return y(n.content, e.channel_id);
         }));
 }
-class b extends i.A {
+class D extends i.A {
     constructor() {
-        (super(), (0, d.A)(this, D));
+        (super(), (0, d.A)(this, b));
     }
 }
-let v = new b();
+let v = new D();

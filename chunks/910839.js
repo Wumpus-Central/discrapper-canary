@@ -31,8 +31,8 @@ var O = n(12351),
     R = n(915089),
     L = n(719067),
     y = n(858760),
-    D = n(734057),
-    b = n(458294),
+    b = n(734057),
+    D = n(458294),
     v = n(71393),
     P = n(290863),
     M = n(217366),
@@ -169,13 +169,13 @@ class Z extends r.Component {
         });
     }
 }
-let ee = _.Ay.connectStores([M.Ay, D.A], (e) => {
+let ee = _.Ay.connectStores([M.Ay, b.A], (e) => {
         let { channel: t } = e;
         return {
             unread: M.Ay.hasUnread(t.id),
             mentions: M.Ay.getMentionCount(t.id),
             isMentionLowImportance: M.Ay.getIsMentionLowImportance(t.id),
-            category: D.A.getChannel(t.parent_id),
+            category: b.A.getChannel(t.parent_id),
         };
     })(Z),
     et = _.Ay.connectStores([w.Ay], (e) => {
@@ -184,9 +184,9 @@ let ee = _.Ay.connectStores([M.Ay, D.A], (e) => {
             throw Error("ConnectedVoiceChannel - somehow we got a voice channel with no guild_id...");
         return { voiceStates: w.Ay.getVoiceStates(t.guild_id)[t.id] };
     })(Z),
-    en = _.Ay.connectStores([b.default], (e) => {
+    en = _.Ay.connectStores([D.default], (e) => {
         let { guild: t } = e;
-        return { unread: b.default.hasUnread(t.id) };
+        return { unread: D.default.hasUnread(t.id) };
     })(F.OS),
     ei = _.Ay.connectStores([M.Ay, P.A], (e) => {
         let { channel: t } = e,
@@ -197,9 +197,9 @@ let ee = _.Ay.connectStores([M.Ay, D.A], (e) => {
             { mentions: M.Ay.getMentionCount(t.id), status: n }
         );
     })(F.nG),
-    er = _.Ay.connectStores([D.A, M.Ay, P.A], (e) => {
+    er = _.Ay.connectStores([b.A, M.Ay, P.A], (e) => {
         let { user: t } = e,
-            n = D.A.getDMFromUserId(t.id);
+            n = b.A.getDMFromUserId(t.id);
         return {
             mentions: null != n ? M.Ay.getMentionCount(n) : 0,
             status: P.A.getStatus(t.id),

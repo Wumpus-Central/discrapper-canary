@@ -7,7 +7,7 @@
     jJ: () => V,
     xD: () => L,
     resolveCampaignComponents: () => y,
-    FJ: () => D,
+    FJ: () => b,
     rh: () => K,
 }),
     n(321073));
@@ -107,15 +107,15 @@ function y(e, t, n, i, r) {
         ).map((e) => P(e, n, i));
     });
 }
-function D(e, t, n) {
+function b(e, t, n) {
     let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : a.j.DESKTOP;
     return e.filter((e) => e.platform === i && !v(e)).map((e) => P(e, t, n));
 }
-function b(e) {
+function D(e) {
     return (0, p.ii)(c.m, e.properties);
 }
 function v(e) {
-    return b(e).isDefaultBase;
+    return D(e).isDefaultBase;
 }
 function P(e, t, n) {
     let i = (0, f.v)((0, p.ii)(c.m, e.properties), t),
@@ -177,7 +177,7 @@ function k(e, t) {
     let s = new Map(),
         l = 0;
     for (let e of i.values()) {
-        let t = x(e.component_type, b(e));
+        let t = x(e.component_type, D(e));
         (s.set(t, (s.get(t) ?? 0) + 1), w(e) && l++);
     }
     let o = [
@@ -305,7 +305,7 @@ let H = {
 function j(e) {
     let t = new Map();
     for (let n of e) {
-        let e = b(n);
+        let e = D(n);
         if (!e.isDefaultBase)
             for (let i of (function (e, t) {
                 if (e.component_type === s.oW.MOBILE_BOTTOM_SHEET) {

@@ -26,8 +26,8 @@ var f = n(628983),
     R = n(273431),
     L = n(252431),
     y = n(395504),
-    D = n(206885),
-    b = n(622794);
+    b = n(206885),
+    D = n(622794);
 let v = new Map();
 var P = n(970278),
     M = n(152007),
@@ -143,16 +143,16 @@ function eL(e, t) {
 function ey(e) {
     return null != e && e.isPrivate() && !Z.Ay.isGuildOrCategoryOrChannelMuted(e.guild_id, e.id);
 }
-function eD(e, t) {
+function eb(e, t) {
     return null != i && i.isInstanceFocused() && i.isPinned(en.uss.TEXT)
         ? e
-        : !(null == t || __OVERLAY__) && !!D.O && (0, n(267355).W)(t);
+        : !(null == t || __OVERLAY__) && !!b.O && (0, n(267355).W)(t);
 }
-function eb(e, t) {
+function eD(e, t) {
     ee.default.getCurrentUser()?.hasAnyStaffLevel() && eo.log("STAFF-ACK-LOG:", t, e.channelId);
 }
 function ev(e, t) {
-    if ((eb(e, "shouldAutomaticallyAck called"), e.type !== es.P.CHANNEL)) return (eb(e, "not channel read state"), !1);
+    if ((eD(e, "shouldAutomaticallyAck called"), e.type !== es.P.CHANNEL)) return (eD(e, "not channel read state"), !1);
     let n = W.A.getChannel(e.channelId),
         i = null != n && n.isForumPost();
     if (
@@ -160,24 +160,24 @@ function ev(e, t) {
         E.Ay.getActivityPanelMode() === ei.Gd.PANEL &&
         E.Ay.getFocusedLayout() === ei.E8.NO_CHAT
     )
-        return (eb(e, "In activity"), !1);
-    if (z.A.isIdle()) return (eb(e, "Is idle"), !1);
-    if (!e.canTrackUnreads()) return (eb(e, "Cannot track unreads"), !1);
-    if (n?.isForumLikeChannel() !== !0 && !em.isAnyWindowFocused(e.channelId) && !eD(!0, e.channelId)) return !1;
-    if (i && !e._persisted) return (eb(e, "unpersisted forum post"), !0);
-    if (!e.hasUnreadOrMentions()) return (eb(e, "No unread or mentions"), !1);
-    if (n?.isForumLikeChannel() === !0) return (eb(e, "Forum-like channel"), !1);
-    if (!(i && !e._isJoinedThread) && !Y.A.isAtBottom(e.channelId)) return (eb(e, "Not at bottom"), !1);
+        return (eD(e, "In activity"), !1);
+    if (z.A.isIdle()) return (eD(e, "Is idle"), !1);
+    if (!e.canTrackUnreads()) return (eD(e, "Cannot track unreads"), !1);
+    if (n?.isForumLikeChannel() !== !0 && !em.isAnyWindowFocused(e.channelId) && !eb(!0, e.channelId)) return !1;
+    if (i && !e._persisted) return (eD(e, "unpersisted forum post"), !0);
+    if (!e.hasUnreadOrMentions()) return (eD(e, "No unread or mentions"), !1);
+    if (n?.isForumLikeChannel() === !0) return (eD(e, "Forum-like channel"), !1);
+    if (!(i && !e._isJoinedThread) && !Y.A.isAtBottom(e.channelId)) return (eD(e, "Not at bottom"), !1);
     let r = f.A.getLayout(e.channelId);
     if (!f.A.getChatOpen(e.channelId) && (r === en.DUB.NO_CHAT || r === en.DUB.FULL_SCREEN))
-        return (eb(e, "Fullscreen video"), !1);
-    if (!em.isChannelAckable(e.channelId)) return (eb(e, "Not ackable"), !1);
+        return (eD(e, "Fullscreen video"), !1);
+    if (!em.isChannelAckable(e.channelId)) return (eD(e, "Not ackable"), !1);
     let a = X.A.getMessages(e.channelId);
     return null == a || !a.ready || a.loadingMore
-        ? (eb(e, "Still loading messages"), !1)
-        : (0, b.oE)(e.channelId, t)
-          ? (eb(e, "Acked"), !0)
-          : (eb(e, "Chat not focused"), !1);
+        ? (eD(e, "Still loading messages"), !1)
+        : (0, D.oE)(e.channelId, t)
+          ? (eD(e, "Acked"), !0)
+          : (eD(e, "Chat not focused"), !1);
 }
 class eP {
     static _guildReadStateSentinels = {};
@@ -1465,14 +1465,14 @@ let e5 = new e6(_.h, {
                 })(r, (e) => et.A.isFocused(e)) ||
                 em.isAnyWindowFocused(r);
             if (E && ev(l) && !s) {
-                let e = eD(!0, l.channelId) ? en.JJy.OVERLAY : en.JJy.CHANNEL;
+                let e = eb(!0, l.channelId) ? en.JJy.OVERLAY : en.JJy.CHANNEL;
                 return l.ack({
                     messageId: a.id,
                     trackAnalytics: !0,
                     location: { section: e, object: en.ZSU.ACK_INCOMING_MESSAGE, objectType: en.btD.ACK_AUTOMATIC },
                 });
             }
-            if (eD(E && null != i && i.isInstanceLocked(), r))
+            if (eb(E && null != i && i.isInstanceLocked(), r))
                 return l.ack({
                     messageId: a.id,
                     trackAnalytics: !0,
@@ -1485,7 +1485,7 @@ let e5 = new e6(_.h, {
             if (
                 (null == l.oldestUnreadMessageId || l.oldestUnreadMessageIdStale
                     ? (l.oldestUnreadMessageId = a.id)
-                    : o || (0, b.i$)() === r || (l.oldestUnreadMessageId = a.id),
+                    : o || (0, D.i$)() === r || (l.oldestUnreadMessageId = a.id),
                 !d && l.unreadCount++,
                 !(
                     Q.A.isBlockedOrIgnoredForMessage(a) ||

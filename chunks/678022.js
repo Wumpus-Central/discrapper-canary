@@ -1,6 +1,6 @@
 n.d(t, {
     E2: () => m,
-    Vj: () => D,
+    Vj: () => b,
     QS: () => P,
     zG: () => w,
     yF: () => B,
@@ -28,7 +28,7 @@ n.d(t, {
     MK: () => C,
     Sn: () => K,
     EJ: () => T,
-    Hd: () => b,
+    Hd: () => D,
     F6: () => H,
     wU: () => g,
 });
@@ -142,10 +142,10 @@ function L(e) {
 function y(e) {
     return h(r.bb.INCREASED_VIDEO_UPLOAD_QUALITY, e);
 }
-function D(e) {
+function b(e) {
     return h(r.bb.CUSTOM_DISCRIMINATOR, e);
 }
-function b(e) {
+function D(e) {
     return h(r.bb.BOOST_DISCOUNT, e);
 }
 function v(e) {

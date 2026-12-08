@@ -124,7 +124,7 @@ function L(e) {
 function y(e) {
     return !u.lV.has(e.status);
 }
-class D extends a.Ay.Store {
+class b extends a.Ay.Store {
     initialize() {
         this.waitFor(o.default, d.Ay);
     }
@@ -174,7 +174,7 @@ class D extends a.Ay.Store {
         return null == e ? {} : (I[e]?.[t ?? h] ?? {});
     }
 }
-let b = new D(l.h, {
+let D = new b(l.h, {
     CONNECTION_OPEN: function (e) {
         let { guilds: t } = e;
         return (
@@ -279,7 +279,7 @@ n.d(
         AZ: function (e) {
             return null != e && u.lV.has(e.status);
         },
-        Ay: b,
+        Ay: D,
         Fd: L,
         W$: function (e, t) {
             return new Date(e.scheduled_start_time).getTime() < Date.now() + 1e3 * t;

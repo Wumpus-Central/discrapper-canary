@@ -63,17 +63,17 @@ n.d(
                 }),
                 R = (0, m.C)(t.helpArticle, ""),
                 { icon: M, iconPosition: C } = (0, b.xh)({ buttonAction: t.ctaAction }),
-                P = e.getFormatVariableValues(N.intl.currentLocale),
-                h = (0, _.d)(t.body, P);
-            if (!h.ok) return null;
-            let v = (0, _.n)(t.ctaLabel, P);
+                h = e.getFormatVariableValues(N.intl.currentLocale),
+                P = (0, _.d)(t.body, h);
+            if (!P.ok) return null;
+            let v = (0, _.n)(t.ctaLabel, h);
             if (!v.ok) return null;
             let D = (0, l.jsxs)(A.T0, {
                     onClick: S,
                     children: [
                         (0, l.jsxs)(A.In, {
                             children: [
-                                h.content,
+                                P.content,
                                 null != R &&
                                     (0, l.jsxs)(l.Fragment, {
                                         children: [
@@ -117,7 +117,7 @@ n.d(
                         noticeType: f.kqX.PREMIUM_MARKETING_NAGBAR,
                         variant: "promotion",
                         type: "nitro",
-                        message: h.content,
+                        message: P.content,
                         link: L,
                         primaryAction:
                             "" !== v.content ? { text: v.content, icon: M ?? d.NitroWheelIcon, onClick: O } : void 0,

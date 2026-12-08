@@ -19,13 +19,13 @@ n.d(
                 h = m.intl.string(m.t.eikz43),
                 g = (0, a.V)(),
                 E = (0, r.O)(),
-                I = g?.subscriptionTrial,
-                p = null != I || null != E,
-                A = I?.skuId ?? d.pe.TIER_2,
-                x = p
+                p = g?.subscriptionTrial,
+                I = null != p || null != E,
+                A = p?.skuId ?? d.pe.TIER_2,
+                y = I
                     ? null != E
                         ? m.intl.formatToPlainString(m.t.bkQ4bH, { percent: E.discount.amount })
-                        : (0, c.FY)({ intervalType: I?.interval, intervalCount: I?.intervalCount })
+                        : (0, c.FY)({ intervalType: p?.interval, intervalCount: p?.intervalCount })
                     : m.intl.string(m.t.sEAnVH);
             return (0, i.jsx)(o.A, {
                 subscriptionTier: A,
@@ -42,10 +42,10 @@ n.d(
                         position: "bottom",
                         assetUrl: "https://cdn.discordapp.com/assets/22_211_SuperReactions_GTM_Hero_v09.mp4",
                         disableMediaViewer: !0,
-                        badge: p ? { type: "free_trial", variant: "expressive" } : void 0,
+                        badge: I ? { type: "free_trial", variant: "expressive" } : void 0,
                         title: m.intl.string(m.t.N4SCJ0),
                         body: h,
-                        action: { text: x, variant: "expressive", icon: s.NitroWheelIcon, onClick: r },
+                        action: { text: y, variant: "expressive", icon: s.NitroWheelIcon, onClick: r },
                     });
                 },
             });

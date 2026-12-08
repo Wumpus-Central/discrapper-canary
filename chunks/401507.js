@@ -1,4 +1,4 @@
-n.d(t, { A: () => L });
+n.d(t, { A: () => k });
 var i = n(477900),
     l = n(582128),
     s = n(503698),
@@ -13,46 +13,46 @@ var i = n(477900),
     h = n(834730),
     g = n(43990),
     E = n(398590),
-    I = n(523527),
-    p = n(976860),
+    p = n(523527),
+    I = n(976860),
     A = n(129230),
     y = n(676279),
     x = n(448645),
     j = n(694080),
     N = n(82498),
     C = n(77528),
-    _ = n(369805),
-    S = n(792656),
+    S = n(369805),
+    _ = n(792656),
     v = n(682901),
     b = n(652215),
     R = n(792996),
     O = n(237790),
     T = n(592551);
-function L(e) {
+function k(e) {
     let t,
         {
             title: n,
             description: s,
-            analyticsLocationSection: L,
-            upsellViewedTrackingData: k,
+            analyticsLocationSection: k,
+            upsellViewedTrackingData: L,
             onClose: P,
-            onDisplay: M,
-            onUpsellClicked: w,
+            onDisplay: w,
+            onUpsellClicked: M,
             isEmojiPickerOverlay: D = !1,
             graphic: U,
             useNitroGradient: G = !1,
             fillsPanel: F = !1,
         } = e;
     l.useEffect(() => {
-        (A.default.track(b.HAw.PREMIUM_UPSELL_VIEWED, k),
-            (0, j.sq)(b.U7l.PREMIUM_UPSELL_VIEWED, k.location_stack, () =>
-                (0, N.uq)(k.type, k.has_premium_stream_fps, k.has_premium_stream_resolution),
+        (A.default.track(b.HAw.PREMIUM_UPSELL_VIEWED, L),
+            (0, j.sq)(b.U7l.PREMIUM_UPSELL_VIEWED, L.location_stack, () =>
+                (0, N.uq)(L.type, L.has_premium_stream_fps, L.has_premium_stream_resolution),
             ),
-            M?.());
-    }, [M, k]);
+            w?.());
+    }, [w, L]);
     let K = (0, C.V)(),
         J = l.useCallback(() => (0, x.LE)(K, v.pe.TIER_2) ?? R.intl.string(R.t.pj0XBN), [K]),
-        V = (0, _.A)(v.pe.TIER_2);
+        V = (0, S.A)(v.pe.TIER_2);
     return (
         (t = D
             ? (0, y.TM)()
@@ -110,23 +110,23 @@ function L(e) {
                                             variant: "secondary",
                                             onClick: function () {
                                                 (A.default.track(b.HAw.PREMIUM_PROMOTION_OPENED, {
-                                                    location_section: L,
+                                                    location_section: k,
                                                     location_object: b.ZSU.NAVIGATION_LINK,
                                                 }),
-                                                    w?.(),
-                                                    (0, I.A)(),
+                                                    M?.(),
+                                                    (0, p.A)(),
                                                     P(),
                                                     (0, E.jH)(),
-                                                    (0, p.pX)(b.BVt.APPLICATION_STORE));
+                                                    (0, I.pX)(b.BVt.APPLICATION_STORE));
                                             },
                                             text: R.intl.string(R.t.ZnqyZ2),
                                             fullWidth: !0,
                                         }),
-                                        (0, i.jsx)(S.A, {
-                                            premiumModalAnalyticsLocation: { section: L, object: b.ZSU.BUTTON_CTA },
+                                        (0, i.jsx)(_.A, {
+                                            premiumModalAnalyticsLocation: { section: k, object: b.ZSU.BUTTON_CTA },
                                             subscriptionTier: v.pe.TIER_2,
                                             onClick: () => {
-                                                (P(), w?.());
+                                                (P(), M?.());
                                             },
                                             defaultTextOverride: J(),
                                             fullWidth: !0,

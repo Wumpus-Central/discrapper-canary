@@ -12,12 +12,12 @@ var i = n(582128),
     h = n(423814),
     g = n(77528),
     E = n(682901);
-let I = () => {
+let p = () => {
     let e = (0, r.bG)([o.A], () => o.A.getPremiumTypeSubscription()),
         t = e?.metadata?.active_discount_expires_at;
     return null != t && s()(Date.now()) <= s()(t);
 };
-function p(e) {
+function I(e) {
     switch (e) {
         case E.q:
         case E.lj:
@@ -58,7 +58,7 @@ n.d(
                 let e = t.discounts.find((e) => e.type === a.iS.SUBSCRIPTION_PLAN);
                 if (e?.discount_id != null && E.i_.includes(e.discount_id))
                     return {
-                        duration: p(e.discount_id)?.duration,
+                        duration: I(e.discount_id)?.duration,
                         percentage: e.percentage_amount,
                         discountId: e.discount_id,
                     };
@@ -72,13 +72,13 @@ n.d(
             let e = (0, g.V)(),
                 t = (0, u.QQ)(),
                 n = (0, h.O)(),
-                i = I();
+                i = p();
             return null != e || t || null != n || i;
         },
-        cR: p,
+        cR: I,
         f9: function () {
             let e = (0, r.bG)([o.A], () => o.A.getPremiumTypeSubscription()),
-                t = I(),
+                t = p(),
                 n = null !== e && e.hasPremiumNitroMonthly,
                 i = !!e?.hasActiveTrial;
             return n && !t && !i;
@@ -95,7 +95,7 @@ n.d(
                 g = t ?? n ?? l ?? s ?? r ?? null;
             if (null != g) return { churnUserDiscountOffer: g, isFetchingChurnDiscountOffer: !1 };
             if (e) return { churnUserDiscountOffer: d, isFetchingChurnDiscountOffer: c };
-            function I() {
+            function p() {
                 (o(!0), u(!1));
             }
             return (
@@ -104,10 +104,10 @@ n.d(
                     (u(!0),
                     (0, m.qz)()
                         .then((e) => {
-                            (h(e), I());
+                            (h(e), p());
                         })
                         .catch((e) => {
-                            I();
+                            p();
                         })),
                 { churnUserDiscountOffer: d, isFetchingChurnDiscountOffer: c }
             );
@@ -115,7 +115,7 @@ n.d(
         k0: function () {
             return (0, d.ds)();
         },
-        k5: I,
+        k5: p,
         yk: function (e) {
             let { activeDiscount: t } = e;
             return e.hasActiveDiscount && null != t && t.id === e.metadata?.active_discount_id

@@ -43,7 +43,7 @@ function y(e) {
     }),
         (0, c.i0)(e));
 }
-class D {
+class b {
     static instance = null;
     module = null;
     modulePromise = null;
@@ -51,7 +51,7 @@ class D {
     lastAssociatedPID = null;
     trackedGamePids = new Set();
     static getInstance() {
-        return (null == this.instance && (this.instance = new D()), this.instance);
+        return (null == this.instance && (this.instance = new b()), this.instance);
     }
     async initialize() {
         return await this.prepareOverlayModule();
@@ -298,7 +298,7 @@ class D {
     }
 }
 n(672396);
-let b = new r.Vy("OverlayV3NativeModuleStore"),
+let D = new r.Vy("OverlayV3NativeModuleStore"),
     v = !1,
     P = !1,
     M = null,
@@ -308,7 +308,7 @@ let b = new r.Vy("OverlayV3NativeModuleStore"),
     x = () => (
         null == G &&
             (G = (async function () {
-                (F(), (M = D.getInstance()));
+                (F(), (M = b.getInstance()));
                 try {
                     (await M.initialize(), (v = !0));
                 } catch (e) {
@@ -325,7 +325,7 @@ function k(e) {
     __OVERLAY__ || !d.O || (P !== e && ((P = e), e && (0, l.wJ)(!0)));
 }
 function F() {
-    !__OVERLAY__ && d.O && ((w = null), (U = !1), b.verbose("Maybe Enable Overlay"), k(o.x.oopEnabled));
+    !__OVERLAY__ && d.O && ((w = null), (U = !1), D.verbose("Maybe Enable Overlay"), k(o.x.oopEnabled));
 }
 class B extends i.Ay.Store {
     static displayName = "Overlay-v3-Native-Module-Store";

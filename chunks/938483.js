@@ -545,7 +545,7 @@ n.d(
                         );
                     }, []),
                 ],
-                { showTutorial: D, setSeenTutorial: b } =
+                { showTutorial: b, setSeenTutorial: D } =
                     ((t = (0, a.bG)([A.A], () => A.A.settings.inbox?.viewedTutorial ?? !1)),
                     (n = r.useCallback(() => {
                         E.wc.updateAsync(
@@ -602,8 +602,8 @@ n.d(
                             setTab: y,
                             closePopout: v,
                             handleMentionsJump: U,
-                            showTutorial: D,
-                            setSeenTutorial: b,
+                            showTutorial: b,
+                            setSeenTutorial: D,
                         });
                     },
                     ignoreModalClicks: !0,

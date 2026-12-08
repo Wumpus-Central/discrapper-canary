@@ -41,8 +41,8 @@ var h = n(626584),
     R = n(898578),
     L = n(832628),
     y = n(863005),
-    D = n(152007),
-    b = n(253932),
+    b = n(152007),
+    D = n(253932),
     v = n(594061),
     P = n(95701),
     M = n(34457),
@@ -514,7 +514,7 @@ let eR = (0, z.L_)((e, t, n) => {
                         (1 !== r.length || r[0].isFullMatch || o) &&
                         ((i = e.type),
                         f === G.I && (0, P.ay)(i) && (c = Math.max(c - 1, 0.5)),
-                        e.isThread() && (e.isActiveThread() || (c -= 3), D.A.hasJoined(e.id) || (c -= 5)),
+                        e.isThread() && (e.isActiveThread() || (c -= 3), b.A.hasJoined(e.id) || (c -= 5)),
                         (c = Math.min(
                             c + 3 * Math.min(w.A.getScoreWithoutFetchingLatest(e.id) ?? 0 / O, 1),
                             c >= 7 ? 10 : 7,
@@ -817,7 +817,7 @@ let eR = (0, z.L_)((e, t, n) => {
                     d &&
                     (p < A && a()(m, ec().test) && (T.push(ec()), (p += 1)),
                     r && p < A && a()(m, eu().test) && (T.push(eu()), (p += 1))),
-                b.BQ.getSetting() && S(e_?.()),
+                D.BQ.getSetting() && S(e_?.()),
                 S(eE?.()),
                 { users: I, globals: T, roles: g }
             );

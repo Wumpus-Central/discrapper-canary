@@ -25,8 +25,8 @@ var r = n(435558),
     R = n(967198),
     L = n(543465),
     y = n(53799),
-    D = n(403362),
-    b = n(652215),
+    b = n(403362),
+    D = n(652215),
     v = n(792996);
 let P = "seenQSTutorial";
 function M(e) {
@@ -146,7 +146,7 @@ function q(e, t) {
                               let t = $(j[e]);
                               null != t &&
                                   ((t.type !== d.rD.TEXT_CHANNEL && t.type !== d.rD.VOICE_CHANNEL) ||
-                                      N.A.can(b.xBc.VIEW_CHANNEL, t.record)) &&
+                                      N.A.can(D.xBc.VIEW_CHANNEL, t.record)) &&
                                   (s.push(t), a.size < 3 && a.add(j[e]));
                           }
                           let c =
@@ -159,7 +159,7 @@ function q(e, t) {
                                   if (null != r) {
                                       if (
                                           (r.type === d.rD.TEXT_CHANNEL || r.type === d.rD.VOICE_CHANNEL) &&
-                                          !N.A.can(b.xBc.SEND_MESSAGES, r.record)
+                                          !N.A.can(D.xBc.SEND_MESSAGES, r.record)
                                       )
                                           return;
                                       t.push({ record: r, channelId: i });
@@ -196,7 +196,7 @@ function q(e, t) {
                                       );
                                   })
                                   .map((e) => $(e))
-                                  .filter(D.Vq);
+                                  .filter(b.Vq);
                               (Object.values(A.A.getActiveJoinedUnreadThreadsForGuild(n)).forEach((t) => {
                                   for (let n in t) {
                                       let t = $(n);
@@ -294,7 +294,7 @@ class Z extends s.Ay.PersistedStore {
               : i.results.reduce((t, n) => (n.type === e ? t + 1 : t), 0);
     }
     channelNoticePredicate(e, t) {
-        let n = Date.now() - t >= b.D2K;
+        let n = Date.now() - t >= D.D2K;
         return x && n;
     }
     getFrequentGuilds() {

@@ -1,4 +1,4 @@
-n.d(t, { o: () => I, A: () => p });
+n.d(t, { o: () => p, A: () => I });
 var i,
     l = n(477900),
     s = n(646514),
@@ -29,7 +29,7 @@ function h(e) {
 }
 var g = n(792996),
     E = n(21693),
-    I =
+    p =
         (((i = {})[(i.TOO_BIG = 0)] = "TOO_BIG"),
         (i[(i.RATE_LIMIT = 1)] = "RATE_LIMIT"),
         (i[(i.TOO_MANY_EMOJI = 2)] = "TOO_MANY_EMOJI"),
@@ -37,13 +37,13 @@ var g = n(792996),
         (i[(i.WRONG_TYPE = 4)] = "WRONG_TYPE"),
         (i[(i.RESIZE_ANIMATED = 5)] = "RESIZE_ANIMATED"),
         i);
-let p = function (e) {
+let I = function (e) {
     let { error: t } = e,
         { type: n, filename: i } = t,
         {
             icon: f,
-            description: I,
-            color: p,
+            description: p,
+            color: I,
             tooltip: A,
         } = {
             0: {
@@ -91,14 +91,14 @@ let p = function (e) {
                 className: E.XE,
                 children: [
                     (0, l.jsx)(u.E, { variant: "body-md/normal", className: E.Md, children: i }),
-                    (0, l.jsx)(u.E, { variant: "body-sm/normal", color: "text-subtle", children: I }),
+                    (0, l.jsx)(u.E, { variant: "body-sm/normal", color: "text-subtle", children: p }),
                 ],
             }),
             (0, l.jsx)(d.m, {
                 asContainer: !0,
                 position: "right",
                 text: A,
-                children: (0, l.jsx)(m.CircleErrorIcon, { size: "custom", width: 20, height: 20, color: p }),
+                children: (0, l.jsx)(m.CircleErrorIcon, { size: "custom", width: 20, height: 20, color: I }),
             }),
         ],
     });

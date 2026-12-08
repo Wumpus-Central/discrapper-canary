@@ -156,8 +156,8 @@ let L = new (class {
     }
 })();
 var y = n(863160),
-    D = n(652215);
-let b = new l.A("RunningGameHeartbeatManager"),
+    b = n(652215);
+let D = new l.A("RunningGameHeartbeatManager"),
     v = 5 * h.A.Millis.MINUTE;
 function P() {
     let e = A.A.isFocused(),
@@ -287,7 +287,7 @@ class M extends s.A {
         return m
             .getSnapshot(s.pid)
             .then((e) => {
-                f.default.track(D.HAw.RUNNING_GAME_HEARTBEAT, {
+                f.default.track(b.HAw.RUNNING_GAME_HEARTBEAT, {
                     ...p,
                     ...S,
                     ...(a ?? {}),
@@ -297,8 +297,8 @@ class M extends s.A {
                 });
             })
             .catch((e) => {
-                (t || e instanceof r.Fh || b.warn(`Failed to get performance snapshot for game ${s.id}`, e.message),
-                    f.default.track(D.HAw.RUNNING_GAME_HEARTBEAT, {
+                (t || e instanceof r.Fh || D.warn(`Failed to get performance snapshot for game ${s.id}`, e.message),
+                    f.default.track(b.HAw.RUNNING_GAME_HEARTBEAT, {
                         ...p,
                         ...S,
                         ...(a ?? {}),
@@ -318,7 +318,7 @@ class M extends s.A {
                 if (null != e.processGame) return `social_sdk:${e.id}`;
                 let t = null != e.name ? e.name : "",
                     n = `${e.id ?? e.exePath}:${t}`,
-                    i = e.distributor === D.d3x.ROBLOX ? (0, _.hD)(e) : null;
+                    i = e.distributor === b.d3x.ROBLOX ? (0, _.hD)(e) : null;
                 return (null != i && (n += `:${i}`), n);
             })(a);
             if ((n.add(e), this.gameSessions.has(e))) {

@@ -118,10 +118,10 @@ function y(e) {
         n = e.taskConfigV2.tasks[r.n.WATCH_VIDEO_ON_MOBILE];
     return null != t && null != n ? t : (n ?? t ?? null);
 }
-function D(e) {
+function b(e) {
     return { minutes: Math.max(0, Math.floor(e / 60)), seconds: Math.max(0, Math.floor(e % 60)) };
 }
-function b(e, t) {
+function D(e, t) {
     return `${String(e).padStart(2, "0")}:${String(t).padStart(2, "0")}`;
 }
 n.d(
@@ -261,7 +261,7 @@ n.d(
             return new Set(Object.keys(e.config.taskConfigV2.tasks));
         },
         lG: function (e) {
-            return D(e.targetSeconds - e.progressSeconds);
+            return b(e.targetSeconds - e.progressSeconds);
         },
         no: function (e) {
             return !S(e) && c({ quest: e });
@@ -285,8 +285,8 @@ n.d(
         xm: function (e) {
             var t = e.targetSeconds - e.progressSeconds;
             !1;
-            let n = D(t);
-            return b(n.minutes, n.seconds);
+            let n = b(t);
+            return D(n.minutes, n.seconds);
         },
     },
 );

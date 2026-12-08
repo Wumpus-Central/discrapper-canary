@@ -26,8 +26,8 @@ var I = n(729160),
     R = n(216934),
     L = n(976860),
     y = n(832163),
-    D = n(227327),
-    b = n(11376),
+    b = n(227327),
+    D = n(11376),
     v = n(432518);
 n(809733);
 var P = n(46653),
@@ -166,7 +166,7 @@ function K(e) {
         };
     if (null != z && z.type === f.I.SOCIAL_LAYER_STOREFRONT)
         return (e) => {
-            let t = (0, D.rg)(z.code);
+            let t = (0, b.rg)(z.code);
             if (null == t) return !1;
             let i = t.scopeId;
             if (t.skuIds.length > 1)
@@ -196,7 +196,7 @@ function K(e) {
         };
     if (null != z && z.type === f.I.SOCIAL_LAYER_STOREFRONT_APP)
         return (e) => {
-            let t = (0, D.rg)(z.code);
+            let t = (0, b.rg)(z.code);
             if (null == t) return !1;
             let i = t.scopeId;
             if (t.skuIds.length > 1)
@@ -437,5 +437,5 @@ function K(e) {
             )
           : t || null == (0, v.m)(e)
             ? void 0
-            : (t) => (t?.preventDefault(), b.A.show(e), !0);
+            : (t) => (t?.preventDefault(), D.A.show(e), !0);
 }

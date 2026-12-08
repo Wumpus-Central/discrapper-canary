@@ -5,7 +5,7 @@
     Wl: () => c,
     $F: () => l.LG,
     ni: () => d,
-    TP: () => D,
+    TP: () => b,
     RU: () => f,
     mu: () => I,
     fT: () => G,
@@ -171,7 +171,7 @@ function p(e, t, n, i, s, l) {
                 (t.retried = (null != t.retried ? t.retried : 0) + 1),
                 t.backoff.fail(() => P(t.url).then(() => p(e, t, n, i, s, l))));
         },
-        A = b?.prepareRequest?.(c);
+        A = D?.prepareRequest?.(c);
     (c.ok((e) => null != e.status),
         c.then(
             (r) => {
@@ -193,7 +193,7 @@ function p(e, t, n, i, s, l) {
                     u = (e) => {
                         o || (i(e), s?.({ ok: !1, hasErr: !0, err: e }));
                     };
-                if (t?.interceptResponse?.(r, c, u) !== !0 && b?.interceptResponse?.(r, c, u, A) !== !0) {
+                if (t?.interceptResponse?.(r, c, u) !== !0 && D?.interceptResponse?.(r, c, u, A) !== !0) {
                     if (r.ok) n(a);
                     else {
                         if (t.oldFormErrors && a?.body?.code === 50035) {
@@ -296,13 +296,13 @@ if (n.g.isServerRendering) {
     let e = (e, t) => Promise.resolve({ ok: !0, status: 200, headers: {}, body: null, text: "" });
     ((N = e), (C = e), (O = e), (R = e), (L = e));
 }
-function D() {
+function b() {
     let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
     return "https:" + window.GLOBAL_ENV.API_ENDPOINT + (e ? `/v${window.GLOBAL_ENV.API_VERSION}` : "");
 }
-let b = null;
+let D = null;
 function v(e) {
-    b = e;
+    D = e;
 }
 let P = () => Promise.resolve();
 function M(e) {

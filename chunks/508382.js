@@ -30,8 +30,8 @@ function I(e) {
             placement: R = "bottom",
             spacing: L = 8,
             alignmentSpacing: y,
-            autoFlip: D = !0,
-            crossAccessFlip: b = !0,
+            autoFlip: b = !0,
+            crossAccessFlip: D = !0,
             autoShift: v = !0,
             strategy: P = "fixed",
             portal: M = !0,
@@ -52,7 +52,7 @@ function I(e) {
     let W = r.useMemo(() => {
             let e = [(0, a.cY)({ mainAxis: L, alignmentAxis: y })];
             return (
-                D && e.push((0, a.UU)({ crossAxis: b, padding: x, boundary: m.body })),
+                b && e.push((0, a.UU)({ crossAxis: D, padding: x, boundary: m.body })),
                 v && e.push((0, a.BN)({ padding: k ?? x, limiter: (0, a.ER)(), boundary: m.body })),
                 e.push((0, a.jD)({ strategy: "referenceHidden" })),
                 null != F &&
@@ -69,7 +69,7 @@ function I(e) {
                     ),
                 e
             );
-        }, [L, y, D, v, x, k, b, m, F]),
+        }, [L, y, b, v, x, k, D, m, F]),
         Y = (0, s.fI)(),
         {
             refs: K,

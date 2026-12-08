@@ -43,14 +43,14 @@ function y(e) {
     }
     return !0;
 }
-function D(e) {
+function b(e) {
     L(e, { loading: !1 });
     let t = T.get(e);
     void 0 !== t && (clearTimeout(t), T.delete(e));
 }
-function b() {
+function D() {
     let e = N.get(m) ?? 0;
-    if ((e > 0 && e <= 4) || (D(m), !y(m))) return;
+    if ((e > 0 && e <= 4) || (b(m), !y(m))) return;
     let t = f.A.getFeed(m);
     if (t?.refresh_stale_inbox_after_ms != null && null == C) return;
     let n = t?.expired_at == null ? 0 : new Date(t.expired_at).getTime() - Date.now(),
@@ -72,7 +72,7 @@ async function v(e) {
                 N.set(t, 0),
                 S.delete(t),
                 L(t, { loading: !1 }),
-                t === m && ((C = null), b()));
+                t === m && ((C = null), D()));
         } catch (r) {
             let e = N.get(t) ?? 0;
             if (e < 4) {
@@ -88,23 +88,23 @@ async function v(e) {
         }
 }
 function P() {
-    b();
+    D();
 }
 function M() {
     P();
 }
 function U() {
-    D(m);
+    b(m);
 }
 function w(e) {
     let { feedId: t, feature: n } = e;
-    (D(t), v({ feedId: t, feature: n, force: !0 }));
+    (b(t), v({ feedId: t, feature: n, force: !0 }));
 }
 function G(e) {
     let { refreshAfterMs: t } = e,
         n = f.A.getFeed(m);
     n?.refresh_stale_inbox_after_ms == null ||
-        ((C = new Date(Date.now() + (t ?? n.refresh_stale_inbox_after_ms)).toUTCString()), b());
+        ((C = new Date(Date.now() + (t ?? n.refresh_stale_inbox_after_ms)).toUTCString()), D());
 }
 function x(e) {
     let { connectionId: t, track: n } = e;

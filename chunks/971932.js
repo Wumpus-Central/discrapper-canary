@@ -135,7 +135,7 @@ let L = new o.OC(
                 h.fails >= 3
                     ? h.cancel()
                     : h.fail(() => {
-                          b([...g.getState().candidates.keys()], "retry", e.context.epoch);
+                          D([...g.getState().candidates.keys()], "retry", e.context.epoch);
                       });
             }
         })(n);
@@ -193,14 +193,14 @@ function y(e, t) {
               : { state: e, arbitration: { type: "request", candidates: [...e.candidates.keys()] } }
         : { state: e, arbitration: { type: "settled" } };
 }
-function D(e) {
+function b(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
     ("settled" === e.arbitration.type || ("request" === e.arbitration.type && t) ? v() : t && h.succeed(),
         "request" === e.arbitration.type &&
             (L.isPending() || L.isInvoking() || !(h.fails >= 3) || h.succeed(),
-            b(e.arbitration.candidates, "candidate")));
+            D(e.arbitration.candidates, "candidate")));
 }
-function b(e, t) {
+function D(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : I;
     n === I && (L.isPending() || (p = { epoch: n, source: t }), L.queue(e).catch(f.tEg));
 }
@@ -224,7 +224,7 @@ function U(e) {
             return T ? r : t ? C(r, e) : (n = y((r.candidates.set(e.content, e), r), e.content)).state;
         });
     }),
-        null != n && D(n));
+        null != n && b(n));
 }
 function w(e, t) {
     let n = null,
@@ -246,7 +246,7 @@ function w(e, t) {
             }
         });
     }),
-        null != n ? D(n, i) : r && v());
+        null != n ? b(n, i) : r && v());
 }
 function G(e) {
     return g.getState().currentlyShown.has(e);

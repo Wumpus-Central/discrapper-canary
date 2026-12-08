@@ -51,8 +51,8 @@ function I(e) {
             onClick: R,
             onDoubleClick: L,
             onMouseDown: y,
-            onMouseUp: D,
-            onMouseEnter: b,
+            onMouseUp: b,
+            onMouseEnter: D,
             onMouseLeave: v,
             onKeyDown: P,
             children: M,
@@ -65,7 +65,7 @@ function I(e) {
             ...B
         } = e,
         V = m || g,
-        H = V && (null != b || null != v),
+        H = V && (null != D || null != v),
         j =
             ((t = G?.offset),
             n === E.LINK || n === E.BLANK
@@ -95,9 +95,9 @@ function I(e) {
             ref: w,
             onClick: V ? (e) => e.preventDefault() : R,
             onDoubleClick: V ? (e) => e.preventDefault() : L,
-            onMouseUp: m ? void 0 : D,
+            onMouseUp: m ? void 0 : b,
             onMouseDown: m ? void 0 : y,
-            onMouseEnter: b,
+            onMouseEnter: D,
             onMouseLeave: v,
             onKeyDown: m ? void 0 : P,
             type: T,
@@ -120,7 +120,7 @@ function I(e) {
     return H
         ? (0, i.jsxs)("span", {
               className: s()(_.Yr, N, l, { [_.wS]: p, [_.Ij]: I }),
-              children: [Y, (0, i.jsx)("span", { onMouseEnter: b, onMouseLeave: v, className: _.p5 })],
+              children: [Y, (0, i.jsx)("span", { onMouseEnter: D, onMouseLeave: v, className: _.p5 })],
           })
         : Y;
 }

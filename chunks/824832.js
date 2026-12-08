@@ -55,16 +55,16 @@ function d(e) {
             filters: h,
             setLoading: g,
             title: E,
-            ref: I,
+            ref: p,
         } = e,
-        p = l.useRef(null),
-        [A, x] = l.useState(!1);
+        I = l.useRef(null),
+        [A, y] = l.useState(!1);
     return (
         l.useEffect(() => {
-            A && null !== p.current && ((0, s.Oo)(p.current), (p.current = null));
+            A && null !== I.current && ((0, s.Oo)(I.current), (I.current = null));
         }, [A]),
         (0, i.jsx)(r.A, {
-            ref: I,
+            ref: p,
             onChange: async function (e) {
                 if (
                     (e.stopPropagation(),
@@ -73,13 +73,13 @@ function d(e) {
                 )
                     return;
                 let l = e.currentTarget.files;
-                p.current = await (0, s.mM)(async () => {
+                I.current = await (0, s.mM)(async () => {
                     let { default: e } = await Promise.all([n.e(886895), n.e(817259)]).then(n.bind(n, 897126));
                     return (n) =>
                         (0, i.jsx)(e, {
                             processFiles: () =>
                                 (async function (e) {
-                                    (g?.(!0), await u(e, t), x(!0), g?.(!1));
+                                    (g?.(!0), await u(e, t), y(!0), g?.(!1));
                                 })(l),
                             ...n,
                         });

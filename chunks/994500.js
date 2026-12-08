@@ -35,10 +35,10 @@ function y() {
     for (let e of C) N[e] = void 0;
     C.clear();
 }
-function D(e) {
+function b(e) {
     f.has(e) || (f.add(e), R());
 }
-function b(e) {
+function D(e) {
     f.delete(e) && R();
 }
 let v = new Map();
@@ -183,7 +183,7 @@ let G = new w(r.h, {
                     null != e.note && (E[e.id] = e.note),
                     e.is_spam_request && A.add(e.id),
                     null != e.origin_application_id && (I[e.id] = e.origin_application_id),
-                    e.user_ignored && (D(e.id), e.type === o.eA$.PENDING_INCOMING && h.add(e.id)));
+                    e.user_ignored && (b(e.id), e.type === o.eA$.PENDING_INCOMING && h.add(e.id)));
             }),
             y(),
             U());
@@ -202,11 +202,11 @@ let G = new w(r.h, {
                 (I = { ...I, [e.relationship.id]: e.relationship.originApplicationId }),
             e.relationship.isSpamRequest ? A.add(e.relationship.id) : A.delete(e.relationship.id),
             e.relationship.userIgnored
-                ? (D(e.relationship.id),
+                ? (b(e.relationship.id),
                   e.relationship.type === o.eA$.PENDING_INCOMING
                       ? h.add(e.relationship.id)
                       : e.relationship.type === o.eA$.FRIEND && h.delete(e.relationship.id))
-                : (b(e.relationship.id), h.delete(e.relationship.id)),
+                : (D(e.relationship.id), h.delete(e.relationship.id)),
             y(),
             U(),
             e.relationship.type === o.eA$.FRIEND &&
@@ -219,7 +219,7 @@ let G = new w(r.h, {
             null != _[e.relationship.id] && ((_ = { ..._ }), delete _[e.relationship.id]),
             null != E[e.relationship.id] && ((E = { ...E }), delete E[e.relationship.id]),
             null != I[e.relationship.id] && ((I = { ...I }), delete I[e.relationship.id]),
-            e.relationship.userIgnored || b(e.relationship.id),
+            e.relationship.userIgnored || D(e.relationship.id),
             h.delete(e.relationship.id),
             A.delete(e.relationship.id),
             y(),
@@ -234,7 +234,7 @@ let G = new w(r.h, {
             t.isSpamRequest ? A.add(t.id) : A.delete(t.id),
             null != m[t.id] && delete m[t.id],
             null == t.originApplicationId ? delete I[t.id] : (I[t.id] = t.originApplicationId),
-            t.userIgnored ? (D(t.id), t.type === o.eA$.PENDING_INCOMING && h.add(t.id)) : (b(t.id), h.delete(t.id)),
+            t.userIgnored ? (b(t.id), t.type === o.eA$.PENDING_INCOMING && h.add(t.id)) : (D(t.id), h.delete(t.id)),
             y(),
             U());
     },
@@ -253,11 +253,11 @@ let G = new w(r.h, {
     },
     RELATIONSHIP_IGNORE_USER_SUCCESS: function (e) {
         let { userId: t } = e;
-        (D(t), c.get(t) === o.eA$.PENDING_INCOMING && h.add(t), y(), U());
+        (b(t), c.get(t) === o.eA$.PENDING_INCOMING && h.add(t), y(), U());
     },
     RELATIONSHIP_UNIGNORE_USER_SUCCESS: function (e) {
         let { userId: t } = e;
-        (b(t), h.delete(t), y(), U());
+        (D(t), h.delete(t), y(), U());
     },
     UPDATE_STRANGER_STATUS: function (e) {
         m[e.userId] = { expiry: Date.now() + 3e5, isStranger: e.isStranger };

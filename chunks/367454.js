@@ -1,4 +1,4 @@
-X.exports = {
+e.exports = {
     uW: "section_hNFXXu",
     L0: "infoCard_hNFXXu",
     Nf: "infoThumbnail_hNFXXu",

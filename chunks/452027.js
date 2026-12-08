@@ -97,8 +97,8 @@ n.d(
                 })(e, { hasTrailingAuxiliaryContent: null != O }),
                 {
                     labelId: y,
-                    controlId: D,
-                    errorMessageId: b,
+                    controlId: b,
+                    errorMessageId: D,
                     describedById: v,
                     helperTextId: P,
                     descriptionId: M,
@@ -117,7 +117,7 @@ n.d(
                           tag: w ? "span" : "label",
                           variant: "body-md/medium",
                           color: "text-strong",
-                          htmlFor: D,
+                          htmlFor: b,
                           className: _.Pf,
                           children: [
                               null != S ? (0, i.jsx)(S, { "aria-hidden": !0, size: "xs", className: _.Kk }) : null,
@@ -145,7 +145,7 @@ n.d(
                     helperText: A,
                     trailing: O,
                     helperTextId: P,
-                    errorMessageId: b,
+                    errorMessageId: D,
                 });
             return (0, i.jsx)(u._.Provider, {
                 value: L,

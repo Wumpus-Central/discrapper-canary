@@ -40,7 +40,7 @@ function y(e) {
     let { className: t, children: n } = e;
     return (0, i.jsx)(o.E, { variant: "body-xs/normal", className: a()(S.Sv, t), children: n });
 }
-function D(e) {
+function b(e) {
     return (0, i.jsx)(o.E, {
         tag: "span",
         className: e?.className,
@@ -118,7 +118,7 @@ function D(e) {
             ME: y,
             R1: function (e) {
                 let t,
-                    { online: n, total: r, className: s, flat: l, textClassName: o, renderText: d = D } = e;
+                    { online: n, total: r, className: s, flat: l, textClassName: o, renderText: d = b } = e;
                 return null == r
                     ? null
                     : (null != n &&

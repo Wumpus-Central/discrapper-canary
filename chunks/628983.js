@@ -25,8 +25,8 @@ var i = n(284009),
     R = n(287809),
     L = n(803301),
     y = n(977997),
-    D = n(568598);
-let b = (0, n(400845).Ay)({
+    b = n(568598);
+let D = (0, n(400845).Ay)({
     kind: "user",
     name: "2026-08-dont-close-chat",
     defaultConfig: { closeChatOnLeave: !0 },
@@ -52,7 +52,7 @@ let U = Object.freeze([]),
     $ = {};
 function z(e) {
     let t = x[e];
-    return (null == t && ((t = new D.Ay(e)), (x[e] = t)), t);
+    return (null == t && ((t = new b.Ay(e)), (x[e] = t)), t);
 }
 function X(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : w;
@@ -71,12 +71,12 @@ function X(e) {
                       if (0 === n.size() || C.Ay.getVoiceChannelId() !== e) return ee(e, null);
                       let i = v.jd.NONE,
                           a = n
-                              .toArray(D.r4.STREAM)
+                              .toArray(b.r4.STREAM)
                               .find((e) => e.type === v.lp.STREAM && null != m.A.getActiveStreamForStreamKey(e.id));
                       if (null != a) (r()(a.type === v.lp.STREAM, "Impossible condition"), (i = a.id));
                       else if (1 === n.size()) i = t;
-                      else if (1 === n.size(D.r4.VIDEO)) {
-                          let [e] = n.toArray(D.r4.VIDEO);
+                      else if (1 === n.size(b.r4.VIDEO)) {
+                          let [e] = n.toArray(b.r4.VIDEO);
                           i = e.id;
                       } else {
                           let e = n.toArray().find((e) => e.type === v.lp.USER && e.id !== t && !e.ringing);
@@ -126,7 +126,7 @@ function ee(e, t) {
     (null == t ? delete k[e] : (k[e] = t), n !== J(e) && F[e].toggleCount++);
 }
 function et(e) {
-    return e.size(D.r4.STREAM) > 0 || e.size(D.r4.VIDEO) > 0 || e.hasEmbeddedActivity();
+    return e.size(b.r4.STREAM) > 0 || e.size(b.r4.VIDEO) > 0 || e.hasEmbeddedActivity();
 }
 function en(e) {
     (delete x[e], delete k[e], delete B[e], delete V[e], delete Y[e]);
@@ -158,7 +158,7 @@ function es() {
     return (
         (!!w.some((e) =>
             z(e)
-                .toArray(D.r4.ACTIVITY)
+                .toArray(b.r4.ACTIVITY)
                 .some((e) => e.type === v.lp.ACTIVITY && null != e.frameId),
         ) ||
             (null != e && !!(0, _.A)(e.applicationId))) &&
@@ -228,30 +228,30 @@ class eE extends l.Ay.PersistedStore {
         return z(e).toArray() ?? U;
     }
     getSpeakingParticipants(e) {
-        return z(e).toArray(D.r4.SPEAKING) ?? U;
+        return z(e).toArray(b.r4.SPEAKING) ?? U;
     }
     getFilteredParticipants(e) {
         let t = z(e);
-        return j[e] ? t.toArray(D.r4.FILTERED) : t.toArray(D.r4.NOT_POPPED_OUT);
+        return j[e] ? t.toArray(b.r4.FILTERED) : t.toArray(b.r4.NOT_POPPED_OUT);
     }
     getStageSpeakerParticipants(e) {
-        return z(e).toArray(D.r4.STAGE_SPEAKER);
+        return z(e).toArray(b.r4.STAGE_SPEAKER);
     }
     getVideoParticipants(e) {
-        return z(e).toArray(D.r4.VIDEO) ?? U;
+        return z(e).toArray(b.r4.VIDEO) ?? U;
     }
     getStreamParticipants(e) {
-        return z(e).toArray(D.r4.STREAM) ?? U;
+        return z(e).toArray(b.r4.STREAM) ?? U;
     }
     getActivityParticipants(e) {
-        return z(e).toArray(D.r4.ACTIVITY) ?? U;
+        return z(e).toArray(b.r4.ACTIVITY) ?? U;
     }
     getParticipant(e, t) {
         return z(e).getParticipant(t);
     }
     getUserParticipantCount(e) {
         let t = z(e);
-        return t.size() - t.size(D.r4.STREAM) - t.size(D.r4.ACTIVITY);
+        return t.size() - t.size(b.r4.STREAM) - t.size(b.r4.ACTIVITY);
     }
     getParticipantsOpen(e) {
         return H[e] ?? !0;
@@ -325,7 +325,7 @@ let eA = new eE(o.h, {
         if (null != t) delete F[t];
         else
             null != n &&
-                ((!G.has(n) || b.getConfig({ location: "handleVoiceChannelSelect" }).closeChatOnLeave) && G.delete(n),
+                ((!G.has(n) || D.getConfig({ location: "handleVoiceChannelSelect" }).closeChatOnLeave) && G.delete(n),
                 delete W[n],
                 Z(n));
         t !== n && null != n && (i = X((e) => e.rebuild(), [n]));
@@ -370,7 +370,7 @@ let eA = new eE(o.h, {
         ((t = n),
             S.A.getChannel(t)?.isGuildStageVoice() && (Y[n] = (0, h.wL)(i)),
             null == i &&
-                r.toArray(D.r4.STREAM).forEach((e) => {
+                r.toArray(b.r4.STREAM).forEach((e) => {
                     (0, v.Ay)(e) && r.updateParticipant(e.user.id);
                 }));
         let [, a] = Q(n);

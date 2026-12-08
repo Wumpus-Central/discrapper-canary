@@ -124,7 +124,7 @@ let R = new Map(),
 function y(e) {
     return R.get(e) ?? null;
 }
-function D(e) {
+function b(e) {
     let t = new Map();
     for (let n of e)
         if ("assistant" === n.role)
@@ -140,7 +140,7 @@ function D(e) {
               return null == n || (0, s.tH)(e.agentReaction, n) ? e : { ...e, agentReaction: n };
           });
 }
-function b(e) {
+function D(e) {
     return (
         null != e &&
         "assistant" === e.role &&
@@ -186,7 +186,7 @@ let v = new O(r.h, {
             c = (0, l.Bd)(d),
             u = null != i && !0 !== r ? c.findIndex((e) => null != e.id) : -1,
             E = -1 === u ? -1 : s.findIndex((e) => e.id === c[u].id);
-        (-1 !== E && R.set(t, a ?? null), _.set(t, D(-1 === E ? c : [...s.slice(0, E), ...c.slice(u)])), N(t));
+        (-1 !== E && R.set(t, a ?? null), _.set(t, b(-1 === E ? c : [...s.slice(0, E), ...c.slice(u)])), N(t));
     },
     CONJURE_CHAT_HISTORY_PREPEND: function (e) {
         let { projectId: t, entries: n, cursor: i } = e;
@@ -195,7 +195,7 @@ let v = new O(r.h, {
             a = (0, l.Bd)(n),
             s = new Set(r.flatMap((e) => (null == e.id ? [] : [e.id]))),
             o = a.filter((e) => null == e.id || !s.has(e.id));
-        _.set(t, D([...o, ...r]));
+        _.set(t, b([...o, ...r]));
     },
     CONJURE_CHAT_MESSAGE_APPEND: function (e) {
         var t;
@@ -242,7 +242,7 @@ let v = new O(r.h, {
             }
         }
         if (-1 === u || u > s) return c !== a && void _.set(t, c);
-        let E = b(c[s + 1]) ? s + 2 : s + 1;
+        let E = D(c[s + 1]) ? s + 2 : s + 1;
         (_.set(t, [
             ...c.slice(0, u),
             { ...c[u], continued: !0, finished_at: c[u].finished_at ?? Date.now() },
@@ -283,7 +283,7 @@ let v = new O(r.h, {
         if (-1 === u) return void _.set(t, [...d, c]);
         let { disposition: E } = d[u];
         null != E && (c.acknowledges = E);
-        let A = "answered" === E && b(d[u + 1]),
+        let A = "answered" === E && D(d[u + 1]),
             f = [...d.slice(0, u + 1), c, ...d.slice(A ? u + 2 : u + 1)],
             h = f.findLastIndex((e) => "assistant" === e.role && !(0, o.B5)(e));
         if ("answered" === E && -1 !== h && h < u && !(0, o.BL)(f[h])) {

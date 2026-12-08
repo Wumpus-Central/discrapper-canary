@@ -2,19 +2,19 @@ var i = n(477900);
 n(582128);
 var s = n(855986),
     a = n(192308),
-    r = n(787763),
-    l = n(474834),
+    l = n(787763),
+    r = n(474834),
     o = n(760751),
     u = n(723702);
 n.d(
-    t,
+    e,
     {},
     {
-        X: function (e, t) {
+        X: function (t, e) {
             (0, u.uF)()
-                ? (0, l.A)(e.pid)
+                ? (0, r.A)(t.pid)
                 : (0, a.mM)(async () => {
-                      let { default: e } = await Promise.all([
+                      let { default: t } = await Promise.all([
                           n.e(249169),
                           n.e(329391),
                           n.e(218544),
@@ -35,26 +35,26 @@ n.d(
                           n.e(191782),
                           n.e(190088),
                       ]).then(n.bind(n, 235233));
-                      return (n) => (0, i.jsx)(e, { ...n, analyticsLocations: t });
+                      return (n) => (0, i.jsx)(t, { ...n, analyticsLocations: e });
                   });
         },
-        i: function (e) {
-            let t = (0, s.bG)([o.A], () => (null != e ? o.A.getGameByApplication(e)?.id : void 0), [e]);
+        i: function (t) {
+            let e = (0, s.bG)([o.A], () => (null != t ? o.A.getGameByApplication(t)?.id : void 0), [t]);
             return (0, s.bG)(
-                [r.Ay, o.A],
+                [l.Ay, o.A],
                 () => {
-                    let n = r.Ay.getVisibleRunningGames();
+                    let n = l.Ay.getVisibleRunningGames();
                     function i(n) {
-                        return null != e && null != n && (n === e.id || (null != t && n === t));
+                        return null != t && null != n && (n === t.id || (null != e && n === e));
                     }
                     return (
-                        n.find((e) => {
-                            let { id: t } = e;
-                            return i(t);
-                        }) ?? n.find((e) => null == e.id && i(o.A.findGame(e)?.id))
+                        n.find((t) => {
+                            let { id: e } = t;
+                            return i(e);
+                        }) ?? n.find((t) => null == t.id && i(o.A.findGame(t)?.id))
                     );
                 },
-                [e, t],
+                [t, e],
             );
         },
     },

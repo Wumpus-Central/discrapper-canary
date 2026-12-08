@@ -17,12 +17,12 @@ let m = l.memo(function (e) {
             autoFocus: h,
             defaultSearchPlaceholder: g,
             activeDescendant: E,
-            ref: I,
+            ref: p,
         } = e,
-        p = l.useRef(null),
+        I = l.useRef(null),
         A = (0, c.RQ)((e) => e.searchQuery),
-        [x, y, j] = o.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], s.x),
-        _ = l.useCallback(
+        [y, x, j] = o.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], s.x),
+        N = l.useCallback(
             (e) => {
                 (o.Om.setActiveCategoryIndex("" === e ? 0 : -1),
                     o.Om.setInspectedExpressionPosition(0, 0),
@@ -32,17 +32,17 @@ let m = l.memo(function (e) {
             },
             [t],
         ),
-        N = l.useCallback(() => {
-            _("");
-        }, [_]);
+        C = l.useCallback(() => {
+            N("");
+        }, [N]);
     return (
-        l.useImperativeHandle(I, () => ({ focus: () => p.current?.focus() })),
+        l.useImperativeHandle(p, () => ({ focus: () => I.current?.focus() })),
         (0, i.jsx)(a.I, {
             autoFocus: h,
             query: A,
-            ref: p,
-            placeholder: y ?? g,
-            onClear: N,
+            ref: I,
+            placeholder: x ?? g,
+            onClear: C,
             onKeyDown: function (e) {
                 switch (e.key) {
                     case u.dh.ARROW_LEFT:
@@ -54,7 +54,7 @@ let m = l.memo(function (e) {
                 m(e);
             },
             onFocus: f,
-            onChange: _,
+            onChange: N,
             inputProps: {
                 role: "combobox",
                 "aria-label": d.intl.string(d.t.tCauZX),
@@ -65,7 +65,7 @@ let m = l.memo(function (e) {
                 ...(null != E
                     ? { "aria-activedescendant": E.id ?? void 0 }
                     : j
-                      ? { "aria-activedescendant": (0, r.Aq)(n, x.columnIndex, x.rowIndex) }
+                      ? { "aria-activedescendant": (0, r.Aq)(n, y.columnIndex, y.rowIndex) }
                       : void 0),
             },
         })

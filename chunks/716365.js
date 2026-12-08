@@ -69,8 +69,8 @@ var i = n(435558),
     ),
     L = n(7584),
     y = n(776231),
-    D = n(287809),
-    b = n(486020),
+    b = n(287809),
+    D = n(486020),
     v = n(690521),
     P = n(194486),
     M = n(792996);
@@ -105,7 +105,7 @@ function x(e, t) {
 }
 function k(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 32;
-    if (null != e.id) return b.Ay.getEmojiURL({ id: e.id, animated: e.animated ?? !1, size: t });
+    if (null != e.id) return D.Ay.getEmojiURL({ id: e.id, animated: e.animated ?? !1, size: t });
     let n = L.Ay.convertSurrogateToName(e.name, !1),
         i = L.Ay.getByName(n);
     return null != i ? v.Ay.getURL(i.surrogates) : "";
@@ -125,16 +125,16 @@ function B(e) {
     return t.length < 1
         ? ""
         : 1 === t.length
-          ? M.intl.formatToPlainString(M.t.yZYxzF, { firstUsername: D.default.getUser(t[0])?.username, emojiNames: i })
+          ? M.intl.formatToPlainString(M.t.yZYxzF, { firstUsername: b.default.getUser(t[0])?.username, emojiNames: i })
           : 2 === t.length
             ? M.intl.formatToPlainString(M.t["8rmtbd"], {
-                  firstUsername: D.default.getUser(t[0])?.username,
-                  secondUsername: D.default.getUser(t[1])?.username,
+                  firstUsername: b.default.getUser(t[0])?.username,
+                  secondUsername: b.default.getUser(t[1])?.username,
                   emojiNames: i,
               })
             : M.intl.formatToPlainString(M.t["/okjv0"], {
-                  firstUsername: D.default.getUser(t[0])?.username,
-                  secondUsername: D.default.getUser(t[1])?.username,
+                  firstUsername: b.default.getUser(t[0])?.username,
+                  secondUsername: b.default.getUser(t[1])?.username,
                   count: t.length - 2,
                   emojiNames: i,
               });

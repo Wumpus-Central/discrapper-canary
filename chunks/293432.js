@@ -38,7 +38,7 @@ function y(e) {
             alwaysOnTop: !!A.isPlatformEmbedded && g[e],
         });
 }
-function D(e, t, i) {
+function b(e, t, i) {
     let a = e.document,
         s = new URL(t).origin,
         l = new URL(`${window.location.protocol}//${window.location.host}`).origin,
@@ -51,7 +51,7 @@ function D(e, t, i) {
         r()(null != a.head, "Document head was null"),
         a.head.appendChild(d));
 }
-function b(e) {
+function D(e) {
     let t = T[e];
     if (null != t) {
         let n, i;
@@ -97,7 +97,7 @@ function v(e) {
                                 t.addEventListener("blur", R),
                                 t.addEventListener("resize", L));
                             for (let e of document.querySelectorAll('link[rel="stylesheet"]'))
-                                D(t, e.href, e.integrity);
+                                b(t, e.href, e.integrity);
                             let a = (0, l.createRoot)(i.getElementById(O));
                             (r()(null != a, "No render target for popout!"), (S[e] = a), a.render(n(e)));
                         })(i),
@@ -106,7 +106,7 @@ function v(e) {
                     )
                 );
             case I.hK1.UNLOADED:
-                return b(n.key);
+                return D(n.key);
         }
 }
 function P(e) {
@@ -168,7 +168,7 @@ class U extends o.Ay.PersistedStore {
     }
     unmountWindow(e) {
         return (
-            this.isWindowFullyInitialized(e) || p.warn(`Attempted to unmount partially initialized window ${e}`), b(e)
+            this.isWindowFullyInitialized(e) || p.warn(`Attempted to unmount partially initialized window ${e}`), D(e)
         );
     }
 }
@@ -233,7 +233,7 @@ let w = new U(d.h, {
         },
         POPOUT_WINDOW_ADD_STYLESHEET: function (e) {
             let { url: t, integrity: n } = e;
-            for (let e of Object.values(T)) null == e || e.closed || D(e, t, n);
+            for (let e of Object.values(T)) null == e || e.closed || b(e, t, n);
         },
         POPOUT_WINDOW_CLOSE: function (e) {
             let { key: t } = e,

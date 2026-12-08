@@ -24,8 +24,8 @@ var i = n(477900),
     R = n(77528),
     L = n(678022),
     y = n(725807),
-    D = n(774774),
-    b = n(682901),
+    b = n(774774),
+    D = n(682901),
     v = n(652215),
     P = n(792996),
     M = n(100523);
@@ -45,25 +45,25 @@ function w(e) {
     let { className: t, children: n, withBottomMargin: r, discountOffer: a, trialOffer: l } = e,
         o = l?.expiresAt?.toISOString() ?? a?.expiresAt?.toISOString(),
         d = l?.subscriptionTrial,
-        c = e.subscriptionTier ?? d?.skuId ?? b.pe.TIER_2;
+        c = e.subscriptionTier ?? d?.skuId ?? D.pe.TIER_2;
     return (0, i.jsxs)("div", {
-        className: s()(t, M.J3, { [M.Vm]: c === b.pe.TIER_0, [M.hD]: c === b.pe.TIER_2, [M.ip]: r }),
+        className: s()(t, M.J3, { [M.Vm]: c === D.pe.TIER_0, [M.hD]: c === D.pe.TIER_2, [M.ip]: r }),
         children: [
             (0, i.jsxs)("div", {
                 className: M.wm,
                 children: [
                     (0, i.jsx)(A.NitroWheelIcon, { size: "md", color: "currentColor", className: M.Xo }),
-                    c === b.pe.TIER_0 && (0, i.jsx)(S.A, { className: M.Vn }),
-                    c === b.pe.TIER_2 && (0, i.jsx)(T.A, { className: M.Vn }),
+                    c === D.pe.TIER_0 && (0, i.jsx)(S.A, { className: M.Vn }),
+                    c === D.pe.TIER_2 && (0, i.jsx)(T.A, { className: M.Vn }),
                 ],
             }),
             (0, i.jsx)(f.E, { variant: "body-md/medium", className: M.C, color: "none", children: n }),
-            (0, i.jsx)(D.HU, {
+            (0, i.jsx)(b.HU, {
                 text:
                     null != a
                         ? P.intl.formatToPlainString(P.t.iiLbvu, { percent: a.discount.amount })
                         : P.intl.string(P.t.IBYG5U),
-                colorOptions: c === b.pe.TIER_0 ? D.at.PREMIUM_TIER_0_WHITE_FILL : D.at.PREMIUM_TIER_2_WHITE_FILL,
+                colorOptions: c === D.pe.TIER_0 ? b.at.PREMIUM_TIER_0_WHITE_FILL : b.at.PREMIUM_TIER_2_WHITE_FILL,
             }),
             (0, i.jsx)(f.E, { variant: "body-sm/medium", className: M.dt, children: U(o) }),
         ],
@@ -132,10 +132,10 @@ function k(e) {
     return (0, i.jsxs)("div", {
         className: M.ki,
         children: [
-            (0, i.jsx)(D.HU, {
+            (0, i.jsx)(b.HU, {
                 className: M.LW,
                 text: P.intl.string(P.t["8CVUrV"]),
-                colorOptions: D.at.PREMIUM_TIER_2_NEW_GRADIENT_FILL,
+                colorOptions: b.at.PREMIUM_TIER_2_NEW_GRADIENT_FILL,
             }),
             (0, i.jsx)(h.D, {
                 variant: "heading-sm/semibold",
@@ -145,7 +145,7 @@ function k(e) {
             (0, i.jsx)(G, {
                 trialOffer: r,
                 className: M.as,
-                subscriptionTier: b.pe.TIER_2,
+                subscriptionTier: D.pe.TIER_2,
                 analyticsLocationObject: n,
                 onClose: t,
             }),
@@ -182,9 +182,9 @@ n.d(
                 } = e,
                 S = (0, u.bG)([p.Ay], () => p.Ay.useReducedMotion),
                 O = (0, I.Ay)(),
-                R = (0, N.EJ)(b.PremiumTypes.TIER_2, { useSpace: !1 });
+                R = (0, N.EJ)(D.PremiumTypes.TIER_2, { useSpace: !1 });
             switch (d) {
-                case b.e.AGGREGATE_PREMIUM_UPSELL_MODAL_FEATURE_EMOJI:
+                case D.e.AGGREGATE_PREMIUM_UPSELL_MODAL_FEATURE_EMOJI:
                     o()(null != a, "You must specify children for this upsell type");
                     let y = (0, _.q)(O) ? n(454333) : n(674463);
                     return (0, i.jsxs)(i.Fragment, {
@@ -220,18 +220,18 @@ n.d(
                             }),
                         ],
                     });
-                case b.e.UPLOAD_ERROR_UPSELL:
-                case b.e.BURST_REACTION_UPSELL:
-                case b.e.MESSAGE_LENGTH_UPSELL:
-                    let D;
+                case D.e.UPLOAD_ERROR_UPSELL:
+                case D.e.BURST_REACTION_UPSELL:
+                case D.e.MESSAGE_LENGTH_UPSELL:
+                    let b;
                     switch (d) {
-                        case b.e.UPLOAD_ERROR_UPSELL:
-                            D = P.intl.format(P.t.F4qoD7, {
+                        case D.e.UPLOAD_ERROR_UPSELL:
+                            b = P.intl.format(P.t.F4qoD7, {
                                 planName: (0, N.Zw)(c),
                                 premiumMaxSize:
-                                    c === b.pe.TIER_0
+                                    c === D.pe.TIER_0
                                         ? (0, L.wU)("PremiumOfferUpsell")
-                                            ? (0, N.EJ)(b.PremiumTypes.TIER_0, {
+                                            ? (0, N.EJ)(D.PremiumTypes.TIER_0, {
                                                   useSpace: !1,
                                                   isEclairUploadLimitRaised: !0,
                                               })
@@ -242,16 +242,16 @@ n.d(
                                 },
                             });
                             break;
-                        case b.e.BURST_REACTION_UPSELL:
-                            D = P.intl.format(P.t.poib9C, {
+                        case D.e.BURST_REACTION_UPSELL:
+                            b = P.intl.format(P.t.poib9C, {
                                 planName: (0, N.Zw)(c),
                                 onClick: () => {
                                     ((0, g.pX)(v.BVt.APPLICATION_STORE), l?.());
                                 },
                             });
                             break;
-                        case b.e.MESSAGE_LENGTH_UPSELL:
-                            D = P.intl.format(P.t.GUHtE3, {
+                        case D.e.MESSAGE_LENGTH_UPSELL:
+                            b = P.intl.format(P.t.GUHtE3, {
                                 premiumMaxMessageLength: 4e3,
                                 onClick: () => {
                                     ((0, g.pX)(v.BVt.APPLICATION_STORE), l?.());
@@ -259,17 +259,17 @@ n.d(
                             });
                     }
                     return (
-                        o()(null != D, "There must be some upsell context"),
+                        o()(null != b, "There must be some upsell context"),
                         (0, i.jsxs)("div", {
                             className: M.hQ,
                             children: [
                                 (0, i.jsx)(h.D, { variant: "heading-xl/semibold", color: "text-strong", children: t }),
                                 (0, i.jsx)(f.E, { variant: "body-md/normal", children: r }),
-                                (0, i.jsx)(w, { trialOffer: A, discountOffer: T, children: D }),
+                                (0, i.jsx)(w, { trialOffer: A, discountOffer: T, children: b }),
                             ],
                         })
                     );
-                case b.e.BURST_REACTION_QUICK_ACTION_UPSELL:
+                case D.e.BURST_REACTION_QUICK_ACTION_UPSELL:
                     return (0, i.jsxs)("div", {
                         className: M.hQ,
                         children: [
@@ -293,7 +293,7 @@ n.d(
                             }),
                         ],
                     });
-                case b.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT:
+                case D.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT:
                     return (
                         o()(null != a, "You must specify children for this upsell type"),
                         (0, i.jsx)(w, {
@@ -306,7 +306,7 @@ n.d(
                             }),
                         })
                     );
-                case b.e.MESSAGE_LENGTH_IN_EDITOR_UPSELL:
+                case D.e.MESSAGE_LENGTH_IN_EDITOR_UPSELL:
                     return (0, i.jsxs)("div", {
                         className: s()(M.iW, { [M.WP]: !S }),
                         children: [
@@ -343,20 +343,20 @@ n.d(
                             }),
                         ],
                     });
-                case b.e.CUSTOM_PROFILE_TRY_OUT_UPSELL:
-                case b.e.PREMIUM_CLIENT_THEME_SETTINGS_UPSELL:
+                case D.e.CUSTOM_PROFILE_TRY_OUT_UPSELL:
+                case D.e.PREMIUM_CLIENT_THEME_SETTINGS_UPSELL:
                     return (0, i.jsx)(k, {});
-                case b.e.GUILD_CAP_MODAL_UPSELL:
-                case b.e.PREMIUM_GUILD_IDENTITY_MODAL:
-                case b.e.CUSTOM_PROFILE_UPSELL:
-                case b.e.VIDEO_BACKGROUNDS_MODAL:
-                case b.e.VOICE_CHANNEL_EFFECTS_TOGGLE_CLICKED_EXPANDED:
-                case b.e.VOICE_CHANNEL_EFFECTS_TOGGLE_CLICKED:
-                case b.e.EMOJI_PICKER_EMOJI_CLICKED:
-                case b.e.CUSTOM_NOTIFICATION_SOUNDS_UPSELL:
-                case b.e.APP_ICON_UPSELL:
-                case b.e.CLIENT_THEMES_UPSELL:
-                case b.e.TRY_IT_OUT_MODAL_UPSELL:
+                case D.e.GUILD_CAP_MODAL_UPSELL:
+                case D.e.PREMIUM_GUILD_IDENTITY_MODAL:
+                case D.e.CUSTOM_PROFILE_UPSELL:
+                case D.e.VIDEO_BACKGROUNDS_MODAL:
+                case D.e.VOICE_CHANNEL_EFFECTS_TOGGLE_CLICKED_EXPANDED:
+                case D.e.VOICE_CHANNEL_EFFECTS_TOGGLE_CLICKED:
+                case D.e.EMOJI_PICKER_EMOJI_CLICKED:
+                case D.e.CUSTOM_NOTIFICATION_SOUNDS_UPSELL:
+                case D.e.APP_ICON_UPSELL:
+                case D.e.CLIENT_THEMES_UPSELL:
+                case D.e.TRY_IT_OUT_MODAL_UPSELL:
                     return (0, i.jsx)(F, { trialOffer: A, discountOffer: T, headingText: t, context: r, children: a });
                 default:
                     return (
@@ -367,10 +367,10 @@ n.d(
         },
         Vq: function (e) {
             let t = (0, R.V)()?.subscriptionTrial,
-                n = t?.skuId ?? b.pe.TIER_2;
+                n = t?.skuId ?? D.pe.TIER_2;
             return (0, i.jsx)(f.E, {
                 variant: "body-xs/semibold",
-                className: s()(M.A6, e.className, { [M.kU]: n === b.pe.TIER_0, [M.y_]: n === b.pe.TIER_2 }),
+                className: s()(M.A6, e.className, { [M.kU]: n === D.pe.TIER_0, [M.y_]: n === D.pe.TIER_2 }),
                 color: "none",
                 children: (0, N.tS)({ intervalType: t?.interval, intervalCount: t?.intervalCount }),
             });

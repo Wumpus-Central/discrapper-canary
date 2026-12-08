@@ -240,10 +240,10 @@ let O = {
 function y(e) {
     return Math.max(-32768, Math.min(32767, Math.round((e ?? 0) * 32767)));
 }
-function D(e) {
+function b(e) {
     return Math.max(0, Math.min(255, Math.round((e?.value ?? 0) * 255)));
 }
-class b {
+class D {
     connection;
     keyHandler;
     mouseHandler;
@@ -438,10 +438,10 @@ class b {
                 i !== this.lastButtons[n] &&
                     ((this.lastButtons[n] = i), this.connection.sendControllerButton(this.sessionId, t, i));
             }));
-        let t = D(e.buttons[6]);
+        let t = b(e.buttons[6]);
         t !== this.lastLeftTrigger &&
             ((this.lastLeftTrigger = t), this.connection.sendControllerTrigger(this.sessionId, !0, t));
-        let n = D(e.buttons[7]);
+        let n = b(e.buttons[7]);
         n !== this.lastRightTrigger &&
             ((this.lastRightTrigger = n), this.connection.sendControllerTrigger(this.sessionId, !1, n));
         let i = y(e.axes[0]),
@@ -845,7 +845,7 @@ let et = new ee(o.h, {
                             null != n &&
                             (q(),
                             E.A.getRTCConnection(e)?.setAvSyncEnabled(t, !1),
-                            (V = { streamKey: e, inputGuest: new b(n, t, e) }),
+                            (V = { streamKey: e, inputGuest: new D(n, t, e) }),
                             !0)
                         );
                     })(t, i)

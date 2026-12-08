@@ -29,9 +29,9 @@ n.d(
             if (!M.ok) return t;
             let C = (0, b.d)(g.body, R);
             if (!C.ok) return t;
-            let P = (0, b.n)(g.button?.copy ?? "", R);
-            if (!P.ok) return t;
-            let h = (0, l.jsx)(m.A, {
+            let h = (0, b.n)(g.button?.copy ?? "", R);
+            if (!h.ok) return t;
+            let P = (0, l.jsx)(m.A, {
                     componentType: O,
                     componentId: S,
                     promotionId: y,
@@ -44,7 +44,7 @@ n.d(
             let U =
                     null != g.button
                         ? {
-                              text: P.content,
+                              text: h.content,
                               variant: "expressive",
                               onClick: (0, p.h3)({
                                   buttonAction: g.button.buttonAction,
@@ -74,7 +74,7 @@ n.d(
             if (T) {
                 let e = { ...B, assetUrl: N ?? "", action: U, disableMediaViewer: !0 };
                 return (0, l.jsxs)(l.Fragment, {
-                    children: [h, (0, l.jsx)("div", { children: t }), (0, l.jsx)(i.H, { ...e })],
+                    children: [P, (0, l.jsx)("div", { children: t }), (0, l.jsx)(i.H, { ...e })],
                 });
             }
             let F = {
@@ -85,7 +85,7 @@ n.d(
                 gradientColor: "nitro-pink",
             };
             return (0, l.jsxs)(l.Fragment, {
-                children: [h, (0, l.jsx)("div", { children: t }), (0, l.jsx)(d.A, { ...F })],
+                children: [P, (0, l.jsx)("div", { children: t }), (0, l.jsx)(d.A, { ...F })],
             });
         },
     },

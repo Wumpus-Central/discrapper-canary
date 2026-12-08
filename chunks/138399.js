@@ -26,9 +26,9 @@ var I = n(53677),
     R = n(309010),
     L = n(967198),
     y = n(129230),
-    D = n(652215);
-function b(e, t) {
-    y.default.track(D.HAw.APP_DIRECTORY_PROFILE_EMBED_SENT, {
+    b = n(652215);
+function D(e, t) {
+    y.default.track(b.HAw.APP_DIRECTORY_PROFILE_EMBED_SENT, {
         application_id: e,
         device_platform: O.Fr ? "mobile_web" : "desktop_web",
         guild_id: L.A.getGuildId(),
@@ -66,7 +66,7 @@ function Q(e) {
     let n = null == e.apiResponseTimestamp ? null : e.apiResponseTimestamp - e.initialSendTimestamp,
         i = null == e.gatewaySeenTimestamp ? null : e.gatewaySeenTimestamp - e.initialSendTimestamp,
         r = (0, Y.O)();
-    y.default.track(D.HAw.SEND_MESSAGE_ROUNDTRIP, {
+    y.default.track(b.HAw.SEND_MESSAGE_ROUNDTRIP, {
         ...(0, W.A)(),
         api_latency_ms: n,
         gateway_latency_ms: i,
@@ -157,8 +157,8 @@ var eS = n(71393),
     eR = n(290863),
     eL = n(217366),
     ey = n(101392),
-    eD = n(287809),
-    eb = n(927813),
+    eb = n(287809),
+    eD = n(927813),
     ev = n(45938),
     eP = n(975571),
     eM = n(448645),
@@ -196,9 +196,9 @@ function eY(e) {
     let E = K.A.getChannel(n);
     if (null != E) {
         let e = null;
-        E.isMultiUserDM() ? (e = D.G2g.GDM_INVITE) : E.isPrivate() || (e = D.G2g.SERVER_INVITE);
+        E.isMultiUserDM() ? (e = b.G2g.GDM_INVITE) : E.isPrivate() || (e = b.G2g.SERVER_INVITE);
         let t = {};
-        if (null != o && o.state === D.elq.RESOLVED && null != o.channel) {
+        if (null != o && o.state === b.elq.RESOLVED && null != o.channel) {
             let n = o.channel;
             ((t.invite_channel_id = n.id),
                 (t.invite_guild_id = o.guild?.id),
@@ -207,7 +207,7 @@ function eY(e) {
                 null != o.target_application && (t.application_id = o.target_application.id));
             let i = eg.A.getLastActiveStream();
             if (null != i && i.channelId === n.id) {
-                ((e = D.G2g.STREAM), (t.destination_user_id = i.ownerId));
+                ((e = b.G2g.STREAM), (t.destination_user_id = i.ownerId));
                 let n = (0, v.Ee)(i, eR.A);
                 t.application_id = null != n ? n.id : null;
             }
@@ -228,107 +228,107 @@ function eY(e) {
                 guild_id: E.getGuildId(),
                 channel_id: E.id,
                 message_id: i,
-                send_type: D.gfq.DIRECT_MESSAGE,
+                send_type: b.gfq.DIRECT_MESSAGE,
                 invite_guild_scheduled_event_id: d.guildScheduledEventId,
                 invite_instance_id: (0, G._U)(d.baseCode, i) ?? null,
                 ...s,
             }),
-            _.Ay.trackWithMetadata(D.HAw.INVITE_SENT, t));
+            _.Ay.trackWithMetadata(b.HAw.INVITE_SENT, t));
     } else {
         let e = {};
         null != o &&
-            o.state === D.elq.RESOLVED &&
+            o.state === b.elq.RESOLVED &&
             null != o.inviter &&
             ((e.invite_inviter_id = o.inviter.id),
             null != o.target_application && (e.application_id = o.target_application.id),
             (e = {
                 ...e,
                 location: r,
-                invite_type: D.G2g.FRIEND_INVITE,
+                invite_type: b.G2g.FRIEND_INVITE,
                 invite_code: d.baseCode,
                 message_id: i,
-                send_type: D.gfq.DIRECT_MESSAGE,
+                send_type: b.gfq.DIRECT_MESSAGE,
                 invite_guild_scheduled_event_id: d.guildScheduledEventId,
                 invite_instance_id: (0, G._U)(d.baseCode, i) ?? null,
                 ...s,
             }),
-            _.Ay.trackWithMetadata(D.HAw.INVITE_SENT, e));
+            _.Ay.trackWithMetadata(b.HAw.INVITE_SENT, e));
     }
 }
 let eK = {
-        [D.t02.SLOWMODE_RATE_LIMITED]: {
+        [b.t02.SLOWMODE_RATE_LIMITED]: {
             messageName: "SLOWMODE_RATE_LIMITED",
             messageGetter: (e) => eB.intl.formatToPlainString(eB.t.IWntYg, { seconds: e.rateLimitPerUser }),
         },
-        [D.t02.INVALID_MESSAGE_SEND_NO_MUTUAL_GUILDS]: {
+        [b.t02.INVALID_MESSAGE_SEND_NO_MUTUAL_GUILDS]: {
             messageName: "INVALID_MESSAGE_SEND_NO_MUTUAL_GUILDS",
             messageGetter: (e) => {
-                let t = eP.A.getArticleURL(D.MVz.DM_COULD_NOT_BE_DELIVERED),
+                let t = eP.A.getArticleURL(b.MVz.DM_COULD_NOT_BE_DELIVERED),
                     n = e.rawRecipients ?? [];
                 return e.isDM() && 1 === n.length && n.some((e) => e.bot)
                     ? eB.intl.formatToPlainString(eB.t.SkGL7l, { helpUrl: t })
                     : eB.intl.formatToPlainString(eB.t.llTkqr, { helpUrl: t });
             },
         },
-        [D.t02.INVALID_MESSAGE_SEND_USER]: {
+        [b.t02.INVALID_MESSAGE_SEND_USER]: {
             messageName: "INVALID_MESSAGE_SEND_USER",
             messageGetter: () =>
                 eB.intl.formatToPlainString(eB.t.SkGL7l, {
-                    helpUrl: eP.A.getArticleURL(D.MVz.DM_COULD_NOT_BE_DELIVERED),
+                    helpUrl: eP.A.getArticleURL(b.MVz.DM_COULD_NOT_BE_DELIVERED),
                 }),
         },
-        [D.t02.TOO_MANY_THREADS]: {
+        [b.t02.TOO_MANY_THREADS]: {
             messageName: "TOO_MANY_THREADS",
             messageGetter: (e) =>
                 e.isForumLikeChannel() || e.isForumPost()
                     ? eB.intl.string(eB.t["/jUd2+"])
                     : eB.intl.string(eB.t["5EMPA7"]),
         },
-        [D.t02.TOO_MANY_ANNOUNCEMENT_THREADS]: {
+        [b.t02.TOO_MANY_ANNOUNCEMENT_THREADS]: {
             messageName: "TOO_MANY_ANNOUNCEMENT_THREADS",
             messageGetter: () => eB.intl.string(eB.t["aY+lLC"]),
         },
-        [D.t02.HARMFUL_LINK_MESSAGE_BLOCKED]: {
+        [b.t02.HARMFUL_LINK_MESSAGE_BLOCKED]: {
             messageName: "HARMFUL_LINK_MESSAGE_BLOCKED",
-            messageGetter: () => eB.intl.formatToPlainString(eB.t.zSG3Qy, { helpUrl: D.X7G.HARMFUL_LINKS }),
+            messageGetter: () => eB.intl.formatToPlainString(eB.t.zSG3Qy, { helpUrl: b.X7G.HARMFUL_LINKS }),
         },
-        [D.t02.HARMFUL_URL_BLOCKED]: {
+        [b.t02.HARMFUL_URL_BLOCKED]: {
             messageName: "HARMFUL_URL_BLOCKED",
             messageGetter: () => eB.intl.string(eB.t.WxX2Fd),
         },
-        [D.t02.EMAIL_VERIFICATION_REQUIRED]: {
+        [b.t02.EMAIL_VERIFICATION_REQUIRED]: {
             messageName: "BOT_REQUIRES_EMAIL_VERIFICATION",
             messageGetter: () => eB.intl.string(eB.t.k1Cjqr),
         },
-        [D.t02.GUILD_MESSAGE_UPDATE_RATE_LIMIT_EXCEEDED]: {
+        [b.t02.GUILD_MESSAGE_UPDATE_RATE_LIMIT_EXCEEDED]: {
             messageName: "GUILD_MESSAGE_UPDATE_RATE_LIMIT_EXCEEDED",
             messageGetter: () => eB.intl.string(eB.t.Z5SUuv),
         },
-        [D.t02.RATE_LIMIT_DM_OPEN]: {
+        [b.t02.RATE_LIMIT_DM_OPEN]: {
             messageName: "BOT_DM_RATE_LIMITED",
             messageGetter: () => eB.intl.string(eB.t.E8nbNb),
         },
-        [D.t02.SEND_MESSAGE_TEMPORARILY_DISABLED]: {
+        [b.t02.SEND_MESSAGE_TEMPORARILY_DISABLED]: {
             messageName: "BOT_DM_SEND_MESSAGE_TEMPORARILY_DISABLED",
             messageGetter: () => eB.intl.string(eB.t.aRUbah),
         },
-        [D.t02.INVALID_MESSAGE_SEND_GAME_FRIEND_DM]: {
+        [b.t02.INVALID_MESSAGE_SEND_GAME_FRIEND_DM]: {
             messageName: "BOT_DM_SEND_MESSAGE_INVALID_FOR_GAME_FRIEND",
             messageGetter: () => eB.intl.string(eB.t["/meGhR"]),
         },
-        [D.t02.INVALID_MESSAGE_SEND_PROVISIONAL_ACCOUNT_OFFLINE]: {
+        [b.t02.INVALID_MESSAGE_SEND_PROVISIONAL_ACCOUNT_OFFLINE]: {
             messageName: "BOT_DM_SEND_MESSAGE_INVALID_OFFLINE_PROVISIONAL_ACCOUNT",
             messageGetter: () => eB.intl.string(eB.t.Oc1Zjw),
         },
-        [D.t02.TOTAL_ATTACHMENT_SIZE_TOO_LARGE]: {
+        [b.t02.TOTAL_ATTACHMENT_SIZE_TOO_LARGE]: {
             messageName: "TOTAL_ATTACHMENT_SIZE_TOO_LARGE",
             messageGetter: () => eB.intl.formatToPlainString(eB.t.DYFPg2, { maxSizeMb: ew.YK }),
         },
-        [D.t02.CLOUD_UPLOAD_NOT_FOUND]: {
+        [b.t02.CLOUD_UPLOAD_NOT_FOUND]: {
             messageName: "CLOUD_UPLOAD_NOT_FOUND",
             messageGetter: () => eB.intl.string(eB.t.bQldfH),
         },
-        [D.t02.INVALID_PERMISSIONS]: {
+        [b.t02.INVALID_PERMISSIONS]: {
             messageName: "INVALID_PERMISSIONS",
             messageGetter: () => eB.intl.string(eB.t.zl4Weq),
         },
@@ -348,26 +348,26 @@ let eK = {
         },
         sendBotMessage(e, t, n, i) {
             (null != n &&
-                _.Ay.trackWithMetadata(D.HAw.AUTOMATED_MESSAGE_RECEIVED, { message_author: "Clyde", message_name: n }),
+                _.Ay.trackWithMetadata(b.HAw.AUTOMATED_MESSAGE_RECEIVED, { message_author: "Clyde", message_name: n }),
                 e$.receiveMessage(e, (0, et.pO)({ messageId: i, channelId: e, content: t, loggingName: n })));
         },
         sendNitroSystemMessage(e, t, n) {
             let i = (0, et.Ay)({
                 channelId: e,
                 nonce: n,
-                type: D.lAJ.NITRO_NOTIFICATION,
+                type: b.lAJ.NITRO_NOTIFICATION,
                 content: t,
-                flags: D.pr7.EPHEMERAL,
+                flags: b.pr7.EPHEMERAL,
                 author: { id: "1", username: "Nitro Notification", discriminator: "0000", avatar: "nitro", bot: !0 },
             });
-            e$.receiveMessage(e, { ...i, state: D.cmJ.SENT, channel_id: e }, !0);
+            e$.receiveMessage(e, { ...i, state: b.cmJ.SENT, channel_id: e }, !0);
         },
         sendGiftingPromptSystemMessage(e, t) {
             let n = (0, et.Ay)({
                 channelId: e,
-                type: D.lAJ.GIFTING_PROMPT,
+                type: b.lAJ.GIFTING_PROMPT,
                 content: "",
-                flags: D.pr7.EPHEMERAL,
+                flags: b.pr7.EPHEMERAL,
                 author: {
                     id: "1",
                     username: "Gifting Prompt",
@@ -377,7 +377,7 @@ let eK = {
                 },
                 giftingPrompt: t,
             });
-            e$.receiveMessage(e, { ...n, state: D.cmJ.SENT }, !0);
+            e$.receiveMessage(e, { ...n, state: b.cmJ.SENT }, !0);
         },
         sendClydeError(e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 0,
@@ -388,7 +388,7 @@ let eK = {
                 ? e$.sendBotMessage(
                       e,
                       eB.intl.formatToPlainString(eB.t.SkGL7l, {
-                          helpUrl: eP.A.getArticleURL(D.MVz.DM_COULD_NOT_BE_DELIVERED),
+                          helpUrl: eP.A.getArticleURL(b.MVz.DM_COULD_NOT_BE_DELIVERED),
                       }),
                       `SEND_FAILED (${t})`,
                   )
@@ -441,7 +441,7 @@ let eK = {
                 : e$.fetchMessages({ channelId: e, limit: t, jump: n });
         },
         trackJump(e, t, n, i) {
-            _.Ay.trackWithMetadata(D.HAw.JUMP, { context: n, channel_id: e, message_id: t, ...i });
+            _.Ay.trackWithMetadata(b.HAw.JUMP, { context: n, channel_id: e, message_id: t, ...i });
         },
         jumpToMessage(e) {
             let {
@@ -479,7 +479,7 @@ let eK = {
         async fetchMessage(e) {
             let { channelId: t, messageId: n } = e,
                 i = await s.Bo.get({
-                    url: D.Rsh.MESSAGES(t),
+                    url: b.Rsh.MESSAGES(t),
                     query: { limit: 1, around: n },
                     retries: 2,
                     oldFormErrors: !0,
@@ -508,7 +508,7 @@ let eK = {
                 m = K.A.getChannel(n),
                 g = C.A.isConnectedOrOverlay(),
                 T = Date.now();
-            if (null != m && m.type === D.rbe.GUILD_STORE) return !1;
+            if (null != m && m.type === b.rbe.GUILD_STORE) return !1;
             if (
                 "131" === n ||
                 (eV.log(`Fetching messages for ${n} between ${r} and ${i}. jump=${JSON.stringify(l)}`),
@@ -535,7 +535,7 @@ let eK = {
                 _ || this.fetchLocalMessages(n, I ?? T, i, r, a, R),
                 null != p && (t = { prefetchKey: p }),
                 s.Bo.get({
-                    url: D.Rsh.MESSAGES(n),
+                    url: b.Rsh.MESSAGES(n),
                     query: { before: i, after: r, limit: a, around: O, preload: u, feature: h },
                     headers: t,
                     retries: 2,
@@ -750,7 +750,7 @@ let eK = {
                           channel_id: e.channel.id,
                           message_id: e.message.id,
                       },
-                      allowedMentions: e.shouldMention ? void 0 : { parse: Object.values(D.uw8), replied_user: !1 },
+                      allowedMentions: e.shouldMention ? void 0 : { parse: Object.values(b.uw8), replied_user: !1 },
                       mediaMention: e.mediaMention,
                   },
         getSendMessageOptionsForStickers(e) {
@@ -800,7 +800,7 @@ ${a}`),
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
                 { messageReference: i, allowedMentions: r } = n;
             return s.Bo.post({
-                url: D.Rsh.MESSAGES_GREET(e),
+                url: b.Rsh.MESSAGES_GREET(e),
                 body: { sticker_ids: [t], allowed_mentions: r, message_reference: i },
                 oldFormErrors: !0,
                 failImmediatelyWhenRateLimited: !0,
@@ -836,7 +836,7 @@ ${a}`),
             return (
                 e.some((e) => e.animated) && !eM.Ay.canUseAnimatedEmojis(t)
                     ? ((i = eB.intl.string(eB.t.msFJy8)), (r = "INVALID_ANIMATED_EMOJI_BODY"))
-                    : eO.A.canWithPartialContext(D.xBc.USE_EXTERNAL_EMOJIS, { channelId: n })
+                    : eO.A.canWithPartialContext(b.xBc.USE_EXTERNAL_EMOJIS, { channelId: n })
                       ? ((i = eB.intl.string(eB.t.FzugNl)), (r = "INVALID_EXTERNAL_EMOJI_BODY_UPGRADE"))
                       : ((i = eB.intl.string(eB.t["Q87rI/"])), (r = "INVALID_EXTERNAL_EMOJI_BODY")),
                 { errorMessage: i, errorMessageName: r }
@@ -874,12 +874,12 @@ ${a}`),
                 } = n,
                 z = n.flags ?? 0,
                 [X, q] = (0, eI.Ay)(l);
-            X && ((l = q), (z = (0, a.UI)(z, D.pr7.SUPPRESS_NOTIFICATIONS)));
+            X && ((l = q), (z = (0, a.UI)(z, b.pr7.SUPPRESS_NOTIFICATIONS)));
             let Q = K.A.getChannel(e),
                 J = eS.A.getGuild(Q?.guild_id);
-            (0, H.Zv)(J, Q, "_sendMessage") && (z = (0, a.UI)(z, D.pr7.IS_GUILD_OFFICIAL));
+            (0, H.Zv)(J, Q, "_sendMessage") && (z = (0, a.UI)(z, b.pr7.IS_GUILD_OFFICIAL));
             let el = !1,
-                eo = n.messageReference?.type === D.SH7.FORWARD;
+                eo = n.messageReference?.type === b.SH7.FORWARD;
             if (
                 "" === l &&
                 null == A &&
@@ -894,7 +894,7 @@ ${a}`),
             )
                 if (null == k || !(k.length > 0)) return Promise.resolve();
                 else el = !0;
-            let ep = null != O ? D.lAJ.REPLY : D.lAJ.DEFAULT,
+            let ep = null != O ? b.lAJ.REPLY : b.lAJ.DEFAULT,
                 em = n.nonce ?? (0, en.m)(),
                 eg = (0, et.Ay)({
                     channelId: e,
@@ -918,7 +918,7 @@ ${a}`),
                 !ej && null != d && d.length > 0)
             ) {
                 ej = !0;
-                let t = eD.default.getCurrentUser(),
+                let t = eb.default.getCurrentUser(),
                     { errorMessage: n, errorMessageName: i } = e$.validateMessage(d, t, e);
                 e$.sendBotMessage(e, n, i);
             }
@@ -948,13 +948,13 @@ ${a}`),
                         guildId: Q?.guild_id ?? "",
                         location: "MessageActionCreators.sendMessage",
                     });
-                if (!(t && A.type === D.xL.STREAM_REQUEST) && A?.activity == null)
+                if (!(t && A.type === b.xL.STREAM_REQUEST) && A?.activity == null)
                     return Promise.reject(Error("Activity is required unless it is a non-game stream request."));
                 let n = A?.activity?.session_id;
                 if (
                     null !=
                     (e =
-                        A.type === D.xL.JOIN_REQUEST || (A.type === D.xL.STREAM_REQUEST && null != n) || null != n
+                        A.type === b.xL.JOIN_REQUEST || (A.type === b.xL.STREAM_REQUEST && null != n) || null != n
                             ? n
                             : eT.default.getSessionId())
                 ) {
@@ -1088,7 +1088,7 @@ ${a}`),
                                     o.h.dispatch({ type: "STICKER_TRACK_USAGE", stickerIds: C }),
                                     o.h.dispatch({
                                         type: "LOCAL_MESSAGE_CREATE",
-                                        message: { channel_id: e, author: eD.default.getCurrentUser() },
+                                        message: { channel_id: e, author: eb.default.getCurrentUser() },
                                     }),
                                     (function (e) {
                                         let {
@@ -1108,13 +1108,13 @@ ${a}`),
                                                 let { applicationId: n } = e;
                                                 switch (e.type) {
                                                     case g.I.APP_DIRECTORY_PROFILE:
-                                                        (b(n), (0, h.KL)(d, ex.J.APP_DISCOVERY, o));
+                                                        (D(n), (0, h.KL)(d, ex.J.APP_DISCOVERY, o));
                                                         break;
                                                     case g.I.APP_DIRECTORY_STOREFRONT:
-                                                        b(n, "storefront");
+                                                        D(n, "storefront");
                                                         break;
                                                     case g.I.APP_DIRECTORY_STOREFRONT_SKU:
-                                                        b(n, "storefront_sku");
+                                                        D(n, "storefront_sku");
                                                         break;
                                                     case g.I.ACTIVITY_BOOKMARK: {
                                                         let { params: t } = e;
@@ -1124,7 +1124,7 @@ ${a}`),
                                                     case g.I.APP_OAUTH2_LINK:
                                                         ((0, h.KL)(n, ex.J.OAUTH, o),
                                                             _.Ay.trackWithMetadata(
-                                                                D.HAw.APP_OAUTH2_LINK_EMBED_URL_SENT,
+                                                                b.HAw.APP_OAUTH2_LINK_EMBED_URL_SENT,
                                                                 { application_id: n },
                                                             ));
                                                 }
@@ -1143,7 +1143,7 @@ ${a}`),
                                                     case g.I.TEMPLATE: {
                                                         let e = w.A.getGuildTemplate(d);
                                                         if (null == e || e.state === ek.QB.RESOLVING) return;
-                                                        _.Ay.trackWithMetadata(D.HAw.GUILD_TEMPLATE_LINK_SENT, {
+                                                        _.Ay.trackWithMetadata(b.HAw.GUILD_TEMPLATE_LINK_SENT, {
                                                             guild_template_code: d,
                                                             guild_template_name: e.name,
                                                             guild_template_description: e.description,
@@ -1170,7 +1170,7 @@ ${a}`),
                                                             t = (0, eu.Gp)(r.u.QUESTS_EMBED, d);
                                                         (0, ec.av)({
                                                             questId: d,
-                                                            event: D.HAw.QUEST_LINK_SHARED,
+                                                            event: b.HAw.QUEST_LINK_SHARED,
                                                             properties: {
                                                                 metadata_sealed: null != e ? e : null,
                                                                 traffic_metadata_sealed: t ?? null,
@@ -1181,12 +1181,12 @@ ${a}`),
                                                         break;
                                                     }
                                                     case g.I.GAME_PROFILE:
-                                                        y.default.track(D.HAw.GAME_PROFILE_LINK_EMBED_SENT, {
+                                                        y.default.track(b.HAw.GAME_PROFILE_LINK_EMBED_SENT, {
                                                             game_id: d,
                                                         });
                                                         break;
                                                     case g.I.USER_PROFILE:
-                                                        _.Ay.trackWithMetadata(D.HAw.USER_PROFILE_LINK_EMBED_SENT, {
+                                                        _.Ay.trackWithMetadata(b.HAw.USER_PROFILE_LINK_EMBED_SENT, {
                                                             linked_user_id: d,
                                                             channel_id: n,
                                                             message_id: i,
@@ -1218,7 +1218,7 @@ ${a}`),
                                     (0, ev.e7)(R).forEach((t) => {
                                         let n = K.A.getChannel(e);
                                         null != n &&
-                                            _.Ay.trackWithMetadata(D.HAw.GIFT_CODE_SENT, {
+                                            _.Ay.trackWithMetadata(b.HAw.GIFT_CODE_SENT, {
                                                 location: x,
                                                 gift_code: t,
                                                 guild_id: n.getGuildId(),
@@ -1233,7 +1233,7 @@ ${a}`),
                                         (V = E.body.id),
                                         (H = f ?? "chat_input"),
                                         null != (a = K.A.getChannel(e)) &&
-                                            y.default.track(D.HAw.MESSAGE_SENT_WITH_GIF, {
+                                            y.default.track(b.HAw.MESSAGE_SENT_WITH_GIF, {
                                                 location: H,
                                                 message_id: V,
                                                 gif_provider: B.gif_provider,
@@ -1269,7 +1269,7 @@ ${a}`),
                                             let o =
                                                 l.state === e_.a.LOADED &&
                                                 l.message.attachments.some((e) => e.clip_remote_id === a.remoteClipId);
-                                            y.default.track(D.HAw.CLIP_SHARED, {
+                                            y.default.track(b.HAw.CLIP_SHARED, {
                                                 ...I.Zy(a),
                                                 ...I.lc(),
                                                 channel_id: t,
@@ -1309,7 +1309,7 @@ ${a}`),
                                 let r = !1;
                                 if (E.hasErr) "ABORTED" === E.err.code && (r = !0);
                                 else if (E.status >= 400 && E.status < 500 && E.body)
-                                    if (E.body.code === D.t02.SLOWMODE_RATE_LIMITED) {
+                                    if (E.body.code === b.t02.SLOWMODE_RATE_LIMITED) {
                                         let t = E.body.retry_after;
                                         null != t &&
                                             t > 0 &&
@@ -1317,7 +1317,7 @@ ${a}`),
                                                 type: "SLOWMODE_SET_COOLDOWN",
                                                 channelId: e,
                                                 slowmodeType: ey.R.SendMessage,
-                                                cooldownMs: t * eb.A.Millis.SECOND,
+                                                cooldownMs: t * eD.A.Millis.SECOND,
                                             });
                                     } else
                                         P.yf.has(E.body.code)
@@ -1326,9 +1326,9 @@ ${a}`),
                                                   messageData: eN,
                                                   errorResponseBody: { code: E.body.code, message: E.body.message },
                                               })
-                                            : E.body.code === D.t02.POGGERMODE_TEMPORARILY_DISABLED
+                                            : E.body.code === b.t02.POGGERMODE_TEMPORARILY_DISABLED
                                               ? o.h.dispatch({ type: "POGGERMODE_TEMPORARILY_DISABLED" })
-                                              : E.body.code === D.t02.EXPLICIT_CONTENT
+                                              : E.body.code === b.t02.EXPLICIT_CONTENT
                                                 ? (t = eF.ty.EXPLICIT_CONTENT)
                                                 : null != L || eo || null != G || e$.sendClydeError(e, E.body.code);
                                 (r
@@ -1379,7 +1379,7 @@ ${a}`),
             o.h.dispatch({ type: "MESSAGE_START_EDIT", channelId: e, messageId: t, content: n, source: i });
         },
         startEditMessageRecord(e, t, n) {
-            if ((0, a.Lt)(t.flags, D.pr7.IS_COMPONENTS_V2)) {
+            if ((0, a.Lt)(t.flags, b.pr7.IS_COMPONENTS_V2)) {
                 let i = t.components.filter((e) => e.type === d.I5.TEXT_DISPLAY);
                 if (i.length > 0) {
                     let r = i.map((e) => e.content).join("\n");
@@ -1401,12 +1401,12 @@ ${a}`),
             await ep.A.unarchiveThreadIfNecessary(e);
             let s = (function (e, t) {
                     let n = eC.A.getMessage(e, t);
-                    if (null == n || n.type !== D.lAJ.REPLY) return;
+                    if (null == n || n.type !== b.lAJ.REPLY) return;
                     let i = e_.A.getMessageByReference(n.messageReference);
                     if (i.state === e_.a.LOADED && !n.mentions.includes(i.message.author.id))
-                        return { parse: Object.values(D.uw8), replied_user: !1 };
+                        return { parse: Object.values(b.uw8), replied_user: !1 };
                 })(e, t),
-                d = null != (i = eC.A.getMessage(e, t)) && i.hasFlag(D.pr7.CROSSPOSTED),
+                d = null != (i = eC.A.getMessage(e, t)) && i.hasFlag(b.pr7.CROSSPOSTED),
                 c = { channelId: e, messageId: t, content: r, isCrossposted: d, allowed_mentions: s, components: a };
             u.Ay.enqueue({ type: u.AZ.EDIT, message: c }, (n) => {
                 let i = !n.hasErr && P.yf.has(n.body.code);
@@ -1432,8 +1432,8 @@ ${a}`),
             let n = eC.A.getMessage(e, t);
             null != n &&
                 s.Bo.patch({
-                    url: D.Rsh.MESSAGE(e, t),
-                    body: { flags: (0, a.lA)(n.flags, D.pr7.SUPPRESS_EMBEDS, !0) },
+                    url: b.Rsh.MESSAGE(e, t),
+                    body: { flags: (0, a.lA)(n.flags, b.pr7.SUPPRESS_EMBEDS, !0) },
                     oldFormErrors: !0,
                     rejectWithError: (0, s.fT)(),
                 });
@@ -1443,8 +1443,8 @@ ${a}`),
             let i = eC.A.getMessage(e, t);
             null != i &&
                 s.Bo.patch({
-                    url: D.Rsh.MESSAGE(e, t),
-                    body: { flags: (0, a.lA)(i.flags, D.pr7.IS_GUILD_OFFICIAL, n) },
+                    url: b.Rsh.MESSAGE(e, t),
+                    body: { flags: (0, a.lA)(i.flags, b.pr7.IS_GUILD_OFFICIAL, n) },
                     oldFormErrors: !0,
                     rejectWithError: (0, s.fT)(),
                 });
@@ -1452,7 +1452,7 @@ ${a}`),
         patchMessageAttachments: async (e, t, n) => (
             await ep.A.unarchiveThreadIfNecessary(e),
             s.Bo.patch({
-                url: D.Rsh.MESSAGE(e, t),
+                url: b.Rsh.MESSAGE(e, t),
                 body: { attachments: n },
                 oldFormErrors: !0,
                 rejectWithError: (0, s.fT)(),
@@ -1468,13 +1468,13 @@ ${a}`),
             n
                 ? i()
                 : (await ep.A.unarchiveThreadIfNecessary(e),
-                  s.Bo.del({ url: D.Rsh.MESSAGE(e, t), oldFormErrors: !0, rejectWithError: (0, s.fT)() }).then(() => {
+                  s.Bo.del({ url: b.Rsh.MESSAGE(e, t), oldFormErrors: !0, rejectWithError: (0, s.fT)() }).then(() => {
                       i();
                   }));
         },
         dismissAutomatedMessage(e) {
             (null != e.loggingName &&
-                _.Ay.trackWithMetadata(D.HAw.AUTOMATED_MESSAGE_DISMISSED, {
+                _.Ay.trackWithMetadata(b.HAw.AUTOMATED_MESSAGE_DISMISSED, {
                     message_name: e.loggingName,
                     message_author: e.author.username,
                 }),
@@ -1487,7 +1487,7 @@ ${a}`),
         async crosspostMessage(e, t) {
             try {
                 return await s.Bo.post({
-                    url: D.Rsh.MESSAGE_CROSSPOST(e, t),
+                    url: b.Rsh.MESSAGE_CROSSPOST(e, t),
                     oldFormErrors: !0,
                     failImmediatelyWhenRateLimited: !0,
                     rejectWithError: (0, s.fT)(),

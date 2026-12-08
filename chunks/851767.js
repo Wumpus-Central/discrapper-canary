@@ -43,8 +43,8 @@ var O = n(652215),
     R = n(792996);
 let L = Symbol("NO GUILD ID"),
     y = new Map(),
-    D = new Set(),
-    b = new Map(),
+    b = new Set(),
+    D = new Map(),
     v = new Map(),
     P = {},
     M = new Map(),
@@ -117,7 +117,7 @@ function F(e) {
 let B = !1,
     V = null;
 function H(e, t) {
-    let n = null != t ? v.get(e)?.get(t) : b.get(e);
+    let n = null != t ? v.get(e)?.get(t) : D.get(e);
     if (n?.collectibles == null) return;
     let i = [];
     (n.collectibles.forEach((n) => {
@@ -140,19 +140,19 @@ function H(e, t) {
                     : i.type === a.R.PROFILE_FRAME && (n.profileFrame = void 0),
                     delete P[e]?.[t ?? L]?.[i.skuId]);
             }),
-            "guildId" in n ? v.get(e)?.set(n.guildId, n) : b.set(e, n),
+            "guildId" in n ? v.get(e)?.set(n.guildId, n) : D.set(e, n),
             eu.emitChange()));
 }
 function j() {
-    (y.clear(), D.clear(), b.clear(), v.clear(), M.clear(), U.clear(), w.clear(), (B = !1));
+    (y.clear(), b.clear(), D.clear(), v.clear(), M.clear(), U.clear(), w.clear(), (B = !1));
 }
 function W(e) {
     let { userId: t } = e;
-    D.add(t);
+    b.add(t);
 }
 function Y(e) {
     let { userId: t } = e;
-    D.delete(t);
+    b.delete(t);
 }
 function K(e) {
     return r()(e)
@@ -168,12 +168,12 @@ function K(e) {
         .value();
 }
 function $(e) {
-    (D.delete(e.userId), M.set(e.userId, K(e.mutualFriends)), U.set(e.userId, e.mutualFriends.length));
+    (b.delete(e.userId), M.set(e.userId, K(e.mutualFriends)), U.set(e.userId, e.mutualFriends.length));
 }
 function z(e) {
     let { userProfile: t, fetchStartedAt: n, guildId: i } = e,
         r = i ?? t.guild_member_profile?.guild_id ?? L;
-    if ((y.get(t.user.id)?.delete(r), D.delete(t.user.id), null != t.mutual_guilds)) {
+    if ((y.get(t.user.id)?.delete(r), b.delete(t.user.id), null != t.mutual_guilds)) {
         let e = {};
         (t.mutual_guilds.forEach((t) => {
             let { id: n, nick: i } = t,
@@ -214,7 +214,7 @@ function z(e) {
     null != V && V.userId === t.user.id && (Date.now() > V.expiresAtMs ? (V = null) : X(o, V));
     let c = Date.now();
     if (
-        (b.set(t.user.id, {
+        (D.set(t.user.id, {
             ...C(t.user_profile),
             userId: t.user.id,
             banner: t.user_profile?.banner,
@@ -251,7 +251,7 @@ function z(e) {
             badges: o,
             widgets: t.widgets?.map(k).filter(p.Vq),
             wishlistSettings: t.wishlist_settings,
-            profileReadState: (0, m.R8)(b.get(t.user.id)?.profileReadState, (0, m.CJ)(t.profile_read_state)),
+            profileReadState: (0, m.R8)(D.get(t.user.id)?.profileReadState, (0, m.CJ)(t.profile_read_state)),
             private: t.private,
         }),
         H(t.user.id),
@@ -295,12 +295,12 @@ function q(e) {
         let e = new Set();
         (e.add(r), y.set(t, e));
     }
-    i && D.add(t);
+    i && b.add(t);
 }
 function Q(e) {
     let { userId: t, guildId: n, apiError: i, fetchStartedAt: r } = e;
-    (y.get(t)?.delete(n ?? L), D.delete(t));
-    let a = b.get(t) ?? {
+    (y.get(t)?.delete(n ?? L), b.delete(t));
+    let a = D.get(t) ?? {
             connectedAccounts: [],
             applicationRoleConnections: [],
             premiumSince: null,
@@ -318,7 +318,7 @@ function Q(e) {
             fetchError: void 0,
         },
         s = Date.now();
-    if (((a.fetchStartedAt = r), (a.fetchEndedAt = s), (a.fetchError = i), b.set(t, a), null != n)) {
+    if (((a.fetchStartedAt = r), (a.fetchEndedAt = s), (a.fetchError = i), D.set(t, a), null != n)) {
         let e = v.get(t)?.get(n);
         null != e && ((e.fetchStartedAt = r), (e.fetchEndedAt = s), (e.fetchError = i));
     }
@@ -369,9 +369,9 @@ function Z(e) {
                           theme_colors: l,
                           collectibles: o,
                       } = e,
-                      d = b.get(t);
+                      d = D.get(t);
                   null == d ||
-                      (b.set(t, {
+                      (D.set(t, {
                           ...d,
                           ...C({ collectibles: o }),
                           accentColor: n,
@@ -389,23 +389,23 @@ function ee(e) {
 }
 function et(e) {
     let { userId: t, widgets: n } = e,
-        i = b.get(t);
+        i = D.get(t);
     if (null == i) return !1;
-    b.set(t, { ...i, widgets: n.map(k).filter(p.Vq) });
+    D.set(t, { ...i, widgets: n.map(k).filter(p.Vq) });
 }
 function en(e) {
     let { ownerId: t, ackedAt: n } = e,
-        i = b.get(t);
+        i = D.get(t);
     if (null == i) return !1;
-    b.set(t, { ...i, profileReadState: (0, m.R8)(i.profileReadState, n) });
+    D.set(t, { ...i, profileReadState: (0, m.R8)(i.profileReadState, n) });
 }
 function ei(e) {
     let { badges: t, ttlInSeconds: n, userId: i } = e;
     V = { userId: i, badges: t, expiresAtMs: Date.now() + 1e3 * n };
-    let r = b.get(i);
+    let r = D.get(i);
     if (null != r) {
         let e = r.badges ?? [];
-        (X(e, V), b.set(i, { ...r, badges: e }));
+        (X(e, V), D.set(i, { ...r, badges: e }));
     }
 }
 function er(e) {
@@ -413,7 +413,7 @@ function er(e) {
     return !((y.get(t)?.size ?? 0) > 0) && ed(t);
 }
 function ea(e) {
-    return [...b.keys()].reduce((e, t) => ed(t) || e, !1);
+    return [...D.keys()].reduce((e, t) => ed(t) || e, !1);
 }
 function es(e) {
     return ed(e.user.id);
@@ -422,11 +422,11 @@ function el(e) {
     return ed(e.relationship.id);
 }
 function eo() {
-    (y.clear(), D.clear(), b.clear(), v.clear());
+    (y.clear(), b.clear(), D.clear(), v.clear());
 }
 function ed(e) {
     if (null == e) return !1;
-    let t = b.get(e);
+    let t = D.get(e);
     if (null == t) return !1;
     ((t.fetchStartedAt = 0), (t.fetchEndedAt = 0), (t.fetchError = void 0));
     let n = v.get(e);
@@ -471,13 +471,13 @@ class ec extends f.A {
         return null != n && n.has(t ?? L);
     }
     isFetchingFriends(e) {
-        return D.has(e);
+        return b.has(e);
     }
     get isSubmitting() {
         return B;
     }
     getUserProfile(e) {
-        return b.get(e);
+        return D.get(e);
     }
     getGuildMemberProfile(e, t) {
         return null == t ? null : (v.get(e)?.get(t) ?? null);
@@ -492,10 +492,10 @@ class ec extends f.A {
         return w.get(e);
     }
     getWidgets(e) {
-        return b.get(e)?.widgets;
+        return D.get(e)?.widgets;
     }
     getWishlistIds(e) {
-        let t = b.get(e);
+        let t = D.get(e);
         return t?.wishlistSettings != null ? Object.keys(t.wishlistSettings) : [];
     }
     getFirstWishlistId(e) {
@@ -504,11 +504,11 @@ class ec extends f.A {
         return t.length > 0 ? t[0] : null;
     }
     getWishlistSettings(e, t) {
-        let n = b.get(e);
+        let n = D.get(e);
         return n?.wishlistSettings?.[t] ?? null;
     }
     getProfileReadState(e) {
-        return b.get(e)?.profileReadState;
+        return D.get(e)?.profileReadState;
     }
     getProfileReadStateSectionAckedAt(e, t) {
         return this.getProfileReadState(e)?.[t] ?? null;
@@ -518,12 +518,12 @@ class ec extends f.A {
         null != e &&
             e.forEach((e) => {
                 let { userId: t, profile: n } = e;
-                null != t && (null != n ? b.set(t, { ...n, widgets: n.widgets?.map(F).filter(p.Vq) }) : b.delete(t));
+                null != t && (null != n ? D.set(t, { ...n, widgets: n.widgets?.map(F).filter(p.Vq) }) : D.delete(t));
             });
     };
     takeSnapshot() {
         let e = E.default.getId(),
-            t = b.get(e);
+            t = D.get(e);
         return null != t
             ? { version: ec.LATEST_SNAPSHOT_VERSION, data: [{ userId: e, profile: t }] }
             : { version: ec.LATEST_SNAPSHOT_VERSION, data: [] };

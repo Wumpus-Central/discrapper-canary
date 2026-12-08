@@ -43,12 +43,12 @@ n.d(
                 return (i.observe(e), n(), () => i.disconnect());
             }, [t, n, g]);
             let E = i && f,
-                I = l.useCallback((e, t) => (t ? 20 + 40 * !!E - 13 * !!a(e) : 24), [a, E]);
+                p = l.useCallback((e, t) => (t ? 20 + 40 * !!E - 13 * !!a(e) : 24), [a, E]);
             return {
                 railClassName: r()(m.H$, { [m.GO]: o, [m.BN]: u, [m.z9]: E }),
                 isShowingShortcut: E,
                 updateScrollState: g,
-                getScrollOffsetForIndex: I,
+                getScrollOffsetForIndex: p,
             };
         },
         iQ: function () {
@@ -65,7 +65,7 @@ n.d(
                     children: g,
                 } = e,
                 E = l.useRef(null),
-                { isHoveringOrFocusing: I } = (0, u.A)(E);
+                { isHoveringOrFocusing: p } = (0, u.A)(E);
             return (0, i.jsx)(a.m, {
                 text: t,
                 position: "right",
@@ -80,7 +80,7 @@ n.d(
                         children: [
                             (0, i.jsx)("div", {
                                 className: m.G3,
-                                children: (0, i.jsx)(d.A, { selected: n, hovered: I }),
+                                children: (0, i.jsx)(d.A, { selected: n, hovered: p }),
                             }),
                             g,
                         ],

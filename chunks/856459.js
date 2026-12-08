@@ -12,11 +12,11 @@ var i = n(477900),
     h = n(789645),
     g = n(240248),
     E = n(49999),
-    I = n(997758),
-    p = n(792996),
+    p = n(997758),
+    I = n(792996),
     A = n(857913),
-    x = n(298079);
-let y = (0, g.xI)(s.A.space.PX_128) - 1;
+    y = n(298079);
+let x = (0, g.xI)(s.A.space.PX_128) - 1;
 n.d(
     t,
     {},
@@ -62,7 +62,7 @@ n.d(
                                                 id: g,
                                                 variant: "body-sm/semibold",
                                                 color: "text-default",
-                                                children: p.intl.string(I.default["0+5+Oy"]),
+                                                children: I.intl.string(p.default["0+5+Oy"]),
                                             }),
                                             (0, i.jsx)(c.E, { type: "beta", variant: "primary" }),
                                         ],
@@ -71,14 +71,14 @@ n.d(
                                         variant: "body-sm/medium",
                                         color: "text-default",
                                         lineClamp: 2,
-                                        children: p.intl.string(I.default["6mcVBm"]),
+                                        children: I.intl.string(p.default["6mcVBm"]),
                                     }),
                                 ],
                             }),
                             (0, i.jsx)(d.$, {
                                 size: "sm",
                                 variant: "secondary",
-                                text: p.intl.string(I.default.Nj8Y3C),
+                                text: I.intl.string(p.default.Nj8Y3C),
                                 onClick: function () {
                                     (n(E.i.TAKE_ACTION), t());
                                 },
@@ -87,14 +87,14 @@ n.d(
                     }),
                     (0, i.jsx)("div", {
                         className: A.Sl,
-                        children: (0, i.jsx)("img", { alt: "", className: A.Qw, src: x.A }),
+                        children: (0, i.jsx)("img", { alt: "", className: A.Qw, src: y.A }),
                     }),
                     (0, i.jsx)("div", {
                         className: A.VN,
                         children: (0, i.jsx)(m.m, {
-                            text: p.intl.string(p.t.WAI6xu),
+                            text: I.intl.string(I.t.WAI6xu),
                             children: (0, i.jsx)(f.K, {
-                                "aria-label": p.intl.string(p.t.WAI6xu),
+                                "aria-label": I.intl.string(I.t.WAI6xu),
                                 icon: h.XSmallIcon,
                                 size: "sm",
                                 variant: "icon-only",
@@ -105,6 +105,6 @@ n.d(
                 ],
             });
         },
-        D: y,
+        D: x,
     },
 );

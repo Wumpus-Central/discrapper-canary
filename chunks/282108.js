@@ -17,7 +17,7 @@ function I() {
     return Object.values(f.Jn).filter((e) => null == e.isEligible || e.isEligible?.());
 }
 function p(e) {
-    let { channelId: t, authorId: n } = b(e);
+    let { channelId: t, authorId: n } = D(e);
     return null == t || null == e
         ? f.LO.NONE
         : (function (e, t) {
@@ -31,7 +31,7 @@ function m(e) {
     let t = I();
     return null == e
         ? f.LO.NONE
-        : O(t.map((t) => (D(t.getUserSettingsWithDefaults()[e]) ? t.harmType : null)).filter(_.Vq));
+        : O(t.map((t) => (b(t.getUserSettingsWithDefaults()[e]) ? t.harmType : null)).filter(_.Vq));
 }
 function g(e, t) {
     if (t === f.LO.NONE || null == e) return !1;
@@ -162,10 +162,10 @@ function y(e, t) {
     let n = A.A.validContentScanVersion;
     return -1 !== e && (t.includes(f.kn.GORE) || t.includes(f.kn.SELF_HARM) ? null == e || e < n : null == e);
 }
-function D(e) {
+function b(e) {
     return null != e && [r.TO.BLOCK, r.TO.BLUR].includes(e);
 }
-function b(e) {
+function D(e) {
     let t = null,
         n = null;
     if (null == e) return { channelId: t, authorId: n };
@@ -208,7 +208,7 @@ function b(e) {
             O8: m,
             b: S,
             c2: L,
-            f: D,
+            f: b,
             gh: C,
             ku: I,
             mS: function e(t, n) {
@@ -231,7 +231,7 @@ function b(e) {
                 for (let t of r) if (e(t.message, i)) return !0;
                 return !1;
             },
-            nx: b,
+            nx: D,
             qo: function (e, t) {
                 if (t === f.LO.NONE) return !1;
                 let n = R(t);

@@ -96,9 +96,9 @@ function L(e) {
             isTyping: R = !1,
             avatarDecoration: L,
             typingOffset: y,
-            specs: D,
+            specs: b,
         } = e,
-        b = { width: (0, p.FT)(n), height: (0, p.FT)(n) },
+        D = { width: (0, p.FT)(n), height: (0, p.FT)(n) },
         v =
             null == T || S
                 ? void 0
@@ -112,7 +112,7 @@ function L(e) {
                             })
                           : e;
                   })(T, N, C, O),
-        P = 1.2 * D.size,
+        P = 1.2 * b.size,
         M = (function (e, t, n, i) {
             let r = arguments.length > 4 && void 0 !== arguments[4] && arguments[4];
             if (null == e) return null;
@@ -246,7 +246,7 @@ function L(e) {
     return null != r || null != a
         ? (0, i.jsxs)(o.D, {
               className: s()(g.iE, g.Wn, _),
-              style: b,
+              style: D,
               onClick: r,
               tabIndex: E,
               onContextMenu: d,
@@ -260,7 +260,7 @@ function L(e) {
           })
         : (0, i.jsxs)("div", {
               className: s()(g.iE, _),
-              style: b,
+              style: D,
               onContextMenu: d ?? void 0,
               onMouseEnter: c ?? void 0,
               onMouseLeave: u ?? void 0,
@@ -286,7 +286,7 @@ function y(e) {
         t,
     );
 }
-function D(e) {
+function b(e) {
     let {
             src: t,
             status: n,
@@ -301,8 +301,8 @@ function D(e) {
             voiceDb: S,
             speakingStylesConfig: N,
             statusTooltip: R = !1,
-            statusTooltipDelay: D,
-            statusBackdropColor: b,
+            statusTooltipDelay: b,
+            statusBackdropColor: D,
             "aria-hidden": v = !1,
             "aria-label": P,
             imageClassName: M,
@@ -459,14 +459,14 @@ function D(e) {
                             className: M,
                         }),
                     }),
-                    null != w && null != b ? O(b, G, w, { isMobile: l, isTyping: c, isVR: o }) : null,
+                    null != w && null != D ? O(D, G, w, { isMobile: l, isTyping: c, isVR: o }) : null,
                     null != w
                         ? (0, i.jsx)(d.m, {
                               text: R ? (0, h.MU)(w) : null,
                               ariaHidden: !0,
                               position: "top",
                               spacing: 5 + 1.5 * G.stroke,
-                              delay: D,
+                              delay: b,
                               children: (0, i.jsxs)("g", {
                                   children: [
                                       (0, i.jsx)("rect", {
@@ -493,7 +493,7 @@ function D(e) {
         })
     );
 }
-function b(e) {
+function D(e) {
     let {
             fromIsMobile: t = !0,
             fromStatus: n,
@@ -505,8 +505,8 @@ function b(e) {
             voiceDb: I,
             speakingStylesConfig: m,
             size: C,
-            src: D,
-            status: b,
+            src: b,
+            status: D,
             statusColor: v,
             statusTooltip: P = !1,
             statusTooltipDelay: M,
@@ -516,11 +516,11 @@ function b(e) {
             imageClassName: x,
             pulseStatusIcon: k,
         } = e,
-        F = (0, _.S3)(b, v),
+        F = (0, _.S3)(D, v),
         B = r.useId(),
         V = r.useId(),
         [H] = r.useState(() => ({ fill: a, ...R({ size: C, status: n, isMobile: t, isTyping: !1 }) })),
-        j = r.useMemo(() => ({ fill: F, ...R({ size: C, status: b, isMobile: o, isTyping: E }) }), [F, C, b, o, E]),
+        j = r.useMemo(() => ({ fill: F, ...R({ size: C, status: D, isMobile: o, isTyping: E }) }), [F, C, D, o, E]),
         {
             avatarCutoutX: W,
             avatarCutoutY: Y,
@@ -534,7 +534,7 @@ function b(e) {
         J = (0, p.Kj)(C),
         Z = 2.5 * J.status,
         ee = 1.5 * J.status,
-        et = null != b ? (2.5 * J.status - J.status) / 2 : 0,
+        et = null != D ? (2.5 * J.status - J.status) / 2 : 0,
         en = J.size + Math.ceil(et),
         [ei, er, ea] = (0, c.z)(
             {
@@ -543,7 +543,7 @@ function b(e) {
                 to: k ? [{ scale: 0.8 }, { scale: 1.1 }, { scale: 1 }] : [],
             },
             S() ? "animate-always" : "animate-never",
-            [k, b],
+            [k, D],
         );
     return (0, i.jsx)(L, {
         ...e,
@@ -575,16 +575,16 @@ function b(e) {
                     height: Q,
                     mask: `url(#${B})`,
                     children: (0, i.jsx)(y, {
-                        src: D,
+                        src: b,
                         voiceStatus: f,
                         voiceDb: I,
                         className: x,
                         speakingStylesConfig: m,
                     }),
                 }),
-                null != U && O(U, J, b, { isMobile: o, isTyping: E, isVR: !1 }),
+                null != U && O(U, J, D, { isMobile: o, isTyping: E, isVR: !1 }),
                 (0, i.jsx)(d.m, {
-                    text: P ? (0, h.MU)(b) : null,
+                    text: P ? (0, h.MU)(D) : null,
                     ariaHidden: !0,
                     position: "top",
                     spacing: (function (e, t, n) {
@@ -595,7 +595,7 @@ function b(e) {
                     children: (0, i.jsxs)(l.animated.g, {
                         transform: ei.scale.to((e) => {
                             let t, n, i, r, a, s;
-                            return `scale(${e}) ${((t = J.status * e), (n = (J.status - t) / 2), (i = J.size - t - (null != b ? (2.5 * t - t) / 2 : 0) - J.offset - n), (r = J.size - 1.5 * t - J.offset - n), (a = Math.round((i / e) * 100) / 100), (s = Math.round((r / e) * 100) / 100), `translate(${a}, ${s})`)}`;
+                            return `scale(${e}) ${((t = J.status * e), (n = (J.status - t) / 2), (i = J.size - t - (null != D ? (2.5 * t - t) / 2 : 0) - J.offset - n), (r = J.size - 1.5 * t - J.offset - n), (a = Math.round((i / e) * 100) / 100), (s = Math.round((r / e) * 100) / 100), `translate(${a}, ${s})`)}`;
                         }),
                         children: [
                             (0, i.jsxs)("svg", {
@@ -644,7 +644,7 @@ let v = r.memo(function (e) {
             ((h.current = p), (u.current = s), (E.current = o), (f.current = A));
         }, [s, o, A, p]),
         !c && null != s && null != u.current && p
-            ? (0, i.jsx)(b, {
+            ? (0, i.jsx)(D, {
                   ...l,
                   status: s,
                   statusColor: A,
@@ -652,7 +652,7 @@ let v = r.memo(function (e) {
                   fromIsMobile: E.current,
                   fromColor: f.current,
               })
-            : (0, i.jsx)(D, { ...l, status: s, statusColor: A })
+            : (0, i.jsx)(b, { ...l, status: s, statusColor: A })
     );
 });
-n.d(t, {}, { Js: v, Rb: C, d9: y, eu: D });
+n.d(t, {}, { Js: v, Rb: C, d9: y, eu: b });

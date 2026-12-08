@@ -102,10 +102,10 @@ class y {
         return 0 === n && 0 === i ? null : { event_uuid: t, notification_type: e, viewed_count: n, clicked_count: i };
     }
 }
-class D {
+class b {
     actionCounters = { [R.uj.Viewed]: 0, [R.uj.Clicked]: 0 };
-    groupCounters = { [R.uj.Viewed]: D.makeEmptyGroupAnalytics(), [R.uj.Clicked]: D.makeEmptyGroupAnalytics() };
-    counters = D.makeCounters();
+    groupCounters = { [R.uj.Viewed]: b.makeEmptyGroupAnalytics(), [R.uj.Clicked]: b.makeEmptyGroupAnalytics() };
+    counters = b.makeCounters();
     static makeEmptyGroupAnalytics() {
         return {
             [R.BR.Nudge]: 0,
@@ -161,8 +161,8 @@ class D {
             .filter((e) => null != e);
     }
 }
-class b {
-    types = { 0: b.makeEmptyAnalytics(), 1: b.makeEmptyAnalytics() };
+class D {
+    types = { 0: D.makeEmptyAnalytics(), 1: D.makeEmptyAnalytics() };
     static makeEmptyAnalytics() {
         return { initialized: !1, pinnedToggledCount: 0, visibleDuration: new r.W0(), pinned: !1 };
     }
@@ -292,8 +292,8 @@ class P {
     overlayStateRaw = null;
     overlayStateReason = null;
     overlayStateRawReason = null;
-    notificationAnalytics = new D();
-    widgetAnalytics = new b();
+    notificationAnalytics = new b();
+    widgetAnalytics = new D();
     screenAnalytics;
     uiUnlockedCount = 0;
     uiLockedCount = 0;

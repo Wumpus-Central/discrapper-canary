@@ -32,8 +32,8 @@ class R extends C.A {
 }
 let L = new R();
 var y = n(977556),
-    D = n(760751),
-    b = n(189081),
+    b = n(760751),
+    D = n(189081),
     v = n(287809),
     P = n(659096),
     M = n(129230),
@@ -140,11 +140,11 @@ function eL(e) {
 function ey(e, t) {
     null != t.lastLaunched ? (e.lastLaunched = t.lastLaunched) : null != t.start && (e.lastLaunched = t.start);
 }
-function eD(e) {
+function eb(e) {
     let t = (0, V.V_)(e, eO);
     return t?.streamerTool === !0;
 }
-function eb() {
+function eD() {
     let e = er;
     null != (er = ee.find(eV) ?? null) && (er.start = null != e && e.pid === er.pid ? e.start : Date.now());
 }
@@ -157,7 +157,7 @@ function eP() {
         let e = ei;
         ((ei = ee[0]), null != e && ei.pid === e.pid ? (ei.start = e.start) : (ei.start = Date.now()));
     } else ei = null;
-    eb();
+    eD();
     let e = [];
     for (let t of ee) t.pid in ep || ((ep[t.pid] = t), e.push(t));
     let t = [];
@@ -202,7 +202,7 @@ function ek() {
 function eF(e) {
     var t;
     let n = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
-        [i, r, a] = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [D.A, b.A, p.A],
+        [i, r, a] = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [b.A, D.A, p.A],
         s = (0, H.Un)(e);
     if (s.isLauncher)
         return {
@@ -233,7 +233,7 @@ function eF(e) {
             };
     }
     let o = (0, k.T6)() && !n,
-        d = ew("id" in (t = l ?? s) ? (t.id ?? null) : (D.A.findGame(t)?.id ?? null)),
+        d = ew("id" in (t = l ?? s) ? (t.id ?? null) : (b.A.findGame(t)?.id ?? null)),
         c = g.x.legacyEnabled,
         u = o && !d,
         _ = eu.enableOverlay[eM(s)],
@@ -306,9 +306,9 @@ function eW() {
     let e = !1;
     return (
         (J = a()
-            .values(b.A.libraryApplications)
+            .values(D.A.libraryApplications)
             .reduce((t, n) => {
-                let i = D.A.getDetectableGame(n.id);
+                let i = b.A.getDetectableGame(n.id);
                 if (null == i) return t;
                 for (let r of P.A.getLaunchOptions(n.id, n.branchId)) {
                     let a = `${n.id}:${n.branchId}`;
@@ -404,7 +404,7 @@ function e$(e) {
         }),
         eu.gamesSeen.sort((e, t) => t.lastFocused - e.lastFocused),
         eH(),
-        w.A.setRecentGames(ez().map((e) => ej(e, eJ, D.A, b.A))));
+        w.A.setRecentGames(ez().map((e) => ej(e, eJ, b.A, D.A))));
 }
 function ez() {
     let e = a().values(eu.gameOverrides);
@@ -417,7 +417,7 @@ if (K) {
             let e;
             i = {};
             let { observableGames: t, executablesWithLaunchers: n } = (0, V.DV)({
-                games: D.A.games,
+                games: b.A.games,
                 nonGames: F.A.nonGames,
                 observedApplications: B,
                 observedApplicationIndex: eO,
@@ -433,15 +433,15 @@ if (K) {
                                 executablesWithLaunchers: n,
                                 observedApplicationIndex: eO,
                                 isNonGame: (e) => null != F.A.getById(e),
-                                shouldBlock: (e) => D.A.shouldBlock(e),
-                                getBlockReason: (e) => D.A.getBlockReason(e),
+                                shouldBlock: (e) => b.A.shouldBlock(e),
+                                getBlockReason: (e) => b.A.getBlockReason(e),
                                 resolveWindowHandle: eX,
                             }),
                             a = r.observedApps,
                             s = r.launchers,
                             l = r.nonGames;
                         ((eC = { timestamp: Date.now(), totalFromNative: t, entries: r.debugEntries }), (e = r.games));
-                        let o = a.filter(eD).length;
+                        let o = a.filter(eb).length;
                         for (let t of (o !== ef &&
                             ((ef = o), _.h.dispatch({ type: "RUNNING_STREAMER_TOOLS_CHANGE", count: ef })),
                         (ee = null != et ? [et, ...e] : e))) {
@@ -469,13 +469,13 @@ if (K) {
         };
     e_ = function () {
         return (
-            !!D.A.hasAttemptedFetch &&
+            !!b.A.hasAttemptedFetch &&
             !!F.A.hasAttemptedFetch &&
-            (e !== D.A.games || t !== F.A.nonGames) &&
+            (e !== b.A.games || t !== F.A.nonGames) &&
             (null != eA && eA(),
             (eA = (0, d.O)(
                 () => {
-                    ((eA = null), n(), (e = D.A.games), (t = F.A.nonGames), eJ.emitChange());
+                    ((eA = null), n(), (e = b.A.games), (t = F.A.nonGames), eJ.emitChange());
                 },
                 { timeout: 2e3 },
             )),
@@ -524,10 +524,10 @@ class eQ extends c.Ay.Store {
         )
             for (let n of e.gamesSeen)
                 "number" == typeof n.id && ((n.nativeProcessObserverId = n.id), delete n.id, (t = !0));
-        (this.waitFor(D.A, F.A, P.A, h.A, I.A, p.A, b.A, v.default),
+        (this.waitFor(b.A, F.A, P.A, h.A, I.A, p.A, D.A, v.default),
             ($ = e.gamesSeen.filter((e) => !(0, y.n1)(e))),
             this.syncWith([I.A], eq),
-            this.syncWith([b.A, D.A, P.A], a().throttle(eW, 1e3)),
+            this.syncWith([D.A, b.A, P.A], a().throttle(eW, 1e3)),
             this.syncWith([p.A], ek),
             t && eH());
     }
@@ -562,7 +562,7 @@ class eQ extends c.Ay.Store {
     }
     getRunningVerifiedApplicationIds() {
         return this.getRunningGames()
-            .map((e) => D.A.findGame(e))
+            .map((e) => b.A.findGame(e))
             .filter(G.Vq)
             .map((e) => e.id);
     }
@@ -717,7 +717,7 @@ let eJ = new eQ(_.h, {
                 s && null != i && (eu.enableOverlayV3[eM(r)] = i),
                 eH(),
                 !__OVERLAY__ &&
-                    null != (null != r.id ? D.A.getDetectableGame(r.id) : null) &&
+                    null != (null != r.id ? b.A.getDetectableGame(r.id) : null) &&
                     (a && (0, N.Q)(n, N.OverlayToggledClientSettingType.LEGACY_GAME, r.id ?? null),
                     s && null != i && (0, N.Q)(i, N.OverlayToggledClientSettingType.OOP_GAME, r.id ?? null)));
         },
@@ -726,7 +726,7 @@ let eJ = new eQ(_.h, {
                 n = eB(t);
             ((eu.enableDetection[eM(t)] = !n),
                 eH(),
-                eb(),
+                eD(),
                 M.default.track(j.HAw.USER_SETTINGS_GAME_DETECTION_TOGGLE, { enabled: !n }));
         },
         RUNNING_GAME_EDIT_NAME: function (e) {
@@ -785,7 +785,7 @@ let eJ = new eQ(_.h, {
             if (__OVERLAY__ || !x.isPlatformEmbedded) return;
             let t = O.Ay.getDiscordUtils().notifyGameLaunched;
             if (null == t) return;
-            let n = D.A.getDetectableGame(e.applicationId);
+            let n = b.A.getDetectableGame(e.applicationId);
             null != n && t(n.id, n.name, e.pids ?? []);
         },
         GAME_DETECTION_WATCH_CANDIDATE_GAMES_START: function () {

@@ -41,7 +41,7 @@ function y() {
     (u.Ay.getMediaEngine().eachConnection((t) => t.setSpatialAudioActive(e), f.x.DEFAULT),
         _.A.getRTCConnection()?.setSpatialAudioActive(e));
 }
-function D() {
+function b() {
     let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
         t = (function () {
             let { enabled: e, positioningModel: t } = C(),
@@ -60,9 +60,9 @@ function D() {
         !0
     );
 }
-function b() {
+function D() {
     let e = O();
-    return ((S = C().defaultOn), D() || O() !== e);
+    return ((S = C().defaultOn), b() || O() !== e);
 }
 function v(e) {
     return e !== g && ((g = e), y(), !0);
@@ -72,7 +72,7 @@ class P extends a.Ay.DeviceSettingsStore {
     static persistKey = "SpatialAudioStore";
     static migrations = [N];
     initialize(e) {
-        ((h = { enabled: e?.enabled }), this.waitFor(d.A, u.Ay, _.A), this.syncWith([d.A], b));
+        ((h = { enabled: e?.enabled }), this.waitFor(d.A, u.Ay, _.A), this.syncWith([d.A], D));
         let t = u.Ay.getMediaEngine();
         (t.on(s.bg.Connection, (e) => {
             (e.setSpatialAudioEnabled(m.isSpatial), e.setSpatialAudioActive(L()));
@@ -97,7 +97,7 @@ class P extends a.Ay.DeviceSettingsStore {
                     this.emitChange();
             }),
             (S = C().defaultOn),
-            D(!0));
+            b(!0));
     }
     getUserAgnosticState() {
         return h;
@@ -126,20 +126,20 @@ class P extends a.Ay.DeviceSettingsStore {
 }
 let M = new P(o.h, {
     POST_CONNECTION_OPEN: function () {
-        return D();
+        return b();
     },
     AUDIO_SET_SPATIAL_AUDIO_ENABLED: function (e) {
         let { enabled: t } = e;
-        ((h = { ...h, enabled: t }), D());
+        ((h = { ...h, enabled: t }), b());
     },
     AUDIO_SET_SPATIAL_AUDIO_OVERRIDES: function (e) {
-        ((I = e.overrides), (p = r().isEmpty(e.overrides) ? A.u.NONE : e.source), D());
+        ((I = e.overrides), (p = r().isEmpty(e.overrides) ? A.u.NONE : e.source), b());
     },
     VOICE_CHANNEL_SELECT: function (e) {
         let { channelId: t } = e;
         return null == t && v(f.D1.UNKNOWN);
     },
     LOGOUT: function () {
-        ((I = {}), (p = A.u.NONE), D());
+        ((I = {}), (p = A.u.NONE), b());
     },
 });

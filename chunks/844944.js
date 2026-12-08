@@ -55,8 +55,8 @@ function L(e) {
     return (h(t, i.applicationStatus, a), R(i), !0);
 }
 let y = {},
-    D = {},
     b = {},
+    D = {},
     v = {},
     P = 10 * d.A.Seconds.MINUTE;
 class M extends a.Ay.Store {
@@ -87,10 +87,10 @@ class M extends a.Ay.Store {
         return y[e] ?? t;
     }
     getSelectedSortOrder(e) {
-        return D[e] ?? u._e.TIMESTAMP_DESC;
+        return b[e] ?? u._e.TIMESTAMP_DESC;
     }
     getSelectedGuildJoinRequest(e) {
-        let t = b[e];
+        let t = D[e];
         return null != t ? O(t.joinRequestId) : null;
     }
     getRequestsForUser(e, t) {
@@ -136,11 +136,11 @@ let U = new M(l.h, {
     },
     GUILD_JOIN_REQUESTS_SET_SORT_ORDER: function (e) {
         let { guildId: t, sortOrder: n, applicationStatus: i } = e;
-        n !== D[t] && ((D[t] = n), (0, c.mf)(i) && C.clear(), (0, c.ar)(i) && N.clear());
+        n !== b[t] && ((b[t] = n), (0, c.mf)(i) && C.clear(), (0, c.ar)(i) && N.clear());
     },
     GUILD_JOIN_REQUESTS_SET_SELECTED: function (e) {
         let { guildId: t, request: n } = e;
-        b[t] = n;
+        D[t] = n;
     },
 });
 n.d(t, {}, { A: U });

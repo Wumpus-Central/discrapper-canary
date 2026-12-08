@@ -33,8 +33,8 @@ n.d(
                 O = `${N}description`,
                 [R, L] = (0, r.useState)(void 0),
                 y = (0, r.useRef)(!1),
-                D = null != A && "" !== A,
-                b = null != n && "" !== n,
+                b = null != A && "" !== A,
+                D = null != n && "" !== n,
                 v = null != h ? h : null;
             (0, r.useEffect)(() => {
                 if (!y.current) {
@@ -44,8 +44,8 @@ n.d(
                 L(t ? "animateIn" : "animateOut");
             }, [t]);
             let P = s()(u.nj, {
-                    [u.GA]: D,
-                    [u.Gu]: D && null != v,
+                    [u.GA]: b,
+                    [u.Gu]: b && null != v,
                     [u.HY]: "animateIn" === R,
                     [u.U9]: "animateOut" === R,
                     [u.YK]: "indicator" !== m,
@@ -79,7 +79,7 @@ n.d(
                                 }),
                             ],
                         }),
-                        D &&
+                        b &&
                             (0, i.jsxs)(i.Fragment, {
                                 children: [
                                     null != v &&
@@ -98,7 +98,7 @@ n.d(
                                         color: "primary" === p ? "text-strong" : "text-subtle",
                                         children: A,
                                     }),
-                                    b &&
+                                    D &&
                                         (0, i.jsx)(c.E, {
                                             id: O,
                                             className: u.h_,
@@ -123,8 +123,8 @@ n.d(
                       children: (0, i.jsx)(l.Sc, {
                           ref: S,
                           inputRef: T,
-                          "aria-labelledby": f ?? (D ? C : void 0),
-                          "aria-describedby": D && b ? O : void 0,
+                          "aria-labelledby": f ?? (b ? C : void 0),
+                          "aria-describedby": b && D ? O : void 0,
                           isSelected: t,
                           onChange: function (e) {
                               null != a && a(e);

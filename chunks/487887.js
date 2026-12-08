@@ -5,7 +5,7 @@ n.d(t, {
     CS: () => O,
     M1: () => M,
     aX: () => L,
-    Gl: () => D,
+    Gl: () => b,
     DY: () => g,
     qA: () => f,
     xW: () => N,
@@ -18,7 +18,7 @@ n.d(t, {
     mO: () => C,
     qG: () => S,
     H5: () => v,
-    lk: () => b,
+    lk: () => D,
     gq: () => h,
     $W: () => E,
     yz: () => _,
@@ -72,7 +72,7 @@ var L =
     (r[(r.LANDSCAPE = 1)] = "LANDSCAPE"),
     r);
 let y = { label_type: d.Hr.NONE, release_phase: "", label_from: null, label_until: null, omit_badge_from_surfaces: [] },
-    D = {
+    b = {
         application_id: "",
         requires_age_gate: !1,
         legacy_responsive_aspect_ratio: !1,
@@ -86,8 +86,8 @@ let y = { label_type: d.Hr.NONE, release_phase: "", label_from: null, label_unti
         supported_locales: [],
         default_focused_layout: s.V.RESIZABLE,
     },
-    b = [c.rbe.GUILD_TEXT, c.rbe.DM, c.rbe.GROUP_DM, c.rbe.GUILD_SPACE],
-    v = [...b, c.rbe.GUILD_VOICE],
+    D = [c.rbe.GUILD_TEXT, c.rbe.DM, c.rbe.GROUP_DM, c.rbe.GUILD_SPACE],
+    v = [...D, c.rbe.GUILD_VOICE],
     P = "https://support-dev.discord.com/hc/en-us/articles/21692628851351-Private-Activity-Safety";
 var M = (((a = {}).NORMAL = "normal"), (a.FULL_SCREEN = "full-screen"), a);
 let U = 216e5;

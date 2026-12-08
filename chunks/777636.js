@@ -25,8 +25,8 @@ var i,
     R = n(73153),
     L = n(157559),
     y = n(894539),
-    D = n(124838);
-let b = (0, n(400845).Ay)({
+    b = n(124838);
+let D = (0, n(400845).Ay)({
     kind: "user",
     name: "2026-05-ios-video-stabilization",
     defaultConfig: { mode: "off" },
@@ -578,7 +578,7 @@ function ey() {
         supported: eg.Ay.supports(q.O5.SPATIAL_AUDIO),
     };
 }
-function eD(e, t) {
+function eb(e, t) {
     return {
         ...e,
         state: (function (e, t) {
@@ -627,10 +627,10 @@ function eD(e, t) {
         })(e.outputDevices[e.outputDeviceId]),
     };
 }
-class eb {
+class eD {
     timestampProducer;
     experiment = eL();
-    current = eD(ey(), this.experiment.enabled);
+    current = eb(ey(), this.experiment.enabled);
     lastTimestamp;
     frozen = !1;
     durations = new Map();
@@ -801,7 +801,7 @@ class eb {
     update(e) {
         this.accrue();
         let t = this.current,
-            n = eD(e, this.experiment.enabled);
+            n = eb(e, this.experiment.enabled);
         ((this.current = n),
             n.status !== t.status &&
                 (this.numStatusChanges++, n.status === q.D1.MONO_OUTPUT && this.numMonoTransitions++),
@@ -1913,11 +1913,11 @@ var tO = n(637936),
     tR = n(357758),
     tL = n(912630),
     ty = n(544180);
-function tD(e) {
+function tb(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 0;
     return null != e ? Math.round(e) : t;
 }
-class tb {
+class tD {
     _networkStats;
     _lastSampleTimestamp;
     constructor() {
@@ -1938,18 +1938,18 @@ class tb {
     getStats() {
         let { _networkStats: e } = this;
         return {
-            duration_connection_type_wifi: tD(e.connectionTypeBuckets[e2.wY_.WIFI]),
-            duration_connection_type_cellular: tD(e.connectionTypeBuckets[e2.wY_.CELLULAR]),
-            duration_connection_type_ethernet: tD(e.connectionTypeBuckets[e2.wY_.ETHERNET]),
-            duration_connection_type_bluetooth: tD(e.connectionTypeBuckets[e2.wY_.BLUETOOTH]),
-            duration_connection_type_other: tD(e.connectionTypeBuckets[e2.wY_.OTHER]),
-            duration_connection_type_unknown: tD(e.connectionTypeBuckets[e2.wY_.UNKNOWN]),
-            duration_connection_type_none: tD(e.connectionTypeBuckets[e2.wY_.NONE]),
-            duration_effective_connection_speed_2g: tD(e.effectiveConnectionSpeedBuckets[e2.NKC.TWO_G]),
-            duration_effective_connection_speed_3g: tD(e.effectiveConnectionSpeedBuckets[e2.NKC.THREE_G]),
-            duration_effective_connection_speed_4g: tD(e.effectiveConnectionSpeedBuckets[e2.NKC.FOUR_G]),
-            duration_effective_connection_speed_5g: tD(e.effectiveConnectionSpeedBuckets[e2.NKC.FIVE_G]),
-            duration_effective_connection_speed_unknown: tD(e.effectiveConnectionSpeedBuckets[e2.NKC.UNKNOWN]),
+            duration_connection_type_wifi: tb(e.connectionTypeBuckets[e2.wY_.WIFI]),
+            duration_connection_type_cellular: tb(e.connectionTypeBuckets[e2.wY_.CELLULAR]),
+            duration_connection_type_ethernet: tb(e.connectionTypeBuckets[e2.wY_.ETHERNET]),
+            duration_connection_type_bluetooth: tb(e.connectionTypeBuckets[e2.wY_.BLUETOOTH]),
+            duration_connection_type_other: tb(e.connectionTypeBuckets[e2.wY_.OTHER]),
+            duration_connection_type_unknown: tb(e.connectionTypeBuckets[e2.wY_.UNKNOWN]),
+            duration_connection_type_none: tb(e.connectionTypeBuckets[e2.wY_.NONE]),
+            duration_effective_connection_speed_2g: tb(e.effectiveConnectionSpeedBuckets[e2.NKC.TWO_G]),
+            duration_effective_connection_speed_3g: tb(e.effectiveConnectionSpeedBuckets[e2.NKC.THREE_G]),
+            duration_effective_connection_speed_4g: tb(e.effectiveConnectionSpeedBuckets[e2.NKC.FOUR_G]),
+            duration_effective_connection_speed_5g: tb(e.effectiveConnectionSpeedBuckets[e2.NKC.FIVE_G]),
+            duration_effective_connection_speed_unknown: tb(e.effectiveConnectionSpeedBuckets[e2.NKC.UNKNOWN]),
         };
     }
     incrementNetworkStats(e) {
@@ -1972,7 +1972,7 @@ var tM = (((c = {}).FpsUpdate = "fps-update"), c);
 class tU extends N.A {
     connection;
     timestampProducer;
-    networkQuality = new tb();
+    networkQuality = new tD();
     paused;
     pausedCount = 0;
     zeroReceivers;
@@ -2444,8 +2444,8 @@ class tU extends N.A {
                 nackCount: R,
                 pliCount: L,
                 qpSum: y,
-                pauseCount: D,
-                freezeCount: b,
+                pauseCount: b,
+                freezeCount: D,
                 totalPausesDuration: v,
                 totalFreezesDuration: P,
                 totalFramesDuration: M,
@@ -2467,14 +2467,14 @@ class tU extends N.A {
             z = (k ?? 0) - (e.cryptorFailureBeforeSuccessCount ?? 0);
         return (
             e instanceof tv.ET
-                ? ((u.sender_freeze_count = b),
+                ? ((u.sender_freeze_count = D),
                   (u.sender_total_freezes_duration = P),
                   (u.sender_total_frames_duration = M),
                   (u.consecutive_static_color_frames_max = e.consecutiveStaticColorFramesMax))
-                : ((u.receiver_freeze_count = b),
+                : ((u.receiver_freeze_count = D),
                   (u.receiver_total_freezes_duration = P),
                   (u.receiver_total_frames_duration = M),
-                  (u.receiver_pause_count = D),
+                  (u.receiver_pause_count = b),
                   (u.receiver_total_pauses_duration = v),
                   (u.total_decode_time_ms = U),
                   (u.frames_dropped_network = A),
@@ -3026,7 +3026,7 @@ class t6 extends N.A {
     constructor(e) {
         (super(),
             (this.connection = e),
-            (this.networkQuality = new tb()),
+            (this.networkQuality = new tD()),
             (this.systemResources = new tS.A()),
             (this.inboundStats = {}),
             (this.outboundStats = {
@@ -4186,7 +4186,7 @@ class nl extends N.A {
         }
         (this._recordingEnabled && t.push("connection_log"),
             eg.Ay.supports(q.O5.FIXED_KEYFRAME_INTERVAL) && t.push("fixed_keyframe_interval"));
-        let { enabled: n, dontEmitVolumeOnlySpeakingEvents: i } = D.A.getConfig({ location: "_chooseExperiments" });
+        let { enabled: n, dontEmitVolumeOnlySpeakingEvents: i } = b.A.getConfig({ location: "_chooseExperiments" });
         if (
             (n && t.push("should_analyze_user_voice_volume"),
             i && t.push("dont_emit_volume_only_speaking_events"),
@@ -4214,7 +4214,7 @@ class nl extends N.A {
                 n && t.push("web_streaming_motion_content_hint"));
         }
         if ((0, eK.un)()) {
-            let { mode: e } = b.getConfig({ location: "_chooseExperiments" });
+            let { mode: e } = D.getConfig({ location: "_chooseExperiments" });
             "standard" === e
                 ? t.push("ios_video_stabilization_standard")
                 : "low_latency" === e && t.push("ios_video_stabilization_low_latency");
@@ -4896,7 +4896,7 @@ class nl extends N.A {
                     this._spatialAudioSessionStats?.stop(),
                     (this._spatialAudioSessionStats = null),
                     this.context === q.x.DEFAULT &&
-                        ((this._spatialAudioSessionStats = new eb()),
+                        ((this._spatialAudioSessionStats = new eD()),
                         this._spatialAudioSessionStats.setRemoteAudioSourceCount(this._getRemoteAudioSourceCount()),
                         this._spatialAudioSessionStats.start()),
                     (this.protocol = t),

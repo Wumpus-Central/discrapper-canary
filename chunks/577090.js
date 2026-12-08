@@ -1,7 +1,7 @@
 n.d(t, {
     B3: () => j,
     J6: () => V,
-    GD: () => D,
+    GD: () => b,
     Ls: () => W,
     tZ: () => N,
     uz: () => B,
@@ -16,7 +16,7 @@ n.d(t, {
     Fw: () => w,
     gB: () => x,
     hK: () => k,
-    CI: () => b,
+    CI: () => D,
     ZV: () => C,
     Ko: () => O,
     EM: () => y,
@@ -122,7 +122,7 @@ let S = new Set([A.L.NITRO_2_POINT_0_CTA, A.L.ORBS_MULTIPLIER_QUEST, A.L.XBOX_GA
 var R = (((r = {}).CONSOLE = "CONSOLE"), (r.DESKTOP = "DESKTOP"), r),
     L = (((a = {}).IN_GAME = "in_game"), (a.WEB = "web"), a);
 let y = 2640 / 740,
-    D = (function (e) {
+    b = (function (e) {
         let { apiBaseUrl: t, pageHost: n, isDevelopmentBuild: i, isLocalBackend: r } = e,
             a = r || -1 !== t.indexOf("localhost") || -1 !== t.indexOf("127.0.0.1"),
             s = i && n.endsWith(".devtun.to");
@@ -133,7 +133,7 @@ let y = 2640 / 740,
         isDevelopmentBuild: !1,
         isLocalBackend: (0, p.iT)(),
     }),
-    b = D + "quests/";
+    D = b + "quests/";
 var v =
     (((s = {}).COLLAPSED = "collapsed"),
     (s.EXPANDED = "expanded"),

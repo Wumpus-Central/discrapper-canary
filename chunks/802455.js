@@ -15,8 +15,8 @@ function h(e) {
         o = l.useRef(0),
         [m, h] = l.useState(!1),
         [g, E] = l.useState(!1),
-        I = (0, u.Us)() === d.BRT.OVERLAY,
-        p = g || m,
+        p = (0, u.Us)() === d.BRT.OVERLAY,
+        I = g || m,
         A = l.useCallback(() => {
             (r.Ay.trackWithMetadata(d.HAw.EXPRESSION_PICKER_ADD_EMOJI_CLICKED, {
                 guild_id: t?.guild_id ?? null,
@@ -26,7 +26,7 @@ function h(e) {
             }),
                 s.current?.activateUploadDialogue());
         }, [t]),
-        x = l.useCallback(
+        y = l.useCallback(
             async (e, i, l) => {
                 (E(!0),
                     n(),
@@ -43,11 +43,11 @@ function h(e) {
             },
             [t, n],
         ),
-        y = (0, i.jsx)("div", {
+        x = (0, i.jsx)("div", {
             className: f.F,
-            children: (0, i.jsx)(c.Ay, { ref: s, onChange: x, setLoading: h, disabled: p }, o.current),
+            children: (0, i.jsx)(c.Ay, { ref: s, onChange: y, setLoading: h, disabled: I }, o.current),
         });
-    return { openFilePicker: A, loading: p, isOverlay: I, fileInput: y };
+    return { openFilePicker: A, loading: I, isOverlay: p, fileInput: x };
 }
 n.d(
     t,

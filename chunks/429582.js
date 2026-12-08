@@ -42,8 +42,8 @@ let C = new Set(),
     R = null,
     L = !1,
     y = !1,
-    D = !1,
-    b = new Set(),
+    b = !1,
+    D = new Set(),
     v = new WeakMap(),
     P = 1,
     M = null,
@@ -350,13 +350,13 @@ function eL(e) {
 }
 function ey() {
     let e = g;
-    if (null != e && eC(e)) return ((D = !0), !0);
-    if (D || null == R || null == e) return !1;
+    if (null != e && eC(e)) return ((b = !0), !0);
+    if (b || null == R || null == e) return !1;
     for (let t of l.values()) if (t.iframe !== e && e7(t.iframe)?.clip != null) return !1;
     let t = e7(e);
     return t?.clip != null && JSON.stringify(t) === R.layout && eL({ iframe: e, clip: t.clip }) === R.value;
 }
-function eD(e) {
+function eb(e) {
     if (((I = !1), (m = e[0]?.clip ?? null), (g = 1 === e.length ? e[0].iframe : null), (h = performance.now()), x)) {
         for (let e of ((x = !1), ei.keys())) e.removeAttribute(Y);
         for (let [e, t] of (ei.clear(), [...en])) eo(e, t);
@@ -521,7 +521,7 @@ function eD(e) {
         (R = null),
         (L = !0));
 }
-function eb(e) {
+function eD(e) {
     for (let [t, n] of ((m = e), [...en.keys(), ...er].map((e) => [e, e_(e)]))) eE(t, e, n);
     (M?.mutations.takeRecords(), (I = !0));
 }
@@ -755,14 +755,14 @@ function eQ() {
     ((A = !1), (f = !1));
     let r = n || x || i,
         a = 1 === t.length && eC(t[0].iframe);
-    if (a) (r && eb(t[0].clip), (r = !1), (D = !0));
-    else if (D) {
-        for (let e of ((D = !1), (r = !0), b)) {
+    if (a) (r && eD(t[0].clip), (r = !1), (b = !0));
+    else if (b) {
+        for (let e of ((b = !1), (r = !0), D)) {
             if (!e.isConnected || !eS(e)) continue;
             let t = getComputedStyle(e);
             "none" === t.pointerEvents && el(t) && O.add(e);
         }
-        b.clear();
+        D.clear();
     } else if (!x && !i) {
         let e = performance.now() - h >= 250;
         if (n && !e && 1 === t.length && en.size + er.size > 0 && null != p) {
@@ -771,15 +771,15 @@ function eQ() {
                 n >= p.top - 0.5 &&
                 e + i <= p.right + 0.5 &&
                 n + a <= p.bottom + 0.5 &&
-                (eb(t[0].clip), (r = !1));
+                (eD(t[0].clip), (r = !1));
         } else e && (n || E < 10) && (r = !0);
     }
-    if ((r && eD(t), 0 === l.size)) return n;
+    if ((r && eb(t), 0 === l.size)) return n;
     let o = n || f;
     if ((E = o ? 0 : E + 1) < 10 || N()) c = requestAnimationFrame(eQ);
     else {
         if (a) return (eX(), o);
-        (I && eD(t),
+        (I && eb(t),
             L &&
                 ((L = !1),
                 (function (e) {
@@ -816,11 +816,11 @@ function eJ(e) {
                     n = !1,
                     r = null,
                     a = 200;
-                if (D) {
+                if (b) {
                     for (let t of e)
                         for (let e of t.addedNodes)
                             if ((0, i.vq)(e, Element) && !(a <= 0))
-                                for (let t of [e, ...e.querySelectorAll("*")].slice(0, a)) (a--, b.add(t));
+                                for (let t of [e, ...e.querySelectorAll("*")].slice(0, a)) (a--, D.add(t));
                     return !1;
                 }
                 for (let s of e) {
@@ -840,7 +840,7 @@ function eJ(e) {
                                     let e = getComputedStyle(i);
                                     if ("none" === e.pointerEvents && el(e)) {
                                         if ((r ??= null != t && eC(t))) {
-                                            b.add(i);
+                                            D.add(i);
                                             continue;
                                         }
                                         let e = i.parentElement;
@@ -1325,8 +1325,8 @@ n.d(
                             S.clear(),
                             C.clear(),
                             O.clear(),
-                            b.clear(),
-                            (D = !1),
+                            D.clear(),
+                            (b = !1),
                             eF.clear(),
                             (ev = null),
                             (eP = null),
@@ -1338,7 +1338,7 @@ n.d(
                             (p = null),
                             (A = !1),
                             null != u && (clearTimeout(u), (u = null))),
-                        eD([]),
+                        eb([]),
                         k?.disconnect(),
                         (k = null),
                         (x = !1)));

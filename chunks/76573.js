@@ -1081,7 +1081,7 @@ var i,
         (i[(i.TEST_GUILD_CLASSIFICATION_SEVERE = 9102)] = "TEST_GUILD_CLASSIFICATION_SEVERE"),
         (i[(i.TEST_PROVISIONAL_ACCOUNT_CLASSIFICATION = 9200)] = "TEST_PROVISIONAL_ACCOUNT_CLASSIFICATION"),
         i),
-    D =
+    b =
         (((r = {})[(r.REASON_UNSPECIFIED = 0)] = "REASON_UNSPECIFIED"),
         (r[(r.DISABLED_SUSPICIOUS_ACTIVITY = 1)] = "DISABLED_SUSPICIOUS_ACTIVITY"),
         (r[(r.SMITE_REMOVE_EMAIL_VERIFICATION = 2)] = "SMITE_REMOVE_EMAIL_VERIFICATION"),
@@ -1099,7 +1099,7 @@ var i,
         (r[(r.GENERIC_MANUAL_SAFETY_ACTION = 13)] = "GENERIC_MANUAL_SAFETY_ACTION"),
         (r[(r.BANNED_USER_BACKFILL = 14)] = "BANNED_USER_BACKFILL"),
         r),
-    b =
+    D =
         (((a = {})[(a.ANNOTATION_UNSPECIFIED = 0)] = "ANNOTATION_UNSPECIFIED"),
         (a[(a.SPAMMER = 1)] = "SPAMMER"),
         (a[(a.SELF_DELETED = 2)] = "SELF_DELETED"),
@@ -1335,13 +1335,13 @@ class V extends O.G {
             { no: 103, name: "deferred_action", kind: "message", oneof: "state", T: () => G },
             { no: 104, name: "temp_banned", kind: "message", oneof: "state", T: () => k },
             { no: 105, name: "banned", kind: "message", oneof: "state", T: () => B },
-            { no: 1, name: "reason", kind: "enum", T: () => ["discord_protos.safety_common.v1.SafetyStateReason", D] },
+            { no: 1, name: "reason", kind: "enum", T: () => ["discord_protos.safety_common.v1.SafetyStateReason", b] },
             {
                 no: 2,
                 name: "annotations",
                 kind: "enum",
                 repeat: 1,
-                T: () => ["discord_protos.safety_common.v1.SafetyAnnotations", b],
+                T: () => ["discord_protos.safety_common.v1.SafetyAnnotations", D],
             },
             { no: 3, name: "last_mutation_id", kind: "message", T: () => R.ol },
         ]);
@@ -2393,7 +2393,7 @@ class eL extends O.G {
     }
 }
 let ey = new eL();
-class eD extends O.G {
+class eb extends O.G {
     constructor() {
         super("discord_protos.users.v1.BadgeCommon", [{ no: 1, name: "obtained_at", kind: "message", T: () => L.D }]);
     }
@@ -2427,11 +2427,11 @@ class eD extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eb = new eD();
+let eD = new eb();
 class ev extends O.G {
     constructor() {
         super("discord_protos.users.v1.AprilFools2026Badge", [
-            { no: 1, name: "common", kind: "message", T: () => eb },
+            { no: 1, name: "common", kind: "message", T: () => eD },
             { no: 2, name: "level", kind: "scalar", T: 5 },
             { no: 3, name: "combat_class", kind: "scalar", T: 9 },
         ]);
@@ -2451,7 +2451,7 @@ class ev extends O.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.common = eb.internalBinaryRead(e, e.uint32(), n, r.common);
+                    r.common = eD.internalBinaryRead(e, e.uint32(), n, r.common);
                     break;
                 case 2:
                     r.level = e.int32();
@@ -2470,7 +2470,7 @@ class ev extends O.G {
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.common && eb.internalBinaryWrite(e.common, t.tag(1, S.O0.LengthDelimited).fork(), n).join(),
+        (e.common && eD.internalBinaryWrite(e.common, t.tag(1, S.O0.LengthDelimited).fork(), n).join(),
             0 !== e.level && t.tag(2, S.O0.Varint).int32(e.level),
             "" !== e.combatClass && t.tag(3, S.O0.LengthDelimited).string(e.combatClass));
         let i = n.writeUnknownFields;

@@ -25,8 +25,8 @@ var i = n(607399),
 let R = "message_requests",
     L = !1,
     y = !1,
-    D = !0,
     b = !0,
+    D = !0,
     v = !1,
     P = !1,
     M = {},
@@ -51,11 +51,11 @@ function B() {
     return E.A.getConfig({ location: "ChannelSectionStore" }).appBarToggleEnabled;
 }
 function V() {
-    return B() ? v : b;
+    return B() ? v : D;
 }
 function H(e, t) {
     (t?.trackClose === !0 && V() && !e && F() && (0, A.RQ)({ open: !1, source: A.TY.EXTERNAL, analyticsLocations: [] }),
-        B() ? (v = e) : (b = e));
+        B() ? (v = e) : (D = e));
 }
 function j(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
@@ -99,8 +99,8 @@ class K extends r.Ay.PersistedStore {
         (null != e &&
             ((L = e.isMembersOpen ?? !1),
             (y = e.isSummariesOpen ?? !1),
-            (D = e.isProfileOpen ?? !0),
-            (b = e.isFriendsOpen ?? !0),
+            (b = e.isProfileOpen ?? !0),
+            (D = e.isFriendsOpen ?? !0),
             (v = e.isAppBarToggleOpen ?? !1),
             (M = e.sidebars ?? {}),
             (U = e.guildSidebars ?? {})),
@@ -111,8 +111,8 @@ class K extends r.Ay.PersistedStore {
         return {
             isMembersOpen: L,
             isSummariesOpen: y,
-            isProfileOpen: D,
-            isFriendsOpen: b,
+            isProfileOpen: b,
+            isFriendsOpen: D,
             isAppBarToggleOpen: v,
             sidebars: M,
             guildSidebars: U,
@@ -125,7 +125,7 @@ class K extends r.Ay.PersistedStore {
             ? d.YvQ.SIDEBAR_CHAT
             : V() && F()
               ? d.YvQ.FRIENDS
-              : t && D
+              : t && b
                 ? d.YvQ.PROFILE
                 : y
                   ? d.YvQ.SUMMARIES
@@ -182,7 +182,7 @@ let $ = new K(a.h, {
         (w && I._.dispatch(d.jej.SEARCH_RESULTS_CLOSE), y && (y = j(y)), (L = j(L, !0)));
     },
     USER_PROFILE_SIDEBAR_TOGGLE_SECTION: function () {
-        (D || I._.dispatch(d.jej.SEARCH_RESULTS_CLOSE), (D = j(D, !0)));
+        (b || I._.dispatch(d.jej.SEARCH_RESULTS_CLOSE), (b = j(b, !0)));
     },
     CHANNEL_TOGGLE_SUMMARIES_SECTION: function () {
         (L && (L = j(L)), (y = j(y, !0)));

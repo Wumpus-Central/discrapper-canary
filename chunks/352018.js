@@ -42,8 +42,8 @@ n.d(
                 { analyticsLocations: N, parentAnalyticsLocation: R } = (0, o.Ay)(),
                 L = (0, a.bG)([f.default], () => I.Ay.isPremium(f.default.getCurrentUser(), T.PremiumTypes.TIER_1)),
                 y = (0, a.bG)([A.A], () => A.A.getChannel(n?.channelId)),
-                D = r.useMemo(() => (null != n ? [n] : []), [n]),
-                b = r.useCallback(() => {
+                b = r.useMemo(() => (null != n ? [n] : []), [n]),
+                D = r.useCallback(() => {
                     null != y && (0, E.A)(y.getGuildId(), y.id, N);
                 }, [y, N]);
             if (null == n || null == y) return null;
@@ -59,10 +59,10 @@ n.d(
                             children: (0, i.jsx)(_.A, {
                                 channel: y,
                                 currentUser: f.default.getCurrentUser(),
-                                activeStreams: D,
+                                activeStreams: b,
                                 onClose: t,
                                 showReportOption: !0,
-                                handleGoLive: b,
+                                handleGoLive: D,
                                 onInteraction: (0, c.s)("ManageStreamsButton", R ?? s, {
                                     entrypoint: g.GK.OTHER_BUTTON,
                                 }),

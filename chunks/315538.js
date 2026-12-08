@@ -36,8 +36,8 @@ var N = n(135598),
     L = n(811602),
     y = n(282108);
 n(961440);
-var D = n(652215),
-    b = n(355097);
+var b = n(652215),
+    D = n(355097);
 let v = {};
 function P(e) {
     return `${e.channel_id}:${e.id}`;
@@ -336,7 +336,7 @@ function z(e) {
 }
 function X(e) {
     let { settings: t, local: n } = e;
-    if (!n || t.type !== b.oD.PRELOADED_USER_SETTINGS) return !1;
+    if (!n || t.type !== D.oD.PRELOADED_USER_SETTINGS) return !1;
     let i = I.Ay.getChannelId();
     return null != i && Q(i);
 }
@@ -361,7 +361,7 @@ function Q(e) {
                 } = ((t = e.filter((e) => S(e) && 0 !== (0, y.Fg)(e))),
                 (n = e
                     .map((e) => {
-                        if (D.sl8.has(e.type) && null != e.messageReference) {
+                        if (b.sl8.has(e.type) && null != e.messageReference) {
                             let t = _.A.getMessageByReference(e.messageReference);
                             if (
                                 t.state === _.a.LOADED &&

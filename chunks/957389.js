@@ -51,15 +51,15 @@ function m(e) {
             children: L,
         } = e,
         y = (0, r.bG)([u.default], () => u.default.getCurrentUser()),
-        D = (0, r.bG)([_.A], () => _.A.getPremiumTypeSubscription()),
-        { analyticsLocations: b } = (0, s.Ay)(),
+        b = (0, r.bG)([_.A], () => _.A.getPremiumTypeSubscription()),
+        { analyticsLocations: D } = (0, s.Ay)(),
         v = (0, E.V)(),
         P = !C && null != v && null != A && I.kb[v.trialId].skus.includes(A);
     return L({
         onClick: function (e) {
             if ((e.preventDefault(), null == y))
                 return void (0, o.pX)(p.BVt.LOGIN, { source: "premium_subscribe_button" });
-            if ((t?.(e), D?.status === p.Dmq.ACCOUNT_HOLD)) {
+            if ((t?.(e), b?.status === p.Dmq.ACCOUNT_HOLD)) {
                 ((0, l.xf)(), (0, c.openUserSettings)(d.X.NITRO_PANEL), m?.(!1));
                 return;
             }
@@ -90,7 +90,7 @@ function m(e) {
                 isGift: C,
                 initialPlanId: O,
                 subscriptionTier: A,
-                analyticsLocations: b,
+                analyticsLocations: D,
                 analyticsObject: { object: p.ZSU.BUTTON_CTA, objectType: s, ...g },
                 trialId: r,
                 postSuccessGuild: f,

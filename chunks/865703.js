@@ -40,8 +40,8 @@ function E(e) {
     let { className: t, effect: i, onComplete: r, onStart: u, emojiSize: d = 20 } = e,
         g = s.useRef(null),
         E = 7.5 * d,
-        I = (E + d) / 2,
-        p = `translateY(${I}px)`;
+        p = (E + d) / 2,
+        I = `translateY(${p}px)`;
     return (
         s.useEffect(() => {
             let e;
@@ -95,7 +95,7 @@ function E(e) {
             className: h.Y,
             children: (0, l.jsx)("div", {
                 className: a()(h.Q, t),
-                style: { transform: p, height: E, width: E },
+                style: { transform: I, height: E, width: E },
                 ref: g,
             }),
         })

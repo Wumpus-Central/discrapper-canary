@@ -121,8 +121,8 @@ let L = {
             case l.lAJ.GUILD_BOOST_TIER_1:
             case l.lAJ.GUILD_BOOST_TIER_2:
             case l.lAJ.GUILD_BOOST_TIER_3:
-                let D;
-                return null == (D = I.A.getChannel(S)) || null == p.A.getGuild(D.getGuildId())
+                let b;
+                return null == (b = I.A.getChannel(S)) || null == p.A.getGuild(b.getGuildId())
                     ? O(N)
                     : (0, a.$)(o.intl.formatToParts(o.t.ihxM9x, { username: N, usernameOnClick: l.tEg }));
             case l.lAJ.GUILD_INVITE_REMINDER:
@@ -148,8 +148,8 @@ let L = {
                 );
             case l.lAJ.GUILD_APPLICATION_PREMIUM_SUBSCRIPTION:
                 if (e instanceof f.Ay) return null;
-                let b = (0, _.p_)((0, u.rh)(e));
-                return (0, a.$)((0, E.P)({ application: e.application, username: b.nick }));
+                let D = (0, _.p_)((0, u.rh)(e));
+                return (0, a.$)((0, E.P)({ application: e.application, username: D.nick }));
             case l.lAJ.PRIVATE_CHANNEL_INTEGRATION_ADDED:
                 if (e instanceof f.Ay) return null;
                 return (0, a.$)((0, A.g6)({ application: e.application, username: (0, _.p_)((0, u.rh)(e)).nick }));

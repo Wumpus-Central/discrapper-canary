@@ -25,8 +25,8 @@ let I = u.A.Millis.DAY,
     R = "",
     L = [],
     y = [],
-    D = new Map(),
-    b = u.A.Millis.HOUR,
+    b = new Map(),
+    D = u.A.Millis.HOUR,
     v = new Set(),
     P = new Set(),
     M = (0, E.uF)() ? "win32" : (0, E.cX)() ? "darwin" : (0, E.j9)() ? "linux" : null,
@@ -247,10 +247,10 @@ class V extends r.Ay.PersistedStore {
     }
     maybeTrackBlock(e, t, n) {
         let i = x(e.exePath) ?? "unknown",
-            r = D.get(i),
+            r = b.get(i),
             a = Date.now();
-        (null == r || a - r >= b) &&
-            (D.set(i, a),
+        (null == r || a - r >= D) &&
+            (b.set(i, a),
             c.default.track(f.HAw.GAME_BLOCKLIST_TRIGGERED, {
                 block_type: t,
                 matched_entry: n,

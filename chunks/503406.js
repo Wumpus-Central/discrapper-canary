@@ -1,4 +1,4 @@
-n.d(t, { An: () => D, wD: () => b, Di: () => O, bW: () => R, eP: () => C, xZ: () => L, $P: () => y });
+n.d(t, { An: () => b, wD: () => D, Di: () => O, bW: () => R, eP: () => C, xZ: () => L, $P: () => y });
 var i,
     r = n(724002),
     a = (((i = {})[(i.IOS = 1)] = "IOS"), (i[(i.ANDROID = 2)] = "ANDROID"), (i[(i.WEB = 4)] = "WEB"), i),
@@ -233,7 +233,7 @@ async function y(e) {
         }
     }
 }
-async function D() {
+async function b() {
     let { surface: e = s.K.APPLICATION_DIRECTORY, activeState: t = r.W.ACTIVE } =
             arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
         n = _.default.disableAppCollectionsCache,
@@ -267,7 +267,7 @@ async function D() {
         }
     }
 }
-async function b() {
+async function D() {
     let e = Date.now(),
         t = m.A.getFetchState(),
         n = m.A.getLastFetchTimeMs(),

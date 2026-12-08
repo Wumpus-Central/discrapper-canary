@@ -24,8 +24,8 @@ var i = n(91871),
     R = n(674378),
     L = n(723702),
     y = n(253400),
-    D = n(144914),
-    b = n(227841),
+    b = n(144914),
+    D = n(227841),
     v = n(652215);
 let P = o()().subtract(1, "week"),
     M = [],
@@ -106,7 +106,7 @@ function W() {
                               isNew: null != e && o()(e.createdAt).isAfter(P) && 0 === s,
                               isLaunching: E.A.launchingGames.has(e.id),
                               isRunning: i.has(e.id),
-                              isLaunchable: (0, D.A)({
+                              isLaunchable: (0, b.A)({
                                   LibraryApplicationStore: I.A,
                                   LaunchableGameStore: E.A,
                                   DispatchApplicationStore: T.A,
@@ -116,7 +116,7 @@ function W() {
                               }),
                               isUpdatingFlags: I.A.isUpdatingFlags(e.id, e.branchId),
                               shouldShowInLibrary: (0, R.Tr)(a, e, p.A),
-                              defaultAction: (0, b.F)(e, T.A, S.A),
+                              defaultAction: (0, D.F)(e, T.A, S.A),
                           }
                         : null;
                 })(i, n, t, e, !0),
@@ -139,7 +139,7 @@ function W() {
                                 isNew: !1,
                                 isLaunching: E.A.launchingGames.has(e),
                                 isRunning: i.has(e),
-                                isLaunchable: (0, D.A)({
+                                isLaunchable: (0, b.A)({
                                     LibraryApplicationStore: I.A,
                                     LaunchableGameStore: E.A,
                                     DispatchApplicationStore: T.A,

@@ -1,25 +1,25 @@
-n.r(t);
+n.r(e);
 var i = n(477900);
 n(582128);
 var s = n(646514),
     a = n(996682),
-    r = n(27989);
+    l = n(27989);
 n.d(
-    t,
+    e,
     {},
     {
-        ConnectionUnknownIcon: function (e) {
+        ConnectionUnknownIcon: function (t) {
             let {
-                    size: t = "md",
+                    size: e = "md",
                     width: n,
-                    height: l,
+                    height: r,
                     color: o = s.A.colors.INTERACTIVE_ICON_DEFAULT,
                     colorClass: u = "",
                     ...c
-                } = e,
-                d = (0, r.J)(t),
+                } = t,
+                d = (0, l.J)(e),
                 E = d?.width ?? n,
-                _ = d?.height ?? l;
+                _ = d?.height ?? r;
             return (0, i.jsxs)("svg", {
                 ...(0, a.A)(c),
                 xmlns: "http://www.w3.org/2000/svg",

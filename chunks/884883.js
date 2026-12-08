@@ -41,10 +41,10 @@ let T = g(),
     R = null,
     L = null,
     y = null;
-function D() {
+function b() {
     return y ?? Date.now();
 }
-function b() {
+function D() {
     let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
         { highestAffinity: t, highAffinity: n } = (function (e, t, n) {
             let i = new Set(),
@@ -88,13 +88,13 @@ function v() {
     }
     if (0 === S.length) return;
     let { enabled: e } = A({ location: "PremiumGiftingIntentStore updateFriendAnniversaries" });
-    e ? (S.sort((e, t) => d.A.compareByDmProbability(e, t)), b()) : P();
+    e ? (S.sort((e, t) => d.A.compareByDmProbability(e, t)), D()) : P();
 }
 function P() {
     ((S.length = 0), (N = new Set()), (C = new Set()), (O = {}));
 }
 function M(e) {
-    null == T.messageGiftIntentLastShownMap[e] && (T.messageGiftIntentLastShownMap[e] = D());
+    null == T.messageGiftIntentLastShownMap[e] && (T.messageGiftIntentLastShownMap[e] = b());
 }
 function U(e) {
     P();
@@ -113,7 +113,7 @@ function U(e) {
             }
         }),
         S.sort((e, t) => d.A.compareByDmProbability(e, t)),
-        b(!0));
+        D(!0));
 }
 class w extends a.Ay.PersistedStore {
     static displayName = "PremiumGiftingIntentStore";
@@ -162,7 +162,7 @@ class w extends a.Ay.PersistedStore {
                 (T.messageGiftIntentLastShownMap = { ...e.messageGiftIntentLastShownMap }),
                 (T.lastKnownGiftIntentDismissedAtMs = e.lastKnownGiftIntentDismissedAtMs ?? 0)),
             this.syncWith([E.A, d.A, _.A, l.A, o.A, u.A], v),
-            (T.messageGiftIntentLastShownMap = I(T.messageGiftIntentLastShownMap, D(), 12096e5)));
+            (T.messageGiftIntentLastShownMap = I(T.messageGiftIntentLastShownMap, b(), 12096e5)));
     }
     getState() {
         return T;
@@ -225,7 +225,7 @@ let G = new w(s.h, {
             let t = i[e];
             i[e] = null == t ? n : Math.max(t, n);
         }
-        ((T.messageGiftIntentLastShownMap = I(i, D(), 1296e6)), (T.lastKnownGiftIntentDismissedAtMs = n));
+        ((T.messageGiftIntentLastShownMap = I(i, b(), 1296e6)), (T.lastKnownGiftIntentDismissedAtMs = n));
     },
     DEV_TOOLS_FRIENDS_LIST_GIFT_INTENTS_SHOWN_RESET: function () {
         T.lastShownFriendsListGiftIntents = [];

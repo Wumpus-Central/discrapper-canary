@@ -153,8 +153,8 @@ class R {
 }
 var L = n(489496),
     y = n(31048),
-    D = n(997649),
-    b = n(73153),
+    b = n(997649),
+    D = n(73153),
     v = n(311043),
     P = n(129230),
     M = n(53677),
@@ -164,7 +164,7 @@ function G(e) {
     let t = g.Ay.getActiveClipsSession()?.gameId ?? null,
         n = new U.k(e);
     return (
-        b.h.dispatch({ type: "CLIPS_SESSION_START", session: n, previousGameId: t }),
+        D.h.dispatch({ type: "CLIPS_SESSION_START", session: n, previousGameId: t }),
         P.default.track(w.HAw.CLIPS_SESSION_STARTED, {
             ...M.lc(),
             current_clip_session_id: n.id,
@@ -177,7 +177,7 @@ function G(e) {
 async function x() {
     let e = g.Ay.getActiveClipsSession();
     null != e &&
-        (await b.h.dispatch({ type: "CLIPS_SESSION_STOP", gameId: e.gameId }),
+        (await D.h.dispatch({ type: "CLIPS_SESSION_STOP", gameId: e.gameId }),
         P.default.track(w.HAw.CLIPS_SESSION_ENDED, {
             ...M.lc(),
             current_clip_session_id: e.id,
@@ -206,7 +206,7 @@ class W extends l.A {
     pendingHistoryReleases = new Set();
     timeline;
     scheduledClips = [];
-    decisionSignals = (0, D.A)();
+    decisionSignals = (0, b.A)();
     sessionEndTimeout = new s.Ep();
     currentSessionGameKey = null;
     pendingSessionGameKey = null;
@@ -371,7 +371,7 @@ class W extends l.A {
             }
             return i;
         }
-        let o = (0, D.p)(this.decisionSignals.gameEventData, i, a);
+        let o = (0, b.p)(this.decisionSignals.gameEventData, i, a);
         {
             let e = o.length > 0 ? Math.min(...o.map((e) => e.timestamp_ms)) : null,
                 t = i + 5e3;
@@ -433,7 +433,7 @@ class W extends l.A {
         for (let e of (this.unscheduleClip(), this.pendingHistoryReleases)) e();
         let e = g.Ay.getActiveClipsSession(),
             t = this.decisionSignals;
-        ((this.decisionSignals = (0, D.A)()), await e?.finalize(t));
+        ((this.decisionSignals = (0, b.A)()), await e?.finalize(t));
     }
     async clear() {
         (V.GU.info(

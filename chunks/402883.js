@@ -39,8 +39,8 @@ function c(e) {
                 ),
                 targetElementRef: c,
             }),
-        D = i.useId(),
-        { isVisible: b, triggerProps: v } = (function (e) {
+        b = i.useId(),
+        { isVisible: D, triggerProps: v } = (function (e) {
             let {
                     targetElementRef: t,
                     shouldShow: n = !0,
@@ -141,7 +141,7 @@ function c(e) {
                 { isVisible: T, triggerProps: y }
             );
         })({ targetElementRef: y.targetElementRef, ...L }),
-        P = R ? void 0 : D,
+        P = R ? void 0 : b,
         M =
             ((t = i.isValidElement(S) ? S : d),
             (n = y.triggerRef),
@@ -222,6 +222,6 @@ function c(e) {
                       }),
                   };
             return (0, a.EE)({ tag: l, children: t, triggerHandlers: o, triggerRef: i });
-        })(C, S, v, y.triggerRef, D, R, O);
-    return { tooltipId: D, isVisible: b, targetElementRef: y.targetElementRef, trigger: U ?? M, describedById: P };
+        })(C, S, v, y.triggerRef, b, R, O);
+    return { tooltipId: b, isVisible: D, targetElementRef: y.targetElementRef, trigger: U ?? M, describedById: P };
 }

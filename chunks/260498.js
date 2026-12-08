@@ -29,10 +29,10 @@ let d = new Map(),
     R = new Map(),
     L = "unattempted",
     y = "unattempted";
-function D(e) {
+function b(e) {
     return l(e) || h.has(e.id);
 }
-class b extends i.Ay.Store {
+class D extends i.Ay.Store {
     initialize() {
         this.waitFor(a.default);
     }
@@ -40,10 +40,10 @@ class b extends i.Ay.Store {
         return Array.from(d.values()).filter(l);
     }
     getRailProjects() {
-        return Array.from(d.values()).filter(D);
+        return Array.from(d.values()).filter(b);
     }
     isRailProject(e) {
-        return D(e);
+        return b(e);
     }
     getUnloadedParticipatingProjectIds() {
         return Array.from(h).filter((e) => !d.has(e));
@@ -118,7 +118,7 @@ class b extends i.Ay.Store {
         return null != e && null != this.findProjectByApplicationId(e);
     }
 }
-let v = new b(r.h, {
+let v = new D(r.h, {
     LOGOUT: function () {
         if (
             (g++,

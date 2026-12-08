@@ -31,7 +31,7 @@ function y(e) {
         throw (O.error("Error while dispatching LOGOUT", e), window.DiscordErrors?.softCrash(e), e);
     });
 }
-function D(e) {
+function b(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : N.BVt.DEFAULT_LOGGED_OUT;
     if ((y(), null == t)) return;
     let n = (0, E.Y)();
@@ -282,7 +282,7 @@ n.d(
                     ...(null != n && { headers: { authorization: s.getToken(n) ?? "" } }),
                     rejectWithError: (0, l.fT)(),
                 }).finally(() => {
-                    (null == n || n === p.default.getId()) && D(e, t);
+                    (null == n || n === p.default.getId()) && b(e, t);
                 });
             },
             switchAccountToken(e) {
@@ -303,7 +303,7 @@ n.d(
                     () => !0,
                     (n) => {
                         if (n?.status !== 401) throw n;
-                        return (D(e, t), !1);
+                        return (b(e, t), !1);
                     },
                 );
             },

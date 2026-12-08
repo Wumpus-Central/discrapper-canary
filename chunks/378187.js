@@ -24,8 +24,8 @@ var i = n(412703),
     R = n(792620),
     L = n(814793),
     y = n(577090),
-    D = n(165610);
-let b = +h.A.Millis.MINUTE,
+    b = n(165610);
+let D = +h.A.Millis.MINUTE,
     v = +h.A.Millis.SECOND,
     P = (0, N.L)({ location: y.rE.QUESTS_MANAGER });
 function M(e) {
@@ -53,10 +53,10 @@ class G extends a.A {
     };
     calculateHeartbeatDurationMs = (e) => {
         let t = m.A.quests.get(e);
-        if (null == t || null == t.config || null == t.userStatus) return b;
+        if (null == t || null == t.config || null == t.userStatus) return D;
         let { progressSeconds: n, targetSeconds: r } = (0, R.Yh)(t, i.o.DESKTOP),
             a = Math.max(0, (r - n) * h.A.Millis.SECOND);
-        return a <= b ? a + v : b;
+        return a <= D ? a + v : D;
     };
     initiateHeartbeat = (e, t, n) => {
         let r = this.heartbeats[t];
@@ -227,7 +227,7 @@ class G extends a.A {
             n = l.A.getMainFrame(),
             i = new Set(t.keys());
         if (
-            ((0, D.x1)(n) && i.add(n.applicationId),
+            ((0, b.x1)(n) && i.add(n.applicationId),
             P.log("~ getActivelyProgressingActivityQuestIds -> Running activity applicationIds: ", Array.from(i)),
             0 === i.size)
         )

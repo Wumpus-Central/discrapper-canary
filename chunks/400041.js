@@ -23,11 +23,11 @@ n.d(
                     guild: r,
                     isSelected: g = !0,
                     shouldAnimate: E = !0,
-                    isLocked: I = !1,
-                    size: p = 40,
+                    isLocked: p = !1,
+                    size: I = 40,
                 } = e,
-                A = (0, u.Iv)(r, p, E && g),
-                x = (0, u.Rb)(r);
+                A = (0, u.Iv)(r, I, E && g),
+                y = (0, u.Rb)(r);
             return (0, i.jsxs)("div", {
                 className: s()(d.Vs, l),
                 children: [
@@ -41,14 +41,14 @@ n.d(
                                       className: d.Hj,
                                       style: {
                                           "--custom-guild-acronym-scale":
-                                              ((t = h.filter((e) => c.iu[e] <= p).pop() ?? c.DN.SMOL),
-                                              Math.min(1, ((n = c.s[t])[x.length] ?? n[n.length - 1]) / f)),
+                                              ((t = h.filter((e) => c.iu[e] <= I).pop() ?? c.DN.SMOL),
+                                              Math.min(1, ((n = c.s[t])[y.length] ?? n[n.length - 1]) / f)),
                                       },
-                                      children: x,
+                                      children: y,
                                   })
                                 : (0, i.jsx)("img", { alt: r.name, src: A, className: d.Sl }),
                     }),
-                    I
+                    p
                         ? (0, i.jsx)("div", {
                               className: d.NE,
                               children: (0, i.jsx)(o.LockIcon, {

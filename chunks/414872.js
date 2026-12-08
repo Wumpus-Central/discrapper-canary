@@ -12,8 +12,8 @@ var i = n(477900),
     h = n(736653),
     g = n(775602),
     E = n(263775),
-    I = n(49999),
-    p = n(792996),
+    p = n(49999),
+    I = n(792996),
     A = n(988864);
 n.d(
     t,
@@ -50,7 +50,7 @@ n.d(
             return (
                 l.useEffect(
                     () => () => {
-                        c && s(I.i.TAKE_ACTION);
+                        c && s(p.i.TAKE_ACTION);
                     },
                     [c, s],
                 ),
@@ -78,7 +78,7 @@ n.d(
                                             variant: "body-xs/medium",
                                             color: "text-overlay-light",
                                             lineClamp: 1,
-                                            children: p.intl.string(p.t["BMw+7I"]),
+                                            children: I.intl.string(I.t["BMw+7I"]),
                                         }),
                                     ],
                                 }),

@@ -402,8 +402,8 @@ class L {
     }
 }
 let y = { _state: void 0, _version: void 0 },
-    D = null;
-class b extends L {
+    b = null;
+class D extends L {
     static allPersistKeys = new Set();
     static userAgnosticPersistKeys = new Set();
     static _writePromises = new Map();
@@ -420,27 +420,27 @@ class b extends L {
     _version = null == this.getClass().migrations ? 0 : this.getClass().migrations.length;
     static clearAll(e) {
         return (
-            (D = e),
-            null == b._clearAllPromise &&
-                (b._clearAllPromise = new Promise((t) => {
+            (b = e),
+            null == D._clearAllPromise &&
+                (D._clearAllPromise = new Promise((t) => {
                     requestIdleCallback(
                         () => {
-                            (b.clearPersistQueue(e),
-                                b.allPersistKeys.forEach((t) => {
-                                    b.shouldClear(e, t) && S.w.remove(t);
+                            (D.clearPersistQueue(e),
+                                D.allPersistKeys.forEach((t) => {
+                                    D.shouldClear(e, t) && S.w.remove(t);
                                 }),
                                 L.getAll().forEach((t) => {
-                                    t instanceof b &&
-                                        b.shouldClear(e, t.getClass().persistKey) &&
+                                    t instanceof D &&
+                                        D.shouldClear(e, t.getClass().persistKey) &&
                                         ((t._isInitialized = !1), t.initializeIfNeeded());
                                 }),
-                                (b._clearAllPromise = null),
+                                (D._clearAllPromise = null),
                                 t());
                         },
                         { timeout: 500 },
                     );
                 })),
-            b._clearAllPromise
+            D._clearAllPromise
         );
     }
     static shouldClear(e, t) {
@@ -449,25 +449,25 @@ class b extends L {
             case "all":
                 return !0;
             case "user-data-only":
-                return !b.userAgnosticPersistKeys.has(t);
+                return !D.userAgnosticPersistKeys.has(t);
             default:
                 return (e.type, !1);
         }
     }
     static clearPersistQueue(e) {
-        (b._writeResolvers.forEach((t, n) => {
+        (D._writeResolvers.forEach((t, n) => {
             let [i, r] = t;
-            b.shouldClear(e, n) &&
-                (b._writePromises.delete(n), b._writeResolvers.delete(n), cancelIdleCallback(r), i(!1));
+            D.shouldClear(e, n) &&
+                (D._writePromises.delete(n), D._writeResolvers.delete(n), cancelIdleCallback(r), i(!1));
         }),
-            b._writePromises.clear(),
-            b._writeResolvers.clear());
+            D._writePromises.clear(),
+            D._writeResolvers.clear());
     }
     static getAllStates() {
-        return Promise.all(Array.from(b._writePromises.values())).then(() => {
+        return Promise.all(Array.from(D._writePromises.values())).then(() => {
             let e = {};
             return (
-                b.allPersistKeys.forEach((t) => {
+                D.allPersistKeys.forEach((t) => {
                     e[t] = (S.w.get(t) ?? y)._state;
                 }),
                 e
@@ -476,7 +476,7 @@ class b extends L {
     }
     static initializeAll(e) {
         L.getAll().forEach((t) => {
-            if (t instanceof b) {
+            if (t instanceof D) {
                 let n = t.getClass().persistKey;
                 e.hasOwnProperty(n) && t.initializeFromState(e[n]);
             }
@@ -486,14 +486,14 @@ class b extends L {
         (this.initialize(e) && this.asyncPersist(),
             this._isInitialized
                 ? this.emitChange()
-                : (b.allPersistKeys.add(this.getClass().persistKey), (this._isInitialized = !0)));
+                : (D.allPersistKeys.add(this.getClass().persistKey), (this._isInitialized = !0)));
     }
     static destroy() {
-        ((D = null),
+        ((b = null),
             L.destroy(),
-            b.clearPersistQueue({ type: "all" }),
-            b.allPersistKeys.clear(),
-            b.userAgnosticPersistKeys.clear());
+            D.clearPersistQueue({ type: "all" }),
+            D.allPersistKeys.clear(),
+            D.userAgnosticPersistKeys.clear());
     }
     constructor(e, t, n) {
         if ((super(e, t, n), "string" != typeof this.getClass().persistKey))
@@ -513,8 +513,8 @@ class b extends L {
     initializeIfNeeded() {
         if (!this._isInitialized) {
             let e = Date.now();
-            b.allPersistKeys.add(this.getClass().persistKey);
-            let { state: t, requiresPersist: n } = b.migrateAndReadStoreState(
+            D.allPersistKeys.add(this.getClass().persistKey);
+            let { state: t, requiresPersist: n } = D.migrateAndReadStoreState(
                 this.getClass().persistKey,
                 this.getClass().migrations,
             );
@@ -524,8 +524,8 @@ class b extends L {
         }
     }
     static migrateAndReadStoreState(e, t) {
-        if (null != D && b.shouldClear(D, e)) return (S.w.remove(e), { state: void 0, requiresPersist: !1 });
-        let { _state: n, _version: i, ...r } = (null != b._clearAllPromise ? null : S.w.get(e)) ?? y,
+        if (null != b && D.shouldClear(b, e)) return (S.w.remove(e), { state: void 0, requiresPersist: !1 });
+        let { _state: n, _version: i, ...r } = (null != D._clearAllPromise ? null : S.w.get(e)) ?? y,
             a = null == t ? 0 : t.length;
         if (0 !== a && i !== a && null != t) {
             let e = i ?? 0,
@@ -537,20 +537,20 @@ class b extends L {
     }
     callback = (e) => {
         let { persistKey: t } = this.getClass();
-        (this.persist(), b._writePromises.delete(t), b._writeResolvers.delete(t), e());
+        (this.persist(), D._writePromises.delete(t), D._writeResolvers.delete(t), e());
     };
     throttledCallback = T()((e) => this.callback(e), this.getClass().throttleDelay, { leading: !1 });
     asyncPersist() {
         let { persistKey: e, disableWrite: t, throttleDelay: n } = this.getClass();
-        if (b.disableWrites || t) return Promise.resolve(!1);
-        let i = b._writePromises.get(e);
+        if (D.disableWrites || t) return Promise.resolve(!1);
+        let i = D._writePromises.get(e);
         return (
             null != i ||
                 ((i = new Promise((t) => {
                     let i = n > 0 ? () => this.throttledCallback(t) : () => this.callback(t);
-                    b._writeResolvers.set(e, [t, requestIdleCallback(i, { timeout: 500 })]);
+                    D._writeResolvers.set(e, [t, requestIdleCallback(i, { timeout: 500 })]);
                 })),
-                b._writePromises.set(e, i)),
+                D._writePromises.set(e, i)),
             i
         );
     }
@@ -565,12 +565,12 @@ class b extends L {
         S.w.remove(e);
     }
 }
-class v extends b {
+class v extends D {
     initializeFromState(e) {
-        return (b.userAgnosticPersistKeys.add(this.getClass().persistKey), super.initializeFromState(e));
+        return (D.userAgnosticPersistKeys.add(this.getClass().persistKey), super.initializeFromState(e));
     }
     initializeIfNeeded() {
-        return (b.userAgnosticPersistKeys.add(this.getClass().persistKey), super.initializeIfNeeded());
+        return (D.userAgnosticPersistKeys.add(this.getClass().persistKey), super.initializeIfNeeded());
     }
     getState() {
         return this.getUserAgnosticState();
@@ -786,7 +786,7 @@ function $(e, t) {
 let z = {
     Emitter: c.A,
     Store: L,
-    PersistedStore: b,
+    PersistedStore: D,
     DeviceSettingsStore: class extends v {},
     OfflineCacheStore: class extends v {},
     connectStores: function (e, t, n) {

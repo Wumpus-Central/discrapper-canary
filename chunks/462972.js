@@ -27,7 +27,7 @@ let R = {},
 function y(e) {
     return { releasePhase: e?.activity?.client_platform_config[(0, N.A)((0, p.R0)())].release_phase };
 }
-function D(e, t) {
+function b(e, t) {
     let n = (0, C.S)(e),
         i = t ?? n;
     if (null == i) return;
@@ -39,7 +39,7 @@ function D(e, t) {
         interactionId: i.interactionId ?? r?.interactionId,
     };
 }
-function b(e, t) {
+function D(e, t) {
     let n = l.A.getApplication(e);
     if (!(0, o.n)(n, O.gfo.QUEST)) return;
     let i = (0, E.jm)(_.A.quests, e, !0);
@@ -58,7 +58,7 @@ n.d(
             return R[e];
         },
         Pd: function (e, t) {
-            let n = D(e, t);
+            let n = b(e, t);
             if (null == n) return;
             let {
                     isStart: l,
@@ -118,7 +118,7 @@ n.d(
                 interaction_id: C,
                 embedded_activity_location_kind: M,
             }),
-                b(e, a.K.FRAME_SESSION_JOIN),
+                D(e, a.K.FRAME_SESSION_JOIN),
                 I.default.track(O.HAw.ACTIVITY_IFRAME_MOUNT, {
                     location_stack: S,
                     channel_id: u,
@@ -179,7 +179,7 @@ n.d(
                 delete R[e]);
         },
         ms: async function (e, t, n) {
-            let i = D(e, n);
+            let i = b(e, n);
             if (null == i) return;
             let { isStart: r, channelId: s, guildId: l, locationKind: o, analyticsLocations: d, source: u } = i,
                 _ = null != s ? A.A.getChannel(s) : null,
@@ -198,7 +198,7 @@ n.d(
                 source: u,
                 embedded_activity_location_kind: o,
             }),
-                b(e, a.K.FRAME_SESSION_JOIN_FAILED));
+                D(e, a.K.FRAME_SESSION_JOIN_FAILED));
         },
         vJ: R,
     },

@@ -68,8 +68,8 @@ var S = n(869146),
     R = n(531685),
     L = n(253400),
     y = n(418842),
-    D = n(607399),
-    b = n(112834),
+    b = n(607399),
+    D = n(112834),
     v = n(723702);
 let P = (0, g.mj)({
     kind: "user",
@@ -155,7 +155,7 @@ function G(e) {
                     ? (t = "platform-linux")
                     : (0, v.HZ)() && (t = "platform-web"),
             __OVERLAY__ ? `${t} platform-overlay` : t),
-            (0, b.m)(d),
+            (0, D.m)(d),
             `density-${c}`,
             E,
             {
@@ -167,7 +167,7 @@ function G(e) {
                 "mouse-mode": f,
                 "reduce-motion": T,
                 "full-motion": !T,
-                "is-mobile": D.Fr,
+                "is-mobile": b.Fr,
                 "app-focused": u,
                 "desaturate-user-colors": p,
                 "disable-forced-colors": !m && "active" === g,
@@ -202,8 +202,8 @@ function j(e) {
         {
             locale: _,
             theme: g,
-            focused: D,
-            mainWindowVisible: b,
+            focused: b,
+            mainWindowVisible: D,
             currentWindow: v,
             fontScale: P,
             fontScaleClass: M,
@@ -266,7 +266,7 @@ function j(e) {
                 }, [e, s, n, t]),
                 t && 0 === n && s
             );
-        })(v, __OVERLAY__ || D),
+        })(v, __OVERLAY__ || b),
         q = 0;
     1 !== w && (q |= d.REDUCE_SATURATION_ENABLED);
     let Q = (0, y.C)(),
@@ -399,8 +399,8 @@ function j(e) {
                 e
             );
         }, [J, Z, ee, et]),
-        focused: D,
-        mainWindowVisible: b,
+        focused: b,
+        mainWindowVisible: D,
         locale: _,
     });
     return (0, r.jsx)(c.GE, {
@@ -414,7 +414,7 @@ function j(e) {
                 lang: _,
                 theme: g,
                 density: Q,
-                focused: D,
+                focused: b,
                 fontScale: P,
                 fontScaleClass: M,
                 keyboardModeEnabled: U,

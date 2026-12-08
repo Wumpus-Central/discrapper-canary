@@ -1,6 +1,6 @@
 n.d(t, {
-    dI: () => b,
-    Ou: () => D,
+    dI: () => D,
+    Ou: () => b,
     H$: () => y,
     QS: () => v,
     Ay: () => G,
@@ -63,12 +63,12 @@ function y(e) {
         })(d),
     };
 }
-function D(e) {
+function b(e) {
     if (null == e) return null;
     let t = d.A.getChannel(e);
-    return null == t ? null : b(t);
+    return null == t ? null : D(t);
 }
-function b(e) {
+function D(e) {
     if (null == e) return null;
     let t = !1,
         n = e.getGuildId();
@@ -119,7 +119,7 @@ function P(e) {
         o = {
             ...t,
             ...y(l),
-            ...(null != r && null != a && (0, L.jq)(a) ? { channel_static_route: a, channel_hidden: !1 } : b(s)),
+            ...(null != r && null != a && (0, L.jq)(a) ? { channel_static_route: a, channel_hidden: !1 } : D(s)),
         };
     N.default.track(e, o, { flush: n });
 }

@@ -2,25 +2,25 @@ var i = n(477900);
 n(582128);
 var s = n(192308),
     a = n(287809),
-    r = n(166403),
-    l = n(188567),
+    l = n(166403),
+    r = n(188567),
     o = n(448645),
     u = n(598653),
     c = n(682901),
     d = n(652215);
 n.d(
-    t,
+    e,
     {},
     {
-        h: function (e) {
-            let { processedCode: t, channelContext: E, customGiftMessage: _, giftInfo: C } = e,
+        h: function (t) {
+            let { processedCode: e, channelContext: E, customGiftMessage: _, giftInfo: C } = t,
                 f = !1,
-                T = null,
-                p = a.default.getCurrentUser(),
-                g = (0, o.CC)(p?.premiumType, c.PremiumTypes.TIER_0);
+                g = null,
+                T = a.default.getCurrentUser(),
+                p = (0, o.CC)(T?.premiumType, c.PremiumTypes.TIER_0);
             (0, s.mM)(
                 async () => {
-                    let { default: e } = await Promise.all([
+                    let { default: t } = await Promise.all([
                         n.e(489020),
                         n.e(419121),
                         n.e(149697),
@@ -41,17 +41,17 @@ n.d(
                         n.e(162730),
                     ]).then(n.bind(n, 935263));
                     return (n) =>
-                        (0, i.jsx)(e, {
-                            code: t,
+                        (0, i.jsx)(t, {
+                            code: e,
                             channelContext: E,
                             customGiftMessage: _,
                             emojiName: C?.emoji?.name,
                             soundId: C?.sound?.id,
-                            onComplete: (e, t) => {
-                                ((T = e),
-                                    t &&
-                                        ((f = t),
-                                        e.isSubscription && null == r.A.getPremiumSubscription(!1) && (0, u.o)(!0)));
+                            onComplete: (t, e) => {
+                                ((g = t),
+                                    e &&
+                                        ((f = e),
+                                        t.isSubscription && null == l.A.getPremiumSubscription(!1) && (0, u.o)(!0)));
                             },
                             ...n,
                         });
@@ -59,11 +59,11 @@ n.d(
                 {
                     onCloseCallback: () => {
                         f &&
-                            null != T &&
-                            !g &&
-                            T.isSubscription &&
-                            T?.subscriptionPlan?.premiumSubscriptionType === c.PremiumTypes.TIER_2 &&
-                            l._.dispatch(d.jej.PREMIUM_SUBSCRIPTION_CREATED);
+                            null != g &&
+                            !p &&
+                            g.isSubscription &&
+                            g?.subscriptionPlan?.premiumSubscriptionType === c.PremiumTypes.TIER_2 &&
+                            r._.dispatch(d.jej.PREMIUM_SUBSCRIPTION_CREATED);
                     },
                 },
             );

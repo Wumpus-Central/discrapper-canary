@@ -21,27 +21,27 @@ n.d(
                     onClose: n,
                     onUpsellClicked: g,
                     channel: E,
-                    emojiDescriptor: I,
-                    pickerIntention: p,
+                    emojiDescriptor: p,
+                    pickerIntention: I,
                     analyticsLocation: A,
                     fillsPanel: y,
                 } = e,
                 x = (0, r.RQ)((e) => e.searchQuery),
                 { analyticsLocations: j } = (0, s.Ay)(l.A.EMOJI_PICKER);
             t =
-                p === m.EmojiIntention.REACTION
+                I === m.EmojiIntention.REACTION
                     ? f.e.EMOJI_PICKER_REACTION_EMOJI_CLICKED
-                    : null == I
+                    : null == p
                       ? f.e.EMOJI_PICKER_FLOATING_UPSELL
-                      : I.subCategory === u.tm.TOP_GUILD_EMOJI
+                      : p.subCategory === u.tm.TOP_GUILD_EMOJI
                         ? f.e.EMOJI_PICKER_TOP_SERVER_EMOJI_CLICKED
-                        : I.subCategory === u.tm.NEWLY_ADDED_EMOJI
+                        : p.subCategory === u.tm.NEWLY_ADDED_EMOJI
                           ? f.e.EMOJI_PICKER_NEWLY_ADDED_EMOJI_CLICKED
                           : f.e.EMOJI_PICKER_EMOJI_CLICKED;
-            let N = null != I ? I.emoji : void 0,
+            let N = null != p ? p.emoji : void 0,
                 C = null != N && N.animated,
-                _ = null != N && !o.Ay.isInternalEmojiForGuildId(N, E?.getGuildId()),
-                S = null != N ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
+                S = null != N && !o.Ay.isInternalEmojiForGuildId(N, E?.getGuildId()),
+                _ = null != N ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
             return (0, i.jsx)(a.A, {
                 title: h.intl.string(h.t["0+11FF"]),
                 description: h.intl.string(h.t.dURIzS),
@@ -51,8 +51,8 @@ n.d(
                 fillsPanel: y,
                 upsellViewedTrackingData: {
                     type: t,
-                    is_external: _,
-                    location: { ...A, object: S },
+                    is_external: S,
+                    location: { ...A, object: _ },
                     location_stack: j,
                     sku_id: (0, c.mH)(c.Ay.getSkuIdForPremiumType(f.PremiumTypes.TIER_2)),
                     has_search_query: null != x && "" !== x,

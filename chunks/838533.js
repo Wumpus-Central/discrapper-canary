@@ -198,9 +198,9 @@ function L(e) {
 }
 function y(e) {
     let t = s.A.getDMChannelFromUserId(e);
-    null != t && D([t]);
+    null != t && b([t]);
 }
-function D(e) {
+function b(e) {
     if (!T()) return;
     let t = [],
         n = [],
@@ -220,7 +220,7 @@ function D(e) {
         } else n.push(r.id);
     (t.length > 0 && p.indexDomains(t), n.length > 0 && p.deleteSearchItems(n));
 }
-class b extends i.A {
+class D extends i.A {
     actions = {
         POST_CONNECTION_OPEN: this.handleInit,
         LOGOUT: this.handleLogout,
@@ -276,7 +276,7 @@ class b extends i.A {
     }
     handleChannelUpdates(e) {
         let { channels: t } = e;
-        D(t);
+        b(t);
     }
     handleGuildCreateOrUpdate(e) {
         let { guild: t, type: n } = e;
@@ -291,7 +291,7 @@ class b extends i.A {
     }
     handleThreadUpdate(e) {
         let { channel: t } = e;
-        D([t]);
+        b([t]);
     }
     handleUserUpdate(e) {
         let { user: t } = e;
@@ -302,4 +302,4 @@ class b extends i.A {
         y(t.id);
     }
 }
-let v = new b();
+let v = new D();

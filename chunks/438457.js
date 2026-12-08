@@ -86,7 +86,7 @@ function R(e) {
             questContentRowIndex: L,
             trackGuildAndChannelMetadata: y,
         } = e,
-        D = {
+        b = {
             min_view_time_seconds: m,
             min_viewport_percentage: g,
             triggered_by_status_change: s,
@@ -162,7 +162,7 @@ function R(e) {
             shouldExtendSession: N,
             sourceQuestContent: n,
             properties: {
-                ...D,
+                ...b,
                 metadata_sealed: (0, I.L4)(n, t) ?? null,
                 search_session_id: (0, p.tv)()?.uuid ?? null,
                 traffic_metadata_sealed: (0, I.Gp)(n, t) ?? null,
@@ -179,7 +179,7 @@ function R(e) {
         trackGuildAndChannelMetadata: y,
         shouldExtendSession: N,
         sourceQuestContent: n,
-        properties: { ...D },
+        properties: { ...b },
     });
 }
 function L(e) {

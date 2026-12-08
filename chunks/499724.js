@@ -70,8 +70,8 @@ let N = _.ej.create(),
     R = !1,
     L = !1,
     y = !1,
-    D = 0,
-    b = !1;
+    b = 0,
+    D = !1;
 function v() {
     ((y = !1), (R = !0), (s = void 0), (L = !1));
 }
@@ -81,7 +81,7 @@ function P() {
         !R &&
         null != l &&
         a === l &&
-        i.arm === (b ? "treatment" : "control") &&
+        i.arm === (D ? "treatment" : "control") &&
         i.account_id === h.default.getId() &&
         (null != d || i.declarative_data_version >= (N.versions?.dataVersion ?? 0))
     );
@@ -229,13 +229,13 @@ class V extends u.Ay.PersistedStore {
         return L;
     }
     get isEffectiveSettingsScreenOpen() {
-        return D > 0;
+        return b > 0;
     }
     get effectiveSettingsScreenCount() {
-        return D;
+        return b;
     }
     get isEffectiveTreatment() {
-        return b;
+        return D;
     }
     get effectiveAssignment() {
         return l;
@@ -333,8 +333,8 @@ new V(E.h, {
             (s = void 0),
             (L = !1),
             (y = !1),
-            (D = 0),
-            (b = !1),
+            (b = 0),
+            (D = !1),
             (l = void 0),
             (o = void 0));
     },
@@ -369,16 +369,16 @@ new V(E.h, {
         ((s = void 0), (L = !1), (y = !0));
     },
     EFFECTIVE_NOTIFICATION_SETTINGS_SCREEN_OPEN: () => {
-        D++;
+        b++;
     },
     EFFECTIVE_NOTIFICATION_SETTINGS_SCREEN_CLOSE: () => {
-        D = Math.max(0, D - 1);
+        b = Math.max(0, b - 1);
     },
     EFFECTIVE_NOTIFICATION_SETTINGS_ARM_CHANGE: (e) => {
         let { enabled: t, assignment: n } = e,
             r = null != l && l !== n,
             s = null == n || a !== n,
             o = i?.arm !== (t ? "treatment" : "control");
-        ((b = t), (l = n), (r || s || o) && v());
+        ((D = t), (l = n), (r || s || o) && v());
     },
 });

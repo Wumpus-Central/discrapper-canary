@@ -29,12 +29,12 @@ function N(e) {
     null != r && O(t, r.guild_id ?? r.preview_guild_id ?? null, r.name, n, i);
 }
 function C() {
-    b.clear();
+    D.clear();
 }
 function O(e, t, n, i, g) {
     if (null != g) {
-        if (g <= (b.get(e) ?? 0)) return;
-        b.set(e, g);
+        if (g <= (D.get(e) ?? 0)) return;
+        D.set(e, g);
     }
     if (
         f.A.areTurnNotificationsDisabled() ||
@@ -52,7 +52,7 @@ function O(e, t, n, i, g) {
             (null != S && E.Ay.getSelectedProjectId(S) === e && d.Ay.getChannelId() === m.VV.CONJURE_PROJECT)) &&
         f.A.isWindowFocused()
     ) {
-        T && (0, a.Ak)(R, D);
+        T && (0, a.Ak)(R, b);
         return;
     }
     let N = t ?? (0, h.oX)(y);
@@ -63,12 +63,12 @@ function O(e, t, n, i, g) {
         body: (0, I.Lj)(i),
         route: null == N ? null : p.BVt.CHANNEL(N, m.VV.CONJURE, e),
         sound: T ? R : void 0,
-        volume: D,
+        volume: b,
     });
 }
 let R = "bit_message1",
     L = "message1",
     y = "ConjureChatStore",
-    D = 0.4,
-    b = new Map();
+    b = 0.4,
+    D = new Map();
 n.d(t, {}, { A: T });

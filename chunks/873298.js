@@ -25,8 +25,8 @@ var i,
     R,
     L,
     y = n(852015),
-    D = n(144367),
-    b = n(428420),
+    b = n(144367),
+    D = n(428420),
     v = n(505816),
     P = n(406935),
     M = n(335871),
@@ -216,7 +216,7 @@ class es extends v.G {
             { no: 17, name: "communities", kind: "message", T: () => tE },
             { no: 18, name: "broadcast", kind: "message", T: () => tm },
             { no: 19, name: "clips", kind: "message", T: () => tT },
-            { no: 20, name: "for_later", kind: "message", T: () => tD },
+            { no: 20, name: "for_later", kind: "message", T: () => tb },
             { no: 21, name: "safety_settings", kind: "message", T: () => tL },
             { no: 22, name: "icymi_settings", kind: "message", T: () => tv },
             { no: 23, name: "applications", kind: "message", T: () => tM },
@@ -229,8 +229,8 @@ class es extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -298,7 +298,7 @@ class es extends v.G {
                     r.clips = tT.internalBinaryRead(e, e.uint32(), n, r.clips);
                     break;
                 case 20:
-                    r.forLater = tD.internalBinaryRead(e, e.uint32(), n, r.forLater);
+                    r.forLater = tb.internalBinaryRead(e, e.uint32(), n, r.forLater);
                     break;
                 case 21:
                     r.safetySettings = tL.internalBinaryRead(e, e.uint32(), n, r.safetySettings);
@@ -352,7 +352,7 @@ class es extends v.G {
             e.communities && tE.internalBinaryWrite(e.communities, t.tag(17, y.O0.LengthDelimited).fork(), n).join(),
             e.broadcast && tm.internalBinaryWrite(e.broadcast, t.tag(18, y.O0.LengthDelimited).fork(), n).join(),
             e.clips && tT.internalBinaryWrite(e.clips, t.tag(19, y.O0.LengthDelimited).fork(), n).join(),
-            e.forLater && tD.internalBinaryWrite(e.forLater, t.tag(20, y.O0.LengthDelimited).fork(), n).join(),
+            e.forLater && tb.internalBinaryWrite(e.forLater, t.tag(20, y.O0.LengthDelimited).fork(), n).join(),
             e.safetySettings &&
                 tL.internalBinaryWrite(e.safetySettings, t.tag(21, y.O0.LengthDelimited).fork(), n).join(),
             e.icymiSettings &&
@@ -384,8 +384,8 @@ class eo extends v.G {
     create(e) {
         let t = { currentTab: 0, viewedTutorial: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -428,8 +428,8 @@ class ec extends v.G {
     create(e) {
         let t = { guilds: {} };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -501,8 +501,8 @@ class e_ extends v.G {
             numTimesDismissed: 0,
         };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -594,8 +594,8 @@ class eA extends v.G {
             guildThemeSourcePreference: 0,
         };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -751,8 +751,8 @@ class eh extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -801,8 +801,8 @@ class ep extends v.G {
     create(e) {
         let t = { collapsedInInbox: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -857,8 +857,8 @@ class eg extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -899,8 +899,8 @@ class eS extends v.G {
     create(e) {
         let t = { lastDismissedVersion: 0, lastDismissedAtMs: "0", lastDismissedObjectId: "0", numTimesDismissed: 0 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -971,8 +971,8 @@ class eC extends v.G {
             contextualReferralUpsellDismissalsVersion: "0",
         };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1109,8 +1109,8 @@ class eR extends v.G {
     create(e) {
         let t = { id: "0", assetHash: "" };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1153,8 +1153,8 @@ class ey extends v.G {
     create(e) {
         let t = { useBlur: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1180,11 +1180,11 @@ class ey extends v.G {
         return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eD = new ey();
-class eb extends v.G {
+let eb = new ey();
+class eD extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.VoiceAndVideoSettings", [
-            { no: 1, name: "blur", kind: "message", oneof: "videoBackgroundFilterDesktop", T: () => eD },
+            { no: 1, name: "blur", kind: "message", oneof: "videoBackgroundFilterDesktop", T: () => eb },
             { no: 2, name: "preset_option", kind: "scalar", oneof: "videoBackgroundFilterDesktop", T: 13 },
             { no: 3, name: "custom_asset", kind: "message", oneof: "videoBackgroundFilterDesktop", T: () => eL },
             { no: 5, name: "always_preview_video", kind: "message", T: () => P._t },
@@ -1199,8 +1199,8 @@ class eb extends v.G {
     create(e) {
         let t = { videoBackgroundFilterDesktop: { oneofKind: void 0 } };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1213,7 +1213,7 @@ class eb extends v.G {
                 case 1:
                     r.videoBackgroundFilterDesktop = {
                         oneofKind: "blur",
-                        blur: eD.internalBinaryRead(e, e.uint32(), n, r.videoBackgroundFilterDesktop.blur),
+                        blur: eb.internalBinaryRead(e, e.uint32(), n, r.videoBackgroundFilterDesktop.blur),
                     };
                     break;
                 case 2:
@@ -1273,7 +1273,7 @@ class eb extends v.G {
     }
     internalBinaryWrite(e, t, n) {
         ("blur" === e.videoBackgroundFilterDesktop.oneofKind &&
-            eD
+            eb
                 .internalBinaryWrite(e.videoBackgroundFilterDesktop.blur, t.tag(1, y.O0.LengthDelimited).fork(), n)
                 .join(),
             "presetOption" === e.videoBackgroundFilterDesktop.oneofKind &&
@@ -1305,7 +1305,7 @@ class eb extends v.G {
         return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ev = new eb();
+let ev = new eD();
 class eP extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.ExplicitContentSettings", [
@@ -1332,8 +1332,8 @@ class eP extends v.G {
     create(e) {
         let t = { explicitContentGuilds: 0, explicitContentFriendDm: 0, explicitContentNonFriendDm: 0 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1397,8 +1397,8 @@ class eU extends v.G {
     create(e) {
         let t = { goreContentGuilds: 0, goreContentFriendDm: 0, goreContentNonFriendDm: 0 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1462,8 +1462,8 @@ class eG extends v.G {
     create(e) {
         let t = { selfHarmContentGuilds: 0, selfHarmContentFriendDm: 0, selfHarmContentNonFriendDm: 0 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1512,8 +1512,8 @@ class ek extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1616,8 +1616,8 @@ class eB extends v.G {
             searchProvider: 0,
         };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1930,8 +1930,8 @@ class eH extends v.G {
             customStatusPushNotifications: 0,
         };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -2339,8 +2339,8 @@ class eW extends v.G {
             adTopicOptOuts: [],
         };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -2630,8 +2630,8 @@ class eK extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -2671,8 +2671,8 @@ class ez extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -2726,8 +2726,8 @@ class eq extends v.G {
     create(e) {
         let t = { statusExpiresAtMs: "0" };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -2789,8 +2789,8 @@ class eJ extends v.G {
     create(e) {
         let t = { text: "", emojiId: "0", emojiName: "", expiresAtMs: "0", createdAtMs: "0" };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -2851,8 +2851,8 @@ class e0 extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -2902,8 +2902,8 @@ class e2 extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -2994,8 +2994,8 @@ class e6 extends v.G {
             darkSidebar: !1,
         };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3106,8 +3106,8 @@ class e8 extends v.G {
     create(e) {
         let t = { colors: [], gradientColorStops: [], gradientAngle: 0, baseMix: 0 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3165,8 +3165,8 @@ class e7 extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3217,8 +3217,8 @@ class te extends v.G {
     create(e) {
         let t = { folders: [], guildPositions: [] };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3271,8 +3271,8 @@ class tn extends v.G {
     create(e) {
         let t = { guildIds: [] };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3343,8 +3343,8 @@ class tr extends v.G {
             autoAddJoinedThreadsPerGuild: !1,
         };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3443,8 +3443,8 @@ class ts extends v.G {
     create(e) {
         let t = { nickname: "", type: 0, position: 0, parentId: "0", collapsed: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3506,8 +3506,8 @@ class to extends v.G {
     create(e) {
         let t = { muted: !1, volume: 0, modifiedAt: "0", soundboardMuted: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3559,8 +3559,8 @@ class tc extends v.G {
     create(e) {
         let t = { user: {}, stream: {} };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3655,8 +3655,8 @@ class t_ extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3691,8 +3691,8 @@ class tA extends v.G {
     create(e) {
         let t = { volume: 0 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3729,8 +3729,8 @@ class th extends v.G {
     create(e) {
         let t = { soundId: "0", guildId: "0" };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3776,8 +3776,8 @@ class tp extends v.G {
     create(e) {
         let t = { allowedGuildIds: [], allowedUserIds: [] };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3843,8 +3843,8 @@ class tg extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3882,8 +3882,8 @@ class tS extends v.G {
     create(e) {
         let t = { amount: "0", currency: "" };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3926,8 +3926,8 @@ class tC extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3972,8 +3972,8 @@ class tR extends v.G {
     create(e) {
         let t = { safetySettingsPreset: 0, ignoreProfileSpeedbumpDisabled: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4038,8 +4038,8 @@ class ty extends v.G {
     create(e) {
         let t = { currentTab: 0 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4065,8 +4065,8 @@ class ty extends v.G {
         return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tD = new ty();
-class tb extends v.G {
+let tb = new ty();
+class tD extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.ICYMISettings", [
             { no: 1, name: "feed_generated_at", kind: "scalar", T: 6 },
@@ -4075,8 +4075,8 @@ class tb extends v.G {
     create(e) {
         let t = { feedGeneratedAt: "0" };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4102,7 +4102,7 @@ class tb extends v.G {
         return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tv = new tb();
+let tv = new tD();
 class tP extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.AllApplicationSettings", [
@@ -4112,8 +4112,8 @@ class tP extends v.G {
     create(e) {
         let t = { appSettings: {} };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4176,8 +4176,8 @@ class tU extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4221,8 +4221,8 @@ class tG extends v.G {
     create(e) {
         let t = { allowMobilePush: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4258,8 +4258,8 @@ class tk extends v.G {
     create(e) {
         let t = { disableApplicationActivitySharing: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4293,8 +4293,8 @@ class tB extends v.G {
     create(e) {
         let t = { alwaysDeliver: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4331,8 +4331,8 @@ class tH extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4380,8 +4380,8 @@ class tW extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4433,8 +4433,8 @@ class tK extends v.G {
     create(e) {
         let t = { inAppFeedbackStates: {} };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4496,8 +4496,8 @@ class tz extends v.G {
     create(e) {
         let t = { isUsingOutdatedMobileVersion: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4533,8 +4533,8 @@ class tq extends v.G {
     create(e) {
         let t = { projects: {} };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4597,8 +4597,8 @@ class tJ extends v.G {
     create(e) {
         let t = { muted: !1, sidebarDismissedAt: "0" };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }

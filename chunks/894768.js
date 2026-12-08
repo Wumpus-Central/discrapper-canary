@@ -25,8 +25,8 @@ var i = n(812729),
     R = n(528767),
     L = n(652215);
 let y = !1,
-    D = L.clD.ONLINE,
-    b = L.clD.UNKNOWN,
+    b = L.clD.ONLINE,
+    D = L.clD.UNKNOWN,
     v = 0,
     P = [],
     M = [],
@@ -76,15 +76,15 @@ function H(e) {
     }
 }
 function j() {
-    if (((v = S.A.getIdleSince() ?? 0), (U = S.A.isAFK()), w)) D = b;
-    else if (y) D = L.clD.INVISIBLE;
+    if (((v = S.A.getIdleSince() ?? 0), (U = S.A.isAFK()), w)) b = D;
+    else if (y) b = L.clD.INVISIBLE;
     else {
         let e = p.jP.getSetting();
-        D = e !== L.clD.UNKNOWN ? e : L.clD.ONLINE;
+        b = e !== L.clD.UNKNOWN ? e : L.clD.ONLINE;
     }
-    D === L.clD.ONLINE && v > 0 && (D = L.clD.IDLE);
+    b === L.clD.ONLINE && v > 0 && (b = L.clD.IDLE);
     let e = !1,
-        t = w || D === L.clD.INVISIBLE ? [] : C.A.getActivities().filter(H);
+        t = w || b === L.clD.INVISIBLE ? [] : C.A.getActivities().filter(H);
     r()(P, t) || ((P = t), (M = B(t)), (e = !0));
     let n = R.A.getRemoteActivities();
     G !== n && ((G = n), (e = !0));
@@ -98,7 +98,7 @@ function j() {
             )));
 }
 function W() {
-    ((w = !1), (b = L.clD.UNKNOWN), j(), O.A.setCurrentUserOnConnectionOpen(D, k));
+    ((w = !1), (D = L.clD.UNKNOWN), j(), O.A.setCurrentUserOnConnectionOpen(b, k));
 }
 class Y extends o.Ay.Store {
     static displayName = "SelfPresenceStore";
@@ -106,10 +106,10 @@ class Y extends o.Ay.Store {
         (this.waitFor(E.A, T.A, c.Ay, S.A, N.A, C.A, O.A, R.A, I.A, m.A), this.syncWith([C.A], j));
     }
     getLocalPresence() {
-        return { status: D, since: v, activities: M, afk: U };
+        return { status: b, since: v, activities: M, afk: U };
     }
     getStatus() {
-        return D;
+        return b;
     }
     getActivities() {
         let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
@@ -157,7 +157,7 @@ let K = new Y(d.h, {
     LIBRARY_FETCH_SUCCESS: j,
     LIBRARY_APPLICATION_FLAGS_UPDATE_SUCCESS: j,
     LOGOUT: function () {
-        ((w = !0), (b = D), j());
+        ((w = !0), (D = b), j());
     },
     FORCE_INVISIBLE: function (e) {
         return ((y = e.invisible), j());

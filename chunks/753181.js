@@ -88,8 +88,8 @@ var I = n(419490),
     R = n(877717),
     L = n(24898),
     y = n(544180),
-    D = n(495867),
-    b = n(873985),
+    b = n(495867),
+    D = n(873985),
     v = n(129230),
     P = n(353835),
     M = n(927813),
@@ -397,7 +397,7 @@ class W extends A.A {
                                 this.screenshareFinishedCount,
                             );
                             this.screenshareFinishedCount++;
-                            let { gameName: D, gameId: b, exe: M, distributor: w } = (0, g.wH)(y),
+                            let { gameName: b, gameId: D, exe: M, distributor: w } = (0, g.wH)(y),
                                 G = this.getMediaSessionId(),
                                 x = this.getRTCConnectionId(),
                                 k = (d ?? 0) + (c ?? 0) + (u ?? 0) + (_ ?? 0) + (E ?? 0);
@@ -454,8 +454,8 @@ class W extends A.A {
                                     picker_type_used:
                                         null != this.analyticsContext.nativePickerStyleUsed ? "native" : "internal",
                                     duration: this.analyticsContext.getDuration(),
-                                    share_game_name: D,
-                                    share_game_id: b,
+                                    share_game_name: b,
+                                    share_game_id: D,
                                     share_game_exe: M,
                                     share_game_distributor: w,
                                     hdr_frames_capable: S,
@@ -652,7 +652,7 @@ class W extends A.A {
     getStreamAnalyticsProperties() {
         let { streamRegion: e, streamApplication: t, streamSourceType: n, actionContext: i } = this.analyticsContext,
             { ownerId: r, guildId: a } = this.streamContext,
-            s = b.A.getRegion(D.A.getHostname()),
+            s = D.A.getRegion(b.A.getHostname()),
             { gameName: l, gameId: o, exe: d, distributor: c, sku: u, gameMetadata: _ } = (0, g.wH)(t);
         return {
             channel_id: this.channelId,
@@ -802,7 +802,7 @@ function ea() {
 }
 class es extends o.Ay.Store {
     initialize() {
-        this.waitFor(C.default, L.Ay, D.A, u.Ay);
+        this.waitFor(C.default, L.Ay, b.A, u.Ay);
     }
     static displayName = "StreamRTCConnectionStore";
     getRTCConnections() {
@@ -1003,7 +1003,7 @@ let el = new es(
                               channelId: r,
                               initialLayout: en,
                               analyticsContext: e,
-                              parentMediaSessionId: D.A.getMediaSessionId(),
+                              parentMediaSessionId: b.A.getMediaSessionId(),
                           })),
                           (ei[t] = o));
                   }

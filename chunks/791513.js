@@ -105,24 +105,24 @@ let y = new L(f.h, {
             return (null == C[t] && (C[t] = new Set()), C[t].add(n), N[t].delete(n), !0);
         },
     }),
-    D = new Set();
-class b extends A.Ay.PersistedStore {
+    b = new Set();
+class D extends A.Ay.PersistedStore {
     static displayName = "RecentlyActiveCollapseStore";
     static persistKey = "RecentlyActiveCollapseStore";
     initialize(e) {
-        (D.clear(), e?.guilds.forEach((e) => D.add(e)));
+        (b.clear(), e?.guilds.forEach((e) => b.add(e)));
     }
     isCollapsed(e) {
-        return D.has(e);
+        return b.has(e);
     }
     getState() {
-        return { guilds: D };
+        return { guilds: b };
     }
 }
-let v = new b(f.h, {
+let v = new D(f.h, {
     SET_RECENTLY_ACTIVE_COLLAPSED: function (e) {
         let { guildId: t, collapsed: n } = e;
-        n ? D.add(t) : D.delete(t);
+        n ? b.add(t) : b.delete(t);
     },
 });
 var P = n(395504),

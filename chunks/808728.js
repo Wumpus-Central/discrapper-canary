@@ -25,8 +25,8 @@ let N = "SELECTABLE",
     R = {},
     L = {},
     y = {},
-    D = null,
-    b = {},
+    b = null,
+    D = {},
     v = {
         comparator: -1,
         channel: (0, E.createChannelRecord)({ id: "null", type: S.rbe.GUILD_CATEGORY, name: "Uncategorized" }),
@@ -43,7 +43,7 @@ function G(e, t) {
     return n - i;
 }
 function x() {
-    ((R = {}), (b = {}), (L = {}), (y = {}), null != O && k(O));
+    ((R = {}), (D = {}), (L = {}), (y = {}), null != O && k(O));
 }
 function k(e) {
     var t, n;
@@ -52,7 +52,7 @@ function k(e) {
         s = w(e);
     return (
         (R[e] = s),
-        (b[e] = []),
+        (D[e] = []),
         !(function (e) {
             let { id: t } = e,
                 n = (function (e) {
@@ -82,11 +82,11 @@ function k(e) {
                     E.JT.has(r.type) &&
                         !m.A.can(S.xBc.VIEW_CHANNEL, r) &&
                         !o.A.isChannelGated(r.guild_id, r.id) &&
-                        r.id !== D)
+                        r.id !== b)
                 )
                     return;
                 let a = ((i = r.type), (0, E.tr)(i) ? N : (0, E.ay)(i) ? C : i);
-                (r.type === S.rbe.GUILD_DIRECTORY && (null == b[t] && (b[t] = []), b[t].push(n)),
+                (r.type === S.rbe.GUILD_DIRECTORY && (null == D[t] && (D[t] = []), D[t].push(n)),
                     null != e[a] && e[a].push(n));
             });
         })(s),
@@ -139,7 +139,7 @@ function H(e, t) {
     return a.X8(A.cc({ user: e, context: t, checkElevated: !1 }), S.Lti);
 }
 function j(e, t) {
-    D = t;
+    b = t;
     let n = e?.getGuildId() ?? null;
     return null != n && ((R[n] = void 0), n === O && k(n), !0);
 }
@@ -193,7 +193,7 @@ class Y extends s.Ay.Store {
     }
     getDirectoryChannelIds(e) {
         return (
-            b[e]?.map((e) => {
+            D[e]?.map((e) => {
                 let { channel: t } = e;
                 return t.id;
             }) ?? M
@@ -231,7 +231,7 @@ let K = new Y(l.h, {
         let {
             guild: { id: t },
         } = e;
-        return (delete R[t], delete L[t], delete y[t], delete b[t], !0);
+        return (delete R[t], delete L[t], delete y[t], delete D[t], !0);
     },
     GUILD_MEMBER_UPDATE: function (e) {
         let { guildId: t, user: n } = e;
@@ -256,7 +256,7 @@ let K = new Y(l.h, {
     IMPERSONATE_STOP: V,
     VOICE_CHANNEL_SELECT: function (e) {
         let { channelId: t } = e;
-        return null == t && null != D ? j(h.A.getChannel(D), null) : j(h.A.getChannel(t), t);
+        return null == t && null != b ? j(h.A.getChannel(b), null) : j(h.A.getChannel(t), t);
     },
     VOICE_CHANNEL_STATUS_UPDATE: function (e) {
         let t = h.A.getBasicChannel(e.id);

@@ -30,8 +30,8 @@ let I = "default",
     R = new WeakMap(),
     L = new Map(),
     y = new Map(),
-    D = new Map(),
     b = new Map(),
+    D = new Map(),
     v = new Map(),
     P = [],
     M = null,
@@ -279,15 +279,15 @@ class J extends r.Ay.DeviceSettingsStore {
         ((M = e), this.emitChange());
     }
     getGameClipIds(e) {
-        let t = null != e ? D.get(e.pid) : null;
+        let t = null != e ? b.get(e.pid) : null;
         if (null == t || t.dismissed) return P;
-        let n = b.get(t.game.pid);
+        let n = D.get(t.game.pid);
         if (n?.revision === O) return n.clipIds;
         let i = z(t.game),
             r = Object.values(m)
                 .filter((e) => i.includes(e.applicationId) && (L.get(e.id) ?? 0) > t.after)
                 .map((e) => e.id);
-        return (b.set(t.game.pid, { revision: O, clipIds: r }), r);
+        return (D.set(t.game.pid, { revision: O, clipIds: r }), r);
     }
     devSetGameClips(e, t) {
         a.h.dispatch({ type: "CLIPS_DEV_SET_GAME_CLIPS", game: e, clips: t });
@@ -358,19 +358,19 @@ let Z = new J(a.h, {
         },
         CLIPS_DEV_SET_GAME_CLIPS: function (e) {
             let { game: t, clips: n } = e;
-            for (let e of (D.set(t.pid, {
-                ...D.get(t.pid),
+            for (let e of (b.set(t.pid, {
+                ...b.get(t.pid),
                 dismissed: !1,
-                after: D.get(t.pid)?.after ?? X(t),
+                after: b.get(t.pid)?.after ?? X(t),
                 game: t,
             }),
-            b.delete(t.pid),
+            D.delete(t.pid),
             n))
                 L.has(e.id) || L.set(e.id, ++O);
         },
         CLIPS_DISMISS_QUICK_BAR: function (e) {
             let { pid: t } = e,
-                n = D.get(t);
+                n = b.get(t);
             if (null == n || n.dismissed) return !1;
             n.dismissed = !0;
         },
@@ -525,16 +525,16 @@ let Z = new J(a.h, {
         },
         RUNNING_GAMES_CHANGE: function (e) {
             let { games: t, added: n } = e;
-            b.clear();
+            D.clear();
             let i = v;
-            for (let [e, n] of ((v = new Map()), D))
+            for (let [e, n] of ((v = new Map()), b))
                 if (!t.some((t) => t.pid === e)) {
                     for (let e of z(n.game)) y.set(e, ++O);
-                    (v.set(e, n), D.delete(e));
+                    (v.set(e, n), b.delete(e));
                 }
             for (let e of t) {
-                let t = D.get(e.pid) ?? i.get(e.pid) ?? { after: X(e), game: e };
-                ((t.game = e), D.set(e.pid, t));
+                let t = b.get(e.pid) ?? i.get(e.pid) ?? { after: X(e), game: e };
+                ((t.game = e), b.set(e.pid, t));
             }
             n.length > 0 && (Y.clipsEducationState.numberOfGamesLaunchedSinceDismissal += 1);
         },
@@ -582,8 +582,8 @@ let Z = new J(a.h, {
             return t;
         },
         LOGOUT: function () {
-            (D.clear(),
-                b.clear(),
+            (b.clear(),
+                D.clear(),
                 v.clear(),
                 y.clear(),
                 L.clear(),

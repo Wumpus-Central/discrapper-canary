@@ -149,7 +149,7 @@ class y extends l.Ay.Store {
         return E;
     }
 }
-let D = new y(o.h, {
+let b = new y(o.h, {
     CONNECTION_OPEN: function (e) {
         let { user: t, sessionId: n } = e,
             a = null != i && i !== t.id;
@@ -202,4 +202,4 @@ let D = new y(o.h, {
         T[`${t}:${n}`] = i;
     },
 });
-n.d(t, {}, { A: D });
+n.d(t, {}, { A: b });

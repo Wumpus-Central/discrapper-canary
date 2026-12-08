@@ -73,12 +73,12 @@ n.d(
                     applicationAllowedForUser: R,
                     applicationAllowedForChannel: L,
                     isGuildInstalled: y,
-                    isUserInstalled: D,
-                    commandBotId: b,
+                    isUserInstalled: b,
+                    commandBotId: D,
                 } = n;
             if (!r.includes(e.type)) return 2;
             if ((e.nsfw || (0, d.A)(e.applicationId)) && !c) return 1;
-            let v = null != i ? (0, f.ud)(i, b) : void 0;
+            let v = null != i ? (0, f.ud)(i, D) : void 0;
             if (null != e.contexts) {
                 if (null != v && !e.contexts.includes(v)) return 4;
             } else if (
@@ -92,7 +92,7 @@ n.d(
             }
             if (e.applicationId === h.Ik.BUILT_IN) return 0;
             let P = null != i ? (0, f.wz)(i) : void 0;
-            if (null == P || l.zy(p, I.xBc.ADMINISTRATOR) || (D && e.integration_types?.includes(s.b.USER_INSTALL)))
+            if (null == P || l.zy(p, I.xBc.ADMINISTRATOR) || (b && e.integration_types?.includes(s.b.USER_INSTALL)))
                 return 0;
             if ((!C || !O) && y && (null == e.integration_types || e.integration_types.includes(s.b.GUILD_INSTALL)))
                 return 5;

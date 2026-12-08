@@ -13,15 +13,15 @@ var n = t(477900),
     x = t(488995),
     m = t(650583),
     f = t(792996),
-    j = t(506022);
-function p(e) {
+    p = t(506022);
+function j(e) {
     let { id: l, label: t, selected: r, handleTransition: s, onKeyDown: c, ...o } = e;
     return (0, n.jsx)(i.A.Title, {
         ...o,
         onClick: () => s(l),
         onKeyDown: c,
-        wrapperClassName: j.Vn,
-        className: a()(j.Mf, { [j.wH]: r }),
+        wrapperClassName: p.Vn,
+        className: a()(p.Mf, { [p.wH]: r }),
         role: "tab",
         "aria-selected": r,
         tabIndex: r ? 0 : -1,
@@ -45,8 +45,8 @@ function v(e) {
                 ...e,
                 ref: m,
                 onKeyDown: h,
-                wrapperClassName: j.Vn,
-                className: a()(j.Mf, j.OS, { [j.wH]: u }),
+                wrapperClassName: p.Vn,
+                className: a()(p.Mf, p.OS, { [p.wH]: u }),
                 id: x.dO.MORE,
                 "aria-label": f.intl.string(f.t["UKOtz+"]),
                 role: "tab",
@@ -73,9 +73,9 @@ function g(e) {
             itemWidthsRef: C,
         } = (0, u.Wv)({ items: s, itemGapPx: 24, maxLines: 1, containerWidth: o }),
         S = r.useMemo(() => s.slice(0, x + 1), [x, s]),
-        T = r.useMemo(() => s.slice(x + 1), [x, s]),
-        k = r.useRef(null),
-        w = r.useCallback(
+        A = r.useMemo(() => s.slice(x + 1), [x, s]),
+        R = r.useRef(null),
+        T = r.useCallback(
             (e) => {
                 let l = e.contentRect.width;
                 if (null == l || b.current === l) return;
@@ -85,9 +85,9 @@ function g(e) {
             },
             [C, c],
         );
-    (0, h.g)(k, w);
-    let A = 0 !== o,
-        R = T.some((e) => e.id === t),
+    (0, h.g)(R, T);
+    let k = 0 !== o,
+        w = A.some((e) => e.id === t),
         N = r.useCallback((e) => {
             let l,
                 t = e.currentTarget,
@@ -118,11 +118,11 @@ function g(e) {
             }
         }, []);
     return (0, n.jsxs)("div", {
-        className: a()(j.kL, l),
-        ref: k,
+        className: a()(p.kL, l),
+        ref: R,
         children: [
             (0, n.jsxs)("div", {
-                className: j.Kk,
+                className: p.Kk,
                 "aria-hidden": !0,
                 children: [
                     s.map((e, l) =>
@@ -132,7 +132,7 @@ function g(e) {
                                 index: l,
                                 onItemLayout: f,
                                 children: (0, n.jsx)(
-                                    p,
+                                    j,
                                     { id: e.id, label: e.label, selected: t === e.id, handleTransition: i },
                                     e.id,
                                 ),
@@ -142,24 +142,24 @@ function g(e) {
                     ),
                     (0, n.jsx)("div", {
                         ref: g,
-                        children: (0, n.jsx)(v, { tabs: T, onTabSelect: i, selectedTab: t, selected: R }),
+                        children: (0, n.jsx)(v, { tabs: A, onTabSelect: i, selectedTab: t, selected: w }),
                     }),
                 ],
             }),
-            A &&
+            k &&
                 (0, n.jsxs)("div", {
-                    className: j.vR,
+                    className: p.vR,
                     role: "tablist",
                     children: [
                         S.map((e) =>
                             (0, n.jsx)(
-                                p,
+                                j,
                                 { id: e.id, label: e.label, selected: t === e.id, handleTransition: i, onKeyDown: N },
                                 e.id,
                             ),
                         ),
-                        0 !== T.length
-                            ? (0, n.jsx)(v, { tabs: T, onTabSelect: i, selectedTab: t, selected: R, onKeyDown: N })
+                        0 !== A.length
+                            ? (0, n.jsx)(v, { tabs: A, onTabSelect: i, selectedTab: t, selected: w, onKeyDown: N })
                             : null,
                     ],
                 }),

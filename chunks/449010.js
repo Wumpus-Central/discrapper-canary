@@ -1,9 +1,9 @@
 (n.d(t, {
     WM: () => er,
-    UA: () => eD,
+    UA: () => eb,
     Yb: () => ec,
     lk: () => ed,
-    Zb: () => eb,
+    Zb: () => eD,
     g5: () => eo,
     Oy: () => ea,
     HA: () => eh,
@@ -62,8 +62,8 @@ var s = n(517846),
     R = n(711014),
     L = n(129230),
     y = n(927813),
-    D = n(856383),
-    b = n(499785),
+    b = n(856383),
+    D = n(499785),
     v = n(789999),
     P = n(322683),
     M = n(652215);
@@ -245,7 +245,7 @@ function V(e) {
                           if (!(0, B.s2)(t)) return;
                           return { rewardQuest: (0, B.rO)(t) };
                       } catch (e) {
-                          D.A.captureException(e, { tags: { app_context: "quests" } });
+                          b.A.captureException(e, { tags: { app_context: "quests" } });
                           return;
                       }
                   })(i.quest_series)
@@ -324,7 +324,7 @@ async function en() {
             _ = s.map((e) => e.id),
             E = c.filter((e) => !_.includes(e)),
             A = e.filter((e) => !_.includes(e));
-        D.A.addBreadcrumb({
+        b.A.addBreadcrumb({
             category: "quests.fetch",
             message: "fetchCurrentQuests completed",
             data: {
@@ -360,7 +360,7 @@ async function ei(e) {
         executableFingerprint: l,
     } = e;
     try {
-        let e = await b.A.post({
+        let e = await D.A.post({
             url: M.Rsh.QUESTS_HEARTBEAT(t),
             body: { stream_key: n, application_id: i, terminal: a, executable_path: s, executable_fingerprint: l },
             trackedActionData: {
@@ -563,17 +563,17 @@ async function em(e, t) {
                     context: { connection_type: O.A.getType() },
                 })
             ).body,
-            D =
+            b =
                 e === j.p9.MOBILE_HOME_DOCK_AREA ||
                 (e === j.p9.DESKTOP_ACCOUNT_PANEL_AREA &&
                     Y.w.getConfig({ location: "QuestActionCreators.fetchQuestToDeliver" }).enabled),
-            b = y.creative?.creative_type !== a.p.BOUNTY || D ? y.creative : null,
+            D = y.creative?.creative_type !== a.p.BOUNTY || b ? y.creative : null,
             v = null,
             P = null;
-        if (null != b)
-            switch (b.creative_type) {
+        if (null != D)
+            switch (D.creative_type) {
                 case a.p.QUEST: {
-                    let e = b.creative_content,
+                    let e = D.creative_content,
                         t = e.id,
                         i = y.user_status,
                         r = null != i && i.quest_id !== t;
@@ -594,10 +594,10 @@ async function em(e, t) {
                 }
                 case a.p.BOUNTY:
                 case a.p.PLAYABLE:
-                    v = (0, E.Y)(b);
+                    v = (0, E.Y)(D);
                     break;
                 case a.p.NO_FILL:
-                    P = b.creative_content?.ad_content_id ?? null;
+                    P = D.creative_content?.ad_content_id ?? null;
             }
         else {
             let e = y.quest;
@@ -608,7 +608,7 @@ async function em(e, t) {
             questWithUserStatus: d,
             quest: s,
             creative: v,
-            isNoFill: b?.creative_type === a.p.NO_FILL,
+            isNoFill: D?.creative_type === a.p.NO_FILL,
             noFillAdContentId: P,
             adDecisionData: {
                 ad_id: y.ad_identifiers?.ad_id,
@@ -697,7 +697,7 @@ async function eg(e, t, n) {
     }
 }
 async function eT(e, t) {
-    await b.A.post({
+    await D.A.post({
         url: M.Rsh.QUESTS_VIDEO_PROGRESS(e),
         body: { timestamp: t },
         trackedActionData: {
@@ -827,7 +827,7 @@ async function eL(e) {
     }
 }
 let ey = new Map();
-async function eD(e, t, n, i) {
+async function eb(e, t, n, i) {
     if (null == i) {
         let i = es.get(e);
         if (null != i) return i;
@@ -918,7 +918,7 @@ async function eD(e, t, n, i) {
     if (r.errors.length > 0) throw Error("Failed to claim quest series reward");
     return r;
 }
-function eb(e) {
+function eD(e) {
     o.h.dispatch({ type: "UNENROLLED_ACTIVITY_QUEST_DISMISS", questId: e });
 }
 function ev(e, t) {

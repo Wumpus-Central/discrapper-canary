@@ -39,7 +39,7 @@ function y() {
     let e = l.Ay.getVoiceChannelId();
     null != e && (m.delete(e), (p[e] = p[e] ?? !0));
 }
-class D extends i.Ay.PersistedStore {
+class b extends i.Ay.PersistedStore {
     static displayName = "GuildRoomStore";
     static persistKey = "GuildRoomStore";
     initialize(e) {
@@ -87,7 +87,7 @@ class D extends i.Ay.PersistedStore {
         return T;
     }
 }
-let b = new D(r.h, {
+let D = new b(r.h, {
     GUILD_ROOM_CONNECT: function (e) {
         let { room: t, guildId: n } = e,
             { users: i, objects: r, ...a } = t;
@@ -208,4 +208,4 @@ let b = new D(r.h, {
         T = t;
     },
 });
-n.d(t, {}, { A: b, i: c });
+n.d(t, {}, { A: D, i: c });

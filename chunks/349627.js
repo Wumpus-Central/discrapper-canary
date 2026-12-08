@@ -67,11 +67,11 @@ function o(e, t) {
         throw (i(e), t);
     }
 }
-function u(e, t) {
+function c(e, t) {
     let n = o(e, t);
     return (i(e), n);
 }
-function c(e, t) {
+function u(e, t) {
     return null == t
         ? e
         : new Promise((n, r) => {
@@ -148,14 +148,14 @@ __OVERLAY__ ||
                             for (let t = 1; ; t++) {
                                 i(b);
                                 try {
-                                    return await c(Promise.resolve(e(t)), b);
+                                    return await u(Promise.resolve(e(t)), b);
                                 } catch (h) {
-                                    let e = null == a || u(b, () => a(h, t));
+                                    let e = null == a || c(b, () => a(h, t));
                                     if ((i(b), !e || t >= n)) throw h;
-                                    let r = u(b, () => d(t)),
-                                        g = u(b, () => s?.(h)),
+                                    let r = c(b, () => d(t)),
+                                        g = c(b, () => s?.(h)),
                                         w = null != g && Number.isFinite(g) && g > r ? g : r;
-                                    (u(b, () => l?.(h, { attempt: t, delayMs: w })),
+                                    (c(b, () => l?.(h, { attempt: t, delayMs: w })),
                                         await (function (e, t) {
                                             return new Promise(
                                                 null == t
@@ -172,7 +172,7 @@ __OVERLAY__ ||
                                                       },
                                             );
                                         })(w, b),
-                                        null != f && (await c(Promise.resolve(o(b, () => f(h, t))), b)));
+                                        null != f && (await u(Promise.resolve(o(b, () => f(h, t))), b)));
                                 }
                             }
                         })(

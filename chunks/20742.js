@@ -103,11 +103,11 @@ function N(e) {
         } = e,
         { headingId: L } = (0, I.k)(),
         y = null != t,
-        D = (0, _.Oy)(n),
-        b =
+        b = (0, _.Oy)(n),
+        D =
             null != n &&
             (0, i.jsx)("div", {
-                className: s()(p.headerGraphic, { [p.headerGraphicAnimated]: D }),
+                className: s()(p.headerGraphic, { [p.headerGraphicAnimated]: b }),
                 children: (0, i.jsx)("div", {
                     className: p.headerGraphicContainer,
                     children: (0, i.jsx)(u.v, { ...n }),
@@ -127,7 +127,7 @@ function N(e) {
             align: "center",
             children: [v, (0, i.jsx)(C, { badge: r, position: a })],
         }));
-    let P = null != n ? b : v,
+    let P = null != n ? D : v,
         M = (0, i.jsx)("header", {
             className: s()(p.section, p.header, { [p.headerCentered]: h }),
             children: (0, i.jsxs)(f.B, {
@@ -135,7 +135,7 @@ function N(e) {
                 children: [
                     (0, i.jsx)("div", {
                         className: p.headerLayout,
-                        children: (0, i.jsx)(h ? (D ? T : S) : g, {
+                        children: (0, i.jsx)(h ? (b ? T : S) : g, {
                             leading: m,
                             trailing: N,
                             hasGradient: y,

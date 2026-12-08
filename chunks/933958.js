@@ -59,8 +59,8 @@ class L {
     }
 }
 let y = new Map(),
-    D = new Map(),
     b = new Map(),
+    D = new Map(),
     v = new Map();
 function P(e, t) {
     return `${t}:${e}`;
@@ -108,7 +108,7 @@ function z(e) {
         T = (0, h.Ay)(r);
     if (null == T) return;
     let C = (0, p.H)(E),
-        R = 0 === (null != C ? (b.get(C)?.getItems("all") ?? O) : O).length,
+        R = 0 === (null != C ? (D.get(C)?.getItems("all") ?? O) : O).length,
         L = (v.get(E.id)?.getItems("all") ?? O).find((e) => e.applicationId === r),
         U = f.map((e) => e.userId),
         w = o.default.getId(),
@@ -158,10 +158,10 @@ function z(e) {
                           R = (0, h.Ay)(t),
                           L = o.default.getSessionId();
                       if (null == R || null == L || y.get(t)?.location.id === s.id) return;
-                      let D = (0, p.H)(s),
-                          b = d.A.getChannel(D),
-                          v = b?.getGuildId();
-                      if (null == u.default.getCurrentUser() || (null == v && !b?.isPrivate())) return;
+                      let b = (0, p.H)(s),
+                          D = d.A.getChannel(b),
+                          v = D?.getGuildId();
+                      if (null == u.default.getCurrentUser() || (null == v && !D?.isPrivate())) return;
                       i = s;
                       let P = {
                           applicationId: t,
@@ -192,7 +192,7 @@ function z(e) {
                           ? (H = S.Gd.DISCONNECTED)
                           : M
                             ? ((H = S.Gd.ACTIVITY_POPOUT_WINDOW), a.h.dispatch({ type: "ACTIVITY_POPOUT_WINDOW_OPEN" }))
-                            : (H = D !== c.Ay.getChannelId() || (0, g.A)(D) ? S.Gd.PIP : S.Gd.PANEL),
+                            : (H = b !== c.Ay.getChannelId() || (0, g.A)(b) ? S.Gd.PIP : S.Gd.PANEL),
                           V.set(
                               (function (e, t) {
                                   return `${e}:${t}`;
@@ -216,7 +216,7 @@ function z(e) {
               Q({ channelId: C ?? null, applicationId: r })),
         (t = U.length > 0 ? W : null),
         K(v, E.id).upsert(r, E.id, t),
-        null != (n = (0, p.H)(E)) && (K(b, n).upsert(r, E.id, t), K(D, Y((0, p.D)(E))).upsert(r, E.id, t)));
+        null != (n = (0, p.H)(E)) && (K(D, n).upsert(r, E.id, t), K(b, Y((0, p.D)(E))).upsert(r, E.id, t)));
 }
 function X(e) {
     e.activity_instances?.forEach((e) => {
@@ -277,19 +277,19 @@ class J extends r.Ay.PersistedStore {
         return y;
     }
     getEmbeddedActivitiesForGuild(e) {
-        return D.get(e)?.getItems("visible") ?? O;
+        return b.get(e)?.getItems("visible") ?? O;
     }
     getEmbeddedActivitiesForChannel(e) {
-        return b.get(e)?.getItems("visible") ?? O;
+        return D.get(e)?.getItems("visible") ?? O;
     }
     getEmbeddedActivitiesForLocation(e) {
         return v.get(e.id)?.getItems("visible") ?? O;
     }
     getEmbeddedActivitiesForGuildIncludingHidden(e) {
-        return D.get(e)?.getItems("all") ?? O;
+        return b.get(e)?.getItems("all") ?? O;
     }
     getEmbeddedActivitiesForChannelIncludingHidden(e) {
-        return b.get(e)?.getItems("all") ?? O;
+        return D.get(e)?.getItems("all") ?? O;
     }
     getEmbeddedActivitiesForLocationIncludingHidden(e) {
         return v.get(e.id)?.getItems("all") ?? O;
@@ -297,7 +297,7 @@ class J extends r.Ay.PersistedStore {
     getEmbeddedActivitiesByChannel() {
         let e = new Map();
         return (
-            b.forEach((t, n) => {
+            D.forEach((t, n) => {
                 let i = t.getItems("visible");
                 i.length > 0 && e.set(n, i);
             }),
@@ -389,7 +389,7 @@ let Z = new J(a.h, {
     },
     CONNECTION_OPEN_SUPPLEMENTAL: function (e) {
         let { guilds: t } = e;
-        (b.clear(), D.clear(), v.clear(), t.forEach((e) => X(e)));
+        (D.clear(), b.clear(), v.clear(), t.forEach((e) => X(e)));
         let n = o.default.getId();
         for (let e of Array.from(y.values()))
             Z.getEmbeddedActivitiesForLocationIncludingHidden(e.location).some(
@@ -402,11 +402,11 @@ let Z = new J(a.h, {
     },
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e,
-            n = b.get(t.id),
+            n = D.get(t.id),
             i = n?.getItems("all") ?? O;
-        b.delete(t.id);
+        D.delete(t.id);
         let r = Y(t.guild_id),
-            a = D.get(r);
+            a = b.get(r);
         (a?.removeWhere((e) => (0, p.H)(e.location) === t.id),
             i.forEach((e) => {
                 v.delete(e.location.id);

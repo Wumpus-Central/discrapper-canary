@@ -461,13 +461,13 @@ let N = r.memo(function (e) {
         y = r.useCallback(() => {
             O(!1);
         }, []),
-        D = r.useCallback(
+        b = r.useCallback(
             (e, t) => {
                 u?.(t);
             },
             [u],
         ),
-        b = r.useMemo(() => n.some((e) => e.component === _.o1q.ACTIVITY), [n]),
+        D = r.useMemo(() => n.some((e) => e.component === _.o1q.ACTIVITY), [n]),
         v = r.useMemo(() => n.some((e) => e.component === _.o1q.FRAME), [n]);
     return null == t
         ? (0, i.jsx)(A.Ay, { children: (0, i.jsx)("div", { className: h._I }) })
@@ -481,7 +481,7 @@ let N = r.memo(function (e) {
                       hidden: t.hidden,
                       onMove: d,
                       onResize: c,
-                      onHeightChange: D,
+                      onHeightChange: b,
                       onDragStart: L,
                       onDragEnd: y,
                       maxX: l,
@@ -494,7 +494,7 @@ let N = r.memo(function (e) {
                       edgeOffsetLeft: I.left,
                       edgeOffsetRight: I.right,
                       roundCorners: m,
-                      resizeConfig: b || v ? void 0 : g,
+                      resizeConfig: D || v ? void 0 : g,
                       children: R,
                   }),
               }),
