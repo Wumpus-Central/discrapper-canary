@@ -28,7 +28,7 @@ n.d(t, {
     qg: () => A,
     IS: () => M,
 });
-var o = n(528122);
+var o = n(374376);
 function a() {
     return {
         __proto__: null,
@@ -173,7 +173,7 @@ function O() {
                           : console.warn(
                                 "using deprecated parameters for the initialization function; pass a single object instead",
                             )),
-                      void 0 === e && (e = new URL(n(47355), n.b)));
+                      void 0 === e && (e = new URL(n(609218), n.b)));
                   let t = a();
                   ("string" == typeof e ||
                       ("function" == typeof Request && e instanceof Request) ||

@@ -1,6 +1,6 @@
 n.d(t, { i: () => o });
-let r = new URL(n(47355), n.b),
-    i = new URL(n(338525), n.b);
+let r = new URL(n(609218), n.b),
+    i = new URL(n(186558), n.b);
 async function o() {
     let e = (await (async () =>
         WebAssembly.validate(
