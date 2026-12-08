@@ -1,4 +1,4 @@
-n.d(t, { kA: () => _, x9: () => h, t6: () => f, PI: () => E, WT: () => g, _t: () => S });
+n.d(t, { kA: () => _, x9: () => h, WT: () => f, _t: () => g });
 var r = n(582128),
     s = n(855986),
     i = n(73153),
@@ -53,23 +53,10 @@ function _(e, t, n) {
         i.h.dispatch({ type: "CONJURE_HOST_APPROVALS_SET", projectId: e, asks: n });
     }
 }
-function f(e, t) {
-    return (0, o.b4)(e, "allowed hosts", (e) => e.sendHostAccess({ type: "set_host_access", remove_host: t }));
-}
-function g(e) {
+function f(e) {
     return (0, s.bG)([p], () => p.getApprovals(e), [e]);
 }
-function E(e) {
-    return (0, s.bG)(
-        [p],
-        () => {
-            let t = p.getAccess(e);
-            return t?.requireApproval === !0 ? t.allowedHosts : null;
-        },
-        [e],
-    );
-}
-function S(e) {
+function g(e) {
     return (function (e, t) {
         let [n, s] = r.useState(null);
         null != n && n === e && s(null);

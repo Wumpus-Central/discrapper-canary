@@ -7,9 +7,10 @@ class o extends r.Ay.Store {
     }
 }
 let l = new o(s.h, {
-    CONJURE_MODEL_SETTINGS_SET: function (e) {
-        let { projectId: t, tierSettings: n, tiers: r, choices: s } = e;
-        i.set(t, { tierSettings: n, tiers: r, choices: s });
-    },
-});
-n.d(t, {}, { A: l });
+        CONJURE_MODEL_SETTINGS_SET: function (e) {
+            let { projectId: t, tierSettings: n, tiers: r, choices: s } = e;
+            i.set(t, { tierSettings: n, tiers: r, choices: s });
+        },
+    }),
+    a = 221552 == n.j ? l : null;
+n.d(t, {}, { A: a });
