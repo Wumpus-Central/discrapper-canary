@@ -1,29 +1,28 @@
 var i = n(477900),
     l = n(582128),
-    s = n(866665),
-    r = n(408278),
-    a = n(663341),
-    o = n(149468),
-    c = n(644508),
-    u = n(824832),
-    d = n(267102),
-    m = n(652215),
-    f = n(792996),
-    h = n(603109);
-function g(e) {
+    s = n(663341),
+    r = n(149468),
+    a = n(644508),
+    o = n(58736),
+    c = n(824832),
+    u = n(267102),
+    d = n(652215),
+    m = n(792996),
+    f = n(603109);
+function h(e) {
     let { channel: t, closePopout: n } = e,
         s = l.useRef(null),
-        r = l.useRef(0),
-        [a, f] = l.useState(!1),
+        o = l.useRef(0),
+        [m, h] = l.useState(!1),
         [g, E] = l.useState(!1),
-        I = (0, d.Us)() === m.BRT.OVERLAY,
-        p = g || a,
+        I = (0, u.Us)() === d.BRT.OVERLAY,
+        p = g || m,
         A = l.useCallback(() => {
-            (o.Ay.trackWithMetadata(m.HAw.EXPRESSION_PICKER_ADD_EMOJI_CLICKED, {
+            (r.Ay.trackWithMetadata(d.HAw.EXPRESSION_PICKER_ADD_EMOJI_CLICKED, {
                 guild_id: t?.guild_id ?? null,
                 channel_id: t?.id ?? null,
-                location_section: m.JJy.EXPRESSION_PICKER,
-                location_page: t?.guild_id != null ? m.liQ.GUILD_CHANNEL : m.liQ.DM_CHANNEL,
+                location_section: d.JJy.EXPRESSION_PICKER,
+                location_page: t?.guild_id != null ? d.liQ.GUILD_CHANNEL : d.liQ.DM_CHANNEL,
             }),
                 s.current?.activateUploadDialogue());
         }, [t]),
@@ -31,22 +30,22 @@ function g(e) {
             async (e, i, l) => {
                 (E(!0),
                     n(),
-                    await (0, c.f)({
+                    await (0, a.f)({
                         userImage: { data: e, file: i, image: l },
                         guildId: t?.guild_id ?? null,
                         analyticsLocation: {
-                            section: m.JJy.EXPRESSION_PICKER,
-                            page: t?.guild_id != null ? m.liQ.GUILD_CHANNEL : m.liQ.DM_CHANNEL,
+                            section: d.JJy.EXPRESSION_PICKER,
+                            page: t?.guild_id != null ? d.liQ.GUILD_CHANNEL : d.liQ.DM_CHANNEL,
                         },
                     }),
-                    (r.current += 1),
+                    (o.current += 1),
                     E(!1));
             },
             [t, n],
         ),
         y = (0, i.jsx)("div", {
-            className: h.F,
-            children: (0, i.jsx)(u.Ay, { ref: s, onChange: x, setLoading: f, disabled: p }, r.current),
+            className: f.F,
+            children: (0, i.jsx)(c.Ay, { ref: s, onChange: x, setLoading: h, disabled: p }, o.current),
         });
     return { openFilePicker: A, loading: p, isOverlay: I, fileInput: y };
 }
@@ -56,26 +55,22 @@ n.d(
     {
         A: function (e) {
             let { channel: t, closePopout: n } = e,
-                { openFilePicker: l, loading: o, isOverlay: c, fileInput: u } = g({ channel: t, closePopout: n });
+                { openFilePicker: l, loading: r, isOverlay: a, fileInput: c } = h({ channel: t, closePopout: n }),
+                u = a ? m.intl.string(m.t.RMbedC) : m.intl.string(m.t.iMJO37);
             return (0, i.jsxs)(i.Fragment, {
                 children: [
-                    (0, i.jsx)(s.m, {
-                        asContainer: !0,
-                        ariaHidden: !c,
-                        text: c ? f.intl.string(f.t.RMbedC) : f.intl.string(f.t.iMJO37),
-                        children: (0, i.jsx)(r.K, {
-                            icon: a.PlusLargeIcon,
-                            variant: "icon-only",
-                            size: "sm",
-                            "aria-label": f.intl.string(f.t.iMJO37),
-                            onClick: l,
-                            disabled: o || c,
-                        }),
+                    (0, i.jsx)(o.Ay.Icon, {
+                        icon: s.PlusLargeIcon,
+                        onClick: l,
+                        disabled: r || a,
+                        tooltip: u,
+                        tooltipPosition: "top",
+                        "aria-label": u,
                     }),
-                    u,
+                    c,
                 ],
             });
         },
-        a: g,
+        a: h,
     },
 );

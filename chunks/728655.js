@@ -1,19 +1,19 @@
-n.d(t, { A: () => P });
+n.d(t, { A: () => M });
 var i = n(477900),
     l = n(582128),
     s = n(265872),
-    r = n(866665),
-    a = n(408278),
-    o = n(783977),
-    c = n(855986),
-    u = n(393001),
-    d = n(916099),
-    m = n(175841),
-    f = n(555704),
-    h = n(406810),
-    g = n(48507),
-    E = n(165862),
-    I = n(477782),
+    r = n(783977),
+    a = n(58736),
+    o = n(855986),
+    c = n(393001),
+    u = n(916099),
+    d = n(175841),
+    m = n(555704),
+    f = n(406810),
+    h = n(48507),
+    g = n(165862),
+    E = n(477782),
+    I = n(140735),
     p = n(554375),
     A = n(817281),
     x = n(4703),
@@ -25,72 +25,73 @@ var i = n(477900),
     S = n(522174),
     b = n(792996),
     v = n(549312);
-let O = u.A.convert.fromCodePoint("1f44b"),
+let O = c.A.convert.fromCodePoint("1f44b"),
     R = [
-        { order: C.h.DEFAULT, label: b.t.bBvAEH, icon: d.ListBulletsIcon },
-        { order: C.h.NEWEST, label: S.default.L7XfA6, icon: m.SparklesIcon },
-        { order: C.h.FREQUENT, label: S.default.rt73eS, icon: f.AnalyticsIcon },
-        { order: C.h.RECENT, label: S.default["+ARzoH"], icon: h.ClockIcon },
-        { order: C.h.ALPHABETICAL, label: S.default.LzorWu, icon: g.LettersIcon },
+        { order: C.h.DEFAULT, label: b.t.bBvAEH, icon: u.ListBulletsIcon },
+        { order: C.h.NEWEST, label: S.default.L7XfA6, icon: d.SparklesIcon },
+        { order: C.h.FREQUENT, label: S.default.rt73eS, icon: m.AnalyticsIcon },
+        { order: C.h.RECENT, label: S.default["+ARzoH"], icon: f.ClockIcon },
+        { order: C.h.ALPHABETICAL, label: S.default.LzorWu, icon: h.LettersIcon },
     ];
 function T(e) {
     return N.Ay.getURL(O + e);
 }
-function L(e) {
+function k(e) {
     let { surrogate: t } = e;
     return (0, i.jsx)("img", { "aria-hidden": !0, alt: "", className: v.N, src: T(t) });
 }
-function k(e) {
+function L(e) {
     let { onClose: t, options: n } = e,
         l = "sticker" === n.type || n.showSortOptions,
         s = "emoji" === n.type,
-        r = (0, c.bG)([y.Ay], () => y.Ay.diversitySurrogate),
-        a = (0, c.bG)([_.Ay], () => _.Ay.emojiPickerSortOrder);
-    return (0, i.jsx)(E.W, {
+        r = (0, o.bG)([y.Ay], () => y.Ay.diversitySurrogate),
+        a = (0, o.bG)([_.Ay], () => _.Ay.emojiPickerSortOrder);
+    return (0, i.jsxs)(g.W, {
         navId: "expression-picker-options",
         onClose: t,
         onSelect: void 0,
         "aria-label": b.intl.string(b.t["+1H47t"]),
-        children: (0, i.jsxs)(I.rX, {
-            children: [
-                l
-                    ? (0, i.jsx)(I.Dr, {
-                          id: "sort-by",
-                          label: b.intl.string(b.t.LxVjvJ),
-                          children: R.map((e) => {
-                              let { order: n, label: l, icon: s } = e;
-                              return (0, i.jsx)(
-                                  I.iD,
-                                  {
-                                      id: `sort-by-${n}`,
-                                      group: "expression-sort-order",
-                                      label: b.intl.string(l),
-                                      leftIcon: s,
-                                      leadingAccessory: { type: "icon", icon: s },
-                                      checked: a === n,
-                                      action: () => {
-                                          (t(), A.Ay.updatedUnsyncedSettings({ emojiPickerSortOrder: n }));
-                                      },
+        children: [
+            l
+                ? (0, i.jsx)(E.rX, {
+                      label: b.intl.string(b.t.LxVjvJ),
+                      children: R.map((e) => {
+                          let { order: n, label: l, icon: s } = e;
+                          return (0, i.jsx)(
+                              E.iD,
+                              {
+                                  id: `sort-by-${n}`,
+                                  group: "expression-sort-order",
+                                  label: b.intl.string(l),
+                                  leftIcon: s,
+                                  leadingAccessory: { type: "icon", icon: s },
+                                  checked: a === n,
+                                  action: () => {
+                                      (t(), A.Ay.updatedUnsyncedSettings({ emojiPickerSortOrder: n }));
                                   },
-                                  n,
-                              );
-                          }),
-                      })
-                    : null,
-                s
-                    ? (0, i.jsx)(I.Dr, {
+                              },
+                              n,
+                          );
+                      }),
+                  })
+                : null,
+            s
+                ? (0, i.jsx)(E.rX, {
+                      children: (0, i.jsx)(E.Dr, {
                           id: "skin-tone",
-                          label: b.intl.string(S.default.Qaxl2i),
-                          icon: (0, i.jsx)(L, { surrogate: r }),
+                          void_label: (0, i.jsx)(I.A, {
+                              children: b.intl.formatToPlainString(b.t["2SfnMp"], { skinTone: (0, x.r)(r) }),
+                          }),
+                          icon: (0, i.jsx)(k, { surrogate: r }),
                           leadingAccessory: { type: "emoji", src: T(r) },
                           children: ["", ...j.W$].map((e) =>
                               (0, i.jsx)(
-                                  I.iD,
+                                  E.iD,
                                   {
                                       id: `skin-tone-${"" === e ? "default" : e}`,
                                       group: "emoji-skin-tone",
-                                      label: (0, x.r)(e),
-                                      leftIcon: (0, i.jsx)(L, { surrogate: e }),
+                                      void_label: (0, i.jsx)(I.A, { children: (0, x.r)(e) }),
+                                      leftIcon: (0, i.jsx)(k, { surrogate: e }),
                                       leadingAccessory: { type: "emoji", src: T(e) },
                                       checked: r === e,
                                       action: () => {
@@ -100,13 +101,14 @@ function k(e) {
                                   e,
                               ),
                           ),
-                      })
-                    : null,
-            ],
-        }),
+                      }),
+                  })
+                : null,
+        ],
     });
 }
-function P(e) {
+var P = n(54939);
+function M(e) {
     let { options: t } = e,
         n = l.useRef(null);
     return (0, i.jsx)(s.Y, {
@@ -115,24 +117,22 @@ function P(e) {
         align: "right",
         renderPopout: (e) => {
             let { closePopout: n } = e;
-            return (0, i.jsx)(k, { onClose: n, options: t });
+            return (0, i.jsx)(L, { onClose: n, options: t });
         },
         children: (e, t) => {
             let { isShown: l } = t;
             return (0, i.jsx)("div", {
                 ref: n,
-                children: (0, i.jsx)(r.m, {
-                    text: b.intl.string(b.t["+1H47t"]),
-                    shouldShow: !l,
-                    ariaHidden: !0,
-                    children: (0, i.jsx)(a.K, {
-                        ...e,
-                        icon: o.FiltersHorizontalIcon,
-                        variant: "icon-only",
-                        size: "sm",
-                        "aria-label": b.intl.string(b.t["+1H47t"]),
-                        "aria-haspopup": "menu",
-                    }),
+                children: (0, i.jsx)(a.Ay.Icon, {
+                    icon: r.FiltersHorizontalIcon,
+                    onClick: e.onClick,
+                    tooltip: b.intl.string(b.t["+1H47t"]),
+                    tooltipPosition: "top",
+                    tooltipDisabled: l,
+                    selected: l,
+                    className: l ? P.w : void 0,
+                    "aria-haspopup": "menu",
+                    "aria-expanded": e["aria-expanded"],
                 }),
             });
         },
