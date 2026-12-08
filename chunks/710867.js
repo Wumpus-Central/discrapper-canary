@@ -2756,6 +2756,7 @@ class lu extends i.PureComponent {
     componentDidMount() {
         ((0, n_.X)({ trackOpened: !0 }),
             document.addEventListener("keydown", this.backToFrontPage),
+            this.focusSearchBar(),
             "" !== this.props.query &&
                 (nk.A.getResultQuery() === this.props.query
                     ? this.setState({ view: lo })
