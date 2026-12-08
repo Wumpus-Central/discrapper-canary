@@ -39,7 +39,7 @@ function x(e) {
             surrogate: k,
             ...F
         } = e,
-        [B, M] = s.useState(!1),
+        [M, B] = s.useState(!1),
         [U, _] = s.useState(void 0),
         I = s.useRef(void 0),
         { triggerAnimation: z, untriggerAnimation: L } = s.useContext(d.w),
@@ -52,26 +52,27 @@ function x(e) {
             if (null != t) return t;
             if (null != l) {
                 let e = !0 === S && W;
-                return g.Ay.getEmojiURL({ id: l, animated: T && !0 === y && (e || B || !0 === A), size: D });
+                return g.Ay.getEmojiURL({ id: l, animated: T && !0 === y && (e || M || !0 === A), size: D });
             }
             if (null != u) return C.Ay.getURL(u);
             throw Error("Unknown Src for Emoji");
-        }, [y, W, l, u, D, T, B, A, S, t]),
+        }, [y, W, l, u, D, T, M, A, S, t]),
         Y = s.useCallback(() => {
             null != O &&
+                ((0, m.sM)(O),
                 (I.current = (0, m.yt)(O, (e) => {
                     e || _(Date.now());
-                }));
+                })));
         }, [O]),
         H = s.useCallback(
             (e) => {
-                (y && M(!0), null == l && z(u), j?.(e));
+                (y && B(!0), null == l && z(u), j?.(e));
             },
             [y, u, j, z, l],
         ),
         q = s.useCallback(
             (e) => {
-                (y && M(!1), null == l && L(u), N?.(e));
+                (y && B(!1), null == l && L(u), N?.(e));
             },
             [y, l, u, N, L],
         ),

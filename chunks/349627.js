@@ -52,9 +52,7 @@ class r {
     }
 }
 function _(e) {
-    if (void 0 !== e.reason) return e.reason;
-    let t = Error("The operation was aborted");
-    return ((t.name = "AbortError"), t);
+    return void 0 !== e.reason ? e.reason : Error("The retry was aborted");
 }
 function i(e) {
     if (e?.aborted === !0) throw _(e);

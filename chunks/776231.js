@@ -3,8 +3,8 @@ var i = n(435558),
     a = n(635377),
     s = n.n(a),
     l = n(488428),
-    o = n(158390),
-    d = n(373570),
+    o = n(373570),
+    d = n(273431),
     c = n(515718),
     u = n(209489),
     _ = n(998218),
@@ -16,15 +16,6 @@ let h = [
         1024, 1280, 1536, 2048, 3072, 4096,
     ],
     I = new (s())({ max: 1e3 });
-function p(e, t, n) {
-    let { callbacks: i, url: r } = t;
-    if (e) I.del(r);
-    else {
-        let { width: e, height: i } = n;
-        ((t = { url: r, loaded: !0, width: e, height: i }), I.set(r, t));
-    }
-    null != i && i.forEach((n) => n(e, t));
-}
 n.d(
     t,
     { mZ: () => E.A },
@@ -35,7 +26,7 @@ n.d(
                     width: i,
                     height: a,
                     maxWidth: s,
-                    maxHeight: o,
+                    maxHeight: d,
                     ratio: u = 1,
                     format: f = null,
                     quality: h = null,
@@ -46,7 +37,7 @@ n.d(
                 g = a;
             (u < 1 && ((m = Math.round(i * u)), (g = Math.round(a * u))),
                 null != s && (m = Math.min(m, s)),
-                null != o && (g = Math.min(g, o)));
+                null != d && (g = Math.min(g, d)));
             let T = (0, E.A)();
             return (function (e) {
                 let {
@@ -54,7 +45,7 @@ n.d(
                     sourceWidth: i,
                     sourceHeight: a,
                     targetWidth: s,
-                    targetHeight: o,
+                    targetHeight: d,
                     format: u = null,
                     quality: f = null,
                     animated: h = !1,
@@ -68,10 +59,10 @@ n.d(
                 })(t);
                 (null != u && (m.format = u),
                     null != f && (m.quality = f),
-                    h && (0, d.Go)(t, I) && ((m.animated = !0), (0, d.mp)(t) && (m.format = "webp")),
-                    d.p4.test(t) && (m.format = "webp"));
-                let g = (0, c.Uj)({ width: s, height: o, maxWidth: 4096, maxHeight: 4096 });
-                if (((s = g.width), (o = g.height), s !== i || o !== a)) {
+                    h && (0, o.Go)(t, I) && ((m.animated = !0), (0, o.mp)(t) && (m.format = "webp")),
+                    o.p4.test(t) && (m.format = "webp"));
+                let g = (0, c.Uj)({ width: s, height: d, maxWidth: 4096, maxHeight: 4096 });
+                if (((s = g.width), (d = g.height), s !== i || d !== a)) {
                     let e = (function (e) {
                             try {
                                 let { getAttachmentImageLadderConfig: t } = n(502571),
@@ -81,11 +72,11 @@ n.d(
                                 return null;
                             }
                         })("ImageLoaderUtils.getSrcWithWidthAndHeight"),
-                        t = { width: s, height: o };
+                        t = { width: s, height: d };
                     (null != e &&
                         (t = (0, A.v7)({
                             targetWidth: s,
-                            targetHeight: o,
+                            targetHeight: d,
                             sourceWidth: i,
                             sourceHeight: a,
                             maxUpscale: (0, A.iE)(e, (0, E.A)()),
@@ -118,55 +109,86 @@ n.d(
             }
             return h.find((t) => e <= t) ?? h[h.length - 1];
         },
+        sM: function (e) {
+            I.peek(e)?.loaded === !0 && I.del(e);
+        },
         yt: function (e, t) {
-            let n = I.get(e);
-            if (null != n && n.loaded)
+            let n,
+                i = I.get(e);
+            if (null != i && i.loaded) {
+                if (null == t) return f.tEg;
+                let e = new AbortController();
                 return (
-                    null != t &&
-                        u.A.awaitOnline().then(() => {
-                            null != n &&
-                                null != n.callbacks &&
-                                n.callbacks.forEach((t) => {
-                                    null != n ? t(!1, n) : t(!0, { url: e, loaded: !0 });
-                                });
-                        }),
-                    f.tEg
-                );
-            {
-                let i;
-                return (
-                    null == n &&
-                        ((n = { url: e, loaded: !1 }),
-                        I.set(e, n),
-                        (function e(t) {
-                            let n = new Image();
-                            ((n.onerror = (function (t, n) {
-                                null == t.backoff && (t.backoff = new o.A());
-                                let { backoff: i } = t;
-                                return async () => {
-                                    (await u.A.isOnline(),
-                                        i.fails < 5
-                                            ? i.fail(() => {
-                                                  e(t);
-                                              })
-                                            : p(!0, t, n));
-                                };
-                            })(t, n)),
-                                (n.onload = () => {
-                                    let { backoff: e } = t;
-                                    (null != e && e.succeed(), p(!1, t, n));
-                                }),
-                                (n.src = t.url));
-                        })(n)),
-                    null != t &&
-                        ((i = t.bind(null)), null == n.callbacks && (n.callbacks = new Set()), n.callbacks.add(i)),
-                    () => {
-                        null != i &&
-                            null != n &&
-                            (null != n.callbacks && n.callbacks.delete(i), null != n.backoff && n.backoff.cancel());
-                    }
+                    !(async function (e, t, n) {
+                        try {
+                            await u.A.awaitOnline(n);
+                        } catch {
+                            return;
+                        }
+                        n.aborted || e(!1, t);
+                    })(t, i, e.signal),
+                    () => e.abort()
                 );
             }
+            null == i &&
+                ((i = { url: e, loaded: !1, listeners: 0 }),
+                I.set(e, i),
+                (async function (e) {
+                    let t,
+                        n = new AbortController();
+                    e.abortController = n;
+                    let { signal: i } = n;
+                    try {
+                        t = await (0, d.A)(
+                            () => {
+                                var t;
+                                return (
+                                    (t = e.url),
+                                    new Promise((e, n) => {
+                                        let r = new Image();
+                                        function a() {
+                                            ((r.onload = null), (r.onerror = null), r.removeAttribute("src"));
+                                        }
+                                        ((r.onerror = () => {
+                                            (i.removeEventListener("abort", a), n(Error("Image failed to load")));
+                                        }),
+                                            (r.onload = () => {
+                                                (i.removeEventListener("abort", a), e(r));
+                                            }),
+                                            i.addEventListener("abort", a, { once: !0 }),
+                                            (r.src = t));
+                                    })
+                                );
+                            },
+                            { maxAttempts: 6, jitter: !0, onUserChange: "ignore", signal: i },
+                        );
+                    } catch {
+                        if (i.aborted) return;
+                        t = null;
+                    }
+                    !(function (e, t) {
+                        let { callbacks: n, url: i } = e,
+                            r = null == t;
+                        if (null == t) I.del(i);
+                        else {
+                            let { width: n, height: r } = t;
+                            ((e = { url: i, loaded: !0, width: n, height: r }), I.set(i, e));
+                        }
+                        null != n && n.forEach((t) => t(r, e));
+                    })(e, t);
+                })(i));
+            let r = i;
+            ((r.listeners = (r.listeners ?? 0) + 1),
+                null != t &&
+                    ((n = t.bind(null)), null == r.callbacks && (r.callbacks = new Set()), r.callbacks.add(n)));
+            let a = !1;
+            return () => {
+                !a &&
+                    ((a = !0),
+                    null != n && r.callbacks?.delete(n),
+                    (r.listeners = (r.listeners ?? 1) - 1),
+                    r.listeners > 0 || (r.abortController?.abort(), I.peek(r.url) === r && I.del(r.url)));
+            };
         },
     },
 );

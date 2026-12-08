@@ -1,6 +1,9 @@
 var i = n(232922),
-    r = n(46653),
-    a = n(209489);
+    r = n(209489);
+function a() {
+    let { default: e } = n(46653);
+    return e.getId();
+}
 n.d(
     t,
     {},
@@ -17,7 +20,7 @@ n.d(
                     onUserChange: u = "throwUserChanged",
                     signal: _,
                 } = n,
-                E = r.default.getId();
+                E = "ignore" === u ? null : a();
             return (0, i.A)(() => e(), {
                 ...(function (e) {
                     if (null != e.delayMs) return { delayMs: e.delayMs };
@@ -39,15 +42,15 @@ n.d(
                                 i = new Promise((e) => {
                                     n = e;
                                 }),
-                                r = null != e ? setTimeout(n, Math.max(0, e)) : void 0;
+                                a = null != e ? setTimeout(n, Math.max(0, e)) : void 0;
                             t?.addEventListener("abort", n, { once: !0 });
                             try {
-                                await Promise.race([a.A.awaitOnline(), i]);
+                                await Promise.race([r.A.awaitOnline(t), i]);
                             } finally {
-                                (clearTimeout(r), t?.removeEventListener("abort", n));
+                                (clearTimeout(a), t?.removeEventListener("abort", n));
                             }
                         })("function" == typeof c ? c() : c, _),
-                        _?.aborted !== !0 && "ignore" !== u && E !== r.default.getId())
+                        _?.aborted !== !0 && "ignore" !== u && E !== a())
                     )
                         throw "throwLastError" === u ? e : Error("User changed.");
                 },

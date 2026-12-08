@@ -1,8 +1,6 @@
 var i = n(158390);
 function r(e) {
-    if (void 0 !== e.reason) return e.reason;
-    let t = Error("The operation was aborted");
-    return ((t.name = "AbortError"), t);
+    return void 0 !== e.reason ? e.reason : Error("The retry was aborted");
 }
 function a(e) {
     if (e?.aborted === !0) throw r(e);
