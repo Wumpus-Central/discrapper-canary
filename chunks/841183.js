@@ -29,5 +29,13 @@ l.d(
                 t = void 0 === e;
             return l || (t && null == n) ? i.intl.string(i.t["3Xph0/"]) : t ? i.intl.string(i.t.keN7ib) : e.description;
         },
+        hH: function (e) {
+            let { avatarDecorationPreview: n, productName: l, hasPendingSelection: t } = e;
+            return null == n
+                ? i.intl.string(i.t["3Xph0/"])
+                : null != l && "" !== l
+                  ? l
+                  : i.intl.string(t ? i.t.SZPJG4 : i.t.K77yQe);
+        },
     },
 );
