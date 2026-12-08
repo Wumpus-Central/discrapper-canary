@@ -9,4 +9,5 @@ i.exports = {
     rf: "body_IM8diO",
     qr: "footer_IM8diO",
     UD: "buttonContainer_IM8diO",
+    Uz: "containerFillsPanel_IM8diO",
 };

@@ -24,9 +24,10 @@ n.d(
                     emojiDescriptor: I,
                     pickerIntention: p,
                     analyticsLocation: A,
+                    fillsPanel: y,
                 } = e,
                 x = (0, r.RQ)((e) => e.searchQuery),
-                { analyticsLocations: y } = (0, s.Ay)(l.A.EMOJI_PICKER);
+                { analyticsLocations: j } = (0, s.Ay)(l.A.EMOJI_PICKER);
             t =
                 p === m.EmojiIntention.REACTION
                     ? f.e.EMOJI_PICKER_REACTION_EMOJI_CLICKED
@@ -37,24 +38,25 @@ n.d(
                         : I.subCategory === u.tm.NEWLY_ADDED_EMOJI
                           ? f.e.EMOJI_PICKER_NEWLY_ADDED_EMOJI_CLICKED
                           : f.e.EMOJI_PICKER_EMOJI_CLICKED;
-            let j = null != I ? I.emoji : void 0,
-                _ = null != j && j.animated,
-                N = null != j && !o.Ay.isInternalEmojiForGuildId(j, E?.getGuildId()),
-                C = null != j ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
+            let N = null != I ? I.emoji : void 0,
+                C = null != N && N.animated,
+                _ = null != N && !o.Ay.isInternalEmojiForGuildId(N, E?.getGuildId()),
+                S = null != N ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
             return (0, i.jsx)(a.A, {
                 title: h.intl.string(h.t["0+11FF"]),
                 description: h.intl.string(h.t.dURIzS),
                 analyticsLocationSection: d.JJy.EMOJI_UPSELL_POPOUT,
                 onClose: n,
                 onUpsellClicked: g,
+                fillsPanel: y,
                 upsellViewedTrackingData: {
                     type: t,
-                    is_external: N,
-                    location: { ...A, object: C },
-                    location_stack: y,
+                    is_external: _,
+                    location: { ...A, object: S },
+                    location_stack: j,
                     sku_id: (0, c.mH)(c.Ay.getSkuIdForPremiumType(f.PremiumTypes.TIER_2)),
                     has_search_query: null != x && "" !== x,
-                    is_animated: _,
+                    is_animated: C,
                 },
                 isEmojiPickerOverlay: !0,
             });

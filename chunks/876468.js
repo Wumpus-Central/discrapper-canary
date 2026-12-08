@@ -25,5 +25,6 @@ e.exports = {
     OJ: "burstPulseLight_vhuLMo",
     GR: "burstPulseLightTrailing_vhuLMo",
     GU: "reorderBlockedNotice_vhuLMo",
+    Uf: "emojiPacksHeader_vhuLMo",
     N: "emojiPacksList_vhuLMo",
 };

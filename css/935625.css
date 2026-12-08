@@ -333,45 +333,56 @@
 .sectionNitroLocked_re8xnR:before {
     background: var(--custom-expression-picker-nitro-glow);
     content: "";
-    inset: 0;
+    inset: 0 0 calc(var(--custom-expression-picker-section-slide-gap, 0px)*-1);
     opacity: var(--custom-expression-picker-nitro-glow-opacity);
     pointer-events: none;
     position: absolute;
     z-index: -1
 }
 
-.sectionNitroLocked_re8xnR:not(.sectionNitroLockedFirst_re8xnR)>.sectionHeader_re8xnR:after {
+.sectionNitroLocked_re8xnR>.sectionHeader_re8xnR:after {
+    --custom-nitro-glow-heading-offset: var(--custom-nitro-glow-offset, 1000px);
     background: var(--custom-expression-picker-nitro-glow);
     content: "";
     inset: 0 0 calc(var(--space-8)*-1);
-    -webkit-mask-image: linear-gradient(180deg, currentColor 60%, 85%, transparent);
-    mask-image: linear-gradient(180deg, currentColor 60%, 85%, transparent);
+    -webkit-mask-composite: source-in, xor;
+    mask-composite: intersect;
+    -webkit-mask-image: linear-gradient(to bottom, currentColor 60%, 85%, transparent 100%), linear-gradient(to bottom, transparent calc(var(--custom-nitro-glow-heading-offset)*-1), currentColor calc(100px - var(--custom-nitro-glow-heading-offset)));
+    mask-image: linear-gradient(to bottom, currentColor 60%, 85%, transparent 100%), linear-gradient(to bottom, transparent calc(var(--custom-nitro-glow-heading-offset)*-1), currentColor calc(100px - var(--custom-nitro-glow-heading-offset)));
     opacity: var(--custom-expression-picker-nitro-glow-opacity);
     pointer-events: none;
     position: absolute;
     z-index: -1
 }
 
+.sectionNitroLocked_re8xnR.sectionNitroLockedFirst_re8xnR>.sectionHeader_re8xnR:after {
+    --custom-nitro-glow-heading-offset: calc(var(--space-40) + var(--space-4))
+}
+
+.sectionNitroLocked_re8xnR:before {
+    -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--custom-nitro-glow-offset, 1000px)*-1), currentColor calc(100px - var(--custom-nitro-glow-offset, 1000px)));
+    mask-image: linear-gradient(to bottom, transparent calc(var(--custom-nitro-glow-offset, 1000px)*-1), currentColor calc(100px - var(--custom-nitro-glow-offset, 1000px)))
+}
+
+.sectionNitroLockedFirst_re8xnR {
+    --custom-nitro-glow-offset: 0px
+}
+
 .sectionNitroLockedFirst_re8xnR:before {
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, currentColor 100px);
-    mask-image: linear-gradient(180deg, transparent 0, currentColor 100px)
+    inset-block-start: calc(var(--space-40)*-1 - var(--space-4))
 }
 
 .sectionNitroLockedLast_re8xnR:has(>.nitroBottomDivider_re8xnR):before {
-    -webkit-mask-image: linear-gradient(0deg, transparent 0, currentColor 100px);
-    mask-image: linear-gradient(0deg, transparent 0, currentColor 100px)
-}
-
-.sectionNitroLockedFirst_re8xnR.sectionNitroLockedLast_re8xnR:has(>.nitroBottomDivider_re8xnR):before {
     -webkit-mask-composite: source-in, xor;
     mask-composite: intersect;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, currentColor 100px), linear-gradient(0deg, transparent 0, currentColor 100px);
-    mask-image: linear-gradient(180deg, transparent 0, currentColor 100px), linear-gradient(0deg, transparent 0, currentColor 100px)
+    -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--custom-nitro-glow-offset, 1000px)*-1), currentColor calc(100px - var(--custom-nitro-glow-offset, 1000px))), linear-gradient(to top, transparent 0, currentColor 100px);
+    mask-image: linear-gradient(to bottom, transparent calc(var(--custom-nitro-glow-offset, 1000px)*-1), currentColor calc(100px - var(--custom-nitro-glow-offset, 1000px))), linear-gradient(to top, transparent 0, currentColor 100px)
 }
 
 .nitroLockDivider_re8xnR {
     height: 41px;
-    position: relative
+    position: relative;
+    z-index: 1
 }
 
 .nitroLockDivider_re8xnR:after,
@@ -619,6 +630,7 @@
 
 .inspector_VJxm5P:before {
     background-color: var(--background-surface-highest);
+    border-radius: calc(var(--radius-sm) - 1px);
     content: "";
     inset: 0;
     opacity: .8;
@@ -657,30 +669,33 @@
 }
 
 .mark_VJxm5P {
+    align-items: center;
     color: var(--icon-muted);
+    display: flex;
     flex: 0 0 auto;
     height: var(--space-32);
     justify-content: center;
+    position: relative;
     width: var(--space-32);
     z-index: 1
 }
 
-.badge_VJxm5P,
-.mark_VJxm5P {
-    align-items: center;
-    display: flex;
-    position: relative
+.mark_VJxm5P+.mark_VJxm5P {
+    margin-inline-start: calc(var(--space-8)*-1)
 }
 
 .badge_VJxm5P {
+    align-items: center;
     align-self: stretch;
     color: var(--custom-expression-picker-badge-text);
+    display: flex;
     flex-direction: row;
     gap: 2px;
     isolation: isolate;
     margin-block: calc(var(--space-8)*-1);
     margin-inline-end: calc(var(--space-12)*-1);
     padding-inline: 0 var(--space-12);
+    position: relative;
     text-transform: uppercase
 }
 
@@ -1129,4 +1144,4 @@
     top: 0
 }
 
-/*# sourceMappingURL=935625.5032021eb09945b3.css.map*/
+/*# sourceMappingURL=935625.80796aa5179daae4.css.map*/

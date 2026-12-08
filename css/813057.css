@@ -24,6 +24,27 @@
     scrollbar-width: none
 }
 
+[data-packs-inline] .emojis_rAadqU {
+    margin-inline: calc(var(--space-4)*-1);
+    --custom-pack-row-fade-before: 0px;
+    --custom-pack-row-fade-after: 0px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, currentColor var(--custom-pack-row-fade-before), currentColor calc(100% - var(--custom-pack-row-fade-after)), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, currentColor var(--custom-pack-row-fade-before), currentColor calc(100% - var(--custom-pack-row-fade-after)), transparent 100%)
+}
+
+[data-packs-inline] .emojis_rAadqU[data-overflow-before] {
+    --custom-pack-row-fade-before: 52px
+}
+
+[data-packs-inline] .emojis_rAadqU[data-overflow-after] {
+    --custom-pack-row-fade-after: 52px
+}
+
+[data-packs-inline] .emojis_rAadqU:dir(rtl) {
+    -webkit-mask-image: linear-gradient(to left, transparent 0, currentColor var(--custom-pack-row-fade-before), currentColor calc(100% - var(--custom-pack-row-fade-after)), transparent 100%);
+    mask-image: linear-gradient(to left, transparent 0, currentColor var(--custom-pack-row-fade-before), currentColor calc(100% - var(--custom-pack-row-fade-after)), transparent 100%)
+}
+
 .emojis_rAadqU::-webkit-scrollbar {
     display: none
 }
@@ -190,4 +211,4 @@
     width: 124px
 }
 
-/*# sourceMappingURL=813057.9afb01251dcf4261.css.map*/
+/*# sourceMappingURL=813057.f811e26fc0381fa4.css.map*/
