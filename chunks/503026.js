@@ -17789,6 +17789,7 @@ function hw(e) {
     }
     return (0, p.jsxs)("div", {
         className: q()(hP.Jp, { [hP.Q3]: r }),
+        inert: r,
         children: [
             !s && i !== mr.Hy.LANDING && (0, p.jsx)(hF, { setOnboardingStep: mP.e_, page: i, homeSettingsEnabled: !0 }),
             s &&
