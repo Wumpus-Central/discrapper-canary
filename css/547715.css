@@ -127,7 +127,8 @@
 }
 
 .entryIcon_-Swv-I {
-    display: grid
+    display: grid;
+    place-items: center
 }
 
 .entryClose_-Swv-I,
@@ -182,4 +183,4 @@
     width: 100%
 }
 
-/*# sourceMappingURL=547715.bc1a0e59898c3cdb.css.map*/
+/*# sourceMappingURL=547715.312e6e99ecc0fb71.css.map*/
