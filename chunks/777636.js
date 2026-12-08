@@ -842,7 +842,7 @@ var ew = n(446685),
     eW = n(353835),
     eY = n(209489),
     eK = n(723702),
-    e$ = n(448645),
+    e$ = n(927578),
     ez = n(856383),
     eX = n(998218),
     eq = n(77729),
@@ -932,8 +932,8 @@ let e4 = (0, B.mj)({
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var e8 = n(111162),
-    e7 = n(927813);
+var e7 = n(111162),
+    e8 = n(927813);
 function e9() {}
 var te =
     (((l = {})[(l.AUTHENTICATION_FAILED = 4004)] = "AUTHENTICATION_FAILED"),
@@ -948,9 +948,9 @@ var te =
     (l[(l.DAVE_DOWNGRADE_REFUSED = 4804)] = "DAVE_DOWNGRADE_REFUSED"),
     (l[(l.DAVE_INVALID_MESSAGE = 4805)] = "DAVE_INVALID_MESSAGE"),
     l);
-let tt = 20 * e7.A.Millis.SECOND,
-    tn = +e7.A.Millis.MINUTE,
-    ti = 5 * e7.A.Millis.SECOND;
+let tt = 20 * e8.A.Millis.SECOND,
+    tn = +e8.A.Millis.MINUTE,
+    ti = 5 * e8.A.Millis.SECOND;
 function tr(e) {
     return e.map((e) => ({
         name: e.name,
@@ -1123,7 +1123,7 @@ class to extends N.A {
                 if (
                     (this.emit("receive-message", i, a),
                     r && (this.lastRecvSeqNum = r),
-                    e8.default.isLoggingGatewayEvents)
+                    e7.default.isLoggingGatewayEvents)
                 )
                     if (a instanceof Uint8Array) {
                         let e = [...a].map((e) => e.toString(16).padStart(2, "0")).join("");
@@ -1290,7 +1290,7 @@ class to extends N.A {
             n = this.webSocket;
         if (null == n || n.readyState !== WebSocket.OPEN) return;
         let i = JSON.stringify({ op: e, d: t });
-        (e8.default.isLoggingGatewayEvents && this.logger.info(`<~ ${i}`), this.emit("send-message", e, t));
+        (e7.default.isLoggingGatewayEvents && this.logger.info(`<~ ${i}`), this.emit("send-message", e, t));
         try {
             n.send(i);
         } catch (e) {}
@@ -1603,8 +1603,8 @@ var td = n(4511),
     tE = n(590087);
 let tA = { any: 100 },
     tf = { any: 0 },
-    th = 30 * e7.A.Millis.SECOND,
-    tI = 120 * e7.A.Millis.SECOND,
+    th = 30 * e8.A.Millis.SECOND,
+    tI = 120 * e8.A.Millis.SECOND,
     tp = -1 !== (0, tu.EL)();
 var tm = (((d = {}).UserSSRCUpdate = "user-ssrc-update"), (d.Update = "update"), d);
 function tg(e) {
@@ -3545,8 +3545,8 @@ function t5(e, t) {
     return { accumulated: i > e ? n + e : n + (e - i), lastValue: e };
 }
 var t4 = n(753070),
-    t8 = n(396574),
-    t7 = n(792996);
+    t7 = n(396574),
+    t8 = n(792996);
 let t9 = /^https/.test("https:") ? "wss:" : "ws:",
     ne = null;
 function nt() {
@@ -4797,7 +4797,7 @@ class nl extends N.A {
                 ...this.getExtraConnectionOptions(),
             });
         ((this._mediaEngineConnectDuration = (0, O.tB)() - c),
-            (0, eK.HZ)() && !t8.PF && ez.A.captureMessage("Browser does not support Unified Plan"),
+            (0, eK.HZ)() && !t7.PF && ez.A.captureMessage("Browser does not support Unified Plan"),
             u.setUseElectronVideo(l.supports(q.O5.ELECTRON_VIDEO)),
             this.context === q.x.STREAM &&
                 this.isStreamSender() &&
@@ -5843,7 +5843,7 @@ class nl extends N.A {
                 eventLog: ns(),
             }),
             e.includes("GetPersistedKeyPair")
-                ? L.A.show({ title: t7.intl.string(t7.t.fJUioH), body: t7.intl.string(t7.t.CQLWvo) })
+                ? L.A.show({ title: t8.intl.string(t8.t.fJUioH), body: t8.intl.string(t8.t.CQLWvo) })
                 : this._alertMLSFailureDebouced(e, t));
     }
     _trackMLSFailures(e) {

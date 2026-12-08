@@ -34,7 +34,7 @@ var f = n(613412),
     P = n(887695),
     L = n(435558),
     M = n(962125),
-    D = n(448645),
+    D = n(927578),
     U = n(240864),
     V = n(212633);
 let F = (0, L.throttle)(
@@ -753,8 +753,8 @@ function eB(e) {
             },
             [eV.length, eq, eQ, ez],
         ),
-        e4 = i.useCallback((e, t) => (0, l.jsx)("div", { children: t }, e), []),
-        e7 = i.useCallback(
+        e7 = i.useCallback((e, t) => (0, l.jsx)("div", { children: t }, e), []),
+        e9 = i.useCallback(
             (e, n) => {
                 let i = `${e.key}`,
                     r = x && (0, ec.B)(e.categoryInfo, ed, t),
@@ -788,7 +788,7 @@ function eB(e) {
             },
             [eZ, eJ, t, e2, x, ed, eq, eI, eb, eA],
         ),
-        e9 = i.useCallback(
+        e4 = i.useCallback(
             (e, t) => {
                 let n = t === eV.length - 1,
                     i = t === ez;
@@ -934,9 +934,9 @@ function eB(e) {
                       hasSearchResults: eT.length > 0,
                       defaultSearchPlaceholder: ej.intl.string(ej.t.sKt3xS),
                       renderRow: e1,
-                      renderSectionHeader: e7,
-                      renderSectionFooter: e9,
-                      renderSection: e4,
+                      renderSectionHeader: e9,
+                      renderSectionFooter: e4,
+                      renderSection: e7,
                       renderCategoryList: tl,
                       renderHeaderAccessories: tn,
                       rowHeight: 48,

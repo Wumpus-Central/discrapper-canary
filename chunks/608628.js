@@ -11,7 +11,7 @@ var r = n(477900),
     f = n(866665),
     m = n(939249),
     p = n(287809),
-    g = n(448645);
+    g = n(927578);
 let h = (0, n(945810).mj)({
     name: "2026-11-nitro-upload-badge",
     kind: "user",

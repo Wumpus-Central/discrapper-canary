@@ -16,9 +16,9 @@ var i = n(477900),
     p = n(465794),
     T = n(326616),
     m = n(780964),
-    f = n(766075),
-    N = n(287809),
-    I = n(448645),
+    N = n(766075),
+    f = n(287809),
+    I = n(927578),
     S = n(652215),
     O = n(49999),
     x = n(682901),
@@ -42,7 +42,7 @@ let D = r.memo(function (e) {
     var t;
     let { onClose: n, markAsDismissed: r } = e,
         { theme: s } = (0, c.wR)(),
-        o = (0, a.bG)([N.default], () => N.default.getCurrentUser()),
+        o = (0, a.bG)([f.default], () => f.default.getCurrentUser()),
         p =
             (t = o?.premiumType) === x.PremiumTypes.TIER_2
                 ? v.intl.string(v.t.jqO5Qn)
@@ -87,7 +87,7 @@ let D = r.memo(function (e) {
                     ? (0, i.jsx)(g.$, {
                           size: "sm",
                           onClick: function () {
-                              ((0, f.openUserSettings)(m.X.SOUNDBOARD_CATEGORY), n?.(), r?.(O.i.PRIMARY));
+                              ((0, N.openUserSettings)(m.X.SOUNDBOARD_CATEGORY), n?.(), r?.(O.i.PRIMARY));
                           },
                           text: v.intl.string(v.t.RzWDqY),
                       })

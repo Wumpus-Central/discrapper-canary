@@ -987,7 +987,7 @@ let eY = {
 };
 var ez = l(773882),
     eK = l(809029),
-    eq = l(448645),
+    eq = l(927578),
     eJ = l(492518),
     eZ = l(758836);
 function eQ() {
@@ -1079,7 +1079,7 @@ let e8 = { isGift: { label: "Is Gift", type: "boolean", defaultValue: !1 } },
             ...e8,
         },
     },
-    e4 = {
+    e7 = {
         name: "Premium Review Step",
         id: "premium-checkout-review-step",
         component: (e) => {
@@ -1146,7 +1146,7 @@ let e8 = { isGift: { label: "Is Gift", type: "boolean", defaultValue: !1 } },
         },
     };
 var e6 = l(993077),
-    e7 = l(939249),
+    e4 = l(939249),
     e5 = l(658675),
     te = l(478531),
     tt = l(973513),
@@ -1226,7 +1226,7 @@ let to = {
                                   children: i.map((e) => {
                                       let t = r.has(e.id);
                                       return (0, s.jsxs)(
-                                          e7.D,
+                                          e4.D,
                                           {
                                               className: tr.nM,
                                               role: "checkbox",
@@ -1577,7 +1577,7 @@ let tD = {
                                 items: d,
                                 getItemKey: tI,
                                 renderItem: (e, t) =>
-                                    (0, s.jsx)(e7.D, {
+                                    (0, s.jsx)(e4.D, {
                                         className: tC.j,
                                         onClick: () => console.log(e),
                                         ...t,
@@ -2064,9 +2064,9 @@ let t1 = "1271174907081789524",
 var t8 = l(324861),
     t3 = l(328123),
     t9 = l(339204),
-    t4 = l(489422),
+    t7 = l(489422),
     t6 = l(129158);
-function t7(e, t, l) {
+function t4(e, t, l) {
     return {
         name: l,
         id: t,
@@ -2095,7 +2095,7 @@ let t5 = {
             component: function (e) {
                 return (0, s.jsxs)("div", {
                     className: t6.B,
-                    children: [(0, s.jsx)(t4.FT, { ...e }), (0, s.jsx)(t4.Yc, { ...e }), ";"],
+                    children: [(0, s.jsx)(t7.FT, { ...e }), (0, s.jsx)(t7.Yc, { ...e }), ";"],
                 });
             },
             controls: {
@@ -2106,9 +2106,9 @@ let t5 = {
                 totalOrbsRedeemed: { label: "Total Orbs Redeemed", type: "number", defaultValue: 15600 },
             },
         },
-        { name: "User (Stateful) Orb Wallet", id: "orb-wallet-stateful", component: () => (0, s.jsx)(t4.vG, {}) },
-        t7(t3.gO, "orb-wallet-black-friday-rust-card", "Black Friday Rust Card"),
-        t7(t3.F6, "orb-wallet-black-friday-bloons-card", "Black Friday Bloons TD 6 Card"),
+        { name: "User (Stateful) Orb Wallet", id: "orb-wallet-stateful", component: () => (0, s.jsx)(t7.vG, {}) },
+        t4(t3.gO, "orb-wallet-black-friday-rust-card", "Black Friday Rust Card"),
+        t4(t3.F6, "orb-wallet-black-friday-bloons-card", "Black Friday Bloons TD 6 Card"),
     ],
 };
 var le = l(877062);
@@ -3084,7 +3084,7 @@ var l0 = l(96337),
     l8 = l(278416),
     l3 = l(169797),
     l9 = l(677959),
-    l4 = l(812745);
+    l7 = l(812745);
 let l6 = {
         name: "Primitive: Nitro Plan Select",
         id: "unified-checkout-nitro-plan-select",
@@ -3156,7 +3156,7 @@ let l6 = {
             },
         },
     },
-    l7 = {
+    l4 = {
         name: "Primitive: Subscription Details Accordion",
         id: "unified-checkout-subscription-details",
         component: function (e) {
@@ -3422,7 +3422,7 @@ let l6 = {
                 },
             },
             l6,
-            l7,
+            l4,
             {
                 name: "Primitive: Purchase Item",
                 id: "unified-checkout-purchase-item",
@@ -3497,10 +3497,10 @@ let l6 = {
                 component: function (e) {
                     let { disabled: t, error: l, errorMessage: a } = e,
                         n = [
-                            { id: "visa-1234", label: "Visa ending in 1234", icon: l4.Be.VISA },
-                            { id: "mastercard-5678", label: "Mastercard ending in 5678", icon: l4.Be.MASTERCARD },
-                            { id: "paypal", label: "user@example.com", icon: l4.Be.PAYPAL },
-                            { id: "amex-9012", label: "Amex ending in 9012", icon: l4.Be.AMEX },
+                            { id: "visa-1234", label: "Visa ending in 1234", icon: l7.Be.VISA },
+                            { id: "mastercard-5678", label: "Mastercard ending in 5678", icon: l7.Be.MASTERCARD },
+                            { id: "paypal", label: "user@example.com", icon: l7.Be.PAYPAL },
+                            { id: "amex-9012", label: "Amex ending in 9012", icon: l7.Be.AMEX },
                         ],
                         [i, r] = u.useState(n[0].id);
                     return (0, s.jsxs)("div", {
@@ -3777,7 +3777,7 @@ let ax = ["Revenue Storybook", "Revenue Playground"],
                             },
                         ],
                     },
-                    { title: "Checkout Review Step", stories: [e9, e4] },
+                    { title: "Checkout Review Step", stories: [e9, e7] },
                     {
                         title: "Miscellaneous",
                         stories: [

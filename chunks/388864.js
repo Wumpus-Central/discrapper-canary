@@ -57,7 +57,7 @@ var _ = i(611924),
     en = i(766075),
     ea = i(786300),
     el = i(975571),
-    er = i(448645),
+    er = i(927578),
     ec = i(89366),
     eo = i(881489),
     ed = i(620295),
@@ -349,7 +349,7 @@ function e6(e) {
         : i === e2.xb.ORBS
           ? (0, o.jsx)(e5, { nRewardsGranted: t, className: s })
           : i === e2.xb.DISCOUNT
-            ? (0, o.jsx)(e8, { nRewardsGranted: t, className: s })
+            ? (0, o.jsx)(e7, { nRewardsGranted: t, className: s })
             : null;
 }
 function e5(e) {
@@ -393,7 +393,7 @@ function e5(e) {
         })
     );
 }
-function e8(e) {
+function e7(e) {
     let { nRewardsGranted: t, className: i } = e;
     return (0, o.jsxs)(Z.B, {
         direction: "horizontal",
@@ -412,7 +412,7 @@ function e8(e) {
         ],
     });
 }
-var e7 = i(303682),
+var e8 = i(303682),
     e9 = i(758836),
     e4 = i(558992);
 function te(e) {
@@ -486,7 +486,7 @@ function te(e) {
                               analyticsSource: A.A.PREMIUM_MARKETING_REFERALL_PROGRAM_PROGRESS_BAR,
                           })
                         : (0, eJ.jM)({
-                              startingScreen: e7.SelectFriendsModalScreens.SELECT_FRIENDS,
+                              startingScreen: e8.SelectFriendsModalScreens.SELECT_FRIENDS,
                               analyticsLocations: [],
                           }),
             }),
@@ -1489,8 +1489,8 @@ function t3() {
 }
 var t6 = i(820284),
     t5 = i(742589),
-    t8 = i(392943),
-    t7 = i(521440),
+    t7 = i(392943),
+    t8 = i(521440),
     t9 = i(603202),
     t4 = i(673992);
 let ie = function () {
@@ -1511,14 +1511,14 @@ let ie = function () {
                                 role: "img",
                                 "aria-label": ey.intl.string(ey.t.Ipxkog),
                                 className: t4.Ss,
-                                children: (0, o.jsx)(t8.A, { color: "currentColor" }),
+                                children: (0, o.jsx)(t7.A, { color: "currentColor" }),
                             }),
                         ],
                     }),
                     (0, o.jsxs)("div", {
                         className: t9.MQ,
                         children: [
-                            (0, o.jsx)(t7.l, { size: "sm", location: A.A.PREMIUM_WISHLIST_NITRO_MEMBER_HUB }),
+                            (0, o.jsx)(t8.l, { size: "sm", location: A.A.PREMIUM_WISHLIST_NITRO_MEMBER_HUB }),
                             (0, o.jsx)(eC.A, { size: "sm", variant: "overlay-secondary" }),
                         ],
                     }),
@@ -2165,8 +2165,8 @@ function i5(e) {
         role: n ?? "img",
     });
 }
-var i8 = i(95278);
-function i7(e) {
+var i7 = i(95278);
+function i8(e) {
     let { alt: t, ariaLabel: i, ariaHidden: s, role: n, width: a, height: l, className: r, style: c } = e,
         u = d.useMemo(
             () => (0, iZ.H)({ width: a, height: l, intrinsicWidth: 288, intrinsicHeight: 162, style: c }),
@@ -2464,9 +2464,9 @@ var s$ = i(655752),
     s6 = i(714206);
 let s5 =
         "https://cdn.discordapp.com/assets/content/cd580e29aa6ad4aa731dba64c23331d6bc556ad2e236ec1b5781206f6e71cb50.svg",
-    s8 =
-        "https://cdn.discordapp.com/assets/content/7bb191dd09571f8910a367c7cf35b500ea7b64dde29309c7c74831cc16b1dc1d.png",
     s7 =
+        "https://cdn.discordapp.com/assets/content/7bb191dd09571f8910a367c7cf35b500ea7b64dde29309c7c74831cc16b1dc1d.png",
+    s8 =
         "https://cdn.discordapp.com/assets/content/c0c412ad58e2520901e2cb967308eb432d0b349b3b5f54b14f141e12b80f7d42.svg";
 function s9() {
     let e,
@@ -2651,7 +2651,7 @@ function s9() {
                     id: ic.CLIENT_THEMES_CARD_ID,
                     title: ey.intl.string(ey.t.acc6h6),
                     description: ey.intl.formatToPlainString(ey.t.WQazjs, { themeCount: 20 }),
-                    primaryAsset: s7,
+                    primaryAsset: s8,
                     ctaText: ey.intl.string(ey.t.jVcuVY),
                     onCtaClick: () => {
                         (0, s_.nf)(s_.HP.CUSTOM_THEME);
@@ -2669,7 +2669,7 @@ function s9() {
                     id: ic.CUSTOM_APP_ICONS_CARD_ID,
                     title: ey.intl.string(ey.t["GU+wqh"]),
                     description: ey.intl.string(ey.t["1uPk1Z"]),
-                    primaryAsset: s8,
+                    primaryAsset: s7,
                     ctaText: ey.intl.string(ey.t.y9TxXV),
                     onCtaClick: _,
                 },
@@ -2765,7 +2765,7 @@ function na(e) {
                             description: ey.intl.formatToPlainString(ey.t.WQazjs, { themeCount: 20 }),
                             ctaText: ey.intl.string(ey.t.jVcuVY),
                             onCtaClick: n,
-                            primaryAsset: s7,
+                            primaryAsset: s8,
                             categories: ["bestof", "appearance"],
                         },
                         {
@@ -2793,7 +2793,7 @@ function na(e) {
                             description: ey.intl.string(ey.t["1uPk1Z"]),
                             ctaText: ey.intl.string(ey.t.jVcuVY),
                             onCtaClick: l,
-                            primaryAsset: s8,
+                            primaryAsset: s7,
                             categories: ["appearance"],
                         },
                         {
@@ -2828,7 +2828,7 @@ function na(e) {
                             description: ey.intl.string(ey.t.HGCLZX),
                             primaryAsset: (0, o.jsx)("div", {
                                 className: sv.Uc,
-                                children: (0, o.jsx)(i8.n, { alt: "", ariaHidden: !0 }),
+                                children: (0, o.jsx)(i7.n, { alt: "", ariaHidden: !0 }),
                             }),
                             categories: ["upgrades"],
                         },
@@ -2836,7 +2836,7 @@ function na(e) {
                             id: ic.SUPER_REACTIONS_CARD_ID,
                             title: ey.intl.string(ey.t.qERvAA),
                             description: ey.intl.string(ey.t.WkUWzx),
-                            primaryAsset: (0, o.jsx)(i7, { alt: "", ariaHidden: !0 }),
+                            primaryAsset: (0, o.jsx)(i8, { alt: "", ariaHidden: !0 }),
                             categories: ["upgrades"],
                         },
                         {
@@ -3801,7 +3801,7 @@ function n6(e) {
 }
 n6.displayName = "PremiumMarketingFooter";
 var n5 = i(939249);
-let n8 = function (e) {
+let n7 = function (e) {
     let { navBarSections: t, activeSectionId: i } = e,
         s = {
             [nQ.HOME]: ey.intl.string(ey.t.uGRXjS),
@@ -3854,7 +3854,7 @@ let n8 = function (e) {
                 (0, o.jsxs)("div", {
                     className: t9.MQ,
                     children: [
-                        null != n && (0, o.jsx)(t7.l, { size: "sm", location: A.A.PREMIUM_WISHLIST_MARKETING_PAGE }),
+                        null != n && (0, o.jsx)(t8.l, { size: "sm", location: A.A.PREMIUM_WISHLIST_MARKETING_PAGE }),
                         (0, o.jsx)(eC.A, { size: "sm", variant: "overlay-secondary" }),
                     ],
                 }),
@@ -3862,7 +3862,7 @@ let n8 = function (e) {
         }),
     });
 };
-var n7 = i(713271),
+var n8 = i(713271),
     n9 = i(704333),
     n4 = i(414499),
     ae = i(597770),
@@ -4383,15 +4383,15 @@ let aL = () => {
         E(!0);
     }, []);
     let { shouldShowBonusOrbsUX: P } = (0, sN.lk)(sI.rE.NITRO_HOME_MARKETING),
-        S = P ? n7.N.ORB_MULTIPLIER : null,
+        S = P ? n8.N.ORB_MULTIPLIER : null,
         D = d.useMemo(() => {
             let t = new URLSearchParams(e.search).get(nm.x);
             return "orbs" === t
                 ? S
-                : t === n7.N.THREE_P_PROMOTIONS
-                  ? n7.N.THREE_P_PROMOTIONS
-                  : t === n7.N.YOUTUBE
-                    ? n7.N.YOUTUBE
+                : t === n8.N.THREE_P_PROMOTIONS
+                  ? n8.N.THREE_P_PROMOTIONS
+                  : t === n8.N.YOUTUBE
+                    ? n8.N.YOUTUBE
                     : null;
         }, [e.search, S]);
     nu(D ?? "", null != D);
@@ -4403,7 +4403,7 @@ let aL = () => {
             "data-cy": "tier-0-marketing-page",
             children: [
                 (0, o.jsx)(nJ, { className: aU.yH }),
-                (0, o.jsx)(n8, { navBarSections: M, activeSectionId: L }),
+                (0, o.jsx)(n7, { navBarSections: M, activeSectionId: L }),
                 (0, o.jsxs)("div", {
                     className: aU.Qr,
                     children: [
@@ -4821,8 +4821,8 @@ let a5 = function (e) {
         })
     );
 };
-var a8 = i(978836);
-let a7 = function (e) {
+var a7 = i(978836);
+let a8 = function (e) {
     let { lifted: t = !1 } = e;
     return (0, o.jsxs)("svg", {
         width: "100%",
@@ -4831,7 +4831,7 @@ let a7 = function (e) {
         fill: "none",
         xmlns: "http://www.w3.org/2000/svg",
         preserveAspectRatio: "none",
-        className: m()(a8.zr, { [a8.N]: t }),
+        className: m()(a7.zr, { [a7.N]: t }),
         children: [
             (0, o.jsx)("path", {
                 d: "M1175.02 650.847C567.943 650.847 449.538 793 0 793V0H2338V529.841C1912.54 529.841 1705.84 650.847 1175.02 650.847Z",
@@ -4846,11 +4846,11 @@ let a7 = function (e) {
                     y2: "975.136",
                     gradientUnits: "userSpaceOnUse",
                     children: [
-                        (0, o.jsx)("stop", { className: a8.eq }),
-                        (0, o.jsx)("stop", { offset: "0.339235", className: a8.l_ }),
-                        (0, o.jsx)("stop", { offset: "0.492065", className: a8.sM }),
-                        (0, o.jsx)("stop", { offset: "0.823236", className: a8.zi }),
-                        (0, o.jsx)("stop", { offset: "0.899558", className: a8.s1 }),
+                        (0, o.jsx)("stop", { className: a7.eq }),
+                        (0, o.jsx)("stop", { offset: "0.339235", className: a7.l_ }),
+                        (0, o.jsx)("stop", { offset: "0.492065", className: a7.sM }),
+                        (0, o.jsx)("stop", { offset: "0.823236", className: a7.zi }),
+                        (0, o.jsx)("stop", { offset: "0.899558", className: a7.s1 }),
                     ],
                 }),
             }),
@@ -4991,7 +4991,7 @@ var ll = i(403227),
     lc = i(377770);
 function lo(e) {
     let { inOfferExperience: t } = e;
-    return t ? (0, o.jsx)(a7, { lifted: t }) : null;
+    return t ? (0, o.jsx)(a8, { lifted: t }) : null;
 }
 let ld = () => {
         let { enabled: e } = aw.A.useConfig({ location: "PremiumMarketingHomeSettingsPage" });
@@ -5086,7 +5086,7 @@ let ld = () => {
                         className: lc.n1,
                         children: [
                             (0, o.jsx)(lo, { inOfferExperience: y }),
-                            (0, o.jsx)(t7.l, {
+                            (0, o.jsx)(t8.l, {
                                 className: lc.ij,
                                 size: "md",
                                 location: A.A.PREMIUM_WISHLIST_SETTINGS_HERO,
@@ -5102,7 +5102,7 @@ let ld = () => {
                             className: lc.iS,
                             children: [
                                 !P &&
-                                    (0, o.jsx)(t7.l, {
+                                    (0, o.jsx)(t8.l, {
                                         className: lc.ij,
                                         size: "md",
                                         location: A.A.PREMIUM_WISHLIST_SETTINGS_HERO,

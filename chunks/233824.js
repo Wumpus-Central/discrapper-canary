@@ -21,15 +21,15 @@ var s = i(477900),
     S = i(645619),
     x = i(517352),
     v = i(406810),
-    R = i(834730),
-    N = i(28863),
+    N = i(834730),
+    R = i(28863),
     b = i(641436),
     j = i(807098),
     G = i(637706),
     C = i(788883),
     y = i(7667),
-    M = i(990854);
-function V() {
+    V = i(990854);
+function M() {
     let e = (0, b.uF)(x.oW.GUILD_BOOST_MARKETING_PAGE_BANNER),
         t = (0, j.T)(e?.surface.asset),
         { countdownText: i, terms: n } = (0, y.A)(e?.promotionId ?? "");
@@ -38,31 +38,31 @@ function V() {
         c = (0, G.C)(r.helpArticle, ""),
         d = [r.body, n].filter((e) => "" !== e).join(" ");
     return (0, s.jsxs)("div", {
-        className: M.kL,
+        className: V.kL,
         children: [
             (0, s.jsx)(C.A, { componentType: o, componentId: a, promotionId: l }),
-            null != t && "" !== t && (0, s.jsx)("img", { src: t, className: M.LY, alt: "" }),
+            null != t && "" !== t && (0, s.jsx)("img", { src: t, className: V.LY, alt: "" }),
             (0, s.jsxs)("div", {
-                className: M.er,
+                className: V.er,
                 children: [
                     null != i &&
                         (0, s.jsxs)("div", {
-                            className: M.qW,
+                            className: V.qW,
                             children: [
                                 (0, s.jsx)(v.ClockIcon, {
                                     size: "custom",
                                     width: 12,
                                     height: 12,
                                     color: "currentColor",
-                                    className: M.y,
+                                    className: V.y,
                                 }),
-                                (0, s.jsx)(R.E, { variant: "body-xs/semibold", color: "text-default", children: i }),
+                                (0, s.jsx)(N.E, { variant: "body-xs/semibold", color: "text-default", children: i }),
                             ],
                         }),
                     (0, s.jsxs)("div", {
                         children: [
-                            (0, s.jsx)(R.E, { variant: "body-md/semibold", color: "text-default", children: r.header }),
-                            (0, s.jsxs)(R.E, {
+                            (0, s.jsx)(N.E, { variant: "body-md/semibold", color: "text-default", children: r.header }),
+                            (0, s.jsxs)(N.E, {
                                 variant: "body-sm/medium",
                                 color: "text-default",
                                 children: [
@@ -71,8 +71,8 @@ function V() {
                                         (0, s.jsxs)(s.Fragment, {
                                             children: [
                                                 "" !== d && " ",
-                                                (0, s.jsx)(N.Anchor, {
-                                                    className: M.nf,
+                                                (0, s.jsx)(R.Anchor, {
+                                                    className: V.nf,
                                                     href: c.url,
                                                     children: c.linkText,
                                                 }),
@@ -100,7 +100,7 @@ var P = i(414184),
     H = i(864310),
     Q = i(338548),
     W = i(178368),
-    K = i(448645),
+    K = i(927578),
     Y = i(987144),
     J = i(652215),
     Z = i(682901),
@@ -142,7 +142,7 @@ let X = function (e) {
                                             f > 0 ? k.A.unsafe_rawColors.GUILD_BOOSTING_PINK_REFRESH : "currentColor",
                                         className: O()($.Me, { [$.S3]: f > 0 }),
                                     }),
-                                    (0, s.jsx)(R.E, {
+                                    (0, s.jsx)(N.E, {
                                         className: $.n,
                                         variant: "body-md/semibold",
                                         children: q.intl.format(q.t["pob/cL"], { subscriptions: f }),
@@ -150,7 +150,7 @@ let X = function (e) {
                                 ],
                             }),
                             p > 0
-                                ? (0, s.jsx)(R.E, {
+                                ? (0, s.jsx)(N.E, {
                                       className: $.EV,
                                       variant: "body-sm/normal",
                                       children: q.intl.format(q.t.Jeto2u, { numSubscriptions: p }),
@@ -337,7 +337,7 @@ function eE(e) {
                                 className: eg.yC,
                                 children: [
                                     (0, s.jsx)(D.BoostGemIcon, { size: "xs", color: "currentColor" }),
-                                    (0, s.jsx)(R.E, {
+                                    (0, s.jsx)(N.E, {
                                         variant: "body-md/medium",
                                         children: q.intl.format(q.t["pob/cL"], { subscriptions: l }),
                                     }),
@@ -361,7 +361,7 @@ function eE(e) {
                                                 color: a ? "var(--text-default)" : "currentColor",
                                                 size: "sm",
                                             }),
-                                            (0, s.jsx)(R.E, {
+                                            (0, s.jsx)(N.E, {
                                                 variant: "body-md/medium",
                                                 color: a ? "text-default" : void 0,
                                                 children: e.getCopy(),
@@ -371,7 +371,7 @@ function eE(e) {
                                     t,
                                 );
                             }),
-                            (0, s.jsx)(R.E, {
+                            (0, s.jsx)(N.E, {
                                 className: eg.wx,
                                 variant: "body-md/medium",
                                 children: q.intl.string(em.default.nIj3LZ),
@@ -398,18 +398,18 @@ var e_ = i(156150),
     eS = i(805251),
     ex = i(775602),
     ev = i(533993),
-    eR = i(363487);
+    eN = i(363487);
 i(321073);
-var eN = i(512750),
+var eR = i(512750),
     eb = i(948134);
 i(628049);
 var ej = i(568065),
     eG = i(53776);
 let eC =
         "https://cdn.discordapp.com/assets/content/2b844e74bd90a5e0ccb408b039a4915f295d8b9c192c823a4afc69c1fc3604a2.png",
-    ey = new Set([...Array.from(ej.aH), ...Array.from(ej.m_), eN.FB, eN.d0]);
-var eM = i(998418),
-    eV = i(828162);
+    ey = new Set([...Array.from(ej.aH), ...Array.from(ej.m_), eR.FB, eR.d0]);
+var eV = i(998418),
+    eM = i(828162);
 i(667532);
 var eP = i(975571),
     eU = i(658937);
@@ -429,13 +429,13 @@ function eO(e) {
         } = e,
         { analyticsLocations: p } = (0, o.Ay)(),
         f = i !== ej.b_.INACTIVE,
-        A = (0, eR.A)(t),
+        A = (0, eN.A)(t),
         I = (0, r.bG)([ex.Ay], () => ex.Ay.useReducedMotion),
         S = n.useRef(null),
         [x, v] = n.useState(!1),
-        [N, b] = n.useState(!1),
+        [R, b] = n.useState(!1),
         [j, G] = n.useState(!1),
-        C = N || j,
+        C = R || j,
         y = n.useCallback(() => {
             let e = d.A.getGuild(t);
             null != e &&
@@ -449,14 +449,14 @@ function eO(e) {
                     guild: e,
                 });
         }, [t, p]),
-        M = n.useCallback(() => {
-            (_(), (0, eV.A)(t, l.A.GUILD_POWERUPS_MARKETING, E.skuId));
+        V = n.useCallback(() => {
+            (_(), (0, eM.A)(t, l.A.GUILD_POWERUPS_MARKETING, E.skuId));
         }, [t, E.skuId, _]),
-        V = { tension: 400, friction: 30 },
-        P = (0, ef.z)({ scale: C ? 0.85 : 1, y: C ? -32 : 0, config: V }),
-        U = (0, ef.z)({ scale: C ? 0.7 : 1, y: C ? -35 : 0, config: V }),
-        B = (0, ef.z)({ y: C ? -32 : 0, config: V }),
-        z = (0, ef.z)({ opacity: +!!C, transform: C ? "translateY(0)" : "translateY(16px)", config: V }),
+        M = { tension: 400, friction: 30 },
+        P = (0, ef.z)({ scale: C ? 0.85 : 1, y: C ? -32 : 0, config: M }),
+        U = (0, ef.z)({ scale: C ? 0.7 : 1, y: C ? -35 : 0, config: M }),
+        B = (0, ef.z)({ y: C ? -32 : 0, config: M }),
+        z = (0, ef.z)({ opacity: +!!C, transform: C ? "translateY(0)" : "translateY(16px)", config: M }),
         F = n.useCallback((e) => {
             e && v(!0);
         }, []),
@@ -506,7 +506,7 @@ function eO(e) {
                         className: eU.P_,
                         children: [
                             (0, s.jsx)(L.D, { className: eU.DD, variant: "heading-lg/semibold", children: a }),
-                            (0, s.jsx)(R.E, { className: eU.h_, variant: "body-md/medium", children: c }),
+                            (0, s.jsx)(N.E, { className: eU.h_, variant: "body-md/medium", children: c }),
                         ],
                     }),
                     (0, s.jsxs)("div", {
@@ -519,7 +519,7 @@ function eO(e) {
                                         size: "xs",
                                         color: k.A.unsafe_rawColors.GUILD_BOOSTING_PINK_REFRESH,
                                     }),
-                                    (0, s.jsx)(R.E, {
+                                    (0, s.jsx)(N.E, {
                                         className: eU.Vv,
                                         variant: "body-sm/semibold",
                                         children: q.intl.formatToPlainString(
@@ -534,7 +534,7 @@ function eO(e) {
                                     className: O()(eU.qS, eU.nt),
                                     children: [
                                         (0, s.jsx)(eI.CircleCheckIcon, { size: "xs", color: "currentColor" }),
-                                        (0, s.jsx)(R.E, {
+                                        (0, s.jsx)(N.E, {
                                             className: eU.nt,
                                             variant: "body-sm/semibold",
                                             children: q.intl.string(q.t.pCMkDb),
@@ -564,7 +564,7 @@ function eO(e) {
                             children: (0, s.jsx)(w.$, {
                                 variant: "secondary",
                                 text: q.intl.string(q.t.GoCQxU),
-                                onClick: M,
+                                onClick: V,
                                 fullWidth: !0,
                             }),
                         }),
@@ -585,7 +585,7 @@ function eO(e) {
 }
 function eL(e) {
     let { guildId: t, powerup: i, costDecorator: n, badge: r, onClose: a } = e,
-        l = (0, eM.Ay)(t, i).type;
+        l = (0, eV.Ay)(t, i).type;
     return (0, s.jsx)(eO, {
         guildId: t,
         activeStatus: l,
@@ -612,7 +612,7 @@ function ek(e) {
     }, [l.id]);
     let d = (function (e) {
         let t = [...e].reverse(),
-            i = t.findIndex((e) => e.skuId === eN.d0);
+            i = t.findIndex((e) => e.skuId === eR.d0);
         if (i > 0) {
             let [e] = t.splice(i, 1);
             t.unshift(e);
@@ -666,7 +666,7 @@ function ek(e) {
                               variant: "heading-xxl/semibold",
                               children: q.intl.string(em.default.wjI18Q),
                           }),
-                          (0, s.jsx)(R.E, {
+                          (0, s.jsx)(N.E, {
                               className: eU.fV,
                               variant: "body-md/medium",
                               children: q.intl.format(em.default.S562fn, {
@@ -719,7 +719,7 @@ let eH = function (e) {
                         className: eF.OA,
                         children: [
                             (0, s.jsx)(z.Ay, { className: eF.$f, guild: i, size: z.Ay.Sizes.SMALL }),
-                            (0, s.jsx)(R.E, { className: eF.J5, variant: "body-md/semibold", children: i.name }),
+                            (0, s.jsx)(N.E, { className: eF.J5, variant: "body-md/semibold", children: i.name }),
                         ],
                     }),
                     (0, s.jsx)(ez.A, {
@@ -817,15 +817,15 @@ function eZ(e) {
         { analyticsLocations: g } = (0, o.Ay)(),
         x = n.useRef(null),
         v = n.useRef(null),
-        R = n.useRef(null),
         N = n.useRef(null),
+        R = n.useRef(null),
         b = n.useCallback(() => {
             a?.();
         }, [a]),
         j = n.useCallback(() => {
-            null != R.current &&
+            null != N.current &&
                 null != v.current &&
-                v.current.scrollIntoViewNode({ node: R.current, animate: !0, shouldScrollToStart: !0 });
+                v.current.scrollIntoViewNode({ node: N.current, animate: !0, shouldScrollToStart: !0 });
         }, []),
         G = n.useCallback(
             (e) => {
@@ -856,24 +856,24 @@ function eZ(e) {
     n.useEffect(() => {
         C && y && (0, f.z9)(i.id);
     }, [i.id, C, y]);
-    let M = (0, r.bG)([S.A], () => S.A.hasFetchedPowerupCatalog(i.id));
+    let V = (0, r.bG)([S.A], () => S.A.hasFetchedPowerupCatalog(i.id));
     return (
         n.useEffect(() => {
-            if (l && M) {
+            if (l && V) {
                 let e = setTimeout(() => {
                     j();
                 }, 100);
                 return () => clearTimeout(e);
             }
-        }, [l, j, M]),
+        }, [l, j, V]),
         (0, s.jsxs)(s.Fragment, {
             children: [
                 null != a &&
                     (0, s.jsx)("div", {
-                        ref: N,
+                        ref: R,
                         className: er.Yk,
                         children: (0, s.jsx)(E.xp, {
-                            containerRef: N,
+                            containerRef: R,
                             children: (0, s.jsx)(h.D, {
                                 className: er.b,
                                 onClick: b,
@@ -899,7 +899,7 @@ function eZ(e) {
                                             onCtaVisibilityChange: d,
                                             className: er.Oh,
                                         }),
-                                        (0, s.jsx)(V, {}),
+                                        (0, s.jsx)(M, {}),
                                         (0, s.jsx)(eJ, {
                                             guild: i,
                                             analyticsLocation: t,
@@ -913,7 +913,7 @@ function eZ(e) {
                         }),
                         (0, s.jsx)("div", {
                             className: er.uE,
-                            children: (0, s.jsx)(ek, { ref: R, guild: e.guild, onClose: b }),
+                            children: (0, s.jsx)(ek, { ref: N, guild: e.guild, onClose: b }),
                         }),
                         (0, s.jsx)("div", {
                             className: er.o6,

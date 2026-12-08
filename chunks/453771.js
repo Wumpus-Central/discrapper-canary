@@ -5,7 +5,7 @@ var i = n(796873),
     l = n(71393),
     o = n(287809),
     d = n(255438),
-    c = n(448645),
+    c = n(927578),
     u = n(292348),
     _ = n(652215),
     E = n(682901),
@@ -76,10 +76,10 @@ n.d(
             return r().filesize(e);
         },
         Iu: function (e) {
-            let { guildId: t, maxSize: n } = e,
-                i = (0, d.Xq)((n ?? m(t)) / 1024, { useKibibytes: !0 }),
-                r = (0, c.EJ)(E.PremiumTypes.TIER_2, { useSpace: !1 });
-            return A.intl.format(A.t["+R2TzS"], { maxSize: i, premiumMaxSize: r });
+            let { guildId: t, maxSize: n, message: i = A.t["+R2TzS"] } = e,
+                r = (0, d.Xq)((n ?? m(t)) / 1024, { useKibibytes: !0 }),
+                a = (0, c.EJ)(E.PremiumTypes.TIER_2, { useSpace: !1 });
+            return A.intl.format(i, { maxSize: r, premiumMaxSize: a });
         },
         TX: function (e) {
             return I(e.name, e.type);

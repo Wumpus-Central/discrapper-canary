@@ -39,9 +39,9 @@
     Kf: () => eJ,
     tZ: () => ex,
     SD: () => ev,
-    p5: () => e5,
+    p5: () => e9,
     Ns: () => e4,
-    sb: () => e9,
+    sb: () => e5,
     Qo: () => eY,
     I3: () => eD,
     RR: () => eF,
@@ -83,7 +83,7 @@ var O = n(183636),
     M = n(403362),
     k = n(975571),
     U = n(723702),
-    D = n(448645);
+    D = n(927578);
 (n(845890), n(265704));
 var Q = n(178540),
     G = n(449010),
@@ -831,10 +831,10 @@ function e1(e) {
 function e2() {
     return (0, p.yK)([q.A], () => [...q.A.quests.values()]).some((e) => e.preview);
 }
-function e5() {
+function e9() {
     return e2();
 }
-function e9(e) {
+function e5(e) {
     let t = e?.userStatus != null && (0, $.gO)(e.userStatus, H.uF.ACTIVITY_PANEL),
         n = eR(e ?? null),
         r = e?.userStatus?.claimedAt != null,
