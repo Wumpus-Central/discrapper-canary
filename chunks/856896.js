@@ -1,13 +1,13 @@
 n.d(t, {
-    P7: () => O,
-    WF: () => g,
-    ik: () => T,
-    qC: () => y,
-    Rl: () => R,
-    oq: () => L,
-    xI: () => C,
-    Eg: () => N,
-    p7: () => b,
+    P7: () => S,
+    WF: () => p,
+    ik: () => m,
+    qC: () => O,
+    Rl: () => N,
+    oq: () => C,
+    xI: () => T,
+    Eg: () => g,
+    p7: () => R,
 });
 var i = n(517846),
     r = n(620632),
@@ -16,7 +16,7 @@ var i = n(517846),
     l = n(669700),
     o = n(181041),
     d = n(828488),
-    c = n(461207),
+    c = n(987741),
     u = n(727011),
     _ = n(120570),
     E = n(855986);
@@ -44,9 +44,7 @@ let h = new f(a.h, {
 });
 n(575279);
 var I = n(652215);
-let p = 0,
-    m = new Map();
-async function g(e) {
+async function p(e) {
     let {
         channelId: t,
         guildId: n,
@@ -55,145 +53,120 @@ async function g(e) {
         limit: l = 25,
         isJump: c,
         throwOnError: u = !1,
-        hydrateMessages: _,
+        hydrateMessages: E,
     } = e;
     if (!(0, d.Lc)(n, "fetch_channel_conversations")) return;
-    let E = `${i}:${s}:${l}:${!0 === c}:${_?.limit ?? null}:${null != _}`;
-    if (o.A.isListFetchPending(t, E)) return;
-    let A = ++p;
+    let A = `${i}:${s}:${l}:${!0 === c}`;
+    if (o.A.isListFetchPending(t, A)) return;
     a.h.dispatch({
         type: "CHANNEL_CONVERSATIONS_FETCH_START",
-        guildId: n,
-        requestId: A,
         channelId: t,
         direction: i,
-        requestKey: E,
+        requestKey: A,
         isJump: c ?? !1,
     });
     let f = { limit: l };
     (null != s && ("before" === i ? (f.before = s) : "after" === i ? (f.after = s) : (f.around = s)),
-        null != _ && ((f.include_messages = !0), (f.message_limit = _.limit ?? void 0)));
+        null != E && ((f.include_messages = !0), (f.message_limit = E.limit ?? void 0)));
     try {
-        let e = await r.Bo.get({
-            url: I.Rsh.CHANNEL_CONVERSATIONS(t),
-            query: f,
-            oldFormErrors: !0,
-            rejectWithError: !0,
-        });
-        if (!o.A.isListFetchPending(t, E, A)) return;
-        let n = e.body.conversations;
+        let e = (
+            await r.Bo.get({ url: I.Rsh.CHANNEL_CONVERSATIONS(t), query: f, oldFormErrors: !0, rejectWithError: !0 })
+        ).body.conversations;
         return (
             a.h.dispatch({
                 type: "CHANNEL_CONVERSATIONS_FETCH_SUCCESS",
-                requestId: A,
                 channelId: t,
-                rawConversations: n,
+                rawConversations: e,
                 direction: i,
-                requestKey: E,
+                requestKey: A,
                 anchor: s,
                 isJump: c ?? !1,
-                fullyHydrated: !1,
+                fullyHydrated: E?.limit == null,
+                selectedConversationId: _.A.getSelectedConversationId(t),
             }),
-            n
+            e
         );
     } catch {
-        if (!o.A.isListFetchPending(t, E, A)) return;
-        if (
-            (a.h.dispatch({ type: "CHANNEL_CONVERSATIONS_FETCH_FAILURE", requestId: A, channelId: t, requestKey: E }),
-            u)
-        )
+        if ((a.h.dispatch({ type: "CHANNEL_CONVERSATIONS_FETCH_FAILURE", channelId: t, requestKey: A }), u))
             throw Error("Failed to fetch conversations");
     }
 }
-function T(e, t) {
-    return (a.h.dispatch({ type: "CONVERSATION_PREVIEW_OPEN", conversationId: t }), S(e, t));
-}
-function S(e, t) {
-    if (null != c.A.getConversation(t)) return Promise.resolve();
-    let n = m.get(t);
-    if (null != n && c.A.getRecordRequestId(t) === n.requestId) return n.promise;
-    let i = ++p;
-    a.h.dispatch({ type: "CONVERSATION_FETCH_START", channelId: e, conversationId: t, requestId: i });
-    let s = (async () => {
+async function m(e, t) {
+    if (!c.A.touchConversation(t))
         try {
             let n = await r.Bo.get({ url: I.Rsh.CHANNEL_CONVERSATION(e, t), oldFormErrors: !0, rejectWithError: !0 });
-            if (c.A.getRecordRequestId(t) !== i) return;
-            a.h.dispatch({ type: "CONVERSATION_FETCH_SUCCESS", channelId: e, rawConversation: n.body, requestId: i });
-        } catch {
-            if (c.A.getRecordRequestId(t) !== i) return;
-            a.h.dispatch({ type: "CONVERSATION_FETCH_FAILURE", conversationId: t, requestId: i });
-        } finally {
-            m.get(t)?.requestId === i && m.delete(t);
-        }
-    })();
-    return (m.set(t, { requestId: i, promise: s }), s);
+            a.h.dispatch({ type: "CONVERSATION_FETCH_SUCCESS", channelId: e, rawConversation: n.body });
+        } catch {}
 }
-function N() {
+function g() {
     a.h.dispatch({ type: "CONVERSATIONS_TOGGLE_HIGHLIGHTING" });
 }
-function C(e, t, n) {
+function T(e, t, n) {
     let { cacheType: i, shouldJump: r = !0 } = n;
     if (
         null == t ||
-        (a.h.dispatch({ type: "SET_SELECTED_CONVERSATION", channelId: e, conversationId: t }),
+        (a.h.dispatch({ type: "SET_SELECTED_CONVERSATION", channelId: e, conversationId: t, cacheType: i }),
         (async function (e, t, n) {
-            (await ("preview" === n ? T(e, t) : S(e, t)), _.A.getSelectedConversationId(e) === t && y(e, t, {}));
+            ("preview" === n && (await m(e, t)),
+                O(e, t, { includeReactions: !0, includeMessageReferences: !0, cacheType: n }));
         })(e, t, i),
         !r)
     )
         return;
-    let l = c.A.getConversation(t)?.startMessageId;
+    let l = _.A.getConversation(e)?.startMessageId;
     null != l && s.A.jumpToMessage({ channelId: e, messageId: l, flash: !1 });
 }
-function O(e, t) {
+function S(e, t) {
     a.h.dispatch({ type: "CLEAR_CONVERSATION_SELECTION", channelId: e, conversationId: t });
 }
-function R(e) {
+function N(e) {
     a.h.dispatch({ type: "CONVERSATION_FOCUS_REQUEST", messageId: e });
 }
-function L(e, t, n) {
+function C(e, t, n) {
     a.h.dispatch({ type: "SET_CONVERSATION_FEEDBACK_RATING", channelId: e, conversationId: t, rating: n });
 }
-async function y(e, t, n) {
-    let { previewLimit: i, includeMessageReferences: s, includeReactions: l } = n,
-        o = null == i;
-    if (
-        null == c.A.getConversation(t) ||
-        (o ? c.A.isFullyHydrated(t) : null != c.A.getHydratedMessages(t)) ||
-        c.A.isConversationFetchPending(t, o)
-    )
-        return;
-    let d = ++p;
-    a.h.dispatch({ type: "CONVERSATION_MESSAGES_FETCH_START", requestId: d, channelId: e, conversationId: t, full: o });
-    try {
-        let n = await r.Bo.get({
-            url: I.Rsh.CHANNEL_CONVERSATION_MESSAGES(e, t),
-            query: { limit: i, include_message_references: o || s, include_reactions: o || l },
-            oldFormErrors: !0,
-            rejectWithError: !0,
-        });
-        if (c.A.getHydrationRequestId(t, o) !== d) return;
+async function O(e, t, n) {
+    let { previewLimit: i, includeMessageReferences: s, includeReactions: l, cacheType: d } = n,
+        u = null == i;
+    if (u) {
+        if ("preview" === d ? c.A.isFullyHydrated(t) : o.A.isFullyHydrated(e, t)) return;
+    } else if (null != ("preview" === d ? c.A.getHydratedMessages(t) : o.A.getHydratedMessages(e, t))) return;
+    if (!("preview" === d ? c.A.isConversationFetchPending(t, u) : o.A.isConversationFetchPending(t, u))) {
         a.h.dispatch({
-            type: "CONVERSATION_MESSAGES_FETCH_SUCCESS",
-            requestId: d,
+            type: "CONVERSATION_MESSAGES_FETCH_START",
             channelId: e,
             conversationId: t,
-            messages: n.body.messages,
-            messageReferences: n.body.reference_messages,
-            fullyHydrated: o,
+            full: u,
+            cacheType: d,
         });
-    } catch {
-        if (c.A.getHydrationRequestId(t, o) !== d) return;
-        a.h.dispatch({
-            type: "CONVERSATION_MESSAGES_FETCH_FAILURE",
-            requestId: d,
-            channelId: e,
-            conversationId: t,
-            full: o,
-        });
+        try {
+            let n = await r.Bo.get({
+                url: I.Rsh.CHANNEL_CONVERSATION_MESSAGES(e, t),
+                query: { limit: i, include_message_references: s, include_reactions: l },
+                oldFormErrors: !0,
+                rejectWithError: !0,
+            });
+            a.h.dispatch({
+                type: "CONVERSATION_MESSAGES_FETCH_SUCCESS",
+                channelId: e,
+                conversationId: t,
+                messages: n.body.messages,
+                messageReferences: n.body.reference_messages,
+                fullyHydrated: u,
+                cacheType: d,
+            });
+        } catch {
+            a.h.dispatch({
+                type: "CONVERSATION_MESSAGES_FETCH_FAILURE",
+                channelId: e,
+                conversationId: t,
+                full: u,
+                cacheType: d,
+            });
+        }
     }
 }
-function b(e, t) {
+function R(e, t) {
     (u.X.trackEntrypointImpression({ channelId: e, conversationCount: t }),
         h.shouldTriggerOnNextExposure() && l.Ay.fireSurveyAction(i.w.TOPICAL_NAVIGATION_MULTIPLE_IMPRESSIONS),
         a.h.dispatch({ type: "TOPICAL_NAVIGATION_ENTRYPOINT_IMPRESSION" }));

@@ -4,20 +4,21 @@ var i,
     a = n.n(r),
     s = n(855986),
     l = n(73153),
-    o = n(461207),
-    d = n(519460),
-    c = n(432005),
-    u = n(734057),
-    _ = n(596344),
-    E = n(652215),
-    A =
+    o = n(181041),
+    d = n(987741),
+    c = n(519460),
+    u = n(432005),
+    _ = n(734057),
+    E = n(596344),
+    A = n(652215),
+    f =
         (((i = {})[(i.LOADED = 0)] = "LOADED"),
         (i[(i.NOT_LOADED = 1)] = "NOT_LOADED"),
         (i[(i.DELETED = 2)] = "DELETED"),
         i);
-let f = Object.freeze({ state: 1 }),
-    h = new Set();
-class I {
+let h = Object.freeze({ state: 1 }),
+    I = new Set();
+class p {
     _cachedMessages = new (a())({ max: 100, dispose: (e, t) => this.handleCacheDisposed(e, t) });
     _cachedMessageIds = new Set();
     handleCacheDisposed(e, t) {
@@ -39,7 +40,7 @@ class I {
         return this._cachedMessageIds;
     }
 }
-let p = new (class {
+let m = new (class {
     _channelCaches = new Map();
     has(e, t) {
         return this._channelCaches.get(e)?.has(t) ?? !1;
@@ -49,11 +50,11 @@ let p = new (class {
     }
     set(e, t, n) {
         let i = this._channelCaches.get(e);
-        (null == i && ((i = new I()), this._channelCaches.set(e, i)), i.set(t, n));
+        (null == i && ((i = new p()), this._channelCaches.set(e, i)), i.set(t, n));
     }
     updateExistingMessageIfCached(e) {
         let t = this._channelCaches.get(e.channel_id);
-        return null != t && !!t.has(e.id) && (t.set(e.id, { state: 0, message: (0, c.rh)(e) }), !0);
+        return null != t && !!t.has(e.id) && (t.set(e.id, { state: 0, message: (0, u.rh)(e) }), !0);
     }
     deleteChannelCache(e) {
         return this._channelCaches.delete(e);
@@ -72,9 +73,9 @@ let p = new (class {
         this._channelCaches.clear();
     }
 })();
-function m(e) {
+function g(e) {
     let t = !1;
-    if ((p.updateExistingMessageIfCached(e) && (t = !0), E.sl8.has(e.type))) {
+    if ((m.updateExistingMessageIfCached(e) && (t = !0), A.sl8.has(e.type))) {
         let n = e.message_reference;
         if (null == n) return t;
         let i = n.message_id;
@@ -82,136 +83,136 @@ function m(e) {
         if ("referenced_message" in e) {
             let t = e.referenced_message;
             null != t
-                ? (p.set(t.channel_id, t.id, { state: 0, message: (0, c.rh)(t) }),
-                  e.type === E.lAJ.THREAD_STARTER_MESSAGE && m(t))
-                : p.set(n.channel_id, i, { state: 2 });
+                ? (m.set(t.channel_id, t.id, { state: 0, message: (0, u.rh)(t) }),
+                  e.type === A.lAJ.THREAD_STARTER_MESSAGE && g(t))
+                : m.set(n.channel_id, i, { state: 2 });
         } else {
-            let e = _.A.getMessage(n.channel_id, i) ?? o.A.getMessage(i);
-            null != e ? p.set(n.channel_id, i, { state: 0, message: e }) : p.set(n.channel_id, i, f);
+            let e = E.A.getMessage(n.channel_id, i) ?? o.A.getMessage(n.channel_id, i) ?? d.A.getMessage(i);
+            null != e ? m.set(n.channel_id, i, { state: 0, message: e }) : m.set(n.channel_id, i, h);
         }
         t = !0;
     }
     return t;
 }
-function g(e, t) {
+function T(e, t) {
     let n = !1;
     for (let i of e) n = !1 !== t(i) || n;
     return n;
 }
-function T(e) {
-    let { messages: t } = e;
-    return g(t, (e) => m(e));
-}
 function S(e) {
-    let { data: t } = e;
-    return g(t, (e) => {
-        let { messages: t } = e;
-        return g(t, (e) => g(e, (e) => m(e)));
-    });
+    let { messages: t } = e;
+    return T(t, (e) => g(e));
 }
 function N(e) {
-    return p.deleteChannelCache(e.channel.id);
+    let { data: t } = e;
+    return T(t, (e) => {
+        let { messages: t } = e;
+        return T(t, (e) => T(e, (e) => g(e)));
+    });
 }
-function C(e, t) {
-    if (!p.has(e, t)) return !1;
-    p.set(e, t, { state: 2 });
+function C(e) {
+    return m.deleteChannelCache(e.channel.id);
 }
-function O() {
-    p.clear();
+function O(e, t) {
+    if (!m.has(e, t)) return !1;
+    m.set(e, t, { state: 2 });
 }
-function R(e) {
+function R() {
+    m.clear();
+}
+function y(e) {
     let { firstMessages: t } = e;
-    return null != t && g(t, (e) => m(e));
+    return null != t && T(t, (e) => g(e));
 }
 class L extends s.Ay.Store {
     static displayName = "ReferencedMessageStore";
     initialize() {
-        this.waitFor(_.A, u.A, o.A);
+        this.waitFor(E.A, _.A, o.A, d.A);
     }
     getMessageByReference(e) {
         let t;
-        return (null != e && (t = p.get(e.channel_id, e.message_id)), t ?? f);
+        return (null != e && (t = m.get(e.channel_id, e.message_id)), t ?? h);
     }
     getMessage(e, t) {
-        return p.get(e, t) ?? f;
+        return m.get(e, t) ?? h;
     }
     getReplyIdsForChannel(e) {
         let t;
-        return (null != e && (t = p.getCachedMessageIdsForChannel(e)), t ?? h);
+        return (null != e && (t = m.getCachedMessageIdsForChannel(e)), t ?? I);
     }
 }
-let y = new L(l.h, {
+let b = new L(l.h, {
     CACHE_LOADED: function (e) {
         let { messages: t } = e;
-        return g(Object.values(t), (e) => g(Object.values(e), (e) => m(e)));
+        return T(Object.values(t), (e) => T(Object.values(e), (e) => g(e)));
     },
-    LOCAL_MESSAGES_LOADED: T,
-    LOAD_MESSAGES_SUCCESS: T,
-    LOAD_MESSAGES_AROUND_SUCCESS: T,
-    SEARCH_MESSAGES_SUCCESS: S,
+    LOCAL_MESSAGES_LOADED: S,
+    LOAD_MESSAGES_SUCCESS: S,
+    LOAD_MESSAGES_AROUND_SUCCESS: S,
+    SEARCH_MESSAGES_SUCCESS: N,
     SMART_SEARCH_FETCH_SUCCESS: function (e) {
         let { messages: t } = e;
-        return g(t, (e) => m(e));
+        return T(t, (e) => g(e));
     },
-    MOD_VIEW_SEARCH_MESSAGES_SUCCESS: S,
+    MOD_VIEW_SEARCH_MESSAGES_SUCCESS: N,
     CONVERSATION_MESSAGES_FETCH_SUCCESS: function (e) {
         let { messages: t, messageReferences: n } = e;
-        return g(t.concat(n), (e) => m(e));
+        return T(t.concat(n), (e) => g(e));
     },
     CHANNEL_CONVERSATIONS_FETCH_SUCCESS: function (e) {
         let { rawConversations: t } = e;
-        return g(t, (e) => {
+        return T(t, (e) => {
             let { messages: t } = e;
-            return g(t ?? [], (e) => m(e));
+            return T(t ?? [], (e) => g(e));
         });
     },
-    LOAD_THREADS_SUCCESS: R,
-    LOAD_ARCHIVED_THREADS_SUCCESS: R,
+    LOAD_THREADS_SUCCESS: y,
+    LOAD_ARCHIVED_THREADS_SUCCESS: y,
     MESSAGE_EXPLICIT_CONTENT_SCAN_TIMEOUT: function (e) {
         let { messageId: t, channelId: n } = e;
-        if (!p.has(n, t)) return !1;
-        let i = p.get(n, t);
+        if (!m.has(n, t)) return !1;
+        let i = m.get(n, t);
         if (null == i || 0 !== i.state) return !1;
-        p.set(n, t, { state: 0, message: (0, d.T)(i.message) });
+        m.set(n, t, { state: 0, message: (0, c.T)(i.message) });
     },
     LOAD_FORUM_POSTS: function (e) {
         let { threads: t } = e;
-        return g(Object.values(t), (e) => {
+        return T(Object.values(t), (e) => {
             let { first_message: t } = e;
-            return null != t && m(t);
+            return null != t && g(t);
         });
     },
     MESSAGE_CREATE: function (e) {
         let { message: t } = e;
-        return !!_.A.getMessages(t.channel_id).ready && m(t);
+        return !!E.A.getMessages(t.channel_id).ready && g(t);
     },
     MESSAGE_UPDATE: function (e) {
         let { message: t } = e,
             n = t.id,
             i = t.channel_id;
-        if (!p.has(i, n)) return !1;
-        let r = p.get(i, n);
+        if (!m.has(i, n)) return !1;
+        let r = m.get(i, n);
         if (null == r || 0 !== r.state) return !1;
-        p.set(i, n, { state: 0, message: (0, c.IU)(r.message, t) });
+        m.set(i, n, { state: 0, message: (0, u.IU)(r.message, t) });
     },
     MESSAGE_DELETE: function (e) {
         let { id: t, channelId: n } = e;
-        return C(n, t);
+        return O(n, t);
     },
     MESSAGE_DELETE_BULK: function (e) {
         let { ids: t, channelId: n } = e;
-        return g(t, (e) => C(n, e));
+        return T(t, (e) => O(n, e));
     },
     CREATE_PENDING_REPLY: function (e) {
         let { message: t } = e;
-        p.set(t.channel_id, t.id, { state: 0, message: t });
+        m.set(t.channel_id, t.id, { state: 0, message: t });
     },
-    CHANNEL_DELETE: N,
-    THREAD_DELETE: N,
+    CHANNEL_DELETE: C,
+    THREAD_DELETE: C,
     GUILD_DELETE: function () {
-        if (0 === p.retainWhere((e) => null != u.A.getChannel(e))) return !1;
+        if (0 === m.retainWhere((e) => null != _.A.getChannel(e))) return !1;
     },
-    CONNECTION_OPEN: O,
-    LOGOUT: O,
+    CONNECTION_OPEN: R,
+    LOGOUT: R,
 });
-n.d(t, {}, { A: y, a: A });
+n.d(t, {}, { A: b, a: f });
