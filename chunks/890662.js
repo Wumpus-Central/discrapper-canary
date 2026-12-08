@@ -23,8 +23,8 @@ var i,
     C = n(111162),
     O = n(129230),
     R = n(353835),
-    L = n(927813),
-    y = n(723702),
+    y = n(927813),
+    L = n(723702),
     b = n(856383),
     D = n(175306);
 (n(393431), n(532706), n(42231), n(232424), n(949626), n(767709), n(65162));
@@ -998,7 +998,7 @@ let el = new (class {
     }),
     ed = (function () {
         let e;
-        if (y.isPlatformEmbedded) {
+        if (L.isPlatformEmbedded) {
             try {
                 e = P.Ay.requireModule("discord_erlpack");
             } catch {
@@ -1134,23 +1134,23 @@ let eC = Object.freeze({
         count_dispatches_left_after_yield: [0, 0],
         count_initial_dispatches_length: [0, 0],
     }),
-    eL = Object.freeze({
+    ey = Object.freeze({
         longer_dispatch: 0,
         exceeded_max_consecutive_flushes: 0,
         fired_due_to_max_timeout: 0,
         skip_idle_callback_due_to_backgrounded: 0,
     });
-class ey {
+class eL {
     _timeTracking = (0, eg.cloneDeep)(eC);
     _timingStats = (0, eg.cloneDeep)(eO);
     _measurements = (0, eg.cloneDeep)(eR);
-    _eventCounts = (0, eg.cloneDeep)(eL);
+    _eventCounts = (0, eg.cloneDeep)(ey);
     _enabled = !1;
     reset() {
         ((this._timeTracking = (0, eg.cloneDeep)(eC)),
             (this._timingStats = (0, eg.cloneDeep)(eO)),
             (this._measurements = (0, eg.cloneDeep)(eR)),
-            (this._eventCounts = (0, eg.cloneDeep)(eL)));
+            (this._eventCounts = (0, eg.cloneDeep)(ey)));
     }
     clearTime(e) {
         this._timeTracking[e] = null;
@@ -1248,7 +1248,7 @@ class ew {
     _isBackgrounded = !1;
     _enableRequestIdleCallback = !0;
     _criticalWorkScheduled = !1;
-    telemetry = new ey();
+    telemetry = new eL();
     _logger = eU;
     _trackAppBackgrounded(e) {
         this._isBackgrounded === e ||
@@ -1891,7 +1891,7 @@ var eJ = n(33282),
 class e6 extends e3.G {
     constructor() {
         super("discord_protos.qos_token.v1.QosToken", [
-            { no: 1, name: "client_provided", kind: "message", T: () => e8 },
+            { no: 1, name: "client_provided", kind: "message", T: () => e7 },
             { no: 2, name: "derived", kind: "message", T: () => e9 },
         ]);
     }
@@ -1910,7 +1910,7 @@ class e6 extends e3.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.clientProvided = e8.internalBinaryRead(e, e.uint32(), n, r.clientProvided);
+                    r.clientProvided = e7.internalBinaryRead(e, e.uint32(), n, r.clientProvided);
                     break;
                 case 2:
                     r.derived = e9.internalBinaryRead(e, e.uint32(), n, r.derived);
@@ -1926,7 +1926,7 @@ class e6 extends e3.G {
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.clientProvided && e8.internalBinaryWrite(e.clientProvided, t.tag(1, e0.O0.LengthDelimited).fork(), n).join(),
+        (e.clientProvided && e7.internalBinaryWrite(e.clientProvided, t.tag(1, e0.O0.LengthDelimited).fork(), n).join(),
             e.derived && e9.internalBinaryWrite(e.derived, t.tag(2, e0.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? e0.f$.onWrite : i)(this.typeName, e, t), t);
@@ -1969,8 +1969,8 @@ class e4 extends e3.G {
         return (!1 !== i && (!0 == i ? e0.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e8 = new e4();
-class e7 extends e3.G {
+let e7 = new e4();
+class e8 extends e3.G {
     constructor() {
         super("discord_protos.qos_token.v1.DerivedQosData", [
             { no: 1, name: "claims", kind: "scalar", T: 12 },
@@ -2019,7 +2019,7 @@ class e7 extends e3.G {
         return (!1 !== i && (!0 == i ? e0.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e9 = new e7();
+let e9 = new e8();
 class te extends e3.G {
     constructor() {
         super("discord_protos.qos_token.v1.Claims", [
@@ -2090,9 +2090,9 @@ function tl(e) {
     ts = e;
 }
 function to() {}
-let td = 30 * L.A.Millis.SECOND,
-    tc = 3 * L.A.Millis.MINUTE,
-    tu = +L.A.Millis.MINUTE;
+let td = 30 * y.A.Millis.SECOND,
+    tc = 3 * y.A.Millis.MINUTE,
+    tu = +y.A.Millis.MINUTE;
 function t_(e) {
     return null == e ? 0 : "string" == typeof e ? e.length : e.byteLength;
 }
@@ -2459,7 +2459,8 @@ class tA extends eQ {
     _handleHeartbeatTimeout() {
         (this._cleanup((e) => e.close(4e3)), (this.connectionState = D.A.WILL_RECONNECT));
         let e = this.gatewayBackoff.fail(() => this._connect());
-        tr.warn(`[ACK TIMEOUT] reconnecting in ${(e / 1e3).toFixed(2)} seconds.`);
+        (tr.warn(`[ACK TIMEOUT] reconnecting in ${(e / 1e3).toFixed(2)} seconds.`),
+            this.emit("reconnect_scheduled", { delayMs: e }));
     }
     _handleClose(e, t, n) {
         if (((e = e || !1), this._cleanup(), this.emit("close", { code: t, reason: n }), 4004 === t))
@@ -2478,11 +2479,12 @@ class tA extends eQ {
         else {
             let i = this.gatewayBackoff.fail(() => this._connect());
             (tr.info(`[WS CLOSED] (${e.toString()}, ${t}, ${n}) retrying in ${(i / 1e3).toFixed(2)} seconds.`),
-                this.gatewayBackoff.fails > 4 && this._reset(e, t, n));
+                this.gatewayBackoff.fails > 4 && this._reset(e, t, n),
+                this.emit("reconnect_scheduled", { delayMs: i }));
         }
     }
     _tryDetectInvalidIOSToken(e, t, n) {
-        (0, y.un)() &&
+        (0, L.un)() &&
             null != this.token &&
             1001 === e &&
             "Stream end encountered" === t &&
@@ -2574,7 +2576,7 @@ class tA extends eQ {
             a = (function (e, t) {
                 let n;
                 var i = tn.A.getForUser(e);
-                let r = e8.create({ isActive: t });
+                let r = e7.create({ isActive: t });
                 if (null != i)
                     try {
                         n = (0, tt.ii)(e9, i);
@@ -2678,6 +2680,7 @@ class tA extends eQ {
             ? (tr.verbose(".connect() called, new state is WILL_RECONNECT"),
               (this.connectionState = D.A.WILL_RECONNECT),
               (this.firstConnectAttemptStartTime = 0),
+              this.emit("reconnect_scheduled", { delayMs: 0 }),
               this._connect(),
               !0)
             : (tr.error("Cannot start a new connection, connection state is not closed"), !1);
@@ -2686,7 +2689,8 @@ class tA extends eQ {
         let { action: t, error: n, metricAction: i } = e;
         tr.error(`resetSocketAndClearCacheOnError during ${t}: ${n.message}`, n.stack);
         let r = (0, E.b)();
-        (S.A.increment({ name: _.K.SOCKET_CRASHED, tags: [`action:${i ?? t}`, `modded_client:${r}`] }, !0),
+        if (
+            (S.A.increment({ name: _.K.SOCKET_CRASHED, tags: [`action:${i ?? t}`, `modded_client:${r}`] }, !0),
             !1 !== e.sentry && b.A.captureException(n, { tags: { socketCrashedAction: t } }),
             O.default.track(eA.HAw.GATEWAY_SOCKET_RESET, {
                 error_message: n.message,
@@ -2699,12 +2703,16 @@ class tA extends eQ {
             this.dispatcher.clear(),
             (this.connectionState = D.A.WILL_RECONNECT),
             this.dispatchExceptionBackoff.cancel(),
-            0 === this.dispatchExceptionBackoff._fails
-                ? (tr.verbose("Triggering fast reconnect"),
-                  this.dispatchExceptionBackoff.fail(() => {}),
-                  setTimeout(() => this._connect(), 0))
-                : this.dispatchExceptionBackoff.fail(() => this._connect()),
-            (this.didForceClearGuildHashes = !0),
+            0 === this.dispatchExceptionBackoff._fails)
+        )
+            (tr.verbose("Triggering fast reconnect"),
+                this.dispatchExceptionBackoff.fail(() => {}),
+                setTimeout(() => this._connect(), 0));
+        else {
+            let e = this.dispatchExceptionBackoff.fail(() => this._connect());
+            this.emit("reconnect_scheduled", { delayMs: e });
+        }
+        ((this.didForceClearGuildHashes = !0),
             h.h.dispatch({ type: "CLEAR_CACHES", reason: `Socket reset during ${t}` }),
             h.h.dispatch({ type: "LIBDISCORE_RESET" }),
             clearTimeout(this.dispatchSuccessTimer),
@@ -2767,7 +2775,7 @@ class tA extends eQ {
             (this.iosGoingAwayEventCount = 0),
             (this.nextReconnectIsImmediate = !0),
             this.willReconnect()
-                ? this._connect()
+                ? (this.emit("reconnect_scheduled", { delayMs: 0 }), this._connect())
                 : t && this.connectionState !== D.A.SESSION_ESTABLISHED && this._handleClose(!0, 0, e));
     }
     send = (e, t, n) => {

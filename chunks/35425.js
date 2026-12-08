@@ -23,8 +23,8 @@ var i = n(435558),
     C = n(753181),
     O = n(723702),
     R = n(175306),
-    L = n(77729),
-    y = n(376463),
+    y = n(77729),
+    L = n(376463),
     b = n(129230),
     D = n(209489),
     v = n(890662),
@@ -226,7 +226,7 @@ let W = new c.A("ConnectionStore"),
         n = h.default.getInstallationForTracking();
     return {
         token: e,
-        userId: h.default.getId() ?? y.A.getTargetUserId(),
+        userId: h.default.getId() ?? L.A.getTargetUserId(),
         properties: {
             ...b.default.getSuperProperties(),
             client_app_state: t,
@@ -238,7 +238,7 @@ let W = new c.A("ConnectionStore"),
     };
 }),
     (0, O.xl)() &&
-        L.A.powerMonitor.on("resume", () => {
+        y.A.powerMonitor.on("resume", () => {
             Y.expeditedHeartbeat(5e3, "power monitor resumed");
         }),
     D.A.addOfflineCallback(() => {
@@ -254,6 +254,10 @@ let W = new c.A("ConnectionStore"),
     Y.on("close", (e) => {
         let { code: t, reason: n } = e;
         l.h.dispatch({ type: "CONNECTION_INTERRUPTED", code: t, reason: n });
+    }),
+    Y.on("reconnect_scheduled", (e) => {
+        let { delayMs: t } = e;
+        l.h.dispatch({ type: "CONNECTION_RECONNECT_SCHEDULED", retryAt: Date.now() + t });
     }));
 var z = n(33282),
     X = n(350835);
@@ -299,8 +303,8 @@ var ed = n(159993),
     eC = n.n(eN),
     eO = n(723176),
     eR = n(766034),
-    eL = n(958824),
-    ey = n(531743),
+    ey = n(958824),
+    eL = n(531743),
     eb = n(732040),
     eD = n(937724);
 let ev = null,
@@ -749,8 +753,8 @@ function e1(e) {
                     (n = (0, eD.O)() ? eR.A.getCommittedVersions() : Promise.resolve({})),
                     Promise.all([
                         n,
-                        (0, eD.O)() ? ey.A.getGuildIds() : Promise.resolve(new Set()),
-                        null != t ? eL.A.okAsync(t) : Promise.resolve(!1),
+                        (0, eD.O)() ? eL.A.getGuildIds() : Promise.resolve(new Set()),
+                        null != t ? ey.A.okAsync(t) : Promise.resolve(!1),
                     ]).then((e) => {
                         let [t, n, i] = e;
                         return { guildVersions: t, guildChannels: n, databaseOk: i };
@@ -2064,8 +2068,8 @@ Y.dispatcher.getDispatchHandler = function (e) {
 };
 let e5 = new c.A("ConnectionStore"),
     e4 = 0,
-    e8 = null,
-    e7 = !0,
+    e7 = null,
+    e8 = !0,
     e9 = null,
     te = null;
 function tt() {
@@ -2129,7 +2133,7 @@ let ts = new ta(l.h, {
     },
     CONNECTION_OPEN: (e) => {
         !(async function (e) {
-            ((e4 = Date.now()), (e8 = e.sessionId), K.handleConnectionOpen());
+            ((e4 = Date.now()), (e7 = e.sessionId), K.handleConnectionOpen());
             let t = {},
                 n = s.w.get("discord_update_restart_timestamp"),
                 i = null != n && Date.now() - parseInt(n, 10) < 3e5;
@@ -2146,7 +2150,7 @@ let ts = new ta(l.h, {
                         i ||
                         (await e6?.processUtils?.getLastCrash?.())?.rendererCrashReason != null
                     ) &&
-                        e7) ||
+                        e8) ||
                         0)
                 )
                     (g.A.setLastSessionVoiceChannelId(null != r ? r : null), o.default.selectVoiceChannel(null));
@@ -2155,7 +2159,7 @@ let ts = new ta(l.h, {
                     null != e && ((t = { guildId: e.getGuildId(), channelId: r }), (0, E.A)(r));
                 }
             }
-            ($.update(t, !0), (e7 = !1), (te = null));
+            ($.update(t, !0), (e8 = !1), (te = null));
         })(e);
     },
     CONNECTION_RESUMED: function () {
@@ -2183,7 +2187,7 @@ let ts = new ta(l.h, {
         let { voiceStates: t } = e;
         return t.reduce((e, t) => {
             if (h.default.getId() !== t.userId) return e;
-            if (t.sessionId === e8) {
+            if (t.sessionId === e7) {
                 if (null != te)
                     return (e5.verbose("Ignoring voice state for own session due to VSU lock on channel:", te), e);
                 $.setState({ guildId: t.guildId, channelId: t.channelId });
