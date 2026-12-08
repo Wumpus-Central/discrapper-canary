@@ -6960,6 +6960,7 @@ let c9 = {
                 url: "https://www.gamelife.it/cava0261-discord-25-eur-codice-di-attivazione?attribute_values=4",
             },
         ],
+        [c7.d.ES]: [{ id: "game", name: "GAME", url: "https://www.game.es/codigo-discord-25/269118" }],
         [c7.d.FR]: [
             {
                 id: "micromania",
