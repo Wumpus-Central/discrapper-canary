@@ -1,4 +1,4 @@
-n.d(t, { A: () => q });
+n.d(t, { A: () => J });
 var l = n(477900),
     i = n(582128),
     r = n(855986),
@@ -20,25 +20,26 @@ var l = n(477900),
     C = n(408278),
     j = n(581925),
     I = n(935063),
-    S = n(79800),
-    b = n(123292),
+    b = n(79800),
+    S = n(123292),
     y = n(43990),
     _ = n(775602),
     N = n(734057),
     w = n(562153),
     R = n(382730),
     k = n(466754),
-    T = n(554146),
-    D = n(43105),
-    L = n(263775),
-    M = n(461782),
+    T = n(524942),
+    D = n(554146),
+    L = n(43105),
+    M = n(263775),
+    P = n(461782),
     O = n(49999),
-    P = n(461571),
-    G = n(792996),
-    V = n(507551);
-let F = T.M.STREAM_DRAWING_VIEWER_EDUCATION_POPOVER,
-    H = "stream-drawing-education";
-function U(e) {
+    G = n(461571),
+    V = n(792996),
+    F = n(507551);
+let H = D.M.STREAM_DRAWING_VIEWER_EDUCATION_POPOVER,
+    U = "stream-drawing-education";
+function z(e) {
     let { streamKey: t, targetElementRef: n, disabled: a, children: o } = e,
         { ownerId: u } = (0, s.Iy)(t),
         d = (0, p.BC)(t),
@@ -50,17 +51,17 @@ function U(e) {
             },
             [t, u],
         ),
-        f = i.useContext(M.vG),
-        { onPreventIdle: h, onAllowIdle: A } = i.useContext(M.k3),
-        [x, v] = (0, L.kn)(d && g && !f && !a ? [F] : [], {
+        f = i.useContext(P.vG),
+        { onPreventIdle: h, onAllowIdle: A } = i.useContext(P.k3),
+        [x, v] = (0, M.kn)(d && g && !f && !a ? [H] : [], {
             groupName: O.m.MAIN_VIEW_TOOLTIPS,
             bypassAutoDismiss: !0,
             deduplicateImpressions: !0,
         }),
-        E = x === F;
+        E = x === H;
     return (
         i.useEffect(() => {
-            if (E) return (h(H), () => A(H));
+            if (E) return (h(U), () => A(U));
         }, [E, h, A]),
         i.useEffect(() => {
             let e = n.current;
@@ -72,14 +73,14 @@ function U(e) {
             children: [
                 o(E),
                 E
-                    ? (0, l.jsx)(D.A, {
+                    ? (0, l.jsx)(L.A, {
                           targetElementRef: n,
                           position: "top",
                           alignmentStrategy: "trigger-center",
-                          title: G.intl.string(P.default.SdXXOA),
-                          body: G.intl.string(P.default.RIanNU),
+                          title: V.intl.string(G.default.SdXXOA),
+                          body: V.intl.string(G.default.RIanNU),
                           badge: "new",
-                          graphic: { type: "image", src: V.A },
+                          graphic: { type: "image", src: F.A },
                           onRequestClose: (e) => {
                               ("user:explicit" === e || "user:escape" === e) && v(O.i.USER_DISMISS);
                           },
@@ -89,30 +90,30 @@ function U(e) {
         })
     );
 }
-var z = n(307731),
-    W = n(269049);
-let $ = i.lazy(() => Promise.resolve().then(n.bind(n, 577383))),
+var W = n(307731),
+    $ = n(269049);
+let K = i.lazy(() => Promise.resolve().then(n.bind(n, 577383))),
     B = i.createContext(null);
-function K(e) {
+function Y(e) {
     return (0, l.jsxs)("span", {
-        className: W.N$,
+        className: $.N$,
         children: [
             (0, l.jsx)(A.PaintbrushThinIcon, { ...e }),
-            (0, l.jsx)("span", { className: W.OE, "aria-hidden": !0 }),
+            (0, l.jsx)("span", { className: $.OE, "aria-hidden": !0 }),
         ],
     });
 }
-function Y(e) {
+function Z(e) {
     let t = i.useContext(B);
     return (0, l.jsxs)("span", {
-        className: W.u7,
+        className: $.u7,
         "aria-hidden": !0,
         children: [
             (0, l.jsx)("span", {
-                className: W.kI,
+                className: $.kI,
                 children: null == t ? (0, l.jsx)(A.PaintbrushThinIcon, { ...e }) : i.cloneElement(t, e),
             }),
-            (0, l.jsx)("span", { className: W.N_, children: (0, l.jsx)(x.XSmallIcon, { ...e }) }),
+            (0, l.jsx)("span", { className: $.N_, children: (0, l.jsx)(x.XSmallIcon, { ...e }) }),
         ],
     });
 }
@@ -121,49 +122,52 @@ function X(e) {
         buttonRef: t,
         icon: n,
         label: i,
-        selected: r,
-        disabled: a,
-        expanded: s,
-        pickerOpen: o,
-        showTooltip: u,
-        renderPopout: c,
-        onRequestClose: d,
-        onOpenPicker: m,
-        onClick: p,
+        hotkey: r,
+        selected: a,
+        disabled: s,
+        expanded: o,
+        pickerOpen: u,
+        showTooltip: c,
+        renderPopout: d,
+        onRequestClose: m,
+        onOpenPicker: p,
+        onClick: g,
     } = e;
     return (0, l.jsx)(v.Y, {
         targetElementRef: t,
-        shouldShow: o,
-        onRequestClose: d,
+        shouldShow: u,
+        onRequestClose: m,
         position: "top",
         align: "center",
-        renderPopout: c,
+        renderPopout: d,
         children: () =>
             (0, l.jsx)(E.m, {
-                shouldShow: u,
+                shouldShow: c,
                 delay: 150,
                 text: i,
+                keyboardShortcut: r,
+                ariaHidden: !0,
                 asContainer: !0,
                 children: (0, l.jsx)(C.K, {
                     buttonRef: t,
                     icon: n,
                     size: "sm",
-                    disabled: a,
-                    tabIndex: s ? 0 : -1,
-                    variant: r ? "overlay-primary" : "overlay-secondary",
-                    "aria-pressed": r,
-                    "aria-expanded": o,
+                    disabled: s,
+                    tabIndex: o ? 0 : -1,
+                    variant: a ? "overlay-primary" : "overlay-secondary",
+                    "aria-pressed": a,
+                    "aria-expanded": u,
                     "aria-haspopup": "dialog",
                     "aria-label": i,
                     onContextMenu: (e) => {
-                        (e.preventDefault(), e.stopPropagation(), m());
+                        (e.preventDefault(), e.stopPropagation(), p());
                     },
-                    onClick: p,
+                    onClick: g,
                 }),
             }),
     });
 }
-function Z(e) {
+function Q(e) {
     let { streamKey: t, connection: n, avatarColor: a, disabled: o = !1, zoomed: u = !1, disallowed: c = !1 } = e,
         d = (0, r.bG)([k.A], () => k.A.getActiveStreamKey() === t),
         {
@@ -172,56 +176,79 @@ function Z(e) {
             id: A,
             picker: x,
             setPicker: v,
-            expanded: T,
-            close: D,
-            resetCollapse: L,
-            onFocus: O,
-            onBlur: V,
-            onEscape: F,
-            onEntryPointerDown: H,
-            onEntryPointerCancel: Z,
-            onEntryClick: Q,
+            openPickerWithKeyboard: D,
+            expanded: L,
+            close: M,
+            resetCollapse: O,
+            onFocus: F,
+            onBlur: H,
+            onEscape: U,
+            onEntryPointerDown: Q,
+            onEntryPointerCancel: q,
+            onEntryClick: J,
         } = (function (e) {
             let { pressed: t, disabled: n, onToggleMode: l } = e,
                 [r, a] = i.useState(t),
                 [s, o] = i.useState(t),
                 [u, c] = i.useState(null),
-                [d, m] = i.useState(!1),
-                [p, g] = i.useState(!1),
-                [f, h] = i.useReducer((e) => e + 1, 0);
+                d = i.useRef(null),
+                [m, p] = i.useState(!1),
+                [g, f] = i.useState(!1),
+                [h, A] = i.useReducer((e) => e + 1, 0);
             r !== t && (a(t), o(t), c(null));
-            let A = i.useRef(null),
-                x = i.useRef(null),
-                v = i.useRef(_.Ay.keyboardModeEnabled),
-                E = i.useRef(!1),
+            let x = i.useRef(null),
+                v = i.useRef(null),
+                E = i.useRef(_.Ay.keyboardModeEnabled),
                 C = i.useRef(!1),
-                j = i.useId(),
-                { onPreventIdle: I, onAllowIdle: S } = i.useContext(M.k3),
-                b = t && (s || null != u) && !n,
-                y = d || p || null != u,
-                N = i.useCallback(() => c(null), []);
+                j = i.useRef(!1),
+                I = i.useId(),
+                { onPreventIdle: b, onAllowIdle: S } = i.useContext(P.k3),
+                y = t && (s || null != u) && !n,
+                N = m || g || null != u,
+                w = i.useCallback(() => c(null), []),
+                R = i.useCallback(() => {
+                    let e = d.current;
+                    null != e && (e.window.cancelAnimationFrame(e.id), (d.current = null));
+                }, []);
+            i.useEffect(() => R, [t, R]);
+            let k = i.useCallback(
+                (e, t) => {
+                    let n = t?.ownerDocument.defaultView;
+                    null != n &&
+                        (R(),
+                        (E.current = !0),
+                        o(!0),
+                        (d.current = {
+                            window: n,
+                            id: n.requestAnimationFrame(() => {
+                                ((d.current = null), t?.focus(), c(e));
+                            }),
+                        }));
+                },
+                [R],
+            );
             return (
                 i.useEffect(() => {
-                    if (!b || y) return;
+                    if (!y || N) return;
                     let e = window.setTimeout(() => o(!1), 1500);
                     return () => window.clearTimeout(e);
-                }, [b, y, f]),
+                }, [y, N, h]),
                 i.useEffect(() => {
-                    let e = A.current;
+                    let e = x.current;
                     if (null == e) return;
                     let l = e.ownerDocument,
                         i = l.defaultView;
                     function r(e) {
-                        "touch" !== e.pointerType && (m(!0), t && !n && o(!0));
+                        "touch" !== e.pointerType && (p(!0), t && !n && o(!0));
                     }
                     function a() {
-                        m(!1);
+                        p(!1);
                     }
                     function s(t) {
-                        e.contains(t.target) || m(!1);
+                        e.contains(t.target) || p(!1);
                     }
                     function u(e) {
-                        ((v.current = !1), g(!1), s(e));
+                        ((E.current = !1), f(!1), s(e));
                     }
                     function c(t) {
                         !t.altKey &&
@@ -239,10 +266,10 @@ function Z(e) {
                                 " ",
                                 "Escape",
                             ].includes(t.key) &&
-                            ((v.current = !0), g(e.contains(l.activeElement)));
+                            ((E.current = !0), f(e.contains(l.activeElement)));
                     }
                     function d() {
-                        (m(!1), g(!1));
+                        (p(!1), f(!1));
                     }
                     return (
                         e.addEventListener("pointerenter", r),
@@ -264,102 +291,119 @@ function Z(e) {
                     );
                 }, [t, n]),
                 i.useEffect(() => {
-                    if (!d) return;
-                    let e = `stream-drawing-hover-${j}`;
-                    return (I(e), () => S(e));
-                }, [d, j, I, S]),
+                    if (!m) return;
+                    let e = `stream-drawing-hover-${I}`;
+                    return (b(e), () => S(e));
+                }, [m, I, b, S]),
                 i.useEffect(() => {
-                    if (!b) return;
-                    let e = `stream-drawing-${j}`;
-                    return (I(e), () => S(e));
-                }, [b, j, I, S]),
+                    if (!y) return;
+                    let e = `stream-drawing-${I}`;
+                    return (b(e), () => S(e));
+                }, [y, I, b, S]),
                 {
-                    rootRef: A,
-                    entryRef: x,
-                    id: j,
+                    rootRef: x,
+                    entryRef: v,
+                    id: I,
                     picker: u,
                     setPicker: c,
-                    expanded: b,
-                    close: N,
-                    resetCollapse: h,
+                    openPickerWithKeyboard: k,
+                    expanded: y,
+                    close: w,
+                    resetCollapse: A,
                     onFocus(e) {
-                        let n = v.current && e.currentTarget.contains(e.target);
-                        (g(n), n && t && !E.current && o(!0));
+                        let n = E.current && e.currentTarget.contains(e.target);
+                        (f(n), n && t && !C.current && o(!0));
                     },
                     onBlur(e) {
-                        g(v.current && e.currentTarget.contains(e.relatedTarget));
+                        f(E.current && e.currentTarget.contains(e.relatedTarget));
                     },
                     onEscape: (e) =>
                         "Escape" === e.key &&
                         !!t &&
                         (e.preventDefault(),
                         e.stopPropagation(),
-                        null != u ? N() : (b || l(), o(!1), (E.current = !0), x.current?.focus(), (E.current = !1)),
+                        null != u ? w() : (y || l(), o(!1), (C.current = !0), v.current?.focus(), (C.current = !1)),
                         !0),
                     onEntryPointerDown() {
-                        C.current = t && !b;
+                        j.current = t && !y;
                     },
                     onEntryPointerCancel() {
-                        C.current = !1;
+                        j.current = !1;
                     },
                     onEntryClick() {
-                        N();
-                        let e = C.current;
-                        ((C.current = !1), t && (!b || e) ? (o(!0), h()) : (o(!t), l()));
+                        w();
+                        let e = j.current;
+                        ((j.current = !1), t && (!y || e) ? (o(!0), A()) : (o(!t), l()));
                     },
                 }
             );
         })({ pressed: d, disabled: o, onToggleMode: () => (0, f.WX)(t) }),
-        q = i.useRef(null),
-        J = i.useRef(null),
         ee = i.useRef(null),
-        { guildId: et, channelId: en, ownerId: el } = (0, s.Iy)(t),
-        ei = (0, r.bG)([m.default], () => m.default.getUser(el), [el]),
-        er = w.Ay.useName(et, en, ei),
-        ea = (0, r.bG)([N.A], () => N.A.getChannel(en), [en]),
-        es = (0, r.bG)([k.A], () => k.A.getSelectedTool()),
-        eo = (0, r.bG)([k.A], () => k.A.getEmoji()),
-        eu = (0, r.bG)([k.A], () => k.A.getColor()),
-        ec = null == eu ? a : (0, h.Hl)(eu),
-        ed = P.default.SdXXOA;
-    (d && (ed = P.default.InWDv7), T && (ed = P.default.EqYF6z));
-    let em = G.intl.string(ed),
-        ep = em;
-    (o && (ep = G.intl.string(u ? P.default["98MNI1"] : P.default.vql1fM)),
-        c && (ep = G.intl.formatToPlainString(P.default.MNzZ94, { username: er })));
-    let eg = (0, r.bG)([_.Ay], () => _.Ay.useReducedMotion),
-        ef = G.intl.string(P.default.MG75to),
-        eh = G.intl.string(P.default["7haKYj"]),
-        eA = G.intl.string(P.default["eVN92/"]),
-        ex = i.useMemo(() => {
-            let e = (0, R.W)(eo, !eg);
+        et = i.useRef(null),
+        en = i.useRef(null),
+        { guildId: el, channelId: ei, ownerId: er } = (0, s.Iy)(t),
+        ea = (0, r.bG)([m.default], () => m.default.getUser(er), [er]),
+        es = w.Ay.useName(el, ei, ea),
+        eo = (0, r.bG)([N.A], () => N.A.getChannel(ei), [ei]),
+        eu = (0, r.bG)([k.A], () => k.A.getSelectedTool()),
+        ec = (0, r.bG)([k.A], () => k.A.getEmoji()),
+        ed = (0, r.bG)([k.A], () => k.A.getColor()),
+        em = null == ed ? a : (0, h.Hl)(ed),
+        ep = G.default.SdXXOA;
+    (d && (ep = G.default.InWDv7), L && (ep = G.default.EqYF6z));
+    let eg = V.intl.string(ep),
+        ef = eg;
+    (o && (ef = V.intl.string(u ? G.default["98MNI1"] : G.default.vql1fM)),
+        c && (ef = V.intl.formatToPlainString(G.default.MNzZ94, { username: es })));
+    let eh = (0, r.bG)([_.Ay], () => _.Ay.useReducedMotion),
+        eA = V.intl.string(G.default.MG75to),
+        ex = V.intl.string(G.default["7haKYj"]),
+        ev = V.intl.string(G.default["eVN92/"]),
+        eE = i.useMemo(() => {
+            let e = (0, R.W)(ec, !eh);
             return null == e
                 ? j.StampIcon
                 : function () {
-                      return (0, l.jsx)("img", { src: e, className: W.M7, alt: "" });
+                      return (0, l.jsx)("img", { src: e, className: $.M7, alt: "" });
                   };
-        }, [eo, eg]),
-        ev = i.useMemo(() => {
+        }, [ec, eh]),
+        eC = i.useMemo(() => {
             if (!d) return null;
-            let e = { pencil: K, stamp: ex, ping: I.AtIcon };
-            return i.createElement(e[es]);
-        }, [d, es, ex]);
-    function eE(e, l) {
+            let e = { pencil: Y, stamp: eE, ping: I.AtIcon };
+            return i.createElement(e[eu]);
+        }, [d, eu, eE]);
+    function ej(e, l) {
         d && !o && null != n && (0, f.cW)(t, { tool: e, ...(null == l ? {} : { emoji: l }) });
     }
     return (
         i.useLayoutEffect(() => {
-            p.current?.style.setProperty("--custom-stream-drawing-stroke-color", ec);
-        }, [p, ec]),
+            p.current?.style.setProperty("--custom-stream-drawing-stroke-color", em);
+        }, [p, em]),
+        i.useEffect(() => {
+            function e(e) {
+                e.streamKey === t &&
+                    e.ownerDocument === p.current?.ownerDocument &&
+                    d &&
+                    !o &&
+                    null != n &&
+                    D("emoji", et.current);
+            }
+            return (
+                f.vZ.subscribe("OPEN_STAMP_PICKER", e),
+                () => {
+                    f.vZ.unsubscribe("OPEN_STAMP_PICKER", e);
+                }
+            );
+        }, [t, p, d, o, n, D]),
         (0, l.jsxs)("div", {
             ref: p,
             role: "toolbar",
-            "aria-label": G.intl.string(P.default.SdXXOA),
-            className: W.ne,
-            "data-expanded": T,
-            onFocus: O,
-            onBlur: V,
-            onClickCapture: L,
+            "aria-label": V.intl.string(G.default.SdXXOA),
+            className: $.ne,
+            "data-expanded": L,
+            onFocus: F,
+            onBlur: H,
+            onClickCapture: O,
             onClick: (e) => e.stopPropagation(),
             onPointerDown: (e) => {
                 0 === e.button && e.stopPropagation();
@@ -373,8 +417,8 @@ function Z(e) {
             },
             onDoubleClick: (e) => e.stopPropagation(),
             onKeyDown: (e) => {
-                if (F(e)) return;
-                let t = [q.current, J.current, ee.current, g.current].filter(
+                if (U(e)) return;
+                let t = [ee.current, et.current, en.current, g.current].filter(
                         (e) => null != e && !e.disabled && -1 !== e.tabIndex,
                     ),
                     n = t.indexOf(e.target);
@@ -393,44 +437,48 @@ function Z(e) {
             children: [
                 (0, l.jsxs)("div", {
                     id: `${A}-tools`,
-                    className: W.Yl,
-                    "data-expanded": T,
-                    "aria-hidden": !T,
+                    className: $.Yl,
+                    "data-expanded": L,
+                    "aria-hidden": !L,
                     children: [
                         (0, l.jsx)(X, {
-                            buttonRef: q,
-                            icon: K,
-                            label: ef,
-                            selected: d && "pencil" === es,
+                            buttonRef: ee,
+                            icon: Y,
+                            label: eA,
+                            hotkey: T.U.find((e) => {
+                                let { tool: t } = e;
+                                return "pencil" === t;
+                            })?.hotkey,
+                            selected: d && "pencil" === eu,
                             disabled: o || null == n,
-                            expanded: T,
+                            expanded: L,
                             pickerOpen: "color" === x,
-                            showTooltip: T && null == x,
-                            onRequestClose: D,
+                            showTooltip: L && null == x,
+                            onRequestClose: M,
                             onOpenPicker: () => {
-                                (eE("pencil"), v("color"));
+                                (ej("pencil"), v("color"));
                             },
                             renderPopout: () =>
-                                (0, l.jsx)(S.H7, {
-                                    value: (0, h.LX)(ec),
+                                (0, l.jsx)(b.H7, {
+                                    value: (0, h.LX)(em),
                                     onChange: (e) => {
                                         null != n && (0, f.cW)(t, { color: e });
                                     },
                                     footer: (0, l.jsxs)("div", {
-                                        className: W.XR,
+                                        className: $.XR,
                                         children: [
-                                            (0, l.jsx)(b.Q, {
-                                                text: G.intl.string(P.default.Fr1ZLG),
+                                            (0, l.jsx)(S.Q, {
+                                                text: V.intl.string(G.default.Fr1ZLG),
                                                 onClick: (e) => {
                                                     (e.stopPropagation(), null != n && (0, f.cW)(t, { color: void 0 }));
                                                 },
                                             }),
                                             (0, l.jsx)(y.$, {
-                                                text: G.intl.string(P.default["3Kpyww"]),
+                                                text: V.intl.string(G.default["3Kpyww"]),
                                                 size: "sm",
                                                 variant: "primary",
                                                 onClick: (e) => {
-                                                    (e.stopPropagation(), D());
+                                                    (e.stopPropagation(), M());
                                                 },
                                             }),
                                         ],
@@ -438,102 +486,110 @@ function Z(e) {
                                 }),
                             onClick: (e) => {
                                 (e.stopPropagation(),
-                                    "pencil" !== es ? (eE("pencil"), D()) : v("color" === x ? null : "color"));
+                                    "pencil" !== eu ? (ej("pencil"), M()) : v("color" === x ? null : "color"));
                             },
                         }),
                         (0, l.jsx)(X, {
-                            buttonRef: J,
-                            icon: ex,
-                            label: eh,
-                            selected: d && "stamp" === es,
+                            buttonRef: et,
+                            icon: eE,
+                            label: ex,
+                            hotkey: T.U.find((e) => {
+                                let { tool: t } = e;
+                                return "stamp" === t;
+                            })?.hotkey,
+                            selected: d && "stamp" === eu,
                             disabled: o || null == n,
-                            expanded: T,
+                            expanded: L,
                             pickerOpen: "emoji" === x,
-                            showTooltip: T && null == x,
-                            onRequestClose: D,
+                            showTooltip: L && null == x,
+                            onRequestClose: M,
                             onOpenPicker: () => {
-                                (eE("stamp"), v("emoji"));
+                                (ej("stamp"), v("emoji"));
                             },
                             renderPopout: () =>
                                 (0, l.jsx)(i.Suspense, {
                                     fallback: null,
-                                    children: (0, l.jsx)($, {
-                                        channel: ea,
-                                        guildId: et ?? void 0,
-                                        pickerIntention: z.EmojiIntention.CHAT,
-                                        closePopout: D,
+                                    children: (0, l.jsx)(K, {
+                                        channel: eo,
+                                        guildId: el ?? void 0,
+                                        pickerIntention: W.EmojiIntention.CHAT,
+                                        closePopout: M,
                                         onSelectEmoji: (e) => {
                                             let { emoji: t } = e;
                                             null != t &&
-                                                (eE(
+                                                (ej(
                                                     "stamp",
                                                     null != t.id
                                                         ? { id: t.id, animated: t.animated ?? !1 }
                                                         : { unicode: t.surrogates },
                                                 ),
-                                                D());
+                                                M());
                                         },
                                     }),
                                 }),
                             onClick: (e) => {
                                 (e.stopPropagation(),
-                                    null == eo
+                                    null == ec
                                         ? v("emoji" === x ? null : "emoji")
-                                        : "stamp" !== es
-                                          ? (eE("stamp"), D())
+                                        : "stamp" !== eu
+                                          ? (ej("stamp"), M())
                                           : v("emoji" === x ? null : "emoji"));
                             },
                         }),
                         (0, l.jsx)(E.m, {
-                            shouldShow: T && null == x,
+                            shouldShow: L && null == x,
                             delay: 150,
-                            text: eA,
+                            text: ev,
+                            keyboardShortcut: T.U.find((e) => {
+                                let { tool: t } = e;
+                                return "ping" === t;
+                            })?.hotkey,
                             ariaHidden: !0,
                             asContainer: !0,
                             children: (0, l.jsx)(C.K, {
-                                buttonRef: ee,
+                                buttonRef: en,
                                 icon: I.AtIcon,
                                 size: "sm",
                                 disabled: o || null == n,
-                                tabIndex: T ? 0 : -1,
-                                variant: d && "ping" === es ? "overlay-primary" : "overlay-secondary",
-                                "aria-pressed": d && "ping" === es,
-                                "aria-label": eA,
+                                tabIndex: L ? 0 : -1,
+                                variant: d && "ping" === eu ? "overlay-primary" : "overlay-secondary",
+                                "aria-pressed": d && "ping" === eu,
+                                "aria-label": ev,
                                 onClick: (e) => {
-                                    (e.stopPropagation(), eE("ping"), D());
+                                    (e.stopPropagation(), ej("ping"), M());
                                 },
                             }),
                         }),
                     ],
                 }),
-                (0, l.jsx)(U, {
+                (0, l.jsx)(z, {
                     streamKey: t,
                     targetElementRef: g,
                     disabled: o || null == n || null != x || d,
                     children: (e) =>
                         (0, l.jsx)(E.m, {
-                            text: ep,
+                            text: ef,
                             position: "top",
                             delay: 150,
                             shouldShow: null == x && !e,
                             ariaHidden: !o,
                             asContainer: !0,
                             children: (0, l.jsx)(B.Provider, {
-                                value: ev,
+                                value: eC,
                                 children: (0, l.jsx)(C.K, {
                                     buttonRef: g,
-                                    icon: Y,
+                                    icon: Z,
                                     size: "sm",
                                     variant: d ? "overlay-primary" : "overlay-secondary",
                                     disabled: o,
                                     "aria-pressed": d,
-                                    "aria-expanded": T,
+                                    "aria-expanded": L,
                                     "aria-controls": `${A}-tools`,
-                                    "aria-label": em,
-                                    onPointerDown: H,
-                                    onPointerCancel: Z,
+                                    "aria-label": eg,
+                                    onPointerDown: Q,
+                                    onPointerCancel: q,
                                     onClick: (e) => {
-                                        (e.stopPropagation(), Q());
+                                        (e.stopPropagation(), J());
                                     },
                                 }),
                             }),
@@ -543,8 +599,8 @@ function Z(e) {
         })
     );
 }
-var Q = n(652215);
-function q(e) {
+var q = n(652215);
+function J(e) {
     let { streamKey: t } = e,
         { zoomLevel: n, minZoom: h } = i.useContext(o.e9),
         A = n > h,
@@ -556,14 +612,14 @@ function q(e) {
             [c.A],
             () => {
                 let e = c.A.getActiveStreamForStreamKey(t);
-                return null != e && e.state !== Q.XYD.ENDED && e.state !== Q.XYD.FAILED;
+                return null != e && e.state !== q.XYD.ENDED && e.state !== q.XYD.FAILED;
             },
             [t],
         ),
         I = (0, r.bG)([u.A], () => null != u.A.getGuestStreamKey()),
-        S = (0, r.bG)([d.A], () => d.A.getRTCConnection()),
-        b = (0, r.bG)([m.default], () => m.default.getCurrentUser()),
-        y = (0, a.Ay)(b?.getAvatarURL(null, 80), "#ffffff", !1);
+        b = (0, r.bG)([d.A], () => d.A.getRTCConnection()),
+        S = (0, r.bG)([m.default], () => m.default.getCurrentUser()),
+        y = (0, a.Ay)(S?.getAvatarURL(null, 80), "#ffffff", !1);
     return (i.useEffect(() => {
         function e() {
             k.A.getActiveStreamKey() === t && (0, f.w3)(null);
@@ -572,10 +628,10 @@ function q(e) {
     }, [C, j, t, A, E]),
     C && j)
         ? (0, l.jsx)(
-              Z,
+              Q,
               {
                   streamKey: t,
-                  connection: S ?? null,
+                  connection: b ?? null,
                   avatarColor: y,
                   disabled: I || A || !E,
                   zoomed: A,

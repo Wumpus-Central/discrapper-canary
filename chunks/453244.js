@@ -24,9 +24,9 @@ var o = n(503698),
     C = n(426819),
     O = n(161388),
     R = n(775121),
-    L = n(775602),
-    y = n(400492),
-    b = n(188567),
+    y = n(775602),
+    L = n(400492),
+    b = n(203982),
     D = n(652215),
     v = n(946990);
 function P() {
@@ -187,10 +187,10 @@ var w = n(650583),
     G = n(792996),
     x = n(587762);
 let k = {
-    UP: E().throttle(() => (0, y.Ak)("ddr-up"), 100),
-    DOWN: E().throttle(() => (0, y.Ak)("ddr-down"), 100),
-    LEFT: E().throttle(() => (0, y.Ak)("ddr-left"), 100),
-    RIGHT: E().throttle(() => (0, y.Ak)("ddr-right"), 100),
+    UP: E().throttle(() => (0, L.Ak)("ddr-up"), 100),
+    DOWN: E().throttle(() => (0, L.Ak)("ddr-down"), 100),
+    LEFT: E().throttle(() => (0, L.Ak)("ddr-left"), 100),
+    RIGHT: E().throttle(() => (0, L.Ak)("ddr-right"), 100),
 };
 function F(e) {
     switch (e.key) {
@@ -303,12 +303,12 @@ class j extends r.PureComponent {
     }
     scrollPageUp = () => {
         let e = this.scrollerRef.current;
-        (u()(null != e, "Scroller is pagedUp when not mounted"), e.scrollPageUp({ animate: !L.Ay.useReducedMotion }));
+        (u()(null != e, "Scroller is pagedUp when not mounted"), e.scrollPageUp({ animate: !y.Ay.useReducedMotion }));
     };
     scrollPageDown = () => {
         let e = this.scrollerRef.current;
         (u()(null != e, "Scroller is pagedDown when not mounted"),
-            e.scrollPageDown({ animate: !L.Ay.useReducedMotion }));
+            e.scrollPageDown({ animate: !y.Ay.useReducedMotion }));
     };
     arrowUp = (e) => {
         let { direction: t } = e;
@@ -414,9 +414,9 @@ function Y(e) {
         [a, s] = r.useState(!1),
         [l, o] = r.useState(!1),
         c = r.useMemo(() => (__OVERLAY__ ? (0, O.y8)() : (0, C.Bx)()), []),
-        { keyboardModeEnabled: u, useReducedMotion: _ } = (0, f.cf)([L.Ay], () => ({
-            keyboardModeEnabled: L.Ay.keyboardModeEnabled,
-            useReducedMotion: L.Ay.useReducedMotion,
+        { keyboardModeEnabled: u, useReducedMotion: _ } = (0, f.cf)([y.Ay], () => ({
+            keyboardModeEnabled: y.Ay.keyboardModeEnabled,
+            useReducedMotion: y.Ay.useReducedMotion,
         }));
     return (0, i.jsxs)(i.Fragment, {
         children: [

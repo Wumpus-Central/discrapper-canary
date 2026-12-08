@@ -2,7 +2,7 @@ n.d(t, { A: () => Q, r: () => V });
 var i = n(535558),
     r = n(439372),
     a = n(91242),
-    s = n(188567),
+    s = n(203982),
     l = n(633802),
     o = n(435558),
     d = n(332874);
@@ -87,8 +87,8 @@ function R() {
         O
     );
 }
-let L = new Map();
-function y(e, t) {
+let y = new Map();
+function L(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         i = e?.isConnected === !0 ? e : document,
         r = new (i.ownerDocument?.defaultView ?? window).KeyboardEvent(t.type, {
@@ -112,7 +112,7 @@ let b = function (e) {
     },
     D = function (e, t) {
         let n = (0, h.fl)(e),
-            i = L.get(e),
+            i = y.get(e),
             r = !1;
         if ("keydown" === t.type) {
             if (
@@ -121,7 +121,7 @@ let b = function (e) {
                 !R().has(C(t))
             )
                 return;
-            (null == i && ((i = new Map()), L.set(e, i)), (r = i.has(t.keyCode)), i.set(t.keyCode, t));
+            (null == i && ((i = new Map()), y.set(e, i)), (r = i.has(t.keyCode)), i.set(t.keyCode, t));
         } else if (
             i?.delete(t.keyCode) !== !0 ||
             ("release" === t.type &&
@@ -132,13 +132,13 @@ let b = function (e) {
                 })(n))
         )
             return;
-        y(n, { ...t, type: "keydown" === t.type ? "keydown" : "keyup" }, r);
+        L(n, { ...t, type: "keydown" === t.type ? "keydown" : "keyup" }, r);
     },
     v = function (e) {
-        let t = L.get(e);
-        if ((L.delete(e), null == t)) return;
+        let t = y.get(e);
+        if ((y.delete(e), null == t)) return;
         let n = (0, h.fl)(e);
-        for (let e of t.values()) y(n, { ...e, type: "keyup" });
+        for (let e of t.values()) L(n, { ...e, type: "keyup" });
     },
     P = {
         name: "string",

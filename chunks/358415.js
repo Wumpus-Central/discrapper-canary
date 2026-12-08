@@ -113,7 +113,7 @@ var P = n(967657),
     D = n(440454),
     F = n(484697),
     H = n(413599),
-    W = n(188567);
+    W = n(203982);
 let G = (0, I.mj)({
     name: "2026-10-embedded-app-shim-v2",
     kind: "user",

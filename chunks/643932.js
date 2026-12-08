@@ -504,7 +504,7 @@ var eD = l(82293),
     ez = l(935286),
     eB = l(73153),
     eY = l(725951),
-    eX = l(188567),
+    eX = l(203982),
     eK = l(1671);
 let eW = 16 / 9;
 class e$ extends n.PureComponent {
@@ -723,7 +723,7 @@ var eq = l(619517),
     e4 = l(532197),
     e5 = l(837344);
 let e6 = { CENTER: e5.Hu, LEFT: e5.Vl };
-class e3 extends n.PureComponent {
+class e2 extends n.PureComponent {
     static Align = e6;
     static defaultProps = { scrollToPadding: { top: 0, left: 0, bottom: 0, right: 0 }, align: e6.CENTER };
     _scrollerRef = null;
@@ -764,7 +764,7 @@ class e3 extends n.PureComponent {
         });
     }
 }
-class e2 extends n.PureComponent {
+class e3 extends n.PureComponent {
     handlePrevClick = (e) => {
         (e.stopPropagation(), e.preventDefault());
         let { onClick: t } = this.props;
@@ -995,7 +995,7 @@ class tu extends n.PureComponent {
                   className: tl.HY,
                   children: [
                       r,
-                      (0, i.jsx)(e2, { onClick: this.manualPrevious, className: a()(tl.UE, { [tl.h_]: n }) }),
+                      (0, i.jsx)(e3, { onClick: this.manualPrevious, className: a()(tl.UE, { [tl.h_]: n }) }),
                       (0, i.jsx)(e9, { onClick: this.manualNext, className: a()(tl.UE, { [tl.h_]: s }) }),
                   ],
               });
@@ -1046,14 +1046,14 @@ class tu extends n.PureComponent {
                 this.renderCarousel(),
                 (0, i.jsx)("div", {
                     className: tl.X$,
-                    children: (0, i.jsx)(e3, {
+                    children: (0, i.jsx)(e2, {
                         renderItem: this.renderPaginationItem,
                         scrollToPadding: 85,
                         items: e,
                         selectedIndex: s,
                         onSetItem: (e) => this.setItem(e, !0),
                         paginationContainerClass: tl.XG,
-                        align: e.length < 6 ? e3.Align.LEFT : e3.Align.CENTER,
+                        align: e.length < 6 ? e2.Align.LEFT : e2.Align.CENTER,
                     }),
                 }),
             ],
@@ -1610,16 +1610,16 @@ var t8 = l(449054),
     t4 = l(950305),
     t5 = l(573435),
     t6 = l(714991),
-    t3 = l(776231),
-    t2 = l(537975),
+    t2 = l(776231),
+    t3 = l(537975),
     t9 = l(882553),
     le = l(937495),
     lt = l(517061);
 function ll(e) {
     let { guild: t, className: l, onClick: n } = e,
         s = (0, tZ.Ay)(),
-        r = (0, t2.dangerouslyConstructGuildRecordFromUntypedObject)({ name: t.name, icon: t.icon }),
-        o = eo.Ay.getGuildDiscoverySplashURL({ id: t.id, splash: t.discovery_splash, size: 192 * (0, t3.mZ)() }),
+        r = (0, t3.dangerouslyConstructGuildRecordFromUntypedObject)({ name: t.name, icon: t.icon }),
+        o = eo.Ay.getGuildDiscoverySplashURL({ id: t.id, splash: t.discovery_splash, size: 192 * (0, t2.mZ)() }),
         c =
             null != o
                 ? o
@@ -2063,8 +2063,8 @@ var lU = l(607399),
     l4 = l(692848),
     l5 = l(108861);
 let l6 = "start_application_install",
-    l3 = "launch_activity";
-function l2(e) {
+    l2 = "launch_activity";
+function l3(e) {
     let { renderDropdown: t, size: l } = e,
         s = n.useRef(null);
     return (0, i.jsx)(lF.Y, {
@@ -2247,9 +2247,9 @@ let it = function (e) {
                 });
             n.useEffect(() => {
                 let e = new URL(location.href),
-                    t = "true" === e.searchParams.get(l3);
+                    t = "true" === e.searchParams.get(l2);
                 if (u && r && t && null != i && null != m) {
-                    e.searchParams.delete(l3);
+                    e.searchParams.delete(l2);
                     let t = e.pathname + e.search;
                     ((0, N.bG)(t), h());
                 }
@@ -2257,7 +2257,7 @@ let it = function (e) {
             let p = n.useCallback(async () => {
                 if (null != i) {
                     if ((k(O.HAw.APP_DIRECTORY_LAUNCH_CLICKED, { application_id: l }), !u))
-                        return void w({ [l3]: "true" });
+                        return void w({ [l2]: "true" });
                     await h();
                 }
             }, [l, i, u, h]);
@@ -2286,7 +2286,7 @@ let it = function (e) {
                               "aria-label": G.intl.string(G.t.z4sP5J),
                           })
                         : null,
-                    (0, i.jsx)(l2, { renderDropdown: (e) => p(!1, e), size: r }),
+                    (0, i.jsx)(l3, { renderDropdown: (e) => p(!1, e), size: r }),
                 ],
             }),
             (0, i.jsxs)("div", {
@@ -2294,7 +2294,7 @@ let it = function (e) {
                 children: [
                     v && (0, i.jsx)(ie, { size: r, contentWidth: "small", onClick: g, isSubmitting: x }),
                     A && (0, i.jsx)(l9, { application: s, size: r, contentWidth: "small", variant: j }),
-                    (0, i.jsx)(l2, { renderDropdown: (e) => p(l7.p5, e), size: r }),
+                    (0, i.jsx)(l3, { renderDropdown: (e) => p(l7.p5, e), size: r }),
                 ],
             }),
             (0, i.jsxs)("div", {
@@ -2302,7 +2302,7 @@ let it = function (e) {
                 children: [
                     v && (0, i.jsx)(ie, { size: r, contentWidth: "icon", onClick: g, isSubmitting: x }),
                     A && (0, i.jsx)(l9, { application: s, size: r, contentWidth: "icon", variant: j }),
-                    (0, i.jsx)(l2, { renderDropdown: (e) => p(l7.p5, e), size: r }),
+                    (0, i.jsx)(l3, { renderDropdown: (e) => p(l7.p5, e), size: r }),
                 ],
             }),
         ],

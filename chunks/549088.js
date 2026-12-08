@@ -40,8 +40,8 @@ var E = n(815390),
     C = n(309010),
     O = n(129230),
     R = n(486020),
-    L = n(188567),
-    y = n(998218),
+    y = n(203982),
+    L = n(998218),
     b = n(321987),
     D = n(652215),
     v = n(792996),
@@ -94,7 +94,7 @@ function w(e) {
                 (s?.(),
                 null != o && (0, g.pX)(""),
                 setImmediate(() => {
-                    (L._.dispatchToLastSubscribed(D.jej.OPEN_APP_LAUNCHER, { applicationId: n.id }),
+                    (y._.dispatchToLastSubscribed(D.jej.OPEN_APP_LAUNCHER, { applicationId: n.id }),
                         O.default.track(D.HAw.OAUTH2_AUTHORIZE_SUCCESS_OPEN_APP_CLICKED, { application_id: n.id }));
                 }));
         }, [n?.id, s, o]),
@@ -209,7 +209,7 @@ function V(e) {
     let { location: t } = e;
     r.useEffect(() => {
         if (null == t || "" === t.search) return;
-        let e = null != document.referrer && "" !== document.referrer ? y.A.toURLSafe(document.referrer) : null;
+        let e = null != document.referrer && "" !== document.referrer ? L.A.toURLSafe(document.referrer) : null;
         (null == e || e.host !== window.location.host || e.pathname !== D.BVt.OAUTH2_AUTHORIZE) &&
             (0, g.pX)(D.BVt.INDEX);
     }, [t]);

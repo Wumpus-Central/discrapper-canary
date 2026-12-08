@@ -9,7 +9,7 @@ var i = n(477900),
     c = n(775602),
     u = n(607470),
     _ = n(129230),
-    E = n(188567);
+    E = n(203982);
 (n(323874), n(14289), n(35956));
 var A = n(671325),
     f = n(620632),
@@ -124,7 +124,7 @@ let T = (e) => {
     (0, r.useEffect)(() => {
         A && R(!0);
     }, [A]);
-    let { mediaUrls: L, isSuccess: y } = m(!f && a && O),
+    let { mediaUrls: y, isSuccess: L } = m(!f && a && O),
         b = (0, r.useRef)(null),
         [D, v] = (0, r.useState)(!1),
         [P, M] = (0, r.useState)(!1),
@@ -136,7 +136,7 @@ let T = (e) => {
             n &&
             !G &&
             "none" === U &&
-            (f || !y
+            (f || !L
                 ? (w("static"),
                   f ||
                       (x(!0),
@@ -151,7 +151,7 @@ let T = (e) => {
             _.default.track(p.HAw.PREMIUM_BRAND_REFRESH_WOW_MOMENT_VIEWED, {
                 wow_moment_type: e ? "animated" : "static",
             }));
-    }, [f, a, n, y, G, U]),
+    }, [f, a, n, L, G, U]),
     (0, r.useEffect)(() => {
         function e() {
             (v(!0), C());
@@ -187,7 +187,7 @@ let T = (e) => {
                                   autoPlay: !0,
                                   onEnded: N,
                                   className: s()(g.Ki, "entry" === h ? g.RK : g.R),
-                                  children: (0, i.jsx)("source", { src: L.modalGlowEntry }),
+                                  children: (0, i.jsx)("source", { src: y.modalGlowEntry }),
                               }),
                           }),
                           (0, i.jsx)(u.A, {
@@ -196,14 +196,14 @@ let T = (e) => {
                               muted: !0,
                               loop: !0,
                               className: s()(g.Ki, "idle" === h ? g.RK : g.R),
-                              children: (0, i.jsx)("source", { src: L.modalGlowIdle }),
+                              children: (0, i.jsx)("source", { src: y.modalGlowIdle }),
                           }),
                           (0, i.jsx)(u.A, {
                               ref: S,
                               playsInline: !0,
                               muted: !0,
                               className: s()(g.Ki, "exit" === h ? g.RK : g.R),
-                              children: (0, i.jsx)("source", { src: L.modalGlowExit }),
+                              children: (0, i.jsx)("source", { src: y.modalGlowExit }),
                           }),
                       ],
                   }),

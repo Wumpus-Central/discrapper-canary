@@ -320,7 +320,7 @@ function en(e) {
         ],
     });
 }
-var el = n(188567),
+var el = n(203982),
     ei = n(317681),
     er = n(186306),
     es = n(140177),
@@ -917,7 +917,7 @@ function eP(e) {
         }, [g, eZ, eX]));
     let e3 = (0, W.I2)({ location: "SlateChannelTextArea" }).enabled,
         e6 = (0, G.n9)(e3),
-        e4 = i.useCallback(
+        e9 = i.useCallback(
             (e) => [
                 ...(e3
                     ? e6
@@ -1003,7 +1003,7 @@ function eP(e) {
             },
             [g.id, eZ],
         ),
-        e9 = i.useCallback(
+        e4 = i.useCallback(
             (e) =>
                 (function (e) {
                     let { attributes: t, children: n, leaf: i, text: r } = e;
@@ -1041,9 +1041,9 @@ function eP(e) {
                         onPaste: e1,
                         onKeyDown: eJ,
                         onKeyUp: e0,
-                        decorate: e4,
+                        decorate: e9,
                         renderExtraElement: e7,
-                        renderExtraLeaf: e9,
+                        renderExtraLeaf: e4,
                         "aria-owns": ek,
                         "aria-haspopup": eP,
                         "aria-expanded": ej,

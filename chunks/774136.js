@@ -1,4 +1,4 @@
-n.d(t, { A: () => q });
+n.d(t, { A: () => H });
 var i = n(477900),
     r = n(582128),
     l = n(503698),
@@ -10,14 +10,14 @@ var i = n(477900),
     d = n(775602),
     h = n(654107),
     m = n(495867),
-    f = n(994500),
-    p = n(287809),
+    p = n(994500),
+    f = n(287809),
     g = n(174100),
     A = n(972347),
     v = n(626584),
     E = n(654186),
-    I = n(182667);
-class y {
+    y = n(182667);
+class I {
     senders = new Map();
     accept(e, t) {
         let n = this.senders.get(e);
@@ -33,8 +33,8 @@ let S = "stream-drawing",
 class w extends A.A {
     transport;
     userId;
-    sentPings = new y();
-    receivedPings = new y();
+    sentPings = new I();
+    receivedPings = new I();
     constructor(e, t) {
         (super(), (this.transport = e), (this.userId = t), e.on(S, this.receive), e.on(E.I.Failure, this.failure));
     }
@@ -246,13 +246,13 @@ class M {
                 growth: c,
                 size: r,
             },
-            f = (0, _.W)(t.emoji, !this.getReducedMotion(), 88) ?? n;
-        (null != f &&
+            p = (0, _.W)(t.emoji, !this.getReducedMotion(), 88) ?? n;
+        (null != p &&
             ((m.image = this.canvas.ownerDocument.createElement("img")),
             (m.image.onload = () => {
                 ((m.layer = null), this.wake());
             }),
-            (m.image.src = f)),
+            (m.image.src = p)),
             this.stamps.set(s, m),
             this.wake());
     }
@@ -382,7 +382,7 @@ class M {
                 h = d / 16,
                 m = r.image?.complete && r.image.naturalWidth > 0 ? r.image : (r.fallbackImage ?? r.image);
             if (null != r.point.emoji && (!m?.complete || 0 === m.naturalWidth)) continue;
-            let f = (null == m || m === r.image) && this.canAnimateEmoji(r.point, r.image);
+            let p = (null == m || m === r.image) && this.canAnimateEmoji(r.point, r.image);
             if (((e.globalAlpha = a), null != r.growth)) {
                 let t = (function (e, t, n, i) {
                     if (i || n <= 16) return { x: 0, y: 0, rotation: 0 };
@@ -396,14 +396,14 @@ class M {
                         rotation: (Math.PI / 60) * Math.sin(l + (t / 1e3) * Math.PI * 20) * s,
                     };
                 })(r.point.strokeId, r.growth.elapsed + s - r.growth.receivedAt, d, this.getReducedMotion());
-                f
+                p
                     ? this.drawAvatar(e, r.point, m, { x: u + t.x, y: c + t.y, scale: h, rotation: t.rotation })
                     : (e.save(),
                       e.translate(u + t.x, c + t.y),
                       0 !== t.rotation && e.rotate(t.rotation),
                       this.drawAvatar(e, r.point, m, { x: 0, y: 0, scale: h, animate: !1 }),
                       e.restore());
-            } else if (f) this.drawAvatar(e, r.point, m, { x: u, y: c, scale: h, opacity: a });
+            } else if (p) this.drawAvatar(e, r.point, m, { x: u, y: c, scale: h, opacity: a });
             else {
                 let t = Math.ceil(d / 24),
                     n = d + 2 * t,
@@ -546,19 +546,19 @@ class M {
             h = Math.min(n.rect.width, Math.ceil(Math.max(...a.map((e) => e.x)) + 4)),
             m = Math.min(n.rect.height, Math.ceil(Math.max(...a.map((e) => e.y)) + 4));
         if (h <= c || m <= d) return;
-        let f = Math.min(r, 512 / (h - c), 512 / (m - d)),
-            p = Math.ceil((h - c) * f),
-            g = Math.ceil((m - d) * f);
-        ((this.maskCanvas.width = p), (this.maskCanvas.height = g));
+        let p = Math.min(r, 512 / (h - c), 512 / (m - d)),
+            f = Math.ceil((h - c) * p),
+            g = Math.ceil((m - d) * p);
+        ((this.maskCanvas.width = f), (this.maskCanvas.height = g));
         let A = this.maskCanvas.getContext("2d", { willReadFrequently: !0 });
         if (null == A) return;
-        (A.setTransform(f, 0, 0, f, -c * f, -d * f),
+        (A.setTransform(p, 0, 0, p, -c * p, -d * p),
             (A.fillStyle = "#000000"),
             A.fillRect(c, d, h - c, m - d),
             (A.globalCompositeOperation = "lighten"),
             (A.lineCap = "round"),
             (A.lineJoin = "round"),
-            (A.lineWidth = Math.max(8, 4 / f)));
+            (A.lineWidth = Math.max(8, 4 / p)));
         let v = (e) => {
             let t = Math.round(255 * Math.max(0, Math.min(1, (e - i) / 600)));
             return `rgb(${t}, ${t}, ${t})`;
@@ -586,7 +586,7 @@ class M {
                     ? ((A.fillStyle = v(n.expiresAt)), A.arc(n.x, n.y, A.lineWidth / 2, 0, 2 * Math.PI), A.fill())
                     : A.stroke());
         }
-        let E = A.getImageData(0, 0, p, g);
+        let E = A.getImageData(0, 0, f, g);
         for (let e = 0; e < E.data.length; e += 4)
             ((E.data[e + 3] = E.data[e]), (E.data[e] = E.data[e + 1] = E.data[e + 2] = 255));
         (A.putImageData(E, 0, 0),
@@ -595,7 +595,7 @@ class M {
             e.rect(c, d, h - c, m - d),
             e.clip(),
             (e.globalCompositeOperation = "destination-in"),
-            e.drawImage(this.maskCanvas, c, d, p / f, g / f),
+            e.drawImage(this.maskCanvas, c, d, f / p, g / p),
             e.restore());
     }
     destroy() {
@@ -613,17 +613,18 @@ class M {
     }
 }
 var O = n(466754),
-    D = n(400492),
-    N = n(24898),
-    j = n(803224),
-    L = n(257645);
-let U = new y(),
-    z = "mention2";
-function G(e) {
+    D = n(524942),
+    N = n(400492),
+    j = n(24898),
+    L = n(803224),
+    U = n(257645);
+let z = new I(),
+    G = "mention2";
+function W(e) {
     let t = e / 255;
     return t <= 0.04045 ? t / 12.92 : ((t + 0.055) / 1.055) ** 2.4;
 }
-function W(e) {
+function V(e) {
     if (null == e || e.readyState < 2 || 0 === e.videoWidth || 0 === e.videoHeight) return !1;
     try {
         let t = e.ownerDocument.createElement("canvas");
@@ -633,140 +634,140 @@ function W(e) {
         n.drawImage(e, 0, 0, 16, 16);
         let { data: i } = n.getImageData(0, 0, 16, 16),
             r = 0;
-        for (let e = 0; e < i.length; e += 4) r += 0.2126 * G(i[e]) + 0.7152 * G(i[e + 1]) + 0.0722 * G(i[e + 2]);
+        for (let e = 0; e < i.length; e += 4) r += 0.2126 * W(i[e]) + 0.7152 * W(i[e + 1]) + 0.0722 * W(i[e + 2]);
         return r / 256 < 0.179;
     } catch {
         return !1;
     }
 }
-var V = n(461571),
-    F = n(792996);
-let q = r.memo(function (e) {
+var F = n(461571),
+    q = n(792996);
+let H = r.memo(function (e) {
     let t = (0, g.BC)(e.streamKey),
         n = (0, o.bG)([O.A], () => O.A.isStreamDrawingAllowed(e.streamKey), [e.streamKey]);
-    return t && n ? (0, i.jsx)(H, { ...e }) : null;
+    return t && n ? (0, i.jsx)(B, { ...e }) : null;
 });
-function H(e) {
+function B(e) {
     let { streamKey: t, dimensions: n, fit: l = "contain", overlay: A = !1, visible: v = !0, videoRef: E } = e,
         b = r.useRef(null),
         _ = r.useRef(null),
         R = r.useRef(() => {}),
-        G = r.useRef(null),
-        q = r.useRef(null),
+        W = r.useRef(null),
         H = r.useRef(null),
         B = r.useRef(null),
         K = r.useRef(null),
         X = r.useRef(null),
         Y = r.useRef(null),
-        $ = r.useRef(new y()),
-        J = r.useRef(null),
+        $ = r.useRef(null),
+        J = r.useRef(new I()),
+        Z = r.useRef(null),
         Q = r.useRef(null),
-        Z = r.useRef(n),
-        ee = r.useRef(null),
-        { rtc: et, user: en } = (0, o.cf)([m.A, p.default], () => ({
+        ee = r.useRef(n),
+        et = r.useRef(null),
+        { rtc: en, user: ei } = (0, o.cf)([m.A, f.default], () => ({
             rtc: m.A.isConnected() ? m.A.getRTCConnection() : null,
-            user: p.default.getCurrentUser(),
+            user: f.default.getCurrentUser(),
         })),
-        ei = en?.id,
-        er = (0, o.bG)([O.A], () => O.A.getSelectedTool()),
-        el = (0, o.bG)([O.A], () => O.A.getEmoji()),
-        es = (0, o.bG)([O.A], () => O.A.getColor()),
-        ea = "stamp" === er ? el : void 0,
-        eo = (0, o.bG)([O.A], () => O.A.getActiveStreamKey()),
-        eu = v && !A && eo === t,
-        ec = r.useRef(v);
+        er = ei?.id,
+        el = (0, o.bG)([O.A], () => O.A.getSelectedTool()),
+        es = (0, o.bG)([O.A], () => O.A.getEmoji()),
+        ea = (0, o.bG)([O.A], () => O.A.getColor()),
+        eo = "stamp" === el ? es : void 0,
+        eu = (0, o.bG)([O.A], () => O.A.getActiveStreamKey()),
+        ec = v && !A && eu === t,
+        ed = r.useRef(v);
     r.useLayoutEffect(() => {
-        ((ec.current = v), B.current?.setVisible(v));
+        ((ed.current = v), K.current?.setVisible(v));
     }, [v]);
-    let ed = (0, h.Ay)(en?.getAvatarURL(null, 80), "#ffffff", !1),
-        eh = es ?? (0, a.LX)(ed);
+    let eh = (0, h.Ay)(ei?.getAvatarURL(null, 80), "#ffffff", !1),
+        em = ea ?? (0, a.LX)(eh);
     (r.useEffect(() => {
-        Z.current = n;
-        let e = X.current;
-        ((X.current = null),
-            null != ee.current && (ee.current.window.clearInterval(ee.current.id), (ee.current = null)));
-        let t = H.current;
+        ee.current = n;
+        let e = Y.current;
+        ((Y.current = null),
+            null != et.current && (et.current.window.clearInterval(et.current.id), (et.current = null)));
+        let t = B.current;
         (null != e && t?.hasPointerCapture(e.pointerId) && t.releasePointerCapture(e.pointerId),
-            B.current?.setFrame(n));
+            K.current?.setFrame(n));
     }, [n]),
         r.useEffect(() => {
             var e;
             let n,
                 i,
-                r = H.current;
-            if (null == r || null == et || null == ei) return;
+                r = B.current;
+            if (null == r || null == en || null == er) return;
             let s = null,
                 a = null,
                 o = new Set(),
                 c = () => {
-                    for (let e of o) f.A.isBlockedOrIgnored(e.toString()) && (s?.removeSender(e), o.delete(e));
+                    for (let e of o) p.A.isBlockedOrIgnored(e.toString()) && (s?.removeSender(e), o.delete(e));
                 },
                 h = (e, n) => {
-                    if (null == s || n.streamKey !== t || !(0, g.EG)(t) || f.A.isBlockedOrIgnored(e.toString())) return;
+                    if (null == s || n.streamKey !== t || !(0, g.EG)(t) || p.A.isBlockedOrIgnored(e.toString())) return;
                     o.add(e);
-                    let i = p.default.getUser(e.toString());
+                    let i = f.default.getUser(e.toString());
                     switch (n.kind) {
                         case C.bS.Stamp:
                         case C.bS.StampGrowing:
-                            s.addStamp(e, n, i?.getAvatarURL(null, 32) ?? null, Z.current);
+                            s.addStamp(e, n, i?.getAvatarURL(null, 32) ?? null, ee.current);
                             break;
                         case C.bS.Ping:
                             var r;
-                            (s.addPing(e, n, i?.getAvatarURL(null, 32) ?? null, Z.current),
-                                ec.current &&
+                            (s.addPing(e, n, i?.getAvatarURL(null, 32) ?? null, ee.current),
+                                ed.current &&
                                     !A &&
                                     ((r = n.strokeId),
-                                    !U.accept(e, r) ||
-                                        N.Ay.isSelfDeaf() ||
-                                        j.A.isSoundDisabled(z) ||
-                                        (0, D.Ak)(z, 0.14, void 0, void 0, { outputChannel: L.a.VOICE })));
+                                    !z.accept(e, r) ||
+                                        j.Ay.isSelfDeaf() ||
+                                        L.A.isSoundDisabled(G) ||
+                                        (0, N.Ak)(G, 0.14, void 0, void 0, { outputChannel: U.a.VOICE })));
                             break;
                         case C.bS.Cursor:
-                            if (e.toString() === ei && !A) return;
-                            s.addCursor(e, n, i?.getAvatarURL(null, 32) ?? null, Z.current);
+                            if (e.toString() === er && !A) return;
+                            s.addCursor(e, n, i?.getAvatarURL(null, 32) ?? null, ee.current);
                             break;
                         case C.bS.Stroke:
-                            s.add(e, n, Z.current);
+                            s.add(e, n, ee.current);
                     }
                 },
                 m = () => {
-                    (f.A.removeChangeListener(c),
+                    (p.A.removeChangeListener(c),
                         a?.off(S, h),
                         s?.destroy(),
                         (s = null),
                         (a = null),
-                        (B.current = null),
                         (K.current = null),
+                        (X.current = null),
                         o.clear());
                 },
                 v =
                     ((e = {
                         onConnection: (e) => {
                             (m(),
-                                (s = new M(r, l, () => d.Ay.useReducedMotion, q)).setVisible(ec.current),
-                                s.setFrame(Z.current),
-                                (B.current = s),
+                                (s = new M(r, l, () => d.Ay.useReducedMotion, H)).setVisible(ed.current),
+                                s.setFrame(ee.current),
+                                (K.current = s),
                                 (a = e),
-                                (K.current = e),
-                                f.A.addChangeListener(c),
+                                (X.current = e),
+                                p.A.addChangeListener(c),
                                 e.on(S, h));
                         },
                         onDisconnect: (e) => {
-                            let n = X.current?.pointerId ?? Y.current?.pointerId ?? J.current?.pointerId;
-                            ((X.current = null),
-                                (Y.current = null),
-                                (J.current = null),
+                            let n = Y.current?.pointerId ?? $.current?.pointerId ?? Z.current?.pointerId;
+                            ((Y.current = null),
+                                ($.current = null),
+                                (Z.current = null),
                                 (Q.current = null),
-                                null != ee.current &&
-                                    (ee.current.window.clearInterval(ee.current.id), (ee.current = null)),
-                                null != G.current && (G.current.hidden = !0),
+                                null != et.current &&
+                                    (et.current.window.clearInterval(et.current.id), (et.current = null)),
+                                null != W.current && (W.current.hidden = !0),
                                 null != n && r.hasPointerCapture(n) && r.releasePointerCapture(n),
                                 m(),
                                 A ||
                                     O.A.getActiveStreamKey() !== t ||
                                     ((0, T.w3)(null),
                                     (0, u.P0)({
-                                        text: F.intl.string(e ? V.default.nDG2bK : V.default.qMPZVd),
+                                        text: q.intl.string(e ? F.default.nDG2bK : F.default.qMPZVd),
                                         variant: "critical",
                                         toastKey: "stream-drawing-connection",
                                     })));
@@ -774,11 +775,11 @@ function H(e) {
                     }),
                     (n = null),
                     {
-                        retry: (i = (0, I.x)(et, ei, {
+                        retry: (i = (0, y.x)(en, er, {
                             onConnection(t) {
                                 let i, r;
                                 (n?.release(),
-                                    null == (i = x.get(t)) && ((i = { adapter: new w(t, ei), users: 0 }), x.set(t, i)),
+                                    null == (i = x.get(t)) && ((i = { adapter: new w(t, er), users: 0 }), x.set(t, i)),
                                     i.users++,
                                     (r = i),
                                     (n = {
@@ -801,38 +802,38 @@ function H(e) {
                 (b.current = v),
                 () => {
                     b.current = null;
-                    let e = Y.current;
-                    ((Y.current = null),
+                    let e = $.current;
+                    (($.current = null),
                         e?.growing && a?.sendPoint({ ...e.point, sequence: e.point.sequence + 1, end: !0 }));
                     let t = Q.current;
                     (null == t || t.point.end || a?.sendPoint({ ...t.point, sequence: t.point.sequence + 1, end: !0 }),
                         (Q.current = null));
-                    let n = X.current;
+                    let n = Y.current;
                     (null != n && a?.sendPoint({ ...n.point, sequence: n.point.sequence + 1, end: !0 }),
-                        (X.current = null),
-                        null != ee.current && (ee.current.window.clearInterval(ee.current.id), (ee.current = null)),
+                        (Y.current = null),
+                        null != et.current && (et.current.window.clearInterval(et.current.id), (et.current = null)),
                         m(),
                         v.release());
                 }
             );
-        }, [et, ei, t, l, A]),
+        }, [en, er, t, l, A]),
         r.useEffect(() => {
-            A || eo !== t || null != K.current || (O.A.getActiveStreamKey() === eo && b.current?.retry());
-        }, [eo, A, t, et, ei, l]));
-    let em = r.useCallback((e) => {
-            K.current?.sendPoint(e) === !0 && O.A.getSession(e.streamKey)?.recordPoint(e);
+            A || eu !== t || null != X.current || (O.A.getActiveStreamKey() === eu && b.current?.retry());
+        }, [eu, A, t, en, er, l]));
+    let ep = r.useCallback((e) => {
+            X.current?.sendPoint(e) === !0 && O.A.getSession(e.streamKey)?.recordPoint(e);
         }, []),
         ef = r.useCallback(() => {
-            (null != G.current && (G.current.hidden = !0), null != ei && B.current?.hideLocalCursor(BigInt(ei)));
+            (null != W.current && (W.current.hidden = !0), null != er && K.current?.hideLocalCursor(BigInt(er)));
             let e = Q.current;
             null == e ||
                 e.point.end ||
-                ((e.point = { ...e.point, sequence: e.point.sequence + 1, end: !0 }), em(e.point));
-        }, [em, ei]);
-    function ep(e, i) {
+                ((e.point = { ...e.point, sequence: e.point.sequence + 1, end: !0 }), ep(e.point));
+        }, [ep, er]);
+    function eg(e, i) {
         let r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
-        if (((_.current = { x: e, y: i }), !eu || null == n || null == ei || null != Y.current)) return;
-        let l = B.current?.normalize(e, i);
+        if (((_.current = { x: e, y: i }), !ec || null == n || null == er || null != $.current)) return;
+        let l = K.current?.normalize(e, i);
         null == l && ef();
         let s = Q.current,
             a = performance.now(),
@@ -842,125 +843,162 @@ function H(e) {
                 sequence: (s?.point.sequence ?? -1) + 1,
                 ...(l ?? { x: 0, y: 0 }),
                 ...n,
-                color: eh,
+                color: em,
                 kind: C.bS.Cursor,
-                emoji: ea,
+                emoji: eo,
                 end: !1,
-                outlineWhite: X.current?.point.outlineWhite ?? s?.point.outlineWhite ?? W(E?.current ?? null),
+                outlineWhite: Y.current?.point.outlineWhite ?? s?.point.outlineWhite ?? V(E?.current ?? null),
             },
-            u = H.current?.getBoundingClientRect();
+            u = B.current?.getBoundingClientRect();
         null != u &&
-            B.current?.addCursor(BigInt(ei), o, en?.getAvatarURL(null, 32) ?? null, n, {
-                x: e - u.left + 12 * ("pencil" === er),
-                y: i - u.top + 12 * ("pencil" === er),
+            K.current?.addCursor(BigInt(er), o, ei?.getAvatarURL(null, 32) ?? null, n, {
+                x: e - u.left + 12 * ("pencil" === el),
+                y: i - u.top + 12 * ("pencil" === el),
             });
-        let c = G.current;
+        let c = W.current;
         if (
             (null != c &&
                 null != u &&
                 ((c.hidden = !1),
                 c.style.setProperty(
                     "--custom-stream-drawing-pencil-x",
-                    `${(H.current?.offsetLeft ?? 0) + e - u.left}px`,
+                    `${(B.current?.offsetLeft ?? 0) + e - u.left}px`,
                 ),
                 c.style.setProperty(
                     "--custom-stream-drawing-pencil-y",
-                    `${(H.current?.offsetTop ?? 0) + i - u.top}px`,
+                    `${(B.current?.offsetTop ?? 0) + i - u.top}px`,
                 )),
             null != l)
         ) {
             if (!r && null != s && !s.point.end && (a - s.sentAt < 40 || (s.point.x === l.x && s.point.y === l.y)))
                 return;
-            ((Q.current = { point: o, sentAt: a }), em(o));
+            ((Q.current = { point: o, sentAt: a }), ep(o));
         }
     }
     (r.useLayoutEffect(() => {
         R.current = () => {
             let e = _.current;
-            null != e && Q.current?.point.end === !1 && ep(e.x, e.y, !0);
+            null != e && Q.current?.point.end === !1 && eg(e.x, e.y, !0);
         };
     }),
         r.useEffect(() => {
             R.current();
-        }, [er, ea]));
-    let eg = r.useCallback(
+        }, [el, eo]));
+    let eA = r.useCallback(
         function () {
             let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
                 t = arguments.length > 1 ? arguments[1] : void 0,
-                n = Y.current;
-            Y.current = null;
-            let i = X.current,
-                r = J.current;
-            ((J.current = null),
-                null != ee.current && (ee.current.window.clearInterval(ee.current.id), (ee.current = null)),
-                (X.current = null),
-                null != i && em({ ...i.point, sequence: i.point.sequence + 1, end: !0 }),
+                n = $.current;
+            $.current = null;
+            let i = Y.current,
+                r = Z.current;
+            ((Z.current = null),
+                null != et.current && (et.current.window.clearInterval(et.current.id), (et.current = null)),
+                (Y.current = null),
+                null != i && ep({ ...i.point, sequence: i.point.sequence + 1, end: !0 }),
                 null != n &&
                     (e
-                        ? em({
+                        ? ep({
                               ...n.point,
                               sequence: n.point.sequence + 1,
                               kind: C.bS.Stamp,
                               stampSize: k(t ?? performance.now() - n.startedAt),
                               stampElapsed: void 0,
                           })
-                        : n.growing && em({ ...n.point, sequence: n.point.sequence + 1, end: !0 })));
+                        : n.growing && ep({ ...n.point, sequence: n.point.sequence + 1, end: !0 })));
             let l = i?.pointerId ?? r?.pointerId ?? n?.pointerId,
-                s = H.current;
+                s = B.current;
             null != l && s?.hasPointerCapture(l) && s.releasePointerCapture(l);
         },
-        [em],
+        [ep],
     );
-    function eA(e, t) {
-        let n = X.current;
+    function ev(e, t) {
+        let n = Y.current;
         if (null == n) return;
-        let i = B.current?.normalize(e, t);
+        let i = K.current?.normalize(e, t);
         null != i && (n.point = { ...n.point, ...i });
     }
     return (
         r.useEffect(() => {
-            eg(!1, void 0);
-        }, [er, es, n, eg]),
+            eA(!1, void 0);
+        }, [el, ea, n, eA]),
         r.useEffect(() => {
-            if (!eu) return;
-            let e = H.current?.ownerDocument.defaultView;
+            if (!ec) return;
+            let e = B.current?.ownerDocument.defaultView;
             if (null == e) return;
-            let t = (e) => {
+            let n = (e) => {
                     "Alt" === e.key && e.preventDefault();
                 },
-                n = (e) => {
-                    "Escape" === e.key && (eg(!1, void 0), (0, T.w3)(null));
-                },
-                i = () => {
-                    (eg(!1, void 0), ef());
+                i = (e) => {
+                    "Escape" === e.key && (eA(!1, void 0), (0, T.w3)(null));
                 },
                 r = (e) => {
-                    let t = Y.current;
+                    if (
+                        e.defaultPrevented ||
+                        e.isComposing ||
+                        e.repeat ||
+                        e.altKey ||
+                        e.ctrlKey ||
+                        e.metaKey ||
+                        e.shiftKey
+                    )
+                        return;
+                    let n = e.target;
+                    if (n?.isContentEditable || n?.closest?.('input, textarea, select, [role="textbox"]') != null)
+                        return;
+                    let i = B.current,
+                        r = _.current;
+                    if (
+                        null == i ||
+                        null == r ||
+                        null == X.current ||
+                        i.ownerDocument.elementFromPoint(r.x, r.y) !== i ||
+                        K.current?.normalize(r.x, r.y) == null
+                    )
+                        return;
+                    let l = D.U.find((t) => {
+                        let { hotkey: n } = t;
+                        return n === e.key.toLowerCase();
+                    });
+                    null != l &&
+                        (e.preventDefault(),
+                        e.stopPropagation(),
+                        "stamp" === l.tool && null == O.A.getEmoji()
+                            ? T.vZ.dispatch("OPEN_STAMP_PICKER", { streamKey: t, ownerDocument: i.ownerDocument })
+                            : (0, T.cW)(t, { tool: l.tool }));
+                },
+                l = () => {
+                    ((_.current = null), eA(!1, void 0), ef());
+                },
+                s = (e) => {
+                    let t = $.current;
                     t?.captureLost &&
                         e.pointerId === t.pointerId &&
                         0 === e.button &&
-                        (eg(!0, e.timeStamp - t.pressedAt), (_.current = { x: e.clientX, y: e.clientY }), R.current());
+                        (eA(!0, e.timeStamp - t.pressedAt), (_.current = { x: e.clientX, y: e.clientY }), R.current());
                 };
             return (
-                e.addEventListener("pointerup", r, !0),
-                e.addEventListener("blur", i),
-                e.addEventListener("keydown", n),
-                e.addEventListener("keydown", t, !0),
-                e.addEventListener("keyup", t, !0),
+                e.addEventListener("pointerup", s, !0),
+                e.addEventListener("blur", l),
+                e.addEventListener("keydown", i),
+                e.addEventListener("keydown", r, !0),
+                e.addEventListener("keydown", n, !0),
+                e.addEventListener("keyup", n, !0),
                 () => {
-                    (e.removeEventListener("pointerup", r, !0),
-                        e.removeEventListener("blur", i),
-                        e.removeEventListener("keydown", n),
-                        e.removeEventListener("keydown", t, !0),
-                        e.removeEventListener("keyup", t, !0),
-                        eg(!1, void 0),
+                    (e.removeEventListener("pointerup", s, !0),
+                        e.removeEventListener("blur", l),
+                        e.removeEventListener("keydown", i),
+                        e.removeEventListener("keydown", r, !0),
+                        e.removeEventListener("keydown", n, !0),
+                        e.removeEventListener("keyup", n, !0),
+                        eA(!1, void 0),
                         ef());
                 }
             );
-        }, [eu, eg, ef]),
+        }, [ec, eA, ef, t]),
         r.useEffect(() => {
-            let e = H.current;
-            if (!eu || null == e) return;
+            let e = B.current;
+            if (!ec || null == e) return;
             function t(e) {
                 0 === e.button && (e.preventDefault(), e.stopPropagation());
             }
@@ -969,56 +1007,56 @@ function H(e) {
             return () => {
                 for (let i of n) e.removeEventListener(i, t);
             };
-        }, [eu]),
+        }, [ec]),
         (0, i.jsxs)("div", {
-            ref: q,
+            ref: H,
             className: P.qd,
             children: [
                 (0, i.jsx)("canvas", {
-                    ref: H,
+                    ref: B,
                     hidden: !v,
                     "aria-hidden": !0,
-                    className: s()(P.Ji, { [P.pW]: eu, [P.Lw]: A }),
+                    className: s()(P.Ji, { [P.pW]: ec, [P.Lw]: A }),
                     onPointerDown: (e) => {
                         if (
-                            !eu ||
+                            !ec ||
                             0 !== e.button ||
-                            null != X.current ||
-                            null != J.current ||
                             null != Y.current ||
+                            null != Z.current ||
+                            null != $.current ||
                             null == n
                         )
                             return;
                         (e.preventDefault(), e.stopPropagation());
-                        let i = B.current;
+                        let i = K.current;
                         if (null == i) return;
                         let r = i.normalize(e.clientX, e.clientY);
-                        if (null == r || null == K.current) return;
-                        if (e.altKey || "ping" === er) {
-                            ((J.current = { pointerId: e.pointerId }),
+                        if (null == r || null == X.current) return;
+                        if (e.altKey || "ping" === el) {
+                            ((Z.current = { pointerId: e.pointerId }),
                                 e.currentTarget.setPointerCapture(e.pointerId),
                                 (function (e, i, r) {
-                                    if (!eu || null == ei || null == n) return;
-                                    let l = B.current?.normalize(e, i);
+                                    if (!ec || null == er || null == n) return;
+                                    let l = K.current?.normalize(e, i);
                                     null != l &&
-                                        $.current.accept(BigInt(ei), r) &&
-                                        em({
+                                        J.current.accept(BigInt(er), r) &&
+                                        ep({
                                             streamKey: t,
                                             strokeId: r,
                                             sequence: 0,
                                             ...l,
                                             ...n,
-                                            color: eh,
+                                            color: em,
                                             end: !1,
                                             kind: C.bS.Ping,
-                                            emoji: ea,
-                                            outlineWhite: W(E?.current ?? null),
+                                            emoji: eo,
+                                            outlineWhite: V(E?.current ?? null),
                                         });
                                 })(e.clientX, e.clientY, (0, C.Uh)()));
                             return;
                         }
-                        if ("stamp" === er) {
-                            if (null == ea) return;
+                        if ("stamp" === el) {
+                            if (null == eo) return;
                             let i = performance.now(),
                                 l = {
                                     streamKey: t,
@@ -1026,15 +1064,15 @@ function H(e) {
                                     sequence: 0,
                                     ...r,
                                     ...n,
-                                    color: eh,
+                                    color: em,
                                     end: !1,
                                     kind: C.bS.StampGrowing,
                                     stampSize: 16,
                                     stampElapsed: 0,
-                                    emoji: ea,
+                                    emoji: eo,
                                 };
-                            (ep(e.clientX, e.clientY, !0),
-                                (Y.current = {
+                            (eg(e.clientX, e.clientY, !0),
+                                ($.current = {
                                     point: l,
                                     pointerId: e.pointerId,
                                     startedAt: i,
@@ -1045,10 +1083,10 @@ function H(e) {
                                 e.currentTarget.setPointerCapture(e.pointerId));
                             let s = e.currentTarget.ownerDocument.defaultView;
                             (null != s &&
-                                (ee.current = {
+                                (et.current = {
                                     window: s,
                                     id: s.setInterval(() => {
-                                        let e = Y.current;
+                                        let e = $.current;
                                         if (null == e) return;
                                         let t = performance.now(),
                                             n = Math.max(0, Math.round(t - e.startedAt));
@@ -1063,10 +1101,10 @@ function H(e) {
                                                 stampElapsed: n,
                                             }),
                                             (e.sentAt = t),
-                                            em(e.point));
+                                            ep(e.point));
                                     }, 60),
                                 }),
-                                ep(e.clientX, e.clientY));
+                                eg(e.clientX, e.clientY));
                             return;
                         }
                         let l = {
@@ -1076,77 +1114,79 @@ function H(e) {
                             sequence: 0,
                             ...r,
                             ...n,
-                            color: eh,
-                            outlineWhite: W(E?.current ?? null),
+                            color: em,
+                            outlineWhite: V(E?.current ?? null),
                             end: !1,
                         };
                         (e.currentTarget.setPointerCapture(e.pointerId),
-                            (X.current = { point: l, pointerId: e.pointerId }),
-                            em(l));
+                            (Y.current = { point: l, pointerId: e.pointerId }),
+                            ep(l));
                         let s = e.currentTarget.ownerDocument.defaultView;
                         (null != s &&
-                            (ee.current = {
+                            (et.current = {
                                 window: s,
                                 id: s.setInterval(() => {
-                                    let e = X.current;
+                                    let e = Y.current;
                                     null != e &&
-                                        ((e.point = { ...e.point, sequence: e.point.sequence + 1 }), em(e.point));
+                                        ((e.point = { ...e.point, sequence: e.point.sequence + 1 }), ep(e.point));
                                 }, C.Lr),
                             }),
-                            ep(e.clientX, e.clientY));
+                            eg(e.clientX, e.clientY));
                     },
                     onPointerEnter: (e) => {
-                        ep(e.clientX, e.clientY);
+                        eg(e.clientX, e.clientY);
                     },
-                    onPointerLeave: ef,
+                    onPointerLeave: () => {
+                        ((_.current = null), ef());
+                    },
                     onPointerMove: (e) => {
                         if (
-                            (ep(e.clientX, e.clientY),
-                            J.current?.pointerId === e.pointerId || Y.current?.pointerId === e.pointerId)
+                            (eg(e.clientX, e.clientY),
+                            Z.current?.pointerId === e.pointerId || $.current?.pointerId === e.pointerId)
                         ) {
                             (e.preventDefault(), e.stopPropagation());
                             return;
                         }
-                        let t = X.current;
+                        let t = Y.current;
                         if (null == t || e.pointerId !== t.pointerId) return;
                         (e.preventDefault(), e.stopPropagation());
                         let n = e.nativeEvent.getCoalescedEvents?.();
-                        if (null != n && n.length > 0) for (let e of n) eA(e.clientX, e.clientY);
-                        else eA(e.clientX, e.clientY);
+                        if (null != n && n.length > 0) for (let e of n) ev(e.clientX, e.clientY);
+                        else ev(e.clientX, e.clientY);
                     },
                     onPointerUp: (e) => {
                         if (
                             0 !== e.button ||
-                            (X.current?.pointerId !== e.pointerId &&
-                                J.current?.pointerId !== e.pointerId &&
-                                Y.current?.pointerId !== e.pointerId)
+                            (Y.current?.pointerId !== e.pointerId &&
+                                Z.current?.pointerId !== e.pointerId &&
+                                $.current?.pointerId !== e.pointerId)
                         )
                             return;
-                        (e.preventDefault(), e.stopPropagation(), eA(e.clientX, e.clientY));
-                        let t = Y.current;
-                        (eg(!0, null == t ? void 0 : e.nativeEvent.timeStamp - t.pressedAt),
-                            null != t && ep(e.clientX, e.clientY, !0));
+                        (e.preventDefault(), e.stopPropagation(), ev(e.clientX, e.clientY));
+                        let t = $.current;
+                        (eA(!0, null == t ? void 0 : e.nativeEvent.timeStamp - t.pressedAt),
+                            null != t && eg(e.clientX, e.clientY, !0));
                     },
                     onPointerCancel: (e) => {
-                        let t = Y.current;
+                        let t = $.current;
                         (null == t || t.pointerId === e.pointerId) &&
-                            (eg(!1, void 0), null != t && ep(e.clientX, e.clientY, !0));
+                            (eA(!1, void 0), null != t && eg(e.clientX, e.clientY, !0));
                     },
                     onLostPointerCapture: (e) => {
-                        let t = Y.current;
+                        let t = $.current;
                         if (null == t || t.pointerId === e.pointerId) {
                             if (null != t && 0 === e.buttons) {
                                 t.captureLost = !0;
                                 return;
                             }
-                            (eg(!1, void 0), null != t && ep(e.clientX, e.clientY, !0));
+                            (eA(!1, void 0), null != t && eg(e.clientX, e.clientY, !0));
                         }
                     },
                 }),
-                eu &&
-                    "pencil" === er &&
+                ec &&
+                    "pencil" === el &&
                     (0, i.jsx)("span", {
-                        ref: G,
+                        ref: W,
                         className: P.OF,
                         hidden: !0,
                         "aria-hidden": !0,
